@@ -7,10 +7,23 @@ const palette = { base: '#C9D23A', second: '#56606E', accent: '#7FE6F4', extra: 
 type XY = [number, number];
 
 /** Morel pits: staggered rows of tall hexagonal olive cells; the chartreuse between them reads as ridges. */
-function pits(rows: { y: number; xs: number[]; w: number; h: number }[]): Prim[] {
-  return rows.flatMap(({ y, xs, w, h }) =>
-    xs.map((x) => sub(po('extra', x - w, y - h * 0.5, x, y - h, x + w, y - h * 0.5, x + w, y + h * 0.5, x, y + h, x - w, y + h * 0.5), 0.45)),
+function pits(rows: { y: number; xs: number[]; w: number; h: number }[], bow: number): Prim[] {
+  return rows.flatMap(({ y, xs, w, h }, r) =>
+    xs.map((x, i) => {
+      // Rows bow down towards the rim; sizes vary a little so the net looks grown, not stamped.
+      const j = ((i * 7 + r * 3) % 5) - 2;
+      const [cy, ww, hh] = [y + (x / 100) ** 2 * bow + j, w + j * 0.6, h + ((i + r) % 3) * 1.5];
+      return sub(po('extra', x - ww, cy - hh * 0.45, x + j, cy - hh, x + ww, cy - hh * 0.5, x + ww * 0.9, cy + hh * 0.5, x - j * 0.5, cy + hh, x - ww, cy + hh * 0.45), 0.45);
+    }),
   );
+}
+
+/** A cap: a domed or conical top curve, closed by a wavy (scalloped) rim from right to left. */
+function cap(top: string, x0: number, x1: number, y: number, n: number): string {
+  let d = top;
+  const s = (x1 - x0) / n;
+  for (let i = n - 1; i >= 0; i--) d += `Q${Math.round(x0 + s * (i + 0.5))} ${y + 12} ${Math.round(x0 + s * i)} ${y}`;
+  return `${d}Z`;
 }
 
 /** A spark: a small four-point star, a sub-part with a fine seam. */
@@ -74,12 +87,12 @@ const kizzcap = form({
       'crest',
       4,
       { surface: 'glossy', role: 'hook' },
-      pa('base', 'M-104 -124Q-104 -200 -40 -224Q0 -238 40 -224Q104 -200 104 -124Q0 -112 -104 -124Z'),
+      pa('base', cap('M-104 -124Q-104 -200 -40 -224Q0 -238 40 -224Q104 -200 104 -124', -104, 104, -124, 7)),
       ...pits([
         { y: -142, xs: [-78, -48, -18, 12, 42, 72], w: 11, h: 13 },
         { y: -170, xs: [-63, -33, -3, 27, 57], w: 11, h: 13 },
         { y: -198, xs: [-34, -4, 26], w: 11, h: 12 },
-      ]),
+      ], 14),
     ),
     pc('spores', 'crest', 5, sub(ci('accent', -8, -230, 9), 0.4), spark(22, -236, 14), sub(ci('accent', -28, -222, 7), 0.4)),
   ],
@@ -102,21 +115,21 @@ const kizzmorel = form({
   pieces: [
     pc('feet', 'legFN', 1, ...foot(-30, 24, -1), ...foot(34, 24, 1)),
     pc('armF', 'armF', 1, ...arm([-26, -96], [-64, -116], [-86, -136], [-90, -106])),
-    px('stem', 'body', 2, { surface: 'matte' }, rr('second', 2, -62, 74, 104, 30), ln('M12 -42Q22 -36 32 -42')),
+    px('stem', 'body', 2, { surface: 'matte' }, rr('second', 2, -62, 76, 104, 30), ln('M12 -42Q22 -36 32 -42')),
     pc('armN', 'armN', 3, ...arm([34, -84], [72, -70], [98, -84], [92, -50])),
-    px('gills', 'crest', 3, { surface: 'matte' }, ...gills(0, -114, 80, 5), zig([[-46, -106], [-58, -94], [-44, -88], [-56, -74]], 12)),
+    px('gills', 'crest', 3, { surface: 'matte' }, ...gills(0, -110, 80, 5), zig([[-46, -104], [-60, -92], [-44, -86], [-58, -72]], 16)),
     px(
       'cap',
       'crest',
       4,
       { surface: 'glossy', role: 'hook' },
-      pa('base', 'M-84 -112C-94 -170 -66 -232 -6 -256C4 -260 12 -258 20 -252C80 -222 96 -170 84 -112Q0 -100 -84 -112Z'),
+      pa('base', cap('M-84 -112C-94 -170 -66 -232 -6 -256C4 -260 12 -258 20 -252C80 -222 96 -170 84 -112', -84, 84, -112, 6)),
       ...pits([
         { y: -130, xs: [-58, -30, -2, 26, 54], w: 9, h: 11 },
         { y: -156, xs: [-44, -16, 12, 40], w: 9, h: 11 },
         { y: -182, xs: [-30, -2, 26], w: 9, h: 11 },
         { y: -208, xs: [-16, 12], w: 8, h: 10 },
-      ]),
+      ], 10),
     ),
     px(
       'cracks',
@@ -137,7 +150,7 @@ const kizzmorel = form({
   motion: motion('sway', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'hands', 'roots'],
   hook: 'a tall pitted morel cap split by lightning-crack seams, crowned with spark spore crests',
-  k: 0.88,
+  k: 0.85,
 });
 
 export default {
