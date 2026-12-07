@@ -1,13 +1,13 @@
 # I6 report: whole game (regions, travel, halls, championships)
 
-Branch `claude/I6`, merged with `main` at 3ecb6d1 (I7 and the creature renames). Minor decisions are in
+Branch `claude/I6`, merged with `main` at 3b9b389 (#107: I7, creature renames). Minor decisions are in
 `planning/decisions/I6.md` (18 entries).
 
 ## Results (local, this branch)
 
 | Check | Result |
 |---|---|
-| `npm run check` (typecheck, lint, layers, purity, namescan, vitest) | pass: 205 files, 2744 tests passed, 1 expected fail, 14 skipped |
+| `npm run check` (typecheck, lint, layers, purity, namescan, vitest) | pass: 207 files, 2755 tests passed, 1 expected fail, 14 skipped |
 | `npm run build` | pass |
 | `npm run build:e2e` | pass |
 | `tests/e2e/campaign` (desktop) | 18/18 passed, none skipped: a wild battle and a trainer battle in each of the 8 regions, plus the two k-clamp checks. The phone projects skip this file by design (long walks). |
