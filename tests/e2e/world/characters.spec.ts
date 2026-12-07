@@ -10,9 +10,13 @@ test('an NPC turns to face the player who talks to it', async ({ page }, info) =
   page.on('pageerror', (e) => errors.push(String(e)));
   // The Stiltmoor boatwright stands at (8, 18) facing up; the player starts beside it, to its left.
   await page.goto('/?scene=slice&quiet=1&area=stiltmoor&x=7&y=18');
-  await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId && !!window.__kindrelsSlice, null, {
-    timeout: 30_000,
-  });
+  await page.waitForFunction(
+    () => !!window.__kindrelsWorld?.state().areaId && !!window.__kindrelsSlice,
+    null,
+    {
+      timeout: 30_000,
+    },
+  );
   await page.waitForFunction(() => window.__kindrelsWorld?.npcFacing('boatwright') === 'up', null, {
     timeout: 10_000,
   });
