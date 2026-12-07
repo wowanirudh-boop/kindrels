@@ -172,36 +172,43 @@ const dunlurk = form({
 });
 
 /**
- * Flat stone plates laid in courses over the top of the puffed body ellipse (cx, cy, rx, ry), like
- * a dry-stone wall: each course a ring of plates along the curve, joints staggered course to
- * course. The outer course stands a little proud of the body and steps its outline.
+ * Pebble scales set in the stretched skin of the puffed body ellipse (cx, cy, rx, ry): a spine row
+ * of large slate pebbles standing proud of the outline, and a flank row of smaller ones, each with
+ * bare skin between.
  */
-const wallPlates = (cx: number, cy: number, rx: number, ry: number): Prim[] => {
+const spinePebbles = (cx: number, cy: number, rx: number, ry: number): Prim[] => {
   const out: Prim[] = [];
-  const courses: [number, number, number, number, number][] = [
-    // [scale of the ellipse, start angle, end angle, plate count, plate depth]
-    [1.1, -170, -24, 8, 20],
-    [0.86, -156, -40, 6, 15],
-    [0.66, -146, -54, 4, 13],
+  const rows: [number, number, number, number, number][] = [
+    // [scale of the ellipse, start angle, end angle, count, pebble radius]
+    [0.96, -158, -36, 6, 11],
+    [0.68, -146, -60, 4, 8],
   ];
-  courses.forEach(([k, a0, a1, n, h], c) => {
-    const step = (a1 - a0) / n;
+  rows.forEach(([k, a0, a1, n, r], c) => {
     for (let i = 0; i < n; i++) {
-      const t0 = ((a0 + step * (i + 0.08 + (c % 2) * 0.35)) * Math.PI) / 180;
-      const t1 = ((a0 + step * (i + 0.92 + (c % 2) * 0.35)) * Math.PI) / 180;
-      if (t1 > (a1 * Math.PI) / 180 + 0.01) continue;
-      const P = (t: number, kk: number): XY => [cx + Math.cos(t) * rx * kk, cy + Math.sin(t) * ry * kk];
+      const t = ((a0 + ((a1 - a0) * (i + 0.5 * c)) / (n - 1 + c)) * Math.PI) / 180;
       const j = ((i * 7 + c * 3) % 5) - 2;
-      const [o0, o1] = [P(t0, k), P(t1, k)];
-      const kin = k - (h + j) / ry;
-      const [i1, i0] = [P(t1, kin), P(t0, kin)];
       out.push(
-        sub(po(c === 0 ? 'extra' : 'base', ...[o0, o1, i1, i0].flatMap(([x, y]) => [rd(x), rd(y)])), 0.45),
+        pebble(rd(cx + Math.cos(t) * rx * k), rd(cy + Math.sin(t) * ry * k), r + j * 0.6, i * 23 + c * 11),
       );
     }
   });
   return out;
 };
+
+/** Stretch lines on the gulped-up flank: short arcs following the skin pulled tight round the dome. */
+const stretch = (cx: number, cy: number, rx: number, ry: number): Prim[] =>
+  [
+    [-150, -128, 0.5],
+    [-120, -96, 0.42],
+    [-70, -46, 0.45],
+    [160, 176, 0.55],
+  ].map(([a0, a1, k]) => {
+    const P = (a: number) => {
+      const t = (a * Math.PI) / 180;
+      return `${rd(cx + Math.cos(t) * rx * (k as number))} ${rd(cy + Math.sin(t) * ry * (k as number))}`;
+    };
+    return lw(`M${P(a0 as number)}Q${P(((a0 as number) + (a1 as number)) / 2)} ${P(a1 as number)}`, 0.6);
+  });
 
 const dunbloat = form({
   id: 'dunbloat',
@@ -216,68 +223,70 @@ const dunbloat = form({
       'legFF',
       1,
       skin,
-      ...leg([36, -66], [76, -80], [92, -12], 13, 1, true),
-      ...leg([-66, -60], [-100, -76], [-112, -12], 13, -1, true),
+      ...leg([34, -64], [74, -78], [90, -12], 13, 1, true),
+      ...leg([-62, -60], [-96, -76], [-108, -12], 13, -1, true),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { ...skin, marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.2, area: [0, 0, 0.85, 1] } },
+      { ...skin, marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.2, area: [0, 0, 0.9, 1] } },
       pa(
         'base',
         tube([
-          [-62, -40, 26],
-          [-94, -28, 22],
-          [-118, -24, 18],
-          [-134, -32, 14],
+          [-60, -60, 27],
+          [-94, -56, 23],
+          [-118, -64, 19],
+          [-130, -84, 15],
         ]),
       ),
-      ci('base', -134, -32, 14),
+      ci('base', -130, -84, 15),
     ),
     px(
       'body',
       'body',
       3,
-      { ...skin, belly: { fill: 'second', depth: 0.24 } },
-      el('base', -18, -80, 74, 64),
-      lw('M-78 -54Q-24 -30 40 -50', 0.6),
+      { ...skin, belly: { fill: 'second', depth: 0.26 } },
+      el('base', -14, -82, 68, 62),
+      lw('M-72 -56Q-22 -34 38 -52', 0.6),
+      ...stretch(-14, -82, 68, 62),
     ),
-    px('plates', 'crest', 4, { ...stone, role: 'hook' }, ...wallPlates(-18, -80, 74, 64)),
+    px('pebbles', 'crest', 4, { ...stone, role: 'hook' }, ...spinePebbles(-14, -82, 68, 62)),
     px(
       'legs',
       'legFN',
       5,
       skin,
-      ...leg([30, -52], [64, -70], [82, -10], 15),
-      ...leg([-56, -46], [-90, -62], [-100, -10], 15, -1),
+      ...leg([28, -50], [60, -66], [76, -10], 15),
+      ...leg([-54, -46], [-86, -62], [-96, -10], 15, -1),
     ),
     px(
       'head',
       'head',
       6,
-      { ...skin, belly: { fill: 'second', depth: 0.3 } },
-      el('second', 66, -26, 26, 16, -10),
-      ...head(86, -42, 1.08, 14),
+      { ...skin, role: 'feature' },
+      ca('base', 34, -62, 62, -66, 24, 22),
+      sub(el('second', 74, -54, 18, 10, -6), 0.5),
+      ...folds(58, -52, 0.9),
+      ...head(86, -72, 1.04, -2),
     ),
   ],
   eyes: {
     style: 'keen',
     lidFill: 'base',
-    lid: 0.25,
     at: [
-      [84, -52],
-      [98, -49],
+      [82, -82],
+      [97, -83],
     ],
     size: 21,
     iris: 'accent',
   },
-  head: [86, -42],
-  mouth: [128, -26],
-  center: [-18, -76],
+  head: [86, -72],
+  mouth: [128, -66],
+  center: [-14, -78],
   motion: motion('breathe', 'slam', 0.3, 0.035),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a gulped-up dome of a body under flat stone plates laid in courses like a dry-stone wall',
+  hook: 'a gulped-up dome of stretched skin with big slate pebble scales along the spine, braced on wide-spread legs',
   k: 0.86,
   batch: 'p03',
 });

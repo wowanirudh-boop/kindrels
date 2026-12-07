@@ -176,8 +176,8 @@ const diptarn = form({
     body(
       [
         [-124, -7, 6],
-        [-96, -10, 12],
-        [-62, -16, 20],
+        [-96, -13, 12],
+        [-62, -21, 20],
         [-30, -36, 34],
         [-12, -84, 40],
         [0, -134, 34],
@@ -275,9 +275,9 @@ const dipmoraine = form({
       [126, -136],
       [150, -138],
     ],
-    size: 27,
+    size: 29,
     iris: 'accent',
-    lid: 0.3,
+    lid: 0.25,
   },
   head: [126, -124],
   mouth: [168, -110],
@@ -286,8 +286,8 @@ const dipmoraine = form({
   anatomy: ['fins', 'jaws', 'tail', 'claws'],
   hook: 'a huge otter-seal lying in wait on clawed webbed forepaws, its humped back crusted with moraine stones, a ruff of wet ice-blue fur',
   batch: 'p03',
-  k: 0.72,
-  dx: -2,
+  k: 0.66,
+  dx: -6,
 });
 
 export default {

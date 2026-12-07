@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic'],
       change:
-        'base: a broad saucer bell with two short frilled oral arms and a short fringe of tentacle stubs',
+        'base: a small round dome bell hanging upright, with three short stubby frilled oral arms and four tentacle stubs',
       anatomy: ['floating', 'noLegs', 'tentacles'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic'],
       change:
-        'the bell deepens into a tall dome with a visible inner bell; adds long ruffled oral-arm curtains that trail far below it',
+        'the bell flattens into a much wider moon-jelly saucer, tilted in a gliding pulse; four long ruffled oral arms stream back and down behind it, ringed by a wider fringe of trailing tentacles',
       anatomy: ['floating', 'noLegs', 'tentacles'],
     },
   ],

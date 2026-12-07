@@ -76,7 +76,10 @@ function mane(p0: XY, c: XY, p2: XY, n: number, h: number, peak: number, lean: n
     return [dx / l, dy / l];
   };
   // Height profile: rises to the peak, then falls away.
-  const prof = (t: number) => (t < peak ? Math.sin((Math.PI / 2) * (t / peak)) : Math.cos((Math.PI / 2) * ((t - peak) / (1 - peak))) * 0.8 + 0.2);
+  const prof = (t: number) =>
+    t < peak
+      ? Math.sin((Math.PI / 2) * (t / peak))
+      : Math.cos((Math.PI / 2) * ((t - peak) / (1 - peak))) * 0.8 + 0.2;
   const off = (t: number, up: number, back: number) => {
     const [x, y] = at(t);
     const [tx, ty] = tan(t);
@@ -129,7 +132,16 @@ const bristlepig = form({
       'tail',
       'tail1',
       2,
-      pa('base', tube([[-62, -90, 5], [-78, -100, 4], [-86, -88, 3.5], [-78, -80, 3], [-72, -88, 2.5]])),
+      pa(
+        'base',
+        tube([
+          [-62, -90, 5],
+          [-78, -100, 4],
+          [-86, -88, 3.5],
+          [-78, -80, 3],
+          [-72, -88, 2.5],
+        ]),
+      ),
     ),
     px('crest', 'crest', 2, fur, crest(-50, -112, 26, -118, 6, 12, 12)),
     px(
@@ -164,13 +176,7 @@ const bristlepig = form({
       ln('M84 -86Q94 -86 100 -94'),
     ),
     px('tusks', 'jaw', 7, { surface: 'glossy', role: 'hook' }, tusk(94, -118, 42, 20, 12)),
-    pc(
-      'ear',
-      'earN',
-      8,
-      lf('base', 46, -124, 40, -158, 22, 6),
-      mk(lf('extra', 46, -128, 42, -152, 13, 5)),
-    ),
+    pc('ear', 'earN', 8, lf('base', 46, -124, 40, -158, 22, 6), mk(lf('extra', 46, -128, 42, -152, 13, 5))),
   ],
   eyes: {
     style: 'round',
