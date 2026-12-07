@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { EYE_STYLES, type FormArt, type Prim } from '../../contracts/art';
+import { BODY_PLAN_IDS, type BodyPlanId, EYE_STYLES, type FormArt, type Prim } from '../../contracts/art';
 import { familyId, formId } from '../../contracts/ids';
 import {
   CAPS,
   darken,
   formArtToSvg,
   hexToLab,
+  isBrownTan,
   lintFamily,
   lintFormArt,
+  lintPaletteSpread,
+  lintPlanShare,
+  lintSamePlanLookalikes,
   MIN_DETAIL_PX,
   outlineColour,
+  PLAN_FAMILY_CAP,
   primRings,
   renderStats,
   SIZE_TABLE,
@@ -508,4 +513,77 @@ describe('lint v2 fixtures', () => {
       edit(a);
       expect(rules(a)).toContain(rule);
     });
+});
+
+describe('batch checks', () => {
+  // Pilot A v1's identity colours (stage-1 base slots), before the style v2 redraw.
+  const V1 = {
+    brimbub: '#EDB82E',
+    curlguard: '#6B86A6',
+    dropod: '#4FA04A',
+    echolet: '#8C7A6A',
+    kiteray: '#23767A',
+    narwee: '#4F8FBF',
+    nutgrub: '#3F9A5C',
+    puffwick: '#2D4C74',
+    raggard: '#C7BCEA',
+    sandsift: '#E6B96E',
+    shagling: '#D9A464',
+    zapsand: '#CFA866',
+  };
+  const batch = (m: Record<string, string>) =>
+    Object.entries(m).map(([family, colour]) => ({ family, colour }));
+
+  it('classifies brown/tan and leaves cream, orange and red out', () => {
+    expect(isBrownTan('#D9A464')).toBe(true);
+    expect(isBrownTan('#8C7A6A')).toBe(true);
+    expect(isBrownTan('#E8DBC0')).toBe(false);
+    expect(isBrownTan('#EDB82E')).toBe(false);
+    expect(isBrownTan('#A8473C')).toBe(false);
+  });
+
+  it('fails pilot A v1 palettes: too much brown/tan, a crowded sector, too few sectors', () => {
+    const rules = lintPaletteSpread(batch(V1)).map((i) => i.rule);
+    expect(rules).toContain('brown-tan');
+    expect(rules).toContain('hue-sector');
+    expect(rules).toContain('hue-spread');
+  });
+
+  it('passes a spread batch', () => {
+    const v2 = {
+      ...V1,
+      curlguard: '#A8473C',
+      echolet: '#8A7484',
+      sandsift: '#D27A45',
+      shagling: '#E8DBC0',
+      zapsand: '#B8655E',
+    };
+    expect(lintPaletteSpread(batch(v2))).toEqual([]);
+  });
+
+  it('caps a plan at 28 families and fails a 29-family fixture', () => {
+    expect(PLAN_FAMILY_CAP).toBe(28);
+    const fams = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({ family: `f${i}`, plan: 'quadruped' as const }));
+    expect(lintPlanShare(fams(28)).filter((i) => i.level === 'error')).toEqual([]);
+    const issues = lintPlanShare(fams(29));
+    expect(issues.map((i) => [i.level, i.rule])).toContainEqual(['error', 'plan-share']);
+  });
+
+  it('warns once 50 families exist and a plan holds more than 8% of them', () => {
+    const fams = Array.from({ length: 50 }, (_, i) => ({
+      family: `f${i}`,
+      plan: i < 5 ? 'serpent' : (BODY_PLAN_IDS.filter((p) => p !== 'serpent')[i % 15] as BodyPlanId),
+    }));
+    expect(lintPlanShare(fams).map((i) => i.level)).toEqual(['warn']);
+    expect(lintPlanShare(fams.slice(0, 49))).toEqual([]);
+  });
+
+  it('warns on same-plan look-alikes from different families only', () => {
+    const a = example();
+    const b = { ...example(), familyId: familyId('other'), formId: formId('otherform') };
+    expect(lintSamePlanLookalikes([a, b]).map((i) => i.rule)).toEqual(['same-plan-lookalike']);
+    expect(lintSamePlanLookalikes([a, { ...b, plan: 'serpent' }])).toEqual([]);
+    expect(lintSamePlanLookalikes([a, { ...a, formId: formId('stage2') }])).toEqual([]);
+  });
 });
