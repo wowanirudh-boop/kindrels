@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/ammorbit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Ammorbit',
         types: ['astra'],
         base: {
-          hp: 60,
-          atk: 64,
-          def: 110,
+          hp: 80,
+          atk: 70,
+          def: 91,
           spa: 116,
-          spd: 76,
-          spe: 63,
+          spd: 84,
+          spe: 48,
         },
-        anatomy: ['shell', 'tentacles', 'floating'],
+        anatomy: ['roots', 'tentacles'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['mindweaver', 'arcanist', 'marksman'],
@@ -245,7 +245,7 @@ export const FAMILY = defineFamily(
           'sand-call',
           'titan-press',
         ],
-        teachable: ['beam', 'contact', 'guard', 'recoil', 'weather'],
+        teachable: ['beam', 'contact', 'guard', 'hazard', 'terrain', 'weather'],
         evolutions: [],
         obtain: ['wild'],
       },
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ammorbit:
-    'A living ammonite out of the fossil cliffs: a knob-keeled spiral shell of night indigo dotted with pale stars, and a soft cream-pink body with a hood, big eyes and a fan of tentacles that swims low over the estuary floor.',
+    'A living sea lily out of the fossil cliffs: it stands on a stalk of stacked star-shaped stone plates, a night-indigo cup with big eyes at the top, and a crown of feathery, branching arms spread like a star chart, each pale-fringed and tipped with a pale star; it sways in the estuary pools and combs the current for food.',
 };

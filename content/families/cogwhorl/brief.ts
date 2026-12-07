@@ -11,7 +11,11 @@ export const brief: FamilyBrief = {
     'brass gear trains, orrery wheels and glass-domed calculating engines',
   ],
   catalog: { kind: 'shared', home: 'tidewater', tier: 3, regions: ['tidewater', 'starwell', 'fjord'] },
-  habitats: ['flooded catacombs', 'deep channels at the delta mouth', 'the dune belt (in dried-out pools, dormant)'],
+  habitats: [
+    'flooded catacombs',
+    'deep channels at the delta mouth',
+    'the dune belt (in dried-out pools, dormant)',
+  ],
   plan: 'plant',
   motion:
     'sway idle from the anchored foot while the cog-wheels turn; strike attack: it leans in on its telescoping foot and the corona wheels whirr into the foe',
@@ -20,8 +24,10 @@ export const brief: FamilyBrief = {
   palette: { base: '#C9A04C', second: '#BFE4DC', accent: '#9A5FD8', extra: '#6B4A2C' },
   typeCueSlot: 'base',
   shapeCues: {
-    metal: 'straight-edged brass cog-teeth around round wheels, a bevelled brass lorica with plate seams and rim spines',
-    psychic: 'a glowing violet oval (the jaw-organ) seen through the glassy head; a symmetric pair of wheels on the final',
+    metal:
+      'straight-edged brass cog-teeth around round wheels, a bevelled brass lorica with plate seams and rim spines',
+    psychic:
+      'a glowing violet oval (the jaw-organ) seen through the glassy head; a symmetric pair of wheels on the final',
   },
   hook: 'brass cog-wheels of beating cilia turning on top of a glassy head',
   anchors: [

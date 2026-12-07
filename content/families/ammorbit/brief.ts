@@ -13,13 +13,15 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['tidal estuary pools below the fossil cliffs', 'flooded primordial caverns'],
   plan: 'plant',
-  motion: 'sway idle from the holdfast, the feathery arms opening and closing; strike attack (it lashes the foe with its arms)',
+  motion:
+    'sway idle from the holdfast, the feathery arms opening and closing; strike attack (it lashes the foe with its arms)',
   typeLogic:
     'Astra: a creature older than the continents that keeps the shape of the heavens: its stalk is a stack of star-shaped plates, its arms spread like the rays of a star chart, and pale star dots cluster on its night-indigo cup and arm tips.',
   palette: { base: '#36317A', second: '#E4DDF4', accent: '#F3E2A0', extra: '#5C7FB8' },
   typeCueSlot: 'accent',
   shapeCues: {
-    astra: 'five-pointed star plates stacked up the stalk, arms radiating from a centre like a star chart, pale dot clusters on deep indigo',
+    astra:
+      'five-pointed star plates stacked up the stalk, arms radiating from a centre like a star chart, pale dot clusters on deep indigo',
   },
   hook: 'a stalk of stacked pale star-shaped stone plates under a crown of feathery, star-tipped arms',
   anchors: [

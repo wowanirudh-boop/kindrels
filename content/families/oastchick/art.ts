@@ -1,7 +1,6 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
   el,
   form,
