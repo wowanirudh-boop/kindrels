@@ -33,6 +33,15 @@ function pincer(sh: XY, el1: XY, wrist: XY, s: number, near: boolean): Prim[] {
   ];
 }
 
+/** A small chelicera: a pale stub with two red-brown pincer fingers gaping forward. */
+function chela(x: number, y: number, s: number): Prim[] {
+  return [
+    ca('accent', rd(x - 11 * s), rd(y + 2 * s), x, y, 6.5 * s, 6 * s),
+    ...claws('extra', [[rd(x + 2 * s), rd(y - 3 * s)]], 11 * s, -15, 0.35),
+    ...claws('extra', [[rd(x + 2 * s), rd(y + 3 * s)]], 10 * s, 15, -0.35),
+  ];
+}
+
 /** The raised tail: five segments of growing size curling up and over, ending in a bulb and sting. */
 const TAIL: [number, number, number][] = [
   [-30, -46, 12],
@@ -169,7 +178,8 @@ const jawdash = form({
       ),
     ),
     pc('clawN', 'armN', 7, ...pincer([62, -36], [80, -54], [96, -50], 1.1, true)),
-    pc('fang', 'jaw', 8, ...claws('extra', [[72, -38]], 12, 120, 0.4)),
+    // Pincer-jaws: a pair of small chelicerae jutting from the head front, between the pincers.
+    pc('fang', 'jaw', 8, ...chela(86, -58, 0.85), ...chela(82, -48, 1)),
   ],
   eyes: {
     style: 'bead',
@@ -184,7 +194,7 @@ const jawdash = form({
   center: [0, -60],
   dx: -26,
   motion: motion('breathe', 'pounce', 0.7, 0.025),
-  anatomy: ['legs', 'claws', 'tail', 'stinger'],
+  anatomy: ['legs', 'claws', 'tail', 'stinger', 'jaws'],
   hook: 'a segmented tail curled high over the back, ending in a red-brown sting',
 });
 

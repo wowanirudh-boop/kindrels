@@ -1,4 +1,4 @@
-import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import type { PieceOpts } from '../../art/plans/kit';
 import {
   ca,
@@ -317,21 +317,7 @@ const nacrebrawl = form({
   dx: 2,
 });
 
-/**
- * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
- * and the frame counts an eye as `size / 2` while its outline reaches a little further.
- */
-function eyeCap(a: FormArt): FormArt {
-  const h = a.eyes.size / 2;
-  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
-  const i = Math.max(
-    0,
-    a.pieces.findIndex((p) => p.bone === 'head'),
-  );
-  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
-}
-
 export default {
   provenance: provenance('content/families/nacrab/brief.ts', 'T23d', 2),
-  arts: [eyeCap(nacrab), nacrestone, nacrebrawl],
+  arts: [nacrab, nacrestone, nacrebrawl],
 } satisfies FormArtModule;

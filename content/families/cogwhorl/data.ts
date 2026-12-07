@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cogwhorl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -755,8 +755,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cogwhorl:
-    'A giant wheel animalcule of the delta mouth: a glassy, vase-shaped body in a brass armour lorica, a corona of beating cilia that turns like brass cog-wheels on its head, and a violet jaw-organ that glows through its glassy head like a thinking engine; it anchors on a telescoping two-toed foot in the flooded catacombs and reads the tides.',
-  cogchamber: 'The corona splits into twin cog-wheels.',
+    'A clockwork land snail of the delta mouth: a soft, glassy pale-teal snail with a real creeping foot and two pairs of tentacles (long eye-stalks with the eyes at their tips, short feelers below), carrying a coiled brass shell whose outer whorl rim is toothed like a gear and whose coil is capped by a bronze cog boss with a violet glow; it creeps the flooded catacombs and reads the tides.',
+  cogchamber:
+    'Stretched far out of the shell: a long foot, the neck rising high, eye-stalks raised straight up, and the shell tipped back over the tail.',
   cogsage:
-    'Stately and upright, anchored on a long five-segment telescoped foot with wide-set toes. Catacomb keepers say a Cogsage turns its wheels a little faster before every flood tide, and they set their bells by it.',
+    'A big snail reared up, the front of the foot lifted off the ground and the eye-stalks spread in a V, under a large three-whorl gear-rimmed shell. Catacomb keepers say a Cogsage rears up and turns its shell a little before every flood tide, and they set their bells by it.',
 };

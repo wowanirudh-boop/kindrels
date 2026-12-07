@@ -306,6 +306,20 @@ const ridge = (pts: XY[], s: number) =>
 const brace = (hip: XY, knee: XY, foot: XY, r: number) =>
   jointLeg('second', [hip, knee, foot], r, { hook: 'second' });
 
+/**
+ * A grappling forefoot: the braced foreleg ends in a broad tarsal palm pressed to the ground with
+ * three spread digits, like a hand gripping the forest floor.
+ */
+const hand = (hip: XY, knee: XY, x: number, y: number, r: number, fill = 'second' as const) => [
+  ...jointLeg(fill, [hip, knee, [x, y]], r),
+  pa(
+    fill,
+    `M${x - 8} ${y - 8}L${x + 10} ${y - 22}Q${x + 22} ${y - 26} ${x + 20} ${y - 13}L${x + 13} ${y - 6}` +
+      `L${x + 26} ${y - 8}Q${x + 34} ${y - 1} ${x + 25} ${y + 4}L${x + 13} ${y + 3}` +
+      `L${x + 19} ${y + 6}Q${x + 20} ${y + 12} ${x + 10} ${y + 12}L${x - 6} ${y + 9}Z`,
+  ),
+];
+
 const xylodrake = form({
   id: 'xylodrake',
   family,
@@ -381,7 +395,7 @@ const xylodrake = form({
       'legs',
       'legFN',
       8,
-      ...brace([32, -38], [64, -32], [84, -8], 9),
+      ...hand([32, -38], [62, -32], 76, -12, 9),
       ...brace([-6, -32], [14, -24], [12, -8], 9),
       ...brace([-46, -34], [-74, -28], [-90, -8], 9),
     ),
@@ -399,7 +413,7 @@ const xylodrake = form({
   mouth: [92, -36],
   center: [-20, -64],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
-  anatomy: ['legs', 'jaws', 'horns'],
+  anatomy: ['legs', 'jaws', 'horns', 'hands'],
   hook: 'one long pale dragon horn thrust forward from the plated shield, over a low charging crouch',
   dx: -4,
 });

@@ -1,19 +1,5 @@
-import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, form, jointLeg, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'cuspecter';
 /** Fog silver-lavender, dark dusk steel, bright blade steel, pale ghost wisp. */
@@ -194,21 +180,7 @@ const cuspecter = form({
   hook: 'serrated steel-blade raptorial forelegs folded in the praying pose under a triangular head',
 });
 
-/**
- * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
- * and the frame counts an eye as `size / 2` while its outline reaches a little further.
- */
-function eyeCap(a: FormArt): FormArt {
-  const h = a.eyes.size / 2;
-  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
-  const i = Math.max(
-    0,
-    a.pieces.findIndex((p) => p.bone === 'head'),
-  );
-  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
-}
-
 export default {
   provenance: provenance('content/families/cuspecter/brief.ts', 'T23d', 2),
-  arts: [eyeCap(cuspecter)],
+  arts: [cuspecter],
 } satisfies FormArtModule;

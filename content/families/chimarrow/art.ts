@@ -84,6 +84,18 @@ const chimarrow = form({
       ca('accent', 58, -154, 34, -224, 8, 6.5),
       lw('M44 -170Q26 -168 8 -158', 0.6),
     ),
+    // A pelvic limb-fin held forward under the snout like a hand: a fin stalk, a palm and three
+    // thick fin rays curled as grasping fingers.
+    pc(
+      'grip',
+      'armN',
+      4,
+      ca('second', 60, -70, 76, -54, 9, 8),
+      el('second', 84, -48, 15, 11, 25),
+      ca('second', 88, -52, 108, -48, 7, 6.5),
+      ca('second', 92, -44, 106, -34, 7, 6.5),
+      ca('second', 82, -42, 86, -32, 7, 6.5),
+    ),
     px(
       'fin',
       'wingN',
@@ -107,7 +119,7 @@ const chimarrow = form({
   mouth: [108, -78],
   center: [10, -104],
   motion: motion('swim', 'lunge', 0.35, 0.04),
-  anatomy: ['fins', 'tail', 'noLegs', 'stinger', 'floating'],
+  anatomy: ['fins', 'tail', 'noLegs', 'stinger', 'floating', 'hands'],
   hook: 'a tall violet venom spine at the front of its dorsal fin',
   batch: 'T23c',
   k: 0.82,

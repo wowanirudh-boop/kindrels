@@ -3,33 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('tenebrit'),
-  version: 2,
+  version: 3,
   concept:
-    'A soot harvestman of the smokestacks: a small plum pill body with magenta poison chevrons, slung high between eight very long bent legs that splay out over the chimney pots; grown, it bobs low between its knees and waves its long second legs as feelers.',
+    'A soot harvestman of the smokestacks: a big round soot-black body with sulphur-yellow poison chevrons, held low on short bent legs splayed all round, two big pale eyes on a turret; grown, it rears up in defence with its front legs raised, a broad sulphur saddle across its back and sulphur fangs bared.',
   inspiration: [
     'harvestmen (daddy longlegs): one fused oval body with no waist, an eye turret on top, very long legs and a bobbing defence; they ooze a foul defensive fluid',
     'chimney sweeps, soot plumes and smokestacks',
-    'warning-coloured venomous animals (magenta chevrons)',
+    'warning-coloured venomous animals (sulphur-yellow chevrons on black)',
   ],
   catalog: { kind: 'shared', home: 'iron-capital', tier: 2, regions: ['sky-shelf', 'iron-capital'] },
   habitats: ['Iron Capital smokestacks and rooftops', 'warm flues and soot lofts', 'Sky Shelf beacon towers'],
   plan: 'arachnid',
-  motion: 'breathes with a slow bob on its long legs and pounces; Tenebrach bobs low and waves its feelers',
+  motion: 'breathes with a slow bob on its bent legs and pounces; Tenebrach rears and lunges with its fangs',
   typeLogic:
-    'Dark: a night-coloured soot creature of shadows and chimneys. Poison: magenta warning chevrons on the back and cream fangs; harvestmen defend themselves with a foul fluid.',
-  palette: { base: '#5A2850', second: '#E9C8DC', accent: '#E0407A', extra: '#1E1420' },
+    'Dark: a night-coloured soot creature of shadows and chimneys. Poison: sulphur-yellow warning chevrons and a sulphur saddle on the back, a sulphur thorn and fangs; harvestmen defend themselves with a foul fluid.',
+  palette: { base: '#2E2A2D', second: '#F3E07A', accent: '#E8B81A', extra: '#141113' },
   typeCueSlot: 'accent',
   shapeCues: {
-    dark: 'a plum-black body and legs, with two dark eyes on a turret',
-    poison: 'magenta warning chevrons across the back and cream fangs',
+    dark: 'a soot-black body and legs, with two big pale-ringed eyes on a turret',
+    poison:
+      'sulphur-yellow warning chevrons and leg bands, a sulphur thorn; Tenebrach adds a sulphur saddle and bared fangs',
   },
-  hook: 'a small plum pill body with magenta chevrons, slung high between eight very long bent legs',
+  hook: 'a big round soot-black body with sulphur chevrons, held low on short bent legs splayed all round',
   anchors: [
-    'plum pill body with magenta chevrons, no waist',
-    'two eyes on a small turret on top of the body',
-    'very long bent legs with pale rose bands, feet spread wide on the ground',
+    'big round soot-black body with sulphur chevrons, no waist',
+    'two big pale-ringed eyes on a turret on top of the body',
+    'short bent legs with sulphur bands, splayed in depth all round the body',
   ],
-  eyes: 'bead, two, on a small eye turret on top of the body',
+  eyes: 'round, two, big with pale sulphur irises, on an eye turret on top of the body',
   stages: [
     {
       formId: formId('tenebrit'),
@@ -39,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'poison'],
       change:
-        'base: a small harvestman, its pill body held high, eight very long legs splayed out to feet all round',
+        'base: a small harvestman, its big round body held low, eight short bent legs splayed out to feet all round, a sulphur thorn at the rear',
       anatomy: ['legs', 'jaws', 'stinger'],
     },
     {
@@ -50,15 +51,16 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dark', 'poison'],
-      change: 'a bigger body bobbed low between its knees; the long second legs are raised high as feelers',
+      change:
+        'a bigger body reared up in defence, its two front legs raised; a broad sulphur saddle across the back and big sulphur fangs bared',
       anatomy: ['legs', 'jaws', 'stinger'],
       branchNote: 'Suggested condition: level up in the Iron Capital.',
     },
   ],
   lookAlikeWatch: [
     'Keep it appealing, not horror: a round little body, glossy eyes, no gaping mouth or dripping gore.',
-    'Nearest roster forms: the other arachnid-plan families; the tiny waistless body and very long legs set it apart.',
-    'Archetypes avoided: a black spider with a red hourglass; a striped yellow-and-black orb weaver.',
+    'Nearest roster forms: the other arachnid-plan families; the round waistless body, soot black with sulphur yellow (never plum), sets it apart from Cowlwhip, Lycespin and Zodiweb; Voidhatch is lighter grey with cream and no yellow.',
+    'Archetypes avoided: a black spider with a red hourglass; a striped yellow-and-black orb weaver (no web, no long thin legs, chevrons not stripes); a bee or wasp.',
   ],
   nameNotes: 'Tenebrae (darkness) + -it (small); tenebr- + arach (arachnid).',
   alternates: ['Tenebrix', 'Sootweave'],
