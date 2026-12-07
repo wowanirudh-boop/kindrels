@@ -23,7 +23,8 @@ export const brief: FamilyBrief = {
     'old harbour piers',
   ],
   plan: 'avian',
-  motion: 'bob idle with the neck swaying; swoop attack (Lunbrute throws a wing jab; Lunswell surges forward on a wave)',
+  motion:
+    'bob idle with the neck swaying; swoop attack (Lunbrute throws a wing jab; Lunswell surges forward on a wave)',
   typeLogic:
     'Fighting: coral bony spurs at the wing wrists are its fists, and Lunbrute rears upright in a boxer guard with both bent wings held forward, spurs out like knuckles. Water (fjord branch): it swims low, wings arched over the back like sails, the spurs turn sea blue and a wave crest carries it.',
   palette: { base: '#4A4560', second: '#ECE4D2', accent: '#E2483A', extra: '#F2B33D' },

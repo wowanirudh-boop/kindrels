@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { el, feathers, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  el,
+  feathers,
+  form,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'lunspur';
 /** Slate-plum plumage, cream neck band and underwing, coral bill and wrist spurs, gold feet. */
@@ -13,7 +28,13 @@ const R = Math.round;
 
 /** A gold shank and a webbed foot with toe seams. */
 const leg = (x: number, top: number, w: number, r = 6): Prim[] => [
-  pa('extra', tube([[x, top, r], [x + 2, -10, r * 0.8]])),
+  pa(
+    'extra',
+    tube([
+      [x, top, r],
+      [x + 2, -10, r * 0.8],
+    ]),
+  ),
   sub(pa('extra', `M${x - 6} 0Q${x - 4} -11 ${x + 6} -12L${x + w} -8Q${x + w - 6} -4 ${x + w + 3} 0Z`), 0.5),
   lw(`M${x + 4} -8L${x + w - 2} -6`, 0.6),
 ];
@@ -42,16 +63,30 @@ const spur = (at: XY, ang: number, len: number, w: number, fill: 'accent' = 'acc
   const nx = -Math.sin(a) * w;
   const ny = Math.cos(a) * w;
   return [
-    pa(fill, `M${R(at[0] + nx)} ${R(at[1] + ny)}Q${R(at[0] + Math.cos(a) * len * 0.6)} ${R(at[1] + Math.sin(a) * len * 0.6 + w * 0.3)} ${tip[0]} ${tip[1]}L${R(at[0] - nx)} ${R(at[1] - ny)}Z`),
+    pa(
+      fill,
+      `M${R(at[0] + nx)} ${R(at[1] + ny)}Q${R(at[0] + Math.cos(a) * len * 0.6)} ${R(at[1] + Math.sin(a) * len * 0.6 + w * 0.3)} ${tip[0]} ${tip[1]}L${R(at[0] - nx)} ${R(at[1] - ny)}Z`,
+    ),
     sub(el(fill, at[0], at[1], w * 1.1, w * 1.1), 0.5),
   ];
 };
 
 /** A bent wing: arm blade from shoulder to wrist, primaries trailing back from the wrist. */
-const wing = (sh: XY, wr: XY, w: number, a0: number, a1: number, len: number, f: 'base' | 'second' = 'second'): Prim[] => [
+const wing = (
+  sh: XY,
+  wr: XY,
+  w: number,
+  a0: number,
+  a1: number,
+  len: number,
+  f: 'base' | 'second' = 'second',
+): Prim[] => [
   ...feathers(f, wr, a0, a1, 4, len, 16, { shrink: 0.3, bend: 3 }),
   lf('base', sh[0], sh[1], wr[0], wr[1], w, -10),
-  lw(`M${sh[0] + (wr[0] - sh[0]) * 0.2} ${sh[1] + (wr[1] - sh[1]) * 0.2 + 6}L${sh[0] + (wr[0] - sh[0]) * 0.8} ${sh[1] + (wr[1] - sh[1]) * 0.8 + 6}`, 0.6),
+  lw(
+    `M${sh[0] + (wr[0] - sh[0]) * 0.2} ${sh[1] + (wr[1] - sh[1]) * 0.2 + 6}L${sh[0] + (wr[0] - sh[0]) * 0.8} ${sh[1] + (wr[1] - sh[1]) * 0.8 + 6}`,
+    0.6,
+  ),
 ];
 
 const lunspur = form({
@@ -63,13 +98,45 @@ const lunspur = form({
   pieces: [
     pc('feet', 'legFN', 1, ...leg(-34, -50, 32, 7), ...leg(6, -50, 32, 7)),
     px('tail', 'tail1', 2, down, tuft('base', [-76, -84], [-122, -100], 4, 30)),
-    px('body', 'body', 3, { ...down, belly: { fill: 'second', depth: 0.42 } }, el('base', -14, -84, 80, 52, -6)),
-    px('neck', 'head', 4, down, ...neck([[40, -104, 24], [54, -140, 17], [40, -168, 15], [50, -192, 15]])),
-    px('wing', 'wingN', 5, down, lf('base', 30, -104, -90, -80, 40, -6), ...feathers('second', [-50, -86], 170, 188, 3, 50, 16)),
-    px('spur', 'wingN', 6, { surface: 'glossy', role: 'hook' }, ...spur([40, -102], 28, 58, 12)),
+    px(
+      'body',
+      'body',
+      3,
+      { ...down, belly: { fill: 'second', depth: 0.42 } },
+      el('base', -14, -84, 80, 52, -6),
+    ),
+    px(
+      'neck',
+      'head',
+      4,
+      down,
+      ...neck([
+        [40, -104, 24],
+        [54, -140, 17],
+        [40, -168, 15],
+        [50, -192, 15],
+      ]),
+    ),
+    px(
+      'wing',
+      'wingN',
+      5,
+      down,
+      lf('base', 30, -104, -90, -80, 40, -6),
+      ...feathers('second', [-50, -86], 170, 188, 3, 50, 16),
+    ),
+    px('spur', 'wingN', 6, { surface: 'glossy', role: 'hook' }, ...spur([44, -104], 34, 76, 14)),
     px('head', 'head', 7, down, ...head(58, -202, 1.1)),
   ],
-  eyes: { style: 'gentle', at: [[56, -208], [70, -210]], size: 24, iris: 'extra' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [56, -208],
+      [70, -210],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
   head: [58, -202],
   mouth: [126, -196],
   center: [-10, -82],
@@ -95,14 +162,36 @@ const lunbrute = form({
       'body',
       4,
       { ...down, belly: { fill: 'second', depth: 0.44 } },
-      pa('base', 'M-74 -70C-90 -120 -40 -196 14 -200C58 -202 70 -160 62 -116C54 -74 30 -50 -14 -50C-46 -50 -66 -56 -74 -70Z'),
+      pa(
+        'base',
+        'M-74 -70C-90 -120 -40 -196 14 -200C58 -202 70 -160 62 -116C54 -74 30 -50 -14 -50C-46 -50 -66 -56 -74 -70Z',
+      ),
     ),
-    px('neck', 'head', 5, down, ...neck([[20, -184, 24], [-2, -222, 17], [8, -258, 15], [30, -272, 15]])),
+    px(
+      'neck',
+      'head',
+      5,
+      down,
+      ...neck([
+        [20, -184, 24],
+        [-2, -222, 17],
+        [8, -258, 15],
+        [30, -272, 15],
+      ]),
+    ),
     px('head', 'head', 6, down, ...head(40, -280, 1.05)),
     px('wingN', 'wingN', 7, down, ...wing([-12, -160], [64, -150], 40, 160, 210, 92)),
     px('spurN', 'wingN', 8, { surface: 'glossy', role: 'hook' }, ...spur([64, -150], -8, 36, 11)),
   ],
-  eyes: { style: 'stern', at: [[38, -286], [52, -288]], size: 25, iris: 'extra' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [38, -286],
+      [52, -288],
+    ],
+    size: 25,
+    iris: 'extra',
+  },
   head: [40, -280],
   mouth: [104, -274],
   center: [-6, -124],
@@ -127,22 +216,60 @@ const lunswell = form({
   cls: 'm',
   palette: swellPal,
   pieces: [
-    px('wingF', 'wingN', 1, down, lf('base', -30, -76, -120, -168, 60, -24), ...feathers('second', [-70, -130], 190, 240, 3, 56, 16)),
+    px(
+      'wingF',
+      'wingN',
+      1,
+      down,
+      lf('base', -30, -76, -120, -168, 60, -24),
+      ...feathers('second', [-70, -130], 190, 240, 3, 56, 16),
+    ),
     px('tail', 'tail1', 2, down, tuft('base', [-110, -46], [-150, -78], 3, 22)),
     px(
       'body',
       'body',
       3,
       { ...down, belly: { fill: 'second', depth: 0.36 } },
-      pa('base', 'M-130 -46C-120 -88 -40 -98 20 -92C66 -88 92 -66 90 -40C88 -20 60 -12 0 -12C-60 -12 -126 -20 -130 -46Z'),
+      pa(
+        'base',
+        'M-130 -46C-120 -88 -40 -98 20 -92C66 -88 92 -66 90 -40C88 -20 60 -12 0 -12C-60 -12 -126 -20 -130 -46Z',
+      ),
     ),
-    px('wingN', 'wingN', 4, down, lf('base', 14, -80, -96, -196, 72, -30), ...feathers('second', [-40, -170], 180, 236, 4, 76, 18, { shrink: 0.3, bend: 3 }), lw('M0 -100Q-40 -170 -80 -186', 0.6)),
-    px('spurN', 'wingN', 5, { surface: 'glossy', role: 'hook' }, ...spur([-88, -188], -24, 52, 12)),
-    px('neck', 'head', 6, down, ...neck([[60, -70, 22], [108, -84, 16], [112, -132, 14], [96, -168, 13], [110, -192, 13]])),
+    px(
+      'wingN',
+      'wingN',
+      4,
+      down,
+      lf('base', 14, -80, -96, -196, 72, -30),
+      ...feathers('second', [-40, -170], 180, 236, 4, 76, 18, { shrink: 0.3, bend: 3 }),
+      lw('M0 -100Q-40 -170 -80 -186', 0.6),
+    ),
+    px('spurN', 'wingN', 5, { surface: 'glossy', role: 'hook' }, ...spur([-90, -190], -58, 80, 17)),
+    px(
+      'neck',
+      'head',
+      6,
+      down,
+      ...neck([
+        [60, -70, 22],
+        [108, -84, 16],
+        [112, -132, 14],
+        [96, -168, 13],
+        [110, -192, 13],
+      ]),
+    ),
     px('head', 'head', 7, down, ...head(118, -196, 1)),
     pc('wake', 'root', 8, ...wake),
   ],
-  eyes: { style: 'oval', at: [[116, -202], [130, -204]], size: 26, iris: 'extra' },
+  eyes: {
+    style: 'oval',
+    at: [
+      [116, -202],
+      [130, -204],
+    ],
+    size: 26,
+    iris: 'extra',
+  },
   head: [118, -196],
   mouth: [180, -190],
   center: [-10, -60],
