@@ -27,15 +27,16 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | T3 Battle core, type chart | Done (PR #11) |
 | T4 Progression numbers | Done (PR #9) |
 | T5 UI foundations | Done (PRs #8, #15) |
-| T6 Overworld engine | Running (`claude/T6`) |
+| T6 Overworld engine | Done (PR #23) |
 | T7 Effects, field, doubles | Done (PR #19) |
 | T8 Kindrel life cycle | Done (PR #17) |
-| T9 Moves and learnsets | Running (`claude/T9`); Gate M1a as a named constant |
+| T9 Moves and learnsets | Done (PR #20); Gate M1a as a named constant |
 | T11 Art runtime and catalog | Running (`claude/T11`); Gate M4b as a named constant |
 | T12 Story | Part a done (PR #13); part b (bible) waits for M3 |
-| T10 Scaling, classes, Calls, teams | Running (`claude/T10`); Gate M5a: six classes as data |
+| T10 Scaling, classes, Calls, teams | Done (PR #24); Gate M5a: six classes as data |
 | T13 Battle features, AI interface, launcher | Running (`claude/T13`); Gates M1b, M1c: recommended defaults behind named switches |
-| T18 Browser harness | Running (`claude/T18`) |
+| T16 World systems | Running (`claude/T16`) |
+| T18 Browser harness | Done (PR #22): e2e CI job at three viewports |
 
 ## The plan
 
