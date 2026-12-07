@@ -52,7 +52,7 @@ const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim
 /** Ribbed elytra: a long wing case with a lit upper edge and two rib seams. */
 const elytron = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
   el('base', x, y, rx, ry, rot),
-  glowRim('second', x, y, rx, ry, 6, 205 + rot, 320 + rot),
+  glowRim('second', x, y, rx, ry, 8, 205 + rot, 320 + rot),
   lw(
     `M${r1(x + rx * 0.85)} ${r1(y - ry * 0.3)}Q${x} ${r1(y - ry * 0.5)} ${r1(x - rx * 0.9)} ${r1(y + ry * 0.1)}`,
     0.7,
@@ -193,7 +193,8 @@ const kandlit = form({
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a big pale-gold lantern tail glowing in a rayed halo of lamp-light',
-  dx: 6,
+  k: 0.93,
+  dx: 2,
 });
 
 /** A flight wing: a gold-lit membrane with two veins. */
@@ -233,7 +234,7 @@ const kandlewing = form({
             [-56, -4],
           ],
         ],
-        6.5,
+        8,
         false,
       ),
     ),
@@ -248,7 +249,7 @@ const kandlewing = form({
           [76, -144],
           [96, -164],
         ],
-        6,
+        7,
       ),
     ),
     px(
@@ -287,7 +288,7 @@ const kandlewing = form({
             [-50, -4],
           ],
         ],
-        7.5,
+        8.5,
         true,
       ),
     ),
@@ -301,7 +302,7 @@ const kandlewing = form({
           [96, -138],
           [118, -152],
         ],
-        6,
+        7,
       ),
     ),
   ],
@@ -317,8 +318,8 @@ const kandlewing = form({
   head: [82, -66],
   mouth: [104, -42],
   center: [-10, -80],
-  k: 0.9,
-  dx: 6,
+  k: 0.88,
+  dx: 4,
   motion: motion('bob', 'swoop', 0.5, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a larger pale-gold lantern in a wide rayed halo, under lifted wing cases and fanned gold-lit flight wings',
