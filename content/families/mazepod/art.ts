@@ -59,60 +59,30 @@ const antenna = (pts: XY[], r: number) =>
     ];
   });
 
-/** A thin wavy slime strand from (x, y) along `ang` degrees, tapering to a fine tip. */
-const strand = (x: number, y: number, ang: number, len: number, wave: number) => {
-  const t = (ang * Math.PI) / 180;
-  const ux = Math.cos(t);
-  const uy = Math.sin(t);
-  const at = (f: number, off: number, r: number): P3 => [
-    r1(x + ux * len * f - uy * off),
-    r1(y + uy * len * f + ux * off),
-    r,
-  ];
-  return pa(
-    'second',
-    tube([
-      at(0, 0, 5.1),
-      at(0.35, wave, 5.1),
-      at(0.7, -wave, 5.1),
-      at(0.92, 0, 5.05),
-      at(1.08, wave * 0.5, 2.5),
-    ]),
-  );
+/** A fan of sticky droplets from a papilla, arcing forward and down, shrinking as they fly. */
+const spray = (p: XY, a0: number, da: number): XY[] => {
+  const out: XY[] = [];
+  let d = 16;
+  for (let i = 0; i < 7; i++) {
+    const t = ((a0 + i * da) * Math.PI) / 180;
+    out.push([r1(p[0] + Math.cos(t) * d), r1(p[1] + Math.sin(t) * d)]);
+    d += 13 - i * 0.7;
+  }
+  return out;
 };
+const dropR = (i: number) => 8.4 - i * 0.45;
 
 /**
- * The slime-net jets: from two amber gland papillae beside the mouth, thin wavy strands spray
- * forward, crossed by a few threads into a loose net, with sticky droplets.
+ * The slime-net spray: from two amber gland papillae beside the mouth, two fans of sticky droplets
+ * arc forward and down, and one thin wavy thread joins a few of them into a net.
  */
-function jets(a: XY, b: XY, len: number) {
-  const fan: [XY, number, number][] = [
-    [a, -18, 6],
-    [a, 12, -6],
-    [b, 38, 6],
-    [b, 68, -5],
-  ];
-  const end = ([p, ang]: [XY, number, number], f: number): XY => [
-    r1(p[0] + Math.cos((ang * Math.PI) / 180) * len * f),
-    r1(p[1] + Math.sin((ang * Math.PI) / 180) * len * f),
-  ];
-  const c1 = [end(fan[0] as [XY, number, number], 0.62), end(fan[1] as [XY, number, number], 0.6)];
+function jets(a: XY, b: XY) {
+  const fa = spray(a, -4, 10);
+  const fb = spray(b, 22, 8);
+  const net = [fa[1], fb[3], fa[5]] as XY[];
   return [
-    ...fan.map(([p, ang, w]) => strand(p[0], p[1], ang, len, w)),
-    ...[c1].map(([p, q]) => {
-      const [px1, py1] = p as XY;
-      const [qx, qy] = q as XY;
-      return pa(
-        'second',
-        tube([
-          [px1, py1, 5.05],
-          [r1((px1 + qx) / 2 + 3), r1((py1 + qy) / 2), 5.05],
-          [qx, qy, 5.05],
-        ]),
-      );
-    }),
-    ...[fan[0], fan[3]].map((f) => sub(ci('second', ...end(f as [XY, number, number], 0.92), 8.5), 0.45)),
-    sub(ci('second', ...end(fan[1] as [XY, number, number], 0.35), 7.5), 0.45),
+    pa('second', tube(net.map(([x, y], i): P3 => [x, y + (i % 2 ? 3 : -3), 6]))),
+    ...[...fa, ...fb].map(([x, y], i) => sub(ci('second', x, y, dropR(i % 7)), 0.45)),
     sub(ci('accent', a[0], a[1], 11), 0.5),
     sub(ci('accent', b[0], b[1], 11), 0.5),
   ];
@@ -168,7 +138,6 @@ interface Worm {
   head: [number, number, number];
   near: number[];
   far: number[];
-  jet: number;
   maze?: [number, number, number];
   lace?: [XY[], [number, number, number][]];
 }
@@ -249,7 +218,7 @@ function worm(o: Worm) {
         'jaw',
         6,
         { surface: 'gel', role: 'hook' },
-        ...jets([hx + hr * 1.0, hy + hr * 0.15], [hx + hr * 0.75, hy + hr * 0.75], o.jet),
+        ...jets([hx + hr * 1.0, hy + hr * 0.15], [hx + hr * 0.75, hy + hr * 0.75]),
       ),
     ],
     eyes: {
@@ -291,7 +260,6 @@ export default {
       head: [34, -112, 28],
       near: [-96, -70, -44, -18, 6],
       far: [-83, -57, -31, -5, 16],
-      jet: 57,
     }),
     worm({
       id: 'mazeweaver',
@@ -310,7 +278,6 @@ export default {
       head: [34, -144, 28],
       near: [-84, -60, -36, -12, 10],
       far: [-72, -48, -24, 0, 20],
-      jet: 57,
       maze: [-80, 12, -94],
       lace: [
         [

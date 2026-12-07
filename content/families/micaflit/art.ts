@@ -1,19 +1,5 @@
 import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lf,
-  motion,
-  muzzle,
-  pa,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, claws, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'micaflit';
 /** Pale sky-slate fur, silver mica, amber eyes and bronze glints, granite grey. */
@@ -34,40 +20,42 @@ const granite = (seed: number): MarkingSpec => ({
 });
 
 /**
- * A membrane through `pts` (closed); the edges from index `from` to `to` sag towards (cx, cy) by
- * `sag` in scallops. Mica flakes (angular silver sheets with a fine seam) sit along the scalloped
- * edges, `per` to a scallop, tilted with the edge.
+ * A glide membrane stretched between limb anchors (closed). Each edge i (anchor i to i + 1) sags
+ * towards `inside` by `sags[i]` of its length as one concave curve (0: a straight attachment line,
+ * hidden under the body). Mica flakes hang along the sagging edges, `per` to an edge.
  */
 function membrane(
   pts: XY[],
-  from: number,
-  to: number,
-  sag: number,
+  sags: number[],
+  inside: XY,
   per: number,
   size: number,
   fill: 'base' | 'extra' = 'base',
 ): Prim[] {
-  const [cx, cy] = [0, -112];
   let d = `M${pts[0]?.[0]} ${pts[0]?.[1]}`;
   const fl: Prim[] = [];
-  for (let i = 1; i < pts.length; i++) {
-    const [x, y] = pts[i] as XY;
-    const [x0, y0] = pts[i - 1] as XY;
-    if (i > from && i <= to) {
-      const mx = (x + x0) / 2;
-      const my = (y + y0) / 2;
-      const k = sag / Math.hypot(mx - cx, my - cy);
-      const qx = mx - (mx - cx) * k;
-      const qy = my - (my - cy) * k;
-      d += `Q${r(qx)} ${r(qy)} ${x} ${y}`;
-      for (let j = 0; j < per; j++) {
-        const t = (j + 0.5) / per;
-        const bx = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * qx + t * t * x;
-        const by = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * qy + t * t * y;
-        const a = (Math.atan2(y - y0, x - x0) * 180) / Math.PI + (j % 2 ? 14 : -10);
-        fl.push(flake(bx, by, size * (j % 2 ? 0.85 : 1), a));
-      }
-    } else d += `L${x} ${y}`;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i] as XY;
+    const [x, y] = pts[(i + 1) % pts.length] as XY;
+    const sg = sags[i] ?? 0;
+    if (sg <= 0) {
+      d += `L${x} ${y}`;
+      continue;
+    }
+    const mx = (x + x0) / 2;
+    const my = (y + y0) / 2;
+    const len = Math.hypot(x - x0, y - y0);
+    const k = (2 * sg * len) / Math.hypot(inside[0] - mx, inside[1] - my);
+    const qx = mx + (inside[0] - mx) * k;
+    const qy = my + (inside[1] - my) * k;
+    d += `Q${r(qx)} ${r(qy)} ${x} ${y}`;
+    for (let j = 0; j < per; j++) {
+      const t = (j + 0.6) / (per + 0.2);
+      const bx = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * qx + t * t * x;
+      const by = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * qy + t * t * y;
+      const a = (Math.atan2(y - y0, x - x0) * 180) / Math.PI + (j % 2 ? 16 : -12);
+      fl.push(flake(bx, by, size * (j % 2 ? 0.85 : 1), a));
+    }
   }
   return [pa(fill, `${d}Z`), ...fl];
 }
@@ -90,22 +78,98 @@ const reach = (a: XY, b: XY, t: number, clawAng: number): Prim[] => [
   ...claws('extra', [b, [b[0] - 4, b[1] + 4]], 10, clawAng, 0.4),
 ];
 
-/** The head: a round skull, short tapering muzzle with a dark nose, small round ears, cheek fluff. */
+/** The head: an oval skull, a long narrow tapering muzzle with a dark nose, small round ears. */
 const head = (x: number, y: number, s: number, z: number) =>
   px(
     'head',
     'head',
     z,
     fur,
-    ci('base', x, y, s),
-    ...muzzle('second', r(x + s * 0.82), r(y + s * 0.3), r(s * 0.42), r(s * 0.3), { nose: 'extra', rot: 8 }),
+    el('base', x, y, s * 1.05, s * 0.9, 6),
     sub(
-      tuft('second', [r(x - s * 0.2), r(y + s * 0.62)], [r(x - s * 0.5), r(y + s * 1.05)], 3, r(s * 0.7)),
+      ca(
+        'second',
+        r(x + s * 0.5),
+        r(y + s * 0.35),
+        r(x + s * 1.45),
+        r(y + s * 0.55),
+        r(s * 0.36),
+        r(s * 0.2),
+      ),
+      0.5,
+    ),
+    sub(el('extra', r(x + s * 1.5), r(y + s * 0.48), 6, 5.5), 0.4),
+    lw(
+      `M${r(x + s * 1.35)} ${r(y + s * 0.68)}Q${r(x + s * 1.0)} ${r(y + s * 0.75)} ${r(x + s * 0.7)} ${r(y + s * 0.62)}`,
+      0.8,
+    ),
+    sub(
+      tuft('second', [r(x - s * 0.3), r(y + s * 0.6)], [r(x - s * 0.6), r(y + s * 1.0)], 3, r(s * 0.7)),
       0.45,
     ),
-    lf('base', r(x - s * 0.35), r(y - s * 0.75), r(x - s * 0.55), r(y - s * 1.2), r(s * 0.66), -2),
-    sub(lf('second', r(x - s * 0.38), r(y - s * 0.82), r(x - s * 0.52), r(y - s * 1.1), r(s * 0.4), -2), 0.4),
+    lf('base', r(x - s * 0.5), r(y - s * 0.7), r(x - s * 0.72), r(y - s * 1.1), r(s * 0.6), -2),
+    sub(
+      lf('second', r(x - s * 0.53), r(y - s * 0.77), r(x - s * 0.68), r(y - s * 1.0), r(s * 0.36), -2),
+      0.4,
+    ),
   );
+
+/**
+ * One glider: the far membrane peeking above the back, the near membrane hanging between wrist,
+ * ankle and tail tip, the limbs spread at its corners, the body and head on top.
+ */
+function glider(o: {
+  near: XY[];
+  nearSag: number[];
+  far: XY[];
+  farSag: number[];
+  per: number;
+  size: number;
+  body: [number, number, number, number];
+  extra?: ReturnType<typeof px>[];
+}) {
+  const [bx, by, brx, bry] = o.body;
+  const inside: XY = [bx, by];
+  const [nNeck, nWrist, nAnkle, nTail] = o.near as [XY, XY, XY, XY];
+  const [, fWrist, fAnkle] = o.far as [XY, XY, XY];
+  return [
+    px(
+      'wingF',
+      'wingF',
+      1,
+      fur,
+      ...membrane(o.far, o.farSag, [bx, by + 20], Math.max(1, o.per - 1), o.size * 0.85, 'extra'),
+      ...reach([bx + brx * 0.6, by - bry * 0.6], fWrist, 8, -60),
+      ...reach([bx - brx * 0.6, by - bry * 0.5], fAnkle, 8, -130),
+    ),
+    px(
+      'wing',
+      'wingN',
+      2,
+      { ...fur, role: 'hook' },
+      ...membrane(o.near, o.nearSag, inside, o.per, o.size),
+      lw(
+        `M${r(bx - brx * 0.8)} ${r(by + 4)}Q${r((bx - brx + nTail[0]) / 2)} ${r(by + 8)} ${nTail[0] + 8} ${nTail[1]}`,
+        0.8,
+      ),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.3 }, marking: granite(4) },
+      el('base', bx, by, brx, bry, -8),
+    ),
+    pc(
+      'limbs',
+      'legBN',
+      4,
+      ...reach([nNeck[0] - 8, nNeck[1] + 2], nWrist, 9, 40),
+      ...reach([bx - brx * 0.55, by + bry * 0.3], nAnkle, 10, 120),
+    ),
+    ...(o.extra ?? []),
+  ];
+}
 
 const micaflit = form({
   id: 'micaflit',
@@ -114,78 +178,43 @@ const micaflit = form({
   cls: 's',
   palette,
   batch: 'P09',
-  pieces: [
-    px(
-      'wingF',
-      'wingF',
-      1,
-      fur,
-      ...membrane(
-        [
-          [40, -138],
-          [62, -214],
-          [-76, -198],
-          [-122, -118],
-          [-46, -118],
-        ],
-        1,
-        3,
-        30,
-        2,
-        13,
-        'extra',
-      ),
-      ...reach([30, -130], [62, -214], 8, -80),
-      ...reach([-40, -120], [-76, -198], 8, -120),
-    ),
-    px(
-      'wing',
-      'wingN',
-      2,
-      { ...fur, role: 'hook' },
-      ...membrane(
-        [
-          [44, -112],
-          [100, -30],
-          [-52, -20],
-          [-122, -118],
-          [-30, -100],
-        ],
-        1,
-        3,
-        40,
-        2,
-        14,
-      ),
-      ...reach([34, -110], [100, -30], 9, 60),
-      ...reach([-36, -104], [-52, -20], 9, 100),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.3 }, marking: granite(4) },
-      el('base', -4, -116, 54, 30, -14),
-      sub(tuft('base', [28, -136], [10, -150], 3, 26), 0.45),
-    ),
-    head(66, -136, 31, 5),
-  ],
+  pieces: glider({
+    near: [
+      [52, -112],
+      [104, -44],
+      [-58, -26],
+      [-124, -92],
+      [-40, -104],
+    ],
+    nearSag: [0.1, 0.2, 0.16, 0.08, 0],
+    far: [
+      [36, -130],
+      [76, -186],
+      [-74, -180],
+      [-40, -126],
+    ],
+    farSag: [0.06, 0.26, 0.06, 0],
+    per: 2,
+    size: 13,
+    body: [-4, -114, 52, 26],
+    extra: [head(66, -132, 28, 5)],
+  }),
   eyes: {
     style: 'round',
     at: [
-      [66, -142],
-      [89, -142],
+      [72, -140],
+      [92, -140],
     ],
-    size: 32,
+    size: 30,
     iris: 'accent',
   },
-  head: [66, -136],
-  mouth: [94, -124],
-  center: [-4, -116],
+  head: [66, -132],
+  mouth: [102, -116],
+  center: [-4, -114],
   dx: 6,
   motion: mo,
   anatomy: ['wings', 'jaws', 'floating', 'claws', 'tail'],
-  hook: 'a furred kite membrane from neck to tail tip, its edges flaking into silver mica sheets',
+  hook: 'a furred membrane hanging between wrist, ankle and tail tip, its scalloped edges flaking into silver mica sheets',
 });
 
 /** Stone shoulder plates: overlapping granite scales over the shoulder, each with a seam. */
@@ -214,79 +243,47 @@ const micaglide = form({
   cls: 'm',
   palette,
   batch: 'P09',
-  pieces: [
-    px(
-      'wingF',
-      'wingF',
-      1,
-      fur,
-      ...membrane(
-        [
-          [40, -140],
-          [100, -200],
-          [-96, -204],
-          [-128, -116],
-          [-46, -120],
-        ],
-        1,
-        3,
-        30,
-        3,
-        12,
-        'extra',
-      ),
-      ...reach([30, -132], [100, -200], 8, -50),
-      ...reach([-40, -122], [-96, -204], 8, -120),
-    ),
-    px(
-      'wing',
-      'wingN',
-      2,
-      { ...fur, role: 'hook' },
-      ...membrane(
-        [
-          [44, -112],
-          [114, -66],
-          [-72, -40],
-          [-128, -116],
-          [-30, -100],
-        ],
-        1,
-        3,
-        38,
-        3,
-        13,
-      ),
-      ...reach([34, -110], [114, -66], 10, 40),
-      ...reach([-36, -104], [-72, -40], 10, 110),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.3 }, marking: granite(7) },
-      el('base', -6, -118, 58, 32, -14),
-    ),
-    px('plates', 'body', 4, { surface: 'stone', role: 'feature' }, ...plates(24, -146)),
-    head(68, -142, 33, 5),
-  ],
+  pieces: glider({
+    near: [
+      [56, -114],
+      [112, -40],
+      [-66, -22],
+      [-130, -86],
+      [-44, -104],
+    ],
+    nearSag: [0.1, 0.2, 0.16, 0.08, 0],
+    far: [
+      [38, -134],
+      [86, -198],
+      [-88, -194],
+      [-44, -128],
+    ],
+    farSag: [0.06, 0.26, 0.06, 0],
+    per: 3,
+    size: 12,
+    body: [-6, -116, 56, 28],
+    extra: [
+      px('plates', 'body', 4, { surface: 'stone', role: 'feature' }, ...plates(22, -138)),
+      head(70, -134, 30, 5),
+    ],
+  }),
   eyes: {
     style: 'round',
     at: [
-      [68, -148],
-      [93, -148],
+      [76, -142],
+      [97, -142],
     ],
-    size: 33,
+    size: 31,
     iris: 'accent',
   },
-  head: [68, -142],
-  mouth: [98, -128],
-  center: [-6, -118],
+  head: [70, -134],
+  mouth: [108, -118],
+  center: [-6, -116],
   k: 0.94,
   dx: 2,
   motion: motion('hover', 'swoop', 0.4, 0.04),
   anatomy: ['wings', 'jaws', 'floating', 'claws', 'tail'],
-  hook: 'a broad kite membrane fringed all along with silver mica flakes, below stone-plated shoulders',
+  hook: 'a broad membrane slung between spread limbs, fringed all along with silver mica flakes, below stone-plated shoulders',
 });
 
 export default {

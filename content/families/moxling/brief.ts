@@ -24,10 +24,10 @@ export const brief: FamilyBrief = {
     dragon:
       'a spiny nuchal crest, rib struts through the wing membranes, rust wing bars, curved horns and a stepped head crest',
   },
-  hook: 'rib-strutted skin wings plus a bright yellow throat dewlap',
+  hook: 'rib-strutted skin wings plus a broad yellow throat fan (dewlap)',
   anchors: [
     'plain sage hide with a cream belly',
-    'a long pointed yellow throat dewlap',
+    'a broad yellow throat fan (dewlap) with a rust rim and cartilage ribs',
     'cream rib wings with rust bars and visible rib struts',
   ],
   eyes: 'keen with yellow irises; a long lizard mouth line',

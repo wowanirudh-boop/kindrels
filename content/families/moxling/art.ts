@@ -7,6 +7,7 @@ import {
   limb,
   ln,
   lw,
+  mk,
   motion,
   pa,
   po,
@@ -64,14 +65,31 @@ function ribWing(root: XY, a0: number, a1: number, n: number, len: number, spar 
   ];
 }
 
-/** A pointed yellow dewlap hanging from the throat at (x, y), `h` long, with two fold lines. */
-const dewlap = (x: number, y: number, h: number, w: number) => [
-  pa(
-    'accent',
-    `M${x - w * 0.5} ${y}Q${x - w * 0.5} ${y + h * 0.6} ${x + w * 0.3} ${y + h}Q${x + w * 0.7} ${y + h * 0.45} ${x + w * 0.7} ${y - 2}Z`,
-  ),
-  lw(`M${x} ${y + 4}Q${x + w * 0.05} ${y + h * 0.5} ${x + w * 0.28} ${y + h * 0.86}`, 0.6),
-];
+/**
+ * A throat fan (dewlap) attached along the whole throat from the chin `c` to the neck base `n`,
+ * spread forward and down by `drop`: a rust rim around the yellow fan, with radial cartilage ribs.
+ */
+const dewlap = (c: XY, n: XY, drop: number, rib = [0.15, 0.4, 0.62, 0.85]) => {
+  const m: XY = [(c[0] + n[0]) / 2, (c[1] + n[1]) / 2];
+  const fan = (k: number, f: 'accent' | 'extra') => {
+    const C: XY = [m[0] + (c[0] - m[0]) * k, m[1] + (c[1] - m[1]) * k];
+    const N: XY = [m[0] + (n[0] - m[0]) * k, m[1] + (n[1] - m[1]) * k];
+    const A: XY = [m[0] + drop * 0.25 * k, m[1] + drop * k];
+    return pa(
+      f,
+      `M${R(C[0])} ${R(C[1])}Q${R(C[0] + drop * 0.25 * k)} ${R(C[1] + drop * 0.75 * k)} ${R(A[0])} ${R(A[1])}Q${R(N[0] - drop * 0.05)} ${R(N[1] + drop * 0.8 * k)} ${R(N[0])} ${R(N[1])}Z`,
+    );
+  };
+  const ribs = rib.map((t) => {
+    const sn = Math.sin(Math.PI * t);
+    const e: XY = [
+      c[0] + (n[0] - c[0]) * t + drop * 0.25 * sn,
+      c[1] + (n[1] - c[1]) * t + drop * (0.5 + 0.38 * sn),
+    ];
+    return lw(`M${R(m[0])} ${R(m[1] + 2)}L${R(e[0])} ${R(e[1])}`, 0.6);
+  });
+  return [fan(1, 'extra'), mk(fan(0.84, 'accent')), ...ribs];
+};
 
 /** A row of small spines (nuchal crest) along a back line from a to b. */
 const spines = (a: XY, b: XY, n: number, h: number, d = 8) => {
@@ -156,7 +174,7 @@ const moxling = form({
       ...leg([-38, -48], [-16, -30], [-32, -12], 13),
     ),
     px('head', 'head', 5, {}, ...head(62, -116, 30)),
-    px('dewlap', 'head', 6, { role: 'hook' }, ...dewlap(74, -96, 56, 24)),
+    px('dewlap', 'head', 6, { role: 'hook' }, ...dewlap([96, -104], [34, -84], 46)),
   ],
   eyes: {
     style: 'keen',
@@ -173,7 +191,7 @@ const moxling = form({
   dy: -1,
   motion: motion('breathe', 'swoop', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a small push-up lizard flashing a long yellow dewlap, rib frills folded along its flanks',
+  hook: 'a small push-up lizard flashing a broad yellow throat fan, rib frills folded along its flanks',
 });
 
 const moxiglide = form({
@@ -226,7 +244,7 @@ const moxiglide = form({
       ...leg([-40, -56], [-16, -36], [-32, -12], 14),
     ),
     px('head', 'head', 6, {}, ...head(80, -144, 30)),
-    px('dewlap', 'head', 7, {}, ...dewlap(92, -124, 56, 24)),
+    px('dewlap', 'head', 7, {}, ...dewlap([112, -132], [48, -100], 44)),
     px(
       'wing',
       'wingN',
@@ -283,8 +301,6 @@ const crown = (x: number, y: number, s: number) => [
     ),
     0.5,
   ),
-  lw(`M${R(x - s * 0.2)} ${R(y - s * 1.0)}l${R(s * 0.3)} ${R(s * 0.06)}`, 0.6),
-  lw(`M${R(x - s * 0.55)} ${R(y - s * 1.35)}l${R(s * 0.16)} ${R(s * 0.2)}`, 0.6),
 ];
 
 const moxidrake = form({
@@ -318,7 +334,6 @@ const moxidrake = form({
           [-130, -8, 6],
         ]),
       ),
-      spines([-104, -60], [-60, -100], 3, 12, 13),
     ),
     px(
       'body',
@@ -326,8 +341,9 @@ const moxidrake = form({
       3,
       { belly: { fill: 'second', depth: 0.34 } },
       el('base', -6, -98, 72, 38, -10),
-      pa('base', 'M22 -128Q58 -150 74 -196L102 -182Q86 -136 52 -94Z'),
-      spines([-40, -132], [72, -200], 8, 13, 13),
+      pa('base', 'M18 -130Q60 -156 80 -214L110 -200Q92 -140 54 -92Z'),
+      sub(el('base', 38, -112, 40, 46, -20), 0.5),
+      spines([-40, -132], [78, -218], 8, 13, 13),
     ),
     px(
       'legs',
@@ -337,9 +353,9 @@ const moxidrake = form({
       ...leg([52, -106], [66, -60], [68, -14], 16),
       ...leg([-46, -78], [-16, -52], [-34, -14], 19),
     ),
-    px('crest', 'head', 6, { role: 'feature' }, ...crown(84, -214, 34)),
-    px('head', 'head', 7, {}, ...head(96, -206, 32)),
-    px('dewlap', 'head', 8, {}, ...dewlap(108, -186, 60, 26)),
+    px('crest', 'head', 6, { role: 'feature' }, ...crown(92, -234, 34)),
+    px('head', 'head', 7, {}, ...head(104, -226, 32)),
+    px('dewlap', 'head', 8, {}, ...dewlap([134, -212], [64, -150], 52, [0.2, 0.5, 0.8])),
     px(
       'wing',
       'wingN',
@@ -351,14 +367,14 @@ const moxidrake = form({
   eyes: {
     style: 'keen',
     at: [
-      [92, -216],
-      [112, -217],
+      [100, -236],
+      [120, -237],
     ],
     size: 23.5,
     iris: 'accent',
   },
-  head: [96, -206],
-  mouth: [144, -198],
+  head: [104, -226],
+  mouth: [152, -218],
   center: [-6, -98],
   k: 0.79,
   dx: 3,
