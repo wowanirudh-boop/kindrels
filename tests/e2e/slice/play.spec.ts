@@ -138,9 +138,9 @@ async function battle(page: Page): Promise<void> {
 test('new game → chapter 0 → Tidewater → the first partner', async ({ page }, info) => {
   test.setTimeout(120_000);
   const errors = await open(page, '&seed=1&start=campus,33,11&book=1');
-  await chapter0ToPartner(page, 'dropod');
+  await chapter0ToPartner(page, 'dripseed');
   const s = await play(page);
-  expect(s?.party.map((k) => k.formId)).toEqual(['dropod']);
+  expect(s?.party.map((k) => k.formId)).toEqual(['dripseed']);
   expect(s?.party[0]?.level).toBe(5);
   await info.attach(`partner-${info.project.name}.png`, {
     body: await page.screenshot(),

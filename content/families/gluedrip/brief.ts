@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Danger list: a purple sludge blob. The body is a crimson bug with legs and a beak; violet is only the venom drip.',
-    'Roster: mantids (Galvantis) raise forelegs too; this one has no folding blades, only resin-glob feet, a curved beak and a round banded abdomen.',
+    'Roster: mantids (Gaunstrike) raise forelegs too; this one has no folding blades, only resin-glob feet, a curved beak and a round banded abdomen.',
     'Archetypes avoided: a red ladybird; a praying mantis.',
   ],
   nameNotes:

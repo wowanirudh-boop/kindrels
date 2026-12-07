@@ -85,7 +85,7 @@ export const FORM_NAMES: Readonly<Record<string, string>> = {
   brimboil: 'Brimboil',
   curlguard: 'Curlguard',
   platefist: 'Platefist',
-  dropod: 'Dropod',
+  dripseed: 'Dripseed',
   stiltsprout: 'Stiltsprout',
   mangrovern: 'Mangrovern',
   echolet: 'Echolet',
@@ -105,8 +105,8 @@ export const FORM_NAMES: Readonly<Record<string, string>> = {
   pennantom: 'Pennantom',
   sandsift: 'Sandsift',
   duneloop: 'Duneloop',
-  starwinder: 'Starwinder',
-  shagling: 'Shagling',
+  starcoil: 'Starcoil',
+  slateling: 'Slateling',
   ledgehorn: 'Ledgehorn',
   tierback: 'Tierback',
   zapsand: 'Zapsand',
@@ -126,7 +126,7 @@ const FORM_TYPES: Readonly<Record<string, readonly TypeId[]>> = {
   hushfang: ['dark'],
   seedroller: ['bug', 'grass'],
   vaultmanta: ['dragon', 'air'],
-  dropod: ['grass'],
+  dripseed: ['grass'],
   kiteray: ['dragon'],
 };
 

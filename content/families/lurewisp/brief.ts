@@ -69,7 +69,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dropod line (seedling on root legs); Lurewisp keeps red hairs and dew beads and never walks on root legs.',
+    'Roster: Dripseed line (seedling on root legs); Lurewisp keeps red hairs and dew beads and never walks on root legs.',
     'Archetypes avoided: a flytrap with a toothed jaw mouth; a bulb plant with a flower on its back; a ghost lantern with a flame.',
     'The hook is the dew-tipped hairs, never jaws: the face stays gentle.',
   ],

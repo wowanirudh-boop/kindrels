@@ -28,15 +28,15 @@ To regenerate, run `node tools/art-review/run.mjs packet x planning/art-review/p
 
 | Family | Plan | v3 changes |
 |---|---|---|
-| Shagling → Ledgehorn → Tierback | ungulate | Jointed legs (haunch, cannon bone, hoof with a seam), wool curls, forelocks, a separate muzzle with a nose, cream beards on the later stages, seams under each ridge step, horn growth rings. |
+| Slateling → Ledgehorn → Tierback | ungulate | Jointed legs (haunch, cannon bone, hoof with a seam), wool curls, forelocks, a separate muzzle with a nose, cream beards on the later stages, seams under each ridge step, horn growth rings. |
 | Curlguard → Platefist | biped | Pangolin scales as shingled rows instead of one patterned mass; forearms with scalloped seams, cream palms and three curved claws; a separate muzzle; clawed feet. |
 | Puffwick → Beaconbill | avian | Layered wing feathers and tail feathers, webbed feet with toe seams, bill seams and a gape rosette. |
-| Sandsift → Duneloop → Starwinder | serpent | A cream belly band with scute lines along the whole body, a jaw with a mouth line; the brow plate is gone. Still the lightest family (28–35 shapes). |
+| Sandsift → Duneloop → Starcoil | serpent | A cream belly band with scute lines along the whole body, a jaw with a mouth line; the brow plate is gone. Still the lightest family (28–35 shapes). |
 | Narwee → Spirewhal | swimmer | Flipper seams, throat grooves, tusk rings, faceted ice spire, a fluke with a centre seam. The melon patch is gone. |
 | Nutgrub → Seedroller → Grovescarab | insect | **Reworked.** Nutgrub is a segmented grub with prolegs, small jointed legs and mandibles holding a capped nut. Seedroller and Grovescarab get jointed legs with tarsal hooks, a pronotum, antennae and a ringed horn; the seed and leaf get a cap and midrib. |
 | Brimbub → Brimboil | blob | **Reworked.** A flame with a hot core, inner bubbles, arms with finger nubs, more flame tongues on Brimboil. The drips are gone (they read as pegs). |
 | Raggard → Pennantom | floater | **Redesigned** (see below). |
-| Dropod → Stiltsprout → Mangrovern | plant | **Redesigned** (see below). |
+| Dripseed → Stiltsprout → Mangrovern | plant | **Redesigned** (see below). |
 | Zapsand → Glasstorm | mineral | **Redesigned** (see below). |
 | Kiteray → Raydrake → Vaultmanta | ray | Horn ridges, a tail fin, a ray head with a jaw, fin rays and a coral wing edge. Raydrake's body path now flows into the neck (the stuck-on neck is fixed) and its legs are jointed. |
 | Echolet → Choirwing \| Hushfang | chiropter | Membranes with finger bones and a thumb claw, muzzles, head tufts. **Hushfang reworked:** it walks on its folded wings with the elbows raised high, smaller swept-back ears, clawed limbs, a mask and fangs. |
@@ -45,17 +45,17 @@ To regenerate, run `node tools/art-review/run.mjs packet x planning/art-review/p
 
 - **Raggard → Pennantom.** v2: a flag with a face (a stripe, a tattered hem, eyes on the cloth). v3: a ghost stoat whose back half *is* the tattered pennant it haunts: a furred head with a cheek ruff, ears and a muzzle, two forepaws, the indigo stripe and white hoist on the cloth. Pennantom is a long ghost marten streaming into a swallow-tailed banner with sky-blue streamers. Concept kept: a lost pennant that drifts as a ghost.
 - **Zapsand → Glasstorm.** v2: a sandstone brick on stub legs with a glass bolt. v3: Zapsand is a low sandstone lizard (plated back with strata, a jaw, a tail, clawed legs) with one forked glass tube growing from its back. Glasstorm stands up into a heavy-shouldered stone beast with long clawed arms, carrying a three-branch glass storm tree with a spark. Concept kept: lightning frozen into glass in desert sand.
-- **Dropod → Stiltsprout.** v2: a pod with a face on root nubs, then the pod on three stilts. v3: Dropod is a seedling creature (pod body, leafy head, a leaf arm, two root legs with rootlets, its brown propagule tip as a tail). Stiltsprout is a sprout on three jointed stilt roots with a neck and a leaf wing, wet to the teal waterline. Mangrovern keeps its v2 shape with bark seams, a bark brow, a moss beard, a layered leaf crown and rootlets.
+- **Dripseed → Stiltsprout.** v2: a pod with a face on root nubs, then the pod on three stilts. v3: Dripseed is a seedling creature (pod body, leafy head, a leaf arm, two root legs with rootlets, its brown propagule tip as a tail). Stiltsprout is a sprout on three jointed stilt roots with a neck and a leaf wing, wet to the teal waterline. Mangrovern keeps its v2 shape with bark seams, a bark brow, a moss beard, a layered leaf crown and rootlets.
 
 ## Gates
 
-**Gate 0 (briefs).** Raggard (v4), Zapsand (v4), Dropod (v3) and Echolet (v3) briefs are updated for the redesigns: concept, hook, anchors, stage changes, anatomy (Zapsand adds `jaws`, `tail`, `claws`; Glasstorm `jaws`, `hands`, `claws`; Dropod `tail`, `hands`; Stiltsprout `hands`). Every art module's `provenance.briefVersion` now equals its brief's version.
+**Gate 0 (briefs).** Raggard (v4), Zapsand (v4), Dripseed (v3) and Echolet (v3) briefs are updated for the redesigns: concept, hook, anchors, stage changes, anatomy (Zapsand adds `jaws`, `tail`, `claws`; Glasstorm `jaws`, `hands`, `claws`; Dripseed `tail`, `hands`; Stiltsprout `hands`). Every art module's `provenance.briefVersion` now equals its brief's version.
 
 **Gate 1 (silhouette).** All 30 forms and 32 yardsticks pass lint v3 with no errors; every hook adds ≥ 2% of the 64 px silhouette; stage IoU ≤ 0.85 everywhere; the roster look-alike check flags nothing. The blind check by a fresh session was **not run**.
 
 | Family | Stage-to-stage overlap |
 |---|---|
-| Shagling | 47% · 61% · 56% |
+| Slateling | 47% · 61% · 56% |
 | Curlguard | 54% |
 | Puffwick | 54% |
 | Sandsift | 60% · 40% · 36% |
@@ -63,7 +63,7 @@ To regenerate, run `node tools/art-review/run.mjs packet x planning/art-review/p
 | Nutgrub | 45% · 41% · 59% |
 | Brimbub | 73% |
 | Raggard | 63% |
-| Dropod | 30% · 39% · 34% |
+| Dripseed | 30% · 39% · 34% |
 | Zapsand | 35% |
 | Kiteray | 49% · 59% · 55% |
 | Echolet | 51% · 51% · 46% |
@@ -92,14 +92,14 @@ Card renders per form (primitives, interior lines, marks, shapes, colours, gradi
 
 Yardsticks: primitives median 10 (max 29), shapes median 31 (max 77).
 
-Source size of each family's `art.ts`: 4.3–8.2 KB (narwee 4.3 … shagling 8.2). The 8 KB source budget is raised to 10 KB; it is reported, not linted.
+Source size of each family's `art.ts`: 4.3–8.2 KB (narwee 4.3 … slateling 8.2). The 8 KB source budget is raised to 10 KB; it is reported, not linted.
 
 Bake budget: see the PR (measured in Chromium with `node src/game/art/kindrel/kindrel.e2e.mjs`).
 
 ## Judgment beside the MVP (160 px and 180 px)
 
 Looked at in `mvp-compare.png`, `contact-sheet.png` and `size-compare.png`:
-- **Equal or close:** Ledgehorn beside Banditail, Beaconbill beside Rimeplume, Grovescarab beside Crucibeetle, Echolet beside Prickit, Glasstorm beside Settmaul, Dropod beside Budkit. Outline weight now matches; v3 has comparable part structure (jointed legs, paws, claws, muzzles) and is cleaner at 48–64 px.
+- **Equal or close:** Ledgehorn beside Banditail, Beaconbill beside Rimeplume, Grovescarab beside Crucibeetle, Echolet beside Prickit, Glasstorm beside Settmaul, Dripseed beside Budkit. Outline weight now matches; v3 has comparable part structure (jointed legs, paws, claws, muzzles) and is cleaner at 48–64 px.
 - **Not equal:** the MVP still has more surface texture at 180 px (Crucibeetle's lava cracks and heat lines, Banditail's ringed tail), and more opacity effects, which v3 caps on purpose. The serpents (28–35 shapes), Narwee and Kiteray remain plainer than the MVP at 180 px. Raggard's cloth half is still boxy beside Shadepup. Hushfang's silhouette is better (wings as forelegs) but still lumpy, with a peak where the elbows meet.
 - **Yardsticks** got automatic paws and hand detail on ray, moth and mantid only; they are grey references, not finished creatures.
 

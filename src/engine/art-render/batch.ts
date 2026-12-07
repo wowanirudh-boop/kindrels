@@ -122,7 +122,7 @@ export const PLAN_SHARE_WARN_FROM = 50;
  * Two families on the same plan whose stage-1 silhouettes overlap by more than this IoU warn as
  * look-alikes. Measured on pilot A v2 (64 px grid): forms against their own plan's yardstick score
  * 0.31–0.72; pairs from different families that read as clearly different creatures reach 0.75
- * (curlguard/hushfang, shagling/hushfang); the closest yardstick pair (heavy/shelled) is 0.80. A
+ * (curlguard/hushfang, slateling/hushfang); the closest yardstick pair (heavy/shelled) is 0.80. A
  * same-plan pair above 0.80 is therefore closer than any pair we accept as distinct today. One
  * family's stages may overlap up to 0.85 (the stage IoU rule), a looser limit for a looser case.
  */

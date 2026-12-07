@@ -89,7 +89,7 @@ export const SLICE_GAME_VERSION = '0.0.1-slice';
 /** Where a new game starts: the campus green, facing the travel desk. */
 export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
 /** The starters offered (stage-1 stand-ins of three types, one per classic role). */
-export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dropod', 'puffwick'] as FormId[];
+export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
 export const STARTER_LEVEL = 5;
 /** What a new game's bag holds (placeholder amounts; the shop screens are T20's). */
 export const STARTING_ITEMS: Readonly<Record<string, number>> = {

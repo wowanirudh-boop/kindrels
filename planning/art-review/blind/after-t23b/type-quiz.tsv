@@ -1,0 +1,243 @@
+code	batch	family	form	guess1	guess2	conf	actual	hit1	reading	verdict
+R001	P06	jetwisp	jetwisp	air	water	2	air	1	bluebird / small songbird	ok
+R002	P09	mesmit	mesmeray	grass	air	2	electric/psychic	0	hummingbird with flower crest and bud tail	ok
+R003	P09	muckpad	muckpad	water	grass	2	water/grass	1	fish/seal with lily-pad hat	weak
+R004	P08	logcub	logblaze	fire	fighting	2	fire/normal	1	brown bear with flame mane	ok
+R005	P01	bristlepig	bristletusk	normal	terra	1	normal	1	warthog / boar with curved tusks	ok
+R006	P02	charlug	croptusk	grass	dark	2	grass	1	bison / musk ox with pitcher-plant growths	ok
+R007	P04	impkin	impulsite	electric	rock	2	rock/electric	0	macaque / baboon with lightning tail	ok
+R008	P03	dipotter	dipotter	water	ice	2	water	1	polar bear / seal-bear	weak
+R009	P09	mulchip	mulchant	fire	bug	1	bug	0	ant	weak
+R010	P10	oozeskip	oozecrust	grass	dragon	1	rock/poison	0	hippo / capybara with plates	weak
+R011	P05	geypup	geypup	water	ice	2	fire/water	0	seal / harbor seal with shell bumps	ok
+R012	P10	oozeskip	oozewade	grass	water	2	terra/water	0	capybara or frog in pond	weak
+R013	P08	lunspur	lunspur	water	air	2	fighting	0	oystercatcher / puffin-like seabird	ok
+R014	P06	jetwisp	jetcyclone	air	water	2	air	1	swallow with chameleon curled tail	weak
+R015	P05	gulpuff	gulcrater	fire	terra	2	fire/poison	1	frog/toad with volcano on back	ok
+R016	P03	dawnsprig	dawnsprig	grass	air	2	grass/water	1	egret / heron with leaf crest	ok
+R017	P11	pugrill	pugmauler	fire	bug	1	fighting	0	centipede or lobster on rock	weak
+R018	P10	oastchick	oastrunner	fire	air	2	fire	1	chicken / rooster	ok
+R019	P06	hailcub	hailbrute	rock	terra	2	rock/astra	1	pangolin / armadillo with stone plates	ok
+R020	P14	twigjab	twigjab	bug	grass	3	bug/fighting	1	praying mantis	ok
+R021	P06	jotquoll	jothowler	dragon	poison	1	astra/terra	0	kangaroo-dinosaur with dorsal plates	weak
+R022	P02	cablefry	cablebarb	water	electric	2	electric	0	fish (mackerel / swordfish) with sparks	ok
+R023	P08	lunspur	lunswell	water	dark	1	water	1	loon / cormorant on water	weak
+R024	P08	loamsnout	loambore	poison	normal	1	terra	0	bear / tapir doing yoga stretch	weak
+R025	P06	jotquoll	jotquoll	poison	astra	1	astra/terra	0	quoll / spotted marsupial	ok
+R026	P04	fossipinch	fossipinch	rock	bug	2	rock	1	crab / spider with ammonite shell	weak
+R027	P02	clodskip	clodcrater	terra	rock	2	terra	1	toad / frog with mud spires	weak
+R028	P06	jinxnip	jinxstilt	ice	metal	1	ghost	0	spider / stick-insect mech	weak
+R029	P14	tarnewtle	tarslink	poison	dark	2	poison/dark	1	salamander / newt with spots	ok
+R030	P09	meltbead	meltbead	fire	bug	1	bug/fire	0	tortoise beetle / turtle with dome	weak
+R031	P06	jamkit	jamgnaw	ice	water	2	ice/terra	1	beaver with ice crystals	ok
+R032	P16	exojab	exohook	bug	fire	2	bug/fighting	1	cockroach / cricket	ok
+R033	P16	zastrino	zastrino	rock	ice	2	ice/normal	0	rhinoceros with crystal horn	ok
+R034	P09	moxling	moxidrake	grass	dragon	2	normal/dragon	0	frilled lizard with leaf frill	ok
+R035	P03	dimnook	dimnook	dark	fighting	2	dark/normal	1	gorilla / chimp	ok
+R036	P10	nimbdip	nimbburrow	water	air	2	air/terra	0	kingfisher	ok
+R037	P02	cirrip	cirrotern	air	water	2	air	1	tern / gull	ok
+R038	P04	impkin	imprime	poison	psychic	1	poison/ice	1	mandrill with feather crest	weak
+R039	P03	drumspade	drumsward	grass	bug	1	terra/grass	0	stick insect / mantis with grass tuft	weak
+R040	P01	bilgewig	barbwig	bug	poison	2	normal/bug	0	earwig / centipede	weak
+R041	P14	twigjab	twigwader	bug	grass	3	water/normal	0	grasshopper / katydid	ok
+R042	P08	logcub	logcub	fire	normal	2	fire/normal	1	bear cub with flame back	ok
+R043	P05	geypup	geyserbull	water	electric	1	fire/water	0	seal / sea lion with bulb antennae	weak
+R044	P09	micaflit	micaflit	ice	water	2	air/rock	0	leopard seal / snow leopard climbing	weak
+R045	P13	sedgejab	sedgejab	grass	normal	2	grass/fighting	1	duckling / chick with leaf crest	ok
+R046	P16	asterfist	asterfist	dark	normal	1	fighting/astra	0	anteater	ok
+R047	P16	exojab	exogust	bug	fire	2	air	0	wasp / hornet	ok
+R048	P06	hauntmite	hauntmite	bug	light	2	ghost/light	0	moth / bee with cream body	ok
+R049	P08	loamsnout	loamhulk	terra	rock	2	terra	1	mole / naked mole-rat	ok
+R050	P11	poxpuff	poxpuff	poison	dark	2	poison	1	skunk / spotted skunk	ok
+R051	P10	oastchick	oastchick	fire	normal	1	fire	1	chicken / dodo with flame pattern	weak
+R052	P13	seedgaze	seedgaze	grass	psychic	2	grass/psychic	1	owl with leafy feathers	ok
+R053	P14	twigjab	twigbrawl	bug	grass	3	bug/fighting	1	praying mantis with leaf wings	ok
+R054	P04	impkin	impolith	psychic	rock	2	psychic/rock	1	monkey / macaque meditating on stone	ok
+R055	P08	loamsnout	loamsnout	terra	normal	1	terra	1	beaver / groundhog	weak
+R056	P02	charlug	chartusk	fire	dark	2	normal/fire	0	warthog / boar with flame back	ok
+R057	P13	shockfin	shockveil	water	fire	2	fighting/electric	0	betta fish	ok
+R058	P11	pangroll	pangroll	air	normal	2	metal	0	pigeon / dove	ok
+R059	P01	bloomote	bloomote	poison	psychic	3	psychic	0	jellyfish	ok
+R060	P08	lunspur	lunbrute	water	air	1	fighting	0	goose / swan with three heads	weak
+R061	P03	dockpinch	dockpinch	water	bug	2	metal/water	0	crab / spider-crab	ok
+R062	P09	meltbead	meltdome	bug	fire	1	bug/fire	1	tortoise beetle / pill bug	weak
+R063	P06	jaspling	jaspermaw	dragon	water	2	dragon	1	lizard / iguana with wings	weak
+R064	P07	kryokit	kryokit	ice	normal	1	ice	1	bear cub / koala	weak
+R065	P03	drumspade	drumspade	grass	terra	1	terra/grass	0	weevil / aardvark with grass tuft	weak
+R066	P14	tarnewtle	tarthicket	poison	grass	2	grass	0	salamander / newt with leaf ridge	ok
+R067	P14	tarnewtle	tarnewtle	poison	dark	2	poison/dark	1	salamander with green spots	ok
+R068	P07	kryokit	kryoprowl	ice	normal	2	ice	1	badger / honey badger	ok
+R069	P08	lampip	lampcrown	bug	light	2	light	0	bee / wasp with star crown	ok
+R070	P09	mulchip	mulcharch	bug	fire	2	bug	1	ant / ant carrying leaf	weak
+R071	P06	humdrom	humdrom	psychic	normal	1	psychic	1	llama / alpaca or giraffe calf	ok
+R072	P11	pugrill	pugstrike	fire	bug	1	fighting	0	scorpion / mantis on rock	weak
+R073	P13	scrapmutt	scrapmutt	rock	normal	1	metal/normal	0	donkey / goat sitting with coins	weak
+R074	P06	hauntmite	hauntcandle	bug	light	2	ghost/light	0	moth / mayfly with sun emblem	ok
+R075	P03	dukehop	dukehop	fire	normal	2	fighting/electric	0	rabbit / hare	ok
+R076	P15	yewcurl	yewfrond	grass	water	2	grass	1	walrus with leafy back	ok
+R077	P07	kipscut	kipgrip	water	bug	1	water/fighting	1	crab / spider-crab on stilts	weak
+R078	P07	quarrox	quarrox	ice	rock	2	ice/terra	1	musk ox / bison with ice crystals	ok
+R079	P06	jaspling	jaspling	dragon	water	2	dragon	1	winged lizard / iguana	weak
+R080	P14	twigjab	twigmaul	bug	grass	3	bug/fighting	1	praying mantis	ok
+R081	P03	delfkid	delfcrag	rock	terra	2	rock	1	mountain goat / ibex on rock	ok
+R082	P07	kizzgrub	kizzbristle	electric	bug	3	grass/electric	0	caterpillar with lightning marks	ok
+R083	P08	lyngdrone	lyngdrone	bug	normal	3	bug	1	honeybee	ok
+R084	P04	impkin	impyre	fire	fighting	1	fire	1	monkey / macaque with flame crest	weak
+R085	P10	nimbdip	nimbdip	water	air	3	air/water	0	kingfisher	ok
+R086	P05	gluedrip	gluelance	poison	bug	2	poison/grass	1	ant / spider with berry	weak
+R087	P13	scaldwade	scaldwade	fire	air	2	fire	1	flamingo / ibis	ok
+R088	P09	maltap	maltap	dark	ghost	2	dark	1	bat-eared fox / aye-aye	weak
+R089	P15	vanacurl	vanacurl	dark	normal	2	metal/rock	0	porcupine / hedgehog	ok
+R090	P09	mulchip	mulchip	grass	bug	2	bug	0	leafcutter ant	ok
+R091	P06	humdrom	humspire	dragon	poison	2	dragon	1	lizard / small dinosaur with spikes	weak
+R092	P03	dunlurk	dunlurk	terra	rock	2	rock/terra	0	monitor lizard / komodo	ok
+R093	P10	nimbdip	nimbstorm	water	air	2	air/water	0	kingfisher diving	ok
+R094	P11	pangroll	pangyron	normal	air	1	metal	0	turkey / grouse	weak
+R095	P14	tickeen	ticksentry	dark	air	2	psychic/normal	0	magpie	ok
+R096	P15	yewcurl	yewtower	grass	water	2	grass	1	walrus with leaf crest	ok
+R097	P05	gulpuff	gulvapor	poison	psychic	2	fire/poison	0	frog / tree frog with purple throat sac	ok
+R098	P07	kirkskate	kirkhaunt	ghost	water	2	ghost	1	manta ray / stingray	ok
+R099	P05	gillsprig	gillgrove	water	grass	2	water/grass	1	axolotl	ok
+R100	P05	gillsprig	gillfern	water	grass	2	water/grass	1	axolotl on four long legs	ok
+R101	P13	shoalgill	sterngill	water	rock	2	water	1	sturgeon / shark with ridge plates	ok
+R102	P13	shockfin	shockfin	water	fire	2	fighting/electric	0	fish / parrotfish	ok
+R103	P16	exojab	exopummel	fighting	fire	2	bug/fighting	0	kangaroo / crab with boxing claws	weak
+R104	P02	cablefry	cablefry	electric	water	2	electric	1	pufferfish / round fish with bolt	ok
+R105	P06	jadebud	jadespine	bug	grass	3	light/grass	0	grasshopper / cricket	ok
+R106	P01	bilgewig	bilgewig	bug	terra	2	normal/bug	0	millipede / isopod	ok
+R107	P07	kipscut	kipscut	water	bug	2	water/fighting	1	crab / spider-crab	weak
+R108	P15	veerpip	veerpip	terra	dragon	1	rock/air	0	pterosaur / dog with pointed hood	weak
+R109	P01	bullfry	bullarcher	water	normal	3	water	1	tuna / mackerel	ok
+R110	P05	grizzpark	grizzvolt	electric	fighting	1	electric/normal	1	lemur / pangolin hanging upside down	blob
+R111	P12	ulubell	ulubell	poison	psychic	3	psychic/ghost	0	jellyfish	ok
+R112	P15	wardnub	wardplate	rock	fire	2	rock/metal	1	ankylosaur / armadillo lizard	weak
+R113	P13	shoalgill	shoalgill	water	rock	2	water	1	shark / dogfish	ok
+R114	P06	hailcub	hailcrater	rock	terra	2	rock/astra	1	badger / bear with boulders on back	ok
+R115	P11	poxpuff	poxbellow	poison	dark	3	poison	1	skunk	ok
+R116	P13	sedgejab	stookjab	grass	air	2	grass/fighting	1	cassowary / bird with flower ruff	weak
+R117	P07	kirkskate	kirkskate	ghost	ice	1	ghost	1	pale flying fish / ray	blob
+R118	P06	hauntmite	hauntlamp	bug	light	2	ghost/light	0	moth with sun emblem wings	ok
+R119	P02	clodskip	clodskip	terra	water	2	terra	1	mudskipper / catfish with sail fin	weak
+R120	P09	moxling	moxiglide	grass	dragon	2	normal/dragon	0	frilled lizard	ok
+R121	P11	peatsnail	peatsnail	grass	terra	3	terra/grass	0	snail	ok
+R122	P14	tuskpup	tuskboulder	rock	normal	2	rock	1	walrus / goat on rock	weak
+R123	P05	gluedrip	gluedrip	poison	bug	2	poison/grass	1	ant / beetle with berries	weak
+R124	P02	cirrip	cirrogust	air	water	3	air	1	tern / swallow in flight	ok
+R125	P09	muckpad	muckbloom	grass	water	3	water/grass	0	manatee with lily pad	ok
+R126	P16	eonfern	eonsprint	grass	dragon	1	grass/terra	1	crocodile / chameleon upright	weak
+R127	P08	loamsnout	leachmaul	poison	grass	1	poison	1	mole / tapir with lichen back	weak
+R128	P08	logcub	logsmolder	fire	normal	2	fire/normal	1	brown bear with flame back	ok
+R129	P04	impkin	impugil	fighting	light	2	fighting/light	1	baboon / mandrill with sun mane	ok
+R130	P03	dukehop	dukejab	fighting	fire	2	fighting/electric	1	kangaroo / hare boxing	ok
+R131	P06	jadebud	jadewraith	bug	grass	1	ghost	0	fly / moth with leaf wings	weak
+R132	P13	silkchime	silkchime	psychic	bug	2	psychic	1	moth / beetle with eye spot	ok
+R133	P15	wardnub	wardmace	rock	metal	2	rock/metal	1	ankylosaur with spikes	weak
+R134	P05	gulpuff	gulpuff	electric	poison	2	fire/poison	0	frog / toad	ok
+R135	P01	bristlepig	bristlepig	normal	terra	2	normal	1	tapir calf / pig	ok
+R136	P09	mittenfold	mittenglow	air	ice	2	ice/light	0	bat	ok
+R137	P03	dawnsprig	dawnstilt	grass	air	2	grass/water	1	crane / heron with leaf wings	ok
+R138	P07	kryokit	kryofang	ice	water	2	ice	1	bear / beaver with ice spikes	ok
+R139	P09	micaflit	micaglide	ice	air	1	air/rock	0	flying squirrel / sugar glider	weak
+R140	P13	sedgejab	scythejab	grass	fighting	2	grass/fighting	1	bird / quail with leaf crest kicking	weak
+R141	P16	eonfern	eoncomet	dragon	water	1	normal/astra	0	sauropod / dinosaur with leaf tail	weak
+R142	P11	poxpuff	poxspire	dark	poison	2	poison	0	skunk doing handstand	weak
+R143	P10	oozeskip	oozebarrow	terra	grass	2	terra/water	1	tortoise / turtle on sand	weak
+R144	P01	bullfry	bullfry	water	normal	3	water	1	tuna / bluefish	ok
+R145	P09	mossnip	mosstalon	grass	dragon	3	grass/dragon	1	green iguana with fern-fiddlehead crest	ok
+R146	P10	oozeskip	oozeskip	water	grass	2	terra/water	0	green toad or frog sitting in splash	weak
+R147	P06	hailcub	hailcub	rock	terra	3	rock/astra	1	honey badger with stone slabs on back	ok
+R148	P14	tuskpup	tuskpup	normal	terra	2	rock	0	water deer / musk deer with fangs, spotted flank	ok
+R149	P13	silkchime	solemnchime	psychic	bug	3	psychic	1	moth with clock-like eyespot wing	ok
+R150	P03	delfkid	delfbuck	rock	fighting	2	rock	1	ibex / wild goat rearing	ok
+R151	P06	hurlbur	hurlbramble	grass	normal	2	grass	1	pale upright mammal with fern fronds on back	weak
+R152	P05	gillsprig	gillsprig	water	poison	3	water/grass	1	axolotl with green external gills	ok
+R153	P10	nimbdip	nimbplunge	water	air	3	air/water	0	kingfisher diving	ok
+R154	P02	cirrip	cirrip	air	water	3	air	1	tern or gull	ok
+R155	P06	hurlbur	hurlbur	grass	normal	3	grass	1	hedgehog with leafy spines	ok
+R156	P06	hazepod	hazepod	water	psychic	3	ghost	0	octopus	ok
+R157	P05	gritfluff	gritfluff	normal	electric	2	terra/normal	0	plump yellow spotted bird, chick or quail	weak
+R158	P16	eonfern	eonterran	grass	water	2	grass/terra	1	crocodile with turtle-shell plates	weak
+R159	P13	sparkflue	scorchflue	fire	dark	2	fire	1	black and orange lizard standing, gila-like	weak
+R160	P02	cablefry	cablemaw	electric	water	2	electric	1	fish with yellow zigzags and star sparkles	ok
+R161	P09	mudlid	mudlatch	bug	terra	2	terra/bug	0	tarantula with tree-stump ring plate	ok
+R162	P13	silkchime	swaychime	psychic	bug	2	psychic	1	moth with eyespot, tentacle-like legs	weak
+R163	P10	oastchick	oastvolt	fire	electric	2	electric	0	cassowary / rooster with lightning crest	ok
+R164	P15	yewcurl	yewcurl	grass	normal	1	grass	1	round green beast with leaf sprout and tusk	weak
+R165	P03	dipotter	dipmoraine	water	ice	2	water	1	blue bear or sea otter lying with plates	weak
+R166	P06	humdrom	humseer	light	normal	2	psychic	0	llama or alpaca with flower crown	ok
+R167	P03	dipotter	diptarn	ice	water	2	water	0	blue otter/bear standing on ice tail	weak
+R168	P01	bullfry	bullspout	water	ice	3	water	1	tuna or mackerel, faceted crystal body	ok
+R169	P11	peatsnail	peatbarrow	grass	bug	3	terra/grass	0	snail with hollow-log shell	ok
+R170	P02	conduray	conduray	electric	water	1	electric	1	yellow tadpole or puffer with lightning	weak
+R171	P10	oastchick	oastcrown	fire	air	3	fire	1	rooster / cassowary	ok
+R172	P09	mudlid	mudvault	bug	terra	1	terra/bug	0	stick spider or ant with tree-ring plate	weak
+R173	P09	mesmit	mesmerhum	air	grass	3	electric/psychic	0	hummingbird	ok
+R174	P02	clodskip	clodwyrm	fire	terra	2	dragon	0	newt or salamander with teal spikes and horns	weak
+R175	P09	meltbead	meltlantern	bug	electric	2	bug/fire	1	wasp or hornet with leaf wings	weak
+R176	P12	ulubell	ulucairn	poison	water	3	terra/ghost	0	sea anemone with eyes	ok
+R177	P05	gritfluff	gritgrouse	normal	air	2	terra/normal	0	yellow spotted songbird or quail	weak
+R178	P14	tarnewtle	tarwarden	poison	dark	3	poison/dark	1	poison dart frog / fire salamander, purple-green	ok
+R179	P16	zoltpillar	zoltpillar	electric	bug	2	poison/electric	0	green caterpillar with lightning spikes	weak
+R180	P15	vanacurl	vanaguard	normal	metal	3	metal/rock	0	porcupine with orange-tipped quills	ok
+R181	P09	maltap	malgloom	dark	ghost	2	dark	1	aye-aye or lemur with big ears	weak
+R182	P06	jetwisp	jetswift	air	ice	3	air	1	swallow	ok
+R183	P13	scrapmutt	sentrymutt	metal	rock	2	metal/normal	1	bearded dog or goat with gold plating	weak
+R184	P09	mittenfold	mittenfold	air	ghost	3	ice/light	0	bat hanging upside down	ok
+R185	P13	shoalgill	sluicegill	water	dragon	3	water	1	sturgeon with orange scutes and barbels	ok
+R186	P06	jadebud	jadebloom	bug	grass	3	light/grass	0	mantis/grasshopper with leaf wings and gear dots	ok
+R187	P03	dockpinch	dockrivet	metal	bug	2	metal/water	1	riveted spider or crab	weak
+R188	P06	hauntmite	hauntumbra	dark	astra	1	psychic/dark	0	black beetle or bat with crescent moon	weak
+R189	P06	jaspling	jaspernight	dark	dragon	2	dark	1	black lizard with red bat wings and horn	weak
+R190	P03	dimnook	dimvault	dark	fighting	3	dark/normal	1	gorilla	ok
+R191	P09	moxling	moxling	grass	fire	3	normal/dragon	0	frilled lizard	ok
+R192	P01	bilgewig	bannerwig	bug	fire	2	normal/bug	0	centipede/earwig with fan and pincers	weak
+R193	P13	slushtusk	slushtusk	water	ice	3	ice/water	0	beaver with ice crystal spikes	ok
+R194	P07	kizzgrub	kizzgrub	bug	astra	3	grass/electric	0	caterpillar with star spots	ok
+R195	P09	mimleaf	mimfrost	ice	water	2	ice	1	icy axolotl or gecko, mouth open	weak
+R196	P12	umbersnout	umberdelve	terra	normal	2	terra	1	echidna or hedgehog bowing	ok
+R197	P04	impkin	impkin	normal	fighting	3	normal	1	Japanese macaque	ok
+R198	P06	jamkit	jamlodge	water	ice	2	ice/terra	0	walrus with stakes and ice on back	ok
+R199	P05	geypup	geyspout	water	ice	1	fire/water	0	upright penguin or seal with knobs	weak
+R200	P02	cablefry	cablecrag	water	astra	2	electric/rock	0	sailfish-like fish with diamond scales, stars	weak
+R201	P06	jadebud	jadebud	bug	grass	3	light/grass	0	grasshopper / cricket	ok
+R202	P01	bloomote	bloomjelly	poison	water	3	psychic	0	jellyfish	ok
+R203	P12	ulubell	ulushroud	psychic	water	3	psychic/ghost	1	jellyfish	ok
+R204	P07	quarrox	quarrolith	ice	normal	3	ice/terra	1	musk ox with ice crystals	ok
+R205	P13	sparkflue	sparkflue	fire	dark	2	fire	1	fire salamander / black lizard with orange frill	ok
+R206	P03	delfkid	delfkid	fighting	normal	2	rock	0	goat or deer kicking	weak
+R207	P04	fossipinch	fossiclast	metal	rock	2	rock	0	grey crab with spiral gear motifs	weak
+R208	P13	seedgaze	swivelgaze	grass	psychic	1	grass/psychic	1	owl? with heart mask and leopard spots	weak
+R209	P06	jamkit	jamkit	water	normal	3	ice/terra	0	beaver	ok
+R210	P06	hazepod	hazereach	water	psychic	3	ghost	0	squid / octopus	ok
+R211	P09	mantlegrip	mantlegrip	fire	rock	2	fighting/fire	0	black lizard with glowing lava scales	weak
+R212	P14	tuskpup	tuskfloe	ice	water	2	water/ice	0	walrus/seal with ice shards and mouse ears	weak
+R213	P06	hazepod	hazemantle	water	psychic	2	ghost	0	cuttlefish / octopus with frill skirt	weak
+R214	P13	scaldwade	scaldcrest	fire	air	3	fire	1	heron / crane with flame crest	ok
+R215	P06	jotquoll	jotstalk	dark	astra	3	astra/terra	0	quoll, spotted	ok
+R216	P09	mesmit	mesmit	air	grass	3	electric/psychic	0	hummingbird perched upright	ok
+R217	P16	exojab	exojab	bug	fire	1	bug/fighting	1	red mantis/scorpion hybrid with fly eyes	weak
+R218	P15	veerpip	veerspire	air	rock	2	rock/air	0	pterosaur with crest	weak
+R219	P08	lampip	lampbeam	light	bug	3	light	1	firefly / bee with glowing abdomen	ok
+R220	P15	veerpip	veercrag	air	rock	2	rock/air	0	pterosaur	weak
+R221	P03	dunlurk	dunbloat	rock	terra	2	rock/terra	1	lizard with rocky studs and striped tail	weak
+R222	P08	lampip	lampip	bug	electric	2	light	0	yellow larva/bee caterpillar with star tail	weak
+R223	P05	grizzpark	grizzpark	electric	normal	3	electric/normal	1	squirrel with yellow spike tail	ok
+R224	P06	jinxnip	jinxnip	metal	water	1	ghost	0	robotic lavender crab with cyan antennae	weak
+R225	P04	impkin	impshade	dark	normal	2	dark	1	monkey with pink face and curled tail	ok
+R226	P15	wardnub	wardnub	rock	normal	1	rock/metal	1	grey mole/armadillo with ball tail	weak
+R227	P03	dukehop	dukevolt	fighting	fire	3	fighting/electric	1	kangaroo / boxing hare	ok
+R228	P09	mudlid	mudlid	bug	terra	3	terra/bug	0	tarantula with tree-ring abdomen	ok
+R229	P13	sparkflue	smeltflue	fire	dark	2	fire	1	black lizard with flame spikes	weak
+R230	P14	tickeen	tickeen	dark	air	3	psychic/normal	0	magpie	ok
+R231	P12	umbersnout	umbersnout	terra	normal	3	terra	1	echidna / spiny anteater	ok
+R232	P09	mossnip	mossnip	grass	dragon	3	grass/dragon	1	iguana with fiddlehead crest	ok
+R233	P16	eonfern	eonfern	grass	water	2	grass/terra	1	upright crocodile with fern sprout	weak
+R234	P07	kipscut	kipclinch	water	fighting	3	water/fighting	1	crab, upright	ok
+R235	P09	meandrel	meandrel	water	psychic	3	water	1	pink river dolphin with seaweed	ok
+R236	P02	charlug	charsnout	fire	terra	2	normal/fire	0	tapir or boar with flame spines	ok
+R237	P09	mimleaf	mimleaf	ice	water	2	ice	1	icy gecko or axolotl with leaf tail	weak
+R238	P02	clodskip	clodfin	water	terra	3	terra	0	mudskipper with sail fin	ok
+R239	P14	twinkgeck	twinkgeck	astra	dark	3	grass/astra	0	gecko with star pattern	ok
+R240	P11	pugrill	pugrill	fighting	bug	1	fighting	1	red mantis shrimp or praying mantis on rock	blob
+R241	P13	scrapmutt	stampmutt	metal	normal	2	metal/normal	1	bearded wolf or goat with gold coin plates	weak
+R242	P02	charlug	charlug	fire	normal	3	normal/fire	0	pig / boar with orange spikes	ok

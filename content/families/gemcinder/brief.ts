@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['fire', 'bug'],
-      change: 'single form: legendary; the meteor-crater pair of Galvantis',
+      change: 'single form: legendary; the meteor-crater pair of Gaunstrike',
       anatomy: ['legs', 'jaws', 'horns', 'shell'],
     },
   ],
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a dung beetle rolling a ball (no ball); a fire moth; a rhinoceros beetle with a single huge horn and fists.',
   ],
   nameNotes:
-    'Slot sw-leg-05. Gem (jewel beetle) + cinder (glowing ember). Legendary; paired with Galvantis by the hard "g" and the crater.',
+    'Slot sw-leg-05. Gem (jewel beetle) + cinder (glowing ember). Legendary; paired with Gaunstrike by the hard "g" and the crater.',
   alternates: ['Gemember', 'Glowcrust'],
   lore: 'The meteor crater is said to still burn because Gemcinder sleeps in its floor.',
 };
