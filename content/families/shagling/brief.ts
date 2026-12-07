@@ -1,0 +1,63 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('shagling'),
+  version: 1,
+  concept: 'A shaggy pack-yak whose back wool sets into slate ledges, one more terrace each stage.',
+  inspiration: ['high-mountain yak and its long wool fringe', 'stepped dry-stone farming terraces on valley slopes'],
+  catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
+  habitats: ['terraced valleys', 'the high pass'],
+  plan: 'quadruped',
+  motion: 'breathe idle with a slow wool sway; lunge attack (Tierback slams)',
+  typeLogic:
+    'Normal: a plain, sturdy herd animal. Rock arrives when the wool has packed into stone, so the stone ledges carry the Rock cue.',
+  palette: { base: '#8A6A4F', second: '#D9C7A3', accent: '#6F7C85' },
+  typeCueSlot: 'accent',
+  shapeCues: { normal: 'plain rounded wool mass, soft wedges', rock: 'flat-topped angular slate ledges' },
+  hook: 'a stepped back profile that gains one slate terrace per stage',
+  anchors: ['scalloped wool fringe hiding the upper legs', 'cream muzzle on a low, forward head'],
+  eyes: 'round, two, set just above the muzzle; calm and friendly',
+  stages: [
+    {
+      formId: formId('shagling'),
+      name: 'Shagling',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['normal'],
+      change: 'base: woolly calf with one slate ledge on the shoulder hump',
+      anatomy: ['legs', 'tail', 'jaws'],
+    },
+    {
+      formId: formId('ledgehorn'),
+      name: 'Ledgehorn',
+      stage: 2,
+      from: formId('shagling'),
+      cls: 'm',
+      scale: 1,
+      types: ['normal', 'rock'],
+      change: 'adds back-swept cream horns; a second, higher ledge',
+      anatomy: ['legs', 'tail', 'jaws', 'horns'],
+    },
+    {
+      formId: formId('tierback'),
+      name: 'Tierback',
+      stage: 3,
+      from: formId('ledgehorn'),
+      cls: 'l',
+      scale: 1,
+      types: ['normal', 'rock'],
+      change: 'a third ledge; the back becomes a full staircase',
+      anatomy: ['legs', 'tail', 'jaws', 'horns'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Roster: other woolly quadrupeds; keep the stepped back as the only hook (no rings, no plating).',
+    'Archetypes avoided: a bull with flaming mane; a woolly sheep with electric fleece; a mossy-backed grazing goat.',
+    'The ledges rise towards the head like stairs, so the back never reads as a seat.',
+  ],
+  nameNotes: 'Shag (wool) + -ling; ledge + horn; tier + back. Shared sound: the stepped "ledge/tier" idea.',
+  alternates: ['Woolstep', 'Terrayak'],
+  lore: 'Herders say a Tierback is as old as the number of terraces on its back.',
+};

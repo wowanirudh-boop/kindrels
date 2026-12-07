@@ -1,0 +1,51 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('curlguard'),
+  version: 1,
+  concept: 'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
+  inspiration: ['pangolin rolling into an armoured ball', 'foundry plate armour and brass knuckle guards of dock labourers'],
+  catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
+  habitats: ['foundry yards', 'freight docks'],
+  plan: 'biped',
+  motion: 'Curlguard bobs and slams by rolling; Platefist sways and strikes with a fist',
+  typeLogic: 'Fighting for the fists and guard stance; Metal for the forged-plate scales.',
+  palette: { base: '#5B6770', second: '#D8B48A', accent: '#E0A23A' },
+  typeCueSlot: 'base',
+  shapeCues: { fighting: 'big round fists, a guard pose', metal: 'plate seams, brass rings and bands' },
+  hook: 'a curled plated ball at stage 1; huge plated fists at stage 2',
+  anchors: ['steel-blue plate seams across the back', 'tan face with a long pointed snout', 'brass band at the fists'],
+  eyes: 'round at stage 1; keen (lidded) at stage 2 for a determined look, never angry',
+  stages: [
+    {
+      formId: formId('curlguard'),
+      name: 'Curlguard',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['fighting', 'metal'],
+      change: 'base: curled ball, the tail wrapped over the top, two small fists in guard',
+      anatomy: ['hands', 'legs', 'tail', 'claws'],
+    },
+    {
+      formId: formId('platefist'),
+      name: 'Platefist',
+      stage: 2,
+      from: formId('curlguard'),
+      cls: 'm',
+      scale: 1,
+      types: ['fighting', 'metal'],
+      change: 'uncurls and stands; the fists grow huge and plated',
+      anatomy: ['hands', 'legs', 'tail', 'claws'],
+    },
+  ],
+  lookAlikeWatch: [
+    'No pointed upright ears or canid muzzle: the snout is a long tapering wedge with no ears at all.',
+    'Archetypes avoided: a ball-rolling armadillo with a spiked shell; a steel-jawed humanoid fighter; boxing-glove marsupials (no gloves, no belt).',
+    'Fists are its own plated paws, not equipment.',
+  ],
+  nameNotes: 'Curl + guard; plate + fist. Both stages carry the armour idea.',
+  alternates: ['Rollguard', 'Plateknuckle'],
+  lore: 'Dock crews leave a crate out for a Curlguard; by morning it has been carried to the right ship.',
+};

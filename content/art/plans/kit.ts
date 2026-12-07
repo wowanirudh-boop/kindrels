@@ -73,9 +73,50 @@ export interface FormSpec {
   hook: string;
   brief?: string;
   batch?: string;
+  /** Uniform scale applied to all authored coordinates (lets a stage be drawn on a shared layout). */
+  k?: number;
+  /** Horizontal shift applied after scaling. */
+  dx?: number;
 }
 
-export function form(s: FormSpec): FormArt {
+/** Indices of `d` that are angles, not lengths, per primitive kind. */
+const ANGLE_AT: Partial<Record<Prim['k'], number>> = { ellipse: 4, rrect: 5 };
+
+function scalePrim(p: Prim, k: number, dx: number): Prim {
+  if (typeof p.d === 'string') {
+    let i = 0;
+    const d = p.d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, (m) => {
+      const v = Number(m) * k + (i++ % 2 === 0 ? dx : 0);
+      return String(Math.round(v * 10) / 10);
+    });
+    return { ...p, d };
+  }
+  const ang = ANGLE_AT[p.k];
+  const pos = p.k === 'poly' || p.k === 'capsule' || p.k === 'leaf' ? 'xy' : 'c';
+  const d = p.d.map((v, i) => {
+    if (i === ang) return v;
+    const isX = pos === 'xy' ? i % 2 === 0 && (p.k === 'poly' || i < 4) : i === 0;
+    return Math.round((v * k + (isX ? dx : 0)) * 10) / 10;
+  });
+  return { ...p, d };
+}
+
+const pt = ([x, y]: [number, number], k: number, dx: number): [number, number] => [x * k + dx, y * k];
+
+export function form(s0: FormSpec): FormArt {
+  const k = s0.k ?? 1;
+  const dx = s0.dx ?? 0;
+  const s =
+    k === 1 && dx === 0
+      ? s0
+      : {
+          ...s0,
+          pieces: s0.pieces.map((p) => ({ ...p, prims: p.prims.map((q) => scalePrim(q, k, dx)) })),
+          eyes: { ...s0.eyes, at: s0.eyes.at.map((a) => pt(a, k, dx)), size: s0.eyes.size * k },
+          head: pt(s0.head, k, dx),
+          mouth: pt(s0.mouth, k, dx),
+          center: pt(s0.center, k, dx),
+        };
   return {
     formId: formId(s.id),
     familyId: familyId(s.family),
