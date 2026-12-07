@@ -35,3 +35,18 @@ These are honest one-line judgments, made after looking at every area's in-game 
 - Weakest everywhere: caves (one dark rock look per region), battle-hall interiors (one plan,
   recoloured), and districts whose layouts are mostly open ground. More variety there needs content
   (props and layouts in the area files) as well as art.
+
+## Known gaps
+
+- **Hard edges at area seams.** Where two outdoor areas meet, nothing is blended across the line:
+  ground transitions stop, and tree crowns that overhang the edge are cut. Each area is painted and
+  baked on its own, so its painter never sees the neighbour's tiles. Example: Lianaway's west edge,
+  where Broadgrass Savanna's yellow grass meets Lianaway's green ground. The spawn is x = 2, so that
+  edge is at screen x = 480 in `canopy/lianaway-after.png`. It is not a chunk boundary and not a
+  missing transition pair. A fix would give the painter each seam neighbour's edge tiles, a column
+  or row of context.
+- Caves look alike within a region, and the battle-hall interiors are one recoloured plan.
+- A multi-tile lighthouse block cannot draw as one tower, so Fjord shows a whitewashed block.
+- The shared turf and hide roof styles are weak; Fjord and First Wilds avoid them.
+- Content, not art: several districts, Iron Capital's most of all, are mostly open ground with
+  few buildings in view.
