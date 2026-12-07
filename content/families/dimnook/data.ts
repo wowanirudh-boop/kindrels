@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/dimnook/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dimnook:
     'A shaggy cellar ape of the monastery vaults: small, sly and pale-faced, it grows into a hulking hunched night guardian cloaked in its own long fur.',
   dimvault:
-    'Hulking and hunched, knuckle-walking on big fists. Monastery cooks say a Dimnook in the cellar means the stores will last the winter; a Dimvault at the door means no thief will reach them.',
+    'Hulking and horizontal, knuckle-walking on huge fists with its shoulders high and its head low between them. Monastery cooks say a Dimnook in the cellar means the stores will last the winter; a Dimvault at the door means no thief will reach them.',
 };

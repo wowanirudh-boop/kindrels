@@ -512,13 +512,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'kandlit',
         habitats: ['heath and moor', 'Beaconholm lighthouse', 'pine islands at dusk'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
       {
         formId: 'kandlewing',
         habitats: ['heath and moor', 'Beaconholm lighthouse', 'pine islands at dusk'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
     ],

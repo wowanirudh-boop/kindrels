@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/bristlepig/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bristlepig:
     'A delta forest pig that swims from island to island; its upper tusks grow up through the top of its snout and curl back towards its brow, and a bristly crest rises along its back.',
   bristletusk:
-    "A heavy humped boar; the stripes fade and the crest stands tall; the upper tusks curl right back to the brow; adds a lower tusk pair sweeping up from the jaw. A Bristletusk's tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.",
+    "A long-legged boar caught mid-charge: head lowered, a high shoulder hump sloping to the rump, a tall swept-back bristle mane from nape to mid-back and the tail raised stiff. A Bristletusk's tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.",
 };

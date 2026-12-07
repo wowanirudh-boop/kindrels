@@ -510,13 +510,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'kizzgrub',
         habitats: ['heath and moor', 'pine islands'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
       {
         formId: 'kizzbristle',
         habitats: ['heath and moor', 'pine islands'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
     ],

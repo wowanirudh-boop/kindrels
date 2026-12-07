@@ -434,7 +434,7 @@ export const CLIMATE_WORDS: readonly [RegExp, Climate][] = [
   [/\b(snow|ice|glacier|frozen|tundra|cold|frost|fjord|alpine|high pass|peak)/i, 'cold'],
   [/\b(coast|shore|beach|reef|sea|tide|harbou?r|lagoon|surf|bay|mangrove|estuar)/i, 'coast'],
   [/\b(forest|wood|grove|jungle|canopy|thicket|glade)/i, 'forest'],
-  [/\b(volcan|crater|lava|hot spring|furnace|ember|scorch|heat)/i, 'hot'],
+  [/\b(volcan|crater|lava|hot spring|furnace|ember|scorch|heat(?!h))/i, 'hot'],
   [/\b(plain|meadow|field|grassland|pasture|steppe|terrace|valley|farm|village|town|street)/i, 'plains'],
 ];
 export const UNDERGROUND_WORDS = /\b(cave|cavern|underground|burrow|tunnel|mine|grotto|crypt|catacomb)/i;

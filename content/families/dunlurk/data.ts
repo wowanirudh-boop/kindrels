@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dunlurk:
     'A flat crevice lizard of the dry-stone terrace walls that slips into the gaps between the stones; grown, it gulps air and puffs its body round, bracing its legs against the wall so nothing can pull it out.',
   dunbloat:
-    'The inflated defensive posture: the body gulped full of air into a tall dome, legs spread wide and braced, head tucked low, the tail thick and ochre-banded. Pull a Dunbloat from the wall and the wall comes with it; terrace farmers just build around it.',
+    'The inflated defensive posture: the body gulped full of air into a tall dome of stretched skin with stretch lines on the flank, legs spread wide and braced, head held low and forward with the jaw and throat showing, the tail thick, ochre-banded and raised behind. Pull a Dunbloat from the wall and the wall comes with it; terrace farmers just build around it.',
 };

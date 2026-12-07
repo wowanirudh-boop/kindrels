@@ -488,13 +488,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'quagback',
         habitats: ['heath and moor', 'bog pools under the pine islands'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
       {
         formId: 'quagbarrow',
         habitats: ['heath and moor', 'bog pools under the pine islands'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: false,
       },
     ],

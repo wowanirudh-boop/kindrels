@@ -514,13 +514,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'kalfrost',
         habitats: ['pine islands', 'heath and moor', 'the glacier ice field'],
-        climates: ['cold', 'hot', 'plains'],
+        climates: ['cold', 'plains'],
         underground: false,
       },
       {
         formId: 'kalrimstag',
         habitats: ['pine islands', 'heath and moor', 'the glacier ice field'],
-        climates: ['cold', 'hot', 'plains'],
+        climates: ['cold', 'plains'],
         underground: false,
       },
     ],

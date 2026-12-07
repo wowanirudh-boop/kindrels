@@ -488,13 +488,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'quarrox',
         habitats: ['the glacier ice field', 'heath and moor in winter'],
-        climates: ['cold', 'hot', 'plains'],
+        climates: ['cold', 'plains'],
         underground: false,
       },
       {
         formId: 'quarrolith',
         habitats: ['the glacier ice field', 'heath and moor in winter'],
-        climates: ['cold', 'hot', 'plains'],
+        climates: ['cold', 'plains'],
         underground: false,
       },
     ],

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/dipotter/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dipotter:
     'A glacier-lake seal-otter: an otter head and tail on a sleek seal body, dense blue fur, clawed webbed forepaws; it grows a pale ice-blue blaze, then a thick ruff of wet fur.',
-  diptarn: 'A long sleek swimmer with the chest raised.',
+  diptarn: 'Stands upright on its hind feet like a sentinel, propped on its long tail, forepaws held up.',
   dipmoraine:
-    'Big and powerful, head held high. Terrace farmers say a Dipmoraine surfacing in the reservoir means the glacier will send water all summer.',
+    'Huge and heavy, lying in wait with its head up over its forepaws. Terrace farmers say a Dipmoraine surfacing in the reservoir means the glacier will send water all summer.',
 };

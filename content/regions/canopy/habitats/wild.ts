@@ -95,13 +95,14 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('moxidart', 30, L.savanna), // normal/dragon: forest-edge savanna
-      slot('mindstomp', 22, L.savanna), // fighting/psychic: savanna at the forest edge
+      slot('onyxcoil', 30, L.savanna), // rock: boulder fields
       slot('loamsnout', 22, L.savanna), // terra: grassy mounds
+      slot('rushpip', 20, L.savanna), // air: open sky
       slot('fieldbore', 18, L.savanna), // terra: field banks
-      slot('maulbruin', 14, L.savanna, 'uncommon'), // fighting/light: savanna edge
+      slot('folihop', 15, L.savanna, 'uncommon', { weather: WIND }), // air/grass: windy hedgerows
       slot('heedkit', 14, L.savanna, 'uncommon', { periods: NIGHT }), // normal/astra: open ground under night skies
       slot('charlug', 12, L.savanna, 'uncommon'), // normal/fire: burnt stubble
+      slot('threnwhelp', 8, L.savanna, 'uncommon', { periods: DUSK }), // dragon/ghost: memorial fields at dusk
       slot('ridgetusk', 3, L.savanna, 'rare'), // terra/fighting, single stage: forest edges
     ],
   },
@@ -113,14 +114,16 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('onyxcoil', 30, L.lianaway), // rock: overgrown ruins
+      slot('moxidart', 30, L.lianaway), // normal/dragon: step-pyramid ruins
       slot('marblenip', 25, L.lianaway), // rock: collapsed pyramid steps
+      slot('mindstomp', 22, L.lianaway), // fighting/psychic: open ruin plazas
       slot('mythroll', 20, L.lianaway), // psychic/rock: step-pyramid ruins
       slot('outcrag', 15, L.lianaway, 'uncommon'), // fighting/rock: pyramid terraces
       slot('maltap', 15, L.lianaway, 'common', { periods: NIGHT }), // dark: ruins at night
-      slot('threnwhelp', 8, L.lianaway, 'uncommon', { periods: DUSK }), // dragon/ghost: ruined forts at dusk
+      slot('micaflit', 20, L.lianaway), // air/rock: ruin pillars, pyramid summits
       slot('oxsickle', 4, L.lianaway, 'rare'), // bug/metal, single stage
       slot('nightgape', 3, L.lianaway, 'rare', { periods: NIGHT }), // normal, single stage
+      slot('nebulmoth', 3, L.lianaway, 'rare', { periods: NIGHT }), // astra/ghost, single stage: pyramid tops at night
     ],
   },
   {
@@ -134,7 +137,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('mesmit', 30, L.lianaway), // electric/psychic: flowering walkways, orchid terraces
       slot('noxfuzz', 25, L.lianaway), // poison/bug: bromeliad silk retreats
       slot('mossnip', 20, L.lianaway), // grass/dragon: forest floor
-      slot('folihop', 15, L.lianaway, 'uncommon', { weather: WIND }), // air/grass: windy days
+      slot('impkin', 30, L.lianaway), // normal: treetops
+      slot('maulbruin', 14, L.lianaway, 'uncommon'), // fighting/light: canopy walkways, fig trees
       slot('tickeen', 12, L.lianaway, 'uncommon'), // psychic/normal: lookout branches
       slot('nettlepuff', 10, L.lianaway, 'uncommon'), // air/poison: canopy updrafts
       slot('lyngdrone', 4, L.lianaway, 'rare'), // bug, single stage: flower glades
@@ -170,7 +174,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('nectwade', 35, L.aqueduct), // water: aqueduct
       slot('muckdrift', 30, L.aqueduct), // water/grass: flooded forest
       slot('nimbdip', 20, L.aqueduct), // air/water: aqueduct
-      slot('ebbpinch', 15, L.aqueduct), // water: stream beds
       slot('nacrab', 12, L.aqueduct, 'uncommon'), // water/rock: aqueduct
     ],
   },
@@ -204,6 +207,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('nimbdip', 18, L.reef), // air/water: mangrove river mouth
       slot('orbwade', 15, L.reef, 'uncommon'), // astra: mangrove river mouth
       slot('tinsbill', 15, L.reef, 'uncommon', { periods: NIGHT }), // light/electric: reed margins at night
+      slot('ebbpinch', 15, L.reef), // water: estuary mud banks
+      slot('rheokit', 12, L.reef, 'uncommon', { weather: STORM }), // electric/dragon: estuary channels in storms
       slot('eeriefoal', 10, L.reef, 'uncommon', { weather: FOG }), // ghost: foggy estuary
     ],
   },
@@ -230,11 +235,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('mazemite', 30, L.riverCaves), // bug: river caves, dark corridors
-      slot('mortwig', 20, L.riverCaves), // dark/bug: river caves
+      slot('oozeskip', 25, L.riverCaves), // terra/water: river caves with muddy banks
       slot('chasmole', 20, L.riverCaves), // psychic/dark: flooded catacomb walls
       slot('illumite', 15, L.riverCaves, 'uncommon'), // light: ruin crypts
-      slot('icequill', 10, L.riverCaves, 'uncommon'), // poison/ice: cold pools
       slot('nivisnout', 4, L.riverCaves, 'rare'), // bug/ice, single stage: cool river caves
     ],
   },
@@ -247,11 +250,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('mudlid', 30, L.sinkhole), // terra/bug: sinkhole earth banks
-      slot('meltbead', 20, L.sinkhole), // bug/fire: warm sinkhole edges
-      slot('micaflit', 20, L.sinkhole), // air/rock: sinkhole rim
+      slot('mazemite', 30, L.sinkhole), // bug: dark corridors
+      slot('mortwig', 20, L.sinkhole), // dark/bug: leaf litter washed into the sinkhole
       slot('newtflick', 15, L.sinkhole), // water/ghost: sinkholes
-      slot('obsipede', 4, L.sinkhole, 'rare'), // fire, single stage: sinkholes
-      slot('nebulmoth', 3, L.sinkhole, 'rare', { periods: NIGHT }), // astra/ghost, single stage: sinkhole mouths at night
     ],
   },
   {
@@ -263,9 +264,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'dig',
     slots: [
       slot('mudlid', 35, L.sinkhole), // terra/bug: burrows
-      slot('jotquoll', 30, L.sinkhole), // astra/terra: burrows, silt
-      slot('loamsnout', 20, L.sinkhole), // terra: turf banks
-      slot('lodestride', 4, L.sinkhole, 'rare'), // metal/astra, single stage: iron-rich scree
+      slot('oozeskip', 25, L.sinkhole), // terra/water: sinkholes with muddy banks
+      slot('mortwig', 20, L.sinkhole), // dark/bug: buried leaf litter
+      slot('mazemite', 15, L.sinkhole), // bug: wet leaf litter
     ],
   },
   {
@@ -281,7 +282,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('jetwisp', 20, L.scrubreach, 'common', { weather: WIND }), // air: dust devils
       slot('jadebud', 20, L.scrubreach, 'common', { periods: NIGHT }), // light/grass: dry washes at night
       slot('jaspling', 12, L.scrubreach, 'uncommon'), // dragon: canyon ledges
-      slot('charlug', 12, L.scrubreach, 'uncommon'), // normal/fire: burnt clearings
+      slot('jotquoll', 30, L.scrubreach), // astra/terra: rock-crevice burrows, night dunes
     ],
   },
   {
@@ -292,7 +293,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('impkin', 30, L.snowfield), // normal: high slopes
       slot('logcub', 25, L.snowfield), // fire/normal: pine woods
       slot('icequill', 20, L.snowfield), // poison/ice: meltwater streams
       slot('lampip', 15, L.snowfield, 'common', { periods: DUSK }), // light: birch woods at dusk
@@ -309,9 +309,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('mittenfold', 30, L.summit), // ice/light: misty summit meadows
       slot('mimleaf', 25, L.summit), // ice: frost-capped summit
-      slot('rushpip', 20, L.summit), // air: open sky
-      slot('rheokit', 12, L.summit, 'uncommon', { weather: STORM }), // electric/dragon: storm ledges
       slot('rivglim', 12, L.summit, 'uncommon', { weather: FOG }), // metal/light: damp ledges
+      slot('lodestride', 4, L.summit, 'rare'), // metal/astra, single stage: iron-rich scree under the northern lights
     ],
   },
   {
@@ -323,10 +322,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('oasthatch', 30, L.caldera), // fire: lava tubes, terraces
-      slot('charlug', 20, L.caldera), // normal/fire: charcoal clearings
+      slot('meltbead', 20, L.caldera), // bug/fire: volcanic caldera
       slot('hailcub', 18, L.caldera), // rock/astra: crater rims
       slot('outcrag', 15, L.caldera), // fighting/rock: caldera
-      slot('onyxcoil', 12, L.caldera, 'uncommon'), // rock: boulder fields
       slot('obsipede', 4, L.caldera, 'rare'), // fire, single stage: lava tubes
     ],
   },
@@ -340,7 +338,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('meltbead', 30, L.tubes), // bug/fire: lava tubes
       slot('oasthatch', 25, L.tubes), // fire: lava tubes
-      slot('noxfuzz', 15, L.tubes), // poison/bug: lava tubes
       slot('outcrag', 15, L.tubes), // fighting/rock: lava tubes
       slot('obsipede', 5, L.tubes, 'rare'), // fire, single stage: lava tubes
     ],
@@ -354,8 +351,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'dig',
     slots: [
       slot('clodskip', 35, L.tubes), // terra: mud-volcano fields
-      slot('oozeskip', 25, L.tubes), // terra/water: sulphur springs near the caldera
       slot('jotquoll', 20, L.tubes), // astra/terra: burrows
+      slot('obsipede', 4, L.tubes, 'rare'), // fire, single stage: lava tubes
       slot('lodestride', 5, L.tubes, 'rare'), // metal/astra, single stage
     ],
   },
