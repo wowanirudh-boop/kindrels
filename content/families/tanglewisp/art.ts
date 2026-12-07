@@ -159,6 +159,48 @@ const tanglewisp = form({
   batch: 'P14',
 });
 
+/** A point on an arm streaming sideways in a current: drift grows with depth, plus a wave. */
+const at = (x: number, y: number, len: number, drift: number, t: number): [number, number] => [
+  r1(x + drift * t ** 1.4 + Math.sin(t * Math.PI * 2) * 8),
+  r1(y + len * t),
+];
+const stream = (x: number, y: number, len: number, drift: number, fill: 'base' | 'second' = 'base') =>
+  pa(fill, tube([0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => [...at(x, y, len, drift, t), r1(6.4 - t * 0.4)] as T)));
+
+/** Arcing current: a zigzag of spark capsules between two points. */
+function arc(a: [number, number], b: [number, number], n: number, amp: number) {
+  const out = [];
+  const nx = -(b[1] - a[1]);
+  const ny = b[0] - a[0];
+  const l = Math.hypot(nx, ny) || 1;
+  let p = a;
+  for (let i = 1; i <= n; i++) {
+    const t = i / n;
+    const o = i === n ? 0 : i % 2 ? amp : -amp;
+    const q: [number, number] = [
+      r1(a[0] + (b[0] - a[0]) * t + (nx / l) * o),
+      r1(a[1] + (b[1] - a[1]) * t + (ny / l) * o),
+    ];
+    out.push(sub(ca('accent', p[0], p[1], q[0], q[1], 6.2, 6.2), 0.45));
+    p = q;
+  }
+  return out;
+}
+
+/** The frilled skirt: a scalloped pale band hanging under the bell rim. */
+function skirt(cx: number, y: number, rx: number, n: number, drop: number) {
+  let d = `M${cx - rx} ${y - 4}L${cx + rx} ${y - 4}`;
+  const step = (2 * rx) / n;
+  for (let i = 1; i <= n; i++)
+    d += `Q${r1(cx + rx - step * (i - 0.5))} ${y + drop + 8} ${r1(cx + rx - step * i)} ${y + drop}`;
+  return sub(pa('second', `${d}Z`), 0.5);
+}
+
+const VX = [-70, -30, 10, 50, 90];
+const VY = -150;
+const VL = 136;
+const VD = -64;
+
 const tanglevolt = form({
   id: 'tanglevolt',
   family,
@@ -171,49 +213,48 @@ const tanglevolt = form({
       'armsF',
       'armF',
       1,
-      tentacle(-66, -146, 134, -12),
-      tentacle(70, -146, 128, 12),
-      tentacle(8, -146, 140, 8, 6, 'second'),
-      velum(0, -144, 80),
+      stream(-50, VY, VL - 6, VD - 8),
+      stream(30, VY, VL + 4, VD - 4),
+      stream(70, VY, VL - 4, VD, 'second'),
     ),
-    px('oral', 'armN', 2, gel, oralArm(-16, -146, 96, 10, 12), oralArm(16, -146, 104, -10, 12)),
+    px('oral', 'armN', 2, gel, oralArm(-4, VY, 92, -14, 12), oralArm(24, VY, 100, -18, 12)),
     px(
       'tentacles',
       'tail1',
       3,
       { ...gel, role: 'hook' },
-      ...strand(-94, -148, 54, -16, 4, 18, 10),
-      ...strand(-42, -146, 66, 10, 4, 17, 10),
-      ...strand(46, -146, 60, -10, 4, 18, 10),
-      ...strand(98, -148, 50, 16, 4, 18, 10),
+      ...VX.map((x) => stream(x, VY, VL, VD)),
+      ...spark(r1(at(VX[0] as number, VY, VL, VD, 1)[0]), VY + VL, 2, 14, 7),
+      ...spark(r1(at(VX[4] as number, VY, VL, VD, 1)[0]), VY + VL, 2, 14, 7),
     ),
     px(
-      'crown',
-      'crest',
+      'arcs',
+      'tail2',
       4,
       { surface: 'glossy', role: 'feature' },
-      ...spark(-44, -214, 2, -18, 8),
-      ...spark(0, -226, 2, -20, 8),
-      ...spark(44, -214, 2, -18, 8),
+      ...arc(at(-70, VY, VL, VD, 0.5), at(-30, VY, VL, VD, 0.58), 3, 7),
+      ...arc(at(10, VY, VL, VD, 0.42), at(50, VY, VL, VD, 0.5), 3, 7),
+      ...arc(at(50, VY, VL, VD, 0.74), at(90, VY, VL, VD, 0.8), 3, 7),
     ),
-    px('bell', 'body', 5, gel, ...bell(0, -232, 90, 86, 9)),
+    px('bell', 'body', 5, gel, skirt(0, VY + 2, 104, 10, 16), ...bell(0, -222, 112, 72, 11)),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [14, -172],
-      [44, -174],
+      [22, -176],
+      [54, -178],
     ],
     size: 26,
   },
-  head: [14, -180],
-  mouth: [14, -140],
-  center: [0, -160],
+  head: [22, -184],
+  mouth: [22, -146],
+  center: [0, -170],
   motion: motion('hover', 'strike', 0.3, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'wide-fanning tentacles whose ends crackle into zigzag yellow sparks',
-  k: 0.88,
-  dy: -6,
+  hook: 'long trailing arms streaming sideways in a current, sparks crackling at their tips',
+  k: 0.92,
+  dx: 14,
+  dy: -20,
   batch: 'P14',
 });
 

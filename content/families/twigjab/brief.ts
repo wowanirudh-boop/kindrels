@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('twigjab'),
   version: 1,
   concept:
-    'A brawling leaf-green mantis whose grasping forelegs end in heavy knobbed clubs, held up in a boxer’s guard. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a long tail snorkel.',
+    'A brawling leaf-green mantis whose grasping forelegs end in heavy hammer-heel clubs, held up in a boxer’s guard. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
   inspiration: [
     'praying mantises (raised thorax, triangular head, folded raptorial forelegs, wing covers)',
     'smashing mantis shrimp (the club-like heel of the foreleg), set on an insect',

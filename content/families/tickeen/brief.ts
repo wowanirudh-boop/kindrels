@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
     psychic: 'violet rings round the tail and round eye patches; an upright, symmetric sentinel stance',
     normal: 'plain rounded pear body, round ears and a soft wedge snout',
   },
-  hook: 'a long violet-ringed tail planted on the ground as a third leg',
+  hook: 'a violet-ringed tail planted on the ground behind it as a prop',
   anchors: [
     'dark round eye patches with violet irises',
     'pale sand fur with a cream front',
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['psychic', 'normal'],
-      change: 'base: a small upright pup sitting back on its haunches, propped on its ringed tail',
+      change: 'base: a round pup sitting back on its haunches, a short ringed tail laid behind it',
       anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'normal'],
       change:
-        'stands tall on tiptoe with a long neck and one paw raised; the tail grows longer and its tip curls into a full ring',
+        'tall and lean on tiptoe, alert, one forepaw raised; the tail grows long as a prop; adds violet-tipped ear tufts',
       anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
     },
   ],

@@ -44,9 +44,9 @@ const plumes = (root: XY, tips: [number, number, number, number][]): Prim[] =>
 /** A stilt leg: tibia, heel joint, bare tarsus, and long separate spread toes. */
 const leg = (hip: XY, heel: XY, foot: XY, r: number, toe: number, w: number): Prim[] => [
   ...jointLeg('base', [hip, heel, foot], r, { knees: true }),
-  sub(lf('base', foot[0], foot[1], foot[0] + toe, -w * 0.45, w, -2), 0.45),
-  sub(lf('base', foot[0], foot[1], foot[0] + toe * 0.55, -w * 0.45, w, 2), 0.45),
-  sub(lf('base', foot[0], foot[1], foot[0] - toe * 0.55, -w * 0.45, w, 2), 0.45),
+  sub(lf('base', foot[0], foot[1], foot[0] + toe, -2, w, -2), 0.45),
+  sub(lf('base', foot[0], foot[1], foot[0] + toe * 0.55, -2, w, 2), 0.45),
+  sub(lf('base', foot[0], foot[1], foot[0] - toe * 0.55, -2, w, 2), 0.45),
 ];
 
 /** Head: cap, face, throat pouch, dagger bill with a gape seam. */
@@ -201,7 +201,7 @@ const tinselstilt = form({
       6,
       {},
       pa('base', tube(neckPts)),
-      mk(pa('second', tube(tubeBelly(neckPts, 0.45, 1).band))),
+      mk(pa('second', tube(tubeBelly(neckPts, 0.45, 1).band.map(([x, y, r]): P3 => [x, y, Math.max(r, 10)])))),
       ...head(126, -240, 30, 66, 19, 34),
     ),
   ],
@@ -220,9 +220,7 @@ const tinselstilt = form({
   motion: motion('bob', 'strike', 0.3, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'white nape plumes arching forward to a star lure dangling before the stabbing bill',
-  k: SK,
-  dx: -12,
-});
+  k: SK, dx: -16,});
 
 export default {
   provenance: provenance('content/families/tinsbill/brief.ts', 'P14', 1),
