@@ -36,6 +36,23 @@ function skirt(
   return `${p}L${at(a1, -6)}Z`;
 }
 
+/** Fin rays: short ticks across the skirt (cx, cy, rx, ry, rot), every `st` degrees. */
+function rays(cx: number, cy: number, rx: number, ry: number, rot: number, d: number, st = 24) {
+  const c = Math.cos((rot * Math.PI) / 180);
+  const s = Math.sin((rot * Math.PI) / 180);
+  let p = '';
+  for (let a = 40; a < 330; a += st) {
+    const t = (a * Math.PI) / 180;
+    const at = (k: number) => {
+      const x = (rx + k) * Math.cos(t);
+      const y = (ry + k) * Math.sin(t);
+      return `${r(cx + x * c - y * s)} ${r(cy + x * s + y * c)}`;
+    };
+    p += `M${at(0)}L${at(d)}`;
+  }
+  return lw(p, 0.5);
+}
+
 /** Rings drawn as thick closed bands (outer circle out, inner circle back): [x, y, r, band]. */
 function rings(list: [number, number, number, number][]) {
   const circ = (x: number, y: number, q: number, cw: boolean) => {
@@ -122,6 +139,7 @@ const sepiro = form({
       { role: 'hook', marking: { kind: 'rings', fill: 'accent', n: 3, size: 0.16, seed: 2 } },
       pa('second', skirt(-34, -130, 80, 48, -8, 9, 16, 24, 336)),
       pa('base', 'M44 -164C4 -184 -86 -184 -112 -146C-124 -124 -110 -98 -78 -88C-40 -78 10 -84 44 -96Z'),
+      rays(-34, -130, 80, 48, -8, 9),
       lw('M-108 -124Q-40 -98 30 -112', 0.6),
     ),
     px('head', 'head', 4, {}, el('base', 58, -122, 36, 36), lw('M30 -94Q58 -84 86 -98', 0.7)),
@@ -199,6 +217,7 @@ const mindsepia = form({
           ]),
         ),
       ),
+      rays(-40, -126, 92, 52, -10, 11, 20),
       lw('M-126 -102Q-40 -82 36 -108', 0.6),
     ),
     px('head', 'head', 4, {}, el('base', 58, -120, 38, 38), lw('M28 -90Q58 -78 92 -94', 0.7)),
