@@ -62,7 +62,8 @@ function spy(inner: BattleAgent, side: 0 | 1, out: Seen[], foeMoves: Map<string,
 function collect(): Seen[] {
   const seen: Seen[] = [];
   for (let i = 0; seen.length < STATES; i++) {
-    const setup = randomBattle(5000 + i);
+    // Every other battle carries classes, held items and combos (track T13b).
+    const setup = randomBattle(5000 + i, 6, 50, { kit: i % 2 === 1 });
     const movesOf = setup.sides.map(
       (s) => new Map(s.roster.map((k) => [k.uid as string, k.moves.map((m) => m.moveId as string)])),
     );

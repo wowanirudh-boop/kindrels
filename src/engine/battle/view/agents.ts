@@ -70,7 +70,11 @@ export function legalCombosFromView(
     const cost =
       me.comboCosts?.find((x) => x.comboId === c.comboId)?.cost ?? comboCost(registry, holder, c, data);
     if (cost === null || cost > me.kindrel.stamina) continue;
-    const aimed = moves.some((m) => m.target === 'foe' || m.target === 'anyOther');
+    // The engine checks a chosen target against the first aimable component (as `comboLegal`).
+    const shape = moves
+      .map((m) => m.target)
+      .find((t) => t === 'foe' || t === 'anyOther' || t === 'selfOrAlly');
+    const aimed = shape === 'foe' || shape === 'anyOther';
     if (view.format === 'doubles' && aimed) {
       view.foe.active.forEach((f, s) => {
         if (f && f.hpPct > 0)

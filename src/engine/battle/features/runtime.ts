@@ -574,15 +574,19 @@ export class FeatureRuntime implements FeatureHost {
    * windup may answer it at once), and reactive combos arm in secret.
    */
   beginTurn(queue: readonly QueueEntry[]): void {
+    // Reactive combos arm first, so they can answer a windup anywhere in the queue.
+    const winding: { ks: KindrelState; combo: PlayerCombo }[] = [];
     for (const e of queue) {
       if (e.action.kind !== 'combo') continue;
       const ks = activeAt(this.state, e.side, e.slot);
       if (!ks || ks.k.uid !== e.uid) continue;
       const combo = ownedCombo(ks, e.action.comboId) as PlayerCombo;
-      if (comboModeOf(combo) === 'reactive') {
+      if (comboModeOf(combo) === 'reactive')
         this.armed.set(ks.k.uid, { comboId: combo.comboId, on: combo.trigger?.on as ReactiveTrigger });
-        continue;
-      }
+      else winding.push({ ks, combo });
+    }
+    for (const { ks, combo } of winding) {
+      if (!isAble(ks)) continue;
       const cost = comboCost(this.port.registry, ks, combo, this.port.data) as number;
       this.windups.set(ks.k.uid, { comboId: combo.comboId, cost, cancelled: false });
       ks.volatiles.windup = { turnsLeft: null, since: this.state.turn, by: ks.k.uid };
