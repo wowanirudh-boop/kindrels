@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { aLeg, type XY } from '../../art/plans/arachnid';
+import { aLeg, fangs, type XY } from '../../art/plans/arachnid';
 import { ca, claws, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'cowlwhip';
@@ -215,6 +215,8 @@ const cowlwhip = form({
       ),
     ),
     px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -36], [78, -92], [110, -96], 1.1, true, 110)),
+    // Chelicerae with magenta fangs jutting below the face, in front of the palp bases.
+    pc('jaws', 'body', 9, ...fangs('extra', 'accent', ...T1([76, -38]), 0.9, 16)),
   ],
   eyes: {
     style: 'bead',
@@ -229,7 +231,7 @@ const cowlwhip = form({
   center: [0, -45],
   dx: 0,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
-  anatomy: ['legs', 'claws', 'tail'],
+  anatomy: ['legs', 'claws', 'tail', 'jaws'],
   hook: 'big spiny palps raised before the face, tipped with magenta hooks, and a long thin whip tail',
 });
 
@@ -362,6 +364,7 @@ const cowlfang = form({
       ),
     ),
     px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [84, -140], [114, -146], 1.25, true, 105)),
+    pc('jaws', 'body', 9, ...fangs('extra', 'accent', ...T2([76, -38]), 0.95, 16)),
   ],
   eyes: {
     style: 'bead',
@@ -373,7 +376,7 @@ const cowlfang = form({
   center: [0, -80],
   dx: 0,
   motion: motion('breathe', 'lunge', 0.6, 0.03),
-  anatomy: ['legs', 'claws', 'tail'],
+  anatomy: ['legs', 'claws', 'tail', 'jaws'],
   hook: 'big spiny palps raised before the face, tipped with magenta hooks, and a long thin whip tail',
 });
 

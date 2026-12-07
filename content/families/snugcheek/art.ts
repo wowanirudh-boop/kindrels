@@ -29,6 +29,15 @@ const ear = (c: XY, rad: number): Prim[] => [
   mk(ci('accent', c[0] + 2, c[1] + 3, r(rad * 0.6))),
 ];
 
+/** A short furred tail stub: a russet nub rooted under the rump, with a fur seam. */
+const stub = (x0: number, y0: number, x1: number, y1: number): Prim[] => [
+  ca('base', x0, y0, x1, y1, 12, 9),
+  lw(
+    `M${r((x0 + x1 * 2) / 3)} ${r((y0 + y1 * 2) / 3) - 5}L${r((x0 + x1 * 2) / 3) + 2} ${r((y0 + y1 * 2) / 3) + 5}`,
+    0.5,
+  ),
+];
+
 /** A hind foot: a white sole with three toe seams. */
 const foot = (x: number, w: number, h = 11): Prim[] => [
   sub(el('extra', x, -h, w, h), 0.5),
@@ -70,6 +79,7 @@ const snugcheek = form({
   surface: 'fur',
   pieces: [
     pc('earF', 'earF', 1, ...ear([10, -168], 18)),
+    pc('tail', 'tail1', 2, ...stub(-96, -98, -118, -110)),
     pc('feetF', 'legBN', 2, ...foot(-60, 24), ...foot(26, 18, 10)),
     px(
       'body',
@@ -116,8 +126,8 @@ const snugcheek = form({
   mouth: [110, -100],
   center: [-10, -80],
   motion: motion('bob', 'pounce', 0.5, 0.04),
-  anatomy: ['legs', 'jaws', 'hands'],
-  hook: 'a tailless field hamster in three colours: russet back, white cheek and flank blazes, and a black belly',
+  anatomy: ['legs', 'tail', 'jaws', 'hands'],
+  hook: 'a stub-tailed field hamster in three colours: russet back, white cheek and flank blazes, and a black belly',
   batch: 'P13',
   k: 0.92,
   dx: 0,
@@ -139,6 +149,7 @@ const stashcheek = form({
     pc('earF', 'earF', 1, ...ear([-12, -270], 19)),
     pc('cheekF', 'head', 2, el('extra', -34, -206, 34, 30, 10)),
     pc('feetF', 'legBN', 2, ...foot(-62, 24, 10)),
+    pc('tail', 'tail1', 2, ...stub(-76, -42, -102, -32)),
     px(
       'body',
       'body',
@@ -211,7 +222,7 @@ const stashcheek = form({
   mouth: [66, -202],
   center: [0, -104],
   motion: motion('bob', 'slam', 0.45, 0.035),
-  anatomy: ['legs', 'jaws', 'hands', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws', 'hands', 'claws'],
   hook: 'rears up on its hind legs with its black belly bared, forepaws raised high with claws spread and both white cheeks puffed',
   batch: 'P13',
   k: 0.72,

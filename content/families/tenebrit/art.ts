@@ -30,6 +30,19 @@ function pill(x: number, y: number, rx: number, ry: number, tilt: number): Prim[
   ];
 }
 
+/**
+ * A defensive spine off the rear of the body: a magenta thorn `len` long jutting back along `deg`
+ * and curling up at the tip, with a short barb on its upper edge.
+ */
+function spine(x: number, y: number, len: number, deg: number): Prim[] {
+  const a = (deg * Math.PI) / 180;
+  const m: XY = [Math.round(x + Math.cos(a) * len * 0.45), Math.round(y + Math.sin(a) * len * 0.45 - 4)];
+  return [
+    ...claws('accent', [[x, y]], len, deg, 0.35),
+    ...claws('accent', [m], Math.round(len * 0.4), deg + 40, 0.3),
+  ];
+}
+
 /** Chevrons: one marking on the back, magenta. */
 const CHEV = { kind: 'stripes', fill: 'accent', n: 3, size: 0.24, angle: 70 } as const;
 
@@ -68,6 +81,7 @@ const tenebrit = form({
     pc('legsF', 'legBF', 1, ...fan([0, -112], [0, -46, 114, 40], [-22, -64, -116, -158], 84)),
     px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -112, 40, 29, -4)),
     pc('legsN', 'legBN', 4, ...fan([0, -112], [0, -46, 116, 41], [166, 126, 54, 14], 76, 'second')),
+    pc('spine', 'body', 5, ...spine(-34, -114, 42, -172)),
   ],
   eyes: {
     style: 'bead',
@@ -82,7 +96,7 @@ const tenebrit = form({
   center: [0, -112],
   dy: 8,
   motion: motion('breathe', 'pounce', 0.55, 0.035),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a plum pill body with magenta chevrons, slung high between eight very long, thin bent legs',
 });
 
@@ -129,6 +143,7 @@ const tenebrach = form({
         { band: 'second' },
       ),
     ),
+    pc('spine', 'body', 5, ...spine(-48, -76, 44, -166)),
   ],
   eyes: {
     style: 'bead',
@@ -143,7 +158,7 @@ const tenebrach = form({
   center: [0, -70],
   dy: 3,
   motion: motion('breathe', 'pounce', 0.45, 0.04),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a big chevroned pill body bobbed low between towering knees, the long second legs raised as feelers',
 });
 

@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ci, el, form, lw, motion, pa, pc, provenance, px } from '../../art/plans/kit';
+import { ci, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'voidhatch';
 /** Dusty rust-umber body, sand bands, egg sac and spiderlings, amber fangs, burrow-dark extra. */
@@ -96,6 +96,30 @@ const voidhatch = form({
   hook: 'a low, wide-legged rust-umber wolf spider holding a round pale egg sac up at its spinnerets',
 });
 
+/**
+ * The armoured shell under the brood: overlapping hard plates round the rear and lower rim of the
+ * abdomen (scalloping its outline), each showing a dark lower edge, the spiderlings riding on top.
+ */
+function shell(x: number, y: number, rx: number, ry: number, tilt: number): Prim[] {
+  const t = (tilt * Math.PI) / 180;
+  const P = (deg: number, k: number): XY => {
+    const a = (deg * Math.PI) / 180;
+    const u = Math.cos(a) * rx * k;
+    const v = Math.sin(a) * ry * k;
+    return [r1(x + u * Math.cos(t) - v * Math.sin(t)), r1(y + u * Math.sin(t) + v * Math.cos(t))];
+  };
+  return [160, 128, 96, 64].flatMap((deg, i) => {
+    const [px0, py0] = P(deg, 0.8);
+    const a = tilt + deg - 90 + i * 4;
+    const ar = (a * Math.PI) / 180;
+    // A dark plate edge, then the rust plate face lifted towards the body centre over it.
+    return [
+      sub(el('extra', px0, py0, 27, 19, a), 0.45),
+      sub(el('base', r1(px0 + Math.sin(ar) * 6), r1(py0 - Math.cos(ar) * 6), 25, 16, a), 0.45),
+    ];
+  });
+}
+
 /* Voidcradle: big, rearing at the rim of its burrow, front legs raised, spiderlings on its back. */
 const BROOD: XY[] = [
   [-92, -104],
@@ -165,6 +189,7 @@ const voidcradle = form({
       ),
     ),
     px('abdomen', 'tail1', 2, { marking: CHEV }, el('base', -44, -88, 58, 44, -14)),
+    pc('shell', 'tail1', 2, ...shell(-44, -88, 58, 44, -14)),
     px(
       'brood',
       'crest',
@@ -243,7 +268,7 @@ const voidcradle = form({
   mouth: [80, -94],
   center: [-14, -96],
   motion: motion('breathe', 'pounce', 0.45, 0.03),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a rearing rust-umber wolf spider at its burrow rim, its back heaped with pale riding spiderlings',
 });
 

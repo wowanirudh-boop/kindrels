@@ -39,6 +39,16 @@ function pincer(sh: XY, elb: XY, wr: XY, deg: number, s: number, gape: number, s
   return out;
 }
 
+/** A pair of chelicerae: pale steel stubs at the head front, each with two crimson fingers. */
+function jaws(x: number, y: number, s: number): Prim[] {
+  const one = (cx: number, cy: number, k: number): Prim[] => [
+    ca('second', r(cx - 10 * k), r(cy + 1 * k), cx, cy, Math.max(5.4, 6 * k), Math.max(5.2, 5.6 * k)),
+    ...claws('accent', [[r(cx + 2 * k), r(cy - 3 * k)]], 10 * k, -12, 0.35),
+    ...claws('accent', [[r(cx + 2 * k), r(cy + 3 * k)]], 9 * k, 14, -0.35),
+  ];
+  return [...one(x + 3 * s, y - 7 * s, 0.9 * s), ...one(x, y + 3 * s, s)];
+}
+
 /** The flat teardrop body: a broad rounded abdomen with plate seams, a small carapace in front. */
 function body(ax: number, ay: number, rx: number, ry: number, tilt: number): Prim[] {
   const seam = (u: number) => {
@@ -155,6 +165,7 @@ const sablepinch = form({
       ),
     ),
     px('claw', 'armN', 6, { role: 'hook' }, ...pincer([36, -34], [52, -68], [70, -80], -20, 1.05, 4, true)),
+    pc('jaws', 'body', 7, ...jaws(57, -40, 1)),
   ],
   eyes: {
     style: 'bead',
@@ -169,7 +180,7 @@ const sablepinch = form({
   center: [-10, -50],
   dx: -14,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
-  anatomy: ['legs', 'claws'],
+  anatomy: ['legs', 'claws', 'jaws'],
   hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 
@@ -286,6 +297,7 @@ const sabletrap = form({
       ),
     ),
     px('claw', 'armN', 6, { role: 'hook' }, ...pincer([42, -44], [74, -84], [82, -118], -55, 1.1, 13, true)),
+    pc('jaws', 'body', 7, ...jaws(66, -50, 1.1)),
   ],
   eyes: {
     style: 'bead',
@@ -300,7 +312,7 @@ const sabletrap = form({
   center: [-10, -70],
   dx: -15,
   motion: motion('breathe', 'slam', 0.45, 0.03),
-  anatomy: ['legs', 'claws'],
+  anatomy: ['legs', 'claws', 'jaws'],
   hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 

@@ -341,6 +341,13 @@ const pagorime = form({
       ),
     ),
     pc(
+      'horns',
+      'head',
+      1,
+      pa('extra', 'M64 -118Q62 -146 56 -166Q76 -150 80 -120Z'),
+      pa('extra', 'M84 -116Q84 -140 82 -160Q100 -142 98 -114Z'),
+    ),
+    pc(
       'jaw',
       'head',
       2,
@@ -407,7 +414,7 @@ const pagorime = form({
   mouth: [126, -76],
   center: [-6, -96],
   motion: motion('swim', 'slam', 0.35, 0.03),
-  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws', 'horns'],
   hook: 'two tall sail fins of hexagonal ice raised along the back',
   k: 0.79,
   dx: 2,

@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, mk, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'cogwhorl';
 /** Brass lorica and wheels, glassy pale teal body, violet thinking-jaw glow, dark bronze hubs. */
@@ -113,6 +113,34 @@ function head(F: Frame, rx: number, ry: number): Prim[] {
   ];
 }
 
+/** Short glassy feeding tentacles curling out of the lorica aperture, a cluster on each side. */
+function tentacles(F: Frame, reach: number): Prim[] {
+  const out: Prim[] = [];
+  for (const d of [-1, 1]) {
+    const T = (u: number, v: number, r: number): T => [...F.W(d * u, v), r1(Math.max(5, r * F.s))];
+    out.push(
+      pa(
+        'second',
+        tube([T(40, -96, 9), T(40 + reach * 0.6, -100, 8), T(40 + reach, -116, 7), T(34 + reach, -134, 6)]),
+      ),
+      sub(
+        pa(
+          'second',
+          tube([
+            T(36, -90, 8),
+            T(36 + reach * 0.55, -82, 7),
+            T(38 + reach * 0.85, -70, 6),
+            T(28 + reach * 0.8, -60, 6),
+          ]),
+        ),
+        0.5,
+      ),
+      sub(ci('base', ...F.W(d * (34 + reach), -136), r1(Math.max(6, 8 * F.s))), 0.5),
+    );
+  }
+  return out;
+}
+
 interface Spec {
   o: XY;
   lean: number;
@@ -123,6 +151,8 @@ interface Spec {
   head: [number, number];
   spines?: boolean;
   plates: number;
+  /** How far the aperture tentacles reach out past the rim. */
+  reach: number;
   /** Lorica height as a share of the full cup (the head and wheels sit lower to match). */
   cup?: number;
 }
@@ -141,6 +171,7 @@ function rotifer(p: Spec): { pieces: ArtPiece[]; F: Frame } {
     ),
   );
   const pieces: ArtPiece[] = [
+    px('tentacles', 'body', 1, { surface: 'gel' }, ...tentacles(F, p.reach)),
     px('foot', 'body', 2, { surface: 'gel' }, ...foot(p.feet, p.toe)),
     px('head', 'head', 3, { surface: 'gel', role: 'feature' }, ...head(F, p.head[0], p.head[1])),
     px('lorica', 'body', 4, { surface: 'metal' }, ...lorica(L, p.spines === true, p.plates, cup)),
@@ -177,6 +208,7 @@ const b1 = rotifer({
   wheels: [{ at: [-6, -186], r: 38, n: 10, h: 12 }],
   head: [72, 58],
   plates: 1,
+  reach: 32,
   cup: 0.62,
 });
 const cogwhorl = form({
@@ -195,7 +227,7 @@ const cogwhorl = form({
   mouth: b1.F.W(40, -94),
   center: b1.F.W(0, -50),
   motion: motion('sway', 'strike', 0.5, 0.04),
-  anatomy: ['jaws', 'shell', 'noLegs'],
+  anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
   hook: 'one spinning brass cog-wheel of cilia on top of a glassy head',
 });
 
@@ -218,6 +250,7 @@ const b2 = rotifer({
   ],
   head: [56, 42],
   plates: 2,
+  reach: 34,
 });
 const cogchamber = form({
   id: 'cogchamber',
@@ -232,7 +265,7 @@ const cogchamber = form({
   mouth: b2.F.W(40, -94),
   center: b2.F.W(0, -50),
   motion: motion('sway', 'strike', 0.45, 0.035),
-  anatomy: ['jaws', 'shell', 'noLegs'],
+  anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
   hook: 'twin brass cog-wheels of cilia turning on a leaning glassy head',
 });
 
@@ -256,6 +289,7 @@ const b3 = rotifer({
   head: [54, 40],
   spines: true,
   plates: 3,
+  reach: 36,
 });
 const cogsage = form({
   id: 'cogsage',
@@ -270,7 +304,7 @@ const cogsage = form({
   mouth: b3.F.W(40, -94),
   center: b3.F.W(0, -50),
   motion: motion('sway', 'strike', 0.3, 0.025),
-  anatomy: ['jaws', 'shell', 'noLegs'],
+  anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
   hook: 'two large brass cog-wheels of cilia spread like a crown over a spined, engraved lorica',
 });
 

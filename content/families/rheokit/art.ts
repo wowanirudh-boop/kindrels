@@ -32,6 +32,47 @@ const spark = (x: number, y: number, r: number, fill: S = 'accent') =>
   );
 
 /**
+ * Bony brow knobs: a pair of short swept-back scute crests rising behind the eyes (the line's
+ * horns), `h` long in head units; they grow with each stage.
+ */
+const brow = (L: (x: number, y: number) => XY, s: number, h: number, fill: S) =>
+  h <= 0
+    ? []
+    : (
+        [
+          [-22, -18],
+          [-8, -24],
+        ] as XY[]
+      ).map(([x, y]) => lf(fill, ...L(x, y), ...L(rd(x - h * 0.7), rd(y - h * 0.75)), rd(14 * s), -2));
+
+/**
+ * A vestigial skin sail at the shoulder (the line's wings): a small webbed flap fanned from a root
+ * `r` at `ang` degrees, `len` long and `spread` degrees wide, with a scalloped trailing edge between
+ * three bony fin rays.
+ */
+function sail(r: XY, ang: number, len: number, spread: number, fill: S, ribs = true) {
+  const T = (d: number, l: number): XY => {
+    const a = ((ang + d) * Math.PI) / 180;
+    return [rd(r[0] + Math.cos(a) * l), rd(r[1] + Math.sin(a) * l)];
+  };
+  const h = spread / 2;
+  const [a0, a1] = [T(-h - 40, 6), T(h + 40, 6)];
+  const [t0, t1, t2] = [T(-h, len * 0.8), T(0, len), T(h, len * 0.86)];
+  const d = `M${P(a0)}L${P(t0)}Q${P(T(-h / 2, len * 0.58))} ${P(t1)}Q${P(T(h / 2, len * 0.6))} ${P(t2)}L${P(a1)}Z`;
+  return [
+    ribs ? sub(pa(fill, d), 0.45) : pa(fill, d),
+    ...(ribs
+      ? [
+          lw(
+            `M${P(T(-h / 2, 8))}L${P(T(-h / 2, len * 0.5))}M${P(T(h / 2, 8))}L${P(T(h / 2, len * 0.5))}`,
+            0.6,
+          ),
+        ]
+      : []),
+  ];
+}
+
+/**
  * A long-snouted river head at `o`, turned `rot` degrees: a narrow skull with a raised eye bump, a
  * needle-thin upper jaw `len` long, a lower jaw dropped `open` degrees on its hinge, a zig-zag of
  * fine interlocking teeth, and on the snout tip the knob: a copper collar under a porcelain bulb
@@ -45,6 +86,8 @@ function ghHead(
   open: number,
   knob: number,
   k: { bulb: S; collar: S },
+  horn = 0,
+  hornFill: S = 'second',
 ) {
   const L = at(o, s, rot);
   const tip = 18 + len;
@@ -69,6 +112,7 @@ function ghHead(
     jaw,
     head: [
       el('base', ...L(0, 0), rd(30 * s), rd(19 * s), rot),
+      ...brow(L, s, horn, hornFill),
       sub(el('base', ...L(-4, -16), rd(15 * s), rd(10 * s), rot), 0.5),
       sub(ca('base', ...L(16, -2), ...L(tip, 0), 11, 8), 0.55),
       lw(teeth, 0.6),
@@ -141,7 +185,7 @@ function paddle(a: XY, b: XY, len: number, w: number) {
   ];
 }
 
-const kitHead = ghHead([58, -76], 1.05, -40, 46, 0, 7, { bulb: 'accent', collar: 'extra' });
+const kitHead = ghHead([58, -76], 1.05, -40, 46, 0, 7, { bulb: 'accent', collar: 'extra' }, 18);
 const rheokit = form({
   id: 'rheokit',
   family,
@@ -202,6 +246,7 @@ const rheokit = form({
         ],
         'extra',
       ),
+      ...sail([24, -54], -130, 42, 55, 'second'),
     ),
     px(
       'legs',
@@ -221,11 +266,11 @@ const rheokit = form({
   k: 1,
   dx: 0,
   motion: motion('breathe', 'lunge', 0.45, 0.025),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
   hook: 'a hatchling basking belly-down, head raised on a short needle snout with a porcelain nub',
 });
 
-const wyrmHead = ghHead([62, -66], 1, 0, 64, 0, 11, { bulb: 'accent', collar: 'extra' });
+const wyrmHead = ghHead([62, -66], 1, 0, 64, 0, 11, { bulb: 'accent', collar: 'extra' }, 22);
 const rheowyrm = form({
   id: 'rheowyrm',
   family,
@@ -288,6 +333,7 @@ const rheowyrm = form({
         ],
         'extra',
       ),
+      ...sail([26, -64], -135, 50, 60, 'second'),
     ),
     px(
       'legs',
@@ -307,11 +353,11 @@ const rheowyrm = form({
   k: 0.76,
   dx: 0,
   motion: motion('breathe', 'lunge', 0.35, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
   hook: 'sprawled belly-down, the long needle snout held forward with a porcelain insulator knob on the tip',
 });
 
-const stormHead = ghHead([30, -176], 1.1, -78, 66, 36, 15, { bulb: 'accent', collar: 'extra' });
+const stormHead = ghHead([30, -176], 1.1, -78, 66, 36, 15, { bulb: 'accent', collar: 'extra' }, 24);
 const rheostorm = form({
   id: 'rheostorm',
   family,
@@ -377,7 +423,14 @@ const rheostorm = form({
       ),
     ),
     px('legs', 'legFN', 4, hide, ...leg([-14, -56], [18, -34], [6, -11], 16, [0, -14, 180])),
-    px('arm', 'legFN', 4, hide, ...leg([26, -118], [58, -100], [80, -114], 14, [-30, 0, 30], 18)),
+    px(
+      'arm',
+      'legFN',
+      4,
+      hide,
+      ...sail([32, -116], -40, 66, 65, 'extra', false),
+      ...leg([26, -118], [58, -100], [80, -114], 14, [-30, 0, 30], 18),
+    ),
     px('jaw', 'jaw', 5, hide, ...stormHead.jaw),
     px(
       'head',
@@ -396,11 +449,11 @@ const rheostorm = form({
   k: 0.78,
   dx: 22,
   motion: motion('breathe', 'strike', 0.3, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
   hook: 'reared out of the river, jaws open to the sky, the porcelain knob crackling with sparks',
 });
 
-const blazeHead = ghHead([52, -44], 1.12, 6, 52, 0, 13, { bulb: 'extra', collar: 'second' });
+const blazeHead = ghHead([52, -44], 1.12, 6, 52, 0, 13, { bulb: 'extra', collar: 'second' }, 24, 'accent');
 const rheoblaze = form({
   id: 'rheoblaze',
   family,
@@ -461,6 +514,7 @@ const rheoblaze = form({
         ],
         'second',
       ),
+      ...sail([26, -70], -140, 56, 60, 'second'),
     ),
     px(
       'legs',
@@ -487,7 +541,7 @@ const rheoblaze = form({
   k: 0.76,
   dx: 4,
   motion: motion('breathe', 'slam', 0.25, 0.025),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
   hook: 'lying low and broad, soot-black with ember-glowing scute rows and a red-hot snout knob',
 });
 
