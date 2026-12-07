@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/chandlewisp/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Chandlewisp',
         types: ['poison', 'ghost'],
         base: {
-          hp: 79,
-          atk: 76,
-          def: 82,
-          spa: 97,
-          spd: 96,
-          spe: 72,
+          hp: 92,
+          atk: 75,
+          def: 72,
+          spa: 100,
+          spd: 84,
+          spe: 79,
         },
-        anatomy: ['floating', 'hands'],
+        anatomy: ['fins', 'tail', 'noLegs', 'stinger', 'floating'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['venomist', 'duskstalker', 'arcanist'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'kindle',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -122,27 +122,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'sap-sip',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'grave-grasp',
-          },
-          {
-            level: 88,
             moveId: 'lingering-dread',
           },
           {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'blight-pulse',
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 127,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'soul-siphon',
-          },
-          {
-            level: 158,
             moveId: 'corroding-claw',
           },
           {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
             level: 175,
-            moveId: 'furnace-breath',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -166,15 +166,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 232,
             moveId: 'phantom-surge',
           },
           {
+            level: 232,
+            moveId: 'purge-draught',
+          },
+          {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'purge-draught',
+            moveId: 'wailing-tide',
           },
           {
             level: 430,
-            moveId: 'pyre-burst',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'wailing-tide',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'cinder-flick',
+          'breeze-cut',
           'spectral-tap',
           'stare-down',
           'venom-prick',
-          'kindle',
+          'buffeting-wind',
           'bile-spit',
           'wisp-bolt',
           'leaf-dart',
           'hold-fast',
           'gall-strike',
           'miasma-wave',
+          'gale-slice',
           'steady-breath',
-          'sap-sip',
-          'grave-grasp',
           'lingering-dread',
-          'echo-burst',
+          'rolling-charge',
           'blight-pulse',
-          'canopy-beam',
           'soul-siphon',
+          'canopy-beam',
           'corroding-claw',
-          'furnace-breath',
+          'vortex-lance',
+          'echo-burst',
           'hollowing-gaze',
-          'bracing-stance',
           'phantom-surge',
-          'magma-surge',
+          'purge-draught',
+          'verdant-siphon',
           'rot-crush',
           'grand-clamour',
           'venom-deluge',
           'forest-fury',
           'spectre-crash',
-          'purge-draught',
-          'pyre-burst',
           'wailing-tide',
+          'bracing-stance',
+          'jetstream-burst',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   chandlewisp:
-    'A nodding ghost-pipe mushroom bud of the flooded catacombs that drifts on wisps instead of roots, luring with a bead of marsh-gas flame at its cap tip.',
+    'A ghost shark of the flooded catacombs: a pale chimaera that glides on wide wing-like fins, stares with huge reflective eyes over a blunt rabbit-like snout, carries a venomous violet spine before its dorsal fin and trails a long rat-tail that frays into curling wisp.',
 };

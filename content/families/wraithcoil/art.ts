@@ -9,10 +9,10 @@ type XY = [number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /** The straight cone shell: its axis runs from the aperture A back to the tip B, radius RA to RB. */
-const A: XY = [44, -122];
-const B: XY = [-112, -184];
-const RA = 44;
-const RB = 7;
+const A: XY = [12, -98];
+const B: XY = [-164, -190];
+const RA = 36;
+const RB = 8;
 const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: XY = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: XY = [-U[1], U[0]];
@@ -59,20 +59,20 @@ const wraithcoil = form({
       { surface: 'gel' },
       ...tentacle(
         [
-          [84, -110, 10],
-          [104, -122, 8.5],
-          [118, -136, 7],
-          [126, -128, 6],
+          [64, -100, 11],
+          [94, -112, 9.5],
+          [118, -126, 8],
+          [130, -118, 7],
         ],
         false,
         'base',
       ),
       ...tentacle(
         [
-          [84, -100, 10],
-          [106, -98, 8.5],
-          [122, -106, 7],
-          [128, -118, 6],
+          [58, -84, 11],
+          [76, -60, 9.5],
+          [84, -36, 8],
+          [98, -26, 7],
         ],
         false,
         'base',
@@ -83,9 +83,9 @@ const wraithcoil = form({
       'tail1',
       1,
       { surface: 'gel' },
-      sub(lf('second', ...C(0.9, -0.2), -126, -214, 16, -8), 0.45),
-      sub(lf('second', ...C(0.92, 0), -130, -184, 15, 6), 0.45),
-      sub(lf('second', ...C(0.9, 0.3), -120, -156, 13, 8), 0.45),
+      sub(lf('second', ...C(0.9, -0.3), -168, -236, 18, -10), 0.45),
+      sub(lf('second', ...C(0.92, 0), -184, -206, 16, 6), 0.45),
+      sub(lf('second', ...C(0.88, 0.4), -178, -168, 14, 8), 0.45),
     ),
     px(
       'shell',
@@ -93,8 +93,8 @@ const wraithcoil = form({
       2,
       { surface: 'glossy', role: 'hook' },
       cone(),
-      ...[0.1, 0.21, 0.31, 0.4, 0.49, 0.57, 0.65, 0.72, 0.79].map(septum),
-      sub(pa('accent', tube([[...C(0.03, 0.1), 5.5] as P, [...C(0.86, 0.12), 5] as P])), 0.4),
+      ...[0.1, 0.2, 0.3, 0.39, 0.48, 0.56, 0.64, 0.71, 0.78].map(septum),
+      sub(pa('accent', tube([[...C(0.04, 0.05), 7] as P, [...C(0.84, 0.05), 6] as P])), 0.4),
       sub(
         pa('second', `M${S(C(0.84, -1))}L${S(C(1, -1))}Q${S(C(1.06, 0))} ${S(C(1, 1))}L${S(C(0.84, 1))}Z`),
         0.4,
@@ -105,19 +105,15 @@ const wraithcoil = form({
       'head',
       3,
       { surface: 'gel' },
-      el('second', 76, -112, 34, 30, -8),
-      lw('M92 -92Q102 -88 110 -94', 0.7),
+      el('second', 42, -92, 36, 30, -14),
+      lw('M60 -72Q70 -68 78 -74', 0.7),
     ),
     px(
       'hood',
       'head',
       4,
       { surface: 'matte', role: 'feature' },
-      pa(
-        'accent',
-        'M26 -150Q44 -170 80 -164Q106 -158 110 -130Q94 -140 74 -140Q52 -140 40 -118Q30 -132 26 -150Z',
-      ),
-      lw('M40 -156Q72 -166 100 -148', 0.6),
+      pa('accent', 'M0 -126Q22 -142 48 -132Q70 -124 76 -104Q58 -114 40 -112Q20 -110 10 -94Q-2 -108 0 -126Z'),
     ),
     px(
       'arms',
@@ -126,25 +122,25 @@ const wraithcoil = form({
       { surface: 'gel', role: 'feature' },
       ...tentacle(
         [
-          [88, -98, 10.5],
-          [106, -86, 9],
-          [120, -84, 7.5],
-          [126, -96, 6],
+          [66, -88, 12],
+          [98, -94, 10],
+          [122, -98, 8.5],
+          [132, -88, 7],
         ],
         true,
       ),
       ...tentacle([
-        [82, -94, 10.5],
-        [94, -74, 9],
-        [110, -62, 7.5],
-        [122, -66, 6],
+        [64, -80, 12],
+        [92, -70, 10],
+        [112, -56, 8.5],
+        [116, -42, 7],
       ]),
       ...tentacle(
         [
-          [74, -92, 10.5],
-          [76, -70, 9],
-          [86, -52, 7.5],
-          [100, -46, 6],
+          [54, -74, 12],
+          [64, -50, 10],
+          [66, -24, 8.5],
+          [78, -10, 7],
         ],
         true,
       ),
@@ -153,19 +149,19 @@ const wraithcoil = form({
   eyes: {
     style: 'glow',
     at: [
-      [76, -116],
-      [98, -118],
+      [46, -98],
+      [68, -104],
     ],
-    size: 22,
+    size: 26,
     iris: 'extra',
   },
-  head: [78, -114],
-  mouth: [100, -92],
-  center: [-30, -160],
+  head: [44, -94],
+  mouth: [70, -74],
+  center: [-60, -140],
   motion: motion('hover', 'strike', 0.25, 0.03),
   anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
-  k: 0.9,
-  dx: -2,
+  k: 0.76,
+  dx: 24,
   hook: 'a very long, straight, tapering cone shell ringed with chamber walls, fading into a wisp at its far tip',
 });
 
