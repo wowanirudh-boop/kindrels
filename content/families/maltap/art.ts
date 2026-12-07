@@ -48,22 +48,33 @@ const ear = (b: XY, t: XY, w: number, bend: number): Prim[] => [
 ];
 
 /**
- * The tapping hand: a black palm at the wrist, two short curled fingers, and the long skeletal
- * middle finger in three bony segments with knuckles and a hooked claw at the tip.
+ * The tapping hand: a broad black palm at the wrist with two short curled fingers, and the long,
+ * thin, bony middle finger in two dark segments with one knuckle (a slate bump, not a ring) and a
+ * large pale hooked claw at the tip. `bow` bends the finger sideways.
  */
-function hand(w: XY, tip: XY, s: number, arch = 10): Prim[] {
-  const k1: XY = [r(w[0] + (tip[0] - w[0]) * 0.4), r(w[1] + (tip[1] - w[1]) * 0.2 - arch)];
-  const k2: XY = [r(w[0] + (tip[0] - w[0]) * 0.8), r(w[1] + (tip[1] - w[1]) * 0.45 - arch * 0.6)];
+function hand(w: XY, tip: XY, s: number, bow = 10, clawAng = 90, t = 5.5): Prim[] {
+  const dx = tip[0] - w[0];
+  const dy = tip[1] - w[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = uy;
+  const ny = -ux;
+  const at = (u: number, b: number): XY => [r(w[0] + dx * u + nx * b), r(w[1] + dy * u + ny * b)];
+  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const palm = at(0.08, 0);
+  const k1 = at(0.5, bow);
+  const f1 = at(0.2, s * 6);
+  const f2 = at(0.18, -s * 6);
   return [
-    el('extra', w[0], w[1], s * 5, s * 4.5),
-    sub(ca('extra', w[0] + s * 3, w[1] + s * 2, w[0] + s * 7, w[1] + s * 7, 5.5, 5.5), 0.45),
-    sub(ca('extra', w[0], w[1] + s * 3, w[0] + s * 3, w[1] + s * 9, 5.5, 5.5), 0.45),
-    sub(ca('extra', w[0] + s * 2, w[1] - s, k1[0], k1[1], 5.5, 5.5), 0.45),
-    sub(ca('extra', k1[0], k1[1], k2[0], k2[1], 5.5, 5.5), 0.45),
-    sub(ca('extra', k2[0], k2[1], tip[0], tip[1], 5.5, 5.5), 0.45),
-    sub(ci('second', k1[0], k1[1], 6), 0.45),
-    sub(ci('second', k2[0], k2[1], 6), 0.45),
-    ...claws('second', [tip], 12, 90, 0.4),
+    el('extra', palm[0], palm[1], s * 7, s * 5.5, ang),
+    sub(ca('extra', palm[0], palm[1], f1[0], f1[1], t + 0.5, t), 0.45),
+    sub(ca('extra', palm[0], palm[1], f2[0], f2[1], t + 0.5, t), 0.45),
+    ...claws('second', [f1, f2], 8, ang + 40, 0.4),
+    sub(ca('extra', palm[0], palm[1], k1[0], k1[1], t + 0.5, t), 0.45),
+    sub(ca('extra', k1[0], k1[1], tip[0], tip[1], t, t), 0.45),
+    sub(ci('base', k1[0], k1[1], t + 0.5), 0.45),
+    ...claws('second', [tip], 18, clawAng, 0.55),
   ];
 }
 
@@ -74,10 +85,10 @@ const arm = (sh: XY, el2: XY, wr: XY, t: number, fill: 'base' | 'extra' = 'base'
 ];
 
 /**
- * The bushy tail: a broad shaggy plume curling up behind (a bent leaf), with pointed guard-hair
- * locks along its outer edge and a pale tip.
+ * The bushy tail: a broad shaggy plume (a bent leaf), with pointed locks along its outer edge and
+ * a frosted tip of pale guard hairs.
  */
-const tail = (b: XY, t: XY, w: number, bend: number, locks: [XY, XY][]) =>
+const tail = (b: XY, t: XY, w: number, bend: number, locks: [XY, XY][], tip: [XY, XY]) =>
   px(
     'tail',
     'tail1',
@@ -85,7 +96,7 @@ const tail = (b: XY, t: XY, w: number, bend: number, locks: [XY, XY][]) =>
     fur,
     lf('base', b[0], b[1], t[0], t[1], w, bend),
     ...locks.map(([lb, lt]) => sub(tuft('base', lb, lt, 3, 26, false), 0.45)),
-    sub(tuft('base', [t[0] + 4, t[1] + 14], [t[0] + 2, t[1] - 10], 3, 22, false), 0.45),
+    sub(tuft('second', tip[0], tip[1], 4, r(w * 0.6), false), 0.45),
   );
 
 /** The head: a round skull, a short pale muzzle with a pink-free nose, two pale teeth, cheek fluff. */
@@ -117,6 +128,7 @@ const head = (x: number, y: number, s: number, extra: Prim[] = []) =>
     ...extra,
   );
 
+/** Stage 1 creeps on all fours, low and long, the finger reaching ahead to tap the ground. */
 const maltap = form({
   id: 'maltap',
   family,
@@ -125,16 +137,16 @@ const maltap = form({
   palette,
   batch: 'P09',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([28, -164], [0, -226], 56, -8)),
-    pc('armF', 'armF', 1, ...arm([14, -106], [30, -62], [34, -16], 12), el('extra', 42, -8, 14, 8)),
+    pc('earF', 'earF', 1, ...ear([52, -140], [22, -198], 52, -8)),
+    pc('armF', 'armF', 1, ...arm([28, -92], [38, -54], [44, -16], 12), el('extra', 52, -8, 14, 8)),
     pc(
       'legsF',
       'legBF',
       1,
       ...limb({
-        hip: [-52, -82],
-        knee: [-30, -54],
-        ankle: [-48, -14],
+        hip: [-52, -72],
+        knee: [-34, -46],
+        ankle: [-56, -14],
         thigh: 18,
         shin: 10,
         fill: 'base',
@@ -144,33 +156,43 @@ const maltap = form({
         toes: 3,
       }),
     ),
-    tail([-40, -100], [-58, -214], 52, -24, [
+    tail(
+      [-56, -86],
+      [-92, -196],
+      50,
+      -26,
       [
-        [-84, -138],
-        [-100, -142],
+        [
+          [-96, -116],
+          [-112, -118],
+        ],
+        [
+          [-104, -150],
+          [-122, -158],
+        ],
       ],
       [
-        [-86, -176],
-        [-102, -188],
+        [-90, -178],
+        [-96, -210],
       ],
-    ]),
+    ),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.25 } },
-      el('base', -14, -94, 52, 44, -24),
-      sub(tuft('base', [-30, -134], [-52, -150], 4, 44, false), 0.45),
-      sub(tuft('base', [16, -82], [28, -58], 3, 30, false), 0.45),
+      { ...fur, belly: { fill: 'second', depth: 0.22 } },
+      el('base', -10, -80, 64, 38, -6),
+      sub(tuft('second', [-6, -110], [-40, -124], 4, 50, false), 0.45),
+      sub(tuft('base', [26, -70], [36, -48], 3, 26, false), 0.45),
     ),
     pc(
       'legs',
       'legBN',
       4,
       ...limb({
-        hip: [-38, -78],
-        knee: [-12, -50],
-        ankle: [-28, -14],
+        hip: [-36, -68],
+        knee: [-14, -42],
+        ankle: [-34, -14],
         thigh: 20,
         shin: 11,
         fill: 'base',
@@ -185,31 +207,35 @@ const maltap = form({
       'armN',
       5,
       { ...fur, role: 'hook' },
-      ...arm([30, -112], [54, -70], [82, -86], 13),
-      ...hand([84, -88], [140, -44], 2, 6),
+      ...arm([40, -94], [70, -62], [90, -56], 13),
+      ...hand([92, -56], [146, -18], 2, 12, 100, 6.2),
     ),
-    head(52, -146, 34),
-    pc('ear', 'earN', 7, ...ear([60, -170], [84, -234], 58, 8)),
+    head(66, -120, 32),
+    pc('ear', 'earN', 7, ...ear([74, -144], [98, -206], 54, 8)),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [54, -154],
-      [80, -154],
+      [68, -128],
+      [92, -128],
     ],
-    size: 30,
+    size: 28,
     iris: 'accent',
   },
-  head: [52, -146],
-  mouth: [86, -130],
-  center: [-14, -94],
-  k: 0.94,
-  dx: -18,
+  head: [66, -120],
+  mouth: [98, -104],
+  center: [-10, -80],
+  k: 0.86,
+  dx: -10,
   motion: mo,
   anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
-  hook: 'a long thin skeletal middle finger reaching out to tap, on a shaggy slate climber with huge black ears',
+  hook: 'a long thin skeletal finger reaching ahead to tap the ground, on a low creeping climber with huge black ears',
 });
 
+/**
+ * Stage 2 rears upright on its hind legs: the tapping finger raised high over its head, the bushy
+ * tail lifted in a tall plume behind, much larger ears, and a frosted mantle of pale guard hairs.
+ */
 const malgloom = form({
   id: 'malgloom',
   family,
@@ -218,17 +244,40 @@ const malgloom = form({
   palette,
   batch: 'P09',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([24, -186], [-14, -252], 62, -8)),
-    pc('armF', 'armF', 1, ...arm([10, -120], [28, -66], [32, -16], 13), el('extra', 40, -8, 15, 8)),
+    pc('earF', 'earF', 1, ...ear([0, -216], [-56, -280], 66, -10)),
+    tail(
+      [-40, -96],
+      [-96, -264],
+      62,
+      -34,
+      [
+        [
+          [-96, -130],
+          [-114, -128],
+        ],
+        [
+          [-110, -176],
+          [-130, -180],
+        ],
+        [
+          [-112, -222],
+          [-132, -232],
+        ],
+      ],
+      [
+        [-92, -244],
+        [-96, -280],
+      ],
+    ),
     pc(
       'legsF',
       'legBF',
       1,
       ...limb({
-        hip: [-54, -84],
-        knee: [-30, -54],
-        ankle: [-50, -14],
-        thigh: 19,
+        hip: [-34, -80],
+        knee: [-12, -48],
+        ankle: [-34, -14],
+        thigh: 20,
         shin: 11,
         fill: 'base',
         foot: 'paw',
@@ -237,33 +286,24 @@ const malgloom = form({
         toes: 3,
       }),
     ),
-    tail([-40, -104], [-64, -224], 56, -26, [
-      [
-        [-86, -140],
-        [-102, -146],
-      ],
-      [
-        [-90, -184],
-        [-106, -198],
-      ],
-    ]),
+    pc('armF', 'armF', 2, ...arm([6, -164], [30, -128], [52, -122], 13), el('extra', 58, -122, 12, 10)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.25 } },
-      el('base', -12, -104, 54, 52, -34),
-      sub(tuft('base', [12, -86], [24, -60], 3, 30, false), 0.45),
+      { ...fur, belly: { fill: 'second', depth: 0.28 } },
+      el('base', -10, -126, 44, 66, -10),
+      sub(tuft('base', [12, -96], [22, -70], 3, 30, false), 0.45),
     ),
     pc(
       'legs',
       'legBN',
       4,
       ...limb({
-        hip: [-38, -80],
-        knee: [-10, -50],
-        ankle: [-28, -14],
-        thigh: 21,
+        hip: [-20, -78],
+        knee: [8, -46],
+        ankle: [-12, -14],
+        thigh: 22,
         shin: 12,
         fill: 'base',
         foot: 'paw',
@@ -273,44 +313,44 @@ const malgloom = form({
       }),
     ),
     px(
-      'mane',
+      'mantle',
       'body',
       5,
       { ...fur, role: 'feature' },
-      tuft('extra', [14, -158], [-40, -196], 5, 64, false),
-      sub(tuft('extra', [0, -138], [-48, -150], 4, 44, false), 0.45),
+      tuft('second', [-2, -176], [-56, -150], 5, 60, false),
+      sub(tuft('second', [-16, -150], [-58, -118], 4, 44, false), 0.45),
     ),
     px(
       'arm',
       'armN',
       6,
       { ...fur, role: 'hook' },
-      ...arm([28, -124], [54, -80], [80, -110], 14),
-      ...hand([84, -114], [140, -66], 2, 10),
+      ...arm([18, -170], [64, -164], [84, -204], 14),
+      ...hand([86, -206], [110, -282], 2, -10, -76, 6.5),
     ),
-    head(48, -164, 36, [sub(tuft('extra', [20, -190], [4, -210], 3, 30, false), 0.45)]),
-    pc('ear', 'earN', 8, ...ear([58, -190], [86, -256], 64, 8)),
+    head(22, -200, 34, [sub(tuft('second', [0, -226], [-16, -246], 3, 30, false), 0.45)]),
+    pc('ear', 'earN', 8, ...ear([28, -222], [58, -290], 72, 10)),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [50, -172],
-      [78, -172],
+      [26, -208],
+      [52, -208],
     ],
     size: 30,
     iris: 'accent',
   },
-  head: [48, -164],
-  mouth: [84, -146],
-  center: [-12, -104],
-  k: 0.92,
-  dx: -16,
+  head: [22, -200],
+  mouth: [56, -184],
+  center: [-10, -126],
+  k: 0.8,
+  dx: 0,
   motion: mo,
   anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
-  hook: 'a very long skeletal tapping finger with pale knuckles, raised by a maned night climber with huge black ears',
+  hook: 'a very long skeletal finger raised high overhead, held up by an upright climber with huge black ears and a lifted bushy tail',
 });
 
 export default {
-  provenance: provenance('content/families/maltap/brief.ts', 'P09', 1),
+  provenance: provenance('content/families/maltap/brief.ts', 'P09', 2),
   arts: [maltap, malgloom],
 } satisfies FormArtModule;
