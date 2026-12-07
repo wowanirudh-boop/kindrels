@@ -118,7 +118,6 @@ function mill(o: Mill) {
       // Raised front segments hold their legs forward like grasping hooks.
       legsN.push(
         ca('second', hip[0], hip[1], hip[0] + 20, hip[1] + 10, 5.4, 5.3),
-        ca('second', hip[0] - 8, hip[1] + 2, hip[0] + 8, hip[1] + 18, 5.4, 5.3),
       );
     }
     if (o.spines && i > 0 && i % 2 === 1) {
@@ -132,7 +131,7 @@ function mill(o: Mill) {
         .split(' ')
         .map(Number) as XY;
       spines.push(
-        lf('accent', p[0], p[1], q[0], q[1], 16, -4),
+        lf('accent', p[0], p[1], q[0], q[1], 14, -4),
         sub(lf('extra', p[0], p[1], m[0], m[1], 13, -2), 0.4),
       );
     }
@@ -154,7 +153,7 @@ function mill(o: Mill) {
       'body',
       3,
       { marking: { kind: 'spots', fill: 'extra', n: o.n, size: 0.1, seed: 3, area: [0, 0.35, 0.9, 0.6] } },
-      pa('second', tube(pts.map(([px0, py0, g]) => [px0, py0, o.ry * g * 0.6]))),
+      pa('second', tube(pts.map(([px0, py0, g]) => [px0, py0, o.ry * g * 0.45]))),
       ...plates,
     ),
     pc('legs', 'legFN', 2.5, ...legsN),
@@ -271,8 +270,8 @@ const voltmorass = mill({
   cls: 'l',
   n: 8,
   step: 20,
-  rx: 18,
-  ry: 28,
+  rx: 19,
+  ry: 30,
   legH: 32,
   t0: 0.4,
   rear: 88,
