@@ -41,3 +41,5 @@ Each line: decision, then rationale.
 
   That makes the lint a review prompt, not a verdict. It stays a warning.
 - **Branch exemption: tested, not applied.** The integrator proposed exempting branch finals whose primary type differs from stage 1, to raise precision. Main at e39a498 has 20 flagged chains, and **all 20 are such branches**. That includes all four of the integrator's positives: tuskfloe, jaspernight, oozecrust and clodwyrm are type-changing branch finals. It also includes every colour break B1 named. The exemption would therefore flag nothing: recall 0, precision undefined. The lint now marks these chains (`typedBranch`) in its report but still flags them. The integrator decides.
+- **Integrator's ruling:** keep the flag as it is: a warning only, ΔE ≥ 19, with the `typedBranch` column, and no exemption. Precision 0.55 is acceptable for a warning.
+- **Open option, not adopted:** typed branches could be required to keep stage 1's second or accent slot, so that the line keeps one shared colour. The owner's branch rule does not require this, so it would be a new design rule and needs the owner. It has not been calibrated.
