@@ -4,6 +4,8 @@
 // - every art fixture, staged in singles and doubles, stays clear of plates, strips and panel
 //   and is at least 28 dp tall;
 // - a plate with 7 badges shows 4 and "+3", inside the plate;
+// - a trainer battle opens with the trainer's bust (rank cape for a hall master), on screen and
+//   clear of the panel, gone by the first command; a pair and a partner get one each; wild: none;
 // - a doubles turn is built, edited and committed with the keyboard, the gamepad and touch alone;
 // - a Move the lead cannot afford shows why;
 // - motion "minimal" runs no tweens or clips.
@@ -140,6 +142,51 @@ test.describe('battle view', () => {
     await openBattle(page);
     const r = await page.evaluate(() => window.__battle?.badges(7));
     expect(r).toEqual({ shown: 4, more: '+3', inside: true });
+  });
+
+  test('a trainer battle opens with the trainer bust, rank cape included; a wild one shows none', async ({
+    page,
+  }) => {
+    // At normal speed the bust is on the field during the intro, clear of the panel and on screen.
+    await openGame(page, battle({ motion: 'full', speed: '1', trainers: 'starwell-canyonmouth-master' }));
+    await page.waitForFunction(() => window.__battle?.portraits().some((p) => p.visible));
+    const shown = await page.evaluate(() => ({
+      p: window.__battle?.portraits() ?? [],
+      g: window.__battle?.geometry() as Geometry,
+      w: innerWidth,
+      h: innerHeight,
+    }));
+    expect(shown.p).toHaveLength(1);
+    const bust = shown.p[0] as { trainerId: string; side: number; rank: string | null; rect: Rect };
+    expect(bust).toMatchObject({ trainerId: 'starwell-canyonmouth-master', side: 1, rank: 'master' });
+    expect(bust.rect.x).toBeGreaterThanOrEqual(0);
+    expect(bust.rect.y).toBeGreaterThanOrEqual(0);
+    expect(bust.rect.x + bust.rect.w).toBeLessThanOrEqual(shown.w + 0.5);
+    expect(bust.rect.y + bust.rect.h).toBeLessThanOrEqual(shown.h + 0.5);
+    expect(overlaps(bust.rect, shown.g.panel)).toBe(false);
+    // It leaves as the trainer's Kindrel is sent out, before the first command.
+    await waitMode(page, ['root']);
+    expect(await page.evaluate(() => window.__battle?.portraits().map((p) => [p.shown, p.visible]))).toEqual([
+      [true, false],
+    ]);
+    expect(pageErrors(page)).toEqual([]);
+
+    await openBattle(page, { kind: 'wild' });
+    expect(await page.evaluate(() => window.__battle?.portraits())).toEqual([]);
+  });
+
+  test('a doubles battle against a pair, with a partner, portrays all three', async ({ page }) => {
+    await openBattle(page, {
+      format: 'doubles',
+      trainers: 'fixture-rival,starwell-council-mirage',
+      ally: 'cassia',
+    });
+    const p = await page.evaluate(() => window.__battle?.portraits() ?? []);
+    expect(p.map((b) => [b.trainerId, b.side, b.rank, b.shown, b.visible])).toEqual([
+      ['fixture-rival', 1, null, true, false],
+      ['starwell-council-mirage', 1, 'council', true, false],
+      ['cassia', 0, null, true, false],
+    ]);
   });
 
   test('a Move the lead cannot afford is disabled and says why', async ({ page }) => {

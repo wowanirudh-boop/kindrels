@@ -1336,6 +1336,8 @@ export interface PaintTarget {
   x: number;
   y: number;
   scale: number;
+  /** The ink outline's width in output pixels (default `OUTLINE_PX` cell units × `scale`). */
+  outlinePx?: number;
 }
 
 /** Scratch canvases for the outline pass, reused across frames. */
@@ -1417,7 +1419,7 @@ export function paintFrame(t: PaintTarget, look: CharacterLook, facing: Facing, 
   const b = frame.body;
   groundShadow(out, t.x + (CX + 0.6 + frame.ux * 0.5) * S, t.y + (b.footY - 0.8) * S, 9.5 * S, 3 * S, 0.3);
   // Outline: the ink silhouette at eight offsets of OUTLINE_PX.
-  const o = Math.max(1, Math.round(S * OUTLINE_PX));
+  const o = Math.max(1, Math.round(t.outlinePx ?? S * OUTLINE_PX));
   for (const [dx, dy] of [
     [-o, 0],
     [o, 0],
