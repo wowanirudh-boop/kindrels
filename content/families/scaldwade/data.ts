@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/scaldwade/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,5 +512,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   scaldwade:
     'A geothermal heron that stalks the scalding hot-spring pools; its crest plumes end in flickering flame tips, and it spears prey that the springs have half-cooked.',
   scaldcrest:
-    'Taller, neck raised, one foot lifted mid-stride. Spa keepers on the geothermal field know a pool is too hot to bathe in when a Scaldwade will stand in it.',
+    'The hunt display: the body levels out, the neck stretches up in a full S, one foot is lifted mid-stride and the near wing is raised and fanned over the back. Spa keepers on the geothermal field know a pool is too hot to bathe in when a Scaldwade will stand in it.',
 };

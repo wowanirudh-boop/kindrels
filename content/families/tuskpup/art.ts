@@ -1,10 +1,10 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
-  ci,
-  claws,
+  earLeaf,
   el,
   form,
   lf,
+  limb,
   lw,
   motion,
   pa,
@@ -13,289 +13,280 @@ import {
   provenance,
   px,
   sub,
-  tube,
 } from '../../art/plans/kit';
 
 const family = 'tuskpup';
+/** Granite-grey coat, cream belly and muzzle, gold lichen spots, dark nose, hooves and inner ears. */
 const granite = { base: '#8F8579', second: '#E8E1D6', accent: '#D9A441', extra: '#4A4440' };
+/** Frost-blue coat, snow belly and frosted tusks, ice-blue shards, slate nose and inner ears. */
 const floe = { base: '#A9C6DA', second: '#F3F8FB', accent: '#3E86C4', extra: '#3B4E5E' };
-type P = [number, number, number][];
-const r = Math.round;
+type XY = [number, number];
+const r = (v: number) => Math.round(v * 10) / 10;
+
+/** A curved fang-tusk from the upper jaw, sweeping down and back (the water deer's canine). */
+const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'base'): Prim =>
+  pa(
+    fill,
+    `M${r(x - w / 2)} ${y}L${r(x + w / 2)} ${y}Q${r(x + w * 0.4)} ${r(y + len * 0.7)} ${r(x - len * 0.28)} ${r(y + len)}Q${r(x - w * 0.6)} ${r(y + len * 0.55)} ${r(x - w / 2)} ${y}Z`,
+  );
 
 /**
- * The head: skull, a broad split muzzle pad (bristle bosses as a seam, no whiskers), nostril slits,
- * a mouth seam and two tusks hanging below the pad, far tusk first.
+ * The water deer head: a wedge skull with a long cream muzzle and dark nose, two big rounded
+ * ears, and the fang-tusks hanging from the upper jaw (far tusk first).
  */
-const head = (x: number, y: number, s: number, tusk: number, tw: number) => {
-  const mx = x + s * 0.78;
-  const my = y + s * 0.42;
-  const rx = s * 0.66;
-  const ry = s * 0.5;
+const head = (h: XY, s: number, tl: number, tf: 'second' | 'base', ear = true): Prim[] => {
+  const [x, y] = h;
+  const tx = x + s * 0.95;
+  const ty = y + s * 0.42;
+  const tw = Math.max(10, s * 0.32);
   return [
-    lf('second', r(mx + rx * 0.3), r(my + ry * 0.5), r(mx + rx * 0.42), r(my + ry * 0.5 + tusk), tw, -4),
-    ci('base', x, y, s),
-    sub(el('base', mx, my, rx, ry, -6), 0.5),
-    lw(
-      `M${r(mx + rx * 0.15)} ${r(my - ry * 0.6)}Q${r(mx + rx * 0.05)} ${r(my)} ${r(mx + rx * 0.2)} ${r(my + ry * 0.7)}`,
-      0.7,
+    tusk(r(tx + tw * 0.6), r(ty - 2), tl * 0.92, tw, tf),
+    ...(ear
+      ? [
+          ...earLeaf(
+            'base',
+            'extra',
+            [x - s * 0.45, y - s * 0.55],
+            [x - s * 1.1, y - s * 1.45],
+            s * 0.85,
+            -4,
+          ),
+          ...earLeaf('base', 'extra', [x - s * 0.1, y - s * 0.7], [x - s * 0.35, y - s * 1.6], s * 0.8, -4),
+        ]
+      : []),
+    pa(
+      'base',
+      `M${r(x - s * 0.8)} ${r(y + s * 0.1)}C${r(x - s * 0.8)} ${r(y - s * 0.8)} ${r(x + s * 0.2)} ${r(y - s * 0.85)} ${r(x + s * 0.7)} ${r(y - s * 0.3)}C${r(x + s * 1.1)} ${r(y - s * 0.1)} ${r(x + s * 1.5)} ${r(y)} ${r(x + s * 1.5)} ${r(y + s * 0.3)}C${r(x + s * 1.5)} ${r(y + s * 0.55)} ${r(x + s * 1)} ${r(y + s * 0.6)} ${r(x + s * 0.4)} ${r(y + s * 0.6)}C${r(x - s * 0.3)} ${r(y + s * 0.62)} ${r(x - s * 0.8)} ${r(y + s * 0.5)} ${r(x - s * 0.8)} ${r(y + s * 0.1)}Z`,
     ),
-    lw(`M${r(mx + rx * 0.5)} ${r(my - ry * 0.7)}l6 6`, 0.8),
-    lw(`M${r(mx + rx * 0.8)} ${r(my - ry * 0.62)}l4 7`, 0.8),
-    lf('second', r(mx - rx * 0.15), r(my + ry * 0.6), r(mx - rx * 0.1), r(my + ry * 0.6 + tusk), tw, 4),
-    lw(
-      `M${r(mx - rx * 0.12)} ${r(my + ry * 0.45 + tusk * 0.35)}L${r(mx + rx * 0.05)} ${r(my + ry * 0.45 + tusk * 0.32)}`,
-      0.6,
+    sub(el('second', r(x + s * 1.05), r(y + s * 0.3), r(s * 0.5), r(s * 0.3), -4), 0.5),
+    sub(
+      el('extra', r(x + s * 1.38), r(y + s * 0.16), r(Math.max(8, s * 0.18)), r(Math.max(6.5, s * 0.14))),
+      0.4,
     ),
+    sub(tusk(r(tx), r(ty), tl, tw, tf), 0.5),
   ];
 };
 
-/** A clawed fore flipper from the shoulder to the ground, with digit seams and three claws. */
-const flipper = (
-  x0: number,
-  y0: number,
-  x1: number,
-  w: number,
-  fill: 'base' | 'extra' = 'base',
-  cl = true,
-) => {
-  const out = [
-    lf(fill, x0, y0, x1, -6, w, 8),
-    lw(`M${r(x0 + (x1 - x0) * 0.45)} ${r(y0 * 0.5)}L${r(x1 - 6)} -10`, 0.6),
-  ];
-  if (cl)
-    out.push(
-      ...claws(
-        'extra',
-        [
-          [x1 + 4, -10],
-          [x1 - 6, -8],
-          [x1 - 16, -7],
-        ],
-        12,
-        10,
-        0.35,
-      ),
-    );
-  return out;
-};
+/** A slender deer leg on a small dark hoof. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, ground?: number): Prim[] =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: Math.max(7, t * 0.5),
+    fill: 'base',
+    foot: 'hoof',
+    footFill: 'extra',
+    ...(ground !== undefined ? { ground } : {}),
+  });
 
-/** Two hind flippers fanned at the tail tip, each with a digit seam. */
-const hind = (x: number, y: number, len: number, w: number) => [
-  lf('base', x, y, x - len, y - len * 0.5, w, -4),
-  sub(lf('base', x, y + 2, x - len * 0.92, Math.min(-4, y + len * 0.4), w, 4), 0.5),
-  lw(`M${x - 4} ${y}L${r(x - len * 0.8)} ${r(y - len * 0.4)}`, 0.6),
-];
-
-/** The body tube with countershaded belly and lichen spots; seams cross the granite plates. */
-const body = (pts: P, seams: string[], fill: 'base' = 'base', spots = 5) =>
+/** The body: barrel and neck, countershaded, with gold lichen spots (fawn spots on the kit). */
+const body = (b: [number, number, number, number, number], neck: [XY, XY, number], spots: number) =>
   px(
     'body',
     'body',
     3,
     {
-      surface: 'stone',
-      belly: { fill: 'second', depth: 0.28 },
+      belly: { fill: 'second', depth: 0.32 },
       ...(spots
         ? {
             marking: {
               kind: 'spots',
               fill: 'accent',
               n: spots,
-              size: 0.08,
+              size: 0.09,
               seed: 3,
-              area: [0.15, 0, 0.85, 0.55],
+              area: [0.05, 0, 0.75, 0.55],
             },
           }
         : {}),
     },
-    pa(fill, tube(pts)),
-    ...seams.map((d) => lw(d, 0.8)),
+    el('base', ...b),
+    lf('base', neck[0][0], neck[0][1], neck[1][0], neck[1][1], neck[2], 6),
   );
 
-/** A faceted granite boulder (an irregular hexagon) with two facet edges meeting at a ridge. */
-const boulder = (x: number, y: number, z: number, rot: number) => {
-  const R = [1.05, 0.7, 0.98, 0.84, 0.66, 1, 0.8];
-  const pt = (i: number) => {
-    const a = ((rot + i * (360 / 7) - 90) * Math.PI) / 180;
-    return [r(x + Math.cos(a) * z * (R[i] ?? 1)), r(y + Math.sin(a) * z * (R[i] ?? 1) * 0.78)];
-  };
-  const [ax, ay] = pt(0);
-  const [bx, by] = pt(3);
-  const [cx = x, cy = y] = pt(5);
-  return [
-    po('base', ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => pt(i))),
-    lw(`M${ax} ${ay}Q${r(x + z * 0.15)} ${r(y - z * 0.05)} ${bx} ${by}`, 0.7),
-    lw(`M${r(x - z * 0.05)} ${r(y + z * 0.1)}L${r((cx + x) / 2)} ${r((cy + y) / 2)}`, 0.6),
-  ];
-};
+/** A granite plate on the shoulder (rock cue), as a sub-part with a facet seam. */
+const plate = (x: number, y: number, w: number, h: number): Prim[] => [
+  sub(
+    po(
+      'second',
+      x - w,
+      y + h * 0.4,
+      x - w * 0.6,
+      y - h * 0.6,
+      x + w * 0.3,
+      y - h,
+      x + w,
+      y - h * 0.2,
+      x + w * 0.7,
+      y + h * 0.5,
+    ),
+    0.5,
+  ),
+  lw(
+    `M${r(x - w * 0.6)} ${r(y - h * 0.6)}L${r(x + w * 0.1)} ${r(y + h * 0.1)}L${r(x + w)} ${r(y - h * 0.2)}`,
+    0.7,
+  ),
+];
 
-/** An angular ice shard rising from the back. */
-const shard = (x: number, y: number, h: number, lean: number, fill: 'second' | 'accent' = 'second') =>
-  sub(po(fill, x - 10, y + 6, r(x + lean - 2), r(y - h), r(x + lean + 6), r(y - h + 8), x + 12, y + 6), 0.5);
+/** An angular ice shard frozen onto the back. */
+const shard = (x: number, y: number, h: number, lean: number, fill: 'second' | 'accent' = 'second'): Prim =>
+  sub(po(fill, x - 9, y + 8, r(x + lean - 2), r(y - h), r(x + lean + 6), r(y - h + 8), x + 10, y + 8), 0.5);
 
-const common = { family, batch: 'P14', plan: 'pinniped', surface: 'stone' } as const;
+const common = { family, batch: 'P14', plan: 'quadruped', surface: 'fur' } as const;
 
+/** The fawn: a small spotted granite fawn on pencil legs, huge round ears and short stone fangs. */
 const tuskpup = form({
   ...common,
   id: 'tuskpup',
   cls: 's',
-  k: 0.92,
-  dx: -4,
+  k: 1.1,
+  dx: -8,
+  dy: 0,
   palette: granite,
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(22, -60, 58, 26, 'extra', false)),
-    pc('tail', 'tail1', 2, ...hind(-88, -22, 34, 20)),
-    body(
-      [
-        [-92, -20, 12],
-        [-60, -38, 32],
-        [-14, -54, 46],
-        [26, -80, 42],
-        [46, -110, 34],
-      ],
-      ['M-44 -76Q-32 -54 -40 -28', 'M-2 -98Q10 -72 2 -40', 'M-74 -54Q-66 -42 -70 -26'],
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([12, -92], [8, -56], [12, -16], 12),
+      ...leg([-58, -92], [-50, -56], [-58, -16], 13),
     ),
-    pc('flipper', 'legFN', 4, ...flipper(40, -70, 86, 32)),
+    pc('tail', 'tail1', 2, lf('base', -70, -110, -86, -96, 14, -4)),
+    body([-22, -96, 58, 38, -4], [[18, -104], [52, -152], 34], 5),
     px(
-      'head',
-      'head',
-      5,
-      { role: 'hook' },
-      ...head(78, -142, 40, 30, 14),
-      lw('M50 -160Q58 -146 54 -130', 0.6),
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...leg([26, -90], [30, -56], [26, -16], 13),
+      ...leg([-44, -92], [-36, -56], [-46, -16], 14),
     ),
+    px('head', 'head', 6, { role: 'hook' }, ...head([62, -160], 22, 22, 'second')),
   ],
   eyes: {
     style: 'round',
     at: [
-      [76, -154],
-      [100, -156],
+      [62, -166],
+      [76, -167],
     ],
-    size: 26,
+    size: 18,
   },
-  head: [78, -142],
-  mouth: [110, -110],
-  center: [-14, -54],
-  motion: motion('breathe', 'slam', 0.4, 0.03),
-  anatomy: ['fins', 'jaws', 'tail', 'claws'],
-  hook: 'two short ivory tusks under a broad split muzzle pad on a granite seal pup',
+  head: [62, -160],
+  mouth: [92, -148],
+  center: [-22, -98],
+  motion: motion('breathe', 'lunge', 0.5, 0.03),
+  anatomy: ['legs', 'tail', 'jaws'],
+  hook: 'short stone fang-tusks under a long cream muzzle and huge round ears, on a spotted granite fawn',
 });
 
+/** The buck: sturdy, braced with its fore hooves up on a rock ledge, long curved tusks, granite shoulder plates. */
 const tuskboulder = form({
   ...common,
   id: 'tuskboulder',
   cls: 'l',
-  k: 0.93,
+  k: 0.98,
   dx: -4,
   palette: granite,
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(14, -70, 54, 30, 'extra', false)),
-    pc('tail', 'tail1', 2, ...hind(-96, -20, 32, 22)),
-    body(
-      [
-        [-100, -18, 12],
-        [-70, -34, 34],
-        [-24, -56, 52],
-        [16, -98, 50],
-        [32, -138, 40],
-      ],
-      ['M-56 -80Q-44 -56 -52 -26', 'M-8 -110Q6 -80 -2 -40', 'M30 -150Q44 -126 52 -112'],
-      'base',
-      6,
+    pc(
+      'ledge',
+      'root',
+      0,
+      po('second', 6, 0, 14, -44, 52, -52, 94, -40, 104, 0),
+      lw('M30 -48L40 -24L36 0', 0.8),
     ),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([22, -120], [30, -88], [34, -56], 17, -44),
+      ...leg([-62, -110], [-74, -66], [-66, -18], 19),
+    ),
+    pc('tail', 'tail1', 2, lf('base', -82, -132, -100, -114, 18, -4)),
+    body([-22, -116, 66, 40, -10], [[22, -128], [56, -184], 40], 4),
+    px('plates', 'body', 4, { role: 'feature' }, ...plate(6, -146, 22, 22), ...plate(30, -166, 18, 18)),
     px(
-      'plates',
-      'crest',
-      4,
-      { marking: { kind: 'spots', fill: 'accent', n: 4, size: 0.12, seed: 5 } },
-      ...boulder(-62, -84, 36, -14),
-      ...boulder(-12, -128, 40, 8),
+      'legs',
+      'legFN',
+      5,
+      {},
+      ...leg([40, -116], [52, -86], [58, -56], 18, -48),
+      ...leg([-48, -112], [-40, -66], [-50, -18], 21),
     ),
-    pc('flipper', 'legFN', 5, ...flipper(34, -84, 84, 38)),
-    px(
-      'head',
-      'head',
-      6,
-      { role: 'hook' },
-      ...head(68, -170, 40, 70, 18),
-      sub(el('base', 46, -140, 26, 18, -30), 0.5),
-    ),
+    px('head', 'head', 6, { role: 'hook' }, ...head([70, -192], 28, 52, 'second')),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [64, -184],
-      [88, -186],
+      [70, -199],
+      [86, -200],
     ],
-    size: 24,
+    size: 20,
   },
-  head: [68, -170],
-  mouth: [100, -138],
-  center: [-24, -60],
-  motion: motion('breathe', 'slam', 0.3, 0.025),
-  anatomy: ['fins', 'jaws', 'tail', 'claws'],
-  hook: 'great ivory tusks that reach the ground, under a muzzle pad, with boulder plates rising along the back',
+  head: [70, -192],
+  mouth: [106, -178],
+  center: [-22, -116],
+  motion: motion('breathe', 'slam', 0.35, 0.025),
+  anatomy: ['legs', 'tail', 'jaws'],
+  hook: 'long curved stone fang-tusks on a sturdy granite buck braced on a ledge, plated at the shoulders',
 });
 
+/** The ice branch: swimming low with only the back, neck and head clear, frosted tusks, ice on the back. */
 const tuskfloe = form({
   ...common,
   id: 'tuskfloe',
   cls: 'l',
-  k: 0.9,
-  dx: -2,
+  k: 0.94,
+  dx: 2,
   palette: floe,
-  surface: 'glossy',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(16, -46, 54, 28, 'extra', false)),
-    pc('tail', 'tail1', 2, ...hind(-100, -20, 30, 22)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([-50, -44], [-80, -30], [-104, -22], 12, -12),
+      ...leg([20, -40], [44, -24], [60, -26], 11, -14),
+    ),
     pc(
       'ice',
-      'crest',
-      3,
-      shard(-66, -50, 56, -8),
-      shard(-50, -56, 46, -2, 'accent'),
-      shard(-30, -60, 74, -4),
-      shard(-8, -66, 52, 4, 'accent'),
-      shard(14, -72, 56, 10),
+      'body',
+      2,
+      shard(-66, -70, 30, -6),
+      shard(-46, -76, 46, -4, 'accent'),
+      shard(-24, -78, 36, 0),
+      shard(-2, -76, 48, 4, 'accent'),
     ),
-    body(
-      [
-        [-104, -18, 12],
-        [-70, -32, 32],
-        [-24, -44, 42],
-        [24, -60, 40],
-        [52, -82, 32],
-      ],
-      [
-        'M-50 -60Q-40 -42 -46 -22',
-        'M-80 -44Q-72 -34 -76 -22',
-        'M0 -80Q10 -60 4 -28',
-        'M40 -96Q50 -80 46 -60',
-      ],
-      'base',
-      0,
+    body([-30, -50, 74, 32, -4], [[24, -58], [62, -110], 36], 0),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...leg([30, -40], [54, -28], [76, -30], 12, -18),
+      ...leg([-62, -40], [-92, -22], [-114, -16], 13, -6),
     ),
-    pc('flipper', 'legFN', 4, ...flipper(36, -56, 84, 34)),
-    px('head', 'head', 5, { role: 'hook' }, ...head(80, -106, 36, 52, 16)),
+    px('head', 'head', 6, { role: 'hook' }, ...head([76, -118], 26, 42, 'second')),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [78, -118],
-      [100, -120],
+      [76, -125],
+      [92, -126],
     ],
-    size: 22,
+    size: 20,
     iris: 'accent',
   },
-  head: [80, -106],
-  mouth: [108, -78],
-  center: [-24, -44],
-  motion: motion('breathe', 'slam', 0.35, 0.03),
-  anatomy: ['fins', 'jaws', 'tail', 'claws'],
-  hook: 'long frosted tusks under a muzzle pad, on a low blue-white seal crusted with ice shards',
+  head: [76, -118],
+  mouth: [110, -104],
+  center: [-30, -50],
+  motion: motion('swim', 'lunge', 0.35, 0.03),
+  anatomy: ['legs', 'tail', 'jaws'],
+  hook: 'long frosted fang-tusks on a swimming blue-white deer with ice shards on its back',
 });
 
 export default {
-  provenance: provenance('content/families/tuskpup/brief.ts', 'P14', 1),
+  provenance: provenance('content/families/tuskpup/brief.ts', 'P14', 2),
   arts: [tuskpup, tuskboulder, tuskfloe],
 } satisfies FormArtModule;

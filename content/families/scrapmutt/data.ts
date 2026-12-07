@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/scrapmutt/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   scrapmutt:
     'A foundry terrier with a coat of wiry steel-wool curls and a row of brass rivet bosses along its spine that grow into bevelled plates.',
-  stampmutt: 'A lean, long-legged working dog mid-stride.',
+  stampmutt:
+    'A lean, long-legged pointer on watch: neck and head stretched low and forward, one forepaw lifted, tail stiff and high.',
   sentrymutt:
-    'A broad, low mastiff with a heavy jowled beard. Foundry crews leave the yard gate unlocked when a Sentrymutt sleeps across it.',
+    'A towering yard guard: high shoulder hump, head raised above it, heavy jowled beard and a back sloping down to low haunches. Foundry crews leave the yard gate unlocked when a Sentrymutt sleeps across it.',
 };

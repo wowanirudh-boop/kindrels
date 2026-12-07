@@ -4,33 +4,35 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('yewcurl'),
-  version: 1,
+  version: 2,
   concept:
-    'A tree-fern sprite of the giant-tree forest: a little fern creature on root feet with a fiddlehead rolled over its top, which unrolls into an arching frond and frond arms, and finally grows into a walking tree-fern with a shaggy trunk and a crown of fronds.',
+    'A moss-backed beaked grazer from before the dinosaurs: a tusked, turtle-beaked burrower that sleeps curled in its den and grows seed-fern tongue leaves from the moss on its back, then a sprawling herd grazer, then a pillar-legged giant carrying a fan of leaves on its shoulders.',
   inspiration: [
-    'tree ferns, a living-fossil plant group older than the dinosaurs',
-    'fiddleheads (croziers) of young fern fronds and the scroll of a violin head',
-    'forest spirits that walk on their roots in folk tales',
+    'dicynodonts: beaked, two-tusked plant-eating relatives of mammals; small ones were found fossilised curled up in their burrows, one lineage crossed the great extinction, and the last grew as big as elephants on upright legs',
+    'tongue-leaved seed ferns, the ancient forest plants those grazers lived among',
+    'sloths and turtles whose backs grow algae and moss',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
-  habitats: ['First Wilds giant-tree forest floor', 'damp ravines around the origin tree'],
-  plan: 'plant',
-  motion: 'sway idle from the roots; strikes with a frond; Yewtower slams with its crown',
-  typeLogic:
-    'Grass: a fern from fiddlehead to tree-fern, green fronds and a brown fibrous trunk, rooted feet.',
-  palette: { base: '#5E9E4A', second: '#7A5232', accent: '#B8D878', extra: '#C0703A' },
-  typeCueSlot: 'base',
-  shapeCues: {
-    grass:
-      'a fern-green body, pale green pinnate leaflets along arching fronds, a rolled fiddlehead, root toes',
-  },
-  hook: 'a fiddlehead (crozier) rolled into a spiral, fuzzed with rusty scale hairs; kept as the curl at the frond tip and the new crozier in the crown',
-  anchors: [
-    'fern-green body with a face on its front',
-    'brown jointed root legs with splayed rootlet toes',
-    'pale green pinnate leaflets once the fronds unroll',
+  habitats: [
+    'First Wilds giant-tree forest floor (dens under roots)',
+    'damp ravines and fern meadows around the origin tree',
   ],
-  eyes: 'round, large and glossy, set on the front of the body; a small smile',
+  plan: 'heavy',
+  motion: 'slow breathing idle; Yewcurl pounces, Yewfrond lunges with its tusks, Yewtower slams',
+  typeLogic:
+    'Grass: a grazer whose moss-green hide is a living garden; seed-fern tongue leaves root in the moss on its back and grow with it, from a sprout to a whole fan.',
+  palette: { base: '#5E9E4A', second: '#6E4A2C', accent: '#B8D878', extra: '#EADFB8' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    grass: 'leaf ovals: pale tongue leaves with midribs rising from a moss cushion on a moss-green back',
+  },
+  hook: 'pale seed-fern tongue leaves growing from a moss cushion on its back: a sprout, two clumps, then a tall fan',
+  anchors: [
+    'moss-green hide with a pale belly',
+    'a hooked umber horn beak',
+    'one ivory tusk hanging from the upper jaw behind the beak',
+  ],
+  eyes: 'round on Yewcurl, keen on Yewfrond, stern on Yewtower; two, set high on the deep skull',
   stages: [
     {
       formId: formId('yewcurl'),
@@ -40,8 +42,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'base: a pear-shaped fern sprite on two root legs, a big fiddlehead rolled over its top, two tiny curled arms',
-      anatomy: ['roots', 'legs', 'hands'],
+        'base: a round, barrel-bodied burrower on short clawed digging legs, a big beaked head with tusk nubs, and a two-leaf sprout in the moss on its back',
+      anatomy: ['legs', 'jaws', 'claws'],
     },
     {
       formId: formId('yewfrond'),
@@ -52,8 +54,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'grows tall as its fiddlehead unrolls into an arching frond and its little arms open into fronds; the fiddlehead unrolls into an arching frond (its tip still curled) beside a new crozier, and the arms open into pinnate frond arms',
-      anatomy: ['roots', 'legs', 'hands'],
+        'a long, low sprawling grazer: elbows and knees bent out, head carried forward, longer tusks, two clumps of tongue leaves along its back',
+      anatomy: ['legs', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level up.',
     },
     {
@@ -65,17 +67,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'becomes a tree-fern: a tall shaggy brown trunk of old frond bases on three root feet, a crown of arching fronds and a new fiddlehead curling up from its centre',
-      anatomy: ['roots', 'legs'],
+        'a giant on straight pillar legs with a high shoulder hump, long tusks, and a tall fan of tongue leaves rising from its shoulders',
+      anatomy: ['legs', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level up in the giant-tree forest.',
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Dropod line (a leafy pod on root legs); Yewcurl differs with the rolled crozier, no leaf head, and a face on the body.',
-    'Archetypes avoided: a bulb-backed green quadruped; a palm-tree long-neck with fruit under its chin; a potted plant or stump with a face.',
-    'The face sits on a living body with legs and arms, never on a pot or a log.',
+    'Roster: other heavy-plan grazers and the tusked glacier forms; this line has a horn beak and one tusk per side, no trunk, no fur and no ice.',
+    'Archetypes avoided: a bulb-backed green quadruped (the leaves grow as loose clumps from moss, never a bulb or a single big flower); a plated back-spiked dinosaur (leaves lean back in clumps, not a row of plates); a tusked sea mammal.',
   ],
-  nameNotes: 'Yew (an ancient tree) + curl; yew + frond; yew + tower. All share the Yew- prefix.',
-  alternates: ['Crozling', 'Fiddlefern', 'Scrollsprout'],
-  lore: 'Yewtowers stand so still among the giant trees that travellers shelter under them, and wake to find they have been walked a mile.',
+  nameNotes:
+    'Yew (an ancient evergreen) + curl (the young sleep curled in their dens); yew + frond (the leaves on its back); yew + tower (the giant). All share the Yew- prefix.',
+  alternates: ['Wealdtusk', 'Vernbeak'],
+  lore: 'Yewtowers stand so still among the giant trees that travellers shelter under the leaves on their shoulders, and wake to find they have been walked a mile.',
 };

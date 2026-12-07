@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/exojab/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1003,9 +1003,10 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   exojab:
     'A boxing mantis: its raptorial forelegs end in heavy padded clubs that it throws like punches; the line grows from a curled-tail nymph into an upright, heavy-shouldered fighter.',
-  exohook: 'The abdomen straightens behind it.',
+  exohook:
+    'A low forward lunge: the thorax leans in, the abdomen straightens level behind under folded tawny veined wings, and the near club jabs straight out while the far club stays cocked.',
   exopummel:
-    'Stands upright; adds broad trapezoid shoulder plates; huge clubs. In the First Wilds grass, two Exopummel will box at dawn until one of them bows its antennae.',
+    'Rears bolt upright on thick braced legs with the abdomen hung down behind. In the First Wilds grass, two Exopummel will box at dawn until one of them bows its antennae.',
   exogust:
-    'The folded wings open into long pale kite wings. In the First Wilds grass, two Exopummel will box at dawn until one of them bows its antennae.',
+    'Airborne: the folded wings open into long pale kite wings spread wide, the slim body tilts up and the legs trail below. In the First Wilds grass, two Exopummel will box at dawn until one of them bows its antennae.',
 };

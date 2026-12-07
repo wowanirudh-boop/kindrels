@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sparkflue'),
-  version: 1,
+  version: 2,
   concept:
     'A forge monitor lizard that lives in the foundry flues: it gulps air into a pleated throat pouch and pumps it like a bellows to fan the banked coals along its back.',
   inspiration: [
@@ -42,7 +42,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'base: a round-headed, short-tailed juvenile monitor sprawling on clawed legs, with a pleated ember dewlap and a coal-scaled back',
+        'base: a juvenile monitor basking belly-down on the warm flue floor, elbows and knees cocked up, head lifted on a short neck and the tail curled on the ground; a small pleated ember dewlap and a coal-scaled back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'longer and leaner with a long tail and a high neck; a glowing flue vent rises on the snout (it puffs ash when it breathes) and the forked tongue flicks',
+        'rears up in the monitor tripod stance on its hind legs and tail, clawed forelegs raised, neck high and the pouch blown up; a glowing flue vent rises on the snout (it puffs ash when it breathes) and the forked tongue flicks',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'heavy and low; the coals flare into a crest of flame scutes and the throat pouch is huge and glowing',
+        'heavy and hump-shouldered, head lowered to charge on thick bowed legs; the coals flare into a crest of flame scutes along the hump and the throat pouch is huge and glowing',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],

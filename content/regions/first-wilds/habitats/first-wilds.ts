@@ -137,7 +137,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['eiderpuff', 20, 'uncommon'],
     ['rungkin', 20],
     ['wynmote', 10, 'uncommon', night()],
-    ['zastrusk', 5, 'rare'],
+    ['zastrino', 5, 'rare'],
   ]),
   habitat('glacier-icefield', 'cold', 'ice field', 'walk', false, L.glacier, [
     ['zirbud', 30],
@@ -150,7 +150,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wobfin', 35],
     ['eiderpuff', 30],
     ['axomere', 15, 'uncommon'],
-    ['zastrusk', 5, 'rare'],
+    ['zastrino', 5, 'rare'],
   ]),
   habitat('mirror-lake-water', 'cold', 'still lake', 'water', false, L.mirrorLake, [
     ['axomere', 35],
@@ -262,7 +262,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['eeriefoal', 25],
     ['rivglim', 20, 'uncommon'],
     ['tombcarp', 5, 'rare'],
-    ['zoltspore', 5, 'rare'],
+    ['zoltpillar', 5, 'rare'],
   ]),
   habitat('glowroot-pools', 'forest', 'root-lit pools', 'water', true, L.glowroot, [
     ['orbwade', 30],
