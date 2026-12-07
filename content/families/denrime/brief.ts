@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Zapsand and Glasstorm (stone animals with glass on the back), Digbun (a round grey pika); keep the frost-blue fur, the round ears and the ice prisms, never glass branches or pebbles.',
+    'Roster: Zapsand and Glasstorm (stone animals with glass on the back), Rockpika (a round grey pika); keep the frost-blue fur, the round ears and the ice prisms, never glass branches or pebbles.',
     'Archetypes avoided: a crystal golem with a face; an ice-cube creature; a rock-shelled turtle; a spiky ice hedgehog.',
     'The crystals grow from a rock slab on a furred animal with legs, eyes and a snout, so it never reads as a crystal object.',
   ],

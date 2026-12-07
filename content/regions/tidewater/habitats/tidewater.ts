@@ -120,7 +120,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
   // --- Plains: Ricegrass Floodplain (route 5, before the first hall) ---
   hab('floodplain-ricegrass', 'plains', 'rice paddies and dikes', 'walk', [
     slot('bowreed', 20, L.floodplain), // bug
-    slot('bindlebug', 15, L.floodplain), // normal/bug
+    slot('bilgewig', 15, L.floodplain), // normal/bug
     slot('cablefry', 15, L.floodplain), // electric: flooded rice-grass
     slot('bladedart', 12, L.floodplain), // air/metal
     slot('clodskip', 12, L.floodplain), // terra: muddy dikes (not on the first route: it walls fire starters)

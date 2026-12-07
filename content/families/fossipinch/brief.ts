@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 // Catalog slot sh-2-36 (forms: sh-2-36-a = fossipinch, sh-2-36-b = fossiclast), batch P04.
 export const brief: FamilyBrief = {
   familyId: familyId('fossipinch'),
-  version: 1,
+  version: 2,
   concept:
     'A mountain-stream rock crab whose carapace is a slab of fossil-bearing limestone, with an ammonite spiral set in its back, stone-knuckled claws and stalked eyes.',
   inspiration: [
@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock'],
-      change: 'base: a flat slab crab with one ammonite shell bulging from its back and two even claws',
+      change:
+        'base: a low slab crab on legs splayed wide and down, one ammonite outcrop on its back, claws held forward',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'the carapace becomes a broken boulder with three fossil spirals and lichen flecks; one claw grows into a huge crushing claw',
+        'stands taller on wider-splayed legs; the carapace becomes a broken boulder with stone spires and three fossil spirals; one claw grows into a huge crushing claw raised high',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

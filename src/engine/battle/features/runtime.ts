@@ -191,6 +191,8 @@ export class FeatureRuntime implements FeatureHost {
   private coopActive: ComboId | null = null;
   private ward: KindrelUid | null = null;
   private captured: BattleResult['captured'];
+  /** Capture throws made so far, per side (for `captureThrows`). */
+  private readonly throwsMade: [number, number] = [0, 0];
 
   constructor(
     private readonly port: FeaturePort,
@@ -539,6 +541,8 @@ export class FeatureRuntime implements FeatureHost {
 
   captureLegal(side: SideId, orbId: ItemId, target: SlotRef, count = 1): boolean {
     if (!this.rules.canCapture || !this.options.capture) return false;
+    const limit = this.options.captureThrows;
+    if (limit !== undefined && this.throwsMade[side] + count > limit) return false;
     const foe = foeOf(side);
     if (this.port.setup.sides[foe].trainerId !== undefined || target.side !== foe) return false;
     if ((this.items[side][orbId] ?? 0) < count) return false;
@@ -1029,6 +1033,7 @@ export class FeatureRuntime implements FeatureHost {
   runCapture(user: KindrelState, orbId: ItemId, target: SlotRef): void {
     const side = user.side;
     this.items[side][orbId] = (this.items[side][orbId] ?? 0) - 1;
+    this.throwsMade[side]++;
     this.port.acted(user);
     const foe = activeAt(this.state, target.side, target.slot);
     if (!foe || !isAble(foe)) return;
@@ -1038,6 +1043,7 @@ export class FeatureRuntime implements FeatureHost {
     const { captured, odds } = attemptCapture(
       {
         ...fixed,
+        classBonus: fixed.classBonus + Math.max(0, this.options.captureBonus ?? 0),
         hp: k.hp,
         maxHp: maxHp(foe),
         stamina: k.stamina,
