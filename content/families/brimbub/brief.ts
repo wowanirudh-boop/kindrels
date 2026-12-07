@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('brimbub'),
-  version: 2,
+  version: 3,
   concept:
     'A living bubble of hot sulphur spring water: three bubbles at first, a boiling body crowned with fire when grown.',
   inspiration: ['bubbling sulphur hot springs with yellow crusts', 'a pot boiling over on a stove'],
