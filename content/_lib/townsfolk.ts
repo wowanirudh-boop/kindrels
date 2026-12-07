@@ -1,0 +1,100 @@
+/**
+ * Town services and townsfolk as interact triggers (track TOWNS): the healer, the shop clerk and
+ * the people who live in a district, in the shape of the script engine's `interact` trigger.
+ * A region's `world/scripts.ts` exports an array of these and the region loader picks it up
+ * (`src/game/campaign/regions.ts`). Content may import only contracts, so the healer's command
+ * name is written here and a test checks it against the game's (`HEAL_COMMAND`).
+ */
+import type { RegionId } from '../../src/contracts/ids';
+import type { EventCmd, FlagExpr } from '../../src/contracts/story';
+
+/** The game's heal command (registered by the playable game): full HP, no status, whole party. */
+export const TOWN_HEAL_COMMAND = 'slice.heal';
+
+/** An `interact` trigger, the shape `content/hub/world/scripts.ts` uses. */
+export interface TownTrigger {
+  id: string;
+  on: 'interact';
+  areaId: string;
+  /** The NPC object's id in the area. */
+  target: string;
+  region: RegionId;
+  /** What the NPC is, so checks can find the services. */
+  role: 'healer' | 'shop' | 'townsfolk';
+  script: readonly EventCmd[];
+}
+
+/** One dialogue box: 1–3 lines. */
+export type Box = readonly string[];
+
+const say = (speaker: string, box: Box): EventCmd => ({ cmd: 'say', speaker, lines: [...box] });
+
+/** Says the boxes in order. */
+const sayAll = (speaker: string, boxes: readonly Box[]): EventCmd[] => boxes.map((b) => say(speaker, b));
+
+/**
+ * A line that changes with the story: `after` once `flag` holds, `before` until then. `flag` is
+ * one of the region's own story flags (its `spine.ts`).
+ */
+export interface StoryLine {
+  flag: FlagExpr;
+  before: readonly Box[];
+  after: readonly Box[];
+}
+
+type Lines = readonly Box[] | StoryLine;
+
+function linesScript(speaker: string, lines: Lines): EventCmd[] {
+  if (Array.isArray(lines)) return sayAll(speaker, lines as readonly Box[]);
+  const s = lines as StoryLine;
+  // Shorthand `then`, as the story scripts build an `if` (a `then:` key reads as a thenable).
+  const then = sayAll(speaker, s.after);
+  return [{ cmd: 'if', when: s.flag, then, else: sayAll(speaker, s.before) }];
+}
+
+/** Builds a region's town triggers. */
+export function townsfolkFor(region: RegionId) {
+  return {
+    /** The district's healer: a greeting, a full heal, and the district becomes the respawn point. */
+    healer(areaId: string, target: string, speaker: string, greeting: Box, farewell: Box): TownTrigger {
+      return {
+        id: `${areaId}-${target}`,
+        on: 'interact',
+        areaId,
+        target,
+        region,
+        role: 'healer',
+        script: [
+          say(speaker, greeting),
+          { cmd: TOWN_HEAL_COMMAND },
+          { cmd: 'setRespawn', area: areaId },
+          say(speaker, farewell),
+        ],
+      };
+    },
+    /** The district's shop: what the counter sells, then the shop (shop id: the area id). */
+    shop(areaId: string, target: string, speaker: string, lines: Lines): TownTrigger {
+      return {
+        id: `${areaId}-${target}`,
+        on: 'interact',
+        areaId,
+        target,
+        region,
+        role: 'shop',
+        script: [...linesScript(speaker, lines), { cmd: 'shop', shop: areaId }],
+      };
+    },
+    /** Someone who lives or works here, with lines that fit the region's story. */
+    folk(areaId: string, target: string, speaker: string, lines: Lines): TownTrigger {
+      return {
+        id: `${areaId}-${target}`,
+        on: 'interact',
+        areaId,
+        target,
+        region,
+        role: 'townsfolk',
+        script: linesScript(speaker, lines),
+      };
+    },
+  };
+}
