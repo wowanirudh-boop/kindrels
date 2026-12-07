@@ -3,30 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zodiweb'),
-  version: 1,
+  version: 2,
   concept:
-    'A night orb-weaver whose raised abdomen carries a constellation of pale dots and crescent hooks; it grows into a web-caster holding an orb of silk, or, in First Wilds storms, into a lightning-striped storm spider.',
+    'A twig-thin night spider with two huge forward eyes that rests stretched along a stem, its long legs held together in pairs in an X. It grows into a net-caster that hangs head-down holding a square star-beaded net, or, in First Wilds storms, into a long low storm spider with a lightning-striped abdomen.',
   inspiration: [
-    'orb-weaver spiders and their patterned abdomens',
-    'net-casting spiders that hold their web between the front legs',
-    'star charts and constellation lines',
+    'net-casting (ogre-faced) spiders: a stick-thin body, two enormous forward-facing eyes, very long legs held in pairs, and a small rectangular silk net held stretched between the front four legs',
+    'stick insects and twig mimicry: resting stretched along a stem so the body reads as a twig',
+    'star charts and lightning forks',
   ],
   catalog: { kind: 'shared', home: 'first-wilds', tier: 2, regions: ['tidewater', 'first-wilds'] },
   habitats: ['First Wilds tidal estuary reeds at night', 'Tidewater pier pilings'],
   plan: 'arachnid',
-  motion: 'breathe idle low on its legs; pounce attack',
+  motion: 'sway idle on the stem (Zodispin sways on its threads); pounce attack',
   typeLogic:
-    'Dark: a near-black plum night hunter with crescent hook marks and hooked fangs. Astra: its abdomen is a star chart, pale dots joined by constellation lines, and Zodispin holds an orbit-ring of silk. Regional branch: in First Wilds thunderstorms the dots fade and the abdomen lights with zigzag bolts ending in a forked spark (electric).',
-  palette: { base: '#3A2B4A', second: '#8C6FA6', accent: '#EDE6FF' },
+    'Dark: a dusky twig-brown night hunter that hides as a stick by day; its two huge eyes glow pale gold in the dark. Astra: Zodispin casts a net beaded with gold star dots. Regional branch: in First Wilds thunderstorms the abdomen lights with a gold zigzag bolt ending in a forked spark (electric).',
+  palette: { base: '#6A4E5E', second: '#E2D8F2', accent: '#F2D27E' },
   typeCueSlot: 'base',
   shapeCues: {
-    dark: 'pale crescent hooks on a near-black plum abdomen, hooked fangs',
-    astra: 'a constellation of pale dots joined by lines, and an orbit ring of silk',
-    electric: 'zigzag lightning stripes and a forked spark at the spinnerets',
+    dark: 'a dusky twig-thin body with two huge glowing night eyes',
+    astra: 'a square silk net beaded with gold star dots',
+    electric: 'a gold zigzag bolt along the abdomen and a forked spark at the spinnerets',
   },
-  hook: 'the big raised plum abdomen with crescent hook marks, kept on every branch',
-  anchors: ['eight long plum legs with mauve knee bands', 'four eyes and two mauve hooked fangs'],
-  eyes: 'four bead eyes in two rows (bug and astra forms may have four); Zodivolt uses keen eyes with yellow irises',
+  hook: 'a stick-thin body with two huge forward eyes, long legs held in pairs',
+  anchors: [
+    'dusky mauve-brown stick body and long thin bent legs with pale lilac bands',
+    'two huge glowing gold eyes facing forward',
+    'pale lilac silk and gold star dots or bolts',
+  ],
+  eyes: 'two huge glowing eyes with gold irises, facing forward (the main identity)',
   stages: [
     {
       formId: formId('zodiweb'),
@@ -36,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'astra'],
       change:
-        'base: a small orb-weaver with a round raised abdomen showing a four-star constellation and two crescents',
+        'base: a small stick spider resting on the diagonal, legs held in pairs in an X (front pairs forward-up, hind pairs back-down), two huge eyes',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -48,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'astra'],
       change:
-        'the abdomen tilts up tall with a five-star constellation; adds an orb web held up between its front legs',
+        'hangs head-down from two threads by its hind legs; the front four legs hold a square silk net beaded with gold star dots',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -60,18 +64,19 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'electric'],
       change:
-        'the abdomen stretches long and low; adds lightning: lit zigzag stripes that end in a forked spark at the spinnerets',
+        'stretched long and low, front leg pairs reaching forward; the abdomen lights with a gold zigzag bolt ending in a forked spark at the spinnerets',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch, First Wilds only: evolves from Zodiweb during a thunderstorm at level 25 or above.',
     },
   ],
   lookAlikeWatch: [
-    'No arachnid-plan family in the roster yet; nearest silhouettes are long-legged insects (Seedroller). Eight legs, four eyes and the raised abdomen keep it apart.',
-    'Archetypes avoided: a green-and-red spider with a face pattern on its back; a yellow electric tick that clings to others. The abdomen carries stars and crescents, never a face, and the body stays plum.',
-    'The plan’s default stinger is left out: a spider has none (anatomy legs and jaws only).',
+    'Nearest roster arachnids: Spindot/Spinorbit (round orb web, spiny star plate) and Tenebrit (harvestman, pill body on very long legs). Zodiweb has a stick-thin two-part body, two huge forward eyes, legs held in pairs, and a small square net, never a round web.',
+    'Archetypes avoided: a green-and-red spider with a face pattern on its back; a yellow electric tick; a praying-mantis stance. The eyes sit on the head only, the abdomen stays plain or bolt-marked.',
+    'No stinger: a spider has none (anatomy legs and jaws only).',
   ],
-  nameNotes: 'Zodi- (zodiac) + web; zodi + spin; zodi + volt. All three share the zodi- root.',
+  nameNotes:
+    'Zodi- (zodiac) + web; zodi + spin; zodi + volt. The net-casting reading fits "web" and "spin" well; all three keep the zodi- root.',
   alternates: ['Starweave', 'Zodiorb'],
-  lore: 'Estuary fishers say every Zodispin carries one constellation, and no two webs in a reed bed share a sky.',
+  lore: 'Estuary fishers say every Zodispin net carries one constellation, and no two nets in a reed bed share a sky.',
 };

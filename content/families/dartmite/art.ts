@@ -17,8 +17,15 @@ const frame = (cx: number, cy: number, rot: number) => {
   return (u: number, v: number): XY => [rd(cx + u * c - v * s), rd(cy + u * s + v * c)];
 };
 
-/** Near leg: thick, fuzzy, a steel ring below the knee and a tarsal pad. */
-const nearLeg = (pts: XY[], r: number) => aLeg('base', pts, r, { band: 'accent', claw: 'base' });
+/** Near leg: thick, fuzzy, a cream ring below the knee and a tarsal pad. */
+function nearLeg(pts: XY[], r: number): Prim[] {
+  const out = aLeg('base', pts, r, { claw: 'base' });
+  const [k, j] = [pts[1], pts[2]] as [XY, XY];
+  const at = (u: number): [number, number] => [rd(k[0] + (j[0] - k[0]) * u), rd(k[1] + (j[1] - k[1]) * u)];
+  const rr = Math.max(5.6, r * 0.88 + 0.8);
+  out.splice(2, 0, sub(ca('extra', ...at(0.14), ...at(0.3), rr, rr * 0.95), 0.45));
+  return out;
+}
 /** Far leg: shorter, behind, plain base (the renderer shades it). */
 const farLeg = (pts: XY[], r: number) => aLeg('base', pts, r);
 
@@ -50,14 +57,14 @@ function capPlate(cx: number, cy: number, a: number, b: number, rot: number, t: 
   const out: Prim[] = [
     pa(
       'accent',
-      `M${f(-a - 4, -b * 0.15)}C${f(-a - 4, -b - 10)} ${f(a * 0.5, -b - 12)} ${f(a + 3, -b * 0.62)}L${f(a - 4, -b * 0.45)}C${f(a * 0.45, -b + t)} ${f(-a + t, -b + t)} ${f(-a + t * 0.6, -b * 0.1)}Z`,
+      `M${f(-a - 10, -b * 0.1)}C${f(-a - 10, -b - 18)} ${f(a * 0.5, -b - 20)} ${f(a + 4, -b * 0.66)}L${f(a - 6, -b * 0.42)}C${f(a * 0.45, -b + t)} ${f(-a + t, -b + t)} ${f(-a + t * 0.5, -b * 0.05)}Z`,
     ),
-    lw(`M${f(-a * 0.1, -b - 8)}L${f(-a * 0.14, -b + t - 2)}`, 0.6),
+    lw(`M${f(-a * 0.1, -b - 16)}L${f(-a * 0.14, -b + t - 2)}`, 0.6),
   ];
   const rv: [number, number][] = [
-    [-a * 0.72, -b * 0.62],
-    [a * 0.32, -b - 2],
-    [-a * 0.42, -b - 1],
+    [-a * 0.8, -b * 0.7],
+    [a * 0.36, -b - 6],
+    [-a * 0.46, -b - 8],
   ];
   for (const [u, v] of rv.slice(0, n)) out.push(sub(ci('second', ...P(u, v + t * 0.35), 5.5), 0.4));
   return out;
@@ -76,9 +83,9 @@ function face(chel: XY, palp: [XY, XY, XY], r: number): Prim[] {
 }
 
 /** A steel plate on the abdomen with one rivet. */
-const aPlate = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
+const aPlate = (x: number, y: number, rx: number, ry: number, rot: number, rivet = true): Prim[] => [
   sub(el('accent', x, y, rx, ry, rot), 0.5),
-  sub(ci('second', x + 3, y - 1, 5.5), 0.4),
+  ...(rivet ? [sub(ci('second', x + 3, y - 1, 5.5), 0.4)] : []),
 ];
 
 // Stage 1: a round fuzzy spiderling crouched low; the head box is most of it, eyes huge.
@@ -99,8 +106,8 @@ const dartmite = form({
         [
           [58, -60],
           [86, -92],
-          [104, -60],
-          [110, -24],
+          [100, -60],
+          [104, -24],
         ],
         7,
       ),
@@ -149,9 +156,9 @@ const dartmite = form({
       ...nearLeg(
         [
           [-6, -52],
-          [-42, -96],
-          [-80, -50],
-          [-94, -6],
+          [-40, -98],
+          [-72, -50],
+          [-84, -6],
         ],
         8.5,
       ),
@@ -177,13 +184,27 @@ const dartmite = form({
         [
           [62, -52],
           [84, -80],
-          [110, -44],
-          [118, -6],
+          [106, -44],
+          [112, -6],
         ],
         9.5,
       ),
     ),
-    px('face', 'head', 6, fur, ...face([84, -60], [[92, -66], [108, -58], [112, -40]], 7.5)),
+    px(
+      'face',
+      'head',
+      6,
+      fur,
+      ...face(
+        [84, -60],
+        [
+          [92, -66],
+          [108, -58],
+          [112, -40],
+        ],
+        7.5,
+      ),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -220,9 +241,9 @@ const dartlunge = form({
       ...farLeg(
         [
           [62, -48],
-          [94, -70],
-          [118, -40],
-          [126, -18],
+          [88, -74],
+          [104, -46],
+          [108, -20],
         ],
         7.5,
       ),
@@ -259,17 +280,17 @@ const dartlunge = form({
       'tail1',
       2,
       { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.15, angle: 50 } },
-      el('base', -60, -108, 50, 36, -24),
-      sub(tuft('base', [-100, -122], [-120, -132], 3, 20), 0.45),
+      el('base', -54, -106, 48, 34, -24),
+      sub(tuft('base', [-92, -118], [-108, -128], 3, 20), 0.45),
     ),
     px(
       'aplates',
       'tail1',
       3,
       { ...steel, role: 'feature' },
-      ...aPlate(-88, -128, 20, 10, -40),
-      ...aPlate(-58, -140, 20, 10, -18),
-      ...aPlate(-26, -134, 18, 10, 8),
+      ...aPlate(-82, -126, 20, 10, -40, false),
+      ...aPlate(-52, -138, 20, 10, -18),
+      ...aPlate(-22, -132, 18, 10, 8, false),
     ),
     px('body', 'body', 4, { ...fur, belly: { fill: 'second', depth: 0.2 } }, ...headBox(42, -78, 54, 42, 14)),
     px('plate', 'crest', 5, { ...steel, role: 'hook' }, ...capPlate(42, -78, 54, 42, 14, 14, 3)),
@@ -308,14 +329,28 @@ const dartlunge = form({
       ...nearLeg(
         [
           [64, -34],
-          [96, -58],
-          [120, -30],
-          [124, -6],
+          [92, -62],
+          [110, -34],
+          [112, -6],
         ],
         9.5,
       ),
     ),
-    px('face', 'head', 7, fur, ...face([88, -40], [[94, -50], [112, -40], [114, -22]], 7.5)),
+    px(
+      'face',
+      'head',
+      7,
+      fur,
+      ...face(
+        [88, -40],
+        [
+          [94, -50],
+          [112, -40],
+          [114, -22],
+        ],
+        7.5,
+      ),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -335,10 +370,14 @@ const dartlunge = form({
   dx: -2,
 });
 
-/** A chrome foreleg raised in display: plated segments with seam rings and a hooked claw. */
+/** A chrome foreleg raised in display: a furred femur, then plated segments with seam rings and a hooked claw. */
 function chromeLeg(pts: XY[], r: number): Prim[] {
-  const out = aLeg('accent', pts, r);
-  for (let i = 0; i + 1 < pts.length; i++) {
+  // The femur stays furred; the plating starts at the knee.
+  const out = [
+    ...aLeg('base', pts.slice(0, 2), r),
+    ...aLeg('accent', pts.slice(1), r * 0.82).map((p) => sub(p, 0.45)),
+  ];
+  for (let i = 1; i + 1 < pts.length; i++) {
     const p = pts[i] as XY;
     const q = pts[i + 1] as XY;
     const mx = (p[0] + q[0]) / 2;
@@ -371,9 +410,9 @@ const dartchrome = form({
       steel,
       ...chromeLeg(
         [
-          [60, -120],
-          [76, -178],
-          [56, -226],
+          [56, -116],
+          [72, -170],
+          [52, -214],
         ],
         9,
       ),
@@ -416,16 +455,9 @@ const dartchrome = form({
       2,
       { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.14, angle: 80 } },
       el('base', -56, -60, 54, 44, 12),
-      sub(tuft('base', [-102, -46], [-122, -40], 3, 22), 0.45),
+      sub(tuft('base', [-96, -50], [-112, -46], 3, 22), 0.45),
     ),
-    px(
-      'aplates',
-      'tail1',
-      3,
-      { ...steel, role: 'feature' },
-      ...aPlate(-92, -86, 20, 10, -40),
-      ...aPlate(-60, -102, 20, 10, -2),
-    ),
+    px('aplates', 'tail1', 3, { ...steel, role: 'feature' }, ...aPlate(-62, -100, 20, 10, -6)),
     px(
       'body',
       'body',
@@ -441,9 +473,9 @@ const dartchrome = form({
       ...nearLeg(
         [
           [-14, -80],
-          [-60, -128],
-          [-100, -64],
-          [-112, -6],
+          [-58, -128],
+          [-92, -64],
+          [-102, -6],
         ],
         10,
       ),
@@ -466,7 +498,21 @@ const dartchrome = form({
         9.5,
       ),
     ),
-    px('face', 'head', 7, fur, ...face([80, -118], [[86, -124], [104, -112], [104, -92]], 8)),
+    px(
+      'face',
+      'head',
+      7,
+      fur,
+      ...face(
+        [80, -118],
+        [
+          [86, -124],
+          [104, -112],
+          [104, -92],
+        ],
+        8,
+      ),
+    ),
     px(
       'arm',
       'armN',
@@ -474,9 +520,9 @@ const dartchrome = form({
       { ...steel, role: 'hook' },
       ...chromeLeg(
         [
-          [62, -100],
-          [108, -150],
-          [104, -218],
+          [72, -96],
+          [114, -136],
+          [108, -206],
         ],
         11,
       ),

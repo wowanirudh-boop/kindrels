@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
 import { ca, ci, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
@@ -6,6 +6,26 @@ const family = 'itchspin';
 /** Velvet red body, cream bristle tufts and silk, dark plum-brown mouthparts, lilac irritant puffs. */
 const palette = { base: '#C8343A', second: '#F3E3C6', accent: '#3E1A22', extra: '#B884E6' };
 const r1 = (v: number) => Math.round(v);
+
+/** Pulls leg pieces in towards x = 0 (positions only, radii kept), so the form fits the canvas. */
+function legsX(pieces: ArtPiece[], kx: number): ArtPiece[] {
+  return pieces.map((p) =>
+    p.id.startsWith('legs')
+      ? {
+          ...p,
+          prims: p.prims.map((q) => {
+            if (typeof q.d === 'string') return q;
+            const d = [...q.d];
+            if (q.k === 'capsule') {
+              d[0] = r1((d[0] as number) * kx);
+              d[2] = r1((d[2] as number) * kx);
+            } else d[0] = r1((d[0] as number) * kx);
+            return { ...q, d };
+          }),
+        }
+      : p,
+  );
+}
 
 /** A cream bristle tuft with a lilac irritant puff drifting off its tip. */
 const bristle = (base: XY, tip: XY, spread: number): Prim => tuft('second', base, tip, 3, spread);
@@ -52,7 +72,7 @@ const itchspin = form({
   cls: 'xs',
   palette,
   surface: 'fur',
-  pieces: [
+  pieces: legsX([
     pc(
       'legsF',
       'legBF',
@@ -103,10 +123,10 @@ const itchspin = form({
       'body',
       3,
       { belly: { fill: 'accent', depth: 0.16 } },
-      el('base', -6, -92, 84, 70, -4),
-      ...creases(-6, -92, 84, 70),
+      el('base', -6, -92, 78, 70, -4),
+      ...creases(-6, -92, 78, 70),
     ),
-    pc('snout', 'head', 3, ...snout(80, -64, 1, 20)),
+    pc('snout', 'head', 3, ...snout(72, -64, 1, 20)),
     px(
       'bristles',
       'crest',
@@ -167,12 +187,12 @@ const itchspin = form({
         { band: 'second' },
       ),
     ),
-  ],
+  ], 0.86),
   eyes: {
     style: 'bead',
     at: [
-      [50, -98],
-      [66, -88],
+      [44, -98],
+      [60, -88],
     ],
     size: 18,
   },
@@ -184,22 +204,26 @@ const itchspin = form({
   hook: 'one round plush velvet-red body with no waist, cream bristle tufts puffing lilac irritant dust',
 });
 
-/** The silk tent: a pale draped dome with a few hanging folds, the mite sitting on its crown. */
+/**
+ * The silk tent: a pale draped dome with scalloped hems hanging to the ground and a few folds; the
+ * mite sits on its crown.
+ */
 function tent(): Prim[] {
   return [
     pa(
       'second',
-      'M-118 -5Q-122 -70 -86 -108Q-44 -144 0 -142Q44 -144 86 -108Q122 -70 118 -5Q96 -16 74 -5Q50 -18 24 -5Q0 -16 -24 -5Q-50 -18 -74 -5Q-96 -16 -118 -5Z',
+      'M-116 -2Q-102 -16 -98 -48Q-88 -112 0 -124Q88 -112 98 -48Q102 -16 116 -2Q92 -12 72 -2Q50 -14 26 -2Q0 -12 -26 -2Q-50 -14 -72 -2Q-92 -12 -116 -2Z',
     ),
-    lw('M-82 -104Q-98 -60 -96 -14', 0.5),
-    lw('M-40 -134Q-52 -70 -50 -16', 0.5),
-    lw('M40 -134Q52 -70 50 -16', 0.5),
-    lw('M82 -104Q98 -60 96 -14', 0.5),
-    lw('M-104 -64Q0 -96 104 -64', 0.45),
+    lw('M-60 -104Q-80 -54 -88 -10', 0.5),
+    lw('M-22 -120Q-30 -60 -34 -10', 0.5),
+    lw('M22 -120Q30 -60 34 -10', 0.5),
+    lw('M60 -104Q80 -54 88 -10', 0.5),
+    lw('M-96 -28Q0 -54 96 -28', 0.45),
+    lw('M-92 -52Q0 -82 92 -52', 0.45),
   ];
 }
 
-/* Itchweaver: a spider-mite matriarch on top of its silk tent; the silhouette is a dome. */
+/* Itchweaver: a spider-mite matriarch sitting on top of its silk tent; the silhouette is a dome. */
 const itchweaver = form({
   id: 'itchweaver',
   family,
@@ -207,112 +231,125 @@ const itchweaver = form({
   cls: 'm',
   palette,
   surface: 'fur',
-  pieces: [
-    px('tent', 'tail1', 1, { role: 'hook', surface: 'matte' }, ...tent()),
-    pc(
-      'legsF',
-      'legBF',
-      2,
-      ...aLeg(
-        'base',
-        [
-          [30, -150],
-          [70, -182],
-          [96, -150],
-          [104, -118],
-        ],
-        6,
+  pieces: legsX(
+    [
+      px('tent', 'tail1', 1, { role: 'hook', surface: 'matte' }, ...tent()),
+      pc(
+        'brood',
+        'tail1',
+        1,
+        sub(el('base', -60, -40, 16, 12, -8), 0.45),
+        sub(el('base', 0, -28, 16, 12, 4), 0.45),
+        sub(el('base', 64, -46, 15, 11, 10), 0.45),
+        sub(el('base', -28, -74, 14, 10, 0), 0.45),
+        sub(el('base', 30, -86, 14, 10, 0), 0.45),
       ),
-      ...aLeg(
-        'base',
-        [
-          [-40, -150],
-          [-80, -180],
-          [-102, -146],
-          [-106, -114],
-        ],
-        6,
+      pc(
+        'legsF',
+        'legBF',
+        2,
+        ...aLeg(
+          'base',
+          [
+            [34, -146],
+            [80, -168],
+            [104, -128],
+            [112, -92],
+          ],
+          6,
+        ),
+        ...aLeg(
+          'base',
+          [
+            [-44, -146],
+            [-90, -166],
+            [-112, -124],
+            [-116, -88],
+          ],
+          6,
+        ),
       ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { belly: { fill: 'accent', depth: 0.14 } },
-      el('base', -6, -170, 74, 50, -4),
-      mk(el('accent', -44, -168, 16, 13, -10)),
-      mk(el('accent', 22, -170, 14, 12, 0)),
-      lw('M-60 -186Q-6 -200 50 -190', 0.5),
-    ),
-    pc(
-      'bristles',
-      'crest',
-      4,
-      bristle([-40, -206], [-56, -236], 26),
-      bristle([12, -212], [18, -244], 26),
-      puff(36, -236, 7),
-    ),
-    pc('snout', 'head', 3, ...snout(70, -150, 0.95, 20)),
-    pc(
-      'legsN',
-      'legBN',
-      5,
-      ...aLeg(
-        'base',
-        [
-          [40, -140],
-          [92, -158],
-          [112, -118],
-          [122, -78],
-        ],
-        7.5,
-        { band: 'second' },
+      px(
+        'body',
+        'body',
+        3,
+        { belly: { fill: 'accent', depth: 0.14 } },
+        el('base', -4, -162, 78, 50, -4),
+        mk(el('accent', -44, -160, 17, 14, -10)),
+        mk(el('accent', 24, -164, 15, 13, 0)),
+        lw('M-60 -186Q-4 -200 52 -190', 0.5),
       ),
-      ...aLeg(
-        'base',
-        [
-          [14, -132],
-          [52, -148],
-          [66, -118],
-          [70, -132],
-        ],
-        7,
-        { band: 'second' },
+      pc(
+        'bristles',
+        'crest',
+        4,
+        bristle([-44, -202], [-60, -230], 26),
+        bristle([10, -208], [16, -236], 26),
+        puff(40, -230, 7),
       ),
-      ...aLeg(
-        'base',
-        [
-          [-26, -132],
-          [-62, -146],
-          [-74, -118],
-          [-78, -128],
-        ],
-        7,
-        { band: 'second' },
+      pc('snout', 'head', 3, ...snout(74, -142, 0.95, 20)),
+      pc(
+        'legsN',
+        'legBN',
+        5,
+        ...aLeg(
+          'base',
+          [
+            [40, -136],
+            [90, -150],
+            [108, -116],
+            [104, -78],
+          ],
+          7.5,
+          { band: 'second' },
+        ),
+        ...aLeg(
+          'base',
+          [
+            [16, -126],
+            [50, -138],
+            [62, -104],
+            [56, -90],
+          ],
+          7.5,
+          { band: 'second' },
+        ),
+        ...aLeg(
+          'base',
+          [
+            [-30, -126],
+            [-66, -138],
+            [-78, -106],
+            [-72, -90],
+          ],
+          7.5,
+          { band: 'second' },
+        ),
+        ...aLeg(
+          'base',
+          [
+            [-58, -136],
+            [-102, -148],
+            [-118, -114],
+            [-114, -76],
+          ],
+          7.5,
+          { band: 'second' },
+        ),
       ),
-      ...aLeg(
-        'base',
-        [
-          [-56, -140],
-          [-100, -156],
-          [-116, -116],
-          [-122, -80],
-        ],
-        7.5,
-        { band: 'second' },
-      ),
-    ),
-  ],
+    ],
+    0.9,
+  ),
   eyes: {
     style: 'bead',
     at: [
-      [46, -176],
-      [60, -166],
+      [46, -170],
+      [60, -160],
     ],
     size: 18,
   },
-  head: [56, -168],
-  mouth: [86, -136],
+  head: [58, -152],
+  mouth: [90, -120],
   center: [0, -110],
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
@@ -327,7 +364,7 @@ const itchpounce = form({
   cls: 'm',
   palette,
   surface: 'fur',
-  pieces: [
+  pieces: legsX([
     pc(
       'legsF',
       'legBF',
@@ -432,7 +469,7 @@ const itchpounce = form({
         { band: 'second' },
       ),
     ),
-  ],
+  ], 0.88),
   eyes: {
     style: 'bead',
     at: [

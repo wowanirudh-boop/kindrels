@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/noxfuzz/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Noxfuzz',
         types: ['poison', 'bug'],
         base: {
-          hp: 48,
-          atk: 59,
-          def: 56,
-          spa: 47,
-          spd: 57,
-          spe: 53,
+          hp: 62,
+          atk: 57,
+          def: 55,
+          spa: 46,
+          spd: 55,
+          spe: 45,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['venomist', 'wildgrowth', 'bruiser'],
+        talentPaths: ['venomist', 'wildgrowth', 'marathoner'],
         talentExtras: [
           {
             id: 'noxfuzz-family-grit',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Noxbristle',
         types: ['poison', 'bug'],
         base: {
-          hp: 66,
-          atk: 81,
-          def: 77,
-          spa: 65,
-          spd: 78,
-          spe: 73,
+          hp: 85,
+          atk: 84,
+          def: 74,
+          spa: 62,
+          spd: 75,
+          spe: 60,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['venomist', 'wildgrowth', 'bruiser'],
+        talentPaths: ['venomist', 'wildgrowth', 'marathoner'],
         talentExtras: [
           {
             id: 'noxfuzz-family-grit',
@@ -508,17 +508,17 @@ export const FAMILY = defineFamily(
         name: 'Noxdread',
         types: ['poison', 'bug'],
         base: {
-          hp: 78,
-          atk: 103,
-          def: 102,
-          spa: 77,
-          spd: 93,
-          spe: 87,
+          hp: 102,
+          atk: 101,
+          def: 99,
+          spa: 75,
+          spd: 90,
+          spe: 73,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['venomist', 'wildgrowth', 'bruiser'],
+        talentPaths: ['venomist', 'wildgrowth', 'marathoner'],
         talentExtras: [
           {
             id: 'noxfuzz-family-grit',
@@ -735,17 +735,17 @@ export const FAMILY = defineFamily(
         name: 'Noxcinder',
         types: ['fire', 'terra'],
         base: {
-          hp: 78,
-          atk: 102,
-          def: 94,
-          spa: 96,
-          spd: 87,
-          spe: 83,
+          hp: 102,
+          atk: 99,
+          def: 91,
+          spa: 94,
+          spd: 85,
+          spe: 69,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['flamekeeper', 'stoneguard', 'bruiser'],
+        talentPaths: ['flamekeeper', 'stoneguard', 'marathoner'],
         talentExtras: [
           {
             id: 'noxfuzz-family-grit',
@@ -1010,10 +1010,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   noxfuzz:
-    'A velvet tarantula, purple with poison-green urticating bristle tufts and a dark warning pattern on the abdomen.',
-  noxbristle: 'Long arched legs and a threat pose with the front pair raised.',
+    'A velvet tarantula: thick hairy purple legs with pink toe pads, a big hairy abdomen with poison-green urticating bristle tufts, a low heavy stance; it flicks its bristles at threats.',
+  noxbristle:
+    'A threat pose: the front of the body lifts, the first legs rear high over the head, the second pair reaches forward, fangs show.',
   noxdread:
-    'A green bristle mane over the carapace and large curved fangs bared under the face. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
+    'The hair flick: the abdomen turned up and back while a hind leg kicks a cloud of green bristles off its tip. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
   noxcinder:
-    'Basalt-dark legs with ember-orange joints. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
+    'Low, wide and heavy, legs splayed flat. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
 };

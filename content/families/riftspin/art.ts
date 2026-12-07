@@ -29,7 +29,8 @@ function bolas(from: XY, to: XY, r: number): Prim[] {
 }
 
 /** Knobby bumps along the abdomen rim (the bolas spider's warty back). */
-const knobs = (pts: [number, number, number][]): Prim[] => pts.map(([x, y, r]) => sub(ci('base', x, y, r), 0.5));
+const knobs = (pts: [number, number, number][]): Prim[] =>
+  pts.map(([x, y, r]) => sub(ci('base', x, y, r), 0.5));
 
 const leg = (pts: XY[], r: number, near = false) =>
   aLeg('base', pts, r, near ? { band: 'second', claw: 'base' } : {});
@@ -91,7 +92,13 @@ const riftspin = form({
       ]),
       lw('M-80 -70Q-40 -48 6 -70', 0.6),
     ),
-    pc('body', 'body', 3, ...carapace('base', 26, -56, 27, 20), ...fangs('base', 'accent', 48, -44, 0.85, 20)),
+    pc(
+      'body',
+      'body',
+      3,
+      ...carapace('base', 26, -56, 27, 20),
+      ...fangs('base', 'accent', 48, -44, 0.85, 20),
+    ),
     pc(
       'legsN',
       'legBN',
@@ -202,10 +209,10 @@ const riftweave = form({
       'tail1',
       2,
       { role: 'hook', surface: 'stone' },
-      ...crystal(-36, -166, 50, 20, -76),
-      ...crystal(-60, -170, 62, 22, -104),
-      ...crystal(-86, -152, 50, 18, -138),
-      ...crystal(-104, -122, 36, 16, -168),
+      ...crystal(-34, -164, 50, 20, -72),
+      ...crystal(-58, -168, 62, 22, -100),
+      ...crystal(-84, -152, 50, 18, -132),
+      ...crystal(-6, -150, 34, 16, -48),
       el('base', -54, -118, 58, 52, -24),
       ...knobs([
         [-98, -90, 12],
@@ -213,7 +220,13 @@ const riftweave = form({
       ]),
       lw('M-96 -104Q-56 -78 -8 -104', 0.6),
     ),
-    pc('body', 'body', 3, ...carapace('base', 14, -94, 28, 21, -22), ...fangs('base', 'accent', 36, -86, 0.85, 20)),
+    pc(
+      'body',
+      'body',
+      3,
+      ...carapace('base', 14, -94, 28, 21, -22),
+      ...fangs('base', 'accent', 36, -86, 0.85, 20),
+    ),
     pc(
       'legsN',
       'legBN',
@@ -222,8 +235,8 @@ const riftweave = form({
         [
           [-6, -80],
           [-46, -122],
-          [-86, -64],
-          [-100, -5],
+          [-82, -64],
+          [-94, -5],
         ],
         7.4,
         true,
@@ -258,13 +271,13 @@ const riftweave = form({
         [
           [30, -100],
           [58, -168],
-          [96, -196],
-          [112, -178],
+          [90, -196],
+          [104, -178],
         ],
         7.4,
         true,
       ),
-      ...bolas([112, -178], [108, -54], 19),
+      ...bolas([104, -178], [100, -54], 19),
     ),
   ],
   eyes: {
@@ -286,7 +299,7 @@ const riftweave = form({
 });
 
 /* Riftloom: hangs under a silk bridge strung between two crystal anchors, swinging two bolas. */
-const LINE = -228;
+const LINE = -214;
 const riftloom = form({
   id: 'riftloom',
   family,
@@ -300,13 +313,13 @@ const riftloom = form({
       'crest',
       0,
       { role: 'feature', surface: 'stone' },
-      sub(ca('second', -104, LINE, 104, LINE, 5.4, 5.4), 0.4),
-      ...crystal(-108, LINE + 6, 34, 18, -70),
-      ...crystal(-112, LINE + 4, 30, 16, 100),
-      ...crystal(108, LINE + 6, 34, 18, -110),
-      ...crystal(112, LINE + 4, 30, 16, 80),
-      el('base', -112, LINE, 14, 12, 0),
-      el('base', 112, LINE, 14, 12, 0),
+      sub(ca('second', -96, LINE, 96, LINE, 5.4, 5.4), 0.4),
+      ...crystal(-100, LINE - 4, 22, 16, -100),
+      ...crystal(-98, LINE + 6, 26, 14, 70),
+      ...crystal(100, LINE - 4, 22, 16, -80),
+      ...crystal(98, LINE + 6, 26, 14, 110),
+      el('base', -100, LINE, 14, 12, 0),
+      el('base', 100, LINE, 14, 12, 0),
     ),
     pc(
       'legsF',
@@ -315,7 +328,7 @@ const riftloom = form({
       ...leg(
         [
           [-10, -150],
-          [-30, -196],
+          [-34, -186],
           [-54, LINE + 2],
         ],
         6,
@@ -323,7 +336,7 @@ const riftloom = form({
       ...leg(
         [
           [10, -150],
-          [30, -196],
+          [34, -186],
           [48, LINE + 2],
         ],
         6,
@@ -343,18 +356,25 @@ const riftloom = form({
       'tail1',
       2,
       { role: 'hook', surface: 'stone' },
-      el('base', -46, -146, 60, 54, -8),
-      sub(el('second', -62, -150, 40, 38, -8), 0.5),
-      ...crystal(-50, -150, 50, 20, 200),
-      ...crystal(-56, -150, 56, 22, 150),
-      ...crystal(-60, -146, 44, 18, 110),
-      ...crystal(-54, -152, 40, 18, 240),
+      ...crystal(-46, -152, 66, 22, -118),
+      ...crystal(-50, -150, 70, 24, -150),
+      ...crystal(-50, -146, 62, 22, 176),
+      ...crystal(-48, -142, 48, 18, 136),
+      el('base', -40, -148, 56, 50, -8),
+      sub(el('second', -58, -154, 26, 28, -20), 0.5),
       ...knobs([
-        [-10, -190, 11],
-        [-40, -198, 12],
+        [-4, -186, 11],
+        [-34, -194, 11],
+        [-8, -108, 10],
       ]),
     ),
-    pc('body', 'body', 3, ...carapace('base', 26, -142, 30, 22, 8), ...fangs('base', 'accent', 50, -130, 0.9, 20)),
+    pc(
+      'body',
+      'body',
+      3,
+      ...carapace('base', 26, -142, 30, 22, 8),
+      ...fangs('base', 'accent', 50, -130, 0.9, 20),
+    ),
     pc(
       'legsN',
       'legBN',
@@ -362,7 +382,7 @@ const riftloom = form({
       ...leg(
         [
           [-4, -156],
-          [-14, -204],
+          [-20, -192],
           [-28, LINE + 2],
         ],
         7.4,
@@ -371,7 +391,7 @@ const riftloom = form({
       ...leg(
         [
           [16, -156],
-          [52, -200],
+          [54, -186],
           [76, LINE + 2],
         ],
         7.4,
@@ -386,7 +406,7 @@ const riftloom = form({
         7.4,
         true,
       ),
-      ...bolas([-40, -84], [-66, -30], 20),
+      ...bolas([-40, -84], [-60, -22], 20),
     ),
   ],
   eyes: {

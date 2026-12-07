@@ -3,31 +3,31 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('brookskip'),
-  version: 1,
+  version: 2,
   concept:
-    'A raft spider that skates on the still channels of the reed mazes, feeling for prey through the water film with its long fringed legs; grown, it drums a ring of ripples around itself to call fish and fry into reach.',
+    'A raft spider that stands on the still water of the reed channels, feeling for prey through the water film with its long splayed legs; grown, it spreads flat on a ring of ripples and drums the water with its raised forelegs to call fish and fry into reach.',
   inspiration: [
-    'raft and fishing spiders: dark velvety body, a white stripe along each side, legs that rest on the water film',
-    'surface tension: dimples under each foot and rings spreading from a drumming leg',
+    'raft and fishing spiders: a dark brown velvety body with a bold pale stripe along each side, legs resting flat on the water film',
+    'surface tension: small dimples under each foot, and rings spreading from a drumming leg',
   ],
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
   habitats: ['reed maze channels', 'mangrove pools', 'flooded catacomb cisterns'],
   plan: 'arachnid',
-  motion: 'breathe idle with a leg tremor; pounce attack across the water',
+  motion: 'breathe idle with a leg tremor on the water film; pounce attack across the water',
   typeLogic:
-    'Bug: an eight-legged spider with jointed, hair-fringed legs, chelicerae and a cluster of eyes. Its water life is carried by the aqua dimples and the ripple ring, not by a second type.',
-  palette: { base: '#3E5E7A', second: '#EEF1E6', accent: '#7FD0DD', extra: '#1E2B39' },
+    'Bug: an eight-legged spider with bent, banded legs, a head-thorax with fangs and an abdomen behind it. Its water life is carried by the cyan dimples and the ripple ring, not by a second type.',
+  palette: { base: '#4E3D27', second: '#F1E5C4', accent: '#78D0DC', extra: '#21180E' },
   typeCueSlot: 'second',
   shapeCues: {
-    bug: 'paired jointed legs arching above the body, a banded two-part body (head and abdomen), a cluster of small eyes',
+    bug: 'eight bent legs with pale bands, knees above the body; a two-part body (head-thorax and abdomen) with fangs in front',
   },
-  hook: 'long hair-fringed legs standing on the water film, with a white stripe along each side',
+  hook: 'a cream stripe along each side of a peat-brown body, legs splayed on the water film with a ripple under each foot',
   anchors: [
-    'slate-blue body with a white side stripe on head and abdomen',
-    'eight long jointed legs with hair fringes',
-    'two big glossy eyes under a row of small dark eyelets',
+    'peat-brown body with a bold cream stripe along the side of head and abdomen',
+    'eight bent legs with cream bands, splayed wide on the water',
+    'cyan ripple dimples (stage 1) or a ripple ring (stage 2) under the feet',
   ],
-  eyes: 'bead (large, glossy), two, with three small dark eyelets above them for the rest of the eight; dark chelicerae with fangs below',
+  eyes: 'bead (large, glossy), two, on the front of the head; dark chelicerae with cream fang tips below',
   stages: [
     {
       formId: formId('brookskip'),
@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['bug'],
-      change: 'base: a big-headed spiderling on eight fringed legs, each foot dimpling the water',
+      change:
+        'base: a big-headed spiderling, legs splayed wide and low on the water; the outer knees stand highest, and each foot rests in a small cyan dimple',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -48,12 +49,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'a longer abdomen, smaller head and higher-arched legs; the foot dimples widen into a ring of ripples it drums around itself',
+        'a long low body spread flat on a wide ring of ripples; the front leg pair is raised and bent forward to drum the water (posture change)',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Bowreed (mantis, reed green) and Brawlkin (shrimp) are the other many-legged forms in the batch; this is the only eight-legged one and the only slate-blue one.',
+    'Roster: the other arachnid families; this is the only peat-brown spider with a cream side stripe, and the only one with water ripples under its feet. Kept off navy so it no longer clusters with a navy crab.',
     'Archetypes avoided: a fluffy tarantula with a round face; a web-spinning garden spider on a web (it never spins silk webs, the "ring" is water); a spider with a skull or bright warning pattern on its back.',
   ],
   nameNotes: 'Brook + skip (it skips over the water film); brook + weaver (it weaves rings of ripples).',

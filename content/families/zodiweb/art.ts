@@ -1,456 +1,429 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { ca, el, form, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'zodiweb';
-type XY = [number, number];
-const r1 = (v: number) => Math.round(v * 10) / 10;
-/** Near-black plum chitin, mauve leg bands and fangs, pale star dots, crescents and silk. */
-const star = { base: '#3A2B4A', second: '#8C6FA6', accent: '#EDE6FF' };
-/** The storm branch keeps the plum and mauve; its accent is lightning yellow. */
-const storm = { base: '#3A2B4A', second: '#8C6FA6', accent: '#F2D53C', extra: '#EDE6FF' };
+/** Dusky twig mauve-brown chitin, pale lilac net and leg bands, pale gold stars, eyes and lightning. */
+const palette = { base: '#6A4E5E', second: '#E2D8F2', accent: '#F2D27E' };
+const r1 = (v: number) => Math.round(v);
 
-/** A long jointed spider leg: hip, raised knee, ankle and foot, with mauve knee bands. */
-const leg = (pts: XY[], r: number) => {
-  const n = pts.length - 1;
-  const rad = (i: number) => r1(Math.max(5, r * (1.45 - (0.5 * i) / n)));
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const [ax, ay] = pts[i] as XY;
-    const [bx, by] = pts[i + 1] as XY;
-    const seg = ca('base', ax, ay, bx, by, rad(i), i === n - 1 ? 5 : rad(i + 1));
-    out.push(i === 0 ? seg : sub(seg, 0.45));
-  }
-  const [kx, ky] = pts[1] as XY;
-  out.push(sub(ci('second', kx, ky, Math.max(6.5, r * 1.3)), 0.45));
-  if (n > 2) {
-    const [ax, ay] = pts[2] as XY;
-    const at = (t: number) => [r1(kx + (ax - kx) * t), r1(ky + (ay - ky) * t)] as const;
-    out.push(sub(ca('second', ...at(0.42), ...at(0.66), rad(1), rad(1)), 0.45));
-    const [fx, fy] = pts[n] as XY;
-    const [px0] = pts[n - 1] as XY;
-    out.push(...claws('second', [[fx, fy]], 11, fx >= px0 ? 10 : 170, fx >= px0 ? 0.3 : -0.3));
-  }
-  return out;
-};
-
-/** Crescent hook marks (dark type cue) on the abdomen. */
-const crescent = (fill: 'accent' | 'extra', x: number, y: number, s: number, rot: number) => {
-  const c = Math.cos((rot * Math.PI) / 180);
-  const sn = Math.sin((rot * Math.PI) / 180);
-  const P = (u: number, v: number) => `${r1(x + u * c - v * sn)} ${r1(y + u * sn + v * c)}`;
-  return mk(pa(fill, `M${P(-s, 0)}Q${P(0, s * 1.6)} ${P(s, 0)}Q${P(0, s * 0.7)} ${P(-s, 0)}Z`));
-};
-
-/** A constellation: pale dots joined by fine lines. */
-const stars = (pts: [number, number, number][]) => [
-  lw(`M${pts.map(([x, y]) => `${x} ${y}`).join('L')}`, 0.7),
-  ...pts.map(([x, y, r]) => mk(ci('accent', x, y, r))),
-];
-
-/** Fangs: two short mauve chelicerae hooking down. */
-const fangs = (x: number, y: number, s: number) =>
-  claws(
-    'second',
-    [
-      [x, y],
-      [x - s * 0.6, y + 4],
-    ],
-    s,
-    100,
-    0.45,
+/** Round dots as one path (star beads on the net). */
+const dots = (pts: XY[], r: number): Prim =>
+  pa(
+    'accent',
+    pts
+      .map(
+        ([x, y]) =>
+          `M${r1(x - r)} ${r1(y)}Q${r1(x - r)} ${r1(y - r)} ${r1(x)} ${r1(y - r)}Q${r1(x + r)} ${r1(y - r)} ${r1(x + r)} ${r1(y)}Q${r1(x + r)} ${r1(y + r)} ${r1(x)} ${r1(y + r)}Q${r1(x - r)} ${r1(y + r)} ${r1(x - r)} ${r1(y)}Z`,
+      )
+      .join(''),
   );
 
+const leg = (pts: XY[], near = false) => aLeg('base', pts, near ? 6 : 5.4, near ? { band: 'second' } : {});
+
+/** A long stick abdomen with a fine groove along it. */
+const stick = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => {
+  const a = (rot * Math.PI) / 180;
+  const P = (u: number, v: number) =>
+    `${r1(x + u * Math.cos(a) - v * Math.sin(a))} ${r1(y + u * Math.sin(a) + v * Math.cos(a))}`;
+  return [
+    el('base', x, y, rx, ry, rot),
+    lw(`M${P(-rx * 0.85, 0)}Q${P(0, ry * 0.35)} ${P(rx * 0.8, -ry * 0.1)}`, 0.5),
+  ];
+};
+
+/* Zodiweb: a small stick spider resting on the diagonal, its legs held in pairs in an X, two huge eyes forward. */
 const zodiweb = form({
   id: 'zodiweb',
   family,
   plan: 'arachnid',
   cls: 'xs',
-  palette: star,
   surface: 'chitin',
+  palette,
   pieces: [
     pc(
       'legsF',
-      'legFF',
+      'legBF',
       1,
-      ...leg(
-        [
-          [36, -72],
-          [70, -148],
-          [86, -70],
-          [106, -6],
-        ],
-        5,
-      ),
-      ...leg(
-        [
-          [4, -70],
-          [-30, -140],
-          [-62, -60],
-          [-70, -6],
-        ],
-        5,
-      ),
-    ),
-    px(
-      'abdomen',
-      'body',
-      2,
-      { role: 'hook', surface: 'glossy' },
-      el('base', -44, -108, 64, 56, -18),
-      ...stars([
-        [-82, -112, 6],
-        [-62, -130, 7.5],
-        [-36, -126, 6],
-        [-24, -146, 6.5],
+      ...leg([
+        [38, -112],
+        [64, -160],
+        [92, -186],
+        [106, -220],
       ]),
-      crescent('accent', -54, -88, 13, -10),
-      crescent('accent', -86, -78, 10, 10),
+      ...leg([
+        [30, -106],
+        [56, -96],
+        [74, -56],
+        [80, -5],
+      ]),
+      ...leg([
+        [18, -98],
+        [-12, -132],
+        [-56, -146],
+        [-92, -172],
+      ]),
+      ...leg([
+        [12, -92],
+        [-6, -60],
+        [-60, -36],
+        [-100, -5],
+      ]),
     ),
-    px('cephalothorax', 'head', 6, {}, el('base', 28, -76, 40, 34, -6), ...fangs(62, -52, 16)),
+    pc('abdomen', 'tail1', 2, ...stick(-34, -66, 66, 19, -26)),
+    px(
+      'body',
+      'body',
+      3,
+      { role: 'hook' },
+      ...carapace('base', 32, -104, 30, 17, -26),
+      ...fangs('base', 'accent', 62, -112, 0.76, 14),
+    ),
     pc(
-      'legs',
+      'legsN',
       'legBN',
       4,
       ...leg(
         [
-          [50, -70],
-          [86, -134],
-          [100, -66],
-          [110, -6],
+          [46, -116],
+          [76, -156],
+          [104, -172],
+          [120, -204],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [40, -64],
-          [56, -142],
-          [70, -62],
-          [88, -6],
+          [36, -102],
+          [66, -98],
+          [88, -58],
+          [96, -5],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [20, -62],
-          [-10, -128],
-          [-30, -60],
-          [-40, -6],
+          [22, -96],
+          [-4, -122],
+          [-50, -132],
+          [-90, -152],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [10, -62],
-          [-52, -96],
-          [-90, -50],
-          [-98, -6],
+          [16, -90],
+          [4, -52],
+          [-48, -30],
+          [-86, -5],
         ],
-        5.5,
+        true,
       ),
     ),
   ],
   eyes: {
-    style: 'bead',
+    style: 'glow',
     at: [
-      [38, -84],
-      [60, -84],
-      [42, -104],
-      [58, -104],
+      [48, -128],
+      [64, -120],
     ],
-    size: 18,
+    size: 34,
+    iris: 'accent',
   },
-  head: [36, -80],
-  mouth: [62, -50],
-  center: [-20, -90],
-  motion: motion('breathe', 'pounce', 0.55, 0.03),
+  head: [56, -118],
+  mouth: [66, -96],
+  center: [0, -100],
+  motion: motion('sway', 'pounce', 0.5, 0.02),
   anatomy: ['legs', 'jaws'],
-  hook: 'a big raised night-plum abdomen with a pale constellation and crescent hooks',
+  hook: 'a stick-thin body with two huge forward eyes, its long legs held in pairs in an X',
 });
 
-/** An orb web frame: an octagon of silk struts with spokes, held between the front legs. */
-const orb = (x: number, y: number, r: number) => {
-  const p: XY[] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5 + Math.PI / 10;
-    p.push([r1(x + Math.cos(a) * r), r1(y + Math.sin(a) * r)]);
-  }
+/** The net: a square of pale lilac silk with a cross mesh, beaded with gold star dots. */
+function net(x0: number, y0: number, x1: number, y1: number): Prim[] {
+  const xm = r1((x0 + x1) / 2);
+  const ym = r1((y0 + y1) / 2);
+  const s = (ax: number, ay: number, bx: number, by: number) =>
+    sub(ca('second', ax, ay, bx, by, 5.2, 5.2), 0.4);
   return [
-    ...p.map(([ax, ay], i) => {
-      const [bx, by] = p[(i + 1) % 10] as XY;
-      return ca('accent', ax, ay, bx, by, 5, 5);
-    }),
-    lw(`M${p[0]?.join(' ')}L${p[5]?.join(' ')}`, 0.6),
-    lw(`M${p[2]?.join(' ')}L${p[7]?.join(' ')}`, 0.6),
-    lw(`M${p[4]?.join(' ')}L${p[9]?.join(' ')}`, 0.6),
-    lw(
-      `M${r1(x - r * 0.5)} ${y}Q${x} ${r1(y - r * 0.5)} ${r1(x + r * 0.5)} ${y}Q${x} ${r1(y + r * 0.5)} ${r1(x - r * 0.45)} ${r1(y - 2)}`,
-      0.6,
+    s(x0, y0, x1, y0),
+    s(x1, y0, x1, y1),
+    s(x1, y1, x0, y1),
+    s(x0, y1, x0, y0),
+    s(x0, y0, x1, y1),
+    s(x1, y0, x0, y1),
+    mk(
+      dots(
+        [
+          [x0, y0],
+          [x1, y0],
+          [x0, y1],
+          [x1, y1],
+          [xm, ym],
+        ],
+        8,
+      ),
     ),
   ];
-};
+}
 
+/* Zodispin: hangs head-down from two threads, a square star-beaded net stretched between its front four legs. */
 const zodispin = form({
   id: 'zodispin',
   family,
   plan: 'arachnid',
   cls: 'm',
-  palette: star,
   surface: 'chitin',
+  palette,
   pieces: [
     pc(
       'legsF',
-      'legFF',
+      'legBF',
       1,
-      ...leg(
-        [
-          [30, -100],
-          [60, -168],
-          [80, -90],
-          [86, -6],
-        ],
-        5,
-      ),
-      ...leg(
-        [
-          [2, -94],
-          [-34, -162],
-          [-60, -70],
-          [-66, -6],
-        ],
-        5,
-      ),
-    ),
-    px('web', 'armF', 2, { role: 'feature' }, ...orb(88, -200, 32)),
-    px(
-      'abdomen',
-      'body',
-      3,
-      { role: 'hook', surface: 'glossy' },
-      el('base', -48, -150, 56, 72, -28),
-      ...stars([
-        [-82, -150, 6],
-        [-66, -176, 7.5],
-        [-38, -178, 6],
-        [-30, -204, 6.5],
-        [-50, -122, 6],
+      ...leg([
+        [6, -144],
+        [40, -170],
+        [56, -200],
+        [50, -232],
       ]),
-      crescent('accent', -40, -112, 14, -30),
+      ...leg([
+        [8, -112],
+        [44, -128],
+        [70, -96],
+        [62, -70],
+      ]),
     ),
-    px('cephalothorax', 'head', 6, {}, el('base', 24, -98, 40, 32, -14), ...fangs(58, -76, 18)),
+    pc('abdomen', 'tail1', 2, ...stick(0, -184, 46, 18, -90)),
+    px('net', 'crest', 3, { role: 'feature' }, ...net(-58, -68, 58, -6)),
+    px(
+      'body',
+      'body',
+      4,
+      { role: 'hook' },
+      ...carapace('base', 0, -124, 26, 16, 90),
+      ...fangs('base', 'accent', 0, -104, 0.76, 12),
+    ),
     pc(
-      'legs',
+      'legsN',
       'legBN',
       5,
       ...leg(
         [
-          [44, -104],
-          [70, -160],
-          [80, -190],
+          [-6, -144],
+          [-40, -170],
+          [-56, -200],
+          [-50, -232],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [38, -92],
-          [84, -150],
-          [100, -80],
-          [108, -6],
+          [-8, -112],
+          [-44, -128],
+          [-70, -96],
+          [-62, -70],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [20, -86],
-          [0, -160],
-          [-20, -80],
-          [-30, -6],
+          [-6, -104],
+          [-50, -86],
+          [-80, -44],
+          [-60, -10],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [8, -86],
-          [-56, -124],
-          [-94, -60],
-          [-100, -6],
+          [6, -104],
+          [50, -86],
+          [80, -44],
+          [60, -10],
         ],
-        5.5,
+        true,
       ),
     ),
   ],
   eyes: {
-    style: 'bead',
+    style: 'glow',
     at: [
-      [32, -106],
-      [52, -108],
-      [34, -124],
-      [48, -126],
+      [-15, -110],
+      [15, -110],
     ],
-    size: 18,
+    size: 32,
+    iris: 'accent',
   },
-  head: [30, -104],
-  mouth: [58, -72],
-  center: [-30, -130],
-  motion: motion('breathe', 'pounce', 0.45, 0.03),
+  head: [0, -110],
+  mouth: [0, -92],
+  center: [0, -130],
+  motion: motion('sway', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'the raised constellation abdomen with a crescent hook, now holding an orb of silk',
+  hook: 'hangs head-down, two huge eyes staring out over a square silk net held in its front four legs',
 });
 
-/** A lightning zigzag stripe across the abdomen, as a mark. */
-const zig = (pts: XY[], w: number) => {
-  const top = pts.map(([x, y], i) => `${x} ${y - (i % 2 ? w * 0.75 : w / 2)}`);
-  const bot = pts.map(([x, y], i) => `${x} ${y + (i % 2 ? w / 2 : w * 0.75)}`).reverse();
-  return mk(pa('accent', `M${top.join('L')}L${bot.join('L')}Z`));
-};
+/** A sharp-cornered band of half-width `h` along a polyline (a lightning bolt), as one path. */
+function bolt(pts: XY[], h: number): string {
+  const L: string[] = [];
+  const R: string[] = [];
+  pts.forEach(([x, y], i) => {
+    const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
+    const [bx, by] = pts[Math.min(pts.length - 1, i + 1)] as XY;
+    const len = Math.hypot(bx - ax, by - ay) || 1;
+    const [nx, ny] = [-(by - ay) / len, (bx - ax) / len];
+    const k = i === 0 || i === pts.length - 1 ? 1 : 1.25;
+    L.push(`${r1(x + nx * h * k)} ${r1(y + ny * h * k)}`);
+    R.unshift(`${r1(x - nx * h * k)} ${r1(y - ny * h * k)}`);
+  });
+  return `M${L.join('L')}L${R.join('L')}Z`;
+}
 
+/* Zodivolt: stretched long and low, front leg pairs reaching forward, a lightning-striped abdomen with a forked spark. */
 const zodivolt = form({
   id: 'zodivolt',
   family,
   plan: 'arachnid',
   cls: 'm',
-  palette: storm,
   surface: 'chitin',
+  palette,
   pieces: [
     pc(
       'legsF',
-      'legFF',
+      'legBF',
       1,
-      ...leg(
-        [
-          [40, -70],
-          [74, -158],
-          [92, -66],
-          [98, -6],
-        ],
-        5,
-      ),
-      ...leg(
-        [
-          [8, -68],
-          [-28, -132],
-          [-54, -56],
-          [-60, -6],
-        ],
-        5,
-      ),
+      ...leg([
+        [56, -84],
+        [78, -132],
+        [96, -164],
+        [104, -206],
+      ]),
+      ...leg([
+        [40, -74],
+        [58, -110],
+        [82, -60],
+        [90, -5],
+      ]),
+      ...leg([
+        [24, -70],
+        [0, -104],
+        [-40, -60],
+        [-60, -5],
+      ]),
     ),
     px(
       'abdomen',
-      'body',
+      'tail1',
       2,
-      { role: 'hook', surface: 'glossy' },
-      el('base', -42, -96, 68, 46, -10),
-      zig(
-        [
-          [-100, -114],
-          [-92, -132],
-          [-80, -110],
-          [-62, -134],
-          [-48, -112],
-          [-28, -136],
-          [-14, -116],
-        ],
-        12,
+      { role: 'feature', surface: 'glossy' },
+      pa(
+        'accent',
+        bolt(
+          [
+            [-80, -66],
+            [-98, -70],
+            [-104, -54],
+            [-116, -46],
+          ],
+          5.5,
+        ),
       ),
-      zig(
-        [
-          [-100, -86],
-          [-90, -100],
-          [-76, -80],
-          [-56, -100],
-          [-40, -80],
-          [-18, -98],
-        ],
-        12,
+      pa(
+        'accent',
+        bolt(
+          [
+            [-80, -68],
+            [-100, -84],
+            [-106, -78],
+            [-118, -92],
+          ],
+          5.5,
+        ),
       ),
-      crescent('extra', -60, -66, 14, -6),
-      crescent('extra', -96, -62, 10, 12),
+      el('base', -20, -70, 64, 24, -2),
+      mk(
+        pa(
+          'accent',
+          bolt(
+            [
+              [-74, -66],
+              [-54, -80],
+              [-36, -62],
+              [-16, -80],
+              [2, -62],
+              [24, -76],
+            ],
+            6,
+          ),
+        ),
+      ),
     ),
     px(
-      'spinnerets',
-      'tail1',
-      1,
-      { role: 'feature' },
-      po('accent', -102, -98, -120, -120, -108, -102, -122, -80, -100, -88),
+      'body',
+      'body',
+      3,
+      { role: 'hook' },
+      ...carapace('base', 50, -74, 30, 17, -8),
+      ...fangs('base', 'accent', 80, -70, 0.76, 14),
     ),
-    px('cephalothorax', 'head', 6, {}, el('base', 30, -70, 42, 32, -4), ...fangs(66, -48, 18)),
     pc(
-      'legs',
+      'legsN',
       'legBN',
       4,
       ...leg(
         [
-          [52, -66],
-          [88, -134],
-          [94, -64],
-          [104, -6],
+          [64, -86],
+          [88, -128],
+          [104, -156],
+          [110, -196],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [40, -60],
-          [62, -152],
-          [84, -56],
-          [88, -6],
+          [48, -70],
+          [70, -112],
+          [98, -60],
+          [104, -5],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [22, -58],
-          [-4, -124],
-          [-18, -56],
-          [-24, -6],
+          [30, -66],
+          [14, -110],
+          [-28, -56],
+          [-46, -5],
         ],
-        5.5,
+        true,
       ),
       ...leg(
         [
-          [10, -60],
-          [-56, -90],
-          [-80, -48],
-          [-90, -6],
+          [22, -60],
+          [-6, -36],
+          [-60, -26],
+          [-100, -5],
         ],
-        5.5,
+        true,
       ),
     ),
   ],
   eyes: {
-    style: 'keen',
+    style: 'glow',
     at: [
-      [40, -78],
-      [62, -78],
-      [44, -96],
-      [60, -96],
+      [64, -90],
+      [80, -82],
     ],
-    size: 18,
+    size: 34,
     iris: 'accent',
   },
-  head: [38, -74],
-  mouth: [66, -44],
-  center: [-30, -90],
-  motion: motion('breathe', 'pounce', 0.6, 0.03),
+  head: [72, -80],
+  mouth: [82, -56],
+  center: [0, -80],
+  motion: motion('breathe', 'pounce', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'the long plum abdomen with crescent hooks, now striped with lit zigzag bolts',
+  hook: 'stretched long and low, two huge eyes forward and front legs reaching in pairs, a gold zigzag bolt down its abdomen',
 });
 
 export default {
-  provenance: provenance('content/families/zodiweb/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/zodiweb/brief.ts', 'T23c', 2),
   arts: [zodiweb, zodispin, zodivolt],
 } satisfies FormArtModule;

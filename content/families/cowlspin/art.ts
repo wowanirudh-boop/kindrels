@@ -51,38 +51,38 @@ function palp(coxa: XY, elbow: XY, hand: XY, s: number, near: boolean, hookDeg: 
   const out: Prim[] = [
     ca('base', coxa[0], coxa[1], elbow[0], elbow[1], 9.5 * s, 9 * s),
     sub(ca('base', elbow[0], elbow[1], hand[0], hand[1], 9 * s, 10 * s), 0.45),
-    ...claws('accent', [hand], 16 * s, hookDeg, 0.5),
+    ...claws('accent', [hand], 24 * s, hookDeg, 0.6),
   ];
   if (near) {
     // Spines on the inside of the femur and tibia: the vinegaroon's raking palp teeth.
     const m1: XY = [r((coxa[0] + elbow[0]) / 2), r((coxa[1] + elbow[1]) / 2)];
     const m2: XY = [r((elbow[0] + hand[0]) / 2), r((elbow[1] + hand[1]) / 2)];
-    out.push(...claws('accent', [m1, m2], 11 * s, hookDeg + 10, 0.2));
+    out.push(...claws('accent', [m1, m2], 14 * s, hookDeg + 10, 0.2));
   }
   return out;
 }
 
 /** The flat whip-scorpion body in its own frame: abdomen, carapace and the ivory hood crescent. */
 function body(T: (p: XY) => XY, tilt: number): { abdomen: Prim[]; head: Prim[] } {
-  const A = T([-30, -42]);
-  const C = T([30, -44]);
+  const A = T([-20, -38]);
+  const C = T([26, -42]);
   const seg = (x: number) => {
     const a = T([x, -54]);
-    const b = T([x - 4, -40]);
-    const c = T([x, -24]);
+    const b = T([x - 5, -38]);
+    const c = T([x, -22]);
     return lw(`M${a[0]} ${a[1]}Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`, 0.5);
   };
   return {
-    abdomen: [el('base', A[0], A[1], 44, 22, tilt + 3), seg(-12), seg(-28), seg(-44)],
+    abdomen: [el('base', A[0], A[1], 36, 19, tilt + 3), seg(-4), seg(-18), seg(-32)],
     head: [
-      el('base', C[0], C[1], 34, 22, tilt - 4),
-      sub(el('base', ...T([56, -42]), 13, 12, tilt), 0.45),
-      crescent(T([4, -44]), T([60, -46]), 15, 5),
+      el('base', C[0], C[1], 34, 24, tilt - 4),
+      sub(el('base', ...T([54, -42]), 13, 12, tilt), 0.45),
+      crescent(T([-8, -42]), T([48, -54]), 22, 6),
     ],
   };
 }
 
-/** Cowlspin: low, flat and long, palps folded up before the face, whip tail curling up behind. */
+/** Cowlspin: low, flat and long, palps folded up before the face, whip tail trailing behind. */
 const T1 = turn(0, [0, 0]);
 const b1 = body(T1, 0);
 const cowlspin = form({
@@ -98,54 +98,26 @@ const cowlspin = form({
       'legsF',
       'legBF',
       1,
-      ...aLeg(
-        'base',
-        [
-          [46, -40],
-          [74, -72],
-          [102, -60],
-          [124, -46],
-        ],
-        5.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [38, -40],
-          [56, -70],
-          [72, -18],
-        ],
-        5.6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [26, -40],
-          [24, -72],
-          [16, -18],
-        ],
-        5.6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [12, -40],
-          [-14, -70],
-          [-36, -18],
-        ],
-        5.6,
-      ),
+      ...aLeg('base', [[56, -44], [80, -70], [100, -68], [114, -56]], 5.4),
+      ...aLeg('base', [[38, -38], [62, -64], [82, -16]], 5.6),
+      ...aLeg('base', [[22, -38], [22, -66], [24, -16]], 5.6),
+      ...aLeg('base', [[4, -36], [-22, -62], [-40, -16]], 5.6),
     ),
-    pc('palpF', 'armF', 2, ...palp([56, -44], [66, -72], [86, -70], 0.9, false, 100)),
-    px('tail', 'tail1', 3, {}, ...whip([
-      [-70, -44],
-      [-90, -52],
-      [-104, -70],
-      [-108, -96],
-      [-102, -120],
-      [-88, -138],
-      [-70, -146],
-    ])),
+    pc('palpF', 'armF', 2, ...palp([54, -46], [48, -112], [66, -138], 1.2, false, 50)),
+    px(
+      'tail',
+      'tail1',
+      3,
+      {},
+      ...whip([
+        [-50, -40],
+        [-68, -44],
+        [-84, -56],
+        [-96, -74],
+        [-104, -98],
+        [-108, -126],
+      ]),
+    ),
     px(
       'abdomen',
       'tail2',
@@ -158,75 +130,33 @@ const cowlspin = form({
       'legsN',
       'legBN',
       6,
-      ...aLeg(
-        'base',
-        [
-          [12, -32],
-          [-18, -66],
-          [-56, -5],
-        ],
-        6.6,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [26, -30],
-          [16, -64],
-          [-4, -5],
-        ],
-        6.6,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [38, -30],
-          [52, -64],
-          [70, -5],
-        ],
-        6.6,
-        { band: 'second' },
-      ),
+      ...aLeg('base', [[2, -30], [-36, -58], [-74, -5]], 6.6, { band: 'second' }),
+      ...aLeg('base', [[20, -28], [-6, -56], [-24, -5]], 6.6, { band: 'second' }),
+      ...aLeg('base', [[38, -28], [66, -54], [88, -5]], 6.6, { band: 'second' }),
     ),
-    pc(
-      'feeler',
-      'legFN',
-      7,
-      ...aLeg(
-        'base',
-        [
-          [48, -32],
-          [68, -58],
-          [100, -40],
-          [124, -10],
-        ],
-        5.8,
-        { band: 'second' },
-      ),
-    ),
-    px('palp', 'armN', 8, { role: 'hook' }, ...palp([58, -36], [72, -66], [94, -60], 1, true, 105)),
+    pc('feeler', 'legFN', 7, ...aLeg('base', [[62, -34], [86, -56], [104, -46], [114, -26]], 5.8, { band: 'second' })),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -34], [80, -96], [106, -108], 1.4, true, 95)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [32, -58],
-      [44, -58],
+      [48, -54],
+      [59, -51],
     ],
     size: 18,
   },
-  head: [40, -52],
-  mouth: [62, -36],
-  center: [0, -50],
-  dx: -6,
+  head: [50, -50],
+  mouth: [68, -34],
+  center: [0, -45],
+  dx: 0,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'claws', 'tail'],
   hook: 'big spiny palps raised before the face, tipped with magenta hooks, and a long thin whip tail',
 });
 
-/** Cowlfang: rears on its hind legs, palps flung wide and high, whip arched up over the back. */
-const T2 = turn(-28, [-34, -40]);
-const b2 = body(T2, -28);
+/** Cowlfang: rears on its hind legs, palps flung wide and high, whip arched up behind. */
+const T2 = turn(-30, [-40, -36]);
+const b2 = body(T2, -30);
 const cowlfang = form({
   id: 'cowlfang',
   family,
@@ -240,36 +170,31 @@ const cowlfang = form({
       'legsF',
       'legBF',
       1,
-      ...aLeg(
-        'base',
-        [
-          [...T2([46, -42])] as XY,
-          [80, -128],
-          [116, -130],
-          [128, -112],
-        ],
-        5.4,
-      ),
-      ...aLeg('base', [T2([36, -38]), [52, -94], [62, -18]], 5.6),
-      ...aLeg('base', [T2([22, -38]), [20, -86], [10, -18]], 5.6),
-      ...aLeg('base', [T2([4, -36]), [-30, -76], [-50, -18]], 5.6),
+      ...aLeg('base', [[40, -94], [70, -126], [96, -134], [112, -124]], 5.6),
+      ...aLeg('base', [[27, -77], [56, -100], [72, -16]], 6),
+      ...aLeg('base', [[13, -69], [14, -98], [8, -16]], 6),
+      ...aLeg('base', [[-2, -58], [-30, -84], [-48, -16]], 6),
     ),
-    pc('palpF', 'armF', 2, ...palp(T2([56, -46]), [58, -140], [86, -158], 0.95, false, 60)),
-    px('tail', 'tail1', 3, {}, ...whip([
-      T2([-70, -44]),
-      [-96, -60],
-      [-110, -88],
-      [-108, -118],
-      [-92, -142],
-      [-66, -156],
-      [-38, -158],
-      [-14, -150],
-    ])),
+    pc('palpF', 'armF', 2, ...palp([36, -92], [18, -150], [34, -186], 1.3, false, 20)),
+    px(
+      'tail',
+      'tail1',
+      3,
+      {},
+      ...whip([
+        [-50, -35],
+        [-64, -60],
+        [-74, -90],
+        [-84, -118],
+        [-98, -138],
+        [-114, -146],
+      ]),
+    ),
     px(
       'abdomen',
       'tail2',
       4,
-      { marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.16, angle: 62 } },
+      { marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.16, angle: 60 } },
       ...b2.abdomen,
     ),
     pc('head', 'body', 5, ...b2.head),
@@ -277,33 +202,22 @@ const cowlfang = form({
       'legsN',
       'legBN',
       6,
-      ...aLeg('base', [T2([4, -30]), [-30, -62], [-72, -5]], 7, { band: 'second' }),
-      ...aLeg('base', [T2([22, -32]), [6, -78], [-20, -5]], 7, { band: 'second' }),
-      ...aLeg('base', [T2([36, -34]), [46, -90], [40, -5]], 7, { band: 'second' }),
+      ...aLeg('base', [[-1, -52], [-50, -66], [-84, -5]], 7.2, { band: 'second' }),
+      ...aLeg('base', [[16, -59], [-16, -74], [-34, -5]], 7.2, { band: 'second' }),
+      ...aLeg('base', [[32, -68], [64, -92], [82, -5]], 7.2, { band: 'second' }),
     ),
-    pc(
-      'feeler',
-      'legFN',
-      7,
-      ...aLeg('base', [T2([50, -32]), [84, -104], [118, -86], [130, -56]], 6, { band: 'second' }),
-    ),
-    px(
-      'palp',
-      'armN',
-      8,
-      { role: 'hook' },
-      ...palp(T2([58, -36]), [92, -132], [118, -150], 1.1, true, 70),
-    ),
+    pc('feeler', 'legFN', 7, ...aLeg('base', [[49, -85], [80, -104], [102, -90], [114, -64]], 6, { band: 'second' })),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [80, -140], [104, -162], 1.6, true, 60)),
   ],
   eyes: {
     style: 'bead',
-    at: [T2([32, -58]), T2([44, -58])],
+    at: [T2([48, -54]), T2([59, -51])],
     size: 19,
   },
-  head: T2([40, -52]),
-  mouth: T2([62, -36]),
+  head: T2([50, -50]),
+  mouth: T2([68, -34]),
   center: [0, -80],
-  dx: -6,
+  dx: 0,
   motion: motion('breathe', 'lunge', 0.6, 0.03),
   anatomy: ['legs', 'claws', 'tail'],
   hook: 'big spiny palps raised before the face, tipped with magenta hooks, and a long thin whip tail',
