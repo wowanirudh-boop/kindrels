@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'breathes with a pulsing throat glow and swoops; Leamstorm lunges with its wings raised',
   typeLogic:
-    'Light: a warm glowing throat lantern with glazing bars, and on Leamdrake a lamp crest. Dragon and Electric (Leamstorm): the crest splits into a jagged lightning fork and the wing edges turn saw-toothed.',
+    'Light: a warm glowing throat lantern with glazing bars, and on Leamdrake a glowing lens set in a bony crest. Dragon and Electric (Leamstorm): the crest splits into a jagged lightning fork and the wing edges turn saw-toothed.',
   palette: { base: '#6CC4B6', second: '#EEF5E4', accent: '#FFD45A', extra: '#2D6B78' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'a tall drake with a long neck and wide spread wings; adds a lamp crest with a lens on the back of the head',
+        'rears up on its hind legs with one forefoot raised, a long raised neck and wings spread up and back; adds a bony swept-back crest with a glowing lens set in it',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
     },
     {

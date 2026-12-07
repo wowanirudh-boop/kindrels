@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['metal'],
-      change: 'single form: a tall bull elk with lance antlers lowered half-forward and riveted shoulder plates',
+      change:
+        'single form: a tall bull elk with lance antlers lowered half-forward and riveted shoulder plates',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],

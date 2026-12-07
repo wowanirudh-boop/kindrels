@@ -6,28 +6,28 @@ export const brief: FamilyBrief = {
   familyId: familyId('lindhelm'),
   version: 1,
   concept:
-    'A long-necked sea-dragon that hauls out on fjord skerries on four broad flippers; its skull grows a steel-grey helm crest and its neck is sheathed in plated rings.',
+    'A long-necked sea-dragon that hauls out on fjord skerries on four broad flippers; its skull grows a steel-grey helm crest and its neck is shingled with steel plates.',
   inspiration: [
     'long-necked marine reptiles from the fossil record (neck and flippers only)',
-    'old fjord sea-dragon tales and ring-plated helmet neck guards',
+    'old fjord sea-dragon tales and the overlapping plates of helmet neck guards',
   ],
   catalog: { kind: 'shared', home: 'fjord', tier: 2, regions: ['fjord', 'sky-shelf'] },
   habitats: ['Fjord Isles outer skerries', 'Sky Shelf cloud lakes'],
   plan: 'longneck',
   motion: 'sways its long neck slowly and strikes down from above',
   typeLogic:
-    'Dragon: a long serpentine neck, a ridge of dorsal fins and a swept crest spike. Metal: the helm crest and the neck rings are steel grey plates with rivet seams.',
+    'Dragon: a long serpentine neck, a ridge of dorsal fins and a swept crest spike. Metal: the skull crest and the overlapping neck plates are steel grey with seams.',
   palette: { base: '#2F7A62', second: '#D7EAD0', accent: '#A3B4C0', extra: '#1D4A47' },
   typeCueSlot: 'accent',
   shapeCues: {
     dragon: 'a long serpentine neck, a swept-back crest spike and a dorsal fin ridge',
-    metal: 'steel-grey plates with straight edges and rivet seams: the helm and the neck rings',
+    metal: 'steel-grey plates with straight edges and rivet seams: the skull crest and the neck plates',
   },
-  hook: 'a steel helm crest over the skull with a long swept-back spike',
+  hook: 'a steel crest grown from the skull: a brow ridge swept back into a long blade',
   anchors: [
     'deep sea-green hide with a pale belly',
     'dark teal flippers with ray seams',
-    'four steel rings plating the neck',
+    'steel scale plates down the back of the neck',
   ],
   eyes: 'stern, small and deep-set under the helm brow, steel-grey iris',
   stages: [
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['dragon', 'metal'],
-      change: 'single form: a heavy body on four flippers, a ring-plated neck raised high and a helmed head',
+      change: 'single form: a heavy body on four flippers, a long low body, a plated neck flowing up from the chest and a crested head',
       anatomy: ['legs', 'tail', 'jaws', 'fins', 'horns'],
     },
   ],

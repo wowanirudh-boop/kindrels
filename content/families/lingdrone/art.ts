@@ -10,6 +10,7 @@ import {
   lw,
   mk,
   motion,
+  pa,
   po,
   provenance,
   px,
@@ -19,7 +20,7 @@ import {
 
 const family = 'lingdrone';
 /** Amber fur, pale glassy wings, dark bands and legs, heather-pink pollen. */
-const palette = { base: '#E8932C', second: '#F3EEDD', accent: '#3A2A24', extra: '#CF6AA8' };
+const palette = { base: '#E8932C', second: '#F8F7F0', accent: '#3A2A24', extra: '#CF6AA8' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 
@@ -36,15 +37,32 @@ const antenna = (a: XY, b: XY, c: XY) => [
   sub(ci('accent', c[0], c[1], 7), 0.45),
 ];
 
-/** A hind leg hanging down, with a packed pink pollen basket on the shin. */
-const hindLeg = (pts: XY[], basket: XY, rad: number) => [
-  ...jointLeg('accent', pts, 6, { knees: true }),
-  sub(el('extra', basket[0], basket[1], rad, rad * 1.2, -20), 0.5),
-  lw(
-    `M${basket[0] - rad * 0.6} ${basket[1] - rad * 0.3}Q${basket[0]} ${basket[1] + rad * 0.2} ${basket[0] + rad * 0.6} ${basket[1] - rad * 0.4}`,
-    0.6,
-  ),
-];
+/** A packed pollen clump: a lumpy oval of pollen balls around (x, y). */
+function clump(x: number, y: number, rad: number) {
+  const n = 7;
+  const pt = (k: number, f: number) => {
+    const a = (k / n) * Math.PI * 2 - 0.3;
+    return `${Math.round(x + Math.cos(a) * rad * f)} ${Math.round(y + Math.sin(a) * rad * 1.25 * f)}`;
+  };
+  let d = `M${pt(0, 1)}`;
+  for (let k = 0; k < n; k++) d += `Q${pt(k + 0.5, 1.28)} ${pt(k + 1, 1)}`;
+  return d;
+}
+
+/** A hind leg hanging down, with a packed pink pollen clump on the middle of the tibia. */
+const hindLeg = (pts: XY[], rad: number) => {
+  const [kx, ky] = pts[1] as XY;
+  const [fx, fy] = pts[2] as XY;
+  const x = Math.round((kx + fx) / 2);
+  const y = Math.round((ky + fy) / 2);
+  return [
+    ...jointLeg('accent', pts, 6, { knees: true }),
+    sub(pa('extra', `${clump(x, y, rad)}Z`), 0.5),
+    lw(`M${x - rad * 0.5} ${y - rad * 0.5}l5 -4`, 0.6),
+    lw(`M${x + rad * 0.3} ${y - rad * 0.1}l-3 6`, 0.6),
+    lw(`M${x - rad * 0.3} ${y + rad * 0.6}l6 1`, 0.6),
+  ];
+};
 
 const lingdrone = form({
   id: 'lingdrone',
@@ -59,7 +77,7 @@ const lingdrone = form({
       'wingF',
       1,
       { surface: 'gel' },
-      ...wing([-4, -176], [-70, -238], 56, -6, ['M-8 -184Q-36 -208 -60 -230']),
+      ...wing([-4, -176], [-80, -246], 64, -6, ['M-8 -184Q-40 -212 -68 -236']),
     ),
     px(
       'basketF',
@@ -72,7 +90,6 @@ const lingdrone = form({
           [-52, -84],
           [-46, -48],
         ],
-        [-50, -76],
         18,
       ),
     ),
@@ -129,7 +146,6 @@ const lingdrone = form({
           [-28, -84],
           [-18, -44],
         ],
-        [-24, -72],
         20,
       ),
     ),
@@ -155,7 +171,7 @@ const lingdrone = form({
       'wingN',
       7,
       { surface: 'gel' },
-      ...wing([0, -170], [-34, -256], 64, 8, ['M-2 -180Q-14 -214 -26 -238', 'M-12 -200L-34 -214']),
+      ...wing([0, -170], [-40, -266], 74, 8, ['M-2 -180Q-16 -220 -32 -248', 'M-14 -204L-40 -220']),
     ),
   ],
   eyes: {
@@ -171,9 +187,10 @@ const lingdrone = form({
   mouth: [80, -116],
   center: [-10, -140],
   dx: 14,
+  dy: 12,
   motion: motion('hover', 'swoop', 0.6, 0.04),
   anatomy: ['floating', 'wings', 'legs', 'stinger'],
-  hook: 'two big heather-pink pollen baskets packed on the dangling hind legs',
+  hook: 'two big heather-pink pollen clumps packed on the tibiae of the dangling hind legs',
 });
 
 export default {

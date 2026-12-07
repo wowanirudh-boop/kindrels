@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   motion: 'hovers with a fast wing blur and bobbing body; swoops to strike with its stinger',
   typeLogic:
     'Bug: a segmented banded abdomen, jointed dangling legs, elbowed antennae and veined wings; the dark bands carry the Bug cue.',
-  palette: { base: '#E8932C', second: '#F3EEDD', accent: '#3A2A24', extra: '#CF6AA8' },
+  palette: { base: '#E8932C', second: '#F8F7F0', accent: '#3A2A24', extra: '#CF6AA8' },
   typeCueSlot: 'accent',
   shapeCues: {
     bug: 'a banded segmented abdomen with a stinger, jointed legs, elbowed antennae and veined wings',

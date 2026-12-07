@@ -44,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['water'],
-      change: 'base: a small round-shelled scuttler, tail curled under, two slim pincers raised like a greeting',
+      change:
+        'base: a small round-shelled scuttler, tail curled under, two slim pincers raised like a greeting',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {
@@ -55,7 +56,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'a long body with the tail stretched back and its teal fan spread; the pincers grow long with spine rows',
+      change:
+        'a long body with the tail stretched back and its teal fan spread; the pincers grow long with spine rows',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {

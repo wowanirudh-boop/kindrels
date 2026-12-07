@@ -25,7 +25,7 @@ const flipLeg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) => {
 };
 
 /** A steel scale plate on the back of the neck, its free edge pointing down the neck. */
-const plate = (x: number, y: number) => sub(lf('accent', x + 8, y - 8, x - 12, y + 16, 24, -3), 0.45);
+const plate = (x: number, y: number) => sub(lf('accent', x + 10, y - 10, x - 14, y + 18, 30, -3), 0.45);
 
 /** A dorsal fin spine. */
 const fin = (x: number, y: number, tx: number, ty: number) => sub(lf('extra', x, y, tx, ty, 20, -4), 0.45);

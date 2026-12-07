@@ -14,7 +14,6 @@ import {
   po,
   provenance,
   px,
-  scaleRows,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -26,7 +25,15 @@ const palette = { base: '#F2BE3C', second: '#3A2E3E', accent: '#FFF3A8', extra: 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A star of `n` points around (x, y): outer radius r, inner radius r * inner, turned by `rot`. */
-function star(fill: 'accent' | 'extra' | 'base', x: number, y: number, r: number, n: number, inner = 0.62, rot = 0) {
+function star(
+  fill: 'accent' | 'extra' | 'base',
+  x: number,
+  y: number,
+  r: number,
+  n: number,
+  inner = 0.62,
+  rot = 0,
+) {
   const d: number[] = [];
   for (let i = 0; i < n * 2; i++) {
     const a = ((rot + (i * 180) / n) * Math.PI) / 180;
@@ -206,13 +213,16 @@ const lampip = form({
   dx: 10,
 });
 
-const P = (...v: number[]): XY[] => v.reduce<XY[]>((a, x, i) => (i % 2 ? a : [...a, [x, v[i + 1] as number]]), []);
+const P = (...v: number[]): XY[] => v.flatMap((x, i): XY[] => (i % 2 ? [] : [[x, v[i + 1] as number]]));
 
 /** A wing case: a gold rim under a dark leaf, with a seam along the inner edge. */
 const elytron = (a: XY, b: XY, w: number, bend: number) => [
   lf('base', a[0], a[1], b[0] - 4, b[1] + 2, w + 8, bend),
   sub(lf('second', a[0] + 2, a[1] + 2, b[0], b[1], w, bend), 0.5),
-  lw(`M${a[0]} ${a[1] - w * 0.25}Q${r1((a[0] + b[0]) / 2)} ${r1((a[1] + b[1]) / 2 - w * 0.45)} ${b[0] + 8} ${b[1] - 2}`, 0.6),
+  lw(
+    `M${a[0]} ${a[1] - w * 0.25}Q${r1((a[0] + b[0]) / 2)} ${r1((a[1] + b[1]) / 2 - w * 0.45)} ${b[0] + 8} ${b[1] - 2}`,
+    0.6,
+  ),
 ];
 
 const lampbeam = form({
@@ -226,7 +236,12 @@ const lampbeam = form({
       'legsF',
       'legFF',
       1,
-      ...legs('second', [P(40, -84, 58, -50, 62, -6), P(6, -80, 14, -44, 10, -6), P(-24, -76, -40, -46, -46, -6)], 6.5, false),
+      ...legs(
+        'second',
+        [P(40, -84, 58, -50, 62, -6), P(6, -80, 14, -44, 10, -6), P(-24, -76, -40, -46, -46, -6)],
+        6.5,
+        false,
+      ),
     ),
     px('wingF', 'wingF', 1, {}, ...elytron([10, -128], [-80, -170], 32, -6)),
     px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-74, -62, 36, 28, -40, 3)),
@@ -252,7 +267,12 @@ const lampbeam = form({
       'legs',
       'legFN',
       5,
-      ...legs('second', [P(54, -92, 76, -56, 82, -6), P(20, -86, 28, -46, 22, -6), P(-10, -84, -24, -48, -30, -6)], 7, true),
+      ...legs(
+        'second',
+        [P(54, -92, 76, -56, 82, -6), P(20, -86, 28, -46, 22, -6), P(-10, -84, -24, -48, -30, -6)],
+        7,
+        true,
+      ),
     ),
     pc(
       'head',
@@ -286,8 +306,14 @@ const lampbeam = form({
 /** A veined hindwing: a pale membrane leaf with two vein lines. */
 const hindwing = (a: XY, b: XY, w: number, bend: number) => [
   lf('accent', a[0], a[1], b[0], b[1], w, bend),
-  lw(`M${a[0]} ${a[1]}Q${r1((a[0] + b[0]) / 2 + bend)} ${r1((a[1] + b[1]) / 2)} ${r1(a[0] + (b[0] - a[0]) * 0.9)} ${r1(a[1] + (b[1] - a[1]) * 0.9)}`, 0.6),
-  lw(`M${r1(a[0] + (b[0] - a[0]) * 0.4)} ${r1(a[1] + (b[1] - a[1]) * 0.4)}l${r1(w * 0.3)} ${r1(w * 0.4)}`, 0.6),
+  lw(
+    `M${a[0]} ${a[1]}Q${r1((a[0] + b[0]) / 2 + bend)} ${r1((a[1] + b[1]) / 2)} ${r1(a[0] + (b[0] - a[0]) * 0.9)} ${r1(a[1] + (b[1] - a[1]) * 0.9)}`,
+    0.6,
+  ),
+  lw(
+    `M${r1(a[0] + (b[0] - a[0]) * 0.4)} ${r1(a[1] + (b[1] - a[1]) * 0.4)}l${r1(w * 0.3)} ${r1(w * 0.4)}`,
+    0.6,
+  ),
 ];
 
 const lampcrown = form({
@@ -298,7 +324,12 @@ const lampcrown = form({
   palette,
   pieces: [
     px('hindF', 'wingF', 0, { surface: 'gel' }, ...hindwing([-4, -150], [-56, -222], 34, -8)),
-    pc('legsF', 'legFF', 1, ...legs('second', [P(20, -96, 40, -60, 44, -6), P(-12, -88, -22, -50, -28, -6)], 7, false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs('second', [P(20, -96, 40, -60, 44, -6), P(-12, -88, -22, -50, -28, -6)], 7, false),
+    ),
     px('elytraF', 'wingF', 1, {}, ...elytron([0, -150], [-30, -244], 34, 8)),
     px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-64, -66, 42, 32, -58, 3)),
     px(
