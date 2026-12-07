@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`rng determinism > pins the stream, so a change to the generator is a visible golden diff 1`] = `
+[
+  90,
+  813,
+  488,
+  103,
+]
+`;
+
+exports[`rng determinism > pins the stream, so a change to the generator is a visible golden diff 2`] = `"c3a8ae24"`;
