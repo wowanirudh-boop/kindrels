@@ -76,9 +76,6 @@ const head = (x: number, y: number, r: number, bill: number) => [
   lw(`M${rd(x + r * 0.75)} ${rd(y + r * 0.32)}L${rd(x + r * 0.6 + bill * 0.8)} ${rd(y + r * 0.44)}`, 0.7),
 ];
 
-/** A tucked stilt leg for a crouching chick: the heel folded low, tarsus forward to the toes. */
-const crouchLeg = (hip: XY, heel: XY, foot: XY, r: number, thigh = true) => leg(hip, heel, foot, r, thigh);
-
 /**
  * A lifted dance leg: the tibia swung forward to a raised heel, the tarsus hanging back down and
  * the three toes curled under (no ground contact).
@@ -117,7 +114,7 @@ const dawnsprig = form({
   cls: 's',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...crouchLeg([-22, -66], [-36, -36], [-24, -8], 6.4, false)),
+    pc('legsF', 'legFF', 1, ...leg([-22, -66], [-36, -36], [-24, -8], 6.4, false)),
     px(
       'tail',
       'tail1',
@@ -135,7 +132,7 @@ const dawnsprig = form({
       sub(tuft('base', [18, -70], [22, -54], 3, 26), 0.45),
       sub(tuft('base', [-60, -96], [-78, -80], 3, 22), 0.45),
     ),
-    pc('legs', 'legFN', 4, ...crouchLeg([2, -66], [-10, -36], [6, -8], 6.6)),
+    pc('legs', 'legFN', 4, ...leg([2, -66], [-10, -36], [6, -8], 6.6)),
     px('wing', 'wingN', 5, plume, ...wing([16, -118], [-70, -96], 36)),
     px(
       'neck',

@@ -308,10 +308,6 @@ const star = (cx: number, cy: number, ro: number, ri: number, n: number, fill: P
     }).flat(),
   );
 
-/** A wisp (ghost tail strand): a bent leaf. */
-const wisp = (a: XY, b: XY, w: number, bend: number, fill: PaletteSlot = 'second') =>
-  sub(lf(fill, a[0], a[1], b[0], b[1], w, bend), 0.45);
-
 /** Six gill stalks radiating from (cx, cy): near angles and far angles in degrees (0 right, -90 up). */
 const radial = (cx: number, cy: number, r0: number, r1: number, near: number[], far: number[], bend = 4) => {
   const at = (a: number, r: number): XY => [
@@ -722,7 +718,7 @@ const axowraith = form({
       2,
       { role: 'feature' },
       // Ghost: the tail end and the belly fray into broad curling wisp lobes.
-      wispTrail('second', [-82, -134], [-100, -116], 52, { angle: 200, lobes: 3, curl: 0.5 }),
+      wispTrail('second', [-80, -136], [-102, -120], 58, { angle: 228, lobes: 3, curl: 0.5 }),
       wispTrail('second', [-44, -92], [10, -84], 50, { angle: 105, lobes: 3, curl: -0.4 }),
     ),
     px(
@@ -827,7 +823,7 @@ const axodelve = form({
       ),
       sub(el('second', -8, -102, 18, 10, -10), 0.45),
       // Terra: packed soil strata through the mud mound.
-      ...strata('extra', -80, 50, [-84, -66], 9, 4),
+      ...strata('extra', -80, 50, [-80], 13, 4),
       lw('M-30 -96L-24 -80L-34 -66', 0.8),
       lw('M10 -100L14 -86', 0.7),
       lw('M30 -82L22 -70', 0.7),
@@ -839,7 +835,7 @@ const axodelve = form({
       skin,
       ...leg('base', [40, -40], [62, -26], [62, -8], 13, 1, undefined, 1.25),
       // Terra: broad spade claws on the digging fore-foot.
-      ...spadeClaws('extra', [82, -10], 22, { n: 3, angle: 20, spread: 30 }),
+      ...spadeClaws('extra', [82, -10], 28, { n: 3, angle: 20, spread: 30 }),
       ...leg('base', [-42, -36], [-62, -24], [-56, -8], 13, -1, 'extra', 1.1),
     ),
     px(

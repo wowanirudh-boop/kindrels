@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'base: a snail carrying a domed peat clod for a shell, two grass tufts on top and roots hanging below',
+        'base: a small snail tucked under a tall domed peat clod for a shell (a dark soil stratum under the grass), grass tufts on top and roots hanging below',
       anatomy: ['shell', 'noLegs', 'roots'],
     },
     {
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'the shell grows into a long barrow-mound and a sapling takes root on top, its roots showing as a lattice under the mound',
+        'the shell grows into a long low barrow-mound banded with soil strata and a sapling takes root on top, its roots showing as a lattice under the mound; the front of the foot rears up tall on a long neck',
       anatomy: ['shell', 'noLegs', 'roots'],
     },
   ],

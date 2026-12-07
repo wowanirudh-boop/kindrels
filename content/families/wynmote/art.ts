@@ -71,7 +71,10 @@ function sun(c: XY, sr: number, [n, r0, r1, a0, a1]: [number, number, number, nu
     const v = q.d as number[];
     return `M${v[0]} ${v[1]}L${v[2]} ${v[3]}L${v[4]} ${v[5]}Z`;
   });
-  const disc = `M${c[0] - sr} ${c[1]}A${sr} ${sr} 0 1 0 ${c[0] + sr} ${c[1]}A${sr} ${sr} 0 1 0 ${c[0] - sr} ${c[1]}Z`;
+  const disc = `M${Array.from({ length: 16 }, (_, i) => {
+    const a = (i * Math.PI) / 8;
+    return `${r(c[0] + sr * Math.cos(a))} ${r(c[1] + sr * Math.sin(a))}`;
+  }).join('L')}Z`;
   return mk(pa('accent', disc + rays.join('')));
 }
 

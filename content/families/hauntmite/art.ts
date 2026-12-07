@@ -4,6 +4,8 @@ import {
   ci,
   el,
   form,
+  hemBand,
+  hollowEyes,
   jointLeg,
   lw,
   mk,
@@ -15,6 +17,7 @@ import {
   sub,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'hauntmite';
@@ -100,6 +103,32 @@ function eyespot(x: number, y: number, rr: number, kind: 'dot' | 'lamp' | 'eclip
 /** Wing veins: fine lines from the wing root (x, y) to each point. */
 const veins = (x: number, y: number, ...to: [number, number][]) =>
   to.map(([tx, ty]) => lw(`M${x} ${y}Q${r((x + tx) / 2)} ${r((y + ty) / 2 - 6)} ${tx} ${ty}`, 0.55));
+
+/**
+ * Ghost cue: the abdomen tip frays into a lavender wisp trail, `len` long with `lobes` tips,
+ * carrying on the abdomen's line from `root` through `ab`, with a pale faded hem below `hem`.
+ */
+const abWisp = (
+  root: [number, number],
+  ab: [number, number],
+  ar: number,
+  len: number,
+  lobes: number,
+  hem: [number, number, number],
+): Prim[] => {
+  const ang = Math.atan2(ab[1] - root[1], ab[0] - root[0]);
+  const nx = -Math.sin(ang) * ar * 0.9;
+  const ny = Math.cos(ang) * ar * 0.9;
+  const back: [number, number] = [ab[0] - Math.cos(ang) * ar * 0.8, ab[1] - Math.sin(ang) * ar * 0.8];
+  return [
+    wispTrail('second', [r(back[0] + nx), r(back[1] + ny)], [r(back[0] - nx), r(back[1] - ny)], len, {
+      angle: (ang * 180) / Math.PI,
+      lobes,
+      curl: 0.7,
+    }),
+    hemBand('base', hem[0], hem[1], hem[2], 80, { n: 3, h: 7 }),
+  ];
+};
 
 /** The furred body: thorax with a ruff and a banded abdomen tilted down and back. */
 const body = (x: number, y: number, rx: number, ry: number, ab: [number, number], ar: number) => [
@@ -208,6 +237,7 @@ const hauntmite = form({
       wisp(-94, -110, 2.6, 30, 0.8, 6),
     ),
     px('legs', 'legFN', 2, {}, ...legs(14, -94, 1)),
+    px('trail', 'tail1', 2, {}, ...abWisp([4, -104], [-40, -80], 20, 64, 3, [-140, -40, -66])),
     px('body', 'body', 3, fur, ...body(16, -112, 30, 26, [-40, -80], 20)),
     px(
       'hind',
@@ -231,7 +261,7 @@ const hauntmite = form({
     ),
     px('head', 'head', 6, fur, ...head(52, -116, 26, [80, -190], [50, -190], 20)),
   ],
-  eyes: eyesAt(52, -116, 32, 'extra'),
+  eyes: hollowEyes(eyesAt(52, -116, 32, 'extra'), 'second'),
   head: [52, -116],
   mouth: [70, -100],
   center: [-16, -108],
@@ -272,6 +302,7 @@ const hauntlamp = form({
       wisp(-46, -66, 1.7, 32, 0.8, 5.5),
     ),
     px('legs', 'legFN', 3, {}, ...legs(14, -96, 1.1)),
+    px('trail', 'tail1', 3, {}, ...abWisp([-1, -109], [-18, -54], 22, 72, 3, [-80, 20, -20])),
     px('body', 'body', 4, fur, ...body(10, -118, 28, 30, [-18, -54], 22)),
     px(
       'fore',
@@ -285,7 +316,7 @@ const hauntlamp = form({
     ),
     px('head', 'head', 6, fur, ...head(44, -146, 26, [86, -214], [54, -222], 22)),
   ],
-  eyes: eyesAt(44, -146, 30, 'extra'),
+  eyes: hollowEyes(eyesAt(44, -146, 30, 'extra'), 'second'),
   head: [44, -146],
   mouth: [62, -128],
   center: [0, -150],
@@ -323,6 +354,7 @@ const hauntcandle = form({
       mk(pa('second', 'M-108 -128C-84 -118 -60 -122 -40 -130C-64 -136 -90 -136 -108 -128Z')),
     ),
     px('legs', 'legFN', 3, {}, ...legs(22, -142, 0.9)),
+    px('trail', 'tail1', 3, {}, ...abWisp([12, -151], [-60, -150], 20, 84, 4, [-170, -80, -150])),
     px('body', 'body', 4, fur, ...body(24, -158, 30, 24, [-60, -150], 20)),
     px(
       'fore',
@@ -336,7 +368,7 @@ const hauntcandle = form({
     ),
     px('head', 'head', 6, fur, ...head(64, -162, 24, [118, -214], [88, -222], 24)),
   ],
-  eyes: eyesAt(64, -162, 28, 'extra'),
+  eyes: hollowEyes(eyesAt(64, -162, 28, 'extra'), 'second'),
   head: [64, -162],
   mouth: [82, -144],
   center: [-20, -150],
