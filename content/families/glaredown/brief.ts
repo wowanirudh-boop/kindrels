@@ -20,9 +20,9 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     normal: 'a plain rounded feathered body, soft wedges',
-    psychic: 'rippling S-curved plumes like heat-haze waves, round hypnotic eyes',
+    psychic: 'soft drooping plumes crossed by wavy heat-haze shimmer bands, round hypnotic eyes',
   },
-  hook: 'wavy violet mirage plumes with pale-gold shimmer streaks, streaming back and down from the wings and tail',
+  hook: 'soft drooping violet mirage plumes, each crossed by a wavy pale-gold shimmer band, cascading from the wings and tail',
   anchors: [
     'big egg-shaped rose body on a very long thin bare neck, small flat head with a broad flat beak',
     'big round violet eyes',
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'psychic'],
       change:
-        'base: a young ratite with a folded wing and three short wavy plumes streaming back from the rump',
+        'base: a young ratite with a folded wing and a cascade of three soft drooping plumes hanging from the tail',
       anatomy: ['legs', 'tail', 'claws', 'beak'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'psychic'],
       change:
-        'mid-stride on heavy clawed legs; the wings half-raise in display and stream longer wavy mirage plumes (new: display wing plumes)',
+        'mid-stride on heavy clawed legs; the wings half-raise in display and carry plumes too: five soft drooping mirage plumes in all (new: display wing plumes)',
       anatomy: ['legs', 'tail', 'claws', 'beak'],
     },
   ],

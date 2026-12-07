@@ -62,21 +62,24 @@ const spark = (x: number, y: number, s: number) =>
     0.4,
   );
 
-/** A raptorial foreleg held forward: coxa, a spined femur, a rod tibia forking into two zigzag prongs. */
-function foreleg(o: XY, dx: number, dy: number, sp = true) {
-  const P = (x: number, y: number): XY => [o[0] + x + dx, o[1] + y + dy];
-  const [a, b, c] = [P(26, 40), P(80, 18), P(104, 6)];
+/** A raptorial foreleg raised in the prayer stance: coxa, a spined leaf femur, a rod tibia forking into two zigzag prongs. */
+function foreleg(dx: number, dy: number, sp = true) {
+  const P = (x: number, y: number): XY => [x + dx, y + dy];
   const out = [
-    ca('base', o[0], o[1], a[0], a[1], 12, 11),
-    sub(lf('base', a[0], a[1], b[0], b[1], 30, -4), 0.45),
-    ...claws('second', [P(44, 44), P(60, 38)], 13, 100, -0.2),
-    sub(ca('second', b[0], b[1], c[0], c[1], 9, 8), 0.45),
-    zig([c, P(122, -12), P(114, -28), P(132, -48)], 19, 14),
-    zig([c, P(128, 18), P(132, 2), P(154, 2)], 19, 14),
+    ca('base', ...P(26, -148), ...P(48, -120), 8, 7),
+    sub(lf('base', ...P(46, -118), ...P(90, -162), 20, -3), 0.45),
+    ...claws('second', [P(58, -124), P(68, -134), P(78, -146)], 10, 10, 0.3),
+    sub(ca('second', ...P(88, -160), ...P(98, -190), 5.5, 5), 0.45),
+    zig([P(98, -190), P(88, -204), P(98, -214), P(88, -230)], 13, 10),
+    zig([P(98, -190), P(114, -198), P(110, -212), P(126, -222)], 13, 10),
   ];
-  if (sp) out.push(spark(...P(134, -54), 14), spark(...P(160, 2), 13));
+  if (sp) out.push(spark(...P(88, -236), 10), spark(...P(130, -226), 10));
   return out;
 }
+
+/** A thin walking leg with a high knee and a tarsal hook. */
+const walk = (fill: 'base' | 'second', a: XY, b: XY, c: XY) =>
+  jointLeg(fill, [a, b, c], 6.4, { hook: 'second' });
 
 const galvantis = form({
   id: 'galvantis',
@@ -90,123 +93,69 @@ const galvantis = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg(
-        'second',
-        [
-          [-36, -104],
-          [-66, -68],
-          [-86, -6],
-        ],
-        9,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [-8, -108],
-          [22, -74],
-          [36, -6],
-        ],
-        9,
-        { hook: 'second' },
-      ),
+      ...walk('second', [-22, -86], [-58, -112], [-84, -4]),
+      ...walk('second', [0, -88], [30, -112], [48, -4]),
     ),
-    pc('armF', 'armF', 2, ...foreleg([10, -176], -18, -22, false)),
+    pc('armF', 'armF', 2, ...foreleg(-14, 8, false)),
     px(
       'tail',
       'tail1',
       2,
       {},
-      el('base', -60, -118, 64, 32, 14),
-      sub(el('base', -102, -104, 26, 19, 14), 0.45),
-      lw('M-60 -148Q-50 -118 -64 -88', 0.7),
-      lw('M-84 -134Q-76 -112 -88 -90', 0.7),
-      lw('M-34 -150Q-24 -122 -36 -94', 0.7),
+      pa('base', 'M0 -98C-30 -112 -80 -108 -118 -84C-124 -78 -120 -70 -112 -70C-74 -66 -30 -66 2 -78Z'),
+      lw('M-30 -104Q-26 -86 -30 -70', 0.7),
+      lw('M-58 -104Q-54 -86 -58 -68', 0.7),
+      lw('M-86 -94Q-82 -82 -86 -70', 0.7),
     ),
     px(
       'wing',
       'wingF',
       3,
       { surface: 'gel', role: 'feature' },
-      lf('accent', -12, -148, -122, -130, 40, 6),
-      lw('M-16 -148L-110 -134', 0.6),
-      lw('M-48 -154L-92 -120', 0.6),
-      lw('M-74 -148L-102 -124', 0.6),
+      lf('accent', -2, -104, -114, -88, 24, 3),
+      lw('M-6 -104L-104 -90', 0.6),
+      lw('M-40 -108L-72 -94', 0.6),
     ),
-    px(
+    pc(
       'body',
       'body',
       4,
-      { role: 'feature' },
-      sub(ca('second', 6, -180, -16, -246, 8, 7), 0.45),
-      sub(ca('second', -12, -222, -34, -214, 7, 7), 0.45),
-      spark(-18, -254, 14),
-      ca('base', -20, -112, 24, -196, 24, 16),
+      ca('base', -4, -92, 30, -176, 11, 8),
+      sub(lf('second', 6, -120, 28, -168, 11, -2), 0.45),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...jointLeg(
-        'base',
-        [
-          [-26, -104],
-          [-50, -62],
-          [-70, -6],
-        ],
-        10,
-        { hook: 'second', knees: true },
-      ),
-      ...jointLeg(
-        'base',
-        [
-          [4, -108],
-          [40, -70],
-          [62, -6],
-        ],
-        10,
-        { hook: 'second', knees: true },
-      ),
+      ...walk('base', [-12, -84], [-44, -108], [-66, -4]),
+      ...walk('base', [6, -86], [40, -108], [62, -4]),
     ),
     px(
       'head',
       'head',
       6,
       {},
-      ca('second', 44, -226, 66, -256, 7, 7),
-      po('base', 14, -230, 94, -240, 60, -180),
-      sub(po('second', 50, -202, 70, -202, 60, -180), 0.45),
-      ...claws(
-        'second',
-        [
-          [54, -186],
-          [66, -186],
-        ],
-        12,
-        90,
-        0.3,
-      ),
+      ca('second', 34, -202, 4, -234, 5, 5),
+      po('base', 10, -198, 76, -206, 48, -162),
+      ...claws('second', [[44, -168], [52, -168]], 11, 95, 0.3),
     ),
-    px('armN', 'armN', 7, { role: 'hook' }, ...foreleg([18, -170], 0, 0)),
+    px('armN', 'armN', 7, { role: 'hook' }, ...foreleg(0, 0)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [32, -226],
-      [74, -232],
+      [24, -196],
+      [62, -202],
     ],
-    size: 28,
+    size: 26,
     iris: 'accent',
   },
-  head: [52, -218],
-  mouth: [58, -192],
-  center: [-20, -130],
+  head: [44, -190],
+  mouth: [48, -166],
+  center: [-20, -110],
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
-  hook: 'raptorial forelegs held forward, ending in forked zigzag lightning-rod spikes',
-  k: 0.75,
-  dx: -23,
-  dy: -2,
+  hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
   batch: 'P05',
 });
 

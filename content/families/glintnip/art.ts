@@ -41,7 +41,7 @@ function claw(sh: XY, elb: XY, p: XY, s: number, ang: number, gape = 1) {
     sub(ca('second', ...elb, ...at(-16 * s, 0), R(9 * s), R(10 * s)), 0.45),
     sub(ci('accent', ...elb, R(8 * s)), 0.4),
     lf('base', ...at(14 * s, 7 * s), ...at(64 * s, 3 * s), R(19 * s), 3),
-    sub(lf('accent', ...at(48 * s, 5 * s), ...at(64 * s, 3 * s), 13, 0), 0.4),
+    sub(lf('accent', ...at(48 * s, 5 * s), ...at(64 * s, 3 * s), 14, 0), 0.4),
     lf('base', ...at(14 * s, -8 * s), ...at(50 * s, -26 * s * gape), R(17 * s), -6),
     sub(el('base', ...at(2 * s, 0), R(23 * s), R(16 * s), ang), 0.5),
     lw(`M${at(-6 * s, 12 * s).join(' ')}Q${at(4 * s, 0).join(' ')} ${at(-6 * s, -12 * s).join(' ')}`, 0.6),
@@ -62,7 +62,7 @@ function crest(root: XY, a0: number, a1: number, n: number, len: number, w: numb
     const tip: XY = [R(x + Math.cos(a) * l), R(root[1] + Math.sin(a) * l)];
     out.push(
       sub(lf('base', x, root[1], ...tip, w, 5), 0.5),
-      sub(lf('extra', R(x + Math.cos(a) * l * 0.3 - 3), R(root[1] + Math.sin(a) * l * 0.3), ...tip, R(Math.max(11, w * 0.5)), 3), 0.35),
+      sub(lf('extra', R(x + Math.cos(a) * l * 0.3 - 3), R(root[1] + Math.sin(a) * l * 0.3), ...tip, R(Math.max(14, w * 0.55)), 3), 0.35),
     );
   }
   return out;
@@ -103,6 +103,7 @@ interface Crab {
   crest: Parameters<typeof crest>;
   eye: number;
   k: number;
+  dx?: number;
   hook: string;
   attack: 'strike' | 'slam';
 }
@@ -134,6 +135,7 @@ function crab(c: Crab) {
     anatomy: ['claws', 'legs', 'shell'],
     hook: c.hook,
     k: c.k,
+    dx: c.dx ?? 0,
   });
 }
 
@@ -167,9 +169,9 @@ const glintnip = crab({
 const glintclaw = crab({
   id: 'glintclaw',
   cls: 'm',
-  cy: -66,
-  rx: 62,
-  ry: 34,
+  cy: -68,
+  rx: 66,
+  ry: 38,
   rot: -6,
   far: [
     [-30, -56],
@@ -184,9 +186,9 @@ const glintclaw = crab({
   leg: 10,
   clawF: [[40, -54], [66, -50], [86, -64], 0.7, -30, 0.7],
   clawN: [[44, -74], [84, -110], [80, -168], 1.55, -100, 1],
-  crest: [[-52, -84], -160, -104, 4, 54, 24],
+  crest: [[-54, -88], -150, -96, 4, 66, 26],
   eye: 21,
-  k: 0.92,
+  k: 0.88,
   hook: 'four taller mirror plates; one giant shear claw raised high',
   attack: 'strike',
 });
@@ -209,11 +211,12 @@ const glintbastion = crab({
     [14, 56],
   ],
   leg: 13,
-  clawF: [[60, -84], [96, -70], [116, -78], 1.25, -88, 0.35],
-  clawN: [[66, -60], [118, -44], [148, -56], 1.4, -90, 0.35],
+  clawF: [[60, -84], [98, -100], [106, -142], 1.2, -86, 0.4],
+  clawN: [[66, -60], [118, -76], [130, -124], 1.35, -92, 0.4],
   crest: [[-84, -104], -128, -76, 6, 96, 26],
   eye: 24,
-  k: 0.78,
+  k: 0.76,
+  dx: -8,
   hook: 'a rampart of six tall mirror plates; both great claws planted forward like gates',
   attack: 'slam',
 });
