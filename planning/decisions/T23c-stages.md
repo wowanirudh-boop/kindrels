@@ -22,3 +22,21 @@ Each line: decision, then rationale.
 - **The halo is a frill.** A floating ring would be an accessory that ignores anatomy; `rayFrill` draws a solid fan of rays rooted behind the head or neck (a frill of skin, fin or feather), and `glowRim` lights the upper edge of a body piece.
 - **Size floor.** Every helper draws a few large shapes (bands ≥ 7 units, puffs ≥ 0.6 of the first, at most three facets or five rays), so nothing turns to speckle at 48 px (GDD v0.56).
 - **`wispTrail` fans its lobes across the trail direction**, whatever the slope of the attach line, after a first draft collapsed into one spike when the attach line ran along the trail.
+
+## Final-form consistency lint (added at the integrator's request)
+
+- **Where it lives:** `tools/art-review/finals.ts`. It runs as a second warning-only test in `art.test.ts`, and `node tools/art-review/run.mjs finals x` prints one row per evolution chain, comparing stage 1 with the final.
+- **Rule.** A chain is flagged when the ΔE between the base palette slots of stage 1 and the final is **19 or more**, or when the body plan changes. Each branch counts as its own chain.
+- **Features reported but not used in the rule:**
+  - the dominant fill (the palette slot with the largest painted share): ΔE between the two forms' dominant colours;
+  - the area-weighted mean colour;
+  - bone-set and piece-set Jaccard distances.
+
+  The dominant fill swaps slot on good lines (woblobe's final, a bar family: ΔE 45 with an unchanged base), so it gives false alarms. Bone topology does not separate the breaks either: nutgrub, a bar family, changes 70% of its bones from grub to beetle, while the breaks change 20–29%.
+- **Calibration.** Positives are the integrator's four (tuskpup 31.4, jaspling 33.6, oozeskip 19.5, clodskip 31.5). The threshold sits just under oozeskip. Every bar family scores 0.0.
+- **Result on the integrator's main at e39a498:** 20 lines flagged.
+  - **Recall:** 4 of 4 on the integrator's set. It also flags every line B1 described as a colour break: rheokit, noxfuzz, tektibun, ignitad, jadebud, twillow and aerofuzz. The lines B1 flagged for other reasons (species, object reads) are not colour breaks and are not caught.
+  - **Precision: 11 / 20 = 0.55** against B1's notes.
+  - **The other nine:** axomere, folihop, furlin, hauntmite, hoopcoil, impkin, lithgaze, tanglewisp, twigjab. Most are branch forms that change type and palette by design. B1 calls one of them strong (tanglewisp) and another cohesive only by colour (hexember is below the threshold).
+
+  That makes the lint a review prompt, not a verdict. It stays a warning.
