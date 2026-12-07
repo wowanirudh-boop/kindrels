@@ -341,7 +341,7 @@ const calderaMaster = trainer({
   team: [
     m('hailcub'),
     m('nimbdip', { form: 'nimbstorm' }),
-    m('mittenbud'),
+    m('mittenfold'),
     m('oastchick', { form: 'oastcrown' }),
     m('oakshoot'),
     m('rheokit', { form: 'rheostorm' }),

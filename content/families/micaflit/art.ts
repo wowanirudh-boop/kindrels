@@ -1,10 +1,9 @@
 import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
-import { ca, claws, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, claws, el, form, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'micaflit';
 /** Pale sky-slate fur, silver mica, amber eyes and bronze glints, granite grey. */
 const palette = { base: '#9BB3C4', second: '#EEF2EC', accent: '#D6A85E', extra: '#647688' };
-const mo = motion('hover', 'swoop', 0.5, 0.04);
 const fur = { surface: 'fur' } as const;
 const r = Math.round;
 type XY = [number, number];
@@ -78,40 +77,29 @@ const reach = (a: XY, b: XY, t: number, clawAng: number): Prim[] => [
   ...claws('extra', [b, [b[0] - 4, b[1] + 4]], 10, clawAng, 0.4),
 ];
 
-/** The head: an oval skull, a long narrow tapering muzzle with a dark nose, small round ears. */
+/**
+ * The colugo head: a round skull, a short rounded snout with a dark button nose, small round ears
+ * and a pale cheek tuft, so the big eyes lead the face.
+ */
 const head = (x: number, y: number, s: number, z: number) =>
   px(
     'head',
     'head',
     z,
     fur,
-    el('base', x, y, s * 1.05, s * 0.9, 6),
-    sub(
-      ca(
-        'second',
-        r(x + s * 0.5),
-        r(y + s * 0.35),
-        r(x + s * 1.45),
-        r(y + s * 0.55),
-        r(s * 0.36),
-        r(s * 0.2),
-      ),
-      0.5,
-    ),
-    sub(el('extra', r(x + s * 1.5), r(y + s * 0.48), 6, 5.5), 0.4),
+    el('base', x, y, s, s * 0.92),
+    sub(el('second', r(x + s * 0.56), r(y + s * 0.4), r(s * 0.38), r(s * 0.3), -8), 0.5),
+    sub(el('extra', r(x + s * 0.86), r(y + s * 0.3), 6.5, 5.5), 0.4),
     lw(
-      `M${r(x + s * 1.35)} ${r(y + s * 0.68)}Q${r(x + s * 1.0)} ${r(y + s * 0.75)} ${r(x + s * 0.7)} ${r(y + s * 0.62)}`,
+      `M${r(x + s * 0.86)} ${r(y + s * 0.5)}Q${r(x + s * 0.7)} ${r(y + s * 0.64)} ${r(x + s * 0.46)} ${r(y + s * 0.58)}`,
       0.8,
     ),
     sub(
-      tuft('second', [r(x - s * 0.3), r(y + s * 0.6)], [r(x - s * 0.6), r(y + s * 1.0)], 3, r(s * 0.7)),
+      tuft('second', [r(x - s * 0.3), r(y + s * 0.6)], [r(x - s * 0.55), r(y + s * 0.95)], 3, r(s * 0.7)),
       0.45,
     ),
-    lf('base', r(x - s * 0.5), r(y - s * 0.7), r(x - s * 0.72), r(y - s * 1.1), r(s * 0.6), -2),
-    sub(
-      lf('second', r(x - s * 0.53), r(y - s * 0.77), r(x - s * 0.68), r(y - s * 1.0), r(s * 0.36), -2),
-      0.4,
-    ),
+    el('base', r(x - s * 0.62), r(y - s * 0.66), r(s * 0.34), r(s * 0.32), -20),
+    sub(el('second', r(x - s * 0.6), r(y - s * 0.62), r(s * 0.22), r(s * 0.2), -20), 0.4),
   );
 
 /**
@@ -138,7 +126,7 @@ function glider(o: {
       'wingF',
       1,
       fur,
-      ...membrane(o.far, o.farSag, [bx, by + 20], Math.max(1, o.per - 1), o.size * 0.85, 'extra'),
+      ...membrane(o.far, o.farSag, [bx, by + 20], Math.max(1, o.per - 1), o.size * 0.85, 'base'),
       ...reach([bx + brx * 0.6, by - bry * 0.6], fWrist, 8, -60),
       ...reach([bx - brx * 0.6, by - bry * 0.5], fAnkle, 8, -130),
     ),
@@ -171,6 +159,45 @@ function glider(o: {
   ];
 }
 
+/** A bent limb (upper, lower) ending in a pale palm with dark claws gripping towards +x. */
+const bent = (a: XY, k: XY, b: XY, t: number, clawAng = 0): Prim[] => [
+  ca('base', a[0], a[1], k[0], k[1], t, t * 0.85),
+  sub(ca('base', k[0], k[1], b[0], b[1], t * 0.85, t * 0.7), 0.5),
+  sub(el('second', b[0], b[1], t * 1.05, t * 0.85), 0.45),
+  ...claws(
+    'extra',
+    [
+      [b[0] + 4, b[1] - 6],
+      [b[0] + 6, b[1]],
+      [b[0] + 4, b[1] + 6],
+    ],
+    12,
+    clawAng,
+    0.45,
+  ),
+];
+
+/** Points along a cubic curve, for placing mica flakes on a hem. */
+const onCubic = (p0: XY, c1: XY, c2: XY, p1: XY, ts: number[]): XY[] =>
+  ts.map((t) => {
+    const u = 1 - t;
+    const f = (i: 0 | 1) => u ** 3 * p0[i] + 3 * u * u * t * c1[i] + 3 * u * t * t * c2[i] + t ** 3 * p1[i];
+    return [f(0), f(1)];
+  });
+
+/**
+ * Stage 1 clings side-on to a trunk (on its right, unseen): the body lies diagonal, rump low and
+ * shoulders high; the forelimb reaches high up the trunk and the hind limb grips low, both with
+ * dark claws; the slack membrane hangs from forearm to hind leg like a loose cloak along the
+ * flank, its hem flaking into mica; the tail and tail membrane hang below; the head turns to the
+ * viewer over the shoulder.
+ */
+const HEM: [XY, XY, XY, XY] = [
+  [54, -146],
+  [62, -10],
+  [-30, 0],
+  [-50, -74],
+];
 const micaflit = form({
   id: 'micaflit',
   family,
@@ -178,43 +205,72 @@ const micaflit = form({
   cls: 's',
   palette,
   batch: 'P09',
-  pieces: glider({
-    near: [
-      [52, -112],
-      [96, -32],
-      [-52, -18],
-      [-118, -96],
-      [-40, -104],
-    ],
-    nearSag: [0.1, 0.2, 0.16, 0.08, 0],
-    far: [
-      [36, -130],
-      [66, -200],
-      [-66, -196],
-      [-40, -126],
-    ],
-    farSag: [0.06, 0.16, 0.06, 0],
-    per: 2,
-    size: 13,
-    body: [-4, -114, 52, 26],
-    extra: [head(66, -132, 28, 5)],
-  }),
+  pieces: [
+    pc(
+      'limbsF',
+      'legBF',
+      1,
+      ...bent([40, -140], [58, -150], [80, -176], 8, -10),
+      ...bent([-20, -78], [14, -62], [70, -56], 8, 10),
+    ),
+    px(
+      'tail',
+      'tail1',
+      2,
+      fur,
+      pa('base', 'M-38 -80Q-70 -60 -62 -8Q-34 -26 -4 -54Z'),
+      ca('base', -42, -70, -62, -12, 11, 7),
+      lw('M-46 -60Q-40 -40 -50 -18', 0.6),
+      flake(-50, -30, 11, 120),
+      flake(-26, -42, 11, 140),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.3 }, marking: granite(4) },
+      el('base', 0, -106, 70, 32, -50),
+    ),
+    px(
+      'wing',
+      'wingN',
+      2,
+      { ...fur, role: 'hook' },
+      pa(
+        'base',
+        `M${HEM[0].join(' ')}C${HEM[1].join(' ')} ${HEM[2].join(' ')} ${HEM[3].join(' ')}Q-40 -100 22 -150Z`,
+      ),
+      lw('M40 -110Q34 -50 10 -24', 0.7),
+      lw('M-6 -70Q-14 -40 -24 -20', 0.7),
+      ...onCubic(...HEM, [0.3, 0.5, 0.7, 0.88]).map(([x, y], i) =>
+        flake(x, y + 2, i % 2 ? 13 : 15, 150 - i * 30),
+      ),
+    ),
+    pc(
+      'limbs',
+      'legBN',
+      5,
+      ...bent([34, -132], [56, -164], [76, -202], 10, -20),
+      ...bent([-34, -70], [-4, -48], [64, -80], 11, 0),
+    ),
+    head(34, -178, 30, 6),
+  ],
   eyes: {
     style: 'round',
     at: [
-      [72, -140],
-      [92, -140],
+      [34, -184],
+      [58, -184],
     ],
-    size: 30,
+    size: 32,
     iris: 'accent',
   },
-  head: [66, -132],
-  mouth: [102, -116],
-  center: [-4, -114],
-  dx: 6,
-  motion: mo,
+  head: [34, -178],
+  mouth: [58, -162],
+  center: [0, -106],
+  dx: -8,
+  motion: motion('sway', 'swoop', 0.4, 0.03),
   anatomy: ['wings', 'jaws', 'floating', 'claws', 'tail'],
-  hook: 'a furred membrane hanging between wrist, ankle and tail tip, its scalloped edges flaking into silver mica sheets',
+  hook: 'clings side-on to a trunk with its furred membrane hanging like a loose cloak along the flank, the hem flaking into silver mica sheets',
 });
 
 /** Stone shoulder plates: overlapping granite scales over the shoulder, each with a seam. */
@@ -287,6 +343,6 @@ const micaglide = form({
 });
 
 export default {
-  provenance: provenance('content/families/micaflit/brief.ts', 'P09', 1),
+  provenance: provenance('content/families/micaflit/brief.ts', 'P09', 2),
   arts: [micaflit, micaglide],
 } satisfies FormArtModule;

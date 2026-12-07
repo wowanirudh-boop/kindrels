@@ -2,221 +2,287 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
+  claws,
   el,
   form,
   lf,
-  ln,
   lw,
+  mk,
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
-  scaleRows,
   sub,
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'mittenbud';
-/** Frosted-mint furred leaves, dark sage-grey undersides and roots, gold glow, frost white. */
-const palette = { base: '#C8E0D8', second: '#6B837A', accent: '#F4C23E', extra: '#F7FBFF' };
-const fuzz = { surface: 'fur' } as const;
+const family = 'mittenfold';
+/** Snow-white fur and pale frosted membranes with an ice-blue sheen, slate skin and claws, glowing gold nose-leaf and ear rims, frost white. */
+const palette = { base: '#D2E6EC', second: '#5E7480', accent: '#F4C23E', extra: '#F7FBFF' };
+const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
+const P = (p: XY) => `${r1(p[0])} ${r1(p[1])}`;
 
-/**
- * A mitten leaf from its base `a` to its tip `b`: a capsule widening to a rounded mitten end, a
- * thumb lobe on one side, a midrib and a frosted white fuzz tip.
- */
-const mitten = (a: XY, b: XY, r: number, thumb: 1 | -1, frost = true) => {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const l = Math.hypot(dx, dy);
-  const ux = dx / l;
-  const uy = dy / l;
-  const nx = -uy * thumb;
-  const ny = ux * thumb;
-  const at = (t: number, off: number): XY => [r1(a[0] + dx * t + nx * off), r1(a[1] + dy * t + ny * off)];
-  const t0 = at(0.5, r * 0.7);
-  const t1 = at(0.68, r * 1.45);
-  const out = [
-    ca('base', t0[0], t0[1], t1[0], t1[1], r * 0.42, r * 0.4),
-    ca('base', a[0], a[1], b[0], b[1], r * 0.55, r),
-    lw(`M${at(0.12, 0)[0]} ${at(0.12, 0)[1]}L${at(0.72, 0)[0]} ${at(0.72, 0)[1]}`, 0.6),
-  ];
-  if (frost) {
-    const tipB = at(1, 0);
-    out.push(
-      sub(
-        tuft(
-          'extra',
-          [r1(tipB[0] - ux * r * 0.35), r1(tipB[1] - uy * r * 0.35)],
-          [r1(tipB[0] + ux * r * 0.5), r1(tipB[1] + uy * r * 0.5)],
-          3,
-          r * 1.1,
-        ),
-        0.4,
+/** A big leaf ear from `base` to `tip` with a gold rim (the inner ear is gold, edged by the white fur). */
+const ear = (base: XY, tip: XY, w: number, bend: number): Prim[] => {
+  const m: XY = [base[0] + (tip[0] - base[0]) * 0.1, base[1] + (tip[1] - base[1]) * 0.1];
+  return [
+    lf('base', base[0], base[1], tip[0], tip[1], w, bend),
+    mk(lf('accent', m[0], m[1], tip[0], tip[1], w * 0.62, bend)),
+    mk(
+      lf(
+        'second',
+        m[0],
+        m[1],
+        r1(tip[0] - (tip[0] - base[0]) * 0.2),
+        r1(tip[1] - (tip[1] - base[1]) * 0.2),
+        w * 0.4,
+        bend,
       ),
-    );
-  }
-  return out;
+    ),
+  ];
 };
 
-/** A root leg with rootlet toes splayed on the ground. */
-const root = (hip: XY, foot: number, t: number) => [
-  ca('second', hip[0], hip[1], foot, -10, t, t * 0.75),
-  sub(lf('second', foot, -11, foot + t * 1.9, -6, 15, 2), 0.45),
-  sub(lf('second', foot, -11, foot - t * 1.6, -6, 15, -2), 0.45),
+/** Icicle fringe points hanging from a point (frost on the ear tip or wing edge). */
+const icicle = (x: number, y: number, len: number, lean = 0): Prim =>
+  sub(po('extra', x - 6, y - 4, x + 6, y - 4, x + lean, y + len), 0.45);
+
+/** The leaf-shaped gold nose-leaf from the nostrils at `n` up to the lancet tip `t`. */
+const noseLeaf = (n: XY, t: XY, w: number): Prim[] => [
+  sub(lf('accent', n[0], n[1], t[0], t[1], w, 0), 0.5),
+  sub(el('accent', n[0], n[1], w * 0.62, w * 0.42), 0.5),
+  lw(`M${P([n[0] - 3, n[1] + 1])}L${P([n[0] - 3, n[1] - 1])}`, 0.7),
+  lw(`M${P([n[0] + 3, n[1] + 1])}L${P([n[0] + 3, n[1] - 1])}`, 0.7),
 ];
+
+/* ---------------------------------------------------------------- stage 1: Mittenfold (xs) */
 
 /**
- * The rosette: an outer ring of dark sage leaf undersides, then an inner ring of frosted-mint
- * furred leaves, every other one with a silver-white fuzz tip; it fans from `c` over a0..a1.
+ * Roosting upside down: the feet grip at the top, the body is wrapped in both wings like a pair of
+ * mittens (forearm ridge down each side, a thumb claw at each wrist by the face), and the head hangs
+ * at the bottom with its ears pointing down, icicles dripping from their tips.
  */
-const rosette = (c: XY, a0: number, a1: number, n: number, len: number, r: number) => {
-  const out: Prim[] = [];
-  const ring = (fill: 'base' | 'second', m: number, l0: number, rr: number, pad: number, frost: boolean) => {
-    for (let i = 0; i < m; i++) {
-      const t = m === 1 ? 0.5 : i / (m - 1);
-      const a = ((a0 + pad + (a1 - a0 - 2 * pad) * t) * Math.PI) / 180;
-      const l = l0 * (0.84 + 0.16 * Math.sin(Math.PI * t));
-      const tip: XY = [r1(c[0] + Math.cos(a) * l), r1(c[1] + Math.sin(a) * l)];
-      out.push(sub(ca(fill, c[0], c[1], tip[0], tip[1], rr * 0.5, rr), 0.5));
-      if (frost && i % 2 === 1) {
-        const ux = Math.cos(a);
-        const uy = Math.sin(a);
-        out.push(
-          sub(
-            tuft(
-              'extra',
-              [r1(tip[0] - ux * rr * 0.2), r1(tip[1] - uy * rr * 0.2)],
-              [r1(tip[0] + ux * rr * 0.7), r1(tip[1] + uy * rr * 0.7)],
-              3,
-              rr * 1.3,
-            ),
-            0.4,
-          ),
-        );
-      }
-    }
-  };
-  ring('second', n + 1, len, r * 1.05, 0, false);
-  ring('base', n, len * 0.8, r * 0.95, 10, true);
-  return out;
-};
-
-/** The golden glow at the crown: a bud with two petal rays and a bright core. */
-const bud = (x: number, y: number, s: number) => [
-  sub(lf('accent', x, y, x - 14 * s, y - 22 * s, 15, -2), 0.45),
-  sub(lf('accent', x, y, x + 14 * s, y - 22 * s, 15, 2), 0.45),
-  ci('accent', x, y - 8 * s, 13 * s),
-  sub(el('extra', x - 3 * s, y - 12 * s, 7.5, 8.5), 0.3),
-];
-
-const mittenbud = form({
-  id: 'mittenbud',
+const mittenfold = form({
+  id: 'mittenfold',
   family,
   batch: 'P09',
-  plan: 'plant',
+  plan: 'chiropter',
   cls: 'xs',
   palette,
   surface: 'fur',
   pieces: [
-    pc('roots', 'legFN', 1, ...root([-18, -36], -30, 12), ...root([18, -36], 30, 12)),
-    px('rosette', 'crest', 2, { ...fuzz, role: 'hook' }, ...rosette([0, -122], 192, 348, 5, 80, 21)),
-    px('glow', 'crest', 3, { surface: 'gel', role: 'feature' }, ...bud(0, -146, 1)),
-    px('armF', 'armF', 3, fuzz, ...mitten([-32, -82], [-82, -60], 18, 1, true)),
-    px(
-      'body',
-      'head',
-      4,
-      { ...fuzz, belly: { fill: 'second', depth: 0.14 } },
-      el('base', 0, -78, 50, 50),
-      lw('M-42 -64Q-34 -46 -20 -38', 0.6),
-      ln('M-6 -60Q4 -54 14 -60'),
+    pc(
+      'feet',
+      'legBN',
+      1,
+      ca('base', -16, -196, -20, -226, 8, 7),
+      ca('base', 16, -196, 20, -226, 8, 7),
+      ...claws(
+        'second',
+        [
+          [-26, -228],
+          [-18, -230],
+        ],
+        12,
+        -150,
+        -0.5,
+      ),
+      ...claws(
+        'second',
+        [
+          [14, -230],
+          [22, -228],
+        ],
+        12,
+        -30,
+        0.5,
+      ),
     ),
-    px('armN', 'armN', 5, fuzz, ...mitten([30, -80], [84, -100], 19, -1, true)),
+    px(
+      'wingF',
+      'wingF',
+      2,
+      { surface: 'matte' },
+      pa('base', 'M-6 -206C-50 -204 -70 -160 -66 -122C-62 -92 -46 -76 -26 -72L-4 -110Z'),
+      lw('M-14 -196Q-52 -170 -56 -110', 0.7),
+      lw('M-24 -150Q-40 -122 -40 -92', 0.6),
+    ),
+    px(
+      'wing',
+      'wingN',
+      3,
+      { surface: 'matte', role: 'hook' },
+      pa('base', 'M-12 -206C40 -208 70 -170 68 -128C66 -96 50 -78 26 -72C10 -96 -6 -140 -12 -206Z'),
+      ca('base', 8, -200, 58, -130, 9, 8),
+      sub(ca('base', 58, -130, 34, -84, 8, 7), 0.5),
+      lw('M30 -170Q24 -130 12 -96', 0.6),
+      lw('M50 -150Q44 -118 30 -88', 0.6),
+      sub(ca('base', -4, -88, 4, -76, 6, 6), 0.5),
+      ...claws('extra', [[38, -82]], 12, 120, 0.4),
+      ...claws('extra', [[-28, -80]], 12, 60, -0.4),
+      icicle(-50, -104, 14),
+      icicle(64, -118, 14),
+    ),
+    px('earF', 'earF', 4, fur, ...ear([-18, -44], [-44, -6], 32, -6), icicle(-44, -10, 12, -2)),
+    px(
+      'head',
+      'head',
+      5,
+      { ...fur, role: 'feature' },
+      ci('base', 0, -60, 38),
+      sub(tuft('base', [0, -92], [0, -106], 5, 56), 0.45),
+      sub(tuft('extra', [0, -26], [0, -18], 3, 30), 0.45),
+      ...noseLeaf([0, -82], [0, -54], 16),
+      lw('M-10 -90Q0 -96 10 -90', 0.8),
+    ),
+    px('ear', 'earN', 6, fur, ...ear([18, -44], [44, -6], 32, 6), icicle(44, -10, 12, 2)),
   ],
   eyes: {
-    style: 'gentle',
+    style: 'round',
     at: [
-      [-14, -84],
-      [16, -84],
+      [-18, -62],
+      [18, -62],
     ],
-    size: 24,
-    iris: 'second',
+    size: 22,
   },
-  head: [0, -80],
-  mouth: [4, -60],
-  center: [0, -80],
-  motion: motion('sway', 'strike', 0.5, 0.035),
-  anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a rosette of silver-furred mitten leaves crowning a stout furred body, two leaves held out as hands',
-  dy: 0,
+  head: [0, -60],
+  mouth: [0, -92],
+  center: [0, -130],
+  dy: -3,
+  motion: motion('sway', 'swoop', 0.4, 0.03),
+  anatomy: ['wings', 'legs', 'jaws', 'floating'],
+  hook: 'a snow-white bat roosting upside down, wrapped in its slate wings like mittens, with a gold nose-leaf and gold-rimmed ears dripping icicles',
 });
+
+/* ---------------------------------------------------------------- stage 2: Mittenglow (m) */
+
+/**
+ * A wide scalloped wing from the wrist to four finger tips; the trailing edge scallops back to the
+ * flank. `dir` 1 spreads right, -1 left. Finger bones as fine lines, a thumb claw at the wrist and
+ * frost icicles on the finger tips.
+ */
+function wing(sh: XY, wr: XY, tips: XY[], flank: XY, dir: 1 | -1, near: boolean): Prim[] {
+  let d = `M${P(sh)}L${P(wr)}`;
+  const t0 = tips[0] as XY;
+  d += `L${P(t0)}`;
+  for (let i = 1; i < tips.length; i++) {
+    const a = tips[i - 1] as XY;
+    const b = tips[i] as XY;
+    const mx = (a[0] + b[0]) / 2 - dir * 10;
+    const my = (a[1] + b[1]) / 2 - 2;
+    d += `Q${P([mx, my])} ${P(b)}`;
+  }
+  const last = tips[tips.length - 1] as XY;
+  d += `Q${P([(last[0] + flank[0]) / 2 + dir * 4, (last[1] + flank[1]) / 2 - 18])} ${P(flank)}Z`;
+  const out: Prim[] = [pa('base', d)];
+  out.push(ca('base', sh[0], sh[1], wr[0], wr[1], 8, 7));
+  for (const t of tips) out.push(lw(`M${P(wr)}L${P(t)}`, 0.75));
+  if (near) {
+    out.push(...claws('extra', [[wr[0] + dir * 2, wr[1] - 4]], 12, dir === 1 ? -70 : -110, dir * 0.4));
+    for (const t of tips.slice(1)) out.push(icicle(t[0], t[1] + 2, 12, dir * 2));
+  }
+  return out;
+}
 
 const mittenglow = form({
   id: 'mittenglow',
   family,
   batch: 'P09',
-  plan: 'plant',
+  plan: 'chiropter',
   cls: 'm',
   palette,
   surface: 'fur',
   pieces: [
-    pc('roots', 'legFN', 1, ...root([-20, -40], -36, 14), ...root([20, -40], 36, 14)),
-    px('rosette', 'crest', 2, { ...fuzz, role: 'hook' }, ...rosette([0, -196], 194, 346, 5, 76, 20)),
     px(
-      'spike',
-      'crest',
-      3,
+      'wingF',
+      'wingF',
+      1,
       { surface: 'gel', role: 'feature' },
-      ca('accent', 0, -190, 0, -318, 16, 11),
-      ...[0, 1, 2, 3, 4].map((i) =>
-        sub(lf('accent', 0, -214 - i * 20, i % 2 ? 30 : -30, -234 - i * 20, 17, i % 2 ? -3 : 3), 0.4),
+      ...wing(
+        [-14, -128],
+        [-56, -168],
+        [
+          [-118, -194],
+          [-116, -140],
+          [-96, -104],
+          [-64, -88],
+        ],
+        [-16, -96],
+        -1,
+        true,
       ),
-      ...bud(0, -320, 1.3),
     ),
-    px('armF', 'armF', 3, fuzz, ...mitten([-30, -128], [-84, -104], 19, 1, true)),
+    pc(
+      'legs',
+      'legBN',
+      2,
+      ca('base', -10, -84, -18, -50, 8, 7),
+      ca('base', 12, -84, 18, -50, 8, 7),
+      ...claws('second', [[-18, -48]], 11, 100, 0.3),
+      ...claws('second', [[18, -48]], 11, 80, -0.3),
+      sub(pa('second', 'M-14 -70Q0 -56 14 -70L10 -86L-10 -86Z'), 0.5),
+    ),
     px(
-      'trunk',
       'body',
-      4,
-      fuzz,
-      pa(
-        'base',
-        'M-58 -38C-66 -96 -56 -150 -42 -178Q-30 -204 0 -206Q30 -204 42 -178C56 -150 66 -96 58 -38Q0 -26 -58 -38Z',
-      ),
-      sub(tuft('base', [-54, -96], [-74, -88], 3, 30), 0.45),
-      sub(tuft('base', [54, -96], [74, -88], 3, 30), 0.45),
-      sub(tuft('base', [-40, -168], [-58, -160], 3, 22), 0.45),
-      sub(tuft('base', [40, -168], [58, -160], 3, 22), 0.45),
-      ...scaleRows('second', 0, -54, 58, 22, 2, 22, { to: 'down', span: [0, 1], rim: 3 }),
-      lw('M-44 -132Q-50 -104 -46 -80', 0.6),
-      ln('M-8 -140Q4 -132 16 -140'),
+      'body',
+      3,
+      { ...fur, belly: { fill: 'extra', depth: 0.2 } },
+      el('base', 0, -112, 32, 40),
+      sub(tuft('extra', [0, -138], [0, -122], 5, 48), 0.45),
     ),
-    px('armN', 'armN', 6, fuzz, ...mitten([30, -128], [88, -150], 20, -1, true)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { surface: 'gel', role: 'hook' },
+      ...wing(
+        [14, -128],
+        [58, -170],
+        [
+          [120, -198],
+          [118, -142],
+          [98, -106],
+          [66, -90],
+        ],
+        [18, -96],
+        1,
+        true,
+      ),
+    ),
+    px('earF', 'earF', 5, fur, ...ear([-16, -176], [-46, -232], 30, 6), icicle(-34, -188, 10, -2)),
+    px(
+      'head',
+      'head',
+      6,
+      { ...fur, role: 'feature' },
+      ci('base', 0, -160, 34),
+      sub(tuft('extra', [0, -134], [0, -122], 4, 40), 0.45),
+      ...noseLeaf([0, -146], [0, -186], 18),
+      lw('M-10 -136Q0 -130 10 -136', 0.8),
+    ),
+    px('ear', 'earN', 7, fur, ...ear([16, -176], [46, -232], 30, -6), icicle(34, -188, 10, 2)),
   ],
   eyes: {
-    style: 'gentle',
+    style: 'round',
     at: [
-      [-17, -164],
-      [19, -164],
+      [-16, -162],
+      [16, -162],
     ],
-    size: 32,
-    iris: 'second',
+    size: 20,
   },
   head: [0, -160],
-  mouth: [4, -140],
+  mouth: [0, -136],
   center: [0, -120],
-  motion: motion('sway', 'strike', 0.4, 0.03),
-  anatomy: ['roots', 'legs', 'hands'],
-  k: 0.68,
-  dy: 0,
-  hook: 'a tall furred body under a silver mitten-leaf rosette, crowned by a dominant glowing golden candle spike',
+  k: 0.95,
+  motion: motion('hover', 'swoop', 0.5, 0.04),
+  anatomy: ['wings', 'legs', 'jaws', 'floating'],
+  hook: 'wide slate wings spread in flight, frost on every finger tip, a glowing gold nose-leaf between gold-rimmed ears',
 });
 
 export default {
-  provenance: provenance('content/families/mittenbud/brief.ts', 'P09', 1),
-  arts: [mittenbud, mittenglow],
+  provenance: provenance('content/families/mittenfold/brief.ts', 'P09', 2),
+  arts: [mittenfold, mittenglow],
 } satisfies FormArtModule;
