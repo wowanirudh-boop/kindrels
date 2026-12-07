@@ -1,0 +1,95 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('tarnewt'),
+  version: 1,
+  concept:
+    'A canal-sludge newt of the Iron Capital: warty plum skin with an oily sheen, lime poison glands along its back and behind its eyes. It grows into a huge loose-skinned hellbender; in the Canal Ward gardens, where plants clean the water, it grows over with moss and ferns instead.',
+  inspiration: [
+    'rough-skinned newts and efts (toxic skin, parotoid glands, big eyes)',
+    'hellbenders (flat head, loose skin folds along the flanks, paddle tail)',
+    'oil sheen on polluted canal water; moss and ferns on old canal walls',
+  ],
+  catalog: {
+    kind: 'shared',
+    home: 'iron-capital',
+    tier: 3,
+    regions: ['tidewater', 'terrace', 'iron-capital'],
+  },
+  habitats: ['Iron Capital canals and sluices', 'Tidewater brackish ditches', 'Terrace paddy drains'],
+  plan: 'saurian',
+  motion: 'breathe idle (the throat pulses); lunge attack',
+  typeLogic:
+    'Poison: toxic skin and lime glands that ooze. Dark: it lurks in black canal sludge under bridges at night. The regional branch is grass: in clean garden water its skin feeds moss and ferns, and the glands go quiet.',
+  palette: { base: '#4A3558', second: '#B8D85A', accent: '#8CE04A', extra: '#2A2033' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    poison: 'round gland bulbs along the back and behind the eyes, toxic green spots',
+    dark: 'deep plum skin with an oily sheen, dark hooked claws, a low lurking crouch',
+    grass: 'a moss mantle over the back with a crest of fern fronds and sprouts',
+  },
+  hook: 'a row of lime poison-gland bulbs along the back (fern fronds on the garden branch)',
+  anchors: [
+    'deep plum warty skin with toxic green spots and a lime belly',
+    'flat newt head with a lime parotoid gland behind the eye',
+    'deep paddle tail and splayed clawed legs',
+  ],
+  eyes: 'round and big on the eft, lidded on the later stages; toxic green irises',
+  stages: [
+    {
+      formId: formId('tarnewt'),
+      name: 'Tarnewt',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['poison', 'dark'],
+      change: 'base: a small eft with big eyes, a raised head and a few lime gland bumps on its back',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+    },
+    {
+      formId: formId('tarslink'),
+      name: 'Tarslink',
+      stage: 2,
+      from: formId('tarnewt'),
+      cls: 'm',
+      scale: 1,
+      types: ['poison', 'dark'],
+      change:
+        'longer and lower; the glands join into a dorsal crest and the first skin folds show on the flanks',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+    },
+    {
+      formId: formId('tarwarden'),
+      name: 'Tarwarden',
+      stage: 3,
+      from: formId('tarslink'),
+      cls: 'l',
+      scale: 1,
+      types: ['poison', 'dark'],
+      change:
+        'a massive hellbender: loose skin folds hang along the flanks, the gland crest grows tall with toxic cores, heavy jaws',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+    },
+    {
+      formId: formId('tarthicket'),
+      name: 'Tarthicket',
+      stage: 3,
+      from: formId('tarslink'),
+      cls: 'l',
+      scale: 1,
+      types: ['grass'],
+      change:
+        'the same giant newt grown over with a moss mantle; the gland crest becomes a crest of fern fronds, sprouts on the head',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      branchNote: 'Iron Capital only (regional branch): evolves while living in the Canal Ward garden water.',
+    },
+  ],
+  lookAlikeWatch: [
+    'Nearest roster forms: Zapsand (low lizard, but sandstone plates and a glass bolt); Sandsift line (no legs).',
+    'Archetypes avoided: a smiling blue axolotl with gill fronds; a fire salamander with a flame tail; a frog. No external gills, no flame, no frills on the head.',
+  ],
+  nameNotes: 'Tar + newt; tar + slink; tar + warden; tar + thicket. All share the Tar- prefix.',
+  alternates: ['Tarbender', 'Sludgeft', 'Tarmoss'],
+  lore: 'Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
+};

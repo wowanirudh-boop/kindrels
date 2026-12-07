@@ -1,0 +1,541 @@
+import type { FormArtModule, PaletteSlot as S } from '../../../src/contracts/art';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  type FormSpec,
+  feathers,
+  form,
+  lf,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+  tubeBelly,
+  tuft,
+} from '../../art/plans/kit';
+
+const family = 'twillow';
+/** Slate-blue swift, cream throat, sooty coverts; the accent is the branch's type colour. */
+const pal = (base: string, accent: string) => ({ base, second: '#EFE6D2', accent, extra: '#2C3A4E' });
+const r = Math.round;
+const D = Math.PI / 180;
+type XY = [number, number];
+const fur = { surface: 'fur' } as const;
+const bird = (o: Omit<FormSpec, 'family' | 'plan'>) => form({ ...o, family, plan: 'avian', batch: 'P14' });
+
+/** A scythe wing: a long blade to the tip, n primaries fanning off its trailing edge, sooty coverts. */
+const wing = (x: number, y: number, tx: number, ty: number, w: number, n = 3, sp = 14, cv: S = 'extra') => {
+  const a = Math.atan2(ty - y, tx - x) / D;
+  const len = Math.hypot(tx - x, ty - y);
+  const at = (t: number): XY => [r(x + (tx - x) * t), r(y + (ty - y) * t)];
+  return [
+    lf('base', x, y, tx, ty, w, -6),
+    ...feathers('base', at(0.3), a + sp, a + sp * 0.15, n, len * 0.68, w * 0.5, { shrink: 0.18 }),
+    sub(lf(cv, x, y, ...at(0.5), w * 0.8, 0), 0.5),
+  ];
+};
+
+/** The forked tail: two long outer streamers and short centre feathers. */
+const fork = (x: number, y: number, a: number, len: number, sp: number, w: number, f: S = 'base') => [
+  ...feathers(f, [x, y], a - sp, a + sp, 2, len, w),
+  sub(
+    lf(f, x, y, r(x + Math.cos(a * D) * len * 0.42), r(y + Math.sin(a * D) * len * 0.42), w * 1.4, 0),
+    0.45,
+  ),
+];
+
+/** A round swift head with the cream throat patch, a wide short bill and its gape line. */
+const head = (cx: number, cy: number, q: number, f: S = 'base') => [
+  ci(f, cx, cy, q),
+  mk(el('second', r(cx + q * 0.4), r(cy + q * 0.62), r(q * 0.55), r(q * 0.38), -20)),
+  sub(
+    po(
+      'extra',
+      r(cx + q * 0.76),
+      r(cy - q * 0.16),
+      r(cx + q * 1.42),
+      r(cy + q * 0.14),
+      r(cx + q * 0.8),
+      r(cy + q * 0.42),
+    ),
+    0.5,
+  ),
+  lw(`M${r(cx + q * 1.28)} ${r(cy + q * 0.15)}L${r(cx + q * 0.6)} ${r(cy + q * 0.22)}`, 0.8),
+];
+
+/** Tiny swift feet: a toe pad and one hooked claw. */
+const toes = (x: number, y = 0) => [
+  sub(el('extra', x, y - 6, 12, 6), 0.5),
+  ...claws('extra', [[x + 9, y - 6]], 11, 30, 0.4),
+];
+
+const twillow = bird({
+  id: 'twillow',
+  k: 0.88,
+  dx: 14,
+  dy: -3,
+  cls: 's',
+  palette: pal('#4F6A8A', '#8FD0F0'),
+  surface: 'fur',
+  pieces: [
+    px('tail', 'tail1', 1, { role: 'hook' }, ...fork(-50, -72, 170, 104, 20, 22)),
+    pc('feet', 'legFN', 2, ...toes(-14), ...toes(18)),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.22 } },
+      el('base', -4, -72, 62, 52, -8),
+      sub(tuft('base', [-40, -112], [-62, -132], 3, 30), 0.45),
+      lw('M30 -40Q40 -30 52 -34', 0.6),
+    ),
+    px('wing', 'wingN', 4, fur, ...wing(2, -102, -92, -74, 28, 3, 16)),
+    px('head', 'head', 5, fur, ...head(54, -124, 42), sub(tuft('base', [42, -160], [30, -192], 3, 30), 0.45)),
+  ],
+  eyes: {
+    style: 'round',
+    at: [
+      [50, -132],
+      [76, -134],
+    ],
+    size: 30,
+    iris: 'accent',
+  },
+  head: [54, -124],
+  mouth: [110, -120],
+  center: [-4, -80],
+  motion: motion('bob', 'swoop', 0.6, 0.04),
+  anatomy: ['beak', 'wings', 'legs'],
+  hook: 'a big swallow-forked tail on a fluffy sooty swift chick',
+});
+
+/** An icicle streamer: a long pale blade with a faceted tip and a seam. */
+const icicle = (x: number, y: number, tx: number, ty: number, w: number) => [
+  lf('accent', x, y, tx, ty, w, 4),
+  sub(
+    po(
+      'accent',
+      tx - 4,
+      ty - 10,
+      tx + 6,
+      ty - 6,
+      tx + 8,
+      ty + 4,
+      tx,
+      ty + 10,
+      tx - 10,
+      ty + 6,
+      tx - 12,
+      ty - 4,
+    ),
+    0.5,
+  ),
+  lw(
+    `M${r(x + (tx - x) * 0.3)} ${r(y + (ty - y) * 0.3)}L${r(x + (tx - x) * 0.85)} ${r(y + (ty - y) * 0.85)}`,
+    0.6,
+  ),
+];
+
+const tundrillow = bird({
+  id: 'tundrillow',
+  dx: 42,
+  dy: -3,
+  cls: 'm',
+  palette: pal('#7590B0', '#BFE8F6'),
+  pieces: [
+    px(
+      'tail',
+      'tail1',
+      1,
+      { surface: 'glossy', role: 'hook' },
+      ...icicle(-24, -66, -150, -14, 18),
+      ...icicle(-24, -66, -108, -12, 15),
+      ...fork(-24, -66, 150, 56, 10, 18),
+    ),
+    pc(
+      'feet',
+      'legFN',
+      2,
+      ca('extra', 6, -46, 2, -8, 5),
+      ca('extra', 28, -46, 26, -8, 5),
+      ...toes(2),
+      ...toes(28),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.3 } },
+      el('base', 2, -112, 46, 72, -20),
+      lw('M-20 -150Q-6 -140 8 -150', 0.6),
+      lw('M-28 -128Q-12 -118 4 -128', 0.6),
+      lw('M30 -126Q40 -112 40 -96', 0.6),
+    ),
+    px('wing', 'wingN', 4, {}, ...wing(-4, -150, -110, -38, 26, 3, -14, 'accent')),
+    px(
+      'head',
+      'head',
+      5,
+      {},
+      ...head(32, -190, 32),
+      sub(tuft('second', [8, -210], [-22, -222], 3, 20), 0.45),
+    ),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [30, -196],
+      [50, -198],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [32, -190],
+  mouth: [76, -186],
+  center: [0, -112],
+  motion: motion('bob', 'swoop', 0.4, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'long icicle streamers hanging from a frosted swallow tail',
+});
+
+/** The crest fan: plumes from one root, each with a violet eye-spot. */
+const fan = (x: number, y: number, n: number, len: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (-160 + (i * 120) / (n - 1)) * D;
+    const ex = r(x + Math.cos(a) * len * 0.78);
+    const ey = r(y + Math.sin(a) * len * 0.78);
+    return [
+      sub(lf('base', x, y, r(x + Math.cos(a) * len), r(y + Math.sin(a) * len), 20, 0), 0.45),
+      sub(ci('accent', ex, ey, 10), 0.4),
+      sub(ci('extra', ex, ey, 5), 0.35),
+    ];
+  }).flat();
+
+const trancillow = bird({
+  id: 'trancillow',
+  dx: 19,
+  dy: 30,
+  cls: 'm',
+  palette: pal('#4F6A8A', '#B07AD8'),
+  pieces: [
+    pc('wingF', 'wingF', 1, ...wing(-8, -132, -92, -240, 26, 3, 14)),
+    pc('tail', 'tail1', 2, ...fork(-58, -100, 160, 74, 14, 18)),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.3 } }, el('base', -10, -112, 58, 40, -14)),
+    pc('wing', 'wingN', 4, ...wing(8, -128, -64, -252, 28, 4, 16)),
+    pc('head', 'head', 5, ...head(46, -150, 32)),
+    px('crest', 'crest', 6, { role: 'hook' }, ...fan(40, -178, 5, 70)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [44, -156],
+      [64, -158],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [46, -150],
+  mouth: [90, -146],
+  center: [-10, -112],
+  motion: motion('hover', 'swoop', 0.4, 0.04),
+  anatomy: ['beak', 'wings', 'floating'],
+  hook: 'a fan crest of violet eye-spotted plumes over a hovering swift',
+});
+
+const neck: [number, number, number][] = [
+  [0, -128, 30],
+  [36, -152, 23],
+  [52, -184, 21],
+  [70, -210, 19],
+];
+const nb = tubeBelly(neck, 0.45, 1);
+const talon = (hip: XY, knee: XY, ankle: XY, t: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: 11,
+    fill: 'base',
+    foot: 'paw',
+    footFill: 'extra',
+    claws: 'extra',
+  });
+
+const twyrmillow = bird({
+  id: 'twyrmillow',
+  k: 0.77,
+  dx: 24,
+  dy: -2,
+  cls: 'l',
+  palette: pal('#4A6088', '#6A5ACD'),
+  pieces: [
+    pc('wingF', 'wingF', 1, ...wing(-30, -140, -130, -232, 30, 3, 14)),
+    pc('legF', 'legFF', 1, ...talon([-44, -96], [-26, -58], [-40, -16], 18)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      pa(
+        'base',
+        tube([
+          [-80, -110, 16],
+          [-120, -92, 11],
+          [-150, -104, 8],
+        ]),
+      ),
+      ...fork(-146, -104, 180, 44, 24, 16),
+    ),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.32 } }, el('base', -30, -108, 72, 56, -10)),
+    pc('leg', 'legFN', 4, ...talon([-14, -94], [8, -56], [-6, -16], 20)),
+    pc('wing', 'wingN', 5, ...wing(-12, -138, -100, -258, 34, 4, 14)),
+    px(
+      'neck',
+      'crest',
+      6,
+      { role: 'hook', surface: 'glossy' },
+      pa('base', tube(neck)),
+      sub(pa('second', tube(nb.band)), 0.4),
+      ...nb.scutes.map((d) => lw(d, 0.6)),
+      ...[
+        [22, -158],
+        [38, -182],
+        [54, -206],
+      ].map(([x = 0, y = 0]) => sub(lf('accent', x, y, x - 18, y + 4, 15, 0), 0.4)),
+      sub(lf('accent', 74, -232, 26, -258, 16, -6), 0.45),
+      sub(lf('accent', 88, -236, 58, -270, 16, -6), 0.45),
+    ),
+    pc('head', 'head', 7, ...head(84, -214, 28)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [84, -220],
+      [102, -222],
+    ],
+    size: 24,
+    iris: 'accent',
+  },
+  head: [84, -214],
+  mouth: [122, -210],
+  center: [-30, -120],
+  motion: motion('bob', 'lunge', 0.4, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail', 'horns'],
+  hook: 'a long scaled wyvern neck with horn-like crest feathers, on a swift with a forked whip tail',
+});
+
+const typhillow = bird({
+  id: 'typhillow',
+  k: 0.82,
+  dx: 16,
+  dy: 6,
+  cls: 'l',
+  palette: pal('#4F6A8A', '#8FD0F0'),
+  pieces: [
+    pc('wingF', 'wingF', 1, ...wing(-10, -116, -146, -30, 50, 4, -12)),
+    pc('tail', 'tail1', 2, ...fork(-70, -112, 180, 92, 13, 24)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.36 } },
+      el('base', -4, -118, 80, 40, -4),
+      lw('M-50 -100Q-10 -92 40 -98', 0.6),
+    ),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { role: 'hook' },
+      ...wing(4, -128, -146, -256, 58, 5, 16),
+      mk(lf('accent', 4, -140, -112, -238, 14, -6)),
+    ),
+    pc('head', 'head', 5, ...head(78, -124, 34)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [78, -132],
+      [100, -134],
+    ],
+    size: 26,
+    iris: 'accent',
+  },
+  head: [78, -124],
+  mouth: [124, -120],
+  center: [-4, -118],
+  motion: motion('hover', 'swoop', 0.35, 0.04),
+  anatomy: ['beak', 'wings', 'floating'],
+  hook: 'huge scythe wings spread in a storm crescent, sky-blue on the leading edge',
+});
+
+/** Angular stone plates shingled down the wing from (x, y) along (vx, vy), tip rows first. */
+const plates = (x: number, y: number, vx: number, vy: number, q: number) => {
+  const l = Math.hypot(vx, vy);
+  const out = [];
+  for (const t of [0.62, 0.46, 0.3, 0.14])
+    for (const o of [-1.1, 0, 1.1]) {
+      const px0 = x + vx * t + (vy / l) * o * q;
+      const py0 = y + vy * t - (vx / l) * o * q;
+      out.push(
+        sub(
+          po(
+            'accent',
+            ...[0, -1, 1, -0.4, 0.8, 0.9, -0.6, 1, -1, 0].map((v, i) => r((i % 2 ? py0 : px0) + v * q)),
+          ),
+          0.45,
+        ),
+      );
+    }
+  return out;
+};
+
+const torrillow = bird({
+  id: 'torrillow',
+  dy: -2,
+  cls: 'm',
+  palette: pal('#5C6880', '#B08A5A'),
+  pieces: [
+    pc('tail', 'tail1', 1, ...fork(-30, -56, 126, 62, 14, 22)),
+    ...[
+      [-10, 0],
+      [24, 1],
+    ].map(([x, z]) =>
+      pc(
+        z ? 'leg' : 'legF',
+        z ? 'legFN' : 'legFF',
+        2 + (z as number) * 2,
+        ...limb({
+          hip: [x as number, -64],
+          knee: [(x as number) + 6, -36],
+          ankle: [(x as number) + 2, -12],
+          thigh: 18,
+          shin: 11,
+          fill: 'base',
+          foot: 'paw',
+          footFill: 'extra',
+          claws: 'second',
+        }),
+      ),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.32 } },
+      el('base', 0, -112, 62, 74, -8),
+      lw('M40 -70Q48 -56 44 -44', 0.6),
+    ),
+    px(
+      'wing',
+      'wingN',
+      5,
+      { surface: 'stone', role: 'hook' },
+      ...wing(-8, -164, -92, -44, 40, 3, -14),
+      ...plates(-8, -164, -84, 120, 13),
+    ),
+    pc('head', 'head', 6, ...head(32, -190, 34)),
+  ],
+  eyes: {
+    style: 'stern',
+    at: [
+      [30, -196],
+      [52, -198],
+    ],
+    size: 22,
+  },
+  head: [32, -190],
+  mouth: [80, -186],
+  center: [0, -112],
+  motion: motion('breathe', 'lunge', 0.35, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'claws'],
+  hook: 'stone-plate feathers shingled over the wings of a heavy upright cliff swift',
+});
+
+const shank = (x: number, k: number, hook: boolean) =>
+  px(
+    hook ? 'legs' : 'legsF',
+    hook ? 'legFN' : 'legFF',
+    hook ? 4 : 2,
+    hook ? { role: 'hook' } : {},
+    ...limb({
+      hip: [x, -100],
+      knee: [x + k, -58],
+      ankle: [x + 2, -16],
+      thigh: 14,
+      shin: 8,
+      fill: 'base',
+      foot: 'paw',
+      footLen: 30,
+      footFill: 'extra',
+    }),
+    ...claws(
+      'second',
+      [
+        [x + 26, -12],
+        [x + 18, -10],
+        [x + 10, -9],
+      ],
+      20,
+      8,
+      0.4,
+    ),
+  );
+
+const taupillow = bird({
+  id: 'taupillow',
+  k: 0.93,
+  dy: -1,
+  cls: 'm',
+  palette: pal('#3E5472', '#2A2233'),
+  pieces: [
+    pc('tail', 'tail1', 1, ...fork(-24, -108, 128, 50, 12, 16)),
+    shank(-12, -10, false),
+    px(
+      'body',
+      'body',
+      3,
+      { marking: { kind: 'spots', fill: 'second', n: 6, size: 0.07, seed: 3, area: [0.4, 0.3, 1, 0.9] } },
+      el('base', 0, -142, 42, 54, -6),
+    ),
+    shank(10, 10, true),
+    pc('wing', 'wingN', 5, ...wing(2, -170, -54, -92, 22, 3, -12)),
+    px(
+      'head',
+      'head',
+      6,
+      {},
+      ...head(18, -212, 32),
+      mk(pa('accent', 'M-12 -224Q20 -240 54 -222Q46 -202 24 -206Q4 -204 -12 -224Z')),
+    ),
+  ],
+  eyes: {
+    style: 'stern',
+    at: [
+      [16, -220],
+      [38, -222],
+    ],
+    size: 22,
+    iris: 'second',
+  },
+  head: [18, -212],
+  mouth: [62, -208],
+  center: [0, -140],
+  motion: motion('bob', 'lunge', 0.45, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'claws'],
+  hook: 'long digging legs under an upright burrowing swift with a dark crescent mask',
+});
+
+export default {
+  provenance: provenance('content/families/twillow/brief.ts', 'P14', 1),
+  arts: [twillow, tundrillow, trancillow, twyrmillow, typhillow, torrillow, taupillow],
+} satisfies FormArtModule;
