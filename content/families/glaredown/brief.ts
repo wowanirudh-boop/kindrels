@@ -20,13 +20,13 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     normal: 'a plain rounded feathered body, soft wedges',
-    psychic: 'symmetrical rippling plume fan with circle-banded shimmer, round hypnotic eyes',
+    psychic: 'rippling S-curved plumes like heat-haze waves, round hypnotic eyes',
   },
-  hook: 'a raised fan of violet mirage plumes banded with pale-gold shimmer',
+  hook: 'wavy violet mirage plumes with pale-gold shimmer streaks, streaming back and down from the wings and tail',
   anchors: [
-    'long rose neck and small round head',
+    'big egg-shaped rose body on a very long thin bare neck, small flat head with a broad flat beak',
     'big round violet eyes',
-    'strong plum legs with two-toed clawed feet',
+    'feathered thighs over long bare plum shanks, two-toed feet with a big toe claw',
   ],
   eyes: 'wide (big, round, hypnotic), two, violet-magenta irises',
   stages: [
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal', 'psychic'],
-      change: 'base: a downy young ratite with a big head, short neck and a small three-plume fan',
+      change: 'base: a young ratite with a folded wing and three short wavy plumes streaming back from the rump',
       anatomy: ['legs', 'tail', 'claws', 'beak'],
     },
     {
@@ -49,14 +49,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'psychic'],
       change:
-        'tall and striding on heavy clawed legs, a long neck; the plume grows into a wide fan of iridescent mirage plumes',
+        'mid-stride on heavy clawed legs; the wings half-raise in display and stream longer wavy mirage plumes (new: display wing plumes)',
       anatomy: ['legs', 'tail', 'claws', 'beak'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Beaconbill (upright bird); keep the long neck, two-toed legs and plume fan as the read.',
+    'Roster: Beaconbill (upright bird); keep the long neck, two-toed legs and streaming wavy plumes as the read.',
     'Archetypes avoided: a two- or three-headed running bird; a peacock with eye-spotted train; a fire-maned galloping horse.',
-    'Single head only; the plumes carry wavy shimmer bands, never eyespots.',
+    'Single head only; no upright tail fan (turkey/peacock read): the plumes stream backwards and down; never eyespots.',
   ],
   nameNotes:
     'Slot sw-x2-06. Glare (desert glare, a hypnotic stare) + down (soft chick feathers); glare + stride (a long-legged runner). Shared morpheme: "glare".',

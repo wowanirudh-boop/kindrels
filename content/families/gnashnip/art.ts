@@ -46,15 +46,23 @@ const palp = (pts: P[], t: number) => {
   return [...jointLeg('base', pts, t), sub(el('accent', f[0] + 2, f[1] - 2, t * 1.1, t * 0.8), 0.45)];
 };
 
-/** A walking leg: coxa, a high knee, shin and a dark tarsus (far legs are all umber). */
+/** A walking leg (coxa, femur, patella, tibia): knee caps and seams at every joint, a dark tarsus. */
 const leg = (fill: 'base' | 'second', pts: P[], t: number) => [
-  ...jointLeg(fill, pts.slice(0, 3), t, { knees: fill === 'base' }),
-  sub(ca('second', ...(pts[2] as P), ...(pts[3] as P), Math.max(5, t * 0.8), 5), 0.45),
+  ...jointLeg(fill, pts.slice(0, -1), t, { knees: true }),
+  sub(ca('second', ...(pts[pts.length - 2] as P), ...(pts[pts.length - 1] as P), Math.max(5, t * 0.8), 5), 0.45),
 ];
 
 /** Hair on a leg segment: a small bristle tuft. */
-const bristle = (x: number, y: number, tx: number, ty: number) =>
-  sub(tuft('second', [x, y], [tx, ty], 3, 14), 0.45);
+const bristle = (x: number, y: number, tx: number, ty: number, w = 14) =>
+  sub(tuft('second', [x, y], [tx, ty], 3, w), 0.45);
+
+/** The head: a cephalothorax plate with a seam, a dark eye mound on top and a hair fringe. */
+const head = (x: number, y: number, rx: number, ry: number, rot: number) => [
+  el('base', x, y, rx, ry, rot),
+  sub(el('base', x + 2, y - ry * 0.45, rx * 0.86, ry * 0.55, rot), 0.45),
+  sub(el('second', x + 10, y - ry * 0.88, 15, 10, rot), 0.45),
+  sub(tuft('base', [x - rx * 0.5, y + ry * 0.8], [x - rx * 0.7, y + ry * 1.3], 3, 20), 0.45),
+];
 
 const gnashnip = form({
   id: 'gnashnip',
@@ -68,26 +76,8 @@ const gnashnip = form({
       'legsF',
       'legBF',
       1,
-      ...leg(
-        'second',
-        [
-          [-36, -64],
-          [-64, -138],
-          [-92, -44],
-          [-100, -5],
-        ],
-        5.5,
-      ),
-      ...leg(
-        'second',
-        [
-          [-4, -66],
-          [8, -140],
-          [34, -46],
-          [44, -5],
-        ],
-        5.5,
-      ),
+      ...leg('second', [[-30, -62], [-52, -130], [-76, -94], [-92, -36], [-98, -6]], 6),
+      ...leg('second', [[-4, -64], [6, -136], [26, -98], [40, -36], [46, -6]], 6),
     ),
     px(
       'body',
@@ -102,72 +92,27 @@ const gnashnip = form({
       'legs',
       'legBN',
       3,
-      ...leg(
-        'base',
-        [
-          [-42, -58],
-          [-80, -126],
-          [-104, -40],
-          [-112, -5],
-        ],
-        6.5,
-      ),
-      ...leg(
-        'base',
-        [
-          [-18, -60],
-          [-34, -142],
-          [-50, -42],
-          [-54, -5],
-        ],
-        6.5,
-      ),
-      ...leg(
-        'base',
-        [
-          [4, -62],
-          [28, -132],
-          [58, -44],
-          [68, -5],
-        ],
-        6.5,
-      ),
+      ...leg('base', [[-42, -56], [-78, -122], [-98, -86], [-110, -34], [-114, -6]], 7),
+      bristle(-88, -104, -98, -96, 12),
+      ...leg('base', [[-18, -58], [-30, -138], [-40, -98], [-52, -36], [-56, -6]], 7),
+      bristle(-34, -118, -46, -116, 12),
+      ...leg('base', [[6, -60], [28, -130], [46, -94], [64, -36], [72, -6]], 7),
+      bristle(38, -112, 30, -98, 12),
     ),
-    px(
-      'head',
-      'head',
-      4,
-      hair,
-      el('base', 0, -74, 32, 30, -4),
-      sub(el('second', 12, -98, 18, 11, -6), 0.45),
-      sub(tuft('base', [-14, -48], [-22, -32], 3, 20), 0.45),
-    ),
-    px(
-      'palps',
-      'armN',
-      5,
-      {},
-      ...palp(
-        [
-          [24, -58],
-          [66, -46],
-          [90, -6],
-        ],
-        7.5,
-      ),
-    ),
-    px('jaws', 'jaw', 6, { role: 'hook' }, ...jaw(16, -88, 90, 15, -8), ...jaw(20, -66, 86, 15, 12)),
+    px('head', 'head', 4, hair, ...head(2, -80, 34, 30, -4)),
+    px('palps', 'armN', 5, {}, ...palp([[22, -56], [60, -46], [82, -26], [92, -8]], 7)),
+    px('jaws', 'jaw', 6, { role: 'hook' }, ...jaw(18, -80, 90, 14, -6), ...jaw(22, -60, 86, 14, 12)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [6, -102],
-      [22, -104],
+      [6, -110],
+      [22, -111],
     ],
     size: 18,
     iris: 'accent',
   },
-  head: [0, -74],
+  head: [2, -80],
   mouth: [96, -80],
   center: [-30, -62],
   motion: motion('breathe', 'pounce', 0.6, 0.025),
@@ -188,115 +133,63 @@ const gnashfang = form({
       'legsF',
       'legBF',
       1,
-      ...leg(
-        'second',
-        [
-          [-36, -82],
-          [-76, -146],
-          [-104, -50],
-          [-110, -5],
-        ],
-        6,
-      ),
-      ...leg(
-        'second',
-        [
-          [2, -94],
-          [26, -154],
-          [50, -56],
-          [60, -5],
-        ],
-        6,
-      ),
+      ...leg('second', [[-36, -84], [-70, -150], [-90, -110], [-100, -40], [-104, -6]], 6.5),
+      ...leg('second', [[6, -112], [12, -176], [38, -196], [62, -194], [74, -184]], 6.5),
     ),
     px(
       'body',
       'body',
       2,
-      { ...hair, marking: { kind: 'bands', fill: 'second', n: 5, size: 0.1, angle: 70 } },
-      el('base', -60, -80, 50, 30, -22),
-      sub(tuft('base', [-100, -60], [-114, -52], 3, 22), 0.45),
-      sub(tuft('base', [-76, -110], [-86, -124], 3, 22), 0.45),
+      { ...hair, marking: { kind: 'bands', fill: 'second', n: 5, size: 0.1, angle: 60 } },
+      el('base', -62, -76, 52, 30, -26),
+      sub(tuft('base', [-104, -52], [-120, -44], 3, 22), 0.45),
+      sub(tuft('base', [-70, -108], [-76, -124], 3, 22), 0.45),
     ),
     pc(
       'legs',
       'legBN',
       3,
-      ...leg(
-        'base',
-        [
-          [-42, -72],
-          [-90, -112],
-          [-90, -38],
-          [-100, -5],
-        ],
-        7.5,
-      ),
-      bristle(-70, -96, -80, -82),
-      ...leg(
-        'base',
-        [
-          [-14, -80],
-          [-34, -150],
-          [-44, -52],
-          [-50, -5],
-        ],
-        7.5,
-      ),
-      bristle(-28, -116, -44, -108),
-      ...leg(
-        'base',
-        [
-          [10, -86],
-          [44, -136],
-          [64, -52],
-          [80, -5],
-        ],
-        7.5,
-      ),
-      bristle(30, -114, 20, -98),
-      bristle(56, -90, 44, -84),
+      ...leg('base', [[-50, -70], [-94, -112], [-108, -74], [-114, -32], [-118, -6]], 8),
+      bristle(-84, -104, -94, -92),
+      ...leg('base', [[-24, -82], [-46, -146], [-66, -104], [-82, -40], [-88, -6]], 8),
+      bristle(-42, -126, -56, -122),
+      ...leg('base', [[-2, -98], [8, -152], [28, -112], [42, -40], [50, -6]], 8),
+      bristle(20, -132, 8, -122),
+      bristle(36, -78, 24, -72),
     ),
-    px(
-      'head',
-      'head',
-      4,
-      hair,
-      el('base', 12, -108, 34, 34, -10),
-      sub(el('second', 20, -138, 18, 11, -10), 0.45),
-      sub(tuft('base', [-8, -80], [-16, -64], 3, 22), 0.45),
-    ),
-    px(
-      'palps',
-      'armN',
+    px('head', 'head', 4, hair, ...head(16, -126, 36, 32, -22)),
+    pc(
+      'legsL',
+      'armF',
       5,
-      {},
-      ...palp(
-        [
-          [34, -82],
-          [74, -70],
-          [98, -6],
-        ],
-        8.5,
-      ),
+      ...leg('base', [[22, -118], [36, -184], [62, -206], [88, -200], [100, -188]], 8),
+      bristle(48, -196, 46, -212),
     ),
-    px('jaws', 'jaw', 6, { role: 'hook' }, ...jaw(24, -120, 90, 14, 20), ...jaw(26, -80, 88, 14, -20)),
+    px('palps', 'armN', 6, {}, ...palp([[40, -110], [78, -146], [100, -168], [118, -150]], 8)),
+    px(
+      'jaws',
+      'jaw',
+      7,
+      { role: 'hook' },
+      ...jaw(30, -128, 90, 14, 16),
+      ...jaw(32, -98, 88, 14, -22),
+    ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [12, -142],
-      [28, -145],
+      [20, -158],
+      [36, -162],
     ],
     size: 18,
     iris: 'accent',
   },
-  head: [12, -108],
-  mouth: [110, -104],
-  center: [-30, -90],
+  head: [16, -126],
+  mouth: [110, -112],
+  center: [-30, -100],
   motion: motion('breathe', 'lunge', 0.7, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'enormous crossed pincer jaws, tipped in umber, on a striding sun-spider',
+  hook: 'enormous crossed pincer jaws, tipped in umber, on a sun-spider rearing in threat',
   batch: 'P05',
 });
 
