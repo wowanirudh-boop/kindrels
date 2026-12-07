@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion: 'sways from its roots; strikes with a mitten leaf',
   typeLogic:
     'Ice: a frost-proof summit plant, silver-furred and frost-tipped. Light: it keeps a warm golden glow at its heart, which blooms into a glowing flower spike like a candle flame.',
-  palette: { base: '#C8E0D8', second: '#4F7A6E', accent: '#F4C23E', extra: '#F7FBFF' },
+  palette: { base: '#C8E0D8', second: '#6B837A', accent: '#F4C23E', extra: '#F7FBFF' },
   typeCueSlot: 'base',
   shapeCues: {
     ice: 'pale frosted-mint furred leaves with white frost tips',
@@ -25,10 +25,11 @@ export const brief: FamilyBrief = {
   hook: 'the rosette of silver-furred mitten leaves, two of them held out as hands',
   anchors: [
     'frosted-mint furred mitten leaves with a thumb lobe and a white frost tip',
-    'deep green heart and root feet with rootlets',
+    'dark sage-grey leaf undersides and rim, and root feet with rootlets',
+    'a stout furred body under the rosette, with the face on the body',
     'golden glow at the crown',
   ],
-  eyes: 'round, gentle eyes with a deep green iris, low in the rosette heart',
+  eyes: 'round, gentle eyes with a sage-grey iris, on the furred body under the rosette',
   stages: [
     {
       formId: formId('mittenbud'),
@@ -38,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'light'],
       change:
-        'base: a small rosette of furred mitten leaves around a round heart with a face, two leaves held out as hands, root feet and a small glowing gold bud on top',
+        'base: a stout furred body with the face, crowned by a rosette of furred leaves (dark sage undersides, silver tips), two mitten leaves held out as hands, root feet and a small glowing gold bud on top',
       anatomy: ['roots', 'legs', 'hands'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'light'],
       change:
-        'grows tall on a trunk of stacked furred leaves, and the bud opens into a glowing golden flower spike',
+        'grows tall on a trunk shingled with old leaves, and the bud opens into a tall, glowing golden candle spike',
       anatomy: ['roots', 'legs', 'hands'],
     },
   ],

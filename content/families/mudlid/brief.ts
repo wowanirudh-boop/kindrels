@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   motion: 'still, breathing idle; pounce attack out of the burrow',
   typeLogic:
     'Terra: a burrower that lives in the soil, wears a soil crust on its back and plugs its hole with an earthen disc. Bug: an eight-legged spider with fangs and a cluster of eyes.',
-  palette: { base: '#B07A45', second: '#5C3D26', accent: '#E8D6A8', extra: '#7FA046' },
+  palette: { base: '#B07A45', second: '#5C3D26', accent: '#C9BDA4', extra: '#7FA046' },
   typeCueSlot: 'second',
   shapeCues: {
     terra: 'a crust of soil with earth clods on the back and a flat earthen plug disc',

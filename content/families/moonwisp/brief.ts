@@ -20,16 +20,17 @@ export const brief: FamilyBrief = {
   palette: { base: '#A9B4E0', second: '#EEF0FB', accent: '#FFE28A', extra: '#4B4A8E' },
   typeCueSlot: 'second',
   shapeCues: {
-    ghost: 'pale mist tatters instead of feet and a tail tip, a hovering crouch, and two huge glowing moon eyes',
+    ghost:
+      'pale mist tatters instead of feet and a tail tip, a hovering crouch, and two huge glowing moon eyes',
   },
-  hook: 'twin enormous moon eyes ringed in glow',
+  hook: 'twin enormous glowing moon eyes ringed in moon-white halos',
   anchors: [
     'pale periwinkle fur with a moon-white face disc',
     'large bat-like ears with indigo insides',
     'long fingers ending in round disc pads',
     'a long thin tail ending in a wisp',
   ],
-  eyes: 'huge round moon eyes with a gold iris, each in a pale gold glow ring',
+  eyes: 'huge glowing moon eyes (dark orbs with a gold glowing core), each ringed by a moon-white halo of face fur',
   stages: [
     {
       formId: formId('moonwisp'),
@@ -38,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ghost'],
-      change: 'single legendary form: an upright furred tarsier with moon eyes, hovering on mist-tattered legs',
+      change:
+        'single legendary form: an upright furred tarsier with moon eyes, hovering on mist-tattered legs',
       anatomy: ['legs', 'jaws', 'hands', 'tail', 'floating'],
     },
   ],

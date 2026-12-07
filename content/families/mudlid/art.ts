@@ -17,47 +17,65 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'mudlid';
-/** Ochre clay, dark umber soil and far legs, pale carved stone, moss green. */
-const palette = { base: '#B07A45', second: '#5C3D26', accent: '#E8D6A8', extra: '#7FA046' };
+/** Ochre clay, dark umber soil and far legs, grey sandstone seal, moss green. */
+const palette = { base: '#B07A45', second: '#5C3D26', accent: '#C9BDA4', extra: '#7FA046' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v);
 const fur = { surface: 'fur' } as const;
 
-/** A point on the disc face: polar (a degrees, r) squashed to a 3/4 view and tilted back. */
-const face = (cx: number, cy: number, a: number, r: number): XY => {
-  const t = (a * Math.PI) / 180;
-  const x = Math.cos(t) * r * 0.6;
-  const y = Math.sin(t) * r;
+/** A point on the disc face, local (u, v), squashed to a 3/4 view and tilted back. */
+const face = (cx: number, cy: number, u: number, v: number): XY => {
+  const x = u * 0.6;
   const c = Math.cos(0.2);
   const s = Math.sin(0.2);
-  return [r1(cx + x * c - y * s), r1(cy + x * s + y * c)];
+  return [r1(cx + x * c - v * s), r1(cy + x * s + v * c)];
 };
-const ring = (fill: 'base' | 'accent' | 'second', cx: number, cy: number, r: number, step = 0) => {
-  const pts: number[] = [];
-  const n = step ? 32 : 16;
-  for (let i = 0; i < n; i++) pts.push(...face(cx, cy, (i * 360) / n, step && i % 4 < 2 ? r : r - step));
-  return po(fill, ...pts);
+const polar = (cx: number, cy: number, a: number, r: number) =>
+  face(cx, cy, Math.cos((a * Math.PI) / 180) * r, Math.sin((a * Math.PI) / 180) * r);
+
+/** A carved stepped square (each corner cut in a step), half-size h, step st. */
+const stepSq = (fill: 'accent' | 'second', cx: number, cy: number, h: number, st: number) => {
+  const q = h - st;
+  const uv = [
+    [-q, -h],
+    [q, -h],
+    [q, -q],
+    [h, -q],
+    [h, q],
+    [q, q],
+    [q, h],
+    [-q, h],
+    [-q, q],
+    [-h, q],
+    [-h, -q],
+    [-q, -q],
+  ];
+  return sub(po(fill, ...uv.flatMap(([u, v]) => face(cx, cy, u as number, v as number))), 0.55);
 };
 
 /**
- * The seal disc closing the abdomen: ridged (1), with a pale carved glyph ring (2), or a stepped
- * seal grown over with moss (3).
+ * The seal disc: the cut-off end of the abdomen, a sandstone plug carved with stepped squares;
+ * a second stepped square and glyph notches (2); a stepped rim grown over with moss (3).
  */
 function seal(cx: number, cy: number, R: number, lvl: number) {
-  const out = [ring('base', cx, cy, R, lvl === 3 ? R * 0.14 : 0)];
-  if (lvl >= 2) out.push(sub(ring('accent', cx, cy, R * 0.74), 0.5), sub(ring('base', cx, cy, R * 0.5), 0.5));
-  for (let i = 0; i < (lvl >= 2 ? 8 : 6); i++) {
-    const a = i * (lvl >= 2 ? 45 : 60) + 15;
-    const p = face(cx, cy, a, lvl >= 2 ? R * 0.5 : R * 0.3);
-    const q = face(cx, cy, a, lvl >= 2 ? R * 0.74 : R * 0.92);
-    out.push(lw(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`, 0.7));
+  const rim: number[] = [];
+  const n = lvl === 3 ? 24 : 18;
+  for (let i = 0; i < n; i++) rim.push(...polar(cx, cy, (i * 360) / n, lvl === 3 && i % 2 ? R * 0.9 : R));
+  const out = [po('accent', ...rim), stepSq('accent', cx, cy, R * 0.62, R * 0.18)];
+  if (lvl >= 2) {
+    out.push(stepSq('accent', cx, cy, R * 0.38, R * 0.12));
+    for (const a of [0, 90, 180, 270]) {
+      const p = polar(cx, cy, a + 45, R * 0.66);
+      const q = polar(cx, cy, a + 45, R * 0.9);
+      out.push(lw(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`, 0.8));
+    }
   }
-  out.push(sub(ring('second', cx, cy, R * (lvl >= 2 ? 0.2 : 0.26)), 0.5));
+  out.push(stepSq('second', cx, cy, R * 0.16, R * 0.06));
   if (lvl === 3) {
-    const [mx, my] = face(cx, cy, -100, R * 0.92);
+    const [mx, my] = polar(cx, cy, -100, R * 0.92);
     out.push(
       tuft('extra', [mx + 6, my + 8], [mx + 2, my - 18], 4, 40),
-      tuft('extra', face(cx, cy, 160, R * 0.8), face(cx, cy, 160, R * 1.2), 3, 28),
+      tuft('extra', polar(cx, cy, 160, R * 0.8), polar(cx, cy, 160, R * 1.2), 3, 28),
     );
   }
   return out;
@@ -82,7 +100,7 @@ interface Spider {
 
 function spider(o: Spider) {
   const [ax, ay, arx, ary] = o.ab;
-  const dx = ax - arx * 0.9;
+  const dx = ax - arx * 1.08;
   const dy = ay - 4;
   return form({
     batch: 'P09',
@@ -127,6 +145,9 @@ function spider(o: Spider) {
         2,
         { ...fur, belly: { fill: 'second', depth: 0.25 } },
         el('base', ax, ay, arx, ary, -8),
+        ca('base', ax - arx * 0.3, ay - 2, dx + 4, dy, ary * 0.86, o.disc * 0.66),
+        tuft('base', polar(dx, dy, -80, o.disc * 0.9), polar(dx, dy, -80, o.disc * 1.18), 3, 24),
+        tuft('base', polar(dx, dy, 95, o.disc * 0.9), polar(dx, dy, 95, o.disc * 1.16), 3, 24),
         sub(el('second', ax + 6, ay - ary * 0.78, arx * 0.62, ary * 0.3, -8), 0.5),
         sub(ci('second', ax + arx * 0.5, ay - ary * 0.92, 9), 0.5),
         sub(ci('second', ax - arx * 0.15, ay - ary * 1.04, 8), 0.5),
