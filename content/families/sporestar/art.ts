@@ -1,196 +1,162 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, el, form, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
-type P = [number, number];
+type XY = [number, number];
 const family = 'sporestar';
+const batch = 'T23d';
+/** Ochre body and legs, pale cream dapples and belly, moss-green tubercles, umber saddle and knees. */
 const palette = { base: '#B98A4E', second: '#EFDDBC', accent: '#6E9B3A', extra: '#5E3D26' };
-const rd = (v: number) => Math.round(v);
-
-/** A tapering arched blade from base a to tip t, `w` wide at the base, bulging by `k` towards +n. */
-const blade = (f: 'base' | 'second', a: P, t: P, w: number, k: number, end = 1): Prim => {
-  const tt: P = [a[0] + (t[0] - a[0]) * end, a[1] + (t[1] - a[1]) * end];
-  const l = Math.hypot(t[0] - a[0], t[1] - a[1]);
-  const o = t[0] < a[0] ? -1 : 1;
-  const [nx, ny] = [(o * (t[1] - a[1])) / l, (-o * (t[0] - a[0])) / l];
-  const mx = (a[0] + tt[0]) / 2;
-  const my = (a[1] + tt[1]) / 2;
-  const h = w / 2;
-  const tip = end < 1 ? `L${rd(tt[0] - nx * h * 0.5)} ${rd(tt[1] - ny * h * 0.5)}` : '';
-  return pa(
-    f,
-    `M${rd(a[0] + nx * h)} ${rd(a[1] + ny * h)}Q${rd(mx + nx * (h + k))} ${rd(my + ny * (h + k))} ${rd(tt[0])} ${rd(tt[1])}${tip}Q${rd(mx + nx * (k * 0.5 - h * 0.6))} ${rd(my + ny * (k * 0.5 - h * 0.6))} ${rd(a[0] - nx * h)} ${rd(a[1] - ny * h)}Z`,
-  );
-};
 
 /**
- * One split ray (a leg): a thick ochre blade arching from the cup to a point on the ground, its
- * pale inner layer cracked into plates along the upper half.
+ * A harvestman leg: from the body (`a`) up to a high knee (`k`), down to the foot (`f`), with a
+ * dark knee joint and a short tarsus lying along the ground (or curling, when the leg is raised).
+ * `t` is the femur radius; the leg tapers to the tip.
  */
-const ray = (a: P, t: P, w: number, k: number, inner = true): Prim[] => {
-  const out: Prim[] = [blade('base', a, t, w, k)];
-  if (inner) {
-    out.push(sub(blade('second', a, t, w * 0.62, k + w * 0.12, 0.7), 0.4));
-    for (const f of [0.34, 0.52]) {
-      const c: P = [a[0] + (t[0] - a[0]) * f, a[1] + (t[1] - a[1]) * f];
-      const l = Math.hypot(t[0] - a[0], t[1] - a[1]);
-      const o = t[0] < a[0] ? -1 : 1;
-      const [nx, ny] = [(o * (t[1] - a[1])) / l, (-o * (t[0] - a[0])) / l];
-      out.push(
-        lw(
-          `M${rd(c[0] + nx * (k * 0.4 - w * 0.06))} ${rd(c[1] + ny * (k * 0.4 - w * 0.06))}l${rd(nx * w * 0.22)} ${rd(ny * w * 0.22)}`,
-          0.55,
-        ),
-      );
-    }
-  }
-  return out;
-};
+function leg(a: XY, k: XY, f: XY, t: number, tarsus: XY): Prim[] {
+  return [
+    ca('base', a[0], a[1], k[0], k[1], t, t * 0.9),
+    ca('base', k[0], k[1], f[0], f[1], t * 0.9, t * 0.8),
+    ca('base', f[0], f[1], tarsus[0], tarsus[1], t * 0.8, t * 0.8),
+    sub(ci('extra', k[0], k[1], t), 0.45),
+  ];
+}
 
-const rays = (d: number[], inner: boolean): Prim[] => {
-  const out: Prim[] = [];
-  for (let i = 0; i < d.length; i += 6)
-    out.push(
-      ...ray([d[i], d[i + 1]] as P, [d[i + 2], d[i + 3]] as P, d[i + 4] as number, d[i + 5] as number, inner),
-    );
-  return out;
-};
+/** A moss tubercle cluster on the back: a green tuft (grass) rooted in the hide. */
+const moss = (base: XY, tip: XY, n: number, w: number) => sub(tuft('accent', base, tip, n, w), 0.45);
 
-/** The spore sac: a papery puffball with a pleated collar line, a beaked pore with a fringed mouth. */
-const sac = (x: number, y: number, rx: number, ry: number): Prim[] => [
-  el('base', x, y, rx, ry),
-  lw(
-    `M${rd(x - rx * 0.55)} ${rd(y - ry * 0.6)}Q${rd(x - rx * 0.2)} ${rd(y - ry * 0.95)} ${rd(x + rx * 0.1)} ${rd(y - ry * 0.98)}`,
-    0.5,
-  ),
-];
-
-/** The pore: a pointed beak ringed by a darker zone, with a pale fringed mouth (it puffs spores in motion). */
-const pore = (x: number, y: number, s: number): Prim[] => [
-  lf('base', x, y + 10 * s, x + 2 * s, y - 24 * s, 30 * s, 2),
-  sub(tuft('second', [x + 1 * s, y - 16 * s], [x + 2 * s, y - 30 * s], 4, 18 * s), 0.4),
-];
+/**
+ * The body: one fused, flat-bottomed dome (a harvestman has no waist) with a seam above the belly.
+ */
+function body(cx: number, cy: number, rx: number, ry: number): Prim[] {
+  const R = (v: number) => Math.round(v * 10) / 10;
+  return [
+    pa(
+      'base',
+      `M${R(cx - rx)} ${R(cy + ry * 0.35)}C${R(cx - rx)} ${R(cy - ry * 1.1)} ${R(cx + rx)} ${R(cy - ry * 1.1)} ${R(cx + rx)} ${R(cy + ry * 0.35)}Q${R(cx)} ${R(cy + ry * 0.75)} ${R(cx - rx)} ${R(cy + ry * 0.35)}Z`,
+    ),
+    lw(`M${R(cx - rx * 0.7)} ${R(cy - ry * 0.05)}Q${R(cx)} ${R(cy + ry * 0.15)} ${R(cx + rx * 0.7)} ${R(cy - ry * 0.05)}`, 0.6),
+  ];
+}
 
 const sporestar = form({
   id: 'sporestar',
   family,
-  plan: 'fungus',
+  plan: 'arachnid',
   cls: 'xs',
   palette,
+  surface: 'chitin',
   pieces: [
-    pc('raysF', 'legBF', 1, ...rays([18, -104, 64, -1, 34, 18, -18, -104, -60, -1, 34, 18], false)),
-    px('cup', 'root', 2, {}, el('base', 0, -104, 56, 16), lw('M-46 -98Q0 -88 46 -98', 0.6)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([36, -70], [66, -148], [88, -14], 7, [100, -9]),
+      ...leg([14, -80], [18, -156], [28, -14], 7, [40, -9]),
+      ...leg([-14, -80], [-20, -156], [-30, -14], 7, [-42, -9]),
+      ...leg([-36, -70], [-66, -148], [-88, -14], 7, [-100, -9]),
+    ),
     px(
-      'sac',
+      'body',
       'body',
       3,
-      {
-        surface: 'matte',
-        marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.09, seed: 3, area: [0, 0, 1, 0.6] },
-      },
-      ...sac(0, -138, 50, 42),
+      { belly: { fill: 'second', depth: 0.3 }, marking: { kind: 'dapples', fill: 'second', n: 5, size: 0.14, seed: 2 } },
+      ...body(0, -66, 58, 38),
+      moss([-30, -92], [-38, -120], 3, 24),
+      moss([-2, -98], [-4, -124], 3, 22),
     ),
-    px('pore', 'crest', 4, { role: 'feature' }, ...pore(4, -176, 1)),
+    pc('palps', 'head', 4, ca('base', 46, -58, 62, -40, 7, 6.5), sub(ca('extra', 62, -40, 66, -26, 6.5, 6), 0.45)),
     px(
-      'rays',
-      'legFN',
+      'legs',
+      'legBN',
       5,
       { role: 'hook' },
-      ...rays([36, -100, 98, -1, 46, 34, -36, -100, -96, -1, 46, 34, 4, -96, 12, -1, 54, 4], true),
+      ...leg([44, -58], [80, -140], [100, -12], 7.5, [114, -7]),
+      ...leg([30, -70], [42, -150], [56, -12], 7.5, [70, -7]),
+      ...leg([-30, -70], [-44, -150], [-58, -12], 7.5, [-72, -7]),
+      ...leg([-44, -58], [-80, -140], [-100, -12], 7.5, [-114, -7]),
     ),
+    pc('turret', 'head', 6, el('base', 24, -104, 22, 17), sub(el('extra', 24, -91, 20, 6), 0.4)),
   ],
   eyes: {
-    style: 'round',
+    style: 'bead',
     at: [
-      [22, -142],
-      [42, -140],
+      [17, -108],
+      [34, -108],
     ],
-    size: 22,
+    size: 20,
     iris: 'extra',
   },
-  head: [24, -140],
-  mouth: [36, -122],
-  center: [0, -120],
-  motion: motion('bob', 'slam', 0.45, 0.03),
+  head: [24, -104],
+  mouth: [62, -40],
+  center: [0, -66],
+  k: 0.9,
+  motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs'],
-  hook: 'a puffball sac standing on split star rays, its beaked pore puffing spores',
-  batch: 'pilot-b',
+  hook: 'a round ochre body slung low between eight legs arched high like the split rays of an earthstar, eyes on a turret',
+  batch,
 });
-
-/** A flat-bottomed soil lump with a moss cap. */
-const lump = (x: number, w: number, h: number): Prim[] => [
-  pa('extra', `M${x - w} 0Q${x - w * 0.9} ${-h} ${x} ${-h}Q${x + w * 0.9} ${-h} ${x + w} 0Z`),
-  sub(tuft('accent', [x - 2, -h + 4], [x + 2, -h - 12], 3, w * 1.1), 0.4),
-];
 
 const sporegrove = form({
   id: 'sporegrove',
   family,
-  plan: 'fungus',
+  plan: 'arachnid',
   cls: 's',
   palette,
+  surface: 'chitin',
   pieces: [
-    px('lumps', 'tail1', 0, { role: 'feature' }, ...lump(-6, 40, 24)),
     pc(
-      'raysF',
+      'legsF',
       'legBF',
       1,
-      ...rays([24, -114, 84, -1, 34, 20, -6, -116, -22, -1, 32, 8, -30, -114, -98, -36, 34, 22], false),
+      ...leg([38, -134], [80, -236], [132, -232], 8.5, [146, -216]),
+      ...leg([14, -144], [24, -240], [44, -14], 8.5, [58, -9]),
+      ...leg([-14, -144], [-30, -240], [-40, -14], 8.5, [-54, -9]),
+      ...leg([-38, -134], [-86, -224], [-116, -14], 8.5, [-130, -9]),
     ),
     px(
-      'cup',
-      'root',
-      2,
-      {},
-      el('base', 4, -112, 62, 18, -6),
-      sub(tuft('accent', [-42, -118], [-58, -144], 4, 40), 0.4),
-      sub(tuft('accent', [10, -128], [8, -150], 4, 36), 0.4),
-      sub(tuft('accent', [54, -122], [70, -144], 4, 36), 0.4),
-    ),
-    px(
-      'sac',
+      'body',
       'body',
       3,
-      {
-        surface: 'matte',
-
-        marking: { kind: 'dapples', fill: 'second', n: 8, size: 0.08, seed: 5, area: [0, 0, 1, 0.6] },
-      },
-      ...sac(8, -150, 54, 46),
+      { belly: { fill: 'second', depth: 0.3 }, marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.14, seed: 5 } },
+      ...body(0, -128, 66, 42),
+      moss([-36, -158], [-48, -192], 3, 30),
+      moss([-4, -166], [-6, -198], 3, 28),
+      moss([-62, -136], [-88, -150], 3, 22),
     ),
-    px('pore', 'crest', 4, { role: 'feature' }, ...pore(14, -194, 1.2)),
+    pc('palps', 'head', 4, ca('base', 52, -118, 74, -98, 8.5, 8), sub(ca('extra', 74, -98, 80, -82, 8, 7.5), 0.45)),
     px(
-      'rays',
-      'legFN',
+      'legs',
+      'legBN',
       5,
       { role: 'hook' },
-      ...rays(
-        [
-          40, -108, 116, -42, 44, 30, 16, -104, 52, -1, 50, 6, -18, -106, -52, -1, 48, 8, -42, -110, -112, -1,
-          46, 34,
-        ],
-        true,
-      ),
+      ...leg([46, -120], [96, -224], [152, -196], 9, [162, -176]),
+      ...leg([30, -134], [58, -232], [96, -12], 9, [112, -7]),
+      ...leg([-30, -134], [-52, -236], [-74, -12], 9, [-90, -7]),
+      ...leg([-46, -120], [-106, -212], [-140, -12], 9, [-156, -7]),
     ),
+    pc('turret', 'head', 6, el('base', 28, -172, 27, 21), sub(el('extra', 28, -156, 25, 7.5), 0.4)),
   ],
   eyes: {
-    style: 'round',
+    style: 'bead',
     at: [
-      [32, -154],
-      [54, -152],
+      [19, -177],
+      [40, -177],
     ],
-    size: 23,
+    size: 25,
     iris: 'extra',
   },
-  head: [34, -152],
-  mouth: [46, -134],
-  center: [0, -130],
-  motion: motion('bob', 'slam', 0.4, 0.03),
+  head: [28, -172],
+  mouth: [80, -82],
+  center: [0, -128],
+  k: 0.74,
+  dx: -2,
+  motion: motion('bob', 'pounce', 0.5, 0.035),
   anatomy: ['legs'],
-  hook: 'more split rays, one lifted mid-stride; a mossy rim and soil mounds at its feet; a bigger spore puff',
-  batch: 'pilot-b',
+  hook: 'raised high on stilt legs mid-stride, the long feeler legs lifted forward, moss tufts thick on its back',
+  batch,
 });
 
 export default {
-  provenance: provenance('content/families/sporestar/brief.ts', 'pilot-b', 1),
+  provenance: provenance('content/families/sporestar/brief.ts', 'T23d', 2),
   arts: [sporestar, sporegrove],
 } satisfies FormArtModule;

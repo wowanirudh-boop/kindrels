@@ -65,8 +65,8 @@ function trunk(c: Crawl): ArtPiece[] {
     }
     const hip = f.L(0, r * 0.6);
     if (i >= c.held) {
-      const k = f.L(r * 0.5, r + 16);
-      held.push(...leg('base', [hip, k, f.L(r * 1.3, r + 30)], 5.6));
+      const k = f.L(r * 0.5, r + 22);
+      held.push(...leg('base', [hip, k, f.L(r * 1.5, r + 40)], 6.4));
       return;
     }
     const s = i / Math.max(1, c.held - 1);
@@ -151,12 +151,14 @@ const sumpcrawl = form({
       [86, -72],
       [100, -70],
     ],
-    size: 19,
+    size: 20,
     iris: 'accent',
   },
   head: [84, -66],
   mouth: [110, -52],
   center: [-6, -58],
+  k: 0.9,
+  dx: -2,
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'violet gland bulbs on alternate dark-striped acid-green segments, over arched legs that splay fore and aft',
@@ -165,14 +167,14 @@ const sumpcrawl = form({
 /* ---------------------- stage 2: the front third reared, forcipules spread, glands swollen */
 
 const sp2: S3[] = [
-  [-86, -56, 17],
-  [-64, -50, 20],
+  [-84, -58, 17],
+  [-64, -52, 20],
   [-38, -49, 22],
   [-12, -51, 23],
   [12, -62, 23],
-  [26, -88, 22],
-  [32, -116, 21],
-  [38, -142, 20],
+  [26, -84, 23],
+  [32, -108, 23],
+  [40, -130, 22],
 ];
 
 const sumpmaw = form({
@@ -183,28 +185,30 @@ const sumpmaw = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('cerci', 'tail1', 0, ...tailLegs(sp2, ant(-108, -70, -128, -64), ant(-104, -84, -118, -104))),
-    ...trunk({ sp: sp2, back: 30, fore: 30, glands: [1, 3, 5, 7], drips: [3, 5], held: 5 }),
+    pc('cerci', 'tail1', 0, ...tailLegs(sp2, ant(-104, -66, -122, -58), ant(-100, -78, -114, -94))),
+    ...trunk({ sp: sp2, back: 22, fore: 30, glands: [1, 3, 5, 7], drips: [3], held: 5 }),
     px(
       'head',
       'head',
       6,
       { surface: 'chitin' },
-      ...head(58, -164, 1.25, 14, [ant(80, -182, 104, -192, 120, -180), ant(72, -184, 84, -208, 104, -220)], 26, true),
+      ...head(60, -152, 1.25, 14, [ant(82, -168, 106, -174, 126, -160), ant(74, -170, 94, -188, 118, -192)], 26, true),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [62, -172],
-      [78, -168],
+      [64, -160],
+      [80, -156],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [58, -164],
-  mouth: [92, -140],
+  head: [60, -152],
+  mouth: [94, -128],
   center: [-20, -56],
+  k: 0.9,
+  dx: 2,
   motion: motion('slither', 'strike', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'a striped centipede rearing its front third with violet forcipules spread, glands swollen and dripping',

@@ -134,7 +134,7 @@ const cuspecter = form({
   dx: 14,
   motion: motion('sway', 'strike', 0.4, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
-  hook: 'serrated steel-blade raptorial forelegs folded in a prayer guard under a triangular head',
+  hook: 'serrated steel-blade raptorial forelegs folded in the praying pose under a triangular head',
 });
 
 export default {

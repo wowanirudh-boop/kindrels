@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cymbolt/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['dragon', 'electric'],
         base: {
           hp: 42,
-          atk: 84,
-          def: 51,
+          atk: 83,
+          def: 37,
           spa: 57,
           spd: 42,
-          spe: 61,
+          spe: 76,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 30,
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Cymbastorm',
         types: ['dragon', 'electric'],
         base: {
-          hp: 63,
+          hp: 62,
           atk: 123,
-          def: 75,
-          spa: 84,
+          def: 55,
+          spa: 83,
           spd: 62,
-          spe: 90,
+          spe: 112,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 65,
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cymbolt:
-    'A storm drake that roosts on the tidal lighthouse: royal-blue scales, swept horns and triangular back plates, and bat-boned wing membranes veined with forked yellow lightning; the adult rears up under wide-spread wings with long swept horns and a lightning-webbed cheek frill.',
+    'A storm lizard that roosts on the tidal lighthouse: a teal frilled lizard with rib-wings like a gliding lizard; when a storm comes it flings open a round brass neck frill like a struck cymbal, rears up and runs on its hind legs with the rib-wings spread and lightning crackling in the webs.',
   cymbastorm:
-    'A long-necked drake rearing on its hind legs with wide wings. Lighthouse keepers say the lamp is never lit on nights a Cymbastorm spreads its wings over the gallery, because the sky lights the sea for it.',
+    'Rears up and runs on its hind legs with the forelegs held up. Lighthouse keepers say the lamp is never lit on nights a Cymbastorm spreads its wings over the gallery, because the sky lights the sea for it.',
 };

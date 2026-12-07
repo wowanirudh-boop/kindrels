@@ -1,20 +1,5 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  jointLeg,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import { ca, ci, claws, el, form, lf, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'bobspin';
 /** Glossy pond green, gold paddles and rim, aqua water, dark green antennae and seams. */
@@ -23,226 +8,194 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
- * A paddle leg from `root` to `tip`: a short jointed stalk, then a flat oval paddle `w` wide with
- * a rib, and a fringe of swimming hairs along its lower edge.
+ * The beetle is built in its own dorsal frame (x forward, y towards the viewer, z up) and seen a
+ * little from above: the lateral axis is foreshortened by `sq`, the view turned `ang` degrees,
+ * scaled by `s` and moved to (ox, oy). Seen from above, the wing-case seam, the pronotum and the
+ * six legs read as a beetle at once.
  */
-const paddle = (root: XY, tip: XY, w: number, hairs = true) => {
-  const dx = tip[0] - root[0];
-  const dy = tip[1] - root[1];
-  const l = Math.hypot(dx, dy);
-  const ang = r1((Math.atan2(dy, dx) * 180) / Math.PI);
-  const at = (t: number): XY => [r1(root[0] + dx * t), r1(root[1] + dy * t)];
-  const m = at(0.38);
-  const c = at(0.68);
-  const out = [
-    ca('second', root[0], root[1], m[0], m[1], 7, 6),
-    sub(el('second', c[0], c[1], r1(l * 0.36), r1(w / 2), ang), 0.5),
-    lw(`M${at(0.42)[0]} ${at(0.42)[1]}L${at(0.92)[0]} ${at(0.92)[1]}`, 0.6),
+interface View {
+  ang: number;
+  sq: number;
+  s: number;
+  ox: number;
+  oy: number;
+}
+function view(v: View) {
+  const a = (v.ang * Math.PI) / 180;
+  const P = (x: number, y: number, z = 0): XY => {
+    const X = x;
+    const Y = y * v.sq - z;
+    return [r1(v.ox + (X * Math.cos(a) - Y * Math.sin(a)) * v.s), r1(v.oy + (X * Math.sin(a) + Y * Math.cos(a)) * v.s)];
+  };
+  const k = (n: number) => Math.max(5, r1(n * v.s));
+  return {
+    P,
+    /** A dorsal-plane ellipse at height z. */
+    E: (f: PaletteSlot, x: number, y: number, z: number, rx: number, ry: number) =>
+      el(f, ...P(x, y, z), k(rx), k(ry * v.sq), v.ang),
+    C: (f: PaletteSlot, a: [number, number, number], b: [number, number, number], ra: number, rb: number) =>
+      ca(f, ...P(...a), ...P(...b), k(ra), k(rb)),
+    /** An interior curve through three dorsal points at height z. */
+    L: (p: XY, q: XY, t: XY, z: number, w: number) => {
+      const [A, B, D] = [P(p[0], p[1], z), P(q[0], q[1], z), P(t[0], t[1], z)];
+      return lw(`M${A[0]} ${A[1]}Q${B[0]} ${B[1]} ${D[0]} ${D[1]}`, w);
+    },
+  };
+}
+type V = ReturnType<typeof view>;
+
+/** A short swimming leg: a stub from the body, then a flat fringed paddle lying on the water. */
+function paddle(v: V, root: XY, tip: XY, w: number): Prim[] {
+  const a = v.P(root[0], root[1], 6);
+  const b = v.P(tip[0], tip[1], 0);
+  const m: XY = [r1((a[0] + b[0]) / 2), r1((a[1] + b[1]) / 2)];
+  const ang = r1((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI);
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [
+    sub(el('second', m[0], m[1], r1(l / 2), r1(w / 2), ang), 0.5),
+    sub(tuft('second', [r1(m[0] - 4), r1(m[1] + w * 0.3)], [r1(m[0] - 14), r1(m[1] + w * 0.3 + 10)], 3, r1(l * 0.45)), 0.4),
   ];
-  if (hairs) {
-    // Hairs hang from the lower edge of the paddle.
-    const h = at(0.7);
-    out.push(
-      sub(tuft('second', [h[0], r1(h[1] + w * 0.25)], [h[0], r1(h[1] + w * 0.25 + 12)], 4, r1(l * 0.5)), 0.4),
-    );
-  }
-  return out;
-};
+}
 
-/** A long grasping foreleg with a tarsal hook. */
-const fore = (pts: XY[], r: number) => jointLeg('second', pts, r, { hook: 'extra', knees: true });
+/** A long grasping foreleg: femur up to a knee, tibia down to a hooked tarsus. */
+function fore(v: V, hip: [number, number, number], knee: [number, number, number], hand: [number, number, number], rad: number): Prim[] {
+  const K = v.P(...knee);
+  const H = v.P(...hand);
+  return [
+    v.C('second', hip, knee, rad, rad * 0.9),
+    sub(v.C('second', knee, hand, rad * 0.85, rad * 0.7), 0.45),
+    sub(ci('second', ...K, Math.max(6, r1(rad * 1.1))), 0.45),
+    ...claws('extra', [H], 11, H[0] >= K[0] ? 60 : 120, -0.5),
+  ];
+}
 
-/** Mandibles: two small curved pincers. */
-const mandibles = (x: number, y: number, s: number) =>
-  claws(
-    'second',
-    [
-      [x, y],
-      [x - s * 0.3, y + s * 0.45],
-    ],
-    s,
-    30,
-    0.5,
-  );
-
-/** A short clubbed antenna. */
-const antenna = (a: XY, b: XY) => [
-  ca('extra', a[0], a[1], b[0], b[1], 5, 5),
-  sub(el('extra', b[0], b[1], 8, 6, -40), 0.4),
+/** Ripple rings spinning out on the water: nested ellipses, each inner ring a fine seam. */
+const ripples = (cx: number, cy: number, rx: number, ry: number, n: number): Prim[] => [
+  el('accent', cx, cy, rx, ry),
+  ...Array.from({ length: n }, (_, i) =>
+    sub(el('accent', cx + 4 * (i + 1), r1(cy - 2 * (i + 1)), r1(rx * (0.8 - 0.22 * i)), r1(ry * (0.74 - 0.2 * i))), 0.4),
+  ),
 ];
 
-const bobspin = form({
-  id: 'bobspin',
-  family,
-  batch: 'P01',
-  plan: 'round',
-  cls: 'xs',
-  palette,
-  surface: 'glossy',
-  pieces: [
+interface Opts {
+  id: 'bobspin' | 'bobwhirl';
+  cls: 'xs' | 's';
+  v: View;
+  /** Near foreleg knee and hand (dorsal frame, with height). */
+  reach: [[number, number, number], [number, number, number]];
+  water: Prim[];
+  bubble?: boolean;
+  hook: string;
+}
+
+function beetle(o: Opts) {
+  const v = view(o.v);
+  const { P, E, C, L } = v;
+  const [kn, hd] = o.reach;
+  const pieces = [
+    px('water', 'tail1', 0, { surface: 'gel', role: 'feature' }, ...o.water),
     pc(
       'legsF',
       'legBF',
       1,
-      ...paddle([-44, -50], [-108, -74], 24, false),
-      ...fore(
-        [
-          [50, -48],
-          [80, -44],
-          [102, -18],
-        ],
-        5.5,
-      ),
+      ...fore(v, [48, -26, 10], [kn[0] - 6, -kn[1], kn[2]], [hd[0] - 8, -hd[1], hd[2]], 5.5),
+      ...paddle(v, [0, -40], [-30, -76], 16),
+      ...paddle(v, [-30, -38], [-76, -66], 16),
     ),
     px(
       'body',
       'body',
       2,
-      { belly: { fill: 'second', depth: 0.16 } },
-      el('base', -14, -92, 88, 64, -4),
-      lw('M44 -146Q-24 -160 -96 -112', 1),
-      lw('M30 -126Q-26 -136 -86 -96', 0.6),
-      lw('M22 -104Q-28 -112 -74 -80', 0.6),
+      { surface: 'glossy' },
+      // The gold rim of the belly showing under the dome, then the glossy oval wing cases.
+      E('second', -14, 4, 8, 82, 52),
+      E('base', -14, 0, 20, 84, 54),
+      // The wing-case seam down the middle, and a stria on each wing case.
+      L([30, 0], [-30, 2], [-88, 0], 20, 1),
+      L([24, 26], [-30, 36], [-80, 18], 20, 0.6),
+      L([24, -26], [-30, -36], [-80, -18], 20, 0.6),
+      ...(o.bubble ? [sub(ci('accent', ...P(-94, 0, 14), 14), 0.45), sub(ci('second', ...P(-98, -4, 20), 5), 0.4)] : []),
     ),
-    pc('pronotum', 'body', 3, sub(el('base', 50, -98, 30, 44, 12), 0.55), lw('M40 -136Q54 -120 54 -94', 0.6)),
-    pc('paddles', 'legBN', 4, ...paddle([-30, -38], [-106, -36], 30), ...paddle([16, -34], [-30, -14], 26)),
+    pc(
+      'pronotum',
+      'body',
+      3,
+      E('base', 40, 0, 20, 22, 42),
+      L([30, -38], [22, 0], [30, 38], 20, 0.8),
+    ),
+    pc('paddles', 'legBN', 4, ...paddle(v, [0, 46], [-24, 80], 18), ...paddle(v, [-36, 44], [-80, 72], 18)),
     px(
       'head',
       'head',
       5,
       { role: 'hook' },
-      el('base', 86, -84, 32, 32),
-      lw('M66 -86Q88 -80 114 -88', 1),
-      ...mandibles(108, -62, 14),
-      ...antenna([100, -110], [114, -128]),
+      E('base', 70, 0, 16, 22, 30),
+      // The ridge on the side of the head that splits the eye into an upper and a lower half.
+      L([60, 30], [70, 32], [84, 22], 10, 1),
+      C('extra', [78, 16, 26], [88, 22, 46], 5, 5),
+      sub(el('extra', ...P(90, 24, 52), 7, 5, -50), 0.45),
+      C('extra', [78, -16, 26], [88, -22, 46], 5, 5),
+      ...claws('extra', [P(90, 6, 4), P(90, -6, 4)], 11, 30 + o.v.ang, 0.5),
     ),
-    pc(
-      'foreleg',
-      'legFN',
-      6,
-      ...fore(
-        [
-          [62, -42],
-          [94, -38],
-          [118, -12],
-        ],
-        6,
-      ),
-    ),
+    pc('foreleg', 'legFN', 6, ...fore(v, [48, 30, 10], kn, hd, 6)),
+  ];
+  return form({
+    id: o.id,
+    family,
+    plan: 'round',
+    cls: o.cls,
+    palette,
+    surface: 'chitin',
+    pieces,
+    eyes: { style: 'bead', at: [P(70, 28, 26), P(72, 32, 4)], size: r1(18 * o.v.s) },
+    head: P(70, 0, 20),
+    mouth: P(90, 0, 4),
+    center: P(-14, 0, 20),
+    motion: motion('bob', 'pounce', o.id === 'bobspin' ? 0.55 : 0.5, 0.04),
+    anatomy: ['legs', 'jaws', 'shell'],
+    hook: o.hook,
+    batch: 'T23d',
+  });
+}
+
+/** Bobspin: floating level in its ripple rings, seen a little from above, forelegs held out. */
+const bobspin = beetle({
+  id: 'bobspin',
+  cls: 'xs',
+  v: { ang: -12, sq: 0.62, s: 1, ox: -2, oy: -72 },
+  reach: [
+    [94, 56, 34],
+    [112, 54, 0],
   ],
-  eyes: {
-    style: 'bead',
-    at: [
-      [92, -100],
-      [94, -66],
-    ],
-    size: 22,
-  },
-  head: [86, -84],
-  mouth: [110, -60],
-  center: [-14, -92],
-  dx: -10,
-  dy: 2,
-  motion: motion('bob', 'pounce', 0.55, 0.04),
-  anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a glossy domed whirligig with split eyes above and below a ridge, on fringed gold paddles',
+  water: ripples(-8, -24, 92, 21, 1),
+  hook: 'a glossy oval whirligig seen from above in its ripple rings, wing-case seam and split eyes',
 });
 
 /**
- * The whirl: a wake of water under the beetle and a curling crest rising behind it, curled over
- * at the top, with two thrown drops.
+ * Bobwhirl: rears out of the water to snatch prey, nose high, forelegs flung up, paddles thrashing
+ * a splash behind it and a silver air bubble held under the tips of its wing cases.
  */
-const whirl = () => [
-  el('accent', -6, -8, 98, 8),
-  pa(
-    'accent',
-    'M-40 -24C-82 -24 -110 -60 -105 -112C-101 -150 -77 -176 -48 -176C-30 -176 -18 -160 -21 -142C-25 -126 -40 -122 -48 -132C-40 -134 -35 -142 -38 -150C-43 -160 -60 -158 -74 -144C-91 -124 -91 -80 -74 -56C-64 -42 -50 -36 -35 -36Z',
-  ),
-  sub(ci('accent', -88, -186, 6.5), 0.4),
-  sub(ci('accent', -106, -162, 5.5), 0.4),
-  lw('M-88 -116Q-88 -146 -64 -160', 0.6),
-  lw('M-94 -80Q-98 -60 -78 -44', 0.6),
+const splash: Prim[] = [
+  ...ripples(-16, -18, 80, 16, 1),
+  sub(lf('accent', -56, -30, -92, -76, 15, -4), 0.45),
+  sub(lf('accent', -36, -30, -46, -94, 16, 3), 0.45),
+  sub(lf('accent', -72, -24, -108, -46, 14, -3), 0.45),
+  sub(ci('accent', -106, -104, 6), 0.4),
 ];
-
-const bobwhirl = form({
+const bobwhirl = beetle({
   id: 'bobwhirl',
-  family,
-  batch: 'P01',
-  plan: 'round',
   cls: 's',
-  palette,
-  surface: 'glossy',
-  pieces: [
-    px('whirl', 'tail1', 0, { surface: 'gel', role: 'feature' }, ...whirl()),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...paddle([-34, -44], [-102, -66], 26, false),
-      ...fore(
-        [
-          [56, -44],
-          [84, -40],
-          [104, -16],
-        ],
-        5.5,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      2,
-      { belly: { fill: 'second', depth: 0.18 } },
-      el('base', -6, -80, 94, 52, -4),
-      lw('M50 -124Q-16 -138 -92 -96', 1),
-      lw('M38 -108Q-16 -118 -84 -84', 0.6),
-      lw('M30 -90Q-18 -98 -74 -70', 0.6),
-    ),
-    pc('pronotum', 'body', 3, sub(el('base', 58, -86, 28, 38, 12), 0.55), lw('M50 -120Q62 -106 62 -84', 0.6)),
-    pc('paddles', 'legBN', 4, ...paddle([-20, -34], [-104, -30], 34), ...paddle([24, -30], [-26, -12], 28)),
-    px(
-      'head',
-      'head',
-      5,
-      { role: 'hook' },
-      el('base', 92, -76, 28, 28),
-      lw('M74 -78Q94 -72 116 -80', 1),
-      ...mandibles(112, -56, 13),
-      ...antenna([106, -98], [120, -114]),
-    ),
-    pc(
-      'foreleg',
-      'legFN',
-      6,
-      ...fore(
-        [
-          [64, -40],
-          [94, -36],
-          [114, -14],
-        ],
-        6,
-      ),
-    ),
+  v: { ang: -38, sq: 0.56, s: 1, ox: -2, oy: -92 },
+  reach: [
+    [96, 62, 36],
+    [128, 52, 26],
   ],
-  eyes: {
-    style: 'bead',
-    at: [
-      [98, -90],
-      [100, -61],
-    ],
-    size: 19,
-  },
-  head: [92, -76],
-  mouth: [114, -54],
-  center: [-6, -80],
-  dx: -6,
-  dy: -1,
-  motion: motion('bob', 'pounce', 0.5, 0.035),
-  anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a streamlined glossy whirligig with split eyes, spinning up a curling whirl of water behind it',
+  water: splash,
+  bubble: true,
+  hook: 'a whirligig rearing nose-up out of a splash, forelegs flung high, split eyes and an air bubble',
 });
 
 export default {
-  provenance: provenance('content/families/bobspin/brief.ts', 'P01', 1),
+  provenance: provenance('content/families/bobspin/brief.ts', 'T23d', 2),
   arts: [bobspin, bobwhirl],
 } satisfies FormArtModule;

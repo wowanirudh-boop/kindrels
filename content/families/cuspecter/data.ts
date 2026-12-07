@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cuspecter/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'bramble-swipe',
+            moveId: 'gleam-lance',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -211,10 +211,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'gentle-glow',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
-          'glimmer',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
@@ -223,15 +223,15 @@ export const FAMILY = defineFamily(
           'fade-out',
           'rolling-charge',
           'lingering-dread',
-          'bramble-swipe',
+          'gleam-lance',
           'plate-up',
           'wisp-bolt',
           'crushing-hug',
           'forge-hammer',
-          'canopy-beam',
+          'dawn-ray',
           'wraith-raid',
           'magnetic-lance',
-          'timber-fall',
+          'talon-dive',
           'bulwark-plating',
           'all-in-rush',
           'hollowing-gaze',
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cuspecter:
-    'A ghost mantis that haunts the sunken customs house: its raptorial forelegs are serrated steel blades, its leafy ragged abdomen curls up over its back and frays into wisps, and a tall pointed crest rises from its head.',
+    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big dark eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
 };

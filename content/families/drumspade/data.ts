@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/drumspade/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   drumspade:
     'A mole cricket of the terrace paddies: a soil-brown velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
   drumsward:
-    'Long adult: the front rears up with both spades raised in a digging stance, a domed shield grows a turf of rice shoots, folded wings trail behind like a tail between two long cerci. On warm paddy nights a Drumsward sings from the bank, and the whole terrace hums with it.',
+    'Long adult: rears up at its burrow mouth to sing, both spades lifted, short wings raised in a V over its back, a domed shield grows a turf of rice shoots, two long cerci behind. On warm paddy nights a Drumsward sings from the bank, and the whole terrace hums with it.',
 };

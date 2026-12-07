@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'extra',
   shapeCues: {
     poison:
-      'violet venom spines poking out through the fringe of the coat',
+      'violet venom spines poking back out of the hair at the rear of the coat',
     electric: 'electric-yellow crest tips with short zigzag sparks snapping off them; the crest hair standing on end',
   },
   hook: 'a teardrop of amber-gold hair swept into a dark crest whose locks crackle with electric-yellow tips',

@@ -3,32 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sporestar'),
-  version: 1,
+  version: 2,
   concept:
-    'An earthstar fungus that walks: a papery spore sac raised on its own split star rays, puffing spores from a beaked pore.',
+    'A harvestman of the old forest floor: one round, flat-bottomed ochre body slung between eight high-arched legs like the split rays of an earthstar, eyes on a little turret, moss tubercles on its back. Grown, it stalks on stilts with its long feeler legs raised.',
   inspiration: [
-    'earthstar fungi: the outer skin splits into pointed rays that bend down and lift the puffball sac off the ground',
-    'puffballs releasing spore clouds when tapped, and moss cushions on forest soil',
+    'harvestmen (daddy-long-legs): one fused round body, eight long high-kneed legs, the second pair used as feelers, and two eyes on a turret',
+    'earthstar fungi, whose split rays arch down and lift the round sac off the ground, and moss cushions on forest soil',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['old forest floor', 'mossy banks under the first trees'],
-  plan: 'fungus',
-  motion: 'bob idle, rocking on its rays; slam attack that puffs spores',
+  plan: 'arachnid',
+  motion: 'bob idle, bouncing on its legs; pounce attack',
   typeLogic:
-    'Terra: an ochre earth-coloured body that sits like a mound on its rays and gathers flat-bottomed soil lumps. Grass: a living fungus with moss and sprouts, spreading spores.',
+    'Terra: an earth-coloured forest-floor dweller whose body sits like a flat-bottomed mound between its legs. Grass: it lives in moss, and moss tubercles grow on its back.',
   palette: { base: '#B98A4E', second: '#EFDDBC', accent: '#6E9B3A', extra: '#5E3D26' },
-  typeCueSlot: 'extra',
+  typeCueSlot: 'accent',
   shapeCues: {
-    terra: 'the sac squats like a round mound on its ray collar; flat-bottomed soil lumps at its feet',
-    grass: 'moss tufts sprouting along the ray collar and on the soil lumps; a puff of spores',
+    terra: 'a flat-bottomed mound of a body in ochre and umber',
+    grass: 'moss-green tubercle tufts sprouting on its back',
   },
-  hook: 'a puffball sac standing on split, pointed star rays used as legs, with a beaked pore puffing spores',
+  hook: 'a round ochre body slung between eight high-arched legs, with eyes on a turret',
   anchors: [
-    'ochre rays with a pale cracked inner layer',
-    'papery dappled sac with a beaked, fringed pore',
-    'dark round eyes low on the sac',
+    'ochre round body with an umber saddle and cream dapples',
+    'eight long ochre legs with high umber knees',
+    'two eyes on a turret on top of the body',
+    'moss tubercles on the back',
   ],
-  eyes: 'round, two, dark umber irises, on the front of the sac',
+  eyes: 'bead, two, on the eye turret, umber irises',
   stages: [
     {
       formId: formId('sporestar'),
@@ -37,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['terra', 'grass'],
-      change: 'base: a squat sac on six short split rays, puffing a small spore cloud',
+      change: 'base: a small harvestman, body slung low between eight arched legs, two moss tufts',
       anatomy: ['legs'],
     },
     {
@@ -49,16 +50,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'more and longer rays, one lifted mid-stride; a mossy rim on the collar and soil mounds gathered at its feet; a bigger spore puff',
+        'raised high on longer stilt legs mid-stride, the long feeler legs lifted forward; the moss on its back grows thick',
       anatomy: ['legs'],
     },
   ],
   lookAlikeWatch: [
-    'Archetype avoided: a mushroom with a cap and a face on the stem; this has no cap and no stem, only a sac on rays.',
-    'Archetype avoided: a starfish or a spider; the rays are split fungus skin with a pale inner layer, and the sac has a beaked pore.',
-    'Not a round seed or ball with a face: the walking rays, the fringed pore and the spore puff carry the read.',
+    'Archetype avoided: a mushroom with a cap and a face; this is an animal, a harvestman, and has no cap.',
+    'Roster spiders (Brookskip, Itchspin, Noxfuzz and others): a spider has a waist between two body parts, fangs and many eyes; Sporestar has one round body, two eyes on a turret and much higher knees.',
+    'Roster: Chasmole is the star-nosed mole; Sporestar keeps the earthstar only as a likeness of its arched legs.',
   ],
-  nameNotes: 'Spore + star (earthstar); loam + star.',
+  nameNotes: 'Spore + star: the earthstar likeness of its arched legs and its mossy forest floor; spore + grove. With the harvestman concept the "spore" part is only a habitat echo.',
   alternates: ['Puffstar', 'Earthstride'],
   lore: 'Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
 };

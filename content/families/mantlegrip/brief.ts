@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('mantlegrip'),
-  version: 1,
+  version: 2,
   concept:
     'A colossal caldera monitor lizard that sprawls long and low with its front half reared on thick forearms to wrestle, molten rock glowing in the seams between the basalt plates of its back and flanks. It rules the dry season.',
   inspiration: [
@@ -21,14 +21,14 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     fighting:
-      'a long sprawling body with the front half reared on thick forearms, one forearm raised with clawed fingers spread',
-    fire: 'a honeycomb of lava-orange seams glowing between low hexagonal basalt plates over the back and flanks, a yellow molten core, ember eyes and an ember-lit open mouth',
+      'a long, massive body with the front half reared high on two thick pillar forearms, elbows bowed out like a wrestler, broad clawed hands planted',
+    fire: 'a honeycomb of lava-orange seams glowing between low hexagonal basalt plates over the back and flanks, a yellow molten core, ember eyes',
   },
   hook: 'molten seams glowing between low stepped basalt plates across the back and flanks',
   anchors: [
     'basalt charcoal hide with ash-grey beaded rosettes',
     'the spiral glyph on the shoulder (shared with Meandrel)',
-    'a long monitor head and a forked tongue',
+    'a broad, blunt monitor head with a heavy jowled jaw',
   ],
   eyes: 'stern, with an ember-orange iris under a heavy brow plate',
   stages: [

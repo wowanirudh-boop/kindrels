@@ -1,10 +1,11 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
   claws,
   el,
   form,
+  lf,
   limb,
   lw,
   mk,
@@ -19,13 +20,13 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'cymbolt';
-/** Royal-blue scales, storm-lavender membranes and belly, yellow lightning, pale horns and claws. */
-const palette = { base: '#2F45A8', second: '#A3ABE3', accent: '#FFD23A', extra: '#EEF1FB' };
+/** Storm-teal scales, sea-mist belly and membranes, brass-yellow frill and lightning, pale horn. */
+const palette = { base: '#2A6B70', second: '#CFE6E0', accent: '#F2C230', extra: '#F3EBD3' };
 const r = (v: number) => Math.round(v);
 type XY = [number, number];
 
 /** A zigzag bolt from `a` to `b` with `n` kinks of `amp` units, `w` thick, tapering to a point. */
-function bolt(a: XY, b: XY, n: number, amp: number, w: number) {
+function bolt(a: XY, b: XY, n: number, amp: number, w: number): Prim {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const len = Math.hypot(dx, dy);
@@ -49,58 +50,68 @@ function bolt(a: XY, b: XY, n: number, amp: number, w: number) {
 }
 
 /**
- * A bat-boned wing: an arm from the shoulder to the elbow and the wrist, three finger bones
- * fanning from the wrist to their tips, the storm-grey membrane scalloping between the tips and
- * back to the body at `root`, a thumb claw, and (near wing) forked lightning veins in the membrane.
+ * A rib-wing (patagium, as on a gliding lizard): ribs fan from points along the flank to `tips`,
+ * the membrane scallops between the tips; heavy rib seams and, if `veins`, lightning in the web.
  */
-function wing(sh: XY, elb: XY, wr: XY, tips: [XY, XY, XY], root: XY, t: number, veins: boolean) {
-  const [a, b, c] = tips;
-  const pull = (p: XY, q: XY, k = 0.22): string => {
-    // The trailing edge between two tips bows in towards the wrist.
-    const mx = (p[0] + q[0]) / 2;
-    const my = (p[1] + q[1]) / 2;
-    return `${r(mx + (wr[0] - mx) * k)} ${r(my + (wr[1] - my) * k)}`;
-  };
-  const out = [
-    pa(
-      'second',
-      `M${wr[0]} ${wr[1]}L${a[0]} ${a[1]}Q${pull(a, b)} ${b[0]} ${b[1]}Q${pull(b, c)} ${c[0]} ${c[1]}Q${pull(c, root, 0.16)} ${root[0]} ${root[1]}L${sh[0]} ${sh[1]}L${elb[0]} ${elb[1]}Z`,
-    ),
-  ];
-  if (veins) {
-    const m1: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    const m2: XY = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2];
-    const from = (m: XY, k: number): XY => [wr[0] + (m[0] - wr[0]) * k, wr[1] + (m[1] - wr[1]) * k];
-    out.push(mk(bolt(from(m1, 0.16), from(m1, 0.98), 3, 11, 26)));
-    out.push(mk(bolt(from(m2, 0.16), from(m2, 0.98), 3, 11, 26)));
-  }
-  out.push(ca('base', sh[0], sh[1], elb[0], elb[1], t * 1.25, t));
-  out.push(sub(ca('base', elb[0], elb[1], wr[0], wr[1], t, t * 0.8), 0.5));
-  // Finger bones: heavy seams from the wrist out to each tip.
-  for (const p of tips)
-    out.push(
-      lw(`M${wr[0]} ${wr[1]}L${r(wr[0] + (p[0] - wr[0]) * 0.9)} ${r(wr[1] + (p[1] - wr[1]) * 0.9)}`, 1.4),
-    );
-  if (veins) out.push(...claws('extra', [[wr[0] + 2, wr[1] - 3]], Math.max(11, t * 1.4), -60, 0.3));
+function patagium(base: XY[], tips: XY[], veins: boolean): Prim[] {
+  let d = `M${base[0]![0]} ${base[0]![1]}`;
+  tips.forEach((t, i) => {
+    if (i === 0) d += `L${t[0]} ${t[1]}`;
+    else {
+      const p = tips[i - 1]!;
+      const b = base[i]!;
+      d += `Q${r((p[0] + t[0]) / 2 + (b[0] - (p[0] + t[0]) / 2) * 0.18)} ${r((p[1] + t[1]) / 2 + (b[1] - (p[1] + t[1]) / 2) * 0.18)} ${t[0]} ${t[1]}`;
+    }
+  });
+  const last = base[base.length - 1]!;
+  d += `L${last[0]} ${last[1]}Z`;
+  const out: Prim[] = [pa('second', d)];
+  if (veins)
+    for (let i = 2; i < tips.length; i += 3) {
+      const b = base[i]!;
+      const t = tips[i]!;
+      const p = tips[i - 1]!;
+      const m: XY = [(t[0] + p[0]) / 2, (t[1] + p[1]) / 2];
+      out.push(mk(bolt([b[0] + (m[0] - b[0]) * 0.2, b[1] + (m[1] - b[1]) * 0.2], [b[0] + (m[0] - b[0]) * 0.92, b[1] + (m[1] - b[1]) * 0.92], 2, 9, 24)));
+    }
+  base.forEach((b, i) => {
+    const t = tips[i]!;
+    out.push(lw(`M${b[0]} ${b[1]}L${r(b[0] + (t[0] - b[0]) * 0.96)} ${r(b[1] + (t[1] - b[1]) * 0.96)}`, 1.3));
+  });
   return out;
 }
 
-/** Triangular back plates along `pts` ([x, y, size]), leaning back. */
-const plates = (pts: [number, number, number][]) =>
-  pts.map(([x, y, s]) =>
-    sub(po('accent', r(x - s * 0.55), y, r(x - s * 0.35), r(y - s), r(x + s * 0.5), y), 0.45),
-  );
-
-/** A swept-back horn from (x, y) of length `len`, rising at `deg` degrees above the backward line. */
-function horn(x: number, y: number, len: number, w: number, deg: number) {
-  const a = ((180 + deg) * Math.PI) / 180;
-  const tx = x + Math.cos(a) * len;
-  const ty = y - Math.sin((deg * Math.PI) / 180) * len;
-  return pa(
-    'extra',
-    `M${r(x - w * 0.2)} ${r(y - w * 0.7)}Q${r((x + tx) / 2)} ${r((y + ty) / 2 - w * 0.5)} ${r(tx)} ${r(ty)}Q${r((x + tx) / 2 + w * 0.3)} ${r((y + ty) / 2 + w * 0.5)} ${r(x + w * 0.5)} ${r(y + w * 0.4)}Z`,
-  );
+/**
+ * The cymbal frill, open: a brass disc behind the head (cx, cy, rx, ry) with a hammered ring, a
+ * centre boss, spines radiating to a scalloped rim and a forked spark across it.
+ */
+function cymbal(cx: number, cy: number, rx: number, ry: number): Prim[] {
+  const out: Prim[] = [el('accent', cx, cy, rx, ry, -10)];
+  out.push(sub(el('accent', cx, cy, rx * 0.62, ry * 0.62, -10), 0.45));
+  out.push(sub(el('accent', cx + rx * 0.08, cy + ry * 0.04, rx * 0.24, ry * 0.24, -10), 0.45));
+  for (const a of [-150, -110, -70, -30, 10, 150, 190]) {
+    const t = (a * Math.PI) / 180;
+    out.push(
+      lw(`M${r(cx + Math.cos(t) * rx * 0.66)} ${r(cy + Math.sin(t) * ry * 0.66)}L${r(cx + Math.cos(t) * rx * 0.97)} ${r(cy + Math.sin(t) * ry * 0.97)}`, 0.8),
+    );
+  }
+  return out;
 }
+
+/**
+ * The cymbal frill, half raised: a fan of brass webbing behind the head from (x, y), `s` across,
+ * with three spines; on a hatchling it stays half open like a raised collar.
+ */
+const ruff = (x: number, y: number, s: number): Prim[] => [
+  pa('accent', `M${x + 8} ${y + s * 1.1}C${x - s * 0.9} ${y + s * 0.9} ${x - s * 1.1} ${y - s * 0.5} ${x - s * 0.2} ${y - s * 0.75}C${x + 4} ${y - s * 0.8} ${x + 10} ${y - s * 0.4} ${x + 10} ${y}Z`),
+  lw(`M${x + 4} ${y + 2}L${r(x - s * 0.6)} ${r(y - s * 0.45)}`, 0.8),
+  lw(`M${x + 4} ${y + 8}L${r(x - s * 0.85)} ${r(y + s * 0.2)}`, 0.8),
+  lw(`M${x + 4} ${y + 14}L${r(x - s * 0.6)} ${r(y + s * 0.8)}`, 0.8),
+];
+
+/** A short swept-back horn from (x, y) of length `len`. */
+const horn = (x: number, y: number, len: number, w: number, rise: number) =>
+  pa('extra', `M${x} ${r(y - w * 0.6)}Q${r(x - len * 0.5)} ${r(y - w * 0.4 - rise)} ${r(x - len)} ${r(y - rise * 1.6)}Q${r(x - len * 0.4)} ${r(y + w * 0.3 - rise * 0.6)} ${r(x + w * 0.4)} ${r(y + w * 0.5)}Z`);
 
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
   limb({
@@ -108,295 +119,155 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.7,
+    shin: t * 0.72,
     fill: 'base',
     foot: 'paw',
-    footFill: 'base',
     toes: near ? 3 : 0,
     ...(near ? { claws: 'extra' as const } : {}),
-    footLen: t * 2.2,
+    footLen: t * 2.1,
   });
 
-/**
- * A short storm frill fanning back from the cheek at (x, y): three swept spines of size `s` joined
- * by lavender webbing, with spine seams and a forked bolt in the web.
- */
-const frill = (x: number, y: number, s: number) => [
-  pa(
-    'second',
-    `M${x} ${r(y - s * 0.3)}L${r(x - s * 1.1)} ${r(y - s * 0.62)}Q${r(x - s * 0.8)} ${r(y - s * 0.3)} ${r(x - s * 1.2)} ${r(y - s * 0.02)}Q${r(x - s * 0.8)} ${r(y + s * 0.12)} ${r(x - s * 1.0)} ${r(y + s * 0.5)}L${x} ${r(y + s * 0.34)}Z`,
-  ),
-  lw(`M${x} ${r(y - s * 0.2)}L${r(x - s * 1.0)} ${r(y - s * 0.56)}`, 0.8),
-  lw(`M${x} ${r(y + s * 0.05)}L${r(x - s * 1.1)} ${r(y - s * 0.02)}`, 0.8),
-  lw(`M${x} ${r(y + s * 0.28)}L${r(x - s * 0.92)} ${r(y + s * 0.46)}`, 0.8),
-  mk(bolt([x - s * 0.2, y - s * 0.12], [x - s * 0.95, y - s * 0.3], 2, s * 0.08, s * 0.3)),
+/** A lizard head: cranium, a long snout, a mouth line and a nostril. */
+const head = (x: number, y: number, s: number, tilt: number): Prim[] => [
+  el('base', x, y, s, s * 0.74, tilt),
+  sub(el('base', r(x + s * 1.0), r(y + s * 0.22), s * 0.72, s * 0.46, tilt + 4), 0.5),
+  lw(`M${r(x + s * 0.3)} ${r(y + s * 0.5)}Q${r(x + s)} ${r(y + s * 0.62)} ${r(x + s * 1.66)} ${r(y + s * 0.3)}`, 0.8),
 ];
 
+/* Cymbolt: a hatchling crouched on all fours, its brass frill folded back like a collar and the
+ * rib-wings still folded along its flanks as short ribbed buds. */
 const cymbolt = form({
   id: 'cymbolt',
   family,
-  batch: 'P02',
+  batch: 'T23d',
   plan: 'drake',
   cls: 's',
   palette,
   surface: 'glossy',
   pieces: [
-    pc(
-      'wingF',
-      'wingF',
-      1,
-      ...wing(
-        [-4, -98],
-        [-14, -142],
-        [16, -180],
-        [
-          [-22, -214],
-          [-60, -198],
-          [-74, -150],
-        ],
-        [-38, -98],
-        7.5,
-        false,
-      ),
-    ),
-    pc(
-      'legsF',
-      'legFF',
-      2,
-      ...leg([20, -70], [34, -44], [28, -18], 14, false),
-      ...leg([-58, -66], [-44, -40], [-56, -18], 14, false),
-    ),
-    px(
-      'tail',
-      'tail1',
-      3,
-      {},
-      pa(
-        'base',
-        tube([
-          [-62, -62, 20],
-          [-100, -48, 13],
-          [-126, -58, 8],
-          [-138, -84, 5],
-        ]),
-      ),
-      sub(po('base', -146, -76, -150, -112, -124, -92), 0.5),
-      ...plates([
-        [-88, -62, 16],
-        [-114, -64, 13],
-      ]),
-    ),
-    px(
-      'body',
-      'body',
-      4,
-      { belly: { fill: 'second', depth: 0.42 } },
-      el('base', -16, -70, 56, 38, -6),
-      ...plates([
-        [-54, -100, 18],
-        [-24, -108, 20],
-      ]),
-      lw('M-4 -46Q8 -40 22 -44', 0.6),
-      lw('M-24 -42Q-10 -36 4 -38', 0.6),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([32, -66], [46, -40], [42, -16], 15),
-      ...leg([-40, -62], [-26, -36], [-38, -16], 17),
-    ),
-    px(
-      'head',
-      'head',
-      6,
-      {},
-      horn(42, -146, 50, 22, 18),
-      sub(horn(56, -152, 44, 20, 32), 0.5),
-      ca('base', 24, -94, 46, -116, 24, 22),
-      ci('base', 62, -122, 36),
-      el('base', 94, -108, 26, 18, -6),
-      lw('M70 -96Q90 -94 116 -104', 0.8),
-      lw('M110 -118L116 -116', 0.7),
-    ),
+    pc('legsF', 'legFF', 1, ...leg([30, -44], [48, -34], [42, -14], 13, false), ...leg([-40, -44], [-22, -34], [-34, -14], 14, false)),
+    px('tail', 'tail1', 2, { belly: { fill: 'second', depth: 0.3 } }, pa('base', tube([[-40, -42, 18], [-66, -32, 13], [-86, -42, 10], [-88, -66, 8]]))),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.38 } }, el('base', -4, -50, 50, 30, -4)),
     px(
       'wing',
       'wingN',
-      7,
-      { role: 'hook' },
-      ...wing(
-        [-20, -92],
-        [-44, -134],
-        [-24, -176],
+      4,
+      { role: 'feature' },
+      ...patagium(
         [
-          [-64, -208],
-          [-106, -172],
-          [-110, -120],
+          [16, -62],
+          [0, -64],
+          [-16, -64],
+          [-32, -60],
         ],
-        [-72, -86],
-        8,
-        true,
+        [
+          [-6, -96],
+          [-24, -100],
+          [-40, -94],
+          [-54, -78],
+        ],
+        false,
       ),
     ),
+    pc('legs', 'legFN', 5, ...leg([26, -42], [44, -28], [38, -12], 15), ...leg([-30, -40], [-8, -30], [-22, -12], 17)),
+    px('frill', 'head', 6, { role: 'hook', surface: 'glossy' }, ...ruff(54, -110, 42)),
+    px('head', 'head', 7, {}, ca('base', 22, -56, 52, -98, 23, 20), horn(66, -130, 26, 14, 6), ...head(72, -112, 31, -8)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [68, -128],
-      [88, -130],
+      [72, -120],
+      [88, -122],
     ],
     size: 24,
     iris: 'accent',
   },
-  head: [62, -122],
-  mouth: [114, -102],
-  center: [-16, -70],
-  motion: motion('breathe', 'swoop', 0.4, 0.03),
+  head: [72, -112],
+  mouth: [118, -104],
+  center: [-4, -50],
+  motion: motion('breathe', 'swoop', 0.45, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a chubby blue hatchling holding up two small bat-boned wings veined with forked yellow lightning',
-  k: 0.86,
-  dx: 12,
-  dy: -1,
+  hook: 'a crouched teal hatchling with a brass cymbal frill folded back like a collar',
+  k: 0.92,
+  dx: -6,
 });
 
+/* Cymbastorm: reared up and running on its hind legs, the brass frill flung open into a round
+ * cymbal disc around the head and the rib-wings spread like sails, lightning in the web. */
 const cymbastorm = form({
   id: 'cymbastorm',
   family,
-  batch: 'P02',
+  batch: 'T23d',
   plan: 'drake',
   cls: 'l',
   palette,
   surface: 'glossy',
   pieces: [
-    pc(
-      'wingF',
-      'wingF',
-      1,
-      ...wing(
-        [6, -150],
-        [-4, -216],
-        [10, -296],
-        [
-          [-34, -340],
-          [-96, -330],
-          [-128, -262],
-        ],
-        [-48, -134],
-        10.5,
-        false,
-      ),
-    ),
-    pc(
-      'legsF',
-      'legFF',
-      2,
-      ...leg([-44, -76], [-22, -44], [-36, -18], 20, false),
-      ...leg([30, -140], [50, -116], [76, -130], 19, false),
-    ),
-    px(
-      'tail',
-      'tail1',
-      3,
-      {},
-      pa(
-        'base',
-        tube([
-          [-40, -70, 28],
-          [-100, -38, 19],
-          [-160, -22, 12],
-          [-210, -32, 7],
-        ]),
-      ),
-      sub(po('base', -220, -24, -232, -62, -198, -44), 0.5),
-      ...plates([
-        [-100, -54, 20],
-        [-144, -34, 17],
-        [-182, -30, 13],
-      ]),
-    ),
+    pc('wingF', 'wingF', 1, ...patagium([[24, -132], [10, -118], [-4, -104]], [[-6, -224], [-40, -226], [-62, -198]], false)),
+    pc('legsF', 'legFF', 2, ...leg([-30, -66], [-52, -40], [-74, -18], 22, false), ca('base', 36, -126, 58, -116, 10, 9)),
+    px('tail', 'tail1', 3, { belly: { fill: 'second', depth: 0.3 } }, pa('base', tube([[-24, -58, 26], [-84, -36, 18], [-134, -34, 13], [-170, -58, 9]]))),
     px(
       'body',
       'body',
       4,
-      { belly: { fill: 'second', depth: 0.3 } },
-      el('base', -6, -100, 62, 46, -38),
-      pa(
-        'base',
-        tube([
-          [14, -130, 32],
-          [40, -182, 23],
-          [62, -236, 19],
-        ]),
-      ),
-      ...plates([
-        [-56, -120, 22],
-        [-26, -154, 24],
-        [12, -194, 20],
-      ]),
-      lw('M30 -116Q42 -108 54 -116', 0.6),
-      lw('M44 -150Q54 -144 64 -152', 0.6),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([-28, -78], [-2, -44], [-16, -16], 24),
-      ...leg([40, -136], [64, -108], [90, -122], 19),
-    ),
-    px('frill', 'head', 6, { role: 'feature' }, ...frill(66, -246, 50)),
-    px(
-      'head',
-      'head',
-      7,
-      {},
-      horn(66, -268, 72, 26, 20),
-      sub(horn(80, -276, 58, 32, 34), 0.5),
-      el('base', 88, -254, 40, 29, -12),
-      el('base', 124, -240, 32, 19, -10),
-      lw('M94 -230Q120 -224 152 -236', 0.8),
-      lw('M146 -254L152 -252', 0.7),
+      { belly: { fill: 'second', depth: 0.32 } },
+      pa('base', tube([[-30, -60, 30], [-4, -96, 30], [24, -130, 26], [42, -158, 20]])),
     ),
     px(
       'wing',
       'wingN',
-      8,
-      { role: 'hook' },
-      ...wing(
-        [-12, -138],
-        [-50, -200],
-        [-72, -282],
+      5,
+      { role: 'feature' },
+      ...patagium(
         [
-          [-140, -318],
-          [-210, -250],
-          [-204, -160],
+          [8, -112],
+          [-4, -100],
+          [-16, -88],
+          [-26, -76],
+          [-34, -66],
         ],
-        [-94, -104],
-        10.5,
+        [
+          [-30, -196],
+          [-68, -190],
+          [-100, -164],
+          [-114, -130],
+          [-100, -94],
+        ],
         true,
       ),
     ),
+    pc(
+      'legs',
+      'legFN',
+      6,
+      ...leg([-12, -62], [18, -40], [0, -14], 25),
+      ca('base', 30, -118, 54, -102, 11, 10),
+      sub(ca('base', 54, -102, 66, -116, 10, 9), 0.5),
+      ...claws('extra', [[70, -122], [72, -114]], 13, -40, 0.3),
+    ),
+    px('frill', 'head', 7, { role: 'hook', surface: 'glossy' }, ...cymbal(60, -182, 48, 56)),
+    px('head', 'head', 8, {}, horn(70, -204, 40, 16, 10), ...head(80, -184, 30, -10)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [96, -264],
-      [116, -266],
+      [80, -192],
+      [96, -194],
     ],
-    size: 33,
+    size: 26,
     iris: 'accent',
   },
-  head: [90, -254],
-  mouth: [152, -234],
-  center: [-6, -110],
-  motion: motion('breathe', 'swoop', 0.3, 0.03),
+  head: [80, -184],
+  mouth: [128, -180],
+  center: [-4, -100],
+  motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a rearing royal-blue drake with neck raised under wide-spread bat-boned wings forked with yellow lightning',
-  k: 0.61,
-  dx: 28,
-  dy: -1,
+  hook: 'reared and running on its hind legs, a round brass cymbal frill flung open around the head and rib-wings spread wide with lightning in the web',
+  k: 0.74,
+  dx: 20,
 });
 
 export default {
-  provenance: provenance('content/families/cymbolt/brief.ts', 'P02', 1),
+  provenance: provenance('content/families/cymbolt/brief.ts', 'T23d', 2),
   arts: [cymbolt, cymbastorm],
 } satisfies FormArtModule;

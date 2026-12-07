@@ -1,71 +1,70 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import type { PieceOpts } from '../../art/plans/kit';
 
 const family = 'nacrab';
-/** River-stone blue, nacre pearl rim, tan barnacle nubs, red claw tips and bands. */
-const palette = { base: '#4E79B0', second: '#EAE3F0', accent: '#C9A87E', extra: '#D4573F' };
-const stone = { surface: 'stone' } as const;
+/** Olive river-stone shell and legs, a pearl rim, a nacre-teal sheen, red claw tips and bands. */
+const palette = { base: '#7C8566', second: '#ECE6F0', accent: '#8CC8BC', extra: '#C9573F' };
+const R = Math.round;
 type XY = [number, number];
 
-/** A walking leg: merus up to a high knee, carpus down to the ankle, a pointed dactyl to the ground. */
-const leg = (hip: XY, knee: XY, ankle: XY, tip: XY, r = 7) => [
-  ca('base', hip[0], hip[1], knee[0], knee[1], r + 1, r),
-  sub(ca('base', knee[0], knee[1], ankle[0], ankle[1], r, r - 0.5), 0.45),
-  sub(ci('base', knee[0], knee[1], r + 2), 0.45),
-  sub(lf('base', ankle[0], ankle[1], tip[0], tip[1], r * 1.8, 0), 0.45),
-];
-
-/** The carapace: a pearly rim band under a smooth river stone, barnacle nubs and a crack seam. */
-function carapace(cx: number, cy: number, rx: number, ry: number, nubs: [number, number, number][]) {
+/** A compact walking leg: hip under the shell, a low knee just outside the rim, a pointed foot. */
+function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
+  const a: XY = [R(k[0] + (f[0] - k[0]) * 0.6), R(k[1] + (f[1] - k[1]) * 0.6)];
   return [
-    el('second', cx + 2, cy + 8, rx + 6, ry),
-    sub(el('base', cx - 2, cy - 2, rx, ry), 0.5),
-    ...nubs.map(([x, y, r]) => sub(ci('accent', x, y, r), 0.45)),
-    lw(
-      `M${cx - rx * 0.5} ${cy - ry * 0.2}Q${cx - rx * 0.1} ${cy - ry * 0.45} ${cx + rx * 0.3} ${cy - ry * 0.25}`,
-      0.6,
-    ),
-    lw(
-      `M${cx + rx * 0.7} ${cy + ry * 0.55}Q${cx + rx * 0.82} ${cy + ry * 0.75} ${cx + rx * 0.9} ${cy + ry * 0.5}`,
-      0.7,
-    ),
+    ...jointLeg('base', [h, k, a], r, { knees: true }),
+    sub(lf('base', ...a, ...f, Math.max(12, r * 1.6), f[0] > k[0] ? -2 : 2), 0.45),
   ];
 }
 
-/** Eye stalks rising from the front of the carapace. */
-const stalks = (a: XY, b: XY, h: number) => [
-  ca('base', a[0], a[1], a[0] + 2, a[1] - h, 6.5, 6.2),
-  ca('base', b[0], b[1], b[0] + 6, b[1] - h + 4, 6.5, 6.2),
+/** The last leg: a flattened paddle-like dactyl, pearl-edged. */
+const paddle = (h: XY, k: XY, t: XY, r: number): Prim[] => [
+  ...jointLeg('base', [h, k], r),
+  sub(lf('base', ...k, ...t, r * 3, 5), 0.45),
+  sub(lf('second', R((k[0] + t[0] * 2) / 3), R((k[1] + t[1] * 2) / 3), ...t, 12, 3), 0.4),
 ];
 
 /**
- * A cheliped: merus and wrist to a palm pointing at angle `a`, then a fixed finger and an open
- * dactyl with red tips; `s` scales the claw.
+ * The carapace: a pearl rim with a nacre-teal sheen band under a smooth water-worn stone, tilted
+ * by `rot`, with a soft wear line and a pale water-polish spot.
  */
-function cheliped(sh: XY, wr: XY, s: number, a: number, palm = 1) {
-  const r = (a * Math.PI) / 180;
-  const u: XY = [Math.cos(r), Math.sin(r)];
-  const v: XY = [-u[1], u[0]];
-  const o = (palm - 1) * 25;
-  const at = (f: number, g: number): XY => [
-    p0[0] + u[0] * (f + o) * s + v[0] * g * s,
-    p0[1] + u[1] * (f + o) * s + v[1] * g * s,
-  ];
-  const p0: XY = [wr[0] + u[0] * 20 * s * palm, wr[1] + u[1] * 20 * s * palm];
-  const t = Math.min(1.3, s);
-  const fin = (b: XY, e: XY, w: number, bend: number) =>
-    sub(lf('base', b[0], b[1], e[0], e[1], Math.max(12, w * s), bend), 0.5);
-  const tip = (b: XY, e: XY) => sub(lf('extra', b[0], b[1], e[0], e[1], Math.max(12, 9 * s), 0), 0.4);
+function pebble(cx: number, cy: number, rx: number, ry: number, rot = 0): Prim[] {
   return [
-    ca('base', sh[0], sh[1], wr[0], wr[1], Math.max(7, 8 * t), Math.max(6.5, 7 * t)),
-    sub(ci('base', wr[0], wr[1], 10 * t), 0.45),
-    el('base', p0[0], p0[1], 25 * s * palm, 18 * s * palm, a),
-    fin(at(12, 8), at(46, 2), 15, -3),
-    fin(at(8, -10), at(42, -18), 14, 3),
-    tip(at(34, 3), at(48, 1)),
-    tip(at(31, -16), at(44, -19)),
+    el('second', cx + 4, cy + 12, rx + 8, ry + 2, rot),
+    sub(el('accent', cx + 2, cy + 2, rx + 4, ry - 2, rot), 0.4),
+    sub(el('base', cx - 1, cy - 8, rx, ry - 6, rot), 0.5),
+    lw(`M${R(cx - rx * 0.6)} ${R(cy - ry * 0.05)}Q${R(cx - rx * 0.1)} ${R(cy - ry * 0.5)} ${R(cx + rx * 0.45)} ${R(cy - ry * 0.3)}`, 0.5),
   ];
 }
+
+/** Short eye stalks at the front of the stone. */
+const stalks = (a: XY, b: XY, h: number): Prim[] => [
+  ca('base', ...a, a[0] + 2, a[1] - h, 6.5, 6),
+  ca('base', ...b, b[0] + 5, b[1] - h + 3, 6.5, 6),
+];
+
+/** A small open cheliped: arm to wrist, a palm along angle `a`, two red-tipped fingers. */
+function nipper(sh: XY, wr: XY, s: number, a: number): Prim[] {
+  const t = (a * Math.PI) / 180;
+  const u: XY = [Math.cos(t), Math.sin(t)];
+  const at = (f: number, g: number): XY => [R(wr[0] + (u[0] * f - u[1] * g) * s), R(wr[1] + (u[1] * f + u[0] * g) * s)];
+  const fin = (b: XY, e: XY, w: number, bend: number) => sub(lf('base', ...b, ...e, Math.max(12, w * s), bend), 0.5);
+  const tip = (b: XY, e: XY) => sub(lf('extra', ...b, ...e, 12, 0), 0.4);
+  return [
+    ca('base', ...sh, ...wr, Math.max(7, 8 * s), Math.max(6.5, 7 * s)),
+    el('base', ...at(20, 0), 22 * s, 16 * s, a),
+    fin(at(30, 8), at(62, 4), 14, -3),
+    fin(at(28, -9), at(58, -16), 13, 3),
+    tip(at(50, 5), at(64, 4)),
+    tip(at(47, -14), at(60, -17)),
+  ];
+}
+
+/** Stone surface with a few pale river-stone flecks on the upper shell. */
+const speck = (seed: number): PieceOpts => ({
+  surface: 'stone',
+  marking: { kind: 'dapples', fill: 'second', n: 5, size: 0.06, seed, area: [0.15, 0, 0.8, 0.5] },
+});
 
 const nacrab = form({
   id: 'nacrab',
@@ -75,53 +74,58 @@ const nacrab = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...leg([4, -62], [34, -96], [56, -46], [62, 0]),
-      ...leg([-22, -62], [-48, -100], [-72, -48], [-80, 0]),
-    ),
-    pc('clawF', 'armF', 2, ...cheliped([30, -92], [56, -122], 0.8, -40)),
-    pc('stalks', 'head', 2, ...stalks([30, -112], [48, -108], 28)),
-    px(
-      'body',
-      'body',
-      3,
-      { ...stone, role: 'hook' },
-      ...carapace(0, -86, 76, 42, [
-        [-34, -122, 9],
-        [-6, -128, 8],
-        [-56, -106, 7],
-      ]),
-    ),
+    pc('legsF', 'legBF', 1, ...leg([-24, -64], [-64, -70], [-76, -2], 7.5), ...leg([20, -64], [56, -70], [66, -2], 7.5)),
+    pc('clawF', 'armF', 2, ...nipper([44, -76], [62, -98], 0.8, -40)),
+    pc('stalks', 'head', 2, ...stalks([34, -116], [50, -112], 26)),
+    px('body', 'body', 3, { ...speck(3), role: 'hook' }, ...pebble(0, -96, 62, 48)),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([32, -58], [72, -80], [90, -40], [96, 0]),
-      ...leg([-26, -54], [-64, -74], [-90, -38], [-96, 0]),
-      ...leg([-50, -62], [-92, -96], [-112, -48], [-114, 0]),
+      ...paddle([-44, -60], [-78, -64], [-100, -44], 7.5),
+      ...leg([-22, -54], [-50, -56], [-58, -2], 8),
+      ...leg([4, -52], [26, -56], [32, -2], 8),
+      ...leg([30, -54], [60, -58], [72, -2], 8),
     ),
-    pc('claw', 'armN', 5, ...cheliped([52, -76], [84, -94], 0.95, -30)),
+    pc('claw', 'armN', 5, ...nipper([52, -66], [74, -84], 0.9, -30)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [32, -142],
-      [54, -138],
+      [36, -144],
+      [55, -138],
     ],
-    size: 21,
+    size: 20,
   },
-  head: [40, -120],
-  mouth: [70, -78],
-  center: [0, -86],
+  head: [44, -124],
+  mouth: [72, -78],
+  center: [0, -88],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a smooth river-stone carapace with a mother-of-pearl rim',
-  batch: 'P10',
-  k: 0.88,
+  hook: 'a smooth olive river-pebble carapace with an iridescent pearl rim',
+  batch: 'T23d',
+  dx: -10,
 });
+
+/**
+ * The boulder claw along angle `a`: a round stone palm, a worn seam, two blunt red-tipped fingers
+ * with a clear gape between them.
+ */
+function boulder(sh: XY, wr: XY, c: XY, r: number, a: number): Prim[] {
+  const t = (a * Math.PI) / 180;
+  const u: XY = [Math.cos(t), Math.sin(t)];
+  const at = (f: number, g: number): XY => [R(c[0] + (u[0] * f - u[1] * g) * r), R(c[1] + (u[1] * f + u[0] * g) * r)];
+  return [
+    ca('base', ...sh, ...wr, 11, 10),
+    sub(ci('base', ...wr, 13), 0.45),
+    el('base', ...c, r * 1.1, r * 0.9, a),
+    sub(lf('base', ...at(0.6, 0.42), ...at(1.8, 0.4), r * 0.6, 5), 0.5),
+    sub(lf('base', ...at(0.55, -0.46), ...at(1.72, -0.5), r * 0.54, -6), 0.5),
+    sub(lf('extra', ...at(1.36, 0.42), ...at(1.82, 0.4), 13, 0), 0.4),
+    sub(lf('extra', ...at(1.28, -0.5), ...at(1.74, -0.5), 13, 0), 0.4),
+    lw(`M${at(-0.5, -0.5).join(' ')}Q${at(-0.1, 0).join(' ')} ${at(-0.5, 0.55).join(' ')}`, 0.6),
+  ];
+}
 
 const nacrestone = form({
   id: 'nacrestone',
@@ -131,114 +135,82 @@ const nacrestone = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...leg([0, -70], [28, -104], [50, -52], [58, 0], 8),
-      ...leg([-26, -70], [-54, -110], [-78, -54], [-84, 0], 8),
-    ),
-    pc('clawF', 'armF', 2, ...cheliped([26, -104], [46, -138], 0.75, -50)),
-    pc('stalks', 'head', 2, ...stalks([24, -132], [42, -128], 28)),
+    pc('legsF', 'legBF', 1, ...leg([-46, -68], [-88, -74], [-100, -2], 8.5), ...leg([10, -68], [52, -74], [62, -2], 8.5)),
+    pc('clawF', 'armF', 2, ...nipper([46, -74], [70, -88], 0.8, -16)),
+    pc('stalks', 'head', 2, ...stalks([14, -126], [32, -122], 26)),
     px(
       'body',
       'body',
       3,
-      { ...stone, role: 'hook' },
-      ...carapace(-6, -100, 80, 54, [
-        [-40, -146, 10],
-        [-10, -154, 9],
-        [-62, -126, 9],
-        [18, -146, 7],
-      ]),
+      { ...speck(5), role: 'hook' },
+      ...pebble(-24, -96, 90, 46),
+      lw('M-78 -116Q-68 -100 -74 -80', 0.6),
     ),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([-28, -62], [-66, -84], [-92, -42], [-98, 0], 8),
-      ...leg([-48, -72], [-88, -106], [-104, -54], [-106, 0], 8),
+      ...paddle([-70, -62], [-100, -68], [-114, -46], 8.5),
+      ...leg([-44, -58], [-78, -60], [-88, -2], 9),
+      ...leg([-16, -56], [-38, -58], [-44, -2], 9),
     ),
     px(
       'boulder',
       'armN',
       5,
       { surface: 'stone', role: 'feature' },
-      ca('base', 30, -84, 52, -86, 10, 9),
-      sub(ci('base', 52, -86, 12), 0.45),
-      po('base', 54, -108, 72, -132, 108, -134, 130, -112, 128, -72, 100, -54, 62, -60),
-      sub(lf('base', 108, -70, 150, -66, 18, 3), 0.5),
-      sub(lf('base', 116, -110, 150, -104, 16, -3), 0.5),
-      sub(lf('extra', 134, -70, 152, -66, 12, 0), 0.4),
-      sub(lf('extra', 136, -108, 152, -104, 12, 0), 0.4),
-      sub(ci('accent', 76, -120, 9), 0.45),
-      sub(ci('accent', 104, -124, 7), 0.45),
-      sub(ci('accent', 120, -94, 6), 0.45),
-      lw('M90 -132L96 -110L88 -92', 0.7),
-      lw('M70 -66Q90 -78 108 -70', 0.6),
+      ...boulder([30, -80], [58, -104], [90, -134], 40, -45),
     ),
-    pc('legN', 'legFN', 6, ...leg([30, -60], [56, -40], [62, -20], [70, 0], 8)),
+    pc('legN', 'legFN', 6, ...leg([12, -56], [30, -40], [36, -2], 9)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [26, -162],
-      [48, -158],
+      [16, -154],
+      [37, -148],
     ],
-    size: 21,
+    size: 22,
   },
-  head: [36, -138],
-  mouth: [64, -96],
-  center: [-6, -100],
+  head: [36, -142],
+  mouth: [62, -92],
+  center: [-12, -100],
   motion: motion('breathe', 'slam', 0.4, 0.025),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a domed river-stone carapace with a pearly rim, beside a massive boulder claw',
-  batch: 'P10',
-  k: 0.88,
-  dx: -10,
+  hook: 'a broad, low river-stone shell with a pearl rim, beside one massive round boulder claw',
+  batch: 'T23d',
+  k: 0.84,
+  dx: -8,
 });
 
 /**
- * A closed brawling chela at (x, y), fingers pointing along angle `a`: a rounded palm with a
- * mottled red band grown into the shell, tan tubercles on the knuckle ridge, and the fixed and
- * movable fingers shut together on a notched seam with pointed tips.
+ * A closed brawling chela at (x, y), fingers along angle `a`: a rounded palm with a mottled red
+ * band grown into the shell, and the two fingers shut on a notched seam.
  */
-function chela(x: number, y: number, r: number, a: number) {
+function chela(x: number, y: number, r: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const u: XY = [Math.cos(t), Math.sin(t)];
   const at = (f: number, g: number): XY => [x + (u[0] * f - u[1] * g) * r, y + (u[1] * f + u[0] * g) * r];
-  const S = (q: XY) => `${Math.round(q[0])} ${Math.round(q[1])}`;
-  const band = [
+  const S = (q: XY) => `${R(q[0])} ${R(q[1])}`;
+  const band: XY[] = [
     [-0.5, -0.62],
-    [-0.36, -0.42],
-    [-0.5, -0.2],
-    [-0.38, 0.05],
-    [-0.52, 0.3],
+    [-0.36, -0.3],
+    [-0.5, 0.05],
     [-0.4, 0.62],
     [0.02, 0.66],
-    [-0.08, 0.38],
-    [0.06, 0.12],
-    [-0.06, -0.14],
-    [0.06, -0.4],
+    [-0.08, 0.3],
+    [0.06, -0.1],
     [-0.04, -0.66],
-  ] as const;
-  const L = (b: XY, e: XY, w: number, f: 'base' | 'accent' = 'base') =>
-    sub(lf(f, b[0], b[1], e[0], e[1], Math.max(12, w * r), 0), 0.5);
+  ];
+  const L = (b: XY, e: XY, w: number, f: 'base' | 'extra' = 'base') =>
+    sub(lf(f, ...b, ...e, Math.max(12, w * r), 0), 0.5);
   return [
     el('base', x, y, r * 1.05, r * 0.8, a),
-    mk(pa('extra', `M${band.map(([f, g]) => S(at(f, g))).join('L')}Z`)),
-    L(at(0.5, 0.34), at(1.9, 0.06), 0.56),
-    L(at(0.42, -0.4), at(1.84, -0.08), 0.52),
-    L(at(1.45, 0.14), at(1.92, 0.05), 0.3, 'accent'),
-    L(at(1.4, -0.16), at(1.86, -0.07), 0.3, 'accent'),
-    ...[-0.3, 0.06, 0.42].map((f) => {
-      const [cx, cy] = at(f, -0.62);
-      return sub(ci('accent', cx, cy, Math.max(6, r * 0.17)), 0.45);
-    }),
-    lw(
-      `M${S(at(0.7, -0.02))}L${S(at(1.05, -0.02))}L${S(at(1.15, 0.08))}L${S(at(1.25, -0.04))}L${S(at(1.7, -0.02))}`,
-      0.7,
-    ),
+    mk(pa('extra', `M${band.map((p) => S(at(...p))).join('L')}Z`)),
+    L(at(0.5, 0.34), at(1.8, 0.06), 0.56),
+    L(at(0.42, -0.4), at(1.74, -0.08), 0.52),
+    L(at(1.4, 0.12), at(1.82, 0.05), 0.3, 'extra'),
+    L(at(1.32, -0.15), at(1.76, -0.07), 0.3, 'extra'),
+    lw(`M${S(at(0.7, -0.02))}L${S(at(1.05, -0.02))}L${S(at(1.15, 0.08))}L${S(at(1.25, -0.04))}L${S(at(1.6, -0.02))}`, 0.7),
   ];
 }
 
@@ -250,71 +222,49 @@ const nacrebrawl = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...leg([0, -80], [30, -112], [54, -56], [66, 0], 8),
-      ...leg([-24, -80], [-54, -116], [-82, -56], [-94, 0], 8),
-    ),
-    px(
-      'fistF',
-      'armF',
-      2,
-      { surface: 'chitin' },
-      ca('base', 40, -118, 66, -158, 9, 8),
-      ...chela(66, -186, 31, -66),
-    ),
-    pc('stalks', 'head', 2, ...stalks([8, -150], [26, -148], 30)),
-    px(
-      'body',
-      'body',
-      3,
-      { ...stone, role: 'hook' },
-      ...carapace(-6, -112, 76, 48, [
-        [-40, -152, 10],
-        [-12, -158, 8],
-        [-62, -134, 8],
-      ]),
-    ),
+    pc('legsF', 'legBF', 1, ...leg([-30, -92], [-72, -104], [-90, -2], 8.5), ...leg([10, -92], [46, -104], [58, -2], 8.5)),
+    px('fistF', 'armF', 2, { surface: 'chitin' }, ca('base', 30, -128, 50, -170, 9, 8), ...chela(54, -196, 30, -72)),
+    pc('stalks', 'head', 2, ...stalks([10, -150], [26, -146], 24)),
+    px('body', 'body', 3, { ...speck(7), role: 'hook' }, ...pebble(-8, -118, 64, 44, -14)),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([30, -84], [76, -104], [98, -50], [110, 0], 8),
-      ...leg([-26, -78], [-68, -100], [-98, -52], [-112, 0], 8),
-      ...leg([4, -70], [24, -60], [30, -24], [34, 0], 8),
+      ...paddle([-46, -86], [-86, -92], [-112, -66], 8),
+      ...leg([-26, -80], [-62, -94], [-76, -2], 9),
+      ...leg([0, -78], [20, -92], [24, -2], 9),
+      ...leg([24, -82], [58, -96], [76, -2], 9),
     ),
     px(
       'fist',
       'armN',
       5,
       { surface: 'chitin' },
-      ca('base', 48, -96, 70, -130, 10, 9),
-      sub(ci('base', 70, -130, 12), 0.45),
-      ...chela(110, -134, 35, -54),
+      ca('base', 40, -104, 74, -126, 10, 9),
+      sub(ci('base', 74, -126, 12), 0.45),
+      ...chela(94, -158, 34, -62),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [10, -180],
-      [32, -176],
+      [12, -176],
+      [30, -170],
     ],
-    size: 21,
+    size: 20,
   },
-  head: [32, -152],
-  mouth: [66, -108],
-  center: [-6, -112],
+  head: [24, -156],
+  mouth: [56, -112],
+  center: [-8, -118],
   motion: motion('bob', 'lunge', 0.6, 0.035),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'the river-stone carapace, now high on braced legs behind two equal closed red-banded chelae',
-  batch: 'P10',
-  k: 0.88,
-  dx: -10,
+  hook: 'the pearl-rimmed river-stone carapace, tilted up on braced legs behind two equal closed red-banded chelae',
+  batch: 'T23d',
+  k: 0.92,
+  dx: 2,
 });
 
 export default {
-  provenance: provenance('content/families/nacrab/brief.ts', 'P10', 1),
+  provenance: provenance('content/families/nacrab/brief.ts', 'T23d', 2),
   arts: [nacrab, nacrestone, nacrebrawl],
 } satisfies FormArtModule;

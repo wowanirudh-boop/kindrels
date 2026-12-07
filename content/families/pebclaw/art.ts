@@ -8,10 +8,12 @@ const stone = { surface: 'stone' } as const;
 type XY = [number, number];
 const r = Math.round;
 
-/** Walking legs seen from the front: hip under the shell rim, a high knee, then out and down. */
+/** Walking legs seen from the front: hip under the shell rim, a high knee, then out and down to a dark tip. */
 const legs = (list: XY[][], rad: number) =>
-  list.flatMap((p) => jointLeg('base', p, rad, { knees: true, hook: 'accent' }));
-const mirror = (list: XY[][]): XY[][] => list.map((l) => l.map(([x, y]) => [-x, y] as XY));
+  list.flatMap(([h, k, f]) => [
+    ...jointLeg('base', [h, k, f] as XY[], rad, { knees: true }),
+    sub(ca('accent', r(k[0] + (f[0] - k[0]) * 0.78), r(k[1] + (f[1] - k[1]) * 0.78), f[0], f[1], rad * 0.78, 5), 0.45),
+  ]);
 
 /**
  * A chela held forward, palm centred at `p` (size `z`), fingers pointing along `a` degrees:
@@ -47,11 +49,12 @@ const shell = (w: number, top: number, bot: number): Prim[] => [
   lw(`M${r(-w * 0.82)} ${top + 14}L${r(-w * 0.3)} -66L${r(w * 0.36)} ${top}M${r(-w * 0.3)} -66L${r(w * 0.3)} -62L${r(w * 0.84)} ${top + 12}M${r(w * 0.3)} -62L${r(w)} -58`, 0.7),
 ];
 
-const L1: XY[][] = [
-  [[-50, -82], [-76, -150], [-92, -8]],
-  [[-60, -72], [-96, -136], [-106, -8]],
-  [[-64, -60], [-110, -114], [-120, -8]],
+const F1: XY[][] = [
+  [[-52, -70], [-82, -112], [-88, -6]],
+  [[-60, -58], [-96, -90], [-100, -6]],
+  [[-60, -44], [-104, -64], [-110, -6]],
 ];
+const N1: XY[][] = F1.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
 /* Stage 1: a low, wide stone crab; legs splayed sideways, both pincers held forward, one a crusher. */
 const pebclaw = form({
@@ -62,37 +65,37 @@ const pebclaw = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...legs(L1, 10)),
-    pc('legs', 'legBN', 1, ...legs(mirror(L1), 10)),
-    pc('eyes', 'head', 2, ca('base', 4, -96, -2, -128, 7.5, 7), ca('base', 34, -96, 42, -126, 7.5, 7)),
+    pc('legsF', 'legBF', 1, ...legs(F1, 6.5)),
+    pc('legs', 'legBN', 1, ...legs(N1, 7)),
+    pc('eyes', 'head', 2, ca('base', 0, -92, -4, -132, 6, 5.5), ca('base', 26, -92, 32, -130, 6, 5.5)),
     px(
       'body',
       'body',
       3,
       { ...stone, belly: { fill: 'second', depth: 0.26 }, marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.07 } },
-      ...shell(78, -102, -30),
-      ...barnacles([[-46, -88, 10], [52, -90, 9]]),
+      ...shell(70, -100, -22),
+      ...barnacles([[-38, -80, 9], [44, -78, 8]]),
     ),
-    pc('clawF', 'armF', 4, ...chela([-40, -44], [-44, -30], 20, 0, 0.8)),
-    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([44, -50], [52, -34], 32, 180, 1)),
+    pc('clawF', 'armF', 4, ...chela([-34, -40], [-44, -26], 16, 0, 0.8)),
+    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([40, -46], [40, -26], 29, 184, 1.1)),
   ],
-  eyes: { style: 'bead', at: [[-2, -132], [42, -130]], size: 26 },
-  head: [20, -96],
-  mouth: [10, -40],
-  center: [0, -66],
+  eyes: { style: 'bead', at: [[-4, -138], [32, -136]], size: 22 },
+  head: [14, -92],
+  mouth: [6, -40],
+  center: [0, -64],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'one oversized black-tipped crusher claw held forward under a wide, flat granite carapace',
-  k: 0.8,
 });
 
-const L2: XY[][] = [
-  [[-54, -84], [-82, -156], [-98, -8]],
-  [[-64, -74], [-102, -142], [-114, -8]],
-  [[-70, -62], [-118, -120], [-128, -8]],
+const F2: XY[][] = [
+  [[-58, -76], [-86, -122], [-90, -6]],
+  [[-66, -62], [-100, -98], [-102, -6]],
+  [[-66, -46], [-106, -70], [-110, -6]],
 ];
+const N2: XY[][] = F2.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
-/* Stage 2: wider still, the shell carries a crag of stacked rock and barnacles, a small reef. */
+/* Stage 2: a bigger stone crab crusted with barnacles along its rim; the crusher is raised high in threat. */
 const pebtor = form({
   id: 'pebtor',
   family,
@@ -101,39 +104,27 @@ const pebtor = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...legs(L2, 11)),
-    pc('legs', 'legBN', 1, ...legs(mirror(L2), 11)),
-    px(
-      'crag',
-      'crest',
-      2,
-      { ...stone, role: 'feature', marking: { kind: 'dapples', fill: 'extra', n: 6, size: 0.08, seed: 3 } },
-      po('base', -84, -96, -76, -150, -46, -178, -20, -150, -12, -100),
-      po('base', -34, -104, -22, -192, 8, -222, 34, -186, 40, -104),
-      po('base', 20, -100, 40, -158, 70, -162, 86, -96),
-      lw('M-76 -150L-48 -136L-46 -178M-48 -136L-30 -104M-22 -192L6 -170L8 -222M6 -170L18 -104M40 -158L54 -138L70 -162', 0.7),
-      ...barnacles([[-60, -160, 10], [14, -196, 9], [58, -146, 9], [-6, -134, 8]]),
-    ),
-    pc('eyes', 'head', 3, ca('base', 10, -96, 4, -128, 8, 7.5), ca('base', 40, -96, 50, -126, 8, 7.5)),
+    pc('legsF', 'legBF', 1, ...legs(F2, 7)),
+    pc('legs', 'legBN', 1, ...legs(N2, 7.5)),
+    pc('eyes', 'head', 2, ca('base', -22, -96, -30, -128, 6.5, 6), ca('base', 6, -96, 10, -126, 6.5, 6)),
     px(
       'body',
       'body',
-      4,
-      { ...stone, belly: { fill: 'second', depth: 0.26 }, marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.07 } },
-      ...shell(84, -106, -30),
-      ...barnacles([[-74, -82, 9], [76, -84, 8]]),
+      3,
+      { ...stone, belly: { fill: 'second', depth: 0.26 }, marking: { kind: 'dapples', fill: 'extra', n: 9, size: 0.07 } },
+      ...shell(78, -106, -22),
+      ...barnacles([[-62, -88, 12], [-28, -102, 13], [8, -106, 11], [50, -96, 12], [74, -72, 10], [-80, -64, 10]]),
     ),
-    pc('clawF', 'armF', 5, ...chela([-44, -44], [-50, -30], 22, 0, 0.8)),
-    px('claw', 'armN', 6, { ...stone, role: 'hook' }, ...chela([48, -52], [62, -38], 40, 186, 1.2)),
+    pc('clawF', 'armF', 4, ...chela([-38, -40], [-46, -26], 18, 0, 0.8)),
+    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([60, -74], [80, -138], 34, -112, 1.4)),
   ],
-  eyes: { style: 'keen', at: [[4, -132], [50, -130]], size: 27 },
-  head: [24, -100],
-  mouth: [12, -40],
+  eyes: { style: 'keen', at: [[-30, -134], [10, -132]], size: 24 },
+  head: [-10, -104],
+  mouth: [6, -40],
   center: [0, -70],
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a huge black-tipped crusher claw held forward under a carapace crowned with a barnacled rock crag',
-  k: 0.72,
+  hook: 'a huge black-tipped crusher claw raised high beside a barnacle-crusted granite carapace',
 });
 
 export default {

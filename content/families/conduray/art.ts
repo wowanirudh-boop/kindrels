@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'conduray';
 /** Electric gold hide, a pale underside, cyan organ glow and sparks, bronze marbling. */
@@ -12,10 +12,10 @@ const r = Math.round;
  * foreshortens to an ellipse (rx × ry) tilted `rot` degrees nose-up. u runs nose-ward along the
  * midline, v to the near side (both -1..1 of the disc radius).
  */
-const CX = 20;
-const CY = -112;
-const RX = 92;
-const RY = 60;
+const CX = 18;
+const CY = -116;
+const RX = 100;
+const RY = 64;
 const ROT = -10;
 const D = (u: number, v: number): XY => {
   const a = (ROT * Math.PI) / 180;
@@ -53,7 +53,7 @@ function organ(u: number, v: number, a: number, b: number, s: number): Prim[] {
   const K = (du: number, dv: number) => P(u + du * a, v + dv * b * s);
   const plate = `M${K(-1, 0)}C${K(-1, 1.2)} ${K(1, 1.2)} ${K(1, 0)}C${K(1, -0.9)} ${K(0.3, -0.9)} ${K(0, -0.35)}C${K(-0.3, -0.9)} ${K(-1, -0.9)} ${K(-1, 0)}Z`;
   const zig = [-0.7, -0.42, -0.14, 0.14, 0.42, 0.7].map((du, i) => D(u + du * a, v + (i % 2 ? 0.55 : 0.05) * b * s));
-  return [mk(pa('second', plate)), mk(spark(zig, 10, 10))];
+  return [mk(pa('second', plate)), mk(spark(zig, 13, 13))];
 }
 
 /** Short sparks crackling along the disc margin, clipped to the disc (they never float free). */
@@ -65,8 +65,19 @@ const edgeSparks = (list: [number, number][]) =>
       const k = i % 2 ? 0.86 : 0.97;
       pts.push(D(Math.cos(t) * k, Math.sin(t) * k));
     }
-    return mk(spark(pts, 8, 6));
+    return mk(spark(pts, 12, 11));
   });
+
+/** The tail flicks sideways while it glides; seen from above, it curls up-screen behind the disc. */
+const TAIL: [number, number, number][] = [
+  [-62, -104, 26],
+  [-92, -112, 20],
+  [-110, -130, 15],
+  [-116, -150, 11],
+];
+/** A flat pelvic fin lobe on one side (s), lying in the disc plane behind the disc. */
+const pelvic = (s: number) =>
+  `M${P(-0.8, 0.5 * s)}C${P(-1.1, 0.7 * s)} ${P(-1.34, 0.6 * s)} ${P(-1.3, 0.36 * s)}C${P(-1.26, 0.2 * s)} ${P(-1.06, 0.14 * s)} ${P(-0.9, 0.12 * s)}Z`;
 
 const DISC = `M${P(1, 0)}C${P(1, 0.56)} ${P(0.56, 1)} ${P(0, 1)}C${P(-0.56, 1)} ${P(-1, 0.56)} ${P(-1, 0)}C${P(-1, -0.56)} ${P(-0.56, -1)} ${P(0, -1)}C${P(0.56, -1)} ${P(1.02, -0.56)} ${P(1, 0)}Z`;
 
@@ -78,71 +89,56 @@ const conduray = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('pelvicF', 'wingF', 1, lf('base', ...D(-0.82, -0.5), ...D(-1.34, -0.62), 26, -4), lw(`M${P(-0.88, -0.52)}L${P(-1.24, -0.6)}`, 0.5)),
+    pc('pelvicF', 'wingF', 1, pa('base', pelvic(-1)), lw(`M${P(-0.95, -0.3)}L${P(-1.2, -0.5)}`, 0.5)),
     pc(
       'tail',
       'tail1',
       2,
-      pa(
-        'base',
-        tube([
-          [-56, -100, 24],
-          [-84, -96, 19],
-          [-104, -90, 14],
-          [-118, -86, 11],
-        ]),
-      ),
-      sub(lf('base', -70, -112, -88, -138, 20, 5), 0.45),
-      lw('M-74 -116L-86 -132', 0.5),
-      sub(lf('base', -96, -100, -110, -122, 16, 4), 0.45),
-      sub(pa('base', 'M-112 -94C-124 -122 -142 -116 -134 -98C-142 -78 -126 -66 -112 -80Z'), 0.45),
-      lw('M-118 -88L-134 -104', 0.5),
-      lw('M-118 -86L-134 -80', 0.5),
+      pa('base', tube(TAIL)),
+      sub(lf('base', -94, -116, -82, -142, 16, -4), 0.45),
+      sub(lf('base', -106, -134, -94, -156, 13, -3), 0.45),
+      sub(pa('base', 'M-108 -150C-102 -176 -118 -196 -130 -186C-140 -176 -136 -158 -124 -148Z'), 0.45),
+      lw('M-117 -156L-126 -182', 0.5),
+      lw('M-120 -154L-132 -168', 0.5),
     ),
     pc('rim', 'body', 3, pa('second', DISC.replace(/-?\d+ -?\d+/g, (m) => {
       const [x, y] = m.split(' ').map(Number) as XY;
-      return `${x} ${y + 9}`;
+      return `${x} ${y + 10}`;
     }))),
     px(
       'disc',
       'body',
       4,
-      { surface: 'glossy' },
+      { surface: 'matte' },
       pa('base', DISC),
-      ...organ(0.42, -0.5, 0.3, 0.3, -1),
-      ...organ(0.42, 0.42, 0.32, 0.34, 1),
+      ...organ(0.32, -0.42, 0.3, 0.32, -1),
+      ...organ(0.32, 0.38, 0.32, 0.34, 1),
       ...edgeSparks([
-        [-40, 10],
-        [30, 80],
-        [200, 250],
+        [-75, -25],
+        [40, 95],
       ]),
-      ...[
-        [-0.3, -0.2],
-        [-0.55, 0.3],
-        [0.0, 0.05],
-        [-0.25, 0.6],
-      ].map(([u, v]) => mk(ci('extra', ...D(u as number, v as number), 5))),
-      lw(`M${P(-0.95, 0)}Q${P(0, -0.06)} ${P(0.62, 0)}`, 0.5),
-      lw(`M${P(0.6, -0.22)}L${P(0.5, -0.22)}`, 0.8),
-      lw(`M${P(0.6, 0.16)}L${P(0.5, 0.16)}`, 0.8),
+      lw(`M${P(-0.95, 0)}Q${P(0, -0.06)} ${P(0.5, 0)}`, 0.5),
+      lw(`M${P(-0.3, -0.84)}Q${P(-0.6, -0.5)} ${P(-0.88, -0.3)}`, 0.5),
+      lw(`M${P(-0.3, 0.84)}Q${P(-0.6, 0.5)} ${P(-0.88, 0.3)}`, 0.5),
+      lw(`M${P(0.44, -0.18)}l-7 2`, 0.8),
+      lw(`M${P(0.46, 0.14)}l-7 2`, 0.8),
     ),
-    pc('pelvicN', 'wingN', 5, lf('base', ...D(-0.82, 0.62), ...D(-1.3, 0.92), 28, 4), lw(`M${P(-0.88, 0.66)}L${P(-1.22, 0.86)}`, 0.5)),
-    px('head', 'head', 6, { surface: 'glossy' }, sub(el('base', ...D(0.72, -0.04), 22, 30, ROT), 0.45)),
+    pc('pelvicN', 'wingN', 5, pa('base', pelvic(1)), lw(`M${P(-0.95, 0.3)}L${P(-1.2, 0.5)}`, 0.5)),
   ],
   eyes: {
     style: 'round',
-    at: [D(0.74, -0.22), D(0.76, 0.12)],
-    size: 18,
+    at: [D(0.6, -0.18), D(0.62, 0.14)],
+    size: 20,
     iris: 'accent',
   },
-  head: D(0.72, 0),
+  head: D(0.64, 0),
   mouth: D(1, 0.1),
   center: [CX, CY],
   motion: motion('swim', 'swoop', 0.45, 0.04),
   anatomy: ['fins', 'tail', 'floating'],
   hook: 'twin kidney organs glowing cyan through a round golden disc, sparks crackling along its rim, a short paddle-finned tail',
-  k: 0.96,
-  dx: 2,
+  k: 0.93,
+  dx: 6,
 });
 
 export default {

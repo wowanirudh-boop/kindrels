@@ -7,7 +7,7 @@ export const brief: FamilyBrief = {
   concept:
     'A rust-red fiddler crab of the escarpment sea port: a square carapace joined by riveted copper seams, long eye stalks, one small claw and one big pale claw; it grows into a heavy crab whose carapace is hammered hull plate and whose great claw becomes giant, held high and waved.',
   inspiration: [
-    'fiddler crabs (a square carapace, long eye stalks, one small claw and one huge pale claw waved in the air)',
+    'fiddler crabs (a square carapace, long eye stalks, one small claw and one huge pale claw waved overhead)',
     'rusted riveted iron ship hulls, copper sheathing and dockside bollards',
     'barnacles crusted on harbour pilings',
   ],

@@ -5,9 +5,9 @@ export const brief: FamilyBrief = {
   familyId: familyId('cuspecter'),
   version: 2,
   concept:
-    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big dark eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in a prayer guard, while its pale abdomen fades behind it into drifting wisps.',
+    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big dark eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
   inspiration: [
-    'praying mantis: a triangular head with large eyes on a long prothorax, raptorial forelegs folded in the prayer guard, a long abdomen under folded wings',
+    'praying mantis: a triangular head with large eyes on a long prothorax, raptorial forelegs folded in the praying pose, a long abdomen under folded wings',
     'old steel blades and serrated customs-house paper cutters, and drifting fog',
   ],
   catalog: {
@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
     metal: 'straight-edged steel blade forelegs with a bevel seam and serrated teeth',
     ghost: 'a pale abdomen whose tip frays into tapering fog wisps',
   },
-  hook: 'serrated steel-blade raptorial forelegs folded in a prayer guard under a triangular head',
+  hook: 'serrated steel-blade raptorial forelegs folded in the praying pose under a triangular head',
   anchors: [
     'triangular head with large dark compound eyes on a long upright prothorax',
     'pale abdomen held out behind under dark folded wings, its tip fading into wisps',
@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['metal', 'ghost'],
-      change: 'single form: an upright ghost mantis with steel blade forelegs in a prayer guard and an abdomen fading into wisps',
+      change: 'single form: an upright ghost mantis with steel blade forelegs in the praying pose and an abdomen fading into wisps',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
   ],
