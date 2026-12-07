@@ -82,7 +82,7 @@ const meltbead = form({
   plan: 'shelled',
   cls: 'xs',
   palette,
-  batch: 'P09',
+  batch: 'ART2-C',
   pieces: [
     pc('antF', 'head', 1, ...antenna(82, -54, 94, -88, 118, -100)),
     pc(
@@ -185,7 +185,7 @@ const meltdome = form({
   plan: 'shelled',
   cls: 's',
   palette,
-  batch: 'P09',
+  batch: 'ART2-C',
   pieces: [
     pc('antF', 'head', 1, ...antenna(102, -44, 112, -92, 100, -144)),
     pc(
@@ -314,21 +314,21 @@ const meltlantern = form({
   plan: 'shelled',
   cls: 'm',
   palette,
-  batch: 'P09',
+  batch: 'ART2-C',
   pieces: [
     px(
       'wingF',
       'wingF',
       0,
       { surface: 'gel' },
-      ...hindwing([-2, -104], [-112, -184], 36, -8, ['M-12 -114Q-60 -152 -104 -180']),
+      ...hindwing([-2, -104], [-96, -170], 34, -8, ['M-12 -112Q-54 -146 -88 -166']),
     ),
     px(
       'elytF',
       'wingF',
       1,
       { surface: 'glossy' },
-      ...elytron(0.7, 44, [38, -108], 1.08),
+      ...elytron(0.7, 70, [42, -108], 1.08),
     ),
     pc('antF', 'head', 1, ...antenna(90, -76, 98, -116, 114, -140)),
     pc(
@@ -347,9 +347,9 @@ const meltlantern = form({
           [-56, -54],
         ],
         [
-          [80, -4],
-          [24, -4],
-          [-66, -4],
+          [80, -6],
+          [24, -6],
+          [-66, -6],
         ],
         6,
       ),
@@ -377,14 +377,14 @@ const meltlantern = form({
       'wingN',
       5,
       { surface: 'gel' },
-      ...hindwing([-8, -96], [-112, -132], 34, 14, ['M-20 -100Q-66 -118 -104 -132']),
+      ...hindwing([-8, -96], [-100, -118], 32, 10, ['M-20 -98Q-60 -110 -92 -118']),
     ),
     px(
       'elytN',
       'wingN',
       6,
       { surface: 'glossy', role: 'feature' },
-      ...elytron(0.84, 16, [28, -94], 1.1),
+      ...elytron(0.8, 50, [34, -98], 1.1),
     ),
     pc(
       'legs',
@@ -402,9 +402,9 @@ const meltlantern = form({
           [-52, -48],
         ],
         [
-          [96, -4],
-          [36, -4],
-          [-70, -4],
+          [96, -6],
+          [36, -6],
+          [-70, -6],
         ],
         6.5,
       ),
@@ -422,7 +422,7 @@ const meltlantern = form({
   head: [98, -66],
   mouth: [118, -48],
   center: [-10, -110],
-  dx: -12,
+  dx: -14,
   motion: motion('bob', 'pounce', 0.45, 0.03),
   anatomy: ['shell', 'legs', 'wings'],
   hook: 'the clear-rimmed gold dome split open: both wing cases lifted over spread ember-red hindwings, a beetle taking off',

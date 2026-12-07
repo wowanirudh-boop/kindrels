@@ -1,6 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ca, ci, dustKick, el, form, motion, pa, pc, po, provenance, px, strata, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  dustKick,
+  el,
+  form,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  strata,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'mudlid';
 /**
@@ -51,7 +65,10 @@ function lid(hx: number, hy: number, len: number, w: number, ang: number, o: Lid
   if (o.moss) out.push(tuft('extra', P(len * 0.62, -ry * 0.7), P(len * 0.6, -ry - 26), 4, 44));
   if (o.hinge) {
     const [ax, ay] = P(16, ry * 0.7);
-    out.push(ca('accent', ax, ay, hx - 4, hy + 8, 6, 5.2), ca('accent', ax + 10, ay + 2, hx + 8, hy + 10, 5.4, 5.2));
+    out.push(
+      ca('accent', ax, ay, hx - 4, hy + 8, 6, 5.2),
+      ca('accent', ax + 10, ay + 2, hx + 8, hy + 10, 5.4, 5.2),
+    );
   }
   return out;
 }
@@ -93,7 +110,13 @@ const mudlid = form({
   palette,
   pieces: [
     pc('hole', 'root', 0, ...burrow(-4, 92)),
-    px('lid', 'tail2', 1, { role: 'hook', surface: 'stone' }, ...lid(-64, -22, 172, 58, -64, { hinge: true })),
+    px(
+      'lid',
+      'tail2',
+      1,
+      { role: 'hook', surface: 'stone' },
+      ...lid(-64, -22, 172, 58, -64, { hinge: true }),
+    ),
     pc(
       'legsF',
       'legBF',

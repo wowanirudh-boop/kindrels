@@ -1,6 +1,21 @@
 import type { ArtPiece, EyeSpec, FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ca, el, form, lf, mk, motion, pa, pc, provenance, px, strata, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  strata,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'noxfuzz';
 type S = 'base' | 'second' | 'accent' | 'extra';
@@ -225,10 +240,10 @@ const noxbristle = nox({
       ),
       ...farLeg(
         [
-          [34, -58],
-          [24, -96],
-          [0, -64],
-          [-6, -26],
+          [30, -60],
+          [14, -100],
+          [-14, -64],
+          [-26, -24],
         ],
         8,
       ),
@@ -238,18 +253,17 @@ const noxbristle = nox({
       'tail2',
       2,
       { role: 'hook' },
-      bristle('accent', [-30, -166], [-26, -206], 30),
-      bristle('accent', [-62, -160], [-80, -196], 32),
-      bristle('accent', [-86, -138], [-110, -162], 30),
-      bristle('accent', [-94, -110], [-114, -120], 24),
+      bristle('accent', [-40, -176], [-40, -214], 30),
+      bristle('accent', [-70, -164], [-92, -196], 32),
+      bristle('accent', [-90, -136], [-118, -150], 28),
     ),
     px(
       'abdomen',
       'tail1',
       3,
       { surface: 'fur' },
-      el('base', -42, -110, 60, 50, -34),
-      patch('accent', [-76, -148], 40, 26, -34),
+      el('base', -44, -128, 56, 46, -44),
+      patch('accent', [-72, -166], 38, 26, -44),
     ),
     pc(
       'body',
@@ -265,10 +279,10 @@ const noxbristle = nox({
       // The hind leg raised up and back to flick the hairs off the patch.
       ...hairyLeg(
         [
-          [14, -56],
-          [-20, -96],
-          [-64, -88],
-          [-96, -136],
+          [8, -62],
+          [-24, -92],
+          [-62, -80],
+          [-100, -112],
         ],
         9,
         'extra',
@@ -277,10 +291,10 @@ const noxbristle = nox({
       ),
       ...hairyLeg(
         [
-          [26, -44],
-          [12, -82],
-          [-12, -44],
-          [-18, -6],
+          [24, -48],
+          [8, -92],
+          [-22, -50],
+          [-34, -6],
         ],
         9,
         'extra',
@@ -456,7 +470,17 @@ const cracks = (pts: [number, number, number][][]): Prim[] => pts.map((p) => mk(
 /** An ember tuft: an orange bristle tuft with a molten-yellow core. */
 const ember = (b: XY, t: XY, spread: number): Prim[] => [
   bristle('accent', b, t, spread, false),
-  sub(tuft('extra', b, [rd(b[0] + (t[0] - b[0]) * 0.6), rd(b[1] + (t[1] - b[1]) * 0.6)], 3, spread * 0.6, false), 0.4),
+  sub(
+    tuft(
+      'extra',
+      b,
+      [rd(b[0] + (t[0] - b[0]) * 0.6), rd(b[1] + (t[1] - b[1]) * 0.6)],
+      3,
+      spread * 0.6,
+      false,
+    ),
+    0.4,
+  ),
 ];
 
 // Branch: low, wide and heavy on legs splayed flat; the same violet fur crusted with basalt ash,
@@ -539,7 +563,7 @@ const noxcinder = nox({
         ],
         9.5,
         'accent',
-        'extra',
+        'accent',
         null,
       ),
       ...hairyLeg(
@@ -551,7 +575,7 @@ const noxcinder = nox({
         ],
         9.5,
         'accent',
-        'extra',
+        'accent',
         'base',
       ),
       ...hairyLeg(
@@ -563,7 +587,7 @@ const noxcinder = nox({
         ],
         9.5,
         'accent',
-        'extra',
+        'accent',
         'base',
       ),
     ),
