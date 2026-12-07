@@ -1,0 +1,32 @@
+/**
+ * Quarry Hall (track R7): the metal hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on quarrytown.
+ */
+import { defineArea } from '../../../_lib';
+import { ironHallLegend } from './legend';
+
+export const AREA = defineArea({
+  id: 'quarry-hall',
+  regionId: 'iron-capital',
+  kind: 'hall',
+  name: 'Quarry Hall',
+  legend: ironHallLegend('metal'),
+  ground: [
+    '||||||||||||||||||',
+    '|oooooovvvvoooooo|',
+    '|oooooovvvvoooooo|',
+    '|oooooooooooooooo|',
+    '|ooloolommolooloo|',
+    '|ooooooommooooooo|',
+    '|ooooooommooooooo|',
+    '|ooooooommooooooo|',
+    '|ooloolommolooloo|',
+    '|ooooooommooooooo|',
+    '|ooooooommooooooo|',
+    '|ooooooommooooooo|',
+    '|oooooooooooooooo|',
+    '|||||||||D||||||||',
+  ],
+  warps: [{ id: 'entrance', x: 9, y: 13, exit: 'up', to: { areaId: 'quarrytown', warpId: 'hall-door' } }],
+  objects: [{ kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Quarry Hall.' }],
+  spawn: { x: 9, y: 12, facing: 'up' },
+});

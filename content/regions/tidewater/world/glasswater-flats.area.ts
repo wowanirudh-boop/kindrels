@@ -3,6 +3,8 @@
  * hold the walking habitat; the lagoon and the tidal channel along the north edge hold the
  * water habitat (the coast always has one, world-regions draft §3.3). The channel mouth in
  * the north edge leads into Rootwater Mangrove, so the mangrove needs the Reed Skiff.
+ * R1 additions: the east edge continues on foot into Ricegrass Floodplain; the southern lagoon
+ * and a water channel in the south edge lead (by water) into Eveningtide Flats.
  */
 import { defineArea } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
@@ -34,17 +36,19 @@ export const AREA = defineArea({
     '#...........#....._...........,,,,,,,,,,,.......###........#',
     '#................._...........,,,,,,,,,,,.......###........#',
     '#................._......#....,,,,,,,,,,,..................#',
-    '#................._...........,,,,,,,,,,,..................#',
-    '=======..........._.................................#......#',
-    '=======____________........................................#',
+    '#................._...........,,,,,,,,,,,...................',
+    '=======..........._.................................#.......',
+    '=======____________.........................................',
     '=======....................................................#',
     '#..........................................................#',
     '#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#',
     '#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#',
     '#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#',
-    '############################################################',
+    '##############################~~~~~~~#######################',
   ],
   seams: [
+    { edge: 'right', areaId: 'ricegrass-floodplain', offset: -5, range: [19, 22] },
+    { edge: 'down', areaId: 'eveningtide-flats', offset: -6, range: [30, 37] },
     { edge: 'left', areaId: 'stiltmoor', offset: -6, range: [20, 23] },
     { edge: 'up', areaId: 'rootwater-mangrove', offset: -10, range: [20, 28] },
   ],
@@ -55,6 +59,7 @@ export const AREA = defineArea({
     { habitatId: 'glasswater-saltgrass', rect: [46, 8, 9, 4] },
     { habitatId: 'glasswater-lagoon', rect: [20, 9, 8, 5] },
     { habitatId: 'glasswater-lagoon', rect: [1, 0, 58, 6] },
+    { habitatId: 'glasswater-lagoon', rect: [1, 24, 58, 3] },
   ],
   spawn: { x: 2, y: 21, facing: 'right' },
 });
