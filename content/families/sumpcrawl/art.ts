@@ -24,8 +24,8 @@ function walk(xs: number[], y: number, back: number, fore: number): { near: Prim
     const dx = -back + ((back + fore) * i) / (xs.length - 1);
     const h = Math.abs(xs[1]! - xs[0]!) / 2;
     const sep = (q: Prim) => (i ? sub(q, 0.5) : q);
-    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.5), y - 5], [r1(x + dx * 1.1), -5.2])));
-    far.push(sep(limb('second', [x + h, y - 2], [r1(x + h + dx * 0.5), y - 4], [r1(x + h + dx * 1.15), -5.2])));
+    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.7), y + 3], [r1(x + dx), -2.5])));
+    far.push(sep(limb('second', [x + h, y - 3], [r1(x + h + dx * 0.75), y], [r1(x + h + dx * 1.05), -3.5])));
   });
   return { near, far };
 }
@@ -74,9 +74,9 @@ const bands = { kind: 'bands', fill: 'second', n: 10, size: 0.24 } as const;
 
 const legs1 = walk(
   Array.from({ length: 12 }, (_, i) => -70 + i * 11.6),
-  -34,
-  26,
-  10,
+  -32,
+  36,
+  20,
 );
 
 const sumpcrawl = form({
@@ -95,6 +95,7 @@ const sumpcrawl = form({
       limb('base', [-78, -38], [-96, -50], [-112, -56]),
     ),
     pc('legsF', 'legBF', 1, ...legs1.far),
+    pc('legs', 'legFN', 2, ...legs1.near),
 
     px(
       'body',
@@ -113,7 +114,6 @@ const sumpcrawl = form({
         ]),
       ),
     ),
-    pc('legs', 'legFN', 4, ...legs1.near),
     px(
       'glands',
       'body',
@@ -164,8 +164,8 @@ const sumpcrawl = form({
 const legs2 = walk(
   Array.from({ length: 9 }, (_, i) => -80 + i * 11.4),
   -32,
-  26,
-  8,
+  36,
+  12,
 );
 /** Legs held out from the reared column, bent at the knee, grasping forward. */
 const held = (ys: number[], x: number, fill: 'base' | 'second', o: number) =>
@@ -189,6 +189,7 @@ const sumpmaw = form({
       limb('second', [-88, -42], [-100, -62], [-112, -82]),
       limb('base', [-88, -38], [-104, -50], [-118, -58]),
     ),
+    pc('legs', 'legFN', 2, ...legs2.near),
     pc('legsF', 'legBF', 1, ...legs2.far, ...held([-90], 22, 'second', 4)),
 
     px(
@@ -225,7 +226,6 @@ const sumpmaw = form({
       ),
       ...[-66, -88].map((y) => sub(ca('second', 8, y - 4, 42, y + 6, 5.4, 5.4), 0.4)),
     ),
-    pc('legs', 'legFN', 4, ...legs2.near),
     pc('held', 'armN', 5, ...held([-76, -100], 30, 'base', 0)),
     px(
       'glands',
