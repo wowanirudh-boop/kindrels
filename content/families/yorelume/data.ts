@@ -265,5 +265,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   yorelume:
-    'The Firstborn: the first Kindrel, a vast and gentle long-necked grazer of ivory hide marked with dawn gold, its small head crowned by a halo of pale living antler. It wakes at the first nest in the finale and cannot be forced.',
+    'The Firstborn: the first Kindrel, a vast and gentle long-necked grazer of ivory hide marked with dawn gold, its small head crowned by a halo of pale living antler. It sleeps beneath the first nest, and no force can make it change.',
 };

@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('rubbun'),
   version: 1,
   concept:
-    'A jerboa-like hopper that kicks up dust with its long feet; stone grows over its feet as plates, until the grown spring-hare stamps the ground hard enough to crack it.',
+    'A fast, darting jerboa-like hopper that kicks up dust with its long feet; stone grows over its feet as plates, until the grown spring-hare stamps the ground hard enough to crack it.',
   inspiration: [
     'long-eared jerboa (huge ears, long feet, banner-tufted tail)',
     'springhare (upright posture, powerful stamping hind legs)',

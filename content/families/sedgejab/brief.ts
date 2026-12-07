@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('sedgejab'),
   version: 1,
   concept:
-    'A boxing hare of the farm plains: long sedge-blade leaf ears, huge hind feet and round seed-head knuckles; it grows from a crouching leveret into a heavy, straw-ruffed brawler.',
+    'A fast, quick-footed boxing hare of the farm plains: long sedge-blade leaf ears, huge hind feet and round seed-head knuckles; it grows from a crouching leveret into a heavy, straw-ruffed brawler.',
   inspiration: [
     'brown hares rearing up to box in spring fields',
     'sedge and grass blades, seed heads and the straw stooks stacked at harvest',

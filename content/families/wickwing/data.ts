@@ -526,5 +526,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wickwing:
     'A four-winged feathered glider dinosaur of the volcanic badlands: flight feathers on its arms and its legs and a long feathered tail, every ember plume glowing at the tip; it grows into a larger glider whose feather tips burn as flames.',
   wickflare:
-    'New feature: the glow turns to flame (flame-tipped primaries and a swept flame crest). Over the lava fields at dusk, rings of glowing dots circle upward: a flock of Wickwings riding the heat.',
+    'The glow at its feather tips turns to real flame, and a swept flame crest rises on its head. Over the lava fields at dusk, rings of glowing dots circle upward: a flock of Wickwings riding the heat.',
 };

@@ -5,12 +5,13 @@
  * Twenty-two areas: five towns (Rootfall with the gate, Highbough, Sinkward, Reefmouth, Sunspire
  * the venue), eight routes in six climates, three underground areas and six hall buildings
  * (interiors and doors only; hall trainers and masters are other tracks'). The venue is Sunspire.
- * The hall definitions (`hallIds`) come with the hall track; the buildings exist and are linked.
+ * The hall definitions (`hallIds`) are track T24's (`trainers/halls.ts`), in story order.
  *
  * Plain data, like the Tidewater slice: the game and the tests read this module directly.
  */
-import type { AreaId, HallId, ItemId } from '../../../src/contracts/ids';
+import type { AreaId, ItemId } from '../../../src/contracts/ids';
 import type { RegionDef } from '../../../src/contracts/world';
+import { CANOPY_HALL_IDS } from './trainers/halls';
 
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
@@ -67,8 +68,8 @@ export const CANOPY_REGION: RegionDef = {
   },
   hubArea: area('rootfall'),
   venueArea: area('sunspire'),
-  /** The hall definitions (trainers, masters) belong to the hall track; the six buildings are built. */
-  hallIds: [] as HallId[],
+  /** The six halls in story order (track T24, `trainers/halls.ts`). */
+  hallIds: [...CANOPY_HALL_IDS],
   travelItems: [
     { capability: 'climb', itemId: item('grapple-line') },
     { capability: 'water', itemId: item('reed-skiff') },

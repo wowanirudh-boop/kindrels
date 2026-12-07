@@ -767,7 +767,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   quiddle:
     'A harbour sea duck that grows from a fluffy down duckling into a storm-riding eider wrapped in its own down.',
   quidwaddle:
-    'A sturdy boat-shaped sea duck; adds the adult eider plumage: black flank and a pale green nape.',
+    'A sturdy, boat-shaped sea duck in adult plumage, with a black flank and a pale green nape, that rides the harbour swell asleep.',
   quidstorm:
     'Big and braced with layered wings spread. Harbour folk gather a Quidstorm’s moulted down each spring and say a quilt of it can sleep out a gale.',
 };

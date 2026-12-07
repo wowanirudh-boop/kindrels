@@ -1,0 +1,84 @@
+/**
+ * Small builders for the Canopy Ruins' trainer data (track T24). Plain data: the engine builds
+ * every team when its battle is built (`buildNpcTeam`), from the band, `relLevel`, `storyPos`
+ * and the completed-region count.
+ */
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { BattleFormat } from '../../../../src/contracts/battle';
+import type {
+  ClassId,
+  FactionId,
+  FamilyId,
+  FormId,
+  RegionId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
+import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+
+export const REGION: RegionId = 'canopy';
+
+/** The six classes of trainers-competition §3.3. */
+export type CanopyClass =
+  | 'tactician'
+  | 'beastmaster'
+  | 'combat-specialist'
+  | 'naturalist'
+  | 'artificer'
+  | 'warden';
+
+/** The AI profile archetypes (trainers-competition §3.2). */
+export type CanopyProfile =
+  | 'aggressor'
+  | 'counterSpecialist'
+  | 'strategist'
+  | 'attrition'
+  | 'comboSpecialist'
+  | 'adaptive'
+  | 'opportunist'
+  | 'defensive'
+  | 'disruptor';
+
+/** A team member: a family, optionally a pinned form (for a branch outside the catalog) and an offset. */
+export function m(family: string, opts: { form?: string; offset?: number } = {}): TeamMemberTemplate {
+  return {
+    familyId: family as FamilyId,
+    ...(opts.form !== undefined ? { formOverride: opts.form as FormId } : {}),
+    ...(opts.offset !== undefined ? { offset: opts.offset } : {}),
+  };
+}
+
+export interface TrainerSpec {
+  id: string;
+  name: string;
+  title: string;
+  role: TrainerRole;
+  rel: RelLevel;
+  story: number;
+  cls: CanopyClass;
+  ai: CanopyProfile;
+  team: TeamMemberTemplate[];
+  intro: string;
+  defeat: string;
+  format?: BattleFormat;
+  faction?: string;
+  archetype?: string;
+}
+
+export function trainer(s: TrainerSpec): TrainerDef {
+  return {
+    id: s.id as TrainerId,
+    name: s.name,
+    title: s.title,
+    role: s.role,
+    regionId: REGION,
+    relLevel: s.rel,
+    storyPos: s.story,
+    classId: s.cls as ClassId,
+    aiProfile: s.ai,
+    team: { members: s.team, ...(s.archetype !== undefined ? { archetype: s.archetype } : {}) },
+    format: s.format ?? 'singles',
+    ...(s.faction !== undefined ? { factionId: s.faction as FactionId } : {}),
+    intro: [s.intro],
+    defeat: [s.defeat],
+  };
+}

@@ -102,5 +102,5 @@ describe('batch checks on the content', () => {
   it('has no same-plan look-alikes among stage-1 forms', () => {
     const first = fams.map((f) => f.arts[0]).filter((a) => a !== undefined);
     expect(lintSamePlanLookalikes(first)).toEqual([]);
-  });
+  }, 60_000); // Walks the whole catalog; over 5 s on a loaded CI runner.
 });

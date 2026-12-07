@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('yonderwing'),
   version: 1,
   concept:
-    'One of the three elders of the First Wilds (wind), the wanderer of the sky: an ancient wind-bird with clawed fingers on its wing bend, long layered tail streamers, a hooked beak and a crest of long swept plumes.',
+    'The elder of wind among the three elders of the First Wilds, the wanderer of the sky: an ancient wind-bird with clawed fingers on its wing bend, long layered tail streamers, a hooked beak and a crest of long swept plumes.',
   inspiration: [
     'the earliest birds (clawed fingers on the wing, a long feathered tail)',
     'long-tailed birds of paradise and tropicbirds (streamer tail feathers)',

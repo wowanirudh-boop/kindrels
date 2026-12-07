@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('hopleaf'),
   version: 1,
   concept:
-    'A desert locust whose wing cases are two living leaves: it rests in oasis scrub looking like a sprig, then springs away on huge folded hind legs.',
+    'A desert locust whose wing cases are two living leaves: it rests in oasis scrub looking like a sprig, then springs away fast on long folded hind legs.',
   inspiration: [
     'desert locusts and grasshoppers (saddle pronotum, folded jumping legs, segmented abdomen)',
     'leaf insects and katydids whose wings copy leaves, veins and all',

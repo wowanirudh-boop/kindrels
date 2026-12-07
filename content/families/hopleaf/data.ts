@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Hopleaf',
         types: ['grass', 'bug'],
         base: {
-          hp: 97,
-          atk: 90,
-          def: 69,
-          spa: 66,
-          spd: 86,
-          spe: 81,
+          hp: 72,
+          atk: 87,
+          def: 67,
+          spa: 65,
+          spd: 84,
+          spe: 114,
         },
         anatomy: ['legs', 'jaws', 'wings'],
         captureResistance: 55,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
+        talentPaths: ['wildgrowth', 'tempo', 'skirmisher'],
         talentExtras: [
           {
             id: 'hopleaf-family-grit',
@@ -253,7 +253,9 @@ export const FAMILY = defineFamily(
           'guard',
           'hazard',
           'heal',
+          'interrupt',
           'powder',
+          'priority',
           'sound',
           'terrain',
           'weather',
@@ -276,5 +278,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hopleaf:
-    'A desert locust whose wing cases are two living leaves: it rests in oasis scrub looking like a sprig, then springs away on huge folded hind legs.',
+    'A desert locust whose wing cases are two living leaves: it rests in oasis scrub looking like a sprig, then springs away fast on long folded hind legs.',
 };

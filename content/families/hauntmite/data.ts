@@ -997,7 +997,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hauntmite:
     'A pale ghost moth drawn to the observatory lamps: its wings carry big glowing eyespots and their trailing edges fray into wisps of night air.',
-  hauntlamp: 'Broader wings; the eyespot grows a ring of radial star points and glows like a lamp.',
+  hauntlamp: 'The eyespot grows a ring of radial star points and glows like a lamp.',
   hauntcandle:
     'The hindwings stretch into two long twisting tails like candle smoke. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
   hauntumbra:

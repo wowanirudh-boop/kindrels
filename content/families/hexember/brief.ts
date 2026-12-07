@@ -93,7 +93,7 @@ export const brief: FamilyBrief = {
       types: ['bug'],
       change: 'a lacewing (the antlion adult): a long slim abdomen and two pairs of veined lace wings',
       anatomy: ['legs', 'jaws', 'wings'],
-      branchNote: 'Branch 3 of 6. Suggested condition: grows with high friendship.',
+      branchNote: 'Branch 3 of 6. Suggested condition: grows in the forest.',
     },
     {
       formId: formId('hexfrost'),
