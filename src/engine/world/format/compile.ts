@@ -11,6 +11,7 @@ import {
   type ItemId,
 } from '../../../contracts/ids';
 import type { AreaKind, AreaMeta } from '../../../contracts/world';
+import { weatherTableProblems } from '../encounters/weather';
 import type {
   CompiledArea,
   CompiledGate,
@@ -36,7 +37,8 @@ export interface FormatIssue {
     | 'duplicate-id'
     | 'missing-climate'
     | 'bad-seam'
-    | 'blocked-exit';
+    | 'blocked-exit'
+    | 'bad-weather';
   areaId: string;
   message: string;
   at?: { x: number; y: number };
@@ -276,8 +278,12 @@ export function compileArea(src: AreaSource): CompileResult {
     if (!rectInside(h.rect)) issue('out-of-bounds', `habitat zone "${h.habitatId}" is outside the area`);
     else habitats.push({ habitatId: h.habitatId as HabitatId, rect: h.rect });
   }
-  for (const z of src.climateZones ?? [])
+  for (const z of src.climateZones ?? []) {
     if (!rectInside(z.rect)) issue('out-of-bounds', `a ${z.climate} climate zone is outside the area`);
+    if (z.weather)
+      for (const p of weatherTableProblems(z.weather))
+        issue('bad-weather', `a ${z.climate} climate zone: ${p}`);
+  }
 
   // Spawn: the given one, else the first open tile.
   let spawn = src.spawn ? { x: src.spawn.x, y: src.spawn.y, facing: src.spawn.facing ?? 'down' } : null;
@@ -301,6 +307,9 @@ export function compileArea(src: AreaSource): CompileResult {
           climateZones: src.climateZones.map((z) => ({
             rect: [z.rect[0], z.rect[1], z.rect[2], z.rect[3]] as [number, number, number, number],
             climate: z.climate,
+            ...(z.weather
+              ? { weather: z.weather.map((w) => ({ weather: w.weather, weight: w.weight })) }
+              : {}),
           })),
         }
       : {}),

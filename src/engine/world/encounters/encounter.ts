@@ -58,7 +58,11 @@ export function climateAt(area: CompiledArea, x: number, y: number): Climate | u
   return area.meta.climate;
 }
 
-/** The weather zone of a tile: its climate zone (`<area>-zone-<n>`), else the whole area. */
+/**
+ * The weather zone of a tile: its climate zone (`<area>-zone-<n>`, with the zone's own
+ * `weather` table if it has one), else the whole area. An `overrides` entry for the zone id
+ * wins over both.
+ */
 export function weatherZoneAt(
   area: CompiledArea,
   x: number,
@@ -68,7 +72,12 @@ export function weatherZoneAt(
   const zones = area.meta.climateZones ?? [];
   let zone: WeatherZone | null = null;
   zones.forEach((z, i) => {
-    if (!zone && inRect(z.rect, x, y)) zone = { id: `${area.meta.id}-zone-${i}`, climate: z.climate };
+    if (!zone && inRect(z.rect, x, y))
+      zone = {
+        id: `${area.meta.id}-zone-${i}`,
+        climate: z.climate,
+        ...(z.weather ? { table: z.weather } : {}),
+      };
   });
   if (!zone && area.meta.climate) zone = { id: area.meta.id, climate: area.meta.climate };
   if (!zone) return null;

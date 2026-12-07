@@ -15,7 +15,7 @@ import type { AreaId, FormId, HabitatId, RegionId, TypeId } from '../../../contr
 import type { HabitatDef } from '../../../contracts/world';
 import type { CompiledArea } from '../format';
 import type { FormFacts } from './forms';
-import type { ValidationIssue } from './issues';
+import type { ValidationCode, ValidationIssue } from './issues';
 
 export interface DiversityRules {
   minWildTypes: number;
@@ -32,11 +32,16 @@ export const DIVERSITY_RULES: Readonly<DiversityRules> = Object.freeze({
   maxTypeShare: 0.2,
 });
 
-export const DIVERSITY_CODES = ['too-few-wild-types', 'too-few-early-types', 'type-over-share'] as const;
+/** The diversity codes; all three are `ValidationCode`s, so `validateRegion` can skip them. */
+export const DIVERSITY_CODES = [
+  'too-few-wild-types',
+  'too-few-early-types',
+  'type-over-share',
+] as const satisfies readonly ValidationCode[];
 export type DiversityCode = (typeof DIVERSITY_CODES)[number];
 
-/** A diversity finding; the same shape as a `ValidationIssue` with its own codes. */
-export type DiversityIssue = Omit<ValidationIssue, 'code'> & { code: DiversityCode };
+/** A diversity finding: a `ValidationIssue` with one of the diversity codes. */
+export type DiversityIssue = ValidationIssue & { code: DiversityCode };
 
 export interface DiversityInput {
   regionId: RegionId;

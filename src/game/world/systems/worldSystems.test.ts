@@ -49,7 +49,12 @@ function recorderUi() {
 function setup(
   start: { areaId: string; x: number; y: number; facing?: 'up' | 'down' | 'left' | 'right' },
   extra: Partial<WorldSystemsOptions> = {},
-  opts: { items?: string[]; world?: (w: WorldState) => WorldState; extraSources?: AreaSource[] } = {},
+  opts: {
+    items?: string[];
+    world?: (w: WorldState) => WorldState;
+    extraSources?: AreaSource[];
+    flags?: FlagState;
+  } = {},
 ) {
   const all = new Map(sources);
   for (const s of opts.extraSources ?? []) all.set(s.id, s);
@@ -73,7 +78,7 @@ function setup(
     'tidewater',
   );
   const world = memoryHandle<WorldState>(opts.world ? opts.world(world0) : world0);
-  const flags = memoryHandle<FlagState>({});
+  const flags = memoryHandle<FlagState>({ ...opts.flags });
   const inventory = memoryInventory(opts.items ?? []);
   const events: { kind: keyof WorldEvents; e: unknown }[] = [];
   const saves: number[] = [];
@@ -234,11 +239,33 @@ describe('digging', () => {
     t.sys.interact();
     await settle();
     expect(t.said[2]).toBe(WORLD_TEXT.digNotReady);
-    t.flags.get()[STEPS_WALKED_FLAG] = DIG_REFILL_STEPS;
+    t.world.set({ ...t.world.get(), stepsWalked: DIG_REFILL_STEPS });
     t.sys.interact();
     await settle();
     expect(t.said[3]).toMatch(/^Dug up /);
     expect(t.events.filter((e) => e.kind === 'discover')).toHaveLength(1);
+    // The ledger and the discovery live in the world slice now, not in flags.
+    expect(t.world.get().digLedger).toEqual({ 'dig-fx-dig-pit-spot': DIG_REFILL_STEPS });
+    expect(t.world.get().discoveries?.dig).toEqual(['dig-fx-dig-pit-spot']);
+    expect(Object.keys(t.flags.get()).filter((k) => k.startsWith('dig-'))).toEqual([]);
+  });
+
+  it('adopts the step count and dig ledger an older save kept in flags', async () => {
+    const t = setup(
+      { areaId: 'fx-dig-pit', x: 1, y: 1 },
+      {},
+      {
+        extraSources: [DIG_AREA],
+        flags: { [STEPS_WALKED_FLAG]: 50, 'dig-fx-dig-pit-spot': 40, 'fx-other': true } as FlagState,
+      },
+    );
+    expect(t.sys.stepsWalked()).toBe(50);
+    expect(t.world.get().digLedger).toEqual({ 'dig-fx-dig-pit-spot': 40 });
+    expect(t.flags.get()).toEqual({ 'fx-other': true });
+    t.inventory.add('survey-pick' as ItemId, 1);
+    t.sys.interact();
+    await settle();
+    expect(t.said[0]).toBe(WORLD_TEXT.digNotReady);
   });
 });
 

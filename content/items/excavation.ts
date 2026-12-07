@@ -1,21 +1,21 @@
 /**
  * Excavation loot tables (world-regions draft §3.7; REVIEW.md P12). With the Survey Pick a dig
  * spot rolls one table: an entry by weight, then one of its items uniformly. The shape is the
- * world track's `DigTable` (`kind`, `weight`, `itemIds`; track T16, `engine/world/traversal/
- * excavation.ts`), written here with plain strings because content imports contracts only.
+ * contract's `DigTable` (`src/contracts/world.ts`), written with plain-string item ids (`Raw`);
+ * the items validator checks every id.
  * Rare dig encounters come from the underground habitats, not from these tables.
  *
  * Pacing (the risk "excavation loot breaks evolution pacing"): with the standard weights a
  * six-spot cycle (about 2,400 steps walked) yields about 1.1 catalysts and 0.5 fossils.
  */
 import type { RegionId } from '../../src/contracts/ids';
+import type { DigEntry, DigTable } from '../../src/contracts/world';
+import type { Raw } from '../_lib';
 
-export interface ExcavationEntry {
-  readonly kind: 'mineral' | 'catalyst' | 'fossil' | 'astra' | 'encounter';
-  readonly weight: number;
-  readonly itemIds?: readonly string[];
-}
-export type ExcavationTable = readonly ExcavationEntry[];
+/** A `DigEntry` as content writes it. */
+export type ExcavationEntry = Raw<DigEntry>;
+/** A `DigTable` as content writes it. */
+export type ExcavationTable = Raw<DigTable>;
 
 const MINERALS = ['raw-quartz', 'iron-nodule', 'copper-seam', 'salt-crystal', 'glow-amber'];
 const CATALYSTS = [

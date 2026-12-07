@@ -1,10 +1,18 @@
 /**
- * The `world` save slice's data (`WorldState`, src/contracts/world.ts): a fresh state and a
- * structural check. The slice definition itself is the game's (src/game/world/worldSlice.ts).
+ * The `world` save slice's data (`WorldState`, src/contracts/world.ts): a fresh state, a
+ * structural check, the v1 → v2 migration, and the step count, dig ledger and discoveries
+ * (slice v2; before, the first two lived in reserved `flags` keys). The slice definition
+ * itself is the game's (src/game/world/worldSlice.ts).
  */
 import { REGION_STATUSES } from '../../../contracts/bands';
-import { type AreaId, CONTENT_ID_PATTERN, isRegionId } from '../../../contracts/ids';
-import type { RegionState, WorldState } from '../../../contracts/world';
+import { type AreaId, CONTENT_ID_PATTERN, type FlagId, isRegionId } from '../../../contracts/ids';
+import {
+  DISCOVERY_KINDS,
+  type DiscoveryKind,
+  type FlagState,
+  type RegionState,
+  type WorldState,
+} from '../../../contracts/world';
 import { DIRECTIONS } from '../format';
 
 export function initialWorldState(start: {
@@ -20,6 +28,9 @@ export function initialWorldState(start: {
     respawn: start.areaId,
     gameDay: 0,
     quests: {},
+    stepsWalked: 0,
+    digLedger: {},
+    discoveries: {},
   };
 }
 
@@ -64,5 +75,99 @@ export function isWorldState(x: unknown): x is WorldState {
   if (!(DIRECTIONS as readonly unknown[]).includes(position.facing)) return false;
   if (!isId(respawn) || !isNat(gameDay)) return false;
   if (!isRecord(quests)) return false;
-  return Object.entries(quests).every(([k, v]) => isId(k) && isNat(v));
+  if (!Object.entries(quests).every(([k, v]) => isId(k) && isNat(v))) return false;
+  const { stepsWalked, digLedger, discoveries } = x;
+  if (stepsWalked !== undefined && !isNat(stepsWalked)) return false;
+  if (digLedger !== undefined) {
+    if (!isRecord(digLedger)) return false;
+    if (!Object.entries(digLedger).every(([k, v]) => isId(k) && isNat(v))) return false;
+  }
+  if (discoveries !== undefined) {
+    if (!isRecord(discoveries)) return false;
+    for (const [k, v] of Object.entries(discoveries))
+      if (!(DISCOVERY_KINDS as readonly string[]).includes(k) || !Array.isArray(v) || !v.every(isId))
+        return false;
+  }
+  return true;
+}
+
+// ---- Slice v2: steps walked, the dig ledger and discoveries ------------------------------
+
+/** World slice v1 → v2: adds the step count, the dig ledger and discoveries, empty. */
+export function migrateWorldV1toV2(old: unknown): unknown {
+  if (!isRecord(old)) throw new Error('world v1 is not an object');
+  return {
+    ...old,
+    stepsWalked: isNat(old.stepsWalked) ? old.stepsWalked : 0,
+    digLedger: isRecord(old.digLedger) ? old.digLedger : {},
+    discoveries: isRecord(old.discoveries) ? old.discoveries : {},
+  };
+}
+
+/**
+ * The flag that counted every step walked before world slice v2. Kept only so an older
+ * save's count can be adopted (`adoptLegacyWorldFlags`); nothing writes it any more.
+ */
+export const LEGACY_STEPS_WALKED_FLAG = 'world-steps-walked' as FlagId;
+/** Dig spot keys (`digSpotKey`) start with this; before v2 their numbers lived in `flags`. */
+export const DIG_SPOT_PREFIX = 'dig-';
+
+export function stepsWalkedOf(w: WorldState): number {
+  return w.stepsWalked ?? 0;
+}
+
+export function addSteps(w: WorldState, distance: number): WorldState {
+  return { ...w, stepsWalked: stepsWalkedOf(w) + Math.max(0, Math.floor(distance)) };
+}
+
+/** The step count at a dig spot's last dig, if it was ever dug. */
+export function lastDugAt(w: WorldState, spot: string): number | undefined {
+  return w.digLedger?.[spot];
+}
+
+export function recordDig(w: WorldState, spot: string, atStep: number): WorldState {
+  return { ...w, digLedger: { ...w.digLedger, [spot]: atStep } };
+}
+
+export function isDiscovered(w: WorldState, kind: DiscoveryKind, id: string): boolean {
+  return w.discoveries?.[kind]?.includes(id) ?? false;
+}
+
+/** Records a discovery; `first` is false (and the state unchanged) when it was already known. */
+export function recordDiscovery(
+  w: WorldState,
+  kind: DiscoveryKind,
+  id: string,
+): { world: WorldState; first: boolean } {
+  if (isDiscovered(w, kind, id)) return { world: w, first: false };
+  const discoveries = { ...w.discoveries, [kind]: [...(w.discoveries?.[kind] ?? []), id] };
+  return { world: { ...w, discoveries }, first: true };
+}
+
+/**
+ * Moves the pre-v2 step count and dig ledger out of the `flags` slice into the world state.
+ * A slice migration sees only its own slice (REVIEW.md C15), so the game calls this once
+ * after loading. Returns the inputs unchanged when the flags hold none of those keys. A
+ * dig spot already in the world ledger keeps its value; the step count takes the larger.
+ */
+export function adoptLegacyWorldFlags(
+  world: WorldState,
+  flags: FlagState,
+): { world: WorldState; flags: FlagState; adopted: boolean } {
+  const rest: Record<string, boolean | number> = {};
+  const dug: Record<string, number> = {};
+  let steps: number | undefined;
+  for (const [k, v] of Object.entries(flags)) {
+    if (v === undefined) continue;
+    if (k === LEGACY_STEPS_WALKED_FLAG && typeof v === 'number') steps = v;
+    else if (k.startsWith(DIG_SPOT_PREFIX) && typeof v === 'number') dug[k] = v;
+    else rest[k] = v;
+  }
+  if (steps === undefined && Object.keys(dug).length === 0) return { world, flags, adopted: false };
+  const out: WorldState = {
+    ...world,
+    stepsWalked: Math.max(stepsWalkedOf(world), Math.max(0, Math.floor(steps ?? 0))),
+    digLedger: { ...dug, ...world.digLedger },
+  };
+  return { world: out, flags: rest as FlagState, adopted: true };
 }

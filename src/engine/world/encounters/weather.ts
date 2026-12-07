@@ -2,17 +2,21 @@
  * Field weather per zone (world-regions draft §3.4, decision D5). Each climate has a default
  * table that a zone may override; the weather of a zone on an in-game day and period is a
  * seeded hash of (seed, zone, day, period) read against the table, so it is the same every
- * time it is asked and needs no saved state.
+ * time it is asked and needs no saved state. A climate zone's override comes from its
+ * `weather` table in the area data, or from the caller's override map (which wins).
  */
-import type { Climate, FieldWeather, HabitatMethod, Period } from '../../../contracts/world';
+import {
+  type Climate,
+  FIELD_WEATHERS,
+  type FieldWeather,
+  type HabitatMethod,
+  type Period,
+  type WeatherTable,
+} from '../../../contracts/world';
 import { fnv1a32, mix32 } from '../../rng';
 
-/** One weighted weather outcome; weights are positive integers. */
-export interface WeatherWeight {
-  weather: FieldWeather;
-  weight: number;
-}
-export type WeatherTable = readonly WeatherWeight[];
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export type { WeatherTable, WeatherWeight } from '../../../contracts/world';
 
 /**
  * The climate defaults. The weather sets are the draft's table; the weights are this track's
@@ -94,4 +98,17 @@ export interface WeatherZone {
 export function currentWeather(zone: WeatherZone, day: number, period: Period, seed = 0): FieldWeather {
   const table = zone.table ?? CLIMATE_WEATHER[zone.climate];
   return weatherFromHash(table, weatherHash(seed, zone.id, day, period));
+}
+
+/** Problems with a weather table: positive whole weights, known weathers, a positive total. */
+export function weatherTableProblems(table: WeatherTable): string[] {
+  const out: string[] = [];
+  if (table.length === 0) out.push('the weather table is empty');
+  for (const w of table) {
+    if (!(FIELD_WEATHERS as readonly string[]).includes(w.weather))
+      out.push(`unknown weather "${w.weather}"`);
+    if (!Number.isSafeInteger(w.weight) || w.weight <= 0)
+      out.push(`${w.weather}: weight must be a whole number > 0`);
+  }
+  return out;
 }

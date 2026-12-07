@@ -24,6 +24,10 @@ export const VALIDATION_CODES = [
   'unknown-form',
   'out-of-catalog-form',
   'climate-mismatched-form',
+  // Type diversity of the wild Kindrels (rules 2–4, `checkDiversity`).
+  'too-few-wild-types',
+  'too-few-early-types',
+  'type-over-share',
 ] as const;
 export type ValidationCode = (typeof VALIDATION_CODES)[number];
 

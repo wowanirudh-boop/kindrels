@@ -7,7 +7,7 @@
  * Coordinates are tiles, x to the right and y down, (0, 0) at the top-left.
  */
 import type { RegionId } from './ids';
-import type { AreaKind, Climate } from './world';
+import type { AreaKind, Climate, WeatherTable } from './world';
 
 /** Collision flags: one 16-bit mask per tile. */
 export const TILE_FLAGS = {
@@ -123,7 +123,8 @@ export interface AreaSource {
   name: string;
   /** Required for outdoor and underground kinds (town, route, underground, venue). */
   climate?: Climate;
-  climateZones?: readonly { rect: Rect; climate: Climate }[];
+  /** Climate zones; `weather` replaces the zone climate's default weather table. */
+  climateZones?: readonly { rect: Rect; climate: Climate; weather?: WeatherTable }[];
   legend: Legend;
   /** The ground layer: one string per row, one legend character per tile. */
   ground: readonly string[];
