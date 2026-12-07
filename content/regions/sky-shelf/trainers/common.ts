@@ -1,0 +1,88 @@
+/**
+ * Shared shapes and helpers for the Sky Shelf trainers (track T24). Plain data, not registry
+ * packs, as with the region's areas and habitats: the game and the tests read these modules
+ * directly (the registry knows no Sky Shelf region or areas to check references against).
+ *
+ * Levels and stages follow trainers-competition §3.1: `relLevel` is per mille of the band the
+ * region stores at first entry, `storyPos` is the region's story progress (per mille) and picks
+ * the evolution stage with the role's bonus. AI tier and kit come from the role and k when the
+ * battle is built, so nothing here names them. Prizes are paid by role (`content/economy/prizes.ts`):
+ * hall juniors use the route role, so they pay route prizes, as the economy plan assumes.
+ */
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { BattleFormat } from '../../../../src/contracts/battle';
+import type { AreaId, ClassId, FactionId, FamilyId, FormId, TrainerId } from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
+import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+
+export const SKY_SHELF_TRAINER_PROVENANCE: Provenance = {
+  method: 'hand-written',
+  author: 'assistant',
+  brief: 'planning/tracks/T24.md (Sky Shelf trainers, halls, faction battles, championship)',
+  briefVersion: 1,
+  reviewedBatch: 'unreviewed',
+  date: '2026-12-07',
+};
+
+/** A championship entrant tier (the competition engine's `EntrantTier`, written plainly). */
+export type EntrantTierName = 'D' | 'C' | 'B' | 'A' | 'S';
+
+export type Facing = 'up' | 'down' | 'left' | 'right';
+
+/**
+ * Where a trainer stands. Either a free tile (the game lays an NPC there, as the slice does with
+ * its own trainers) or an NPC marker the area already has (`objectId`), such as the laboratory's
+ * `lab-core`. No area file is edited for placement.
+ */
+export type TrainerPlacement =
+  | { trainerId: TrainerId; areaId: AreaId; x: number; y: number; facing: Facing }
+  | { trainerId: TrainerId; areaId: AreaId; objectId: string };
+
+/** A team member: the family, and a pinned form where a branch or a regional form must be avoided. */
+export function member(familyId: string, formOverride?: string, offset?: number): TeamMemberTemplate {
+  return {
+    familyId: familyId as FamilyId,
+    ...(formOverride !== undefined ? { formOverride: formOverride as FormId } : {}),
+    ...(offset !== undefined ? { offset } : {}),
+  };
+}
+
+export interface TrainerSpec {
+  id: string;
+  name: string;
+  title: string;
+  role: TrainerRole;
+  relLevel: RelLevel;
+  storyPos: number;
+  aiProfile: string;
+  members: TeamMemberTemplate[];
+  intro: string;
+  defeat: string;
+  format?: BattleFormat;
+  classId?: string;
+  archetype?: string;
+  factionId?: FactionId;
+}
+
+/** A Sky Shelf trainer definition from its spec. */
+export function trainer(s: TrainerSpec): TrainerDef {
+  return {
+    id: s.id as TrainerId,
+    name: s.name,
+    title: s.title,
+    role: s.role,
+    regionId: 'sky-shelf',
+    relLevel: s.relLevel,
+    storyPos: s.storyPos,
+    ...(s.classId !== undefined ? { classId: s.classId as ClassId } : {}),
+    aiProfile: s.aiProfile,
+    team: { members: s.members, ...(s.archetype !== undefined ? { archetype: s.archetype } : {}) },
+    format: s.format ?? 'singles',
+    ...(s.factionId !== undefined ? { factionId: s.factionId } : {}),
+    intro: [s.intro],
+    defeat: [s.defeat],
+  };
+}
+
+export const area = (id: string) => id as AreaId;
+export const tid = (id: string) => id as TrainerId;
