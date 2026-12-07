@@ -26,11 +26,11 @@ export const brief: FamilyBrief = {
   },
   hook: 'a high raised abdomen with a big silver crescent, plated into a bevelled dome at stage 2',
   anchors: [
-    'gunmetal black-iron legs ribbed like rebar with silver ring joints',
-    'silver crescent mark on the abdomen',
-    'hooked silver fangs under crimson eyes',
+    'gunmetal black-iron legs ribbed like rebar with crimson knee bands',
+    'silver crescent mark with a crimson inner edge on the abdomen',
+    'hooked silver fangs with crimson tips under crimson eyes',
   ],
-  eyes: 'bead, two large crimson-irised eyes on the front of the head, set wide',
+  eyes: 'bead, two large crimson-irised eyes on the front of the head with a smaller crimson pair above them',
   stages: [
     {
       formId: formId('sablespin'),

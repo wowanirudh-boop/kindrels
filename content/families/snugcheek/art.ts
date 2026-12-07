@@ -53,6 +53,7 @@ const pouch = (cx: number, cy: number, rx: number, ry: number, rot: number, grai
   lw(`M${r(cx - rx * 0.1)} ${r(cy + ry * 0.2)}Q${r(cx + rx * 0.25)} ${r(cy + ry * 0.05)} ${r(cx + rx * 0.45)} ${r(cy + ry * 0.3)}`, 0.5),
   lw(`M${r(cx - rx * 0.3)} ${r(cy + ry * 0.55)}Q${r(cx)} ${r(cy + ry * 0.42)} ${r(cx + rx * 0.2)} ${r(cy + ry * 0.62)}`, 0.5),
   ...kernels(grain),
+  tuft('base', [r(cx - rx * 0.5), r(cy + ry * 0.75)], [r(cx - rx * 0.6), r(cy + ry * 1.2)], 3, r(rx * 0.6)),
 ];
 
 /** A forepaw pressed flat: the palm and two finger seams. */
@@ -72,8 +73,8 @@ const foot = (x: number, w: number) => [
 
 /** A dense bushy tail along [x, y, r] points with fur tufts on its outer edge. */
 const tail = (pts: [number, number, number][], tufts: [XY, XY, number][]) => [
-  pa('second', tube(pts)),
-  ...tufts.map(([b, t, s]) => sub(tuft('second', b, t, 3, s), 0.45)),
+  ...tufts.map(([b, t, sp]) => tuft('second', b, t, 3, sp)),
+  sub(pa('second', tube(pts)), 0.5),
 ];
 
 const snugcheek = form({
@@ -98,9 +99,9 @@ const snugcheek = form({
           [-66, -192, 13],
         ],
         [
-          [[-110, -108], [-122, -88], 30],
-          [[-118, -148], [-128, -126], 30],
-          [[-76, -194], [-60, -206], 26],
+          [[-104, -96], [-132, -104], 34],
+          [[-112, -140], [-138, -152], 34],
+          [[-86, -184], [-102, -208], 30],
         ],
       ),
       lw('M-90 -100Q-100 -136 -84 -166', 0.6),
@@ -111,7 +112,7 @@ const snugcheek = form({
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.3 } },
+      { ...fur, belly: { fill: 'extra', depth: 0.2 } },
       ci('base', 0, -94, 80),
       mk(pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z')),
       sub(tuft('base', [-60, -40], [-74, -24], 3, 30), 0.45),
@@ -213,15 +214,15 @@ const stashcheek = form({
         [
           [-74, -100, 16],
           [-86, -52, 24],
-          [-50, -20, 26],
-          [10, -14, 26],
-          [58, -26, 22],
-          [80, -50, 16],
+          [-50, -28, 25],
+          [10, -26, 24],
+          [58, -32, 20],
+          [80, -54, 15],
         ],
         [
           [[-100, -70], [-106, -94], 30],
-          [[-56, -6], [-80, -4], 30],
-          [[18, -2], [-6, 0], 30],
+          [[-56, -38], [-80, -40], 30],
+          [[18, -38], [-6, -40], 30],
           [[84, -62], [94, -84], 24],
         ],
       ),

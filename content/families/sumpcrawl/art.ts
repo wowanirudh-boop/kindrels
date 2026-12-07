@@ -55,7 +55,15 @@ function crawler(c: Crawler): ArtPiece[] {
       near.push(...jleg('base', [x, y + r * 0.5], [x - r * 0.75, y + r + 14], [x - r * 1.2, -7], c.legR));
       far.push(...jleg('second', [x + r * 0.4, y], [x + r * 0.95, y + r + 12], [x + r * 1.25, -8], c.legR));
     } else {
-      near.push(...jleg('base', [x + r * 0.3, y + r * 0.4], [x + r * 1.2, y + r * 0.7], [x + r * 1.7, y + r * 0.2], c.legR));
+      near.push(
+        ...jleg(
+          'base',
+          [x + r * 0.3, y + r * 0.4],
+          [x + r * 1.2, y + r * 0.7],
+          [x + r * 1.7, y + r * 0.2],
+          c.legR,
+        ),
+      );
     }
   }
   // Tergite edges: a dark seam along the rear rim of every segment after the first.
@@ -65,7 +73,8 @@ function crawler(c: Crawler): ArtPiece[] {
       const [nx, ny] = dorsal(lean);
       const tx = -ny;
       const ty = nx;
-      const P = (u: number, v: number) => `${Math.round(x + tx * u + nx * v)} ${Math.round(y + ty * u + ny * v)}`;
+      const P = (u: number, v: number) =>
+        `${Math.round(x + tx * u + nx * v)} ${Math.round(y + ty * u + ny * v)}`;
       return `M${P(-r * 0.75, r * 0.72)}Q${P(-r * 1.15, 0)} ${P(-r * 0.75, -r * 0.72)}`;
     })
     .join('');
@@ -110,7 +119,16 @@ function head(x: number, y: number, s: number, tilt: number, fang: number): Prim
   return [
     po('base', ...poly([-26, -12], [-4, -20], [28, -12], [38, 2], [24, 14], [-20, 16])),
     sub(po('second', ...poly([-25, -10], [-8, -17], [-2, -14], [-8, -4], [-20, -2])), 0.45),
-    ...claws('accent', [[fx, fy], [gx, gy]], fang, tilt + 62, 0.9),
+    ...claws(
+      'accent',
+      [
+        [fx, fy],
+        [gx, gy],
+      ],
+      fang,
+      tilt + 62,
+      0.9,
+    ),
     lw(`M${P(36, 4).join(' ')}Q${P(26, 10).join(' ')} ${P(14, 8).join(' ')}`, 0.6),
   ];
 }

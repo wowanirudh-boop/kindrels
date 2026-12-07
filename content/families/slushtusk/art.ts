@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { claws, el, form, lf, ln, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { claws, el, form, lf, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'slushtusk';
 /** Pale ice hide, deep navy waterline, white faceted ice, a warm bristled muzzle. */

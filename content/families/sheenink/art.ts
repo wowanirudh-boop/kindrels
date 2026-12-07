@@ -47,11 +47,9 @@ interface Cuttle {
   /** Head centre and radius. */
   h: XY;
   hr: number;
-  /** The arm cone: its reach past the head and its droop (degrees, positive down); far arm tips. */
+  /** The arm cone: its reach past the head and its droop (degrees, positive down). */
   reach: number;
   droop: number;
-  arms: XY[];
-  armR: number;
   /** Ring sets on the mantle: [x, y, radius, bands]. */
   rings: [number, number, number, number][];
   /** Two hunting tentacles: centre lines ending in clubs. */
@@ -61,18 +59,6 @@ interface Cuttle {
   k: number;
   dx?: number;
   dy?: number;
-}
-
-/** An arm: a tapering tube from the head that curls up at its tip. */
-function arm(from: XY, to: XY, rad: number) {
-  const dx = to[0] - from[0];
-  const dy = to[1] - from[1];
-  return tube([
-    [from[0], from[1], rad],
-    [from[0] + dx * 0.45, from[1] + dy * 0.5, rad * 0.8],
-    [from[0] + dx * 0.85, from[1] + dy * 0.92, Math.max(5, rad * 0.6)],
-    [to[0], to[1] - 8, 5],
-  ]);
 }
 
 /** The arms held together in a cone ahead of the head, their tips just parted, with seams between. */
@@ -110,20 +96,8 @@ function armCone(o: Cuttle): Prim[] {
 
 function cuttle(o: Cuttle, hook: string) {
   const [hx, hy] = o.h;
-  const a = (o.rot * Math.PI) / 180;
   const pieces: ArtPiece[] = [];
   const root: XY = [hx + o.hr * 0.6, hy + o.hr * 0.25];
-  // Far arms, darker and behind.
-  if (o.arms.length)
-    pieces.push(
-      px(
-        'armsF',
-        'armF',
-        1,
-        skin,
-        ...o.arms.map(([x, y]) => pa('base', arm([root[0] - 4, root[1] + 4], [x, y], o.armR))),
-      ),
-    );
   if (o.tentacles)
     pieces.push(
       px(
@@ -187,7 +161,7 @@ function cuttle(o: Cuttle, hook: string) {
       ),
     ),
   );
-  // Near arms, each a tapering arm with a pale sucker side.
+  // The arm cone, held ahead of the head.
   pieces.push(px('arms', 'armN', 5, skin, ...armCone(o)));
   return form({
     id: o.id,
@@ -213,7 +187,7 @@ function cuttle(o: Cuttle, hook: string) {
     dx: o.dx ?? 0,
     dy: o.dy ?? 0,
     motion: motion('sway', 'strike', 0.45, 0.03),
-    anatomy: o.tentacles ? ['tentacles', 'noLegs', 'fins'] : ['tentacles', 'noLegs', 'fins'],
+    anatomy: ['tentacles', 'noLegs', 'fins'],
     hook,
     batch: 'P13',
   });
@@ -231,8 +205,6 @@ const sheenink = cuttle(
     hr: 36,
     reach: 62,
     droop: 32,
-    arms: [],
-    armR: 10,
     rings: [[-38, -100, 34, 3]],
     waves: 6,
     eye: 32,
@@ -254,8 +226,6 @@ const swirlink = cuttle(
     hr: 34,
     reach: 70,
     droop: 34,
-    arms: [],
-    armR: 10,
     rings: [
       [-22, -110, 30, 3],
       [-76, -86, 18, 2],
@@ -280,8 +250,6 @@ const sigilink = cuttle(
     hr: 36,
     reach: 56,
     droop: 2,
-    arms: [],
-    armR: 10,
     rings: [
       [-54, -117, 30, 3],
       [-94, -107, 13, 2],

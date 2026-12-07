@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule, SizeClass } from '../../../src/contracts/art';
-import { el, form, lf, ln, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'siltgill';
 /** Canal teal hide, a cream belly, bronze scutes; pale gold barbels. */

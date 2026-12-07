@@ -42,17 +42,17 @@ function sheaf(sh: XY, wr: XY, rays: [number, number][], back: XY, head: number,
     else {
       const [a0, l0] = rays[i - 1] as [number, number];
       const [a1, l1] = rays[i] as [number, number];
-      const mid = at(wr, (a0 + a1) / 2, ((l0 + l1) / 2) * 0.74);
+      const mid = at(wr, (a0 + a1) / 2, ((l0 + l1) / 2) * 0.6);
       d += `Q${mid[0]} ${mid[1]} ${t[0]} ${t[1]}`;
     }
   });
   const last = tips[tips.length - 1] as XY;
   d += `Q${r((last[0] + back[0]) / 2 + 6)} ${r((last[1] + back[1]) / 2 - 8)} ${back[0]} ${back[1]}Z`;
   const out = [pa('base', d)];
-  if (near) out.push(sub(ca('base', sh[0], sh[1], wr[0], wr[1], 11, 8), 0.5));
+  if (near) out.push(sub(ca('base', sh[0], sh[1], wr[0], wr[1], 13, 9), 0.75));
   rays.forEach(([a, l], i) => {
     const t = tips[i] as XY;
-    if (near) out.push(sub(ca('accent', wr[0], wr[1], t[0], t[1], 6, 5.5), 0.45));
+    if (near) out.push(sub(ca('accent', wr[0], wr[1], t[0], t[1], 5.6, 5.5), 0.45));
     const h = at(wr, a, l + head);
     const b = at(wr, a, l - head * 0.2);
     out.push(sub(lf('second', b[0], b[1], h[0], h[1], r(head * 0.6), 0), 0.5));
@@ -119,8 +119,8 @@ const sheafwyrm = form({
       'legsF',
       'legFF',
       2,
-      ...leg([12, -78], [24, -46], [18, -14], 14, false),
-      ...leg([-62, -78], [-80, -46], [-68, -14], 16, false),
+      ...leg([12, -80], [28, -50], [14, -14], 14, false),
+      ...leg([-62, -82], [-44, -52], [-72, -14], 16, false),
     ),
     px(
       'tail',
@@ -171,8 +171,8 @@ const sheafwyrm = form({
       'legs',
       'legFN',
       6,
-      ...leg([30, -76], [42, -44], [38, -14], 17),
-      ...leg([-44, -78], [-64, -44], [-50, -14], 19),
+      ...leg([28, -78], [46, -48], [32, -14], 17),
+      ...leg([-46, -82], [-26, -50], [-56, -14], 19),
     ),
     px(
       'horns',
@@ -201,13 +201,13 @@ const sheafwyrm = form({
       { role: 'hook' },
       ...sheaf(
         [-8, -112],
-        [-10, -176],
+        [6, -182],
         [
-          [252, 52],
-          [218, 74],
-          [188, 84],
-          [162, 80],
-          [138, 66],
+          [240, 56],
+          [212, 80],
+          [186, 92],
+          [162, 88],
+          [140, 74],
         ],
         [-58, -100],
         26,

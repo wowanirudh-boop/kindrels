@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lw,
-  mk,
-  motion,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablespin';
 /** Gunmetal iron, silver crescent and rings, crimson eyes and spinnerets, slate plate faces. */
@@ -24,7 +10,10 @@ type XY = [number, number];
 
 /** A rebar leg: femur and tibia through hip, knee and foot, a silver ring at the knee. */
 function rebar(hip: XY, knee: XY, foot: XY, r: number, ring = true) {
-  const out = [ca('base', hip[0], hip[1], knee[0], knee[1], r, r), sub(ca('base', knee[0], knee[1], foot[0], foot[1], r, r), 0.45)];
+  const out = [
+    ca('base', hip[0], hip[1], knee[0], knee[1], r, r),
+    sub(ca('base', knee[0], knee[1], foot[0], foot[1], r, r), 0.45),
+  ];
   if (ring) out.push(sub(ci('accent', knee[0], knee[1], r * 1.3), 0.45));
   return out;
 }
@@ -44,7 +33,10 @@ function fangs(at: XY[], len: number) {
 }
 
 /** Two small crimson secondary eyes (spiders have eight). */
-const ocelli = (a: XY, b: XY) => [sub(ci('accent', a[0], a[1], 6), 0.4), sub(ci('accent', b[0], b[1], 6), 0.4)];
+const ocelli = (a: XY, b: XY) => [
+  sub(ci('accent', a[0], a[1], 6), 0.4),
+  sub(ci('accent', b[0], b[1], 6), 0.4),
+];
 
 /** Rebar ribs: short ticks across a segment from a to b, as one interior line. */
 function ribs(a: XY, b: XY, r: number, n = 3) {
@@ -94,7 +86,12 @@ const sablespin = form({
         'second',
         'M-14 -164C-70 -176 -98 -116 -64 -82C-44 -64 -16 -68 -2 -84C-30 -84 -58 -98 -58 -126C-56 -148 -38 -160 -14 -164Z',
       ),
-      mk(pa('accent', 'M-6 -84C-34 -82 -60 -98 -60 -126C-58 -146 -40 -158 -18 -163C-36 -154 -48 -142 -48 -124C-48 -104 -30 -90 -6 -84Z')),
+      mk(
+        pa(
+          'accent',
+          'M-6 -84C-34 -82 -60 -98 -60 -126C-58 -146 -40 -158 -18 -163C-36 -154 -48 -142 -48 -124C-48 -104 -30 -90 -6 -84Z',
+        ),
+      ),
       sub(el('accent', -100, -84, 12, 9, -40), 0.45),
     ),
     px(

@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, jointLeg, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'shockprawn';
 /** Vivid orange armour, teal legs, scales and fan, electric yellow ridges, cream undersides. */
@@ -30,7 +44,25 @@ function zig(pts: XY[], w: number, fill: 'accent' | 'second' = 'accent'): Prim {
 /** A four-point spark at the striking face of a club. */
 const spark = (x: number, y: number, s: number): Prim =>
   sub(
-    po('accent', x, y - s, x + s * 0.28, y - s * 0.28, x + s, y, x + s * 0.28, y + s * 0.28, x, y + s, x - s * 0.28, y + s * 0.28, x - s, y, x - s * 0.28, y - s * 0.28),
+    po(
+      'accent',
+      x,
+      y - s,
+      x + s * 0.28,
+      y - s * 0.28,
+      x + s,
+      y,
+      x + s * 0.28,
+      y + s * 0.28,
+      x,
+      y + s,
+      x - s * 0.28,
+      y + s * 0.28,
+      x - s,
+      y,
+      x - s * 0.28,
+      y - s * 0.28,
+    ),
     0.4,
   );
 
@@ -97,7 +129,10 @@ function abdomen(pts: [number, number, number][], seams: number[]): Prim[] {
     const nx = -dy / l;
     const ny = dx / l;
     out.push(
-      lw(`M${r(b[0] + nx * b[2] * 0.95)} ${r(b[1] + ny * b[2] * 0.95)}Q${r(b[0] - dx * 0.08)} ${r(b[1] - dy * 0.08)} ${r(b[0] - nx * b[2] * 0.95)} ${r(b[1] - ny * b[2] * 0.95)}`, 0.8),
+      lw(
+        `M${r(b[0] + nx * b[2] * 0.95)} ${r(b[1] + ny * b[2] * 0.95)}Q${r(b[0] - dx * 0.08)} ${r(b[1] - dy * 0.08)} ${r(b[0] - nx * b[2] * 0.95)} ${r(b[1] - ny * b[2] * 0.95)}`,
+        0.8,
+      ),
     );
   }
   return out;
@@ -114,7 +149,9 @@ function fan(x: number, y: number, s: number, ang: number): Prim[] {
     [0, 0.9, 'base'],
   ] as [number, number, 'second' | 'base'][]) {
     const a = ((ang + da) * Math.PI) / 180;
-    out.push(sub(lf(f, x, y, r(x + Math.cos(a) * s * len), r(y + Math.sin(a) * s * len), r(s * 0.42), 0), 0.45));
+    out.push(
+      sub(lf(f, x, y, r(x + Math.cos(a) * s * len), r(y + Math.sin(a) * s * len), r(s * 0.42), 0), 0.45),
+    );
   }
   return out;
 }
@@ -132,8 +169,26 @@ const shockprawn = form({
       'legBF',
       1,
       shell,
-      ...jointLeg('second', [[-6, -66], [10, -42], [-4, -14]], 7.5, { hook: 'second' }),
-      ...jointLeg('second', [[20, -82], [38, -52], [26, -14]], 7.5, { hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [-6, -66],
+          [10, -42],
+          [-4, -14],
+        ],
+        7.5,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [20, -82],
+          [38, -52],
+          [26, -14],
+        ],
+        7.5,
+        { hook: 'second' },
+      ),
     ),
     px('clawF', 'armF', 2, shell, ...club([50, -116], [66, -86], 22, 8, 0)),
     px('tail', 'tail1', 2, shell, ...fan(-94, -24, 46, 196)),
@@ -163,8 +218,26 @@ const shockprawn = form({
       'legBN',
       4,
       shell,
-      ...jointLeg('second', [[6, -72], [24, -46], [10, -14]], 7.5, { hook: 'second' }),
-      ...jointLeg('second', [[32, -86], [52, -56], [42, -14]], 7.5, { hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [6, -72],
+          [24, -46],
+          [10, -14],
+        ],
+        7.5,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [32, -86],
+          [52, -56],
+          [42, -14],
+        ],
+        7.5,
+        { hook: 'second' },
+      ),
     ),
     px(
       'head',
@@ -211,8 +284,26 @@ const smashprawn = form({
       'legBF',
       1,
       shell,
-      ...jointLeg('second', [[-14, -70], [4, -44], [-10, -14]], 8.5, { hook: 'second' }),
-      ...jointLeg('second', [[10, -90], [32, -60], [20, -14]], 8.5, { hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [-14, -70],
+          [4, -44],
+          [-10, -14],
+        ],
+        8.5,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [10, -90],
+          [32, -60],
+          [20, -14],
+        ],
+        8.5,
+        { hook: 'second' },
+      ),
     ),
     px('clawF', 'armF', 2, shell, ...club([26, -138], [48, -98], 30, 11, 0)),
     px('tail', 'tail1', 2, shell, ...fan(-84, -24, 54, 194)),
@@ -221,8 +312,48 @@ const smashprawn = form({
       'crest',
       3.2,
       { ...shell, role: 'feature' },
-      po('base', -72, -37, -87, -59, -55, -55, -70, -80, -38, -80, -55, -107, -26, -109, -44, -135, -16, -136, -10, -131, -20, -104, -32, -75, -49, -50, -66, -32),
-      zig([[-77, -41], [-73, -54], [-46, -68], [-41, -102], [-21, -122], [-20, -140]], 13.5),
+      po(
+        'base',
+        -72,
+        -37,
+        -87,
+        -59,
+        -55,
+        -55,
+        -70,
+        -80,
+        -38,
+        -80,
+        -55,
+        -107,
+        -26,
+        -109,
+        -44,
+        -135,
+        -16,
+        -136,
+        -10,
+        -131,
+        -20,
+        -104,
+        -32,
+        -75,
+        -49,
+        -50,
+        -66,
+        -32,
+      ),
+      zig(
+        [
+          [-77, -41],
+          [-73, -54],
+          [-46, -68],
+          [-41, -102],
+          [-21, -122],
+          [-20, -140],
+        ],
+        13.5,
+      ),
     ),
     px(
       'body',
@@ -250,8 +381,26 @@ const smashprawn = form({
       'legBN',
       4,
       shell,
-      ...jointLeg('second', [[0, -80], [24, -50], [8, -14]], 8.5, { hook: 'second' }),
-      ...jointLeg('second', [[22, -96], [48, -64], [36, -14]], 8.5, { hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [0, -80],
+          [24, -50],
+          [8, -14],
+        ],
+        8.5,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [22, -96],
+          [48, -64],
+          [36, -14],
+        ],
+        8.5,
+        { hook: 'second' },
+      ),
     ),
     px(
       'head',

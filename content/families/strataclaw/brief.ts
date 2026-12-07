@@ -24,11 +24,11 @@ export const brief: FamilyBrief = {
     terra: 'a flat-bottomed mound of a body capped by banded ochre and slate strata',
     metal: 'straight-edged bevelled iron claw blades; ore veins in straight seams',
   },
-  hook: 'a stepped outcrop of banded rock strata, ochre and slate with copper ore seams, rising from the back',
+  hook: 'its own back hide breaking into banded ochre and slate strata that follow the shoulder hump and rise into a cliff crowned by copper ore crystals',
   anchors: [
     'deep rust-red fur on a flat-bottomed mound',
     'long tapering snout with a dark star-tipped nose pad and tiny eyes',
-    'three bevelled steel claw blades on each fore paw',
+    'long curved bevelled steel claws on an enormous planted forepaw; clawed hind feet',
   ],
   eyes: 'bead, small and set close to the snout root; calm, almost blind',
   stages: [

@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('sumpcrawl'),
   version: 1,
   concept:
-    'A sewer centipede in acid green, every segment carrying a pair of violet toxic gland bulbs; it grows into a rearing giant with dripping glands and a wide fanged head.',
+    'A sewer centipede in acid green with armoured segments, violet toxic gland bulbs on every other segment and a fringe of jointed legs; it grows into a rearing giant with dripping glands and a wide fanged head.',
   inspiration: [
     'giant centipedes and their venom claws (forcipules) under a raised head',
     'the bulbous glands of toxic millipedes and sea slugs',
@@ -20,14 +20,14 @@ export const brief: FamilyBrief = {
     'Poison: an acid-green crawler whose every segment carries swollen toxic glands, and whose forcipules inject what the glands brew.',
   palette: { base: '#B8C83A', second: '#4A3550', accent: '#9A5CC8', extra: '#E9F0A8' },
   typeCueSlot: 'accent',
-  shapeCues: { poison: 'paired round gland bulbs on every segment; hanging drips at stage 2' },
-  hook: 'a row of paired violet gland bulbs standing on every segment of the back',
+  shapeCues: { poison: 'round gland bulbs on alternate segments with hanging drips' },
+  hook: 'a row of violet gland bulbs standing on alternate armoured segments of the back',
   anchors: [
-    'acid yellow-green segments with dark sludge-violet legs and seams',
-    'raised head with long segmented antennae',
+    'acid yellow-green segments with dark tergite seams over a fringe of jointed legs (far side darker) and trailing tail legs',
+    'flat wedge head plate with long segmented antennae',
     'hooked violet venom claws under the head',
   ],
-  eyes: 'bead, small and dark, set high on the head behind the antennae',
+  eyes: 'keen, small with violet irises, set on the wedge head in front of its dark plate',
   stages: [
     {
       formId: formId('sumpcrawl'),
@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison'],
-      change: 'base: a low centipede of seven segments with a raised head and a gland pair on each segment',
+      change:
+        'base: a centipede of six armoured segments on jointed legs, a gland bulb on every other segment, one drip',
       anatomy: ['legs', 'jaws'],
     },
     {
