@@ -43,7 +43,11 @@ These are honest one-line judgments, made after looking at every area's in-game 
   areas meet. Before/after shots are in `seams/`:
   - `lianaway`: the savanna-to-forest edge; `lianaway-crop-before-after.png` shows it at full size.
   - `stiltmoor`: the mangrove crowns at the Glasswater Flats seam.
-  - `dawnstep-plain`: grass on both sides, so the change there is small.
+  - `heartwood`: First Wilds trees at the seam to the arena's cliffs; `heartwood-crop-before-after.png`
+    shows it at full size.
+  Measured over 54 east-side seams of towns and routes, 37 change and 17 do not. The 17 have the
+  same plain ground on both sides and nothing overhanging. A tree touching a seam may now pick a
+  different variant, because its neighbour mask sees the next area.
   Still not continuous: roofs and canopies on the overhead layer, and the corner tiles diagonal to
   an area.
 - Caves look alike within a region, and the battle-hall interiors are one recoloured plan.
