@@ -34,7 +34,7 @@ const EXCEPTIONS = [
   'tarwarden',
   'usnigrove',
   'veerspire',
-  'voidlidder',
+  'voidcradle',
   'xylonip',
 ];
 
