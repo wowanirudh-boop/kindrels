@@ -80,9 +80,19 @@ export const SIZE_TABLE: Record<SizeClass, SizeClassSpec> = {
 /** Within-class scale range. */
 export const SCALE_RANGE = { min: 0.9, max: 1.1 } as const;
 
-/** Width ÷ height caps; serpents and swimmers may be longer. */
+/** Plans whose bodies are long and low: width may be up to 2.2× height (others 1.6×). */
+export const LONG_PLANS: readonly BodyPlanId[] = [
+  'serpent',
+  'swimmer',
+  'saurian',
+  'myriapod',
+  'ray',
+  'pinniped',
+];
+
+/** Width ÷ height caps; long, low plans may be longer. */
 export function maxAspect(plan: BodyPlanId): number {
-  return plan === 'serpent' || plan === 'swimmer' ? 2.2 : 1.6;
+  return LONG_PLANS.includes(plan) ? 2.2 : 1.6;
 }
 
 /** Outline widths in screen px (render parameter, never authored). */
@@ -94,22 +104,67 @@ export const INTERIOR_LINE_FACTOR = 0.6;
 export const LOD_BOX_PX = { icon: 64, card: 160 } as const;
 export const ICON_SIZES_PX = [48, 64] as const;
 
-/** Lint caps (§3.2). */
+/**
+ * Lint caps, style v2 (§3.2 v2). v1 banned gradients, opacity and glows outright; v2 measures the
+ * rendered card instead and caps it between pilot A and the MVP medians (creature-design §3.1):
+ *
+ * | per form (card render) | pilot A median | MVP median | v2 cap |
+ * |---|---|---|---|
+ * | SVG shapes (outline-under copies included, volume overlays not) | 32 | 99 | 72 |
+ * | distinct colours | 12 | 35 | 22 |
+ * | gradients | 0 | 11 | 12 |
+ * | opacity layers (highlights, glows, blush) | 0 | 34 | 8 |
+ * | hairlines (< 1.5 px at 48 px) | 0 | 8 | 0 |
+ */
 export const CAPS = {
   bones: 10,
-  primitives: 24,
+  /** Authored primitives; v2 draws eyes itself, so they no longer count (v1: 24 with eyes). */
+  primitives: 34,
   paletteSlots: 4,
-  marks: 4,
-  interiorLines: 4,
+  /** Authored patch and mask prims (v1 cap 4, any marks). */
+  marks: 6,
+  /** Pieces that carry any marking (patches or a generated marking). */
+  markedPieces: 4,
+  interiorLines: 6,
   /** Minimum feature thickness in units (about 2 px at 48 px). */
   minThickness: 10,
+  /** Generated stripes, bands and spots: smallest side in units (dropped at icon size anyway). */
+  minMarkUnits: 6,
   minEyeHeight: 18,
   minGap: 8,
-  /** One hook plus at most two supporting features. */
+  /** One hook plus at most two supporting features; markings count separately. */
   features: 3,
-  /** Family art.ts source budget in bytes. */
-  familySourceBytes: 6 * 1024,
+  /** The hook pieces must add at least this share of the 64 px silhouette. */
+  hookSilhouetteShare: 0.02,
+  /** Family art.ts source budget in bytes (v1: 6 KB; v2 adds surface, marking and role data). */
+  familySourceBytes: 8 * 1024,
+  /** Rendered card caps (table above). */
+  renderShapes: 72,
+  renderColours: 22,
+  renderGradients: 12,
+  renderOpacityLayers: 8,
 } as const;
+
+/**
+ * Banned accessories (§3.1 "odd"): worn items and type stickers never; blush and whiskers only on
+ * furred heads. Matched against piece ids.
+ */
+export const BANNED_PIECES: { rule: string; re: RegExp; unlessFur?: boolean }[] = [
+  {
+    rule: 'worn-item',
+    re: /bracer|belt|glove|gauntlet|armband|wristband|anklet|collar|scarf|bandana|necklace|\bhat\b|bow-?tie|ribbon|sash|strap|harness/i,
+  },
+  { rule: 'sticker', re: /sticker|emblem|badge|forehead-?mark|bolt-?mark|type-?mark|decal/i },
+  { rule: 'blush', re: /blush|cheek-?(dot|spot|patch)/i, unlessFur: true },
+  { rule: 'whiskers', re: /whisker/i, unlessFur: true },
+];
+
+/**
+ * Open plans: stilt legs, eight legs or folded limbs leave most of the box empty by nature, so
+ * their 48 px bounding-box fill may go down to `OPEN_PLAN_MIN_FILL` (others 35%).
+ */
+export const OPEN_PLANS: readonly BodyPlanId[] = ['wader', 'arachnid', 'mantid'];
+export const OPEN_PLAN_MIN_FILL = 0.25;
 
 /** Silhouette rules at 48 px (§3.2). */
 export const SILHOUETTE = {
@@ -138,6 +193,7 @@ export const SYSTEM_COLOURS = {
 } as const;
 
 /**
+ * Superseded (v1) cel shade, kept for reference; style v2 shades with `SURFACE_FINISH` (finish.ts).
  * Cel shade: each piece (big enough) gets a crescent on its lower, rear side: the piece minus a
  * copy of itself shifted up and towards the front by these fractions of its size, darkened by
  * `darkenL` L*. Far-side limbs are drawn wholly in the shade colour.
