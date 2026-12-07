@@ -50,7 +50,7 @@ const kaurelle = form({
           [40, -88],
           [44, -62],
         ],
-        6,
+        6.6,
       ),
       ...jointLeg(
         'base',
@@ -59,7 +59,7 @@ const kaurelle = form({
           [16, -76],
           [10, -52],
         ],
-        6,
+        6.6,
       ),
     ),
     px(

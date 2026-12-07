@@ -23,13 +23,13 @@ export const brief: FamilyBrief = {
     terra:
       'a flat-bottomed mound of stacked, flat-topped peat blocks in umber; a grassy barrow on the final stage',
   },
-  hook: 'a stepped shell of cut peat blocks topped with heather and cotton grass',
+  hook: 'a domed tortoise shell whose scutes are cut peat blocks with spade seams, topped with heather and cotton grass',
   anchors: [
-    'peat-block shell with spade-cut seams',
-    'grey scaly legs with dark claws and a hooked beak',
+    'domed carapace of cut-peat scutes with spade seams and a rim of marginal blocks',
+    'grey scaly legs with dark claws; a big wrinkled head with a heavy brow, a nostril and a hooked beak',
     'pink heather and white cotton-grass tufts on top',
   ],
-  eyes: 'sleepy (heavy-lidded, patient), two, set behind the beak',
+  eyes: 'bead (small, dark, glossy), two, set into the head under a heavy brow behind the beak',
   stages: [
     {
       formId: formId('quagback'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['terra'],
-      change: 'base: a small tortoise under a three-tier stack of peat blocks',
+      change: 'base: a small tortoise whose domed shell is tiled with cut-peat scutes',
       anatomy: ['shell', 'legs', 'claws', 'beak', 'tail'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra'],
       change:
-        'the peat stack grows into a domed burial-mound hump, with standing-stone scutes rising from its crown',
+        'the shell grows into a tall burial-mound hump with earth strata and turf over its rim (low lichen-spotted stones bedded along it); standing-stone scutes rise from its crown',
       anatomy: ['shell', 'legs', 'claws', 'beak', 'tail'],
     },
   ],

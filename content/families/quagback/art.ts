@@ -44,7 +44,8 @@ function scutes(d: Dome, t0: number, t1: number, th0: number, th1: number, n: nu
     const o = arc(d, t1, a0, a1);
     const inn = arc(d, t0, a1, a0);
     out.push(sub(pa('base', `M${o.join('L')}L${inn.join('L')}Z`), 0.5));
-    if (seams) out.push(lw(`M${arc(d, t0 + (t1 - t0) * 0.55, a0 + step * 0.18, a1 - step * 0.18, 3).join('L')}`, 0.6));
+    if (seams)
+      out.push(lw(`M${arc(d, t0 + (t1 - t0) * 0.55, a0 + step * 0.18, a1 - step * 0.18, 3).join('L')}`, 0.6));
   }
   return out;
 }
@@ -58,7 +59,20 @@ function rim(d: Dome, n: number, h: number): Prim[] {
     const u = -1 + (2 * (i + 0.5)) / n;
     const lift = u ** 4 * 16;
     const rot = 4 * u ** 3 * 16 * (u > 0 ? -1 : 1) * 0.9;
-    out.push(sub(rr('base', r1(x0 + w * (i + 0.5)), r1(d.yb - lift), r1(w + 2), h, 5, r1(u > 0 ? -Math.abs(rot) : Math.abs(rot))), 0.5));
+    out.push(
+      sub(
+        rr(
+          'base',
+          r1(x0 + w * (i + 0.5)),
+          r1(d.yb - lift),
+          r1(w + 2),
+          h,
+          5,
+          r1(u > 0 ? -Math.abs(rot) : Math.abs(rot)),
+        ),
+        0.5,
+      ),
+    );
   }
   return out;
 }
@@ -99,19 +113,48 @@ const leg = (
 ];
 
 /** A far-side leg: thigh, shin and a plain foot. */
-const farLeg = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number, sh: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: sh, fill: 'second', foot: 'paw', footLen: sh * 2.4, toes: 0, haunch: false });
+const farLeg = (
+  hip: [number, number],
+  knee: [number, number],
+  ankle: [number, number],
+  t: number,
+  sh: number,
+) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: sh,
+    fill: 'second',
+    foot: 'paw',
+    footLen: sh * 2.4,
+    toes: 0,
+    haunch: false,
+  });
 
 /** Head: a wrinkled neck with a deep fold, a broad head under a heavy brow, a hooked beak and a nostril. */
 function head(x: number, y: number, s: number, nx: number, ny: number): Prim[] {
   const P = (dx: number, dy: number) => `${r1(x + dx * s)} ${r1(y + dy * s)}`;
   return [
     ca('second', nx, ny, r1(x - 14 * s), r1(y + 8 * s), r1(19 * s), r1(17 * s)),
-    lw(`M${r1(nx + 2)} ${r1(ny - 16 * s)}Q${r1(nx + 12 * s)} ${r1(ny)} ${r1(nx + 2)} ${r1(ny + 16 * s)}`, 0.9),
-    lw(`M${r1(nx + 16 * s)} ${r1(ny - 18 * s)}Q${r1(nx + 24 * s)} ${r1(ny - 6 * s)} ${r1(nx + 20 * s)} ${r1(ny + 8 * s)}`, 0.6),
+    lw(
+      `M${r1(nx + 2)} ${r1(ny - 16 * s)}Q${r1(nx + 12 * s)} ${r1(ny)} ${r1(nx + 2)} ${r1(ny + 16 * s)}`,
+      0.9,
+    ),
+    lw(
+      `M${r1(nx + 16 * s)} ${r1(ny - 18 * s)}Q${r1(nx + 24 * s)} ${r1(ny - 6 * s)} ${r1(nx + 20 * s)} ${r1(ny + 8 * s)}`,
+      0.6,
+    ),
     el('second', x, y, r1(30 * s), r1(24 * s), -6),
     sub(el('second', r1(x + 4 * s), r1(y - 14 * s), r1(22 * s), r1(9 * s), -10), 0.5),
-    sub(pa('base', `M${P(14, -10)}Q${P(36, -14)} ${P(40, 4)}Q${P(40, 16)} ${P(32, 18)}Q${P(30, 8)} ${P(14, 10)}Z`), 0.5),
+    sub(
+      pa(
+        'base',
+        `M${P(14, -10)}Q${P(36, -14)} ${P(40, 4)}Q${P(40, 16)} ${P(32, 18)}Q${P(30, 8)} ${P(14, 10)}Z`,
+      ),
+      0.5,
+    ),
     lw(`M${P(29, -4)}Q${P(31, -2)} ${P(33, -4)}`, 1.2),
     lw(`M${P(6, 12)}Q${P(18, 6)} ${P(31, 13)}`, 0.8),
     lw(`M${P(-22, 4)}Q${P(-14, 10)} ${P(-6, 6)}`, 0.6),
