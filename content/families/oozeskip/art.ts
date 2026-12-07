@@ -243,7 +243,7 @@ const oozewade = form({
       pa('accent', 'M-104 -4C-90 -30 100 -32 120 -6C100 -8 -84 -8 -104 -4Z'),
     ),
     // A webbed hind foot kicking up through the surface behind it.
-    pc('legsF', 'legFF', 1, ca('base', -76, -4, -92, -26, 14, 11), ...webFoot([-92, -26], -120, 36)),
+    pc('legsF', 'legFF', 1, ca('base', -76, -4, -92, -26, 14, 11), ...webFoot([-92, -26], -78, 32)),
     pc('ear', 'earN', 2, ...hW.ear),
     px(
       'body',
@@ -299,7 +299,7 @@ const oozewade = form({
  * (lumps standing a little proud of the fur) with a broken lower edge, plus crack lines. `hump`
  * matches the barrel's. Drawn as a sub-part over the body, so it reads as a layer on the fur.
  */
-function cake(t: T, fill: 'second' | 'extra', hump: number, depth = 1): Prim[] {
+function cake(t: T, fill: 'second' | 'extra', hump: number, depth = 1, sink = 0): Prim[] {
   const d = (v: number) => R(v * depth);
   const top: [number, number][] = [
     [-102, -40],
@@ -327,12 +327,14 @@ function cake(t: T, fill: 'second' | 'extra', hump: number, depth = 1): Prim[] {
     [-92, -64],
     [-100, -40 + d(6)],
   ];
-  const pts = [...top, ...bottom].map(([x, y]) => P(t, x, y));
+  const pts = [...top.map(([x, y]): [number, number] => [x, y + sink]), ...bottom].map(([x, y]) =>
+    P(t, x, y),
+  );
   return [
     sub(pa(fill, `M${pts.join('L')}Z`), 0.5),
-    lw(`M${P(t, -70, -84)}L${P(t, -62, -70)}L${P(t, -68, -60)}`, 0.6),
-    lw(`M${P(t, -8, -86 - hump)}L${P(t, -2, -72 - hump * 0.6)}`, 0.6),
-    lw(`M${P(t, 36, -78 - hump * 0.6)}L${P(t, 30, -64)}`, 0.6),
+    lw(`M${P(t, -70, -78 + sink)}L${P(t, -62, -70)}L${P(t, -68, -62)}`, 0.6),
+    lw(`M${P(t, -8, -80 - hump + sink)}L${P(t, -2, -70 - hump * 0.6)}`, 0.6),
+    lw(`M${P(t, 36, -74 - hump * 0.6 + sink)}L${P(t, 30, -64)}`, 0.6),
   ];
 }
 
@@ -357,11 +359,11 @@ const oozebarrow = form({
       'root',
       0,
       { surface: 'stone', role: 'hook' },
-      pa('second', 'M-124 0C-126 -28 -108 -44 -86 -40C-50 -34 -10 -32 30 -32C70 -32 108 -30 116 0Z'),
+      pa('second', 'M-112 0C-112 -28 -100 -44 -80 -40C-50 -34 -10 -32 30 -32C70 -32 106 -30 106 0Z'),
       sub(el('accent', 6, -10, 32, 7, 0), 0.45),
-      lw('M-120 -16Q-80 -22 -40 -16', 0.6),
+      lw('M-98 -16Q-70 -22 -40 -16', 0.6),
     ),
-    px('dust', 'root', 1, { surface: 'matte' }, ...dustKick('second', [-104, -2], 14, -1, 2)),
+    px('dust', 'root', 1, { surface: 'matte' }, ...dustKick('second', [-86, -2], 13, -1, 2)),
     pc('legsF', 'legFF', 1, bHF.up, ...bHF.low, bFF.up, ...bFF.low),
     pc('ear', 'earN', 2, ...hB.ear),
     px(
@@ -373,7 +375,7 @@ const oozebarrow = form({
       bHN.up,
       bFN.up,
       // A cracked cake of soil over the back (Terra).
-      ...cake(bB, 'extra', 10, 0.8),
+      ...cake(bB, 'extra', 10, 0.8, 3),
       ...seams([
         [-50, -66, 11],
         [-10, -62, 11],

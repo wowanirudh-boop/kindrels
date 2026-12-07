@@ -78,7 +78,7 @@ const foot = (x: number, top: number): Prim[] => [
 /** Round head with the house marks: a black crown cap and a black eye stripe from the bill base to the nape. */
 const head = (x: number, y: number, h: number): Prim[] => [
   ci('base', x, y, h),
-  mk(el('second', r(x - h * 0.15), r(y - h * 0.8), r(h * 0.95), r(h * 0.52), -8)),
+  mk(el('second', r(x - h * 0.2), r(y - h * 0.98), r(h * 0.95), r(h * 0.42), -8)),
   mk(
     pa(
       'second',
@@ -167,20 +167,13 @@ const nimbdip = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('second', [-58, -78], 214, 238, 3, 66, 20, { shrink: 0.1 })),
+    pc('tail', 'tail1', 1, ...feathers('second', [-52, -82], 236, 258, 3, 62, 20, { shrink: 0.1 })),
     pc('feet', 'legFN', 1, ...foot(-12, -30), ...foot(12, -30)),
-    px(
-      'body',
-      'body',
-      2,
-      {},
-      el('base', -4, -64, 66, 32, 10),
-      mk(el('second', 40, -60, 12, 40, 10)),
-    ),
-    px('wing', 'wingN', 3, { marking: spots }, ...wing(10, -86, -66, -64, 30)),
+    px('body', 'body', 2, {}, el('base', -4, -64, 66, 32, 10), mk(el('second', 40, -60, 12, 40, 10))),
+    px('wing', 'wingN', 3, { marking: { ...spots, n: 2, size: 0.26 } }, ...wing(10, -86, -62, -66, 34)),
     px('crest', 'crest', 4, { role: 'feature' }, ...crest(36, -134, 30, 28, 3)),
     px('head', 'head', 5, {}, ...head(50, -102, 40)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(82, -100, 64, 24, 4)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(80, -100, 58, 24, 4)),
   ],
   eyes: {
     style: 'round',
@@ -192,13 +185,13 @@ const nimbdip = form({
     iris: 'extra',
   },
   head: [50, -102],
-  mouth: [146, -96],
+  mouth: [138, -96],
   center: [-4, -64],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a dagger bill held level on a forward-leaning perched chick with its tail cocked up',
   batch: 'ART2-C',
-  k: 0.94,
+  k: 0.93,
   dx: -14,
 });
 
@@ -221,14 +214,7 @@ const nimbplunge = form({
       lf('base', 12, -160, 4, -276, 48, -10),
       ...feathers('second', [8, -250], 262, 284, 3, 52, 18, { shrink: 0.2 }),
     ),
-    px(
-      'body',
-      'body',
-      2,
-      {},
-      el('base', 2, -138, 74, 50, 58),
-      mk(el('second', 26, -100, 12, 54, 58)),
-    ),
+    px('body', 'body', 2, {}, el('base', 2, -138, 74, 50, 58), mk(el('second', 26, -100, 12, 54, 58))),
     px(
       'wing',
       'wingN',
@@ -244,7 +230,7 @@ const nimbplunge = form({
       4,
       { role: 'feature' },
       ...feathers('second', [54, -112], 284, 318, 3, 86, 26, { shrink: 0.18 }),
-      ...feathers('accent', [56, -110], 296, 316, 2, 60, 12, { shrink: 0.1 }),
+      ...feathers('accent', [56, -110], 296, 316, 2, 60, 15, { shrink: 0.1 }),
     ),
     px('head', 'head', 5, {}, ...head(40, -80, 44)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(60, -54, 76, 32, 60)),
@@ -311,19 +297,12 @@ const nimbstorm = form({
       'tail1',
       1,
       { role: 'feature' },
-      ...racket(-10, -86, -104, -84, -12),
-      ...racket(-4, -80, -92, -44, 10),
+      ...racket(-14, -92, -112, -114, -10),
+      ...racket(-10, -84, -110, -80, 8),
     ),
     pc('tail', 'tail1', 1, ...feathers('second', [-8, -84], 128, 160, 3, 36, 20)),
     pc('feet', 'legFN', 1, ...tucked(20, -86)),
-    px(
-      'body',
-      'body',
-      2,
-      {},
-      el('base', 2, -124, 34, 56, -18),
-      mk(el('second', 10, -156, 36, 10, -18)),
-    ),
+    px('body', 'body', 2, {}, el('base', 2, -124, 34, 56, -18), mk(el('second', 10, -156, 36, 10, -18))),
     px(
       'wing',
       'wingN',
