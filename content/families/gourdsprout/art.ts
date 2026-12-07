@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { EyeSpec, FormArtModule } from '../../../src/contracts/art';
 import { ca, el, form, lf, ln, lw, motion, pa, pc, provenance, px, shingles, sub } from '../../art/plans/kit';
 
 const family = 'gourdsprout';
@@ -125,7 +125,7 @@ function arm(sh: XY, wr: XY, r: number, dir: 1 | -1) {
 const scales = (cx: number, cy: number, rx: number, ry: number, cols: number, s: number) =>
   shingles('base', cx, cy, rx, ry, 3, cols, s, { tilt: 70 });
 
-const eyes = (a: XY, b: XY, size: number) => ({ style: 'gentle', at: [a, b], size, iris: 'accent' }) as const;
+const eyes = (a: XY, b: XY, size: number): EyeSpec => ({ style: 'gentle', at: [a, b], size, iris: 'accent' });
 
 const gourdsprout = form({
   id: 'gourdsprout',
