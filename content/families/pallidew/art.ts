@@ -231,14 +231,7 @@ const pallimorn = form({
       ln('M52 -206Q60 -198 60 -188'),
     ),
     px('breast', 'head', 8, { role: 'feature' }, ...breastPlumes([46, -182], 3, 70)),
-    px(
-      'head',
-      'head',
-      9,
-      down,
-      el('base', 64, -238, 23, 18, -4),
-      sub(el('extra', 81, -238, 9, 7), 0.45),
-    ),
+    px('head', 'head', 9, down, el('base', 64, -238, 23, 18, -4), sub(el('extra', 81, -238, 9, 7), 0.45)),
     px('bill', 'jaw', 10, horn, pa('second', 'M76 -246L156 -230L76 -229Z'), lw('M84 -238L146 -232', 0.7)),
   ],
   eyes: {

@@ -3,10 +3,10 @@ import {
   ca,
   ci,
   el,
-  mk,
   form,
   jointLeg,
   lf,
+  mk,
   motion,
   pc,
   po,
@@ -40,7 +40,14 @@ function segments(pts: XY[], w: number[]): Prim[] {
     const [ax, ay] = pts[i] as XY;
     const [bx, by] = pts[i + 1] as XY;
     const len = Math.hypot(bx - ax, by - ay);
-    const s = el('base', r((ax + bx) / 2), r((ay + by) / 2), r(len / 2 + 6), w[i] ?? 14, r(deg([ax, ay], [bx, by])));
+    const s = el(
+      'base',
+      r((ax + bx) / 2),
+      r((ay + by) / 2),
+      r(len / 2 + 6),
+      w[i] ?? 14,
+      r(deg([ax, ay], [bx, by])),
+    );
     out.push(i === 0 ? s : sub(s, 0.5));
   }
   return out;
@@ -52,7 +59,15 @@ const spines = (pts: [XY, number, number][], w = 20) =>
     const a = (ang * Math.PI) / 180;
     const [c, s] = [Math.cos(a), Math.sin(a)];
     return sub(
-      po('base', r(x + s * w * 0.5), r(y - c * w * 0.5), r(x + c * len), r(y + s * len), r(x - s * w * 0.5), r(y + c * w * 0.5)),
+      po(
+        'base',
+        r(x + s * w * 0.5),
+        r(y - c * w * 0.5),
+        r(x + c * len),
+        r(y + s * len),
+        r(x - s * w * 0.5),
+        r(y + c * w * 0.5),
+      ),
       0.45,
     );
   });
@@ -63,12 +78,22 @@ const spines = (pts: [XY, number, number][], w = 20) =>
  * folded back down along its front edge (a jack-knife claw), and tan wraps around the palm base.
  * `club` swells the palm head into a heavy knob (the last stage).
  */
-function gnathopod(sh: XY, elb: XY, wr: XY, armR: number, palm: number, o: { wrap?: number; club?: boolean } = {}) {
+function gnathopod(
+  sh: XY,
+  elb: XY,
+  wr: XY,
+  armR: number,
+  palm: number,
+  o: { wrap?: number; club?: boolean } = {},
+) {
   const len = Math.hypot(wr[0] - elb[0], wr[1] - elb[1]);
   const u: XY = [(wr[0] - elb[0]) / len, (wr[1] - elb[1]) / len];
   // The grasping edge faces forward (+x side of the rising palm).
   const n: XY = u[1] < 0 ? [-u[1], u[0]] : [u[1], -u[0]];
-  const at = (f: number, off: number): XY => [r(elb[0] + u[0] * len * f + n[0] * off), r(elb[1] + u[1] * len * f + n[1] * off)];
+  const at = (f: number, off: number): XY => [
+    r(elb[0] + u[0] * len * f + n[0] * off),
+    r(elb[1] + u[1] * len * f + n[1] * off),
+  ];
   const mid = at(0.55, 0);
   const tip = at(0.26, palm * 0.72);
   const out: Prim[] = [
@@ -80,7 +105,8 @@ function gnathopod(sh: XY, elb: XY, wr: XY, armR: number, palm: number, o: { wra
     const k = at(0.88, -palm * 0.05);
     out.push(sub(ci('base', k[0], k[1], r(palm * 0.5)), 0.5));
   }
-  if (o.wrap) out.push(...wraps('second', elb, wr, r(palm * 0.45), { n: o.wrap, from: 0.12, to: 0.4, band: 12 }));
+  if (o.wrap)
+    out.push(...wraps('second', elb, wr, r(palm * 0.45), { n: o.wrap, from: 0.12, to: 0.4, band: 12 }));
   out.push(sub(lf('extra', wr[0], wr[1], tip[0], tip[1], Math.max(14, palm * 0.36), -palm * 0.2), 0.45));
   return out;
 }
@@ -162,8 +188,30 @@ function shrimp(o: Shrimp) {
         ...jointLeg('second', [ab2, ...o.ant[1]], 8),
         el('base', hx, hy, o.hrx, o.hry, -12),
         mk(el('second', r(hx + o.hrx * 0.5), r(hy + o.hry * 0.75), r(o.hrx * 0.62), r(o.hry * 0.45), -12)),
-        sub(lf('second', r(hx + o.hrx * 0.7), r(hy + o.hry * 0.6), r(hx + o.hrx * 1.12), r(hy + o.hry * 1.05), 14, 3), 0.45),
-        sub(ca('base', r(o.eye[0] - eR * 1.1), r(o.eye[1] - eR * 1.25), r(o.eye[0] + eR * 1.3), r(o.eye[1] - eR * 0.75), 8, 6.5), 0.45),
+        sub(
+          lf(
+            'second',
+            r(hx + o.hrx * 0.7),
+            r(hy + o.hry * 0.6),
+            r(hx + o.hrx * 1.12),
+            r(hy + o.hry * 1.05),
+            14,
+            3,
+          ),
+          0.45,
+        ),
+        sub(
+          ca(
+            'base',
+            r(o.eye[0] - eR * 1.1),
+            r(o.eye[1] - eR * 1.25),
+            r(o.eye[0] + eR * 1.3),
+            r(o.eye[1] - eR * 0.75),
+            8,
+            6.5,
+          ),
+          0.45,
+        ),
         ...(o.scar ? scarBrow('extra', o.eye, eR * 0.85).slice(1) : []),
       ),
       px('claw', 'armN', 7, { role: 'hook' }, ...gnathopod(...o.near, { wrap: o.wrap, club: o.club })),

@@ -106,9 +106,7 @@ const crest = (
  * longer, shaded darker underneath), each upper feather tipped in pale cloud white.
  */
 function stormCrest(x: number, y: number, z = 1): Prim[] {
-  const out: Prim[] = [
-    ...feathers('extra', [x, y + 12 * z], 168, 192, 3, 82 * z, 24 * z, { shrink: 0.15 }),
-  ];
+  const out: Prim[] = [...feathers('extra', [x, y + 12 * z], 168, 192, 3, 82 * z, 24 * z, { shrink: 0.15 })];
   out.push(...feathers('extra', [x + 8 * z, y], 186, 212, 3, 72 * z, 24 * z, { shrink: 0.2 }));
   for (let i = 0; i < 3; i++) {
     const a = ((186 + 13 * i) * Math.PI) / 180;
@@ -291,7 +289,14 @@ const nimbstorm = form({
       lf('base', 14, -150, 92, -214, 50, 10),
       ...feathers('base', [74, -200], 286, 318, 3, 46, 18, { shrink: 0.15 }),
     ),
-    px('streamers', 'tail1', 1, { role: 'feature' }, ...racket(-10, -86, -104, -84, -12), ...racket(-4, -80, -92, -44, 10)),
+    px(
+      'streamers',
+      'tail1',
+      1,
+      { role: 'feature' },
+      ...racket(-10, -86, -104, -84, -12),
+      ...racket(-4, -80, -92, -44, 10),
+    ),
     pc('tail', 'tail1', 1, ...feathers('base', [-8, -84], 128, 160, 3, 36, 20)),
     pc('feet', 'legFN', 1, ...tucked(20, -86)),
     px('body', 'body', 2, { belly: { fill: 'second', depth: 0.5 } }, el('base', 2, -124, 34, 56, -18)),

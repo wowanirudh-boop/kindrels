@@ -37,7 +37,10 @@ function chela(s: XY, p: XY, z: number, a: number, gape = 1, armR = 0.34): Prim[
     ca('base', s[0], s[1], ...L(-0.7, 0), Math.max(10, r(z * armR)), Math.max(10, r(z * (armR - 0.04)))),
     el('second', ...L(0, 0), r(z * 1.0), r(z * 0.66), a),
     // hinged finger (dactyl), opened away from the fixed one
-    sub(lf('accent', ...L(0.45, -0.3), ...L(2.1, -0.4 - 0.5 * gape), Math.max(12, r(z * 0.3)), r(-z * 0.16)), 0.6),
+    sub(
+      lf('accent', ...L(0.45, -0.3), ...L(2.1, -0.4 - 0.5 * gape), Math.max(12, r(z * 0.3)), r(-z * 0.16)),
+      0.6,
+    ),
     // fixed finger (pollex): sand root, black tip
     sub(lf('second', ...L(0.5, 0.26), ...L(2.05, 0.3), Math.max(12, r(z * 0.32)), r(z * 0.1)), 0.6),
     sub(lf('accent', ...L(1.25, 0.3), ...L(2.08, 0.3), Math.max(12, r(z * 0.24)), r(z * 0.05)), 0.45),
@@ -49,7 +52,20 @@ function chela(s: XY, p: XY, z: number, a: number, gape = 1, armR = 0.34): Prim[
 /** Barnacle cones: pale volcano cones with a dark pore. */
 const barnacles = (pts: [number, number, number][]) =>
   pts.map(([x, y, q]) =>
-    sub(po('extra', x - q, y + q * 0.6, x - q * 0.45, y - q * 0.9, x + q * 0.45, y - q * 0.9, x + q, y + q * 0.6), 0.5),
+    sub(
+      po(
+        'extra',
+        x - q,
+        y + q * 0.6,
+        x - q * 0.45,
+        y - q * 0.9,
+        x + q * 0.45,
+        y - q * 0.9,
+        x + q,
+        y + q * 0.6,
+      ),
+      0.5,
+    ),
   );
 
 /** Eye stalks: a granite stalk from `a` up to `b`, with a sand ring under the eye. */
@@ -93,7 +109,24 @@ const pebclaw = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(F1, 8)),
     pc('legs', 'legBN', 1, ...legs(N1, 8.5)),
-    pc('eyes', 'head', 2, ...stalks([[[-14, -92], [-18, -120]], [[16, -92], [20, -120]]], 6)),
+    pc(
+      'eyes',
+      'head',
+      2,
+      ...stalks(
+        [
+          [
+            [-14, -92],
+            [-18, -120],
+          ],
+          [
+            [16, -92],
+            [20, -120],
+          ],
+        ],
+        6,
+      ),
+    ),
     px(
       'body',
       'body',
@@ -165,7 +198,24 @@ const pebtor = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(F2, 9)),
     pc('legs', 'legBN', 1, ...legs(N2, 9.5)),
-    pc('eyes', 'head', 2, ...stalks([[[-30, -120], [-40, -170]], [[0, -120], [6, -170]]], 6.5)),
+    pc(
+      'eyes',
+      'head',
+      2,
+      ...stalks(
+        [
+          [
+            [-30, -120],
+            [-40, -170],
+          ],
+          [
+            [0, -120],
+            [6, -170],
+          ],
+        ],
+        6.5,
+      ),
+    ),
     px(
       'body',
       'body',

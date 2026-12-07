@@ -13,6 +13,7 @@ import {
   pc,
   provenance,
   px,
+  rr,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -218,6 +219,10 @@ interface TapirSpec {
    * stage by stage until the final's crest is mostly bright steel.
    */
   leaf?: number;
+  /** Stage 1: a woody acorn cup (cx, cy, rx, ry) on the back that the sprig sprouts from. */
+  acorn?: [number, number, number, number];
+  /** Final: a stepped ridge of bark plates (cx, cy, w, h, tilt) over the shoulders and back. */
+  ridge?: [number, number, number, number, number][];
 }
 
 function tapir(s: TapirSpec) {
@@ -277,12 +282,45 @@ function tapir(s: TapirSpec) {
         ...(s.folds ?? []).map((d) => T(lw(d, 0.7))),
       ),
       px('legs', 'legFN', 4, hide, ...s.legsN.flatMap((l) => leg(l, true, bark))),
+      ...(s.ridge
+        ? [
+            px(
+              'bark',
+              'body',
+              5,
+              { surface: 'matte', role: 'feature' },
+              ...s.ridge
+                .flatMap(([x, y, w, h, a]) => [
+                  sub(rr('second', x, y, w, h, 7, a), 0.55),
+                  lw(`M${r(x - w * 0.15)} ${r(y - h * 0.38)}L${r(x - w * 0.05)} ${r(y + h * 0.4)}`, 0.7),
+                ])
+                .map(T),
+            ),
+          ]
+        : []),
       px(
         'fronds',
         'body',
         5,
         { surface: 'metal', role: 'hook' },
         ...s.fronds.flatMap((f) => frond(f, true, leafW)).map(T),
+        ...(s.acorn
+          ? [
+              sub(el('extra', ...s.acorn), 0.5),
+              lw(
+                `M${r(s.acorn[0] - s.acorn[2] * 0.8)} ${r(s.acorn[1] - s.acorn[3] * 0.1)}Q${s.acorn[0]} ${r(s.acorn[1] + s.acorn[3] * 0.5)} ${r(s.acorn[0] + s.acorn[2] * 0.8)} ${r(s.acorn[1] - s.acorn[3] * 0.1)}`,
+                0.7,
+              ),
+              lw(
+                `M${r(s.acorn[0] - s.acorn[2] * 0.3)} ${r(s.acorn[1] - s.acorn[3] * 0.8)}L${r(s.acorn[0] - s.acorn[2] * 0.4)} ${r(s.acorn[1] + s.acorn[3] * 0.6)}`,
+                0.6,
+              ),
+              lw(
+                `M${r(s.acorn[0] + s.acorn[2] * 0.3)} ${r(s.acorn[1] - s.acorn[3] * 0.8)}L${r(s.acorn[0] + s.acorn[2] * 0.4)} ${r(s.acorn[1] + s.acorn[3] * 0.6)}`,
+                0.6,
+              ),
+            ].map(T)
+          : []),
       ),
       px(
         'head',
@@ -349,7 +387,8 @@ const oakshoot = tapir({
     [94, -102],
   ],
   eye: 21,
-  hook: 'a single sprig of three steel-edged leaflets on the back of a striped calf',
+  acorn: [-10, -118, 22, 13],
+  hook: 'a single sprig of three steel-edged leaflets sprouting from an acorn cup on the back of a striped calf',
   /** Sits back on its haunches like a puppy, head up. */
   rot: [-56, -44, -26, 0, 26],
   k: 0.96,
@@ -418,23 +457,26 @@ const oakglaive = tapir({
     [[-86, -86], [-74, -48], [-88, -18], 19],
   ],
   fronds: [
-    [[30, -140], [52, -194], 30, 6],
-    [[14, -148], [18, -222], 34, 4],
-    [[-6, -154], [-20, -242], 38, 2],
-    [[-28, -158], [-62, -240], 38, -2],
-    [[-50, -160], [-100, -224], 36, -4],
-    [[-72, -158], [-128, -196], 32, -6],
+    [[-2, -184], [-12, -244], 32, 2],
+    [[-38, -190], [-66, -246], 32, -2],
+    [[-70, -180], [-110, -222], 32, -4],
   ],
-  frondsF: [[[-40, -158], [-84, -234], 32, -3]],
+  frondsF: [],
+  ridge: [
+    [26, -160, 40, 34, -10],
+    [-6, -172, 44, 46, -4],
+    [-42, -176, 42, 42, 2],
+    [-76, -164, 38, 32, 10],
+  ],
   tail: [-112, -118, -124, -104, 8, 7],
-  tailFronds: [[[-120, -108], [-172, -116], 30, -8]],
+  tailFronds: [[[-118, -108], [-174, -122], 46, -10]],
   leaf: 0.48,
   eyes: [
     [94, -102],
     [113, -98],
   ],
   eye: 25,
-  hook: 'a great crest of seven steel-edged blade fronds over a heavy, low-headed tapir',
+  hook: 'a stepped ridge of bark plates crowned by three steel blade fronds, with a great steel glaive blade on the tail',
   /** Rears up on its hind legs, trunk curled, to slam down with its whole weight. */
   rot: [-90, -70, -32],
   curl: true,

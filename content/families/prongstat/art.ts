@@ -27,7 +27,7 @@ type XY = [number, number];
 /**
  * One spark spine: a broad quill from `root` pointing at `ang` degrees (screen frame, 0 = right,
  * -90 = up), `len` long and `w` wide at the root, with one lightning kink part way up. Returns the
- * spine (lemon) and its static tip (a cyan mark, clipped to the piece).
+ * spine (lemon) and its static tip (cyan).
  */
 function spine(root: XY, ang: number, len: number, w: number): Prim[] {
   const a = (ang * Math.PI) / 180;
@@ -47,7 +47,7 @@ function spine(root: XY, ang: number, len: number, w: number): Prim[] {
     ...P(0.66, 0.04),
     ...P(0, 0.5),
   );
-  const tip = mk(po('accent', ...P(0.7, -0.62), ...P(1.06, -0.04), ...P(0.72, 0.24)));
+  const tip = sub(po('accent', ...P(0.7, -0.5), ...P(1, -0.04), ...P(0.72, 0.22)), 0.4);
   return [quill, tip];
 }
 
@@ -55,7 +55,17 @@ function spine(root: XY, ang: number, len: number, w: number): Prim[] {
  * A ring of spark spines around the ellipse (cx, cy, rx, ry) from angle a0 to a1, each swept back
  * by `sweep` degrees; the spines are spaced so the gaps between them show at icon size.
  */
-function ring(c: XY, rx: number, ry: number, a0: number, a1: number, n: number, len: number, w: number, sweep = -18) {
+function ring(
+  c: XY,
+  rx: number,
+  ry: number,
+  a0: number,
+  a1: number,
+  n: number,
+  len: number,
+  w: number,
+  sweep = -18,
+) {
   const out: Prim[] = [];
   for (let i = 0; i < n; i++) {
     const t = n === 1 ? 0.5 : i / (n - 1);
@@ -92,8 +102,16 @@ const face = (x: number, y: number, s: number, tilt: number) => {
   const P = (u: number, v: number) =>
     `${r(x + (u * Math.cos(q) - v * Math.sin(q)) * s)} ${r(y + (u * Math.sin(q) + v * Math.cos(q)) * s)}`;
   return [
-    pa('second', `M${P(-30, -2)}C${P(-26, -30)} ${P(10, -36)} ${P(30, -22)}L${P(78, 0)}L${P(30, 20)}C${P(4, 30)} ${P(-30, 24)} ${P(-30, -2)}Z`),
-    mk(pa('extra', `M${P(14, 4)}C${P(34, -10)} ${P(58, -6)} ${P(80, 0)}C${P(58, 10)} ${P(34, 18)} ${P(14, 16)}Z`)),
+    pa(
+      'second',
+      `M${P(-30, -2)}C${P(-26, -30)} ${P(10, -36)} ${P(30, -22)}L${P(78, 0)}L${P(30, 20)}C${P(4, 30)} ${P(-30, 24)} ${P(-30, -2)}Z`,
+    ),
+    mk(
+      pa(
+        'extra',
+        `M${P(14, 4)}C${P(34, -10)} ${P(58, -6)} ${P(80, 0)}C${P(58, 10)} ${P(34, 18)} ${P(14, 16)}Z`,
+      ),
+    ),
     ...muzzle('second', r(x + 74 * s * Math.cos(q)), r(y + 74 * s * Math.sin(q)), r(9 * s), r(7 * s), {
       mouth: false,
       rot: tilt,
@@ -117,14 +135,13 @@ const prongstat = form({
       'spines',
       'body',
       2,
-      { role: 'hook', surface: 'glossy' },
-      ...ring([-10, -96], 66, 62, 2, -222, 11, 50, 34),
-      el('base', -10, -96, 66, 62),
-      mk(el('second', -10, -96, 44, 40)),
+      { role: 'hook' },
+      ...ring([-10, -96], 62, 58, -6, -226, 9, 64, 36),
+      el('base', -10, -96, 64, 60),
       lw('M-50 -100Q-40 -136 -6 -146M-38 -64Q-14 -110 26 -118', 0.7),
     ),
     px('belly', 'body', 3, fur, el('second', 40, -48, 40, 34, -20)),
-    pc('ear', 'earN', 4, ci('second', 34, -112, 15), mk(ci('extra', 36, -110, 8))),
+    pc('ear', 'earN', 4, ci('second', 32, -112, 12), mk(ci('extra', 34, -110, 6))),
     px('face', 'head', 5, fur, ...face(52, -78, 0.9, 14)),
     pc('paws', 'legFN', 6, ...paw(56, -16, 22, 13), ...paw(92, -32, 17, 12)),
   ],
@@ -178,10 +195,10 @@ const prongstorm = form({
       'spines',
       'body',
       2,
-      { role: 'hook', surface: 'glossy' },
-      ...ring([-24, -112], 58, 80, -96, -236, 7, 54, 36, -14),
-      el('base', -24, -112, 58, 80, 8),
-      mk(el('second', -6, -108, 34, 62, 8)),
+      { role: 'hook' },
+      ...ring([-30, -104], 46, 76, -146, -238, 5, 66, 38, -8),
+      el('base', -30, -104, 48, 76, 14),
+      lw('M-56 -150Q-74 -110 -60 -60M-34 -164Q-52 -110 -40 -50', 0.7),
     ),
     px(
       'body',
@@ -212,12 +229,12 @@ const prongstorm = form({
       'crest',
       'crest',
       3,
-      { role: 'feature', surface: 'glossy' },
-      ...spine([20, -170], -128, 74, 32),
-      ...spine([34, -176], -98, 86, 32),
-      ...spine([48, -172], -70, 66, 30),
+      { role: 'feature' },
+      ...spine([16, -168], -122, 78, 34),
+      ...spine([32, -176], -94, 92, 34),
+      ...spine([48, -170], -66, 70, 32),
     ),
-    pc('ear', 'earN', 6, ci('second', 22, -170, 14), sub(ci('extra', 25, -168, 7), 0.4)),
+    pc('ear', 'earN', 6, ci('second', 20, -168, 12), sub(ci('extra', 22, -166, 6), 0.4)),
     px('face', 'head', 7, fur, ...face(40, -146, 0.9, 10)),
     pc(
       'arms',
@@ -245,8 +262,8 @@ const prongstorm = form({
   anatomy: ['legs', 'claws'],
   hook: 'a crown of three tall forked spark spines over a rearing hedgehog with a bristling spine cape and a long pointed snout',
   batch: 'ART2-C',
-  k: 0.88,
-  dx: -4,
+  k: 0.85,
+  dx: 0,
 });
 
 export default {

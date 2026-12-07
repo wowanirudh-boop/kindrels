@@ -279,16 +279,18 @@ function lift(d: string, k: number, deg: number, at: XY): string {
   const [c, n] = [Math.cos(t), Math.sin(t)];
   let i = 0;
   let x = 0;
-  return d.replace(/-?\d+(\.\d+)?/g, (m) => {
-    const v = Number(m);
-    if (i++ % 2 === 0) {
-      x = v;
-      return '#';
-    }
-    const u = (x - 66) * k;
-    const w = (v + 66) * k;
-    return `${r(at[0] + u * c - w * n)} ${r(at[1] + u * n + w * c)}`;
-  }).replace(/# /g, '');
+  return d
+    .replace(/-?\d+(\.\d+)?/g, (m) => {
+      const v = Number(m);
+      if (i++ % 2 === 0) {
+        x = v;
+        return '#';
+      }
+      const u = (x - 66) * k;
+      const w = (v + 66) * k;
+      return `${r(at[0] + u * c - w * n)} ${r(at[1] + u * n + w * c)}`;
+    })
+    .replace(/# /g, '');
 }
 
 /**
@@ -298,7 +300,14 @@ function lift(d: string, k: number, deg: number, at: XY): string {
 const elytron = (k: number, deg: number, at: XY, rim: number): Prim[] => [
   pa('second', lift(DOME, k * rim, deg, at)),
   sub(pa('base', lift(DOME, k, deg, at)), 0.5),
-  ...glow([[...lift('M-20 -120', k, deg, at).slice(1).split(' ').map(Number), 13, 9] as [number, number, number, number]]),
+  ...glow([
+    [...lift('M-20 -120', k, deg, at).slice(1).split(' ').map(Number), 13, 9] as [
+      number,
+      number,
+      number,
+      number,
+    ],
+  ]),
   lw(lift('M50 -130Q-6 -150 -54 -100', k, deg, at), 0.7),
 ];
 
@@ -323,13 +332,7 @@ const meltlantern = form({
       { surface: 'gel' },
       ...hindwing([-2, -104], [-96, -170], 34, -8, ['M-12 -112Q-54 -146 -88 -166']),
     ),
-    px(
-      'elytF',
-      'wingF',
-      1,
-      { surface: 'glossy' },
-      ...elytron(0.7, 70, [42, -108], 1.08),
-    ),
+    px('elytF', 'wingF', 1, { surface: 'glossy' }, ...elytron(0.7, 70, [42, -108], 1.08)),
     pc('antF', 'head', 1, ...antenna(90, -76, 98, -116, 114, -140)),
     pc(
       'legsF',
@@ -358,7 +361,7 @@ const meltlantern = form({
       'body',
       'body',
       2,
-      { surface: 'glossy', marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.16, angle: 75 } },
+      { surface: 'glossy', marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.11, angle: 75 } },
       el('base', -10, -84, 66, 40, -6),
     ),
     pc('head', 'head', 3, ...head(94, -64, 26)),
@@ -379,13 +382,7 @@ const meltlantern = form({
       { surface: 'gel' },
       ...hindwing([-8, -96], [-100, -118], 32, 10, ['M-20 -98Q-60 -110 -92 -118']),
     ),
-    px(
-      'elytN',
-      'wingN',
-      6,
-      { surface: 'glossy', role: 'feature' },
-      ...elytron(0.8, 50, [34, -98], 1.1),
-    ),
+    px('elytN', 'wingN', 6, { surface: 'glossy', role: 'feature' }, ...elytron(0.8, 50, [34, -98], 1.1)),
     pc(
       'legs',
       'legFN',

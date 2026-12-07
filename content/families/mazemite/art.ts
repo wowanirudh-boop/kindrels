@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim, SizeClass } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'mazemite';
 /** Velvet maroon, pale slime, amber papillae, tubercles and maze, dark plum far legs and claws. */
@@ -54,7 +70,9 @@ function lobopods(pts: P3[], ts: number[], far: boolean): Prim[] {
     const fx = low ? hx + 4 : hx + p.nx * 16 + 6;
     const fy = low ? -8 : hy + p.ny * 16 + 4;
     const leg = ca(far ? 'extra' : 'base', r1(hx), r1(hy), r1(fx), r1(fy), far ? 9 : 11, 6);
-    return far ? [leg] : [leg, sub(lf('extra', r1(fx - 2), r1(fy + 1), r1(fx + 13), r1(fy + 4), 12, 0), 0.45)];
+    return far
+      ? [leg]
+      : [leg, sub(lf('extra', r1(fx - 2), r1(fy + 1), r1(fx + 13), r1(fy + 4), 12, 0), 0.45)];
   });
 }
 
@@ -132,8 +150,14 @@ function shawl(pts: P3[], t0: number, t1: number, n: number): Prim[] {
   let d = `M${f(P(t0, -1.08))}`;
   for (let i = 1; i <= n; i++) d += `Q${f(P(T(i - 0.5), -1.18))} ${f(P(T(i), -1.08))}`;
   for (let i = n; i > 0; i--) d += `L${f(P(T(i), 0.05))}Q${f(P(T(i - 0.5), 0.75))} ${f(P(T(i - 1), 0.05))}`;
-  const mesh = Array.from({ length: n - 1 }, (_, i) => `M${f(P(T(i + 1), -1.0))}L${f(P(T(i + 1), 0.1))}`).join('');
-  return [pa('second', `${d}Z`), lw(`${mesh}M${f(P(t0, -0.4))}Q${f(P((t0 + t1) / 2, -0.2))} ${f(P(t1, -0.4))}`, 0.5)];
+  const mesh = Array.from(
+    { length: n - 1 },
+    (_, i) => `M${f(P(T(i + 1), -1.0))}L${f(P(T(i + 1), 0.1))}`,
+  ).join('');
+  return [
+    pa('second', `${d}Z`),
+    lw(`${mesh}M${f(P(t0, -0.4))}Q${f(P((t0 + t1) / 2, -0.2))} ${f(P(t1, -0.4))}`, 0.5),
+  ];
 }
 
 /** A stroked polyline as one polygon (mitred joins), `w` wide: the ruin maze on the back. */
@@ -186,7 +210,12 @@ function worm(o: Worm) {
   const [hx, hy, hr] = o.head;
   const ridge = (o.ridges ?? []).map((t) => {
     const p = at(o.body, t);
-    return ci('accent', r1(p.x - p.nx * p.r * 1.08), r1(p.y - p.ny * p.r * 1.08), r1(Math.max(8, p.r * 0.42)));
+    return ci(
+      'accent',
+      r1(p.x - p.nx * p.r * 1.08),
+      r1(p.y - p.ny * p.r * 1.08),
+      r1(Math.max(8, p.r * 0.42)),
+    );
   });
   return form({
     id: o.id,
@@ -200,7 +229,9 @@ function worm(o: Worm) {
       pc('legsF', 'legBF', 1, ...lobopods(o.body, o.far, true)),
       ...(ridge.length ? [px('ridges', 'tail2', 2, { surface: 'chitin' }, ...ridge)] : []),
       pc('legs', 'legFN', 2, ...lobopods(o.body, o.legs, false)),
-      ...(o.net ? [px('net', 'tail3', 2, { surface: 'gel', role: 'feature' }, ...web(o.body, ...o.net))] : []),
+      ...(o.net
+        ? [px('net', 'tail3', 2, { surface: 'gel', role: 'feature' }, ...web(o.body, ...o.net))]
+        : []),
       px(
         'body',
         'body',

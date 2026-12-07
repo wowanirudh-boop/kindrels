@@ -1,20 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  lw,
-  motion,
-  pc,
-  po,
-  provenance,
-  rr,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, motion, pc, po, provenance, px, rr, sub, tuft } from '../../art/plans/kit';
 
 const family = 'marblenip';
 /** Cobalt shell, cream marble claw, navy leg tips and veins; moss green on the adult. */
@@ -71,7 +56,16 @@ function chela(s: XY, p: XY, z: number, a: number, gape = 1, step = false): Prim
     lf('second', ...L(0.5, 0.28), ...L(2.1, 0.4), Math.max(12, r(z * 0.42)), r(z * 0.16)),
     sub(lf('accent', ...L(1.45, 0.38), ...L(2.15, 0.4), Math.max(12, r(z * 0.28)), r(z * 0.07)), 0.45),
     lf('second', ...L(0.4, -0.3), ...L(2.0, -0.3 - 0.55 * gape), Math.max(12, r(z * 0.4)), r(-z * 0.22)),
-    sub(lf('accent', ...L(1.4, -0.28 - 0.47 * gape), ...L(2.05, -0.31 - 0.55 * gape), Math.max(12, r(z * 0.26)), r(-z * 0.07)), 0.45),
+    sub(
+      lf(
+        'accent',
+        ...L(1.4, -0.28 - 0.47 * gape),
+        ...L(2.05, -0.31 - 0.55 * gape),
+        Math.max(12, r(z * 0.26)),
+        r(-z * 0.07),
+      ),
+      0.45,
+    ),
     step
       ? rr('second', ...L(0, 0), r(z * 1.9), r(z * 1.4), r(z * 0.32), a)
       : el('second', ...L(0, 0), r(z * 0.92), r(z * 0.64), a),
