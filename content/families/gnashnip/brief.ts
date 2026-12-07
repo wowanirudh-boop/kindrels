@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['Starwell dune sea', 'slot canyons', 'sun-clock pillar shade'],
   plan: 'arachnid',
-  motion: 'Gnashnip breathes low and pounces; Gnashfang breathes and lunges at a sprint',
+  motion: 'Gnashnip breathes low and pounces; Gnashfang rears in threat and lunges',
   typeLogic:
     'Bug: an arachnid with a banded, segmented abdomen and paired jointed legs. The bug-green accent sits only on its eyes and the sticky pads of its pedipalps.',
   palette: { base: '#E0622A', second: '#3B2620', accent: '#7FBF3A', extra: '#F3E3C2' },
@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug'],
-      change: 'base: a hairy sun-spider with a big head, pincer jaws held level and legs arching high',
+      change:
+        'base: a hairy sun-spider with a plated head and dark eye mound, pincer jaws gaping forward and jointed legs with small bristle tufts arching high',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -49,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'stretches into a striding sprinter; the jaws grow enormous and cross like shears; bristle tufts grow on the legs (the new feature)',
+        'rears up in a threat pose with a front leg and both pedipalps raised; the jaws grow enormous and cross like shears (the new feature: the scissoring cross)',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

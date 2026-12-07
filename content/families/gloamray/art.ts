@@ -1,21 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  ln,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, ci, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'gloamray';
 const palette = { base: '#9FD8CC', second: '#2F5A5C', accent: '#A68AF0', extra: '#EFE6D2' };
@@ -52,7 +36,8 @@ const thorns = (a: P, b: P, n: number, h: number) =>
   });
 
 /** Raised cartilage ridges fanning into a wing, as sub-parts in the body colour. */
-const ribs = (root: P, tips: P[]) => tips.map(([x, y]) => sub(ca('base', root[0], root[1], x, y, 6.5, 6), 0.4));
+const ribs = (root: P, tips: P[]) =>
+  tips.map(([x, y]) => sub(ca('base', root[0], root[1], x, y, 6.5, 6), 0.4));
 
 /** A slate whip tail with fossil vertebrae, thorns on top and a violet wisp at the tip. */
 const tail = (pts: [number, number, number][], beads: number) => {
@@ -89,9 +74,7 @@ const disc = ({ S, F, N, R, rag }: Skate, ridges: P[][]) => {
       ),
       ...ribs([M[0] - 20, M[1] + 12], ridges[1] as P[]),
     ],
-    ridge: [
-      lw(`M${J([S[0] - 46, S[1] - 6])}Q${J(M)} ${J([R[0] + 6, R[1]])}`, 0.8),
-    ],
+    ridge: [lw(`M${J([S[0] - 46, S[1] - 6])}Q${J(M)} ${J([R[0] + 6, R[1]])}`, 0.8)],
   };
 };
 
@@ -102,16 +85,13 @@ const face = (e: P, n: P, s: P) => [
   ln(`M${J([s[0] - 8, s[1] + 4])}Q${J([s[0] - 22, s[1] + 14])} ${J([s[0] - 40, s[1] + 14])}`),
 ];
 
-const d1 = disc(
-  { S: [120, -96], F: [16, -206], N: [-48, -38], R: [-60, -134], rag: 0 },
+const d1 = disc({ S: [120, -96], F: [16, -206], N: [-48, -38], R: [-60, -134], rag: 0 }, [
+  [[10, -150]],
   [
-    [[10, -150]],
-    [
-      [-14, -60],
-      [14, -76],
-    ],
+    [-14, -60],
+    [14, -76],
   ],
-);
+]);
 
 const gloamray = form({
   id: 'gloamray',
@@ -137,15 +117,15 @@ const gloamray = form({
         3,
       ),
     ),
-    px('wing', 'wingN', 3, { ...gel, belly: { fill: 'second', depth: 0.25 } }, ...d1.near, lf('accent', -24, -40, -48, -14, 13, 6)),
     px(
-      'body',
-      'body',
-      4,
-      { ...gel, role: 'hook' },
-      ...d1.ridge,
-      ...thorns([40, -114], [-44, -132], 5, 18),
+      'wing',
+      'wingN',
+      3,
+      { ...gel, belly: { fill: 'second', depth: 0.25 } },
+      ...d1.near,
+      lf('accent', -24, -40, -48, -14, 13, 6),
     ),
+    px('body', 'body', 4, { ...gel, role: 'hook' }, ...d1.ridge, ...thorns([40, -114], [-44, -132], 5, 18)),
     px('head', 'head', 5, gel, ...face([70, -116], [84, -96], [120, -96])),
   ],
   eyes: {
@@ -167,20 +147,17 @@ const gloamray = form({
   batch: 'P05',
 });
 
-const d2 = disc(
-  { S: [126, -108], F: [20, -236], N: [-56, -30], R: [-66, -152], rag: 3 },
+const d2 = disc({ S: [126, -108], F: [20, -236], N: [-56, -30], R: [-66, -152], rag: 3 }, [
   [
-    [
-      [0, -184],
-      [36, -178],
-    ],
-    [
-      [-34, -54],
-      [-4, -70],
-      [26, -90],
-    ],
+    [0, -184],
+    [36, -178],
   ],
-);
+  [
+    [-34, -54],
+    [-4, -70],
+    [26, -90],
+  ],
+]);
 
 const gloamtide = form({
   id: 'gloamtide',
@@ -207,7 +184,14 @@ const gloamtide = form({
         4,
       ),
     ),
-    px('wing', 'wingN', 3, { ...gel, belly: { fill: 'second', depth: 0.25 } }, ...d2.near, lf('accent', -44, -34, -66, -6, 13, 6)),
+    px(
+      'wing',
+      'wingN',
+      3,
+      { ...gel, belly: { fill: 'second', depth: 0.25 } },
+      ...d2.near,
+      lf('accent', -44, -34, -66, -6, 13, 6),
+    ),
     px(
       'body',
       'body',

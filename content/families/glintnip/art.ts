@@ -40,10 +40,10 @@ function claw(sh: XY, elb: XY, p: XY, s: number, ang: number, gape = 1) {
     ca('second', ...sh, ...elb, R(9 * s), R(8 * s)),
     sub(ca('second', ...elb, ...at(-16 * s, 0), R(9 * s), R(10 * s)), 0.45),
     sub(ci('accent', ...elb, R(8 * s)), 0.4),
-    lf('base', ...at(16 * s, 7 * s), ...at(60 * s, 3 * s), R(19 * s), 3),
-    sub(lf('accent', ...at(44 * s, 5 * s), ...at(60 * s, 3 * s), 13, 0), 0.4),
+    lf('base', ...at(14 * s, 7 * s), ...at(64 * s, 3 * s), R(19 * s), 3),
+    sub(lf('accent', ...at(48 * s, 5 * s), ...at(64 * s, 3 * s), 13, 0), 0.4),
     lf('base', ...at(14 * s, -8 * s), ...at(50 * s, -26 * s * gape), R(17 * s), -6),
-    sub(el('base', ...at(2 * s, 0), R(26 * s), R(18 * s), ang), 0.5),
+    sub(el('base', ...at(2 * s, 0), R(23 * s), R(16 * s), ang), 0.5),
     lw(`M${at(-6 * s, 12 * s).join(' ')}Q${at(4 * s, 0).join(' ')} ${at(-6 * s, -12 * s).join(' ')}`, 0.6),
   ];
 }
@@ -73,13 +73,6 @@ function shellParts(cy: number, rx: number, ry: number, rot: number) {
   const fx = R(rx * 0.86);
   return [
     el('base', 0, cy, rx, ry, rot),
-    sub(
-      pa(
-        'extra',
-        `M${R(rx * 0.2)} ${R(cy - ry * 0.98)}Q${R(rx * 0.85)} ${R(cy - ry * 0.85)} ${R(rx * 1.02)} ${R(cy - ry * 0.05)}Q${R(rx * 0.7)} ${R(cy - ry * 0.25)} ${R(rx * 0.2)} ${R(cy - ry * 0.5)}Z`,
-      ),
-      0.4,
-    ),
     lw(`M${R(-rx * 0.5)} ${R(cy - ry * 0.3)}Q${R(rx * 0.1)} ${R(cy - ry * 0.05)} ${R(rx * 0.5)} ${R(cy + ry * 0.05)}`, 0.6),
     sub(po('second', fx - 6, R(cy + ry * 0.05), fx + 14, R(cy + ry * 0.1), fx + 12, R(cy + ry * 0.5), fx - 8, R(cy + ry * 0.55)), 0.45),
     ln(`M${fx - 2} ${R(cy + ry * 0.2)}L${fx + 8} ${R(cy + ry * 0.45)}`),
@@ -164,7 +157,7 @@ const glintnip = crab({
   leg: 9,
   clawF: [[40, -50], [62, -44], [72, -68], 0.7, -70, 0.5],
   clawN: [[46, -40], [66, -30], [82, -52], 0.8, -60, 0.5],
-  crest: [[-50, -74], -136, -92, 3, 56, 24],
+  crest: [[-50, -74], -136, -92, 3, 62, 24],
   eye: 20,
   k: 1,
   hook: 'a small crest of three curved mirror-steel plates at the rear of the shell',
@@ -202,8 +195,8 @@ const glintbastion = crab({
   id: 'glintbastion',
   cls: 'l',
   cy: -76,
-  rx: 84,
-  ry: 42,
+  rx: 90,
+  ry: 46,
   rot: 0,
   far: [
     [-44, -58],
@@ -216,9 +209,9 @@ const glintbastion = crab({
     [14, 56],
   ],
   leg: 13,
-  clawF: [[54, -84], [92, -96], [112, -122], 1.25, -82, 0.45],
-  clawN: [[62, -60], [106, -62], [134, -96], 1.4, -84, 0.45],
-  crest: [[-80, -100], -160, -92, 6, 80, 26],
+  clawF: [[60, -84], [96, -70], [116, -78], 1.25, -88, 0.35],
+  clawN: [[66, -60], [118, -44], [148, -56], 1.4, -90, 0.35],
+  crest: [[-84, -104], -128, -76, 6, 96, 26],
   eye: 24,
   k: 0.78,
   hook: 'a rampart of six tall mirror plates; both great claws planted forward like gates',

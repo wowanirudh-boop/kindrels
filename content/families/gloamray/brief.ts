@@ -22,13 +22,13 @@ export const brief: FamilyBrief = {
   shapeCues: {
     ghost: 'a tapering violet tail wisp, no feet, see-through gel flesh, drifting tattered fin edges',
   },
-  hook: 'an exposed fossil spine of bone vertebrae down the back, bone fin rays and a vertebrae-chain tail',
+  hook: 'a row of bone thorns (fossil vertebra knobs) down the midline of the disc, continuing as a vertebrae chain along the whip tail',
   anchors: [
     'pale seafoam see-through disc with a slate-teal underside',
-    'bone vertebrae down the midline and along the whip tail',
+    'bone thorns down the midline and vertebrae along the slate whip tail',
     'glowing eyes with violet irises on a pointed snout',
   ],
-  eyes: 'glow-style eyes with ghost-violet irises on top of the snout, behind a raised eye ridge',
+  eyes: 'glow-style eyes with ghost-violet irises set on top of the head behind the pointed rostrum, each with a spiracle behind it; a mouth line under the rostrum',
   stages: [
     {
       formId: formId('gloamray'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a small pale skate with a bone spine, two exposed fin rays per wing and a beaded whip tail with a violet wisp',
+        'base: a small pale skate, a flat diamond disc in three-quarter view with a pointed rostrum, a row of bone thorns, cartilage ridges in the near wing and a beaded whip tail with a violet wisp',
       anatomy: ['fins', 'tail', 'floating'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'grows vast; the fin edges tear and drift like fog (the new feature) and the spine glows violet along its length',
+        'grows vast and banks steeper; the fin edges tear and drift like fog (the new feature) and a violet glow runs under the thorn row',
       anatomy: ['fins', 'tail', 'floating'],
     },
   ],
