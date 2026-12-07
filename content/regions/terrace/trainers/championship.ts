@@ -103,7 +103,7 @@ const CHAMPION: Row = {
     'dukehop',
     'dingwhelk',
     'dartmite',
-    'furlin@furlspring',
+    'furlcoil@furlspring',
     'flitglow',
     'impkin@impugil',
     'oakshoot',

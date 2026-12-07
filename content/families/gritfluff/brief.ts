@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: round chicks and puffed birds (Nightgape, Gizzchick); keep the gravel speckle, flat base and stubby wing nubs as the read.',
+    'Roster: round chicks and puffed birds (Nightgape, Gnawchick); keep the gravel speckle, flat base and stubby wing nubs as the read.',
     'Archetypes avoided: a round yellow chick with a tuft; a plain brown pigeon.',
   ],
   nameNotes:

@@ -285,8 +285,8 @@ const tusks = (x: number, y: number): Prim[] => [
   sub(lf('second', x, y + 8, x + 20, y - 46, 20, -7), 0.45),
 ];
 
-const cobblehulk = hippo({
-  id: 'cobblehulk',
+const cobblebrute = hippo({
+  id: 'cobblebrute',
   cls: 'l',
   palette: rockPalette,
   lip: 'accent',
@@ -370,5 +370,5 @@ const cobblebloom = hippo({
 
 export default {
   provenance: provenance('content/families/cobblecalf/brief.ts', 'P02', 1),
-  arts: [cobblecalf, cobblehulk, cobblebloom],
+  arts: [cobblecalf, cobblebrute, cobblebloom],
 } satisfies FormArtModule;

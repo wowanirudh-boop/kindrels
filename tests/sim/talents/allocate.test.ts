@@ -174,10 +174,10 @@ describe('limits (C25)', () => {
   });
 
   it('stage-gated family nodes need the stage', () => {
-    const k = pilotKindrel(db, 'dropod', 100);
-    expect(allocate(k, t('dropod-family-tidal-roots'), db, FREE_TALENT_CONTEXT).ok).toBe(false);
+    const k = pilotKindrel(db, 'dripseed', 100);
+    expect(allocate(k, t('dripseed-family-tidal-roots'), db, FREE_TALENT_CONTEXT).ok).toBe(false);
     const s = pilotKindrel(db, 'stiltsprout', 100);
-    expect(allocate(s, t('dropod-family-tidal-roots'), db, FREE_TALENT_CONTEXT).ok).toBe(true);
+    expect(allocate(s, t('dripseed-family-tidal-roots'), db, FREE_TALENT_CONTEXT).ok).toBe(true);
   });
 
   it('family nodes need no points in a path', () => {
@@ -292,7 +292,7 @@ describe('refunds on evolution', () => {
     k = { ...k, ep: 100 };
     const mid = evolve(k, fid('duneloop'), db, ctx, place);
     expect(mid.refundedTalents).toEqual([]);
-    const top = evolve({ ...mid.kindrel, ep: 100 }, fid('starwinder'), db, ctx, place);
+    const top = evolve({ ...mid.kindrel, ep: 100 }, fid('starcoil'), db, ctx, place);
     const r = evolutionRefund(mid.kindrel, top.kindrel, db);
     expect(r.refunded.length).toBeGreaterThan(0);
     expect(r.refunded.every((id) => id.startsWith('predator-'))).toBe(true);

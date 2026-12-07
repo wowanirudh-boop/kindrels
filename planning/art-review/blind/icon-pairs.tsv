@@ -1,0 +1,213 @@
+famA	famB	severity	why
+itchspin	kavespin	high	both dark purple squat spiders; at 48px both read as purple arch-blobs with the same silhouette
+cowlspin	kavespin	high	dark purple/navy spider-arch, same hump-with-legs silhouette, same palette
+cowlspin	itchspin	high	dark purple spiders, same arch silhouette; itchspin only slightly brighter violet
+sablespin	cowlspin	high	near-black navy spider arch, same silhouette and colour
+sablespin	spindot	high	navy/black spiders, same arch shape; spindot dots invisible at 48px
+spindot	zodiweb	high	dark navy/purple spiders, arch silhouette; zodiweb yellow glyphs too small to separate
+zodiweb	kavespin	high	dark purple spider arches, identical read
+sablespin	zodiweb	high	near-black spider arch vs near-black spider arch
+tenebrit	voidhatch	high	both maroon/wine spiders with the same tall-arch silhouette and palette
+lycespin	tenebrit	medium	magenta vs maroon spider arches; lycespin has a pale web disc that helps on a second look
+riftspin	dockpinch	medium	dark teal spiky multi-leg blobs (spider vs crab) with the same palette
+noxfuzz	itchspin	high	purple fuzzy multi-leg mass vs purple spider; same violet scheme, same clumpy silhouette
+holsnout	loamsnout	high	purple mole with pink nose, same crouching pose and silhouette
+chasmole	holsnout	high	dark purple mole with pink star-nose; same body, colour and pose
+chasmole	loamsnout	high	dark purple mole with pink nose; same read
+guardkit	heedkit	high	cream/tan upright meerkat, same pose, same palette
+heedkit	tickeen	high	tan upright meerkat/weasel, near-identical stance and colours
+guardkit	tickeen	high	cream upright meerkat silhouettes, same palette
+nocivet	nocktit	high	dark navy cat with yellow spots, same low prowl silhouette
+velkit	nocktit	medium	navy prowling cat; velkit lacks the yellow spots
+maulpaw	pendusk	high	dark navy/black bear with yellow/cream moon mark, same squat silhouette
+glimbush	jemscope	high	navy monkey/lemur with yellow accents, same seated curled-tail pose
+jemscope	urslow	medium	navy lemur with ringed tail vs navy sloth-lemur; same palette, tail curl shared
+glimbush	urslow	medium	navy primates with pale markings
+impkin	rungkin	high	grey monkey with pink face, same sitting silhouette and colours
+gillsprig	axomere	high	salmon-pink axolotl with frilled gills, same long low body
+ignitad	axomere	high	pink axolotl with frill; ignitad flame-frill barely distinguishes it
+gillsprig	ignitad	high	pink axolotls, same pose and silhouette
+geyqup	blarecalf	high	teal seal with pale belly, same lying pose
+rillseal	geyqup	medium	teal seal shapes; rillseal is a single curled form but same colour/body
+rillseal	blarecalf	medium	teal seal body, same palette
+pagofin	lazepup	medium	pale blue vs pale grey seal, same lying silhouette
+lazepup	kelpcalf	medium	grey-blue seals/pups, same body plan
+jutpup	tuskpup	high	grey walrus with tusks, same hunched silhouette and palette
+tuskpup	zastrusk	high	grey walrus, same body and colour
+jutpup	zastrusk	high	grey walrus, same read
+kragtusk	jutpup	medium	walrus body; kragtusk is pink so second look separates
+slushtusk	tuskpup	medium	pale icy walrus final form vs light grey-blue walrus
+dockpinch	brookskip	high	dark navy/teal crab-like lumps with the same spiky dome silhouette
+fossipinch	pebclaw	high	grey rocky crab lumps, same colour and arch silhouette
+fossipinch	hailcub	medium	grey rock lumps; crab vs rock-bear hard to read at 48px
+pebclaw	brookskip	medium	rocky arch crab silhouettes; grey vs navy
+langlet	pugrill	high	red/pink shrimp-lobster with claws, same colour and sprawling silhouette
+pugrill	shockprawn	medium	red/orange crustaceans; shockprawn more orange
+clackpip	ebbpinch	medium	blue/teal lobster-shrimp with long antennae
+krilljab	lashrill	medium	teal-green with red head crest, both upright lizard-shrimp shapes
+bowreed	twigjab	high	green mantis with raised forearms, same colour and silhouette; twigjab red eyes only difference
+bowreed	foilhop	high	green mantis forms; foilhop brighter lime but same body
+foilhop	twigjab	high	lime/green mantis, same pose
+knotnymph	bowreed	medium	green mantis-like humanoid; knotnymph has brown bundle
+galvantis	sunpray	medium	yellow-olive stick mantis shapes
+pyrepray	exojab	high	red-orange mantis/ant with raised claws; same palette and spiky silhouette
+vowpetal	pyrepray	low	same mantis body but pink vs orange
+oxsickle	bowreed	medium	mantis silhouette; teal vs green
+hopleaf	pinnabud	high	bright green grasshopper/cricket, same long-legged low silhouette
+pinnabud	nutgrub	medium	green grasshopper later forms; same palette
+oakshoot	pomagrove	high	green stegosaur with back plates, same body and colour; pomagrove pink flowers small
+oakshoot	elmsprig	medium	green quadruped with plant back; elmsprig rounder
+lichenback	rootbarrow	medium	green turtle with growth on shell
+quagback	hourshell	medium	brown/tan turtle with patterned shell
+quagback	peatsnail	medium	brown mossy shell creature, similar lump at 48px
+turrivet	hourshell	low	turtle body, blue-grey vs tan
+ryefawn	fernokap	high	green long-neck giraffe/deer, same silhouette and colour
+giracanth	fernokap	medium	green long-neck; giracanth has tree canopy
+stumpwarden	fernokap	medium	green long-neck with bark texture
+dropod	ryefawn	medium	green fawn shapes with leaf ears
+scaldwade	roastork	high	red stork/heron with long legs, same colour and silhouette
+arcfledge	dawnsprig	high	white heron with dark legs and crest, same stance
+cloakit	rimestilt	high	pale grey-blue heron, same long-neck stance
+orbwade	bitternook	medium	black-and-white wading birds; orbwade has curved bill
+fenstilt	pallidew	medium	tan crested wader birds, same upright silhouette
+wetwader	rimestilt	medium	blue-grey heron forms
+cirrip	lomskitter	high	white gull with grey wings, same poses
+quiddle	eiderpuff	medium	white/pale duck shapes
+nimbdip	zingfish	high	teal/blue kingfisher with orange belly and long bill, same pose
+finfinch	jetwisp	medium	blue songbird with white belly
+jetwisp	rushpip	high	blue swooping bird with white belly, same colour and silhouette
+finfinch	rushpip	medium	blue songbird forms
+twillow	rushpip	medium	blue diving bird early forms
+yonderwing	finfinch	medium	blue crested bird
+gelmoth	crysfilt	high	pale blue butterfly with yellow accents, same wing silhouette
+prismoth	nebulmoth	high	lavender/purple butterfly, same palette and wing shape
+nebulmoth	silkchime	medium	purple moth-butterfly; silkchime yellow eyespots help
+lullmoth	prismoth	medium	purple/lavender moth wings
+kaurelle	lullmoth	medium	blue-purple butterfly wings
+murkshroud	gravebat	medium	purple winged blob; moth vs bat hard at 48px
+dynafit	whirnymph	medium	yellow dragonfly/moth with long body
+hauntmite	fanemoth	medium	cream-yellow moth wings
+tapermoth	hauntmite	medium	tan/cream moth
+wynmote	hauntmite	medium	cream moth with dark marks
+brazfit	hexember	medium	orange-brown winged insects, same palette
+bladedart	tizzfly	medium	dragonfly silhouette; blue vs teal
+gravebat	flitglow	medium	purple bat wings; flitglow has orange wings
+echolet	gravebat	medium	grey-purple bat forms
+peachflit	flitglow	low	bat with orange; peachflit blue body
+bloomote	ulubell	high	lilac-pink jellyfish with long tentacles, same dome silhouette
+plasmeda	mushrime	high	pale blue jelly with dome and drapes, same colour
+tanglewisp	plasmeda	medium	teal/pale-blue jellyfish
+quallveil	ulubell	medium	purple jelly folds
+hazepod	icequill	medium	pale octopus; lavender vs icy blue
+hazepod	limbopus	medium	pale octopus forms
+coronip	cogwhorl	medium	pink octopus; cogwhorl has wheel shell
+sepiro	sheenink	high	pink-magenta cuttlefish/squid, same palette and teardrop body
+zestink	bathyseer	medium	purple squid with yellow eyes
+glacinip	cymbolt	high	blue crouching dragon-cat, same palette and silhouette
+rheokit	threnwhelp	high	purple small dragon with pale wings/belly, same silhouette
+lodestride	cymbolt	medium	navy dragon-lizard
+rheokit	glacinip	medium	small dragon, purple vs blue
+dauntfang	eonfern	high	green raptor/dinosaur with stripes, same stance and colour
+crestwyrm	lindhelm	high	teal-green upright dragon with crest
+brewdash	learnling	medium	teal dragon-lizard with frills
+sheafwyrm	learnling	medium	teal winged dragon
+lindhelm	eonfern	medium	green upright dino
+rakuilt	thornash	high	red-orange lizard with dorsal spikes, same low silhouette
+ruckspur	whambud	medium	orange theropod forms
+thrasaur	draftkite	medium	crimson dinosaur/dragon
+sparkflue	mantlegrip	high	black lizard with orange patches, same low body
+phosella	sparkflue	medium	dark salamander with orange spots
+tarnewtle	sparkflue	medium	dark newt with spots; green vs orange spots
+jagscale	fissurefang	high	grey-blue spiky lizard, same palette and silhouette
+wardnub	jagscale	high	grey-blue lizard with spikes
+kolsknik	wardnub	medium	dark grey lizard
+fissurefang	wardnub	medium	grey lizard
+lofthop	fodderpip	high	lavender rabbit, same upright pose
+tumbhare	lofthop	medium	mauve/lavender rabbit
+zenibound	lofthop	medium	purple long-eared rabbit
+dukehop	sedgejab	medium	boxing rabbit silhouette; red vs green
+dukehop	hearthorn	medium	red rabbit/hare
+logcub	vastmaul	high	red-brown bear, same hunched silhouette and colour
+curlguard	logcub	medium	red-brown hunched ape/bear
+nubhowl	logcub	medium	maroon/red primate vs bear
+asterfist	mournloom	medium	purple gorilla
+dimmook	outcrag	medium	dark navy/grey gorilla silhouette
+dimmook	maulpaw	medium	dark navy upright ape/bear
+fieldbore	undertusk	high	brown boar/anteater, same palette and low silhouette
+umbersnout	undertusk	medium	brown snouted beast
+charlug	fieldbore	medium	boar shape; grey vs brown
+bindlebug	vanacurl	high	grey isopod/pillbug with banded shell, same silhouette
+furlin	onyxcoil	medium	snail; furlin final form grey matches onyxcoil
+dingwhelk	rivglim	medium	snail with tan/orange shell
+peatsnail	rivglim	medium	brown/tan shelled snails
+beamwhelk	onyxcoil	medium	snail with tall spiral cone
+puddlop	nectwade	high	blue frog/toad, same squat silhouette and colour
+mizzlet	croakbrawl	medium	green frog
+gulpuff	kettoad	medium	yellow vs orange toad, same squat body
+leadwart	wallowmud	medium	grey/olive warty toad
+kettoad	leadwart	low	toad body; orange vs grey
+drippoda	illumite	medium	purple-navy millipede/caterpillar
+hoopcoil	drippoda	medium	purple segmented worm
+obsipede	kuprapede	medium	red-brown centipede
+sumpcrawl	voltmite	high	lime/olive caterpillar, same low banded silhouette
+usnipede	sumpcrawl	medium	green segmented crawler
+leycoil	kuprapede	medium	orange segmented centipede
+kirkskate	tombcarp	medium	lavender flat fish/ray
+bolidray	leewing	medium	navy/blue manta ray
+cablefry	shoalgill	medium	teal fish with orange/yellow accents
+bullfry	galafin	medium	blue fish
+gloamray	kiteray	medium	teal winged fish/ray
+purlgob	nettlepuff	low	blue fish forms
+kryokit	frostbur	medium	pale blue/sage bear cub with ice spikes
+scrapmutt	raggard	low	grey vs lavender dog
+nookfern	kalfrost	medium	brown/tan deer with antlers
+delfkid	kalfrost	medium	tan horned ungulate
+fellstride	dalafleece	medium	cream long-neck quadruped
+plodavan	dalafleece	medium	cream camel/llama
+humdrom	glaredown	low	pink long-neck; camel vs ostrich
+wakefoal	torchkin	medium	orange-salmon horse/giraffe
+cobblecalf	dolmenhide	medium	grey rock rhino/hippo
+hailcub	outcrag	medium	grey rock beast lumps
+thumpot	smudgeld	medium	pink/mauve chunky hippo/bear
+mythroll	thumpot	low	pink rounded body
+gnashnip	mulchip	medium	orange-red ant/spider
+mazemite	dazfume	low	magenta beetle
+sereclaw	tenebrit	medium	maroon long-legged arthropod
+dashember	bonfox	medium	orange fox-like with flame/stripes
+lampip	kandlit	low	fox shapes; yellow vs navy
+dormorel	sporestar	medium	tan conical mushroom
+kizzcap	poxpuff	high	lime mushroom-cap creature, same palette and silhouette
+poxpuff	zoltspore	medium	green mushroom with purple
+hobcap	kizzcap	low	pale mushroom vs lime mushroom
+jadebud	gourdsprout	low	green plant creatures
+zirbud	yewcurl	medium	green tree/sprout humanoid
+lurewisp	zirbud	low	green plant figure
+mesmit	nimbdip	low	teal birds, hummingbird vs kingfisher
+moonwisp	nightgape	medium	lavender owl-like ghost
+# illegible at 48px (dark mush / can't tell what it is):
+# brookskip - dark navy lump, reads as a mountain silhouette, not a creature
+# cowlspin - dark purple arch, legs and face lost
+# kavespin - dark purple arch, no readable features
+# itchspin - purple hairy mass
+# noxfuzz - purple fuzz mass, especially last dark form
+# sablespin - near-black arch
+# spindot - navy blob
+# zodiweb - near-black arch
+# tenebrit - maroon arch, legs merge
+# voidhatch - maroon arch
+# riftspin - dark teal spiky mush
+# dockpinch - dark teal crab mush
+# dartmite - dark green clump, legs merge with body
+# fossipinch - grey rock lump
+# pebclaw - grey rock arch
+# hailcub - grey lump
+# halnip - pink indistinct shape
+# gluedrip - red blob of tentacles
+# mournloom - dark purple mass with crystals
+# glintnip - dark navy shape, unclear animal
+# cuspecter - grey-lavender spindly mush
+# mudlid - brown lump, crab vs spider unclear
+# vigilpod - navy lump
+# quobwrack - green tangle
+# zestink - purple tangle (squid vs frog unclear)
+# sporestar - tan lump, unclear creature

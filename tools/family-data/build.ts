@@ -39,7 +39,7 @@ import {
   MIN_BASE_STAT,
   STAT_TOTAL_BANDS,
 } from '../../src/engine/progression/validators/statTotals';
-import { FORM_OVERRIDES } from './overrides';
+import { FORM_OVERRIDES, seedId } from './overrides';
 
 // ---- catalog slots (content/catalog/plan.json) ----------------------------------------
 
@@ -79,7 +79,7 @@ export function slotIndexes(plan: CatalogPlan): Map<string, number> {
 export const PILOT_FAMILIES = [
   'brimbub',
   'curlguard',
-  'dropod',
+  'dripseed',
   'echolet',
   'kiteray',
   'narwee',
@@ -87,11 +87,11 @@ export const PILOT_FAMILIES = [
   'puffwick',
   'raggard',
   'sandsift',
-  'shagling',
+  'slateling',
   'zapsand',
   // pilot B
   'blarecalf',
-  'prickstat',
+  'prongstat',
   'fernokap',
   'forgling',
   'rimestilt',
@@ -226,7 +226,7 @@ export function statWeights(brief: FamilyBrief, stage: StageBrief): Record<StatK
   const text = `${brief.concept} ${brief.hook} ${stage.change}`;
   for (const [re, lean] of WORD_STAT_LEAN) if (re.test(text)) add(lean);
   // A small per-family jitter so two families with the same types differ.
-  for (const k of STAT_KEYS) w[k] += (unit(`${brief.familyId}:w:${k}`) - 0.5) * 0.2;
+  for (const k of STAT_KEYS) w[k] += (unit(`${seedId(brief.familyId as string)}:w:${k}`) - 0.5) * 0.2;
   for (const k of STAT_KEYS) w[k] = Math.max(0.35, w[k]);
   const sum = STAT_KEYS.reduce((s, k) => s + w[k], 0);
   for (const k of STAT_KEYS) w[k] = (w[k] * 6) / sum;
@@ -569,7 +569,7 @@ export function learnPlan(
   const lineTypes = brief ? [...new Set(brief.stages.flatMap((s) => s.types))] : [];
   const coverage = (n: number) =>
     brief
-      ? briefCoverageTypes(own, chart, n, text, lineTypes, brief.familyId as string)
+      ? briefCoverageTypes(own, chart, n, text, lineTypes, seedId(brief.familyId as string))
       : chooseCoverageTypes(own, chart, n);
   let last: Error | null = null;
   for (let n = first; n <= MAX_COVERAGE_TYPES; n++) {
@@ -636,7 +636,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       StatKey,
       number
     >;
-    const spread = spreadStats(targetTotal(famId, kind, s.stage), w, legendary);
+    const spread = spreadStats(targetTotal(seedId(famId), kind, s.stage), w, legendary);
     const hand = FORM_OVERRIDES[s.formId as string]?.base;
     if (hand && sumStats(hand) !== sumStats(spread))
       throw new FamilyDataError(`${s.formId}: override total ${sumStats(hand)} is not ${sumStats(spread)}`);

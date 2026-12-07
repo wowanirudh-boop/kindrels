@@ -7,7 +7,7 @@
  * For each pair it moves `content/families/<old>/` to `content/families/<new>/` when that folder
  * exists, then rewrites the id and its capitalised display form (`kelpup` → `kelpcalf`,
  * `Kelpup` → `Kelpcalf`) as whole words in content/, src/, tests/, tools/ and the review
- * records. Then it scans content/, src/ and tests/ for any old id left and fails if one is.
+ * records, plus the family talent node prefix (`kelpup-family-grit`). Then it scans content/, src/ and tests/ for any old id left and fails if one is.
  * Lines that say "renamed" keep their old ids (rename history). `--check` only runs that scan. Regenerate the art manifest afterwards
  * (`node tools/budget/manifest.mjs`) and the family data if a brief changed.
  */
@@ -32,6 +32,8 @@ const HISTORY = /\brenamed\b/i;
 const capital = (id) => id.charAt(0).toUpperCase() + id.slice(1);
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whole-word match: not inside a longer id, word or hyphenated id. */
+/** A family talent node id's prefix (`<id>-family-`), not inside a longer id. */
+const familyNodeRe = (id) => new RegExp(`(?<![A-Za-z0-9_-])${escapeRe(id)}-family-`, 'g');
 const wordRe = (w) => new RegExp(`(?<![A-Za-z0-9_-])${escapeRe(w)}(?![A-Za-z0-9_-])`, 'g');
 
 /** Rewrites one text; returns the new text and the number of replacements. */
@@ -49,6 +51,11 @@ export function renameInText(text, oldId, newId) {
         return b;
       });
     }
+    // Family talent node ids embed the family id: `<id>-family-<key>`.
+    out = out.replace(familyNodeRe(oldId), () => {
+      count++;
+      return `${newId}-family-`;
+    });
     return out;
   });
   return { text: lines.join('\n'), count };
@@ -88,7 +95,8 @@ export function leftovers(root, oldIds, roots = CHECK_ROOTS) {
       const lines = readFileSync(file, 'utf8').split('\n');
       lines.forEach((line, i) => {
         if (HISTORY.test(line)) return;
-        for (const id of oldIds) if (wordRe(id).test(line)) out.push({ file: name, line: i + 1, id });
+        for (const id of oldIds)
+          if (wordRe(id).test(line) || familyNodeRe(id).test(line)) out.push({ file: name, line: i + 1, id });
       });
     }
   return out;

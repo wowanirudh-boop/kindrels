@@ -8,10 +8,10 @@ Each family was rendered with `node tools/art-review/run.mjs preview <id>`, look
 |---|---|---|---|---|
 | Gleamole → **Gritfluff** / Gritgrouse (sw-x2-03) | yellow round blob "mole" → dune sandgrouse | round | 62 → 49% | A speckled down-ball chick, then a long horizontal bird with a raised pointed wing and a pin tail. Reads as a bird at 48 px. |
 | Gluedrip / Gluemire → **Gluedrip / Gluelance** (sw-x2-09) | red blob with stalks → resin assassin bug | blob → insect | 55 → 42% | A low nymph with amber resin globs on its forelegs, then a rearing adult with a spined shield and dripping forelegs raised. Weak: the head is small at 48 px. |
-| Guardkit → **Grizzpark** / Grizzvolt (sw-x2-01) | meerkat sentry (repeat of Heedkit) → Cape ground squirrel | biped | 57 → 45% | A banded tail held up as a parasol with spark tips: arched behind at stage 1, a canopy overhead at stage 2. **Check this one:** it is an electric rodent. It avoids the danger-list features (cream body, no cheek circles, a broad banded round tail, yellow only on the spark tips). |
+| Guardkit → **Gristkit** / Gristshade (sw-x2-01) | meerkat sentry (repeat of Heedkit) → Cape ground squirrel | biped | 57 → 45% | A banded tail held up as a parasol with spark tips: arched behind at stage 1, a canopy overhead at stage 2. **Check this one:** it is an electric rodent. It avoids the danger-list features (cream body, no cheek circles, a broad banded round tail, yellow only on the spark tips). |
 | Hobcap → **Jinxnip** / Jinxstilt (sh-2-43) | mushroom with a face → ghost crab | fungus → crustacean | 73 → 34% | A pale square-shelled crab with tall eye stalks and trailing cyan wisps; stage 2 stands on stilts with a claw raised. Weak: the leg bundle reads a little boxy, like a table. |
 | Jadebud line (sh-3-35, branch Jadewraith) | cactus with a face → moonlit leaf katydid | plant → insect | 81 → 43% | A crouched nymph, then folded leaf wings over the back, then a rearing wing-fan display with glowing eyespots; Jadewraith is a bleached skeleton-leaf katydid hovering on lace wings. Names and ids kept. |
-| Jutpup → **Jamkit** / Jamgnaw / Jamlodge (sh-3-31) | walrus (repeat of Kragtusk) → frost beaver | pinniped → quadruped | 75 → 57% | A kit on all fours, then sitting up gnawing an ice block, then a giant beaver carrying its ice-and-stick lodge. The only beaver in the catalog. |
+| Jutpup → **Jamkit** / Jamgnaw / Jamlodge (sh-3-31) | walrus (repeat of Kragtitan) → frost beaver | pinniped → quadruped | 75 → 57% | A kit on all fours, then sitting up gnawing an ice block, then a giant beaver carrying its ice-and-stick lodge. The only beaver in the catalog. |
 | Holsnout → **Jotquoll** / Jotstalk / Jothowler (sh-3-12) | star-nosed mole (repeat of Chasmole) → star-spotted quoll | quadruped | 66 → 49% | Sitting, stalking, then howling with stone shoulder plates as the terra hook. |
 | Loamsnout line (sh-3-11, branch Leachmaul) | star-nosed mole (repeat of Chasmole) → pocket gopher | quadruped | 69 → 66% | Cheek pouches packed with loam and orange incisors; sitting, digging, a hulking shoveller, and a long, low sulphur-crusted branch. Names and ids kept. Weak: Leachmaul's blisters still read a little as coins. |
 | Kizzcap → **Kizzgrub** / Kizzbristle (fj-x2-02) | mushroom with a face → emperor-moth caterpillar | fungus → myriapod | 71 → 39% | Green with dark rings and spark-star bristle warts; stage 2 rears like a sphinx with lightning between the tufts. Weak: the tail tip is blunt. |
@@ -22,7 +22,7 @@ Each family was rendered with `node tools/art-review/run.mjs preview <id>`, look
 
 | Family | Worst stage IoU | Judgment |
 |---|---|---|
-| Geypup (P05) | 71 → 47% | Prone pup, sitting spout, reared bull; the bull's face now clears the proboscis. |
+| Gusherpup (P05) | 71 → 47% | Prone pup, sitting spout, reared bull; the bull's face now clears the proboscis. |
 | Gulpuff (P05) | 71 → 58% | Gulcrater is a flat sprawling toad with a crimson crater cone on its back. Gulpuff and Gulvapor are unchanged. |
 | Gillsprig (P05) | 74 → 30% | Sprawl, high walk with the tail curled up, reared threat display with a frond crown. |
 | Hurlbur (P06) | 75 → 50% | Hurlbramble stands up under a bramble cape with a whip tail. |

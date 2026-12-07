@@ -52,30 +52,30 @@ Every slot is one of the twelve pilot forms, used for its **types** so that a re
 
 | Habitat                    | Climate           | Method | Stand-ins (types)                                                                                  |
 | -------------------------- | ----------------- | ------ | -------------------------------------------------------------------------------------------------- |
-| `glass-dunes-scrub`        | arid              | walk   | sandsift(terra); shagling(normal); zapsand(rock/electric); duneloop(terra)                         |
+| `glass-dunes-scrub`        | arid              | walk   | sandsift(terra); slateling(normal); zapsand(rock/electric); duneloop(terra)                        |
 | `glass-dunes-drift`        | arid              | walk   | curlguard(fighting/metal); kiteray(dragon); sandsift(terra); ledgehorn(normal/rock)                |
-| `glass-dunes-oasis`        | arid              | water  | dropod(grass); nutgrub(bug); beaconbill(water/light); stiltsprout(grass/water)                     |
+| `glass-dunes-oasis`        | arid              | water  | dripseed(grass); nutgrub(bug); beaconbill(water/light); stiltsprout(grass/water)                   |
 | `salt-lake-crust`          | arid              | walk   | zapsand(rock/electric); echolet(normal); raggard(ghost); pennantom(ghost/air)                      |
-| `salt-lake-brine`          | arid              | water  | kiteray(dragon); dropod(grass); beaconbill(water/light); stiltsprout(grass/water)                  |
-| `slot-canyon-floor`        | arid              | walk   | curlguard(fighting/metal); sandsift(terra); shagling(normal); ledgehorn(normal/rock)               |
+| `salt-lake-brine`          | arid              | water  | kiteray(dragon); dripseed(grass); beaconbill(water/light); stiltsprout(grass/water)                |
+| `slot-canyon-floor`        | arid              | walk   | curlguard(fighting/metal); sandsift(terra); slateling(normal); ledgehorn(normal/rock)              |
 | `slot-canyon-rim`          | arid              | walk   | brimbub(fire/poison); zapsand(rock/electric); curlguard(fighting/metal); glasstorm(rock/electric)  |
 | `sun-tombs-galleries`      | arid, underground | walk   | raggard(ghost); echolet(normal); hushfang(dark); choirwing(psychic); pennantom(ghost/air)          |
-| `sun-tombs-dig`            | arid, underground | dig    | sandsift(terra); zapsand(rock/electric); duneloop(terra); starwinder(terra/astra)                  |
-| `steppe-road-tallgrass`    | plains            | walk   | shagling(normal); nutgrub(bug); kiteray(dragon); seedroller(bug/grass)                             |
-| `steppe-road-flowers`      | plains            | walk   | dropod(grass); puffwick(water); echolet(normal); stiltsprout(grass/water)                          |
-| `gallery-forest-west`      | forest            | walk   | dropod(grass); nutgrub(bug); raggard(ghost); seedroller(bug/grass)                                 |
-| `gallery-forest-east`      | forest            | walk   | puffwick(water); dropod(grass); echolet(normal); grovescarab(bug/grass)                            |
+| `sun-tombs-dig`            | arid, underground | dig    | sandsift(terra); zapsand(rock/electric); duneloop(terra); starcoil(terra/astra)                    |
+| `steppe-road-tallgrass`    | plains            | walk   | slateling(normal); nutgrub(bug); kiteray(dragon); seedroller(bug/grass)                            |
+| `steppe-road-flowers`      | plains            | walk   | dripseed(grass); puffwick(water); echolet(normal); stiltsprout(grass/water)                        |
+| `gallery-forest-west`      | forest            | walk   | dripseed(grass); nutgrub(bug); raggard(ghost); seedroller(bug/grass)                               |
+| `gallery-forest-east`      | forest            | walk   | puffwick(water); dripseed(grass); echolet(normal); grovescarab(bug/grass)                          |
 | `fog-coast-dunegrass`      | coast             | walk   | puffwick(water); echolet(normal); kiteray(dragon); pennantom(ghost/air)                            |
 | `fog-coast-reeds`          | coast             | walk   | raggard(ghost); nutgrub(bug); puffwick(water); beaconbill(water/light)                             |
 | `fog-coast-shallows`       | coast             | water  | puffwick(water); narwee(water/ice); kiteray(dragon); beaconbill(water/light); spirewhal(water/ice) |
 | `ember-fields-cinder`      | hot               | walk   | brimbub(fire/poison); curlguard(fighting/metal); zapsand(rock/electric); brimboil(fire/poison)     |
-| `ember-fields-ash`         | hot               | walk   | brimbub(fire/poison); kiteray(dragon); shagling(normal); platefist(fighting/metal)                 |
+| `ember-fields-ash`         | hot               | walk   | brimbub(fire/poison); kiteray(dragon); slateling(normal); platefist(fighting/metal)                |
 | `crater-core-tubes`        | hot, underground  | walk   | brimbub(fire/poison); raggard(ghost); curlguard(fighting/metal); brimboil(fire/poison)             |
-| `crater-core-dig`          | hot, underground  | dig    | sandsift(terra); zapsand(rock/electric); starwinder(terra/astra); glasstorm(rock/electric)         |
-| `observatory-range-drifts` | cold              | walk   | narwee(water/ice); echolet(normal); shagling(normal); spirewhal(water/ice)                         |
+| `crater-core-dig`          | hot, underground  | dig    | sandsift(terra); zapsand(rock/electric); starcoil(terra/astra); glasstorm(rock/electric)           |
+| `observatory-range-drifts` | cold              | walk   | narwee(water/ice); echolet(normal); slateling(normal); spirewhal(water/ice)                        |
 | `observatory-range-ridge`  | cold              | walk   | kiteray(dragon); narwee(water/ice); curlguard(fighting/metal); choirwing(psychic)                  |
 | `starfall-vault-chambers`  | cold, underground | walk   | echolet(normal); raggard(ghost); narwee(water/ice); hushfang(dark); choirwing(psychic)             |
-| `starfall-vault-dig`       | cold, underground | dig    | sandsift(terra); zapsand(rock/electric); starwinder(terra/astra); duneloop(terra)                  |
+| `starfall-vault-dig`       | cold, underground | dig    | sandsift(terra); zapsand(rock/electric); starcoil(terra/astra); duneloop(terra)                    |
 
 Slots: 99. Share of slots per type (a dual type counts for both; the limit is 20%): water:18(18%) normal:14(14%) terra:12(12%) rock:11(11%) grass:11(11%) electric:9(9%) ghost:9(9%) fighting:7(7%) metal:7(7%) dragon:7(7%) bug:7(7%) fire:6(6%) poison:6(6%) ice:6(6%) light:4(4%) air:3(3%) psychic:3(3%) astra:3(3%) dark:2(2%).
 

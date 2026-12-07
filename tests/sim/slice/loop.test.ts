@@ -34,7 +34,7 @@ describe('the slice loop', () => {
     expect(() => game.chooseStarter(STARTER_FORMS[1] as FormId)).toThrow();
 
     // A wild battle, won.
-    const p1 = game.prepare(wildRequest(wild('dropod', 2)));
+    const p1 = game.prepare(wildRequest(wild('dripseed', 2)));
     const r1 = play(p1);
     const a1 = game.afterBattle(p1, r1);
     expect(a1.end).toBe('won');

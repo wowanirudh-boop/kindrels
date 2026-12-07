@@ -22,15 +22,15 @@ To regenerate, run `node tools/art-review/run.mjs packet x planning/art-review/p
 
 | Family | Plan | v2 changes |
 |---|---|---|
-| Shagling → Ledgehorn → Tierback | quadruped → **ungulate** | Oat wool on fur, a charcoal face and legs, slender cannon bones on amber hooves, a stone ridge as the hook, glossy horns, and sleepy lidded eyes. The palette moves away from tan. |
+| Slateling → Ledgehorn → Tierback | quadruped → **ungulate** | Oat wool on fur, a charcoal face and legs, slender cannon bones on amber hooves, a stone ridge as the hook, glossy horns, and sleepy lidded eyes. The palette moves away from tan. |
 | Curlguard → Platefist | biped | A pangolin: brick-red glossy scale plates with scalloped seams, and paws with three steel claws. No worn gear, and the brass rings are gone. Keen eyes with amber irises. |
 | Puffwick → Beaconbill | avian | Webbed feet, a fur body, a glossy banded bill as the hook, a gel lamp, and wide eyes. |
-| Sandsift → Duneloop → Starwinder | serpent | Terracotta replaces sand. Glossy, with a belly on the head, spots on the coils, and slit eyes. |
+| Sandsift → Duneloop → Starcoil | serpent | Terracotta replaces sand. Glossy, with a belly on the head, spots on the coils, and slit eyes. |
 | Narwee → Spirewhal | swimmer | Glossy body with a white belly, a grooved tusk and spire as the hook, dapples on the back, and gentle eyes. |
 | Nutgrub → Seedroller → Grovescarab | insect | A glossy banded grub, chitin shells with a belly, and glossy seeds as the hook. |
 | Brimbub → Brimboil | blob | Gel throughout (bubbles, flame, fumes). The cheek spot is removed. |
 | Raggard → Pennantom | floater | Cloth folds as interior lines and wide eyes. |
-| Dropod → Stiltsprout → Mangrovern | plant | Stiltsprout now stands tall and narrow on three straight stilts. Mangrovern is wide and low: a broad trunk under a four-leaf crown on a fan of five arching roots (stage IoU 43% → 32%). Waterline bellies, glossy leaves. |
+| Dripseed → Stiltsprout → Mangrovern | plant | Stiltsprout now stands tall and narrow on three straight stilts. Mangrovern is wide and low: a broad trunk under a four-leaf crown on a fan of five arching roots (stage IoU 43% → 32%). Waterline bellies, glossy leaves. |
 | Zapsand → Glasstorm | mineral | Rose sandstone replaces tan, with stone surfaces, pale strata bands and gel glass. The floating brow lines become stern lids. |
 | Kiteray → Raydrake → Vaultmanta | drake → **ray** | Kiteray's feet become two coral fin tassels that read at 48 px. Raydrake's two overlapping folded wings become one clean diamond wing, so it no longer reads as busy at icon size. Vaultmanta is now one vast diamond of wing with cephalic lobes, a coral spine ridge and a horn, so it no longer reads as a seal. |
 | Echolet → Choirwing \| Hushfang | round → **chiropter** | A bat line in mauve-grey with plum membranes. Echolet is a furry bat-ball with two small scalloped wings. Choirwing hovers on wide violet-tipped wings. Hushfang stalks low, cloaked in its folded wings. |
@@ -49,7 +49,7 @@ The blind check by a fresh session was **not run**. The packet has the numbered 
 
 | Family | Stage-to-stage overlap |
 |---|---|
-| Shagling | 53% · 64% · 54% |
+| Slateling | 53% · 64% · 54% |
 | Curlguard | 56% |
 | Puffwick | 56% |
 | Sandsift | 60% · 40% · 36% |
@@ -57,7 +57,7 @@ The blind check by a fresh session was **not run**. The packet has the numbered 
 | Nutgrub | 44% · 41% · 55% |
 | Brimbub | 73% |
 | Raggard | 61% |
-| Dropod | 59% · 44% · 32% |
+| Dripseed | 59% · 44% · 32% |
 | Zapsand | 49% |
 | Kiteray | 45% · 59% · 54% |
 | Echolet | 50% · 58% · 49% |
@@ -99,11 +99,11 @@ Size of each family's `art.ts` source: 2.5–6.1 KB per family, under the 8–20
 | sandsift | 4.3 |
 | curlguard | 4.9 |
 | zapsand | 5.0 |
-| dropod | 5.0 |
+| dripseed | 5.0 |
 | nutgrub | 5.1 |
 | kiteray | 5.9 |
 | echolet | 6.0 |
-| shagling | 6.1 |
+| slateling | 6.1 |
 
 `ensureFormArt` for the 30 forms at `rig` in Chromium took 184–235 ms over three runs. The budget is 250 ms. main measured 194–237 ms on the same machine, so the difference is within noise.
 
@@ -113,7 +113,7 @@ Size of each family's `art.ts` source: 2.5–6.1 KB per family, under the 8–20
 - **Raydrake.** The neck joint and belly patch on the head look stuck on at card size.
 - **Small v2 changes.** Brimbub, Raggard, Nutgrub, Seedroller and Grovescarab changed little beyond the finish. Their shapes are as in v1.
 - **Accent warnings.**
-  - Starwinder: 37% accent.
+  - Starcoil: 37% accent.
   - Grovescarab: 35% accent and 37% base.
   - Choirwing: 33–36% extra (plum membranes).
   - Hushfang: 25% extra.

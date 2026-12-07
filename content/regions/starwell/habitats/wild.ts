@@ -110,7 +110,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('itchspin', 30, L.saltCrust), // poison
       slot('glaredown', 25, L.saltCrust), // normal/psychic
-      slot('gizzchick', 20, L.saltCrust), // normal/poison
+      slot('gnawchick', 20, L.saltCrust), // normal/poison
       slot('jadebud', 20, L.saltCrust), // light/grass
       slot('ferrumble', 5, L.saltCrust, rare), // metal
     ],
@@ -168,7 +168,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gravebat', 30, L.tombs), // ghost
       slot('hauntmite', 25, L.tombs), // ghost/light
       slot('cogwhorl', 20, L.tombs), // metal/psychic
-      slot('grizzpark', 15, L.tombs), // electric/normal
+      slot('gristkit', 15, L.tombs), // electric/normal
       slot('chasmole', 10, L.tombs), // psychic/dark
     ],
   },
@@ -295,7 +295,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('halnip', 35, L.coast), // rock/water
       slot('ebbpinch', 35, L.coast), // water
       slot('nacrab', 20, L.coast), // water/rock
-      slot('geypup', 15, L.coast), // fire/water
+      slot('gusherpup', 15, L.coast), // fire/water
       slot('icequill', 10, L.coast), // poison/ice
     ],
   },
@@ -310,7 +310,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('hexember', 35, L.ember), // fire
       slot('gulpuff', 25, L.ember), // fire/poison
-      slot('geypup', 20, L.ember), // fire/water
+      slot('gusherpup', 20, L.ember), // fire/water
       slot('rusefist', 15, L.ember), // astra/fighting
       slot('hearthorn', 5, L.ember, rare), // fire
     ],
@@ -325,7 +325,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('twigjab', 30, L.ember), // bug/fighting
       slot('oastchick', 25, L.ember), // fire
-      slot('gizzchick', 20, L.ember), // normal/poison
+      slot('gnawchick', 20, L.ember), // normal/poison
       slot('noxfuzz', 15, L.ember), // poison/bug
       slot('outcrag', 10, L.ember), // fighting/rock
     ],

@@ -147,7 +147,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['algiloth', 3, 'very-rare'],
   ]),
   habitat('glacier-tarn', 'cold', 'glacial tarn', 'water', false, L.glacierWater, [
-    ['wobfin', 35],
+    ['woblobe', 35],
     ['eiderpuff', 30],
     ['axomere', 15, 'uncommon'],
     ['zastrino', 5, 'rare'],
@@ -184,7 +184,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wardnub', 35],
     ['onyxcoil', 30],
     ['jotquoll', 15, 'uncommon'],
-    ['zenibound', 4, 'very-rare'],
+    ['zenorbit', 4, 'very-rare'],
   ]),
   // Tidal estuary (coast).
   habitat('brackwater-reeds', 'coast', 'reed beds', 'walk', false, L.brackwater, [
@@ -195,7 +195,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['vigilpod', 10, 'uncommon', night()],
   ]),
   habitat('brackwater-channel', 'coast', 'estuary channel', 'water', false, L.brackwater, [
-    ['wobfin', 40],
+    ['woblobe', 40],
     ['zestink', 25],
     ['arcfledge', 20, 'uncommon'],
     ['ebbpinch', 15, 'uncommon'],
@@ -255,7 +255,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['onyxcoil', 35],
     ['hailcub', 25],
     ['wardnub', 15, 'uncommon'],
-    ['zenibound', 4, 'very-rare'],
+    ['zenorbit', 4, 'very-rare'],
   ]),
   habitat('glowroot-hollow', 'forest', 'glowing root galleries', 'walk', true, L.glowroot, [
     ['lampip', 30],
