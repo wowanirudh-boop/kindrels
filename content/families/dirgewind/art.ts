@@ -32,7 +32,7 @@ const mid = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (
  * splayed finger primaries (tips), a scalloped trailing edge of secondaries back to the root B;
  * two rows of coverts as layered sub-parts and finger shafts as seams.
  */
-function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY) {
+function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY, coverts = true) {
   const t0 = tips[0] as XY;
   const tn = tips[tips.length - 1] as XY;
   let d = `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}Q${P(mid(W, t0, 0.5))} ${P(mid(W, t0, 0.8))}`;
@@ -57,23 +57,20 @@ function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY) {
   const k2 = mid(mid(W, t0, 0.6), c, 0.35);
   return [
     pa('second', `${d}Z`),
-    sub(pa('second', `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}L${P(mid(W, t0, 0.6))}Q${P(mid(k2, c, -0.1))} ${P(k2)}Q${P(mid(k1, B, 0.2))} ${P(k1)}Q${P(mid(k1, S, 0.5))} ${P(mid(S, B, 0.35))}Z`), 0.5),
-    sub(pa('second', `M${P(k1)}Q${P(mid(k2, c, 0.1))} ${P(k2)}L${P(mid(k2, c, 0.45))}Q${P(mid(c, B, 0.3))} ${P(mid(B, S, 0.3))}Z`), 0.45),
+    ...(coverts ? [sub(pa('second', `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}L${P(mid(W, t0, 0.6))}Q${P(mid(k2, c, -0.1))} ${P(k2)}Q${P(mid(k1, B, 0.2))} ${P(k1)}Q${P(mid(k1, S, 0.5))} ${P(mid(S, B, 0.35))}Z`), 0.5),
+    sub(pa('second', `M${P(k1)}Q${P(mid(k2, c, 0.1))} ${P(k2)}L${P(mid(k2, c, 0.45))}Q${P(mid(c, B, 0.3))} ${P(mid(B, S, 0.3))}Z`), 0.45)] : []),
     ...shafts,
   ];
 }
 
-/** A pale wind-torn feather streamer flowing back from a trailing edge in an S curve. */
-const streamer = (o: XY, dx: number, dy: number) =>
-  pa(
-    'accent',
-    tube([
-      [o[0], o[1], 7],
-      [o[0] + dx * 0.33, o[1] + dy * 0.33 - 9, 6.5],
-      [o[0] + dx * 0.66, o[1] + dy * 0.66 + 7, 6.5],
-      [o[0] + dx, o[1] + dy - 2, 6],
-    ]),
-  );
+/** A pale wind-torn feather streamer: two pointed feather strands chained in an S curve. */
+function streamer(o: XY, dx: number, dy: number) {
+  const m: XY = [o[0] + dx * 0.55, o[1] + dy * 0.55];
+  return [
+    pa('accent', `M${P(o)}Q${P([o[0] + dx * 0.3 + 10, o[1] + dy * 0.3 - 10])} ${P(m)}Q${P([o[0] + dx * 0.3 - 4, o[1] + dy * 0.3 + 12])} ${P([o[0] + 2, o[1] + 12])}Z`),
+    sub(pa('accent', `M${P([m[0] + 4, m[1] - 4])}Q${P([m[0] + dx * 0.25 - 10, m[1] + dy * 0.25 + 4])} ${P([o[0] + dx, o[1] + dy])}Q${P([m[0] + dx * 0.2, m[1] + dy * 0.25 + 14])} ${P([m[0] - 2, m[1] + 8])}Z`), 0.45),
+  ];
+}
 
 const dirgewind = form({
   id: 'dirgewind',
@@ -99,9 +96,9 @@ const dirgewind = form({
         ],
         [-2, -150],
         [54, -198],
+        false,
       ),
-      streamer([70, -248], -70, 4),
-      streamer([50, -190], -60, 10),
+      ...streamer([48, -186], -62, -4),
     ),
     px(
       'tail',
@@ -156,8 +153,8 @@ const dirgewind = form({
         [-40, -118],
         [-74, -170],
       ),
-      streamer([-112, -172], -14, 62),
-      streamer([-82, -150], -40, 44),
+      ...streamer([-110, -174], -16, 66),
+      ...streamer([-80, -152], -40, 52),
     ),
     px(
       'head',
@@ -166,7 +163,7 @@ const dirgewind = form({
       plume,
       ca('base', 52, -136, 74, -144, 16, 14),
       ci('accent', 86, -148, 25),
-      mk(pa('second', 'M68 -150L110 -152L110 -140L68 -140Z')),
+      mk(pa('second', 'M66 -144Q80 -160 110 -154L110 -142Q86 -148 68 -136Z')),
       sub(tuft('second', [104, -134], [106, -110], 3, 16), 0.45),
       sub(pa('second', 'M102 -158C118 -162 130 -152 128 -134C124 -138 118 -140 112 -138L102 -138Z'), 0.45),
       ln('M106 -143L124 -141'),
@@ -188,8 +185,8 @@ const dirgewind = form({
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
   hook: 'vast slate wings spread in a glide, their trailing edges torn into long flowing pale streamers',
   batch: 'p03',
-  k: 0.94,
-  dx: 4,
+  k: 0.92,
+  dx: 2,
   dy: 8,
 });
 
