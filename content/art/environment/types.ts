@@ -1,4 +1,6 @@
 /** Environment art kit: the shape of a region's art style (track E1). */
+import type { CaveLook, HallLook, HallMotif } from './interiors';
+
 export type BuildingStyle =
   | 'stilt' // timber on piles, woven panels (Tidewater)
   | 'monastery' // whitewashed stone, red timber trim (Terrace)
@@ -29,4 +31,8 @@ export interface RegionArtStyle {
   grade: { color: number; alpha: number };
   /** Foliage tint mixed into tree canopies (0 keeps the tile colour). */
   foliage: { color: number; mix: number };
+  /** Set by the composer in an underground area: its cave look (climate plus region). */
+  cave?: CaveLook;
+  /** Set by the composer in a hall: its region's materials and its type's accent. */
+  hall?: HallLook & { type: string; color: number; motif: HallMotif };
 }

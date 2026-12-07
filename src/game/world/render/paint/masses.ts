@@ -5,6 +5,7 @@
  * where a roof meets a facade. Everything stays inside its own tile.
  */
 import type { MassPainter, RegionArtStyle, SpecialPainter } from '../../../../../content/art/environment';
+import { drawMotif, paintCaveFace, paintCaveTop, paintHallWall } from './interiors';
 import { E, N, S, W } from './props';
 import { type Ctx, css, darken, glint, INK, inked, lighten, mix, type Rng, T, volume } from './util';
 
@@ -17,6 +18,8 @@ export interface MassArgs {
   conn: number;
   /** Same-kind tiles straight below (0 = this is the bottom row), capped at 3. */
   below: number;
+  /** In a hall: true on the wall faces that carry a type banner. */
+  banner?: boolean;
   /** True on the few roof tiles that carry the region's roof feature (dome, finial, chimney). */
   feature?: boolean;
   /** Tile coordinates, for deterministic per-tile choices (windows). */
@@ -40,6 +43,12 @@ function edgeLines(ctx: Ctx, conn: number, c: number, top: number, bottom: numbe
 // ---- Natural rock ------------------------------------------------------------------------
 
 function cliffColors(a: MassArgs): { top: number; face: number } {
+  const cave = a.style.cave;
+  if (cave) {
+    // In a cave the rock follows the cave's look: a dark mass, lit faces where passages run.
+    const base = mix(mix(a.color, cave.rock, 0.6), a.style.stone, 0.15);
+    return { top: darken(base, 0.28), face: lighten(base, 0.08) };
+  }
   let base = mix(a.color, a.style.stone, 0.45);
   if (a.variant === 'canyon') base = mix(mix(a.color, a.style.stone, 0.3), 0xb4643e, 0.3);
   if (a.variant === 'ice') base = mix(a.color, 0x9ad0f0, 0.4);
@@ -118,10 +127,46 @@ function rockFace(ctx: Ctx, c: number, rng: Rng, top: number, variant: string | 
     }
 }
 
+/**
+ * Rounds a natural mass's outer corners (where both sides are open), cutting to what lies
+ * beneath and inking the curve, so diagonal runs of rock read as rounded steps, not squares.
+ */
+function roundCorners(ctx: Ctx, conn: number, front: boolean): void {
+  const R = 8;
+  const corners: [boolean, number, number, number][] = [
+    [!(conn & N) && !(conn & W), 0, 0, 0],
+    [!(conn & N) && !(conn & E), T, 0, 1],
+    [front && !(conn & E), T, T, 2],
+    [front && !(conn & W), 0, T, 3],
+  ];
+  for (const [open, cx, cy, q] of corners) {
+    if (!open) continue;
+    // The circle's centre sits R inside the corner.
+    const ox = cx === 0 ? R : T - R;
+    const oy = cy === 0 ? R : T - R;
+    const a0 = [Math.PI, Math.PI * 1.5, 0, Math.PI * 0.5][q] ?? 0;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx === 0 ? 0 : T, oy);
+    ctx.arc(ox, oy, R, a0, a0 + Math.PI / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = css(INK, 0.85);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(ox, oy, R - 1, a0, a0 + Math.PI / 2);
+    ctx.stroke();
+  }
+}
+
 const cliff: MassFn = (ctx, a) => {
   const { top, face } = cliffColors(a);
   const front = a.below === 0;
   rockTop(ctx, top, a.rng, T);
+  if (a.style.cave) paintCaveTop(ctx, a.style.cave, top, a.rng);
   if (!(a.conn & N)) {
     ctx.fillStyle = 'rgba(255,255,255,0.3)';
     ctx.fillRect(0, 0, T, 2);
@@ -130,9 +175,11 @@ const cliff: MassFn = (ctx, a) => {
   }
   edgeLines(ctx, a.conn, top, 0, front ? T - FACE : T);
   if (front) {
-    rockFace(ctx, face, a.rng, T - FACE, a.variant);
+    rockFace(ctx, face, a.rng, T - FACE, a.style.cave ? undefined : a.variant);
+    if (a.style.cave) paintCaveFace(ctx, a.style.cave, face, a.rng, T - FACE);
     edgeLines(ctx, a.conn, face, T - FACE, T);
   }
+  roundCorners(ctx, a.conn, front);
 };
 
 // ---- Built walls -------------------------------------------------------------------------
@@ -165,6 +212,10 @@ function bricks(ctx: Ctx, c: number, rng: Rng, top: number, bottom: number, bw =
 }
 
 const wall: MassFn = (ctx, a) => {
+  if (a.style.hall && (a.variant === 'hall' || a.variant === 'inner')) {
+    paintHallWall(ctx, a.style, a.conn, a.below === 0, a.banner === true, a.rng);
+    return;
+  }
   const { cap, face } = wallColors(a);
   const front = a.below === 0;
   // The top of the wall: a capstone walk.
@@ -767,6 +818,10 @@ function paintRoofEave(ctx: Ctx, c: number): void {
 }
 
 const hallWall: MassFn = (ctx, a) => {
+  if (a.style.hall) {
+    paintHallWall(ctx, a.style, a.conn, a.below === 0, a.banner === true, a.rng);
+    return;
+  }
   // A battle hall: the region's stone with its accent as banners and a band.
   const c = mix(a.color, a.style.wallColor, 0.25);
   if (a.below > 0) {
@@ -1045,11 +1100,20 @@ function dais(ctx: Ctx, a: SpecialArgs): void {
   ctx.fillRect(0, 0, T, T);
   ctx.fillStyle = css(lighten(c, 0.1));
   ctx.fillRect(2, 2, T - 4, T - 4);
-  ctx.strokeStyle = css(a.style.accent, 0.7);
+  const hall = a.style.hall;
+  ctx.strokeStyle = css(hall ? hall.color : a.style.accent, 0.7);
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.arc((a.conn & W ? 0 : 16) + (a.conn & E ? 16 : 0), 16, 10, 0, Math.PI * 2);
   ctx.stroke();
+  // In a hall the dais carries the hall type's motif, once per dais (on its north-west tile).
+  if (hall && !(a.conn & N) && !(a.conn & W)) {
+    ctx.fillStyle = css(darken(hall.color, 0.2), 0.35);
+    ctx.beginPath();
+    ctx.arc(16, 16, 11, 0, Math.PI * 2);
+    ctx.fill();
+    drawMotif(ctx, hall.motif, 16, 16, 7, hall.color);
+  }
   if (!(a.conn & N)) {
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillRect(0, 0, T, 2);
