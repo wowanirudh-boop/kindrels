@@ -12,9 +12,9 @@
  * band and the later routes, the landmarks and the caverns climb towards its top. Evolved
  * forms are rare.
  */
-import type { RelLevel } from '../../../src/contracts/bands';
-import type { FormId, HabitatId, RegionId } from '../../../src/contracts/ids';
-import type { Provenance } from '../../../src/contracts/provenance';
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
   Climate,
   HabitatDef,
@@ -22,7 +22,7 @@ import type {
   HabitatSlot,
   Rarity,
   RegionCatalog,
-} from '../../../src/contracts/world';
+} from '../../../../src/contracts/world';
 
 /** Regions completed before First Wilds is entered: five standard and two advanced. */
 export const FIRST_WILDS_COMPLETED = 7;
@@ -90,7 +90,7 @@ function habitat(
   };
 }
 
-const NIGHT = { periods: ['evening', 'night'] } as const;
+const night = (): Pick<HabitatSlot, 'periods'> => ({ periods: ['evening', 'night'] });
 
 export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   // Volcanic badlands (hot).
@@ -105,7 +105,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['brimbub', 30],
     ['kiteray', 25],
     ['zapsand', 20],
-    ['hushfang', 8, 'rare', NIGHT],
+    ['hushfang', 8, 'rare', night()],
     ['raydrake', 8, 'rare'],
   ]),
   // Ancient grassland (plains).
@@ -119,7 +119,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('dawnstep-meadow', 'plains', 'flower meadow', 'walk', false, L.dawnstep, [
     ['nutgrub', 30],
     ['kiteray', 20],
-    ['raggard', 20, 'common', NIGHT],
+    ['raggard', 20, 'common', night()],
     ['curlguard', 15],
     ['seedroller', 6, 'rare'],
   ]),
@@ -195,13 +195,13 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['nutgrub', 35],
     ['dropod', 25],
     ['shagling', 15],
-    ['raggard', 15, 'common', NIGHT],
+    ['raggard', 15, 'common', night()],
     ['seedroller', 8, 'rare'],
   ]),
   habitat('heartwood-floor', 'forest', 'forest floor', 'walk', false, L.heartwood, [
     ['seedroller', 15],
     ['kiteray', 20],
-    ['raggard', 20, 'common', NIGHT],
+    ['raggard', 20, 'common', night()],
     ['echolet', 20],
     ['grovescarab', 5, 'rare'],
   ]),
@@ -214,7 +214,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('origintree-roots', 'forest', 'ancient roots', 'walk', false, L.originTree, [
     ['kiteray', 25],
     ['seedroller', 25],
-    ['hushfang', 20, 'common', NIGHT],
+    ['hushfang', 20, 'common', night()],
     ['raydrake', 10, 'rare'],
     ['starwinder', 3, 'very-rare'],
   ]),
