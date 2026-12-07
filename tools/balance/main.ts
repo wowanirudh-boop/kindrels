@@ -495,7 +495,7 @@ export function renderReport(run: BalanceRun): string {
         [
           'k',
           'Halls: weakest hall',
-          'Bracket: 6 in a row',
+          'Bracket: top 3',
           'Council: 4 in a row',
           'Final: champion and rival',
           'Errors',

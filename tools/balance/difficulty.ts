@@ -494,6 +494,20 @@ export function streak(rows: readonly CurveRow[]): number {
   return rows.reduce((p, r) => p * r.result.rate, 1);
 }
 
+/**
+ * The chance to clear the 64-entrant bracket in one draw (GDD v0.51: the top three progress;
+ * T25c): win the first four rounds, then the semifinal, or lose it and win the match for third
+ * place. The final itself no longer matters. The third-place match is approximated by the final's
+ * opponent (the other semifinal's side of the draw). With fewer than six rounds, all must be won.
+ */
+export function bracketClear(rows: readonly CurveRow[]): number {
+  if (rows.length !== 6) return streak(rows);
+  const p = rows.map((r) => r.result.rate);
+  const sf = p[4] as number;
+  const third = p[5] as number;
+  return streak(rows.slice(0, 4)) * (sf + (1 - sf) * third);
+}
+
 /** The chance to clear with success chance `p` per try within `tries` tries. */
 export const withinTries = (p: number, tries: number) => 1 - (1 - p) ** tries;
 
@@ -513,7 +527,12 @@ export function stageSummaries(run: CurveRun): StageSummary[] {
     for (const stage of ['halls', 'bracket', 'council', 'final'] as const) {
       const sr = rows.filter((r) => r.stage === stage);
       if (sr.length === 0) continue;
-      const perTry = stage === 'halls' ? Math.min(...sr.map((r) => r.result.rate)) : streak(sr);
+      const perTry =
+        stage === 'halls'
+          ? Math.min(...sr.map((r) => r.result.rate))
+          : stage === 'bracket'
+            ? bracketClear(sr)
+            : streak(sr);
       out.push({ k, stage, perTry, tries: perTry > 0 ? 1 / perTry : Number.POSITIVE_INFINITY });
     }
   }
