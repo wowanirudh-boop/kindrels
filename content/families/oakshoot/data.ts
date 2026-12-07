@@ -798,8 +798,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   oakshoot:
     'A forest tapir whose back grows palm fronds edged with steel, like saw-grass or machete leaves: one sprig on the striped calf, a fan on the youngster, a great blade crest on the heavy final.',
-  oakshear:
-    'Head lowered mid-stride; the calf stripes fade to faint remnants and leaf-vein seams show on the flank; the sprig becomes a fan of steel-edged fronds along the spine.',
+  oakshear: 'Head lowered in a long walking stride.',
   oakglaive:
-    'A heavy, low-headed tapir under a great crest of blade fronds. Trailcutters follow an Oakglaive through the thicket; the path behind it is already cleared.',
+    'A heavy tapir that rears on its hind legs to slam down, under a great crest of blade fronds. Trailcutters follow an Oakglaive through the thicket; the path behind it is already cleared.',
 };

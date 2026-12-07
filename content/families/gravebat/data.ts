@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gravebat:
     'A pale tomb bat of the desert tombs whose ears glow like hollow lanterns; it grows into a spectral bat whose wings fray like old burial linen.',
   graveshroud:
-    'The wings grow a fourth finger and tear into ragged teeth hung with long linen strips. Tomb keepers say the lights that bob in the dark halls are not lamps but the ears of a Gravebat listening for thieves.',
+    'Levels out into a swooping glide: the wings sweep up and back, grow a fourth finger and tear into ragged teeth hung with long linen strips, the body trails off into a long wisp, and a skull-pale mask with a fang appears (the new feature). Tomb keepers say the lights that bob in the dark halls are not lamps but the ears of a Gravebat listening for thieves.',
 };

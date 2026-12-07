@@ -1001,7 +1001,7 @@ export function scarBrow(fill: S, eye: XY, r: number, o: { dir?: 1 | -1; scar?: 
   if (o.scar !== false)
     out.push(
       lw(
-        `M${rd(eye[0] - dir * r * 0.05)} ${rd(eye[1] - r * 2.05)}L${rd(eye[0] + dir * r * 0.3)} ${rd(eye[1] - r * 0.8)}`,
+        `M${rd(eye[0] - dir * r * 0.05)} ${rd(eye[1] - r * 1.55)}L${rd(eye[0] + dir * r * 0.3)} ${rd(eye[1] - r * 0.8)}`,
         1.3,
       ),
     );

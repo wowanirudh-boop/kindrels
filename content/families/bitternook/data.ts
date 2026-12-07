@@ -528,5 +528,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bitternook:
     'A night heron that waits hunched in the dark nooks of the reed mazes, a slate cap and two long white plumes over a stern red eye; grown, it draws a cloak of long dusk-plum plumes around itself and hunts the channels by moonlight.',
   bitternight:
-    'Stands taller on longer legs with three longer nape plumes. Lamplighters on the Lantern Market barges say a Bitternight on the mast means the fog will lift by dawn.',
+    'Straightens from the hunch to stand upright and tall on longer legs, neck raised, with three longer nape plumes. Lamplighters on the Lantern Market barges say a Bitternight on the mast means the fog will lift by dawn.',
 };

@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wetwader:
     'A stilt-legged wading bird of the tidal estuary mud that spears fish with a long straight bill and flares a fan of white plumes; it grows into a tall lancer with a shaggy white throat.',
   wetlancer:
-    'Grows tall; the bill lengthens into a lance and the plume fan rises higher; shaggy throat plumes appear: layered pointed white feathers hanging from the neck (the one new feature). When the tide turns, Wetlancers stand in a line across the estuary, bills level, like a row of spears waiting for the fish.',
+    'Grows tall and strikes a lunge: the body tips forward, the neck shoots out level, one leg lifts and the wing half rises. When the tide turns, Wetlancers stand in a line across the estuary, bills level, like a row of spears waiting for the fish.',
 };

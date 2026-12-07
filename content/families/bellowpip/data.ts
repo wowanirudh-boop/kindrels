@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bellowpip:
     'A rosy pelican of the tidal flats: a downy chick, then a gangly juvenile, then a great pelican whose huge throat pouch billows out like a bellows when it calls.',
-  bellowbeak: 'A gangly juvenile on long legs with a long S-neck.',
+  bellowbeak: 'A gangly juvenile striding on long legs, its long neck thrust out level.',
   bellowmaw:
-    'A great pelican whose pouch billows into a huge round sack. On foggy nights the Bellowmaws boom across the flats, and the barge pilots steer by the sound.',
+    'A great pelican drawn up tall with its chest out and wings half spread. On foggy nights the Bellowmaws boom across the flats, and the barge pilots steer by the sound.',
 };

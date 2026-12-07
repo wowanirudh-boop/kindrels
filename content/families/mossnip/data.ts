@@ -517,5 +517,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mossnip:
     'A small raptor of the forest floor with a curled fiddlehead fern for a crest, fern fronds on its tail, moss on its back and a big sickle toe claw; it grows into a moss-maned dragon raptor with fern-notched horns and a leaf-blade tail.',
   mosstalon:
-    'A larger dragon raptor: the moss grows into a mane, two cream horns, notched like fern stalks, sweep back and the tail fronds fuse into a leaf blade. Where a fiddlehead pokes up through the leaf litter and blinks, step back: a Mossnip pack is waiting.',
+    'A larger dragon raptor in a level sprint, head thrust forward and tail held straight out: the moss grows into a mane, two cream horns, notched like fern stalks, sweep back and the tail fronds fuse into a leaf blade. Where a fiddlehead pokes up through the leaf litter and blinks, step back: a Mossnip pack is waiting.',
 };

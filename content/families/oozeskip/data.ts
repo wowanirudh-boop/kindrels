@@ -1010,11 +1010,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   oozeskip:
-    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch sits upright under a crust of yellow crystals venting toxic steam.',
+    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch squats low and wide under a crust of yellow crystals venting toxic steam.',
   oozewade:
     'Swims half-submerged: the body drops below a ripple ring, leaving only a low flat back and a raised head on a thick neck.',
   oozebarrow:
     "A huge bull lying flat in its own mud mound, legs folded forward, a towering coarse-haired shoulder hump (where wading birds perch) and a dark scent gland on the snout. Wading birds ride an Oozebarrow's hump all through the dry season; the bull never seems to notice them.",
   oozecrust:
-    "Sits upright on its haunches like a dog, lichen-grey fur, a crust of yellow sulphur crystals down its back venting curls of violet toxic steam. Wading birds ride an Oozebarrow's hump all through the dry season; the bull never seems to notice them.",
+    "Braced low and wide on all four legs, bigger and armoured: the same algae-olive fur under a pale mineral crust, a row of big yellow sulphur crystals along its back venting curls of violet toxic steam. Wading birds ride an Oozebarrow's hump all through the dry season; the bull never seems to notice them.",
 };

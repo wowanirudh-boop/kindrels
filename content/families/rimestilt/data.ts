@@ -518,5 +518,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rimestilt:
     'A snow heron of the terrace paddies. It fishes in water so cold that frost grows on its plumes; each crest and back plume ends in a hexagonal frost facet.',
   rimeheron:
-    'Stands tall on long stilts with an extended neck. Terrace farmers flood a paddy before the first frost; when a Rimestilt stands in it, the ice is thick enough by morning.',
+    'Stalks on long stilts with its neck thrust forward and its bill aimed at the water. Terrace farmers flood a paddy before the first frost; when a Rimestilt stands in it, the ice is thick enough by morning.',
 };

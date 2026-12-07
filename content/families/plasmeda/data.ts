@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   plasmeda:
     'A sail jelly that drifts between the islands on charged air: a ringed gas float with a crested sail on top, a soft mantle with two eyes, beaded arms and zigzag charged tentacles; it grows a tall lightning-ribbed sail.',
   plasmasail:
-    'Grows larger with more arms; the sail rises tall with five lightning ribs. Gondola crews read a drift of Plasmeda like a barometer: when their sails crackle, a storm is an hour away.',
+    'Grows larger and rises high, drifting forward: the sail stands tall and wide with five lightning ribs, long tentacles stream back and down, and the front arm reaches ahead. Gondola crews read a drift of Plasmeda like a barometer: when their sails crackle, a storm is an hour away.',
 };

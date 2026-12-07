@@ -528,5 +528,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dawnsprig:
     'A paddy crane of the flooded terraces whose crest and tail plumes are living rice seedlings; it grows into a tall dancer with sweeping rice-ear plumes and green layered wing panels.',
   dawnstilt:
-    'Tall on long legs with an S-curved neck. Planters wait for the first Dawnsprig to step into a paddy before they plant it.',
+    'Tall on long legs with an S-curved neck, dancing on one leg with its wings thrown open and raised. Planters wait for the first Dawnsprig to step into a paddy before they plant it.',
 };

@@ -49,7 +49,7 @@ function wing(S: XY, elbow: XY, W: XY, tips: [XY, XY, XY], E: XY, t: number, glo
     out.push(
       glow
         ? mk(ca('accent', W[0], W[1], ...lerp(W, p, 0.9), glow, glow))
-        : lw(`M${P(W)}L${P(lerp(W, p, 0.92))}`, 1.1),
+        : lw(`M${P(W)}L${P(lerp(W, p, 0.82))}`, 1.1),
     );
   out.push(ca('base', S[0], S[1], elbow[0], elbow[1], t, t * 0.85));
   out.push(sub(ca('base', elbow[0], elbow[1], W[0], W[1], t * 0.85, t * 0.8), 0.5));

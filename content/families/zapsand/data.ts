@@ -510,5 +510,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zapsand:
     'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into a massive four-legged stone beast carrying a whole branching storm of glass.',
   glasstorm:
-    'Grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer). After a storm on the salt lake, the flats are dotted with new Zapsand, each where a bolt came down.',
+    'Rears up into a massive high-shouldered stone ape-lizard on short hind legs and long knuckle-walking arms, its tail on the ground (a hunched knuckle stance, not the upright boxing pose of the pangolin boxer). After a storm on the salt lake, the flats are dotted with new Zapsand, each where a bolt came down.',
 };
