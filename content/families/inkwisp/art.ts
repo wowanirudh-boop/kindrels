@@ -1,19 +1,5 @@
-import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
-import {
-  ca,
-  el,
-  form,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  shingles,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import type { FormArtModule } from '../../../src/contracts/art';
+import { el, form, lf, lw, motion, pa, pc, provenance, px, shingles, sub, tube } from '../../art/plans/kit';
 
 const family = 'inkwisp';
 const batch = 'p04';

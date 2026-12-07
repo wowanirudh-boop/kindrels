@@ -74,14 +74,16 @@ function head(c: XY, r: number, bill: number, ang: number): Prim[] {
 }
 
 /** The bare red crown (a skin patch) over the eye. */
-const crown = (c: XY, r: number) =>
-  sub(
+const crown = (c: XY, r0: number, big = 1) => {
+  const r = r0 * big;
+  return sub(
     pa(
       'extra',
       `M${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Q${r1(c[0])} ${r1(c[1] - r * 1.12)} ${r1(c[0] + r * 0.72)} ${r1(c[1] - r * 0.58)}Q${r1(c[0] + r * 0.1)} ${r1(c[1] - r * 0.4)} ${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Z`,
     ),
     0.5,
   );
+};
 
 interface Bird {
   id: string;
@@ -95,6 +97,7 @@ interface Bird {
   wingPrims?: Prim[];
   far?: Prim[];
   crestZ?: number;
+  crown?: number;
   wingRole?: boolean;
   body: [number, number, number, number, number];
   tail: Prim[];
@@ -137,7 +140,14 @@ const bird = (o: Bird) =>
         { surface: 'fur', ...(o.wingRole ? { role: 'feature' as const } : {}) },
         ...(o.wingPrims ?? wing(...o.wing)),
       ),
-      px('head', 'head', 6, { surface: 'fur' }, ...head(...o.head), crown(o.head[0], o.head[1])),
+      px(
+        'head',
+        'head',
+        6,
+        { surface: 'fur' },
+        ...head(...o.head),
+        crown(o.head[0], o.head[1], o.crown ?? 1),
+      ),
       px('hook', o.hookBone, o.hookBone === 'crest' ? 7 : 2, { surface: 'fur', role: 'hook' }, ...o.hook),
     ],
     eyes: {
@@ -198,22 +208,27 @@ const fenstilt = bird({
   motion: motion('bob', 'strike', 0.45, 0.03),
 });
 
-/** A raised open wing: coverts from shoulder to wrist, sky-edged secondaries, charcoal primaries fanning from the wrist. */
-function openWing(sh: XY, wr: XY, back: XY, a0: number, a1: number, len: number): Prim[] {
-  const mid: XY = [r1((wr[0] + back[0]) / 2), r1((wr[1] + back[1]) / 2)];
+/**
+ * A raised open wing: charcoal primaries fanning from the wrist (sky-edged when `edged`), buff
+ * secondaries trailing from the forearm, and a narrow covert band along the arm on top.
+ */
+function openWing(
+  sh: XY,
+  wr: XY,
+  p: [number, number],
+  q: [number, number],
+  len: number,
+  edged: boolean,
+): Prim[] {
+  const mid: XY = [r1((sh[0] + wr[0]) / 2), r1((sh[1] + wr[1]) / 2)];
   return [
-    ...feathers('second', wr, a0, a1, 5, len, 20, { shrink: 0.22, bend: 4 }),
-    ...feathers('accent', mid, a1 - 14, a1 + 18, 3, len * 0.78, 22, { shrink: 0.15, bend: 3 }),
-    pa(
-      'base',
-      `M${sh[0]} ${sh[1]}Q${r1(sh[0] + 6)} ${r1((sh[1] + wr[1]) / 2)} ${wr[0]} ${wr[1]}Q${r1(mid[0] - 4)} ${r1(mid[1] - 14)} ${back[0]} ${back[1]}Q${r1(back[0] + 4)} ${r1((back[1] + sh[1]) / 2 + 10)} ${r1(sh[0] - 30)} ${r1(sh[1] + 10)}Z`,
-    ),
+    ...(edged ? feathers('accent', wr, p[0] - 4, p[1] + 4, 5, len * 1.1, 24, { shrink: 0.2, bend: 4 }) : []),
+    ...feathers('second', wr, p[0], p[1], edged ? 5 : 4, len, 18, { shrink: 0.2, bend: 4 }),
+    ...(edged ? feathers('accent', mid, q[0] - 4, q[1] + 4, 3, len * 0.8, 24, { shrink: 0.1, bend: 3 }) : []),
+    ...feathers('base', mid, q[0], q[1], 3, len * 0.72, 20, { shrink: 0.1, bend: 3 }),
+    sub(lf('base', sh[0], sh[1], wr[0], wr[1], 30, -6), 0.55),
     lw(
-      `M${r1(sh[0] - 4)} ${r1((sh[1] + wr[1]) / 2)}Q${r1(mid[0] + 6)} ${r1(mid[1] + 4)} ${r1(back[0] + 8)} ${r1(back[1] - 4)}`,
-      0.7,
-    ),
-    lw(
-      `M${r1(sh[0] - 6)} ${r1(sh[1] - 16)}Q${r1((sh[0] + back[0]) / 2)} ${r1((sh[1] + back[1]) / 2 - 4)} ${r1(back[0] + 14)} ${r1(back[1] + 12)}`,
+      `M${r1(sh[0] - 6)} ${r1(sh[1] - 10)}Q${r1(mid[0] - 10)} ${r1(mid[1] + 2)} ${r1(wr[0] + 6)} ${r1(wr[1] + 12)}`,
       0.7,
     ),
   ];
@@ -281,7 +296,7 @@ const fengale = bird({
   hookBone: 'tail1',
   hookText: 'long sky-blue streamer plumes flowing back in the wind under raised wings',
   feature: streamers(
-    [52, -216],
+    [46, -210],
     [
       [-62, -22, 6],
       [-58, 2, -4],
@@ -289,10 +304,11 @@ const fengale = bird({
     14,
   ),
   crestZ: 5.5,
+  crown: 1.3,
   wing: [[16, -160], [-86, -128], 40, true],
-  wingPrims: openWing([2, -150], [-50, -238], [-92, -176], 186, 226, 92),
+  wingPrims: openWing([2, -150], [-50, -238], [186, 228], [150, 184], 86, true),
   wingRole: true,
-  far: openWing([20, -156], [-6, -252], [-40, -210], 220, 256, 72),
+  far: openWing([20, -156], [-6, -252], [222, 258], [196, 220], 66, false),
   body: [-12, -136, 54, 32, -16],
   tail: [...feathers('second', [-54, -134], 166, 190, 3, 34, 18)],
   neck: [

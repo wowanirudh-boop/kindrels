@@ -64,7 +64,7 @@ function wing(
   n: number,
   len: number,
   w: number,
-  o: { ice?: number; cov?: number; fill?: S; shrink?: number; drop?: number } = {},
+  o: { ice?: number; iw?: number; cov?: number; fill?: S; shrink?: number; drop?: number } = {},
 ): Prim[] {
   const fill = o.fill ?? 'second';
   const shrink = o.shrink ?? 0.25;
@@ -109,7 +109,7 @@ function wing(
           [r1(root[0] + Math.cos(rad(a)) * l), r1(root[1] + Math.sin(rad(a)) * l)],
           o.drop ?? a + 8,
           o.ice * (1 - 0.3 * t),
-          12,
+          o.iw ?? 12,
         ),
       );
     }
@@ -119,7 +119,7 @@ function wing(
 /** A bird foot: a short slate tarsus, a toe pad and hooked talons. */
 const foot = (x: number, y: number, len: number, r: number): Prim[] => [
   ca('extra', x, y, x + 2, -8, r, r * 0.85),
-  sub(el('extra', x + len * 0.3, -6, len * 0.55, 6), 0.5),
+  sub(el('extra', x + len * 0.3, -Math.max(6, r * 0.9), len * 0.55, Math.max(6, r * 0.9)), 0.5),
   ...claws(
     'extra',
     [
@@ -284,76 +284,47 @@ const firnlammer = form({
   cls: 'l',
   palette,
   pieces: [
-    px('wingF', 'wingF', 0, down, ...wing([16, -152], -104, -66, 5, 104, 24, { ice: 24, cov: 0.5 })),
-    pc(
-      'tail',
-      'tail1',
-      1,
-      ...feathers('second', [-30, -78], 120, 146, 4, 76, 24),
-      ...icicle([-80, -24], 100, 22, 12),
-    ),
-    pc('legs', 'legFN', 2, ...talon(-16, -52, 7.5), ...talon(22, -52, 7.5)),
+    px('wingF', 'wingF', 0, down, ...wing([36, -132], -12, 30, 5, 98, 26, { ice: 30, iw: 15, cov: 0.45, shrink: 0.1 })),
+    pc('tail', 'tail1', 1, ...feathers('second', [-20, -70], 112, 134, 4, 76, 26)),
+    pc('legs', 'legFN', 2, ...talon(-14, -50, 9), ...talon(26, -50, 9)),
     px(
       'body',
       'body',
       3,
       down,
-      el('base', 2, -104, 50, 68, 14),
-      mk(
-        pa('second', 'M-46 -96C-48 -146 -24 -176 12 -180C-6 -156 -16 -112 -24 -46C-38 -58 -46 -76 -46 -96Z'),
-      ),
+      el('base', 6, -104, 50, 66, 8),
+      mk(pa('second', 'M-42 -96C-44 -140 -24 -166 8 -170C-6 -148 -14 -108 -20 -48C-34 -58 -42 -76 -42 -96Z')),
     ),
+    px('wing', 'wingN', 4, { ...down, role: 'hook' }, ...wing([-12, -144], 152, 204, 5, 136, 28, { ice: 34, iw: 15, cov: 0.42, shrink: 0.1 })),
     px(
-      'wing',
-      'wingN',
-      4,
-      { ...down, role: 'hook' },
-      ...wing([-6, -140], -196, -150, 5, 136, 26, { ice: 30, cov: 0.5, drop: 92 }),
-    ),
-    px(
-      'ruff',
-      'body',
+      'neck',
+      'head',
       5,
       { ...down, role: 'feature' },
-      sub(tuft('base', [32, -160], [48, -108], 5, 76), 0.5),
+      ca('base', 18, -150, 42, -196, 26, 22),
+      sub(tuft('base', [22, -176], [30, -120], 6, 84), 0.5),
     ),
     px(
       'head',
       'head',
       6,
       down,
-      ci('base', 56, -176, 28),
-      mk(pa('extra', 'M60 -186C70 -194 84 -190 90 -182L74 -176C68 -180 64 -180 60 -186Z')),
-      mk(pa('second', 'M28 -186C32 -202 48 -208 62 -204C72 -200 78 -194 80 -188C64 -194 48 -192 36 -180Z')),
+      ci('base', 58, -208, 36),
+      mk(pa('second', 'M24 -214C28 -234 48 -246 66 -242C80 -238 88 -230 92 -220C72 -228 50 -226 34 -208Z')),
+      mk(pa('extra', 'M66 -216C76 -224 90 -222 96 -212L82 -206C76 -210 70 -212 66 -216Z')),
     ),
-    px(
-      'beak',
-      'jaw',
-      7,
-      { surface: 'glossy' },
-      ...hookBeak(78, -176, 26),
-      sub(tuft('extra', [78, -160], [72, -132], 3, 18), 0.45),
-    ),
+    px('beak', 'jaw', 7, { surface: 'glossy' }, ...hookBeak(86, -208, 30), sub(tuft('extra', [92, -192], [88, -156], 3, 16, false), 0.45)),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [60, -182],
-      [76, -184],
-    ],
-    size: 22,
-    iris: 'accent',
-    lid: 0.15,
-  },
-  head: [56, -176],
-  mouth: [106, -164],
-  center: [2, -104],
+  eyes: { style: 'keen', at: [[64, -214], [82, -216]], size: 26, iris: 'accent', lid: 0.15 },
+  head: [58, -208],
+  mouth: [116, -196],
+  center: [6, -104],
   motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'wide spread wings with long icicle primaries; a feather beard and ruff',
+  hook: 'a broad soaring span of wings with long fingered icicle primaries out to both sides',
   batch: 'p04',
-  k: 0.85,
-  dx: 14,
+  k: 0.72,
+  dx: 0,
 });
 
 /** Firnseer: the Terrace branch; lilac wings, a violet facial disc and a halo ruff, no icicles. */

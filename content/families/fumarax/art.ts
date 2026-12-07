@@ -18,63 +18,64 @@ import {
 
 const family = 'fumarax';
 /** Crimson hide, sulfur crust and belly, obsidian horns, claws and membranes, ember glow. */
-const palette = { base: '#B8362C', second: '#F2D24B', accent: '#4A3A52', extra: '#FF8A2A' };
+const palette = { base: '#B8362C', second: '#F2D24B', accent: '#5C3A4C', extra: '#FF8A2A' };
 const scales = { surface: 'glossy' } as const;
 type XY = [number, number];
 
-/** A heavy leg; the near legs carry obsidian claws. */
+/** A jointed leg: haunch, shin and a clawed foot (the far legs without claws). */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
   limb({
     hip,
     knee,
     ankle,
-    thigh: t * 0.78,
-    shin: t * 0.66,
+    thigh: t,
+    shin: t * 0.62,
     fill: 'base',
     foot: 'paw',
-    footLen: t * 2.3,
-    toes: 2,
+    footLen: t * 2.2,
+    toes: near ? 3 : 2,
     ...(near ? { claws: 'accent' as const } : {}),
   });
 
 /** A fumarole cone: a sulfur-crusted cone with an ember throat and a puff of flame. */
 const vent = (x: number, y: number, h: number, w: number) => [
-  po('second', x - w, y + 10, x - w * 0.45, y - h, x + w * 0.45, y - h, x + w, y + 10),
-  sub(el('extra', x, y - h, w * 0.45, 6.5), 0.4),
+  po('second', x - w, y + 10, x - w * 0.42, y - h, x + w * 0.42, y - h, x + w, y + 10),
+  sub(el('extra', x, y - h, Math.max(7, w * 0.45), 7), 0.4),
   sub(lf('extra', x - 1, y - h - 2, x + 5, y - h - h * 0.7, 16, 4), 0.4),
 ];
 
-/** A leathery wing: arm bones to a wrist, three finger struts, a scalloped obsidian membrane. */
-const wing = (sh: XY, el0: XY, wr: XY, tips: XY[], end: XY, r: number) => {
-  const [a, b, c] = tips as [XY, XY, XY];
-  const m = (p: XY, q: XY, k: number): string =>
-    `${Math.round((p[0] + q[0]) / 2 + k)} ${Math.round((p[1] + q[1]) / 2 + k)}`;
+/** A raised wing: arm to a wrist, finger struts to scalloped tips, membrane back to the body. */
+const wing = (sh: XY, el0: XY, wr: XY, tips: XY[], end: XY, r: number, struts = true) => {
+  const P = (p: XY) => `${p[0]} ${p[1]}`;
+  const pts = [...tips, end];
+  let d = `M${P(wr)}L${P(tips[0] as XY)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1] as XY;
+    const b = pts[i] as XY;
+    // Scallop: the control point bows in towards the wrist.
+    const cx = Math.round((a[0] + b[0]) / 2 + (wr[0] - (a[0] + b[0]) / 2) * 0.28);
+    const cy = Math.round((a[1] + b[1]) / 2 + (wr[1] - (a[1] + b[1]) / 2) * 0.28);
+    d += `Q${cx} ${cy} ${P(b)}`;
+  }
   return [
-    pa(
-      'accent',
-      `M${wr[0]} ${wr[1]}L${a[0]} ${a[1]}Q${m(a, b, 16)} ${b[0]} ${b[1]}Q${m(b, c, 16)} ${c[0]} ${c[1]}Q${m(c, end, 8)} ${end[0]} ${end[1]}L${el0[0]} ${el0[1]}Z`,
-    ),
-    ...tips.map((t) =>
-      lw(
-        `M${wr[0]} ${wr[1]}L${Math.round(t[0] * 0.92 + wr[0] * 0.08)} ${Math.round(t[1] * 0.92 + wr[1] * 0.08)}`,
-        1.3,
-      ),
-    ),
+    pa('accent', `${d}L${P(el0)}Z`),
+    ...(struts ? tips.slice(1).map((t) => lw(`M${P(wr)}L${P(t)}`, 1.2)) : []),
     ca('base', sh[0], sh[1], el0[0], el0[1], r + 2, r),
     sub(ca('base', el0[0], el0[1], wr[0], wr[1], r, r * 0.8), 0.45),
   ];
 };
 
 const neck: [number, number, number][] = [
-  [20, -110, 26],
-  [50, -142, 17],
-  [74, -168, 15],
+  [24, -110, 24],
+  [44, -150, 16],
+  [58, -184, 13],
+  [80, -206, 12],
 ];
 const tail: [number, number, number][] = [
-  [-90, -104, 24],
-  [-122, -96, 16],
-  [-142, -72, 11],
-  [-146, -44, 8],
+  [-76, -106, 22],
+  [-114, -96, 15],
+  [-138, -74, 10],
+  [-148, -44, 7],
 ];
 
 const fumarax = form({
@@ -90,24 +91,26 @@ const fumarax = form({
       'wingF',
       1,
       ...wing(
-        [-8, -132],
-        [12, -186],
-        [-18, -244],
+        [-10, -130],
+        [-6, -186],
+        [-30, -232],
         [
-          [-90, -240],
-          [-104, -200],
-          [-86, -170],
+          [-70, -246],
+          [-88, -210],
+          [-74, -178],
         ],
-        [-40, -150],
-        8,
+        [-44, -142],
+        8.5,
+        false,
       ),
     ),
+    pc('earF', 'earF', 1, lf('accent', 94, -228, 56, -250, 14, -4)),
     pc(
       'legsF',
       'legFF',
       2,
-      ...leg([22, -92], [34, -54], [28, -18], 17, false),
-      ...leg([-80, -92], [-58, -54], [-82, -18], 18, false),
+      ...leg([14, -100], [26, -60], [18, -18], 17.5, false),
+      ...leg([-76, -98], [-54, -60], [-74, -18], 17, false),
     ),
     px(
       'tail',
@@ -115,85 +118,83 @@ const fumarax = form({
       3,
       scales,
       pa('base', tube(tail)),
-      po('accent', -156, -46, -132, -44, -142, -10),
-      po('accent', -128, -110, -118, -128, -108, -104),
-      lw('M-110 -110Q-116 -100 -112 -86', 0.6),
-      lw('M-132 -84Q-140 -78 -136 -64', 0.6),
+      po('accent', -158, -48, -138, -48, -150, -12),
+      lw('M-100 -114Q-104 -104 -100 -90', 0.6),
+      lw('M-126 -96Q-132 -88 -128 -76', 0.6),
     ),
     px(
       'body',
       'body',
-      5,
-      { ...scales, belly: { fill: 'second', depth: 0.26 } },
-      el('base', -30, -102, 80, 38, -4),
+      4,
+      { ...scales, belly: { fill: 'second', depth: 0.28 } },
+      el('base', -20, -100, 68, 34, -6),
       pa('base', tube(neck)),
-      lw('M-70 -72L-68 -64', 0.6),
-      lw('M-38 -68L-38 -60', 0.6),
-      lw('M-6 -70L-8 -62', 0.6),
-      lw('M22 -82L18 -72', 0.6),
+      lw('M-56 -72L-54 -66', 0.6),
+      lw('M-26 -68L-26 -62', 0.6),
+      lw('M4 -72L2 -66', 0.6),
     ),
     px(
       'wing',
       'wingN',
-      6,
+      5,
       { role: 'feature' },
       ...wing(
-        [4, -124],
-        [26, -178],
-        [0, -244],
+        [6, -122],
+        [20, -180],
+        [4, -240],
         [
-          [-54, -252],
-          [-76, -214],
-          [-60, -178],
+          [-30, -258],
+          [-56, -228],
+          [-60, -192],
+          [-48, -160],
         ],
-        [-22, -144],
-        8,
+        [-24, -136],
+        8.5,
       ),
     ),
     px(
       'vents',
       'crest',
-      7,
+      6,
       { surface: 'stone', role: 'hook' },
-      ...vent(-104, -120, 28, 16),
-      ...vent(-74, -134, 36, 19),
-      ...vent(-42, -138, 28, 16),
+      ...vent(-70, -130, 32, 17),
+      ...vent(-98, -122, 28, 15),
+      ...vent(-124, -104, 22, 15),
     ),
     pc(
       'legs',
       'legFN',
-      8,
-      ...leg([36, -90], [50, -54], [42, -16], 19),
-      ...leg([-64, -92], [-40, -54], [-66, -16], 21),
+      7,
+      ...leg([30, -98], [44, -58], [36, -16], 17),
+      ...leg([-58, -96], [-34, -58], [-56, -16], 19),
     ),
     px(
       'head',
       'head',
-      9,
+      8,
       scales,
-      lf('accent', 74, -196, 26, -220, 20, -6),
-      po('base', 58, -186, 90, -206, 118, -200, 150, -184, 150, -172, 112, -168, 62, -160),
-      sub(po('base', 76, -170, 146, -172, 138, -154, 94, -146), 0.5),
-      sub(lf('extra', 96, -166, 144, -170, 13, 1), 0.4),
-      sub(po('base', 80, -196, 116, -200, 112, -186, 86, -184), 0.5),
-      sub(po('second', 128, -168, 136, -168, 132, -155), 0.4),
+      lf('accent', 84, -230, 34, -256, 16, -6),
+      po('base', 72, -222, 98, -240, 128, -232, 158, -212, 154, -200, 104, -196, 72, -192),
+      sub(po('base', 88, -200, 154, -202, 144, -182, 100, -176), 0.5),
+      lw('M98 -198Q124 -194 150 -201', 1),
+      sub(po('base', 88, -232, 122, -236, 120, -220, 92, -218), 0.5),
+      sub(po('second', 136, -199, 145, -199, 140, -185), 0.4),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [98, -182],
-      [116, -183],
+      [108, -216],
+      [124, -217],
     ],
     size: 24,
     iris: 'extra',
-    tilt: 0.3,
   },
-  head: [106, -182],
-  mouth: [144, -164],
-  center: [-30, -102],
-  k: 0.78,
-  dx: 3,
+  head: [110, -210],
+  mouth: [148, -196],
+  center: [-20, -100],
+  k: 0.755,
+  dx: 0,
   motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
   hook: 'three steaming sulfur-crusted vent cones along the spine',

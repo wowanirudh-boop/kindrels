@@ -3,23 +3,13 @@ import { ca, ci, el, form, jointLeg, lf, lw, motion, pc, provenance, px, sub } f
 
 const family = 'fifecada';
 /** Teal-green body, pale drum organs and belly, amber wings, dark legs and eye rims. */
-const palette = { base: '#3FA58C', second: '#CDEFE2', accent: '#F2B84B', extra: '#1F3A36' };
+const palette = { base: '#3FA58C', second: '#CDEFE2', accent: '#F2B84B', extra: '#2F5F57' };
 
-/** A roof-folded wing: an amber membrane with a pale trailing edge and dark veins. */
-const wing = (
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  w: number,
-  bend: number,
-  veins: string[],
-): Prim[] => [
-  lf('accent', x1, y1, x2, y2, w, bend),
-  sub(
-    lf('second', x1 - (x1 - x2) * 0.45, y1 - (y1 - y2) * 0.45 + w * 0.2, x2 + 4, y2, w * 0.28, bend * 0.4),
-    0.45,
-  ),
+/** A roof-folded wing: a pale clear membrane with an amber leading edge and amber vein bands, dark vein lines. */
+const wing = (x1: number, y1: number, x2: number, y2: number, w: number, bend: number, veins: string[]): Prim[] => [
+  lf('second', x1, y1, x2, y2, w, bend),
+  sub(lf('accent', x1, y1 - 2, x1 + (x2 - x1) * 0.92, y1 + (y2 - y1) * 0.92 - w * 0.3, 13, bend * 0.6), 0.4),
+  sub(lf('accent', x1 + (x2 - x1) * 0.3, y1 + (y2 - y1) * 0.3, x1 + (x2 - x1) * 0.8, y1 + (y2 - y1) * 0.8 + w * 0.05, 11, 0), 0.4),
   ...veins.map((v) => lw(v, 0.65)),
 ];
 
@@ -41,58 +31,24 @@ const fifecada = form({
       'legsF',
       'legFF',
       1,
-      ...jointLeg(
-        'extra',
-        [
-          [50, -80],
-          [72, -58],
-          [80, -6],
-        ],
-        5,
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [34, -72],
-          [50, -44],
-          [46, -6],
-        ],
-        5,
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [18, -70],
-          [6, -40],
-          [-4, -6],
-        ],
-        5,
-      ),
+      ...jointLeg('extra', [[48, -74], [76, -58], [92, -10]], 5.5),
+      ...jointLeg('extra', [[30, -66], [52, -42], [60, -10]], 5),
+      ...jointLeg('extra', [[14, -64], [-4, -40], [-14, -10]], 5),
     ),
-    px(
-      'wingF',
-      'wingF',
-      2,
-      { surface: 'glossy' },
-      lf('accent', 28, -150, -108, -106, 40, -8),
-      lw('M18 -148Q-40 -146 -96 -112', 0.6),
-    ),
+    px('wingF', 'wingF', 2, { surface: 'glossy' }, lf('second', 30, -132, -116, -84, 40, -8), sub(lf('accent', 30, -134, -100, -100, 12, -6), 0.4)),
     px(
       'abdomen',
       'body',
       3,
-      {
-        role: 'hook',
-        marking: { kind: 'bands', fill: 'second', n: 1, size: 0.16, angle: 90, area: [0, 0.82, 1, 1] },
-      },
-      el('base', -40, -66, 66, 42, -4),
-      sub(el('base', -102, -60, 14, 18, -10), 0.45),
-      ...ribs([-92, -71, -49, -26], -100, -30),
+      { role: 'hook', marking: { kind: 'bands', fill: 'second', n: 1, size: 0.16, angle: 90, area: [0, 0.84, 1, 1] } },
+      el('base', -26, -56, 58, 38, -4),
+      sub(el('base', -80, -50, 12, 16, -10), 0.45),
+      ...ribs([-70, -50, -30, -10], -88, -24),
       ...stops([
-        [-82, -60, 9],
-        [-60, -58, 10],
-        [-37, -58, 10.5],
-        [-14, -60, 10],
+        [-62, -46, 8.5],
+        [-41, -45, 9.5],
+        [-19, -46, 9.5],
+        [2, -48, 9],
       ]),
     ),
     px(
@@ -100,81 +56,42 @@ const fifecada = form({
       'body',
       4,
       {},
-      el('base', 26, -92, 34, 34),
-      sub(el('base', 46, -92, 18, 28, 10), 0.45),
-      lw('M10 -122Q26 -104 14 -66', 0.7),
-      lw('M4 -114Q20 -106 32 -118', 0.6),
+      el('base', 30, -86, 32, 32),
+      sub(el('base', 48, -86, 17, 26, 10), 0.45),
+      lw('M16 -114Q30 -98 18 -62', 0.7),
+      lw('M10 -108Q24 -100 36 -112', 0.6),
     ),
     px(
       'wing',
       'wingN',
       5,
       { surface: 'glossy', role: 'feature' },
-      ...wing(30, -134, -124, -86, 44, -10, [
-        'M22 -132Q-40 -128 -110 -94',
-        'M-8 -120Q-40 -108 -64 -102',
-        'M-40 -126L-64 -112',
-        'M-74 -110L-92 -98',
-      ]),
+      ...wing(32, -120, -126, -60, 46, -10, ['M20 -112Q-40 -100 -112 -66', 'M-20 -96L-40 -80', 'M-58 -86L-76 -70', 'M-92 -76L-104 -64']),
     ),
     px(
       'head',
       'head',
       6,
       {},
-      el('base', 74, -98, 26, 30, 6),
-      sub(ci('extra', 66, -110, 15), 0.5),
-      sub(ci('extra', 90, -114, 13), 0.5),
-      ca('extra', 80, -74, 70, -56, 5.5, 5),
-      lw('M92 -90Q98 -82 94 -74', 0.6),
+      el('base', 76, -92, 26, 30, 6),
+      sub(ci('extra', 68, -104, 15), 0.5),
+      sub(ci('extra', 92, -108, 13), 0.5),
+      ca('extra', 82, -68, 72, -50, 5.5, 5),
+      lw('M94 -84Q100 -76 96 -68', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       7,
-      ...jointLeg(
-        'extra',
-        [
-          [58, -76],
-          [88, -60],
-          [94, -6],
-        ],
-        7,
-        { hook: 'extra', knees: true },
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [40, -68],
-          [58, -42],
-          [56, -6],
-        ],
-        5.5,
-        { hook: 'extra' },
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [22, -66],
-          [8, -38],
-          [-10, -6],
-        ],
-        5.5,
-        { hook: 'extra' },
-      ),
+      ...jointLeg('extra', [[58, -70], [94, -60], [106, -10]], 7, { hook: 'extra', knees: true }),
+      ...jointLeg('extra', [[40, -62], [64, -38], [74, -10]], 6, { hook: 'extra' }),
+      ...jointLeg('extra', [[24, -60], [0, -34], [-24, -10]], 6, { hook: 'extra' }),
     ),
   ],
-  eyes: {
-    style: 'compound',
-    at: [
-      [66, -110],
-      [90, -114],
-    ],
-    size: 24,
-  },
-  head: [74, -98],
-  mouth: [72, -60],
-  center: [-20, -76],
+  eyes: { style: 'compound', at: [[68, -104], [92, -108]], size: 24 },
+  head: [76, -92],
+  mouth: [74, -54],
+  center: [-10, -70],
   motion: motion('bob', 'pounce', 0.7, 0.025),
   anatomy: ['legs', 'wings'],
   hook: 'a ribbed singing side with a row of pale round drum organs under amber roof-folded wings',
