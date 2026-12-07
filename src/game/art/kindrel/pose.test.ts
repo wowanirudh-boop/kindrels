@@ -88,7 +88,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 30_000); // grows with the number of forms (74 after pilot B)
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

@@ -48,7 +48,7 @@ function rays(cx: number, cy: number, rx: number, ry: number, rot: number, d: nu
       const y = (ry + k) * Math.sin(t);
       return `${r(cx + x * c - y * s)} ${r(cy + x * s + y * c)}`;
     };
-    p += `M${at(0)}L${at(d)}`;
+    p += `M${at(-4)}L${at(d * 0.45)}`;
   }
   return lw(p, 0.5);
 }

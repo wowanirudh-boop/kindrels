@@ -44,10 +44,10 @@ function plume(x: number, y: number, tx: number, ty: number, w: number, bend: nu
     sub(lf('base', x, y, tx, ty, w, bend), 0.45),
     sub(po('accent', ...E(0.58, 1), ...E(0.8, 1), ...E(1, 0), ...E(0.8, -1), ...E(0.58, -1)), 0.45),
     lw(
-      `M${E(0.06, 0).join(' ')}Q${r((x + tx) / 2 + nx * bend)} ${r((y + ty) / 2 + ny * bend)} ${E(0.95, 0).join(' ')}`,
+      `M${E(0.06, 0).join(' ')}Q${r((x + tx) / 2 + nx * bend)} ${r((y + ty) / 2 + ny * bend)} ${E(0.8, 0).join(' ')}`,
       0.6,
     ),
-    lw(`M${E(0.58, 0).join(' ')}L${E(0.8, 1).join(' ')}`, 0.5),
+    lw(`M${E(0.6, 0).join(' ')}L${E(0.7, 0.45).join(' ')}`, 0.5),
   ];
 }
 
