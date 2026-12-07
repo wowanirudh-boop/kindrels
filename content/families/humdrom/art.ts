@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, earLeaf, el, form, lf, limb, ln, motion, muzzle, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, earLeaf, el, form, lf, limb, ln, mk, motion, muzzle, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'humdrom';
 type XY = [number, number];
@@ -15,10 +15,10 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, shin: number) => [
 
 /** The orb hump: a cream sphere with a violet ring band and a cream core (concentric circles). */
 const orb = (x: number, y: number, rr: number, rings = 2) => {
-  const out = [ci('second', x, y, rr)];
+  const out = [ci('base', x, y, rr), mk(ci('second', x + rr * 0.06, y - rr * 0.04, rr * 0.84))];
   for (let i = 0; i < rings; i++) {
-    const o = rr * (0.78 - i * 0.36);
-    out.push(sub(ci('accent', x, y, o), 0.4), sub(ci('second', x, y, Math.max(5, o - 7)), 0.4));
+    const o = rr * (0.64 - i * 0.3);
+    out.push(mk(ci('accent', x + rr * 0.06, y - rr * 0.04, o)), ...(o > 14 ? [mk(ci('second', x + rr * 0.06, y - rr * 0.04, o - 6))] : []));
   }
   return out;
 };
@@ -52,7 +52,7 @@ const humdrom = form({
   pieces: [
     pc('legsF', 'legFF', 1, ...leg([12, -84], [16, -46], [12, -16], 11, 7.5), ...leg([-62, -86], [-72, -46], [-64, -16], 14, 7.5)),
     pc('tail', 'tail1', 2, ca('base', -64, -104, -80, -80, 6, 5.5), sub(tuft('extra', [-80, -84], [-86, -60], 3, 14), 0.45)),
-    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-22, -126, 32)),
+    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-20, -118, 34)),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -16, -92, 54, 30, -3)),
     pc('legs', 'legFN', 5, ...leg([28, -82], [34, -44], [30, -16], 12, 8), ...leg([-44, -84], [-56, -44], [-46, -16], 15, 8)),
     pc('neck', 'head', 6, ca('base', 22, -96, 50, -150, 20, 15)),
