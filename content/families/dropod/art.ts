@@ -10,9 +10,22 @@ function pod(yTop: number, yTip: number, w: number): string {
   return `M0 ${yTop}C${w} ${yTop} ${w * 1.25} ${yTop + h * 0.42} ${w * 0.72} ${yTop + h * 0.74}C${w * 0.45} ${yTop + h * 0.92} ${w * 0.18} ${yTip} 0 ${yTip}C${-w * 0.18} ${yTip} ${-w * 0.45} ${yTop + h * 0.92} ${-w * 0.72} ${yTop + h * 0.74}C${-w * 1.25} ${yTop + h * 0.42} ${-w} ${yTop} 0 ${yTop}Z`;
 }
 
-/** An arching root from the body (x1, y1) to the ground at x2. */
-const root = (x1: number, y1: number, x2: number, w: number, bend: number) =>
-  lf('extra', x1, y1, x2, -2, w, bend);
+/** A woody root: thick where it leaves the body (x1, y1), tapering to a foot on the ground at x2, bowed by `bend`. */
+function root(x1: number, y1: number, x2: number, w1: number, w2: number, bend: number) {
+  const y2 = -2;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const l = Math.hypot(dx, dy) || 1;
+  const nx = -dy / l;
+  const ny = dx / l;
+  const cx = (x1 + x2) / 2 + nx * bend;
+  const cy = (y1 + y2) / 2 + ny * bend;
+  const r = (v: number) => Math.round(v);
+  return pa(
+    'extra',
+    `M${r(x1 + (nx * w1) / 2)} ${r(y1 + (ny * w1) / 2)}Q${r(cx + (nx * (w1 + w2)) / 4)} ${r(cy + (ny * (w1 + w2)) / 4)} ${r(x2 + (nx * w2) / 2)} ${y2}L${r(x2 - (nx * w2) / 2)} ${y2}Q${r(cx - (nx * (w1 + w2)) / 4)} ${r(cy - (ny * (w1 + w2)) / 4)} ${r(x1 - (nx * w1) / 2)} ${r(y1 - (ny * w1) / 2)}Z`,
+  );
+}
 
 const dropod = form({
   id: 'dropod',
@@ -61,7 +74,7 @@ const stiltsprout = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('rootsF', 'legBF', 1, root(-8, -112, -50, 14, 12), root(8, -112, 50, 14, -12)),
+    pc('rootsF', 'legBF', 1, root(4, -110, 30, 30, 14, -10)),
     pc(
       'leaves',
       'crest',
@@ -77,7 +90,7 @@ const stiltsprout = form({
       mk(rr('accent', 0, -104, 130, 30, 4)),
       ln('M10 -138Q19 -131 28 -138'),
     ),
-    pc('roots', 'legFN', 3, root(-18, -106, -92, 18, 30), root(18, -106, 92, 18, -30)),
+    pc('roots', 'legFN', 3, root(-16, -108, -74, 36, 16, 18), root(22, -108, 78, 36, 16, -22)),
   ],
   eyes: {
     style: 'round',
@@ -102,7 +115,7 @@ const mangrovern = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('rootsF', 'legBF', 1, root(-10, -84, -56, 16, 14), root(10, -84, 56, 16, -14)),
+    pc('rootsF', 'legBF', 1, root(-10, -84, -48, 34, 16, 10), root(14, -84, 44, 34, 16, -10)),
     pc(
       'canopy',
       'crest',
@@ -119,14 +132,7 @@ const mangrovern = form({
       mk(rr('accent', 0, -76, 130, 34, 4)),
       ln('M14 -104Q24 -96 36 -104'),
     ),
-    pc(
-      'roots',
-      'legFN',
-      3,
-      root(-26, -82, -118, 20, 40),
-      root(26, -82, 118, 20, -40),
-      root(0, -70, 0, 18, 0),
-    ),
+    pc('roots', 'legFN', 3, root(-26, -86, -100, 44, 20, 30), root(30, -86, 104, 44, 20, -34)),
   ],
   eyes: {
     style: 'round',

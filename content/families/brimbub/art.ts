@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, ln, mk, motion, pa, pc, provenance } from '../../art/plans/kit';
+import { ca, ci, el, form, ln, mk, motion, pa, pc, provenance } from '../../art/plans/kit';
 
 const family = 'brimbub';
 const palette = { base: '#EDB82E', second: '#FFF6D6', accent: '#E2552B', extra: '#8E4FB0' };
@@ -66,38 +66,48 @@ const brimboil = form({
       'fumes',
       'crest',
       1,
-      ci('extra', -100, -150, 13),
-      ci('extra', 104, -150, 11),
-      ci('extra', 96, -186, 9),
+      ci('extra', -92, -196, 13),
+      ci('extra', 96, -186, 11),
+      ci('extra', -110, -160, 9),
     ),
-    pc('flames', 'crest', 1, flame(-24, -234, 84, -10), flame(50, -226, 76, 10)),
-    pc('bubbles', 'tail1', 2, ci('base', -60, -118, 36), ci('base', 12, -138, 44), ci('base', 74, -108, 32)),
+    pc(
+      'flames',
+      'crest',
+      1,
+      pa(
+        'accent',
+        'M-66 -132Q-82 -184 -46 -214Q-40 -182 -18 -176Q-18 -224 8 -252Q28 -214 24 -180Q40 -190 54 -218Q80 -178 66 -132Z',
+      ),
+      mk(pa('second', 'M-22 -150Q-24 -186 6 -222Q30 -186 24 -150Z')),
+    ),
+    pc('arms', 'legFN', 2, ca('base', -78, -78, -112, -56, 17, 14), ca('base', 78, -84, 112, -66, 17, 14)),
+    pc('bubbles', 'tail1', 2, ci('base', -84, -24, 24), ci('base', 88, -20, 20)),
     pc(
       'body',
       'body',
       3,
-      pa('base', 'M-118 0C-122 -74 -80 -122 4 -122C82 -122 122 -74 118 0Z'),
-      mk(el('second', 24, -20, 90, 40)),
-      mk(ci('extra', -78, -50, 13)),
-      mk(ci('extra', -54, -82, 9)),
-      ln('M30 -40Q48 -30 68 -40'),
+      pa('base', 'M-92 0C-108 -70 -76 -168 0 -168C76 -168 108 -70 92 0Z'),
+      mk(el('second', 14, -40, 64, 42)),
+      mk(pa('extra', 'M12 -100Q34 -96 58 -102Q54 -74 34 -74Q16 -74 12 -100Z')),
+      mk(ci('extra', -56, -60, 11)),
     ),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [26, -76],
-      [64, -78],
+      [10, -126],
+      [54, -128],
     ],
-    size: 32,
+    size: 34,
     iris: 'extra',
   },
-  head: [40, -90],
-  mouth: [46, -48],
-  center: [0, -70],
+  head: [30, -120],
+  mouth: [34, -92],
+  center: [0, -84],
+  k: 0.92,
   motion: motion('pulse', 'slam', 0.4, 0.04),
-  anatomy: ['noLegs'],
-  hook: 'a boiling sulphur dome crowned with bubbles and flames',
+  anatomy: ['noLegs', 'hands'],
+  hook: 'a boiling sulphur body with a crown of fire, a violet steaming mouth and stubby arms',
 });
 
 export default {
