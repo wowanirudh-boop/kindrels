@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, limb, ln, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import { el, form, lf, limb, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'hourshell';
@@ -34,28 +34,17 @@ function rim(x0: number, x1: number, y: number, n: number, h: number) {
   return po('accent', ...pts);
 }
 
-/** An hour marker: a small four-point star scute (radial star points). */
-function star(x: number, y: number, r: number) {
-  const q = r * 0.42;
-  return po(
-    'accent',
-    x,
-    y - r,
-    x + q,
-    y - q,
-    x + r,
-    y,
-    x + q,
-    y + q,
-    x,
-    y + r,
-    x - q,
-    y + q,
-    x - r,
-    y,
-    x - q,
-    y - q,
-  );
+/** A raised scute: a rounded hexagonal plate with one growth-ring seam. */
+function scute(x: number, y: number, rx: number, ry: number) {
+  const r = (v: number) => Math.round(v);
+  const pts: number[] = [];
+  let ring = '';
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3;
+    pts.push(r(x + Math.cos(a) * rx), r(y + Math.sin(a) * ry));
+    ring += `${i ? 'L' : 'M'}${r(x + Math.cos(a) * rx * 0.55)} ${r(y + Math.sin(a) * ry * 0.55)}`;
+  }
+  return [sub(po('base', ...pts), 0.5), lw(ring, 0.5)];
 }
 
 const hourshell = form({
@@ -72,71 +61,71 @@ const hourshell = form({
       'legFF',
       1,
       skin,
-      ...leg([44, -50], [52, -32], [50, -14], 15),
-      ...leg([-62, -50], [-74, -32], [-70, -14], 15),
+      ...leg([40, -52], [46, -32], [46, -14], 16),
+      ...leg([-66, -52], [-72, -32], [-72, -14], 16),
     ),
-    px('tail', 'tail1', 1, skin, lf('second', -96, -46, -132, -30, 22, 6)),
+    px('tail', 'tail1', 1, skin, lf('second', -96, -50, -110, -26, 20, 4)),
     px(
       'head',
       'head',
       2,
       skin,
-      pa('second', 'M54 -64C72 -80 84 -100 100 -112L120 -86C104 -72 90 -54 66 -42Z'),
-      el('second', 118, -106, 34, 27, -10),
-      po('extra', 138, -122, 156, -106, 152, -84, 140, -94),
-      lw('M136 -92L122 -92', 0.7),
-      lw('M72 -72L86 -60', 0.6),
-      lw('M80 -86L94 -74', 0.6),
+      pa('second', 'M56 -62C72 -86 84 -114 96 -134L120 -118C104 -96 92 -62 70 -44Z'),
+      el('second', 116, -136, 32, 25, -14),
+      po('extra', 134, -152, 152, -136, 148, -116, 136, -124),
+      lw('M132 -122L118 -122', 0.7),
+      lw('M74 -80L90 -72', 0.6),
+      lw('M82 -100L98 -92', 0.6),
     ),
     px(
       'legs',
       'legFN',
       3,
       skin,
-      ...leg([66, -46], [76, -28], [74, -14], 17),
-      ...leg([-44, -46], [-54, -28], [-50, -14], 17),
+      ...leg([62, -48], [68, -30], [68, -14], 18),
+      ...leg([-46, -48], [-52, -30], [-52, -14], 18),
     ),
     px(
-      'gnomon',
+      'keel',
       'body',
       4,
       { role: 'hook' },
-      pa('base', 'M30 -144C0 -170 -40 -204 -84 -232C-88 -190 -98 -150 -112 -100Z'),
-      sub(lf('accent', 10, -152, -76, -216, 16, 2), 0.4),
-      lw('M-78 -200Q-86 -170 -98 -130', 0.6),
+      pa('base', 'M6 -128C-26 -148 -60 -160 -92 -170C-98 -150 -102 -130 -106 -104Z'),
+      sub(lf('accent', -4, -134, -88, -158, 16, -2), 0.4),
     ),
     px(
       'shell',
       'body',
       5,
       { surface: 'glossy' },
-      pa('base', 'M-124 -44C-126 -118 -66 -154 -12 -154C44 -154 94 -120 90 -44Z'),
-      mk(star(-92, -76, 14)),
-      mk(star(-50, -90, 14)),
-      mk(star(-4, -94, 14)),
-      mk(star(42, -90, 14)),
-      rim(-122, 88, -50, 9, 12),
-      ln('M-14 -156Q-60 -120 -112 -70'),
-      ln('M-14 -156Q-30 -100 -62 -52'),
-      ln('M-14 -156Q-6 -100 6 -52'),
-      ln('M-14 -156Q30 -110 64 -54'),
-      lw('M-108 -104Q-14 -136 78 -100', 0.7),
-      lw('M-120 -72Q-14 -96 86 -72', 0.6),
+      pa('base', 'M-116 -42C-120 -112 -70 -138 -16 -138C40 -138 84 -110 80 -42Z'),
+      ...scute(-72, -110, 24, 15),
+      ...scute(-18, -120, 26, 14),
+      ...scute(36, -108, 22, 14),
+      ...scute(-94, -74, 18, 18),
+      ...scute(-50, -84, 22, 20),
+      ...scute(4, -86, 22, 20),
+      ...scute(50, -76, 18, 18),
+      rim(-114, 80, -48, 9, 10),
+      ln('M-16 -136Q-44 -96 -76 -52'),
+      ln('M-16 -136Q-24 -92 -26 -50'),
+      ln('M-16 -136Q12 -94 30 -50'),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [128, -112],
-      [114, -114],
+      [126, -142],
+      [112, -144],
     ],
-    size: 24,
+    size: 22,
+    lid: 0.25,
     iris: 'extra',
     lidFill: 'second',
   },
-  head: [118, -104],
-  mouth: [140, -92],
-  center: [-16, -100],
+  head: [116, -136],
+  mouth: [144, -122],
+  center: [-16, -86],
   k: 0.82,
   dx: -6,
   motion: motion('breathe', 'slam', 0.3, 0.025),

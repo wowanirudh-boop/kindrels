@@ -37,7 +37,10 @@ function horn(x0: number, y0: number, x1: number, y1: number, rings: number[]) {
     sub(lf('accent', tx, ty, x1 + (x1 - x0) * 0.1, y1 + (y1 - y0) * 0.1, 12, 0), 0.4),
     ...rings.map((t) => {
       const [x, y] = at(t);
-      return lw(`M${Math.round(x - nx)} ${Math.round(y - ny)}Q${Math.round(x + 3)} ${Math.round(y - 2)} ${Math.round(x + nx)} ${Math.round(y + ny)}`, 0.6);
+      return lw(
+        `M${Math.round(x - nx)} ${Math.round(y - ny)}Q${Math.round(x + 3)} ${Math.round(y - 2)} ${Math.round(x + nx)} ${Math.round(y + ny)}`,
+        0.6,
+      );
     }),
   ];
 }
@@ -78,7 +81,10 @@ const hearthorn = form({
         'base',
         'M-104 -126C-102 -156 -64 -164 -16 -158C24 -154 50 -170 72 -146C88 -126 80 -96 54 -88C14 -80 -40 -82 -74 -90C-98 -96 -106 -110 -104 -126Z',
       ),
-      sub(pa('second', 'M-92 -104C-60 -118 0 -116 50 -110C58 -106 56 -100 48 -98C0 -100 -50 -98 -86 -96Z'), 0.4),
+      sub(
+        pa('second', 'M-92 -104C-60 -118 0 -116 50 -110C58 -106 56 -100 48 -98C0 -100 -50 -98 -86 -96Z'),
+        0.4,
+      ),
       lw('M46 -140Q56 -120 52 -106', 0.6),
     ),
     pc(
@@ -94,13 +100,27 @@ const hearthorn = form({
       5,
       { surface: 'fur' },
       ca('base', 40, -128, 92, -176, 23, 19),
-      pa('base', 'M70 -194C84 -220 120 -214 136 -184C148 -164 146 -140 128 -136C108 -134 88 -150 76 -166C68 -176 66 -186 70 -194Z'),
-      mk(pa('second', 'M90 -212C106 -210 122 -196 126 -176C128 -164 122 -154 112 -150L104 -158C110 -170 106 -186 86 -200Z')),
+      pa(
+        'base',
+        'M70 -194C84 -220 120 -214 136 -184C148 -164 146 -140 128 -136C108 -134 88 -150 76 -166C68 -176 66 -186 70 -194Z',
+      ),
+      mk(
+        pa(
+          'second',
+          'M90 -212C106 -210 122 -196 126 -176C128 -164 122 -154 112 -150L104 -158C110 -170 106 -186 86 -200Z',
+        ),
+      ),
       ...muzzle('extra', 134, -150, 17, 14, { nose: 'second', rot: 50 }),
       ln('M106 -144Q116 -140 124 -136'),
     ),
     pc('ear', 'earN', 6, ...earLeaf('base', 'extra', [80, -188], [48, -176], 22, 3)),
-    px('hornN', 'crest', 7, { role: 'hook', surface: 'glossy' }, ...horn(86, -206, -20, -234, [0.2, 0.42, 0.62])),
+    px(
+      'hornN',
+      'crest',
+      7,
+      { role: 'hook', surface: 'glossy' },
+      ...horn(86, -206, -20, -234, [0.2, 0.42, 0.62]),
+    ),
   ],
   eyes: {
     style: 'keen',

@@ -1,8 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
+  ci,
   claws,
-  el,
   feathers,
   form,
   jointLeg,
@@ -24,7 +24,7 @@ const palette = { base: '#BDE6EE', second: '#4F86A8', accent: '#7FD8F5', extra: 
 const r = Math.round;
 type XY = [number, number];
 
-/** A hexagonal ice crystal with one facet seam. */
+/** A hexagonal ice crystal. */
 const hexa = (x: number, y: number, s: number) => {
   const pts: number[] = [];
   for (let i = 0; i < 6; i++)
@@ -32,31 +32,38 @@ const hexa = (x: number, y: number, s: number) => {
   return sub(po('accent', ...pts), 0.45);
 };
 
-/** A row of crystals along the segment a→b, offset to one side by `off`. */
+/** A row of crystals along the segment a→b, offset to its underside by `off`. */
 const crystalRow = (a: XY, b: XY, n: number, s: number, off: number) => {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const l = Math.hypot(dx, dy);
   const out = [];
   for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2);
-    out.push(hexa(r(a[0] + dx * t + (-dy / l) * off), r(a[1] + dy * t + (dx / l) * off), s * (1 - i * 0.08)));
+    const t = (i + 0.5) / n;
+    out.push(hexa(r(a[0] + dx * t + (-dy / l) * off), r(a[1] + dy * t + (dx / l) * off), s * (1 - i * 0.1)));
   }
   return out;
 };
 
-/** A triangular mantis head with mouthparts, a face seam and two antennae. */
+/** A triangular mantis head (wide brow, pointed chin) with navy mouthparts and a face seam. */
 const head = (x: number, y: number, s: number) => [
-  po('base', r(x - 30 * s), r(y - 16 * s), r(x + 34 * s), r(y - 22 * s), r(x + 10 * s), r(y + 22 * s)),
-  sub(
-    po('extra', r(x - 2 * s), r(y + 6 * s), r(x + 18 * s), r(y + 4 * s), r(x + 10 * s), r(y + 24 * s)),
-    0.45,
-  ),
-  lw(
-    `M${r(x - 14 * s)} ${r(y - 4 * s)}Q${r(x + 2 * s)} ${r(y + 2 * s)} ${r(x + 20 * s)} ${r(y - 6 * s)}`,
-    0.6,
-  ),
+  po('base', r(x - 26 * s), r(y - 14 * s), r(x + 30 * s), r(y - 20 * s), r(x + 12 * s), r(y + 22 * s)),
+  sub(po('extra', r(x + 2 * s), r(y + 6 * s), r(x + 20 * s), r(y + 3 * s), r(x + 13 * s), r(y + 24 * s)), 0.45),
+  lw(`M${r(x - 12 * s)} ${r(y - 4 * s)}Q${r(x + 2 * s)} ${r(y + 2 * s)} ${r(x + 20 * s)} ${r(y - 6 * s)}`, 0.6),
 ];
+
+/** The slanted thorax: a thick mesothorax and a long thin prothorax rising to the neck. */
+const thorax = (base: XY, neck: XY, w: number) => [
+  ca('base', base[0] - 14, base[1] + 4, base[0] + 14, base[1] - 8, w * 1.5, w * 1.3),
+  sub(ca('base', base[0] + 6, base[1] - 6, neck[0], neck[1], w, w * 0.8), 0.45),
+  lw(`M${base[0] + 12} ${base[1] - 22}L${base[0] + 22} ${base[1] - 6}`, 0.6),
+];
+
+/** Four short walking legs, knees just above the body, splayed low. */
+const walkers = (fill: 'base' | 'second', legs: [XY, XY, XY][], rad: number) =>
+  legs.flatMap((l) =>
+    jointLeg(fill, l, rad, { knees: true, hook: fill === 'base' ? 'second' : undefined }),
+  );
 
 const hoarsprig = form({
   id: 'hoarsprig',
@@ -70,25 +77,21 @@ const hoarsprig = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg(
+      ...walkers(
         'second',
         [
-          [-26, -86],
-          [-76, -138],
-          [-112, -4],
+          [
+            [-36, -66],
+            [-72, -88],
+            [-96, -4],
+          ],
+          [
+            [-6, -70],
+            [26, -90],
+            [44, -4],
+          ],
         ],
-        7.5,
-        { knees: true },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [-4, -88],
-          [22, -136],
-          [52, -4],
-        ],
-        7.5,
-        { knees: true },
+        7,
       ),
     ),
     px(
@@ -99,57 +102,48 @@ const hoarsprig = form({
       pa(
         'base',
         tube([
-          [-6, -92, 18],
-          [-44, -86, 24],
-          [-78, -104, 20],
-          [-92, -138, 15],
-          [-82, -168, 10],
-          [-66, -176, 7],
+          [-6, -70, 22],
+          [-50, -64, 26],
+          [-92, -72, 22],
+          [-118, -102, 17],
+          [-116, -136, 12],
+          [-104, -150, 8],
         ]),
       ),
-      lw('M-36 -110L-40 -64', 0.6),
-      lw('M-64 -116L-88 -80', 0.6),
-      lw('M-76 -138L-108 -128', 0.6),
+      ci('base', -102, -150, 8.5),
+      lw('M-34 -88L-36 -42', 0.6),
+      lw('M-62 -88L-66 -40', 0.6),
+      lw('M-86 -96L-110 -56', 0.6),
+      lw('M-100 -116L-138 -102', 0.6),
     ),
     px(
       'wing',
       'wingF',
       3,
       {},
-      lf('base', -4, -120, -56, -128, 26, -4),
-      ...feathers('accent', [-36, -124], 160, 200, 3, 26, 12),
-      lw('M-8 -120L-44 -126', 0.6),
+      lf('second', -8, -90, -64, -94, 22, -4),
+      ...feathers('accent', [-44, -92], 170, 196, 3, 26, 12),
     ),
-    pc(
-      'body',
-      'body',
-      4,
-      ca('base', -14, -92, 18, -160, 20, 13),
-      sub(ca('base', 8, -136, 22, -170, 13, 11), 0.45),
-    ),
+    pc('body', 'body', 4, ...thorax([0, -74], [46, -150], 11)),
     pc(
       'legs',
       'legFN',
       5,
-      ...jointLeg(
+      ...walkers(
         'base',
         [
-          [-14, -86],
-          [-50, -146],
-          [-82, -4],
+          [
+            [-24, -62],
+            [-56, -84],
+            [-74, -4],
+          ],
+          [
+            [6, -66],
+            [40, -86],
+            [62, -4],
+          ],
         ],
-        7.8,
-        { knees: true, hook: 'second' },
-      ),
-      ...jointLeg(
-        'base',
-        [
-          [6, -90],
-          [44, -140],
-          [82, -4],
-        ],
-        7.8,
-        { knees: true, hook: 'second' },
+        7.6,
       ),
     ),
     px(
@@ -157,26 +151,26 @@ const hoarsprig = form({
       'armN',
       6,
       { role: 'hook' },
-      ca('base', 20, -164, 38, -128, 12, 11),
-      sub(ca('base', 38, -128, 80, -158, 13, 10), 0.45),
-      ...crystalRow([38, -128], [80, -158], 3, 8.5, 12),
-      sub(ca('base', 80, -158, 50, -144, 9, 7), 0.45),
-      ...claws('second', [[52, -144]], 13, 140, 0.4),
+      ca('base', 40, -138, 58, -104, 10, 10),
+      sub(ca('base', 58, -104, 104, -140, 14, 11), 0.45),
+      ...crystalRow([58, -104], [104, -140], 3, 9, 13),
+      sub(ca('base', 104, -140, 70, -120, 9, 7), 0.45),
+      ...claws('second', [[72, -120]], 13, 160, 0.4),
     ),
-    pc('head', 'head', 7, ...head(36, -194, 1)),
+    pc('head', 'head', 7, ...head(56, -170, 1)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [14, -204],
-      [52, -208],
+      [38, -182],
+      [76, -188],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [36, -194],
-  mouth: [46, -172],
-  center: [-14, -110],
+  head: [56, -170],
+  mouth: [68, -150],
+  center: [-30, -80],
   k: 0.94,
   dx: 4,
   dy: -2,
@@ -185,17 +179,17 @@ const hoarsprig = form({
   hook: 'a mantis nymph whose folded forelegs are edged with hexagonal ice crystals',
 });
 
-/** A faceted crystal scythe from the knee: a long curved blade with a facet seam. */
+/** A faceted crystal scythe from the knee: a curved sickle blade with a facet seam. */
 const scythe = (k: XY, len: number, w: number) => [
   sub(
     pa(
       'accent',
-      `M${k[0] - w / 2} ${k[1]}L${k[0] + w / 2} ${k[1] - 4}Q${k[0] + w * 1.4} ${r(k[1] + len * 0.5)} ${r(k[0] - w * 0.2)} ${k[1] + len}Q${r(k[0] + w * 0.4)} ${r(k[1] + len * 0.5)} ${k[0] - w / 2} ${k[1]}Z`,
+      `M${k[0] - w / 2} ${k[1]}L${k[0] + w / 2} ${k[1] - 4}Q${k[0] + w * 1.5} ${r(k[1] + len * 0.45)} ${r(k[0] - w * 0.4)} ${k[1] + len}Q${r(k[0] + w * 0.4)} ${r(k[1] + len * 0.5)} ${k[0] - w / 2} ${k[1]}Z`,
     ),
     0.5,
   ),
   lw(
-    `M${k[0]} ${k[1] + 2}Q${r(k[0] + w * 0.8)} ${r(k[1] + len * 0.5)} ${r(k[0] - w * 0.05)} ${r(k[1] + len * 0.88)}`,
+    `M${k[0]} ${k[1] + 2}Q${r(k[0] + w * 0.8)} ${r(k[1] + len * 0.5)} ${r(k[0] - w * 0.15)} ${r(k[1] + len * 0.88)}`,
     0.6,
   ),
 ];
@@ -212,107 +206,102 @@ const hoarscythe = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg(
+      ...walkers(
         'second',
         [
-          [-32, -100],
-          [-84, -154],
-          [-124, -4],
+          [
+            [-44, -70],
+            [-86, -94],
+            [-112, -4],
+          ],
+          [
+            [-6, -74],
+            [28, -96],
+            [48, -4],
+          ],
         ],
-        8.2,
-        { knees: true },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [-2, -102],
-          [28, -150],
-          [62, -4],
-        ],
-        8.2,
-        { knees: true },
+        8.6,
       ),
     ),
     px(
-      'tail',
-      'tail1',
+      "tail",
+      "tail1",
       2,
-      { marking: { kind: 'bands', fill: 'second', n: 4, size: 0.13, angle: 74 } },
-      el('base', -70, -104, 76, 28, 10),
-      sub(el('base', -128, -88, 32, 20, 16), 0.45),
+      { marking: { kind: 'bands', fill: 'second', n: 5, size: 0.14, angle: 84 } },
+      pa(
+        'base',
+        tube([
+          [-6, -74, 22],
+          [-60, -66, 28],
+          [-120, -60, 24],
+          [-166, -56, 14],
+          [-180, -55, 10],
+        ]),
+      ),
+      ci('base', -180, -55, 10.5),
     ),
     px(
       'wing',
       'wingF',
       3,
       { role: 'feature' },
-      lf('base', -6, -142, -150, -108, 40, 8),
-      ...feathers('accent', [-70, -116], 168, 196, 4, 74, 18, { shrink: 0.2 }),
-      lw('M-12 -140Q-80 -132 -140 -110', 0.7),
-      lw('M-40 -136L-70 -122', 0.6),
+      lf('base', -4, -96, -172, -74, 40, -6),
+      ...feathers('accent', [-110, -84], 172, 192, 3, 72, 18, { shrink: 0.15 }),
+      lw('M-10 -96Q-90 -94 -160 -76', 0.7),
+      lw('M-40 -106L-80 -92', 0.6),
     ),
-    pc(
-      'body',
-      'body',
-      4,
-      ca('base', -16, -104, 22, -186, 22, 14),
-      sub(ca('base', 8, -150, 26, -190, 15, 12), 0.45),
-    ),
+    pc('body', 'body', 4, ...thorax([0, -80], [52, -176], 12)),
     pc(
       'legs',
       'legFN',
       5,
-      ...jointLeg(
+      ...walkers(
         'base',
         [
-          [-16, -98],
-          [-56, -162],
-          [-92, -4],
+          [
+            [-30, -66],
+            [-68, -92],
+            [-90, -4],
+          ],
+          [
+            [8, -70],
+            [46, -94],
+            [72, -4],
+          ],
         ],
         8.6,
-        { knees: true, hook: 'second' },
-      ),
-      ...jointLeg(
-        'base',
-        [
-          [8, -102],
-          [52, -156],
-          [96, -4],
-        ],
-        8.6,
-        { knees: true, hook: 'second' },
       ),
     ),
     px(
-      'arm',
-      'armN',
+      "arm",
+      "armN",
       6,
-      { role: 'hook' },
-      ca('base', 22, -186, 42, -146, 14, 13),
-      sub(ca('base', 42, -146, 92, -178, 15, 12), 0.45),
-      ...crystalRow([42, -146], [92, -178], 3, 9.5, 14),
-      ...scythe([96, -178], 104, 26),
+      { role: "hook" },
+      ca("base", 46, -160, 66, -126, 12, 12),
+      sub(ca('base', 66, -126, 112, -190, 16, 12), 0.45),
+      ...crystalRow([66, -126], [112, -190], 3, 10, 15),
+      ...scythe([114, -192], 92, 24),
     ),
-    pc('head', 'head', 7, ...head(42, -220, 1.15)),
+    pc('head', 'head', 7, ...head(62, -198, 1.1)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [17, -232],
-      [61, -237],
+      [42, -212],
+      [86, -218],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   },
-  head: [42, -220],
-  mouth: [54, -196],
-  center: [-20, -120],
-  k: 0.8,
-  dx: 10,
+  head: [62, -198],
+  mouth: [76, -174],
+  center: [-40, -84],
+  k: 0.73,
+  dx: 12,
   dy: -2,
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
-  hook: 'crystal-edged forelegs ending in long faceted ice scythes',
+  hook: 'crystal-edged forelegs raised to strike, ending in long faceted ice scythes',
 });
 
 export default {

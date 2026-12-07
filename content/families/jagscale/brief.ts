@@ -80,7 +80,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: an orange fire lizard with a flame on its tail; a rock-armoured tank dinosaur; a sea serpent.',
     'Jagsurge keeps four sprawling legs and a lizard head: never a fish or an eel.',
   ],
-  nameNotes: 'Jag (a sharp point) + scale; bastion (a fortress wall); surge (a sea swell, an electric surge).',
+  nameNotes:
+    'Jag (a sharp point) + scale; bastion (a fortress wall); surge (a sea swell, an electric surge).',
   alternates: ['Ringjag', 'Girdlet'],
   lore: 'Dune scouts say a Jagscale biting its own tail is a ring no hawk can open.',
 };

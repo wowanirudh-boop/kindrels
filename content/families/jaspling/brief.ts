@@ -44,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a chubby four-legged drakelet with a half-open frill, stubby wings and small back plates',
+      change:
+        'base: a chubby four-legged drakelet with a half-open frill, stubby wings and small back plates',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
     {
@@ -55,7 +56,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dragon'],
-      change: 'a long raised neck with the frill flared wide, great banded membrane wings spread high, a heavy jaw',
+      change:
+        'a long raised neck with the frill flared wide, great banded membrane wings spread high, a heavy jaw',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
     {

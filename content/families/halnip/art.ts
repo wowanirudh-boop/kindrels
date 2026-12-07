@@ -226,56 +226,15 @@ const halnip = form({
   hook: 'a cluster of white salt cubes growing on a coral-rose crab carapace',
 });
 
-/** A crenellated salt keep grown from the crust: tapering block, merlons, course seams. */
-function tower(x: number, base: number, top: number, w0: number, w1: number) {
-  const m = r(w1 / 3);
-  return [
-    po(
-      'accent',
-      x - w0,
-      base,
-      x - w1,
-      top + 14,
-      x - w1 - 7,
-      top + 14,
-      x - w1 - 7,
-      top - 8,
-      x - w1 + m,
-      top - 8,
-      x - w1 + m,
-      top + 4,
-      x - r(m / 2),
-      top + 4,
-      x - r(m / 2),
-      top - 8,
-      x + r(m / 2),
-      top - 8,
-      x + r(m / 2),
-      top + 4,
-      x + w1 - m,
-      top + 4,
-      x + w1 - m,
-      top - 8,
-      x + w1 + 7,
-      top - 8,
-      x + w1 + 7,
-      top + 14,
-      x + w1,
-      top + 14,
-      x + w0,
-      base,
-    ),
-    lw(`M${x - w1 - 5} ${top + 14}L${x + w1 + 5} ${top + 14}`, 0.8),
-    lw(
-      `M${x - r((w0 + w1) / 2)} ${r((base + top) / 2 + 8)}L${x + r((w0 + w1) / 2)} ${r((base + top) / 2 + 8)}`,
-      0.7,
-    ),
-    lw(
-      `M${x - 8} ${top + 16}L${x - 6} ${r((base + top) / 2 + 8)}M${x + 12} ${r((base + top) / 2 + 8)}L${x + 14} ${base}`,
-      0.6,
-    ),
-  ];
-}
+/** A spire of stacked salt cubes grown out of the crust, highest at the centre-rear. */
+const spire = () => [
+  ...cube(-22, -202, 22),
+  ...cube(-40, -168, 27),
+  ...cube(4, -168, 23),
+  ...cube(-62, -132, 20),
+  ...cube(-18, -138, 27),
+  ...cube(26, -138, 17),
+];
 
 const halkeep = form({
   id: 'halkeep',
@@ -318,8 +277,7 @@ const halkeep = form({
     ...carapace(
       78,
       62,
-      px('salt', 'body', 3, { surface: 'stone', role: 'hook' }, ...tower(-14, -116, -220, 34, 26)),
-      [px('crust', 'body', 4.5, { surface: 'stone' }, ...cube(-56, -124, 20), ...cube(-28, -128, 16))],
+      px('salt', 'body', 4.5, { surface: 'stone', role: 'hook' }, ...spire()),
     ),
     pc('head', 'head', 5, ...stalks(36, -124, 1.2), ...mouth(66, -80, 1.05)),
     pc(
@@ -375,7 +333,7 @@ const halkeep = form({
   dx: -12,
   motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a crenellated salt tower grown on the carapace like a small fort, with salt-studded claws',
+  hook: 'a tall spire of stacked salt cubes grown on the carapace like a small fort, with salt-studded claws',
 });
 
 export default {

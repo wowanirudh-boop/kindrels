@@ -1,9 +1,26 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, earLeaf, el, form, lf, limb, ln, lw, mk, motion, muzzle, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  earLeaf,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  mk,
+  motion,
+  muzzle,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'humdrom';
 type XY = [number, number];
-type S = 'base' | 'second' | 'accent' | 'extra';
 /** Dusty rose coat, cream orb and muzzle, violet rings, dark mauve hooves. */
 const palette = { base: '#D59AAE', second: '#F6E6D8', accent: '#8E5BB5', extra: '#6E4B5C' };
 
@@ -18,13 +35,17 @@ const orb = (x: number, y: number, rr: number, rings = 2, core = true) => {
   const out = [ci('base', x, y, rr), mk(ci('second', x + rr * 0.06, y - rr * 0.04, rr * 0.84))];
   for (let i = 0; i < rings; i++) {
     const o = rr * (0.64 - i * 0.3);
-    out.push(mk(ci('accent', x + rr * 0.06, y - rr * 0.04, o)), ...(o > 14 && core ? [mk(ci('second', x + rr * 0.06, y - rr * 0.04, o - 6))] : []));
+    out.push(
+      mk(ci('accent', x + rr * 0.06, y - rr * 0.04, o)),
+      ...(o > 14 && core ? [mk(ci('second', x + rr * 0.06, y - rr * 0.04, o - 6))] : []),
+    );
   }
   return out;
 };
 
 /** A camel-giraffid head: two ossicone knobs, skull and a cream muzzle with nostril and smile. */
-const ear = (x: number, y: number, s: number) => earLeaf('base', 'second', [x - 18 * s, y - 8 * s], [x - 48 * s, y - 16 * s], 22 * s, 2);
+const ear = (x: number, y: number, s: number) =>
+  earLeaf('base', 'second', [x - 18 * s, y - 8 * s], [x - 48 * s, y - 16 * s], 22 * s, 2);
 
 function head(x: number, y: number, s: number, knobs = true) {
   const out = [
@@ -50,11 +71,29 @@ const humdrom = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([12, -84], [16, -46], [12, -16], 11, 7.5), ...leg([-62, -86], [-72, -46], [-64, -16], 14, 7.5)),
-    pc('tail', 'tail1', 2, ca('base', -64, -104, -80, -80, 6, 5.5), sub(tuft('extra', [-80, -84], [-86, -60], 3, 14), 0.45)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([12, -84], [16, -46], [12, -16], 11, 7.5),
+      ...leg([-62, -86], [-72, -46], [-64, -16], 14, 7.5),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -64, -104, -80, -80, 6, 5.5),
+      sub(tuft('extra', [-80, -84], [-86, -60], 3, 14), 0.45),
+    ),
     px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-20, -118, 34)),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -16, -92, 54, 30, -3)),
-    pc('legs', 'legFN', 5, ...leg([28, -82], [34, -44], [30, -16], 12, 8), ...leg([-44, -84], [-56, -44], [-46, -16], 15, 8)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([28, -82], [34, -44], [30, -16], 12, 8),
+      ...leg([-44, -84], [-56, -44], [-46, -16], 15, 8),
+    ),
     pc('neck', 'head', 6, ca('base', 22, -96, 50, -150, 20, 15)),
     pc('ear', 'earN', 7, ...ear(62, -166, 1)),
     px('head', 'head', 8, {}, ...head(62, -166, 1)),
@@ -79,7 +118,10 @@ const humdrom = form({
 });
 
 /** A round crest lobe: a violet disc with a cream core (a small ring). */
-const lobe = (x: number, y: number, rr: number) => [ci('accent', x, y, rr), sub(ci('second', x, y, rr * 0.5), 0.4)];
+const lobe = (x: number, y: number, rr: number) => [
+  ci('accent', x, y, rr),
+  sub(ci('second', x, y, rr * 0.5), 0.4),
+];
 
 const humseer = form({
   id: 'humseer',
@@ -89,27 +131,60 @@ const humseer = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([18, -118], [22, -64], [18, -16], 13, 9.5), ...leg([-62, -120], [-74, -64], [-64, -16], 16, 9.5)),
-    pc('tail', 'tail1', 2, ca('base', -68, -140, -86, -112, 7.5, 7), sub(tuft('extra', [-86, -116], [-92, -88], 3, 16), 0.45)),
-    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-48, -152, 32, 1, false), ...orb(4, -160, 35, 1)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([18, -118], [22, -64], [18, -16], 13, 9.5),
+      ...leg([-62, -120], [-74, -64], [-64, -16], 16, 9.5),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -68, -140, -86, -112, 7.5, 7),
+      sub(tuft('extra', [-86, -116], [-92, -88], 3, 16), 0.45),
+    ),
+    px(
+      'hump',
+      'crest',
+      3,
+      { role: 'hook', surface: 'glossy' },
+      ...orb(-48, -152, 32, 1, false),
+      ...orb(4, -160, 35, 1),
+    ),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -18, -126, 60, 32, -3)),
-    pc('legs', 'legFN', 5, ...leg([30, -116], [38, -64], [32, -16], 14, 9), ...leg([-44, -118], [-58, -64], [-46, -16], 17, 9)),
-    pc('neck', 'head', 6, ca('base', 26, -128, 64, -238, 23, 16), lw('M42 -152Q50 -186 58 -214', 0.6)),
-    pc('ear', 'earN', 7, ...ear(80, -252, 1.1)),
-    px('crestH', 'head', 8, { role: 'feature' }, ...lobe(61, -286, 13), ...lobe(76, -294, 16), ...lobe(92, -288, 13)),
-    px('head', 'head', 9, {}, ...head(80, -252, 1.1, false)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([30, -116], [38, -64], [32, -16], 14, 9),
+      ...leg([-44, -118], [-58, -64], [-46, -16], 17, 9),
+    ),
+    pc('neck', 'head', 6, ca('base', 26, -128, 62, -228, 23, 17), lw('M42 -152Q50 -186 58 -214', 0.6)),
+    pc('ear', 'earN', 7, ...ear(80, -244, 1.3)),
+    px(
+      'crestH',
+      'head',
+      8,
+      { role: 'feature' },
+      ...lobe(60, -280, 13),
+      ...lobe(76, -290, 16),
+      ...lobe(92, -282, 13),
+    ),
+    px('head', 'head', 9, {}, ...head(80, -244, 1.3, false)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [80, -258],
-      [95, -256],
+      [82, -252],
+      [100, -250],
     ],
-    size: 24,
+    size: 27,
     iris: 'accent',
   },
-  head: [80, -252],
-  mouth: [112, -232],
+  head: [80, -244],
+  mouth: [116, -222],
   center: [-18, -126],
   motion: motion('sway', 'strike', 0.25, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
@@ -133,8 +208,20 @@ const humspire = form({
   palette: spirePal,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([18, -110], [24, -60], [18, -16], 14, 9), ...leg([-64, -112], [-78, -60], [-66, -16], 17, 9)),
-    pc('tail', 'tail1', 2, ca('base', -72, -126, -102, -96, 8, 6.5), sub(lf('extra', -96, -102, -124, -80, 18, 4), 0.45)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([18, -110], [24, -60], [18, -16], 14, 9),
+      ...leg([-64, -112], [-78, -60], [-66, -16], 17, 9),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -72, -126, -102, -96, 8, 6.5),
+      sub(lf('extra', -96, -102, -124, -80, 18, 4), 0.45),
+    ),
     px(
       'hump',
       'crest',
@@ -148,7 +235,13 @@ const humspire = form({
       ...orb(-24, -142, 38, 1),
     ),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -20, -118, 64, 34, -3)),
-    pc('legs', 'legFN', 5, ...leg([32, -108], [44, -60], [36, -16], 15, 9.5), ...leg([-46, -110], [-62, -60], [-48, -16], 18, 9.5)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([32, -108], [44, -60], [36, -16], 15, 9.5),
+      ...leg([-46, -110], [-62, -60], [-48, -16], 18, 9.5),
+    ),
     px(
       'neck',
       'head',

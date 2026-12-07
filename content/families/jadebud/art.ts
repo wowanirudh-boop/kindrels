@@ -5,6 +5,11 @@ const family = 'jadebud';
 /** Jade stems, dark rib grooves and roots, pale moon-gold star areoles and bloom, a gold heart. */
 const palette = { base: '#6FA36A', second: '#3E6A45', accent: '#FFF0B0', extra: '#F2B23A' };
 const skin = { surface: 'glossy' } as const;
+/** Dark rib grooves as vertical stripes. */
+const ribbed = {
+  surface: 'glossy',
+  marking: { kind: 'stripes', fill: 'second', n: 3, size: 0.11, angle: 0 },
+} as const;
 const mo = motion('sway', 'strike', 0.35, 0.03);
 const r = Math.round;
 type S = 'base' | 'second' | 'accent' | 'extra';
@@ -73,7 +78,7 @@ const jadebud = form({
       ...rootLeg([-14, -56], [-26, -30], -24, 11),
       ...rootLeg([16, -56], [28, -30], 30, 11),
     ),
-    px('body', 'body', 2, skin, ca('base', 2, -54, 2, -104, 30, 32), ...ribs(2, -78, 30, 34, 2)),
+    px('body', 'body', 2, ribbed, ca('base', 2, -54, 2, -104, 30, 32), ...ribs(2, -78, 30, 34, 2)),
     px('armN', 'armN', 3, skin, ...cArm([28, -86], [62, -90], [66, -120], 13)),
     px(
       'head',
@@ -137,7 +142,14 @@ function column(t: number, top: Prim[], stars: XY[], crown: Prim[] = []) {
       ...rootLeg([-16, -40], [-28, -20], -26, 12),
       ...rootLeg([18, -40], [30, -20], 34, 12),
     ),
-    px('body', 'body', 2, skin, ca('base', 2, -40, 2, -170, 34 + t, 36 + t), ...ribs(2, -105, 34 + t, 70, 3)),
+    px(
+      'body',
+      'body',
+      2,
+      ribbed,
+      ca('base', 2, -40, 2, -170, 34 + t, 36 + t),
+      ...ribs(2, -105, 34 + t, 70, 3),
+    ),
     px('armN', 'armN', 3, skin, ...cArm([28, -118], [72 + t, -120], [80 + t, -186], 18 + t / 2)),
     px(
       'head',
@@ -340,8 +352,8 @@ const jadewraith = form({
       'head',
       5,
       { role: 'hook' },
-      wisp(-22, -230, -2.3, 50, -1.2, 6.5),
-      wisp(2, -234, -1.9, 46, -1.1, 6.5),
+      wisp(-24, -226, -2.8, 48, 0.9, 7),
+      wisp(0, -234, -2.4, 48, -0.9, 7),
       wisp(-44, -194, 3.4, 42, 1.0, 6.5),
       wisp(-30, -108, 3.0, 40, -1.0, 6.5),
     ),

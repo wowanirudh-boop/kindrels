@@ -30,7 +30,11 @@ export const brief: FamilyBrief = {
     dragon: 'two swept horns and triangular violet plates along the neck and the hump',
   },
   hook: 'a pale orb hump ringed with concentric violet circles',
-  anchors: ['dusty rose coat with a cream muzzle and belly', 'calm half-closed eyes', 'two-toed dark hooves and knobbed knees'],
+  anchors: [
+    'dusty rose coat with a cream muzzle and belly',
+    'calm half-closed eyes',
+    'two-toed dark hooves and knobbed knees',
+  ],
   eyes: 'sleepy (half-closed, calm), two, violet irises; a short smile line',
   stages: [
     {

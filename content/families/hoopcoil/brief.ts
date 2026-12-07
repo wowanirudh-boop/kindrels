@@ -25,7 +25,11 @@ export const brief: FamilyBrief = {
     light: 'gold keels radiating round a pale ring like star points',
   },
   hook: 'the segmented body curled into a hoop',
-  anchors: ['glossy plum segments with amber rear bands', 'amber leg pairs', 'a round head with short clubbed antennae'],
+  anchors: [
+    'glossy plum segments with amber rear bands',
+    'amber leg pairs',
+    'a round head with short clubbed antennae',
+  ],
   eyes: 'bead, two, small and dark on the head front; mandibles under them',
   stages: [
     {
@@ -58,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['light'],
-      change: 'pale segments; the body closes into a full upright hoop whose keels glow gold and end in star points',
+      change:
+        'pale segments; the body closes into a full upright hoop whose keels glow gold and end in star points',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-01): Hoopcoil levelled up at night within sight of the Starwell observatory lamps.',

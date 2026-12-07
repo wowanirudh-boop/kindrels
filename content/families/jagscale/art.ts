@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, limb, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'jagscale';
 type XY = [number, number];
@@ -10,7 +27,18 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A sprawling clawed leg: upper arm out to the elbow, forearm down to a splayed paw. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, fill: 'base' | 'second' = 'base') =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.75, fill, foot: 'paw', footLen: t * 2.4, toes: 3, claws: 'extra' });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.75,
+    fill,
+    foot: 'paw',
+    footLen: t * 2.4,
+    toes: 3,
+    claws: 'extra',
+  });
 
 /** A rock spike as a sub-part: base from a to b, tip at c. */
 const spike = (a: XY, b: XY, c: XY, fill: 'accent' | 'extra' = 'accent') =>
@@ -23,7 +51,21 @@ const spike = (a: XY, b: XY, c: XY, fill: 'accent' | 'extra' = 'accent') =>
 function ringTail(pts: T[], rings: number[], side: 1 | -1, sp: number) {
   const [ex, ey] = pts[pts.length - 1] as T;
   const [px0, py0] = pts[pts.length - 2] as T;
-  const out = [pa('base', tube(pts)), sub(lf('accent', ex - (ex - px0) * 0.3, ey - (ey - py0) * 0.3, ex + (ex - px0) * 0.7, ey + (ey - py0) * 0.7, 15, 0), 0.45)];
+  const out = [
+    pa('base', tube(pts)),
+    sub(
+      lf(
+        'accent',
+        ex - (ex - px0) * 0.3,
+        ey - (ey - py0) * 0.3,
+        ex + (ex - px0) * 0.7,
+        ey + (ey - py0) * 0.7,
+        15,
+        0,
+      ),
+      0.45,
+    ),
+  ];
   for (const i of rings) {
     const [x, y, r] = pts[i] as T;
     const a = pts[Math.max(0, i - 1)] as T;
@@ -52,7 +94,13 @@ const head = (x: number, y: number, s: number) => [
     'base',
     `M${x - 36 * s} ${y - 4 * s}C${x - 34 * s} ${y - 32 * s} ${x + 4 * s} ${y - 36 * s} ${x + 20 * s} ${y - 20 * s}C${x + 32 * s} ${y - 12 * s} ${x + 46 * s} ${y - 6 * s} ${x + 44 * s} ${y + 6 * s}C${x + 42 * s} ${y + 14 * s} ${x + 32 * s} ${y + 16 * s} ${x + 22 * s} ${y + 16 * s}C${x} ${y + 24 * s} ${x - 30 * s} ${y + 20 * s} ${x - 36 * s} ${y - 4 * s}Z`,
   ),
-  sub(pa('second', `M${x - 26 * s} ${y + 12 * s}Q${x + 6 * s} ${y + 8 * s} ${x + 30 * s} ${y + 10 * s}Q${x + 14 * s} ${y + 22 * s} ${x - 10 * s} ${y + 20 * s}Z`), 0.45),
+  sub(
+    pa(
+      'second',
+      `M${x - 26 * s} ${y + 12 * s}Q${x + 6 * s} ${y + 8 * s} ${x + 30 * s} ${y + 10 * s}Q${x + 14 * s} ${y + 22 * s} ${x - 10 * s} ${y + 20 * s}Z`,
+    ),
+    0.45,
+  ),
   ln(`M${x - 6 * s} ${y + 6 * s}Q${x + 18 * s} ${y + 9 * s} ${x + 40 * s} ${y + 3 * s}`),
 ];
 
@@ -64,7 +112,13 @@ const jagscale = form({
   palette,
   surface: 'matte',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([26, -50], [48, -42], [50, -12], 12), ...leg([-50, -50], [-72, -40], [-68, -12], 12)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([26, -50], [48, -42], [50, -12], 12),
+      ...leg([-50, -50], [-72, -40], [-68, -12], 12),
+    ),
     px(
       'tail',
       'tail1',
@@ -96,7 +150,13 @@ const jagscale = form({
       lw('M-30 -60Q-28 -46 -32 -34', 0.6),
       lw('M2 -62Q4 -48 0 -34', 0.6),
     ),
-    pc('legs', 'legFN', 4, ...leg([22, -44], [46, -34], [52, -10], 12), ...leg([-42, -44], [-66, -32], [-56, -10], 13)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([22, -44], [46, -34], [52, -10], 12),
+      ...leg([-42, -44], [-66, -32], [-56, -10], 13),
+    ),
     px(
       'head',
       'head',
@@ -131,8 +191,38 @@ const jagscale = form({
 
 /** A bevelled iron shield plate on the back: a dark iron rim, a raised steel face and a rock stud. */
 const plate = (x: number, y: number, w: number, h: number, stud = true) => [
-  sub(po('extra', x - w / 2, y + 8, x - w / 2 + 4, y - h * 0.6, x - 4, y - h, x + w / 2 - 6, y - h * 0.7, x + w / 2, y + 8), 0.5),
-  sub(po('base', x - w / 2 + 8, y + 4, x - w / 2 + 10, y - h * 0.5, x - 3, y - h + 9, x + w / 2 - 11, y - h * 0.6, x + w / 2 - 8, y + 4), 0.45),
+  sub(
+    po(
+      'extra',
+      x - w / 2,
+      y + 8,
+      x - w / 2 + 4,
+      y - h * 0.6,
+      x - 4,
+      y - h,
+      x + w / 2 - 6,
+      y - h * 0.7,
+      x + w / 2,
+      y + 8,
+    ),
+    0.5,
+  ),
+  sub(
+    po(
+      'base',
+      x - w / 2 + 8,
+      y + 4,
+      x - w / 2 + 10,
+      y - h * 0.5,
+      x - 3,
+      y - h + 9,
+      x + w / 2 - 11,
+      y - h * 0.6,
+      x + w / 2 - 8,
+      y + 4,
+    ),
+    0.45,
+  ),
   ...(stud ? [spike([x - 12, y - h + 4], [x + 6, y - h * 0.86 + 2], [x - 12, y - h - 14])] : []),
 ];
 
@@ -144,7 +234,13 @@ const jagbastion = form({
   palette,
   surface: 'matte',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -80], [56, -52], [58, -14], 21), ...leg([-56, -82], [-82, -54], [-78, -14], 22)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -80], [56, -52], [58, -14], 21),
+      ...leg([-56, -82], [-82, -54], [-78, -14], 22),
+    ),
     px(
       'tail',
       'tail1',
@@ -172,8 +268,22 @@ const jagbastion = form({
       el('base', -10, -88, 72, 44, -3),
       lw('M-14 -96Q-12 -72 -16 -48', 0.6),
     ),
-    px('plates', 'crest', 4, { role: 'feature', surface: 'metal' }, ...plate(-56, -116, 50, 40), ...plate(-12, -126, 54, 46), ...plate(32, -120, 46, 38, false)),
-    pc('legs', 'legFN', 5, ...leg([28, -72], [52, -44], [56, -12], 24), ...leg([-46, -74], [-74, -46], [-62, -12], 26)),
+    px(
+      'plates',
+      'crest',
+      4,
+      { role: 'feature', surface: 'metal' },
+      ...plate(-56, -116, 50, 40),
+      ...plate(-12, -126, 54, 46),
+      ...plate(32, -120, 46, 38, false),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([28, -72], [52, -44], [56, -12], 24),
+      ...leg([-46, -74], [-74, -46], [-62, -12], 26),
+    ),
     px(
       'head',
       'head',
@@ -233,10 +343,42 @@ const zigTip = (pts: XY[], i: number, h: number): XY => {
 
 /** A yellow spark: a small four-point star. */
 const spark = (x: number, y: number, r: number) =>
-  sub(po('accent', x, y - r, x + r * 0.3, y - r * 0.3, x + r, y, x + r * 0.3, y + r * 0.3, x, y + r, x - r * 0.3, y + r * 0.3, x - r, y, x - r * 0.3, y - r * 0.3), 0.4);
+  sub(
+    po(
+      'accent',
+      x,
+      y - r,
+      x + r * 0.3,
+      y - r * 0.3,
+      x + r,
+      y,
+      x + r * 0.3,
+      y + r * 0.3,
+      x,
+      y + r,
+      x - r * 0.3,
+      y + r * 0.3,
+      x - r,
+      y,
+      x - r * 0.3,
+      y - r * 0.3,
+    ),
+    0.4,
+  );
 
 const swimLeg = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.85, fill: 'base', foot: 'sole', footLen: t * 2.6, toes: 0, claws: 'extra' });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.85,
+    fill: 'base',
+    foot: 'sole',
+    footLen: t * 2.6,
+    toes: 0,
+    claws: 'extra',
+  });
 
 const surgeSpine: XY[] = [
   [-130, -58],
@@ -257,15 +399,21 @@ const jagsurge = form({
   palette: surgePal,
   surface: 'glossy',
   pieces: [
-    pc('legsF', 'legFF', 1, ...swimLeg([30, -52], [60, -46], [70, -24], 15), ...swimLeg([-54, -50], [-84, -40], [-84, -12], 15)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...swimLeg([30, -52], [60, -46], [70, -24], 15),
+      ...swimLeg([-54, -50], [-84, -40], [-84, -12], 15),
+    ),
     px(
       'crest',
       'crest',
       2,
       { role: 'hook' },
-      zigCrest(surgeSpine, 34, 16),
-      spark(...zigTip(surgeSpine, 2, 30), 11),
-      spark(...zigTip(surgeSpine, 4, 30), 11),
+      zigCrest(surgeSpine, 38, 16),
+      spark(...zigTip(surgeSpine, 2, 34), 11),
+      spark(...zigTip(surgeSpine, 4, 34), 11),
     ),
     px(
       'tail',
@@ -292,7 +440,13 @@ const jagsurge = form({
       lw('M-32 -62Q-30 -48 -34 -32', 0.6),
       lw('M0 -64Q2 -48 -2 -32', 0.6),
     ),
-    pc('legs', 'legFN', 5, ...swimLeg([22, -46], [52, -60], [80, -54], 15), ...swimLeg([-46, -44], [-76, -30], [-66, -10], 16)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...swimLeg([22, -46], [52, -60], [80, -54], 15),
+      ...swimLeg([-46, -44], [-76, -30], [-66, -10], 16),
+    ),
     px(
       'head',
       'head',
@@ -300,7 +454,12 @@ const jagsurge = form({
       { surface: 'glossy' },
       ca('base', 26, -56, 60, -80, 24, 20),
       pa('base', 'M54 -76C54 -104 96 -112 116 -96C130 -84 126 -60 104 -58C82 -56 56 -60 54 -76Z'),
-      mk(pa('second', 'M58 -88C66 -108 100 -112 116 -98C106 -98 100 -94 92 -98C86 -92 78 -96 72 -90C66 -94 62 -88 58 -88Z')),
+      mk(
+        pa(
+          'second',
+          'M58 -88C66 -108 100 -112 116 -98C106 -98 100 -94 92 -98C86 -92 78 -96 72 -90C66 -94 62 -88 58 -88Z',
+        ),
+      ),
       mk(el('second', 122, -80, 7, 10, 0)),
       sub(pa('second', 'M68 -64Q96 -68 120 -68Q110 -56 92 -54Q76 -54 68 -64Z'), 0.45),
       ln('M84 -66Q104 -66 122 -70'),
