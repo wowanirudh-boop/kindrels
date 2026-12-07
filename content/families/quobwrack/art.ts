@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'quobwrack';
 /** Sea-grass green frond rims, a light translucent green inside, olive-gold bladders, umber holdfast. */
@@ -60,10 +60,10 @@ function frond(pts: XY[], w0: number, w1: number, blad: number[] = [], bs = 10, 
   const end = c[c.length - 1] as (typeof c)[number];
   const lobe = (da: number) => {
     const a = Math.atan2(end.d[1], end.d[0]) + (da * Math.PI) / 180;
-    const l = w1 * 1.7;
-    return ca('base', end.p[0], end.p[1], r(end.p[0] + Math.cos(a) * l), r(end.p[1] + Math.sin(a) * l), w1 * 0.75, w1 * 0.7);
+    const l = w1 * 2.4;
+    return lf('base', r(end.p[0] - end.d[0] * w1), r(end.p[1] - end.d[1] * w1), r(end.p[0] + Math.cos(a) * l), r(end.p[1] + Math.sin(a) * l), w1 * 1.3, da > 0 ? -3 : 3);
   };
-  const out: Prim[] = [pa('base', ribbon(pts, hw)), lobe(34), lobe(-34)];
+  const out: Prim[] = [pa('base', ribbon(pts, hw)), lobe(24), lobe(-24)];
   if (inner) out.push(glow(ribbon(pts, (t) => Math.max(5, hw(t) * 0.5))));
   out.push(lw(`M${pts.map(([x, y]) => `${x} ${y}`).join('L')}`, 0.6));
   for (const f of blad) {
@@ -188,9 +188,9 @@ const quobwrack = form({
         ],
         9,
         44,
-        0.66,
+        0.74,
       ),
-      ln('M14 -124Q22 -118 32 -124'),
+      ln('M14 -130Q22 -124 32 -130'),
     ),
     px(
       'arm',
@@ -331,9 +331,9 @@ const quobtangle = form({
         ],
         10,
         40,
-        0.72,
+        0.78,
       ),
-      ln('M20 -168Q28 -162 38 -168'),
+      ln('M22 -158Q30 -152 40 -158'),
     ),
     px(
       'arm',
@@ -357,13 +357,13 @@ const quobtangle = form({
   eyes: {
     style: 'keen',
     at: [
-      [8, -190],
-      [32, -192],
+      [10, -180],
+      [34, -182],
     ],
     size: 24,
   },
-  head: [16, -188],
-  mouth: [30, -166],
+  head: [18, -178],
+  mouth: [32, -156],
   center: [0, -120],
   k: 0.89,
   dx: 6,
