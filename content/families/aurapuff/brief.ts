@@ -30,7 +30,7 @@ export const brief: FamilyBrief = {
   motion: 'hovers with a slow fin flutter and bob; pounces with a flash',
   typeLogic:
     'Light: it stores sunlight in its skin and flashes it when it puffs up, so the cream spines stand out like radial sun rays around a gold disc.',
-  palette: { base: '#F2C14E', second: '#FFF1CC', accent: '#EE7A3C', extra: '#B87A1C' },
+  palette: { base: '#F2C14E', second: '#FFF8E4', accent: '#EE7A3C', extra: '#B87A1C' },
   typeCueSlot: 'second',
   shapeCues: { light: 'a gold disc ringed by radial cream sun-ray spines, long and short alternating' },
   hook: 'the ring of radial sun-ray spines around the inflated round body',
