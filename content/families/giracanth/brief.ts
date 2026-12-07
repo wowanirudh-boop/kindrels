@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('grazacia'),
+  familyId: familyId('giracanth'),
   version: 1,
   concept:
     'The ancient giant of the savanna steppe: a towering longneck with bark-ridged neck and legs whose branching horns carry a wide, flat-topped acacia canopy in bloom.',
@@ -19,20 +19,20 @@ export const brief: FamilyBrief = {
   palette: { base: '#7E9A52', second: '#F1E6C4', accent: '#8C7A3E', extra: '#F4C83A' },
   typeCueSlot: 'base',
   shapeCues: {
-    grass: 'a flat-topped leafy canopy of leaf ovals with yellow blossom, sage-green hide',
+    grass: 'layered flat leafy canopy tiers with yellow puffball blossom, sage-green hide',
     normal: 'plain rounded body and soft wedge head of a grazer',
   },
-  hook: 'a wide flat-topped acacia canopy carried on branching ossicone horns',
+  hook: 'gnarled forking acacia branches growing from its horns into a broad flat canopy in three tiers, wider than its body',
   anchors: [
-    'bark-ridged long neck and legs',
-    'hide patched like dry ground',
-    'cream muzzle and belly, ochre bark hooves and horns',
+    'bark-ridged long neck with a mane of dry grass',
+    'ochre cracked-earth plates on the hide',
+    'long jointed legs on ochre hooves; cream muzzle and belly',
   ],
   eyes: 'gentle, two, soft lower lid with acacia-yellow irises; a long cream muzzle',
   stages: [
     {
-      formId: formId('grazacia'),
-      name: 'Grazacia',
+      formId: formId('giracanth'),
+      name: 'Giracanth',
       stage: 1,
       cls: 'xl',
       scale: 1,
@@ -46,7 +46,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a quadruped with a plant bulb on its back (nothing grows from the back here); a long-necked sauropod with fruit at its neck; a two-headed giraffe.',
     'The canopy grows from the horns, above the head, so it reads as a crown, not a load.',
   ],
-  nameNotes: 'Slot sw-leg-02. Graze + acacia. Legendary: no shared family sound needed.',
-  alternates: ['Gracacia', 'Giracanth'],
+  nameNotes:
+    'Slot sw-leg-02. Giraffe + acacia + -anth (flower). Renamed from Grazacia, whose first syllable matched Gravebat in the same region. Legendary: no shared family sound needed.',
+  alternates: ['Grazacia', 'Gracacia'],
   lore: 'Herds of the steppe rest only in its shade, and it never stands still where the rains will not follow.',
 };

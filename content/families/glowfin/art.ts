@@ -112,7 +112,7 @@ const glowfin = form({
   pieces: [
     px('tail', 'tail2', 1, { surface: 'gel', role: 'hook' }, ...comet([-80, -86], 180, 50, 5, 96, 24)),
     pc('finF', 'wingN', 1, ...fin('second', [-20, -38], [-46, -4], 24, 4, 3)),
-    px('dorsal', 'crest', 2, {}, ...fin('second', [-40, -132], [-86, -148], 34, -6, 3)),
+    px('dorsal', 'crest', 2, {}, ...fin('second', [-40, -126], [-86, -140], 34, -6, 3)),
     px(
       'body',
       'body',

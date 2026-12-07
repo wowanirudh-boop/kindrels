@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('gildmole'),
+  familyId: familyId('gleamole'),
   version: 1,
   concept:
     'A golden mole that swims through dune sand behind a leathery nose shield, digging with huge curved claws; its fur takes on an oily teal sheen as it grows.',
@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['the dune sea', 'slot canyons'],
   plan: 'round',
-  motion: 'bob idle (sniffing with the shield); pounce attack (Gildburrow slams claws-first)',
+  motion: 'bob idle (sniffing with the shield); pounce attack (Gleamburrow slams claws-first)',
   typeLogic:
     'Terra: a burrower that lives inside the sand, a flat-bottomed mound of earth-gold fur. Normal: a plain, everyday desert animal with no elemental power.',
   palette: { base: '#E0A82E', second: '#8A3F1E', accent: '#2FB5A8', extra: '#F29AA0' },
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'sleepy (squinting slits under the fur), two, small and set just above the nose shield',
   stages: [
     {
-      formId: formId('gildmole'),
-      name: 'Gildmole',
+      formId: formId('gleamole'),
+      name: 'Gleamole',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -42,10 +42,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'claws'],
     },
     {
-      formId: formId('gildburrow'),
-      name: 'Gildburrow',
+      formId: formId('gleamburrow'),
+      name: 'Gleamburrow',
       stage: 2,
-      from: formId('gildmole'),
+      from: formId('gleamole'),
       cls: 's',
       scale: 1,
       types: ['terra', 'normal'],
@@ -58,7 +58,8 @@ export const brief: FamilyBrief = {
     'Roster: round fur forms (Echolet); keep the claws and nose shield as the read, no ears.',
     'Archetypes avoided: a brown mole that pokes its head out of a hole; a pink-nosed sand mole with three heads; a clawed ground mole with a drill nose.',
   ],
-  nameNotes: 'Slot sw-x2-03. Gild (gold fur) + mole; gild + burrow. Shared morpheme: "gild".',
-  alternates: ['Gildpaw', 'Goldig'],
-  lore: 'Prospectors follow a Gildburrow’s ripples in the dunes, because it always digs towards buried star-glass.',
+  nameNotes:
+    'Slot sw-x2-03. Gleam (gold sheen) + mole; gleam + burrow. Shared morpheme: "gleam". Renamed from Gildmole, whose first syllable matched Gillsprig in the same region.',
+  alternates: ['Gildmole', 'Goldig'],
+  lore: 'Prospectors follow a Gleamburrow’s ripples in the dunes, because it always digs towards buried star-glass.',
 };

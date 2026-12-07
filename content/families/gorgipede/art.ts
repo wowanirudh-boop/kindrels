@@ -1,7 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   el,
   form,
   jointLeg,
@@ -26,11 +25,11 @@ type P3 = [number, number, number];
 /** The body's centre line: tail at the left, the neck rearing up at the right. */
 const spine: P3[] = [
   [-124, -46, 14],
-  [-96, -56, 20],
-  [-66, -64, 24],
-  [-34, -68, 26],
-  [-2, -70, 27],
-  [28, -78, 26],
+  [-96, -56, 22],
+  [-66, -64, 26],
+  [-34, -68, 28],
+  [-2, -70, 29],
+  [28, -78, 28],
   [52, -100, 24],
   [66, -128, 21],
   [74, -150, 19],
@@ -54,19 +53,18 @@ function plate(i: number) {
   ];
 }
 
-/** Legs under segments, splayed: front legs reach forward, rear legs back; raised ones dangle. */
-function legs(from: number, to: number, shift: number, fill: 'base' | 'second') {
-  const out = [];
-  for (let i = from; i <= to; i++) {
+/** Jointed legs splayed from under the given plates: rear legs reach back, front legs forward;
+ * the raised neck's legs dangle. Each has a knee cap and a tarsal hook. */
+function legs(at: number[], shift: number, fill: 'extra' | 'second') {
+  return at.flatMap((i) => {
     const [x, y, r] = spine[i] as P3;
     const up = y < -90;
     const d = i >= 4 ? 1 : -1;
-    const hip: [number, number] = [x + shift, y + r * 0.4];
-    const knee: [number, number] = [hip[0] + d * 12, up ? hip[1] + 14 : hip[1] + 6];
-    const foot: [number, number] = [hip[0] + d * 30, up ? hip[1] + 36 : -3];
-    out.push(...jointLeg(fill, [hip, knee, foot], 8.6));
-  }
-  return out;
+    const hip: [number, number] = [x + shift, y + r * 0.5];
+    const knee: [number, number] = [hip[0] + d * 18, hip[1] + (up ? 14 : 8)];
+    const foot: [number, number] = [hip[0] + d * 38, up ? hip[1] + 40 : -3];
+    return jointLeg(fill, [hip, knee, foot], 9.6, { hook: 'second', knees: true });
+  });
 }
 
 /** A forcipule: a slim sickle fang from under the head, curling down at the tip. */
@@ -84,68 +82,65 @@ const gorgipede = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legFF', 1, ...legs(1, 6, -14, 'base')),
+    pc('legsF', 'legFF', 1, ...legs([2, 4, 6], -6, 'second')),
     px(
       'body',
       'body',
       2,
       { belly: { fill: 'second', depth: 0.3 } },
       pa('base', tube(spine)),
-      ca('second', -124, -46, -152, -30, 8, 7),
-      ca('second', -120, -40, -142, -10, 8, 7),
+      ca('second', -124, -46, -140, -24, 8, 7),
+      ca('second', -118, -40, -132, -8, 8, 7),
       ...[1, 2, 3, 4, 5, 6, 7].flatMap(plate),
     ),
-    pc('legs', 'legFN', 3, ...legs(1, 6, 0, 'second')),
+    pc('legs', 'legFN', 3, ...legs([1, 3, 5], 0, 'extra')),
     px(
       'antenna',
       'earN',
       4,
       { role: 'feature' },
-      ca('base', 84, -184, 58, -208, 8, 7),
-      sub(ca('base', 58, -208, 18, -216, 7, 7), 0.45),
-      sub(ca('base', 18, -216, -24, -208, 7, 7), 0.45),
-      ca('base', 98, -186, 84, -216, 8, 7),
-      sub(ca('base', 84, -216, 50, -232, 7, 7), 0.45),
-      sub(ca('base', 50, -232, 10, -234, 7, 7), 0.45),
-      sub(ci('accent', -24, -208, 10), 0.5),
-      sub(ci('accent', 8, -234, 10), 0.5),
+      ca('second', 78, -192, 24, -222, 7.2, 7),
+      sub(ca('second', 24, -222, -36, -226, 7, 7), 0.45),
+      ca('second', 94, -196, 62, -230, 7.2, 7),
+      sub(ca('second', 62, -230, -8, -238, 7, 7), 0.45),
     ),
     px(
       'head',
       'head',
       5,
       {},
-      el('base', 94, -166, 38, 22, -8),
-      sub(po('base', 62, -170, 78, -192, 124, -184, 128, -168), 0.5),
-      lw('M76 -180L122 -176', 0.8),
+      el('base', 100, -166, 46, 28, -8),
+      sub(po('base', 56, -168, 70, -200, 136, -196, 146, -172, 110, -160), 0.55),
+      lw('M72 -190L134 -186', 0.8),
+      lw('M100 -196L104 -164', 0.7),
     ),
     px(
       'fangs',
       'jaw',
       6,
       { role: 'hook' },
-      fang(92, -146, 44, 0.95, 9),
-      sub(fang(104, -152, 54, 0.66, 10), 0.6),
-      lf('accent', 136, -106, 136, -80, 14, 0),
-      lf('accent', 158, -118, 158, -92, 14, 0),
+      fang(96, -146, 44, 0.95, 9),
+      sub(fang(110, -150, 54, 0.66, 10), 0.6),
+      lf('accent', 140, -106, 140, -80, 14, 0),
+      lf('accent', 164, -116, 164, -90, 14, 0),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [98, -174],
-      [116, -176],
+      [104, -178],
+      [126, -180],
     ],
-    size: 26,
+    size: 29,
     iris: 'accent',
   },
-  head: [94, -166],
+  head: [100, -166],
   mouth: [130, -140],
   center: [-10, -60],
   motion: motion('slither', 'strike', 0.5, 0.02),
   anatomy: ['legs', 'jaws'],
   hook: 'huge curved forcipule fangs dripping acid-green venom under a raised head',
-  k: 0.74,
+  k: 0.72,
   dy: -3,
   batch: 'P05',
 });

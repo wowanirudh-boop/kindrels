@@ -20,7 +20,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'grazacia';
+const family = 'giracanth';
 /** Sage hide, straw-cream mane and belly, ochre bark (plates, branches, hooves), acacia-yellow blossom. */
 const palette = { base: '#7E9A52', second: '#F1E6C4', accent: '#8C7A3E', extra: '#F4C83A' };
 type P3 = [number, number, number];
@@ -60,14 +60,20 @@ const neck: P3[] = [
   [60, -156, 11],
 ];
 
-const grazacia = form({
-  id: 'grazacia',
+const giracanth = form({
+  id: 'giracanth',
   family,
   plan: 'longneck',
   cls: 'xl',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([4, -82], [0, -46], [6, -12], 7), ...leg([-72, -80], [-62, -46], [-74, -12], 9)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([4, -82], [0, -46], [6, -12], 7),
+      ...leg([-72, -80], [-62, -46], [-74, -12], 9),
+    ),
     pc(
       'tail',
       'tail1',
@@ -96,7 +102,13 @@ const grazacia = form({
       lw('M18 -114Q28 -120 32 -130', 0.7),
       lw('M40 -134Q46 -140 46 -150', 0.7),
     ),
-    pc('legs', 'legFN', 4, ...leg([18, -82], [22, -46], [20, -12], 7.5), ...leg([-56, -82], [-44, -46], [-58, -12], 10)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([18, -82], [22, -46], [20, -12], 7.5),
+      ...leg([-56, -82], [-44, -46], [-58, -12], 10),
+    ),
     px(
       'crown',
       'crest',
@@ -146,7 +158,13 @@ const grazacia = form({
       ...puff(78, -206),
       ...puff(30, -224),
     ),
-    pc('ear', 'earN', 6, lf('base', 62, -164, 42, -172, 16, -3), sub(lf('second', 60, -165, 46, -171, 11, -2), 0.4)),
+    pc(
+      'ear',
+      'earN',
+      6,
+      lf('base', 62, -164, 42, -172, 16, -3),
+      sub(lf('second', 60, -165, 46, -171, 11, -2), 0.4),
+    ),
     px(
       'head',
       'head',
@@ -177,6 +195,6 @@ const grazacia = form({
 });
 
 export default {
-  provenance: provenance('content/families/grazacia/brief.ts', 'P05', 1),
-  arts: [grazacia],
+  provenance: provenance('content/families/giracanth/brief.ts', 'P05', 1),
+  arts: [giracanth],
 } satisfies FormArtModule;

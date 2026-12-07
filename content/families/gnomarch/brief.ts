@@ -19,13 +19,14 @@ export const brief: FamilyBrief = {
   palette: { base: '#463A7A', second: '#EADFC4', accent: '#F0B43C', extra: '#221D33' },
   typeCueSlot: 'base',
   shapeCues: { dark: 'crescent-hooked claws and mane locks, a hooked gnomon blade, near-black indigo hide' },
-  hook: 'a tall slanted basalt gnomon blade rising from the shoulder hump, edged in gold',
+  hook: 'a tall slanted faceted basalt gnomon blade rising from the shoulder hump, rimmed in gold',
   anchors: [
     'massive shoulder hump over a sloping back',
-    'gold sun-clock hour lines fanning over the flank',
+    'a sun-clock dial on the flank: an arc of gold hour ticks around a gold centre boss',
+    'a thick bone-cream crescent mane around the neck',
     'bone-cream muzzle, belly, sabre fangs and hooked claws',
   ],
-  eyes: 'stern, two, small and deep-set with gold irises; a heavy brow; a long muzzle with a dark nose',
+  eyes: 'glow, two, gold under a heavy brow ridge on a lowered head; a long muzzle with a dark nose and sabre fangs',
   stages: [
     {
       formId: formId('gnomarch'),

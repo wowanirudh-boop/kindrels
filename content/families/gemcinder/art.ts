@@ -97,7 +97,7 @@ const gemcinder = form({
       'head',
       'head',
       4,
-      el('base', 108, -96, 26, 24),
+      el('base', 110, -94, 32, 22, 8),
       ...claws(
         'accent',
         [
@@ -157,10 +157,10 @@ const gemcinder = form({
     ),
   ],
   eyes: {
-    style: 'bead',
+    style: 'compound',
     at: [
-      [106, -102],
-      [120, -100],
+      [104, -102],
+      [124, -98],
     ],
     size: 24,
     iris: 'accent',

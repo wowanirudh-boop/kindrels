@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
     'ember jointed legs (iron on the far side) with gold tarsal hooks',
     'a broad ember pronotum with a gold ridge',
   ],
-  eyes: 'bead, two, gold irises on a small ember head; gold mandibles',
+  eyes: 'compound, two, gold, on a broad ember beetle head; gold mandibles',
   stages: [
     {
       formId: formId('gemcinder'),

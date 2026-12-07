@@ -200,8 +200,8 @@ const lyre = (x: number, y: number, s: number) => [
   lw(`M${x - 16 * s} ${y - 34}L${x - 4 * s} ${y - 34}`, 0.7),
 ];
 
-const gazveld = form({
-  id: 'gazveld',
+const gazveldra = form({
+  id: 'gazveldra',
   family,
   batch: 'P05',
   plan: 'ungulate',
@@ -269,5 +269,5 @@ const gazveld = form({
 
 export default {
   provenance: provenance('content/families/gazkin/brief.ts', 'P05', 1),
-  arts: [gazkin, gazfescue, gazveld],
+  arts: [gazkin, gazfescue, gazveldra],
 } satisfies FormArtModule;

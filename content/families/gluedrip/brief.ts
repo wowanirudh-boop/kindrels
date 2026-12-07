@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('gluedew'),
+  familyId: familyId('gluedrip'),
   version: 1,
   concept:
     'A creeping sundew cushion of the fog coast: fleshy crimson leaves bristling with stalked hairs that bead with sticky dew, and a face tucked into a leaf-lip fold.',
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'two large eyes with violet irises above the leaf-lip mouth; gentle lids, then keen',
   stages: [
     {
-      formId: formId('gluedew'),
-      name: 'Gluedew',
+      formId: formId('gluedrip'),
+      name: 'Gluedrip',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
       formId: formId('gluemire'),
       name: 'Gluemire',
       stage: 2,
-      from: formId('gluedew'),
+      from: formId('gluedrip'),
       cls: 'm',
       scale: 1,
       types: ['poison', 'grass'],
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a walking flower bulb; a toxic gas cloud with a grin.',
   ],
   nameNotes:
-    'Slot sw-x2-09. Glue + dew (its sticky drops); glue + mire (a sticky bog). The stages share "Glue".',
+    'Slot sw-x2-09. Glue + drip (its sticky drops; renamed from Gluedew, read as one syllable); glue + mire (a sticky bog). The stages share "Glue".',
   alternates: ['Gluedrop', 'Dewsnare'],
-  lore: 'Fog-coast travellers who wake beside a Gluedew find every midge for a mile stuck to it, and not one on themselves.',
+  lore: 'Fog-coast travellers who wake beside a Gluedrip find every midge for a mile stuck to it, and not one on themselves.',
 };

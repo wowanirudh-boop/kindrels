@@ -1,7 +1,7 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = 'gluedew';
+const family = 'gluedrip';
 const palette = { base: '#A3243F', second: '#5E9A3C', accent: '#8E3FC4', extra: '#EEF6F4' };
 type S = 'base' | 'second' | 'accent' | 'extra';
 const r = Math.round;
@@ -33,8 +33,8 @@ const heart = (x: number, y: number, rx: number, ry: number) => [
   ),
 ];
 
-const gluedew = form({
-  id: 'gluedew',
+const gluedrip = form({
+  id: 'gluedrip',
   family,
   plan: 'blob',
   cls: 'xs',
@@ -198,6 +198,6 @@ const gluemire = form({
 });
 
 export default {
-  provenance: provenance('content/families/gluedew/brief.ts', 'P05', 1),
-  arts: [gluedew, gluemire],
+  provenance: provenance('content/families/gluedrip/brief.ts', 'P05', 1),
+  arts: [gluedrip, gluemire],
 } satisfies FormArtModule;

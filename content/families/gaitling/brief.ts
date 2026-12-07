@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('gaitpeck'),
+  familyId: familyId('gaitling'),
   version: 1,
   concept:
     'A kick-boxing stilt bird of the savanna steppe that stomps snakes with armoured, scale-gaitered legs under a crest of black quills.',
@@ -31,8 +31,8 @@ export const brief: FamilyBrief = {
   eyes: 'keen (lidded, focused; stern at stage 3) with a dark iris inside a red-orange bare-skin patch; no brows beyond the lid',
   stages: [
     {
-      formId: formId('gaitpeck'),
-      name: 'Gaitpeck',
+      formId: formId('gaitling'),
+      name: 'Gaitling',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
       formId: formId('gaitstride'),
       name: 'Gaitstride',
       stage: 2,
-      from: formId('gaitpeck'),
+      from: formId('gaitling'),
       cls: 'm',
       scale: 1,
       types: ['fighting'],
@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a kicking humanoid fighter with spring legs; a long-legged fighting rooster; a leek-carrying duck. No worn wraps or belts: the gaiters are scales.',
   ],
   nameNotes:
-    'Slot sw-x3-05. Gait (stride, the leg) + peck / stride / stomp. Every stage keeps "Gait"; the endings climb from a chick\'s peck to a champion\'s stomp.',
+    'Slot sw-x3-05. Gait (stride, the leg) + -ling / stride / stomp. Every stage keeps "Gait"; the endings climb from a fledgling to a champion\'s stomp. Renamed from Gaitpeck (read as one syllable by the name checker).',
   alternates: ['Quillkick', 'Stompquill'],
   lore: 'Steppe herders count a Gaitstomp in their flock as worth three dogs: no snake crosses its grass twice.',
 };

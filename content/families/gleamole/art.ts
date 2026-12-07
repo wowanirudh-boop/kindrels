@@ -1,7 +1,7 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, claws, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
-const family = 'gildmole';
+const family = 'gleamole';
 /** Saturated gold fur, deep sienna claws and soles, a teal sheen, a pink nose shield. */
 const palette = { base: '#E0A82E', second: '#8A3F1E', accent: '#2FB5A8', extra: '#F29AA0' };
 const fur = { surface: 'fur' } as const;
@@ -45,8 +45,8 @@ const snout = (x: number, y: number, s: number) => [
   lw(`M${x - 22 * s} ${y + 22 * s}Q${x - 36 * s} ${y + 26 * s} ${x - 50 * s} ${y + 18 * s}`, 0.8),
 ];
 
-const gildmole = form({
-  id: 'gildmole',
+const gleamole = form({
+  id: 'gleamole',
   family,
   plan: 'round',
   cls: 'xs',
@@ -105,8 +105,8 @@ const gildmole = form({
   dx: -6,
 });
 
-const gildburrow = form({
-  id: 'gildburrow',
+const gleamburrow = form({
+  id: 'gleamburrow',
   family,
   plan: 'round',
   cls: 's',
@@ -164,6 +164,6 @@ const gildburrow = form({
 });
 
 export default {
-  provenance: provenance('content/families/gildmole/brief.ts', 'P05', 1),
-  arts: [gildmole, gildburrow],
+  provenance: provenance('content/families/gleamole/brief.ts', 'P05', 1),
+  arts: [gleamole, gleamburrow],
 } satisfies FormArtModule;

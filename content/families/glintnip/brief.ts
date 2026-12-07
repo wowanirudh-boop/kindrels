@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   habitats: ['the salt lake', 'brine pools at the edge of the dune sea'],
   plan: 'crustacean',
   motion:
-    'breathe idle with the claws flexing; strike attack (a shearing pinch); Glintbastion slams its gate claws',
+    'breathe idle with the claws flexing; strike attack (a shearing pinch); Glintkeep slams its gate claws',
   typeLogic:
     'Water: a crab of the brine lake, with aqua claw tips wet from the shallows. Metal: the salt it filters sets into polished pewter plates that flash like mirrors.',
   palette: { base: '#8EA7BF', second: '#27385E', accent: '#3FD2C8', extra: '#F3F5EF' },
@@ -54,8 +54,8 @@ export const brief: FamilyBrief = {
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
-      formId: formId('glintbastion'),
-      name: 'Glintbastion',
+      formId: formId('glintkeep'),
+      name: 'Glintkeep',
       stage: 3,
       from: formId('glintclaw'),
       cls: 'l',
@@ -72,7 +72,7 @@ export const brief: FamilyBrief = {
     'The plates grow from the carapace itself, never a shell the crab carries or wears.',
   ],
   nameNotes:
-    'Slot sw-x3-03. Glint (a mirror flash) + nip (a pinch); glint + claw; glint + bastion (a fort’s projecting wall). Shared sound: the "glint" root.',
+    'Slot sw-x3-03. Glint (a mirror flash) + nip (a pinch); glint + claw; glint + keep (a fort’s strongest tower; renamed from Glintbastion, 12 letters). Shared sound: the "glint" root.',
   alternates: ['Salvernip', 'Mirrorclaw'],
-  lore: 'Caravans cross the salt lake by the flashes of Glintbastion plates, which can be seen from the far shore.',
+  lore: 'Caravans cross the salt lake by the flashes of Glintkeep plates, which can be seen from the far shore.',
 };

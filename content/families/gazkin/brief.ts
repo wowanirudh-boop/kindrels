@@ -53,8 +53,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {
-      formId: formId('gazveld'),
-      name: 'Gazveld',
+      formId: formId('gazveldra'),
+      name: 'Gazveldra',
       stage: 3,
       from: formId('gazfescue'),
       cls: 'l',
@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a deer with flowers that change by season; a fire-maned galloping horse; a grassy-backed goat. No flowers, no flame mane.',
   ],
   nameNotes:
-    'Slot sw-x3-07. Gaz (gazelle) + kin / fescue (a steppe grass) / veld (open grassland). Every stage keeps "Gaz".',
+    'Slot sw-x3-07. Gaz (gazelle) + kin / fescue (a steppe grass) / veldra (veld, open grassland; renamed from Gazveld, read as one syllable). Every stage keeps "Gaz".',
   alternates: ['Gazblade', 'Pronkgrass'],
-  lore: 'When a Gazveld bounds, its mane scatters seed; herders say the steppe follows the herd, not the other way round.',
+  lore: 'When a Gazveldra bounds, its mane scatters seed; herders say the steppe follows the herd, not the other way round.',
 };

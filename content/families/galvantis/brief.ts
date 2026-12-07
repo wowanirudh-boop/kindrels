@@ -19,13 +19,13 @@ export const brief: FamilyBrief = {
   palette: { base: '#F2CB2C', second: '#34466E', accent: '#8CEBFF', extra: '#F4FBFF' },
   typeCueSlot: 'base',
   shapeCues: {
-    electric: 'zigzag forked spikes on the forelegs, a lightning-rod mast, sharp spark tips, yellow body',
+    electric: 'zigzag forked lightning-rod spikes on the forelegs, sharp spark tips, yellow body',
   },
-  hook: 'raised raptorial forelegs ending in forked zigzag lightning-rod spikes',
+  hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
   anchors: [
-    'a tall lightning-rod mast on the pronotum',
-    'glassy cyan wings folded over a banded abdomen',
-    'slate-blue far legs, rods and femur spines',
+    'a long thin prothorax rising steeply to a triangular head with huge compound eyes',
+    'long narrow glassy cyan wings lying along a long segmented abdomen',
+    'thin jointed walking legs; slate-blue rods and femur spines',
   ],
   eyes: 'compound, two, large on the corners of a triangular head, cyan irises',
   stages: [

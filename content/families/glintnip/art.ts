@@ -219,8 +219,8 @@ const glintclaw = crab({
   attack: 'strike',
 });
 
-const glintbastion = crab({
-  id: 'glintbastion',
+const glintkeep = crab({
+  id: 'glintkeep',
   cls: 'l',
   cy: -76,
   rx: 90,
@@ -249,5 +249,5 @@ const glintbastion = crab({
 
 export default {
   provenance: provenance('content/families/glintnip/brief.ts', 'P05', 1),
-  arts: [glintnip, glintclaw, glintbastion],
+  arts: [glintnip, glintclaw, glintkeep],
 } satisfies FormArtModule;

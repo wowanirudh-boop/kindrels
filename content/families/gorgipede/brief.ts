@@ -18,12 +18,12 @@ export const brief: FamilyBrief = {
     'Poison: its forcipules drip an acid-green venom that etches stone; the tombs are carved by its passing.',
   palette: { base: '#8E3FA8', second: '#2E1838', accent: '#9BEF3C', extra: '#D9B8E8' },
   typeCueSlot: 'accent',
-  shapeCues: { poison: 'acid-green venom drips from the fangs, violet armour, bulb-tipped antennae' },
+  shapeCues: { poison: 'acid-green venom drips from the fangs and acid eyes, violet armour' },
   hook: 'huge curved forcipule fangs dripping acid-green venom under a raised head',
   anchors: [
     'carved lintel plates on every segment',
-    'many dark plum jointed legs',
-    'long swept-back antennae',
+    'pale jointed legs splayed from under the plates, alternating near and far, with tarsal hooks',
+    'an armoured head shield and long thin swept-back antennae',
   ],
   eyes: 'keen, two, acid-green irises under a heavy head plate',
   stages: [

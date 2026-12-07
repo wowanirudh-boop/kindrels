@@ -20,7 +20,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'gaitpeck';
+const family = 'gaitling';
 /** Ash-grey plumage, near-black flight feathers and quills, red-orange face skin and gaiters. */
 const palette = { base: '#C8CDD3', second: '#2C2B33', accent: '#E0582C', extra: '#F1E5C6' };
 type XY = [number, number];
@@ -126,8 +126,8 @@ function head(neck: [number, number, number][], c: XY, r: number, s: number) {
   ];
 }
 
-const gaitpeck = form({
-  id: 'gaitpeck',
+const gaitling = form({
+  id: 'gaitling',
   family,
   batch: 'P05',
   plan: 'wader',
@@ -297,6 +297,6 @@ const gaitstomp = form({
 });
 
 export default {
-  provenance: provenance('content/families/gaitpeck/brief.ts', 'P05', 1),
-  arts: [gaitpeck, gaitstride, gaitstomp],
+  provenance: provenance('content/families/gaitling/brief.ts', 'P05', 1),
+  arts: [gaitling, gaitstride, gaitstomp],
 } satisfies FormArtModule;

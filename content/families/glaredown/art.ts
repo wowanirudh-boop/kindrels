@@ -138,8 +138,8 @@ const glaredown = form({
   eyes: {
     style: 'wide',
     at: [
-      [60, -214],
-      [76, -215],
+      [60, -208],
+      [76, -209],
     ],
     size: 22,
     iris: 'accent',
@@ -215,8 +215,8 @@ const glarestride = form({
   eyes: {
     style: 'wide',
     at: [
-      [74, -252],
-      [90, -253],
+      [74, -246],
+      [90, -247],
     ],
     size: 23,
     iris: 'accent',
