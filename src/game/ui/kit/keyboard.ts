@@ -100,8 +100,11 @@ export function editText(kit: Kit, o: EditTextOptions): Promise<string | null> {
       resolve(v);
     };
     box.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') finish(box.value.trim());
-      else if (e.key === 'Escape') finish(null);
+      if (e.key !== 'Enter' && e.key !== 'Escape') return;
+      // Without this, the key's default action lands on the control that gets focus back once
+      // the dialog closes (a text field's button would open the editor again).
+      e.preventDefault();
+      finish(e.key === 'Enter' ? box.value.trim() : null);
     });
     const d = openDialog(kit, {
       title: o.title,
