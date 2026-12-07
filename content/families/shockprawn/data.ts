@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/shockprawn/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Shockprawn',
         types: ['fighting', 'electric'],
         base: {
-          hp: 50,
-          atk: 74,
-          def: 65,
-          spa: 55,
-          spd: 39,
-          spe: 58,
+          hp: 47,
+          atk: 81,
+          def: 45,
+          spa: 58,
+          spd: 49,
+          spe: 61,
         },
-        anatomy: ['claws', 'legs', 'shell', 'tail'],
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['ironfist', 'stormcaller', 'bruiser'],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,63 +147,63 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
-            moveId: 'storm-call',
-          },
-          {
-            level: 175,
             moveId: 'blaze-rush',
           },
           {
+            level: 142,
+            moveId: 'storm-call',
+          },
+          {
+            level: 158,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'furnace-breath',
+          },
+          {
             level: 193,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 212,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 232,
-            moveId: 'surge-ram',
-          },
-          {
-            level: 253,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 275,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 253,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 275,
+            moveId: 'surge-ram',
+          },
+          {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
             moveId: 'overload-crash',
           },
           {
+            level: 347,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 373,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 400,
-            moveId: 'tempest-arc',
+            moveId: 'second-wind',
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'titan-press',
           },
           {
             level: 460,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'kindle',
           'static-nip',
           'stare-down',
           'cinder-flick',
@@ -220,33 +220,33 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'halo-strike',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'numbing-pulse',
-          'flare-lash',
+          'ecliptic-swing',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'silver-mist',
-          'guard-breaker',
-          'storm-call',
           'blaze-rush',
-          'mountain-breaker',
-          'bracing-stance',
-          'surge-ram',
-          'magma-surge',
+          'storm-call',
+          'guard-breaker',
+          'furnace-breath',
           'charged-field',
-          'titan-press',
-          'spirit-cannon',
-          'daystar-smite',
+          'all-in-rush',
+          'mountain-breaker',
+          'starfall-rite',
+          'surge-ram',
+          'grand-clamour',
           'overload-crash',
-          'tempest-arc',
           'kiln-crash',
+          'spirit-cannon',
+          'second-wind',
+          'titan-press',
           'vanguard-smash',
         ],
-        teachable: ['charge', 'contact', 'guard', 'recoil', 'terrain'],
+        teachable: ['bite', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'smashprawn',
@@ -265,14 +265,14 @@ export const FAMILY = defineFamily(
         name: 'Smashprawn',
         types: ['fighting', 'electric'],
         base: {
-          hp: 74,
-          atk: 108,
-          def: 96,
-          spa: 81,
-          spd: 57,
-          spe: 85,
+          hp: 69,
+          atk: 119,
+          def: 67,
+          spa: 85,
+          spd: 72,
+          spe: 89,
         },
-        anatomy: ['claws', 'legs', 'shell', 'tail'],
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['ironfist', 'stormcaller', 'bruiser'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,63 +380,63 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
-            moveId: 'storm-call',
-          },
-          {
-            level: 175,
             moveId: 'blaze-rush',
           },
           {
+            level: 142,
+            moveId: 'storm-call',
+          },
+          {
+            level: 158,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'furnace-breath',
+          },
+          {
             level: 193,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 212,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 232,
-            moveId: 'surge-ram',
-          },
-          {
-            level: 253,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 275,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 253,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 275,
+            moveId: 'surge-ram',
+          },
+          {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
             moveId: 'overload-crash',
           },
           {
+            level: 347,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 373,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 400,
-            moveId: 'tempest-arc',
+            moveId: 'second-wind',
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'titan-press',
           },
           {
             level: 460,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'kindle',
           'static-nip',
           'stare-down',
           'cinder-flick',
@@ -453,33 +453,33 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'halo-strike',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'numbing-pulse',
-          'flare-lash',
+          'ecliptic-swing',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'silver-mist',
-          'guard-breaker',
-          'storm-call',
           'blaze-rush',
-          'mountain-breaker',
-          'bracing-stance',
-          'surge-ram',
-          'magma-surge',
+          'storm-call',
+          'guard-breaker',
+          'furnace-breath',
           'charged-field',
-          'titan-press',
-          'spirit-cannon',
-          'daystar-smite',
+          'all-in-rush',
+          'mountain-breaker',
+          'starfall-rite',
+          'surge-ram',
+          'grand-clamour',
           'overload-crash',
-          'tempest-arc',
           'kiln-crash',
+          'spirit-cannon',
+          'second-wind',
+          'titan-press',
           'vanguard-smash',
         ],
-        teachable: ['charge', 'contact', 'guard', 'recoil', 'terrain'],
+        teachable: ['bite', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -487,14 +487,20 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'shockprawn',
-        habitats: ['harbour dock pilings on the port coast', 'the warm outflow channels below the foundries'],
-        climates: ['coast'],
+        habitats: [
+          'the warm, still outflow channels below the foundries',
+          'rain barrels, cisterns and canal lock pools of the capital',
+        ],
+        climates: ['plains'],
         underground: false,
       },
       {
         formId: 'smashprawn',
-        habitats: ['harbour dock pilings on the port coast', 'the warm outflow channels below the foundries'],
-        climates: ['coast'],
+        habitats: [
+          'the warm, still outflow channels below the foundries',
+          'rain barrels, cisterns and canal lock pools of the capital',
+        ],
+        climates: ['plains'],
         underground: false,
       },
     ],
@@ -504,7 +510,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shockprawn:
-    "A dock mantis shrimp that rears up on its tail and walking legs and keeps its raptorial clubs folded like a boxer's guard; each strike lands so fast it sparks, and Smashprawn, a heavyweight, can crack a mooring chain.",
+    'A fighting fish of the Iron Capital foundry channels: a red betta that flares a dark gill beard and fins rimmed with yellow zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
   smashprawn:
-    'Stands near upright as a heavyweight with huge club fists. Dock crews hear a Shockprawn before they see it: a crack like a snapped cable and a flash under the pilings.',
+    'Full display: the tail opens into a half-moon fan, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and long ventral streamers hang below. Foundry hands keep a Shockprawn in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
 };
