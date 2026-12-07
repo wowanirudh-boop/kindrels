@@ -26,14 +26,14 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** The lure: an eight-point radiant star with a white-hot core. */
-const lure = (x: number, y: number, r: number): Prim[] => {
+const lure = (x: number, y: number, r: number, core = 0.3): Prim[] => {
   const d: number[] = [];
   for (let i = 0; i < 16; i++) {
     const a = ((-90 + i * 22.5) * Math.PI) / 180;
-    const rr = i % 2 ? r * 0.42 : i % 4 ? r * 0.72 : r;
+    const rr = i % 2 ? r * 0.36 : i % 4 ? r * 0.7 : r;
     d.push(r1(x + Math.cos(a) * rr), r1(y + Math.sin(a) * rr));
   }
-  return [po('accent', ...d), sub(ci('second', x, y, r1(r * 0.4)), 0.4)];
+  return [po('accent', ...d), sub(ci('second', x, y, r1(r * core)), 0.4)];
 };
 const plume = (pts: P3[]): Prim => pa('second', tube(pts));
 
@@ -85,13 +85,13 @@ const tinsbill = form({
       2,
       { role: 'hook', surface: 'glossy' },
       plume([
-        [36, -204, 7],
-        [50, -238, 6.5],
-        [84, -252, 6.5],
-        [114, -238, 6.5],
-        [124, -218, 6.5],
+        [36, -204, 6.5],
+        [50, -238, 6],
+        [84, -252, 5.8],
+        [114, -238, 5.8],
+        [124, -218, 5.8],
       ]),
-      ...lure(126, -196, 34),
+      ...lure(126, -194, 38),
     ),
     pc('tail', 'tail1', 2, ...feathers('second', [-58, -100], 150, 175, 3, 46, 18, { line: 0.45 })),
     px(
@@ -121,8 +121,8 @@ const tinsbill = form({
   motion: motion('bob', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a crest plume arching over the bill to a glowing star lure',
-  k: 0.9,
-  dx: -16,
+  k: 0.89,
+  dx: -20,
 });
 
 function ca2(x1: number, y1: number, x2: number, y2: number, r: number): Prim {
@@ -135,7 +135,7 @@ function ca2(x1: number, y1: number, x2: number, y2: number, r: number): Prim {
   );
 }
 
-const SK = 0.55;
+const SK = 0.53;
 const tinselstilt = form({
   id: 'tinselstilt',
   family,
@@ -143,7 +143,7 @@ const tinselstilt = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([10, -150], [30, -86], [22, -14], 11, 46, 22)),
+    pc('legsF', 'legFF', 1, ...leg([10, -150], [30, -86], [22, -14], 11.8, 46, 22)),
     px(
       'plume',
       'crest',
@@ -162,7 +162,7 @@ const tinselstilt = form({
         [212, -270, 9.5],
       ]),
       ...lure(214, -246, 36),
-      ...lure(114, -326, 24),
+      ...lure(114, -326, 24, 0.42),
     ),
     px(
       'aigrettes',
@@ -184,7 +184,7 @@ const tinselstilt = form({
       el('base', -26, -186, 86, 50, -10),
       mk(el('extra', -46, -220, 74, 22, -10)),
     ),
-    pc('legs', 'legFN', 4, ...leg([-20, -150], [-42, -86], [-20, -14], 11, 48, 22)),
+    pc('legs', 'legFN', 4, ...leg([-20, -150], [-42, -86], [-20, -14], 11.8, 48, 22)),
     pc('wing', 'wingN', 5, ...wing(10, -202, 116, 30, 170, 194)),
     px(
       'head',
@@ -209,7 +209,7 @@ const tinselstilt = form({
       [128, -248],
       [142, -246],
     ],
-    size: 33,
+    size: 35,
     iris: 'accent',
   },
   head: [126, -240],
@@ -219,7 +219,7 @@ const tinselstilt = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'two star lures on arching crest plumes, one dangling before the stabbing bill',
   k: SK,
-  dx: -6,
+  dx: -12,
 });
 
 export default {

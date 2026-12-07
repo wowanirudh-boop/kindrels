@@ -88,12 +88,12 @@ function body(sp: boolean, s = 1): Prim[] {
 const leg = (hip: XY, knee: XY, foot: XY, r = 8) => jointLeg('base', [hip, knee, foot], r, { hook: 'extra' });
 /** Three walking legs on one side (dir 1 right, -1 left), spread `w` and scaled by `s`. */
 const side = (dir: 1 | -1, s: number) => {
-  const X = (x: number) => dir * x * s;
+  const X = (x: number) => dir * x * Math.min(s, 1);
   const Y = (y: number) => y * s;
   return [
-    ...leg([X(48), Y(-80)], [X(92), Y(-116)], [X(122), -6], 9),
-    ...leg([X(42), Y(-70)], [X(76), Y(-100)], [X(100), -6]),
-    ...leg([X(30), Y(-62)], [X(54), Y(-84)], [X(72), -6]),
+    ...leg([X(48), Y(-80)], [X(92), Y(-116)], [X(122), -10], 9),
+    ...leg([X(42), Y(-70)], [X(76), Y(-100)], [X(100), -10]),
+    ...leg([X(30), Y(-62)], [X(54), Y(-84)], [X(72), -10]),
   ];
 };
 
@@ -147,7 +147,7 @@ const tongpinch = form({
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a long red-tipped tong pincer raised high and a blunt hammer claw held ready',
-  k: 0.92,
+  k: 0.87,
   dx: 2,
 });
 
@@ -187,7 +187,7 @@ const tongcrusher = form({
       [-19, -158],
       [19, -158],
     ],
-    size: 22,
+    size: 24,
   },
   head: [0, -140],
   mouth: [0, -68],
@@ -195,8 +195,8 @@ const tongcrusher = form({
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a huge hammer claw raised overhead and a long tong pincer cocked to the side; knobbed spines on the rim',
-  k: 0.86,
-  dx: 6,
+  k: 0.84,
+  dx: 2,
 });
 
 export default {
