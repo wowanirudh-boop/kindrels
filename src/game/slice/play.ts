@@ -19,6 +19,7 @@ import { campaignAreaEntered, campaignWake, campaignWorldInputs, registerCampaig
 import { createEndgamePort } from '../endgame/play';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { contentAreaSources } from '../world/areas';
+import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi } from '../world/systems/kitUi';
@@ -53,6 +54,8 @@ export interface PlayTestApi {
     chapter0Done: boolean;
     /** The story slice: clues, chapters seen, rival regard. */
     story: StoryState;
+    /** The player's look preset id, as the save keeps it. */
+    playerLook: string;
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
@@ -211,6 +214,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const data: WorldSceneData = {
     cache,
     start,
+    playerLook: playerLookIndex(g.playerLook()),
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
@@ -306,6 +310,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         battles,
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
         story: g.story(),
+        playerLook: g.playerLook(),
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,

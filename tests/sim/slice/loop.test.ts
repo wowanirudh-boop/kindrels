@@ -119,3 +119,15 @@ describe('the slice loop', () => {
     for (const k of game.party()) expect(k.hp).toBe(game.maxHp(k));
   });
 });
+
+describe('the player look', () => {
+  test('a new game wears the default look; the chosen look is saved and loaded', async () => {
+    const system = createSliceSaveSystem(createMemoryStorage());
+    const game = SliceGame.create(system, 3);
+    expect(game.playerLook()).toBe('player-a');
+    game.setPlayerLook('player-c');
+    await game.saveTo();
+    const back = await SliceGame.load(system);
+    expect(back?.playerLook()).toBe('player-c');
+  });
+});

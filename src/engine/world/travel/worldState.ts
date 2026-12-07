@@ -1,8 +1,8 @@
 /**
  * The `world` save slice's data (`WorldState`, src/contracts/world.ts): a fresh state, a
- * structural check, the v1 → v2 migration, and the step count, dig ledger and discoveries
- * (slice v2; before, the first two lived in reserved `flags` keys). The slice definition
- * itself is the game's (src/game/world/worldSlice.ts).
+ * structural check, the v1 → v2 and v2 → v3 migrations, the step count, dig ledger and
+ * discoveries (slice v2; before, the first two lived in reserved `flags` keys) and the player's
+ * look (slice v3). The slice definition itself is the game's (src/game/world/worldSlice.ts).
  */
 import { REGION_STATUSES } from '../../../contracts/bands';
 import { type AreaId, CONTENT_ID_PATTERN, type FlagId, isRegionId } from '../../../contracts/ids';
@@ -31,8 +31,16 @@ export function initialWorldState(start: {
     stepsWalked: 0,
     digLedger: {},
     discoveries: {},
+    playerLook: DEFAULT_PLAYER_LOOK,
   };
 }
+
+/**
+ * The player look preset a save without one wears: the first of the player presets
+ * (`PLAYER_LOOKS` in content/art/characters/looks.ts). Fixed here because the v2 → v3
+ * migration writes it and a migration never changes after release.
+ */
+export const DEFAULT_PLAYER_LOOK = 'player-a';
 
 const isRecord = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -76,7 +84,8 @@ export function isWorldState(x: unknown): x is WorldState {
   if (!isId(respawn) || !isNat(gameDay)) return false;
   if (!isRecord(quests)) return false;
   if (!Object.entries(quests).every(([k, v]) => isId(k) && isNat(v))) return false;
-  const { stepsWalked, digLedger, discoveries } = x;
+  const { stepsWalked, digLedger, discoveries, playerLook } = x;
+  if (playerLook !== undefined && !isId(playerLook)) return false;
   if (stepsWalked !== undefined && !isNat(stepsWalked)) return false;
   if (digLedger !== undefined) {
     if (!isRecord(digLedger)) return false;
@@ -102,6 +111,19 @@ export function migrateWorldV1toV2(old: unknown): unknown {
     digLedger: isRecord(old.digLedger) ? old.digLedger : {},
     discoveries: isRecord(old.discoveries) ? old.discoveries : {},
   };
+}
+
+// ---- Slice v3: the player's look ---------------------------------------------------------
+
+/** World slice v2 → v3: adds the player's look preset, the default one. Never edited after release. */
+export function migrateWorldV2toV3(old: unknown): unknown {
+  if (!isRecord(old)) throw new Error('world v2 is not an object');
+  return { ...old, playerLook: isId(old.playerLook) ? old.playerLook : 'player-a' };
+}
+
+/** The player's look preset id (absent reads as the default). */
+export function playerLookOf(w: WorldState): string {
+  return w.playerLook ?? DEFAULT_PLAYER_LOOK;
 }
 
 /**

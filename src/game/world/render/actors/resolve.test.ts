@@ -11,7 +11,8 @@ import { OUTFITS } from '../../../../../content/art/characters/parts';
 import { CAST } from '../../../../../content/story/cast';
 import { FACTIONS } from '../../../../../content/story/factions';
 import { TYPE_IDS } from '../../../../contracts/ids';
-import { isPerson, lookFor, lookKey } from './resolve';
+import { DEFAULT_PLAYER_LOOK } from '../../../../engine/world/travel';
+import { isPerson, lookFor, lookKey, playerLook, playerLookIndex } from './resolve';
 import { ALL_HALLS, ALL_TRAINERS, buildTrainerIndex } from './trainerIndex';
 
 const REGIONS = [
@@ -34,6 +35,32 @@ describe('character looks', () => {
     for (const t of TYPE_IDS) expect(HALL_TYPE_LOOKS[t], t).toBeDefined();
     for (const r of REGIONS) expect(REGION_FOLK[r]?.folk.length ?? 0, r).toBeGreaterThanOrEqual(3);
     expect(PLAYER_LOOKS.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('offer 3–4 distinct player presets, the first the default for saves, looked up by id', () => {
+    expect(PLAYER_LOOKS.length).toBeGreaterThanOrEqual(3);
+    expect(PLAYER_LOOKS.length).toBeLessThanOrEqual(4);
+    expect(PLAYER_LOOKS[0]?.id).toBe(DEFAULT_PLAYER_LOOK);
+    expect(new Set(PLAYER_LOOKS.map(lookKey)).size).toBe(PLAYER_LOOKS.length);
+    expect(new Set(PLAYER_LOOKS.map((l) => l.palette.skin)).size).toBe(PLAYER_LOOKS.length);
+    PLAYER_LOOKS.forEach((l, i) => {
+      expect(playerLookIndex(l.id)).toBe(i);
+      expect(playerLook(i)).toBe(l);
+    });
+    expect(playerLookIndex(undefined)).toBe(0);
+    expect(playerLookIndex('player-gone')).toBe(0);
+    // Decided (planning/decisions/C1.md §14): no preset pairs a cap with a jacket-like top.
+    for (const l of PLAYER_LOOKS)
+      expect(
+        l.headwear === 'cap' && ['jacket', 'track-top', 'parka', 'jumpsuit'].includes(l.outfit),
+        l.id,
+      ).toBe(false);
+    // Clear of the rivals: no preset shares a rival's hair, headwear and outfit together.
+    for (const l of PLAYER_LOOKS)
+      for (const c of Object.values(CAST_LOOKS))
+        expect([l.hair, l.headwear, l.outfit].join(), `${l.id} vs ${c.id}`).not.toBe(
+          [c.hair, c.headwear, c.outfit].join(),
+        );
   });
 
   it('use only known outfits', () => {

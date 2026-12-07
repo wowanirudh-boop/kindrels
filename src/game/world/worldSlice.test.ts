@@ -6,6 +6,9 @@ import { checksumOf, createSliceRegistry, decode, encode, newGame, sliceHandle }
 import {
   adoptLegacyWorldFlags,
   championshipFlag,
+  DEFAULT_PLAYER_LOOK,
+  migrateWorldV2toV3,
+  playerLookOf,
   recordDiscovery,
   startExpedition,
   tryCompleteRegion,
@@ -13,16 +16,34 @@ import {
 import { FLAGS_SLICE } from './flagsSlice';
 import { WORLD_SLICE } from './worldSlice';
 
+/** A save envelope written by hand, as an older build wrote it (the checksum is recomputed). */
+function handWritten(slices: Record<string, { v: number; data: unknown }>): string {
+  return JSON.stringify({
+    format: 'kindrels-save',
+    schema: 1,
+    gameVersion: '0.0.1',
+    savedAt: 'x',
+    seed: 3,
+    slices,
+    checksum: checksumOf(JSON.stringify(slices)),
+  });
+}
+
 describe('world slice', () => {
-  it('is a consistent version-2 slice whose fresh state validates', () => {
+  it('is a consistent version-3 slice whose fresh state validates', () => {
     expect(WORLD_SLICE.key).toBe('world');
-    expect(WORLD_SLICE.version).toBe(2);
+    expect(WORLD_SLICE.version).toBe(3);
     expect(sliceVersionConsistent(WORLD_SLICE)).toBe(true);
     expect(WORLD_SLICE.validate(WORLD_SLICE.init())).toBe(true);
-    expect(WORLD_SLICE.init()).toMatchObject({ stepsWalked: 0, digLedger: {}, discoveries: {} });
+    expect(WORLD_SLICE.init()).toMatchObject({
+      stepsWalked: 0,
+      digLedger: {},
+      discoveries: {},
+      playerLook: 'player-a',
+    });
   });
 
-  it('migrates a version-1 save: the new fields start empty, the rest is kept', () => {
+  it('migrates a version-1 save through v3: the new fields start empty or default, the rest is kept', () => {
     const v1 = {
       regions: {
         tidewater: {
@@ -54,13 +75,53 @@ describe('world slice', () => {
     const back = decode(registry, text);
     expect(back.ok).toBe(true);
     if (!back.ok) return;
-    expect(back.notes).toContainEqual({ kind: 'migrated', key: 'world', from: 1, to: 2 });
+    expect(back.notes).toContainEqual({ kind: 'migrated', key: 'world', from: 1, to: 3 });
     expect(sliceHandle(back.game, WORLD_SLICE).get()).toEqual({
       ...v1,
       stepsWalked: 0,
       digLedger: {},
       discoveries: {},
+      playerLook: 'player-a',
     });
+  });
+
+  it('migrates a version-2 save to v3: the player wears the default look, the rest is kept', () => {
+    const v2 = {
+      regions: {},
+      activeRegion: null,
+      position: { areaId: 'campus', x: 17, y: 16, facing: 'up' },
+      respawn: 'campus',
+      gameDay: 2,
+      quests: {},
+      stepsWalked: 41,
+      digLedger: { 'dig-fx-pit-a': 12 },
+      discoveries: { habitat: ['fx-reeds'] },
+    };
+    const back = decode(createSliceRegistry([WORLD_SLICE]), handWritten({ world: { v: 2, data: v2 } }));
+    expect(back.ok).toBe(true);
+    if (!back.ok) return;
+    expect(back.notes).toContainEqual({ kind: 'migrated', key: 'world', from: 2, to: 3 });
+    const w = sliceHandle(back.game, WORLD_SLICE).get();
+    expect(w).toEqual({ ...v2, playerLook: 'player-a' });
+    expect(playerLookOf(w)).toBe('player-a');
+    expect(migrateWorldV2toV3({ ...v2, playerLook: 'player-c' })).toMatchObject({ playerLook: 'player-c' });
+    expect(() => migrateWorldV2toV3(null)).toThrow();
+  });
+
+  it('round-trips the chosen look and validates it', () => {
+    const registry = createSliceRegistry([WORLD_SLICE]);
+    const game = newGame(registry, 4);
+    const world = sliceHandle(game, WORLD_SLICE);
+    world.set({ ...world.get(), playerLook: 'player-c' });
+    const back = decode(registry, encode(registry, game, { gameVersion: '0', savedAt: 'x' }));
+    expect(back.ok).toBe(true);
+    if (!back.ok) return;
+    expect(playerLookOf(sliceHandle(back.game, WORLD_SLICE).get())).toBe('player-c');
+    expect(WORLD_SLICE.validate({ ...world.get(), playerLook: 3 })).toBe(false);
+    expect(WORLD_SLICE.validate({ ...world.get(), playerLook: 'Not An Id' })).toBe(false);
+    const { playerLook: _p, ...bare } = world.get();
+    expect(WORLD_SLICE.validate(bare)).toBe(true);
+    expect(playerLookOf(bare)).toBe(DEFAULT_PLAYER_LOOK);
   });
 
   it('adopts the step count and dig ledger a version-1 save kept in flags', () => {

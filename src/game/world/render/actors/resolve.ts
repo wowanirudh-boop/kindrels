@@ -85,6 +85,14 @@ export function playerLook(index = 0): CharacterLook {
   return PLAYER_LOOKS[index] ?? (PLAYER_LOOKS[0] as CharacterLook);
 }
 
+/** The index of a player preset by id (the save keeps the id); 0, the default, when unknown. */
+export function playerLookIndex(id: string | undefined): number {
+  return Math.max(
+    0,
+    PLAYER_LOOKS.findIndex((l) => l.id === id),
+  );
+}
+
 const pick = <T>(list: readonly T[], h: number, salt: number): T =>
   list[(((h >>> salt) ^ (h >>> (salt + 7))) >>> 0) % list.length] as T;
 
