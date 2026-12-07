@@ -1,4 +1,5 @@
 /** Maps a review command to the files it writes (HTML, and whether to screenshot it). */
+import { packet, sheets } from './packet';
 import { lintReport, preview } from './pages';
 
 export interface Output {
@@ -14,5 +15,10 @@ export interface Output {
 export function outputs(page: string, arg: string): Output[] {
   if (page === 'preview') return [{ name: `preview-${arg}`, html: preview(arg), png: true }];
   if (page === 'lint') return [{ name: 'lint', html: lintReport(arg), png: false, text: true }];
+  if (page === 'packet')
+    return [
+      { name: 'review', html: packet(), png: false },
+      ...sheets().map((s) => ({ ...s, png: true, width: 1100 })),
+    ];
   throw new Error(`unknown page ${page}`);
 }
