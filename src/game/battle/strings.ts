@@ -103,6 +103,7 @@ export const BATTLE_EN = {
   'volatile.windup': 'Winding up',
   'volatile.drawFire': 'Drawing fire',
   'volatile.focused': 'Focused',
+  'volatile.guardingAlly': 'Guarding an ally',
   'weather.none': 'clear skies',
   'weather.rain': 'rain',
   'weather.storm': 'a storm',

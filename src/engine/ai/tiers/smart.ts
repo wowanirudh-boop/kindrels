@@ -44,8 +44,9 @@ export function smartTurn(ctx: Ctx, req: TurnRequest): TurnCommand {
   const call = ruleCall(ctx, actions);
   if (call) {
     cmd.call = call.call;
-    if (call.replace)
-      cmd.actions = actions.map((a) => ('slot' in a && a.slot === call.replace?.slot ? call.replace : a));
+    const r = call.replace;
+    if (r && 'slot' in r && r.slot !== undefined)
+      cmd.actions = actions.map((a) => ('slot' in a && a.slot === r.slot ? r : a));
   }
   return cmd;
 }
@@ -78,7 +79,7 @@ export function ruleCall(ctx: Ctx, actions: readonly BattleAction[]): RuleCall |
       };
   }
   for (const a of actions) {
-    if (!('slot' in a) || a.kind === 'switch') continue;
+    if (!('slot' in a) || a.slot === undefined || a.kind === 'switch') continue;
     const me = ctx.view.own.active[a.slot];
     if (!me) continue;
     const recover = findCall(ctx, 'cure');

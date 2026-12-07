@@ -95,11 +95,12 @@ export function basicTurn(ctx: Ctx, req: TurnRequest): TurnCommand {
   const rally = findCall(ctx, 'restoreStamina');
   if (rally) {
     const low = actions.find((a) => {
-      if (a.kind === 'rest' || !('slot' in a)) return false;
+      if (a.kind === 'rest' || !('slot' in a) || a.slot === undefined) return false;
       const k = ctx.view.own.active[a.slot]?.kindrel;
       return k !== undefined && k.stamina < BASIC_RALLY_BELOW;
     });
-    if (low && 'slot' in low) cmd.call = { callId: rally.id, target: { side: ctx.me, slot: low.slot } };
+    if (low && 'slot' in low && low.slot !== undefined)
+      cmd.call = { callId: rally.id, target: { side: ctx.me, slot: low.slot } };
   }
   return cmd;
 }
