@@ -1,15 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import type { FormArt, Prim } from '../../contracts/art';
+import { BODY_PLAN_IDS, type BodyPlanId, EYE_STYLES, type FormArt, type Prim } from '../../contracts/art';
 import { familyId, formId } from '../../contracts/ids';
 import {
+  CAPS,
   darken,
   formArtToSvg,
   hexToLab,
+  isBrownTan,
   lintFamily,
   lintFormArt,
+  lintPaletteSpread,
+  lintPlanShare,
+  lintSamePlanLookalikes,
+  MIN_DETAIL_PX,
   outlineColour,
+  PLAN_FAMILY_CAP,
   primRings,
-  SHADE,
+  renderStats,
   SIZE_TABLE,
   silhouetteIoU,
   slotShares,
@@ -108,9 +115,9 @@ describe('art lint', () => {
     expect(rules(example())).toEqual([]);
   });
 
-  it('rejects more than 24 primitives', () => {
+  it('rejects more than 34 primitives', () => {
     const a = example();
-    const dots: Prim[] = Array.from({ length: 18 }, (_, i) => ({
+    const dots: Prim[] = Array.from({ length: 30 }, (_, i) => ({
       k: 'circle',
       d: [-60 + i * 4, -100, 6],
       fill: 'second',
@@ -126,13 +133,13 @@ describe('art lint', () => {
     expect(rules(a)).toContain('palette-slots');
   });
 
-  it('rejects gradients', () => {
+  it('rejects authored gradients (the renderer derives them)', () => {
     const a = example();
     a.palette.accent = 'url(#grad)';
-    expect(rules(a)).toContain('gradient');
+    expect(rules(a)).toContain('authored-paint');
     const b = example();
     b.pieces[0]?.prims.push({ k: 'path', d: 'M0 0L10 0L10 10Z" fill="url(#linearGradient1)', fill: 'base' });
-    expect(rules(b)).toContain('gradient');
+    expect(rules(b)).toContain('authored-paint');
   });
 
   it('rejects features thinner than 10 units', () => {
@@ -186,7 +193,7 @@ describe('formArtToSvg', () => {
     const one = formArtToSvg(example(), 'card', 2.5);
     expect(formArtToSvg(example(), 'card', 2.5)).toBe(one);
     expect(one).toMatchSnapshot();
-    expect(one).not.toMatch(/gradient|opacity|NaN|undefined/i);
+    expect(one).not.toMatch(/NaN|undefined/);
   });
 
   it('draws the outline at exactly outlinePx at every level of detail', () => {
@@ -219,24 +226,16 @@ describe('formArtToSvg', () => {
     expect(formArtToSvg(example(), 'rig', 3, { mirror: true })).toContain('scale(-1 1)');
   });
 
-  it('shades each large piece with a crescent mask and darkens far-side pieces', () => {
+  it('shades every shape with a volume overlay and tints far-side pieces', () => {
     const a = example();
     const svg = formArtToSvg(a, 'rig', 3);
-    const shade = darken(a.palette.base, SHADE.darkenL);
-    // The crescent is the piece minus a copy moved up and towards the front.
-    const masks = [...svg.matchAll(/<mask [^>]*>.*?<\/mask>/g)].map((m) => m[0]);
-    expect(masks.length).toBeGreaterThan(0);
-    for (const m of masks) {
-      const t = m.match(/fill="#000000" transform="translate\(([-\d.]+) ([-\d.]+)\)"/);
-      expect(t).not.toBeNull();
-      expect(Number(t?.[1])).toBeGreaterThan(0);
-      expect(Number(t?.[2])).toBeLessThan(0);
-    }
-    expect(svg).toContain(`fill="${shade}"`);
-    // Far-side legs are painted wholly in the shade colour of their slot.
+    // Flat slot colour first, then the derived overlay on the same geometry.
+    expect(svg).toContain(`fill="${a.palette.base}"`);
+    expect(svg).toMatch(/<radialGradient id="[^"]*-v-matte"/);
     const far = svg.match(/<g data-piece="legsF"[\s\S]*?(?=<g data-piece=)/)?.[0] ?? '';
-    expect(far).toContain(`fill="${darken(a.palette.second, SHADE.darkenL)}"`);
-    expect(formArtToSvg(a, 'rig', 3, { shade: false })).not.toContain('<mask');
+    expect(far).toContain('-vf-matte)');
+    const off = formArtToSvg(a, 'rig', 3, { shade: false });
+    expect(off).not.toMatch(/Gradient id="[^"]*-v/);
   });
 
   it('derives the outline and shade colours', () => {
@@ -259,5 +258,332 @@ describe('metrics', () => {
     const s = slotShares(example());
     expect(s.base).toBeGreaterThan(0.5);
     expect(s.base + s.second + s.accent + s.extra).toBeCloseTo(1, 5);
+  });
+});
+
+/** Screen px of every drawn stroke and round detail in an SVG (outline-under strokes show half). */
+function detailSizesPx(svg: string): { strokes: number[]; rounds: number[] } {
+  const vb = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? '').split(' ').map(Number);
+  const k = Number(svg.match(/ width="([^"]+)"/)?.[1]) / (vb[2] as number);
+  const body = svg.replace(/<defs>[\s\S]*?<\/defs>/, '');
+  const strokes: number[] = [];
+  for (const m of body.matchAll(/<(g|path|ellipse|circle|rect)\b([^>]*)>/g)) {
+    const attrs = m[2] ?? '';
+    const sw = attrs.match(/stroke-width="([^"]+)"/);
+    if (!sw) continue;
+    // Outline-under groups fill and stroke in one colour; only half the stroke shows.
+    const under = /fill="(#[0-9A-F]{6})" stroke="\1"/i.test(attrs);
+    strokes.push(Number(sw[1]) * k * (under ? 0.5 : 1));
+  }
+  const rounds: number[] = [];
+  for (const m of body.matchAll(/<circle\b[^>]*\sr="([^"]+)"/g)) rounds.push(2 * Number(m[1]) * k);
+  for (const m of body.matchAll(/<ellipse\b[^>]*\srx="([^"]+)" ry="([^"]+)"/g))
+    rounds.push(2 * Math.min(Number(m[1]), Number(m[2])) * k);
+  return { strokes, rounds };
+}
+
+describe('style v2 finish', () => {
+  const withEyes = (style: (typeof EYE_STYLES)[number]): FormArt => ({
+    ...example(),
+    eyes: {
+      ...example().eyes,
+      style,
+      iris: 'accent',
+      at: style === 'mono' ? [[90, -154]] : example().eyes.at,
+    },
+  });
+
+  it('renders every eye style deterministically, with the iris from a palette slot', () => {
+    for (const style of EYE_STYLES) {
+      const svg = formArtToSvg(withEyes(style), 'card', 2.5);
+      expect(svg).toBe(formArtToSvg(withEyes(style), 'card', 2.5));
+      expect(svg).toContain('data-bone="eyes"');
+      expect(svg).not.toMatch(/NaN|undefined/);
+      if (style !== 'bead') expect(svg.split('data-bone="eyes"')[1]).toContain(example().palette.accent);
+    }
+  });
+
+  it('keeps every stroke and detail at least 1.5 px at 48 px (level of detail)', () => {
+    for (const style of EYE_STYLES) {
+      const a = withEyes(style);
+      a.pieces[2] = {
+        ...(a.pieces[2] as FormArt['pieces'][number]),
+        surface: 'glossy',
+        marking: { kind: 'spots', fill: 'second' },
+      };
+      a.pieces[4]?.prims.push({ k: 'path', d: 'M60 -170Q70 -176 80 -170', fill: 'base', w: 0.6 });
+      const svg = formArtToSvg(a, 'icon', 2, { boxPx: 48 });
+      const { strokes, rounds } = detailSizesPx(svg);
+      expect(Math.min(...strokes)).toBeGreaterThanOrEqual(MIN_DETAIL_PX - 1e-6);
+      expect(Math.min(...rounds)).toBeGreaterThanOrEqual(MIN_DETAIL_PX - 1e-6);
+    }
+  });
+
+  it('drops markings and short lines at icon size but keeps them on the card', () => {
+    const a = example();
+    a.pieces[2] = {
+      ...(a.pieces[2] as FormArt['pieces'][number]),
+      prims: [{ k: 'ellipse', d: [-10, -100, 84, 44], fill: 'base' }],
+      marking: { kind: 'stripes', fill: 'accent', size: 0.08 },
+    };
+    const card = formArtToSvg(a, 'card', 2.5);
+    const icon = formArtToSvg(a, 'icon', 2, { boxPx: 48 });
+    expect(card).toContain(`fill="${a.palette.accent}" fill-rule="evenodd"`);
+    expect(icon).not.toContain(`fill="${a.palette.accent}" fill-rule="evenodd"`);
+  });
+
+  it('draws a soft ground shadow on cards only by default', () => {
+    expect(formArtToSvg(example(), 'card', 2.5)).toContain('data-shadow');
+    expect(formArtToSvg(example(), 'rig', 3)).not.toContain('data-shadow');
+    expect(formArtToSvg(example(), 'rig', 3, { shadow: true })).toContain('data-shadow');
+  });
+
+  it('counts the card render within the v2 caps', () => {
+    const st = renderStats(formArtToSvg(example(), 'card', 2.5));
+    expect(st.shapes).toBeLessThanOrEqual(CAPS.renderShapes);
+    expect(st.gradients).toBeGreaterThan(0);
+  });
+});
+
+describe('lint v2 fixtures', () => {
+  const piece = (id: string, extra: Partial<FormArt['pieces'][number]> = {}): FormArt['pieces'][number] => ({
+    id,
+    bone: 'body',
+    z: 2.5,
+    prims: [{ k: 'ellipse', d: [0, -110, 30, 16], fill: 'second' }],
+    ...extra,
+  });
+  const accepted: [string, (a: FormArt) => void][] = [
+    ['the example', () => {}],
+    [
+      'a glossy piece with stripes',
+      (a) => {
+        a.pieces[2]?.prims.splice(1, 1);
+        Object.assign(a.pieces[2] as object, {
+          surface: 'glossy',
+          marking: { kind: 'stripes', fill: 'second' },
+        });
+      },
+    ],
+    [
+      'countershading and a patch on one piece',
+      (a) => Object.assign(a.pieces[2] as object, { belly: { fill: 'second' } }),
+    ],
+    [
+      'whiskers on a furred head',
+      (a) => {
+        Object.assign(a.pieces[4] as object, { surface: 'fur' });
+        a.pieces.push({ ...piece('whiskers'), bone: 'head', z: 6 });
+      },
+    ],
+    ['a hook that shows in the silhouette', (a) => Object.assign(a.pieces[1] as object, { role: 'hook' })],
+  ];
+  const rejected: [string, string, (a: FormArt) => void][] = [
+    ['bracers', 'worn-item', (a) => a.pieces.push(piece('bracerN'))],
+    ['a belt', 'worn-item', (a) => a.pieces.push(piece('belt'))],
+    ['gloves', 'worn-item', (a) => a.pieces.push(piece('gloveF'))],
+    ['a type sticker', 'sticker', (a) => a.pieces.push(piece('bolt-sticker'))],
+    [
+      'a lone forehead mark',
+      'sticker',
+      (a) => a.pieces[4]?.prims.push({ k: 'circle', d: [70, -170, 5], fill: 'accent', mark: true }),
+    ],
+    ['blush on a scaled head', 'blush', (a) => a.pieces.push({ ...piece('blush'), bone: 'head' })],
+    [
+      'whiskers on a glossy head',
+      'whiskers',
+      (a) => {
+        Object.assign(a.pieces[4] as object, { surface: 'glossy' });
+        a.pieces.push({ ...piece('whiskers'), bone: 'head' });
+      },
+    ],
+    [
+      'two mark families on one piece',
+      'mark-family',
+      (a) => Object.assign(a.pieces[2] as object, { marking: { kind: 'spots', fill: 'second' } }),
+    ],
+    [
+      'four features',
+      'features',
+      (a) => {
+        for (const p of a.pieces.slice(0, 4)) p.role = 'feature';
+      },
+    ],
+    [
+      'a hook hidden inside the body',
+      'hook-silhouette',
+      (a) => a.pieces.push({ ...piece('hook'), role: 'hook' }),
+    ],
+    [
+      'too many primitives',
+      'primitives',
+      (a) =>
+        a.pieces.push({
+          ...piece('lumps'),
+          prims: Array.from({ length: CAPS.primitives }, (_, i) => ({
+            k: 'circle' as const,
+            d: [-60 + i * 3, -100, 6],
+            fill: 'base' as const,
+          })),
+        }),
+    ],
+    [
+      'too many interior lines',
+      'interior-lines',
+      (a) =>
+        a.pieces[2]?.prims.push(
+          ...Array.from({ length: CAPS.interiorLines + 1 }, (_, i) => ({
+            k: 'path' as const,
+            d: `M${-60 + i * 8} -110L${-60 + i * 8} -96`,
+            fill: 'base' as const,
+          })),
+        ),
+    ],
+    [
+      'too many patches',
+      'marks',
+      (a) =>
+        a.pieces[2]?.prims.push(
+          ...Array.from({ length: CAPS.marks }, (_, i) => ({
+            k: 'circle' as const,
+            d: [-60 + i * 14, -110, 6],
+            fill: 'second' as const,
+            mark: true,
+          })),
+        ),
+    ],
+    [
+      'too many marked pieces',
+      'marked-pieces',
+      (a) => {
+        for (const p of a.pieces) p.marking = { kind: 'spots', fill: 'second' };
+        a.pieces[2]?.prims.splice(1, 1);
+      },
+    ],
+    [
+      'markings too fine',
+      'marking',
+      (a) =>
+        Object.assign(a.pieces[1] as object, { marking: { kind: 'dapples', fill: 'second', size: 0.02 } }),
+    ],
+    [
+      'too many opacity layers',
+      'render-opacity',
+      (a) => {
+        a.pieces = a.pieces.map((p, i) => ({
+          ...p,
+          surface: 'gel' as const,
+          prims: [
+            ...p.prims,
+            ...(i === 2
+              ? Array.from({ length: 9 }, (_, j) => ({
+                  k: 'ellipse' as const,
+                  d: [-60 + j * 2, -100, 40, 30],
+                  fill: 'base' as const,
+                }))
+              : []),
+          ],
+        }));
+        for (let j = 0; j < 9; j++)
+          a.pieces.push({
+            ...piece(`blob${j}`),
+            z: 10 + j,
+            surface: 'gel',
+            prims: [{ k: 'circle', d: [-60 + j * 12, -60, 24], fill: 'base' }],
+          });
+      },
+    ],
+    [
+      'an unknown eye style',
+      'eye-style',
+      (a) => {
+        (a.eyes as { style: string }).style = 'sticker';
+      },
+    ],
+  ];
+  for (const [name, edit] of accepted)
+    it(`accepts ${name}`, () => {
+      const a = example();
+      edit(a);
+      expect(rules(a)).toEqual([]);
+    });
+  for (const [name, rule, edit] of rejected)
+    it(`rejects ${name}`, () => {
+      const a = example();
+      edit(a);
+      expect(rules(a)).toContain(rule);
+    });
+});
+
+describe('batch checks', () => {
+  // Pilot A v1's identity colours (stage-1 base slots), before the style v2 redraw.
+  const V1 = {
+    brimbub: '#EDB82E',
+    curlguard: '#6B86A6',
+    dropod: '#4FA04A',
+    echolet: '#8C7A6A',
+    kiteray: '#23767A',
+    narwee: '#4F8FBF',
+    nutgrub: '#3F9A5C',
+    puffwick: '#2D4C74',
+    raggard: '#C7BCEA',
+    sandsift: '#E6B96E',
+    shagling: '#D9A464',
+    zapsand: '#CFA866',
+  };
+  const batch = (m: Record<string, string>) =>
+    Object.entries(m).map(([family, colour]) => ({ family, colour }));
+
+  it('classifies brown/tan and leaves cream, orange and red out', () => {
+    expect(isBrownTan('#D9A464')).toBe(true);
+    expect(isBrownTan('#8C7A6A')).toBe(true);
+    expect(isBrownTan('#E8DBC0')).toBe(false);
+    expect(isBrownTan('#EDB82E')).toBe(false);
+    expect(isBrownTan('#A8473C')).toBe(false);
+  });
+
+  it('fails pilot A v1 palettes: too much brown/tan, a crowded sector, too few sectors', () => {
+    const rules = lintPaletteSpread(batch(V1)).map((i) => i.rule);
+    expect(rules).toContain('brown-tan');
+    expect(rules).toContain('hue-sector');
+    expect(rules).toContain('hue-spread');
+  });
+
+  it('passes a spread batch', () => {
+    const v2 = {
+      ...V1,
+      curlguard: '#A8473C',
+      echolet: '#8A7484',
+      sandsift: '#D27A45',
+      shagling: '#E8DBC0',
+      zapsand: '#B8655E',
+    };
+    expect(lintPaletteSpread(batch(v2))).toEqual([]);
+  });
+
+  it('caps a plan at 28 families and fails a 29-family fixture', () => {
+    expect(PLAN_FAMILY_CAP).toBe(28);
+    const fams = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({ family: `f${i}`, plan: 'quadruped' as const }));
+    expect(lintPlanShare(fams(28)).filter((i) => i.level === 'error')).toEqual([]);
+    const issues = lintPlanShare(fams(29));
+    expect(issues.map((i) => [i.level, i.rule])).toContainEqual(['error', 'plan-share']);
+  });
+
+  it('warns once 50 families exist and a plan holds more than 8% of them', () => {
+    const fams = Array.from({ length: 50 }, (_, i) => ({
+      family: `f${i}`,
+      plan: i < 5 ? 'serpent' : (BODY_PLAN_IDS.filter((p) => p !== 'serpent')[i % 15] as BodyPlanId),
+    }));
+    expect(lintPlanShare(fams).map((i) => i.level)).toEqual(['warn']);
+    expect(lintPlanShare(fams.slice(0, 49))).toEqual([]);
+  });
+
+  it('warns on same-plan look-alikes from different families only', () => {
+    const a = example();
+    const b = { ...example(), familyId: familyId('other'), formId: formId('otherform') };
+    expect(lintSamePlanLookalikes([a, b]).map((i) => i.rule)).toEqual(['same-plan-lookalike']);
+    expect(lintSamePlanLookalikes([a, { ...b, plan: 'serpent' }])).toEqual([]);
+    expect(lintSamePlanLookalikes([a, { ...a, formId: formId('stage2') }])).toEqual([]);
   });
 });

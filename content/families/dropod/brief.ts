@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dropod'),
-  version: 1,
+  version: 2,
   concept:
     'A mangrove seed pod that drops into the delta, stands up on its roots and grows into a walking mangrove.',
   inspiration: [
@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
     water: 'a teal waterline band on the lower body',
   },
   hook: 'a pointed propagule pod that walks on stilt roots',
-  anchors: ['green pod body with a face', 'brown arching roots', 'pale leaf pair or canopy on top'],
+  anchors: ['green pod body with a face', 'brown stilt roots', 'pale leaf pair or canopy on top'],
   eyes: 'round, large and glossy, set high on the pod; a small smile',
   stages: [
     {
@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'water'],
-      change: 'rises on four arching stilt roots; a teal waterline appears',
+      change: 'rises tall and narrow on three straight stilt roots; a teal waterline appears',
       anatomy: ['roots', 'legs'],
     },
     {
@@ -55,7 +55,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['grass', 'water'],
-      change: 'the leaves become a wide three-lobed canopy; the root cage widens',
+      change:
+        'squats into a broad low trunk under a four-leaf crown, on a wide fan of five arching roots (wide and low where Stiltsprout is tall and narrow)',
       anatomy: ['roots', 'legs'],
     },
   ],

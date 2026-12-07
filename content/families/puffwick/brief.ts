@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('puffwick'),
-  version: 2,
+  version: 3,
   concept:
     'A cliff seabird whose oversized beak is striped like a lighthouse and, at the final stage, glows at dusk.',
   inspiration: [
@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'an oversized beak striped like a lighthouse',
   anchors: ['dark slate body with a white face and belly', 'red beak bands', 'gold feet'],
-  eyes: 'oval with white sclera and a forward-looking pupil (alert, curious); a bill line between the mandibles',
+  eyes: 'wide with amber irises (alert, curious); a bill line between the mandibles',
   stages: [
     {
       formId: formId('puffwick'),

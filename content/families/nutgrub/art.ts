@@ -1,7 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, mk, motion, pc, po, provenance, rr } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, mk, motion, pc, po, provenance, px } from '../../art/plans/kit';
 
 const family = 'nutgrub';
+const grub = { surface: 'glossy' } as const;
 const palette = { base: '#3F9A5C', second: '#F3DDA8', accent: '#B4E04E', extra: '#A86A3A' };
 
 /** Three thin jointed legs: hip and foot x pairs. */
@@ -22,14 +23,27 @@ const nutgrub = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('tail', 'tail1', 1, ci('base', -78, -36, 32), mk(rr('second', -64, -36, 14, 80, 4))),
-    pc('body', 'body', 2, ci('base', -34, -54, 46), mk(rr('second', -14, -54, 16, 100, 4))),
+    px(
+      'tail',
+      'tail1',
+      1,
+      { ...grub, marking: { kind: 'bands', fill: 'second', n: 2, size: 0.2 } },
+      ci('base', -78, -36, 32),
+    ),
+    px(
+      'body',
+      'body',
+      2,
+      { ...grub, marking: { kind: 'bands', fill: 'second', n: 2, size: 0.16, area: [0.3, 0, 1, 1] } },
+      ci('base', -34, -54, 46),
+    ),
     pc('feet', 'legFN', 3, el('second', -40, -8, 20, 9), el('second', 2, -8, 20, 9)),
-    pc('head', 'head', 4, ci('base', 26, -92, 58), ln('M58 -66Q68 -60 78 -67')),
-    pc(
+    px('head', 'head', 4, grub, ci('base', 26, -92, 58), ln('M58 -66Q68 -60 78 -67')),
+    px(
       'seed',
       'armN',
       5,
+      { surface: 'glossy', role: 'hook' },
       lf('accent', 86, -74, 108, -116, 24, 4),
       el('extra', 86, -40, 30, 36),
       ln('M74 -66Q86 -58 98 -66'),
@@ -56,25 +70,27 @@ const seedroller = form({
   id: 'seedroller',
   family,
   plan: 'insect',
+  surface: 'chitin',
   cls: 's',
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...legs('base', 5, 30, 50, -6, 0, -44, -60)),
-    pc(
+    px(
       'seed',
       'crest',
       2,
+      { surface: 'glossy', role: 'hook' },
       lf('accent', -18, -150, -46, -176, 22, -4),
       lf('accent', -14, -150, 12, -180, 22, 4),
       el('extra', -16, -126, 36, 28),
       ln('M-16 -152Q-24 -126 -16 -100'),
     ),
-    pc(
+    px(
       'shell',
       'body',
       3,
+      { surface: 'chitin', belly: { fill: 'second', depth: 0.3 } },
       el('base', -12, -84, 80, 38),
-      mk(el('second', -8, -50, 80, 12)),
       ln('M62 -98Q-10 -110 -88 -86'),
     ),
     pc(
@@ -107,16 +123,24 @@ const grovescarab = form({
   id: 'grovescarab',
   family,
   plan: 'insect',
+  surface: 'chitin',
   cls: 'm',
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...legs('base', 7, 40, 62, -4, 4, -50, -70)),
-    pc('wingF', 'wingF', 1, lf('accent', -6, -112, -84, -206, 58, 10)),
-    pc('shell', 'body', 2, el('base', -10, -88, 92, 42), mk(el('second', -6, -52, 92, 13))),
-    pc(
+    px('wingF', 'wingF', 1, { role: 'hook' }, lf('accent', -6, -112, -84, -206, 58, 10)),
+    px(
+      'shell',
+      'body',
+      2,
+      { surface: 'chitin', belly: { fill: 'second', depth: 0.3 } },
+      el('base', -10, -88, 92, 42),
+    ),
+    px(
       'wing',
       'wingN',
       3,
+      { role: 'hook' },
       lf('accent', 44, -112, -128, -168, 66, -12),
       ln('M34 -114Q-40 -140 -116 -166'),
       ln('M-10 -128L-30 -160'),
@@ -130,10 +154,11 @@ const grovescarab = form({
       ci('base', 92, -82, 34),
       lf('second', 116, -66, 132, -54, 13, 4),
     ),
-    pc(
+    px(
       'flower',
       'earN',
       5,
+      { role: 'feature' },
       po(
         'second',
         132,
