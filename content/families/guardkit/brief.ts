@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('guardkit'),
-  version: 1,
+  version: 2,
   concept:
     'A sentinel meerkat that stands upright on lookout while its fur stands on end with static, crackling into a tall crest as it grows.',
   inspiration: [

@@ -7,11 +7,13 @@ import {
   form,
   lf,
   limb,
+  lw,
   mk,
   motion,
   muzzle,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -47,7 +49,7 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number, s: number, fl: number) =>
   });
 
 /** A forearm held at the chest with the charcoal paw drooping and three pale claws. */
-const arm = (sh: XY, el0: XY, paw: XY, r: number) => [
+const arm = (sh: XY, el0: XY, paw: XY, r: number, ang = 100) => [
   ca('base', sh[0], sh[1], el0[0], el0[1], r, r * 0.85),
   sub(ca('base', el0[0], el0[1], paw[0], paw[1], r * 0.85, r * 0.75), 0.45),
   sub(el('second', paw[0] + 2, paw[1] + r * 0.5, r * 0.9, r * 1.1, 10), 0.45),
@@ -58,7 +60,7 @@ const arm = (sh: XY, el0: XY, paw: XY, r: number) => [
       [paw[0] + r * 1.2, paw[1] + r * 1.2],
     ],
     10,
-    100,
+    ang,
     0.2,
   ),
 ];
@@ -141,6 +143,17 @@ const guardkit = form({
   dy: -2,
 });
 
+/** A leg up on tiptoe: haunch, shin, a raised charcoal foot with pale claws at the toe. */
+const tiptoe = (hip: XY, knee: XY, ankle: XY, toe: XY, t: number, s: number) => [
+  ...limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'base', foot: 'none' }),
+  sub(lf('second', ankle[0], ankle[1], toe[0], toe[1], 15, 2), 0.5),
+  ...claws('extra', [[toe[0] - 2, toe[1] - 2]], 10, 20, 0.2),
+];
+
+/** A static spark tick: a small yellow bolt at a crest tip. */
+const spark = (x: number, y: number) =>
+  po('accent', x, y, x + 9, y - 9, x + 4, y - 9, x + 12, y - 19, x - 1, y - 7, x + 4, y - 7);
+
 const guardvolt = form({
   id: 'guardvolt',
   family,
@@ -156,72 +169,81 @@ const guardvolt = form({
       0,
       ...tail(
         [
-          [-26, -56, 12],
-          [-50, -24, 10],
-          [-86, -10, 8],
-          [-120, -10, 6],
+          [-24, -76, 12],
+          [-44, -48, 10],
+          [-56, -22, 8],
+          [-76, -10, 7],
+          [-102, -10, 6],
         ],
-        [-102, -10, -130, -9],
+        [-88, -10, -112, -9],
       ),
     ),
-    pc('legF', 'legBN', 1, ...hind([-22, -64], [-8, -34], [-22, -14], 18, 12, 44)),
-    pc('armF', 'armF', 1, ...arm([0, -156], [20, -134], [32, -140], 9)),
+    pc('legF', 'legBN', 1, ...tiptoe([-16, -72], [-6, -46], [-14, -24], [6, -7], 17, 10)),
+    pc('armF', 'armF', 1, ...arm([2, -166], [20, -146], [32, -150], 9)),
     px(
       'crest',
       'crest',
       2,
       { role: 'hook' },
       ...crest([
-        [[-26, -168], [-66, -186], 3, 30],
-        [[-16, -190], [-54, -222], 4, 36],
-        [[4, -216], [-16, -258], 5, 42],
+        [[-24, -176], [-64, -194], 3, 30],
+        [[-14, -200], [-52, -234], 4, 36],
+        [[6, -230], [-12, -270], 5, 42],
       ]),
+      spark(-74, -188),
+      spark(-60, -236),
+      spark(-22, -272),
     ),
     px(
       'body',
       'body',
       3,
-      { belly: { fill: 'extra', depth: 0.14 } },
-      el('base', -4, -118, 36, 76, 6),
-      sub(tuft('base', [-36, -150], [-56, -132], 3, 28, false), 0.45),
+      {
+        belly: { fill: 'extra', depth: 0.14 },
+        marking: { kind: 'bands', fill: 'second', n: 4, size: 0.1, area: [0, 0.3, 0.5, 0.8] },
+      },
+      el('base', -4, -124, 34, 74, 4),
+      lw('M10 -156Q20 -150 28 -156', 0.6),
+      lw('M12 -134Q22 -128 30 -134', 0.6),
+      lw('M10 -112Q20 -106 28 -112', 0.6),
     ),
-    pc('leg', 'legFN', 4, ...hind([8, -62], [30, -36], [18, -14], 20, 12, 48)),
-    pc('arm', 'armN', 5, ...arm([20, -158], [42, -136], [56, -142], 10)),
+    pc('leg', 'legFN', 4, ...tiptoe([10, -72], [26, -46], [18, -24], [40, -7], 19, 11)),
+    pc('arm', 'armN', 5, ...arm([20, -168], [50, -186], [44, -228], 10, 10)),
     px(
       'head',
       'head',
       6,
       fur,
       ...head(
-        [14, -196],
-        32,
-        [50, -188, 24, 14, 8],
-        'M8 -214L50 -216L48 -192L38 -186L44 -180L22 -156L28 -176L14 -178L20 -190L8 -196Z',
+        [16, -212],
+        30,
+        [52, -204, 23, 13, 8],
+        'M10 -230L52 -232L50 -208L40 -202L46 -196L24 -172L30 -192L16 -194L22 -206L10 -212Z',
       ),
     ),
-    pc('ear', 'earN', 7, lf('second', -14, -190, -2, -210, 16, -5)),
+    pc('ear', 'earN', 7, lf('second', -12, -206, 0, -226, 16, -5)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [24, -200],
-      [38, -202],
+      [26, -216],
+      [40, -218],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [14, -196],
-  mouth: [72, -186],
-  center: [-6, -114],
+  head: [16, -212],
+  mouth: [72, -202],
+  center: [-4, -124],
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
-  hook: 'a tall crackling crest of static-raised fur from crown to shoulders, and a lightning-bolt dark mask',
-  k: 0.9,
-  dx: 8,
+  hook: 'a tall crackling crest of static-raised fur from crown to shoulders with spark ticks, and a lightning-bolt dark mask',
+  k: 0.86,
+  dx: 12,
   dy: -2,
 });
 
 export default {
-  provenance: provenance('content/families/guardkit/brief.ts', 'P05', 1),
+  provenance: provenance('content/families/guardkit/brief.ts', 'P05', 2),
   arts: [guardkit, guardvolt],
 } satisfies FormArtModule;

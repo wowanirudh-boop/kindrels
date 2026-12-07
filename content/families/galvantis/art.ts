@@ -2,12 +2,12 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
   claws,
-  el,
   form,
   jointLeg,
   lf,
   lw,
   motion,
+  pa,
   pc,
   po,
   provenance,
