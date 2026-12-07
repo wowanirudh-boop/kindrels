@@ -498,13 +498,13 @@ function detailView(
   };
   const prev = button({
     label: tr('cat.detail.prev'),
-    disabledReason: at > 0 ? null : tr('cat.detail.prev'),
+    disabledReason: at > 0 ? null : tr('cat.detail.first'),
     onPress: () => go(-1),
   });
   prev.dataset.key = 'prev';
   const next = button({
     label: tr('cat.detail.next'),
-    disabledReason: at >= 0 && at < list.length - 1 ? null : tr('cat.detail.next'),
+    disabledReason: at >= 0 && at < list.length - 1 ? null : tr('cat.detail.last'),
     onPress: () => go(1),
   });
   next.dataset.key = 'next';

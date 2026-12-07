@@ -39,6 +39,8 @@ export const T26_EN = {
   // Detail
   'cat.detail.prev': 'Previous',
   'cat.detail.next': 'Next',
+  'cat.detail.first': 'This is the first entry',
+  'cat.detail.last': 'This is the last entry',
   'cat.detail.types': 'Types',
   'cat.detail.stage': 'Stage',
   'cat.detail.size': 'Size class',
