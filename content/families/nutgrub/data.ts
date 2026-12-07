@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'nutgrub',
-        index: 786,
+        index: 816,
         familyId: 'nutgrub',
         stage: 1,
         final: false,
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'seedroller',
-        index: 787,
+        index: 817,
         familyId: 'nutgrub',
         stage: 2,
         final: false,
@@ -530,7 +530,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'grovescarab',
-        index: 788,
+        index: 818,
         familyId: 'nutgrub',
         stage: 3,
         final: true,
@@ -810,7 +810,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nutgrub:
     'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
-  seedroller: 'Becomes a six-legged beetle.',
+  seedroller: 'Becomes a six-legged beetle; the seed rides on its shell and has two leaves.',
   grovescarab:
     'The seed opens into two leaf-shaped wing cases held up from the back. Where a Grovescarab sheds its leaf wing cases in autumn, a grove grows.',
 };

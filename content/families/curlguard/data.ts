@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'curlguard',
-        index: 773,
+        index: 803,
         familyId: 'curlguard',
         stage: 1,
         final: false,
@@ -273,7 +273,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'platefist',
-        index: 774,
+        index: 804,
         familyId: 'curlguard',
         stage: 2,
         final: true,
