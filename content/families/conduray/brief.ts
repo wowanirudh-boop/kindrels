@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('conduray'),
-  version: 2,
+  version: 3,
   concept:
     'A torpedo ray of the delta shallows: a round golden disc with two kidney-shaped electric organs glowing through it, crackling with sparks.',
   inspiration: [
@@ -14,13 +14,14 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'tidewater', tier: 2, regions: ['tidewater', 'iron-capital'] },
   habitats: ['sandy delta shallows', 'flooded cellars of the iron capital', 'lantern-barge moorings'],
   plan: 'ray',
-  motion: 'swim idle, gliding a hand above the floor; swoop attack with a discharge',
+  motion:
+    'swim idle, gliding flat a hand above the floor (drawn from above in a 3/4 view, the tail flicked to one side); swoop attack with a discharge',
   typeLogic:
     'Electric: a real electric ray. The two organs glow cyan through the disc with zigzag cells, and sparks jump from them; the hide is electric yellow-gold.',
   palette: { base: '#E2B23A', second: '#FFF2CF', accent: '#3FD3EC', extra: '#8A5A1E' },
   typeCueSlot: 'accent',
-  shapeCues: { electric: 'zigzag cells in the organs and zigzag sparks jumping off the disc' },
-  hook: 'two kidney-shaped organs glowing cyan through the golden disc, zigzag-celled, with sparks leaping off',
+  shapeCues: { electric: 'zigzag cells in the organs and zigzag sparks crackling along the disc rim' },
+  hook: 'two kidney-shaped organs glowing cyan through the flat golden disc, zigzag-celled, with sparks crackling along its rim',
   anchors: [
     'a near-round disc with a pale underside rim',
     'a thick tail with two small dorsal fins and a rounded paddle tail fin',

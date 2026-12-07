@@ -40,7 +40,10 @@ function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
 function cheliped(sh: XY, el0: XY, wr: XY, s: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const u: XY = [Math.cos(t), Math.sin(t)];
-  const at = (f: number, g: number): XY => [R(wr[0] + (u[0] * f - u[1] * g) * s), R(wr[1] + (u[1] * f + u[0] * g) * s)];
+  const at = (f: number, g: number): XY => [
+    R(wr[0] + (u[0] * f - u[1] * g) * s),
+    R(wr[1] + (u[1] * f + u[0] * g) * s),
+  ];
   return [
     ...jointLeg('base', [sh, el0, wr], 8 * s, { knees: true }),
     el('base', ...at(16, 0), 20 * s, 11 * s, a),
@@ -101,7 +104,13 @@ const jinxnip = form({
       wisp(-70, -124, 98, 76, -55, 8),
       wisp(-66, -64, 124, 50, 50, 8.5),
     ),
-    pc('legsF', 'legBF', 1, ...leg([-16, -64], [-42, -136], [-60, -2], 9.5), ...leg([16, -64], [44, -134], [66, -2], 9.5)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-16, -64], [-42, -136], [-60, -2], 9.5),
+      ...leg([16, -64], [44, -134], [66, -2], 9.5),
+    ),
     pc('clawF', 'armF', 2, ...cheliped([40, -62], [52, -96], [62, -104], 0.85, -36)),
     px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-6, -62, 1.2, -4)),
     pc(
@@ -158,7 +167,7 @@ const jinxstilt = form({
       ...leg([12, -86], [58, -152], [84, -2], 10),
     ),
     pc('clawF', 'armF', 2, ...cheliped([20, -108], [14, -164], [26, -206], 1, -100)),
-        px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -88, 1.4, -18)),
+    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -88, 1.4, -18)),
     pc(
       'legs',
       'legBN',

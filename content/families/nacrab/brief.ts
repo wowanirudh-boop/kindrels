@@ -32,7 +32,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#7C8566', second: '#ECE6F0', accent: '#8CC8BC', extra: '#C9573F' },
   typeCueSlot: 'accent',
   shapeCues: {
-    water: 'a smooth rounded river-stone carapace with a pearly rim and a nacre-teal sheen, flattened paddle-like last legs',
+    water:
+      'a smooth rounded river-stone carapace with a pearly rim and a nacre-teal sheen, flattened paddle-like last legs',
     fighting:
       'two equal oversized closed chelae held up in a guard like fists, red-banded palms, knobbly tubercles',
   },
@@ -62,7 +63,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'rock'],
-      change: 'the shell grows broad and flat like a big river stone; the near claw grows into a massive boulder claw held high',
+      change:
+        'the shell grows broad and flat like a big river stone; the near claw grows into a massive boulder claw held high',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {

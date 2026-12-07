@@ -4,11 +4,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('ulubell'),
-  version: 2,
+  version: 3,
   concept:
-    'A sky jelly that drifts through the shattered island ruins: a frosted lavender bell with ringed eyes and glowing ring organs inside, ruffled oral arms and tentacles that taper into ghostly wisps.',
+    'A sky jelly that drifts through the shattered island ruins: a frosted lavender bell with ringed eye spots on its rim and glowing ring organs inside, ruffled oral arms and tentacles that taper into ghostly wisps; grown, it becomes a lion\'s-mane jelly with a curtain of hair-fine tentacles.',
   inspiration: [
     'moon jellies and their four ring-shaped organs seen through the bell',
+    'lion\'s mane jellies: a wide lobed saucer bell over a dense curtain of hair-fine tentacles',
+    'the small sense organs (with eye spots) that jellies carry in the notches of the bell rim',
     'frosted glass bells and lanterns left in ruined towers',
     'drifting will-o-the-wisp lights',
     'upside-down jellies that settle bell-down on the bottom and raise their frilled oral arms upward',
@@ -28,7 +30,7 @@ export const brief: FamilyBrief = {
   palette: { base: '#B9A7E0', second: '#EEE8FA', accent: '#D86AB4', extra: '#6A5A9E' },
   typeCueSlot: 'accent',
   shapeCues: {
-    psychic: 'rose rings around both eyes and three ring organs inside the round bell; a symmetric bell',
+    psychic: 'rose rings around both rim eye spots and the ring organs inside the round bell; a symmetric bell',
     ghost: 'no feet; long tentacles tapering into curled wisps',
     terra:
       'a bell flattened on the soil like a pad, rim lobes gripping the ground, ochre pebbles caught in the fronds',
@@ -36,10 +38,11 @@ export const brief: FamilyBrief = {
   hook: 'a frosted bell with rose eye-rings, trailing tentacles that curl into wisps',
   anchors: [
     'lavender bell with a scalloped frost-white rim of lobes',
-    'rose rings around the eyes and ring organs in the bell',
+    'rose rings around the rim eye spots and ring organs in the bell',
     'ruffled frost-white oral arms under the bell',
   ],
-  eyes: 'oval, set low on the front of the bell, each inside a rose ring; no mouth on the bell (the mouth is between the oral arms)',
+  eyes:
+    'small bead eye spots set wide apart in notches of the bell rim, each inside a rose ring (the rim sense organs of a jelly); no mouth on the bell (the mouth is between the oral arms); never a cute face on the bell',
   stages: [
     {
       formId: formId('ulubell'),
@@ -61,7 +64,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'ghost'],
       change:
-        'leans forward into a drift; the bell grows tall and its rim lobes lengthen into a hanging shroud veil; the tentacles stream far behind in long wisps',
+        'grows into a lion\'s-mane jelly: the bell flattens into a wide saucer with deep rim lobes, and a dense curtain of hair-fine tentacles in locks streams down and back as it drifts, each lock curling into a wisp',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {

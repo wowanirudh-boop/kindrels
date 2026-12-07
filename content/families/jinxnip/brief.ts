@@ -20,13 +20,15 @@ export const brief: FamilyBrief = {
     'dead-wood hollows above the strand',
   ],
   plan: 'crustacean',
-  motion: 'breathe idle on arched legs; strike with the claws, the adult rears and slams both raised claws down',
+  motion:
+    'breathe idle on arched legs; strike with the claws, the adult rears and slams both raised claws down',
   typeLogic:
     'Ghost: a crab named for how it vanishes; its shell is pale as a shed husk and the algae it wears hangs from its legs as tapering pale wisps, more of them on the adult.',
   palette: { base: '#D9D2E8', second: '#62587E', accent: '#A6D9CF', extra: '#F6F3FA' },
   typeCueSlot: 'accent',
   shapeCues: {
-    ghost: 'tapering pale algae wisps hang from the legs of a bone-pale crab; three on the adult, one from a raised claw',
+    ghost:
+      'tapering pale algae wisps hang from the legs of a bone-pale crab; three on the adult, one from a raised claw',
   },
   hook: 'a pale pear-shaped spider-crab shell on four thick arching legs, knees high above it',
   anchors: [

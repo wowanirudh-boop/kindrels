@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#A84A34', second: '#EBC9A0', accent: '#D0843E', extra: '#4A2220' },
   typeCueSlot: 'accent',
   shapeCues: {
-    metal: 'a square shell with straight bevelled edges, copper seam bands, rows of round rivet heads and bolt heads',
+    metal:
+      'a square shell with straight bevelled edges, copper seam bands, rows of round rivet heads and bolt heads',
     water: 'a flattened fin-like swimming paddle on the last leg',
   },
   hook: 'one big pale fiddler claw with a riveted copper band (giant and held high on Dockrivet)',
@@ -38,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['metal', 'water'],
-      change: 'base: a small square fiddler crab with one riveted seam, a little far claw and one big pale claw held forward',
+      change:
+        'base: a small square fiddler crab with one riveted seam, a little far claw and one big pale claw held forward',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {

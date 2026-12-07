@@ -3,14 +3,14 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('tektibun'),
-  version: 1,
+  version: 2,
   concept:
-    'A small fallen-meteorite creature: a round pitted body under crust plates, glowing molten seams and a comet-tail flame. In the Iron Capital foundries it can cool into hammered meteoric iron.',
+    'A hedgehog that fell with a meteorite: its quills grow in pitted indigo crust plates split by glowing molten seams, and a comet crest of molten quills streams off its brow. In the Iron Capital foundries it can cool into hammered meteoric iron.',
   inspiration: [
+    'hedgehogs: a dome of quills over a small pointed face, curling into a ball and raising the quills when threatened',
     'fallen meteorites: fusion crust, regmaglypt pits and molten seams',
     'comets and their streaming tails',
     'cut meteoric iron with its crosshatched etch pattern',
-    'pangolin and armadillo hide plates (as crust)',
   ],
   catalog: {
     kind: 'shared',
@@ -27,22 +27,22 @@ export const brief: FamilyBrief = {
   plan: 'round',
   motion: 'bobs with a flickering tail and pounces; Tektiforge bobs heavily and slams',
   typeLogic:
-    'Astra: a piece of the night sky that fell, deep indigo crust with pits. Fire: the molten seams and the comet tail. The Iron Capital branch cools into Metal: the flame goes out, the crust is hammered smooth into steel-grey meteoric iron (base shifts to #6E7480) and only a faint ember stays in the eyes.',
+    'Astra: a piece of the night sky that fell, deep indigo crust with pits. Fire: the molten seams between the quill plates and the comet crest. The Iron Capital branch cools into Metal: the seams close, the quills set as forged indigo meteoric iron with a metal sheen (the base hue is kept), and only ember tips stay on the brow quills and in the eyes.',
   palette: { base: '#2F3A66', second: '#F2E6D8', accent: '#FF8A3A', extra: '#1E2240' },
   typeCueSlot: 'accent',
   shapeCues: {
-    astra: 'a round pitted night-blue body with crater pits and a streaming comet tail',
-    fire: 'orange molten seams between the crust plates and a flickering three-tongued tail flame',
-    metal:
-      'smooth steel-grey hide with a crosshatched etch, a heavy brow plate and low forged back fins and an iron tail stub',
+    astra: 'a domed night-blue quill coat with crater pits and a comet-trail crest',
+    fire: 'orange molten seams between the crust plates and teardrop flame locks in the brow crest',
+    metal: 'straight-edged forged quills with a metal sheen, bristling out like a spiked star',
   },
-  hook: 'the comet tail streaming back and up from the round body (flame, then a long mane, or cooled into forged back fins)',
+  hook: 'a dome of pitted indigo crust quills split by molten seams, with a molten comet crest streaming off the brow',
   anchors: [
-    'round body under shingled crust plates with crater pits',
-    'cream face and belly with a wide mouth',
-    'stubby clawed feet and little clawed forepaws',
+    'quill coat in indigo crust plates with crater pits and molten seams',
+    'small cream hedgehog face with a pointed snout and dark nose',
+    'orange comet crest on the brow',
+    'short indigo legs with pale clawed paws',
   ],
-  eyes: 'large round eyes on the front of the ball; Tektiforge has stern eyes under its brow plate with an ember iris',
+  eyes: 'round eyes on the small face; keen on Tektiflare; Tektiforge has stern eyes with an ember iris',
   stages: [
     {
       formId: formId('tektibun'),
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['astra', 'fire'],
-      change: 'base: a round pitted crust ball with glowing seams, stubby clawed feet and a comet-tail flame',
+      change: 'base: a hoglet half-curled under its domed crust quills, face peeking out, a small comet crest',
       anatomy: ['legs', 'claws', 'tail'],
     },
     {
@@ -63,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'fire'],
       change:
-        'stands upright on strong hind legs; the crust plates lift apart over molten seams and the flame streams into a long comet mane',
+        'uncurls and charges low on four legs; the quills sweep back like a comet trail over wider molten seams and the crest streams long',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Suggested condition: level up while it is night.',
     },
@@ -76,15 +76,15 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'Iron Capital regional branch: cools into hammered meteoric iron with a crosshatched etch and a heavy brow plate; the tail flame sets into low forged back fins and an iron tail stub',
+        'Iron Capital regional branch: cools into forged meteoric iron and braces in a defensive bristle, head tucked and every quill raised into a spiked star; ember tips stay on the brow quills',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Iron Capital regional branch: level up in the Iron Capital (foundry quench).',
     },
   ],
   lookAlikeWatch: [
-    'Must not read as a rock with a face: limbs, clawed forepaws, a mouth and plates as hide at every stage.',
-    'Nearest roster forms: Brimbub (round flame blob) - Tektibun is dark indigo crust with plates, not a yellow flame body.',
-    'Archetypes avoided: a floating boulder with arms; a round fire hedgehog with a flaming back.',
+    'Must not read as a rock with a face: a hedgehog face, legs and quills at every stage.',
+    'Archetype avoided: a round fire hedgehog with flames erupting from its back. The fire here is molten seams between quill plates and a brow crest; no flames on the back or rump.',
+    'Roster hedgehogs: Prongstat (lemon spark quills, rears up), Hurlbur (green stem quills, rears up), Pebblume (stone geode back), Vanacurl (porcupine), Umbersnout (echidna). Tektibun is indigo with orange seams and stays on four legs; the final bristles instead of rearing.',
   ],
   nameNotes: 'Tektite + bun (small round); tekti- + flare; tekti- + forge (the Iron Capital foundry branch).',
   alternates: ['Tektipip', 'Tektimane', 'Tektisteel'],

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sporestar/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Sporestar',
         types: ['terra', 'grass'],
         base: {
-          hp: 56,
-          atk: 64,
-          def: 66,
-          spa: 65,
-          spd: 61,
-          spe: 51,
+          hp: 58,
+          atk: 67,
+          def: 69,
+          spa: 53,
+          spd: 63,
+          spe: 53,
         },
         anatomy: ['legs'],
         captureResistance: 30,
@@ -75,91 +75,91 @@ export const FAMILY = defineFamily(
         learnset: [
           {
             level: 1,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 1,
-            moveId: 'buffeting-wind',
-          },
-          {
-            level: 1,
             moveId: 'thorn-flick',
           },
           {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
             level: 5,
-            moveId: 'stare-down',
+            moveId: 'shoulder-bump',
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 13,
             moveId: 'dig-in',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'dust-spiral',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
-            moveId: 'leaf-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'quick-step',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'gravity-tug',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'sap-sip',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 67,
-            moveId: 'gale-slice',
-          },
-          {
-            level: 77,
-            moveId: 'quicksand-trap',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'quicksand-trap',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'nebula-ray',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'fault-line',
           },
           {
+            level: 127,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -167,35 +167,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 253,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 275,
             moveId: 'tremor-stomp',
           },
           {
+            level: 253,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
-            moveId: 'core-eruption',
+            moveId: 'ironbark-ram',
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -203,50 +203,50 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
-          'mud-fling',
-          'buffeting-wind',
           'thorn-flick',
-          'stare-down',
-          'breeze-cut',
+          'battle-cry',
+          'mud-fling',
+          'shoulder-bump',
           'dig-in',
+          'snap-jab',
+          'clod-hurl',
+          'hold-fast',
           'dust-spiral',
+          'gall-strike',
           'leaf-dart',
-          'quick-step',
-          'gravity-tug',
-          'sap-sip',
-          'drowsy-pollen',
-          'rolling-charge',
-          'gale-slice',
-          'quicksand-trap',
           'furrow-charge',
-          'echo-burst',
-          'bedrock-pulse',
-          'nebula-ray',
-          'canopy-beam',
+          'steady-breath',
+          'rising-knee',
+          'drowsy-pollen',
+          'quicksand-trap',
+          'crushing-hug',
           'fault-line',
-          'favouring-wind',
+          'blight-pulse',
+          'timber-fall',
+          'bedrock-pulse',
+          'corroding-claw',
           'jagged-ground',
-          'bracing-stance',
-          'verdant-siphon',
-          'pulsar-burst',
+          'all-in-rush',
           'tremor-stomp',
-          'grand-clamour',
-          'core-eruption',
-          'forest-fury',
-          'singularity-crush',
-          'wildwood-rite',
-          'jetstream-burst',
+          'purge-draught',
+          'verdant-siphon',
           'titan-press',
+          'ironbark-ram',
+          'core-eruption',
+          'vanguard-smash',
+          'wildwood-rite',
+          'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [
           {
             to: 'sporegrove',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Sporegrove',
         types: ['terra', 'grass'],
         base: {
-          hp: 80,
-          atk: 93,
-          def: 96,
-          spa: 93,
-          spd: 87,
-          spe: 74,
+          hp: 83,
+          atk: 96,
+          def: 99,
+          spa: 77,
+          spd: 91,
+          spe: 77,
         },
         anatomy: ['legs'],
         captureResistance: 65,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'sticky-sap',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'rising-knee',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'nebula-ray',
+            moveId: 'blight-pulse',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -436,50 +436,50 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'buffeting-wind',
+          'battle-cry',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'breeze-cut',
+          'snap-jab',
           'clod-hurl',
-          'quick-step',
+          'hold-fast',
           'dust-spiral',
-          'starshard-toss',
-          'sticky-sap',
+          'gall-strike',
+          'leaf-dart',
           'furrow-charge',
           'steady-breath',
-          'ecliptic-swing',
+          'rising-knee',
           'drowsy-pollen',
           'quicksand-trap',
           'crushing-hug',
           'fault-line',
-          'nebula-ray',
+          'blight-pulse',
           'timber-fall',
           'bedrock-pulse',
-          'bolide-crash',
+          'corroding-claw',
           'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'gale-call',
+          'purge-draught',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'core-eruption',
-          'singularity-crush',
+          'vanguard-smash',
           'wildwood-rite',
-          'zenith-plunge',
           'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sporestar:
-    'An earthstar fungus that walks: a papery spore sac raised on its own split star rays, puffing spores from a beaked pore.',
+    'A harvestman of the old forest floor: one round, flat-bottomed ochre body slung between eight high-arched legs like the split rays of an earthstar, eyes on a little turret, moss tubercles on its back. Grown, it stalks on stilts with its long feeler legs raised.',
   sporegrove:
-    'More and longer rays, one lifted mid-stride. Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
+    'Raised high on longer stilt legs mid-stride, the long feeler legs lifted forward. Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
 };

@@ -88,6 +88,7 @@ const conduray = form({
   cls: 'm',
   palette,
   surface: 'glossy',
+  batch: 'P02',
   pieces: [
     pc('pelvicF', 'wingF', 1, pa('base', pelvic(-1)), lw(`M${P(-0.95, -0.3)}L${P(-1.2, -0.5)}`, 0.5)),
     pc(
@@ -142,6 +143,6 @@ const conduray = form({
 });
 
 export default {
-  provenance: provenance('content/families/conduray/brief.ts', 'T23d', 2),
+  provenance: provenance('content/families/conduray/brief.ts', 'T23d', 3),
   arts: [conduray],
 } satisfies FormArtModule;

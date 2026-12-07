@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/brimbub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -33,13 +33,13 @@ export const FAMILY = defineFamily(
         types: ['fire', 'poison'],
         base: {
           hp: 58,
-          atk: 67,
-          def: 51,
-          spa: 72,
-          spd: 57,
-          spe: 45,
+          atk: 66,
+          def: 50,
+          spa: 70,
+          spd: 56,
+          spe: 50,
         },
-        anatomy: ['noLegs'],
+        anatomy: ['legs', 'tail'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['flamekeeper', 'venomist', 'siphoner'],
@@ -149,7 +149,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'hot-paw',
+            moveId: 'flare-lash',
           },
           {
             level: 100,
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'hot-paw',
+          'flare-lash',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -260,7 +260,7 @@ export const FAMILY = defineFamily(
           'kiln-crash',
           'sun-call',
         ],
-        teachable: ['beam', 'drain', 'guard', 'hazard', 'powder', 'weather'],
+        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
         evolutions: [
           {
             to: 'brimboil',
@@ -279,14 +279,14 @@ export const FAMILY = defineFamily(
         name: 'Brimboil',
         types: ['fire', 'poison'],
         base: {
-          hp: 85,
-          atk: 97,
-          def: 75,
-          spa: 104,
-          spd: 83,
-          spe: 66,
+          hp: 84,
+          atk: 96,
+          def: 74,
+          spa: 103,
+          spd: 81,
+          spe: 72,
         },
-        anatomy: ['noLegs', 'hands'],
+        anatomy: ['legs', 'tail'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['flamekeeper', 'venomist', 'siphoner'],
@@ -396,7 +396,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'hot-paw',
+            moveId: 'flare-lash',
           },
           {
             level: 100,
@@ -487,7 +487,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'hot-paw',
+          'flare-lash',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -507,7 +507,7 @@ export const FAMILY = defineFamily(
           'kiln-crash',
           'sun-call',
         ],
-        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
+        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -532,7 +532,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brimbub:
-    'A living bubble of hot sulphur spring water: three bubbles at first, a boiling body crowned with fire when grown.',
+    'A sulphur-gold newt of the crater hot springs: warty glossy skin, a flame-red breeding crest along its back and violet sulphur bubbles boiling off it. Grown, it rears up on its forelegs with the crest blazing.',
   brimboil:
-    'Grows into a tall egg-shaped body with the face high up, stubby arms and an open violet mouth. Travellers boil eggs in the crater pools; a Brimboil decides whose eggs are done.',
+    'Grows into a big newt reared up on straight forelegs, the crest blazing tall along the whole back and more bubbles boiling off it. Travellers boil eggs in the crater pools; a Brimboil decides whose eggs are done.',
 };

@@ -61,7 +61,7 @@ function lobopods(pts: P3[], ts: number[], far: boolean): Prim[] {
 const antenna = (pts: XY[], r: number) =>
   pts.slice(0, -1).map((a, i) => {
     const b = pts[i + 1] as XY;
-    const seg = ca('base', a[0], a[1], b[0], b[1], r1(Math.max(5.6, r - i * 1.2)), r1(Math.max(5.6, r - i * 1.2 - 1)));
+    const seg = ca('base', a[0], a[1], b[0], b[1], r1(Math.max(6, r - i * 1.2)), r1(Math.max(6, r - i * 1.2 - 1)));
     return i ? sub(seg, 0.45) : seg;
   });
 
@@ -79,15 +79,25 @@ const jet = (a: XY, b: XY, amp: number, n: number): XY[] => {
   });
 };
 
-/** The lace shawl: swags of dried glue hanging between points on the back, over the flank. */
-const swags = (pts: P3[], ts: number[]): XY[] =>
-  ts.flatMap((t, i) => {
-    const p = at(pts, t);
-    const top: XY = [r1(p.x - p.nx * p.r * 0.75), r1(p.y - p.ny * p.r * 0.75)];
-    if (i === ts.length - 1) return [top];
-    const q = at(pts, (t + (ts[i + 1] as number)) / 2);
-    return [top, [r1(q.x + q.nx * q.r * 0.35), r1(q.y + q.ny * q.r * 0.35)] as XY];
-  });
+/**
+ * The lace shawl: a pale sheet of dried glue draped over the back from t0 to t1, its lower edge
+ * hanging in scallops, with a diamond mesh of fine lines across it.
+ */
+function shawl(pts: P3[], t0: number, t1: number, n: number): Prim[] {
+  const P = (t: number, d: number): XY => {
+    const q = at(pts, t);
+    return [r1(q.x + q.nx * q.r * d), r1(q.y + q.ny * q.r * d)];
+  };
+  const T = (i: number) => t0 + ((t1 - t0) * i) / n;
+  const f = (p: XY) => `${p[0]} ${p[1]}`;
+  let d = `M${f(P(t0, -1.08))}`;
+  for (let i = 1; i <= n; i++) d += `Q${f(P(T(i - 0.5), -1.18))} ${f(P(T(i), -1.08))}`;
+  for (let i = n; i > 0; i--) d += `L${f(P(T(i), 0.05))}Q${f(P(T(i - 0.5), 0.75))} ${f(P(T(i - 1), 0.05))}`;
+  const mesh = Array.from({ length: n }, (_, i) =>
+    lw(`M${f(P(T(i), -0.95))}L${f(P(T(i + 0.5), 0.45))}L${f(P(T(i + 1), -0.95))}`, 0.5),
+  );
+  return [pa('second', `${d}Z`), ...mesh];
+}
 
 /** A stroked polyline as one polygon (mitred joins), `w` wide: the ruin maze on the back. */
 function stroke(pts: XY[], w: number): number[] {
@@ -124,8 +134,8 @@ interface Worm {
   /** Slime threads squirted from the papillae (each a zigzag), plus cross threads joining them. */
   jets: XY[][];
   maze?: [number, number, number];
-  /** The lace shawl over the back: swags hung between these body positions. */
-  lace?: number[][];
+  /** The lace shawl over the back: from t0 to t1 along the body, in n scallops. */
+  lace?: [number, number, number];
   k?: number;
   dx?: number;
   hook: string;
@@ -159,7 +169,7 @@ function worm(o: Worm) {
         ...(o.maze ? [maze(...o.maze)] : []),
       ),
       ...(o.lace
-        ? [px('lace', 'tail1', 4, { surface: 'gel', role: 'feature' }, ...o.lace.map((l, i) => sub(thread(swags(o.body, l)), i ? 0.5 : 0.6)))]
+        ? [px('lace', 'tail1', 4, { surface: 'gel', role: 'feature' }, ...shawl(o.body, ...o.lace))]
         : []),
       px(
         'head',
@@ -186,7 +196,7 @@ function worm(o: Worm) {
         [r1(hx + hr * 0.1), r1(hy - hr * 0.35)],
         [r1(hx + hr * 0.6), r1(hy - hr * 0.3)],
       ],
-      size: 20,
+      size: 21,
       lid: 0.25,
     },
     head: [hx, hy],
@@ -234,9 +244,9 @@ export default {
       ],
       legs: [0.14, 0.24, 0.34, 0.44, 0.54, 0.64, 0.74, 0.84],
       far: [0.19, 0.29, 0.39, 0.49, 0.59, 0.69],
-      jets: [jet([104, -56], [150, -60], 6, 3), jet([100, -42], [140, -12], 6, 3)],
+      jets: [jet([104, -56], [150, -62], 4.5, 2), jet([100, -42], [142, -16], 4.5, 2)],
       k: 0.92,
-      dx: -8,
+      dx: -16,
       hook: 'a long, low velvet worm on stubby cone legs, squirting two zigzag glue threads forward from amber papillae beside its head',
     }),
     /* Stage 2: the front third raised to hunt, a glue net cast ahead and a lace shawl of dried threads over the maze back. */
@@ -250,43 +260,41 @@ export default {
         [-38, -38, 26],
         [-6, -42, 27],
         [20, -52, 26],
-        [36, -74, 24],
-        [44, -100, 22],
-        [52, -122, 20],
+        [34, -68, 24],
+        [44, -84, 22],
+        [52, -106, 20],
       ],
-      head: [66, -138, 21],
+      head: [66, -122, 21],
       ant: [
         [
-          [74, -154],
-          [92, -168],
-          [116, -170],
-          [134, -158],
+          [74, -138],
+          [92, -152],
+          [116, -154],
+          [134, -142],
         ],
         [
-          [64, -158],
-          [72, -178],
-          [90, -192],
-          [110, -194],
+          [64, -142],
+          [72, -162],
+          [90, -176],
+          [110, -178],
         ],
       ],
       legs: [0.14, 0.26, 0.38, 0.5, 0.62, 0.76, 0.88],
       far: [0.2, 0.32, 0.44, 0.56],
       jets: [
-        jet([88, -132], [150, -112], 7, 4),
-        jet([84, -118], [132, -60], 7, 4),
+        jet([88, -116], [150, -104], 5, 3),
+        jet([86, -108], [146, -66], 5, 3),
+        jet([84, -102], [124, -40], 5, 3),
         [
-          [119, -126],
-          [110, -86],
-        ],
-        [
-          [142, -112],
-          [124, -70],
+          [122, -110],
+          [118, -88],
+          [106, -70],
         ],
       ],
-      maze: [-80, 16, -58],
-      lace: [[0.2, 0.36, 0.52, 0.66, 0.78]],
-      k: 0.9,
-      dx: 0,
+      maze: [-92, -30, -54],
+      lace: [0.4, 0.86, 4],
+      k: 0.86,
+      dx: -6,
       hook: 'a velvet worm rearing its front third with a glue net cast ahead, a lace shawl of dried threads draped over its maze-patterned back',
     }),
   ],

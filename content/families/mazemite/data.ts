@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/mazemite/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mazemite:
     'A velvet worm that shoots sticky slime nets from glands beside its head; the grown form drapes itself in lace-like threads and carries a maze pattern like the ruin floors it hunts in.',
   mazeweaver:
-    'Longer, with a gold maze pattern along the back. Lost walkers in the ruin corridors follow the lace threads out; the threads only ever lead deeper.',
+    'Larger, rearing its front third to hunt and fanning three slime threads into a net. Lost walkers in the ruin corridors follow the lace threads out; the threads only ever lead deeper.',
 };

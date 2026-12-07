@@ -1,6 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 import type { PieceOpts } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'nacrab';
 /** Olive river-stone shell and legs, a pearl rim, a nacre-teal sheen, red claw tips and bands. */
@@ -33,7 +48,10 @@ function pebble(cx: number, cy: number, rx: number, ry: number, rot = 0): Prim[]
     el('second', cx + 4, cy + 12, rx + 8, ry + 2, rot),
     sub(el('accent', cx + 2, cy + 2, rx + 4, ry - 2, rot), 0.4),
     sub(el('base', cx - 1, cy - 8, rx, ry - 6, rot), 0.5),
-    lw(`M${R(cx - rx * 0.6)} ${R(cy - ry * 0.05)}Q${R(cx - rx * 0.1)} ${R(cy - ry * 0.5)} ${R(cx + rx * 0.45)} ${R(cy - ry * 0.3)}`, 0.5),
+    lw(
+      `M${R(cx - rx * 0.6)} ${R(cy - ry * 0.05)}Q${R(cx - rx * 0.1)} ${R(cy - ry * 0.5)} ${R(cx + rx * 0.45)} ${R(cy - ry * 0.3)}`,
+      0.5,
+    ),
   ];
 }
 
@@ -47,8 +65,12 @@ const stalks = (a: XY, b: XY, h: number): Prim[] => [
 function nipper(sh: XY, wr: XY, s: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const u: XY = [Math.cos(t), Math.sin(t)];
-  const at = (f: number, g: number): XY => [R(wr[0] + (u[0] * f - u[1] * g) * s), R(wr[1] + (u[1] * f + u[0] * g) * s)];
-  const fin = (b: XY, e: XY, w: number, bend: number) => sub(lf('base', ...b, ...e, Math.max(12, w * s), bend), 0.5);
+  const at = (f: number, g: number): XY => [
+    R(wr[0] + (u[0] * f - u[1] * g) * s),
+    R(wr[1] + (u[1] * f + u[0] * g) * s),
+  ];
+  const fin = (b: XY, e: XY, w: number, bend: number) =>
+    sub(lf('base', ...b, ...e, Math.max(12, w * s), bend), 0.5);
   const tip = (b: XY, e: XY) => sub(lf('extra', ...b, ...e, 12, 0), 0.4);
   return [
     ca('base', ...sh, ...wr, Math.max(7, 8 * s), Math.max(6.5, 7 * s)),
@@ -74,7 +96,13 @@ const nacrab = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-24, -64], [-64, -70], [-76, -2], 7.5), ...leg([20, -64], [56, -70], [66, -2], 7.5)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-24, -64], [-64, -70], [-76, -2], 7.5),
+      ...leg([20, -64], [56, -70], [66, -2], 7.5),
+    ),
     pc('clawF', 'armF', 2, ...nipper([44, -76], [62, -98], 0.8, -40)),
     pc('stalks', 'head', 2, ...stalks([34, -116], [50, -112], 26)),
     px('body', 'body', 3, { ...speck(3), role: 'hook' }, ...pebble(0, -96, 62, 48)),
@@ -114,7 +142,10 @@ const nacrab = form({
 function boulder(sh: XY, wr: XY, c: XY, r: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const u: XY = [Math.cos(t), Math.sin(t)];
-  const at = (f: number, g: number): XY => [R(c[0] + (u[0] * f - u[1] * g) * r), R(c[1] + (u[1] * f + u[0] * g) * r)];
+  const at = (f: number, g: number): XY => [
+    R(c[0] + (u[0] * f - u[1] * g) * r),
+    R(c[1] + (u[1] * f + u[0] * g) * r),
+  ];
   return [
     ca('base', ...sh, ...wr, 11, 10),
     sub(ci('base', ...wr, 13), 0.45),
@@ -135,7 +166,13 @@ const nacrestone = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-46, -68], [-88, -74], [-100, -2], 8.5), ...leg([10, -68], [52, -74], [62, -2], 8.5)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-46, -68], [-88, -74], [-100, -2], 8.5),
+      ...leg([10, -68], [52, -74], [62, -2], 8.5),
+    ),
     pc('clawF', 'armF', 2, ...nipper([46, -74], [70, -88], 0.8, -16)),
     pc('stalks', 'head', 2, ...stalks([14, -126], [32, -122], 26)),
     px(
@@ -210,7 +247,10 @@ function chela(x: number, y: number, r: number, a: number): Prim[] {
     L(at(0.42, -0.4), at(1.74, -0.08), 0.52),
     L(at(1.4, 0.12), at(1.82, 0.05), 0.3, 'extra'),
     L(at(1.32, -0.15), at(1.76, -0.07), 0.3, 'extra'),
-    lw(`M${S(at(0.7, -0.02))}L${S(at(1.05, -0.02))}L${S(at(1.15, 0.08))}L${S(at(1.25, -0.04))}L${S(at(1.6, -0.02))}`, 0.7),
+    lw(
+      `M${S(at(0.7, -0.02))}L${S(at(1.05, -0.02))}L${S(at(1.15, 0.08))}L${S(at(1.25, -0.04))}L${S(at(1.6, -0.02))}`,
+      0.7,
+    ),
   ];
 }
 
@@ -222,8 +262,21 @@ const nacrebrawl = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-30, -92], [-72, -104], [-90, -2], 8.5), ...leg([10, -92], [46, -104], [58, -2], 8.5)),
-    px('fistF', 'armF', 2, { surface: 'chitin' }, ca('base', 30, -128, 50, -170, 9, 8), ...chela(54, -196, 30, -72)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-30, -92], [-72, -104], [-90, -2], 8.5),
+      ...leg([10, -92], [46, -104], [58, -2], 8.5),
+    ),
+    px(
+      'fistF',
+      'armF',
+      2,
+      { surface: 'chitin' },
+      ca('base', 30, -128, 50, -170, 9, 8),
+      ...chela(54, -196, 30, -72),
+    ),
     pc('stalks', 'head', 2, ...stalks([10, -150], [26, -146], 24)),
     px('body', 'body', 3, { ...speck(7), role: 'hook' }, ...pebble(-8, -118, 64, 44, -14)),
     pc(

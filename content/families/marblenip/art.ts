@@ -31,14 +31,14 @@ function crusher(s: XY, p: XY, z: number, a: number, block = false): Prim[] {
   const [c, n] = [Math.cos(t), Math.sin(t)];
   const L = (u: number, v: number): XY => [r(p[0] + (c * u - n * v) * z), r(p[1] + (n * u + c * v) * z)];
   const palm = block
-    ? [L(-1, -0.8), L(0.9, -0.8), L(1, 0.75), L(-0.9, 0.85)]
+    ? [L(-1, -0.5), L(-0.6, -0.9), L(0.8, -0.85), L(1.05, -0.1), L(0.85, 0.75), L(-0.8, 0.85)]
     : [L(-1, -0.4), L(-0.4, -0.85), L(0.7, -0.8), L(1.05, -0.1), L(0.8, 0.7), L(-0.5, 0.8)];
   return [
     ca('base', s[0], s[1], ...L(-0.7, 0), Math.max(8, r(z * 0.26)), Math.max(8, r(z * 0.24))),
-    lf('second', ...L(0.6, 0.4), ...L(2.0, 0.42), Math.max(12, r(z * 0.5)), 4),
-    sub(lf('accent', ...L(1.45, 0.42), ...L(2.05, 0.42), Math.max(10, r(z * 0.32)), 3), 0.45),
-    lf('second', ...L(0.6, -0.4), ...L(1.9, -0.62), Math.max(12, r(z * 0.48)), -5),
-    sub(lf('accent', ...L(1.35, -0.58), ...L(1.95, -0.64), Math.max(10, r(z * 0.3)), -4), 0.45),
+    lf('second', ...L(0.6, 0.4), ...L(1.75, 0.4), Math.max(12, r(z * 0.55)), 4),
+    sub(lf('accent', ...L(1.3, 0.4), ...L(1.8, 0.4), Math.max(10, r(z * 0.34)), 3), 0.45),
+    lf('second', ...L(0.6, -0.4), ...L(1.65, -0.6), Math.max(12, r(z * 0.52)), -5),
+    sub(lf('accent', ...L(1.22, -0.57), ...L(1.7, -0.62), Math.max(10, r(z * 0.32)), -4), 0.45),
     po('second', ...palm.flat()),
     lw(block
       ? `M${L(-0.9, -0.2).join(' ')}L${L(-0.3, -0.2).join(' ')}L${L(-0.3, 0.3).join(' ')}L${L(0.4, 0.3).join(' ')}M${L(0.2, -0.8).join(' ')}L${L(0.2, -0.3).join(' ')}L${L(0.9, -0.3).join(' ')}`
@@ -57,13 +57,13 @@ const moss = (x: number, y: number, w: number) => sub(tuft('extra', [x, y + 6], 
 
 /* Stage 1: a blue land crab, high-domed, standing tall on its leg tips; one big marbled crusher. */
 const F1: XY[][] = [
-  [[-50, -96], [-88, -128], [-112, -4]],
+  [[-50, -96], [-82, -128], [-98, -4]],
   [[-26, -92], [-54, -132], [-70, -4]],
 ];
 const N1: XY[][] = [
-  [[-40, -88], [-74, -116], [-92, -4]],
+  [[-40, -88], [-70, -116], [-84, -4]],
   [[-12, -84], [-30, -118], [-40, -4]],
-  [[16, -84], [30, -116], [24, -4]],
+  [[16, -84], [40, -116], [50, -4]],
 ];
 const marblenip = form({
   id: 'marblenip',
@@ -78,7 +78,7 @@ const marblenip = form({
     px('body', 'body', 3, { surface: 'stone', belly: { fill: 'extra', depth: 0.22 } }, ...dome(-6, -122, 70, 44)),
     pc('eyes', 'head', 4, ...stalks(36, -150, 20)),
     pc('legs', 'legBN', 5, ...legs(N1, 7, false)),
-    px('claw', 'armN', 6, { surface: 'stone', role: 'hook' }, ...crusher([40, -100], [84, -98], 30, 12)),
+    px('claw', 'armN', 6, { surface: 'stone', role: 'hook' }, ...crusher([40, -100], [78, -98], 30, 10)),
   ],
   eyes: { style: 'bead', at: [[34, -172], [58, -168]], size: 20 },
   head: [44, -140],
@@ -86,18 +86,19 @@ const marblenip = form({
   center: [-6, -122],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
+  dx: -14,
   hook: 'a high cobalt dome on tiptoe legs with one oversized cream-marbled crusher claw held forward',
 });
 
 /* Stage 2: heavier and lower-set; the crusher is a carved marble block resting forward, the dome grows a mossy stone ridge. */
 const F2: XY[][] = [
-  [[-56, -88], [-100, -118], [-118, -4]],
-  [[-30, -84], [-62, -122], [-78, -4]],
+  [[-56, -88], [-90, -118], [-100, -8]],
+  [[-30, -84], [-60, -122], [-72, -8]],
 ];
 const N2: XY[][] = [
-  [[-44, -80], [-86, -104], [-100, -4]],
-  [[-14, -76], [-38, -108], [-48, -4]],
-  [[14, -76], [24, -104], [14, -4]],
+  [[-44, -80], [-80, -104], [-92, -8]],
+  [[-14, -76], [-36, -108], [-46, -8]],
+  [[14, -76], [40, -106], [50, -8]],
 ];
 const marbleclaw = form({
   id: 'marbleclaw',
@@ -123,7 +124,7 @@ const marbleclaw = form({
     px('body', 'body', 4, { surface: 'stone', belly: { fill: 'second', depth: 0.2 } }, ...dome(-10, -114, 78, 44)),
     pc('eyes', 'head', 5, ...stalks(38, -142, 18)),
     pc('legs', 'legBN', 6, ...legs(N2, 8, false)),
-    px('claw', 'armN', 7, { surface: 'stone', role: 'hook' }, ...crusher([36, -90], [80, -56], 38, 8, true)),
+    px('claw', 'armN', 7, { surface: 'stone', role: 'hook' }, ...crusher([34, -90], [70, -66], 33, 6, true)),
   ],
   eyes: { style: 'stern', at: [[36, -162], [60, -158]], size: 21 },
   head: [46, -134],
@@ -131,6 +132,7 @@ const marbleclaw = form({
   center: [-10, -114],
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
+  dx: -14,
   hook: 'a huge carved marble block of a crusher claw held forward, under a cobalt dome with a mossy stepped stone ridge',
 });
 

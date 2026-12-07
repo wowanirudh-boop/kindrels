@@ -75,27 +75,29 @@ function bell(
 }
 
 /**
- * The shroud: the rim lobes grown into a lavender veil hanging `len` below the rim (local frame),
- * trailing back, with a frost-white hem band, a scalloped hem and fold seams to the hem notches.
+ * A lock of the lion's-mane curtain: a wavy lavender tress from (x, y) on the rim down to (ex, ey),
+ * `w` thick at the root and tapering, swinging `amp` side to side, with hair strands along it and a
+ * tip that curls into a ghostly wisp.
  */
-function veil(t: T, w: number, len: number, n: number): Prim[] {
-  let d = `M${P(t, w * 0.94, -8)}C${P(t, w * 0.96, len * 0.4)} ${P(t, w * 0.7, len * 0.8)} ${P(t, w * 0.55, len)}`;
-  let hem = `M${P(t, w * 0.62, len * 0.72)}`;
-  const folds: Prim[] = [];
-  const x0 = w * 0.55;
-  const x1 = -w * 1.15;
-  for (let i = 0; i < n; i++) {
-    const a = x0 + ((x1 - x0) * i) / n;
-    const b = x0 + ((x1 - x0) * (i + 1)) / n;
-    const ya = len * (1 + (0.25 * i) / n);
-    const yb = len * (1 + (0.25 * (i + 1)) / n);
-    d += `C${P(t, a, ya + 18)} ${P(t, b, yb + 18)} ${P(t, b, yb)}`;
-    hem += `L${P(t, b, yb * 0.72)}`;
-    if (i < n - 1) folds.push(lw(`M${P(t, b * 0.7, 6)}Q${P(t, b * 0.85, yb * 0.5)} ${P(t, b, yb - 2)}`, 0.6));
+function lock(x: number, y: number, ex: number, ey: number, w: number, amp: number): Prim[] {
+  const n = 6;
+  const len = Math.hypot(ex - x, ey - y) || 1;
+  const nx = (ey - y) / len;
+  const ny = -(ex - x) / len;
+  const pts: [number, number, number][] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const s = Math.sin(t * Math.PI * 2.2) * amp * t;
+    pts.push([R(x + (ex - x) * t + nx * s), R(y + (ey - y) * t + ny * s), Math.max(5.6, w * (1 - 0.6 * t))]);
   }
-  d += `C${P(t, -w * 1.1, len * 0.6)} ${P(t, -w, len * 0.2)} ${P(t, -w * 0.94, -8)}Z`;
-  hem += `L${P(t, x1 * 1.2, len * 1.6)}L${P(t, x0, len * 1.6)}Z`;
-  return [pa('base', d), mk(pa('second', hem)), ...folds];
+  const [cx, cy] = pts[n] as [number, number, number];
+  const strand = (k: number) =>
+    lw(`M${pts.slice(0, n).map(([px0, py0, pr]) => `${R(px0 + nx * pr * k)} ${R(py0 + ny * pr * k)}`).join('L')}`, 0.45);
+  return [
+    pa('base', tube(pts)),
+    ci('base', R(cx - nx * 6), R(cy - ny * 6), 7),
+    strand(0.1),
+  ];
 }
 
 /** A rose ring round each eye (the eyes are drawn over it). */
@@ -129,7 +131,7 @@ function ruffle(t: T, pts: [number, number][], r0: number): Prim[] {
 }
 
 const tB = frame(0, -124, 7);
-const bellEyes: XY[] = [tB(30, -34), tB(62, -30)];
+const bellEyes: XY[] = [tB(-50, 0), tB(50, 2)];
 const ulubell = form({
   id: 'ulubell',
   family,
@@ -179,7 +181,7 @@ const ulubell = form({
         15,
       ),
     ),
-    px('bell', 'body', 4, gel, ...bell(tB, 84, 104, 8, 10), ...eyeRings(bellEyes, 19)),
+    px('bell', 'body', 4, gel, ...bell(tB, 84, 104, 8, 10), ...eyeRings(bellEyes, 13)),
     pc(
       'oralN',
       'armN',
@@ -217,7 +219,7 @@ const ulubell = form({
       ]),
     ),
   ],
-  eyes: { style: 'oval', at: bellEyes, size: 26 },
+  eyes: { style: 'bead', at: bellEyes, size: 20 },
   head: tB(30, -50),
   mouth: tB(0, 20),
   center: tB(0, -50),
@@ -227,11 +229,20 @@ const ulubell = form({
   hook: 'a frosted bell with rose eye-rings, trailing tentacles that curl into wisps',
 });
 
-/** A tentacle in world points (identity frame). */
+/*
+ * Ulushroud: grown into a lion's-mane jelly. The bell flattens into a wide saucer with deep rim
+ * lobes, and a dense curtain of hair-fine tentacles in locks streams down and back as it drifts,
+ * framing long frost-white oral curtains; every lock ends in a curled wisp.
+ */
+/** World points (identity frame). */
 const I: T = (x, y) => [x, y];
-
-const tS = frame(-2, -124, 18);
-const shroudEyes: XY[] = [tS(26, -38), tS(56, -34)];
+const tS = frame(14, -170, 10);
+const shroudEyes: XY[] = [tS(-56, 2), tS(52, 4)];
+const mane = (list: [number, number, number, number, number, number][]) =>
+  list.flatMap(([x, y, ex, ey, w, a]) => {
+    const [sx, sy] = tS(x, y);
+    return lock(sx, sy, ex, ey, w, a);
+  });
 const ulushroud = form({
   id: 'ulushroud',
   family,
@@ -240,86 +251,57 @@ const ulushroud = form({
   palette,
   pieces: [
     px(
-      'tentF',
+      'maneF',
       'tail1',
       1,
       gel,
-      ...wisp(I, [
-        [-70, -110, 7],
-        [-96, -114, 6],
-        [-112, -98, 5.5],
-        [-122, -110, 5],
-        [-114, -124, 5],
-      ]),
-      ...wisp(I, [
-        [-30, -64, 7],
-        [-56, -48, 6],
-        [-84, -50, 5.5],
-        [-104, -34, 5],
-        [-120, -40, 5],
+      ...mane([
+        [-84, 0, -118, -46, 9, 10],
+        [-50, 4, -108, -8, 9, 12],
+        [-14, 6, -76, 0, 9, 12],
+        [24, 6, -40, -4, 9, 12],
       ]),
     ),
     pc(
-      'oralF',
+      'oral',
       'armF',
-      1,
+      2,
       ...ruffle(
         I,
         [
-          [-20, -100],
-          [-40, -72],
-          [-62, -60],
-          [-84, -46],
+          [8, -150],
+          [-6, -110],
+          [-24, -74],
+          [-36, -38],
+          [-56, -14],
         ],
-        14,
+        17,
       ),
     ),
+    px('bell', 'body', 4, gel, ...bell(tS, 104, 62, 10, 12), ...eyeRings(shroudEyes, 12)),
     px(
-      'tentN',
+      'maneN',
       'tail2',
-      2,
+      5,
       { ...gel, role: 'hook' },
-      ...wisp(I, [
-        [-60, -86, 7],
-        [-86, -80, 6],
-        [-104, -64, 5.5],
-        [-124, -68, 5],
-        [-122, -86, 5],
-      ]),
-      ...wisp(I, [
-        [-10, -58, 7],
-        [-30, -32, 6],
-        [-56, -20, 5.5],
-        [-80, -8, 5],
-        [-100, -12, 5],
+      ...mane([
+        [-72, 8, -122, -84, 8, 8],
+        [-34, 10, -96, -34, 9, 12],
+        [6, 12, -54, -14, 9, 12],
+        [48, 10, -14, -22, 9, 12],
+        [86, 4, 34, -50, 8, 10],
       ]),
     ),
-    pc('veil', 'armN', 3, ...veil(tS, 74, 46, 5)),
-    pc(
-      'oralN',
-      'armN',
-      2,
-      ...ruffle(
-        I,
-        [
-          [4, -96],
-          [-4, -60],
-          [-26, -38],
-          [-46, -18],
-        ],
-        15,
-      ),
-    ),
-    px('bell', 'body', 5, gel, ...bell(tS, 76, 116, 8, 8), ...eyeRings(shroudEyes, 17)),
   ],
-  eyes: { style: 'oval', at: shroudEyes, size: 23 },
-  head: tS(30, -60),
-  mouth: tS(10, 30),
-  center: tS(0, -60),
-  k: 0.97,
-  motion: motion('hover', 'strike', 0.3, 0.05),
+  eyes: { style: 'bead', at: shroudEyes, size: 20 },
+  head: tS(0, -30),
+  mouth: tS(0, 30),
+  center: tS(0, -20),
+  k: 0.94,
+  dx: 2,
+  motion: motion('hover', 'strike', 0.28, 0.05),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a tall frosted bell trailing a scalloped shroud veil, its tentacles streaming behind in wisps',
+  hook: "a wide saucer bell over a lion's-mane curtain of hair-fine tentacles streaming back, each lock curling into a wisp",
 });
 
 /** Ulucairn: lavender pad, frost-white fronds, rose rings, ochre pebbles and soil. */
@@ -476,6 +458,6 @@ const ulucairn = form({
 });
 
 export default {
-  provenance: provenance('content/families/ulubell/brief.ts', 'P12', 2),
+  provenance: provenance('content/families/ulubell/brief.ts', 'T23d', 3),
   arts: [ulubell, ulushroud, ulucairn],
 } satisfies FormArtModule;

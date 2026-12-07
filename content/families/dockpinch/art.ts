@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'dockpinch';
 /** Rust-red shell and legs, a pale copper-cream fiddler claw, copper seams and rivets, dark tips. */
@@ -50,7 +65,10 @@ function major(sh: XY, wr: XY, c: XY, L: number, W: number, a: number): Prim[] {
     fin(at(L * 1.05, W * 0.14), at(L * 1.37, W * 0.1), Math.max(11, W * 0.26), 2, 'extra'),
     lf('second', ...at(L * 0.2, -W * 0.3), ...at(L * 1.3, -W * 0.08), W * 0.4, -10),
     fin(at(L * 1.0, -W * 0.16), at(L * 1.32, -W * 0.08), Math.max(11, W * 0.24), -4, 'extra'),
-    sub({ k: 'rrect', d: [...at(-L * 0.22, 0), Math.max(11, L * 0.16), W * 0.98, 4, a], fill: 'accent' }, 0.45),
+    sub(
+      { k: 'rrect', d: [...at(-L * 0.22, 0), Math.max(11, L * 0.16), W * 0.98, 4, a], fill: 'accent' },
+      0.45,
+    ),
     ...rivets([at(-L * 0.22, -W * 0.3), at(-L * 0.22, W * 0.3)], Math.max(5.6, W * 0.07)),
     tooth(0.62),
     tooth(0.86),
@@ -93,7 +111,13 @@ const dockpinch = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...walk([-26, -80], [-60, -104], [-80, -2], 7.5), ...walk([4, -80], [32, -102], [44, -2], 7.5)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...walk([-26, -80], [-60, -104], [-80, -2], 7.5),
+      ...walk([4, -80], [32, -102], [44, -2], 7.5),
+    ),
     pc('eyes', 'head', 2, ...stalks([16, -110], [32, -110], 44)),
     pc('clawF', 'armF', 2, ...minor([38, -70], [58, -58], 24)),
     px(
@@ -117,7 +141,13 @@ const dockpinch = form({
       ...walk([-10, -56], [-30, -74], [-38, -2], 8),
       ...walk([12, -56], [28, -72], [32, -2], 8),
     ),
-    px('claw', 'armN', 5, { surface: 'glossy', role: 'hook' }, ...major([36, -66], [56, -86], [76, -96], 46, 38, -16)),
+    px(
+      'claw',
+      'armN',
+      5,
+      { surface: 'glossy', role: 'hook' },
+      ...major([36, -66], [56, -86], [76, -96], 46, 38, -16),
+    ),
   ],
   eyes: {
     style: 'bead',
@@ -152,7 +182,13 @@ const dockrivet = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...walk([-38, -86], [-80, -112], [-102, -2], 8), ...walk([0, -86], [34, -110], [50, -2], 8)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...walk([-38, -86], [-80, -112], [-102, -2], 8),
+      ...walk([0, -86], [34, -110], [50, -2], 8),
+    ),
     pc('eyes', 'head', 2, ...stalks([14, -126], [32, -126], 46)),
     pc('clawF', 'armF', 2, ...minor([44, -78], [70, -66], 22)),
     px(

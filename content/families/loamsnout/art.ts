@@ -17,6 +17,7 @@ import {
   px,
   rr,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -145,6 +146,7 @@ function hand(
   return out;
 }
 
+/** A hind leg: shin and sole only; the haunch is the body's own rump (no free thigh ball). */
 const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, clawed = true) =>
   limb({
     hip,
@@ -158,13 +160,13 @@ const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, clawed 
     footLen: 32,
     toes: 3,
     ...(clawed ? { claws: 'accent' as const } : {}),
-  });
+  }).filter((_, i) => i !== 1);
 
 /** Velvet nap: short soft strokes. */
 const nap = (pts: XY[]) => pts.map(([x, y]) => lw(`M${x - 10} ${y}Q${x} ${y - 7} ${x + 10} ${y + 2}`, 0.6));
 
-/** A tail: a short, near-naked pink tail. */
-const tail = (a: XY, b: XY, t: number) => pc('tail', 'tail1', 2, ca('second', a[0], a[1], b[0], b[1], t, 7));
+/** A tail: short, thin and naked, held low. */
+const tail = (a: XY, b: XY, t: number) => pc('tail', 'tail1', 2, ca('second', a[0], a[1], b[0], b[1], t, 5.5));
 
 /** Earth packed in the shoulder fur: velvet locks with ochre clods and dark stones caught in them. */
 const ruff = (locks: [XY, XY, number][], clods: number[][], stones: [number, number, number][]) =>
@@ -188,7 +190,7 @@ const loamsnout = form({
   surface: 'fur',
   pieces: [
     pc('handF', 'legFF', 1, ...hand([2, -104], [30, -98], 13, 14, 11, -30, 3, 14)),
-    tail([-62, -20], [-96, -14], 13),
+    tail([-60, -16], [-92, -10], 8),
     px(
       'body',
       'body',
@@ -235,9 +237,9 @@ const loambore = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('footF', 'legBF', 1, ...hind([-84, -90], [-104, -56], [-124, -16], 17, 14)),
+    pc('footF', 'legBF', 1, ...hind([-70, -100], [-90, -60], [-102, -16], 17, 14)),
     pc('handF', 'legFF', 1, ...hand([40, -70], [62, -30], 15, 16, 12, 15, 3, 16)),
-    tail([-92, -114], [-102, -166], 12),
+    tail([-84, -118], [-110, -104], 7),
     px(
       'body',
       'body',
@@ -245,18 +247,19 @@ const loambore = form({
       fur,
       pa(
         'base',
-        'M-98 -94C-110 -130 -82 -150 -40 -140C6 -132 48 -104 70 -70L58 -40Q10 -46 -30 -62Q-80 -74 -98 -94Z',
+        'M-86 -102C-98 -148 -70 -170 -30 -158C10 -148 48 -110 70 -70L58 -40Q10 -46 -24 -66Q-70 -80 -86 -102Z',
       ),
       ...nap([
-        [-70, -124],
-        [-30, -120],
-        [-50, -92],
-        [6, -96],
+        [-58, -140],
+        [-20, -132],
+        [-44, -104],
+        [10, -100],
       ]),
-      ln('M-60 -74Q-20 -60 20 -52'),
-      ln('M30 -116Q42 -94 36 -70'),
+      ln('M-56 -82Q-20 -62 20 -52'),
+      ln('M30 -120Q42 -96 36 -70'),
+      lw('M-60 -132Q-40 -110 -52 -84', 0.7),
     ),
-    pc('foot', 'legBN', 4, ...hind([-64, -92], [-82, -52], [-104, -16], 22, 15)),
+    pc('foot', 'legBN', 4, ...hind([-52, -100], [-70, -56], [-86, -16], 22, 15)),
     ...gopher(80, -62, 30, 1, 'extra', 6),
     pc('hand', 'legFN', 7, ...hand([52, -62], [80, -30], 17, 18, 13, 12, 4, 18)),
     px(
@@ -300,54 +303,48 @@ const loamhulk = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('handF', 'legFF', 1, ...hand([-26, -140], [-14, -40], 26, 24, 16, 8, 4, 26)),
-    pc('footF', 'legBF', 1, ...hind([-98, -54], [-90, -34], [-104, -16], 17, 14, false)),
-    tail([-108, -56], [-128, -44], 13),
+    pc('footF', 'legBF', 1, ...hind([-92, -50], [-80, -34], [-96, -16], 17, 14, false)),
+    pc('handF', 'legFF', 1, ...hand([50, -100], [66, -30], 24, 24, 16, 8, 4, 26)),
+    tail([-110, -34], [-140, -26], 8),
     px(
       'body',
       'body',
       3,
       fur,
-      pa(
-        'base',
-        'M-112 -22C-124 -60 -100 -96 -60 -120C-30 -180 30 -206 60 -170C76 -150 74 -120 62 -96L40 -40Q-20 -26 -112 -22Z',
-      ),
+      pa('base', 'M-116 -28C-132 -84 -100 -150 -30 -168C24 -180 76 -156 88 -110L74 -46Q0 -24 -116 -28Z'),
       ...nap([
-        [-84, -76],
-        [-56, -52],
+        [-80, -110],
+        [-30, -140],
+        [-40, -84],
       ]),
-      ln('M-58 -116Q-46 -80 -36 -44'),
-      ln('M-74 -40Q-50 -30 -20 -34'),
+      lw('M-70 -122Q-44 -86 -62 -40', 0.7),
+      ln('M-74 -40Q-40 -30 -10 -36'),
+      lw('M-58 -116Q-36 -84 -52 -42', 0.7),
     ),
     ruff(
       [
-        [[-56, -140], [-74, -162], 24],
-        [[-18, -178], [-28, -202], 26],
-        [[30, -182], [40, -204], 24],
+        [[-14, -170], [-22, -190], 18],
+        [[24, -168], [34, -188], 18],
       ],
-      [
-        [-48, -146, -44, -164, -32, -168, -24, -176, -10, -166, -12, -152, -28, -140],
-        [-6, -180, 0, -194, 14, -196, 22, -206, 34, -194, 26, -180, 10, -172],
-        [40, -170, 46, -184, 58, -180, 70, -172, 66, -158, 54, -160, 44, -154],
-      ],
-      [[-2, -170, 8]],
+      [[-4, -174, 2, -188, 14, -190, 20, -180, 12, -170]],
+      [[-32, -160, 6]],
     ),
-    pc('foot', 'legBN', 5, ...hind([-76, -56], [-62, -34], [-76, -16], 22, 15)),
-    pc('hand', 'legFN', 5, ...hand([10, -140], [30, -40], 28, 26, 17, 8, 4, 32, [-10, -92])),
-    ...gopher(78, -92, 34, 1.35, 'extra', 6),
+    pc('foot', 'legBN', 5, ...hind([-74, -52], [-60, -34], [-76, -16], 22, 15)),
+    pc('hand', 'legFN', 5, ...hand([30, -112], [48, -30], 28, 26, 17, 8, 4, 32, [20, -70])),
+    ...gopher(100, -96, 34, 1.35, 'extra', 6),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [88, -102],
-      [104, -101],
+      [110, -106],
+      [126, -105],
     ],
     size: 22,
     iris: 'extra',
     lid: 0.2,
   },
-  head: [78, -92],
-  mouth: [117, -65],
+  head: [100, -96],
+  mouth: [139, -69],
   center: [-20, -100],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
@@ -356,17 +353,15 @@ const loamhulk = form({
   dx: -2,
 });
 
-/** The leached hide: an acid crust with ragged edges and lumpy sulphur blisters set into it. */
-const crust = (d: string, lumps: [number, number, number, number, number][], drips: XY[]) =>
+/** The leached spine: a narrow acid-green crest along the back with small sulphur blisters. */
+const crust = (spine: [number, number, number][], lumps: [number, number, number][]) =>
   px(
     'crust',
     'body',
     4,
     { surface: 'gel' },
-    pa('accent', d),
-    ...lumps.map(([x, y, rx, ry, rot]) => sub(el('extra', x, y, rx, ry, rot), 0.45)),
-    ...drips.map(([x, y]) => sub(lf('accent', x, y - 4, x + 2, y + 22, 14), 0.45)),
-    lw('M-60 -128Q-30 -140 0 -138', 0.6),
+    pa('accent', tube(spine)),
+    ...lumps.map(([x, y, rr0]) => sub(ci('extra', x, y, rr0), 0.45)),
   );
 
 const leachmaul = form({
@@ -379,32 +374,39 @@ const leachmaul = form({
   surface: 'fur',
   pieces: [
     pc('handF', 'legFF', 1, ...hand([30, -100], [66, -34], 22, 22, 15, 8, 4, 24)),
-    pc('footF', 'legBF', 1, ...hind([-96, -60], [-112, -40], [-122, -16], 17, 14, false)),
-    tail([-98, -84], [-112, -168], 12),
+    pc('footF', 'legBF', 1, ...hind([-76, -60], [-92, -40], [-100, -16], 17, 14, false)),
+    tail([-88, -36], [-116, -26], 8),
     px(
       'body',
       'body',
       3,
       fur,
-      pa('base', 'M-112 -30C-126 -80 -98 -126 -52 -134C0 -142 50 -122 74 -86L64 -36Q0 -22 -112 -30Z'),
+      pa('base', 'M-92 -30C-106 -80 -84 -130 -40 -140C4 -148 50 -122 74 -86L64 -36Q0 -22 -92 -30Z'),
       ...nap([
-        [-86, -60],
-        [-56, -50],
-        [-20, -62],
+        [-66, -70],
+        [-40, -100],
+        [-10, -66],
       ]),
-      ln('M-90 -40Q-50 -30 -10 -36'),
+      ln('M-74 -40Q-40 -30 -10 -36'),
+      lw('M-58 -116Q-36 -84 -52 -42', 0.7),
     ),
     crust(
-      'M-96 -110C-88 -150 30 -162 62 -110L54 -104Q42 -116 30 -106Q14 -118 -2 -108Q-22 -120 -40 -110Q-58 -122 -76 -110Q-90 -116 -96 -110Z',
       [
-        [-70, -130, 8, 8, 0],
-        [-40, -144, 10, 10, 0],
-        [-6, -150, 10, 10, 0],
-        [26, -140, 9, 9, 0],
+        [-82, -96, 9],
+        [-60, -124, 9],
+        [-30, -140, 9],
+        [4, -144, 9],
+        [36, -130, 9],
+        [58, -108, 8],
       ],
-      [[-22, -112]],
+      [
+        [-58, -134, 7],
+        [-26, -150, 8],
+        [10, -152, 8],
+        [40, -138, 7],
+      ],
     ),
-    pc('foot', 'legBN', 5, ...hind([-76, -62], [-94, -40], [-104, -16], 22, 15)),
+    pc('foot', 'legBN', 5, ...hind([-56, -62], [-74, -40], [-84, -16], 22, 15)),
     pc('hand', 'legFN', 5, ...hand([44, -96], [86, -32], 24, 24, 16, 8, 4, 28)),
     ...gopher(94, -80, 32, 1.35, 'extra', 6, 'extra'),
   ],
