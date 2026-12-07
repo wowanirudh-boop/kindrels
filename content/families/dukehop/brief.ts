@@ -4,18 +4,18 @@ import type { FamilyBrief } from '../../art/plans/types';
 export const brief: FamilyBrief = {
   familyId: familyId('dukehop'),
   version: 3,
-  concept: 
+  concept:
     'A boxing brown hare of the terrace walls: warm grey-brown agouti fur with a pale belly and black ear tips, long narrow ears laid back, and big furred fist-paws that crackle with blue-white static. It fights from a heavy, wide, low crouch on long hind feet planted flat, and grows from a crouching leveret into a stocky heavyweight with hunched shoulders.',
   inspiration: [
     'brown hares boxing in spring (rearing up and trading blows with the forepaws)',
-    'a heavyweight boxer\'s low, wide, flat-footed stance with the shoulders hunched over the chin',
+    "a heavyweight boxer's low, wide, flat-footed stance with the shoulders hunched over the chin",
     'static electricity crackling in dry winter fur',
   ],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['grassy terrace steps', 'windy ridges above the fields'],
   plan: 'hopper',
   motion: 'bob idle low on its flat feet; pounce attack (a lunge and a hook), the heavyweight slams',
-  typeLogic: 
+  typeLogic:
     'Fighting: a hare that boxes, with heavy furred fist-paws and a low, planted stance. Electric: its dry fur builds static that jumps off the fist-paws as blue-white bolts.',
   palette: { base: '#9C7E62', second: '#26232A', accent: '#BFEAFF', extra: '#EFE6D8' },
   typeCueSlot: 'base',
@@ -74,7 +74,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a slim, tall, red-and-white athletic rabbit with upright yellow-tipped ears and sporty feet (this line is a grey-brown agouti hare with black-tipped ears laid back, in a heavy, low, wide crouch on bare furred feet); a kangaroo boxer with a pouch; a rabbit with fluffy wrist cuffs and drooping ears; a fighting rabbit with worn gloves, wraps or shorts.',
     'The fist-paws are furred paws with knuckle seams and a pale palm pad, never worn gloves or wraps; the feet have no pads, bands or stripes that could read as shoes.',
   ],
-  nameNotes: 'Duke (to "put up your dukes", to box) + hop; duke + jab; duke + volt. Shared morpheme: "Duke". The v3 redesign (brown hare palette, laid-back ears, low heavy stance) keeps all three names.',
+  nameNotes:
+    'Duke (to "put up your dukes", to box) + hop; duke + jab; duke + volt. Shared morpheme: "Duke". The v3 redesign (brown hare palette, laid-back ears, low heavy stance) keeps all three names.',
   alternates: ['Sparhop', 'Jabbit'],
   lore: 'Herders say two Dukejabs boxing in the frost can light the dry grass with their sparks, and that a Dukevolt never takes a step back.',
 };

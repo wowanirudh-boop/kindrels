@@ -7,7 +7,6 @@ import {
   el,
   form,
   limb,
-  lw,
   mk,
   motion,
   muzzle,
@@ -29,7 +28,10 @@ const fur = { surface: 'fur' } as const;
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Samples a smooth (Catmull-Rom) spine through [x, y, half-width] points: position, width, unit normal and tangent. */
-function spine(pts: Pt[], n: number): { x: number; y: number; r: number; nx: number; ny: number; tx: number; ty: number }[] {
+function spine(
+  pts: Pt[],
+  n: number,
+): { x: number; y: number; r: number; nx: number; ny: number; tx: number; ty: number }[] {
   const raw: Pt[] = [];
   const seg = pts.length - 1;
   for (let s = 0; s <= n; s++) {
@@ -73,7 +75,9 @@ function comb(pts: Pt[], locks: number, rake: number) {
     for (let i = 0; i + 2 < s.length; i += 2) {
       const tipP = at(i + 2, side, T, rake);
       out.push(`Q${P(...at(i + 1, side, 1.0, rake * 0.2))} ${P(...tipP)}`);
-      out.push(`Q${P(...at(i + 2, side, 0.8, 0.1))} ${P(...at(Math.min(s.length - 1, i + 3), side, 0.62, 0))}`);
+      out.push(
+        `Q${P(...at(i + 2, side, 0.8, 0.1))} ${P(...at(Math.min(s.length - 1, i + 3), side, 0.62, 0))}`,
+      );
     }
     return out;
   };
@@ -142,7 +146,19 @@ const head = (c: XY, r: number, mz: [number, number, number, number, number], ri
 
 /** A foreleg planted on the ground: upper arm, forearm and a small paw with dark claws. */
 const foreleg = (sh: XY, el0: XY, paw: XY, r: number) =>
-  limb({ hip: sh, knee: el0, ankle: paw, thigh: r, shin: r * 0.8, fill: 'base', foot: 'paw', footLen: r * 2.6, claws: 'second', toes: 0, haunch: false });
+  limb({
+    hip: sh,
+    knee: el0,
+    ankle: paw,
+    thigh: r,
+    shin: r * 0.8,
+    fill: 'base',
+    foot: 'paw',
+    footLen: r * 2.6,
+    claws: 'second',
+    toes: 0,
+    haunch: false,
+  });
 
 /** A hind leg: haunch, shin and a long sole with dark claws. */
 const hind = (hip: XY, knee: XY, ankle: XY, t: number, s: number, fl: number) =>
@@ -243,7 +259,13 @@ const gristshade = form({
       ),
     ),
     pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 22, 14, 44)),
-    pc('armF', 'armF', 2, ca('base', 6, -158, 24, -138, 9, 8), ...claws('second', [[26, -134]], 11, 100, 0.2)),
+    pc(
+      'armF',
+      'armF',
+      2,
+      ca('base', 6, -158, 24, -138, 9, 8),
+      ...claws('second', [[26, -134]], 11, 100, 0.2),
+    ),
     px(
       'body',
       'body',

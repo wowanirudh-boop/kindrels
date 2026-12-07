@@ -36,8 +36,11 @@ const at = (b: XY, t: XY, u: number, o: number): [number, number] => {
 /** A long, narrow ear laid back: outer leaf, pale inner ear and a solid black tip (both clipped). */
 const ear = (b: XY, t: XY, w: number, bend = 0, inner = true): Prim[] => {
   const out = [lf('base', b[0], b[1], t[0], t[1], w, bend)];
-  if (inner) out.push(mk(lf('extra', ...at(b, t, 0.12, 0), ...at(b, t, 0.72, 0), Math.max(12, w * 0.5), bend)));
-  out.push(mk(po('second', ...at(b, t, 0.74, -w), ...at(b, t, 0.8, w), ...at(b, t, 1.1, w), ...at(b, t, 1.1, -w))));
+  if (inner)
+    out.push(mk(lf('extra', ...at(b, t, 0.12, 0), ...at(b, t, 0.72, 0), Math.max(12, w * 0.5), bend)));
+  out.push(
+    mk(po('second', ...at(b, t, 0.74, -w), ...at(b, t, 0.8, w), ...at(b, t, 1.1, w), ...at(b, t, 1.1, -w))),
+  );
   return out;
 };
 
@@ -109,7 +112,14 @@ const dukehop = form({
   surface: 'fur',
   pieces: [
     pc('earF', 'earF', 1, ...ear([30, -120], [-62, -150], 20, 6, false)),
-    px('fistF', 'armF', 1, { ...fur, role: 'hook' }, ca('base', 50, -66, 76, -40, 10, 9), ...fist(84, -34, 19)),
+    px(
+      'fistF',
+      'armF',
+      1,
+      { ...fur, role: 'hook' },
+      ca('base', 50, -66, 76, -40, 10, 9),
+      ...fist(84, -34, 19),
+    ),
     px('tail', 'tail1', 2, fur, ...scut(-96, -60, 17)),
     px(
       'body',
