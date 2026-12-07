@@ -1,344 +1,397 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ci,
-  claws,
-  el,
-  form,
-  lf,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'pagofin';
-/** Pale ice-blue body, slate-blue flippers and saddle, white frost facets, dark nose and nails. */
-const palette = { base: '#BFE0EE', second: '#46688A', accent: '#EAF8FF', extra: '#25364C' };
-const r = (v: number) => Math.round(v * 10) / 10;
+/** Ghost-white clear-blooded skin, ice-blue fin membranes, pale cyan hex ice, slate spines and teeth line. */
+const palette = { base: '#E4ECEF', second: '#86B8D0', accent: '#CDF3FF', extra: '#2E4A5E' };
+type XY = [number, number];
+const r = (v: number) => Math.round(v);
 
-/**
- * A frost plate: a flat hexagon lying on the back contour (squashed across the back, turned to the
- * back's slope `ang`), with two facet seams. Plates overlap front over back into a crust.
- */
-function plate(x: number, y: number, s: number, ang: number, seams = true, lift = 6) {
-  const a = (ang * Math.PI) / 180;
-  const cx = r(x + Math.sin(a) * lift);
-  const cy = r(y - Math.cos(a) * lift);
-  const T = (u: number, v: number) => [
-    r(cx + u * Math.cos(a) - v * Math.sin(a)),
-    r(cy + u * Math.sin(a) + v * Math.cos(a)),
-  ];
+/** A flat hexagon of ice centred at (x, y), radius s, as a sub-part. */
+const hex = (x: number, y: number, s: number) => {
   const pts: number[] = [];
   for (let i = 0; i < 6; i++) {
-    const t = (60 * i * Math.PI) / 180;
-    pts.push(...T(Math.cos(t) * s, Math.sin(t) * s * 0.5));
+    const t = (Math.PI / 3) * i + Math.PI / 6;
+    pts.push(r(x + Math.cos(t) * s), r(y + Math.sin(t) * s));
   }
-  const out = [sub(po('accent', ...pts), 0.4)];
-  if (seams) {
-    const [x0, y0] = T(-s * 0.5, -s * 0.43);
-    const [x1, y1] = T(0, 0);
-    const [x2, y2] = T(s * 0.5, -s * 0.43);
-    out.push(lw(`M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}`, 0.5));
+  return sub(po('accent', ...pts), 0.4);
+};
+
+/**
+ * A spiny fan fin from a root (a, b) out through spine tips; the membrane between tips is scalloped
+ * back by `cut`, a spine line runs to every tip, and `cells` places hex ice facets on the membrane.
+ */
+function fan(a: XY, b: XY, tips: XY[], cut: number, cells: [number, number, number][] = []) {
+  const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const t0 = tips[0] as XY;
+  let d = `M${a[0]} ${a[1]}L${t0[0]} ${t0[1]}`;
+  for (let i = 1; i < tips.length; i++) {
+    const p = tips[i - 1] as XY;
+    const q = tips[i] as XY;
+    const nx = (p[0] + q[0]) / 2;
+    const ny = (p[1] + q[1]) / 2;
+    d += `Q${r(nx + (m[0] - nx) * cut)} ${r(ny + (m[1] - ny) * cut)} ${q[0]} ${q[1]}`;
   }
+  const out = [pa('second', `${d}L${b[0]} ${b[1]}Z`)];
+  for (const [x, y, s] of cells) out.push(hex(x, y, s));
+  for (const [x, y] of tips) out.push(lw(`M${r(m[0])} ${r(m[1])}L${r(m[0] + (x - m[0]) * 0.92)} ${r(m[1] + (y - m[1]) * 0.92)}`, 0.6));
   return out;
 }
 
-/** A short faceted ice spike rising from the nape (the frosted mane), with a ridge seam. */
-const spike = (x: number, y: number, h: number, lean: number) => [
-  sub(
-    po('accent', x - 7, y, x + 7, y, x + 4 + lean, y - h * 0.75, x + lean, y - h, x - 4 + lean, y - h * 0.8),
-    0.45,
-  ),
-  lw(`M${x + 1} ${y - 3}L${r(x + lean)} ${r(y - h * 0.9)}`, 0.5),
-];
-
-/** A flipper: a long leaf with digit seams and small dark nails at its tip. */
-function flipper(x1: number, y1: number, x2: number, y2: number, w: number, bend: number, nails = true) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const out = [
-    lf('second', x1, y1, x2, y2, w, bend),
-    lw(`M${r(x1 + dx * 0.3)} ${r(y1 + dy * 0.3)}L${r(x1 + dx * 0.82 - w * 0.12)} ${r(y1 + dy * 0.82)}`, 0.6),
-  ];
-  if (nails) {
-    const a = (Math.atan2(dy, dx) * 180) / Math.PI;
-    out.push(
-      ...claws(
-        'extra',
-        [
-          [r(x1 + dx * 0.8), r(y1 + dy * 0.8 - 4)],
-          [r(x1 + dx * 0.72), r(y1 + dy * 0.72 + 2)],
-        ],
-        11,
-        a,
-        0.2,
-      ),
-    );
+/** A row of fine teeth along a jaw line: a zigzag interior line. */
+function teeth(x0: number, y0: number, x1: number, y1: number, n: number, h: number) {
+  let d = `M${x0} ${y0}`;
+  for (let i = 1; i <= n; i++) {
+    const x = x0 + ((x1 - x0) * i) / n;
+    const y = y0 + ((y1 - y0) * i) / n;
+    d += `L${r(x - (x1 - x0) / n / 2)} ${r(y - (y1 - y0) / n / 2 + h)}L${r(x)} ${r(y)}`;
   }
-  return out;
+  return lw(d, 0.6);
 }
-
-/** Fanned hind flippers at the tail. */
-const hind = (x: number, y: number, len: number, w: number) => [
-  ...flipper(x, y, x - len, y - len * 0.55, w, 4, false),
-  ...flipper(x, y + 2, x - len, y + len * 0.4, w * 0.9, -4, false),
-];
-
-/** A seal muzzle: two round whisker pads, a dark nose on top and a mouth seam. */
-const snout = (x: number, y: number, s: number, fill: 'base' | 'accent' = 'base') => [
-  sub(el(fill, x, y + s * 0.2, s, s * 0.72, -8), 0.5),
-  sub(el('extra', r(x + s * 0.55), r(y - s * 0.5), Math.max(7, s * 0.38), Math.max(5.5, s * 0.27), -8), 0.4),
-  lw(
-    `M${r(x + s * 0.2)} ${r(y - s * 0.25)}Q${r(x + s * 0.1)} ${r(y + s * 0.4)} ${r(x - s * 0.1)} ${r(y + s * 0.55)}`,
-    0.6,
-  ),
-  lw(
-    `M${r(x + s * 0.9)} ${r(y + s * 0.5)}Q${r(x + s * 0.4)} ${r(y + s * 0.95)} ${r(x - s * 0.5)} ${r(y + s * 0.75)}`,
-    0.7,
-  ),
-];
 
 const pagofin = form({
   id: 'pagofin',
   family,
-  batch: 'P11',
-  plan: 'pinniped',
+  batch: 'T23c',
+  plan: 'swimmer',
   cls: 's',
   palette,
-  surface: 'fur',
+  surface: 'glossy',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(18, -30, 50, -6, 20, 4)),
-    pc('tail', 'tail1', 2, ...hind(-86, -26, 34, 20)),
+    pc(
+      'tail',
+      'tail2',
+      1,
+      ...fan(
+        [-74, -132],
+        [-86, -118],
+        [
+          [-98, -176],
+          [-124, -168],
+          [-138, -144],
+          [-134, -118],
+        ],
+        0.3,
+      ),
+    ),
+    pc(
+      'dorsal',
+      'crest',
+      2,
+      ...fan(
+        [10, -124],
+        [-22, -118],
+        [
+          [4, -160],
+          [-14, -164],
+          [-32, -150],
+        ],
+        0.35,
+      ),
+    ),
     px(
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'accent', depth: 0.14 } },
+      { surface: 'gel', belly: { fill: 'second', depth: 0.18 } },
       pa(
         'base',
         tube([
-          [-92, -26, 16],
-          [-60, -40, 38],
-          [-14, -54, 50],
-          [26, -76, 44],
-          [46, -104, 32],
+          [-80, -126, 10],
+          [-54, -104, 18],
+          [-16, -90, 28],
+          [26, -94, 34],
         ]),
       ),
-      sub(tuft('base', [-70, -72], [-96, -84], 3, 26), 0.45),
-      sub(tuft('base', [-30, -96], [-44, -118], 3, 30), 0.45),
-      sub(tuft('base', [30, -48], [52, -36], 3, 24), 0.45),
-      sub(tuft('base', [-84, -36], [-104, -50], 3, 22), 0.45),
-      sub(tuft('base', [10, -86], [-6, -100], 3, 22), 0.45),
-      lw('M-60 -40Q-50 -30 -36 -30', 0.6),
+      el('base', 48, -100, 44, 36),
+      pa('base', 'M76 -118L122 -110Q130 -102 122 -94L80 -86Z'),
+      teeth(82, -100, 122, -102, 4, 6),
+      lw('M30 -128Q20 -100 32 -72', 0.8),
     ),
-    px(
-      'frost',
-      'crest',
+    pc(
+      'fin',
+      'wingN',
       4,
-      { role: 'hook' },
-      ...plate(-50, -86, 16, -30),
-      ...plate(-24, -100, 18, -24),
-      ...plate(2, -112, 16, -32, false),
-    ),
-    pc('flipper', 'legFN', 5, ...flipper(30, -52, 76, -10, 26, 6)),
-    px(
-      'head',
-      'head',
-      6,
-      { surface: 'fur' },
-      ci('base', 60, -122, 40),
-      sub(tuft('base', [36, -156], [40, -176], 3, 26), 0.45),
-      ...snout(96, -108, 20),
+      ...fan(
+        [32, -96],
+        [36, -80],
+        [
+          [-6, -66],
+          [-10, -46],
+          [8, -34],
+        ],
+        0.3,
+        [[12, -64, 7]],
+      ),
     ),
   ],
   eyes: {
-    style: 'wide',
+    style: 'round',
     at: [
-      [56, -128],
-      [84, -130],
+      [54, -114],
+      [72, -116],
     ],
-    size: 30,
-    iris: 'second',
+    size: 32,
+    iris: 'extra',
   },
-  head: [60, -122],
-  mouth: [104, -96],
-  center: [-14, -54],
-  dy: 2,
-  motion: motion('breathe', 'slam', 0.4, 0.04),
-  anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'a small crust of flat hexagonal frost plates on the shoulders of a fluffy seal pup',
+  head: [56, -104],
+  mouth: [110, -98],
+  center: [0, -100],
+  motion: motion('swim', 'lunge', 0.5, 0.04),
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  hook: 'clear ice-blue fan fins whose membranes freeze into hexagonal facets',
+  k: 0.9,
+  dx: 4,
 });
-
-/** The harp saddle: a slate crescent band along the back. */
-const saddle = (d: string) => mk(pa('second', d));
 
 const pagofloe = form({
   id: 'pagofloe',
   family,
-  batch: 'P11',
-  plan: 'pinniped',
+  batch: 'T23c',
+  plan: 'swimmer',
   cls: 'm',
   palette,
   surface: 'glossy',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(30, -40, 66, -6, 22, 4)),
-    pc('tail', 'tail1', 2, ...hind(-100, -20, 32, 20)),
+    pc(
+      'tail',
+      'tail2',
+      1,
+      ...fan(
+        [-108, -96],
+        [-108, -84],
+        [
+          [-132, -126],
+          [-150, -110],
+          [-152, -78],
+          [-136, -56],
+        ],
+        0.3,
+      ),
+    ),
+    pc(
+      'dorsal2',
+      'tail1',
+      2,
+      ...fan(
+        [-14, -122],
+        [-96, -100],
+        [
+          [-22, -146],
+          [-50, -144],
+          [-78, -130],
+          [-100, -112],
+        ],
+        0.3,
+      ),
+    ),
+    pc(
+      'dorsal',
+      'crest',
+      2,
+      ...fan(
+        [36, -128],
+        [4, -124],
+        [
+          [22, -186],
+          [0, -190],
+          [-18, -168],
+        ],
+        0.3,
+        [[8, -156, 8]],
+      ),
+    ),
+    pc('jaw', 'head', 2, pa('base', 'M64 -96L132 -78Q136 -70 128 -70L60 -82Z'), teeth(70, -90, 128, -76, 5, -6)),
     px(
       'body',
       'body',
       3,
-      {},
+      { surface: 'gel', belly: { fill: 'second', depth: 0.2 } },
       pa(
         'base',
         tube([
-          [-104, -20, 12],
-          [-70, -32, 30],
-          [-20, -48, 42],
-          [24, -80, 38],
-          [44, -118, 28],
+          [-110, -90, 9],
+          [-70, -96, 18],
+          [-20, -104, 26],
+          [30, -108, 30],
+          [62, -108, 26],
         ]),
       ),
-      lw('M30 -96Q40 -84 52 -82', 0.7),
-      lw('M24 -76Q36 -66 50 -66', 0.7),
-      lw('M-80 -26Q-40 -20 4 -30', 0.6),
-      lw('M-40 -42Q-34 -56 -40 -66', 0.6),
-      saddle('M-96 -34Q-60 -84 -10 -92Q26 -100 34 -126Q50 -112 36 -88Q10 -56 -40 -58Q-72 -50 -96 -34Z'),
+      pa('base', 'M56 -132Q96 -126 140 -108Q142 -98 134 -96L64 -94Q54 -110 56 -132Z'),
+      teeth(70, -98, 134, -98, 6, 6),
+      lw('M40 -132Q30 -108 40 -84', 0.8),
     ),
-    px(
-      'frost',
-      'crest',
+    pc(
+      'fin',
+      'wingN',
       4,
-      { role: 'hook' },
-      ...plate(-84, -48, 15, -24, true, 7),
-      ...plate(-60, -64, 17, -28, true, 7),
-      ...plate(-34, -80, 18, -30, true, 7),
-      ...plate(-8, -94, 18, -36, true, 7),
-      ...plate(14, -110, 16, -48, false, 7),
+      ...fan(
+        [42, -100],
+        [46, -86],
+        [
+          [-10, -88],
+          [-30, -70],
+          [-26, -48],
+          [0, -50],
+        ],
+        0.3,
+        [[0, -70, 8]],
+      ),
     ),
-    pc('flipper', 'legFN', 5, ...flipper(42, -58, 92, -10, 26, 6)),
-    pc('head', 'head', 6, ci('base', 64, -142, 32), ...snout(94, -130, 18)),
   ],
   eyes: {
-    style: 'wide',
+    style: 'round',
     at: [
-      [62, -148],
-      [84, -150],
+      [70, -116],
+      [86, -118],
     ],
-    size: 24,
-    iris: 'second',
+    size: 26,
+    lid: 0.3,
+    iris: 'extra',
   },
-  head: [64, -142],
-  mouth: [100, -118],
-  center: [-20, -48],
-  k: 0.96,
-  dx: 6,
-  motion: motion('breathe', 'slam', 0.35, 0.03),
-  anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'a crust of flat hexagonal frost plates along a slate harp-shaped saddle on a sleek seal',
+  head: [70, -116],
+  mouth: [120, -96],
+  center: [-10, -104],
+  motion: motion('swim', 'lunge', 0.55, 0.035),
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  hook: 'clear ice-blue fan fins whose membranes freeze into hexagonal facets',
+  k: 0.82,
+  dx: 4,
 });
-
-/** A faceted ice tusk: a long tapering hexagonal prism with a ridge seam and a growth ring. */
-const tusk = (x: number, y: number, len: number, w: number, lean: number) => [
-  sub(
-    po(
-      'accent',
-      x - w,
-      y,
-      x + w,
-      y,
-      x + w * 0.6 + lean,
-      y + len * 0.7,
-      x + lean * 1.3,
-      y + len,
-      x - w * 0.6 + lean,
-      y + len * 0.7,
-    ),
-    0.5,
-  ),
-  lw(`M${x} ${y + 2}L${r(x + lean * 1.2)} ${r(y + len * 0.92)}`, 0.5),
-];
 
 const pagorime = form({
   id: 'pagorime',
   family,
-  batch: 'P11',
-  plan: 'pinniped',
+  batch: 'T23c',
+  plan: 'swimmer',
   cls: 'l',
   palette,
   surface: 'glossy',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(24, -42, 62, -6, 26, 4)),
-    pc('tail', 'tail1', 2, ...hind(-96, -22, 30, 22)),
+    pc(
+      'tail',
+      'tail2',
+      1,
+      ...fan(
+        [-100, -84],
+        [-100, -66],
+        [
+          [-126, -116],
+          [-148, -96],
+          [-150, -62],
+          [-132, -36],
+        ],
+        0.3,
+      ),
+    ),
+    px(
+      'sail2',
+      'tail1',
+      2,
+      { role: 'hook' },
+      ...fan(
+        [-6, -118],
+        [-92, -92],
+        [
+          [-16, -196],
+          [-46, -204],
+          [-76, -180],
+          [-100, -130],
+        ],
+        0.25,
+        [
+          [-40, -162, 10],
+          [-62, -150, 9],
+          [-30, -138, 8],
+        ],
+      ),
+    ),
+    px(
+      'sail',
+      'crest',
+      2,
+      { role: 'hook' },
+      ...fan(
+        [50, -124],
+        [6, -120],
+        [
+          [44, -224],
+          [22, -240],
+          [0, -226],
+          [-12, -186],
+        ],
+        0.25,
+        [
+          [22, -200, 11],
+          [26, -164, 10],
+          [4, -150, 8],
+        ],
+      ),
+    ),
+    pc('jaw', 'head', 2, pa('base', 'M70 -84L136 -50Q140 -40 130 -40L62 -66Z'), teeth(76, -76, 132, -48, 5, -6)),
     px(
       'body',
       'body',
       3,
-      {},
+      { surface: 'gel', belly: { fill: 'second', depth: 0.2 } },
       pa(
         'base',
         tube([
-          [-100, -22, 14],
-          [-66, -38, 40],
-          [-16, -58, 56],
-          [26, -86, 52],
-          [42, -114, 40],
+          [-102, -76, 10],
+          [-64, -84, 24],
+          [-10, -92, 36],
+          [40, -96, 40],
+          [70, -96, 34],
         ]),
       ),
-      saddle('M-90 -40Q-56 -100 -4 -112Q24 -118 30 -140Q46 -124 34 -100Q8 -72 -40 -70Q-68 -60 -90 -40Z'),
-      lw('M-30 -40Q-20 -60 -24 -84', 0.7),
-      lw('M0 -46Q12 -70 6 -96', 0.7),
+      pa('base', 'M60 -128Q104 -120 146 -94Q148 -84 140 -82L70 -82Q56 -100 60 -128Z'),
+      teeth(76, -86, 140, -84, 6, 6),
+      lw('M46 -132Q34 -100 46 -64', 0.8),
     ),
-    px(
-      'frost',
-      'crest',
-      4,
-      { role: 'hook' },
-      ...plate(-82, -62, 14, -28),
-      ...plate(-58, -80, 16, -30),
-      ...plate(-32, -98, 17, -30),
-      ...plate(-6, -112, 17, -36, false),
-      ...spike(10, -124, 30, -8),
-      ...spike(24, -138, 34, -6),
-      ...spike(38, -152, 30, -4),
-    ),
-    pc('flipper', 'legFN', 5, ...flipper(40, -60, 94, -10, 30, 6)),
     pc(
-      'head',
-      'head',
-      6,
-      ci('base', 68, -134, 34),
-      ...snout(98, -118, 24),
-      sub(el('base', 82, -112, 16, 14), 0.45),
+      'fin',
+      'wingN',
+      4,
+      ...fan(
+        [48, -84],
+        [54, -66],
+        [
+          [-14, -72],
+          [-34, -46],
+          [-26, -14],
+          [6, -16],
+          [26, -34],
+        ],
+        0.3,
+        [
+          [-4, -50, 9],
+          [16, -38, 8],
+        ],
+      ),
     ),
-    px('tusks', 'jaw', 7, { role: 'feature' }, ...tusk(90, -104, 70, 7.5, 6), ...tusk(108, -104, 66, 7, 10)),
   ],
   eyes: {
-    style: 'stern',
+    style: 'round',
     at: [
-      [62, -142],
-      [84, -144],
+      [74, -110],
+      [90, -112],
     ],
-    size: 22,
-    iris: 'second',
+    size: 28,
+    lid: 0.45,
+    iris: 'extra',
   },
-  head: [68, -134],
-  mouth: [110, -104],
-  center: [-16, -58],
-  k: 0.95,
-  dx: 4,
-  motion: motion('breathe', 'slam', 0.3, 0.03),
-  anatomy: ['fins', 'jaws', 'tail', 'horns'],
-  hook: 'faceted ice tusks, a mane of short ice spikes and a frost-plate crust on a heavy walrus-like bull',
+  head: [78, -108],
+  mouth: [126, -76],
+  center: [-6, -96],
+  motion: motion('swim', 'slam', 0.35, 0.03),
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  hook: 'two tall sail fins of hexagonal ice raised along the back',
+  k: 0.79,
+  dx: 2,
+  dy: 0,
 });
 
 export default {
-  provenance: provenance('content/families/pagofin/brief.ts', 'P11', 1),
+  provenance: provenance('content/families/pagofin/brief.ts', 'T23c', 2),
   arts: [pagofin, pagofloe, pagorime],
 } satisfies FormArtModule;

@@ -85,13 +85,7 @@ const croakbrawl = form({
     ),
     pc('armF', 'armF', 2, ...arm([-14, -150], [8, -122], [30, -158], 14, 28)),
     // Far leg planted, its spur behind the ankle.
-    pc(
-      'legF',
-      'legBN',
-      3,
-      ...spur(-28, -24, -64, -42, 16),
-      ...leg([-22, -64], [-34, -40], [-24, -14], 22),
-    ),
+    pc('legF', 'legBN', 3, ...spur(-28, -24, -64, -42, 16), ...leg([-22, -64], [-34, -40], [-24, -14], 22)),
     px(
       'body',
       'body',
@@ -103,14 +97,7 @@ const croakbrawl = form({
     // Near leg cocked forward in a kick, the glowing spur leading at the ankle.
     pc('legN', 'legFN', 5, ...leg([16, -70], [54, -88], [84, -66], 24, -52)),
     px('spurN', 'legFN', 6, { surface: 'gel', role: 'feature' }, ...spur(80, -64, 44, -24, 24)),
-    px(
-      'head',
-      'head',
-      7,
-      fur,
-      ci('base', 8, -178, 38),
-      lw('M-24 -194Q-10 -210 12 -214', 0.6),
-    ),
+    px('head', 'head', 7, fur, ci('base', 8, -178, 38), lw('M-24 -194Q-10 -210 12 -214', 0.6)),
     px(
       'bill',
       'head',

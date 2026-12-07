@@ -39,7 +39,7 @@ const fingers = (x: number, y: number, tips: XY[], t: number, s: number) =>
 
 /** A webbed hind foot: a fan of web from the ankle to the toe tips, with toe seams. */
 const webFoot = (ax: number, ay: number, tips: XY[]) => {
-  const pts = tips.flatMap(([x, y]) => [x, y]);
+  const pts = tips.flat();
   return [
     sub(po('base', ax, ay, ...pts), 0.5),
     ...tips.map(([x, y]) => lw(`M${ax} ${ay}L${r(ax + (x - ax) * 0.85)} ${r(ay + (y - ay) * 0.85)}`, 0.6)),
@@ -53,7 +53,10 @@ const webFoot = (ax: number, ay: number, tips: XY[]) => {
 const pockets = (at: XY[], rad: number) =>
   at.flatMap(([x, y]) => [
     sub(ci('accent', x, y, rad), 0.45),
-    lw(`M${r(x - rad * 0.8)} ${r(y - rad * 0.35)}Q${x} ${r(y - rad * 1.05)} ${r(x + rad * 0.8)} ${r(y - rad * 0.35)}`, 0.6),
+    lw(
+      `M${r(x - rad * 0.8)} ${r(y - rad * 0.35)}Q${x} ${r(y - rad * 1.05)} ${r(x + rad * 0.8)} ${r(y - rad * 0.35)}`,
+      0.6,
+    ),
   ]);
 
 /** A toadlet peeking out of a back pocket: a little flat triangular head with two dot eyes. */
@@ -65,7 +68,13 @@ const toadlet = (x: number, y: number, s: number) => [
     ),
     0.5,
   ),
-  sub(pa('second', `M${r(x - 8 * s)} ${r(y - 1 * s)}Q${r(x + 4 * s)} ${r(y - 6 * s)} ${r(x + 16 * s)} ${r(y - 3 * s)}Q${r(x + 4 * s)} ${r(y + 2 * s)} ${r(x - 8 * s)} ${r(y - 1 * s)}Z`), 0.4),
+  sub(
+    pa(
+      'second',
+      `M${r(x - 8 * s)} ${r(y - 1 * s)}Q${r(x + 4 * s)} ${r(y - 6 * s)} ${r(x + 16 * s)} ${r(y - 3 * s)}Q${r(x + 4 * s)} ${r(y + 2 * s)} ${r(x - 8 * s)} ${r(y - 1 * s)}Z`,
+    ),
+    0.4,
+  ),
   sub(ci('extra', r(x - 1 * s), r(y - 10 * s), 7), 0.4),
   sub(ci('extra', r(x + 9 * s), r(y - 9 * s), 7), 0.4),
 ];
@@ -92,11 +101,17 @@ const nectwade = form({
         [-144, -108],
       ]),
       ca('base', 40, -76, 60, -100, 7, 6),
-      ...fingers(60, -100, [
-        [62, -128],
-        [76, -126],
-        [86, -114],
-      ], 6.6, 8),
+      ...fingers(
+        60,
+        -100,
+        [
+          [62, -128],
+          [76, -126],
+          [86, -114],
+        ],
+        6.6,
+        8,
+      ),
     ),
     px(
       'body',
@@ -137,11 +152,17 @@ const nectwade = form({
         [-142, -30],
       ]),
       ca('base', 50, -48, 74, -26, 8, 6),
-      ...fingers(74, -26, [
-        [102, -30],
-        [104, -14],
-        [88, -6],
-      ], 6.6, 8),
+      ...fingers(
+        74,
+        -26,
+        [
+          [102, -30],
+          [104, -14],
+          [88, -6],
+        ],
+        6.6,
+        8,
+      ),
     ),
     px(
       'head',
@@ -194,11 +215,17 @@ const nectopond = form({
         [-140, -64],
       ]),
       ca('base', 58, -46, 72, -14, 9, 8),
-      ...fingers(72, -14, [
-        [54, -6],
-        [64, -5],
-        [84, -5],
-      ], 7.2, 8),
+      ...fingers(
+        72,
+        -14,
+        [
+          [54, -6],
+          [64, -5],
+          [84, -5],
+        ],
+        7.2,
+        8,
+      ),
     ),
     px(
       'body',
@@ -242,11 +269,17 @@ const nectopond = form({
         [-126, -2],
       ]),
       ca('base', 84, -36, 100, -12, 10, 8),
-      ...fingers(100, -12, [
-        [126, -18],
-        [132, -6],
-        [112, -4],
-      ], 7.4, 9),
+      ...fingers(
+        100,
+        -12,
+        [
+          [126, -18],
+          [132, -6],
+          [112, -4],
+        ],
+        7.4,
+        9,
+      ),
     ),
     px(
       'head',

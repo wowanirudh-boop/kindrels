@@ -23,13 +23,14 @@ const palette = { base: '#454B57', second: '#F2F2EE', accent: '#6FB8D8', extra: 
 const soft = { surface: 'fur' } as const;
 type XY = [number, number];
 
-/** A rain-cloud wisp trailing behind a wing tip at (x, y): a long low cloud with two rain streaks below. */
+/** A rain-cloud wisp trailing behind a wing tip at (x, y): lumpy puffs on a flat base, two rain streaks below. */
 const wisp = (x: number, y: number, r: number) => [
-  sub(lf('accent', x - r * 0.4, y + r * 0.3, x - r * 1.0, y + r * 1.6, 20, 0), 0.4),
-  sub(lf('accent', x + r * 0.6, y + r * 0.3, x + r * 0.1, y + r * 1.5, 20, 0), 0.4),
-  sub(el('extra', x - r * 0.9, y + r * 0.1, r * 1.3, r * 0.42, -8), 0.45),
-  sub(el('extra', x + r * 0.5, y - r * 0.05, r * 1.0, r * 0.48, -8), 0.45),
-  sub(el('extra', x - r * 0.1, y - r * 0.3, r * 0.7, r * 0.42, -8), 0.45),
+  sub(lf('accent', x - r * 0.5, y + r * 0.4, x - r * 0.9, y + r * 1.5, 20, 0), 0.4),
+  sub(lf('accent', x + r * 0.4, y + r * 0.4, x + r * 0.05, y + r * 1.4, 20, 0), 0.4),
+  sub(el('second', x, y + r * 0.2, r * 1.3, r * 0.4), 0.45),
+  sub(ci('second', x - r * 0.75, y, r * 0.48), 0.45),
+  sub(ci('second', x + r * 0.7, y + r * 0.02, r * 0.44), 0.45),
+  sub(ci('second', x - r * 0.1, y - r * 0.25, r * 0.62), 0.45),
 ];
 
 /** A splash crown where a webbed foot slaps the wave top. */
@@ -62,7 +63,7 @@ const squallow = form({
       'wingF',
       0,
       soft,
-      ...wisp(-196, -366, 36),
+      ...wisp(-232, -350, 40),
       pa('base', 'M20 -196C-20 -250 -110 -320 -220 -372C-170 -318 -110 -240 -60 -170Z'),
       ...feathers('base', [-90, -268], 196, 214, 3, 100, 24, { shrink: 0.3 }),
       mk(lf('extra', -6, -204, -100, -286, 28, -6)),
@@ -79,7 +80,7 @@ const squallow = form({
       lw('M-138 -128L-88 -118', 0.5),
     ),
     // Splashes on the wave tops where the feet patter.
-    pc('splash', 'root', 1, ...splash(-40, 40), ...splash(42, 36)),
+    pc('splash', 'root', 1, ...splash(-44, 48), ...splash(44, 44)),
     pc('legs', 'legFN', 2, ...leg([-16, -104], [-40, -50]), ...leg([16, -100], [34, -46])),
     // Sooty body tilted up at the front, a white band across the rump (hook).
     px(
@@ -87,7 +88,7 @@ const squallow = form({
       'body',
       3,
       { ...soft, role: 'hook' },
-      el('base', -4, -148, 104, 62, -14),
+      el('base', -4, -150, 108, 72, -14),
       mk(ca('second', -76, -208, -56, -90, 24)),
     ),
     // Head with a hooked bill topped by a tube nostril.
@@ -96,7 +97,7 @@ const squallow = form({
       'head',
       4,
       soft,
-      ci('base', 84, -194, 46),
+      ci('base', 86, -196, 50),
       sub(
         pa(
           'base',
@@ -113,7 +114,7 @@ const squallow = form({
       'wingN',
       5,
       { ...soft, role: 'feature' },
-      ...wisp(-80, -412, 36),
+      ...wisp(-108, -404, 40),
       pa('base', 'M-34 -160C-64 -230 -80 -330 -84 -430C-40 -360 20 -280 50 -206C56 -180 40 -160 20 -152Z'),
       ...feathers('base', [-40, -280], 220, 236, 3, 92, 24, { shrink: 0.3 }),
       mk(lf('extra', 30, -186, -40, -300, 30, 6)),
@@ -136,8 +137,8 @@ const squallow = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a sooty storm-petrel pattering on the waves, wings raised in a V, a white rump band and webbed feet in the spray',
   batch: 'P13',
-  k: 0.53,
-  dx: 20,
+  k: 0.52,
+  dx: 22,
   dy: 0,
 });
 

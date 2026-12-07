@@ -2,8 +2,8 @@ import type { ArtPiece, FormArtModule, Prim, SizeClass } from '../../../src/cont
 import { ca, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'shoalgill';
-/** Canal teal hide, a cream belly, bronze scutes. */
-const palette = { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A' };
+/** Canal teal hide, a pale silt-green belly that blends into it, bronze scutes. */
+const palette = { base: '#2F7F8A', second: '#A9CFC3', accent: '#C2843A' };
 const hide = { surface: 'glossy' } as const;
 
 const r = (v: number) => Math.round(v);
@@ -38,7 +38,7 @@ interface Sturgeon {
   lateral: boolean;
   plates: boolean;
   ventral: boolean;
-  /** The sturgeon's protrusible tube mouth, pushed down to feed. */
+  /** The small toothless mouth under the head pushes out as a short tube (adults). */
   tubeMouth: boolean;
   /** Barbel length. */
   barbel: number;
@@ -187,7 +187,7 @@ function sturgeon(o: Sturgeon, hook: string) {
 
   // Body tube and the head: a rounded gill cover behind a long, flat shovel snout.
   pieces.push(
-    px('body', 'body', 2, { ...hide, belly: { fill: 'second', depth: 0.26 } }, pa('base', tube(pts))),
+    px('body', 'body', 2, { ...hide, belly: { fill: 'second', depth: 0.16 } }, pa('base', tube(pts))),
   );
 
   // Near pectoral fin with rays, under the gill cover.
@@ -200,30 +200,17 @@ function sturgeon(o: Sturgeon, hook: string) {
       'base',
       `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
     ),
-    sub(
-      el(
-        'second',
-        ...hp(S * 0.06, H * 0.62).map(r),
-        r(Math.max(10, S * 0.15)),
-        r(Math.max(6, H * 0.12)),
-        r(o.pitch - 20),
-      ),
-      0.45,
-    ),
+    // A small, toothless mouth set well back under the head, behind the barbels.
+    sub(el('second', ...hp(S * 0.04, H * 0.66).map(r), r(Math.max(7, H * 0.18)), r(Math.max(5.5, H * 0.1)), o.pitch), 0.45),
     lw(`M${Q(-H * 0.12, -H * 0.62)}Q${Q(H * 0.15, 0)} ${Q(-H * 0.14, H * 0.64)}`, 0.8),
     lw(`M${Q(S * 0.3, -H * 0.5)}Q${Q(S * 0.7, -H * 0.26)} ${Q(S * 0.94, -H * 0.04)}`, 0.6),
   ];
   if (o.tubeMouth) {
-    const [m0x, m0y] = hp(S * 0.2, H * 0.5);
-    const [m2x, m2y] = hp(S * 0.14, H * 0.86);
-    face.push(sub(ca('base', r(m0x), r(m0y), r(m2x), r(m2y), r(H * 0.16), r(H * 0.19)), 0.45));
-    face.push(sub(el('second', r(m2x), r(m2y + H * 0.06), r(H * 0.22), r(H * 0.14)), 0.45));
-    face.push(
-      lw(
-        `M${r(m2x - H * 0.18)} ${r(m2y + 2)}Q${r(m2x)} ${r(m2y + H * 0.12)} ${r(m2x + H * 0.18)} ${r(m2y)}`,
-        0.7,
-      ),
-    );
+    // The short protruded tube: pale soft lips, no teeth, pointing down at the silt.
+    const [m0x, m0y] = hp(S * 0.04, H * 0.66);
+    const [m2x, m2y] = hp(S * 0.02, H * 0.9);
+    face.push(sub(ca('second', r(m0x), r(m0y), r(m2x), r(m2y), r(Math.max(5.5, H * 0.12)), r(Math.max(5.5, H * 0.14))), 0.45));
+    face.push(lw(`M${r(m2x - H * 0.1)} ${r(m2y + 1)}Q${r(m2x)} ${r(m2y + H * 0.08)} ${r(m2x + H * 0.1)} ${r(m2y)}`, 0.7));
   }
   pieces.push(px('face', 'head', 5, { ...hide, belly: { fill: 'second', depth: 0.22 } }, ...face));
 
@@ -347,39 +334,42 @@ const sluicegill = sturgeon(
   'long and lean, diving nose-down to the silt, with a second row of bronze rivet scutes along the flank',
 );
 
-/** A hump-backed giant rising nose-up; broad flank plates, a belly row, keel fins and a tube mouth. */
+/**
+ * A long, low giant cruising level over the silt: a long pointed rostrum with dangling barbels, a
+ * small toothless tube mouth set back underneath, broad flank plates, a belly row and wide pectorals.
+ */
 const sterngill = sturgeon(
   {
     id: 'sterngill',
     cls: 'xl',
-    x0: -90,
-    x1: 36,
-    yc: -76,
-    h: 43,
-    tilt: -14,
-    arch: 24,
+    x0: -84,
+    x1: 30,
+    yc: -54,
+    h: 35,
+    tilt: 6,
+    arch: 4,
     snout: 70,
-    pitch: -14,
-    prof: [0.22, 0.46, 0.74, 0.92, 1, 1, 0.97, 0.9],
+    pitch: -6,
+    prof: [0.24, 0.42, 0.62, 0.8, 0.94, 1, 1, 0.96, 0.9],
     lobe: 1.6,
-    pec: [1.45, 40, 32],
+    pec: [1.7, 50, 34],
     farPec: true,
-    dorsal: 6,
-    ss: 20,
+    dorsal: 8,
+    ss: 15,
     lateral: true,
     plates: true,
     ventral: true,
     tubeMouth: true,
-    barbel: 18,
-    eye: 22,
+    barbel: 22,
+    eye: 21,
     k: 0.9,
-    dx: 24,
-    dy: -2,
+    dx: 4,
+    dy: 0,
   },
-  'a deep, hump-backed giant canal sturgeon armoured with rows of broad bony plates, rising nose-up',
+  'a long, low giant canal sturgeon with a long pointed rostrum, dangling barbels and rows of broad bony plates',
 );
 
 export default {
-  provenance: provenance('content/families/shoalgill/brief.ts', 'P13', 2),
+  provenance: provenance('content/families/shoalgill/brief.ts', 'P13', 3),
   arts: [shoalgill, sluicegill, sterngill],
 } satisfies FormArtModule;

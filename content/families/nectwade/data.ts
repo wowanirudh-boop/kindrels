@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nectwade/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Nectwade',
         types: ['water'],
         base: {
-          hp: 69,
-          atk: 65,
-          def: 51,
-          spa: 53,
-          spd: 63,
-          spe: 53,
+          hp: 71,
+          atk: 62,
+          def: 49,
+          spa: 51,
+          spd: 71,
+          spe: 50,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spd',
                 mul: 1.04,
               },
             ],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'gear-grind',
           },
           {
             level: 35,
@@ -115,27 +115,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'read-intent',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
-            moveId: 'breaker-slam',
-          },
-          {
-            level: 58,
             moveId: 'rain-chant',
           },
           {
+            level: 58,
+            moveId: 'breaker-slam',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -143,35 +143,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'guard-breaker',
+            moveId: 'dawn-ray',
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'mind-spike',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'forge-hammer',
+          },
+          {
             level: 175,
-            moveId: 'mindfield-weave',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'riptide-rush',
-          },
-          {
-            level: 212,
             moveId: 'tidal-mend',
           },
           {
+            level: 212,
+            moveId: 'riptide-rush',
+          },
+          {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'daystar-smite',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'tide-pull',
-          'snap-jab',
+          'rivet-tap',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'burnish',
           'stare-down',
           'current-ram',
           'undertow',
-          'sweep-kick',
+          'gear-grind',
           'quick-step',
-          'read-intent',
-          'breaker-slam',
+          'halo-strike',
           'rain-chant',
-          'rolling-charge',
-          'kinetic-shove',
+          'breaker-slam',
           'steady-breath',
+          'gleam-lance',
+          'rolling-charge',
           'deluge-beam',
-          'guard-breaker',
-          'echo-burst',
-          'mind-spike',
+          'dawn-ray',
+          'silver-mist',
           'crushing-hug',
-          'mindfield-weave',
-          'riptide-rush',
+          'forge-hammer',
+          'echo-burst',
           'tidal-mend',
-          'mountain-breaker',
+          'riptide-rush',
+          'bulwark-plating',
           'all-in-rush',
-          'telekinetic-slam',
+          'piston-drive',
           'abyss-geyser',
           'maelstrom-crush',
           'grand-clamour',
-          'vanguard-smash',
+          'anvil-drop',
           'bracing-stance',
-          'mind-tempest',
+          'daystar-smite',
           'titan-press',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Nectopond',
         types: ['water'],
         base: {
-          hp: 109,
-          atk: 93,
-          def: 74,
-          spa: 76,
-          spd: 91,
-          spe: 71,
+          hp: 103,
+          atk: 90,
+          def: 72,
+          spa: 73,
+          spd: 103,
+          spe: 73,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spd',
                 mul: 1.04,
               },
             ],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'gear-grind',
           },
           {
             level: 35,
@@ -348,27 +348,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'read-intent',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
-            moveId: 'breaker-slam',
-          },
-          {
-            level: 58,
             moveId: 'rain-chant',
           },
           {
+            level: 58,
+            moveId: 'breaker-slam',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -376,35 +376,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'guard-breaker',
+            moveId: 'dawn-ray',
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'mind-spike',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'forge-hammer',
+          },
+          {
             level: 175,
-            moveId: 'mindfield-weave',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'riptide-rush',
-          },
-          {
-            level: 212,
             moveId: 'tidal-mend',
           },
           {
+            level: 212,
+            moveId: 'riptide-rush',
+          },
+          {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'daystar-smite',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'tide-pull',
-          'snap-jab',
+          'rivet-tap',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'burnish',
           'stare-down',
           'current-ram',
           'undertow',
-          'sweep-kick',
+          'gear-grind',
           'quick-step',
-          'read-intent',
-          'breaker-slam',
+          'halo-strike',
           'rain-chant',
-          'rolling-charge',
-          'kinetic-shove',
+          'breaker-slam',
           'steady-breath',
+          'gleam-lance',
+          'rolling-charge',
           'deluge-beam',
-          'guard-breaker',
-          'echo-burst',
-          'mind-spike',
+          'dawn-ray',
+          'silver-mist',
           'crushing-hug',
-          'mindfield-weave',
-          'riptide-rush',
+          'forge-hammer',
+          'echo-burst',
           'tidal-mend',
-          'mountain-breaker',
+          'riptide-rush',
+          'bulwark-plating',
           'all-in-rush',
-          'telekinetic-slam',
+          'piston-drive',
           'abyss-geyser',
           'maelstrom-crush',
           'grand-clamour',
-          'vanguard-smash',
+          'anvil-drop',
           'bracing-stance',
-          'mind-tempest',
+          'daystar-smite',
           'titan-press',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -487,13 +487,13 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'nectwade',
-        habitats: ['rainforest canopy', 'vine-choked aqueduct', 'overgrown ruins'],
+        habitats: ['silt-bottomed forest pools', 'vine-choked aqueduct', 'overgrown ruins'],
         climates: ['forest'],
         underground: false,
       },
       {
         formId: 'nectopond',
-        habitats: ['rainforest canopy', 'vine-choked aqueduct', 'overgrown ruins'],
+        habitats: ['silt-bottomed forest pools', 'vine-choked aqueduct', 'overgrown ruins'],
         climates: ['forest'],
         underground: false,
       },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nectwade:
-    'A blue tree frog that keeps a bromeliad tank on its back: a rosette of leaves cupping rainwater, droplets and, later, tadpoles.',
+    'A leaf-thin, flat pond toad that carries its brood sunk into honeycomb pockets in its back skin: a broad triangular head with tiny eyes on top, long probing fingers splayed at the tips, a patient sprawl, and pearl eggs set in the pockets.',
   nectopond:
-    'A heavy, low crouching frog whose whole back is the rosette. Canopy travellers drink from a sleeping Nectopond’s back; it does not mind, so long as they leave the tadpoles.',
+    'A broad, very flat toad sitting low on the pond bed with its fingers fanned. A Nectopond is a pond that walks: when the pockets on its back open, a dozen toadlets swim off at once, and the old toad settles back into the silt.',
 };

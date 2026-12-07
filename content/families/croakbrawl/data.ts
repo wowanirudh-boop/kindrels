@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/croakbrawl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Croakbrawl',
         types: ['poison', 'fighting'],
         base: {
-          hp: 83,
-          atk: 110,
-          def: 89,
-          spa: 56,
-          spd: 81,
-          spe: 59,
+          hp: 68,
+          atk: 108,
+          def: 75,
+          spa: 62,
+          spd: 89,
+          spe: 76,
         },
-        anatomy: ['hands', 'legs', 'jaws'],
+        anatomy: ['hands', 'legs', 'tail'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['venomist', 'ironfist', 'bruiser'],
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
-            moveId: 'venom-dose',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'canopy-beam',
           },
           {
             level: 193,
@@ -186,7 +186,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'acid-maw',
+            moveId: 'vanguard-smash',
           },
           {
             level: 347,
@@ -206,7 +206,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
@@ -224,28 +224,28 @@ export const FAMILY = defineFamily(
           'iron-stance',
           'rolling-charge',
           'miasma-wave',
-          'boulder-roll',
-          'venom-dose',
+          'drowsy-pollen',
+          'rising-knee',
           'crushing-hug',
           'blight-pulse',
           'silver-mist',
           'corroding-claw',
           'grapple-throw',
-          'crystal-ray',
+          'canopy-beam',
           'purge-draught',
           'all-in-rush',
           'mountain-breaker',
           'lumen-ward',
           'rot-crush',
           'grand-clamour',
-          'acid-maw',
+          'vanguard-smash',
           'daystar-smite',
           'spirit-cannon',
           'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'venom-deluge',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],
         obtain: ['wild'],
       },
@@ -268,5 +268,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   croakbrawl:
-    'An upright cane-toad wrestler of the lantern-barge docks: a squat warty olive body on bent webbed legs, huge wedge forearms ending in knuckled fists, a wide jaw, and swollen violet poison glands behind the eyes and on the shoulders that bead with venom when it squares up.',
+    'A platypus brawler of the lantern-barge docks: an upright, stocky, water-sleek cocoa body with a broad leathery bill, webbed forepaws whose webbing folds back over the knuckles like tape, a flat paddle tail it plants as a third foot, and violet venom spurs on its hind ankles that it lands with every kick.',
 };

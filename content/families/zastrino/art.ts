@@ -26,12 +26,12 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
 const fringe = (pts: [number, number, number][]) =>
   pts.flatMap(([x, y, l]) => [
     sub(tuft('base', [x, y - 8], [x - 8, y + l], 3, l * 0.85), 0.45),
-    sub(tuft('second', [x - 6, y + l * 0.55], [x - 9, y + l * 0.95], 3, l * 0.5), 0.35),
+    sub(tuft('second', [x - 6, y + l * 0.62], [x - 9, y + l * 0.95], 3, l * 0.42), 0.35),
   ]);
 
 /** Soft russet locks lying flat over the hump, swept back towards the tail (x, y, length). */
 const shag = (pts: [number, number, number][]) =>
-  pts.map(([x, y, l]) => sub(tuft('base', [x, y + 12], [x - l, y - l * 0.12], 4, l * 0.7), 0.4));
+  pts.map(([x, y, l]) => sub(tuft('base', [x, y + 12], [x - l, y - l * 0.32], 4, l * 0.7), 0.4));
 
 const zastrino = form({
   id: 'zastrino',
@@ -86,8 +86,8 @@ const zastrino = form({
       ...shag([
         [-30, -150, 34],
         [2, -162, 38],
-        [38, -176, 40],
-        [72, -160, 30],
+        [38, -178, 44],
+        [70, -166, 34],
       ]),
     ),
     px(

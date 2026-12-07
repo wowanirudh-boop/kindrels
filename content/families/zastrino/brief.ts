@@ -3,11 +3,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zastrino'),
-  version: 2,
+  version: 3,
   concept:
-    'A woolly rhinoceros of the First Wilds glacier: a shaggy slate coat over a high shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
   inspiration: [
-    'woolly rhinoceros: long flattened front horn, small second horn, high shoulder hump, shaggy coat, short pillar legs and three-toed feet',
+    'woolly rhinoceros: long flattened front horn, small second horn, high shoulder hump, a shaggy reddish-brown coat with a long belly fringe, short pillar legs and three-toed feet',
+    'hoar frost settling on the tips of long winter fur',
     'zastrugi, the wind-carved ridges of snow (the name and the swept horn)',
     'glacier ice cleaved into flat facets',
   ],
@@ -16,16 +17,19 @@ export const brief: FamilyBrief = {
   plan: 'heavy',
   motion: 'breathe idle with a slow heave of the wool; slam attack (it swings the ice horn down)',
   typeLogic:
-    'Ice: its two horns are faceted glacier ice and its wool fringe is rimed with frost (facets, pale cyan, white). Normal: a plain, heavy grazing animal in a slate wool coat (plain rounds).',
-  palette: { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' },
+    'Ice: its two horns are faceted glacier ice and its wool fringe is rimed with frost (facets, pale cyan, white). Normal: a plain, heavy grazing animal in a russet wool coat (plain rounds, no plates).',
+  palette: { base: '#A45F33', second: '#EFE6DA', accent: '#9FE8F6', extra: '#4A3024' },
   typeCueSlot: 'accent',
   shapeCues: {
     ice: 'a long flat faceted horn of glacier ice and a short second ice horn, with facet seams',
-    normal: 'a plain, rounded slate wool body on short pillar legs',
+    normal: 'a plain, rounded russet wool body on short pillar legs, the wool lying in soft swept locks',
   },
   hook: 'a long, flat, forward-swept horn of faceted glacier ice',
-  anchors: ['a high shaggy shoulder hump', 'a frost-white wool fringe hanging from the belly and the jaw'],
-  eyes: 'small sleepy eyes with heavy slate lids, two, set low behind the horns',
+  anchors: [
+    'a shaggy russet-ginger coat over a high soft shoulder hump',
+    'a thick wool fringe hanging from the belly and the jaw, its tips white with frost',
+  ],
+  eyes: 'small sleepy eyes with heavy umber lids, two, set low behind the horns',
   stages: [
     {
       formId: formId('zastrino'),
@@ -35,13 +39,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'normal'],
       change:
-        'single form: a woolly rhinoceros standing square on four pillar legs, head low, the ice horn swept forward and up',
+        'single form: a russet woolly rhinoceros standing square on four pillar legs, head low, the ice horn swept forward and up, soft shag lying over the hump',
       anatomy: ['legs', 'jaws', 'horns', 'tail'],
     },
   ],
   lookAlikeWatch: [
     'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrino is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtitan (the catalog walrus) shares only the ice-age mood.',
-    'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrino stands on four legs, has no tusks, no drill and no armour plates.',
+    'Archetypes avoided: a grey rock-plated rhino with a ridged back; a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrino is russet wool all over (no grey, no plates or ridges on the back), stands on four legs, and has no tusks and no drill.',
   ],
   nameNotes:
     'Zastrugi (wind-carved snow ridges) + rhino. Renamed from the walrus-era name when version 2 made it a woolly rhinoceros.',

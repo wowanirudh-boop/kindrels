@@ -60,6 +60,21 @@ function arm(pts: XY[], w: number, h: number, step = 15): Prim[] {
   ];
 }
 
+
+/** Crown centre: arms fan out from the rim of the cup like the rays of a star chart. */
+const O: XY = [9, -184];
+const at = (deg: number, d: number): XY => {
+  const t = (deg * Math.PI) / 180;
+  return [rd(O[0] + Math.sin(t) * d), rd(O[1] - Math.cos(t) * d)];
+};
+/** One feathery arm at `deg` from straight up, curling outward at the tip; outer arms fork once. */
+function fan(deg: number, fork = false): Prim[] {
+  const out = Math.sign(deg);
+  const main = arm([at(deg, 16), at(deg, 64), at(deg + out * 8, 100), at(deg + out * 26, 122)], 11, 12, 18);
+  if (!fork) return main;
+  return [...main, ...arm([at(deg + out * 4, 80), at(deg - out * 12, 112), at(deg - out * 22, 130)], 9, 10, 16)];
+}
+
 const ammorbit = form({
   id: 'ammorbit',
   family,
@@ -69,37 +84,28 @@ const ammorbit = form({
   palette,
   surface: 'matte',
   pieces: [
-    px(
-      'armF',
-      'armF',
-      1,
-      { surface: 'chitin' },
-      ...arm([[-20, -182], [-62, -194], [-104, -196], [-122, -176]], 11, 10),
-      ...arm([[-62, -194], [-96, -222], [-112, -216]], 9, 9),
-      ...arm([[-8, -188], [-38, -222], [-64, -244], [-84, -238]], 11, 10),
-      ...arm([[18, -190], [14, -228], [0, -256], [-16, -260]], 11, 10),
-    ),
+    px('armF', 'armF', 1, { surface: 'chitin' }, ...fan(-78, true), ...fan(-39), ...fan(0)),
     px(
       'holdfast',
       'body',
       2,
       { surface: 'stone' },
-      sub(lf('base', 0, -14, -50, -8, 16, 4), 0.5),
-      sub(lf('base', 0, -14, 50, -8, 16, -4), 0.5),
+      sub(lf('base', 0, -14, -58, -8, 16, 4), 0.5),
+      sub(lf('base', 0, -14, 58, -8, 16, -4), 0.5),
       sub(lf('base', -2, -12, -22, -6, 14, 2), 0.5),
       el('base', 0, -15, 22, 15),
-      pa('base', 'M-9 -20C-14 -60 -6 -96 2 -130L18 -130C10 -96 6 -60 9 -20Z'),
     ),
     px(
       'stalk',
       'body',
       3,
       { surface: 'stone', role: 'hook' },
-      star([-1, -34], 17, 9, 0),
-      sub(star([-3, -54], 17, 9, 18), 0.5),
-      sub(star([-3, -74], 17, 9, 0), 0.5),
-      sub(star([0, -94], 17, 9, 18), 0.5),
-      sub(star([4, -114], 17, 9, 0), 0.5),
+      star([-1, -30], 20, 11, 0),
+      sub(star([-3, -48], 20, 11, 18), 0.5),
+      sub(star([-4, -66], 20, 11, 0), 0.5),
+      sub(star([-3, -84], 20, 11, 18), 0.5),
+      sub(star([0, -102], 20, 11, 0), 0.5),
+      sub(star([4, -120], 20, 11, 18), 0.5),
     ),
     px(
       'calyx',
@@ -117,10 +123,8 @@ const ammorbit = form({
       'armN',
       5,
       { surface: 'chitin', role: 'feature' },
-      ...arm([[36, -188], [52, -226], [62, -256], [80, -260]], 11, 10),
-      ...arm([[50, -184], [86, -208], [108, -234], [124, -226]], 11, 10),
-      ...arm([[58, -180], [100, -184], [122, -166], [124, -148]], 11, 10),
-      ...arm([[100, -184], [118, -200]], 9, 8),
+      ...fan(39),
+      ...fan(78, true),
     ),
   ],
   eyes: {
@@ -138,7 +142,7 @@ const ammorbit = form({
   motion: motion('sway', 'strike', 0.3, 0.03),
   anatomy: ['roots', 'tentacles'],
   hook: 'a stalk of stacked pale star-shaped stone plates under a crown of feathery, star-tipped arms',
-  k: 0.92,
+  k: 0.8,
 });
 
 export default {

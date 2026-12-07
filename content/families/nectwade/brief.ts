@@ -5,13 +5,13 @@ export const brief: FamilyBrief = {
   familyId: familyId('nectwade'),
   version: 2,
   concept:
-    'A leaf-thin, flat pond toad that carries its brood sunk into honeycomb pockets in its back skin: a broad triangular head with tiny eyes on top, long fingers tipped with little stars, and pearl eggs set in the pockets.',
+    'A leaf-thin, flat pond toad that carries its brood sunk into honeycomb pockets in its back skin: a broad triangular head with tiny eyes on top, long probing fingers splayed at the tips, a patient sprawl, and pearl eggs set in the pockets.',
   inspiration: [
     'the flat aquatic toads of muddy river backwaters whose eggs sink into pockets in the mother’s back skin and hatch as finished toadlets',
     'star-tipped fingers that feel through silt for prey, and a patient sprawl just under the surface',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['rainforest canopy', 'vine-choked aqueduct', 'overgrown ruins'],
+  habitats: ['silt-bottomed forest pools', 'vine-choked aqueduct', 'overgrown ruins'],
   plan: 'saurian',
   motion:
     'swim idle (the first form drifts sprawled just under the surface), breathe idle for the final; lunge attack (a sudden gulp forward)',
@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#3F6B66', second: '#D6CFAE', accent: '#A9DCD3', extra: '#E08A3C' },
   typeCueSlot: 'base',
   shapeCues: {
-    water: 'a flat, sprawled swimming body with fanned webbed feet, and round pearl eggs like bubbles set into the back',
+    water:
+      'a flat, sprawled swimming body with fanned webbed feet, and round pearl eggs like bubbles set into the back',
   },
   hook: 'pearl eggs sunk in honeycomb pockets across a leaf-thin flat back',
   anchors: [

@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'rheokit';
 /** Verdigris-teal hide, copper rib-fans, dewlap and mast, cyan-white charge, pale stone belly. */
@@ -7,7 +7,6 @@ const palette = { base: '#3D7A72', second: '#C7773F', accent: '#C9F7FF', extra: 
 /** Branch: soot-black hide, ember-orange grille fans, white-hot glow, forge-red belly and spike. */
 const blaze = { base: '#2F2B2A', second: '#E8622A', accent: '#FFD45A', extra: '#B5372B' };
 type XY = [number, number];
-type T = [number, number, number];
 const rd = (v: number) => Math.round(v * 10) / 10;
 const P = (p: XY) => `${rd(p[0])} ${rd(p[1])}`;
 const hide = { surface: 'glossy' } as const;
@@ -52,7 +51,10 @@ function lizHead(o: XY, s: number, rot: number, flag: number, spike: 'second' | 
   const flagPath = `M${P(L(-14, 12))}Q${P(L(10, 18))} ${P(L(30, 12))}Q${P(L(4, 12 + 40 * flag))} ${P(L(-8, 18 + 58 * flag))}Q${P(L(-10, 24))} ${P(L(-14, 12))}Z`;
   const tip = L(-8, 18 + 58 * flag);
   return {
-    flag: [pa(spike, flagPath), lw(`M${P(L(-4, 16))}Q${P(L(-2, 20 + 30 * flag))} ${P(L(-7, 14 + 50 * flag))}`, 0.6)],
+    flag: [
+      pa(spike, flagPath),
+      lw(`M${P(L(-4, 16))}Q${P(L(-2, 20 + 30 * flag))} ${P(L(-7, 14 + 50 * flag))}`, 0.6),
+    ],
     tip,
     eyes: [L(4, -4), L(18, -6)] as [number, number][],
     head: [
@@ -65,10 +67,15 @@ function lizHead(o: XY, s: number, rot: number, flag: number, spike: 'second' | 
 
 /** A slender climbing limb: upper and lower capsules, then three long toes fanning from `c`. */
 function climb(a: XY, b: XY, c: XY, r: number, toes: number[], tl: number, fill: 'base' | 'extra' = 'base') {
-  const out = [ca(fill, a[0], a[1], b[0], b[1], r, r * 0.85), sub(ca(fill, b[0], b[1], c[0], c[1], r * 0.85, Math.max(6.6, r * 0.7)), 0.5)];
+  const out = [
+    ca(fill, a[0], a[1], b[0], b[1], r, r * 0.85),
+    sub(ca(fill, b[0], b[1], c[0], c[1], r * 0.85, Math.max(6.6, r * 0.7)), 0.5),
+  ];
   for (const ang of toes) {
     const t = (ang * Math.PI) / 180;
-    out.push(sub(ca(fill, c[0], c[1], rd(c[0] + Math.cos(t) * tl), rd(c[1] + Math.sin(t) * tl), 6.8, 6.6), 0.4));
+    out.push(
+      sub(ca(fill, c[0], c[1], rd(c[0] + Math.cos(t) * tl), rd(c[1] + Math.sin(t) * tl), 6.8, 6.6), 0.4),
+    );
   }
   return out;
 }
@@ -194,7 +201,15 @@ const rheokit = form({
       ...climb([-8, -152], [18, -158], [-30, -150], 9.5, [165, 192, 214], 20),
       ...climb([-16, -74], [20, -58], [-30, -60], 11, [160, 186, 210], 20),
     ),
-    px('head', 'head', 6, hide, ...kitHead.flag, spark(kitHead.tip[0] + 10, kitHead.tip[1] + 2, 12), ...kitHead.head),
+    px(
+      'head',
+      'head',
+      6,
+      hide,
+      ...kitHead.flag,
+      spark(kitHead.tip[0] + 10, kitHead.tip[1] + 2, 12),
+      ...kitHead.head,
+    ),
   ],
   eyes: { style: 'round', at: kitHead.eyes, size: 24, iris: 'accent' },
   head: [16, -214],
@@ -323,7 +338,15 @@ const rheowyrm = form({
       ...climb([36, -118], [54, -98], [78, -104], 9.5, [-20, 10, 40], 18),
       ...climb([-62, -122], [-92, -110], [-116, -114], 9.5, [180, 210, 150], 18),
     ),
-    px('head', 'head', 6, hide, ...wyrmHead.flag, spark(wyrmHead.tip[0] + 8, wyrmHead.tip[1] + 6, 13), ...wyrmHead.head),
+    px(
+      'head',
+      'head',
+      6,
+      hide,
+      ...wyrmHead.flag,
+      spark(wyrmHead.tip[0] + 8, wyrmHead.tip[1] + 6, 13),
+      ...wyrmHead.head,
+    ),
   ],
   eyes: { style: 'slit', at: wyrmHead.eyes, size: 24, iris: 'accent' },
   head: [78, -128],
@@ -455,7 +478,15 @@ const rheostorm = form({
       ...climb([-14, -70], [14, -46], [6, -10], 13, [0, -14, 180], 24),
       ...climb([18, -158], [52, -146], [76, -164], 9, [-70, -40, -10], 20),
     ),
-    px('head', 'head', 6, hide, ...stormHead.flag, spark(stormHead.tip[0] - 2, stormHead.tip[1] + 10, 15), ...stormHead.head),
+    px(
+      'head',
+      'head',
+      6,
+      hide,
+      ...stormHead.flag,
+      spark(stormHead.tip[0] - 2, stormHead.tip[1] + 10, 15),
+      ...stormHead.head,
+    ),
   ],
   eyes: { style: 'keen', at: stormHead.eyes, size: 22, iris: 'accent' },
   head: [44, -220],

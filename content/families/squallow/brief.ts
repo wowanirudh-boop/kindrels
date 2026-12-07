@@ -4,35 +4,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('squallow'),
-  version: 1,
+  version: 2,
   concept:
-    'A colossal storm swallow that rides the squall line in over the port; its forked tail streamers trail behind it like sheets of rain, and a storm cloud billows round its neck.',
+    'A colossal storm-petrel that walks on the sea in a gale: it hangs into the wind with its long wings raised in a V and patters its webbed feet across the wave tops, and rain clouds trail from its wing tips over the port.',
   inspiration: [
-    'barn swallow: forked tail streamers, rust throat and forehead, cream breast, glossy blue back',
-    'a squall line seen from the harbour: grey rain curtains hanging below a dark cloud shelf',
-    'storm petrels and swifts riding gale fronts on swept, sickle wings',
+    'storm petrels, which hover low over the waves with wings raised and feet pattering on the water, and carry a tube nose on the bill',
+    'a squall line seen from the harbour: grey rain curtains hanging below low clouds',
+    "sailors' tales of a bird that walks on the sea before a storm",
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['the port coast and harbour cranes in a storm', 'smokestack tops above the capital wards'],
   plan: 'avian',
-  motion: 'a banking glide with the streamers trailing; a diving swoop attack',
+  motion: 'hovers with wings raised and feet pattering on the spray; a low swooping skim attack',
   typeLogic:
-    'Air: a swallow is the purest flier, drawn with swept crescent wings. Water: it brings the rain; its tail streamers fall as rain sheets that end in drops.',
-  palette: { base: '#3E5C8A', second: '#F4F1EA', accent: '#86D4F2', extra: '#C2552E' },
+    'Air: it hangs in the gale on long pointed wings held high in a V, and rain clouds ride its wing tips. Water: it walks on the wave tops, its webbed feet raising sea-cyan splashes.',
+  palette: { base: '#454B57', second: '#F2F2EE', accent: '#6FB8D8', extra: '#AEB6C0' },
   typeCueSlot: 'accent',
   shapeCues: {
-    air: 'two huge swept scimitar wings in a banking glide, with layered primaries',
-    water:
-      'long forked tail streamers trailing behind, ending in sky-cyan rain drops; rain streaks along the wing edges',
+    air: 'two long pointed wings raised high in a V over the back, a rain-cloud wisp at each wing tip',
+    water: 'dangling legs with webbed feet pattering on sea-cyan splash crowns at the wave tops',
   },
-  hook: 'a deeply forked tail of two long streamers trailing behind, ending in rain drops',
+  hook: 'a sooty storm-petrel pattering on the waves: wings raised in a V, a white rump band, webbed feet in the spray',
   anchors: [
-    'slate-blue back and wings',
-    'cloud-white breast and a billowing storm-cloud ruff at the neck',
-    'rust-red throat and forehead',
-    'short wide gaping swallow beak',
+    'sooty slate-grey plumage all over',
+    'a pale grey bar across each upper wing',
+    'a bright white band across the rump above a short square tail',
+    'a hooked dark bill with a tube nostril on top',
   ],
-  eyes: 'keen, sky-cyan irises; a calm, far-seeing gaze',
+  eyes: 'keen, sea-cyan irises; a calm, far-seeing gaze',
   stages: [
     {
       formId: formId('squallow'),
@@ -41,16 +40,18 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['air', 'water'],
-      change: 'single legendary form: a banking glide on huge scimitar wings, the fork streaming behind',
+      change:
+        'single legendary form: a giant storm-petrel hanging over the waves, long wings raised high in a V, legs dangling and webbed feet pattering on the spray',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the slate-and-white puffin line (Puffwick, Beaconbill) shares a palette family; Squallow has a tiny beak, a slim streamlined body, huge scimitar wings in flight and a trailing forked tail, never a big round body or banded beak.',
-    'Archetypes avoided: a giant blue storm bird with lightning-yellow wing bars; a crested sea-bird legend with a long tail plume; a bird made of clouds.',
-    'The forked streamers stay feather-like (no crystal, no flame) and end in drops, not stars.',
+    'Not a swallow or swift: no forked tail streamers, no red face or throat, no blue back with a white front; it is sooty grey all over with a white rump band and a short square tail, shown hovering with its feet on the water.',
+    'Roster: the slate-and-white puffin line (Puffwick, Beaconbill) and the gull line share sea-bird colours; Squallow is the only one held up on raised wings with its feet pattering on the spray, and its bill is slim and tube-nosed, never banded.',
+    'Archetypes avoided: a giant blue storm bird with lightning-yellow wing bars; a crested sea-bird legend with a long tail plume; a bird made of clouds (its clouds stay small wisps at the wing tips).',
   ],
-  nameNotes: 'Squall (a sudden storm front) + swallow. Pronounced SKWOL-oh.',
-  alternates: ['Galeswift', 'Rainswallow'],
-  lore: 'Dockhands tie down the cranes when a Squallow crosses the breakwater; the rain arrives a minute behind its tail.',
+  nameNotes:
+    'Squall (a sudden storm front) + swallow (it seems to swallow the squall, and sailors once took petrels for sea swallows). Pronounced SKWOL-oh.',
+  alternates: ['Galewalker', 'Spraypatter'],
+  lore: 'Dockhands tie down the cranes when a Squallow is seen walking on the swell beyond the breakwater; the rain arrives a minute after its footfalls.',
 };
