@@ -19,8 +19,11 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'cirrip';
-/** White body, sky-blue wings and streamers, a black cap, an orange-red bill and feet. */
-const palette = { base: '#F3F6FA', second: '#8EBFE4', accent: '#262C3A', extra: '#EE6A3A' };
+/**
+ * White body, vivid cerulean wings and streamers, a black crested cap, a scarlet-orange bill and
+ * feet. The saturated blue and red keep it apart from the pale grey-blue gull lines at icon size.
+ */
+const palette = { base: '#F3F6FA', second: '#3D96DC', accent: '#1F2533', extra: '#F2452A' };
 const down = { surface: 'fur' } as const;
 const sleek = { surface: 'glossy' } as const;
 
@@ -179,25 +182,25 @@ const cirrotern = form({
       'tail1',
       1,
       { role: 'hook', surface: 'glossy' },
-      ...streamers([-64, -80], [-110, -178], [-130, -116], 18),
+      ...streamers([-60, -82], [-126, -138], [-136, -98], 18),
     ),
     pc(
       'feet',
       'legFN',
       1,
-      ca('extra', -16, -40, -18, -14, 7, 6),
-      ca('extra', 10, -40, 12, -14, 7, 6),
-      ...foot(-26, -6, 36),
-      ...foot(4, -6, 36),
+      ca('extra', -14, -48, -16, -14, 7, 6),
+      ca('extra', 12, -48, 14, -14, 7, 6),
+      ...foot(-24, -6, 34),
+      ...foot(6, -6, 34),
     ),
     px(
       'body',
       'body',
       2,
       sleek,
-      el('base', -8, -76, 74, 40, -12),
-      mk(el('second', -20, -104, 66, 18, -10)),
-      ca('base', 30, -94, 64, -126, 28, 24),
+      el('base', -6, -82, 80, 44, -6),
+      mk(el('second', -16, -104, 70, 18, -6)),
+      ca('base', 34, -96, 64, -122, 28, 24),
       lw('M46 -74Q20 -48 -30 -48', 0.6),
     ),
     px(
@@ -205,11 +208,12 @@ const cirrotern = form({
       'head',
       3,
       sleek,
+      sub(tuft('accent', [44, -160], [20, -180], 3, 26), 0.45),
       ci('base', 72, -134, 32),
       mk(pa('accent', 'M30 -136C30 -176 84 -182 104 -150C90 -152 70 -152 56 -150C44 -146 36 -140 30 -136Z')),
       ...bill(98, -132, 40, 18, 6),
     ),
-    px('wing', 'wingN', 4, sleek, ...foldedWing([32, -102], [-116, -90], 44)),
+    px('wing', 'wingN', 4, sleek, ...foldedWing([34, -104], [-120, -102], 44)),
   ],
   eyes: {
     style: 'keen',
@@ -247,7 +251,7 @@ const cirrogust = form({
         'base',
         'M46 -126C54 -160 64 -186 76 -198C88 -214 102 -230 118 -244C106 -224 98 -206 92 -190C82 -170 64 -150 16 -128Z',
       ),
-      sub(lf('base', 76, -196, 112, -238, 14, -2), 0.4),
+      sub(lf('second', 76, -196, 112, -238, 14, -2), 0.4),
       sub(lf('second', 46, -132, 74, -194, 22, -4), 0.45),
       mk(lf('accent', 98, -222, 120, -248, 22, 0)),
     ),
@@ -286,13 +290,13 @@ const cirrogust = form({
         'base',
         'M34 -122C30 -160 12 -188 -14 -202C-50 -222 -90 -236 -128 -244C-104 -228 -86 -206 -74 -186C-62 -166 -50 -146 -42 -116Z',
       ),
-      sub(lf('base', -18, -200, -118, -238, 18, 4), 0.4),
-      sub(lf('base', -20, -196, -104, -222, 18, 4), 0.4),
-      sub(lf('base', -20, -192, -90, -204, 18, 4), 0.4),
-      sub(lf('base', -18, -186, -76, -186, 18, 4), 0.4),
-      sub(lf('base', -4, -170, -66, -166, 18, 2), 0.4),
-      sub(lf('base', 6, -150, -56, -144, 18, 2), 0.4),
-      sub(lf('base', 14, -132, -48, -124, 18, 2), 0.4),
+      sub(lf('second', -18, -200, -118, -238, 18, 4), 0.4),
+      sub(lf('second', -20, -196, -104, -222, 18, 4), 0.4),
+      sub(lf('second', -20, -192, -90, -204, 18, 4), 0.4),
+      sub(lf('second', -18, -186, -76, -186, 18, 4), 0.4),
+      sub(lf('second', -4, -170, -66, -166, 18, 2), 0.4),
+      sub(lf('second', 6, -150, -56, -144, 18, 2), 0.4),
+      sub(lf('second', 14, -132, -48, -124, 18, 2), 0.4),
       sub(lf('second', 30, -128, -16, -196, 32, 8), 0.45),
       mk(lf('accent', -84, -224, -132, -246, 34, 0)),
       lw('M-22 -200L-112 -236', 0.5),

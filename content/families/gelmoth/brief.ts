@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
     electric: 'a yellow zigzag spark band along the wing edges, spark tips',
     ice: 'pale cyan frost scales, hexagonal ice-crystal eyespots',
   },
-  hook: 'frost-scaled pale wings edged with a yellow zigzag spark band',
+  hook: 'ice-cyan wings with a jagged icicle fringe, a navy margin and a yellow zigzag spark band',
   anchors: ['plumed white antennae', 'deep-blue banded furry body with a white frost ruff', 'compound eyes'],
   eyes: 'compound, two, large on a small furry head, yellow iris glint',
   stages: [

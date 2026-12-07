@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
   anchors: [
     'a long thin prothorax rising steeply to a triangular head with huge compound eyes',
-    'long narrow glassy cyan wings lying along a long segmented abdomen',
+    'long narrow glassy cyan wings fanned up behind in a threat display over a plump segmented abdomen',
     'thin jointed walking legs; slate-blue rods and femur spines',
   ],
   eyes: 'compound, two, large on the corners of a triangular head, cyan irises',

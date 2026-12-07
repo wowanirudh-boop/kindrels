@@ -150,6 +150,10 @@ function fist(cx: number, cy: number, rx: number, ry: number, rot: number): Prim
   ];
 }
 
+/** Dorsal spines: pale steel thorns standing up and back along the top of the shell, one per point. */
+const spines = (at: XY[], h: number): Prim[] =>
+  at.map(([x, y]) => po('second', x - 8, y + 4, x + 7, y + 2, r1(x - 6), r1(y - h)));
+
 /** Walking legs: hip, raised knee, ankle, foot; near legs end in a pale dactyl hook. */
 const legs = (fill: PaletteSlot, list: XY[][], r: number, hook = false): Prim[] =>
   list.flatMap((pts) => jointLeg(fill, pts, r, hook ? { hook: 'second' } : {}));
@@ -175,11 +179,6 @@ const clackpip = form({
             [-30, -36],
             [-34, -7],
           ],
-          [
-            [12, -48],
-            [4, -30],
-            [2, -5],
-          ],
         ],
         6,
       ),
@@ -199,27 +198,20 @@ const clackpip = form({
       whip('base', [
         [24, -106, 6],
         [10, -132, 5.5],
-        [-20, -150, 5],
-        [-56, -154, 5],
+        [-24, -150, 5],
+        [-64, -152, 5],
       ]),
     ),
-    pc('fan', 'tail1', 3, ...tailFan(-80, -36, 38, 112, 21)),
+    pc('fan', 'tail1', 3, ...tailFan(-56, -30, 30, 40, 20)),
     pc(
       'abdomen',
       'body',
       4,
       ...abdomen([
-        [-76, -44, 16, 16],
+        [-62, -38, 15, 15],
         [-58, -60, 20, 20],
         [-34, -74, 24, 25],
       ]),
-      ...swimmerets(
-        [
-          [-56, -42],
-          [-34, -50],
-        ],
-        16,
-      ),
     ),
     px(
       'carapace',
@@ -272,12 +264,12 @@ const clackpip = form({
       { role: 'hook' },
       ...claw({
         sh: [26, -64],
-        wr: [50, -70],
+        wr: [54, -70],
         arm: 10,
-        palm: [76, -76, 29, 21, -8],
-        top: [86, -94, 116, -80, 17, -9],
-        low: [94, -64, 116, -72, 13, 3],
-        star: [118, -86, 12, 4],
+        palm: [76, -74, 25, 19, -8],
+        top: [86, -90, 110, -80, 15, -8],
+        low: [92, -62, 110, -70, 12, 3],
+        star: [113, -86, 11, 4],
       }),
     ),
   ],
@@ -320,11 +312,6 @@ const clackstar = form({
             [-48, -44],
             [-52, -6],
           ],
-          [
-            [2, -54],
-            [-8, -36],
-            [-8, -6],
-          ],
         ],
         6,
       ),
@@ -349,25 +336,34 @@ const clackstar = form({
         [-74, -164, 5],
       ]),
     ),
-    pc('fan', 'tail1', 3, ...tailFan(-90, -58, 25, 150, 20)),
+    pc('fan', 'tail1', 3, ...tailFan(-88, -74, 23, 180, 20)),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      // Grown: a row of steel thorns along the back, from the carapace to the tail.
+      ...spines(
+        [
+          [-68, -86],
+          [-48, -95],
+          [-24, -102],
+          [0, -116],
+          [22, -116],
+        ],
+        18,
+      ),
+    ),
     pc(
       'abdomen',
       'body',
       4,
       ...abdomen([
-        [-90, -62, 14, 15],
-        [-72, -70, 18, 19],
-        [-50, -76, 21, 22],
+        [-88, -74, 14, 15],
+        [-70, -76, 18, 19],
+        [-50, -78, 21, 22],
         [-26, -80, 24, 25],
       ]),
-      ...swimmerets(
-        [
-          [-72, -54],
-          [-50, -56],
-          [-28, -58],
-        ],
-        17,
-      ),
     ),
     px(
       'carapace',
@@ -419,22 +415,22 @@ const clackstar = form({
       8,
       { role: 'hook' },
       ...claw({
-        sh: [10, -62],
-        wr: [44, -72],
-        arm: 11,
-        palm: [70, -82, 29, 21, -10],
-        top: [82, -100, 108, -85, 17, -9],
-        low: [90, -68, 110, -76, 13, 3],
+        sh: [16, -66],
+        wr: [42, -84],
+        arm: 13,
+        palm: [68, -104, 38, 28, -30],
+        top: [80, -132, 114, -128, 22, -10],
+        low: [96, -92, 120, -108, 17, 3],
         rings: 2,
-        star: [106, -90, 12, 4],
+        star: [114, -134, 13, 4],
       }),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [26, -94],
-      [44, -96],
+      [6, -106],
+      [24, -110],
     ],
     size: 25,
     iris: 'extra',
@@ -445,7 +441,7 @@ const clackstar = form({
   dx: -2,
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'a ring-banded steel snapping claw with a star-flash at its tip',
+  hook: 'a bigger ring-banded steel snapping claw half raised, a star-flash at its tip and steel thorns along its back',
 });
 
 const clacknova = form({
@@ -468,11 +464,6 @@ const clacknova = form({
             [-26, -70],
             [-50, -56],
             [-56, -7],
-          ],
-          [
-            [2, -70],
-            [-8, -46],
-            [-6, -7],
           ],
         ],
         6.5,
@@ -499,6 +490,22 @@ const clacknova = form({
       ]),
     ),
     pc('fan', 'tail1', 3, ...tailFan(-86, -22, 25, 178, 22)),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      ...spines(
+        [
+          [-94, -36],
+          [-88, -58],
+          [-72, -80],
+          [-48, -100],
+          [-26, -128],
+        ],
+        18,
+      ),
+    ),
     pc(
       'abdomen',
       'body',
@@ -509,14 +516,6 @@ const clacknova = form({
         [-62, -64, 20, 21],
         [-38, -80, 24, 25],
       ]),
-      ...swimmerets(
-        [
-          [-62, -42],
-          [-44, -58],
-          [-22, -66],
-        ],
-        17,
-      ),
     ),
     px(
       'carapace',
@@ -569,27 +568,27 @@ const clacknova = form({
       8,
       { role: 'hook' },
       ...claw({
-        sh: [12, -84],
-        wr: [34, -126],
-        arm: 13,
-        palm: [60, -148, 34, 24, -30],
-        top: [74, -174, 106, -168, 18, -10],
-        low: [88, -142, 110, -156, 14, 3],
+        sh: [-12, -104],
+        wr: [6, -150],
+        arm: 15,
+        palm: [40, -172, 44, 32, -30],
+        top: [58, -206, 98, -200, 24, -10],
+        low: [76, -162, 102, -178, 18, 3],
         rings: 2,
         rivets: [
-          [44, -150],
-          [58, -158],
-          [72, -166],
+          [20, -176],
+          [36, -186],
+          [52, -196],
         ],
-        star: [106, -176, 18, 8],
+        star: [98, -206, 18, 8],
       }),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [14, -112],
-      [32, -116],
+      [22, -112],
+      [40, -114],
     ],
     size: 22,
     iris: 'extra',
@@ -624,11 +623,6 @@ const clackfist = form({
             [-50, -60],
             [-56, -7],
           ],
-          [
-            [2, -76],
-            [-8, -50],
-            [-6, -7],
-          ],
         ],
         6.5,
       ),
@@ -660,6 +654,22 @@ const clackfist = form({
       ...tailFan(-84, -26, 33, 176, 28),
       sub(lf('base', -88, -36, -110, -70, 18, 6), 0.45),
       lw('M-92 -44L-102 -60', 0.6),
+    ),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      ...spines(
+        [
+          [-92, -40],
+          [-86, -62],
+          [-70, -86],
+          [-46, -106],
+          [-24, -136],
+        ],
+        18,
+      ),
     ),
     pc(
       'abdomen',

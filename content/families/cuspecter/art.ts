@@ -1,5 +1,21 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, form, jointLeg, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'cuspecter';
 /** Fog silver-lavender, dark dusk steel, bright blade steel, pale ghost wisp. */
@@ -42,8 +58,8 @@ const raptor = (o: XY, fill: 'accent' | 'second', w: number): Prim[] => {
   const [x, y] = o;
   return [
     ca(fill === 'accent' ? 'base' : 'second', x, y, x + 26, y + 40, 11, 9),
-    ...blade([x + 24, y + 40], [x + 92, y - 14], w, 5, 1, fill),
-    ...blade([x + 92, y - 12], [x + 64, y + 46], w * 0.66, 4, 1, fill),
+    ...blade([x + 24, y + 40], [x + 104, y - 22], w, 5, 1, fill),
+    ...blade([x + 104, y - 20], [x + 70, y + 50], w * 0.66, 4, 1, fill),
   ];
 };
 
@@ -71,7 +87,7 @@ const cuspecter = form({
           [-44, -130],
           [-80, -6],
         ],
-        7.6,
+        8,
         { knees: true, hook: 'second' },
       ),
       ...jointLeg(
@@ -81,7 +97,7 @@ const cuspecter = form({
           [44, -126],
           [70, -6],
         ],
-        7.6,
+        8,
         { knees: true, hook: 'second' },
       ),
     ),
@@ -107,15 +123,6 @@ const cuspecter = form({
       wisp(-116, -78, -148, -42, 16, 8),
     ),
     px(
-      'wings',
-      'wingF',
-      4,
-      {},
-      lf('second', 0, -116, -104, -118, 30, -6),
-      lw('M-6 -116L-92 -118', 0.6),
-      lw('M-36 -118L-66 -106', 0.55),
-    ),
-    px(
       'legs',
       'legFN',
       5,
@@ -127,7 +134,7 @@ const cuspecter = form({
           [-58, -128],
           [-100, -6],
         ],
-        7.8,
+        8,
         { knees: true, hook: 'base' },
       ),
       ...jointLeg(
@@ -137,7 +144,7 @@ const cuspecter = form({
           [32, -124],
           [50, -6],
         ],
-        7.8,
+        8,
         { knees: true, hook: 'base' },
       ),
     ),
@@ -150,37 +157,66 @@ const cuspecter = form({
       sub(ca('base', -8, -100, 6, -128, 19, 16), 0.45),
       lw('M2 -134L18 -172', 0.6),
     ),
+    // The folded wings drape over its back as a cloak, rising behind the head as a rounded
+    // cowl (the head sits clear in front of it), the hem fraying into wisp points.
+    px(
+      'wings',
+      'wingF',
+      7,
+      { surface: 'gel', role: 'feature' },
+      pa(
+        'base',
+        'M16 -150Q4 -196 2 -224Q-6 -262 -40 -252Q-70 -236 -76 -196Q-82 -158 -104 -122Q-86 -128 -80 -104Q-68 -128 -56 -100Q-44 -124 -32 -98Q-22 -122 -8 -108Q4 -128 16 -150Z',
+      ),
+      // The inside of the cowl, in shadow where it rises behind the head.
+      mk(el('second', -4, -206, 14, 40, 8)),
+      lw('M-30 -244Q-56 -200 -66 -128', 0.7),
+    ),
     px(
       'head',
       'head',
-      7,
+      8,
       {},
-      po('base', 0, -210, 80, -218, 50, -168),
-      sub(po('second', 38, -186, 56, -188, 50, -168), 0.45),
-      lw('M22 -198L46 -182', 0.6),
+      po('base', -8, -214, 98, -226, 56, -156),
+      sub(po('second', 42, -184, 66, -188, 56, -156), 0.45),
+      lw('M20 -200L50 -178', 0.6),
     ),
-    px('arm', 'armN', 8, { surface: 'metal', role: 'hook' }, ...raptor([20, -164], 'accent', 24)),
+    px('arm', 'armN', 9, { surface: 'metal', role: 'hook' }, ...raptor([22, -170], 'accent', 30)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [12, -204],
-      [68, -210],
+      [10, -206],
+      [80, -214],
     ],
-    size: 30,
-    iris: 'second',
+    size: 40,
+    iris: 'accent',
   },
   head: [40, -200],
   mouth: [50, -172],
   center: [-30, -110],
-  k: 0.82,
-  dx: 14,
+  k: 0.78,
+  dx: 12,
   motion: motion('sway', 'strike', 0.4, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
   hook: 'serrated steel-blade raptorial forelegs folded in the praying pose under a triangular head',
 });
 
+/**
+ * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
+ * and the frame counts an eye as `size / 2` while its outline reaches a little further.
+ */
+function eyeCap(a: FormArt): FormArt {
+  const h = a.eyes.size / 2;
+  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
+  const i = Math.max(
+    0,
+    a.pieces.findIndex((p) => p.bone === 'head'),
+  );
+  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
+}
+
 export default {
   provenance: provenance('content/families/cuspecter/brief.ts', 'T23d', 2),
-  arts: [cuspecter],
+  arts: [eyeCap(cuspecter)],
 } satisfies FormArtModule;

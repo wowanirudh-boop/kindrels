@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   drumspade:
-    'A mole cricket of the terrace paddies: a soil-brown velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
+    'A mole cricket of the terrace paddies: a tan velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
   drumsward:
     'Long adult: rears up at its burrow mouth to sing, both spades lifted, short wings raised in a V over its back, a domed shield grows a turf of rice shoots, two long cerci behind. On warm paddy nights a Drumsward sings from the bank, and the whole terrace hums with it.',
 };

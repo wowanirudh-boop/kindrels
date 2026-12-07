@@ -19,8 +19,11 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'gelmoth';
-/** Icy pale blue wings, a deep blue body, yellow sparks, white frost. */
-const palette = { base: '#A9D8EE', second: '#24427A', accent: '#FFD93A', extra: '#F7FBFF' };
+/**
+ * Clear ice-cyan wings framed in deep navy margins, a navy body, yellow sparks, white frost. The
+ * dark margins and saturated cyan keep it apart from the pale, airy moth lines at icon size.
+ */
+const palette = { base: '#6CCFE6', second: '#1F3A72', accent: '#FFD93A', extra: '#F7FBFF' };
 type XY = [number, number];
 const r = Math.round;
 
@@ -45,21 +48,59 @@ const zig = (a: XY, b: XY, w: number, n: number) => {
 };
 
 /**
- * A wing: leading edge from the root through `c1` to the tip, a scalloped frost-scale fringe from
- * the tip to the trailing corner (`n` scallops bulging outward by `d`), then back to the root.
+ * A wing: leading edge from the root through `c1` to the tip, a jagged frost fringe of `n` icicle
+ * points (each `d` long) from the tip to the trailing corner, then back to the root through `c2`.
  */
 const wing = (root: XY, c1: XY, tip: XY, trail: XY, c2: XY, end: XY, n: number, d: number) => {
   let p = `M${root[0]} ${root[1]}Q${c1[0]} ${c1[1]} ${tip[0]} ${tip[1]}`;
   const dx = trail[0] - tip[0];
   const dy = trail[1] - tip[1];
   const L = Math.hypot(dx, dy);
+  const s0 = outward(root, tip, trail);
   for (let i = 0; i < n; i++) {
-    const t0 = i / n;
+    const tm = (i + 0.5) / n;
     const t1 = (i + 1) / n;
-    const tm = (t0 + t1) / 2;
-    p += `Q${r(tip[0] + dx * tm - (dy / L) * d)} ${r(tip[1] + dy * tm + (dx / L) * d)} ${r(tip[0] + dx * t1)} ${r(tip[1] + dy * t1)}`;
+    p += `L${r(tip[0] + dx * tm + s0 * (dy / L) * d)} ${r(tip[1] + dy * tm - s0 * (dx / L) * d)}`;
+    p += `L${r(tip[0] + dx * t1)} ${r(tip[1] + dy * t1)}`;
   }
   return pa('base', `${p}Q${c2[0]} ${c2[1]} ${end[0]} ${end[1]}Z`);
+};
+
+/** +1 or -1: which normal of the edge tip→trail points away from the root. */
+function outward(root: XY, tip: XY, trail: XY) {
+  const dx = trail[0] - tip[0];
+  const dy = trail[1] - tip[1];
+  const mx = (tip[0] + trail[0]) / 2 - root[0];
+  const my = (tip[1] + trail[1]) / 2 - root[1];
+  return dy * mx - dx * my >= 0 ? 1 : -1;
+}
+
+/**
+ * A deep navy margin along a wing's outer edge (a mark clipped to the wing): `w` deep inside the
+ * edge from the tip to the trailing corner, reaching past the icicle points.
+ */
+const margin = (root: XY, tip: XY, trail: XY, w: number) => {
+  const dx = trail[0] - tip[0];
+  const dy = trail[1] - tip[1];
+  const L = Math.hypot(dx, dy);
+  const s0 = outward(root, tip, trail);
+  const nx = (s0 * dy) / L;
+  const ny = (-s0 * dx) / L;
+  const ex = (dx / L) * 30;
+  const ey = (dy / L) * 30;
+  return mk(
+    po(
+      'second',
+      r(tip[0] - ex + nx * 40),
+      r(tip[1] - ey + ny * 40),
+      r(trail[0] + ex + nx * 40),
+      r(trail[1] + ey + ny * 40),
+      r(trail[0] + ex - nx * w),
+      r(trail[1] + ey - ny * w),
+      r(tip[0] - ex - nx * w),
+      r(tip[1] - ey - ny * w),
+    ),
+  );
 };
 
 /** A plumed antenna: a white feather with comb seams; optional spark tip. */
@@ -117,7 +158,7 @@ const eyespot = (x: number, y: number, s: number) => [
       y + s * 0.87,
     ),
   ),
-  mk(ci('second', x, y, s * 0.42)),
+  sub(ci('second', x, y, s * 0.42), 0.4),
   lw(`M${r(x - s)} ${y}L${r(x - s * 0.5)} ${y}M${r(x + s * 0.5)} ${y}L${r(x + s)} ${y}`, 0.6),
 ];
 
@@ -150,7 +191,8 @@ const gelmoth = form({
       'wingF',
       1,
       pa('base', 'M16 -112C8 -168 18 -222 36 -246C64 -206 56 -152 24 -104Z'),
-      zig([30, -236], [46, -196], 15, 3),
+      margin([16, -112], [36, -246], [58, -150], 12),
+      zig([28, -224], [40, -176], 13, 3),
       lw('M18 -114Q22 -170 34 -228', 0.6),
     ),
     pc(
@@ -182,10 +224,12 @@ const gelmoth = form({
       'wingN',
       4,
       { surface: 'glossy', role: 'hook' },
-      wing([2, -112], [-18, -196], [-34, -250], [-100, -168], [-60, -112], [-6, -100], 5, 9),
-      wing([-2, -96], [-46, -112], [-84, -98], [-68, -46], [-30, -54], [0, -86], 3, 8),
-      zig([-40, -240], [-94, -176], 16, 5),
-      zig([-82, -90], [-68, -52], 14, 3),
+      wing([2, -112], [-18, -200], [-38, -250], [-106, -164], [-60, -108], [-6, -100], 5, 11),
+      wing([-2, -96], [-48, -116], [-90, -96], [-72, -40], [-30, -50], [0, -86], 3, 10),
+      margin([2, -112], [-38, -250], [-106, -164], 16),
+      margin([-2, -96], [-90, -96], [-72, -40], 13),
+      zig([-30, -226], [-80, -160], 14, 5),
+      zig([-66, -92], [-52, -54], 13, 3),
       lw('M-2 -110Q-16 -170 -30 -232', 0.7),
       lw('M-2 -106Q-40 -150 -76 -180', 0.6),
       lw('M-2 -92Q-40 -88 -70 -66', 0.6),
@@ -235,7 +279,8 @@ const gelivolt = form({
       'wingF',
       1,
       pa('base', 'M22 -130C8 -196 -30 -250 -84 -266C-98 -214 -46 -160 12 -120Z'),
-      zig([-70, -256], [-82, -218], 22, 3),
+      margin([22, -130], [-84, -266], [-66, -176], 18),
+      zig([-60, -244], [-62, -200], 18, 3),
       lw('M18 -130Q-20 -196 -76 -254', 0.6),
     ),
     pc(
@@ -267,11 +312,11 @@ const gelivolt = form({
       'wingN',
       4,
       { surface: 'glossy', role: 'hook' },
-      wing([8, -128], [-60, -206], [-172, -200], [-180, -118], [-90, -110], [0, -112], 6, 9),
-      wing([4, -106], [-70, -120], [-128, -92], [-98, -40], [-40, -60], [2, -98], 4, 8),
-      sub(lf('base', -112, -58, -168, -2, 26, -8), 0.5),
-      zig([-160, -190], [-166, -128], 21, 5),
-      zig([-118, -84], [-96, -50], 20, 3),
+      wing([8, -128], [-60, -210], [-164, -206], [-174, -114], [-90, -106], [0, -112], 6, 13),
+      wing([4, -106], [-74, -124], [-136, -92], [-108, -26], [-40, -50], [2, -98], 4, 12),
+      margin([8, -128], [-164, -206], [-174, -114], 20),
+      margin([4, -106], [-136, -92], [-108, -26], 18),
+      zig([-136, -192], [-142, -126], 22, 5),
       ...eyespot(-100, -158, 24),
       lw('M2 -124Q-70 -170 -150 -186', 0.7),
       lw('M2 -104Q-56 -96 -104 -66', 0.6),

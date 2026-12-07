@@ -745,7 +745,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dartmite:
     'A high-altitude jumping spider: a big boxy head with a flat face and two huge forward eyes, short thick fuzzy legs and a compact abdomen; its cuticle sets into burnished, riveted steel plates. It stalks the terrace walls and pounces.',
   dartlunge:
-    'A spring-loaded crouch: the head tilted down and forward, the abdomen raised, hind legs folded with the knees high above the back.',
+    'A spring-loaded crouch: the head tilted down and forward, the abdomen raised, hind legs folded with the knees high above the back, the big first legs thrust forward.',
   dartchrome:
     'A big armoured jumper rearing up, head tilted back, its first legs raised high as chrome-plated, ringed and clawed forelimbs (the jumping-spider display). Terrace farmers leave a Dartmite in the tea rows: it jumps on every pest and never on the leaves.',
 };

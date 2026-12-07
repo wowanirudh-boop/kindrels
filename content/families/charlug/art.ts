@@ -23,24 +23,16 @@ const family = 'charlug';
 /** Sooty grey hide, pink-grey snout and hooves, ember-orange flame tips with pale gold cores and tusks. */
 const palette = { base: '#5E595D', second: '#D6AFA4', accent: '#F07A2A', extra: '#F7D98A' };
 /**
- * The paddy branch: the same sooty hide (same base), mud-brown legs and snout, and the grass type cue
- * kept to the accent slot: rice-green blades, with gold grain in the extra slot.
+ * The paddy branch: the same sooty hide and pink-grey snout as the line, the grass type cue in the
+ * accent slot (rice-green shoots) and the line's ember orange kept in the extra slot (vent mouths, iris).
  */
-const paddy = { base: '#5E595D', second: '#A47C5C', accent: '#7DB444', extra: '#E5C25A' };
+const paddy = { base: '#5E595D', second: '#D6AFA4', accent: '#7DB444', extra: '#F07A2A' };
 const hide = { surface: 'fur' } as const;
 type XY = [number, number];
 
-/** A hog leg: haunch and shin in `fill`, a cloven hoof in `hoof` (the shin can be mud-caked). */
-function hogLeg(
-  hip: XY,
-  knee: XY,
-  ankle: XY,
-  thigh: number,
-  shin: number,
-  near: boolean,
-  mud = false,
-): Prim[] {
-  const l = limb({
+/** A hog leg: haunch and shin in `fill`, a cloven hoof in `second`. */
+function hogLeg(hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, near: boolean): Prim[] {
+  return limb({
     hip,
     knee,
     ankle,
@@ -48,11 +40,9 @@ function hogLeg(
     shin,
     fill: 'base',
     foot: 'hoof',
-    footFill: mud ? 'base' : 'second',
+    footFill: 'second',
     haunch: near,
   });
-  if (mud && l[0]) l[0] = { ...l[0], fill: 'second' };
-  return l;
 }
 
 /**
@@ -73,20 +63,29 @@ function bristles(pts: [number, number, number][], lean = -112): Prim[] {
   return out;
 }
 
-/** Rice: upright green blades from spine points [x, y, height], each other one bowed by a gold grain head. */
-function rice(pts: [number, number, number][]): Prim[] {
+/**
+ * Kiln vents: the line's ember bristles swollen into squat sooty cones along the spine, from points
+ * [x, y, width, height]; each smoulders in a glowing orange crater with a lava seam down its face.
+ */
+function vents(pts: [number, number, number, number][]): Prim[] {
   const out: Prim[] = [];
-  pts.forEach(([x, y, h], i) => {
-    out.push(lf('accent', x, y, x - h * 0.28, y - h, 13, i % 2 ? 5 : -5));
-    if (i % 2 === 0) {
-      const tx = x - h * 0.2;
-      const ty = y - h * 0.86;
-      out.push(sub(lf('extra', tx, ty, tx - h * 0.55, ty + h * 0.42, 15, 8), 0.45));
-      out.push(lw(`M${tx - h * 0.12} ${ty + h * 0.04}L${tx - h * 0.4} ${ty + h * 0.3}`, 0.55));
-    }
-  });
+  for (const [x, y, w, h] of pts) {
+    const t = y - h;
+    out.push(
+      pa(
+        'base',
+        `M${x - w} ${y}C${x - w * 0.9} ${y - h * 0.55} ${x - w * 0.6} ${t + 6} ${x - w * 0.48} ${t}L${x + w * 0.48} ${t}C${x + w * 0.6} ${t + 6} ${x + w * 0.9} ${y - h * 0.55} ${x + w} ${y}Z`,
+      ),
+    );
+    out.push(sub(lf('extra', x - 2, t + 2, x - 6, t + h * 0.62, 14, -3), 0.4));
+    out.push(sub(el('extra', x, t, w * 0.5, 9), 0.5));
+  }
   return out;
 }
+
+/** Rice shoots: green blades sprouting from the warm ash at the feet of the vents, from [x, y, height, lean]. */
+const shoots = (pts: [number, number, number, number][]): Prim[] =>
+  pts.map(([x, y, h, lean]) => sub(lf('accent', x, y, x + lean, y - h, 15, lean > 0 ? 4 : -4), 0.45));
 
 /** A pig's head: skull, jowl, a snout tube ending in a flat disc with nostrils, and a mouth line. */
 function hogHead(c: XY, r: number, snout: XY, sr: number, fill: 'second' = 'second'): Prim[] {
@@ -118,9 +117,9 @@ const curl = (x: number, y: number, s: number): Prim[] => [
 ];
 
 /** An upcurved tusk from the lower jaw, with a growth ring; `ember` lights its tip like a hot coal. */
-const tusk = (x: number, y: number, s: number, ember = false): Prim[] => [
+const tusk = (x: number, y: number, s: number, ember = false, fill: 'extra' | 'second' = 'extra'): Prim[] => [
   pa(
-    'extra',
+    fill,
     `M${x - 6} ${y + 2}Q${x + s * 0.9} ${y + 8} ${x + s * 0.7} ${y - s}Q${x + s * 0.4} ${y - s * 0.22} ${x - 4} ${y - 9}Z`,
   ),
   ...(ember
@@ -391,9 +390,9 @@ const chartusk = form({
   dx: -18,
 });
 
-/* Croptusk (paddy branch): the same sooty boar sitting back on its haunches in the paddy, forelegs
- * straight and head raised to sniff the wind; rice blades and drooping gold grain grow where the
- * embers were, and its legs are caked in mud. */
+/* Croptusk (paddy branch): the same sooty boar as Chartusk, walking on all fours with its head level
+ * and tusks forward; the ember bristles have swollen into big kiln vents along the spine, each a
+ * smouldering orange mouth with green rice shoots sprouting out of the warm ash. */
 const croptusk = form({
   id: 'croptusk',
   family,
@@ -407,70 +406,74 @@ const croptusk = form({
       'legsF',
       'legFF',
       1,
-      ...hogLeg([-60, -62], [-28, -40], [-26, -16], 20, 12, false, true),
-      ...hogLeg([22, -120], [24, -70], [20, -16], 20, 13, false, true),
+      ...hogLeg([-66, -96], [-60, -56], [-52, -16], 18, 12, false),
+      ...hogLeg([40, -100], [36, -58], [28, -16], 20, 13, false),
     ),
     px(
       'ridge',
       'crest',
       2,
       { surface: 'matte', role: 'hook' },
-      ...rice([
-        [40, -180, 50],
-        [20, -170, 56],
-        [0, -156, 60],
-        [-20, -142, 62],
-        [-42, -130, 58],
-        [-64, -116, 52],
-        [-84, -98, 44],
+      ...vents([
+        [56, -160, 30, 52],
+        [10, -174, 36, 62],
+        [-38, -158, 32, 54],
+        [-80, -136, 26, 44],
+      ]),
+      ...shoots([
+        [80, -162, 54, 22],
+        [34, -178, 70, 8],
+        [-14, -178, 66, -12],
+        [-60, -160, 58, -18],
+        [-100, -134, 46, -22],
       ]),
     ),
-    pc('tail', 'tail1', 2, ...curl(-94, -50, 13)),
-    pc('earF', 'earF', 2, lf('base', 70, -206, 62, -238, 22, -4)),
-    px(
-      'body',
-      'body',
-      3,
-      hide,
-      pa(
-        'base',
-        'M-100 -60C-104 -100 -70 -120 -40 -134C-10 -150 10 -178 44 -184C76 -188 90 -160 84 -130C80 -100 66 -80 50 -60C30 -30 0 -12 -40 -10C-80 -8 -98 -30 -100 -60Z',
-      ),
-      fold('M-40 -40Q10 -50 40 -96'),
-      ...bristle([
-        [-60, -86],
-        [-26, -116],
-        [8, -144],
-      ]),
-    ),
+    pc('tail', 'tail1', 2, ...curl(-108, -118, 14)),
+    pc('earF', 'earF', 2, lf('base', 92, -142, 80, -176, 22, -4)),
     pc(
       'legs',
       'legFN',
-      4,
-      ...hogLeg([-56, -56], [-14, -34], [-8, -16], 24, 13, true, true),
-      ...hogLeg([42, -124], [46, -70], [44, -16], 22, 14, true, true),
+      3,
+      ...hogLeg([-52, -94], [-66, -56], [-76, -16], 20, 12, true),
+      ...hogLeg([60, -100], [70, -58], [74, -16], 22, 14, true),
     ),
-    px('head', 'head', 5, hide, ...hogHead([80, -182], 42, [122, -168], 17)),
-    px('tusks', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...tusk(108, -150, 44)),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [72, -214], [98, -244], 24, 8)),
+    px(
+      'body',
+      'body',
+      4,
+      hide,
+      pa(
+        'base',
+        'M-114 -118C-118 -146 -88 -158 -56 -164C-24 -172 -4 -190 30 -190C70 -190 100 -164 102 -130C104 -98 90 -82 60 -76C20 -68 -24 -68 -60 -76C-92 -82 -112 -96 -114 -118Z',
+      ),
+      fold('M-88 -84Q-30 -66 30 -80'),
+      ...bristle([
+        [-84, -130],
+        [-50, -140],
+        [-10, -156],
+      ]),
+    ),
+    px('head', 'head', 6, hide, ...hogHead([118, -110], 42, [160, -90], 17)),
+    px('tusks', 'jaw', 7, { surface: 'glossy', role: 'feature' }, ...tusk(142, -74, 46, false, 'second')),
+    pc('ear', 'earN', 8, ...earLeaf('base', 'second', [108, -144], [136, -172], 28, 8)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [86, -196],
-      [104, -198],
+      [124, -124],
+      [143, -124],
     ],
-    size: 24,
-    iris: 'accent',
+    size: 26,
+    iris: 'extra',
   },
-  head: [80, -182],
-  mouth: [118, -148],
-  center: [-10, -100],
+  head: [118, -110],
+  mouth: [158, -70],
+  center: [-6, -122],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
-  hook: 'a ridge of green rice blades and drooping gold grain heads along the back of a sooty boar sitting up in the paddy, legs caked in mud',
-  k: 0.8,
-  dx: 2,
+  hook: 'big smouldering kiln vents along the back of a sooty boar, each sprouting green rice shoots from the warm ash',
+  k: 0.74,
+  dx: -16,
 });
 
 export default {

@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('drumspade'),
   version: 3,
   concept:
-    'A mole cricket of the terrace paddies: a soil-brown velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
+    'A mole cricket of the terrace paddies: a tan velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
   inspiration: [
     'mole crickets, with their velvet bodies, toothed spade forelegs and burrow songs on warm paddy nights',
     'rice seedlings and the turf that grows on the earthen banks between terrace paddies',
@@ -15,19 +15,19 @@ export const brief: FamilyBrief = {
   plan: 'insect',
   motion: 'low bob idle, the spades flexing; pounce attack (Drumsward lunges and rakes with both spades)',
   typeLogic:
-    'Terra: it lives in tunnels, digs with toothed spade forelegs, and wears the soil-brown velvet of the paddy banks. Grass: rice seedlings snag on the nymph as it digs, and the adult shield carries a living turf of rice shoots.',
-  palette: { base: '#9B6A44', second: '#E9D3A6', accent: '#4E3222', extra: '#7DBA48' },
+    'Terra: it lives in tunnels, digs with toothed spade forelegs, and wears the tan velvet of the paddy banks under a dark shield. Grass: rice seedlings snag on the nymph as it digs, and the adult shield carries a living turf of rice shoots.',
+  palette: { base: '#C9935A', second: '#F3E2BE', accent: '#3E2618', extra: '#86D23C' },
   typeCueSlot: 'accent',
   shapeCues: {
-    terra: 'huge toothed spade forelegs, soil-brown velvet, a digging stance',
+    terra: 'huge dark toothed spade forelegs, a dark soil-coloured shield, a digging stance',
     grass: 'rice seedlings on the nymph; a turf of rice shoots on the adult shield',
   },
   hook: 'huge dark spade forelegs, flat shovels widening to a pale worn edge with four blunt digging teeth each, held out in front of a velvet body',
   anchors: [
-    'soil-brown velvet body with a domed pronotum shield over the thorax',
+    'light warm-tan velvet body and pale belly against a near-black domed pronotum shield and spades',
     'oversized dark spade forelegs: flat shovels widening to a pale worn edge with blunt teeth',
-    'big round head with short antennae and pale mouthparts in front of the shield',
-    'green rice shoots: a seedling tuft on the nymph, a turf on the adult shield',
+    'big round tan head with a pale face plate behind the eyes, short antennae and pale mouthparts, held clear in front of the dark shield',
+    'big bright-green rice shoots: two broad seedlings on the nymph, a clean tuft of three on the adult shield',
   ],
   eyes: 'round dark eyes, two, high on the big head; Drumsward has stern eyes',
   stages: [
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'base: a squat wingless nymph crouched low and digging, both oversized spades scooping the ground in front, a tuft of rice seedlings caught on its back',
+        'base: a squat wingless nymph crouched low and digging, two huge spades thrust out in front, scooping the ground, two rice seedlings caught on its back',
       anatomy: ['legs', 'claws'],
     },
     {

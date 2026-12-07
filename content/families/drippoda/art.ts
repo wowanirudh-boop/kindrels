@@ -1,6 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
-  ca,
   claws,
   el,
   form,
@@ -10,6 +9,7 @@ import {
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'drippoda';
-/** Violet plates, dark plum underside and legs, ice-blue frost and icicles, acid-green venom. */
-const palette = { base: '#8E5CC2', second: '#3A2752', accent: '#A8E6F5', extra: '#B5E04A' };
+/** Deep jade plates, ink underside and legs, frost-white rims and icicles, acid-yellow venom. */
+const palette = { base: '#1F7F5C', second: '#1A2A30', accent: '#D4F1F8', extra: '#DDE63C' };
 type Seg = [number, number, number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -33,66 +33,70 @@ function frame(s: Seg[], i: number) {
 }
 
 /**
- * The underside tube and the tergite plates, each with an ice-blue frost rim showing behind it;
- * with `bands`, every second raised plate carries a broad acid-green warning band.
+ * The underside tube and the tergite plates, each with a frost-white rim showing behind it;
+ * with `bands`, every second plate carries a broad acid-yellow warning band.
  */
 function plates(s: Seg[], bands = false): Prim[] {
-  const out: Prim[] = [pa('second', tube(s.map(([x, y, rx]) => [x, y + 4, rx * 0.7])))];
+  const out: Prim[] = [pa('second', tube(s.map(([x, y, rx]) => [x, y + 5, rx * 0.55])))];
   s.forEach(([x, y, rx, ry], i) => {
     const { tx, ty } = frame(s, i);
     const ang = r1((Math.atan2(ty, tx) * 180) / Math.PI);
-    out.push(sub(el('accent', r1(x - tx * 5), r1(y - ty * 5 - 2), rx, ry, ang), 0.45));
-    out.push(sub(el('base', r1(x + tx * 2), r1(y + ty * 2), rx - 2, ry - 2, ang), 0.5));
-    if (bands && i % 2 === 1 && y < -60)
+    out.push(sub(el('accent', r1(x - tx * 4), r1(y - ty * 4 - 2), rx, ry, ang), 0.45));
+    out.push(sub(el('base', r1(x + tx * 2), r1(y + ty * 2), rx - 1, ry - 1, ang), 0.5));
+    if (bands && i % 2 === 1)
       out.push(sub(el('extra', r1(x + tx * 3), r1(y + ty * 3), r1(rx * 0.55), ry - 2, ang), 0.4));
   });
   return out;
 }
 
-/** One faceted icicle per plate, leaning back, `len` long (scaled by `grow` along the body). */
+/**
+ * One faceted icicle per plate: a sharp cone leaning back, `len` long (scaled by `grow` along
+ * the body), with a facet line down its middle.
+ */
 function spines(s: Seg[], len: number, grow = 0): Prim[] {
-  return s.map(([x, y, , ry], i) => {
+  return s.flatMap(([x, y, , ry], i) => {
     const { tx, ty, nx, ny } = frame(s, i);
     const l = len * (1 + grow * (i / (s.length - 1) - 0.5));
-    const bx = x + nx * (ry - 6);
-    const by = y + ny * (ry - 6);
-    return lf(
-      'accent',
-      r1(bx),
-      r1(by),
-      r1(bx + nx * l - tx * l * 0.35),
-      r1(by + ny * l - ty * l * 0.35),
-      r1(10 + len * 0.16),
-      0,
-    );
+    const w = 7 + len * 0.07;
+    const bx = x + nx * (ry - 8);
+    const by = y + ny * (ry - 8);
+    const tip = [r1(bx + nx * l - tx * l * 0.18), r1(by + ny * l - ty * l * 0.18)] as const;
+    return [
+      po('accent', r1(bx - tx * w), r1(by - ty * w), ...tip, r1(bx + tx * w), r1(by + ty * w)),
+      lw(`M${r1(bx + nx * 4)} ${r1(by + ny * 4)}L${r1((bx + tip[0]) / 2)} ${r1((by + tip[1]) / 2)}`, 0.6),
+    ];
   });
 }
 
 /**
- * Legs: a jointed near leg per plate. Plates on the ground plant their feet; raised plates reach
- * their legs out from the underside, which faces forward once the body stands upright.
+ * Legs in a few clear pairs: every second plate that rests on the ground (counting from the
+ * head) stands on an arched near leg stepping forward and a far leg angled back behind it, so
+ * each pair reads as a V with open ground between the pairs. Lifted tail plates carry no legs.
  */
 function legs(s: Seg[], r: number, near: boolean, hooks = 1): Prim[] {
+  const n = s.length - 1;
   return s.flatMap(([x, y, , ry], i) => {
-    const { tx, ty, nx, ny } = frame(s, i);
-    const raised = y < -70;
-    // Far legs on raised plates hide behind the upright body: draw only the planted ones.
-    if (!near) return raised ? [] : [ca('second', x - 4, y + ry * 0.6, x - 18, -8, 5.5, 5)];
-    if (raised) {
-      const b: [number, number] = [r1(x - nx * ry * 0.55), r1(y - ny * ry * 0.55)];
-      const k: [number, number] = [r1(b[0] - nx * 20 + tx * 6), r1(b[1] - ny * 20 + ty * 6)];
-      const f: [number, number] = [r1(k[0] - nx * 16 - tx * 12), r1(k[1] - ny * 16 - ty * 12)];
-      return jointLeg('second', [b, k, f], r, i % 2 === 0 ? { hook: 'accent' } : {});
-    }
+    if (y < -60 || (n - i) % 2 === 1) return [];
+    const hip = y + ry * 0.4;
+    if (!near)
+      return jointLeg(
+        'second',
+        [
+          [x - 2, hip],
+          [x - 16, hip - 2],
+          [x - 24, -7],
+        ],
+        r * 0.9,
+      );
     return jointLeg(
       'second',
       [
-        [x, y + ry * 0.55],
-        [x + 12, y + ry * 0.55 + 6],
-        [x + 22, -5],
+        [x + 2, hip],
+        [x + 18, hip - 4],
+        [x + 26, -7],
       ],
       r,
-      i % hooks === 0 ? { hook: 'accent' } : {},
+      (n - i) % (2 * hooks) === 0 ? { hook: 'accent' } : {},
     );
   });
 }
@@ -107,7 +111,7 @@ const drop = (x: number, y: number, r: number) =>
     0.4,
   );
 
-/** Flat head with frosted brow, two curved fangs and a venom drop; short or icicle antennae. */
+/** Flat head, two curved fangs and a venom drop; the final adds two icicle whips. */
 function head(x: number, y: number, r: number, rot: number, ant: [number, number][], icy: boolean): Prim[] {
   const fx = x + r * 0.7;
   const fy = y + r * 0.55;
@@ -116,10 +120,10 @@ function head(x: number, y: number, r: number, rot: number, ant: [number, number
       pa(
         icy ? 'accent' : 'second',
         tube([
-          [x + r * (0.3 - i * 0.3), y - r * 0.6, 6],
-          [r1(x + (ax - x) * 0.35), r1(y + (ay - y) * 0.75), 5.5],
-          [r1(x + (ax - x) * 0.75), r1(ay - r * 0.25), 5.2],
-          [ax, ay, 5],
+          [x + r * (0.55 - i * 0.3), y - r * 0.55, 8],
+          [r1(x + (ax - x) * 0.3), r1(y + (ay - y) * 0.7), 7.6],
+          [r1(x + (ax - x) * 0.7), r1(ay + (y - ay) * 0.1), 7.3],
+          [ax, ay, 7.2],
         ]),
       ),
     ),
@@ -135,9 +139,9 @@ function head(x: number, y: number, r: number, rot: number, ant: [number, number
 }
 
 /** Two tail cerci at the rear plate. */
-const cerci = (x: number, y: number, l: number) => [
-  lf('second', x, y, x - l, y - l * 0.45, 11, 3),
-  lf('second', x, y + 4, x - l * 1.05, y + l * 0.15, 11, -3),
+const cerci = (x: number, y: number, l: number, up = 0, w = 12) => [
+  lf('second', x, y, x - l * (1 - up * 0.5), y - l * (0.45 + up), w, 3),
+  lf('second', x, y + 4, x - l * 1.05, y + l * (0.15 - up * 0.6), w, -3),
 ];
 
 function centipede(
@@ -152,20 +156,23 @@ function centipede(
     icy: boolean;
     hooks?: number;
     bands?: boolean;
+    cerci?: [number, number];
+    leg?: number;
   },
 ) {
   const last = s[0] as Seg;
+  const [cl, up] = h.cerci ?? [18, 0];
   return [
-    pc('legsF', 'legBF', 1, ...legs(s, 6, false)),
-    pc('tail', 'tail1', 2, ...cerci(last[0] - last[2] * 0.5, last[1], 18)),
+    pc('legsF', 'legBF', 1, ...legs(s, h.leg ?? 8, false)),
+    pc('tail', 'tail1', 2, ...cerci(last[0] - last[2] * 0.5, last[1], cl, up, (h.leg ?? 8) * 1.5)),
     px('spines', 'crest', 2, { surface: 'glossy', role: 'hook' }, ...spines(s, spineLen, grow)),
     px('body', 'body', 3, {}, ...plates(s, h.bands)),
-    pc('legs', 'legFN', 4, ...legs(s, 5.6, true, h.hooks ?? 1)),
+    pc('legs', 'legFN', 4, ...legs(s, h.leg ?? 8, true, h.hooks ?? 1)),
     px('head', 'head', 5, {}, ...head(h.at[0], h.at[1], h.r, h.rot, h.ant, h.icy)),
   ];
 }
 
-/** Stage 1: a short low grub-like centipede, big head lowered to the ground, nosing forward. */
+/** Stage 1: a short low centipede of five plates, big head held low, nosing forward. */
 const drippoda = form({
   id: 'drippoda',
   family,
@@ -175,46 +182,46 @@ const drippoda = form({
   surface: 'chitin',
   pieces: centipede(
     [
-      [-92, -44, 13, 11],
-      [-70, -46, 16, 14],
-      [-46, -46, 18, 16],
-      [-20, -44, 20, 18],
-      [6, -40, 20, 18],
-      [30, -36, 19, 17],
+      [-74, -44, 14, 12],
+      [-50, -48, 17, 15],
+      [-24, -50, 19, 17],
+      [2, -50, 20, 18],
+      [28, -48, 20, 18],
     ],
-    22,
+    36,
     0,
     {
-      at: [60, -46],
-      r: 28,
-      rot: 14,
-      ant: [
-        [110, -66],
-        [100, -92],
-      ],
+      at: [60, -62],
+      r: 30,
+      rot: 10,
+      ant: [],
       icy: false,
+      cerci: [24, 0],
     },
   ),
   eyes: {
     style: 'bead',
     at: [
-      [62, -56],
-      [80, -54],
+      [62, -73],
+      [82, -71],
     ],
-    size: 23,
+    size: 25,
   },
-  head: [60, -46],
-  mouth: [84, -24],
-  center: [-30, -44],
+  head: [60, -62],
+  mouth: [86, -40],
+  center: [-20, -40],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a short row of stubby icicle spines on frost-rimmed violet plates',
+  hook: 'a short row of stubby icicle spines on frost-rimmed deep jade plates',
   batch: 'p03',
-  dx: 2,
-  dy: -4,
+  dx: 4,
+  dy: -2,
 });
 
-/** Stage 2: seven plates rolling in a deep wave, the front plates lifting the head off the ground. */
+/**
+ * Stage 2: seven plates; the rear four walk on the ground while the front third curves up off it,
+ * holding the head high; the spines grow long.
+ */
 const driprime = form({
   id: 'driprime',
   family,
@@ -224,50 +231,48 @@ const driprime = form({
   surface: 'chitin',
   pieces: centipede(
     [
-      [-96, -30, 13, 11],
-      [-76, -46, 16, 14],
-      [-54, -56, 18, 16],
-      [-30, -50, 19, 17],
-      [-6, -38, 20, 18],
-      [18, -40, 20, 18],
-      [38, -60, 19, 17],
+      [-104, -40, 14, 12],
+      [-80, -44, 17, 15],
+      [-54, -46, 19, 17],
+      [-28, -44, 20, 18],
+      [-4, -50, 21, 19],
+      [14, -74, 21, 19],
+      [22, -104, 20, 18],
     ],
-    34,
+    40,
     0.3,
     {
-      at: [56, -94],
-      r: 24,
-      rot: -34,
-      ant: [
-        [104, -126],
-        [86, -150],
-      ],
+      at: [44, -134],
+      r: 28,
+      rot: -30,
+      ant: [],
       icy: false,
       hooks: 2,
+      cerci: [28, 0.3],
     },
   ),
   eyes: {
     style: 'bead',
     at: [
-      [58, -106],
-      [74, -112],
+      [46, -140],
+      [63, -145],
     ],
-    size: 20,
+    size: 24,
   },
-  head: [56, -94],
-  mouth: [78, -72],
+  head: [44, -134],
+  mouth: [72, -116],
   center: [-30, -46],
   motion: motion('slither', 'strike', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'long icicle spines on frost-rimmed violet plates, the head raised',
+  hook: 'long icicle spines on frost-rimmed deep jade plates, the front third curved up and the head held high',
   batch: 'p03',
-  dx: 8,
+  dx: 20,
 });
 
 /**
- * Stage 3: rearing up in a tall S. The rear plates grip the ground, the front half stands upright
- * with its legs reaching forward, the head bows over the top to strike; warning bands on alternate
- * plates.
+ * Stage 3: a long, low lash of seven plates hugging the ground in a shallow wave, the tail plates
+ * lifted with long cerci, the head raised to strike; the longest spines, icicle antennae
+ * reaching forward, and acid-yellow warning bands on alternate plates.
  */
 const drimelash = form({
   id: 'drimelash',
@@ -278,46 +283,48 @@ const drimelash = form({
   surface: 'chitin',
   pieces: centipede(
     [
-      [-88, -58, 14, 12],
-      [-84, -32, 17, 15],
-      [-58, -26, 19, 17],
-      [-30, -42, 21, 19],
-      [-12, -78, 23, 21],
-      [-14, -108, 23, 21],
-      [-6, -136, 22, 20],
-      [12, -160, 21, 19],
+      [-112, -80, 17, 15],
+      [-96, -56, 21, 19],
+      [-70, -50, 24, 23],
+      [-42, -50, 26, 25],
+      [-14, -50, 26, 25],
+      [14, -54, 26, 25],
+      [40, -70, 25, 24],
     ],
-    52,
-    0.2,
+    50,
+    0.1,
     {
-      at: [40, -176],
-      r: 27,
-      rot: 4,
+      at: [72, -104],
+      r: 36,
+      rot: -16,
       ant: [
-        [114, -186],
-        [104, -212],
+        [150, -150],
+        [132, -170],
       ],
       icy: true,
       hooks: 2,
       bands: true,
+      cerci: [40, 0.8],
+      leg: 10,
     },
   ),
   eyes: {
     style: 'bead',
     at: [
-      [44, -187],
-      [61, -187],
+      [74, -120],
+      [100, -125],
     ],
-    size: 21,
+    size: 31,
   },
-  head: [40, -176],
-  mouth: [64, -152],
-  center: [-14, -80],
+  head: [72, -104],
+  mouth: [104, -76],
+  center: [-30, -52],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a long lash of frost-rimmed plates rearing up, with the longest icicle spines and icicle antennae',
+  hook: 'a long, low lash of frost-rimmed plates with the longest icicle spines, the head lifted on icicle whips, acid-yellow bands',
   batch: 'p03',
-  dx: -1,
+  k: 0.73,
+  dx: 4,
 });
 
 export default {
