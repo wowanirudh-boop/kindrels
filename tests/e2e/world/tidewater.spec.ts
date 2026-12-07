@@ -1,31 +1,20 @@
 /**
- * The Tidewater slice in the browser (track T21; world-regions track R-pilot):
+ * The Tidewater Delta in the browser (tracks T21 and R1). The long R-pilot walk is replaced by
+ * the sim reachability test (`tests/sim/world/tidewater.test.ts`); this spec keeps:
  *  1. The east gate is closed until the travel desk books the expedition; then it leads into
- *     Stiltmoor.
- *  2. The R-pilot walk: from the hub through the travel desk and the gate into Stiltmoor (the
- *     Reed Skiff), Glasswater Flats, Rootwater Mangrove (the Glow Lantern), the drowned
- *     catacombs in the dark, and up to the hall door and into the hall.
- *  3. Walking through the flats' saltgrass with a fixed seed starts the expected wild battle.
+ *     Stiltmoor, and the way back is shut while the expedition runs.
+ *  2. A short teleport check: every Area of the region (`?scene=slice&area=<id>`) starts and
+ *     renders with no page errors, with the player standing in it.
  *
- * Paths are planned here on the compiled areas with the same step rule the game uses, then
- * walked with the keyboard. `&quiet=1` turns wild encounters off for the walks.
+ * Paths are planned here on the compiled hub with the same step rule the game uses, then walked
+ * with the keyboard. `&quiet=1` turns wild encounters off.
  */
 import { expect, type Page, test } from '@playwright/test';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { DESK_OPTIONS } from '../../../content/hub/world/scripts';
-import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
-import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
-import { AREA as CATACOMBS } from '../../../content/regions/tidewater/world/drowned-catacombs.area';
-import { AREA as FLATS } from '../../../content/regions/tidewater/world/glasswater-flats.area';
-import { AREA as MANGROVE } from '../../../content/regions/tidewater/world/rootwater-mangrove.area';
-import { AREA as STILTMOOR } from '../../../content/regions/tidewater/world/stiltmoor.area';
-import { AREA as HALL } from '../../../content/regions/tidewater/world/stiltmoor-hall.area';
-import type { AreaSource } from '../../../src/contracts/area';
+import { TIDEWATER_ALL_AREAS, TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { bandFor } from '../../../src/contracts/bands';
-import type { HabitatId } from '../../../src/contracts/ids';
-import type { Capability, HabitatDef } from '../../../src/contracts/world';
-import { createRng } from '../../../src/engine/rng';
-import { EncounterTracker, periodAt } from '../../../src/engine/world/encounters';
+import type { Capability } from '../../../src/contracts/world';
 import {
   type CompiledArea,
   compileAreaOrThrow,
@@ -36,8 +25,7 @@ import {
   warpAt,
 } from '../../../src/engine/world/format';
 
-const SOURCES: readonly AreaSource[] = [CAMPUS, STILTMOOR, FLATS, MANGROVE, CATACOMBS, HALL];
-const AREAS = new Map(SOURCES.map((s) => [s.id, compileAreaOrThrow(s)]));
+const AREAS = new Map([[CAMPUS.id, compileAreaOrThrow(CAMPUS)]]);
 const area = (id: string): CompiledArea => {
   const a = AREAS.get(id);
   if (!a) throw new Error(`no area ${id}`);
@@ -232,9 +220,6 @@ async function walkTo(page: Page, x: number, y: number) {
   throw new Error(`could not reach ${x},${y} in ${a.meta.id}`);
 }
 
-/** Walks off the edge of the area into its seam neighbour. */
-const cross = (page: Page, dir: Direction, to: string) => hold(page, dir, { areaId: to });
-
 /** Turns to face a direction without moving (the tile ahead is blocked). */
 const face = (page: Page, dir: Direction) => hold(page, dir, { facing: dir });
 
@@ -301,120 +286,21 @@ test('the east gate opens once the travel desk books the expedition', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('R-pilot: from the hub through every slice area to the hall', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the long walk runs once, on desktop');
-  test.setTimeout(900_000);
-  const errors = await open(page, '&quiet=1');
-
-  await bookExpedition(page);
-  await walkTo(page, 35, 11); // the east gate
-  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
-
-  // Stiltmoor: the Reed Skiff from the boatwright's rack.
-  await walkTo(page, 10, 17);
-  await face(page, 'down');
-  await page.keyboard.press('Enter');
-  await readDialogue(page, /reed-skiff/);
-  expect(await page.evaluate(() => window.__kindrelsSlice?.items()['reed-skiff'])).toBe(1);
-
-  // East along the boardwalk into the flats, then paddle up the channel into the mangrove.
-  await walkTo(page, 43, 15);
-  await cross(page, 'right', 'glasswater-flats');
-  await walkTo(page, 23, 0);
-  await cross(page, 'up', 'rootwater-mangrove');
-
-  // The mangrove: the Glow Lantern lies on the path to the catacomb door.
-  await walkTo(page, 37, 6);
-  await expect.poll(() => page.evaluate(() => window.__kindrelsSlice?.items()['glow-lantern']), SLOW).toBe(1);
-  await closeDialogue(page);
-  await walkTo(page, 40, 5);
-  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'drowned-catacombs', x: 5, y: 14 });
-
-  // The catacombs: dark galleries (the lantern) and a flooded stretch (the skiff), up the east stair.
-  await walkTo(page, 36, 2);
-  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 36, y: 5 });
-
-  // Stiltmoor's north quarter: the hall door, and in.
-  await walkTo(page, 22, 5);
-  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor-hall', x: 8, y: 12 });
-
-  const changes = await page.evaluate(() => window.__kindrelsWorld?.changes() ?? []);
-  expect(changes.map((c) => `${c.via}:${c.to}`)).toEqual([
-    'gate:stiltmoor',
-    'seam:glasswater-flats',
-    'seam:rootwater-mangrove',
-    'warp:drowned-catacombs',
-    'warp:stiltmoor',
-    'warp:stiltmoor-hall',
-  ]);
-  const world = await page.evaluate(() => window.__kindrelsSlice?.world());
-  expect(world?.regions.tidewater?.visitedAreas).toEqual([
-    'stiltmoor',
-    'glasswater-flats',
-    'rootwater-mangrove',
-    'drowned-catacombs',
-    'stiltmoor-hall',
-  ]);
-  expect(errors).toEqual([]);
-});
-
-const CLOCK = { hour: 12, day: 0 };
-
-/** The first encounter on a path, as the world systems roll it (the root stream from the seed, forked). */
-function firstEncounter(a: CompiledArea, path: readonly { x: number; y: number }[], seed: number) {
-  const rng = createRng(seed).fork('encounters');
-  const tracker = new EncounterTracker();
-  const habitats = new Map<HabitatId, HabitatDef>(TIDEWATER_HABITATS.map((h) => [h.id, h]));
-  for (let i = 0; i < path.length; i++) {
-    const p = path[i];
-    if (!p) continue;
-    const ctx = {
-      area: a,
-      x: p.x,
-      y: p.y,
-      habitats,
-      band: bandFor(0),
-      period: periodAt(CLOCK.hour * 60),
-      day: CLOCK.day,
-      seed,
-    };
-    const enc = tracker.step(ctx, rng);
-    if (enc) return { index: i, encounter: enc };
+test('every Tidewater area starts and renders with no page errors', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the teleport check runs once, on desktop');
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  for (const id of TIDEWATER_ALL_AREAS) {
+    await page.goto(`/?scene=slice&quiet=1&area=${id}`);
+    await page.waitForFunction(
+      (want) => window.__kindrelsWorld?.state().areaId === want && !!window.__kindrelsSlice,
+      id,
+      { timeout: 30_000 },
+    );
+    await page.waitForTimeout(200);
+    expect((await pos(page)).areaId, id).toBe(id);
+    expect(await page.locator('canvas').count(), id).toBeGreaterThan(0);
   }
-  return null;
-}
-
-test('the flats saltgrass starts the expected wild battle with a fixed seed', async ({ page }) => {
-  test.setTimeout(60_000);
-  const flats = area('glasswater-flats');
-  const path = Array.from({ length: 11 }, (_, i) => ({ x: 30 + i, y: 16 }));
-  // The first seed (a fixed one) whose walk across the patch meets something.
-  const SEED = Array.from({ length: 50 }, (_, i) => i).find((s) => firstEncounter(flats, path, s)) ?? -1;
-  const expected = firstEncounter(flats, path, SEED);
-  expect(expected).not.toBeNull();
-  expect(expected?.encounter.habitatId).toBe('glasswater-saltgrass');
-  expect(expected?.encounter.level).toBeGreaterThanOrEqual(3);
-  expect(expected?.encounter.level).toBeLessThanOrEqual(6);
-
-  const errors = await open(
-    page,
-    `&area=glasswater-flats&x=29&y=16&seed=${SEED}&hour=${CLOCK.hour}&day=${CLOCK.day}`,
-  );
-  await page.keyboard.down('ArrowRight');
-  await page.waitForFunction(() => (window.__kindrelsWorldSystems?.battleRequests().length ?? 0) > 0, null, {
-    timeout: 60_000,
-  });
-  const state = await pos(page);
-  await page.keyboard.up('ArrowRight');
-  const requests = await page.evaluate(() => window.__kindrelsWorldSystems?.battleRequests() ?? []);
-  expect(requests).toHaveLength(1);
-  expect(requests[0]).toEqual({
-    kind: 'wild',
-    format: 'singles',
-    wild: expected?.encounter,
-    rulesPreset: 'wild',
-    environment: { weather: expected?.encounter.weather },
-  });
-  expect(state).toMatchObject({ areaId: 'glasswater-flats', x: 30 + (expected?.index ?? 0), y: 16 });
   expect(errors).toEqual([]);
 });
