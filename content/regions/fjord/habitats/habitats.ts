@@ -11,10 +11,10 @@
  * sits at [40, 120] (levels 3–6 on a first visit) and each later area rises: the band climbs
  * from the strand to the basalt flats. Evolved forms are rare.
  */
-import type { RelLevel } from '../../../src/contracts/bands';
-import type { FormId, HabitatId, RegionId } from '../../../src/contracts/ids';
-import type { Provenance } from '../../../src/contracts/provenance';
-import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../src/contracts/world';
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
+import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
 
 /** Level placement per area group (per mille of the band). */
 export const FJORD_LEVELS = {
@@ -55,8 +55,8 @@ const slot = (
   extra: Partial<Omit<HabitatSlot, 'formId' | 'weight' | 'relLevel'>> = {},
 ): HabitatSlot => ({ formId: formId as FormId, weight, relLevel, rarity: 'common', ...extra });
 
-const rare = { rarity: 'rare' } as const;
-const NIGHT = { periods: ['evening', 'night'] } as const;
+const rare: Pick<HabitatSlot, 'rarity'> = { rarity: 'rare' };
+const NIGHT: Pick<HabitatSlot, 'periods'> = { periods: ['evening', 'night'] };
 
 const region: RegionId = 'fjord';
 const L = FJORD_LEVELS;
