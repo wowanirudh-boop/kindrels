@@ -1,10 +1,9 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   form,
   hemBand,
   hollowEyes,
   lf,
-  ln,
   lw,
   mk,
   motion,
@@ -103,7 +102,7 @@ const pelvic = (x: number, y: number, s: number) => [
 
 /** Two small dorsal fins near the tail tip, as on a skate: low rounded lobes over the tail. */
 const dorsals = (at: XY[], s: number) =>
-  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, s * 0.5, 3), 0.45));
+  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, Math.max(12, s * 0.55), 3), 0.45));
 
 /**
  * A long whip tail through `pts` with a thorn row, its tip fraying into a ghost wisp of three
@@ -133,8 +132,61 @@ const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY], w = 14)
   ];
 };
 
-/** A curling egg-case tendril (a living hatchling still trailing the threads of its purse). */
-const tendril = (pts: [number, number, number][]) => pa('second', tube(pts));
+/**
+ * Lays a disc drawn upright (snout up) down into a swimming three-quarter top view: squashes it
+ * by `fy` about (cx, cy), as the disc tips away from the viewer, then turns it by `deg` so the
+ * snout leads up and to the right. Every path here uses absolute coordinate pairs only.
+ */
+function tilt(pieces: ArtPiece[], cx: number, cy: number, fy: number, deg: number): ArtPiece[] {
+  const t = (deg * Math.PI) / 180;
+  const f = (x: number, y: number): XY => {
+    const dx = x - cx;
+    const dy = (y - cy) * fy;
+    return [
+      Math.round((cx + dx * Math.cos(t) - dy * Math.sin(t)) * 10) / 10,
+      Math.round((cy + dx * Math.sin(t) + dy * Math.cos(t)) * 10) / 10,
+    ];
+  };
+  const pairs = (d: number[]) => d.flatMap((v, i) => (i % 2 ? [] : f(v, d[i + 1] ?? 0)));
+  const prim = (p: Prim): Prim => {
+    if (typeof p.d === 'string') {
+      let i = 0;
+      let x = 0;
+      return {
+        ...p,
+        d: p.d
+          .replace(/-?\d+(?:\.\d+)?/g, (m) => {
+            if (i++ % 2 === 0) {
+              x = Number(m);
+              return '\u0000';
+            }
+            const [X, Y] = f(x, Number(m));
+            return `${X} ${Y}`;
+          })
+          .replace(/\u0000\s*/g, ''),
+      };
+    }
+    const d = p.d;
+    if (p.k === 'circle') return { ...p, d: [...f(d[0] ?? 0, d[1] ?? 0), d[2] ?? 0] };
+    if (p.k === 'ellipse')
+      return { ...p, d: [...f(d[0] ?? 0, d[1] ?? 0), d[2] ?? 0, (d[3] ?? 0) * fy, (d[4] ?? 0) + deg] };
+    if (p.k === 'poly') return { ...p, d: pairs(d) };
+    // capsule and leaf: two end points, then radii or width and bend.
+    return { ...p, d: [...pairs(d.slice(0, 4)), ...d.slice(4)] };
+  };
+  return pieces.map((pc0) => ({ ...pc0, prims: pc0.prims.map(prim) }));
+}
+
+const T1 = { cx: 0, cy: -140, fy: 0.74, deg: 26 } as const;
+const t1 = (x: number, y: number): [number, number] => {
+  const t = (T1.deg * Math.PI) / 180;
+  const dx = x - T1.cx;
+  const dy = (y - T1.cy) * T1.fy;
+  return [
+    Math.round(T1.cx + dx * Math.cos(t) - dy * Math.sin(t)),
+    Math.round(T1.cy + dx * Math.sin(t) + dy * Math.cos(t)),
+  ];
+};
 
 const kirkskate = form({
   id: 'kirkskate',
@@ -143,82 +195,66 @@ const kirkskate = form({
   cls: 'xs',
   palette,
   surface: 'glossy',
-  pieces: [
-    pc(
-      'tendrils',
-      'tail2',
-      0,
-      tendril([
-        [-22, -84, 5.8],
-        [-46, -72, 5.8],
-        [-58, -50, 5.8],
-        [-82, -40, 5.8],
-        [-92, -52, 5.8],
-      ]),
-      tendril([
-        [22, -84, 5.8],
-        [44, -70, 5.8],
-        [52, -48, 5.8],
-        [74, -36, 5.8],
-        [86, -46, 5.8],
-      ]),
-    ),
-    px(
-      'tail',
-      'tail1',
-      1,
-      {},
-      ...pelvic(0, -92, 34),
-      ...tail(
-        [
-          [0, -96, 13],
-          [4, -66, 11],
-          [-8, -40, 9],
-          [-34, -26, 8],
-        ],
-        [
-          [3, -76],
-          [-2, -52],
-        ],
-        [
-          [-34, -26],
-          [-62, -30],
-        ],
-        13,
+  pieces: tilt(
+    [
+      px(
+        'tail',
+        'tail1',
+        1,
+        {},
+        ...pelvic(0, -92, 34),
+        ...tail(
+          [
+            [0, -96, 13],
+            [4, -66, 11],
+            [-8, -40, 9],
+            [-34, -26, 8],
+          ],
+          [
+            [3, -76],
+            [-2, -52],
+          ],
+          [
+            [-34, -26],
+            [-62, -30],
+          ],
+          13,
+        ),
+        ...dorsals([[-20, -36]], 22),
       ),
-      ...dorsals([[-20, -36]], 22),
-    ),
-    px(
-      'disc',
-      'body',
-      2,
-      { role: 'hook' },
-      skate(0, -146, 112, 116, 6, 26, [0.7, 1, 0.8]),
-      ridge(0, -200, -96, 22),
-      ...thorns(
-        [
-          [0, -158],
-          [0, -138],
-          [0, -118],
-        ],
-        10,
+      px(
+        'disc',
+        'body',
+        2,
+        { role: 'hook' },
+        skate(0, -146, 112, 116, 6, 26, [0.7, 1, 0.8]),
+        ridge(0, -200, -96, 22),
+        ...thorns(
+          [
+            [0, -158],
+            [0, -138],
+            [0, -118],
+          ],
+          10,
+        ),
+        lw('M-40 -170Q-58 -150 -84 -146', 0.6),
+        lw('M40 -170Q58 -150 84 -146', 0.6),
+        hemBand('second', -140, 140, -128, 80, { n: 5, h: 9 }),
       ),
-      lw('M-40 -170Q-58 -150 -84 -146', 0.6),
-      lw('M40 -170Q58 -150 84 -146', 0.6),
-      hemBand('second', -140, 140, -128, 80, { n: 5, h: 9 }),
-    ),
-  ],
+    ],
+    T1.cx,
+    T1.cy,
+    T1.fy,
+    T1.deg,
+  ),
   eyes: hollowEyes({
     style: 'round',
-    at: [
-      [-22, -178],
-      [22, -178],
-    ],
+    at: [t1(-22, -178), t1(22, -178)],
     size: 30,
     iris: 'accent',
   }),
-  head: [0, -176],
-  mouth: [0, -198],
+  head: t1(0, -176),
+  mouth: t1(0, -198),
   center: [0, -142],
   k: 0.9,
   motion: motion('hover', 'swoop', 0.45, 0.05),
@@ -276,7 +312,7 @@ const kirkhaunt = form({
       'body',
       2,
       { role: 'hook' },
-      skate(0, -196, 140, 178, 48, 40, [0.8, 1, 0.7, 0.9]),
+      skate(0, -196, 140, 178, 86, 40, [0.8, 1, 0.7, 0.9]),
       ridge(0, -276, -118, 28),
       lancet(-96, -214, 7, 16, 0),
       lancet(-72, -202, 8, 24, 0),

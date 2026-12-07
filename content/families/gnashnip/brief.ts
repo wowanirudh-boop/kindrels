@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'a threat display: the hairy abdomen swings up high behind under a dark bristle crest, the head drops low, a front leg lifts and the palps fling wide; the jaws grow enormous with a row of cream teeth, gaping and crossed like shears (posture change)',
+        'a threat display: the hairy abdomen swings up near-vertical high above the head under a dark bristle crest, both front legs lift high, and the head drops low and forward with the palps held out level; the jaws grow enormous with a row of cream teeth, gaping and crossed like shears (posture change)',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
