@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   plan: 'saurian',
   motion: 'breathe idle with a slow head tilt; lunge attack (Lithmurk strikes low)',
   typeLogic:
-    'Rock: the back scutes are angular stone slabs, standing stones on Lithrune. Psychic: each stone carries a round violet glyph and the eyes hold a fixed violet stare; Lithrune adds a third-eye brow stone. Dark/poison branch: the stones turn into dark hooked crescent spines with acid-green glints, and venom drips from its fangs.',
+    'Rock: the back scutes are angular stone slabs, standing stones on Lithglyph. Psychic: each stone carries a round violet glyph and the eyes hold a fixed violet stare; Lithglyph adds a third-eye brow stone. Dark/poison branch: the stones turn into dark hooked crescent spines with acid-green glints, and venom drips from its fangs.',
   palette: { base: '#9E7B82', second: '#EED9D4', accent: '#B463D6', extra: '#C9BDB7' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -49,8 +49,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('lithrune'),
-      name: 'Lithrune',
+      formId: formId('lithglyph'),
+      name: 'Lithglyph',
       stage: 2,
       from: formId('lithgaze'),
       cls: 'm',
@@ -82,5 +82,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Lith (stone) + gaze; lith + rune; lith + murk. Shared sound: "lith".',
   alternates: ['Runeskink', 'Starestone'],
-  lore: 'Cliff walkers leave a pebble on a Lithrune’s stones; it remembers every face that does.',
+  lore: 'Cliff walkers leave a pebble on a Lithglyph’s stones; it remembers every face that does.',
 };

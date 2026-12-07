@@ -20,7 +20,7 @@ IoU is the stage-to-stage silhouette overlap from the art-review preview page. "
 | P03 | Delfkid | flat line | Delfkid is a bucking kid; Delfbuck rears; Delfcrag stands heavy on a crag with long thick horns. IoU 27/38/50%. | none |
 | P03 | Dipotter | flat line | Diptarn stands upright on its tail; Dipmoraine lies in wait with moraine stones on its back. IoU 42/63/33%. | none |
 | P03 | Dimnook | flat line | Dimnook is a small upright ape; Dimvault a horizontal knuckle-walker. IoU 40%. | none |
-| P04 | Impkin | six branches were one macaque recoloured | Each branch has its own posture: Impolith meditates on a geode, Impugil holds a boxer guard, Imprime hunches under quills, Impulsite knuckle-walks under a stone mantle, Impshade slinks under a cape, Impyre leaps with a flame mane. IoU 12–57% (was up to 68%). | none |
+| P04 | Impkin | six branches were one macaque recoloured | Each branch has its own posture: Impolith meditates on a geode, Impugil holds a boxer guard, Imprime hunches under quills, Impulsite knuckle-walks under a stone mantle, Impshade slinks under a cape, Impcinder leaps with a flame mane. IoU 12–57% (was up to 68%). | none |
 | P04 | Fossipinch | legs box the body | Legs now splay out and down from the shell rim. Fossiclast stands taller with stone spires and one claw raised high. IoU 61% (was 76%). | none |
 
 Also changed: the Denrime and Bobspin briefs, whose look-alike notes named the old families (they now name Rockpika and Ferrumble). `src/game/art/bake/manifest.generated.ts` was regenerated with `node tools/budget/manifest.mjs`.

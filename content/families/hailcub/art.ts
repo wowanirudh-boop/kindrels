@@ -170,8 +170,8 @@ const hailcub = form({
   dx: -6,
 });
 
-const hailbrute = form({
-  id: 'hailbrute',
+const hailbrawn = form({
+  id: 'hailbrawn',
   family,
   plan: 'heavy',
   cls: 'm',
@@ -340,5 +340,5 @@ const hailcrater = form({
 
 export default {
   provenance: provenance('content/families/hailcub/brief.ts', 'P06', 2),
-  arts: [hailcub, hailbrute, hailcrater],
+  arts: [hailcub, hailbrawn, hailcrater],
 } satisfies FormArtModule;

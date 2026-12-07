@@ -216,7 +216,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     ai: 'disruptor',
     classId: 'warden',
     archetype: 'salt-and-sting',
-    team: ['bowreed@bug-charm', 'candlecap', 'coronip', 'brookskip', 'nettlepuff'],
+    team: ['bowreed@bug-charm', 'chandlewisp', 'coronip', 'brookskip', 'nettlepuff'],
     intro: 'Salt takes a season to dry. I am just as patient.',
     defeat: 'You outwaited the pans. The Salt Crest, then.',
     at: [H4.areaId, ...DAIS, 'down'],

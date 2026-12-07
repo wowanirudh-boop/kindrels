@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'frostbur',
       root: 'frostbur',
-      forms: ['frostbur', 'frostmantle', 'frostbruin'],
+      forms: ['frostbur', 'frostshawl', 'frostbruin'],
       homeRegion: 'terrace',
       branching: false,
     },
@@ -261,7 +261,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'frostmantle',
+            to: 'frostshawl',
             ep: 100,
             conditions: [],
           },
@@ -269,12 +269,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'frostmantle',
+        id: 'frostshawl',
         index: 615,
         familyId: 'frostbur',
         stage: 2,
         final: false,
-        name: 'Frostmantle',
+        name: 'Frostshawl',
         types: ['grass', 'ice'],
         base: {
           hp: 66,
@@ -761,7 +761,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'frostmantle',
+        formId: 'frostshawl',
         habitats: ['cloud forest above the terraces', 'misty island woods of the sky shelf'],
         climates: ['forest', 'plains'],
         underground: false,
@@ -780,7 +780,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   frostbur:
     'A cloud-forest bear draped in hanging beard-lichen that frosts over with hoarfrost each night; the lichen grows from a shoulder tuft into a mantle and finally a frosted forest on its hump.',
-  frostmantle: 'Grows a shoulder hump; the lichen spreads into a mantle of long frosted tassels over it.',
+  frostshawl: 'Grows a shoulder hump; the lichen spreads into a mantle of long frosted tassels over it.',
   frostbruin:
-    'A massive bear, head held low; its hump carries a frosted lichen forest of tassels and tall ice crystals. Travellers lost in the cloud forest follow the tinkling of a Frostmantle’s frozen tassels down to the terraces.',
+    'A massive bear, head held low; its hump carries a frosted lichen forest of tassels and tall ice crystals. Travellers lost in the cloud forest follow the tinkling of a Frostshawl’s frozen tassels down to the terraces.',
 };

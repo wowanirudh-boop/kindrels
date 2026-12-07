@@ -583,7 +583,7 @@
           "types": ["poison", "ghost"]
         }
       ],
-      "family": "candlecap"
+      "family": "chandlewisp"
     },
     {
       "slot": "tw-x1-02",
@@ -631,7 +631,7 @@
           "types": ["astra", "bug"]
         }
       ],
-      "family": "cosmolamp"
+      "family": "cosmoflare"
     },
     {
       "slot": "te-leg-01",
@@ -1309,7 +1309,7 @@
           "types": ["electric"]
         }
       ],
-      "family": "galvantis"
+      "family": "gaunstrike"
     },
     {
       "slot": "sw-leg-04",
@@ -1371,7 +1371,7 @@
           "types": ["fire", "water"]
         }
       ],
-      "family": "geypup"
+      "family": "gusherpup"
     },
     {
       "slot": "sw-x3-02",
@@ -1574,7 +1574,7 @@
           "types": ["electric", "normal"]
         }
       ],
-      "family": "grizzpark"
+      "family": "gristkit"
     },
     {
       "slot": "sw-x2-02",
@@ -1597,7 +1597,7 @@
           "types": ["normal", "poison"]
         }
       ],
-      "family": "gizzchick"
+      "family": "gnawchick"
     },
     {
       "slot": "sw-x2-03",
@@ -1923,7 +1923,7 @@
           "types": ["fighting", "normal"]
         }
       ],
-      "family": "kragtusk"
+      "family": "kragtitan"
     },
     {
       "slot": "fj-leg-03",
@@ -2781,7 +2781,7 @@
           "types": ["normal", "dragon"]
         }
       ],
-      "family": "moxling"
+      "family": "moxidart"
     },
     {
       "slot": "ca-x3-07",
@@ -2995,7 +2995,7 @@
           "types": ["fighting", "light"]
         }
       ],
-      "family": "maulpaw"
+      "family": "maulbruin"
     },
     {
       "slot": "ca-x2-09",
@@ -4117,7 +4117,7 @@
           "types": ["fighting", "electric"]
         }
       ],
-      "family": "shockfin"
+      "family": "shockbarb"
     },
     {
       "slot": "ic-x2-03",
@@ -4411,7 +4411,7 @@
           "types": ["grass", "astra"]
         }
       ],
-      "family": "twinkgeck"
+      "family": "thatchgeck"
     },
     {
       "slot": "fw-leg-01",
@@ -4641,7 +4641,7 @@
           "types": ["water", "normal"]
         }
       ],
-      "family": "wobfin"
+      "family": "woblobe"
     },
     {
       "slot": "fw-x3-06",
@@ -5025,7 +5025,7 @@
           "types": ["astra"]
         }
       ],
-      "family": "zenibound"
+      "family": "zenorbit"
     },
     {
       "slot": "fw-x1-04",
@@ -5759,7 +5759,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": "furlin"
+      "family": "furlcoil"
     },
     {
       "slot": "sh-3-15",
@@ -8735,7 +8735,7 @@
           "types": ["terra", "fighting"]
         }
       ],
-      "family": "undertusk"
+      "family": "ridgetusk"
     },
     {
       "slot": "sh-1-10",

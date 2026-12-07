@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Moxling (P09) is a four-legged lizard with a dewlap and rib wings; Mossnip is a two-legged raptor with a fern crest. Platefist and Glasstorm (pilot) are upright but scaled and stone.',
+    'Roster: Moxidart (P09) is a four-legged lizard with a dewlap and rib wings; Mossnip is a two-legged raptor with a fern crest. Platefist and Glasstorm (pilot) are upright but scaled and stone.',
     'Archetypes avoided: a green gecko with a leafy tail; a leaf-collared dinosaur; a sauropod with a leaf neck ruff; a grass lizard with a palm-leaf head; a crowned grass serpent.',
   ],
   nameNotes: 'Moss + snip (a quick nip); moss + talon. Shared "moss" root.',

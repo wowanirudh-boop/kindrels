@@ -186,8 +186,8 @@ const lithgaze = form({
   hook: 'three carved runestone scutes with violet glyphs along the back',
 });
 
-const lithrune = form({
-  id: 'lithrune',
+const lithglyph = form({
+  id: 'lithglyph',
   family,
   batch: 'P08',
   plan: 'saurian',
@@ -378,5 +378,5 @@ const lithmurk = form({
 
 export default {
   provenance: provenance('content/families/lithgaze/brief.ts', 'P08', 1),
-  arts: [lithgaze, lithrune, lithmurk],
+  arts: [lithgaze, lithglyph, lithmurk],
 } satisfies FormArtModule;

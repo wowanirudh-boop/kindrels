@@ -233,9 +233,9 @@ const sheenink = cuttle(
 );
 
 /** Stage 2: a longer mantle tipped steeply up as it rises, arms trailing down under the head. */
-const swirlink = cuttle(
+const swashink = cuttle(
   {
-    id: 'swirlink',
+    id: 'swashink',
     cls: 's',
     m: [-20, -116],
     rx: 76,
@@ -304,5 +304,5 @@ const sigilink = cuttle(
 
 export default {
   provenance: provenance('content/families/sheenink/brief.ts', 'P13', 1),
-  arts: [sheenink, swirlink, sigilink],
+  arts: [sheenink, swashink, sigilink],
 } satisfies FormArtModule;

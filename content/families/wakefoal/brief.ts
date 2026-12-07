@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Shagling and Ledgehorn (ungulates): this line has no wool, horns or stone, a slim coat and a gold mane.',
+    'Nearest roster forms: Slateling and Ledgehorn (ungulates): this line has no wool, horns or stone, a slim coat and a gold mane.',
     'Archetypes avoided: a white or cream pony with a mane and tail of fire; a unicorn. No flames, no horn, no rainbow; the mane is an upright bristle fan, the coat is rose with stripes.',
   ],
   nameNotes: 'Wake (dawn waking) + foal; wake + mane.',

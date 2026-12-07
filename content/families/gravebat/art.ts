@@ -184,11 +184,11 @@ const gravebat = form({
 });
 
 /**
- * Gravewing: a swooping glide. The body levels out and leans into the dive, both wings sweep up
+ * Graveshroud: a swooping glide. The body levels out and leans into the dive, both wings sweep up
  * and back torn into ragged teeth, the ears lie back, and the body trails off into a long wisp.
  */
-const gravewing = form({
-  id: 'gravewing',
+const graveshroud = form({
+  id: 'graveshroud',
   family,
   plan: 'chiropter',
   cls: 'm',
@@ -286,5 +286,5 @@ const gravewing = form({
 
 export default {
   provenance: provenance('content/families/gravebat/brief.ts', 'P05', 1),
-  arts: [gravebat, gravewing],
+  arts: [gravebat, graveshroud],
 } satisfies FormArtModule;

@@ -298,8 +298,8 @@ const coil = (id: string, pts: P[], z: number, at: number, soil = false) =>
     ...(soil ? [crust(-170, 120, -18, 7), ...rattle(pts, 3)] : []),
   );
 
-const starwinder = form({
-  id: 'starwinder',
+const starcoil = form({
+  id: 'starcoil',
   family,
   plan: 'serpent',
   cls: 'l',
@@ -347,5 +347,5 @@ const starwinder = form({
 
 export default {
   provenance: provenance('content/families/sandsift/brief.ts', 'pilot-b', 3),
-  arts: [sandsift, duneloop, starwinder],
+  arts: [sandsift, duneloop, starcoil],
 } satisfies FormArtModule;

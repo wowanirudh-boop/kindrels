@@ -39,7 +39,7 @@ describe('family data', () => {
     const indexes = allIndexes(loadPlan(), briefs);
     const build = () =>
       buildFamily({
-        brief: briefs.get('shagling') as never,
+        brief: briefs.get('slateling') as never,
         slot: null,
         indexes,
         moves: CONTENT.moves.values(),

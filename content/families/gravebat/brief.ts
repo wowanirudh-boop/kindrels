@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
   plan: 'chiropter',
-  motion: 'both hover and swoop; Gravewing beats slower',
+  motion: 'both hover and swoop; Graveshroud beats slower',
   typeLogic:
     'Ghost: no feet, the body tapers into a curling wisp, pale lilac fur and a ghost-cyan glow inside its ears; the wings fray like burial linen.',
   palette: { base: '#B7A3C8', second: '#5E5470', accent: '#7FE6EA', extra: '#EDE4CF' },
@@ -22,13 +22,13 @@ export const brief: FamilyBrief = {
   shapeCues: {
     ghost: 'a tapering tail wisp instead of feet, frayed wing edges, a lantern glow in the ears',
   },
-  hook: 'finger-strutted wings with pale linen tatters on the trailing edge; on Gravewing the edges tear into ragged teeth and the strips grow long',
+  hook: 'finger-strutted wings with pale linen tatters on the trailing edge; on Graveshroud the edges tear into ragged teeth and the strips grow long',
   anchors: [
     'dusty lilac fur with a tail wisp and no feet',
     'tall ears glowing ghost-cyan inside',
     'violet-grey membranes with finger bones and a bone thumb claw',
   ],
-  eyes: 'round eyes with ghost-cyan irises; keen lids on Gravewing, set in a skull-pale mask',
+  eyes: 'round eyes with ghost-cyan irises; keen lids on Graveshroud, set in a skull-pale mask',
   stages: [
     {
       formId: formId('gravebat'),
@@ -42,8 +42,8 @@ export const brief: FamilyBrief = {
       anatomy: ['wings', 'jaws', 'floating'],
     },
     {
-      formId: formId('gravewing'),
-      name: 'Gravewing',
+      formId: formId('graveshroud'),
+      name: 'Graveshroud',
       stage: 2,
       from: formId('gravebat'),
       cls: 'm',

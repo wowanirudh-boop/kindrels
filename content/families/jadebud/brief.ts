@@ -1,4 +1,4 @@
-// Catalog slot: sh-3-35; forms: jadebud=sh-3-35-a, jadespine=sh-3-35-b, jadebloom=sh-3-35-c, jadewraith=sw-rb-06
+// Catalog slot: sh-3-35; forms: jadebud=sh-3-35-a, jadethorn=sh-3-35-b, jadefrond=sh-3-35-c, jadewraith=sw-rb-06
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   plan: 'insect',
   motion: 'breathe idle; the nymph pounces, the adult strikes, the final slams down from its rearing display',
   typeLogic:
-    'Grass: its wings are true leaves with a midrib and veins, and it hides in shrubs. Light: the veins glow with moon-gold dots and the final flashes glowing eyespots when it fans its wings like a bloom. Jadewraith, the Starwell branch, is a Jadespine dried in the salt wind into a bleached skeleton leaf that hovers on lace wings trailing wisps (ghost).',
+    'Grass: its wings are true leaves with a midrib and veins, and it hides in shrubs. Light: the veins glow with moon-gold dots and the final flashes glowing eyespots when it fans its wings like a bloom. Jadewraith, the Starwell branch, is a Jadethorn dried in the salt wind into a bleached skeleton leaf that hovers on lace wings trailing wisps (ghost).',
   palette: { base: '#6CB86F', second: '#2F5E45', accent: '#FFF0B0', extra: '#F2B23A' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -46,8 +46,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('jadespine'),
-      name: 'Jadespine',
+      formId: formId('jadethorn'),
+      name: 'Jadethorn',
       stage: 2,
       from: formId('jadebud'),
       cls: 'm',
@@ -58,10 +58,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
-      formId: formId('jadebloom'),
-      name: 'Jadebloom',
+      formId: formId('jadefrond'),
+      name: 'Jadefrond',
       stage: 3,
-      from: formId('jadespine'),
+      from: formId('jadethorn'),
       cls: 'l',
       scale: 1,
       types: ['light', 'grass'],
@@ -73,7 +73,7 @@ export const brief: FamilyBrief = {
       formId: formId('jadewraith'),
       name: 'Jadewraith',
       stage: 3,
-      from: formId('jadespine'),
+      from: formId('jadethorn'),
       cls: 'l',
       scale: 1,
       types: ['ghost'],
@@ -81,7 +81,7 @@ export const brief: FamilyBrief = {
         'regional branch: dried into a bleached skeleton leaf; it hovers on spread lace wings whose tips fray into mint wisps, legs dangling',
       anatomy: ['legs', 'jaws', 'wings', 'floating'],
       branchNote:
-        'Regional branch (Starwell only, slot sw-rb-06): Jadespine levels up in Starwell while holding a Dry Husk (or at night on the salt flats) and dries into Jadewraith.',
+        'Regional branch (Starwell only, slot sw-rb-06): Jadethorn levels up in Starwell while holding a Dry Husk (or at night on the salt flats) and dries into Jadewraith.',
     },
   ],
   lookAlikeWatch: [
@@ -92,5 +92,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Jade + bud (a young leaf bud); jade + spine (its spined legs); jade + bloom (the wings fan open like a bloom); jade + wraith.',
   alternates: ['Moonleaf', 'Lanternhop'],
-  lore: 'Travellers in the Starwell dunes steer by Jadebloom: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+  lore: 'Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
 };

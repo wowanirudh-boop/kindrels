@@ -12,7 +12,7 @@ Open the game's page with no parameters. The title offers **New game** and **Con
 2. **Travel desk** (the clerk at the counter north of the start) → book the Tidewater Delta
    expedition. The east gate opens.
 3. **Your first partner**: walk through the east gate into Stiltmoor. Wren Alder greets you
-   and the nursery's three young Kindrels come out: pick Brimbub, Dropod or Puffwick (level 5).
+   and the nursery's three young Kindrels come out: pick Brimbub, Dripseed or Puffwick (level 5).
    Until then no battle starts: the campus trainer asks you to come back with a partner.
 4. **Wild battles**: walk through tall grass in the delta (Glasswater Flats, east of
    Stiltmoor). Fight, throw an orb (**Capture**), or **Run**. A catch joins your party (up to

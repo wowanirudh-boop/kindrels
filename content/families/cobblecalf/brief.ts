@@ -43,8 +43,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
-      formId: formId('cobblehulk'),
-      name: 'Cobblehulk',
+      formId: formId('cobblebrute'),
+      name: 'Cobblebrute',
       stage: 2,
       from: formId('cobblecalf'),
       cls: 'l',
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
         'a massive hippo with its head raised; flat lily pads lie over the back where the plates would be, and a glowing lotus opens on its head',
       anatomy: ['legs', 'jaws', 'tail'],
       branchNote:
-        'Evolves instead of Cobblehulk if Cobblecalf levels up while wallowing in a Tidewater lotus lagoon.',
+        'Evolves instead of Cobblebrute if Cobblecalf levels up while wallowing in a Tidewater lotus lagoon.',
     },
   ],
   lookAlikeWatch: [
@@ -76,5 +76,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Cobble + calf; cobble + hulk; cobble + bloom. The cobble sound carries the line.',
   alternates: ['Pebblepotamus', 'Gravelcalf'],
-  lore: 'Ferrymen read the river by the cobbles on a Cobblehulk: each one was picked up at a different bend.',
+  lore: 'Ferrymen read the river by the cobbles on a Cobblebrute: each one was picked up at a different bend.',
 };

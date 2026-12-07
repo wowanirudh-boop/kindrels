@@ -50,8 +50,8 @@ export const brief: FamilyBrief = {
       anatomy: ['noLegs', 'jaws', 'tail'],
     },
     {
-      formId: formId('starwinder'),
-      name: 'Starwinder',
+      formId: formId('starcoil'),
+      name: 'Starcoil',
       stage: 3,
       from: formId('duneloop'),
       cls: 'l',
