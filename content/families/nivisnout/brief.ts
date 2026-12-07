@@ -1,0 +1,66 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('nivisnout'),
+  version: 1,
+  concept:
+    'A frost weevil that drills its long curved snout into cold sap; the frost it drinks crusts its domed wing cases with hexagonal rime crystals and icicles.',
+  inspiration: [
+    'long-snouted weevils (curved rostrum, elbowed clubbed antennae, domed wing cases)',
+    'hoarfrost and rime ice that grows as feathery hexagonal crystals on cold surfaces',
+    'icicles hanging from the eaves of old stone roofs',
+  ],
+  catalog: {
+    kind: 'shared',
+    home: 'canopy',
+    tier: 4,
+    regions: ['tidewater', 'canopy', 'iron-capital', 'first-wilds'],
+  },
+  habitats: [
+    'the misty upper rainforest canopy of the Canopy Ruins on cold nights',
+    'cool river caves and sinkholes where cold air pools',
+    'Tidewater Delta mangrove crowns',
+    'Iron Capital cold stores and refrigeration yards',
+    'First Wilds frost forests',
+  ],
+  plan: 'insect',
+  motion: 'bob idle with a slow snout nod; strike attack (it jabs with the snout tip)',
+  typeLogic:
+    'Bug: a six-legged weevil with segmented legs, a hard wing case and a drilling snout. Ice: the rime crystals and icicles that crust its shell, and its pale ice-cyan colour.',
+  palette: { base: '#BFE8F0', second: '#35507A', accent: '#F4FCFF', extra: '#8E86D6' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    bug: 'six jointed legs with knee caps, tarsal pads and claws; a segmented weevil body with elbowed antennae',
+    ice: 'hexagonal rime facets on the wing case and icicles along its rear rim',
+  },
+  hook: 'the long curved snout together with the hexagonal rime crystals crusting the domed wing case',
+  anchors: [
+    'pale ice-cyan domed wing cases with striae seams and rime granules',
+    'deep frost-navy head, snout, thorax and legs',
+    'violet compound eyes and violet mandible tips',
+  ],
+  eyes: 'compound, violet, set at the base of the snout; no brows',
+  stages: [
+    {
+      formId: formId('nivisnout'),
+      name: 'Nivisnout',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['bug', 'ice'],
+      change:
+        'single (showcase form): a domed weevil on six jointed legs, a long curved snout with violet mandible tips, elbowed clubbed antennae, four hexagonal rime crystals and three icicles',
+      anatomy: ['legs', 'jaws', 'shell'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Roster: Grovescarab (green leaf-winged beetle); Nivisnout is pale ice with a long down-curved snout and no wings shown.',
+    'Archetypes avoided: a dung beetle rolling a ball; a horned stag beetle; an ice-crystal moth.',
+    'The crystals are hexagons that grow out of the shell, never a carried object.',
+  ],
+  nameNotes:
+    'Catalog slot sh-1-10; form slots sh-1-10 (Nivisnout, single). Nivis (snow) + snout, for the weevil rostrum.',
+  alternates: ['Nivibill', 'Nivirost'],
+  lore: 'Where a Nivisnout feeds, the sap freezes in the bark and the tree rings like a bell when struck.',
+};
