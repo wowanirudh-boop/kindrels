@@ -94,7 +94,7 @@ const scutes = (list: [number, number, number, number][], tip: S) =>
       const m: XY = [rd(bx + ux * l * 0.45), rd(by + uy * l * 0.45)];
       return [
         sub(po('base', rd(bx - vx * 8), rd(by - vy * 8), t[0], t[1], rd(bx + vx * 8), rd(by + vy * 8)), 0.5),
-        sub(lf(tip, m[0], m[1], t[0], t[1], 11, 0), 0.4),
+        sub(lf(tip, m[0], m[1], t[0], t[1], 14, 0), 0.4),
       ];
     });
   });
@@ -113,8 +113,20 @@ function leg(a: XY, b: XY, c: XY, r: number, toes: number[], tl = 16) {
 const fins = (list: [number, number, number, number][]) =>
   list.map(([x, y, ang, l]) => {
     const a = (ang * Math.PI) / 180;
-    return sub(lf('base', x, y, rd(x + Math.cos(a) * l), rd(y + Math.sin(a) * l), 13, -3), 0.5);
+    return sub(lf('base', x, y, rd(x + Math.cos(a) * l), rd(y + Math.sin(a) * l), 15, -3), 0.5);
   });
+
+/** The flat paddle tail tip: an oval blade continuing the tail from a to b, with a midrib ridge. */
+function paddle(a: XY, b: XY, len: number, w: number) {
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const [ux, uy] = [Math.cos(ang), Math.sin(ang)];
+  const c: XY = [rd(b[0] + ux * len * 0.4), rd(b[1] + uy * len * 0.4)];
+  const e: XY = [rd(b[0] + ux * len * 0.85), rd(b[1] + uy * len * 0.85)];
+  return [
+    el('base', c[0], c[1], rd(len / 2), rd(w / 2), rd((ang * 180) / Math.PI)),
+    lw(`M${P(b)}L${P(e)}`, 0.7),
+  ];
+}
 
 const kitHead = ghHead([62, -162], 1, -26, 54, 0, 7, { bulb: 'accent', collar: 'extra' });
 const rheokit = form({
@@ -155,9 +167,10 @@ const rheokit = form({
           [-58, -110, 12],
           [-66, -82, 10],
           [-62, -50, 9],
-          [-70, -24, 8],
+          [-66, -34, 8],
         ]),
       ),
+      ...paddle([-62, -50], [-66, -34], 30, 20),
       ...fins([
         [-64, -96, 190, 16],
         [-66, -66, 180, 15],
@@ -226,20 +239,20 @@ const rheowyrm = form({
       pa(
         'base',
         tube([
-          [-40, -108, 19],
-          [-70, -138, 15],
-          [-102, -142, 12],
-          [-118, -112, 10],
-          [-114, -78, 9],
-          [-128, -50, 8],
-          [-150, -44, 7],
+          [-40, -108, 22],
+          [-66, -140, 18],
+          [-96, -150, 15],
+          [-114, -124, 12],
+          [-110, -94, 10],
+          [-118, -70, 9],
         ]),
       ),
+      ...paddle([-112, -84], [-118, -70], 36, 24),
       ...fins([
-        [-76, -152, -110, 18],
-        [-104, -156, -70, 17],
-        [-130, -108, -170, 16],
-        [-128, -76, -170, 15],
+        [-72, -160, -110, 18],
+        [-100, -168, -70, 17],
+        [-128, -122, -170, 16],
+        [-124, -94, -170, 15],
       ]),
     ),
     px(
@@ -276,18 +289,18 @@ const rheowyrm = form({
     px('jaw', 'jaw', 5, hide, ...wyrmHead.jaw),
     px('head', 'head', 6, { ...hide, role: 'hook' }, ...wyrmHead.head),
   ],
-  eyes: { style: 'slit', at: wyrmHead.eyes, size: 22, iris: 'extra' },
+  eyes: { style: 'slit', at: wyrmHead.eyes, size: 25, iris: 'extra' },
   head: [62, -84],
   mouth: wyrmHead.mouth,
   center: [-20, -96],
-  k: 0.84,
-  dx: 2,
+  k: 0.76,
+  dx: 0,
   motion: motion('swim', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'swimming in an S-curve, needle snout forward with a porcelain insulator knob on the tip',
 });
 
-const stormHead = ghHead([48, -170], 1.1, -56, 66, 34, 15, { bulb: 'accent', collar: 'extra' });
+const stormHead = ghHead([30, -176], 1.1, -78, 66, 36, 15, { bulb: 'accent', collar: 'extra' });
 const rheostorm = form({
   id: 'rheostorm',
   family,
@@ -312,18 +325,20 @@ const rheostorm = form({
       pa(
         'base',
         tube([
-          [-40, -54, 28],
-          [-76, -28, 22],
-          [-112, -14, 16],
-          [-140, -16, 12],
-          [-152, -38, 9],
+          [-40, -54, 30],
+          [-76, -28, 24],
+          [-110, -18, 18],
+          [-136, -30, 14],
+          [-148, -60, 11],
+          [-146, -86, 9],
         ]),
       ),
+      ...paddle([-148, -72], [-146, -86], 40, 26),
       ...fins([
         [-84, -54, -110, 22],
-        [-116, -34, -100, 20],
-        [-142, -32, -80, 17],
-        [-158, -50, -40, 15],
+        [-114, -40, -105, 20],
+        [-150, -38, -150, 18],
+        [-162, -66, -170, 16],
       ]),
     ),
     px(
@@ -337,8 +352,8 @@ const rheostorm = form({
           [-44, -50, 30],
           [-26, -94, 34],
           [-2, -134, 30],
-          [22, -158, 22],
-          [38, -168, 18],
+          [16, -160, 24],
+          [26, -170, 20],
         ]),
       ),
       ...scutes(
@@ -351,7 +366,7 @@ const rheostorm = form({
       ),
     ),
     px('legs', 'legFN', 4, hide, ...leg([-14, -56], [18, -34], [6, -11], 16, [0, -14, 180])),
-    px('arm', 'legFN', 4, hide, ...leg([28, -118], [60, -100], [84, -110], 12, [-20, 10])),
+    px('arm', 'legFN', 4, hide, ...leg([26, -118], [62, -96], [92, -104], 14, [-20, 10, 40], 18)),
     px('jaw', 'jaw', 5, hide, ...stormHead.jaw),
     px(
       'head',
@@ -363,12 +378,12 @@ const rheostorm = form({
       spark(rd(stormHead.knobAt[0] + 18), rd(stormHead.knobAt[1] + 22), 14),
     ),
   ],
-  eyes: { style: 'keen', at: stormHead.eyes, size: 22, iris: 'extra' },
-  head: [48, -170],
+  eyes: { style: 'keen', at: stormHead.eyes, size: 25, iris: 'extra' },
+  head: [30, -176],
   mouth: stormHead.mouth,
   center: [-20, -100],
-  k: 0.86,
-  dx: 10,
+  k: 0.78,
+  dx: 22,
   motion: motion('breathe', 'strike', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'reared out of the river, jaws open to the sky, the porcelain knob crackling with sparks',
@@ -399,19 +414,16 @@ const rheoblaze = form({
       pa(
         'base',
         tube([
-          [-60, -48, 26],
-          [-94, -48, 19],
-          [-118, -70, 14],
-          [-122, -104, 11],
-          [-104, -132, 9],
-          [-80, -136, 8],
+          [-60, -46, 28],
+          [-100, -36, 21],
+          [-134, -38, 15],
+          [-152, -56, 11],
         ]),
       ),
+      ...paddle([-146, -48], [-152, -60], 34, 24),
       ...fins([
-        [-112, -56, -120, 18],
-        [-134, -86, -170, 17],
-        [-132, -118, -140, 15],
-        [-104, -146, -100, 14],
+        [-100, -56, -100, 20],
+        [-132, -52, -110, 18],
       ]),
     ),
     px(
@@ -422,18 +434,18 @@ const rheoblaze = form({
       pa(
         'base',
         tube([
-          [-68, -46, 26],
-          [-30, -52, 36],
-          [10, -52, 36],
-          [42, -46, 24],
+          [-68, -46, 28],
+          [-30, -54, 40],
+          [10, -54, 40],
+          [42, -46, 26],
           [58, -42, 17],
         ]),
       ),
       ...scutes(
         [
-          [-46, -78, -110, 22],
-          [-12, -88, -95, 24],
-          [22, -82, -80, 20],
+          [-46, -84, -110, 30],
+          [-12, -96, -95, 36],
+          [22, -90, -80, 30],
         ],
         'second',
       ),
@@ -460,8 +472,8 @@ const rheoblaze = form({
   head: [62, -42],
   mouth: blazeHead.mouth,
   center: [-10, -54],
-  k: 0.8,
-  dx: 0,
+  k: 0.76,
+  dx: 4,
   motion: motion('breathe', 'slam', 0.25, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'lying low and broad, soot-black with ember-glowing scute rows and a red-hot snout knob',

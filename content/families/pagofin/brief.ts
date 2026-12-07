@@ -68,7 +68,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Narwee and Spirewhal (water/ice whales with a tusk spire) and Kragtusk (the walrus keeper). Pagofin is a fish: no flippers, tusks, whiskers or round seal body.',
+    'Nearest roster forms: Narwee and Spirewhal (water/ice whales with a tusk spire) and the walrus Keeper of the Sound. Pagofin is a fish: no flippers, tusks, whiskers or round seal body.',
     'Archetypes avoided: a round ice-blue seal ball; a tusked walrus; a sailfish with a sword bill. The snout is flat and toothy, never a spear.',
   ],
   nameNotes: 'Greek pagos, ice: pago- + fin; pago- + floe (the hunter roams under the floes); pago- + rime.',

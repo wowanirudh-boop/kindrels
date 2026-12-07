@@ -25,9 +25,9 @@ const limbopus = form({
       arm(
         [
           [-6, -124, 12],
-          [-50, -132, 9],
-          [-92, -122, 7],
-          [-124, -132, 6],
+          [-46, -126, 9],
+          [-84, -112, 7],
+          [-112, -114, 6],
         ],
         'second',
       ),
@@ -47,7 +47,7 @@ const limbopus = form({
       2,
       { surface: 'gel', role: 'hook' },
       el('base', 62, -168, 70, 44, -40),
-      sub(pa('accent', 'M18 -212Q66 -252 114 -222Q130 -206 122 -180Q112 -214 66 -226Q38 -230 18 -212Z'), 0.4),
+      sub(pa('accent', 'M24 -210Q70 -246 116 -218Q128 -202 124 -184Q108 -214 70 -222Q42 -224 24 -210Z'), 0.4),
       sub(el('extra', 44, -152, 26, 10, -40), 0.45),
       lw('M30 -136Q60 -150 92 -196', 0.6),
     ),
@@ -115,7 +115,7 @@ const limbopus = form({
   hook: 'a see-through glass body with its rod eyes and amber gut showing inside',
   k: 0.9,
   dx: 0,
-  dy: 0,
+  dy: -6,
 });
 
 export default {
