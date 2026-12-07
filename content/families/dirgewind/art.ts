@@ -66,8 +66,8 @@ function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY, coverts = true) {
 
 /** A pale wind-torn feather streamer: a long curved feather with a shorter ragged one beside it. */
 const streamer = (o: XY, dx: number, dy: number) => [
-  lf('accent', o[0], o[1], o[0] + dx, o[1] + dy, 17, 9),
-  sub(lf('accent', o[0] + 6, o[1] + 4, o[0] + dx * 0.75 + 10, o[1] + dy * 0.75 + 8, 13, -7), 0.45),
+  lf('accent', o[0], o[1], o[0] + dx, o[1] + dy, 15, 9),
+  sub(lf('accent', o[0] + 6, o[1] + 4, o[0] + dx * 0.75 + 10, o[1] + dy * 0.75 + 8, 12, -7), 0.45),
 ];
 
 const dirgewind = form({
@@ -151,9 +151,9 @@ const dirgewind = form({
         [-40, -118],
         [-74, -170],
       ),
-      ...streamer([-112, -174], -14, 70),
-      ...streamer([-84, -150], -36, 58),
-      ...streamer([-58, -132], -46, 44),
+      ...streamer([-102, -168], -26, 30),
+      ...streamer([-76, -148], -50, 26),
+      ...streamer([-50, -128], -70, 30),
     ),
     px(
       'head',
@@ -184,7 +184,7 @@ const dirgewind = form({
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
   hook: 'vast slate wings spread in a glide, their trailing edges torn into long flowing pale streamers',
   batch: 'p03',
-  k: 0.92,
+  k: 0.91,
   dx: 2,
   dy: 8,
 });

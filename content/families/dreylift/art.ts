@@ -112,7 +112,7 @@ const dreylift = form({
       ...paw(58, -14, 9, 10),
     ),
     pc('legsF', 'legBF', 1, ...leg([-30, -62], [-12, -40], [-26, -14], 13)),
-    px('tail', 'tail1', 2, fur, ...tail([-50, -74], [-132, -96], 42, -8)),
+    px('tail', 'tail1', 2, fur, ...tail([-50, -74], [-122, -98], 40, -8)),
     px(
       'body',
       'body',
@@ -125,11 +125,17 @@ const dreylift = form({
       'wingN',
       4,
       { ...fur, role: 'hook' },
-      pa('base', 'M70 -38L30 -92L-46 -64L-52 -18Q-30 -6 -12 -26Q10 -8 30 -30Q50 -18 70 -38Z'),
-      lw('M-36 -24Q-24 -46 -14 -58', 0.6),
-      lw('M8 -24Q14 -50 22 -70', 0.6),
-      lw('M42 -32Q42 -54 44 -72', 0.6),
-      spur([66, -40], [44, -56]),
+      pa('base', 'M70 -40L30 -92L-46 -64L-54 -24Q-32 -4 -12 -22Q10 -4 30 -26Q50 -14 70 -40Z'),
+      sub(
+        pa(
+          'second',
+          'M-54 -24Q-32 -4 -12 -22Q10 -4 30 -26Q50 -14 70 -40L66 -50Q50 -26 30 -38Q10 -16 -12 -34Q-32 -16 -52 -36Z',
+        ),
+        0.4,
+      ),
+      lw('M-32 -26Q-24 -46 -14 -58', 0.6),
+      lw('M10 -26Q14 -50 22 -70', 0.6),
+      spur([66, -42], [86, -60]),
     ),
     pc('legs', 'legBN', 5, ...leg([-40, -58], [-20, -34], [-38, -12], 17)),
     pc(
@@ -157,6 +163,8 @@ const dreylift = form({
   motion: motion('breathe', 'pounce', 0.55, 0.035),
   anatomy: ['wings', 'jaws', 'legs', 'tail', 'claws'],
   hook: 'a young flying squirrel crouched on its forepaws, its furred gliding membrane folded along the flank from wrist to ankle',
+  dx: 8,
+  dy: -1.5,
   batch: 'p03',
 });
 

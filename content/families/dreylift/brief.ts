@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['cloud forest above the terraces', 'tall trees on terrace edges'],
   plan: 'chiropter',
-  motion: 'Dreylift breathes and swoops from a crouch; Dreysail hovers in a steady glide and swoops',
+  motion: 'Dreylift breathes and pounces from a crouch; Dreysail hovers in a steady glide and swoops',
   typeLogic:
     'Air: it lives on the updrafts of the valley, steering long glides with its membrane and flat tail; the swept crescent of the spread membrane and its cloud-white fur edge carry the type.',
   palette: { base: '#C65A3A', second: '#F3E3CF', accent: '#EEF4F8', extra: '#3B2622' },
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air'],
       change:
-        'base: a young flying squirrel standing up on its hind feet, arms raised wide, the membrane spread from wrist to ankle on both sides to catch the lift',
+        'base: a young flying squirrel crouched on the ground, head up, forepaws gripping forward and flat tail out behind; the membrane hangs folded along its flank with the pale wrist spur showing',
       anatomy: ['wings', 'jaws', 'legs', 'tail', 'claws'],
     },
     {
