@@ -234,12 +234,16 @@ export class EffectRuntime implements EffectHost {
 
   // ---- hits ---------------------------------------------------------------------------
 
-  /** Why a move cannot touch this target, or null. */
+  /**
+   * Why a move cannot touch this target, or null: the target is guarding, or Mindfield stops
+   * a priority move aimed at a grounded foe.
+   */
   blockOf(user: KindrelState, target: KindrelState, move: MoveDef | null): BlockCause | null {
     if (target === user) return null;
     if (target.volatiles.guarding) return 'guarding';
     if (
       move &&
+      target.side !== user.side &&
       terrainBlocksPriority(currentTerrain(this.state.field), move.priority, this.isGrounded(target))
     )
       return 'terrain';
