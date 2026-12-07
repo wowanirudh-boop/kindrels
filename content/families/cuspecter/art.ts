@@ -157,8 +157,8 @@ const cuspecter = form({
       sub(ca('base', -8, -100, 6, -128, 19, 16), 0.45),
       lw('M2 -134L18 -172', 0.6),
     ),
-    // The folded wings drape over its back as a dusk-dark cloak, raised behind the head as a
-    // hood, the hem fraying into wisps.
+    // The folded wings drape over its back as a cloak, rising behind the head as a rounded
+    // cowl (the head sits clear in front of it), the hem fraying into wisp points.
     px(
       'wings',
       'wingF',
@@ -166,11 +166,11 @@ const cuspecter = form({
       { surface: 'gel', role: 'feature' },
       pa(
         'base',
-        'M92 -222Q90 -266 40 -272Q-8 -276 -34 -240Q-50 -210 -58 -176Q-68 -146 -90 -126Q-74 -132 -68 -114Q-56 -136 -44 -112Q-36 -134 -22 -110Q-14 -132 -2 -118Q-2 -150 8 -176Q30 -210 92 -222Z',
+        'M16 -150Q4 -196 2 -224Q-6 -262 -40 -252Q-70 -236 -76 -196Q-82 -158 -104 -122Q-86 -128 -80 -104Q-68 -128 -56 -100Q-44 -124 -32 -98Q-22 -122 -8 -108Q4 -128 16 -150Z',
       ),
-      // The dark opening of the hood around the face.
-      mk(el('second', 40, -204, 54, 44, -6)),
-      lw('M-4 -258Q-30 -224 -50 -150', 0.7),
+      // The inside of the cowl, in shadow where it rises behind the head.
+      mk(el('second', -4, -206, 14, 40, 8)),
+      lw('M-30 -244Q-56 -200 -66 -128', 0.7),
     ),
     px(
       'head',

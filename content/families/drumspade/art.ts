@@ -2,7 +2,7 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, el, form, jointLeg, lf, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'drumspade';
-/** Soil-brown velvet, pale tan teeth, belly and wings, dark spade chitin, green rice shoots. */
+/** Warm-tan velvet, pale belly, teeth and wings, near-black shield and spade chitin, bright green rice shoots. */
 const palette = { base: '#C9935A', second: '#F3E2BE', accent: '#3E2618', extra: '#86D23C' };
 type XY = [number, number];
 const R = (v: number) => Math.round(v);
@@ -78,8 +78,8 @@ const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim
 };
 
 /**
- * The head: a big round velvet head held clear in front of the shield (a dark seam and the
- * shield's dark rim set it apart at 48 px), small pale mouthparts and short thick antennae.
+ * The head: a big round tan head held clear in front of the dark shield, with a pale face plate
+ * behind the eyes (so the eyes read at 48 px), small pale mouthparts and short thick antennae.
  */
 const head = (x: number, y: number, r: number, tilt: number): Prim[] => {
   const t = (tilt * Math.PI) / 180;
@@ -96,6 +96,7 @@ const head = (x: number, y: number, r: number, tilt: number): Prim[] => {
       7,
     ),
     el('base', x, y, R(r * 1.05), r, tilt),
+    sub(el('second', R(x + r * 0.32), R(y - r * 0.32 + r * 0.3 * fy), R(r * 0.68), R(r * 0.42), tilt), 0.45),
     sub(
       el(
         'second',

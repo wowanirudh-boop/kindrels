@@ -198,17 +198,17 @@ const clackpip = form({
       whip('base', [
         [24, -106, 6],
         [10, -132, 5.5],
-        [-20, -150, 5],
-        [-56, -154, 5],
+        [-24, -150, 5],
+        [-64, -152, 5],
       ]),
     ),
-    pc('fan', 'tail1', 3, ...tailFan(-80, -36, 38, 112, 21)),
+    pc('fan', 'tail1', 3, ...tailFan(-56, -30, 30, 40, 20)),
     pc(
       'abdomen',
       'body',
       4,
       ...abdomen([
-        [-76, -44, 16, 16],
+        [-62, -38, 15, 15],
         [-58, -60, 20, 20],
         [-34, -74, 24, 25],
       ]),
@@ -264,12 +264,12 @@ const clackpip = form({
       { role: 'hook' },
       ...claw({
         sh: [26, -64],
-        wr: [50, -70],
+        wr: [54, -70],
         arm: 10,
-        palm: [72, -74, 25, 19, -8],
-        top: [82, -90, 106, -80, 15, -8],
-        low: [88, -62, 106, -70, 12, 3],
-        star: [108, -86, 11, 4],
+        palm: [76, -74, 25, 19, -8],
+        top: [86, -90, 110, -80, 15, -8],
+        low: [92, -62, 110, -70, 12, 3],
+        star: [113, -86, 11, 4],
       }),
     ),
   ],
@@ -336,7 +336,7 @@ const clackstar = form({
         [-74, -164, 5],
       ]),
     ),
-    pc('fan', 'tail1', 3, ...tailFan(-86, -58, 24, 150, 20)),
+    pc('fan', 'tail1', 3, ...tailFan(-88, -74, 23, 180, 20)),
     px(
       'spines',
       'body',
@@ -359,9 +359,9 @@ const clackstar = form({
       'body',
       4,
       ...abdomen([
-        [-86, -62, 14, 15],
-        [-70, -70, 18, 19],
-        [-50, -76, 21, 22],
+        [-88, -74, 14, 15],
+        [-70, -76, 18, 19],
+        [-50, -78, 21, 22],
         [-26, -80, 24, 25],
       ]),
     ),
@@ -441,7 +441,7 @@ const clackstar = form({
   dx: -2,
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'a ring-banded steel snapping claw with a star-flash at its tip',
+  hook: 'a bigger ring-banded steel snapping claw half raised, a star-flash at its tip and steel thorns along its back',
 });
 
 const clacknova = form({

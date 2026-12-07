@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['poison', 'ice'],
-      change: 'six plates in a low wave, the head raised; the icicle spines grow long',
+      change:
+        'seven plates: the rear four walk on the ground while the front third curves up off it, holding the head high; the icicle spines grow long',
       anatomy: ['legs', 'jaws'],
     },
     {

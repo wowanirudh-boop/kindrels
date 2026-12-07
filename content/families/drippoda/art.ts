@@ -218,7 +218,10 @@ const drippoda = form({
   dy: -2,
 });
 
-/** Stage 2: six plates in a low wave, the front plates lifting the head; the spines grow long. */
+/**
+ * Stage 2: seven plates; the rear four walk on the ground while the front third curves up off it,
+ * holding the head high; the spines grow long.
+ */
 const driprime = form({
   id: 'driprime',
   family,
@@ -229,18 +232,19 @@ const driprime = form({
   pieces: centipede(
     [
       [-104, -40, 14, 12],
-      [-78, -48, 17, 15],
-      [-50, -50, 19, 17],
-      [-22, -44, 20, 18],
-      [6, -42, 21, 19],
-      [32, -52, 21, 19],
+      [-80, -44, 17, 15],
+      [-54, -46, 19, 17],
+      [-28, -44, 20, 18],
+      [-4, -50, 21, 19],
+      [14, -74, 21, 19],
+      [22, -104, 20, 18],
     ],
-    44,
+    40,
     0.3,
     {
-      at: [62, -92],
+      at: [44, -134],
       r: 28,
-      rot: -22,
+      rot: -30,
       ant: [],
       icy: false,
       hooks: 2,
@@ -250,20 +254,19 @@ const driprime = form({
   eyes: {
     style: 'bead',
     at: [
-      [64, -105],
-      [83, -109],
+      [44, -148],
+      [62, -154],
     ],
-    size: 23,
+    size: 24,
   },
-  head: [62, -92],
-  mouth: [88, -72],
+  head: [44, -134],
+  mouth: [72, -116],
   center: [-30, -46],
   motion: motion('slither', 'strike', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'long icicle spines on frost-rimmed deep jade plates, the head raised',
+  hook: 'long icicle spines on frost-rimmed deep jade plates, the front third curved up and the head held high',
   batch: 'p03',
-  k: 0.9,
-  dx: 12,
+  dx: 20,
 });
 
 /**
