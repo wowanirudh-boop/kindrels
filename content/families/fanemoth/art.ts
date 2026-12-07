@@ -3,6 +3,7 @@ import {
   ca,
   ci,
   form,
+  glowRim,
   jointLeg,
   lf,
   lw,
@@ -11,8 +12,10 @@ import {
   pa,
   pc,
   po,
+  prismFacets,
   provenance,
   px,
+  rayFrill,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -100,6 +103,7 @@ const fanemoth = form({
         'M6 -100C-50 -106 -96 -90 -88 -60C-82 -42 -62 -40 -48 -48C-58 -30 -70 -18 -64 -2C-46 -12 -34 -36 -24 -58C-12 -72 0 -82 6 -100Z',
       ),
       mk(ci('accent', -56, -76, 15)),
+      ...prismFacets('second', [[-40, -88], [-74, -72]], 20, -20),
       lw('M2 -96Q-30 -84 -52 -60', 0.7),
       lw('M2 -94Q-40 -98 -74 -84', 0.7),
     ),
@@ -115,7 +119,17 @@ const fanemoth = form({
       ci('base', 20, -112, 24),
       sub(tuft('second', [20, -136], [50, -100], 5, 50), 0.45),
     ),
-    px('head', 'head', 5, fur, ci('base', 46, -128, 21)),
+    // Light: a warm-white ray frill fanned behind the head, as a sunburst ruff of scales.
+    px('frill', 'head', 4, { surface: 'gel' }, rayFrill('second', [42, -126], 20, 60, 70, 250, 6)),
+    px(
+      'head',
+      'head',
+      5,
+      fur,
+      ci('base', 46, -128, 21),
+      // Light: the head's upper edge catches the light.
+      glowRim('second', 46, -128, 21, 21, 7, 190, 320),
+    ),
     px(
       'wing',
       'wingN',

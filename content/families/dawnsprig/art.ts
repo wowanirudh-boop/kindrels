@@ -76,6 +76,40 @@ const head = (x: number, y: number, r: number, bill: number) => [
   lw(`M${rd(x + r * 0.75)} ${rd(y + r * 0.32)}L${rd(x + r * 0.6 + bill * 0.8)} ${rd(y + r * 0.44)}`, 0.7),
 ];
 
+/** A tucked stilt leg for a crouching chick: the heel folded low, tarsus forward to the toes. */
+const crouchLeg = (hip: XY, heel: XY, foot: XY, r: number, thigh = true) => leg(hip, heel, foot, r, thigh);
+
+/**
+ * A lifted dance leg: the tibia swung forward to a raised heel, the tarsus hanging back down and
+ * the three toes curled under (no ground contact).
+ */
+const liftLeg = (hip: XY, heel: XY, foot: XY, r: number) => [
+  el('base', hip[0], hip[1] - 4, r * 2.1, r * 2.6, -20),
+  ca('second', hip[0], hip[1], heel[0], heel[1], r, r),
+  sub(ca('second', heel[0], heel[1], foot[0], foot[1], r, r * 0.9), 0.45),
+  sub(lf('second', foot[0] - 2, foot[1], foot[0] + 22, foot[1] + 12, 12, 4), 0.45),
+  sub(lf('second', foot[0], foot[1], foot[0] + 6, foot[1] + 24, 12, -3), 0.45),
+];
+
+/**
+ * A display wing thrown open and raised up and back: a broad white wing from the shoulder, its
+ * trailing edge scalloped into secondaries, and green rice-leaf primaries fanning from the wrist.
+ * `sh` is the shoulder; the wing is drawn for a shoulder at the origin and shifted there.
+ */
+const spreadWing = (sh: XY, f = 1, prim = 4) => {
+  const P = (x: number, y: number) => `${rd(sh[0] + x * f)} ${rd(sh[1] + y * f)}`;
+  const wr: XY = [rd(sh[0] - 50 * f), rd(sh[1] - 64 * f)];
+  return [
+    ...feathers('accent', wr, -176, -138, prim, 62 * f, 20, { shrink: 0.2, bend: -4 }),
+    pa(
+      'base',
+      `M${P(0, 0)}Q${P(-12, -52)} ${P(-44, -66)}Q${P(-74, -78)} ${P(-104, -72)}L${P(-92, -58)}L${P(-104, -44)}L${P(-88, -36)}L${P(-96, -20)}L${P(-78, -18)}L${P(-80, -2)}L${P(-60, -4)}L${P(-56, 10)}Q${P(-28, 14)} ${P(0, 0)}Z`,
+    ),
+    lw(`M${P(-8, -6)}Q${P(-30, -40)} ${P(-70, -50)}`, 0.6),
+    lw(`M${P(-30, 4)}Q${P(-48, -14)} ${P(-80, -22)}`, 0.5),
+  ];
+};
+
 const dawnsprig = form({
   id: 'dawnsprig',
   family,
@@ -83,26 +117,26 @@ const dawnsprig = form({
   cls: 's',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([-26, -92], [-38, -52], [-30, -8], 6.2, false)),
+    pc('legsF', 'legFF', 1, ...crouchLeg([-22, -66], [-36, -36], [-24, -8], 6.4, false)),
     px(
       'tail',
       'tail1',
       2,
       leafy,
-      ...blade([-60, -132], [-118, -150], 22, -6),
-      ...blade([-60, -126], [-116, -108], 22, 6, true),
-      ...blade([-56, -122], [-98, -80], 20, 6, true),
+      ...blade([-62, -106], [-104, -120], 18, -6),
+      ...blade([-60, -98], [-100, -84], 18, 6, true),
     ),
     px(
       'body',
       'body',
       3,
       { ...plume, belly: { fill: 'base', depth: 0.3 } },
-      el('base', -12, -128, 56, 40, -10),
-      sub(tuft('base', [10, -96], [16, -76], 3, 26), 0.45),
+      el('base', -8, -100, 60, 48, -6),
+      sub(tuft('base', [18, -70], [22, -54], 3, 26), 0.45),
+      sub(tuft('base', [-60, -96], [-78, -80], 3, 22), 0.45),
     ),
-    pc('legs', 'legFN', 4, ...leg([-4, -94], [-14, -54], [0, -8], 6.4)),
-    px('wing', 'wingN', 5, plume, ...wing([14, -142], [-74, -112], 34)),
+    pc('legs', 'legFN', 4, ...crouchLeg([2, -66], [-10, -36], [6, -8], 6.6)),
+    px('wing', 'wingN', 5, plume, ...wing([16, -118], [-70, -96], 36)),
     px(
       'neck',
       'head',
@@ -111,10 +145,9 @@ const dawnsprig = form({
       pa(
         'base',
         tube([
-          [12, -132, 18],
-          [28, -150, 16],
-          [40, -172, 14],
-          [40, -192, 15],
+          [18, -116, 22],
+          [32, -132, 20],
+          [44, -146, 20],
         ]),
       ),
     ),
@@ -123,27 +156,27 @@ const dawnsprig = form({
       'crest',
       7,
       { ...leafy, role: 'hook' },
-      ...blade([36, -214], [6, -252], 22, -6),
-      ...blade([40, -214], [68, -254], 22, 6),
-      ...blade([34, -212], [-6, -230], 16, -4, true),
+      ...blade([44, -178], [24, -212], 18, -5),
+      ...blade([50, -178], [72, -210], 18, 5),
+      ...blade([40, -176], [12, -190], 14, -3, true),
     ),
-    px('head', 'head', 8, plume, ...head(46, -200, 26, 46)),
+    px('head', 'head', 8, plume, ...head(52, -152, 31, 34)),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [47, -206],
-      [62, -207],
+      [54, -158],
+      [70, -159],
     ],
-    size: 21,
+    size: 24,
   },
-  head: [46, -200],
-  mouth: [100, -190],
-  center: [-12, -128],
+  head: [52, -152],
+  mouth: [92, -142],
+  center: [-8, -100],
   motion: motion('bob', 'strike', 0.45, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a young crane with a crest of green rice-seedling blades behind its red crown',
-  k: 0.9,
+  hook: 'a downy crane chick, neck tucked, with a crest of green rice-seedling blades behind its red crown',
+  k: 1,
   batch: 'p03',
 });
 
@@ -163,14 +196,15 @@ const dawnstilt = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([-32, -138], [-46, -78], [-34, -8], 6.8, false)),
+    px('wingF', 'wingF', 1, leafy, ...spreadWing([8, -142], 0.95, 3)),
+    pc('legsF', 'legFF', 1, ...leg([-22, -110], [-34, -58], [-20, -8], 6, false)),
     px(
       'tail',
       'tail1',
       2,
       leafy,
-      ...ear([-68, -160], [-124, -150], 20, -10, [-134, -118]),
-      ...ear([-66, -152], [-112, -104], 20, 8, [-114, -72]),
+      ...feathers('base', [-56, -114], 150, 184, 3, 46, 22, { bend: 4 }),
+      ...ear([-58, -122], [-98, -132], 14, -8, [-112, -112]),
     ),
     px(
       'neck',
@@ -180,11 +214,11 @@ const dawnstilt = form({
       pa(
         'base',
         tube([
-          [-2, -168, 17],
-          [22, -186, 14],
-          [38, -210, 11],
-          [30, -236, 11],
-          [42, -252, 13],
+          [6, -126, 14],
+          [20, -150, 10],
+          [26, -174, 9],
+          [22, -192, 9],
+          [28, -204, 10],
         ]),
       ),
     ),
@@ -193,46 +227,35 @@ const dawnstilt = form({
       'body',
       3,
       plume,
-      el('base', -20, -160, 62, 37, -14),
-      sub(tuft('base', [-2, -132], [4, -112], 3, 24), 0.45),
+      el('base', -16, -118, 46, 30, -22),
+      sub(tuft('base', [6, -102], [14, -84], 3, 22), 0.45),
     ),
-    pc('legs', 'legFN', 4, ...leg([-8, -140], [-20, -80], [-2, -8], 6.8)),
-    px(
-      'wing',
-      'wingN',
-      5,
-      { ...leafy, role: 'feature' },
-      lf('base', 8, -174, -70, -142, 36, -6),
-      ...feathers('accent', [-24, -160], 166, 182, 4, 70, 18, { shrink: 0.2 }),
-      sub(lf('accent', 2, -168, -54, -148, 20, -4), 0.45),
-    ),
+    pc('legs', 'legFN', 4, ...liftLeg([-6, -106], [26, -80], [14, -48], 6)),
+    px('wing', 'wingN', 5, { ...leafy, role: 'feature' }, ...spreadWing([-4, -124])),
     px(
       'crest',
       'crest',
       7,
       { ...leafy, role: 'hook' },
-      ...ear([38, -272], [-34, -284], 18, -16, [-56, -258]),
-      ...ear([42, -276], [-12, -298], 18, -14, [-38, -284]),
-      ...blade([48, -276], [66, -298], 16, 4, true),
+      ...ear([26, -220], [-16, -232], 14, -10, [-34, -216]),
+      ...ear([30, -222], [4, -238], 14, -8, [-12, -232]),
     ),
-    px('head', 'head', 8, plume, ...head(50, -256, 25, 54)),
+    px('head', 'head', 8, plume, ...head(34, -206, 19, 46), sub(el('extra', 30, -219, 15, 8, -8), 0.45)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [51, -263],
-      [66, -264],
+      [35, -211],
+      [48, -212],
     ],
-    size: 24,
+    size: 21,
   },
-  head: [50, -256],
-  mouth: [110, -244],
-  center: [-20, -160],
+  head: [34, -206],
+  mouth: [82, -196],
+  center: [-16, -118],
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a tall crane trailing sweeping rice-ear plumes from its crown, with green layered wing panels',
-  k: 0.78,
-  dx: 10,
+  hook: 'a tall dancing crane, one leg raised and its leaf-feathered wings thrown open, rice-ear plumes trailing from its red crown',
   batch: 'p03',
 });
 

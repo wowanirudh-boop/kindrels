@@ -4,6 +4,8 @@ import {
   el,
   feathers,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   ln,
   lw,
@@ -15,6 +17,7 @@ import {
   sub,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'cloakit';
@@ -91,6 +94,13 @@ const cloakit = form({
   pieces: [
     pc('legsF', 'legFF', 1, ...ghostLeg([-24, -76], [-22, -54], [-62, -22], 12, false)),
     pc('tail', 'tail1', 2, ...feathers('base', [-56, -116], 168, 196, 3, 36, 18)),
+    pc(
+      'wisp',
+      'body',
+      2,
+      wispTrail('base', [-60, -104], [36, -96], 92, { angle: 104, lobes: 3, curl: 0.8 }),
+      hemBand('second', -120, 60, -30, 60, { n: 3, h: 7 }),
+    ),
     px(
       'body',
       'body',
@@ -119,15 +129,15 @@ const cloakit = form({
     ),
     px('bill', 'jaw', 8, { surface: 'glossy' }, ...bill(78, -156, 44, 14)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'gentle',
     at: [
       [56, -166],
       [76, -168],
     ],
     size: 24,
-    iris: 'accent',
-  },
+    iris: 'second',
+  }),
   head: [44, -158],
   mouth: [118, -150],
   center: [-8, -106],
@@ -147,6 +157,13 @@ const cloakwade = form({
   pieces: [
     pc('legsF', 'legFF', 1, ...ghostLeg([-28, -100], [-24, -72], [-68, -34], 14, false)),
     pc('tail', 'tail1', 2, ...feathers('base', [-62, -118], 165, 192, 3, 40, 18)),
+    pc(
+      'wisp',
+      'tail1',
+      2,
+      wispTrail('base', [-50, -116], [16, -74], 92, { angle: 162, lobes: 3, curl: 0.7 }),
+      hemBand('second', -170, 30, -64, 70, { n: 3, h: 8 }),
+    ),
     px(
       'body',
       'body',
@@ -185,15 +202,15 @@ const cloakwade = form({
     ),
     px('bill', 'jaw', 8, { surface: 'glossy' }, ...bill(72, -214, 70, 13)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'gentle',
     at: [
       [60, -220],
       [75, -221],
     ],
     size: 22,
-    iris: 'accent',
-  },
+    iris: 'second',
+  }),
   head: [56, -214],
   mouth: [138, -206],
   center: [-8, -124],
@@ -215,6 +232,13 @@ const cloakwraith = form({
   pieces: [
     pc('legsF', 'legFF', 1, ...ghostLeg([-14, -98], [-12, -74], [-50, -36], 14, false)),
     pc('tail', 'tail1', 2, ...feathers('base', [-36, -100], 140, 160, 2, 40, 18)),
+    pc(
+      'wisp',
+      'body',
+      2,
+      wispTrail('base', [-40, -126], [50, -112], 118, { angle: 108, lobes: 4, curl: 0.8 }),
+      hemBand('second', -130, 80, -34, 80, { n: 4, h: 8 }),
+    ),
     px(
       'body',
       'body',
@@ -260,15 +284,15 @@ const cloakwraith = form({
     ),
     px('bill', 'jaw', 9, { surface: 'glossy' }, ...bill(66, -236, 70, 13)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'gentle',
     at: [
       [55, -241],
       [70, -242],
     ],
     size: 21,
-    iris: 'accent',
-  },
+    iris: 'second',
+  }),
   head: [50, -234],
   mouth: [132, -228],
   center: [0, -134],

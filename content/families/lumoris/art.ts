@@ -4,6 +4,7 @@ import {
   ci,
   el,
   form,
+  glowRim,
   limb,
   lw,
   mk,
@@ -14,6 +15,7 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
   tuft,
@@ -111,6 +113,7 @@ const lumoris = form({
       'crest',
       1,
       { role: 'hook', surface: 'matte' },
+      rayFrill('accent', [22, -136], 50, 100, 150, 330, 6),
       ruff('accent', 22, -136, 46, 78, 5, 110, 290),
       ...locks('accent', 22, -136, 30, 30, 6, 100, 300),
     ),
@@ -121,6 +124,7 @@ const lumoris = form({
       3,
       { surface: 'fur', belly: { fill: 'accent', depth: 0.32 } },
       el('base', -4, -64, 46, 52, -8),
+      glowRim('accent', -4, -64, 46, 52, 11, 200, 320),
     ),
     pc(
       'legs',
@@ -154,6 +158,7 @@ const lumoris = form({
         [10, -142],
         [42, -144],
       ]),
+      glowRim('accent', 22, -136, 41, 41, 9, 215, 300),
     ),
   ],
   eyes: {
@@ -189,6 +194,7 @@ const solmoris = form({
       'crest',
       1,
       { role: 'hook', surface: 'matte' },
+      rayFrill('accent', [80, -156], 50, 118, 130, 350, 8),
       ruff('accent', 80, -156, 46, 92, 7, 90, 330),
       ...locks('accent', 80, -156, 28, 34, 7, 90, 330),
       ...locks('extra', 80, -156, 34, 24, 5, 120, 300).map((q) => sub(q, 0.4)),
@@ -247,6 +253,7 @@ const solmoris = form({
       3,
       { surface: 'fur', belly: { fill: 'accent', depth: 0.28 } },
       el('base', -10, -106, 70, 40, -14),
+      glowRim('accent', -10, -106, 70, 40, 12, 195, 335),
     ),
     pc(
       'legs',
@@ -288,6 +295,7 @@ const solmoris = form({
         [72, -162],
         [100, -164],
       ]),
+      glowRim('accent', 80, -156, 36, 36, 9, 215, 300),
     ),
   ],
   eyes: {

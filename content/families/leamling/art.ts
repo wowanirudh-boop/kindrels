@@ -3,6 +3,7 @@ import {
   ci,
   el,
   form,
+  glowRim,
   lf,
   limb,
   ln,
@@ -12,6 +13,8 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
+  rayMarks,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -121,6 +124,7 @@ const leamling = form({
       3,
       { ...scales, belly: { fill: 'second', depth: 0.35 } },
       el('base', -12, -76, 58, 44),
+      glowRim('accent', -12, -76, 58, 44, 11, 215, 335),
       lw('M-46 -100Q-36 -108 -24 -102', 0.7),
       lw('M-20 -110Q-8 -118 4 -110', 0.7),
     ),
@@ -131,6 +135,14 @@ const leamling = form({
       scales,
       ...leg([32, -68], [22, -40], [38, -12], 15, 11),
       ...leg([-38, -66], [-18, -38], [-34, -12], 20, 11),
+    ),
+    px(
+      'frill',
+      'head',
+      5,
+      { surface: 'glossy', role: 'feature' },
+      rayFrill('accent', [34, -150], 30, 74, 195, 335, 5),
+      sub(rayFrill('second', [34, -150], 26, 46, 200, 330, 5), 0.35),
     ),
     px('lantern', 'jaw', 5, { surface: 'gel', role: 'hook' }, ...lantern(46, -96, 22)),
     px('head', 'head', 6, scales, ...head(52, -144, 38)),
@@ -148,6 +160,7 @@ const leamling = form({
           [-56, -112],
         ],
       ),
+      ...rayMarks('accent', [-6, -98], 8, 64, 208, 258, 3, 12),
     ),
   ],
   eyes: {
@@ -222,6 +235,7 @@ const leamdrake = form({
       3,
       { ...scales, belly: { fill: 'second', depth: 0.35 } },
       el('base', -34, -112, 72, 44, -26),
+      glowRim('accent', -34, -112, 72, 44, 12, 200, 330),
       pa(
         'base',
         tube([
@@ -241,6 +255,14 @@ const leamdrake = form({
       scales,
       ...leg([20, -124], [50, -108], [46, -78], 15, 12),
       ...leg([-58, -92], [-34, -54], [-56, -12], 24, 13),
+    ),
+    px(
+      'frill',
+      'head',
+      5,
+      { surface: 'glossy', role: 'feature' },
+      rayFrill('accent', [62, -262], 28, 106, 180, 335, 7),
+      sub(rayFrill('second', [62, -262], 24, 56, 185, 330, 7), 0.35),
     ),
     px('lantern', 'jaw', 5, { surface: 'gel', role: 'hook' }, ...lantern(52, -190, 28)),
     px(
@@ -269,6 +291,7 @@ const leamdrake = form({
           [-100, -148],
         ],
       ),
+      ...rayMarks('accent', [-28, -140], 10, 130, 200, 262, 4, 18),
     ),
   ],
   eyes: {

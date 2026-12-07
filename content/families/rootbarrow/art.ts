@@ -2,6 +2,7 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   el,
   form,
+  hemBand,
   limb,
   ln,
   lw,
@@ -12,6 +13,8 @@ import {
   provenance,
   px,
   rr,
+  spadeClaws,
+  strata,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -65,9 +68,6 @@ function root(x: number, y: number, len: number, sway: number, w = 15) {
   return sub(po('second', ...L, ...tip, ...R), 0.45);
 }
 
-/** Root hairs on the mound above a root: a small fork of fibres. */
-const hairs = (x: number, y: number) =>
-  lw(`M${x - 12} ${y - 16}L${x} ${y - 6}L${x + 10} ${y - 18}M${x} ${y - 6}L${x + 2} ${y - 20}`, 0.6);
 
 const rootbarrow = form({
   id: 'rootbarrow',
@@ -94,8 +94,8 @@ const rootbarrow = form({
         'base',
         'M-118 -82C-120 -124 -84 -150 -30 -152C22 -154 62 -140 84 -112L86 -60C60 -34 0 -28 -60 -32C-96 -36 -116 -54 -118 -82Z',
       ),
-      sub(tuft('base', [-70, -34], [-72, -12], 4, 46), 0.45),
-      sub(tuft('base', [-10, -32], [-8, -10], 4, 44), 0.45),
+      // Terra cue: the shag is caked with soil along the belly, a jagged crust.
+      hemBand('second', -122, 90, -62, 40, { n: 7, h: 12, jag: true }),
       lw('M-96 -96Q-86 -88 -76 -96', 0.6),
       lw('M-40 -62Q-30 -54 -20 -62', 0.6),
       lw('M16 -70Q26 -62 36 -70', 0.6),
@@ -118,9 +118,8 @@ const rootbarrow = form({
       root(-48, -132, 52, 12),
       root(-6, -130, 40, -10),
       root(40, -124, 46, 12),
-      hairs(-96, -124),
-      hairs(-48, -132),
-      hairs(40, -124),
+      // Terra cue: a pale clay stratum through the earth barrow.
+      ...strata('extra', -120, 64, [-164], 12, 5),
     ),
     pc(
       'legs',
@@ -128,6 +127,8 @@ const rootbarrow = form({
       4,
       ...leg([54, -76], [64, -44], [60, -14], 27),
       ...leg([-62, -74], [-72, -42], [-62, -14], 30),
+      // Terra cue: broad digging claws on the fore paw.
+      ...spadeClaws('extra', [100, -14], 30, { n: 2, angle: 10 }),
     ),
     px(
       'head',

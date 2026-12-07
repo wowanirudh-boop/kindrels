@@ -44,8 +44,8 @@ function sail(sh: XY, elb: XY, wr: XY, tips: XY[], back: XY, dyed: number[] = []
     pa('base', `${d}Z`),
     ...dyed.map((i) => mk(po('extra', ...wr, ...(all[i] as XY), ...(all[i + 1] as XY)))),
     ...tips.map((t) => sub(ca('second', wr[0], wr[1], t[0], t[1], strut, strut), 0.45)),
-    ca('base', sh[0], sh[1], elb[0], elb[1], 11, 9),
-    sub(ca('base', elb[0], elb[1], wr[0], wr[1], 9, 7.5), 0.45),
+    ca('base', sh[0], sh[1], elb[0], elb[1], strut * 1.45, strut * 1.2),
+    sub(ca('base', elb[0], elb[1], wr[0], wr[1], strut * 1.2, strut), 0.45),
     ...claws('extra', [wr], 13, -50, 0.3),
   ];
 }
@@ -54,7 +54,7 @@ function sail(sh: XY, elb: XY, wr: XY, tips: XY[], back: XY, dyed: number[] = []
  * A tasselled vane at the tail tip (x, y), pointing along (ux, uy): a gold diamond vane (two lobes
  * when forked) and two tassels hanging from its root.
  */
-const tassel = (x: number, y: number, s: number, ux: number, uy: number, fork = false) => {
+const tassel = (x: number, y: number, s: number, ux: number, uy: number, fork = false, tw = s * 0.42) => {
   const at = (l: number, o: number): XY => [Math.round(x + ux * l - uy * o), Math.round(y + uy * l + ux * o)];
   const vane = fork
     ? [
@@ -64,16 +64,16 @@ const tassel = (x: number, y: number, s: number, ux: number, uy: number, fork = 
     : [sub(lf('accent', x, y, ...at(s * 1.25, 0), s * 0.8, 0), 0.45)];
   return [
     ...vane,
-    sub(lf('accent', ...at(s * 0.1, 3), x - s * 0.5, y + s * 0.95, s * 0.42, -3), 0.45),
-    sub(lf('accent', ...at(s * 0.1, -3), x - s * 0.95, y + s * 0.6, s * 0.42, -3), 0.45),
+    sub(lf('accent', ...at(s * 0.1, 3), x - s * 0.5, y + s * 0.95, tw, -3), 0.45),
+    sub(lf('accent', ...at(s * 0.1, -3), x - s * 0.95, y + s * 0.6, tw, -3), 0.45),
     lw(`M${x} ${y}L${P(at(s * (fork ? 0.5 : 0.95), 0))}`, 0.6),
   ];
 };
 
 /** Swept-back gold horns from the back of the skull, with a growth ring. */
-const horns = (x: number, y: number, s: number) => [
-  lf('accent', x, y, x - s, y - s * 0.55, s * 0.32, -5),
-  lf('accent', x + s * 0.25, y + 2, x - s * 0.6, y - s * 0.75, s * 0.34, -4),
+const horns = (x: number, y: number, s: number, w = s * 0.32) => [
+  lf('accent', x, y, x - s, y - s * 0.55, w, -5),
+  lf('accent', x + s * 0.25, y + 2, x - s * 0.6, y - s * 0.75, w * 1.06, -4),
   lw(`M${x - s * 0.35} ${y - s * 0.12}L${x - s * 0.28} ${y - s * 0.3}`, 0.6),
 ];
 
@@ -84,7 +84,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
     knee,
     ankle,
     thigh: t,
-    shin: Math.max(10, t * 0.62),
+    shin: Math.max(12, t * 0.62),
     fill: 'base',
     foot: 'paw',
     toes: near ? 3 : 0,
@@ -95,7 +95,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
 const head = (x: number, y: number, s: number) => [
   el('base', x, y, s, s * 0.66, -8),
   sub(el('base', x + s * 0.8, y + s * 0.12, s * 0.62, s * 0.34, -6), 0.5),
-  sub(el('second', x + s * 0.55, y + s * 0.42, s * 0.7, s * 0.2, -4), 0.45),
+  sub(el('second', x + s * 0.55, y + s * 0.42, s * 0.7, s * 0.23, -4), 0.45),
   ln(`M${x + s * 1.3} ${y + s * 0.2}Q${x + s * 0.7} ${y + s * 0.42} ${x + s * 0.1} ${y + s * 0.34}`),
   lw(`M${x + s * 1.18} ${y - s * 0.12}L${x + s * 1.26} ${y - s * 0.05}`, 0.7),
 ];
@@ -104,6 +104,26 @@ const head = (x: number, y: number, s: number) => [
 const neck = (pts: [number, number, number][]) =>
   px('neck', 'body', 7, { belly: { fill: 'second', depth: 0.4 } }, pa('base', tube(pts)));
 
+/** A raised foreleg (rearing): upper arm, forearm and a clawed paw reaching forward. */
+const arm = (sh: XY, elb: XY, wr: XY, r: number, near = true) => [
+  ca('base', sh[0], sh[1], elb[0], elb[1], r, r * 0.85),
+  sub(ca('base', elb[0], elb[1], wr[0], wr[1], r * 0.85, r * 0.75), 0.45),
+  sub(el('base', wr[0] + r * 0.4, wr[1] - r * 0.2, r * 1.05, r * 0.85, -30), 0.5),
+  ...(near
+    ? claws(
+        'extra',
+        [
+          [wr[0] + r * 1.1, wr[1] - r * 0.7],
+          [wr[0] + r * 1.3, wr[1] + r * 0.1],
+        ],
+        r * 1.1,
+        30,
+        0.35,
+      )
+    : []),
+];
+
+/** Stage 1: a young drake crouched low on short legs, big head, sails half-raised and swept back. */
 const draftkite = form({
   id: 'draftkite',
   family,
@@ -117,24 +137,24 @@ const draftkite = form({
       'wingF',
       1,
       ...sail(
-        [0, -118],
-        [22, -172],
-        [0, -234],
+        [-6, -98],
+        [-6, -142],
+        [-26, -178],
         [
-          [-56, -248],
-          [-100, -214],
+          [-70, -200],
+          [-112, -186],
         ],
-        [-50, -124],
+        [-44, -100],
         [],
-        6,
+        8,
       ).slice(0, -1),
     ),
     pc(
       'legsF',
       'legFF',
       2,
-      ...leg([30, -88], [24, -54], [38, -16], 16, false),
-      ...leg([-54, -88], [-34, -54], [-60, -16], 18, false),
+      ...leg([28, -66], [32, -40], [42, -14], 16, false),
+      ...leg([-58, -70], [-30, -42], [-56, -14], 19, false),
     ),
     px(
       'tail',
@@ -144,29 +164,29 @@ const draftkite = form({
       pa(
         'base',
         tube([
-          [-56, -92, 18],
-          [-96, -64, 13],
-          [-124, -74, 9],
-          [-130, -104, 7],
-          [-124, -128, 6.5],
+          [-60, -74, 18],
+          [-94, -48, 13],
+          [-126, -40, 10],
+          [-152, -50, 8],
+          [-162, -72, 7.5],
         ]),
       ),
     ),
-    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-124, -130, 30, 0.2, -1)),
+    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-162, -76, 30, -0.15, -1, false, 14)),
     px(
       'body',
       'body',
       4,
       { belly: { fill: 'second', depth: 0.38 } },
-      el('base', -10, -96, 62, 34, -6),
-      sub(el('base', -50, -88, 26, 26, 20), 0.5),
+      el('base', -10, -72, 58, 32, -4),
+      sub(el('base', -46, -66, 26, 26, 20), 0.5),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...leg([40, -86], [34, -52], [50, -16], 16),
-      ...leg([-42, -88], [-20, -52], [-46, -16], 19),
+      ...leg([38, -62], [44, -38], [56, -14], 16),
+      ...leg([-44, -68], [-14, -42], [-40, -14], 21),
     ),
     px(
       'wing',
@@ -174,48 +194,48 @@ const draftkite = form({
       6,
       { role: 'hook' },
       ...sail(
-        [12, -114],
-        [38, -170],
-        [14, -234],
+        [4, -94],
+        [-12, -138],
+        [-40, -168],
         [
-          [-40, -248],
-          [-90, -220],
-          [-118, -170],
-          [-110, -122],
+          [-92, -184],
+          [-138, -160],
+          [-158, -118],
         ],
-        [-56, -118],
+        [-62, -94],
         [1],
-        6,
+        8,
       ),
     ),
     neck([
-      [20, -104, 22],
-      [52, -134, 15],
-      [76, -166, 13],
+      [24, -80, 22],
+      [50, -98, 17],
+      [66, -116, 15],
     ]),
-    pc('horns', 'earN', 8, ...horns(84, -188, 38)),
-    pc('head', 'head', 9, ...head(92, -176, 30)),
+    pc('horns', 'earN', 8, ...horns(78, -138, 38, 14)),
+    pc('head', 'head', 9, ...head(86, -126, 34)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [94, -182],
-      [110, -183],
+      [88, -133],
+      [106, -134],
     ],
-    size: 22,
+    size: 27,
     iris: 'accent',
   },
-  head: [94, -176],
-  mouth: [126, -166],
-  center: [-12, -100],
-  k: 0.835,
-  dx: 6,
+  head: [88, -126],
+  mouth: [126, -114],
+  center: [-10, -74],
+  k: 0.73,
+  dx: 12,
   motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
   hook: 'raised crimson kite-sail wings: taut panels on long cream finger-struts, one panel dyed wine',
   batch: 'p03',
 });
 
+/** Stage 2: reared up on its hind legs, forelegs clawing, neck high and both sails spread wide. */
 const draftwyrm = form({
   id: 'draftwyrm',
   family,
@@ -229,22 +249,24 @@ const draftwyrm = form({
       'wingF',
       1,
       ...sail(
-        [2, -138],
-        [28, -198],
-        [2, -272],
+        [10, -224],
+        [24, -284],
+        [10, -346],
         [
-          [-60, -290],
-          [-110, -252],
+          [-14, -380],
+          [-58, -388],
         ],
-        [-50, -144],
+        [-20, -238],
+        [],
+        9,
       ).slice(0, -1),
     ),
     pc(
       'legsF',
       'legFF',
       2,
-      ...leg([36, -100], [28, -60], [44, -16], 19, false),
-      ...leg([-64, -100], [-40, -60], [-70, -16], 21, false),
+      ...leg([-46, -108], [-12, -66], [-46, -16], 24, false),
+      ...arm([22, -206], [54, -196], [72, -226], 14, false),
     ),
     px(
       'tail',
@@ -254,29 +276,31 @@ const draftwyrm = form({
       pa(
         'base',
         tube([
-          [-66, -106, 24],
-          [-106, -80, 16],
-          [-138, -92, 11],
-          [-150, -126, 9],
-          [-146, -156, 8],
+          [-48, -100, 26],
+          [-88, -50, 19],
+          [-128, -28, 14],
+          [-162, -38, 11],
+          [-176, -66, 9],
+          [-174, -92, 8.5],
         ]),
       ),
     ),
-    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-146, -158, 34, -0.05, -1, true)),
+    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-174, -94, 36, 0.05, -1, true, 17)),
     pc(
       'sail2',
       'tail1',
       4,
       ...sail(
-        [-60, -116],
-        [-70, -126],
-        [-84, -134],
+        [-48, -126],
+        [-60, -138],
+        [-78, -150],
         [
-          [-140, -134],
-          [-136, -94],
+          [-132, -168],
+          [-142, -122],
         ],
-        [-96, -104],
+        [-92, -110],
         [0],
+        9,
       ).slice(0, 4),
     ),
     px(
@@ -284,16 +308,16 @@ const draftwyrm = form({
       'body',
       5,
       { belly: { fill: 'second', depth: 0.38 } },
-      el('base', -14, -112, 74, 42, -10),
-      sub(el('base', -62, -102, 32, 30, 20), 0.5),
-      sub(el('base', 36, -122, 26, 26, -20), 0.5),
+      el('base', -8, -152, 84, 46, -58),
+      sub(el('base', -34, -106, 36, 34, 20), 0.5),
+      sub(el('base', 22, -204, 30, 30, -20), 0.5),
     ),
     pc(
       'legs',
       'legFN',
       6,
-      ...leg([48, -100], [40, -60], [58, -16], 19),
-      ...leg([-50, -102], [-24, -60], [-54, -16], 22),
+      ...leg([-28, -112], [10, -70], [-16, -16], 27),
+      ...arm([32, -194], [66, -176], [88, -202], 15),
     ),
     px(
       'wing',
@@ -301,45 +325,46 @@ const draftwyrm = form({
       7,
       { role: 'hook' },
       ...sail(
-        [16, -134],
-        [44, -196],
-        [18, -270],
+        [-6, -212],
+        [-44, -262],
+        [-76, -318],
         [
-          [-44, -286],
-          [-100, -254],
-          [-130, -196],
-          [-120, -150],
+          [-118, -356],
+          [-186, -338],
+          [-230, -282],
+          [-236, -214],
         ],
-        [-56, -140],
-        [1],
+        [-62, -172],
+        [2],
+        9,
       ),
     ),
     neck([
-      [30, -122, 28],
-      [58, -170, 19],
-      [74, -214, 16],
-      [86, -234, 15],
+      [20, -206, 30],
+      [36, -250, 22],
+      [44, -288, 18],
+      [58, -314, 16],
     ]),
-    pc('horns', 'earN', 8, ...horns(96, -256, 44)),
-    pc('head', 'head', 9, ...head(104, -242, 35)),
+    pc('horns', 'earN', 8, ...horns(70, -338, 48, 17)),
+    pc('head', 'head', 9, ...head(78, -324, 40)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [106, -249],
-      [124, -250],
+      [80, -332],
+      [100, -333],
     ],
-    size: 25,
+    size: 31,
     iris: 'accent',
   },
-  head: [106, -242],
-  mouth: [142, -230],
-  center: [-14, -116],
-  k: 0.72,
-  dx: 8,
+  head: [80, -324],
+  mouth: [122, -310],
+  center: [-8, -152],
+  k: 0.6,
+  dx: 38,
   motion: motion('breathe', 'swoop', 0.3, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'tall layered kite sails on long struts, a small hind sail at the hips, and a forked tasselled vane',
+  hook: 'reared up with tall kite sails spread on long struts, a small hind sail at the hips, and a forked tasselled vane',
   batch: 'p03',
 });
 

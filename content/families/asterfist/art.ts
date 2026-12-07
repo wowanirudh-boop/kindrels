@@ -9,10 +9,12 @@ import {
   motion,
   pa,
   provenance,
+  scarBrow,
   px,
   sub,
   tube,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'asterfist';
@@ -30,6 +32,8 @@ function foreleg(sh: XY, wr: XY, paw: XY, s: number, back = false): Prim[] {
   return [
     ca(f, sh[0], sh[1], wr[0], wr[1], 21 * s, 15 * s),
     sub(ca('extra', wr[0] - 10 * s, wr[1] + 6 * s, wr[0] + 2 * s, wr[1] - 1 * s, 14 * s, 13 * s), 0.45),
+    // Fighting cue: the forearm bound in two broad dark wraps up from the wrist band.
+    ...wraps('extra', sh, wr, 18 * s, { n: 2, from: 0.22, to: 0.58, band: 11 * s }),
     sub(el(f, paw[0], paw[1], 19 * s, 16 * s, -30), 0.5),
     ...claws(
       'accent',
@@ -159,6 +163,8 @@ const asterfist = form({
       sub(el('second', 21, -199, 6.5, 6), 0.4),
       sub(el('extra', 135, -151, 7, 6.5, 40), 0.45),
       lw('M96 -168Q114 -160 128 -148', 0.7),
+      // Fighting cue: a heavy scarred brow over the near eye, frowning forward.
+      ...scarBrow('extra', [64, -184], 15),
     ),
     px('fists', 'armN', 8, { ...fur, role: 'hook' }, ...foreleg([22, -120], [62, -112], [76, -106], 1)),
   ],

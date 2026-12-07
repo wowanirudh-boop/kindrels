@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, limb, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  el,
+  form,
+  glowRim,
+  lf,
+  limb,
+  ln,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  rayMarks,
+  sub,
+} from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'hourshell';
@@ -106,10 +121,10 @@ const hourshell = form({
       ...scute(-50, -84, 22, 20),
       ...scute(4, -86, 22, 20),
       ...scute(50, -76, 18, 18),
+      // Light: sun-white sundial rays fanning down from the apex and a lit upper rim.
+      ...rayMarks('accent', [-16, -140], 14, 80, 54, 126, 3, 18),
+      glowRim('accent', -18, -44, 100, 94, 6, 225, 315),
       rim(-114, 80, -48, 9, 10),
-      ln('M-16 -136Q-44 -96 -76 -52'),
-      ln('M-16 -136Q-24 -92 -26 -50'),
-      ln('M-16 -136Q12 -94 30 -50'),
     ),
   ],
   eyes: {

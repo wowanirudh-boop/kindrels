@@ -14,8 +14,10 @@ import {
   provenance,
   px,
   rr,
+  scarBrow,
   sub,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'outcrag';
@@ -26,10 +28,12 @@ const stone = { surface: 'stone' } as const;
 type XY = [number, number];
 
 /** A knuckle-walking arm: deltoid, upper arm, elbow tuft, forearm and a curled fist. */
-const arm = (sh: XY, elb: XY, wr: XY, r: number, gy = 0) => [
+const arm = (sh: XY, elb: XY, wr: XY, r: number, gy = 0, bound = 2) => [
   ca('base', sh[0], sh[1], elb[0], elb[1], r, r * 0.88),
   sub(el('base', sh[0] + r * 0.1, sh[1] + r * 0.6, r * 1.05, r * 1.2, 20), 0.5),
   sub(ca('base', elb[0], elb[1], wr[0], wr[1], r * 0.88, r * 0.8), 0.5),
+  // Fighting cue: the forearm taped in two broad silver wraps above the fist.
+  ...wraps('extra', elb, wr, r * 0.85, { n: bound, from: 0.3, to: 0.72, band: Math.max(12, r * 0.6) }),
   sub(tuft('base', [elb[0] - r * 0.4, elb[1] - 4], [elb[0] - r * 1.4, elb[1] + 10], 3, r * 1.1), 0.45),
   sub(el('base', wr[0] + r * 0.35, gy - r * 0.8, r * 1.1, r * 0.8, -6), 0.5),
   lw(
@@ -69,7 +73,7 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number) =>
   });
 
 /** The head: crest dome and skull, a charcoal face under a furred brow shelf, muzzle, nostrils, mouth. */
-const head = (x: number, y: number, r: number, crest: number) => [
+const head = (x: number, y: number, r: number, crest: number, eye: XY) => [
   ci('base', x - r * 0.4, y - r * 0.6, crest),
   ci('base', x, y, r),
   sub(el('second', x + r * 0.5, y + r * 0.22, r * 0.56, r * 0.56, -6), 0.5),
@@ -78,6 +82,8 @@ const head = (x: number, y: number, r: number, crest: number) => [
   lw(`M${x + r * 0.78} ${y + r * 0.32}Q${x + r * 0.9} ${y + r * 0.26} ${x + r * 1.02} ${y + r * 0.34}`, 0.7),
   lw(`M${x + r * 0.4} ${y + r * 0.72}Q${x + r * 0.76} ${y + r * 0.84} ${x + r * 1.1} ${y + r * 0.64}`, 0.8),
   sub(ci('second', x - r * 0.62, y + r * 0.05, r * 0.24), 0.45),
+  // Fighting cue: a heavy scarred brow frowning over the near eye.
+  ...scarBrow('second', eye, r * 0.48),
 ];
 
 const outcrag = form({
@@ -104,7 +110,7 @@ const outcrag = form({
       lw('M-30 -150Q-10 -160 12 -158', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-42, -84], [-20, -46], [-40, -18], 24)),
-    px('head', 'head', 5, fur, ...head(90, -120, 35, 20)),
+    px('head', 'head', 5, fur, ...head(90, -120, 35, 20, [114, -118])),
     px('arm', 'legFN', 6, fur, ...arm([42, -144], [62, -78], [68, -34], 22)),
     px(
       'plates',
@@ -150,7 +156,7 @@ const outbastion = form({
   surface: 'fur',
   pieces: [
     pc('legsF', 'legBF', 1, ...hind([-70, -92], [-50, -52], [-70, -18], 24)),
-    pc('armF', 'legFF', 1, ...arm([10, -150], [28, -84], [34, -36], 22), ...knuckles([34, -36], 20, 1.2)),
+    pc('armF', 'legFF', 1, ...arm([10, -150], [28, -84], [34, -36], 22, 0, 1), ...knuckles([34, -36], 20, 1.2)),
     px(
       'body',
       'body',
@@ -179,9 +185,10 @@ const outbastion = form({
       lw('M34 -222L36 -200', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-46, -88], [-22, -48], [-44, -18], 26)),
-    px('arm', 'legFN', 6, fur, ...arm([40, -150], [80, -50], [124, -72], 25, -50)),
-    px('plates', 'legFN', 7, { ...stone, role: 'hook' }, ...knuckles([124, -72], 25, 1.2, -50)),
-    px('head', 'head', 8, fur, ...head(88, -134, 36, 26)),
+    // Guard: the near fist cocked up beside the jaw, elbow low, the far fist braced on the ground.
+    px('arm', 'legFN', 6, fur, ...arm([40, -150], [84, -92], [112, -186], 25, -164, 1)),
+    px('plates', 'legFN', 7, { ...stone, role: 'hook' }, ...knuckles([112, -186], 25, 1.2, -164)),
+    px('head', 'head', 8, fur, ...head(88, -134, 36, 26, [114, -132])),
   ],
   eyes: {
     style: 'stern',
