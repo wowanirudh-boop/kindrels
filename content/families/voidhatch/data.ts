@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/voidhatch/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Voidhatch',
         types: ['terra', 'dark'],
         base: {
-          hp: 45,
-          atk: 83,
-          def: 77,
-          spa: 50,
-          spd: 50,
-          spe: 56,
+          hp: 49,
+          atk: 78,
+          def: 66,
+          spa: 54,
+          spd: 54,
+          spe: 60,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
@@ -216,7 +216,7 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'mandible-nip',
           'cheap-shot',
           'hold-fast',
           'dust-spiral',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'bolide-crash',
+          'crag-crash',
           'fault-line',
           'umbral-wave',
           'shard-scatter',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'grim-reckoning',
-          'core-eruption',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'tectonic-crush',
           'jagged-ground',
           'titan-press',
-          'tectonic-crush',
+          'core-eruption',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Voidlidder',
         types: ['terra', 'dark'],
         base: {
-          hp: 72,
-          atk: 117,
-          def: 118,
-          spa: 70,
-          spd: 70,
-          spe: 74,
+          hp: 70,
+          atk: 118,
+          def: 94,
+          spa: 77,
+          spd: 77,
+          spe: 85,
         },
-        anatomy: ['legs', 'jaws', 'shell'],
+        anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['stoneguard', 'duskstalker', 'bulwark'],
+        talentPaths: ['stoneguard', 'duskstalker', 'bruiser'],
         talentExtras: [
           {
             id: 'voidhatch-family-grit',
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
@@ -449,7 +449,7 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'mandible-nip',
           'cheap-shot',
           'hold-fast',
           'dust-spiral',
@@ -462,7 +462,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'bolide-crash',
+          'crag-crash',
           'fault-line',
           'umbral-wave',
           'shard-scatter',
@@ -473,24 +473,13 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'grim-reckoning',
-          'core-eruption',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'tectonic-crush',
           'jagged-ground',
           'titan-press',
-          'tectonic-crush',
+          'core-eruption',
         ],
-        teachable: [
-          'bite',
-          'charge',
-          'contact',
-          'drain',
-          'guard',
-          'hazard',
-          'interrupt',
-          'recoil',
-          'sound',
-          'terrain',
-        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -515,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   voidhatch:
-    'An ancient trapdoor spider of the red-rock desert burrows: a stout plum spider with a digging rake on its jaws whose abdomen ends in a hard, ribbed lid of packed soil and stone that plugs its burrow; grown, its whole abdomen is plated in stone.',
+    'A wolf spider mother of the red-rock desert burrows: a stout, hairy, rust-umber hunter with two big forward eyes that drags a round pale egg sac behind it from its spinnerets. Grown, it rears at the rim of its burrow with its front legs raised, its back heaped with riding spiderlings.',
   voidlidder:
-    'Grows big and heavy and rears its front up, front legs raised and larger fangs bared. Desert children tell a lucky stone from a Voidhatch by tapping it: the stone stays still, the Voidhatch backs down into the dark.',
+    'Grows big and rears at the rim of its burrow, front legs raised and fangs bared. Desert herders step around a pale ball rolling over the red sand at dusk: a Voidhatch is never far behind its egg sac.',
 };
