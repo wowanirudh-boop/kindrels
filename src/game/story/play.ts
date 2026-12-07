@@ -23,6 +23,23 @@ import { OPEN_ENDGAME_COMMAND, OPEN_WORLD_ARENA_COMMAND } from './placeholder';
 import { CHAPTER_SEEN_COMMAND, GameStory, HUB_STORY_SOURCE } from './runtime';
 import { gameStoryTriggers, regionStoryTriggers } from './triggers';
 
+/** What the browser checks read (`?test=1` builds only). */
+export interface StoryTestApi {
+  state(): {
+    count: number;
+    index: number | null;
+    chaptersSeen: number[];
+    flags: Record<string, boolean | number>;
+    hubRunning: boolean;
+  };
+}
+
+declare global {
+  interface Window {
+    __kindrelsStory?: StoryTestApi;
+  }
+}
+
 /** What the endgame provides to the story (both resolve when the player closes the screen). */
 export interface StoryEndgamePort {
   /** Opens the global championship (chapter 9). */
@@ -93,6 +110,16 @@ export class StoryPlay {
     private readonly o: StoryPlayOptions = {},
   ) {
     this.story = new GameStory(g);
+    if (__TEST_HOOKS__ && typeof window !== 'undefined')
+      window.__kindrelsStory = {
+        state: () => ({
+          count: this.story.count(),
+          index: this.story.index(),
+          chaptersSeen: [...g.story().chaptersSeen],
+          flags: { ...(g.flags.get() as Record<string, boolean | number>) },
+          hubRunning: this.hubRunning,
+        }),
+      };
   }
 
   /** Every region's story triggers (in place of the slice's Tidewater-only list). */

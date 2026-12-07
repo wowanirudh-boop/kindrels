@@ -133,8 +133,9 @@ export function advanceStory(g: SliceGame, o: LateSaveOptions): LateSaveReport {
   };
 
   // Chapter 0 and the first partner, as a new game plays them.
+  // At count 0 the first region's arrival still offers the partner.
   flags[CHAPTER_0_DONE] = true;
-  if (!g.hasStarter()) flags[STARTER_FLAG] = true;
+  if (o.count > 0 && !g.hasStarter()) flags[STARTER_FLAG] = true;
   engine.enterHub(ctx, host);
 
   const hubAt = (last: boolean) => {
@@ -173,8 +174,7 @@ export function advanceStory(g: SliceGame, o: LateSaveOptions): LateSaveReport {
   }
 
   // The party, at the band of the final count, and the player at the hub.
-  const level = levelAt(bandFor(Math.min(8, ctx.count)), o.levelPos ?? 700);
-  g.setParty(generatedParty(g, level));
+  if (o.count > 0) g.setParty(generatedParty(g, levelAt(bandFor(Math.min(8, ctx.count)), o.levelPos ?? 700)));
   g.world.set({ ...g.world.get(), position: { ...NEW_GAME_POSITION }, respawn: NEW_GAME_POSITION.areaId });
   commit();
   story.sync();
