@@ -1,0 +1,529 @@
+/**
+ * The playable slice's game model (track I4), without Phaser, so the loop runs headless in
+ * tests (`tests/sim/slice`) exactly as the browser plays it.
+ *
+ * It holds one `SaveGame` (the save envelope's live data) and wires the real systems to it:
+ * - the starter and every caught Kindrel come from progression's `createKindrel` /
+ *   `capturedKindrel` (track T8), on the stand-in form catalog (./catalog);
+ * - battles are set up by the battle launcher (T13, `buildBattleSetup`); wild foes play the
+ *   AI's Wild tier, trainers the tier T10's scaling table gives (`buildNpcTeam`) for the
+ *   slice's difficulty (T15, `createAiAgent`);
+ * - after a battle, progression's `applyBattle` grants XP and keeps HP, a capture joins the
+ *   party (or storage when the party is full), and a trainer battle is reported through T19's
+ *   settle hub (`trainerOutcome`) to T28's economy: the prize on a win, the same amount lost
+ *   on a loss, never below 0;
+ * - healing (a healer, or items from the bag at any time outside battle; owner rule M1d).
+ */
+import type {
+  BattleAgent,
+  BattleData,
+  BattleKindrel,
+  BattleRequest,
+  BattleResult,
+  BattleSetup,
+  SideSetup,
+} from '../../contracts/battle';
+import type { TrainerBattleOutcome } from '../../contracts/competition';
+import type { ContentDb } from '../../contracts/content';
+import type { AreaId, CallId, FormId, ItemId, KindrelUid, RegionId, TrainerId } from '../../contracts/ids';
+import type { Inventory, ItemDef } from '../../contracts/item';
+import type { Kindrel } from '../../contracts/kindrel';
+import type { SliceHandle } from '../../contracts/save';
+import type { Difficulty, TrainerDef } from '../../contracts/trainer';
+import type { FlagState, WildEncounter, WorldState } from '../../contracts/world';
+import { createAiAgent } from '../../engine/ai';
+import type { BattleFeatureOptions } from '../../engine/battle/features';
+import { createBattleSettledHub, trainerOutcome } from '../../engine/competition/settle';
+import type { Settlement } from '../../engine/economy/settle';
+import type { WalletState } from '../../engine/economy/wallet';
+import { capturedKindrel } from '../../engine/progression/capture/odds';
+import { captureResolver } from '../../engine/progression/items/capture';
+import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
+import { useHealingItem } from '../../engine/progression/items/use';
+import {
+  createKindrel,
+  maxHpOf,
+  readStoredKindrel,
+  toBattleKindrel,
+  writeStoredKindrel,
+} from '../../engine/progression/kindrel';
+import { storageSlice } from '../../engine/progression/kindrel/storageSlice';
+import { applyBattle } from '../../engine/progression/pipeline/applyBattle';
+import { combine32, createRng, fnv1a32 } from '../../engine/rng';
+import {
+  createSaveSystem,
+  mintKindrelUid,
+  type SaveGame,
+  type SaveStorage,
+  type SaveSystem,
+} from '../../engine/save';
+import { buildNpcTeam } from '../../engine/trainers';
+import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/world/travel';
+import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
+import { createEconomyService, type EconomyService } from '../economy';
+import { WALLET_SLICE } from '../economy/walletSlice';
+import { FLAGS_SLICE } from '../world/flagsSlice';
+import { WORLD_SLICE } from '../world/worldSlice';
+import { formName, sliceDb } from './catalog';
+import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE } from './slices';
+import { SLICE_TRAINERS } from './world';
+
+/** The slice plays on Normal (the settings screen is T20's). */
+export const SLICE_DIFFICULTY: Difficulty = 'normal';
+/** The save slot the slice uses (one slot until T20's save screens). */
+export const SLICE_SAVE_SLOT = 1;
+/** The build's version string in the save envelope. */
+export const SLICE_GAME_VERSION = '0.0.1-slice';
+/** Where a new game starts: the campus green, facing the travel desk. */
+export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
+/** The starters offered (stage-1 stand-ins of three types, one per classic role). */
+export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dropod', 'puffwick'] as FormId[];
+export const STARTER_LEVEL = 5;
+/** What a new game's bag holds (placeholder amounts; the shop screens are T20's). */
+export const STARTING_ITEMS: Readonly<Record<string, number>> = {
+  'field-orb': 5,
+  'mending-salve': 3,
+  'rekindle-spark': 1,
+};
+/** The player's Calls before class progression exists: the basic set. */
+export const PLAYER_CALLS: readonly CallId[] = ['analyse', 'focus', 'rally', 'withdraw'] as CallId[];
+/** The capture level ceiling before trainer progression supplies one (no penalty). */
+export const SLICE_TRAINER_CAPABILITY = 1000;
+/** The flag holding the battle counter (seeds every battle). */
+const BATTLE_COUNTER = 'slice-battles';
+/** Set once the starter is chosen. */
+export const STARTER_FLAG = 'slice-starter-chosen';
+/** The player's trainer id in capture records and battles. */
+export const PLAYER_ID = 'player' as TrainerId;
+
+export const SLICE_SLICES = [
+  WORLD_SLICE,
+  FLAGS_SLICE,
+  WALLET_SLICE,
+  PARTY_SLICE,
+  INVENTORY_SLICE,
+  storageSlice,
+] as const;
+
+export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
+  return createSaveSystem({ storage, slices: [...SLICE_SLICES], gameVersion: SLICE_GAME_VERSION });
+}
+
+/** A battle ready for the view (or a headless driver). */
+export interface PreparedBattle {
+  request: BattleRequest;
+  setup: BattleSetup;
+  data: BattleData;
+  features: BattleFeatureOptions;
+  /** A fresh foe agent (the driver replays, so it needs a new one each time). */
+  foe: () => BattleAgent;
+  items: ReadonlyMap<ItemId, ItemDef>;
+  trainerName: string;
+  nameOfForm(id: FormId): string;
+}
+
+export type BattleEnd = 'won' | 'lost' | 'caught' | 'fled';
+
+export interface AfterBattle {
+  end: BattleEnd;
+  /** The caught Kindrel, and where it went. */
+  caught?: { kindrel: Kindrel; to: 'party' | 'storage' };
+  /** Set for trainer battles: what the economy did. */
+  settlement?: Settlement;
+  /** Lines for the player, in order. */
+  lines: string[];
+}
+
+export interface SliceGameOptions {
+  /** Wall-clock milliseconds for capture records (the game layer's clock). */
+  now?: () => number;
+  db?: ContentDb;
+}
+
+export class SliceGame {
+  readonly db: ContentDb;
+  readonly data: BattleData;
+  readonly world: SliceHandle<WorldState>;
+  readonly flags: SliceHandle<FlagState>;
+  readonly wallet: SliceHandle<WalletState>;
+  readonly economy: EconomyService;
+  /** T19's settle hub; the economy subscribes to it. */
+  readonly settled = createBattleSettledHub();
+  private readonly now: () => number;
+  private readonly partyH;
+  private readonly invH;
+  private readonly storageH;
+  /** The last settlement the economy reported (read by `afterBattle`). */
+  private lastSettlement: Settlement | null = null;
+
+  constructor(
+    readonly save: SaveGame,
+    readonly system: SaveSystem,
+    o: SliceGameOptions = {},
+  ) {
+    this.db = o.db ?? sliceDb(SLICE_TRAINERS);
+    this.data = battleDataFrom(this.db);
+    this.now = o.now ?? (() => 0);
+    this.world = system.handle(save, WORLD_SLICE);
+    this.flags = system.handle(save, FLAGS_SLICE);
+    this.wallet = system.handle(save, WALLET_SLICE);
+    this.partyH = system.handle(save, PARTY_SLICE);
+    this.invH = system.handle(save, INVENTORY_SLICE);
+    this.storageH = system.handle(save, storageSlice);
+    this.economy = createEconomyService(this.wallet, () => ({ k: this.k(), difficulty: SLICE_DIFFICULTY }));
+    this.settled.onBattleSettled((o: TrainerBattleOutcome) => {
+      this.lastSettlement = this.economy.onBattleSettled(o);
+    });
+  }
+
+  /** A new game in memory: the campus start, the starting bag, no Kindrels yet. */
+  static create(system: SaveSystem, seed: number, o: SliceGameOptions = {}): SliceGame {
+    const save = system.newGame(seed);
+    const g = new SliceGame(save, system, o);
+    g.world.set({ ...initialWorldState(NEW_GAME_POSITION), respawn: NEW_GAME_POSITION.areaId });
+    let items: Inventory = {};
+    for (const [id, n] of Object.entries(STARTING_ITEMS)) items = addItem(items, id as ItemId, n);
+    g.invH.set({ items, active: [] });
+    return g;
+  }
+
+  // ---- State -------------------------------------------------------------------------------
+
+  party(): Kindrel[] {
+    return decodeParty(this.partyH.get());
+  }
+
+  setParty(party: readonly Kindrel[]): void {
+    this.partyH.set(encodeParty(party.slice(0, PARTY_MAX)));
+  }
+
+  stored(): Kindrel[] {
+    return this.storageH.get().kindrels.map(readStoredKindrel);
+  }
+
+  items(): Inventory {
+    return { ...this.invH.get().items };
+  }
+
+  setItems(items: Inventory): void {
+    this.invH.set({ ...this.invH.get(), items: { ...items } });
+  }
+
+  activeItems(): ItemId[] {
+    return [...this.invH.get().active];
+  }
+
+  setActive(ids: Iterable<ItemId>): void {
+    this.invH.set({ ...this.invH.get(), active: [...new Set(ids)].sort() });
+  }
+
+  marks(): number {
+    return this.wallet.get().marks;
+  }
+
+  hasStarter(): boolean {
+    return this.flags.get()[STARTER_FLAG as never] === true;
+  }
+
+  /** Completed regions when the current region was entered (0 on the first expedition). */
+  k(): number {
+    const r = this.world.get().activeRegion;
+    return (r && this.world.get().regions[r]?.completedAtEntry) || 0;
+  }
+
+  private setFlag(id: string, v: boolean | number): void {
+    this.flags.set({ ...this.flags.get(), [id]: v });
+  }
+
+  private nextBattleSeed(): number {
+    const n = Number(this.flags.get()[BATTLE_COUNTER as never] ?? 0) + 1;
+    this.setFlag(BATTLE_COUNTER, n);
+    return combine32(this.save.seed, n) >>> 0;
+  }
+
+  private mintUid(label: string): KindrelUid {
+    const taken = new Set<string>([...this.party(), ...this.stored()].map((k) => k.uid));
+    return mintKindrelUid(createRng(combine32(this.save.seed, fnv1a32(label))).fork('uid'), taken);
+  }
+
+  // ---- Starter -----------------------------------------------------------------------------
+
+  chooseStarter(formId: FormId): Kindrel {
+    if (this.hasStarter()) throw new Error('the starter is already chosen');
+    if (!STARTER_FORMS.includes(formId)) throw new Error(`not a starter: ${formId}`);
+    const k = createKindrel(
+      {
+        uid: this.mintUid(`starter:${formId}`),
+        formId,
+        level: STARTER_LEVEL,
+        capture: {
+          method: 'starter',
+          regionId: 'tidewater' as RegionId,
+          gameDay: this.world.get().gameDay,
+          realTime: this.now(),
+          level: STARTER_LEVEL,
+          formId,
+          originalTrainer: PLAYER_ID,
+        },
+      },
+      this.db,
+    );
+    this.setParty([...this.party(), k]);
+    this.setFlag(STARTER_FLAG, true);
+    return k;
+  }
+
+  // ---- Battles -----------------------------------------------------------------------------
+
+  private bag(): Partial<Record<ItemId, number>> {
+    const out: Partial<Record<ItemId, number>> = {};
+    for (const [id, n] of Object.entries(this.items()) as [ItemId, number][]) {
+      const kind = this.db.items.get(id)?.kind;
+      if (n > 0 && (kind === 'healing' || kind === 'orb')) out[id] = n;
+    }
+    return out;
+  }
+
+  private roster(): BattleKindrel[] {
+    return this.party().map((k) => toBattleKindrel(k, this.db));
+  }
+
+  trainer(id: TrainerId | string): TrainerDef {
+    const t = this.db.trainers.get(id as TrainerId);
+    if (!t) throw new Error(`unknown trainer "${id}"`);
+    return t;
+  }
+
+  private trainerSide(id: TrainerId): { side: SideSetup; agent: () => BattleAgent } {
+    const def = this.trainer(id);
+    const regionId = def.regionId === 'global' ? undefined : def.regionId;
+    const band = regionId ? this.world.get().regions[regionId]?.band : undefined;
+    const team = buildNpcTeam(
+      def,
+      { k: this.k(), difficulty: SLICE_DIFFICULTY, saveSeed: this.save.seed, ...(band ? { band } : {}) },
+      { db: this.db },
+    );
+    const side: SideSetup = {
+      trainerId: id,
+      roster: team.kindrels.map((k) => toBattleKindrel(k, this.db)),
+      controllers: [`npc:${id}`],
+      callIds: team.callIds,
+      items: team.items,
+      ...(team.classId !== undefined ? { classId: team.classId } : {}),
+    };
+    const agent = () =>
+      createAiAgent(`npc:${id}`, {
+        tier: team.aiTier,
+        data: this.data,
+        profile: def.aiProfile,
+        forms: this.db.forms,
+      });
+    return { side, agent };
+  }
+
+  /** Sets up the battle a world request asks for. */
+  prepare(request: BattleRequest): PreparedBattle {
+    if (this.party().every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');
+    let foe: () => BattleAgent = () =>
+      createAiAgent('wild', { tier: 0, data: this.data, forms: this.db.forms });
+    let trainerName = '';
+    const setup = buildBattleSetup(request, {
+      seed: this.nextBattleSeed(),
+      player: { trainerId: PLAYER_ID, roster: this.roster(), callIds: [...PLAYER_CALLS], items: this.bag() },
+      trainerSide: (id) => {
+        const t = this.trainerSide(id);
+        foe = t.agent;
+        const def = this.trainer(id);
+        trainerName = `${def.title} ${def.name}`;
+        return t.side;
+      },
+      wildSide: (enc) => ({
+        roster: [toBattleKindrel(this.wildKindrel(enc), this.db)],
+        controllers: ['wild'],
+        callIds: [],
+      }),
+      classes: this.db.classes,
+    });
+    const enc = request.wild;
+    const features: BattleFeatureOptions = {
+      items: this.db.items,
+      ...(enc
+        ? {
+            capture: captureResolver(this.db.items, enc, {
+              resistanceOf: (t) => this.db.forms.get(t.formId)?.captureResistance ?? 50,
+              classBonus: 0,
+              trainerCapability: SLICE_TRAINER_CAPABILITY,
+              knowledgeOf: () => 0,
+            }),
+          }
+        : {}),
+    };
+    return {
+      request,
+      setup,
+      data: this.data,
+      features,
+      foe,
+      items: this.db.items,
+      trainerName,
+      nameOfForm: (id) => formName(this.db, id),
+    };
+  }
+
+  /** The wild Kindrel an encounter meets (its uid is fixed by the battle seed). */
+  private wildKindrel(enc: WildEncounter): Kindrel {
+    return createKindrel(
+      {
+        uid: this.mintUid(`wild:${this.flags.get()[BATTLE_COUNTER as never] ?? 0}`),
+        formId: enc.formId,
+        level: enc.level,
+        capture: {
+          method: 'beam',
+          regionId: enc.regionId,
+          gameDay: 0,
+          realTime: 0,
+          level: enc.level,
+          formId: enc.formId,
+          originalTrainer: 'wild' as TrainerId,
+        },
+      },
+      this.db,
+    );
+  }
+
+  /** Items the player's side used up (healing items and orbs, thrown or not). */
+  private usedItems(result: BattleResult): Inventory {
+    let used: Inventory = {};
+    for (const [cmd] of result.commandLog)
+      for (const a of cmd.actions) {
+        if (a.kind === 'item') used = addItem(used, a.itemId);
+        else if (a.kind === 'capture') used = addItem(used, a.orbId);
+      }
+    return used;
+  }
+
+  /** Applies a finished battle: bag, XP and HP, a capture, and the trainer settlement. */
+  afterBattle(prepared: PreparedBattle, result: BattleResult): AfterBattle {
+    const { request } = prepared;
+    const lines: string[] = [];
+    let items = this.items();
+    for (const [id, n] of Object.entries(this.usedItems(result)) as [ItemId, number][])
+      items = removeItem(items, id, Math.min(n, countOf(items, id)));
+    this.setItems(items);
+
+    const regionId = (request.wild?.regionId ??
+      this.world.get().activeRegion ??
+      ('tidewater' as RegionId)) as RegionId;
+    const progress = applyBattle(this.party(), result, this.db, {
+      side: 0,
+      regionId,
+      gameDay: this.world.get().gameDay,
+    });
+    this.setParty(progress.party);
+    for (const r of progress.report)
+      if (r.levelsGained > 0) {
+        const k = progress.party.find((p) => p.uid === r.uid);
+        if (k) lines.push(`${formName(this.db, k.formId)} grew to level ${r.level}.`);
+      }
+
+    const out: AfterBattle = { end: 'won', lines };
+    if (result.captured && request.wild) {
+      const enc = request.wild;
+      const k = capturedKindrel(
+        { ...enc, level: result.captured.level },
+        {
+          uid: this.mintUid(`caught:${result.seed}`),
+          orbId: result.captured.orbId,
+          originalTrainer: PLAYER_ID,
+          gameDay: this.world.get().gameDay,
+          realTime: this.now(),
+        },
+        this.db,
+      );
+      const party = this.party();
+      const to = party.length < PARTY_MAX ? 'party' : 'storage';
+      if (to === 'party') this.setParty([...party, k]);
+      else this.storageH.set({ kindrels: [...this.storageH.get().kindrels, writeStoredKindrel(k)] });
+      out.end = 'caught';
+      out.caught = { kindrel: k, to };
+      lines.unshift(
+        `Caught ${formName(this.db, k.formId)}!${to === 'storage' ? ' Your party is full, so it went to storage.' : ''}`,
+      );
+    } else if (result.endReason === 'run') out.end = 'fled';
+    else out.end = result.winner === 0 ? 'won' : 'lost';
+
+    const trainerId = request.trainerIds?.[0];
+    if (request.kind !== 'wild' && trainerId !== undefined) {
+      this.lastSettlement = null;
+      this.settled.settle(trainerOutcome(this.trainer(trainerId), out.end === 'won', request.kind));
+      const s = this.lastSettlement as Settlement | null;
+      if (s) {
+        out.settlement = s;
+        if (s.delta > 0) lines.push(`You received ${s.delta} marks.`);
+        else if (s.delta < 0) lines.push(`You paid ${-s.delta} marks.`);
+      }
+    }
+    if (out.end === 'lost') {
+      this.healAll();
+      lines.push('You hurry back to the healer.');
+    }
+    return out;
+  }
+
+  isTrainerDefeated(id: TrainerId | string): boolean {
+    return isTrainerDefeated(this.flags.get(), id);
+  }
+
+  /** The current region's level band (for display). */
+  band() {
+    const r = this.world.get().activeRegion;
+    return r ? regionBand(this.world.get(), r) : null;
+  }
+
+  // ---- Healing and items -------------------------------------------------------------------
+
+  /** A healer: full HP, no status, for the whole party. */
+  healAll(): void {
+    this.setParty(
+      this.party().map((k) => {
+        const form = this.db.forms.get(k.formId);
+        return form ? { ...k, hp: maxHpOf(form, k.level), status: null } : k;
+      }),
+    );
+  }
+
+  /** Uses a healing item from the bag on one Kindrel; the reason text when refused. */
+  useItem(uid: KindrelUid, id: ItemId): { ok: true } | { ok: false; reason: string } {
+    const party = this.party();
+    const i = party.findIndex((k) => k.uid === uid);
+    const k = party[i];
+    if (!k) return { ok: false, reason: 'No such Kindrel.' };
+    const r = useHealingItem(k, id, this.items(), this.db, { inBattle: false, stageLocked: false });
+    if (!r.ok) return { ok: false, reason: r.error.text };
+    party[i] = r.value.kindrel;
+    this.setParty(party);
+    this.setItems(r.value.inventory);
+    return { ok: true };
+  }
+
+  maxHp(k: Kindrel): number {
+    const form = this.db.forms.get(k.formId);
+    return form ? maxHpOf(form, k.level) : k.hp;
+  }
+
+  // ---- Saving ------------------------------------------------------------------------------
+
+  async saveTo(slot = SLICE_SAVE_SLOT): Promise<void> {
+    await this.system.save(slot, this.save, new Date(this.now() || 0).toISOString());
+  }
+
+  /** Loads a slot; null when it is empty or unreadable. */
+  static async load(
+    system: SaveSystem,
+    slot = SLICE_SAVE_SLOT,
+    o: SliceGameOptions = {},
+  ): Promise<SliceGame | null> {
+    const r = await system.load(slot);
+    return r.status === 'ok' ? new SliceGame(r.game, system, o) : null;
+  }
+}
