@@ -254,8 +254,8 @@ const driprime = form({
   eyes: {
     style: 'bead',
     at: [
-      [44, -148],
-      [62, -154],
+      [46, -140],
+      [63, -145],
     ],
     size: 24,
   },

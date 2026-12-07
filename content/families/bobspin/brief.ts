@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'bug'],
       change:
-        'still swimming flat in its rings, but the wing cases swell into a high glossy dome over a gold rim and the paddles grow into long fringed oars sweeping back; a silver air bubble under the tips of its wing cases',
+        'still on the water, it lifts its front out of the ripple, head and forelegs raised to snatch prey; the wing cases swell into a high glossy dome over a gold rim and the paddles grow into long fringed oars braced on the water; a silver air bubble under the tips of its wing cases',
       anatomy: ['legs', 'jaws', 'shell'],
     },
   ],

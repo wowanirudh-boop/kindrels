@@ -37,6 +37,10 @@ function cross(t: XY, d: XY, f: XY, b: XY): XY {
   return [Math.round(x1 + u * (x2 - x1)), Math.round(y1 + u * (y2 - y1))];
 }
 
+/** A point 8% of the way from `a` towards `b`, as path text. */
+const in8 = (a: XY, b: XY) =>
+  `${Math.round(a[0] + (b[0] - a[0]) * 0.08)} ${Math.round(a[1] + (b[1] - a[1]) * 0.08)}`;
+
 /**
  * A kite sail wing: a straight-edged diamond (top `t`, leading corner `f`, foot `d` at the
  * shoulder, trailing corner `b`) held taut on a long spar and a cross spar; with `grip`, the
@@ -49,8 +53,9 @@ function kite(t: XY, f: XY, d: XY, b: XY, grip: boolean, r = 14) {
     po('base', ...t, ...f, ...d, ...b),
     mk(po('accent', ...t, ...f, ...c)),
     mk(po('second', ...d, ...b, ...c)),
-    lw(`M${t[0]} ${t[1]}L${d[0]} ${d[1]}`, 1.4),
-    lw(`M${f[0]} ${f[1]}L${b[0]} ${b[1]}`, 1.4),
+    // Spars stop just short of the corners, so their line padding stays inside the frame.
+    lw(`M${in8(t, d)}L${in8(d, t)}`, 1.4),
+    lw(`M${in8(f, b)}L${in8(b, f)}`, 1.4),
     ...(grip ? claws('extra', [f], r * 1.3, -40, 0.3) : []),
   ];
 }
@@ -91,7 +96,7 @@ const vane = (x: number, y: number, s: number, ux: number, uy: number): Prim[] =
   ];
   return [
     sub(po('extra', x, y, ...at(s * 0.65, s * 0.42), ...at(s * 1.5, 0), ...at(s * 0.65, -s * 0.42)), 0.45),
-    lw(`M${x} ${y}L${at(s * 1.35, 0).join(' ')}`, 0.6),
+    lw(`M${x} ${y}L${at(s * 1.1, 0).join(' ')}`, 0.6),
   ];
 };
 

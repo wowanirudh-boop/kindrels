@@ -162,15 +162,15 @@ const bladedart = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [40, -200], 30, -1, false)),
+    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [44, -220], 30, -1, false)),
     px('wingFH', 'tail2', 1, steel, ...blade([2, -120], [-44, -194], 32, -1, false)),
     px(
       'abdomen',
       'tail1',
       2,
       { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.2, angle: 8 } },
-      ...abdomen([-18, -96], [-84, -86], 17, 12, 4),
-      sub(lf('extra', -86, -86, -102, -94, 12, 3), 0.45),
+      ...abdomen([-16, -96], [-70, -64], 18, 13, 4),
+      sub(lf('extra', -72, -62, -82, -46, 12, 3), 0.45),
     ),
     pc('legs', 'legFF', 3, ...legs(8, -74, 1)),
     px(
@@ -181,7 +181,7 @@ const bladedart = form({
       el('base', 4, -96, 34, 30, -28),
     ),
     px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-70, -176], 36, -1)),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-8, -204], 34, -1)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-10, -228], 34, -1)),
     px('head', 'head', 7, { surface: 'glossy' }, ...head(58, -106, 1)),
   ],
   eyes: {
@@ -197,7 +197,7 @@ const bladedart = form({
   center: [-6, -96],
   motion: motion('hover', 'swoop', 0.7, 0.03),
   anatomy: ['legs', 'jaws', 'wings', 'tail'],
-  hook: 'a big-eyed young dragonfly hovering on four stubby steel blade wings with brass spots',
+  hook: 'a big-eyed young dragonfly hovering on four steel blade wings held upright, its short tail curled down',
 });
 
 /**

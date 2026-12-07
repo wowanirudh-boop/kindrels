@@ -203,7 +203,7 @@ function beetle(o: Opts) {
       4,
       o.grown ? { role: 'feature' } : {},
       ...(o.grown
-        ? [...oar(v, [-16, 56], [-100, 100], 20), ...oar(v, [-50, 52], [-134, 66], 20)]
+        ? [...oar(v, [-6, 58], [-14, 124], 22), ...oar(v, [-50, 54], [-148, 78], 22)]
         : [...paddle(v, [0, 46], [-24, 80], 18), ...paddle(v, [-36, 44], [-80, 72], 18)]),
     ),
     px(
@@ -258,27 +258,27 @@ const bobspin = beetle({
 });
 
 /**
- * Bobwhirl: still swimming flat in its rings, but grown: the wing cases swell into a high keeled
- * hump over a flared gold rim, the paddles into long fringed oars sweeping out to both sides, a
- * bow wave curls off its nose and a silver air bubble rides under the wing-case tips.
+ * Bobwhirl: still on the water but lifting its front out of the ripple, forelegs raised to snatch
+ * prey; grown, its wing cases swell into a high dome over a flared gold rim and its paddles into
+ * long fringed oars braced on the water, a silver air bubble under the wing-case tips.
  */
 const wake: Prim[] = [
-  ...ripples(-18, -17, 86, 17, 1),
-  sub(ci('accent', -104, -52, 7), 0.4),
-  sub(ci('accent', -112, -70, 5.5), 0.4),
+  ...ripples(-24, -17, 92, 17, 1),
+  sub(ci('accent', -100, -96, 7), 0.4),
+  sub(ci('accent', -110, -116, 5.5), 0.4),
 ];
 const bobwhirl = beetle({
   id: 'bobwhirl',
   cls: 's',
-  v: { ang: -8, sq: 0.62, s: 0.8, ox: 10, oy: -86 },
+  v: { ang: -24, sq: 0.62, s: 0.78, ox: 8, oy: -106 },
   reach: [
-    [100, 62, 30],
-    [118, 58, 0],
+    [104, 60, 44],
+    [134, 54, 56],
   ],
   water: wake,
   bubble: true,
   grown: true,
-  hook: 'a big whirligig swimming flat in its rings, its shell swollen into a high keeled hump over a gold rim, long fringed oar paddles and an air bubble',
+  hook: 'a big whirligig lifting its front out of its ripple ring, forelegs raised, its shell swollen into a high dome over a gold rim, long fringed oar paddles and an air bubble',
 });
 
 export default {
