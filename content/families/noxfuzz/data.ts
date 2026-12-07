@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/noxfuzz/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1010,10 +1010,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   noxfuzz:
-    'A velvet tarantula, purple with poison-green urticating bristle tufts and a dark warning pattern on the abdomen.',
-  noxbristle: 'Long arched legs and a threat pose with the front pair raised.',
+    'A velvet tarantula: thick hairy purple legs with pink toe pads, a big hairy abdomen with poison-green urticating bristle tufts, a low heavy stance; it flicks its bristles at threats.',
+  noxbristle:
+    'A threat pose: the front of the body lifts, the first legs rear high over the head, the second pair reaches forward, fangs show.',
   noxdread:
-    'A green bristle mane over the carapace and large curved fangs bared under the face. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
+    'The hair flick: the abdomen turned up and back while a hind leg kicks a cloud of green bristles off its tip. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
   noxcinder:
-    'Basalt-dark legs with ember-orange joints. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
+    'Low, wide and heavy, legs splayed flat. Ruin keepers sweep a Noxfuzz off the altar with a broom, never a hand: its tufts itch for a week.',
 };

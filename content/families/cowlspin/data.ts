@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cowlspin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cowlspin:
-    'A raft-fishing spider of the mangrove pools: a hooded front body, hooked fangs and pale crescent markings on a near-black back.',
+    'A whip scorpion of the mangrove pools: a low, flat, segmented body under a hood-like carapace with a pale crescent, big spiny palps raised before the face, long feeler legs and a thin whip tail.',
   cowlfang:
-    'Rears up on its back legs with the front legs raised. Barge children say a Cowlspin under the pier counts every footstep; by the hundredth it knows you.',
+    'Rears up on its hind legs in the spray-threat pose: palps flung up and open wide, a front leg lifted, the whip arched high behind (posture change). Barge children say a Cowlspin under the pier counts every footstep with its feelers; by the hundredth it knows you, and the air smells of vinegar.',
 };

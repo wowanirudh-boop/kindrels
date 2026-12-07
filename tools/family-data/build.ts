@@ -40,6 +40,7 @@ import {
   STAT_TOTAL_BANDS,
 } from '../../src/engine/progression/validators/statTotals';
 import { FORM_OVERRIDES, seedId } from './overrides';
+import { GENERATOR_PINS } from './pins';
 
 // ---- catalog slots (content/catalog/plan.json) ----------------------------------------
 
@@ -606,8 +607,33 @@ export interface BuiltFamily {
 
 export class FamilyDataError extends Error {}
 
+/**
+ * The brief as the stat and move generator reads it: a family in `GENERATOR_PINS` keeps the text
+ * and stage anatomy it was generated from, so an art redesign that rewrites the brief changes no
+ * stats or learnsets. Catalog text still comes from the brief itself. Anatomy tags stay pinned
+ * too: moves check `requires` against `FormDef.anatomy`, so they gate what a form can use.
+ */
+export function generatorBrief(brief: FamilyBrief): FamilyBrief {
+  const pin = GENERATOR_PINS[brief.familyId as string];
+  if (!pin) return brief;
+  return {
+    ...brief,
+    concept: pin.concept,
+    hook: pin.hook,
+    inspiration: [...pin.inspiration],
+    habitats: [...pin.habitats],
+    lore: pin.lore,
+    stages: brief.stages.map((s) => {
+      const p = pin.stages[s.formId as string];
+      return p ? { ...s, change: p.change, anatomy: [...p.anatomy] as AnatomyTag[] } : s;
+    }),
+  };
+}
+
 export function buildFamily(input: BuildInput): BuiltFamily {
   const { brief, slot } = input;
+  const gen = generatorBrief(brief);
+  const genStage = (s: StageBrief): StageBrief => gen.stages.find((g) => g.formId === s.formId) ?? s;
   const moves = [...input.moves];
   const notes: string[] = [];
   const famId = brief.familyId as string;
@@ -626,11 +652,11 @@ export function buildFamily(input: BuildInput): BuiltFamily {
   else notes.push('pilot family: no catalog slot yet; types and stages from the brief, provisional index');
 
   // Stats: one weight shape per family (from the root), totals rising by stage within the bands.
-  const weights = statWeights(brief, root);
+  const weights = statWeights(gen, genStage(root));
   const bases = new Map<FormId, BaseStats>();
   for (const s of stages) {
     const kind = lineKind(s.stage, below(s.formId), legendary);
-    const own = statWeights(brief, s);
+    const own = statWeights(gen, genStage(s));
     // Blend the family shape with this stage's own leanings, so a stage that adds horns hits harder.
     const w = Object.fromEntries(STAT_KEYS.map((k) => [k, weights[k] * 0.6 + own[k] * 0.4])) as Record<
       StatKey,
@@ -643,7 +669,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
     bases.set(s.formId, hand ?? spread);
   }
   const rootBase = bases.get(root.formId) as BaseStats;
-  const extras = familyNodes(brief, root, rootBase);
+  const extras = familyNodes(gen, genStage(root), rootBase);
 
   const forms: FormDef[] = stages.map((s) => {
     const base = bases.get(s.formId) as BaseStats;
@@ -682,8 +708,8 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       : (FORM_OVERRIDES[s.formId as string]?.talentPaths ?? talentPaths(s.types, base));
     const talentExtras = pilot ? (pilot.talentExtras as unknown as TalentNodeDef[]) : extras;
 
-    const sketch = { id: s.formId, types: s.types, anatomy: s.anatomy, base };
-    const plan = learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : brief);
+    const sketch = { id: s.formId, types: s.types, anatomy: genStage(s).anatomy, base };
+    const plan = learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : gen);
 
     const obtain: ObtainMethod[] = legendary ? ['legendary'] : s.stage === 1 ? ['wild'] : ['evolution'];
     const index = input.indexes.get(slotForms?.get(s.formId)?.slot ?? (s.formId as string));
@@ -698,14 +724,14 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       name: s.name,
       types: (s.types.length === 1 ? [s.types[0]] : [s.types[0], s.types[1]]) as FormDef['types'],
       base,
-      anatomy: [...s.anatomy],
+      anatomy: [...genStage(s).anatomy],
       captureResistance: CAPTURE_RESISTANCE[role],
       xpYield: XP_YIELD[role],
       talentPaths: paths as unknown as readonly [ArchetypeId, ArchetypeId, ArchetypeId],
       talentExtras,
       learnset: plan.learnset,
       movePlan: plan.plan,
-      teachable: teachableTags(s.anatomy, s.types, base),
+      teachable: teachableTags(genStage(s).anatomy, s.types, base),
       evolutions,
       obtain,
       ...(legendary ? { legendary: true } : {}),
@@ -722,7 +748,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       branching: stages.some((s) => children(s.formId).length > 1),
     },
     forms,
-    habitats: habitatsFor(brief),
+    habitats: habitatsFor(gen),
   };
   const text = Object.fromEntries(
     stages.map((s) => [

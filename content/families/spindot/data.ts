@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/spindot/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -526,7 +526,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   spindot:
-    'An orb-weaver spider of the night sky whose abdomen carries a pale constellation; it grows to spin a silk orbit ring around itself.',
+    'A spiny orb-weaver of the night sky: its hard abdomen is a pale star-shaped plate with six violet spines and an indigo constellation of dots; grown, it hangs head-down at the hub of its orb web, beaded with gold dew stars.',
   spinorbit:
-    'A silk orbit ring with star beads circles the abdomen. Old sky-charts of the Starwell were copied from the backs of Spindots asleep in their webs.',
+    'Hangs head-down at the hub of an orb web with gold dew stars, legs spread on the spokes. Old sky-charts of the Starwell were copied from the backs of Spindots asleep in their webs.',
 };
