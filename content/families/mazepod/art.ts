@@ -62,27 +62,26 @@ const antenna = (pts: XY[], r: number) =>
 /** A fan of sticky droplets from a papilla, arcing forward and down, shrinking as they fly. */
 const spray = (p: XY, a0: number, da: number): XY[] => {
   const out: XY[] = [];
-  let d = 16;
-  for (let i = 0; i < 7; i++) {
-    const t = ((a0 + i * da) * Math.PI) / 180;
+  for (let i = 0; i < 6; i++) {
+    const t = ((a0 + i * da + (i % 2 ? 10 : -10)) * Math.PI) / 180;
+    const d = 16 + i * 9.4;
     out.push([r1(p[0] + Math.cos(t) * d), r1(p[1] + Math.sin(t) * d)]);
-    d += 13 - i * 0.7;
   }
   return out;
 };
-const dropR = (i: number) => 8.4 - i * 0.45;
+const dropR = (i: number) => 7.8 - i * 0.5;
 
 /**
  * The slime-net spray: from two amber gland papillae beside the mouth, two fans of sticky droplets
  * arc forward and down, and one thin wavy thread joins a few of them into a net.
  */
 function jets(a: XY, b: XY) {
-  const fa = spray(a, -4, 10);
-  const fb = spray(b, 22, 8);
-  const net = [fa[1], fb[3], fa[5]] as XY[];
+  const fa = spray(a, 6, 3);
+  const fb = spray(b, 34, 4);
+  const net = [fa[2], fb[3], fa[5]] as XY[];
   return [
     pa('second', tube(net.map(([x, y], i): P3 => [x, y + (i % 2 ? 3 : -3), 6]))),
-    ...[...fa, ...fb].map(([x, y], i) => sub(ci('second', x, y, dropR(i % 7)), 0.45)),
+    ...[...fa, ...fb].map(([x, y], i) => sub(ci('second', x, y, dropR(i % 6)), 0.45)),
     sub(ci('accent', a[0], a[1], 11), 0.5),
     sub(ci('accent', b[0], b[1], 11), 0.5),
   ];
@@ -237,7 +236,7 @@ function worm(o: Worm) {
     anatomy: ['legs', 'jaws', 'claws'],
     hook: o.lace
       ? 'slime-net jets beside the head, and a lace thread draped on a maze back'
-      : 'thin slime-net strands spraying from two glands beside the head',
+      : 'a slime-droplet spray from two glands beside the head',
   });
 }
 
