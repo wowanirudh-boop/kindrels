@@ -1,6 +1,7 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
+  ci,
   el,
   form,
   lw,
@@ -281,8 +282,8 @@ const sporegrove = form({
   eyes: {
     style: 'keen',
     at: [
-      [94, -126],
-      [107, -130],
+      [94, -122],
+      [107, -126],
     ],
     size: 23,
   },
@@ -297,7 +298,21 @@ const sporegrove = form({
   batch,
 });
 
+/**
+ * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
+ * and the frame counts an eye as `size / 2` while its outline reaches a little further.
+ */
+function eyeCap(a: FormArt): FormArt {
+  const h = a.eyes.size / 2;
+  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
+  const i = Math.max(
+    0,
+    a.pieces.findIndex((p) => p.bone === 'head'),
+  );
+  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
+}
+
 export default {
   provenance: provenance('content/families/sporestar/brief.ts', 'T23d', 3),
-  arts: [sporestar, sporegrove],
+  arts: [sporestar, eyeCap(sporegrove)],
 } satisfies FormArtModule;

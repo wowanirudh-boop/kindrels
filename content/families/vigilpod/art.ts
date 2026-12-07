@@ -1,4 +1,4 @@
-import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
+import type { FormArt, FormArtModule, PaletteSlot } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -220,7 +220,7 @@ function crab(o: Opts) {
     pieces,
     eyes: {
       style: 'compound',
-      at: [eyeN, eyeF],
+      at: [eyeN, eyeF].map(([x, y]) => [x, y + 4] as XY),
       size: r1(20 * o.v.s),
       iris: 'accent',
     },
@@ -256,7 +256,21 @@ const vigilstar = crab({
   hook: 'a horseshoe crab levered up on its tail spike, its dome a lit constellation facing the sky',
 });
 
+/**
+ * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
+ * and the frame counts an eye as `size / 2` while its outline reaches a little further.
+ */
+function eyeCap(a: FormArt): FormArt {
+  const h = a.eyes.size / 2;
+  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
+  const i = Math.max(
+    0,
+    a.pieces.findIndex((p) => p.bone === 'head'),
+  );
+  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
+}
+
 export default {
   provenance: provenance('content/families/vigilpod/brief.ts', 'T23d', 2),
-  arts: [vigilpod, vigilstar],
+  arts: [eyeCap(vigilpod), vigilstar],
 } satisfies FormArtModule;

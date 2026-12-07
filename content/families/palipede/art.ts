@@ -98,7 +98,7 @@ function make(s: Spec) {
     palette,
     pieces: [
       px('tail', 'tail1', 0, { role: 'hook', surface: 'gel' }, ...wisps),
-      pc('legsF', 'legBF', 1, ...far),
+      ...(far.length ? [pc('legsF', 'legBF', 1, ...far)] : []),
       px('body', 'body', 3, { belly: { fill: 'second', depth: 0.2 } }, ...rings),
       pc('legsN', 'legFN', 4, ...near),
       pc('head', 'head', 5, ...head),
