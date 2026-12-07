@@ -445,7 +445,7 @@ export function renderReport(run: BalanceRun): string {
     ),
   );
   s.push(
-    'Cooperative combos (doubles): partners split two catalog recipes; the tested side may call Coordinate, the other may not. "Forced" adds Coordinate whenever both partners attack one foe and the side has the CP (a measuring device, not an AI).',
+    'Cooperative combos (doubles): partners split two catalog recipes; the tested side may call Coordinate, the other may not. "Forced" adds Coordinate whenever the partners’ moves make a catalog recipe (either order, a support move included) or both attack one foe, and the side has the CP (a measuring device, not an AI).',
   );
   s.push(
     table(
