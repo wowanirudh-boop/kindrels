@@ -34,3 +34,6 @@ if (params.get('scene') === 'world-fixture')
 // The battle view on a fixture battle (track T17): `?scene=battle-fixture`.
 if (params.get('scene') === 'battle-fixture')
   void import('../battle/fixtureEntry').then((m) => m.startBattleFixture(game, params));
+// The playable Tidewater slice from the university hub (track T21): `?scene=slice`.
+if (params.get('scene') === 'slice')
+  void import('../world/sliceEntry').then((m) => m.startSlice(game, params));
