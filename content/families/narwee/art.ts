@@ -80,14 +80,14 @@ const narwee = form({
       ln('M96 -54Q106 -50 114 -56'),
       lw('M-30 -116Q0 -118 26 -110', 0.6),
     ),
-    px('tusk', 'head', 3, { ...ice, role: 'hook' }, ...tusk(106, -70, 136, -70, 9, 6, 1)),
+    px('tusk', 'head', 3, { ...ice, role: 'hook' }, ...tusk(106, -70, 136, -70, 9, 6.5, 1)),
     px(
       'flipper',
       'wingN',
       4,
       { surface: 'glossy' },
       lf('base', 56, -56, 24, -4, 24, -6),
-      sub(lf('extra', 40, -30, 24, -4, 12, -2), 0.4),
+      sub(lf('extra', 40, -30, 24, -4, 13, -2), 0.4),
     ),
   ],
   eyes: {

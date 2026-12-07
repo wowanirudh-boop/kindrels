@@ -23,13 +23,13 @@ const palette = { base: '#454B57', second: '#F2F2EE', accent: '#6FB8D8', extra: 
 const soft = { surface: 'fur' } as const;
 type XY = [number, number];
 
-/** A rain-cloud wisp: flat overlapping puffs round (x, y), trailing off a wing tip, a sea-cyan rain streak below. */
+/** A rain-cloud wisp trailing behind a wing tip at (x, y): a long low cloud with two rain streaks below. */
 const wisp = (x: number, y: number, r: number) => [
-  sub(el('second', x - r * 1.1, y + r * 0.15, r * 0.95, r * 0.55), 0.45),
-  sub(el('second', x + r * 0.7, y + r * 0.2, r * 0.85, r * 0.5), 0.45),
-  sub(el('second', x - r * 0.1, y - r * 0.3, r * 0.9, r * 0.62), 0.45),
-  sub(lf('accent', x - r * 0.6, y + r * 0.5, x - r * 1.1, y + r * 1.9, 20, 0), 0.4),
-  sub(lf('accent', x + r * 0.4, y + r * 0.55, x - r * 0.1, y + r * 1.8, 20, 0), 0.4),
+  sub(lf('accent', x - r * 0.4, y + r * 0.3, x - r * 1.0, y + r * 1.6, 20, 0), 0.4),
+  sub(lf('accent', x + r * 0.6, y + r * 0.3, x + r * 0.1, y + r * 1.5, 20, 0), 0.4),
+  sub(el('extra', x - r * 0.9, y + r * 0.1, r * 1.3, r * 0.42, -8), 0.45),
+  sub(el('extra', x + r * 0.5, y - r * 0.05, r * 1.0, r * 0.48, -8), 0.45),
+  sub(el('extra', x - r * 0.1, y - r * 0.3, r * 0.7, r * 0.42, -8), 0.45),
 ];
 
 /** A splash crown where a webbed foot slaps the wave top. */
@@ -56,17 +56,17 @@ const squallow = form({
   cls: 'l',
   palette,
   pieces: [
-    // Far wing, raised high and back in the V, pale bar across the coverts, a cloud wisp at its tip.
+    // Far wing, long and pointed, raised high and back in the V, a rain-cloud wisp trailing its tip.
     px(
       'wingF',
       'wingF',
       0,
       soft,
-      ...wisp(-196, -380, 34),
-      pa('base', 'M14 -196C-34 -262 -100 -320 -160 -356C-150 -310 -120 -246 -60 -172Z'),
-      ...feathers('base', [-120, -320], 206, 250, 4, 92, 26, { shrink: 0.25 }),
-      mk(lf('extra', -10, -206, -110, -290, 30, -6)),
-      lw('M2 -200Q-80 -280 -150 -346', 0.6),
+      ...wisp(-196, -366, 36),
+      pa('base', 'M20 -196C-20 -250 -110 -320 -220 -372C-170 -318 -110 -240 -60 -170Z'),
+      ...feathers('base', [-90, -268], 196, 214, 3, 100, 24, { shrink: 0.3 }),
+      mk(lf('extra', -6, -204, -100, -286, 28, -6)),
+      lw('M8 -200Q-90 -286 -210 -366', 0.6),
     ),
     // Short square tail.
     px(
@@ -107,17 +107,17 @@ const squallow = form({
       sub(ca('base', 114, -214, 146, -208, 12, 10), 0.45),
       lw('M118 -194L156 -184', 0.6),
     ),
-    // Near wing, raised high in the V with the pale bar and a cloud wisp at its tip.
+    // Near wing, long and pointed, raised high over the back, pale bar, a rain-cloud wisp at its tip.
     px(
       'wing',
       'wingN',
       5,
       { ...soft, role: 'feature' },
-      ...wisp(-6, -404, 34),
-      pa('base', 'M-20 -172C-50 -240 -50 -310 -24 -370C10 -330 52 -270 72 -214C74 -190 58 -168 40 -160Z'),
-      ...feathers('base', [-10, -320], 236, 282, 4, 92, 28, { shrink: 0.25 }),
-      mk(lf('extra', 46, -186, -6, -300, 30, 8)),
-      lw('M48 -176Q10 -280 -20 -360', 0.6),
+      ...wisp(-80, -412, 36),
+      pa('base', 'M-34 -160C-64 -230 -80 -330 -84 -430C-40 -360 20 -280 50 -206C56 -180 40 -160 20 -152Z'),
+      ...feathers('base', [-40, -280], 220, 236, 3, 92, 24, { shrink: 0.3 }),
+      mk(lf('extra', 30, -186, -40, -300, 30, 6)),
+      lw('M34 -172Q-24 -280 -80 -418', 0.6),
     ),
   ],
   eyes: {

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/xylonip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Xylonip',
         types: ['bug'],
         base: {
-          hp: 50,
-          atk: 64,
-          def: 68,
-          spa: 52,
+          hp: 51,
+          atk: 77,
+          def: 52,
+          spa: 53,
           spd: 52,
-          spe: 61,
+          spe: 62,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'bulwark', 'charger'],
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'xylonip-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'def',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -275,17 +275,17 @@ export const FAMILY = defineFamily(
         name: 'Xylostag',
         types: ['bug'],
         base: {
-          hp: 73,
-          atk: 93,
-          def: 99,
-          spa: 76,
-          spd: 76,
-          spe: 90,
+          hp: 74,
+          atk: 112,
+          def: 76,
+          spa: 77,
+          spd: 77,
+          spe: 91,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'bulwark', 'charger'],
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'xylonip-family-grit',
@@ -295,7 +295,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'def',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -502,14 +502,14 @@ export const FAMILY = defineFamily(
         name: 'Xylodrake',
         types: ['fighting', 'dragon'],
         base: {
-          hp: 70,
-          atk: 113,
-          def: 95,
+          hp: 71,
+          atk: 124,
+          def: 81,
           spa: 76,
-          spd: 72,
-          spe: 81,
+          spd: 73,
+          spe: 82,
         },
-        anatomy: ['legs', 'jaws', 'horns', 'hands'],
+        anatomy: ['legs', 'jaws', 'horns'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['ironfist', 'skydancer', 'bruiser'],
@@ -522,7 +522,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'def',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -621,7 +621,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 158,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'horncrest-charge',
           },
           {
             level: 193,
@@ -700,9 +700,9 @@ export const FAMILY = defineFamily(
           'crushing-hug',
           'ancestral-blast',
           'husk-breaker',
-          'grapple-throw',
-          'canopy-beam',
           'guard-breaker',
+          'canopy-beam',
+          'horncrest-charge',
           'hoard-guard',
           'bracing-stance',
           'mountain-breaker',
@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   xylonip:
-    'A wood-boring stag beetle whose mandibles grow like a deer’s antlers; in the First Wilds some young turn into an upright, dragon-plated brawler.',
+    'A wood-boring stag beetle whose mandibles grow like a deer’s antlers; in the First Wilds some young turn instead into a low, dragon-scaled charger that rams rivals off the oldest logs with one long horn.',
   xylostag:
-    'The body lengthens on tall legs and the mandibles branch into full three-tine antlers. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck.',
+    'The body lengthens on tall legs and the mandibles branch into full three-tine antlers. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck. In the First Wilds a Xylodrake can shove a fallen giant-tree log a full length with one charge.',
   xylodrake:
-    'Stands upright on four legs and boxes with clubbed front legs. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck.',
+    'Drops into a low, wide armoured charging crouch. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck. In the First Wilds a Xylodrake can shove a fallen giant-tree log a full length with one charge.',
 };
