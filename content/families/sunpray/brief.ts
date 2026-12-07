@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   motion: 'sway idle, the lamp tips glowing; strike attack',
   typeLogic:
     'Fighting: an ambush striker that becomes a duellist, with trapezoid forearm guards and a fencer’s stance. Light: its forearm tips glow like lamp filaments and its crest radiates star points.',
-  palette: { base: '#F2E6A0', second: '#7C8A3A', accent: '#FFFBE6', extra: '#C8402F' },
+  palette: { base: '#F2E6A0', second: '#56692A', accent: '#FFFBE6', extra: '#C8402F' },
   typeCueSlot: 'base',
   shapeCues: {
     fighting:
@@ -45,7 +45,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting', 'light'],
-      change: 'base: a mantis with a star crest, holding its forearms raised with glowing lamp-filament tips',
+      change:
+        'base: a mantis with a triangular head, a long thin prothorax and a star crest; its spined forelegs are folded in the praying pose with a glowing lamp-filament bulb at each tibia hook',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
     {

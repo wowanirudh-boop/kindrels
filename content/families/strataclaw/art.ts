@@ -1,12 +1,11 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
+  claws,
   el,
   form,
   lf,
   limb,
-  ln,
   lw,
   mk,
   motion,
@@ -19,30 +18,46 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'strataclaw';
-/** Rust-red fur, ochre strata, steel claws and slate band, copper ore. */
+/** Rust-red fur, ochre strata, steel claws and slate bands, copper ore. */
 const palette = { base: '#8E3B34', second: '#D6A24A', accent: '#AEB9C4', extra: '#D9773A' };
 const fur = { surface: 'fur' } as const;
 
 type XY = [number, number];
+type S = 'base' | 'second' | 'accent' | 'extra';
 
-/** A bevelled iron claw blade from `at`, `len` long, angled `ang` degrees below the horizontal. */
-function blade([x, y]: XY, len: number, ang: number, w: number, bevel = true) {
-  const a = (ang * Math.PI) / 180;
-  const c = Math.cos(a);
-  const s = Math.sin(a);
-  const P = (u: number, v: number): number[] => [
-    Math.round(x + c * u - s * v),
-    Math.round(y + s * u + c * v),
-  ];
-  const out = [
-    sub(po('accent', ...P(-4, -w), ...P(len * 0.62, -w * 0.8), ...P(len, w * 0.4), ...P(-4, w)), 0.45),
-  ];
-  if (bevel) {
-    const [x0, y0] = P(2, -w * 0.15);
-    const [x1, y1] = P(len * 0.72, -w * 0.05);
-    out.push(lw(`M${x0} ${y0}L${x1} ${y1}`, 0.6));
+/** The back line from rump to shoulder hump to neck; the strata follow it. */
+const BACK: XY[] = [
+  [-112, -66],
+  [-90, -108],
+  [-60, -140],
+  [-26, -170],
+  [10, -186],
+  [44, -178],
+  [70, -150],
+];
+
+const r1 = (v: number) => Math.round(v * 10) / 10;
+
+/** A point `d` units inside the back line at point i (the inward normal points into the body). */
+function inset(pts: XY[], i: number, d: number): XY {
+  const a = pts[Math.max(0, i - 1)] as XY;
+  const b = pts[Math.min(pts.length - 1, i + 1)] as XY;
+  const [x, y] = pts[i] as XY;
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  // Back runs left to right, so the right-hand normal (into the body) is (-dy, dx) / len.
+  return [r1(x - ((b[1] - a[1]) / len) * d), r1(y + ((b[0] - a[0]) / len) * d)];
+}
+
+/** A band of hide between two depths below the back line, from point i0 to i1. */
+function band(fill: S, d0: number, d1: number, i0 = 0, i1 = BACK.length - 1): Prim {
+  const top: number[] = [];
+  const bot: number[] = [];
+  for (let i = i0; i <= i1; i++) {
+    top.push(...inset(BACK, i, d0));
+    const [x, y] = inset(BACK, i, d1);
+    bot.unshift(x, y);
   }
-  return out;
+  return po(fill, ...top, ...bot);
 }
 
 const strataclaw = form({
@@ -58,197 +73,97 @@ const strataclaw = form({
       'legFF',
       1,
       fur,
-      ...limb({
-        hip: [-78, -60],
-        knee: [-82, -32],
-        ankle: [-80, -14],
-        thigh: 20,
-        shin: 16,
-        fill: 'base',
-        haunch: false,
-      }),
-      ...limb({
-        hip: [40, -80],
-        knee: [58, -46],
-        ankle: [70, -18],
-        thigh: 20,
-        shin: 18,
-        fill: 'base',
-        haunch: false,
-        footLen: 40,
-        toes: 0,
-      }),
-      ...blade([84, -26], 34, 44, 8, false),
-      ...blade([90, -18], 30, 22, 7.5, false),
+      ...limb({ hip: [-86, -70], knee: [-92, -40], ankle: [-90, -16], thigh: 20, shin: 15, fill: 'base', claws: 'accent' }),
+      ...limb({ hip: [40, -110], knee: [62, -64], ankle: [74, -18], thigh: 22, shin: 18, fill: 'base', footLen: 40, toes: 0 }),
     ),
-    px('tail', 'tail1', 2, fur, sub(tuft('base', [-100, -78], [-120, -96], 3, 22), 0.5)),
+    px('tail', 'tail1', 2, fur, sub(tuft('base', [-108, -62], [-130, -80], 3, 20), 0.5)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.18 } },
-      pa('base', 'M-110 -12C-124 -60 -104 -116 -44 -132C8 -144 58 -128 78 -96L82 -30Q0 -6 -110 -12Z'),
-      lw('M-100 -46Q-92 -40 -84 -46', 0.7),
-      lw('M-30 -34Q-22 -28 -14 -34', 0.7),
+      { ...fur, belly: { fill: 'second', depth: 0.16 } },
+      pa('base', 'M-118 -14C-126 -50 -122 -84 -112 -66C-100 -112 -60 -146 -26 -170C10 -194 50 -184 72 -150C90 -122 92 -80 88 -30Q0 -6 -118 -14Z'),
+      lw('M-90 -46Q-82 -40 -74 -46', 0.7),
     ),
     px(
       'strata',
       'body',
       4,
       { surface: 'stone', role: 'hook' },
-      po(
-        'second',
-        -110,
-        -56,
-        -108,
-        -94,
-        -92,
-        -116,
-        -72,
-        -120,
-        -64,
-        -142,
-        -40,
-        -146,
-        -34,
-        -168,
-        -8,
-        -174,
-        4,
-        -158,
-        24,
-        -162,
-        34,
-        -144,
-        56,
-        -140,
-        64,
-        -122,
-        82,
-        -100,
-        78,
-        -84,
-        40,
-        -100,
-        0,
-        -110,
-        -40,
-        -106,
-        -80,
-        -88,
-      ),
-      sub(
-        po(
-          'accent',
-          -108,
-          -74,
-          -60,
-          -92,
-          0,
-          -106,
-          50,
-          -116,
-          76,
-          -108,
-          80,
-          -96,
-          50,
-          -104,
-          0,
-          -94,
-          -60,
-          -80,
-          -100,
-          -62,
-        ),
-        0.45,
-      ),
-      sub(
-        po('base', -94, -110, -40, -124, 10, -136, 60, -134, 62, -122, 10, -122, -40, -110, -96, -96),
-        0.45,
-      ),
-      sub(po('accent', -62, -140, -20, -152, 22, -156, 30, -142, -20, -136, -60, -124), 0.45),
-      sub(po('extra', -72, -96, -58, -102, -50, -92, -58, -82, -70, -86), 0.4),
-      sub(po('extra', -8, -120, 6, -124, 14, -112, 2, -104, -10, -110), 0.4),
-      sub(po('extra', 40, -132, 52, -128, 54, -118, 42, -116), 0.4),
-      lw('M-96 -54L-40 -68L20 -82', 0.6),
-      lw('M-28 -162L-4 -164', 0.6),
+      // Hide breaking into rock: bands follow the back, the top one rising into a cliff over the shoulders.
+      po('second', -114, -62, -100, -98, -76, -128, -54, -146, -44, -168, -26, -176, -18, -200, 2, -204, 10, -224, 30, -220, 38, -198, 56, -190, 62, -168, 76, -150, 70, -132, 40, -148, 8, -152, -24, -138, -56, -112, -84, -82, -104, -46),
+      sub(band('accent', 18, 32, 0, 6), 0.45),
+      sub(band('base', 44, 58, 0, 5), 0.45),
+      sub(po('accent', -30, -174, -20, -196, 0, -200, 8, -218, 28, -214, 34, -196, 52, -186, 32, -186, 6, -190, -14, -180), 0.45),
+      sub(po('extra', -52, -154, -38, -152, -46, -134, -28, -118, -38, -98, -52, -100, -44, -116, -60, -132), 0.4),
+      sub(po('extra', 20, -184, 30, -182, 24, -164, 38, -150, 32, -136, 22, -138, 26, -150, 12, -164), 0.4),
+      lw('M-96 -70L-70 -106L-34 -134', 0.6),
     ),
     px(
       'ore',
       'body',
       5,
       { surface: 'metal', role: 'feature' },
-      po('extra', -30, -164, -48, -192, -40, -202, -16, -170),
-      po('extra', -18, -168, -20, -206, -10, -214, -2, -172),
-      po('extra', -4, -170, 4, -192, 14, -190, 8, -166),
-      lw('M-14 -206L-10 -174', 0.6),
+      po('extra', 6, -220, -6, -246, 4, -254, 18, -222),
+      po('extra', 16, -222, 24, -252, 36, -246, 28, -218),
+      po('extra', -2, -214, -20, -232, -10, -238, 8, -216),
+      lw('M10 -248L12 -224', 0.6),
     ),
     px(
       'legs',
       'legFN',
       6,
       fur,
-      ...limb({
-        hip: [-56, -74],
-        knee: [-60, -36],
-        ankle: [-56, -14],
-        thigh: 24,
-        shin: 18,
-        fill: 'base',
-        toes: 3,
-      }),
-      ...limb({
-        hip: [58, -94],
-        knee: [80, -56],
-        ankle: [98, -24],
-        thigh: 24,
-        shin: 21,
-        fill: 'base',
-        footLen: 30,
-        toes: 0,
-      }),
-      sub(el('base', 116, -20, 22, 16, -10), 0.5),
-      lw('M124 -32Q128 -20 124 -8', 0.6),
+      ...limb({ hip: [-64, -76], knee: [-74, -40], ankle: [-66, -16], thigh: 24, shin: 17, fill: 'base', toes: 3, claws: 'accent' }),
+      ...limb({ hip: [56, -124], knee: [84, -74], ankle: [100, -22], thigh: 32, shin: 25, fill: 'base', footLen: 52, toes: 3 }),
     ),
     px(
       'claws',
       'legFN',
       7,
       { surface: 'metal', role: 'feature' },
-      ...blade([124, -36], 46, 26, 7.5),
-      ...blade([132, -23], 44, 12, 7.5),
-      ...blade([134, -10], 36, 0, 7),
+      ...claws(
+        'accent',
+        [
+          [116, -38],
+          [122, -28],
+          [122, -17],
+        ],
+        44,
+        8,
+        0.34,
+      ),
+      lw('M122 -42Q142 -40 156 -30M128 -31Q148 -28 160 -17', 0.6),
     ),
     px(
       'head',
       'head',
       8,
       fur,
-      el('base', 94, -86, 32, 28, -12),
-      ca('base', 112, -82, 140, -62, 15, 9),
-      mk(lf('second', 140, -64, 82, -110, 14, -3)),
-      sub(ci('base', 76, -108, 10), 0.5),
-      sub(el('extra', 141, -60, 8, 7), 0.4),
-      ln('M136 -52Q124 -50 112 -62'),
+      el('base', 96, -84, 30, 26, -14),
+      ca('base', 110, -78, 146, -52, 15, 8),
+      mk(lf('second', 146, -54, 76, -104, 15, -3)),
+      sub(el('extra', 148, -48, 9, 8), 0.4),
+      sub(el('base', 78, -104, 9, 8), 0.5),
+      lw('M144 -42Q130 -40 116 -54', 0.7),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [102, -92],
-      [114, -88],
+      [104, -88],
+      [116, -82],
     ],
-    size: 24,
+    size: 23,
   },
-  head: [96, -80],
-  mouth: [130, -56],
-  center: [-14, -78],
+  head: [98, -84],
+  mouth: [136, -46],
+  center: [-14, -90],
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
-  hook: 'a stepped outcrop of banded ochre and slate strata with copper ore seams rising from the back',
-  k: 0.76,
-  dx: -18,
+  hook: 'its own back hide breaking into a cliff of banded ochre and slate strata with copper ore seams, highest over the shoulder hump',
+  k: 0.8,
+  dx: -12,
 });
 
 export default {

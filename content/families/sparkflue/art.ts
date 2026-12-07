@@ -1,12 +1,29 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, limb, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  lf,
+  ln,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  scaleRows,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'sparkflue';
 /** Charcoal hide, ash-grey belly and claws, ember orange glow, flame yellow. */
 const palette = { base: '#3A3640', second: '#B9B1AA', accent: '#F07A2A', extra: '#FFD24A' };
 const r = Math.round;
 type XY = [number, number];
+type T = [number, number, number];
 type F = 'base' | 'second' | 'accent' | 'extra';
+const P = (x: number, y: number) => `${r(x)} ${r(y)}`;
 
 /** A teardrop flame tip from a round base at b to a point at t, w wide, the tip curling `curl`. */
 function flame(fill: F, b: XY, t: XY, w: number, curl = 0): Prim {
@@ -16,69 +33,169 @@ function flame(fill: F, b: XY, t: XY, w: number, curl = 0): Prim {
   const nx = -uy;
   const ny = ux;
   const h = w / 2;
-  const P = (x: number, y: number) => `${r(x)} ${r(y)}`;
-  const tx = t[0] + nx * curl;
-  const ty = t[1] + ny * curl;
   return pa(
     fill,
-    `M${P(b[0] + nx * h, b[1] + ny * h)}Q${P(b[0] + ux * len * 0.55 + nx * h * 1.05, b[1] + uy * len * 0.55 + ny * h * 1.05)} ${P(tx, ty)}Q${P(b[0] + ux * len * 0.5 - nx * h * 0.9, b[1] + uy * len * 0.5 - ny * h * 0.9)} ${P(b[0] - nx * h, b[1] - ny * h)}C${P(b[0] - nx * h - ux * h * 1.2, b[1] - ny * h - uy * h * 1.2)} ${P(b[0] + nx * h - ux * h * 1.2, b[1] + ny * h - uy * h * 1.2)} ${P(b[0] + nx * h, b[1] + ny * h)}Z`,
+    `M${P(b[0] + nx * h, b[1] + ny * h)}Q${P(b[0] + ux * len * 0.55 + nx * h * 1.05, b[1] + uy * len * 0.55 + ny * h * 1.05)} ${P(t[0] + nx * curl, t[1] + ny * curl)}Q${P(b[0] + ux * len * 0.5 - nx * h * 0.9, b[1] + uy * len * 0.5 - ny * h * 0.9)} ${P(b[0] - nx * h, b[1] - ny * h)}C${P(b[0] - nx * h - ux * h * 1.2, b[1] - ny * h - uy * h * 1.2)} ${P(b[0] + nx * h - ux * h * 1.2, b[1] + ny * h - uy * h * 1.2)} ${P(b[0] + nx * h, b[1] + ny * h)}Z`,
   );
 }
 
-/**
- * Banked-coal back: an ember seam (accent) along the spine with charcoal coal scales over it,
- * gaps between them glowing; each scale rises into a small flame-tip point.
- */
-function coals(pts: [number, number, number][], lean = -0.5): Prim[] {
-  const out: Prim[] = [];
-  const a = pts[0] as [number, number, number];
-  const z = pts[pts.length - 1] as [number, number, number];
-  out.push(sub(ca('accent', a[0], a[1], z[0], z[1], 7, 6), 0.4));
+/** Banked-coal back: an ember seam along the spine, charcoal flame-tip coal scales spaced over it. */
+function coals(pts: T[], lean = -0.5): Prim[] {
+  const a = pts[0] as T;
+  const z = pts[pts.length - 1] as T;
+  const out: Prim[] = [sub(ca('accent', a[0] - 6, a[1] + 2, z[0] + 6, z[1] + 2, 8, 7), 0.4)];
   for (const [x, y, s] of pts)
-    out.push(sub(flame('base', [x, y + s * 0.15], [x + s * lean, y - s * 0.9], s * 1.05, 0), 0.5));
+    out.push(sub(flame('base', [x, y + s * 0.1], [x + s * lean, y - s * 0.95], s * 0.95), 0.5));
   return out;
 }
 
 /**
- * A bellows throat pouch: an ember sac hanging from the jaw down the throat, folded across in
- * pleats like a forge bellows, with a yellow hot glow at the bottom of the fold.
+ * A monitor head from the jaw hinge (x0, y0): a long, tapered, slightly arched skull with a
+ * rounded snout tip, a jaw line, a nostril near the tip and a brow ridge over the eye.
  */
-function pouch(cx: number, cy: number, rx: number, ry: number, pleats: number): Prim[] {
-  const out: Prim[] = [el('accent', cx, cy, rx, ry, -18)];
-  out.push(sub(el('extra', cx + rx * 0.1, cy + ry * 0.42, rx * 0.55, ry * 0.36, -18), 0.4));
-  for (let i = 0; i < pleats; i++) {
-    const y = cy - ry * 0.62 + (ry * 1.25 * (i + 0.5)) / pleats;
-    const w = rx * Math.sqrt(Math.max(0.2, 1 - ((y - cy) / ry) ** 2)) * 0.92;
-    out.push(
-      lw(`M${r(cx - w)} ${r(y + w * 0.3)}Q${r(cx)} ${r(y + ry * 0.24)} ${r(cx + w)} ${r(y - w * 0.32)}`, 0.6),
-    );
+function head(x0: number, y0: number, L: number, H: number, arch = 0.1): Prim[] {
+  const d =
+    `M${P(x0, y0 - H * 0.5)}C${P(x0 + L * 0.3, y0 - H * (0.72 + arch))} ${P(x0 + L * 0.7, y0 - H * 0.42)} ${P(x0 + L, y0 - H * 0.1)}` +
+    `Q${P(x0 + L + H * 0.22, y0 + H * 0.06)} ${P(x0 + L - 3, y0 + H * 0.22)}` +
+    `C${P(x0 + L * 0.6, y0 + H * 0.4)} ${P(x0 + L * 0.25, y0 + H * 0.52)} ${P(x0, y0 + H * 0.45)}` +
+    `Q${P(x0 - H * 0.35, y0)} ${P(x0, y0 - H * 0.5)}Z`;
+  return [
+    pa('base', d),
+    sub(lf('base', r(x0 + L * 0.12), r(y0 - H * 0.4), r(x0 + L * 0.5), r(y0 - H * 0.46), 12.5, -3), 0.5),
+    sub(el('base', r(x0 + L * 0.86), r(y0 - H * 0.12), 6.5, 5.8, -10), 0.45),
+    ln(`M${P(x0 + L - 4, y0 + H * 0.08)}Q${P(x0 + L * 0.5, y0 + H * 0.3)} ${P(x0 + L * 0.1, y0 + H * 0.14)}`),
+  ];
+}
+
+/** A flicking forked tongue from the snout tip. */
+const tongue = (x: number, y: number): Prim[] => [
+  sub(ca('accent', x - 6, y, x + 10, y + 2, 5.8, 5.8), 0.4),
+  sub(lf('accent', x + 6, y, x + 22, y - 6, 11.5, 0), 0.4),
+  sub(lf('accent', x + 6, y + 3, x + 22, y + 10, 11.5, 0), 0.4),
+];
+
+/**
+ * A pleated dewlap hanging from the lower jaw (chin attach C) to the throat (N), `D` deep: an
+ * ember sac with a yellow hot core, and ember pleats fanning from the jaw hinge with the glow
+ * showing between them, like the folds of a forge bellows.
+ */
+function dewlap(C: XY, N: XY, D: number, n: number): Prim[] {
+  const B: XY = [(C[0] + N[0]) / 2, Math.max(C[1], N[1]) + D];
+  const sac = `M${P(...C)}C${P(C[0] + 4, C[1] + D * 0.7)} ${P(B[0] + (C[0] - B[0]) * 0.55, B[1])} ${P(...B)}C${P(B[0] - (B[0] - N[0]) * 0.6, B[1])} ${P(N[0] - 4, N[1] + D * 0.4)} ${P(...N)}Q${P((C[0] + N[0]) / 2, (C[1] + N[1]) / 2 - 4)} ${P(...C)}Z`;
+  const apex: XY = [N[0] + (C[0] - N[0]) * 0.45, (C[1] + N[1]) / 2 - 2];
+  const out: Prim[] = [pa('extra', sac)];
+  for (let i = 0; i < n; i++) {
+    const t = (i + 0.5) / n;
+    // rim point along the lower curve, pulled a little inside
+    const a = Math.PI * (0.15 + 0.7 * t);
+    const rx = Math.abs(C[0] - N[0]) / 2;
+    const tip: XY = [B[0] + Math.cos(a) * rx * 0.85, B[1] - D * 0.5 + Math.sin(a) * D * 0.42];
+    out.push(sub(ca('accent', r(apex[0]), r(apex[1]), r(tip[0]), r(tip[1]), 5.6, r(D * 0.08 + 4)), 0.45));
   }
   return out;
 }
 
-/** A sprawling leg: haunch bent out, shin down to a clawed paw (claws on near legs only). */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, near: boolean, dir: 1 | -1 = 1) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t * 0.82,
-    shin: t * 0.72,
-    fill: 'base',
-    foot: 'paw',
-    toes: near ? 3 : 2,
-    ...(near ? { claws: 'second' as const } : {}),
-    footLen: t * 2.4,
-    dir,
-  });
+/** A sprawling leg: upper limb out to a raised elbow, forearm down, a palm and long clawed toes. */
+function sprawl(sh: XY, elb: XY, wr: XY, t: number, toes = 3): Prim[] {
+  const pts: XY[] = [];
+  for (let i = 0; i < toes; i++) pts.push([wr[0] + 8 + i * 3, -7 + i * 0.5]);
+  return [
+    ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.82),
+    sub(ca('base', elb[0], elb[1], wr[0], wr[1], t * 0.8, t * 0.62), 0.45),
+    sub(el('base', wr[0] + 3, -6, t * 0.95, 6), 0.45),
+    ...claws('second', pts, t + 5, toes === 3 ? 12 : 8, 0.12),
+  ];
+}
 
-/** A monitor head: a flat skull, a long tapering snout, jaw seam and nostril. */
-const head = (x: number, y: number, s: number, rot: number): Prim[] => [
-  el('base', x, y, 24 * s, 14 * s, rot),
-  ca('base', x + 6 * s, y + 1 * s, x + 40 * s, y + 6 * s, 12 * s, 8 * s),
-  ln(`M${r(x + 2 * s)} ${r(y + 10 * s)}Q${r(x + 22 * s)} ${r(y + 15 * s)} ${r(x + 46 * s)} ${r(y + 8 * s)}`),
-  lw(`M${r(x + 36 * s)} ${r(y - 1 * s)}L${r(x + 41 * s)} ${r(y + 1 * s)}`, 0.6),
-];
+interface Lizard {
+  body: [number, number, number, number];
+  neck: T[];
+  tail: T[];
+  head: [number, number, number, number];
+  dewlap: [XY, XY, number, number];
+  legs: {
+    fn: [XY, XY, XY, number];
+    bn: [XY, XY, XY, number];
+    ff: [XY, XY, XY, number];
+    bf: [XY, XY, XY, number];
+  };
+  coals: T[];
+  extra?: Prim[];
+  crest?: Prim[];
+  vents?: Prim[];
+}
+
+function lizard(o: Lizard) {
+  const [cx, cy, rx, ry] = o.body;
+  const [x0, y0, L, H] = o.head;
+  const pieces = [
+    pc('legsF', 'legFF', 1, ...sprawl(...o.legs.ff, 2), ...sprawl(...o.legs.bf, 2)),
+    px('tail', 'tail1', 2, { belly: { fill: 'second', depth: 0.25 } }, pa('base', tube(o.tail))),
+    ...(o.crest ? [px('crest', 'crest', 3, { role: 'feature', surface: 'gel' }, ...o.crest)] : []),
+    px(
+      'body',
+      'body',
+      4,
+      { belly: { fill: 'second', depth: 0.3 } },
+      el('base', cx, cy, rx, ry, -3),
+      pa('base', tube(o.neck)),
+      ...scaleRows('base', cx - rx * 0.05, cy - ry * 0.12, rx * 0.72, ry * 0.42, o.crest ? 2 : 4, 9, {
+        span: [0.08, 0.92],
+        rim: 0,
+      }),
+    ),
+    px('coals', 'body', 5, o.crest ? {} : { role: 'feature' }, ...coals(o.coals, o.crest ? -0.3 : -0.5)),
+    pc('legs', 'legFN', 6, ...sprawl(...o.legs.fn), ...sprawl(...o.legs.bn)),
+    px('pouch', 'jaw', 7, { role: 'hook', surface: 'gel' }, ...dewlap(...o.dewlap)),
+    ...(o.vents ? [px('vents', 'head', 8, { role: 'feature' }, ...o.vents)] : []),
+    px('head', 'head', 9, {}, ...head(x0, y0, L, H), ...(o.extra ?? [])),
+  ];
+  return {
+    pieces,
+    eyes: {
+      style: 'keen' as const,
+      at: [
+        [r(x0 + L * 0.28), r(y0 - H * 0.16)],
+        [r(x0 + L * 0.28 + 13), r(y0 - H * 0.2)],
+      ] as [number, number][],
+      size: 20,
+      iris: 'accent' as const,
+      lid: 0.2,
+    },
+    head: [r(x0 + L * 0.4), y0] as [number, number],
+    mouth: [r(x0 + L), r(y0 + H * 0.1)] as [number, number],
+    center: [cx, cy] as [number, number],
+  };
+}
+
+const s1 = lizard({
+  body: [-8, -46, 50, 25],
+  neck: [
+    [24, -54, 19],
+    [36, -66, 17],
+    [44, -78, 16],
+  ],
+  tail: [
+    [-48, -44, 18],
+    [-74, -34, 12],
+    [-94, -22, 8],
+    [-106, -14, 6],
+  ],
+  head: [40, -88, 56, 38],
+  dewlap: [[70, -76], [32, -56], 16, 3],
+  legs: {
+    fn: [[20, -40], [40, -58], [52, -12], 10],
+    bn: [[-36, -40], [-56, -60], [-64, -12], 11],
+    ff: [[30, -44], [50, -60], [62, -14], 9],
+    bf: [[-48, -44], [-68, -62], [-78, -14], 10],
+  },
+  coals: [
+    [-36, -64, 12],
+    [-16, -68, 13],
+    [4, -69, 13],
+    [22, -65, 11],
+  ],
+});
 
 const sparkflue = form({
   id: 'sparkflue',
@@ -87,84 +204,48 @@ const sparkflue = form({
   cls: 's',
   palette,
   surface: 'matte',
-  pieces: [
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([28, -40], [46, -32], [50, -12], 11, false),
-      ...leg([-54, -40], [-74, -32], [-70, -12], 12, false),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      { belly: { fill: 'second', depth: 0.25 } },
-      pa(
-        'base',
-        tube([
-          [-58, -46, 18],
-          [-86, -36, 13],
-          [-106, -24, 9],
-          [-120, -16, 6],
-        ]),
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { belly: { fill: 'second', depth: 0.3 } },
-      el('base', -14, -48, 56, 22, -3),
-      pa(
-        'base',
-        tube([
-          [22, -56, 19],
-          [40, -74, 15],
-          [52, -90, 13],
-        ]),
-      ),
-    ),
-    px(
-      'coals',
-      'body',
-      4,
-      { role: 'feature' },
-      ...coals([
-        [-48, -64, 14],
-        [-28, -68, 16],
-        [-6, -70, 16],
-        [14, -67, 14],
-      ]),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([18, -38], [36, -28], [40, -10], 12, true),
-      ...leg([-42, -38], [-62, -28], [-56, -10], 13, true),
-    ),
-    px('pouch', 'jaw', 6, { role: 'hook', surface: 'gel' }, ...pouch(56, -70, 17, 16, 3)),
-    px('head', 'head', 7, {}, ...head(58, -98, 1, -8)),
-  ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [56, -103],
-      [68, -105],
-    ],
-    size: 18,
-    iris: 'accent',
-  },
-  head: [62, -98],
-  mouth: [100, -90],
-  center: [-14, -48],
+  ...s1,
   dx: 2,
   dy: -1.5,
-  motion: motion('breathe', 'lunge', 0.4, 0.03),
+  motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'an inflatable ember throat pouch pleated like a forge bellows',
+  hook: 'a pleated ember dewlap hanging from the jaw, glowing between its folds like a forge bellows',
   batch: 'P13',
+});
+
+const s2 = lizard({
+  body: [-12, -52, 60, 22],
+  neck: [
+    [32, -60, 19],
+    [46, -84, 15],
+    [52, -108, 13],
+  ],
+  tail: [
+    [-60, -50, 19],
+    [-90, -42, 14],
+    [-108, -38, 10],
+    [-118, -48, 7],
+  ],
+  head: [46, -120, 76, 32],
+  dewlap: [[84, -110], [40, -84], 20, 4],
+  legs: {
+    fn: [[24, -44], [46, -64], [58, -12], 11],
+    bn: [[-46, -44], [-68, -66], [-78, -12], 12],
+    ff: [[36, -48], [58, -66], [70, -14], 10],
+    bf: [[-58, -48], [-80, -68], [-92, -14], 11],
+  },
+  coals: [
+    [-52, -70, 13],
+    [-32, -73, 14],
+    [-12, -74, 14],
+    [8, -73, 13],
+    [26, -69, 11],
+  ],
+  extra: tongue(124, -116),
+  vents: [
+    sub(flame('base', [100, -128], [106, -144], 12, 2), 0.5),
+    sub(el('extra', 102, -134, 5.6, 5.6), 0.4),
+  ],
 });
 
 const scorchflue = form({
@@ -174,95 +255,52 @@ const scorchflue = form({
   cls: 'm',
   palette,
   surface: 'matte',
-  pieces: [
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([30, -44], [52, -36], [56, -12], 12, false),
-      ...leg([-60, -44], [-82, -36], [-80, -12], 13, false),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      { belly: { fill: 'second', depth: 0.25 } },
-      pa(
-        'base',
-        tube([
-          [-64, -54, 22],
-          [-94, -42, 16],
-          [-114, -42, 11],
-          [-126, -54, 8],
-        ]),
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { belly: { fill: 'second', depth: 0.3 } },
-      el('base', -16, -52, 62, 22, -2),
-      pa(
-        'base',
-        tube([
-          [26, -60, 19],
-          [42, -90, 15],
-          [50, -122, 13],
-        ]),
-      ),
-    ),
-    px(
-      'coals',
-      'body',
-      4,
-      { role: 'feature' },
-      ...coals([
-        [-60, -73, 13],
-        [-40, -78, 15],
-        [-18, -80, 16],
-        [4, -79, 15],
-        [24, -75, 13],
-      ]),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([20, -42], [42, -32], [46, -10], 13, true),
-      ...leg([-46, -42], [-68, -32], [-62, -10], 14, true),
-    ),
-    px('pouch', 'jaw', 6, { role: 'hook', surface: 'gel' }, ...pouch(56, -100, 20, 20, 3)),
-    px(
-      'vents',
-      'head',
-      7,
-      { role: 'feature' },
-      sub(flame('base', [94, -130], [100, -146], 12, 2), 0.5),
-      sub(flame('base', [104, -127], [112, -141], 11, 2), 0.5),
-      sub(el('extra', 96, -136, 5.6, 5.6, -10), 0.4),
-      sub(el('extra', 106, -132, 5.6, 5.6, -10), 0.4),
-    ),
-    px('head', 'head', 8, {}, ...head(60, -128, 1.05, -10)),
-  ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [58, -133],
-      [71, -135],
-    ],
-    size: 20,
-    iris: 'accent',
-  },
-  head: [64, -128],
-  mouth: [104, -122],
-  center: [-16, -52],
-  k: 0.94,
-  dx: 2,
+  ...s2,
+  eyes: { ...s2.eyes, size: 21 },
+  k: 0.89,
+  dx: -6,
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a bigger bellows throat pouch on a raised neck; glowing flue vents rise from the nostrils',
+  hook: 'a deeper pleated ember dewlap on a long raised neck; a flue vent glows on the snout and the forked tongue flicks',
   batch: 'P13',
+});
+
+const s3 = lizard({
+  body: [-22, -64, 70, 34],
+  neck: [
+    [22, -72, 28],
+    [38, -84, 22],
+    [48, -94, 19],
+  ],
+  tail: [
+    [-76, -62, 28],
+    [-100, -44, 20],
+    [-116, -26, 13],
+    [-122, -12, 8],
+  ],
+  head: [44, -100, 82, 44],
+  dewlap: [[84, -86], [26, -62], 30, 4],
+  legs: {
+    fn: [[16, -52], [42, -74], [56, -14], 16],
+    bn: [[-58, -52], [-82, -76], [-92, -14], 17],
+    ff: [[30, -56], [56, -76], [70, -16], 15],
+    bf: [[-70, -56], [-94, -78], [-106, -16], 16],
+  },
+  coals: [
+    [-62, -86, 17],
+    [-36, -95, 19],
+    [-8, -97, 19],
+    [18, -92, 17],
+  ],
+  crest: [
+    flame('accent', [-76, -84], [-94, -116], 20, -4),
+    flame('accent', [-50, -96], [-62, -140], 26, -5),
+    flame('accent', [-22, -100], [-28, -152], 28, -5),
+    flame('accent', [6, -96], [6, -140], 24, -4),
+    sub(flame('extra', [-28, -108], [-28, -140], 16, -3), 0.4),
+    sub(flame('extra', [6, -102], [6, -130], 13, -3), 0.4),
+  ],
+  vents: [sub(flame('base', [96, -112], [102, -130], 14, 2), 0.5), sub(el('extra', 98, -118, 6, 6), 0.4)],
 });
 
 const smeltflue = form({
@@ -272,109 +310,14 @@ const smeltflue = form({
   cls: 'l',
   palette,
   surface: 'matte',
-  pieces: [
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([26, -54], [52, -44], [56, -14], 17, false),
-      ...leg([-66, -54], [-90, -44], [-88, -14], 18, false),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      { belly: { fill: 'second', depth: 0.25 } },
-      pa(
-        'base',
-        tube([
-          [-74, -62, 28],
-          [-100, -44, 20],
-          [-116, -26, 13],
-          [-122, -12, 8],
-        ]),
-      ),
-    ),
-    px(
-      'crest',
-      'crest',
-      3,
-      { role: 'feature', surface: 'gel' },
-      flame('accent', [-74, -84], [-92, -116], 20, -4),
-      flame('accent', [-48, -96], [-60, -140], 26, -5),
-      flame('accent', [-20, -100], [-26, -152], 28, -5),
-      flame('accent', [8, -96], [8, -140], 24, -4),
-      sub(flame('extra', [-26, -108], [-26, -140], 16, -3), 0.4),
-      sub(flame('extra', [-58, -104], [-62, -130], 14, -3), 0.4),
-      sub(flame('extra', [8, -102], [8, -130], 13, -3), 0.4),
-    ),
-    px(
-      'body',
-      'body',
-      4,
-      { belly: { fill: 'second', depth: 0.32 } },
-      el('base', -24, -66, 70, 34, -2),
-      pa(
-        'base',
-        tube([
-          [22, -74, 28],
-          [40, -84, 22],
-          [52, -92, 18],
-        ]),
-      ),
-    ),
-    px(
-      'coals',
-      'body',
-      5,
-      {},
-      ...coals(
-        [
-          [-62, -84, 18],
-          [-36, -93, 20],
-          [-8, -95, 20],
-          [18, -90, 18],
-        ],
-        -0.3,
-      ),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      6,
-      ...leg([14, -52], [40, -38], [44, -12], 18, true),
-      ...leg([-54, -52], [-78, -38], [-70, -12], 19, true),
-    ),
-    px('pouch', 'jaw', 7, { role: 'hook', surface: 'gel' }, ...pouch(62, -62, 30, 27, 4)),
-    px(
-      'vents',
-      'head',
-      8,
-      { role: 'feature' },
-      sub(flame('base', [100, -100], [106, -118], 14, 2), 0.5),
-      sub(flame('base', [112, -97], [120, -113], 12, 2), 0.5),
-      sub(el('extra', 102, -106, 6, 6, -10), 0.4),
-      sub(el('extra', 114, -102, 5.6, 5.6, -10), 0.4),
-    ),
-    px('head', 'head', 9, {}, ...head(64, -96, 1.2, -4)),
-  ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [62, -102],
-      [76, -104],
-    ],
-    size: 20,
-    iris: 'accent',
-  },
-  head: [68, -96],
-  mouth: [114, -86],
-  center: [-24, -66],
-  k: 0.94,
+  ...s3,
+  eyes: { ...s3.eyes, style: 'stern', size: 21 },
+  k: 0.92,
   dx: 2,
+  dy: -1.5,
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a huge glowing bellows throat under a heavy low head; a crest of flame scutes along the back',
+  hook: 'a huge pleated dewlap glowing between its folds under a heavy head; a crest of flame scutes along the back',
   batch: 'P13',
 });
 

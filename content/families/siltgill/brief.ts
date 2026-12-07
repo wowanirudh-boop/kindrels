@@ -1,0 +1,77 @@
+// Catalog slot: ic-x3-05 (forms ic-x3-05-a, ic-x3-05-b, ic-x3-05-c)
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('siltgill'),
+  version: 1,
+  concept:
+    "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant with a plated head and broad flank plates like a barge hull.",
+  inspiration: [
+    'sturgeons: rows of bony scutes, a shovel snout with barbels and a shark-like upper tail lobe',
+    'riveted iron canal walls, lock gates and barge hulls',
+  ],
+  catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
+  habitats: ['the capital canals and lock basins', 'silty river mouths on the port coast'],
+  plan: 'swimmer',
+  motion: 'slow swim in place with the long tail lobe sweeping; lunge attack',
+  typeLogic:
+    'Water: a bottom-feeding canal fish, all fins and long curves, in canal teal with a cream belly. The bronze scutes are its natural armour, not metal.',
+  palette: { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A', extra: '#E8C77E' },
+  typeCueSlot: 'base',
+  shapeCues: {
+    water:
+      'a long curved body with a sweeping upper tail lobe, rayed pectoral, dorsal and anal fins, in teal',
+  },
+  hook: 'rows of bronze bony scutes along the back (and, later, the flanks), like rivet rows',
+  anchors: [
+    'a long shovel snout with pale gold barbels',
+    'the up-swept upper tail lobe',
+    'keen eyes with bronze irises',
+  ],
+  eyes: 'keen, set on top of the head behind the snout, with bronze irises; no brows',
+  stages: [
+    {
+      formId: formId('siltgill'),
+      name: 'Siltgill',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['water'],
+      change:
+        'base: a stubby young sturgeon with a big head, two barbels and one row of keeled scutes along the back',
+      anatomy: ['fins', 'tail', 'noLegs'],
+    },
+    {
+      formId: formId('sluicegill'),
+      name: 'Sluicegill',
+      stage: 2,
+      from: formId('siltgill'),
+      cls: 'm',
+      scale: 1,
+      types: ['water'],
+      change: 'grows long and lean; a second row of rivet scutes runs along the flank',
+      anatomy: ['fins', 'tail', 'noLegs'],
+    },
+    {
+      formId: formId('sterngill'),
+      name: 'Sterngill',
+      stage: 3,
+      from: formId('sluicegill'),
+      cls: 'xl',
+      scale: 1,
+      types: ['water'],
+      change:
+        'a deep-bodied giant rising through the water; its flank scutes broaden into plates and bony plates armour the whole head',
+      anatomy: ['fins', 'tail', 'noLegs'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Roster: Narwee/Spirewhal (round whales, no scutes); the plain serpents (Sandsift) — Siltgill is a finned fish with a shovel snout, barbels and scute rows, never a plain tube.',
+    'Archetypes avoided: a shark (no tall triangular dorsal; the dorsal sits far back and the snout is a flat shovel); a mechanical fish with rivets (the scutes are bony, bronze-coloured anatomy).',
+  ],
+  nameNotes:
+    'Silt + gill; sluice + gill; stern (a ship\'s stern, and stern armour) + gill. The shared "-gill" ties the line.',
+  alternates: ['Scutegill', 'Lockfin'],
+  lore: 'Lock keepers count the scutes of the Siltgill they pass; a Sterngill with a full row is older than the canal.',
+};

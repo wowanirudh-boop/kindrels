@@ -1,10 +1,10 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   claws,
   el,
   form,
-  jointLeg,
   lw,
   mk,
   motion,
@@ -24,10 +24,27 @@ type XY = [number, number];
 
 /** A rebar leg: femur and tibia through hip, knee and foot, a silver ring at the knee. */
 function rebar(hip: XY, knee: XY, foot: XY, r: number, ring = true) {
-  const out = jointLeg('base', [hip, knee, foot], r, ring ? { hook: 'accent' } : {});
-  if (ring) out.push(sub(ci('second', knee[0], knee[1], r * 1.15), 0.45));
+  const out = [ca('base', hip[0], hip[1], knee[0], knee[1], r, r), sub(ca('base', knee[0], knee[1], foot[0], foot[1], r, r), 0.45)];
+  if (ring) out.push(sub(ci('accent', knee[0], knee[1], r * 1.3), 0.45));
   return out;
 }
+
+/** Hooked silver fangs with crimson tips. */
+function fangs(at: XY[], len: number) {
+  return [
+    ...claws('second', at, len, 96, -0.7),
+    ...claws(
+      'accent',
+      at.map(([x, y]) => [x - len * 0.1, y + len * 0.55] as XY),
+      len * 0.5,
+      110,
+      -0.9,
+    ),
+  ];
+}
+
+/** Two small crimson secondary eyes (spiders have eight). */
+const ocelli = (a: XY, b: XY) => [sub(ci('accent', a[0], a[1], 6), 0.4), sub(ci('accent', b[0], b[1], 6), 0.4)];
 
 /** Rebar ribs: short ticks across a segment from a to b, as one interior line. */
 function ribs(a: XY, b: XY, r: number, n = 3) {
@@ -62,9 +79,10 @@ const sablespin = form({
       'legBF',
       1,
       iron,
-      ...rebar([44, -80], [92, -146], [112, -8], 7, false),
-      ...rebar([32, -80], [50, -156], [62, -8], 7, false),
-      ...rebar([10, -74], [-92, -112], [-122, -8], 7, false),
+      ...rebar([46, -80], [86, -150], [102, -10], 6.2, false),
+      ...rebar([28, -80], [20, -150], [-4, -10], 6.2, false),
+      ...rebar([16, -76], [-52, -136], [-76, -10], 6.2, false),
+      ...rebar([8, -72], [-96, -110], [-124, -10], 6.2, false),
     ),
     px(
       'abdomen',
@@ -76,6 +94,7 @@ const sablespin = form({
         'second',
         'M-14 -164C-70 -176 -98 -116 -64 -82C-44 -64 -16 -68 -2 -84C-30 -84 -58 -98 -58 -126C-56 -148 -38 -160 -14 -164Z',
       ),
+      mk(pa('accent', 'M-6 -84C-34 -82 -60 -98 -60 -126C-58 -146 -40 -158 -18 -163C-36 -154 -48 -142 -48 -124C-48 -104 -30 -90 -6 -84Z')),
       sub(el('accent', -100, -84, 12, 9, -40), 0.45),
     ),
     px(
@@ -83,14 +102,14 @@ const sablespin = form({
       'legBN',
       3,
       iron,
-      ...rebar([54, -74], [100, -130], [124, -6], 8),
-      ...rebar([40, -68], [70, -122], [86, -6], 8),
-      ...rebar([24, -62], [-18, -98], [-50, -6], 8),
-      ...rebar([12, -60], [-72, -80], [-110, -6], 8),
-      ribs([100, -130], [124, -6], 8),
-      ribs([70, -122], [86, -6], 8),
-      ribs([-18, -98], [-50, -6], 8),
-      ribs([-72, -80], [-110, -6], 8),
+      ...rebar([54, -74], [100, -134], [126, -8], 6.4),
+      ...rebar([40, -68], [64, -128], [70, -8], 6.4),
+      ...rebar([24, -62], [-20, -104], [-40, -8], 6.4),
+      ...rebar([12, -60], [-74, -86], [-110, -8], 6.4),
+      ribs([100, -134], [126, -8], 6.4),
+      ribs([64, -128], [70, -8], 6.4),
+      ribs([-20, -104], [-40, -8], 6.4),
+      ribs([-74, -86], [-110, -8], 6.4),
     ),
     px(
       'head',
@@ -100,25 +119,16 @@ const sablespin = form({
       el('base', 34, -78, 42, 32, -8),
       sub(el('extra', 30, -94, 26, 12, -8), 0.45),
       lw('M8 -84Q24 -72 44 -70', 0.6),
-      ...jointLeg(
-        'base',
-        [
-          [60, -70],
-          [86, -78],
-          [96, -50],
-        ],
-        7,
-      ),
-      ...claws(
-        'second',
+      ca('base', 60, -70, 86, -78, 6.4, 6.4),
+      sub(ca('base', 86, -78, 96, -50, 6.4, 6.4), 0.45),
+      ...fangs(
         [
           [66, -54],
           [52, -52],
         ],
         30,
-        96,
-        -0.7,
       ),
+      ...ocelli([30, -94], [42, -98]),
     ),
   ],
   eyes: {
@@ -153,9 +163,10 @@ const sabletrap = form({
       'legBF',
       1,
       iron,
-      ...rebar([50, -100], [64, -190], [104, -226], 8, false),
-      ...rebar([40, -86], [74, -150], [92, -8], 8, false),
-      ...rebar([12, -80], [-96, -126], [-124, -8], 8, false),
+      ...rebar([50, -100], [64, -190], [104, -226], 6.6, false),
+      ...rebar([40, -86], [76, -156], [96, -7], 6.6, false),
+      ...rebar([24, -84], [14, -150], [-6, -7], 6.6, false),
+      ...rebar([12, -80], [-96, -126], [-124, -7], 6.6, false),
     ),
     px(
       'dome',
@@ -174,6 +185,13 @@ const sabletrap = form({
         ),
         0.45,
       ),
+      sub(
+        pa(
+          'accent',
+          'M-8 -77C-44 -80 -68 -100 -66 -128C-62 -146 -42 -158 -12 -163C-32 -150 -48 -138 -48 -120C-48 -100 -32 -88 -8 -77Z',
+        ),
+        0.4,
+      ),
       lw(
         'M-118 -122L-100 -116M-94 -162L-80 -148M-50 -182L-46 -162M-4 -172L-14 -154M22 -140L2 -128M24 -100L-8 -100',
         0.7,
@@ -185,14 +203,14 @@ const sabletrap = form({
       'legBN',
       3,
       iron,
-      ...rebar([60, -96], [86, -180], [124, -198], 9),
-      ...rebar([48, -80], [98, -136], [122, -9], 9),
-      ...rebar([28, -72], [-10, -116], [-44, -9], 9),
-      ...rebar([14, -68], [-78, -96], [-116, -9], 9),
-      ribs([60, -96], [86, -180], 9),
-      ribs([98, -136], [122, -9], 9),
-      ribs([-10, -116], [-44, -9], 9),
-      ribs([-78, -96], [-116, -9], 9),
+      ...rebar([60, -96], [86, -180], [124, -198], 7),
+      ...rebar([48, -80], [100, -140], [126, -7], 7),
+      ...rebar([28, -72], [-16, -120], [-40, -7], 7),
+      ...rebar([14, -68], [-78, -100], [-114, -7], 7),
+      ribs([60, -96], [86, -180], 7),
+      ribs([100, -140], [126, -7], 7),
+      ribs([-16, -120], [-40, -7], 7),
+      ribs([-78, -100], [-114, -7], 7),
     ),
     px(
       'head',
@@ -202,25 +220,16 @@ const sabletrap = form({
       el('base', 44, -88, 44, 34, -10),
       sub(el('extra', 38, -106, 28, 12, -10), 0.45),
       lw('M16 -92Q32 -80 54 -78', 0.6),
-      ...jointLeg(
-        'base',
-        [
-          [72, -82],
-          [98, -94],
-          [108, -66],
-        ],
-        7.5,
-      ),
-      ...claws(
-        'second',
+      ca('base', 72, -82, 98, -94, 7, 7),
+      sub(ca('base', 98, -94, 108, -66, 7, 7), 0.45),
+      ...fangs(
         [
           [78, -64],
           [62, -60],
         ],
         40,
-        96,
-        -0.8,
       ),
+      ...ocelli([40, -106], [54, -110]),
     ),
   ],
   eyes: {
