@@ -54,6 +54,27 @@ function ruff(
   return po(fill, ...d);
 }
 
+/** Soft fur locks fanning round the back of the head: n tufts from angle a0 to a1 (degrees). */
+function locks(
+  fill: 'accent' | 'extra',
+  cx: number,
+  cy: number,
+  r0: number,
+  len: number,
+  n: number,
+  a0: number,
+  a1: number,
+): Prim[] {
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
+    const b: [number, number] = [r(cx + Math.cos(a) * r0), r(cy + Math.sin(a) * r0)];
+    const t: [number, number] = [r(cx + Math.cos(a) * (r0 + len)), r(cy + Math.sin(a) * (r0 + len))];
+    out.push(tuft(fill, b, t, 3, r(len * 0.9)));
+  }
+  return out;
+}
+
 /** A grasping hand or foot: an umber pad with finger seams. */
 const grip = (x: number, y: number, rx: number, ry: number, rot: number, fingers: number): Prim[] => {
   const out: Prim[] = [sub(el('second', x, y, rx, ry, rot), 0.5)];
@@ -85,7 +106,14 @@ const lumoris = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('ruff', 'crest', 1, { role: 'hook', surface: 'matte' }, ruff('accent', 22, -136, 50, 68, 10, 80, 320)),
+    px(
+      'ruff',
+      'crest',
+      1,
+      { role: 'hook', surface: 'matte' },
+      ruff('accent', 22, -136, 46, 78, 5, 110, 290),
+      ...locks('accent', 22, -136, 30, 30, 6, 100, 300),
+    ),
     pc('armF', 'armF', 2, ca('base', 10, -86, 30, -52, 11, 10), ...grip(36, -44, 14, 11, 40, 4)),
     px(
       'body',
@@ -161,8 +189,9 @@ const solmoris = form({
       'crest',
       1,
       { role: 'hook', surface: 'matte' },
-      ruff('accent', 80, -156, 48, 84, 12, 80, 330),
-      sub(ruff('extra', 80, -156, 42, 62, 10, 90, 320), 0.4),
+      ruff('accent', 80, -156, 46, 92, 7, 90, 330),
+      ...locks('accent', 80, -156, 28, 34, 7, 90, 330),
+      ...locks('extra', 80, -156, 34, 24, 5, 120, 300).map((q) => sub(q, 0.4)),
     ),
     pc(
       'armF',

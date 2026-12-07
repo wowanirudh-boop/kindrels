@@ -31,8 +31,26 @@ const striped: MarkingSpec = {
   area: [0, 0.05, 1, 0.62],
 };
 
-const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) =>
-  limb({ hip, knee, ankle, thigh, shin, fill: 'base', foot: 'hoof', footFill: 'extra' });
+/** A slim leg on a chestnut hoof, with a cream okapi sock above the hoof and a knee crease. */
+const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number): Prim[] => [
+  ...limb({ hip, knee, ankle, thigh, shin, fill: 'base', foot: 'hoof', footFill: 'extra' }),
+  sub(el('second', ankle[0], ankle[1] - 8, shin + 1, 9), 0.45),
+  lw(
+    `M${knee[0] - shin + 2} ${knee[1] - 2}Q${knee[0]} ${knee[1] + 4} ${knee[0] + shin - 2} ${knee[1] - 2}`,
+    0.6,
+  ),
+];
+
+/** A short chestnut brush mane along the nape, from a to b, its tips standing out from the neck. */
+function mane(a: XY, b: XY, n: number): Prim {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ux = (b[0] - a[0]) / L;
+  const uy = (b[1] - a[1]) / L;
+  const P = (t: number, o: number) => `${r(a[0] + ux * L * t + uy * o)} ${r(a[1] + uy * L * t - ux * o)}`;
+  let d = `M${P(0, -8)}L${P(1, -8)}`;
+  for (let i = n; i > 0; i--) d += `L${P((i - 0.5) / n, 12)}L${P((i - 1) / n, 4)}`;
+  return sub(pa('extra', `${d}Z`), 0.45);
+}
 
 /** A leaf-shaped ear with a midrib. */
 const ear = (b: XY, t: XY, w: number, bend: number): Prim[] => [
@@ -113,6 +131,8 @@ const fernokap = form({
         marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.1, angle: -10, area: [0, 0, 0.36, 1] },
       },
       el('base', -6, -134, 74, 40, -6),
+      lw('M44 -160Q30 -132 42 -104', 0.6),
+      lw('M-36 -108Q-16 -100 6 -104', 0.6),
     ),
     px(
       'legs',
@@ -129,6 +149,7 @@ const fernokap = form({
       { surface: 'fur' },
       ca('base', 40, -146, 80, -206, 26, 16),
       ...head(98, -214, 1.15),
+      mane([16, -158], [70, -224], 6),
     ),
     px('earF', 'earF', 4, {}, ...ear([96, -230], [114, -258], 22, -4)),
     px(
@@ -191,6 +212,8 @@ const fernspire = form({
         marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.13, angle: -20, area: [0, 0, 0.36, 1] },
       },
       el('base', -8, -150, 84, 52, -16),
+      lw('M50 -190Q34 -156 48 -126', 0.6),
+      lw('M-40 -112Q-18 -106 6 -114', 0.6),
     ),
     px(
       'legs',
@@ -207,6 +230,7 @@ const fernspire = form({
       { surface: 'fur' },
       ca('base', 46, -176, 92, -300, 34, 20),
       ...head(112, -312, 1.3),
+      mane([16, -186], [76, -326], 9),
     ),
     px('earF', 'earF', 4, {}, ...ear([110, -332], [134, -356], 26, -4)),
     px(

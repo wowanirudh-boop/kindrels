@@ -19,8 +19,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#F4C84A', second: '#5A3A28', accent: '#FFF3CF', extra: '#C46FD0' },
   typeCueSlot: 'accent',
   shapeCues: {
-    light: 'a radial ring of star-point fur around the face, in glowing cream',
-    psychic: 'a radially symmetric two-layer sunburst with an orchid inner ring, glowing eyes',
+    light: 'a radial ruff of soft cream fur locks around the face with a few long star-point rays',
+    psychic: 'a radially symmetric two-layer ruff with orchid inner locks, glowing eyes',
   },
   hook: 'a radial star-point fur ruff around the face: one ring at stage 1, a two-layer sunburst at stage 2',
   anchors: [
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'psychic'],
       change:
-        'a long-limbed langur on all fours with a long curling tail; a two-layer sunburst ruff, cream outside and orchid inside',
+        'a long-limbed langur on all fours with a long curling tail; a two-layer sunburst ruff, cream locks and star rays outside, orchid locks inside',
       anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
   ],
