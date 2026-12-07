@@ -1,11 +1,15 @@
 /**
- * The title (track I4): "New game" / "Continue" over the boot scene, then the starter pick,
- * then the playable slice. The default entry of the build (no `?scene=`), and `?scene=play`.
+ * The title (tracks I4, I5): "New game" / "Continue" over the boot scene, then the playable
+ * slice. The default entry of the build (no `?scene=`), and `?scene=play`. A new game starts
+ * on the campus with no Kindrel: chapter 0 plays there, and the first partner is offered on
+ * arrival in Tidewater (story bible §3; src/game/slice/story.ts).
  *
  * Saves live in one slot in the browser's localStorage (src/platform/storage), in the save
- * envelope (src/engine/save). Test-hook builds also read `&seed=<n>`, `&speed=<n>` and
- * `&start=<area>,<x>,<y>` (a new game starts there; a Tidewater start books the expedition)
- * and `&items=<id>:<n>,…` (the new game's bag counts for those items).
+ * envelope (src/engine/save). Test-hook builds also read `&seed=<n>`, `&speed=<n>`,
+ * `&start=<area>,<x>,<y>` (a new game starts there; a Tidewater start books the expedition),
+ * `&book=1` (book the Tidewater expedition from a campus start), `&items=<id>:<n>,…` (the new
+ * game's bag counts for those items) and `&partner=<form>` (skip chapter 0 and the offer: the
+ * new game starts with that starter).
  */
 import type Phaser from 'phaser';
 import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
@@ -17,10 +21,10 @@ import { startExpedition } from '../../engine/world/travel';
 import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
 import { getViewport } from '../../platform/viewport';
-import { formName } from '../slice/catalog';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { startPlay } from '../slice/play';
-import { button, confirmDialog, createKit, h, type Kit, openDialog, toast } from '../ui/kit';
+import { CHAPTER_0_DONE } from '../slice/story';
+import { button, confirmDialog, createKit, h, toast } from '../ui/kit';
 
 export const BOOT_SCENE_KEY = 'boot';
 
@@ -30,39 +34,6 @@ function openStorage(): { storage: SaveStorage; persistent: boolean } {
   } catch {
     return { storage: createMemoryStorage(), persistent: false };
   }
-}
-
-function typesOf(g: SliceGame, id: FormId): string {
-  const f = g.db.forms.get(id);
-  return f ? f.types.map((t) => t[0]?.toUpperCase() + t.slice(1)).join(' / ') : '';
-}
-
-/** Asks for a starter; resolves its form id. */
-function pickStarter(kit: Kit, g: SliceGame): Promise<FormId> {
-  return new Promise((resolve) => {
-    const options = STARTER_FORMS.map((id) => {
-      const b = button({
-        label: `${formName(g.db, id)} · ${typesOf(g, id)}`,
-        variant: 'primary',
-        onPress: () => {
-          d.close();
-          resolve(id);
-        },
-      });
-      b.dataset.starter = id;
-      return b;
-    });
-    const d = openDialog(kit, {
-      title: 'Choose your first Kindrel',
-      body: h(
-        'div',
-        { style: { display: 'grid', gap: '8px' } },
-        h('p', {}, 'Your partner for the Tidewater Delta. You can catch more on the way.'),
-        ...options,
-      ),
-      initial: options[0],
-    });
-  });
 }
 
 export function mountTitle(
@@ -110,7 +81,7 @@ export function mountTitle(
         ...g.world.get(),
         position: { areaId: areaId as AreaId, x: Number(x), y: Number(y), facing: 'down' as const },
       };
-      if (areaId !== 'campus') {
+      if (areaId !== 'campus' || params.get('book') === '1') {
         w = startExpedition(w, 'tidewater');
         const f = g.flags.get() as Record<string, boolean | number>;
         f[TIDEWATER_BOOKED_FLAG] = true;
@@ -126,7 +97,12 @@ export function mountTitle(
       }
       g.setItems(items);
     }
-    g.chooseStarter(await pickStarter(kit, g));
+    const partner = test ? (params.get('partner') as FormId | null) : null;
+    if (partner && STARTER_FORMS.includes(partner)) {
+      const f = g.flags.get() as Record<string, boolean | number>;
+      f[CHAPTER_0_DONE] = true;
+      g.chooseStarter(partner);
+    }
     await g.saveTo();
     play(g);
   };

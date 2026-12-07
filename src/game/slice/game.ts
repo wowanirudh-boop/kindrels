@@ -25,10 +25,21 @@ import type {
 } from '../../contracts/battle';
 import type { TrainerBattleOutcome } from '../../contracts/competition';
 import type { ContentDb } from '../../contracts/content';
-import type { AreaId, CallId, FormId, ItemId, KindrelUid, RegionId, TrainerId } from '../../contracts/ids';
+import type {
+  AreaId,
+  CallId,
+  ClueId,
+  FormId,
+  ItemId,
+  KindrelUid,
+  RegionId,
+  RivalId,
+  TrainerId,
+} from '../../contracts/ids';
 import type { Inventory, ItemDef } from '../../contracts/item';
 import type { Kindrel } from '../../contracts/kindrel';
 import type { SliceHandle } from '../../contracts/save';
+import type { GlobalChapter, StoryState } from '../../contracts/story';
 import type { Difficulty, TrainerDef } from '../../contracts/trainer';
 import type { FlagState, WildEncounter, WorldState } from '../../contracts/world';
 import { createAiAgent } from '../../engine/ai';
@@ -65,8 +76,8 @@ import { WALLET_SLICE } from '../economy/walletSlice';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
 import { formName, sliceDb } from './catalog';
-import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE } from './slices';
-import { SLICE_TRAINERS } from './world';
+import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE, STORY_SLICE } from './slices';
+import { SLICE_TRAINERS, STARTER_FLAG } from './world';
 
 /** The slice plays on Normal (the settings screen is T20's). */
 export const SLICE_DIFFICULTY: Difficulty = 'normal';
@@ -91,8 +102,12 @@ export const PLAYER_CALLS: readonly CallId[] = ['analyse', 'focus', 'rally', 'wi
 export const SLICE_TRAINER_CAPABILITY = 1000;
 /** The flag holding the battle counter (seeds every battle). */
 const BATTLE_COUNTER = 'slice-battles';
-/** Set once the starter is chosen. */
-export const STARTER_FLAG = 'slice-starter-chosen';
+
+/** Set once the first partner is chosen (defined with the slice's trainer scripts, which read it). */
+export { STARTER_FLAG } from './world';
+/** What the player hears when a battle would start before a partner has chosen them. */
+export const NO_PARTNER_LINE =
+  'The wild Kindrels watch you from the grass, but none will battle someone with no partner yet.';
 /** The player's trainer id in capture records and battles. */
 export const PLAYER_ID = 'player' as TrainerId;
 
@@ -103,6 +118,7 @@ export const SLICE_SLICES = [
   PARTY_SLICE,
   INVENTORY_SLICE,
   storageSlice,
+  STORY_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
@@ -153,6 +169,7 @@ export class SliceGame {
   private readonly partyH;
   private readonly invH;
   private readonly storageH;
+  private readonly storyH;
   /** The last settlement the economy reported (read by `afterBattle`). */
   private lastSettlement: Settlement | null = null;
 
@@ -170,6 +187,7 @@ export class SliceGame {
     this.partyH = system.handle(save, PARTY_SLICE);
     this.invH = system.handle(save, INVENTORY_SLICE);
     this.storageH = system.handle(save, storageSlice);
+    this.storyH = system.handle(save, STORY_SLICE);
     this.economy = createEconomyService(this.wallet, () => ({ k: this.k(), difficulty: SLICE_DIFFICULTY }));
     this.settled.onBattleSettled((o: TrainerBattleOutcome) => {
       this.lastSettlement = this.economy.onBattleSettled(o);
@@ -223,6 +241,41 @@ export class SliceGame {
 
   hasStarter(): boolean {
     return this.flags.get()[STARTER_FLAG as never] === true;
+  }
+
+  /**
+   * Why no battle can start now, or null: before a partner has chosen the player the party is
+   * empty, and wild grass and trainers leave them be (story bible §3, chapter 0).
+   */
+  battleBlocked(): string | null {
+    return this.party().length === 0 ? NO_PARTNER_LINE : null;
+  }
+
+  // ---- Story -------------------------------------------------------------------------------
+
+  /** The story slice (a copy). */
+  story(): StoryState {
+    return structuredClone(this.storyH.get());
+  }
+
+  /** `story.clue`: records a clue once. */
+  addClue(id: ClueId): void {
+    const s = this.storyH.get();
+    if (!s.clues.includes(id)) this.storyH.set({ ...s, clues: [...s.clues, id] });
+  }
+
+  /** `story.regard`: moves a rival's regard by `delta`. */
+  addRegard(rival: RivalId, delta: number): void {
+    const s = this.storyH.get();
+    const regard = { ...s.rivalRegard, [rival]: (s.rivalRegard[rival] ?? 0) + delta };
+    this.storyH.set({ ...s, rivalRegard: regard });
+  }
+
+  /** Records a global chapter as seen (once). */
+  markChapterSeen(chapter: GlobalChapter): void {
+    const s = this.storyH.get();
+    if (!s.chaptersSeen.includes(chapter))
+      this.storyH.set({ ...s, chaptersSeen: [...s.chaptersSeen, chapter] });
   }
 
   /** Completed regions when the current region was entered (0 on the first expedition). */
