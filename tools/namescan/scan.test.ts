@@ -37,7 +37,8 @@ describe('repository', () => {
     for (const h of list) expect(h).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it('contains no denylisted term outside the design document', () => {
+  // Scans the whole repository; CI machines can take several seconds.
+  it('contains no denylisted term outside the design document', { timeout: 30_000 }, () => {
     expect(scanRepo(process.cwd())).toEqual([]);
   });
 });
