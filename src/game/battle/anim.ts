@@ -1,0 +1,156 @@
+/**
+ * Plays battle events (combat's event stream) on the field and the HUD, in order: each event
+ * moves the display state, redraws what changed, plays the art clip it calls for and shows its
+ * log line. Clips and fades follow the motion level (./scene); bar changes are CSS transitions
+ * timed by the kit's motion tokens, which are zero at "minimal". Holding Confirm fast-forwards.
+ */
+
+import type { ClipId } from '../../contracts/art';
+import type { BattleData, BattleEvent, SideId } from '../../contracts/battle';
+import type { MoveId } from '../../contracts/ids';
+import type { InputAction } from '../../contracts/input';
+import { STATUS_LOOKS } from '../../contracts/statuses';
+import { type DescribeContext, describeEvent } from './describe';
+import type { BattleHud } from './hud';
+import type { BattleScene } from './scene';
+import type { BattleDisplay } from './state';
+
+/** How long a log line stays before the next event, ms (at battle speed 1). */
+export const LINE_MS = 700;
+/** The same while Confirm is held. */
+export const LINE_MS_FAST_FORWARD = 140;
+
+type W = { side: SideId; slot: number; uid: string };
+
+export interface AnimatorDeps {
+  scene: BattleScene;
+  hud: BattleHud;
+  display: BattleDisplay;
+  data: BattleData;
+  describe: DescribeContext;
+  held(a: InputAction): boolean;
+  /** 0 skips every wait (tests); 1 is normal; 2 is twice as fast. */
+  speed(): number;
+}
+
+const wait = (ms: number) => (ms > 0 ? new Promise<void>((r) => setTimeout(r, ms)) : Promise.resolve());
+
+export class Animator {
+  /** Events played so far. */
+  played = 0;
+
+  constructor(private readonly d: AnimatorDeps) {}
+
+  private lineMs(): number {
+    const s = this.d.speed();
+    if (s <= 0) return 0;
+    return (this.d.held('confirm') ? LINE_MS_FAST_FORWARD : LINE_MS) / s;
+  }
+
+  private render(): void {
+    this.d.hud.render(this.d.display.state);
+  }
+
+  private say(lines: string[]): Promise<void> {
+    const ms = this.lineMs();
+    let p = Promise.resolve();
+    for (const line of lines)
+      p = p.then(() => {
+        this.d.hud.say(line, this.d.display.state.turn);
+        return wait(ms);
+      });
+    return p;
+  }
+
+  async play(events: readonly BattleEvent[]): Promise<void> {
+    for (let i = 0; i < events.length; i++) {
+      await this.one(events[i] as BattleEvent, events.slice(i + 1));
+      this.played++;
+    }
+  }
+
+  /** Where an attack aims: the target of the next event that has one, else the first foe. */
+  private aim(who: W, next: readonly BattleEvent[]): [number, number] | undefined {
+    const t = next.find((e) => e.target && typeof e.target === 'object')?.target as W | undefined;
+    const side = (t?.side ?? (who.side === 0 ? 1 : 0)) as SideId;
+    return this.d.scene.groundOf(side, t?.slot ?? 0);
+  }
+
+  private async one(e: BattleEvent, next: readonly BattleEvent[]): Promise<void> {
+    const { scene, display } = this.d;
+    const lines = describeEvent(e, this.d.describe);
+    const who = e.who as W | undefined;
+    const target = e.target as W | undefined;
+    switch (e.kind) {
+      case 'switchIn': {
+        if (!who) break;
+        display.apply(e);
+        this.render();
+        const d = display.slot(who.side, who.slot);
+        if (d) {
+          await scene.show(who.side, who.slot, d.formId);
+          scene.setStatusLook(who.side, who.slot, d.status ? STATUS_LOOKS[d.status] : 'none');
+          await Promise.all([scene.clip(who.side, who.slot, 'enter'), this.say(lines)]);
+        }
+        return;
+      }
+      case 'switchOut':
+        if (who) await Promise.all([scene.clip(who.side, who.slot, 'switchOut'), this.say(lines)]);
+        display.apply(e);
+        this.render();
+        return;
+      case 'move':
+      case 'strain': {
+        if (!who) break;
+        const def = e.moveId ? this.d.data.moves.get(e.moveId as MoveId) : undefined;
+        const clip: ClipId =
+          !def || def.category === 'physical'
+            ? 'attackPhysical'
+            : def.category === 'special'
+              ? 'attackSpecial'
+              : 'status';
+        display.apply(e);
+        await Promise.all([scene.clip(who.side, who.slot, clip, this.aim(who, next)), this.say(lines)]);
+        return;
+      }
+      case 'damage': {
+        display.apply(e);
+        this.render();
+        if (target) await scene.clip(target.side, target.slot, e.crit ? 'hitCritical' : 'hit');
+        await this.say(lines);
+        return;
+      }
+      case 'faint':
+        if (who) await Promise.all([scene.clip(who.side, who.slot, 'faint'), this.say(lines)]);
+        display.apply(e);
+        this.render();
+        return;
+      case 'capture':
+        if (e.caught && target) await scene.clip(target.side, target.slot, 'capture');
+        await this.say(lines);
+        return;
+      case 'status':
+      case 'cure':
+        display.apply(e);
+        this.render();
+        if (who)
+          scene.setStatusLook(
+            who.side,
+            who.slot,
+            e.kind === 'status' ? STATUS_LOOKS[e.status as 'burn'] : 'none',
+          );
+        await this.say(lines);
+        return;
+      case 'volatile':
+        display.apply(e);
+        this.render();
+        if (who && e.status === 'confused') scene.setStatusLook(who.side, who.slot, 'confused');
+        await this.say(lines);
+        return;
+      default:
+        break;
+    }
+    if (display.apply(e).length) this.render();
+    await this.say(lines);
+  }
+}
