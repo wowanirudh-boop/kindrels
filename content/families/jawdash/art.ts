@@ -107,14 +107,7 @@ const jawdash = form({
         10,
       ),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      {},
-      el('base', 26, -86, 40, 34, -16),
-      sub(ci('base', 46, -116, 15), 0.5),
-    ),
+    px('head', 'head', 5, {}, el('base', 26, -86, 40, 34, -16), sub(ci('base', 46, -116, 15), 0.5)),
     px(
       'jaws',
       'head',

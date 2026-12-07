@@ -95,7 +95,7 @@ const hopleaf = form({
           [86, -40],
           [94, -8],
         ],
-        7,
+        8,
         { hook: 'extra', knees: true },
       ),
     ),
