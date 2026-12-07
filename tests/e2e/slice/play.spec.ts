@@ -4,7 +4,7 @@
  * from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames } from '../helpers';
+import { frames, talkUntil } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -30,24 +30,6 @@ async function newGame(page: Page): Promise<void> {
 
 const play = (page: Page) => page.evaluate(() => window.__kindrelsPlay?.state());
 const world = (page: Page) => page.evaluate(() => window.__kindrelsWorld?.state());
-
-/**
- * Advances dialogue with Enter (a choice takes its first, focused option) until `done` holds
- * and nothing runs; `onChoice` may answer a choice itself (it returns true when it did).
- */
-async function talkUntil(
-  page: Page,
-  done: () => Promise<boolean>,
-  onChoice: () => Promise<boolean> = async () => false,
-): Promise<void> {
-  for (let i = 0; i < 200; i++) {
-    if ((await done()) && !(await play(page))?.busy) return;
-    if ((await page.locator('.kr-textbox__choices button').count()) && (await onChoice())) continue;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(120);
-  }
-  throw new Error('the dialogue did not end');
-}
 
 /** Holds a key until `done` holds (or `steps` presses pass). */
 async function walk(page: Page, key: string, done: () => Promise<boolean>, steps = 80): Promise<void> {
