@@ -9,6 +9,7 @@ import {
   lintFormArt,
   outlineColour,
   primRings,
+  SHADE,
   SIZE_TABLE,
   silhouetteIoU,
   slotShares,
@@ -216,6 +217,26 @@ describe('formArtToSvg', () => {
     const fills = new Set([...sil.matchAll(/fill="(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1]));
     expect([...fills]).toEqual(['#000000']);
     expect(formArtToSvg(example(), 'rig', 3, { mirror: true })).toContain('scale(-1 1)');
+  });
+
+  it('shades each large piece with a crescent mask and darkens far-side pieces', () => {
+    const a = example();
+    const svg = formArtToSvg(a, 'rig', 3);
+    const shade = darken(a.palette.base, SHADE.darkenL);
+    // The crescent is the piece minus a copy moved up and towards the front.
+    const masks = [...svg.matchAll(/<mask [^>]*>.*?<\/mask>/g)].map((m) => m[0]);
+    expect(masks.length).toBeGreaterThan(0);
+    for (const m of masks) {
+      const t = m.match(/fill="#000000" transform="translate\(([-\d.]+) ([-\d.]+)\)"/);
+      expect(t).not.toBeNull();
+      expect(Number(t?.[1])).toBeGreaterThan(0);
+      expect(Number(t?.[2])).toBeLessThan(0);
+    }
+    expect(svg).toContain(`fill="${shade}"`);
+    // Far-side legs are painted wholly in the shade colour of their slot.
+    const far = svg.match(/<g data-piece="legsF"[\s\S]*?(?=<g data-piece=)/)?.[0] ?? '';
+    expect(far).toContain(`fill="${darken(a.palette.second, SHADE.darkenL)}"`);
+    expect(formArtToSvg(a, 'rig', 3, { shade: false })).not.toContain('<mask');
   });
 
   it('derives the outline and shade colours', () => {

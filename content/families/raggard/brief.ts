@@ -4,18 +4,27 @@ import type { FamilyBrief } from '../../art/plans/types';
 export const brief: FamilyBrief = {
   familyId: familyId('raggard'),
   version: 1,
-  concept: 'A lost, weathered pennant from a rope bridge that drifts as a ghost; it grows into a streaming wind banner.',
+  concept:
+    'A lost, weathered pennant from a rope bridge that drifts as a ghost; it grows into a streaming wind banner.',
   inspiration: ['prayer and trail flags left on mountain passes', 'swallow-tailed signal pennants on ships'],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['rope bridges', 'the high pass'],
   plan: 'floater',
   motion: 'hover idle with a cloth ripple; swoop attack',
-  typeLogic: 'Ghost: an abandoned thing that kept moving with no one holding it. Air: the final rides the mountain wind.',
+  typeLogic:
+    'Ghost: an abandoned thing that kept moving with no one holding it. Air: the final rides the mountain wind.',
   palette: { base: '#C7BCEA', second: '#F5F2FF', accent: '#5B5FC7', extra: '#5EB6EC' },
   typeCueSlot: 'base',
-  shapeCues: { ghost: 'a tapering, tattered lower edge and no feet; pale lavender', air: 'swept crescent streamers in sky blue' },
+  shapeCues: {
+    ghost: 'a tapering, tattered lower edge and no feet; pale lavender',
+    air: 'swept crescent streamers in sky blue',
+  },
   hook: 'a flag body with one stripe, tattered at the hem, that grows a swallow tail',
-  anchors: ['pale lavender cloth', 'one indigo stripe and a white hoist edge', 'white eyes with indigo pupils'],
+  anchors: [
+    'pale lavender cloth',
+    'one indigo stripe and a white hoist edge',
+    'white eyes with indigo pupils',
+  ],
   eyes: 'oval, white with indigo pupils (wide-eyed, a little startled); a small mouth line',
   stages: [
     {

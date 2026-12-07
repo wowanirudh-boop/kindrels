@@ -2,6 +2,7 @@
 
 import type { FamilyBrief, PlanDef } from '../../content/art/plans/types';
 import type { BodyPlanId, FormArt, FormArtModule } from '../../src/contracts/art';
+import type { FormId } from '../../src/contracts/ids';
 
 const planMods = import.meta.glob<{ plan?: PlanDef }>('../../content/art/plans/*.ts', { eager: true });
 const briefMods = import.meta.glob<{ brief: FamilyBrief }>('../../content/families/*/brief.ts', {
@@ -55,4 +56,18 @@ export function families(): Family[] {
     return i < 0 ? 99 : i;
   };
   return out.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+}
+
+/** Evolution chains from the brief: every root-to-leaf path (branches give one chain each). */
+export function chains(brief: FamilyBrief): FormId[][] {
+  const kids = new Map<string, FormId[]>();
+  for (const s of brief.stages) if (s.from) kids.set(s.from, [...(kids.get(s.from) ?? []), s.formId]);
+  const out: FormId[][] = [];
+  const walk = (path: FormId[]) => {
+    const next = kids.get(path[path.length - 1] as string) ?? [];
+    if (next.length === 0) out.push(path);
+    for (const k of next) walk([...path, k]);
+  };
+  for (const s of brief.stages) if (!s.from) walk([s.formId]);
+  return out;
 }

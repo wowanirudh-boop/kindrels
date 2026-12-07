@@ -4,16 +4,24 @@ import type { FamilyBrief } from '../../art/plans/types';
 export const brief: FamilyBrief = {
   familyId: familyId('dropod'),
   version: 1,
-  concept: 'A mangrove seed pod that drops into the delta, stands up on its roots and grows into a walking mangrove.',
-  inspiration: ['mangrove propagules that fall and root upright in the mud', 'stilt houses built over tidal water'],
+  concept:
+    'A mangrove seed pod that drops into the delta, stands up on its roots and grows into a walking mangrove.',
+  inspiration: [
+    'mangrove propagules that fall and root upright in the mud',
+    'stilt houses built over tidal water',
+  ],
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
   habitats: ['mangroves', 'tidal flats'],
   plan: 'plant',
   motion: 'sway idle from the roots; strike with a leaf (Mangrovern slams)',
-  typeLogic: 'Grass: a plant. Water: it lives standing in the tide; the teal waterline marks how deep it wades.',
+  typeLogic:
+    'Grass: a plant. Water: it lives standing in the tide; the teal waterline marks how deep it wades.',
   palette: { base: '#4FA04A', second: '#CDEB8B', accent: '#2A9BC4', extra: '#8A5A3A' },
   typeCueSlot: 'base',
-  shapeCues: { grass: 'leaf ovals, sprouting leaves, a round leafy canopy', water: 'a teal waterline band on the lower body' },
+  shapeCues: {
+    grass: 'leaf ovals, sprouting leaves, a round leafy canopy',
+    water: 'a teal waterline band on the lower body',
+  },
   hook: 'a pointed propagule pod that walks on stilt roots',
   anchors: ['green pod body with a face', 'brown arching roots', 'pale leaf pair or canopy on top'],
   eyes: 'round, large and glossy, set high on the pod; a small smile',

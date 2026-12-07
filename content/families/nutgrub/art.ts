@@ -26,10 +26,24 @@ const nutgrub = form({
     pc('body', 'body', 2, ci('base', -34, -54, 46), mk(rr('second', -14, -54, 16, 100, 4))),
     pc('feet', 'legFN', 3, el('second', -40, -8, 20, 9), el('second', 2, -8, 20, 9)),
     pc('head', 'head', 4, ci('base', 26, -92, 58), ln('M58 -66Q68 -60 78 -67')),
-    pc('seed', 'armN', 5, lf('accent', 86, -74, 108, -116, 24, 4), el('extra', 86, -40, 30, 36), ln('M74 -66Q86 -58 98 -66')),
+    pc(
+      'seed',
+      'armN',
+      5,
+      lf('accent', 86, -74, 108, -116, 24, 4),
+      el('extra', 86, -40, 30, 36),
+      ln('M74 -66Q86 -58 98 -66'),
+    ),
     pc('arms', 'armF', 6, ca('second', 48, -54, 68, -46, 10, 9)),
   ],
-  eyes: { style: 'bead', at: [[24, -100], [54, -102]], size: 32 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [24, -100],
+      [54, -102],
+    ],
+    size: 32,
+  },
   head: [26, -92],
   mouth: [72, -64],
   center: [-20, -60],
@@ -46,7 +60,13 @@ const seedroller = form({
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...legs('base', 5, 30, 52, 0, 4, -34, -52)),
-    pc('sprout', 'crest', 1, lf('accent', -16, -176, -54, -212, 30, -4), lf('accent', -12, -176, 22, -218, 30, 4)),
+    pc(
+      'sprout',
+      'crest',
+      1,
+      lf('accent', -16, -176, -54, -212, 30, -4),
+      lf('accent', -12, -176, 22, -218, 30, 4),
+    ),
     pc('seed', 'crest', 2, ci('extra', -14, -138, 44), ln('M-14 -180Q-30 -138 -14 -96')),
     pc(
       'shell',
@@ -59,7 +79,14 @@ const seedroller = form({
     pc('head', 'head', 4, ca('base', 84, -80, 104, -110, 5), ci('base', 78, -58, 30)),
     pc('legs', 'legFN', 5, ...legs('second', 6, 44, 70, 8, 16, -30, -46)),
   ],
-  eyes: { style: 'bead', at: [[78, -66], [96, -67]], size: 22 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [78, -66],
+      [96, -67],
+    ],
+    size: 22,
+  },
   head: [78, -58],
   mouth: [104, -48],
   center: [-6, -70],
@@ -100,7 +127,14 @@ const grovescarab = form({
     pc('head', 'head', 5, ca('base', 84, -84, 92, -124, 5), ci('base', 94, -62, 30)),
     pc('legs', 'legFN', 6, ...legs('second', 7, 56, 84, 12, 22, -36, -58)),
   ],
-  eyes: { style: 'bead', at: [[94, -70], [110, -71]], size: 20 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [94, -70],
+      [110, -71],
+    ],
+    size: 20,
+  },
   head: [94, -62],
   mouth: [118, -50],
   center: [-6, -80],

@@ -10,12 +10,21 @@ export const brief: FamilyBrief = {
   habitats: ['crater pools', 'underground springs (if the underground layer is approved)'],
   plan: 'blob',
   motion: 'pulse idle (bubbles swell in turn); slam attack',
-  typeLogic: 'Fire: it is hot enough to burn and carries a flame. Poison: the sulphur fumes, shown as violet bubbles.',
+  typeLogic:
+    'Fire: it is hot enough to burn and carries a flame. Poison: the sulphur fumes, shown as violet bubbles.',
   palette: { base: '#EDB82E', second: '#FFF6D6', accent: '#E2552B', extra: '#8E4FB0' },
   typeCueSlot: 'accent',
-  shapeCues: { fire: 'teardrop flame tips on the crown', poison: 'round bubbles, violet fume bubbles and violet irises' },
+  shapeCues: {
+    fire: 'teardrop flame tips on the crown',
+    poison: 'round bubbles, violet fume bubbles and violet irises',
+  },
   hook: 'a cluster of three bubbles that becomes a boiling dome',
-  anchors: ['sulphur-yellow body with a pale belly', 'orange-red flame tips', 'violet fume bubbles', 'violet irises'],
+  anchors: [
+    'sulphur-yellow body with a pale belly',
+    'orange-red flame tips',
+    'violet fume bubbles',
+    'violet irises',
+  ],
   eyes: 'oval with white sclera and violet irises (cheeky); a small smile',
   stages: [
     {

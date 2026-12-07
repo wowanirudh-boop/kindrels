@@ -4,8 +4,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 export const brief: FamilyBrief = {
   familyId: familyId('nutgrub'),
   version: 1,
-  concept: 'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
-  inspiration: ['scarab beetles and their domed wing cases', 'seed-dispersing animals and nurse logs that grow saplings'],
+  concept:
+    'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
+  inspiration: [
+    'scarab beetles and their domed wing cases',
+    'seed-dispersing animals and nurse logs that grow saplings',
+  ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: ['sinkholes', 'forest floor under the ruins'],
   plan: 'insect',
@@ -13,7 +17,10 @@ export const brief: FamilyBrief = {
   typeLogic: 'Bug: a grub and then a beetle. Grass: the seed it carries sprouts and roots into its shell.',
   palette: { base: '#3F9A5C', second: '#F3DDA8', accent: '#B4E04E', extra: '#A86A3A' },
   typeCueSlot: 'accent',
-  shapeCues: { bug: 'banded segments, a domed shell, six thin jointed legs', grass: 'leaf ovals and a sprouting sapling' },
+  shapeCues: {
+    bug: 'banded segments, a domed shell, six thin jointed legs',
+    grass: 'leaf ovals and a sprouting sapling',
+  },
   hook: 'one seed, hugged, then carried on the back, then grown into a sapling',
   anchors: ['green shell or segments with cream bands', 'brown seed with a lime sprout', 'glossy bead eyes'],
   eyes: 'bead (large, glossy, dark), two; a small smile line on the grub',

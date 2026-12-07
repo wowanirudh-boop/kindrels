@@ -11,7 +11,7 @@ import {
   SIZE_TABLE,
   silhouetteIoU,
 } from '../../src/engine/art-render';
-import { families, plans } from './collect';
+import { chains, families, plans } from './collect';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -99,7 +99,7 @@ export function preview(which: string): string {
   const names = new Map(
     fam.brief.stages.map((s) => [s.formId as string, `${s.name} (${s.types.join('/')})`]),
   );
-  const fl = lintFamily(fam.arts);
+  const fl = lintFamily(fam.arts, chains(fam.brief));
   const ious: string[] = [];
   for (let i = 0; i < fam.arts.length; i++)
     for (let j = i + 1; j < fam.arts.length; j++) {
@@ -131,7 +131,7 @@ export function lintReport(which: string): string {
     if (which !== 'all' && which !== f.id) continue;
     rows.push(`# ${f.id}`);
     for (const a of f.arts) rows.push(line(a));
-    for (const i of lintFamily(f.arts)) rows.push(`  family ${i.level} ${i.rule}: ${i.msg}`);
+    for (const i of lintFamily(f.arts, chains(f.brief))) rows.push(`  family ${i.level} ${i.rule}: ${i.msg}`);
   }
   return rows.join('\n');
 }

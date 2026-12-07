@@ -9,7 +9,6 @@ type P = [number, number, number];
 const band = (pts: P[]): P[] => pts.map(([x, y, r]) => [x, y - r * 0.55, Math.max(6, r * 0.4)]);
 const mo = motion('slither', 'strike', 0.5, 0.04);
 
-
 const SAND: P[] = [
   [-98, -8, 7],
   [-66, -16, 15],

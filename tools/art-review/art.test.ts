@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BODY_PLAN_IDS } from '../../src/contracts/art';
-import { lintFormArt, silhouetteIoU } from '../../src/engine/art-render';
-import { planById, plans } from './collect';
+import { lintFamily, lintFormArt, silhouetteIoU } from '../../src/engine/art-render';
+import { chains, families, PILOT_A, planById, plans } from './collect';
 
 const errors = (a: Parameters<typeof lintFormArt>[0]) =>
   lintFormArt(a)
@@ -31,5 +31,35 @@ describe('body plans', () => {
     if (!quad || !serp) throw new Error('missing yardstick');
     expect(silhouetteIoU(quad, quad)).toBe(1);
     expect(silhouetteIoU(quad, serp)).toBeLessThan(0.5);
+  });
+});
+
+describe('pilot-A families', () => {
+  const fams = families().filter((f) => (PILOT_A as readonly string[]).includes(f.id));
+
+  it('has all 12 families, each with art for every brief stage', () => {
+    expect(fams.map((f) => f.id)).toEqual([...PILOT_A]);
+    for (const f of fams) {
+      expect(f.arts.map((a) => a.formId)).toEqual(f.brief.stages.map((s) => s.formId));
+      for (const a of f.arts) {
+        const st = f.brief.stages.find((s) => s.formId === a.formId);
+        expect(a.familyId).toBe(f.brief.familyId);
+        expect(a.plan).toBe(f.brief.plan);
+        expect(a.size.cls).toBe(st?.cls);
+        expect([...a.anatomy].sort()).toEqual([...(st?.anatomy ?? [])].sort());
+      }
+    }
+  });
+
+  it('passes the art lint and the family lint along every evolution chain', () => {
+    for (const f of fams) {
+      for (const a of f.arts) expect(errors(a)).toEqual([]);
+      expect(lintFamily(f.arts, chains(f.brief)).filter((i) => i.level === 'error')).toEqual([]);
+    }
+  });
+
+  it('gives each primary type of every stage a shape cue', () => {
+    for (const f of fams)
+      for (const s of f.brief.stages) expect(Object.keys(f.brief.shapeCues)).toContain(s.types[0]);
   });
 });
