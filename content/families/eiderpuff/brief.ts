@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'air'],
       change:
-        'adds long swept crescent wings raised over the back with layered primaries, icicles along the trailing edge; the neck lengthens',
+        'adds long swept crescent wings raised over the back with layered primaries, icicles along the trailing edge; the chest fills out and a frost-cyan nape patch appears under the slate cap',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],
