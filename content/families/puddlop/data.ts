@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'rivet-tap',
           'mud-fling',
           'shoulder-bump',
           'tide-pull',
-          'snap-jab',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
+          'cheap-shot',
           'current-ram',
-          'glacier-glide',
           'quicksand-trap',
           'rolling-charge',
-          'rain-chant',
-          'rising-knee',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'forge-hammer',
           'deluge-beam',
           'fault-line',
-          'frost-armour',
+          'goad',
           'jagged-ground',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'bulwark-plating',
           'tremor-stomp',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'glacier-drop',
+          'anvil-drop',
           'tidal-mend',
           'titan-press',
           'tectonic-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'rivet-tap',
           'mud-fling',
           'shoulder-bump',
           'tide-pull',
-          'snap-jab',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
+          'cheap-shot',
           'current-ram',
-          'glacier-glide',
           'quicksand-trap',
           'rolling-charge',
-          'rain-chant',
-          'rising-knee',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'forge-hammer',
           'deluge-beam',
           'fault-line',
-          'frost-armour',
+          'goad',
           'jagged-ground',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'bulwark-plating',
           'tremor-stomp',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'glacier-drop',
+          'anvil-drop',
           'tidal-mend',
           'titan-press',
           'tectonic-crush',

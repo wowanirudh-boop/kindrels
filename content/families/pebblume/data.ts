@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -103,19 +103,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'prism-dart',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'orbit-shift',
           },
           {
             level: 50,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'dust-spiral',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'starfall-rite',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'stardust-flick',
           'gentle-glow',
-          'frost-nip',
+          'mud-fling',
           'gravity-tug',
+          'quick-step',
           'prism-dart',
-          'hold-fast',
-          'inner-force',
-          'halo-strike',
+          'clod-hurl',
+          'orbit-shift',
           'radiant-mend',
           'steady-breath',
-          'rime-dart',
+          'dust-spiral',
           'ecliptic-swing',
           'star-alignment',
           'echo-burst',
           'dawn-ray',
-          'frost-lance',
+          'bedrock-pulse',
           'nebula-ray',
           'silver-mist',
-          'guard-breaker',
-          'pulsar-burst',
-          'bracing-stance',
-          'cold-snap',
+          'crystal-ray',
           'radiant-rush',
+          'bracing-stance',
+          'pulsar-burst',
+          'monolith-drop',
           'lumen-ward',
           'grand-clamour',
           'nova-collapse',
-          'spirit-cannon',
+          'core-eruption',
           'zenith-radiance',
           'daystar-smite',
-          'whiteout',
           'titan-press',
+          'starfall-rite',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -336,19 +336,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'prism-dart',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'orbit-shift',
           },
           {
             level: 50,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'dust-spiral',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'starfall-rite',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'stardust-flick',
           'gentle-glow',
-          'frost-nip',
+          'mud-fling',
           'gravity-tug',
+          'quick-step',
           'prism-dart',
-          'hold-fast',
-          'inner-force',
-          'halo-strike',
+          'clod-hurl',
+          'orbit-shift',
           'radiant-mend',
           'steady-breath',
-          'rime-dart',
+          'dust-spiral',
           'ecliptic-swing',
           'star-alignment',
           'echo-burst',
           'dawn-ray',
-          'frost-lance',
+          'bedrock-pulse',
           'nebula-ray',
           'silver-mist',
-          'guard-breaker',
-          'pulsar-burst',
-          'bracing-stance',
-          'cold-snap',
+          'crystal-ray',
           'radiant-rush',
+          'bracing-stance',
+          'pulsar-burst',
+          'monolith-drop',
           'lumen-ward',
           'grand-clamour',
           'nova-collapse',
-          'spirit-cannon',
+          'core-eruption',
           'zenith-radiance',
           'daystar-smite',
-          'whiteout',
           'titan-press',
+          'starfall-rite',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pebblume:
     'A stubby-legged stone hedgehog whose back is a split geode full of indigo starry crystal; like the islands it seems to float, stepping so lightly its feet barely touch the ground. It grows into a bigger beast whose geode opens into a crown of light points, with two small Astra stones orbiting it on a ring.',
   pebbastral:
-    'Grows heavier. Miners in the hollow core follow Pebblumes to fresh Astra seams; where one curls up to sleep, the rock is full of stars.',
+    'Grows heavier; the geode opens into a crown of radial light points, and two small Astra stones orbit it on a ring. Miners in the hollow core follow Pebblumes to fresh Astra seams; where one curls up to sleep, the rock is full of stars.',
 };

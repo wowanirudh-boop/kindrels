@@ -19,6 +19,7 @@ import {
 } from '../../../../engine/progression/kindrel';
 import { createSaveSystem, type SaveGame, type SaveSystem } from '../../../../engine/save';
 import { WALLET_SLICE } from '../../../economy/walletSlice';
+import { ENDGAME_SLICE } from '../../../endgame/endgameSlice';
 import { TRAINER_SLICE } from '../../../trainer/trainerSlice';
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS, type Presets, type Profile, type ShellState } from '../model';
 
@@ -80,6 +81,7 @@ export const SHELL_SLICES = [
   PRESETS_SLICE,
   TRAINER_SLICE,
   WALLET_SLICE,
+  ENDGAME_SLICE,
 ] as const;
 
 export function shellSaveSystem(storage: SaveStorage): SaveSystem {

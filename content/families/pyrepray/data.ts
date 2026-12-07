@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'frost-nip',
+          'thorn-flick',
           'hot-paw',
           'hold-fast',
           'chitter',
-          'clod-hurl',
+          'halo-strike',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'bramble-swipe',
           'steady-breath',
           'drone-wave',
           'blaze-rush',
-          'bedrock-pulse',
+          'canopy-beam',
           'husk-breaker',
           'furnace-breath',
-          'fault-line',
+          'timber-fall',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'tremor-stomp',
+          'radiant-rush',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'glacier-drop',
+          'daystar-smite',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'frost-nip',
+          'thorn-flick',
           'hot-paw',
           'hold-fast',
           'chitter',
-          'clod-hurl',
+          'halo-strike',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'bramble-swipe',
           'steady-breath',
           'drone-wave',
           'blaze-rush',
-          'bedrock-pulse',
+          'canopy-beam',
           'husk-breaker',
           'furnace-breath',
-          'fault-line',
+          'timber-fall',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'tremor-stomp',
+          'radiant-rush',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'glacier-drop',
+          'daystar-smite',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pyrepray:
     'A flower mantis of the hot equatorial islands that hides among red ember blossoms: its legs carry petal lobes and the edges of its raptor arms glow like coals; it grows scythe arms tipped with flame petals and a tall flame-shaped hood.',
   pyrescythe:
-    'Grows tall. Gatherers on the equatorial islands learn to count the blossoms on an ember bush: one too many, and it is watching.',
+    'Grows tall; the raptor arms half-open into scythes tipped with flame petals, and a tall flame-shaped hood rises from the head. Gatherers on the equatorial islands learn to count the blossoms on an ember bush: one too many, and it is watching.',
 };

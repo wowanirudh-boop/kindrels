@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,15 +90,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'elder-gaze',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'elder-gaze',
           },
           {
             level: 18,
-            moveId: 'geode-glint',
+            moveId: 'rubble-toss',
           },
           {
             level: 23,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'tail-sweep',
           },
           {
             level: 50,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
+          'breeze-cut',
           'elder-gaze',
-          'snap-jab',
-          'geode-glint',
-          'quick-step',
-          'scaleflare',
           'rubble-toss',
-          'sweep-kick',
+          'quick-step',
+          'geode-glint',
+          'gear-grind',
+          'tail-sweep',
           'regal-poise',
           'rolling-charge',
-          'shard-scatter',
-          'bramble-swipe',
+          'gale-slice',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'forge-hammer',
           'crag-crash',
           'crystal-ray',
-          'drowsy-pollen',
+          'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'bulwark-plating',
           'skyrend-dive',
           'grand-clamour',
           'landslip-barrage',
+          'anvil-drop',
           'cataclysm-breath',
-          'ironbark-ram',
           'sand-call',
           'titan-press',
           'obsidian-ram',

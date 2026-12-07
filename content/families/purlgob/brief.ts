@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['the gravity waterfall that falls up', 'wet stone ledges and splash pools on the low islands'],
   plan: 'swimmer',
-  motion: 'slow swim idle, settling on its disc; lunge attack (Purlspout slams)',
+  motion: 'slow swim idle, settling on its disc; lunge attack (Purlfount slams)',
   typeLogic:
     'Water: a fish of the up-falling waterfall, with fan fins, a rounded tail fan and long curving lines; it climbs by clinging, never by flying.',
   palette: { base: '#2E9C9A', second: '#F1E6C8', accent: '#A6E6DC', extra: '#EE8748' },
@@ -55,8 +55,8 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
     {
-      formId: formId('purlspout'),
-      name: 'Purlspout',
+      formId: formId('purlfount'),
+      name: 'Purlfount',
       stage: 3,
       from: formId('purlgill'),
       cls: 'l',

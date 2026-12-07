@@ -17,7 +17,7 @@
           "types": ["psychic"]
         }
       ],
-      "family": null
+      "family": "bathyseer"
     },
     {
       "slot": "tw-leg-02",
@@ -33,7 +33,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "bolidray"
     },
     {
       "slot": "tw-leg-03",
@@ -49,7 +49,7 @@
           "types": ["electric", "air"]
         }
       ],
-      "family": null
+      "family": "brontegale"
     },
     {
       "slot": "tw-leg-04",
@@ -65,7 +65,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "brackhaven"
     },
     {
       "slot": "tw-leg-05",
@@ -81,7 +81,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "bubomire"
     },
     {
       "slot": "tw-x3-01",
@@ -111,7 +111,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "boughkin"
     },
     {
       "slot": "tw-x3-02",
@@ -141,7 +141,7 @@
           "types": ["normal", "bug"]
         }
       ],
-      "family": null
+      "family": "bindlebug"
     },
     {
       "slot": "tw-x3-03",
@@ -171,7 +171,7 @@
           "types": ["bug", "fire"]
         }
       ],
-      "family": null
+      "family": "brazflit"
     },
     {
       "slot": "tw-x3-04",
@@ -201,7 +201,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "bullfry"
     },
     {
       "slot": "tw-x3-05",
@@ -231,7 +231,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "bowreed"
     },
     {
       "slot": "tw-x3-06",
@@ -261,7 +261,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "bellowpip"
     },
     {
       "slot": "tw-x3-07",
@@ -291,7 +291,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "brawlkin"
     },
     {
       "slot": "tw-x2-01",
@@ -314,7 +314,7 @@
           "types": ["dragon"]
         }
       ],
-      "family": null
+      "family": "bogwhelp"
     },
     {
       "slot": "tw-x2-02",
@@ -337,7 +337,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "boilcalf"
     },
     {
       "slot": "tw-x2-03",
@@ -360,7 +360,7 @@
           "types": ["light", "rock"]
         }
       ],
-      "family": null
+      "family": "beamwhelk"
     },
     {
       "slot": "tw-x2-04",
@@ -383,7 +383,7 @@
           "types": ["psychic"]
         }
       ],
-      "family": null
+      "family": "bloomote"
     },
     {
       "slot": "tw-x2-05",
@@ -406,7 +406,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "bristlepig"
     },
     {
       "slot": "tw-x2-06",
@@ -429,7 +429,7 @@
           "types": ["fire", "air"]
         }
       ],
-      "family": null
+      "family": "bonfox"
     },
     {
       "slot": "tw-x2-07",
@@ -452,7 +452,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "brookskip"
     },
     {
       "slot": "tw-x2-08",
@@ -475,7 +475,7 @@
           "types": ["fire", "water"]
         }
       ],
-      "family": null
+      "family": "brewdash"
     },
     {
       "slot": "tw-x2-09",
@@ -498,7 +498,7 @@
           "types": ["air", "metal"]
         }
       ],
-      "family": null
+      "family": "bladedart"
     },
     {
       "slot": "tw-x2-10",
@@ -521,7 +521,7 @@
           "types": ["water", "bug"]
         }
       ],
-      "family": null
+      "family": "bobspin"
     },
     {
       "slot": "tw-x2-11",
@@ -544,7 +544,7 @@
           "types": ["dark", "air"]
         }
       ],
-      "family": null
+      "family": "bitternook"
     },
     {
       "slot": "tw-x2-12",
@@ -567,7 +567,7 @@
           "types": ["psychic", "poison"]
         }
       ],
-      "family": null
+      "family": "coronip"
     },
     {
       "slot": "tw-x1-01",
@@ -583,7 +583,7 @@
           "types": ["poison", "ghost"]
         }
       ],
-      "family": null
+      "family": "candlecap"
     },
     {
       "slot": "tw-x1-02",
@@ -599,7 +599,7 @@
           "types": ["ice", "fire"]
         }
       ],
-      "family": null
+      "family": "cindrime"
     },
     {
       "slot": "tw-x1-03",
@@ -615,7 +615,7 @@
           "types": ["dragon"]
         }
       ],
-      "family": null
+      "family": "crestwyrm"
     },
     {
       "slot": "tw-x1-04",
@@ -631,7 +631,7 @@
           "types": ["astra", "bug"]
         }
       ],
-      "family": null
+      "family": "cosmolamp"
     },
     {
       "slot": "te-leg-01",
@@ -647,7 +647,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "dewmantle"
     },
     {
       "slot": "te-leg-02",
@@ -663,7 +663,7 @@
           "types": ["metal", "water"]
         }
       ],
-      "family": null
+      "family": "drossfount"
     },
     {
       "slot": "te-leg-03",
@@ -679,7 +679,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "dirgewind"
     },
     {
       "slot": "te-leg-04",
@@ -695,7 +695,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "dalafleece"
     },
     {
       "slot": "te-leg-05",
@@ -711,7 +711,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "dolmenhide"
     },
     {
       "slot": "te-x3-01",
@@ -741,7 +741,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "dingwhelk"
     },
     {
       "slot": "te-x3-02",
@@ -771,7 +771,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "dipotter"
     },
     {
       "slot": "te-x3-03",
@@ -801,7 +801,7 @@
           "types": ["poison", "ice"]
         }
       ],
-      "family": null
+      "family": "drippoda"
     },
     {
       "slot": "te-x3-04",
@@ -831,7 +831,7 @@
           "types": ["bug", "electric"]
         }
       ],
-      "family": null
+      "family": "dynaflit"
     },
     {
       "slot": "te-x3-05",
@@ -861,7 +861,7 @@
           "types": ["bug", "metal"]
         }
       ],
-      "family": null
+      "family": "dartmite"
     },
     {
       "slot": "te-x3-06",
@@ -891,7 +891,7 @@
           "types": ["fighting", "electric"]
         }
       ],
-      "family": null
+      "family": "dukehop"
     },
     {
       "slot": "te-x3-07",
@@ -921,7 +921,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "delfkid"
     },
     {
       "slot": "te-x2-01",
@@ -944,7 +944,7 @@
           "types": ["ice", "rock"]
         }
       ],
-      "family": null
+      "family": "denrime"
     },
     {
       "slot": "te-x2-02",
@@ -967,7 +967,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "dreylift"
     },
     {
       "slot": "te-x2-03",
@@ -990,7 +990,7 @@
           "types": ["metal", "water"]
         }
       ],
-      "family": null
+      "family": "dockpinch"
     },
     {
       "slot": "te-x2-04",
@@ -1013,7 +1013,7 @@
           "types": ["grass", "water"]
         }
       ],
-      "family": null
+      "family": "dawnsprig"
     },
     {
       "slot": "te-x2-05",
@@ -1036,7 +1036,7 @@
           "types": ["fire", "fighting"]
         }
       ],
-      "family": null
+      "family": "dashember"
     },
     {
       "slot": "te-x2-06",
@@ -1059,7 +1059,7 @@
           "types": ["rock", "terra"]
         }
       ],
-      "family": null
+      "family": "digbun"
     },
     {
       "slot": "te-x2-07",
@@ -1082,7 +1082,7 @@
           "types": ["fire", "poison"]
         }
       ],
-      "family": null
+      "family": "dazfume"
     },
     {
       "slot": "te-x2-08",
@@ -1105,7 +1105,7 @@
           "types": ["dragon"]
         }
       ],
-      "family": null
+      "family": "draftkite"
     },
     {
       "slot": "te-x2-09",
@@ -1128,7 +1128,7 @@
           "types": ["dark", "normal"]
         }
       ],
-      "family": null
+      "family": "dimnook"
     },
     {
       "slot": "te-x2-10",
@@ -1151,7 +1151,7 @@
           "types": ["terra", "grass"]
         }
       ],
-      "family": null
+      "family": "dormorel"
     },
     {
       "slot": "te-x2-11",
@@ -1174,7 +1174,7 @@
           "types": ["dragon"]
         }
       ],
-      "family": null
+      "family": "dauntfang"
     },
     {
       "slot": "te-x2-12",
@@ -1197,7 +1197,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "fodderpip"
     },
     {
       "slot": "te-x1-01",
@@ -1213,7 +1213,7 @@
           "types": ["dragon", "fire"]
         }
       ],
-      "family": null
+      "family": "fumarax"
     },
     {
       "slot": "te-x1-02",
@@ -1229,7 +1229,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "fellstride"
     },
     {
       "slot": "te-x1-03",
@@ -1245,7 +1245,7 @@
           "types": ["rock", "dragon"]
         }
       ],
-      "family": null
+      "family": "fissurefang"
     },
     {
       "slot": "te-x1-04",
@@ -1261,7 +1261,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "fanemoth"
     },
     {
       "slot": "sw-leg-01",
@@ -1277,7 +1277,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "gnomarch"
     },
     {
       "slot": "sw-leg-02",
@@ -1293,7 +1293,7 @@
           "types": ["grass", "normal"]
         }
       ],
-      "family": null
+      "family": "giracanth"
     },
     {
       "slot": "sw-leg-03",
@@ -1309,7 +1309,7 @@
           "types": ["electric"]
         }
       ],
-      "family": null
+      "family": "galvantis"
     },
     {
       "slot": "sw-leg-04",
@@ -1325,7 +1325,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "gorgipede"
     },
     {
       "slot": "sw-leg-05",
@@ -1341,7 +1341,7 @@
           "types": ["fire", "bug"]
         }
       ],
-      "family": null
+      "family": "gemcinder"
     },
     {
       "slot": "sw-x3-01",
@@ -1371,7 +1371,7 @@
           "types": ["fire", "water"]
         }
       ],
-      "family": null
+      "family": "geypup"
     },
     {
       "slot": "sw-x3-02",
@@ -1401,7 +1401,7 @@
           "types": ["fire", "poison"]
         }
       ],
-      "family": null
+      "family": "gulpuff"
     },
     {
       "slot": "sw-x3-03",
@@ -1431,7 +1431,7 @@
           "types": ["water", "metal"]
         }
       ],
-      "family": null
+      "family": "glintnip"
     },
     {
       "slot": "sw-x3-04",
@@ -1461,7 +1461,7 @@
           "types": ["water", "grass"]
         }
       ],
-      "family": null
+      "family": "gillsprig"
     },
     {
       "slot": "sw-x3-05",
@@ -1491,7 +1491,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "gaitling"
     },
     {
       "slot": "sw-x3-06",
@@ -1521,7 +1521,7 @@
           "types": ["water", "grass"]
         }
       ],
-      "family": null
+      "family": "gourdsprout"
     },
     {
       "slot": "sw-x3-07",
@@ -1551,7 +1551,7 @@
           "types": ["normal", "grass"]
         }
       ],
-      "family": null
+      "family": "gazkin"
     },
     {
       "slot": "sw-x2-01",
@@ -1574,7 +1574,7 @@
           "types": ["electric", "normal"]
         }
       ],
-      "family": null
+      "family": "guardkit"
     },
     {
       "slot": "sw-x2-02",
@@ -1597,7 +1597,7 @@
           "types": ["normal", "poison"]
         }
       ],
-      "family": null
+      "family": "gizzchick"
     },
     {
       "slot": "sw-x2-03",
@@ -1620,7 +1620,7 @@
           "types": ["terra", "normal"]
         }
       ],
-      "family": null
+      "family": "gleamole"
     },
     {
       "slot": "sw-x2-04",
@@ -1643,7 +1643,7 @@
           "types": ["electric", "ice"]
         }
       ],
-      "family": null
+      "family": "gelmoth"
     },
     {
       "slot": "sw-x2-05",
@@ -1666,7 +1666,7 @@
           "types": ["astra", "normal"]
         }
       ],
-      "family": null
+      "family": "glimbush"
     },
     {
       "slot": "sw-x2-06",
@@ -1689,7 +1689,7 @@
           "types": ["normal", "psychic"]
         }
       ],
-      "family": null
+      "family": "glaredown"
     },
     {
       "slot": "sw-x2-07",
@@ -1712,7 +1712,7 @@
           "types": ["astra", "water"]
         }
       ],
-      "family": null
+      "family": "galafin"
     },
     {
       "slot": "sw-x2-08",
@@ -1735,7 +1735,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "gnashnip"
     },
     {
       "slot": "sw-x2-09",
@@ -1758,7 +1758,7 @@
           "types": ["poison", "grass"]
         }
       ],
-      "family": null
+      "family": "gluedrip"
     },
     {
       "slot": "sw-x2-10",
@@ -1781,7 +1781,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "gravebat"
     },
     {
       "slot": "sw-x2-11",
@@ -1804,7 +1804,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "gloamray"
     },
     {
       "slot": "sw-x2-12",
@@ -1827,7 +1827,7 @@
           "types": ["rock", "water"]
         }
       ],
-      "family": null
+      "family": "halnip"
     },
     {
       "slot": "sw-x1-01",
@@ -1843,7 +1843,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "jemscope"
     },
     {
       "slot": "sw-x1-02",
@@ -1859,7 +1859,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "hearthorn"
     },
     {
       "slot": "sw-x1-03",
@@ -1875,7 +1875,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "hourshell"
     },
     {
       "slot": "sw-x1-04",
@@ -1891,7 +1891,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "jawdash"
     },
     {
       "slot": "fj-leg-01",
@@ -1907,7 +1907,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "quallveil"
     },
     {
       "slot": "fj-leg-02",
@@ -1923,7 +1923,7 @@
           "types": ["fighting", "normal"]
         }
       ],
-      "family": null
+      "family": "kragtusk"
     },
     {
       "slot": "fj-leg-03",
@@ -1939,7 +1939,7 @@
           "types": ["astra", "psychic"]
         }
       ],
-      "family": null
+      "family": "kaurelle"
     },
     {
       "slot": "fj-leg-04",
@@ -1955,7 +1955,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "quillumen"
     },
     {
       "slot": "fj-leg-05",
@@ -1971,7 +1971,7 @@
           "types": ["water", "light"]
         }
       ],
-      "family": null
+      "family": "kystglim"
     },
     {
       "slot": "fj-x3-01",
@@ -2001,7 +2001,7 @@
           "types": ["grass", "bug"]
         }
       ],
-      "family": null
+      "family": "knotnymph"
     },
     {
       "slot": "fj-x3-02",
@@ -2031,7 +2031,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "kelpcalf"
     },
     {
       "slot": "fj-x3-03",
@@ -2061,7 +2061,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "kettoad"
     },
     {
       "slot": "fj-x3-04",
@@ -2091,7 +2091,7 @@
           "types": ["water", "fighting"]
         }
       ],
-      "family": null
+      "family": "krilljab"
     },
     {
       "slot": "fj-x3-05",
@@ -2121,7 +2121,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "kolskink"
     },
     {
       "slot": "fj-x3-06",
@@ -2151,7 +2151,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "quiddle"
     },
     {
       "slot": "fj-x3-07",
@@ -2181,7 +2181,7 @@
           "types": ["ice"]
         }
       ],
-      "family": null
+      "family": "kryokit"
     },
     {
       "slot": "fj-x2-01",
@@ -2204,7 +2204,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "kavespin"
     },
     {
       "slot": "fj-x2-02",
@@ -2227,7 +2227,7 @@
           "types": ["grass", "electric"]
         }
       ],
-      "family": null
+      "family": "kizzcap"
     },
     {
       "slot": "fj-x2-03",
@@ -2250,7 +2250,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "kuprapede"
     },
     {
       "slot": "fj-x2-04",
@@ -2273,7 +2273,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "kerafrill"
     },
     {
       "slot": "fj-x2-05",
@@ -2296,7 +2296,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "quagback"
     },
     {
       "slot": "fj-x2-06",
@@ -2319,7 +2319,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "kandlit"
     },
     {
       "slot": "fj-x2-07",
@@ -2342,7 +2342,7 @@
           "types": ["ice", "terra"]
         }
       ],
-      "family": null
+      "family": "quarrox"
     },
     {
       "slot": "fj-x2-08",
@@ -2365,7 +2365,7 @@
           "types": ["dragon", "water"]
         }
       ],
-      "family": null
+      "family": "kvalfin"
     },
     {
       "slot": "fj-x2-09",
@@ -2388,7 +2388,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "kirkskate"
     },
     {
       "slot": "fj-x2-10",
@@ -2411,7 +2411,7 @@
           "types": ["ice", "grass"]
         }
       ],
-      "family": null
+      "family": "kalfrost"
     },
     {
       "slot": "fj-x2-11",
@@ -2434,7 +2434,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "quobwrack"
     },
     {
       "slot": "fj-x2-12",
@@ -2457,7 +2457,7 @@
           "types": ["air", "psychic"]
         }
       ],
-      "family": null
+      "family": "lullmoth"
     },
     {
       "slot": "fj-x1-01",
@@ -2473,7 +2473,7 @@
           "types": ["rock", "grass"]
         }
       ],
-      "family": null
+      "family": "lichenback"
     },
     {
       "slot": "fj-x1-02",
@@ -2489,7 +2489,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "limbopus"
     },
     {
       "slot": "fj-x1-03",
@@ -2505,7 +2505,7 @@
           "types": ["electric"]
         }
       ],
-      "family": null
+      "family": "leycoil"
     },
     {
       "slot": "fj-x1-04",
@@ -2521,7 +2521,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "leewing"
     },
     {
       "slot": "ca-leg-01",
@@ -2537,7 +2537,7 @@
           "types": ["fighting", "fire"]
         }
       ],
-      "family": null
+      "family": "mantlegrip"
     },
     {
       "slot": "ca-leg-02",
@@ -2553,7 +2553,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "meandrel"
     },
     {
       "slot": "ca-leg-03",
@@ -2569,7 +2569,7 @@
           "types": ["astra", "dark"]
         }
       ],
-      "family": null
+      "family": "mournloom"
     },
     {
       "slot": "ca-leg-04",
@@ -2585,7 +2585,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "murkshroud"
     },
     {
       "slot": "ca-leg-05",
@@ -2601,7 +2601,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "moonwisp"
     },
     {
       "slot": "ca-x3-01",
@@ -2631,7 +2631,7 @@
           "types": ["electric", "psychic"]
         }
       ],
-      "family": null
+      "family": "mesmit"
     },
     {
       "slot": "ca-x3-02",
@@ -2661,7 +2661,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "mulchip"
     },
     {
       "slot": "ca-x3-03",
@@ -2691,7 +2691,7 @@
           "types": ["terra", "bug"]
         }
       ],
-      "family": null
+      "family": "mudlid"
     },
     {
       "slot": "ca-x3-04",
@@ -2721,7 +2721,7 @@
           "types": ["water", "air"]
         }
       ],
-      "family": null
+      "family": "mizzlet"
     },
     {
       "slot": "ca-x3-05",
@@ -2751,7 +2751,7 @@
           "types": ["dark", "bug"]
         }
       ],
-      "family": null
+      "family": "mortwig"
     },
     {
       "slot": "ca-x3-06",
@@ -2781,7 +2781,7 @@
           "types": ["normal", "dragon"]
         }
       ],
-      "family": null
+      "family": "moxling"
     },
     {
       "slot": "ca-x3-07",
@@ -2811,7 +2811,7 @@
           "types": ["bug", "fire"]
         }
       ],
-      "family": null
+      "family": "meltbead"
     },
     {
       "slot": "ca-x2-01",
@@ -2834,7 +2834,7 @@
           "types": ["grass", "dragon"]
         }
       ],
-      "family": null
+      "family": "mossnip"
     },
     {
       "slot": "ca-x2-02",
@@ -2857,7 +2857,7 @@
           "types": ["water", "grass"]
         }
       ],
-      "family": null
+      "family": "muckpad"
     },
     {
       "slot": "ca-x2-03",
@@ -2880,7 +2880,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "maltap"
     },
     {
       "slot": "ca-x2-04",
@@ -2903,7 +2903,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "mazemite"
     },
     {
       "slot": "ca-x2-05",
@@ -2926,7 +2926,7 @@
           "types": ["psychic", "rock"]
         }
       ],
-      "family": null
+      "family": "mythroll"
     },
     {
       "slot": "ca-x2-06",
@@ -2949,7 +2949,7 @@
           "types": ["air", "rock"]
         }
       ],
-      "family": null
+      "family": "micaflit"
     },
     {
       "slot": "ca-x2-07",
@@ -2972,7 +2972,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "marblenip"
     },
     {
       "slot": "ca-x2-08",
@@ -2995,7 +2995,7 @@
           "types": ["fighting", "light"]
         }
       ],
-      "family": null
+      "family": "maulpaw"
     },
     {
       "slot": "ca-x2-09",
@@ -3018,7 +3018,7 @@
           "types": ["fighting", "psychic"]
         }
       ],
-      "family": null
+      "family": "mindstomp"
     },
     {
       "slot": "ca-x2-10",
@@ -3041,7 +3041,7 @@
           "types": ["ice"]
         }
       ],
-      "family": null
+      "family": "mushrime"
     },
     {
       "slot": "ca-x2-11",
@@ -3064,7 +3064,7 @@
           "types": ["ice", "light"]
         }
       ],
-      "family": null
+      "family": "mittenbud"
     },
     {
       "slot": "ca-x2-12",
@@ -3087,7 +3087,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "nectwade"
     },
     {
       "slot": "ca-x1-01",
@@ -3103,7 +3103,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "nightgape"
     },
     {
       "slot": "ca-x1-02",
@@ -3119,7 +3119,7 @@
           "types": ["bug", "metal"]
         }
       ],
-      "family": null
+      "family": "oxsickle"
     },
     {
       "slot": "ca-x1-03",
@@ -3135,7 +3135,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "obsipede"
     },
     {
       "slot": "ca-x1-04",
@@ -3151,7 +3151,7 @@
           "types": ["astra", "ghost"]
         }
       ],
-      "family": null
+      "family": "nebulmoth"
     },
     {
       "slot": "sk-leg-01",
@@ -3167,7 +3167,7 @@
           "types": ["rock", "dragon"]
         }
       ],
-      "family": null
+      "family": "promontyr"
     },
     {
       "slot": "sk-leg-02",
@@ -3183,7 +3183,7 @@
           "types": ["grass", "terra"]
         }
       ],
-      "family": null
+      "family": "pomagrove"
     },
     {
       "slot": "sk-leg-03",
@@ -3199,7 +3199,7 @@
           "types": ["psychic", "light"]
         }
       ],
-      "family": null
+      "family": "prismoth"
     },
     {
       "slot": "sk-leg-04",
@@ -3215,7 +3215,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "plodavan"
     },
     {
       "slot": "sk-leg-05",
@@ -3231,7 +3231,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "pewtalon"
     },
     {
       "slot": "sk-x3-01",
@@ -3261,7 +3261,7 @@
           "types": ["normal", "bug"]
         }
       ],
-      "family": null
+      "family": "plushid"
     },
     {
       "slot": "sk-x3-02",
@@ -3291,7 +3291,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "pendusk"
     },
     {
       "slot": "sk-x3-03",
@@ -3321,7 +3321,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "purlgob"
     },
     {
       "slot": "sk-x3-04",
@@ -3351,7 +3351,7 @@
           "types": ["water", "ice"]
         }
       ],
-      "family": null
+      "family": "pagofin"
     },
     {
       "slot": "sk-x3-05",
@@ -3381,7 +3381,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "pugrill"
     },
     {
       "slot": "sk-x3-06",
@@ -3411,7 +3411,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "poxpuff"
     },
     {
       "slot": "sk-x3-07",
@@ -3441,7 +3441,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "pinnabud"
     },
     {
       "slot": "sk-x2-01",
@@ -3464,7 +3464,7 @@
           "types": ["terra", "grass"]
         }
       ],
-      "family": null
+      "family": "peatsnail"
     },
     {
       "slot": "sk-x2-02",
@@ -3487,7 +3487,7 @@
           "types": ["light", "normal"]
         }
       ],
-      "family": null
+      "family": "pallidew"
     },
     {
       "slot": "sk-x2-03",
@@ -3510,7 +3510,7 @@
           "types": ["water", "terra"]
         }
       ],
-      "family": null
+      "family": "puddlop"
     },
     {
       "slot": "sk-x2-04",
@@ -3533,7 +3533,7 @@
           "types": ["bug", "fire"]
         }
       ],
-      "family": null
+      "family": "pyrepray"
     },
     {
       "slot": "sk-x2-05",
@@ -3556,7 +3556,7 @@
           "types": ["electric"]
         }
       ],
-      "family": null
+      "family": "plasmeda"
     },
     {
       "slot": "sk-x2-06",
@@ -3579,7 +3579,7 @@
           "types": ["astra", "light"]
         }
       ],
-      "family": null
+      "family": "pebblume"
     },
     {
       "slot": "sk-x2-07",
@@ -3602,7 +3602,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "pangroll"
     },
     {
       "slot": "sk-x2-08",
@@ -3625,7 +3625,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "peachflit"
     },
     {
       "slot": "sk-x2-09",
@@ -3648,7 +3648,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "prowlasp"
     },
     {
       "slot": "sk-x2-10",
@@ -3671,7 +3671,7 @@
           "types": ["psychic", "dragon"]
         }
       ],
-      "family": null
+      "family": "ponderlet"
     },
     {
       "slot": "sk-x2-11",
@@ -3694,7 +3694,7 @@
           "types": ["poison", "fire"]
         }
       ],
-      "family": null
+      "family": "phosella"
     },
     {
       "slot": "sk-x2-12",
@@ -3717,7 +3717,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "umbersnout"
     },
     {
       "slot": "sk-x1-01",
@@ -3733,7 +3733,7 @@
           "types": ["electric", "rock"]
         }
       ],
-      "family": null
+      "family": "rimspark"
     },
     {
       "slot": "sk-x1-02",
@@ -3749,7 +3749,7 @@
           "types": ["bug", "air"]
         }
       ],
-      "family": null
+      "family": "uplume"
     },
     {
       "slot": "sk-x1-03",
@@ -3765,7 +3765,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "rootbarrow"
     },
     {
       "slot": "sk-x1-04",
@@ -3781,7 +3781,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "rillseal"
     },
     {
       "slot": "ic-leg-01",
@@ -3797,7 +3797,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "stumpwarden"
     },
     {
       "slot": "ic-leg-02",
@@ -3813,7 +3813,7 @@
           "types": ["ice", "water"]
         }
       ],
-      "family": null
+      "family": "slushtusk"
     },
     {
       "slot": "ic-leg-03",
@@ -3829,7 +3829,7 @@
           "types": ["air", "water"]
         }
       ],
-      "family": null
+      "family": "squallow"
     },
     {
       "slot": "ic-leg-04",
@@ -3845,7 +3845,7 @@
           "types": ["dragon", "grass"]
         }
       ],
-      "family": null
+      "family": "sheafwyrm"
     },
     {
       "slot": "ic-leg-05",
@@ -3861,7 +3861,7 @@
           "types": ["terra", "metal"]
         }
       ],
-      "family": null
+      "family": "strataclaw"
     },
     {
       "slot": "ic-x3-01",
@@ -3891,7 +3891,7 @@
           "types": ["grass", "fighting"]
         }
       ],
-      "family": null
+      "family": "sedgejab"
     },
     {
       "slot": "ic-x3-02",
@@ -3921,7 +3921,7 @@
           "types": ["psychic"]
         }
       ],
-      "family": null
+      "family": "silkchime"
     },
     {
       "slot": "ic-x3-03",
@@ -3951,7 +3951,7 @@
           "types": ["psychic"]
         }
       ],
-      "family": null
+      "family": "smudgelid"
     },
     {
       "slot": "ic-x3-04",
@@ -3981,7 +3981,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "sparkflue"
     },
     {
       "slot": "ic-x3-05",
@@ -4011,7 +4011,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "shoalgill"
     },
     {
       "slot": "ic-x3-06",
@@ -4041,7 +4041,7 @@
           "types": ["psychic", "water"]
         }
       ],
-      "family": null
+      "family": "sheenink"
     },
     {
       "slot": "ic-x3-07",
@@ -4071,7 +4071,7 @@
           "types": ["metal", "normal"]
         }
       ],
-      "family": null
+      "family": "scrapmutt"
     },
     {
       "slot": "ic-x2-01",
@@ -4094,7 +4094,7 @@
           "types": ["dragon", "grass"]
         }
       ],
-      "family": null
+      "family": "sloethorn"
     },
     {
       "slot": "ic-x2-02",
@@ -4117,7 +4117,7 @@
           "types": ["fighting", "electric"]
         }
       ],
-      "family": null
+      "family": "shockprawn"
     },
     {
       "slot": "ic-x2-03",
@@ -4140,7 +4140,7 @@
           "types": ["ghost", "fire"]
         }
       ],
-      "family": null
+      "family": "sootflit"
     },
     {
       "slot": "ic-x2-04",
@@ -4163,7 +4163,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "snugcheek"
     },
     {
       "slot": "ic-x2-05",
@@ -4186,7 +4186,7 @@
           "types": ["fighting", "light"]
         }
       ],
-      "family": null
+      "family": "sunpray"
     },
     {
       "slot": "ic-x2-06",
@@ -4209,7 +4209,7 @@
           "types": ["metal", "dark"]
         }
       ],
-      "family": null
+      "family": "sablespin"
     },
     {
       "slot": "ic-x2-07",
@@ -4232,7 +4232,7 @@
           "types": ["poison"]
         }
       ],
-      "family": null
+      "family": "sumpcrawl"
     },
     {
       "slot": "ic-x2-08",
@@ -4255,7 +4255,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "slinkpaw"
     },
     {
       "slot": "ic-x2-09",
@@ -4278,7 +4278,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "speckshell"
     },
     {
       "slot": "ic-x2-10",
@@ -4301,7 +4301,7 @@
           "types": ["grass", "psychic"]
         }
       ],
-      "family": null
+      "family": "seedgaze"
     },
     {
       "slot": "ic-x2-11",
@@ -4324,7 +4324,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "scaldwade"
     },
     {
       "slot": "ic-x2-12",
@@ -4347,7 +4347,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "tongpinch"
     },
     {
       "slot": "ic-x1-01",
@@ -4363,7 +4363,7 @@
           "types": ["normal", "light"]
         }
       ],
-      "family": null
+      "family": "tapermoth"
     },
     {
       "slot": "ic-x1-02",
@@ -4379,7 +4379,7 @@
           "types": ["ghost", "grass"]
         }
       ],
-      "family": null
+      "family": "trellshade"
     },
     {
       "slot": "ic-x1-03",
@@ -4395,7 +4395,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "turrivet"
     },
     {
       "slot": "ic-x1-04",
@@ -4411,7 +4411,7 @@
           "types": ["grass", "astra"]
         }
       ],
-      "family": null
+      "family": "twinkcap"
     },
     {
       "slot": "fw-leg-01",
@@ -4427,7 +4427,7 @@
           "types": ["light", "normal"]
         }
       ],
-      "family": null
+      "family": "yorelume"
     },
     {
       "slot": "fw-leg-02",
@@ -4443,7 +4443,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "vastmaul"
     },
     {
       "slot": "fw-leg-03",
@@ -4459,7 +4459,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "yonderwing"
     },
     {
       "slot": "fw-leg-04",
@@ -4475,7 +4475,7 @@
           "types": ["ice", "rock"]
         }
       ],
-      "family": null
+      "family": "wintervault"
     },
     {
       "slot": "fw-leg-05",
@@ -4491,7 +4491,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "wraithcoil"
     },
     {
       "slot": "fw-x3-01",
@@ -4521,7 +4521,7 @@
           "types": ["rock", "metal"]
         }
       ],
-      "family": null
+      "family": "wardnub"
     },
     {
       "slot": "fw-x3-02",
@@ -4551,7 +4551,7 @@
           "types": ["rock", "air"]
         }
       ],
-      "family": null
+      "family": "veerpip"
     },
     {
       "slot": "fw-x3-03",
@@ -4581,7 +4581,7 @@
           "types": ["electric", "poison"]
         }
       ],
-      "family": null
+      "family": "voltmite"
     },
     {
       "slot": "fw-x3-04",
@@ -4611,7 +4611,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "velkit"
     },
     {
       "slot": "fw-x3-05",
@@ -4641,7 +4641,7 @@
           "types": ["water", "normal"]
         }
       ],
-      "family": null
+      "family": "wobfin"
     },
     {
       "slot": "fw-x3-06",
@@ -4671,7 +4671,7 @@
           "types": ["electric"]
         }
       ],
-      "family": null
+      "family": "whirnymph"
     },
     {
       "slot": "fw-x3-07",
@@ -4701,7 +4701,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "yewcurl"
     },
     {
       "slot": "fw-x2-01",
@@ -4724,7 +4724,7 @@
           "types": ["light", "terra"]
         }
       ],
-      "family": null
+      "family": "wakefoal"
     },
     {
       "slot": "fw-x2-02",
@@ -4747,7 +4747,7 @@
           "types": ["psychic", "astra"]
         }
       ],
-      "family": null
+      "family": "vigilpod"
     },
     {
       "slot": "fw-x2-03",
@@ -4770,7 +4770,7 @@
           "types": ["fighting"]
         }
       ],
-      "family": null
+      "family": "whambud"
     },
     {
       "slot": "fw-x2-04",
@@ -4793,7 +4793,7 @@
           "types": ["light", "dark"]
         }
       ],
-      "family": null
+      "family": "wynmote"
     },
     {
       "slot": "fw-x2-05",
@@ -4816,7 +4816,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "wispaw"
     },
     {
       "slot": "fw-x2-06",
@@ -4839,7 +4839,7 @@
           "types": ["terra", "dark"]
         }
       ],
-      "family": null
+      "family": "voidhatch"
     },
     {
       "slot": "fw-x2-07",
@@ -4862,7 +4862,7 @@
           "types": ["fire", "air"]
         }
       ],
-      "family": null
+      "family": "wickwing"
     },
     {
       "slot": "fw-x2-08",
@@ -4885,7 +4885,7 @@
           "types": ["water", "normal"]
         }
       ],
-      "family": null
+      "family": "wetwader"
     },
     {
       "slot": "fw-x2-09",
@@ -4908,7 +4908,7 @@
           "types": ["air", "psychic"]
         }
       ],
-      "family": null
+      "family": "vowpetal"
     },
     {
       "slot": "fw-x2-10",
@@ -4931,7 +4931,7 @@
           "types": ["metal", "rock"]
         }
       ],
-      "family": null
+      "family": "vanacurl"
     },
     {
       "slot": "fw-x2-11",
@@ -4954,7 +4954,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "wallowmud"
     },
     {
       "slot": "fw-x2-12",
@@ -4977,7 +4977,7 @@
           "types": ["electric", "light"]
         }
       ],
-      "family": null
+      "family": "arcfledge"
     },
     {
       "slot": "fw-x1-01",
@@ -4993,7 +4993,7 @@
           "types": ["ice"]
         }
       ],
-      "family": null
+      "family": "algiloth"
     },
     {
       "slot": "fw-x1-02",
@@ -5009,7 +5009,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "ammorbit"
     },
     {
       "slot": "fw-x1-03",
@@ -5025,7 +5025,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "zenibound"
     },
     {
       "slot": "fw-x1-04",
@@ -5041,7 +5041,7 @@
           "types": ["ice", "normal"]
         }
       ],
-      "family": null
+      "family": "zastrusk"
     },
     {
       "slot": "sh-m-01",
@@ -5099,7 +5099,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "impkin"
     },
     {
       "slot": "sh-m-02",
@@ -5157,7 +5157,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "axomere"
     },
     {
       "slot": "sh-m-03",
@@ -5215,7 +5215,7 @@
           "types": ["dragon", "air"]
         }
       ],
-      "family": null
+      "family": "hexember"
     },
     {
       "slot": "sh-m-04",
@@ -5273,7 +5273,7 @@
           "types": ["dark", "terra"]
         }
       ],
-      "family": null
+      "family": "twillow"
     },
     {
       "slot": "sh-3-01",
@@ -5303,7 +5303,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "elmsprig"
     },
     {
       "slot": "sh-3-02",
@@ -5333,7 +5333,7 @@
           "types": ["water", "ghost"]
         }
       ],
-      "family": null
+      "family": "newtflick"
     },
     {
       "slot": "sh-3-03",
@@ -5363,7 +5363,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "onyxcoil"
     },
     {
       "slot": "sh-3-04",
@@ -5393,7 +5393,7 @@
           "types": ["rock", "astra"]
         }
       ],
-      "family": null
+      "family": "hailcub"
     },
     {
       "slot": "sh-3-05",
@@ -5423,7 +5423,7 @@
           "types": ["normal", "astra"]
         }
       ],
-      "family": null
+      "family": "heedkit"
     },
     {
       "slot": "sh-3-06",
@@ -5453,7 +5453,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "cirrip"
     },
     {
       "slot": "sh-3-07",
@@ -5483,7 +5483,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "cloakit"
     },
     {
       "slot": "sh-3-08",
@@ -5521,7 +5521,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "tarnewtle"
     },
     {
       "slot": "sh-3-09",
@@ -5568,7 +5568,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "charlug"
     },
     {
       "slot": "sh-3-10",
@@ -5606,7 +5606,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "clodskip"
     },
     {
       "slot": "sh-3-11",
@@ -5644,7 +5644,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "loamsnout"
     },
     {
       "slot": "sh-3-12",
@@ -5683,7 +5683,7 @@
           "types": ["astra", "terra"]
         }
       ],
-      "family": null
+      "family": "holsnout"
     },
     {
       "slot": "sh-3-13",
@@ -5721,7 +5721,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "ignitad"
     },
     {
       "slot": "sh-3-14",
@@ -5759,7 +5759,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "furlin"
     },
     {
       "slot": "sh-3-15",
@@ -5789,7 +5789,7 @@
           "types": ["grass", "metal"]
         }
       ],
-      "family": null
+      "family": "oakshoot"
     },
     {
       "slot": "sh-3-16",
@@ -5819,7 +5819,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "rubbun"
     },
     {
       "slot": "sh-3-17",
@@ -5849,7 +5849,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "hazepod"
     },
     {
       "slot": "sh-3-18",
@@ -5887,7 +5887,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "hauntmite"
     },
     {
       "slot": "sh-3-19",
@@ -5925,7 +5925,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "exojab"
     },
     {
       "slot": "sh-3-20",
@@ -5955,7 +5955,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "lazepup"
     },
     {
       "slot": "sh-3-21",
@@ -5985,7 +5985,7 @@
           "types": ["fire", "terra"]
         }
       ],
-      "family": null
+      "family": "rakulit"
     },
     {
       "slot": "sh-3-22",
@@ -6015,7 +6015,7 @@
           "types": ["fire", "normal"]
         }
       ],
-      "family": null
+      "family": "logcub"
     },
     {
       "slot": "sh-3-23",
@@ -6045,7 +6045,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "nubhowl"
     },
     {
       "slot": "sh-3-24",
@@ -6083,7 +6083,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "oastchick"
     },
     {
       "slot": "sh-3-25",
@@ -6121,7 +6121,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "clackpip"
     },
     {
       "slot": "sh-3-26",
@@ -6159,7 +6159,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "firnfinch"
     },
     {
       "slot": "sh-3-27",
@@ -6197,7 +6197,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "lomskitter"
     },
     {
       "slot": "sh-3-28",
@@ -6235,7 +6235,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "nimbdip"
     },
     {
       "slot": "sh-3-29",
@@ -6265,7 +6265,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "rungkin"
     },
     {
       "slot": "sh-3-30",
@@ -6303,7 +6303,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "rushpip"
     },
     {
       "slot": "sh-3-31",
@@ -6333,7 +6333,7 @@
           "types": ["ice", "terra"]
         }
       ],
-      "family": null
+      "family": "jutpup"
     },
     {
       "slot": "sh-3-32",
@@ -6372,7 +6372,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "lampip"
     },
     {
       "slot": "sh-3-33",
@@ -6402,7 +6402,7 @@
           "types": ["bug", "metal"]
         }
       ],
-      "family": null
+      "family": "zincoil"
     },
     {
       "slot": "sh-3-34",
@@ -6432,7 +6432,7 @@
           "types": ["light", "air"]
         }
       ],
-      "family": null
+      "family": "flitglow"
     },
     {
       "slot": "sh-3-35",
@@ -6470,7 +6470,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "jadebud"
     },
     {
       "slot": "sh-3-36",
@@ -6508,7 +6508,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "cablefry"
     },
     {
       "slot": "sh-3-37",
@@ -6546,7 +6546,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "twigjab"
     },
     {
       "slot": "sh-3-38",
@@ -6576,7 +6576,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "tuffcub"
     },
     {
       "slot": "sh-3-39",
@@ -6614,7 +6614,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "eonfern"
     },
     {
       "slot": "sh-3-40",
@@ -6644,7 +6644,7 @@
           "types": ["metal", "psychic"]
         }
       ],
-      "family": null
+      "family": "cogwhorl"
     },
     {
       "slot": "sh-3-41",
@@ -6674,7 +6674,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "torchkin"
     },
     {
       "slot": "sh-3-42",
@@ -6712,7 +6712,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "langlet"
     },
     {
       "slot": "sh-3-43",
@@ -6750,7 +6750,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "rheokit"
     },
     {
       "slot": "sh-3-44",
@@ -6788,7 +6788,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "noxfuzz"
     },
     {
       "slot": "sh-3-45",
@@ -6818,7 +6818,7 @@
           "types": ["grass", "ice"]
         }
       ],
-      "family": null
+      "family": "frostbur"
     },
     {
       "slot": "sh-3-46",
@@ -6848,7 +6848,7 @@
           "types": ["air"]
         }
       ],
-      "family": null
+      "family": "jetwisp"
     },
     {
       "slot": "sh-3-47",
@@ -6878,7 +6878,7 @@
           "types": ["electric", "rock"]
         }
       ],
-      "family": null
+      "family": "riftspin"
     },
     {
       "slot": "sh-3-48",
@@ -6908,7 +6908,7 @@
           "types": ["bug", "electric"]
         }
       ],
-      "family": null
+      "family": "thrumbit"
     },
     {
       "slot": "sh-3-49",
@@ -6946,7 +6946,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "oozeskip"
     },
     {
       "slot": "sh-3-50",
@@ -6976,7 +6976,7 @@
           "types": ["grass", "ghost"]
         }
       ],
-      "family": null
+      "family": "lurewisp"
     },
     {
       "slot": "sh-2-01",
@@ -7008,7 +7008,7 @@
           "types": ["air", "poison"]
         }
       ],
-      "family": null
+      "family": "nettlepuff"
     },
     {
       "slot": "sh-2-02",
@@ -7031,7 +7031,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "hurlbur"
     },
     {
       "slot": "sh-2-03",
@@ -7062,7 +7062,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "ulubell"
     },
     {
       "slot": "sh-2-04",
@@ -7093,7 +7093,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "urslow"
     },
     {
       "slot": "sh-2-05",
@@ -7116,7 +7116,7 @@
           "types": ["normal", "dark"]
         }
       ],
-      "family": null
+      "family": "leerpine"
     },
     {
       "slot": "sh-2-06",
@@ -7147,7 +7147,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "leamling"
     },
     {
       "slot": "sh-2-07",
@@ -7178,7 +7178,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "tanglewisp"
     },
     {
       "slot": "sh-2-08",
@@ -7201,7 +7201,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "illumite"
     },
     {
       "slot": "sh-2-09",
@@ -7224,7 +7224,7 @@
           "types": ["electric", "ice"]
         }
       ],
-      "family": null
+      "family": "crysflit"
     },
     {
       "slot": "sh-2-10",
@@ -7247,7 +7247,7 @@
           "types": ["light", "electric"]
         }
       ],
-      "family": null
+      "family": "tinsbill"
     },
     {
       "slot": "sh-2-11",
@@ -7270,7 +7270,7 @@
           "types": ["terra"]
         }
       ],
-      "family": null
+      "family": "fieldbore"
     },
     {
       "slot": "sh-2-12",
@@ -7293,7 +7293,7 @@
           "types": ["dark"]
         }
       ],
-      "family": null
+      "family": "cowlspin"
     },
     {
       "slot": "sh-2-13",
@@ -7316,7 +7316,7 @@
           "types": ["water"]
         }
       ],
-      "family": null
+      "family": "ebbpinch"
     },
     {
       "slot": "sh-2-14",
@@ -7347,7 +7347,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "cobblecalf"
     },
     {
       "slot": "sh-2-15",
@@ -7378,7 +7378,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "fenstilt"
     },
     {
       "slot": "sh-2-16",
@@ -7409,7 +7409,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "zestink"
     },
     {
       "slot": "sh-2-17",
@@ -7440,7 +7440,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "tektibun"
     },
     {
       "slot": "sh-2-18",
@@ -7463,7 +7463,7 @@
           "types": ["astra", "fighting"]
         }
       ],
-      "family": null
+      "family": "rusefist"
     },
     {
       "slot": "sh-2-19",
@@ -7494,7 +7494,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "folihop"
     },
     {
       "slot": "sh-2-20",
@@ -7517,7 +7517,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "nookfern"
     },
     {
       "slot": "sh-2-21",
@@ -7540,7 +7540,7 @@
           "types": ["astra"]
         }
       ],
-      "family": null
+      "family": "orbwade"
     },
     {
       "slot": "sh-2-22",
@@ -7563,7 +7563,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "lycespin"
     },
     {
       "slot": "sh-2-23",
@@ -7586,7 +7586,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "inkwisp"
     },
     {
       "slot": "sh-2-24",
@@ -7609,7 +7609,7 @@
           "types": ["bug", "ice"]
         }
       ],
-      "family": null
+      "family": "chillcurl"
     },
     {
       "slot": "sh-2-25",
@@ -7632,7 +7632,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "eeriefoal"
     },
     {
       "slot": "sh-2-26",
@@ -7655,7 +7655,7 @@
           "types": ["poison", "ice"]
         }
       ],
-      "family": null
+      "family": "icequill"
     },
     {
       "slot": "sh-2-27",
@@ -7686,7 +7686,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "jagscale"
     },
     {
       "slot": "sh-2-28",
@@ -7709,7 +7709,7 @@
           "types": ["ice"]
         }
       ],
-      "family": null
+      "family": "hoarsprig"
     },
     {
       "slot": "sh-2-29",
@@ -7732,7 +7732,7 @@
           "types": ["grass"]
         }
       ],
-      "family": null
+      "family": "ryefawn"
     },
     {
       "slot": "sh-2-30",
@@ -7772,7 +7772,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "rivglim"
     },
     {
       "slot": "sh-2-31",
@@ -7803,7 +7803,7 @@
           "regionalBranch": "sky-shelf"
         }
       ],
-      "family": null
+      "family": "ruckspur"
     },
     {
       "slot": "sh-2-32",
@@ -7835,7 +7835,7 @@
           "types": ["dragon", "ghost"]
         }
       ],
-      "family": null
+      "family": "threnwhelp"
     },
     {
       "slot": "sh-2-33",
@@ -7866,7 +7866,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "lashrill"
     },
     {
       "slot": "sh-2-34",
@@ -7897,7 +7897,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "nacrab"
     },
     {
       "slot": "sh-2-35",
@@ -7920,7 +7920,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "cragpup"
     },
     {
       "slot": "sh-2-36",
@@ -7943,7 +7943,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "fossipinch"
     },
     {
       "slot": "sh-2-37",
@@ -7974,7 +7974,7 @@
           "regionalBranch": "terrace"
         }
       ],
-      "family": null
+      "family": "itchspin"
     },
     {
       "slot": "sh-2-38",
@@ -8005,7 +8005,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "zodiweb"
     },
     {
       "slot": "sh-2-39",
@@ -8028,7 +8028,7 @@
           "types": ["dark", "poison"]
         }
       ],
-      "family": null
+      "family": "tenebrit"
     },
     {
       "slot": "sh-2-40",
@@ -8059,7 +8059,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "aerofuzz"
     },
     {
       "slot": "sh-2-41",
@@ -8082,7 +8082,7 @@
           "types": ["fighting", "rock"]
         }
       ],
-      "family": null
+      "family": "outcrag"
     },
     {
       "slot": "sh-2-42",
@@ -8113,7 +8113,7 @@
           "regionalBranch": "first-wilds"
         }
       ],
-      "family": null
+      "family": "xylonip"
     },
     {
       "slot": "sh-2-43",
@@ -8136,7 +8136,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "hobcap"
     },
     {
       "slot": "sh-2-44",
@@ -8159,7 +8159,7 @@
           "types": ["electric", "dark"]
         }
       ],
-      "family": null
+      "family": "noctkit"
     },
     {
       "slot": "sh-2-45",
@@ -8182,7 +8182,7 @@
           "types": ["dragon", "electric"]
         }
       ],
-      "family": null
+      "family": "cymbolt"
     },
     {
       "slot": "sh-2-46",
@@ -8213,7 +8213,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "jaspling"
     },
     {
       "slot": "sh-2-47",
@@ -8244,7 +8244,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "tizzfly"
     },
     {
       "slot": "sh-2-48",
@@ -8267,7 +8267,7 @@
           "types": ["metal", "poison"]
         }
       ],
-      "family": null
+      "family": "leadwart"
     },
     {
       "slot": "sh-2-49",
@@ -8298,7 +8298,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "hoopcoil"
     },
     {
       "slot": "sh-2-50",
@@ -8329,7 +8329,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": null
+      "family": "lithgaze"
     },
     {
       "slot": "sh-2-51",
@@ -8352,7 +8352,7 @@
           "types": ["ice", "air"]
         }
       ],
-      "family": null
+      "family": "eiderpuff"
     },
     {
       "slot": "sh-2-52",
@@ -8375,7 +8375,7 @@
           "types": ["electric", "bug"]
         }
       ],
-      "family": null
+      "family": "revclick"
     },
     {
       "slot": "sh-2-53",
@@ -8406,7 +8406,7 @@
           "regionalBranch": "starwell"
         }
       ],
-      "family": null
+      "family": "humdrom"
     },
     {
       "slot": "sh-2-54",
@@ -8429,7 +8429,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "tumbhare"
     },
     {
       "slot": "sh-2-55",
@@ -8460,7 +8460,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": null
+      "family": "ohmbarb"
     },
     {
       "slot": "sh-2-56",
@@ -8483,7 +8483,7 @@
           "types": ["grass", "bug"]
         }
       ],
-      "family": null
+      "family": "usnipede"
     },
     {
       "slot": "sh-2-57",
@@ -8514,7 +8514,7 @@
           "regionalBranch": "iron-capital"
         }
       ],
-      "family": null
+      "family": "tuskpup"
     },
     {
       "slot": "sh-2-58",
@@ -8545,7 +8545,7 @@
           "regionalBranch": "tidewater"
         }
       ],
-      "family": null
+      "family": "chasmole"
     },
     {
       "slot": "sh-2-59",
@@ -8568,7 +8568,7 @@
           "types": ["ice", "grass"]
         }
       ],
-      "family": null
+      "family": "zirbud"
     },
     {
       "slot": "sh-2-60",
@@ -8591,7 +8591,7 @@
           "types": ["psychic", "normal"]
         }
       ],
-      "family": null
+      "family": "tickeen"
     },
     {
       "slot": "sh-1-01",
@@ -8607,7 +8607,7 @@
           "types": ["electric"]
         }
       ],
-      "family": null
+      "family": "conduray"
     },
     {
       "slot": "sh-1-02",
@@ -8623,7 +8623,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "ferrumble"
     },
     {
       "slot": "sh-1-03",
@@ -8639,7 +8639,7 @@
           "types": ["normal"]
         }
       ],
-      "family": null
+      "family": "eavehang"
     },
     {
       "slot": "sh-1-04",
@@ -8655,7 +8655,7 @@
           "types": ["rock"]
         }
       ],
-      "family": null
+      "family": "rockpika"
     },
     {
       "slot": "sh-1-05",
@@ -8671,7 +8671,7 @@
           "types": ["poison", "electric"]
         }
       ],
-      "family": null
+      "family": "zoltspore"
     },
     {
       "slot": "sh-1-06",
@@ -8687,7 +8687,7 @@
           "types": ["metal"]
         }
       ],
-      "family": null
+      "family": "lockantler"
     },
     {
       "slot": "sh-1-07",
@@ -8703,7 +8703,7 @@
           "types": ["dragon", "metal"]
         }
       ],
-      "family": null
+      "family": "lindhelm"
     },
     {
       "slot": "sh-1-08",
@@ -8719,7 +8719,7 @@
           "types": ["fire"]
         }
       ],
-      "family": null
+      "family": "roastork"
     },
     {
       "slot": "sh-1-09",
@@ -8735,7 +8735,7 @@
           "types": ["terra", "fighting"]
         }
       ],
-      "family": null
+      "family": "undertusk"
     },
     {
       "slot": "sh-1-10",
@@ -8751,7 +8751,7 @@
           "types": ["bug", "ice"]
         }
       ],
-      "family": null
+      "family": "nivisnout"
     },
     {
       "slot": "sh-1-11",
@@ -8767,7 +8767,7 @@
           "types": ["metal", "ghost"]
         }
       ],
-      "family": null
+      "family": "cuspecter"
     },
     {
       "slot": "sh-1-12",
@@ -8792,7 +8792,7 @@
           "types": ["light"]
         }
       ],
-      "family": null
+      "family": "aurapuff"
     },
     {
       "slot": "sh-1-13",
@@ -8808,7 +8808,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "lyngdrone"
     },
     {
       "slot": "sh-1-14",
@@ -8824,7 +8824,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": null
+      "family": "tombcarp"
     },
     {
       "slot": "sh-1-15",
@@ -8840,7 +8840,7 @@
           "types": ["poison", "fighting"]
         }
       ],
-      "family": null
+      "family": "croakbrawl"
     },
     {
       "slot": "sh-1-16",
@@ -8856,7 +8856,7 @@
           "types": ["metal", "dark"]
         }
       ],
-      "family": null
+      "family": "irnscute"
     },
     {
       "slot": "sh-1-17",
@@ -8872,7 +8872,7 @@
           "types": ["metal", "astra"]
         }
       ],
-      "family": null
+      "family": "lodestride"
     },
     {
       "slot": "sh-1-18",
@@ -8888,7 +8888,7 @@
           "types": ["normal", "dragon"]
         }
       ],
-      "family": null
+      "family": "oldbrowse"
     },
     {
       "slot": "sh-1-19",
@@ -8904,7 +8904,7 @@
           "types": ["fighting", "astra"]
         }
       ],
-      "family": null
+      "family": "asterfist"
     },
     {
       "slot": "sh-1-20",
@@ -8920,7 +8920,7 @@
           "types": ["grass", "bug"]
         }
       ],
-      "family": null
+      "family": "hopleaf"
     },
     {
       "slot": "sh-1-21",
@@ -8936,7 +8936,7 @@
           "types": ["dragon"]
         }
       ],
-      "family": null
+      "family": "thrasaur"
     },
     {
       "slot": "sh-1-22",
@@ -8952,7 +8952,7 @@
           "types": ["bug"]
         }
       ],
-      "family": null
+      "family": "fifecada"
     }
   ],
   "catalogs": [

@@ -29,8 +29,9 @@ describe('closed sets frozen at I1', () => {
   it('save slices include presets, catalog, inventory and flags (C15)', () => {
     for (const k of ['party', 'storage', 'world', 'championship', 'rivals', 'story', 'settings', 'trainer'])
       expect(isSliceKey(k)).toBe(true);
-    for (const k of ['presets', 'catalog', 'inventory', 'flags', 'wallet']) expect(SLICE_KEYS).toContain(k);
-    expect(SLICE_KEYS).toHaveLength(13);
+    for (const k of ['presets', 'catalog', 'inventory', 'flags', 'wallet', 'endgame'])
+      expect(SLICE_KEYS).toContain(k);
+    expect(SLICE_KEYS).toHaveLength(14);
     expect(sliceVersionConsistent({ version: 3, migrations: [(x) => x, (x) => x] })).toBe(true);
     expect(sliceVersionConsistent({ version: 1, migrations: [(x) => x] })).toBe(false);
   });

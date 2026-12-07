@@ -28,6 +28,30 @@ export const PILOT_A = [
   'echolet',
 ] as const;
 
+/** Pilot-B families (track T23a): one per body plan pilot A did not use, in plan order of the brief. */
+export const PILOT_B = [
+  'nocivet',
+  'lofthop',
+  'thumpot',
+  'fernokap',
+  'lumoris',
+  'glacinip',
+  'thornash',
+  'forgling',
+  'rimestilt',
+  'zingfish',
+  'prickstat',
+  'whorlip',
+  'sepiro',
+  'blarecalf',
+  'pebclaw',
+  'spindot',
+  'palipede',
+  'sereclaw',
+  'whirrmoth',
+  'sporestar',
+] as const;
+
 export interface Family {
   id: string;
   brief: FamilyBrief;
@@ -51,8 +75,9 @@ export function families(): Family[] {
     const art = artMods[path.replace('brief.ts', 'art.ts')];
     out.push({ id, brief: m.brief, arts: art ? art.default.arts : [] });
   }
+  const order: readonly string[] = [...PILOT_A, ...PILOT_B];
   const rank = (id: string) => {
-    const i = (PILOT_A as readonly string[]).indexOf(id);
+    const i = order.indexOf(id);
     return i < 0 ? 99 : i;
   };
   return out.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));

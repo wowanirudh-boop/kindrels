@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/echolet/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'echolet',
-        index: 778,
+        index: 808,
         familyId: 'echolet',
         stage: 1,
         final: false,
@@ -268,7 +268,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'choirwing',
-        index: 779,
+        index: 809,
         familyId: 'echolet',
         stage: 2,
         final: true,
@@ -509,7 +509,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'hushfang',
-        index: 780,
+        index: 810,
         familyId: 'echolet',
         stage: 2,
         final: true,
@@ -781,5 +781,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   choirwing:
     'Stands up into a pear shape and lifts off on wide scalloped wings with violet tips. Lost travellers in the deep caves hum a tune; if an Echolet answers, the way out is close.',
   hushfang:
-    'Drops low and stalks on its folded wings, elbows raised high. Lost travellers in the deep caves hum a tune; if an Echolet answers, the way out is close.',
+    'Drops low and stalks on its folded wings, the membranes folded flat along the back. Lost travellers in the deep caves hum a tune; if an Echolet answers, the way out is close.',
 };

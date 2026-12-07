@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'corroding-claw',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'sly-nip',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'glacier-glide',
+          'cheap-shot',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
-          'flare-lash',
+          'gleam-lance',
+          'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'guard-breaker',
+          'silver-mist',
           'blaze-rush',
-          'furnace-breath',
-          'iron-stance',
+          'corroding-claw',
+          'dawn-ray',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'glacier-drop',
+          'daystar-smite',
           'pyre-burst',
           'sun-call',
-          'vanguard-smash',
+          'grim-reckoning',
           'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'corroding-claw',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'sly-nip',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'glacier-glide',
+          'cheap-shot',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
-          'flare-lash',
+          'gleam-lance',
+          'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'guard-breaker',
+          'silver-mist',
           'blaze-rush',
-          'furnace-breath',
-          'iron-stance',
+          'corroding-claw',
+          'dawn-ray',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'glacier-drop',
+          'daystar-smite',
           'pyre-burst',
           'sun-call',
-          'vanguard-smash',
+          'grim-reckoning',
           'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],

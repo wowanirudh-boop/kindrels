@@ -21,6 +21,8 @@ export const SLICE_OWNERS = Object.freeze({
   settings: 'ui-ux',
   /** The money balance and the prizes already paid (owner answer M6; track T28). */
   wallet: 'economy',
+  /** Rare expeditions and battle facilities (design document §23 v0.45; track T27). */
+  endgame: 'endgame',
 } as const);
 export type SliceKey = keyof typeof SLICE_OWNERS;
 export const SLICE_KEYS = Object.freeze(Object.keys(SLICE_OWNERS) as SliceKey[]);

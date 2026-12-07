@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
@@ -215,34 +215,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'snap-jab',
           'stare-down',
           'bile-spit',
           'gall-strike',
           'inner-force',
           'quick-step',
-          'glacier-glide',
+          'sweep-kick',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
+          'drowsy-pollen',
           'rising-knee',
           'corroding-claw',
           'blight-pulse',
           'crushing-hug',
-          'echo-burst',
+          'canopy-beam',
+          'steady-breath',
           'guard-breaker',
-          'iron-stance',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'glacier-drop',
+          'ironbark-ram',
           'titan-press',
-          'spirit-cannon',
+          'forest-fury',
           'vanguard-smash',
           'grand-clamour',
         ],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
@@ -448,34 +448,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'snap-jab',
           'stare-down',
           'bile-spit',
           'gall-strike',
           'inner-force',
           'quick-step',
-          'glacier-glide',
+          'sweep-kick',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
+          'drowsy-pollen',
           'rising-knee',
           'corroding-claw',
           'blight-pulse',
           'crushing-hug',
-          'echo-burst',
+          'canopy-beam',
+          'steady-breath',
           'guard-breaker',
-          'iron-stance',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'glacier-drop',
+          'ironbark-ram',
           'titan-press',
-          'spirit-cannon',
+          'forest-fury',
           'vanguard-smash',
           'grand-clamour',
         ],
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   prowlasp:
     'A violet flying tree snake of the orchard islands that flattens its ribs into scalloped flaps to glide between trees and islands; acid-green bands warn of a venom that drips from its fangs.',
   prowlglider:
-    'Longer. Orchard keepers on the Sky Shelf leave the highest fruit to Prowlglider; it lands there anyway.',
+    'Longer; the rib flaps spread into a broad scalloped glide frill above and below the whole body, and it glides. Orchard keepers on the Sky Shelf leave the highest fruit to Prowlglider; it lands there anyway.',
 };

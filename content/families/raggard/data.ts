@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/raggard/brief.ts; tools/family-data (track D0)',
-    briefVersion: 4,
+    briefVersion: 5,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'raggard',
-        index: 791,
+        index: 821,
         familyId: 'raggard',
         stage: 1,
         final: false,
@@ -257,7 +257,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'pennantom',
-        index: 792,
+        index: 822,
         familyId: 'raggard',
         stage: 2,
         final: true,
@@ -502,7 +502,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   raggard:
-    'The ghost of a little bridge stoat that has merged with the lost pennant it haunts: a face and forepaws in front, weathered cloth behind. It grows into a long marten streaming into a wind banner.',
+    'The ghost of a little bridge stoat whose tail has become the lost pennant it haunts: a rearing stoat in front, its tail a weathered striped banner waving behind. It grows into a marten whose mane also turns to cloth and whose tail forks into a swallow-tailed signal pennant.',
   pennantom:
-    'Stretches into a long ghost marten whose body streams into a swallow-tailed banner. Bridge builders tie a new pennant beside an old one, so the Raggard has company.',
+    'A larger ghost marten: the mane turns to a swept cloth crest with a stripe, and two sky-blue streamers fly from the pennant tail. Bridge builders tie a new pennant beside an old one, so the Raggard has company.',
 };

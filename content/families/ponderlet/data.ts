@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -103,19 +103,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'read-intent',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'read-intent',
+            moveId: 'scaleflare',
           },
           {
             level: 50,
@@ -123,23 +123,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'calm-focus',
-          },
-          {
-            level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'talon-rend',
           },
           {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'calm-focus',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,11 +147,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
-            moveId: 'mindfield-weave',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
@@ -159,31 +159,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'clear-mind',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
-            moveId: 'hoard-guard',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'skyrend-dive',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 275,
+            moveId: 'clear-mind',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'hoard-guard',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'all-in-rush',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'frost-nip',
+          'breeze-cut',
           'tail-sweep',
-          'hold-fast',
-          'scaleflare',
-          'glacier-glide',
+          'quick-step',
           'read-intent',
+          'current-ram',
+          'scaleflare',
           'kinetic-shove',
-          'rolling-charge',
-          'calm-focus',
-          'rising-knee',
+          'steady-breath',
           'talon-rend',
-          'echo-burst',
+          'breaker-slam',
+          'calm-focus',
+          'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
           'mindfield-weave',
+          'deluge-beam',
           'horncrest-charge',
-          'frost-lance',
-          'clear-mind',
-          'all-in-rush',
-          'hoard-guard',
-          'mountain-breaker',
+          'vortex-lance',
           'skyrend-dive',
-          'grand-clamour',
-          'tyrant-crush',
-          'cataclysm-breath',
-          'glacier-drop',
           'bracing-stance',
-          'mind-tempest',
-          'vanguard-smash',
+          'telekinetic-slam',
+          'riptide-rush',
+          'clear-mind',
+          'titan-press',
+          'tyrant-crush',
+          'abyss-geyser',
+          'hoard-guard',
+          'maelstrom-crush',
+          'cataclysm-breath',
+          'all-in-rush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'interrupt', 'recoil', 'sound', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -336,19 +336,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'read-intent',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'read-intent',
+            moveId: 'scaleflare',
           },
           {
             level: 50,
@@ -356,23 +356,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'calm-focus',
-          },
-          {
-            level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'talon-rend',
           },
           {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'calm-focus',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,11 +380,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
-            moveId: 'mindfield-weave',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
@@ -392,31 +392,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'clear-mind',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
-            moveId: 'hoard-guard',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'skyrend-dive',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 275,
+            moveId: 'clear-mind',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'hoard-guard',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'all-in-rush',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'frost-nip',
+          'breeze-cut',
           'tail-sweep',
-          'hold-fast',
-          'scaleflare',
-          'glacier-glide',
+          'quick-step',
           'read-intent',
+          'current-ram',
+          'scaleflare',
           'kinetic-shove',
-          'rolling-charge',
-          'calm-focus',
-          'rising-knee',
+          'steady-breath',
           'talon-rend',
-          'echo-burst',
+          'breaker-slam',
+          'calm-focus',
+          'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
           'mindfield-weave',
+          'deluge-beam',
           'horncrest-charge',
-          'frost-lance',
-          'clear-mind',
-          'all-in-rush',
-          'hoard-guard',
-          'mountain-breaker',
+          'vortex-lance',
           'skyrend-dive',
-          'grand-clamour',
-          'tyrant-crush',
-          'cataclysm-breath',
-          'glacier-drop',
           'bracing-stance',
-          'mind-tempest',
-          'vanguard-smash',
+          'telekinetic-slam',
+          'riptide-rush',
+          'clear-mind',
+          'titan-press',
+          'tyrant-crush',
+          'abyss-geyser',
+          'hoard-guard',
+          'maelstrom-crush',
+          'cataclysm-breath',
+          'all-in-rush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'interrupt', 'recoil', 'sound', 'terrain'],
         evolutions: [],
