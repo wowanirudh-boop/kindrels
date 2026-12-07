@@ -136,7 +136,12 @@ interface Until {
   /** Let go once the step onto this tile has started, so the player stops on it. */
   stepTo?: { x: number; y: number };
   facing?: Direction;
+  /** Hold Run (Shift) too. */
+  run?: boolean;
 }
+
+/** Wall-clock limit for one held key: CI runners under load can draw very few frames. */
+const HOLD_TIMEOUT_MS = 120_000;
 
 /**
  * Holds a direction key until a condition holds, then lets go: all inside the page, on the
@@ -145,11 +150,16 @@ interface Until {
  */
 async function hold(page: Page, dir: Direction, until: Until): Promise<void> {
   const err = await page.evaluate(
-    ({ code, until }) =>
+    ({ code, until, limit }) =>
       new Promise<string | null>((resolve) => {
         const w = window.__kindrelsWorld;
         if (!w) return resolve('no world');
-        const key = (type: string) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code }));
+        const press = (type: string, c: string) =>
+          window.dispatchEvent(new KeyboardEvent(type, { code: c, key: c }));
+        const key = (type: string) => {
+          if (until.run) press(type, 'ShiftLeft');
+          press(type, code);
+        };
         const n = w.steps().length;
         const t0 = performance.now();
         const done = () => {
@@ -174,7 +184,7 @@ async function hold(page: Page, dir: Direction, until: Until): Promise<void> {
           if (done()) {
             key('keyup');
             requestAnimationFrame(settle);
-          } else if (performance.now() - t0 > 20_000) {
+          } else if (performance.now() - t0 > limit) {
             key('keyup');
             resolve(`timed out holding ${code}: ${JSON.stringify(w.state())}`);
           } else requestAnimationFrame(tick);
@@ -182,7 +192,7 @@ async function hold(page: Page, dir: Direction, until: Until): Promise<void> {
         key('keydown');
         requestAnimationFrame(tick);
       }),
-    { code: CODE[dir], until },
+    { code: CODE[dir], until, limit: HOLD_TIMEOUT_MS },
   );
   if (err) throw new Error(err);
 }
@@ -194,26 +204,30 @@ const DELTA: Record<Direction, readonly [number, number]> = {
   right: [1, 0],
 };
 
+/** Runs this many tiles short of a straight run's end, then walks the rest. */
+const RUN_MARGIN = 3;
+
 /**
- * Walks to (x, y) in the current area: plans a path, walks its first straight run, and plans
- * again from where the player stands, until there. A goal on a link (a door, a gate) takes it.
+ * Walks to (x, y) in the current area: plans a path, takes its first straight run (running
+ * all but its last tiles), and plans again from where the player stands, until there. A slow
+ * frame can carry the player a tile or two past a release point; planning again from the real
+ * position absorbs that. A goal on a link (a door, a gate) takes it; leaving the area ends the
+ * walk (the caller checks where the player is).
  */
 async function walkTo(page: Page, x: number, y: number) {
   const a = area((await pos(page)).areaId);
-  const isLink = !!(warpAt(a, x, y) ?? gateAt(a, x, y));
-  for (let guard = 0; guard < 60; guard++) {
+  for (let guard = 0; guard < 80; guard++) {
+    await closeDialogue(page);
     const p = await pos(page);
-    if (p.areaId !== a.meta.id) {
-      expect(isLink, `left ${a.meta.id} on the way to ${x},${y}`).toBe(true);
-      return;
-    }
-    if (p.x === x && p.y === y) return;
+    if (p.areaId !== a.meta.id || (p.x === x && p.y === y)) return;
     const dirs = plan(a, p, { x, y }, await caps(page));
     const dir = dirs[0] as Direction;
     let n = 0;
     while (dirs[n] === dir) n++;
     const [dx, dy] = DELTA[dir];
-    await hold(page, dir, { areaId: a.meta.id, stepTo: { x: p.x + dx * n, y: p.y + dy * n } });
+    const run = n > RUN_MARGIN;
+    const k = run ? n - RUN_MARGIN : n;
+    await hold(page, dir, { areaId: a.meta.id, stepTo: { x: p.x + dx * k, y: p.y + dy * k }, run });
   }
   throw new Error(`could not reach ${x},${y} in ${a.meta.id}`);
 }
@@ -226,15 +240,28 @@ const face = (page: Page, dir: Direction) => hold(page, dir, { facing: dir });
 
 const box = (page: Page) => page.locator('.kr-textbox__text');
 
+/** Expectation timeout: CI runners under load can draw very few frames. */
+const SLOW = { timeout: 60_000 };
+
+/** Confirms any open dialogue away (a pickup walked onto by a step too many). */
+async function closeDialogue(page: Page) {
+  for (let i = 0; i < 6 && (await box(page).count()) > 0; i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+  }
+}
+
 /** Waits for a dialogue box with `text`, then confirms until it closes and the world is free. */
 async function readDialogue(page: Page, text: string | RegExp) {
-  await expect(box(page)).toHaveText(text);
+  await expect(box(page)).toHaveText(text, SLOW);
   for (let i = 0; i < 6 && (await box(page).count()) > 0; i++) {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(120);
   }
-  await expect(box(page)).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => window.__kindrelsWorldSystems?.snapshot().busy)).toBe(false);
+  await expect(box(page)).toHaveCount(0, SLOW);
+  await expect
+    .poll(() => page.evaluate(() => window.__kindrelsWorldSystems?.snapshot().busy), SLOW)
+    .toBe(false);
 }
 
 /** Books the expedition at the travel desk (the clerk stands at (21, 7), behind the counter). */
@@ -242,18 +269,18 @@ async function bookExpedition(page: Page) {
   await walkTo(page, 21, 8);
   await face(page, 'up');
   await page.keyboard.press('Enter');
-  await expect(box(page)).toHaveText('Where would you like to go?');
+  await expect(box(page)).toHaveText('Where would you like to go?', SLOW);
   await page.locator('.kr-textbox__choices button', { hasText: DESK_OPTIONS[0] }).click();
   await readDialogue(page, /Booked: an expedition to the Tidewater Delta/);
 }
 
 test('the east gate opens once the travel desk books the expedition', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(400_000);
   const errors = await open(page, '&quiet=1');
   // Closed at first: walking into it shows why.
-  await walkTo(page, 34, 11);
+  await walkTo(page, 32, 11);
   await page.keyboard.down('ArrowRight');
-  await expect(box(page)).toHaveText(/east gate opens once the travel desk/);
+  await expect(box(page)).toHaveText(/east gate opens once the travel desk/, SLOW);
   await page.keyboard.up('ArrowRight');
   await readDialogue(page, /east gate/);
   expect(await pos(page)).toMatchObject({ areaId: 'campus', x: 34, y: 11 });
@@ -264,10 +291,10 @@ test('the east gate opens once the travel desk books the expedition', async ({ p
   expect(world?.regions.tidewater).toMatchObject({ status: 'active', completedAtEntry: 0, band: bandFor(0) });
 
   await walkTo(page, 35, 11);
-  await expect.poll(() => pos(page)).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
   // The way back is shut while the expedition runs (the expedition lock).
   await page.keyboard.down('ArrowLeft');
-  await expect(box(page)).toHaveCount(1);
+  await expect(box(page)).toHaveCount(1, SLOW);
   await page.keyboard.up('ArrowLeft');
   await readDialogue(page, /expedition/);
   expect(await pos(page)).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
@@ -276,12 +303,12 @@ test('the east gate opens once the travel desk books the expedition', async ({ p
 
 test('R-pilot: from the hub through every slice area to the hall', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the long walk runs once, on desktop');
-  test.setTimeout(300_000);
+  test.setTimeout(900_000);
   const errors = await open(page, '&quiet=1');
 
   await bookExpedition(page);
   await walkTo(page, 35, 11); // the east gate
-  await expect.poll(() => pos(page)).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
 
   // Stiltmoor: the Reed Skiff from the boatwright's rack.
   await walkTo(page, 10, 17);
@@ -297,19 +324,19 @@ test('R-pilot: from the hub through every slice area to the hall', async ({ page
   await cross(page, 'up', 'rootwater-mangrove');
 
   // The mangrove: the Glow Lantern lies on the path to the catacomb door.
-  await walkTo(page, 36, 6);
-  await hold(page, 'right', { areaId: 'rootwater-mangrove', stepTo: { x: 37, y: 6 } });
-  await readDialogue(page, /glow-lantern/);
+  await walkTo(page, 37, 6);
+  await expect.poll(() => page.evaluate(() => window.__kindrelsSlice?.items()['glow-lantern']), SLOW).toBe(1);
+  await closeDialogue(page);
   await walkTo(page, 40, 5);
-  await expect.poll(() => pos(page)).toMatchObject({ areaId: 'drowned-catacombs', x: 5, y: 14 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'drowned-catacombs', x: 5, y: 14 });
 
   // The catacombs: dark galleries (the lantern) and a flooded stretch (the skiff), up the east stair.
   await walkTo(page, 36, 2);
-  await expect.poll(() => pos(page)).toMatchObject({ areaId: 'stiltmoor', x: 36, y: 5 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 36, y: 5 });
 
   // Stiltmoor's north quarter: the hall door, and in.
   await walkTo(page, 22, 5);
-  await expect.poll(() => pos(page)).toMatchObject({ areaId: 'stiltmoor-hall', x: 8, y: 12 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor-hall', x: 8, y: 12 });
 
   const changes = await page.evaluate(() => window.__kindrelsWorld?.changes() ?? []);
   expect(changes.map((c) => `${c.via}:${c.to}`)).toEqual([
@@ -375,7 +402,7 @@ test('the flats saltgrass starts the expected wild battle with a fixed seed', as
   );
   await page.keyboard.down('ArrowRight');
   await page.waitForFunction(() => (window.__kindrelsWorldSystems?.battleRequests().length ?? 0) > 0, null, {
-    timeout: 20_000,
+    timeout: 60_000,
   });
   const state = await pos(page);
   await page.keyboard.up('ArrowRight');
