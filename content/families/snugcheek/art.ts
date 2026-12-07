@@ -98,9 +98,9 @@ const snugcheek = form({
           [-66, -192, 13],
         ],
         [
-          [[-108, -100], [-130, -96], 26],
-          [[-114, -146], [-136, -156], 26],
-          [[-82, -192], [-90, -214], 24],
+          [[-110, -108], [-122, -88], 30],
+          [[-118, -148], [-128, -126], 30],
+          [[-76, -194], [-60, -206], 26],
         ],
       ),
       lw('M-90 -100Q-100 -136 -84 -166', 0.6),
@@ -111,7 +111,7 @@ const snugcheek = form({
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.42 } },
+      { ...fur, belly: { fill: 'extra', depth: 0.3 } },
       ci('base', 0, -94, 80),
       mk(pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z')),
       sub(tuft('base', [-60, -40], [-74, -24], 3, 30), 0.45),
@@ -156,8 +156,8 @@ const snugcheek = form({
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
   hook: 'a huge taut cheek pouch stuffed with grain, paws pressed to it, on a cream ball of fur',
   batch: 'P13',
-  k: 0.96,
-  dx: -2,
+  k: 0.88,
+  dx: 0,
 });
 
 const stashcheek = form({
@@ -175,7 +175,7 @@ const stashcheek = form({
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.4 } },
+      { ...fur, belly: { fill: 'extra', depth: 0.3 } },
       pa(
         'base',
         'M-80 -84C-86 -150 -50 -204 4 -204C56 -204 82 -160 78 -96C76 -40 50 -10 0 -10C-50 -10 -76 -36 -80 -84Z',
@@ -219,10 +219,10 @@ const stashcheek = form({
           [80, -50, 16],
         ],
         [
-          [[-96, -70], [-120, -66], 28],
-          [[-60, -2], [-70, 14], 30],
-          [[20, 4], [22, 20], 30],
-          [[84, -60], [98, -82], 24],
+          [[-100, -70], [-106, -94], 30],
+          [[-56, -6], [-80, -4], 30],
+          [[18, -2], [-6, 0], 30],
+          [[84, -62], [94, -84], 24],
         ],
       ),
       lw('M-70 -40Q-30 -30 20 -32', 0.6),
@@ -245,7 +245,7 @@ const stashcheek = form({
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
   hook: 'both taut grain-stuffed cheeks bulging past the face, paws pressed to them, the bushy tail wrapped round like a blanket',
   batch: 'P13',
-  k: 0.92,
+  k: 0.88,
   dx: -6,
 });
 
