@@ -40,10 +40,10 @@ export interface PropArgs {
   conn: number;
 }
 
-type PropFn = (ctx: Ctx, a: PropArgs) => void;
+export type PropFn = (ctx: Ctx, a: PropArgs) => void;
 
 /** Union of circles as one path (nonzero fill joins them). */
-function circlesPath(ctx: Ctx, circles: readonly (readonly [number, number, number])[]): void {
+export function circlesPath(ctx: Ctx, circles: readonly (readonly [number, number, number])[]): void {
   ctx.beginPath();
   for (const [x, y, r] of circles) {
     ctx.moveTo(x + r, y);
@@ -52,7 +52,7 @@ function circlesPath(ctx: Ctx, circles: readonly (readonly [number, number, numb
 }
 
 /** A leafy crown: outlined union of lobes, volume overlay, lit leaf clusters, dark speckle. */
-function crown(
+export function crown(
   ctx: Ctx,
   circles: readonly (readonly [number, number, number])[],
   c: number,
@@ -85,7 +85,7 @@ function crown(
   for (const [x, y, r] of circles.slice(0, 2)) glint(ctx, x - r * 0.4, y - r * 0.5, r * 0.35, 0.35);
 }
 
-function trunk(ctx: Ctx, x: number, top: number, bottom: number, w: number, c: number): void {
+export function trunk(ctx: Ctx, x: number, top: number, bottom: number, w: number, c: number): void {
   ctx.beginPath();
   ctx.moveTo(x - w / 2, bottom);
   ctx.lineTo(x - w / 2 + 1, top);
@@ -104,7 +104,7 @@ const BARK = 0x6a4a32;
 type Lobe = readonly [number, number, number];
 
 /** Extra lobes reaching toward same-kind neighbours, so a stand of trees reads as one canopy. */
-function joinLobes(conn: number, cy: number, r: number): Lobe[] {
+export function joinLobes(conn: number, cy: number, r: number): Lobe[] {
   const out: Lobe[] = [];
   if (conn & E) out.push([30, cy + 1, r]);
   if (conn & W) out.push([2, cy + 1, r]);
@@ -1167,7 +1167,7 @@ const dome: PropFn = (ctx, a) => {
   ctx.fillRect(13, 19, 6, 11);
 };
 
-const PROP_FNS: Readonly<Record<PropPainter, PropFn>> = {
+const PROP_FNS: Readonly<Record<Exclude<PropPainter, 'regional'>, PropFn>> = {
   tree,
   pine,
   mangrove,
@@ -1224,9 +1224,10 @@ export const PLAIN_JOINED: ReadonlySet<PropPainter> = new Set(['fence', 'counter
 export const FULL_PROPS: ReadonlySet<PropPainter> = new Set(['crops']);
 
 /** Paints a prop with its tile at (PROP_OX, PROP_OY) of a PROP_W × PROP_H sprite. */
-export function paintProp(ctx: Ctx, painter: PropPainter, a: PropArgs): void {
+export function paintProp(ctx: Ctx, painter: PropPainter | PropFn, a: PropArgs): void {
   ctx.save();
   ctx.translate(PROP_OX, PROP_OY);
-  PROP_FNS[painter](ctx, a);
+  const fn = typeof painter === 'function' ? painter : painter === 'regional' ? boulder : PROP_FNS[painter];
+  fn(ctx, a);
   ctx.restore();
 }

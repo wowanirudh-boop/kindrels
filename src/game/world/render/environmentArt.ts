@@ -14,6 +14,7 @@ import {
   materialOf,
   PROP_PAINTERS,
   type PropPainter,
+  REGION_OVERRIDES,
   REGION_STYLES,
   type RegionArtStyle,
   SPECIAL_PAINTERS,
@@ -37,6 +38,7 @@ import {
   S,
   W,
 } from './paint/props';
+import { REGIONAL_PROPS } from './paint/regional';
 import { paintTuft, TUFT_RISE, tuftColor } from './paint/tufts';
 import { type Ctx, css, darken, hash, hashStr, INK, lighten, mix, Rng, surface, T } from './paint/util';
 
@@ -163,6 +165,7 @@ export class EnvironmentArt {
     this.tileGround = new Int16Array(n).fill(-1);
     this.overRes = new Uint16Array(n);
     const resKey = new Map<string, number>();
+    const overrides = REGION_OVERRIDES[area.meta.regionId] ?? {};
     const resolve = (entry: number, flags: number, clustered = false): number => {
       const solid = (flags & TILE_FLAGS.SOLID) !== 0;
       const enc = (flags & TILE_FLAGS.ENCOUNTER) !== 0;
@@ -170,14 +173,18 @@ export class EnvironmentArt {
       const known = resKey.get(key);
       if (known !== undefined) return known;
       const tile = area.tiles[entry] ?? { key: 'unknown', color: 0x888888 };
-      const { spec: base, fallback } = materialOf(tile.key, {
-        solid,
-        water: (flags & TILE_FLAGS.WATER) !== 0,
-        encounter: enc,
-        sand: (flags & TILE_FLAGS.DEEP_SAND) !== 0,
-        climb: (flags & TILE_FLAGS.CLIMB) !== 0,
-        stairs: (flags & TILE_FLAGS.STAIRS) !== 0,
-      });
+      const { spec: base, fallback } = materialOf(
+        tile.key,
+        {
+          solid,
+          water: (flags & TILE_FLAGS.WATER) !== 0,
+          encounter: enc,
+          sand: (flags & TILE_FLAGS.DEEP_SAND) !== 0,
+          climb: (flags & TILE_FLAGS.CLIMB) !== 0,
+          stairs: (flags & TILE_FLAGS.STAIRS) !== 0,
+        },
+        overrides,
+      );
       if (fallback) this.fallbacks.add(tile.key);
       const plain = solid && base.solid ? base.solid : base;
       const spec = clustered && plain.cluster ? plain.cluster : plain;
@@ -410,6 +417,28 @@ export class EnvironmentArt {
     });
   }
 
+  private undersideSprite(g: number): HTMLCanvasElement {
+    return this.sprite(`u:${g}`, T, T, (ctx) => {
+      const info = this.grounds[g] as GroundInfo;
+      const stone = mix(this.style.stone, info.color, 0.25);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(T, 0);
+      for (let x = T; x >= 0; x -= 4) ctx.lineTo(x, 14 + Math.sin(x * 0.7) * 3 + (x % 8 ? 4 : 0));
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, 0, 0, 22);
+      grad.addColorStop(0, css(darken(stone, 0.1)));
+      grad.addColorStop(1, css(darken(stone, 0.55)));
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = css(INK, 0.8);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = css(INK, 0.85);
+      ctx.fillRect(0, 0, T, 2);
+    });
+  }
+
   private tuftSprite(r: Resolved, rid: number, v: number): HTMLCanvasElement {
     return this.sprite(`t:${rid}:${v}`, T, T + TUFT_RISE, (ctx) => {
       const tuft = r.tuft ?? 'grass';
@@ -420,7 +449,7 @@ export class EnvironmentArt {
   private propSprite(r: Resolved, rid: number, conn: number, v: number): HTMLCanvasElement {
     const painter = r.spec.paint as PropPainter;
     return this.sprite(`p:${rid}:${conn}:${v}`, PROP_W, PROP_H, (ctx) =>
-      paintProp(ctx, painter, {
+      paintProp(ctx, painter === 'regional' ? (REGIONAL_PROPS[r.spec.variant ?? ''] ?? painter) : painter, {
         color: r.color,
         rng: new Rng(hash(rid, v, conn, 13)),
         variant: r.spec.variant,
@@ -646,7 +675,10 @@ export class EnvironmentArt {
         const ng = this.groundAt(x + dx, y + dy);
         const o = this.grounds[ng] as GroundInfo;
         const land = nr.kind === 'mass' || !LIQUID_GROUND.has(o.painter);
-        if (land && me.painter !== 'void') {
+        if (land && me.painter === 'void' && d === 0) {
+          // Land above a chasm or the open sky: its rock underside hangs into the void.
+          ctx.drawImage(this.undersideSprite(ng), px, py);
+        } else if (land && me.painter !== 'void') {
           const hard = nr.kind === 'mass' || HARD_GROUND.has(o.painter);
           ctx.drawImage(this.shoreSprite(g, d, hard), px, py);
         }

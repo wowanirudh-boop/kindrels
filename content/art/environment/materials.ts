@@ -71,6 +71,8 @@ export const PROP_PAINTERS = [
   'mud-cone',
   'lighthouse',
   'dome',
+  /** A region's own prop: `variant` names it in `src/game/world/render/paint/regional/`. */
+  'regional',
 ] as const;
 export type PropPainter = (typeof PROP_PAINTERS)[number];
 
@@ -129,21 +131,25 @@ export interface MaterialSpec {
   variant?: string;
 }
 
-const g = (paint: GroundPainter, variant?: string, extra: Partial<MaterialSpec> = {}): MaterialSpec => ({
+export const g = (
+  paint: GroundPainter,
+  variant?: string,
+  extra: Partial<MaterialSpec> = {},
+): MaterialSpec => ({
   paint,
   ...(variant ? { variant } : {}),
   ...extra,
 });
-const p = (paint: PropPainter, under?: GroundPainter, variant?: string): MaterialSpec => ({
+export const p = (paint: PropPainter, under?: GroundPainter, variant?: string): MaterialSpec => ({
   paint,
   ...(under ? { under } : {}),
   ...(variant ? { variant } : {}),
 });
-const m = (paint: MassPainter, variant?: string): MaterialSpec => ({
+export const m = (paint: MassPainter, variant?: string): MaterialSpec => ({
   paint,
   ...(variant ? { variant } : {}),
 });
-const s = (paint: SpecialPainter, variant?: string): MaterialSpec => ({
+export const s = (paint: SpecialPainter, variant?: string): MaterialSpec => ({
   paint,
   ...(variant ? { variant } : {}),
 });
@@ -484,8 +490,12 @@ export interface FlagHints {
  * The material of a tile key. `fallback` is true when neither the table nor a name rule knew
  * the key, so a test can list keys that still need an entry.
  */
-export function materialOf(key: string, hints: FlagHints): { spec: MaterialSpec; fallback: boolean } {
-  const known = MATERIALS[key];
+export function materialOf(
+  key: string,
+  hints: FlagHints,
+  overrides: Readonly<Record<string, MaterialSpec>> = {},
+): { spec: MaterialSpec; fallback: boolean } {
+  const known = overrides[key] ?? MATERIALS[key];
   if (known) return { spec: known, fallback: false };
   for (const [re, spec] of NAME_RULES) if (re.test(key)) return { spec, fallback: false };
   if (hints.stairs) return { spec: s('stairs'), fallback: true };
