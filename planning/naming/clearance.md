@@ -1097,3 +1097,23 @@ Applied by the creatures integrator on 2026-12-07 with `npm run family:rename` (
 | Shockfin | Shockbarb | B | family | first clear option; a barb is a fish (the line is a betta) |
 | Undertusk | Ridgetusk | B | family | INVENTED (N1 to screen): Upheaver and Uprootusk share the first syllable with Uplume in Sky Shelf; a P12 r-name for the mud-plated boar |
 | Zenibound | Zenorbit | B | family | first clear option |
+
+## Screening of invented names (rename wave)
+
+Screened on 2026-12-07 against `claude/integ-names` at `13b4eea`, using the same method and classes as the main pass: one exact-phrase search, a batched Justia/USPTO trademark search and a meaning check. The script checks run against the renamed catalog (874 names), and all three names pass: length, denylist, distance ≥ 3, and no 5-letter prefix shared with another family. The first-syllable-per-region rule was not re-run here; the integrator reports that the repository checker passes it.
+
+| Name | Replaces | Class | Evidence | Note |
+|---|---|---|---|---|
+| Thatchgeck | Twinkgeck | **clear** | — | No hits, no trademark record, no unfortunate reading. |
+| Ridgetusk | Undertusk | **clear** | — | No hits; the nearest results are World of Warcraft's Wildtusk and Great Goretusk, more than 2 letters away. No trademark record. |
+| Jadeleaf | Jadebloom | **conflict (borderline, tier B)** | [wiki](https://wiki.warframe.com/Sunlight_Jadeleaf) [anecdotal](https://www.gamerguides.com/arknights-endfield/database/items/rare-materials/blighted-jadeleaf) [wiki](https://everquest.allakhazam.com/wiki/Violet_Jadeleaf_(ROM_Item)) [wiki](https://elanthipedia.play.net/Jadeleaf_moss) [official](https://trademarks.justia.com/browse-by-serial-number/98/47/58/) | "Jadeleaf" is the exact word in plant item names in several games: Warframe (Sunlight/Moonlight Jadeleaf), Arknights: Endfield (Blighted Jadeleaf), Runes of Magic and GemStone. There is also a 2024 US application, JADELEAF (serial 98475839), for tea, which is an unrelated class. Rated the same as Jadespine in the main pass: an exact word used in names in major titles. |
+
+**Alternatives for Jadeleaf** (leaf katydid; each passes the script checks):
+
+| Name | Class | Note |
+|---|---|---|
+| Jadefrond | clear | No hits, no trademark record. |
+| Jadechirp | clear | No hits, no trademark record. Katydid song. |
+| Jadeveil | clear | Only "Jade Veil" as a paint-colour name; no trademark record. |
+
+Also screened and not recommended: Jadevein (watch; close to Guild Wars 2's "Jadeite Vein" resource node).
