@@ -1,0 +1,145 @@
+// Catalog slot: sh-m-03; forms: hexember=sh-m-03-a, hexhorn=sh-m-03-b, hexglow=sh-m-03-c, hexlace=sh-m-03-d, hexrime=sh-m-03-e, hexvolt=sh-m-03-f, hexdrake=sh-m-03-g
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('hexember'),
+  version: 1,
+  concept:
+    'An ember larva of the lava fields: a flat, segmented ambusher with sickle jaws and a back of cracked coal plates that glow from within. It can pupate six ways, and every adult keeps the glowing ember spots of its coal plates.',
+  inspiration: [
+    'antlion and ground-beetle larvae (flat bodies, sickle jaws, ambush in loose ground)',
+    'cooling lava crust: black plates with orange light in the cracks',
+    'insect metamorphosis: one larva, many very different adults',
+  ],
+  catalog: { kind: 'shared', home: 'starwell', tier: 2, regions: ['starwell', 'first-wilds'] },
+  habitats: ['Starwell lava fields and warm cinder flats', 'First Wilds volcanic scree'],
+  plan: 'insect',
+  motion:
+    'Hexember bobs and pounces; Hexhorn breathes and slams; Hexglow, Hexlace and Hexdrake hover and swoop; Hexrime breathes and slams; Hexvolt bobs and strikes',
+  typeLogic:
+    'Fire: the larva lives in hot cinders and its coal plates glow. Each adult keeps an orange body (the cooled ember) and takes its type from what it became: a horned beetle (bug); a firefly whose lantern shines (light); a lacewing with veined lace wings (bug); a frost-plated burrowing beetle of the cold desert nights (ice, terra); a click beetle that gathers sand static (terra, electric); a horned, plated dragonfly (dragon, air).',
+  palette: {
+    base: '#EE7A2B',
+    second:
+      'branch: #3B2A2E coal (larva, Hexhorn, Hexglow, Hexvolt), #F6E3C0 lace (Hexlace), #CFEFF6 frost (Hexrime), #D8EEF8 wing (Hexdrake)',
+    accent:
+      'branch: #FFD24A ember (larva, Hexhorn, Hexlace), #FFC93A lantern gold (Hexglow), #7FCBE4 ice (Hexrime), #FFE23A spark (Hexvolt), #1E6C78 drake teal (Hexdrake)',
+    extra:
+      'branch: #FFF4B8 star white (Hexglow), #3B2A2E coal (Hexlace, Hexrime, Hexdrake), #FFD24A ember (Hexvolt)',
+  },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    fire: 'glowing ember spots in black coal plates, and two flame-drop tail tips',
+    bug: 'segmented bodies on six jointed legs with tarsal hooks; banded abdomens; a horn or veined lace wings',
+    light: 'a gold lantern abdomen with radial star points',
+    ice: 'pale hexagonal frost plates on the wing cases',
+    terra: 'a low flat-bottomed digging body with broad spade forelegs',
+    electric: 'zigzag edges on the wing cases and zigzag antennae ending in sparks',
+    dragon: 'a horned head and a row of triangular plates along the abdomen',
+    air: 'two pairs of long swept crescent wings',
+  },
+  hook: 'black coal plates (or coal-dark wing cases) dotted with glowing ember spots',
+  anchors: [
+    'ember-orange body',
+    'a row of round ember spots on the back, kept on every adult (ember yellow; coal-dark on the frosted Hexrime, drake teal on Hexdrake)',
+    'sickle-curved jaws and dark compound eyes',
+  ],
+  eyes: 'compound (dark, glossy), two; the larva has bead eyes',
+  stages: [
+    {
+      formId: formId('hexember'),
+      name: 'Hexember',
+      stage: 1,
+      cls: 'xs',
+      scale: 1,
+      types: ['fire'],
+      change:
+        'base: a flat segmented larva with sickle jaws, six stubby legs and coal plates with ember spots',
+      anatomy: ['legs', 'jaws'],
+    },
+    {
+      formId: formId('hexhorn'),
+      name: 'Hexhorn',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'l',
+      scale: 1,
+      types: ['bug'],
+      change:
+        'a heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows',
+      anatomy: ['legs', 'jaws', 'horns'],
+      branchNote: 'Branch 1 of 6. Suggested condition: grows while knowing a horn or ram move.',
+    },
+    {
+      formId: formId('hexglow'),
+      name: 'Hexglow',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'm',
+      scale: 1,
+      types: ['light'],
+      change: 'a firefly; the rear segments become a gold lantern with radial star points',
+      anatomy: ['legs', 'jaws', 'wings'],
+      branchNote: 'Branch 2 of 6. Suggested condition: grows at night under a clear sky.',
+    },
+    {
+      formId: formId('hexlace'),
+      name: 'Hexlace',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'm',
+      scale: 1,
+      types: ['bug'],
+      change: 'a lacewing (the antlion adult): a long slim abdomen and two pairs of veined lace wings',
+      anatomy: ['legs', 'jaws', 'wings'],
+      branchNote: 'Branch 3 of 6. Suggested condition: grows in the forest.',
+    },
+    {
+      formId: formId('hexrime'),
+      name: 'Hexrime',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'm',
+      scale: 1,
+      types: ['ice', 'terra'],
+      change: 'a low burrowing beetle; hexagonal frost plates on the wing cases and broad digging forelegs',
+      anatomy: ['legs', 'jaws', 'claws'],
+      branchNote: 'Branch 4 of 6. Suggested condition: grows in the cold desert night, underground.',
+    },
+    {
+      formId: formId('hexvolt'),
+      name: 'Hexvolt',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'm',
+      scale: 1,
+      types: ['terra', 'electric'],
+      change: 'a long click beetle; zigzag-edged wing cases and long zigzag antennae tipped with sparks',
+      anatomy: ['legs', 'jaws'],
+      branchNote: 'Branch 5 of 6. Suggested condition: grows during a sandstorm.',
+    },
+    {
+      formId: formId('hexdrake'),
+      name: 'Hexdrake',
+      stage: 2,
+      from: formId('hexember'),
+      cls: 'l',
+      scale: 1,
+      types: ['dragon', 'air'],
+      change: 'a horned dragonfly: two pairs of swept wings and triangular plates along a long abdomen',
+      anatomy: ['legs', 'jaws', 'horns', 'wings'],
+      branchNote: 'Branch 6 of 6. Suggested condition: grows while knowing a dragon move.',
+    },
+  ],
+  lookAlikeWatch: [
+    'Nutgrub (pilot): a round green grub hugging a seed. Hexember is flat, orange and coal-plated, with sickle jaws and no seed.',
+    'Grovescarab (pilot): an oval green beetle on long legs with leaf wing cases. Hexhorn is a heavy low dome with a tall curved horn; Hexrime is a flat digger.',
+    'Hexhorn, Hexglow, Hexlace, Hexrime, Hexvolt and Hexdrake must stay distinct from each other: dome and horn; lantern burst; tall lace wings; flat spade digger; long zigzag click beetle with long antennae; long abdomen with two pairs of swept wings.',
+    'Archetypes avoided: no flame tail or flaming mane; the fire is in the coal cracks, not on the body. Not a dung beetle rolling a ball.',
+  ],
+  nameNotes:
+    'Hex (six ways) + ember; each adult name is hex + what it became (horn, glow, lace, rime, volt, drake).',
+  alternates: ['Cindergrub', 'Coalmite'],
+  lore: 'Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
+};
