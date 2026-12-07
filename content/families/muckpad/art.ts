@@ -131,6 +131,7 @@ const head = (x: number, y: number, s: number) =>
 
 const muckpad = form({
   id: 'muckpad',
+  legacyOffset: true,
   family,
   plan: 'pinniped',
   cls: 'm',
@@ -208,6 +209,7 @@ function flower(x: number, y: number, s: number): Prim[] {
 
 const muckbloom = form({
   id: 'muckbloom',
+  legacyOffset: true,
   family,
   plan: 'pinniped',
   cls: 'xl',

@@ -1,289 +1,310 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
   el,
+  feathers,
   form,
   lf,
   lw,
-  mk,
   motion,
-  muzzle,
   pa,
   pc,
   provenance,
   px,
   sub,
-  tuft,
+  tube,
 } from '../../art/plans/kit';
 
 const family = 'sedgejab';
-/** Sedge green fur, cream belly and muzzle, rust-red seed-head fists, seed brown. */
+/** Sedge-green back plumage, cream breast and ruff straw, rust legs and face, dark seed-brown bill. */
 const palette = { base: '#9BBE5A', second: '#F2E8C8', accent: '#C4532F', extra: '#6E4E2E' };
-const fur = { surface: 'fur' } as const;
-const r = (v: number) => Math.round(v);
 type XY = [number, number];
+type Fill = 'base' | 'second' | 'accent' | 'extra';
+const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A sedge-blade ear: a long leaf with a midrib seam. */
-const ear = (base: XY, tip: XY, w: number, bend: number) => [
-  lf('base', base[0], base[1], tip[0], tip[1], w, bend),
-  mk(
-    lf(
-      'second',
-      r(base[0] + (tip[0] - base[0]) * 0.1),
-      r(base[1] + (tip[1] - base[1]) * 0.1),
-      r(base[0] + (tip[0] - base[0]) * 0.8),
-      r(base[1] + (tip[1] - base[1]) * 0.8),
-      r(w * 0.42),
-      bend * 0.8,
-    ),
-  ),
-  lw(
-    `M${base[0]} ${base[1]}Q${r((base[0] + tip[0]) / 2 + bend * 0.5)} ${r((base[1] + tip[1]) / 2)} ${r(base[0] + (tip[0] - base[0]) * 0.86)} ${r(base[1] + (tip[1] - base[1]) * 0.86)}`,
-    0.6,
-  ),
-];
-
-/** A seed-head fist: a round paw with knuckle knobs along its front (`dir` 1 faces right). */
-function fist(cx: number, cy: number, rad: number, a0 = -50, knobs = 3) {
-  const out = [ci('accent', cx, cy, rad)];
-  for (let i = 0; i < knobs; i++) {
-    const a = ((a0 + (i * 100) / Math.max(1, knobs - 1)) * Math.PI) / 180;
-    out.push(
-      sub(
-        ci('accent', r(cx + Math.cos(a) * rad * 0.68), r(cy + Math.sin(a) * rad * 0.68), r(rad * 0.4)),
-        0.45,
-      ),
-    );
+/** A sedge-blade feather: a leaf, with a midrib seam when `rib` is set (a sub-part when `inner` is given). */
+function blade(fill: Fill, base: XY, tip: XY, w: number, bend = 0, inner?: number, rib = true): Prim[] {
+  const leaf = lf(fill, base[0], base[1], tip[0], tip[1], w, bend);
+  const out = [inner === undefined ? leaf : sub(leaf, inner)];
+  if (rib) {
+    const mx = r1((base[0] + tip[0]) / 2 + bend * 0.3);
+    const my = r1((base[1] + tip[1]) / 2);
+    const ex = r1(base[0] + (tip[0] - base[0]) * 0.8);
+    const ey = r1(base[1] + (tip[1] - base[1]) * 0.8);
+    out.push(lw(`M${base[0]} ${base[1]}Q${mx} ${my} ${ex} ${ey}`, 0.6));
   }
   return out;
 }
 
-/** A hare hind leg: a long foot on the ground (heel to toe) with toe seams and claws, the haunch over it. */
-function hindLeg(
-  hx: number,
-  hy: number,
-  hrx: number,
-  hry: number,
-  rot: number,
-  heel: number,
-  toe: number,
-  t: number,
-) {
-  const ank = heel + 22;
+/** A fan of sedge blades rooted at `c`, from angle a0 to a1 (degrees, y down), no midribs. */
+function fan(
+  fill: Fill,
+  c: XY,
+  a0: number,
+  a1: number,
+  n: number,
+  len: number,
+  w: number,
+  inner?: number,
+): Prim[] {
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((a0 + ((a1 - a0) * i) / Math.max(1, n - 1)) * Math.PI) / 180;
+    const tip: XY = [r1(c[0] + Math.cos(a) * len), r1(c[1] + Math.sin(a) * len)];
+    out.push(...blade(fill, c, tip, w, 0, i === 0 ? inner : (inner ?? 0.45), false));
+  }
+  return out;
+}
+
+/**
+ * A wader leg in rust-orange: a feathered thigh, the bare shank and two long toes. A grounded
+ * foot puts the toes on the ground line; a raised foot spreads them at `foot`.
+ */
+function leg(hip: XY, knee: XY, foot: XY, s: number, grounded = true): Prim[] {
+  const tw = r1(13 * s);
+  const ty = grounded ? r1(-tw / 2) : foot[1];
   return [
-    pa(
-      'base',
-      `M${heel} -10C${heel} ${-t * 2.4} ${ank} ${-t * 3} ${ank + 16} ${-t * 2.3}L${toe - 10} ${-t * 1.9}C${toe + 8} ${-t * 1.8} ${toe + 10} 0 ${toe - 6} 0L${heel + 8} 0C${heel + 2} 0 ${heel} -4 ${heel} -10Z`,
-    ),
-    sub(el('base', hx, hy, hrx, hry, rot), 0.55),
-    lw(`M${toe - 14} ${-t * 1.8}Q${toe - 12} ${-t} ${toe - 14} -1`, 0.7),
-    lw(`M${toe - 28} ${-t * 1.9}Q${toe - 26} ${-t} ${toe - 28} -1`, 0.7),
-    ...claws('extra', [[toe - 4, -t * 0.9]], 12, 10, 0.3),
+    el('base', r1((hip[0] + knee[0]) / 2), r1((hip[1] + knee[1]) / 2), r1(15 * s), r1(21 * s), 20),
+    sub(ca('accent', knee[0], knee[1], foot[0], ty, 7 * s, 6.5 * s), 0.45),
+    sub(lf('accent', foot[0] - 4, ty, r1(foot[0] + 30 * s), r1(ty + (grounded ? 0 : -8)), tw, -2), 0.45),
+    sub(lf('accent', foot[0] + 4, ty, r1(foot[0] - 18 * s), ty, tw, 2), 0.45),
   ];
 }
 
-/** A scythe blade of dried sedge along the outer forearm, from the wrist sweeping back past the elbow. */
-const blade = (wx: number, wy: number, tx: number, ty: number, w: number, bend: number) => [
-  sub(lf('second', wx, wy, tx, ty, w, bend), 0.5),
-  lw(
-    `M${wx} ${wy}Q${r((wx + tx) / 2)} ${r((wy + ty) / 2 + bend * 0.4)} ${r(wx + (tx - wx) * 0.85)} ${r(wy + (ty - wy) * 0.85)}`,
-    0.6,
-  ),
-];
+/** A small round head with a short straight jabbing bill (angle in degrees) and a mandible seam. */
+function head(c: XY, r: number, bill: number, ang: number, bw: number): Prim[] {
+  const a = (ang * Math.PI) / 180;
+  const b0: XY = [r1(c[0] + Math.cos(a) * r * 0.55), r1(c[1] + Math.sin(a) * r * 0.55 + 3)];
+  const tip: XY = [r1(b0[0] + Math.cos(a) * bill), r1(b0[1] + Math.sin(a) * bill)];
+  return [
+    ci('base', c[0], c[1], r),
+    sub(el('second', r1(c[0] + r * 0.15), r1(c[1] + r * 0.5), r1(r * 0.6), r1(r * 0.38), 0), 0.5),
+    sub(lf('extra', b0[0], b0[1], tip[0], tip[1], bw, 1), 0.5),
+    lw(
+      `M${r1(b0[0] + 3)} ${r1(b0[1] + 2)}L${r1(tip[0] - Math.cos(a) * 8)} ${r1(tip[1] - Math.sin(a) * 8 + 1)}`,
+      0.7,
+    ),
+  ];
+}
+
+/** Scalloped back plumage: sedge-blade feathers with a midrib lying back along the body. */
+const scallops = (at: XY[], len: number, w: number) =>
+  at.flatMap(([x, y]) => blade('base', [x, y], [r1(x - len), r1(y + len * 0.2)], w, -3, 0.5));
+
+/** A wing raised to spar: an arm covert from shoulder to wrist and primaries sweeping back like a scythe. */
+function raisedWing(sh: XY, wr: XY, a: [number, number], len: number, n: number, fill: Fill): Prim[] {
+  const mid: XY = [r1((sh[0] + wr[0]) / 2), r1((sh[1] + wr[1]) / 2)];
+  return [
+    ...feathers(fill, wr, a[0], a[1], n, len, 22, { shrink: 0.3, bend: 8 }),
+    ...feathers('second', mid, a[0] - 16, a[1] - 26, 2, len * 0.6, 22, { shrink: 0.1, bend: 4 }),
+    sub(lf('base', sh[0], sh[1], wr[0], wr[1], 32, -10), 0.55),
+  ];
+}
 
 const sedgejab = form({
   id: 'sedgejab',
   family,
-  plan: 'hopper',
+  plan: 'wader',
   cls: 's',
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([56, -184], [74, -262], 30, 6)),
-    pc('legsF', 'legBF', 1, el('base', -14, -12, 50, 11), sub(el('base', -26, -44, 34, 26, -25), 0.5)),
-    pc('armF', 'legFF', 2, ca('base', 50, -118, 84, -148, 10, 9), ...fist(98, -160, 19, -60, 2)),
-    pc('tail', 'tail1', 2, sub(tuft('second', [-62, -90], [-100, -96], 3, 30), 0.45)),
+    pc('legsF', 'legFF', 1, ...leg([-18, -30], [-14, -18], [-20, 0], 0.8)),
+    pc('tail', 'tail1', 2, ...fan('second', [-44, -62], 170, 192, 2, 24, 12)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.42 } },
-      el('base', -12, -80, 50, 58, -22),
-      sub(tuft('second', [34, -112], [52, -92], 3, 26), 0.45),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.45 } },
+      el('base', -4, -60, 48, 38, -6),
+      ...scallops([[-8, -88]], 26, 12),
     ),
-    pc('legs', 'legBN', 4, ...hindLeg(-40, -46, 42, 32, -28, -72, 52, 12)),
+    pc('legs', 'legFN', 4, ...leg([4, -30], [10, -18], [6, 0], 0.9)),
+    pc('wing', 'wingN', 5, ...blade('base', [16, -74], [-36, -54], 28, -4, 0.55)),
+    px('head', 'head', 6, { surface: 'fur' }, ...head([34, -102], 28, 26, 6, 13)),
     px(
-      'head',
-      'head',
-      5,
-      fur,
-      ci('base', 44, -148, 44),
-      sub(tuft('base', [6, -136], [-12, -120], 3, 26), 0.45),
-      sub(tuft('base', [36, -186], [30, -208], 3, 26), 0.45),
-      ...muzzle('second', 80, -128, 19, 14, { nose: 'extra', rot: -6 }),
-    ),
-    px('ears', 'earN', 6, { role: 'hook' }, ...ear([26, -182], [-8, -270], 30, -8)),
-    px(
-      'arm',
-      'legFN',
+      'hook',
+      'crest',
       7,
-      { role: 'feature' },
-      ca('base', 34, -100, 70, -92, 12, 11),
-      ...fist(86, -94, 24),
-      lw('M40 -112Q52 -106 60 -110', 0.6),
+      { surface: 'fur', role: 'hook' },
+      ...blade('base', [30, -124], [-6, -146], 14, -4),
+      ...blade('base', [34, -128], [6, -158], 14, -2),
+      ...blade('base', [40, -128], [24, -160], 12, 2),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [38, -156],
-      [66, -158],
+      [34, -108],
+      [52, -109],
     ],
-    size: 27,
+    size: 22,
     iris: 'extra',
   },
-  head: [44, -148],
-  mouth: [90, -120],
-  center: [-12, -80],
-  motion: motion('breathe', 'pounce', 0.5, 0.035),
-  anatomy: ['legs', 'jaws', 'hands', 'tail'],
-  hook: 'long sedge-blade leaf ears over a crouching leveret holding up two round seed-head fists',
+  head: [34, -102],
+  mouth: [80, -94],
+  center: [-4, -60],
+  motion: motion('bob', 'strike', 0.5, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'three downy sedge-blade tufts on the crown of a round chick crouched on big orange feet',
   batch: 'P13',
-  k: 0.84,
-  dx: -8,
+  k: 1.3,
+  dx: -2,
 });
 
 const scythejab = form({
   id: 'scythejab',
   family,
-  plan: 'hopper',
+  plan: 'wader',
   cls: 'm',
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([28, -246], [-6, -326], 34, -6)),
-    pc('legsF', 'legBF', 1, ...hindLeg(-24, -62, 30, 44, -75, -58, 36, 12).slice(0, 2)),
-    pc('armF', 'legFF', 2, ca('base', 10, -174, 84, -206, 11, 10), ...fist(98, -214, 21, -70, 2)),
-    pc('tail', 'tail1', 2, sub(tuft('second', [-38, -82], [-74, -72], 3, 28), 0.45)),
+    pc('wingF', 'wingF', 1, ...feathers('base', [26, -250], 186, 214, 2, 62, 22, { shrink: 0.2, bend: 6 })),
+    pc('legsF', 'legFF', 1, ...leg([-12, -126], [-2, -72], [-10, 0], 1.3)),
+    pc('tail', 'tail1', 2, ...fan('base', [-40, -128], 128, 150, 2, 40, 16)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.4 } },
-      el('base', -2, -130, 40, 70, -4),
-      sub(tuft('second', [30, -160], [44, -136], 3, 24), 0.45),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.4 } },
+      el('base', -2, -150, 50, 34, -38),
+      pa(
+        'base',
+        tube([
+          [24, -176, 16],
+          [36, -198, 13],
+          [44, -214, 14],
+        ]),
+      ),
     ),
-    pc('legs', 'legBN', 4, ...hindLeg(-8, -60, 32, 48, -72, -44, 62, 13)),
+    pc('legs', 'legFN', 4, ...leg([10, -124], [40, -104], [58, -82], 1.3, false)),
     px(
-      'head',
-      'head',
+      'wing',
+      'wingN',
       5,
-      fur,
-      ci('base', 28, -210, 40),
-      sub(tuft('base', [-6, -196], [-24, -180], 3, 24), 0.45),
-      sub(tuft('base', [22, -246], [18, -268], 3, 24), 0.45),
-      ...muzzle('second', 62, -194, 18, 15, { rot: -8 }),
-      sub(el('extra', 76, -202, 10, 8), 0.4),
+      { surface: 'fur', role: 'feature' },
+      ...raisedWing([4, -164], [-8, -260], [160, 200], 88, 3, 'base'),
     ),
-    px('ears', 'earN', 6, { role: 'hook' }, ...ear([6, -244], [-58, -308], 34, -14)),
     px(
-      'arm',
-      'legFN',
+      'hook',
+      'crest',
+      6,
+      { surface: 'fur', role: 'hook' },
+      ...fan('second', [42, -200], 40, 110, 4, 40, 16, 0.45),
+      ...fan('accent', [42, -200], 55, 95, 2, 28, 14),
+    ),
+    px(
+      'head',
+      'head',
       7,
-      { role: 'feature' },
-      ca('base', 18, -160, 56, -140, 13, 12),
-      ...blade(44, -128, 148, -98, 32, 24),
-      ca('base', 56, -140, 100, -152, 12, 11),
-      ...fist(118, -156, 25),
+      { surface: 'fur' },
+      ...head([54, -226], 24, 36, 4, 15),
+      ...blade('base', [44, -244], [26, -270], 13, -3, 0.5, false),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [24, -218],
-      [50, -220],
+      [54, -232],
+      [69, -233],
     ],
-    size: 25,
+    size: 24,
     iris: 'extra',
   },
-  head: [28, -210],
-  mouth: [72, -186],
-  center: [-2, -128],
-  motion: motion('breathe', 'lunge', 0.5, 0.035),
-  anatomy: ['legs', 'jaws', 'hands', 'tail'],
-  hook: 'stands tall to box: long swept sedge-blade ears, a jab and a high guard, scythe blades along both forearms',
+  head: [54, -226],
+  mouth: [100, -220],
+  center: [-2, -150],
+  motion: motion('bob', 'strike', 0.45, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'leaps to spar on long orange legs, a wing raised like a scythe over a first short collar of sedge blades',
   batch: 'P13',
-  k: 0.72,
-  dx: -16,
+  k: 0.8,
+  dx: -10,
 });
 
 const stookjab = form({
   id: 'stookjab',
   family,
-  plan: 'hopper',
+  plan: 'wader',
   cls: 'l',
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([70, -200], [14, -274], 32, -8)),
-    pc('legsF', 'legBF', 1, ...hindLeg(-58, -54, 40, 36, -30, -110, 0, 13).slice(0, 2)),
-    pc('armF', 'legFF', 2, ca('base', 40, -146, 100, -106, 15, 13), ...fist(118, -104, 28, -60, 2)),
-    pc('tail', 'tail1', 2, sub(tuft('second', [-98, -110], [-130, -112], 3, 28), 0.45)),
+    pc('legsF', 'legFF', 1, ...leg([-38, -116], [-22, -64], [-34, 0], 1.15)),
+    pc('tail', 'tail1', 2, ...fan('base', [-84, -164], 194, 216, 3, 44, 18)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.36 } },
-      el('base', -20, -112, 74, 64, -16),
-      sub(tuft('second', [-14, -166], [-52, -222], 4, 52), 0.5),
-      sub(tuft('second', [18, -168], [12, -226], 4, 50), 0.5),
-      sub(tuft('second', [42, -136], [70, -104], 4, 40), 0.5),
-      lw('M-12 -170Q-2 -184 6 -172', 0.6),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.34 } },
+      el('base', -20, -152, 74, 44, 10),
+      ...scallops(
+        [
+          [-14, -188],
+          [-44, -190],
+        ],
+        34,
+        14,
+      ),
     ),
-    pc('legs', 'legBN', 4, ...hindLeg(-50, -54, 50, 40, -28, -104, 28, 15)),
+    pc('legs', 'legFN', 4, ...leg([0, -116], [20, -64], [10, 0], 1.2)),
     px(
-      'head',
-      'head',
+      'wing',
+      'wingN',
       5,
-      fur,
-      ci('base', 60, -170, 36),
-      ...muzzle('second', 90, -154, 18, 13, { nose: 'extra', rot: -10 }),
+      { surface: 'fur' },
+      ...feathers('base', [-50, -142], 148, 170, 3, 56, 20, { shrink: 0.2, bend: -4 }),
+      sub(lf('base', 16, -176, -70, -130, 46, 6), 0.55),
+      ...scallops([[-6, -160]], 30, 14),
     ),
-    px('ears', 'earN', 6, { role: 'hook' }, ...ear([54, -198], [-18, -266], 32, -10)),
     px(
-      'arm',
-      'legFN',
+      'hook',
+      'crest',
+      6,
+      { surface: 'fur', role: 'hook' },
+      ...fan('second', [62, -168], 50, 290, 10, 74, 28),
+      ...fan('accent', [64, -168], 90, 250, 4, 40, 20),
+    ),
+    px(
+      'head',
+      'head',
       7,
-      { role: 'feature' },
-      ca('base', 28, -118, 76, -64, 18, 16),
-      ...blade(80, -56, 2, -96, 24, -14),
-      ...fist(100, -38, 36),
-      lw('M40 -132Q52 -122 50 -108', 0.6),
+      { surface: 'fur' },
+      ...head([80, -176], 24, 32, 48, 16),
+      sub(el('accent', 90, -174, 14, 12, 10), 0.5),
+    ),
+    px(
+      'tufts',
+      'crest',
+      8,
+      { surface: 'fur', role: 'feature' },
+      ...blade('extra', [70, -194], [38, -228], 18, -6),
+      ...blade('extra', [80, -198], [66, -238], 16, -4),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [60, -178],
-      [82, -180],
+      [78, -184],
+      [94, -185],
     ],
     size: 24,
     iris: 'extra',
   },
-  head: [60, -170],
-  mouth: [100, -146],
-  center: [-20, -112],
-  motion: motion('breathe', 'slam', 0.35, 0.03),
-  anatomy: ['legs', 'jaws', 'hands', 'tail'],
-  hook: 'heavy hunched shoulders under a straw-bundle ruff, sedge-blade ears swept flat back, enormous seed-head fists',
+  head: [80, -176],
+  mouth: [114, -144],
+  center: [-20, -152],
+  motion: motion('bob', 'lunge', 0.35, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'a huge fanned stook of sedge-blade feathers round the head, two ear tufts swept back, hunched forward with the bill down',
   batch: 'P13',
-  k: 0.82,
-  dx: -10,
+  k: 0.88,
+  dx: 8,
 });
 
 export default {
-  provenance: provenance('content/families/sedgejab/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/sedgejab/brief.ts', 'P13', 2),
   arts: [sedgejab, scythejab, stookjab],
 } satisfies FormArtModule;

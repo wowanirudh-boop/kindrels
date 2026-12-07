@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('veerpip'),
-  version: 1,
+  version: 2,
   concept:
     'A fuzzy pterosaur of the fossil cliffs whose skull crest is layered rock: a ground-walking chick with a stub of slate grows into a glider crowned by a tall stone spire.',
   inspiration: [
@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['the fossil cliffs', 'red-rock desert updrafts'],
   plan: 'chiropter',
-  motion: 'Veerpip bobs on the ground and swoops; Veercrag and Veerspire hover on updrafts and swoop',
+  motion:
+    'Veerpip bobs as it walks on its folded wings; Veercrag hangs on updrafts; Veerspire banks and glides; all swoop to attack',
   typeLogic:
     'Rock: the crest grows in slate strata like the cliffs it nests on. Air: membrane wings on a long finger ride cliff updrafts.',
   palette: { base: '#C8764E', second: '#F1D6BC', accent: '#5F6F86', extra: '#FFF3DE' },
@@ -39,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'air'],
       change:
-        'base: a fuzzy chick standing on its hind feet with small wings half open and a two-plate crest',
+        'base: a fuzzy chick walking on all fours as pterosaurs did on the ground: the wings fold into front legs with the long finger furled up over the back, body low and level, neck raised, a two-plate crest',
       anatomy: ['legs', 'wings', 'jaws', 'claws'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'air'],
       change:
-        'takes to the air on broad membrane wings as its crest gains a third slate plate; the crest gains a third plate',
+        'takes to the air: hangs upright in an updraft on the upstroke, legs dangling with claws open and both broad wings raised high behind it in a deep V; the crest gains a third plate',
       anatomy: ['wings', 'jaws', 'floating', 'claws'],
       branchNote: 'Suggested condition: level.',
     },
@@ -63,7 +64,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['rock', 'air'],
-      change: 'the crest stacks up into a tall spire of slate; it glides with wings spread low',
+      change:
+        'a banking glider: the body is long and level with the legs trailing straight back, the far wing rises behind and the near wing sweeps low into a wide arrowhead span; the crest stacks up into a tall upright spire of slate',
       anatomy: ['wings', 'jaws', 'floating', 'claws'],
       branchNote: 'Suggested condition: level.',
     },

@@ -55,6 +55,11 @@ interface Ape {
   armF?: [XY, XY, XY];
   /** Branch pieces (the new feature). */
   more?: ArtPiece[];
+  /** Limb overrides for branches that leave the hunched pose (prims of armF, arm, legsF, legs). */
+  armFP?: Prim[];
+  armP?: Prim[];
+  legFP?: Prim[];
+  legP?: Prim[];
   motion: MotionProfile;
   hook: string;
   k?: number;
@@ -138,11 +143,18 @@ function ape(o: Ape) {
       'armF',
       1,
       fur,
-      ...(o.armF
-        ? armL(o.armF[0], o.armF[1], o.armF[2], o.armT * 0.8)
-        : armL(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9)),
+      ...(o.armFP ??
+        (o.armF
+          ? armL(o.armF[0], o.armF[1], o.armF[2], o.armT * 0.8)
+          : armL(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9))),
     ),
-    px('legsF', 'legBF', 1, fur, ...lim(off(hp, -16, -2), off(kn, -18, -2), off(an, -18, 0), 15, false)),
+    px(
+      'legsF',
+      'legBF',
+      1,
+      fur,
+      ...(o.legFP ?? lim(off(hp, -16, -2), off(kn, -18, -2), off(an, -18, 0), 15, false)),
+    ),
     px(
       'body',
       'body',
@@ -160,8 +172,8 @@ function ape(o: Ape) {
         0.45,
       ),
     ),
-    px('legs', 'legBN', 4, fur, ...lim(hp, kn, an, 17, true, 'second')),
-    px('arm', 'armN', 5, fur, ...armL(sh, elb, wr, o.armT, !o.raised), ...(o.onArm ?? [])),
+    px('legs', 'legBN', 4, fur, ...(o.legP ?? lim(hp, kn, an, 17, true, 'second'))),
+    px('arm', 'armN', 5, fur, ...(o.armP ?? armL(sh, elb, wr, o.armT, !o.raised)), ...(o.onArm ?? [])),
     px(
       'head',
       'head',
@@ -190,7 +202,7 @@ function ape(o: Ape) {
     cls: o.cls,
     palette: o.palette,
     surface: 'fur',
-    pieces,
+    pieces: pieces.filter((p) => p.prims.length > 0),
     eyes: {
       style: 'round',
       at: [
@@ -255,57 +267,96 @@ const impkin = ape({
   dx: 6,
 });
 
-/** A geode: a stone half-shell with violet crystal prisms standing out of it. */
-const geode = (x: number, y: number) => [
-  el('extra', x, y, 26, 20, -10),
-  sub(po('accent', x - 16, y - 4, x - 22, y - 30, x - 12, y - 40, x - 4, y - 8), 0.45),
-  sub(po('accent', x - 6, y - 6, x - 4, y - 46, x + 8, y - 54, x + 12, y - 8), 0.45),
-  sub(po('accent', x + 8, y - 4, x + 20, y - 30, x + 28, y - 26, x + 18, y + 2), 0.45),
-  lw(`M${x - 22} ${y + 8}Q${x} ${y + 16} ${x + 22} ${y + 6}`, 0.6),
+/** A free arm (not planted): upper arm, elbow and forearm (the forearm in `fore`). */
+const armU = (s: XY, e: XY, w: XY, t: number, fore: S = 'base'): Prim[] => [
+  ca('base', s[0], s[1], e[0], e[1], t, t * 0.84),
+  sub(ca(fore, e[0], e[1], w[0], w[1], t * 0.84, t * 0.72), 0.45),
+  sub(ci('base', e[0], e[1], t * 0.86), 0.45),
 ];
 
+/** A crystal prism standing from (x, y): `deg` 0 points up, positive leans right. */
+function prism(x: number, y: number, len: number, deg: number, w: number): Prim[] {
+  const a = (deg * Math.PI) / 180;
+  const [dx, dy] = [Math.sin(a), -Math.cos(a)];
+  const [nx, ny] = [(Math.cos(a) * w) / 2, (Math.sin(a) * w) / 2];
+  const P = (t: number, s: number): number[] => [
+    Math.round(x + dx * len * t + nx * s),
+    Math.round(y + dy * len * t + ny * s),
+  ];
+  return [
+    sub(po('accent', ...P(0, -1), ...P(0.76, -1), ...P(1, 0), ...P(0.76, 1), ...P(0, 1)), 0.45),
+    lw(`M${P(0.12, 0.1).join(' ')}L${P(0.9, 0.1).join(' ')}`, 0.6),
+  ];
+}
+
+/** Impolith: seated cross-legged on a geode stone, hands on its knees, crystals rising behind it. */
 const impolith = ape({
   id: 'impolith',
   cls: 'm',
   palette: { base: '#B3ACB0', second: rose, accent: '#8E6BD1', extra: '#9A9488' },
-  body: [-12, -98, 48, 58, -10],
-  head: [24, -170, 36],
+  body: [-4, -106, 42, 54, -4],
+  head: [14, -180, 36],
   arm: [
-    [26, -126],
-    [58, -84],
-    [40, -20],
+    [16, -142],
+    [24, -100],
+    [52, -80],
   ],
   armT: 12,
   leg: [
-    [-14, -54],
-    [30, -36],
-    [14, -14],
+    [0, -66],
+    [50, -62],
+    [6, -52],
   ],
+  armP: [
+    ...armU([16, -142], [24, -100], [50, -80], 12),
+    sub(el('base', 58, -80, 13, 10, -10), 0.5),
+    sub(ci('second', 60, -84, 6.5), 0.4),
+  ],
+  armFP: armU([-6, -142], [-2, -100], [30, -84], 10),
+  legP: [
+    sub(el('base', 20, -66, 38, 17, -3), 0.55),
+    ca('base', 52, -62, 6, -54, 13, 11),
+    sub(el('second', -4, -54, 15, 9, 8), 0.5),
+  ],
+  legFP: [],
   tail: [
-    [-46, -70, 11],
-    [-86, -84, 10],
-    [-104, -122, 9],
-    [-94, -160, 8],
+    [-34, -82, 11],
+    [-72, -82, 10],
+    [-98, -66, 9],
+    [-96, -46, 8],
+    [-74, -42, 7],
   ],
   tuft: null,
   cheek: 'base',
-  eyes: { style: 'sleepy', iris: 'accent', lid: 0.1 },
+  eyes: { style: 'sleepy', iris: 'accent', lid: 0.3 },
+  onHead: [sub(po('accent', 22, -210, 28, -202, 22, -194, 16, -202), 0.4)],
   more: [
-    px('geode', 'tail2', 2, { surface: 'stone', role: 'hook' }, ...geode(-90, -176)),
     px(
-      'shard',
+      'seat',
       'body',
-      5.5,
+      0.5,
       { surface: 'stone', role: 'feature' },
-      el('extra', -30, -150, 17, 11, -10),
-      sub(po('accent', -42, -152, -48, -178, -38, -184, -34, -154), 0.45),
-      sub(po('accent', -30, -154, -26, -190, -14, -184, -20, -150), 0.45),
+      po('extra', -80, 0, -86, -20, -66, -38, -22, -46, 40, -46, 72, -32, 82, 0),
+      lw('M-80 -18Q0 -26 80 -16', 0.7),
+      ...prism(-76, -34, 46, -42, 16),
+      ...prism(-62, -42, 58, -18, 18),
+      ...prism(72, -34, 40, 38, 15),
+      ...prism(58, -44, 30, 14, 13),
+    ),
+    px(
+      'geode',
+      'crest',
+      2,
+      { surface: 'glossy', role: 'hook' },
+      ...prism(-26, -150, 56, -52, 20),
+      ...prism(-18, -168, 70, -28, 22),
+      ...prism(-4, -190, 48, -8, 18),
     ),
   ],
   motion: motion('breathe', 'strike', 0.3, 0.025),
-  hook: 'sits upright and calm; violet geode crystals grow from its tail tip, and a small cluster from one shoulder',
-  k: 0.98,
-  dx: 12,
+  hook: 'sits cross-legged and calm on a geode stone, violet crystals rising behind its shoulders',
+  k: 0.92,
+  dx: 4,
 });
 
 /** A clenched fist: knuckles forward under a gold pad, finger seams, a thumb across the front. */
@@ -318,101 +369,140 @@ const fist = (x: number, y: number, f: number) => [
   sub(ca('base', x - f * 0.5, y + f * 0.5, x + f * 0.2, y + f * 0.36, f * 0.24, f * 0.22), 0.45),
 ];
 
-/** A radiant crest: fur rays fanning behind the head. */
-const rays = (x: number, y: number, r: number) => {
+/** Cross seams of the cloth wraps along a forearm from e to w. */
+const wraps = (e: XY, w: XY, t: number) =>
+  [0.3, 0.55, 0.8].map((f) => {
+    const [x, y] = [e[0] + (w[0] - e[0]) * f, e[1] + (w[1] - e[1]) * f];
+    const l = Math.hypot(w[0] - e[0], w[1] - e[1]) || 1;
+    const [nx, ny] = [(-(w[1] - e[1]) / l) * t * 0.7, ((w[0] - e[0]) / l) * t * 0.7];
+    return lw(
+      `M${Math.round(x - nx)} ${Math.round(y - ny)}L${Math.round(x + nx + 2)} ${Math.round(y + ny)}`,
+      0.6,
+    );
+  });
+
+/** A halo of light: a full ring of rays around the head. */
+const halo = (x: number, y: number, R: number, n: number) => {
   const d: number[] = [];
-  for (let i = 0; i <= 12; i++) {
-    const a = ((-200 + (i * 160) / 12) * Math.PI) / 180;
-    const rr = i % 2 ? r * 0.62 : r;
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i * Math.PI) / n;
+    const rr = i % 2 ? R * 0.74 : R;
     d.push(Math.round(x + Math.cos(a) * rr), Math.round(y + Math.sin(a) * rr));
   }
-  return po('accent', x, y, ...d);
+  return po('accent', ...d);
 };
 
+/** Impugil: stands upright on two legs in a boxer's guard, wrapped forearms, a ring of light crest. */
 const impugil = ape({
   id: 'impugil',
   cls: 'm',
   palette: { base: '#B4ADA8', second: rose, accent: '#F2C230', extra: '#F1ECE4' },
-  body: [-14, -112, 54, 50, -36],
-  head: [44, -168, 34],
+  body: [-4, -126, 34, 52, -6],
+  head: [12, -198, 36],
   arm: [
-    [36, -132],
-    [58, -86],
-    [90, -116],
+    [16, -156],
+    [38, -118],
+    [66, -152],
   ],
-  armT: 15,
-  raised: true,
-  armF: [
-    [18, -136],
-    [44, -88],
-    [40, -20],
-  ],
+  armT: 14,
   leg: [
-    [-30, -76],
-    [-50, -44],
-    [-40, -14],
+    [6, -86],
+    [32, -48],
+    [28, -14],
   ],
+  armP: [...armU([16, -156], [38, -118], [66, -152], 14, 'extra'), ...wraps([38, -118], [66, -152], 12)],
+  armFP: [...armU([-2, -154], [44, -140], [84, -128], 12, 'extra'), ...fist(100, -130, 26)],
+  legP: lim([6, -86], [32, -48], [28, -14], 17, true, 'second'),
+  legFP: lim([-16, -86], [-36, -48], [-50, -14], 15, false),
   tail: [
-    [-56, -96, 11],
-    [-96, -96, 10],
-    [-118, -124, 9],
-    [-110, -156, 8],
+    [-30, -104, 10],
+    [-68, -112, 9],
+    [-96, -96, 8],
+    [-108, -70, 7],
+    [-104, -46, 7],
   ],
   tuft: 'extra',
   cheek: 'extra',
   eyes: { style: 'stern', iris: 'accent' },
-  onArm: [sub(ca('base', 58, -86, 92, -116, 17, 22), 0.5), ...fist(106, -126, 30)],
-  more: [px('crest', 'crest', 2, { surface: 'glossy', role: 'feature' }, rays(36, -170, 64))],
+  onArm: fist(80, -164, 27),
+  more: [px('crest', 'crest', 2, { surface: 'glossy', role: 'feature' }, halo(8, -202, 62, 14))],
   motion: motion('breathe', 'strike', 0.45, 0.03),
-  hook: 'a huge forearm raised in a clenched fist with a gold-lit knuckle pad, and a radiant crest',
-  k: 0.915,
-  dx: 2,
+  hook: 'stands upright in a boxer guard, wrapped fists with gold knuckle pads, a ring of light round its head',
+  k: 0.88,
+  dx: 6,
 });
 // The fists are the hook: the near arm carries them.
 (impugil.pieces.find((p) => p.id === 'arm') as ArtPiece).role = 'hook';
 
-/** Icicles: ice spikes standing along the top of the tail. */
-const icicles = (pts: [number, number, number][]) =>
-  pts.map(([x, y, h]) => sub(po('extra', x - 9, y + 4, x, y - h, x + 9, y + 4), 0.45));
+/** Frosted toxic quills fanning from the arched back: violet shafts with ice tips. */
+function quills(cx: number, cy: number, rx: number, ry: number, angs: number[], len: number[]): Prim[] {
+  return angs.flatMap((g, i) => {
+    const a = (g * Math.PI) / 180;
+    const [bx, by] = [cx + Math.cos(a) * rx * 0.8, cy + Math.sin(a) * ry * 0.8];
+    const L = (len[i] ?? 36) + Math.max(rx, ry) * 0.2;
+    const [tx, ty] = [bx + Math.cos(a) * L, by + Math.sin(a) * L];
+    const m = 0.55;
+    return [
+      lf('accent', Math.round(bx), Math.round(by), Math.round(tx), Math.round(ty), 17),
+      sub(
+        lf(
+          'extra',
+          Math.round(bx + (tx - bx) * m),
+          Math.round(by + (ty - by) * m),
+          Math.round(tx),
+          Math.round(ty),
+          11,
+        ),
+        0.4,
+      ),
+    ];
+  });
+}
 
+/** Imprime: hunched low with frosted toxic quills over its back and a long frosted tail curled on the ground. */
 const imprime = ape({
   id: 'imprime',
   cls: 'm',
   palette: { base: '#A9B0A4', second: rose, accent: '#8A4FB0', extra: '#9FE0F0' },
-  body: [-10, -96, 62, 44, -16],
-  head: [66, -136, 36],
+  body: [-8, -84, 58, 48, -8],
+  head: [62, -78, 33],
   arm: [
-    [46, -114],
-    [84, -74],
-    [74, -20],
+    [42, -88],
+    [72, -58],
+    [76, -20],
   ],
   armT: 12,
   leg: [
-    [-34, -66],
-    [-58, -40],
-    [-50, -14],
+    [-36, -56],
+    [-58, -36],
+    [-48, -14],
   ],
   tail: [
-    [-58, -110, 11],
-    [-80, -144, 10],
-    [-80, -184, 9],
-    [-56, -208, 8],
-    [-30, -204, 7],
+    [-58, -62, 10],
+    [-100, -50, 9],
+    [-124, -28, 8],
+    [-112, -10, 7],
+    [-86, -13, 6],
+    [-84, -32, 6],
   ],
   tuft: 'extra',
   cheek: 'extra',
   eyes: { iris: 'accent' },
-  tailOpts: { role: 'hook' },
-  bodyOpts: { marking: { kind: 'dapples', fill: 'accent', n: 6, size: 0.14, seed: 3 } },
-  onTail: icicles([
-    [-90, -148, 26],
-    [-90, -182, 24],
-    [-72, -210, 22],
-  ]),
+  tailOpts: { role: 'feature' },
+  bodyOpts: { marking: { kind: 'dapples', fill: 'accent', n: 4, size: 0.12, seed: 3 } },
+  more: [
+    px(
+      'quills',
+      'body',
+      2.5,
+      { surface: 'glossy', role: 'hook' },
+      ...quills(-8, -84, 58, 48, [-170, -150, -130, -110, -90, -70, -50], [30, 40, 48, 52, 50, 44, 34]),
+    ),
+  ],
   motion: mo,
-  hook: 'icicle spikes along a tall tail, violet frost lichen on the fur and frosty cheek fur',
-  k: 1,
-  dx: 2,
+  hook: 'hunched low under frosted violet quills, its long frosted tail curled on the ground',
+  k: 0.96,
+  dx: 8,
 });
 
 /** A zigzag strip (spark arc) through points, `w` wide, with mitred joins. */
@@ -431,156 +521,204 @@ function zig(pts: XY[], w: number) {
   return sub(po('extra', ...l, ...r.flat()), 0.4);
 }
 
-/** A magnetite shard: an angular plate with a bevel seam. */
-const shard = (...d: number[]) => [sub(po('accent', ...d), 0.55)];
-
+/** Impulsite: walks on four limbs on its knuckles under a faceted magnetite mantle; sparks crackle off its jagged tail. */
 const impulsite = ape({
   id: 'impulsite',
   cls: 'm',
   palette: { base: '#B2ACA8', second: rose, accent: '#4A4E5A', extra: '#FFE14A' },
-  body: [-8, -100, 58, 48, -18],
-  head: [72, -136, 34],
+  body: [-16, -96, 68, 40, -6],
+  head: [78, -96, 34],
   arm: [
-    [44, -118],
-    [78, -74],
-    [66, -20],
+    [42, -112],
+    [70, -74],
+    [62, -20],
   ],
-  armT: 13,
+  armT: 16,
   leg: [
-    [-30, -70],
-    [-54, -42],
-    [-44, -14],
-  ],
-  tail: [
-    [-56, -96, 11],
-    [-98, -100, 10],
-    [-120, -130, 9],
-    [-112, -164, 8],
-  ],
-  tuft: 'base',
-  cheek: 'base',
-  eyes: { iris: 'extra' },
-  more: [
-    px(
-      'plates',
-      'body',
-      5.5,
-      { surface: 'stone', role: 'hook' },
-      po('accent', -2, -150, 6, -206, 22, -156),
-      po('accent', 42, -160, 58, -210, 62, -154),
-      ...shard(-14, -128, -6, -160, 20, -170, 30, -134),
-      ...shard(12, -140, 30, -178, 54, -170, 58, -132),
-      ...shard(42, -128, 62, -158, 78, -138, 70, -112),
-      lw('M-2 -150L22 -150', 0.7),
-      lw('M30 -160L52 -156', 0.7),
-      zig(
-        [
-          [8, -198],
-          [22, -214],
-          [32, -196],
-          [46, -214],
-          [56, -202],
-        ],
-        14,
-      ),
-    ),
-  ],
-  motion: motion('sway', 'slam', 0.5, 0.03),
-  hook: 'magnetite shoulder plates with two spikes and a yellow spark arc between them',
-  k: 1,
-  dx: 2,
-});
-
-const impshade = ape({
-  id: 'impshade',
-  cls: 'm',
-  palette: { base: '#7C7682', second: '#E58C84', accent: '#3A3550', extra: '#C2367A' },
-  body: [-12, -78, 66, 34, -6],
-  head: [76, -102, 35],
-  arm: [
-    [48, -94],
-    [80, -66],
-    [96, -18],
-  ],
-  armT: 11,
-  leg: [
-    [-40, -60],
+    [-48, -66],
     [-70, -40],
     [-58, -14],
   ],
   tail: [
-    [-70, -86, 10],
-    [-100, -104, 9],
-    [-108, -140, 8],
-    [-90, -164, 7],
+    [-74, -100, 10],
+    [-104, -124, 9],
+    [-92, -150, 8],
+    [-120, -172, 7],
+    [-108, -196, 6],
+  ],
+  tuft: 'extra',
+  cheek: 'base',
+  eyes: { iris: 'extra' },
+  more: [
+    px(
+      'mantle',
+      'body',
+      5.5,
+      { surface: 'stone', role: 'hook' },
+      po(
+        'accent',
+        -66,
+        -112,
+        -52,
+        -146,
+        -14,
+        -168,
+        26,
+        -170,
+        56,
+        -150,
+        64,
+        -122,
+        46,
+        -110,
+        8,
+        -118,
+        -30,
+        -106,
+      ),
+      lw('M-14 -166L-6 -122', 0.7),
+      lw('M26 -168L22 -120', 0.7),
+      lw('M-50 -144L-30 -110', 0.7),
+      lw('M54 -150L46 -114', 0.7),
+    ),
+    px(
+      'sparks',
+      'tail2',
+      2,
+      { surface: 'glossy', role: 'feature' },
+      zig(
+        [
+          [-108, -138],
+          [-126, -142],
+          [-120, -156],
+          [-140, -162],
+        ],
+        13,
+      ),
+      zig(
+        [
+          [-100, -170],
+          [-84, -178],
+          [-92, -190],
+          [-74, -198],
+        ],
+        13,
+      ),
+    ),
+  ],
+  motion: motion('sway', 'slam', 0.5, 0.03),
+  hook: 'walks on its knuckles under a faceted magnetite mantle, sparks crackling off its jagged tail',
+  k: 0.92,
+  dx: 4,
+});
+
+/** Impshade: slinks low under a ragged hooded cloak of sooty fur, hooked claws reaching. */
+const impshade = ape({
+  id: 'impshade',
+  cls: 'm',
+  palette: { base: '#7C7682', second: '#E58C84', accent: '#3A3550', extra: '#C2367A' },
+  body: [-14, -60, 68, 30, -2],
+  head: [82, -70, 34],
+  arm: [
+    [50, -70],
+    [84, -50],
+    [100, -18],
+  ],
+  armT: 12,
+  leg: [
+    [-48, -50],
+    [-74, -30],
+    [-62, -12],
+  ],
+  tail: [
+    [-74, -62, 9],
+    [-102, -84, 8],
+    [-108, -120, 7],
+    [-94, -152, 6],
+    [-68, -162, 5],
   ],
   tuft: 'accent',
   cheek: 'base',
   eyes: { style: 'slit', iris: 'extra' },
-  onHead: [sub(el('accent', 92, -108, 26, 12, -4), 0.4)],
+  onHead: [sub(el('accent', 96, -76, 26, 12, -4), 0.4)],
   more: [
+    px(
+      'cloak',
+      'body',
+      5.6,
+      { surface: 'fur', role: 'hook' },
+      po(
+        'accent',
+        ...[84, -104, 56, -112, 20, -102, -20, -96, -46, -86, -52, -70, -40, -76, -32, -56, -18, -70],
+        ...[-4, -50, 10, -66, 24, -48, 38, -64, 52, -60, 62, -80, 74, -98],
+      ),
+      lw('M30 -104Q14 -80 4 -58', 0.6),
+      lw('M-14 -96Q-28 -80 -30 -62', 0.6),
+    ),
+    px(
+      'hood',
+      'head',
+      6.5,
+      { surface: 'fur', role: 'feature' },
+      po('accent', 54, -90, 60, -104, 78, -112, 100, -108, 114, -94, 96, -92, 78, -98, 64, -84),
+    ),
     px(
       'claws',
       'armN',
       6,
-      { surface: 'glossy', role: 'hook' },
+      { surface: 'glossy', role: 'feature' },
       ...claws(
         'accent',
         [
-          [104, -20],
-          [100, -14],
-          [96, -8],
+          [112, -20],
+          [108, -14],
+          [104, -8],
         ],
-        30,
-        -18,
-        0.6,
-      ),
-      ...claws(
-        'accent',
-        [
-          [80, -18],
-          [76, -12],
-        ],
-        24,
+        26,
         -18,
         0.6,
       ),
     ),
   ],
   motion: motion('breathe', 'pounce', 0.5, 0.03),
-  hook: 'a lean night raider with a dark mask, slit eyes and long hooked claws',
-  k: 0.9,
-  dx: 2,
+  hook: 'slinks low under a ragged hooded cape of sooty fur, its tail raised in a hook over its back',
+  k: 0.92,
+  dx: -8,
 });
 
 /** An ember flame lock: a teardrop with a red core. */
 const flame = (x1: number, y1: number, x2: number, y2: number, w: number) => [
   sub(lf('accent', x1, y1, x2, y2, w, 6), 0.45),
-  sub(lf('extra', x1, y1, x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6, w * 0.5, 3), 0.4),
+  sub(lf('extra', x1, y1, x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6, w * 0.6, 3), 0.4),
 ];
 
+/** Impyre: leaps up and forward, arms reaching, a flame mane streaming back from crown and shoulders. */
 const impyre = ape({
   id: 'impyre',
   cls: 'm',
   palette: { base: '#BDB4AE', second: rose, accent: '#FF7A2A', extra: '#C8402E' },
-  body: [-10, -108, 52, 54, -40],
-  head: [42, -168, 36],
+  body: [-4, -128, 60, 42, -28],
+  head: [62, -180, 36],
   arm: [
-    [34, -126],
-    [66, -80],
-    [52, -20],
+    [40, -150],
+    [80, -158],
+    [108, -186],
   ],
   armT: 12,
   leg: [
-    [-24, -70],
-    [-48, -42],
-    [-36, -14],
+    [-36, -110],
+    [-60, -70],
+    [-86, -26],
   ],
+  armP: [...armU([40, -150], [80, -156], [106, -184], 12), sub(el('base', 112, -190, 14, 10, -45), 0.5)],
+  armFP: [...armU([24, -154], [60, -178], [80, -210], 10), sub(el('base', 84, -216, 12, 9, -55), 0.5)],
+  legP: lim([-36, -110], [-60, -70], [-86, -26], 17, true, 'second'),
+  legFP: lim([-22, -112], [4, -86], [-26, -72], 14, false),
   tail: [
-    [-50, -90, 11],
-    [-90, -86, 10],
-    [-114, -110, 9],
-    [-114, -146, 8],
+    [-50, -118, 10],
+    [-86, -112, 9],
+    [-112, -128, 8],
+    [-118, -158, 7],
   ],
   tuft: 'base',
   cheek: 'accent',
@@ -591,20 +729,21 @@ const impyre = ape({
       'crest',
       2,
       { surface: 'glossy', role: 'hook' },
-      ...flame(40, -198, 34, -250, 24),
-      ...flame(22, -192, 6, -240, 24),
-      ...flame(4, -172, -18, -222, 24),
-      ...flame(-12, -150, -40, -196, 24),
-      ...flame(-28, -128, -58, -168, 22),
+      ...flame(56, -208, 20, -254, 30),
+      ...flame(42, -200, -12, -236, 30),
+      ...flame(28, -184, -36, -204, 30),
+      ...flame(12, -164, -50, -172, 28),
+      ...flame(-6, -150, -62, -146, 26),
+      ...flame(-24, -138, -70, -118, 22),
     ),
   ],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
-  hook: 'an ember-glowing flame mane over the crown and shoulders, ember cheek fur',
-  k: 0.95,
-  dx: 4,
+  hook: 'leaps up and forward, a flame mane streaming back from its crown and shoulders',
+  k: 0.9,
+  dx: 10,
 });
 
 export default {
-  provenance: provenance('content/families/impkin/brief.ts', 'p04', 1),
+  provenance: provenance('content/families/impkin/brief.ts', 'p04', 2),
   arts: [impkin, impolith, impugil, imprime, impulsite, impshade, impyre],
 } satisfies FormArtModule;

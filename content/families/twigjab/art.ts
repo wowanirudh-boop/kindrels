@@ -101,6 +101,8 @@ function head(x: number, y: number, s: number): Prim[] {
 }
 
 interface Mantis {
+  /** The pre-fix path offset (kit `legacyOffset`), kept so the reviewed art renders as before. */
+  legacyOffset?: boolean;
   id: string;
   cls: SizeClass;
   k: number;
@@ -166,6 +168,7 @@ function mantis(o: Mantis) {
   ];
   return form({
     id: o.id,
+    legacyOffset: o.legacyOffset,
     family,
     plan: 'mantid',
     cls: o.cls,
@@ -254,6 +257,7 @@ const wings = (
 /** Twigbrawl: wings half-raised in a threat display, the cream hind wing fanned behind. */
 const twigbrawl = mantis({
   id: 'twigbrawl',
+  legacyOffset: true,
   cls: 'm',
   k: 0.9,
   dx: 4,

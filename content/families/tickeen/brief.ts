@@ -3,33 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('tickeen'),
-  version: 1,
+  version: 2,
   concept:
-    'An upright meerkat sentinel that feels danger a few ticks before it comes; it props itself on its ringed tail and never blinks on watch.',
+    'A clock-tower magpie that seems to know what comes next: it sees itself in a mirror, counts the hours by the bells and chatters an alarm a few ticks before danger arrives; its long wedge tail shimmers violet.',
   inspiration: [
-    'meerkats standing sentry on their hind legs with a tail prop',
-    'the ticking of a clock counting down, and the old idea of a sixth sense',
-    'ring-tailed lemur tail banding',
+    'the magpie: black-and-white plumage, a long graduated wedge tail and wings with a blue-violet and green iridescent sheen; one of the few animals that recognises itself in a mirror',
+    'counting-magpie folk rhymes that read the future from how many birds you see',
+    'clock-tower bells and the tick of a clock counting down to the next moment',
   ],
   catalog: { kind: 'shared', home: 'iron-capital', tier: 2, regions: ['canopy', 'iron-capital'] },
-  habitats: ['chimney tops and clock towers', 'canopy lookout branches'],
-  plan: 'biped',
-  motion: 'sway idle, head turning on watch; strike attack (a quick paw jab)',
+  habitats: ['clock towers and chimney tops', 'canopy lookout branches'],
+  plan: 'avian',
+  motion: 'bob idle with a tail flick; swoop attack (a quick diving peck)',
   typeLogic:
-    'Psychic: it senses danger before it happens, shown by violet rings on the tail and violet-tinged eye patches; it stands symmetric and still. Normal: an everyday small mammal with plain round forms.',
-  palette: { base: '#E9C9A0', second: '#FFFCF7', accent: '#9A6AD0', extra: '#5A4A3E' },
+    'Psychic: a bird that knows itself and the next moment, shown by its violet-sheened wedge tail and wing feathers, violet irises and round white shoulder patches; it holds still and symmetric on watch. Normal: a plain everyday town bird in black and white.',
+  palette: { base: '#2E2B45', second: '#F4F2F6', accent: '#9A6AD0', extra: '#3FA39A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    psychic: 'violet rings round the tail and round eye patches; an upright, symmetric sentinel stance',
-    normal: 'plain rounded pear body, round ears and a soft wedge snout',
+    psychic: 'violet sheen on the tail and wing feathers, violet irises and round white shoulder patches',
+    normal: 'a plain round bird body in black and white with a short stout beak',
   },
-  hook: 'a violet-ringed tail planted on the ground behind it as a prop',
+  hook: 'a graduated wedge tail of black feathers with violet sheen vanes and teal tips; stubby at stage 1, longer than the body at stage 2',
   anchors: [
-    'dark round eye patches with violet irises',
-    'pale sand fur with a cream front',
-    'forepaws held up at the chest with dark claws',
+    'blue-black head, back and breast with a white belly patch',
+    'a round white shoulder patch on the folded wing, violet-sheened primaries',
+    'a stout black beak and violet irises',
   ],
-  eyes: 'oval, two, framed by dark round eye patches; violet irises; a small dark nose on a pointed snout',
+  eyes: 'round on the fledgling, keen on the adult; two, violet irises in a black head',
   stages: [
     {
       formId: formId('tickeen'),
@@ -38,8 +38,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['psychic', 'normal'],
-      change: 'base: a round pup sitting back on its haunches, a short ringed tail laid behind it',
-      anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
+      change:
+        'base: a round, fluffy fledgling with a big head, a downy crown tuft, a short stout beak and a stubby wedge tail',
+      anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
     },
     {
       formId: formId('ticksentry'),
@@ -50,16 +51,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'normal'],
       change:
-        'tall and lean on tiptoe, alert, one forepaw raised; the tail grows long as a prop; adds violet-tipped ear tufts',
-      anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
+        'a tall, lean adult standing upright on long legs with a long beak; the wedge tail grows longer than the body and is cocked up behind it; adds white primary flashes on the folded wing',
+      anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other upright small mammals; the violet-ringed tail prop and dark eye patches are its read.',
-    'Archetypes avoided: a striped scout rodent with a huge tail; a fox-like psychic with a forked tail; a lemur with a ringed tail held high.',
-    'No headgear or hand-held items: the sentry read is posture only.',
+    'Roster: Twillow (a chimney swift of the same city) is small, sooty and fork-tailed with no white; Nightgape is a round mottled night bird with a huge gape. Tickeen is black and white with a long violet wedge tail.',
+    'Archetypes avoided: a common grey-brown town pigeon; a dark crow with a hat-like crest; a black-and-white penguin. No crest, no hat-like cap, no grey.',
+    'No headgear or held items: the sentry read is posture and the tail.',
   ],
-  nameNotes: 'Tick (a clock tick; a moment ahead) + keen; tick + sentry. Shared "Tick-" root.',
-  alternates: ['Tickwatch', 'Tocksentry'],
-  lore: 'A Ticksentry on a clock tower turns to face a storm a full minute before the first gust.',
+  nameNotes:
+    'Tick (a clock tick; a moment ahead) + keen; tick + sentry (magpies call the alarm for the whole street). Shared "Tick-" root. Kept from version 1: the clock-tower seer still fits.',
+  alternates: ['Tellpie', 'Tellaugur'],
+  lore: 'A Ticksentry on the clock tower starts its alarm chatter a full minute before the first gust of a storm.',
 };

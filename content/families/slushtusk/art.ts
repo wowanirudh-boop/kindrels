@@ -1,184 +1,199 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, claws, el, form, lf, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, el, form, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'slushtusk';
-/** Pale ice hide, deep navy flippers and waterline, white faceted ice. */
-const palette = { base: '#BFE3EE', second: '#213A5C', accent: '#F4FCFF' };
-const ice = { surface: 'glossy' } as const;
-
+/** Deep steel-teal fur, navy paddle, feet, muzzle and waterline, white and pale-cyan faceted ice. */
+const palette = { base: '#3D6C7E', second: '#1B2E4A', accent: '#F4FCFF', extra: '#A9DCEA' };
+const fur = { surface: 'fur' } as const;
+type XY = [number, number];
 const r1 = (v: number) => Math.round(v);
 
-/**
- * A pack-ice floe: an irregular hexagonal slab tilted by `rot` (degrees), with its bevelled top
- * face as a sub-part and one facet seam, so the slab reads as cut ice.
- */
-function floe(cx: number, cy: number, rx: number, ry: number, rot: number, j: number[]) {
-  const a0 = (rot * Math.PI) / 180;
+/** The paddle tail's frame: raised behind the rump, leaning back by `TILT` degrees. */
+const TC: XY = [-130, -182];
+const TILT = -34;
+const rot = ([x, y]: XY): XY => {
+  const a = (TILT * Math.PI) / 180;
+  return [r1(TC[0] + x * Math.cos(a) - y * Math.sin(a)), r1(TC[1] + x * Math.sin(a) + y * Math.cos(a))];
+};
+
+/** One hexagonal ice scale on the paddle (local x, y, radius), with a bevelled top facet. */
+function hexScale(x: number, y: number, r: number): Prim[] {
   const pts: number[] = [];
   const top: number[] = [];
   for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3 + Math.PI / 6;
-    const k = j[i] ?? 1;
-    const x = Math.cos(a) * rx * k;
-    const y = Math.sin(a) * ry * k;
-    pts.push(r1(cx + x * Math.cos(a0) - y * Math.sin(a0)), r1(cy + x * Math.sin(a0) + y * Math.cos(a0)));
-    const x2 = x * 0.54;
-    const y2 = y * 0.5 - ry * 0.26;
-    top.push(r1(cx + x2 * Math.cos(a0) - y2 * Math.sin(a0)), r1(cy + x2 * Math.sin(a0) + y2 * Math.cos(a0)));
+    const a = (i * Math.PI) / 3;
+    pts.push(...rot([x + Math.cos(a) * r, y + Math.sin(a) * r * 0.86]));
+    top.push(...rot([x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.42 - r * 0.28]));
   }
-  return [po('base', ...pts), sub(po('accent', ...top), 0.4)];
+  return [sub(po('extra', ...pts), 0.45), sub(po('accent', ...top), 0.3)];
 }
 
-/** A faceted ice tusk from a root to a tip: a long hexagonal blade with a ridge facet seam. */
-function tusk(x0: number, y0: number, x1: number, y1: number, w: number) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const l = Math.hypot(dx, dy);
-  const nx = (-dy / l) * w;
-  const ny = (dx / l) * w;
-  const at = (t: number, s: number) => [r1(x0 + dx * t + nx * s), r1(y0 + dy * t + ny * s)];
-  return [
-    po(
-      'accent',
-      ...at(0, 1),
-      ...at(0.55, 0.9),
-      ...at(0.86, 0.55),
-      ...at(1, 0),
-      ...at(0.82, -0.6),
-      ...at(0.5, -0.95),
-      ...at(0, -1),
-    ),
-    lw(`M${at(0.04, 0.2).join(' ')}L${at(0.84, 0.05).join(' ')}L${at(1, 0).join(' ')}`, 0.6),
-    lw(`M${at(0.55, 0.9).join(' ')}L${at(0.5, 0.1).join(' ')}`, 0.5),
+/** The paddle tail: a broad navy oval on a short thick root, its face tiled with hexagonal ice scales. */
+function paddle(): Prim[] {
+  const rx = 40;
+  const ry = 70;
+  const outline: string[] = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i * Math.PI * 2) / 24;
+    const k = Math.sin(a) > 0.7 ? 0.92 : 1;
+    const [x, y] = rot([Math.cos(a) * rx * k, Math.sin(a) * ry]);
+    outline.push(`${i ? 'L' : 'M'}${x} ${y}`);
+  }
+  const out: Prim[] = [
+    ca('second', -100, -100, rot([0, 56])[0], rot([0, 56])[1], 18, 14),
+    pa('second', `${outline.join('')}Z`),
   ];
-}
-
-/** A flipper: a broad navy leaf with digit seams, and short ice nails along its front edge. */
-function flipper(x: number, y: number, tx: number, ty: number, w: number, bend: number, nails: number) {
-  const out = [
-    lf('second', x, y, tx, ty, w, bend),
-    lw(
-      `M${r1(x + (tx - x) * 0.25)} ${r1(y + (ty - y) * 0.25 - 3)}L${r1(x + (tx - x) * 0.85)} ${r1(y + (ty - y) * 0.85 - 5)}`,
-      0.6,
-    ),
-    lw(
-      `M${r1(x + (tx - x) * 0.25)} ${r1(y + (ty - y) * 0.25 + 4)}L${r1(x + (tx - x) * 0.85)} ${r1(y + (ty - y) * 0.85 + 3)}`,
-      0.6,
-    ),
-  ];
-  if (nails > 0) {
-    const pts: [number, number][] = [];
-    for (let i = 0; i < nails; i++) pts.push([tx - 8 - i * 11, ty - 6 - i * 1.5]);
-    out.push(...claws('accent', pts, 11, 8, 0.3));
+  const r = 14;
+  for (let row = -2; row <= 2; row++) {
+    const y = row * r * 1.62;
+    const xs = row % 2 ? [-r * 1.05, r * 1.05] : row === 0 ? [-r * 2, 0, r * 2] : [0];
+    for (const x of xs) out.push(...hexScale(x, y, r));
   }
   return out;
 }
 
-/** A fore limb: the thick upper arm in the hide colour, then the planted flipper with nails. */
-function foreLimb(
-  sh: [number, number],
-  wr: [number, number],
-  tip: [number, number],
-  t: number,
-  nails: number,
-) {
+/** The paired chisel incisors: one broad faceted ice block with a centre seam and bevel facets. */
+function incisors(x: number, y: number, w: number, len: number): Prim[] {
   return [
-    ca('base', sh[0], sh[1], wr[0], wr[1], t, t * 0.8),
-    lw(
-      `M${r1(wr[0] - t * 0.7)} ${r1(wr[1] - t * 0.6)}Q${r1(wr[0])} ${r1(wr[1] - t * 0.1)} ${r1(wr[0] + t * 0.7)} ${r1(wr[1] - t * 0.6)}`,
-      0.6,
+    po(
+      'accent',
+      x - w / 2,
+      y,
+      x + w / 2,
+      y - 3,
+      x + w / 2 + 2,
+      y + len - 6,
+      x + w / 2 - 4,
+      y + len,
+      x - w / 2 + 1,
+      y + len - 4,
     ),
-    ...flipper(wr[0] - 4, wr[1] + 4, tip[0], tip[1], t * 1.9, 4, nails),
+    lw(`M${x} ${y - 1}L${x + 1} ${y + len - 2}`, 0.7),
   ];
 }
 
-const body =
-  'M-132 -14C-118 -38 -84 -70 -46 -98C-18 -120 10 -138 42 -140C66 -142 86 -160 104 -168L128 -140C122 -108 112 -80 100 -62C88 -42 64 -34 34 -28C-18 -18 -80 -8 -112 -8C-126 -8 -132 -10 -132 -14Z';
+/** A rising shard of frozen spray (base corners and tip) with a pale facet on its near face. */
+function shard(a: XY, b: XY, tip: XY): Prim[] {
+  const m: XY = [r1((a[0] + b[0]) / 2), r1((a[1] + b[1]) / 2)];
+  return [po('accent', ...a, ...tip, ...b), sub(po('extra', ...m, ...tip, ...b), 0.35)];
+}
+
+/** A hind leg: a heavy haunch on a huge webbed navy foot with toe seams. */
+const hind = (hip: XY, knee: XY, ankle: XY, t: number) => [
+  ...limb({ hip, knee, ankle, thigh: t, shin: t * 0.6, fill: 'base', foot: 'none' }),
+  sub(
+    pa(
+      'second',
+      `M${ankle[0] - 12} ${ankle[1] - 6}C${ankle[0] + 10} ${ankle[1] - 10} ${ankle[0] + 40} ${ankle[1] - 4} ${ankle[0] + 58} ${ankle[1] + 12}L${ankle[0] + 58} ${ankle[1] + 18}L${ankle[0] - 16} ${ankle[1] + 18}Z`,
+    ),
+    0.5,
+  ),
+  lw(`M${ankle[0] + 22} ${ankle[1] + 4}L${ankle[0] + 26} ${ankle[1] + 17}`, 0.6),
+  lw(`M${ankle[0] + 38} ${ankle[1] + 6}L${ankle[0] + 42} ${ankle[1] + 17}`, 0.6),
+];
+
+/** A short fore leg on a small clawed hand. */
+const fore = (hip: XY, knee: XY, ankle: XY, t: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t * 0.8,
+    shin: t * 0.8,
+    fill: 'base',
+    foot: 'paw',
+    footFill: 'second',
+    toes: 3,
+    claws: 'accent',
+  });
 
 const slushtusk = form({
   id: 'slushtusk',
   family,
-  plan: 'pinniped',
-  surface: 'glossy',
+  plan: 'quadruped',
+  surface: 'fur',
   cls: 'xl',
   palette,
   pieces: [
-    px('flipperF', 'legFF', 1, ice, ...foreLimb([40, -84], [52, -34], [92, -14], 13, 2)),
     px(
-      'hindFlippers',
-      'tail1',
+      'legsF',
+      'legFF',
       1,
-      ice,
-      ...flipper(-126, -16, -160, -42, 24, 6, 0),
-      ...flipper(-126, -14, -162, -20, 22, -6, 0),
+      fur,
+      ...fore([88, -80], [98, -44], [100, -16], 22),
+      ...hind([-66, -80], [-52, -44], [-60, -18], 24),
     ),
+    px('tail', 'tail1', 2, { surface: 'glossy', role: 'hook' }, ...paddle()),
     px(
-      'floes',
-      'crest',
-      3.5,
-      { ...ice, role: 'hook' },
-      ...floe(-34, -116, 15, 20, -38, [1, 0.8, 1.15, 1, 0.85, 1.1]),
-      ...floe(64, -150, 13, 17, 40, [0.9, 1.1, 1, 0.8, 1.1, 1]),
-      ...floe(-6, -136, 26, 30, -14, [1.1, 0.9, 1, 1.15, 0.8, 1]),
-      ...floe(40, -150, 17, 24, 24, [1, 1.2, 0.85, 1, 1.1, 0.8]),
-      ...floe(18, -158, 20, 22, 6, [0.85, 1, 1.15, 0.9, 1, 1.1]),
+      'spray',
+      'body',
+      2.5,
+      { surface: 'glossy', role: 'feature' },
+      ...shard([2, -160], [22, -166], [-4, -210]),
+      ...shard([22, -170], [46, -176], [30, -238]),
+      ...shard([46, -176], [68, -170], [74, -226]),
+      ...shard([66, -164], [86, -154], [104, -194]),
     ),
     px(
       'body',
       'body',
       3,
-      { surface: 'glossy', belly: { fill: 'second', depth: 0.1 } },
-      pa('base', body),
-      lw('M70 -144Q84 -118 84 -92', 0.8),
-      lw('M86 -150Q100 -122 98 -96', 0.7),
-      lw('M98 -100Q106 -84 100 -66', 0.6),
-      lw('M-76 -22Q-62 -16 -48 -20', 0.6),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.22 } },
+      pa(
+        'base',
+        'M-112 -80C-116 -118 -96 -146 -58 -150C-22 -154 2 -170 38 -178C72 -184 98 -164 112 -134C120 -116 122 -96 118 -76L108 -44C70 -32 10 -30 -42 -32C-82 -34 -108 -50 -112 -80Z',
+      ),
     ),
-    px('flipper', 'legFN', 4, ice, ...foreLimb([70, -88], [84, -36], [130, -14], 15, 3)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...fore([108, -76], [118, -40], [120, -16], 24),
+      ...hind([-44, -78], [-28, -42], [-36, -18], 26),
+    ),
     px(
       'head',
       'head',
       5,
-      ice,
-      el('base', 114, -150, 30, 25),
-      sub(el('base', 134, -132, 24, 16, -6), 0.5),
-      lw('M124 -140L128 -139', 1),
-      lw('M134 -142L138 -141', 1),
-      lw('M130 -132L134 -131', 1),
-      lw('M142 -128L146 -127', 1),
-      lw('M134 -148Q136 -136 134 -118', 0.6),
-      ln('M114 -118Q132 -112 152 -124'),
+      fur,
+      el('base', 104, -140, 14, 13),
+      pa(
+        'base',
+        'M88 -140C104 -152 128 -146 148 -132C166 -120 186 -100 198 -88C204 -76 196 -62 180 -60L134 -62C112 -64 96 -76 88 -94C82 -110 80 -128 88 -140Z',
+      ),
+      sub(
+        pa(
+          'second',
+          'M168 -96C182 -100 200 -94 202 -80C204 -68 194 -60 180 -60C170 -62 164 -70 164 -80C164 -88 164 -92 168 -96Z',
+        ),
+        0.5,
+      ),
+      sub(pa('base', 'M120 -138C134 -146 152 -138 160 -124L150 -118C142 -128 130 -132 120 -130Z'), 0.5),
+      lw('M140 -66Q156 -70 166 -66', 0.7),
     ),
-    px(
-      'tusks',
-      'jaw',
-      7,
-      { ...ice, role: 'feature' },
-      ...tusk(124, -120, 118, -40, 8),
-      ...tusk(142, -118, 152, -36, 10),
-    ),
+    px('incisors', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...incisors(180, -62, 22, 20)),
   ],
   eyes: {
     style: 'stern',
-    at: [
-      [110, -162],
-      [126, -163],
-    ],
-    size: 25,
-    iris: 'second',
+    at: [[142, -116]],
+    size: 30,
+    iris: 'extra',
+    lid: 0.35,
+    tilt: 0.3,
   },
-  head: [114, -150],
-  mouth: [134, -120],
-  center: [-10, -60],
-  k: 0.74,
-  dx: 6,
+  head: [140, -104],
+  mouth: [180, -62],
+  center: [-6, -110],
+  k: 0.6,
+  dx: 2,
   motion: motion('breathe', 'slam', 0.3, 0.025),
-  anatomy: ['fins', 'jaws', 'tail', 'horns', 'claws'],
-  hook: 'a jumble of tilted hexagonal pack-ice floes on the shoulder hump of a colossal walrus',
+  anatomy: ['legs', 'jaws', 'tail', 'claws', 'fins'],
+  hook: 'a raised paddle tail of deep navy tiled with hexagonal ice scales behind a colossal hunched beaver',
   batch: 'P13',
 });
 
 export default {
-  provenance: provenance('content/families/slushtusk/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/slushtusk/brief.ts', 'P13', 2),
   arts: [slushtusk],
 } satisfies FormArtModule;

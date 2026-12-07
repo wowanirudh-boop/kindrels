@@ -34,6 +34,13 @@ export interface BattleFeatureOptions {
   /** Scouting knowledge per side, from earlier encounters (trainers-competition's). */
   knowledge?: readonly [ScoutKnowledge | undefined, ScoutKnowledge | undefined];
   /**
+   * Capture throws each side may make in this battle; absent means no limit (the wild
+   * default). A rare expedition's legendary battle allows one (track I7, T27's rule).
+   */
+  captureThrows?: number;
+  /** Added to every throw's class bonus (a fraction, at least 0): an expedition's retry bonus. */
+  captureBonus?: number;
+  /**
    * The per-battle combo cap (T25 switch, off by default): the most combos each side may
    * resolve in one battle. Undefined means no cap. Once a side reaches it, its combos are
    * illegal and its own view shows its Kindrels without combos, so agents stop offering them.

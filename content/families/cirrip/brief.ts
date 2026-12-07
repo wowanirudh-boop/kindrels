@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('cirrip'),
-  version: 1,
+  version: 2,
   concept:
     'A tern line of the delta winds: a fluffy wind-chick grows into a sleek black-capped tern and then a great frigate-tern that rides the storm fronts on crescent wings.',
   inspiration: [
@@ -34,7 +34,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['air'],
-      change: 'base: a fluffy round chick with wing stubs, a fuzzy cap and a short forked tail',
+      change:
+        'base: a downy tern chick standing on thin orange legs, wing stubs raised, fuzzy cap, open begging bill and a short forked tail',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {

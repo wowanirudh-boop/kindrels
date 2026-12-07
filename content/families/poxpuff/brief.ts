@@ -3,33 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('poxpuff'),
-  version: 1,
+  version: 2,
   concept:
-    'A walking puffball of the rain-shadow islands that bursts violet spore clouds onto the wind; it bloats into a bellows and finally splits its skin into an earthstar spire.',
+    'A spotted skunk of the rain-shadow islands: a black coat broken into cream stripes and spots and a plume tail tipped violet with musk. It warns before it sprays: tail up as a kit, a stamping fanned display, and finally the famous handstand with the plume arched overhead in a musk cloud.',
   inspiration: [
-    'puffball fungi that puff spores from a pore when raindrops strike them',
-    'earthstar fungi whose outer skin splits into star rays that lift the spore sac',
-    'a blacksmith’s bellows, pumped by hand',
+    'spotted skunks, small black skunks with broken white stripes and spots that stamp their forefeet and do a handstand on their forepaws before spraying',
+    'the graded warning of a skunk: tail raised, feet stamped, then the spray',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
-  habitats: ['dry grass of the rain-shadow islands', 'damp hollows under fallen Astra stone'],
-  plan: 'fungus',
-  motion: 'sway idle, the cap swelling and puffing; slam attack that bursts a spore cloud',
+  habitats: ['dry grass of the rain-shadow islands', 'burrows under fallen Astra stone'],
+  plan: 'quadruped',
+  motion:
+    'breathe idle with the plume swaying; Poxpuff pounces, Poxbellow and Poxspire slam (a stamp, then a musk burst)',
   typeLogic:
-    'Poison: its spores sting and choke. The cue is in bulbs, warts and spore bubbles, acid chartreuse skin with violet spores.',
-  palette: { base: '#A9C23F', second: '#F0E6C4', accent: '#8E4FBF', extra: '#5C6A1C' },
+    'Poison: it sprays a choking musk. The cue is the violet musk on the plume tips and the musk cloud, black and cream warning colours and acid-green eyes.',
+  palette: { base: '#352F40', second: '#F1ECE2', accent: '#9A55D6', extra: '#B7D234' },
   typeCueSlot: 'accent',
   shapeCues: {
     poison:
-      'bulbs, drips, bubbles: a bulbous warty cap and a cloud of violet spore bubbles; acid green with violet',
+      'bulbs and bubbles: violet musk tips on the plume and, at the last stage, a scalloped violet musk cloud; acid-green eyes',
   },
-  hook: 'a warty chartreuse cap with a pore on top puffing violet spore bubbles',
+  hook: 'a black plume tail with a cream end tipped violet with musk: held up, then fanned over the back, then arched overhead in a handstand',
   anchors: [
-    'acid chartreuse cap with pale warts and a dark olive rim',
-    'cream body with the face under the cap, stubby feet and nub arms',
-    'a dark pore on top breathing out violet spore bubbles',
+    'ink-black coat broken into cream dashes (broken stripes and spots)',
+    'a cream brow spot and cheek patch on a small pointed head with rounded ears',
+    'a black plume tail with a cream end and violet musk tips',
+    'acid-green eyes',
   ],
-  eyes: 'round house eyes with violet irises, on the cream body just under the cap rim; a small smile',
+  eyes: 'round house eyes with acid-green irises (keen at stage 2, stern at stage 3)',
   stages: [
     {
       formId: formId('poxpuff'),
@@ -38,8 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison'],
-      change: 'base: a round warty puffball cap over a short cream body with stubby feet and nub arms',
-      anatomy: ['legs', 'hands'],
+      change: 'base: a small spotted skunk kit on four legs, its slim plume held straight up',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
       formId: formId('poxbellow'),
@@ -50,8 +51,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison'],
       change:
-        'the cap bloats into a wide bellows with pleated folds; it squeezes the folds with its arms to blast spores',
-      anatomy: ['legs', 'hands'],
+        'a longer, lower body with the head dropped and one forepaw raised to stamp; the plume swells into a bushy warning fan thrown forward over the back',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
       formId: formId('poxspire'),
@@ -62,16 +63,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison'],
       change:
-        'the outer skin splits into star rays that curl down around a tall spire-shaped spore sac; it stands taller on thick legs',
-      anatomy: ['legs', 'hands'],
+        'the handstand: up on its forepaws with the body vertical, hind legs splayed in the air and the huge plume arched overhead towards the foe, breathing out a violet musk cloud',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a mushroom with a face pasted on. The face sits on a body with feet and arms under the cap, the cap is a puffball (round, warty, with a pore), never a red cap with white spots.',
-    'Archetypes avoided: a mushroom-capped toad; a parasol mushroom with a face; a toadstool cap worn as a hat on a small person.',
-    'Roster: round poison blobs and bubble creatures; keep the cap, the pore and the spore cloud.',
+    'Danger list: a cartoon skunk with a single white back stripe and a pink nose. This one is a spotted skunk: broken cream dashes, a cream brow spot, a violet-tipped plume, no stripe down the back.',
+    'Archetypes avoided: a purple stink-cat with a tail curled over its head; a skunk with a gas-cloud body. The musk is a cloud beside it, never part of the body.',
+    'Roster: the night-canopy genet (plum coat, gold crescents, ringed tail) is the other dark long-tailed quadruped; this one is black and cream with a bushy, unringed plume.',
   ],
-  nameNotes: 'Pox (spots, sickness) + cap; pox + bellow(s); pox + spire.',
+  nameNotes:
+    'Pox (poison) + puff (a musk puff); pox + bellow (the stamping warning); pox + spire (the handstand, plume raised like a spire). Names kept from version 1.',
   alternates: ['Puffpox', 'Poxpuff'],
-  lore: 'On the rain-shadow islands the first raindrop of the year sets every Poxpuff puffing, and the violet haze drifts out over the shelf for days.',
+  lore: 'On the rain-shadow islands a Poxspire standing on its hands is the last warning anyone gets; shepherds teach their dogs to turn at the stamp.',
 };

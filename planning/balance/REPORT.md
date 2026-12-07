@@ -1,6 +1,6 @@
 # Balance simulation report (track T25)
 
-The full generated tables are in [`results.md`](results.md) (from `node tools/balance/run.mjs full` on the catalog as merged with main at 3533f3e, about 30 minutes, seed 20261207; 0 battles threw). This report gives the findings, the changes made, and the proposals that need the owner. Confidence labels: **high** = the effect is far outside the 95% interval and has an identified cause; **medium** = outside the interval but the cause or the setup is partly assumed; **low** = within or near the noise.
+The full generated tables are in [`results.md`](results.md) (from `node tools/balance/run.mjs full` on the catalog as merged with main at 3533f3e, about 30 minutes, seed 20261207; 0 battles threw). Main at 3b9b389, merged afterwards, changed about 60 family data files; aggregate findings should hold, but rerun before acting on per-form numbers. This report gives the findings, the changes made, and the proposals that need the owner. Confidence labels: **high** = the effect is far outside the 95% interval and has an identified cause; **medium** = outside the interval but the cause or the setup is partly assumed; **low** = within or near the noise.
 
 ## What was built
 
@@ -129,7 +129,7 @@ This is a strong signal but depends on two assumptions (the player's kit, and th
 3. **Engine.** Per-battle combo cap switch (`comboCap`), off by default.
 4. **Data.** None. No stat or move number met "clear and minor": the outliers trace to the moveset picker (P1).
 
-The existing suites still pass with the AI change (ladder, tiers, combo-balance fast slice, fairness). After merging main, `npm run check` reports 200 files and 2,720 tests passing (plus 1 expected fail), and `npm run build` is clean.
+The existing suites still pass with the AI change (ladder, tiers, combo-balance fast slice, fairness). After merging main (3b9b389), `npm run check` reports 206 files and 2,748 tests passing (plus 1 expected fail), and `npm run build` is clean.
 
 ## Proposals for the owner (rule or scope changes, not applied)
 

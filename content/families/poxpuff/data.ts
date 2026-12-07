@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/poxpuff/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Poxpuff',
         types: ['poison'],
         base: {
-          hp: 52,
-          atk: 51,
-          def: 54,
-          spa: 46,
-          spd: 55,
-          spe: 45,
+          hp: 49,
+          atk: 66,
+          def: 51,
+          spa: 43,
+          spd: 52,
+          spe: 42,
         },
-        anatomy: ['legs', 'hands'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['venomist', 'medic', 'hexer'],
+        talentPaths: ['venomist', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'poxpuff-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -183,45 +183,45 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'venom-deluge',
+            moveId: 'acid-maw',
           },
           {
             level: 322,
-            moveId: 'tectonic-crush',
+            moveId: 'venom-deluge',
           },
           {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 430,
             moveId: 'core-eruption',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
           'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'sweep-kick',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
@@ -229,24 +229,24 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'fault-line',
+          'ambush-maul',
           'bedrock-pulse',
           'crushing-hug',
-          'iron-stance',
+          'goad',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
+          'acid-maw',
           'venom-deluge',
-          'tectonic-crush',
+          'grim-reckoning',
           'titan-press',
-          'vanguard-smash',
-          'grand-clamour',
           'core-eruption',
-          'second-wind',
+          'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'powder'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
           {
             to: 'poxbellow',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Poxbellow',
         types: ['poison'],
         base: {
-          hp: 73,
-          atk: 71,
-          def: 76,
-          spa: 63,
-          spd: 77,
-          spe: 63,
+          hp: 68,
+          atk: 93,
+          def: 71,
+          spa: 60,
+          spd: 72,
+          spe: 59,
         },
-        anatomy: ['legs', 'hands'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['venomist', 'medic', 'hexer'],
+        talentPaths: ['venomist', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'poxpuff-family-grit',
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -416,45 +416,45 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'venom-deluge',
+            moveId: 'acid-maw',
           },
           {
             level: 322,
-            moveId: 'tectonic-crush',
+            moveId: 'venom-deluge',
           },
           {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 430,
             moveId: 'core-eruption',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
           'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'sweep-kick',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
@@ -462,24 +462,24 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'fault-line',
+          'ambush-maul',
           'bedrock-pulse',
           'crushing-hug',
-          'iron-stance',
+          'goad',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
+          'acid-maw',
           'venom-deluge',
-          'tectonic-crush',
+          'grim-reckoning',
           'titan-press',
-          'vanguard-smash',
-          'grand-clamour',
           'core-eruption',
-          'second-wind',
+          'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'powder'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
           {
             to: 'poxspire',
@@ -498,17 +498,17 @@ export const FAMILY = defineFamily(
         name: 'Poxspire',
         types: ['poison'],
         base: {
-          hp: 88,
-          atk: 87,
-          def: 92,
-          spa: 85,
-          spd: 94,
-          spe: 77,
+          hp: 94,
+          atk: 113,
+          def: 87,
+          spa: 73,
+          spd: 88,
+          spe: 68,
         },
-        anatomy: ['legs', 'hands'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['venomist', 'medic', 'hexer'],
+        talentPaths: ['venomist', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'poxpuff-family-grit',
@@ -518,7 +518,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -649,45 +649,45 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'venom-deluge',
+            moveId: 'acid-maw',
           },
           {
             level: 322,
-            moveId: 'tectonic-crush',
+            moveId: 'venom-deluge',
           },
           {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 430,
             moveId: 'core-eruption',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
           'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'sweep-kick',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
@@ -695,24 +695,24 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'fault-line',
+          'ambush-maul',
           'bedrock-pulse',
           'crushing-hug',
-          'iron-stance',
+          'goad',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
+          'acid-maw',
           'venom-deluge',
-          'tectonic-crush',
+          'grim-reckoning',
           'titan-press',
-          'vanguard-smash',
-          'grand-clamour',
           'core-eruption',
-          'second-wind',
+          'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'powder'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -720,21 +720,21 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'poxpuff',
-        habitats: ['dry grass of the rain-shadow islands', 'damp hollows under fallen Astra stone'],
+        habitats: ['dry grass of the rain-shadow islands', 'burrows under fallen Astra stone'],
         climates: ['arid'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'poxbellow',
-        habitats: ['dry grass of the rain-shadow islands', 'damp hollows under fallen Astra stone'],
+        habitats: ['dry grass of the rain-shadow islands', 'burrows under fallen Astra stone'],
         climates: ['arid'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'poxspire',
-        habitats: ['dry grass of the rain-shadow islands', 'damp hollows under fallen Astra stone'],
+        habitats: ['dry grass of the rain-shadow islands', 'burrows under fallen Astra stone'],
         climates: ['arid'],
-        underground: false,
+        underground: true,
       },
     ],
   },
@@ -743,8 +743,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   poxpuff:
-    'A walking puffball of the rain-shadow islands that bursts violet spore clouds onto the wind; it bloats into a bellows and finally splits its skin into an earthstar spire.',
-  poxbellow: 'The cap bloats into a wide bellows with pleated folds.',
+    'A spotted skunk of the rain-shadow islands: a black coat broken into cream stripes and spots and a plume tail tipped violet with musk. It warns before it sprays: tail up as a kit, a stamping fanned display, and finally the famous handstand with the plume arched overhead in a musk cloud.',
+  poxbellow: 'A longer, lower body with the head dropped and one forepaw raised to stamp.',
   poxspire:
-    'The outer skin splits into star rays that curl down around a tall spire-shaped spore sac. On the rain-shadow islands the first raindrop of the year sets every Poxpuff puffing, and the violet haze drifts out over the shelf for days.',
+    'The handstand: up on its forepaws with the body vertical, hind legs splayed in the air and the huge plume arched overhead towards the foe, breathing out a violet musk cloud. On the rain-shadow islands a Poxspire standing on its hands is the last warning anyone gets; shepherds teach their dogs to turn at the stamp.',
 };
