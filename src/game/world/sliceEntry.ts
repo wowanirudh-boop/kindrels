@@ -3,13 +3,15 @@
  * the Tidewater areas, with T16's world systems. `?scene=slice`, with optional
  * `&area=<id>&x=<n>&y=<n>` (start elsewhere; a Tidewater start books the expedition first),
  * `&seed=<n>`, `&hour=<0-23>`, `&day=<n>`, `&items=<id,id>` (items to start with) and
- * `&quiet=1` (no wild encounters, for walking tests and screenshots).
+ * `&quiet=1` (the Hush Charm on: no wild encounters, for walking tests and screenshots).
  *
  * Saves are in memory and battles go to the fake launcher until the save flow and the battle
  * scene are wired into the world. Loaded on demand by main.ts, so it stays out of the main chunk.
  */
 import type Phaser from 'phaser';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
+import { REGION_EXCAVATION } from '../../../content/items/excavation';
+import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
@@ -17,7 +19,7 @@ import type { AreaId, ItemId } from '../../contracts/ids';
 import type { FlagState, WorldState } from '../../contracts/world';
 import { createRng } from '../../engine/rng';
 import { initialWorldState, startExpedition } from '../../engine/world/travel';
-import { capabilitiesFrom } from '../../engine/world/traversal';
+import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
 import { contentAreaSources } from './areas';
 import { AreaCache } from './sim/areaCache';
 import { createKitUi } from './systems/kitUi';
@@ -31,8 +33,8 @@ export const SLICE_SCENE_FLAG = 'slice';
 export const SLICE_START_AREA = 'campus';
 /** How long a fake battle lasts in the slice (ms). */
 export const SLICE_BATTLE_MS = 600;
-/** Stands in for the Hush Charm with `&quiet=1` (the item is the items track's). */
-const QUIET_ITEM = 'slice-quiet' as ItemId;
+/** `&quiet=1` switches on the Hush Charm (encounter rate 0). */
+const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
 
 /** A read-only window hook for the slice's browser checks. */
 export interface SliceTestApi {
@@ -75,7 +77,10 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
   const world = memoryHandle<WorldState>(world0);
   const inventory = memoryInventory((params.get('items') ?? '').split(',').filter(Boolean));
   const quiet = params.get('quiet') === '1';
-  if (quiet) (inventory.active() as Set<ItemId>).add(QUIET_ITEM);
+  if (quiet) {
+    inventory.add(HUSH_CHARM, 1);
+    (inventory.active() as Set<ItemId>).add(HUSH_CHARM);
+  }
   const travelItems = TIDEWATER_REGION.travelItems;
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
 
@@ -106,7 +111,8 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
         habitats: TIDEWATER_HABITATS,
         triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS],
         travelItems,
-        hushCharmId: QUIET_ITEM,
+        hushCharmId: HUSH_CHARM,
+        digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
       });
       installWorldSystemsTestApi(systems, launcher.requests);
       return systems;

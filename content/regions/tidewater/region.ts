@@ -52,8 +52,17 @@ export const TIDEWATER_REGION: RegionDef = {
 };
 
 /**
- * The validator codes the slice may fail: the full-region six-climate rule (a missing
- * climate, a climate without a habitat). The type-diversity rules (`checkDiversity`) are not
- * run on the slice either: twelve stand-in forms cannot meet them.
+ * The validator codes the slice may fail: the full-region six-climate rule (a missing climate,
+ * a climate without a habitat) and the type-diversity rules (`too-few-wild-types`,
+ * `too-few-early-types`, `type-over-share`), which twelve stand-in forms cannot meet. The
+ * diversity codes join `validateRegion` with the contract batch I2; they are listed now so the
+ * slice keeps passing when it lands. Plain strings: content cannot import the engine's
+ * `ValidationCode`.
  */
-export const TIDEWATER_SLICE_SKIP = ['missing-climate', 'climate-no-habitat'] as const;
+export const TIDEWATER_SLICE_SKIP: readonly string[] = [
+  'missing-climate',
+  'climate-no-habitat',
+  'too-few-wild-types',
+  'too-few-early-types',
+  'type-over-share',
+];

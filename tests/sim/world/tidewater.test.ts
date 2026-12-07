@@ -33,6 +33,7 @@ import {
   checkReachability,
   type FormFacts,
   floodFill,
+  type ValidationCode,
   validateRegion,
 } from '../../../src/engine/world/validate';
 
@@ -86,10 +87,11 @@ describe('the Tidewater slice areas', () => {
       habitats: TIDEWATER_HABITATS,
       catalog: TIDEWATER_STAND_IN_CATALOG,
       forms: FORMS,
-      skip: TIDEWATER_SLICE_SKIP,
+      skip: TIDEWATER_SLICE_SKIP as readonly ValidationCode[],
     });
     expect(issues).toEqual([]);
-    // What is skipped is only the four climates the slice does not build yet.
+    // What is skipped is only the four climates the slice does not build yet (and, once I2
+    // lands, the diversity rules).
     const skipped = validateRegion({
       region: TIDEWATER_REGION,
       areas: AREAS,
@@ -97,7 +99,9 @@ describe('the Tidewater slice areas', () => {
       catalog: TIDEWATER_STAND_IN_CATALOG,
       forms: FORMS,
     });
-    expect(skipped.map((i) => i.message).sort()).toEqual(
+    const climate = skipped.filter((i) => i.code === 'missing-climate' || i.code === 'climate-no-habitat');
+    expect(skipped.every((i) => TIDEWATER_SLICE_SKIP.includes(i.code))).toBe(true);
+    expect(climate.map((i) => i.message).sort()).toEqual(
       [
         'no arid area, nor 600 walkable tiles of arid zones',
         'no arid habitat',
