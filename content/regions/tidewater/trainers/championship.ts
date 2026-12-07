@@ -229,7 +229,7 @@ export const TIDEWATER_CHAMPIONSHIP = {
 export const TIDEWATER_ROSTER_FAMILIES: readonly FamilyId[] = (
   [
     'boughkin',
-    'bindlebug',
+    'bilgewig',
     'brazflit',
     'bullfry',
     'bowreed',

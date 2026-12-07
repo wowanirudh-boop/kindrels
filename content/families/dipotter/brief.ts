@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dipotter'),
-  version: 1,
+  version: 2,
   concept:
     'A glacier-lake seal-otter: an otter head and tail on a sleek seal body, dense blue fur, clawed webbed forepaws; it grows a pale ice-blue blaze, then a thick ruff of wet fur.',
   inspiration: [
@@ -34,7 +34,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['water'],
-      change: 'base: a small round pup with a big head and stubby webbed paws',
+      change: 'base: a small, round, chubby pup with a big head, propped on stubby clawed webbed paws',
       anatomy: ['fins', 'jaws', 'tail', 'claws'],
     },
     {
@@ -45,7 +45,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'a long sleek swimmer with the chest raised; adds a pale ice-blue chest blaze',
+      change:
+        'stands upright on its hind feet like a sentinel, propped on its long tail, forepaws held up; adds a pale ice-blue chest blaze',
       anatomy: ['fins', 'jaws', 'tail', 'claws'],
     },
     {
@@ -56,7 +57,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['water'],
-      change: 'big and powerful, head held high; the blaze grows into a thick ruff of wet ice-blue fur',
+      change:
+        'huge and heavy, lying in wait with its head up over its forepaws; its humped back is crusted with dark moraine stones and the blaze grows into a thick ruff of wet ice-blue fur',
       anatomy: ['fins', 'jaws', 'tail', 'claws'],
     },
   ],

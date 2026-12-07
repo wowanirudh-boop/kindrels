@@ -74,6 +74,7 @@ import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
 import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
+import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
@@ -126,6 +127,8 @@ export const SLICE_SLICES = [
   STORY_SLICE,
   // Track I6: the regional championships' machine state (T19; additive, old saves load empty).
   CHAMPIONSHIP_SLICE,
+  // Track I7's rivals (T19's slice; additive, old saves load with no rivals).
+  RIVALS_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
@@ -301,13 +304,15 @@ export class SliceGame {
     this.flags.set(f as FlagState);
   }
 
-  private nextBattleSeed(): number {
+  /** The next battle's seed (the battle counter advances; public for I7's endgame battles). */
+  nextBattleSeed(): number {
     const n = Number(this.flags.get()[BATTLE_COUNTER as never] ?? 0) + 1;
     this.setFlag(BATTLE_COUNTER, n);
     return combine32(this.save.seed, n) >>> 0;
   }
 
-  private mintUid(label: string): KindrelUid {
+  /** A fresh Kindrel uid, fixed by the save seed and `label` (public for I7's endgame). */
+  mintUid(label: string): KindrelUid {
     const taken = new Set<string>([...this.party(), ...this.stored()].map((k) => k.uid));
     return mintKindrelUid(createRng(combine32(this.save.seed, fnv1a32(label))).fork('uid'), taken);
   }

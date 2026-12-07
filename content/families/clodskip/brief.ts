@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('clodskip'),
-  version: 1,
+  version: 2,
   concept:
     'A mudskipper of the tidal flats that props itself up on its pectoral fins, raises a tall spotted dorsal fin, and finally carries little mud volcanoes on its back.',
   inspiration: [

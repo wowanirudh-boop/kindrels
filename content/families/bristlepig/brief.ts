@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('bristlepig'),
-  version: 1,
+  version: 2,
   concept:
     'A delta forest pig that swims from island to island; its upper tusks grow up through the top of its snout and curl back towards its brow, and a bristly crest rises along its back.',
   inspiration: [
@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'a dark bristle crest along the spine',
     'a long snout ending in a pink disc nose',
-    'dark cloven trotters on short thick legs',
+    'dark cloven trotters',
   ],
   eyes: 'small and bright, two, set high behind the snout; the piglet has round eyes, the boar stern ones',
   stages: [
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'base: a round piglet with a short bristle crest and two small tusk curls just breaking through the snout',
+        'base: a round, pale-striped piglet on short stubby legs, standing alert with its snout raised; a low soft bristle crest, a curly tail and two small tusk curls just breaking through the snout',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'a heavy humped boar; the stripes fade and the crest stands tall; the upper tusks curl right back to the brow; adds a lower tusk pair sweeping up from the jaw',
+        'a long-legged boar caught mid-charge: head lowered, a high shoulder hump sloping to the rump, a tall swept-back bristle mane from nape to mid-back and the tail raised stiff; the stripes fade, the upper tusks curl right back over the brow and a lower pair sweeps up from the jaw',
       anatomy: ['legs', 'jaws', 'tail'],
     },
   ],

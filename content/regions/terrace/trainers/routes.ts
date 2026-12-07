@@ -87,7 +87,7 @@ const ROWS: readonly RouteRow[] = [
     area: 'barley-terraces',
     at: [45, 15, 'left'],
     rel: [100, 120],
-    team: ['fodderpip', 'dormorel'],
+    team: ['fodderpip', 'drumspade'],
     aiProfile: 'comboSpecialist',
     doubles: true,
     intro: 'Two of us, two of them. Keep up!',

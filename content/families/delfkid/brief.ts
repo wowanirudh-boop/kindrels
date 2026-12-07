@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('delfkid'),
-  version: 1,
+  version: 2,
   concept:
     'A cliff ibex whose horns grow as ridged stone, ring upon ring of strata, and whose hooves are knapped flint; it climbs the sheer walls above the terraces.',
   inspiration: [
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'base: a leggy kid with a big head and two short ringed stone horn stubs, one forehoof raised mid-skip',
+        'base: a frisky big-headed kid with two tiny ringed stone horn nubs, bucking in play: forehooves planted, rump and hind legs kicked up behind',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {
@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['rock'],
-      change: 'a lean buck standing tall, head high; the horns grow into long arcs with more strata rings',
+      change:
+        'a lean buck rearing up on its hind legs with its forehooves tucked, head high; the horns grow into long swept-back arcs with more strata rings',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {
@@ -61,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'enormous scimitar stone horns sweeping back over the body; adds a dark chin beard; stands with its forehooves up on a crag',
+        'a heavy climber perched on a crag with all four hooves gathered on its top; enormous thick scimitar stone horns sweep back over the body; adds a long dark chin beard and a shaggy throat and belly fringe',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],
