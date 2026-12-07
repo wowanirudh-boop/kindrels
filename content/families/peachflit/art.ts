@@ -39,6 +39,8 @@ function wing(sh: XY, wr: XY, tips: [XY, XY, XY], flank: XY, depth: number, arm:
     return `${r(mx + (cx - mx) * d)} ${r(my + (cy - my) * d)}`;
   };
   const [t0, t1, t2] = tips;
+  /** A point 88% of the way from a to b, so finger bones stop inside the membrane edge. */
+  const in88 = (a: XY, b: XY, f = 0.88): XY => [r(a[0] + (b[0] - a[0]) * f), r(a[1] + (b[1] - a[1]) * f)];
   const P = (p: XY) => `${p[0]} ${p[1]}`;
   const dir = wr[0] >= sh[0] ? 1 : -1;
   return [
@@ -46,9 +48,9 @@ function wing(sh: XY, wr: XY, tips: [XY, XY, XY], flank: XY, depth: number, arm:
       'second',
       `M${P(sh)}L${P(wr)}Q${ctl(wr, t0, -bow)} ${P(t0)}Q${ctl(t0, t1, depth)} ${P(t1)}Q${ctl(t1, t2, depth)} ${P(t2)}Q${ctl(t2, flank, depth)} ${P(flank)}Z`,
     ),
-    lw(`M${P(wr)}Q${ctl(wr, t0, -bow * 0.8)} ${P(t0)}`, 1),
-    lw(`M${P(wr)}L${P(t1)}`, 1),
-    lw(`M${P(wr)}L${P(t2)}`, 1),
+    lw(`M${P(wr)}Q${ctl(wr, t0, -bow * 0.8)} ${P(in88(wr, t0, 0.9))}`, 1),
+    lw(`M${P(wr)}L${P(in88(wr, t1))}`, 1),
+    lw(`M${P(wr)}L${P(in88(wr, t2))}`, 1),
     ca('base', sh[0], sh[1], wr[0], wr[1], arm, arm * 0.75),
     ...claws('extra', [[wr[0], wr[1] - 4]], 14, dir === 1 ? -70 : -110, dir === 1 ? -0.3 : 0.3),
   ];

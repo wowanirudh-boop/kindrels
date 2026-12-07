@@ -1,7 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
   el,
   feathers,
@@ -16,25 +15,13 @@ import {
   provenance,
   px,
   sub,
+  tuft,
 } from '../../art/plans/kit';
 
 const family = 'pewtalon';
 /** Steel grey-blue plumage, white chest, brass crest ring and talons, dark slate band and beak. */
 const palette = { base: '#8C9BAA', second: '#ECEFF2', accent: '#C9A040', extra: '#36404E' };
 const r = Math.round;
-
-/** An ellipse as four cubic arcs (clockwise, or anticlockwise for a hole). */
-function oval(cx: number, cy: number, rx: number, ry: number, ccw = false) {
-  const k = 0.5523;
-  const s = ccw ? -1 : 1;
-  const P = (x: number, y: number) => `${r(cx + x)} ${r(cy + y)}`;
-  return (
-    `M${P(rx, 0)}C${P(rx, s * ry * k)} ${P(rx * k, s * ry)} ${P(0, s * ry)}` +
-    `C${P(-rx * k, s * ry)} ${P(-rx, s * ry * k)} ${P(-rx, 0)}` +
-    `C${P(-rx, -s * ry * k)} ${P(-rx * k, -s * ry)} ${P(0, -s * ry)}` +
-    `C${P(rx * k, -s * ry)} ${P(rx, -s * ry * k)} ${P(rx, 0)}Z`
-  );
-}
 
 /**
  * A steel blade feather from (x0, y0) to (x1, y1), `w` wide: straight edges, a square root and a
@@ -103,15 +90,18 @@ const pewtalon = form({
       ...blade(-50, -192, -134, -176, 18),
       ...blade(-40, -180, -118, -142, 18),
     ),
-    // The brass pulley-ring crest behind the head.
+    // The double crest: two sprays of bevelled steel blade feathers, each ringed in brass at its base.
     px(
       'crest',
       'crest',
       2,
       { surface: 'metal', role: 'feature' },
-      pa('accent', `${oval(12, -238, 32, 32)}${oval(12, -238, 17, 17, true)}`),
-      lw('M-14 -254L-4 -246', 0.7),
-      lw('M38 -254L28 -246', 0.7),
+      ...blade(10, -222, -30, -250, 16),
+      ...blade(14, -228, -16, -268, 16),
+      ...blade(30, -232, 18, -280, 16),
+      ...blade(36, -234, 46, -276, 15),
+      sub(el('accent', 12, -230, 13, 9, -40), 0.5),
+      sub(el('accent', 33, -240, 13, 9, -80), 0.5),
     ),
     pc('legsF', 'legFF', 3, ...grapnel(-18, -46)),
     px(
@@ -154,31 +144,41 @@ const pewtalon = form({
       'head',
       7,
       { surface: 'fur' },
-      ci('base', 36, -198, 32),
-      sub(lf('base', 14, -206, -10, -226, 18, 4), 0.45),
-      pa('extra', 'M58 -210C82 -214 96 -198 94 -176C90 -168 82 -170 80 -178C76 -188 68 -190 58 -188Z'),
-      lw('M62 -198L86 -196', 0.7),
-      lw('M20 -206Q40 -214 62 -208', 0.8),
-      lw('M30 -180Q44 -172 60 -178', 0.7),
+      el('base', 36, -200, 36, 32, -6),
+      sub(tuft('base', [10, -186], [-6, -168], 3, 26), 0.45),
+      // A heavy brow ridge, sloping down towards the beak.
+      sub(po('base', 22, -222, 50, -226, 70, -214, 70, -206, 46, -212, 24, -212), 0.5),
+      // The hooked raptor beak with a brass cere.
+      pa(
+        'extra',
+        'M62 -214C94 -222 120 -202 118 -166C116 -152 106 -150 102 -160C100 -172 92 -178 82 -178L62 -180Z',
+      ),
+      sub(po('extra', 64, -182, 96, -176, 90, -162, 66, -166), 0.5),
+      sub(
+        pa('accent', 'M56 -214C64 -220 72 -218 76 -212C74 -200 72 -190 74 -180C68 -176 60 -178 56 -182Z'),
+        0.5,
+      ),
+      lw('M80 -204Q86 -200 90 -202', 0.8),
+      lw('M66 -180L96 -177', 0.7),
     ),
   ],
   eyes: {
-    style: 'stern',
+    style: 'keen',
     at: [
-      [38, -198],
-      [54, -199],
+      [40, -200],
+      [58, -201],
     ],
-    size: 22,
+    size: 23,
     iris: 'accent',
   },
   head: [36, -198],
-  mouth: [90, -180],
+  mouth: [112, -162],
   center: [-6, -118],
   k: 0.86,
   dx: 8,
   motion: motion('bob', 'swoop', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'one wing raised in a fan of bevelled steel blades, under a brass pulley-ring crest',
+  hook: 'one wing raised in a fan of bevelled steel blades, a double crest of steel blade feathers ringed in brass',
 });
 
 export default {

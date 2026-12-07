@@ -77,8 +77,8 @@ function samara(root: XY, tip: XY, w: number, bend: number, seed: number) {
     const t = 0.2 + i * 0.16;
     const sx = root[0] + ux * len * t * 0.55 - nx * w * 0.15;
     const sy = root[1] + uy * len * t * 0.55 - ny * w * 0.15;
-    const ex = root[0] + ux * len * (t + 0.28) + nx * w * 0.18;
-    const ey = root[1] + uy * len * (t + 0.28) + ny * w * 0.18;
+    const ex = root[0] + ux * len * (t + 0.2) + nx * w * 0.18;
+    const ey = root[1] + uy * len * (t + 0.2) + ny * w * 0.18;
     out.push(
       lw(
         `M${r1(sx)} ${r1(sy)}Q${r1((sx + ex) / 2 + nx * 6)} ${r1((sy + ey) / 2 + ny * 6)} ${r1(ex)} ${r1(ey)}`,

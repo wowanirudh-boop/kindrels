@@ -51,7 +51,13 @@ const cloud = (x: number, y: number, w: number, h: number) => [
  * A stilt leg: a woolly upper leg, a bare taupe shank, wool feathering over the fetlock and a
  * split (two-toed) hoof.
  */
-const stilt = (hip: [number, number], knee: [number, number], foot: [number, number], r: number, seam = true) => {
+const stilt = (
+  hip: [number, number],
+  knee: [number, number],
+  foot: [number, number],
+  r: number,
+  seam = true,
+) => {
   const out = [
     ca('base', hip[0], hip[1], knee[0], knee[1], r + 3, r + 1),
     ca('second', knee[0], knee[1], foot[0], -26, r, r - 1),
@@ -86,14 +92,28 @@ const plodavan = form({
       sub(tuft('base', [-130, -122], [-142, -88], 4, 30), 0.45),
     ),
     // A trailing mist wisp behind the clouds.
-    pc('mist', 'crest', 2, lf('extra', -110, -182, -170, -172, 22, -6), lf('extra', -116, -166, -156, -152, 16, 4)),
+    pc(
+      'mist',
+      'crest',
+      2,
+      lf('extra', -110, -182, -170, -172, 22, -6),
+      lf('extra', -116, -166, -156, -152, 16, 4),
+    ),
     px(
       'body',
       'body',
       3,
       fur,
       pa('base', wool('C-134 -158 -104 -176 -50 -176C0 -176 34 -166 50 -136L50 -108', -124, 50, -108, 7)),
-      pa('base', tube([[28, -140, 26], [46, -192, 19], [60, -244, 16], [72, -270, 15]])),
+      pa(
+        'base',
+        tube([
+          [28, -140, 26],
+          [46, -192, 19],
+          [60, -244, 16],
+          [72, -270, 15],
+        ]),
+      ),
       sub(tuft('base', [44, -214], [30, -224], 3, 40), 0.45),
       lw('M-104 -142Q-94 -150 -84 -142', 0.7),
       lw('M-70 -132Q-60 -140 -50 -132', 0.7),
