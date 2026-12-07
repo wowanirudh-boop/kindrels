@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 51,
           spe: 39,
         },
-        anatomy: ['jaws', 'shell', 'noLegs'],
+        anatomy: ['shell', 'tentacles'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'mindweaver', 'bulwark'],
@@ -246,7 +246,7 @@ export const FAMILY = defineFamily(
           'zenith-radiance',
           'titan-press',
         ],
-        teachable: ['beam', 'bite', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'sound', 'terrain'],
+        teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [
           {
             to: 'cogchamber',
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
           spd: 69,
           spe: 53,
         },
-        anatomy: ['jaws', 'shell', 'noLegs'],
+        anatomy: ['shell', 'tentacles'],
         captureResistance: 50,
         xpYield: 1,
         talentPaths: ['stormcaller', 'mindweaver', 'bulwark'],
@@ -479,7 +479,7 @@ export const FAMILY = defineFamily(
           'zenith-radiance',
           'titan-press',
         ],
-        teachable: ['beam', 'bite', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'sound', 'terrain'],
+        teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [
           {
             to: 'cogsage',
@@ -505,7 +505,7 @@ export const FAMILY = defineFamily(
           spd: 85,
           spe: 65,
         },
-        anatomy: ['jaws', 'shell', 'noLegs'],
+        anatomy: ['shell', 'tentacles'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'mindweaver', 'bulwark'],
@@ -712,7 +712,7 @@ export const FAMILY = defineFamily(
           'zenith-radiance',
           'titan-press',
         ],
-        teachable: ['beam', 'bite', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'sound', 'terrain'],
+        teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -723,7 +723,7 @@ export const FAMILY = defineFamily(
         habitats: [
           'flooded catacombs',
           'deep channels at the delta mouth',
-          'the dune belt (in dried-out pools, dormant)',
+          'the dune belt (as fossil shells)',
         ],
         climates: ['arid'],
         underground: true,
@@ -733,7 +733,7 @@ export const FAMILY = defineFamily(
         habitats: [
           'flooded catacombs',
           'deep channels at the delta mouth',
-          'the dune belt (in dried-out pools, dormant)',
+          'the dune belt (as fossil shells)',
         ],
         climates: ['arid'],
         underground: true,
@@ -743,7 +743,7 @@ export const FAMILY = defineFamily(
         habitats: [
           'flooded catacombs',
           'deep channels at the delta mouth',
-          'the dune belt (in dried-out pools, dormant)',
+          'the dune belt (as fossil shells)',
         ],
         climates: ['arid'],
         underground: true,

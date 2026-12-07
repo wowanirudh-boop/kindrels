@@ -509,7 +509,7 @@ export const FAMILY = defineFamily(
           spd: 72,
           spe: 81,
         },
-        anatomy: ['legs', 'jaws', 'horns'],
+        anatomy: ['legs', 'jaws', 'horns', 'hands'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['ironfist', 'skydancer', 'bruiser'],
@@ -621,7 +621,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'grapple-throw',
           },
           {
             level: 158,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'horncrest-charge',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -700,9 +700,9 @@ export const FAMILY = defineFamily(
           'crushing-hug',
           'ancestral-blast',
           'husk-breaker',
-          'guard-breaker',
+          'grapple-throw',
           'canopy-beam',
-          'horncrest-charge',
+          'guard-breaker',
           'hoard-guard',
           'bracing-stance',
           'mountain-breaker',

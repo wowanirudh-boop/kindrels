@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'spark-arc',
           },
           {
             level: 42,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'favouring-wind',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
-            moveId: 'rain-chant',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'arc-lance',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'storm-call',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'umbral-wave',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
-            moveId: 'tempest-arc',
-          },
-          {
-            level: 430,
             moveId: 'maelstrom-crush',
           },
           {
+            level: 430,
+            moveId: 'tempest-arc',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'shoulder-bump',
           'spray-shot',
           'buffeting-wind',
-          'snap-jab',
+          'sly-nip',
           'undertow',
           'whistling-wind',
           'hold-fast',
-          'inner-force',
+          'spark-arc',
           'current-ram',
           'gale-slice',
           'steady-breath',
+          'gloom-pulse',
           'favouring-wind',
-          'rising-knee',
-          'rain-chant',
+          'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'arc-lance',
+          'storm-call',
           'vortex-lance',
           'talon-dive',
-          'storm-call',
+          'arc-lance',
           'gale-call',
-          'all-in-rush',
-          'tidal-mend',
-          'mountain-breaker',
+          'bracing-stance',
           'riptide-rush',
+          'umbral-wave',
+          'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
           'jetstream-burst',
-          'spirit-cannon',
-          'tempest-arc',
+          'midnight-requiem',
           'maelstrom-crush',
-          'bracing-stance',
+          'tempest-arc',
+          'titan-press',
         ],
         teachable: [
           'beam',

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/gnashnip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gnashnip:
-    'A hairy sun-spider of the dunes that hunts at a sprint, holding a huge pair of pincer jaws out in front like shears.',
+    'A hairy sun-spider of the dunes that hunts at a sprint: a big domed head with a huge two-part jaw thrust forward, leg-like palps raised ahead with pale sticky pads, and eight long legs fanned out from one thorax.',
   gnashfang:
-    'Rears up in a threat pose with a front leg and both pedipalps raised. Caravan drivers say a Gnashnip can outrun a camel for the length of one dune, and then has to rest in its shadow.',
+    'Rears the front half high on its hind legs, palps flung up and a front leg lifted. Caravan drivers say a Gnashnip can outrun a camel for the length of one dune, and then has to rest in its shadow.',
 };

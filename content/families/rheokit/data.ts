@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 38,
           spe: 63,
         },
-        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'skydancer', 'bruiser'],
@@ -246,7 +246,7 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'kiln-crash',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
             to: 'rheowyrm',
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
           spd: 53,
           spe: 88,
         },
-        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 50,
         xpYield: 1,
         talentPaths: ['stormcaller', 'skydancer', 'bruiser'],
@@ -479,7 +479,7 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'kiln-crash',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
             to: 'rheostorm',
@@ -515,7 +515,7 @@ export const FAMILY = defineFamily(
           spd: 64,
           spe: 107,
         },
-        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'skydancer', 'bruiser'],
@@ -722,7 +722,7 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'kiln-crash',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -742,7 +742,7 @@ export const FAMILY = defineFamily(
           spd: 66,
           spe: 98,
         },
-        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['flamekeeper', 'bruiser', 'predator'],
@@ -949,7 +949,7 @@ export const FAMILY = defineFamily(
           'tyrant-crush',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -958,9 +958,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheokit',
         habitats: [
-          'storm-swollen rivers under the gondola lines',
-          'mooring posts and river docks',
-          'estuary channels in storm season',
+          'storm ledges above the gondola masts',
+          'thundercloud islands',
+          'sea cliffs in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -968,9 +968,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheowyrm',
         habitats: [
-          'storm-swollen rivers under the gondola lines',
-          'mooring posts and river docks',
-          'estuary channels in storm season',
+          'storm ledges above the gondola masts',
+          'thundercloud islands',
+          'sea cliffs in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -978,9 +978,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheostorm',
         habitats: [
-          'storm-swollen rivers under the gondola lines',
-          'mooring posts and river docks',
-          'estuary channels in storm season',
+          'storm ledges above the gondola masts',
+          'thundercloud islands',
+          'sea cliffs in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -988,9 +988,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheoblaze',
         habitats: [
-          'storm-swollen rivers under the gondola lines',
-          'mooring posts and river docks',
-          'estuary channels in storm season',
+          'storm ledges above the gondola masts',
+          'thundercloud islands',
+          'sea cliffs in storm season',
         ],
         climates: ['coast'],
         underground: false,

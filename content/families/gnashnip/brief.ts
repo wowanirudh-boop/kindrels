@@ -3,32 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('gnashnip'),
-  version: 1,
+  version: 2,
   concept:
-    'A hairy sun-spider of the dunes that hunts at a sprint, holding a huge pair of pincer jaws out in front like shears.',
+    'A hairy sun-spider of the dunes that hunts at a sprint: a big domed head with a huge two-part jaw thrust forward, leg-like palps raised ahead with pale sticky pads, and eight long legs fanned out from one thorax.',
   inspiration: [
-    'sun-spiders (solifuges): huge chelicerae, leg-like pedipalps with sticky tips, a segmented abdomen',
+    'sun-spiders (solifuges): huge two-part chelicerae, leg-like pedipalps with adhesive tips held up while running, a hairy segmented abdomen',
     'sheep shears and tin snips',
     'desert sprinters that dash between patches of shade',
   ],
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['Starwell dune sea', 'slot canyons', 'sun-clock pillar shade'],
   plan: 'arachnid',
-  motion: 'Gnashnip breathes low and pounces; Gnashfang rears in threat and lunges',
+  motion: 'Gnashnip breathes low and pounces; Gnashfang rears in threat and lunges jaws first',
   typeLogic:
-    'Bug: an arachnid with a banded, segmented abdomen and paired jointed legs. The bug-green accent sits only on its eyes and the sticky pads of its pedipalps.',
-  palette: { base: '#E0622A', second: '#3B2620', accent: '#7FBF3A', extra: '#F3E3C2' },
+    'Bug: an arachnid with a banded, segmented hairy abdomen and paired jointed legs. The pale lime accent sits only on the sticky pads of its palps.',
+  palette: { base: '#E0622A', second: '#3B2620', accent: '#C6E070', extra: '#F3E3C2' },
   typeCueSlot: 'accent',
   shapeCues: {
     bug: 'a banded segmented abdomen, paired jointed legs with dark joints, pincer jaws',
   },
-  hook: 'a huge pair of pincer jaws held forward, umber-tipped with cream teeth; they cross like shears on the final',
+  hook: 'a huge two-part jaw thrust forward from the head, umber fingers with cream teeth; on the final the jaws gape and cross like shears',
   anchors: [
     'bright terracotta body with umber abdomen bands',
-    'long leg-like pedipalps with green sticky tips',
-    'a dark eye mound with two small bead eyes',
+    'a big domed head with a dark eye mound and two forward jaws with umber fingers',
+    'long leg-like palps raised ahead with pale lime pads',
+    'eight long legs fanned out from one thorax, with cream bands',
   ],
-  eyes: 'two small bead eyes with green irises on a dark eye mound; keen lids on the final',
+  eyes: 'two bead eyes on a dark eye mound atop the head; keen on the final',
   stages: [
     {
       formId: formId('gnashnip'),
@@ -38,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'base: a hairy sun-spider with a plated head and dark eye mound, pincer jaws gaping forward and jointed legs with small bristle tufts arching high',
+        'base: a low sprint, legs fanned wide from one thorax, the big jaw thrust forward and both palps raised ahead',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -50,13 +51,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'rears up in a threat pose with a front leg and both pedipalps raised; the jaws grow enormous and cross like shears (the new feature: the scissoring cross)',
+        'rears the front half high on its hind legs, palps flung up and a front leg lifted; the jaws grow enormous, gape wide and cross like shears (posture change)',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
   lookAlikeWatch: [
     'Not a true spider: no spinnerets, no web, no fangs under the face; the jaws point forward.',
-    'Not a scorpion: no tail, no stinger, no claws on the arms; the pedipalps are thin feelers.',
+    'Not a scorpion: no tail, no stinger, no claws on the arms; the pedipalps are leg-like feelers with pads.',
     'Archetypes avoided: a red-and-yellow web spider with a face on its back; a purple scorpion with a hooked tail.',
   ],
   nameNotes:

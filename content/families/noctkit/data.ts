@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 48,
           spe: 71,
         },
-        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+        anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'duskstalker', 'bruiser'],
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'rising-knee',
           },
           {
             level: 193,
@@ -229,10 +229,10 @@ export const FAMILY = defineFamily(
           'numbing-pulse',
           'crushing-hug',
           'arc-lance',
-          'grapple-throw',
+          'guard-breaker',
           'storm-call',
           'umbral-wave',
-          'guard-breaker',
+          'rising-knee',
           'charged-field',
           'all-in-rush',
           'dark-scheme',
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
           spd: 69,
           spe: 102,
         },
-        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+        anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'duskstalker', 'bruiser'],
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'rising-knee',
           },
           {
             level: 193,
@@ -462,10 +462,10 @@ export const FAMILY = defineFamily(
           'numbing-pulse',
           'crushing-hug',
           'arc-lance',
-          'grapple-throw',
+          'guard-breaker',
           'storm-call',
           'umbral-wave',
-          'guard-breaker',
+          'rising-knee',
           'charged-field',
           'all-in-rush',
           'dark-scheme',
