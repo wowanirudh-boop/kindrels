@@ -30,7 +30,7 @@ const fur = { surface: 'fur' } as const;
 /** A thin tail lying along the ground behind, with a charcoal tip. */
 const tail = (pts: [number, number, number][], tip: [number, number, number, number]) => [
   pa('base', tube(pts)),
-  sub(lf('second', tip[0], tip[1], tip[2], tip[3], 12, 1), 0.45),
+  sub(lf('second', tip[0], tip[1], tip[2], tip[3], 13, 1), 0.45),
 ];
 
 /** A hind leg: bent haunch, shin and a long charcoal sole with pale claws. */
@@ -200,7 +200,7 @@ const guardvolt = form({
       3,
       {
         belly: { fill: 'extra', depth: 0.14 },
-        marking: { kind: 'bands', fill: 'second', n: 4, size: 0.1, area: [0, 0.3, 0.5, 0.8] },
+        marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.12, angle: 90, area: [0, 0.3, 0.45, 0.8] },
       },
       el('base', -4, -124, 34, 74, 4),
       lw('M10 -156Q20 -150 28 -156', 0.6),
@@ -238,9 +238,8 @@ const guardvolt = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'a tall crackling crest of static-raised fur from crown to shoulders with spark ticks, and a lightning-bolt dark mask',
-  k: 0.86,
+  k: 0.82,
   dx: 12,
-  dy: -2,
 });
 
 export default {

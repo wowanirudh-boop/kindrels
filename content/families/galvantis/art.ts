@@ -69,9 +69,9 @@ function foreleg(dx: number, dy: number, sp = true) {
     ca('base', ...P(26, -148), ...P(48, -120), 8, 7),
     sub(lf('base', ...P(46, -118), ...P(90, -162), 20, -3), 0.45),
     ...claws('second', [P(58, -124), P(68, -134), P(78, -146)], 10, 10, 0.3),
-    sub(ca('second', ...P(88, -160), ...P(98, -190), 5.5, 5), 0.45),
-    zig([P(98, -190), P(88, -204), P(98, -214), P(88, -230)], 13, 10),
-    zig([P(98, -190), P(114, -198), P(110, -212), P(126, -222)], 13, 10),
+    sub(ca('second', ...P(88, -160), ...P(98, -190), 6, 5.6), 0.45),
+    zig([P(98, -190), P(88, -204), P(98, -214), P(88, -230)], 14, 11.5),
+    zig([P(98, -190), P(114, -198), P(110, -212), P(126, -222)], 14, 11.5),
   ];
   if (sp) out.push(spark(...P(88, -236), 10), spark(...P(130, -226), 10));
   return out;
@@ -79,7 +79,7 @@ function foreleg(dx: number, dy: number, sp = true) {
 
 /** A thin walking leg with a high knee and a tarsal hook. */
 const walk = (fill: 'base' | 'second', a: XY, b: XY, c: XY) =>
-  jointLeg(fill, [a, b, c], 6.4, { hook: 'second' });
+  jointLeg(fill, [a, b, c], 7.2, { hook: 'second' });
 
 const galvantis = form({
   id: 'galvantis',
@@ -93,8 +93,8 @@ const galvantis = form({
       'legsF',
       'legBF',
       1,
-      ...walk('second', [-22, -86], [-58, -112], [-84, -4]),
-      ...walk('second', [0, -88], [30, -112], [48, -4]),
+      ...walk('second', [-22, -86], [-54, -128], [-84, -4]),
+      ...walk('second', [0, -88], [26, -126], [48, -4]),
     ),
     pc('armF', 'armF', 2, ...foreleg(-14, 8, false)),
     px(
@@ -121,21 +121,21 @@ const galvantis = form({
       'body',
       4,
       ca('base', -4, -92, 30, -176, 11, 8),
-      sub(lf('second', 6, -120, 28, -168, 11, -2), 0.45),
+      sub(lf('second', 6, -120, 28, -168, 12, -2), 0.45),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...walk('base', [-12, -84], [-44, -108], [-66, -4]),
-      ...walk('base', [6, -86], [40, -108], [62, -4]),
+      ...walk('base', [-12, -84], [-40, -124], [-66, -4]),
+      ...walk('base', [6, -86], [36, -122], [62, -4]),
     ),
     px(
       'head',
       'head',
       6,
       {},
-      ca('second', 34, -202, 4, -234, 5, 5),
+      ca('second', 34, -202, 4, -234, 5.6, 5.6),
       po('base', 10, -198, 76, -206, 48, -162),
       ...claws('second', [[44, -168], [52, -168]], 11, 95, 0.3),
     ),
@@ -156,6 +156,9 @@ const galvantis = form({
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
   hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
+  k: 0.9,
+  dx: -10,
+  dy: -1,
   batch: 'P05',
 });
 
