@@ -20,6 +20,8 @@ interface Iso {
   legs: number;
   face: [number, number, number];
   spikes?: boolean;
+  /** A broad head shield over the face (the grown, unrolled form). */
+  shield?: boolean;
   k: number;
   dx?: number;
   eye: number;
@@ -109,13 +111,13 @@ function iso(o: Iso) {
         [
           [x, y],
           [x + 10, r1(y * 0.4)],
-          [x + 4, -6],
+          [x + 4, -9],
         ],
-        8,
+        10,
         { hook: i === o.legs - 1 ? 'accent' : undefined },
       ),
     );
-    legsF.push(ca('second', x - 12, y - 4, x - 16, -7, 7, 6.5));
+    legsF.push(ca('second', x - 12, y - 4, x - 16, -7, 7.5, 7));
   }
   const tailX = r1(cx - rx * 0.92);
   return form({
@@ -132,8 +134,8 @@ function iso(o: Iso) {
         'tail',
         'tail1',
         1,
-        lf('second', tailX + 10, r1(cy + ry * 0.55), tailX - 16, r1(cy + ry * 0.72), 14, 4),
-        lf('second', tailX + 12, r1(cy + ry * 0.62), tailX - 10, r1(cy + ry * 0.9), 13, 2),
+        lf('second', tailX + 10, r1(cy + ry * 0.55), tailX - 16, r1(cy + ry * 0.72), 15, 4),
+        lf('second', tailX + 12, r1(cy + ry * 0.62), tailX - 10, r1(cy + ry * 0.9), 14, 2),
       ),
       ...(o.spikes
         ? [px('spikes', 'crest', 2, { surface: 'stone', role: 'feature' as const }, ...spikes)]
@@ -146,6 +148,15 @@ function iso(o: Iso) {
         5,
         { surface: 'matte' },
         el('second', fx, fy, fr * 1.1, fr * 0.8, -10),
+        ...(o.shield
+          ? [
+              sub(
+                el('accent', r1(fx - fr * 0.3), r1(fy - fr * 0.62), r1(fr * 1.32), r1(fr * 0.58), -12),
+                0.5,
+              ),
+              sub(el('base', r1(fx - fr * 0.32), r1(fy - fr * 0.7), r1(fr * 1.26), r1(fr * 0.5), -12), 0.5),
+            ]
+          : []),
         sub(el('second', fx + fr * 0.8, fy + fr * 0.4, fr * 0.36, fr * 0.26), 0.45),
         lw(
           `M${r1(fx + fr * 0.5)} ${r1(fy + fr * 0.5)}Q${r1(fx + fr * 0.75)} ${r1(fy + fr * 0.7)} ${r1(fx + fr)} ${r1(fy + fr * 0.5)}`,
@@ -164,7 +175,7 @@ function iso(o: Iso) {
             [fx + fr * 1.1, fy - fr * 1.5],
             [fx + fr * 2.1, fy - fr * 1.2],
           ],
-          7.5,
+          9.6,
         ),
         ...jointLeg(
           'base',
@@ -173,7 +184,7 @@ function iso(o: Iso) {
             [fx + fr * 0.4, fy - fr * 1.9],
             [fx + fr * 1.2, fy - fr * 2.3],
           ],
-          7.5,
+          9.6,
         ),
       ),
     ],
@@ -206,8 +217,8 @@ const vanaroll = iso({
   n: 6,
   legs: 4,
   face: [72, -58, 34],
-  k: 0.92,
-  dx: -10,
+  k: 0.9,
+  dx: -14,
   eye: 26,
   idle: 'bob',
   hook: 'a ball of overlapping gunmetal plates edged in rust-ore, a little face and antennae peeking out under the front',
@@ -216,17 +227,18 @@ const vanaroll = iso({
 const vanbastion = iso({
   id: 'vanbastion',
   cls: 'm',
-  c: [-12, -80, 96, 66],
-  apex: [-8, -24],
-  a0: 168,
-  a1: 354,
+  c: [-20, -92, 100, 80],
+  apex: [-20, -26],
+  a0: 170,
+  a1: 330,
   n: 7,
-  legs: 5,
-  face: [80, -46, 30],
+  legs: 6,
+  face: [92, -44, 34],
   spikes: true,
-  k: 0.83,
+  shield: true,
+  k: 0.74,
   dx: -6,
-  eye: 22,
+  eye: 26,
   idle: 'breathe',
   hook: 'a big walking armoured isopod: rust-edged gunmetal plates with rock spikes, antennae sweeping forward',
 });

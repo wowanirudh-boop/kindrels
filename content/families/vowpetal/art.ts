@@ -102,7 +102,7 @@ function mantis(lobe: number, fold: boolean, extra: ArtPiece[]): ArtPiece[] {
       'head',
       6,
       petal,
-      po('base', 4, -196, 68, -204, 44, -150),
+      po('base', 2, -200, 70, -208, 44, -150),
       sub(po('base', 30, -172, 50, -174, 44, -152), 0.45),
       lw('M36 -186L42 -164', 0.6),
     ),
@@ -132,8 +132,8 @@ const vowpetal = form({
   eyes: {
     style: 'round',
     at: [
-      [12, -196],
-      [60, -202],
+      [16, -185],
+      [58, -190],
     ],
     size: 26,
     iris: 'extra',

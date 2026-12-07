@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'crackling beaded antennae tipped with forked sparks, over a flat body of plates edged in acid yellow',
   anchors: [
-    'acid-green overlapping plates with yellow-edged side lobes',
+    'acid-green flat-topped plates with sharp yellow-edged side spines and dark seams between them',
     'dark olive jointed legs, many pairs',
     'purple pores along the flank',
     'beaded antennae with forked yellow spark tips',
@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'base: a short, low millipede of five flat plates with pointed side lobes, many thin legs, a hard head with mandibles and crackling antennae',
+        'base: a short, low millipede of five flat-topped plates with sharp side spines, thin legs paired under each plate, a hard dark head with forward mandibles and crackling antennae',
       anatomy: ['legs', 'jaws'],
     },
     {

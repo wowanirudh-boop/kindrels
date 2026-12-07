@@ -106,8 +106,8 @@ const wobfin = form({
   eyes: {
     style: 'round',
     at: [
-      [66, -110],
-      [88, -114],
+      [66, -104],
+      [88, -107],
     ],
     size: 25,
     iris: 'accent',

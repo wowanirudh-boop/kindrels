@@ -1,20 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  claws,
-  el,
-  form,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, claws, el, form, lf, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'voltmite';
 /** Acid-green plates edged in electric yellow, dark olive legs, toxic purple venom. */
@@ -116,9 +101,7 @@ function mill(o: Mill) {
       if (i % 2 === 0) legsF.push(ca('second', hip[0], hip[1] - 4, hip[0] + 4, -5.5, 5.3, 5.3));
     } else {
       // Raised front segments hold their legs forward like grasping hooks.
-      legsN.push(
-        ca('second', hip[0], hip[1], hip[0] + 20, hip[1] + 10, 5.4, 5.3),
-      );
+      legsN.push(ca('second', hip[0], hip[1], hip[0] + 20, hip[1] + 10, 5.4, 5.3));
     }
     if (o.spines && i > 0 && i % 2 === 1) {
       const p = L(-rx * 0.3, -ry * 0.75)
@@ -172,7 +155,7 @@ function mill(o: Mill) {
       { surface: 'glossy' },
       el('second', hx, hy, hr * 1.0, hr * 0.8, la * 0.5 - 6),
       // A hard green head shield over the crown, and two forward mandibles.
-      sub(el('base', hx - hr * 0.3, hy - hr * 0.42, hr * 0.72, hr * 0.36, la * 0.5 - 12), 0.5),
+      sub(el('base', hx - hr * 0.22, hy - hr * 0.4, hr * 0.86, hr * 0.44, la * 0.5 - 12), 0.5),
       ...claws(
         'base',
         [
