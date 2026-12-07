@@ -271,7 +271,7 @@ const stone = ([x, y]: XY, r: number) => [
   ),
   lw(`M${r1(x - r * 0.6)} ${r1(y - r * 0.85)}L${r1(x)} ${r1(y)}L${r1(x + r * 0.7)} ${r1(y + r * 0.8)}`, 0.6),
 ];
-const O: XY = [-24, -160];
+const O: XY = [-24, -157];
 
 const holdelver = form({
   id: 'holdelver',
@@ -288,7 +288,7 @@ const holdelver = form({
       { surface: 'stone', role: 'feature' },
       orbit(O, 112, 40, -8, 180, 360),
       ...stone(orb(O, 112, 40, -8, 215), 18),
-      ...stone(orb(O, 112, 40, -8, 285), 16),
+      ...stone(orb(O, 112, 40, -8, 272), 16),
     ),
     pc('legBF', 'legBF', 2, ...hind([-86, -70], [-96, -38], [-92, -16], 16, 13)),
     pc('legFF', 'legFF', 2, ca('base', 50, -80, 58, -32, 15, 12), ...spade(68, -18, 24, 16, 6, 16)),

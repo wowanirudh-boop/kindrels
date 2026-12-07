@@ -118,7 +118,7 @@ const hoarsprig = form({
       lw('M-34 -88L-36 -42', 0.6),
       lw('M-62 -88L-66 -40', 0.6),
       lw('M-86 -96L-110 -56', 0.6),
-      lw('M-100 -116L-138 -102', 0.6),
+      lw('M-100 -116L-126 -106', 0.6),
     ),
     px(
       'wing',
@@ -166,8 +166,8 @@ const hoarsprig = form({
   eyes: {
     style: 'compound',
     at: [
-      [38, -182],
-      [76, -188],
+      [40, -172],
+      [74, -177],
     ],
     size: 22,
     iris: 'accent',
@@ -291,8 +291,8 @@ const hoarscythe = form({
   eyes: {
     style: 'compound',
     at: [
-      [42, -212],
-      [86, -218],
+      [44, -200],
+      [84, -205],
     ],
     size: 25,
     iris: 'accent',

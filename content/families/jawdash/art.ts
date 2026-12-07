@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ci,
-  el,
-  form,
-  jointLeg,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ci, el, form, jointLeg, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'jawdash';
