@@ -41,12 +41,11 @@ const lantern = (x: number, y: number, rx: number, ry: number, rot: number, glow
   ];
 };
 
-/** The pronotum: a rose shield hooding the head, its upper edge lit, with a dark centre bar. */
+/** The pronotum: a rose shield behind the head, its upper edge lit. */
 const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
   el('second', x, y, rx, ry, rot),
   // Light: the shield's upper edge catches the light.
   glowRim('extra', x, y, rx, ry, 7, 200 + rot, 335 + rot),
-  sub(el('base', r1(x - rx * 0.05), r1(y + ry * 0.2), r1(rx * 0.46), Math.max(6.5, r1(ry * 0.26)), rot), 0.4),
 ];
 
 /** Ribbed elytra: a long wing case with a lit upper edge and two rib seams. */
@@ -237,7 +236,7 @@ const kandlewing = form({
         false,
       ),
     ),
-        px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 50, 30, 16, 58)),
+        px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 48, 29, 16, 52)),
     pc(
       'antF',
       'earF',

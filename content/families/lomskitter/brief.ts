@@ -83,7 +83,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'psychic'],
       change:
-        'settles low into a flat-bottomed ground gull with an umber back and digging claws; violet circles ring its seer eyes',
+        'settles low into a flat-bottomed ground gull, still white with a turf-stained grey mantle, soil caked up its belly and digging claws; its wingtips and a swept-back crest darken to violet ink and violet circles ring its seer eyes',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
       branchNote:
         'Fjord only: a Lomgale that rests in a turf burrow on the puffin isles at night grows into Lomhollow.',

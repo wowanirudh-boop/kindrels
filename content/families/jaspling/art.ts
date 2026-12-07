@@ -21,8 +21,8 @@ import {
 const family = 'jaspling';
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
-/** Dusk-plum canyon hide, jasper red, ochre horn, cream belly. */
-const palette = { base: '#6A4A6E', second: '#D2562E', accent: '#F0C77A', extra: '#F3E3C8' };
+/** Dusky plum-grey canyon hide, jasper red, ochre horn, cream belly. */
+const palette = { base: '#58465E', second: '#D2562E', accent: '#F0C77A', extra: '#F3E3C8' };
 const strata = { kind: 'bands', fill: 'second', n: 3, size: 0.12, angle: 84 } as const;
 const tailStrata = { kind: 'bands', fill: 'second', n: 3, size: 0.24, angle: 84 } as const;
 const r = Math.round;
@@ -58,6 +58,7 @@ function wing(
   mem: S = 'second',
   bones = true,
   thumb = false,
+  br = 1,
 ) {
   let d = `M${root[0]} ${root[1]}L${sh[0]} ${sh[1]}L${wr[0]} ${wr[1]}`;
   let prev = wr;
@@ -68,7 +69,7 @@ function wing(
   });
   d += `Q${r((prev[0] + root[0]) / 2 + 6)} ${r((prev[1] + root[1]) / 2 + 4)} ${root[0]} ${root[1]}Z`;
   const out = [pa(mem, d)];
-  if (bones) out.push(sub(ca(arm, sh[0], sh[1], wr[0], wr[1], 8.5, 7), 0.5));
+  if (bones) out.push(sub(ca(arm, sh[0], sh[1], wr[0], wr[1], 8.5 * br, 7 * br), 0.5));
   if (bones)
     for (const t of tips.slice(1))
       out.push(
@@ -127,11 +128,11 @@ const jaspling = form({
       1,
       ...wing(
         [0, -96],
-        [-34, -144],
+        [-28, -128],
         [
-          [-84, -146],
-          [-84, -118],
-          [-60, -102],
+          [-70, -132],
+          [-74, -112],
+          [-54, -100],
         ],
         [-22, -94],
         'base',
@@ -183,11 +184,11 @@ const jaspling = form({
       7,
       ...wing(
         [-8, -90],
-        [-56, -128],
+        [-46, -118],
         [
-          [-110, -112],
-          [-98, -88],
-          [-70, -80],
+          [-92, -108],
+          [-86, -88],
+          [-64, -80],
         ],
         [-36, -82],
         'base',
@@ -294,7 +295,7 @@ const jaspermaw = form({
     pc(
       'wing',
       'wingN',
-      9,
+      4,
       ...wing(
         [-20, -200],
         [-92, -222],
@@ -309,9 +310,10 @@ const jaspermaw = form({
         'base',
         true,
         true,
+        1.3,
       ),
     ),
-    pc('legsF', 'legFF', 9, ...leg([30, -196], [52, -170], [72, -186], 15, 2, true)),
+    pc('legsF', 'legFF', 9, ...leg([30, -196], [52, -170], [72, -186], 17, 2, true)),
     pc('legs', 'legFN', 11, ...leg([40, -184], [66, -156], [88, -168], 17, 2, true)),
     px(
       'head',
@@ -327,9 +329,9 @@ const jaspermaw = form({
     style: 'keen',
     at: [
       [74, -290],
-      [94, -292],
+      [95, -292],
     ],
-    size: 27,
+    size: 29,
     iris: 'accent',
   },
   head: [76, -282],
@@ -343,8 +345,8 @@ const jaspermaw = form({
   dy: 0,
 });
 
-/** The same dusk-plum hide; only the accents darken: deep jasper, dusk-gold horn, shadowed cream belly. */
-const nightPal = { base: '#6A4A6E', second: '#8A2E28', accent: '#C9A465', extra: '#C8B898' };
+/** The same dusky plum-grey hide; only the accents darken: deep jasper, dusk-gold horn, shadowed cream belly. */
+const nightPal = { base: '#58465E', second: '#8A2E28', accent: '#C9A465', extra: '#C8B898' };
 
 /** A crescent horn from (x, y): an outer arc to the tip and an inner arc back, as a moon crescent. */
 const crescent = (x: number, y: number, tx: number, ty: number, w: number) =>

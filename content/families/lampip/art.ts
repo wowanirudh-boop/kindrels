@@ -55,7 +55,8 @@ function lantern(x: number, y: number, rx: number, ry: number, ang: number, segs
   const tip: XY = [x - ux * rx * 0.95, y - uy * rx * 0.95];
   const out = [star('accent', tip[0], tip[1], ry * 0.9, 6, 0.6, ang + 30), el('accent', x, y, rx, ry, ang)];
   // Light: a sunburst of broad lamp-pane rays fanned around the free end, behind the bulb.
-  if (rays > 0) out.unshift(rayFrill('accent', [x, y], ry * 1.02, rx * 0.55 + ry + rays, ang + 100, ang + 260, n));
+  if (rays > 0)
+    out.unshift(rayFrill('accent', [x, y], ry * 1.02, rx * 0.55 + ry + rays, ang + 100, ang + 260, n));
   for (let i = 1; i <= segs; i++) {
     const t = rx * (0.55 - (i - 1) * 0.5);
     const cx = x + ux * t;
@@ -345,13 +346,7 @@ const lampcrown = form({
       ...legs('second', [P(20, -114, 38, -88, 30, -62), P(-10, -102, -12, -76, -24, -56)], 7, false),
     ),
     px('elytraF', 'wingF', 1, {}, ...elytron([6, -156], [-6, -250], 32, 8)),
-    px(
-      'lantern',
-      'tail1',
-      2,
-      { surface: 'gel', role: 'hook' },
-      ...lantern(-52, -82, 46, 34, -66, 3, 11, 6),
-    ),
+    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-52, -82, 46, 34, -66, 3, 11, 6)),
     px(
       'body',
       'body',

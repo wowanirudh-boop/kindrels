@@ -4,7 +4,7 @@ import { claws, el, form, lw, motion, pc, provenance, px, sub, tuft } from '../.
 
 const family = 'gnashnip';
 /** Red-brown head and legs, sand abdomen and leg bands, pale lime pads, dark umber jaw fingers and bristles. */
-const palette = { base: '#A8442C', second: '#EBCB94', accent: '#C6E070', extra: '#3A1E16' };
+const palette = { base: '#93402C', second: '#EBCB94', accent: '#C6E070', extra: '#3A1E16' };
 const r = Math.round;
 
 /**
@@ -156,12 +156,11 @@ const gnashfang = form({
       'abdomen',
       'tail1',
       3,
-      { surface: 'fur', marking: { kind: 'bands', fill: 'base', n: 5, size: 0.13, angle: 38 } },
-      ...abdomen(-44, -102, 46, 30, -52, 16),
+      { surface: 'fur', marking: { kind: 'bands', fill: 'base', n: 5, size: 0.13, angle: 20 } },
+      ...abdomen(-40, -112, 54, 32, 70, 18),
       // Bristle crest: three stiff dark tufts along the raised abdomen's back.
-      sub(tuft('extra', [-50, -128], [-74, -140], 3, 18, false), 0.45),
-      sub(tuft('extra', [-30, -142], [-42, -164], 3, 17, false), 0.45),
-      sub(tuft('extra', [-70, -104], [-96, -106], 3, 17, false), 0.45),
+      sub(tuft('extra', [-66, -128], [-94, -136], 3, 20, false), 0.45),
+      sub(tuft('extra', [-60, -98], [-86, -96], 3, 18, false), 0.45),
     ),
     pc(
       'legsN',

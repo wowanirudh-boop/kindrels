@@ -39,6 +39,8 @@ const seam = (x: number, y: number, h: number, w: number) => {
   );
 };
 
+type P = [number, number, number][];
+
 /** A blowhole vent: an ember cone on the back with a mouth seam. */
 const vent = (x: number, y: number, r0: number) => {
   const r = r0 * 1.4;
