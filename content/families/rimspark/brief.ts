@@ -18,14 +18,14 @@ export const brief: FamilyBrief = {
   motion: 'breathe idle (claws tick open and shut); strike attack (a snapping spark)',
   typeLogic:
     'Rock: an angular slate carapace of stone plates and claws of raw magnetite. Electric: the magnetite holds a charge, iron filings bristle on the claws and a yellow spark jumps when the pincers close.',
-  palette: { base: '#5E7FA6', second: '#3A3F4E', accent: '#FFD84A', extra: '#E4DCC8' },
+  palette: { base: '#5E7FA6', second: '#B4C6DC', accent: '#FFD84A', extra: '#3A3F4E' },
   typeCueSlot: 'accent',
   shapeCues: {
     electric: 'a yellow spark jumping across the closing pincer gap; bristling iron-filing spikes',
     rock: 'an angular faceted stone carapace and blocky magnetite claws',
   },
   hook: 'two blocky magnetite claws raised high, a yellow spark between the pincer tips',
-  anchors: ['slate-blue faceted carapace', 'charcoal magnetite block claws', 'eyes on short stalks'],
+  anchors: ['slate-blue domed carapace ringed with short stone spikes', 'charcoal magnetite block claws', 'big eyes on stalks over pale mouthparts', 'pale slate jointed legs'],
   eyes: 'bead eyes on stalks with yellow irises; small mouthparts under the carapace rim',
   stages: [
     {

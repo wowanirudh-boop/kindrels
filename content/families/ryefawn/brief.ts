@@ -6,9 +6,9 @@ export const brief: FamilyBrief = {
   familyId: familyId('ryefawn'),
   version: 1,
   concept:
-    'A leaf-green meadow grazer of the island pastures whose neck grows a mane of ripe grain ears; grown, it rears up on its hind legs to browse the tallest stalks.',
+    'A leaf-green meadow grazer of the island pastures whose neck grows a mane of ripe grain ears; grown, it stands tall on long legs to browse the tallest stalks.',
   inspiration: [
-    'gerenuk (long neck, huge ears, browsing upright on its hind legs) blended with a young giraffe',
+    'gerenuk (long neck, huge ears) blended with a giraffe (long legs, deep body, horn nubs)',
     'rye and barley ears nodding in a hilltop field',
   ],
   catalog: {
@@ -57,12 +57,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'rears up on its hind legs with the forelegs folded, the neck long and upright; the grain mane runs the whole neck; adds leaf-tufted horn nubs',
+        'grows tall on long jointed legs with a deep body and a long neck; the grain mane runs the whole neck; adds leaf-tufted horn nubs',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Ledgehorn (ungulate, rears up) is woolly cream and slate; Ryeloft is slim, green and long-necked with a grain mane.',
+    'Roster: Ledgehorn (ungulate, rears up) is woolly cream and slate; Ryeloft is green, giraffe-tall and long-necked with a grain mane.',
     'Archetypes avoided: a green deer with a flower crown; a grass-maned horse; a plain giraffe with a leaf on its head.',
   ],
   nameNotes: 'Rye (the grain) + fawn; rye + loft (lofty, reaching up). Shared morpheme "rye".',

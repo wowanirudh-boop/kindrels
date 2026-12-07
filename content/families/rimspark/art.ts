@@ -1,9 +1,9 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, jointLeg, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'rimspark';
-/** Slate-blue stone, charcoal magnetite, yellow spark, pale underside. */
-const palette = { base: '#5E7FA6', second: '#3A3F4E', accent: '#FFD84A', extra: '#E4DCC8' };
+/** Slate-blue stone, charcoal magnetite, yellow spark, pale slate legs and underside. */
+const palette = { base: '#5E7FA6', second: '#B4C6DC', accent: '#FFD84A', extra: '#3A3F4E' };
 const stone = { surface: 'stone' } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -48,12 +48,12 @@ function blockClaw(cx: number, cy: number, s: number, ang: number, filings = 3) 
   const spikes = [];
   for (let i = 0; i < filings; i++) {
     const u = -0.3 + i * 0.32;
-    spikes.push(po('second', ...P(u - 0.1, -0.4, u, -0.66, u + 0.1, -0.4)));
+    spikes.push(po('extra', ...P(u - 0.1, -0.4, u, -0.66, u + 0.1, -0.4)));
   }
   return [
     ...spikes,
     po(
-      'second',
+      'extra',
       ...P(
         -0.56,
         -0.34,
@@ -73,20 +73,24 @@ function blockClaw(cx: number, cy: number, s: number, ang: number, filings = 3) 
         0.32,
       ),
     ),
-    sub(po('second', ...P(0.42, -0.5, 1.04, -0.46, 1.24, -0.3, 1.16, -0.1, 0.5, -0.06)), 0.5),
-    sub(po('second', ...P(0.5, 0.08, 1.14, 0.14, 1.26, 0.3, 1.1, 0.46, 0.42, 0.48)), 0.5),
+    sub(po('extra', ...P(0.42, -0.5, 1.04, -0.46, 1.24, -0.3, 1.16, -0.1, 0.5, -0.06)), 0.5),
+    sub(po('extra', ...P(0.5, 0.08, 1.14, 0.14, 1.26, 0.3, 1.1, 0.46, 0.42, 0.48)), 0.5),
     lw(`M${L(-0.28, -0.5).join(' ')}L${L(0.02, -0.02).join(' ')}L${L(-0.3, 0.48).join(' ')}`, 0.7),
     lw(`M${L(0.02, -0.02).join(' ')}L${L(0.44, 0).join(' ')}`, 0.6),
+    sub(ci('second', ...(L(0.46, -0.3) as [number, number]), r1(Math.max(8, s * 0.15))), 0.45),
     sub(spark(sp[0] as number, sp[1] as number, s * 0.3), 0.4),
   ];
 }
 
-/** A crab walking leg: a thick upper segment, a seam at each joint and a pointed dactyl. */
-const leg = (fill: 'base' | 'second', [a, b, c, d]: [XY, XY, XY, XY], r: number) => [
-  ca(fill, a[0], a[1], b[0], b[1], r, r * 0.9),
-  sub(ca(fill, b[0], b[1], c[0], c[1], r * 0.9, r * 0.75), 0.45),
-  sub(ca(fill, c[0], c[1], d[0], d[1], r * 0.72, 7), 0.45),
-];
+/** A walking leg: jointed segments through hip, knee, ankle and a pointed tip. */
+const leg = (fill: 'base' | 'second', pts: XY[], r: number) => jointLeg(fill, pts, r);
+
+/** A short stone spike on the carapace rim. */
+const spike = (x: number, y: number, ang: number, l = 16) => {
+  const a = (ang * Math.PI) / 180;
+  const [c, n] = [Math.cos(a), Math.sin(a)];
+  return sub(po('base', r1(x - n * 9), r1(y + c * 9), r1(x + c * l), r1(y + n * l), r1(x + n * 9), r1(y - c * 9)), 0.45);
+};
 
 const rimspark = form({
   id: 'rimspark',
@@ -96,149 +100,83 @@ const rimspark = form({
   cls: 'm',
   palette,
   pieces: [
-    px(
+    pc(
       'legsF',
       'legBF',
       1,
-      stone,
-      ...leg(
-        'second',
-        [
-          [-30, -84],
-          [-74, -118],
-          [-96, -60],
-          [-104, -8],
-        ],
-        10,
-      ),
-      ...leg(
-        'second',
-        [
-          [30, -80],
-          [62, -108],
-          [78, -56],
-          [82, -8],
-        ],
-        10,
-      ),
+      ...leg('base', [[-58, -78], [-100, -124], [-118, -62], [-122, -8]], 10),
+      ...leg('base', [[50, -72], [88, -110], [104, -54], [106, -8]], 10),
     ),
     px(
       'clawF',
       'armF',
       2,
       { surface: 'metal' },
-      ca('second', 40, -74, 76, -64, 12, 11),
-      ...blockClaw(104, -62, 42, -6, 0),
+      ca('base', 58, -66, 92, -58, 12, 11),
+      ...blockClaw(116, -60, 38, -6, 0),
     ),
     px(
       'body',
       'body',
       3,
-      { ...stone, belly: { fill: 'extra', depth: 0.24 } },
-      po(
-        'base',
-        -98,
-        -70,
-        -86,
-        -110,
-        -44,
-        -136,
-        4,
-        -142,
-        50,
-        -134,
-        82,
-        -112,
-        94,
-        -84,
-        82,
-        -58,
-        40,
-        -46,
-        -44,
-        -46,
-        -84,
-        -54,
-      ),
-      sub(po('base', -80, -104, -42, -130, -10, -116, -48, -94), 0.5),
-      sub(po('base', -4, -122, 34, -136, 64, -112, 24, -102), 0.5),
-      sub(po('base', -56, -86, -14, -108, 22, -94, -16, -76), 0.5),
-      lw('M64 -108L88 -84', 0.7),
-      lw('M26 -96L60 -78', 0.6),
-      sub(el('extra', 66, -58, 16, 10, -10), 0.45),
-      lw('M58 -62L60 -50', 0.6),
-      lw('M70 -64L72 -52', 0.6),
-      sub(po('base', -60, -120, -50, -146, -34, -128), 0.45),
-      sub(po('base', -20, -136, -4, -160, 12, -138), 0.45),
+      { ...stone, belly: { fill: 'second', depth: 0.14 } },
+      ...[
+        [-84, -112, -150],
+        [-52, -146, -120],
+        [-4, -162, -92],
+        [42, -156, -66],
+      ].map(([x, y, a]) => spike(x as number, y as number, a as number)),
+      po('base', -98, -62, -92, -104, -64, -140, -22, -162, 26, -162, 64, -142, 92, -108, 100, -74, 84, -52, -82, -50),
+      sub(po('base', -30, -152, 22, -154, 40, -118, -8, -104, -44, -118), 0.5),
+      sub(po('base', -84, -100, -58, -132, -38, -116, -50, -82, -80, -74), 0.5),
+      sub(po('base', 30, -114, 50, -146, 84, -104, 70, -82), 0.5),
+      lw('M-8 -104L-14 -62', 0.7),
+      lw('M40 -118L46 -64', 0.6),
+      sub(el('second', 86, -110, 14, 17), 0.45),
+      lw('M80 -122L79 -98', 0.6),
+      lw('M90 -124L91 -98', 0.6),
     ),
-    px(
+    pc(
       'legs',
       'legBN',
       4,
-      stone,
-      ...leg(
-        'base',
-        [
-          [-56, -66],
-          [-106, -96],
-          [-122, -44],
-          [-130, -8],
-        ],
-        11,
-      ),
-      ...leg(
-        'base',
-        [
-          [-22, -58],
-          [-58, -84],
-          [-70, -38],
-          [-74, -8],
-        ],
-        11,
-      ),
-      ...leg(
-        'base',
-        [
-          [22, -56],
-          [44, -80],
-          [50, -36],
-          [46, -8],
-        ],
-        11,
-      ),
+      ...leg('second', [[-72, -66], [-114, -100], [-134, -50], [-140, -8]], 10.5),
+      ...leg('second', [[-44, -58], [-80, -90], [-94, -44], [-98, -8]], 10.5),
+      ...leg('second', [[-12, -54], [-38, -82], [-48, -40], [-50, -8]], 10.5),
+      ...leg('second', [[36, -54], [62, -84], [72, -42], [70, -8]], 10.5),
     ),
     px(
       'claw',
       'armN',
       5,
       { surface: 'metal', role: 'hook' },
-      ca('base', 54, -100, 80, -120, 13, 12),
-      ...blockClaw(100, -152, 58, -42, 2),
+      ca('base', 84, -58, 118, -86, 14, 13),
+      sub(ca('base', 118, -86, 118, -126, 13, 12), 0.45),
+      ...blockClaw(120, -166, 48, -62, 2),
     ),
     px(
       'head',
       'head',
       6,
       stone,
-      ca('base', 24, -130, 20, -158, 8, 8),
-      ca('base', 50, -128, 52, -156, 8, 8),
-      lw('M70 -62L76 -50', 0.6),
+      ca('base', 50, -150, 46, -184, 8, 8),
+      ca('base', 74, -140, 78, -174, 8, 8),
     ),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
-      [20, -164],
-      [52, -162],
+      [44, -192],
+      [80, -182],
     ],
-    size: 29,
+    size: 31,
     iris: 'accent',
   },
-  head: [38, -140],
-  mouth: [64, -54],
-  center: [0, -90],
-  k: 0.76,
-  dx: -10,
+  head: [62, -170],
+  mouth: [86, -106],
+  center: [0, -100],
+  k: 0.73,
+  dx: -8,
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'two blocky magnetite claws, the near one raised high with a yellow spark between its pincer tips',

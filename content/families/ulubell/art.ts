@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, form, lf, lw, mk, motion, pa, pc, po, provenance, px, rr, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  rr,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'ulubell';
 /** Lavender bell, frost-white rim and oral arms, rose psychic rings, deep violet inner seams. */
@@ -55,7 +71,12 @@ function bell(
   });
   const canals: Prim[] = [];
   for (const x of [-0.8, -0.35, 0.35, 0.8])
-    canals.push(lw(`M${P(t, x * w * 0.25, -h * 0.88)}Q${P(t, x * w * 0.9, -h * 0.55)} ${P(t, x * w * 0.98, -h * 0.12)}`, 0.5));
+    canals.push(
+      lw(
+        `M${P(t, x * w * 0.25, -h * 0.88)}Q${P(t, x * w * 0.9, -h * 0.55)} ${P(t, x * w * 0.98, -h * 0.12)}`,
+        0.5,
+      ),
+    );
   const out: Prim[] = [pa('base', `${d}Z`)];
   if (frost)
     out.push(
@@ -109,7 +130,9 @@ function wisp(t: T, pts: [number, number, number][]): Prim[] {
  */
 function ruffle(t: T, pts: [number, number][], r0: number): Prim[] {
   const n = pts.length;
-  const tp = pts.map(([x, y], i) => [...t(x, y), R(r0 * (1 - (0.45 * i) / (n - 1)))] as [number, number, number]);
+  const tp = pts.map(
+    ([x, y], i) => [...t(x, y), R(r0 * (1 - (0.45 * i) / (n - 1)))] as [number, number, number],
+  );
   const [ex, ey, er] = tp[n - 1] as [number, number, number];
   const out: Prim[] = [pa('second', tube(tp)), ci('second', ex, ey, er)];
   for (let i = 1; i < n - 1; i++) {
@@ -321,16 +344,14 @@ const stone = { surface: 'stone' } as const;
 /** A flat stacked stone: a rounded slab with a fine seam (sub-part). */
 const slab = (x: number, y: number, w: number, h: number, rot = 0) =>
   sub(rr('second', x, y, w, h, R(h * 0.22), rot), 0.5);
-/** An angular stone plate grown on the bell (local frame). */
-const plate = (t: T, ...pts: number[]) => {
-  const out: number[] = [];
-  for (let i = 0; i < pts.length; i += 2) out.push(...t(pts[i] as number, pts[i + 1] as number));
-  return sub(po('second', ...out), 0.5);
-};
 /** A tentacle rooted in the ground: it ends in two short rootlets. */
 const rooted = (pts: [number, number, number][], fx: number) => {
   const [x, y] = pts[pts.length - 1] as [number, number, number];
-  return [...wisp(I, pts), ca("base", x, y, x + fx * 18, -6, 6.2, 6), ca("base", x, y, x - fx * 8, -6, 6.2, 6)];
+  return [
+    ...wisp(I, pts),
+    ca('base', x, y, x + fx * 18, -6, 6.2, 6),
+    ca('base', x, y, x - fx * 8, -6, 6.2, 6),
+  ];
 };
 
 /**
@@ -359,7 +380,7 @@ function crust(t: T, w: number, h: number, a0: number, a1: number, n: number): P
 }
 
 const tC = frame(4, -68, -4);
-const cairnEyes: XY[] = [tC(30, -36), tC(60, -32)];
+const cairnEyes: XY[] = [tC(32, -44), tC(62, -40)];
 const ulucairn = form({
   id: 'ulucairn',
   family,
@@ -394,15 +415,8 @@ const ulucairn = form({
         1,
       ),
     ),
-    px(
-      'bell',
-      'body',
-      3,
-      gel,
-      ...bell(tC, 80, 104, 8, 8, null),
-      ...eyeRings(cairnEyes, 18),
-    ),
-    px('plates', 'head', 4, { ...stone, role: 'feature' }, ...crust(tC, 80, 104, 176, 112, 3)),
+    px('bell', 'body', 3, gel, ...bell(tC, 80, 124, 8, 8, null), ...eyeRings(cairnEyes, 18)),
+    px('plates', 'head', 4, { ...stone, role: 'feature' }, ...crust(tC, 80, 124, 176, 112, 3)),
     px(
       'stones',
       'tail1',

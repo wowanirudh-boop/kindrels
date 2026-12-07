@@ -27,10 +27,11 @@ export const brief: FamilyBrief = {
   motion: 'a slow sway idle; strikes with a grasping hand (Ursabrawl slams with its fists)',
   typeLogic:
     'Astra: a night watcher whose fur carries the constellations and whose ringed tail is held as an orbit. The fighting branch puts the slow grip into its fists: broad shoulders and heavy banded fists.',
-  palette: { base: '#3D3F7A', second: '#E4DDF2', accent: '#F0CF6A', extra: '#1F1E3F' },
+  palette: { base: '#3D3F7A', second: '#E4DDF2', accent: '#F0CF6A', extra: '#1E1C3A' },
   typeCueSlot: 'second',
   shapeCues: {
-    astra: 'a banded tail held in a full ring (an orbit), pale dot-clusters joined like constellations, round eyes in dark rings',
+    astra:
+      'a banded tail held in a full ring (an orbit), pale dot-clusters joined like constellations, round eyes in dark rings',
     fighting: 'trapezoid shoulders and two huge banded fists held up in a guard',
   },
   hook: 'a banded tail held curled in a ring behind it, like an orbit',

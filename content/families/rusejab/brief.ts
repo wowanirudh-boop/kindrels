@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#A63A4A', second: '#F2D6C9', accent: '#F4D77A', extra: '#3B3D80' },
   typeCueSlot: 'accent',
   shapeCues: {
-    astra: 'round gold comet-head fists with indigo star-dot clusters; streaming comet tails on the final form',
+    astra:
+      'round gold comet-head fists with indigo star-dot clusters; streaming comet tails on the final form',
     fighting: 'two big round fists held up in a guard and a trapezoid shoulder shield on the thorax',
   },
   hook: 'raptorial forearms ending in round gold comet-head fists dotted with star clusters',

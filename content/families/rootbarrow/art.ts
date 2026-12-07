@@ -25,17 +25,29 @@ type XY = [number, number];
 
 /** A short pillar leg: haunch, shin, a broad paw with toe seams and curved cream claws. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.66, fill: 'base', foot: 'paw', toes: 3, claws: 'extra', footLen: t * 1.9 });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.66,
+    fill: 'base',
+    foot: 'paw',
+    toes: 3,
+    claws: 'extra',
+    footLen: t * 1.9,
+  });
 
-/** A dangling root: a pale tapering strand with a kink. */
+/** A dangling root: a pale strand tapering to a curled tip. */
 const root = (x: number, y: number, len: number, sway: number) =>
   sub(
     pa(
       'extra',
       tube([
-        [x, y, 7.5],
-        [x + sway * 0.3, y + len * 0.5, 6.6],
-        [x + sway, y + len, 6.2],
+        [x, y - 4, 8.5],
+        [x + sway * 0.15, y + len * 0.45, 7.2],
+        [x + sway * 0.6, y + len * 0.85, 6.4],
+        [x + sway * 1.3, y + len, 6],
       ]),
     ),
     0.45,
@@ -44,7 +56,7 @@ const root = (x: number, y: number, len: number, sway: number) =>
 /** A root with a side rootlet. */
 const roots = (x: number, y: number, len: number, sway: number) => [
   root(x, y, len, sway),
-  root(x + sway * 0.2, y + len * 0.45, len * 0.4, -sway * 1.6),
+  root(x + sway * 0.3, y + len * 0.4, len * 0.45, -sway * 1.4),
 ];
 
 const rootbarrow = form({
@@ -56,7 +68,13 @@ const rootbarrow = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -70], [44, -42], [40, -14], 24), ...leg([-84, -70], [-92, -42], [-86, -14], 26)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -70], [44, -42], [40, -14], 24),
+      ...leg([-84, -70], [-92, -42], [-86, -14], 26),
+    ),
     px(
       'body',
       'body',
@@ -93,7 +111,13 @@ const rootbarrow = form({
       root(-14, -138, 36, -8),
       root(44, -136, 44, 10),
     ),
-    pc('legs', 'legFN', 4, ...leg([54, -76], [64, -44], [60, -14], 27), ...leg([-62, -74], [-72, -42], [-62, -14], 30)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([54, -76], [64, -44], [60, -14], 27),
+      ...leg([-62, -74], [-72, -42], [-62, -14], 30),
+    ),
     px(
       'head',
       'head',

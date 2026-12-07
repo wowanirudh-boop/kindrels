@@ -20,7 +20,7 @@ import {
 
 const family = 'usnipede';
 /** Sage lichen green, dark olive legs and underside, pale lichen tufts; rust mandibles, pink flowers. */
-const palette = { base: '#9DB58A', second: '#4D5D43', accent: '#DCE6C4', extra: '#A8643F' };
+const palette = { base: '#9DB58A', second: '#6E8060', accent: '#DCE6C4', extra: '#A8643F' };
 const grovePal = { ...palette, extra: '#E07FA4' };
 const shell = { surface: 'chitin', belly: { fill: 'second', depth: 0.18 } } as const;
 /** A segment: centre x, y, half-height r and the plate's tilt in degrees. */
@@ -40,24 +40,35 @@ const plates = (s: Seg[]) =>
   });
 
 /** Near legs: one jointed leg per segment, knee bent forward, so the row reads as a comb. */
-function legs(s: Seg[]): Prim[] {
+function legs(s: Seg[], knees = true): Prim[] {
   const out: Prim[] = [];
-  for (const [x, y, r] of s.slice(1, -1)) {
+  s.slice(1, -1).forEach(([x, y, r], i) => {
     const top = y + r * 0.5;
+    const swing = i % 2 ? 10 : -6;
     const reared = y + r < -40;
-    const knee: XY = reared ? [x + 16, top + 6] : [x + 12, top + 10];
-    const foot: XY = reared ? [x + 24, top + 22] : [x + 4, -5];
-    out.push(...jointLeg('second', [[x, top], knee, foot], 5.6));
-  }
+    const knee: XY = reared ? [x + 14, top + 8] : [x + 10 + swing * 0.3, top + 9];
+    const foot: XY = reared ? [x + 20, top + 22] : [x + swing, -5];
+    out.push(...jointLeg('second', [[x, top], knee, foot], 5, { knees }));
+  });
   return out;
 }
 
-/** Far legs: stubs behind every other near leg. */
+/** Far legs: thin jointed legs behind every other near leg, swinging the other way. */
 const farLegs = (s: Seg[]) =>
   s
     .slice(1, -1)
-    .filter(([, y, r], i) => i % 2 === 1 && y + r > -40)
-    .map(([x, y, r]) => ca('second', x + 12, y + r * 0.4, x + 16, -5, 5.6, 5.2));
+    .filter(([, y, r], i) => i % 2 === 0 && y + r > -40)
+    .flatMap(([x, y, r]) =>
+      jointLeg(
+        'second',
+        [
+          [x + 10, y + r * 0.3],
+          [x + 22, y + r * 0.3 + 12],
+          [x + 20, -5],
+        ],
+        5,
+      ),
+    );
 
 /** Bushy lichen tufts standing up and back from the chosen plates. */
 const lichen = (s: Seg[], at: number[], len: number) =>
@@ -152,16 +163,16 @@ const shrub = (x: number, y: number, s: number) => [
 ];
 
 const rear: Seg[] = [
-  [-104, -42, 15, -8],
-  [-84, -48, 20, -8],
+  [-98, -42, 15, -8],
+  [-80, -48, 20, -8],
   [-62, -52, 24, -4],
   [-38, -54, 26, 0],
   [-14, -56, 27, 4],
-  [8, -62, 27, 16],
-  [24, -80, 26, 34],
-  [32, -100, 25, 60],
-  [36, -126, 23, 80],
-  [44, -150, 21, 70],
+  [8, -62, 27, 12],
+  [26, -74, 26, 30],
+  [42, -90, 25, 45],
+  [58, -104, 24, 40],
+  [72, -114, 22, 30],
 ];
 
 const usnigrove = form({
@@ -182,21 +193,21 @@ const usnigrove = form({
       ...shrub(-64, -72, 56),
       ...shrub(-16, -78, 64),
     ),
-    pc('legs', 'legFN', 5, ...legs(rear)),
+    pc('legs', 'legFN', 5, ...legs(rear, false)),
     pc(
       'head',
       'head',
       6,
-      ...head(60, -170, 26, -10, [
+      ...head(88, -128, 26, -20, [
         [
-          [60, -190],
-          [66, -214],
-          [90, -230],
+          [88, -148],
+          [94, -178],
+          [114, -194],
         ],
         [
-          [74, -184],
-          [96, -204],
-          [112, -200],
+          [102, -142],
+          [118, -164],
+          [124, -160],
         ],
       ]),
     ),
@@ -204,17 +215,18 @@ const usnigrove = form({
   eyes: {
     style: 'bead',
     at: [
-      [66, -176],
-      [80, -174],
+      [94, -134],
+      [108, -131],
     ],
     size: 20,
   },
-  head: [60, -170],
-  mouth: [82, -152],
+  head: [88, -128],
+  mouth: [110, -110],
   center: [-20, -48],
   motion: motion('slither', 'strike', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'small shrubs with pink flowers rooted on its back plates as it rears up',
+  dx: -6,
 });
 
 export default {

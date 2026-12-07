@@ -12,12 +12,18 @@ export const brief: FamilyBrief = {
     'frosted glass bells and lanterns left in ruined towers',
     'drifting will-o-the-wisp lights',
   ],
-  catalog: { kind: 'shared', home: 'sky-shelf', tier: 3, regions: ['sky-shelf', 'iron-capital', 'first-wilds'] },
+  catalog: {
+    kind: 'shared',
+    home: 'sky-shelf',
+    tier: 3,
+    regions: ['sky-shelf', 'iron-capital', 'first-wilds'],
+  },
   habitats: ['Sky Shelf shattered island ruins', 'Iron Capital old bell towers', 'First Wilds misty hollows'],
   plan: 'tentacled',
-  motion: 'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulucairn sways on its cairn',
+  motion:
+    'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulucairn sways on its cairn',
   typeLogic:
-    'Psychic: it reads thoughts through the rose rings around its eyes and the ring organs in its bell (circles, symmetry). Ghost: it drifts without feet and its tentacles fade into curling wisps. The terra branch settles on a rubble cairn: stone plates grow on its bell and its tentacles root into the ground.',
+    'Psychic: it reads thoughts through the rose rings around its eyes and the ring organs in its bell (circles, symmetry). Ghost: it drifts without feet and its tentacles fade into curling wisps. The terra branch settles on a rubble cairn: ochre stone (its second colour becomes #B39A72) grows as plates on its bell and its tentacles root into the ground.',
   palette: { base: '#B9A7E0', second: '#EEE8FA', accent: '#D86AB4', extra: '#6A5A9E' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -67,7 +73,8 @@ export const brief: FamilyBrief = {
       change:
         'settles on a rubble cairn: the bell sinks half into a flat-bottomed mound of stacked stones, flat stone plates grow on its crown and the tentacles root into the ground',
       anatomy: ['tentacles', 'noLegs', 'roots'],
-      branchNote: 'Suggested condition: evolves when it rests among the fallen ruin stones of Sky Shelf at night.',
+      branchNote:
+        'Suggested condition: evolves when it rests among the fallen ruin stones of Sky Shelf at night.',
     },
   ],
   lookAlikeWatch: [

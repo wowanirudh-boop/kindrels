@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   motion: 'a rippling slither; strikes by rearing and dropping its front segments',
   typeLogic:
     'Bug: a segmented millipede with plates, many jointed legs, antennae and mandibles. Grass: beard lichen grows in tufts on its plates and hangs as a beard under its jaws, the keels are leaf-shaped, and the grown form carries shrubs rooted on its back.',
-  palette: { base: '#9DB58A', second: '#4D5D43', accent: '#DCE6C4', extra: '#A8643F' },
+  palette: { base: '#9DB58A', second: '#6E8060', accent: '#DCE6C4', extra: '#A8643F' },
   typeCueSlot: 'accent',
   shapeCues: {
     grass:
@@ -31,8 +31,8 @@ export const brief: FamilyBrief = {
   },
   hook: 'pale beard lichen: bushy tufts on its plates and a long beard hanging under its jaws',
   anchors: [
-    'sage-green domed plates with dark olive seams',
-    'dark olive legs and underside',
+    'sage-green domed plates with mid-olive seams',
+    'mid-olive legs and underside',
     'elbowed antennae',
   ],
   eyes: 'bead eyes, big and glossy, at the front of a rounded head',

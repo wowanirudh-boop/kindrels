@@ -14,7 +14,6 @@ import {
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -61,10 +60,15 @@ function soil(l: XY, r: XY, h: number, lumps: number, roots: [number, number, nu
   const out = [pa('extra', `${d}Z`)];
   const s0 = at(0.18);
   const s1 = at(0.82);
-  out.push(lw(`M${s0[0].toFixed(1)} ${(s0[1] + h * 0.3).toFixed(1)}Q${at(0.5)[0].toFixed(1)} ${(at(0.5)[1] + h * 0.2).toFixed(1)} ${s1[0].toFixed(1)} ${(s1[1] + h * 0.3).toFixed(1)}`, 0.7));
+  out.push(
+    lw(
+      `M${s0[0].toFixed(1)} ${(s0[1] + h * 0.3).toFixed(1)}Q${at(0.5)[0].toFixed(1)} ${(at(0.5)[1] + h * 0.2).toFixed(1)} ${s1[0].toFixed(1)} ${(s1[1] + h * 0.3).toFixed(1)}`,
+      0.7,
+    ),
+  );
   const strand = (x: number, y: number, len: number, sway: number) =>
     sub(lf('second', x, y - 6, x + sway, y + len, 14, sway * 0.6), 0.45);
-  roots.forEach(([x, y, len], i) => out.push(strand(x, y, len + 22, i % 2 ? 12 : -12)));
+  for (const [i, [x, y, len]] of roots.entries()) out.push(strand(x, y, len + 22, i % 2 ? 12 : -12));
   for (const [x, y] of fringe) out.push(strand(x, y, 40, 8));
   return out;
 }
@@ -158,7 +162,7 @@ const umbermole = form({
       ...soil(
         [-80, -100],
         [14, -110],
-        44,
+        34,
         4,
         [
           [-78, -100, 42],
@@ -272,7 +276,7 @@ const umberdelve = form({
       ...soil(
         [-96, -122],
         [40, -192],
-        50,
+        40,
         5,
         [
           [-90, -126, 52],

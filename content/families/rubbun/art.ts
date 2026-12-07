@@ -3,9 +3,9 @@ import {
   ca,
   ci,
   earLeaf,
-  lf,
   el,
   form,
+  lf,
   limb,
   lw,
   motion,
@@ -43,7 +43,10 @@ function hind(
 ): ReturnType<typeof ca>[] {
   const out = limb({ hip, knee, ankle, thigh: t, shin: t * 0.48, fill: 'base', foot: 'none' });
   if (greave) {
-    const g = (f: number): number[] => [rd(knee[0] + (ankle[0] - knee[0]) * f), rd(knee[1] + (ankle[1] - knee[1]) * f)];
+    const g = (f: number): number[] => [
+      rd(knee[0] + (ankle[0] - knee[0]) * f),
+      rd(knee[1] + (ankle[1] - knee[1]) * f),
+    ];
     out.push(sub(ca('accent', ...g(0.3), ...g(0.85), t * 0.5, t * 0.42), 0.5));
   }
   out.push(sub(ca('base', ankle[0], ankle[1], toe[0], toe[1], r, r * 0.9), 0.5));
@@ -58,7 +61,18 @@ function hind(
   for (let i = 0; i < plates; i++) {
     const a0 = 1.02 - (i + 1) * 0.3;
     const a1 = a0 + 0.34;
-    out.push(sub(po('accent', ...P(a0, -r * 0.2), ...P(a1, -r * 0.2), ...P(a1 - 0.05, r * 1.25), ...P(a0 + 0.04, r * 1.25)), 0.5));
+    out.push(
+      sub(
+        po(
+          'accent',
+          ...P(a0, -r * 0.2),
+          ...P(a1, -r * 0.2),
+          ...P(a1 - 0.05, r * 1.25),
+          ...P(a0 + 0.04, r * 1.25),
+        ),
+        0.5,
+      ),
+    );
   }
   out.push(lw(`M${P(0.9, r * 0.9).join(' ')}L${P(0.97, -r * 0.6).join(' ')}`, 0.7));
   return out;
@@ -85,7 +99,10 @@ const arm = (a: XY, b: XY, r: number) => [
 /** A big round-tipped ear with a pink inner ear and a seam. */
 const ear = (b: XY, t: XY, w: number, bend: number) => [
   ...earLeaf('base', 'extra', b, t, w, bend),
-  lw(`M${rd(b[0] + (t[0] - b[0]) * 0.3)} ${rd(b[1] + (t[1] - b[1]) * 0.3)}L${rd(b[0] + (t[0] - b[0]) * 0.75)} ${rd(b[1] + (t[1] - b[1]) * 0.75)}`, 0.6),
+  lw(
+    `M${rd(b[0] + (t[0] - b[0]) * 0.3)} ${rd(b[1] + (t[1] - b[1]) * 0.3)}L${rd(b[0] + (t[0] - b[0]) * 0.75)} ${rd(b[1] + (t[1] - b[1]) * 0.75)}`,
+    0.6,
+  ),
 ];
 
 const rubbun = form({

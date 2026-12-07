@@ -2,7 +2,6 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
   el,
   form,
   lf,
@@ -79,11 +78,25 @@ function lorisHead(x: number, y: number, r: number, eyeR: number): { prims: Prim
   const e2: XY = [R(x + r * 0.68), R(y - r * 0.1)];
   const prims: Prim[] = [
     el('base', R(x - r * 0.46), R(y - r * 0.86), R(r * 0.3), R(r * 0.28), -20),
-    mk(el('second', R(x - r * 0.44), R(y - r * 0.86), Math.max(6, R(r * 0.17)), Math.max(6, R(r * 0.15)), -20)),
+    mk(
+      el('second', R(x - r * 0.44), R(y - r * 0.86), Math.max(6, R(r * 0.17)), Math.max(6, R(r * 0.15)), -20),
+    ),
     ci('base', x, y, r),
     mk(el('second', R(x + r * 0.46), R(y + r * 0.08), R(r * 0.62), R(r * 0.68), -6)),
-    mk(lf('extra', R(e1[0] + 2), R(e1[1] + eyeR * 1.1), R(e1[0] - r * 0.3), R(y - r * 0.96), R(eyeR * 2), -6)),
-    mk(lf('extra', R(e2[0] + 2), R(e2[1] + eyeR * 1.1), R(e2[0] - r * 0.14), R(y - r * 0.98), R(eyeR * 1.9), -6)),
+    mk(
+      lf('extra', R(e1[0] + 2), R(e1[1] + eyeR * 1.1), R(e1[0] - r * 0.3), R(y - r * 0.96), R(eyeR * 2), -6),
+    ),
+    mk(
+      lf(
+        'extra',
+        R(e2[0] + 2),
+        R(e2[1] + eyeR * 1.1),
+        R(e2[0] - r * 0.14),
+        R(y - r * 0.98),
+        R(eyeR * 1.9),
+        -6,
+      ),
+    ),
     ...muzzle('second', R(x + r * 0.8), R(y + r * 0.44), R(r * 0.3), R(r * 0.2), { nose: 'extra', rot: 6 }),
   ];
   return { prims, eyes: [e1, e2] };
@@ -98,7 +111,20 @@ const hand = (x: number, y: number, s: number, deg: number) => {
   for (const k of [-0.5, 0, 0.5]) {
     const bx = x + fx * s * 0.55 - fy * s * k;
     const by = y + fy * s * 0.55 + fx * s * k;
-    out.push(sub(ca('second', R(bx), R(by), R(bx + fx * s * 0.6), R(by + fy * s * 0.6), Math.max(5.2, R(s * 0.3)), Math.max(5.2, R(s * 0.26))), 0.4));
+    out.push(
+      sub(
+        ca(
+          'second',
+          R(bx),
+          R(by),
+          R(bx + fx * s * 0.6),
+          R(by + fy * s * 0.6),
+          Math.max(5.2, R(s * 0.3)),
+          Math.max(5.2, R(s * 0.26)),
+        ),
+        0.4,
+      ),
+    );
   }
   return out;
 };
@@ -129,19 +155,7 @@ const urslow = form({
   surface: 'fur',
   pieces: [
     px('tail', 'tail1', 1, { ...fur, role: 'hook' }, ...ringTail(-60, -120, 46, 62, -262, 13, 8)),
-    pc(
-      'armF',
-      'armF',
-      1,
-      ...arm(
-        [-10, -104],
-        [6, -70],
-        [46, -76],
-        12,
-        13,
-        -10,
-      ),
-    ),
+    pc('armF', 'armF', 1, ...arm([-10, -104], [6, -70], [46, -76], 12, 13, -10)),
     pc('legB', 'legBN', 2, ...leg([-30, -44], [-2, -30], [2, -12], 18, 12)),
     px(
       'body',
@@ -159,19 +173,7 @@ const urslow = form({
     ),
     pc('legF', 'legFN', 4, ...leg([-8, -40], [32, -28], [36, -12], 20, 13)),
     px('head', 'head', 5, fur, ...h1.prims),
-    pc(
-      'armN',
-      'armN',
-      6,
-      ...arm(
-        [6, -104],
-        [20, -66],
-        [56, -66],
-        13,
-        14,
-        -20,
-      ),
-    ),
+    pc('armN', 'armN', 6, ...arm([6, -104], [20, -66], [56, -66], 13, 14, -20)),
   ],
   eyes: { style: 'round', at: h1.eyes, size: 30 },
   head: [20, -150],
@@ -210,19 +212,7 @@ const ursorbit = form({
       ...moon(-92, -199, 12),
       ...moon(-39, -204, 11),
     ),
-    pc(
-      'armF',
-      'armF',
-      1,
-      ...arm(
-        [-12, -142],
-        [-34, -108],
-        [-26, -76],
-        10,
-        11,
-        80,
-      ),
-    ),
+    pc('armF', 'armF', 1, ...arm([-12, -142], [-34, -108], [-26, -76], 10, 11, 80)),
     pc('legB', 'legBN', 2, ...leg([-18, -80], [-36, -48], [-28, -14], 17, 11)),
     px(
       'body',
@@ -239,27 +229,8 @@ const ursorbit = form({
       ]),
     ),
     pc('legF', 'legFN', 4, ...leg([4, -80], [24, -48], [14, -14], 18, 12)),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      ...h2.prims,
-      sub(tuft('second', [36, -162], [30, -134], 3, 24), 0.45),
-    ),
-    pc(
-      'armN',
-      'armN',
-      6,
-      ...arm(
-        [12, -144],
-        [52, -150],
-        [72, -196],
-        11,
-        12,
-        -80,
-      ),
-    ),
+    px('head', 'head', 5, fur, ...h2.prims, sub(tuft('second', [36, -162], [30, -134], 3, 24), 0.45)),
+    pc('armN', 'armN', 6, ...arm([12, -144], [52, -150], [72, -196], 11, 12, -80)),
   ],
   eyes: { style: 'round', at: h2.eyes, size: 23 },
   head: [16, -186],
@@ -306,7 +277,7 @@ const bandedForearm = (e: XY, w: XY, t: number) => {
   return out;
 };
 
-const h3 = lorisHead(48, -142, 36, 12);
+const h3 = lorisHead(40, -168, 40, 13);
 const ursabrawl = form({
   id: 'ursabrawl',
   family,
@@ -315,16 +286,16 @@ const ursabrawl = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { ...fur, role: 'feature' }, ...ringTail(-86, -84, 28, 40, -280, 11, 7, 12)),
+    px('tail', 'tail1', 1, { ...fur, role: 'feature' }, ...ringTail(-80, -92, 28, 40, -280, 11, 7, 12)),
     pc(
       'armF',
       'armF',
       1,
-      sub(ca('base', -20, -166, 30, -150, 20, 17), 0.55),
-      ...bandedForearm([30, -150], [90, -158], 17),
-      ...fist(106, -164, 24, -20),
+      sub(ca('base', -30, -170, 4, -136, 19, 16), 0.55),
+      ...bandedForearm([4, -136], [76, -170], 16),
+      ...fist(92, -178, 24, -24),
     ),
-    pc('legB', 'legBN', 2, ...leg([-44, -62], [-70, -40], [-64, -14], 22, 15)),
+    pc('legB', 'legBN', 2, ...leg([-34, -64], [-64, -42], [-60, -14], 22, 15)),
     px(
       'body',
       'body',
@@ -332,35 +303,35 @@ const ursabrawl = form({
       fur,
       pa(
         'base',
-        'M-92 -140C-100 -176 -70 -198 -30 -192C6 -198 34 -186 38 -156C40 -124 22 -86 10 -58C-4 -40 -36 -40 -50 -56C-64 -76 -80 -108 -92 -140Z',
+        'M-68 -158C-72 -184 -34 -194 -2 -190C26 -188 44 -176 40 -154C36 -122 22 -86 14 -62C0 -46 -30 -46 -40 -60C-52 -90 -64 -128 -68 -158Z',
       ),
-      mk(el('second', 14, -112, 22, 48, -12)),
+      mk(pa('second', 'M-14 -160C10 -166 30 -160 32 -150C28 -118 18 -86 8 -66C-6 -90 -16 -130 -14 -160Z')),
       ...constellation([
-        [-60, -132],
-        [-40, -156],
-        [-38, -114],
-        [-18, -140],
+        [-50, -146],
+        [-34, -164],
+        [-34, -122],
+        [-50, -100],
       ]),
-      lw('M-74 -168Q-50 -156 -36 -176', 0.7),
+      lw('M-60 -168Q-36 -160 -20 -180', 0.7),
     ),
-    pc('legF', 'legFN', 4, ...leg([0, -58], [26, -38], [24, -14], 22, 15)),
+    pc('legF', 'legFN', 4, ...leg([4, -62], [32, -40], [32, -14], 22, 15)),
     px('head', 'head', 5, fur, ...h3.prims),
     px(
       'armN',
       'armN',
       6,
       { ...fur, role: 'hook' },
-      sub(ca('base', -6, -150, 30, -102, 21, 18), 0.55),
-      ...bandedForearm([30, -102], [82, -112], 18),
-      ...fist(98, -114, 30, -8),
+      sub(ca('base', -14, -150, 14, -100, 21, 18), 0.55),
+      ...bandedForearm([14, -100], [86, -110], 18),
+      ...fist(104, -112, 30, -6),
     ),
   ],
-  eyes: { style: 'round', at: h3.eyes, size: 22 },
-  head: [48, -142],
-  mouth: [76, -126],
-  center: [-20, -110],
-  k: 0.94,
-  dx: 2,
+  eyes: { style: 'round', at: h3.eyes, size: 25 },
+  head: [40, -168],
+  mouth: [72, -150],
+  center: [-14, -112],
+  k: 0.95,
+  dx: -6,
   motion: motion('sway', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'hands', 'tail'],
   hook: 'two huge banded fists raised in a guard on broad trapezoid shoulders',

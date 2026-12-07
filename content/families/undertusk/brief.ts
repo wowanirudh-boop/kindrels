@@ -30,7 +30,11 @@ export const brief: FamilyBrief = {
     fighting: 'broad trapezoid shoulders, a low braced stance, big hooves',
   },
   hook: 'forelegs and shoulder caked in ochre mud plates under a huge trapezoid shoulder hump; upturned ivory tusks',
-  anchors: ['bristle mane along the shoulder hump', 'wedge head with a pink-tan snout disc', 'dark umber bristle coat'],
+  anchors: [
+    'bristle mane along the shoulder hump',
+    'wedge head with a pink-tan snout disc',
+    'dark umber bristle coat',
+  ],
   eyes: 'keen (narrowed, determined), two, high on the wedge of the head',
   stages: [
     {

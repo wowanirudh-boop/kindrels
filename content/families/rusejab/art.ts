@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'rusejab';
 /** Crimson chitin, pale blush joints and belly, gold comet clubs, indigo star dots. */
@@ -18,7 +34,12 @@ function abdomen(pts: [number, number, number][], every = 1): Prim[] {
     const l = Math.hypot(bx - ax, by - ay) || 1;
     const nx = -(by - ay) / l;
     const ny = (bx - ax) / l;
-    out.push(lw(`M${R(x - nx * r * 0.9)} ${R(y - ny * r * 0.9)}Q${R(x + (bx - ax) * 0.08)} ${R(y + (by - ay) * 0.08)} ${R(x + nx * r * 0.9)} ${R(y + ny * r * 0.9)}`, 0.7));
+    out.push(
+      lw(
+        `M${R(x - nx * r * 0.9)} ${R(y - ny * r * 0.9)}Q${R(x + (bx - ax) * 0.08)} ${R(y + (by - ay) * 0.08)} ${R(x + nx * r * 0.9)} ${R(y + ny * r * 0.9)}`,
+        0.7,
+      ),
+    );
   }
   return out;
 }
@@ -48,9 +69,7 @@ function cometArm(shoulder: XY, elbow: XY, club: XY, r: number, t: number): Prim
     sub(ci('second', elbow[0], elbow[1], R(t * 0.8)), 0.45),
     ...claws(
       'second',
-      [
-        [R(elbow[0] + (cx - elbow[0]) * 0.5), R(elbow[1] + (cy - elbow[1]) * 0.5)],
-      ],
+      [[R(elbow[0] + (cx - elbow[0]) * 0.5), R(elbow[1] + (cy - elbow[1]) * 0.5)]],
       11,
       Math.atan2(cy - elbow[1], cx - elbow[0]) * (180 / Math.PI) + 110,
       0.3,
@@ -67,26 +86,27 @@ const mantisHead = (x: number, y: number, s: number, ant: XY[]): Prim[] => [
     'base',
     `M${R(x - s * 0.9)} ${R(y - s * 0.5)}Q${R(x)} ${R(y - s * 1.05)} ${R(x + s * 0.95)} ${R(y - s * 0.55)}Q${R(x + s * 0.7)} ${R(y + s * 0.2)} ${R(x + s * 0.2)} ${R(y + s * 0.75)}Q${R(x - s * 0.5)} ${R(y + s * 0.2)} ${R(x - s * 0.9)} ${R(y - s * 0.5)}Z`,
   ),
-  sub(po('second', R(x + s * 0.06), R(y + s * 0.42), R(x + s * 0.38), R(y + s * 0.42), R(x + s * 0.22), R(y + s * 0.82)), 0.45),
-  lw(`M${R(x - s * 0.5)} ${R(y + s * 0.05)}Q${R(x)} ${R(y + s * 0.2)} ${R(x + s * 0.5)} ${R(y + s * 0.02)}`, 0.6),
+  sub(
+    po(
+      'second',
+      R(x + s * 0.06),
+      R(y + s * 0.42),
+      R(x + s * 0.38),
+      R(y + s * 0.42),
+      R(x + s * 0.22),
+      R(y + s * 0.82),
+    ),
+    0.45,
+  ),
+  lw(
+    `M${R(x - s * 0.5)} ${R(y + s * 0.05)}Q${R(x)} ${R(y + s * 0.2)} ${R(x + s * 0.5)} ${R(y + s * 0.02)}`,
+    0.6,
+  ),
 ];
 
 /** The trapezoid shoulder shield (pronotum) with a ridge seam. */
 const shield = (x0: number, y0: number, x1: number, y1: number, w0: number, w1: number): Prim[] => [
-  sub(
-    po(
-      'base',
-      R(x0 - w0),
-      R(y0 + 4),
-      R(x1 - w1),
-      R(y1),
-      R(x1 + w1),
-      R(y1 - 4),
-      R(x0 + w0),
-      R(y0),
-    ),
-    0.55,
-  ),
+  sub(po('base', R(x0 - w0), R(y0 + 4), R(x1 - w1), R(y1), R(x1 + w1), R(y1 - 4), R(x0 + w0), R(y0)), 0.55),
   lw(`M${x0} ${y0}L${x1} ${y1}`, 0.7),
 ];
 
@@ -95,6 +115,7 @@ const walk = (pts: XY[], r: number, knees = true) => jointLeg('base', pts, r, { 
 const rusejab = form({
   k: 0.96,
   dx: 6,
+  dy: -1.5,
   id: 'rusejab',
   family,
   plan: 'mantid',
@@ -212,8 +233,13 @@ const rusejab = form({
  * gold and pale, with a fine centre seam on the first.
  */
 const cometTail = (x: number, y: number, tips: XY[], w: number): Prim[] => [
-  ...tips.map(([tx, ty], i) => sub(lf(i % 2 ? 'second' : 'accent', x, y, tx, ty, w - i * 3, i % 2 ? -6 : 6), 0.45)),
-  lw(`M${x} ${y}Q${R((x + (tips[0] as XY)[0]) / 2)} ${R((y + (tips[0] as XY)[1]) / 2 - 4)} ${R(x + ((tips[0] as XY)[0] - x) * 0.8)} ${R(y + ((tips[0] as XY)[1] - y) * 0.8)}`, 0.5),
+  ...tips.map(([tx, ty], i) =>
+    sub(lf(i % 2 ? 'second' : 'accent', x, y, tx, ty, w - i * 3, i % 2 ? -6 : 6), 0.45),
+  ),
+  lw(
+    `M${x} ${y}Q${R((x + (tips[0] as XY)[0]) / 2)} ${R((y + (tips[0] as XY)[1]) / 2 - 4)} ${R(x + ((tips[0] as XY)[0] - x) * 0.8)} ${R(y + ((tips[0] as XY)[1] - y) * 0.8)}`,
+    0.5,
+  ),
 ];
 
 const rusecomet = form({
@@ -332,7 +358,7 @@ const rusecomet = form({
           [20, -142],
           [30, -100],
         ],
-        22,
+        19,
       ),
       sub(ci('accent', 108, -150, 22), 0.55),
       ...stars(110, -151, 22),
@@ -351,6 +377,7 @@ const rusecomet = form({
   center: [-14, -110],
   k: 0.9,
   dx: 2,
+  dy: -2.5,
   motion: motion('sway', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
   hook: 'comet-head fists dotted with stars, trailing comet-tail streamers as it jabs',

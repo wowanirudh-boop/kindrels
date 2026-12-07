@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, limb, ln, lw, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'undertusk';
 /** Dark umber bristle, a pink-tan snout, ochre mud plates, ivory tusks. */
@@ -41,7 +56,14 @@ const undertusk = form({
   surface: 'fur',
   pieces: [
     pc('legsF', 'legFF', 1, ...hoofLeg([-78, -84], [-92, -50], [-82, -16], 16, 9)),
-    px('foreF', 'legFF', 1, fur, ...hoofLeg([22, -92], [16, -50], [20, -16], 20, 13), ...mud([16, -50], [20, -16], 13)),
+    px(
+      'foreF',
+      'legFF',
+      1,
+      fur,
+      ...hoofLeg([22, -92], [16, -50], [20, -16], 20, 13),
+      ...mud([16, -50], [20, -16], 13),
+    ),
     pc(
       'tail',
       'tail1',
@@ -73,7 +95,10 @@ const undertusk = form({
       { ...fur, role: 'hook' },
       ...hoofLeg([48, -96], [62, -52], [66, -16], 26, 15),
       ...mud([62, -52], [66, -16], 16),
-      sub(pa('accent', 'M34 -96Q44 -112 60 -110Q74 -116 80 -98Q84 -84 72 -74Q56 -66 44 -74Q30 -82 34 -96Z'), 0.55),
+      sub(
+        pa('accent', 'M34 -96Q44 -112 60 -110Q74 -116 80 -98Q84 -84 72 -74Q56 -66 44 -74Q30 -82 34 -96Z'),
+        0.55,
+      ),
       lw('M44 -100L56 -90L70 -100', 0.6),
       lw('M56 -90L58 -74', 0.6),
     ),

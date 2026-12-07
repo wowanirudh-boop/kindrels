@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['the root-hung undersides of Sky Shelf islands', 'soft meadow-island soil'],
   plan: 'quadruped',
-  motion: 'Umbermole breathes low and lunges nose-first; Umberdelve rears on its haunches and slams its shovel paws down',
+  motion:
+    'Umbermole breathes low and lunges nose-first; Umberdelve rears on its haunches and slams its shovel paws down',
   typeLogic:
     'Terra: a digger that lives in and carries packed soil; the flat-bottomed clod and mantle of earth on its back carry the Terra cue.',
   palette: { base: '#8A6A4A', second: '#E8D2AE', accent: '#E8848E', extra: '#584330' },
