@@ -219,7 +219,7 @@ const bristorm = form({
         claws: 'extra',
       }),
     ),
-    pc('ear', 'earN', 6, ci('second', 34, -172, 14), mk(ci('extra', 36, -170, 7))),
+    pc('ear', 'earN', 6, ci('second', 34, -172, 14), sub(ci('extra', 37, -170, 7), 0.4)),
     px(
       'face',
       'head',

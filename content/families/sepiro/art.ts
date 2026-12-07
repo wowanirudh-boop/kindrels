@@ -57,17 +57,38 @@ const tentacle = (pts: T, cl: [number, number, number, number]) => [
 const lim = (x1: number, y1: number, x2: number, y2: number, w: number, bend: number) => {
   const mx = (x1 + x2) / 2 - ((y2 - y1) * bend) / 40;
   const my = (y1 + y2) / 2 + ((x2 - x1) * bend) / 40;
-  const tx = x2 + (x2 - x1) * 0.12 + ((y2 - y1) * bend) / 90;
-  const ty = y2 + (y2 - y1) * 0.12 - ((x2 - x1) * bend) / 90;
+  const tx = x2 + (x2 - x1) * 0.22 + ((y2 - y1) * bend) / 160;
+  const ty = y2 + (y2 - y1) * 0.22 - ((x2 - x1) * bend) / 160;
   return pa(
     'base',
     tube([
       [x1, y1, w / 2],
       [mx, my, w * 0.4],
-      [x2, y2, w * 0.27],
-      [tx, ty, 2],
+      [x2, y2, w * 0.25],
+      [tx, ty, 3],
     ]),
   );
+};
+
+/** A near arm with a pale sucker strip along its underside (a mark). */
+const limS = (x1: number, y1: number, x2: number, y2: number, w: number, bend: number) => {
+  const L = Math.hypot(x2 - x1, y2 - y1);
+  const o = w * 0.32;
+  const nx = (-(y2 - y1) / L) * o;
+  const ny = ((x2 - x1) / L) * o;
+  return [
+    lim(x1, y1, x2, y2, w, bend),
+    mk(
+      pa(
+        'second',
+        tube([
+          [x1 + nx, y1 + ny, 6],
+          [(x1 + x2) / 2 + nx * 0.9, (y1 + y2) / 2 + ny * 0.9, 6],
+          [x2 + nx * 0.5, y2 + ny * 0.5, 5],
+        ]),
+      ),
+    ),
+  ];
 };
 
 /* Stage 1: a young cuttlefish hovering: short mantle with a fin skirt, big head, arms in a cone. */
@@ -100,7 +121,7 @@ const sepiro = form({
       3,
       { role: 'hook', marking: { kind: 'rings', fill: 'accent', n: 3, size: 0.16, seed: 2 } },
       pa('second', skirt(-34, -130, 80, 48, -8, 9, 16, 24, 336)),
-      el('base', -34, -130, 80, 48, -8),
+      pa('base', 'M44 -164C4 -184 -86 -184 -112 -146C-124 -124 -110 -98 -78 -88C-40 -78 10 -84 44 -96Z'),
       lw('M-108 -124Q-40 -98 30 -112', 0.6),
     ),
     px('head', 'head', 4, {}, el('base', 58, -122, 36, 36), lw('M30 -94Q58 -84 86 -98', 0.7)),
@@ -109,9 +130,9 @@ const sepiro = form({
       'armN',
       5,
       {},
-      lim(82, -118, 136, -100, 24, -3),
-      lim(80, -108, 130, -72, 24, 4),
-      lim(74, -100, 106, -48, 22, 8),
+      ...limS(82, -118, 136, -100, 24, -3),
+      ...limS(80, -108, 130, -72, 24, 4),
+      ...limS(74, -100, 106, -48, 22, 8),
       lw('M98 -104Q118 -98 132 -92M96 -90Q112 -76 124 -66', 0.6),
     ),
   ],
@@ -123,6 +144,8 @@ const sepiro = form({
     ],
     size: 32,
     iris: 'extra',
+    lid: 0.22,
+    tilt: 0.35,
   },
   head: [58, -122],
   mouth: [100, -90],
@@ -143,7 +166,7 @@ const mindsepia = form({
   palette,
   surface: 'gel',
   pieces: [
-    pc('armsF', 'armF', 1, lim(70, -132, 92, -200, 22, -8), lim(66, -100, 62, -30, 18, 10)),
+    pc('armsF', 'armF', 1, lim(72, -136, 104, -204, 22, -8), lim(68, -102, 84, -40, 20, 8)),
     px(
       'tentacles',
       'tail2',
@@ -164,13 +187,13 @@ const mindsepia = form({
       3,
       { role: 'hook' },
       pa('second', skirt(-40, -126, 92, 52, -10, 11, 18, 24, 336)),
-      el('base', -40, -126, 92, 52, -10),
+      pa('base', 'M44 -166C0 -190 -104 -190 -130 -142C-140 -118 -124 -92 -90 -80C-46 -70 10 -78 44 -92Z'),
       mk(
         pa(
           'accent',
           rings([
             [-52, -122, 40, 14],
-            [-52, -122, 20, 13],
+            [-52, -122, 10, 10],
             [-106, -110, 17, 13],
             [6, -136, 17, 13],
           ]),
@@ -184,11 +207,11 @@ const mindsepia = form({
       'armN',
       5,
       {},
-      lim(78, -132, 132, -186, 24, -8),
-      lim(84, -120, 150, -128, 22, -6),
-      lim(82, -108, 146, -76, 22, 6),
-      lim(74, -100, 100, -30, 20, 10),
-      lw('M100 -150Q114 -166 126 -178M104 -122Q124 -126 142 -128', 0.6),
+      lim(80, -132, 128, -196, 24, -10),
+      ...limS(86, -118, 146, -100, 24, 4),
+      ...limS(82, -108, 134, -62, 22, 8),
+      ...limS(74, -100, 106, -40, 22, 10),
+      lw('M106 -114Q126 -108 140 -102', 0.6),
     ),
   ],
   eyes: {
@@ -199,6 +222,8 @@ const mindsepia = form({
     ],
     size: 32,
     iris: 'extra',
+    lid: 0.22,
+    tilt: 0.35,
   },
   head: [58, -120],
   mouth: [104, -100],
@@ -206,7 +231,7 @@ const mindsepia = form({
   motion: motion('swim', 'strike', 0.25, 0.03),
   anatomy: ['tentacles', 'noLegs', 'floating'],
   hook: 'a long pink mantle covered in concentric violet rings, edged by a wide rippling fin skirt',
-  k: 0.8,
+  k: 0.78,
   dx: -6,
 });
 
