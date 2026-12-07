@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     fire: 'teardrop flame-tip scales along the spine over glowing ember seams; a crest of flame scutes at the final stage',
   },
-  hook: 'an inflatable ember throat pouch pleated like a forge bellows',
+  hook: 'a pleated ember dewlap hanging from the jaw, glowing yellow between its folds like a forge bellows',
   anchors: [
     'charcoal hide with an ash-grey belly',
     'banked-coal back scales with ember seams',
@@ -41,7 +41,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire'],
-      change: 'base: a small sprawling monitor with a pleated ember throat pouch and a coal-scaled back',
+      change:
+        'base: a round-headed, short-tailed juvenile monitor sprawling on clawed legs, with a pleated ember dewlap and a coal-scaled back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -53,7 +54,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'longer, neck raised high; two glowing flue vents rise from the nostrils (they puff ash when it breathes)',
+        'longer and leaner with a long tail and a high neck; a glowing flue vent rises on the snout (it puffs ash when it breathes) and the forked tongue flicks',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
