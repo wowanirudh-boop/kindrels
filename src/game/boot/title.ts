@@ -10,10 +10,17 @@
  * `&book=1` (book the Tidewater expedition from a campus start), `&items=<id>:<n>,…` (the new
  * game's bag counts for those items) and `&partner=<form>` (skip chapter 0 and the offer: the
  * new game starts with that starter).
+ *
+ * `&region=<id>&k=<n>` (test builds, track I6) starts a new game inside any region instead:
+ * chapter 0 and the partner skipped, k regions complete (clamped so the region can be booked),
+ * the expedition under way, a party of three caught there at the band's middle level, at the
+ * region's hub spawn (`../campaign/testStart`). `&spot=grass` or `&spot=trainer` starts on an
+ * encounter-grass tile or facing a placed trainer instead; `window.__kindrelsTestStart` tells
+ * the browser checks which spots the region has.
  */
 import type Phaser from 'phaser';
 import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
-import type { AreaId, FormId } from '../../contracts/ids';
+import { type AreaId, type FormId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import { GAME_TITLE } from '../../contracts/meta';
 import type { SaveStorage } from '../../contracts/save';
 import type { WorldState } from '../../contracts/world';
@@ -21,6 +28,7 @@ import { startExpedition } from '../../engine/world/travel';
 import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
 import { getViewport } from '../../platform/viewport';
+import type { RegionTestInfo } from '../campaign/testStart';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { startPlay } from '../slice/play';
 import { CHAPTER_0_DONE } from '../slice/story';
@@ -73,8 +81,11 @@ export function mountTitle(
       if (!ok) return;
     }
     const seed = (num('seed') ?? Date.now()) >>> 0;
-    const g = SliceGame.create(system, seed, { now: () => Date.now() });
-    const startAt = test ? params.get('start') : null;
+    const region = test ? params.get('region') : null;
+    const g = region
+      ? await regionTestGame(region, seed)
+      : SliceGame.create(system, seed, { now: () => Date.now() });
+    const startAt = test && !region ? params.get('start') : null;
     if (startAt) {
       const [areaId, x, y] = startAt.split(',');
       let w: WorldState = {
@@ -105,6 +116,35 @@ export function mountTitle(
     }
     await g.saveTo();
     play(g);
+  };
+
+  /** `&region=<id>&k=<n>[&spot=…]`: a new game inside a region (test builds only). */
+  const regionTestGame = async (region: string, seed: number): Promise<SliceGame> => {
+    const t = await import('../campaign/testStart');
+    if (!(REGION_IDS as readonly string[]).includes(region)) throw new Error(`unknown region "${region}"`);
+    const id = region as RegionId;
+    const areas = t.testAreas();
+    const k = num('k') ?? undefined;
+    const g = t.campaignTestGame(
+      system,
+      { region: id, seed, ...(k !== undefined ? { k } : {}) },
+      areas.lookup,
+      {
+        now: () => Date.now(),
+      },
+    );
+    const info: RegionTestInfo = {
+      region: id,
+      k: g.k(),
+      grass: t.grassSpot(id, areas.ids, areas.lookup, (f) => g.db.forms.has(f)),
+      trainer: t.trainerSpot(id, areas.ids, areas.lookup, g.db.trainers),
+    };
+    window.__kindrelsTestStart = info;
+    const spot = params.get('spot');
+    const at = spot === 'grass' ? info.grass : spot === 'trainer' ? info.trainer : null;
+    if (at)
+      g.world.set({ ...g.world.get(), position: { areaId: at.areaId, x: at.x, y: at.y, facing: at.facing } });
+    return g;
   };
 
   const cont = async () => {
