@@ -148,7 +148,7 @@ The existing suites still pass with the AI change (ladder, tiers, combo-balance 
 - **P5 — Call totals.** Decide whether "no call above 20%" also caps total Call use (tiers 3–4 are now at 36–44% of turns, mostly Withdraw plus Brace).
 - **P6 — championship difficulty.** The bracket is harder than the High Council at every k, and nearly unwinnable for a tier-2 or tier-3 player. Options:
   - lower the entrant kit (A: 4 + k, S: 5 + k) or the team size (S: 8);
-  - order entrants so S comes before the High Council in difficulty but under it in strength;
+  - keep S entrants below the High Council in strength (today they are the stronger opponents);
   - or define the player's expected kit (talents, held items) so the simulation can use it.
   This needs T24 data and CP7 pacing to confirm.
 - **P7 — reactive combos.** These are still 25–27% against sequential use. If the owner wants them viable, refund the user's action when the trigger does not fire, or lower `REACTIVE_COMBO_COST_MUL` further.
