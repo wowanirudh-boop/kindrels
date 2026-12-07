@@ -129,15 +129,18 @@ const cloakit = form({
     ),
     px('bill', 'jaw', 8, { surface: 'glossy' }, ...bill(78, -156, 44, 14)),
   ],
-  eyes: hollowEyes({
-    style: 'gentle',
-    at: [
-      [56, -166],
-      [76, -168],
-    ],
-    size: 24,
-    iris: 'second',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'gentle',
+      at: [
+        [56, -166],
+        [76, -168],
+      ],
+      size: 24,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [44, -158],
   mouth: [118, -150],
   center: [-8, -106],
@@ -202,15 +205,18 @@ const cloakwade = form({
     ),
     px('bill', 'jaw', 8, { surface: 'glossy' }, ...bill(72, -214, 70, 13)),
   ],
-  eyes: hollowEyes({
-    style: 'gentle',
-    at: [
-      [60, -220],
-      [75, -221],
-    ],
-    size: 22,
-    iris: 'second',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'gentle',
+      at: [
+        [60, -220],
+        [75, -221],
+      ],
+      size: 22,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [56, -214],
   mouth: [138, -206],
   center: [-8, -124],
@@ -284,15 +290,18 @@ const cloakwraith = form({
     ),
     px('bill', 'jaw', 9, { surface: 'glossy' }, ...bill(66, -236, 70, 13)),
   ],
-  eyes: hollowEyes({
-    style: 'gentle',
-    at: [
-      [55, -241],
-      [70, -242],
-    ],
-    size: 21,
-    iris: 'second',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'gentle',
+      at: [
+        [55, -241],
+        [70, -242],
+      ],
+      size: 21,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [50, -234],
   mouth: [132, -228],
   center: [0, -134],

@@ -140,7 +140,7 @@ const hazepod = form({
         { len: 30, turn: -1.6 },
       ),
     ),
-    veil([-14, -88], [52, -86], 84, 96, 3, -30),
+    veil([-18, -104], [34, -80], 80, 128, 3, -40),
     px(
       'mantle',
       'body',
@@ -175,15 +175,18 @@ const hazepod = form({
       ),
     ),
   ],
-  eyes: hollowEyes({
-    style: 'bar',
-    at: [
-      [36, -120],
-      [58, -116],
-    ],
-    size: 32,
-    iris: 'second',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'bar',
+      at: [
+        [36, -120],
+        [58, -116],
+      ],
+      size: 32,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [20, -112],
   mouth: [40, -88],
   center: [12, -130],
@@ -272,15 +275,18 @@ const hazereach = form({
       ),
     ),
   ],
-  eyes: hollowEyes({
-    style: 'bar',
-    at: [
-      [54, -126],
-      [74, -122],
-    ],
-    size: 26,
-    iris: 'second',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'bar',
+      at: [
+        [54, -126],
+        [74, -122],
+      ],
+      size: 26,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [34, -114],
   mouth: [58, -94],
   center: [-10, -130],
@@ -314,7 +320,7 @@ const hazemantle = form({
         { len: 34, turn: 1 },
       ),
     ),
-    veil([2, -112], [84, -104], 112, 104, 4, -36),
+    veil([-10, -130], [30, -100], 104, 150, 3, -80),
     px(
       'cape',
       'tail1',
@@ -372,16 +378,19 @@ const hazemantle = form({
       ),
     ),
   ],
-  eyes: hollowEyes({
-    style: 'bar',
-    at: [
-      [72, -136],
-      [92, -132],
-    ],
-    size: 24,
-    iris: 'second',
-    lid: 0.25,
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'bar',
+      at: [
+        [72, -136],
+        [92, -132],
+      ],
+      size: 24,
+      iris: 'second',
+      lid: 0.25,
+    },
+    'second',
+  ),
   head: [52, -138],
   mouth: [70, -118],
   center: [-14, -160],

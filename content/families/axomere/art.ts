@@ -663,15 +663,7 @@ const axoglow = form({
       star(44, -142, 54, 44, 18),
       ...crown(haloGills.near, haloGills.far, 13, 5),
     ),
-    px(
-      'head',
-      'head',
-      7,
-      skin,
-      ...head(66, -132, 36, 27, -10),
-      // Light: the crown of the head catches the halo's light.
-      glowRim('extra', 66, -132, 36, 27, 7, 205, 315),
-    ),
+    px('head', 'head', 7, skin, ...head(66, -132, 36, 27, -10)),
   ],
   eyes: {
     style: 'gentle',
@@ -809,7 +801,7 @@ const axodelve = form({
       { ...skin, belly: { fill: 'second', depth: 0.25 } },
       el('base', -8, -40, 70, 26, 0),
       // Terra: a dark soil crust caked along the belly.
-      hemBand('extra', -80, 64, -26, 16, { n: 5, h: 8, jag: true }),
+      hemBand('extra', -80, 64, -24, 14, { n: 5, h: 9, jag: true }),
     ),
     px(
       'mound',
@@ -822,7 +814,7 @@ const axodelve = form({
       ),
       sub(el('second', -8, -102, 18, 10, -10), 0.45),
       // Terra: packed soil strata through the mud mound.
-      ...strata('extra', -80, 50, [-92, -70], 10, 6),
+      ...strata('extra', -70, 40, [-92, -70], 10, 6),
       lw('M-30 -96L-24 -80L-34 -66', 0.8),
       lw('M10 -100L14 -86', 0.7),
       lw('M30 -82L22 -70', 0.7),

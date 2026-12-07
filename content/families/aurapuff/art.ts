@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, glowRim, lf, lw, motion, po, provenance, px, rayMarks, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  glowRim,
+  lf,
+  lw,
+  motion,
+  po,
+  provenance,
+  px,
+  rayMarks,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'aurapuff';
 const R = (v: number) => Math.round(v);
