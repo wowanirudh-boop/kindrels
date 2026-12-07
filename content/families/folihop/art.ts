@@ -303,16 +303,8 @@ function adult(o: Adult) {
         { belly: { fill: 'second', depth: 0.4 } },
         ...(g
           ? [
-              wispTrail('accent', [-52, -120], [-78, -70], 92, { angle: 146, lobes: 3, curl: 0.8 }),
-              hemBand('second', -150, -60, -42, 50, { n: 3, h: 7 }),
-              pa(
-                'base',
-                tube([
-                  [-4, -98, 20],
-                  [-40, -98, 22],
-                  [-68, -92, 20],
-                ]),
-              ),
+              wispTrail('base', [0, -132], [-30, -66], 92, { angle: 158, lobes: 3, curl: 0.9 }),
+              hemBand('second', -150, -40, -48, 50, { n: 3, h: 7 }),
             ]
           : [el('base', -50, -88, 58, 25, -14)]),
         ...(g ? [] : [sub(lf('base', -36, -72, -66, -50, 22, 2), 0.45)]),
