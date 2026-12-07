@@ -3,7 +3,7 @@
  * the playable slice's hub (`?scene=slice`, T21) with the HUD over it, or the world fixture with
  * `&to=world-fixture`. For review and the browser checks, `&screen=<id>` opens any screen on
  * fixture data (`team`, `kindrel`, `storage`, `evolution`, `bag`, `options`, `save`, `trainer`,
- * `pause`, `hud`, `talentFixture`), with `&k=<party index>`, `&tab=<id>`, `&lock=battle|stage`,
+ * `pause`, `hud`, `talentFixture`, and T26's `catalog`, `map`, `championship`), with `&k=<party index>`, `&tab=<id>`, `&lock=battle|stage`,
  * `&hall=<region>` and `&region=<region>` (the accent). With `?test=1`, `window.__kindrelsShell`
  * gives the checks read access and a few drivers.
  */
@@ -17,11 +17,14 @@ import { contentAreaSources } from '../../world/areas';
 import { AreaCache } from '../../world/sim/areaCache';
 import { WORLD_SCENE_KEY } from '../../world/WorldScene';
 import { applyRegionAccent, createKit, h, type Kit, screen } from '../kit';
+import { catalogScreen } from './catalog/catalog';
+import { championshipScreen } from './championship/championship';
 import { fixtureState, syntheticArchetypes } from './fixtures';
 import { ScreenHost, type ShellScreenId } from './host';
 import { evolutionScreen } from './kindrel/evolution';
 import { kindrelScreen } from './kindrel/kindrel';
 import { type GraphView, talentGraph } from './kindrel/talents';
+import { type MapWorld, mapScreen } from './map/map';
 import { emptyState, type ShellModel as Model, ShellModel, type ShellState } from './model';
 import type { NewGameChoice, ShellEnv } from './shell/env';
 import { type AreaInfo, type Hud, mountHud } from './shell/hud';
@@ -77,8 +80,11 @@ function syntheticView(): GraphView {
   };
 }
 
-function registerScreens(host: ScreenHost, env: ShellEnv): void {
+function registerScreens(host: ScreenHost, env: ShellEnv, world: () => MapWorld | null): void {
   host
+    .register('catalog', catalogScreen())
+    .register('map', mapScreen({ world }))
+    .register('championship', championshipScreen())
     .register('title', titleScreen(env))
     .register('newGame', newGameScreen(env))
     .register('credits', creditsScreen)
@@ -275,7 +281,12 @@ export async function startShell(game: Phaser.Game, params: URLSearchParams): Pr
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     },
   };
-  registerScreens(host, env);
+  // The Map reads the overworld's position; the shell keeps no world slice of its own.
+  const mapWorld = (): MapWorld | null => {
+    const a = currentArea();
+    return a ? { areaId: a.id, visited: [a.id] } : null;
+  };
+  registerScreens(host, env, mapWorld);
   await env.refreshSlots();
 
   host.onEmpty = () => {
@@ -298,7 +309,10 @@ export async function startShell(game: Phaser.Game, params: URLSearchParams): Pr
     void host.open('pause');
     if (fixture !== 'pause') {
       const tab = params.get('tab');
-      void host.open(fixture as ShellScreenId, { uid, ...(tab ? { tab } : {}) });
+      // `query` carries the URL to the screens that build their own fixtures (T26: catalog, map,
+      // championship); the other screens ignore it.
+      const query = Object.fromEntries(params);
+      void host.open(fixture as ShellScreenId, { uid, query, ...(tab ? { tab } : {}) });
     }
   }
 

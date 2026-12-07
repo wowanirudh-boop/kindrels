@@ -1,16 +1,18 @@
 /**
- * Habitats of the First Wilds (world-regions draft §3.3–3.4, §3.7; track R8).
+ * Habitats of the First Wilds (world-regions draft §3.3–3.4, §3.7; tracks R8 and T24).
  *
- * STAND-INS: every form below is one of the twelve pilot families, used in place of the First
- * Wilds families that later catalog batches will bring. The type mix per habitat is listed in
- * `NOTES.md`; a real family replaces a stand-in one for one when it has the same types. See
- * `STAND_IN_PROVENANCE`.
+ * Real forms (track T24): every slot is a form of the First Wilds catalog
+ * (`content/catalog/plan.json`, the region's slots bound to families). Only forms whose
+ * `obtain` lists `wild` spawn, and every one of them spawns somewhere: 82 forms over 24
+ * habitats. Evolved forms are reached by evolution, and the five legendaries by their own
+ * events, so neither is in a habitat. Single-stage forms are rare or very rare; forms follow
+ * their briefs' habitat lines where a brief names a First Wilds place (the volcanic scree, the
+ * estuary mud flats, the night forest), and otherwise their types' climate.
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). First Wilds is the
  * third advanced region, so its band on first entry is `bandFor(FIRST_WILDS_COMPLETED)`
  * (five standard regions and two advanced ones completed). The first route sits low in the
- * band and the later routes, the landmarks and the caverns climb towards its top. Evolved
- * forms are rare.
+ * band and the later routes, the landmarks and the caverns climb towards its top.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
@@ -49,19 +51,22 @@ export const FIRST_WILDS_LEVELS = {
   glowroot: [560, 720],
 } as const satisfies Record<string, RelLevel>;
 
-export const STAND_IN_PROVENANCE: Provenance = {
+export const HABITAT_PROVENANCE: Provenance = {
   method: 'hand-written',
   author: 'assistant',
-  brief: 'planning/tracks/R8.md (stand-in forms from the pilot families)',
+  brief: 'planning/tracks/T24.md (catalog forms; layout from planning/tracks/R8.md)',
   briefVersion: 1,
   reviewedBatch: 'unreviewed',
   date: '2026-12-07',
 };
 
+/** The habitats' provenance under its R8 name, kept for existing imports. */
+export const STAND_IN_PROVENANCE: Provenance = HABITAT_PROVENANCE;
+
 const L = FIRST_WILDS_LEVELS;
 const region: RegionId = 'first-wilds';
 
-/** `[form, weight]` or `[form, weight, rarity, extra]`: one stand-in slot. */
+/** `[form, weight]` or `[form, weight, rarity, extra]`: one slot. */
 type Row = readonly [string, number, Rarity?, Partial<Pick<HabitatSlot, 'periods' | 'weather'>>?];
 
 function habitat(
@@ -81,7 +86,7 @@ function habitat(
     underground,
     method,
     slots: rows.map(([form, weight, rarity, extra]) => ({
-      formId: form as FormId, // stand-in: a pilot family
+      formId: form as FormId,
       weight,
       relLevel,
       rarity: rarity ?? 'common',
@@ -95,177 +100,189 @@ const night = (): Pick<HabitatSlot, 'periods'> => ({ periods: ['evening', 'night
 export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   // Volcanic badlands (hot).
   habitat('cinderfall-ashscrub', 'hot', 'ash scrub', 'walk', false, L.cinderfall, [
-    ['brimbub', 35],
-    ['sandsift', 30],
-    ['zapsand', 20],
-    ['curlguard', 15],
-    ['brimboil', 6, 'rare'],
+    ['oastchick', 35],
+    ['logcub', 30],
+    ['tuffcub', 25],
+    ['charlug', 20],
+    ['wickwing', 8, 'rare'],
   ]),
   habitat('firstnest-embers', 'hot', 'caldera embers', 'walk', false, L.firstNest, [
-    ['brimbub', 30],
-    ['kiteray', 25],
-    ['zapsand', 20],
-    ['hushfang', 8, 'rare', night()],
-    ['raydrake', 8, 'rare'],
+    ['hexember', 30],
+    ['charlug', 25],
+    ['wickwing', 20, 'uncommon'],
+    ['tektibun', 15, 'uncommon', night()],
+    ['rakulit', 15, 'uncommon'],
   ]),
   // Ancient grassland (plains).
   habitat('dawnstep-longgrass', 'plains', 'tall grass', 'walk', false, L.dawnstep, [
-    ['shagling', 35],
-    ['dropod', 30],
-    ['nutgrub', 25],
-    ['kiteray', 10],
-    ['ledgehorn', 6, 'rare'],
+    ['nubhowl', 35],
+    ['twigjab', 30],
+    ['rushpip', 25],
+    ['whambud', 15, 'uncommon'],
+    ['fenstilt', 15, 'uncommon'],
+    ['asterfist', 4, 'very-rare'],
   ]),
   habitat('dawnstep-meadow', 'plains', 'flower meadow', 'walk', false, L.dawnstep, [
-    ['nutgrub', 30],
-    ['kiteray', 20],
-    ['raggard', 20, 'common', night()],
-    ['curlguard', 15],
-    ['seedroller', 6, 'rare'],
+    ['ryefawn', 30],
+    ['aerofuzz', 25],
+    ['vowpetal', 20, 'uncommon'],
+    ['whirnymph', 20],
+    ['revclick', 15, 'uncommon', night()],
+    ['hopleaf', 5, 'rare'],
   ]),
   // Primeval glacier (cold).
   habitat('rimewind-snowdrift', 'cold', 'snowdrifts', 'walk', false, L.rimewind, [
-    ['narwee', 25],
-    ['shagling', 25],
-    ['raggard', 20],
-    ['curlguard', 15],
-    ['pennantom', 6, 'rare'],
+    ['firnfinch', 35],
+    ['veerpip', 30],
+    ['eiderpuff', 20, 'uncommon'],
+    ['rungkin', 20],
+    ['wynmote', 10, 'uncommon', night()],
+    ['zastrusk', 5, 'rare'],
   ]),
   habitat('glacier-icefield', 'cold', 'ice field', 'walk', false, L.glacier, [
-    ['narwee', 30],
-    ['echolet', 25],
-    ['kiteray', 15],
-    ['choirwing', 8, 'rare'],
-    ['spirewhal', 6, 'rare'],
+    ['zirbud', 30],
+    ['firnfinch', 25],
+    ['wynmote', 15, 'uncommon', night()],
+    ['nivisnout', 6, 'rare'],
+    ['algiloth', 3, 'very-rare'],
   ]),
   habitat('glacier-tarn', 'cold', 'glacial tarn', 'water', false, L.glacierWater, [
-    ['puffwick', 40],
-    ['narwee', 35],
-    ['raggard', 8, 'rare'],
-    ['spirewhal', 6, 'rare'],
+    ['wobfin', 35],
+    ['eiderpuff', 30],
+    ['axomere', 15, 'uncommon'],
+    ['zastrusk', 5, 'rare'],
   ]),
   habitat('mirror-lake-water', 'cold', 'still lake', 'water', false, L.mirrorLake, [
-    ['puffwick', 40],
-    ['stiltsprout', 30],
-    ['narwee', 25],
-    ['choirwing', 10, 'rare'],
+    ['axomere', 35],
+    ['ebbpinch', 30],
+    ['wetwader', 20, 'uncommon'],
+    ['algiloth', 3, 'very-rare'],
   ]),
   // Red-rock desert (arid).
   habitat('redrock-scrub', 'arid', 'red scrub', 'walk', false, L.redrock, [
-    ['sandsift', 30],
-    ['zapsand', 25],
-    ['shagling', 20],
-    ['brimbub', 15],
-    ['ledgehorn', 6, 'rare'],
+    ['rubbun', 35],
+    ['tuskpup', 25],
+    ['lashrill', 20, 'uncommon'],
+    ['leadwart', 15, 'uncommon'],
+    ['vanacurl', 10, 'uncommon'],
   ]),
   habitat('redrock-dunes', 'arid', 'deep dunes', 'walk', false, L.dunes, [
-    ['sandsift', 35],
-    ['nutgrub', 20],
-    ['kiteray', 15],
-    ['duneloop', 10, 'rare'],
+    ['voidhatch', 30, 'common', night()],
+    ['wallowmud', 30],
+    ['rubbun', 20],
+    ['jaspling', 8, 'rare'],
+    ['ammorbit', 4, 'very-rare'],
   ]),
   habitat('fossil-grit', 'arid', 'bone grit', 'walk', false, L.fossil, [
-    ['echolet', 25],
-    ['raggard', 25],
-    ['curlguard', 20],
-    ['starwinder', 4, 'very-rare'],
+    ['eonfern', 30],
+    ['vanacurl', 25],
+    ['wakefoal', 20, 'uncommon'],
+    ['whambud', 15, 'uncommon'],
+    ['cymbolt', 8, 'rare'],
   ]),
   habitat('fossil-dig', 'arid', 'fossil beds', 'dig', false, L.fossil, [
-    ['sandsift', 40],
-    ['zapsand', 25],
-    ['duneloop', 12, 'rare'],
-    ['starwinder', 4, 'very-rare'],
+    ['wardnub', 35],
+    ['onyxcoil', 30],
+    ['holsnout', 15, 'uncommon'],
+    ['zenibound', 4, 'very-rare'],
   ]),
   // Tidal estuary (coast).
   habitat('brackwater-reeds', 'coast', 'reed beds', 'walk', false, L.brackwater, [
-    ['dropod', 35],
-    ['echolet', 25],
-    ['nutgrub', 20],
-    ['seedroller', 8, 'rare'],
+    ['voltmite', 35],
+    ['wetwader', 25],
+    ['zodiweb', 20, 'uncommon', night()],
+    ['whirnymph', 15],
+    ['vigilpod', 10, 'uncommon', night()],
   ]),
   habitat('brackwater-channel', 'coast', 'estuary channel', 'water', false, L.brackwater, [
-    ['puffwick', 45],
-    ['narwee', 25],
-    ['dropod', 20],
-    ['beaconbill', 8, 'rare'],
-    ['mangrovern', 4, 'rare'],
+    ['wobfin', 40],
+    ['zestink', 25],
+    ['arcfledge', 20, 'uncommon'],
+    ['ebbpinch', 15, 'uncommon'],
+    ['aurapuff', 5, 'rare'],
   ]),
   // Giant-tree forest (forest).
   habitat('greatroot-ferns', 'forest', 'root ferns', 'walk', false, L.greatroot, [
-    ['nutgrub', 35],
-    ['dropod', 25],
-    ['shagling', 15],
-    ['raggard', 15, 'common', night()],
-    ['seedroller', 8, 'rare'],
+    ['yewcurl', 35],
+    ['exojab', 30],
+    ['nookfern', 25],
+    ['xylonip', 15, 'uncommon'],
+    ['fifecada', 5, 'rare'],
   ]),
   habitat('heartwood-floor', 'forest', 'forest floor', 'walk', false, L.heartwood, [
-    ['seedroller', 15],
-    ['kiteray', 20],
-    ['raggard', 20, 'common', night()],
-    ['echolet', 20],
-    ['grovescarab', 5, 'rare'],
+    ['elmsprig', 30],
+    ['oakshoot', 25],
+    ['noctkit', 20, 'uncommon', night()],
+    ['urslow', 15, 'uncommon', night()],
+    ['rheokit', 15, 'uncommon'],
+    ['eavehang', 5, 'rare'],
   ]),
   habitat('heartwood-pools', 'forest', 'root pools', 'water', false, L.heartwoodPools, [
-    ['stiltsprout', 30],
-    ['puffwick', 30],
-    ['dropod', 25],
-    ['mangrovern', 8, 'rare'],
+    ['oozeskip', 35],
+    ['zestink', 25],
+    ['orbwade', 20, 'uncommon'],
+    ['nettlepuff', 15, 'uncommon'],
   ]),
   habitat('origintree-roots', 'forest', 'ancient roots', 'walk', false, L.originTree, [
-    ['kiteray', 25],
-    ['seedroller', 25],
-    ['hushfang', 20, 'common', night()],
-    ['raydrake', 10, 'rare'],
-    ['starwinder', 3, 'very-rare'],
+    ['threnwhelp', 25, 'uncommon'],
+    ['xylonip', 25],
+    ['wispaw', 20, 'uncommon', night()],
+    ['oldbrowse', 5, 'rare'],
+    ['rheokit', 15, 'uncommon'],
   ]),
   // Primordial caverns (underground).
   habitat('hollow-echoes', 'arid', 'echoing galleries', 'walk', true, L.hollows, [
-    ['echolet', 40],
-    ['raggard', 25],
-    ['zapsand', 20],
-    ['hushfang', 8, 'rare'],
-    ['choirwing', 5, 'rare'],
+    ['velkit', 35],
+    ['ulubell', 25],
+    ['tuskpup', 20],
+    ['asterfist', 5, 'rare'],
+    ['leadwart', 15, 'uncommon'],
   ]),
   habitat('hollow-dig', 'arid', 'hollow dig chamber', 'dig', true, L.hollows, [
-    ['sandsift', 40],
-    ['zapsand', 30],
-    ['duneloop', 15, 'rare'],
-    ['starwinder', 4, 'very-rare'],
+    ['holsnout', 35],
+    ['wallowmud', 25],
+    ['hailcub', 20, 'uncommon'],
+    ['ammorbit', 4, 'very-rare'],
   ]),
   habitat('magma-gallery', 'hot', 'lava galleries', 'walk', true, L.magma, [
-    ['brimbub', 35],
-    ['zapsand', 25],
-    ['curlguard', 20],
-    ['brimboil', 8, 'rare'],
-    ['platefist', 4, 'rare'],
+    ['rakulit', 35],
+    ['hexember', 25],
+    ['tuffcub', 20],
+    ['zincoil', 15, 'uncommon'],
+    ['roastork', 5, 'rare'],
   ]),
   habitat('magma-dig', 'hot', 'magma dig chamber', 'dig', true, L.magma, [
-    ['sandsift', 40],
-    ['brimbub', 25],
-    ['platefist', 8, 'rare'],
-    ['starwinder', 4, 'very-rare'],
+    ['onyxcoil', 35],
+    ['hailcub', 25],
+    ['wardnub', 15, 'uncommon'],
+    ['zenibound', 4, 'very-rare'],
   ]),
   habitat('glowroot-hollow', 'forest', 'glowing root galleries', 'walk', true, L.glowroot, [
-    ['echolet', 30],
-    ['nutgrub', 25],
-    ['raggard', 20],
-    ['choirwing', 8, 'rare'],
-    ['pennantom', 6, 'rare'],
+    ['lampip', 30],
+    ['eeriefoal', 25],
+    ['rivglim', 20, 'uncommon'],
+    ['tombcarp', 5, 'rare'],
+    ['zoltspore', 5, 'rare'],
   ]),
   habitat('glowroot-pools', 'forest', 'root-lit pools', 'water', true, L.glowroot, [
-    ['stiltsprout', 30],
-    ['puffwick', 30],
-    ['beaconbill', 10, 'rare'],
-    ['spirewhal', 5, 'rare'],
+    ['orbwade', 30],
+    ['ebbpinch', 25],
+    ['arcfledge', 15, 'uncommon'],
+    ['zincoil', 10, 'uncommon'],
+    ['aurapuff', 4, 'rare'],
   ]),
 ];
 
 /**
- * A stand-in catalog for the validators: the forms the region spawns. The real catalog is
- * creature-design's (`content/catalog/first-wilds.ts`) and arrives with its batch.
+ * The forms the region spawns, as a catalog for the world validators. The full region catalog
+ * (wild, evolved and legendary forms) is the catalog plan's; tests/sim/regions/first-wilds
+ * checks that every slot here is in it and that every catalog form is obtainable.
  */
-export const FIRST_WILDS_STAND_IN_CATALOG: RegionCatalog = {
+export const FIRST_WILDS_WILD_CATALOG: RegionCatalog = {
   regionId: region,
   exclusive: [],
   shared: [...new Set(FIRST_WILDS_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)))],
 };
+
+/** The R8 name of the same catalog, kept for existing imports. */
+export const FIRST_WILDS_STAND_IN_CATALOG: RegionCatalog = FIRST_WILDS_WILD_CATALOG;

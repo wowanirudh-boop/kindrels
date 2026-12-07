@@ -1,18 +1,22 @@
 /**
- * Habitats of the Terrace Highlands (world-regions draft §3.3–3.4; track R2).
+ * Habitats of the Terrace Highlands (world-regions draft §3.3–3.4; tracks R2 and T24).
  *
- * STAND-INS: every form below is one of the twelve pilot families, used in place of the
- * Terrace families that a later batch brings. They were picked by type and climate so that a
- * real catalog can replace them one for one (see `TERRACE_TYPE_MIX` and the region's NOTES.md).
- * Only the habitat shapes, the slot counts and the types are the plan; the forms are not.
+ * Wild tables bound to the real catalog (`./catalog.ts`): every slot is a form the plan binds
+ * to this region whose `obtain` includes `wild`, placed in a habitat of a climate its family
+ * brief lists (forms whose brief marks them underground go to the cellar and ice-cave
+ * galleries where the climate allows). Every wild-obtainable catalog form has at least one
+ * slot; evolved forms are obtained by evolution and legendaries by their story encounters, so
+ * neither spawns here. `tests/sim/regions/terrace/` checks all of this.
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). The region rises from
- * Barley Terraces [40, 120] to Glacier Lake [460, 540]. Evolved forms are rare.
+ * Barley Terraces [40, 120] to Glacier Lake [460, 540]. The habitat shapes, methods and level
+ * positions are track R2's; T24 changed only the forms and their weights.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
+import { TERRACE_CATALOG } from './catalog';
 
 /** Level placement per habitat (per mille of the band). */
 export const TERRACE_LEVELS = {
@@ -32,10 +36,10 @@ export const TERRACE_LEVELS = {
   glacier: [460, 540],
 } as const satisfies Record<string, RelLevel>;
 
-export const TERRACE_STAND_IN_PROVENANCE: Provenance = {
+export const TERRACE_HABITAT_PROVENANCE: Provenance = {
   method: 'hand-written',
   author: 'assistant',
-  brief: 'planning/tracks/R2.md (stand-in forms from the pilot families)',
+  brief: 'planning/tracks/T24.md (wild tables bound to the catalog plan)',
   briefVersion: 1,
   reviewedBatch: 'unreviewed',
   date: '2026-12-07',
@@ -48,6 +52,7 @@ const slot = (
   extra: Partial<Omit<HabitatSlot, 'formId' | 'weight' | 'relLevel'>> = {},
 ): HabitatSlot => ({ formId: formId as FormId, weight, relLevel, rarity: 'common', ...extra });
 const rare = { rarity: 'rare' } as const;
+const night = { periods: ['evening', 'night'] } as Pick<HabitatSlot, 'periods'>;
 
 const region: RegionId = 'terrace';
 const L = TERRACE_LEVELS;
@@ -62,11 +67,14 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('dropod', 35, L.barley), // stand-in: grass
-      slot('nutgrub', 30, L.barley), // stand-in: bug
-      slot('shagling', 25, L.barley), // stand-in: normal
-      slot('sandsift', 10, L.barley), // stand-in: terra
-      slot('ledgehorn', 5, L.barley, rare), // stand-in, evolved: normal, rock
+      slot('fodderpip', 30, L.barley), // normal
+      slot('furlin', 25, L.barley), // grass
+      slot('ryefawn', 20, L.barley), // grass
+      slot('fenstilt', 20, L.barley), // normal
+      slot('dynaflit', 15, L.barley), // bug, electric
+      slot('fieldbore', 12, L.barley), // terra
+      slot('dawnsprig', 10, L.barley), // grass, water
+      slot('fanemoth', 5, L.barley, rare), // light
     ],
   },
   {
@@ -77,11 +85,16 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('curlguard', 30, L.meadow), // stand-in: fighting, metal
-      slot('zapsand', 25, L.meadow), // stand-in: rock, electric
-      slot('echolet', 20, L.meadow, { periods: ['night'] }), // stand-in: normal, nocturnal
-      slot('raggard', 20, L.meadow, { periods: ['evening', 'night'] }), // stand-in: ghost, nocturnal
-      slot('seedroller', 5, L.meadow, rare), // stand-in, evolved: bug, grass
+      slot('dukehop', 20, L.meadow), // fighting, electric
+      slot('folihop', 20, L.meadow), // air, grass
+      slot('cablefry', 18, L.meadow), // electric
+      slot('dormorel', 15, L.meadow), // terra, grass
+      slot('cloakit', 15, L.meadow, night), // ghost
+      slot('dimnook', 12, L.meadow, { periods: ['night'] }), // dark, normal
+      slot('torchkin', 12, L.meadow), // fire
+      slot('eonfern', 10, L.meadow), // grass, terra
+      slot('zincoil', 8, L.meadow), // bug, metal
+      slot('illumite', 6, L.meadow, rare), // light
     ],
   },
   {
@@ -92,11 +105,15 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('kiteray', 30, L.ridge), // stand-in: dragon
-      slot('shagling', 30, L.ridge), // stand-in: normal
-      slot('ledgehorn', 20, L.ridge), // stand-in, evolved: normal, rock
-      slot('raydrake', 8, L.ridge, { ...rare, weather: ['wind'] }), // stand-in, evolved: dragon, air
-      slot('pennantom', 8, L.ridge, rare), // stand-in, evolved: ghost, air
+      slot('dingwhelk', 20, L.ridge), // metal
+      slot('dauntfang', 15, L.ridge), // dragon
+      slot('dashember', 15, L.ridge), // fire, fighting
+      slot('draftkite', 15, L.ridge, { weather: ['wind'] }), // dragon
+      slot('rivglim', 12, L.ridge), // metal, light
+      slot('fellstride', 12, L.ridge), // normal
+      slot('tombcarp', 10, L.ridge, night), // ghost
+      slot('threnwhelp', 6, L.ridge, rare), // dragon, ghost
+      slot('cuspecter', 5, L.ridge, rare), // metal, ghost
     ],
   },
   // ---- coast: the escarpment shingle and the harbour -------------------------------------
@@ -108,11 +125,14 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('brimbub', 30, L.shingle), // stand-in: fire, poison (vent seeps on the escarpment)
-      slot('puffwick', 30, L.shingle), // stand-in: water
-      slot('sandsift', 20, L.shingle), // stand-in: terra
-      slot('stiltsprout', 10, L.shingle), // stand-in, evolved: grass, water
-      slot('platefist', 5, L.shingle, rare), // stand-in, evolved: fighting, metal
+      slot('dockpinch', 25, L.shingle), // metal, water
+      slot('cobblecalf', 20, L.shingle), // rock
+      slot('tarnewtle', 15, L.shingle), // poison, dark
+      slot('clackpip', 15, L.shingle), // metal, astra
+      slot('cowlspin', 15, L.shingle, night), // dark
+      slot('oakshoot', 12, L.shingle), // grass, metal
+      slot('axomere', 10, L.shingle), // psychic
+      slot('aurapuff', 5, L.shingle, rare), // light
     ],
   },
   {
@@ -123,10 +143,11 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('puffwick', 45, L.harbour), // stand-in: water
-      slot('narwee', 30, L.harbour), // stand-in: water, ice
-      slot('stiltsprout', 15, L.harbour), // stand-in, evolved: grass, water
-      slot('beaconbill', 8, L.harbour, rare), // stand-in, evolved: water, light
+      slot('ebbpinch', 35, L.harbour), // water
+      slot('tinsbill', 25, L.harbour), // light, electric
+      slot('dockpinch', 20, L.harbour), // metal, water
+      slot('nettlepuff', 10, L.harbour), // air, poison
+      slot('lampip', 6, L.harbour, rare), // light
     ],
   },
   // ---- forest: the cloud forest ------------------------------------------------------------
@@ -138,11 +159,17 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('nutgrub', 35, L.cloudwood), // stand-in: bug
-      slot('dropod', 30, L.cloudwood), // stand-in: grass
-      slot('raggard', 25, L.cloudwood, { periods: ['evening', 'night'] }), // stand-in: ghost, nocturnal
-      slot('choirwing', 8, L.cloudwood, rare), // stand-in, evolved: psychic
-      slot('seedroller', 8, L.cloudwood, rare), // stand-in, evolved: bug, grass
+      slot('dreylift', 25, L.cloudwood), // air
+      slot('xylonip', 22, L.cloudwood), // bug
+      slot('nookfern', 20, L.cloudwood), // grass
+      slot('flitglow', 18, L.cloudwood), // light, air
+      slot('charlug', 15, L.cloudwood), // normal, fire
+      slot('fifecada', 15, L.cloudwood), // bug
+      slot('orbwade', 12, L.cloudwood, night), // astra
+      slot('frostbur', 12, L.cloudwood), // grass, ice
+      slot('lockantler', 10, L.cloudwood), // metal
+      slot('undertusk', 10, L.cloudwood), // terra, fighting
+      slot('oldbrowse', 5, L.cloudwood, rare), // normal, dragon
     ],
   },
   // ---- hot: the geothermal gorge -------------------------------------------------------------
@@ -154,11 +181,12 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('brimbub', 35, L.cinder), // stand-in: fire, poison
-      slot('zapsand', 25, L.cinder), // stand-in: rock, electric
-      slot('sandsift', 20, L.cinder), // stand-in: terra
-      slot('curlguard', 20, L.cinder), // stand-in: fighting, metal
-      slot('brimboil', 8, L.cinder, rare), // stand-in, evolved: fire, poison
+      slot('dazfume', 30, L.cinder), // fire, poison
+      slot('roastork', 25, L.cinder), // fire
+      slot('ignitad', 20, L.cinder), // psychic, fire
+      slot('lycespin', 20, L.cinder), // bug
+      slot('impkin', 15, L.cinder), // normal
+      slot('fumarax', 5, L.cinder, rare), // dragon, fire
     ],
   },
   // ---- arid: the rain-shadow plateau -----------------------------------------------------------
@@ -170,11 +198,12 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('sandsift', 35, L.plateau), // stand-in: terra
-      slot('shagling', 30, L.plateau), // stand-in: normal
-      slot('zapsand', 25, L.plateau), // stand-in: rock, electric
-      slot('duneloop', 8, L.plateau, rare), // stand-in, evolved: terra
-      slot('tierback', 6, L.plateau, rare), // stand-in, evolved: normal, rock
+      slot('tuffcub', 25, L.plateau), // rock
+      slot('itchspin', 25, L.plateau), // poison
+      slot('ferrumble', 20, L.plateau), // metal
+      slot('rockpika', 20, L.plateau), // rock
+      slot('humdrom', 12, L.plateau), // psychic
+      slot('firnfinch', 10, L.plateau), // ice, air
     ],
   },
   {
@@ -185,11 +214,11 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('sandsift', 35, L.dunes), // stand-in: terra
-      slot('duneloop', 25, L.dunes), // stand-in, evolved: terra
-      slot('zapsand', 20, L.dunes), // stand-in: rock, electric
-      slot('hushfang', 10, L.dunes, { ...rare, periods: ['evening', 'night'] }), // stand-in: dark
-      slot('starwinder', 6, L.dunes, rare), // stand-in, evolved: terra, astra
+      slot('holsnout', 30, L.dunes), // astra, terra
+      slot('lycespin', 20, L.dunes), // bug
+      slot('tuffcub', 15, L.dunes), // rock
+      slot('hauntmite', 15, L.dunes, night), // ghost, light
+      slot('jaspling', 8, L.dunes, rare), // dragon
     ],
   },
   // ---- cold: the pass and the glacier lake -----------------------------------------------------
@@ -201,11 +230,13 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('narwee', 30, L.icefall), // stand-in: water, ice
-      slot('curlguard', 25, L.icefall), // stand-in: fighting, metal
-      slot('kiteray', 25, L.icefall), // stand-in: dragon
-      slot('choirwing', 15, L.icefall), // stand-in, evolved: psychic
-      slot('spirewhal', 6, L.icefall, rare), // stand-in, evolved: water, ice
+      slot('hoarsprig', 25, L.icefall), // ice
+      slot('denrime', 20, L.icefall), // ice, rock
+      slot('delfkid', 20, L.icefall), // rock
+      slot('firnfinch', 20, L.icefall), // ice, air
+      slot('draftkite', 15, L.icefall), // dragon
+      slot('chillcurl', 15, L.icefall), // bug, ice
+      slot('fissurefang', 5, L.icefall, rare), // rock, dragon
     ],
   },
   {
@@ -216,11 +247,16 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('curlguard', 30, L.lakeShore), // stand-in: fighting, metal
-      slot('narwee', 25, L.lakeShore), // stand-in: water, ice
-      slot('echolet', 25, L.lakeShore), // stand-in: normal
-      slot('raggard', 15, L.lakeShore, { periods: ['night'] }), // stand-in: ghost, nocturnal
-      slot('platefist', 6, L.lakeShore, rare), // stand-in, evolved: fighting, metal
+      slot('dipotter', 25, L.lakeShore), // water
+      slot('fossipinch', 20, L.lakeShore), // rock
+      slot('loamsnout', 20, L.lakeShore), // terra
+      slot('digbun', 15, L.lakeShore), // rock, terra
+      slot('leamling', 15, L.lakeShore), // light
+      slot('icequill', 15, L.lakeShore), // poison, ice
+      slot('irnscute', 12, L.lakeShore), // metal, dark
+      slot('inkwisp', 12, L.lakeShore, { periods: ['night'] }), // ghost
+      slot('fellstride', 10, L.lakeShore), // normal
+      slot('nettlepuff', 8, L.lakeShore), // air, poison
     ],
   },
   {
@@ -231,10 +267,10 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('narwee', 40, L.glacier), // stand-in: water, ice
-      slot('puffwick', 35, L.glacier), // stand-in: water
-      slot('beaconbill', 10, L.glacier, rare), // stand-in, evolved: water, light
-      slot('spirewhal', 8, L.glacier, rare), // stand-in, evolved: water, ice
+      slot('dipotter', 35, L.glacier), // water
+      slot('ebbpinch', 30, L.glacier), // water
+      slot('icequill', 15, L.glacier), // poison, ice
+      slot('lampip', 6, L.glacier, rare), // light
     ],
   },
   // ---- underground ---------------------------------------------------------------------------------
@@ -246,11 +282,11 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('echolet', 35, L.cellars), // stand-in: normal
-      slot('raggard', 30, L.cellars), // stand-in: ghost
-      slot('nutgrub', 20, L.cellars), // stand-in: bug
-      slot('choirwing', 8, L.cellars, rare), // stand-in, evolved: psychic
-      slot('hushfang', 6, L.cellars, rare), // stand-in, evolved: dark
+      slot('impkin', 30, L.cellars), // normal
+      slot('elmsprig', 25, L.cellars), // grass
+      slot('hobcap', 25, L.cellars), // ghost
+      slot('lampip', 15, L.cellars), // light
+      slot('asterfist', 5, L.cellars, rare), // fighting, astra
     ],
   },
   {
@@ -261,9 +297,9 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 55, L.cellars), // stand-in: terra
-      slot('zapsand', 30, L.cellars), // stand-in: rock, electric
-      slot('starwinder', 5, L.cellars, rare), // stand-in, evolved: terra, astra
+      slot('undertusk', 45, L.cellars), // terra, fighting
+      slot('impkin', 30, L.cellars), // normal
+      slot('asterfist', 6, L.cellars, rare), // fighting, astra
     ],
   },
   {
@@ -274,11 +310,12 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('narwee', 35, L.iceCaves), // stand-in: water, ice
-      slot('hushfang', 25, L.iceCaves), // stand-in: dark
-      slot('choirwing', 20, L.iceCaves), // stand-in, evolved: psychic
-      slot('curlguard', 20, L.iceCaves), // stand-in: fighting, metal
-      slot('raggard', 10, L.iceCaves), // stand-in: ghost
+      slot('drippoda', 30, L.iceCaves), // poison, ice
+      slot('dartmite', 25, L.iceCaves), // bug, metal
+      slot('chillcurl', 15, L.iceCaves), // bug, ice
+      slot('inkwisp', 15, L.iceCaves), // ghost
+      slot('tuskpup', 15, L.iceCaves), // rock
+      slot('asterfist', 5, L.iceCaves, rare), // fighting, astra
     ],
   },
   {
@@ -289,20 +326,14 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 50, L.iceCaves), // stand-in: terra
-      slot('zapsand', 30, L.iceCaves), // stand-in: rock, electric
-      slot('glasstorm', 6, L.iceCaves, rare), // stand-in, evolved: rock, electric
-      slot('platefist', 5, L.iceCaves, rare), // stand-in, evolved: fighting, metal
+      slot('digbun', 30, L.iceCaves), // rock, terra
+      slot('loamsnout', 30, L.iceCaves), // terra
+      slot('fossipinch', 20, L.iceCaves), // rock
+      slot('tuskpup', 15, L.iceCaves), // rock
+      slot('delfkid', 10, L.iceCaves), // rock
     ],
   },
 ];
 
-/**
- * A stand-in catalog for the validators: the forms the region spawns. The real catalog is
- * creature-design's (`content/catalog/terrace.ts`) and comes with its family batch.
- */
-export const TERRACE_STAND_IN_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...new Set(TERRACE_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)))],
-};
+/** The region's catalog, for the validators (`./catalog.ts`, copied from the plan). */
+export const TERRACE_HABITAT_CATALOG: RegionCatalog = TERRACE_CATALOG;
