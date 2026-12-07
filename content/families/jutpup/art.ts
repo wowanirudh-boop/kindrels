@@ -1,0 +1,196 @@
+import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import { ci, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+
+const family = 'jutpup';
+/** Icy blue-grey hide, brown tidal mud, clear ice tusks, a cream whisker pad. */
+const palette = { base: '#A9C6D3', second: '#7A5E48', accent: '#DDF5FF', extra: '#F1E3CF' };
+const r = Math.round;
+
+interface Walrus {
+  /** Head centre and radius. */
+  hx: number;
+  hy: number;
+  hr: number;
+  /** Body length behind x = 0 and hump height. */
+  L: number;
+  H: number;
+  /** Tusk length below the whisker pad. */
+  T: number;
+  mud?: boolean;
+  floe?: ArtPiece;
+}
+
+/** A tusk: a faceted tapering ice blade with a facet seam. */
+const tusk = (x: number, y: number, len: number, w: number, lean: number) => [
+  sub(po('accent', x - w / 2, y, x + w / 2, y, r(x + lean + w * 0.18), y + len, r(x + lean - w * 0.15), r(y + len - w * 0.5)), 0.5),
+  lw(`M${x} ${y + 4}L${r(x + lean)} ${r(y + len - w * 0.4)}`, 0.6),
+];
+
+/** A flipper: a leaf with digit seams. */
+const flipper = (fill: 'base' | 'second', x1: number, y1: number, x2: number, y2: number, w: number, bend: number) => {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  return [
+    lf(fill, x1, y1, x2, y2, w, bend),
+    lw(`M${r(mx - w * 0.1)} ${r(my - w * 0.2)}L${r(x2 - (x2 - x1) * 0.12 - w * 0.12)} ${r(y2 - (y2 - y1) * 0.12)}`, 0.6),
+    lw(`M${r(mx + w * 0.1)} ${r(my + w * 0.05)}L${r(x2 - (x2 - x1) * 0.1 + w * 0.12)} ${r(y2 - (y2 - y1) * 0.1)}`, 0.6),
+  ];
+};
+
+/** Dried mud plates on the caked underside: crack seams. */
+const cracks = (x0: number, hx: number, H: number) => {
+  const y = -r(H * 0.12);
+  const w = (hx - x0) / 4;
+  return [0, 1, 2].map((i) =>
+    lw(`M${r(x0 + w * (i + 0.7))} -4L${r(x0 + w * (i + 0.9))} ${y}L${r(x0 + w * (i + 1.4))} ${y - 6}`, 0.6),
+  );
+};
+
+function walrus(o: Walrus): ArtPiece[] {
+  const { hx, hy, hr, L, H, T } = o;
+  const body = `M${-L} -18C${r(-L * 0.75)} -${r(H * 0.72)} ${r(-L * 0.3)} -${H} ${r(hx * 0.2)} -${H}C${r(hx * 0.7)} -${H} ${hx - 10} ${r(hy - hr * 0.4)} ${hx} ${hy}L${r(hx + hr * 0.05)} -44C${r(hx + hr * 0.1)} -14 ${hx - 14} -2 ${hx - 40} -2L${r(-L * 0.6)} -2C${r(-L * 0.88)} -2 ${-L} -8 ${-L} -18Z`;
+  const tx = r(hx + hr * 0.7);
+  const ty = r(hy + hr * 0.7);
+  return [
+    pc('flipperF', 'legFF', 1, ...flipper('second', hx - 54, -40, hx - 78, -7, 26, 4).slice(0, 1)),
+    pc('tail', 'tail1', 2, ...flipper('base', -L + 8, -18, -L - 34, -40, 24, 4), ...flipper('base', -L + 8, -16, -L - 30, -7, 22, -4).slice(0, 2)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: o.mud ? 0.26 : 0.22 } },
+      pa('base', body),
+      lw(`M${r(hx - hr * 0.9)} ${r(hy + hr * 0.2)}Q${r(hx - hr * 1.3)} ${r(hy + hr * 1.1)} ${r(hx - hr * 0.8)} -${r(H * 0.32)}`, 0.7),
+      lw(`M${r(-L * 0.45)} -${r(H * 0.8)}Q${r(-L * 0.55)} -${r(H * 0.5)} ${r(-L * 0.4)} -${r(H * 0.3)}`, 0.6),
+      ...(o.mud ? cracks(-L, hx, H) : []),
+    ),
+    ...(o.floe ? [o.floe] : []),
+    pc('flipper', 'legFN', 4, ...flipper('base', hx - 56, -62, hx - 12, -7, 34, -4)),
+    px(
+      'tusks',
+      'head',
+      7,
+      { surface: 'glossy', role: 'hook' },
+      ...tusk(tx - 18, ty - 6, T * 0.9, Math.max(13, T * 0.2), -T * 0.08),
+      ...tusk(tx + 6, ty, T, Math.max(14, T * 0.22), -T * 0.04),
+    ),
+    px(
+      'head',
+      'head',
+      6,
+      {},
+      ci('base', hx, hy, hr),
+      sub(el('extra', r(hx + hr * 0.42), r(hy + hr * 0.38), r(hr * 0.55), r(hr * 0.46), -8), 0.5),
+      sub(el('extra', r(hx + hr * 0.82), r(hy + hr * 0.32), r(hr * 0.5), r(hr * 0.44), 6), 0.5),
+      ...[0.3, 0.5].map((v) =>
+        lw(`M${r(hx + hr * 0.35)} ${r(hy + hr * v)}Q${r(hx + hr * 0.75)} ${r(hy + hr * (v + 0.1))} ${r(hx + hr * 1.2)} ${r(hy + hr * (v - 0.05))}`, 0.6),
+      ),
+      lw(`M${r(hx + hr * 0.95)} ${r(hy - hr * 0.02)}Q${r(hx + hr * 1.1)} ${r(hy + hr * 0.05)} ${r(hx + hr * 1.18)} ${r(hy + hr * 0.12)}`, 0.8),
+      ln(`M${r(hx + hr * 0.15)} ${r(hy + hr * 0.78)}Q${r(hx + hr * 0.5)} ${r(hy + hr * 0.9)} ${r(hx + hr * 0.95)} ${r(hy + hr * 0.7)}`),
+    ),
+  ];
+}
+
+/** Hexagonal ice-floe plates lying on the back, each with a seam to the next. */
+function floe(cells: [number, number, number][]): ArtPiece {
+  const prims = cells.flatMap(([x, y, s]) => {
+    const pts: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i + Math.PI / 6;
+      pts.push(r(x + Math.cos(a) * s), r(y + Math.sin(a) * s * 0.62));
+    }
+    return [sub(po('accent', ...pts), 0.5), lw(`M${r(x - s * 0.5)} ${r(y - s * 0.12)}L${r(x + s * 0.3)} ${r(y - s * 0.25)}`, 0.6)];
+  });
+  return px('floe', 'body', 3.5, { surface: 'glossy', role: 'feature' }, ...prims);
+}
+
+const eyesAt = (o: { hx: number; hy: number; hr: number }): [number, number][] => [
+  [r(o.hx + o.hr * 0.02), r(o.hy - o.hr * 0.3)],
+  [r(o.hx + o.hr * 0.42), r(o.hy - o.hr * 0.34)],
+];
+
+const P1 = { hx: 46, hy: -96, hr: 50, L: 78, H: 104, T: 42 };
+const jutpup = form({
+  id: 'jutpup',
+  family,
+  plan: 'pinniped',
+  surface: 'glossy',
+  cls: 's',
+  palette,
+  pieces: walrus(P1),
+  eyes: { style: 'wide', at: eyesAt(P1), size: 24 },
+  head: [P1.hx, P1.hy],
+  mouth: [P1.hx + 44, P1.hy + 30],
+  center: [-10, -54],
+  k: 1.0,
+  dx: -2,
+  dy: -2,
+  motion: motion('breathe', 'slam', 0.45, 0.035),
+  anatomy: ['fins', 'jaws', 'tail'],
+  hook: 'two short clear-ice tusk nubs under a big cream whisker pad',
+});
+
+const P2 = { hx: 74, hy: -118, hr: 44, L: 130, H: 118, T: 58, mud: true };
+const jutmire = form({
+  id: 'jutmire',
+  family,
+  plan: 'pinniped',
+  surface: 'glossy',
+  cls: 'm',
+  palette,
+  pieces: walrus(P2),
+  eyes: { style: 'wide', at: eyesAt(P2), size: 24 },
+  head: [P2.hx, P2.hy],
+  mouth: [P2.hx + 40, P2.hy + 28],
+  center: [-20, -60],
+  k: 0.78,
+  dx: 12,
+  dy: -2,
+  motion: motion('breathe', 'slam', 0.35, 0.03),
+  anatomy: ['fins', 'jaws', 'tail'],
+  hook: 'ice tusks grown down to the mud, with a mud-caked belly and flanks',
+});
+
+const P3 = {
+  hx: 88,
+  hy: -160,
+  hr: 50,
+  L: 140,
+  H: 172,
+  T: 104,
+  mud: true,
+  floe: floe([
+    [-96, -116, 23],
+    [-55, -144, 24],
+    [-12, -156, 24],
+    [30, -154, 22],
+    [-118, -86, 20],
+    [-76, -118, 23],
+    [-34, -132, 24],
+    [8, -134, 22],
+  ]),
+};
+const jutfloe = form({
+  id: 'jutfloe',
+  family,
+  plan: 'pinniped',
+  surface: 'glossy',
+  cls: 'l',
+  palette,
+  pieces: walrus(P3),
+  eyes: { style: 'wide', at: eyesAt(P3), size: 26 },
+  head: [P3.hx, P3.hy],
+  mouth: [P3.hx + 42, P3.hy + 30],
+  center: [-20, -70],
+  k: 0.72,
+  dx: 8,
+  dy: -2,
+  motion: motion('breathe', 'slam', 0.3, 0.025),
+  anatomy: ['fins', 'jaws', 'tail'],
+  hook: 'long faceted ice tusks and a crust of hexagonal ice-floe plates on the back',
+});
+
+export default {
+  provenance: provenance('content/families/jutpup/brief.ts', 'P06', 1),
+  arts: [jutpup, jutmire, jutfloe],
+} satisfies FormArtModule;
