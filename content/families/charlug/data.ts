@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'static-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'halo-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 67,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'storm-call',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'bracing-stance',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -187,43 +187,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
             moveId: 'titan-press',
           },
           {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'sun-call',
+          },
+          {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'sun-call',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
-          'static-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
-          'halo-strike',
+          'clod-hurl',
           'quick-step',
-          'leaf-dart',
+          'dust-spiral',
           'ash-cloud',
           'flare-lash',
-          'coil-lash',
+          'furrow-charge',
           'searing-brand',
           'rolling-charge',
           'gleam-lance',
@@ -232,19 +232,19 @@ export const FAMILY = defineFamily(
           'silver-mist',
           'blaze-rush',
           'crushing-hug',
-          'storm-call',
-          'magma-surge',
-          'all-in-rush',
-          'charged-field',
+          'bedrock-pulse',
           'bracing-stance',
+          'all-in-rush',
+          'jagged-ground',
+          'magma-surge',
           'radiant-rush',
           'kiln-crash',
-          'grand-clamour',
-          'daystar-smite',
           'titan-press',
-          'pyre-burst',
-          'ironbark-ram',
+          'core-eruption',
           'sun-call',
+          'daystar-smite',
+          'grand-clamour',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'static-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'halo-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 67,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'storm-call',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'bracing-stance',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -420,43 +420,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
             moveId: 'titan-press',
           },
           {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'sun-call',
+          },
+          {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'sun-call',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
-          'static-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
-          'halo-strike',
+          'clod-hurl',
           'quick-step',
-          'leaf-dart',
+          'dust-spiral',
           'ash-cloud',
           'flare-lash',
-          'coil-lash',
+          'furrow-charge',
           'searing-brand',
           'rolling-charge',
           'gleam-lance',
@@ -465,19 +465,19 @@ export const FAMILY = defineFamily(
           'silver-mist',
           'blaze-rush',
           'crushing-hug',
-          'storm-call',
-          'magma-surge',
-          'all-in-rush',
-          'charged-field',
+          'bedrock-pulse',
           'bracing-stance',
+          'all-in-rush',
+          'jagged-ground',
+          'magma-surge',
           'radiant-rush',
           'kiln-crash',
-          'grand-clamour',
-          'daystar-smite',
           'titan-press',
-          'pyre-burst',
-          'ironbark-ram',
+          'core-eruption',
           'sun-call',
+          'daystar-smite',
+          'grand-clamour',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -563,7 +563,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'static-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -579,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'halo-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -587,7 +587,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 67,
@@ -635,11 +635,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'storm-call',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'bracing-stance',
           },
           {
             level: 212,
@@ -647,11 +647,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -663,43 +663,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
             moveId: 'titan-press',
           },
           {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'sun-call',
+          },
+          {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'sun-call',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
-          'static-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
-          'halo-strike',
+          'clod-hurl',
           'quick-step',
-          'leaf-dart',
+          'dust-spiral',
           'ash-cloud',
           'flare-lash',
-          'coil-lash',
+          'furrow-charge',
           'searing-brand',
           'rolling-charge',
           'gleam-lance',
@@ -708,19 +708,19 @@ export const FAMILY = defineFamily(
           'silver-mist',
           'blaze-rush',
           'crushing-hug',
-          'storm-call',
-          'magma-surge',
-          'all-in-rush',
-          'charged-field',
+          'bedrock-pulse',
           'bracing-stance',
+          'all-in-rush',
+          'jagged-ground',
+          'magma-surge',
           'radiant-rush',
           'kiln-crash',
-          'grand-clamour',
-          'daystar-smite',
           'titan-press',
-          'pyre-burst',
-          'ironbark-ram',
+          'core-eruption',
           'sun-call',
+          'daystar-smite',
+          'grand-clamour',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound', 'weather'],
         evolutions: [],
@@ -735,12 +735,12 @@ export const FAMILY = defineFamily(
         name: 'Croptusk',
         types: ['grass'],
         base: {
-          hp: 82,
-          atk: 118,
-          def: 76,
-          spa: 103,
-          spd: 84,
-          spe: 75,
+          hp: 91,
+          atk: 117,
+          def: 75,
+          spa: 102,
+          spd: 83,
+          spe: 70,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
         captureResistance: 65,
@@ -997,10 +997,10 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   charlug:
-    'A charcoal-burner hog: a sooty grey pig whose stiff spine bristles glow at the tips like embers, growing into a tusked boar that charges head-down behind ember-lit tusks.',
+    'A charcoal-burner hog: a sooty grey pig whose spine bristles glow like embers, growing into a tusked boar with a smouldering mane.',
   charsnout: 'A lanky young boar on longer legs, head down rooting with a long snout.',
   chartusk:
     'A heavy boar charging head-down, legs at full stretch and tail straight up, with a high shoulder hump under a mane of ember-tipped bristles. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
   croptusk:
-    'The same sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
+    'The same heavy sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
 };

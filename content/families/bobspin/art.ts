@@ -167,7 +167,7 @@ const bobspin = beetle({
     [94, 56, 34],
     [112, 54, 0],
   ],
-  water: ripples(-8, -24, 92, 21, 1),
+  water: ripples(-8, -22, 92, 21, 1),
   hook: 'a glossy oval whirligig seen from above in its ripple rings, wing-case seam and split eyes',
 });
 

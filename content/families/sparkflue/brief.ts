@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'heavy and long-bodied, the chest reared up on straight thick forelegs and the long neck raised so the head is held high; the coals flare into a crest of flame scutes along the back and the throat pouch is blown up huge and glowing',
+        'heavy and long-bodied, the chest reared up on straight thick forelegs and the long neck raised so the head is held high, ready to charge; the coals flare into a crest of flame scutes along the back and the throat pouch is blown up huge and glowing',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],
