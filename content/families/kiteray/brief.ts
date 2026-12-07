@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('kiteray'),
-  version: 2,
+  version: 3,
   concept:
     'A sky manta-dragon: a kite-shaped hatchling, a winged drake, and a giant glider that rides the island updrafts.',
   inspiration: [
@@ -13,8 +13,8 @@ export const brief: FamilyBrief = {
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['island edges', 'updraft cliffs'],
-  plan: 'drake',
-  motion: 'Kiteray and Vaultmanta hover; Raydrake breathes; all swoop to attack',
+  plan: 'ray',
+  motion: 'all three hover and glide; all swoop to attack',
   typeLogic:
     'Dragon: horned and winged, in deep teal with an ivory horn and coral fins. Air: it flies on updrafts like a kite, and the wings stay a diamond outline.',
   palette: { base: '#23767A', second: '#F2EAD6', accent: '#F2735C' },
@@ -29,7 +29,7 @@ export const brief: FamilyBrief = {
     'one ivory horn curving up from the snout',
     'a whip tail with a coral fin',
   ],
-  eyes: 'oval with coral irises; a wide manta mouth line',
+  eyes: 'round with coral irises at stage 1, keen (lidded) after; a wide manta mouth line',
   stages: [
     {
       formId: formId('kiteray'),
@@ -38,8 +38,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a rounded diamond body with a big head, a small snout horn, stub feet and a whip tail',
-      anatomy: ['wings', 'tail', 'jaws', 'horns', 'floating'],
+      change:
+        'base: a rounded diamond kite body with a big head, a small snout horn, two coral fin tassels below and a whip tail',
+      anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'floating'],
     },
     {
       formId: formId('raydrake'),
@@ -50,8 +51,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon', 'air'],
       change:
-        'stands on two strong hind legs and reaches forward with a low neck; the diamond becomes two wings held level and swept back; the horn grows',
-      anatomy: ['wings', 'tail', 'jaws', 'horns', 'legs', 'claws'],
+        'glides with one broad diamond wing swept down and back (one clean shape, no folds), a reaching horned head on a short neck, and two hind legs hanging with ivory claws',
+      anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'legs', 'claws', 'floating'],
     },
     {
       formId: formId('vaultmanta'),
@@ -62,8 +63,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon', 'air'],
       change:
-        'the wings fuse into one vast diamond; it banks into a climb with its legs folded away; the horns grow long like fins',
-      anatomy: ['wings', 'tail', 'jaws', 'horns', 'floating'],
+        'the body flattens into one vast diamond of wing with a coral spine ridge, cephalic lobes either side of the mouth and a long ivory horn; the legs fold away',
+      anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'floating'],
     },
   ],
   lookAlikeWatch: [

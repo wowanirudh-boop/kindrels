@@ -15,6 +15,7 @@ import type {
   PaletteSlot,
   Prim,
   SizeClass,
+  Surface,
 } from '../../../src/contracts/art';
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { Provenance } from '../../../src/contracts/provenance';
@@ -42,14 +43,29 @@ export const pc = (id: string, bone: BoneId, z: number, ...prims: Prim[]): ArtPi
   prims,
 });
 
+/** Style v2 piece options: surface, countershading, one generated marking, feature role. */
+export type PieceOpts = Pick<ArtPiece, 'surface' | 'belly' | 'marking' | 'role'>;
+
+/** A piece with style v2 options. */
+export const px = (id: string, bone: BoneId, z: number, o: PieceOpts, ...prims: Prim[]): ArtPiece => ({
+  id,
+  bone,
+  z,
+  prims,
+  ...o,
+});
+
+/** An interior line with a weight (0.6–1.4 of the default interior line). */
+export const lw = (d: string, w: number): Prim => ({ k: 'path', d, fill: 'base', w });
+
 export const PILOT_DATE = '2026-12-07';
 
-export function provenance(brief: string, reviewedBatch = 'pilot-a'): Provenance {
+export function provenance(brief: string, reviewedBatch = 'pilot-a-v2', briefVersion = 1): Provenance {
   return {
     method: 'code-vector',
     author: 'assistant',
     brief,
-    briefVersion: 1,
+    briefVersion,
     reviewedBatch,
     date: PILOT_DATE,
   };
@@ -71,22 +87,26 @@ export interface FormSpec {
   motion: MotionProfile;
   anatomy: AnatomyTag[];
   hook: string;
+  /** Default surface of every piece (style v2). */
+  surface?: Surface;
   brief?: string;
   batch?: string;
   /** Uniform scale applied to all authored coordinates (lets a stage be drawn on a shared layout). */
   k?: number;
   /** Horizontal shift applied after scaling. */
   dx?: number;
+  /** Vertical shift applied after scaling (style v2). */
+  dy?: number;
 }
 
 /** Indices of `d` that are angles, not lengths, per primitive kind. */
 const ANGLE_AT: Partial<Record<Prim['k'], number>> = { ellipse: 4, rrect: 5 };
 
-function scalePrim(p: Prim, k: number, dx: number): Prim {
+function scalePrim(p: Prim, k: number, dx: number, dy = 0): Prim {
   if (typeof p.d === 'string') {
     let i = 0;
     const d = p.d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, (m) => {
-      const v = Number(m) * k + (i++ % 2 === 0 ? dx : 0);
+      const v = Number(m) * k + (i++ % 2 === 0 ? dx : dy);
       return String(Math.round(v * 10) / 10);
     });
     return { ...p, d };
@@ -96,26 +116,31 @@ function scalePrim(p: Prim, k: number, dx: number): Prim {
   const d = p.d.map((v, i) => {
     if (i === ang) return v;
     const isX = pos === 'xy' ? i % 2 === 0 && (p.k === 'poly' || i < 4) : i === 0;
-    return Math.round((v * k + (isX ? dx : 0)) * 10) / 10;
+    const isY = pos === 'xy' ? i % 2 === 1 && (p.k === 'poly' || i < 4) : i === 1;
+    return Math.round((v * k + (isX ? dx : isY ? dy : 0)) * 10) / 10;
   });
   return { ...p, d };
 }
 
-const pt = ([x, y]: [number, number], k: number, dx: number): [number, number] => [x * k + dx, y * k];
+const pt = ([x, y]: [number, number], k: number, dx: number, dy = 0): [number, number] => [
+  x * k + dx,
+  y * k + dy,
+];
 
 export function form(s0: FormSpec): FormArt {
   const k = s0.k ?? 1;
   const dx = s0.dx ?? 0;
+  const dy = s0.dy ?? 0;
   const s =
-    k === 1 && dx === 0
+    k === 1 && dx === 0 && dy === 0
       ? s0
       : {
           ...s0,
-          pieces: s0.pieces.map((p) => ({ ...p, prims: p.prims.map((q) => scalePrim(q, k, dx)) })),
-          eyes: { ...s0.eyes, at: s0.eyes.at.map((a) => pt(a, k, dx)), size: s0.eyes.size * k },
-          head: pt(s0.head, k, dx),
-          mouth: pt(s0.mouth, k, dx),
-          center: pt(s0.center, k, dx),
+          pieces: s0.pieces.map((p) => ({ ...p, prims: p.prims.map((q) => scalePrim(q, k, dx, dy)) })),
+          eyes: { ...s0.eyes, at: s0.eyes.at.map((a) => pt(a, k, dx, dy)), size: s0.eyes.size * k },
+          head: pt(s0.head, k, dx, dy),
+          mouth: pt(s0.mouth, k, dx, dy),
+          center: pt(s0.center, k, dx, dy),
         };
   return {
     formId: formId(s.id),
@@ -135,6 +160,7 @@ export function form(s0: FormSpec): FormArt {
     },
     motion: s.motion,
     anatomy: s.anatomy,
+    ...(s.surface ? { surface: s.surface } : {}),
     hook: s.hook,
     provenance: provenance(s.brief ?? `content/families/${s.family}/brief.ts`, s.batch),
   };

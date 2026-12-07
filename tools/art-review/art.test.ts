@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { BODY_PLAN_IDS } from '../../src/contracts/art';
-import { lintFamily, lintFormArt, silhouetteIoU } from '../../src/engine/art-render';
+import {
+  familyColour,
+  hookSilhouetteShare,
+  lintFamily,
+  lintFormArt,
+  lintPaletteSpread,
+  lintPlanShare,
+  lintSamePlanLookalikes,
+  silhouetteIoU,
+} from '../../src/engine/art-render';
 import { chains, families, PILOT_A, planById, plans } from './collect';
 
 const errors = (a: Parameters<typeof lintFormArt>[0]) =>
@@ -9,7 +18,7 @@ const errors = (a: Parameters<typeof lintFormArt>[0]) =>
     .map((i) => `${a.formId} ${i.rule}: ${i.msg}`);
 
 describe('body plans', () => {
-  it('has all 14 plans, each with a yardstick that passes lint', () => {
+  it('has all 32 plans, each with a yardstick that passes lint', () => {
     const ps = plans();
     expect(ps.map((p) => p.id).sort()).toEqual([...BODY_PLAN_IDS].sort());
     for (const p of ps) {
@@ -61,5 +70,32 @@ describe('pilot-A families', () => {
   it('gives each primary type of every stage a shape cue', () => {
     for (const f of fams)
       for (const s of f.brief.stages) expect(Object.keys(f.brief.shapeCues)).toContain(s.types[0]);
+  });
+
+  it('declares a hook on every form, visible in solid black', () => {
+    for (const f of fams)
+      for (const a of f.arts) {
+        expect(a.pieces.some((p) => p.role === 'hook')).toBe(true);
+        expect(hookSilhouetteShare(a)).toBeGreaterThan(0.02);
+      }
+  });
+});
+
+describe('batch checks on the content', () => {
+  const fams = families();
+
+  it('spreads the family palettes (no brown/tan sameness)', () => {
+    const cols = fams.map((f) => familyColour(f.arts)).filter((c) => c !== null);
+    expect(lintPaletteSpread(cols)).toEqual([]);
+  });
+
+  it('keeps every body plan under its share cap', () => {
+    const issues = lintPlanShare(fams.map((f) => ({ family: f.id, plan: f.brief.plan })));
+    expect(issues.filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('has no same-plan look-alikes among stage-1 forms', () => {
+    const first = fams.map((f) => f.arts[0]).filter((a) => a !== undefined);
+    expect(lintSamePlanLookalikes(first)).toEqual([]);
   });
 });
