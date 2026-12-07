@@ -26,6 +26,8 @@ export interface MenuDeps {
   save(): Promise<void>;
   /** Back to the title (after saving). */
   quit?(): void;
+  /** Extra entries (track I7: the endgame hub once it is open); read each time the menu opens. */
+  extras?(): readonly { label: string; id: string; onPress(): void }[];
 }
 
 export interface SliceHud {
@@ -243,6 +245,17 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       button({ label: 'Catalog', onPress: () => openScreen('catalog') }),
       button({ label: 'Map', onPress: () => openScreen('map') }),
       button({ label: 'Sound', onPress: () => show('Sound', soundPanel(), mainView) }),
+      ...(deps.extras?.() ?? []).map((x) => {
+        const b = button({
+          label: x.label,
+          onPress: () => {
+            close();
+            x.onPress();
+          },
+        });
+        b.dataset.slice = x.id;
+        return b;
+      }),
       button({
         label: 'Save',
         onPress: () => {

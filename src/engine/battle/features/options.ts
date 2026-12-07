@@ -33,4 +33,11 @@ export interface BattleFeatureOptions {
   capture?: CaptureResolver;
   /** Scouting knowledge per side, from earlier encounters (trainers-competition's). */
   knowledge?: readonly [ScoutKnowledge | undefined, ScoutKnowledge | undefined];
+  /**
+   * Capture throws each side may make in this battle; absent means no limit (the wild
+   * default). A rare expedition's legendary battle allows one (track I7, T27's rule).
+   */
+  captureThrows?: number;
+  /** Added to every throw's class bonus (a fraction, at least 0): an expedition's retry bonus. */
+  captureBonus?: number;
 }

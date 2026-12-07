@@ -40,7 +40,7 @@ const COUNCIL: readonly Row[] = [
     title: 'High Council',
     role: 'councillor',
     pos: 960,
-    team: ['delfkid', 'tuffcub', 'digbun', 'fissurefang', 'eonfern@eonterran', 'rockpika', 'fieldbore'],
+    team: ['delfkid', 'tuffcub', 'dunlurk', 'fissurefang', 'eonfern@eonterran', 'rockpika', 'fieldbore'],
     aiProfile: 'defensive',
     classId: 'warden',
     intro: 'The mountain was here before the terraces. It will be here after. Begin.',

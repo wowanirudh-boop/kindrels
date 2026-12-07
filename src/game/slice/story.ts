@@ -9,8 +9,8 @@
  * - Tidewater's arrival offers the first partner (bible §3): its `starter-offer` event becomes
  *   the slice's offer command, which asks for one of the three starters in the dialogue box,
  *   adds it to the party and sets `STARTER_FLAG` (the flag Tidewater's triggers read).
- * - `story.clue` and `story.regard` write the `story` slice. `story.rivalSlot` stays inert: it
- *   needs the rival schedule and the assembled story data, which the game does not build yet.
+ * - `story.clue` and `story.regard` write the `story` slice. `story.rivalSlot` is the story
+ *   runtime's (track I7, `src/game/story`): pass its handler; without one the command is inert.
  */
 
 import {
@@ -23,7 +23,7 @@ import { CHAPTER_0_DONE, CHAPTER_0_SCENES } from '../../../content/story/hub/cha
 import { setFlag, when, withSpeakerNames } from '../../../content/story/hub/script';
 import type { ClueId, FormId, RivalId } from '../../contracts/ids';
 import type { EventCmd } from '../../contracts/story';
-import type { ScriptEngine } from '../../engine/script';
+import type { CommandHandler, ScriptEngine } from '../../engine/script';
 import { formName } from './catalog';
 import { type SliceGame, STARTER_FLAG, STARTER_FORMS } from './game';
 
@@ -33,7 +33,7 @@ export { CHAPTER_0_DONE };
 export const STARTER_OFFER_COMMAND = 'slice.starterOffer';
 /** Marks chapter 0 seen in the story slice; the chapter's script ends with it. */
 export const CHAPTER_DONE_COMMAND = 'slice.chapterDone';
-/** The story runtime's commands the slice cannot run yet. */
+/** The story runtime's commands that stay inert when no story runtime is given. */
 export const INERT_STORY_COMMANDS = ['story.rivalSlot'] as const;
 /** The script source name of chapter 0 (for logs and tests). */
 export const CHAPTER_0_SOURCE = 'story:chapter-0';
@@ -91,15 +91,20 @@ export function starterLabel(g: SliceGame, id: FormId): string {
 }
 
 /** Registers the story commands and the offer on a script engine, against a game. */
-export function registerSliceStory(scripts: ScriptEngine, g: SliceGame): void {
+export function registerSliceStory(
+  scripts: ScriptEngine,
+  g: SliceGame,
+  o: { rivalSlot?: CommandHandler } = {},
+): void {
   scripts.registerCommand('story.clue', (c) => {
     if (typeof c.clue === 'string') g.addClue(c.clue as ClueId);
   });
   scripts.registerCommand('story.regard', (c) => {
     if (typeof c.rival === 'string' && typeof c.delta === 'number') g.addRegard(c.rival as RivalId, c.delta);
   });
-  // Rival slots need the rival schedule and the assembled story data (not in the game yet).
-  for (const name of INERT_STORY_COMMANDS) scripts.registerCommand(name, () => {});
+  // Rival slots are the story runtime's (src/game/story); inert without it (tests, old callers).
+  if (o.rivalSlot) scripts.registerCommand('story.rivalSlot', o.rivalSlot);
+  else for (const name of INERT_STORY_COMMANDS) scripts.registerCommand(name, () => {});
   scripts.registerCommand(CHAPTER_DONE_COMMAND, (c) => {
     if (c.chapter === 0) g.markChapterSeen(0);
   });
