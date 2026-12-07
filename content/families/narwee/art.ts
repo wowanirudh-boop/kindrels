@@ -1,118 +1,114 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, ci, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'narwee';
-/** Sea blue with a pale belly; the ice of tusk and spire in pale cyan. */
-const palette = { base: '#4F8FBF', second: '#EAF4F7', accent: '#7FE0F5', extra: '#2B5A86' };
-
-/** A crescent blowhole on top of the head. */
-const blow = (x: number, y: number) => lw(`M${x - 8} ${y}Q${x} ${y + 6} ${x + 8} ${y}`, 0.8);
+/** The calf: slate grey, paler belly, dark mottles, a pale ice tusk bud. */
+const calf = { base: '#77828E', second: '#CDD4DA', accent: '#8FE3F2', extra: '#3B4652' };
+/** The adult: mottled grey-white, cream-white belly, dark mottles, a pale cyan ice spire. */
+const adult = { base: '#B9C1C9', second: '#F1F2EE', accent: '#8FE3F2', extra: '#3B4652' };
 const ice = { surface: 'glossy' } as const;
 
-/** A flipper: a leaf with a fine seam along its leading edge and two digit lines. */
-const flipper = (x: number, y: number, tx: number, ty: number, w: number) => [
-  lf('base', x, y, tx, ty, w, 6),
-  sub(lf('extra', x + (tx - x) * 0.45, y + (ty - y) * 0.45, tx, ty, w * 0.55, 4), 0.4),
-  lw(
-    `M${x + (tx - x) * 0.2} ${y + (ty - y) * 0.2 - 4}Q${x + (tx - x) * 0.55} ${y + (ty - y) * 0.5 - 2} ${x + (tx - x) * 0.85} ${y + (ty - y) * 0.86}`,
-    0.6,
-  ),
-];
-
-/** A fluke: two lobes from a stock, with a midline seam. */
-const fluke = (x: number, y: number, s: number, up = false) => {
-  const d = up ? -1 : 1;
-  return [
-    po(
-      'base',
-      x,
-      y,
-      x - 22 * s,
-      y - 36 * s * d,
-      x - 6 * s,
-      y - 14 * s * d + 2,
-      x + 4 * s,
-      y - 40 * s * d,
-      x + 12 * s,
-      y,
-    ),
-    lw(`M${x + 2 * s} ${y - 4 * s * d}L${x - 4 * s} ${y - 16 * s * d}`, 0.6),
+/** A two-lobed fluke from its stock (x, y), turned by `ang` degrees, `s` long. */
+function fluke(x: number, y: number, s: number, ang: number) {
+  const a = (ang * Math.PI) / 180;
+  const T = (u: number, v: number) => [
+    Math.round(x + u * Math.cos(a) - v * Math.sin(a)),
+    Math.round(y + u * Math.sin(a) + v * Math.cos(a)),
   ];
-};
+  const p = [T(0, -6), T(-s * 0.55, -s * 0.9), T(-s, -s * 0.62), T(-s * 0.62, 0), T(-s, s * 0.62), T(-s * 0.55, s * 0.9), T(0, 6)];
+  const [m0, m1] = [T(-4, 0), T(-s * 0.5, 0)];
+  return [
+    pa(
+      'base',
+      `M${p[0]}C${p[1]} ${p[2]} ${p[2]}Q${p[3]} ${p[4]}C${p[4]} ${p[5]} ${p[6]}Z`.replace(/,/g, ' '),
+    ),
+    lw(`M${m0}L${m1}`.replace(/,/g, ' '), 0.6),
+  ];
+}
+
+/** A spiral tusk from (x1, y1) to (x2, y2): a tapered capsule with `n` slanted spiral grooves. */
+function tusk(x1: number, y1: number, x2: number, y2: number, r1: number, r2: number, n: number) {
+  const out = [ca('accent', x1, y1, x2, y2, r1, r2)];
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / len;
+  const uy = (y2 - y1) / len;
+  for (let i = 1; i <= n; i++) {
+    const t = i / (n + 1);
+    const cx = x1 + (x2 - x1) * t;
+    const cy = y1 + (y2 - y1) * t;
+    const w = (r1 + (r2 - r1) * t) * 0.9;
+    const ax = Math.round(cx - uy * w - ux * 4);
+    const ay = Math.round(cy + ux * w - uy * 4);
+    const bx = Math.round(cx + uy * w + ux * 4);
+    const by = Math.round(cy - ux * w + uy * 4);
+    out.push(lw(`M${ax} ${ay}L${bx} ${by}`, 0.6));
+  }
+  return out;
+}
 
 const narwee = form({
   id: 'narwee',
   family,
   plan: 'swimmer',
   cls: 's',
-  palette,
+  palette: calf,
+  surface: 'glossy',
   pieces: [
-    pc(
-      'fluke',
-      'tail2',
-      1,
-      po('base', -70, -64, -114, -100, -100, -62, -114, -22),
-      lw('M-76 -62L-100 -62', 0.6),
-    ),
-    px(
-      'tusk',
-      'crest',
-      1,
-      { ...ice, role: 'hook' },
-      ca('accent', 54, -108, 112, -154, 13, 5),
-      lw('M66 -124L76 -110', 0.8),
-      lw('M80 -136L88 -122', 0.8),
-      lw('M93 -146L99 -134', 0.8),
-    ),
+    pc('flipperF', 'wingF', 1, lf('extra', 50, -66, 34, -30, 18, -4)),
+    pc('fluke', 'tail2', 1, ...fluke(-84, -136, 54, -52)),
     px(
       'body',
       'body',
       2,
       {
         surface: 'glossy',
-        belly: { fill: 'second', depth: 0.34 },
-        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.055, seed: 2, area: [0.05, 0.08, 0.7, 0.5] },
+        belly: { fill: 'second', depth: 0.3 },
+        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.075, seed: 3, area: [0.1, 0.05, 0.85, 0.45] },
       },
-      el('base', -4, -74, 84, 70),
-      lw('M30 -36Q46 -32 60 -40', 0.6),
-      lw('M22 -26Q40 -20 56 -28', 0.6),
-      lw('M14 -16Q32 -10 48 -18', 0.6),
-      blow(6, -140),
+      pa(
+        'base',
+        tube([
+          [-84, -136, 8],
+          [-62, -116, 16],
+          [-30, -94, 26],
+          [14, -82, 32],
+          [56, -76, 30],
+          [86, -72, 24],
+        ]),
+      ),
+      ci('base', 88, -72, 25),
+      ln('M96 -54Q106 -50 114 -56'),
+      lw('M-30 -116Q0 -118 26 -110', 0.6),
     ),
-    px('fin', 'wingN', 3, { surface: 'glossy' }, ...flipper(-6, -46, -46, -8, 30)),
-    pc('face', 'head', 4, ln('M50 -58Q64 -48 78 -58')),
+    px('tusk', 'head', 3, { ...ice, role: 'hook' }, ...tusk(106, -70, 136, -70, 9, 6, 1)),
+    px(
+      'flipper',
+      'wingN',
+      4,
+      { surface: 'glossy' },
+      lf('base', 56, -56, 24, -4, 24, -6),
+      sub(lf('extra', 40, -30, 24, -4, 12, -2), 0.4),
+    ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [38, -90],
-      [62, -92],
+      [76, -82],
+      [94, -82],
     ],
     size: 24,
     iris: 'accent',
   },
-  head: [40, -80],
-  mouth: [70, -54],
-  center: [-4, -74],
+  head: [86, -76],
+  mouth: [110, -58],
+  center: [0, -80],
   motion: motion('swim', 'lunge', 0.5, 0.04),
   anatomy: ['fins', 'tail', 'noLegs', 'horns'],
-  hook: 'a short grooved ice tusk on a round whale calf',
+  hook: 'a short spiral ice tusk bud on a lean slate-grey whale calf',
+  batch: 'T23c',
+  k: 0.82,
+  dx: -4,
+  dy: 0,
 });
 
 const spirewhal = form({
@@ -120,70 +116,85 @@ const spirewhal = form({
   family,
   plan: 'swimmer',
   cls: 'xl',
-  palette,
+  palette: adult,
+  surface: 'glossy',
   pieces: [
-    pc('fluke', 'tail2', 1, ...fluke(-92, -130, 1.3, true)),
+    pc('fluke', 'tail2', 1, ...fluke(-72, -40, 64, 32)),
     px(
-      'spire',
-      'crest',
+      'body',
+      'body',
       2,
-      { ...ice, role: 'hook' },
-      po('accent', 60, -130, 76, -140, 104, -212, 96, -238, 78, -218, 48, -144),
-      sub(po('second', 76, -140, 104, -212, 96, -238, 88, -206, 70, -150), 0.4),
-      sub(po('accent', 56, -170, 40, -196, 50, -204, 64, -180), 0.45),
-      lw('M66 -170L84 -168', 0.7),
-      lw('M72 -192L90 -190', 0.7),
-    ),
-    px(
-      'body',
-      'body',
-      3,
       {
         surface: 'glossy',
-        belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'dapples', fill: 'extra', n: 9, size: 0.06, seed: 4, area: [0.1, 0.1, 0.75, 0.5] },
+        belly: { fill: 'second', depth: 0.24 },
+        marking: { kind: 'dapples', fill: 'extra', n: 14, size: 0.045, seed: 7, area: [0.0, 0.0, 0.75, 0.6] },
       },
       pa(
         'base',
         tube([
-          [-92, -124, 14],
-          [-82, -82, 26],
-          [-50, -56, 40],
-          [0, -48, 46],
-          [50, -60, 48],
-          [80, -92, 44],
+          [-72, -40, 11],
+          [-42, -30, 24],
+          [-6, -44, 38],
+          [24, -80, 42],
+          [46, -118, 38],
+          [62, -150, 31],
         ]),
       ),
-      ci('base', 80, -92, 44),
-      blow(52, -134),
-      lw('M60 -30Q80 -28 96 -40', 0.6),
-      lw('M54 -20Q76 -16 94 -28', 0.6),
-      lw('M-30 -96Q-14 -104 0 -100', 0.7),
-      lw('M2 -100Q16 -106 30 -104', 0.7),
+      ci('base', 64, -154, 31),
+      ln('M80 -136Q86 -128 84 -118'),
+      lw('M6 -54Q24 -78 32 -104', 0.6),
     ),
-    px('fin', 'wingN', 4, { surface: 'glossy' }, ...flipper(14, -48, -26, -6, 32)),
-    pc('face', 'head', 5, ln('M92 -66Q106 -56 120 -66')),
+    pc(
+      'floe',
+      'tail1',
+      3,
+      po('second', -116, 0, -110, -24, -84, -46, -60, -30, -36, -52, -10, -22, 20, -34, 40, -14, 70, -40, 100, -20, 108, 0),
+      sub(po('accent', -84, -46, -60, -30, -70, -14, -100, -16), 0.4),
+      sub(po('accent', 70, -40, 100, -20, 80, -8, 52, -14), 0.4),
+      sub(po('accent', -36, -52, -10, -22, -30, -12, -50, -26), 0.4),
+    ),
+    px(
+      'spire',
+      'crest',
+      3,
+      { ...ice, role: 'hook' },
+      ...tusk(72, -172, 86, -200, 10, 9, 1),
+      po('accent', 74, -192, 98, -198, 116, -244, 106, -272, 86, -250, 68, -204),
+      sub(po('second', 98, -198, 116, -244, 106, -272, 100, -240), 0.4),
+      sub(po('accent', 80, -220, 58, -236, 62, -254, 86, -236), 0.45),
+      lw('M82 -224L104 -222', 0.7),
+    ),
+    px(
+      'flipper',
+      'wingN',
+      4,
+      { surface: 'glossy' },
+      lf('base', 34, -90, 74, -62, 26, 6),
+      sub(lf('extra', 54, -76, 74, -62, 14, 2), 0.4),
+    ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [80, -100],
-      [100, -102],
+      [52, -152],
+      [70, -156],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [80, -92],
-  mouth: [112, -62],
-  center: [0, -60],
+  head: [60, -150],
+  mouth: [80, -130],
+  center: [0, -80],
   motion: motion('swim', 'slam', 0.3, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'horns'],
-  hook: 'a tall faceted ice spire rising from the brow',
-  k: 0.96,
+  hook: 'a long spiral tusk frozen into a tall faceted ice spire',
+  batch: 'T23c',
+  k: 0.84,
   dx: -2,
+  dy: 0,
 });
 
 export default {
-  provenance: provenance('content/families/narwee/brief.ts', 'pilot-b', 3),
+  provenance: provenance('content/families/narwee/brief.ts', 'T23c', 4),
   arts: [narwee, spirewhal],
 } satisfies FormArtModule;

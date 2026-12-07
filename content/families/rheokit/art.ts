@@ -1,132 +1,107 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  limb,
-  lw,
-  motion,
-  muzzle,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'rheokit';
-/** Indigo hide, pale lavender belly and wings, yellow spark, copper rods and rings. */
-const palette = { base: '#4B3C8C', second: '#DCD2F2', accent: '#FFD23F', extra: '#C8743E' };
-/** Branch: garnet hide, forge-red belly and wings, ember glow, hot copper. */
-const blaze = { base: '#7C2A64', second: '#E0482E', accent: '#FFB23A', extra: '#E87A2A' };
+/** Verdigris-teal hide, copper rib-fans, dewlap and mast, cyan-white charge, pale stone belly. */
+const palette = { base: '#3D7A72', second: '#C7773F', accent: '#C9F7FF', extra: '#D4D6CD' };
+/** Branch: soot-black hide, ember-orange grille fans, white-hot glow, forge-red belly and spike. */
+const blaze = { base: '#2F2B2A', second: '#E8622A', accent: '#FFD45A', extra: '#B5372B' };
 type XY = [number, number];
 type T = [number, number, number];
 const rd = (v: number) => Math.round(v * 10) / 10;
+const P = (p: XY) => `${rd(p[0])} ${rd(p[1])}`;
 const hide = { surface: 'glossy' } as const;
-const belly = { ...hide, belly: { fill: 'second', depth: 0.3 } } as const;
-const kitBelly = { ...hide, belly: { fill: 'second', depth: 0.45 } } as const;
+const belly = { ...hide, belly: { fill: 'extra', depth: 0.32 } } as const;
+
+/** Maps a local point (head frame: +x towards the snout) to the world. */
+const at = (o: XY, s: number, rot: number) => {
+  const a = (rot * Math.PI) / 180;
+  const c = Math.cos(a);
+  const n = Math.sin(a);
+  return (x: number, y: number): XY => [rd(o[0] + (x * c - y * n) * s), rd(o[1] + (x * n + y * c) * s)];
+};
 
 /** A four-point spark. */
 const spark = (x: number, y: number, r: number) =>
   sub(
     po(
       'accent',
-      x,
-      y - r,
-      x + r * 0.3,
-      y - r * 0.3,
-      x + r,
-      y,
-      x + r * 0.3,
-      y + r * 0.3,
-      x,
-      y + r,
-      x - r * 0.3,
-      y + r * 0.3,
-      x - r,
-      y,
-      x - r * 0.3,
-      y - r * 0.3,
+      ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => {
+        const a = (i * Math.PI) / 4 - Math.PI / 2;
+        const l = i % 2 ? r * 0.36 : r;
+        return [rd(x + Math.cos(a) * l), rd(y + Math.sin(a) * l)];
+      }),
     ),
     0.4,
   );
 
-/** A lightning-rod horn: a copper rod from (x, y) at `ang` degrees, a collar and a ball tip. */
-function rod(x: number, y: number, len: number, ang: number, r = 7.5, tip: 'extra' | 'accent' = 'extra') {
-  const a = (ang * Math.PI) / 180;
-  const [tx, ty] = [rd(x + Math.cos(a) * len), rd(y + Math.sin(a) * len)];
-  const [cx, cy] = [rd(x + Math.cos(a) * len * 0.35), rd(y + Math.sin(a) * len * 0.35)];
-  return [
-    ca('extra', x, y, tx, ty, r + 1.5, r),
-    sub(el('extra', cx, cy, r + 2.5, 7.5, ang + 90), 0.45),
-    sub(ci(tip, tx, ty, rd(r * 1.55)), 0.45),
-  ];
+/** A charge vein: a zig-zag of thin cyan-white capsules through the points. */
+const vein = (pts: XY[], r = 6.6) =>
+  pts.slice(1).map((b, i) => {
+    const a = pts[i] as XY;
+    return sub(ca('accent', a[0], a[1], b[0], b[1], r, r), 0.35);
+  });
+
+/**
+ * A pointed lizard head at `o`, turned `rot` degrees: a narrow wedge skull, a mouth seam, one short
+ * copper rod spike on the snout and a throat dewlap flag hanging under the jaw (`flag` scales it).
+ */
+function lizHead(o: XY, s: number, rot: number, flag: number, spike: 'second' | 'extra' = 'second') {
+  const L = at(o, s, rot);
+  const skull = `M${P(L(-26, -4))}Q${P(L(-22, -22))} ${P(L(2, -20))}Q${P(L(30, -16))} ${P(L(64, 2))}Q${P(L(32, 16))} ${P(L(0, 18))}Q${P(L(-24, 16))} ${P(L(-26, -4))}Z`;
+  const flagPath = `M${P(L(-14, 12))}Q${P(L(10, 18))} ${P(L(30, 12))}Q${P(L(4, 12 + 40 * flag))} ${P(L(-8, 18 + 58 * flag))}Q${P(L(-10, 24))} ${P(L(-14, 12))}Z`;
+  const tip = L(-8, 18 + 58 * flag);
+  return {
+    flag: [pa(spike, flagPath), lw(`M${P(L(-4, 16))}Q${P(L(-2, 20 + 30 * flag))} ${P(L(-7, 14 + 50 * flag))}`, 0.6)],
+    tip,
+    eyes: [L(4, -4), L(18, -6)] as [number, number][],
+    head: [
+      pa('base', skull),
+      lw(`M${P(L(58, 4))}Q${P(L(30, 10))} ${P(L(4, 8))}`, 0.8),
+      sub(lf(spike, ...L(40, -6), ...L(52, -30), 15, 0), 0.45),
+    ],
+  };
 }
 
-/** A tail along the points, with copper capacitor rings at the given point indices. */
-function tail(pts: T[], rings: number[]) {
-  const out = [pa('base', tube(pts))];
-  for (const i of rings) {
-    const [x, y, r] = pts[i] as T;
-    const [ax, ay] = pts[Math.max(0, i - 1)] as T;
-    const [bx, by] = pts[Math.min(pts.length - 1, i + 1)] as T;
-    const ang = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
-    out.push(sub(el('extra', x, y, 8, r + 3, ang), 0.45));
+/** A slender climbing limb: upper and lower capsules, then three long toes fanning from `c`. */
+function climb(a: XY, b: XY, c: XY, r: number, toes: number[], tl: number, fill: 'base' | 'extra' = 'base') {
+  const out = [ca(fill, a[0], a[1], b[0], b[1], r, r * 0.85), sub(ca(fill, b[0], b[1], c[0], c[1], r * 0.85, Math.max(6.6, r * 0.7)), 0.5)];
+  for (const ang of toes) {
+    const t = (ang * Math.PI) / 180;
+    out.push(sub(ca(fill, c[0], c[1], rd(c[0] + Math.cos(t) * tl), rd(c[1] + Math.sin(t) * tl), 6.8, 6.6), 0.4));
   }
   return out;
 }
 
-/** A membrane wing: an arm to the wrist, finger lines to the tips, a scalloped trailing edge. */
-function wing(sh: XY, wr: XY, tips: XY[], back: XY, w = 9) {
-  const P = (p: XY) => `${p[0]} ${p[1]}`;
-  let d = `M${P(sh)}L${P(wr)}L${P(tips[0] as XY)}`;
-  const all = [...tips, back];
-  for (let i = 1; i < all.length; i++) {
-    const a = all[i - 1] as XY;
-    const b = all[i] as XY;
-    const m: XY = [
-      rd((a[0] + b[0]) / 2 + (wr[0] - (a[0] + b[0]) / 2) * 0.22),
-      rd((a[1] + b[1]) / 2 + (wr[1] - (a[1] + b[1]) / 2) * 0.22),
-    ];
-    d += `Q${P(m)} ${P(b)}`;
+/**
+ * A rib-fan (patagium): rib struts rising from roots spaced along the flank, front to back, to their
+ * tips; the membrane is scalloped between the tips. `ribs` draws the struts as fine seams, or as
+ * thick bars in that slot (the forge grille).
+ */
+function ribFan(roots: XY[], tips: XY[], fill: 'second' | 'accent', ribs?: 'base') {
+  let d = `M${P(roots[0] as XY)}`;
+  for (const r of roots.slice(1)) d += `L${P(r)}`;
+  const rev = [...tips].reverse();
+  d += `L${P(rev[0] as XY)}`;
+  for (let i = 1; i < rev.length; i++) {
+    const a = rev[i - 1] as XY;
+    const b = rev[i] as XY;
+    const ri = roots[roots.length - 1 - i] as XY;
+    const ra = roots[roots.length - i] as XY;
+    const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const rm: XY = [(ri[0] + ra[0]) / 2, (ri[1] + ra[1]) / 2];
+    d += `Q${P([m[0] + (rm[0] - m[0]) * 0.14, m[1] + (rm[1] - m[1]) * 0.14])} ${P(b)}`;
   }
-  return [
-    pa('second', `${d}Z`),
-    ...tips.slice(1).map((t) => lw(`M${P(wr)}L${P(t)}`, 0.7)),
-    ca('base', sh[0], sh[1], wr[0], wr[1], w, w * 0.8),
-    sub(ca('base', wr[0], wr[1], (tips[0] as XY)[0], (tips[0] as XY)[1], w * 0.75, 7.5), 0.45),
-  ];
+  const out = [pa(fill, `${d}Z`)];
+  tips.forEach((t, i) => {
+    const r = roots[i] as XY;
+    if (ribs) out.push(sub(ca(ribs, r[0], r[1], t[0], t[1], 7, 6.6), 0.45));
+    else out.push(lw(`M${P(r)}L${P(t)}`, i === 0 ? 1.1 : 0.7));
+  });
+  return out;
 }
 
-/** A drake head at (x, y): skull, a long snout with a mouth seam, and a brow ridge. */
-const dhead = (x: number, y: number, s: number, rot: number) => [
-  el('base', x, y, 30 * s, 24 * s, rot),
-  ...muzzle('base', rd(x + 30 * s), rd(y + 7 * s), rd(26 * s), rd(15 * s), { rot }),
-  lw(
-    `M${rd(x - 2 * s)} ${rd(y - 16 * s)}Q${rd(x + 12 * s)} ${rd(y - 22 * s)} ${rd(x + 26 * s)} ${rd(y - 14 * s)}`,
-    0.7,
-  ),
-];
-
-/** A clawed leg. */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.7,
-    fill: 'base',
-    foot: 'paw',
-    toes: 3,
-    claws: 'extra',
-    footLen: t * 2.2,
-    dir,
-  });
-
+const kitHead = lizHead([12, -206], 1.32, -60, 0.4);
 const rheokit = form({
   id: 'rheokit',
   family,
@@ -136,101 +111,103 @@ const rheokit = form({
   surface: 'glossy',
   pieces: [
     px(
-      'wingF',
-      'wingF',
-      1,
+      'mast',
+      'root',
+      0,
+      { surface: 'metal' },
+      po('second', -58, 0, -40, 0, -41, -150, -57, -150),
+      sub(el('extra', -49, -152, 18, 8), 0.45),
+      sub(el('extra', -49, -70, 14, 6.6), 0.45),
+    ),
+    px('wingF', 'wingF', 1, hide, sub(lf('second', -36, -74, -30, -160, 18, 3), 0.5)),
+    px(
+      'legsF',
+      'legFF',
+      2,
       hide,
-      ...wing(
-        [-6, -118],
-        [-34, -156],
-        [
-          [-74, -160],
-          [-66, -132],
-        ],
-        [-30, -112],
-        7.5,
-      ),
+      ...climb([-14, -160], [-6, -176], [-34, -132], 8, [170, 200], 18),
+      ...climb([-22, -76], [-8, -56], [-34, -44], 9, [165, 195], 18),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { ...hide, role: 'hook' },
-      ...tail(
-        [
-          [-50, -30, 15],
-          [-88, -18, 12],
-          [-118, -32, 9],
-          [-124, -64, 7],
-        ],
-        [2],
+      hide,
+      pa(
+        'base',
+        tube([
+          [-24, -70, 13],
+          [-22, -36, 10],
+          [-2, -14, 8],
+          [30, -12, 7],
+          [48, -30, 7],
+          [40, -52, 6.8],
+        ]),
       ),
-      spark(-124, -80, 14),
     ),
-    px('legsF', 'legFF', 2, hide, ...leg([10, -80], [14, -48], [12, -16], 11)),
     px(
       'body',
       'body',
       3,
-      kitBelly,
-      pa('base', 'M-64 -18Q-84 -70 -44 -112Q-12 -134 22 -120Q54 -100 48 -60Q42 -18 0 -12Z'),
-      lw('M-6 -116Q8 -100 6 -84', 0.6),
-    ),
-    px(
-      'legBN',
-      'legBN',
-      4,
-      hide,
-      el('base', -34, -46, 34, 28, -20),
-      ...leg([-34, -40], [-20, -26], [-6, -16], 12),
-    ),
-    px('legs', 'legFN', 5, hide, ...leg([30, -80], [38, -48], [36, -16], 12)),
-    px(
-      'head',
-      'head',
-      6,
-      hide,
-      ...rod(26, -178, 26, -112),
-      ...rod(50, -182, 24, -80),
-      ...dhead(40, -146, 1.35, -6),
+      belly,
+      pa(
+        'base',
+        tube([
+          [-24, -66, 18],
+          [-18, -110, 24],
+          [-14, -152, 21],
+          [2, -188, 15],
+        ]),
+      ),
     ),
     px(
       'wing',
       'wingN',
-      7,
-      hide,
-      ...wing(
-        [-18, -106],
-        [-50, -140],
+      4,
+      { ...hide, role: 'hook' },
+      ...ribFan(
         [
-          [-92, -136],
-          [-84, -104],
+          [-8, -150],
+          [-6, -126],
+          [-6, -102],
+          [-10, -80],
         ],
-        [-44, -92],
-        8,
+        [
+          [10, -146],
+          [18, -122],
+          [18, -98],
+          [8, -74],
+        ],
+        'second',
       ),
+      ...vein([
+        [10, -138],
+        [12, -114],
+        [10, -88],
+      ]),
     ),
+    px(
+      'legs',
+      'legFN',
+      5,
+      hide,
+      ...climb([-8, -152], [18, -158], [-30, -150], 9.5, [165, 192, 214], 20),
+      ...climb([-16, -74], [20, -58], [-30, -60], 11, [160, 186, 210], 20),
+    ),
+    px('head', 'head', 6, hide, ...kitHead.flag, spark(kitHead.tip[0] + 10, kitHead.tip[1] + 2, 12), ...kitHead.head),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [48, -154],
-      [72, -154],
-    ],
-    size: 28,
-    iris: 'accent',
-  },
-  head: [44, -148],
-  mouth: [96, -132],
-  center: [-16, -66],
-  k: 0.92,
-  dx: 6,
-  dy: -1.5,
+  eyes: { style: 'round', at: kitHead.eyes, size: 24, iris: 'accent' },
+  head: [16, -214],
+  mouth: [44, -262],
+  center: [-14, -110],
+  k: 0.83,
+  dx: 8,
   motion: motion('breathe', 'swoop', 0.45, 0.03),
-  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a sitting hatchling with copper horn nubs and one copper ring on its curled tail',
+  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+  hook: 'a hatchling clinging head-up to a mast stub, copper rib-fans folded along its flanks',
 });
 
+const wyrmHead = lizHead([74, -128], 1.08, 4, 0.5);
 const rheowyrm = form({
   id: 'rheowyrm',
   family,
@@ -244,40 +221,53 @@ const rheowyrm = form({
       'wingF',
       1,
       hide,
-      ...wing(
-        [-4, -126],
-        [-26, -196],
+      ...ribFan(
         [
-          [-92, -214],
-          [-104, -170],
-          [-90, -132],
+          [24, -136],
+          [2, -140],
+          [-20, -142],
+          [-42, -142],
+          [-62, -138],
         ],
-        [-50, -118],
+        [
+          [4, -190],
+          [-24, -210],
+          [-56, -214],
+          [-86, -200],
+          [-104, -168],
+        ],
+        'second',
       ),
+      ...vein([
+        [-4, -184],
+        [-30, -196],
+        [-58, -198],
+        [-84, -186],
+      ]),
     ),
     px(
       'legsF',
       'legFF',
       1,
       hide,
-      ...leg([22, -84], [34, -50], [30, -16], 16),
-      ...leg([-62, -84], [-48, -50], [-66, -16], 16),
+      ...climb([30, -134], [50, -152], [72, -152], 8, [-30, 0], 18),
+      ...climb([-60, -138], [-88, -152], [-112, -146], 8, [-170, 160], 18),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { ...hide, role: 'hook' },
-      ...tail(
-        [
-          [-84, -86, 17],
-          [-118, -72, 13],
-          [-140, -90, 10],
-          [-142, -122, 7],
-        ],
-        [1, 2],
+      hide,
+      pa(
+        'base',
+        tube([
+          [-64, -130, 13],
+          [-102, -136, 9.5],
+          [-128, -154, 8],
+          [-136, -182, 7],
+          [-120, -202, 6.8],
+        ]),
       ),
-      spark(-142, -138, 15),
     ),
     px(
       'body',
@@ -286,64 +276,67 @@ const rheowyrm = form({
       belly,
       pa(
         'base',
-        'M-96 -84Q-76 -128 -14 -126Q30 -126 50 -144Q62 -162 74 -182L104 -170Q96 -142 80 -114Q70 -80 32 -64Q-30 -52 -84 -62Z',
+        tube([
+          [-70, -130, 14],
+          [-34, -128, 19],
+          [6, -126, 19],
+          [40, -126, 13],
+          [60, -128, 11],
+        ]),
       ),
-      lw('M54 -150Q64 -140 76 -138', 0.6),
-      lw('M60 -132Q70 -122 82 -122', 0.6),
-    ),
-    px(
-      'legs',
-      'legFN',
-      4,
-      hide,
-      ...leg([40, -80], [52, -46], [50, -16], 16),
-      ...leg([-54, -80], [-36, -46], [-54, -16], 16),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      hide,
-      ...rod(84, -196, 38, -118),
-      ...rod(104, -198, 32, -88),
-      ...dhead(98, -176, 1, -12),
     ),
     px(
       'wing',
       'wingN',
-      6,
-      hide,
-      ...wing(
-        [-2, -116],
-        [-44, -170],
+      4,
+      { ...hide, role: 'hook' },
+      ...ribFan(
         [
-          [-110, -168],
-          [-112, -124],
-          [-88, -96],
+          [28, -116],
+          [6, -112],
+          [-16, -110],
+          [-38, -112],
+          [-60, -118],
         ],
-        [-46, -100],
+        [
+          [18, -52],
+          [-12, -32],
+          [-46, -28],
+          [-80, -42],
+          [-104, -76],
+        ],
+        'second',
       ),
+      ...vein([
+        [10, -60],
+        [-14, -46],
+        [-46, -42],
+        [-74, -52],
+        [-94, -78],
+      ]),
     ),
+    px(
+      'legs',
+      'legFN',
+      5,
+      hide,
+      ...climb([36, -118], [54, -98], [78, -104], 9.5, [-20, 10, 40], 18),
+      ...climb([-62, -122], [-92, -110], [-116, -114], 9.5, [180, 210, 150], 18),
+    ),
+    px('head', 'head', 6, hide, ...wyrmHead.flag, spark(wyrmHead.tip[0] + 8, wyrmHead.tip[1] + 6, 13), ...wyrmHead.head),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [98, -184],
-      [116, -186],
-    ],
-    size: 24,
-    iris: 'accent',
-  },
-  head: [100, -178],
-  mouth: [130, -164],
-  center: [-20, -96],
-  k: 0.76,
-  dx: 2,
-  motion: motion('breathe', 'swoop', 0.35, 0.03),
-  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'copper rod horns with ball tips, two copper rings on the tail',
+  eyes: { style: 'slit', at: wyrmHead.eyes, size: 24, iris: 'accent' },
+  head: [78, -128],
+  mouth: [138, -124],
+  center: [-20, -128],
+  k: 0.83,
+  dx: 4,
+  motion: motion('hover', 'swoop', 0.35, 0.03),
+  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+  hook: 'mid-glide, copper rib-fans spread wide with cyan-white charge veins',
 });
 
+const stormHead = lizHead([40, -216], 1.1, -24, 1);
 const rheostorm = form({
   id: 'rheostorm',
   family,
@@ -357,43 +350,55 @@ const rheostorm = form({
       'wingF',
       1,
       hide,
-      ...wing(
-        [-6, -150],
-        [-10, -236],
+      ...ribFan(
         [
-          [-62, -268],
-          [-104, -236],
-          [-112, -192],
+          [-6, -176],
+          [-12, -156],
+          [-18, -136],
+          [-24, -116],
+          [-30, -98],
         ],
-        [-50, -150],
-        10,
+        [
+          [-20, -246],
+          [-56, -238],
+          [-88, -214],
+          [-108, -180],
+          [-112, -140],
+        ],
+        'second',
       ),
+      ...vein([
+        [-28, -228],
+        [-58, -220],
+        [-82, -196],
+        [-98, -166],
+      ]),
+      spark(-24, -254, 15),
     ),
     px(
       'legsF',
       'legFF',
-      1,
+      2,
       hide,
-      ...leg([-50, -80], [-24, -50], [-48, -16], 16),
-      ca('base', 30, -154, 56, -132, 10, 9),
-      ca('base', 56, -132, 70, -150, 9, 8),
+      ...climb([12, -168], [44, -172], [64, -196], 8, [-80, -50, -20], 18),
+      ...climb([-30, -66], [-40, -34], [-28, -9], 10, [0, -14], 22),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { ...hide, role: 'hook' },
-      ...tail(
-        [
-          [-60, -66, 20],
-          [-98, -30, 15],
-          [-136, -18, 12],
-          [-160, -34, 9],
-          [-164, -60, 7],
-        ],
-        [1, 2, 3],
+      hide,
+      pa(
+        'base',
+        tube([
+          [-34, -64, 17],
+          [-58, -26, 12],
+          [-96, -10, 9],
+          [-136, -8, 7],
+          [-160, -20, 7],
+          [-158, -42, 6.8],
+        ]),
       ),
-      spark(-164, -78, 16),
     ),
     px(
       'body',
@@ -402,69 +407,68 @@ const rheostorm = form({
       belly,
       pa(
         'base',
-        'M-80 -52Q-90 -112 -38 -150Q-6 -172 24 -190Q38 -212 48 -232L80 -226Q72 -196 60 -170Q48 -130 20 -96Q-10 -56 -50 -40Z',
+        tube([
+          [-30, -60, 22],
+          [-14, -110, 26],
+          [4, -158, 22],
+          [24, -192, 14],
+          [34, -208, 12],
+        ]),
       ),
-      lw('M30 -186Q42 -178 56 -180', 0.6),
-      lw('M18 -160Q32 -150 46 -152', 0.6),
-      lw('M2 -132Q16 -122 30 -124', 0.6),
-    ),
-    px('legs', 'legFN', 4, hide, ...leg([-30, -74], [2, -44], [-20, -16], 18)),
-    px(
-      'arm',
-      'legFN',
-      4,
-      hide,
-      ca('base', 36, -138, 66, -112, 12, 10),
-      sub(ca('base', 66, -112, 84, -134, 10, 9), 0.45),
-      sub(el('extra', 90, -140, 10, 8, -50), 0.45),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      hide,
-      ...rod(58, -250, 46, -112),
-      ...rod(78, -252, 40, -82),
-      spark(40, -298, 15),
-      ...dhead(74, -228, 1, -16),
     ),
     px(
       'wing',
       'wingN',
-      6,
-      hide,
-      ...wing(
-        [-4, -140],
-        [-60, -222],
+      4,
+      { ...hide, role: 'hook' },
+      ...ribFan(
         [
-          [-132, -232],
-          [-150, -180],
-          [-138, -128],
+          [-12, -164],
+          [-18, -144],
+          [-24, -122],
+          [-30, -102],
+          [-36, -84],
         ],
-        [-70, -122],
-        11,
+        [
+          [-60, -236],
+          [-96, -214],
+          [-122, -176],
+          [-128, -134],
+          [-118, -96],
+        ],
+        'second',
       ),
+      ...vein([
+        [-62, -220],
+        [-90, -200],
+        [-108, -164],
+        [-116, -128],
+        [-108, -102],
+      ]),
+      spark(-128, -96, 13),
     ),
+    px(
+      'legs',
+      'legFN',
+      5,
+      hide,
+      ...climb([-14, -70], [14, -46], [6, -10], 13, [0, -14, 180], 24),
+      ...climb([18, -158], [52, -146], [76, -164], 9, [-70, -40, -10], 20),
+    ),
+    px('head', 'head', 6, hide, ...stormHead.flag, spark(stormHead.tip[0] - 2, stormHead.tip[1] + 10, 15), ...stormHead.head),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [74, -236],
-      [92, -238],
-    ],
-    size: 25,
-    iris: 'accent',
-  },
-  head: [76, -230],
-  mouth: [104, -212],
-  center: [-30, -120],
-  k: 0.76,
-  dx: 12,
+  eyes: { style: 'keen', at: stormHead.eyes, size: 22, iris: 'accent' },
+  head: [44, -220],
+  mouth: [94, -240],
+  center: [-20, -120],
+  k: 0.85,
+  dx: 20,
   motion: motion('breathe', 'swoop', 0.3, 0.03),
-  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'rearing with wings spread; tall copper rod horns spark at the tips and three rings charge the tail',
+  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+  hook: 'reared on hind legs and tail, rib-fans raised and crackling, dewlap flag flared',
 });
 
+const blazeHead = lizHead([80, -62], 1.12, 8, 0.3, 'extra');
 const rheoblaze = form({
   id: 'rheoblaze',
   family,
@@ -477,17 +481,24 @@ const rheoblaze = form({
       'wingF',
       'wingF',
       1,
-      hide,
-      ...wing(
-        [-10, -118],
-        [-2, -196],
+      { surface: 'metal' },
+      ...ribFan(
         [
-          [-36, -228],
-          [-70, -206],
-          [-74, -150],
+          [34, -84],
+          [12, -88],
+          [-10, -90],
+          [-32, -88],
+          [-54, -82],
         ],
-        [-44, -118],
-        10,
+        [
+          [58, -148],
+          [28, -184],
+          [-14, -196],
+          [-56, -182],
+          [-90, -140],
+        ],
+        'second',
+        'base',
       ),
     ),
     px(
@@ -495,24 +506,25 @@ const rheoblaze = form({
       'legFF',
       1,
       hide,
-      ...leg([40, -70], [64, -44], [58, -16], 16),
-      ...leg([-62, -76], [-46, -46], [-66, -16], 16),
+      ...climb([30, -60], [58, -48], [62, -10], 13, [-10, 0], 20),
+      ...climb([-60, -60], [-86, -46], [-92, -10], 13, [190, 180], 20),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { ...hide, role: 'hook' },
-      ...tail(
-        [
-          [-86, -86, 18],
-          [-118, -112, 14],
-          [-130, -150, 11],
-          [-118, -182, 8],
-        ],
-        [1, 2],
+      hide,
+      pa(
+        'base',
+        tube([
+          [-70, -58, 18],
+          [-104, -48, 13],
+          [-128, -60, 9],
+          [-136, -86, 7.5],
+          [-124, -110, 6.8],
+        ]),
       ),
-      spark(-110, -196, 16),
+      spark(-120, -128, 15),
     ),
     px(
       'body',
@@ -521,67 +533,61 @@ const rheoblaze = form({
       belly,
       pa(
         'base',
-        'M-100 -84Q-80 -122 -16 -118Q40 -114 72 -104Q100 -98 118 -96L122 -66Q96 -66 74 -64Q40 -48 -20 -46Q-74 -48 -100 -84Z',
+        tube([
+          [-78, -58, 22],
+          [-30, -64, 30],
+          [20, -66, 30],
+          [56, -64, 20],
+          [72, -62, 15],
+        ]),
       ),
-      lw('M84 -98Q90 -86 86 -70', 0.6),
-      lw('M66 -102Q72 -88 68 -68', 0.6),
+    ),
+    px('head', 'head', 4, hide, ...blazeHead.flag, ...blazeHead.head),
+    px(
+      'wing',
+      'wingN',
+      5,
+      { surface: 'metal', role: 'hook' },
+      ...ribFan(
+        [
+          [34, -62],
+          [12, -60],
+          [-10, -58],
+          [-32, -58],
+          [-54, -60],
+        ],
+        [
+          [46, -22],
+          [20, -10],
+          [-10, -8],
+          [-40, -12],
+          [-70, -28],
+        ],
+        'second',
+        'base',
+      ),
     ),
     px(
       'legs',
       'legFN',
-      4,
-      hide,
-      ...leg([56, -66], [84, -40], [80, -16], 16),
-      ...leg([-52, -70], [-30, -42], [-50, -16], 17),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      hide,
-      lf('accent', 110, -100, 76, -140, 20, -10),
-      lf('accent', 126, -104, 106, -156, 20, -10),
-      sub(el('extra', 116, -104, 11, 8, -60), 0.45),
-      ...dhead(130, -86, 1, 6),
-    ),
-    px(
-      'wing',
-      'wingN',
       6,
       hide,
-      ...wing(
-        [-6, -106],
-        [-24, -186],
-        [
-          [-66, -216],
-          [-104, -190],
-          [-108, -130],
-        ],
-        [-60, -104],
-        11,
-      ),
+      ...climb([40, -56], [72, -40], [80, -11], 15, [-10, 0], 22),
+      ...climb([-50, -56], [-74, -36], [-70, -11], 15, [-5, 5], 22),
     ),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [130, -94],
-      [148, -94],
-    ],
-    size: 25,
-    iris: 'accent',
-  },
-  head: [132, -88],
-  mouth: [162, -70],
-  center: [-10, -84],
-  k: 0.72,
-  dx: -12,
-  motion: motion('breathe', 'lunge', 0.35, 0.03),
-  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'prowling low under folded forge-red wings, with hooked ember horns and glowing tail rings',
+  eyes: { style: 'stern', at: blazeHead.eyes, size: 24, iris: 'accent' },
+  head: [84, -64],
+  mouth: [146, -50],
+  center: [-10, -64],
+  k: 0.78,
+  dx: 4,
+  motion: motion('breathe', 'lunge', 0.3, 0.03),
+  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+  hook: 'crouched low and wide, its rib-fans glowing like hot forge grilles',
 });
 
 export default {
-  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 1),
+  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 2),
   arts: [rheokit, rheowyrm, rheostorm, rheoblaze],
 } satisfies FormArtModule;

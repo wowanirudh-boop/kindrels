@@ -1,89 +1,67 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, limb, lw, mk, motion, pa, pc, po, provenance, px, rr, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, limb, lw, motion, pa, pc, provenance, px, rr, sub } from '../../art/plans/kit';
 
 const family = 'croakbrawl';
-/** Moss-olive warty hide, cream belly and chin, violet venom glands, dark olive warts. */
-const palette = { base: '#6E7F3A', second: '#E6DCA6', accent: '#8A4FC2', extra: '#46521F' };
+/** Deep cocoa fur, cream belly, glowing violet venom spurs, slate-grey leathery bill and webbing. */
+const palette = { base: '#5B3A26', second: '#E9D8B4', accent: '#A15CE8', extra: '#6E7B86' };
+const fur = { surface: 'fur' } as const;
 const r = (v: number) => Math.round(v);
 type XY = [number, number];
 
 /**
- * An arm: an upper arm from the shoulder to the elbow, a wedge (trapezoid) forearm widening to
- * the wrist, and a big fist: a rounded block with three knuckle seams and a thumb.
+ * A wrapped forepaw: a rounded fist with the slate webbing folded back over the knuckles in two
+ * bands, like knuckle tape, and a short claw row at the front.
  */
-function arm(sh: XY, elb: XY, wr: XY, t: number, f: number) {
-  const dx = wr[0] - elb[0];
-  const dy = wr[1] - elb[1];
-  const len = Math.hypot(dx, dy);
-  const ux = dx / len;
-  const uy = dy / len;
-  const nx = -uy;
-  const ny = ux;
-  const P = (u: number, v: number): [number, number] => [
-    r(elb[0] + ux * u + nx * v),
-    r(elb[1] + uy * u + ny * v),
+function fist(c: XY, s: number, rot: number) {
+  const a = (rot * Math.PI) / 180;
+  const P = (u: number, v: number): XY => [
+    r(c[0] + Math.cos(a) * u - Math.sin(a) * v),
+    r(c[1] + Math.sin(a) * u + Math.cos(a) * v),
   ];
-  const rot = (Math.atan2(uy, ux) * 180) / Math.PI;
-  const fc = P(len + f * 0.5, 0);
-  // Curled fingers: seams across the front of the fist, each from the knuckle row down the face.
-  const knuckle = (v: number) => {
-    const a = P(len + f * 0.62, v);
-    const c = P(len + f * 1.1, v + f * 0.06);
-    const b = P(len + f * 1.0, v + f * 0.2);
-    return lw(`M${a[0]} ${a[1]}Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, 0.8);
-  };
   return [
-    ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.9),
-    sub(
-      po(
-        'base',
-        ...P(-t * 0.4, -t * 0.8),
-        ...P(len, -t * 1.25),
-        ...P(len, t * 1.25),
-        ...P(-t * 0.4, t * 0.8),
-      ),
-      0.55,
-    ),
-    lw(`M${P(len * 0.35, -t * 0.4).join(' ')}L${P(len * 0.7, -t * 0.5).join(' ')}`, 0.6),
-    sub(rr('base', fc[0], fc[1], f * 1.25, f * 1.45, f * 0.5, rot), 0.55),
-    knuckle(-f * 0.42),
-    knuckle(-f * 0.08),
-    knuckle(f * 0.26),
-    sub(el('base', ...P(len + f * 0.45, -f * 0.62), f * 0.42, f * 0.2, rot + 8), 0.45),
+    sub(rr('base', c[0], c[1], s * 1.35, s * 1.2, s * 0.45, rot), 0.55),
+    sub(rr('second', ...P(s * 0.22, 0), Math.max(11, s * 0.36), s * 1.24, 4, rot), 0.4),
+    sub(rr('second', ...P(-s * 0.3, 0), 11, s * 1.16, 4, rot), 0.4),
+    lw(`M${P(s * 0.62, -s * 0.3).join(' ')}L${P(s * 0.66, -s * 0.05).join(' ')}`, 0.7),
+    lw(`M${P(s * 0.62, s * 0.1).join(' ')}L${P(s * 0.66, s * 0.35).join(' ')}`, 0.7),
   ];
 }
 
-/** A venom gland: a swollen violet bulb with a hanging drip below it. */
-const gland = (x: number, y: number, rx: number, ry: number, rot: number, drip: XY | null) => {
-  const out = [sub(el('accent', x, y, rx, ry, rot), 0.6)];
-  if (drip)
-    out.push(
-      sub(
-        pa(
-          'accent',
-          `M${drip[0] - 6} ${drip[1] - 12}Q${drip[0] - 7} ${drip[1] + 4} ${drip[0]} ${drip[1] + 8}Q${drip[0] + 7} ${drip[1] + 4} ${drip[0] + 6} ${drip[1] - 12}Z`,
-        ),
-        0.45,
-      ),
-    );
-  return out;
-};
+/** An arm: upper arm to the elbow, forearm to the wrist, and the wrapped fist beyond. */
+function arm(sh: XY, elb: XY, wr: XY, t: number, s: number) {
+  const rot = (Math.atan2(wr[1] - elb[1], wr[0] - elb[0]) * 180) / Math.PI;
+  const len = Math.hypot(wr[0] - elb[0], wr[1] - elb[1]);
+  const c: XY = [
+    r(wr[0] + ((wr[0] - elb[0]) / len) * s * 0.45),
+    r(wr[1] + ((wr[1] - elb[1]) / len) * s * 0.45),
+  ];
+  return [
+    ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.9),
+    sub(ca('base', elb[0], elb[1], wr[0], wr[1], t * 0.95, t * 0.85), 0.55),
+    ...fist(c, s, rot),
+  ];
+}
 
-/** A bent toad leg: a big haunch, the shin, and a long webbed foot with toe seams. */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1) =>
+/** A short hind leg with a webbed slate foot. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, ground?: number) =>
   limb({
     hip,
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.62,
+    shin: t * 0.6,
     fill: 'base',
     foot: 'sole',
     footFill: 'base',
     toes: 4,
-    footLen: t * 3,
-    dir,
+    footLen: t * 2.6,
+    ...(ground === undefined ? {} : { ground }),
   });
+
+/** A venom spur on the hind ankle: a curved violet spike pointing back. */
+const spur = (x: number, y: number, tx: number, ty: number, w: number) => [
+  sub(lf('accent', x, y, tx, ty, w, 3), 0.5),
+];
 
 const croakbrawl = form({
   id: 'croakbrawl',
@@ -92,61 +70,79 @@ const croakbrawl = form({
   plan: 'biped',
   cls: 'm',
   palette,
-  surface: 'glossy',
+  surface: 'fur',
   pieces: [
-    pc('armF', 'armF', 1, ...arm([-6, -154], [36, -140], [58, -176], 15, 30)),
-    pc('legF', 'legBN', 2, ...leg([-32, -66], [-70, -44], [-56, -16], 24, -1)),
+    // The flat paddle tail, planted behind as a third foot.
     px(
-      'body',
-      'body',
+      'tail',
+      'tail1',
+      1,
+      fur,
+      pa('base', 'M-34 -98Q-86 -92 -110 -40Q-118 -10 -96 -4Q-70 -4 -54 -44Q-44 -66 -26 -76Z'),
+      lw('M-96 -44L-70 -30', 0.6),
+      lw('M-90 -62L-62 -48', 0.6),
+      lw('M-74 -80L-54 -64', 0.6),
+    ),
+    pc('armF', 'armF', 2, ...arm([-14, -150], [8, -122], [30, -158], 14, 28)),
+    // Far leg planted, its spur behind the ankle.
+    pc(
+      'legF',
+      'legBN',
       3,
-      {
-        belly: { fill: 'second', depth: 0.5 },
-        marking: { kind: 'spots', fill: 'extra', n: 9, size: 0.07, seed: 5, area: [0, 0, 0.6, 0.6] },
-      },
-      el('base', -8, -110, 66, 72, -4),
-    ),
-    pc('legN', 'legFN', 4, ...leg([22, -66], [60, -48], [46, -16], 26, 1)),
-    px(
-      'head',
-      'head',
-      5,
-      {},
-      el('base', 30, -178, 60, 36, -4),
-      mk(el('second', 40, -148, 60, 22, -2)),
-      ...gland(4, -180, 28, 12, 10, null),
-      lw('M-22 -172Q20 -160 88 -170', 1.1),
-      lw('M80 -192L84 -190', 0.7),
+      ...spur(-28, -24, -64, -42, 16),
+      ...leg([-22, -64], [-34, -40], [-24, -14], 22),
     ),
     px(
-      'glands',
       'body',
-      6,
-      { surface: 'gel', role: 'feature' },
-      ...gland(-56, -150, 24, 14, -58, [-66, -126]),
+      'body',
+      4,
+      { ...fur, belly: { fill: 'second', depth: 0.5 } },
+      el('base', -6, -108, 58, 68, -8),
+      lw('M-40 -150Q-30 -160 -14 -166', 0.6),
     ),
-    px('armN', 'armN', 7, { role: 'hook' }, ...arm([20, -132], [50, -90], [86, -104], 17, 36)),
+    // Near leg cocked forward in a kick, the glowing spur leading at the ankle.
+    pc('legN', 'legFN', 5, ...leg([16, -70], [54, -88], [84, -66], 24, -52)),
+    px('spurN', 'legFN', 6, { surface: 'gel', role: 'feature' }, ...spur(80, -64, 44, -24, 24)),
+    px(
+      'head',
+      'head',
+      7,
+      fur,
+      ci('base', 8, -178, 38),
+      lw('M-24 -194Q-10 -210 12 -214', 0.6),
+    ),
+    px(
+      'bill',
+      'head',
+      8,
+      { surface: 'matte', role: 'hook' },
+      pa('extra', 'M34 -198Q72 -210 106 -198Q122 -188 112 -172Q84 -160 36 -166Q26 -182 34 -198Z'),
+      lw('M40 -180Q76 -176 108 -182', 0.8),
+      lw('M98 -194L102 -192', 0.7),
+      lw('M88 -196L92 -194', 0.7),
+    ),
+    px('armN', 'armN', 9, {}, ...arm([22, -138], [44, -106], [78, -122], 16, 32)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [34, -196],
-      [58, -198],
+      [16, -192],
+      [32, -194],
     ],
-    size: 24,
+    size: 20,
     iris: 'second',
   },
-  head: [30, -178],
-  mouth: [84, -172],
-  center: [-8, -110],
+  head: [8, -178],
+  mouth: [108, -182],
+  center: [-6, -108],
   motion: motion('sway', 'strike', 0.45, 0.03),
-  anatomy: ['hands', 'legs', 'jaws'],
-  hook: 'a squat warty toad wrestler with huge wedge forearms and knuckled fists, violet venom glands behind the eyes',
+  anatomy: ['hands', 'legs', 'tail'],
+  hook: 'a broad slate-grey bill on a stocky cocoa brawler, glowing violet venom spurs on its hind ankles',
   k: 0.92,
-  dx: 2,
+  dx: 4,
 });
 
 export default {
-  provenance: provenance('content/families/croakbrawl/brief.ts', 'P02', 1),
+  provenance: provenance('content/families/croakbrawl/brief.ts', 'P02', 2),
   arts: [croakbrawl],
 } satisfies FormArtModule;

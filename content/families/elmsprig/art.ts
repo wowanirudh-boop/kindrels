@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -8,7 +8,6 @@ import {
   lf,
   limb,
   lw,
-  mk,
   motion,
   pa,
   pc,
@@ -16,97 +15,116 @@ import {
   px,
   rr,
   sub,
-  tuft,
 } from '../../art/plans/kit';
 
 const family = 'elmsprig';
-/** Moss-green fur, bark-brown rump shield, paws and trunk, fresh leaf green, cream muzzle and claws. */
-const palette = { base: '#6E9A3E', second: '#5C3F2A', accent: '#B5D85A', extra: '#EADCB4' };
+/** Brown-grey fur tinged with moss, bark-brown rump shield and paws, elm-leaf green, fungus cream. */
+const palette = { base: '#76765A', second: '#5A3B28', accent: '#7DB547', extra: '#E8D4A6' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
+const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A digging leg: haunch, shin, a bark-brown paw with cream claws. */
+/** A stocky digging leg: haunch, short shin, a bark-brown paw with cream claws. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, haunch = true) =>
   limb({
     hip,
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.74,
+    shin: t * 0.78,
     fill: 'base',
     foot: 'paw',
     footFill: 'second',
     claws: 'extra',
     toes: 3,
-    footLen: t * 2.3,
+    footLen: t * 2.2,
     haunch,
   });
 
-/** An elm leaf with a midrib. */
-const leaf = (x1: number, y1: number, x2: number, y2: number, w: number, bend = 0) => [
-  sub(lf('accent', x1, y1, x2, y2, w, bend), 0.45),
-  lw(
-    `M${x1} ${y1}Q${(x1 + x2) / 2 + bend} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.8} ${y1 + (y2 - y1) * 0.8}`,
-    0.6,
-  ),
+/** An elm leaf: a toothed-looking oval with a midrib. */
+const leaf = (a: XY, b: XY, w: number, bend = 0): Prim[] => [
+  sub(lf('accent', a[0], a[1], b[0], b[1], w, bend), 0.45),
+  lw(`M${a[0]} ${a[1]}L${r1(a[0] + (b[0] - a[0]) * 0.75)} ${r1(a[1] + (b[1] - a[1]) * 0.75)}`, 0.6),
 ];
 
-/** The turf saddle: a scalloped sod mound over the back with grass tufts. */
-const turf = (x0: number, x1: number, y: number, top: number, n: number) => {
-  const step = (x1 - x0) / n;
-  let d = `M${x0} ${y}Q${x0 + 6} ${top} ${(x0 + x1) / 2} ${top}Q${x1 - 6} ${top} ${x1} ${y}`;
-  for (let i = n - 1; i >= 0; i--) d += `Q${x0 + (i + 0.5) * step} ${y + 14} ${x0 + i * step} ${y}`;
-  return sub(pa('accent', `${d}Z`), 0.5);
-};
-
-/** A fern frond sweeping back from the brow: a leaf with a rib and two leaflet notches. */
-const frond = (x1: number, y1: number, x2: number, y2: number, w: number) => [
-  sub(lf('accent', x1, y1, x2, y2, w, -4), 0.45),
-  lw(
-    `M${x1} ${y1}Q${(x1 + x2) / 2 - 3} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.85} ${y1 + (y2 - y1) * 0.85}`,
-    0.6,
-  ),
+/** A cheek fringe: elm leaves fanning back from the jaw corner. */
+const fringe = (at: XY, s: number, dir: 1 | -1 = 1): Prim[] => [
+  ...leaf(at, [r1(at[0] - dir * 30 * s), r1(at[1] - 10 * s)], 15 * s, -3 * dir),
+  ...leaf(at, [r1(at[0] - dir * 26 * s), r1(at[1] + 16 * s)], 14 * s, 3 * dir),
 ];
 
-/** A leaf clump of the crown: a lobed mass with a leaf seam. */
-const clump = (cx: number, cy: number, r: number, fill: 'base' | 'accent' = 'base') => [
-  sub(ci(fill, cx, cy, r), 0.45),
-  lw(`M${cx - r * 0.5} ${cy + r * 0.2}Q${cx} ${cy - r * 0.35} ${cx + r * 0.5} ${cy + r * 0.15}`, 0.6),
+/** A small rounded wombat ear with an elm-leaf tip. */
+const ear = (x: number, y: number, s: number, tilt: number): Prim[] => [
+  el('base', x, y, 9 * s, 11 * s, tilt),
+  sub(lf('accent', x, r1(y - 4 * s), r1(x - 8 * s), r1(y - 22 * s), 11 * s, -2), 0.45),
 ];
 
 /**
- * The wombat head: a blocky rounded-square head, a cream muzzle block with a broad flat bark nose
- * pad on its front, a mouth seam, cheek fluff and two small rounded ears. `s` scales it.
+ * The wombat head in profile: a blocky rounded-square skull, a broad flat bark nose pad, a short
+ * mouth seam and a cream chin.
  */
-const head = (x: number, y: number, s: number, low = 0) => [
-  el('base', x - 30 * s, y - 26 * s, 10 * s, 12 * s, -30),
-  mk(el('second', x - 30 * s, y - 27 * s, 6.5 * s, 7 * s, -30)),
-  el('base', x - 12 * s, y - 32 * s, 10 * s, 12 * s, -10),
-  mk(el('second', x - 12 * s, y - 33 * s, 6.5 * s, 7 * s, -10)),
-  rr('base', x, y, 76 * s, 62 * s, 24 * s, low),
-  sub(tuft('base', [x - 26 * s, y + 18 * s], [x - 38 * s, y + 34 * s], 3, 28 * s), 0.45),
-  sub(rr('extra', x + 28 * s, y + 14 * s, 30 * s, 26 * s, 10 * s, low), 0.5),
-  sub(rr('second', x + 40 * s, y + 4 * s, 18 * s, 26 * s, 7 * s, low), 0.45),
-  lw(`M${x + 38 * s} ${y + 22 * s}Q${x + 30 * s} ${y + 27 * s} ${x + 18 * s} ${y + 23 * s}`, 0.8),
+const head = (x: number, y: number, s: number, rot = 0): Prim[] => [
+  rr('base', x, y, 74 * s, 60 * s, 24 * s, rot),
+  sub(el('extra', r1(x + 18 * s), r1(y + 20 * s), 20 * s, 9 * s, rot), 0.45),
+  sub(rr('second', r1(x + 34 * s), r1(y + 2 * s), 18 * s, 24 * s, 8 * s, rot), 0.45),
+  lw(`M${r1(x + 34 * s)} ${r1(y + 18 * s)}Q${r1(x + 24 * s)} ${r1(y + 24 * s)} ${r1(x + 12 * s)} ${r1(y + 20 * s)}`, 0.8),
 ];
 
-/** A broad digging forepaw: a wide bark paw with three big cream claws reaching forward. */
-const digPaw = (x: number, w: number) => [
-  sub(el('second', x, -10, w, 11), 0.5),
-  ...claws(
-    'extra',
-    [
-      [x + w * 0.8, -12],
-      [x + w * 0.5, -8],
-      [x + w * 0.15, -6],
-    ],
-    w * 0.75,
-    8,
-    0.35,
-  ),
-];
+/** An open elliptical arc from angle a0 to a1 (degrees, 0 = right, 90 = down) as cubic segments. */
+function arc(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number): string {
+  const n = Math.max(1, Math.ceil(Math.abs(a1 - a0) / 90));
+  const step = ((a1 - a0) / n) * (Math.PI / 180);
+  const k = (4 / 3) * Math.tan(step / 4);
+  const P = (t: number): XY => [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
+  const T = (t: number): XY => [-rx * Math.sin(t), ry * Math.cos(t)];
+  let t = (a0 * Math.PI) / 180;
+  const [x0, y0] = P(t);
+  let d = `M${r1(x0)} ${r1(y0)}`;
+  for (let i = 0; i < n; i++) {
+    const t1 = t + step;
+    const [ax, ay] = P(t);
+    const [bx, by] = P(t1);
+    const [tax, tay] = T(t);
+    const [tbx, tby] = T(t1);
+    d += `C${r1(ax + k * tax)} ${r1(ay + k * tay)} ${r1(bx - k * tbx)} ${r1(by - k * tby)} ${r1(bx)} ${r1(by)}`;
+    t = t1;
+  }
+  return d;
+}
 
-/* Elmsprig: a round cub, a big blocky head on short legs, a tiny sapling on its turf saddle. */
+/** Growth rings on the shield face: open arcs around (cx, cy), each gap turned a little. */
+const rings = (cx: number, cy: number, rs: number[], sx = 1): Prim[] =>
+  rs.map((r, i) => lw(arc(cx, cy, r * sx, r, 130 + i * 50, 430 + i * 50), 0.6));
+
+/** A bracket fungus: a broad flat shelf jutting from the shield rim, a smaller one above it. */
+const bracket = (x: number, y: number, w: number, dir: 1 | -1 = 1): Prim[] => {
+  const shelf = (sx: number, sy: number, sw: number) =>
+    sub(
+      pa(
+        'extra',
+        `M${sx} ${r1(sy - sw * 0.2)}Q${r1(sx + dir * sw * 0.9)} ${r1(sy - sw * 0.6)} ${r1(sx + dir * sw * 1.15)} ${r1(sy + sw * 0.05)}Q${r1(sx + dir * sw * 0.6)} ${r1(sy + sw * 0.32)} ${sx} ${r1(sy + sw * 0.25)}Z`,
+      ),
+      0.45,
+    );
+  return [
+    shelf(x - dir * 2, r1(y - w * 0.62), w * 0.7),
+    shelf(x, y, w),
+    lw(`M${r1(x + dir * 4)} ${r1(y + w * 0.08)}Q${r1(x + dir * w * 0.6)} ${r1(y - w * 0.1)} ${r1(x + dir * w * 1.0)} ${r1(y + w * 0.04)}`, 0.6),
+  ];
+};
+
+/** A scalloped moss cap along the top of the shield. */
+const moss = (cx: number, cy: number, rx: number, ry: number, n: number): Prim => {
+  let d = `M${r1(cx - rx)} ${r1(cy)}Q${r1(cx - rx)} ${r1(cy - ry * 1.3)} ${cx} ${r1(cy - ry * 1.3)}Q${r1(cx + rx)} ${r1(cy - ry * 1.3)} ${r1(cx + rx)} ${r1(cy)}`;
+  for (let i = n - 1; i >= 0; i--) {
+    const x0 = cx - rx + ((i + 1) * 2 * rx) / n;
+    const x1 = cx - rx + (i * 2 * rx) / n;
+    d += `Q${r1((x0 + x1) / 2)} ${r1(cy + ry * 0.5)} ${r1(x1)} ${r1(cy)}`;
+  }
+  return sub(pa('accent', `${d}Z`), 0.45);
+};
+
+/* Elmsprig: a round cub digging, head and forepaws down in a scrape, rump up with a small bark disc. */
 const elmsprig = form({
   id: 'elmsprig',
   family,
@@ -120,56 +138,63 @@ const elmsprig = form({
       'legsF',
       'legFF',
       1,
-      ...leg([16, -36], [18, -22], [18, -12], 15),
-      ...leg([-52, -36], [-56, -22], [-52, -12], 15),
+      ...leg([-40, -96], [-44, -52], [-42, -14], 16),
+      ...leg([30, -52], [42, -32], [52, -14], 14),
     ),
     px(
-      'sapling',
+      'body',
       'body',
       2,
-      { surface: 'matte', role: 'hook' },
-      ca('second', -20, -96, -18, -140, 6.5, 5.5),
-      ...leaf(-19, -128, 10, -150, 20, 4),
-      ...leaf(-19, -120, -48, -138, 20, -4),
-      ...leaf(-18, -138, -16, -170, 16, 3),
+      { ...fur, belly: { fill: 'extra', depth: 0.22 } },
+      el('base', -12, -84, 66, 50, 30),
     ),
     px(
-      'body',
+      'shield',
       'body',
       3,
-      fur,
-      el('base', -18, -58, 64, 50),
-      mk(el('second', -88, -58, 20, 34)),
-      turf(-62, 22, -92, -116, 4),
+      { surface: 'matte', role: 'hook' },
+      el('second', -70, -112, 22, 34, 24),
+      ...rings(-70, -112, [18], 0.62),
+      moss(-62, -138, 18, 10, 3),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([30, -40], [32, -24], [32, -12], 17),
-      ...leg([-40, -40], [-42, -24], [-38, -12], 17),
+      ...leg([-24, -92], [-30, -48], [-26, -14], 18),
+      ...leg([44, -60], [58, -36], [70, -14], 16),
     ),
-    px('head', 'head', 6, fur, ...head(56, -86, 1.32)),
+    pc(
+      'mound',
+      'root',
+      5,
+      pa('second', 'M70 0Q78 -26 104 -28Q130 -26 140 0Z'),
+      sub(ci('second', 132, -40, 7), 0.45),
+      sub(ci('second', 120, -54, 5.5), 0.45),
+    ),
+    px('fringe', 'head', 6, { surface: 'matte', role: 'feature' }, ...fringe([58, -40], 1.1)),
+    px('ears', 'earN', 7, fur, ...ear(54, -82, 1.1, -30), ...ear(76, -86, 1, -10)),
+    px('head', 'head', 8, fur, ...head(84, -54, 1.08, 18)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [54, -98],
-      [80, -100],
+      [80, -68],
+      [100, -62],
     ],
-    size: 22,
+    size: 20,
   },
-  head: [56, -86],
-  mouth: [108, -60],
-  center: [-18, -58],
+  head: [84, -54],
+  mouth: [118, -26],
+  center: [-12, -84],
   motion: motion('breathe', 'lunge', 0.5, 0.035),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'a tiny sapling sprouting from the turf saddle on its back',
-  k: 1.12,
-  dx: -24,
+  hook: 'a small round bark disc on the raised rump of a digging cub',
+  k: 1.0,
+  dx: -16,
 });
 
-/* Elmbarrow: a long, low digger with broad clawed forepaws, a forked young elm on its back. */
+/* Elmbarrow: a low, plodding walker; the bark shield caps its rump, a fungus shelf on the rim. */
 const elmbarrow = form({
   id: 'elmbarrow',
   family,
@@ -183,68 +208,59 @@ const elmbarrow = form({
       'legsF',
       'legFF',
       1,
-      ...leg([40, -40], [50, -26], [52, -14], 15),
-      ...leg([-86, -40], [-90, -26], [-86, -14], 15),
+      ...leg([40, -54], [54, -32], [62, -14], 16),
+      ...leg([-50, -58], [-40, -32], [-32, -14], 17),
     ),
     px(
-      'tree',
+      'body',
       'body',
       2,
-      { surface: 'matte', role: 'hook' },
-      pa('second', 'M-44 -84L-40 -122L-62 -144L-54 -148L-34 -130L-24 -152L-16 -148L-26 -118L-24 -84Z'),
-      ...clump(-66, -150, 18),
-      ...clump(-18, -158, 18),
-      ...clump(-42, -166, 20),
-      ...leaf(-30, -178, -10, -196, 14, 3),
+      { ...fur, belly: { fill: 'extra', depth: 0.2 } },
+      el('base', -4, -72, 70, 50, -4),
     ),
     px(
-      'body',
-      'body',
+      'shield',
+      'tail1',
       3,
-      fur,
-      el('base', -26, -54, 104, 40, -2),
-      mk(el('second', -128, -54, 22, 30)),
-      turf(-100, 30, -84, -104, 6),
-      sub(tuft('accent', [-8, -98], [-4, -114], 3, 20), 0.4),
-    ),
-    px(
-      'fern',
-      'head',
-      4,
-      { role: 'feature' },
-      ...frond(64, -74, 20, -96, 18),
-      ...frond(72, -80, 34, -116, 16),
+      { surface: 'matte', role: 'hook' },
+      el('second', -74, -76, 26, 54),
+      ...rings(-74, -76, [38, 20], 0.5),
+      moss(-72, -122, 24, 10, 3),
+      ...bracket(-88, -62, 20, -1),
     ),
     pc(
       'legs',
       'legFN',
-      5,
-      ...leg([-64, -42], [-70, -26], [-64, -14], 17),
-      ca('base', 46, -50, 72, -22, 15, 12),
-      ...digPaw(82, 22),
+      4,
+      ...leg([22, -60], [16, -34], [6, -14], 18),
+      ...leg([-44, -64], [-56, -36], [-60, -14], 19),
     ),
-    px('head', 'head', 6, fur, ...head(96, -58, 1.06, 6)),
+    px('fringe', 'head', 5, { surface: 'matte', role: 'feature' }, ...fringe([74, -84], 1.15)),
+    px('ears', 'earN', 6, fur, ...ear(72, -134, 1.05, -28), ...ear(92, -138, 1, -8)),
+    px('head', 'head', 7, fur, ...head(98, -102, 1.0, -8)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [94, -68],
-      [114, -70],
+      [94, -116],
+      [114, -118],
     ],
-    size: 22,
+    size: 20,
   },
-  head: [96, -58],
-  mouth: [138, -40],
-  center: [-26, -54],
+  head: [98, -102],
+  mouth: [134, -86],
+  center: [-4, -72],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'a forked young elm growing from the turf saddle of a long, low digger',
-  k: 0.84,
-  dx: -8,
-  dy: -1,
+  hook: 'a ringed bark shield capping the rump of a low, plodding walker',
+  k: 0.93,
+  dx: -14,
 });
 
-/* Elmbastion: a massive hulk, deep shoulders on columnar legs, head held low, carrying the whole elm. */
+/*
+ * Elmbastion: a massive wombat braced side-on with its huge ringed rump shield turned out to the
+ * viewer, fungus shelves on the rim and a moss cap; its head looks back over the shoulder.
+ */
 const elmbastion = form({
   id: 'elmbastion',
   family,
@@ -258,84 +274,77 @@ const elmbastion = form({
       'legsF',
       'legFF',
       1,
-      ...leg([30, -70], [32, -40], [32, -14], 26, false),
-      ...leg([-70, -70], [-72, -40], [-70, -14], 24, false),
+      ...leg([84, -80], [104, -44], [112, -14], 24, false),
+      ...leg([-36, -60], [-56, -34], [-70, -14], 24, false),
     ),
     px(
-      'elm',
+      'body',
       'body',
       2,
-      { surface: 'matte', role: 'hook' },
-      pa(
-        'second',
-        'M-40 -150L-36 -196L-80 -228L-70 -236L-30 -212L-24 -250L-12 -250L-14 -208L24 -234L32 -226L-8 -194L-4 -150Z',
-      ),
-      lw('M-26 -186L-24 -164', 0.6),
-      ...clump(-92, -232, 26),
-      ...clump(34, -236, 26),
-      ...clump(-60, -254, 30),
-      ...clump(0, -258, 30),
-      ...clump(-30, -272, 28),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      fur,
-      pa(
-        'base',
-        'M-108 -60Q-120 -120 -70 -146Q-10 -170 50 -164Q96 -156 102 -110Q104 -66 80 -46L-90 -40Q-104 -44 -108 -60Z',
-      ),
-      turf(-88, 66, -150, -182, 7),
-      sub(tuft('accent', [28, -172], [34, -190], 3, 22), 0.4),
-      lw('M40 -128Q58 -100 50 -70', 0.7),
-    ),
-    px(
-      'bastion',
-      'body',
-      4,
-      { surface: 'stone', role: 'feature' },
-      pa('second', 'M-96 -148Q-136 -138 -138 -92Q-136 -46 -100 -38Q-112 -92 -96 -148Z'),
-      lw('M-112 -134Q-124 -96 -118 -54', 0.7),
-      lw('M-126 -116Q-130 -92 -126 -66', 0.7),
-    ),
-    px(
-      'fern',
-      'head',
-      5,
-      { role: 'feature' },
-      ...frond(96, -104, 44, -132, 20),
-      ...frond(104, -112, 62, -150, 18),
+      { ...fur, belly: { fill: 'extra', depth: 0.16 } },
+      pa('base', 'M-40 -160Q-6 -214 54 -212Q122 -204 130 -140Q136 -76 112 -44L-20 -40Z'),
     ),
     pc(
       'legs',
       'legFN',
-      6,
-      ...leg([56, -78], [58, -44], [58, -14], 30),
-      ...leg([-50, -76], [-54, -44], [-50, -14], 28),
+      3,
+      ...leg([72, -84], [80, -44], [78, -14], 28),
+      ...leg([-6, -64], [10, -36], [20, -14], 26),
     ),
-    px('head', 'head', 7, fur, ...head(116, -66, 1.3, 14)),
+    px(
+      'shield',
+      'tail1',
+      4,
+      { surface: 'matte', role: 'hook' },
+      ci('base', -40, -116, 88),
+      sub(ci('second', -40, -116, 76), 0.6),
+      ...rings(-40, -114, [58, 40, 22]),
+      moss(-40, -184, 56, 18, 5),
+      ...bracket(26, -102, 28),
+      ...bracket(22, -66, 22),
+      ...bracket(-112, -84, 24, -1),
+    ),
+    px(
+      'fringe',
+      'head',
+      5,
+      { surface: 'matte', role: 'feature' },
+      ...fringe([60, -206], 1.2),
+      ...fringe([128, -206], 1.2, -1),
+    ),
+    px(
+      'head',
+      'head',
+      6,
+      fur,
+      el('base', 66, -254, 11, 13, -24),
+      el('base', 122, -254, 11, 13, 24),
+      rr('base', 94, -216, 80, 70, 28),
+      sub(el('extra', 94, -192, 26, 14), 0.45),
+      sub(rr('second', 94, -202, 32, 18, 8), 0.45),
+      lw('M80 -184Q94 -178 108 -184', 0.8),
+    ),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [110, -80],
-      [134, -78],
+      [78, -226],
+      [110, -226],
     ],
-    size: 25,
+    size: 24,
   },
-  head: [116, -66],
-  mouth: [160, -40],
-  center: [-10, -100],
+  head: [94, -216],
+  mouth: [94, -184],
+  center: [-20, -116],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'a whole vase-crowned elm over the back of a hulking digger, its rump a bark bastion',
-  k: 0.75,
-  dx: -15,
+  hook: 'a huge ringed bark rump shield with fungus shelves and a moss cap, turned out to the viewer',
+  k: 0.775,
+  dx: -9,
   dy: -2,
 });
 
 export default {
-  provenance: provenance('content/families/elmsprig/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/elmsprig/brief.ts', 'p16', 2),
   arts: [elmsprig, elmbarrow, elmbastion],
 } satisfies FormArtModule;
