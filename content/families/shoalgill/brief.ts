@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('siltgill'),
+  familyId: familyId('shoalgill'),
   version: 1,
   concept:
     "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant armoured with rows of broad bony plates like a barge hull.",
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'keen, one small eye on the side of the head behind the snout (side view), with a bronze iris; no brows',
   stages: [
     {
-      formId: formId('siltgill'),
-      name: 'Siltgill',
+      formId: formId('shoalgill'),
+      name: 'Shoalgill',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
       formId: formId('sluicegill'),
       name: 'Sluicegill',
       stage: 2,
-      from: formId('siltgill'),
+      from: formId('shoalgill'),
       cls: 'm',
       scale: 1,
       types: ['water'],
@@ -67,11 +67,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Narwee/Spirewhal (round whales, no scutes); the plain serpents (Sandsift) — Siltgill is a finned fish with a shovel snout, barbels and scute rows, never a plain tube.',
+    'Roster: Narwee/Spirewhal (round whales, no scutes); the plain serpents (Sandsift) — Shoalgill is a finned fish with a shovel snout, barbels and scute rows, never a plain tube.',
     'Archetypes avoided: a shark (no tall triangular dorsal; the dorsal sits far back and the snout is a flat shovel); a mechanical fish with rivets (the scutes are bony, bronze-coloured anatomy).',
   ],
   nameNotes:
-    'Silt + gill; sluice + gill; stern (a ship\'s stern, and stern armour) + gill. The shared "-gill" ties the line.',
+    'Shoal (shallow water, and a school of fish) + gill; sluice + gill; stern (a ship\'s stern, and stern armour) + gill. The shared "-gill" ties the line.',
   alternates: ['Scutegill', 'Lockfin'],
-  lore: 'Lock keepers count the scutes of the Siltgill they pass; a Sterngill with a full row is older than the canal.',
+  lore: 'Lock keepers count the scutes of the Shoalgill they pass; a Sterngill with a full row is older than the canal.',
 };

@@ -47,7 +47,10 @@ const antenna = (bx: number, by: number, tx: number, ty: number, w: number, bend
   };
   return [
     lf('second', bx, by, tx, ty, w, bend),
-    lw(`M${bx} ${by}Q${r((bx + tx) / 2 + bend)} ${r((by + ty) / 2)} ${tx} ${ty}`, 0.6),
+    lw(
+      `M${bx} ${by}Q${r((bx + tx) / 2 + bend)} ${r((by + ty) / 2)} ${r(bx + (tx - bx) * 0.82)} ${r(by + (ty - by) * 0.82)}`,
+      0.6,
+    ),
     barb(0.45),
     barb(0.68),
   ];

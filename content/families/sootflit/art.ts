@@ -52,7 +52,7 @@ function wing(sh: XY, wr: XY, tips: XY[], back: XY, depth: number, embers = true
   }
   const out: Prim[] = [pa('base', `${d}Z`)];
   out.push(sub(ca('base', sh[0], sh[1], wr[0], wr[1], 9, 7), 0.5));
-  for (const t of tips) out.push(lw(`M${P(wr)}L${P(away(t, wr, -4))}`, 0.9));
+  for (const t of tips) out.push(lw(`M${P(wr)}L${P(away(t, wr, -12))}`, 0.9));
   if (embers)
     for (const w of wisps.slice(0, 3)) {
       const deg = r((Math.atan2(w[1] - wr[1], w[0] - wr[0]) * 180) / Math.PI);

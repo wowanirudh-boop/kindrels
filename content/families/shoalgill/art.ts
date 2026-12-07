@@ -1,7 +1,7 @@
 import type { ArtPiece, FormArtModule, SizeClass } from '../../../src/contracts/art';
 import { el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = 'siltgill';
+const family = 'shoalgill';
 /** Canal teal hide, a cream belly, bronze scutes. */
 const palette = { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A' };
 const hide = { surface: 'glossy' } as const;
@@ -219,9 +219,9 @@ function sturgeon(o: Sturgeon, hook: string) {
   });
 }
 
-const siltgill = sturgeon(
+const shoalgill = sturgeon(
   {
-    id: 'siltgill',
+    id: 'shoalgill',
     cls: 's',
     x0: -56,
     x1: 30,
@@ -284,6 +284,6 @@ const sterngill = sturgeon(
 );
 
 export default {
-  provenance: provenance('content/families/siltgill/brief.ts', 'P13', 1),
-  arts: [siltgill, sluicegill, sterngill],
+  provenance: provenance('content/families/shoalgill/brief.ts', 'P13', 1),
+  arts: [shoalgill, sluicegill, sterngill],
 } satisfies FormArtModule;
