@@ -163,7 +163,7 @@ function snail(s: SnailSpec) {
           const c = Math.cos(a);
           const n = Math.sin(a);
           return lw(
-            `M${r(cx + c * (R - 1))} ${r(cy + n * (R - 1))}L${r(cx + c * (R - 26))} ${r(cy + n * (R - 26))}`,
+            `M${r(cx + c * (R - 5))} ${r(cy + n * (R - 5))}L${r(cx + c * (R - 26))} ${r(cy + n * (R - 26))}`,
             0.6,
           );
         }),

@@ -164,8 +164,8 @@ const oxsickle = form({
   eyes: {
     style: 'compound',
     at: [
-      [16, -206],
-      [70, -214],
+      [17, -201],
+      [69, -208],
     ],
     size: 24,
     iris: 'accent',
