@@ -127,7 +127,7 @@ export const FJORD_SHARED_FORMS = ids([
   'zincrampart',
   'jadebud',
   'jadethorn',
-  'jadeleaf',
+  'jadefrond',
   'cablefry',
   'cablebarb',
   'cablemaw',

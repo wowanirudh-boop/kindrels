@@ -285,8 +285,8 @@ const jadethorn = form({
 });
 
 /* Stage 3: the wings tented high like one closed rose leaf with a stalk; antennae raised forward. */
-const jadeleaf = form({
-  id: 'jadeleaf',
+const jadefrond = form({
+  id: 'jadefrond',
   family,
   plan: 'insect',
   cls: 'l',
@@ -498,5 +498,5 @@ const jadewraith = form({
 
 export default {
   provenance: provenance('content/families/jadebud/brief.ts', 'P06', 3),
-  arts: [jadebud, jadethorn, jadeleaf, jadewraith],
+  arts: [jadebud, jadethorn, jadefrond, jadewraith],
 } satisfies FormArtModule;
