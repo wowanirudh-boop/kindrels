@@ -1,12 +1,13 @@
 /**
- * The game canvas under a full-screen Catalog (track F1). A shell screen's wrapper is opaque and
- * fills the viewport, so the player cannot see the Phaser canvas under it; but the browser still
- * composites the canvas's WebGL frame under it on every frame. Measured on the throttled phone
+ * The game canvas under a full-screen shell screen (track F1). A shell screen's wrapper is opaque
+ * and fills the viewport, so the player cannot see the Phaser canvas under it; but the browser
+ * still composites the canvas's WebGL frame under it on every frame. Measured on the throttled phone
  * profile of the catalog fling check, that cost about 4.5 ms of each frame (the main thread waits
- * on the GPU process during the commit), a third of the frame. So while the Catalog's wrapper
+ * on the GPU process during the commit), a third of the frame. So while a screen's wrapper
  * covers a canvas entirely with an opaque background, the canvas is hidden with `visibility`
  * (its layout box, and so Phaser's scale and input mapping, stay as they are), and shown again
- * when the Catalog goes away. The game keeps running; nothing the player sees changes.
+ * when the screen goes away or is hidden under another. `ScreenHost` calls this for
+ * every screen. The game keeps running; nothing the player sees changes.
  */
 
 /** The wrapper class of a shell screen (see `ScreenHost`). */
