@@ -162,7 +162,7 @@ const cablefry = form({
     ),
   ],
   eyes: {
-    style: 'gentle',
+    style: 'round',
     at: [
       [50, -98],
       [72, -98],
@@ -271,7 +271,7 @@ const cablebarb = form({
     ),
   ],
   eyes: {
-    style: 'gentle',
+    style: 'round',
     at: [
       [66, -96],
       [86, -96],

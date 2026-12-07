@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
     'yellow zigzag lightning bands on a slate-teal body',
     'rounded, rayed tail fin',
   ],
-  eyes: 'gentle (calm lower lid) at stage 1, keen on finals; small and high on the broad head; yellow irises',
+  eyes: 'round at stages 1 and 2, keen on finals; set high on the broad head; yellow irises',
   stages: [
     {
       formId: formId('cablefry'),
