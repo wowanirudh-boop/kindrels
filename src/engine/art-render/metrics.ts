@@ -1,5 +1,6 @@
 /** Silhouette and palette metrics, computed on pure rasters (no DOM). */
 import type { FormArt, PaletteSlot, Prim } from '../../contracts/art';
+import { bellyRings, markingShapes } from './finish';
 import { type Bounds, isInteriorLine, type Pt, primBounds, primRings } from './geometry';
 import { components, count, fillRings, iou, type Mask, newMask, thinPixels } from './raster';
 import { artBounds } from './svg';
@@ -12,7 +13,12 @@ function sortedPieces(art: FormArt) {
  * Solid silhouette of a form in a square grid, scaled so the largest dimension fills `gridPx - 2`,
  * centred horizontally and standing on the bottom row. Eyes and lines are ignored.
  */
-export function silhouetteMask(art: FormArt, gridPx: number, mirror = false): Mask {
+export function silhouetteMask(
+  art: FormArt,
+  gridPx: number,
+  mirror = false,
+  skip?: (pieceId: string) => boolean,
+): Mask {
   const b = artBounds(art);
   const k = (gridPx - 2) / Math.max(b.maxX - b.minX, b.maxY - b.minY);
   const cx = (b.minX + b.maxX) / 2;
@@ -22,9 +28,47 @@ export function silhouetteMask(art: FormArt, gridPx: number, mirror = false): Ma
   ];
   const m = newMask(gridPx, gridPx);
   for (const piece of art.pieces) {
+    if (skip?.(piece.id)) continue;
     for (const p of piece.prims) if (!isInteriorLine(p) && !p.mark) fillRings(m, primRings(p), tf);
   }
   return m;
+}
+
+/** Share of the 64 px silhouette that only the hook pieces cover (the hook must read in solid black). */
+export function hookSilhouetteShare(art: FormArt, gridPx = 64): number {
+  const hooks = new Set(art.pieces.filter((p) => p.role === 'hook').map((p) => p.id));
+  if (!hooks.size) return 0;
+  const all = silhouetteMask(art, gridPx);
+  const rest = silhouetteMask(art, gridPx, false, (id) => hooks.has(id));
+  let only = 0;
+  for (let i = 0; i < all.data.length; i++) if (all.data[i] && !rest.data[i]) only++;
+  return only / Math.max(1, count(all));
+}
+
+export interface RenderStats {
+  /** Drawn shapes, outline-under copies included and volume overlays excluded (as the MVP's count). */
+  shapes: number;
+  colours: number;
+  gradients: number;
+  /** Elements with an explicit opacity (highlights, glows). */
+  opacityLayers: number;
+}
+
+/** Counts a rendered SVG the way creature-design §3.1 measured the MVP. */
+export function renderStats(svg: string): RenderStats {
+  const defs = svg.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? '';
+  const body = svg.replace(defs, '');
+  const shapes = [...body.matchAll(/<(path|circle|ellipse|rect)\b[^>]*>/g)].filter(
+    (m) => !/fill="url\(#[^)]*-v(?:f)?-/.test(m[0]) && !/fill="url\(#[^)]*-p\d+\)"/.test(m[0]),
+  ).length;
+  const colours = new Set(
+    [...svg.matchAll(/(?:fill|stroke|stop-color)="(#[0-9A-Fa-f]{6})"/g)].map((m) =>
+      (m[1] as string).toUpperCase(),
+    ),
+  ).size;
+  const gradients = (defs.match(/<(?:radial|linear)Gradient\b/g) ?? []).length;
+  const opacityLayers = (body.match(/\sopacity="/g) ?? []).length;
+  return { shapes, colours, gradients, opacityLayers };
 }
 
 /** Filled share of the bounding box at a given icon size (the 48 px rule: 35–75%). */
@@ -56,10 +100,15 @@ export function slotShares(art: FormArt, unitsPerPx = 2): Record<PaletteSlot, nu
       fillRings(pieceMask, primRings(q), tf);
       fillRings(paint, primRings(q), tf, slotIndex[q.fill]);
     }
-    for (const q of piece.prims) {
-      if (isInteriorLine(q) || !q.mark) continue;
+    const inner: { rings: Pt[][]; fill: PaletteSlot }[] = [];
+    if (piece.belly) inner.push({ rings: bellyRings(piece), fill: piece.belly.fill });
+    for (const q of piece.prims)
+      if (!isInteriorLine(q) && q.mark) inner.push({ rings: primRings(q), fill: q.fill });
+    const mk = piece.marking;
+    if (mk) for (const m of markingShapes(piece)) inner.push({ rings: m.rings, fill: mk.fill });
+    for (const q of inner) {
       const mm = newMask(w, h);
-      fillRings(mm, primRings(q), tf);
+      fillRings(mm, q.rings, tf);
       for (let i = 0; i < mm.data.length; i++)
         if (mm.data[i] && pieceMask.data[i]) paint.data[i] = slotIndex[q.fill];
     }
@@ -122,6 +171,6 @@ export function formMetrics(art: FormArt): FormMetrics {
     aspect: width / height,
     bboxFill48: bboxFill(art, 48),
     shares: slotShares(art),
-    primitives: art.pieces.reduce((t, p) => t + p.prims.length, 0) + art.eyes.at.length,
+    primitives: art.pieces.reduce((t, p) => t + p.prims.length, 0),
   };
 }

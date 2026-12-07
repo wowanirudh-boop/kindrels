@@ -106,3 +106,10 @@ export function hueDistance(h1: number, h2: number): number {
   const d = Math.abs(h1 - h2) % 360;
   return d > 180 ? 360 - d : d;
 }
+
+/** sRGB mix of two colours (t = 0 gives `a`); the MVP's lighten and darken are mixes. */
+export function mixHex(a: string, b: string, t: number): string {
+  const p = hexToRgb(a);
+  const q = hexToRgb(b);
+  return rgbToHex([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]);
+}

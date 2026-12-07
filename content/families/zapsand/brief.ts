@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zapsand'),
-  version: 2,
+  version: 3,
   concept:
     'A living lump of desert sand where lightning struck and froze into glass; it grows a whole branching storm of glass.',
   inspiration: [
@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion: 'pulse idle (the glass flickers); slam attack',
   typeLogic:
     'Rock: sandstone and glass. Electric: the glass is lightning frozen mid-strike and still crackles.',
-  palette: { base: '#CFA866', second: '#F4E7C6', accent: '#4FD8F0', extra: '#FFD84A' },
+  palette: { base: '#B8655E', second: '#F2D2C4', accent: '#4FD8F0', extra: '#FFD84A' },
   typeCueSlot: 'accent',
   shapeCues: {
     rock: 'an angular sandstone block body with a strata band and stubby stone legs',
@@ -24,11 +24,11 @@ export const brief: FamilyBrief = {
   },
   hook: 'branching fulgurite glass tubes growing from a sandstone body',
   anchors: [
-    'angular sand body with pale strata',
+    'angular rose-sandstone body with pale strata bands',
     'cyan zigzag glass',
-    'oval eyes with cyan irises under a heavy brow',
+    'stern lidded eyes with cyan irises',
   ],
-  eyes: 'oval with cyan irises (light inside glass) under brow lines; a small smile',
+  eyes: 'stern (lidded) with cyan irises (light inside glass); no brows; a small smile',
   stages: [
     {
       formId: formId('zapsand'),
