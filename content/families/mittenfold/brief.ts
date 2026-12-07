@@ -3,32 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('mittenfold'),
-  version: 2,
-  concept:
-    'A snow-white tent-making bat of the frosty summit canopy: it roosts upside down wrapped in its pale wings like a pair of mittens, and flies out on wide frosted wings led by a glowing gold nose-leaf.',
+  version: 3,
+  concept: 
+    'A slim, frost-grey tent-making bat of the frosty summit canopy: it roosts upside down wrapped in its ice-blue wings like a pair of mittens, and flies out on wide ice-blue wings led by a tall, narrow, glowing gold nose-leaf shaped like a lance.',
   inspiration: [
-    'white tent-making bats: small fluffy white bats with a yellow leaf-shaped nose-leaf and yellow-rimmed ears that roost in tight groups under leaves',
-    'hoarfrost on fur and icicles on eaves; knitted mittens with a thumb, like the folded wing with its thumb claw',
+    'tent-making and spear-nosed bats: small bats with a tall, narrow, spear-shaped nose-leaf that roost in tight groups under leaves',
+    'hoarfrost and icicles on eaves; knitted mittens with a thumb, like the folded wing with its thumb claw',
+    'a lantern carried on a pole through the fog',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: ['frost-capped table-mountain summit', 'misty summit meadows by the ruin steps'],
   plan: 'chiropter',
   motion: 'sways gently while roosting; swoops on wide wings',
-  typeLogic:
-    'Ice: snow-white frosted fur and pale, frosted wing membranes with icicles dripping from the ear tips and finger tips. Light: a glowing gold nose-leaf and gold-rimmed ears that light its way through the summit fog.',
-  palette: { base: '#D2E6EC', second: '#5E7480', accent: '#F4C23E', extra: '#F7FBFF' },
+  typeLogic: 
+    'Ice: frost-grey fur, ice-blue ears and wing membranes, and small icicles dripping from the ear tips and wing finger tips. Light: the tall gold nose-leaf glows like a lantern on a pole and lights its way through the summit fog.',
+  palette: { base: '#D3DAE0', second: '#7FB6D6', accent: '#F4C23E', extra: '#F7FBFF' },
   typeCueSlot: 'base',
   shapeCues: {
-    ice: 'frost-white fur tufts and pale frosted membranes, with small icicles hanging from the ear tips and wing finger tips',
-    light: 'a glowing gold leaf-shaped nose-leaf and gold-lined ears',
+    ice: 'cool ice-blue ears and wing membranes over frost-grey fur, with small icicles hanging from the ear tips and wing finger tips',
+    light: 'a tall, narrow, glowing gold nose-leaf shaped like a lance (the only gold on the body)',
   },
-  hook: 'a snow-white bat with a glowing gold nose-leaf and gold-rimmed, icicle-tipped ears',
+  hook: 'a slim frost-grey bat with ice-blue wings and ears and a tall, narrow, glowing gold lance of a nose-leaf',
   anchors: [
-    'snow-white fur with a cold ice-blue sheen, a frost-white chest ruff',
-    'a gold leaf-shaped nose-leaf rising between the eyes',
-    'big leaf ears lined in gold with a slate core, icicles at the tips',
-    'pale frosted wing membranes with fine finger bones and white thumb claws',
-    'slate-grey feet with hooked claws',
+    'pale frost-grey fur with a frost-white chest tuft; a slim, narrow body',
+    'a tall gold lance-shaped nose-leaf (narrow shaft, diamond point) rising from a small horseshoe round the nostrils',
+    'tall, narrow ice-blue ears with a frost-white inner fold and icicles at the tips',
+    'ice-blue wing membranes with fine finger bones and white thumb claws',
+    'ice-blue hooked claws on frost-grey feet',
   ],
   eyes: 'small, round and dark, set either side of the nose-leaf',
   stages: [
@@ -40,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'light'],
       change:
-        'base: roosts hanging upside down from its hooked feet, the body wrapped in both wings like mittens (forearm ridges and a thumb claw at each wrist), the head at the bottom with the ears pointing down and dripping icicles',
+        'base: roosts hanging upside down from its hooked feet, the slim body wrapped in both ice-blue wings like mittens (forearm ridges and a thumb claw at each wrist), the head at the bottom with the ears pointing down and dripping icicles and the gold lance pointing down between them',
       anatomy: ['wings', 'legs', 'jaws', 'floating'],
     },
     {
@@ -52,16 +53,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'light'],
       change:
-        'turns upright and takes flight: the wings unfold into a wide frosted span with four finger bones and icicles at the finger tips, the legs hang below, and the nose-leaf grows into a tall glowing lancet between taller gold-rimmed ears',
+        'turns upright and takes flight: the wings unfold into a wide ice-blue span with four finger bones and icicles at the finger tips, the legs hang below, and the glowing gold lance rises tall between the ears',
       anatomy: ['wings', 'legs', 'jaws', 'floating'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: pilot Echolet line (mauve-grey big-eared bats with plum membranes) and Micaflit (a colugo with a furred kite membrane and a short face): this line is snow white with pale frosted wings, a gold nose-leaf and gold-rimmed ears, and roosts wrapped upside down.',
-    'Archetypes avoided: a vampire bat with fangs (no fangs, a leaf nose); a ghost or snowball with wings (visible finger bones, thumb claws, hooked feet and a real nose-leaf); a fruit bat with a dog-like muzzle.',
+    'Roster: pilot Echolet line (mauve-grey big-eared bats with plum membranes) and Micaflit (a colugo with a furred kite membrane and a short face): this line is frost-grey with ice-blue wings and ears and a tall gold lance nose-leaf, and roosts wrapped upside down.',
+    'Archetypes avoided: a round, fluffy, pale ball of a bat with a round or heart-shaped nose (this line is slim, with a tall, narrow lance-shaped nose-leaf and cool ice-blue wings); a vampire bat with fangs (no fangs, a leaf nose); a ghost or snowball with wings (visible finger bones, thumb claws, hooked feet and a real nose-leaf); a fruit bat with a dog-like muzzle.',
   ],
-  nameNotes:
-    'Mitten + fold (it roosts folded in its wings like mittens); mitten + glow (the glowing nose-leaf). Stage 1 renamed from Mittenbud when the concept changed from a rosette plant to a bat; Mittenglow keeps its name.',
+  nameNotes: 
+    'Mitten + fold (it roosts folded in its wings like mittens); mitten + glow (the glowing nose-leaf). Stage 1 renamed from Mittenbud when the concept changed from a rosette plant to a bat; Mittenglow keeps its name. The v3 redesign (slim body, lance nose-leaf, ice-blue wings) keeps both names.',
   alternates: ['Tentwhisk', 'Frostleaf'],
   lore: 'Summit walkers follow the Mittenglow lights through the fog; they always fly where the path is safe.',
 };

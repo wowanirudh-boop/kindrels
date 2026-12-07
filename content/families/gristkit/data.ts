@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/gristkit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Gristkit',
         types: ['electric', 'normal'],
         base: {
-          hp: 75,
-          atk: 51,
-          def: 44,
-          spa: 72,
-          spd: 47,
-          spe: 58,
+          hp: 60,
+          atk: 53,
+          def: 45,
+          spa: 74,
+          spd: 48,
+          spe: 67,
         },
         anatomy: ['legs', 'hands', 'tail', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['stormcaller', 'ironfist', 'marathoner'],
+        talentPaths: ['stormcaller', 'ironfist', 'arcanist'],
         talentExtras: [
           {
             id: 'gristkit-family-grit',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Gristshade',
         types: ['electric', 'normal'],
         base: {
-          hp: 110,
-          atk: 75,
-          def: 64,
-          spa: 105,
-          spd: 68,
-          spe: 85,
+          hp: 88,
+          atk: 77,
+          def: 66,
+          spa: 108,
+          spd: 70,
+          spe: 98,
         },
         anatomy: ['legs', 'hands', 'tail', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['stormcaller', 'ironfist', 'marathoner'],
+        talentPaths: ['stormcaller', 'ironfist', 'arcanist'],
         talentExtras: [
           {
             id: 'gristkit-family-grit',
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gristkit:
-    'A desert ground squirrel that shades itself under its own bushy tail held up like a parasol; the grizzled tail hairs crackle with static in the dry heat, and the adult stands tall with the tail fanned right over its head as a sparking canopy.',
+    'A sandy-cinnamon desert ground squirrel that shades itself under its own broad, flat, sparse-haired tail held up like a sunshade; dry static gathers at the hair tips as small sparks. The young forages low on all fours with the tail arched over its back; the adult stands bolt upright on watch with the tail fanned flat over its head.',
   gristshade:
-    'Stands tall on its hind legs with one paw raised. Herders say a Gristshade’s parasol hums before a dust storm, and that standing under it once will make your hair stand up all day.',
+    'Rises bolt upright on its hind legs as a sentinel, forepaws tucked at the chest. Herders say a Gristshade on watch makes your hair stand up from across the dune, and that its tail hums before a dust storm.',
 };

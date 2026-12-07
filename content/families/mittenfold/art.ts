@@ -37,7 +37,7 @@ const at = (a: XY, b: XY, u: number, o: number): XY => {
 /** A tall, narrow ice-blue ear from `base` to `tip` with a frost-white inner fold. */
 const ear = (base: XY, tip: XY, w: number, bend: number): Prim[] => [
   lf('second', base[0], base[1], tip[0], tip[1], w, bend),
-  mk(lf('extra', ...at(base, tip, 0.14, 0), ...at(base, tip, 0.78, 0), w * 0.42, bend)),
+  mk(lf('extra', ...at(base, tip, 0.14, 0), ...at(base, tip, 0.78, 0), w * 0.46, bend)),
 ];
 
 /** Icicle hanging from a point (frost on the ear tip or wing edge). */
@@ -61,7 +61,7 @@ const lance = (n: XY, t: XY, w: number): Prim[] => {
   ];
   return [
     sub(po('accent', ...pts.flat()), 0.5),
-    sub(el('accent', n[0], n[1], w * 0.95, w * 0.6), 0.5),
+    sub(el('accent', n[0], n[1], w * 0.75, w * 0.5), 0.5),
     lw(`M${P(at(n, t, 0.5, 0))}L${P(at(n, t, 0.9, 0))}`, 0.6),
   ];
 };
@@ -113,7 +113,7 @@ const mittenfold = form({
       icicle(-38, -116, 14),
       icicle(40, -126, 14),
     ),
-    px('earF', 'earF', 4, fur, ...ear([-14, -60], [-40, -8], 22, -4), icicle(-40, -10, 12, -2)),
+    px('earF', 'earF', 4, fur, ...ear([-14, -60], [-40, -8], 24, -4), icicle(-40, -10, 12, -2)),
     px(
       'head',
       'head',
@@ -121,10 +121,10 @@ const mittenfold = form({
       { ...fur, role: 'feature' },
       el('base', 0, -72, 27, 32),
       sub(tuft('base', [0, -100], [0, -112], 4, 40), 0.45),
-      ...lance([0, -84], [0, -18], 14),
+      ...lance([0, -86], [0, -22], 12),
       lw('M-9 -96Q0 -101 9 -96', 0.8),
     ),
-    px('ear', 'earN', 6, fur, ...ear([14, -60], [40, -8], 22, 4), icicle(40, -10, 12, 2)),
+    px('ear', 'earN', 6, fur, ...ear([14, -60], [40, -8], 24, 4), icicle(40, -10, 12, 2)),
   ],
   eyes: {
     style: 'round',
@@ -137,6 +137,7 @@ const mittenfold = form({
   head: [0, -72],
   mouth: [0, -98],
   center: [0, -150],
+  k: 0.97,
   dy: -2,
   motion: motion('sway', 'swoop', 0.4, 0.03),
   anatomy: ['wings', 'legs', 'jaws', 'floating'],
@@ -237,7 +238,7 @@ const mittenglow = form({
         true,
       ),
     ),
-    px('earF', 'earF', 5, fur, ...ear([-12, -176], [-36, -236], 22, 4), icicle(-36, -234, 10, -2)),
+    px('earF', 'earF', 5, fur, ...ear([-12, -176], [-38, -234], 24, 4), icicle(-36, -234, 10, -2)),
     px(
       'head',
       'head',
@@ -245,10 +246,10 @@ const mittenglow = form({
       { ...fur, role: 'feature' },
       el('base', 0, -160, 26, 30),
       sub(tuft('extra', [0, -136], [0, -126], 4, 32), 0.45),
-      ...lance([0, -150], [0, -240], 14),
+      ...lance([0, -150], [0, -236], 12),
       lw('M-9 -138Q0 -133 9 -138', 0.8),
     ),
-    px('ear', 'earN', 7, fur, ...ear([12, -176], [36, -236], 22, -4), icicle(36, -234, 10, 2)),
+    px('ear', 'earN', 7, fur, ...ear([12, -176], [38, -234], 24, -4), icicle(36, -234, 10, 2)),
   ],
   eyes: {
     style: 'round',

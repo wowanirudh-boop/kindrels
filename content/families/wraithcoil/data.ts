@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/wraithcoil/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Wraithcoil',
         types: ['ghost'],
         base: {
-          hp: 84,
-          atk: 84,
-          def: 139,
-          spa: 132,
-          spd: 100,
-          spe: 69,
+          hp: 109,
+          atk: 82,
+          def: 135,
+          spa: 129,
+          spd: 98,
+          spe: 55,
         },
         anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
         captureResistance: 90,
@@ -265,5 +265,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wraithcoil:
-    'The wanderer of the fossil cliffs: the ghost of an ancient coiled-shell cephalopod, a great ribbed spiral shell in pale spectral lilac with a dusky glow at its heart, a hooded mantle over one glowing eye, and many trailing tentacles that fade into wisps as it drifts above the ground.',
+    'The wanderer of the fossil cliffs: the colossal ghost of an ancient straight-shelled cephalopod, a very long, straight, tapering cone shell in pale spectral lilac ringed with chamber walls and threaded by a dusky central tube, with a hooded head, big glowing eyes and a short fan of arms at the open end; its far tip and its underside fade into pale streaming wisps as it drifts above the ground.',
 };
