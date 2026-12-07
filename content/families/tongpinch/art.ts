@@ -85,15 +85,16 @@ function body(sp: boolean, s = 1): Prim[] {
   return out;
 }
 
-const leg = (hip: XY, knee: XY, foot: XY, r = 8) => jointLeg('base', [hip, knee, foot], r, { hook: 'extra' });
+const leg = (hip: XY, knee: XY, foot: XY, r = 8) =>
+  jointLeg('base', [hip, knee, foot], r, { hook: 'extra', knees: true });
 /** Three walking legs on one side (dir 1 right, -1 left), spread `w` and scaled by `s`. */
 const side = (dir: 1 | -1, s: number) => {
   const X = (x: number) => dir * x * Math.min(s, 1);
   const Y = (y: number) => y * s;
   return [
-    ...leg([X(48), Y(-80)], [X(92), Y(-116)], [X(122), -10], 9),
-    ...leg([X(42), Y(-70)], [X(76), Y(-100)], [X(100), -10]),
-    ...leg([X(30), Y(-62)], [X(54), Y(-84)], [X(72), -10]),
+    ...leg([X(50), Y(-84)], [X(98), Y(-124)], [X(120), -8]),
+    ...leg([X(44), Y(-72)], [X(84), Y(-98)], [X(94), -8], 8),
+    ...leg([X(30), Y(-62)], [X(60), Y(-76)], [X(64), -8], 7.6),
   ];
 };
 
@@ -118,8 +119,8 @@ const tongpinch = form({
       'armF',
       2,
       { role: 'hook' },
-      ...arm([-56, -92], [-88, -116], [-86, -146], 10),
-      ...tong([-84, -150], 0.8, -72),
+      ...arm([-56, -92], [-84, -114], [-84, -140], 11),
+      ...tong([-82, -144], 0.85, -72),
     ),
     px('legs', 'legBN', 2, {}, ...side(1, 1)),
     px('body', 'body', 3, { belly: { fill: 'second', depth: 0.32 } }, ...body(false)),
@@ -128,8 +129,8 @@ const tongpinch = form({
       'armN',
       5,
       { role: 'feature' },
-      ...arm([56, -86], [92, -94], [98, -116], 10),
-      ...hammer([98, -122], 0.82, -96),
+      ...arm([56, -86], [86, -96], [94, -114], 12),
+      ...hammer([94, -120], 0.95, -96),
     ),
     px('head', 'head', 4, {}, ...stalks(1)),
   ],
@@ -166,8 +167,8 @@ const tongcrusher = form({
       'armF',
       2,
       { role: 'hook' },
-      ...arm([-60, -96], [-98, -104], [-112, -126], 11),
-      ...tong([-114, -130], 0.8, -124),
+      ...arm([-60, -96], [-88, -112], [-92, -138], 12),
+      ...tong([-92, -142], 0.92, -100),
     ),
     px('legs', 'legBN', 2, {}, ...side(1, 1.1)),
     px('body', 'body', 3, { belly: { fill: 'second', depth: 0.32 } }, ...body(true, 1.1)),
@@ -176,8 +177,8 @@ const tongcrusher = form({
       'armN',
       5,
       { role: 'feature' },
-      ...arm([60, -100], [100, -126], [94, -158], 13),
-      ...hammer([92, -164], 1, -108),
+      ...arm([60, -100], [98, -124], [94, -154], 14),
+      ...hammer([92, -160], 1.1, -104),
     ),
     px('head', 'head', 4, {}, ...stalks(1.1)),
   ],

@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   palette: { base: '#C9A9A6', second: '#F5EDE6', accent: '#3B3536', extra: '#8C6E70' },
   typeCueSlot: 'base',
   shapeCues: { normal: 'plain round head and body, soft wedge ears and a round brush' },
-  hook: 'a long tail ending in a huge round brush of soot-tipped bristles',
+  hook: 'a bare tail ending in a round brush of soot-tipped bristles, growing large and held high on Tumblebuck',
   anchors: [
     'tall ears with soot tips',
     'long hind feet with soot soles',
@@ -35,7 +35,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['normal'],
-      change: 'base: a crouched round kit with tall ears, a big head, long feet and one round tail brush',
+      change:
+        'base: a chubby crouched kit with an oversized head and feet, short half-folded ears and a small round tail brush',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
@@ -47,7 +48,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'stands up tall on its long feet; the tail rises over the back like a sweep rod with a larger brush; adds a cream chest ruff',
+        'long and athletic, standing tall on its long feet with long ears; the tail rises high like a sweep rod with a big brush; adds a soot-dark sweep mask across the eyes',
       anatomy: ['legs', 'jaws', 'tail'],
     },
   ],

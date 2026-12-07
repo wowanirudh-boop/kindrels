@@ -5,16 +5,15 @@ import {
   claws,
   el,
   form,
-  jointLeg,
   lw,
   mk,
   motion,
+  pa,
   pc,
   po,
   provenance,
   px,
   sub,
-  tuft,
 } from '../../art/plans/kit';
 
 const family = 'tenebrit';
@@ -23,10 +22,40 @@ const batch = 'P14';
 const palette = { base: '#5A2850', second: '#E9C8DC', accent: '#E0407A', extra: '#1E1420' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
+const r = Math.round;
 
-/** Near legs: jointed, with knee caps and a tarsal hook; far legs: soot-dark, plain. */
-const legs = (fill: 'base' | 'extra', list: XY[][], r: number, near: boolean) =>
-  list.flatMap((pts) => jointLeg(fill, pts, r, near ? { hook: 'extra' } : {}));
+/**
+ * An arching spider leg through hip, knee, ankle(s) and tip: tapering capsules, each later segment
+ * a sub-part so the joints show seams; near legs get a short hair off each of the first two
+ * segments.
+ */
+function leg(fill: 'base' | 'extra', pts: XY[], r0: number, hair: boolean) {
+  const out = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, ay] = pts[i] as XY;
+    const [bx, by] = pts[i + 1] as XY;
+    const ra = Math.max(5, r0 - i * 0.8);
+    const seg = ca(fill, ax, ay, bx, by, ra, Math.max(5, ra - 0.8));
+    out.push(i === 0 ? seg : sub(seg, 0.45));
+    if (hair && i < 2) {
+      const mx = (ax + bx) / 2;
+      const my = (ay + by) / 2;
+      const l = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = (by - ay) / l;
+      const ny = -(bx - ax) / l;
+      const s = ny < 0 ? 1 : -1;
+      out.push(
+        lw(
+          `M${r(mx + s * nx * ra)} ${r(my + s * ny * ra)}L${r(mx + s * nx * (ra + 9) - 3)} ${r(my + s * ny * (ra + 9))}`,
+          0.6,
+        ),
+      );
+    }
+  }
+  return out;
+}
+const legs = (fill: 'base' | 'extra', list: XY[][], r0: number, hair: boolean) =>
+  list.flatMap((p) => leg(fill, p, r0, hair));
 
 /** A magenta chevron pointing forward-down, centred at (x, y). */
 const chevron = (x: number, y: number, w: number, h: number) =>
@@ -46,8 +75,23 @@ const chevron = (x: number, y: number, w: number, h: number) =>
     ),
   );
 
-/** Short leg hairs: little strokes standing off a leg segment. */
-const hairs = (pts: XY[]) => pts.map(([x, y]) => lw(`M${x} ${y}L${x - 4} ${y - 9}`, 0.6));
+/** A soft rising wisp of soot smoke: S-curled tongues from (x, y), scaled by s. */
+const smoke = (x: number, y: number, s: number) => {
+  const Q = (u: number, v: number) => `${r(x + u * s)} ${r(y + v * s)}`;
+  return [
+    pa(
+      'extra',
+      `M${Q(14, 6)}C${Q(-14, -10)} ${Q(-4, -40)} ${Q(-26, -58)}C${Q(-36, -68)} ${Q(-24, -90)} ${Q(-38, -104)}C${Q(-6, -92)} ${Q(-12, -70)} ${Q(2, -60)}C${Q(6, -76)} ${Q(22, -84)} ${Q(18, -108)}C${Q(40, -84)} ${Q(34, -56)} ${Q(22, -40)}C${Q(30, -26)} ${Q(36, -10)} ${Q(30, 8)}Z`,
+    ),
+    sub(
+      pa(
+        'base',
+        `M${Q(10, -6)}C${Q(-4, -18)} ${Q(2, -34)} ${Q(-8, -48)}C${Q(8, -42)} ${Q(16, -28)} ${Q(20, -8)}Z`,
+      ),
+      0.4,
+    ),
+  ];
+};
 
 /** The front body: cephalothorax, chelicerae with fangs, pedipalps and a row of small eyes. */
 const front = (x: number, y: number, s: number) => {
@@ -88,120 +132,98 @@ const tenebrit = form({
       'legBF',
       1,
       ...legs(
-        'base',
+        'extra',
         [
           [
-            [44, -64],
-            [70, -124],
-            [100, -5],
+            [46, -80],
+            [72, -146],
+            [102, -4],
           ],
           [
-            [30, -62],
-            [34, -134],
-            [50, -5],
+            [34, -80],
+            [30, -158],
+            [62, -4],
           ],
           [
-            [18, -60],
-            [-24, -134],
-            [-66, -5],
+            [22, -80],
+            [-28, -156],
+            [-70, -4],
           ],
           [
-            [10, -58],
-            [-66, -110],
-            [-106, -5],
+            [14, -78],
+            [-74, -136],
+            [-116, -4],
           ],
         ],
         5,
         false,
       ),
     ),
-    px('plume', 'tail1', 2, { ...fur, role: 'hook' }, tuft('extra', [-64, -126], [-88, -180], 4, 48)),
-    pc(
-      'legsR',
-      'legBN',
-      2,
-      ...legs(
-        'base',
-        [
-          [
-            [20, -58],
-            [-12, -126],
-            [-42, -74],
-            [-52, -5],
-          ],
-          [
-            [12, -56],
-            [-50, -114],
-            [-86, -68],
-            [-96, -5],
-          ],
-        ],
-        5.5,
-        true,
-      ),
-      ...hairs([
-        [-56, -30],
-        [-90, -36],
-      ]),
-    ),
+    px('smoke', 'tail1', 2, { role: 'hook' }, ...smoke(-84, -108, 0.95)),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      el('base', -48, -88, 58, 46, -18),
-      chevron(-26, -110, 30, 20),
-      chevron(-56, -86, 32, 20),
-      chevron(-84, -62, 24, 16),
-      sub(el('base', -102, -58, 14, 11, -30), 0.5),
+      el('base', -46, -84, 54, 44, -20),
+      chevron(-26, -106, 28, 18),
+      chevron(-54, -84, 30, 19),
+      chevron(-80, -62, 22, 15),
+      sub(el('base', -96, -56, 13, 10, -30), 0.5),
     ),
     pc(
       'legs',
-      'legFN',
+      'legBN',
       4,
       ...legs(
         'base',
         [
           [
-            [46, -62],
-            [84, -120],
-            [108, -74],
-            [110, -5],
+            [50, -70],
+            [86, -148],
+            [112, -64],
+            [118, -4],
           ],
           [
-            [36, -60],
-            [58, -132],
-            [80, -76],
-            [90, -5],
+            [40, -74],
+            [56, -162],
+            [80, -70],
+            [86, -4],
+          ],
+          [
+            [22, -74],
+            [-6, -164],
+            [-36, -72],
+            [-44, -4],
+          ],
+          [
+            [14, -70],
+            [-50, -152],
+            [-88, -64],
+            [-100, -4],
           ],
         ],
-        5.5,
+        6.5,
         true,
       ),
-      ...hairs([
-        [70, -102],
-        [98, -100],
-        [50, -108],
-        [92, -40],
-      ]),
     ),
-    px('head', 'head', 5, fur, ...front(30, -66, 1.12)),
+    px('head', 'head', 5, fur, ...front(30, -62, 1.12)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [32, -74],
-      [56, -72],
+      [32, -72],
+      [56, -70],
     ],
     size: 30,
     iris: 'accent',
   },
-  head: [34, -66],
-  mouth: [64, -32],
-  center: [-20, -78],
+  head: [34, -64],
+  mouth: [64, -26],
+  center: [-20, -76],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws', 'stinger'],
-  hook: 'a sooty plume rising from a velvety plum abdomen marked with magenta chevrons',
+  hook: 'a soft wisp of soot smoke curling up from a velvety abdomen marked with magenta chevrons',
 });
 
 const tenebrach = form({
@@ -218,41 +240,34 @@ const tenebrach = form({
       'legBF',
       1,
       ...legs(
-        'base',
+        'extra',
         [
           [
-            [52, -100],
-            [82, -172],
-            [104, -5],
+            [52, -106],
+            [84, -176],
+            [102, -4],
           ],
           [
-            [38, -98],
-            [40, -184],
-            [58, -5],
+            [40, -106],
+            [40, -186],
+            [64, -4],
           ],
           [
-            [22, -96],
-            [-30, -180],
-            [-78, -5],
+            [28, -104],
+            [-30, -184],
+            [-74, -4],
           ],
           [
-            [14, -94],
-            [-74, -152],
-            [-104, -5],
+            [20, -100],
+            [-78, -160],
+            [-116, -4],
           ],
         ],
         5.5,
         false,
       ),
     ),
-    px(
-      'plumes',
-      'tail1',
-      2,
-      { ...fur, role: 'hook' },
-      tuft('extra', [-80, -150], [-108, -212], 3, 32),
-      tuft('extra', [-40, -162], [-52, -234], 3, 30),
-    ),
+    px('smoke', 'tail1', 2, { role: 'hook' }, ...smoke(-96, -150, 1.05), ...smoke(-62, -168, 0.7)),
     pc(
       'legsR',
       'legBN',
@@ -261,87 +276,84 @@ const tenebrach = form({
         'base',
         [
           [
-            [24, -90],
-            [-12, -170],
-            [-52, -104],
-            [-64, -5],
+            [30, -96],
+            [-4, -196],
+            [-40, -90],
+            [-50, -4],
           ],
           [
-            [16, -88],
-            [-62, -158],
-            [-100, -94],
-            [-100, -5],
+            [20, -92],
+            [-60, -186],
+            [-100, -80],
+            [-110, -4],
           ],
         ],
-        6.5,
+        7,
         true,
       ),
-      ...hairs([
-        [-28, -148],
-        [-78, -132],
-        [-62, -40],
-      ]),
     ),
     px(
       'body',
       'body',
       4,
       { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      el('base', -50, -118, 62, 50, -20),
-      chevron(-26, -144, 32, 20),
-      chevron(-58, -118, 34, 21),
-      chevron(-88, -92, 26, 17),
-      sub(el('base', -108, -84, 15, 12, -30), 0.5),
+      el('base', -50, -122, 64, 52, -24),
+      chevron(-24, -150, 32, 20),
+      chevron(-56, -124, 36, 22),
+      chevron(-88, -96, 26, 17),
+      sub(el('base', -106, -86, 15, 12, -30), 0.5),
     ),
-    pc(
+    px(
       'legs',
       'legFN',
       5,
+      { role: 'feature' },
       ...legs(
         'base',
         [
           [
-            [58, -94],
-            [96, -170],
-            [110, -100],
-            [106, -5],
+            [62, -100],
+            [90, -178],
+            [118, -208],
           ],
           [
-            [46, -92],
-            [66, -178],
-            [88, -102],
-            [92, -5],
+            [52, -102],
+            [70, -194],
+            [108, -152],
+            [118, -124],
           ],
         ],
-        6.5,
+        7.5,
         true,
       ),
-      ...hairs([
-        [78, -140],
-        [110, -142],
-        [56, -146],
-        [82, -150],
-        [118, -60],
-        [94, -56],
-      ]),
+      ...claws(
+        'extra',
+        [
+          [118, -210],
+          [120, -126],
+        ],
+        12,
+        -40,
+        0.3,
+      ),
     ),
-    px('head', 'head', 6, fur, ...front(36, -100, 1.2)),
+    px('head', 'head', 6, fur, ...front(40, -90, 1.3)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [38, -112],
-      [66, -110],
+      [42, -102],
+      [72, -100],
     ],
-    size: 32,
+    size: 34,
     iris: 'accent',
   },
-  head: [40, -102],
-  mouth: [76, -56],
-  center: [-20, -110],
+  head: [44, -92],
+  mouth: [86, -40],
+  center: [-20, -112],
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws', 'stinger'],
-  hook: 'two tall soot plumes like smokestacks on a raised velvety abdomen with magenta chevrons',
+  hook: 'a raised velvety abdomen with magenta chevrons trailing two curling wisps of soot smoke',
 });
 
 export default {

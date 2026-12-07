@@ -162,23 +162,45 @@ function newt(o: Newt) {
   };
   const fx0 = bx - R * 0.72;
   const fx1 = bx + R * 0.62;
-  const hem = by + Y * 0.66;
+  const hem = by + Y * 0.8;
   const flapPiece: Prim[] =
     o.folds === 2
       ? [
-          ...[0.5, 0.26, 0.02, -0.22, -0.46].map((f, i) =>
-            sub(
-              el('base', r(bx + R * f), r(hem - (i % 2) * 3), r(R * 0.15), r(Y * 0.26), i % 2 ? 8 : -8),
-              0.5,
-            ),
-          ),
           lw(scallops(by + Y * 0.22, Y * 0.18, 6, fx0 + 10, fx1 - 6), 0.6),
           lw(scallops(by + Y * 0.42, Y * 0.2, 5, fx0 + 8, fx1 - 10), 0.6),
         ]
       : [];
+  const lobes: ArtPiece[] =
+    o.folds === 2
+      ? [
+          px(
+            'skinfolds',
+            'body',
+            5.5,
+            {},
+            ...[0.36, 0.12, -0.12, -0.36].map((f, i) =>
+              el('base', r(bx + R * f), r(hem - (i % 2) * 4), r(R * 0.17), r(Y * 0.2), i % 2 ? 6 : -6),
+            ),
+            ...[0.36, 0.12, -0.12, -0.36].map((f) =>
+              lw(
+                `M${r(bx + R * f - 6)} ${r(hem - 2)}Q${r(bx + R * f)} ${r(hem + 4)} ${r(bx + R * f + 6)} ${r(hem - 2)}`,
+                0.5,
+              ),
+            ),
+          ),
+        ]
+      : [];
   const skin = o.moss
     ? {}
-    : { marking: { kind: 'spots' as const, fill: 'accent' as const, n: 6, size: 0.09, seed: 3 } };
+    : {
+        marking: {
+          kind: 'spots' as const,
+          fill: 'accent' as const,
+          n: o.folds === 2 ? 4 : 6,
+          size: 0.09,
+          seed: 3,
+        },
+      };
   const pieces: ArtPiece[] = [
     pc('legsF', 'legFF', 1, ...legs(false)),
     px('tail', 'tail1', 2, { belly: { fill: lime, depth: 0.22 } }, pa('base', tube(tail)), lw(fin, 0.6)),
@@ -193,6 +215,7 @@ function newt(o: Newt) {
     ),
     o.crest(top, bx, R),
     pc('legs', 'legFN', 5, ...legs(true)),
+    ...lobes,
     px(
       'head',
       'head',
@@ -335,7 +358,7 @@ const tarwarden = newt({
   neck: 1.6,
   curl: 1.4,
   folds: 2,
-  crest: glands(6, -58, 34, 13, 8, true),
+  crest: glands(6, -58, 34, 13, 8),
   k: 0.95,
   jaw: true,
   wide: true,

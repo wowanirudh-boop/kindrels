@@ -86,7 +86,7 @@ const head = (cx: number, cy: number, q: number, f: S = 'base') => [
   lw(`M${r(cx + q * 1.28)} ${r(cy + q * 0.15)}L${r(cx + q * 0.6)} ${r(cy + q * 0.22)}`, 0.8),
 ];
 
-/** Tiny swift feet: a toe pad and one hooked claw. */
+/** Tiny swift feet: toe pad, hooked claw. */
 const toes = (x: number, y = 0) => [
   sub(el('extra', x, y - 6, 12, 6), 0.5),
   ...claws('extra', [[x + 9, y - 6]], 11, 30, 0.4),
@@ -132,31 +132,21 @@ const twillow = bird({
 });
 
 /** An icicle streamer: a long pale blade with a faceted tip and a seam. */
-const icicle = (x: number, y: number, tx: number, ty: number, w: number) => [
-  lf('accent', x, y, tx, ty, w, 16),
-  sub(
-    po(
-      'accent',
-      tx - 4,
-      ty - 10,
-      tx + 6,
-      ty - 6,
-      tx + 8,
-      ty + 4,
-      tx,
-      ty + 10,
-      tx - 10,
-      ty + 6,
-      tx - 12,
-      ty - 4,
-    ),
-    0.5,
-  ),
-  lw(
-    `M${r(x + (tx - x) * 0.3)} ${r(y + (ty - y) * 0.3)}L${r(x + (tx - x) * 0.85)} ${r(y + (ty - y) * 0.85)}`,
-    0.6,
-  ),
-];
+/** An icicle streamer: a tapering shaft arcing up then drooping, frost barbs, an icicle tip. */
+const icicle = (x: number, y: number, tx: number, ty: number, w: number, bend = 20) => {
+  const q = (t: number, a: number, c: number, b: number) =>
+    r((1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * b);
+  const cy = (y + ty) / 2 - (bend + w) * 0.5;
+  return [
+    lf('accent', x, y, tx, ty, w, bend),
+    ...[0.4, 0.68].map((t) => {
+      const bx = q(t, x, (x + tx) / 2, tx);
+      const by = q(t, y, cy, ty);
+      return sub(lf('second', bx, by + 2, bx - 10, by + 11, 10, 0), 0.4);
+    }),
+    sub(lf('accent', tx + 4, ty - 4, tx - 6, ty + 14, 10, 0), 0.45),
+  ];
+};
 
 const tundrillow = bird({
   id: 'tundrillow',
@@ -170,8 +160,8 @@ const tundrillow = bird({
       'tail1',
       1,
       { surface: 'glossy', role: 'hook' },
-      ...icicle(-36, -84, -148, -76, 17),
-      ...icicle(-36, -84, -136, -44, 15),
+      ...icicle(-88, -86, -156, -84, 13),
+      ...icicle(-84, -62, -148, -56, 13),
       ...fork(-36, -84, 168, 60, 12, 18),
     ),
     pc(
