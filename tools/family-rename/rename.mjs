@@ -8,7 +8,7 @@
  * exists, then rewrites the id and its capitalised display form (`kelpup` → `kelpcalf`,
  * `Kelpup` → `Kelpcalf`) as whole words in content/, src/, tests/, tools/ and the review
  * records. Then it scans content/, src/ and tests/ for any old id left and fails if one is.
- * `--check` only runs that scan. Regenerate the art manifest afterwards
+ * Lines that say "renamed" keep their old ids (rename history). `--check` only runs that scan. Regenerate the art manifest afterwards
  * (`node tools/budget/manifest.mjs`) and the family data if a brief changed.
  */
 import { existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
@@ -26,6 +26,9 @@ const KEEP = [
   /^tools\/namescan\/denylist\.json$/,
 ];
 
+/** Lines that record a rename on purpose ("renamed from Oozegill") keep the old id. */
+const HISTORY = /\brenamed\b/i;
+
 const capital = (id) => id.charAt(0).toUpperCase() + id.slice(1);
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whole-word match: not inside a longer id, word or hyphenated id. */
@@ -34,17 +37,21 @@ const wordRe = (w) => new RegExp(`(?<![A-Za-z0-9_-])${escape(w)}(?![A-Za-z0-9_-]
 /** Rewrites one text; returns the new text and the number of replacements. */
 export function renameInText(text, oldId, newId) {
   let count = 0;
-  let out = text;
-  for (const [a, b] of [
-    [oldId, newId],
-    [capital(oldId), capital(newId)],
-  ]) {
-    out = out.replace(wordRe(a), () => {
-      count++;
-      return b;
-    });
-  }
-  return { text: out, count };
+  const lines = text.split('\n').map((line) => {
+    if (HISTORY.test(line)) return line;
+    let out = line;
+    for (const [a, b] of [
+      [oldId, newId],
+      [capital(oldId), capital(newId)],
+    ]) {
+      out = out.replace(wordRe(a), () => {
+        count++;
+        return b;
+      });
+    }
+    return out;
+  });
+  return { text: lines.join('\n'), count };
 }
 
 function* walk(dir) {
@@ -80,6 +87,7 @@ export function leftovers(root, oldIds, roots = CHECK_ROOTS) {
       if (kept(name)) continue;
       const lines = readFileSync(file, 'utf8').split('\n');
       lines.forEach((line, i) => {
+        if (HISTORY.test(line)) return;
         for (const id of oldIds) if (wordRe(id).test(line)) out.push({ file: name, line: i + 1, id });
       });
     }

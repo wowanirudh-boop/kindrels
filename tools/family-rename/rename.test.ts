@@ -48,6 +48,15 @@ describe('family:rename', () => {
     ]);
   });
 
+  it('keeps rename history lines', () => {
+    const r = renameInText(
+      "id: 'oozegill'\nnotes: 'renamed from Oozegill (form id oozegill)'",
+      'oozegill',
+      'oozewade',
+    );
+    expect(r.text).toBe("id: 'oozewade'\nnotes: 'renamed from Oozegill (form id oozegill)'");
+  });
+
   it('rejects bad pairs', () => {
     expect(validatePairs([['Kelpup', 'kelpcalf']])).toHaveLength(1);
     expect(
