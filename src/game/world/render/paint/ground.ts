@@ -464,6 +464,21 @@ const paving: GroundFn = (ctx, c0, rng, v) => {
     }
     return;
   }
+  if (v === 'carved') {
+    // Canopy halls: big carved slabs with a glyph and creeping moss.
+    slab(ctx, 0, 0, T, T, mix(c, 0xffffff, rng.range(0, 0.05)), joint);
+    ctx.strokeStyle = css(darken(c, 0.3), 0.7);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(8.5, 8.5, 15, 15);
+    ctx.beginPath();
+    ctx.moveTo(16, 10);
+    ctx.lineTo(16, 22);
+    ctx.moveTo(10, 16);
+    ctx.lineTo(22, 16);
+    ctx.stroke();
+    specks(ctx, rng, 5, [css(0x5a8a3a, 0.8)], 2, 1);
+    return;
+  }
   if (v === 'plaza' || v === 'sun' || v === 'hall') {
     // Large square flags in a running bond.
     slab(ctx, 0, 0, 16, 16, mix(c, 0xffffff, rng.range(0, 0.06)), joint);
@@ -534,6 +549,37 @@ const tiles: GroundFn = (ctx, c0, rng, v) => {
     ctx.arc(16, 16, 7, 0.2, Math.PI * 1.4);
     ctx.stroke();
   }
+  if (v === 'lattice') {
+    // Sky Shelf halls: pale panels under a diagonal lattice of gold.
+    fill(ctx, lighten(c, 0.05));
+    ctx.strokeStyle = css(0xd8b050, 0.8);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let k = -T; k < T * 2; k += 16) {
+      ctx.moveTo(k, 0);
+      ctx.lineTo(k + T, T);
+      ctx.moveTo(k + T, 0);
+      ctx.lineTo(k, T);
+    }
+    ctx.stroke();
+    glint(ctx, 16, 16, 5, 0.25);
+  }
+  if (v === 'mosaic') {
+    // Starwell halls: small sandstone tesserae with lapis and gold among them.
+    fill(ctx, darken(c, 0.25));
+    for (let y = 0; y < T; y += 4)
+      for (let x = 0; x < T; x += 4) {
+        const k = rng.next();
+        const tone =
+          k < 0.08
+            ? 0x3a5aa0
+            : k < 0.13
+              ? 0xe0b050
+              : mix(c, rng.next() < 0.5 ? 0xffffff : INK, rng.range(0, 0.1));
+        ctx.fillStyle = css(tone);
+        ctx.fillRect(x, y, 3, 3);
+      }
+  }
   if (v === 'lane') {
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
     ctx.fillRect(0, 0, 2, T);
@@ -565,6 +611,15 @@ const planks: GroundFn = (ctx, c, rng, v) => {
     ctx.fillRect((j + 3) % T, y + 2, 1, 1);
     ctx.fillRect((j + T - 3) % T, y + 2, 1, 1);
   }
+  if (v === 'lacquer') {
+    // Terrace halls: lacquered boards with a sheen.
+    const g = ctx.createLinearGradient(0, 0, T, T);
+    g.addColorStop(0, 'rgba(255,255,255,0.22)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0)');
+    g.addColorStop(1, 'rgba(255,255,255,0.1)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, T, T);
+  }
   if (v === 'dock') {
     ctx.fillStyle = css(darken(c, 0.35));
     ctx.fillRect(0, 0, 3, T);
@@ -578,6 +633,17 @@ const carpet: GroundFn = (ctx, c, rng, v) => {
   for (let y = 0; y < T; y += 2) {
     ctx.fillStyle = css(darken(c, 0.06), 0.6);
     ctx.fillRect(0, y, T, 1);
+  }
+  if (v === 'woven') {
+    // Tidewater halls: woven reed matting.
+    for (let y = 0; y < T; y += 4)
+      for (let x = 0; x < T; x += 4) {
+        ctx.fillStyle = css((x + y) % 8 ? lighten(c, 0.08) : darken(c, 0.1));
+        ctx.fillRect(x, y, 4, 4);
+      }
+    ctx.fillStyle = css(darken(c, 0.3), 0.5);
+    ctx.fillRect(0, 15, T, 1);
+    return;
   }
   const trim = v === 'mind' ? 0xd8c0f0 : lighten(c, 0.35);
   ctx.fillStyle = css(trim, 0.8);
