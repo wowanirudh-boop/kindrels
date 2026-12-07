@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/loamsnout/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -990,7 +990,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   loambore:
     'A long, stretched digging pose, rump high on pushing hind feet, spade paws driven into a mound of earth, incisors and pouch at the mound.',
   loamhulk:
-    'A high-shouldered bulldozer with huge elbowed shovel forelimbs and long ochre claws, head low between them and the pouches swollen with earth. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
+    'A high-shouldered bulldozer with huge elbowed shovel forelimbs and long orange claws, head low between them and the pouches swollen with earth. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
   leachmaul:
-    'Long and low instead of high-shouldered: splayed shovel forelimbs, the head thrust forward with sulphur-stuffed pouches, the tail raised, and the back leached into an acid-green crust ridged with sulphur blisters and a drip. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
+    'Long and low instead of high-shouldered: splayed shovel forelimbs, the head thrust forward with sulphur-stuffed pouches, the tail raised, and the spine leached into a ridge of acid-green crust with sulphur blisters and a drip. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
 };

@@ -1,11 +1,13 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
+  el,
   form,
+  lf,
   limb,
   lw,
+  mk,
   motion,
   pa,
   po,
@@ -16,56 +18,53 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'mantlegrip';
-/** Basalt charcoal hide, ash-grey pads and rosettes, lava orange seams, yellow molten core. */
+/** Basalt charcoal hide, ash-grey bands and claws, lava orange seams, yellow molten core. */
 const palette = { base: '#3D3740', second: '#B3A39C', accent: '#FF7A1F', extra: '#FFD04A' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A basalt osteoderm: a low hexagonal plate with a stepped top seam, over the molten hide. */
-function hex(x: number, y: number, r: number, rot = 0, step = false) {
+/** A basalt osteoderm: a low hexagonal plate over the molten hide. */
+function hex(x: number, y: number, r: number, rot = 0): Prim {
   const pts: number[] = [];
   for (let i = 0; i < 6; i++) {
     const a = ((rot + 30 + i * 60) * Math.PI) / 180;
-    pts.push(r1(x + Math.cos(a) * r), r1(y + Math.sin(a) * r * 0.9));
+    pts.push(r1(x + Math.cos(a) * r), r1(y + Math.sin(a) * r * 0.85));
   }
-  const out = [sub(po('base', ...pts), 0.55)];
-  if (step)
-    out.push(lw(`M${r1(x - r * 0.6)} ${r1(y - r * 0.2)}L${r1(x + r * 0.6)} ${r1(y - r * 0.35)}`, 0.6));
-  return out;
+  return sub(po('base', ...pts), 0.55);
 }
 
-/** Plates in rows along the body axis from a to b, `n` per row, rows offset along the normal. */
-function plates(a: XY, b: XY, n: number, offs: number[], r: number) {
+/** Plates in staggered rows along the back from a to b; `offs` shift each row along the normal. */
+function plates(a: XY, b: XY, n: number[], offs: number[], r: number): Prim[] {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const l = Math.hypot(dx, dy);
   const [nx, ny] = [dy / l, -dx / l];
   const rot = (Math.atan2(dy, dx) * 180) / Math.PI;
   return offs.flatMap((o, row) =>
-    Array.from({ length: n - (row % 2) - (row === 0 ? 2 : 0) }, (_, i) => {
-      const t = (i + (row % 2 ? 0.5 : 0) + 0.25) / n;
-      return hex(r1(a[0] + dx * t + nx * o), r1(a[1] + dy * t + ny * o), r, rot);
-    }).flat(),
+    Array.from({ length: n[row] ?? 0 }, (_, i) => {
+      const t = (i + (row % 2 ? 0.5 : 0) + 0.5) / (n[0] ?? 1);
+      return hex(r1(a[0] + dx * t + nx * o), r1(a[1] + dy * t + ny * o), r * (1 - row * 0.1), rot);
+    }),
   );
 }
 
 /** A sprawling hind leg: haunch, shin and a long clawed sole. */
-const hind = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.66,
-    fill: 'base',
-    foot: 'sole',
-    footLen: t * 2.4,
-    toes: 2,
-    claws: 'second',
-  });
+const hind = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
+  limb({ hip, knee, ankle, thigh: t, shin: Math.max(t * 0.7, 21), fill: 'base', foot: 'sole', footLen: t * 2.3, toes: 3, claws: 'second', dir });
+
+/** A pillar forearm planted on the ground: thick upper arm, forearm and a broad clawed hand. */
+const pillar = (sh: XY, elb: XY, wr: XY, t: number): Prim[] => [
+  ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.9),
+  sub(ca('base', elb[0], elb[1], wr[0], wr[1], t * 0.9, t * 0.8), 0.5),
+  sub(el('base', wr[0] + 8, -11, t * 1.15, 11), 0.5),
+  ...claws('second', [
+    [wr[0] + 24, -12],
+    [wr[0] + 15, -10],
+    [wr[0] + 6, -9],
+  ], 16, -6, 0.25),
+];
 
 const mantlegrip = form({
   id: 'mantlegrip',
-  legacyOffset: true,
   family,
   plan: 'saurian',
   cls: 'xl',
@@ -77,127 +76,74 @@ const mantlegrip = form({
       'tail1',
       1,
       {},
-      pa(
-        'base',
-        tube([
-          [-50, -44, 26],
-          [-96, -24, 19],
-          [-140, -14, 13],
-          [-176, -12, 8],
-        ]),
-      ),
+      pa('base', tube([[-60, -44, 32], [-116, -22, 24], [-160, -12, 17], [-196, -16, 11]])),
+      ...[-112, -156].map((x, i) => mk(el('second', x, -20 + i * 3, 10, 22 - i * 4, 70))),
     ),
-    px('legF', 'legBF', 2, {}, ...hind([-62, -54], [-84, -38], [-76, -14], 24)),
-    px(
-      'armF',
-      'legFF',
-      2,
-      {},
-      ca('base', 54, -108, 66, -60, 19, 17),
-      ca('base', 66, -60, 82, -18, 17, 15),
-      ...claws(
-        'second',
-        [
-          [96, -12],
-          [88, -6],
-        ],
-        15,
-        10,
-        0.3,
-      ),
-    ),
+    px('legF', 'legBF', 2, {}, ...hind([-70, -50], [-98, -36], [-88, -14], 24)),
+    px('armF', 'legFF', 2, {}, ...pillar([80, -104], [104, -62], [100, -14], 24)),
     px(
       'body',
       'body',
       3,
-      { role: 'hook', surface: 'glossy' },
-      pa(
-        'accent',
-        'M-78 -34C-72 -74 -30 -98 10 -116C42 -132 62 -152 88 -144C106 -136 104 -106 86 -92C62 -72 30 -54 0 -40C-28 -28 -64 -18 -78 -34Z',
-      ),
-      sub(
-        pa(
-          'extra',
-          'M-60 -40C-40 -60 0 -80 30 -96C50 -106 70 -118 84 -116C70 -96 40 -76 6 -58C-20 -46 -44 -36 -60 -40Z',
-        ),
-        0.3,
-      ),
-      ...plates([-70, -34], [112, -150], 6, [-14, 9, 32], 12.5),
+      { role: 'hook', belly: { fill: 'second', depth: 0.22 } },
+      pa('base', tube([[-80, -40, 32], [-30, -52, 42], [20, -72, 46], [64, -104, 40]])),
+      sub(pa('accent', tube([[-76, -58, 16], [-30, -78, 24], [18, -98, 26], [58, -122, 20]])), 0.35),
+      sub(pa('extra', tube([[-40, -78, 10], [0, -94, 12], [36, -110, 10]])), 0.3),
+      ...plates([-84, -46], [74, -122], [5, 4, 3], [-24, -4, 16], 18),
     ),
     px(
-      'leg',
-      'legBN',
+      'neck',
+      'body',
       4,
-      {},
-      ...hind([-40, -50], [-10, -36], [-24, -14], 26),
-      ...hex(-34, -58, 12, 20),
-      ...hex(-12, -42, 10, 30),
+      { belly: { fill: 'second', depth: 0.3 } },
+      pa('base', tube([[54, -102, 40], [84, -138, 33], [104, -160, 29]])),
+      hex(70, -140, 15, -45),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      { surface: 'glossy' },
-      ca('base', 70, -136, 112, -160, 24, 18),
-      pa(
-        'base',
-        'M98 -178C114 -206 148 -202 166 -172C172 -168 170 -162 162 -162C140 -162 118 -160 102 -156Z',
-      ),
-      sub(pa('extra', 'M106 -160C128 -162 150 -164 168 -166C158 -148 130 -140 108 -146Z'), 0.35),
-      sub(
-        pa(
-          'base',
-          'M102 -152C124 -150 150 -152 168 -158C164 -140 140 -132 118 -134C106 -136 100 -144 102 -152Z',
-        ),
-        0.5,
-      ),
-      sub(pa('accent', 'M164 -160L182 -158L174 -163L184 -170L170 -165Z'), 0.4),
-    ),
+    px('leg', 'legBN', 5, {}, ...hind([-44, -44], [-12, -36], [-22, -12], 28), hex(-38, -56, 14, 20)),
     px(
       'arm',
       'legFN',
       6,
       {},
-      ca('base', 68, -104, 100, -80, 23, 20),
-      sub(ca('base', 100, -80, 132, -106, 21, 18), 0.5),
-      sub(ci('second', 78, -100, 11), 0.4),
-      lw('M78 -100c3 0 3 -4 0 -4s-6 3 -6 4s4 7 9 6', 1),
-      ...claws(
-        'second',
-        [
-          [140, -120],
-          [146, -112],
-          [148, -102],
-          [146, -92],
-        ],
-        18,
-        -20,
-        0.35,
-      ),
+      ...pillar([60, -94], [86, -54], [78, -14], 30),
+      lw('M62 -96c5 0 5 -8 0 -8s-10 5 -10 8s6 11 15 10', 1),
+    ),
+    px(
+      'head',
+      'head',
+      7,
+      { surface: 'glossy' },
+      // A broad, blunt monitor skull: flat crown, deep cheeks, a squared rounded snout.
+      pa('base', 'M90 -178C104 -204 160 -208 198 -196C216 -190 224 -176 218 -164L120 -154C98 -152 84 -162 90 -178Z'),
+      // The heavy lower jaw with jowls.
+      sub(pa('base', 'M100 -158C140 -160 188 -164 216 -162C214 -144 182 -132 140 -134C116 -136 98 -146 100 -158Z'), 0.55),
+      sub(lf('base', 122, -190, 172, -194, 20, -4), 0.5),
+      sub(el('base', 204, -180, 10.5, 10, 0), 0.45),
+      lw('M146 -142Q170 -138 196 -144', 0.6),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [120, -174],
-      [136, -176],
+      [136, -178],
+      [152, -180],
     ],
-    size: 28,
+    size: 34,
     iris: 'extra',
-    lid: 0.2,
+    lid: 0.25,
   },
-  head: [126, -172],
-  mouth: [166, -160],
-  center: [0, -80],
+  head: [150, -170],
+  mouth: [212, -160],
+  center: [0, -76],
   motion: motion('breathe', 'lunge', 0.3, 0.02),
   anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
-  hook: 'molten seams glowing between low stepped basalt plates across the back and flanks',
-  batch: 'P09',
-  k: 0.66,
-  dx: -4,
+  hook: 'molten seams glowing between low basalt plates across the back of a massive, blunt-headed monitor',
+  batch: 'T23d',
+  k: 0.54,
+  dx: -12,
 });
 
 export default {
-  provenance: provenance('content/families/mantlegrip/brief.ts', 'P09', 1),
+  provenance: provenance('content/families/mantlegrip/brief.ts', 'T23d', 1),
   arts: [mantlegrip],
 } satisfies FormArtModule;

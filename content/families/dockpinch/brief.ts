@@ -3,33 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dockpinch'),
-  version: 1,
+  version: 2,
   concept:
-    'A harbour crab of the escarpment sea port with a steel-blue shell joined by riveted copper seams and one oversized crushing claw; it grows into a heavy crab whose carapace is hammered plate like a ship hull.',
+    'A rust-red fiddler crab of the escarpment sea port: a square carapace joined by riveted copper seams, long eye stalks, one small claw and one big pale claw; it grows into a heavy crab whose carapace is hammered hull plate and whose great claw becomes giant, held high and waved.',
   inspiration: [
-    'shore and fiddler crabs (one oversized crusher claw, eyes on stalks, swimming paddles on the last legs)',
-    'riveted iron ship hulls, copper sheathing and dockside bollards',
+    'fiddler crabs (a square carapace, long eye stalks, one small claw and one huge pale claw waved in the air)',
+    'rusted riveted iron ship hulls, copper sheathing and dockside bollards',
     'barnacles crusted on harbour pilings',
   ],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['the escarpment sea port below the terraces', 'harbour pilings and slipways'],
   plan: 'crustacean',
-  motion: 'breathes and strikes with the big claw; Dockrivet slams it down',
+  motion: 'breathes and strikes with the big claw; Dockrivet waves it high and slams it down',
   typeLogic:
-    'Metal: its shell plates are joined by riveted copper seams, like dock ironwork; on Dockrivet the whole carapace is hammered hull plate with bolt heads. Water: a harbour crab that swims with flattened paddle legs.',
-  palette: { base: '#5C8FA8', second: '#2E4A5C', accent: '#C47A44', extra: '#DCE6EA' },
+    'Metal: its rust-red shell plates are joined by riveted copper seams, like dock ironwork, and its big claw carries a riveted copper band; on Dockrivet the whole carapace is hammered hull plate with bolt heads. Water: a harbour crab that paddles with a flattened last leg.',
+  palette: { base: '#A84A34', second: '#EBC9A0', accent: '#D0843E', extra: '#4A2220' },
   typeCueSlot: 'accent',
   shapeCues: {
-    metal: 'straight bevelled shell edges, copper seam bands, rows of round rivet heads and bolt rings',
-    water: 'flattened fin-like swimming paddles on the last legs and a hull-curved shell',
+    metal: 'a square shell with straight bevelled edges, copper seam bands, rows of round rivet heads and bolt heads',
+    water: 'a flattened fin-like swimming paddle on the last leg',
   },
-  hook: 'one oversized crushing claw with a copper-banded palm',
+  hook: 'one big pale fiddler claw with a riveted copper band (giant and held high on Dockrivet)',
   anchors: [
-    'steel-blue bevelled carapace with a riveted copper seam',
-    'eyes on short stalks above the shell front',
-    'dark navy jointed legs with pointed tips, the last pair a flattened swimming paddle',
+    'square rust-red carapace with a riveted copper seam',
+    'long eye stalks above the shell front',
+    'rust-red jointed legs with dark pointed tips, the last one a flattened swimming paddle; one small far claw',
   ],
-  eyes: 'bead, two, on short stalks, dark',
+  eyes: 'bead, two, on long stalks, dark',
   stages: [
     {
       formId: formId('dockpinch'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['metal', 'water'],
-      change: 'base: a small crab with one riveted seam, a little far claw and one big crushing claw raised',
+      change: 'base: a small square fiddler crab with one riveted seam, a little far claw and one big pale claw held forward',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -50,13 +50,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'water'],
       change:
-        'heavy and tall; the carapace becomes hammered hull plate with rows of rivets, and barnacle-like bolt heads stand on its back',
+        'broader and heavier; the carapace becomes hammered hull plate with rows of rivets and bolt heads, and the big claw grows giant and is held straight up, waving',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other crustaceans and shelled forms; keep the steel-blue hull plating and copper seams.',
-    'Archetypes avoided: a red river crab with one giant claw; a hermit crab in a borrowed shell; a robot crab. It stays a living crab: stalked eyes, jointed legs, mouthparts, no machinery.',
+    'Roster: the other crabs (Pebclaw low and grey, Fossipinch an ochre box crab, Marblenip a blue domed land crab, Nacrab an olive river-stone crab); Dockpinch is the only rust-red, square, long-stalked fiddler with one pale claw.',
+    'Archetypes avoided: a bright red crab with a white underside, a spiky crown and one huge red hammer claw (Dockpinch is a rust-brown square fiddler, no spikes, and its giant claw is pale, long-fingered and held upright); a hermit crab in a borrowed shell; a robot crab. It stays a living crab: stalked eyes, jointed legs, no machinery.',
     'The plates and bolts grow from its own shell; nothing is bolted on.',
   ],
   nameNotes: 'Dock (harbour) + pinch; dock + rivet. Shared morpheme: "dock".',

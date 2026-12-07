@@ -15,16 +15,18 @@ import {
   po,
   provenance,
   px,
+  rr,
   sub,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'loamsnout';
 const batch = 'P08';
-/** Plum velvet, pink nose and palms, ochre claws and loam, dark plum; the branch turns the crust acid. */
-const palette = { base: '#6E5574', second: '#F0A3B4', accent: '#C98A3C', extra: '#3E2D44' };
-const leach = { base: '#6A5872', second: '#F0A3B4', accent: '#A9C93A', extra: '#E9D44C' };
-const fur = { surface: 'fur' } as const;
+/** Rufous velvet, pale buff belly, nose, palms and tail, orange-yellow incisors and claws, dark loam. */
+const palette = { base: '#B8602F', second: '#F4D2B6', accent: '#F2A52A', extra: '#4A3024' };
+/** The vent branch keeps the rufous hide; its spine blisters turn acid green and the pouches sulphur. */
+const leach = { base: '#B8602F', second: '#F4D2B6', accent: '#A9C93A', extra: '#E9D44C' };
+const fur = { surface: 'fur', belly: { fill: 'second', depth: 0.3 } } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -33,7 +35,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
  * incisors and the cheek pouch (the hook, with the incisors) bulging below the jaw, its mouth packed with clods
  * (`clod` slot) and inflated by `p`.
  */
-function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 'extra', z: number) {
+function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 'extra', z: number, tooth: 'accent' | 'extra' = 'accent') {
   const X = (f: number) => r1(hx + hr * f);
   const Y = (f: number) => r1(hy + hr * f);
   const R = (f: number, min = 5.5) => r1(Math.max(min, hr * f));
@@ -59,8 +61,8 @@ function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 
       z + 1,
       { surface: 'fur', role: 'hook' },
       el('base', r1(pcx), r1(pcy), r1(pw), r1(ph), -8),
-      sub(po('accent', X(1.0), Y(0.52), X(1.3), Y(0.5), X(1.27), Y(1.08), X(1.02), Y(1.06)), 0.5),
-      lw(`M${X(1.15)} ${Y(0.56)}L${X(1.15)} ${Y(1.0)}`, 0.6),
+      sub(rr(tooth, X(1.16), Y(0.8), R(0.36, 12), R(0.74, 16), R(0.08, 2)), 0.5),
+      lw(`M${X(1.16)} ${Y(0.48)}L${X(1.16)} ${Y(1.14)}`, 0.6),
       sub(el('second', r1(pcx + pw * 0.58), r1(pcy - ph * 0.4), R(0.3 * p, 8), R(0.2 * p, 7), -20), 0.45),
       sub(el(clod, r1(pcx + pw * 0.62), r1(pcy - ph * 0.42), R(0.22 * p, 7), R(0.16 * p, 6), -20), 0.45),
       sub(
@@ -164,8 +166,8 @@ const ruff = (locks: [XY, XY, number][], clods: number[][], stones: [number, num
     4,
     { surface: 'stone' },
     ...locks.map(([b, t, w]) => sub(tuft('base', b, t, 3, w), 0.45)),
-    ...clods.map((c) => sub(po('accent', ...c), 0.5)),
-    ...stones.map(([x, y, r]) => sub(el('extra', x, y, r, r * 0.75, -20), 0.45)),
+    ...clods.map((c) => sub(po('extra', ...c), 0.5)),
+    ...stones.map(([x, y, r]) => sub(el('second', x, y, r, r * 0.75, -20), 0.45)),
   );
 
 const loamsnout = form({
@@ -193,7 +195,7 @@ const loamsnout = form({
       ln('M18 -118Q28 -90 22 -58'),
     ),
     pc('foot', 'legBN', 4, ...hind([-36, -50], [-8, -40], [-4, -14], 26, 14)),
-    ...gopher(30, -146, 44, 1.25, 'accent', 6),
+    ...gopher(30, -146, 44, 1.25, 'extra', 6),
     pc('hand', 'legFN', 9, ...hand([8, -88], [40, -80], 15, 15, 12, -20, 4, 15)),
   ],
   eyes: {
@@ -227,7 +229,7 @@ const loambore = form({
   pieces: [
     pc('footF', 'legBF', 1, ...hind([-84, -90], [-104, -56], [-124, -16], 17, 14)),
     pc('handF', 'legFF', 1, ...hand([40, -70], [62, -30], 15, 16, 12, 15, 3, 16)),
-    tail([-90, -116], [-100, -170], 13),
+    tail([-92, -114], [-102, -166], 12),
     px(
       'body',
       'body',
@@ -247,16 +249,16 @@ const loambore = form({
       ln('M30 -116Q42 -94 36 -70'),
     ),
     pc('foot', 'legBN', 4, ...hind([-64, -92], [-82, -52], [-104, -16], 22, 15)),
-    ...gopher(80, -62, 30, 1, 'accent', 6),
+    ...gopher(80, -62, 30, 1, 'extra', 6),
     pc('hand', 'legFN', 7, ...hand([52, -62], [80, -30], 17, 18, 13, 12, 4, 18)),
     px(
       'mound',
       'body',
       8,
       { surface: 'stone' },
-      pa('accent', 'M74 0Q78 -22 98 -30Q112 -34 122 -26Q136 -14 134 0Z'),
-      sub(po('accent', 104, -34, 116, -44, 124, -32), 0.5),
-      sub(el('extra', 112, -12, 8, 6, -10), 0.45),
+      pa('extra', 'M74 0Q78 -22 98 -30Q112 -34 122 -26Q136 -14 134 0Z'),
+      sub(po('extra', 104, -34, 116, -44, 124, -32), 0.5),
+      sub(el('second', 112, -12, 8, 6, -10), 0.45),
       lw('M88 -12Q102 -20 120 -18', 0.6),
     ),
   ],
@@ -324,7 +326,7 @@ const loamhulk = form({
     ),
     pc('foot', 'legBN', 5, ...hind([-76, -56], [-62, -34], [-76, -16], 22, 15)),
     pc('hand', 'legFN', 5, ...hand([10, -140], [30, -40], 28, 26, 17, 8, 4, 32, [-10, -92])),
-    ...gopher(78, -92, 34, 1.35, 'accent', 6),
+    ...gopher(78, -92, 34, 1.35, 'extra', 6),
   ],
   eyes: {
     style: 'stern',
@@ -356,7 +358,7 @@ const crust = (d: string, lumps: [number, number, number, number, number][], dri
     pa('accent', d),
     ...lumps.map(([x, y, rx, ry, rot]) => sub(el('extra', x, y, rx, ry, rot), 0.45)),
     ...drips.map(([x, y]) => sub(lf('accent', x, y - 4, x + 2, y + 22, 14), 0.45)),
-    lw('M-60 -124Q-30 -134 0 -132', 0.6),
+    lw('M-60 -128Q-30 -140 0 -138', 0.6),
   );
 
 const leachmaul = form({
@@ -370,7 +372,7 @@ const leachmaul = form({
   pieces: [
     pc('handF', 'legFF', 1, ...hand([30, -100], [66, -34], 22, 22, 15, 8, 4, 24)),
     pc('footF', 'legBF', 1, ...hind([-96, -60], [-112, -40], [-122, -16], 17, 14, false)),
-    tail([-98, -84], [-112, -170], 12),
+    tail([-98, -84], [-112, -168], 12),
     px(
       'body',
       'body',
@@ -385,21 +387,18 @@ const leachmaul = form({
       ln('M-90 -40Q-50 -30 -10 -36'),
     ),
     crust(
-      'M-102 -96C-96 -150 30 -164 68 -100L60 -90Q46 -100 34 -88Q16 -100 0 -86Q-22 -100 -40 -88Q-58 -102 -76 -88Q-92 -98 -102 -96Z',
+      'M-96 -110C-88 -150 30 -162 62 -110L54 -104Q42 -116 30 -106Q14 -118 -2 -108Q-22 -120 -40 -110Q-58 -122 -76 -110Q-90 -116 -96 -110Z',
       [
-        [-80, -126, 11, 11, 0],
-        [-50, -142, 13, 13, 0],
-        [-16, -150, 14, 14, 0],
-        [18, -142, 12, 12, 0],
-        [46, -118, 10, 10, 0],
-        [-32, -116, 9, 8, 0],
-        [6, -116, 9, 8, 0],
+        [-70, -130, 8, 8, 0],
+        [-40, -144, 10, 10, 0],
+        [-6, -150, 10, 10, 0],
+        [26, -140, 9, 9, 0],
       ],
-      [[-20, -88]],
+      [[-22, -112]],
     ),
     pc('foot', 'legBN', 5, ...hind([-76, -62], [-94, -40], [-104, -16], 22, 15)),
     pc('hand', 'legFN', 5, ...hand([44, -96], [86, -32], 24, 24, 16, 8, 4, 28)),
-    ...gopher(94, -80, 32, 1.35, 'extra', 6),
+    ...gopher(94, -80, 32, 1.35, 'extra', 6, 'extra'),
   ],
   eyes: {
     style: 'sleepy',
@@ -423,6 +422,6 @@ const leachmaul = form({
 });
 
 export default {
-  provenance: provenance('content/families/loamsnout/brief.ts', batch, 2),
+  provenance: provenance('content/families/loamsnout/brief.ts', 'T23d', 3),
   arts: [loamsnout, loambore, loamhulk, leachmaul],
 } satisfies FormArtModule;
