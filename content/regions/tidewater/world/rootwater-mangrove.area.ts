@@ -2,7 +2,7 @@
  * Rootwater Mangrove (track T21): the second route, mangrove forest. The channel from
  * Glasswater Flats enters from the south; a mud path climbs north through the reeds to a rock
  * outcrop, where the Glow Lantern lies on the path and a doorway leads down into the drowned
- * catacombs.
+ * catacombs. R1 addition: the east edge (rows 27-28) leads into the Fogreed Maze.
  */
 import { defineArea } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
@@ -42,8 +42,8 @@ export const AREA = defineArea({
     'TTT..;;;;;;;;_........TTTTT.....~~~~~~..TTTT.TTT',
     'TTT.........._..................~~~~~~..TTTT.TTT',
     'TTT.........._..................~~~~~~..TTTT.TTT',
-    'T..............................................T',
-    'T..............................................T',
+    'T...............................................',
+    'T...............................................',
     'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
     'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
     'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
@@ -61,7 +61,10 @@ export const AREA = defineArea({
       exit: 'down',
     },
   ],
-  seams: [{ edge: 'down', areaId: 'glasswater-flats', offset: 10, range: [10, 18] }],
+  seams: [
+    { edge: 'down', areaId: 'glasswater-flats', offset: 10, range: [10, 18] },
+    { edge: 'right', areaId: 'fogreed-maze', offset: -5, range: [27, 29] },
+  ],
   objects: [
     { kind: 'item', id: 'lantern', x: 37, y: 6, itemId: 'glow-lantern' },
     { kind: 'sign', id: 'route-sign', x: 12, y: 26, text: 'Rootwater Mangrove.' },

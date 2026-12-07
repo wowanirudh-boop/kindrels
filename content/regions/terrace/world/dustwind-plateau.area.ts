@@ -1,0 +1,107 @@
+/**
+ * Dustwind Plateau (track R2): the rain-shadow plateau (relLevel [400, 480]). Scrub beds, a
+ * deep-sand field and mesas. The Dune Treads are on a trader's counter in the south-east.
+ */
+import { defineArea } from '../../../_lib';
+import { TERRACE_LEGEND } from './legend';
+export const AREA = defineArea({
+  id: 'dustwind-plateau',
+  regionId: 'terrace',
+  kind: 'route',
+  name: 'Dustwind Plateau',
+  climate: 'arid',
+  legend: TERRACE_LEGEND,
+  ground: [
+    '##########____##########################################',
+    '#sssssssss____sssssssssssssssssssssssssssssssssssssssss#',
+    '#ssssssssss__s#ssssssssssssssssssssssssssssssssssssssss#',
+    '#ssssssssss__ssssssssssssssssssssssssssssssssssssssssss#',
+    '#ssssssssss__sssssssssssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#ssssssssss__sssssssssssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#ssssssssss__sssssssssssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#ssssssssss__sssssssssssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#sssaaaaaaa__aaaaaaassssssssssSSSSSSSSSSSSSSSSSSSSSSsss#',
+    '#ssssssssss__ssssssssssssssssss#sssssssssssssssssssssss#',
+    '#ssssssssss__ssssssssssssssssssssssssssssssssssssssssss#',
+    '#ssssssssss__sssssssssssssssssssssssssssssssssssssss#ss#',
+    '#ssssssssss__sssssssssssss#ssssssssssss#sssssssssssssss#',
+    '#ssssssssss____________________________________ssssssss#',
+    '#ssssssssss____________________________________ssssssss#',
+    '#ssssssssssssssssssssssssssssssssssssssssssss__ssssssss#',
+    '#sssssssssssssssssssssssssssssssss##sssssssss__s#ssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__ssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__sssss#ss#',
+    '#ss#aaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__ssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasskkkkkkssss##',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaa#sssaaaaaaaaaasssssssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasssssssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasssssssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasssssssssssss#',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaasssssssssssssssssssssssssss#',
+    '#sssssssssssssssssssssssssssssssssss#ssssssssssssssssss#',
+    '#s#ssssssssssssssssssssssssssssssssssssssssssssssssssss#',
+    '########################################################',
+  ],
+  seams: [
+    {
+      edge: 'up',
+      areaId: 'cinder-gorge',
+      offset: 10,
+      range: [10, 14],
+    },
+  ],
+  objects: [
+    {
+      kind: 'npc',
+      id: 'dune-trader',
+      x: 44,
+      y: 27,
+      facing: 'up',
+    },
+    {
+      kind: 'item',
+      id: 'treads-bundle',
+      x: 46,
+      y: 27,
+      itemId: 'dune-treads',
+      via: 'npc',
+    },
+    {
+      kind: 'sign',
+      id: 'route-sign',
+      x: 13,
+      y: 3,
+      text: 'Dustwind Plateau. Deep sand slows the walk.',
+    },
+  ],
+  habitats: [
+    {
+      habitatId: 'dustwind-scrub',
+      rect: [4, 8, 16, 8],
+    },
+    {
+      habitatId: 'dustwind-scrub',
+      rect: [4, 24, 24, 9],
+    },
+    {
+      habitatId: 'dustwind-scrub',
+      rect: [32, 24, 10, 8],
+    },
+    {
+      habitatId: 'dustwind-dunes',
+      rect: [30, 4, 22, 12],
+    },
+  ],
+  spawn: {
+    x: 11,
+    y: 2,
+    facing: 'down',
+  },
+});
