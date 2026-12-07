@@ -1,0 +1,65 @@
+/** The kit context: the services every component that needs more than its own element uses. */
+import type { Unsubscribe } from '../../../contracts/input';
+import type { Viewport, ViewportService } from '../../../contracts/ui';
+import type { WindowInput } from '../../../platform/input';
+import { h } from './dom';
+import { FocusManager } from './focus';
+import { ensureKitStyles } from './styles';
+import { applyTokens, DEFAULT_LOOK, type KitLook } from './tokens';
+
+export interface Kit {
+  readonly root: HTMLElement;
+  readonly input: WindowInput;
+  readonly focus: FocusManager;
+  readonly viewport: ViewportService;
+  /** Dialogs, sheets, toasts and tooltips go here, above the content. */
+  readonly overlay: HTMLElement;
+  look(): KitLook;
+  setLook(look: Partial<KitLook>): void;
+  /** CSS px per dp now. */
+  k(): number;
+  /** Removes listeners; the root's content is left to the caller. */
+  dispose(): void;
+}
+
+export function createKit(root: HTMLElement, input: WindowInput, viewport: ViewportService): Kit {
+  ensureKitStyles(root.ownerDocument);
+  root.classList.add('kr-root');
+  const overlay = h('div', { class: 'kr-overlay' });
+  const toasts = h('div', { class: 'kr-toasts', 'aria-live': 'polite', role: 'status' });
+  overlay.append(toasts);
+  root.append(overlay);
+  let look = { ...DEFAULT_LOOK, motion: prefersReducedMotion(root) ? 'reduced' : 'full' } as KitLook;
+  const apply = (v: Viewport) => {
+    applyTokens(root, v.k, look);
+    root.dataset.krLayout = v.layout;
+    const s = v.safe;
+    root.style.setProperty('--kr-safe', `${s.top}px ${s.right}px ${s.bottom}px ${s.left}px`);
+    for (const side of ['top', 'right', 'bottom', 'left'] as const)
+      root.style.setProperty(`--kr-safe-${side}`, `${s[side]}px`);
+  };
+  apply(viewport.get());
+  const unsub: Unsubscribe = viewport.onChange(apply);
+  return {
+    root,
+    input,
+    focus: new FocusManager(input),
+    viewport,
+    overlay,
+    look: () => look,
+    setLook: (l) => {
+      look = { ...look, ...l };
+      apply(viewport.get());
+    },
+    k: () => viewport.get().k,
+    dispose: () => unsub(),
+  };
+}
+
+function prefersReducedMotion(el: HTMLElement): boolean {
+  const w = el.ownerDocument.defaultView;
+  return !!w?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** The toast region inside the overlay. */
+export const toastRegion = (kit: Kit): HTMLElement => kit.overlay.querySelector('.kr-toasts') as HTMLElement;

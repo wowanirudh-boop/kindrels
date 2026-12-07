@@ -32,6 +32,10 @@ export interface InputService {
   /** The analogue direction, each axis in [−1, 1]. */
   stickVector(): { x: number; y: number };
   lastDevice(): InputDevice;
-  /** Pushes an input context (a modal, a menu); presses go to the top context only. */
+  /**
+   * Pushes an input context (a modal, a menu); presses go to the top context only. An
+   * `onPress` subscription belongs to the context on top when it is made, and is dropped
+   * when that context is popped.
+   */
   pushContext(id: string): Unsubscribe;
 }
