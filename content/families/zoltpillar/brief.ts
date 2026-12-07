@@ -10,7 +10,12 @@ export const brief: FamilyBrief = {
     'flannel-moth (puss) caterpillars: a plush coat of long hair over hidden venomous spines, a swept crest and a tail tuft, stubby prolegs below',
     'static electricity in dry fur and wool: hair standing on end and sparks that snap at a touch',
   ],
-  catalog: { kind: 'shared', home: 'first-wilds', tier: 2, regions: ['iron-capital', 'first-wilds'] },
+  catalog: {
+    kind: 'shared',
+    home: 'first-wilds',
+    tier: 2,
+    regions: ['iron-capital', 'first-wilds'],
+  },
   habitats: [
     'primordial caverns',
     'damp giant-tree forest floor',
@@ -21,12 +26,17 @@ export const brief: FamilyBrief = {
     'slither idle with the crest hair rippling; strike attack (it rears and snaps its charged crest down onto the foe)',
   typeLogic:
     'Poison: the soft coat hides violet venom spines, as real flannel-moth caterpillars do. Electric: its dry hair builds static as it crawls, so the crest stands on end and its tips crackle with sparks.',
-  palette: { base: '#E3A23C', second: '#4B2A26', accent: '#FFEE55', extra: '#8C46C0' },
+  palette: {
+    base: '#E3A23C',
+    second: '#4B2A26',
+    accent: '#FFEE55',
+    extra: '#8C46C0',
+  },
   typeCueSlot: 'extra',
   shapeCues: {
-    poison:
-      'violet venom spines poking back out of the hair at the rear of the coat',
-    electric: 'electric-yellow crest tips with short zigzag sparks snapping off them; the crest hair standing on end',
+    poison: 'violet venom spines poking back out of the hair at the rear of the coat',
+    electric:
+      'electric-yellow crest tips with short zigzag sparks snapping off them; the crest hair standing on end',
   },
   hook: 'a teardrop of amber-gold hair swept into a dark crest whose locks crackle with electric-yellow tips',
   anchors: [

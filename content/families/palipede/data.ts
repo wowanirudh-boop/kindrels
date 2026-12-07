@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/palipede/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   palipede:
     'A blind cave millipede, pale as a ghost, with glowing teal pores along its side and a tail that thins into drifting wisps.',
-  shroudipede: 'Longer and lower with eight rings.',
+  shroudipede: 'Uncurled: long and low with eleven rings crawling on a fringe of short legs.',
   phantipede:
-    'Ten rings; it rears its front third into a looming arch with the front legs hanging free; three wisps. Cave walkers follow the teal pores of a Palipede home; a Phantipede rears up to see who follows it.',
+    'Twelve rings; it rears its front half tall into a looming arch with the front legs hanging free; two broad wisps stream back. Cave walkers follow the teal pores of a Palipede home; a Phantipede rears up to see who follows it.',
 };

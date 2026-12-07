@@ -30,7 +30,8 @@ function wisp(x: number, y: number, a: number, len: number, turn: number, w: num
 function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
   const a: XY = [R(k[0] + (f[0] - k[0]) * 0.72), R(k[1] + (f[1] - k[1]) * 0.72)];
   return [
-    ...jointLeg('base', [h, k, a], r),
+    ca('base', ...h, ...k, r * 1.2, r * 0.8),
+    sub(ca('base', ...k, ...a, r * 0.85, Math.max(6, r * 0.6)), 0.45),
     sub(lf('second', ...a, ...f, Math.max(12, r * 1.5), f[0] > k[0] ? -3 : 3), 0.45),
   ];
 }
@@ -95,24 +96,23 @@ const jinxnip = form({
     px(
       'algae',
       'tail1',
-      0.5,
+      5.5,
       { role: 'feature', surface: 'gel' },
-      wisp(-64, -66, 160, 56, 30, 10),
-      wisp(-76, -112, 100, 70, -30, 9),
-      wisp(56, -110, 80, 62, 30, 8),
+      wisp(-70, -124, 98, 76, -55, 8),
+      wisp(-66, -64, 124, 50, 50, 8.5),
     ),
-    pc('legsF', 'legBF', 1, ...leg([-16, -64], [-46, -126], [-64, -2], 9.5), ...leg([16, -64], [48, -124], [70, -2], 9.5)),
-    pc('clawF', 'armF', 2, ...cheliped([40, -62], [60, -92], [78, -88], 0.9, -10)),
+    pc('legsF', 'legBF', 1, ...leg([-16, -64], [-42, -136], [-60, -2], 9.5), ...leg([16, -64], [44, -134], [66, -2], 9.5)),
+    pc('clawF', 'armF', 2, ...cheliped([40, -62], [52, -96], [62, -104], 0.85, -36)),
     px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-6, -62, 1.2, -4)),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([-34, -52], [-76, -112], [-98, -2], 10.5),
-      ...leg([6, -50], [56, -108], [86, -2], 10.5),
+      ...leg([-34, -52], [-70, -124], [-92, -2], 10.5),
+      ...leg([6, -50], [50, -120], [80, -2], 10.5),
     ),
     pc('eyes', 'head', 6, ...stalks([40, -82], [52, -82], 18)),
-    pc('claw', 'armN', 5, ...cheliped([42, -54], [68, -70], [86, -60], 1, 10)),
+    pc('claw', 'armN', 5, ...cheliped([42, -56], [60, -80], [72, -84], 0.9, -20)),
   ],
   eyes: {
     style: 'round',
@@ -130,7 +130,7 @@ const jinxnip = form({
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a pale pear-shaped spider-crab shell on thick arching legs, knees high above it, trailing pale algae',
   batch: 'T23d',
-  dx: 4,
+  dx: 0,
 });
 
 const jinxstilt = form({
@@ -144,28 +144,27 @@ const jinxstilt = form({
     px(
       'algae',
       'tail1',
-      0.5,
+      5.5,
       { role: 'feature', surface: 'gel' },
-      wisp(-80, -84, 160, 64, 30, 11),
-      wisp(-100, -140, 100, 80, -30, 10),
-      wisp(50, -130, 84, 70, 30, 9),
-      wisp(84, -150, 30, 50, -30, 8),
+      wisp(-96, -142, 98, 90, -55, 9),
+      wisp(90, -138, 84, 70, 55, 8.5),
+      wisp(-74, -74, 118, 54, 50, 9),
     ),
     pc(
       'legsF',
       'legBF',
       1,
-      ...leg([-20, -82], [-64, -152], [-92, -2], 10),
-      ...leg([12, -86], [62, -150], [92, -2], 10),
+      ...leg([-20, -82], [-60, -156], [-84, -2], 10),
+      ...leg([12, -86], [58, -152], [84, -2], 10),
     ),
     pc('clawF', 'armF', 2, ...cheliped([20, -108], [14, -164], [26, -206], 1, -100)),
-        px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-12, -86, 1.25, -18)),
+        px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -88, 1.4, -18)),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([-44, -70], [-104, -142], [-128, -2], 11),
-      ...leg([-2, -66], [46, -134], [118, -2], 11),
+      ...leg([-44, -70], [-96, -142], [-112, -2], 11),
+      ...leg([-2, -66], [42, -134], [104, -2], 11),
     ),
     pc('eyes', 'head', 6, ...stalks([30, -112], [42, -114], 18)),
     pc('claw', 'armN', 5, ...cheliped([44, -98], [90, -138], [104, -190], 1.15, -66)),
@@ -186,8 +185,8 @@ const jinxstilt = form({
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a pale spider crab rearing on wide-spread arching legs, both long claws raised high, trailing pale algae',
   batch: 'T23d',
-  k: 0.92,
-  dx: 4,
+  k: 0.9,
+  dx: 0,
 });
 
 export default {

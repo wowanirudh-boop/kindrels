@@ -3,7 +3,12 @@ import { ca, claws, el, form, lf, motion, pa, pc, po, provenance, px, sub } from
 
 const family = 'voltmite';
 /** Slate-charcoal plates, near-black legs and head, electric-yellow lobe edges, toxic purple venom. */
-const palette = { base: '#56616E', second: '#1F2329', accent: '#FFE23A', extra: '#9A48B8' };
+const palette = {
+  base: '#56616E',
+  second: '#1F2329',
+  accent: '#FFE23A',
+  extra: '#9A48B8',
+};
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -33,7 +38,18 @@ const antenna = (a: XY, b: XY, c: XY, s: number): Prim[] => [
   sub(
     po(
       'accent',
-      ...[c[0] - 5 * s, c[1] + 4 * s, c[0] - 3 * s, c[1] - 15 * s, c[0] + 4 * s, c[1] - 5 * s, c[0] + 16 * s, c[1] - 11 * s, c[0] + 8 * s, c[1] + 6 * s].map(r1),
+      ...[
+        c[0] - 5 * s,
+        c[1] + 4 * s,
+        c[0] - 3 * s,
+        c[1] - 15 * s,
+        c[0] + 4 * s,
+        c[1] - 5 * s,
+        c[0] + 16 * s,
+        c[1] - 11 * s,
+        c[0] + 8 * s,
+        c[1] + 6 * s,
+      ].map(r1),
     ),
     0.4,
   ),
@@ -57,6 +73,7 @@ function mill(o: Mill) {
   const plates: Prim[] = [];
   const near: Prim[] = [];
   const far: Prim[] = [];
+  const arms: Prim[] = [];
   const spines: Prim[] = [];
   pts.forEach(([cx, cy, a], i) => {
     // Plates taper at the tail and the first (collum) plate behind the head is the widest.
@@ -83,16 +100,18 @@ function mill(o: Mill) {
     const hip = L(0, ry * 0.6);
     if (hip[1] > -o.y0 - o.ry * 1.5) {
       near.push(ca('second', hip[0], hip[1], r1(hip[0] - 4), -5.5, 5.5, 5.2));
-      far.push(ca('second', r1(hip[0] + rx * 0.9), r1(hip[1] - 4), r1(hip[0] + rx * 0.9 + 2), -5.5, 5.3, 5.2));
+      far.push(
+        ca('second', r1(hip[0] + rx * 0.9), r1(hip[1] - 4), r1(hip[0] + rx * 0.9 + 2), -5.5, 5.3, 5.2),
+      );
     } else {
       // Raised front segments hold their legs forward like grasping hooks.
-      const kn = L(rx * 0.6, ry * 1.6);
-      near.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.5, 5.2));
+      const kn = L(rx * 1.4, ry * 2.3);
+      arms.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.5, 5.2));
     }
     if (o.spines && i > 0 && i < 7 && i % 2 === 1) {
       const b = L(-rx * 0.2, -ry * 0.9);
-      const t = L(-rx * 0.9, -ry - 50 * g);
-      spines.push(lf('accent', b[0], b[1], t[0], t[1], 15, -4));
+      const t = L(-rx * 0.9, -ry - 40 * g);
+      spines.push(lf('accent', b[0], b[1], t[0], t[1], 13, -4));
     }
   });
   const [lx, ly, la] = pts[n - 1] as [number, number, number];
@@ -107,7 +126,8 @@ function mill(o: Mill) {
     pc('legsF', 'legBF', 1, ...far),
     ...(o.spines ? [px('spines', 'crest', 2, { surface: 'gel', role: 'feature' as const }, ...spines)] : []),
     px('body', 'body', 3, { surface: 'chitin' }, ...plates),
-    pc('legs', 'legFN', 4, ...near),
+    pc('legs', 'legFN', 2, ...near),
+    ...(arms.length ? [pc('arms', 'armN', 4, ...arms)] : []),
     px(
       'antennae',
       'crest',
@@ -121,7 +141,8 @@ function mill(o: Mill) {
       'head',
       6,
       { surface: 'glossy' },
-      el('second', hx, hy, r1(hr * 1.1), r1(hr * 0.85), r1(la)),
+      el('base', hx, hy, r1(hr * 1.1), r1(hr * 0.85), r1(la)),
+      sub(el('second', ...H(hr * 0.55, hr * 0.35), r1(hr * 0.5), r1(hr * 0.35), r1(la + 20)), 0.4),
       ...claws('second', [H(hr * 0.9, hr * 0.45)], 14, r1(la + 50), 0.4),
     ),
     ...(o.venom
@@ -169,11 +190,11 @@ function mill(o: Mill) {
 const voltmite = mill({
   id: 'voltmite',
   cls: 's',
-  ang: [-40, -26, -12, 2, 16, 30],
-  step: 26,
+  ang: [-50, -32, -14, 4, 22, 38],
+  step: 24,
   rx: 17,
   ry: 22,
-  y0: 54,
+  y0: 46,
   ant: 0.85,
   dx: 0,
   hook: 'a short arched young millipede of slate plates rimmed in electric yellow, crackling antennae held low',
@@ -187,7 +208,7 @@ const voltcrawl = mill({
   step: 16,
   rx: 11,
   ry: 20,
-  y0: 52,
+  y0: 44,
   ant: 0.9,
   venom: true,
   dx: 0,
@@ -198,11 +219,11 @@ const voltcrawl = mill({
 const voltmorass = mill({
   id: 'voltmorass',
   cls: 'l',
-  ang: [-2, 0, 0, 0, -12, -44, -80, -88, -70, -20, 30],
+  ang: [-2, 0, 0, 0, -20, -60, -86, -90, -90, -66, -16, 30],
   step: 17,
   rx: 12,
   ry: 23,
-  y0: 56,
+  y0: 46,
   ant: 1,
   venom: true,
   spines: true,

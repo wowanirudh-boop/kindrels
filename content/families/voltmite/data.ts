@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/voltmite/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -778,7 +778,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   voltmite:
     'A giant primordial swamp millipede: a flat, many-legged body of overlapping plates whose side lobes are edged in acid yellow; its antennae crackle with static, and it grows into a swamp giant with spark spines down its back.',
   voltcrawl:
-    'Its jaws sprout purple venom claws, and it grows to seven plates and raises its front on grasping legs.',
+    'Grows long and flat, eleven wide plates on a fringe of thin legs, head and antennae raised, and its jaws sprout purple venom claws.',
   voltmorass:
     'Yellow spark spines rise from every other plate and the front rears up to strike. Swamp walkers say the marsh lights are only Voltmites flicking their antennae; nobody has ever proved them wrong.',
 };

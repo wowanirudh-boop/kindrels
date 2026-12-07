@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cablefry/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1019,5 +1019,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cablemaw:
     'A heavy catfish with a massive, blunt, flat head, a huge wide mouth line, small eyes set far forward, a long tapering tail with a long anal fin. Floating-market cooks never net a Cablemaw: the last one lit every lantern on the barge at once.',
   cablecrag:
-    'Grows rows of angular stone plates and a tall spined sail fin. Floating-market cooks never net a Cablemaw: the last one lit every lantern on the barge at once.',
+    'A long, low armoured catfish: grows a row of angular stone scutes along each flank and a long, low dorsal ridge of stone-tipped spines. Floating-market cooks never net a Cablemaw: the last one lit every lantern on the barge at once.',
 };

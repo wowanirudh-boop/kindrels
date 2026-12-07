@@ -3,7 +3,12 @@ import { ca, el, form, lf, lw, motion, pa, po, provenance, px, sub, tuft } from 
 
 const family = 'zoltpillar';
 /** Amber-gold silky hair, dark umber crest streak, head and legs, electric-yellow tips, violet spines. */
-const palette = { base: '#E3A23C', second: '#4B2A26', accent: '#FFEE55', extra: '#8C46C0' };
+const palette = {
+  base: '#E3A23C',
+  second: '#4B2A26',
+  accent: '#FFEE55',
+  extra: '#8C46C0',
+};
 const rd = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
 
@@ -32,9 +37,6 @@ function lock(b: XY, t: XY, s: number): Prim[] {
     sub(tuft('accent', at(0.7), at(1.08), 3, rd(s * 0.5)), 0.4),
   ];
 }
-
-/** A silky flank lock swept back along the coat. */
-const flank = (b: XY, t: XY, s: number) => sub(tuft('base', b, t, 3, s), 0.45);
 
 /** A stubby dark proleg peeking under the fringe. */
 const proleg = (x: number) => ca('second', x, -20, x - 3, -6, 7, 6.5);

@@ -17,11 +17,17 @@ export const brief: FamilyBrief = {
   motion: 'slither idle at stage 1, a rearing sway at stage 2; strike attack',
   typeLogic:
     'Grass: a leaf-green heather-eating caterpillar with gripping prolegs. Electric: the bristle tufts on its warts build static and crackle electric yellow, flaring larger once it rears.',
-  palette: { base: '#58B83E', second: '#25282E', accent: '#FFDC3C', extra: '#E86A9C' },
+  palette: {
+    base: '#58B83E',
+    second: '#25282E',
+    accent: '#FFDC3C',
+    extra: '#E86A9C',
+  },
   typeCueSlot: 'accent',
   shapeCues: {
     grass: 'a leaf-green segmented caterpillar body with stubby gripping prolegs',
-    electric: 'electric-yellow bristle tufts crackling from the wart on every ring, flaring larger when it rears',
+    electric:
+      'electric-yellow bristle tufts crackling from the wart on every ring, flaring larger when it rears',
   },
   hook: 'a leaf-green caterpillar ringed in near-black, each ring crowned with a pink wart whose bristles crackle electric yellow',
   anchors: [

@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('palipede'),
-  version: 1,
+  version: 2,
   concept:
     'A blind cave millipede, pale as a ghost, with glowing teal pores along its side and a tail that thins into drifting wisps.',
   inspiration: [
@@ -25,10 +25,10 @@ export const brief: FamilyBrief = {
   hook: 'a pale ringed millipede whose tail thins into ghostly wisps, with glowing teal pores along the side',
   anchors: [
     'pale lilac ringed segments over a dusky underside',
-    'teal glowing pores and antenna tips',
-    'glow eyes with teal irises',
+    'teal glowing pores on alternate rings',
+    'small half-lidded vestigial eyes with teal irises, short elbowed antennae with dusky clubbed tips',
   ],
-  eyes: 'glow (pale, half-blind), two, teal irises',
+  eyes: 'sleepy, small and half-lidded: the reduced eyes of a cave millipede (near blind), teal irises',
   stages: [
     {
       formId: formId('palipede'),
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ghost', 'bug'],
-      change: 'base: a short big-headed millipede of five rings with one wisp tail',
+      change: 'base: a short juvenile of nine rings curled in a C on its side, legs tucked inward, its tail thinning into two wisps',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
@@ -48,7 +48,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ghost', 'bug'],
-      change: 'longer and lower with eight rings; the tail splits into two wisps',
+      change: 'uncurled: long and low with eleven rings crawling on a fringe of short legs; the tail rings thin into two drifting wisps',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost', 'bug'],
       change:
-        'ten rings; it rears its front third into a looming arch with the front legs hanging free; three wisps',
+        'twelve rings; it rears its front half tall into a looming arch with the front legs hanging free; two broad wisps stream back',
       anatomy: ['legs', 'jaws', 'tail'],
     },
   ],

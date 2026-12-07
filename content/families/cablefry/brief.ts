@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('cablefry'),
-  version: 2,
+  version: 3,
   concept:
     'An electric catfish of the muddy delta channels: its long barbels crackle with sparks as it feels for prey, and yellow lightning bands zigzag down its slate-teal sides.',
   inspiration: [
@@ -28,11 +28,10 @@ export const brief: FamilyBrief = {
   palette: { base: '#3E7C84', second: '#DCEDE4', accent: '#FFD640', extra: '#26465A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric:
-      'barbel tips crackling into zigzags and sharp sparks; zigzag yellow lightning bands across the body',
-    rock: 'angular stone plates in rows along the flank and head (Cablecrag)',
+    electric: 'barbel tips crackling into small sharp sparks; zigzag yellow lightning bands across the body',
+    rock: 'a row of angular stone scutes along the flank and a spined stone ridge along the back (Cablecrag)',
   },
-  hook: 'short, straight tapering barbels whose tips crackle into a yellow zigzag and spark',
+  hook: 'thin dark whisker barbels from the lips, each tipped with a small yellow spark',
   anchors: [
     'broad, flat catfish head with a wide mouth and small eyes set high',
     'yellow zigzag lightning bands on a slate-teal body',
@@ -48,7 +47,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'base: a stubby, tadpole-like fry with an oversized round head, a short body, one zigzag band and two short straight spark barbels',
+        'base: a stubby, tadpole-like fry with an oversized round head, a short body, one zigzag band and two short spark-tipped barbels',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -84,7 +83,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'grows rows of angular stone plates and a tall spined sail fin; the mouth becomes a sucker disc for clinging in fast water; the spark barbels stay',
+        'a long, low armoured catfish: grows a row of angular stone scutes along each flank and a long, low dorsal ridge of stone-tipped spines; the lips become a small underslung sucker mouth for clinging in fast water; the spark barbels and lightning bands stay',
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
       branchNote:
         'Branch form: a Cablebarb that evolves while clinging in the rocky Tidewater headwater rapids below the snow line.',
@@ -93,7 +92,8 @@ export const brief: FamilyBrief = {
   lookAlikeWatch: [
     'Roster: other fish and rays; keep the zigzag spark barbels as the only hook and the broad flat catfish head.',
     'Archetypes avoided: a whiskered blue mud fish with a smiling face; a plain gold carp that only splashes; an eel with glowing spots; a fish that grows into a sea serpent.',
-    'The barbels are anatomy (catfish barbels from the lips), never cartoon whiskers on the cheeks.',
+    'The barbels are anatomy (thin catfish barbels from the lips), never cartoon whiskers on the cheeks and never arm-like.',
+    'Cablecrag stays a fish (pectoral fins, forked tail, gill line, no sail and no wheel-like mouth disc), never a sea serpent.',
   ],
   nameNotes:
     'Cable (a crackling wire, the barbels) + fry (young fish); barb for barbels; maw for the wide mouth; crag for the rapids rock.',

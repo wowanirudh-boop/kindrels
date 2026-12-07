@@ -35,7 +35,15 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
  * incisors and the cheek pouch (the hook, with the incisors) bulging below the jaw, its mouth packed with clods
  * (`clod` slot) and inflated by `p`.
  */
-function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 'extra', z: number, tooth: 'accent' | 'extra' = 'accent') {
+function gopher(
+  hx: number,
+  hy: number,
+  hr: number,
+  p: number,
+  clod: 'accent' | 'extra',
+  z: number,
+  tooth: 'accent' | 'extra' = 'accent',
+) {
   const X = (f: number) => r1(hx + hr * f);
   const Y = (f: number) => r1(hy + hr * f);
   const R = (f: number, min = 5.5) => r1(Math.max(min, hr * f));

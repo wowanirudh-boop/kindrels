@@ -27,18 +27,18 @@ function ammonite(cx: number, cy: number, R: number, ribs = 5): Prim[] {
 }
 
 /** The domed limestone carapace: a high rounded front with a scalloped rim and strata seams. */
-function dome(w: number, top: number, bot: number, knobs: number[] = []): Prim[] {
+function dome(w: number, top: number, bot: number, crest = 0, round = 0): Prim[] {
   const mid = (top + bot) / 2;
-  let d = `M${-w} ${bot}Q${-w - 6} ${top + 10} ${-w * 0.35} ${top}`;
-  if (knobs.length) {
-    // Raised limestone blocks along the crown (stage 2).
-    for (const k of knobs) d += `L${r(k - 14)} ${top}L${r(k - 10)} ${top - 22}L${r(k + 10)} ${top - 26}L${r(k + 14)} ${top}`;
-  }
-  d += `L${r(w * 0.35)} ${top}Q${w + 6} ${top + 10} ${w} ${bot}Z`;
+  const sy = r(top + 10 + round * (bot - top));
+  const sx = r(w * (0.35 - round * 0.3));
+  let d = `M${-w} ${bot}C${-w - 4} ${sy} ${-w * 0.8} ${top} ${-sx} ${top}`;
+  // Stage 2: the crown rises into a fossil crest around the big ammonite.
+  if (crest) d += `L-34 ${top}Q-30 ${top - crest} 0 ${top - crest}Q30 ${top - crest} 34 ${top}`;
+  d += `L${sx} ${top}C${w * 0.8} ${top} ${w + 4} ${sy} ${w} ${bot}Z`;
   return [
     pa('base', d),
-    lw(`M${r(-w * 0.9)} ${r(mid)}Q0 ${r(mid - 18)} ${r(w * 0.9)} ${r(mid)}`, 0.6),
-    lw(`M${r(-w * 0.7)} ${r(top + 18)}Q0 ${r(top + 6)} ${r(w * 0.7)} ${r(top + 18)}`, 0.5),
+    lw(`M${r(-w * (0.9 - round * 0.12))} ${r(mid)}Q0 ${r(mid - 18)} ${r(w * (0.9 - round * 0.12))} ${r(mid)}`, 0.6),
+    lw(`M${r(-w * (0.7 - round * 0.3))} ${r(top + 18)}Q0 ${r(top + 6)} ${r(w * (0.7 - round * 0.3))} ${r(top + 18)}`, 0.5),
   ];
 }
 
@@ -111,7 +111,7 @@ const fossipinch = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(F1, 7)),
     pc('legs', 'legBN', 1, ...legs(mirror(F1), 7.5)),
-    px('body', 'body', 2, { ...stone, belly: { fill: 'second', depth: 0.12 } }, ...dome(88, -172, -30), ...ammonite(-48, -132, 18)),
+    px('body', 'body', 2, { ...stone, belly: { fill: 'second', depth: 0.12 } }, ...dome(92, -176, -30, 0, 1), ...ammonite(-42, -126, 18)),
     pc('eyes', 'head', 3, ca('second', -14, -112, -18, -142, 6, 5.5), ca('second', 14, -112, 18, -142, 6, 5.5)),
     pc('clawF', 'armF', 4, ...shield(-1, 0.84, -18)),
     px('claw', 'armN', 5, { role: 'hook' }, ...shield(1, 0.88, -18)),
@@ -126,8 +126,8 @@ const fossipinch = form({
 });
 
 const F2: XY[][] = [
-  [[-74, -50], [-104, -74], [-112, -6]],
-  [[-66, -38], [-98, -46], [-100, -6]],
+  [[-72, -50], [-98, -74], [-104, -6]],
+  [[-64, -38], [-92, -46], [-94, -6]],
 ];
 
 /* Stage 2: the claws open out from the shield in threat; the crown rises into limestone blocks around a large ammonite. */
@@ -146,14 +146,14 @@ const fossiclast = form({
       'body',
       2,
       { ...stone, role: 'feature', belly: { fill: 'second', depth: 0.14 } },
-      ...dome(84, -150, -30, [-40, 0, 40]),
-      ...ammonite(0, -110, 28, 6),
+      ...dome(86, -124, -30, 40),
+      ...ammonite(0, -130, 30, 6),
     ),
-    pc('eyes', 'head', 3, ca('second', -18, -74, -26, -96, 6, 5.5), ca('second', 18, -74, 26, -96, 6, 5.5)),
-    pc('clawF', 'armF', 4, ...opened(-1, [-56, -60], [-84, -118], 28, -64)),
-    px('claw', 'armN', 5, { role: 'hook' }, ...opened(1, [56, -60], [88, -122], 30, -64)),
+    pc('eyes', 'head', 3, ca('second', -22, -70, -34, -92, 6, 5.5), ca('second', 22, -70, 34, -92, 6, 5.5)),
+    pc('clawF', 'armF', 4, ...opened(-1, [-50, -64], [-74, -126], 26, -74)),
+    px('claw', 'armN', 5, { role: 'hook' }, ...opened(1, [50, -64], [78, -130], 28, -74)),
   ],
-  eyes: { style: 'stern', at: [[-26, -100], [26, -100]], size: 21 },
+  eyes: { style: 'stern', at: [[-36, -96], [36, -96]], size: 21 },
   head: [0, -90],
   mouth: [0, -50],
   center: [0, -86],

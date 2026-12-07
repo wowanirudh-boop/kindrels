@@ -123,39 +123,45 @@ function holdfast(x: number, h: number, reach: number[]) {
   return out;
 }
 
-/* Quobwrack: a young tuft, a short stipe forking twice into a low fan of fronds. */
+/* Quobwrack: a young tuft, a short stipe opening into a low fountain of forked fronds. */
 const T1: Record<string, XY[]> = {
   stem: [
     [0, -18],
-    [2, -46],
-    [0, -72],
+    [2, -40],
+    [0, -62],
   ],
-  left: [
-    [0, -72],
-    [-34, -96],
-    [-64, -112],
-    [-96, -118],
+  lowL: [
+    [0, -62],
+    [-40, -84],
+    [-76, -86],
+    [-102, -70],
   ],
-  leftUp: [
-    [-34, -96],
-    [-44, -132],
-    [-40, -164],
-    [-50, -194],
+  upL: [
+    [0, -62],
+    [-30, -108],
+    [-58, -138],
+    [-78, -168],
   ],
-  right: [
-    [0, -72],
-    [34, -92],
-    [64, -104],
-    [96, -106],
+  mid: [
+    [0, -62],
+    [-2, -116],
+    [8, -160],
+    [2, -196],
   ],
-  rightUp: [
-    [34, -92],
-    [40, -128],
-    [34, -160],
-    [44, -190],
+  upR: [
+    [0, -62],
+    [34, -104],
+    [62, -132],
+    [84, -160],
+  ],
+  lowR: [
+    [0, -62],
+    [42, -82],
+    [78, -82],
+    [102, -64],
   ],
 };
-const eyes1 = pairAt(T1.right as XY[], 0.55, 11);
+const eyes1 = pairAt(T1.upR as XY[], 0.5, 13);
 
 const quobwrack = form({
   id: 'quobwrack',
@@ -166,61 +172,66 @@ const quobwrack = form({
   surface: 'matte',
   batch: 'P07',
   pieces: [
-    pc('frondF', 'armF', 1, ...frond(T1.leftUp as XY[], 14, 11, [0.45], 9)),
+    pc('frondF', 'armF', 1, ...frond(T1.upL as XY[], 20, 14, [0.45], 10), ...frond(T1.lowL as XY[], 18, 13, [0.55], 9)),
     px('holdfast', 'root', 2, {}, ...holdfast(0, 20, [-40, -16, 16, 40])),
-    px('stipe', 'body', 3, {}, ...stipe(T1.stem as XY[], 8), ...frond(T1.left as XY[], 15, 11, [0.6], 9)),
-    pc('frondN', 'armN', 4, ...frond(T1.rightUp as XY[], 14, 11, [0.5], 9)),
-    px('frond', 'body', 5, { role: 'hook' }, ...frond(T1.right as XY[], 15, 11, [], 9)),
+    px('stipe', 'body', 3, {}, ...stipe(T1.stem as XY[], 9), ...frond(T1.mid as XY[], 21, 15, [0.4, 0.75], 10)),
+    pc('frondN', 'armN', 4, ...frond(T1.lowR as XY[], 18, 13, [0.6], 9)),
+    px('frond', 'head', 5, { role: 'hook' }, ...frond(T1.upR as XY[], 20, 14, [0.82], 10)),
   ],
-  eyes: { style: 'compound', at: eyes1, size: 18, iris: 'second' },
+  eyes: { style: 'compound', at: eyes1, size: 20, iris: 'second' },
   head: [0, -110],
   mouth: [40, -150],
   center: [0, -100],
-  k: 1.05,
+  k: 0.9,
+  dx: 2,
   motion: motion('sway', 'strike', 0.45, 0.04),
   anatomy: ['roots', 'hands'],
-  hook: 'a low fan of forked olive fronds with paired gold air bladders, on a short stipe gripping with an umber holdfast',
+  hook: 'a low fountain of broad forked olive fronds with paired gold air bladders, on a short stipe gripping with an umber holdfast',
 });
 
-/* Quobtangle: grown tall, the stipe swaying in an S, forked fronds streaming with the swell. */
+/*
+ * Quobtangle: grown tall into a kelp: a long S-swaying stipe lifted by one big gold float, its long
+ * forked blades streaming one way in the current, a paired bladder at each blade base, and a few
+ * a young frond still sprouting at the holdfast.
+ */
 const T2: Record<string, XY[]> = {
   stem: [
     [0, -20],
-    [14, -60],
-    [8, -100],
+    [20, -70],
+    [4, -128],
+    [18, -176],
   ],
-  main: [
-    [8, -100],
-    [-6, -140],
-    [-2, -182],
-    [-24, -222],
+  b1: [
+    [16, -196],
+    [-22, -224],
+    [-62, -226],
+    [-100, -246],
   ],
-  left: [
-    [8, -100],
-    [-30, -114],
-    [-62, -108],
-    [-96, -122],
+  b2: [
+    [10, -188],
+    [-30, -196],
+    [-70, -186],
+    [-108, -198],
   ],
-  leftUp: [
-    [-6, -140],
-    [-44, -160],
-    [-72, -176],
-    [-104, -176],
+  b3: [
+    [10, -180],
+    [-26, -166],
+    [-60, -146],
+    [-100, -146],
   ],
-  right: [
-    [-2, -182],
-    [30, -196],
-    [58, -218],
-    [70, -246],
+  b4: [
+    [36, -196],
+    [56, -222],
+    [54, -248],
   ],
-  rightLow: [
-    [8, -100],
-    [44, -120],
-    [70, -146],
-    [100, -150],
+  lowL: [
+    [4, -30],
+    [-26, -36],
+    [-52, -26],
+    [-74, -30],
   ],
 };
-const eyes2 = pairAt(T2.rightLow as XY[], 0.5, 13);
+const eyes2 = pairAt(T2.b3 as XY[], 0.24, 12);
 
 const quobtangle = form({
   id: 'quobtangle',
@@ -231,21 +242,35 @@ const quobtangle = form({
   surface: 'matte',
   batch: 'P07',
   pieces: [
-    pc('frondF', 'armF', 1, ...frond(T2.leftUp as XY[], 15, 11, [0.35, 0.75], 10), ...frond(T2.left as XY[], 15, 11, [0.5], 10)),
+    pc(
+      'bladesF',
+      'armF',
+      1,
+      ...frond(T2.b1 as XY[], 16, 12, [0.25, 0.65], 9),
+      ...frond(T2.b4 as XY[], 14, 11, [0.4], 8),
+      ...frond(T2.lowL as XY[], 14, 11, [], 8),
+    ),
     px('holdfast', 'root', 2, {}, ...holdfast(0, 22, [-48, -22, 20, 46])),
-    px('stipe', 'body', 3, {}, ...stipe(T2.stem as XY[], 10), ...frond(T2.main as XY[], 17, 12, [0.3, 0.62], 10)),
-    px('crown', 'head', 4, { role: 'hook' }, ...frond(T2.right as XY[], 15, 11, [0.4, 0.75], 10)),
-    pc('frondN', 'armN', 5, ...frond(T2.rightLow as XY[], 16, 12, [], 10)),
+    px('stipe', 'body', 3, {}, ...stipe(T2.stem as XY[], 9)),
+    pc('bladesN', 'armN', 4, ...frond(T2.b3 as XY[], 17, 13, [0.65], 9), ...frond(T2.b2 as XY[], 17, 13, [0.3, 0.7], 9)),
+    px(
+      'float',
+      'head',
+      5,
+      { role: 'hook' },
+      el('second', 22, -190, 24, 20, -20),
+      lw('M8 -196Q22 -206 36 -200', 0.5),
+    ),
   ],
   eyes: { style: 'compound', at: eyes2, size: 20, iris: 'second' },
-  head: [0, -180],
-  mouth: [60, -200],
-  center: [0, -120],
-  k: 0.92,
-  dx: 2,
+  head: [22, -190],
+  mouth: [40, -200],
+  center: [0, -130],
+  k: 0.88,
+  dx: 14,
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['roots', 'hands'],
-  hook: 'a tall S-swaying stipe forking again and again into streaming fronds, each fork hung with paired gold air bladders',
+  hook: 'a tall S-swaying stipe lifted by a big gold float, its long forked blades streaming one way, paired gold bladders at their bases',
 });
 
 export default {

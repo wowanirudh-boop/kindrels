@@ -1,11 +1,31 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 type XY = [number, number];
 type Seg = [number, number, number];
 const family = 'kizzgrub';
 /** Leaf-green body, near-black rings and legs, electric-yellow bristle sparks, pink warts. */
-const palette = { base: '#58B83E', second: '#25282E', accent: '#FFDC3C', extra: '#E86A9C' };
+const palette = {
+  base: '#58B83E',
+  second: '#25282E',
+  accent: '#FFDC3C',
+  extra: '#E86A9C',
+};
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /** The outward normal (the back side, left of the tail-to-head direction) at point j. */
@@ -27,12 +47,23 @@ function rings(pts: Seg[], s: number, w: number): { bands: Prim[]; warts: Prim[]
     const p = pts[j] as Seg;
     const [nx, ny] = normal(pts, j);
     const h = p[2] * 0.94;
-    bands.push(sub(ca('second', r(p[0] + nx * h), r(p[1] + ny * h), r(p[0] - nx * h), r(p[1] - ny * h), w, w), 0.4));
+    bands.push(
+      sub(ca('second', r(p[0] + nx * h), r(p[1] + ny * h), r(p[0] - nx * h), r(p[1] - ny * h), w, w), 0.4),
+    );
     const wx = p[0] + nx * p[2] * 0.95;
     const wy = p[1] + ny * p[2] * 0.95;
     const k = 0.7 + 0.3 * Math.sin((Math.PI * j) / (pts.length - 1));
     warts.push(
-      sub(tuft('accent', [r(wx), r(wy)], [r(wx + nx * s * k - ny * 4), r(wy + ny * s * k + nx * 4)], 3, r(s * 0.8 * k)), 0.4),
+      sub(
+        tuft(
+          'accent',
+          [r(wx), r(wy)],
+          [r(wx + nx * s * k - ny * 4), r(wy + ny * s * k + nx * 4)],
+          3,
+          r(s * 0.8 * k),
+        ),
+        0.4,
+      ),
       sub(ci('extra', r(wx), r(wy), r(6 + s * 0.08)), 0.4),
     );
   }
@@ -41,7 +72,10 @@ function rings(pts: Seg[], s: number, w: number): { bands: Prim[]; warts: Prim[]
 
 /** Stubby gripping prolegs (green, dark-soled) under the rear segments. */
 const prolegs = (xs: number[], y: number, w: number): Prim[] =>
-  xs.flatMap((x) => [ca('base', x, y, x - 3, -w, w, w), sub(el('second', x - 3, -w * 0.5, w * 0.95, w * 0.55), 0.4)]);
+  xs.flatMap((x) => [
+    ca('base', x, y, x - 3, -w, w, w),
+    sub(el('second', x - 3, -w * 0.5, w * 0.95, w * 0.55), 0.4),
+  ]);
 
 /**
  * The caterpillar head capsule: a rounded green capsule behind a near-black collar band, with the
