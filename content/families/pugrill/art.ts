@@ -1,19 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  claws,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import { ca, claws, el, form, jointLeg, lf, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'pugrill';
 /** Brick-red chitin, sand-tan joints and fingers, sea-teal gill paddles, deep maroon spines. */
@@ -25,7 +11,6 @@ const palette = {
 };
 const shell = { surface: 'chitin' } as const;
 type XY = [number, number];
-type P3 = [number, number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /**
@@ -86,18 +71,6 @@ function gnathopod(shoulder: XY, elbow: XY, wrist: XY, armR: number, palm: numbe
   ];
 }
 
-/** A small first claw near the mouth: a short arm and a little palm. */
-const smallClaw = (s: XY, e: XY, w: XY, k: number): Prim[] => [
-  ca('second', s[0], s[1], e[0], e[1], r(7 * k), r(6.5 * k)),
-  sub(lf('second', e[0], e[1], w[0], w[1], r(13 * k)), 0.45),
-];
-
-/** Antennae: a long upper pair and a shorter lower pair, each a jointed whip. */
-const antennae = (base: XY, a1: XY[], a2: XY[], k: number): Prim[] => [
-  ...jointLeg('base', [base, ...a1], r(7.5 * k)),
-  ...jointLeg('second', [[base[0] + 4, base[1] + 6], ...a2], r(7 * k)),
-];
-
 /** A short hooked hind leg gripping the stalk: jointed, ending in a maroon hook. */
 const grip = (pts: XY[], rad: number) => jointLeg('base', pts, rad, { hook: 'extra', knees: true });
 
@@ -109,9 +82,9 @@ function stalk(a: XY, b: XY): Prim[] {
   const at = (t: number): XY => [r(a[0] + (b[0] - a[0]) * t), r(a[1] + (b[1] - a[1]) * t)];
   const [p, q] = [at(0.22), at(0.8)];
   return [
-    ca('second', a[0], a[1], b[0], b[1], 6.5, 5),
+    ca('second', a[0], a[1], b[0], b[1], 8, 6),
     sub(lf('second', p[0], p[1], p[0] - 6, p[1] - 22, 11, 3), 0.45),
-    sub(lf('second', q[0], q[1], q[0] + 10, q[1] + 16, 10, -3), 0.45),
+    sub(lf('second', q[0], q[1], q[0] + 12, q[1] - 16, 10, -3), 0.45),
   ];
 }
 
@@ -169,7 +142,7 @@ function shrimp(o: Shrimp) {
         ...beads(o.body, o.w),
         ...o.gills.map(([x, y, sz, rot]) => gill(x, y, sz, rot)),
         ...(o.armour
-          ? spines(back.map(([x, y], i) => [[r(x - 8), r(y - 6)], 22, -150 + i * 18] as [XY, number, number]))
+          ? spines(back.map(([x, y], i) => [[r(x - 8), r(y - 6)], 18, -150 + i * 18] as [XY, number, number]))
           : []),
         el('base', hx, hy, o.hs, r(o.hs * 0.78), -10),
       ),
@@ -234,8 +207,8 @@ const pugrill = shrimp({
   id: 'pugrill',
   cls: 's',
   stalk: [
-    [-80, -46],
-    [70, -7],
+    [-62, -42],
+    [56, -6],
   ],
   body: [
     [-36, -50],
@@ -253,12 +226,12 @@ const pugrill = shrimp({
       [102, -164],
     ],
     [
-      [78, -142],
-      [110, -136],
+      [76, -140],
+      [100, -134],
     ],
   ],
-  near: [[22, -120], [50, -88], [84, -134], 8, 54],
-  far: [[16, -122], [34, -98], [58, -150], 7, 42, 1],
+  near: [[22, -120], [50, -82], [88, -120], 9, 72],
+  far: [[16, -122], [32, -96], [58, -146], 8, 56, 1],
   legsF: [
     [-40, -50],
     [-60, -48],
@@ -277,11 +250,11 @@ const pugrill = shrimp({
     ],
   ],
   gills: [
-    [-18, -80, 12, -20],
-    [-2, -100, 11, -40],
+    [-18, -80, 15, -20],
+    [-2, -100, 14, -40],
   ],
   eyes: 'round',
-  k: 1.1,
+  k: 1.14,
   dx: -4,
   motion: motion('sway', 'strike', 0.5, 0.04),
   hook: 'a squat beaded skeleton shrimp perched on a stalk, a big jack-knife claw tucked up before its face',
@@ -295,8 +268,8 @@ const pugstrike = shrimp({
   id: 'pugstrike',
   cls: 'm',
   stalk: [
-    [-70, -40],
-    [70, -7],
+    [-58, -40],
+    [58, -6],
   ],
   body: [
     [-20, -44],
@@ -311,16 +284,16 @@ const pugstrike = shrimp({
   hs: 17,
   ant: [
     [
-      [44, -218],
-      [82, -226],
+      [44, -212],
+      [84, -216],
     ],
     [
-      [56, -212],
-      [96, -214],
+      [56, -208],
+      [90, -206],
     ],
   ],
-  near: [[8, -186], [52, -164], [88, -222], 9, 60],
-  far: [[2, -190], [-34, -190], [-50, -230], 8, 52, -1],
+  near: [[8, -180], [50, -148], [90, -196], 10, 76],
+  far: [[2, -184], [-36, -180], [-50, -214], 9, 58, -1],
   legsF: [
     [-24, -44],
     [-46, -44],
@@ -339,9 +312,9 @@ const pugstrike = shrimp({
     ],
   ],
   gills: [
-    [-6, -96, 12, -16],
-    [-2, -128, 13, -16],
-    [4, -160, 12, -16],
+    [-6, -96, 16, -16],
+    [-2, -128, 17, -16],
+    [4, -160, 16, -16],
   ],
   eyes: 'keen',
   motion: motion('sway', 'strike', 0.45, 0.04),
@@ -356,61 +329,61 @@ const pugmauler = shrimp({
   id: 'pugmauler',
   cls: 'l',
   stalk: [
-    [-108, -40],
-    [10, -7],
+    [-80, -38],
+    [44, -6],
   ],
   body: [
-    [-84, -42],
-    [-64, -68],
-    [-38, -88],
-    [-10, -104],
-    [18, -116],
-    [38, -124],
+    [-70, -46],
+    [-52, -74],
+    [-28, -94],
+    [0, -108],
+    [26, -118],
+    [44, -124],
   ],
   w: [14, 13, 13, 12, 10],
-  head: [54, -130],
+  head: [60, -130],
   hs: 19,
   ant: [
     [
-      [74, -168],
-      [100, -198],
+      [80, -160],
+      [100, -172],
     ],
     [
-      [86, -150],
-      [118, -158],
+      [92, -146],
+      [114, -146],
     ],
   ],
-  near: [[34, -120], [68, -84], [104, -146], 10, 64],
-  far: [[28, -124], [60, -130], [94, -178], 8, 48, 1],
+  near: [[38, -118], [70, -76], [110, -118], 14, 86],
+  far: [[32, -122], [66, -122], [102, -158], 11, 64, 1],
   legsF: [
-    [-88, -42],
-    [-108, -40],
-    [-100, -15],
+    [-74, -46],
+    [-84, -36],
+    [-78, -20],
   ],
   legsN: [
     [
-      [-82, -40],
-      [-90, -24],
-      [-90, -18],
+      [-68, -44],
+      [-76, -28],
+      [-76, -20],
     ],
     [
-      [-78, -44],
-      [-58, -46],
-      [-52, -28],
+      [-64, -48],
+      [-44, -50],
+      [-38, -30],
     ],
   ],
   gills: [
-    [-42, -80, 13, 30],
-    [-14, -96, 13, 30],
+    [-30, -80, 17, 30],
+    [-2, -94, 17, 30],
   ],
   armour: true,
   eyes: 'stern',
-  dx: -4,
+  dx: -9,
   motion: motion('sway', 'slam', 0.4, 0.04),
   hook: 'massive hinged jack-knife forearms on a spiked, beaded stick body lunging low off its stalk',
 });
 
 export default {
-  provenance: provenance('content/families/pugrill/brief.ts', 'T23d', 3),
+  provenance: provenance('content/families/pugrill/brief.ts', 'T23d', 4),
   arts: [pugrill, pugstrike, pugmauler],
 } satisfies FormArtModule;
