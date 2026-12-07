@@ -59,7 +59,7 @@ function capPlate(cx: number, cy: number, a: number, b: number, rot: number, t: 
       'accent',
       `M${f(-a - 10, -b * 0.1)}C${f(-a - 10, -b - 18)} ${f(a * 0.5, -b - 20)} ${f(a + 4, -b * 0.66)}L${f(a - 6, -b * 0.42)}C${f(a * 0.45, -b + t)} ${f(-a + t, -b + t)} ${f(-a + t * 0.5, -b * 0.05)}Z`,
     ),
-    lw(`M${f(-a * 0.1, -b - 16)}L${f(-a * 0.14, -b + t - 2)}`, 0.6),
+    lw(`M${f(-a * 0.1, -b)}L${f(-a * 0.14, -b + t - 2)}`, 0.6),
   ];
   const rv: [number, number][] = [
     [-a * 0.8, -b * 0.7],
