@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
     'Air/Normal: a plain white gull whose air cue is in the swept crescent wings. The fjord branch trades the wind for the turf: a squat, flat-bottomed ground gull (terra) with circled seer eyes (psychic).',
   palette: {
     base: '#F2F5F8',
-    second: '#9DB4C8',
+    second: '#4F5E70',
     accent: '#F2C230',
     extra: 'branch: #2A3242 (line), #5A3F8E (Lomhollow)',
   },
@@ -29,12 +29,13 @@ export const brief: FamilyBrief = {
   shapeCues: {
     air: 'long swept crescent wings with fanned ink-tipped primaries',
     normal: 'a plain round white gull body, soft wedges of tail',
-    terra: 'a squat flat-bottomed mound of a body on short digging claws, an umber turf-coloured back',
+    terra:
+      'a squat flat-bottomed mound of a body on short digging claws, soil caked up the belly and a turf-dulled slate back',
     psychic: 'concentric circle eye-rings and a round forehead mark, a still, symmetric stare',
   },
   hook: 'ink-dipped crescent wingtips that cross past the tail, longer and more swept each stage',
   anchors: [
-    'snow-white head and chest with a sky-grey mantle',
+    'snow-white head and belly under a dark slate back and wings',
     'a slim lemon-yellow bill',
     'short legs on webbed feet (ink on the wind line)',
   ],
@@ -48,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'normal'],
       change:
-        'base: a downy round chick mid-skip on one black foot, a crown tuft, an ink ear spot and stubby ink-tipped wings',
+        'base: a downy round chick hunkered low on two black feet, head drawn into its shoulders, a crown tuft, an ink ear spot, a dark slate back and stubby ink-tipped wings',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -83,7 +84,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'psychic'],
       change:
-        'settles low into a flat-bottomed ground gull, still white with a turf-stained grey mantle, soil caked up its belly and digging claws; its wingtips and a swept-back crest darken to violet ink and violet circles ring its seer eyes',
+        'settles low into a flat-bottomed ground gull, still white with a turf-dulled slate back, soil caked up its belly and digging claws; its wingtips and a swept-back crest darken to violet ink and violet circles ring its seer eyes',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
       branchNote:
         'Fjord only: a Lomgale that rests in a turf burrow on the puffin isles at night grows into Lomhollow.',

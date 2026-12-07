@@ -144,7 +144,7 @@ const halnip = form({
         11,
       ),
     ),
-    px('clawF', 'armF', 2, shell, ...chela('second', [44, -60], [62, -70], [78, -86], 22, -40)),
+    px('clawF', 'armF', 2, shell, ...chela('second', [44, -58], [64, -50], [82, -58], 22, -22)),
     ...carapace(
       74,
       50,
@@ -199,7 +199,7 @@ const halnip = form({
   mouth: [70, -54],
   center: [0, -70],
   k: 0.92,
-  dx: 2,
+  dx: -10,
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'three thick white salt crystals growing out of a low, wide coral-rose crab carapace',

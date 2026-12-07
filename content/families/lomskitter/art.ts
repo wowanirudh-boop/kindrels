@@ -23,10 +23,10 @@ import {
 
 type XY = [number, number];
 const family = 'lomskitter';
-/** Snow-white body, sky-grey mantle, lemon bill, ink wingtips and legs. */
-const palette = { base: '#F2F5F8', second: '#9DB4C8', accent: '#F2C230', extra: '#2A3242' };
-/** Lomhollow keeps the white-and-grey gull: a turf-stained grey mantle and violet-ink wingtips. */
-const burrow = { base: '#F2F5F8', second: '#A09A94', accent: '#F2C230', extra: '#463A5E' };
+/** Snow-white head and belly, a dark slate back and wings, lemon bill, ink wingtips and legs. */
+const palette = { base: '#F2F5F8', second: '#4F5E70', accent: '#F2C230', extra: '#2A3242' };
+/** Lomhollow keeps the white gull with the dark slate back, turf-dulled; violet-ink wingtips. */
+const burrow = { base: '#F2F5F8', second: '#5A5E66', accent: '#F2C230', extra: '#463A5E' };
 const down = { surface: 'fur' } as const;
 const r1 = (v: number) => Math.round(v);
 const P = (...v: number[]): XY[] => v.flatMap((x, i): XY[] => (i % 2 ? [] : [[x, v[i + 1] as number]]));
@@ -106,6 +106,7 @@ function crescent(
   return out;
 }
 
+/** Lomskitter: a downy chick hunkered low against the wind, head drawn into its shoulders. */
 const lomskitter = form({
   id: 'lomskitter',
   family,
@@ -114,8 +115,8 @@ const lomskitter = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg(-16, -40, -18, 30)),
-    pc('tail', 'tail1', 1, ...feathers('base', [-62, -84], 172, 198, 3, 40, 18)),
+    pc('legsF', 'legFF', 1, ca('extra', -20, -30, -22, -8, 8, 6.5), ...foot(-28, -6, 28)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-84, -62], 168, 194, 3, 36, 18)),
     px(
       'body',
       'body',
@@ -123,45 +124,43 @@ const lomskitter = form({
       down,
       pa(
         'base',
-        'M4 -170C54 -168 82 -128 78 -88C74 -46 40 -22 -2 -22C-50 -22 -84 -52 -84 -94C-84 -138 -48 -172 4 -170Z',
+        'M0 -132C52 -132 84 -102 82 -70C80 -36 50 -16 0 -16C-54 -16 -100 -34 -100 -70C-100 -106 -56 -132 0 -132Z',
       ),
-      mk(el('second', -30, -128, 58, 34, -18)),
-      lw('M-40 -46Q-30 -38 -18 -46', 0.6),
-      lw('M-8 -40Q2 -32 14 -40', 0.6),
-      lw('M22 -50Q32 -44 40 -54', 0.6),
+      mk(el('second', -26, -96, 74, 34, -6)),
+      lw('M-44 -30Q-34 -22 -22 -30', 0.6),
+      lw('M-4 -26Q6 -18 18 -26', 0.6),
     ),
-    px('tips', 'wingN', 3, { ...down, role: 'hook' }, ...folded([-6, -126], [-120, -128], 42)),
-    pc('legs', 'legFN', 3, ca('extra', 14, -40, 40, -30, 7, 6), ...foot(38, -30, 28)),
+    px('tips', 'wingN', 3, { ...down, role: 'hook' }, ...folded([-4, -92], [-122, -84], 40)),
+    pc('legs', 'legFN', 3, ca('extra', 22, -30, 26, -8, 8, 6.5), ...foot(20, -6, 30)),
     px(
       'head',
       'head',
       4,
       down,
-      ci('base', 42, -156, 46),
-      earSpot(26, -150, 10),
-      sub(tuft('base', [36, -196], [24, -226], 3, 28), 0.5),
-      sub(tuft('base', [70, -128], [82, -110], 3, 20), 0.5),
-      lw('M12 -118Q30 -110 50 -114', 0.6),
+      ci('base', 58, -112, 42),
+      earSpot(40, -108, 10),
+      sub(tuft('base', [52, -148], [42, -170], 3, 24), 0.5),
+      sub(tuft('base', [84, -86], [96, -70], 3, 18), 0.5),
     ),
-    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(80, -150, 36, 9)),
+    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(94, -106, 32, 9)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [52, -164],
-      [72, -166],
+      [66, -120],
+      [86, -122],
     ],
     size: 26,
     iris: 'extra',
   },
-  head: [42, -156],
-  mouth: [112, -146],
-  center: [-4, -96],
+  head: [58, -112],
+  mouth: [124, -102],
+  center: [-8, -72],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'stubby ink-dipped wingtips crossing past the tail',
-  k: 0.98,
-  dx: 10,
+  k: 0.92,
+  dx: -6,
 });
 
 const lomgale = form({
