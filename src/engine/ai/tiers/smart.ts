@@ -3,8 +3,9 @@
  * switches, Rest; items when low) against the single most likely foe action. The payoff
  * covers the KO race (Speed and priority order, faint chances), safe setup (setup is worth
  * less when the user is low), statuses, switching to resist and stamina budgeting. Calls are
- * rule-based on top: Withdraw carries a switch, then Recover, Rally and Focus. Withdraw, Rally
- * and Focus are skipped once they would exceed `PAYOFF.CALL_RATE_TARGET` of the turns (T25).
+ * rule-based on top: Withdraw carries a switch, then Coordinate when the allies' moves make a
+ * cooperative combo (T25b), then Recover, Rally and Focus. Withdraw, Coordinate, Rally and Focus
+ * are skipped once they would exceed `PAYOFF.CALL_RATE_TARGET` of the turns (T25).
  */
 import type { BattleAction, SlotIndex, TurnCommand, TurnRequest } from '../../../contracts/battle';
 import { WITHDRAW_KIND } from '../../battle/features';
@@ -12,6 +13,7 @@ import {
   bestIncomingMove,
   type Call,
   type Ctx,
+  coopCommand,
   findCall,
   ownOptions,
   PAYOFF,
@@ -54,6 +56,7 @@ export function smartTurn(ctx: Ctx, req: TurnRequest): TurnCommand {
   const call = ruleCall(ctx, actions);
   if (call) {
     cmd.call = call.call;
+    if (call.actions) cmd.actions = call.actions;
     const r = call.replace;
     if (r && 'slot' in r && r.slot !== undefined)
       cmd.actions = actions.map((a) => ('slot' in a && a.slot === r.slot ? r : a));
@@ -65,6 +68,8 @@ interface RuleCall {
   call: Call;
   /** Withdraw: the action the incoming Kindrel takes in place of the switch. */
   replace?: BattleAction & { slot: SlotIndex };
+  /** Coordinate: the actions re-aimed for the cooperative combo. */
+  actions?: BattleAction[];
 }
 
 /** The Call rules of tier 2 (one Call per turn, the first rule that fires). */
@@ -92,6 +97,12 @@ export function ruleCall(ctx: Ctx, actions: readonly BattleAction[]): RuleCall |
         },
         replace: move,
       };
+  }
+  // Coordinate when the allies' two moves make a cooperative combo (GDD v0.59).
+  const coordinate = habit('coordinate');
+  if (coordinate && !repeated) {
+    const coop = coopCommand(ctx, { actions: [...actions] }, coordinate.id);
+    if (coop?.call) return { call: coop.call, actions: coop.actions };
   }
   for (const a of actions) {
     if (!('slot' in a) || a.slot === undefined || a.kind === 'switch') continue;

@@ -58,6 +58,15 @@ export function tallyOf<K>(m: Map<K, Tally>, key: K): Tally {
 export const outcome = (r: BattleResult, side: SideId): 'win' | 'loss' | 'draw' =>
   r.winner === 'draw' ? 'draw' : r.winner === side ? 'win' : 'loss';
 
+/**
+ * Feature options applied to every battle of a run (T25b), e.g. `{ comboCap: 2 }` to measure an
+ * owner rule before it is wired into the game. Set by `run.mjs --features`; empty by default.
+ */
+let runFeatures: BattleFeatureOptions = {};
+export function setRunFeatures(f: BattleFeatureOptions): void {
+  runFeatures = { ...f };
+}
+
 /** One battle; null (and an error recorded) when it throws. */
 export function play(
   setup: BattleSetup,
@@ -68,7 +77,7 @@ export function play(
   try {
     return simulateBattle(setup, agents, BALANCE_DATA, {
       createRng,
-      features: { items: ITEM_DEFS, ...features },
+      features: { items: ITEM_DEFS, ...runFeatures, ...features },
     });
   } catch (e) {
     errors.push(`${setup.seed}: ${e instanceof Error ? e.message : String(e)}`);
@@ -186,6 +195,8 @@ export interface TeamRun {
   byType: Map<string, Tally>;
   meanTurns: number;
   turnLimit: number;
+  /** Wins per side (a draw counts half to each). */
+  sideWins: [number, number];
   errors: string[];
 }
 
@@ -211,6 +222,7 @@ export function teamBattles(o: TeamOptions): TeamRun {
     byType: new Map(),
     meanTurns: 0,
     turnLimit: 0,
+    sideWins: [0, 0],
     errors: [],
   };
   let turns = 0;
@@ -245,6 +257,7 @@ export function teamBattles(o: TeamOptions): TeamRun {
     const rosters: [BattleKindrel[], BattleKindrel[]] = [a, b];
     for (const side of [0, 1] as const) {
       const res = outcome(r, side);
+      out.sideWins[side] += res === 'win' ? 1 : res === 'draw' ? 0.5 : 0;
       for (const k of rosters[side]) {
         for (const t of k.types) tallyOf(out.byType, t).add(res);
         for (const m of k.moves) moveStat(out.moves, m.moveId).carried++;
@@ -460,7 +473,7 @@ export function comboArm(arm: ComboArm, tier: AiTier, battles: number, seed: num
 
 export interface CoopRun {
   tier: AiTier;
-  /** The tested side calls Coordinate whenever both its Kindrels attack the same foe and it has the CP. */
+  /** The tested side calls Coordinate whenever its Kindrels make a recipe or attack one foe, and it has the CP. */
   force: boolean;
   /** Partners split only attack-and-attack recipes. */
   attackPairsOnly: boolean;
@@ -541,9 +554,19 @@ export function coordinateArm(
 
 const COORDINATE = 'coordinate' as CallId;
 
+/** True when two moves make a catalog recipe in either order (GDD v0.59). */
+export function recipePair(a: MoveId, b: MoveId): boolean {
+  return RECIPES.some(
+    (r) =>
+      (r.components[0] === a && r.components[1] === b) || (r.components[0] === b && r.components[1] === a),
+  );
+}
+
 /**
- * The agent's command plus Coordinate whenever both its Kindrels attack the same foe, the
- * side has the CP and no other Call: a measurement device for the cooperative bonus, not an AI.
+ * The agent's command plus Coordinate whenever the side has the CP and no other Call, and its
+ * two Kindrels either make a catalog recipe (either order, a support move included; a
+ * self-target support is aimed at the ally, GDD v0.59) or both attack the same foe: a
+ * measurement device for the cooperative bonus, not an AI.
  */
 export function coordinating(inner: BattleAgent): BattleAgent {
   return {
@@ -552,11 +575,25 @@ export function coordinating(inner: BattleAgent): BattleAgent {
       const cmd = inner.chooseTurn(view, req, rng);
       const def = CONTENT.calls.get(COORDINATE);
       if (cmd.call || !def || !view.own.callIds.includes(COORDINATE) || view.own.cp < def.cpCost) return cmd;
-      const hits = cmd.actions.filter((a) => a.kind === 'move' && a.target?.side !== view.side);
-      const [x, y] = hits;
-      if (hits.length !== 2 || !x || !y || x.kind !== 'move' || y.kind !== 'move') return cmd;
-      if (!x.target || !y.target || x.target.slot !== y.target.slot) return cmd;
-      return { ...cmd, call: { callId: COORDINATE, target: { side: view.side, slot: x.slot } } };
+      const moves = cmd.actions.filter((a) => a.kind === 'move');
+      const [x, y] = moves;
+      if (moves.length !== 2 || !x || !y || x.kind !== 'move' || y.kind !== 'move' || x.slot === y.slot)
+        return cmd;
+      if (recipePair(x.moveId, y.moveId)) {
+        const actions = cmd.actions.map((a) => {
+          if (a.kind !== 'move') return a;
+          const m = CONTENT.moves.get(a.moveId);
+          const ally = a === x ? y : x;
+          return m?.category === 'status' && m.target === 'self'
+            ? { ...a, target: { side: view.side, slot: ally.slot } }
+            : a;
+        });
+        return { ...cmd, actions, call: { callId: COORDINATE } };
+      }
+      if (x.target?.side === view.side || !x.target || !y.target || x.target.slot !== y.target.slot)
+        return cmd;
+      if (y.target.side === view.side) return cmd;
+      return { ...cmd, call: { callId: COORDINATE } };
     },
     chooseReplacements: (view, req, rng) => inner.chooseReplacements(view, req, rng),
     ...(inner.observe

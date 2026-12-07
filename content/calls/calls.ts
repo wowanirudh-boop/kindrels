@@ -38,7 +38,7 @@ export const CALLS = defineContent('call', PROVENANCE, [
   call('withdraw', 'Withdraw', 1, 'self', BOTH, [{ kind: 'waiveSwitchCost' }]),
   // Doubles or co-op only: the allies' moves form a known cooperative combo, else the second
   // hit on the same target gets +15%.
-  call('coordinate', 'Coordinate', 3, 'ownSide', ['doubles'], [{ kind: 'coordinate', fallbackMul: 1.15 }]),
+  call('coordinate', 'Coordinate', 2, 'ownSide', ['doubles'], [{ kind: 'coordinate', fallbackMul: 1.15 }]),
   // An ally takes −30% damage this turn.
   call('brace', 'Brace', 2, 'selfOrAlly', BOTH, [{ kind: 'damageTakenMul', mul: 0.7 }]),
   // A foe's move this turn costs +20 stamina; a charging move loses its charge.

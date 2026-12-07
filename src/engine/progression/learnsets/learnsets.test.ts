@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import type { FormDef } from '../../../contracts/form';
 import { moveId, TYPE_IDS, type TypeId } from '../../../contracts/ids';
+import type { MoveDef } from '../../../contracts/move';
 import { LEARN_LEVELS } from '../bands/learnLevels';
 import { LOADOUT_SLOTS } from '../library/loadout';
 import { fxCatalog, fxForm, fxKindrel } from './catalog.fixture';
 import { chooseCoverageTypes, generatePlan, layPlan } from './generate';
 import { learnsetInvariantIssues } from './invariants';
-import { levelMovesetFor, makeLevelMoveset } from './levelMoveset';
+import {
+  attackRankValue,
+  attackStatFit,
+  levelMovesetFor,
+  makeLevelMoveset,
+  npcStatusUse,
+} from './levelMoveset';
 import { learnTierAt, tierWindow } from './tiers';
 
 const catalog = fxCatalog();
@@ -151,5 +158,161 @@ describe('NPC movesets', () => {
     );
     expect(lm(full.id, 300, 0)).toHaveLength(4);
     expect(fxKindrel(full, {}).formId).toBe(full.id);
+  });
+});
+
+describe('NPC moveset ranking by the matching attacking stat (balance P1)', () => {
+  const base = catalog.get(moveId('rock-attack-3')) as MoveDef;
+  const special: MoveDef = {
+    ...base,
+    requires: [],
+    id: moveId('fx-special-rock'),
+    category: 'special',
+    power: 90,
+    accuracy: 100,
+  };
+  const physical: MoveDef = {
+    ...base,
+    requires: [],
+    id: moveId('fx-physical-rock'),
+    category: 'physical',
+    power: 85,
+    accuracy: 100,
+  };
+  const moves = new Map<string, MoveDef>([
+    [special.id, special],
+    [physical.id, physical],
+  ]);
+  const rockForm = (atk: number, spa: number): FormDef => ({
+    ...fxForm('fx-fossil', ['rock']),
+    base: { hp: 70, atk, def: 90, spa, spd: 70, spe: 40 },
+    learnset: [
+      { level: 1, moveId: physical.id },
+      { level: 1, moveId: special.id },
+    ],
+  });
+
+  it('scales an attack by the matching stat over the higher one', () => {
+    const f = rockForm(93, 62);
+    expect(attackStatFit(f, 'physical')).toBe(1);
+    expect(attackStatFit(f, 'special')).toBeCloseTo(62 / 93);
+    expect(attackStatFit(f, 'status')).toBe(1);
+    expect(attackRankValue(f, physical)).toBeCloseTo(85 * 1.5);
+    expect(attackRankValue(f, special)).toBeCloseTo(90 * 1.5 * (62 / 93));
+  });
+
+  it('gives a physical form the physical own-type attack over a slightly stronger special one', () => {
+    // The fossiclast case from the T25 report (atk 93, spa 62): crag-crash over crystal-ray.
+    expect(levelMovesetFor(rockForm(93, 62), 50, 0, moves)[0]).toBe(physical.id);
+    expect(levelMovesetFor(rockForm(62, 93), 50, 0, moves)[0]).toBe(special.id);
+    // Equal stats: plain power decides, as before.
+    expect(levelMovesetFor(rockForm(80, 80), 50, 0, moves)[0]).toBe(special.id);
+  });
+
+  it('is deterministic and keeps the later-learned move among equal ranks', () => {
+    const twin: MoveDef = { ...physical, id: moveId('fx-physical-rock-2') };
+    const m2 = new Map(moves).set(twin.id, twin);
+    const f = {
+      ...rockForm(93, 62),
+      learnset: [...rockForm(93, 62).learnset, { level: 2, moveId: twin.id }],
+    };
+    const a = levelMovesetFor(f, 50, 0, m2);
+    expect(a[0]).toBe(twin.id);
+    expect(levelMovesetFor(f, 50, 0, m2)).toEqual(a);
+  });
+});
+
+describe('NPC status slot prefers a move the AI uses (balance P4)', () => {
+  const base = catalog.get(moveId('rock-attack-3')) as MoveDef;
+  const attack = (id: string, type: MoveDef['type']): MoveDef => ({
+    ...base,
+    requires: [],
+    id: moveId(id),
+    type,
+    category: 'physical',
+    power: 80,
+    accuracy: 100,
+  });
+  const status = (id: string, effects: MoveDef['effects'], target: MoveDef['target'] = 'self'): MoveDef => ({
+    ...base,
+    requires: [],
+    id: moveId(id),
+    category: 'status',
+    power: 0,
+    accuracy: null,
+    target,
+    effects,
+  });
+  const terrainMove = status('fx-terrain', [{ kind: 'terrain', terrain: 'charged' }], 'field');
+  const guardUp = status('fx-guard-up', [
+    { kind: 'stages', stat: 'def', by: 1, self: true },
+    { kind: 'stages', stat: 'spd', by: 1, self: true },
+  ]);
+  const atkUp = status('fx-atk-up', [{ kind: 'stages', stat: 'atk', by: 2, self: true }]);
+  const spaUp = status('fx-spa-up', [{ kind: 'stages', stat: 'spa', by: 2, self: true }]);
+  const mend = status('fx-mend', [{ kind: 'heal', num: 1, den: 2 }]);
+  const sunny = status('fx-sun', [{ kind: 'weather', weather: 'sun' }], 'field');
+  const wardUp = status('fx-ward', [{ kind: 'sideCondition', condition: 'ward', side: 'own' }], 'ownSide');
+  const form = (types: FormDef['types'], atk = 95, spa = 60): FormDef => ({
+    ...fxForm('fx-status', types),
+    base: { hp: 70, atk, def: 70, spa, spd: 70, spe: 70 },
+  });
+
+  it('rates status moves by how often the AI uses them', () => {
+    const f = form(['fire']);
+    expect(npcStatusUse(f, mend)).toBe(2);
+    expect(npcStatusUse(f, atkUp)).toBe(1);
+    expect(npcStatusUse(f, spaUp)).toBe(0);
+    expect(npcStatusUse(form(['fire'], 60, 95), spaUp)).toBe(1);
+    expect(npcStatusUse(f, wardUp)).toBe(1);
+    expect(npcStatusUse(f, sunny)).toBe(1);
+    expect(npcStatusUse(form(['rock']), sunny)).toBe(0);
+    expect(npcStatusUse(f, terrainMove)).toBe(0);
+    expect(npcStatusUse(f, guardUp)).toBe(0);
+  });
+
+  const atks = [
+    attack('fx-a-rock', 'rock'),
+    attack('fx-a-fire', 'fire'),
+    attack('fx-a-water', 'water'),
+    attack('fx-a-air', 'air'),
+  ];
+  const setOf = (f: FormDef, extra: MoveDef[]) => {
+    const all = [...atks, ...extra];
+    const moves = new Map<string, MoveDef>(all.map((m) => [m.id, m]));
+    const withMoves = { ...f, learnset: all.map((m, i) => ({ level: 1 + i, moveId: m.id })) };
+    return levelMovesetFor(withMoves, 50, 0, moves, { moves: 4, combos: 0 });
+  };
+
+  it('gives the slot of a status move the AI never uses to another attack', () => {
+    const set = setOf(form(['rock']), [terrainMove, guardUp]);
+    expect(set).toHaveLength(4);
+    expect(set).not.toContain(terrainMove.id);
+    expect(set).not.toContain(guardUp.id);
+  });
+
+  it('keeps the latest-learned usable status move, skipping a later one the AI never uses', () => {
+    const set = setOf(form(['rock']), [mend, atkUp, terrainMove]);
+    expect(set).toContain(atkUp.id);
+    expect(set).not.toContain(mend.id);
+    expect(set).not.toContain(terrainMove.id);
+    expect(set.filter((id) => id.startsWith('fx-a-'))).toHaveLength(3);
+  });
+
+  it('still fills an empty slot with an unused status move when attacks run out', () => {
+    const f = form(['rock']);
+    const a0 = atks[0] as MoveDef;
+    const moves = new Map<string, MoveDef>([
+      [a0.id, a0],
+      [terrainMove.id, terrainMove],
+    ]);
+    const withMoves = {
+      ...f,
+      learnset: [
+        { level: 1, moveId: a0.id },
+        { level: 2, moveId: terrainMove.id },
+      ],
+    };
+    expect(levelMovesetFor(withMoves, 50, 0, moves)).toEqual([a0.id, terrainMove.id]);
   });
 });

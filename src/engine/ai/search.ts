@@ -33,6 +33,7 @@ import {
 } from '../battle/core';
 import type { EffectRegistry } from '../battle/effects/registry';
 import { COOP_COMBO_POWER_MUL, comboCost, WITHDRAW_KIND } from '../battle/features';
+import { FOLLOWING_WIND_SPEED_MUL, isBattleWeather, isTerrainId, WEATHER_TO_FIELD } from '../battle/field';
 import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed } from '../battle/view';
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
@@ -66,6 +67,15 @@ export const PAYOFF = Object.freeze({
   CALL_RATE_TARGET: 0.2,
   /** Payoff per unit of Call rate above the target, divided by the profile's Call-use weight. */
   CALL_OVERUSE: 600,
+  /**
+   * Lasting status effects (T25b, balance proposal P4): own stat raises, weather, terrain and
+   * own side conditions are worth their forecast change in the user's best hit on the foe and
+   * the foe's best hit on the user, counted for this many future turns. The one-turn payoff
+   * alone cannot see a benefit that starts next turn, so the AI never set up.
+   */
+  SETUP_HORIZON: 1.5,
+  /** Worth per horizon turn of making the user faster than the foe it was slower than. */
+  SPEED_FLIP: 6,
 });
 
 /** The decision context: one per decision. */
@@ -281,15 +291,140 @@ const STATUS_VALUE: Record<string, number> = {
 };
 const VOLATILE_VALUE: Record<string, number> = { confused: 7, bound: 4, provoked: 5, drawFire: 3 };
 
+const STAGE_CAP = 6;
+
+/**
+ * The view after a status move's lasting effects (own stat raises, weather, terrain, own side
+ * conditions), or null when it has none that change anything. Chance effects are left out.
+ */
+export function lastingView(ctx: Ctx, v: SideView, user: Fighter, m: MoveDef): SideView | null {
+  if (m.category !== 'status' || !user.own) return null;
+  let out = v;
+  let changed = false;
+  for (const e of m.effects) {
+    if (((e.chance as number | undefined) ?? 100) < 100) continue;
+    const self = e.self === true || m.target === 'self';
+    if (e.kind === 'stages' && self && (e.by as number) > 0) {
+      const stat = e.stat as string;
+      out = patchOwn(out, user.ref.slot, (o) => {
+        const cur = (o.stages as Record<string, number | undefined>)[stat] ?? 0;
+        const next = Math.min(STAGE_CAP, cur + (e.by as number));
+        if (next !== cur) changed = true;
+        return { ...o, stages: { ...o.stages, [stat]: next } };
+      });
+    } else if (e.kind === 'terrain' && isTerrainId(e.terrain) && out.field.terrain !== e.terrain) {
+      out = { ...out, field: { ...out.field, terrain: e.terrain } };
+      changed = true;
+    } else if (e.kind === 'weather' && isBattleWeather(e.weather)) {
+      const w = WEATHER_TO_FIELD[e.weather];
+      if (out.field.weather !== w) {
+        out = { ...out, field: { ...out.field, weather: w } };
+        changed = true;
+      }
+    } else if (e.kind === 'sideCondition' && e.side === 'own') {
+      const c = e.condition as string;
+      const conds = out.field.sideConditions[ctx.me];
+      if (conds[c] === undefined) {
+        const sc = out.field.sideConditions.slice() as SideView['field']['sideConditions'];
+        sc[ctx.me] = { ...conds, [c]: 1 };
+        out = { ...out, field: { ...out.field, sideConditions: sc } };
+        changed = true;
+      }
+    }
+  }
+  return changed ? out : null;
+}
+
+/** The best expected hit, in per cent of the target's maximum HP, of `from`'s moves on `to`. */
+function bestHitPct(ctx: Ctx, v: SideView, from: SlotRef, to: SlotRef, moves: readonly string[]): number {
+  const target = fighterAt(v, to, ctx.beliefs.priors);
+  if (!target || target.maxHp <= 0) return 0;
+  let best = 0;
+  for (const id of moves) {
+    const m = ctx.data.moves.get(id as MoveDef['id']);
+    if (!m || m.category === 'status') continue;
+    best = Math.max(best, expectedDamage(v, from, m.id, to, ctx.data, ctx.beliefs.priors));
+  }
+  return (best * 100) / target.maxHp;
+}
+
+function speedWith(v: SideView, f: Fighter, side: SideId): number {
+  const wind = v.field.sideConditions[side]?.followingWind !== undefined;
+  return viewSpeed(f) * (wind ? FOLLOWING_WIND_SPEED_MUL : 1);
+}
+
+/**
+ * The future worth of a status move's lasting effects (see `PAYOFF.SETUP_HORIZON`), before the
+ * profile and safety weights: the gain in the user's best hit on `target`, the fall in the
+ * target's best hit on the user (which can be negative when the field helps the foe), and a
+ * speed flip. `after` is `lastingView`'s result.
+ */
+export function lastingWorth(ctx: Ctx, v: SideView, after: SideView, user: Fighter, target: Fighter): number {
+  const ownMoves = user.moves.map((x) => x.moveId as string);
+  const foeMoves = ctx.beliefs.foeMoves(target.view) as readonly string[];
+  const userAfter = fighterAt(after, user.ref, ctx.beliefs.priors) as Fighter;
+  const offence =
+    bestHitPct(ctx, after, user.ref, target.ref, ownMoves) -
+    bestHitPct(ctx, v, user.ref, target.ref, ownMoves);
+  const defence =
+    bestHitPct(ctx, v, target.ref, user.ref, foeMoves) -
+    bestHitPct(ctx, after, target.ref, user.ref, foeMoves);
+  const foeSpeed = speedWith(v, target, ctx.foe);
+  const flip =
+    speedWith(v, user, ctx.me) <= foeSpeed && speedWith(after, userAfter, ctx.me) > foeSpeed
+      ? PAYOFF.SPEED_FLIP
+      : 0;
+  return PAYOFF.SETUP_HORIZON * (offence + defence + flip);
+}
+
+/**
+ * `lastingWorth` memoised per view: the search scores the same status move from the same view
+ * many times in one decision (once per predicted foe command). Views are never mutated, so a
+ * weak map keyed by the view object is safe; the cached value depends only on the view, the
+ * move, the slots and the agent's beliefs.
+ */
+const LASTING_CACHE = new WeakMap<SideView, WeakMap<Beliefs, Map<string, number>>>();
+
+function cachedLastingWorth(
+  ctx: Ctx,
+  v: SideView,
+  after: SideView,
+  user: Fighter,
+  target: Fighter,
+  m: MoveDef,
+): number {
+  let byBeliefs = LASTING_CACHE.get(v);
+  if (!byBeliefs) {
+    byBeliefs = new WeakMap();
+    LASTING_CACHE.set(v, byBeliefs);
+  }
+  let map = byBeliefs.get(ctx.beliefs);
+  if (!map) {
+    map = new Map();
+    byBeliefs.set(ctx.beliefs, map);
+  }
+  const key = `${m.id}|${user.ref.side}:${user.ref.slot}|${target.ref.side}:${target.ref.slot}`;
+  let w = map.get(key);
+  if (w === undefined) {
+    w = lastingWorth(ctx, v, after, user, target);
+    map.set(key, w);
+  }
+  return w;
+}
+
 /** The value of a move's non-damage effects, from `user` (own) on `target`. */
 function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | null, m: MoveDef): number {
   const p = ctx.profile;
   let total = 0;
   const foeThreat = target ? 1 - target.hp / Math.max(1, target.maxHp) : 0;
   const safety = Math.max(0, Math.min(1, user.hp / Math.max(1, user.maxHp) - 0.25));
+  const after = target ? lastingView(ctx, v, user, m) : null;
+  if (after && target) total += cachedLastingWorth(ctx, v, after, user, target, m) * p.setup * safety;
   for (const e of m.effects) {
     const chance = ((e.chance as number | undefined) ?? 100) / 100;
     const self = e.self === true || m.target === 'self' || m.target === 'selfOrAlly' || m.target === 'ally';
+    // Lasting effects already valued by `lastingWorth` (a status move's certain effects).
+    if (after && chance === 1 && isLasting(e, self)) continue;
     switch (e.kind) {
       case 'stages': {
         const by = e.by as number;
@@ -354,6 +489,15 @@ function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | nul
     }
   }
   return total;
+}
+
+function isLasting(e: EffectSpec, self: boolean): boolean {
+  return (
+    (e.kind === 'stages' && self && (e.by as number) > 0) ||
+    e.kind === 'weather' ||
+    e.kind === 'terrain' ||
+    (e.kind === 'sideCondition' && e.side === 'own')
+  );
 }
 
 function staminaValue(s: number): number {
@@ -449,40 +593,80 @@ function callExtras(ctx: Ctx, effects: readonly EffectSpec[], own: TurnCommand, 
   return bonus;
 }
 
+type MoveAction = Extract<BattleAction, { kind: 'move' }>;
+
+/** True when moves `a` and `b` make a catalog recipe or an owned combo, in either order (GDD v0.59). */
+export function isCoopRecipe(ctx: Ctx, a: string, b: string): boolean {
+  const pair = (c: readonly string[]) => (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a);
+  for (const c of ctx.data.combos.values()) if (pair(c.components)) return true;
+  for (const o of ctx.view.own.active)
+    for (const c of o?.kindrel.combos ?? []) if (pair(c.components)) return true;
+  return false;
+}
+
+/** The two allies' moves this command, if both slots use a move. */
+function allyMoves(own: TurnCommand): [MoveAction, MoveAction] | null {
+  const moves = own.actions.filter((a): a is MoveAction => a.kind === 'move');
+  if (moves.length !== 2 || moves[0]?.slot === moves[1]?.slot) return null;
+  return [moves[0] as MoveAction, moves[1] as MoveAction];
+}
+
 /**
- * Coordinate's worth for a command (T25): when both allies hit the same foe, the second hit is
- * worth ×`COOP_COMBO_POWER_MUL` if the pair is a catalog recipe (either order: the runtime
- * matches the order they resolve in) and ×`fallbackMul` otherwise, so the extra is that share
- * of the smaller expected hit, in per cent of the foe's HP. The forecast cannot see it.
+ * The command with Coordinate for a cooperative combo (GDD v0.59), or null when its two moves
+ * make no recipe: a self-target support component is aimed at the ally, so its effect helps
+ * the partner whose hit completes the recipe.
+ */
+export function coopCommand(ctx: Ctx, cmd: TurnCommand, callId: CallId): TurnCommand | null {
+  const pair = allyMoves(cmd);
+  if (!pair || !isCoopRecipe(ctx, pair[0].moveId, pair[1].moveId)) return null;
+  const actions = cmd.actions.map((a) => {
+    if (a.kind !== 'move') return a;
+    const m = ctx.data.moves.get(a.moveId);
+    const ally = pair[0] === a ? pair[1] : pair[0];
+    return m?.category === 'status' && m.target === 'self'
+      ? { ...a, target: { side: ctx.me, slot: ally.slot } }
+      : a;
+  });
+  return { ...cmd, actions, call: { callId } };
+}
+
+/**
+ * Coordinate's worth for a command (T25; GDD v0.59). A cooperative combo (the allies' moves
+ * make a recipe in either order, a support move first included) adds ×(`COOP_COMBO_POWER_MUL`
+ * − 1) of the attack component's expected hit (the smaller one when both attack). Otherwise,
+ * when both allies hit the same foe, the second hit gets ×`fallbackMul`. In per cent of the
+ * foe's HP, times aggression; the forecast cannot see it.
  */
 function coordinateWorth(ctx: Ctx, own: TurnCommand, e: EffectSpec): number {
-  const hits = own.actions.filter(
-    (a): a is Extract<BattleAction, { kind: 'move' }> => a.kind === 'move' && a.target?.side === ctx.foe,
-  );
-  const [x, y] = hits;
-  if (!x || !y || hits.length !== 2 || x.target?.slot !== y.target?.slot) return 0;
-  const target = x.target as SlotRef;
-  const foe = fighterAt(ctx.view, target, ctx.beliefs.priors);
-  if (!foe || foe.maxHp <= 0) return 0;
-  const dmg = (a: typeof x) =>
-    (expectedDamage(
-      ctx.view,
-      { side: ctx.me, slot: a.slot },
-      a.moveId,
-      target,
-      ctx.data,
-      ctx.beliefs.priors,
-    ) *
-      100) /
-    foe.maxHp;
-  const second = Math.min(dmg(x), dmg(y));
-  const recipe = [...ctx.data.combos.values()].some(
-    (c) =>
-      (c.components[0] === x.moveId && c.components[1] === y.moveId) ||
-      (c.components[0] === y.moveId && c.components[1] === x.moveId),
-  );
-  const mul = recipe ? COOP_COMBO_POWER_MUL : ((e as { fallbackMul?: number }).fallbackMul ?? 1);
-  return second * (mul - 1) * ctx.profile.aggression;
+  const pair = allyMoves(own);
+  if (!pair) return 0;
+  const hitPct = (a: MoveAction): number | null => {
+    const m = ctx.data.moves.get(a.moveId);
+    if (!m || m.category === 'status') return null;
+    const target = a.target && a.target.side === ctx.foe ? a.target : firstFoe(ctx.view, ctx.foe);
+    const foe = target ? fighterAt(ctx.view, target, ctx.beliefs.priors) : null;
+    if (!target || !foe || foe.maxHp <= 0) return null;
+    return (
+      (expectedDamage(
+        ctx.view,
+        { side: ctx.me, slot: a.slot },
+        a.moveId,
+        target,
+        ctx.data,
+        ctx.beliefs.priors,
+      ) *
+        100) /
+      foe.maxHp
+    );
+  };
+  const hits = pair.map(hitPct).filter((h): h is number => h !== null);
+  if (hits.length === 0) return 0;
+  if (isCoopRecipe(ctx, pair[0].moveId, pair[1].moveId))
+    return Math.min(...hits) * (COOP_COMBO_POWER_MUL - 1) * ctx.profile.aggression;
+  const [x, y] = pair;
+  if (hits.length !== 2 || x.target?.side !== ctx.foe || x.target?.slot !== y.target?.slot) return 0;
+  const mul = (e as { fallbackMul?: number }).fallbackMul ?? 1;
+  return Math.min(...hits) * (mul - 1) * ctx.profile.aggression;
 }
 
 /**
@@ -508,6 +692,12 @@ export function callVariants(ctx: Ctx, cmd: TurnCommand): TurnCommand[] {
     if (def?.timing !== 'command' || def.cpCost > ctx.view.own.cp || !def.formats.includes(ctx.view.format))
       continue;
     if (def.effects.some((e) => e.kind === WITHDRAW_KIND)) continue;
+    if (def.effects.some((e) => e.kind === 'coordinate')) {
+      const coop = coopCommand(ctx, cmd, id);
+      if (coop) out.push(coop);
+      else out.push({ ...cmd, call: { callId: id } });
+      continue;
+    }
     if (ownTargets.includes(def.target)) {
       if (acting.length === 0) continue;
       const need = (s: SlotIndex): number => {
