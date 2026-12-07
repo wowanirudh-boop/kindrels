@@ -127,7 +127,7 @@ const twinkcap = form({
       [-2, -76],
       [24, -76],
     ],
-    size: 24,
+    size: 28,
     iris: 'accent',
   },
   head: [0, -76],

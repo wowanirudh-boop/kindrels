@@ -1,0 +1,94 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('twigjab'),
+  version: 1,
+  concept:
+    'A brawling leaf-green mantis whose grasping forelegs end in heavy knobbed clubs, held up in a boxer’s guard. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a long tail snorkel.',
+  inspiration: [
+    'praying mantises (raised thorax, triangular head, folded raptorial forelegs, wing covers)',
+    'smashing mantis shrimp (the club-like heel of the foreleg), set on an insect',
+    'boxers’ high guard and jab',
+    'water scorpions (flat body, breathing siphon, raptorial forelegs, paddling legs)',
+  ],
+  catalog: {
+    kind: 'shared',
+    home: 'iron-capital',
+    tier: 4,
+    regions: ['starwell', 'fjord', 'iron-capital', 'first-wilds'],
+  },
+  habitats: ['Iron Capital rooftop gardens and canal reeds', 'First Wilds tall grass', 'Fjord Isles heath', 'Starwell oasis scrub'],
+  plan: 'mantid',
+  motion: 'sway idle (bobbing on its guard); strike attack',
+  typeLogic:
+    'Bug: a mantis with segmented abdomen, compound eyes and jointed legs. Fighting: it boxes, punching with club-tipped forelegs held up in a guard. The canal branch turns to water and normal: a plain, patient pond ambusher with paddle legs and a snorkel.',
+  palette: { base: '#7DAA48', second: '#EDE6B0', accent: '#D04A35', extra: '#3E5A2A' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    bug: 'segmented banded abdomen, jointed legs with tarsal hooks, big compound eyes, antennae',
+    fighting: 'two big red club fists held up in a boxer’s guard',
+    water: 'flat leaf-shaped body, paddle-shaped legs and a long curved breathing snorkel',
+  },
+  hook: 'red knobbed club fists on the raptorial forelegs, held up in a guard',
+  anchors: [
+    'leaf-green body with cream bands and a cream face',
+    'triangular mantis head with big compound eyes and antennae',
+    'raptorial forelegs ending in red knobs',
+  ],
+  eyes: 'compound eyes with red irises; a cream face with small mandibles',
+  stages: [
+    {
+      formId: formId('twigjab'),
+      name: 'Twigjab',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['bug', 'fighting'],
+      change: 'base: a small upright mantis nymph with a big head, short abdomen and two small red clubs up in a guard',
+      anatomy: ['legs', 'claws', 'jaws', 'hands'],
+    },
+    {
+      formId: formId('twigbrawl'),
+      name: 'Twigbrawl',
+      stage: 2,
+      from: formId('twigjab'),
+      cls: 'm',
+      scale: 1,
+      types: ['bug', 'fighting'],
+      change: 'taller and longer, bigger clubs; adds leaf-veined wing covers over the abdomen',
+      anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
+    },
+    {
+      formId: formId('twigmaul'),
+      name: 'Twigmaul',
+      stage: 3,
+      from: formId('twigbrawl'),
+      cls: 'l',
+      scale: 1,
+      types: ['bug', 'fighting'],
+      change: 'a heavy armoured thorax of shingled plates and huge clubs; the guard drops into a crouch',
+      anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
+    },
+    {
+      formId: formId('twigwader'),
+      name: 'Twigwader',
+      stage: 3,
+      from: formId('twigbrawl'),
+      cls: 'l',
+      scale: 1,
+      types: ['water', 'normal'],
+      change:
+        'a canal water-scorpion form: a flat leaf-shaped body, paddle-shaped middle and hind legs, a long breathing snorkel tail; the forelegs stay raptorial with small red knobs',
+      anatomy: ['legs', 'claws', 'jaws', 'tail'],
+      branchNote: 'Iron Capital only (regional branch): evolves while living in the canal water.',
+    },
+  ],
+  lookAlikeWatch: [
+    'Nearest roster forms: other mantid-plan families (check stage-1 overlap); Glasstorm (upright, long arms) is not an insect.',
+    'Archetypes avoided: a green mantis with scythe blades for arms; a crustacean with boxing claws; a stick insect. Here the forelegs end in round club knobs, never blades or pincers, and there are no boxing gloves.',
+  ],
+  nameNotes: 'Twig + jab; twig + brawl; twig + maul; twig + wader. All share the Twig- prefix.',
+  alternates: ['Twigpunch', 'Knucklemantis', 'Twigsnorkel'],
+  lore: 'Canal workers hear a Twigjab before they see it: a sharp crack in the reeds, and a snail shell split clean in two.',
+};

@@ -3,7 +3,6 @@ import {
   ca,
   claws,
   el,
-  feathers,
   form,
   lf,
   limb,
@@ -29,7 +28,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) => [
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.66,
+    shin: Math.max(13.5, t * 0.7),
     fill: 'base',
     foot: 'sole',
     footLen: t * 2.4,
@@ -43,6 +42,29 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) => [
 /** A triangular back plate. */
 const spike = (x: number, y: number, s: number, lean = -8) =>
   sub(po('extra', x - s, y + 4, x + lean, y - s * 1.3, x + s, y + 4), 0.5);
+
+/** A fan frill: a spined membrane fanning from `c` between angles a0 and a1 (degrees), with rays. */
+function frill(c: XY, r: number, a0: number, a1: number, n: number) {
+  const P = (a: number, rr: number) => {
+    const t = (a * Math.PI) / 180;
+    return `${Math.round(c[0] + Math.cos(t) * rr)} ${Math.round(c[1] + Math.sin(t) * rr)}`;
+  };
+  let d = `M${P(a0, r * 0.35)}`;
+  const rays = [];
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + ((a1 - a0) * i) / n;
+    d += `L${P(a, r)}`;
+    if (i < n) d += `Q${P(a + (a1 - a0) / n / 2, r * 0.62)} ${P(a + (a1 - a0) / n, r)}`;
+    if (i > 0 && i < n) rays.push(lw(`M${P(a, r * 0.3)}L${P(a, r * 0.84)}`, 0.6));
+  }
+  let e = `M${P(a0 + 6, r * 0.3)}`;
+  for (let i = 0; i <= 6; i++) e += `L${P(a0 + 6 + ((a1 - a0 - 12) * i) / 6, r * 0.64)}`;
+  return [
+    pa('base', `${d}L${P(a1, r * 0.35)}Z`),
+    sub(pa('extra', `${e}L${P(a1 - 6, r * 0.3)}Z`), 0.45),
+    ...rays,
+  ];
+}
 
 const tail: [number, number, number][] = [
   [-30, -122, 34],
@@ -122,16 +144,16 @@ const thrasaur = form({
       'crest',
       6,
       { surface: 'matte', role: 'hook' },
-      ...feathers('extra', [72, -172], -196, -92, 5, 64, 26, { shrink: 0.15 }),
-      lf('accent', 80, -186, 40, -240, 16, -6),
-      lf('accent', 68, -178, 14, -206, 15, -5),
+      ...frill([70, -174], 84, -206, -78, 5),
+      lf('accent', 90, -190, 60, -248, 17, -8),
+      lf('accent', 78, -186, 28, -222, 15, -6),
     ),
     px(
       'head',
       'head',
       7,
       {},
-      ca('base', 26, -138, 60, -168, 24, 18),
+      ca('base', 24, -136, 62, -168, 27, 20),
       sub(pa('second', 'M24 -118Q46 -128 62 -150Q72 -150 72 -140Q56 -124 36 -110Z'), 0.45),
       el('base', 94, -174, 40, 21, -8),
       sub(pa('second', 'M74 -164Q100 -156 128 -168Q132 -156 120 -148Q100 -140 76 -150Z'), 0.45),

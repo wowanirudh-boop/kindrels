@@ -114,19 +114,18 @@ const body = (pts: P, seams: string[], fill: 'base' = 'base', spots = 5) =>
 
 /** A faceted granite boulder (an irregular hexagon) with two facet edges meeting at a ridge. */
 const boulder = (x: number, y: number, z: number, rot: number) => {
-  const R = [1, 0.82, 1.05, 0.9, 0.78, 0.95];
-  const pt = (i: number, k = 1) => {
-    const a = ((rot + i * 60 - 90) * Math.PI) / 180;
-    return [r(x + Math.cos(a) * z * (R[i] ?? 1) * k), r(y + Math.sin(a) * z * (R[i] ?? 1) * k * 0.8)];
+  const R = [1.05, 0.7, 0.98, 0.84, 0.66, 1, 0.8];
+  const pt = (i: number) => {
+    const a = ((rot + i * (360 / 7) - 90) * Math.PI) / 180;
+    return [r(x + Math.cos(a) * z * (R[i] ?? 1)), r(y + Math.sin(a) * z * (R[i] ?? 1) * 0.78)];
   };
-  const [rx, ry] = [r(x + z * 0.12), r(y - z * 0.18)];
   const [ax, ay] = pt(0);
-  const [bx, by] = pt(2);
-  const [cx, cy] = pt(4);
+  const [bx, by] = pt(3);
+  const [cx = x, cy = y] = pt(5);
   return [
-    po('base', ...[0, 1, 2, 3, 4, 5].flatMap((i) => pt(i))),
-    lw(`M${ax} ${ay}L${rx} ${ry}L${bx} ${by}`, 0.7),
-    lw(`M${rx} ${ry}L${cx} ${cy}`, 0.7),
+    po('base', ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => pt(i))),
+    lw(`M${ax} ${ay}Q${r(x + z * 0.15)} ${r(y - z * 0.05)} ${bx} ${by}`, 0.7),
+    lw(`M${r(x - z * 0.05)} ${r(y + z * 0.1)}L${r((cx + x) / 2)} ${r((cy + y) / 2)}`, 0.6),
   ];
 };
 

@@ -25,28 +25,17 @@ type P3 = [number, number, number];
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A zigzag spark bolt standing on an antenna tip (`s` scales it). */
-const spark = (x: number, y: number, s: number): Prim =>
-  sub(
-    po(
-      'accent',
-      x - 6 * s,
-      y + 2 * s,
-      x + 3 * s,
-      y - 12 * s,
-      x - 3 * s,
-      y - 13 * s,
-      x + 7 * s,
-      y - 30 * s,
-      x + 14 * s,
-      y - 12 * s,
-      x + 7 * s,
-      y - 11 * s,
-      x + 12 * s,
-      y,
-    ),
-    0.4,
-  );
+/** A jagged spark burst: uneven sharp points around (x, y), radius `r`. */
+const spark = (x: number, y: number, r: number): Prim => {
+  const L = [1, 0.62, 0.92, 0.55, 1, 0.7, 0.85];
+  const d: number[] = [];
+  for (let i = 0; i < 14; i++) {
+    const a = ((-90 + i * (360 / 14) + (i % 4) * 4) * Math.PI) / 180;
+    const rr = i % 2 ? r * 0.36 : r * (L[i / 2] as number);
+    d.push(r1(x + Math.cos(a) * rr), r1(y + Math.sin(a) * rr));
+  }
+  return sub(po('accent', ...d), 0.4);
+};
 /** A forked zigzag spark: a bolt from (x, y) splitting into two tines. */
 const fork = (x: number, y: number, s: number): Prim =>
   sub(
@@ -84,7 +73,13 @@ function body(pts: P3[], from = 1, node = false): Prim[] {
     const rot = r1((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI);
     const step = Math.hypot(b[0] - a[0], b[1] - a[1]) / (i + 1 < pts.length ? 2 : 1);
     out.push(sub(el('base', x, y, r1(step * 0.66), r1(r * 1.08), rot), 0.55));
-    if (node) {
+    if (!node) {
+      const c = Math.cos((rot * Math.PI) / 180);
+      const n = Math.sin((rot * Math.PI) / 180);
+      const P = (u: number, v: number) => `${r1(x + c * u - n * v)} ${r1(y + n * u + c * v)}`;
+      const u = step * 0.5;
+      out.push(lw(`M${P(-u, r * 0.42)}Q${P(0, r * 0.62)} ${P(u, r * 0.42)}`, 0.7));
+    } else {
       const t = ((rot - 90) * Math.PI) / 180;
       out.push(sub(ci('accent', r1(x + Math.cos(t) * r * 0.55), r1(y + Math.sin(t) * r * 0.55), 7), 0.4));
     }
@@ -93,7 +88,7 @@ function body(pts: P3[], from = 1, node = false): Prim[] {
 }
 
 /** Near legs: two-joint cream legs from under a plate to the ground. */
-const legs = (at: [number, number, number][], r = 7): Prim[] =>
+const legs = (at: [number, number, number][], r = 7.3): Prim[] =>
   at.flatMap(([x, y, lean]) =>
     jointLeg(
       'second',
@@ -128,7 +123,7 @@ const head = (x: number, y: number, r: number): Prim[] => [
     0.7,
   ),
 ];
-const antenna = (pts: XY[], r = 7.6): Prim[] => jointLeg('extra', pts, r);
+const antenna = (pts: XY[], r = 7.2): Prim[] => jointLeg('base', pts, r);
 
 const thrumbit = form({
   id: 'thrumbit',
@@ -193,8 +188,8 @@ const thrumbit = form({
         [102, -160],
         [118, -172],
       ]),
-      spark(60, -190, 1.15),
-      spark(120, -172, 1.15),
+      spark(64, -196, 24),
+      spark(124, -178, 24),
     ),
   ],
   eyes: {
@@ -211,7 +206,7 @@ const thrumbit = form({
   motion: mo,
   anatomy: ['legs', 'jaws'],
   hook: 'antennae tipped with cyan zigzag sparks',
-  k: 0.87,
+  k: 0.86,
   dx: 0,
 });
 
@@ -255,9 +250,8 @@ const thrumcoil = form({
       4,
       ...legs(
         [
-          [-70, -14, -4],
-          [-44, -10, 2],
-          [-8, -12, 8],
+          [-60, -12, -2],
+          [-14, -12, 8],
           [24, -16, 8],
           [50, -44, 12],
         ],
@@ -280,8 +274,8 @@ const thrumcoil = form({
         [112, -152],
         [136, -160],
       ]),
-      spark(66, -200, 1.15),
-      spark(140, -156, 1.15),
+      spark(70, -206, 24),
+      spark(144, -162, 24),
     ),
   ],
   eyes: {
@@ -298,8 +292,8 @@ const thrumcoil = form({
   motion: mo,
   anatomy: ['legs', 'jaws'],
   hook: 'coiled like a wire spring, spark-tipped antennae raised',
-  k: 0.86,
-  dx: -10,
+  k: 0.84,
+  dx: -12,
 });
 
 /** Charged back spines: sharp cyan thorns standing on the plates. */
@@ -388,7 +382,7 @@ const thrumline = form({
           [58, -186],
           [68, -210],
         ],
-        8.5,
+        8.4,
       ),
       ...antenna(
         [
@@ -396,7 +390,7 @@ const thrumline = form({
           [114, -174],
           [136, -182],
         ],
-        8.5,
+        8.4,
       ),
       fork(62, -208, 1.4),
       fork(130, -178, 1.4),
