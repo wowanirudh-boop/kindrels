@@ -132,7 +132,7 @@ This is the authoritative working design record for the creature-collecting RPG 
 
 **REQUIREMENT — APPROVED (v0.53):** The top 3 of the 64 entrants are decided by a knockout bracket with a third-place match: the winner, the runner-up and the winner of the third-place match advance to the Elite Four and beyond.
 
-**REQUIREMENT — APPROVED (v0.56): healing in the final stage.** Between the battles of the championship's final stage, the player may heal with items from the bag without limit (supersedes v0.10's "no between-battle recovery" for this stage). Losing any battle in the final stage restarts the whole final stage, as in the v0.51 checkpoints. Equipped moves, talents and roster stay locked within the stage. OPEN: whether the same item healing applies to the Elite Four (High Council) endurance stage; asked of the owner.
+**REQUIREMENT — APPROVED (v0.56): item healing after every trainer battle.** Once any trainer battle ends, the player may heal freely with items from the bag, everywhere, including between the battles of the Elite Four (High Council) stage and of the final stage. This supersedes v0.10's "no between-battle healing" in the endurance stages. Free recovery (without items) is still not given inside an endurance stage, and roster, equipped moves and talents stay locked within it. A loss restarts the current stage only, as in the v0.51 checkpoints.
 
 **REQUIREMENT — APPROVED (v0.56):** The global championship uses a 64-player format (supersedes the 32-invited recommendation).
 
@@ -427,7 +427,7 @@ Working name Lumari was flagged because a previously announced creature game by 
 
 **Register updates (v0.55):** (2) Regions: every region spans all six climates; underground layer approved. (12) Production: title "Kindrels: Eight Horizons", pending formal trademark clearance.
 
-**Register updates (v0.56):** (1) Combat: items in battle capped. (7) Moves and combos: 4 + 2 equipped slots; full-power combos with summed cost, higher priority and pairing limits. (8) Trainers: six classes. (10) Competition: five rivals; item healing between final-stage battles; 64-player global championship; Starfall story, one ending, one or two local factions plus one global faction per standard region; 47 halls. (12) Production: creature art with the MVP's finish, 32 body plans with an 8% cap, pilot review delegated to the assistant; 40 legendaries; one currency with a loss penalty equal to the prize; hosting at the vertical slice.
+**Register updates (v0.56):** (1) Combat: items in battle capped. (7) Moves and combos: 4 + 2 equipped slots; full-power combos with summed cost, higher priority and pairing limits. (8) Trainers: six classes. (10) Competition: five rivals; free item healing after every trainer battle, endurance stages included; 64-player global championship; Starfall story, one ending, one or two local factions plus one global faction per standard region; 47 halls. (12) Production: creature art with the MVP's finish, 32 body plans with an 8% cap, pilot review delegated to the assistant; 40 legendaries; one currency with a loss penalty equal to the prize; hosting at the vertical slice.
 
 **Review status (v0.51):** Review resumed at the owner's request on 7 December 2026 after the MVP review. The v0.48 status below is retained as history.
 
@@ -519,7 +519,7 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-07 | 0.56 | Creature art: MVP finish, about 30 body plans (32 built), 8% plan cap, second pilot; review delegated to the assistant (section 4). | Owner decision |
 | 2026-12-07 | 0.56 | One pose with the foe mirrored; non-creature art follows; paper-and-ink UI with a per-region accent (section 4). | Owner decision |
 | 2026-12-07 | 0.56 | 40 legendaries, captured in endgame rare expeditions (section 4). | Owner decision |
-| 2026-12-07 | 0.56 | Unlimited item healing between final-stage battles; a loss restarts the stage (section 5). Elite Four scope open. | Owner decision |
+| 2026-12-07 | 0.56 | Free item healing after every trainer battle, including inside the Elite Four and final stages; a loss restarts the current stage (section 5). | Owner decision |
 | 2026-12-07 | 0.56 | Global championship: 64-player format (section 5). | Owner decision |
 | 2026-12-07 | 0.56 | Five rivals (section 6); Starfall arc, one ending, factions per region (section 7). | Owner decision |
 | 2026-12-07 | 0.56 | 4 + 2 equipped slots; relearning from the library (section 14). | Owner decision |
@@ -542,4 +542,4 @@ Version 0.54 moves the source of truth to the full game's repository, freezes th
 
 Version 0.55 requires every region to span all six climates, approves the underground layer for every region (section 4), and sets the title "Kindrels: Eight Horizons" (section 26), pending formal trademark clearance.
 
-Version 0.56 records the owner's answers of 7 December 2026, asked one at a time: creature art with the MVP's finish and more body plans (section 4); final-stage item healing and a 64-player global championship (section 5); five rivals (section 6); the Starfall story with one ending and one or two local factions plus one global faction per region (section 7); 4 + 2 equipped slots (section 14); full-power combos with pairing limits (section 15); capped items in battle (section 16); six classes (section 18); one currency with a loss penalty (section 19); 47 halls (section 21); 40 legendaries (section 4); hosting at the vertical slice (section 25). Open: whether final-stage item healing also applies to the Elite Four stage.
+Version 0.56 records the owner's answers of 7 December 2026, asked one at a time: creature art with the MVP's finish and more body plans (section 4); free item healing after every trainer battle and a 64-player global championship (section 5); five rivals (section 6); the Starfall story with one ending and one or two local factions plus one global faction per region (section 7); 4 + 2 equipped slots (section 14); full-power combos with pairing limits (section 15); capped items in battle (section 16); six classes (section 18); one currency with a loss penalty (section 19); 47 halls (section 21); 40 legendaries (section 4); hosting at the vertical slice (section 25).
