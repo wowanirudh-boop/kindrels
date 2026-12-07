@@ -1,0 +1,111 @@
+/**
+ * Trainer-class rules (trainers-competition draft §3.3): when a class may change, and what a
+ * secondary class grants. A class changes how a player plays, never a Kindrel's stats.
+ */
+import type { CallId, ClassId } from '../../contracts/ids';
+import type { EffectSpec } from '../../contracts/move';
+import type { ChampionshipProgress, ClassModifier, TrainerClassDef } from '../../contracts/trainer';
+
+/**
+ * Where the player is when asking to change class. In a championship, `battlesInStage` is
+ * the number of battles already fought in the current stage.
+ */
+export type ClassSwitchMoment =
+  | { kind: 'field' }
+  | { kind: 'battle' }
+  | { kind: 'championship'; stage: ChampionshipProgress['stage']; battlesInStage: number };
+
+/** Endurance stages: consecutive battles, loadouts locked once the first battle starts (v0.10). */
+export const ENDURANCE_STAGES: readonly ChampionshipProgress['stage'][] = Object.freeze([
+  'council',
+  'finalStage',
+]);
+
+/**
+ * The class-switching rule, which follows the talent rule (draft §3.3, D7): allowed outside
+ * battle, never inside one; in a championship, allowed between knockout rounds and after the
+ * High Council (before the first final-stage battle), locked inside endurance stages.
+ */
+export function classSwitchAllowed(m: ClassSwitchMoment): boolean {
+  switch (m.kind) {
+    case 'field':
+      return true;
+    case 'battle':
+      return false;
+    case 'championship':
+      if (!Number.isInteger(m.battlesInStage) || m.battlesInStage < 0)
+        throw new RangeError(`battlesInStage must be a non-negative integer, got ${m.battlesInStage}`);
+      return !ENDURANCE_STAGES.includes(m.stage) || m.battlesInStage === 0;
+  }
+}
+
+/** A secondary class unlocks at this trainer rank (about after the second regional title). */
+export const SECONDARY_CLASS_MIN_RANK = 3;
+
+/** Effect parameters that scale a multiplier (halved towards 1). */
+export const HALVED_MULTIPLIER_PARAMS: readonly string[] = Object.freeze(['mul']);
+/** Effect parameters that are additive amounts (halved, rounded away from zero). */
+export const HALVED_AMOUNT_PARAMS: readonly string[] = Object.freeze(['add', 'amount', 'turns', 'uses']);
+
+/** Half of an integer, rounded away from zero, so a half-strength effect never vanishes. */
+export function halfAmount(x: number): number {
+  if (!Number.isInteger(x)) return x / 2;
+  return Math.sign(x) * Math.ceil(Math.abs(x) / 2);
+}
+
+/** A multiplier at half strength: 0.8 → 0.9, 1.1 → 1.05 (to 4 decimals). */
+export function halfMultiplier(mul: number): number {
+  return Math.round((1 + (mul - 1) / 2) * 10_000) / 10_000;
+}
+
+/** An effect at half strength: multipliers and additive amounts halve, other parameters stay. */
+export function halfStrengthEffect(spec: EffectSpec): EffectSpec {
+  const out: Record<string, unknown> = { ...spec };
+  for (const [k, v] of Object.entries(spec)) {
+    if (typeof v !== 'number') continue;
+    if (HALVED_MULTIPLIER_PARAMS.includes(k)) out[k] = halfMultiplier(v);
+    else if (HALVED_AMOUNT_PARAMS.includes(k)) out[k] = halfAmount(v);
+  }
+  return out as EffectSpec;
+}
+
+/**
+ * A passive at half strength (draft §3.3, "where it is numeric"). A count, such as the
+ * Beastmaster's extra tier-4 allowance, halves rounded away from zero, so 1 stays 1.
+ */
+export function halfStrength(mod: ClassModifier): ClassModifier {
+  if (mod.kind === 'extraTier4') return { kind: 'extraTier4', count: halfAmount(mod.count) };
+  return { kind: 'effect', effects: mod.effects.map(halfStrengthEffect) };
+}
+
+export class ClassRuleError extends Error {
+  override name = 'ClassRuleError';
+}
+
+/** What a secondary class grants: its passive at half strength and one of its enhanced Calls. */
+export interface SecondaryGrant {
+  classId: ClassId;
+  passive: ClassModifier[];
+  enhancedCall: CallId;
+  callMods: EffectSpec[];
+}
+
+/** The secondary class's grant; throws when the rank is too low or the choice is not allowed. */
+export function secondaryGrant(
+  primary: ClassId,
+  secondary: TrainerClassDef,
+  call: CallId,
+  trainerRank: number,
+): SecondaryGrant {
+  if (trainerRank < SECONDARY_CLASS_MIN_RANK)
+    throw new ClassRuleError(`a secondary class needs trainer rank ${SECONDARY_CLASS_MIN_RANK}`);
+  if (secondary.id === primary) throw new ClassRuleError('the secondary class must differ from the primary');
+  if (!secondary.enhancedCalls.includes(call))
+    throw new ClassRuleError(`${call} is not one of ${secondary.id}'s enhanced Calls`);
+  return {
+    classId: secondary.id,
+    passive: secondary.passive.map(halfStrength),
+    enhancedCall: call,
+    callMods: structuredClone(secondary.callMods[call] ?? []),
+  };
+}
