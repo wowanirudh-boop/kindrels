@@ -17,6 +17,8 @@ export interface MassArgs {
   conn: number;
   /** Same-kind tiles straight below (0 = this is the bottom row), capped at 3. */
   below: number;
+  /** True on the few roof tiles that carry the region's roof feature (dome, finial, chimney). */
+  feature?: boolean;
   /** Tile coordinates, for deterministic per-tile choices (windows). */
   x: number;
   y: number;
@@ -412,6 +414,7 @@ export function paintRoof(
   rng: Rng,
   conn: number,
   roof: RegionArtStyle['roof'] = style.roof,
+  feature = false,
 ): void {
   const c = color;
   ctx.fillStyle = css(c);
@@ -547,7 +550,7 @@ export function paintRoof(
     ctx.fillStyle = css(INK, 0.85);
     ctx.fillRect(T - 2, 0, 2, T);
   }
-  roofCharacter(ctx, c, style, rng, conn);
+  roofCharacter(ctx, c, style, conn, feature);
 }
 
 /**
@@ -555,11 +558,11 @@ export function paintRoof(
  * chimneys, vents, crossed poles) and a profile along the eave (turf fringe, upturned corners,
  * a parapet, drooping leaves, laced hide). Everything stays inside the tile.
  */
-function roofCharacter(ctx: Ctx, c: number, style: RegionArtStyle, rng: Rng, conn: number): void {
+function roofCharacter(ctx: Ctx, c: number, style: RegionArtStyle, conn: number, marked: boolean): void {
   const ridge = !(conn & N);
   const eave = !(conn & S);
   const inner = (conn & (E | W)) === (E | W);
-  const feature = ridge && inner && rng.next() < 0.4;
+  const feature = ridge && inner && marked;
   switch (style.building) {
     case 'stilt':
       // Lean-to thatch: rope bindings across the slope, a smoke hole on the ridge.
@@ -747,7 +750,7 @@ const building: MassFn = (ctx, a) => {
   const st = buildingStyle(a);
   const roof: RegionArtStyle['roof'] =
     st === 'adobe' ? 'tile' : st === 'brick' ? 'iron' : st === 'stilt' ? 'thatch' : a.style.roof;
-  paintRoof(ctx, roofTone(a.color, a.style), a.style, a.rng, roofConn, roof);
+  paintRoof(ctx, roofTone(a.color, a.style), a.style, a.rng, roofConn, roof, a.feature);
   if (a.below === 1) {
     // The eave over the facade.
     paintRoofEave(ctx, roofTone(a.color, a.style));
@@ -1154,8 +1157,16 @@ export function paintSpecial(ctx: Ctx, painter: SpecialPainter, a: SpecialArgs):
       return;
     case 'roof':
       if (a.variant === 'hall')
-        paintRoof(ctx, mix(darken(a.style.accent, 0.35), a.color, 0.25), a.style, a.rng, a.conn, 'slate');
-      else paintRoof(ctx, roofTone(a.color, a.style), a.style, a.rng, a.conn);
+        paintRoof(
+          ctx,
+          mix(darken(a.style.accent, 0.35), a.color, 0.25),
+          a.style,
+          a.rng,
+          a.conn,
+          'slate',
+          a.feature,
+        );
+      else paintRoof(ctx, roofTone(a.color, a.style), a.style, a.rng, a.conn, a.style.roof, a.feature);
       return;
     case 'canopy':
       canopyTile(ctx, a);

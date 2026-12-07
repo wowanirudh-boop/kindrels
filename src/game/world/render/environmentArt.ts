@@ -209,6 +209,16 @@ export class EnvironmentArt {
       const r = this.res(i);
       if (r.ground >= 0) this.tileGround[i] = r.ground;
     }
+    // A roof on the overhead layer stops above a building's front row, so its facade shows.
+    for (let i = 0; i < n; i++) {
+      const ov = this.overRes[i] ?? 0;
+      if (ov === 0 || this.resolved[ov - 1]?.spec.paint !== 'roof') continue;
+      const r = this.res(i);
+      if (r.kind !== 'mass' || (r.spec.paint !== 'building' && r.spec.paint !== 'hall-wall')) continue;
+      const x = i % area.width;
+      const y = Math.floor(i / area.width);
+      if (this.below(x, y, (o) => o.entry === r.entry && o.kind === 'mass') === 0) this.overRes[i] = 0;
+    }
     // Props, masses and over-ground specials take the ground of their neighbours.
     for (let i = 0; i < n; i++) if (this.tileGround[i] === -1) this.tileGround[i] = this.groundBeneath(i);
   }
@@ -512,7 +522,8 @@ export class EnvironmentArt {
     const below = Math.min(2, this.below(x, y, same));
     const win = (x * 7 + y * 3) % 5 !== 0 ? 1 : 0;
     const v = hash(x, y) % 2;
-    return this.sprite(`m:${rid}:${conn}:${below}:${win}:${v}`, T, T, (ctx) =>
+    const feature = hash(x, y, 17) % 5 === 0;
+    return this.sprite(`m:${rid}:${conn}:${below}:${win}:${v}:${feature ? 1 : 0}`, T, T, (ctx) =>
       paintMass(ctx, r.spec.paint as MassPainter, {
         color: r.color,
         rng: new Rng(hash(rid, conn, below, v)),
@@ -520,6 +531,7 @@ export class EnvironmentArt {
         style: this.style,
         conn,
         below,
+        feature,
         // Window choice only depends on `win`; pass coordinates that reproduce it.
         x: win ? 1 : 0,
         y: 0,
@@ -543,10 +555,11 @@ export class EnvironmentArt {
     const edges = [y, a.width - 1 - x, a.height - 1 - y, x];
     const toward = painter === 'gate' ? edges.indexOf(Math.min(...edges)) : 0;
     // A roof over a battle hall takes the hall's colours.
+    const feature = painter === 'roof' && hash(x, y, 17) % 5 === 0;
     const hallRoof = overhead && painter === 'roof' && this.res(this.idx(x, y)).spec.paint === 'hall-wall';
     const v = hash(x, y) % 2;
     return this.sprite(
-      `x:${rid}:${conn}:${sideways ? 1 : 0}:${v}:${overhead ? 1 : 0}:${toward}:${hallRoof ? 1 : 0}`,
+      `x:${rid}:${conn}:${sideways ? 1 : 0}:${v}:${overhead ? 1 : 0}:${toward}:${hallRoof ? 1 : 0}:${feature ? 1 : 0}`,
       T,
       T,
       (ctx) => {
@@ -561,6 +574,7 @@ export class EnvironmentArt {
           y,
           sideways,
           toward,
+          feature,
         };
         paintSpecial(ctx, painter, args);
       },
@@ -874,8 +888,9 @@ function inBlock(area: CompiledArea, i: number): boolean {
   const x = i % w;
   const y = Math.floor(i / w);
   const t = area.ground[i];
+  // The map edge counts as the same kind, as in the neighbour masks.
   const same = (nx: number, ny: number) =>
-    nx >= 0 && ny >= 0 && nx < w && ny < area.height && area.ground[ny * w + nx] === t;
+    nx < 0 || ny < 0 || nx >= w || ny >= area.height || area.ground[ny * w + nx] === t;
   for (const [dx, dy] of [
     [-1, -1],
     [0, -1],

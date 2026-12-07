@@ -299,7 +299,9 @@ function heatherTuft(ctx: Ctx, c: number, rng: Rng): void {
   }
 }
 
-function steamTuft(ctx: Ctx, _c: number, rng: Rng): void {
+function steamTuft(ctx: Ctx, c: number, rng: Rng): void {
+  // Rubble and weeds around the vents, so it keeps the encounter motif, with steam over them.
+  rubbleTuft(ctx, c, rng);
   for (let i = 0; i < 3; i++) {
     const x = rng.range(6, 26);
     const y = rng.range(16, 30);
