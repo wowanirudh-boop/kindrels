@@ -67,7 +67,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling, Ledgehorn and Tierback (a woolly yak with stepped slate ledges); Delfkid stays lean and short-coated with scimitar horns, no wool and no stepped back.',
+    'Roster: Slateling, Ledgehorn and Tierback (a woolly yak with stepped slate ledges); Delfkid stays lean and short-coated with scimitar horns, no wool and no stepped back.',
     'Archetypes avoided: a ram with curled spiral horns; a goat with a leafy mane; a deer with branching antlers; a rock-armoured rhino.',
     'The horns curve back as one long scimitar arc, never a spiral curl.',
   ],

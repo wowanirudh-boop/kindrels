@@ -239,8 +239,8 @@ const forgestrut = form({
   hook: 'a tall raked brass casque over a cobalt neck with red wattles',
 });
 
-const forgemaul = form({
-  id: 'forgemaul',
+const forgewyrm = form({
+  id: 'forgewyrm',
   family,
   plan: 'theropod',
   cls: 'l',
@@ -350,5 +350,5 @@ const forgemaul = form({
 
 export default {
   provenance: provenance('content/families/forgling/brief.ts', 'pilot-b', 1),
-  arts: [forgling, forgestrut, forgemaul],
+  arts: [forgling, forgestrut, forgewyrm],
 } satisfies FormArtModule;

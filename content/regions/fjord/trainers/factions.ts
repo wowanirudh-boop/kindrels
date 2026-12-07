@@ -202,7 +202,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     relLevel: [410, 440],
     aiProfile: 'defensive',
     format: 'doubles',
-    members: [m('jotquoll'), m('undertusk')],
+    members: [m('jotquoll'), m('ridgetusk')],
     intro: ['Every cart is counted. You are not on my list.'],
     defeat: ['I will write that down as a loss.'],
   }),

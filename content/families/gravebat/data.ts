@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'gravebat',
       root: 'gravebat',
-      forms: ['gravebat', 'gravewing'],
+      forms: ['gravebat', 'graveshroud'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
           {
-            to: 'gravewing',
+            to: 'graveshroud',
             ep: 160,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'gravewing',
+        id: 'graveshroud',
         index: 154,
         familyId: 'gravebat',
         stage: 2,
         final: true,
-        name: 'Gravewing',
+        name: 'Graveshroud',
         types: ['ghost'],
         base: {
           hp: 66,
@@ -492,7 +492,7 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
-        formId: 'gravewing',
+        formId: 'graveshroud',
         habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
         climates: ['plains'],
         underground: true,
@@ -505,6 +505,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gravebat:
     'A pale tomb bat of the desert tombs whose ears glow like hollow lanterns; it grows into a spectral bat whose wings fray like old burial linen.',
-  gravewing:
+  graveshroud:
     'The wings grow a fourth finger and tear into ragged teeth hung with long linen strips. Tomb keepers say the lights that bob in the dark halls are not lamps but the ears of a Gravebat listening for thieves.',
 };

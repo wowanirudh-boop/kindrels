@@ -171,8 +171,8 @@ const bladedart = form({
   hook: 'a big-eyed young dragonfly hovering on four stubby steel blade wings with brass spots',
 });
 
-const bladewing = form({
-  id: 'bladewing',
+const bladehawker = form({
+  id: 'bladehawker',
   family,
   batch: 'P01',
   plan: 'insect',
@@ -228,5 +228,5 @@ const bladewing = form({
 
 export default {
   provenance: provenance('content/families/bladedart/brief.ts', 'P01', 1),
-  arts: [bladedart, bladewing],
+  arts: [bladedart, bladehawker],
 } satisfies FormArtModule;

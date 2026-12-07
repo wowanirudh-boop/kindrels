@@ -4,7 +4,7 @@
  * <id>/data.ts`, not written yet) copy these into `FormDef.talentPaths` and `talentExtras`.
  *
  * Forms of one family keep their family nodes, so a linear evolution refunds only the nodes of
- * a tree the new form drops (dropod, sandsift). Echolet branches: Choirwing keeps the tempo
+ * a tree the new form drops (dripseed, sandsift). Echolet branches: Choirwing keeps the tempo
  * tree and gains mindweaver, Hushfang keeps the skirmisher tree and gains duskstalker, so each
  * branch refunds the other's tree.
  */
@@ -57,14 +57,14 @@ const CURL = [
   }),
 ];
 const DROP = [
-  familyNode('dropod', 1, { key: 'stilt-roots', name: 'Stilt Roots', effects: [statBoost('def', 1.03)] }),
-  familyNode('dropod', 2, {
+  familyNode('dripseed', 1, { key: 'stilt-roots', name: 'Stilt Roots', effects: [statBoost('def', 1.03)] }),
+  familyNode('dripseed', 2, {
     key: 'tidal-roots',
     name: 'Tidal Roots',
     effects: [typeBoost('water', 1.05)],
     minStage: 2,
   }),
-  familyNode('dropod', 3, {
+  familyNode('dripseed', 3, {
     key: 'mangrove-wall',
     name: 'Mangrove Wall',
     effects: [statBoost('spd', 1.06)],
@@ -136,9 +136,9 @@ const SAND = [
   }),
 ];
 const SHAG = [
-  familyNode('shagling', 1, { key: 'shaggy', name: 'Shaggy', effects: [immune('frostbite')] }),
-  familyNode('shagling', 2, { key: 'ledge-step', name: 'Ledge Step', effects: [accuracy(1.03)] }),
-  familyNode('shagling', 3, {
+  familyNode('slateling', 1, { key: 'shaggy', name: 'Shaggy', effects: [immune('frostbite')] }),
+  familyNode('slateling', 2, { key: 'ledge-step', name: 'Ledge Step', effects: [accuracy(1.03)] }),
+  familyNode('slateling', 3, {
     key: 'terrace-horn',
     name: 'Terrace Horn',
     effects: [crit(1, { tag: 'contact' })],
@@ -170,7 +170,7 @@ export const PILOT_TALENTS: Readonly<Record<string, PilotTalents>> = Object.free
   brimboil: p('flamekeeper', 'venomist', 'siphoner', BRIM),
   curlguard: p('ironfist', 'bulwark', 'stormcaller', CURL),
   platefist: p('ironfist', 'bulwark', 'stormcaller', CURL),
-  dropod: p('wildgrowth', 'medic', 'bulwark', DROP),
+  dripseed: p('wildgrowth', 'medic', 'bulwark', DROP),
   stiltsprout: p('wildgrowth', 'medic', 'tidecaller', DROP),
   mangrovern: p('wildgrowth', 'medic', 'tidecaller', DROP),
   echolet: p('chorister', 'tempo', 'skirmisher', ECHO),
@@ -206,8 +206,8 @@ export const PILOT_TALENTS: Readonly<Record<string, PilotTalents>> = Object.free
   pennantom: p('duskstalker', 'trickster', 'skydancer', RAG),
   sandsift: p('stoneguard', 'predator', 'marathoner', SAND),
   duneloop: p('stoneguard', 'predator', 'marathoner', SAND),
-  starwinder: p('stoneguard', 'mindweaver', 'marathoner', SAND),
-  shagling: p('ironfist', 'bruiser', 'stoneguard', SHAG),
+  starcoil: p('stoneguard', 'mindweaver', 'marathoner', SAND),
+  slateling: p('ironfist', 'bruiser', 'stoneguard', SHAG),
   ledgehorn: p('ironfist', 'bruiser', 'stoneguard', SHAG),
   tierback: p('ironfist', 'bruiser', 'stoneguard', SHAG),
   zapsand: p('stormcaller', 'stoneguard', 'arcanist', ZAP),

@@ -13,9 +13,9 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['slag-heap thickets', 'abandoned foundry yards'],
   plan: 'theropod',
-  motion: 'Forgling bobs and pounces; Forgestrut and Forgemaul breathe slowly and lunge casque-first',
+  motion: 'Forgling bobs and pounces; Forgestrut and Forgewyrm breathe slowly and lunge casque-first',
   typeLogic:
-    'Metal: the brass casque with straight bevelled edges and bevel seams, brass dagger claws, and on Forgemaul brass shin plating. Dragon arrives on Forgemaul: a scaled tail with brass ridge plates and a back-swept horn on the casque.',
+    'Metal: the brass casque with straight bevelled edges and bevel seams, brass dagger claws, and on Forgewyrm brass shin plating. Dragon arrives on Forgewyrm: a scaled tail with brass ridge plates and a back-swept horn on the casque.',
   palette: { base: '#474B5C', second: '#3E95D8', accent: '#D2A54A', extra: '#D63B3B' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
     'three-toed legs with a long brass dagger claw on the inner toe',
     'cobalt-blue neck skin and two red wattles (from stage 2)',
   ],
-  eyes: 'round on the chick, keen on Forgestrut, stern on Forgemaul; brass irises',
+  eyes: 'round on the chick, keen on Forgestrut, stern on Forgewyrm; brass irises',
   stages: [
     {
       formId: formId('forgling'),
@@ -53,8 +53,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'beak', 'claws'],
     },
     {
-      formId: formId('forgemaul'),
-      name: 'Forgemaul',
+      formId: formId('forgewyrm'),
+      name: 'Forgewyrm',
       stage: 3,
       from: formId('forgestrut'),
       cls: 'l',

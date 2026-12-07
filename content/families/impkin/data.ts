@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'impkin',
       root: 'impkin',
-      forms: ['impkin', 'impolith', 'impugil', 'imprime', 'impulsite', 'impshade', 'impyre'],
+      forms: ['impkin', 'impolith', 'impugil', 'imprime', 'impulsite', 'impshade', 'impcinder'],
       homeRegion: 'terrace',
       branching: true,
     },
@@ -294,7 +294,7 @@ export const FAMILY = defineFamily(
             ],
           },
           {
-            to: 'impyre',
+            to: 'impcinder',
             ep: 160,
             conditions: [
               {
@@ -1452,12 +1452,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'impyre',
+        id: 'impcinder',
         index: 439,
         familyId: 'impkin',
         stage: 2,
         final: true,
-        name: 'Impyre',
+        name: 'Impcinder',
         types: ['fire'],
         base: {
           hp: 83,
@@ -1717,7 +1717,7 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
-        formId: 'impyre',
+        formId: 'impcinder',
         habitats: ['terrace hot springs', 'Canopy Ruins treetops', 'Iron Capital rooftops and mine tips'],
         climates: ['forest', 'hot', 'plains'],
         underground: true,
@@ -1740,6 +1740,6 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'Magnetite plates over the shoulders with yellow spark arcs between two shoulder spikes. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   impshade:
     'Sooty fur, a dark mask, long hooked claws, a lean crouch and slit eyes. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
-  impyre:
+  impcinder:
     'Steaming fur; an ember-glowing crest and mane on the head and shoulders; ember cheek fur. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
 };

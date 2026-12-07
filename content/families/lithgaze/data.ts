@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'lithgaze',
       root: 'lithgaze',
-      forms: ['lithgaze', 'lithrune', 'lithmurk'],
+      forms: ['lithgaze', 'lithglyph', 'lithmurk'],
       homeRegion: 'fjord',
       branching: true,
     },
@@ -260,7 +260,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'lithrune',
+            to: 'lithglyph',
             ep: 160,
             conditions: [],
           },
@@ -278,12 +278,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'lithrune',
+        id: 'lithglyph',
         index: 753,
         familyId: 'lithgaze',
         stage: 2,
         final: true,
-        name: 'Lithrune',
+        name: 'Lithglyph',
         types: ['rock', 'psychic'],
         base: {
           hp: 66,
@@ -755,7 +755,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'lithrune',
+        formId: 'lithglyph',
         habitats: [
           'sunny sea cliffs of the fjord',
           'harbour walls of Tidewater',
@@ -782,8 +782,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   lithgaze:
     'A sea-cliff lizard whose back scutes look like carved runestones; it holds a stare that seems to read the walker. In the fjord sea caves a venom-dark branch grows instead.',
-  lithrune:
-    'Rises high on straight forelegs, the scutes grow into four tall standing stones. Cliff walkers leave a pebble on a Lithrune’s stones; it remembers every face that does.',
+  lithglyph:
+    'Rises high on straight forelegs, the scutes grow into four tall standing stones. Cliff walkers leave a pebble on a Lithglyph’s stones; it remembers every face that does.',
   lithmurk:
-    'Drops into a low stalking crouch with elbows raised. Cliff walkers leave a pebble on a Lithrune’s stones; it remembers every face that does.',
+    'Drops into a low stalking crouch with elbows raised. Cliff walkers leave a pebble on a Lithglyph’s stones; it remembers every face that does.',
 };

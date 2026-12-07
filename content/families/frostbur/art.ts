@@ -136,8 +136,8 @@ const frostbur = form({
   dx: -4,
 });
 
-const frostmantle = form({
-  id: 'frostmantle',
+const frostshawl = form({
+  id: 'frostshawl',
   family,
   plan: 'heavy',
   cls: 'm',
@@ -301,5 +301,5 @@ const frostbruin = form({
 
 export default {
   provenance: provenance('content/families/frostbur/brief.ts', 'p04', 1),
-  arts: [frostbur, frostmantle, frostbruin],
+  arts: [frostbur, frostshawl, frostbruin],
 } satisfies FormArtModule;

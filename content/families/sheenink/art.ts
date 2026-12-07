@@ -230,9 +230,9 @@ const sheenink = cuttle(
   'a little rose cuttlefish whose mantle pulses with oval chromatophore bands around one hypnotic ring',
 );
 
-const swirlink = cuttle(
+const swashink = cuttle(
   {
-    id: 'swirlink',
+    id: 'swashink',
     cls: 's',
     m: [-34, -104],
     rx: 64,
@@ -296,5 +296,5 @@ const sigilink = cuttle(
 
 export default {
   provenance: provenance('content/families/sheenink/brief.ts', 'P13', 1),
-  arts: [sheenink, swirlink, sigilink],
+  arts: [sheenink, swashink, sigilink],
 } satisfies FormArtModule;

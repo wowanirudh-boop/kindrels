@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Sandsift, Duneloop and Starwinder (serpents, coiling): Hoopcoil is segmented with many legs and antennae, never a smooth tube.',
+    'Roster: Sandsift, Duneloop and Starcoil (serpents, coiling): Hoopcoil is segmented with many legs and antennae, never a smooth tube.',
     'Archetypes avoided: a wheel-rolling centipede that is red with yellow; a centipede with a sting tail; a coiled sea serpent.',
     'Hoopflare stays a creature (head, legs, antennae on the ring), never a wheel or a sun badge.',
   ],

@@ -230,7 +230,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('cowlspin', 30, L.peat), // dark: still bog water
       slot('cablefry', 25, L.peat), // electric: muddy channels
       slot('fossipinch', 20, L.peat, uncommon), // rock
-      slot('undertusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
+      slot('ridgetusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
       slot('hoarsprig', 15, L.peat, uncommon), // ice: cold scrub
       slot('rivglim', 6, L.peat, { ...rare, ...NIGHT }), // metal/light: bog lights
       slot('threnwhelp', 6, L.peat, { ...rare, ...NIGHT }), // dragon/ghost: misty moor at dusk

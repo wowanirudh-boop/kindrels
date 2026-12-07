@@ -135,7 +135,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('cymbolt', 4, L.floodplain, { rarity: 'rare', weather: ['rain', 'wind'] }), // dragon/electric
     slot('croakbrawl', 3, L.floodplain, { rarity: 'very-rare' }), // poison/fighting, single stage
     slot('cuspecter', 3, L.floodplain, { rarity: 'very-rare', periods: ['evening', 'night'] }), // metal/ghost, single stage
-    slot('candlecap', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
+    slot('chandlewisp', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
   ]),
   hab('floodplain-ponds', 'plains', 'flooded plots', 'water', [
     slot('tarnewtle', 35, L.ponds), // poison/dark: paddy drains
@@ -150,7 +150,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('nettlepuff', 20, L.fogreed), // air/poison
     slot('charlug', 15, L.fogreed), // normal/fire
     slot('langlet', 15, L.fogreed, { weather: ['fog', 'rain'] }), // water: reed channels
-    slot('undertusk', 5, L.fogreed, { rarity: 'rare' }), // terra/fighting, single stage
+    slot('ridgetusk', 5, L.fogreed, { rarity: 'rare' }), // terra/fighting, single stage
   ]),
   // --- Coast: Eveningtide Flats (route 4) ---
   hab('eveningtide-saltgrass', 'coast', 'evening-flooded flats', 'walk', [
@@ -161,7 +161,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('eeriefoal', 20, L.eveningtide), // ghost: foggy estuary
     slot('zodiweb', 15, L.eveningtide, { periods: ['evening', 'night'] }), // dark/astra: pier pilings
     slot('rheokit', 10, L.eveningtide, { rarity: 'uncommon', weather: ['storm', 'rain'] }), // electric/dragon
-    slot('cosmolamp', 5, L.eveningtide, { rarity: 'very-rare', periods: ['night'] }), // astra/bug, single stage
+    slot('cosmoflare', 5, L.eveningtide, { rarity: 'very-rare', periods: ['night'] }), // astra/bug, single stage
   ]),
   hab('eveningtide-lagoon', 'coast', 'flooded lagoon', 'water', [
     slot('nimbdip', 35, L.tideway), // air/water

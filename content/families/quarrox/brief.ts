@@ -56,7 +56,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling and Tierback (oat-wool yak with slate ledges and slender legs). Quarrox is dark umber, its skirt hides the legs, and its back carries frost and boulders, not stepped slate.',
+    'Roster: Slateling and Tierback (oat-wool yak with slate ledges and slender legs). Quarrox is dark umber, its skirt hides the legs, and its back carries frost and boulders, not stepped slate.',
     'Archetypes avoided: an ice-age mammoth or boar with tusks; a bison with a mane of fire. No tusks, no flame.',
   ],
   nameNotes: 'Quarry (stone) + ox; quarry + -lith (stone).',

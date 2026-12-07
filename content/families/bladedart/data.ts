@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'bladedart',
       root: 'bladedart',
-      forms: ['bladedart', 'bladewing'],
+      forms: ['bladedart', 'bladehawker'],
       homeRegion: 'tidewater',
       branching: false,
     },
@@ -260,7 +260,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'bladewing',
+            to: 'bladehawker',
             ep: 160,
             conditions: [],
           },
@@ -268,12 +268,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'bladewing',
+        id: 'bladehawker',
         index: 44,
         familyId: 'bladedart',
         stage: 2,
         final: true,
-        name: 'Bladewing',
+        name: 'Bladehawker',
         types: ['air', 'metal'],
         base: {
           hp: 66,
@@ -514,7 +514,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'bladewing',
+        formId: 'bladehawker',
         habitats: ['reed maze channels', 'rice-grass floodplain', 'Lantern Market barge masts'],
         climates: ['plains'],
         underground: false,
@@ -527,6 +527,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bladedart:
     'A hawker dragonfly of the delta whose four wings harden into thin steel blades, veined like folded smith-work; it hunts midges over the reed beds and its wings ring when they cut the air.',
-  bladewing:
-    'The abdomen grows long and the wings into long swept blades. Reed cutters in the delta listen for the ring of a Bladewing; where it hunts, the reeds are cut clean.',
+  bladehawker:
+    'The abdomen grows long and the wings into long swept blades. Reed cutters in the delta listen for the ring of a Bladehawker; where it hunts, the reeds are cut clean.',
 };

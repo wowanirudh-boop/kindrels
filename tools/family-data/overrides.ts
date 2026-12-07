@@ -66,3 +66,32 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
       'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
   },
 };
+
+/**
+ * Renamed families keep the id they were generated under as the seed of the generator's
+ * deterministic choices (stat jitter, stat leanings, coverage tie-breaks), so a rename changes
+ * no stats or learnsets. New family id → seed id (N1 rename wave, 2026-12-07).
+ */
+export const SEED_IDS: Readonly<Record<string, string>> = {
+  chandlewisp: 'candlecap',
+  cosmoflare: 'cosmolamp',
+  dripseed: 'dropod',
+  furlcoil: 'furlin',
+  gaunstrike: 'galvantis',
+  gnawchick: 'gizzchick',
+  gristkit: 'grizzpark',
+  gusherpup: 'geypup',
+  kragtitan: 'kragtusk',
+  maulbruin: 'maulpaw',
+  moxidart: 'moxling',
+  prongstat: 'prickstat',
+  ridgetusk: 'undertusk',
+  shockbarb: 'shockfin',
+  slateling: 'shagling',
+  thatchgeck: 'twinkgeck',
+  woblobe: 'wobfin',
+  zenorbit: 'zenibound',
+};
+
+/** The id that seeds a family's generated data. */
+export const seedId = (familyId: string): string => SEED_IDS[familyId] ?? familyId;
