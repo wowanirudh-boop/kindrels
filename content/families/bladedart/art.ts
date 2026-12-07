@@ -162,8 +162,8 @@ const bladedart = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [-30, -200], 30, -1, false)),
-    px('wingFH', 'tail2', 1, steel, ...blade([2, -120], [-84, -166], 32, -1, false)),
+    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [40, -200], 30, -1, false)),
+    px('wingFH', 'tail2', 1, steel, ...blade([2, -120], [-44, -194], 32, -1, false)),
     px(
       'abdomen',
       'tail1',
@@ -180,8 +180,8 @@ const bladedart = form({
       { marking: { kind: 'stripes', fill: 'extra', n: 2, size: 0.16, angle: 32 } },
       el('base', 4, -96, 34, 30, -28),
     ),
-    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-100, -140], 36, -1)),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-64, -194], 34, -1)),
+    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-70, -176], 36, -1)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-8, -204], 34, -1)),
     px('head', 'head', 7, { surface: 'glossy' }, ...head(58, -106, 1)),
   ],
   eyes: {
@@ -214,8 +214,8 @@ const bladehawker = form({
   cls: 's',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([38, -132], [74, -224], 30, 1, false)),
-    px('wingFH', 'tail3', 1, steel, ...blade([22, -130], [-48, -222], 32, -1, false)),
+    px('wingF', 'wingF', 1, steel, ...blade([38, -132], [100, -198], 30, 1, false)),
+    px('wingFH', 'tail3', 1, steel, ...blade([22, -130], [-62, -200], 32, -1, false)),
     px(
       'abdomen',
       'tail1',
@@ -243,8 +243,8 @@ const bladehawker = form({
       { marking: { kind: 'stripes', fill: 'extra', n: 2, size: 0.16, angle: 32 } },
       el('base', 30, -122, 32, 24, -8),
     ),
-    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([20, -114], [-52, -30], 36, 1, true, true)),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([36, -114], [76, -26], 34, -1, true, true)),
+    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([20, -114], [-64, -48], 36, 1, true, true)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([36, -114], [100, -50], 34, -1, true, true)),
     px('head', 'head', 7, { surface: 'glossy' }, ...head(74, -128, 0.6, true)),
   ],
   eyes: {
@@ -258,7 +258,7 @@ const bladehawker = form({
   head: [74, -128],
   mouth: [96, -88],
   center: [-10, -120],
-  dx: 8,
+  dx: 6,
   motion: motion('hover', 'swoop', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings', 'tail'],
   hook: 'a long hawker in full flight, its banded tail stretched far behind into steel shears, four saw-edged blade wings spread wide and flat, wide sickle jaws',
