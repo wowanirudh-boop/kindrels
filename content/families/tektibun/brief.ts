@@ -33,9 +33,10 @@ export const brief: FamilyBrief = {
   shapeCues: {
     astra: 'a round pitted night-blue body with crater pits and a streaming comet tail',
     fire: 'orange molten seams between the crust plates and a flickering three-tongued tail flame',
-    metal: 'smooth steel-grey hide with a crosshatched etch, a heavy brow plate and cooled iron tail vanes',
+    metal:
+      'smooth steel-grey hide with a crosshatched etch, a heavy brow plate and low forged back fins and an iron tail stub',
   },
-  hook: 'the comet tail streaming back and up from the round body (flame, then a long mane, or cooled iron vanes)',
+  hook: 'the comet tail streaming back and up from the round body (flame, then a long mane, or cooled into forged back fins)',
   anchors: [
     'round body under shingled crust plates with crater pits',
     'cream face and belly with a wide mouth',
@@ -62,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'fire'],
       change:
-        'grows bigger; the crust plates lift on the back and the flame becomes a long comet mane from the crown',
+        'stands upright on strong hind legs; the crust plates lift apart over molten seams and the flame streams into a long comet mane',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Suggested condition: level up while it is night.',
     },
@@ -75,7 +76,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'Iron Capital regional branch: cools into hammered meteoric iron with a crosshatched etch and a heavy brow plate; the tail flame sets into iron vanes',
+        'Iron Capital regional branch: cools into hammered meteoric iron with a crosshatched etch and a heavy brow plate; the tail flame sets into low forged back fins and an iron tail stub',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Iron Capital regional branch: level up in the Iron Capital (foundry quench).',
     },

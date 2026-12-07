@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
     ghost:
       'pale torn veil wings with scalloped, notched edges, a tail thinning into smoke curls, glowing lantern eyes',
   },
-  hook: 'tattered pale veil wings with finger bones and torn scalloped edges',
+  hook: 'tattered pale veil wings with teal-glowing finger bones and torn, notched hems',
   anchors: [
     'lavender hide with a pale ribbed chest plate',
     'a smoky wisp tail ending in pale curls',
@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['dragon', 'ghost'],
-      change: 'grows a long neck and great spread veil wings; swept-back pale horns appear',
+      change: 'rears up on a long S-curved neck with great raised veil wings; swept-back dark horns appear',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
       branchNote: 'Suggested condition: level up at night at a memorial site.',
     },

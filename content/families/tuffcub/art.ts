@@ -23,56 +23,45 @@ const family = 'tuffcub';
 const palette = { base: '#A3927E', second: '#E9E0CC', accent: '#C26A3A', extra: '#4A4540' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
+type Plate = [number, number, number, number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** One tuff slab: a chipped block rotated by `t` degrees, with a strata seam across it. */
-function slab(
-  cx: number,
-  cy: number,
-  w: number,
-  h: number,
-  t: number,
-  fill: 'second' | 'accent',
-  first: boolean,
-) {
-  const a = (t * Math.PI) / 180;
-  const R = (x: number, y: number) => [
-    r1(cx + x * Math.cos(a) - y * Math.sin(a)),
-    r1(cy + x * Math.sin(a) + y * Math.cos(a)),
-  ];
-  const W = w / 2;
-  const H = h / 2;
-  const p = po(
-    fill,
-    ...R(-W, -H + 4),
-    ...R(-W + 6, -H),
-    ...R(W - 4, -H),
-    ...R(W, -H + 5),
-    ...R(W - 3, H),
-    ...R(-W + 3, H),
-  );
-  const [x0, y0] = R(-W + 7, 2);
-  const [x1, y1] = R(W - 9, 1);
-  return [first ? p : sub(p, 0.55), lw(`M${x0} ${y0}L${x1} ${y1}`, 0.6)];
-}
-
-/** A stack of `n` slabs rising from (x, y), alternating cream and rust tuff, each a little smaller. */
-function stack(x: number, y: number, n: number, w: number, h: number, lean = 0): Prim[] {
+/**
+ * Strata plates growing out of the hide: angular shards [x, y, width, height, lean] rooted at the
+ * back line (the body covers their roots), drawn rear to front so each overlap shows a seam, each
+ * with a strata line across it; cream and rust tuff alternate.
+ */
+function plates(ps: Plate[]): Prim[] {
   const out: Prim[] = [];
-  for (let i = 0; i < n; i++)
+  ps.forEach(([x, y, w, h, lean], i) => {
+    const W = w / 2;
+    const p = po(
+      i % 2 ? 'accent' : 'second',
+      x - W,
+      y + 14,
+      x - W - lean * 0.3,
+      y - h * 0.55,
+      x - lean,
+      y - h,
+      x + W - lean * 0.45,
+      y - h * 0.72,
+      x + W,
+      y + 14,
+    );
+    out.push(i === 0 ? p : sub(p, 0.55));
     out.push(
-      ...slab(
-        x + (i % 2 ? 7 : -3) + i * lean,
-        y - h * 0.86 * i,
-        w * (1 - 0.1 * i),
-        h,
-        i % 2 ? 6 : -5,
-        i % 2 ? 'accent' : 'second',
-        i === 0,
+      lw(
+        `M${r1(x - W - lean * 0.15 + 3)} ${r1(y - h * 0.32)}L${r1(x + W - lean * 0.3 - 3)} ${r1(y - h * 0.4)}`,
+        0.6,
       ),
     );
+  });
   return out;
 }
+
+/** Fur tufts around the roots of the plates, so the stone grows out of the hide. */
+const roots = (ps: Plate[]) =>
+  ps.map(([x, y, w]) => sub(tuft('base', [x, y + 8], [x - 5, y - 8], 3, w + 8), 0.45));
 
 /** A furred body: a smooth back over a shaggy scalloped underside (`n` locks), tilted `t` degrees. */
 function furBody(cx: number, cy: number, rx: number, ry: number, n: number, t = 0) {
@@ -92,8 +81,8 @@ function furBody(cx: number, cy: number, rx: number, ry: number, n: number, t = 
   return pa('base', `${d}Z`);
 }
 
-/** A furred leg with a charcoal paw, toe seams and cream claws. */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot = 1) =>
+/** A furred leg with a charcoal paw; near legs get toe seams and cream claws. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true, foot = 1) =>
   limb({
     hip,
     knee,
@@ -103,8 +92,8 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot = 1) =>
     fill: 'base',
     foot: 'paw',
     footFill: 'extra',
-    toes: 3,
-    claws: 'second',
+    toes: near ? 3 : 0,
+    ...(near ? { claws: 'second' as const } : {}),
     footLen: t * 2.3 * foot,
   });
 
@@ -134,6 +123,12 @@ const ear = (x: number, y: number, r: number) => [
   sub(el('second', x + 1, y + 1, r * 0.55, r * 0.45), 0.4),
 ];
 
+const cubPlates: Plate[] = [
+  [-62, -110, 22, 30, 10],
+  [-36, -120, 26, 40, 12],
+  [-8, -122, 24, 34, 10],
+];
+
 const tuffcub = form({
   id: 'tuffcub',
   family,
@@ -148,49 +143,56 @@ const tuffcub = form({
       'legFF',
       1,
       fur,
-      ...leg([28, -58], [32, -34], [32, -14], 15),
-      ...leg([-72, -58], [-78, -34], [-74, -14], 15),
-    ),
-    px('slabs', 'body', 2, { surface: 'stone', role: 'hook' }, ...stack(-34, -128, 2, 70, 30, 2)),
-    px(
-      'body',
-      'body',
-      3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      furBody(-20, -76, 82, 52, 7),
-      sub(tuft('base', [-96, -92], [-122, -98], 3, 20), 0.45),
-      lw('M-64 -96Q-50 -104 -36 -98', 0.6),
-      lw('M-20 -110Q-4 -116 10 -108', 0.6),
+      ...leg([22, -56], [26, -34], [26, -14], 14, false),
+      ...leg([-62, -56], [-68, -34], [-64, -14], 14, false),
     ),
     px(
       'legs',
       'legFN',
-      4,
+      2,
       fur,
-      ...leg([44, -60], [50, -34], [50, -14], 17, 1.1),
-      ...leg([-56, -58], [-64, -34], [-58, -14], 17),
+      ...leg([40, -58], [46, -34], [46, -14], 16, true, 1.1),
+      ...leg([-44, -58], [-52, -34], [-46, -14], 16),
     ),
-    px('ear', 'earN', 5, fur, ...ear(48, -124, 14)),
-    px('head', 'head', 6, fur, ...head(70, -88, 42, -8)),
+    px('plates', 'body', 3, { surface: 'stone', role: 'hook' }, ...plates(cubPlates)),
+    px(
+      'body',
+      'body',
+      4,
+      { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
+      furBody(-14, -72, 72, 50, 7),
+      sub(tuft('base', [-84, -88], [-108, -94], 3, 20), 0.45),
+      ...roots(cubPlates),
+    ),
+    px('ear', 'earN', 5, fur, ...ear(38, -134, 15)),
+    px('head', 'head', 6, fur, ...head(60, -96, 46, -8)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [76, -94],
-      [96, -96],
+      [66, -103],
+      [90, -105],
     ],
-    size: 21,
+    size: 23,
     iris: 'accent',
   },
-  head: [74, -90],
-  mouth: [112, -66],
-  center: [-20, -76],
+  head: [64, -98],
+  mouth: [106, -74],
+  center: [-14, -72],
   motion: motion('breathe', 'slam', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'two tuff slabs, cream and rust with strata seams, stacked on its back',
-  k: 0.94,
-  dy: -2,
+  hook: 'three small tuff plates, cream and rust with strata seams, growing out of the fur along its spine',
+  k: 0.96,
+  dx: 2,
 });
+
+const digPlates: Plate[] = [
+  [-88, -98, 22, 40, 10],
+  [-62, -104, 26, 52, 12],
+  [-34, -108, 28, 62, 12],
+  [-4, -106, 26, 54, 10],
+  [24, -100, 22, 40, 8],
+];
 
 const tuffdigger = form({
   id: 'tuffdigger',
@@ -206,61 +208,69 @@ const tuffdigger = form({
       'legFF',
       1,
       fur,
-      ...leg([34, -66], [38, -38], [40, -14], 16),
-      ...leg([-84, -78], [-96, -44], [-90, -14], 16),
+      ...leg([40, -62], [62, -44], [78, -16], 15, false),
+      ...leg([-92, -66], [-106, -40], [-100, -14], 16, false),
     ),
-    px('slabs', 'body', 2, { surface: 'stone', role: 'hook' }, ...stack(-46, -140, 3, 66, 26, 1)),
+    px('legs', 'legFN', 2, fur, ...leg([-72, -64], [-84, -40], [-78, -14], 17)),
+    px('plates', 'body', 3, { surface: 'stone', role: 'hook' }, ...plates(digPlates)),
     px(
       'body',
       'body',
-      3,
+      4,
       { surface: 'fur', belly: { fill: 'second', depth: 0.28 } },
-      furBody(-18, -88, 96, 50, 8, 7),
-      sub(tuft('base', [-108, -110], [-128, -122], 3, 20), 0.45),
-      lw('M-78 -116Q-62 -124 -46 -118', 0.6),
-      lw('M-30 -128Q-12 -132 4 -124', 0.6),
-      lw('M24 -112Q36 -116 48 -106', 0.6),
+      furBody(-18, -72, 98, 38, 9, 5),
+      sub(tuft('base', [-108, -84], [-128, -96], 3, 20), 0.45),
+      ...roots(digPlates),
+      lw('M-60 -70Q-44 -76 -28 -70', 0.6),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([-62, -76], [-74, -42], [-66, -14], 18)),
     px(
       'digArm',
-      'armN',
+      'legFN',
       5,
       { surface: 'fur', role: 'feature' },
-      ...leg([52, -76], [70, -44], [68, -16], 19, 1.15),
+      ...leg([56, -60], [86, -46], [104, -20], 18, true, 1.2),
       ...claws(
         'second',
         [
-          [90, -24],
-          [90, -17],
-          [88, -10],
+          [124, -22],
+          [124, -15],
+          [122, -8],
         ],
-        24,
-        8,
+        22,
+        12,
         0.3,
       ),
     ),
-    px('ear', 'earN', 6, fur, ...ear(64, -112, 13)),
-    px('head', 'head', 7, fur, ...head(92, -76, 36, -26)),
+    px('ear', 'earN', 6, fur, ...ear(68, -94, 13)),
+    px('head', 'head', 7, fur, ...head(88, -62, 34, -30)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [98, -82],
-      [116, -86],
+      [93, -67],
+      [112, -69],
     ],
-    size: 21,
+    size: 22,
     iris: 'accent',
   },
-  head: [96, -78],
-  mouth: [124, -50],
-  center: [-18, -88],
+  head: [90, -64],
+  mouth: [116, -40],
+  center: [-18, -72],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'three stacked tuff slabs on a long digging back; long cream digging claws',
-  k: 0.86,
+  hook: 'a long low digger with five tuff plates rising out of the fur along its back; long digging claws forward',
+  k: 0.9,
   dx: -2,
 });
+
+const crag: Plate[] = [
+  [-72, -130, 24, 34, 10],
+  [-48, -150, 28, 44, 12],
+  [-20, -168, 32, 56, 12],
+  [12, -176, 32, 54, 8],
+  [40, -168, 26, 40, 4],
+  [60, -150, 20, 28, 0],
+];
 
 const tuffgrizzle = form({
   id: 'tuffgrizzle',
@@ -276,56 +286,54 @@ const tuffgrizzle = form({
       'legFF',
       1,
       fur,
-      ...leg([40, -72], [46, -40], [44, -14], 20),
-      ...leg([-80, -70], [-88, -40], [-82, -14], 19),
-    ),
-    px('slabs', 'body', 2, { surface: 'stone', role: 'hook' }, ...stack(-6, -166, 4, 70, 26, -2)),
-    px(
-      'body',
-      'body',
-      3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.26 } },
-      furBody(-26, -88, 92, 58, 8, -4),
-      ci('base', 12, -122, 48),
-      sub(tuft('base', [-110, -100], [-128, -110], 3, 20), 0.45),
-      lw('M-90 -112Q-74 -120 -58 -114', 0.6),
-      lw('M-58 -76Q-44 -84 -30 -78', 0.6),
+      ...leg([34, -84], [40, -48], [38, -14], 21, false),
+      ...leg([-90, -76], [-98, -44], [-92, -14], 20, false),
     ),
     px(
       'legs',
       'legFN',
-      4,
+      2,
       fur,
-      ...leg([60, -76], [66, -42], [64, -14], 23, 1.15),
-      ...leg([-62, -72], [-72, -40], [-64, -14], 22),
+      ...leg([56, -86], [62, -48], [60, -14], 24, true, 1.1),
+      ...leg([-68, -78], [-78, -44], [-70, -14], 22),
+    ),
+    px('plates', 'body', 3, { surface: 'stone', role: 'hook' }, ...plates(crag)),
+    px(
+      'body',
+      'body',
+      4,
+      { surface: 'fur', belly: { fill: 'second', depth: 0.26 } },
+      furBody(-32, -92, 86, 56, 8, -8),
+      ci('base', 8, -128, 54),
+      sub(tuft('base', [-112, -98], [-130, -110], 3, 20), 0.45),
+      ...roots(crag),
     ),
     px(
       'ruff',
       'body',
       5,
       { surface: 'fur', role: 'feature' },
-      tuft('base', [86, -104], [24, -120], 5, 84),
-      sub(tuft('second', [86, -104], [40, -116], 4, 60), 0.5),
-      lw('M58 -138Q48 -126 44 -112', 0.6),
+      tuft('base', [84, -110], [26, -124], 5, 80),
+      sub(tuft('second', [84, -110], [42, -120], 4, 56), 0.5),
     ),
-    px('ear', 'earN', 6, fur, ...ear(72, -134, 15)),
-    px('head', 'head', 7, fur, ...head(96, -98, 36, -18)),
+    px('ear', 'earN', 6, fur, ...ear(70, -144, 15)),
+    px('head', 'head', 7, fur, ...head(94, -110, 38, -18)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [102, -104],
-      [120, -107],
+      [100, -116],
+      [120, -118],
     ],
-    size: 22,
+    size: 23,
     iris: 'accent',
   },
-  head: [100, -100],
-  mouth: [126, -76],
-  center: [-20, -96],
+  head: [98, -112],
+  mouth: [126, -86],
+  center: [-20, -100],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'four tuff slabs stand as a cairn on a massive shoulder hump with a grizzled ruff',
+  hook: 'a crag of six tuff plates breaks out of the fur over a massive shoulder hump',
   k: 0.84,
   dx: -4,
 });
