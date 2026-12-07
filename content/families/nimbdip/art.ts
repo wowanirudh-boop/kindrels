@@ -19,20 +19,24 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'nimbdip';
-/** Turquoise back, rufous-cream belly and cheek, a pale cloud-white throat, a charcoal bill. */
-const sky = { base: '#1FA3B8', second: '#EE9A5C', accent: '#EAF0F2', extra: '#26303C' };
+/**
+ * A pied kingfisher: white plumage, black barring, crown, eye stripe and breast band, a charcoal
+ * bill, and a thin river-teal accent (the water cue) on the racket tips and crest tips.
+ */
+const sky = { base: '#EEF0EB', second: '#24272C', accent: '#2FA3B0', extra: '#1B1E23' };
 /** The storm final: the bill and crest slot turns storm slate. */
 const storm = { ...sky, extra: '#4A5767' };
-/** The burrow branch: the pale cloud slot turns river clay. */
-const clay = { base: '#1FA3B8', second: '#E39A5E', accent: '#A8683A', extra: '#26303C' };
+/** The burrow branch: the teal accent turns river clay (the terra cue). */
+const clay = { ...sky, accent: '#A8683A' };
 const r = Math.round;
+/** Black barring across the white wing coverts. */
 const spots: MarkingSpec = {
-  kind: 'spots',
-  fill: 'accent',
-  n: 5,
-  size: 0.09,
-  seed: 3,
-  area: [0, 0, 0.7, 0.7],
+  kind: 'bands',
+  fill: 'second',
+  n: 3,
+  size: 0.12,
+  angle: 70,
+  area: [0, 0, 0.85, 1],
 };
 
 /** The dagger bill from (x, y), `len` long and `d` deep at the base, tilted `ang` degrees down. */
@@ -58,7 +62,7 @@ function wing(rx: number, ry: number, tx: number, ty: number, w: number): Prim[]
   const my = ry + (ty - ry) * 0.45;
   return [
     lf('base', rx, ry, r(rx + (tx - rx) * 0.8), r(ry + (ty - ry) * 0.8), w, -6),
-    ...feathers('base', [mx, my], a - 6, a + 10, 3, len * 0.6, w * 0.5),
+    ...feathers('second', [mx, my], a - 6, a + 10, 3, len * 0.6, w * 0.5),
     sub(lf('base', rx + 4, ry + 6, r(mx), r(my), w * 0.75, -4), 0.5),
   ];
 }
@@ -74,14 +78,13 @@ const foot = (x: number, top: number): Prim[] => [
 /** Round head with the house marks: a white throat and a rufous ear stripe from the bill base to the nape. */
 const head = (x: number, y: number, h: number): Prim[] => [
   ci('base', x, y, h),
-  mk(el('accent', r(x + h * 0.55), r(y + h * 0.72), r(h * 0.6), r(h * 0.34), -8)),
+  mk(el('second', r(x - h * 0.15), r(y - h * 0.8), r(h * 0.95), r(h * 0.52), -8)),
   mk(
     pa(
       'second',
       `M${r(x + h * 0.95)} ${r(y + h * 0.08)}Q${r(x + h * 0.1)} ${r(y + h * 0.12)} ${r(x - h * 0.9)} ${r(y - h * 0.1)}Q${r(x - h * 0.2)} ${r(y + h * 0.5)} ${r(x + h * 0.95)} ${r(y + h * 0.42)}Z`,
     ),
   ),
-  mk(el('accent', r(x - h * 0.66), r(y + h * 0.4), r(h * 0.34), r(h * 0.26), -36)),
   lw(
     `M${r(x - h * 0.5)} ${r(y + h * 0.66)}Q${r(x - h * 0.2)} ${r(y + h * 0.9)} ${r(x + h * 0.2)} ${r(y + h * 0.96)}`,
     0.6,
@@ -95,7 +98,7 @@ const crest = (
   len: number,
   spread: number,
   n: number,
-  fill: 'base' | 'accent' = 'base',
+  fill: 'base' | 'second' | 'accent' = 'second',
 ): Prim[] => [
   tuft(fill, [x, y], [x - len, y - len * 0.45], n, spread),
   sub(tuft(fill, [x + len * 0.3, y - 4], [x - len * 0.35, y - len * 0.5], 3, spread * 0.6), 0.45),
@@ -164,26 +167,33 @@ const nimbdip = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-46, -84], 228, 256, 3, 56, 20, { shrink: 0.1 })),
-    pc('feet', 'legFN', 1, ...foot(-16, -26), ...foot(10, -26)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.45 } }, el('base', -6, -64, 56, 40, 14)),
-    px('wing', 'wingN', 3, { marking: { ...spots, size: 0.11 } }, ...wing(4, -88, -54, -70, 30)),
-    px('crest', 'crest', 4, { role: 'feature' }, ...crest(30, -142, 30, 30, 3)),
-    px('head', 'head', 5, {}, ...head(44, -104, 46)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(82, -104, 64, 26, 0)),
+    pc('tail', 'tail1', 1, ...feathers('second', [-58, -78], 214, 238, 3, 66, 20, { shrink: 0.1 })),
+    pc('feet', 'legFN', 1, ...foot(-12, -30), ...foot(12, -30)),
+    px(
+      'body',
+      'body',
+      2,
+      {},
+      el('base', -4, -64, 66, 32, 10),
+      mk(el('second', 40, -60, 12, 40, 10)),
+    ),
+    px('wing', 'wingN', 3, { marking: spots }, ...wing(10, -86, -66, -64, 30)),
+    px('crest', 'crest', 4, { role: 'feature' }, ...crest(36, -134, 30, 28, 3)),
+    px('head', 'head', 5, {}, ...head(50, -102, 40)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(82, -100, 64, 24, 4)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [46, -112],
-      [70, -114],
+      [52, -108],
+      [72, -110],
     ],
-    size: 30,
+    size: 26,
     iris: 'extra',
   },
-  head: [44, -104],
-  mouth: [146, -104],
-  center: [-6, -64],
+  head: [50, -102],
+  mouth: [146, -96],
+  center: [-4, -64],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a dagger bill held level on a forward-leaning perched chick with its tail cocked up',
@@ -201,7 +211,7 @@ const nimbplunge = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-30, -186], 232, 262, 3, 56, 22, { shrink: 0.1 })),
+    pc('tail', 'tail1', 1, ...feathers('second', [-30, -186], 232, 262, 3, 56, 22, { shrink: 0.1 })),
     pc('feet', 'legFN', 1, ...tucked(-6, -110)),
     px(
       'farwing',
@@ -209,16 +219,23 @@ const nimbplunge = form({
       1,
       {},
       lf('base', 12, -160, 4, -276, 48, -10),
-      ...feathers('base', [8, -250], 262, 284, 3, 52, 18, { shrink: 0.2 }),
+      ...feathers('second', [8, -250], 262, 284, 3, 52, 18, { shrink: 0.2 }),
     ),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.42 } }, el('base', 2, -138, 74, 50, 58)),
+    px(
+      'body',
+      'body',
+      2,
+      {},
+      el('base', 2, -138, 74, 50, 58),
+      mk(el('second', 26, -100, 12, 54, 58)),
+    ),
     px(
       'wing',
       'wingN',
       3,
       { role: 'feature', marking: spots },
       lf('base', 12, -146, -62, -262, 62, 10),
-      ...feathers('base', [-46, -236], 236, 258, 4, 66, 22, { shrink: 0.2 }),
+      ...feathers('second', [-46, -236], 236, 258, 4, 66, 22, { shrink: 0.2 }),
       sub(lf('base', 10, -148, -24, -210, 40, 6), 0.5),
     ),
     px(
@@ -226,8 +243,8 @@ const nimbplunge = form({
       'crest',
       4,
       { role: 'feature' },
-      ...feathers('base', [54, -112], 284, 318, 3, 86, 26, { shrink: 0.18 }),
-      ...feathers('extra', [56, -110], 296, 316, 2, 60, 14, { shrink: 0.1 }),
+      ...feathers('second', [54, -112], 284, 318, 3, 86, 26, { shrink: 0.18 }),
+      ...feathers('accent', [56, -110], 296, 316, 2, 60, 12, { shrink: 0.1 }),
     ),
     px('head', 'head', 5, {}, ...head(40, -80, 44)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(60, -54, 76, 32, 60)),
@@ -259,7 +276,7 @@ const nimbplunge = form({
  * racket-tipped streamers (new) under a swept storm-slate crest (new).
  */
 const racket = (x0: number, y0: number, x1: number, y1: number, bend: number): Prim[] => [
-  lf('accent', x0, y0, x1, y1, 12, bend),
+  lf('second', x0, y0, x1, y1, 12, bend),
   sub(
     lf(
       'accent',
@@ -287,7 +304,7 @@ const nimbstorm = form({
       0,
       {},
       lf('base', 14, -150, 92, -214, 50, 10),
-      ...feathers('base', [74, -200], 286, 318, 3, 46, 18, { shrink: 0.15 }),
+      ...feathers('second', [74, -200], 286, 318, 3, 46, 18, { shrink: 0.15 }),
     ),
     px(
       'streamers',
@@ -297,16 +314,23 @@ const nimbstorm = form({
       ...racket(-10, -86, -104, -84, -12),
       ...racket(-4, -80, -92, -44, 10),
     ),
-    pc('tail', 'tail1', 1, ...feathers('base', [-8, -84], 128, 160, 3, 36, 20)),
+    pc('tail', 'tail1', 1, ...feathers('second', [-8, -84], 128, 160, 3, 36, 20)),
     pc('feet', 'legFN', 1, ...tucked(20, -86)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.5 } }, el('base', 2, -124, 34, 56, -18)),
+    px(
+      'body',
+      'body',
+      2,
+      {},
+      el('base', 2, -124, 34, 56, -18),
+      mk(el('second', 10, -156, 36, 10, -18)),
+    ),
     px(
       'wing',
       'wingN',
       3,
       { marking: spots },
       lf('base', -4, -146, -96, -208, 56, -10),
-      ...feathers('base', [-80, -200], 214, 252, 4, 50, 20, { shrink: 0.15 }),
+      ...feathers('second', [-80, -200], 214, 252, 4, 50, 20, { shrink: 0.15 }),
       sub(lf('base', -2, -148, -50, -184, 32, -6), 0.5),
     ),
     px('crest', 'crest', 4, { role: 'feature' }, ...stormCrest(8, -204, 0.7)),
@@ -340,14 +364,13 @@ const nimbburrow = form({
   palette: clay,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-74, -84], 196, 222, 3, 38, 22)),
+    pc('tail', 'tail1', 1, ...feathers('second', [-74, -84], 196, 222, 3, 38, 22)),
     pc('feet', 'legFN', 4, ...digFoot(-30, -34), ...digFoot(18, -34)),
     px(
       'body',
       'body',
       2,
       {
-        belly: { fill: 'second', depth: 0.42 },
         marking: { kind: 'bands', fill: 'accent', n: 2, size: 0.1, angle: 70, area: [0, 0, 0.7, 0.6] },
       },
       el('base', -12, -72, 72, 52, 6),

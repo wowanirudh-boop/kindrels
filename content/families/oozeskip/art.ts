@@ -1,10 +1,11 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
+  claws,
+  dustKick,
   el,
   form,
   lf,
-  limb,
   lw,
   mk,
   motion,
@@ -14,7 +15,6 @@ import {
   provenance,
   px,
   spadeClaws,
-  strata,
   sub,
 } from '../../art/plans/kit';
 
@@ -79,28 +79,51 @@ const angOf = (t: T) => {
 const seams = (pts: [number, number, number][]) =>
   pts.map(([x, y, r]) => lw(`M${x - r} ${y - r * 0.4}Q${x} ${y + r * 0.5} ${x + r} ${y}`, 0.6));
 
-/** A stocky leg with a webbed, blunt-nailed foot. */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot: 'paw' | 'sole' = 'paw', len = 2.4) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.55,
-    fill: 'base',
-    foot,
-    footLen: t * 0.55 * len,
-    toes: 3,
-    claws: 'extra',
-  });
-
-/** A folded or paddling foreleg: upper arm, forearm and a round webbed paw at `paw`. */
-const arm = (sh: XY, elb: XY, paw: XY, t: number, ang = 0) => [
-  ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.8),
-  sub(ca('base', elb[0], elb[1], paw[0], paw[1], t * 0.8, t * 0.65), 0.5),
-  sub(el('base', paw[0], paw[1], t * 1.05, t * 0.72, ang), 0.5),
-  lw(`M${R(paw[0] + t * 0.3)} ${R(paw[1] - t * 0.5)}L${R(paw[0] + t * 0.7)} ${R(paw[1])}`, 0.6),
-];
+/**
+ * A tapered capybara leg through hip → knee (or elbow) → hock (or wrist) to a toed foot on the
+ * ground. `up` is the thigh or upper arm, drawn inside the body piece so the haunch blends into the
+ * body's outline; `low` is the shin, the long hock segment and the foot with toe seams and nails.
+ * With `lift`, the foot is a raised paw at `hock` instead of a planted sole.
+ */
+function limbT(hip: XY, knee: XY, hock: XY, t: number, o: { lift?: boolean; nails?: boolean } = {}) {
+  const up = ca('base', hip[0], hip[1], knee[0], knee[1], t, R(t * 0.62));
+  const low: Prim[] = [ca('base', knee[0], knee[1], hock[0], hock[1], R(t * 0.58), R(t * 0.42))];
+  const r = Math.max(6, R(t * 0.4));
+  if (o.lift) {
+    low.push(sub(el('base', hock[0] + r * 0.5, hock[1] + 2, R(r * 1.6), R(r * 1.05), 30), 0.5));
+    return { up, low };
+  }
+  const ank: XY = [hock[0] + 3, -r];
+  const fl = R(t * 1.5);
+  const h = Math.max(14, R(t * 0.5));
+  const cx = ank[0] + fl * 0.32;
+  low.push(
+    sub(ca('base', hock[0], hock[1], ank[0], ank[1], R(t * 0.42), r), 0.5),
+    sub(el('base', R(cx), R(-h / 2), R(fl / 2), R(h / 2)), 0.5),
+    lw(
+      `M${R(cx + fl * 0.12)} ${R(-h * 0.9)}Q${R(cx + fl * 0.16)} ${R(-h * 0.5)} ${R(cx + fl * 0.12)} -1`,
+      0.6,
+    ),
+    lw(
+      `M${R(cx - fl * 0.08)} ${R(-h * 0.9)}Q${R(cx - fl * 0.04)} ${R(-h * 0.5)} ${R(cx - fl * 0.08)} -1`,
+      0.6,
+    ),
+  );
+  if (o.nails !== false)
+    low.push(
+      ...claws(
+        'extra',
+        [
+          [R(cx + fl * 0.42), R(-h * 0.45)],
+          [R(cx + fl * 0.24), R(-h * 0.35)],
+        ],
+        11,
+        8,
+        0.15,
+      ),
+    );
+  return { up, low };
+}
 
 /** A webbed foot: three toes fanning from `at` towards `deg`, the web scalloped between them. */
 function webFoot(at: XY, deg: number, len: number): Prim[] {
@@ -142,6 +165,10 @@ const barrel = (t: T, hump = 0) =>
 const bS = frame(-26, -72, -4, 0.66);
 const tS = frame(54, -112, -22, 0.8);
 const hS = head(tS);
+const sHF = limbT([-82, -64], [-70, -36], [-88, -20], 15);
+const sFF = limbT([16, -62], [36, -46], [48, -40], 14, { lift: true });
+const sHN = limbT([-60, -66], [-46, -36], [-64, -20], 17);
+const sFN = limbT([28, -62], [34, -36], [30, -18], 14);
 const oozeskip = form({
   id: 'oozeskip',
   family,
@@ -151,13 +178,7 @@ const oozeskip = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([-76, -60], [-74, -36], [-80, -12], 18),
-      ...arm([18, -62], [36, -46], [50, -40], 11, -20),
-    ),
+    pc('legsF', 'legFF', 1, sHF.up, ...sHF.low, sFF.up, ...sFF.low),
     pc('ear', 'earN', 2, ...hS.ear),
     px(
       'body',
@@ -165,31 +186,26 @@ const oozeskip = form({
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
       barrel(bS),
+      sHN.up,
+      sFN.up,
       ...seams([
         [-70, -96, 8],
         [-36, -112, 8],
         [-4, -110, 8],
-        [-44, -80, 8],
       ]),
     ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([-54, -58], [-50, -34], [-56, -12], 20),
-      ...leg([28, -58], [34, -34], [30, -12], 16),
-    ),
+    pc('legs', 'legFN', 4, ...sHN.low, ...sFN.low),
     px('head', 'head', 5, fur, ...hS.skull),
     px(
       'splash',
       'root',
       6,
       { surface: 'glossy', role: 'hook' },
-      pa('accent', 'M-100 0C-96 -10 -60 -12 -10 -11C30 -10 52 -6 56 0Z'),
-      drop([-86, -12], [-100, -44], 13),
-      drop([-94, -8], [-112, -26], 12),
-      drop([48, -8], [62, -34], 12),
-      lw('M-80 -5Q-40 -9 20 -5', 0.6),
+      pa('accent', 'M-104 0C-100 -10 -60 -12 -10 -11C30 -10 56 -6 60 0Z'),
+      drop([-92, -12], [-104, -44], 13),
+      drop([-100, -8], [-116, -26], 12),
+      drop([52, -8], [64, -34], 12),
+      lw('M-84 -5Q-40 -9 20 -5', 0.6),
     ),
   ],
   eyes: { style: 'round', at: hS.eyes, size: 20 },
@@ -200,7 +216,7 @@ const oozeskip = form({
   anatomy: ['legs', 'jaws'],
   hook: 'a round algae-olive capybara pup skipping nose-up through a puddle, a big blunt boxy muzzle',
   k: 0.98,
-  dx: 8,
+  dx: 10,
   dy: -2,
 });
 
@@ -274,26 +290,59 @@ const oozewade = form({
 });
 
 /* ---------------------------------------------------------------------------------------------
- * Oozebarrow: the wallow bull, standing heavy in its mud mound and digging in with spade-clawed
- * forefeet: a raised coarse-haired shoulder hump caked in a soil crust with earth strata, and the
- * dark scent gland on its snout.
+ * Oozebarrow: the wallow bull digging into its mud mound: head down, one spade-clawed forefoot
+ * raised to dig, a dust kick behind; a cracked cake of soil over its back and low shoulder hump,
+ * and the dark scent gland on its snout.
  * ------------------------------------------------------------------------------------------- */
-const bB = frame(-30, -98, 0, 1);
-const tB = frame(82, -100, 16, 0.95);
-const hB = head(tB, true);
 /**
- * The caked crust over the back and hump (clipped to the body): a band along the top line with a
- * lumpy, dripping lower edge, so the fur still shows on the flanks. `hump` matches the barrel's.
+ * A crust caked along the back in the body frame `t`: an irregular cake that rides the top line
+ * (lumps standing a little proud of the fur) with a broken lower edge, plus crack lines. `hump`
+ * matches the barrel's. Drawn as a sub-part over the body, so it reads as a layer on the fur.
  */
-const crust = (fill: 'second' | 'extra', hump: number) => {
-  const y = (v: number) => R(v + 14 - hump * 0.4);
-  return mk(
-    pa(
-      fill,
-      `M-150 -100L-150 ${y(-200)}L100 ${y(-200)}L100 -128L80 -122Q72 -106 62 -${R(128 + hump * 0.3)}L30 ${y(-140)}Q20 ${y(-118)} 8 ${y(-142)}L-28 ${y(-144)}Q-38 ${y(-122)} -50 ${y(-142)}L-84 ${y(-136)}Q-96 ${y(-114)} -106 ${y(-130)}L-150 -112Z`,
-    ),
-  );
-};
+function cake(t: T, fill: 'second' | 'extra', hump: number, depth = 1): Prim[] {
+  const d = (v: number) => R(v * depth);
+  const top: [number, number][] = [
+    [-102, -40],
+    [-100, -62],
+    [-88, -82],
+    [-66, -88],
+    [-44, -84],
+    [-22, -90 - hump * 0.5],
+    [2, -87 - hump],
+    [26, -85 - hump * 0.8],
+    [48, -76],
+    [66, -62],
+  ];
+  const bottom: [number, number][] = [
+    [60, -56],
+    [46, -66 + d(4)],
+    [38, -50 + d(8)],
+    [26, -70 - hump * 0.5],
+    [4, -72 - hump * 0.6 + d(4)],
+    [-12, -56 + d(8)],
+    [-26, -72 + d(4)],
+    [-48, -72 + d(4)],
+    [-60, -54 + d(8)],
+    [-74, -72 + d(4)],
+    [-92, -64],
+    [-100, -40 + d(6)],
+  ];
+  const pts = [...top, ...bottom].map(([x, y]) => P(t, x, y));
+  return [
+    sub(pa(fill, `M${pts.join('L')}Z`), 0.5),
+    lw(`M${P(t, -70, -84)}L${P(t, -62, -70)}L${P(t, -68, -60)}`, 0.6),
+    lw(`M${P(t, -8, -86 - hump)}L${P(t, -2, -72 - hump * 0.6)}`, 0.6),
+    lw(`M${P(t, 36, -78 - hump * 0.6)}L${P(t, 30, -64)}`, 0.6),
+  ];
+}
+
+const bB = frame(-24, -90, 4, 0.9);
+const tB = frame(76, -72, 30, 0.92);
+const hB = head(tB, true);
+const bHF = limbT([-96, -70], [-84, -40], [-104, -22], 24);
+const bFF = limbT([30, -68], [36, -40], [32, -20], 21);
+const bHN = limbT([-72, -68], [-56, -40], [-76, -22], 27);
+const bFN = limbT([46, -72], [70, -64], [86, -48], 19, { lift: true });
 const oozebarrow = form({
   id: 'oozebarrow',
   family,
@@ -308,85 +357,79 @@ const oozebarrow = form({
       'root',
       0,
       { surface: 'stone', role: 'hook' },
-      pa(
-        'second',
-        'M-136 0C-134 -26 -110 -40 -80 -36C-50 -32 -20 -30 10 -30C50 -30 96 -34 116 -18C124 -12 126 -4 126 0Z',
-      ),
-      sub(el('second', -112, -36, 18, 11, -12), 0.5),
-      sub(el('accent', 10, -10, 34, 7, 0), 0.45),
+      pa('second', 'M-124 0C-126 -28 -108 -44 -86 -40C-50 -34 -10 -32 30 -32C70 -32 108 -30 116 0Z'),
+      sub(el('accent', 6, -10, 32, 7, 0), 0.45),
       lw('M-120 -16Q-80 -22 -40 -16', 0.6),
     ),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([-100, -78], [-104, -44], [-112, -14], 26),
-      ...leg([30, -78], [40, -46], [34, -14], 22),
-    ),
+    px('dust', 'root', 1, { surface: 'matte' }, ...dustKick('second', [-104, -2], 14, -1, 2)),
+    pc('legsF', 'legFF', 1, bHF.up, ...bHF.low, bFF.up, ...bFF.low),
     pc('ear', 'earN', 2, ...hB.ear),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.2 } },
-      barrel(bB, 26),
-      // The soil crust caked over the hump, banded with earth strata (Terra).
-      crust('extra', 26),
-      ...strata('second', -130, 80, [-168], 14, 4),
-      lw('M-70 -150L-62 -136M-20 -190L-24 -174M30 -150L36 -136', 0.7),
+      barrel(bB, 10),
+      bHN.up,
+      bFN.up,
+      // A cracked cake of soil over the back (Terra).
+      ...cake(bB, 'extra', 10, 0.8),
       ...seams([
-        [-60, -96, 11],
-        [-20, -92, 11],
-        [20, -96, 11],
+        [-50, -66, 11],
+        [-10, -62, 11],
       ]),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([-72, -76], [-76, -42], [-82, -14], 30),
-      ...arm([52, -80], [72, -50], [88, -30], 18, 20),
-      ...spadeClaws('second', [98, -30], 34, { angle: 30 }),
+      ...bHN.low,
+      ...bFN.low,
+      ...spadeClaws('second', [96, -44], 36, { angle: 70, spread: 30 }),
     ),
     px('head', 'head', 5, fur, ...hB.skull),
   ],
   eyes: { style: 'stern', at: hB.eyes, size: 25 },
   head: tB(0, 0),
   mouth: hB.mouth,
-  center: [-30, -98],
+  center: [-28, -94],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'a heavy bull digging into its mud mound with spade-clawed forefeet, a soil crust with earth strata over its high hump, a dark scent gland on its snout',
-  k: 0.72,
+  hook: 'a heavy bull digging into its mud mound, head down and a spade-clawed forefoot raised, a cracked cake of soil over its back, a dark scent gland on its snout',
+  k: 0.76,
   dx: 2,
 });
 
 /* ---------------------------------------------------------------------------------------------
  * Oozecrust: the same bull braced low and wide in a sulphur spring: its mud crust has turned to a
- * pale mineral crust, and clusters of short yellow sulphur crystals with toxic violet tips break
- * through it, venting curls of violet steam.
+ * pale mineral crust, and druse patches of short yellow sulphur crystals with toxic violet tips
+ * break through it on the shoulder and hip, venting curls of violet steam.
  * ------------------------------------------------------------------------------------------- */
 /** A short sulphur crystal prism (`accent`) from (x, y) along `deg`, with a toxic violet tip. */
 function crystal(x: number, y: number, len: number, deg: number): Prim[] {
   const a = (deg * Math.PI) / 180;
   const ux = Math.cos(a);
   const uy = Math.sin(a);
-  const w = len * 0.34;
+  const w = len * 0.24;
   const at = (u: number, v: number) => [R(x + ux * u - uy * v), R(y + uy * u + ux * v)];
   return [
     sub(
-      po(
-        'accent',
-        ...at(0, -w),
-        ...at(len * 0.72, -w * 0.85),
-        ...at(len, 0),
-        ...at(len * 0.72, w * 0.85),
-        ...at(0, w),
-      ),
+      po('accent', ...at(0, -w), ...at(len * 0.66, -w), ...at(len, 0), ...at(len * 0.66, w), ...at(0, w)),
       0.5,
     ),
-    sub(po('extra', ...at(len * 0.8, -w * 0.62), ...at(len * 1.04, 0), ...at(len * 0.8, w * 0.62)), 0.45),
+    sub(po('extra', ...at(len * 0.74, -w * 0.78), ...at(len * 1.03, 0), ...at(len * 0.74, w * 0.78)), 0.45),
   ];
+}
+/** A druse: a pale crust boss on the flank with crystals fanning out of it around `deg`. */
+function druse(x: number, y: number, r: number, deg: number, lens: number[]): Prim[] {
+  const out: Prim[] = [sub(el('second', x, y, r, R(r * 0.8), 0), 0.5)];
+  const n = lens.length;
+  lens.forEach((l, i) => {
+    const a = deg + (n === 1 ? 0 : -40 + (80 * i) / (n - 1));
+    const rad = (a * Math.PI) / 180;
+    out.push(...crystal(R(x + Math.cos(rad) * r * 0.3), R(y + Math.sin(rad) * r * 0.3), l, a));
+  });
+  return out;
 }
 /** A rising curl of toxic steam: a tapering S-shaped wisp from (x, y) upward. */
 const wisp = (x: number, y: number, h: number, sw: number) =>
@@ -397,9 +440,13 @@ const wisp = (x: number, y: number, h: number, sw: number) =>
     ),
     0.45,
   );
-const bC = frame(-26, -92, 0, 1);
-const tC = frame(86, -116, 0, 0.92);
+const bC = frame(-26, -90, 0, 1);
+const tC = frame(86, -112, 0, 0.92);
 const hC = head(tC);
+const cHF = limbT([-104, -70], [-122, -40], [-136, -22], 25);
+const cFF = limbT([30, -70], [48, -42], [52, -22], 22);
+const cHN = limbT([-74, -68], [-90, -38], [-104, -22], 29);
+const cFN = limbT([52, -70], [74, -42], [82, -22], 24);
 const oozecrust = form({
   id: 'oozecrust',
   family,
@@ -409,59 +456,43 @@ const oozecrust = form({
   palette: crustPal,
   surface: 'fur',
   pieces: [
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([-96, -74], [-118, -42], [-130, -14], 26, 'sole', 2.4),
-      ...leg([30, -74], [48, -44], [52, -14], 22),
-    ),
-    pc('steam', 'tail1', 2, wisp(-74, -170, 50, 14), wisp(10, -180, 46, -12)),
+    pc('legsF', 'legFF', 1, cHF.up, ...cHF.low, cFF.up, ...cFF.low),
+    pc('steam', 'tail1', 2, wisp(-84, -150, 46, 14), wisp(26, -128, 40, -12)),
     pc('ear', 'earN', 3, ...hC.ear),
-    px(
-      'crystals',
-      'body',
-      3,
-      { surface: 'stone', role: 'hook' },
-      ...crystal(-96, -140, 40, -135),
-      ...crystal(-84, -150, 50, -105),
-      ...crystal(-40, -158, 46, -112),
-      ...crystal(-28, -160, 54, -82),
-      ...crystal(18, -150, 42, -66),
-    ),
     px(
       'body',
       'body',
       4,
       { ...fur, belly: { fill: 'second', depth: 0.2 } },
-      barrel(bC, 14),
+      barrel(bC, 6),
+      cHN.up,
+      cFN.up,
       // The pale mineral crust that has replaced the mud.
-      crust('second', 14),
-      lw('M-70 -150L-62 -138M-30 -156L-26 -142M10 -152L8 -138', 0.7),
-      ...seams([
-        [-60, -86, 10],
-        [-20, -84, 10],
-        [20, -88, 10],
-      ]),
+      ...cake(bC, 'second', 6, 1),
+      ...seams([[-20, -78, 10]]),
     ),
-    pc(
-      'legs',
-      'legFN',
+    pc('legs', 'legFN', 5, ...cHN.low, ...cFN.low),
+    px(
+      'druses',
+      'body',
       6,
-      ...leg([-66, -72], [-90, -42], [-98, -14], 32, 'sole', 2.6),
-      ...leg([52, -74], [74, -44], [80, -14], 24),
+      { surface: 'stone', role: 'hook' },
+      // Hip and shoulder druses break through the crust on the flanks; one small cluster on top.
+      ...druse(-106, -122, 22, -140, [42, 54, 42]),
+      ...druse(36, -132, 20, -60, [40, 52, 40]),
+      ...druse(-30, -166, 12, -90, [30]),
     ),
     px('head', 'head', 7, fur, ...hC.skull),
   ],
-  eyes: { style: 'stern', at: hC.eyes, size: 24, iris: 'accent' },
+  eyes: { style: 'stern', at: hC.eyes, size: 26, iris: 'accent' },
   head: tC(0, 0),
   mouth: hC.mouth,
-  center: [-26, -92],
+  center: [-26, -90],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'braced low and wide, a pale mineral crust broken by clusters of short yellow sulphur crystals with violet tips, venting violet steam',
-  k: 0.78,
-  dx: -6,
+  hook: 'braced low and wide, a pale mineral crust broken on shoulder and hip by druses of yellow sulphur crystals with violet tips, venting violet steam',
+  k: 0.72,
+  dx: 0,
 });
 
 export default {
