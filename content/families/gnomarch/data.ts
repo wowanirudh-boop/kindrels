@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -106,23 +106,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sneer',
-          'frost-nip',
+          'mud-fling',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'inner-force',
-          'hold-fast',
-          'rime-dart',
-          'gloom-pulse',
+          'dust-spiral',
+          'quick-step',
+          'clod-hurl',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'rising-knee',
+          'boulder-roll',
           'steady-breath',
           'ambush-maul',
           'umbral-wave',
-          'guard-breaker',
+          'crag-crash',
+          'bedrock-pulse',
           'crushing-hug',
-          'permafrost-maul',
-          'frost-lance',
+          'quicksand-trap',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'core-eruption',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],

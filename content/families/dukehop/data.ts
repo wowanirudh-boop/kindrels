@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'numbing-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
@@ -139,7 +139,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,11 +147,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'crystal-ward',
           },
           {
             level: 212,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'clod-hurl',
+          'glacier-glide',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
+          'gale-slice',
           'numbing-pulse',
-          'furrow-charge',
           'rising-knee',
-          'echo-burst',
+          'crushing-hug',
           'arc-lance',
-          'fault-line',
           'storm-call',
+          'frost-lance',
           'grapple-throw',
-          'bedrock-pulse',
-          'charged-field',
-          'all-in-rush',
-          'mountain-breaker',
+          'guard-breaker',
           'crystal-ward',
-          'surge-ram',
+          'all-in-rush',
+          'charged-field',
+          'skyfall-strike',
+          'mountain-breaker',
           'grand-clamour',
           'overload-crash',
-          'core-eruption',
-          'vanguard-smash',
+          'glacier-drop',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'numbing-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
@@ -372,7 +372,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,11 +380,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'crystal-ward',
           },
           {
             level: 212,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'clod-hurl',
+          'glacier-glide',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
+          'gale-slice',
           'numbing-pulse',
-          'furrow-charge',
           'rising-knee',
-          'echo-burst',
+          'crushing-hug',
           'arc-lance',
-          'fault-line',
           'storm-call',
+          'frost-lance',
           'grapple-throw',
-          'bedrock-pulse',
-          'charged-field',
-          'all-in-rush',
-          'mountain-breaker',
+          'guard-breaker',
           'crystal-ward',
-          'surge-ram',
+          'all-in-rush',
+          'charged-field',
+          'skyfall-strike',
+          'mountain-breaker',
           'grand-clamour',
           'overload-crash',
-          'core-eruption',
-          'vanguard-smash',
+          'glacier-drop',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -593,11 +593,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'numbing-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
@@ -605,7 +605,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -613,11 +613,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
@@ -625,11 +625,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'crystal-ward',
           },
           {
             level: 212,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -673,7 +673,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
@@ -681,36 +681,36 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'clod-hurl',
+          'glacier-glide',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
+          'gale-slice',
           'numbing-pulse',
-          'furrow-charge',
           'rising-knee',
-          'echo-burst',
+          'crushing-hug',
           'arc-lance',
-          'fault-line',
           'storm-call',
+          'frost-lance',
           'grapple-throw',
-          'bedrock-pulse',
-          'charged-field',
-          'all-in-rush',
-          'mountain-breaker',
+          'guard-breaker',
           'crystal-ward',
-          'surge-ram',
+          'all-in-rush',
+          'charged-field',
+          'skyfall-strike',
+          'mountain-breaker',
           'grand-clamour',
           'overload-crash',
-          'core-eruption',
-          'vanguard-smash',
+          'glacier-drop',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],

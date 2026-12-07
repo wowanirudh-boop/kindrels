@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -216,32 +216,32 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'glacier-glide',
+          'clod-hurl',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'rising-knee',
+          'furrow-charge',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'frost-lance',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'guard-breaker',
+          'fault-line',
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'glacier-drop',
+          'tectonic-crush',
           'wildwood-rite',
           'vanguard-smash',
           'maelstrom-crush',
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -449,32 +449,32 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'glacier-glide',
+          'clod-hurl',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'rising-knee',
+          'furrow-charge',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'frost-lance',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'guard-breaker',
+          'fault-line',
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'glacier-drop',
+          'tectonic-crush',
           'wildwood-rite',
           'vanguard-smash',
           'maelstrom-crush',

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -159,92 +159,92 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'piston-drive',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'verdant-siphon',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'anvil-drop',
           },
           {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'wildwood-rite',
           },
           {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'coilgun-blast',
           },
           {
             level: 460,
-            moveId: 'ironbark-ram',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'leaf-dart',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'drowsy-pollen',
           'plate-up',
           'crushing-hug',
           'forge-hammer',
-          'bedrock-pulse',
+          'deluge-beam',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
-          'bulwark-plating',
-          'all-in-rush',
+          'vortex-lance',
           'piston-drive',
-          'crystal-ward',
-          'verdant-siphon',
-          'titan-press',
+          'bracing-stance',
+          'bulwark-plating',
+          'riptide-rush',
+          'all-in-rush',
           'anvil-drop',
-          'coilgun-blast',
-          'glacier-drop',
-          'wildwood-rite',
-          'tectonic-crush',
           'ironbark-ram',
+          'abyss-geyser',
+          'wildwood-rite',
+          'titan-press',
+          'coilgun-blast',
+          'maelstrom-crush',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -403,92 +403,92 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'piston-drive',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'verdant-siphon',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'anvil-drop',
           },
           {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'wildwood-rite',
           },
           {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'coilgun-blast',
           },
           {
             level: 460,
-            moveId: 'ironbark-ram',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'leaf-dart',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'drowsy-pollen',
           'plate-up',
           'crushing-hug',
           'forge-hammer',
-          'bedrock-pulse',
+          'deluge-beam',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
-          'bulwark-plating',
-          'all-in-rush',
+          'vortex-lance',
           'piston-drive',
-          'crystal-ward',
-          'verdant-siphon',
-          'titan-press',
+          'bracing-stance',
+          'bulwark-plating',
+          'riptide-rush',
+          'all-in-rush',
           'anvil-drop',
-          'coilgun-blast',
-          'glacier-drop',
-          'wildwood-rite',
-          'tectonic-crush',
           'ironbark-ram',
+          'abyss-geyser',
+          'wildwood-rite',
+          'titan-press',
+          'coilgun-blast',
+          'maelstrom-crush',
         ],
         teachable: [
           'bite',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -579,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -615,7 +615,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -647,92 +647,92 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'piston-drive',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'verdant-siphon',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'anvil-drop',
           },
           {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'wildwood-rite',
           },
           {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'coilgun-blast',
           },
           {
             level: 460,
-            moveId: 'ironbark-ram',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'leaf-dart',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'drowsy-pollen',
           'plate-up',
           'crushing-hug',
           'forge-hammer',
-          'bedrock-pulse',
+          'deluge-beam',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
-          'bulwark-plating',
-          'all-in-rush',
+          'vortex-lance',
           'piston-drive',
-          'crystal-ward',
-          'verdant-siphon',
-          'titan-press',
+          'bracing-stance',
+          'bulwark-plating',
+          'riptide-rush',
+          'all-in-rush',
           'anvil-drop',
-          'coilgun-blast',
-          'glacier-drop',
-          'wildwood-rite',
-          'tectonic-crush',
           'ironbark-ram',
+          'abyss-geyser',
+          'wildwood-rite',
+          'titan-press',
+          'coilgun-blast',
+          'maelstrom-crush',
         ],
         teachable: [
           'bite',
@@ -798,7 +798,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   oakshoot:
     'A forest tapir whose back grows palm fronds edged with steel, like saw-grass or machete leaves: one sprig on the striped calf, a fan on the youngster, a great blade crest on the heavy final.',
-  oakshear: 'Head lowered mid-stride.',
+  oakshear:
+    'Head lowered mid-stride; the calf stripes fade to faint remnants and leaf-vein seams show on the flank; the sprig becomes a fan of steel-edged fronds along the spine.',
   oakglaive:
     'A heavy, low-headed tapir under a great crest of blade fronds. Trailcutters follow an Oakglaive through the thicket; the path behind it is already cleared.',
 };

@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'frost-lance',
           },
           {
             level: 175,
-            moveId: 'mind-spike',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'clear-mind',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spectre-crash',
           },
           {
             level: 400,
@@ -202,11 +202,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
@@ -224,26 +224,26 @@ export const FAMILY = defineFamily(
           'frost-armour',
           'rolling-charge',
           'rain-chant',
-          'kinetic-shove',
+          'rising-knee',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'mindfield-weave',
+          'guard-breaker',
           'fin-blade',
-          'permafrost-maul',
-          'mind-spike',
+          'frost-lance',
+          'iron-stance',
           'crystal-ward',
           'all-in-rush',
           'riptide-rush',
-          'clear-mind',
+          'hollowing-gaze',
           'cold-snap',
           'titan-press',
           'glacier-drop',
           'abyss-geyser',
-          'vanguard-smash',
+          'spectre-crash',
           'tidal-mend',
+          'vanguard-smash',
           'maelstrom-crush',
-          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'sound', 'weather'],
         evolutions: [],

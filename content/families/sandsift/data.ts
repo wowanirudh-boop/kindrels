@@ -780,6 +780,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sandsift:
     'A desert snake that rears its neck in an S-curve; its tail curls into a loop, and at the final the loop becomes a star map.',
-  duneloop: 'Adds the tail loop.',
-  starwinder: 'Rears tall. Old maps of the desert sky were copied from the backs of sleeping Starwinders.',
+  duneloop: 'Adds the tail loop; three spots.',
+  starwinder:
+    'Rears tall; the spots become pale stars on a night-blue stripe along the back. Old maps of the desert sky were copied from the backs of sleeping Starwinders.',
 };

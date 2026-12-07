@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'coil-lash',
           },
           {
+            level: 88,
+            moveId: 'regal-poise',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'clod-hurl',
+          'cheap-shot',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
-          'regal-poise',
-          'furrow-charge',
+          'gale-slice',
           'coil-lash',
-          'echo-burst',
+          'regal-poise',
+          'crushing-hug',
           'ancestral-blast',
-          'fault-line',
+          'ambush-maul',
           'storm-call',
           'horncrest-charge',
-          'bedrock-pulse',
+          'umbral-wave',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'mountain-breaker',
+          'eclipse-rend',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
           'cataclysm-breath',
-          'tectonic-crush',
+          'grim-reckoning',
           'tyrant-crush',
           'bracing-stance',
           'tempest-arc',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'coil-lash',
           },
           {
+            level: 88,
+            moveId: 'regal-poise',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'clod-hurl',
+          'cheap-shot',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
-          'regal-poise',
-          'furrow-charge',
+          'gale-slice',
           'coil-lash',
-          'echo-burst',
+          'regal-poise',
+          'crushing-hug',
           'ancestral-blast',
-          'fault-line',
+          'ambush-maul',
           'storm-call',
           'horncrest-charge',
-          'bedrock-pulse',
+          'umbral-wave',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'mountain-breaker',
+          'eclipse-rend',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
           'cataclysm-breath',
-          'tectonic-crush',
+          'grim-reckoning',
           'tyrant-crush',
           'bracing-stance',
           'tempest-arc',

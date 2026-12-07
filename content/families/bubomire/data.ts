@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'bile-spit',
-          },
-          {
-            level: 23,
             moveId: 'gall-strike',
           },
           {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'cinder-flick',
           'stare-down',
-          'bile-spit',
           'gall-strike',
-          'inner-force',
+          'bile-spit',
+          'clod-hurl',
           'quick-step',
-          'glacier-glide',
+          'hot-paw',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'furrow-charge',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'blaze-rush',
+          'bedrock-pulse',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
+          'quicksand-trap',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'glacier-drop',
+          'kiln-crash',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'core-eruption',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

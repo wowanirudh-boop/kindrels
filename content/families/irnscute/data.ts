@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'plate-up',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -214,24 +214,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'burnish',
           'cheap-shot',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
           'gear-grind',
+          'glacier-glide',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
-          'alloy-lash',
+          'flare-lash',
+          'plate-up',
           'crushing-hug',
           'magnetic-lance',
-          'fault-line',
+          'blaze-rush',
           'forge-hammer',
           'umbral-wave',
-          'quicksand-trap',
+          'frost-armour',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',

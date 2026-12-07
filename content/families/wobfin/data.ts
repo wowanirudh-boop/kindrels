@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'fin-blade',
           },
           {
             level: 193,
@@ -167,23 +167,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
-            moveId: 'clear-mind',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
-            moveId: 'tidal-mend',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'spray-shot',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'tide-pull',
           'current-ram',
-          'glacier-glide',
+          'clod-hurl',
           'undertow',
           'quick-step',
-          'sweep-kick',
+          'rubble-toss',
           'rain-chant',
-          'kinetic-shove',
+          'boulder-roll',
           'steady-breath',
           'breaker-slam',
-          'rising-knee',
+          'ecliptic-swing',
           'deluge-beam',
           'echo-burst',
-          'mindfield-weave',
+          'bolide-crash',
           'crushing-hug',
+          'bedrock-pulse',
           'fin-blade',
-          'frost-lance',
           'bracing-stance',
-          'all-in-rush',
-          'clear-mind',
-          'riptide-rush',
-          'mountain-breaker',
-          'abyss-geyser',
-          'maelstrom-crush',
-          'glacier-drop',
-          'grand-clamour',
           'tidal-mend',
-          'vanguard-smash',
+          'jagged-ground',
+          'all-in-rush',
+          'riptide-rush',
+          'core-eruption',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'landslip-barrage',
           'titan-press',
+          'sand-call',
+          'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'fin-blade',
           },
           {
             level: 193,
@@ -400,23 +400,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
-            moveId: 'clear-mind',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
-            moveId: 'tidal-mend',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'spray-shot',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'tide-pull',
           'current-ram',
-          'glacier-glide',
+          'clod-hurl',
           'undertow',
           'quick-step',
-          'sweep-kick',
+          'rubble-toss',
           'rain-chant',
-          'kinetic-shove',
+          'boulder-roll',
           'steady-breath',
           'breaker-slam',
-          'rising-knee',
+          'ecliptic-swing',
           'deluge-beam',
           'echo-burst',
-          'mindfield-weave',
+          'bolide-crash',
           'crushing-hug',
+          'bedrock-pulse',
           'fin-blade',
-          'frost-lance',
           'bracing-stance',
-          'all-in-rush',
-          'clear-mind',
-          'riptide-rush',
-          'mountain-breaker',
-          'abyss-geyser',
-          'maelstrom-crush',
-          'glacier-drop',
-          'grand-clamour',
           'tidal-mend',
-          'vanguard-smash',
+          'jagged-ground',
+          'all-in-rush',
+          'riptide-rush',
+          'core-eruption',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'landslip-barrage',
           'titan-press',
+          'sand-call',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -553,7 +553,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'fin-blade',
           },
           {
             level: 193,
@@ -633,23 +633,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
-            moveId: 'clear-mind',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -657,60 +657,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
-            moveId: 'tidal-mend',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'spray-shot',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'tide-pull',
           'current-ram',
-          'glacier-glide',
+          'clod-hurl',
           'undertow',
           'quick-step',
-          'sweep-kick',
+          'rubble-toss',
           'rain-chant',
-          'kinetic-shove',
+          'boulder-roll',
           'steady-breath',
           'breaker-slam',
-          'rising-knee',
+          'ecliptic-swing',
           'deluge-beam',
           'echo-burst',
-          'mindfield-weave',
+          'bolide-crash',
           'crushing-hug',
+          'bedrock-pulse',
           'fin-blade',
-          'frost-lance',
           'bracing-stance',
-          'all-in-rush',
-          'clear-mind',
-          'riptide-rush',
-          'mountain-breaker',
-          'abyss-geyser',
-          'maelstrom-crush',
-          'glacier-drop',
-          'grand-clamour',
           'tidal-mend',
-          'vanguard-smash',
+          'jagged-ground',
+          'all-in-rush',
+          'riptide-rush',
+          'core-eruption',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'landslip-barrage',
           'titan-press',
+          'sand-call',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],
@@ -747,5 +747,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wobstride:
     'The lobe fins become four stubby legs with webbed toed feet (a small fin fringe stays on the elbow).',
   wobmaw:
-    'Grows big and heavy. Fossil-cliff scholars say every walking Kindrel owes its first step to a Wobfin hauling itself up the estuary mud.',
+    'Grows big and heavy; the flat head opens into a wide maw with cream peg teeth (the one new feature); it keeps the fin tail. Fossil-cliff scholars say every walking Kindrel owes its first step to a Wobfin hauling itself up the estuary mud.',
 };

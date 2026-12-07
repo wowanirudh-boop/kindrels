@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'spirit-cannon',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'zenith-radiance',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'mud-fling',
+          'glimmer',
           'static-nip',
           'stare-down',
           'thorn-flick',
           'battle-cry',
           'leaf-dart',
           'sap-sip',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'spark-arc',
           'rolling-charge',
           'drowsy-pollen',
-          'inner-force',
+          'prism-dart',
           'numbing-pulse',
           'jolt-dash',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'dawn-ray',
           'canopy-beam',
           'storm-call',
-          'fault-line',
+          'grapple-throw',
           'verdant-siphon',
           'bracing-stance',
           'surge-ram',
-          'jagged-ground',
+          'lumen-ward',
           'charged-field',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
+          'spirit-cannon',
           'tempest-arc',
           'ironbark-ram',
-          'spirit-cannon',
+          'zenith-radiance',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'spirit-cannon',
           },
           {
             level: 373,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'zenith-radiance',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'mud-fling',
+          'glimmer',
           'static-nip',
           'stare-down',
           'thorn-flick',
           'battle-cry',
           'leaf-dart',
           'sap-sip',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'spark-arc',
           'rolling-charge',
           'drowsy-pollen',
-          'inner-force',
+          'prism-dart',
           'numbing-pulse',
           'jolt-dash',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'dawn-ray',
           'canopy-beam',
           'storm-call',
-          'fault-line',
+          'grapple-throw',
           'verdant-siphon',
           'bracing-stance',
           'surge-ram',
-          'jagged-ground',
+          'lumen-ward',
           'charged-field',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
+          'spirit-cannon',
           'tempest-arc',
           'ironbark-ram',
-          'spirit-cannon',
+          'zenith-radiance',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],

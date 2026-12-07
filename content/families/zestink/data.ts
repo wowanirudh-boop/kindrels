@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gall-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'jolt-dash',
+            moveId: 'gall-strike',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'plate-up',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'overload-crash',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'burnish',
           'spray-shot',
           'shoulder-bump',
           'foul-mist',
-          'snap-jab',
+          'rivet-tap',
           'current-ram',
           'hold-fast',
           'bile-spit',
+          'clod-hurl',
           'gall-strike',
-          'jolt-dash',
           'rain-chant',
           'rolling-charge',
           'miasma-wave',
-          'iron-stance',
-          'breaker-slam',
+          'furrow-charge',
+          'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'storm-call',
+          'fault-line',
           'corroding-claw',
-          'fin-blade',
-          'arc-lance',
+          'deluge-beam',
+          'plate-up',
           'purge-draught',
           'all-in-rush',
           'riptide-rush',
-          'charged-field',
+          'bulwark-plating',
           'rot-crush',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'overload-crash',
+          'anvil-drop',
           'tidal-mend',
           'titan-press',
           'venom-deluge',
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -354,11 +354,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gall-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'jolt-dash',
+            moveId: 'gall-strike',
           },
           {
             level: 50,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -398,11 +398,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'plate-up',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -438,7 +438,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'overload-crash',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -455,36 +455,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'burnish',
           'spray-shot',
           'shoulder-bump',
           'foul-mist',
-          'snap-jab',
+          'rivet-tap',
           'current-ram',
           'hold-fast',
           'bile-spit',
+          'clod-hurl',
           'gall-strike',
-          'jolt-dash',
           'rain-chant',
           'rolling-charge',
           'miasma-wave',
-          'iron-stance',
-          'breaker-slam',
+          'furrow-charge',
+          'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'storm-call',
+          'fault-line',
           'corroding-claw',
-          'fin-blade',
-          'arc-lance',
+          'deluge-beam',
+          'plate-up',
           'purge-draught',
           'all-in-rush',
           'riptide-rush',
-          'charged-field',
+          'bulwark-plating',
           'rot-crush',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'overload-crash',
+          'anvil-drop',
           'tidal-mend',
           'titan-press',
           'venom-deluge',
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'cinder-flick',
+            moveId: 'venom-prick',
           },
           {
             level: 18,
@@ -573,35 +573,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 35,
-            moveId: 'ash-cloud',
-          },
-          {
-            level: 42,
             moveId: 'chime-pulse',
           },
           {
+            level: 35,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 42,
+            moveId: 'gear-grind',
+          },
+          {
             level: 50,
-            moveId: 'breaker-slam',
+            moveId: 'plate-up',
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'gleam-lance',
+            moveId: 'miasma-wave',
           },
           {
             level: 77,
-            moveId: 'plate-up',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -613,23 +613,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'fin-blade',
-          },
-          {
-            level: 127,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'deluge-beam',
           },
           {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -682,36 +682,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'gentle-glow',
+          'dig-in',
           'spray-shot',
           'shoulder-bump',
           'burnish',
-          'cinder-flick',
+          'venom-prick',
           'current-ram',
-          'quick-step',
-          'gear-grind',
-          'ash-cloud',
+          'hold-fast',
           'chime-pulse',
-          'breaker-slam',
-          'steady-breath',
-          'gleam-lance',
+          'clod-hurl',
+          'gear-grind',
           'plate-up',
+          'rolling-charge',
+          'miasma-wave',
+          'breaker-slam',
           'rain-chant',
           'crushing-hug',
-          'fin-blade',
-          'dawn-ray',
-          'forge-hammer',
           'deluge-beam',
-          'blaze-rush',
+          'corroding-claw',
+          'fin-blade',
+          'magnetic-lance',
+          'quicksand-trap',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'lumen-ward',
+          'jagged-ground',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'daystar-smite',
+          'tectonic-crush',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',

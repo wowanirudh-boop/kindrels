@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -220,30 +220,30 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'chitter',
-          'starshard-toss',
           'swarm-darts',
+          'sweep-kick',
           'rain-chant',
           'rolling-charge',
-          'swarm-signal',
-          'ecliptic-swing',
+          'gale-slice',
           'breaker-slam',
-          'echo-burst',
+          'swarm-signal',
+          'crushing-hug',
           'deluge-beam',
-          'bolide-crash',
+          'guard-breaker',
           'drone-wave',
           'husk-breaker',
-          'iron-stance',
+          'favouring-wind',
           'thread-trap',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'gale-call',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'abyss-geyser',
-          'singularity-crush',
-          'tidal-mend',
           'vanguard-smash',
+          'tidal-mend',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: [
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -372,19 +372,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -448,7 +448,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -465,30 +465,30 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'chitter',
-          'starshard-toss',
           'swarm-darts',
+          'sweep-kick',
           'rain-chant',
           'rolling-charge',
-          'swarm-signal',
-          'ecliptic-swing',
+          'gale-slice',
           'breaker-slam',
-          'echo-burst',
+          'swarm-signal',
+          'crushing-hug',
           'deluge-beam',
-          'bolide-crash',
+          'guard-breaker',
           'drone-wave',
           'husk-breaker',
-          'iron-stance',
+          'favouring-wind',
           'thread-trap',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'gale-call',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'abyss-geyser',
-          'singularity-crush',
-          'tidal-mend',
           'vanguard-smash',
+          'tidal-mend',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: [

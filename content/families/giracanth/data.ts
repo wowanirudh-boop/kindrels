@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -122,7 +122,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -138,47 +138,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 113,
             moveId: 'crushing-hug',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'timber-fall',
           },
           {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'wildwood-rite',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'wildwood-rite',
-          },
-          {
-            level: 400,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 430,
             moveId: 'forest-fury',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
             moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'kiln-crash',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'kindle',
           'thorn-flick',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'sticky-sap',
           'quick-step',
-          'clod-hurl',
+          'cheap-shot',
           'leaf-dart',
-          'glacier-glide',
+          'current-ram',
           'hold-fast',
           'rolling-charge',
-          'furrow-charge',
+          'gloom-pulse',
           'drowsy-pollen',
-          'rising-knee',
+          'breaker-slam',
           'steady-breath',
-          'canopy-beam',
           'crushing-hug',
-          'bedrock-pulse',
           'timber-fall',
+          'deluge-beam',
+          'canopy-beam',
+          'blaze-rush',
           'echo-burst',
-          'fault-line',
-          'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
-          'verdant-siphon',
-          'mountain-breaker',
+          'bracing-stance',
+          'eclipse-rend',
+          'wildwood-rite',
+          'riptide-rush',
           'ironbark-ram',
           'titan-press',
-          'core-eruption',
-          'wildwood-rite',
-          'glacier-drop',
+          'abyss-geyser',
           'forest-fury',
+          'grim-reckoning',
           'grand-clamour',
+          'kiln-crash',
         ],
         teachable: [
           'bite',

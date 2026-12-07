@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -159,31 +159,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'all-in-rush',
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'crystal-ward',
           },
           {
+            level: 253,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'whiteout',
-          },
-          {
-            level: 400,
             moveId: 'glacier-drop',
           },
           {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'whiteout',
           },
         ],
         movePlan: [
           'biting-chill',
-          'mud-fling',
+          'stardust-flick',
           'frost-nip',
           'stare-down',
           'thorn-flick',
-          'battle-cry',
+          'granite-set',
           'leaf-dart',
           'rime-dart',
-          'dust-spiral',
+          'geode-glint',
           'hold-fast',
           'sap-sip',
           'rolling-charge',
           'drowsy-pollen',
-          'inner-force',
+          'gravity-tug',
           'frost-armour',
           'snow-song',
           'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
+          'crystal-ray',
           'frost-lance',
           'timber-fall',
-          'fault-line',
+          'nebula-ray',
+          'all-in-rush',
           'cold-snap',
-          'bracing-stance',
-          'verdant-siphon',
-          'mountain-breaker',
           'crystal-ward',
-          'grand-clamour',
-          'forest-fury',
-          'core-eruption',
-          'whiteout',
-          'glacier-drop',
-          'spirit-cannon',
+          'pulsar-burst',
+          'verdant-siphon',
           'titan-press',
+          'forest-fury',
+          'glacier-drop',
+          'nova-collapse',
+          'wildwood-rite',
+          'grand-clamour',
+          'whiteout',
         ],
         teachable: [
           'beam',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 18,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -403,31 +403,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'all-in-rush',
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'crystal-ward',
           },
           {
+            level: 253,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -435,60 +435,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'whiteout',
-          },
-          {
-            level: 400,
             moveId: 'glacier-drop',
           },
           {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'whiteout',
           },
         ],
         movePlan: [
           'biting-chill',
-          'mud-fling',
+          'stardust-flick',
           'frost-nip',
           'stare-down',
           'thorn-flick',
-          'battle-cry',
+          'granite-set',
           'leaf-dart',
           'rime-dart',
-          'dust-spiral',
+          'geode-glint',
           'hold-fast',
           'sap-sip',
           'rolling-charge',
           'drowsy-pollen',
-          'inner-force',
+          'gravity-tug',
           'frost-armour',
           'snow-song',
           'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
+          'crystal-ray',
           'frost-lance',
           'timber-fall',
-          'fault-line',
+          'nebula-ray',
+          'all-in-rush',
           'cold-snap',
-          'bracing-stance',
-          'verdant-siphon',
-          'mountain-breaker',
           'crystal-ward',
-          'grand-clamour',
-          'forest-fury',
-          'core-eruption',
-          'whiteout',
-          'glacier-drop',
-          'spirit-cannon',
+          'pulsar-burst',
+          'verdant-siphon',
           'titan-press',
+          'forest-fury',
+          'glacier-drop',
+          'nova-collapse',
+          'wildwood-rite',
+          'grand-clamour',
+          'whiteout',
         ],
         teachable: [
           'beam',

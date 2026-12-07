@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -126,39 +126,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'canopy-beam',
+            level: 88,
+            moveId: 'gloom-pulse',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'grapple-throw',
+            moveId: 'silver-mist',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'dawn-ray',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
@@ -178,23 +178,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 322,
             moveId: 'ironbark-ram',
           },
           {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'gentle-glow',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
+          'cheap-shot',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'gleam-lance',
           'steady-breath',
-          'canopy-beam',
+          'gloom-pulse',
           'timber-fall',
-          'echo-burst',
-          'grapple-throw',
-          'guard-breaker',
+          'canopy-beam',
           'crushing-hug',
+          'silver-mist',
+          'dawn-ray',
+          'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'crystal-ward',
+          'eclipse-rend',
           'all-in-rush',
-          'mountain-breaker',
-          'forest-fury',
+          'radiant-rush',
           'ironbark-ram',
-          'grand-clamour',
-          'glacier-drop',
-          'bracing-stance',
-          'vanguard-smash',
+          'forest-fury',
           'titan-press',
+          'daystar-smite',
+          'bracing-stance',
+          'grim-reckoning',
+          'dark-scheme',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

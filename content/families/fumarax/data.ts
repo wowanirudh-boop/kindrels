@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -102,11 +102,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'searing-brand',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'flare-lash',
           },
           {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'cinder-flick',
           'shoulder-bump',
           'elder-gaze',
-          'snap-jab',
+          'breeze-cut',
           'hot-paw',
-          'hold-fast',
-          'scaleflare',
+          'quick-step',
+          'ash-cloud',
           'clod-hurl',
           'tail-sweep',
           'regal-poise',
           'rolling-charge',
-          'searing-brand',
-          'furrow-charge',
+          'gale-slice',
           'flare-lash',
-          'echo-burst',
+          'searing-brand',
+          'crushing-hug',
           'ancestral-blast',
           'fault-line',
           'blaze-rush',
           'furnace-breath',
-          'iron-stance',
+          'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'jagged-ground',
+          'gale-call',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'cataclysm-breath',
           'tectonic-crush',
           'sun-call',
-          'vanguard-smash',
+          'zenith-plunge',
           'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],

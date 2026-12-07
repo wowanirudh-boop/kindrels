@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'lingering-dread',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'wailing-tide',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'spectre-crash',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'eerie-whisper',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'inner-force',
+          'geode-glint',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'boulder-roll',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'crag-crash',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
+          'crystal-ray',
+          'lingering-dread',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'hollowing-gaze',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'wailing-tide',
+          'spectre-crash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

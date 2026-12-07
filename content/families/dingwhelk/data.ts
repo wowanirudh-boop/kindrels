@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -127,51 +127,51 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'magnetic-lance',
+            level: 88,
+            moveId: 'breaker-slam',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'forge-hammer',
           },
           {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
-            moveId: 'fault-line',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'favouring-wind',
+          },
+          {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
             moveId: 'piston-drive',
           },
           {
+            level: 212,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'swoop',
           'plate-up',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
+          'gale-slice',
           'steady-breath',
-          'magnetic-lance',
+          'breaker-slam',
           'forge-hammer',
-          'echo-burst',
-          'fault-line',
+          'magnetic-lance',
           'crushing-hug',
-          'bedrock-pulse',
-          'bulwark-plating',
+          'deluge-beam',
+          'favouring-wind',
+          'echo-burst',
           'piston-drive',
-          'crystal-ward',
+          'bulwark-plating',
+          'riptide-rush',
           'all-in-rush',
-          'cold-snap',
+          'gale-call',
           'anvil-drop',
           'coilgun-blast',
           'titan-press',
-          'glacier-drop',
+          'maelstrom-crush',
           'bracing-stance',
-          'tectonic-crush',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -360,51 +360,51 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'magnetic-lance',
+            level: 88,
+            moveId: 'breaker-slam',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'forge-hammer',
           },
           {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
-            moveId: 'fault-line',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'favouring-wind',
+          },
+          {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
             moveId: 'piston-drive',
           },
           {
+            level: 212,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'swoop',
           'plate-up',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
+          'gale-slice',
           'steady-breath',
-          'magnetic-lance',
+          'breaker-slam',
           'forge-hammer',
-          'echo-burst',
-          'fault-line',
+          'magnetic-lance',
           'crushing-hug',
-          'bedrock-pulse',
-          'bulwark-plating',
+          'deluge-beam',
+          'favouring-wind',
+          'echo-burst',
           'piston-drive',
-          'crystal-ward',
+          'bulwark-plating',
+          'riptide-rush',
           'all-in-rush',
-          'cold-snap',
+          'gale-call',
           'anvil-drop',
           'coilgun-blast',
           'titan-press',
-          'glacier-drop',
+          'maelstrom-crush',
           'bracing-stance',
-          'tectonic-crush',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -605,15 +605,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'magnetic-lance',
-          },
-          {
-            level: 113,
             moveId: 'forge-hammer',
           },
           {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'favouring-wind',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'swoop',
           'plate-up',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'gale-slice',
           'rolling-charge',
-          'magnetic-lance',
           'forge-hammer',
-          'bedrock-pulse',
+          'magnetic-lance',
+          'deluge-beam',
           'crushing-hug',
-          'frost-lance',
-          'frost-armour',
+          'favouring-wind',
+          'breaker-slam',
           'bulwark-plating',
           'piston-drive',
           'all-in-rush',
-          'crystal-ward',
+          'gale-call',
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'maelstrom-crush',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'abyss-geyser',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil'],
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dingwhelk:
     'A mountain snail with a coiled shell of hammered brass whose aperture lip flares into a singing-bowl rim; it rings when struck, and each stage adds another bowl-rim ridge and a taller spire.',
-  dinbellow: 'Longer foot and a raised neck.',
+  dinbellow: 'Longer foot and a raised neck; a second flared bowl-rim ridge grows along the whorl.',
   dingthrum:
     'Large, with a taller stepped spire and two rim ridges. Monks set out water after rain; a Dingthrum that drinks rings once, and the whole valley hears it.',
 };

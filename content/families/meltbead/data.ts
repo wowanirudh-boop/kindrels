@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'prism-dart',
           },
           {
             level: 67,
@@ -135,31 +135,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'drone-wave',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'furnace-breath',
           },
           {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'pyre-burst',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'biting-chill',
+          'gentle-glow',
           'mandible-nip',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'kindle',
           'chitter',
           'quick-step',
-          'dust-spiral',
+          'leaf-dart',
           'ash-cloud',
           'hot-paw',
           'searing-brand',
-          'rime-dart',
+          'prism-dart',
           'rolling-charge',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'sap-sip',
           'drone-wave',
-          'bedrock-pulse',
           'furnace-breath',
-          'frost-lance',
+          'echo-burst',
           'blaze-rush',
+          'canopy-beam',
+          'husk-breaker',
           'locust-storm',
           'bracing-stance',
           'magma-surge',
-          'cold-snap',
+          'verdant-siphon',
           'sun-call',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
-          'thread-trap',
-          'whiteout',
+          'daystar-smite',
           'pyre-burst',
+          'thread-trap',
+          'forest-fury',
+          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'recoil', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'prism-dart',
           },
           {
             level: 67,
@@ -368,31 +368,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'drone-wave',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'furnace-breath',
           },
           {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'pyre-burst',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'biting-chill',
+          'gentle-glow',
           'mandible-nip',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'kindle',
           'chitter',
           'quick-step',
-          'dust-spiral',
+          'leaf-dart',
           'ash-cloud',
           'hot-paw',
           'searing-brand',
-          'rime-dart',
+          'prism-dart',
           'rolling-charge',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'sap-sip',
           'drone-wave',
-          'bedrock-pulse',
           'furnace-breath',
-          'frost-lance',
+          'echo-burst',
           'blaze-rush',
+          'canopy-beam',
+          'husk-breaker',
           'locust-storm',
           'bracing-stance',
           'magma-surge',
-          'cold-snap',
+          'verdant-siphon',
           'sun-call',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
-          'thread-trap',
-          'whiteout',
+          'daystar-smite',
           'pyre-burst',
+          'thread-trap',
+          'forest-fury',
+          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'recoil', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'prism-dart',
           },
           {
             level: 67,
@@ -601,31 +601,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'drone-wave',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'furnace-breath',
           },
           {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -669,48 +669,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'pyre-burst',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'biting-chill',
+          'gentle-glow',
           'mandible-nip',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'kindle',
           'chitter',
           'quick-step',
-          'dust-spiral',
+          'leaf-dart',
           'ash-cloud',
           'hot-paw',
           'searing-brand',
-          'rime-dart',
+          'prism-dart',
           'rolling-charge',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'sap-sip',
           'drone-wave',
-          'bedrock-pulse',
           'furnace-breath',
-          'frost-lance',
+          'echo-burst',
           'blaze-rush',
+          'canopy-beam',
+          'husk-breaker',
           'locust-storm',
           'bracing-stance',
           'magma-surge',
-          'cold-snap',
+          'verdant-siphon',
           'sun-call',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
-          'thread-trap',
-          'whiteout',
+          'daystar-smite',
           'pyre-burst',
+          'thread-trap',
+          'forest-fury',
+          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'recoil', 'weather'],
         evolutions: [],

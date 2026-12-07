@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'quicksand-trap',
           },
           {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'furrow-charge',
+          },
+          {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'goad',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 400,
             moveId: 'tectonic-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'core-eruption',
+          },
+          {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'granite-set',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'sly-nip',
+          'pebble-shot',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'cheap-shot',
+          'current-ram',
           'glacier-glide',
           'frost-armour',
           'rolling-charge',
-          'gloom-pulse',
-          'furrow-charge',
           'quicksand-trap',
-          'crushing-hug',
+          'boulder-roll',
+          'furrow-charge',
+          'echo-burst',
           'bedrock-pulse',
-          'guard-breaker',
+          'crag-crash',
           'fault-line',
           'frost-lance',
-          'goad',
+          'rain-chant',
           'crystal-ward',
           'all-in-rush',
           'jagged-ground',
-          'eclipse-rend',
+          'monolith-drop',
           'tremor-stomp',
           'grand-clamour',
           'glacier-drop',
-          'core-eruption',
-          'grim-reckoning',
+          'abyss-geyser',
           'tectonic-crush',
           'bracing-stance',
-          'whiteout',
+          'core-eruption',
+          'landslip-barrage',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'quicksand-trap',
           },
           {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'furrow-charge',
+          },
+          {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'goad',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 400,
             moveId: 'tectonic-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'core-eruption',
+          },
+          {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'granite-set',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'sly-nip',
+          'pebble-shot',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'cheap-shot',
+          'current-ram',
           'glacier-glide',
           'frost-armour',
           'rolling-charge',
-          'gloom-pulse',
-          'furrow-charge',
           'quicksand-trap',
-          'crushing-hug',
+          'boulder-roll',
+          'furrow-charge',
+          'echo-burst',
           'bedrock-pulse',
-          'guard-breaker',
+          'crag-crash',
           'fault-line',
           'frost-lance',
-          'goad',
+          'rain-chant',
           'crystal-ward',
           'all-in-rush',
           'jagged-ground',
-          'eclipse-rend',
+          'monolith-drop',
           'tremor-stomp',
           'grand-clamour',
           'glacier-drop',
-          'core-eruption',
-          'grim-reckoning',
+          'abyss-geyser',
           'tectonic-crush',
           'bracing-stance',
-          'whiteout',
+          'core-eruption',
+          'landslip-barrage',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [],

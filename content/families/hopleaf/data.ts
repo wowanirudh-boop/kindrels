@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'starshard-toss',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 77,
@@ -134,23 +134,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 113,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 127,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 127,
+            moveId: 'bolide-crash',
+          },
+          {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'silk-snare',
           'swarm-darts',
           'quick-step',
           'chitter',
-          'clod-hurl',
+          'starshard-toss',
           'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
-          'furrow-charge',
+          'ecliptic-swing',
           'swarm-signal',
-          'rising-knee',
-          'husk-breaker',
-          'canopy-beam',
+          'sap-sip',
           'crushing-hug',
-          'drone-wave',
+          'husk-breaker',
+          'bolide-crash',
+          'canopy-beam',
           'timber-fall',
-          'iron-stance',
+          'favouring-wind',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'mountain-breaker',
+          'skyfall-strike',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'tectonic-crush',
+          'singularity-crush',
           'ironbark-ram',
           'bracing-stance',
           'forest-fury',

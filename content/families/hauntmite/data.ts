@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'eerie-whisper',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'eerie-whisper',
           },
           {
             level: 18,
@@ -107,59 +107,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'fade-out',
           },
           {
             level: 50,
-            moveId: 'lingering-dread',
-          },
-          {
-            level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
-            moveId: 'radiant-mend',
-          },
-          {
-            level: 88,
             moveId: 'gleam-lance',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 58,
+            moveId: 'steady-breath',
           },
           {
-            level: 113,
+            level: 67,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 77,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
             moveId: 'dawn-ray',
           },
           {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'soul-siphon',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'mind-spike',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -167,23 +167,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
-            level: 253,
-            moveId: 'hollowing-gaze',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'radiant-rush',
           },
           {
+            level: 253,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 275,
+            moveId: 'hollowing-gaze',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'spectre-crash',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'spectral-tap',
           'stare-down',
+          'mind-prod',
           'eerie-whisper',
-          'frost-nip',
           'prism-dart',
           'wisp-bolt',
-          'inner-force',
-          'hold-fast',
-          'halo-strike',
-          'lingering-dread',
-          'rime-dart',
-          'rolling-charge',
-          'radiant-mend',
+          'quick-step',
+          'dust-spiral',
+          'fade-out',
           'gleam-lance',
-          'echo-burst',
+          'steady-breath',
+          'thought-lance',
+          'lingering-dread',
+          'rolling-charge',
           'dawn-ray',
-          'frost-lance',
           'soul-siphon',
+          'bedrock-pulse',
           'silver-mist',
-          'guard-breaker',
+          'mind-spike',
+          'wraith-raid',
           'phantom-surge',
-          'cold-snap',
           'bracing-stance',
-          'hollowing-gaze',
           'radiant-rush',
-          'grand-clamour',
+          'echo-burst',
+          'hollowing-gaze',
+          'core-eruption',
           'wailing-tide',
-          'spirit-cannon',
+          'mind-tempest',
           'zenith-radiance',
-          'whiteout',
           'daystar-smite',
-          'lumen-ward',
+          'grand-clamour',
+          'spectre-crash',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,11 +324,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'eerie-whisper',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'eerie-whisper',
           },
           {
             level: 18,
@@ -340,59 +340,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'fade-out',
           },
           {
             level: 50,
-            moveId: 'lingering-dread',
-          },
-          {
-            level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
-            moveId: 'radiant-mend',
-          },
-          {
-            level: 88,
             moveId: 'gleam-lance',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 58,
+            moveId: 'steady-breath',
           },
           {
-            level: 113,
+            level: 67,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 77,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
             moveId: 'dawn-ray',
           },
           {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'soul-siphon',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'mind-spike',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -400,23 +400,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
-            level: 253,
-            moveId: 'hollowing-gaze',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'radiant-rush',
           },
           {
+            level: 253,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 275,
+            moveId: 'hollowing-gaze',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'spectre-crash',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'spectral-tap',
           'stare-down',
+          'mind-prod',
           'eerie-whisper',
-          'frost-nip',
           'prism-dart',
           'wisp-bolt',
-          'inner-force',
-          'hold-fast',
-          'halo-strike',
-          'lingering-dread',
-          'rime-dart',
-          'rolling-charge',
-          'radiant-mend',
+          'quick-step',
+          'dust-spiral',
+          'fade-out',
           'gleam-lance',
-          'echo-burst',
+          'steady-breath',
+          'thought-lance',
+          'lingering-dread',
+          'rolling-charge',
           'dawn-ray',
-          'frost-lance',
           'soul-siphon',
+          'bedrock-pulse',
           'silver-mist',
-          'guard-breaker',
+          'mind-spike',
+          'wraith-raid',
           'phantom-surge',
-          'cold-snap',
           'bracing-stance',
-          'hollowing-gaze',
           'radiant-rush',
-          'grand-clamour',
+          'echo-burst',
+          'hollowing-gaze',
+          'core-eruption',
           'wailing-tide',
-          'spirit-cannon',
+          'mind-tempest',
           'zenith-radiance',
-          'whiteout',
           'daystar-smite',
-          'lumen-ward',
+          'grand-clamour',
+          'spectre-crash',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'weather'],
         evolutions: [
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -567,11 +567,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'eerie-whisper',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'eerie-whisper',
           },
           {
             level: 18,
@@ -583,59 +583,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'fade-out',
           },
           {
             level: 50,
-            moveId: 'lingering-dread',
-          },
-          {
-            level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
-            moveId: 'radiant-mend',
-          },
-          {
-            level: 88,
             moveId: 'gleam-lance',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 58,
+            moveId: 'steady-breath',
           },
           {
-            level: 113,
+            level: 67,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 77,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
             moveId: 'dawn-ray',
           },
           {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'soul-siphon',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'mind-spike',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -643,23 +643,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
-            level: 253,
-            moveId: 'hollowing-gaze',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'radiant-rush',
           },
           {
+            level: 253,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 275,
+            moveId: 'hollowing-gaze',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -667,7 +667,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -675,52 +675,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'spectre-crash',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'spectral-tap',
           'stare-down',
+          'mind-prod',
           'eerie-whisper',
-          'frost-nip',
           'prism-dart',
           'wisp-bolt',
-          'inner-force',
-          'hold-fast',
-          'halo-strike',
-          'lingering-dread',
-          'rime-dart',
-          'rolling-charge',
-          'radiant-mend',
+          'quick-step',
+          'dust-spiral',
+          'fade-out',
           'gleam-lance',
-          'echo-burst',
+          'steady-breath',
+          'thought-lance',
+          'lingering-dread',
+          'rolling-charge',
           'dawn-ray',
-          'frost-lance',
           'soul-siphon',
+          'bedrock-pulse',
           'silver-mist',
-          'guard-breaker',
+          'mind-spike',
+          'wraith-raid',
           'phantom-surge',
-          'cold-snap',
           'bracing-stance',
-          'hollowing-gaze',
           'radiant-rush',
-          'grand-clamour',
+          'echo-burst',
+          'hollowing-gaze',
+          'core-eruption',
           'wailing-tide',
-          'spirit-cannon',
+          'mind-tempest',
           'zenith-radiance',
-          'whiteout',
           'daystar-smite',
-          'lumen-ward',
+          'grand-clamour',
+          'spectre-crash',
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'weather'],
         evolutions: [],
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -794,11 +794,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dim-thoughts',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -806,19 +806,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'read-intent',
           },
           {
             level: 50,
@@ -826,19 +826,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'calm-focus',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'wisp-bolt',
           },
           {
             level: 77,
-            moveId: 'goad',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'kinetic-shove',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -862,27 +862,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'soul-siphon',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
-            moveId: 'clear-mind',
-          },
-          {
-            level: 232,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 253,
             moveId: 'eclipse-rend',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 253,
+            moveId: 'telekinetic-slam',
+          },
+          {
             level: 275,
-            moveId: 'dark-scheme',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -894,60 +894,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'grim-reckoning',
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'dig-in',
           'sly-nip',
           'stare-down',
+          'mud-fling',
           'dim-thoughts',
-          'frost-nip',
           'thought-lance',
-          'inner-force',
+          'quick-step',
+          'dust-spiral',
           'cheap-shot',
-          'hold-fast',
-          'rime-dart',
+          'read-intent',
           'gloom-pulse',
-          'calm-focus',
-          'rolling-charge',
-          'goad',
+          'steady-breath',
+          'wisp-bolt',
           'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'mind-spike',
-          'frost-lance',
+          'bedrock-pulse',
           'umbral-wave',
           'mindfield-weave',
-          'guard-breaker',
-          'cold-snap',
-          'clear-mind',
-          'bracing-stance',
+          'soul-siphon',
           'eclipse-rend',
-          'dark-scheme',
+          'bracing-stance',
+          'phantom-surge',
+          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'midnight-requiem',
+          'core-eruption',
           'mind-tempest',
-          'spirit-cannon',
+          'grim-reckoning',
+          'wailing-tide',
           'neural-tide',
-          'whiteout',
-          'titan-press',
         ],
         teachable: [
           'beam',
@@ -997,7 +997,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hauntmite:
     'A pale ghost moth drawn to the observatory lamps: its wings carry big glowing eyespots and their trailing edges fray into wisps of night air.',
-  hauntlamp: 'Broader wings.',
+  hauntlamp: 'Broader wings; the eyespot grows a ring of radial star points and glows like a lamp.',
   hauntcandle:
     'The hindwings stretch into two long twisting tails like candle smoke. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
   hauntumbra:

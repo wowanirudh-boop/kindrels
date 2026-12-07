@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -123,43 +123,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 113,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'bedrock-pulse',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'horncrest-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -167,23 +167,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'hoard-guard',
-          },
-          {
-            level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
             moveId: 'skyrend-dive',
           },
           {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 322,
@@ -191,19 +191,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
+            level: 400,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -214,36 +214,36 @@ export const FAMILY = defineFamily(
           'scale-swipe',
           'battle-cry',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'scaleflare',
-          'glacier-glide',
+          'sweep-kick',
           'tail-sweep',
           'regal-poise',
-          'furrow-charge',
-          'steady-breath',
+          'gale-slice',
           'rolling-charge',
-          'rising-knee',
-          'ancestral-blast',
-          'echo-burst',
-          'fault-line',
+          'steady-breath',
+          'breaker-slam',
           'crushing-hug',
-          'bedrock-pulse',
+          'ancestral-blast',
+          'guard-breaker',
+          'echo-burst',
           'horncrest-charge',
+          'favouring-wind',
           'bracing-stance',
-          'hoard-guard',
-          'crystal-ward',
           'all-in-rush',
+          'gale-call',
           'skyrend-dive',
-          'core-eruption',
-          'titan-press',
+          'mountain-breaker',
           'cataclysm-breath',
-          'glacier-drop',
+          'titan-press',
+          'abyss-geyser',
           'tyrant-crush',
-          'jagged-ground',
+          'hoard-guard',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -356,43 +356,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 113,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'bedrock-pulse',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'horncrest-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -400,23 +400,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'hoard-guard',
-          },
-          {
-            level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
             moveId: 'skyrend-dive',
           },
           {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 322,
@@ -424,19 +424,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
+            level: 400,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -447,36 +447,36 @@ export const FAMILY = defineFamily(
           'scale-swipe',
           'battle-cry',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'scaleflare',
-          'glacier-glide',
+          'sweep-kick',
           'tail-sweep',
           'regal-poise',
-          'furrow-charge',
-          'steady-breath',
+          'gale-slice',
           'rolling-charge',
-          'rising-knee',
-          'ancestral-blast',
-          'echo-burst',
-          'fault-line',
+          'steady-breath',
+          'breaker-slam',
           'crushing-hug',
-          'bedrock-pulse',
+          'ancestral-blast',
+          'guard-breaker',
+          'echo-burst',
           'horncrest-charge',
+          'favouring-wind',
           'bracing-stance',
-          'hoard-guard',
-          'crystal-ward',
           'all-in-rush',
+          'gale-call',
           'skyrend-dive',
-          'core-eruption',
-          'titan-press',
+          'mountain-breaker',
           'cataclysm-breath',
-          'glacier-drop',
+          'titan-press',
+          'abyss-geyser',
           'tyrant-crush',
-          'jagged-ground',
+          'hoard-guard',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
@@ -553,7 +553,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -589,43 +589,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 113,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'bedrock-pulse',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'horncrest-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -633,23 +633,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'hoard-guard',
-          },
-          {
-            level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
             moveId: 'skyrend-dive',
           },
           {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 322,
@@ -657,19 +657,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
+            level: 400,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -680,36 +680,36 @@ export const FAMILY = defineFamily(
           'scale-swipe',
           'battle-cry',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'scaleflare',
-          'glacier-glide',
+          'sweep-kick',
           'tail-sweep',
           'regal-poise',
-          'furrow-charge',
-          'steady-breath',
+          'gale-slice',
           'rolling-charge',
-          'rising-knee',
-          'ancestral-blast',
-          'echo-burst',
-          'fault-line',
+          'steady-breath',
+          'breaker-slam',
           'crushing-hug',
-          'bedrock-pulse',
+          'ancestral-blast',
+          'guard-breaker',
+          'echo-burst',
           'horncrest-charge',
+          'favouring-wind',
           'bracing-stance',
-          'hoard-guard',
-          'crystal-ward',
           'all-in-rush',
+          'gale-call',
           'skyrend-dive',
-          'core-eruption',
-          'titan-press',
+          'mountain-breaker',
           'cataclysm-breath',
-          'glacier-drop',
+          'titan-press',
+          'abyss-geyser',
           'tyrant-crush',
-          'jagged-ground',
+          'hoard-guard',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'recoil', 'sound', 'weather'],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'frost-armour',
           },
           {
             level: 100,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'crag-crash',
           },
           {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'biting-chill',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
@@ -220,28 +220,28 @@ export const FAMILY = defineFamily(
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'glacier-glide',
+          'gear-grind',
           'rubble-toss',
           'quicksand-trap',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
           'boulder-roll',
-          'echo-burst',
-          'bedrock-pulse',
-          'guard-breaker',
-          'crag-crash',
-          'crystal-ray',
           'frost-armour',
+          'echo-burst',
+          'crag-crash',
+          'frost-lance',
+          'fault-line',
+          'bedrock-pulse',
+          'forge-hammer',
           'jagged-ground',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'bulwark-plating',
           'tremor-stomp',
           'grand-clamour',
           'landslip-barrage',
+          'anvil-drop',
           'core-eruption',
-          'glacier-drop',
           'sand-call',
           'titan-press',
           'tectonic-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'frost-armour',
           },
           {
             level: 100,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'crag-crash',
           },
           {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'biting-chill',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
@@ -453,28 +453,28 @@ export const FAMILY = defineFamily(
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'glacier-glide',
+          'gear-grind',
           'rubble-toss',
           'quicksand-trap',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
           'boulder-roll',
-          'echo-burst',
-          'bedrock-pulse',
-          'guard-breaker',
-          'crag-crash',
-          'crystal-ray',
           'frost-armour',
+          'echo-burst',
+          'crag-crash',
+          'frost-lance',
+          'fault-line',
+          'bedrock-pulse',
+          'forge-hammer',
           'jagged-ground',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'bulwark-plating',
           'tremor-stomp',
           'grand-clamour',
           'landslip-barrage',
+          'anvil-drop',
           'core-eruption',
-          'glacier-drop',
           'sand-call',
           'titan-press',
           'tectonic-crush',
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   digbun:
     'A burrowing pika of the terrace walls with big digging forepaws and pebbles packed into its fur; it grows into a stout boulder of a pika with a stone-plated back that hoards hay.',
   digboulder:
-    'A stout boulder-sized pika. Terrace farmers leave a gap in every wall, because a Digbun will make one anyway.',
+    'A stout boulder-sized pika; the pebbles have set into a stone-plated back, and it carries a hay tuft in its mouth. Terrace farmers leave a gap in every wall, because a Digbun will make one anyway.',
 };

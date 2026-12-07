@@ -528,5 +528,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   revclick:
     'A click beetle that flips itself into the air by snapping the hinge behind its head; every snap throws a spark. It grows a coiled-spring hinge and long arcing antennae.',
   revspool:
-    'Rears up on its hind legs. On the gondola masts, a sudden rain of clicks and sparks means a flock of Revclicks has woken.',
+    'Rears up on its hind legs; the hinge shows a coiled spring, and long arcing antennae carry a spark between their tips. On the gondola masts, a sudden rain of clicks and sparks means a flock of Revclicks has woken.',
 };

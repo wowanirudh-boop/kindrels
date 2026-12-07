@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -102,15 +102,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
-          },
-          {
-            level: 29,
             moveId: 'fade-out',
           },
           {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -118,23 +118,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'grave-grasp',
-          },
-          {
-            level: 58,
             moveId: 'lingering-dread',
           },
           {
+            level: 58,
+            moveId: 'grave-grasp',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'iron-stance',
           },
           {
             level: 100,
@@ -142,23 +142,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 127,
             moveId: 'wraith-raid',
           },
           {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'grapple-throw',
+            moveId: 'star-alignment',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
-          'stare-down',
+          'stardust-flick',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'snap-jab',
           'shoulder-bump',
           'wisp-bolt',
-          'inner-force',
           'fade-out',
-          'rime-dart',
+          'gravity-tug',
+          'inner-force',
           'hold-fast',
-          'grave-grasp',
           'lingering-dread',
-          'rolling-charge',
-          'frost-armour',
-          'rising-knee',
-          'soul-siphon',
-          'echo-burst',
-          'wraith-raid',
-          'frost-lance',
+          'grave-grasp',
           'steady-breath',
-          'grapple-throw',
+          'ecliptic-swing',
+          'iron-stance',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'nebula-ray',
+          'crushing-hug',
+          'star-alignment',
           'phantom-surge',
           'hollowing-gaze',
-          'cold-snap',
+          'pulsar-burst',
           'bracing-stance',
           'all-in-rush',
           'wailing-tide',
           'spectre-crash',
-          'spirit-cannon',
+          'nova-collapse',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'spirit-cannon',
+          'second-wind',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'sound'],

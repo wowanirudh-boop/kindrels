@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'quick-step',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'miasma-wave',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'venom-dose',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 430,
@@ -212,37 +212,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'venom-prick',
-          'mud-fling',
+          'breeze-cut',
           'foul-mist',
           'stare-down',
           'gall-strike',
           'clod-hurl',
           'bile-spit',
-          'glacier-glide',
           'quick-step',
+          'starshard-toss',
           'steady-breath',
-          'furrow-charge',
-          'miasma-wave',
+          'gale-slice',
           'rolling-charge',
-          'frost-armour',
+          'venom-dose',
+          'ecliptic-swing',
           'corroding-claw',
           'blight-pulse',
-          'fault-line',
+          'bolide-crash',
           'crushing-hug',
           'echo-burst',
-          'iron-stance',
+          'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'gale-call',
           'rot-crush',
-          'mountain-breaker',
+          'skyfall-strike',
           'grand-clamour',
           'titan-press',
           'core-eruption',
           'purge-draught',
-          'glacier-drop',
+          'singularity-crush',
           'venom-deluge',
           'tectonic-crush',
         ],
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -331,7 +331,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -355,11 +355,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'quick-step',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -367,19 +367,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'miasma-wave',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'venom-dose',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -415,7 +415,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -423,7 +423,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -443,7 +443,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 430,
@@ -456,37 +456,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'venom-prick',
-          'mud-fling',
+          'breeze-cut',
           'foul-mist',
           'stare-down',
           'gall-strike',
           'clod-hurl',
           'bile-spit',
-          'glacier-glide',
           'quick-step',
+          'starshard-toss',
           'steady-breath',
-          'furrow-charge',
-          'miasma-wave',
+          'gale-slice',
           'rolling-charge',
-          'frost-armour',
+          'venom-dose',
+          'ecliptic-swing',
           'corroding-claw',
           'blight-pulse',
-          'fault-line',
+          'bolide-crash',
           'crushing-hug',
           'echo-burst',
-          'iron-stance',
+          'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'gale-call',
           'rot-crush',
-          'mountain-breaker',
+          'skyfall-strike',
           'grand-clamour',
           'titan-press',
           'core-eruption',
           'purge-draught',
-          'glacier-drop',
+          'singularity-crush',
           'venom-deluge',
           'tectonic-crush',
         ],
@@ -528,5 +528,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gizzchick:
     'A desert vulture with a bare rose head and a ruff collar that turns toxic violet; the adult mantles over carrion with huge layered wings half-open.',
   gizzcondor:
-    'A large hunched vulture. Gizzcondors circle the crater rim after a dust storm; travellers say they eat what even the sand will not.',
+    'A large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great layered feather collar; the neck lengthens. Gizzcondors circle the crater rim after a dust storm; travellers say they eat what even the sand will not.',
 };

@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grim-reckoning',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'granite-set',
           'shoulder-bump',
           'orbit-shift',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'inner-force',
-          'rime-dart',
+          'geode-glint',
           'hold-fast',
+          'cheap-shot',
           'star-alignment',
           'ecliptic-swing',
+          'gloom-pulse',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'goad',
           'nebula-ray',
           'bolide-crash',
           'echo-burst',
-          'frost-lance',
+          'crystal-ray',
+          'umbral-wave',
           'crushing-hug',
-          'iron-stance',
           'pulsar-burst',
           'starfall-rite',
-          'cold-snap',
           'bracing-stance',
+          'dark-scheme',
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'sand-call',
           'titan-press',
+          'grim-reckoning',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],

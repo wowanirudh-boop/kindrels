@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dim-thoughts',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -119,35 +119,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'kinetic-shove',
-          },
-          {
-            level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 77,
             moveId: 'calm-focus',
           },
           {
-            level: 88,
+            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'kinetic-shove',
+          },
+          {
             level: 100,
-            moveId: 'canopy-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'mind-spike',
+            moveId: 'canopy-beam',
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -155,31 +155,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'clear-mind',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
-          },
-          {
-            level: 373,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 400,
             moveId: 'ironbark-ram',
           },
           {
+            level: 373,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'neural-tide',
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
+          'breeze-cut',
           'dim-thoughts',
-          'frost-nip',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'gravity-tug',
           'thought-lance',
-          'kinetic-shove',
-          'steady-breath',
-          'rime-dart',
           'calm-focus',
           'rolling-charge',
-          'canopy-beam',
-          'mind-spike',
-          'frost-lance',
-          'mindfield-weave',
+          'gale-slice',
+          'drowsy-pollen',
+          'kinetic-shove',
           'echo-burst',
-          'timber-fall',
-          'cold-snap',
-          'verdant-siphon',
+          'canopy-beam',
+          'nebula-ray',
+          'mindfield-weave',
+          'mind-spike',
+          'bolide-crash',
           'clear-mind',
-          'mountain-breaker',
-          'wildwood-rite',
+          'bracing-stance',
+          'verdant-siphon',
+          'pulsar-burst',
+          'telekinetic-slam',
           'grand-clamour',
           'forest-fury',
-          'mind-tempest',
-          'spirit-cannon',
           'ironbark-ram',
-          'whiteout',
-          'neural-tide',
+          'jetstream-burst',
+          'wildwood-rite',
+          'nova-collapse',
+          'mind-tempest',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'interrupt', 'powder', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,11 +324,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dim-thoughts',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -352,35 +352,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'kinetic-shove',
-          },
-          {
-            level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 77,
             moveId: 'calm-focus',
           },
           {
-            level: 88,
+            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'kinetic-shove',
+          },
+          {
             level: 100,
-            moveId: 'canopy-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'mind-spike',
+            moveId: 'canopy-beam',
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -388,31 +388,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'clear-mind',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 298,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
-          },
-          {
-            level: 373,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 400,
             moveId: 'ironbark-ram',
           },
           {
+            level: 373,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'neural-tide',
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
+          'breeze-cut',
           'dim-thoughts',
-          'frost-nip',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'gravity-tug',
           'thought-lance',
-          'kinetic-shove',
-          'steady-breath',
-          'rime-dart',
           'calm-focus',
           'rolling-charge',
-          'canopy-beam',
-          'mind-spike',
-          'frost-lance',
-          'mindfield-weave',
+          'gale-slice',
+          'drowsy-pollen',
+          'kinetic-shove',
           'echo-burst',
-          'timber-fall',
-          'cold-snap',
-          'verdant-siphon',
+          'canopy-beam',
+          'nebula-ray',
+          'mindfield-weave',
+          'mind-spike',
+          'bolide-crash',
           'clear-mind',
-          'mountain-breaker',
-          'wildwood-rite',
+          'bracing-stance',
+          'verdant-siphon',
+          'pulsar-burst',
+          'telekinetic-slam',
           'grand-clamour',
           'forest-fury',
-          'mind-tempest',
-          'spirit-cannon',
           'ironbark-ram',
-          'whiteout',
-          'neural-tide',
+          'jetstream-burst',
+          'wildwood-rite',
+          'nova-collapse',
+          'mind-tempest',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'interrupt', 'powder', 'terrain'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'furnace-breath',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 253,
@@ -179,72 +179,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'magma-surge',
           },
           {
             level: 298,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 322,
             moveId: 'vanguard-smash',
           },
           {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
+            level: 373,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 400,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'sun-call',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'kindle',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'hot-paw',
           'quick-step',
-          'glacier-glide',
+          'starshard-toss',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'ecliptic-swing',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'furnace-breath',
           'echo-burst',
-          'fault-line',
-          'frost-lance',
+          'blaze-rush',
+          'nebula-ray',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'crystal-ward',
+          'starfall-rite',
           'bracing-stance',
-          'tremor-stomp',
-          'spirit-cannon',
+          'magma-surge',
           'vanguard-smash',
-          'grand-clamour',
-          'glacier-drop',
+          'spirit-cannon',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'kiln-crash',
+          'grand-clamour',
+          'singularity-crush',
+          'sun-call',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'furnace-breath',
           },
           {
             level: 127,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 253,
@@ -412,72 +412,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'magma-surge',
           },
           {
             level: 298,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 322,
             moveId: 'vanguard-smash',
           },
           {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
+            level: 373,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 400,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'sun-call',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'kindle',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'hot-paw',
           'quick-step',
-          'glacier-glide',
+          'starshard-toss',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'ecliptic-swing',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'furnace-breath',
           'echo-burst',
-          'fault-line',
-          'frost-lance',
+          'blaze-rush',
+          'nebula-ray',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'crystal-ward',
+          'starfall-rite',
           'bracing-stance',
-          'tremor-stomp',
-          'spirit-cannon',
+          'magma-surge',
           'vanguard-smash',
-          'grand-clamour',
-          'glacier-drop',
+          'spirit-cannon',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'kiln-crash',
+          'grand-clamour',
+          'singularity-crush',
+          'sun-call',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [],

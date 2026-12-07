@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 67,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
@@ -212,9 +212,9 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'cinder-flick',
-          'frost-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
@@ -223,9 +223,9 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'furrow-charge',
+          'bramble-swipe',
           'searing-brand',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
           'echo-burst',
           'blaze-rush',
@@ -235,14 +235,14 @@ export const FAMILY = defineFamily(
           'fault-line',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'magma-surge',
-          'mountain-breaker',
+          'radiant-rush',
           'kiln-crash',
           'titan-press',
           'core-eruption',
           'sun-call',
-          'glacier-drop',
+          'daystar-smite',
           'grand-clamour',
           'pyre-burst',
         ],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 67,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
@@ -445,9 +445,9 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'cinder-flick',
-          'frost-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
@@ -456,9 +456,9 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'furrow-charge',
+          'bramble-swipe',
           'searing-brand',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
           'echo-burst',
           'blaze-rush',
@@ -468,14 +468,14 @@ export const FAMILY = defineFamily(
           'fault-line',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'magma-surge',
-          'mountain-breaker',
+          'radiant-rush',
           'kiln-crash',
           'titan-press',
           'core-eruption',
           'sun-call',
-          'glacier-drop',
+          'daystar-smite',
           'grand-clamour',
           'pyre-burst',
         ],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -553,7 +553,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 9,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 67,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
@@ -678,9 +678,9 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'cinder-flick',
-          'frost-nip',
+          'thorn-flick',
           'kindle',
           'stare-down',
           'hot-paw',
@@ -689,9 +689,9 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'furrow-charge',
+          'bramble-swipe',
           'searing-brand',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
           'echo-burst',
           'blaze-rush',
@@ -701,14 +701,14 @@ export const FAMILY = defineFamily(
           'fault-line',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'magma-surge',
-          'mountain-breaker',
+          'radiant-rush',
           'kiln-crash',
           'titan-press',
           'core-eruption',
           'sun-call',
-          'glacier-drop',
+          'daystar-smite',
           'grand-clamour',
           'pyre-burst',
         ],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -159,27 +159,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'surge-ram',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'charged-field',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'coilgun-blast',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'burnish',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'gentle-glow',
           'prism-dart',
           'spark-arc',
           'quick-step',
-          'dust-spiral',
+          'chime-pulse',
           'halo-strike',
           'numbing-pulse',
           'steady-breath',
-          'inner-force',
+          'undertow',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'deluge-beam',
           'dawn-ray',
           'silver-mist',
-          'fault-line',
-          'charged-field',
-          'all-in-rush',
-          'lumen-ward',
-          'mountain-breaker',
+          'magnetic-lance',
           'radiant-rush',
+          'bracing-stance',
+          'surge-ram',
+          'bulwark-plating',
+          'charged-field',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'zenith-radiance',
-          'spirit-cannon',
           'daystar-smite',
-          'bracing-stance',
+          'coilgun-blast',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 42,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -403,27 +403,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'surge-ram',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'charged-field',
           },
           {
             level: 298,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -443,52 +443,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'coilgun-blast',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'burnish',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'gentle-glow',
           'prism-dart',
           'spark-arc',
           'quick-step',
-          'dust-spiral',
+          'chime-pulse',
           'halo-strike',
           'numbing-pulse',
           'steady-breath',
-          'inner-force',
+          'undertow',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'deluge-beam',
           'dawn-ray',
           'silver-mist',
-          'fault-line',
-          'charged-field',
-          'all-in-rush',
-          'lumen-ward',
-          'mountain-breaker',
+          'magnetic-lance',
           'radiant-rush',
+          'bracing-stance',
+          'surge-ram',
+          'bulwark-plating',
+          'charged-field',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'zenith-radiance',
-          'spirit-cannon',
           'daystar-smite',
-          'bracing-stance',
+          'coilgun-blast',
+          'titan-press',
         ],
         teachable: [
           'beam',

@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dim-thoughts',
+            moveId: 'glimmer',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -107,35 +107,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'boulder-roll',
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
-            moveId: 'shard-scatter',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -163,23 +163,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'clear-mind',
           },
           {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'sand-call',
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
+          'glimmer',
           'dim-thoughts',
-          'frost-nip',
           'geode-glint',
           'thought-lance',
+          'quick-step',
           'inner-force',
-          'hold-fast',
-          'rubble-toss',
-          'calm-focus',
-          'rime-dart',
-          'rolling-charge',
-          'shard-scatter',
+          'read-intent',
           'boulder-roll',
+          'steady-breath',
+          'prism-dart',
+          'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'crystal-ray',
-          'frost-lance',
+          'dawn-ray',
           'mind-spike',
           'mindfield-weave',
           'guard-breaker',
-          'cold-snap',
           'clear-mind',
-          'bracing-stance',
-          'monolith-drop',
+          'all-in-rush',
           'sand-call',
+          'mountain-breaker',
+          'monolith-drop',
           'grand-clamour',
           'mind-tempest',
           'neural-tide',
           'spirit-cannon',
-          'whiteout',
+          'zenith-radiance',
           'landslip-barrage',
-          'titan-press',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -334,11 +334,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dim-thoughts',
+            moveId: 'glimmer',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -350,35 +350,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'boulder-roll',
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
-            moveId: 'shard-scatter',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -406,23 +406,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'clear-mind',
           },
           {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'sand-call',
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -442,7 +442,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -450,7 +450,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -458,36 +458,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
+          'glimmer',
           'dim-thoughts',
-          'frost-nip',
           'geode-glint',
           'thought-lance',
+          'quick-step',
           'inner-force',
-          'hold-fast',
-          'rubble-toss',
-          'calm-focus',
-          'rime-dart',
-          'rolling-charge',
-          'shard-scatter',
+          'read-intent',
           'boulder-roll',
+          'steady-breath',
+          'prism-dart',
+          'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'crystal-ray',
-          'frost-lance',
+          'dawn-ray',
           'mind-spike',
           'mindfield-weave',
           'guard-breaker',
-          'cold-snap',
           'clear-mind',
-          'bracing-stance',
-          'monolith-drop',
+          'all-in-rush',
           'sand-call',
+          'mountain-breaker',
+          'monolith-drop',
           'grand-clamour',
           'mind-tempest',
           'neural-tide',
           'spirit-cannon',
-          'whiteout',
+          'zenith-radiance',
           'landslip-barrage',
-          'titan-press',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -534,5 +534,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mythroll:
     'A three-banded armadillo whose shell bands grew carved with ruin glyphs where it slept in the step-pyramid; it rolls half into a ball to think, and a glyph eye on its head shield glows when it foresees something.',
   mythseer:
-    'Stands up on four clawed legs. Pilgrims roll a Mythroll down the pyramid steps; the glyph band that faces up when it stops is read as the year’s omen.',
+    'Stands up on four clawed legs; the shell plates rise into a stepped dome with a large carved eye glyph that glows. Pilgrims roll a Mythroll down the pyramid steps; the glyph band that faces up when it stops is read as the year’s omen.',
 };

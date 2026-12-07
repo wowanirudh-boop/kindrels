@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'talon-dive',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'umbral-wave',
           },
           {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'talon-dive',
+          },
+          {
             level: 158,
-            moveId: 'goad',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'granite-set',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'cheap-shot',
           'hold-fast',
           'whistling-wind',
-          'glacier-glide',
+          'rubble-toss',
           'shade-swipe',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'gloom-pulse',
-          'crushing-hug',
-          'talon-dive',
-          'guard-breaker',
-          'umbral-wave',
+          'boulder-roll',
           'goad',
-          'rising-knee',
+          'crushing-hug',
+          'umbral-wave',
+          'crag-crash',
+          'talon-dive',
+          'vortex-lance',
+          'drowsy-pollen',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'crystal-ward',
+          'sand-call',
           'skyfall-strike',
           'grand-clamour',
           'grim-reckoning',
-          'glacier-drop',
-          'jetstream-burst',
+          'forest-fury',
+          'zenith-plunge',
           'gale-call',
           'titan-press',
-          'zenith-plunge',
+          'jetstream-burst',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -387,23 +387,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'talon-dive',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'umbral-wave',
           },
           {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'talon-dive',
+          },
+          {
             level: 158,
-            moveId: 'goad',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -451,44 +451,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'granite-set',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'cheap-shot',
           'hold-fast',
           'whistling-wind',
-          'glacier-glide',
+          'rubble-toss',
           'shade-swipe',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'gloom-pulse',
-          'crushing-hug',
-          'talon-dive',
-          'guard-breaker',
-          'umbral-wave',
+          'boulder-roll',
           'goad',
-          'rising-knee',
+          'crushing-hug',
+          'umbral-wave',
+          'crag-crash',
+          'talon-dive',
+          'vortex-lance',
+          'drowsy-pollen',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'crystal-ward',
+          'sand-call',
           'skyfall-strike',
           'grand-clamour',
           'grim-reckoning',
-          'glacier-drop',
-          'jetstream-burst',
+          'forest-fury',
+          'zenith-plunge',
           'gale-call',
           'titan-press',
-          'zenith-plunge',
+          'jetstream-burst',
         ],
         teachable: [
           'bite',

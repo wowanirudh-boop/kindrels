@@ -78,23 +78,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
-            moveId: 'foul-mist',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'venom-prick',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 18,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'gall-strike',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'lingering-dread',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'sap-sip',
           },
           {
             level: 77,
-            moveId: 'venom-dose',
+            moveId: 'grave-grasp',
           },
           {
             level: 88,
-            moveId: 'grave-grasp',
+            moveId: 'lingering-dread',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -158,23 +158,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'phantom-surge',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 212,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'phantom-surge',
+          },
+          {
             level: 253,
-            moveId: 'hollowing-gaze',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'wailing-tide',
-          },
-          {
-            level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'spectre-crash',
           },
           {
-            level: 460,
+            level: 400,
             moveId: 'purge-draught',
+          },
+          {
+            level: 430,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 460,
+            moveId: 'wailing-tide',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
-          'foul-mist',
-          'shoulder-bump',
+          'cinder-flick',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'venom-prick',
+          'kindle',
           'bile-spit',
           'wisp-bolt',
-          'inner-force',
+          'leaf-dart',
           'hold-fast',
-          'rime-dart',
+          'gall-strike',
           'miasma-wave',
-          'lingering-dread',
-          'rolling-charge',
-          'venom-dose',
+          'steady-breath',
+          'sap-sip',
           'grave-grasp',
+          'lingering-dread',
           'echo-burst',
           'blight-pulse',
-          'frost-lance',
+          'canopy-beam',
           'soul-siphon',
           'corroding-claw',
-          'frost-armour',
-          'phantom-surge',
-          'cold-snap',
-          'bracing-stance',
+          'furnace-breath',
           'hollowing-gaze',
+          'bracing-stance',
+          'phantom-surge',
+          'magma-surge',
           'rot-crush',
           'grand-clamour',
           'venom-deluge',
-          'spirit-cannon',
-          'wailing-tide',
-          'whiteout',
+          'forest-fury',
           'spectre-crash',
           'purge-draught',
+          'pyre-burst',
+          'wailing-tide',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],

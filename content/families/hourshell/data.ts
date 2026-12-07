@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -106,35 +106,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 42,
             moveId: 'hold-fast',
           },
           {
-            level: 50,
-            moveId: 'radiant-mend',
+            level: 42,
+            moveId: 'undertow',
           },
           {
-            level: 58,
+            level: 50,
             moveId: 'gleam-lance',
           },
           {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'plate-up',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'alloy-lash',
           },
           {
             level: 100,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'coilgun-blast',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'burnish',
           'shoulder-bump',
           'gentle-glow',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'inner-force',
-          'rime-dart',
+          'chime-pulse',
           'hold-fast',
-          'radiant-mend',
+          'undertow',
           'gleam-lance',
-          'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'radiant-mend',
+          'rolling-charge',
+          'plate-up',
+          'alloy-lash',
           'dawn-ray',
           'silver-mist',
           'echo-burst',
-          'frost-lance',
+          'deluge-beam',
+          'magnetic-lance',
           'crushing-hug',
-          'guard-breaker',
           'lumen-ward',
           'radiant-rush',
-          'cold-snap',
           'bracing-stance',
+          'bulwark-plating',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
+          'abyss-geyser',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'coilgun-blast',
+          'tidal-mend',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],

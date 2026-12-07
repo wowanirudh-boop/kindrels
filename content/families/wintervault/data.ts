@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mind-prod',
+            moveId: 'mud-fling',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
@@ -122,7 +122,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'thought-lance',
+            moveId: 'inner-force',
           },
           {
             level: 67,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mind-spike',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'mindfield-weave',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
-            moveId: 'crag-crash',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'neural-tide',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -202,36 +202,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'biting-chill',
-          'mind-prod',
+          'mud-fling',
           'frost-nip',
           'stare-down',
           'pebble-shot',
           'battle-cry',
           'geode-glint',
           'rime-dart',
-          'inner-force',
+          'dust-spiral',
           'hold-fast',
           'glacier-glide',
           'frost-armour',
-          'thought-lance',
+          'inner-force',
           'rolling-charge',
           'shard-scatter',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'mind-spike',
+          'bedrock-pulse',
           'frost-lance',
-          'mindfield-weave',
           'crag-crash',
+          'iron-stance',
           'cold-snap',
           'bracing-stance',
           'crystal-ward',
@@ -239,11 +239,11 @@ export const FAMILY = defineFamily(
           'sand-call',
           'grand-clamour',
           'whiteout',
-          'mind-tempest',
-          'neural-tide',
-          'glacier-drop',
+          'core-eruption',
           'spirit-cannon',
+          'glacier-drop',
           'landslip-barrage',
+          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [],

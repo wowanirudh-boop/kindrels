@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'venom-dose',
+            moveId: 'grapple-throw',
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'gentle-glow',
           'venom-prick',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'battle-cry',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
+          'halo-strike',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
-          'rising-knee',
+          'boulder-roll',
+          'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'fault-line',
+          'silver-mist',
           'corroding-claw',
-          'venom-dose',
-          'bedrock-pulse',
+          'grapple-throw',
+          'crystal-ray',
           'purge-draught',
           'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'lumen-ward',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'core-eruption',
-          'vanguard-smash',
+          'daystar-smite',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],

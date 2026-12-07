@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -103,15 +103,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'ash-cloud',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -135,39 +135,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'searing-brand',
           },
           {
             level: 100,
-            moveId: 'furnace-breath',
-          },
-          {
-            level: 113,
-            moveId: 'vortex-lance',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'blaze-rush',
+          },
+          {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 212,
-            moveId: 'gale-call',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'mud-fling',
           'whistling-wind',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'ash-cloud',
+          'dust-spiral',
           'hot-paw',
           'gale-slice',
           'steady-breath',
-          'rime-dart',
+          'gloom-pulse',
           'favouring-wind',
-          'rolling-charge',
-          'furnace-breath',
-          'vortex-lance',
-          'frost-lance',
-          'blaze-rush',
+          'searing-brand',
           'echo-burst',
-          'talon-dive',
-          'cold-snap',
+          'furnace-breath',
+          'ambush-maul',
+          'vortex-lance',
+          'blaze-rush',
+          'bedrock-pulse',
           'gale-call',
+          'bracing-stance',
           'magma-surge',
-          'crystal-ward',
+          'eclipse-rend',
           'sun-call',
           'grand-clamour',
           'jetstream-burst',
+          'core-eruption',
           'pyre-burst',
-          'spirit-cannon',
           'kiln-crash',
-          'whiteout',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -346,15 +346,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'ash-cloud',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -370,7 +370,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -378,39 +378,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'searing-brand',
           },
           {
             level: 100,
-            moveId: 'furnace-breath',
-          },
-          {
-            level: 113,
-            moveId: 'vortex-lance',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'blaze-rush',
+          },
+          {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 212,
-            moveId: 'gale-call',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -434,11 +434,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'mud-fling',
           'whistling-wind',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'ash-cloud',
+          'dust-spiral',
           'hot-paw',
           'gale-slice',
           'steady-breath',
-          'rime-dart',
+          'gloom-pulse',
           'favouring-wind',
-          'rolling-charge',
-          'furnace-breath',
-          'vortex-lance',
-          'frost-lance',
-          'blaze-rush',
+          'searing-brand',
           'echo-burst',
-          'talon-dive',
-          'cold-snap',
+          'furnace-breath',
+          'ambush-maul',
+          'vortex-lance',
+          'blaze-rush',
+          'bedrock-pulse',
           'gale-call',
+          'bracing-stance',
           'magma-surge',
-          'crystal-ward',
+          'eclipse-rend',
           'sun-call',
           'grand-clamour',
           'jetstream-burst',
+          'core-eruption',
           'pyre-burst',
-          'spirit-cannon',
           'kiln-crash',
-          'whiteout',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [

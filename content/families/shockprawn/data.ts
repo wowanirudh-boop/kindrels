@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
@@ -147,104 +147,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'storm-call',
-          },
-          {
-            level: 158,
             moveId: 'guard-breaker',
           },
           {
+            level: 158,
+            moveId: 'storm-call',
+          },
+          {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
-            moveId: 'charged-field',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'crystal-ward',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'surge-ram',
           },
           {
+            level: 253,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 275,
+            moveId: 'charged-field',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'overload-crash',
-          },
-          {
-            level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
-            level: 460,
+            level: 322,
             moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 400,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 430,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'gentle-glow',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'clod-hurl',
+          'halo-strike',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'numbing-pulse',
-          'furrow-charge',
+          'flare-lash',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'fault-line',
-          'storm-call',
+          'silver-mist',
           'guard-breaker',
-          'bedrock-pulse',
-          'charged-field',
-          'all-in-rush',
+          'storm-call',
+          'blaze-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'bracing-stance',
           'surge-ram',
-          'grand-clamour',
-          'overload-crash',
-          'core-eruption',
-          'vanguard-smash',
-          'second-wind',
+          'magma-surge',
+          'charged-field',
           'titan-press',
           'spirit-cannon',
+          'daystar-smite',
+          'overload-crash',
+          'tempest-arc',
+          'kiln-crash',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
@@ -380,104 +380,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'storm-call',
-          },
-          {
-            level: 158,
             moveId: 'guard-breaker',
           },
           {
+            level: 158,
+            moveId: 'storm-call',
+          },
+          {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
-            moveId: 'charged-field',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'crystal-ward',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'surge-ram',
           },
           {
+            level: 253,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 275,
+            moveId: 'charged-field',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'overload-crash',
-          },
-          {
-            level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
-            level: 460,
+            level: 322,
             moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 400,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 430,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'gentle-glow',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'clod-hurl',
+          'halo-strike',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'numbing-pulse',
-          'furrow-charge',
+          'flare-lash',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'fault-line',
-          'storm-call',
+          'silver-mist',
           'guard-breaker',
-          'bedrock-pulse',
-          'charged-field',
-          'all-in-rush',
+          'storm-call',
+          'blaze-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'bracing-stance',
           'surge-ram',
-          'grand-clamour',
-          'overload-crash',
-          'core-eruption',
-          'vanguard-smash',
-          'second-wind',
+          'magma-surge',
+          'charged-field',
           'titan-press',
           'spirit-cannon',
+          'daystar-smite',
+          'overload-crash',
+          'tempest-arc',
+          'kiln-crash',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil', 'terrain'],
         evolutions: [],

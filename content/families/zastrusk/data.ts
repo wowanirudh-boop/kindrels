@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'cheap-shot',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'quick-step',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -122,15 +122,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'snow-song',
           },
           {
             level: 77,
-            moveId: 'snow-song',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -138,27 +138,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 113,
             moveId: 'echo-burst',
           },
           {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'frost-lance',
           },
           {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 430,
@@ -217,31 +217,31 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'stare-down',
           'glacier-glide',
-          'cheap-shot',
-          'rime-dart',
           'clod-hurl',
+          'rime-dart',
           'quick-step',
+          'rubble-toss',
           'frost-armour',
-          'gloom-pulse',
-          'rolling-charge',
+          'boulder-roll',
           'snow-song',
+          'rolling-charge',
           'furrow-charge',
-          'crushing-hug',
           'echo-burst',
-          'fault-line',
           'frost-lance',
-          'guard-breaker',
+          'crag-crash',
+          'crushing-hug',
           'steady-breath',
+          'bedrock-pulse',
           'bracing-stance',
           'all-in-rush',
-          'dark-scheme',
+          'jagged-ground',
           'cold-snap',
-          'eclipse-rend',
+          'monolith-drop',
           'glacier-drop',
           'titan-press',
           'core-eruption',
           'crystal-ward',
-          'grim-reckoning',
+          'landslip-barrage',
           'grand-clamour',
           'whiteout',
         ],

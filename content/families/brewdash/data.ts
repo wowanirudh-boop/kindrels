@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'snap-jab',
+          'thorn-flick',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'stardust-flick',
+          'mud-fling',
           'current-ram',
           'quick-step',
           'ash-cloud',
+          'clod-hurl',
           'hot-paw',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
           'searing-brand',
-          'ecliptic-swing',
+          'bramble-swipe',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'bolide-crash',
+          'fault-line',
           'blaze-rush',
           'furnace-breath',
-          'iron-stance',
+          'drowsy-pollen',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'jagged-ground',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'singularity-crush',
+          'ironbark-ram',
           'tidal-mend',
-          'vanguard-smash',
+          'tectonic-crush',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 18,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'snap-jab',
+          'thorn-flick',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'stardust-flick',
+          'mud-fling',
           'current-ram',
           'quick-step',
           'ash-cloud',
+          'clod-hurl',
           'hot-paw',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
           'searing-brand',
-          'ecliptic-swing',
+          'bramble-swipe',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'bolide-crash',
+          'fault-line',
           'blaze-rush',
           'furnace-breath',
-          'iron-stance',
+          'drowsy-pollen',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'jagged-ground',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'singularity-crush',
+          'ironbark-ram',
           'tidal-mend',
-          'vanguard-smash',
+          'tectonic-crush',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -514,5 +514,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brewdash:
     'A crested lizard of the mud-volcano hot springs that sprints upright across the scalding pools on fringed toes; its back sail is a heat radiator, and grown, steam jets from vents along it as it runs.',
   brewstrider:
-    'Stands tall on long legs. Bathers at the hot springs know the water is too hot when a Brewstrider runs across it instead of swimming.',
+    'Stands tall on long legs; crest and sail grow high with more fin rays, and steam vents along the sail puff jets of steam. Bathers at the hot springs know the water is too hot when a Brewstrider runs across it instead of swimming.',
 };

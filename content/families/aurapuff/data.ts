@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -118,23 +118,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'radiant-mend',
-          },
-          {
-            level: 58,
             moveId: 'gleam-lance',
           },
           {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'quicksand-trap',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'gentle-glow',
-          'frost-nip',
+          'mud-fling',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'inner-force',
-          'rime-dart',
+          'dust-spiral',
+          'gravity-tug',
           'hold-fast',
-          'radiant-mend',
           'gleam-lance',
-          'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'radiant-mend',
+          'rolling-charge',
+          'quicksand-trap',
+          'ecliptic-swing',
           'dawn-ray',
           'silver-mist',
           'echo-burst',
-          'frost-lance',
+          'bedrock-pulse',
+          'nebula-ray',
           'crushing-hug',
-          'guard-breaker',
           'lumen-ward',
           'radiant-rush',
-          'cold-snap',
+          'pulsar-burst',
           'bracing-stance',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
+          'core-eruption',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'nova-collapse',
+          'jagged-ground',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound'],

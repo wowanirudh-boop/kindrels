@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -114,51 +114,51 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'geode-glint',
           },
           {
             level: 50,
-            moveId: 'star-alignment',
-          },
-          {
-            level: 58,
             moveId: 'ecliptic-swing',
           },
           {
+            level: 58,
+            moveId: 'star-alignment',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'rolling-charge',
           },
           {
-            level: 100,
-            moveId: 'nebula-ray',
+            level: 77,
+            moveId: 'boulder-roll',
           },
           {
-            level: 113,
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
             moveId: 'bolide-crash',
           },
           {
+            level: 113,
+            moveId: 'nebula-ray',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'orbit-shift',
-          'frost-nip',
+          'pebble-shot',
           'stardust-flick',
           'shoulder-bump',
-          'battle-cry',
+          'granite-set',
           'stare-down',
           'starshard-toss',
           'gravity-tug',
-          'glacier-glide',
+          'rubble-toss',
           'quick-step',
-          'sweep-kick',
-          'star-alignment',
+          'geode-glint',
           'ecliptic-swing',
-          'steady-breath',
-          'rising-knee',
+          'star-alignment',
           'rolling-charge',
-          'nebula-ray',
+          'boulder-roll',
+          'steady-breath',
           'bolide-crash',
-          'frost-lance',
+          'nebula-ray',
+          'crag-crash',
+          'canopy-beam',
           'crushing-hug',
-          'frost-armour',
-          'echo-burst',
+          'drowsy-pollen',
           'starfall-rite',
           'pulsar-burst',
-          'mountain-breaker',
-          'crystal-ward',
           'all-in-rush',
+          'monolith-drop',
+          'bracing-stance',
           'singularity-crush',
           'nova-collapse',
-          'glacier-drop',
+          'ironbark-ram',
           'titan-press',
-          'second-wind',
-          'vanguard-smash',
+          'sand-call',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],

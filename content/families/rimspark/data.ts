@@ -90,11 +90,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'granite-set',
           },
           {
             level: 13,
-            moveId: 'granite-set',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -214,32 +214,32 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'frost-nip',
           'granite-set',
+          'sly-nip',
           'geode-glint',
           'quick-step',
           'spark-arc',
-          'glacier-glide',
+          'cheap-shot',
           'jolt-dash',
           'numbing-pulse',
           'rolling-charge',
-          'shard-scatter',
-          'rising-knee',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'arc-lance',
-          'guard-breaker',
+          'ambush-maul',
           'storm-call',
           'crag-crash',
-          'frost-lance',
+          'umbral-wave',
           'charged-field',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'dark-scheme',
           'surge-ram',
           'grand-clamour',
           'landslip-barrage',
-          'glacier-drop',
+          'grim-reckoning',
           'tempest-arc',
           'sand-call',
           'titan-press',

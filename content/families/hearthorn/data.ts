@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 50,
@@ -130,35 +130,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'furnace-breath',
-          },
-          {
-            level: 113,
             moveId: 'blaze-rush',
           },
           {
-            level: 127,
-            moveId: 'frost-lance',
+            level: 113,
+            moveId: 'furnace-breath',
           },
           {
-            level: 142,
+            level: 127,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'frost-nip',
+          'sly-nip',
           'cinder-flick',
           'shoulder-bump',
-          'battle-cry',
+          'dig-in',
           'stare-down',
           'hot-paw',
           'ash-cloud',
-          'glacier-glide',
+          'cheap-shot',
           'quick-step',
-          'inner-force',
+          'dust-spiral',
           'flare-lash',
           'searing-brand',
           'rolling-charge',
-          'rising-knee',
-          'steady-breath',
-          'furnace-breath',
+          'gloom-pulse',
+          'furrow-charge',
           'blaze-rush',
-          'frost-lance',
+          'furnace-breath',
           'crushing-hug',
-          'guard-breaker',
-          'echo-burst',
+          'bedrock-pulse',
+          'steady-breath',
+          'fault-line',
           'sun-call',
           'magma-surge',
-          'mountain-breaker',
-          'crystal-ward',
           'all-in-rush',
+          'eclipse-rend',
+          'bracing-stance',
           'kiln-crash',
           'pyre-burst',
-          'glacier-drop',
+          'grim-reckoning',
           'titan-press',
-          'second-wind',
-          'vanguard-smash',
+          'dark-scheme',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'recoil', 'sound', 'weather'],

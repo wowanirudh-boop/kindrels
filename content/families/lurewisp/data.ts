@@ -79,23 +79,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
-            moveId: 'sticky-sap',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'glimmer',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'wisp-bolt',
+            moveId: 'prism-dart',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'wisp-bolt',
           },
           {
             level: 50,
@@ -123,15 +123,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
             moveId: 'rolling-charge',
           },
           {
-            level: 77,
+            level: 67,
             moveId: 'lingering-dread',
+          },
+          {
+            level: 77,
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -167,15 +167,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'wildwood-rite',
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'pyre-burst',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
-          'sticky-sap',
-          'shoulder-bump',
+          'cinder-flick',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'glimmer',
+          'thorn-flick',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'wisp-bolt',
           'hold-fast',
+          'prism-dart',
+          'wisp-bolt',
           'drowsy-pollen',
-          'rime-dart',
           'rolling-charge',
           'lingering-dread',
+          'gleam-lance',
           'grave-grasp',
           'echo-burst',
           'canopy-beam',
-          'frost-lance',
+          'dawn-ray',
           'soul-siphon',
+          'silver-mist',
           'timber-fall',
-          'frost-armour',
           'phantom-surge',
-          'verdant-siphon',
           'bracing-stance',
-          'cold-snap',
+          'verdant-siphon',
+          'magma-surge',
           'hollowing-gaze',
           'grand-clamour',
           'forest-fury',
-          'spirit-cannon',
+          'daystar-smite',
           'wailing-tide',
-          'ironbark-ram',
-          'whiteout',
+          'wildwood-rite',
+          'pyre-burst',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
@@ -312,23 +312,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
-            moveId: 'sticky-sap',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'glimmer',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'wisp-bolt',
+            moveId: 'prism-dart',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'wisp-bolt',
           },
           {
             level: 50,
@@ -356,15 +356,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
             moveId: 'rolling-charge',
           },
           {
-            level: 77,
+            level: 67,
             moveId: 'lingering-dread',
+          },
+          {
+            level: 77,
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -400,15 +400,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'wildwood-rite',
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'pyre-burst',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
-          'sticky-sap',
-          'shoulder-bump',
+          'cinder-flick',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'glimmer',
+          'thorn-flick',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'wisp-bolt',
           'hold-fast',
+          'prism-dart',
+          'wisp-bolt',
           'drowsy-pollen',
-          'rime-dart',
           'rolling-charge',
           'lingering-dread',
+          'gleam-lance',
           'grave-grasp',
           'echo-burst',
           'canopy-beam',
-          'frost-lance',
+          'dawn-ray',
           'soul-siphon',
+          'silver-mist',
           'timber-fall',
-          'frost-armour',
           'phantom-surge',
-          'verdant-siphon',
           'bracing-stance',
-          'cold-snap',
+          'verdant-siphon',
+          'magma-surge',
           'hollowing-gaze',
           'grand-clamour',
           'forest-fury',
-          'spirit-cannon',
+          'daystar-smite',
           'wailing-tide',
-          'ironbark-ram',
-          'whiteout',
+          'wildwood-rite',
+          'pyre-burst',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
@@ -545,23 +545,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
-            moveId: 'sticky-sap',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'glimmer',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -573,15 +573,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'wisp-bolt',
+            moveId: 'prism-dart',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'wisp-bolt',
           },
           {
             level: 50,
@@ -589,15 +589,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 67,
             moveId: 'rolling-charge',
           },
           {
-            level: 77,
+            level: 67,
             moveId: 'lingering-dread',
+          },
+          {
+            level: 77,
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -633,15 +633,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'wildwood-rite',
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'pyre-burst',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
-          'sticky-sap',
-          'shoulder-bump',
+          'cinder-flick',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'glimmer',
+          'thorn-flick',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'wisp-bolt',
           'hold-fast',
+          'prism-dart',
+          'wisp-bolt',
           'drowsy-pollen',
-          'rime-dart',
           'rolling-charge',
           'lingering-dread',
+          'gleam-lance',
           'grave-grasp',
           'echo-burst',
           'canopy-beam',
-          'frost-lance',
+          'dawn-ray',
           'soul-siphon',
+          'silver-mist',
           'timber-fall',
-          'frost-armour',
           'phantom-surge',
-          'verdant-siphon',
           'bracing-stance',
-          'cold-snap',
+          'verdant-siphon',
+          'magma-surge',
           'hollowing-gaze',
           'grand-clamour',
           'forest-fury',
-          'spirit-cannon',
+          'daystar-smite',
           'wailing-tide',
-          'ironbark-ram',
-          'whiteout',
+          'wildwood-rite',
+          'pyre-burst',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],

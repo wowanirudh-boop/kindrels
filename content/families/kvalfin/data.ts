@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -212,15 +212,15 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'elder-gaze',
-          'snap-jab',
+          'pebble-shot',
           'current-ram',
           'hold-fast',
           'scaleflare',
-          'sweep-kick',
+          'rubble-toss',
           'tail-sweep',
           'rain-chant',
           'rolling-charge',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'crag-crash',
           'deluge-beam',
           'fin-blade',
           'favouring-wind',
@@ -241,7 +241,7 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'vanguard-smash',
+          'landslip-barrage',
           'tidal-mend',
           'titan-press',
           'tyrant-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -445,15 +445,15 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'elder-gaze',
-          'snap-jab',
+          'pebble-shot',
           'current-ram',
           'hold-fast',
           'scaleflare',
-          'sweep-kick',
+          'rubble-toss',
           'tail-sweep',
           'rain-chant',
           'rolling-charge',
@@ -462,7 +462,7 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'crag-crash',
           'deluge-beam',
           'fin-blade',
           'favouring-wind',
@@ -474,7 +474,7 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'vanguard-smash',
+          'landslip-barrage',
           'tidal-mend',
           'titan-press',
           'tyrant-crush',

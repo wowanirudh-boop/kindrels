@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'burnish',
           },
           {
             level: 18,
-            moveId: 'chime-pulse',
+            moveId: 'gear-grind',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'coilgun-blast',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'silk-snare',
           'rivet-tap',
           'stare-down',
+          'spray-shot',
           'burnish',
-          'frost-nip',
-          'chime-pulse',
-          'quick-step',
-          'geode-glint',
           'gear-grind',
-          'glacier-glide',
+          'quick-step',
+          'chime-pulse',
+          'current-ram',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
+          'breaker-slam',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'guard-breaker',
+          'husk-breaker',
           'crag-crash',
           'magnetic-lance',
-          'frost-armour',
+          'rain-chant',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'thread-trap',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
-          'coilgun-blast',
-          'glacier-drop',
+          'abyss-geyser',
+          'landslip-barrage',
           'sand-call',
           'titan-press',
-          'landslip-barrage',
+          'coilgun-blast',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'burnish',
           },
           {
             level: 18,
-            moveId: 'chime-pulse',
+            moveId: 'gear-grind',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'coilgun-blast',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'silk-snare',
           'rivet-tap',
           'stare-down',
+          'spray-shot',
           'burnish',
-          'frost-nip',
-          'chime-pulse',
-          'quick-step',
-          'geode-glint',
           'gear-grind',
-          'glacier-glide',
+          'quick-step',
+          'chime-pulse',
+          'current-ram',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
+          'breaker-slam',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'guard-breaker',
+          'husk-breaker',
           'crag-crash',
           'magnetic-lance',
-          'frost-armour',
+          'rain-chant',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'thread-trap',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
-          'coilgun-blast',
-          'glacier-drop',
+          'abyss-geyser',
+          'landslip-barrage',
           'sand-call',
           'titan-press',
-          'landslip-barrage',
+          'coilgun-blast',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [],

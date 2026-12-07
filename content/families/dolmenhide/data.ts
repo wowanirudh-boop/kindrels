@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -154,7 +154,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 175,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'wildwood-rite',
           },
           {
             level: 430,
@@ -206,7 +206,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
         ],
         movePlan: [
@@ -214,13 +214,13 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'granite-set',
-          'frost-nip',
+          'snap-jab',
           'stare-down',
           'geode-glint',
           'rubble-toss',
           'inner-force',
           'quick-step',
-          'glacier-glide',
+          'sweep-kick',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
@@ -228,22 +228,22 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'crystal-ray',
           'crag-crash',
-          'frost-lance',
+          'canopy-beam',
           'crushing-hug',
-          'frost-armour',
+          'drowsy-pollen',
           'echo-burst',
           'sand-call',
           'monolith-drop',
-          'crystal-ward',
           'mountain-breaker',
+          'second-wind',
           'all-in-rush',
           'landslip-barrage',
           'obsidian-ram',
-          'spirit-cannon',
+          'forest-fury',
           'grand-clamour',
-          'second-wind',
+          'wildwood-rite',
           'titan-press',
-          'glacier-drop',
+          'ironbark-ram',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'weather'],
         evolutions: [],

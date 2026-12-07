@@ -810,7 +810,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nutgrub:
     'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
-  seedroller: 'Becomes a six-legged beetle.',
+  seedroller: 'Becomes a six-legged beetle; the seed rides on its shell and has two leaves.',
   grovescarab:
     'The seed opens into two leaf-shaped wing cases held up from the back. Where a Grovescarab sheds its leaf wing cases in autumn, a grove grows.',
 };

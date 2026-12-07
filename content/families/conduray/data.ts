@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'static-nip',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 29,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'quicksand-trap',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
             moveId: 'echo-burst',
           },
           {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
@@ -211,37 +211,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'frost-nip',
-          'stare-down',
+          'mud-fling',
           'static-nip',
-          'battle-cry',
+          'stare-down',
+          'snap-jab',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'dust-spiral',
           'jolt-dash',
-          'rime-dart',
           'hold-fast',
+          'inner-force',
           'numbing-pulse',
           'coil-lash',
           'steady-breath',
-          'frost-armour',
-          'rolling-charge',
+          'iron-stance',
+          'quicksand-trap',
           'arc-lance',
           'storm-call',
-          'frost-lance',
           'echo-burst',
-          'guard-breaker',
+          'bedrock-pulse',
           'crushing-hug',
+          'fault-line',
           'charged-field',
           'surge-ram',
-          'cold-snap',
-          'crystal-ward',
           'bracing-stance',
+          'jagged-ground',
+          'all-in-rush',
           'tempest-arc',
           'overload-crash',
-          'spirit-cannon',
+          'core-eruption',
           'grand-clamour',
-          'whiteout',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
         ],

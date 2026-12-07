@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'dust-spiral',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'radiant-mend',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'vortex-lance',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'radiant-rush',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -216,35 +216,35 @@ export const FAMILY = defineFamily(
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'mud-fling',
+          'spray-shot',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'clod-hurl',
+          'current-ram',
           'gentle-glow',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'dust-spiral',
-          'gleam-lance',
+          'breaker-slam',
+          'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
-          'silver-mist',
+          'deluge-beam',
           'vortex-lance',
-          'fault-line',
+          'silver-mist',
+          'guard-breaker',
           'gale-call',
-          'bracing-stance',
+          'all-in-rush',
+          'lumen-ward',
+          'mountain-breaker',
           'radiant-rush',
-          'jagged-ground',
-          'skyfall-strike',
           'grand-clamour',
           'jetstream-burst',
-          'core-eruption',
+          'abyss-geyser',
           'zenith-radiance',
           'spirit-cannon',
           'daystar-smite',
-          'lumen-ward',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'dust-spiral',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'radiant-mend',
           },
           {
             level: 100,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'vortex-lance',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -411,19 +411,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'radiant-rush',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -451,7 +451,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -460,35 +460,35 @@ export const FAMILY = defineFamily(
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'mud-fling',
+          'spray-shot',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'clod-hurl',
+          'current-ram',
           'gentle-glow',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'dust-spiral',
-          'gleam-lance',
+          'breaker-slam',
+          'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
-          'silver-mist',
+          'deluge-beam',
           'vortex-lance',
-          'fault-line',
+          'silver-mist',
+          'guard-breaker',
           'gale-call',
-          'bracing-stance',
+          'all-in-rush',
+          'lumen-ward',
+          'mountain-breaker',
           'radiant-rush',
-          'jagged-ground',
-          'skyfall-strike',
           'grand-clamour',
           'jetstream-burst',
-          'core-eruption',
+          'abyss-geyser',
           'zenith-radiance',
           'spirit-cannon',
           'daystar-smite',
-          'lumen-ward',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -619,11 +619,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'dust-spiral',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'radiant-mend',
           },
           {
             level: 100,
@@ -635,19 +635,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'vortex-lance',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -655,19 +655,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'radiant-rush',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -679,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -695,7 +695,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -704,35 +704,35 @@ export const FAMILY = defineFamily(
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'mud-fling',
+          'spray-shot',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'clod-hurl',
+          'current-ram',
           'gentle-glow',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'dust-spiral',
-          'gleam-lance',
+          'breaker-slam',
+          'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
-          'silver-mist',
+          'deluge-beam',
           'vortex-lance',
-          'fault-line',
+          'silver-mist',
+          'guard-breaker',
           'gale-call',
-          'bracing-stance',
+          'all-in-rush',
+          'lumen-ward',
+          'mountain-breaker',
           'radiant-rush',
-          'jagged-ground',
-          'skyfall-strike',
           'grand-clamour',
           'jetstream-burst',
-          'core-eruption',
+          'abyss-geyser',
           'zenith-radiance',
           'spirit-cannon',
           'daystar-smite',
-          'lumen-ward',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -779,5 +779,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A dawn fruit bat with a fox face and a ruff of sun-ray fur round it; its wing membranes are banded apricot to pink like a sunrise, and its ruff grows into a full corona.',
   flitbeam: 'Flies with its wings half open.',
   flitsolar:
-    'Very wide wings raised high. Orchard keepers say the sun rises late on days the Flitsolars sleep in.',
+    'Very wide wings raised high; the ruff closes into a full corona of rays round the head. Orchard keepers say the sun rises late on days the Flitsolars sleep in.',
 };

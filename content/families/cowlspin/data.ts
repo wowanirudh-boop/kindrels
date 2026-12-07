@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'current-ram',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 127,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'rain-chant',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
@@ -195,56 +195,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'orbit-shift',
           'shoulder-bump',
           'sneer',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'inner-force',
-          'hold-fast',
-          'rime-dart',
-          'gloom-pulse',
+          'gravity-tug',
+          'quick-step',
+          'current-ram',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'rising-knee',
+          'breaker-slam',
           'steady-breath',
           'umbral-wave',
-          'guard-breaker',
+          'bolide-crash',
           'crushing-hug',
-          'frost-lance',
+          'deluge-beam',
+          'rain-chant',
           'echo-burst',
-          'frost-armour',
           'eclipse-rend',
           'dark-scheme',
-          'mountain-breaker',
+          'riptide-rush',
           'all-in-rush',
-          'crystal-ward',
+          'starfall-rite',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'glacier-drop',
-          'vanguard-smash',
-          'grand-clamour',
+          'maelstrom-crush',
           'bracing-stance',
+          'singularity-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'current-ram',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 127,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'rain-chant',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
@@ -428,56 +428,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'orbit-shift',
           'shoulder-bump',
           'sneer',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'inner-force',
-          'hold-fast',
-          'rime-dart',
-          'gloom-pulse',
+          'gravity-tug',
+          'quick-step',
+          'current-ram',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'rising-knee',
+          'breaker-slam',
           'steady-breath',
           'umbral-wave',
-          'guard-breaker',
+          'bolide-crash',
           'crushing-hug',
-          'frost-lance',
+          'deluge-beam',
+          'rain-chant',
           'echo-burst',
-          'frost-armour',
           'eclipse-rend',
           'dark-scheme',
-          'mountain-breaker',
+          'riptide-rush',
           'all-in-rush',
-          'crystal-ward',
+          'starfall-rite',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'glacier-drop',
-          'vanguard-smash',
-          'grand-clamour',
+          'maelstrom-crush',
           'bracing-stance',
+          'singularity-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [],

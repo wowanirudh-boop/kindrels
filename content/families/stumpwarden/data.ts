@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'fade-out',
           },
           {
             level: 50,
@@ -126,27 +126,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
-          },
-          {
-            level: 77,
             moveId: 'rising-knee',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'canopy-beam',
+            level: 88,
+            moveId: 'inner-force',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'wraith-raid',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 298,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'spectre-crash',
           },
           {
             level: 400,
@@ -214,33 +214,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
-          'quick-step',
           'sweep-kick',
+          'quick-step',
+          'fade-out',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
           'rising-knee',
           'steady-breath',
-          'canopy-beam',
+          'inner-force',
           'timber-fall',
-          'echo-burst',
-          'guard-breaker',
+          'canopy-beam',
           'crushing-hug',
-          'frost-lance',
+          'guard-breaker',
+          'wraith-raid',
+          'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
           'mountain-breaker',
           'all-in-rush',
-          'crystal-ward',
+          'hollowing-gaze',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'glacier-drop',
+          'spectre-crash',
           'bracing-stance',
           'vanguard-smash',
           'grand-clamour',

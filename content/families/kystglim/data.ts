@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'cinder-flick',
+            moveId: 'frost-nip',
           },
           {
             level: 18,
@@ -102,15 +102,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
-          },
-          {
-            level: 29,
             moveId: 'undertow',
           },
           {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
             level: 35,
-            moveId: 'ash-cloud',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -122,11 +122,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rime-dart',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
@@ -158,27 +158,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
-            moveId: 'radiant-rush',
+            moveId: 'lumen-ward',
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 275,
-            moveId: 'lumen-ward',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'midnight-requiem',
+            moveId: 'spirit-cannon',
           },
           {
             level: 373,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'daystar-smite',
+            moveId: 'whiteout',
           },
           {
             level: 430,
-            moveId: 'pyre-burst',
+            moveId: 'daystar-smite',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'glimmer',
-          'kindle',
+          'battle-cry',
           'shoulder-bump',
           'spray-shot',
           'gentle-glow',
-          'cinder-flick',
+          'frost-nip',
           'prism-dart',
-          'quick-step',
           'undertow',
-          'ash-cloud',
+          'hold-fast',
+          'inner-force',
           'current-ram',
           'radiant-mend',
-          'gloom-pulse',
           'steady-breath',
+          'rime-dart',
           'breaker-slam',
           'rain-chant',
           'echo-burst',
           'dawn-ray',
-          'furnace-breath',
+          'frost-lance',
           'deluge-beam',
           'silver-mist',
-          'umbral-wave',
-          'radiant-rush',
-          'bracing-stance',
-          'magma-surge',
-          'riptide-rush',
+          'guard-breaker',
           'lumen-ward',
+          'cold-snap',
+          'all-in-rush',
+          'tidal-mend',
+          'radiant-rush',
           'grand-clamour',
           'abyss-geyser',
-          'midnight-requiem',
+          'spirit-cannon',
           'zenith-radiance',
+          'whiteout',
           'daystar-smite',
-          'pyre-burst',
-          'titan-press',
+          'bracing-stance',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'weather'],
         evolutions: [],

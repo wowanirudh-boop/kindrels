@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'cinder-flick',
+            moveId: 'frost-nip',
           },
           {
             level: 18,
@@ -102,43 +102,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 35,
-            moveId: 'ash-cloud',
-          },
-          {
-            level: 42,
             moveId: 'chime-pulse',
           },
           {
+            level: 35,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
             level: 50,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
-            moveId: 'breaker-slam',
-          },
-          {
-            level: 77,
-            moveId: 'flare-lash',
-          },
-          {
-            level: 88,
             moveId: 'plate-up',
           },
           {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'alloy-lash',
+          },
+          {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'gentle-glow',
+          'biting-chill',
           'spray-shot',
           'shoulder-bump',
           'burnish',
-          'cinder-flick',
+          'frost-nip',
           'current-ram',
-          'quick-step',
-          'gear-grind',
-          'ash-cloud',
+          'hold-fast',
           'chime-pulse',
-          'alloy-lash',
-          'steady-breath',
-          'breaker-slam',
-          'flare-lash',
+          'gear-grind',
+          'glacier-glide',
           'plate-up',
-          'crushing-hug',
+          'rolling-charge',
+          'rain-chant',
+          'boulder-roll',
+          'alloy-lash',
+          'echo-burst',
           'deluge-beam',
-          'silver-mist',
+          'crag-crash',
           'forge-hammer',
           'magnetic-lance',
-          'blaze-rush',
+          'frost-armour',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'lumen-ward',
+          'crystal-ward',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'daystar-smite',
+          'glacier-drop',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',

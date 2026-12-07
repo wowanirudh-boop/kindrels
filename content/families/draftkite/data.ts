@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -139,15 +139,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 113,
             moveId: 'horncrest-charge',
           },
           {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -171,43 +171,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'all-in-rush',
           },
           {
-            level: 298,
-            moveId: 'cataclysm-breath',
+            level: 253,
+            moveId: 'gale-call',
           },
           {
-            level: 322,
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
             moveId: 'tyrant-crush',
           },
           {
+            level: 322,
+            moveId: 'cataclysm-breath',
+          },
+          {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'elder-gaze',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'inner-force',
+          'scaleflare',
+          'sweep-kick',
           'quick-step',
-          'glacier-glide',
+          'swoop',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'rising-knee',
+          'gale-slice',
           'rolling-charge',
-          'ancestral-blast',
           'horncrest-charge',
-          'frost-lance',
+          'ancestral-blast',
+          'guard-breaker',
           'crushing-hug',
-          'frost-armour',
-          'echo-burst',
+          'vortex-lance',
+          'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
-          'crystal-ward',
-          'mountain-breaker',
           'all-in-rush',
-          'cataclysm-breath',
+          'gale-call',
+          'bracing-stance',
           'tyrant-crush',
-          'glacier-drop',
-          'grand-clamour',
-          'second-wind',
-          'titan-press',
+          'cataclysm-breath',
           'vanguard-smash',
+          'titan-press',
+          'jetstream-burst',
+          'zenith-plunge',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -372,15 +372,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 113,
             moveId: 'horncrest-charge',
           },
           {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -404,43 +404,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'all-in-rush',
           },
           {
-            level: 298,
-            moveId: 'cataclysm-breath',
+            level: 253,
+            moveId: 'gale-call',
           },
           {
-            level: 322,
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
             moveId: 'tyrant-crush',
           },
           {
+            level: 322,
+            moveId: 'cataclysm-breath',
+          },
+          {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'elder-gaze',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'inner-force',
+          'scaleflare',
+          'sweep-kick',
           'quick-step',
-          'glacier-glide',
+          'swoop',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'rising-knee',
+          'gale-slice',
           'rolling-charge',
-          'ancestral-blast',
           'horncrest-charge',
-          'frost-lance',
+          'ancestral-blast',
+          'guard-breaker',
           'crushing-hug',
-          'frost-armour',
-          'echo-burst',
+          'vortex-lance',
+          'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
-          'crystal-ward',
-          'mountain-breaker',
           'all-in-rush',
-          'cataclysm-breath',
+          'gale-call',
+          'bracing-stance',
           'tyrant-crush',
-          'glacier-drop',
-          'grand-clamour',
-          'second-wind',
-          'titan-press',
+          'cataclysm-breath',
           'vanguard-smash',
+          'titan-press',
+          'jetstream-burst',
+          'zenith-plunge',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
         evolutions: [],

@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -216,11 +216,11 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'glacier-glide',
+          'sweep-kick',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
@@ -229,21 +229,21 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'frost-lance',
+          'vortex-lance',
           'timber-fall',
           'canopy-beam',
           'guard-breaker',
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'glacier-drop',
-          'wildwood-rite',
           'vanguard-smash',
+          'wildwood-rite',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: [
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -439,7 +439,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -460,11 +460,11 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'glacier-glide',
+          'sweep-kick',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
@@ -473,21 +473,21 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'frost-lance',
+          'vortex-lance',
           'timber-fall',
           'canopy-beam',
           'guard-breaker',
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'glacier-drop',
-          'wildwood-rite',
           'vanguard-smash',
+          'wildwood-rite',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: [
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -683,7 +683,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -691,7 +691,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -704,11 +704,11 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'snap-jab',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'glacier-glide',
+          'sweep-kick',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
@@ -717,21 +717,21 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'frost-lance',
+          'vortex-lance',
           'timber-fall',
           'canopy-beam',
           'guard-breaker',
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'crystal-ward',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'glacier-drop',
-          'wildwood-rite',
           'vanguard-smash',
+          'wildwood-rite',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: [
@@ -779,5 +779,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A gallery-forest river salamander whose feathery external gills are fern fronds; more fronds each stage, and the final grows a leafy tail fin.',
   gillfern: 'Longer and higher on its legs, mid-stride with the head raised.',
   gillgrove:
-    'A big river newt. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
+    'A big river newt; five long fronds lie back over the shoulders, and the tail fin becomes a broad green leaf. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
 };

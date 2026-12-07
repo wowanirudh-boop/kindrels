@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
-          },
-          {
-            level: 23,
             moveId: 'swarm-darts',
           },
           {
+            level: 23,
+            moveId: 'chitter',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'sun-call',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'kindle',
           'shoulder-bump',
           'silk-snare',
-          'frost-nip',
+          'cinder-flick',
           'stare-down',
-          'chitter',
           'swarm-darts',
-          'inner-force',
+          'chitter',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'hot-paw',
           'swarm-signal',
           'stinger-thrust',
           'steady-breath',
-          'rising-knee',
+          'breaker-slam',
           'rolling-charge',
           'drone-wave',
           'husk-breaker',
-          'frost-lance',
-          'crushing-hug',
-          'frost-armour',
+          'deluge-beam',
+          'blaze-rush',
           'echo-burst',
+          'rain-chant',
           'thread-trap',
           'locust-storm',
-          'mountain-breaker',
-          'crystal-ward',
           'all-in-rush',
+          'riptide-rush',
+          'bracing-stance',
           'hive-onslaught',
           'chrysalis-flare',
-          'glacier-drop',
+          'kiln-crash',
           'titan-press',
-          'second-wind',
-          'vanguard-smash',
+          'sun-call',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: [

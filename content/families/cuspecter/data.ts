@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'gentle-glow',
           'spectral-tap',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'halo-strike',
           'fade-out',
           'rolling-charge',
           'lingering-dread',
-          'furrow-charge',
+          'bramble-swipe',
           'plate-up',
           'wisp-bolt',
           'crushing-hug',
           'forge-hammer',
-          'bedrock-pulse',
+          'canopy-beam',
           'wraith-raid',
           'magnetic-lance',
-          'fault-line',
+          'timber-fall',
           'bulwark-plating',
           'all-in-rush',
           'hollowing-gaze',
-          'tremor-stomp',
+          'radiant-rush',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'daystar-smite',
           'spectre-crash',
           'bracing-stance',
           'wailing-tide',

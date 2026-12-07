@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'wisp-bolt',
           },
           {
             level: 67,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
@@ -163,7 +163,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'phantom-surge',
           },
           {
             level: 212,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
@@ -216,24 +216,24 @@ export const FAMILY = defineFamily(
           'static-nip',
           'stare-down',
           'dim-thoughts',
-          'frost-nip',
+          'snap-jab',
           'spark-arc',
           'thought-lance',
           'inner-force',
           'hold-fast',
           'jolt-dash',
           'calm-focus',
-          'rime-dart',
+          'wisp-bolt',
           'rolling-charge',
           'numbing-pulse',
           'kinetic-shove',
           'echo-burst',
           'arc-lance',
-          'frost-lance',
+          'soul-siphon',
           'mind-spike',
           'mindfield-weave',
           'guard-breaker',
-          'cold-snap',
+          'phantom-surge',
           'charged-field',
           'bracing-stance',
           'surge-ram',
@@ -243,7 +243,7 @@ export const FAMILY = defineFamily(
           'neural-tide',
           'spirit-cannon',
           'tempest-arc',
-          'whiteout',
+          'wailing-tide',
           'titan-press',
         ],
         teachable: [
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -367,7 +367,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'wisp-bolt',
           },
           {
             level: 67,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
@@ -407,7 +407,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'phantom-surge',
           },
           {
             level: 212,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
@@ -460,24 +460,24 @@ export const FAMILY = defineFamily(
           'static-nip',
           'stare-down',
           'dim-thoughts',
-          'frost-nip',
+          'snap-jab',
           'spark-arc',
           'thought-lance',
           'inner-force',
           'hold-fast',
           'jolt-dash',
           'calm-focus',
-          'rime-dart',
+          'wisp-bolt',
           'rolling-charge',
           'numbing-pulse',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'frost-lance',
+          'soul-siphon',
           'mind-spike',
           'mindfield-weave',
           'guard-breaker',
-          'cold-snap',
+          'phantom-surge',
           'charged-field',
           'bracing-stance',
           'surge-ram',
@@ -487,7 +487,7 @@ export const FAMILY = defineFamily(
           'neural-tide',
           'spirit-cannon',
           'tempest-arc',
-          'whiteout',
+          'wailing-tide',
           'titan-press',
         ],
         teachable: [
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -611,7 +611,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'wisp-bolt',
           },
           {
             level: 67,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'phantom-surge',
           },
           {
             level: 212,
@@ -691,7 +691,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
@@ -704,24 +704,24 @@ export const FAMILY = defineFamily(
           'static-nip',
           'stare-down',
           'dim-thoughts',
-          'frost-nip',
+          'snap-jab',
           'spark-arc',
           'thought-lance',
           'inner-force',
           'hold-fast',
           'jolt-dash',
           'calm-focus',
-          'rime-dart',
+          'wisp-bolt',
           'rolling-charge',
           'numbing-pulse',
           'coil-lash',
           'echo-burst',
           'arc-lance',
-          'frost-lance',
+          'soul-siphon',
           'mind-spike',
           'mindfield-weave',
           'guard-breaker',
-          'cold-snap',
+          'phantom-surge',
           'charged-field',
           'bracing-stance',
           'surge-ram',
@@ -731,7 +731,7 @@ export const FAMILY = defineFamily(
           'neural-tide',
           'spirit-cannon',
           'tempest-arc',
-          'whiteout',
+          'wailing-tide',
           'titan-press',
         ],
         teachable: [

@@ -87,7 +87,7 @@ const paw = (x: number, y: number, rx: number, ry: number, dir = 1) => [
 ];
 
 /* Stage 1: a hedgehog rolled almost shut; the snout, a round ear and three paws peek out. */
-const c1 = coat(-8, -98, 84, 84, -8, -226, 14, 28);
+const c1 = coat(-8, -92, 76, 76, -8, -226, 12, 38);
 const prickstat = form({
   id: 'prickstat',
   family,

@@ -90,11 +90,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'orbit-shift',
           },
           {
             level: 13,
-            moveId: 'orbit-shift',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'quick-step',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
@@ -118,47 +118,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 67,
-            moveId: 'star-alignment',
-          },
-          {
-            level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'ecliptic-swing',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 58,
+            moveId: 'steady-breath',
           },
           {
-            level: 113,
+            level: 67,
+            moveId: 'inner-force',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
             moveId: 'canopy-beam',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'nebula-ray',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
             moveId: 'bolide-crash',
           },
           {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'sand-call',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -202,11 +202,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
@@ -214,36 +214,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
           'orbit-shift',
+          'pebble-shot',
           'gravity-tug',
           'leaf-dart',
-          'quick-step',
-          'dust-spiral',
+          'geode-glint',
+          'hold-fast',
           'sap-sip',
+          'ecliptic-swing',
+          'steady-breath',
+          'inner-force',
           'drowsy-pollen',
           'rolling-charge',
-          'star-alignment',
-          'furrow-charge',
-          'ecliptic-swing',
-          'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
           'nebula-ray',
+          'crystal-ray',
           'bolide-crash',
-          'iron-stance',
+          'echo-burst',
+          'timber-fall',
           'pulsar-burst',
-          'bracing-stance',
+          'sand-call',
           'verdant-siphon',
-          'jagged-ground',
+          'second-wind',
           'starfall-rite',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
           'nova-collapse',
-          'ironbark-ram',
           'spirit-cannon',
+          'ironbark-ram',
           'titan-press',
+          'wildwood-rite',
         ],
         teachable: [
           'beam',

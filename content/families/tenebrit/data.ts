@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'foul-mist',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'foul-mist',
           },
           {
             level: 18,
-            moveId: 'bile-spit',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'grim-reckoning',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'buffeting-wind',
           'venom-prick',
           'stare-down',
+          'breeze-cut',
           'foul-mist',
-          'frost-nip',
-          'bile-spit',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'bile-spit',
+          'clod-hurl',
           'gall-strike',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
+          'favouring-wind',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'guard-breaker',
+          'fault-line',
           'blight-pulse',
           'venom-dose',
-          'rising-knee',
+          'furrow-charge',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'crystal-ward',
+          'gale-call',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'glacier-drop',
-          'midnight-requiem',
+          'core-eruption',
+          'grim-reckoning',
           'purge-draught',
           'titan-press',
-          'grim-reckoning',
+          'midnight-requiem',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'foul-mist',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'foul-mist',
           },
           {
             level: 18,
-            moveId: 'bile-spit',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'grim-reckoning',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'buffeting-wind',
           'venom-prick',
           'stare-down',
+          'breeze-cut',
           'foul-mist',
-          'frost-nip',
-          'bile-spit',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'bile-spit',
+          'clod-hurl',
           'gall-strike',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
+          'favouring-wind',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'guard-breaker',
+          'fault-line',
           'blight-pulse',
           'venom-dose',
-          'rising-knee',
+          'furrow-charge',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'crystal-ward',
+          'gale-call',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'glacier-drop',
-          'midnight-requiem',
+          'core-eruption',
+          'grim-reckoning',
           'purge-draught',
           'titan-press',
-          'grim-reckoning',
+          'midnight-requiem',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [],
@@ -514,5 +514,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tenebrit:
     'A soot spider of the smokestacks: a velvety plum-black spider with a fuzzy raised abdomen marked with magenta poison chevrons, spinning sooty silk among the chimneys.',
   tenebrach:
-    'A bigger abdomen held higher. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
+    'A bigger abdomen held higher; rears up its forelegs in a threat pose over larger fangs. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
 };

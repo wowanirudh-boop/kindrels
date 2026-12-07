@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'dig-in',
           'rivet-tap',
           'stare-down',
           'mud-fling',
@@ -232,16 +232,16 @@ export const FAMILY = defineFamily(
           'fault-line',
           'forge-hammer',
           'magnetic-lance',
-          'frost-armour',
+          'drowsy-pollen',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'glacier-drop',
+          'ironbark-ram',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'dig-in',
           'rivet-tap',
           'stare-down',
           'mud-fling',
@@ -465,16 +465,16 @@ export const FAMILY = defineFamily(
           'fault-line',
           'forge-hammer',
           'magnetic-lance',
-          'frost-armour',
+          'drowsy-pollen',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'glacier-drop',
+          'ironbark-ram',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -678,7 +678,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'dig-in',
           'rivet-tap',
           'stare-down',
           'mud-fling',
@@ -698,16 +698,16 @@ export const FAMILY = defineFamily(
           'fault-line',
           'forge-hammer',
           'magnetic-lance',
-          'frost-armour',
+          'drowsy-pollen',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'glacier-drop',
+          'ironbark-ram',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',
@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A pill-rolling millipede whose body rings are bevelled zinc plates fixed with brass rivets: it rolls into a wheel when alarmed, and grows into a rearing column of armour that keeps its tail coiled.',
   zincrawl: 'Uncoils into a long, low crawler.',
   zincrampart:
-    'Thicker rings. Miners listen for the rattle of a Zincoil rolling down a shaft: it means a fresh ore seam below.',
+    'Thicker rings; the front half rears up into an armoured column; the keels harden into brass (no new feature). Miners listen for the rattle of a Zincoil rolling down a shaft: it means a fresh ore seam below.',
 };

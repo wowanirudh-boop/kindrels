@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'cheap-shot',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -122,31 +122,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 113,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'second-wind',
           },
           {
             level: 232,
@@ -174,15 +174,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 322,
@@ -190,19 +190,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'vanguard-smash',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'sand-call',
           },
           {
             level: 460,
@@ -213,36 +213,36 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'biting-chill',
           'snap-jab',
-          'mud-fling',
+          'spray-shot',
           'battle-cry',
           'stare-down',
           'quick-step',
-          'cheap-shot',
+          'current-ram',
           'inner-force',
-          'clod-hurl',
+          'glacier-glide',
           'sweep-kick',
           'iron-stance',
-          'gloom-pulse',
-          'rising-knee',
-          'rolling-charge',
-          'frost-armour',
-          'crushing-hug',
-          'echo-burst',
-          'fault-line',
-          'guard-breaker',
+          'boulder-roll',
           'steady-breath',
-          'bedrock-pulse',
+          'rising-knee',
+          'breaker-slam',
+          'echo-burst',
+          'crushing-hug',
+          'crystal-ray',
+          'guard-breaker',
+          'deluge-beam',
+          'rolling-charge',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'mountain-breaker',
-          'eclipse-rend',
-          'grand-clamour',
-          'titan-press',
-          'core-eruption',
-          'vanguard-smash',
           'second-wind',
+          'crystal-ward',
+          'all-in-rush',
+          'mountain-breaker',
+          'abyss-geyser',
+          'titan-press',
           'glacier-drop',
+          'grand-clamour',
+          'vanguard-smash',
+          'sand-call',
           'spirit-cannon',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],

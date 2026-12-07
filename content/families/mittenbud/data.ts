@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'canopy-beam',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'radiant-rush',
+            moveId: 'cold-snap',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -187,7 +187,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'whiteout',
+            moveId: 'daystar-smite',
           },
           {
             level: 347,
@@ -195,24 +195,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'zenith-radiance',
+            moveId: 'whiteout',
           },
           {
             level: 400,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'frost-nip',
           'stare-down',
           'mud-fling',
@@ -224,7 +224,7 @@ export const FAMILY = defineFamily(
           'glacier-glide',
           'frost-armour',
           'steady-breath',
-          'inner-force',
+          'leaf-dart',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
@@ -232,19 +232,19 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'frost-lance',
           'silver-mist',
-          'fault-line',
-          'cold-snap',
-          'bracing-stance',
+          'canopy-beam',
           'radiant-rush',
-          'jagged-ground',
+          'bracing-stance',
+          'cold-snap',
+          'verdant-siphon',
           'crystal-ward',
           'grand-clamour',
-          'whiteout',
-          'core-eruption',
-          'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
-          'titan-press',
+          'core-eruption',
+          'whiteout',
+          'glacier-drop',
+          'forest-fury',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'heal', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'canopy-beam',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'radiant-rush',
+            moveId: 'cold-snap',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'whiteout',
+            moveId: 'daystar-smite',
           },
           {
             level: 347,
@@ -428,24 +428,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'zenith-radiance',
+            moveId: 'whiteout',
           },
           {
             level: 400,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'dig-in',
           'frost-nip',
           'stare-down',
           'mud-fling',
@@ -457,7 +457,7 @@ export const FAMILY = defineFamily(
           'glacier-glide',
           'frost-armour',
           'steady-breath',
-          'inner-force',
+          'leaf-dart',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
@@ -465,19 +465,19 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'frost-lance',
           'silver-mist',
-          'fault-line',
-          'cold-snap',
-          'bracing-stance',
+          'canopy-beam',
           'radiant-rush',
-          'jagged-ground',
+          'bracing-stance',
+          'cold-snap',
+          'verdant-siphon',
           'crystal-ward',
           'grand-clamour',
-          'whiteout',
-          'core-eruption',
-          'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
-          'titan-press',
+          'core-eruption',
+          'whiteout',
+          'glacier-drop',
+          'forest-fury',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'heal', 'terrain', 'weather'],
         evolutions: [],

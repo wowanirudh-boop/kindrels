@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'sand-call',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'zenith-radiance',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'gentle-glow',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'glimmer',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'halo-strike',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'boulder-roll',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'crystal-ray',
           'echo-burst',
-          'fault-line',
-          'frost-lance',
+          'silver-mist',
+          'crag-crash',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'crystal-ward',
-          'bracing-stance',
-          'tremor-stomp',
+          'lumen-ward',
+          'all-in-rush',
+          'sand-call',
           'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
-          'glacier-drop',
+          'daystar-smite',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'zenith-radiance',
+          'bracing-stance',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 127,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'sand-call',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'zenith-radiance',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'gentle-glow',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'glimmer',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'halo-strike',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'boulder-roll',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'crystal-ray',
           'echo-burst',
-          'fault-line',
-          'frost-lance',
+          'silver-mist',
+          'crag-crash',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'crystal-ward',
-          'bracing-stance',
-          'tremor-stomp',
+          'lumen-ward',
+          'all-in-rush',
+          'sand-call',
           'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
-          'glacier-drop',
+          'daystar-smite',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'zenith-radiance',
+          'bracing-stance',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
         evolutions: [],

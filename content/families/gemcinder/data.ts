@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'burnish',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'frost-nip',
+          'rivet-tap',
           'hot-paw',
           'hold-fast',
           'chitter',
-          'clod-hurl',
+          'gear-grind',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'gleam-lance',
           'steady-breath',
           'drone-wave',
           'blaze-rush',
-          'bedrock-pulse',
+          'dawn-ray',
           'husk-breaker',
           'furnace-breath',
-          'fault-line',
+          'forge-hammer',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'tremor-stomp',
+          'piston-drive',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
+          'anvil-drop',
           'chrysalis-flare',
-          'glacier-drop',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',

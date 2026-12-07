@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 158,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'pebble-shot',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'glacier-glide',
+          'halo-strike',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'boulder-roll',
           'venom-dose',
           'crushing-hug',
-          'blaze-rush',
-          'frost-lance',
-          'corroding-claw',
           'blight-pulse',
-          'guard-breaker',
+          'silver-mist',
+          'blaze-rush',
+          'corroding-claw',
+          'crystal-ray',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'lumen-ward',
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'glacier-drop',
+          'daystar-smite',
           'pyre-burst',
           'sun-call',
-          'vanguard-smash',
+          'landslip-barrage',
           'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 158,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'pebble-shot',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'glacier-glide',
+          'halo-strike',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'boulder-roll',
           'venom-dose',
           'crushing-hug',
-          'blaze-rush',
-          'frost-lance',
-          'corroding-claw',
           'blight-pulse',
-          'guard-breaker',
+          'silver-mist',
+          'blaze-rush',
+          'corroding-claw',
+          'crystal-ray',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'lumen-ward',
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'glacier-drop',
+          'daystar-smite',
           'pyre-burst',
           'sun-call',
-          'vanguard-smash',
+          'landslip-barrage',
           'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dazfume:
     'A bombardier beetle of the sulphur vents: banded magenta elytra and a swivelling abdomen tip that puffs a hot toxic burst.',
   dazscorch:
-    'Larger and taller-legged. Terrace farmers follow the pop of a Dazfume at dawn to find new warm vents for drying tea.',
+    'Larger and taller-legged; the abdomen splits into twin nozzles firing a double burst; three heat-vent ridges rise along the shell. Terrace farmers follow the pop of a Dazfume at dawn to find new warm vents for drying tea.',
 };

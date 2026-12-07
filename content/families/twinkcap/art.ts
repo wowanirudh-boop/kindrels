@@ -22,18 +22,18 @@ function arm(pts: [number, number, number][], dir: 1 | -1) {
   const [x, y] = pts[pts.length - 1] as [number, number, number];
   return [
     pa('second', tube(pts)),
-    sub(ca('second', x, y, x + dir * 16, y + 10, 6, 6), 0.45),
-    sub(ca('second', x, y, x + dir * 6, y + 18, 6, 6), 0.45),
-    sub(ca('second', x, y, x + dir * 18, y - 4, 6, 6), 0.45),
+    sub(ca('second', x, y, x + dir * 16, y + 10, 7, 7), 0.45),
+    sub(ca('second', x, y, x + dir * 6, y + 18, 7, 7), 0.45),
+    sub(ca('second', x, y, x + dir * 18, y - 4, 7, 7), 0.45),
   ];
 }
 
 /** A root-toed foot: a stubby pad splitting into three rootlets that grip the ground. */
 const foot = (x: number, dir: 1 | -1) => [
   el('second', x, -14, 22, 14),
-  sub(ca('extra', x + dir * 8, -8, x + dir * 30, -5, 6, 6), 0.45),
-  sub(ca('extra', x, -6, x + dir * 4, -5, 6, 6), 0.45),
-  sub(ca('extra', x - dir * 8, -8, x - dir * 26, -5, 6, 6), 0.45),
+  sub(ca('extra', x + dir * 8, -8, x + dir * 30, -5, 7, 7), 0.45),
+  sub(ca('extra', x, -6, x + dir * 4, -5, 7, 7), 0.45),
+  sub(ca('extra', x - dir * 8, -8, x - dir * 26, -5, 7, 7), 0.45),
 ];
 
 const twinkcap = form({
@@ -96,7 +96,7 @@ const twinkcap = form({
       'crest',
       5,
       { surface: 'matte' },
-      el('second', 0, -130, 102, 16),
+      el('second', 0, -126, 136, 14),
       lw('M-60 -128L-50 -120', 0.5),
       lw('M-24 -130L-20 -118', 0.5),
       lw('M20 -130L18 -118', 0.5),
@@ -109,16 +109,16 @@ const twinkcap = form({
       { surface: 'glossy', role: 'hook' },
       pa(
         'base',
-        'M-112 -128C-118 -170 -80 -222 -10 -232C50 -238 108 -196 114 -132Q100 -142 86 -132Q72 -146 56 -136Q40 -148 22 -140Q4 -150 -14 -140Q-32 -150 -50 -138Q-66 -148 -82 -134Q-98 -144 -112 -128Z',
+        'M-150 -120C-150 -150 -100 -184 -30 -196Q-6 -226 18 -198C90 -190 150 -158 152 -122Q136 -134 118 -124Q100 -140 80 -130Q60 -144 40 -136Q20 -148 0 -138Q-20 -148 -40 -136Q-60 -146 -80 -132Q-100 -142 -118 -128Q-134 -136 -150 -120Z',
       ),
-      pore(-54, -196, 17, 10),
-      pore(-4, -210, 20),
-      pore(48, -190, 16, 20),
-      pore(-80, -158, 13),
-      pore(14, -166, 14, 15),
-      pore(78, -156, 13, 5),
-      lf('extra', -20, -228, -40, -256, 14, -4),
-      sub(lf('extra', -12, -228, 4, -254, 12, 4), 0.45),
+      pore(-62, -166, 15, 10),
+      pore(-4, -184, 17),
+      pore(56, -168, 15, 20),
+      pore(-112, -140, 11),
+      pore(22, -152, 12, 15),
+      pore(108, -142, 11, 5),
+      lf('extra', 2, -214, -18, -244, 14, -4),
+      sub(lf('extra', 10, -214, 26, -242, 14, 4), 0.45),
     ),
   ],
   eyes: {
@@ -135,9 +135,9 @@ const twinkcap = form({
   center: [0, -90],
   motion: motion('sway', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'hands', 'roots'],
-  hook: 'a broad indigo cap freckled with gold star-pores over a frilled gill rim',
-  k: 0.92,
-  dy: 0,
+  hook: 'a wide, flat parasol cap in indigo freckled with gold star-pores over a frilled gill rim',
+  k: 0.73,
+  dy: -2,
   batch: 'P14',
 });
 

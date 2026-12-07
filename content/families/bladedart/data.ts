@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'plate-up',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'gentle-glow',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'sly-nip',
           'gear-grind',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'alloy-lash',
+          'gleam-lance',
+          'plate-up',
           'crushing-hug',
           'magnetic-lance',
-          'fault-line',
+          'silver-mist',
           'forge-hammer',
-          'vortex-lance',
-          'quicksand-trap',
+          'talon-dive',
+          'dawn-ray',
           'bulwark-plating',
           'all-in-rush',
           'gale-call',
-          'tremor-stomp',
+          'eclipse-rend',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'daystar-smite',
           'zenith-plunge',
           'bracing-stance',
           'jetstream-burst',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'plate-up',
           },
           {
             level: 100,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -399,11 +399,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -439,7 +439,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -456,36 +456,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'gentle-glow',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'sly-nip',
           'gear-grind',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'alloy-lash',
+          'gleam-lance',
+          'plate-up',
           'crushing-hug',
           'magnetic-lance',
-          'fault-line',
+          'silver-mist',
           'forge-hammer',
-          'vortex-lance',
-          'quicksand-trap',
+          'talon-dive',
+          'dawn-ray',
           'bulwark-plating',
           'all-in-rush',
           'gale-call',
-          'tremor-stomp',
+          'eclipse-rend',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'daystar-smite',
           'zenith-plunge',
           'bracing-stance',
           'jetstream-burst',

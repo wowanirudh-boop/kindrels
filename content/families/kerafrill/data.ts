@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -187,7 +187,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 347,
@@ -215,31 +215,31 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'inner-force',
+          'geode-glint',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'boulder-roll',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'crag-crash',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
+          'crystal-ray',
           'iron-stance',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'sand-call',
           'bracing-stance',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
           'vanguard-smash',
           'grand-clamour',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -380,15 +380,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 347,
@@ -448,31 +448,31 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'inner-force',
+          'geode-glint',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'boulder-roll',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'crag-crash',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
+          'crystal-ray',
           'iron-stance',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'sand-call',
           'bracing-stance',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
           'vanguard-smash',
           'grand-clamour',
@@ -505,5 +505,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kerafrill:
     'A cobalt sea slug of the fjord kelp whose back bristles with orange cerata tipped in violet venom sacs.',
-  keraplume: 'Longer, front raised. Divers in the kelp say: if it is pretty and it is slow, do not touch it.',
+  keraplume:
+    'Longer, front raised; a big feathery gill plume opens as a crown over the rear of the back. Divers in the kelp say: if it is pretty and it is slow, do not touch it.',
 };

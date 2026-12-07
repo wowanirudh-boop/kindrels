@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'ash-cloud',
           },
           {
             level: 42,
@@ -122,23 +122,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 77,
-            moveId: 'frost-armour',
-          },
-          {
-            level: 88,
             moveId: 'drowsy-pollen',
           },
           {
+            level: 77,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 88,
+            moveId: 'furrow-charge',
+          },
+          {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'silver-mist',
           },
           {
             level: 113,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'timber-fall',
-          },
-          {
-            level: 158,
             moveId: 'bedrock-pulse',
           },
           {
+            level: 158,
+            moveId: 'timber-fall',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'radiant-mend',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'kiln-crash',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'gentle-glow',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'frost-nip',
+          'cinder-flick',
           'clod-hurl',
-          'hold-fast',
+          'quick-step',
           'dust-spiral',
-          'glacier-glide',
+          'ash-cloud',
           'leaf-dart',
           'bramble-swipe',
-          'steady-breath',
-          'furrow-charge',
-          'frost-armour',
+          'rolling-charge',
           'drowsy-pollen',
-          'crushing-hug',
+          'gleam-lance',
+          'furrow-charge',
+          'silver-mist',
           'fault-line',
-          'frost-lance',
-          'timber-fall',
+          'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'timber-fall',
+          'radiant-mend',
           'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'crystal-ward',
+          'lumen-ward',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'core-eruption',
-          'glacier-drop',
+          'daystar-smite',
           'wildwood-rite',
-          'vanguard-smash',
+          'kiln-crash',
           'tectonic-crush',
         ],
         teachable: [

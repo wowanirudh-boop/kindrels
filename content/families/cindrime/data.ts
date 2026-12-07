@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -122,7 +122,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 67,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'blaze-rush',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
@@ -166,15 +166,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'magma-surge',
+          },
+          {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 460,
@@ -211,18 +211,18 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'cinder-flick',
-          'battle-cry',
+          'burnish',
           'frost-nip',
           'stare-down',
           'mud-fling',
           'biting-chill',
           'rime-dart',
           'quick-step',
-          'dust-spiral',
+          'chime-pulse',
           'ash-cloud',
           'glacier-glide',
           'frost-armour',
-          'inner-force',
+          'dust-spiral',
           'rolling-charge',
           'searing-brand',
           'flare-lash',
@@ -230,19 +230,19 @@ export const FAMILY = defineFamily(
           'frost-lance',
           'bedrock-pulse',
           'furnace-breath',
+          'magnetic-lance',
           'blaze-rush',
-          'iron-stance',
           'cold-snap',
-          'magma-surge',
           'bracing-stance',
-          'jagged-ground',
+          'magma-surge',
+          'bulwark-plating',
           'crystal-ward',
           'grand-clamour',
           'pyre-burst',
-          'core-eruption',
+          'coilgun-blast',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'core-eruption',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],

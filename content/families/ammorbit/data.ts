@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -118,23 +118,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'star-alignment',
-          },
-          {
-            level: 58,
             moveId: 'ecliptic-swing',
           },
           {
+            level: 58,
+            moveId: 'star-alignment',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'quicksand-trap',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'jagged-ground',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'orbit-shift',
-          'frost-nip',
+          'mud-fling',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'inner-force',
-          'rime-dart',
+          'dust-spiral',
+          'geode-glint',
           'hold-fast',
-          'star-alignment',
           'ecliptic-swing',
-          'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'star-alignment',
+          'rolling-charge',
+          'quicksand-trap',
+          'boulder-roll',
           'nebula-ray',
           'bolide-crash',
           'echo-burst',
-          'frost-lance',
-          'crushing-hug',
-          'iron-stance',
+          'bedrock-pulse',
+          'crystal-ray',
+          'steady-breath',
           'pulsar-burst',
           'starfall-rite',
-          'cold-snap',
           'bracing-stance',
+          'monolith-drop',
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'spirit-cannon',
+          'core-eruption',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'jagged-ground',
+          'sand-call',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'recoil', 'weather'],

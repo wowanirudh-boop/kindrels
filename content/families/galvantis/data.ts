@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'spark-arc',
-          },
-          {
-            level: 23,
             moveId: 'jolt-dash',
           },
           {
+            level: 23,
+            moveId: 'spark-arc',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'starshard-toss',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 298,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -214,33 +214,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'static-hum',
-          'frost-nip',
+          'stardust-flick',
           'stare-down',
-          'spark-arc',
           'jolt-dash',
-          'inner-force',
+          'spark-arc',
+          'starshard-toss',
           'quick-step',
-          'glacier-glide',
+          'sweep-kick',
           'numbing-pulse',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'iron-stance',
+          'ecliptic-swing',
           'steady-breath',
           'arc-lance',
           'storm-call',
           'crushing-hug',
-          'frost-lance',
-          'guard-breaker',
+          'bolide-crash',
+          'nebula-ray',
           'echo-burst',
           'surge-ram',
           'charged-field',
           'mountain-breaker',
           'all-in-rush',
-          'cold-snap',
+          'pulsar-burst',
           'overload-crash',
           'tempest-arc',
           'titan-press',
-          'glacier-drop',
+          'singularity-crush',
           'bracing-stance',
           'vanguard-smash',
           'grand-clamour',

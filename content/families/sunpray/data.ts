@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'starshard-toss',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'drone-wave',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'orbit-shift',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'mandible-nip',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'clod-hurl',
+          'starshard-toss',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'radiant-mend',
-          'furrow-charge',
+          'ecliptic-swing',
           'gleam-lance',
           'echo-burst',
           'dawn-ray',
-          'fault-line',
+          'bolide-crash',
           'silver-mist',
           'guard-breaker',
-          'bedrock-pulse',
+          'drone-wave',
           'lumen-ward',
           'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'starfall-rite',
           'radiant-rush',
           'grand-clamour',
           'daystar-smite',
-          'core-eruption',
+          'chrysalis-flare',
           'vanguard-smash',
           'second-wind',
           'titan-press',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'starshard-toss',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'drone-wave',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -445,35 +445,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'orbit-shift',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'mandible-nip',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'clod-hurl',
+          'starshard-toss',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'radiant-mend',
-          'furrow-charge',
+          'ecliptic-swing',
           'gleam-lance',
           'echo-burst',
           'dawn-ray',
-          'fault-line',
+          'bolide-crash',
           'silver-mist',
           'guard-breaker',
-          'bedrock-pulse',
+          'drone-wave',
           'lumen-ward',
           'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'starfall-rite',
           'radiant-rush',
           'grand-clamour',
           'daystar-smite',
-          'core-eruption',
+          'chrysalis-flare',
           'vanguard-smash',
           'second-wind',
           'titan-press',

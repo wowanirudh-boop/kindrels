@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -167,84 +167,84 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'tidal-mend',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 253,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 347,
             moveId: 'abyss-geyser',
           },
           {
+            level: 347,
+            moveId: 'hive-onslaught',
+          },
+          {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'bracing-stance',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'dig-in',
           'spray-shot',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'mandible-nip',
           'current-ram',
           'hold-fast',
           'inner-force',
-          'glacier-glide',
+          'clod-hurl',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'rain-chant',
-          'kinetic-shove',
+          'furrow-charge',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'mindfield-weave',
+          'fault-line',
           'guard-breaker',
-          'permafrost-maul',
-          'crushing-hug',
+          'bedrock-pulse',
+          'steady-breath',
           'second-wind',
-          'tidal-mend',
           'mountain-breaker',
-          'cold-snap',
           'riptide-rush',
-          'grand-clamour',
-          'maelstrom-crush',
+          'jagged-ground',
+          'tidal-mend',
+          'titan-press',
           'abyss-geyser',
-          'glacier-drop',
-          'vanguard-smash',
-          'bracing-stance',
+          'hive-onslaught',
+          'maelstrom-crush',
           'spirit-cannon',
+          'tectonic-crush',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -400,84 +400,84 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'tidal-mend',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 253,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 347,
             moveId: 'abyss-geyser',
           },
           {
+            level: 347,
+            moveId: 'hive-onslaught',
+          },
+          {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'bracing-stance',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'dig-in',
           'spray-shot',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'mandible-nip',
           'current-ram',
           'hold-fast',
           'inner-force',
-          'glacier-glide',
+          'clod-hurl',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'rain-chant',
-          'kinetic-shove',
+          'furrow-charge',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'mindfield-weave',
+          'fault-line',
           'guard-breaker',
-          'permafrost-maul',
-          'crushing-hug',
+          'bedrock-pulse',
+          'steady-breath',
           'second-wind',
-          'tidal-mend',
           'mountain-breaker',
-          'cold-snap',
           'riptide-rush',
-          'grand-clamour',
-          'maelstrom-crush',
+          'jagged-ground',
+          'tidal-mend',
+          'titan-press',
           'abyss-geyser',
-          'glacier-drop',
-          'vanguard-smash',
-          'bracing-stance',
+          'hive-onslaught',
+          'maelstrom-crush',
           'spirit-cannon',
+          'tectonic-crush',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -633,84 +633,84 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'tidal-mend',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 253,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 347,
             moveId: 'abyss-geyser',
           },
           {
+            level: 347,
+            moveId: 'hive-onslaught',
+          },
+          {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'bracing-stance',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'dig-in',
           'spray-shot',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'mandible-nip',
           'current-ram',
           'hold-fast',
           'inner-force',
-          'glacier-glide',
+          'clod-hurl',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'rain-chant',
-          'kinetic-shove',
+          'furrow-charge',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'mindfield-weave',
+          'fault-line',
           'guard-breaker',
-          'permafrost-maul',
-          'crushing-hug',
+          'bedrock-pulse',
+          'steady-breath',
           'second-wind',
-          'tidal-mend',
           'mountain-breaker',
-          'cold-snap',
           'riptide-rush',
-          'grand-clamour',
-          'maelstrom-crush',
+          'jagged-ground',
+          'tidal-mend',
+          'titan-press',
           'abyss-geyser',
-          'glacier-drop',
-          'vanguard-smash',
-          'bracing-stance',
+          'hive-onslaught',
+          'maelstrom-crush',
           'spirit-cannon',
+          'tectonic-crush',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],
         evolutions: [],

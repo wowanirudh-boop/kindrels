@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'leaf-dart',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'sap-sip',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -158,11 +158,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'locust-storm',
+            moveId: 'starfall-rite',
           },
           {
             level: 212,
@@ -170,19 +170,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'pulsar-burst',
+            moveId: 'locust-storm',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'pulsar-burst',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 400,
             moveId: 'hive-onslaught',
           },
           {
+            level: 400,
+            moveId: 'thread-trap',
+          },
+          {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'kindle',
           'mandible-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'orbit-shift',
           'chitter',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'leaf-dart',
           'starshard-toss',
           'star-alignment',
           'steady-breath',
-          'inner-force',
+          'sap-sip',
           'ecliptic-swing',
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'bedrock-pulse',
+          'canopy-beam',
           'nebula-ray',
           'bolide-crash',
-          'fault-line',
-          'locust-storm',
-          'bracing-stance',
-          'pulsar-burst',
-          'jagged-ground',
+          'furnace-breath',
           'starfall-rite',
-          'grand-clamour',
-          'chrysalis-flare',
-          'core-eruption',
-          'nova-collapse',
-          'hive-onslaught',
-          'spirit-cannon',
+          'bracing-stance',
+          'locust-storm',
+          'magma-surge',
+          'pulsar-burst',
           'titan-press',
+          'chrysalis-flare',
+          'forest-fury',
+          'hive-onslaught',
+          'thread-trap',
+          'grand-clamour',
+          'nova-collapse',
         ],
         teachable: [
           'beam',

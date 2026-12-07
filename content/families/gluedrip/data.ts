@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'drone-wave',
           },
           {
             level: 142,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'verdant-siphon',
+            moveId: 'purge-draught',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'purge-draught',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'venom-deluge',
-          },
-          {
-            level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'ironbark-ram',
           },
           {
-            level: 460,
+            level: 400,
             moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'stardust-flick',
           'thorn-flick',
           'stare-down',
           'venom-prick',
-          'battle-cry',
+          'orbit-shift',
           'bile-spit',
           'leaf-dart',
-          'dust-spiral',
+          'chitter',
           'hold-fast',
           'sap-sip',
           'miasma-wave',
           'rolling-charge',
           'drowsy-pollen',
-          'furrow-charge',
+          'ecliptic-swing',
           'venom-dose',
           'echo-burst',
           'blight-pulse',
-          'bedrock-pulse',
+          'drone-wave',
           'canopy-beam',
           'corroding-claw',
-          'fault-line',
-          'verdant-siphon',
-          'bracing-stance',
+          'nebula-ray',
           'purge-draught',
-          'jagged-ground',
+          'bracing-stance',
+          'verdant-siphon',
+          'locust-storm',
           'rot-crush',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
-          'venom-deluge',
-          'spirit-cannon',
+          'chrysalis-flare',
           'ironbark-ram',
           'wildwood-rite',
+          'nova-collapse',
+          'venom-deluge',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 18,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'drone-wave',
           },
           {
             level: 142,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'verdant-siphon',
+            moveId: 'purge-draught',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'purge-draught',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'venom-deluge',
-          },
-          {
-            level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'ironbark-ram',
           },
           {
-            level: 460,
+            level: 400,
             moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'stardust-flick',
           'thorn-flick',
           'stare-down',
           'venom-prick',
-          'battle-cry',
+          'orbit-shift',
           'bile-spit',
           'leaf-dart',
-          'dust-spiral',
+          'chitter',
           'hold-fast',
           'sap-sip',
           'miasma-wave',
           'rolling-charge',
           'drowsy-pollen',
-          'furrow-charge',
+          'ecliptic-swing',
           'venom-dose',
           'echo-burst',
           'blight-pulse',
-          'bedrock-pulse',
+          'drone-wave',
           'canopy-beam',
           'corroding-claw',
-          'fault-line',
-          'verdant-siphon',
-          'bracing-stance',
+          'nebula-ray',
           'purge-draught',
-          'jagged-ground',
+          'bracing-stance',
+          'verdant-siphon',
+          'locust-storm',
           'rot-crush',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
-          'venom-deluge',
-          'spirit-cannon',
+          'chrysalis-flare',
           'ironbark-ram',
           'wildwood-rite',
+          'nova-collapse',
+          'venom-deluge',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 275,
-            moveId: 'thread-trap',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
@@ -207,19 +207,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'thread-trap',
           },
         ],
         movePlan: [
           'silk-snare',
-          'mud-fling',
+          'stardust-flick',
           'mandible-nip',
           'stare-down',
           'static-nip',
           'battle-cry',
           'chitter',
           'spark-arc',
-          'dust-spiral',
+          'gravity-tug',
           'hold-fast',
           'jolt-dash',
           'numbing-pulse',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'nebula-ray',
           'drone-wave',
           'storm-call',
-          'fault-line',
+          'bolide-crash',
           'locust-storm',
+          'pulsar-burst',
           'bracing-stance',
           'charged-field',
-          'mountain-breaker',
-          'thread-trap',
+          'surge-ram',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
+          'nova-collapse',
           'tempest-arc',
           'spirit-cannon',
           'hive-onslaught',
-          'titan-press',
+          'thread-trap',
         ],
         teachable: [
           'beam',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -352,7 +352,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -412,19 +412,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 275,
-            moveId: 'thread-trap',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
@@ -452,19 +452,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'thread-trap',
           },
         ],
         movePlan: [
           'silk-snare',
-          'mud-fling',
+          'stardust-flick',
           'mandible-nip',
           'stare-down',
           'static-nip',
           'battle-cry',
           'chitter',
           'spark-arc',
-          'dust-spiral',
+          'gravity-tug',
           'hold-fast',
           'jolt-dash',
           'numbing-pulse',
@@ -474,22 +474,22 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'nebula-ray',
           'drone-wave',
           'storm-call',
-          'fault-line',
+          'bolide-crash',
           'locust-storm',
+          'pulsar-burst',
           'bracing-stance',
           'charged-field',
-          'mountain-breaker',
-          'thread-trap',
+          'surge-ram',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
+          'nova-collapse',
           'tempest-arc',
           'spirit-cannon',
           'hive-onslaught',
-          'titan-press',
+          'thread-trap',
         ],
         teachable: [
           'beam',
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -649,7 +649,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -657,19 +657,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'charged-field',
           },
           {
             level: 275,
-            moveId: 'thread-trap',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -681,7 +681,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
@@ -697,19 +697,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'thread-trap',
           },
         ],
         movePlan: [
           'silk-snare',
-          'mud-fling',
+          'stardust-flick',
           'mandible-nip',
           'stare-down',
           'static-nip',
           'battle-cry',
           'chitter',
           'spark-arc',
-          'dust-spiral',
+          'gravity-tug',
           'hold-fast',
           'jolt-dash',
           'numbing-pulse',
@@ -719,22 +719,22 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'nebula-ray',
           'drone-wave',
           'storm-call',
-          'fault-line',
+          'bolide-crash',
           'locust-storm',
+          'pulsar-burst',
           'bracing-stance',
           'charged-field',
-          'mountain-breaker',
-          'thread-trap',
+          'surge-ram',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
+          'nova-collapse',
           'tempest-arc',
           'spirit-cannon',
           'hive-onslaught',
-          'titan-press',
+          'thread-trap',
         ],
         teachable: [
           'beam',

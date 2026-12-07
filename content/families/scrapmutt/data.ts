@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'magnetic-lance',
           },
           {
-            level: 175,
+            level: 127,
             moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 175,
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bulwark-plating',
           },
           {
             level: 232,
@@ -175,15 +175,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -191,19 +191,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
-            moveId: 'titan-press',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
-            moveId: 'bulwark-plating',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'jagged-ground',
           },
           {
             level: 460,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'mud-fling',
           'burnish',
@@ -226,24 +226,24 @@ export const FAMILY = defineFamily(
           'furrow-charge',
           'steady-breath',
           'alloy-lash',
-          'frost-armour',
+          'rising-knee',
           'echo-burst',
+          'magnetic-lance',
+          'fault-line',
           'crushing-hug',
           'bedrock-pulse',
           'forge-hammer',
-          'magnetic-lance',
-          'fault-line',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'piston-drive',
-          'tremor-stomp',
-          'coilgun-blast',
-          'anvil-drop',
-          'chrysalis-flare',
-          'titan-press',
           'bulwark-plating',
+          'crystal-ward',
+          'all-in-rush',
+          'piston-drive',
+          'core-eruption',
+          'anvil-drop',
+          'coilgun-blast',
           'glacier-drop',
+          'titan-press',
+          'jagged-ground',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'magnetic-lance',
           },
           {
-            level: 175,
+            level: 127,
             moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 175,
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -400,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bulwark-plating',
           },
           {
             level: 232,
@@ -408,15 +408,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -424,19 +424,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
-            moveId: 'titan-press',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
-            moveId: 'bulwark-plating',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'jagged-ground',
           },
           {
             level: 460,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'mud-fling',
           'burnish',
@@ -459,24 +459,24 @@ export const FAMILY = defineFamily(
           'furrow-charge',
           'steady-breath',
           'alloy-lash',
-          'frost-armour',
+          'rising-knee',
           'echo-burst',
+          'magnetic-lance',
+          'fault-line',
           'crushing-hug',
           'bedrock-pulse',
           'forge-hammer',
-          'magnetic-lance',
-          'fault-line',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'piston-drive',
-          'tremor-stomp',
-          'coilgun-blast',
-          'anvil-drop',
-          'chrysalis-flare',
-          'titan-press',
           'bulwark-plating',
+          'crystal-ward',
+          'all-in-rush',
+          'piston-drive',
+          'core-eruption',
+          'anvil-drop',
+          'coilgun-blast',
           'glacier-drop',
+          'titan-press',
+          'jagged-ground',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -609,23 +609,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'magnetic-lance',
           },
           {
-            level: 175,
+            level: 127,
             moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 175,
+            moveId: 'forge-hammer',
           },
           {
             level: 193,
@@ -633,7 +633,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bulwark-plating',
           },
           {
             level: 232,
@@ -641,15 +641,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 322,
@@ -657,19 +657,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
-            moveId: 'titan-press',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
-            moveId: 'bulwark-plating',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'jagged-ground',
           },
           {
             level: 460,
@@ -678,7 +678,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'mud-fling',
           'burnish',
@@ -692,24 +692,24 @@ export const FAMILY = defineFamily(
           'furrow-charge',
           'steady-breath',
           'alloy-lash',
-          'frost-armour',
+          'rising-knee',
           'echo-burst',
+          'magnetic-lance',
+          'fault-line',
           'crushing-hug',
           'bedrock-pulse',
           'forge-hammer',
-          'magnetic-lance',
-          'fault-line',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'piston-drive',
-          'tremor-stomp',
-          'coilgun-blast',
-          'anvil-drop',
-          'chrysalis-flare',
-          'titan-press',
           'bulwark-plating',
+          'crystal-ward',
+          'all-in-rush',
+          'piston-drive',
+          'core-eruption',
+          'anvil-drop',
+          'coilgun-blast',
           'glacier-drop',
+          'titan-press',
+          'jagged-ground',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound'],

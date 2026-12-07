@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -155,96 +155,96 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
+            level: 212,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 347,
             moveId: 'core-eruption',
           },
           {
+            level: 322,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'singularity-crush',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'orbit-shift',
           'stare-down',
           'gravity-tug',
           'dust-spiral',
           'quick-step',
-          'inner-force',
+          'whistling-wind',
           'hold-fast',
           'ecliptic-swing',
-          'rime-dart',
+          'gale-slice',
           'star-alignment',
+          'gloom-pulse',
           'rolling-charge',
-          'frost-armour',
           'echo-burst',
           'nebula-ray',
           'bedrock-pulse',
           'bolide-crash',
-          'frost-lance',
-          'crushing-hug',
-          'pulsar-burst',
+          'umbral-wave',
+          'steady-breath',
           'bracing-stance',
-          'cold-snap',
+          'pulsar-burst',
+          'dark-scheme',
+          'all-in-rush',
           'starfall-rite',
-          'crystal-ward',
-          'grand-clamour',
-          'nova-collapse',
           'core-eruption',
+          'grand-clamour',
+          'jetstream-burst',
+          'nova-collapse',
           'singularity-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
-          'whiteout',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -388,96 +388,96 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
+            level: 212,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 347,
             moveId: 'core-eruption',
           },
           {
+            level: 322,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'singularity-crush',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'orbit-shift',
           'stare-down',
           'gravity-tug',
           'dust-spiral',
           'quick-step',
-          'inner-force',
+          'whistling-wind',
           'hold-fast',
           'ecliptic-swing',
-          'rime-dart',
+          'gale-slice',
           'star-alignment',
+          'gloom-pulse',
           'rolling-charge',
-          'frost-armour',
           'echo-burst',
           'nebula-ray',
           'bedrock-pulse',
           'bolide-crash',
-          'frost-lance',
-          'crushing-hug',
-          'pulsar-burst',
+          'umbral-wave',
+          'steady-breath',
           'bracing-stance',
-          'cold-snap',
+          'pulsar-burst',
+          'dark-scheme',
+          'all-in-rush',
           'starfall-rite',
-          'crystal-ward',
-          'grand-clamour',
-          'nova-collapse',
           'core-eruption',
+          'grand-clamour',
+          'jetstream-burst',
+          'nova-collapse',
           'singularity-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
-          'whiteout',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -553,7 +553,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -621,96 +621,96 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
+            level: 212,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 347,
             moveId: 'core-eruption',
           },
           {
+            level: 322,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'singularity-crush',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'orbit-shift',
           'stare-down',
           'gravity-tug',
           'dust-spiral',
           'quick-step',
-          'inner-force',
+          'whistling-wind',
           'hold-fast',
           'ecliptic-swing',
-          'rime-dart',
+          'gale-slice',
           'star-alignment',
+          'gloom-pulse',
           'rolling-charge',
-          'frost-armour',
           'echo-burst',
           'nebula-ray',
           'bedrock-pulse',
           'bolide-crash',
-          'frost-lance',
-          'crushing-hug',
-          'pulsar-burst',
+          'umbral-wave',
+          'steady-breath',
           'bracing-stance',
-          'cold-snap',
+          'pulsar-burst',
+          'dark-scheme',
+          'all-in-rush',
           'starfall-rite',
-          'crystal-ward',
-          'grand-clamour',
-          'nova-collapse',
           'core-eruption',
+          'grand-clamour',
+          'jetstream-burst',
+          'nova-collapse',
           'singularity-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
-          'whiteout',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   heedkit:
     'A sentinel meerkat that stands watch under the night sky; the star dots on its chest bib join into a constellation, and its ringed tail curls up like an orbit.',
-  heedmeer: 'Stands tall on its hind feet.',
+  heedmeer:
+    'Stands tall on its hind feet; the bib holds five stars; the longer tail rises and curls at the tip.',
   heedwatch:
     'A tall sentinel with one forepaw raised to its brow. Desert travellers navigate by a Heedwatch: it always faces the brightest star.',
 };

@@ -90,15 +90,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'elder-gaze',
+            moveId: 'glimmer',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'elder-gaze',
           },
           {
             level: 18,
-            moveId: 'geode-glint',
+            moveId: 'rubble-toss',
           },
           {
             level: 23,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'tail-sweep',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -214,33 +214,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'scale-swipe',
           'stare-down',
+          'glimmer',
           'elder-gaze',
-          'snap-jab',
-          'geode-glint',
-          'quick-step',
-          'scaleflare',
           'rubble-toss',
-          'sweep-kick',
+          'quick-step',
+          'geode-glint',
+          'halo-strike',
+          'tail-sweep',
           'regal-poise',
           'rolling-charge',
           'shard-scatter',
-          'bramble-swipe',
+          'gleam-lance',
           'boulder-roll',
           'echo-burst',
           'ancestral-blast',
-          'guard-breaker',
+          'silver-mist',
           'crag-crash',
-          'crystal-ray',
-          'drowsy-pollen',
+          'horncrest-charge',
+          'dawn-ray',
           'hoard-guard',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'lumen-ward',
           'skyrend-dive',
           'grand-clamour',
           'landslip-barrage',
           'cataclysm-breath',
-          'ironbark-ram',
+          'daystar-smite',
           'sand-call',
           'titan-press',
           'tyrant-crush',

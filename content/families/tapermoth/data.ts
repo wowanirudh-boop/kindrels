@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'calm-focus',
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'radiant-mend',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -146,104 +146,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'furnace-breath',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'magnetic-lance',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 175,
             moveId: 'silver-mist',
           },
           {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 193,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 212,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 253,
             moveId: 'lumen-ward',
           },
           {
+            level: 253,
+            moveId: 'mind-spike',
+          },
+          {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 322,
             moveId: 'grand-clamour',
           },
           {
-            level: 347,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 373,
+            level: 322,
             moveId: 'zenith-radiance',
           },
           {
-            level: 400,
-            moveId: 'whiteout',
+            level: 347,
+            moveId: 'coilgun-blast',
           },
           {
-            level: 430,
+            level: 373,
             moveId: 'daystar-smite',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'burnish',
           'shoulder-bump',
-          'mud-fling',
+          'cinder-flick',
           'gentle-glow',
           'stare-down',
           'prism-dart',
-          'dust-spiral',
+          'chime-pulse',
           'halo-strike',
-          'inner-force',
+          'thought-lance',
           'hold-fast',
           'gleam-lance',
-          'rime-dart',
-          'radiant-mend',
+          'calm-focus',
           'rolling-charge',
-          'frost-armour',
+          'radiant-mend',
+          'kinetic-shove',
           'dawn-ray',
           'echo-burst',
-          'bedrock-pulse',
-          'crushing-hug',
-          'frost-lance',
+          'furnace-breath',
+          'magnetic-lance',
           'silver-mist',
+          'crushing-hug',
+          'magma-surge',
           'bracing-stance',
-          'cold-snap',
-          'all-in-rush',
           'lumen-ward',
-          'radiant-rush',
-          'core-eruption',
+          'mind-spike',
+          'all-in-rush',
           'grand-clamour',
-          'spirit-cannon',
           'zenith-radiance',
-          'whiteout',
+          'coilgun-blast',
           'daystar-smite',
+          'mind-tempest',
           'titan-press',
+          'neural-tide',
         ],
         teachable: ['beam', 'guard', 'heal', 'powder', 'weather'],
         evolutions: [],

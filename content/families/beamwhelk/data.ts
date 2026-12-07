@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'gentle-glow',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -123,43 +123,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'leaf-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'undertow',
           },
           {
             level: 77,
-            moveId: 'shard-scatter',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'sap-sip',
+            moveId: 'shard-scatter',
           },
           {
             level: 100,
-            moveId: 'crystal-ray',
-          },
-          {
-            level: 113,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 127,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -167,15 +167,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'all-in-rush',
           },
           {
-            level: 253,
+            level: 232,
             moveId: 'sand-call',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
@@ -191,23 +191,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 400,
             moveId: 'spirit-cannon',
           },
           {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
+          'spray-shot',
           'gentle-glow',
-          'snap-jab',
           'geode-glint',
           'prism-dart',
+          'quick-step',
           'inner-force',
-          'hold-fast',
           'halo-strike',
           'radiant-mend',
-          'leaf-dart',
-          'rolling-charge',
+          'steady-breath',
+          'undertow',
+          'boulder-roll',
           'shard-scatter',
-          'sap-sip',
-          'crystal-ray',
-          'dawn-ray',
           'echo-burst',
-          'crag-crash',
-          'canopy-beam',
+          'crystal-ray',
+          'deluge-beam',
+          'dawn-ray',
           'silver-mist',
+          'guard-breaker',
           'lumen-ward',
-          'verdant-siphon',
           'all-in-rush',
           'sand-call',
+          'mountain-breaker',
           'monolith-drop',
           'grand-clamour',
           'zenith-radiance',
-          'forest-fury',
-          'daystar-smite',
+          'abyss-geyser',
           'spirit-cannon',
-          'landslip-barrage',
+          'daystar-smite',
           'bracing-stance',
+          'landslip-barrage',
         ],
         teachable: ['beam', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
         evolutions: [
@@ -324,11 +324,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'gentle-glow',
           },
           {
             level: 18,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -356,43 +356,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'leaf-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'undertow',
           },
           {
             level: 77,
-            moveId: 'shard-scatter',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'sap-sip',
+            moveId: 'shard-scatter',
           },
           {
             level: 100,
-            moveId: 'crystal-ray',
-          },
-          {
-            level: 113,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 127,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -400,15 +400,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
-          },
-          {
-            level: 232,
             moveId: 'all-in-rush',
           },
           {
-            level: 253,
+            level: 232,
             moveId: 'sand-call',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
@@ -424,23 +424,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 400,
             moveId: 'spirit-cannon',
           },
           {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
+          'spray-shot',
           'gentle-glow',
-          'snap-jab',
           'geode-glint',
           'prism-dart',
+          'quick-step',
           'inner-force',
-          'hold-fast',
           'halo-strike',
           'radiant-mend',
-          'leaf-dart',
-          'rolling-charge',
+          'steady-breath',
+          'undertow',
+          'boulder-roll',
           'shard-scatter',
-          'sap-sip',
-          'crystal-ray',
-          'dawn-ray',
           'echo-burst',
-          'crag-crash',
-          'canopy-beam',
+          'crystal-ray',
+          'deluge-beam',
+          'dawn-ray',
           'silver-mist',
+          'guard-breaker',
           'lumen-ward',
-          'verdant-siphon',
           'all-in-rush',
           'sand-call',
+          'mountain-breaker',
           'monolith-drop',
           'grand-clamour',
           'zenith-radiance',
-          'forest-fury',
-          'daystar-smite',
+          'abyss-geyser',
           'spirit-cannon',
-          'landslip-barrage',
+          'daystar-smite',
           'bracing-stance',
+          'landslip-barrage',
         ],
         teachable: ['beam', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
         evolutions: [],

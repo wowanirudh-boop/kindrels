@@ -87,11 +87,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'orbit-shift',
           },
           {
             level: 9,
-            moveId: 'orbit-shift',
+            moveId: 'frost-nip',
           },
           {
             level: 13,
@@ -103,39 +103,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
-          },
-          {
-            level: 29,
-            moveId: 'quick-step',
-          },
-          {
-            level: 35,
             moveId: 'inner-force',
           },
           {
-            level: 42,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
+            level: 29,
             moveId: 'rime-dart',
           },
           {
-            level: 67,
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'quick-step',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
             moveId: 'star-alignment',
           },
           {
+            level: 67,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 175,
@@ -167,11 +167,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -214,33 +214,33 @@ export const FAMILY = defineFamily(
           'stardust-flick',
           'battle-cry',
           'shoulder-bump',
-          'mud-fling',
           'orbit-shift',
+          'frost-nip',
           'stare-down',
           'gravity-tug',
-          'dust-spiral',
-          'quick-step',
           'inner-force',
-          'hold-fast',
-          'ecliptic-swing',
           'rime-dart',
+          'hold-fast',
+          'quick-step',
+          'gloom-pulse',
           'star-alignment',
-          'rolling-charge',
-          'frost-armour',
+          'ecliptic-swing',
+          'steady-breath',
+          'rising-knee',
           'echo-burst',
           'nebula-ray',
-          'bedrock-pulse',
-          'bolide-crash',
           'frost-lance',
+          'umbral-wave',
+          'bolide-crash',
           'crushing-hug',
           'pulsar-burst',
-          'bracing-stance',
           'cold-snap',
+          'bracing-stance',
           'starfall-rite',
           'crystal-ward',
           'grand-clamour',
           'nova-collapse',
-          'core-eruption',
+          'midnight-requiem',
           'singularity-crush',
           'spirit-cannon',
           'titan-press',
@@ -320,11 +320,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'orbit-shift',
           },
           {
             level: 9,
-            moveId: 'orbit-shift',
+            moveId: 'frost-nip',
           },
           {
             level: 13,
@@ -336,39 +336,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
-          },
-          {
-            level: 29,
-            moveId: 'quick-step',
-          },
-          {
-            level: 35,
             moveId: 'inner-force',
           },
           {
-            level: 42,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
+            level: 29,
             moveId: 'rime-dart',
           },
           {
-            level: 67,
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'quick-step',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
             moveId: 'star-alignment',
           },
           {
+            level: 67,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -380,15 +380,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 175,
@@ -400,11 +400,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -447,33 +447,33 @@ export const FAMILY = defineFamily(
           'stardust-flick',
           'battle-cry',
           'shoulder-bump',
-          'mud-fling',
           'orbit-shift',
+          'frost-nip',
           'stare-down',
           'gravity-tug',
-          'dust-spiral',
-          'quick-step',
           'inner-force',
-          'hold-fast',
-          'ecliptic-swing',
           'rime-dart',
+          'hold-fast',
+          'quick-step',
+          'gloom-pulse',
           'star-alignment',
-          'rolling-charge',
-          'frost-armour',
+          'ecliptic-swing',
+          'steady-breath',
+          'rising-knee',
           'echo-burst',
           'nebula-ray',
-          'bedrock-pulse',
-          'bolide-crash',
           'frost-lance',
+          'umbral-wave',
+          'bolide-crash',
           'crushing-hug',
           'pulsar-burst',
-          'bracing-stance',
           'cold-snap',
+          'bracing-stance',
           'starfall-rite',
           'crystal-ward',
           'grand-clamour',
           'nova-collapse',
-          'core-eruption',
+          'midnight-requiem',
           'singularity-crush',
           'spirit-cannon',
           'titan-press',

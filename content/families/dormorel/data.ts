@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'grapple-throw',
+            moveId: 'crag-crash',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'granite-set',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'frost-nip',
+          'mandible-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'glacier-glide',
+          'rubble-toss',
           'leaf-dart',
           'furrow-charge',
           'steady-breath',
-          'rising-knee',
+          'boulder-roll',
           'drowsy-pollen',
           'quicksand-trap',
           'crushing-hug',
           'fault-line',
-          'frost-lance',
+          'crystal-ray',
           'timber-fall',
           'bedrock-pulse',
-          'grapple-throw',
+          'crag-crash',
           'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'crystal-ward',
+          'sand-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'core-eruption',
-          'glacier-drop',
-          'wildwood-rite',
-          'vanguard-smash',
+          'chrysalis-flare',
           'tectonic-crush',
+          'wildwood-rite',
+          'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'grapple-throw',
+            moveId: 'crag-crash',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'granite-set',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'frost-nip',
+          'mandible-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'glacier-glide',
+          'rubble-toss',
           'leaf-dart',
           'furrow-charge',
           'steady-breath',
-          'rising-knee',
+          'boulder-roll',
           'drowsy-pollen',
           'quicksand-trap',
           'crushing-hug',
           'fault-line',
-          'frost-lance',
+          'crystal-ray',
           'timber-fall',
           'bedrock-pulse',
-          'grapple-throw',
+          'crag-crash',
           'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'crystal-ward',
+          'sand-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'core-eruption',
-          'glacier-drop',
-          'wildwood-rite',
-          'vanguard-smash',
+          'chrysalis-flare',
           'tectonic-crush',
+          'wildwood-rite',
+          'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [],
@@ -505,5 +505,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dormorel:
     'A morel creature of the terrace soil: a honeycombed tan hood over a pale stout stem-body, with root arms ending in mycelium fingers and stubby rooty feet.',
-  dorburrow: "Larger. Where a Dorburrow has dug, the next year's tea bushes grow twice as thick.",
+  dorburrow:
+    "Larger; the hood grows tall and leans forward as it digs: one root arm drives its spread fingers into a heap of soil, the other swings back. Where a Dorburrow has dug, the next year's tea bushes grow twice as thick.",
 };

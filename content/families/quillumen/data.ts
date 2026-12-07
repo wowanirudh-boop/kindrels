@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'leaf-dart',
           },
           {
             level: 42,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'sap-sip',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'wildwood-rite',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'granite-set',
           'shoulder-bump',
           'gentle-glow',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'inner-force',
-          'rime-dart',
+          'geode-glint',
+          'leaf-dart',
           'hold-fast',
           'radiant-mend',
           'gleam-lance',
+          'sap-sip',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'rolling-charge',
           'dawn-ray',
           'silver-mist',
+          'canopy-beam',
+          'crystal-ray',
           'echo-burst',
-          'frost-lance',
-          'crushing-hug',
-          'guard-breaker',
+          'crag-crash',
           'lumen-ward',
           'radiant-rush',
-          'cold-snap',
+          'verdant-siphon',
           'bracing-stance',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
+          'forest-fury',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'sand-call',
+          'wildwood-rite',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],

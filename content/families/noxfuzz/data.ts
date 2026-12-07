@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'foul-mist',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'foul-mist',
           },
           {
             level: 18,
-            moveId: 'bile-spit',
+            moveId: 'gall-strike',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'gall-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'drone-wave',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'dig-in',
           'venom-prick',
           'stare-down',
+          'cinder-flick',
           'foul-mist',
-          'frost-nip',
-          'bile-spit',
-          'quick-step',
-          'chitter',
           'gall-strike',
-          'glacier-glide',
+          'quick-step',
+          'bile-spit',
+          'clod-hurl',
+          'swarm-darts',
           'swarm-signal',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
-          'corroding-claw',
-          'frost-lance',
-          'husk-breaker',
           'blight-pulse',
-          'guard-breaker',
+          'blaze-rush',
+          'corroding-claw',
+          'drone-wave',
+          'quicksand-trap',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'acid-maw',
           'chrysalis-flare',
-          'glacier-drop',
+          'kiln-crash',
           'thread-trap',
-          'vanguard-smash',
+          'tectonic-crush',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'foul-mist',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'foul-mist',
           },
           {
             level: 18,
-            moveId: 'bile-spit',
+            moveId: 'gall-strike',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'gall-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'drone-wave',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'dig-in',
           'venom-prick',
           'stare-down',
+          'cinder-flick',
           'foul-mist',
-          'frost-nip',
-          'bile-spit',
-          'quick-step',
-          'chitter',
           'gall-strike',
-          'glacier-glide',
+          'quick-step',
+          'bile-spit',
+          'clod-hurl',
+          'swarm-darts',
           'swarm-signal',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
-          'corroding-claw',
-          'frost-lance',
-          'husk-breaker',
           'blight-pulse',
-          'guard-breaker',
+          'blaze-rush',
+          'corroding-claw',
+          'drone-wave',
+          'quicksand-trap',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'acid-maw',
           'chrysalis-flare',
-          'glacier-drop',
+          'kiln-crash',
           'thread-trap',
-          'vanguard-smash',
+          'tectonic-crush',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -567,15 +567,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'foul-mist',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'foul-mist',
           },
           {
             level: 18,
-            moveId: 'bile-spit',
+            moveId: 'gall-strike',
           },
           {
             level: 23,
@@ -583,15 +583,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'gall-strike',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -607,7 +607,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -619,23 +619,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'drone-wave',
+          },
+          {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -671,7 +671,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -679,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -688,38 +688,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'dig-in',
           'venom-prick',
           'stare-down',
+          'cinder-flick',
           'foul-mist',
-          'frost-nip',
-          'bile-spit',
-          'quick-step',
-          'chitter',
           'gall-strike',
-          'glacier-glide',
+          'quick-step',
+          'bile-spit',
+          'clod-hurl',
+          'swarm-darts',
           'swarm-signal',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
-          'corroding-claw',
-          'frost-lance',
-          'husk-breaker',
           'blight-pulse',
-          'guard-breaker',
+          'blaze-rush',
+          'corroding-claw',
+          'drone-wave',
+          'quicksand-trap',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
-          'crystal-ward',
+          'jagged-ground',
           'locust-storm',
           'titan-press',
           'acid-maw',
           'chrysalis-flare',
-          'glacier-drop',
+          'kiln-crash',
           'thread-trap',
-          'vanguard-smash',
+          'tectonic-crush',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 1,
@@ -798,7 +798,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'venom-prick',
           },
           {
             level: 18,
@@ -814,7 +814,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -830,19 +830,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'searing-brand',
+            moveId: 'miasma-wave',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
@@ -862,7 +862,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'swarm-signal',
           },
           {
             level: 193,
@@ -878,7 +878,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'rot-crush',
           },
           {
             level: 275,
@@ -894,11 +894,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -915,36 +915,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'mandible-nip',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'snap-jab',
+          'venom-prick',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
-          'glacier-glide',
+          'gall-strike',
           'hot-paw',
           'quicksand-trap',
           'rolling-charge',
-          'searing-brand',
-          'rising-knee',
+          'miasma-wave',
           'furrow-charge',
-          'echo-burst',
+          'searing-brand',
+          'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'corroding-claw',
           'blaze-rush',
           'furnace-breath',
-          'frost-armour',
+          'swarm-signal',
           'jagged-ground',
           'all-in-rush',
           'sun-call',
-          'mountain-breaker',
+          'rot-crush',
           'tremor-stomp',
           'grand-clamour',
           'kiln-crash',
+          'acid-maw',
           'core-eruption',
-          'glacier-drop',
           'tectonic-crush',
           'bracing-stance',
           'pyre-burst',

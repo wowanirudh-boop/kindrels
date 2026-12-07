@@ -79,19 +79,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'static-nip',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'prism-dart',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'radiant-mend',
           },
           {
             level: 100,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -212,37 +212,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'frost-nip',
-          'stare-down',
+          'glimmer',
           'static-nip',
-          'battle-cry',
+          'stare-down',
+          'snap-jab',
           'shoulder-bump',
           'spark-arc',
           'inner-force',
           'jolt-dash',
-          'rime-dart',
           'hold-fast',
+          'prism-dart',
           'numbing-pulse',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'iron-stance',
           'rolling-charge',
+          'radiant-mend',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'frost-lance',
+          'dawn-ray',
           'guard-breaker',
           'crushing-hug',
           'charged-field',
           'surge-ram',
-          'cold-snap',
+          'lumen-ward',
           'bracing-stance',
-          'crystal-ward',
+          'mountain-breaker',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
           'spirit-cannon',
-          'whiteout',
+          'zenith-radiance',
           'titan-press',
           'second-wind',
         ],
@@ -312,19 +312,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'static-nip',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'prism-dart',
           },
           {
             level: 50,
@@ -360,15 +360,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'radiant-mend',
           },
           {
             level: 100,
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'lumen-ward',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -445,37 +445,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'frost-nip',
-          'stare-down',
+          'glimmer',
           'static-nip',
-          'battle-cry',
+          'stare-down',
+          'snap-jab',
           'shoulder-bump',
           'spark-arc',
           'inner-force',
           'jolt-dash',
-          'rime-dart',
           'hold-fast',
+          'prism-dart',
           'numbing-pulse',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'iron-stance',
           'rolling-charge',
+          'radiant-mend',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'frost-lance',
+          'dawn-ray',
           'guard-breaker',
           'crushing-hug',
           'charged-field',
           'surge-ram',
-          'cold-snap',
+          'lumen-ward',
           'bracing-stance',
-          'crystal-ward',
+          'mountain-breaker',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
           'spirit-cannon',
-          'whiteout',
+          'zenith-radiance',
           'titan-press',
           'second-wind',
         ],

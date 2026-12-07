@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -214,24 +214,24 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'buffeting-wind',
           'spark-arc',
           'whistling-wind',
           'quick-step',
-          'dust-spiral',
+          'inner-force',
           'jolt-dash',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'furrow-charge',
+          'breaker-slam',
           'numbing-pulse',
           'echo-burst',
           'arc-lance',
-          'bedrock-pulse',
+          'deluge-beam',
           'vortex-lance',
           'storm-call',
-          'fault-line',
+          'guard-breaker',
           'charged-field',
           'all-in-rush',
           'gale-call',
@@ -239,7 +239,7 @@ export const FAMILY = defineFamily(
           'skyfall-strike',
           'grand-clamour',
           'jetstream-burst',
-          'core-eruption',
+          'abyss-geyser',
           'tempest-arc',
           'spirit-cannon',
           'overload-crash',

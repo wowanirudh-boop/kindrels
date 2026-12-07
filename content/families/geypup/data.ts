@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'searing-brand',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'fin-blade',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'snap-jab',
+          'sly-nip',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'stardust-flick',
+          'glimmer',
           'current-ram',
           'quick-step',
           'ash-cloud',
+          'cheap-shot',
           'hot-paw',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
-          'searing-brand',
-          'ecliptic-swing',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'searing-brand',
+          'crushing-hug',
           'deluge-beam',
-          'bolide-crash',
+          'silver-mist',
           'blaze-rush',
-          'furnace-breath',
-          'iron-stance',
+          'fin-blade',
+          'dawn-ray',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'singularity-crush',
+          'daystar-smite',
           'tidal-mend',
-          'vanguard-smash',
+          'grim-reckoning',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'searing-brand',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'fin-blade',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'snap-jab',
+          'sly-nip',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'stardust-flick',
+          'glimmer',
           'current-ram',
           'quick-step',
           'ash-cloud',
+          'cheap-shot',
           'hot-paw',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
-          'searing-brand',
-          'ecliptic-swing',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'searing-brand',
+          'crushing-hug',
           'deluge-beam',
-          'bolide-crash',
+          'silver-mist',
           'blaze-rush',
-          'furnace-breath',
-          'iron-stance',
+          'fin-blade',
+          'dawn-ray',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'singularity-crush',
+          'daystar-smite',
           'tidal-mend',
-          'vanguard-smash',
+          'grim-reckoning',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -577,11 +577,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -593,19 +593,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'searing-brand',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'fin-blade',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'snap-jab',
+          'sly-nip',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'stardust-flick',
+          'glimmer',
           'current-ram',
           'quick-step',
           'ash-cloud',
+          'cheap-shot',
           'hot-paw',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
-          'searing-brand',
-          'ecliptic-swing',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'searing-brand',
+          'crushing-hug',
           'deluge-beam',
-          'bolide-crash',
+          'silver-mist',
           'blaze-rush',
-          'furnace-breath',
-          'iron-stance',
+          'fin-blade',
+          'dawn-ray',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
-          'second-wind',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'singularity-crush',
+          'daystar-smite',
           'tidal-mend',
-          'vanguard-smash',
+          'grim-reckoning',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A geyser seal of the hot springs where the lava fields meet the fog coast: blowhole vents along its back puff steam, one more vent and a taller plume each stage.',
   geyspout: 'A longer body and a high chest raised on the fore flippers.',
   geyserbull:
-    'A massive bull. Fog-coast fishers read the weather from Geyserbull plumes: a straight column means a calm sea.',
+    'A massive bull; adds an inflated proboscis over the snout that vents a tall geyser plume; four vents in all. Fog-coast fishers read the weather from Geyserbull plumes: a straight column means a calm sea.',
 };

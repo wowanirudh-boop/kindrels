@@ -79,19 +79,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'thorn-flick',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'favouring-wind',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -195,56 +195,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 430,
+            moveId: 'sand-call',
+          },
+          {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'sticky-sap',
-          'frost-nip',
-          'stare-down',
+          'breeze-cut',
           'thorn-flick',
-          'battle-cry',
+          'stare-down',
+          'pebble-shot',
           'shoulder-bump',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'rime-dart',
+          'geode-glint',
           'hold-fast',
+          'whistling-wind',
           'drowsy-pollen',
-          'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'gale-slice',
           'steady-breath',
+          'rolling-charge',
+          'favouring-wind',
           'canopy-beam',
           'timber-fall',
           'echo-burst',
-          'frost-lance',
-          'grapple-throw',
+          'crystal-ray',
+          'vortex-lance',
           'crushing-hug',
           'verdant-siphon',
           'wildwood-rite',
-          'cold-snap',
+          'gale-call',
           'bracing-stance',
-          'crystal-ward',
+          'monolith-drop',
           'forest-fury',
           'ironbark-ram',
           'grand-clamour',
-          'spirit-cannon',
-          'whiteout',
+          'jetstream-burst',
           'titan-press',
-          'second-wind',
+          'sand-call',
+          'landslip-barrage',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [
@@ -312,19 +312,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'thorn-flick',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -356,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'favouring-wind',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -428,56 +428,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 430,
+            moveId: 'sand-call',
+          },
+          {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'sticky-sap',
-          'frost-nip',
-          'stare-down',
+          'breeze-cut',
           'thorn-flick',
-          'battle-cry',
+          'stare-down',
+          'pebble-shot',
           'shoulder-bump',
           'leaf-dart',
           'sap-sip',
-          'inner-force',
-          'rime-dart',
+          'geode-glint',
           'hold-fast',
+          'whistling-wind',
           'drowsy-pollen',
-          'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'gale-slice',
           'steady-breath',
+          'rolling-charge',
+          'favouring-wind',
           'canopy-beam',
           'timber-fall',
           'echo-burst',
-          'frost-lance',
-          'grapple-throw',
+          'crystal-ray',
+          'vortex-lance',
           'crushing-hug',
           'verdant-siphon',
           'wildwood-rite',
-          'cold-snap',
+          'gale-call',
           'bracing-stance',
-          'crystal-ward',
+          'monolith-drop',
           'forest-fury',
           'ironbark-ram',
           'grand-clamour',
-          'spirit-cannon',
-          'whiteout',
+          'jetstream-burst',
           'titan-press',
-          'second-wind',
+          'sand-call',
+          'landslip-barrage',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [],

@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 29,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'inner-force',
           },
           {
             level: 50,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
-            level: 253,
+            level: 232,
             moveId: 'dark-scheme',
           },
           {
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
@@ -198,15 +198,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'grim-reckoning',
           },
           {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
             level: 460,
-            moveId: 'starfall-rite',
+            moveId: 'sand-call',
           },
         ],
         movePlan: [
@@ -215,12 +215,12 @@ export const FAMILY = defineFamily(
           'sly-nip',
           'stare-down',
           'orbit-shift',
-          'frost-nip',
+          'pebble-shot',
           'gravity-tug',
-          'inner-force',
+          'geode-glint',
           'cheap-shot',
           'hold-fast',
-          'rime-dart',
+          'inner-force',
           'gloom-pulse',
           'goad',
           'rolling-charge',
@@ -228,22 +228,22 @@ export const FAMILY = defineFamily(
           'ecliptic-swing',
           'echo-burst',
           'nebula-ray',
-          'frost-lance',
+          'crystal-ray',
           'umbral-wave',
           'ambush-maul',
-          'frost-armour',
+          'iron-stance',
           'pulsar-burst',
-          'cold-snap',
           'bracing-stance',
           'dark-scheme',
-          'eclipse-rend',
+          'monolith-drop',
+          'starfall-rite',
           'grand-clamour',
           'midnight-requiem',
           'nova-collapse',
           'spirit-cannon',
-          'whiteout',
           'grim-reckoning',
-          'starfall-rite',
+          'titan-press',
+          'sand-call',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
         evolutions: [],

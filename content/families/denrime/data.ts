@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'clear-mind',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'mind-tempest',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
-          'mind-prod',
+          'spray-shot',
           'biting-chill',
           'glacier-glide',
           'quick-step',
           'geode-glint',
+          'current-ram',
           'rubble-toss',
-          'sweep-kick',
           'frost-armour',
           'rolling-charge',
           'shard-scatter',
-          'kinetic-shove',
+          'breaker-slam',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'mindfield-weave',
+          'guard-breaker',
           'crag-crash',
           'frost-lance',
-          'guard-breaker',
+          'iron-stance',
           'crystal-ward',
           'all-in-rush',
           'monolith-drop',
-          'clear-mind',
+          'second-wind',
           'cold-snap',
           'titan-press',
           'glacier-drop',
+          'abyss-geyser',
           'landslip-barrage',
-          'mind-tempest',
           'sand-call',
-          'vanguard-smash',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'clear-mind',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'mind-tempest',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -448,35 +448,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'pebble-shot',
           'stare-down',
-          'mind-prod',
+          'spray-shot',
           'biting-chill',
           'glacier-glide',
           'quick-step',
           'geode-glint',
+          'current-ram',
           'rubble-toss',
-          'sweep-kick',
           'frost-armour',
           'rolling-charge',
           'shard-scatter',
-          'kinetic-shove',
+          'breaker-slam',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'mindfield-weave',
+          'guard-breaker',
           'crag-crash',
           'frost-lance',
-          'guard-breaker',
+          'iron-stance',
           'crystal-ward',
           'all-in-rush',
           'monolith-drop',
-          'clear-mind',
+          'second-wind',
           'cold-snap',
           'titan-press',
           'glacier-drop',
+          'abyss-geyser',
           'landslip-barrage',
-          'mind-tempest',
           'sand-call',
-          'vanguard-smash',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],

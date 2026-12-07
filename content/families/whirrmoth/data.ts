@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -155,31 +155,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'gale-call',
           },
           {
-            level: 232,
+            level: 212,
             moveId: 'locust-storm',
           },
           {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
-            moveId: 'thread-trap',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 400,
             moveId: 'hive-onslaught',
           },
           {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'granite-set',
           'mandible-nip',
           'stare-down',
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'chitter',
           'whistling-wind',
-          'inner-force',
+          'geode-glint',
           'hold-fast',
           'swarm-darts',
           'gale-slice',
           'steady-breath',
-          'rime-dart',
+          'leaf-dart',
           'favouring-wind',
           'rolling-charge',
           'drone-wave',
           'vortex-lance',
-          'frost-lance',
+          'canopy-beam',
           'husk-breaker',
+          'crystal-ray',
           'echo-burst',
-          'talon-dive',
-          'cold-snap',
           'gale-call',
           'locust-storm',
-          'crystal-ward',
           'thread-trap',
+          'verdant-siphon',
+          'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'jetstream-burst',
-          'spirit-cannon',
+          'forest-fury',
           'hive-onslaught',
-          'whiteout',
-          'titan-press',
+          'jetstream-burst',
+          'bracing-stance',
+          'zenith-plunge',
         ],
         teachable: ['beam', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'priority', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -388,31 +388,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'gale-call',
           },
           {
-            level: 232,
+            level: 212,
             moveId: 'locust-storm',
           },
           {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
-            moveId: 'thread-trap',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 400,
             moveId: 'hive-onslaught',
           },
           {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'granite-set',
           'mandible-nip',
           'stare-down',
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'chitter',
           'whistling-wind',
-          'inner-force',
+          'geode-glint',
           'hold-fast',
           'swarm-darts',
           'gale-slice',
           'steady-breath',
-          'rime-dart',
+          'leaf-dart',
           'favouring-wind',
           'rolling-charge',
           'drone-wave',
           'vortex-lance',
-          'frost-lance',
+          'canopy-beam',
           'husk-breaker',
+          'crystal-ray',
           'echo-burst',
-          'talon-dive',
-          'cold-snap',
           'gale-call',
           'locust-storm',
-          'crystal-ward',
           'thread-trap',
+          'verdant-siphon',
+          'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'jetstream-burst',
-          'spirit-cannon',
+          'forest-fury',
           'hive-onslaught',
-          'whiteout',
-          'titan-press',
+          'jetstream-burst',
+          'bracing-stance',
+          'zenith-plunge',
         ],
         teachable: ['beam', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'priority', 'weather'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -212,11 +212,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'burnish',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'sly-nip',
+          'rivet-tap',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'forge-hammer',
           'fault-line',
           'frost-lance',
           'goad',
@@ -240,8 +240,8 @@ export const FAMILY = defineFamily(
           'cold-snap',
           'titan-press',
           'glacier-drop',
+          'anvil-drop',
           'core-eruption',
-          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -445,11 +445,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'burnish',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'sly-nip',
+          'rivet-tap',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -462,7 +462,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'forge-hammer',
           'fault-line',
           'frost-lance',
           'goad',
@@ -473,8 +473,8 @@ export const FAMILY = defineFamily(
           'cold-snap',
           'titan-press',
           'glacier-drop',
+          'anvil-drop',
           'core-eruption',
-          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -678,11 +678,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'burnish',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'sly-nip',
+          'rivet-tap',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -695,7 +695,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'guard-breaker',
+          'forge-hammer',
           'fault-line',
           'frost-lance',
           'goad',
@@ -706,8 +706,8 @@ export const FAMILY = defineFamily(
           'cold-snap',
           'titan-press',
           'glacier-drop',
+          'anvil-drop',
           'core-eruption',
-          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',
@@ -759,7 +759,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jutpup:
     'A mud-flat walrus that digs clams in cold tidal mud: tusks of clear ice that grow each stage, a mud-caked flat-bottomed body, a bristly whisker pad; the final wears a hexagonal ice-floe crust on its back.',
-  jutmire: 'A long heavy body.',
+  jutmire:
+    'A long heavy body; the tusks grow to the ground and the mud cake climbs up its flanks in dried plates.',
   jutfloe:
     'A massive bull with long faceted tusks. On cold nights a Jutfloe herd lies so still in the mud that the floe plates on their backs are mistaken for an ice field.',
 };

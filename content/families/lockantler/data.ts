@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'frost-nip',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 23,
             moveId: 'chime-pulse',
           },
           {
+            level: 23,
+            moveId: 'gear-grind',
+          },
+          {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'frost-armour',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'drone-wave',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
@@ -214,24 +214,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'frost-nip',
           'stare-down',
-          'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'gear-grind',
+          'chitter',
           'quick-step',
           'glacier-glide',
           'plate-up',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'frost-armour',
           'rolling-charge',
           'magnetic-lance',
           'forge-hammer',
-          'bedrock-pulse',
+          'drone-wave',
           'crushing-hug',
+          'husk-breaker',
           'frost-lance',
-          'frost-armour',
           'bulwark-plating',
           'piston-drive',
           'all-in-rush',
@@ -241,8 +241,8 @@ export const FAMILY = defineFamily(
           'coilgun-blast',
           'glacier-drop',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'chrysalis-flare',
+          'hive-onslaught',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound'],

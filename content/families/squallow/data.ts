@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -102,23 +102,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
-          },
-          {
-            level: 29,
             moveId: 'whistling-wind',
           },
           {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'spark-arc',
           },
           {
             level: 42,
-            moveId: 'gravity-tug',
+            moveId: 'current-ram',
           },
           {
             level: 50,
-            moveId: 'favouring-wind',
+            moveId: 'gale-slice',
           },
           {
             level: 58,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'nebula-ray',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'talon-dive',
-          },
-          {
-            level: 158,
             moveId: 'vortex-lance',
           },
           {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
             level: 175,
-            moveId: 'star-alignment',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'pulsar-burst',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'umbral-wave',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'tempest-arc',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'shoulder-bump',
           'spray-shot',
           'buffeting-wind',
-          'stardust-flick',
+          'sly-nip',
           'undertow',
-          'quick-step',
           'whistling-wind',
+          'hold-fast',
+          'spark-arc',
           'current-ram',
-          'gravity-tug',
-          'favouring-wind',
-          'steady-breath',
           'gale-slice',
-          'iron-stance',
+          'steady-breath',
+          'gloom-pulse',
+          'favouring-wind',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'nebula-ray',
-          'talon-dive',
+          'storm-call',
           'vortex-lance',
-          'star-alignment',
+          'talon-dive',
+          'arc-lance',
           'gale-call',
           'bracing-stance',
-          'pulsar-burst',
           'riptide-rush',
+          'umbral-wave',
           'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
           'jetstream-burst',
-          'nova-collapse',
+          'midnight-requiem',
           'maelstrom-crush',
-          'spirit-cannon',
+          'tempest-arc',
           'titan-press',
         ],
         teachable: [

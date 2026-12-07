@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -131,35 +131,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 113,
             moveId: 'permafrost-maul',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
+            level: 113,
+            moveId: 'frost-lance',
           },
           {
-            level: 142,
+            level: 127,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'biting-chill',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'glacier-glide',
           'rime-dart',
-          'clod-hurl',
-          'quick-step',
           'sweep-kick',
+          'quick-step',
+          'swoop',
           'frost-armour',
           'snow-song',
           'rolling-charge',
-          'furrow-charge',
-          'steady-breath',
-          'frost-lance',
+          'gale-slice',
+          'rising-knee',
           'permafrost-maul',
-          'bedrock-pulse',
+          'frost-lance',
           'crushing-hug',
-          'fault-line',
           'echo-burst',
+          'guard-breaker',
+          'favouring-wind',
           'crystal-ward',
           'cold-snap',
+          'all-in-rush',
           'mountain-breaker',
-          'tremor-stomp',
           'bracing-stance',
           'glacier-drop',
           'whiteout',
-          'tectonic-crush',
-          'titan-press',
-          'jagged-ground',
           'vanguard-smash',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -364,35 +364,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 113,
             moveId: 'permafrost-maul',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
+            level: 113,
+            moveId: 'frost-lance',
           },
           {
-            level: 142,
+            level: 127,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -448,35 +448,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'biting-chill',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'glacier-glide',
           'rime-dart',
-          'clod-hurl',
-          'quick-step',
           'sweep-kick',
+          'quick-step',
+          'swoop',
           'frost-armour',
           'snow-song',
           'rolling-charge',
-          'furrow-charge',
-          'steady-breath',
-          'frost-lance',
+          'gale-slice',
+          'rising-knee',
           'permafrost-maul',
-          'bedrock-pulse',
+          'frost-lance',
           'crushing-hug',
-          'fault-line',
           'echo-burst',
+          'guard-breaker',
+          'favouring-wind',
           'crystal-ward',
           'cold-snap',
+          'all-in-rush',
           'mountain-breaker',
-          'tremor-stomp',
           'bracing-stance',
           'glacier-drop',
           'whiteout',
-          'tectonic-crush',
-          'titan-press',
-          'jagged-ground',
           'vanguard-smash',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],

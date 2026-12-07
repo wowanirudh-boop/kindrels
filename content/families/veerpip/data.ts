@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'dig-in',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'starshard-toss',
+          'clod-hurl',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'ecliptic-swing',
+          'furrow-charge',
           'shard-scatter',
           'crushing-hug',
           'crystal-ray',
-          'bolide-crash',
+          'storm-call',
           'crag-crash',
-          'vortex-lance',
-          'iron-stance',
+          'talon-dive',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'charged-field',
           'skyfall-strike',
           'grand-clamour',
           'landslip-barrage',
-          'jetstream-burst',
-          'singularity-crush',
+          'core-eruption',
+          'zenith-plunge',
           'sand-call',
           'titan-press',
-          'zenith-plunge',
+          'jetstream-burst',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -399,11 +399,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -451,44 +451,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'dig-in',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'starshard-toss',
+          'clod-hurl',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'ecliptic-swing',
+          'furrow-charge',
           'shard-scatter',
           'crushing-hug',
           'crystal-ray',
-          'bolide-crash',
+          'storm-call',
           'crag-crash',
-          'vortex-lance',
-          'iron-stance',
+          'talon-dive',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'charged-field',
           'skyfall-strike',
           'grand-clamour',
           'landslip-barrage',
-          'jetstream-burst',
-          'singularity-crush',
+          'core-eruption',
+          'zenith-plunge',
           'sand-call',
           'titan-press',
-          'zenith-plunge',
+          'jetstream-burst',
         ],
         teachable: [
           'beam',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -619,7 +619,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -643,11 +643,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -679,11 +679,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -695,44 +695,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'dig-in',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'starshard-toss',
+          'clod-hurl',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'ecliptic-swing',
+          'furrow-charge',
           'shard-scatter',
           'crushing-hug',
           'crystal-ray',
-          'bolide-crash',
+          'storm-call',
           'crag-crash',
-          'vortex-lance',
-          'iron-stance',
+          'talon-dive',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'charged-field',
           'skyfall-strike',
           'grand-clamour',
           'landslip-barrage',
-          'jetstream-burst',
-          'singularity-crush',
+          'core-eruption',
+          'zenith-plunge',
           'sand-call',
           'titan-press',
-          'zenith-plunge',
+          'jetstream-burst',
         ],
         teachable: [
           'beam',

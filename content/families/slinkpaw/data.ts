@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -215,34 +215,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sneer',
-          'frost-nip',
+          'stardust-flick',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'inner-force',
-          'hold-fast',
-          'rime-dart',
-          'gloom-pulse',
+          'gravity-tug',
+          'quick-step',
+          'starshard-toss',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'rising-knee',
+          'ecliptic-swing',
           'steady-breath',
           'ambush-maul',
           'umbral-wave',
-          'grapple-throw',
+          'bolide-crash',
           'crushing-hug',
-          'guard-breaker',
-          'frost-lance',
+          'nebula-ray',
+          'iron-stance',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'glacier-drop',
+          'singularity-crush',
           'titan-press',
-          'spirit-cannon',
+          'nova-collapse',
           'vanguard-smash',
           'grand-clamour',
         ],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 373,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -448,34 +448,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sneer',
-          'frost-nip',
+          'stardust-flick',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'inner-force',
-          'hold-fast',
-          'rime-dart',
-          'gloom-pulse',
+          'gravity-tug',
+          'quick-step',
+          'starshard-toss',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'rising-knee',
+          'ecliptic-swing',
           'steady-breath',
           'ambush-maul',
           'umbral-wave',
-          'grapple-throw',
+          'bolide-crash',
           'crushing-hug',
-          'guard-breaker',
-          'frost-lance',
+          'nebula-ray',
+          'iron-stance',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'glacier-drop',
+          'singularity-crush',
           'titan-press',
-          'spirit-cannon',
+          'nova-collapse',
           'vanguard-smash',
           'grand-clamour',
         ],
@@ -514,5 +514,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   slinkpaw:
     'A night thief of the Old Quarter: a masked genet that walks upright on its toes, picks locks with long clever fingers and hangs from gutters by a ringed tail that ends in a crescent hook.',
   slinkshade:
-    'Taller and upright. Old Quarter shopkeepers leave a bright button on the sill so a Slinkpaw takes that and not the till.',
+    'Taller and upright; a fur cowl rises around the head and shoulders; the tail and its crescent hook grow longer. Old Quarter shopkeepers leave a bright button on the sill so a Slinkpaw takes that and not the till.',
 };

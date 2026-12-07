@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
-            moveId: 'stare-down',
-          },
-          {
-            level: 5,
             moveId: 'static-nip',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 29,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'inner-force',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'starfall-rite',
           },
         ],
         movePlan: [
           'static-hum',
-          'frost-nip',
-          'stare-down',
+          'stardust-flick',
           'static-nip',
-          'battle-cry',
+          'stare-down',
+          'snap-jab',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'gravity-tug',
           'jolt-dash',
-          'rime-dart',
           'hold-fast',
+          'inner-force',
           'numbing-pulse',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
+          'iron-stance',
           'rolling-charge',
+          'star-alignment',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'frost-lance',
-          'guard-breaker',
+          'nebula-ray',
+          'bolide-crash',
           'crushing-hug',
           'charged-field',
           'surge-ram',
-          'cold-snap',
+          'pulsar-burst',
           'bracing-stance',
-          'crystal-ward',
+          'second-wind',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
+          'nova-collapse',
           'spirit-cannon',
-          'whiteout',
           'titan-press',
-          'second-wind',
+          'starfall-rite',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],

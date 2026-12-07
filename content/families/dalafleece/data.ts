@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 9,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'fault-line',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 253,
@@ -190,15 +190,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 430,
@@ -213,35 +213,35 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'stare-down',
-          'frost-nip',
+          'mandible-nip',
           'mud-fling',
           'snap-jab',
           'quick-step',
           'hold-fast',
-          'dust-spiral',
+          'chitter',
           'clod-hurl',
-          'glacier-glide',
+          'swarm-darts',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
+          'iron-stance',
           'furrow-charge',
           'rising-knee',
           'echo-burst',
           'crushing-hug',
           'bedrock-pulse',
+          'drone-wave',
           'fault-line',
-          'frost-lance',
-          'iron-stance',
+          'quicksand-trap',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'mountain-breaker',
           'tremor-stomp',
           'grand-clamour',
           'titan-press',
-          'core-eruption',
-          'glacier-drop',
-          'jagged-ground',
+          'chrysalis-flare',
+          'hive-onslaught',
+          'second-wind',
           'tectonic-crush',
           'vanguard-smash',
         ],

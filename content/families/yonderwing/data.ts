@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,15 +146,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
@@ -211,37 +211,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'snap-jab',
           'breeze-cut',
           'shoulder-bump',
           'battle-cry',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'glacier-glide',
+          'current-ram',
           'quick-step',
           'sweep-kick',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'crushing-hug',
-          'echo-burst',
           'guard-breaker',
+          'crushing-hug',
+          'deluge-beam',
           'iron-stance',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'glacier-drop',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
+          'abyss-geyser',
           'vanguard-smash',
           'grand-clamour',
         ],
