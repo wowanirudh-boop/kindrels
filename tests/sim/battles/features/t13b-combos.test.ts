@@ -88,11 +88,30 @@ describe('reactive combos (tier 3)', () => {
     expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(Math.round(35 * REACTIVE_COMBO_COST_MUL));
   });
 
-  it('cost nothing when the trigger never comes', () => {
+  it('when the trigger never comes, act at the end of the turn at full price (owner decision P7)', () => {
     const c = reactive('hit');
-    const s = fSetup([k('a', { moves: ['tap', 'hammer'], combos: [c] })], [wall()]);
+    const s = fSetup([k('a', { moves: ['tap', 'hammer'], combos: [c], stats: { spe: 500 } })], [wall()]);
     const { events } = tRun(s, [script('a', [useCombo(c)]), resting('w')]);
+    const combos = ofKind(events, 'combo');
+    expect(combos).toEqual([expect.objectContaining({ who: expect.objectContaining({ uid: 'a' }) })]);
+    expect(combos[0]?.trigger).toBeUndefined();
+    // After every queued action (the slower foe's Rest), with both components on the foe.
+    const kinds = events.map((e) => e.kind);
+    expect(kinds.indexOf('combo')).toBeGreaterThan(kinds.indexOf('rest'));
+    expect(ofKind(events, 'damage').filter((e) => (e.who as { uid: string }).uid === 'a')).toHaveLength(2);
+    // The reactive discount pays only for reacting: tap (10) + hammer (25) in full.
+    expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(35);
+  });
+
+  it('the refunded action needs the stamina, and an able Kindrel still in', () => {
+    const c = reactive('hit');
+    const s = fSetup([k('a', { moves: ['tap', 'hammer'], combos: [c], stamina: 30 })], [wall()], {
+      rules: { turnLimit: 1, carryStamina: true },
+    });
+    const { events } = tRun(s, [script('a', [useCombo(c)]), resting('w')]);
+    // 30 stamina: the discounted 28 would be legal, the full 35 is not.
     expect(ofKind(events, 'combo')).toEqual([]);
+    expect(ofKind(events, 'comboStopped')).toEqual([expect.objectContaining({ comboId: c.comboId })]);
     expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(0);
   });
 
@@ -142,10 +161,11 @@ describe('reactive combos (tier 3)', () => {
       ]);
       return ofKind(events, 'combo').map((e) => `${(e.who as { uid: string }).uid}:${e.trigger}`);
     };
-    // b hits x: x answers and hits b, which would set off a's allyHit, but a reaction does not.
-    expect(run('tap')).toEqual(['x:hit']);
-    // y hits b: a answers its ally's attacker.
-    expect(run('shell')).toEqual(['a:allyHit']);
+    // b hits x: x answers and hits b, which would set off a's allyHit, but a reaction does not;
+    // a's combo, never set off, then acts at the end of the turn (owner decision P7).
+    expect(run('tap')).toEqual(['x:hit', 'a:undefined']);
+    // y hits b: a answers its ally's attacker; x, never hit, acts at the end of the turn (P7).
+    expect(run('shell')).toEqual(['a:allyHit', 'x:undefined']);
   });
 });
 

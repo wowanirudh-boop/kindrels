@@ -300,6 +300,15 @@ class CoreBattle {
         if (state.end !== null) return;
       }
     }
+    // Reactive combos whose trigger never came act now (owner decision P7).
+    while (this.features.resolveUnfired()) {
+      this.checkEnd();
+      if (state.end !== null) return;
+      if (this.features.flushReactions()) {
+        this.checkEnd();
+        if (state.end !== null) return;
+      }
+    }
     this.endOfTurn();
   }
 

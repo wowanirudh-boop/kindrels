@@ -52,6 +52,7 @@ import { FIELD_TURNS_ADD_KIND, ITEM_USES_ADD_KIND, WITHDRAW_FOLLOW_UP_KIND } fro
 import {
   comboCharges,
   comboCost,
+  comboFullCost,
   comboMoves,
   comboPairAllowed,
   comboPriority,
@@ -181,7 +182,10 @@ export class FeatureRuntime implements FeatureHost {
   /** Each side's class passive (primary, then secondary at half strength). */
   private readonly passive: [EffectSpec[], EffectSpec[]];
   /** Reactive combos armed this turn, by Kindrel. */
-  private readonly armed = new Map<KindrelUid, { comboId: ComboId; on: ReactiveTrigger }>();
+  private readonly armed = new Map<
+    KindrelUid,
+    { comboId: ComboId; on: ReactiveTrigger; side: SideId; target: SlotRef | undefined }
+  >();
   /** Reactions waiting to resolve once the current action is over. */
   private readonly pending: (() => void)[] = [];
   private reacting = false;
@@ -645,7 +649,12 @@ export class FeatureRuntime implements FeatureHost {
       if (!ks || ks.k.uid !== e.uid) continue;
       const combo = ownedCombo(ks, e.action.comboId) as PlayerCombo;
       if (comboModeOf(combo) === 'reactive')
-        this.armed.set(ks.k.uid, { comboId: combo.comboId, on: combo.trigger?.on as ReactiveTrigger });
+        this.armed.set(ks.k.uid, {
+          comboId: combo.comboId,
+          on: combo.trigger?.on as ReactiveTrigger,
+          side: e.side,
+          target: e.action.target,
+        });
     }
   }
 
@@ -781,6 +790,33 @@ export class FeatureRuntime implements FeatureHost {
   /** After a Kindrel switches in by choice: a foe's reaction may answer it. */
   onSwitchIn(ks: KindrelState): void {
     this.trigger('foeSwitchIn', ks, null);
+  }
+
+  /**
+   * The action refund for a reactive combo whose trigger never came this turn (owner decision
+   * P7, track T25b): once every queued action is over, the next such combo resolves as a plain
+   * combo, at its full price (the reactive discount pays only for reacting) and on the target
+   * it was given, else the first foe. Its Kindrel must still be in, able to act and able to pay;
+   * otherwise nothing happens, as before. Returns false when none is left.
+   */
+  resolveUnfired(): boolean {
+    for (const [uid, arm] of this.armed) {
+      this.armed.delete(uid);
+      const ks = this.state.sides[arm.side].roster.find((x) => x.k.uid === uid);
+      if (!ks || !isAble(ks) || !isActive(this.state, ks) || this.state.end !== null) continue;
+      const combo = ownedCombo(ks, arm.comboId);
+      if (!combo) continue;
+      const who = this.port.who(ks);
+      const cost = (comboFullCost(this.port.registry, ks, combo, this.port.data) ?? 0) + this.surchargeOf(ks);
+      if (!this.port.effects.canAct(ks) || cost > ks.k.stamina) {
+        this.port.emit({ kind: 'comboStopped', who, comboId: arm.comboId });
+        return true;
+      }
+      this.port.emit({ kind: 'combo', who, comboId: arm.comboId });
+      this.resolveCombo(ks, combo, cost, arm.target);
+      return true;
+    }
+    return false;
   }
 
   /** A reactive combo fires on its trigger, aimed at the Kindrel that set it off. */
