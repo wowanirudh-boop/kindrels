@@ -93,6 +93,7 @@ function frond(pts: XY[], len: number): Prim[] {
 const nookfern = form({
   id: 'nookfern',
   family,
+  batch: 'P10',
   plan: 'ungulate',
   cls: 's',
   palette,
@@ -175,6 +176,7 @@ const nookfern = form({
 const nookhart = form({
   id: 'nookhart',
   family,
+  batch: 'P10',
   plan: 'ungulate',
   cls: 'm',
   palette,

@@ -87,6 +87,7 @@ const face = (x: number, y: number) => [
 const nettlepuff = form({
   id: 'nettlepuff',
   family,
+  batch: 'P10',
   plan: 'tentacled',
   cls: 's',
   palette,
@@ -155,6 +156,7 @@ const nettlepuff = form({
 const nettlesail = form({
   id: 'nettlesail',
   family,
+  batch: 'P10',
   plan: 'tentacled',
   cls: 'm',
   palette,

@@ -172,6 +172,7 @@ function spider(o: Spider) {
   return form({
     id: o.id,
     family,
+    batch: 'P10',
     plan: 'arachnid',
     cls: o.cls,
     palette: o.pal,

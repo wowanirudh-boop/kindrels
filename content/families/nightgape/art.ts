@@ -39,6 +39,7 @@ const foot = (x: number, y: number): ReturnType<typeof ca>[] => {
 const nightgape = form({
   id: 'nightgape',
   family,
+  batch: 'P10',
   plan: 'round',
   cls: 'm',
   palette,

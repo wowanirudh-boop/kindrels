@@ -50,6 +50,7 @@ function tank(x: number, y: number, s: number, back: number, front: number[], w 
 const nectoad = form({
   id: 'nectoad',
   family,
+  batch: 'P10',
   plan: 'hopper',
   cls: 's',
   palette,
@@ -150,6 +151,7 @@ const nectoad = form({
 const nectopond = form({
   id: 'nectopond',
   family,
+  batch: 'P10',
   plan: 'hopper',
   cls: 'm',
   palette,

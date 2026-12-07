@@ -152,7 +152,9 @@ function tapir(s: TapirSpec) {
     surface: 'matte',
     pieces: [
       px('legsF', 'legFF', 1, hide, ...s.legsF.flatMap((l) => leg(l, false))),
-      px('frondsF', 'tail1', 1, { surface: 'metal' }, ...s.frondsF.flatMap((f) => frond(f, false))),
+      ...(s.frondsF.length
+        ? [px('frondsF', 'tail1', 1, { surface: 'metal' }, ...s.frondsF.flatMap((f) => frond(f, false)))]
+        : []),
       pc('tail', 'tail1', 2, ca('base', ...s.tail)),
       px(
         'body',

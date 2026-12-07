@@ -89,6 +89,7 @@ const antenna = (pts: XY[], seams = true): Prim[] =>
 const obsipede = form({
   id: 'obsipede',
   family,
+  batch: 'P10',
   plan: 'myriapod',
   cls: 'm',
   palette,

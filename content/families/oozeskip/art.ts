@@ -101,6 +101,7 @@ function fish(o: Fish) {
   return form({
     id: o.id,
     family,
+    batch: 'P10',
     plan: 'pinniped',
     cls: o.cls,
     palette: o.pal,

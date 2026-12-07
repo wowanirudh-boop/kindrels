@@ -61,6 +61,7 @@ function sickle(x: number, y: number, s: number, rot = 0) {
 const oxsickle = form({
   id: 'oxsickle',
   family,
+  batch: 'P10',
   plan: 'mantid',
   cls: 'm',
   palette,
