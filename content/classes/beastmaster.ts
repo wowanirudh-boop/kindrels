@@ -4,7 +4,6 @@
  */
 
 import { defineContent } from '../_lib';
-import type { PendingEffects } from '../calls/pending';
 import { CLASS_PROVENANCE } from './_shared';
 
 export const CLASS = defineContent('class', CLASS_PROVENANCE, [
@@ -13,12 +12,7 @@ export const CLASS = defineContent('class', CLASS_PROVENANCE, [
     name: 'Beastmaster',
     passive: [{ kind: 'extraTier4', count: 1 }],
     enhancedCalls: ['rally', 'recover'],
-    callMods: {},
+    callMods: { rally: [{ kind: 'restoreStamina', amount: 15 }] },
     fieldPerk: 'training facilities give extra mastery progress',
   },
 ]);
-
-/** Effects waiting for registered kinds (see `content/calls/pending.ts`). */
-export const PENDING_EFFECTS: PendingEffects = {
-  callMods: { rally: [{ kind: 'restoreStamina', amount: 15 }] },
-};

@@ -4,22 +4,15 @@
  */
 
 import { defineContent } from '../_lib';
-import type { PendingEffects } from '../calls/pending';
 import { CLASS_PROVENANCE } from './_shared';
 
 export const CLASS = defineContent('class', CLASS_PROVENANCE, [
   {
     id: 'warden',
     name: 'Warden',
-    passive: [{ kind: 'effect', effects: [] }],
+    passive: [{ kind: 'effect', effects: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -5 }] }],
     enhancedCalls: ['brace', 'rally'],
-    callMods: {},
+    callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
     fieldPerk: 'the party takes no field-hazard damage',
   },
 ]);
-
-/** Effects waiting for registered kinds (see `content/calls/pending.ts`). */
-export const PENDING_EFFECTS: PendingEffects = {
-  effects: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -5 }],
-  callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
-};
