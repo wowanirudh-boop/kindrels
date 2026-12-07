@@ -6,7 +6,6 @@ import {
   form,
   jointLeg,
   lf,
-  lw,
   motion,
   pa,
   pc,
@@ -116,7 +115,7 @@ const obsipede = form({
         [42, -190],
       ], false),
     ),
-    px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(6)),
+    px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(5)),
     px('plates', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.22 } }, ...plates(7)),
     pc(
       'legs',
@@ -133,7 +132,6 @@ const obsipede = form({
       ca('base', 52, -100, 64, -114, 18, 16),
       pa('accent', 'M50 -130C70 -144 108 -140 120 -120C124 -110 118 -98 106 -96L62 -98C48 -102 42 -120 50 -130Z'),
       sub(pa('base', 'M54 -124C72 -136 104 -132 114 -118C116 -110 112 -104 104 -103L64 -104C54 -106 50 -118 54 -124Z'), 0.5),
-      lw('M66 -122Q88 -128 106 -120', 0.6),
       ...antenna([
         [94, -128],
         [86, -158],
