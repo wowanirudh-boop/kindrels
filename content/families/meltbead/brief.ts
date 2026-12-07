@@ -3,12 +3,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('meltbead'),
-  version: 1,
+  version: 2,
   concept:
-    'A tortoise beetle whose clear glassy shield has fused into a lantern dome around a living ember; it trundles along the caldera lava tubes lighting the way and grows into a walking glass lantern.',
+    'A golden tortoise beetle of the caldera lava tubes: a gold domed back inside a clear flat glass rim, its body glowing ember-hot through the shell; it grows from a round bead into a broad skirt clamped to hot stone, then lifts its wing cases and spreads red-hot hindwings to fly.',
   inspiration: [
     'tortoise beetles: leaf beetles with a clear, glass-like shield rim around a golden body',
-    'hand lanterns and glass-blowing: a molten gob of glass around a glowing core',
+    'glass-blowing: a molten gob of gold glass with a red-hot core showing through',
     'the caldera lava tubes of the Canopy Ruins and the ruin-builders’ lamp niches',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
@@ -18,22 +18,23 @@ export const brief: FamilyBrief = {
     'lamp niches in the step-pyramid',
   ],
   plan: 'shelled',
-  motion: 'breathe idle (the ember swells and dims); slam attack, dropping the dome',
+  motion:
+    'breathe idle (the ember glow swells and dims); slam attack, dropping the skirt; Meltlantern bobs and pounces on open wings',
   typeLogic:
-    'Bug: a six-legged leaf beetle with clubbed antennae, jointed legs and a shield. Fire: the shield holds a living ember that heats the glass; the final form vents heat through a crown.',
+    'Bug: a six-legged leaf beetle with clubbed antennae, jointed legs, a seamed pair of elytra and a clear shield rim. Fire: its body runs ember-hot, glowing red through the gold back; the final form spreads red-hot hindwings.',
   palette: { base: '#F2B230', second: '#FFF1CF', accent: '#E8552A', extra: '#6A3A22' },
   typeCueSlot: 'accent',
   shapeCues: {
-    bug: 'six jointed gold legs with dark tarsal hooks, clubbed segmented antennae, a beetle head with mandibles tucked under a shield rim',
-    fire: 'an orange-red flame core with a pale hot heart glowing inside the glass dome; a vented crown on the final form',
+    bug: 'six jointed gold legs with dark tarsal hooks, elbowed antennae with dark clubs, a beetle head with mandibles under the shield front, the elytral seam',
+    fire: 'an ember-red underglow and ember patches showing through the gold elytra; red-hot hindwings on the final form',
   },
-  hook: 'a clear glass dome with a glowing ember inside it',
+  hook: 'a gold beetle back inside a clear flat glass rim, glowing ember-red from within',
   anchors: [
-    'molten-gold body and head under a pale glass dome',
-    'the ember flame inside the dome',
+    'a molten-gold elytral dome with a fine seam, inside a pale clear glass rim with dark spots',
+    'the ember-red glow along the lower edge of the gold back',
     'gold jointed legs and elbowed antennae with dark clubbed tips',
   ],
-  eyes: 'small round bead eyes on a gold head that peeks out under the front of the dome',
+  eyes: 'round bead eyes on a gold head that peeks out under the front of the shield rim',
   stages: [
     {
       formId: formId('meltbead'),
@@ -42,7 +43,7 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['bug', 'fire'],
-      change: 'base: a round bead of a beetle, a small ember inside a near-spherical glass dome',
+      change: 'base: a tall round bead of a beetle on six legs, a narrow clear rim, antennae held forward',
       anatomy: ['shell', 'legs'],
     },
     {
@@ -53,7 +54,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug', 'fire'],
-      change: 'the dome widens and grows a flat glass flange rim with dark spots',
+      change:
+        'clamped down: the shield widens into a broad flat glass skirt pressed to the stone, legs hidden but for the claws, antennae raised',
       anatomy: ['shell', 'legs'],
     },
     {
@@ -64,16 +66,18 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'fire'],
-      change: 'a tall glass dome holding a three-tongued flame, capped by a vented crown plate',
-      anatomy: ['shell', 'legs'],
+      change:
+        'take-off: stands tall, lifts its clear-rimmed elytra open and spreads red-hot hindwings; the glowing banded abdomen shows',
+      anatomy: ['shell', 'legs', 'wings'],
     },
   ],
   lookAlikeWatch: [
     'Roster: the pilot Nutgrub line (green beetles with seeds); Meltbead is gold under clear glass, with no seed or leaf.',
-    'Not a turtle: no scutes, no tortoise head or stumpy feet; six thin jointed legs and two clubbed antennae always show.',
-    'Archetypes avoided: a fire moth with fuzzy wings; a fuzzy orange fire larva; a candle or lamp object with a face (the head, legs and antennae are anatomy).',
+    'Not a turtle: no scutes, no tortoise head or stumpy feet; jointed legs or claws and two clubbed antennae always show.',
+    'Archetypes avoided: a spotted round beetle with black spots on red (the spots here are ember patches on gold inside a clear rim); a fire moth with fuzzy wings; a fuzzy orange fire larva; a lamp or dome object with a flame inside (no drawn flame, no cap).',
   ],
-  nameNotes: 'Melt (molten glass) + bead, dome, lantern: the glass grows from a bead to a lantern.',
+  nameNotes:
+    'Melt (molten glass) + bead, dome, lantern: a round bead, a broad dome skirt, and a beetle that glows like a lantern when it opens its wings.',
   alternates: ['Glazbug', 'Emberglass', 'Lumbeetle'],
   lore: 'Walkway towns leave a pot of warm ash at the lava-tube mouths; a Meltlantern that stops by lights the path home.',
 };
