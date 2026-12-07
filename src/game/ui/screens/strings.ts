@@ -2,6 +2,7 @@
  * The screens' English strings (ui-ux §3.8: British spelling, sentence case, named parameters,
  * no concatenation). `st` reads this table first, then the kit's (types, stats, kit labels).
  */
+import { ECONOMY_STRINGS } from '../../economy/strings';
 import { EN, formatEntry, type StringId, type StringTable } from '../strings';
 
 export const SCREENS_EN = {
@@ -318,7 +319,6 @@ export const SCREENS_EN = {
   'bag.orbHint': 'Used in a wild battle',
   'bag.noUse': 'Not used from the bag',
   'bag.money': 'Money',
-  'bag.moneyPending': 'Shown here once the economy is in the game.',
 
   // Options
   'options.title': 'Options',
@@ -404,10 +404,11 @@ export const SCREENS_EN = {
   'hud.fixtureObjective': 'Book an expedition at the travel desk.',
 } as const satisfies StringTable;
 
-export type StringKey = keyof typeof SCREENS_EN | StringId;
+export type StringKey = keyof typeof SCREENS_EN | keyof typeof ECONOMY_STRINGS | StringId;
 
 /** A screen string: this table first, then the kit's. */
 export function st(id: StringKey, params?: Readonly<Record<string, string | number>>): string {
-  const entry = (SCREENS_EN as StringTable)[id] ?? (EN as StringTable)[id];
+  const entry =
+    (SCREENS_EN as StringTable)[id] ?? (ECONOMY_STRINGS as StringTable)[id] ?? (EN as StringTable)[id];
   return entry === undefined ? id : formatEntry(entry, params);
 }

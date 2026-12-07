@@ -150,7 +150,11 @@ describe('saves', () => {
     const sys = shellSaveSystem(createMemoryStorage());
     const m = model();
     m.setSettings({ difficulty: 'hard', textScale: 1.5, motion: 'reduced', music: 35 });
-    m.update((s) => ({ ...s, profile: { ...s.profile, name: 'Rowan', primaryClass: 'warden' as never } }));
+    m.update((s) => ({
+      ...s,
+      profile: { ...s.profile, name: 'Rowan', primaryClass: 'warden' as never },
+      wallet: { ...s.wallet, marks: 4321 },
+    }));
     const game = sys.newGame(7);
     writeGame(sys, game, m.state);
     await sys.save(1, game, '2026-12-07T10:00:00.000Z');
@@ -167,6 +171,7 @@ describe('saves', () => {
     expect(back.settings.music).toBe(35);
     expect(back.profile.name).toBe('Rowan');
     expect(back.profile.primaryClass).toBe('warden');
+    expect(back.wallet.marks).toBe(4321);
     expect(back.party.map((k) => k.uid)).toEqual(m.state.party.map((k) => k.uid));
   });
 

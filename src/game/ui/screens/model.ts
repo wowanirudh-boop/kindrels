@@ -4,6 +4,7 @@
  * the state, applies a command's result and tells the screens to redraw. A refused command
  * returns the engine's `LockReason`, which the screens show.
  */
+
 import type { ContentDb } from '../../../contracts/content';
 import type {
   ClassId,
@@ -22,6 +23,7 @@ import { LEVEL_CAP } from '../../../contracts/kindrel';
 import type { PartyPreset } from '../../../contracts/save';
 import type { ChampionshipProgress, TrainerState } from '../../../contracts/trainer';
 import type { LockReason, Result, Settings } from '../../../contracts/ui';
+import { newWallet, type WalletState } from '../../../engine/economy/wallet';
 import {
   type EvoContext,
   eligibleEdges,
@@ -82,6 +84,8 @@ export interface ShellState {
   trainer: TrainerState;
   ctx: ShellContext;
   gameDay: number;
+  /** The wallet (T28's slice); the Bag shows its balance. */
+  wallet: WalletState;
 }
 
 export const DEFAULT_SETTINGS: Settings = Object.freeze({
@@ -445,6 +449,7 @@ export function emptyState(db: ContentDb): ShellState {
     trainer: { ledger: emptyLedger() },
     ctx: { ...DEFAULT_CONTEXT },
     gameDay: 0,
+    wallet: newWallet(),
   };
 }
 

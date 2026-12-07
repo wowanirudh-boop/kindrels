@@ -3,10 +3,12 @@
  * say why (difficulty in battle, saving inside an endurance stage). The Bag shows a labelled slot
  * for money until the economy's view model lands (owner answer M6; track T28).
  */
+
 import type { ItemId, KindrelUid } from '../../../../contracts/ids';
 import type { ItemDef, ItemKind } from '../../../../contracts/item';
 import { DIFFICULTIES } from '../../../../contracts/trainer';
 import type { Settings } from '../../../../contracts/ui';
+import { walletView } from '../../../../engine/economy/view';
 import { teachFromManual, useHealingItem } from '../../../../engine/progression/items';
 import { SECONDARY_CLASS_MIN_RANK } from '../../../../engine/trainers/classes';
 import { trainerRank } from '../../../../engine/trainers/ledger';
@@ -129,11 +131,16 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
       }),
     );
   };
+  const wallet = walletView(ctx.model.state.wallet);
   const money = h(
     'div',
     { class: 'kr-money', dataset: { slot: 'money' }, role: 'note' },
     h('strong', {}, st('bag.money')),
-    h('span', { class: 'kr-muted' }, st('bag.moneyPending')),
+    h(
+      'span',
+      { class: 'kr-money__amount', dataset: { marks: String(wallet.marks) } },
+      st('economy.amount', { count: wallet.marks }),
+    ),
   );
   const el = screen({
     title: st('bag.title'),

@@ -18,6 +18,7 @@ import {
   writeStoredKindrel,
 } from '../../../../engine/progression/kindrel';
 import { createSaveSystem, type SaveGame, type SaveSystem } from '../../../../engine/save';
+import { WALLET_SLICE } from '../../../economy/walletSlice';
 import { TRAINER_SLICE } from '../../../trainer/trainerSlice';
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS, type Presets, type Profile, type ShellState } from '../model';
 
@@ -78,6 +79,7 @@ export const SHELL_SLICES = [
   storageSlice,
   PRESETS_SLICE,
   TRAINER_SLICE,
+  WALLET_SLICE,
 ] as const;
 
 export function shellSaveSystem(storage: SaveStorage): SaveSystem {
@@ -92,6 +94,7 @@ export function writeGame(sys: SaveSystem, game: SaveGame, s: ShellState): void 
   sys.handle(game, PRESETS_SLICE).set(structuredClone(s.presets));
   const trainer: TrainerWithProfile = { ...s.trainer, profile: { ...s.profile } };
   sys.handle(game, TRAINER_SLICE).set(trainer);
+  sys.handle(game, WALLET_SLICE).set(structuredClone(s.wallet));
 }
 
 /** Reads a save game back into shell state (Kindrel records that fail to decode are skipped). */
@@ -113,6 +116,7 @@ export function readGame(sys: SaveSystem, game: SaveGame, db: ContentDb, base: S
   return {
     ...base,
     settings: { ...DEFAULT_SETTINGS, ...sys.handle(game, SETTINGS_SLICE).get() },
+    wallet: sys.handle(game, WALLET_SLICE).get(),
     party: decode(sys.handle(game, PARTY_SLICE).get().kindrels),
     storage: decode(sys.handle(game, storageSlice).get().kindrels),
     presets: sys.handle(game, PRESETS_SLICE).get() as {
