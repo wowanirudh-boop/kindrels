@@ -65,14 +65,16 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number, len: number) =>
   );
 
 /** The body: one tube from the otter tail tip to the neck, with fur-flow lines along the back. */
-const body = (pts: P[], flow: string[], blaze?: Prim) =>
+const body = (pts: P[], flow: string[], sh: number[], hp: number[], blaze?: Prim) =>
   px(
     'body',
     'body',
     3,
-    fur,
+    { ...fur, belly: { fill: 'second', depth: 0.24 } },
     pa('base', tube(pts)),
     ...(blaze ? [mk(blaze)] : []),
+    sub(el('base', sh[0] ?? 0, sh[1] ?? 0, sh[2] ?? 20, sh[3] ?? 20, sh[4] ?? 0), 0.45),
+    sub(el('base', hp[0] ?? 0, hp[1] ?? 0, hp[2] ?? 20, hp[3] ?? 20, hp[4] ?? 0), 0.45),
     ...flow.map((d) => lw(d, 0.6)),
   );
 
@@ -102,7 +104,7 @@ const head = (cx: number, cy: number, r: number) =>
     sub(el('accent', cx + r * 1.32, cy + r * 0.08, Math.max(11, r * 0.22), Math.max(8, r * 0.16)), 0.4),
   );
 
-const flow = (a: string, b: string) => [a, b];
+const flow = (...d: string[]) => d;
 
 const dipotter = form({
   id: 'dipotter',
@@ -112,7 +114,7 @@ const dipotter = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('pawF', 'legFF', 2, ...paw([26, -56], [38, -34], [50, -12], 14, 34)),
+    pc('pawF', 'legFF', 2, ...paw([34, -62], [24, -34], [50, -12], 14, 34)),
     body(
       [
         [-138, -7, 6],
@@ -123,11 +125,13 @@ const dipotter = form({
         [30, -62, 38],
         [50, -86, 30],
       ],
-      flow('M-74 -56Q-36 -80 6 -82', 'M-32 -30Q-12 -22 8 -30'),
+      flow('M-74 -56Q-36 -80 6 -82', 'M-104 -24Q-80 -36 -60 -44', 'M-20 -74Q4 -78 22 -70', 'M-96 -18Q-70 -20 -50 -30'),
+      [30, -72, 26, 20, -30],
+      [-56, -42, 28, 20, -15],
     ),
     hind([-70, -34], [-80, -22], [-92, -11], 11, 36),
     ears(78, -112, 40),
-    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([46, -62], [60, -38], [74, -12], 14, 42)),
+    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([54, -68], [42, -36], [70, -12], 14, 42)),
     head(78, -112, 40),
   ],
   eyes: {
@@ -158,7 +162,7 @@ const diptarn = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('pawF', 'legFF', 2, ...paw([24, -70], [40, -42], [54, -12], 14, 36)),
+    pc('pawF', 'legFF', 2, ...paw([30, -80], [22, -44], [56, -12], 14, 36)),
     body(
       [
         [-164, -7, 6],
@@ -170,12 +174,14 @@ const diptarn = form({
         [56, -116, 30],
         [62, -142, 26],
       ],
-      flow('M-90 -44Q-46 -62 -2 -70', 'M-40 -18Q-20 -12 0 -20'),
+      flow('M-90 -44Q-46 -62 -2 -70', 'M-130 -20Q-110 -28 -92 -36', 'M14 -84Q30 -100 40 -124', 'M-120 -14Q-100 -16 -80 -24'),
+      [36, -90, 26, 22, -55],
+      [-70, -36, 30, 18, -12],
       lf('second', 40, -40, 74, -150, 34, -6),
     ),
     hind([-88, -30], [-98, -20], [-110, -10], 13, 38),
     ears(82, -160, 32),
-    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([44, -82], [66, -48], [80, -12], 15, 44)),
+    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([52, -92], [44, -48], [80, -12], 15, 44)),
     head(82, -160, 32),
   ],
   eyes: {
@@ -206,7 +212,7 @@ const dipmoraine = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('pawF', 'legFF', 2, ...paw([20, -80], [36, -46], [50, -14], 17, 42)),
+    pc('pawF', 'legFF', 2, ...paw([30, -92], [20, -50], [56, -14], 17, 42)),
     body(
       [
         [-162, -8, 7],
@@ -218,7 +224,9 @@ const dipmoraine = form({
         [62, -126, 40],
         [70, -152, 34],
       ],
-      flow('M-80 -70Q-36 -100 10 -104', 'M-30 -22Q-6 -14 18 -24'),
+      flow('M-80 -70Q-36 -100 10 -104', 'M-126 -24Q-104 -36 -84 -46', 'M-40 -98Q-14 -110 10 -112', 'M-118 -16Q-96 -18 -74 -28'),
+      [34, -100, 32, 28, -45],
+      [-64, -48, 36, 24, -12],
     ),
     px(
       'ruff',
@@ -231,7 +239,7 @@ const dipmoraine = form({
     ),
     hind([-86, -40], [-98, -26], [-112, -13], 14, 44),
     ears(88, -180, 36),
-    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([46, -96], [70, -58], [86, -14], 19, 52)),
+    px('paw', 'legFN', 5, { ...fur, role: 'hook' }, ...paw([56, -106], [46, -56], [90, -14], 19, 52)),
     head(88, -180, 36),
   ],
   eyes: {

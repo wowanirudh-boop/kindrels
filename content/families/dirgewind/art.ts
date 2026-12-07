@@ -25,59 +25,55 @@ const plume = { surface: 'fur' } as const;
 type XY = [number, number];
 const r = Math.round;
 const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
-const add = (a: XY, b: XY, k = 1): XY => [a[0] + b[0] * k, a[1] + b[1] * k];
-const rot = (v: XY, deg: number): XY => {
-  const a = (deg * Math.PI) / 180;
-  return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
-};
+const mid = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /**
- * A spread soaring wing from the shoulder S, `len` long along `dir` (degrees), `chord` deep: a
- * bowed leading edge, five splayed finger primaries at the hand, a scalloped trailing edge of
- * secondaries back to the root B; coverts as two layered sub-parts; pale wind-torn streamers
- * flowing back from the trailing edge.
+ * A raised soaring wing: a bowed leading edge from the shoulder S over the wrist W to the hand,
+ * splayed finger primaries (tips), a scalloped trailing edge of secondaries back to the root B;
+ * two rows of coverts as layered sub-parts and finger shafts as seams.
  */
-function wing(S: XY, dir: number, len: number, chord: number, B: XY, side: 1 | -1, streams: XY[]) {
-  const u = rot([1, 0], dir);
-  const w = rot(u, 90 * side);
-  const H0 = add(S, u, len * 0.74);
-  const H1 = add(H0, w, chord * 0.7);
-  let d = `M${P(S)}Q${P(add(add(S, u, len * 0.4), w, -10))} ${P(H0)}`;
+function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY) {
+  const t0 = tips[0] as XY;
+  const tn = tips[tips.length - 1] as XY;
+  let d = `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}Q${P(mid(W, t0, 0.5))} ${P(mid(W, t0, 0.8))}`;
   const shafts = [];
-  for (let i = 0; i < 5; i++) {
-    const base = add(H0, [H1[0] - H0[0], H1[1] - H0[1]], i / 5);
-    const next = add(H0, [H1[0] - H0[0], H1[1] - H0[1]], (i + 1) / 5);
-    const tip = add(base, rot(u, side * i * 11), len * (0.34 - i * 0.03));
-    d += `L${P(tip)}L${P(next)}`;
-    if (i < 3) shafts.push(lw(`M${P(add(base, u, -6))}L${P(add(base, rot(u, side * i * 11), len * 0.2))}`, 0.55));
+  for (let i = 0; i < tips.length; i++) {
+    const t = tips[i] as XY;
+    d += `L${P(t)}`;
+    const n = tips[i + 1];
+    if (n) {
+      const notch = mid(mid(t, n, 0.5), c, 0.32);
+      d += `L${P(notch)}`;
+      if (i < 3) shafts.push(lw(`M${P(mid(notch, c, 0.3))}L${P(mid(t, c, 0.12))}`, 0.55));
+    }
   }
+  const e0 = mid(tn, c, 0.25);
+  d += `L${P(e0)}`;
   for (let i = 1; i <= 4; i++) {
-    const a = add(H1, [B[0] - H1[0], B[1] - H1[1]], (i - 0.5) / 4);
-    const b = add(H1, [B[0] - H1[0], B[1] - H1[1]], i / 4);
-    d += `Q${P(add(a, w, 12))} ${P(b)}`;
+    const a = mid(e0, B, (i - 0.5) / 4);
+    d += `Q${P(mid(a, c, -0.18))} ${P(mid(e0, B, i / 4))}`;
   }
-  const c1 = add(add(S, u, len * 0.5), w, chord * 0.34);
-  const c2 = add(add(S, u, len * 0.36), w, chord * 0.62);
+  const k1 = mid(W, c, 0.45);
+  const k2 = mid(mid(W, t0, 0.6), c, 0.35);
   return [
     pa('second', `${d}Z`),
-    sub(pa('second', `M${P(S)}L${P(add(S, u, len * 0.72))}Q${P(add(c1, u, 10))} ${P(c1)}Q${P(add(c1, w, -4))} ${P(add(S, w, chord * 0.4))}Z`), 0.5),
-    sub(pa('second', `M${P(add(c1, u, 8))}Q${P(add(c2, u, 30))} ${P(c2)}L${P(add(S, w, chord * 0.8))}L${P(add(S, w, chord * 0.4))}Z`), 0.45),
+    sub(pa('second', `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}L${P(mid(W, t0, 0.6))}Q${P(mid(k2, c, -0.1))} ${P(k2)}Q${P(mid(k1, B, 0.2))} ${P(k1)}Q${P(mid(k1, S, 0.5))} ${P(mid(S, B, 0.35))}Z`), 0.5),
+    sub(pa('second', `M${P(k1)}Q${P(mid(k2, c, 0.1))} ${P(k2)}L${P(mid(k2, c, 0.45))}Q${P(mid(c, B, 0.3))} ${P(mid(B, S, 0.3))}Z`), 0.45),
     ...shafts,
-    ...streams.map(([t, l], i) => {
-      const o = add(H1, [B[0] - H1[0], B[1] - H1[1]], t);
-      const back: XY = [-1, 0.35 + i * 0.12];
-      return pa(
-        'accent',
-        tube([
-          [o[0], o[1], 7],
-          [o[0] + back[0] * l * 0.35, o[1] + back[1] * l * 0.35 - 8, 6.5],
-          [o[0] + back[0] * l * 0.7, o[1] + back[1] * l * 0.7 + 6, 6.5],
-          [o[0] + back[0] * l, o[1] + back[1] * l - 4, 6],
-        ]),
-      );
-    }),
   ];
 }
+
+/** A pale wind-torn feather streamer flowing back from a trailing edge in an S curve. */
+const streamer = (o: XY, dx: number, dy: number) =>
+  pa(
+    'accent',
+    tube([
+      [o[0], o[1], 7],
+      [o[0] + dx * 0.33, o[1] + dy * 0.33 - 9, 6.5],
+      [o[0] + dx * 0.66, o[1] + dy * 0.66 + 7, 6.5],
+      [o[0] + dx, o[1] + dy - 2, 6],
+    ]),
+  );
 
 const dirgewind = form({
   id: 'dirgewind',
@@ -86,7 +82,14 @@ const dirgewind = form({
   cls: 'xl',
   palette,
   pieces: [
-    px('wingF', 'wingN', 1, plume, ...wing([8, -140], -118, 134, 56, [-22, -132], -1, [[0.3, 46]])),
+    px(
+      'wingF',
+      'wingN',
+      1,
+      plume,
+      ...wing([6, -138], [10, -196], [[-28, -250], [-46, -244], [-60, -234], [-70, -220], [-74, -204]], [-24, -132], [-30, -190]),
+      streamer([-66, -190], -50, 6),
+    ),
     px(
       'tail',
       'tail1',
@@ -123,7 +126,28 @@ const dirgewind = form({
       lw('M10 -114Q20 -106 30 -112', 0.6),
       sub(tuft('base', [52, -136], [64, -116], 3, 22), 0.45),
     ),
-    px('wing', 'wingN', 5, { ...plume, role: 'hook' }, ...wing([26, -126], 150, 166, 62, [-26, -118], 1, [[0.25, 60], [0.55, 54], [0.85, 44]])),
+    px(
+      'wing',
+      'wingN',
+      5,
+      { ...plume, role: 'hook' },
+      ...wing(
+        [22, -124],
+        [-8, -190],
+        [
+          [-96, -234],
+          [-114, -226],
+          [-124, -212],
+          [-128, -196],
+          [-124, -180],
+        ],
+        [-40, -118],
+        [-60, -176],
+      ),
+      streamer([-108, -168], -14, 64),
+      streamer([-86, -150], -22, 62),
+      streamer([-62, -132], -30, 52),
+    ),
     px(
       'head',
       'head',
@@ -153,9 +177,9 @@ const dirgewind = form({
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
   hook: 'vast slate wings spread in a glide, their trailing edges torn into long flowing pale streamers',
   batch: 'p03',
-  k: 0.94,
-  dx: 2,
-  dy: 18,
+  k: 0.96,
+  dx: 4,
+  dy: 10,
 });
 
 export default {
