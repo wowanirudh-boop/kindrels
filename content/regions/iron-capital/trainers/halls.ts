@@ -7,7 +7,8 @@
  *   fighting · 5 Old Quarter, dark tactical · 6 Portwatch, doubles · 7 fire endurance.
  *
  * The bible puts the fire hall in "the Geothermal Field", which has no hall building; the one
- * building left is Timberfall's, whose charcoal kilns carry the theme (logged in DECISIONS.md).
+ * building left is Timberfall's, whose charcoal kilns carry the theme (logged in
+ * `planning/decisions/T24-iron-capital.md`).
  * `region.ts`'s `IRON_CAPITAL_HALLS` is R7's earlier working assignment and is superseded here.
  *
  * Band positions climb with the hall order, above the habitats that lead to each hall; story
