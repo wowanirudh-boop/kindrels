@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   claws,
   el,
@@ -13,7 +14,6 @@ import {
   provenance,
   px,
   sub,
-  tube,
 } from '../../art/plans/kit';
 
 const family = 'avalusk';
@@ -21,15 +21,17 @@ const family = 'avalusk';
 const palette = { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' };
 const R = Math.round;
 
-/** A faceted ice tusk from the gum (x, y) down to the tip, with a facet seam and two growth rings. */
-function tusk(x: number, y: number, tx: number, ty: number, w: number): Prim[] {
-  const mx = x + (tx - x) * 0.55;
-  const my = y + (ty - y) * 0.55;
+/** A thick faceted ice tusk curving slightly forward from the gum (x, y) to the tip, with facet seams and rings. */
+function tusk(x: number, y: number, tx: number, ty: number, w: number, bow = 10): Prim[] {
+  const my = R((y + ty) / 2);
+  const mx = R((x + tx) / 2 + bow);
+  const h = w / 2;
   return [
-    po('accent', x - w / 2, y, x + w / 2, y, R(mx + w * 0.42), R(my), tx, ty, R(mx - w * 0.55), R(my)),
-    lw(`M${x + 1} ${y + 4}L${R(tx - 2)} ${R(ty - 10)}`, 0.6),
-    lw(`M${R(x - w * 0.45)} ${y + 18}L${R(x + w * 0.5)} ${y + 16}`, 0.6),
-    lw(`M${R(mx - w * 0.5)} ${R(my - 6)}L${R(mx + w * 0.4)} ${R(my - 8)}`, 0.6),
+    pa('accent', `M${x - h} ${y}Q${mx - h} ${my} ${tx} ${ty}Q${mx + h + 2} ${my} ${x + h} ${y}Z`),
+    lw(`M${x + 2} ${y + 6}Q${mx + 2} ${my} ${tx - 1} ${ty - 12}`, 0.7),
+    lw(`M${x - h + 1} ${y + 22}L${x + h} ${y + 18}`, 0.6),
+    lw(`M${R(mx - h * 0.8)} ${my}L${R(mx + h * 0.8)} ${my - 4}`, 0.6),
+    lw(`M${R((mx + tx) / 2 - h * 0.5)} ${R((my + ty) / 2)}L${R((mx + tx) / 2 + h * 0.5)} ${R((my + ty) / 2 - 3)}`, 0.6),
   ];
 }
 
@@ -41,32 +43,26 @@ const frost = (x: number, y: number, r: number) => {
   return sub(po('accent', ...p), 0.4);
 };
 
-/** A flipper: a broad leaf with digit seams and small slate nails at the tip. */
-const flipper = (
-  x: number,
-  y: number,
-  tx: number,
-  ty: number,
-  w: number,
-  bend: number,
-  nails: boolean,
-): Prim[] => [
+/** A splayed hind flipper with two digit seams. */
+const hind = (x: number, y: number, tx: number, ty: number, w: number, bend: number): Prim[] => [
   lf('base', x, y, tx, ty, w, bend),
-  lw(`M${R(x + (tx - x) * 0.3)} ${R(y + (ty - y) * 0.3)}L${R(tx - 14)} ${R(ty - 4)}`, 0.6),
-  lw(`M${R(x + (tx - x) * 0.35 - 6)} ${R(y + (ty - y) * 0.35)}L${R(tx - 26)} ${R(ty - 2)}`, 0.6),
-  ...(nails
-    ? claws(
-        'extra',
-        [
-          [tx - 10, ty - 8],
-          [tx - 22, ty - 6],
-        ],
-        11,
-        20,
-        0.2,
-      )
-    : []),
+  lw(`M${R(x + (tx - x) * 0.3)} ${R(y + (ty - y) * 0.3 - 4)}L${R(tx + (x - tx) * 0.12)} ${R(ty + (y - ty) * 0.12 - 5)}`, 0.6),
+  lw(`M${R(x + (tx - x) * 0.3)} ${R(y + (ty - y) * 0.3 + 4)}L${R(tx + (x - tx) * 0.12)} ${R(ty + (y - ty) * 0.12 + 5)}`, 0.6),
 ];
+
+/** A jointed fore flipper: upper arm, elbow, forearm, a broad flipper hand on the ground with seams and claws. */
+function fore(sh: [number, number], el0: [number, number], wr: [number, number], tip: number, r: number, nails: boolean): Prim[] {
+  const out: Prim[] = [
+    ca('base', sh[0], sh[1], el0[0], el0[1], r, r * 0.85),
+    sub(ca('base', el0[0], el0[1], wr[0], wr[1], r * 0.85, r * 0.7), 0.5),
+    sub(ci('base', el0[0], el0[1], R(r * 0.8)), 0.45),
+    sub(pa('base', `M${wr[0] - r * 0.7} ${wr[1]}Q${wr[0] - r} -4 ${wr[0] - 6} -2L${tip} -2Q${tip + 6} -14 ${tip - 10} -18Q${wr[0] + r} ${wr[1] - 4} ${wr[0] + r * 0.7} ${wr[1] - 6}Z`), 0.5),
+    lw(`M${wr[0] + 4} -12L${tip - 14} -8`, 0.6),
+    lw(`M${wr[0]} -6L${tip - 24} -4`, 0.6),
+  ];
+  if (nails) out.push(...claws('extra', [[tip - 8, -10], [tip - 20, -8], [tip - 32, -7]], 11, 10, 0.2));
+  return out;
+}
 
 const avalusk = form({
   id: 'avalusk',
@@ -77,74 +73,60 @@ const avalusk = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...flipper(30, -60, 74, -8, 22, -4, false)),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      ...flipper(-104, -28, -150, -56, 22, 6, false),
-      ...flipper(-102, -22, -150, -6, 22, -6, false),
-    ),
-    pc('tuskF', 'jaw', 3, ...tusk(106, -96, 118, -16, 16)),
+    pc('flipperF', 'legFF', 1, ...fore([22, -96], [30, -56], [34, -26], 76, 16, false)),
+    pc('tail', 'tail1', 2, ...hind(-108, -22, -150, -50, 22, 6), ...hind(-104, -16, -152, -4, 22, -6)),
+    pc('tuskF', 'jaw', 3, ...tusk(124, -112, 126, -14, 18, 8)),
     px(
       'body',
       'body',
       4,
       {
-        belly: { fill: 'second', depth: 0.28 },
-        marking: { kind: 'dapples', fill: 'second', n: 7, size: 0.07, seed: 4, area: [0, 0, 0.7, 0.4] },
+        belly: { fill: 'second', depth: 0.26 },
+        marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.06, seed: 4, area: [0.1, 0, 0.6, 0.35] },
       },
-      pa(
-        'base',
-        tube([
-          [-120, -24, 14],
-          [-96, -34, 28],
-          [-60, -50, 46],
-          [-14, -68, 56],
-          [28, -88, 52],
-          [54, -112, 40],
-        ]),
-      ),
-      lw('M30 -124Q14 -92 26 -50', 0.9),
-      lw('M44 -132Q30 -100 40 -60', 0.8),
-      lw('M-12 -112Q-28 -76 -14 -24', 0.8),
-      lw('M-60 -84Q-72 -60 -62 -22', 0.7),
+      pa('base', 'M-128 -16C-104 -34 -72 -80 -24 -116C6 -138 38 -158 70 -166L96 -108C80 -78 62 -56 36 -40C4 -18 -60 -8 -128 -16Z'),
+      lw('M44 -150Q30 -120 44 -92', 0.9),
+      lw('M58 -156Q44 -124 58 -98', 0.9),
+      lw('M28 -136Q14 -104 26 -74', 0.8),
+      lw('M-40 -96Q-54 -64 -44 -22', 0.7),
     ),
-    pc('flipper', 'legFN', 5, ...flipper(40, -70, 88, -10, 28, -6, true)),
+    pc('flipper', 'legFN', 5, ...fore([48, -100], [60, -54], [62, -24], 116, 18, true)),
     px(
       'head',
       'head',
       6,
       {},
-      ci('base', 70, -128, 36),
-      sub(el('second', 102, -110, 32, 24, -8), 0.5),
-      sub(el('second', 92, -100, 22, 16, -4), 0.45),
-      frost(96, -122, 7),
-      frost(112, -118, 7),
-      frost(104, -106, 6.5),
-      frost(120, -104, 6),
-      lw('M116 -130Q124 -128 124 -120', 0.9),
-      lw('M104 -132Q110 -132 112 -126', 0.8),
-      lw('M58 -102Q66 -96 76 -98', 0.7),
+      el('base', 90, -150, 44, 40, -6),
+      sub(el('base', 86, -176, 32, 12, -8), 0.5),
+      sub(el('second', 112, -142, 28, 18, -4), 0.5),
+      sub(el('second', 104, -122, 24, 20, 0), 0.5),
+      sub(el('second', 128, -124, 20, 18, 0), 0.5),
+      frost(98, -126, 7),
+      frost(112, -118, 6.5),
+      frost(126, -128, 6.5),
+      frost(118, -144, 6.5),
+      lw('M124 -154Q132 -152 134 -146', 0.9),
+      lw('M110 -156Q116 -156 118 -150', 0.8),
+      lw('M64 -128Q72 -118 84 -120', 0.7),
     ),
-    px('tusk', 'jaw', 7, { role: 'hook' }, ...tusk(90, -92, 98, -4, 18)),
+    px('tusk', 'jaw', 7, { role: 'hook' }, ...tusk(106, -110, 112, -6, 24, 12)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [68, -140],
-      [88, -142],
+      [80, -164],
+      [100, -166],
     ],
     size: 22,
     lidFill: 'extra',
   },
-  head: [70, -128],
-  mouth: [110, -96],
-  center: [-20, -64],
+  head: [90, -150],
+  mouth: [116, -112],
+  center: [-10, -80],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'two long faceted tusks of glacier ice reaching to the ground',
-  k: 0.84,
+  hook: 'two thick faceted tusks of glacier ice reaching to the ground',
+  k: 0.83,
   dx: 2,
 });
 
