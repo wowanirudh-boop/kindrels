@@ -248,7 +248,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('noxfuzz', 30, L.forestEast), // poison/bug
-      slot('oastchick', 25, L.forestEast), // fire
+      slot('oasthatch', 25, L.forestEast), // fire
       slot('jinxnip', 20, L.forestEast), // ghost
       slot('zirbud', 20, L.forestEast), // ice/grass
       slot('lampip', 15, L.forestEast), // light
@@ -324,7 +324,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('twigjab', 30, L.ember), // bug/fighting
-      slot('oastchick', 25, L.ember), // fire
+      slot('oasthatch', 25, L.ember), // fire
       slot('gnawchick', 20, L.ember), // normal/poison
       slot('noxfuzz', 15, L.ember), // poison/bug
       slot('outcrag', 10, L.ember), // fighting/rock

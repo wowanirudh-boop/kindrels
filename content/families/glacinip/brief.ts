@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon', 'ice'],
-      change: 'base: a chunky wingless pup with a big horned head, wing buds and three ice facets',
+      change:
+        'base: a chunky wingless pup sitting up on its haunches, tail curled round its feet, with a big horned head, wing buds and three ice facets',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
     },
     {
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['dragon', 'ice'],
-      change: 'the wing buds open into raised membrane wings with a frost edge; longer neck and tail',
+      change:
+        'drops into a low monitor-lizard stalk with the neck stretched level and a longer snout; the wing buds open into half-raised membrane wings with a frost edge',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
     {
@@ -60,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dragon', 'ice'],
-      change: 'a big drake with the neck reared high, wings spread wide and five facets up to the neck',
+      change:
+        'a big drake reared upright on its hind legs with the tail braced behind, forelegs raised, the neck held high, wings spread wide and five facets up to the neck',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],

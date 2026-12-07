@@ -526,5 +526,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mindstomp:
     'A long-legged savanna-edge raptor that stamps its prey; a crest of quill feathers like a scribe’s pens grows behind its head, their tips glowing with ink glyphs.',
   mindquill:
-    'Taller, and the quill crest opens into a full fan of long glyph-tipped quills. Ruin scribes copied the glyphs a Mindquill left in the dust after a hunt; some say the stelae are its notes.',
+    'Taller; pitches forward over a raised stamping kick with its wings mantled, and the quill crest opens into a full fan of long glyph-tipped quills. Ruin scribes copied the glyphs a Mindquill left in the dust after a hunt; some say the stelae are its notes.',
 };

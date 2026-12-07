@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brazflit:
     'A Lantern Market moth: a fuzzy orange moth with feathery antennae whose ribbed abdomen glows like a paper lantern full of embers, and whose wings carry eye-spots like brazier coals.',
-  brazmoth: 'Broad hindwings open below the forewings with their own coal eye-spots.',
+  brazmoth:
+    'It glides level with both wing pairs swept back: broad hindwings open below the forewings with their own coal eye-spots, and the longer lantern abdomen trails behind.',
   brazlantern:
-    'The hindwings grow long flame-tipped tails. The Lantern Market never lights its first lamp until a Brazlantern has circled the barges.',
+    'It hovers upright with the forewings raised in a wide V. The Lantern Market never lights its first lamp until a Brazlantern has circled the barges.',
 };

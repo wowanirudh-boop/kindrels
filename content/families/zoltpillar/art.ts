@@ -1,191 +1,114 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  ln,
-  lw,
-  motion,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, el, form, lf, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zoltpillar';
-/** Acid yellow-green fur, violet body and venom spines, electric yellow sparks, dark plum head and legs. */
-const palette = { base: '#B5C93A', second: '#7A3FA0', accent: '#FFE53B', extra: '#3E2450' };
+/** Amber-gold silky hair, dark umber crest streak, head and legs, electric-yellow tips, violet spines. */
+const palette = {
+  base: '#E3A23C',
+  second: '#4B2A26',
+  accent: '#FFEE55',
+  extra: '#8C46C0',
+};
 const rd = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
 
-/** A spark: a zigzag bolt with mitred corners, half-width tapering from w0 to w1. */
-function bolt(pts: XY[], w0: number, w1: number): Prim {
-  const left: number[] = [];
-  const right: number[] = [];
+/** A spark snapping off a hair tip: a short zigzag with mitred corners, tapering from w0 to w1. */
+function zig(pts: XY[], w0: number, w1: number): Prim {
+  const L: number[] = [];
+  const R: number[] = [];
   const n = pts.length;
-  for (let i = 0; i < n; i++) {
-    const [x, y] = pts[i] as XY;
+  pts.forEach(([x, y], i) => {
     const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
     const [bx, by] = pts[Math.min(n - 1, i + 1)] as XY;
     const l = Math.hypot(bx - ax, by - ay) || 1;
     const w = (w0 + ((w1 - w0) * i) / (n - 1)) / 2;
-    left.push(rd(x - ((by - ay) / l) * w), rd(y + ((bx - ax) / l) * w));
-    right.unshift(rd(y - ((bx - ax) / l) * w));
-    right.unshift(rd(x + ((by - ay) / l) * w));
-  }
-  return po('accent', ...left, ...right);
+    L.push(rd(x - ((by - ay) / l) * w), rd(y + ((bx - ax) / l) * w));
+    R.unshift(rd(x + ((by - ay) / l) * w), rd(y - ((bx - ax) / l) * w));
+  });
+  return sub(po('accent', ...L, ...R), 0.4);
 }
 
-/** A stubby proleg with a dark sole, gripping the ground. */
-const proleg = (x: number, fill: 'second' | 'extra'): Prim[] => [
-  ca(fill, x, -22, x - 2, -7, 8, 7),
-  sub(el('extra', x - 2, -5, 10, 5), 0.45),
-];
+/** A crest lock: a long swept hair lock with a dark core streak and an electric-yellow tip. */
+function lock(b: XY, t: XY, s: number): Prim[] {
+  const at = (f: number): XY => [rd(b[0] + (t[0] - b[0]) * f), rd(b[1] + (t[1] - b[1]) * f)];
+  return [
+    sub(lf('base', b[0], b[1], t[0], t[1], s, -3), 0.45),
+    sub(lf('second', ...at(0.12), ...at(0.84), rd(s * 0.36), -2), 0.4),
+    sub(tuft('accent', at(0.7), at(1.08), 3, rd(s * 0.5)), 0.4),
+  ];
+}
 
-/** A jointed true leg under the head: two segments and a hooked tip. */
-const trueLeg = (x: number, y: number): Prim[] => [
-  ca('extra', x, y, x + 6, y + 12, 6, 5.5),
-  sub(ca('extra', x + 6, y + 12, x + 12, y + 20, 5.5, 5), 0.45),
-];
-
-/** The underbody: a violet segmented tube with seams between the rings. */
-const bodyPts: [number, number, number][] = [
-  [-100, -22, 14],
-  [-62, -25, 18],
-  [-24, -28, 20],
-  [12, -36, 20],
-  [40, -52, 18],
-  [56, -66, 16],
-];
-
-/** A venom spine: a violet point with a bulb at its base, poking out through the coat. */
-const spine = (x: number, y: number, tx: number, ty: number): Prim[] => [
-  sub(lf('second', x, y, tx, ty, 13, 0), 0.45),
-  sub(ci('second', x, y, 6), 0.45),
-];
+/** A stubby dark proleg peeking under the fringe. */
+const proleg = (x: number) => ca('second', x, -20, x - 3, -6, 7, 6.5);
 
 const zoltpillar = form({
   id: 'zoltpillar',
   family,
-  batch: 'p16',
+  batch: 'T23d',
   plan: 'myriapod',
   cls: 's',
   palette,
   pieces: [
+    px('legsF', 'legBF', 1, { surface: 'matte' }, proleg(-52), proleg(-16), proleg(20)),
     px(
-      'legsF',
-      'legBF',
-      1,
-      { surface: 'matte' },
-      ...proleg(-74, 'extra'),
-      ...proleg(-40, 'extra'),
-      ...proleg(-6, 'extra'),
-      ...trueLeg(54, -52),
-    ),
-    px(
-      'body',
-      'body',
+      'tailTuft',
+      'tail1',
       2,
-      { surface: 'glossy' },
-      pa('second', tube(bodyPts)),
-      lw('M-80 -38L-80 -10', 0.6),
-      lw('M-44 -42L-44 -10', 0.6),
-      lw('M-6 -46L-6 -12', 0.6),
-      lw('M26 -58L32 -26', 0.6),
-    ),
-    px(
-      'legs',
-      'legFN',
-      3,
-      { surface: 'matte' },
-      ...proleg(-60, 'second'),
-      ...proleg(-26, 'second'),
-      ...proleg(8, 'second'),
+      { surface: 'fur' },
+      tuft('base', [-80, -64], [-128, -98], 4, 36),
+      sub(tuft('second', [-90, -76], [-124, -98], 3, 16), 0.4),
     ),
     px(
       'coat',
       'body',
-      4,
+      3,
       { surface: 'fur' },
+      // The silky teardrop: a high round dome over the head, tapering back into the tail.
       pa(
         'base',
-        'M-110 -24C-116 -58 -84 -84 -44 -88C-6 -92 24 -100 46 -108C62 -112 72 -104 70 -90C66 -80 56 -72 46 -62C30 -48 -40 -36 -110 -24Z',
+        'M78 -14C98 -46 92 -100 50 -122C14 -140 -36 -124 -66 -100C-84 -86 -98 -78 -108 -74C-100 -56 -92 -36 -82 -22Q-72 -6 -58 -14Q-44 -2 -30 -12Q-14 -2 2 -12Q18 -2 34 -12Q50 -2 64 -12Q72 -6 78 -14Z',
       ),
-      sub(tuft('base', [-86, -34], [-98, -14], 3, 26), 0.45),
-      sub(tuft('base', [-50, -36], [-58, -16], 3, 26), 0.45),
-      sub(tuft('base', [-14, -40], [-20, -20], 3, 26), 0.45),
-      sub(tuft('base', [22, -50], [12, -30], 3, 22), 0.45),
-      lw('M-84 -66Q-66 -60 -56 -46', 0.6),
-      lw('M-40 -76Q-20 -68 -12 -52', 0.6),
-      lw('M4 -84Q24 -78 30 -62', 0.6),
+      // The dark crest streak along the ridge.
+      sub(lf('second', 70, -94, -96, -82, 24, 16), 0.45),
+      lw('M66 -74Q40 -64 22 -36', 0.7),
+      lw('M34 -84Q2 -76 -14 -44', 0.7),
+      lw('M0 -86Q-34 -76 -50 -46', 0.7),
+      lw('M-36 -84Q-66 -74 -78 -48', 0.7),
+      lw('M74 -44Q56 -32 50 -18', 0.6),
     ),
     px(
       'spines',
       'body',
-      5,
+      4,
       { surface: 'glossy', role: 'feature' },
-      ...spine(-70, -80, -104, -102),
-      ...spine(-28, -86, -62, -112),
-      ...spine(12, -94, -20, -122),
+      lf('extra', -74, -50, -120, -50, 12, 2),
+      lf('extra', -66, -30, -110, -18, 12, 2),
     ),
-    px('tailTuft', 'tail1', 1, { surface: 'fur' }, tuft('base', [-98, -40], [-120, -80], 4, 34)),
     px(
       'head',
       'head',
-      6,
+      5,
       { surface: 'glossy' },
-      ...trueLeg(60, -62),
-      el('extra', 80, -78, 24, 22, 20),
-      sub(el('extra', 96, -62, 11, 9, 30), 0.45),
-      ln('M90 -54L104 -60'),
+      ca('second', 70, -18, 80, -7, 6, 5.5),
+      el('second', 84, -30, 22, 20, 10),
+      sub(el('second', 98, -16, 9, 8, 30), 0.45),
     ),
     px(
       'crest',
       'crest',
-      7,
-      { surface: 'fur' },
-      tuft('base', [30, -104], [2, -146], 3, 28),
-      tuft('base', [-8, -92], [-40, -140], 3, 32),
-      tuft('base', [-48, -86], [-82, -128], 3, 30),
-    ),
-    px(
-      'sparks',
-      'crest',
-      8,
-      { surface: 'gel', role: 'hook' },
-      bolt(
+      6,
+      { surface: 'fur', role: 'hook' },
+      ...lock([-30, -110], [-118, -126], 30),
+      ...lock([8, -120], [-82, -150], 34),
+      ...lock([48, -108], [-40, -160], 36),
+      zig(
         [
-          [4, -142],
-          [-2, -160],
-          [8, -164],
-          [0, -184],
+          [-44, -158],
+          [-58, -170],
+          [-48, -178],
+          [-64, -194],
         ],
-        13,
-        10,
-      ),
-      bolt(
-        [
-          [-38, -136],
-          [-46, -156],
-          [-36, -160],
-          [-46, -182],
-        ],
-        14,
-        10,
-      ),
-      bolt(
-        [
-          [-80, -124],
-          [-90, -140],
-          [-82, -146],
-          [-94, -164],
-        ],
-        13,
+        12,
         10,
       ),
     ),
@@ -193,22 +116,22 @@ const zoltpillar = form({
   eyes: {
     style: 'bead',
     at: [
-      [80, -86],
-      [96, -80],
+      [82, -38],
+      [96, -32],
     ],
     size: 18,
-    iris: 'second',
+    iris: 'accent',
   },
-  head: [80, -78],
-  mouth: [98, -58],
-  center: [-14, -50],
+  head: [84, -30],
+  mouth: [100, -14],
+  center: [-10, -60],
   motion: motion('slither', 'strike', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a swept crest of acid-green hair whose tips crackle into yellow zigzag sparks',
-  dx: 8,
+  hook: 'a teardrop of amber-gold hair swept into a dark crest whose locks crackle with electric-yellow tips',
+  dx: 10,
 });
 
 export default {
-  provenance: provenance('content/families/zoltpillar/brief.ts', 'p16', 2),
+  provenance: provenance('content/families/zoltpillar/brief.ts', 'T23d', 3),
   arts: [zoltpillar],
 } satisfies FormArtModule;

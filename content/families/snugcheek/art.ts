@@ -1,9 +1,10 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
+  claws,
   el,
   form,
-  lf,
   lw,
   mk,
   motion,
@@ -12,87 +13,54 @@ import {
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'snugcheek';
-/** Warm cream fur, cinnamon back, tail and nose pad, wheat-gold grain, a pale belly. */
-const palette = { base: '#EBD6B3', second: '#B5784A', accent: '#E8B347', extra: '#FBF3E4' };
+/** Russet back, a black belly and chest, white cheek and flank blazes and feet, pink nose and ears. */
+const palette = { base: '#C25A2C', second: '#2B2528', accent: '#E3929A', extra: '#F3EEE6' };
 const fur = { surface: 'fur' } as const;
 const r = Math.round;
 type XY = [number, number];
 
-/** A small rounded ear with a cinnamon inner ear. */
-const ear = (cx: number, cy: number, rx: number, ry: number, rot: number) => [
-  el('base', cx, cy, rx, ry, rot),
-  mk(el('second', cx + 2, cy + 2, rx * 0.6, ry * 0.6, rot)),
+/** A small round ear: russet rim, pink inner ear. */
+const ear = (c: XY, rad: number): Prim[] => [
+  ci('base', c[0], c[1], rad),
+  mk(ci('accent', c[0] + 2, c[1] + 3, r(rad * 0.6))),
 ];
 
-/** Grain kernels: plump gold grains, each pointing `a` degrees. */
-const kernels = (pts: [number, number, number][]) =>
-  pts.map(([x, y, a]) =>
-    sub(
-      lf(
-        'accent',
-        x,
-        y,
-        r(x + Math.cos((a * Math.PI) / 180) * 22),
-        r(y + Math.sin((a * Math.PI) / 180) * 22),
-        14,
-        2,
-      ),
-      0.4,
-    ),
-  );
+/** A hind foot: a white sole with three toe seams. */
+const foot = (x: number, w: number, h = 11): Prim[] => [
+  sub(el('extra', x, -h, w, h), 0.5),
+  lw(`M${x + w - 6} ${-h * 1.6}L${x + w - 5} -2`, 0.6),
+  lw(`M${x + w - 15} ${-h * 1.8}L${x + w - 14} -2`, 0.6),
+];
 
-/** A taut cheek pouch: the pouch, its seam to the face, two stretch lines and kernels at the lip. */
-const pouch = (
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-  rot: number,
-  grain: [number, number, number][],
-) => [
-  el('base', cx, cy, rx, ry, rot),
+/** A white forepaw (palm and wrist) with dark digging claws pointing `ang` degrees. */
+const forepaw = (x: number, y: number, s: number, ang: number): Prim[] => {
+  const a = (ang * Math.PI) / 180;
+  const at = (k: number, off: number): XY => [
+    r(x + Math.cos(a) * s * k - Math.sin(a) * off),
+    r(y + Math.sin(a) * s * k + Math.cos(a) * off),
+  ];
+  return [
+    sub(el('extra', x, y, s, s * 0.8, ang), 0.5),
+    ...claws('second', [at(0.85, -s * 0.5), at(0.95, 0), at(0.85, s * 0.5)], r(s * 0.75), ang, 0.25),
+  ];
+};
+
+/** A puffed white cheek: the blaze, a stretch seam and two whisker lines. */
+const cheek = (cx: number, cy: number, rx: number, ry: number): Prim[] => [
+  el('extra', cx, cy, rx, ry, -8),
   lw(
-    `M${r(cx - rx * 0.75)} ${r(cy - ry * 0.5)}Q${r(cx - rx * 0.2)} ${r(cy - ry * 1.02)} ${r(cx + rx * 0.55)} ${r(cy - ry * 0.8)}`,
-    0.7,
+    `M${r(cx - rx * 0.6)} ${r(cy - ry * 0.62)}Q${r(cx - rx * 0.1)} ${r(cy - ry * 0.95)} ${r(cx + rx * 0.5)} ${r(cy - ry * 0.75)}`,
+    0.6,
   ),
-  lw(
-    `M${r(cx - rx * 0.1)} ${r(cy + ry * 0.2)}Q${r(cx + rx * 0.25)} ${r(cy + ry * 0.05)} ${r(cx + rx * 0.45)} ${r(cy + ry * 0.3)}`,
-    0.5,
-  ),
-  lw(
-    `M${r(cx - rx * 0.3)} ${r(cy + ry * 0.55)}Q${r(cx)} ${r(cy + ry * 0.42)} ${r(cx + rx * 0.2)} ${r(cy + ry * 0.62)}`,
-    0.5,
-  ),
-  ...kernels(grain),
-  tuft('base', [r(cx - rx * 0.5), r(cy + ry * 0.75)], [r(cx - rx * 0.6), r(cy + ry * 1.2)], 3, r(rx * 0.6)),
+  lw(`M${r(cx + rx * 0.45)} ${r(cy - ry * 0.1)}L${r(cx + rx * 1.15)} ${r(cy - ry * 0.35)}`, 0.5),
+  lw(`M${r(cx + rx * 0.45)} ${r(cy + ry * 0.12)}L${r(cx + rx * 1.15)} ${r(cy + ry * 0.12)}`, 0.5),
 ];
 
-/** A forepaw pressed flat: the palm and two finger seams. */
-const paw = (x: number, y: number, rot: number) => [
-  sub(el('base', x, y, 12, 16, rot), 0.5),
-  lw(`M${x + 6} ${y - 9}L${x + 11} ${y - 4}`, 0.5),
-  lw(`M${x + 7} ${y + 2}L${x + 12} ${y + 6}`, 0.5),
-];
-
-/** A hind foot: the sole and three round toes at the front. */
-const foot = (x: number, w: number) => [
-  el('base', x, -11, w, 11),
-  sub(ci('base', x + w - 4, -9, 7), 0.4),
-  sub(ci('base', x + w - 14, -6, 7), 0.4),
-  sub(ci('base', x + w - 24, -5, 6), 0.4),
-];
-
-/** A dense bushy tail along [x, y, r] points with fur tufts on its outer edge. */
-const tail = (pts: [number, number, number][], tufts: [XY, XY, number][]) => [
-  ...tufts.map(([b, t, sp]) => tuft('second', b, t, 3, sp)),
-  sub(pa('second', tube(pts)), 0.5),
-];
-
+/** Stage 1: a low, round field hamster crouched on all fours, one cheek half-stuffed. */
 const snugcheek = form({
   id: 'snugcheek',
   family,
@@ -101,84 +69,64 @@ const snugcheek = form({
   palette,
   surface: 'fur',
   pieces: [
-    px(
-      'tail',
-      'tail1',
-      1,
-      { ...fur, role: 'feature' },
-      ...tail(
-        [
-          [-56, -48, 14],
-          [-94, -84, 19],
-          [-106, -132, 21],
-          [-92, -174, 18],
-          [-66, -192, 13],
-        ],
-        [
-          [[-104, -96], [-132, -104], 34],
-          [[-112, -140], [-138, -152], 34],
-          [[-86, -184], [-102, -208], 30],
-        ],
-      ),
-      lw('M-90 -100Q-100 -136 -84 -166', 0.6),
-    ),
-    pc('earF', 'earF', 2, ...ear(-6, -166, 20, 22, -10)),
-    pc('feetF', 'legBN', 2, el('base', -36, -11, 28, 11)),
+    pc('earF', 'earF', 1, ...ear([10, -168], 18)),
+    pc('feetF', 'legBN', 2, ...foot(-60, 24), ...foot(26, 18, 10)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.2 } },
-      ci('base', 0, -94, 80),
-      mk(
-        pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z'),
-      ),
-      sub(tuft('base', [-60, -40], [-74, -24], 3, 30), 0.45),
-      sub(tuft('base', [-70, -130], [-88, -138], 3, 28), 0.45),
+      { ...fur, role: 'hook', belly: { fill: 'second', depth: 0.32 } },
+      el('base', -12, -78, 92, 70, -4),
+      mk(el('extra', -58, -92, 20, 15, -24)),
+      mk(el('extra', -14, -60, 18, 13, -10)),
+      sub(tuft('base', [-100, -64], [-114, -58], 3, 24), 0.45),
     ),
-    pc('feet', 'legBN', 4, ...foot(28, 30)),
-    pc('ear', 'earN', 5, ...ear(28, -164, 20, 22, 20)),
+    pc('feet', 'legBN', 4, ...foot(-28, 26)),
     px(
-      'cheek',
       'head',
-      6,
-      { ...fur, role: 'hook' },
-      ...pouch(64, -74, 56, 48, 8, [
-        [104, -98, 20],
-        [98, -92, 60],
-        [108, -90, -10],
-      ]),
+      'head',
+      5,
+      fur,
+      ci('base', 58, -112, 50),
+      mk(el('second', 66, -62, 40, 22, -8)),
+      sub(tuft('base', [18, -140], [6, -160], 3, 26), 0.45),
     ),
+    px('cheek', 'head', 6, { ...fur, role: 'feature' }, ...cheek(76, -92, 38, 30)),
     px(
       'face',
       'head',
       7,
       fur,
-      sub(el('base', 90, -114, 22, 17, 6), 0.5),
-      sub(el('second', 106, -116, 9, 8), 0.4),
-      lw('M104 -104Q98 -100 92 -103', 0.6),
+      sub(el('extra', 104, -110, 16, 13, 6), 0.5),
+      sub(el('accent', 116, -114, 7, 6), 0.4),
+      lw('M114 -102Q110 -98 104 -100', 0.6),
     ),
-    pc('paws', 'legFN', 8, ...paw(108, -64, -20), ...paw(100, -38, -10)),
+    pc('ear', 'earN', 8, ...ear([46, -164], 19)),
+    pc('paws', 'legFN', 9, ...forepaw(58, -16, 13, 10), ...forepaw(96, -16, 13, 10)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [38, -122],
-      [70, -120],
+      [70, -126],
+      [96, -126],
     ],
-    size: 38,
+    size: 30,
   },
-  head: [40, -112],
-  mouth: [100, -100],
-  center: [0, -94],
+  head: [58, -112],
+  mouth: [110, -100],
+  center: [-10, -80],
   motion: motion('bob', 'pounce', 0.5, 0.04),
-  anatomy: ['legs', 'tail', 'jaws', 'hands'],
-  hook: 'a huge taut cheek pouch stuffed with grain, paws pressed to it, on a cream ball of fur',
+  anatomy: ['legs', 'jaws', 'hands'],
+  hook: 'a tailless field hamster in three colours: russet back, white cheek and flank blazes, and a black belly',
   batch: 'P13',
-  k: 0.88,
+  k: 0.92,
   dx: 0,
 });
 
+/**
+ * Stage 2 rears straight up on its hind legs in a threat pose: the black chest and belly bared to
+ * the foe, both forepaws raised high with claws spread, both cheeks puffed wide, mouth open.
+ */
 const stashcheek = form({
   id: 'stashcheek',
   family,
@@ -187,90 +135,90 @@ const stashcheek = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear(-14, -206, 20, 22, -10)),
-    pc('cheekF', 'head', 1, el('base', 116, -138, 30, 34, 0)),
-    pc('feetF', 'legBN', 2, el('base', -40, -11, 30, 11)),
+    px('armF', 'legFN', 1, fur, ca('base', -30, -170, -88, -214, 16, 13), ...forepaw(-98, -228, 17, -135)),
+    pc('earF', 'earF', 1, ...ear([-12, -270], 19)),
+    pc('cheekF', 'head', 2, el('extra', -34, -206, 34, 30, 10)),
+    pc('feetF', 'legBN', 2, ...foot(-62, 24, 10)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.3 } },
+      fur,
       pa(
         'base',
-        'M-80 -84C-86 -150 -50 -204 4 -204C56 -204 82 -160 78 -96C76 -40 50 -10 0 -10C-50 -10 -76 -36 -80 -84Z',
+        'M-82 -84C-90 -150 -56 -200 0 -202C56 -202 88 -156 84 -92C82 -40 52 -12 0 -12C-52 -12 -78 -38 -82 -84Z',
       ),
       mk(
-        pa('second', 'M-82 -90C-84 -150 -50 -200 -4 -202C-36 -170 -46 -124 -42 -64C-60 -58 -80 -66 -82 -90Z'),
+        pa(
+          'second',
+          'M-14 -182C22 -190 60 -170 68 -122C76 -72 54 -26 20 -18C-4 -40 -18 -72 -18 -104C-18 -134 -26 -164 -14 -182Z',
+        ),
       ),
-      sub(tuft('base', [-74, -150], [-92, -158], 3, 28), 0.45),
+      mk(el('extra', -62, -126, 14, 24, 6)),
+      mk(el('extra', -60, -70, 11, 16, -4)),
+      sub(tuft('base', [-80, -150], [-98, -158], 3, 26), 0.45),
     ),
-    pc('ear', 'earN', 4, ...ear(24, -206, 20, 22, 20)),
+    pc(
+      'legs',
+      'legBN',
+      4,
+      sub(el('base', -34, -48, 38, 42, -20), 0.5),
+      sub(el('base', 40, -46, 34, 40, 20), 0.5),
+      ...foot(-10, 28, 11),
+      ...foot(62, 24, 10),
+    ),
     px(
-      'cheek',
+      'head',
       'head',
       5,
-      { ...fur, role: 'hook' },
-      ...pouch(66, -112, 62, 54, 6, [
-        [108, -140, 20],
-        [102, -134, 60],
-        [114, -130, -12],
-      ]),
+      fur,
+      ci('base', 16, -226, 48),
+      sub(tuft('base', [-14, -262], [-22, -286], 3, 26), 0.45),
     ),
+    px('cheek', 'head', 6, { ...fur, role: 'feature' }, ...cheek(46, -196, 48, 38)),
     px(
       'face',
       'head',
-      6,
-      fur,
-      sub(el('base', 92, -154, 22, 17, 6), 0.5),
-      sub(el('second', 108, -156, 9, 8), 0.4),
-      lw('M106 -144Q100 -140 94 -143', 0.6),
-    ),
-    px(
-      'tail',
-      'tail1',
       7,
-      { ...fur, role: 'feature' },
-      ...tail(
-        [
-          [-74, -100, 16],
-          [-86, -52, 24],
-          [-50, -28, 25],
-          [10, -26, 24],
-          [58, -32, 20],
-          [80, -54, 15],
-        ],
-        [
-          [[-100, -70], [-106, -94], 30],
-          [[-56, -38], [-80, -40], 30],
-          [[18, -38], [-6, -40], 30],
-          [[84, -62], [94, -84], 24],
-        ],
-      ),
-      lw('M-70 -40Q-30 -30 20 -32', 0.6),
+      fur,
+      sub(el('extra', 66, -224, 15, 13, 6), 0.5),
+      sub(el('accent', 78, -228, 9, 8), 0.4),
+      sub(el('second', 66, -202, 13, 11, 10), 0.4),
+      sub(pa('extra', 'M60 -212L66 -198L72 -212Z'), 0.4),
     ),
-    pc('feet', 'legBN', 8, ...foot(78, 26)),
-    pc('paws', 'legFN', 9, ...paw(118, -110, -20), ...paw(110, -82, -10)),
+    pc('ear', 'earN', 8, ...ear([32, -270], 20)),
+    px(
+      'arm',
+      'legFN',
+      9,
+      { ...fur, role: 'hook' },
+      ca('base', 58, -156, 118, -206, 18, 14),
+      sub(ca('second', 70, -150, 110, -186, 10, 8), 0.4),
+      ...forepaw(128, -218, 19, -45),
+    ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [40, -164],
-      [72, -162],
+      [26, -240],
+      [52, -240],
     ],
-    size: 36,
+    size: 28,
+    lid: 0.2,
+    tilt: 0.3,
   },
-  head: [44, -154],
-  mouth: [102, -142],
-  center: [0, -100],
+  head: [16, -226],
+  mouth: [66, -202],
+  center: [0, -104],
   motion: motion('bob', 'slam', 0.45, 0.035),
-  anatomy: ['legs', 'tail', 'jaws', 'hands'],
-  hook: 'both taut grain-stuffed cheeks bulging past the face, paws pressed to them, the bushy tail wrapped round like a blanket',
+  anatomy: ['legs', 'jaws', 'hands', 'claws'],
+  hook: 'rears up on its hind legs with its black belly bared, forepaws raised high with claws spread and both white cheeks puffed',
   batch: 'P13',
-  k: 0.88,
-  dx: -6,
+  k: 0.72,
+  dx: -8,
 });
 
 export default {
-  provenance: provenance('content/families/snugcheek/brief.ts', 'P13', 2),
+  provenance: provenance('content/families/snugcheek/brief.ts', 'P13', 3),
   arts: [snugcheek, stashcheek],
 } satisfies FormArtModule;

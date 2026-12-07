@@ -5,6 +5,8 @@ import {
   claws,
   el,
   form,
+  hemBand,
+  hollowEyes,
   jointLeg,
   lf,
   lw,
@@ -16,6 +18,7 @@ import {
   px,
   sub,
   tube,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'folihop';
@@ -253,6 +256,10 @@ function adult(o: Adult) {
   const wN = g
     ? skeletonWing([-12, -144], [-118, -196], 70, -6, 2)
     : leafWing('base', [-10, -140], [-128, -136], 70, -10, 3);
+  const eyeAt: [number, number][] = [
+    [21, -211],
+    [53, -213],
+  ];
   return form({
     id: o.id,
     family,
@@ -294,18 +301,12 @@ function adult(o: Adult) {
         'tail1',
         3,
         { belly: { fill: 'second', depth: 0.4 } },
-        g
-          ? pa(
-              'base',
-              tube([
-                [-4, -98, 20],
-                [-40, -98, 22],
-                [-76, -86, 16],
-                [-100, -60, 9],
-                [-112, -30, 5],
-              ]),
-            )
-          : el('base', -50, -88, 58, 25, -14),
+        ...(g
+          ? [
+              wispTrail('base', [0, -132], [-30, -66], 92, { angle: 158, lobes: 3, curl: 0.9 }),
+              hemBand('second', -150, -40, -48, 50, { n: 3, h: 7 }),
+            ]
+          : [el('base', -50, -88, 58, 25, -14)]),
         ...(g ? [] : [sub(lf('base', -36, -72, -66, -50, 22, 2), 0.45)]),
         lw('M-26 -112L-24 -76', 0.6),
         lw('M-56 -108L-60 -72', 0.6),
@@ -347,15 +348,9 @@ function adult(o: Adult) {
       px('head', 'head', 7, { surface: 'glossy' }, ...headTri(36, -200, 0.95)),
       px('arm', 'armN', 8, { role: 'feature' }, ...scythe([30, -164], [92, -182], [80, -140], [98, -132])),
     ],
-    eyes: {
-      style: g ? 'glow' : 'compound',
-      at: [
-        [21, -211],
-        [53, -213],
-      ],
-      size: 22,
-      iris: g ? 'extra' : 'accent',
-    },
+    eyes: g
+      ? hollowEyes({ style: 'glow', at: eyeAt, size: 22 }, 'extra')
+      : { style: 'compound', at: eyeAt, size: 22, iris: 'accent' },
     head: [36, -200],
     mouth: [52, -170],
     center: [-10, -120],

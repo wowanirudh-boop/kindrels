@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/fossipinch/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   fossipinch:
-    'A mountain-stream rock crab whose carapace is a slab of fossil-bearing limestone, with an ammonite spiral set in its back, stone-knuckled claws and stalked eyes.',
+    'A box crab whose high domed carapace is fossil-bearing limestone with an ammonite set in it; it folds its two broad crested claws flat over its face like a shield, and the adult flings them open to threaten.',
   fossiclast:
-    'The carapace becomes a broken boulder with three fossil spirals and lichen flecks. Quarry workers split stones on the terrace and sometimes find a Fossipinch still asleep inside.',
+    'The claws open out from the shield and rise in a threat pose, fingers gaping. Quarry workers split stones on the terrace and sometimes find a Fossipinch still asleep inside.',
 };

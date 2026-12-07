@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sparkflue/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -759,5 +759,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   scorchflue:
     'Rears up in the monitor tripod stance on its hind legs and tail, clawed forelegs raised, neck high and the pouch blown up.',
   smeltflue:
-    'Heavy and hump-shouldered, head lowered to charge on thick bowed legs. Foundry hands leave a flue cracked open at night; a Sparkflue in it keeps the forge banked till dawn.',
+    'Heavy and long-bodied, the chest reared up on straight thick forelegs and the long neck raised so the head is held high, ready to charge. Foundry hands leave a flue cracked open at night; a Sparkflue in it keeps the forge banked till dawn.',
 };

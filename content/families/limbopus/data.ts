@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/limbopus/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   limbopus:
-    'A pale ghost octopus that haunts a drowned church in the fjord; its suckers burn like candle flames and its mantle trails off into a wisp.',
+    'A glass octopus that haunts a drowned church in the fjord: its body is so clear it is nearly invisible, showing only two rod-like eyes and a faint amber gut, and it jets through the cold nave mantle-first with its slender arms streaming behind.',
 };

@@ -40,5 +40,5 @@ Weak spots left: Tarwarden's boxy head and flat mouth slab; Eonsprint's stride r
 
 ## Not done in this share
 
-- Flat or mild lines not reworked within the timebox: Sumpcrawl (comb legs), Speckshell, Sloethorn, Slinkpaw, Sablespin, Snugcheek, Sunpray, Torchkin, Tinsbill, Tenebrit, Threnwhelp, Tumbhare, Tuffcub, Velkit, Woblobe, Whirnymph, Wakefoal, Vigilpod, Whambud, Wynmote, Voidhatch, Wickwing, Wetwader, Vowpetal, Wallowmud, Arcfledge, Elmsprig, Zincoil, Ebbpinch, Zestink, Eeriefoal, Zodiweb, Aerofuzz, Xylonip, Eiderpuff, Zirbud.
+- Flat or mild lines not reworked within the timebox: Sumpcrawl (comb legs), Speckshell, Sloethorn, Slinkpaw, Sablepinch, Snugcheek, Sunpray, Torchkin, Tinsbill, Tenebrit, Threnwhelp, Tumbhare, Tuffcub, Velkit, Woblobe, Whirnymph, Wakefoal, Vigilpod, Whambud, Wynmote, Voidhatch, Wickwing, Wetwader, Vowpetal, Wallowmud, Arcfledge, Elmsprig, Zincoil, Ebbpinch, Zestink, Eeriefoal, Zodiweb, Aerofuzz, Xylonip, Eiderpuff, Zirbud.
 - The blind silhouette, type and franchise quizzes (§3.7) and the per-name web and trademark searches (§3.6) were not run.

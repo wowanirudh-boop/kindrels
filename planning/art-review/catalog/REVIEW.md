@@ -31,7 +31,7 @@ Scale: A at the accepted pilot finish throughout; B mostly at or near the bar wi
 | Batch | Region | Grade | Notes |
 |---|---|---|---|
 | P01 | Tidewater | B+ | Strongest batch. Brazflit moths, Bowreed mantids, Bitternook and Boughkin at the bar. Stage pairs too alike: Bindlebug, Bullfry, Bristlepig, Bloomote. |
-| P02 | shared | B | Good: Cogwhorl, Cymbolt, Clackpip, Cowlspin. Clodskip and Clodfin are almost the same drawing; Conduray plain; Cirrip a ball with a beak. |
+| P02 | shared | B | Good: Cogwhorl, Cymbolt, Clackpip, Cowlwhip. Clodskip and Clodfin are almost the same drawing; Conduray plain; Cirrip a ball with a beak. |
 | P03 | Terrace | B− | Good: Dynaflit, Dartmite, Dashember, Draftkite. Stages barely change in Dipotter, Delfkid, Dimnook, Dukehop. Digbun is a mound with a face. |
 | P04 | shared | B | Good: Firnfinch, Flitglow, Frostbur, Ferrumble. Impkin's six branches are all one macaque recoloured. Fossipinch's legs box the body. |
 | P05 | Starwell | B | Good: Gnashnip, Gaitling, Gazkin, Glintnip, Gillsprig. Gleamole is a yellow blob; Gluedrip a red blob. |
@@ -42,7 +42,7 @@ Scale: A at the accepted pilot finish throughout; B mostly at or near the bar wi
 | P10 | shared | B− | Good: Noxfuzz, Nookfern, Noctkit, Obsipede. Nimbdip's four forms are one kingfisher; Oozeskip repeats Clodskip; Nettlepuff a fish head on a jelly. |
 | P11 | Sky Shelf | B− | Good: Pendusk, Peachflit, Prowlasp, Pyrepray. Poxpuff line a mushroom on legs; Pugrill another mantis-shrimp boxer; Pangroll repeats Ferrumble. |
 | P12 | shared | B− | Good: Rheokit, Rakulit, Riftspin, Ruckspur. Umbersnout the fourth star-nosed mole; Rockpika repeats Digbun; Ulucairn a jelly in a cairn. |
-| P13 | Iron Capital | B− | Good: Sparkflue, Smudgelid, Sablespin, Scaldwade. Shockbarb the fifth mantis-shrimp boxer; Sedgejab repeats Dukehop's boxing hare; Seedgaze a sunflower with a face. |
+| P13 | Iron Capital | B− | Good: Sparkflue, Smudgelid, Sablepinch, Scaldwade. Shockbarb the fifth mantis-shrimp boxer; Sedgejab repeats Dukehop's boxing hare; Seedgaze a sunflower with a face. |
 | P14 | shared | B− | Good: Torchkin, Twigjab, Tizzfly, Thrumbit. Thatchgeck (redrawn cap, still a face under a cap); Tickeen the third meerkat; Tuskpup another walrus. |
 | P15 | First Wilds | B | Good: Velkit, Veerpip, Wickwing, Wardnub, Yonderwing. Yewcurl a plant with a face; Vanacurl the third metal armadillo. |
 | P16 | shared | B | Good: Axomere branches, Exojab, Zincoil, Eonfern. Zoltpillar a mushroom with a face; Asterfist the fifth star-nosed mole; Zastrino another walrus. |
@@ -62,7 +62,7 @@ The batches drew in parallel from region lists, so several animal concepts came 
 | Sail-finned mudskipper | Clodskip (P02), Oozeskip (P10) |
 | Pika | Digbun (P03), Rockpika (P12) |
 | Boxing hare | Dukehop (P03), Sedgejab (P13) |
-| Mushroom with a face | Chandlewisp (P02), Dormorel (P03), Hobcap (P06), Kizzcap (P07), Mushrime (P09), Poxpuff (P11), Thatchgeck (P14), Zoltpillar (P16) |
+| Mushroom with a face | Chimarrow (P02), Dormorel (P03), Hobcap (P06), Kizzcap (P07), Mushrime (P09), Poxpuff (P11), Thatchgeck (P14), Zoltpillar (P16) |
 
 ## Weakest 20 families
 

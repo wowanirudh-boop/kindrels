@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/twigjab/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1006,11 +1006,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twigjab:
-    'A brawling leaf-green mantis whose grasping forelegs end in heavy hammer-heel clubs, held up in a boxer’s guard. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
+    'A brawling stick mantis, a thin bark-brown twig mottled with grey-green lichen that lies stretched along a branch, whose grasping forelegs end in heavy knotted-wood hammer clubs with rust strike faces. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
   twigbrawl:
-    'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
+    'Longer and stretched out like a twig; it rears its fore-body steeply with bigger knotted clubs up in a guard.',
   twigmaul:
-    'A heavy armoured thorax of shingled plates and huge clubs. Canal workers hear a Twigjab before they see it: a sharp crack in the reeds, and a snail shell split clean in two.',
+    'Long and low along the branch with a knotted bark thorax. Canal workers hear a Twigjab before they see it: a sharp crack from a dead branch that was not there yesterday, and a snail shell split clean in two.',
   twigwader:
-    'A canal water-scorpion form: a flat leaf-shaped body, paddle-shaped middle and hind legs, a short segmented two-filament breathing siphon. Canal workers hear a Twigjab before they see it: a sharp crack in the reeds, and a snail shell split clean in two.',
+    'A canal water-scorpion form: a flat muddy bark-brown oval body, paddle-shaped middle and hind legs, a short segmented two-filament breathing siphon. Canal workers hear a Twigjab before they see it: a sharp crack from a dead branch that was not there yesterday, and a snail shell split clean in two.',
 };

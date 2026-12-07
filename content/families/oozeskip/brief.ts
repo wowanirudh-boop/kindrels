@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('oozeskip'),
   version: 2,
   concept:
-    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch sits upright under a crust of yellow crystals venting toxic steam.',
+    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch squats low and wide under a crust of yellow crystals venting toxic steam.',
   inspiration: [
     'capybaras: blunt boxy muzzle, eyes, ears and nostrils set high on the head, barrel body, webbed feet',
     'capybaras swimming with only the top of the head above water, and bulls with a dark snout scent gland',
@@ -85,7 +85,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'poison'],
       change:
-        'sits upright on its haunches like a dog, lichen-grey fur, a crust of yellow sulphur crystals down its back venting curls of violet toxic steam',
+        'braced low and wide on all four legs, bigger and armoured: the same algae-olive fur under a pale mineral crust, a row of big yellow sulphur crystals along its back venting curls of violet toxic steam',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (catalog slot ca-rb-05): reached only in Canopy Ruins when Oozewade levels up while soaking in the sulphur springs near the caldera.',

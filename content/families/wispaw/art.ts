@@ -6,6 +6,8 @@ import {
   earLeaf,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   limb,
   lw,
@@ -19,6 +21,7 @@ import {
   sub,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'wispaw';
@@ -117,6 +120,9 @@ const wispaw = form({
       'body',
       3,
       fur,
+      // Ghost cue: the rump trails off into broad mist lobes under the tail, pale at the hem.
+      wispTrail('base', [-50, -96], [-2, -46], 66, { angle: 132, lobes: 3, curl: 0.8 }),
+      hemBand('second', -140, 40, -52, 60, { n: 3, h: 8 }),
       el('base', -6, -84, 42, 48, -16),
       sub(tuft('base', [-46, -80], [-62, -66], 3, 26), 0.45),
     ),
@@ -148,7 +154,7 @@ const wispaw = form({
     ),
     pc('ear', 'earN', 7, ...earLeaf('base', 'second', [56, -190], [48, -222], 26, 4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'round',
     at: [
       [40, -156],
@@ -156,7 +162,7 @@ const wispaw = form({
     ],
     size: 36,
     iris: 'accent',
-  },
+  }),
   head: [44, -150],
   mouth: [90, -134],
   center: [-6, -92],
@@ -233,6 +239,9 @@ const wispector = form({
       'body',
       3,
       fur,
+      // Ghost cue: below the hips the body trails off into long mist lobes, pale at the hem.
+      wispTrail('base', [-34, -110], [30, -96], 104, { angle: 112, lobes: 3, curl: 0.8 }),
+      hemBand('second', -150, 50, -44, 80, { n: 3, h: 8 }),
       el('base', 0, -158, 36, 68, -6),
       sub(tuft('second', [14, -204], [30, -178], 3, 30), 0.45),
       sub(tuft('base', [-34, -132], [-50, -112], 3, 26), 0.45),
@@ -251,7 +260,7 @@ const wispector = form({
     ),
     pc('ear', 'earN', 7, ...earLeaf('base', 'second', [32, -266], [26, -296], 24, 4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'keen',
     at: [
       [18, -244],
@@ -259,7 +268,7 @@ const wispector = form({
     ],
     size: 24,
     iris: 'accent',
-  },
+  }),
   head: [22, -238],
   mouth: [62, -220],
   center: [0, -158],

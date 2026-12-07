@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['electric'],
-      change: 'grows larger with more arms; the sail rises tall with five lightning ribs',
+      change:
+        'grows larger and rises high, drifting forward: the sail stands tall and wide with five lightning ribs, long tentacles stream back and down, and the front arm reaches ahead',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
   ],

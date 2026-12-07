@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/whambud/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   whambud:
-    'A dome-headed dinosaur of the ancient grassland that settles every argument by head-butting: a small biped with a thick bony dome that grows into a charging bruiser with a spiked, ringed dome.',
+    'A helmeted hornbill of the ancient grassland that settles every argument by ramming: males charge each other in mid-air and crash their solid ivory casques together. A dark chick with a stubby casque nub grows into a great hornbill that dives head-down behind a solid block casque.',
   whamdome:
-    'Grows heavy and charges head-down. Whamdomes butt heads on the grassland at dawn; the sound carries to the fossil cliffs, where the old rings in their domes are read like tree rings.',
+    'Takes wing as a great hornbill in a head-down ramming charge, wings raised high, two very long banded tail feathers streaming behind. Whamdomes ram each other above the grassland at dawn; the crack carries to the fossil cliffs, where shed casques lie among the old bones.',
 };

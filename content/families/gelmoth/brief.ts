@@ -33,7 +33,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['electric', 'ice'],
-      change: 'base: a small fluffy moth, wings raised over its back, spark band on the wing edges',
+      change:
+        'base: a small plump fluffy moth with a big head and stubby plumes, wings held upright over its back, spark band on the wing edges',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -45,7 +46,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'ice'],
       change:
-        'broad wings spread open with hexagonal ice-crystal eyespots; the plumed antennae end in spark tips',
+        'broad wings thrown wide open with hexagonal ice-crystal eyespots and a long trailing hind-wing tail; a white frost collar at the neck; long feathered antennae end in spark tips',
       anatomy: ['wings', 'floating', 'legs'],
     },
   ],

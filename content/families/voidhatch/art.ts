@@ -1,326 +1,253 @@
-import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lw,
-  motion,
-  pc,
-  provenance,
-  px,
-  scaleRows,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { ci, el, form, lw, motion, pa, pc, provenance, px } from '../../art/plans/kit';
 
 const family = 'voidhatch';
-const palette = { base: '#6A3848', second: '#C8A27A', accent: '#F0A830', extra: '#3A1E2A' };
-const shell = { surface: 'chitin' } as const;
-type XY = [number, number];
-type F = 'base' | 'extra';
-const r = (v: number) => Math.round(v);
+/** Dusty rust-umber body, sand bands, egg sac and spiderlings, amber fangs, burrow-dark extra. */
+const palette = { base: '#7E4A30', second: '#DCC08F', accent: '#F0A830', extra: '#2E1E16' };
+const r1 = (v: number) => Math.round(v);
+
+/** Round bumps (riding spiderlings) as one path. */
+const dots = (fill: 'second' | 'base', pts: XY[], r: number): Prim =>
+  pa(
+    fill,
+    pts
+      .map(
+        ([x, y]) =>
+          `M${r1(x - r)} ${r1(y)}Q${r1(x - r)} ${r1(y - r)} ${r1(x)} ${r1(y - r)}Q${r1(x + r)} ${r1(y - r)} ${r1(x + r)} ${r1(y)}Q${r1(x + r)} ${r1(y + r)} ${r1(x)} ${r1(y + r)}Q${r1(x - r)} ${r1(y + r)} ${r1(x - r)} ${r1(y)}Z`,
+      )
+      .join(''),
+  );
+
+/** The wolf spider's back: a sand stripe down the carapace (one marking per piece). */
+const STRIPE = { kind: 'stripes', fill: 'second', n: 1, size: 0.3, angle: 0 } as const;
+/** Abdomen: sand chevrons. */
+const CHEV = { kind: 'stripes', fill: 'second', n: 2, size: 0.16, angle: 70 } as const;
+
+/** The egg sac: a round pale silk ball held at the spinnerets, with seams of silk. */
+function eggSac(x: number, y: number, r: number): Prim[] {
+  return [
+    ci('second', x, y, r),
+    lw(`M${x - r * 0.8} ${y - r * 0.2}Q${x} ${y + r * 0.35} ${x + r * 0.8} ${y - r * 0.25}`, 0.5),
+    lw(`M${x - r * 0.3} ${y - r * 0.9}Q${x + r * 0.15} ${y} ${x - r * 0.15} ${y + r * 0.9}`, 0.5),
+  ];
+}
 
 /**
- * A spider leg through hip, knee, ankle and foot: a thick femur tapering into the tibia and a thin
- * metatarsus (fine seams at the joints), a knee cap and a tarsal hook on near legs.
+ * Legs on a ground ellipse: each leg leaves the hip line at angle `deg` (0 = forward, 90 = towards
+ * the viewer), rises to a knee only `lift` above the hip and drops on a diagonal shin to a foot on
+ * the ellipse (cx, cy, rx, ry), so near feet sit low, far feet high, and no leg stands as a column.
  */
-function leg(p: XY[], t: number, fill: F, near = true): Prim[] {
-  const [h, k, a, f] = p as [XY, XY, XY, XY];
-  const out: Prim[] = [
-    ca(fill, h[0], h[1], k[0], k[1], t, t * 0.82),
-    sub(ca(fill, k[0], k[1], a[0], a[1], t * 0.78, Math.max(6.4, t * 0.6)), 0.45),
-    sub(ca(fill, a[0], a[1], f[0], f[1], Math.max(6.4, t * 0.58), Math.max(6.4, t * 0.48)), 0.45),
-  ];
-  if (near) {
-    out.push(sub(ci(fill, k[0], k[1], t * 0.95), 0.45));
-    const dir = f[0] >= a[0] ? 1 : -1;
-    out.push(...claws('extra', [[f[0], f[1] - t * 0.3]], t * 1.2, dir === 1 ? 10 : 170, dir * 0.25));
-  }
-  return out;
+function fan(
+  hip: XY,
+  spread: number,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  r: number,
+  band?: 'second',
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [r1(cx + rx * Math.cos(a)), r1(cy + ry * Math.sin(a))];
+    const h: XY = [r1(hip[0] + spread * Math.cos(a)), r1(hip[1] + 6 * Math.sin(a))];
+    const k: XY = [r1(h[0] + (f[0] - h[0]) * 0.36), r1(h[1] - lift)];
+    const n: XY = [r1(h[0] + (f[0] - h[0]) * 0.74), r1(k[1] + (f[1] - k[1]) * 0.4)];
+    return aLeg('base', [h, k, n, f], r, band ? { band } : {});
+  });
 }
 
-/** Bristle tufts on the upper femur of a leg (between hip and knee). */
-const hairs = (p: XY[], t: number): Prim => {
-  const [h, k] = p as [XY, XY];
-  const m: XY = [r(h[0] * 0.4 + k[0] * 0.6), r(h[1] * 0.4 + k[1] * 0.6)];
-  return sub(tuft('base', m, [m[0] + (k[1] - h[1]) * 0.25, m[1] - t * 1.6], 3, t * 1.6), 0.45);
-};
-
-interface Spider {
-  abd: [number, number, number, number, number];
-  disc: [number, number, number, number, number];
-  ceph: [number, number, number, number, number];
-  /** Near legs front to back; far legs front to back. */
-  legs: XY[][];
-  far: XY[][];
-  t: number;
-  fang: number;
-  plates?: boolean;
-}
-
-/** A trapdoor spider: dark far legs, a plump abdomen ending in a round lid, carapace, jaws, near legs. */
-function spider(s: Spider): ArtPiece[] {
-  const [ax, ay, arx, ary, aa] = s.abd;
-  const [dx, dy, drx, dry, da] = s.disc;
-  const [cx, cy, crx, cry, ca0] = s.ceph;
-  const rad = (ca0 * Math.PI) / 180;
-  const fx = cx + Math.cos(rad) * crx * 0.92;
-  const fy = cy + Math.sin(rad) * crx * 0.92 + cry * 0.35;
-  const L = s.legs as XY[][];
-  return [
-    pc('legsF', 'legBF', 1, ...s.far.flatMap((p) => leg(p, s.t * 0.62, 'base', false))),
-    px(
-      'abdomen',
-      'body',
-      2,
-      shell,
-      el('base', ax, ay, arx, ary, aa),
-      ...(s.plates
-        ? scaleRows('second', ax + arx * 0.05, ay - ary * 0.1, arx * 0.84, ary * 0.8, 4, 24, { rim: 5 })
-        : [
-            lw(
-              `M${r(ax + arx * 0.6)} ${r(ay - ary * 0.75)}Q${r(ax)} ${r(ay - ary * 0.55)} ${r(ax - arx * 0.75)} ${r(ay - ary * 0.35)}`,
-              0.7,
-            ),
-            lw(
-              `M${r(ax + arx * 0.75)} ${r(ay - ary * 0.2)}Q${r(ax)} ${r(ay)} ${r(ax - arx * 0.8)} ${r(ay + ary * 0.15)}`,
-              0.7,
-            ),
-          ]),
-    ),
-    px(
-      'disc',
-      'tail1',
-      3,
-      {
-        surface: 'stone',
-        role: 'hook',
-        marking: { kind: 'dapples', fill: 'base', n: 4, size: 0.16, seed: 5 },
-      },
-      el('second', dx, dy, drx, dry, da),
-      sub(el('second', dx - drx * 0.15, dy, drx * 0.55, dry * 0.62, da), 0.45),
-      ...[-0.75, -0.3, 0.3, 0.75].map((v) =>
-        lw(
-          `M${r(dx - drx * 0.1)} ${r(dy + dry * v * 0.5)}L${r(dx - drx * 0.3)} ${r(dy + dry * v * 0.95)}`,
-          0.6,
-        ),
-      ),
-    ),
-    pc(
-      'legsB',
-      'legBN',
-      4,
-      ...[L[1], L[2], L[3]].flatMap((p) => leg(p ?? [], s.t, 'base')),
-      hairs(L[3] ?? [], s.t),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      shell,
-      el('base', cx, cy, crx, cry, ca0),
-      sub(el('base', cx + crx * 0.15, cy - cry * 0.8, crx * 0.4, cry * 0.42, ca0), 0.5),
-      lw(
-        `M${r(cx - crx * 0.7)} ${r(cy)}Q${r(cx - crx * 0.1)} ${r(cy - cry * 0.4)} ${r(cx + crx * 0.4)} ${r(cy - cry * 0.15)}`,
-        0.7,
-      ),
-    ),
-    pc('legsN', 'legFN', 6, ...leg(L[0] ?? [], s.t, 'base'), hairs(L[0] ?? [], s.t)),
-    px(
-      'jaws',
-      'jaw',
-      7,
-      { ...shell, role: 'feature' },
-      el('base', fx, fy, crx * 0.4, cry * 0.85, 20),
-      ...claws('extra', [[fx + crx * 0.1, fy + cry * 0.6]], s.fang, 100, -0.4),
-      ...claws(
-        'second',
-        [
-          [fx + crx * 0.3, fy - cry * 0.25],
-          [fx + crx * 0.36, fy + cry * 0.2],
-        ],
-        s.fang * 0.5,
-        -10,
-        0.2,
-      ),
-    ),
-  ];
-}
-
+/* Voidhatch: a low wolf spider, legs spread wide on the ground, its round egg sac held up behind. */
 const voidhatch = form({
   id: 'voidhatch',
   family,
   plan: 'arachnid',
   cls: 's',
+  surface: 'fur',
   palette,
-  surface: 'chitin',
-  pieces: spider({
-    abd: [-40, -92, 50, 46, -14],
-    disc: [-86, -106, 16, 40, -14],
-    ceph: [28, -62, 38, 26, -6],
-    t: 12,
-    fang: 22,
-    legs: [
-      [
-        [50, -48],
-        [92, -100],
-        [108, -56],
-        [110, -8],
-      ],
-      [
-        [32, -50],
-        [58, -92],
-        [80, -48],
-        [86, -8],
-      ],
-      [
-        [14, -48],
-        [-8, -88],
-        [-32, -46],
-        [-40, -8],
-      ],
-      [
-        [4, -50],
-        [-30, -92],
-        [-66, -46],
-        [-82, -8],
-      ],
-    ],
-    far: [
-      [
-        [40, -64],
-        [66, -122],
-        [92, -70],
-        [100, -12],
-      ],
-      [
-        [26, -60],
-        [44, -110],
-        [66, -60],
-        [70, -12],
-      ],
-      [
-        [10, -60],
-        [-18, -108],
-        [-46, -62],
-        [-54, -12],
-      ],
-      [
-        [0, -60],
-        [-40, -112],
-        [-84, -64],
-        [-98, -12],
-      ],
-    ],
-  }),
+  pieces: [
+    pc('legsF', 'legBF', 1, ...fan([22, -58], 18, [10, -36, 96, 36], [-18, -52, -128, -162], 50, 6)),
+    px('sac', 'tail2', 2, { role: 'hook', surface: 'matte' }, ...eggSac(-74, -104, 38)),
+    px('abdomen', 'tail1', 3, { marking: CHEV }, el('base', -30, -72, 42, 31, -26)),
+    px(
+      'body',
+      'body',
+      4,
+      { marking: STRIPE },
+      ...carapace('base', 32, -56, 34, 23, -4),
+      ...fangs('base', 'accent', 60, -44, 1, 18),
+    ),
+    pc('legsN', 'legBN', 5, ...fan([22, -52], 18, [10, -36, 98, 36], [18, 58, 122, 162], 44, 7.4, 'second')),
+  ],
   eyes: {
-    style: 'round',
+    style: 'bead',
     at: [
-      [26, -88],
-      [44, -86],
+      [52, -70],
+      [64, -66],
     ],
     size: 20,
-    iris: 'accent',
   },
-  head: [28, -62],
-  mouth: [70, -40],
-  center: [-24, -72],
-  k: 0.96,
-  dx: 0,
+  head: [58, -64],
+  mouth: [68, -22],
+  center: [-10, -62],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a stout plum trapdoor spider whose plump abdomen ends in a round, flat sand-clay lid of soil and stone',
+  hook: 'a low, wide-legged rust-umber wolf spider holding a round pale egg sac up at its spinnerets',
 });
 
-const voidlidder = form({
-  id: 'voidlidder',
+/* Voidcradle: big, rearing at the rim of its burrow, front legs raised, spiderlings on its back. */
+const BROOD: XY[] = [
+  [-92, -104],
+  [-76, -126],
+  [-54, -138],
+  [-30, -140],
+  [-8, -132],
+  [-60, -96],
+  [-38, -108],
+  [-16, -108],
+  [-86, -74],
+  [-40, -88],
+];
+
+const voidcradle = form({
+  id: 'voidcradle',
   family,
   plan: 'arachnid',
   cls: 'l',
+  surface: 'fur',
   palette,
-  surface: 'chitin',
-  pieces: spider({
-    abd: [-52, -86, 64, 56, -14],
-    disc: [-108, -100, 20, 50, -14],
-    ceph: [32, -96, 46, 30, -24],
-    t: 14,
-    fang: 36,
-    plates: true,
-    legs: [
-      [
-        [64, -100],
-        [96, -176],
-        [132, -166],
-        [144, -128],
-      ],
-      [
-        [38, -90],
-        [80, -140],
-        [112, -70],
-        [120, -8],
-      ],
-      [
-        [14, -80],
-        [-10, -116],
-        [-38, -62],
-        [-50, -8],
-      ],
-      [
-        [2, -78],
-        [-40, -112],
-        [-90, -60],
-        [-110, -8],
-      ],
-    ],
-    far: [
-      [
-        [52, -110],
-        [74, -190],
-        [114, -192],
-        [132, -160],
-      ],
-      [
-        [28, -98],
-        [60, -152],
-        [92, -76],
-        [98, -10],
-      ],
-      [
-        [10, -92],
-        [-20, -128],
-        [-52, -74],
-        [-64, -12],
-      ],
-      [
-        [0, -90],
-        [-44, -128],
-        [-98, -76],
-        [-116, -12],
-      ],
-    ],
-  }),
+  pieces: [
+    pc('burrow', 'tail2', 0, el('extra', -14, -11, 60, 6, 0)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...aLeg(
+        'base',
+        [
+          [50, -118],
+          [74, -176],
+          [104, -208],
+          [112, -194],
+        ],
+        6.4,
+      ),
+      ...aLeg(
+        'base',
+        [
+          [34, -100],
+          [58, -144],
+          [90, -112],
+          [104, -84],
+        ],
+        6.2,
+      ),
+      ...aLeg(
+        'base',
+        [
+          [14, -86],
+          [2, -128],
+          [-22, -90],
+          [-28, -52],
+        ],
+        6,
+      ),
+      ...aLeg(
+        'base',
+        [
+          [4, -82],
+          [-34, -124],
+          [-74, -92],
+          [-88, -52],
+        ],
+        6,
+      ),
+    ),
+    px('abdomen', 'tail1', 2, { marking: CHEV }, el('base', -44, -88, 58, 44, -14)),
+    px(
+      'brood',
+      'crest',
+      3,
+      { role: 'hook' },
+      dots('second', BROOD.slice(0, 5), 12),
+      dots('second', BROOD.slice(5), 11),
+    ),
+    px(
+      'body',
+      'body',
+      4,
+      { marking: STRIPE },
+      ...carapace('base', 32, -112, 40, 28, -32),
+      ...fangs('base', 'accent', 70, -118, 1.15, 22),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      5,
+      ...aLeg(
+        'base',
+        [
+          [6, -76],
+          [-34, -122],
+          [-84, -66],
+          [-106, -6],
+        ],
+        8,
+        { band: 'second' },
+      ),
+      ...aLeg(
+        'base',
+        [
+          [18, -84],
+          [4, -130],
+          [-30, -60],
+          [-42, -6],
+        ],
+        8,
+        { band: 'second' },
+      ),
+      ...aLeg(
+        'base',
+        [
+          [32, -94],
+          [70, -110],
+          [84, -54],
+          [92, -6],
+        ],
+        8,
+        { band: 'second' },
+      ),
+      ...aLeg(
+        'base',
+        [
+          [48, -124],
+          [88, -164],
+          [110, -152],
+          [114, -124],
+        ],
+        8.2,
+        { band: 'second' },
+      ),
+    ),
+  ],
   eyes: {
-    style: 'stern',
+    style: 'bead',
     at: [
-      [30, -128],
-      [50, -136],
+      [46, -136],
+      [60, -132],
     ],
-    size: 24,
-    iris: 'accent',
+    size: 21,
   },
-  head: [32, -96],
-  mouth: [80, -70],
-  center: [-30, -92],
-  k: 0.82,
-  dx: -4,
-  motion: motion('breathe', 'slam', 0.4, 0.02),
-  anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a heavy trapdoor spider rearing its front up, fangs bared, its stone-plated abdomen ending in a broad round lid of soil and stone',
+  head: [54, -130],
+  mouth: [80, -94],
+  center: [-14, -96],
+  motion: motion('breathe', 'pounce', 0.45, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a rearing rust-umber wolf spider at its burrow rim, its back heaped with pale riding spiderlings',
 });
 
 export default {
-  provenance: provenance('content/families/voidhatch/brief.ts', 'p15', 1),
-  arts: [voidhatch, voidlidder],
+  provenance: provenance('content/families/voidhatch/brief.ts', 'T23c', 2),
+  arts: [voidhatch, voidcradle],
 } satisfies FormArtModule;

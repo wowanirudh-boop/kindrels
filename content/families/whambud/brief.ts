@@ -4,33 +4,35 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('whambud'),
-  version: 1,
+  version: 2,
   concept:
-    'A dome-headed dinosaur of the ancient grassland that settles every argument by head-butting: a small biped with a thick bony dome that grows into a charging bruiser with a spiked, ringed dome.',
+    'A helmeted hornbill of the ancient grassland that settles every argument by ramming: males charge each other in mid-air and crash their solid ivory casques together. A dark chick with a stubby casque nub grows into a great hornbill that dives head-down behind a solid block casque.',
   inspiration: [
-    'thick-skulled dome-headed dinosaurs (bony dome and rim knobs)',
-    'rams and musk oxen butting heads in the rut',
-    'boxers and wrestlers squaring up',
+    'helmeted hornbills, whose casque is solid ivory-like keratin and whose males ram each other in flight',
+    'rutting rams and musk oxen crashing heads',
+    'a battering ram and a boxer leading with the head',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds ancient grassland', 'First Wilds fossil cliffs (foot of the cliffs)'],
-  plan: 'theropod',
-  motion: 'Whambud breathes in a bouncy stance and lunges head first; Whamdome breathes low and slams',
+  plan: 'avian',
+  motion:
+    'Whambud bobs on short legs and lunges bill first; Whamdome hovers on raised wings and slams down in a head-first ramming dive',
   typeLogic:
-    'Fighting: it fights with its whole body behind one blow. The shape cue is a big trapezoid stance on strong feet and a battering dome; the colour cue is the warm burnt-orange hide.',
-  palette: { base: '#D2603A', second: '#F2E2C0', accent: '#7E2E22' },
-  typeCueSlot: 'base',
+    'Fighting: it fights with its whole body behind one blow of its casque. The shape cue is the heavy block casque on the bill, aimed like a ram; the colour cue is the bare red throat and the red crown of the casque.',
+  palette: { base: '#3B2F2B', second: '#F2EDE2', accent: '#C9412F', extra: '#E6C48A' },
+  typeCueSlot: 'accent',
   shapeCues: {
     fighting:
-      'a wide stance on big three-toed feet, a heavy bone dome as a battering ram, a squared-up trapezoid body',
+      'a solid squared block casque on a heavy bill, the head driven forward and down in a charge, wings raised for the dive',
   },
-  hook: 'a thick domed skull on a bright-orange biped, its crown bare cream bone with growth rings',
+  hook: 'a solid block casque of polished ivory with a red crown, set on a heavy bill and used as a battering ram',
   anchors: [
-    'burnt-orange hide with dark rust stripes across the back',
-    'a domed skull: orange hide wraps its sides, bare cream bone shows on the crown with growth rings, and skin-covered knobs grow from its rim',
-    'strong legs on long three-toed feet with cream claws, small two-clawed arms',
+    'dark brown-black plumage with a white belly and white wing edges',
+    'a heavy down-curved ivory bill with a casque on top: a stubby nub on the chick, a solid squared block with a red crown on the adult',
+    'a bare, wrinkled red throat',
+    'a white tail with black bands; the adult has two very long central tail feathers',
   ],
-  eyes: 'round and large at stage 1, stern at stage 2; the face sits under the front edge of the dome',
+  eyes: 'round and large on the chick, stern on the adult; set just behind the casque',
   stages: [
     {
       formId: formId('whambud'),
@@ -40,8 +42,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'base: a small upright biped with a big head under a thick domed skull with a cream bone crown and rim knobs, a short tail and small arms',
-      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        'base: a plump dark chick standing on short legs, wings folded, with a heavy ivory bill, a bare stubby casque nub and a bare wrinkled red throat',
+      anatomy: ['beak', 'wings', 'legs', 'tail', 'claws'],
     },
     {
       formId: formId('whamdome'),
@@ -52,17 +54,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'grows heavy and charges head-down; the dome grows growth rings and a crown of bone spikes (the one new feature)',
-      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        'takes wing as a great hornbill in a head-down ramming charge, wings raised high, two very long banded tail feathers streaming behind; the casque grows into a solid block with a red crown (the one new feature)',
+      anatomy: ['beak', 'wings', 'legs', 'tail', 'claws'],
       branchNote: 'Suggested condition: level up after winning battles with physical moves.',
     },
   ],
   lookAlikeWatch: [
-    'Must not read as a blue-grey dome-headed fossil dinosaur with a grey skull cap: orange hide, cream dome, and it stands on two legs with a tail.',
-    'Not a horned ram: the dome is smooth and rounded with knobs and spikes on its rim, never curled horns.',
-    'Archetypes avoided: a round pink head-banger with a helmet; a grey rhino-headed biped with a drill horn.',
+    'Must not read as a head-butting dome-skulled dinosaur: it is a bird with feathers, wings and a bill; the casque is a squared block on the bill, never a rounded skull cap.',
+    'Roster: the other big-billed birds (the pelican line, the lighthouse-beaked puffin line) have pouches or striped beaks; Whamdome is dark with a solid ivory block casque and a long banded tail.',
+    'Archetypes avoided: a round pink head-banger with a helmet; a toucan with a rainbow bill; a woodpecker drilling with its beak.',
   ],
-  nameNotes: 'Wham + bud (a young one); wham + dome. Shared "Wham" prefix.',
-  alternates: ['Thudlet', 'Domebash'],
-  lore: 'Whamdomes butt heads on the grassland at dawn; the sound carries to the fossil cliffs, where the old rings in their domes are read like tree rings.',
+  nameNotes: 'Wham + bud (a young one); wham + dome (the solid casque). Shared "Wham" prefix.',
+  alternates: ['Thudlet', 'Cascrash'],
+  lore: 'Whamdomes ram each other above the grassland at dawn; the crack carries to the fossil cliffs, where shed casques lie among the old bones.',
 };

@@ -3,6 +3,7 @@ import {
   ca,
   el,
   form,
+  hemBand,
   limb,
   lw,
   motion,
@@ -12,6 +13,8 @@ import {
   provenance,
   px,
   rr,
+  spadeClaws,
+  strata,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -161,10 +164,10 @@ function head(x: number, y: number, s: number, nx: number, ny: number): Prim[] {
   ];
 }
 
-const legsPiece = {
-  surface: 'matte',
-  marking: { kind: 'spots', fill: 'base', n: 5, size: 0.12, seed: 4 },
-} as const;
+/** Terra cue: the grey legs are caked to the knee in peat, a jagged crust (replaces lichen spots). */
+const legsPiece = { surface: 'matte' } as const;
+const mud = (x0: number, x1: number, y: number, h: number) =>
+  hemBand('base', x0, x1, y, 40, { n: 8, h, jag: true });
 
 const d1: Dome = { cx: -14, yb: -40, a: 82, b: 68 };
 
@@ -192,6 +195,8 @@ const quagback = form({
       legsPiece,
       ...leg([60, -44], [66, -28], [64, -14], 16, 12),
       ...leg([-40, -44], [-44, -28], [-40, -14], 16, 12),
+      mud(-64, 96, -26, 8),
+      ...spadeClaws('extra', [76, -12], 24, { n: 2, angle: 8 }),
     ),
     px(
       'shell',
@@ -201,6 +206,8 @@ const quagback = form({
       pa('base', `M${at(d1, 1.04, 180)}L${arc(d1, 1.04, 180, 0, 8).join('L')}Z`),
       ...scutes(d1, 0.66, 1.03, 160, 20, 4),
       ...scutes(d1, 0.2, 0.66, 165, 15, 3),
+      // A grey stone stratum laid over the peat scutes (a sub-part, so it reads above their seams).
+      ...strata('second', -88, 60, [-66], 12).map((q) => sub({ ...q, mark: false }, 0.5)),
       ...rim(d1, 7, 20),
     ),
     px(
@@ -289,6 +296,8 @@ const quagbarrow = form({
       legsPiece,
       ...leg([66, -48], [74, -30], [72, -16], 20, 15),
       ...leg([-42, -48], [-48, -30], [-44, -16], 20, 15),
+      mud(-70, 110, -32, 10),
+      ...spadeClaws('extra', [88, -15], 30, { n: 2, angle: 8 }),
     ),
     px(
       'shell',
@@ -299,8 +308,7 @@ const quagbarrow = form({
       lw(`M${arc(d2, 0.86, 150, 40, 5).join('L')}`, 0.8),
       lw(`M${arc(d2, 0.7, 165, 95, 4).join('L')}`, 0.7),
       lw(`M${arc(d2, 0.68, 80, 20, 4).join('L')}`, 0.7),
-      lw(`M${arc(d2, 0.5, 150, 60, 4).join('L')}`, 0.6),
-      lw(`M${arc(d2, 0.36, 120, 30, 3).join('L')}`, 0.6),
+      ...strata('second', -104, 92, [-98, -138], 13, 5),
       ...rim(d2, 7, 22),
       turf(-100, 88, -64, 9),
     ),

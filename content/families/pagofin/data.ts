@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/pagofin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,8 +743,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pagofin:
-    'A seal of the meltwater lakes on the high cold islands: a fluffy pup whose fur frosts into hexagonal ice facets, growing into a walrus-like bull with faceted ice tusks and a frosted mane.',
-  pagofloe: 'A sleek seal with its chest raised.',
+    'A crocodile icefish of the meltwater lakes on the high cold islands: a ghost-white, clear-blooded fish with a flat toothy crocodile snout and huge spiny fan fins whose membranes freeze into hexagonal ice facets.',
+  pagofloe:
+    'A lean, darting hunter stretched out level: the snout grows long and flat with the jaw open on fine teeth, and the fins sweep back.',
   pagorime:
-    'A heavy walrus-like bull: two long faceted ice tusks grow down from a bristled whisker pad, and the neck carries a frosted mane. On the high cold islands, the first ice on a meltwater lake is said to be a Pagorime breathing out in its sleep.',
+    'Big and deep-bodied: both dorsal fins rise into tall sails of hexagonal ice and the pectoral fans spread wide. On the high cold islands, the first ice on a meltwater lake is said to form where a Pagorime raised its sails in the night.',
 };

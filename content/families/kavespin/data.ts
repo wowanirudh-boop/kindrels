@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/kavespin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kavespin:
-    'A sea-cave orb weaver whose glossy abdomen carries pale tide lines; grown old, it hoods its head and hangs on dripping silk.',
+    'A sea-cave spider whose glossy round abdomen carries pale tide lines; it hunts the cave floor with long forelegs reaching ahead, and grown, it hangs head-down from a dripping silk line under the cave roof, legs folded round it like a cage.',
   kavelurk:
-    'Larger and higher-legged; adds a hooded crest over the head, anchored by dripping silk lines. Fishers rowing into sea caves look for its pale tide lines first; where a Kavelurk hangs, the tide never reaches.',
+    'Hangs head-down from a dripping silk line under a dripstone, abdomen up, legs folded down round its body like a cage. Fishers rowing into sea caves look for its pale tide lines first; where a Kavelurk hangs, the tide never reaches.',
 };

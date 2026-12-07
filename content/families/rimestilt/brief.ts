@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ice'],
-      change: 'base: a hunched heron chick with a short S-neck, stubby crest and two frost-tipped plumes',
+      change:
+        'base: a hunched, downy heron chick with its short neck tucked, a stubby crest and two frost-tipped plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -49,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'air'],
       change:
-        'stands tall on long stilts with an extended neck; three swept crescent aigrettes trail from its back',
+        'stalks on long stilts with its neck thrust forward and its bill aimed at the water; three swept crescent aigrettes rise from its back',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

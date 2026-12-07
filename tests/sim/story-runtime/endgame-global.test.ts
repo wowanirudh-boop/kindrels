@@ -6,6 +6,7 @@
  * also played for real, headless, to prove the prepared battle runs and moves no money.
  */
 import { describe, expect, it } from 'vitest';
+import { greedyAgent } from '../../../src/engine/battle/view';
 import {
   CHAMPION_BAND_POS,
   type ChampionshipState,
@@ -18,6 +19,8 @@ import {
   staffRating,
   WORLD_COUNCIL_SIZE,
 } from '../../../src/engine/competition';
+import { createRng } from '../../../src/engine/rng';
+import { BattleDriver } from '../../../src/game/battle/driver';
 import { CHAMPIONSHIP_SLICE } from '../../../src/game/competition';
 import {
   createLateSave,
@@ -29,7 +32,7 @@ import {
 } from '../../../src/game/endgame';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
 import { createMemoryStorage } from '../../../src/platform/storage';
-import { play } from '../slice/helpers';
+import { simulate } from '../slice/helpers';
 
 const SEED = 4242;
 
@@ -62,11 +65,47 @@ describe('the global championship in the game (I7)', () => {
     const prepared = run.prepare();
     expect(prepared.request.kind === 'championship' || prepared.request.kind === 'rival').toBe(true);
     expect(prepared.setup.sides[1].roster.length).toBeGreaterThan(0);
-    const result = play(prepared);
+    // One engine pass (no driver replay): the same battle, a tenth of the time.
+    const result = simulate(prepared);
     const r = run.reportResult(prepared, result);
     expect(g.marks()).toBe(marks0);
     expect(r.after.end === 'won' || r.after.end === 'lost').toBe(true);
     expect(run.state()?.inBattle).toBe(false);
+  });
+
+  it('drives a High Council battle (championship-endurance) through the battle driver, 3 decisions', () => {
+    // The battle view's path for an endurance battle, kept short: the driver replays the battle
+    // at every decision, so a full high-level battle there costs seconds (see `simulate`).
+    const late = createLateSave(createSliceSaveSystem(createMemoryStorage()), SEED);
+    const run = new GlobalChampionshipRun(late);
+    run.ensure();
+    for (let i = 0; i < 3000 && run.current()?.battle.stage === 'bracket'; i++) run.report(true);
+    expect(run.current()?.battle.role).toBe('councillor');
+    const p = run.prepare();
+    expect(p.request.rulesPreset).toBe('championship-endurance');
+    const driver = new BattleDriver(p.setup, p.data, {
+      createRng,
+      features: p.features,
+      foe: p.foe,
+      playerId: 'player',
+    });
+    const greedy = greedyAgent('player', p.data);
+    const rng = createRng(1);
+    let step = driver.start();
+    let decisions = 0;
+    let events = step.events.length;
+    for (; decisions < 3 && step.prompt.kind !== 'end'; decisions++) {
+      const pr = step.prompt;
+      step =
+        pr.kind === 'replace'
+          ? driver.answerReplace(greedy.chooseReplacements(pr.view, pr.req, rng))
+          : driver.answerTurn(greedy.chooseTurn(pr.view, pr.req, rng));
+      events += step.events.length;
+    }
+    expect(decisions).toBe(3);
+    expect(driver.log()).toHaveLength(3);
+    expect(events).toBeGreaterThan(0);
+    expect(['turn', 'replace', 'end']).toContain(step.prompt.kind);
   });
 
   it('plays to completion through the game API, then ranks the world', () => {

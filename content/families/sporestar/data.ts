@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sporestar/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sporestar:
-    'An earthstar fungus that walks: a papery spore sac raised on its own split star rays, puffing spores from a beaked pore.',
+    "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
   sporegrove:
-    'More and longer rays, one lifted mid-stride. Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
+    'Raised high on longer stilt legs mid-stride, the long feeler legs lifted forward. Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.',
 };

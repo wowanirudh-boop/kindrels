@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'base: a small, fluffy young moth with a plump furry body and a big fluffy head, gold feathery antennae, short rounded wings folded partly back (a pale sun-spotted forewing over a dark moon-spotted hindwing), thin dark legs',
+        'base: a small, fluffy young moth with a plump furry body and a big fluffy head, gold feathery antennae, a gold fur ruff behind the head, short rounded wings folded back over the body like a tent (a pale forewing with a rayed gold sun spot over a dark moon-spotted hindwing), thin dark legs tucked under',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'spreads broad wings fully open on both sides, the hindwings drawn out into long tails; the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
+        'rears upright and flings broad wings fully open on both sides, the hindwings drawn out into long tails trailing low; the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
       anatomy: ['wings', 'floating', 'legs'],
       branchNote: 'Suggested condition: level up during a full moon night on the glacier.',
     },

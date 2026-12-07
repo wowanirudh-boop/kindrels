@@ -4,6 +4,8 @@ import {
   ci,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   ln,
   lw,
@@ -15,6 +17,7 @@ import {
   px,
   sub,
   tube,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'ignitad';
@@ -112,6 +115,8 @@ interface Newt {
   eyes: XY[];
   eye: number;
   glow?: boolean;
+  /** Ghost cue: a pale faded hem over the lower body (a marking clipped to the body). */
+  hem?: Prim;
   tail: Prim[];
   crest?: Prim[];
   gillsN: Prim[];
@@ -125,6 +130,7 @@ interface Newt {
   motion: MotionProfile;
   k?: number;
   dx?: number;
+  dy?: number;
 }
 
 function newt(n: Newt) {
@@ -142,16 +148,21 @@ function newt(n: Newt) {
       3,
       {
         belly: { fill: 'second', depth: 0.32 },
-        marking: {
-          kind: n.glow ? 'dapples' : 'spots',
-          fill: 'extra',
-          n: n.spots,
-          size: 0.12,
-          seed: n.spots,
-          area: [0.1, 0, 0.85, 0.55],
-        },
+        ...(n.hem
+          ? {}
+          : {
+              marking: {
+                kind: n.glow ? 'dapples' : 'spots',
+                fill: 'extra',
+                n: n.spots,
+                size: 0.12,
+                seed: n.spots,
+                area: [0.1, 0, 0.85, 0.55],
+              },
+            }),
       },
       el('base', bx, by, brx, bry, brot),
+      ...(n.hem ? [n.hem] : []),
       ...grooves(gx, gy, gn, gs, gh),
     ),
     pc('legs', 'legFN', 4, ...n.legsN),
@@ -176,7 +187,9 @@ function newt(n: Newt) {
     palette: n.pal ?? palette,
     surface: 'glossy',
     pieces,
-    eyes: { style: n.glow ? 'glow' : 'gentle', at: n.eyes, size: n.eye, iris: n.glow ? 'accent' : 'extra' },
+    eyes: n.glow
+      ? hollowEyes({ style: 'glow', at: n.eyes, size: n.eye }, 'accent')
+      : { style: 'gentle', at: n.eyes, size: n.eye, iris: 'extra' },
     head: [hx, hy],
     mouth: [hx + hrx * 0.9, hy + hry * 0.4],
     center: [bx, by],
@@ -186,6 +199,7 @@ function newt(n: Newt) {
     batch: 'p04',
     k: n.k,
     dx: n.dx,
+    dy: n.dy,
   });
 }
 
@@ -228,154 +242,164 @@ const ignitad = newt({
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
   hook: 'three short flame frills either side of a big round head',
   motion: motion('breathe', 'lunge', 0.35, 0.025),
-  dx: 6,
+  k: 1,
+  dx: 8,
+  dy: 0,
 });
 
+/** Stage 2: up on long legs in mid stride, the paddle tail raised, the fronds streaming back. */
 const ignisage = newt({
   id: 'ignisage',
   cls: 's',
-  body: [-18, -52, 64, 26, -6],
-  neck: [30, -62, 56, -80, 24, 26],
-  head: [70, -86, 44, 30, -8],
-  spot: [66, -110],
+  body: [-20, -84, 64, 27, -6],
+  neck: [28, -92, 54, -108, 24, 24],
+  head: [80, -114, 44, 30, -6],
+  spot: [76, -138],
   core: 'second',
-  mouth: 'M112 -82Q98 -66 72 -66',
+  mouth: 'M122 -110Q108 -94 82 -94',
   eyes: [
-    [84, -94],
-    [104, -98],
+    [94, -122],
+    [114, -125],
   ],
-  eye: 22,
+  eye: 23,
   crest: crest(
-    'M-96 -60C-82 -88 -60 -74 -46 -90C-30 -102 -14 -80 2 -94C16 -104 26 -86 40 -86L30 -62L-90 -52Z',
-    ['M-62 -68L-58 -82', 'M-30 -74L-26 -92', 'M2 -76L4 -90'],
-  ),
-  tail: [
-    pa('base', 'M-62 -68C-96 -90 -122 -84 -128 -58C-124 -36 -118 -22 -104 -10C-100 -26 -84 -40 -60 -36Z'),
-    lw('M-74 -52Q-108 -58 -114 -30', 0.8),
-  ],
-  gillsF: fronds([
-    [58, -106, 62, -162, 26, 4],
-    [52, -104, 32, -158, 26, 4],
-    [48, -100, 12, -146, 24, 4],
-  ]),
-  gillsN: fronds([
-    [44, -100, 24, -162, 24, 8],
-    [38, -92, -22, -136, 24, 6],
-    [36, -80, -36, -90, 24, 2],
-  ]),
-  legsF: [
-    ...leg([12, -54], [0, -36], [28, -14], 9, { gy: -6, n: 2 }),
-    ...leg([-62, -52], [-44, -36], [-80, -14], 9, { gy: -6, n: 2, dir: -1 }),
-  ],
-  legsN: [
-    ...leg([28, -46], [16, -26], [50, -8], 10.5),
-    ...leg([-50, -44], [-28, -26], [-64, -8], 11, { dir: -1 }),
-  ],
-  grooves: [-52, -46, 4, 18, 18],
-  spots: 5,
-  anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
-  hook: 'three long flame fronds either side of the head',
-  motion: motion('breathe', 'lunge', 0.32, 0.025),
-  k: 0.97,
-  dx: 6,
-});
-
-const ignaugur = newt({
-  id: 'ignaugur',
-  cls: 'm',
-  body: [-30, -48, 82, 28, -3],
-  neck: [30, -56, 60, -84, 26, 24],
-  head: [84, -96, 42, 28, -10],
-  spot: [80, -120],
-  core: 'accent',
-  mouth: 'M124 -94Q110 -78 86 -78',
-  eyes: [
-    [98, -104],
-    [116, -108],
-  ],
-  eye: 25,
-  crest: crest(
-    'M40 -78C30 -94 18 -82 6 -92C-8 -102 -20 -84 -36 -94C-50 -102 -62 -84 -78 -90C-92 -96 -104 -78 -118 -80C-130 -82 -140 -68 -154 -70C-160 -70 -166 -66 -170 -62L-150 -50L-100 -60L-20 -70Z',
-    ['M-14 -78L-12 -90', 'M-62 -76L-60 -88', 'M-112 -68L-112 -80'],
+    'M-74 -96C-62 -122 -44 -108 -30 -124C-14 -136 2 -114 18 -128C30 -136 40 -120 50 -118L36 -94L-70 -84Z',
+    ['M-46 -104L-42 -116', 'M-14 -110L-10 -124', 'M18 -110L20 -122'],
   ),
   tail: [
     pa(
       'base',
       tube([
-        [-96, -46, 22],
-        [-126, -40, 16],
-        [-154, -38, 12],
-        [-172, -50, 9],
+        [-64, -92, 20],
+        [-100, -108, 16],
+        [-122, -136, 13],
+        [-124, -170, 11],
+        [-112, -190, 6],
       ]),
     ),
-    lw('M-104 -38Q-136 -32 -160 -40', 0.8),
+    pa('base', 'M-104 -112Q-150 -128 -142 -176Q-134 -196 -112 -192Q-128 -160 -104 -132Z'),
+    lw('M-80 -100Q-112 -116 -122 -160', 0.8),
   ],
   gillsF: fronds([
-    [76, -116, 100, -200, 24, -6],
-    [68, -114, 62, -212, 24, 4],
+    [68, -132, 52, -190, 26, 4],
+    [62, -130, 22, -182, 26, 4],
   ]),
   gillsN: fronds([
-    [60, -110, 30, -204, 26, 8],
-    [54, -102, -14, -180, 26, 6],
-    [52, -92, -44, -140, 24, 4],
-    [54, -80, -48, -92, 24, 0],
+    [54, -128, 4, -172, 26, 8],
+    [48, -116, -14, -140, 24, 6],
+    [46, -102, -14, -96, 24, 2],
   ]),
   legsF: [
-    ...leg([14, -54], [2, -34], [30, -14], 12, { gy: -6, n: 2, fr: 7 }),
-    ...leg([-96, -52], [-76, -36], [-110, -14], 12, { gy: -6, n: 2, dir: -1, fr: 7 }),
+    ...leg([14, -82], [16, -50], [6, -16], 9, { gy: -6, n: 3, dir: -1, fr: 6 }),
+    ...leg([-58, -82], [-50, -50], [-30, -16], 9, { gy: -6, n: 3, fr: 6 }),
   ],
   legsN: [
-    ...leg([30, -44], [18, -24], [54, -12], 14, { fr: 7 }),
-    ...leg([-80, -42], [-56, -24], [-92, -12], 15, { dir: -1, fr: 7 }),
+    ...leg([30, -76], [42, -46], [64, -10], 11, { fr: 6 }),
+    ...leg([-50, -74], [-70, -46], [-92, -10], 11.5, { dir: -1, fr: 6 }),
   ],
-  grooves: [-70, -44, 3, 26, 22],
+  grooves: [-54, -80, 4, 18, 18],
+  spots: 5,
+  anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
+  hook: 'three long flame fronds either side of the head',
+  motion: motion('breathe', 'lunge', 0.32, 0.025),
+  k: 0.863,
+  dx: 8,
+  dy: 0,
+});
+
+/** Stage 3: the seer sits up on its haunches, hands raised, under a tall crown of flame fronds. */
+const ignaugur = newt({
+  id: 'ignaugur',
+  cls: 'm',
+  body: [-14, -98, 72, 42, -72],
+  neck: [10, -150, 30, -180, 28, 25],
+  head: [54, -196, 44, 30, -6],
+  spot: [48, -220],
+  core: 'accent',
+  mouth: 'M96 -192Q82 -176 58 -176',
+  eyes: [
+    [68, -204],
+    [88, -208],
+  ],
+  eye: 26,
+  crest: crest(
+    'M-24 -170C-62 -168 -56 -146 -76 -132C-94 -116 -72 -102 -88 -86C-100 -70 -80 -58 -86 -40L-40 -50L-24 -150Z',
+    ['M-56 -150L-44 -148', 'M-72 -114L-56 -112', 'M-74 -76L-56 -76'],
+  ),
+  tail: [
+    pa(
+      'base',
+      tube([
+        [-40, -40, 22],
+        [-84, -24, 17],
+        [-122, -18, 13],
+        [-150, -30, 10],
+        [-150, -54, 7],
+      ]),
+    ),
+    lw('M-52 -30Q-100 -14 -142 -26', 0.8),
+  ],
+  gillsF: fronds([
+    [60, -222, 104, -306, 27, -6],
+    [50, -224, 50, -322, 27, 4],
+  ]),
+  gillsN: fronds([
+    [36, -216, 2, -310, 28, 8],
+    [30, -206, -50, -272, 28, 6],
+    [28, -194, -70, -214, 27, 4],
+    [30, -180, -60, -156, 27, 0],
+  ]),
+  legsF: [
+    ...leg([4, -138], [26, -110], [52, -146], 11, { gy: -136, n: 3, fr: 8 }),
+    ...leg([-30, -52], [10, -42], [-6, -12], 14, { gy: -4, n: 3, fr: 8 }),
+  ],
+  legsN: [
+    ...leg([14, -128], [42, -104], [74, -132], 13, { gy: -122, n: 4, fr: 8 }),
+    ...leg([-20, -54], [28, -40], [12, -10], 17, { fr: 8 }),
+  ],
+  grooves: [-20, -96, 0, 0, 0],
   spots: 6,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
   hook: 'a big crown of flame fronds around the head with a glowing brow eye-spot',
   motion: motion('breathe', 'strike', 0.28, 0.02),
-  k: 0.76,
-  dx: 10,
+  k: 0.716,
+  dx: 20,
+  dy: -1,
 });
 
 /** Ignilorn: the drowned branch. Pale translucent body, deep-blue veil gills, lilac wisps; it hovers. */
 const lorn = { base: '#B2C6C9', second: '#E8F6F4', accent: '#3C6FB0', extra: '#8E7FD6' };
+/** It rises at a slant, forelimbs hanging; the hind half dissolves into a wisp trail. */
 const ignilorn = newt({
   id: 'ignilorn',
   cls: 'm',
   pal: lorn,
-  body: [-14, -88, 58, 26, -12],
-  neck: [30, -98, 58, -118, 24, 24],
-  head: [82, -126, 42, 28, -10],
-  spot: [76, -150],
+  body: [-14, -120, 60, 27, -28],
+  neck: [30, -142, 52, -170, 24, 24],
+  head: [78, -184, 42, 28, -14],
+  spot: [70, -208],
   core: 'second',
-  mouth: 'M122 -120Q108 -104 84 -106',
+  mouth: 'M118 -186Q106 -166 80 -166',
   eyes: [
-    [96, -132],
-    [116, -136],
+    [92, -192],
+    [112, -198],
   ],
-  eye: 24,
+  eye: 25,
   glow: true,
+  hem: hemBand('extra', -80, 50, -116, 50, { n: 3, h: 10 }),
   tail: [
-    ...fronds(
-      [
-        [-48, -84, -136, -118, 26, -6],
-        [-50, -76, -140, -76, 26, -2],
-        [-46, -68, -118, -32, 24, 4],
-      ],
-      'base',
-      'second',
-    ),
-    ...fronds([[-60, -80, -112, -56, 20, 2]], 'extra', 'second'),
+    wispTrail('accent', [-30, -140], [-24, -100], 104, { angle: 128, lobes: 2, curl: 0.8 }),
+    wispTrail('base', [-40, -150], [-22, -96], 132, { angle: 168, lobes: 3, curl: 0.7 }),
   ],
   crest: crest(
-    'M-56 -98C-44 -122 -26 -104 -12 -120C2 -132 16 -114 30 -118L26 -96L-50 -84Z',
-    ['M-36 -104L-32 -116', 'M0 -110L4 -124'],
+    'M-54 -112C-48 -140 -28 -128 -18 -148C-6 -164 12 -150 24 -160L28 -136L-46 -100Z',
+    ['M-34 -128L-28 -140', 'M0 -144L6 -156'],
     'extra',
   ),
   gillsF: fronds(
     [
-      [64, -142, 4, -194, 20, -12],
-      [60, -138, -30, -168, 20, -10],
+      [60, -200, -30, -258, 20, -12],
+      [56, -196, -62, -220, 20, -10],
     ],
     'extra',
     'second',
@@ -383,23 +407,24 @@ const ignilorn = newt({
   gillsN: [
     ...fronds(
       [
-        [50, -136, -30, -180, 20, -14],
-        [46, -126, -60, -140, 20, -12],
+        [46, -194, -76, -236, 22, -14],
+        [42, -184, -96, -182, 22, -12],
       ],
       'accent',
       'second',
     ),
-    ...fronds([[46, -114, -44, -100, 20, -10]], 'extra', 'second'),
+    ...fronds([[42, -172, -80, -134, 20, -10]], 'extra', 'second'),
   ],
-  legsF: leg([18, -92], [8, -70], [32, -50], 9, { gy: -44, n: 3, fr: 6 }),
-  legsN: leg([32, -84], [20, -62], [52, -40], 10.5, { gy: -34, fr: 6 }),
-  grooves: [-46, -84, 3, 20, 20],
+  legsF: leg([18, -124], [16, -98], [30, -76], 9, { gy: -70, n: 3, fr: 6.5 }),
+  legsN: leg([34, -132], [36, -102], [54, -80], 10.5, { gy: -74, fr: 6.5 }),
+  grooves: [-40, -112, 0, 0, 0],
   spots: 4,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins', 'floating'],
   hook: 'long trailing veil gills; the hind half frays into veil wisps',
   motion: motion('hover', 'swoop', 0.3, 0.03),
-  k: 0.88,
-  dx: 4,
+  k: 0.791,
+  dx: 17,
+  dy: 32,
 });
 
 export default {

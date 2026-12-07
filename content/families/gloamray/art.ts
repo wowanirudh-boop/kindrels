@@ -1,5 +1,23 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  hemBand,
+  hollowEyes,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  wispTrail,
+} from '../../art/plans/kit';
 
 const family = 'gloamray';
 const palette = { base: '#9FD8CC', second: '#2F5A5C', accent: '#A68AF0', extra: '#EFE6D2' };
@@ -26,8 +44,15 @@ const tail = (pts: [number, number, number][]) => {
     const [x, y, w] = pts[i] as [number, number, number];
     out.push(sub(ci('extra', x, y, Math.max(6.5, w * 0.75)), 0.4));
   }
-  const [x, y] = pts[pts.length - 1] as [number, number, number];
-  out.push(lf('accent', x + 2, y, x - 24, y + 14, 14, -6));
+  // The tip frays into a violet ghost wisp, drifting back and down.
+  const [x, y, w] = pts[pts.length - 1] as [number, number, number];
+  out.unshift(
+    wispTrail('accent', [x - w * 1.8, y - 10], [x + w * 2.4, y - 4], w * 5.6, {
+      angle: 92,
+      lobes: 2,
+      curl: -0.7,
+    }),
+  );
   return out;
 };
 
@@ -102,10 +127,11 @@ const gloamray = form({
           [-14, -54],
         ],
       ),
+      hemBand('extra', -90, 20, -52, 40, { n: 3, h: 7 }),
     ),
     px('head', 'head', 5, gel, ...head(96, -118, 1)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [92, -124],
@@ -113,7 +139,7 @@ const gloamray = form({
     ],
     size: 21,
     iris: 'accent',
-  },
+  }),
   head: [96, -116],
   mouth: [118, -98],
   center: [10, -108],
@@ -194,10 +220,11 @@ const gloamtide = form({
         ],
       ),
       lf('accent', -62, -18, -88, 2, 13, 6),
+      hemBand('extra', -100, 30, -58, 50, { n: 3, h: 8 }),
     ),
     px('head', 'head', 5, gel, ...head(102, -136, 1.1)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [98, -144],
@@ -205,7 +232,7 @@ const gloamtide = form({
     ],
     size: 22,
     iris: 'accent',
-  },
+  }),
   head: [102, -134],
   mouth: [126, -114],
   center: [10, -126],

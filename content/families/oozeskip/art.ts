@@ -6,8 +6,8 @@ type XY = [number, number];
 type T = (x: number, y: number) => XY;
 /** Algae-olive coarse fur, pale wallow mud, blue water, dark nose leather and hooves. */
 const palette = { base: '#8FA05A', second: '#E6D6A8', accent: '#3B8FE0', extra: '#5E4A34' };
-/** Sulphur branch: lichen olive-grey fur, pale mineral, sulphur crystals, poison violet steam. */
-const crustPal = { base: '#7B8560', second: '#D8D0B4', accent: '#E6D33A', extra: '#8C5AA8' };
+/** Sulphur branch: the same algae-olive fur, pale mineral crust, sulphur crystals, poison violet steam. */
+const crustPal = { base: '#8FA05A', second: '#D8D0B4', accent: '#E6D33A', extra: '#8C5AA8' };
 const R = Math.round;
 const fur = { surface: 'fur' } as const;
 
@@ -287,8 +287,8 @@ const oozebarrow = form({
 });
 
 /* ---------------------------------------------------------------------------------------------
- * Oozecrust: sitting upright on its haunches in a sulphur spring, a yellow crystal crust on its
- * back venting violet toxic steam.
+ * Oozecrust: braced low and wide in a sulphur spring, heavier than the bull and armoured: a pale
+ * mineral crust over the back and a row of big yellow crystals along the spine venting violet steam.
  * ------------------------------------------------------------------------------------------- */
 /** Sulphur crystals along the back, each a sharp prism (`accent`) with a facet line. */
 function crystals(spots: [number, number, number, number][]): Prim[] {
@@ -329,7 +329,7 @@ const wisp = (x: number, y: number, h: number, sw: number) =>
     ),
     0.45,
   );
-const tC = frame(58, -172, -6, 0.9);
+const tC = frame(96, -96, 10, 0.9);
 const hC = head(tC);
 const oozecrust = form({
   id: 'oozecrust',
@@ -340,52 +340,59 @@ const oozecrust = form({
   palette: crustPal,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([26, -112], [22, -60], [26, -12], 18, 'paw', 2.2)),
-    pc('steam', 'tail1', 2, wisp(-74, -160, 64, 16), wisp(-96, -128, 60, -14), wisp(-58, -184, 44, 12)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([-78, -70], [-108, -42], [-120, -12], 26, 'sole', 2.4),
+      ...leg([30, -72], [46, -44], [40, -12], 20, 'paw', 2.2),
+    ),
+    pc('steam', 'tail1', 2, wisp(-62, -172, 56, 16), wisp(-24, -186, 50, -14)),
     pc('ear', 'earN', 3, ...hC.ear),
+    px(
+      'crust',
+      'body',
+      3,
+      { surface: 'stone', role: 'hook' },
+      ...crystals([
+        [-80, -106, 40, -150],
+        [-56, -124, 50, -120],
+        [-24, -132, 56, -95],
+        [8, -128, 44, -70],
+      ]),
+    ),
     px(
       'body',
       'body',
       4,
-      { ...fur, belly: { fill: 'second', depth: 0.24 } },
-      el('base', -10, -104, 84, 54, -62),
+      { ...fur, belly: { fill: 'second', depth: 0.22 } },
+      el('base', -18, -84, 100, 52, -4),
+      mk(pa('second', 'M-120 -96C-100 -150 40 -160 84 -112L84 -104C40 -130 -80 -132 -120 -84Z')),
+      lw('M-70 -122L-62 -108M-30 -132L-26 -116M10 -128L8 -112', 0.7),
       ...seams([
-        [-24, -84, 10],
-        [4, -120, 10],
-        [-6, -60, 10],
-      ]),
-    ),
-    px(
-      'crust',
-      'body',
-      5,
-      { surface: 'stone', role: 'hook' },
-      ...crystals([
-        [-56, -48, 34, -170],
-        [-62, -76, 40, -150],
-        [-56, -108, 44, -135],
-        [-40, -140, 40, -120],
-        [-20, -164, 34, -110],
+        [-60, -80, 10],
+        [-20, -92, 10],
+        [20, -84, 10],
       ]),
     ),
     pc(
       'legs',
       'legFN',
       6,
-      ...leg([-44, -70], [-14, -34], [-38, -12], 34, 'sole', 2.6),
-      ...leg([44, -116], [42, -62], [50, -12], 19, 'paw', 2.2),
+      ...leg([-56, -66], [-84, -40], [-92, -12], 34, 'sole', 2.6),
+      ...leg([50, -70], [72, -42], [70, -12], 24, 'paw', 2.2),
     ),
     px('head', 'head', 7, fur, ...hC.skull),
   ],
-  eyes: { style: 'stern', at: hC.eyes, size: 21, iris: 'accent' },
+  eyes: { style: 'stern', at: hC.eyes, size: 24, iris: 'accent' },
   head: tC(0, 0),
   mouth: hC.mouth,
-  center: [-10, -104],
+  center: [-18, -84],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'sits upright like a dog, a crust of yellow sulphur crystals down its back venting violet steam',
-  k: 0.92,
-  dx: 2,
+  hook: 'braced low and wide, a pale mineral crust and a row of big yellow sulphur crystals along its back venting violet steam',
+  k: 0.78,
+  dx: -12,
   dy: -2,
 });
 

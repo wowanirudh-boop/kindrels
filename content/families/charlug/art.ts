@@ -22,8 +22,11 @@ import {
 const family = 'charlug';
 /** Sooty grey hide, pink-grey snout and hooves, ember-orange flame tips with pale gold cores and tusks. */
 const palette = { base: '#5E595D', second: '#D6AFA4', accent: '#F07A2A', extra: '#F7D98A' };
-/** The paddy branch: the same hide, mud-brown legs and snout, rice green blades and gold grain. */
-const paddy = { base: '#4F4B4E', second: '#A47C5C', accent: '#7DB444', extra: '#E5C25A' };
+/**
+ * The paddy branch: the same sooty hide (same base), mud-brown legs and snout, and the grass type cue
+ * kept to the accent slot: rice-green blades, with gold grain in the extra slot.
+ */
+const paddy = { base: '#5E595D', second: '#A47C5C', accent: '#7DB444', extra: '#E5C25A' };
 const hide = { surface: 'fur' } as const;
 type XY = [number, number];
 
@@ -52,28 +55,20 @@ function hogLeg(
   return l;
 }
 
-/** Ember bristles: teardrop flames rising (and leaning back) from spine points [x, y, height], with pale cores. */
-function embers(pts: [number, number, number][], lean = -112): Prim[] {
+/**
+ * Ember-tipped bristles: stiff dark bristle locks rising (and leaning back) from spine points
+ * [x, y, height], each tip glowing like a coal at a kiln seam. The fire is in the tips only.
+ */
+function bristles(pts: [number, number, number][], lean = -112): Prim[] {
   const out: Prim[] = [];
   const a = (lean * Math.PI) / 180;
   for (const [x, y, h] of pts) {
-    const tx = x + Math.cos(a) * h;
-    const ty = y + Math.sin(a) * h;
-    out.push(lf('accent', x, y, Math.round(tx), Math.round(ty), Math.max(14, h * 0.5), -h * 0.12));
-    out.push(
-      sub(
-        lf(
-          'extra',
-          x + 1,
-          y - 2,
-          Math.round(x + Math.cos(a) * h * 0.55),
-          Math.round(y + Math.sin(a) * h * 0.55),
-          Math.max(12.5, h * 0.26),
-          -h * 0.06,
-        ),
-        0.4,
-      ),
-    );
+    const tx = Math.round(x + Math.cos(a) * h);
+    const ty = Math.round(y + Math.sin(a) * h);
+    out.push(lf('base', x, y, tx, ty, Math.max(15, h * 0.5), -h * 0.12));
+    const bx = Math.round(x + Math.cos(a) * h * 0.55);
+    const by = Math.round(y + Math.sin(a) * h * 0.55);
+    out.push(sub(lf('accent', bx, by, tx, ty, Math.max(13.5, h * 0.32), -h * 0.06), 0.4));
   }
   return out;
 }
@@ -122,12 +117,28 @@ const curl = (x: number, y: number, s: number): Prim[] => [
   sub(tuft('base', [x - s * 0.9, y + s * 0.45], [x - s * 1.1, y + s * 1.3], 3, 12), 0.45),
 ];
 
-/** An upcurved tusk from the lower jaw, with a growth ring. */
-const tusk = (x: number, y: number, s: number): Prim[] => [
+/** An upcurved tusk from the lower jaw, with a growth ring; `ember` lights its tip like a hot coal. */
+const tusk = (x: number, y: number, s: number, ember = false): Prim[] => [
   pa(
     'extra',
     `M${x - 6} ${y + 2}Q${x + s * 0.9} ${y + 8} ${x + s * 0.7} ${y - s}Q${x + s * 0.4} ${y - s * 0.22} ${x - 4} ${y - 9}Z`,
   ),
+  ...(ember
+    ? [
+        sub(
+          lf(
+            'accent',
+            Math.round(x + s * 0.62),
+            Math.round(y - s * 0.45),
+            Math.round(x + s * 0.7),
+            Math.round(y - s),
+            16,
+            2,
+          ),
+          0.4,
+        ),
+      ]
+    : []),
   lw(`M${x + s * 0.3} ${y - 1}L${x + s * 0.42} ${y - s * 0.22}`, 0.6),
 ];
 
@@ -144,7 +155,7 @@ const charlug = form({
   cls: 's',
   palette,
   surface: 'fur',
-  batch: 'P02',
+  batch: 'T23d',
   pieces: [
     pc(
       'legsF',
@@ -157,11 +168,12 @@ const charlug = form({
       'ridge',
       'crest',
       2,
-      { surface: 'gel', role: 'hook' },
-      ...embers([
-        [-2, -110, 26],
-        [-24, -114, 30],
-        [-46, -108, 24],
+      { role: 'hook' },
+      ...bristles([
+        [22, -114, 22],
+        [6, -118, 26],
+        [-10, -119, 26],
+        [-26, -116, 22],
       ]),
     ),
     pc('tail', 'tail1', 2, ...curl(-86, -82, 13)),
@@ -202,47 +214,53 @@ const charlug = form({
   center: [-22, -72],
   motion: motion('breathe', 'lunge', 0.5, 0.035),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'three small ember bristle tufts glowing along the spine',
+  hook: 'a round sooty piglet with a short tuft of ember-tipped bristles on the nape',
 });
 
+/* Charsnout: a lanky young boar rooting, snout to the ground, on long legs mid-stride; a ridge of
+ * ember-tipped bristles runs from the nape along the back. */
 const charsnout = form({
   id: 'charsnout',
-  legacyOffset: true,
   family,
   plan: 'ungulate',
   cls: 'm',
   palette,
   surface: 'fur',
-  batch: 'P02',
+  batch: 'T23d',
   pieces: [
     pc(
       'legsF',
       'legFF',
       1,
-      ...hogLeg([-60, -100], [-60, -58], [-48, -16], 15, 10, false),
-      ...hogLeg([36, -104], [42, -60], [36, -16], 14, 10, false),
+      ...hogLeg([-60, -100], [-56, -58], [-44, -16], 15, 10, false),
+      ...hogLeg([36, -100], [34, -58], [24, -16], 14, 10, false),
     ),
     px(
       'ridge',
       'crest',
       2,
-      { surface: 'gel', role: 'hook' },
-      ...embers([
-        [40, -150, 30],
-        [16, -156, 38],
-        [-10, -158, 40],
-        [-36, -152, 36],
-        [-60, -142, 28],
-      ]),
+      { role: 'hook' },
+      ...bristles(
+        [
+          [54, -140, 30],
+          [36, -150, 34],
+          [18, -156, 36],
+          [0, -158, 36],
+          [-18, -157, 32],
+          [-36, -154, 28],
+          [-54, -148, 24],
+        ],
+        -118,
+      ),
     ),
     pc('tail', 'tail1', 2, ...curl(-94, -126, 14)),
-    pc('earF', 'earF', 2, lf('base', 58, -164, 56, -196, 20, -4)),
+    pc('earF', 'earF', 2, lf('base', 64, -126, 50, -158, 20, -4)),
     pc(
       'legs',
       'legFN',
       3,
-      ...hogLeg([-40, -100], [-54, -60], [-66, -16], 17, 11, true),
-      ...hogLeg([56, -106], [80, -78], [76, -50], 15, 11, true),
+      ...hogLeg([-40, -100], [-56, -60], [-70, -16], 17, 11, true),
+      ...hogLeg([56, -100], [68, -60], [70, -16], 15, 11, true),
     ),
     px(
       'body',
@@ -251,7 +269,7 @@ const charsnout = form({
       hide,
       pa(
         'base',
-        'M-98 -118C-100 -146 -66 -156 -20 -158C30 -160 70 -150 84 -124C94 -100 76 -82 40 -80Q-10 -70 -54 -82C-84 -88 -98 -100 -98 -118Z',
+        'M-98 -118C-100 -146 -66 -156 -20 -158C30 -160 70 -148 84 -120C94 -96 76 -82 40 -80Q-10 -70 -54 -82C-84 -88 -98 -100 -98 -118Z',
       ),
       fold('M-74 -88Q-20 -74 36 -86'),
       ...bristle([
@@ -260,174 +278,202 @@ const charsnout = form({
         [2, -140],
       ]),
     ),
-    px('head', 'head', 5, hide, ...hogHead([74, -134], 36, [124, -118], 15)),
-    pc('ear', 'earN', 6, ...earLeaf('base', 'second', [70, -164], [102, -184], 24, 8)),
+    px('head', 'head', 5, hide, ...hogHead([92, -94], 34, [130, -58], 15)),
+    pc('ear', 'earN', 6, ...earLeaf('base', 'second', [82, -122], [108, -150], 22, 8)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [82, -144],
-      [98, -146],
+      [98, -104],
+      [114, -102],
     ],
     size: 21,
     iris: 'accent',
   },
-  head: [74, -134],
-  mouth: [128, -100],
+  head: [92, -94],
+  mouth: [132, -42],
   center: [-10, -118],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'five ember bristles from nape to mid-back above a long rooting snout, trotting with a foreleg raised',
-  k: 0.92,
-  dx: -4,
+  hook: 'a ridge of ember-tipped bristles from nape to mid-back, the long snout down to root in the ash',
+  k: 0.88,
+  dx: -10,
 });
 
-/** The heavy boar build, shared by Chartusk and Croptusk; the ridge, palette, leg mud and head carriage change. */
-interface BoarHead {
-  c: XY;
-  snout: XY;
-  eyes: [XY, XY];
-  ear: [XY, XY];
-  earF: [XY, XY];
-  tusk: XY;
-  mouth: XY;
-}
-
-function boar(id: 'chartusk' | 'croptusk', crest: Prim[], mud: boolean, hook: string, h: BoarHead) {
-  return form({
-    id,
-    legacyOffset: true,
-    family,
-    plan: 'ungulate',
-    cls: 'l',
-    palette: mud ? paddy : palette,
-    surface: 'fur',
-    batch: 'P02',
-    pieces: [
-      pc(
-        'legsF',
-        'legFF',
-        1,
-        ...hogLeg([-74, -78], [-82, -46], [-74, -16], 18, 11, false, mud),
-        ...hogLeg([34, -96], [40, -54], [36, -16], 22, 13, false, mud),
+/* Chartusk: a big boar charging, head down behind long ember-lit tusks, the shoulder hump high
+ * under a mane of ember-tipped bristles, legs at full stretch and the tail straight up. */
+const chartusk = form({
+  id: 'chartusk',
+  family,
+  plan: 'ungulate',
+  cls: 'l',
+  palette,
+  surface: 'fur',
+  batch: 'T23d',
+  pieces: [
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...hogLeg([-70, -96], [-62, -56], [-50, -16], 18, 12, false),
+      ...hogLeg([30, -110], [14, -66], [-2, -24], 22, 13, false),
+    ),
+    px(
+      'ridge',
+      'crest',
+      2,
+      { role: 'hook' },
+      ...bristles(
+        [
+          [66, -166, 34],
+          [48, -186, 40],
+          [28, -198, 46],
+          [6, -200, 46],
+          [-16, -190, 42],
+          [-38, -172, 36],
+          [-60, -156, 30],
+        ],
+        -125,
       ),
-      px('ridge', 'crest', 2, { surface: mud ? 'matte' : 'gel', role: 'hook' }, ...crest),
-      pc('tail', 'tail1', 2, ...curl(-108, -104, 14)),
-      pc('earF', 'earF', 2, lf('base', ...h.earF[0], ...h.earF[1], 22, -4)),
-      pc(
-        'legs',
-        'legFN',
-        3,
-        ...hogLeg([-56, -78], [-64, -46], [-56, -16], 20, 12, true, mud),
-        ...hogLeg([56, -96], [62, -54], [58, -16], 24, 14, true, mud),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -104, -124, -112, -168, 8, 7.5),
+      sub(tuft('base', [-112, -164], [-116, -192], 3, 14), 0.45),
+    ),
+    pc('earF', 'earF', 2, lf('base', 88, -124, 74, -156, 22, -4)),
+    pc(
+      'legs',
+      'legFN',
+      3,
+      ...hogLeg([-60, -94], [-84, -60], [-112, -24], 20, 12, true),
+      ...hogLeg([56, -104], [86, -70], [104, -20], 24, 14, true),
+    ),
+    px(
+      'body',
+      'body',
+      4,
+      hide,
+      pa(
+        'base',
+        'M-112 -110C-116 -136 -90 -146 -60 -150C-28 -156 -12 -196 28 -200C72 -204 100 -170 102 -130C104 -96 90 -80 60 -74C20 -66 -24 -66 -60 -74C-92 -80 -110 -90 -112 -110Z',
       ),
-      px(
-        'body',
-        'body',
-        4,
-        hide,
-        pa(
-          'base',
-          'M-112 -96C-114 -126 -86 -134 -56 -136C-26 -140 -16 -192 26 -196C70 -200 98 -168 100 -128C102 -96 88 -70 56 -62C16 -50 -26 -48 -62 -56C-94 -62 -110 -74 -112 -96Z',
-        ),
-        lw('M44 -186Q74 -140 60 -84', 0.6),
-        fold('M-88 -66Q-30 -46 30 -60'),
-        ...bristle([
-          [-80, -116],
-          [-50, -124],
-          [-10, -156],
-          [20, -176],
-        ]),
-      ),
-      px('head', 'head', 5, hide, ...hogHead(h.c, 46, h.snout, 18)),
-      px('tusks', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...tusk(...h.tusk, 54)),
-      pc('ear', 'earN', 7, ...earLeaf('base', 'second', h.ear[0], h.ear[1], 24, 8)),
+      lw('M46 -190Q76 -146 62 -92', 0.6),
+      fold('M-88 -80Q-30 -62 30 -76'),
+      ...bristle([
+        [-80, -126],
+        [-50, -134],
+        [-10, -160],
+      ]),
+    ),
+    px('head', 'head', 5, hide, ...hogHead([112, -76], 44, [152, -44], 18)),
+    px('tusks', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...tusk(134, -34, 76, true)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [100, -110], [132, -132], 26, 8)),
+  ],
+  eyes: {
+    style: 'stern',
+    at: [
+      [118, -88],
+      [138, -88],
     ],
-    eyes: {
-      style: 'keen',
-      at: h.eyes,
-      size: 24,
-      iris: 'accent',
-    },
-    head: h.c,
-    mouth: h.mouth,
-    center: [-10, -110],
-    motion: motion('breathe', 'slam', 0.3, 0.03),
-    anatomy: ['legs', 'tail', 'jaws', 'horns'],
-    hook,
-    k: 0.82,
-    dx: -2,
-  });
-}
-
-const chartusk = boar(
-  'chartusk',
-  embers(
-    [
-      [64, -172, 40],
-      [40, -192, 52],
-      [12, -194, 58],
-      [-16, -170, 50],
-      [-42, -144, 40],
-      [-68, -134, 30],
-    ],
-    -120,
-  ),
-  false,
-  'a smouldering mane of tall ember flames over a towering shoulder hump, head lowered behind big upcurved tusks',
-  {
-    c: [96, -96],
-    snout: [136, -72],
-    eyes: [
-      [102, -110],
-      [122, -112],
-    ],
-    ear: [
-      [86, -132],
-      [118, -152],
-    ],
-    earF: [
-      [70, -134],
-      [66, -166],
-    ],
-    tusk: [114, -52],
-    mouth: [130, -52],
+    size: 25,
+    iris: 'accent',
   },
-);
+  head: [112, -76],
+  mouth: [152, -28],
+  center: [-6, -118],
+  motion: motion('breathe', 'slam', 0.3, 0.03),
+  anatomy: ['legs', 'tail', 'jaws', 'horns'],
+  hook: 'a charging boar, head down behind long ember-lit tusks, a mane of ember-tipped bristles over the towering shoulder hump',
+  k: 0.74,
+  dx: -18,
+});
 
-const croptusk = boar(
-  'croptusk',
-  rice([
-    [60, -176, 52],
-    [36, -194, 64],
-    [10, -194, 70],
-    [-16, -170, 64],
-    [-44, -144, 56],
-    [-72, -134, 44],
-  ]),
-  true,
-  'a ridge of green rice blades and drooping gold grain heads over the shoulder hump, rooting with its snout, legs caked in paddy mud',
-  {
-    c: [100, -64],
-    snout: [128, -26],
-    eyes: [
-      [106, -76],
-      [124, -76],
+/* Croptusk (paddy branch): the same sooty boar sitting back on its haunches in the paddy, forelegs
+ * straight and head raised to sniff the wind; rice blades and drooping gold grain grow where the
+ * embers were, and its legs are caked in mud. */
+const croptusk = form({
+  id: 'croptusk',
+  family,
+  plan: 'ungulate',
+  cls: 'l',
+  palette: paddy,
+  surface: 'fur',
+  batch: 'T23d',
+  pieces: [
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...hogLeg([-60, -62], [-28, -40], [-26, -16], 20, 12, false, true),
+      ...hogLeg([22, -120], [24, -70], [20, -16], 20, 13, false, true),
+    ),
+    px(
+      'ridge',
+      'crest',
+      2,
+      { surface: 'matte', role: 'hook' },
+      ...rice([
+        [40, -180, 50],
+        [20, -170, 56],
+        [0, -156, 60],
+        [-20, -142, 62],
+        [-42, -130, 58],
+        [-64, -116, 52],
+        [-84, -98, 44],
+      ]),
+    ),
+    pc('tail', 'tail1', 2, ...curl(-94, -50, 13)),
+    pc('earF', 'earF', 2, lf('base', 70, -206, 62, -238, 22, -4)),
+    px(
+      'body',
+      'body',
+      3,
+      hide,
+      pa(
+        'base',
+        'M-100 -60C-104 -100 -70 -120 -40 -134C-10 -150 10 -178 44 -184C76 -188 90 -160 84 -130C80 -100 66 -80 50 -60C30 -30 0 -12 -40 -10C-80 -8 -98 -30 -100 -60Z',
+      ),
+      fold('M-40 -40Q10 -50 40 -96'),
+      ...bristle([
+        [-60, -86],
+        [-26, -116],
+        [8, -144],
+      ]),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...hogLeg([-56, -56], [-14, -34], [-8, -16], 24, 13, true, true),
+      ...hogLeg([42, -124], [46, -70], [44, -16], 22, 14, true, true),
+    ),
+    px('head', 'head', 5, hide, ...hogHead([80, -182], 42, [122, -168], 17)),
+    px('tusks', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...tusk(108, -150, 44)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [72, -214], [98, -244], 24, 8)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [86, -196],
+      [104, -198],
     ],
-    ear: [
-      [88, -96],
-      [120, -108],
-    ],
-    earF: [
-      [74, -98],
-      [76, -130],
-    ],
-    tusk: [110, -24],
-    mouth: [120, -18],
+    size: 24,
+    iris: 'accent',
   },
-);
+  head: [80, -182],
+  mouth: [118, -148],
+  center: [-10, -100],
+  motion: motion('breathe', 'slam', 0.3, 0.03),
+  anatomy: ['legs', 'tail', 'jaws', 'horns'],
+  hook: 'a ridge of green rice blades and drooping gold grain heads along the back of a sooty boar sitting up in the paddy, legs caked in mud',
+  k: 0.8,
+  dx: 2,
+});
 
 export default {
-  provenance: provenance('content/families/charlug/brief.ts', 'P02', 1),
+  provenance: provenance('content/families/charlug/brief.ts', 'T23d', 2),
   arts: [charlug, charsnout, chartusk, croptusk],
 } satisfies FormArtModule;

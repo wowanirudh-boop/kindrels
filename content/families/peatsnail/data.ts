@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   peatsnail:
     'A land snail whose shell is a clod of peat torn from a shattered island, with grass on top and roots hanging below; it grows into a barrow-mound with a sapling.',
   peatbarrow:
-    'The shell grows into a long barrow-mound and a sapling takes root on top, its roots showing as a lattice under the mound. Islanders who find a Peatbarrow asleep on a ledge leave it be: the sapling on its back is said to be the seed of the next island.',
+    'The shell grows into a long low barrow-mound banded with soil strata and a sapling takes root on top, its roots showing as a lattice under the mound. Islanders who find a Peatbarrow asleep on a ledge leave it be: the sapling on its back is said to be the seed of the next island.',
 };

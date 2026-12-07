@@ -12,6 +12,8 @@ export interface WorldTestApi {
   frameMs(): readonly number[];
   /** Main-thread work per frame (ms): update and render calls, without the GPU's share. */
   cpuMs(): readonly number[];
+  /** The facing an NPC is drawn with (track C1), or undefined when it is not on screen. */
+  npcFacing(id: string): string | undefined;
 }
 
 interface WorldSceneLike {
@@ -20,6 +22,7 @@ interface WorldSceneLike {
   readonly changes: AreaChangeEvent[];
   readonly frameMs: number[];
   readonly cpuMs: number[];
+  npcFacing(id: string): string | undefined;
 }
 
 declare global {
@@ -36,5 +39,6 @@ export function installWorldTestApi(scene: WorldSceneLike): void {
     changes: () => [...scene.changes],
     frameMs: () => [...scene.frameMs],
     cpuMs: () => [...scene.cpuMs],
+    npcFacing: (id) => scene.npcFacing(id),
   };
 }

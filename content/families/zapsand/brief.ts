@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'electric'],
       change:
-        'grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer); the glass branches three ways into a storm tree with a live yellow spark, and shards break out along the spine',
+        'rears up into a massive high-shouldered stone ape-lizard on short hind legs and long knuckle-walking arms, its tail on the ground (a hunched knuckle stance, not the upright boxing pose of the pangolin boxer); the glass on its shoulders branches three ways into a storm tree with a live yellow spark, and a shard breaks out along the spine',
       anatomy: ['legs', 'jaws', 'tail', 'claws'],
     },
   ],

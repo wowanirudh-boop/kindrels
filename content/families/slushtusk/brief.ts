@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Kragtitan (the catalog walrus) and Spirewhal (water/ice whale) — Slushtusk is a four-legged rodent with a raised paddle tail and chisel incisors, never tusks or a horn; Muckpad and Brackhaven (sea cows) have no legs or incisors.',
+    'Roster: Kragtitan (the catalog walrus) and Spirewhal (water/ice whale) — Slushtusk is a four-legged rodent with a raised paddle tail and chisel incisors, never tusks or a horn; Muckdrift and Brackhaven (sea cows) have no legs or incisors.',
     'Archetypes avoided: a cute buck-toothed beaver mascot standing upright; a beaver with a log or a dam hat; an iceberg with a face. Slushtusk stays on all fours, heavy and stern, and the ice grows as its own teeth, tail scales and frozen shoulder spray.',
   ],
   nameNotes:

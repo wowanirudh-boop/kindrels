@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['psychic', 'water'],
-      change: 'base: a little cuttlefish with an oval band round its mantle and one focal ring',
+      change:
+        'base: a little round cuttlefish hovering low with its short arms hanging, an oval band round its mantle and one small focal ring',
       anatomy: ['tentacles', 'noLegs', 'fins'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['psychic', 'water'],
-      change: 'a mantle tilted up as it rises; a second small ring pulses near its tail',
+      change: 'a longer mantle tipped steeply up as it rises; a second small ring pulses near its tail',
       anatomy: ['tentacles', 'noLegs', 'fins'],
     },
     {
@@ -62,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'water'],
       change:
-        'two long clubbed hunting tentacles, one raised and one reaching; the focal ring and two small rings settle into a symmetrical sigil of three',
+        'the long mantle held high and level, the head lowered to hunt; two long clubbed hunting tentacles, one raised and one reaching; the focal ring and two small rings settle into a symmetrical sigil of three',
       anatomy: ['tentacles', 'noLegs', 'fins'],
     },
   ],

@@ -87,7 +87,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('nookfern', 25, L.mangrove), // grass
     slot('urslow', 15, L.mangrove, { periods: ['evening', 'night'] }), // astra: canopy at night
     slot('tanglewisp', 15, L.mangrove, { weather: ['rain', 'storm', 'fog'] }), // electric/ghost
-    slot('oastchick', 20, L.mangrove), // fire: mangrove riverbanks
+    slot('oasthatch', 20, L.mangrove), // fire: mangrove riverbanks
     slot('lampip', 15, L.mangrove), // light
     slot('eavehang', 5, L.mangrove, { rarity: 'rare' }), // normal, single stage
   ]),
@@ -133,9 +133,9 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('chasmole', 6, L.floodplain, { rarity: 'uncommon' }), // psychic/dark: peat banks
     slot('threnwhelp', 4, L.floodplain, { rarity: 'rare', periods: ['evening', 'night'] }), // dragon/ghost
     slot('cymbolt', 4, L.floodplain, { rarity: 'rare', weather: ['rain', 'wind'] }), // dragon/electric
-    slot('croakbrawl', 3, L.floodplain, { rarity: 'very-rare' }), // poison/fighting, single stage
+    slot('spurbrawl', 3, L.floodplain, { rarity: 'very-rare' }), // poison/fighting, single stage
     slot('cuspecter', 3, L.floodplain, { rarity: 'very-rare', periods: ['evening', 'night'] }), // metal/ghost, single stage
-    slot('chandlewisp', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
+    slot('chimarrow', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
   ]),
   hab('floodplain-ponds', 'plains', 'flooded plots', 'water', [
     slot('tarnewtle', 35, L.ponds), // poison/dark: paddy drains
@@ -176,7 +176,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     'flooded customs cellars',
     'walk',
     [
-      slot('cowlspin', 25, L.cellars), // dark: still water under the stilts
+      slot('cowlwhip', 25, L.cellars), // dark: still water under the stilts
       slot('tinsbill', 20, L.cellars), // light/electric: lamp-lit quays
       slot('bogwhelp', 20, L.cellars), // dragon: the sunken customs house
       slot('ignitad', 15, L.cellars), // psychic/fire: warm tide pools
@@ -241,7 +241,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     'steam-vent chamber',
     'walk',
     [
-      slot('oastchick', 30, L.steamvents), // fire: lava tubes
+      slot('oasthatch', 30, L.steamvents), // fire: lava tubes
       slot('tektibun', 25, L.steamvents), // astra/fire
       slot('ruckspur', 20, L.steamvents), // fire/fighting
       slot('cindrime', 5, L.steamvents, { rarity: 'rare' }), // ice/fire, single stage: vents

@@ -10,6 +10,7 @@ import type { BattleData, BattleEvent, SideId } from '../../contracts/battle';
 import type { MoveId } from '../../contracts/ids';
 import type { InputAction } from '../../contracts/input';
 import { STATUS_LOOKS } from '../../contracts/statuses';
+import { battleEventAudio, lowHpAudio } from '../audio/hooks';
 import { type DescribeContext, describeEvent } from './describe';
 import type { BattleHud } from './hud';
 import type { BattleScene } from './scene';
@@ -65,6 +66,7 @@ export class Animator {
   async play(events: readonly BattleEvent[]): Promise<void> {
     for (let i = 0; i < events.length; i++) {
       await this.one(events[i] as BattleEvent, events.slice(i + 1));
+      lowHpAudio([this.d.display.slot(0, 0), this.d.display.slot(0, 1)]);
       this.played++;
     }
   }
@@ -81,6 +83,7 @@ export class Animator {
     const lines = describeEvent(e, this.d.describe);
     const who = e.who as W | undefined;
     const target = e.target as W | undefined;
+    battleEventAudio(e);
     switch (e.kind) {
       case 'switchIn': {
         if (!who) break;

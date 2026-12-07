@@ -227,7 +227,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('cowlspin', 30, L.peat), // dark: still bog water
+      slot('cowlwhip', 30, L.peat), // dark: still bog water
       slot('cablefry', 25, L.peat), // electric: muddy channels
       slot('fossipinch', 20, L.peat, uncommon), // rock
       slot('ridgetusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
@@ -346,7 +346,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('kettoad', 35, L.vents), // fire: geothermal vents
       slot('kandlit', 25, L.vents), // light
-      slot('oastchick', 15, L.vents, uncommon), // fire
+      slot('oasthatch', 15, L.vents, uncommon), // fire
       slot('hailcub', 15, L.vents, uncommon), // rock/astra
       slot('lodestride', 5, L.vents, rare), // metal/astra: upland craters
     ],

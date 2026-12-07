@@ -1,231 +1,222 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, jointLeg, lf, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'jinxnip';
-/** Bone-pale lilac shell, dusk-violet joints and underside, spectral cyan wisps, ink-dark eyes. */
-const palette = { base: '#DCD8EC', second: '#6E6488', accent: '#8FE8DA', extra: '#F6F4FB' };
+/** Bone-pale lilac shell and legs, dusk-violet joints and tips, pale ghost-green algae, bone-white knobs. */
+const palette = { base: '#D9D2E8', second: '#62587E', accent: '#BFE6DE', extra: '#F6F3FA' };
 type XY = [number, number];
-type S = 'base' | 'second' | 'accent' | 'extra';
-const R = (v: number) => Math.round(v);
-/** Thickness floor so parts stay readable after the stage scale. */
-const M = (v: number) => Math.max(14, R(v));
+const R = Math.round;
 
-/** A tapering wisp from (x, y) along angle `a` (degrees) that curls by `turn`. */
-function wisp(x: number, y: number, a: number, len: number, turn: number, w: number, fill: S = 'accent') {
-  const A = (a * Math.PI) / 180;
-  const T = (turn * Math.PI) / 180;
-  const at = (d: number, ang: number, o: XY): XY => [o[0] + Math.cos(ang) * d, o[1] + Math.sin(ang) * d];
-  const n = A + Math.PI / 2;
-  const c1 = at(len * 0.45, A, [x, y]);
-  const c2 = at(len * 0.4, A + T, c1);
-  const tip = at(len * 0.34, A - T * 0.9, c2);
-  const off = (p: XY, k: number) => `${R(p[0] + Math.cos(n) * k)} ${R(p[1] + Math.sin(n) * k)}`;
-  return sub(
-    pa(
-      fill,
-      `M${off([x, y], w)}C${off(c1, w * 0.85)} ${off(c2, w * 0.5)} ${off(tip, 0)}C${off(c2, -w * 0.4)} ${off(c1, -w * 1.1)} ${off([x, y], -w)}Z`,
-    ),
-    0.45,
-  );
+const P2 = (p: XY) => `${R(p[0])} ${R(p[1])}`;
+
+/**
+ * The ghost cue: a pale veil of algae trailing from the rear of the shell that frays into `n`
+ * curling wisp tips. Attached along a to b (hidden under the shell), pointing along `angle`.
+ */
+function wispTrail(a: XY, b: XY, len: number, angle: number, n = 3, curl = 0.4): Prim {
+  const ang = (angle * Math.PI) / 180;
+  const u: XY = [Math.cos(ang), Math.sin(ang)];
+  const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const w = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const vs = (a[0] - m[0]) * -u[1] + (a[1] - m[1]) * u[0] >= 0 ? 1 : -1;
+  const v: XY = [-u[1] * vs, u[0] * vs];
+  const at = (off: number, l: number, side = 0): XY => [
+    m[0] + v[0] * (off + side) + u[0] * l,
+    m[1] + v[1] * (off + side) + u[1] * l,
+  ];
+  let d = `M${P2(a)}`;
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const off = w * 0.36 - w * 0.72 * t;
+    const l = len * (1 - 0.32 * t);
+    d += `Q${P2(at(off + w * 0.1, l * 0.62, curl * len * 0.05))} ${P2(at(off, l, curl * len * 0.22))}`;
+    if (i < n - 1) {
+      const off2 = w * 0.36 - w * 0.72 * ((i + 0.5) / (n - 1));
+      d += `Q${P2(at(off2 - w * 0.04, l * 0.9, curl * len * 0.12))} ${P2(at(off2, l * 0.55))}`;
+    }
+  }
+  return pa('accent', `${d}Q${P2(at(-w * 0.55, len * 0.4))} ${P2(b)}Z`);
 }
 
 /**
- * Walking legs from the side: up from under the shell to a high knee, down to a pointed tiptoe.
- * `lift` raises the knee (the adult runs on tall stilts). Near legs get a violet knee band.
+ * A segmented spider-crab leg: a thick femur up to a knee high above the shell, a tibia down and
+ * out to the ankle, a slim dark tarsus to the pointed tip; violet rings mark each joint.
  */
-function legs(cy: number, ry: number, spec: [number, number][], r: number, lift: number, near: boolean) {
-  const out: Prim[] = [];
-  for (const [x, reach] of spec) {
-    const d = Math.sign(reach);
-    const hip: XY = [x, R(cy + ry * 0.4)];
-    const knee: XY = [R(x + reach * 0.55), R(cy - ry * 0.2 - lift)];
-    const ankle: XY = [R(x + reach * 0.92), R((cy + ry) * 0.35)];
-    const tip: XY = [R(x + reach * 1.02 + d * 3), -1];
-    out.push(
-      ca('base', ...hip, ...knee, r, R(r * 0.9)),
-      sub(ca('base', ...knee, ...ankle, R(r * 0.9), R(r * 0.75)), 0.45),
-      sub(lf('second', ...ankle, ...tip, R(r * 1.4), -d * 2), 0.45),
-    );
-    if (near) out.push(sub(ci('second', ...knee, R(r * 0.8)), 0.4));
-  }
-  return out;
-}
-
-/** A claw: a pale arm with a violet elbow, a boxy palm, a fixed and a hinged finger. */
-function claw(sh: XY, elb: XY, p: XY, s: number, ang: number, gape = 1) {
-  const a = (ang * Math.PI) / 180;
-  const u: XY = [Math.cos(a), Math.sin(a)];
-  const n: XY = [-u[1], u[0]];
-  const at = (l: number, o: number): XY => [R(p[0] + u[0] * l + n[0] * o), R(p[1] + u[1] * l + n[1] * o)];
+function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
+  const d = Math.sign(f[0] - h[0]) || 1;
+  const a: XY = [R(k[0] + (f[0] - k[0]) * 0.62 + d * 8), R(k[1] + (f[1] - k[1]) * 0.6)];
+  const tip: XY = [f[0], -1];
   return [
-    ca('base', ...sh, ...elb, M(8 * s), M(8 * s)),
-    sub(ca('base', ...elb, ...at(-14 * s, 0), M(8 * s), M(10 * s)), 0.45),
-    sub(ci('second', ...elb, M(7 * s)), 0.4),
-    lf('base', ...at(12 * s, 7 * s), ...at(58 * s, 4 * s), M(17 * s), 3),
-    sub(lf('second', ...at(44 * s, 5 * s), ...at(58 * s, 4 * s), 14, 0), 0.4),
-    lf('base', ...at(12 * s, -8 * s), ...at(46 * s, -24 * s * gape), M(15 * s), -6),
-    sub(el('base', ...at(2 * s, 0), R(22 * s), R(16 * s), ang), 0.5),
-    lw(`M${at(-6 * s, 11 * s).join(' ')}Q${at(4 * s, 0).join(' ')} ${at(-6 * s, -11 * s).join(' ')}`, 0.6),
+    ca('base', ...h, ...k, r * 1.15, r * 0.9),
+    sub(ca('base', ...k, ...a, r * 0.85, Math.max(6, r * 0.66)), 0.45),
+    sub(lf('second', ...a, ...tip, Math.max(12, r * 1.25), d * 4), 0.45),
+    sub(ci('second', ...k, Math.max(6, r * 0.62)), 0.4),
+    sub(ci('second', ...a, Math.max(6, r * 0.55)), 0.4),
   ];
 }
 
-/** The square ghost-crab shell from the side: a boxy dome, a groove, and the violet mouth frame. */
-function shell(cy: number, rx: number, ry: number): Prim[] {
-  const t = R(cy - ry);
-  const b = R(cy + ry);
+/** A long slender cheliped through shoulder, elbow and wrist, a narrow palm and two violet fingers. */
+function cheliped(sh: XY, el0: XY, wr: XY, s: number, a: number): Prim[] {
+  const t = (a * Math.PI) / 180;
+  const u: XY = [Math.cos(t), Math.sin(t)];
+  const at = (f: number, g: number): XY => [
+    R(wr[0] + (u[0] * f - u[1] * g) * s),
+    R(wr[1] + (u[1] * f + u[0] * g) * s),
+  ];
+  return [
+    ...jointLeg('base', [sh, el0, wr], 8 * s, { knees: true }),
+    el('base', ...at(16, 0), 20 * s, 11 * s, a),
+    sub(lf('second', ...at(26, 5), ...at(54, 4), Math.max(12, 11 * s), -3), 0.45),
+    sub(lf('second', ...at(26, -6), ...at(50, -12), Math.max(12, 10 * s), 3), 0.45),
+  ];
+}
+
+/**
+ * The pear-shaped spider-crab shell, tilted by `rot` about (cx, cy): broad and round behind,
+ * narrowing to a forked rostrum in front, with bone-white tubercles and a violet underside.
+ */
+function shell(cx: number, cy: number, s: number, rot: number): Prim[] {
+  const t = (rot * Math.PI) / 180;
+  const P = (x: number, y: number) => {
+    const X = x * s;
+    const Y = y * s;
+    return `${R(cx + X * Math.cos(t) - Y * Math.sin(t))} ${R(cy + X * Math.sin(t) + Y * Math.cos(t))}`;
+  };
+  const Q = (x: number, y: number): XY => P(x, y).split(' ').map(Number) as XY;
   return [
     pa(
       'base',
-      `M${-rx} ${R(cy + ry * 0.3)}C${-rx} ${t} ${R(-rx * 0.6)} ${t} 0 ${t}C${R(rx * 0.6)} ${t} ${rx} ${t} ${rx} ${R(cy - ry * 0.1)}L${R(rx * 0.92)} ${b}L${R(-rx * 0.9)} ${b}Z`,
+      `M${P(-62, 4)}C${P(-66, -38)} ${P(-22, -46)} ${P(10, -32)}L${P(46, -18)}L${P(70, -24)}L${P(56, -10)}L${P(72, -4)}L${P(44, 2)}C${P(28, 22)} ${P(-40, 30)} ${P(-62, 4)}Z`,
     ),
-    lw(`M${R(-rx * 0.55)} ${R(cy - ry * 0.35)}Q0 ${R(cy)} ${R(rx * 0.55)} ${R(cy - ry * 0.35)}`, 0.6),
-    sub(el('second', R(rx * 0.78), R(cy + ry * 0.45), R(rx * 0.16), R(ry * 0.38), 0), 0.45),
-    ln(`M${R(rx * 0.72)} ${R(cy + ry * 0.3)}L${R(rx * 0.86)} ${R(cy + ry * 0.6)}`),
+    sub(el('second', ...Q(-8, 14), 40 * s, 12 * s, rot), 0.4),
+    ...(
+      [
+        [-36, -22, 7],
+        [-14, -28, 6.5],
+        [-44, -4, 6],
+        [8, -18, 6],
+      ] as const
+    ).map(([x, y, r]) => sub(ci('extra', ...Q(x, y), Math.max(5.5, r * s)), 0.4)),
+    lw(`M${P(-30, -34)}Q${P(-16, -8)} ${P(-34, 14)}`, 0.5),
   ];
 }
 
-interface Crab {
-  id: string;
-  cls: 'xs' | 'm';
-  cy: number;
-  rx: number;
-  ry: number;
-  lift: number;
-  far: [number, number][];
-  near: [number, number][];
-  leg: number;
-  clawF: Parameters<typeof claw>;
-  clawN: Parameters<typeof claw>;
-  /** Eye stalk height above the shell; stylet horn length on the eye tips. */
-  stalk: number;
-  horn: number;
-  wisps: Parameters<typeof wisp>[];
-  eye: number;
-  k: number;
-  dx?: number;
-  hook: string;
-  attack: 'strike' | 'slam';
-}
+/** Dusk-violet eye stalks just behind the rostrum, dark against the pale shell. */
+const stalks = (a: XY, b: XY, h: number): Prim[] => [
+  ca('second', ...a, a[0] + 2, a[1] - h, 7, 6.5),
+  ca('second', ...b, b[0] + 4, b[1] - h + 2, 7, 6.5),
+];
 
-function crab(c: Crab) {
-  const { cy, rx, ry } = c;
-  const e1: XY = [R(rx * 0.42), R(cy - ry - c.stalk)];
-  const e2: XY = [R(rx * 0.74), R(cy - ry - c.stalk * 0.82)];
-  const stalk = (base: XY, top: XY, w: number) => [
-    ca('base', ...base, ...top, w, w),
-    sub(el('second', top[0], top[1] + 2, R(w * 1.35), R(w * 1.7), 0), 0.45),
-    ...(c.horn
-      ? [lf('second', top[0], top[1] - w, R(top[0] - c.horn * 0.2), R(top[1] - w - c.horn), 15, 2)]
-      : []),
-  ];
-  return form({
-    id: c.id,
-    family,
-    plan: 'crustacean',
-    cls: c.cls,
-    palette,
-    batch: 'P06',
-    surface: 'chitin',
-    pieces: [
-      px('wisps', 'tail1', 4.5, { role: 'hook', surface: 'gel' }, ...c.wisps.map((w) => wisp(...w))),
-      pc('legsF', 'legBF', 1, ...legs(cy, ry, c.far, c.leg, c.lift, false)),
-      pc('clawF', 'armF', 2, ...claw(...c.clawF)),
-      px(
-        'body',
-        'body',
-        4,
-        { surface: 'chitin', belly: { fill: 'second', depth: 0.3 } },
-        ...shell(cy, rx, ry),
-      ),
-      pc('legs', 'legBN', 5, ...legs(cy, ry, c.near, c.leg, c.lift, true)),
-      pc(
-        'head',
-        'head',
-        6,
-        ...stalk([R(rx * 0.42), R(cy - ry * 0.7)], e1, 9),
-        ...stalk([R(rx * 0.72), R(cy - ry * 0.6)], e2, 9),
-      ),
-      pc('claw', 'armN', 7, ...claw(...c.clawN)),
-    ],
-    eyes: { style: 'round', at: [e1, e2], size: c.eye, iris: 'accent' },
-    head: [R(rx * 0.6), R(cy - ry - c.stalk * 0.5)],
-    mouth: [R(rx * 0.9), R(cy + ry * 0.3)],
-    center: [0, cy],
-    motion: motion('breathe', c.attack, 0.55, 0.03),
-    anatomy: ['claws', 'legs', 'shell'],
-    hook: c.hook,
-    k: c.k,
-    dx: c.dx ?? 0,
-  });
-}
-
-const jinxnip = crab({
+const jinxnip = form({
   id: 'jinxnip',
+  family,
+  plan: 'crustacean',
   cls: 'xs',
-  cy: -54,
-  rx: 56,
-  ry: 32,
-  lift: 6,
-  far: [
-    [-26, -38],
-    [-6, -30],
-    [18, 28],
+  palette,
+  surface: 'chitin',
+  pieces: [
+    px(
+      'veil',
+      'tail1',
+      4.5,
+      { role: 'feature', surface: 'gel' },
+      wispTrail([-74, -66], [-34, -44], 56, 112, 3, 0.7),
+    ),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-16, -64], [-42, -136], [-60, -2], 9.5),
+      ...leg([16, -64], [44, -134], [66, -2], 9.5),
+    ),
+    pc('clawF', 'armF', 2, ...cheliped([40, -62], [52, -96], [62, -104], 0.85, -36)),
+    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-6, -62, 1.2, -4)),
+    pc(
+      'legs',
+      'legBN',
+      4,
+      ...leg([-34, -52], [-70, -124], [-92, -2], 10.5),
+      ...leg([6, -50], [50, -120], [80, -2], 10.5),
+    ),
+    pc('eyes', 'head', 6, ...stalks([40, -82], [52, -82], 22)),
+    pc('claw', 'armN', 5, ...cheliped([42, -56], [60, -80], [72, -84], 0.9, -20)),
   ],
-  near: [
-    [-36, -44],
-    [-14, -36],
-    [10, 32],
-  ],
-  leg: 10,
-  clawF: [[36, -46], [54, -38], [66, -52], 0.7, -40, 0.5],
-  clawN: [[42, -38], [58, -24], [74, -32], 0.8, -30, 0.6],
-  stalk: 42,
-  horn: 0,
-  wisps: [
-    [-14, -84, 226, 96, 50, 10],
-    [-36, -76, 204, 90, -50, 10],
-  ],
-  eye: 21,
-  k: 1,
-  hook: 'tall black eye stalks on a pale square shell that trails two cyan wisps',
-  attack: 'strike',
+  eyes: {
+    style: 'glow',
+    at: [
+      [42, -106],
+      [58, -102],
+    ],
+    size: 21,
+    iris: 'accent',
+    lid: 0.12,
+  },
+  head: [44, -84],
+  mouth: [62, -56],
+  center: [-4, -60],
+  motion: motion('breathe', 'strike', 0.55, 0.03),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'a pale pear-shaped spider-crab shell on thick arching legs, knees high above it, trailing a pale wisp veil from the shell rear',
+  batch: 'T23d',
+  dx: 0,
 });
 
-const jinxstilt = crab({
+const jinxstilt = form({
   id: 'jinxstilt',
+  family,
+  plan: 'crustacean',
   cls: 'm',
-  cy: -136,
-  rx: 72,
-  ry: 44,
-  lift: 30,
-  far: [
-    [-34, -60],
-    [-10, -48],
-    [22, 46],
+  palette,
+  surface: 'chitin',
+  pieces: [
+    px(
+      'veil',
+      'tail1',
+      4.5,
+      { role: 'feature', surface: 'gel' },
+      wispTrail([-98, -74], [-46, -50], 70, 108, 3, 0.7),
+    ),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg([-20, -82], [-60, -156], [-84, -2], 10),
+      ...leg([12, -86], [58, -152], [84, -2], 10),
+    ),
+    pc('clawF', 'armF', 2, ...cheliped([20, -108], [14, -164], [26, -206], 1, -100)),
+    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -90, 1.55, -18)),
+    pc(
+      'legs',
+      'legBN',
+      4,
+      ...leg([-44, -70], [-90, -142], [-100, -2], 11),
+      ...leg([-2, -66], [42, -134], [94, -2], 11),
+    ),
+    pc('eyes', 'head', 6, ...stalks([30, -112], [42, -114], 22)),
+    pc('claw', 'armN', 5, ...cheliped([44, -98], [90, -138], [104, -190], 1.15, -66)),
   ],
-  near: [
-    [-46, -76],
-    [-20, -58],
-    [14, 60],
-  ],
-  leg: 14,
-  clawF: [[42, -122], [74, -116], [92, -132], 0.9, -24, 0.6],
-  clawN: [[50, -134], [90, -154], [110, -184], 1.3, -48, 0.7],
-  stalk: 46,
-  horn: 30,
-  wisps: [
-    [-4, -178, 236, 120, 50, 13],
-    [-26, -174, 214, 124, -50, 13],
-    [-50, -164, 192, 110, 50, 13],
-  ],
-  eye: 26,
-  k: 0.74,
+  eyes: {
+    style: 'glow',
+    at: [
+      [32, -138],
+      [48, -138],
+    ],
+    size: 22,
+    iris: 'accent',
+    lid: 0.12,
+  },
+  head: [40, -122],
+  mouth: [56, -92],
+  center: [-12, -90],
+  motion: motion('breathe', 'slam', 0.55, 0.03),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'a pale spider crab rearing on wide-spread arching legs, both long claws raised high, a pale wisp veil trailing from the shell',
+  batch: 'T23d',
+  k: 0.9,
   dx: 0,
-  hook: 'raised on stilt legs with horned eye stalks; a veil of cyan wisps streams from its shell',
-  attack: 'slam',
 });
 
 export default {
-  provenance: provenance('content/families/jinxnip/brief.ts', 'P06', 2),
+  provenance: provenance('content/families/jinxnip/brief.ts', 'T23d', 4),
   arts: [jinxnip, jinxstilt],
 } satisfies FormArtModule;

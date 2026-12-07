@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   glacinip:
     'A frost drake of the fjord cliffs. Hoarfrost grows on its back as hexagonal ice facets; the pup has only wing buds, the adult spreads membrane wings whose trailing edge is frozen.',
-  glaciclaw: 'The wing buds open into raised membrane wings with a frost edge.',
+  glaciclaw: 'Drops into a low monitor-lizard stalk with the neck stretched level and a longer snout.',
   glaciwyrm:
-    'A big drake with the neck reared high, wings spread wide and five facets up to the neck. Fishers read the fjord by Glaciwyrm: when its facets ring like struck glass, the ice will hold.',
+    'A big drake reared upright on its hind legs with the tail braced behind, forelegs raised, the neck held high, wings spread wide and five facets up to the neck. Fishers read the fjord by Glaciwyrm: when its facets ring like struck glass, the ice will hold.',
 };

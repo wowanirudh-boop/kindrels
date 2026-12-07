@@ -346,7 +346,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Amos',
         title: 'Tide Clerk',
         aiProfile: 'opportunist',
-        team: team('axomere@axoglow', 'cowlspin'),
+        team: team('axomere@axoglow', 'cowlwhip'),
         intro: 'I log every battle the master fights. Yours is next.',
         defeat: 'I will write that one down twice.',
       },

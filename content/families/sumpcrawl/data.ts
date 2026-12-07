@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sumpcrawl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sumpcrawl:
-    'A sewer centipede in acid green with armoured segments, violet toxic gland bulbs on every other segment and a fringe of jointed legs; it grows into a rearing giant with dripping glands and a wide fanged head.',
+    'A sewer centipede in acid green with a dark warning stripe on every armoured segment, violet toxic gland bulbs on every other segment and arched jointed legs that splay fore and aft; it grows into a giant that rears its front third with its venom claws spread.',
   sumpmaw:
-    'A huge centipede rearing its front half. Canal workers learned to listen for the drip that follows a Sumpmaw through the dark.',
+    'A huge centipede rearing its front third with the front legs held out to grab. Canal workers learned to listen for the drip that follows a Sumpmaw through the dark.',
 };

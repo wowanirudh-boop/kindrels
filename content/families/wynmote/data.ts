@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wynmote:
     'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, the sun spot becomes an eclipse ringed by a gold corona.',
   wynclipse:
-    'Spreads broad wings fully open on both sides, the hindwings drawn out into long tails. On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
+    'Rears upright and flings broad wings fully open on both sides, the hindwings drawn out into long tails trailing low. On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
 };

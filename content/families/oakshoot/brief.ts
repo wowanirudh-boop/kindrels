@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'metal'],
-      change: 'base: a round calf with a cream-striped juvenile coat and one steel-edged leaf sprig',
+      change:
+        'base: a round calf sitting back on its haunches, head up, with a cream-striped juvenile coat and one steel-edged leaf sprig',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -61,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'metal'],
       change:
-        'head lowered mid-stride; the calf stripes fade to faint remnants and leaf-vein seams show on the flank; the sprig becomes a fan of steel-edged fronds along the spine',
+        'head lowered in a long walking stride; the calf stripes fade to faint remnants and leaf-vein seams show on the flank; the sprig becomes a fan of steel-edged fronds along the spine',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -73,7 +74,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'metal'],
       change:
-        'a heavy, low-headed tapir under a great crest of blade fronds; adds a longer prehensile proboscis that droops over the mouth with a curl at the tip (still about head length)',
+        'a heavy tapir that rears on its hind legs to slam down, under a great crest of blade fronds; its legs are furrowed like bark and a longer prehensile proboscis curls up at the tip (still about head length)',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],

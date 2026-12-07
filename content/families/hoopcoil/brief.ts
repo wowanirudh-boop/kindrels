@@ -4,42 +4,43 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('hoopcoil'),
-  version: 1,
+  version: 2,
   concept:
-    'A glossy plum desert millipede that coils into a hoop when threatened; it grows into a long armoured marcher with keeled segment plates, or, under the Starwell night sky, into a pale glowing hoop whose keels shine like a ring of stars.',
+    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
   inspiration: [
-    'desert millipedes: glossy banded segments, two pairs of legs per segment, coiling defence',
-    'flat-backed millipedes with keeled side plates',
-    'bioluminescent millipedes and sun-wheel ornaments',
+    'flat-backed millipedes: broad keels (side plates) on every ring, two pairs of legs per ring, pale warning spots on a dark back',
+    'bioluminescent desert millipedes that glow along their keels at night',
+    'a marching column on the move over dunes',
   ],
   catalog: { kind: 'shared', home: 'starwell', tier: 2, regions: ['starwell', 'fjord'] },
   habitats: ['dune hollows', 'under desert scrub', 'observatory grounds at night (Hoopflare)'],
   plan: 'myriapod',
-  motion: 'slither idle with rippling legs; strike attack (Hoopflare rolls)',
+  motion: 'slither idle with rippling legs; strike attack; Hoopflare arches and pulses its glow',
   typeLogic:
-    'Bug: segments, paired legs and banding. Hoopflare leaves Bug for Light: its pale body glows, its keels shine gold and each ends in a radial star point.',
-  palette: { base: '#6B3A5A', second: '#E39A3B', accent: '#F5D77E', extra: '#3A1F33' },
+    'Bug: ringed segments with flat keels, many paired legs, short elbowed antennae and cream warning spots. Hoopflare leaves Bug for Light: its keels glow pale gold in a lattice along a night-blue body.',
+  palette: { base: '#2B2522', second: '#D98A3A', accent: '#F1E4C0', extra: '#7A4E36' },
   typeCueSlot: 'second',
   shapeCues: {
-    bug: 'a chain of glossy segments with amber bands and many paired legs, short antennae',
-    light: 'gold keels radiating round a pale ring like star points',
+    bug: 'a row of flat square keels on glossy rings, many short amber legs, short elbowed antennae',
+    light: 'a lattice of pale gold glowing keels and a glowing back line on a night-blue body',
   },
-  hook: 'the segmented body curled into a hoop',
+  hook: 'broad flat square keels on every ring, each with a pale spot',
   anchors: [
-    'glossy plum segments with amber rear bands',
-    'amber leg pairs',
-    'a round head with short clubbed antennae',
+    'glossy black-brown rings with flat keels, cream keel spots',
+    'many short amber leg pairs',
+    'a round head with short elbowed amber antennae',
   ],
-  eyes: 'bead, two, small and dark on the head front; mandibles under them',
+  eyes: 'bead, two, small and dark on the head front; keen on Hoopmarch; glowing on Hoopflare',
   stages: [
     {
       formId: formId('hoopcoil'),
       name: 'Hoopcoil',
       stage: 1,
       cls: 's',
-      scale: 1,
+      scale: 0.9,
       types: ['bug'],
-      change: 'base: the rear half curled into a tight hoop, the front half walking with the head raised',
+      change:
+        'base: a short, plump juvenile of few rings in dusky taupe, square keels each with a cream spot, lying flat on the sand with its head down nosing the ground and its antennae angled forward and down',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'uncoils into a long armoured marcher with keeled side plates on every segment, the tail ending in a single curl',
+        'stretches into a long, heavy armoured marcher with broad flat keels on every ring, the front third raised high',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -63,18 +64,19 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'pale segments; the body closes into a full upright hoop whose keels glow gold and end in star points',
+        'night-blue rings whose keels glow pale gold in a lattice; it marches in a high open arch, the middle of the body lifted off the ground',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-01): Hoopcoil levelled up at night within sight of the Starwell observatory lamps.',
     },
   ],
   lookAlikeWatch: [
-    'Roster: Sandsift, Duneloop and Starcoil (serpents, coiling): Hoopcoil is segmented with many legs and antennae, never a smooth tube.',
-    'Archetypes avoided: a wheel-rolling centipede that is red with yellow; a centipede with a sting tail; a coiled sea serpent.',
-    'Hoopflare stays a creature (head, legs, antennae on the ring), never a wheel or a sun badge.',
+    'Roster: Sandsift, Duneloop and Starcoil (serpents, coiling): Hoopcoil is segmented with many legs, keels and antennae, never a smooth tube.',
+    'Myriapod neighbours: Voltmite (flat acid-green plates edged yellow), Usnipede (leafy lichen keels), Illumite and Palipede (glowing pores on the side): Hoopcoil is black-brown with cream keel spots, and Hoopflare glows along its keels, not in pores.',
+    'Archetypes avoided: a purple rolled-up wheel millipede and a purple-and-pink segmented centipede with horn-like antennae. No stage is ever drawn rolled into a wheel or closed into a ring; the colours stay off purple and pink; the antennae are short and elbowed with no knobs.',
   ],
-  nameNotes: 'Hoop + coil; hoop + march; hoop + flare (a burst of light).',
-  alternates: ['Ringpede', 'Coilplum'],
-  lore: 'Children in the dunes roll pebbles at a Hoopcoil to watch it curl; old folk say a Hoopflare rolling at night is a star that lost its sky.',
+  nameNotes:
+    'Hoop + coil: each ring of its body is a hoop of armour, and it lies in loose coils; hoop + march; hoop + flare (its hoops of armour flare with light).',
+  alternates: ['Keelpede', 'Ringmarch'],
+  lore: 'Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
 };

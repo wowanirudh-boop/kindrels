@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { form, lf, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  form,
+  hemBand,
+  hollowEyes,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+  wispTrail,
+} from '../../art/plans/kit';
 
 const family = 'kirkskate';
 /** Pale lilac-grey, a moon-pale underside and tendrils, stained-glass gold light, slate thorns. */
@@ -77,13 +94,33 @@ const pelvic = (x: number, y: number, s: number) => [
   sub(lf('base', x, y + 6, x - s, y + s * 0.8, s * 0.62, 4), 0.45),
 ];
 
-/** A long whip tail through `pts` with a thorn row and a wispy tip. */
-const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY], w = 14) => [
-  pa('base', tube(pts)),
-  lf('base', wisp[0][0], wisp[0][1], wisp[1][0], wisp[1][1], w, 6),
-  sub(lf('base', wisp[0][0], wisp[0][1], r(wisp[1][0] + 6), r(wisp[1][1] + 16), w, -5), 0.45),
-  ...thorns(th, 10),
-];
+/**
+ * A long whip tail through `pts` with a thorn row, its tip fraying into a ghost wisp of three
+ * curling lobes that drifts from `wisp[0]` towards `wisp[1]` and on past it.
+ */
+const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY], w = 14) => {
+  const [a, b] = wisp;
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ux = (b[0] - a[0]) / l;
+  const uy = (b[1] - a[1]) / l;
+  const half = w * 1.1;
+  const back: XY = [a[0] - ux * w, a[1] - uy * w];
+  return [
+    wispTrail(
+      'base',
+      [r(back[0] - uy * half), r(back[1] + ux * half)],
+      [r(back[0] + uy * half), r(back[1] - ux * half)],
+      l * 1.9,
+      {
+        angle: (Math.atan2(uy, ux) * 180) / Math.PI,
+        lobes: 3,
+        curl: 1,
+      },
+    ),
+    pa('base', tube(pts)),
+    ...thorns(th, 10),
+  ];
+};
 
 /** Cephalic fins: two small lobes curling down under the pointed snout. */
 const lobes = (x: number, y: number, s: number) => [
@@ -163,10 +200,11 @@ const kirkskate = form({
       lw('M20 -150Q0 -170 -12 -186', 0.6),
       lw('M20 -112Q14 -90 8 -70', 0.6),
       lw('M90 -146Q96 -154 104 -152', 0.7),
+      hemBand('second', -80, 60, -84, 60, { n: 3, h: 8 }),
     ),
     px('lobes', 'head', 3, {}, ...lobes(110, -118, 24)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'round',
     at: [
       [54, -142],
@@ -174,7 +212,7 @@ const kirkskate = form({
     ],
     size: 30,
     iris: 'extra',
-  },
+  }),
   head: [64, -134],
   mouth: [112, -114],
   center: [10, -122],
@@ -250,9 +288,10 @@ const kirkhaunt = form({
         ],
         9,
       ),
+      hemBand('second', -150, 150, -150, 120, { n: 5, h: 10 }),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'oval',
     at: [
       [-15, -216],
@@ -260,7 +299,7 @@ const kirkhaunt = form({
     ],
     size: 27,
     iris: 'accent',
-  },
+  }),
   head: [0, -214],
   mouth: [0, -188],
   center: [0, -172],

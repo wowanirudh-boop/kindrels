@@ -63,7 +63,7 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
   },
   twigbrawl: {
     catalogText:
-      'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
+      'Longer and stretched out like a twig; it rears its fore-body steeply with bigger knotted clubs up in a guard.',
   },
 };
 
@@ -73,7 +73,7 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
  * no stats or learnsets. New family id → seed id (N1 rename wave, 2026-12-07).
  */
 export const SEED_IDS: Readonly<Record<string, string>> = {
-  chandlewisp: 'candlecap',
+  chimarrow: 'candlecap',
   cosmoflare: 'cosmolamp',
   dripseed: 'dropod',
   furlcoil: 'furlin',

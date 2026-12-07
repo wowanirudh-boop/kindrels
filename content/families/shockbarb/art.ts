@@ -2,14 +2,14 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { form, lf, lw, motion, type PieceOpts, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'shockbarb';
-/** Fighting-red scales, electric-cyan fins, yellow zigzag fin rims, a dark plum gill beard. */
-const palette = { base: '#B8323F', second: '#3FC4E0', accent: '#FFE14A', extra: '#3A1830' };
+/** Deep cobalt scales, iridescent violet fins, electric cyan-white zigzag rims, an inky navy gill beard. */
+const palette = { base: '#1F4AA8', second: '#8A5CD8', accent: '#C8F7FF', extra: '#141634' };
 const scales = { surface: 'glossy' } as const;
 const fin: PieceOpts = {
-  marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.08, seed: 9, area: [0.05, 0.05, 0.95, 0.95] },
+  marking: { kind: 'dapples', fill: 'base', n: 6, size: 0.07, seed: 9, area: [0.05, 0.05, 0.95, 0.95] },
 };
 const smallFin: PieceOpts = {
-  marking: { kind: 'dapples', fill: 'second', n: 3, size: 0.16, seed: 4, area: [0.1, 0.1, 0.9, 0.9] },
+  marking: { kind: 'dapples', fill: 'base', n: 3, size: 0.12, seed: 4, area: [0.1, 0.1, 0.9, 0.9] },
 };
 
 const r = (v: number) => Math.round(v * 10) / 10;
@@ -61,9 +61,17 @@ function rays(c: XY, a0: number, a1: number, n: number, r0: number, r1: number):
 
 /**
  * A fin fan: a sector round `c` from angle a0 to a1 (degrees) with radius `rad`, its rim waved in
- * `n` soft scallops; filled red (its cyan sheen is the piece's marking).
+ * `n` soft scallops; filled violet, or cobalt for a tail that blooms violet toward its rim
+ * (the bloom is the piece's marking).
  */
-function fan(c: XY, rad: number, a0: number, a1: number, n: number): Prim[] {
+function fan(
+  c: XY,
+  rad: number,
+  a0: number,
+  a1: number,
+  n: number,
+  fill: 'base' | 'second' = 'second',
+): Prim[] {
   const P = (a: number, rr: number) =>
     `${r(c[0] + Math.cos((a * Math.PI) / 180) * rr)} ${r(c[1] + Math.sin((a * Math.PI) / 180) * rr)}`;
   const rim = (rr: number) => {
@@ -75,7 +83,7 @@ function fan(c: XY, rad: number, a0: number, a1: number, n: number): Prim[] {
     }
     return d;
   };
-  return [pa('base', `M${c[0]} ${c[1]}${rim(rad)}Z`)];
+  return [pa(fill, `M${c[0]} ${c[1]}${rim(rad)}Z`)];
 }
 
 /**
@@ -130,7 +138,7 @@ const shockbarb = form({
       3,
       {
         ...scales,
-        marking: { kind: 'dapples', fill: 'second', n: 7, size: 0.07, seed: 3, area: [0.1, 0.15, 0.8, 0.6] },
+        marking: { kind: 'dapples', fill: 'accent', n: 7, size: 0.065, seed: 3, area: [0.1, 0.15, 0.8, 0.6] },
       },
       pa(
         'base',
@@ -145,8 +153,8 @@ const shockbarb = form({
       {},
       lf('second', 30, -72, 4, -52, 22, -4),
       lw('M26 -68L10 -56', 0.55),
-      // A pair of long ventral fins hang under the chest.
-      lf('base', 46, -42, 36, -4, 12, 3),
+      // A short, broad ventral fin swept back under the chest.
+      lf('second', 44, -44, 22, -22, 16, 3),
     ),
     // The gill beard: a dark frilled membrane flaring from under the gill cover, past the throat.
     px(
@@ -174,7 +182,7 @@ const shockbarb = form({
   center: [-10, -72],
   motion: motion('swim', 'lunge', 0.45, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a dark gill beard rimmed with a yellow zigzag, flared under the jutting jaw',
+  hook: 'a dark gill beard rimmed with a cyan-white zigzag, flared under the jutting jaw',
   k: 0.92,
   dx: 8,
   batch: 'P13',
@@ -196,8 +204,11 @@ const shockveil = form({
       'tail',
       'tail2',
       1,
-      { ...fin, role: 'feature' },
-      ...fan([-50, -100], 96, 106, 254, 7),
+      {
+        role: 'feature',
+        marking: { kind: 'bands', fill: 'second', n: 1, size: 0.5, angle: 0, area: [0, 0, 0.55, 1] },
+      },
+      ...fan([-50, -100], 96, 106, 254, 7, 'base'),
       ...rays([-50, -100], 110, 250, 9, 20, 80),
       zigArc([-50, -100], 92, 112, 248, 9, 14, 15),
     ),
@@ -209,7 +220,7 @@ const shockveil = form({
       3,
       {
         ...scales,
-        marking: { kind: 'dapples', fill: 'second', n: 8, size: 0.07, seed: 5, area: [0.1, 0.15, 0.8, 0.6] },
+        marking: { kind: 'dapples', fill: 'accent', n: 8, size: 0.065, seed: 5, area: [0.1, 0.15, 0.8, 0.6] },
       },
       pa(
         'base',
@@ -236,9 +247,9 @@ const shockveil = form({
       {},
       lf('second', 18, -94, -14, -72, 26, -4),
       lw('M12 -90L-6 -76', 0.55),
-      // The long ventral streamers trail under the chest.
-      lf('base', 40, -66, 24, -6, 13, 4),
-      sub(lf('base', 30, -66, 6, -12, 12, 4), 0.45),
+      // Broad violet ventral fins swept back along the belly, not hanging.
+      lf('second', 40, -68, 6, -36, 20, 4),
+      sub(lf('second', 30, -68, -8, -44, 16, 4), 0.45),
     ),
   ],
   eyes: {
@@ -254,7 +265,7 @@ const shockveil = form({
   center: [-10, -96],
   motion: motion('swim', 'lunge', 0.35, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a dark gill beard flared round the head like a mane, rimmed with a yellow zigzag',
+  hook: 'a dark gill beard flared round the head like a mane, rimmed with a cyan-white zigzag',
   k: 0.86,
   dx: 10,
   dy: -8,
@@ -262,6 +273,6 @@ const shockveil = form({
 });
 
 export default {
-  provenance: provenance('content/families/shockbarb/brief.ts', 'P13', 2),
+  provenance: provenance('content/families/shockbarb/brief.ts', 'P13', 3),
   arts: [shockbarb, shockveil],
 } satisfies FormArtModule;

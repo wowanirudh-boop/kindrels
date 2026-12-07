@@ -4,6 +4,7 @@ import {
   claws,
   el,
   form,
+  hemBand,
   lf,
   limb,
   lw,
@@ -98,11 +99,13 @@ const strataclaw = form({
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.16 } },
+      fur,
       pa(
         'base',
         'M-120 -14C-128 -40 -120 -60 -114 -62C-112 -116 -80 -156 -36 -178C6 -196 50 -186 72 -148C90 -122 92 -80 88 -30Q0 -6 -120 -14Z',
       ),
+      // Terra cue: the belly is caked in ochre soil, a jagged crust in place of a soft belly line.
+      hemBand('second', -130, 96, -46, 40, { n: 8, h: 14, jag: true }),
       lw('M-90 -46Q-82 -40 -74 -46', 0.7),
     ),
     px(

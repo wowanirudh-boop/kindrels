@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dingwhelk:
     'A mountain snail with a coiled shell of hammered brass whose aperture lip flares into a singing-bowl rim; it rings when struck, and each stage adds another bowl-rim ridge and a taller spire.',
-  dinbellow: 'Longer foot and a raised neck; a second flared bowl-rim ridge grows along the whorl.',
+  dinbellow: 'Stretched out in a long glide: a longer foot, the shell laid back and the neck lifted high.',
   dingthrum:
-    'Large, with a taller stepped spire and two rim ridges. Monks set out water after rain; a Dingthrum that drinks rings once, and the whole valley hears it.',
+    'Large and reared tall up a column of foot, the taller stepped spire pointing skyward with two rim ridges. Monks set out water after rain; a Dingthrum that drinks rings once, and the whole valley hears it.',
 };

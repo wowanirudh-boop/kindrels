@@ -4,33 +4,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('riftspin'),
-  version: 1,
+  version: 2,
   concept:
-    'A quartz spider that spins conductive silk across the rifts between floating islands; quartz grows on its abdomen as a crystal cluster, and the largest weaves whole panels of glowing silk between its raised legs.',
+    'A hunched, knobby quartz spider of the floating islands that hunts without a web: it swings a single silk line tipped with a glowing sticky ball, a bolas. Grown, it hangs under a silk bridge strung between two crystal anchors, swinging two bolas, its abdomen split open like a geode.',
   inspiration: [
-    'orb-weaver and jumping spiders: a small front body, a large raised abdomen, banded jointed legs',
-    'quartz geodes and crystal clusters',
-    'a hand loom and its warp threads',
+    'bolas spiders: a squat, warty abdomen larger than the front body; they hang from a short trapeze line and swing a single thread with a sticky ball at passing moths',
+    'quartz geodes and crystal points',
+    'the hunting bolas: weights on a cord swung and thrown',
   ],
   catalog: { kind: 'shared', home: 'sky-shelf', tier: 3, regions: ['fjord', 'canopy', 'sky-shelf'] },
   habitats: ['rifts between floating islands', 'fjord cliff cracks', 'ruined towers in the canopy'],
   plan: 'arachnid',
-  motion: 'breathe idle; pounce attack',
+  motion: 'breathe idle crouched (Riftloom sways under its bridge); pounce attack, slam for Riftloom',
   typeLogic:
-    'Rock: quartz crystals grow from a faceted stone abdomen, and the leg joints are banded with pale quartz. Electric: the quartz is piezoelectric, its cores glow cyan and the silk it spins carries current.',
-  palette: { base: '#3E5560', second: '#D2E8EA', accent: '#3FE0F0' },
+    'Rock: a knobby stone abdomen crowned by pale hexagonal quartz points that grow into a split geode. Electric: the quartz is piezoelectric; the eyes and the bolas ball glow cyan, and the swung silk line carries the charge.',
+  palette: { base: '#66788F', second: '#E4EDF7', accent: '#3FE6F2' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'cyan glowing crystal cores and cyan conductive silk strung between the legs',
-    rock: 'a faceted stone abdomen crowned with pale hexagonal quartz crystals; quartz-banded leg joints',
+    electric: 'a glowing cyan bolas ball on a pale silk line, cyan eyes and fang tips',
+    rock: 'a knobby slate abdomen crowned by pale hexagonal quartz points; a split geode on Riftloom',
   },
-  hook: 'a cluster of pale quartz crystals growing from the abdomen',
+  hook: 'a hunched knobby abdomen crowned by pale quartz points (a split crystal geode on Riftloom)',
   anchors: [
-    'charcoal-teal body with quartz-banded leg joints',
-    'pale quartz crystals with cyan cores on the abdomen',
-    'round cyan eyes and two small fangs',
+    'slate blue-grey body and bent legs with white-blue bands below the knees',
+    'pale quartz points on a knobby abdomen',
+    'a glowing cyan bolas ball on a white-blue silk line (stages 2 and 3)',
   ],
-  eyes: 'two round eyes with cyan irises at the front of the head, plus two small ocelli above them',
+  eyes: 'two round eyes with cyan irises at the front of the small head-thorax',
   stages: [
     {
       formId: formId('riftspin'),
@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric', 'rock'],
-      change: 'base: a small crouched spider with a round abdomen crowned by three quartz points',
+      change:
+        'base: a small hunched spider crouched low on bent banded legs, a knobby abdomen crowned by three quartz points',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'stands tall on high-arched legs and raises its front pair with a zigzag strand of cyan silk between them; the cluster grows to five crystals',
+        'rears up on its back legs, abdomen tilted high with four quartz points, and raises one front leg to swing a white-blue silk line ending in a glowing cyan bolas',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -63,16 +64,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'a broad loom spider: two raised leg pairs hold a fan of cyan silk like warp threads on a loom, and the abdomen becomes a geode with large crystals',
+        'hangs under a horizontal silk bridge strung between two quartz anchors, gripping it with its back legs and swinging two bolas; the abdomen splits open into a geode bristling with large crystals',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a yellow fuzzy spider and a spider with a face pattern on its back. Riftspin is smooth charcoal teal, the abdomen carries crystals, not a face.',
-    'No stinger or tail: it is a spider, not a scorpion.',
-    'Archetypes avoided: a crystal golem; an electric tick; a web-slinging bug with a striped abdomen.',
+    'Nearest roster arachnids: Spindot (spiny star plate, head-down in a round orb web) and Jawdash (scorpion). Riftspin has no orb web: one straight bridge line and dangling bolas balls, and crystal points instead of spines.',
+    'Archetypes avoided: a yellow fuzzy spider; a spider with a face pattern on its back; a crystal golem; an electric tick. The abdomen carries quartz, never a face.',
+    'The bolas balls must read as held on lines, not as wheels or feet: keep the pale line visible from leg tip to ball.',
   ],
-  nameNotes: 'Rift + spin; rift + weave; rift + loom. Shared "rift" root, a spinning-to-weaving progression.',
+  nameNotes:
+    'Rift + spin; rift + weave; rift + loom. Shared "rift" root. The bolas reading fits "spin" (swinging) well; "weave" and "loom" fit less now that it hunts without a web, but the bridge line keeps a thread of it.',
   alternates: ['Riftsilk', 'Riftquartz'],
-  lore: 'Gondola engineers once followed Riftloom silk to find where to string the first cables across the rifts.',
+  lore: 'Gondola engineers once followed Riftloom bridge lines to find where to string the first cables across the rifts; the glowing bolas below them were the first signal lamps.',
 };

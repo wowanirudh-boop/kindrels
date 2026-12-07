@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'fire'],
       change:
-        'a longer body on taller legs; the frills grow into three long flame fronds a side; adds a dorsal crest fin',
+        'a longer body up on tall legs in mid stride, the paddle tail raised; the frills grow into three long flame fronds a side streaming back; adds a dorsal crest fin',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
     },
     {
@@ -65,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'fire'],
       change:
-        'a big salamander with the head raised; the fronds form a crown of gill flames and a glowing third eye-spot opens on the brow; long crested tail',
+        'a big salamander that sits up on its haunches like a seer, hands raised; the fronds form a tall crown of gill flames and a glowing third eye-spot opens on the brow; a crested back and a long tail curled on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
     },
     {
@@ -77,7 +77,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost', 'water'],
       change:
-        'the drowned glacier-lake form: a pale translucent body that hovers; the fronds become long trailing watery veils, hollow glow eyes, and the hind legs and tail fade into frayed veil wisps',
+        'the drowned glacier-lake form: a pale translucent body that hovers, rising at a slant with the forelimbs hanging; the fronds become long trailing watery veils, hollow glow eyes, and the hind legs and tail fade into frayed veil wisps',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins', 'floating'],
       branchNote:
         'Terrace Highlands only: Ignisage levels up in the glacier lake water (climate cold; the glacier-water habitat once Terrace habitats are registered).',

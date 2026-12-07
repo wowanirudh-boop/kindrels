@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gelmoth:
     'A furry alpine moth of the snow-capped observatory range whose frost-scaled wings build up static in the dry cold and shed it as sparks along their edges.',
   gelivolt:
-    'Broad wings spread open with hexagonal ice-crystal eyespots. Astronomers at the dome blame Gelivolts for the crackle on their night recordings.',
+    'Broad wings thrown wide open with hexagonal ice-crystal eyespots and a long trailing hind-wing tail. Astronomers at the dome blame Gelivolts for the crackle on their night recordings.',
 };

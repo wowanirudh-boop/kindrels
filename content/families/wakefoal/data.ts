@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wakefoal:
     'The dawn horse: a small striped three-toed forest horse that grows into a tall, swift steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
   wakemane:
-    'Grows tall and long-legged; the mane rises into a tall gold fan with a forelock, and the toes turn shining gold. Herds of Wakemane face east at first light; herders say the sun rises because they wait for it.',
+    'Grows tall and long-legged and rears on its hind legs. Herds of Wakemane face east at first light; herders say the sun rises because they wait for it.',
 };

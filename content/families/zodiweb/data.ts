@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zodiweb/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zodiweb:
-    'A night orb-weaver whose raised abdomen carries a constellation of pale dots and crescent hooks; it grows into a web-caster holding an orb of silk, or, in First Wilds storms, into a lightning-striped storm spider.',
+    'A twig-thin night spider with two huge forward eyes that rests stretched along a stem, its long legs held together in pairs in an X. It grows into a net-caster that hangs head-down holding a square star-beaded net, or, in First Wilds storms, into a long low storm spider with a lightning-striped abdomen.',
   zodispin:
-    'The abdomen tilts up tall with a five-star constellation. Estuary fishers say every Zodispin carries one constellation, and no two webs in a reed bed share a sky.',
+    'Hangs head-down from two threads by its hind legs. Estuary fishers say every Zodispin net carries one constellation, and no two nets in a reed bed share a sky.',
   zodivolt:
-    'The abdomen stretches long and low. Estuary fishers say every Zodispin carries one constellation, and no two webs in a reed bed share a sky.',
+    'Stretched long and low, front leg pairs reaching forward. Estuary fishers say every Zodispin net carries one constellation, and no two nets in a reed bed share a sky.',
 };

@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -6,316 +6,264 @@ import {
   form,
   jointLeg,
   lf,
-  ln,
   lw,
-  mk,
   motion,
-  pa,
   pc,
   po,
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'marblenip';
-/** Blue-morph shell, cream marble, dark slate tips; orange antennae, later moss green. */
-const pal1 = { base: '#4F7FB8', second: '#E4DCCB', accent: '#2B3550', extra: '#E3874A' };
-const pal2 = { base: '#4F7FB8', second: '#E4DCCB', accent: '#2B3550', extra: '#6E9A4A' };
-const stone = { surface: 'stone' } as const;
+/** Cobalt shell, cream marble claw, navy leg tips and veins; moss green on the adult. */
+const pal1 = {
+  base: '#3F72B8',
+  second: '#E8E0CE',
+  accent: '#1F2A4A',
+  extra: '#7FA6D8',
+};
+const pal2 = {
+  base: '#3F72B8',
+  second: '#E8E0CE',
+  accent: '#1F2A4A',
+  extra: '#6E9A4A',
+};
+const r = Math.round;
 type XY = [number, number];
 
-/** A walking leg: jointed segments with knee caps and a dark tarsal hook. */
-const leg = (pts: XY[], r: number, far: boolean) =>
-  jointLeg(far ? 'accent' : 'base', pts, r, { hook: far ? 'base' : 'accent', knees: true });
+/** Legs on tiptoe: a high knee, then a long shin to a sharp navy tip. */
+const legs = (list: XY[][], rad: number, far: boolean) =>
+  (list as [XY, XY, XY][]).flatMap(([h, k, f]) => [
+    ...jointLeg('base', [h, k, f] as XY[], rad, { knees: true }),
+    sub(
+      lf(
+        'accent',
+        r(k[0] + (f[0] - k[0]) * 0.72),
+        r(k[1] + (f[1] - k[1]) * 0.72),
+        f[0],
+        f[1],
+        far ? 10 : 11,
+        0,
+      ),
+      0.45,
+    ),
+  ]);
 
-/** Moss tufts on stone. */
-const moss = (x: number, y: number, w: number) => sub(tuft('extra', [x, y + 4], [x, y - 14], 4, w), 0.45);
-
-/** Eye stalks on top of the front of the shell, and an antenna flicking up and forward. */
-const stalks = (x: number, y: number, h: number, ant: 'extra' | 'base') => [
-  pa(
-    ant,
-    tube([
-      [x + 18, y + 4, 7.5],
-      [x + 34, y - h * 1.1, 7],
-      [x + 60, y - h * 1.6, 7],
-    ]),
+/** The high, rounded land-crab dome (side view, facing right) with a front rim and a seam. */
+const dome = (cx: number, cy: number, w: number, h: number): Prim[] => [
+  el('base', cx, cy, w, h),
+  lw(
+    `M${r(cx - w * 0.75)} ${r(cy + h * 0.35)}Q${cx} ${r(cy - h * 0.15)} ${r(cx + w * 0.8)} ${r(cy + h * 0.2)}`,
+    0.6,
   ),
-  ca('base', x - 6, y, x - 10, y - h, 7.5, 7),
-  ca('base', x + 12, y + 2, x + 14, y - h + 4, 7.5, 7),
+  lw(
+    `M${r(cx + w * 0.2)} ${r(cy - h * 0.95)}Q${r(cx + w * 0.55)} ${r(cy - h * 0.55)} ${r(cx + w * 0.62)} ${r(cy + h * 0.25)}`,
+    0.5,
+  ),
 ];
 
-/** Splayed legs: each rises out from the shell to a high knee, then angles down and out. */
-type Leg = [XY, XY, XY, XY];
-const legSet = (set: Leg[], r: number, far: boolean) => set.flatMap((p) => leg(p, r, far));
-
-/** The low, wide, faceted carapace with marble veins (scaled about its centre). */
-const shell = (cx: number, cy: number, w: number, h: number) => {
-  const P = (u: number, v: number) => [Math.round(cx + u * w), Math.round(cy + v * h)];
-  const pts = [
-    P(-1, 0.3),
-    P(-0.86, -0.55),
-    P(-0.4, -1),
-    P(0.36, -1),
-    P(0.82, -0.62),
-    P(1, -0.05),
-    P(0.86, 0.6),
-    P(-0.8, 0.75),
-  ].flat();
-  const [ax, ay] = P(-0.4, -1);
-  const [bx, by] = P(-0.24, -0.3);
-  const [c2x, c2y] = P(0.4, -0.34);
-  const [dx_, dy_] = P(0.36, -1);
+/**
+ * The crusher: arm from the shoulder, a marbled cream palm centred at `p` (size `z`, tilt `a`),
+ * fixed and hinged fingers with navy tips, marble veins; `block` cuts it square with step seams.
+ */
+function crusher(s: XY, p: XY, z: number, a: number, block = false): Prim[] {
+  const t = (a * Math.PI) / 180;
+  const [c, n] = [Math.cos(t), Math.sin(t)];
+  const L = (u: number, v: number): XY => [r(p[0] + (c * u - n * v) * z), r(p[1] + (n * u + c * v) * z)];
+  const palm = block
+    ? [L(-1, -0.5), L(-0.6, -0.9), L(0.8, -0.85), L(1.05, -0.1), L(0.85, 0.75), L(-0.8, 0.85)]
+    : [L(-1, -0.4), L(-0.4, -0.85), L(0.7, -0.8), L(1.05, -0.1), L(0.8, 0.7), L(-0.5, 0.8)];
   return [
-    po('base', ...pts),
-    ln(`M${ax} ${ay}L${bx} ${by}L${c2x} ${c2y}L${dx_} ${dy_}`),
-    ln(`M${P(-0.86, -0.55).join(' ')}L${bx} ${by}`),
-    ln(`M${c2x} ${c2y}L${P(0.82, -0.62).join(' ')}`),
-    lw(`M${P(-0.7, -0.2).join(' ')}Q${P(-0.5, 0.1).join(' ')} ${P(-0.6, 0.5).join(' ')}`, 0.7),
-    lw(`M${P(0.1, 0.0).join(' ')}Q${P(0.3, 0.2).join(' ')} ${P(0.2, 0.5).join(' ')}`, 0.6),
-    lw(`M${P(0.55, -0.1).join(' ')}Q${P(0.75, 0.1).join(' ')} ${P(0.7, 0.45).join(' ')}`, 0.7),
+    ca('base', s[0], s[1], ...L(-0.7, 0), Math.max(8, r(z * 0.26)), Math.max(8, r(z * 0.24))),
+    lf('second', ...L(0.6, 0.4), ...L(1.75, 0.4), Math.max(12, r(z * 0.55)), 4),
+    sub(lf('accent', ...L(1.3, 0.4), ...L(1.8, 0.4), Math.max(10, r(z * 0.34)), 3), 0.45),
+    lf('second', ...L(0.6, -0.4), ...L(1.65, -0.6), Math.max(12, r(z * 0.52)), -5),
+    sub(lf('accent', ...L(1.22, -0.57), ...L(1.7, -0.62), Math.max(10, r(z * 0.32)), -4), 0.45),
+    po('second', ...palm.flat()),
+    lw(
+      block
+        ? `M${L(-0.9, -0.2).join(' ')}L${L(-0.3, -0.2).join(' ')}L${L(-0.3, 0.3).join(' ')}L${L(0.4, 0.3).join(' ')}M${L(0.2, -0.8).join(' ')}L${L(0.2, -0.3).join(' ')}L${L(0.9, -0.3).join(' ')}`
+        : `M${L(-0.7, -0.5).join(' ')}Q${L(-0.1, -0.1).join(' ')} ${L(0.1, 0.6).join(' ')}M${L(0.2, -0.75).join(' ')}Q${L(0.5, -0.2).join(' ')} ${L(0.9, 0)}`.replace(
+            /,/g,
+            ' ',
+          ),
+      0.6,
+    ),
   ];
-};
+}
 
+/** Eye stalks rising from the front of the dome. */
+const stalks = (x: number, y: number, h: number): Prim[] => [
+  ca('base', x, y, x - 2, y - h, 6, 5.5),
+  ca('base', x + 20, y + 4, x + 22, y - h + 4, 6, 5.5),
+];
+
+const moss = (x: number, y: number, w: number) => sub(tuft('extra', [x, y + 6], [x, y - 14], 4, w), 0.45);
+
+/* Stage 1: a blue land crab, high-domed, standing tall on its leg tips; one big marbled crusher. */
+const F1: XY[][] = [
+  [
+    [-50, -96],
+    [-82, -128],
+    [-98, -6],
+  ],
+  [
+    [-26, -92],
+    [-54, -132],
+    [-70, -6],
+  ],
+];
+const N1: XY[][] = [
+  [
+    [-40, -88],
+    [-70, -116],
+    [-84, -6],
+  ],
+  [
+    [-12, -84],
+    [-30, -118],
+    [-40, -6],
+  ],
+  [
+    [16, -84],
+    [40, -116],
+    [50, -6],
+  ],
+];
 const marblenip = form({
   id: 'marblenip',
   family,
-  batch: 'P09',
   plan: 'crustacean',
   cls: 's',
   palette: pal1,
   surface: 'chitin',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legSet(
-        [
-          [
-            [-30, -78],
-            [-62, -118],
-            [-82, -50],
-            [-84, -6],
-          ],
-          [
-            [8, -78],
-            [30, -118],
-            [56, -50],
-            [64, -6],
-          ],
-        ],
-        9,
-        true,
-      ),
-    ),
+    pc('legsF', 'legBF', 1, ...legs(F1, 6.5, true)),
+    pc('clawF', 'armF', 2, ...crusher([40, -96], [70, -80], 14, 20)),
     px(
-      'clawF',
-      'armF',
-      2,
-      stone,
-      ca('base', 34, -80, 62, -96, 9, 8),
-      el('base', 76, -100, 18, 13, -20),
-      sub(lf('accent', 84, -106, 106, -110, 13, -2), 0.4),
+      'body',
+      'body',
+      3,
+      { surface: 'stone', belly: { fill: 'extra', depth: 0.22 } },
+      ...dome(-6, -122, 70, 44),
     ),
-    pc('stalks', 'head', 3, ...stalks(24, -104, 50, 'extra')),
-    px('body', 'body', 4, { ...stone, belly: { fill: 'second', depth: 0.26 } }, ...shell(-4, -78, 70, 30)),
-    pc(
-      'legs',
-      'legBN',
-      5,
-      ...legSet(
-        [
-          [
-            [-46, -64],
-            [-84, -106],
-            [-104, -42],
-            [-108, -6],
-          ],
-          [
-            [-18, -58],
-            [-50, -96],
-            [-66, -40],
-            [-64, -6],
-          ],
-          [
-            [18, -58],
-            [50, -96],
-            [74, -40],
-            [80, -6],
-          ],
-        ],
-        9,
-        false,
-      ),
-    ),
-    pc('mouth', 'jaw', 5, sub(el('extra', 62, -66, 9, 11), 0.45)),
-    px(
-      'crusher',
-      'armN',
-      6,
-      { ...stone, role: 'hook' },
-      ca('base', 44, -66, 70, -96, 13, 12),
-      sub(ci('base', 70, -98, 15), 0.5),
-      sub(lf('base', 118, -100, 168, -120, 26, 6), 0.5),
-      sub(lf('accent', 150, -114, 168, -120, 14, 3), 0.4),
-      el('base', 102, -120, 46, 34, -14),
-      mk(el('second', 106, -132, 34, 18, -14)),
-      lw('M84 -134Q98 -122 96 -104', 0.7),
-      lw('M110 -144Q114 -130 128 -126', 0.7),
-      lw('M122 -116L146 -122', 0.8),
-      sub(lf('base', 116, -146, 172, -142, 28, -8), 0.5),
-      sub(lf('accent', 154, -146, 172, -142, 15, -3), 0.4),
-    ),
+    pc('eyes', 'head', 4, ...stalks(36, -150, 20)),
+    pc('legs', 'legBN', 5, ...legs(N1, 7, false)),
+    px('claw', 'armN', 6, { surface: 'stone', role: 'hook' }, ...crusher([40, -100], [78, -98], 30, 10)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [14, -156],
-      [38, -152],
+      [34, -168],
+      [58, -164],
     ],
-    size: 23,
+    size: 20,
   },
-  head: [24, -112],
-  mouth: [62, -66],
-  center: [-4, -78],
+  head: [44, -140],
+  mouth: [56, -104],
+  center: [-6, -122],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'one oversize crushing claw of marbled stone held forward in front of a low, wide blue crab',
-  k: 0.8,
-  dx: -18,
+  dx: -14,
+  hook: 'a high cobalt dome on tiptoe legs with one oversized cream-marbled crusher claw held forward',
 });
 
+/* Stage 2: heavier and lower-set; the crusher is a carved marble block resting forward, the dome grows a mossy stone ridge. */
+const F2: XY[][] = [
+  [
+    [-56, -88],
+    [-90, -118],
+    [-100, -8],
+  ],
+  [
+    [-30, -84],
+    [-60, -122],
+    [-72, -8],
+  ],
+];
+const N2: XY[][] = [
+  [
+    [-44, -80],
+    [-80, -104],
+    [-92, -8],
+  ],
+  [
+    [-14, -76],
+    [-36, -108],
+    [-46, -8],
+  ],
+  [
+    [14, -76],
+    [40, -106],
+    [50, -8],
+  ],
+];
 const marbleclaw = form({
   id: 'marbleclaw',
   family,
-  batch: 'P09',
   plan: 'crustacean',
   cls: 'l',
   palette: pal2,
   surface: 'chitin',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legSet(
-        [
-          [
-            [-36, -96],
-            [-68, -142],
-            [-88, -60],
-            [-90, -6],
-          ],
-          [
-            [8, -96],
-            [32, -140],
-            [58, -60],
-            [64, -6],
-          ],
-        ],
-        11,
-        true,
-      ),
-    ),
+    pc('legsF', 'legBF', 1, ...legs(F2, 7.5, true)),
+    pc('clawF', 'armF', 2, ...crusher([40, -86], [72, -72], 16, 26)),
     px(
-      'clawF',
-      'armF',
-      2,
-      stone,
-      ca('base', 38, -98, 66, -120, 11, 10),
-      el('base', 82, -126, 21, 15, -20),
-      sub(lf('accent', 92, -134, 116, -140, 14, -2), 0.4),
+      'ridge',
+      'crest',
+      3,
+      { surface: 'stone', role: 'feature' },
+      po('base', -64, -146, -58, -166, -30, -166, -26, -184, 14, -184, 18, -166, 40, -164, 46, -146),
+      lw('M-58 -166L-30 -166M-26 -184L14 -184', 0.6),
+      moss(-44, -170, 22),
+      moss(-6, -188, 26),
+      moss(30, -168, 18),
     ),
-    pc('stalks', 'head', 3, ...stalks(28, -150, 38, 'base')),
     px(
       'body',
       'body',
       4,
-      { ...stone, belly: { fill: 'second', depth: 0.24 } },
-      ...shell(-6, -98, 76, 46),
-      sub(
-        po('base', -60, -126, -52, -164, -26, -164, -20, -188, 14, -188, 20, -164, 40, -150, 30, -136),
-        0.5,
-      ),
-      ln('M-52 -164L20 -164'),
-      moss(-40, -164, 26),
-      moss(-4, -188, 30),
-      moss(46, -146, 22),
+      { surface: 'stone', belly: { fill: 'second', depth: 0.2 } },
+      ...dome(-10, -114, 78, 44),
     ),
-    pc(
-      'legs',
-      'legBN',
-      5,
-      ...legSet(
-        [
-          [
-            [-50, -80],
-            [-90, -128],
-            [-110, -50],
-            [-114, -6],
-          ],
-          [
-            [-20, -72],
-            [-54, -118],
-            [-70, -48],
-            [-68, -6],
-          ],
-          [
-            [20, -72],
-            [54, -118],
-            [78, -48],
-            [86, -6],
-          ],
-        ],
-        12,
-        false,
-      ),
-    ),
-    pc('mouth', 'jaw', 5, sub(el('second', 68, -82, 10, 13), 0.45)),
-    px(
-      'crusher',
-      'armN',
-      6,
-      { ...stone, role: 'hook' },
-      ca('base', 46, -84, 74, -112, 16, 15),
-      sub(ci('base', 74, -114, 18), 0.5),
-      sub(lf('base', 136, -104, 188, -126, 30, 6), 0.5),
-      sub(lf('accent', 168, -120, 188, -126, 16, 3), 0.4),
-      po('base', 74, -128, 84, -192, 136, -204, 162, -162, 154, -98, 96, -88),
-      sub(po('second', 90, -184, 132, -194, 144, -174, 98, -168), 0.45),
-      ln('M86 -160L142 -172L160 -150'),
-      ln('M118 -168L122 -92'),
-      lw('M94 -142L102 -138L96 -130L104 -126', 0.8),
-      lw('M132 -150L140 -146L134 -138L142 -134', 0.8),
-      sub(lf('base', 142, -172, 196, -160, 32, -9), 0.5),
-      sub(lf('accent', 178, -166, 196, -160, 17, -3), 0.4),
-      moss(108, -200, 30),
-    ),
+    pc('eyes', 'head', 5, ...stalks(38, -142, 18)),
+    pc('legs', 'legBN', 6, ...legs(N2, 8, false)),
+    px('claw', 'armN', 7, { surface: 'stone', role: 'hook' }, ...crusher([34, -90], [70, -66], 33, 6, true)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'stern',
     at: [
-      [18, -190],
-      [44, -186],
+      [36, -162],
+      [60, -158],
     ],
-    size: 25,
+    size: 21,
   },
-  head: [28, -158],
-  mouth: [68, -82],
-  center: [-6, -98],
-  motion: motion('breathe', 'slam', 0.4, 0.025),
+  head: [46, -134],
+  mouth: [60, -96],
+  center: [-10, -114],
+  motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a crusher claw grown into a carved, stone-plated block with step-glyph seams and moss',
-  k: 0.73,
-  dx: -24,
-  dy: -1,
+  dx: -14,
+  hook: 'a huge carved marble block of a crusher claw held forward, under a cobalt dome with a mossy stepped stone ridge',
 });
 
+/**
+ * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
+ * and the frame counts an eye as `size / 2` while its outline reaches a little further.
+ */
+function eyeCap(a: FormArt): FormArt {
+  const h = a.eyes.size / 2;
+  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
+  const i = Math.max(
+    0,
+    a.pieces.findIndex((p) => p.bone === 'head'),
+  );
+  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
+}
+
 export default {
-  provenance: provenance('content/families/marblenip/brief.ts', 'P09', 1),
-  arts: [marblenip, marbleclaw],
+  provenance: provenance('content/families/marblenip/brief.ts', 'T23d', 2),
+  arts: [eyeCap(marblenip), marbleclaw],
 } satisfies FormArtModule;

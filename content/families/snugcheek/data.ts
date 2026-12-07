@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/snugcheek/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   snugcheek:
-    'A granary dormouse: a round ball of cream fur with huge taut grain-stuffed cheek pouches, paws pressed to them, and a dense bushy cinnamon tail.',
+    'A field hamster of the farm plains in three bold colours, a russet back, white cheek and flank blazes and a black belly, with no tail at all; it stuffs its cheeks with grain and, cornered, rears up on its hind legs to bare its black belly.',
   stashcheek:
-    'Sits up pear-shaped; both cheeks bulge past the face, and the tail grows as long as the body and wraps round its feet like a blanket. A miller who finds a Stashcheek asleep in the loft is said to lose no grain that winter.',
+    'Rears straight up on its hind legs in a threat pose: the black chest and belly bared, both forepaws raised high with digging claws spread, both cheeks puffed and the mouth open in a hiss. Farmhands say never to corner a Stashcheek: it stands up, shows its black belly and will not back down, even to a plough horse.',
 };

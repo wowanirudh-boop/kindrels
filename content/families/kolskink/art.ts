@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, form, limb, ln, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  dustKick,
+  form,
+  hemBand,
+  limb,
+  ln,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'kolskink';
 /** Basalt charcoal, ochre belly and claws, ember eyes, pale basalt column faces. */
@@ -71,6 +86,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, far = false) =>
     foot: 'paw',
     toes: 2,
     footLen: t * 2.6,
+    footFill: 'second',
     ...(far ? {} : { claws: 'second' as const }),
   });
 
@@ -91,6 +107,12 @@ const head = (x: number, y: number, s: number): Prim[] => {
 /** Hex scales in a row: pale on the spine line, charcoal (seams only) below. */
 const hexes = (xs: number[], y: number, r: number, fill: 'extra' | 'base' = 'extra') =>
   xs.map((x) => hex(x, y + (x / 60) ** 2 * 6, r, fill));
+
+/**
+ * Terra cue: black-sand crust. Ochre grit caked in jagged teeth over the lower legs and paws, and
+ * black-sand dust kicked up behind the hind feet from the second stage on.
+ */
+const legCrust = (y: number, h: number) => hemBand('second', -140, 140, y, 40, { jag: true, n: 22, h });
 
 const tail = (pts: [number, number, number][]) =>
   px(
@@ -116,6 +138,7 @@ const kolskink = form({
       stone,
       ...leg([24, -40], [44, -34], [48, -12], 10, true),
       ...leg([-48, -40], [-68, -34], [-64, -12], 10, true),
+      legCrust(-16, 9),
     ),
     tail([
       [-44, -40, 19],
@@ -145,6 +168,7 @@ const kolskink = form({
       stone,
       ...leg([34, -36], [56, -28], [60, -10], 11),
       ...leg([-34, -36], [-56, -28], [-52, -10], 11),
+      legCrust(-16, 9),
     ),
     px(
       'head',
@@ -188,6 +212,7 @@ const kolcrag = form({
       stone,
       ...leg([28, -52], [52, -44], [56, -14], 12, true),
       ...leg([-58, -52], [-82, -44], [-76, -14], 12, true),
+      legCrust(-20, 10),
     ),
     tail([
       [-50, -56, 24],
@@ -221,6 +246,8 @@ const kolcrag = form({
       stone,
       ...leg([40, -48], [64, -36], [68, -12], 13),
       ...leg([-40, -48], [-64, -36], [-58, -12], 13),
+      legCrust(-20, 10),
+      ...dustKick('extra', [-84, -2], 12, -1, 2),
     ),
     px(
       'head',
@@ -289,7 +316,6 @@ const kolossaur = form({
       ...column(-5, -114, 52, 12),
       ...column(18, -112, 36, 11),
       ...hexes([-62, -40, -18, 4, 26], -110, 12),
-      ...hexes([-40, -14, 12], -90, 11, 'base'),
     ),
     px(
       'crown',
@@ -308,6 +334,8 @@ const kolossaur = form({
       stone,
       ...leg([36, -64], [66, -46], [70, -14], 20),
       ...leg([-42, -64], [-70, -46], [-62, -14], 20),
+      legCrust(-26, 12),
+      ...dustKick('extra', [-92, -2], 15, -1, 2),
     ),
     px(
       'head',

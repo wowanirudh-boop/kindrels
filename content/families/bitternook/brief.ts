@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'air'],
       change:
-        'stands taller on longer legs with three longer nape plumes; long dusk-plum plumes grow from the shoulders and drape around it like a cloak',
+        'straightens from the hunch to stand upright and tall on longer legs, neck raised, with three longer nape plumes; long slate and dusk-plum plumes grow from the shoulders and drape around it to the knees like a cloak',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

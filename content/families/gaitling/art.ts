@@ -15,9 +15,11 @@ import {
   pc,
   provenance,
   px,
+  scarBrow,
   sub,
   tube,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'gaitling';
@@ -56,9 +58,12 @@ function leg(
   g: number,
   tw = r * 3.2,
   tf: 'base' | 'second' = 'base',
+  w = 0,
 ) {
   const out = [
     ca(g ? 'accent' : 'second', heel[0], heel[1], foot[0], foot[1], r, r * 0.8),
+    // Fighting cue: pale wraps bound round the shin above the toes, like a kickboxer's tape.
+    ...(w ? wraps('base', heel, foot, r, { n: w, from: 0.5, to: 0.86, band: 11 }) : []),
     ...toes(foot, a, L),
     sub(tuft(tf, hip, heel, 3, tw), 0.5),
   ];
@@ -134,7 +139,7 @@ const gaitling = form({
   cls: 's',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([-22, -92], [-30, -66], [-26, -10], 7, 0, 34, 0, 26)),
+    pc('legsF', 'legFF', 1, ...leg([-22, -92], [-30, -66], [-26, -10], 7, 0, 34, 0, 26, 'base', 1)),
     px(
       'crest',
       'crest',
@@ -150,7 +155,7 @@ const gaitling = form({
       el('base', -12, -104, 50, 46, -6),
       sub(tuft('base', [-52, -118], [-74, -98], 3, 26), 0.45),
     ),
-    pc('legs', 'legFN', 4, ...leg([8, -88], [2, -62], [12, -10], 7, 0, 36, 0, 26)),
+    pc('legs', 'legFN', 4, ...leg([8, -88], [2, -62], [12, -10], 7, 0, 36, 0, 26, 'base', 2)),
     px('wing', 'wingN', 5, down, ...wing([4, -128], [-62, -96], 30, 2)),
     px(
       'head',
@@ -167,6 +172,8 @@ const gaitling = form({
         0.72,
       ),
       sub(tuft('base', [2, -196], [-16, -206], 3, 20), 0.45),
+      // Fighting cue: a heavy scarred brow over the near eye.
+      ...scarBrow('second', [58, -182], 15),
     ),
   ],
   eyes: {
@@ -194,7 +201,7 @@ const gaitstride = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([-36, -126], [-62, -78], [-86, -10], 7, 0, 36, 4)),
+    pc('legsF', 'legFF', 1, ...leg([-36, -126], [-62, -78], [-86, -10], 7, 0, 36, 4, 21, 'base', 2)),
     pc('tail', 'tail1', 1, ...feathers('second', [-74, -140], 166, 186, 3, 60, 18, { shrink: 0.2 })),
     px(
       'crest',
@@ -204,7 +211,13 @@ const gaitstride = form({
       ...feathers('second', [42, -210], 170, 232, 5, 64, 12, { bend: 3, shrink: 0.15 }),
     ),
     px('body', 'body', 3, { belly: { fill: 'extra', depth: 0.3 } }, el('base', -24, -146, 62, 32, -6)),
-    px('legs', 'legFN', 4, { role: 'feature' }, ...leg([2, -124], [30, -82], [26, -10], 8, 0, 40, 4)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      { role: 'feature' },
+      ...leg([2, -124], [30, -82], [26, -10], 8, 0, 40, 4, 25.6, 'base', 2),
+    ),
     pc('wing', 'wingN', 5, ...wing([18, -160], [-88, -132], 40, 3)),
     px(
       'head',
@@ -221,6 +234,7 @@ const gaitstride = form({
         26,
         1,
       ),
+      ...scarBrow('second', [72, -211], 16),
     ),
   ],
   eyes: {
@@ -249,7 +263,7 @@ const gaitstomp = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([-20, -122], [-8, -74], [-14, -10], 9, 0, 44, 5, 34)),
+    pc('legsF', 'legFF', 1, ...leg([-20, -122], [-8, -74], [-14, -10], 9, 0, 44, 5, 34, 'base', 2)),
     px('tail', 'tail1', 1, { role: 'feature' }, ...plumes([-70, -140], [112, 124], 150)),
     px(
       'crest',
@@ -260,7 +274,13 @@ const gaitstomp = form({
     ),
     px('body', 'body', 3, { belly: { fill: 'extra', depth: 0.3 } }, el('base', -28, -150, 58, 38, -22)),
     pc('wing', 'wingN', 4, ...wing([6, -170], [-96, -128], 44, 4)),
-    px('legs', 'legFN', 5, { role: 'feature' }, ...leg([0, -132], [38, -96], [90, -118], 10, -12, 44, 5, 38)),
+    px(
+      'legs',
+      'legFN',
+      5,
+      { role: 'feature' },
+      ...leg([0, -132], [38, -96], [90, -118], 10, -12, 44, 5, 38, 'base', 3),
+    ),
     px(
       'head',
       'head',
@@ -276,6 +296,7 @@ const gaitstomp = form({
         26,
         1.05,
       ),
+      ...scarBrow('second', [60, -217], 17),
     ),
   ],
   eyes: {
