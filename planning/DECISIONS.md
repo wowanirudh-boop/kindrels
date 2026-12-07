@@ -17,3 +17,18 @@ Minor decisions taken by the assistant, each with its rationale. Major decisions
 | 2026-12-07 | The determinism check bans `Math.random`, `Date.now`, `performance.now` and `crypto.getRandomValues` in `src/contracts`, `src/engine` and `content/`. | Wall-clock reads break replays as surely as ambient randomness; time is passed in from the game layer. |
 | 2026-12-07 | dependency-cruiser parses with swc (`@swc/core`), not the TypeScript compiler. | dependency-cruiser 18.9 cannot use the TypeScript 7.0 API; checked with planted violations (engine → game, engine → Phaser, content → engine, content → Phaser), all four caught. Revisit at TypeScript 7.1. |
 | 2026-12-07 | `noUncheckedIndexedAccess` is on from the start. | Array and record lookups by id are common in content code; turning it on later would mean a large retrofit. |
+| 2026-12-07 | Content registers through an eager `import.meta.glob` in sorted path order; family art (`**/art.ts`) loads lazily. Modules without a content pack (briefs, plans) are ignored. | No hand-maintained index; no art in the initial chunk (I1). |
+| 2026-12-07 | The registry reports problems as issues instead of throwing; a test requires `CONTENT_ISSUES` to be empty. | Every problem is listed at once, not just the first (I1). |
+| 2026-12-07 | Content files write ids as plain strings; the define helpers brand them and the registry checks format and every reference. | Less boilerplate in thousands of content entries, same safety (I1). |
+| 2026-12-07 | Positions inside bands are integers in per mille everywhere (routes, halls, trainers, story position). | No floating-point drift between machines (I1, REVIEW N4). |
+| 2026-12-07 | The volatile status "taunted" is renamed "provoked"; capture actions name the orb by `orbId`; `CaptureMethod` gains `'npc'`. | Avoids a franchise-specific term flagged in REVIEW D4 (I1). |
+| 2026-12-07 | Evolution conditions: expertise in points (`minPoints`); the stat-comparison condition is dropped; habitat conditions take a climate or the underground flag. | One expertise scale; habitats follow the six-climate rule (I1). Reversible if a family needs a stat condition. |
+| 2026-12-07 | `CpRules.perTurn` is renamed `maxCallsPerTurn`; `BattleRules` gains `objective` (defeat all, guard an ally, survive) and `carryStamina`. | Clearer names; carry-over per N2 (I1). |
+| 2026-12-07 | Rival, faction, class and Call ids are open (branded) sets. | Their counts wait on owner questions M3 and M5 (I1). |
+| 2026-12-07 | `completedRegionCount` counts regions with status `'complete'`. | One definition for every caller (I1). |
+| 2026-12-07 | Climates per form live in the family's data (`FamilyData.habitats`). | One source for habitat facts (I1). |
+| 2026-12-07 | `SeedNpcExpertise` returns a new Kindrel; `LevelMoveset` is bound to a content database by a factory. | Pure functions, easier to test (I1). |
+| 2026-12-07 | Stamina costs and learnset level slots stay with their owning tracks (combat, T4), not in contracts. | Contracts hold shapes and frozen shared tables only (I1). |
+| 2026-12-07 | `AreaId` stays a flat kebab id, not `<region>/<area>`. | Changes to `ids.ts` had to be additive while T1 was building on it (I1). |
+| 2026-12-07 | The name scan checks each line as written and with camelCase split, hashes joined phrases too, scans `design/` (except `GDD.md`) and `.github`, and prints only hash prefixes. Phrases split across a line break are not caught. | Catches identifiers as well as prose without ever printing a franchise term (I1). |
+| 2026-12-07 | The settings slice gains `alwaysDay`. | Accessibility option from the UI draft (I1). |

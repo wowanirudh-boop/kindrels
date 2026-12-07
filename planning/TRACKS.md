@@ -20,9 +20,14 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | Track | State |
 |---|---|
 | Planning | Done: 8 drafts, review, this plan |
-| I0 Scaffold and CI | In review (`claude/I0`) |
-| I1 Contracts | Part 1 (ids, provenance, art) merged; part 2 (remaining contracts, registry, name scan) in review (`claude/I1-core`) |
-| Wave 1 (T1–T6) | After I1 |
+| I0 Scaffold and CI | Done (PR #3): checks on every pull request; no deployment yet (owner action) |
+| I1 Contracts | Done (PRs #4, #6): all contracts, content registry, name scan in CI |
+| T1 Creature pilot | Running (`claude/T1`); Gate M2 at exit |
+| T2 Determinism and save | Running (`claude/T2`) |
+| T3 Battle core, type chart | Running (`claude/T3`) |
+| T4 Progression numbers | Running (`claude/T4`) |
+| T5 UI foundations | Running (`claude/T5`): milestone 1 (input, viewport) first, then kit and gallery |
+| T6 Overworld engine | Starts when T5 milestone 1 merges |
 
 ## The plan
 
