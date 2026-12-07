@@ -3,6 +3,7 @@ import '@fontsource/nunito/400.css';
 import Phaser from 'phaser';
 import { getAudio } from '../../platform/audio';
 import { getInput } from '../../platform/input';
+import { installArtRuntime } from '../art/boot';
 import { BootScene } from './BootScene';
 
 /** Entry point. Later tracks replace the boot scene with the real scene flow. */
@@ -17,6 +18,8 @@ export const game = new Phaser.Game({
 // Window-level services start with the page, so no scene owns them (held keys, audio unlock).
 getInput();
 getAudio();
+// The creature-art runtime: manifest decoded, bakery ready; family art loads when a scene asks.
+installArtRuntime(game);
 
 // Test-only scene state for the browser checks: ?test=1 (track T18).
 if (__TEST_HOOKS__ && new URLSearchParams(location.search).has('test'))

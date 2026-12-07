@@ -1,7 +1,7 @@
 /**
  * Held items (REVIEW.md P4). A Kindrel holds one; it is never used up. Its effects are talent
  * kinds that accept the `item` source, so the battle reads them like an always-on talent
- * (`heldItemTalent` in src/engine/progression/items).
+ * (`heldItemBattleTalent` in src/engine/progression/kindrel).
  */
 import { TYPE_IDS } from '../../src/contracts/ids';
 import { defineContent } from '../_lib';

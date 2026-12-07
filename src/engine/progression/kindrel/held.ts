@@ -1,7 +1,7 @@
 /**
  * A held item in battle (REVIEW.md P4; track T13b): an always-on talent carrying the item's
- * effects, with id `held-<item id>`. `toBattleKindrel` adds it; progression's items module
- * (`withHeldItem`) builds the same talent for callers that start from a battle copy.
+ * effects, with id `held-<item id>`. `toBattleKindrel` is the only path that adds it: callers
+ * build the battle copy from the Kindrel (which carries `heldItem`) and never add it again.
  */
 import type { ActiveTalent } from '../../../contracts/battle';
 import { type ItemId, talentId } from '../../../contracts/ids';
