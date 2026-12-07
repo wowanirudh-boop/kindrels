@@ -95,8 +95,7 @@ function frill(root: XY, a0: number, a1: number, n: number, len: number, _w: num
   }
   d += 'Z';
   const out = [pa(fill, d)];
-  for (let i = 1; i < n; i++)
-    out.push(lw(`M${at(a0 + step * i, 0.3)}L${at(a0 + step * i, 0.94)}`, 0.7));
+  for (let i = 1; i < n; i++) out.push(lw(`M${at(a0 + step * i, 0.3)}L${at(a0 + step * i, 0.94)}`, 0.7));
   return out;
 }
 
@@ -221,7 +220,9 @@ const jaspling = form({
 
 /** Back plates down an upright spine: triangles pointing back (−x) from each [x, y, h]. */
 const backPlates = (pts: [number, number, number][]) =>
-  pts.map(([x, y, h]) => sub(po('second', x + 4, y - h * 0.55, x + 4, y + h * 0.55, x - h, y + h * 0.3), 0.45));
+  pts.map(([x, y, h]) =>
+    sub(po('second', x + 4, y - h * 0.55, x + 4, y + h * 0.55, x - h, y + h * 0.3), 0.45),
+  );
 
 /**
  * Jaspermaw rears up on its hind legs like a frilled lizard in full display: tail braced on the

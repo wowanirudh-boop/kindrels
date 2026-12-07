@@ -21,8 +21,7 @@ export const brief: FamilyBrief = {
   palette: { base: '#D6B45E', second: '#9A5636', accent: '#4E9A36', extra: '#3E261A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass:
-      'a round tumbleweed coat of tangled stems with green leaf sprouts; seed burrs on the final',
+    grass: 'a round tumbleweed coat of tangled stems with green leaf sprouts; seed burrs on the final',
   },
   hook: 'a round tumbleweed coat of tangled straw-gold stems with green leaf sprouts',
   anchors: [

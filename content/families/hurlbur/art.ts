@@ -1,5 +1,22 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, limb, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'hurlbur';
 /** Dry straw-gold tumbleweed stems, a russet-tan face and belly, leaf-green sprouts, dark brown nose, claws and burrs. */
@@ -12,7 +29,16 @@ const rad = (d: number) => (d * Math.PI) / 180;
  * into `n` rounded stem loops that bulge out by `bulge`, from angle a0 to a1 (degrees, y down);
  * closed along the chord between them.
  */
-function ball(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n: number, bulge: number): string {
+function ball(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  a0: number,
+  a1: number,
+  n: number,
+  bulge: number,
+): string {
   const P = (a: number, k: number) =>
     `${r(cx + Math.cos(rad(a)) * (rx * k))} ${r(cy + Math.sin(rad(a)) * (ry * k))}`;
   const kb = 1 + bulge / Math.min(rx, ry);
@@ -42,7 +68,10 @@ function tangle(cx: number, cy: number, rx: number, ry: number): Prim[] {
   return arcs.map(([a, b, k, bend]) => {
     const p: [number, number] = [cx + Math.cos(rad(a)) * rx * k, cy + Math.sin(rad(a)) * ry * k];
     const q: [number, number] = [cx + Math.cos(rad(b)) * rx * k, cy + Math.sin(rad(b)) * ry * k];
-    const m: [number, number] = [(p[0] + q[0]) / 2 - (q[1] - p[1]) * bend, (p[1] + q[1]) / 2 + (q[0] - p[0]) * bend];
+    const m: [number, number] = [
+      (p[0] + q[0]) / 2 - (q[1] - p[1]) * bend,
+      (p[1] + q[1]) / 2 + (q[0] - p[0]) * bend,
+    ];
     return lw(`M${r(p[0])} ${r(p[1])}Q${r(m[0])} ${r(m[1])} ${r(q[0])} ${r(q[1])}`, 1.2);
   });
 }
@@ -75,7 +104,10 @@ const burr = (x: number, y: number, s: number) => {
   }
   return [
     sub(po('extra', ...pts), 0.45),
-    lw(`M${r(x - s * 0.35)} ${r(y - s * 0.2)}Q${x} ${r(y + s * 0.25)} ${r(x + s * 0.35)} ${r(y - s * 0.2)}`, 0.6),
+    lw(
+      `M${r(x - s * 0.35)} ${r(y - s * 0.2)}Q${x} ${r(y + s * 0.25)} ${r(x + s * 0.35)} ${r(y - s * 0.2)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -133,7 +165,13 @@ const hurlbur = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('feetF', 'legBN', 1, ...foot('second', [-44, -30], 12).slice(0, 3), ...foot('second', [30, -30], 12).slice(0, 3)),
+    pc(
+      'feetF',
+      'legBN',
+      1,
+      ...foot('second', [-44, -30], 12).slice(0, 3),
+      ...foot('second', [30, -30], 12).slice(0, 3),
+    ),
     px('body', 'body', 2, { surface: 'fur' }, el('second', 0, -36, 64, 30)),
     pc('feet', 'legFN', 3, ...foot('second', [-24, -26], 12.5), ...foot('second', [48, -26], 12.5)),
     px(
@@ -171,8 +209,25 @@ const hurlbur = form({
 });
 
 /** A long running leg: haunch, shin and a clawed paw. */
-const runLeg = (fill: 'second' | 'base', hip: [number, number], knee: [number, number], ankle: [number, number], t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.8, fill, foot: 'paw', toes: 2, claws: 'extra', footLen: t * 2 });
+const runLeg = (
+  fill: 'second' | 'base',
+  hip: [number, number],
+  knee: [number, number],
+  ankle: [number, number],
+  t: number,
+) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.8,
+    fill,
+    foot: 'paw',
+    toes: 2,
+    claws: 'extra',
+    footLen: t * 2,
+  });
 
 /**
  * Hurlbramble: grown long-legged, it bounds along on all fours at full stretch under a great
@@ -213,7 +268,14 @@ const hurlbramble = form({
       ...runLeg('second', [-46, -92], [-76, -62], [-112, -36], 18),
       ...runLeg('second', [58, -96], [92, -84], [122, -50], 18),
     ),
-    px('body', 'body', 2, { surface: 'fur' }, el('second', 4, -94, 82, 38, -6), lw('M-40 -66Q4 -54 52 -66', 0.6)),
+    px(
+      'body',
+      'body',
+      2,
+      { surface: 'fur' },
+      el('second', 4, -94, 82, 38, -6),
+      lw('M-40 -66Q4 -54 52 -66', 0.6),
+    ),
     px(
       'coat',
       'body',
