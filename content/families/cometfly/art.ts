@@ -1,46 +1,30 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ci,
-  claws,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'cometfly';
 /** Indigo shell, glowing pale-gold lantern, pale star dots, amber constellation and pronotum rim. */
 const palette = { base: '#2E2F72', second: '#F6DE84', accent: '#DCE4FF', extra: '#E3703F' };
 const shell = { surface: 'chitin' } as const;
 
-/** Half of a tilted orbit ring (an ellipse around cx, cy) as a thin tube: back (upper) or front half. */
-function orbit(cx: number, cy: number, rx: number, ry: number, tilt: number, front: boolean): Prim {
-  const a = (tilt * Math.PI) / 180;
-  const pts: [number, number, number][] = [];
-  for (let i = 0; i <= 10; i++) {
-    const t = Math.PI * (front ? i / 10 : 1 + i / 10);
-    const x = Math.cos(t) * rx;
-    const y = Math.sin(t) * ry;
-    pts.push([
-      Math.round(cx + x * Math.cos(a) - y * Math.sin(a)),
-      Math.round(cy + x * Math.sin(a) + y * Math.cos(a)),
-      5.5,
-    ]);
-  }
-  return pa('accent', tube(pts));
-}
+type XY = [number, number];
 
-const legs = (sets: [number, number][][], r: number, fill: 'base' | 'second') =>
-  sets.flatMap((pts) => jointLeg(fill, pts, r, { hook: 'extra' }));
+const legs = (sets: XY[][], r: number): Prim[] =>
+  sets.flatMap((pts) => jointLeg('base', pts, r, { knees: true }));
+
+/** A short clubbed antenna from the head to a rounded club. */
+const antenna = (x0: number, y0: number, x1: number, y1: number): Prim[] => [
+  ca('base', x0, y0, x1, y1, 5.5, 5.5),
+  sub(el('base', x1 + 4, y1 - 3, 10, 7, -30), 0.45),
+];
+
+/** The constellation: amber stars on the lantern, joined by thin lines. */
+const stars: XY[] = [
+  [-30, -76],
+  [-52, -60],
+  [-72, -78],
+  [-90, -58],
+  [-64, -44],
+];
 
 const cometfly = form({
   id: 'cometfly',
@@ -50,7 +34,6 @@ const cometfly = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('orbitBack', 'tail1', 1, { surface: 'glossy' }, orbit(-66, -62, 50, 15, -22, false)),
     pc(
       'legsF',
       'legFF',
@@ -58,66 +41,50 @@ const cometfly = form({
       ...legs(
         [
           [
-            [50, -76],
-            [78, -60],
-            [94, -26],
+            [54, -64],
+            [80, -46],
+            [90, -8],
           ],
           [
-            [24, -76],
-            [38, -56],
-            [32, -26],
-          ],
-          [
-            [-2, -74],
-            [-18, -56],
-            [-26, -26],
+            [6, -58],
+            [-8, -38],
+            [-20, -8],
           ],
         ],
-        6.6,
-        'base',
+        6,
       ),
     ),
-    pc(
-      'antennaF',
-      'earN',
+    pc('antennaF', 'earN', 2, ...antenna(78, -100, 96, -126)),
+    px(
+      'hindwing',
+      'wingF',
       2,
-      pa(
-        'base',
-        tube([
-          [76, -108, 5.5],
-          [90, -132, 5.5],
-          [104, -146, 5.5],
-        ]),
-      ),
+      { surface: 'matte' },
+      lf('accent', 10, -108, -96, -158, 34, -10),
+      lw('M2 -112Q-40 -140 -82 -154', 0.6),
+      lw('M-10 -110Q-44 -128 -72 -136', 0.5),
     ),
     px(
       'lantern',
       'tail1',
       3,
       { role: 'hook', surface: 'glossy' },
-      el('second', -52, -64, 48, 32, -10),
-      sub(el('second', -74, -58, 30, 26, -14), 0.45),
-      sub(el('second', -92, -54, 18, 18, -14), 0.45),
-      ci('extra', -40, -72, 6),
-      ci('extra', -58, -58, 6),
-      ci('extra', -80, -66, 6),
-      lw('M-40 -72L-58 -58L-80 -66', 0.6),
+      el('second', -58, -64, 58, 36, 6),
+      sub(el('second', -86, -58, 32, 28, 10), 0.45),
+      lw('M-28 -98Q-14 -66 -24 -34', 0.6),
+      lw('M-60 -98Q-48 -64 -58 -30', 0.6),
+      ...stars.map(([x, y]) => mk(ci('extra', x, y, 7))),
+      lw('M-30 -76L-52 -60L-72 -78L-90 -58', 0.5),
+      lw('M-52 -60L-64 -44', 0.5),
     ),
-    px(
-      'wing',
-      'wingN',
-      4,
-      { surface: 'matte' },
-      lf('accent', 14, -108, -70, -188, 36, -12),
-      lw('M8 -112Q-32 -150 -60 -176', 0.6),
-    ),
+    px('thorax', 'body', 4, shell, el('base', 24, -74, 36, 24, -6)),
     px(
       'elytra',
-      'body',
+      'wingN',
       5,
       { ...shell, marking: { kind: 'spots', fill: 'accent', n: 6, size: 0.09, seed: 4 } },
-      pa('base', 'M52 -110C20 -138 -46 -136 -84 -104C-92 -96 -86 -86 -76 -88C-40 -96 10 -94 52 -88Z'),
-      lw('M44 -100Q-10 -116 -74 -96', 0.6),
+      pa('base', 'M44 -98C20 -120 -30 -134 -78 -138C-60 -118 -30 -94 0 -82C16 -78 34 -82 44 -98Z'),
+      lw('M36 -96Q-10 -110 -64 -130', 0.6),
     ),
     pc(
       'legs',
@@ -126,82 +93,54 @@ const cometfly = form({
       ...legs(
         [
           [
-            [42, -74],
-            [64, -58],
-            [76, -26],
+            [44, -62],
+            [66, -46],
+            [76, -8],
           ],
           [
-            [18, -72],
-            [22, -54],
-            [8, -26],
+            [22, -58],
+            [30, -36],
+            [16, -8],
           ],
           [
-            [-8, -72],
-            [-32, -56],
-            [-46, -26],
+            [-2, -56],
+            [-26, -38],
+            [-38, -8],
           ],
         ],
         6.5,
-        'second',
       ),
     ),
-    px('orbit', 'tail1', 7, { surface: 'glossy' }, orbit(-66, -62, 50, 15, -22, true)),
     px(
       'head',
       'head',
-      8,
+      7,
       shell,
-      ci('base', 74, -82, 28),
-      mk(el('second', 84, -78, 22, 24, -10)),
-      pa('base', 'M28 -96C28 -124 74 -132 98 -106C102 -98 96 -92 88 -96C72 -106 50 -104 28 -96Z'),
-      mk(pa('extra', 'M30 -104C44 -128 80 -130 98 -106C88 -114 62 -120 30 -104Z')),
-      ...claws(
-        'base',
-        [
-          [92, -66],
-          [84, -62],
-        ],
-        11,
-        80,
-        0.5,
-      ),
+      ci('base', 76, -80, 26),
+      mk(el('second', 86, -76, 20, 22, -10)),
+      pa('base', 'M30 -94C34 -122 76 -126 96 -102C100 -94 94 -90 86 -94C70 -102 50 -102 30 -94Z'),
+      mk(pa('extra', 'M34 -106C48 -124 80 -126 96 -102C86 -110 62 -116 34 -106Z')),
+      lw('M100 -66Q94 -60 86 -62', 0.8),
     ),
-    pc(
-      'antenna',
-      'earN',
-      9,
-      pa(
-        'base',
-        tube([
-          [86, -104, 5.5],
-          [104, -124, 5.5],
-          [120, -134, 5.5],
-          [130, -152, 5.5],
-        ]),
-      ),
-      sub(ci('base', 104, -124, 6.5), 0.4),
-      sub(ci('base', 120, -134, 6.5), 0.4),
-    ),
+    pc('antenna', 'earN', 8, ...antenna(90, -96, 112, -118)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [70, -86],
-      [90, -84],
+      [74, -82],
+      [94, -80],
     ],
-    size: 24,
+    size: 22,
     iris: 'accent',
   },
-  head: [76, -86],
-  mouth: [98, -72],
-  center: [-20, -84],
+  head: [80, -82],
+  mouth: [100, -66],
+  center: [-14, -70],
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a glowing segmented lantern abdomen holding a constellation, circled by a small orbit ring',
+  hook: 'a long glowing segmented lantern abdomen holding a five-star constellation',
   batch: 'P02',
-  k: 0.94,
-  dy: 20,
-  dx: -4,
+  k: 1,
 });
 
 export default {
