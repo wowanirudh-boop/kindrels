@@ -162,8 +162,8 @@ const bladedart = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [34, -198], 30, -1, false)),
-    px('wingFH', 'tail2', 1, steel, ...blade([2, -120], [-58, -186], 32, -1, false)),
+    px('wingF', 'wingF', 1, steel, ...blade([14, -124], [-30, -200], 30, -1, false)),
+    px('wingFH', 'tail2', 1, steel, ...blade([2, -120], [-84, -166], 32, -1, false)),
     px(
       'abdomen',
       'tail1',
@@ -180,8 +180,8 @@ const bladedart = form({
       { marking: { kind: 'stripes', fill: 'extra', n: 2, size: 0.16, angle: 32 } },
       el('base', 4, -96, 34, 30, -28),
     ),
-    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-90, -158], 36, -1)),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-16, -200], 34, -1)),
+    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-100, -140], 36, -1)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-64, -194], 34, -1)),
     px('head', 'head', 7, { surface: 'glossy' }, ...head(58, -106, 1)),
   ],
   eyes: {
@@ -220,8 +220,8 @@ const bladehawker = form({
       'abdomen',
       'tail1',
       2,
-      { marking: { kind: 'bands', fill: 'extra', n: 7, size: 0.16, angle: 80 } },
-      ...abdomen([8, -122], [-100, -116], 15, 10, 8),
+      { marking: { kind: 'bands', fill: 'extra', n: 5, size: 0.2, angle: 80 } },
+      ...abdomen([8, -122], [-98, -116], 17, 12, 7),
     ),
     px(
       'shears',
@@ -229,10 +229,10 @@ const bladehawker = form({
       2,
       { ...steel, role: 'feature' },
       // The tail tip forks into two steel shear blades.
-      lf('second', -96, -120, -122, -140, 15, -6),
-      lf('second', -96, -112, -122, -94, 15, 6),
-      sub(lf('extra', -110, -131, -122, -140, 11, -3), 0.4),
-      sub(lf('extra', -110, -103, -122, -94, 11, 3), 0.4),
+      lf('second', -94, -122, -118, -142, 16, -6),
+      lf('second', -94, -110, -118, -92, 16, 6),
+      sub(lf('extra', -107, -133, -118, -142, 11, -3), 0.4),
+      sub(lf('extra', -107, -101, -118, -92, 11, 3), 0.4),
       sub(ci('extra', -98, -116, 6), 0.45),
     ),
     pc('legs', 'legFF', 3, ...legs(36, -110, 0.6)),
