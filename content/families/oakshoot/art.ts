@@ -87,14 +87,13 @@ const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true, bark = fa
     const L = Math.hypot(dx, dy) || 1;
     const [ux, uy, vx, vy] = [dx / L, dy / L, -dy / L, dx / L];
     const P = (u: number, v: number) => `${r(knee[0] + ux * u + vx * v)} ${r(knee[1] + uy * u + vy * v)}`;
-    for (const v of [-rs * 0.4, rs * 0.35])
-      out.push(
-        lw(
-          `M${P(L * 0.12, v)}Q${P(L * 0.4, v + rs * 0.25)} ${P(L * 0.62, v - rs * 0.1)}L${P(L * 0.85, v + rs * 0.15)}`,
-          0.7,
-        ),
-      );
-    out.push(lw(`M${P(L * 0.5, -rs * 0.9)}Q${P(L * 0.56, 0)} ${P(L * 0.5, rs * 0.9)}`, 0.6));
+    out.push(
+      lw(
+        `M${P(L * 0.1, -rs * 0.1)}Q${P(L * 0.4, rs * 0.3)} ${P(L * 0.62, -rs * 0.15)}L${P(L * 0.88, rs * 0.1)}`,
+        0.7,
+      ),
+    );
+    out.push(lw(`M${P(L * 0.42, -rs * 0.9)}Q${P(L * 0.5, 0)} ${P(L * 0.42, rs * 0.9)}`, 0.6));
   }
   if (near) {
     out.push(lw(`M${r(fx + rs * 0.35)} ${fy - 6}L${r(fx + rs * 0.4)} ${fy + 6}`, 0.6));
@@ -234,7 +233,7 @@ function tapir(s: TapirSpec) {
     palette,
     surface: 'matte',
     pieces: [
-      px('legsF', 'legFF', 1, hide, ...s.legsF.flatMap((l) => leg(l, false, bark))),
+      px('legsF', 'legFF', 1, hide, ...s.legsF.flatMap((l) => leg(l, false))),
       ...(s.frondsF.length
         ? [
             px(
@@ -332,8 +331,8 @@ const oakshoot = tapir({
   hook: 'a single sprig of three steel-edged leaflets on the back of a striped calf',
   /** Sits back on its haunches like a puppy, head up. */
   rot: [-56, -44, -26, 0, 26],
-  k: 1.1,
-  dx: -10,
+  k: 0.96,
+  dx: 8,
 });
 
 const oakshear = tapir({
@@ -374,8 +373,8 @@ const oakshear = tapir({
   eye: 21,
   folds: ['M-48 -88Q-14 -80 22 -88', 'M-30 -84L-22 -100', 'M-6 -82L2 -96'],
   hook: 'a fan of five steel-edged frond blades along the spine',
-  k: 0.86,
-  dx: -12,
+  k: 0.84,
+  dx: -4,
 });
 
 const oakglaive = tapir({
@@ -421,8 +420,8 @@ const oakglaive = tapir({
   rot: [-90, -70, -32],
   curl: true,
   bark: true,
-  k: 0.8,
-  dx: 20,
+  k: 0.76,
+  dx: 18,
 });
 
 export default {

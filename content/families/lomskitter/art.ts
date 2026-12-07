@@ -2,8 +2,6 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
-  dustKick,
   el,
   feathers,
   form,
@@ -302,7 +300,7 @@ const lomhollow = form({
       sub(el('second', -28, -70, 15, 24, 10), 0.5),
       ca('accent', -28, -56, -34, -12, 9, 8),
       ...foot(-46, -6, 38, 'accent'),
-      hemBand('second', -80, 20, -30, 40, { jag: true, n: 4, h: 8 }),
+      hemBand('second', -80, 20, -22, 40, { jag: true, n: 5, h: 8 }),
     ),
     px(
       'body',
@@ -335,9 +333,8 @@ const lomhollow = form({
       sub(el('second', 24, -70, 16, 26, -8), 0.5),
       ca('accent', 26, -54, 30, -12, 10, 9),
       ...foot(18, -6, 42, 'accent'),
-      hemBand('second', 0, 80, -30, 40, { jag: true, n: 4, h: 8 }),
-      ...spadeClaws('second', [56, -8], 24, { n: 3, angle: 12, spread: 24 }),
-      ...dustKick('second', [-58, -2], 13, -1, 2),
+      hemBand('second', 0, 80, -22, 40, { jag: true, n: 5, h: 8 }),
+      ...spadeClaws('second', [54, -10], 31, { n: 2, angle: 4, spread: 16 }),
     ),
     px(
       'head',

@@ -44,8 +44,15 @@ const tail = (pts: [number, number, number][]) => {
     const [x, y, w] = pts[i] as [number, number, number];
     out.push(sub(ci('extra', x, y, Math.max(6.5, w * 0.75)), 0.4));
   }
-  const [x, y] = pts[pts.length - 1] as [number, number, number];
-  out.push(lf('accent', x + 2, y, x - 24, y + 14, 14, -6));
+  // The tip frays into a violet ghost wisp, drifting back and down.
+  const [x, y, w] = pts[pts.length - 1] as [number, number, number];
+  out.unshift(
+    wispTrail('accent', [x - w * 2.6, y - 8], [x + w * 2.2, y - 2], w * 6.5, {
+      angle: 120,
+      lobes: 2,
+      curl: 0.9,
+    }),
+  );
   return out;
 };
 
@@ -212,6 +219,7 @@ const gloamtide = form({
           [-14, -60],
         ],
       ),
+      lf('accent', -62, -18, -88, 2, 13, 6),
       hemBand('extra', -100, 30, -58, 50, { n: 3, h: 8 }),
     ),
     px('head', 'head', 5, gel, ...head(102, -136, 1.1)),

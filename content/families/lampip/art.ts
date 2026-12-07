@@ -72,8 +72,8 @@ function lantern(x: number, y: number, rx: number, ry: number, ang: number, segs
  * Light: a lemon ray frill of skin fanned behind the head (centre `c`, head radius `r`), larger
  * each stage.
  */
-const frill = (c: XY, r: number, len: number, a0 = 110, a1 = 265, n = 5) =>
-  px('frill', 'head', 5, {}, rayFrill('accent', [c[0] - r * 0.15, c[1]], r * 0.85, r + len, a0, a1, n));
+const frill = (c: XY, r: number, len: number, a0 = 110, a1 = 265, n = 5, inner = 0.85) =>
+  px('frill', 'head', 5, {}, rayFrill('accent', [c[0] - r * 0.15, c[1]], r * inner, r + len, a0, a1, n));
 
 /** A row of insect legs: hip, knee and foot for each, with tarsal hooks on the near side. */
 const legs = (fill: 'second', rows: XY[][], r: number, hook: boolean) =>
@@ -283,7 +283,7 @@ const lampbeam = form({
         true,
       ),
     ),
-    frill([82, -100], 30, 44, 95, 215, 4),
+    frill([82, -100], 30, 58, 190, 300, 4, 1.4),
     pc(
       'head',
       'head',
@@ -377,7 +377,7 @@ const lampcrown = form({
       star('accent', 40, -196, 58, 5, 0.45, -90),
       sub(star('base', 40, -196, 36, 5, 0.5, -90), 0.45),
     ),
-    frill([86, -156], 32, 50, 95, 225, 4),
+    frill([86, -156], 32, 64, 165, 255, 3, 1.4),
     pc(
       'head',
       'head',

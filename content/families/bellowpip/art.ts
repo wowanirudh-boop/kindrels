@@ -116,7 +116,7 @@ const bellowpip = form({
       mk(el('second', 40, -120, 28, 32)),
       tuft('base', [8, -166], [-6, -192], 3, 34),
     ),
-    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([58, -130], [116, -158], 15, 22, 2)),
+    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([58, -130], [116, -158], 18, 22, 2)),
   ],
   eyes: {
     style: 'gentle',
@@ -151,8 +151,8 @@ const bellowbeak = form({
       'feet',
       'legFN',
       1,
-      ...shank([-36, -96], [-46, -56], [-70, -14], 8, 40),
-      ...shank([-8, -96], [-20, -52], [24, -14], 8, 40),
+      ...shank([-36, -96], [-46, -56], [-70, -14], 10, 40),
+      ...shank([-8, -96], [-20, -52], [24, -14], 10, 40),
     ),
     px(
       'wingF',

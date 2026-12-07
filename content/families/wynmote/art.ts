@@ -62,6 +62,19 @@ interface Moth {
   leg: number;
 }
 
+/**
+ * The gold sun spot on the forewing with its rays (the Light cue): one marking, a disc with
+ * tapering rays round it.
+ */
+function sun(c: XY, sr: number, [n, r0, r1, a0, a1]: [number, number, number, number, number]) {
+  const rays = rayMarks('accent', c, sr * r0, sr * r1, a0, a1, n, sr * 0.7).map((q) => {
+    const v = q.d as number[];
+    return `M${v[0]} ${v[1]}L${v[2]} ${v[3]}L${v[4]} ${v[5]}Z`;
+  });
+  const disc = `M${c[0] - sr} ${c[1]}A${sr} ${sr} 0 1 0 ${c[0] + sr} ${c[1]}A${sr} ${sr} 0 1 0 ${c[0] - sr} ${c[1]}Z`;
+  return mk(pa('accent', disc + rays.join('')));
+}
+
 /** A furry moth: far wing, dark hindwing with a moon, body, legs, pale forewing with a sun, head. */
 function moth(m: Moth): ArtPiece[] {
   const [sx, sy, sr] = m.sun;
@@ -101,17 +114,7 @@ function moth(m: Moth): ArtPiece[] {
       5,
       { surface: 'matte', role: 'hook' },
       pa('base', m.fore),
-      ...rayMarks(
-        'accent',
-        [sx, sy],
-        sr * m.rays[1],
-        sr * m.rays[2],
-        m.rays[3],
-        m.rays[4],
-        m.rays[0],
-        sr * 0.7,
-      ),
-      mk(ci('accent', sx, sy, sr)),
+      sun([sx, sy], sr, m.rays),
       ...(m.eclipse ? [mk(ci('second', sx + sr * 0.06, sy - sr * 0.04, sr * 0.7))] : []),
       ...m.veins.slice(0, 2).map((v) => lw(v, 0.6)),
     ),
@@ -188,12 +191,12 @@ const wynmote = form({
   head: [46, -104],
   mouth: [72, -88],
   center: [-30, -84],
-  k: 1.18,
-  dx: 4,
-  dy: 18,
   motion: motion('hover', 'swoop', 0.7, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'a furry moon-white moth whose wings are half day and half night: a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon',
+  k: 0.965,
+  dx: 19.6,
+  dy: 19.3,
 });
 
 /** Stage 2: the great moth reared upright, both wing pairs flung open, hindwing tails trailing low. */
@@ -222,7 +225,7 @@ const wynclipse = form({
       body: [-20, -46, 12, -138, 26],
       head: [36, -170, 28],
       ruff: [20, -160, 30, 58, 170, 330, 7],
-      leg: 7.6,
+      leg: 9,
       legs: [
         [
           [24, -128],
@@ -257,11 +260,12 @@ const wynclipse = form({
   head: [36, -170],
   mouth: [58, -156],
   center: [0, -120],
-  k: 0.8,
-  dx: 4,
   motion: motion('hover', 'swoop', 0.5, 0.035),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'a great moth with half-day, half-night wings; the sun spot has become an eclipse, a dark disc ringed by a gold corona',
+  k: 0.739,
+  dx: 0.7,
+  dy: -3,
 });
 
 export default {
