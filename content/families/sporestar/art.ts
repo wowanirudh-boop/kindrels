@@ -1,9 +1,9 @@
-import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   el,
   form,
+  lf,
   lw,
   mk,
   motion,
@@ -19,8 +19,8 @@ import {
 
 type XY = [number, number];
 const family = 'sporestar';
-const batch = 'T23d';
-/** Warm ochre hide, cream rosette spots and belly, moss-green spine fringe, deep blue display throat. */
+const batch = 'art2-d';
+/** Warm ochre hide, cream rosette spots, belly, claws and dust, moss-green spine fringe, deep blue display throat. */
 const palette = {
   base: '#A0703C',
   second: '#FBF1DC',
@@ -29,18 +29,48 @@ const palette = {
 };
 const r = (v: number) => Math.round(v * 10) / 10;
 
-/** A sprawling lizard leg: upper limb to the elbow or knee, forearm to the foot, splayed toes. */
-function leg(hip: XY, knee: XY, foot: XY, t: number, dir: 1 | -1, tr = 5.5): Prim[] {
+/**
+ * A sprawling lizard leg: upper limb to the elbow or knee, forearm to the foot. Front feet end in
+ * broad pale digging claws (the Terra cue); hind feet in splayed toes.
+ */
+function leg(hip: XY, knee: XY, foot: XY, t: number, dir: 1 | -1, spade: boolean, k: number): Prim[] {
   const [fx, fy] = foot;
-  const toe = (dx: number, dy: number) =>
-    sub(ca('base', fx, fy, r(fx + (dx * tr) / 5.5), r(fy + dy), tr, tr), 0.45);
-  return [
+  const q = 6 / k;
+  const out: Prim[] = [
     ca('base', hip[0], hip[1], knee[0], knee[1], t, r(t * 0.85)),
     ca('base', knee[0], knee[1], fx, fy, r(t * 0.85), r(t * 0.7)),
-    toe(dir * 17, 0),
-    toe(dir * 12, 3),
-    toe(dir * -5, 3),
+    sub(el('base', r(fx + dir * 6), r(fy - 1), r(t * 1.5), r(Math.max(t * 0.8, q))), 0.45),
   ];
+  if (spade)
+    // Terra cue: three broad, blunt pale digging claws fanned at the front of the forefoot.
+    for (const [a, l] of [
+      [-4, 3.4],
+      [16, 3.6],
+      [36, 3],
+    ] as const) {
+      const ang = ((dir === 1 ? a : 180 - a) * Math.PI) / 180;
+      const b: XY = [r(fx + dir * t * 1.2), r(fy - q * 0.8)];
+      out.push(
+        sub(
+          lf(
+            'second',
+            b[0],
+            b[1],
+            r(b[0] + Math.cos(ang) * q * l),
+            r(b[1] + Math.sin(ang) * q * l),
+            r(q * 1.7),
+            0.2,
+          ),
+          0.4,
+        ),
+      );
+    }
+  else
+    out.push(
+      sub(ca('base', fx, fy, r(fx + dir * 18), r(-q - 1), r(q), r(q * 0.95)), 0.45),
+      sub(ca('base', fx, fy, r(fx - dir * 8), r(-q - 1), r(q), r(q * 0.95)), 0.45),
+    );
+  return out;
 }
 
 /** A pale star spot (the starred agama's mark): `n` blunt points round (x, y). */
@@ -63,10 +93,7 @@ function rosette(x: number, y: number, R: number, n: number, seed: number, rot =
   return mk(pa('second', `${d}Z`));
 }
 
-/** A small pale dot between the rosettes. */
-const dot = (x: number, y: number, rad: number) => mk(el('second', x, y, rad, rad));
-
-/** Rough-tail spines: small keeled points standing off the tail's upper edge. */
+/** Rough-tail spines: keeled points standing off the tail's upper edge. */
 const spines = (pts: [number, number, number][], h: number): Prim[] =>
   pts.map(([x, y, a]) => {
     const t = (a * Math.PI) / 180;
@@ -80,6 +107,36 @@ const spines = (pts: [number, number, number][], h: number): Prim[] =>
 /** Moss and lichen fringe along the spine: green tufts rooted in the skin. */
 const moss = (specs: [XY, XY, number][]): Prim[] => specs.map(([b, t, w]) => tuft('accent', b, t, 3, w));
 
+/** Terra cue: a pale wavy soil band from `a` to `b`, `w` deep, clipped to the body (a tilted stratum). */
+function band(a: XY, b: XY, w: number): Prim {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+  const v: XY = [-u[1], u[0]];
+  const P = (s: number, o: number) => `${r(a[0] + u[0] * s + v[0] * o)} ${r(a[1] + u[1] * s + v[1] * o)}`;
+  let d = `M${P(0, 0)}`;
+  for (let i = 0; i < 3; i++) d += `Q${P((L * (i + 0.5)) / 3, i % 2 ? 4 : -4)} ${P((L * (i + 1)) / 3, 0)}`;
+  d += `L${P(L, w)}`;
+  for (let i = 2; i >= 0; i--) d += `Q${P((L * (i + 0.5)) / 3, w + (i % 2 ? 3 : -3))} ${P((L * i) / 3, w)}`;
+  return mk(pa('second', `${d}Z`));
+}
+
+/** A ripe spore capsule on a moss tip: a pale pointed pod (the earthstar echo). */
+const capsule = (x: number, y: number, a = -100): Prim => {
+  const t = (a * Math.PI) / 180;
+  return sub(lf('second', x, y, r(x + Math.cos(t) * 30), r(y + Math.sin(t) * 30), 15, 0), 0.45);
+};
+
+/** Terra cue: a low dust cloud kicked up on the ground at `x` (`w` wide, `h` high): one shape, three billows. */
+const dust = (x: number, w: number, h: number): Prim =>
+  sub(
+    pa(
+      'second',
+      `M${x - w / 2} 0Q${x - w / 2} ${-h * 0.6} ${x - w * 0.25} ${-h * 0.62}Q${x - w * 0.2} ${-h * 1.1} ${x + w * 0.05} ${-h}Q${x + w * 0.3} ${-h * 1.05} ${x + w * 0.3} ${-h * 0.55}Q${x + w / 2} ${-h * 0.5} ${x + w / 2} 0Z`,
+    ),
+    0.45,
+  );
+
+/** Stage 1: a flat, big-headed young agama basking with its belly on warm ground, tail curled up. */
 const sporestar = form({
   id: 'sporestar',
   family,
@@ -91,8 +148,8 @@ const sporestar = form({
       'legsF',
       'legFF',
       1,
-      ...leg([36, -28], [58, -38], [68, -9], 8.5, 1, 6),
-      ...leg([-36, -28], [-60, -38], [-58, -9], 9, -1, 6),
+      ...leg([30, -24], [50, -34], [58, -8], 9, 1, true, 0.9),
+      ...leg([-38, -24], [-60, -34], [-62, -8], 9, -1, false, 0.9),
     ),
     px(
       'crest',
@@ -100,10 +157,10 @@ const sporestar = form({
       2,
       { role: 'hook' },
       ...moss([
-        [[34, -46], [26, -66], 22],
-        [[8, -48], [0, -70], 24],
-        [[-20, -46], [-28, -68], 24],
-        [[-48, -38], [-60, -58], 20],
+        [[26, -40], [18, -56], 20],
+        [[0, -44], [-8, -60], 22],
+        [[-26, -42], [-34, -58], 22],
+        [[-50, -34], [-60, -50], 18],
       ]),
     ),
     pc(
@@ -113,19 +170,19 @@ const sporestar = form({
       pa(
         'base',
         tube([
-          [-52, -28, 16],
-          [-86, -22, 12],
-          [-112, -38, 9.5],
-          [-118, -70, 8],
-          [-102, -98, 7],
-          [-82, -106, 6.5],
+          [-54, -22, 15],
+          [-84, -18, 12],
+          [-104, -38, 10],
+          [-106, -72, 8.5],
+          [-90, -98, 7.5],
+          [-68, -104, 7],
         ]),
       ),
       ...spines(
         [
-          [-78, -35, -100],
-          [-100, -38, -125],
-          [-116, -58, -170],
+          [-78, -29, -100],
+          [-98, -40, -135],
+          [-104, -64, -170],
         ],
         12,
       ),
@@ -134,60 +191,58 @@ const sporestar = form({
       'body',
       'body',
       3,
-      {},
-      el('base', -4, -30, 62, 21, -2),
-      rosette(-34, -35, 16, 7, 1.3),
-      rosette(-1, -39, 19, 8, 2.1),
-      rosette(32, -33, 14, 6, 0.7),
-      rosette(-16, -19, 12, 6, 3.4),
-      dot(14, -22, 6.5),
-      dot(-54, -28, 6.5),
+      { belly: { fill: 'second', depth: 0.22 } },
+      el('base', -6, -26, 62, 20, -1),
+      // Terra cue: a pale soil band low along the flank, like a layer in a bank of earth.
+      band([-66, -20], [50, -16], 12),
+      rosette(-34, -34, 13, 7, 1.3),
+      rosette(-4, -37, 15, 8, 2.1),
+      rosette(26, -32, 11, 6, 0.7),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([30, -22], [50, -32], [58, -9], 9, 1, 6),
-      ...leg([-32, -22], [-54, -34], [-48, -9], 9.5, -1, 6),
+      ...leg([26, -18], [44, -28], [50, -8], 9.5, 1, true, 0.9),
+      ...leg([-34, -18], [-54, -30], [-50, -8], 10, -1, false, 0.9),
+      dust(-80, 40, 22),
     ),
     px(
       'head',
       'head',
       5,
       {},
-      ...spines(
-        [
-          [44, -46, -110],
-          [56, -50, -100],
-          [68, -54, -95],
-        ],
-        13,
-      ),
-      ca('base', 40, -32, 58, -38, 18, 16),
-      el('base', 78, -40, 36, 15, -3),
-      sub(el('base', 104, -37, 14, 9, 4), 0.5),
-      lw('M114 -34Q96 -29 76 -33', 0.8),
+      ca('base', 36, -28, 56, -34, 19, 17),
+      // A big juvenile head held low, snout near the ground.
+      el('base', 80, -32, 38, 18, 4),
+      sub(el('base', 108, -24, 14, 10, 12), 0.5),
+      lw('M118 -20Q98 -16 78 -24', 0.8),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [82, -48],
-      [95, -49],
+      [80, -42],
+      [96, -40],
     ],
-    size: 20,
+    size: 22,
   },
-  head: [76, -40],
-  mouth: [112, -34],
-  center: [-4, -30],
+  head: [80, -32],
+  mouth: [116, -22],
+  center: [-6, -26],
   k: 0.9,
   dx: 10,
   motion: motion('breathe', 'lunge', 0.4, 0.025),
   anatomy: ['legs'],
-  hook: 'a flat ochre rock agama basking, its back spotted with pale stars and fringed with moss',
+  hook: 'a flat, big-headed ochre agama basking belly-down, its back spotted with pale stars under a short moss fringe',
   batch,
 });
 
+/**
+ * Stage 2: reared high on straight forelegs in a push-up display: the head tips up, the deep blue
+ * throat fan flares, a tall moss crest with spore knobs stands along neck and spine, and the tail
+ * streams straight back along the ground. Pale digging claws and a dust kick at the forefeet.
+ */
 const sporegrove = form({
   id: 'sporegrove',
   family,
@@ -199,8 +254,8 @@ const sporegrove = form({
       'legsF',
       'legFF',
       1,
-      ...leg([52, -74], [80, -50], [92, -10], 9.5, 1, 7),
-      ...leg([-40, -40], [-66, -32], [-62, -10], 10, -1, 7),
+      ...leg([58, -82], [70, -48], [78, -8], 11, 1, true, 0.7),
+      ...leg([-36, -38], [-62, -32], [-64, -8], 11, -1, false, 0.7),
     ),
     px(
       'crest',
@@ -208,12 +263,15 @@ const sporegrove = form({
       2,
       { role: 'hook' },
       ...moss([
-        [[52, -96], [40, -126], 26],
-        [[28, -84], [16, -116], 30],
-        [[2, -70], [-10, -102], 30],
-        [[-24, -56], [-38, -86], 28],
-        [[-50, -44], [-66, -66], 24],
+        [[70, -124], [58, -168], 28],
+        [[46, -110], [30, -156], 34],
+        [[20, -94], [2, -140], 34],
+        [[-6, -78], [-26, -118], 32],
+        [[-32, -62], [-52, -94], 28],
+        [[-54, -48], [-76, -70], 22],
       ]),
+      capsule(10, -128, -108),
+      capsule(-20, -108, -122),
     ),
     pc(
       'tail',
@@ -222,97 +280,78 @@ const sporegrove = form({
       pa(
         'base',
         tube([
-          [-48, -40, 17],
-          [-90, -24, 13],
-          [-122, -36, 10.5],
-          [-132, -66, 9],
-          [-118, -96, 8],
-          [-96, -106, 7.5],
+          [-44, -42, 18],
+          [-80, -22, 14],
+          [-118, -14, 11],
+          [-150, -14, 9],
+          [-176, -22, 7.5],
         ]),
       ),
       ...spines(
         [
-          [-76, -38, -100],
-          [-104, -38, -120],
-          [-128, -54, -165],
+          [-88, -32, -105],
+          [-122, -22, -105],
+          [-152, -21, -110],
         ],
-        14,
+        13,
       ),
     ),
     px(
       'body',
       'body',
       3,
-      {},
-      el('base', 2, -58, 64, 25, -22),
-      rosette(-30, -47, 17, 7, 1.3, -22),
-      rosette(2, -62, 20, 8, 2.1, -22),
-      rosette(34, -77, 14, 6, 0.7, -22),
-      rosette(-12, -34, 12, 6, 3.4, -22),
-      dot(22, -54, 7),
-      dot(-52, -40, 7),
+      { belly: { fill: 'second', depth: 0.22 } },
+      el('base', 8, -64, 66, 27, -28),
+      // Terra cue: two pale soil bands along the flank.
+      band([-62, -28], [70, -98], 15),
+      band([-44, -12], [74, -74], 15),
+      rosette(-30, -48, 14, 7, 1.3, -28),
+      rosette(4, -68, 17, 8, 2.1, -28),
+      rosette(38, -86, 12, 6, 0.7, -28),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([40, -78], [52, -46], [58, -10], 10, 1, 7),
-      ...leg([-32, -34], [-56, -24], [-46, -10], 10.5, -1, 7),
+      ...leg([48, -86], [56, -50], [62, -8], 12, 1, true, 0.7),
+      ...leg([-30, -34], [-54, -26], [-48, -8], 12, -1, false, 0.7),
+      dust(104, 54, 30),
     ),
     px(
       'head',
       'head',
       5,
       {},
-      ...spines(
-        [
-          [52, -106, -120],
-          [62, -116, -110],
-          [74, -124, -100],
-        ],
-        15,
-      ),
-      ca('base', 46, -84, 66, -102, 21, 19),
-      sub(el('extra', 80, -98, 19, 10, -40), 0.5),
-      el('base', 92, -114, 37, 16, -16),
-      sub(el('base', 116, -124, 15, 10, -12), 0.5),
-      lw('M128 -122Q110 -108 88 -104', 0.8),
+      ca('base', 54, -94, 76, -118, 22, 19),
+      // The deep blue display throat fan, flared under the raised chin.
+      sub(pa('extra', 'M62 -100Q70 -56 98 -62Q122 -76 112 -112Q100 -122 86 -120Q74 -116 62 -100Z'), 0.5),
+      lw('M74 -100Q84 -84 100 -76', 0.6),
+      lw('M84 -110Q96 -96 108 -92', 0.6),
+      el('base', 100, -128, 36, 16, -22),
+      sub(el('base', 124, -140, 14, 10, -20), 0.5),
+      lw('M134 -140Q114 -124 92 -120', 0.8),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [94, -122],
-      [107, -126],
+      [100, -138],
+      [114, -142],
     ],
-    size: 23,
+    size: 26,
   },
-  head: [90, -114],
-  mouth: [126, -120],
-  center: [2, -58],
-  k: 0.82,
-  dx: 4,
+  head: [100, -128],
+  mouth: [132, -138],
+  center: [8, -64],
+  k: 0.7,
+  dx: 14,
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs'],
-  hook: 'reared up on straight forelegs mid head-bob, deep blue throat flushed, a thick moss crest along its star-spotted back',
+  hook: 'reared up on straight forelegs mid head-bob, deep blue throat fan flared, a tall moss crest with pale spore knobs along its star-spotted back',
   batch,
 });
 
-/**
- * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
- * and the frame counts an eye as `size / 2` while its outline reaches a little further.
- */
-function eyeCap(a: FormArt): FormArt {
-  const h = a.eyes.size / 2;
-  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
-  const i = Math.max(
-    0,
-    a.pieces.findIndex((p) => p.bone === 'head'),
-  );
-  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
-}
-
 export default {
-  provenance: provenance('content/families/sporestar/brief.ts', 'T23d', 3),
-  arts: [sporestar, eyeCap(sporegrove)],
+  provenance: provenance('content/families/sporestar/brief.ts', batch, 4),
+  arts: [sporestar, sporegrove],
 } satisfies FormArtModule;

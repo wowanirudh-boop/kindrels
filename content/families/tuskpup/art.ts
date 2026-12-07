@@ -94,12 +94,15 @@ const body = (
   neck: [XY, XY, number],
   spots: number,
   spotFill: 'accent' | 'second' = 'accent',
+  more: Prim[] = [],
+  surface: 'fur' | 'stone' = 'fur',
 ) =>
   px(
     'body',
     'body',
     3,
     {
+      surface,
       belly: { fill: 'second', depth: 0.32 },
       ...(spots
         ? {
@@ -116,13 +119,14 @@ const body = (
     },
     el('base', ...b),
     lf('base', neck[0][0], neck[0][1], neck[1][0], neck[1][1], neck[2], 6),
+    ...more,
   );
 
 /** An angular ice shard frozen onto the back. */
 const shard = (x: number, y: number, h: number, lean: number, fill: 'second' | 'accent' = 'second'): Prim =>
   sub(po(fill, x - 9, y + 8, r(x + lean - 2), r(y - h), r(x + lean + 6), r(y - h + 8), x + 10, y + 8), 0.5);
 
-const common = { family, batch: 'P14', plan: 'quadruped', surface: 'fur' } as const;
+const common = { family, batch: 'art2-d', plan: 'quadruped', surface: 'fur' } as const;
 
 /** The fawn: a small spotted granite fawn on pencil legs, huge round ears and short stone fangs. */
 const tuskpup = form({
@@ -169,55 +173,59 @@ const tuskpup = form({
   hook: 'short stone fang-tusks under a long cream muzzle and huge round ears, on a spotted granite fawn',
 });
 
-/** The buck: sturdy, braced with its fore hooves up on a rock ledge, long curved stone tusks. */
+/**
+ * The buck: grown heavy and deep-chested with a coarse granite hump over the shoulders, it lowers
+ * its head on a thick neck and braces to butt, the long stone tusks hooked down past its chin.
+ */
 const tuskboulder = form({
   ...common,
   id: 'tuskboulder',
   cls: 'l',
-  k: 0.98,
-  dx: -4,
+  k: 0.9,
+  dx: -10,
   palette: granite,
   pieces: [
-    pc(
-      'ledge',
-      'root',
-      0,
-      po('second', 6, 0, 14, -44, 52, -52, 94, -40, 104, 0),
-      lw('M30 -48L40 -24L36 0', 0.8),
-    ),
     pc(
       'legsF',
       'legFF',
       1,
-      ...leg([22, -120], [30, -88], [34, -56], 17, -44),
-      ...leg([-62, -110], [-74, -66], [-66, -18], 19),
+      ...leg([30, -116], [50, -72], [64, -16], 19),
+      ...leg([-74, -114], [-84, -66], [-96, -16], 20),
     ),
-    pc('tail', 'tail1', 2, lf('base', -82, -132, -100, -114, 18, -4)),
-    body([-22, -116, 66, 40, -10], [[22, -128], [56, -184], 40], 4),
+    pc('tail', 'tail1', 2, lf('base', -92, -142, -114, -126, 18, -4)),
+    body(
+      [-24, -124, 78, 48, -4],
+      [[18, -140], [94, -110], 52],
+      6,
+      'accent',
+      // The withers rise into a heavy hump of coarse guard hair.
+      [el('base', 6, -150, 56, 34, -10)],
+      'stone',
+    ),
     px(
       'legs',
       'legFN',
-      5,
+      4,
       {},
-      ...leg([40, -116], [52, -86], [58, -56], 18, -48),
-      ...leg([-48, -112], [-40, -66], [-50, -18], 21),
+      ...leg([48, -112], [72, -70], [90, -16], 20),
+      ...leg([-58, -116], [-62, -64], [-76, -16], 23),
     ),
-    px('head', 'head', 6, { role: 'hook' }, ...head([70, -192], 28, 52, 'second')),
+    px('head', 'head', 6, { role: 'hook' }, ...head([104, -104], 28, 66, 'second', true, 13)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [70, -199],
-      [86, -200],
+      [104, -111],
+      [120, -112],
     ],
-    size: 20,
+    size: 21,
   },
-  head: [70, -192],
-  mouth: [106, -178],
-  center: [-22, -116],
+  head: [104, -104],
+  mouth: [140, -90],
+  center: [-24, -124],
   motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'long curved stone fang-tusks on a sturdy granite buck braced on a granite ledge',
+  hook: 'a heavy granite buck with a coarse dark-crested hump, head lowered on a thick neck to butt, long stone fang-tusks hooked down',
 });
 
 /**
@@ -277,6 +285,6 @@ const tuskfloe = form({
 });
 
 export default {
-  provenance: provenance('content/families/tuskpup/brief.ts', 'P14', 2),
+  provenance: provenance('content/families/tuskpup/brief.ts', 'art2-d', 3),
   arts: [tuskpup, tuskboulder, tuskfloe],
 } satisfies FormArtModule;

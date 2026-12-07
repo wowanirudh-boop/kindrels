@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tuskpup/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -762,9 +762,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tuskpup:
-    'A quarry-harbour water deer: a small antlerless deer with long fang-tusks that swims well; its coat sets into granite with gold lichen spots and its tusks are stone. Inland the buck grows sturdy and stands its ground on the quarry ledges; on the cold port coast it wades the floes and frosts over.',
+    'A quarry-harbour water deer: a small antlerless deer with long fang-tusks that swims well; its coat sets into granite with gold lichen spots and its tusks are stone. Inland the buck grows heavy and humped and stands its ground on the quarry ledges; on the cold port coast it wades the floes and frosts over.',
   tuskboulder:
-    'Grows into a sturdy buck braced with its fore hooves up on a rock ledge: thick neck and long curved stone tusks (no antlers). Quarry workers know a Tuskpup is near when they hear splashing in the flooded cuts: the fawns swim from ledge to ledge and sleep on the warm cut stone.',
+    'Grows into a heavy buck with a deep chest and a high hump over the withers, braced on long legs with its head lowered on a thick neck to butt. Quarry workers know a Tuskpup is near when they hear splashing in the flooded cuts: the fawns swim from ledge to ledge and sleep on the warm cut stone.',
   tuskfloe:
     'The same granite deer braced low on the ice with its fore legs splayed and head dropped to charge. Quarry workers know a Tuskpup is near when they hear splashing in the flooded cuts: the fawns swim from ledge to ledge and sleep on the warm cut stone.',
 };

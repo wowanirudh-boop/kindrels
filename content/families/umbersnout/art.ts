@@ -1,8 +1,9 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
+  dustKick,
   el,
+  hemBand,
   form,
   lf,
   limb,
@@ -12,6 +13,7 @@ import {
   pc,
   provenance,
   px,
+  spadeClaws,
   sub,
   tube,
   tuft,
@@ -38,14 +40,21 @@ function spines(
   len: number,
   w: number,
   lean: number,
+  rot = 0,
+  fill: 'accent' | 'second' = 'accent',
 ) {
+  const ro = (rot * Math.PI) / 180;
+  const R = (x: number, y: number): [number, number] => [
+    x * Math.cos(ro) - y * Math.sin(ro),
+    x * Math.sin(ro) + y * Math.cos(ro),
+  ];
   return angs.map((a0, i) => {
     const a = (a0 * Math.PI) / 180;
-    const bx = cx + rx * Math.cos(a);
-    const by = cy + ry * Math.sin(a);
-    // Outward normal of the ellipse, leaned back towards -x.
-    let nx = Math.cos(a) / rx;
-    let ny = Math.sin(a) / ry;
+    const [ox, oy] = R(rx * Math.cos(a), ry * Math.sin(a));
+    const bx = cx + ox;
+    const by = cy + oy;
+    // Outward normal of the ellipse (turned with it), leaned back towards -x.
+    let [nx, ny] = R(Math.cos(a) / rx, Math.sin(a) / ry);
     const n = Math.hypot(nx, ny);
     nx /= n;
     ny /= n;
@@ -54,7 +63,7 @@ function spines(
     const uy = nx * Math.sin(t) + ny * Math.cos(t);
     const l = len * (i % 2 === 0 ? 1 : 0.82);
     return lf(
-      'accent',
+      fill,
       rd(bx - ux * 8),
       rd(by - uy * 8),
       rd(bx + ux * l),
@@ -107,7 +116,7 @@ const umbersnout = form({
   legacyOffset: true,
   family,
   plan: 'quadruped',
-  batch: 'P12',
+  batch: 'art2-d',
   cls: 's',
   palette,
   surface: 'fur',
@@ -135,6 +144,8 @@ const umbersnout = form({
         'base',
         'M-96 -52C-100 -94 -58 -118 -12 -118C34 -118 64 -98 72 -66C76 -42 58 -28 28 -24C-10 -20 -56 -20 -82 -28C-94 -32 -96 -42 -96 -52Z',
       ),
+      // Terra: soil caked on the belly fur, the line's earth mark.
+      hemBand('extra', -100, 70, -34, 30, { n: 6, h: 10, jag: true }),
       ...seams([
         [-70, -76, 9],
         [-38, -92, 10],
@@ -194,118 +205,106 @@ const umbersnout = form({
   dy: -1,
 });
 
-/** Soil clods kicked back by the hind feet, and the heap the beak and forepaws dig into. */
-function heap(l: number, r: number, h: number): string {
-  const m = (l + r) / 2;
-  return `M${l} 0C${l + 8} ${-h * 0.6} ${m - 30} ${-h} ${m} ${-h}C${m + 28} ${-h} ${r - 10} ${-h * 0.55} ${r} 0Z`;
-}
-
+/**
+ * The digger: grown big and heavy, it rears its forequarters up off the ground and swings one
+ * forepaw forward on huge spade claws, hind feet dug in and kicking dust; the spines stand as a
+ * tall soil-crusted crest and the flank is banded with packed earth strata.
+ */
 const umberdelve = form({
   id: 'umberdelve',
   family,
   plan: 'quadruped',
-  batch: 'P12',
+  batch: 'art2-d',
   cls: 'm',
   palette,
   surface: 'fur',
   pieces: [
     pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([-80, -124], [-96, -68], [-128, -14], 20, -1, 'base', 2.6),
-      ...leg([48, -74], [70, -44], [84, -16], 21, 1),
+      'dust',
+      'root',
+      0,
+      ...dustKick('accent', [-120, -4], 24, -1, 3),
     ),
-    pc('tail', 'tail1', 2, ca('base', -122, -150, -140, -160, 12, 9)),
+    pc('legsBF', 'legBF', 1, ...leg([-78, -100], [-98, -60], [-112, -14], 22, 1)),
+    pc('legsFF', 'legFF', 1.5, ...leg([40, -136], [62, -84], [70, -14], 20, 1)),
+    pc('tail', 'tail1', 2, ca('base', -112, -92, -132, -84, 12, 9)),
     pc(
       'spines',
       'body',
       3,
-      ...spines(-26, -110, 112, 58, [-158, -144, -130, -116, -102, -88, -74, -60, -46, -32, -18], 64, 16, 8),
+      ...spines(-20, -118, 102, 56, [-168, -152, -136, -120, -104, -88, -72, -56, -40], 76, 18, 26, -22),
     ),
     px(
       'body',
       'body',
       4,
-      { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      pa(
-        'base',
-        'M-138 -140C-140 -182 -84 -196 -30 -184C24 -172 80 -138 96 -96C106 -68 92 -46 62 -42C20 -38 -30 -50 -78 -70C-116 -86 -136 -112 -138 -140Z',
-      ),
+      { ...fur, belly: { fill: 'second', depth: 0.2 }, role: 'feature' },
+      el('base', -20, -118, 104, 58, -22),
+      // Terra: a thick soil crust caked up the belly and flank.
+      hemBand('extra', -124, 80, -84, 50, { n: 7, h: 18, jag: true }),
       ...seams([
-        [-104, -136, 10],
-        [-64, -150, 11],
-        [-20, -140, 10],
-        [20, -118, 10],
-        [-70, -100, 10],
-        [-24, -88, 10],
-        [40, -80, 9],
+        [-70, -150, 10],
+        [-24, -170, 11],
+        [20, -170, 10],
+        [-40, -136, 10],
       ]),
     ),
-    pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([-60, -108], [-66, -56], [-100, -14], 24, -1, 'base', 2.6),
-      ...leg([64, -70], [92, -46], [110, -18], 20, 1),
-    ),
+    pc('legsBN', 'legBN', 5, ...leg([-56, -98], [-52, -54], [-76, -14], 26, 1)),
     px(
       'head',
       'head',
       6,
       fur,
-      el('base', 104, -76, 34, 27, 32),
-      sub(tuft('base', [88, -100], [76, -118], 3, 22), 0.45),
+      el('base', 96, -170, 34, 28, -18),
+      sub(tuft('base', [78, -192], [64, -210], 3, 22), 0.45),
       ...beak(
         [
-          [120, -60, 12],
-          [138, -40, 9.5],
-          [152, -20, 7.5],
+          [114, -160, 12],
+          [134, -146, 9.5],
+          [152, -128, 7.5],
         ],
-        [[134, -46]],
-        [150, -16],
+        [[130, -149]],
+        [151, -125],
       ),
     ),
     px(
-      'heap',
-      'root',
+      'arm',
+      'legFN',
       7,
-      { surface: 'stone', role: 'hook' },
-      pa('extra', heap(108, 172, 38)),
-      sub(el('extra', 124, -38, 12, 9, -20), 0.5),
-      lw('M124 -18Q146 -26 164 -12', 0.6),
-    ),
-    px(
-      'spray',
-      'root',
-      8,
-      { surface: 'stone' },
-      // Clods kicked back by the digging hind feet.
-      sub(el('extra', -150, -66, 12, 9, -20), 0.5),
-      sub(el('extra', -156, -104, 10, 8, 30), 0.5),
-      sub(ci('extra', -146, -140, 8), 0.5),
+      { ...fur, role: 'hook' },
+      ...limb({
+        hip: [56, -140],
+        knee: [92, -122],
+        ankle: [116, -96],
+        thigh: 24,
+        shin: 17,
+        fill: 'base',
+        foot: 'none',
+      }),
+      sub(el('base', 124, -90, 20, 15, 30), 0.5),
+      ...spadeClaws('second', [134, -84], 54, { n: 3, angle: 46, spread: 30 }),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [102, -88],
-      [118, -84],
+      [94, -180],
+      [110, -178],
     ],
-    size: 28,
+    size: 29,
     iris: 'extra',
   },
-  head: [104, -78],
-  mouth: [150, -24],
-  center: [-20, -110],
+  head: [96, -172],
+  mouth: [150, -128],
+  center: [-20, -118],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'braced nose-down in a soil heap, rump high, long flared spines fanned up, hind claws spraying clods back',
-  k: 0.66,
+  hook: 'reared up on its haunches, one forepaw swung forward on huge spade claws, a tall crest of spines over earth-banded flanks, hind feet kicking up dust',
+  k: 0.64,
   dx: 0,
 });
 
 export default {
-  provenance: provenance('content/families/umbersnout/brief.ts', 'P12', 2),
+  provenance: provenance('content/families/umbersnout/brief.ts', 'art2-d', 2),
   arts: [umbersnout, umberdelve],
 } satisfies FormArtModule;

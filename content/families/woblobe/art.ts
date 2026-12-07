@@ -1,56 +1,103 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  el,
-  feathers,
-  form,
-  lf,
-  limb,
-  lw,
-  motion,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, el, form, lf, limb, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'woblobe';
-/** Sea-teal skin, cream belly and fin webs, amber fin rays and eyes, deep teal spots. */
-const palette = { base: '#4C9A8E', second: '#F2E6C8', accent: '#F0B048', extra: '#2E5E58' };
+const batch = 'art2-d';
+/**
+ * Mud-olive hide with dark olive mottling, sand-gold throat and irises, river-blue fin webs.
+ * No teal and no cream belly (B1 art pass 2: away from a teal, cream-bellied crocodile).
+ */
+const palette = { base: '#7A7044', second: '#D9BE84', accent: '#4E8EC2', extra: '#3A3420' } as const;
 const skin = { surface: 'glossy' } as const;
-const spotted = {
-  ...skin,
-  belly: { fill: 'second', depth: 0.34 },
-} as const;
 type XY = [number, number];
+const r = (v: number) => Math.round(v);
 
-/** A fringed fin: cream webs fanning from `root`, with amber rays. */
-const fan = (root: XY, a0: number, a1: number, n: number, len: number, w: number) =>
-  feathers('second', root, a0, a1, n, len, w, { shrink: 0.1, bend: 2, line: 0.4 });
+/** Hide with dark mottling and a narrow sand throat line. */
+const hide = (seed: number, n: number) =>
+  ({
+    ...skin,
+    belly: { fill: 'second', depth: 0.2 },
+    marking: { kind: 'dapples', fill: 'extra', n, size: 0.09, seed, area: [0.08, 0, 0.85, 0.5] },
+  }) as const;
 
 /**
- * The fin tail (the family hook): a fleshy tail stalk ending in a three-lobed fringed fin, upper
- * and lower webs and a central lobe, with ray lines.
+ * The three-lobed tail (the family hook): a fleshy stalk ending in three broad, rounded blue
+ * paddles (upper, lower and a small middle lobe), each with one ray line. Rounded, never spiked.
  */
-const tailFin = (x: number, y: number, s: number) => [
-  lf('second', x, y, x - s * 0.9, y - s * 0.85, s * 0.62, -4),
-  lf('second', x, y, x - s * 0.9, y + s * 0.6, s * 0.56, 4),
-  sub(lf('base', x + 4, y - 2, x - s * 1.08, y - s * 0.1, s * 0.4, 0), 0.5),
-  lw(`M${x - s * 0.15} ${y - s * 0.2}L${x - s * 0.62} ${y - s * 0.68}`, 0.6),
-  lw(`M${x - s * 0.15} ${y + s * 0.12}L${x - s * 0.6} ${y + s * 0.46}`, 0.6),
+const tailFin = (x: number, y: number, s: number): Prim[] => [
+  lf('accent', x, y, r(x - s * 0.95), r(y - s * 0.78), r(s * 0.7), -6),
+  lf('accent', x, y, r(x - s * 0.95), r(y + s * 0.62), r(s * 0.64), 6),
+  sub(lf('accent', x + 2, y, r(x - s * 1.18), r(y - s * 0.06), r(s * 0.46), 0), 0.5),
+  ca('base', x + 14, y, x - s * 0.22, y, r(s * 0.24), r(s * 0.16)),
+  lw(`M${r(x - s * 0.25)} ${r(y - s * 0.2)}L${r(x - s * 0.7)} ${r(y - s * 0.56)}`, 0.7),
+  lw(`M${r(x - s * 0.25)} ${r(y + s * 0.16)}L${r(x - s * 0.7)} ${r(y + s * 0.44)}`, 0.7),
 ];
 
-/** A fleshy lobe fin: a scaly stalk and a fringed fan pressed to the ground. */
-const lobeFin = (s: XY, e: XY, r: number, fanLen: number, dir: 1 | -1 = 1) => [
-  ca('base', s[0], s[1], e[0], e[1], r, r * 0.8),
-  ...fan(e, dir === 1 ? 0 : 180, dir === 1 ? 70 : 110, 3, fanLen, fanLen * 0.6),
-];
+/** A fleshy lobe fin: an olive stalk ending in a rounded blue paddle. */
+const lobeFin = (s: XY, e: XY, rad: number, len: number, ang: number): Prim[] => {
+  const t = (ang * Math.PI) / 180;
+  return [
+    lf('accent', e[0], e[1], r(e[0] + Math.cos(t) * len), r(e[1] + Math.sin(t) * len), r(len * 0.62), 3),
+    ca('base', s[0], s[1], e[0], e[1], rad, r(rad * 0.75)),
+    lw(
+      `M${e[0]} ${e[1]}L${r(e[0] + Math.cos(t) * len * 0.7)} ${r(e[1] + Math.sin(t) * len * 0.7)}`,
+      0.6,
+    ),
+  ];
+};
 
-/** A wide fish-frog mouth line and a nostril. */
-const mouth = (x0: number, y0: number, x1: number, y1: number) =>
-  lw(`M${x0} ${y0}Q${(x0 + x1) / 2} ${y1 + 6} ${x1} ${y1}`, 0.9);
+/**
+ * A smooth fin membrane along the back from `a` to `b`, rising `h` in `n` low rounded humps
+ * (one soft fin, not a row of spikes).
+ */
+const backFin = (a: XY, b: XY, h: number, n: number): Prim => {
+  let d = `M${a[0]} ${a[1] + 8}L${a[0]} ${a[1]}`;
+  for (let i = 0; i < n; i++) {
+    const x0 = a[0] + ((b[0] - a[0]) * i) / n;
+    const y0 = a[1] + ((b[1] - a[1]) * i) / n;
+    const x1 = a[0] + ((b[0] - a[0]) * (i + 1)) / n;
+    const y1 = a[1] + ((b[1] - a[1]) * (i + 1)) / n;
+    const hh = h * (1 - 0.25 * i);
+    d += `C${r(x0)} ${r(y0 - hh * 1.3)} ${r(x1)} ${r(y1 - hh * 1.3)} ${r(x1)} ${r(y1)}`;
+  }
+  d += `L${b[0]} ${b[1] + 8}Z`;
+  return pa('accent', d);
+};
+
+/**
+ * The lateral skin fold along the flank (the "lobes"): a band from x0 to x1 whose top edge runs
+ * at `y` and whose lower edge hangs in `n` rounded scallops `h` deep, with a seam on top.
+ */
+const folds = (x0: number, x1: number, y: number, n: number, h: number, rise = 0): Prim[] => {
+  const step = (x1 - x0) / n;
+  const yy = (x: number) => r(y + (rise * (x - x0)) / (x1 - x0));
+  let d = `M${x0} ${yy(x0) - 4}L${x1} ${yy(x1) - 4}L${x1} ${yy(x1)}`;
+  for (let i = n - 1; i >= 0; i--) {
+    const xa = x0 + step * (i + 1);
+    const xb = x0 + step * i;
+    d += `C${r(xa)} ${yy(xa) + h} ${r(xb)} ${yy(xb) + h} ${r(xb)} ${yy(xb)}`;
+  }
+  return [sub(pa('base', `${d}Z`), 0.55), lw(`M${x0} ${yy(x0)}L${x1} ${yy(x1)}`, 0.7)];
+};
+
+/** A stubby splayed leg with a broad four-toed foot. */
+const stub = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.72,
+    fill: 'base',
+    foot: 'paw',
+    footLen: t * 2.4,
+    toes: 4,
+    dir,
+  });
+
+/** A wide, blunt, rounded mouth line curling up at the corner. */
+const mouth = (x0: number, y0: number, x1: number, y1: number, sag = 5) =>
+  lw(`M${x0} ${y0}Q${r((x0 + x1) / 2)} ${y1 + sag} ${x1} ${y1}Q${x1 - 4} ${y1 - 4} ${x1 - 6} ${y1 - 6}`, 1);
 
 const woblobe = form({
   id: 'woblobe',
@@ -59,84 +106,57 @@ const woblobe = form({
   cls: 's',
   palette,
   surface: 'glossy',
+  batch,
   pieces: [
-    px('finF', 'legFF', 1, skin, ...lobeFin([14, -58], [34, -26], 11, 26)),
-    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-80, -32, 48)),
-    px(
-      'dorsal',
-      'crest',
-      1,
-      skin,
-      ...fan([-8, -80], 200, 252, 3, 48, 22),
-      ...fan([-50, -56], 200, 238, 2, 34, 18),
-    ),
+    px('finF', 'legFF', 1, skin, ...lobeFin([18, -46], [38, -14], 10, 20, 30)),
+    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-74, -28, 38)),
+    px('dorsal', 'crest', 1, skin, backFin([-52, -50], [-2, -76], 20, 1)),
     px(
       'body',
       'body',
       2,
-      {
-        ...spotted,
-        marking: { kind: 'spots', fill: 'extra', n: 5, size: 0.1, seed: 3, area: [0.1, 0, 0.75, 0.45] },
-      },
+      hide(4, 6),
       pa(
         'base',
         tube([
-          [-84, -30, 11],
-          [-56, -38, 21],
-          [-12, -54, 30],
-          [26, -72, 32],
-          [54, -86, 26],
+          [-84, -26, 10],
+          [-54, -32, 20],
+          [-16, -42, 31],
+          [24, -52, 36],
         ]),
       ),
     ),
-    px('finB', 'legBN', 3, skin, ...lobeFin([-40, -36], [-30, -20], 9, 19)),
+    px('finB', 'legBN', 3, skin, ...lobeFin([-34, -26], [-22, -12], 8, 16, 20)),
     px(
       'head',
       'head',
       4,
-      skin,
-      el('base', 66, -92, 42, 31, -12),
-      sub(el('second', 78, -72, 28, 11, -14), 0.45),
-      mouth(106, -94, 50, -72),
-      lw('M104 -108L108 -107', 0.6),
-      lw('M38 -106Q50 -86 44 -62', 0.7),
+      { ...skin, belly: { fill: 'second', depth: 0.26 } },
+      el('base', 58, -68, 42, 37, -6),
+      mouth(94, -60, 40, -50, 6),
+      lw('M95 -78L98 -76', 0.6),
+      lw('M30 -84Q42 -64 34 -42', 0.7),
     ),
-    px('fin', 'legFN', 5, { ...skin, role: 'feature' }, ...lobeFin([30, -58], [52, -24], 12, 26)),
+    px('fin', 'legFN', 5, { ...skin, role: 'feature' }, ...lobeFin([30, -46], [54, -13], 11, 22, 22)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [66, -104],
-      [88, -107],
+      [56, -84],
+      [78, -86],
     ],
     size: 25,
-    iris: 'accent',
+    iris: 'second',
   },
-  head: [66, -92],
-  mouth: [102, -88],
-  center: [-10, -52],
-  k: 0.94,
-  dx: 12,
+  head: [58, -68],
+  mouth: [92, -58],
+  center: [-8, -42],
+  k: 1,
+  dx: 10,
   motion: motion('breathe', 'slam', 0.45, 0.04),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'a sea-teal lobe-finned fish propped up on two fleshy fins, with a three-lobed fringed tail',
+  hook: 'a round-headed, mud-olive lobe-finned fish propped up on two fleshy blue-paddled fins, with a three-lobed tail',
 });
-
-/** A stubby limb with a webbed, toed foot. */
-const stub = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.7,
-    fill: 'base',
-    foot: 'paw',
-    footFill: 'base',
-    footLen: t * 2.4,
-    toes: 4,
-    dir,
-  });
 
 const wobstride = form({
   id: 'wobstride',
@@ -145,87 +165,79 @@ const wobstride = form({
   cls: 'm',
   palette,
   surface: 'glossy',
+  batch,
   pieces: [
     px(
       'legsF',
       'legFF',
       1,
       skin,
-      ...stub([26, -62], [46, -40], [40, -14], 14),
-      ...stub([-50, -50], [-70, -32], [-62, -14], 14, -1),
+      ...stub([30, -62], [50, -38], [46, -14], 13),
+      ...stub([-50, -46], [-70, -28], [-64, -14], 13, -1),
     ),
-    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-94, -50, 52)),
-    px(
-      'dorsal',
-      'crest',
-      1,
-      skin,
-      ...fan([-6, -96], 198, 246, 4, 50, 22),
-      ...fan([-60, -68], 198, 232, 2, 36, 18),
-    ),
+    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-92, -42, 42)),
+    px('dorsal', 'crest', 1, skin, backFin([-66, -66], [16, -102], 13, 2)),
     px(
       'body',
       'body',
       2,
-      {
-        ...spotted,
-        marking: { kind: 'spots', fill: 'extra', n: 6, size: 0.09, seed: 5, area: [0.1, 0, 0.8, 0.45] },
-      },
+      hide(6, 7),
       pa(
         'base',
         tube([
-          [-96, -50, 11],
-          [-64, -56, 21],
-          [-18, -68, 32],
-          [28, -76, 34],
-          [60, -82, 28],
+          [-98, -42, 10],
+          [-64, -50, 21],
+          [-20, -60, 31],
+          [22, -72, 33],
+          [50, -84, 28],
         ]),
       ),
+      ...folds(-62, 30, -44, 3, 16, -10),
     ),
-    px('legsB', 'legBN', 3, skin, ...stub([-32, -52], [-54, -32], [-44, -14], 15, -1)),
+    px('legsB', 'legBN', 3, skin, ...stub([-34, -48], [-56, -28], [-48, -14], 14, -1)),
     px(
       'head',
       'head',
       4,
-      skin,
-      el('base', 80, -82, 52, 28, -2),
-      sub(el('second', 88, -64, 38, 11, -2), 0.45),
-      mouth(128, -80, 56, -64),
-      lw('M124 -94L128 -92', 0.6),
+      { ...skin, belly: { fill: 'second', depth: 0.3 } },
+      el('base', 80, -98, 44, 30, -12),
+      mouth(122, -100, 56, -78, 6),
+      lw('M121 -116L124 -113', 0.6),
+      lw('M50 -112Q60 -94 54 -74', 0.7),
     ),
     px(
       'legs',
       'legFN',
       5,
       { ...skin, role: 'feature' },
-      ...stub([40, -62], [62, -40], [56, -14], 16),
-      sub(lf('second', 30, -64, 6, -46, 16, 3), 0.45),
+      ...stub([44, -64], [68, -40], [64, -14], 15),
+      sub(lf('accent', 38, -58, 20, -38, 12, 3), 0.5),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [78, -102],
-      [102, -104],
+      [74, -114],
+      [96, -118],
     ],
-    size: 25,
-    iris: 'accent',
+    size: 24,
+    iris: 'second',
   },
-  head: [80, -82],
-  mouth: [124, -74],
-  center: [-10, -66],
-  k: 0.84,
-  dx: 6,
+  head: [80, -98],
+  mouth: [118, -94],
+  center: [-14, -60],
+  k: 0.86,
+  dx: 8,
   motion: motion('breathe', 'slam', 0.4, 0.035),
   anatomy: ['fins', 'jaws', 'tail', 'legs'],
-  hook: 'the fins have become stubby toed legs; a flat head and the three-lobed fringed fin tail stay',
+  hook: 'the fins have become four stubby toed legs; a broad round head held up, fat flank folds and the three-lobed tail',
 });
 
-/** Peg teeth hanging from the upper jaw. */
-const teeth = (x0: number, x1: number, y: number, n: number) =>
+/** Short peg teeth along a jaw rim from x0 to x1 at y (pointing up with `dir` -1). */
+const teeth = (x0: number, x1: number, y: number, n: number, dir: 1 | -1): Prim[] =>
   Array.from({ length: n }, (_, i) => {
-    const x = x0 + ((x1 - x0) * i) / (n - 1);
-    return sub(po('second', x - 6, y - 2, x + 6, y - 2, x, y + 11), 0.4);
+    const x = r(x0 + ((x1 - x0) * i) / Math.max(1, n - 1));
+    return sub(po('second', x - 5, y, x + 5, y, x, y + dir * 10), 0.4);
   });
 
 const wobmaw = form({
@@ -235,91 +247,86 @@ const wobmaw = form({
   cls: 'l',
   palette,
   surface: 'glossy',
+  batch,
   pieces: [
     px(
       'legsF',
       'legFF',
       1,
       skin,
-      ...stub([30, -66], [56, -44], [48, -16], 18),
-      ...stub([-56, -54], [-80, -36], [-70, -16], 16, -1),
+      ...stub([40, -84], [60, -52], [56, -16], 17),
+      ...stub([-62, -50], [-86, -32], [-78, -16], 16, -1),
     ),
-    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-96, -54, 52)),
-    px(
-      'dorsal',
-      'crest',
-      1,
-      skin,
-      ...fan([-8, -114], 196, 244, 4, 54, 24),
-      ...fan([-62, -80], 196, 230, 2, 38, 20),
-    ),
+    px('tail', 'tail1', 1, { ...skin, role: 'hook' }, ...tailFin(-112, -40, 50)),
+    px('dorsal', 'crest', 1, skin, backFin([-84, -84], [8, -150], 15, 3)),
     px(
       'body',
       'body',
       2,
-      {
-        ...spotted,
-        marking: { kind: 'spots', fill: 'extra', n: 7, size: 0.08, seed: 8, area: [0.08, 0, 0.8, 0.45] },
-      },
+      hide(9, 8),
       pa(
         'base',
         tube([
-          [-98, -54, 12],
-          [-68, -62, 26],
-          [-20, -78, 44],
-          [26, -86, 46],
-          [56, -88, 38],
+          [-120, -40, 12],
+          [-84, -52, 26],
+          [-36, -74, 40],
+          [8, -98, 46],
+          [42, -116, 38],
         ]),
       ),
+      ...folds(-80, 30, -46, 4, 18, -22),
     ),
-    px('legsB', 'legBN', 3, skin, ...stub([-34, -56], [-60, -36], [-48, -16], 19, -1)),
+    px('legsB', 'legBN', 3, skin, ...stub([-40, -54], [-66, -34], [-56, -16], 18, -1)),
     px(
       'jaw',
       'jaw',
       4,
       { ...skin, role: 'feature' },
-      el('extra', 98, -76, 40, 14, 4),
-      el('second', 88, -56, 56, 15, 4),
+      pa('extra', 'M50 -128L132 -150Q146 -122 130 -98L58 -108Z'),
+      sub(el('second', 104, -114, 22, 8, -4), 0.4),
+      el('base', 92, -98, 46, 15, 6),
+      sub(el('second', 90, -92, 38, 8, 6), 0.4),
+      ...teeth(98, 128, -110, 3, -1),
     ),
     px(
       'head',
       'head',
       5,
       skin,
-      pa('base', 'M28 -110Q88 -134 138 -106Q152 -92 138 -86Q90 -92 32 -72Z'),
-      ...teeth(76, 130, -88, 4),
-      lw('M134 -106L138 -104', 0.6),
-      lw('M56 -118Q68 -106 62 -90', 0.6),
+      el('base', 90, -156, 50, 30, -12),
+      ...teeth(98, 134, -136, 3, 1),
+      lw('M136 -170L139 -166', 0.6),
+      lw('M52 -168Q64 -150 58 -128', 0.7),
     ),
     px(
       'legs',
       'legFN',
       6,
       skin,
-      ...stub([42, -66], [68, -42], [62, -16], 20),
-      sub(lf('second', 30, -70, 4, -50, 18, 3), 0.45),
+      ...stub([52, -86], [74, -54], [70, -16], 19),
+      sub(lf('accent', 44, -80, 22, -56, 14, 3), 0.5),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [76, -118],
-      [102, -118],
+      [82, -174],
+      [106, -178],
     ],
-    size: 26,
-    iris: 'accent',
+    size: 25,
+    iris: 'second',
   },
-  head: [84, -98],
-  mouth: [130, -80],
-  center: [-14, -76],
-  k: 0.8,
-  dx: 6,
+  head: [88, -158],
+  mouth: [124, -124],
+  center: [-14, -80],
+  k: 0.76,
+  dx: 18,
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['fins', 'jaws', 'tail', 'legs'],
-  hook: 'a big flat-headed amphibian with a wide peg-toothed maw, still swimming with its three-lobed fin tail',
+  hook: 'a huge mud-olive amphibian rearing on its front legs, its broad round head gaping in a short wide maw',
 });
 
 export default {
-  provenance: provenance('content/families/woblobe/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/woblobe/brief.ts', batch, 1),
   arts: [woblobe, wobstride, wobmaw],
 } satisfies FormArtModule;

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/rimestilt/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -518,5 +518,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rimestilt:
     'A snow heron of the terrace paddies. It fishes in water so cold that frost grows on its plumes; each crest and back plume ends in a hexagonal frost facet.',
   rimeheron:
-    'Stalks on long stilts with its neck thrust forward and its bill aimed at the water. Terrace farmers flood a paddy before the first frost; when a Rimestilt stands in it, the ice is thick enough by morning.',
+    'The body levels out and it stalks on longer stilts with its neck thrust forward and its bill aimed at the water. Terrace farmers flood a paddy before the first frost; when a Rimestilt stands in it, the ice is thick enough by morning.',
 };

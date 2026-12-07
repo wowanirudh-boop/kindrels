@@ -3,11 +3,11 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('rimestilt'),
-  version: 1,
+  version: 2,
   concept:
     'A snow heron of the terrace paddies. It fishes in water so cold that frost grows on its plumes; each crest and back plume ends in a hexagonal frost facet.',
   inspiration: [
-    'great egret and grey heron: stilt legs, S-neck, dagger bill, black eye stripe, nuptial aigrette plumes',
+    'great egret and grey heron: stilt legs, S-neck, dagger bill, black cap and eye stripe, nuptial aigrette plumes',
     'hoarfrost crystals forming on reeds over flooded terraces',
   ],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
@@ -15,8 +15,8 @@ export const brief: FamilyBrief = {
   plan: 'wader',
   motion: 'bobs on its stilts and strikes with the bill',
   typeLogic:
-    'Ice: frost facets (hexagons, glacier cyan) at the tips of the crest plumes. Air arrives with Rimeheron: swept crescent aigrette plumes trailing from the back, each frost-tipped.',
-  palette: { base: '#E6F2F7', second: '#6F8DAE', accent: '#7AD3EE', extra: '#33404F' },
+    'Ice: frost facets (hexagons, glacier cyan) at the tips of the crest plumes. Air arrives with Rimeheron: two swept crescent aigrette plumes trailing from the back, each frost-tipped.',
+  palette: { base: '#F2F8FB', second: '#36506E', accent: '#5FD0F2', extra: '#1C232C' },
   typeCueSlot: 'accent',
   shapeCues: {
     ice: 'hexagonal frost facets at plume tips',
@@ -25,10 +25,10 @@ export const brief: FamilyBrief = {
   hook: 'crest plumes ending in hexagonal frost facets',
   anchors: [
     'snow-white body and S-curved neck',
-    'slate-blue flight feathers and tail',
-    'dark slate dagger bill, eye stripe and stilt legs',
+    'black cap running back into the nape, and a black dagger bill',
+    'dark slate-navy wings, tail and stilt legs',
   ],
-  eyes: 'oval on the chick, keen on Rimeheron; cyan irises behind a dark eye stripe',
+  eyes: 'oval on the chick, keen on Rimeheron; cyan irises inside a black eye mask under the cap',
   stages: [
     {
       formId: formId('rimestilt'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice'],
       change:
-        'base: a hunched, downy heron chick with its short neck tucked, a stubby crest and two frost-tipped plumes',
+        'base: a gangly, downy heron chick standing tall on its stilts, head raised under a black cap, with two frost-tipped crest plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'air'],
       change:
-        'stalks on long stilts with its neck thrust forward and its bill aimed at the water; three swept crescent aigrettes rise from its back',
+        'the body levels out and it stalks on longer stilts with its neck thrust forward and its bill aimed at the water; two swept crescent aigrettes rise from its back',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

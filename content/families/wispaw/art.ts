@@ -26,6 +26,7 @@ import {
 
 const family = 'wispaw';
 const fur = { surface: 'fur' } as const;
+const batch = 'art2-d';
 type P = [number, number, number];
 const r = (v: number) => Math.round(v);
 
@@ -61,7 +62,7 @@ const tail = (pts: P[], rings: number[], mist: [XY, XY, number][], glow?: number
 const arm = (s: [number, number], e: [number, number], w: [number, number], t: number, fill: 'base') => [
   ca(fill, s[0], s[1], e[0], e[1], t, t * 0.85),
   sub(ca(fill, e[0], e[1], w[0], w[1], t * 0.85, t * 0.7), 0.45),
-  sub(el(fill, w[0] + t * 0.6, w[1] + 6, t * 1.4, 9), 0.5),
+  sub(el('accent', w[0] + t * 0.6, w[1] + 6, t * 1.4, 9), 0.5),
   lw(`M${r(w[0] + t * 1.2)} ${w[1] - 1}L${r(w[0] + t * 1.4)} ${w[1] + 13}`, 0.6),
   lw(`M${r(w[0] + t * 0.4)} ${w[1] - 1}L${r(w[0] + t * 0.6)} ${w[1] + 13}`, 0.6),
 ];
@@ -82,23 +83,23 @@ const wispaw = form({
       ...tail(
         [
           [-36, -62, 14],
-          [-72, -54, 14],
-          [-102, -76, 13],
-          [-112, -116, 12],
-          [-98, -154, 12],
-          [-66, -166, 11],
-          [-44, -146, 10],
-          [-50, -118, 9],
-          [-72, -112, 8],
+          [-70, -72, 14],
+          [-88, -112, 13],
+          [-86, -158, 12],
+          [-72, -196, 12],
+          [-44, -212, 11],
+          [-24, -192, 10],
+          [-32, -168, 9],
+          [-52, -166, 8],
         ],
         [2, 4, 6],
         [
-          [[-112, -104], [-128, -82], 22],
-          [[-108, -142], [-128, -144], 18],
+          [[-90, -132], [-112, -122], 22],
+          [[-84, -184], [-104, -196], 18],
         ],
       ),
     ),
-    pc('earF', 'earF', 1, ...earLeaf('base', 'second', [20, -184], [-2, -208], 24, -4)),
+    pc('earF', 'earF', 1, lf('base', 20, -184, -2, -208, 24, -4)),
     pc(
       'legsF',
       'legBF',
@@ -148,6 +149,8 @@ const wispaw = form({
       6,
       fur,
       ci('base', 44, -150, 48),
+      // The lemur mask: a dark violet band joining both eye patches.
+      mk(lf('accent', 22, -162, 104, -140, 40, 4)),
       sub(tuft('second', [16, -126], [-6, -106], 3, 38), 0.45),
       sub(tuft('base', [34, -194], [42, -216], 3, 26), 0.45),
       ...muzzle('second', 88, -140, 18, 12, { nose: 'extra', rot: 8 }),
@@ -170,7 +173,8 @@ const wispaw = form({
   dx: 10,
   motion: motion('sway', 'pounce', 0.5, 0.04),
   anatomy: ['legs', 'tail', 'hands', 'jaws'],
-  hook: 'a big-eyed ghost lemur crouched on long arms, its violet-ringed tail curled into a spiral that frays into mist',
+  hook: 'a big-eyed ghost lemur crouched on long arms, its violet-ringed tail raised and curled into a spiral that frays into mist',
+  batch,
 });
 
 /** A leg that thins out below the knee and dissolves into a mist wisp instead of a foot. */
@@ -214,24 +218,24 @@ const wispector = form({
       ...tail(
         [
           [-22, -118, 14],
-          [-62, -112, 14],
-          [-98, -132, 13],
-          [-114, -176, 13],
-          [-100, -220, 12],
-          [-62, -236, 11],
-          [-36, -210, 10],
-          [-44, -178, 9],
-          [-68, -172, 8],
+          [-62, -124, 14],
+          [-84, -166, 13],
+          [-86, -220, 13],
+          [-70, -262, 12],
+          [-40, -276, 11],
+          [-20, -254, 10],
+          [-28, -230, 9],
+          [-48, -228, 8],
         ],
         [2, 6],
         [
-          [[-112, -150], [-136, -126], 26],
-          [[-112, -196], [-138, -204], 22],
+          [[-86, -190], [-112, -178], 26],
+          [[-80, -246], [-104, -262], 22],
         ],
         4,
       ),
     ),
-    pc('earF', 'earF', 1, ...earLeaf('base', 'second', [4, -262], [-16, -288], 24, -4)),
+    pc('earF', 'earF', 1, lf('base', 4, -262, -16, -288, 24, -4)),
     pc('legsF', 'legBF', 2, ...mistLeg([-16, -102], [-2, -66], [-14, -46], 13)),
     pc('armF', 'armF', 2, ...reach([8, -200], [22, -140], [30, -88], 12, 80)),
     px(
@@ -254,6 +258,7 @@ const wispector = form({
       6,
       fur,
       ci('base', 22, -238, 34),
+      mk(lf('accent', 6, -248, 80, -224, 30, 4)),
       sub(tuft('second', [2, -220], [-18, -200], 3, 32), 0.45),
       sub(tuft('base', [14, -268], [18, -292], 3, 24), 0.45),
       ...muzzle('second', 58, -226, 22, 11, { nose: 'accent', rot: 10 }),
@@ -275,12 +280,13 @@ const wispector = form({
   k: 0.8,
   dx: 8,
   dy: -6,
+  batch,
   motion: motion('hover', 'swoop', 0.35, 0.035),
   anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws', 'floating'],
   hook: 'a tall spectral lemur standing upright, long arm reaching with hooked fingers, its legs and ringed spiral tail fading into mist, one ring glowing like a lantern',
 });
 
 export default {
-  provenance: provenance('content/families/wispaw/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/wispaw/brief.ts', batch, 1),
   arts: [wispaw, wispector],
 } satisfies FormArtModule;
