@@ -314,7 +314,7 @@ test('R-pilot: from the hub through every slice area to the hall', async ({ page
   await walkTo(page, 10, 17);
   await face(page, 'down');
   await page.keyboard.press('Enter');
-  await readDialogue(page, /reed-skiff/);
+  await readDialogue(page, /Found Reed Skiff\./);
   expect(await page.evaluate(() => window.__kindrelsSlice?.items()['reed-skiff'])).toBe(1);
 
   // East along the boardwalk into the flats, then paddle up the channel into the mangrove.

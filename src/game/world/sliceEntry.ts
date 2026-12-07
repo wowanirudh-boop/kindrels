@@ -9,6 +9,7 @@
  * scene are wired into the world. Loaded on demand by main.ts, so it stays out of the main chunk.
  */
 import type Phaser from 'phaser';
+import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
@@ -84,7 +85,7 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
   const travelItems = TIDEWATER_REGION.travelItems;
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
 
-  if (typeof window !== 'undefined')
+  if (__TEST_HOOKS__ && typeof window !== 'undefined')
     window.__kindrelsSlice = {
       world: () => structuredClone(world.value),
       flags: () => ({ ...flags.value }),
@@ -112,9 +113,10 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
         triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS],
         travelItems,
         hushCharmId: HUSH_CHARM,
+        itemName: (id) => CONTENT.items.get(id)?.name ?? id,
         digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
       });
-      installWorldSystemsTestApi(systems, launcher.requests);
+      if (__TEST_HOOKS__) installWorldSystemsTestApi(systems, launcher.requests);
       return systems;
     },
   };

@@ -14,8 +14,9 @@ import type { Kindrel, Loadout } from '../../../contracts/kindrel';
 import type { EquippedMove, LibraryEntry, MoveDef } from '../../../contracts/move';
 import type { ChampionshipProgress } from '../../../contracts/trainer';
 import type { LockReason, Result } from '../../../contracts/ui';
+import { COMBO_MIN_COMPONENT_RANK, comboPairProblem } from '../combos/rules';
 import { LOADOUT_SLOTS, type LoadoutSlots } from './loadout';
-import { toEquippedMove } from './mastery';
+import { masteryRank, toEquippedMove } from './mastery';
 
 /** Where a library change is being made. */
 export interface LibraryContext {
@@ -78,17 +79,28 @@ function pad<T>(list: readonly (T | null)[], n: number): (T | null)[] {
 
 type Db = Pick<ContentDb, 'forms' | 'moves'>;
 
-/** Why a combo the Kindrel owns cannot be equipped by its current form, or null. */
+/**
+ * Why a combo the Kindrel owns cannot be equipped by its current form, or null: both
+ * components in the library at the combo tier's mastery rank and usable by the form, and an
+ * allowed pair (owner answer M1b; a combo made under older rules stays owned but cannot be
+ * equipped).
+ */
 export function comboUsableProblem(k: Kindrel, comboId: ComboId, db: Db): string | null {
   const combo = k.combos.find((c) => c.comboId === comboId);
   if (!combo) return `it does not know the combo "${comboId}"`;
   const form = db.forms.get(k.formId);
+  const minRank = COMBO_MIN_COMPONENT_RANK[combo.tier];
   for (const id of combo.components) {
     const move = db.moves.get(id);
-    if (!move || !libraryEntry(k, id)) return `${combo.name} needs ${move?.name ?? id} in its library`;
+    const entry = libraryEntry(k, id);
+    if (!move || !entry) return `${combo.name} needs ${move?.name ?? id} in its library`;
     if (form && !canUse(form, move)) return `${combo.name} needs ${move.name}, which this form cannot use`;
+    if (masteryRank(entry.masteryPts) < minRank)
+      return `${combo.name} needs ${move.name} at mastery rank ${minRank}`;
   }
-  return null;
+  const [a, b] = combo.components.map((id) => db.moves.get(id) as MoveDef);
+  const pair = comboPairProblem(a as MoveDef, b as MoveDef);
+  return pair ? `${combo.name}: ${pair}` : null;
 }
 
 /**

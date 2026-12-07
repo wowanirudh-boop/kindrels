@@ -82,6 +82,7 @@ function setup(
   const inventory = memoryInventory(opts.items ?? []);
   const events: { kind: keyof WorldEvents; e: unknown }[] = [];
   const saves: number[] = [];
+  const hidden: string[] = [];
   systems = new WorldSystems({
     host: {
       lookup: cache.lookup,
@@ -90,6 +91,7 @@ function setup(
       place: (a, x, y, f) => sim.place(a, x, y, f),
       fade: async () => undefined,
       wait: async () => undefined,
+      hideObject: (areaId, objectId) => void hidden.push(`${areaId}/${objectId}`),
     },
     ui: r.ui,
     launcher: launcher.start,
@@ -118,7 +120,7 @@ function setup(
     for (let t = 0; t < ms; t += FRAME)
       sim.update(FRAME, () => (sys.busy() ? { dir: null, run: false } : { dir, run: false }));
   };
-  return { sim, sys, walk, launcher, world, flags, inventory, events, saves, cache, ...r };
+  return { sim, sys, walk, launcher, world, flags, inventory, events, saves, cache, hidden, ...r };
 }
 
 describe('wild encounters in the scene', () => {
@@ -193,10 +195,25 @@ describe('interaction', () => {
     await settle();
     expect(t.inventory.count('reed-skiff' as ItemId)).toBe(1);
     expect(t.sys.caps().has('water')).toBe(true);
+    expect(t.hidden).toHaveLength(1);
     t.walk('down', 300);
     t.walk('up', 300);
     await settle();
     expect(t.inventory.count('reed-skiff' as ItemId)).toBe(1);
+  });
+
+  it('the found line shows the item name when the game supplies one, the id otherwise', async () => {
+    const named = setup(
+      { areaId: 'fx-meadow', x: 9, y: 4, facing: 'up' },
+      { itemName: (id) => (id === ('reed-skiff' as ItemId) ? 'Reed Skiff' : id) },
+    );
+    named.walk('up', 300);
+    await settle();
+    expect(named.said).toEqual([WORLD_TEXT.found('Reed Skiff')]);
+    const bare = setup({ areaId: 'fx-meadow', x: 9, y: 4, facing: 'up' });
+    bare.walk('up', 300);
+    await settle();
+    expect(bare.said).toEqual([WORLD_TEXT.found('reed-skiff')]);
   });
 
   it('rides the gondola between its stops', async () => {

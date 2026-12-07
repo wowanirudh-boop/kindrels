@@ -21,7 +21,36 @@ function ok(r: ReturnType<typeof equip>): Kindrel {
   return r.value;
 }
 
-describe('equip (gate M1a: slot counts from one constant)', () => {
+describe('equip (owner answer M1a: 4 moves + 2 combos, from one constant)', () => {
+  it('has 4 move slots and 2 combo slots; an unequipped move stays learned and can be equipped again', () => {
+    expect(LOADOUT_SLOTS).toEqual({ moves: 4, combos: 2 });
+    const kk = fxKindrel(form, {
+      'fire-attack-1': 10,
+      'fire-attack-2': 10,
+      'fire-status-1': 10,
+      'fire-status-2': 10,
+      'water-attack-2': 10,
+    });
+    const four = ids('fire-attack-1', 'fire-attack-2', 'fire-status-1', 'fire-status-2');
+    const a = ok(equip(kk, { moves: four, combos: [] }, free, db));
+    expect(a.loadout.moves).toEqual(four);
+    expect(equip(kk, { moves: [...four, moveId('water-attack-2')], combos: [] }, free, db).ok).toBe(false);
+    // Swap fire-attack-1 out: it stays in the library with its mastery...
+    const b = ok(
+      equip(
+        a,
+        { moves: ids('water-attack-2', 'fire-attack-2', 'fire-status-1', 'fire-status-2'), combos: [] },
+        free,
+        db,
+      ),
+    );
+    expect(b.library.find((e) => e.moveId === 'fire-attack-1')?.masteryPts).toBe(10);
+    // ...and can be equipped again outside battle (never in battle).
+    const again = ids('fire-attack-1', 'fire-attack-2', 'fire-status-1', 'fire-status-2');
+    expect(ok(equip(b, { moves: again, combos: [] }, free, db)).loadout.moves).toEqual(again);
+    expect(equip(b, { moves: again, combos: [] }, libraryContext(null, true), db).ok).toBe(false);
+  });
+
   it('equips library moves and pads to the slot counts', () => {
     const out = ok(equip(k, { moves: ids('fire-attack-1', 'fire-attack-3'), combos: [] }, free, db));
     expect(out.loadout.moves).toHaveLength(LOADOUT_SLOTS.moves);
@@ -51,13 +80,13 @@ describe('equip (gate M1a: slot counts from one constant)', () => {
   });
 
   it('follows a different slot count when given one', () => {
-    const slots = { moves: 4, combos: 1 };
+    const slots = { moves: 3, combos: 1 };
     const out = equip(k, { moves: ids('fire-attack-1'), combos: [] }, free, db, slots);
-    expect(out.ok && out.value.loadout.moves).toHaveLength(4);
+    expect(out.ok && out.value.loadout.moves).toHaveLength(3);
     const tooMany = equip(
       k,
       {
-        moves: ids('fire-attack-1', 'fire-attack-3', 'fire-status-1', 'water-attack-2', 'fire-attack-1'),
+        moves: ids('fire-attack-1', 'fire-attack-3', 'fire-status-1', 'water-attack-2'),
         combos: [],
       },
       free,
@@ -67,9 +96,10 @@ describe('equip (gate M1a: slot counts from one constant)', () => {
     expect(tooMany.ok).toBe(false);
   });
 
-  it('equips owned usable combos only', () => {
+  it('equips owned usable combos only, with both components at the mastery rank', () => {
     const withCombo: Kindrel = {
       ...k,
+      library: k.library.map((e) => (e.moveId === 'fire-status-1' ? { ...e, masteryPts: 8 } : e)),
       combos: [
         {
           comboId: comboId('fx-recipe'),
@@ -82,6 +112,14 @@ describe('equip (gate M1a: slot counts from one constant)', () => {
     };
     expect(equip(withCombo, { moves: [], combos: [comboId('fx-recipe')] }, free, db).ok).toBe(true);
     expect(equip(k, { moves: [], combos: [comboId('fx-recipe')] }, free, db).ok).toBe(false);
+    // fire-status-1 below rank 1 (8 points): owned but not equippable.
+    const r = equip(
+      { ...withCombo, library: k.library },
+      { moves: [], combos: [comboId('fx-recipe')] },
+      free,
+      db,
+    );
+    expect(!r.ok && r.error.text).toMatch(/mastery rank 1/);
   });
 
   it('learning adds at mastery 0, clears ready, keeps existing mastery, and is refused in battle', () => {

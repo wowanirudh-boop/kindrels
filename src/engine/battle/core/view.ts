@@ -6,6 +6,7 @@
  * belongs to the view track. Sleep turns stay hidden: views show only the status.
  */
 import type {
+  BattleAction,
   BattleClass,
   BattleData,
   BattleRules,
@@ -61,8 +62,10 @@ export interface ViewExtras {
   /** Actions per turn of each side's single active Kindrel. */
   actionsPerTurn?: readonly [number, number];
   rules?: BattleRules;
-  /** Whether a Kindrel is in its combo recovery turn. */
-  recovering?: (ks: KindrelState) => boolean;
+  /** The combo a Kindrel may not use this turn (the repeat rule), if any. */
+  comboLocked?: (ks: KindrelState) => ComboId | undefined;
+  /** The action a Kindrel is charging, if any (own side only). */
+  charging?: (ks: KindrelState) => BattleAction | undefined;
   trainerClass?: BattleClass;
   secondaryClass?: BattleClass;
 }
@@ -77,7 +80,7 @@ function publicView(
   ks: KindrelState,
   opposingTypes: readonly TypeId[],
   revealedAll: { moves: boolean; talents: boolean } = { moves: false, talents: false },
-  recovering?: (ks: KindrelState) => boolean,
+  locked?: (ks: KindrelState) => ComboId | undefined,
 ): PublicKindrelView {
   const view: PublicKindrelView = {
     uid: ks.k.uid,
@@ -99,7 +102,8 @@ function publicView(
       : [...ks.revealedMoves],
     revealedTalents: revealedAll.talents ? ks.k.talents.map((t) => t.id) : [],
   };
-  if (recovering) view.recovering = recovering(ks);
+  const lock = locked?.(ks);
+  if (lock !== undefined) view.comboLocked = lock;
   return view;
 }
 
@@ -108,7 +112,7 @@ function ownView(
   opposingTypes: readonly TypeId[],
   data: BattleData,
   registry: EffectRegistry,
-  recovering?: (ks: KindrelState) => boolean,
+  extras: Pick<ViewExtras, 'comboLocked' | 'charging'> = {},
 ): OwnKindrelView {
   const moveCosts: { moveId: MoveId; cost: number }[] = [];
   for (const em of ks.k.moves) {
@@ -120,12 +124,14 @@ function ownView(
     const cost = comboCost(registry, ks, c, data);
     if (cost !== null) comboCosts.push({ comboId: c.comboId, cost });
   }
+  const charging = extras.charging?.(ks);
   return {
-    ...publicView(ks, opposingTypes, undefined, recovering),
+    ...publicView(ks, opposingTypes, undefined, extras.comboLocked),
     kindrel: clonePlain(ks.k),
     rosterIndex: ks.rosterIndex,
     moveCosts,
     comboCosts,
+    ...(charging ? { charging: clonePlain(charging) } : {}),
   };
 }
 
@@ -155,7 +161,8 @@ export function buildSideView(
   setup: { kind: SideView['kind']; format: SideView['format'] } & ViewExtras,
 ): SideView {
   const registry = setup.registry ?? DEFAULT_EFFECTS;
-  const rec = setup.recovering;
+  const rec = setup.comboLocked;
+  const ownExtras = { comboLocked: setup.comboLocked, charging: setup.charging };
   const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? { moves: false, talents: false };
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];
@@ -168,11 +175,11 @@ export function buildSideView(
     own: {
       active: own.active.map((i) => {
         const ks = i === null ? undefined : own.roster[i];
-        return ks ? ownView(ks, foeTypes, data, registry, rec) : null;
+        return ks ? ownView(ks, foeTypes, data, registry, ownExtras) : null;
       }),
       bench: own.roster
         .filter((ks) => !own.active.includes(ks.rosterIndex))
-        .map((ks) => ownView(ks, foeTypes, data, registry, rec)),
+        .map((ks) => ownView(ks, foeTypes, data, registry, ownExtras)),
       cp: own.cp,
       callIds: [...(setup.callIds ?? [])],
       ...(setup.callCosts ? { callCosts: setup.callCosts.map((c) => ({ ...c })) } : {}),

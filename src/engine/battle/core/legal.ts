@@ -1,7 +1,8 @@
 /**
  * Legal actions, from the engine's state (to validate commands) and from a side's view (for
  * agents). The universal actions: Rest is always legal; Strain only when no equipped move is
- * usable (§3.2). Provoked Kindrels cannot use status moves; bound ones cannot switch. In
+ * usable (§3.2). A charging Kindrel's command is replaced by its release, so its view lists
+ * only that action. Provoked Kindrels cannot use status moves; bound ones cannot switch. In
  * doubles a command names a target slot for `foe`, `anyOther` and `selfOrAlly` moves (and
  * may for Strain); left out, the engine picks the first able foe or the user.
  */
@@ -110,6 +111,8 @@ export function legalActionsFromView(view: SideView, opts: ViewLegalOptions = {}
   const slot = opts.slot ?? 0;
   const me = view.own.active[slot];
   if (!me || me.kindrel.hp <= 0) return [];
+  // A charging Kindrel releases its charge: that is its only action (track T13c).
+  if (me.charging) return [{ ...me.charging, slot } as BattleAction];
   const doubles = view.format === 'doubles';
   const out: BattleAction[] = [];
   for (const { moveId, cost } of me.moveCosts) {

@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zapsand'),
-  version: 3,
+  version: 4,
   concept:
-    'A living lump of desert sand where lightning struck and froze into glass; it grows a whole branching storm of glass.',
+    'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into an upright stone beast carrying a whole branching storm of glass.',
   inspiration: [
     'fulgurites: branching glass tubes left where lightning hits sand',
     'salt-flat storms and their forked bolts',
@@ -19,12 +19,12 @@ export const brief: FamilyBrief = {
   palette: { base: '#B8655E', second: '#F2D2C4', accent: '#4FD8F0', extra: '#FFD84A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    rock: 'an angular sandstone block body with a strata band and stubby stone legs',
+    rock: 'plated sandstone hide with strata bands, heavy stone legs and claws',
     electric: 'zigzag glass bolts in cyan and a yellow spark',
   },
-  hook: 'branching fulgurite glass tubes growing from a sandstone body',
+  hook: 'branching fulgurite glass tubes growing from a sandstone creature',
   anchors: [
-    'angular rose-sandstone body with pale strata bands',
+    'rose-sandstone plates with pale strata bands',
     'cyan zigzag glass',
     'stern lidded eyes with cyan irises',
   ],
@@ -37,8 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock', 'electric'],
-      change: 'base: a low sandstone block on four stubby legs with one forked glass bolt',
-      anatomy: ['legs'],
+      change: 'base: a low sandstone lizard (plated back, jaw, tail, clawed legs) with one forked glass bolt',
+      anatomy: ['legs', 'jaws', 'tail', 'claws'],
     },
     {
       formId: formId('glasstorm'),
@@ -49,13 +49,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'electric'],
       change:
-        'stands up into a tall pillar on two legs with stubby stone arms; the glass branches three ways into a storm tree with a live yellow spark at one tip',
-      anatomy: ['legs'],
+        'stands up into a heavy-shouldered stone beast on two legs with long clawed arms; the glass branches three ways into a storm tree with a live yellow spark at one tip',
+      anatomy: ['legs', 'jaws', 'hands', 'claws'],
     },
   ],
   lookAlikeWatch: [
     'Danger list: none close. Avoided a round boulder with arms and a magnet-shaped head: the body is a flat-faced sandstone block with strata, and the glass grows from it.',
-    'Archetypes avoided: a crystal golem; a living geode; a sand castle creature.',
+    'Archetypes avoided: a crystal golem; a living geode; a sand castle creature; a brick on legs (v3 gives it lizard and ape anatomy).',
   ],
   nameNotes: 'Zap + sand; glass + storm. Linked by the storm/strike idea and the "s" sounds.',
   alternates: ['Fulgurock', 'Boltglass'],

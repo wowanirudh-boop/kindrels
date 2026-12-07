@@ -88,6 +88,31 @@ What these numbers mean:
 
 ### 3.2 Style guide
 
+**Style v3 (track T1w).** The integrator, reviewing for the owner, judged v2 cleaner but still plainer than the MVP at card and battle size: outlines too heavy (forms read as stickers), little interior structure, and six toy-like designs. v3 keeps everything in v2 below and changes the following.
+
+**Rendering (v3):**
+- **Outline scales with height.** Icons keep the fixed 2 px outline (the 48 px floor is unchanged). On cards and the rig the outline is `OUTLINE_SHARE` = 1.9% of the art's drawn height, never under 1.5 px, capped at 2.2 px (card) and 3.5 px (rig). Measured on the MVP: 1.93% of creature height at battle size (median of 228 forms; p10 1.05%, p90 3.29%; the 14 forms the owner compared: 2.16%). v3 lands at 1.9% for xs–xl and 1.6% for colossal (the cap): within ±25%.
+- **Interior lines** render at max(1 px, 0.5 × outline × `w`) on cards and the rig (v2: max(1.5 px, 0.6 × outline × w) everywhere); icons keep the 1.5 px floor. Authors vary `w` (0.5–1).
+- **Sub-parts** (`inner` on a primitive, a fraction of the outline, 0.3–0.8): drawn over their piece's own fill and highlight, each with its own finer outline, so a piece can be built from overlapping parts (thigh and shin, a paw, toes, claws, tufts, a muzzle, layered feathers, plates). Where a sub-part reaches past its piece it still carries the full outer outline. At icon size sub-parts have no own outline and merge into the piece. They do not count for the piece's bounds, highlight or markings clip.
+- **Plan kit helpers** (`content/art/plans/kit.ts`): `limb` (hip, knee, ankle; haunch; paw, hoof or sole; toes; claws), `claws`, `tuft`, `feathers`, `muzzle`, `earLeaf`, `scaleRows`, `tubeBelly`, `jointLeg`, `sub`. Each takes a handful of numbers; variety still comes from mass and anatomy. Yardsticks get a paw on every leg that reaches the ground (`dress` in `yard.ts`).
+- **Size table:** display height = 88 × 1.2^k px for the foe in singles at the 720 px reference (xs 88, s 106, m 127, l 152, xl 182, colossal 219). v2 used 64 × 1.25^k (64, 80, 100, 125, 156, 195), too small for the finish. The MVP's median battle height is about 175 px.
+
+**Caps v3 (lint v3).** Raised for layered parts; the render caps move from v2's values only where pilot A v3 needs it. §3.1's bans stay (no worn accessories, no stickers, no blush or whiskers off-anatomy).
+
+| Per form | v2 cap | Pilot A v3 median / max | MVP median | v3 cap | Why |
+|---|---|---|---|---|---|
+| Authored primitives | 34 | 25 / 52 | — | 64 | sub-parts: thighs, paws, toes, claws, tufts, feathers |
+| Interior lines | 6 | 7 / 19 | 8 (hairlines) | 24 | toe seams, feather and fin rays, wool curls, plate seams |
+| Marks (patches) | 6 | 1 / 5 | — | 6 | unchanged |
+| Rendered shapes (card) | 72 | 63 / 139 | 99 | 160 | sub-parts draw an outline copy each; median now below the MVP, max above |
+| Distinct colours | 22 | 11 / 12 | 35 | 22 | unchanged |
+| Gradients | 12 | 6 / 9 | 11 | 12 | unchanged |
+| Opacity layers | 8 | 3 / 8 | 34 | 8 | unchanged |
+
+The pilot A v2 medians were 11 primitives, 2 interior lines and 37 shapes; v3 lands at 25, 7 and 63, closer to the MVP's 99 shapes without its hairlines, glows or opacity stacking.
+
+#### Superseded (v2)
+
 **Style v2 (track T1v).** The owner judged pilot A "cartoonish" next to the MVP and the roster too repetitive. v2 adopts the MVP's *finish* (rendering techniques only, never its species designs) and grows the body plans from 14 to 32. Everything in the v1 text below that v2 does not replace still applies: the shape language and type-cue table, the canvas and minimum sizes, the size classes and proportions, the view, and the evolution rules.
 
 **Rendering (v2):**
@@ -331,6 +356,8 @@ A solver assigns regions so that each region gets exactly 140 shared entries. Ev
 - **IDs:** a `FormId` is a stable slug fixed at brief approval. Display names may change, IDs never do (the MVP kept `pyrowyrm` after a rename).
 
 ### 3.7 Review gates (per batch of about 10 families and 25 forms)
+
+**Gates v3 (track T1w).** Gates v2 below apply, with the caps of §3.2 v3 in gate 3. Gate 4 (review) adds: at 160 px and at 180 px tall, each form is viewed beside an MVP form at the same pixel size (`mvp-compare.png`), and beside its previous version (`v2-v3.png`). An "object with a face" (a flag, a brick, a seed) is a gate 4 failure: the concept must survive as a living thing with anatomy.
 
 **Gates v2 (track T1v).** Gates 0–4 below are unchanged except as follows.
 

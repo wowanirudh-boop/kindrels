@@ -14,11 +14,8 @@ import { CP_RULES } from './calls';
 export const CLASS_PASSIVES = 1;
 export const CLASS_ENHANCED_CALLS = 2;
 
-/**
- * The effect source class passives are checked against. The registry has no `class` source,
- * and a passive acts like a talent (always on); see the report's contract proposals.
- */
-export const CLASS_PASSIVE_SOURCE = 'talent';
+/** The effect source class passives are checked against (an always-on effect of the class). */
+export const CLASS_PASSIVE_SOURCE = 'class';
 
 export function validateCall(call: CallDef, effects: EffectRegistry): string[] {
   const at = `call ${call.id}`;

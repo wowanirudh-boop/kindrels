@@ -1,5 +1,19 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, ln, mk, motion, pa, provenance, px, tube } from '../../art/plans/kit';
+import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import {
+  ci,
+  el,
+  form,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+  tubeBelly,
+} from '../../art/plans/kit';
 
 const family = 'sandsift';
 /** Terracotta scales, umber saddles, a cream belly; the night-blue star band arrives last. */
@@ -10,6 +24,22 @@ type P = [number, number, number];
 /** The upper half of a body tube: a stripe along the back (drawn as a mark, clipped to the body). */
 const band = (pts: P[]): P[] => pts.map(([x, y, r]) => [x, y - r * 0.55, Math.max(6, r * 0.4)]);
 const mo = motion('slither', 'strike', 0.5, 0.04);
+
+/** The cream belly band with scute seams, drawn over the body tube (style v3). */
+function belly(pts: P[], from: number): ArtPiece {
+  const b = tubeBelly(pts.slice(from), 0.3, 1);
+  const prim = { ...pa('extra', tube(b.band)), noOutline: true };
+  return px('belly', 'body', 1.5, scales, prim, ...b.scutes.map((d) => lw(d, 0.6)));
+}
+
+/** A serpent head: skull, a cream lower jaw and a mouth seam. */
+const head = (x: number, y: number, rx: number, ry: number, rot: number) => [
+  el('base', x, y, rx, ry, rot),
+  sub(el('extra', x + rx * 0.26, y + ry * 0.64, rx * 0.62, ry * 0.3, rot), 0.45),
+  ln(
+    `M${Math.round(x + rx * 0.35)} ${Math.round(y + ry * 0.48)}Q${Math.round(x + rx * 0.7)} ${Math.round(y + ry * 0.45)} ${Math.round(x + rx * 0.98)} ${Math.round(y + ry * 0.05)}`,
+  ),
+];
 
 const SAND: P[] = [
   [-98, -8, 7],
@@ -38,14 +68,8 @@ const sandsift = form({
       },
       pa('base', tube(SAND)),
     ),
-    px(
-      'head',
-      'head',
-      2,
-      { ...scales, belly: { fill: 'extra', depth: 0.32 }, role: 'hook' },
-      el('base', 78, -124, 46, 30, -6),
-      ln('M96 -108Q110 -104 122 -112'),
-    ),
+    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(78, -124, 46, 30, -6)),
+    belly(SAND, 1),
   ],
   eyes: {
     style: 'slit',
@@ -96,14 +120,8 @@ const duneloop = form({
       },
       pa('base', tube(LOOP)),
     ),
-    px(
-      'head',
-      'head',
-      2,
-      { ...scales, belly: { fill: 'extra', depth: 0.32 }, role: 'hook' },
-      el('base', 88, -154, 40, 26, -8),
-      ln('M104 -142Q114 -138 124 -145'),
-    ),
+    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(88, -154, 40, 26, -8)),
+    belly(LOOP, 4),
   ],
   eyes: {
     style: 'slit',
@@ -159,15 +177,8 @@ const starwinder = form({
       mk(ci('extra', 14, -46, 7)),
       mk(ci('extra', 38, -112, 7)),
     ),
-    px(
-      'head',
-      'head',
-      3,
-      { ...scales, belly: { fill: 'extra', depth: 0.32 } },
-      el('base', 90, -210, 42, 28, -8),
-      mk(el('accent', 80, -226, 34, 14, -8)),
-      ln('M108 -196Q118 -192 128 -199'),
-    ),
+    px('head', 'head', 3, scales, ...head(90, -210, 42, 28, -8)),
+    belly(STAR, 4),
   ],
   eyes: {
     style: 'slit',
@@ -191,6 +202,6 @@ const starwinder = form({
 });
 
 export default {
-  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-a-v2', 3),
+  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-a-v3', 2),
   arts: [sandsift, duneloop, starwinder],
 } satisfies FormArtModule;

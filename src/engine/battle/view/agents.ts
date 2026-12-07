@@ -22,29 +22,43 @@ import type { Rng } from '../../../contracts/rng';
 import { legalActionsFromView, replacementOptions } from '../core/legal';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
 import type { EffectRegistry } from '../effects/registry';
-import { comboCost, comboMoves } from '../features/combos';
+import { comboCharges, comboCost, comboMoves, comboPairAllowed } from '../features/combos';
 import { WITHDRAW_KIND } from '../features/kinds';
-import { COMBO_POWER_MUL, COMBO_RECOVERY_TURNS } from '../features/rules';
+import { COMBO_REPEAT_LOCK_TURNS } from '../features/rules';
 import { comboModeOf } from '../features/triggers';
 import type { ViewPriors } from './estimate';
 import { expectedDamage } from './forecast';
 
-/** Remembers each own Kindrel's last combo turn from the event stream (recovery is not in the view). */
+/**
+ * Remembers each Kindrel's last combo and its turn from the event stream: the repeat rule's
+ * fallback for a view without `comboLocked`.
+ */
 export class ComboMemory {
   private turn = 0;
-  private readonly last = new Map<KindrelUid, number>();
+  private readonly last = new Map<KindrelUid, { comboId: ComboId; turn: number }>();
 
   observe(events: readonly BattleEvent[]): void {
     for (const e of events) {
       if (e.kind === 'turnStart') this.turn = e.turn as number;
-      else if (e.kind === 'combo') this.last.set((e.who as { uid: KindrelUid }).uid, this.turn);
+      else if (e.kind === 'combo')
+        this.last.set((e.who as { uid: KindrelUid }).uid, { comboId: e.comboId as ComboId, turn: this.turn });
     }
   }
 
-  recovering(uid: KindrelUid, turn: number): boolean {
+  /** The combo this Kindrel may not use on `turn` (it used it too recently), if any. */
+  locked(uid: KindrelUid, turn: number): ComboId | undefined {
     const t = this.last.get(uid);
-    return t !== undefined && turn <= t + COMBO_RECOVERY_TURNS;
+    if (!t) return undefined;
+    const ago = turn - t.turn;
+    return ago >= 1 && ago <= COMBO_REPEAT_LOCK_TURNS ? t.comboId : undefined;
   }
+}
+
+/** The combo the Kindrel in `slot` may not use this turn under the repeat rule, if any. */
+export function lockedComboOf(view: SideView, slot: SlotIndex, memory?: ComboMemory): ComboId | undefined {
+  const me = view.own.active[slot];
+  if (!me) return undefined;
+  return me.comboLocked ?? memory?.locked(me.uid, view.field.turn);
 }
 
 /** Combos the Kindrel in `slot` can start, from the view (one entry per foe target in doubles). */
@@ -57,12 +71,16 @@ export function legalCombosFromView(
 ): BattleAction[] {
   const me = view.own.active[slot];
   if (!me || me.kindrel.hp <= 0) return [];
-  if (me.recovering ?? memory?.recovering(me.uid, view.field.turn)) return [];
+  // A charging Kindrel's only action is its release (`legalActionsFromView` lists it).
+  if (me.charging) return [];
+  const locked = lockedComboOf(view, slot, memory);
   const holder = { k: me.kindrel, side: view.side };
   const out: BattleAction[] = [];
   const foe: SideId = view.side === 0 ? 1 : 0;
   for (const c of me.kindrel.combos) {
-    if (comboModeOf(c) === 'invalid') continue;
+    const mode = comboModeOf(c);
+    if (mode === 'invalid' || c.comboId === locked || !comboPairAllowed(data, c)) continue;
+    if (mode === 'reactive' && comboCharges(data, c)) continue;
     const moves = comboMoves(data, c);
     if (!moves) continue;
     if (me.volatiles.includes('provoked') && moves.some((m) => m.category === 'status')) continue;
@@ -169,8 +187,8 @@ export function randomAgent(id: string, data: BattleData, o: ReferenceAgentOptio
 }
 
 /**
- * The highest expected damage per slot (combos count both components at ×0.7); Rest when no
- * attack does damage. Never switches by choice, never Calls.
+ * The highest expected damage per slot (combos count both components at full power); Rest
+ * when no attack does damage. Never switches by choice, never Calls.
  */
 export function greedyAgent(id: string, data: BattleData, o: ReferenceAgentOptions = {}): BattleAgent {
   const memory = new ComboMemory();
@@ -191,10 +209,9 @@ export function greedyAgent(id: string, data: BattleData, o: ReferenceAgentOptio
     if (a.kind === 'move') return expectedDamage(view, user, a.moveId, target, data, o.priors);
     const c = view.own.active[a.slot]?.kindrel.combos.find((x) => x.comboId === (a.comboId as ComboId));
     if (!c) return 0;
-    // Both components at ×0.7, discounted a little for the windup risk and the recovery turn.
-    const one = (m: (typeof c.components)[number]) =>
-      expectedDamage(view, user, m, target, data, o.priors, COMBO_POWER_MUL);
-    return 0.85 * (one(c.components[0]) + one(c.components[1]));
+    // Both components at full power.
+    const one = (m: (typeof c.components)[number]) => expectedDamage(view, user, m, target, data, o.priors);
+    return one(c.components[0]) + one(c.components[1]);
   };
   return {
     id,

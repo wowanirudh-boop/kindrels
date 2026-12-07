@@ -1,0 +1,201 @@
+/**
+ * Halls and faction battles (trainers-competition draft §3.5–3.6, track TC8; owner answer M4a).
+ *
+ * - **Hall count** comes from region data (`RegionDef.hallIds`). The owner's counts (6 in each
+ *   standard region; 5, 7 and 5 in the advanced ones, in play order) are a validator, not a
+ *   loop bound: nothing here assumes 8.
+ * - **Eligibility** is per individual: a Kindrel may fight in a hall only if it was caught, or
+ *   given, in that hall's region. It survives evolution; the starter counts as given in the
+ *   first region (minor resolution m1). The rule itself is T8's `isHallEligible`.
+ * - **The hall door** builds the eligible-only party from the party and storage, and shows the
+ *   ineligible Kindrels greyed out with the reason.
+ * - **Faction doctrines** bias the evolution stage (`stageBias`) and the AI profile; faction
+ *   identities and lore are the story's.
+ */
+import type { BattleEnvironment, BattleRequest } from '../../contracts/battle';
+import type { CallId, HallId, KindrelUid, RegionId } from '../../contracts/ids';
+import type { Kindrel } from '../../contracts/kindrel';
+import type { HallDef, ScalingCtx, TrainerDef } from '../../contracts/trainer';
+import type { RegionDef } from '../../contracts/world';
+import { presetIdFor } from '../battle/features/presets';
+import { isHallEligible } from '../progression/capture/eligibility';
+
+export { isHallEligible };
+
+/** Halls per region tier (owner answer M4a); advanced regions by play order 1–3. */
+export const HALL_COUNTS = Object.freeze({
+  standard: 6,
+  advanced: Object.freeze([5, 7, 5]) as readonly number[],
+});
+/** The hall party is at most the full party size. */
+export const HALL_PARTY_MAX = 8;
+/** A hall master fields 4 to 8 Kindrels (draft §3.5). */
+export const HALL_LEADER_TEAM_MIN = 4;
+export const HALL_LEADER_TEAM_MAX = 8;
+
+/** The owner's hall count for a region, or undefined for an advanced region without an order. */
+export function expectedHallCount(region: Pick<RegionDef, 'tier' | 'order'>): number | undefined {
+  if (region.tier === 'standard') return HALL_COUNTS.standard;
+  return region.order === undefined ? undefined : HALL_COUNTS.advanced[region.order - 1];
+}
+
+/** A region's halls in story order, from its data. */
+export function hallsOf(region: Pick<RegionDef, 'hallIds'>): readonly HallId[] {
+  return region.hallIds;
+}
+
+export interface HallIssue {
+  code: 'hallCount' | 'leaderTeamSize' | 'hallRegion' | 'masterRole' | 'format';
+  message: string;
+}
+
+/** Validates a region's halls against the owner's count and each hall's own rules. */
+export function validateRegionHalls(
+  region: Pick<RegionDef, 'id' | 'tier' | 'order' | 'hallIds'>,
+  halls: ReadonlyMap<HallId, HallDef>,
+  trainers?: ReadonlyMap<string, TrainerDef>,
+): HallIssue[] {
+  const issues: HallIssue[] = [];
+  const want = expectedHallCount(region);
+  if (want !== undefined && region.hallIds.length !== want)
+    issues.push({
+      code: 'hallCount',
+      message: `${region.id} lists ${region.hallIds.length} halls, expected ${want}`,
+    });
+  for (const id of region.hallIds) {
+    const h = halls.get(id);
+    if (!h) continue;
+    if (h.regionId !== region.id)
+      issues.push({
+        code: 'hallRegion',
+        message: `hall ${id} belongs to ${h.regionId}, listed by ${region.id}`,
+      });
+    if (h.leaderTeamSize < HALL_LEADER_TEAM_MIN || h.leaderTeamSize > HALL_LEADER_TEAM_MAX)
+      issues.push({ code: 'leaderTeamSize', message: `hall ${id} leader fields ${h.leaderTeamSize}` });
+    const master = trainers?.get(h.hallMasterId);
+    if (master && master.role !== 'hallMaster')
+      issues.push({ code: 'masterRole', message: `hall ${id} master ${master.id} has role ${master.role}` });
+    if (master && master.format !== h.format)
+      issues.push({
+        code: 'format',
+        message: `hall ${id} is ${h.format} but its master battles ${master.format}`,
+      });
+  }
+  return issues;
+}
+
+/** Crests earned so far, by hall id. */
+export type CrestSet = ReadonlySet<HallId> | readonly HallId[];
+
+function hasCrest(crests: CrestSet, id: HallId): boolean {
+  return Array.isArray(crests) ? crests.includes(id) : (crests as ReadonlySet<HallId>).has(id);
+}
+
+/** The first hall in story order without a crest, or undefined when all are won. */
+export function nextHall(region: Pick<RegionDef, 'hallIds'>, crests: CrestSet): HallId | undefined {
+  return region.hallIds.find((id) => !hasCrest(crests, id));
+}
+
+/** True once every hall the region lists is won: the championship's entry condition. */
+export function regionHallsComplete(region: Pick<RegionDef, 'hallIds'>, crests: CrestSet): boolean {
+  return region.hallIds.length > 0 && nextHall(region, crests) === undefined;
+}
+
+// ---- The hall door ----
+
+export type IneligibleReason = 'otherRegion';
+
+export interface HallDoorEntry {
+  uid: KindrelUid;
+  /** Where the Kindrel is now. */
+  from: 'party' | 'storage';
+  eligible: boolean;
+  /** Set when not eligible: the reason, and the region it belongs to. */
+  reason?: IneligibleReason;
+  captureRegion: RegionId;
+}
+
+export interface HallDoorView {
+  hallId: HallId;
+  regionId: RegionId;
+  /** Party first, then storage; ineligible entries stay listed, greyed out with their reason. */
+  entries: HallDoorEntry[];
+  /** The default hall party: eligible party members, then eligible storage, up to 8. */
+  suggested: KindrelUid[];
+}
+
+/** The hall door roster (draft §3.5): the screens' view model. */
+export function hallDoor(
+  hall: Pick<HallDef, 'id' | 'regionId'>,
+  party: readonly Kindrel[],
+  storage: readonly Kindrel[],
+): HallDoorView {
+  const entry = (k: Kindrel, from: 'party' | 'storage'): HallDoorEntry => {
+    const eligible = isHallEligible(k, hall.regionId);
+    return {
+      uid: k.uid,
+      from,
+      eligible,
+      ...(eligible ? {} : { reason: 'otherRegion' as const }),
+      captureRegion: k.capture.regionId,
+    };
+  };
+  const entries = [...party.map((k) => entry(k, 'party')), ...storage.map((k) => entry(k, 'storage'))];
+  const suggested = entries
+    .filter((e) => e.eligible)
+    .slice(0, HALL_PARTY_MAX)
+    .map((e) => e.uid);
+  return { hallId: hall.id, regionId: hall.regionId, entries, suggested };
+}
+
+export class HallPartyError extends Error {
+  override name = 'HallPartyError';
+}
+
+/** Checks a chosen hall party: 1–8 distinct Kindrels, all listed at the door and all eligible. */
+export function checkHallParty(door: HallDoorView, chosen: readonly KindrelUid[]): void {
+  if (chosen.length === 0 || chosen.length > HALL_PARTY_MAX)
+    throw new HallPartyError(`a hall party has 1–${HALL_PARTY_MAX} Kindrels, got ${chosen.length}`);
+  if (new Set(chosen).size !== chosen.length) throw new HallPartyError('a Kindrel is chosen twice');
+  for (const uid of chosen) {
+    const e = door.entries.find((x) => x.uid === uid);
+    if (!e) throw new HallPartyError(`${uid} is not in the party or storage`);
+    if (!e.eligible)
+      throw new HallPartyError(`${uid} was caught in ${e.captureRegion}, not ${door.regionId}`);
+  }
+}
+
+/** The battle request for a hall master (the launcher builds the sides). */
+export function hallBattleRequest(
+  hall: Pick<HallDef, 'format' | 'hallMasterId'>,
+  environment: BattleEnvironment,
+): BattleRequest {
+  return {
+    kind: 'hall',
+    format: hall.format,
+    trainerIds: [hall.hallMasterId],
+    rulesPreset: presetIdFor('hall'),
+    environment: structuredClone(environment),
+  };
+}
+
+// ---- Faction doctrines (mechanics only; the story owns the factions) ----
+
+export interface FactionDoctrine {
+  /** Whole stages added to every member's evolution stage (draft D13). */
+  stageBias: number;
+  preferredFormats: ('singles' | 'doubles')[];
+  /** The AI profile the faction's trainers lean to. */
+  profileBias?: string;
+  signatureCall?: CallId;
+}
+
+/** The largest stage bias a doctrine may carry. */
+export const MAX_DOCTRINE_STAGE_BIAS = 1;
+
+/** The scaling context for a faction trainer: the doctrine's stage bias applied. */
+export function doctrineCtx(ctx: ScalingCtx, doctrine: FactionDoctrine): ScalingCtx {
+  if (!Number.isInteger(doctrine.stageBias) || Math.abs(doctrine.stageBias) > MAX_DOCTRINE_STAGE_BIAS)
+    throw new RangeError(`doctrine stage bias must be an integer in ±${MAX_DOCTRINE_STAGE_BIAS}`);
+  return { ...ctx, stageBias: (ctx.stageBias ?? 0) + doctrine.stageBias };
+}
