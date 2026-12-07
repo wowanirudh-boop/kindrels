@@ -26,7 +26,7 @@ function plates(a: XY, b: XY, n: number, offs: number[], r: number) {
   const [nx, ny] = [dy / l, -dx / l];
   const rot = (Math.atan2(dy, dx) * 180) / Math.PI;
   return offs.flatMap((o, row) =>
-    Array.from({ length: n - (row % 2) }, (_, i) => {
+    Array.from({ length: n - (row % 2) - (row === 0 ? 2 : 0) }, (_, i) => {
       const t = (i + (row % 2 ? 0.5 : 0) + 0.25) / n;
       return hex(r1(a[0] + dx * t + nx * o), r1(a[1] + dy * t + ny * o), r, rot);
     }).flat(),
@@ -35,7 +35,7 @@ function plates(a: XY, b: XY, n: number, offs: number[], r: number) {
 
 /** A sprawling hind leg: haunch, shin and a long clawed sole. */
 const hind = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.66, fill: 'base', foot: 'sole', footLen: t * 2.4, toes: 3, claws: 'second' });
+  limb({ hip, knee, ankle, thigh: t, shin: t * 0.66, fill: 'base', foot: 'sole', footLen: t * 2.4, toes: 2, claws: 'second' });
 
 const mantlegrip = form({
   id: 'mantlegrip',
@@ -69,10 +69,9 @@ const mantlegrip = form({
       { role: 'hook', surface: 'glossy' },
       pa('accent', 'M-78 -34C-72 -74 -30 -98 10 -116C42 -132 62 -152 88 -144C106 -136 104 -106 86 -92C62 -72 30 -54 0 -40C-28 -28 -64 -18 -78 -34Z'),
       sub(pa('extra', 'M-60 -40C-40 -60 0 -80 30 -96C50 -106 70 -118 84 -116C70 -96 40 -76 6 -58C-20 -46 -44 -36 -60 -40Z'), 0.3),
-      ...plates([-70, -34], [96, -136], 5, [-16, 8, 32], 13),
-      sub(pa('second', 'M86 -94C70 -72 38 -54 4 -40C12 -54 40 -74 72 -94Z'), 0.4),
+      ...plates([-70, -34], [112, -150], 6, [-14, 9, 32], 12.5),
     ),
-    px('leg', 'legBN', 4, {}, ...hind([-40, -50], [-10, -36], [-24, -14], 26), ...hex(-34, -56, 12, 20)),
+    px('leg', 'legBN', 4, {}, ...hind([-40, -50], [-10, -36], [-24, -14], 26), ...hex(-34, -58, 12, 20), ...hex(-12, -42, 10, 30)),
     px(
       'head',
       'head',
@@ -83,7 +82,6 @@ const mantlegrip = form({
       sub(pa('extra', 'M106 -160C128 -162 150 -164 168 -166C158 -148 130 -140 108 -146Z'), 0.35),
       sub(pa('base', 'M102 -152C124 -150 150 -152 168 -158C164 -140 140 -132 118 -134C106 -136 100 -144 102 -152Z'), 0.5),
       sub(pa('accent', 'M164 -160L182 -158L174 -163L184 -170L170 -165Z'), 0.4),
-      sub(po('base', 112, -180, 124, -190, 142, -188, 136, -178), 0.5),
     ),
     px(
       'arm',

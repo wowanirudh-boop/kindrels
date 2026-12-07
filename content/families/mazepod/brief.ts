@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'many short soft legs with tiny claws, two ringed antennae, a ringed body and a sticky net of threads',
   },
-  hook: 'the slime-net jets: two pale sticky jets spraying from the head glands, joined by cross threads into a net',
+  hook: 'the slime-net jets: thin wavy pale strands spraying forward from two amber gland papillae beside the head, with droplets and a cross-thread forming a loose net',
   anchors: [
     'velvet maroon ringed body with amber tubercles',
     'stubby cone legs with dark claw tips',

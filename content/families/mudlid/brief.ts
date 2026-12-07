@@ -9,7 +9,7 @@ export const brief: FamilyBrief = {
   inspiration: [
     'trapdoor spiders: stout furred legs, digging rake spines on the jaws, a silk-hinged soil lid over the burrow',
     'the hourglass trapdoor spider, whose abdomen is cut off in a hard ridged disc that plugs the burrow',
-    'carved round seal stones and stepped glyph rings on overgrown step-pyramids',
+    'carved round seal stones with stepped-square glyphs on overgrown step-pyramids',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: [
@@ -27,12 +27,12 @@ export const brief: FamilyBrief = {
     terra: 'a crust of soil with earth clods on the back and a flat earthen plug disc',
     bug: 'eight stout jointed legs, a cephalothorax with a cluster of eyes, raking fangs',
   },
-  hook: 'the seal-disc abdomen: a hard round ridged disc closing the back of the body like a burrow lid',
+  hook: 'the seal-disc abdomen: the furred abdomen narrows into a sandstone plug disc carved with stepped squares, like a burrow lid',
   anchors: [
     'ochre clay body and legs with dark umber soil crust',
     'a cluster of four bead eyes',
     'raking fangs with spines',
-    'the rear disc with radiating ridges',
+    'the rear sandstone disc with carved stepped squares',
   ],
   eyes: 'four glossy bead eyes in a tight cluster on the front of the cephalothorax',
   stages: [
@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['terra', 'bug'],
-      change: 'base: a small round burrower with a little ridged disc and a soil crust',
+      change:
+        'base: a small round burrower whose abdomen ends in a little sandstone plug carved with one stepped square',
       anatomy: ['legs', 'jaws', 'shell'],
     },
     {
@@ -54,7 +55,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['terra', 'bug'],
-      change: 'the disc grows and gets a pale carved glyph ring',
+      change: 'the disc grows and gets a second carved stepped square with glyph notches',
       anatomy: ['legs', 'jaws', 'shell'],
     },
     {

@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'light'],
       change:
-        'grows tall on a trunk shingled with old leaves, and the bud opens into a tall, glowing golden candle spike',
+        'grows into a tall, tapering furred body with a skirt of old sage leaves at the hips, and the bud opens into a tall, glowing golden candle spike',
       anatomy: ['roots', 'legs', 'hands'],
     },
   ],

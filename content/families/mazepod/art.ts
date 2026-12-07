@@ -53,7 +53,10 @@ const antenna = (pts: XY[], r: number) =>
     const b = pts[i + 1] as XY;
     const r0 = r - i * 1.5;
     const seg = ca('base', a[0], a[1], b[0], b[1], r0, r0 - 1);
-    return [i ? sub(seg, 0.45) : seg, lw(`M${r1(b[0] - r0 + 1)} ${r1(b[1] + 2)}L${r1(b[0] + r0 - 1)} ${r1(b[1] - 2)}`, 0.6)];
+    return [
+      i ? sub(seg, 0.45) : seg,
+      lw(`M${r1(b[0] - r0 + 1)} ${r1(b[1] + 2)}L${r1(b[0] + r0 - 1)} ${r1(b[1] - 2)}`, 0.6),
+    ];
   });
 
 /** A thin wavy slime strand from (x, y) along `ang` degrees, tapering to a fine tip. */
@@ -68,7 +71,13 @@ const strand = (x: number, y: number, ang: number, len: number, wave: number) =>
   ];
   return pa(
     'second',
-    tube([at(0, 0, 5.1), at(0.35, wave, 5.1), at(0.7, -wave, 5.1), at(0.92, 0, 5.05), at(1.08, wave * 0.5, 2.5)]),
+    tube([
+      at(0, 0, 5.1),
+      at(0.35, wave, 5.1),
+      at(0.7, -wave, 5.1),
+      at(0.92, 0, 5.05),
+      at(1.08, wave * 0.5, 2.5),
+    ]),
   );
 };
 
@@ -93,7 +102,14 @@ function jets(a: XY, b: XY, len: number) {
     ...[c1].map(([p, q]) => {
       const [px1, py1] = p as XY;
       const [qx, qy] = q as XY;
-      return pa('second', tube([[px1, py1, 5.05], [r1((px1 + qx) / 2 + 3), r1((py1 + qy) / 2), 5.05], [qx, qy, 5.05]]));
+      return pa(
+        'second',
+        tube([
+          [px1, py1, 5.05],
+          [r1((px1 + qx) / 2 + 3), r1((py1 + qy) / 2), 5.05],
+          [qx, qy, 5.05],
+        ]),
+      );
     }),
     ...[fan[0], fan[3]].map((f) => sub(ci('second', ...end(f as [XY, number, number], 0.92), 8.5), 0.45)),
     sub(ci('second', ...end(fan[1] as [XY, number, number], 0.35), 7.5), 0.45),
@@ -131,7 +147,16 @@ const maze = (x0: number, x1: number, y: number) => {
 const lace = (thread: XY[], drips: [number, number, number][]) => [
   sub(pa('second', tube(thread.map(([x, y]): P3 => [x, y, 5.1]))), 0.5),
   ...drips.flatMap(([x, y, l]) => [
-    sub(pa('second', tube([[x, y, 5.1], [x + 1, y + l, 5.05]])), 0.5),
+    sub(
+      pa(
+        'second',
+        tube([
+          [x, y, 5.1],
+          [x + 1, y + l, 5.05],
+        ]),
+      ),
+      0.5,
+    ),
     sub(el('second', x + 1, y + l + 4, 8, 10), 0.45),
   ]),
 ];
@@ -184,7 +209,14 @@ function worm(o: Worm) {
           ? velvet
           : {
               ...velvet,
-              marking: { kind: 'spots', fill: 'accent', n: 9, size: 0.1, seed: 3, area: [0.05, 0, 0.85, 0.4] },
+              marking: {
+                kind: 'spots',
+                fill: 'accent',
+                n: 9,
+                size: 0.1,
+                seed: 3,
+                area: [0.05, 0, 0.85, 0.4],
+              },
             },
         pa('base', tube(o.body)),
         sub(ca('base', b0[0] + 8, -36, bn[0], -38, 11, 12), 0.5),
@@ -199,7 +231,10 @@ function worm(o: Worm) {
         velvet,
         ci('base', hx, hy, hr),
         sub(el('base', hx + hr * 0.5, hy + hr * 0.5, hr * 0.55, hr * 0.42, -15), 0.5),
-        lw(`M${r1(hx + hr * 0.55)} ${r1(hy + hr * 0.62)}Q${r1(hx + hr * 0.75)} ${r1(hy + hr * 0.8)} ${r1(hx + hr * 0.95)} ${r1(hy + hr * 0.6)}`, 0.7),
+        lw(
+          `M${r1(hx + hr * 0.55)} ${r1(hy + hr * 0.62)}Q${r1(hx + hr * 0.75)} ${r1(hy + hr * 0.8)} ${r1(hx + hr * 0.95)} ${r1(hy + hr * 0.6)}`,
+          0.7,
+        ),
         ...antenna(
           [
             [hx + hr * 0.45, hy - hr * 0.7],
