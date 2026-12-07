@@ -46,6 +46,7 @@ describe('clips and idle', () => {
     }
   });
 
+  // Walks every form with art, so its run time grows with each production batch (P01–P16).
   it('poses every pilot form through every clip and status look with finite values', async () => {
     for (const art of await pilot()) {
       const layout = buildRigSheet(art).layout;
@@ -88,7 +89,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 120_000);
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;
