@@ -6,6 +6,7 @@ import {
   form,
   lf,
   lw,
+  mk,
   motion,
   pa,
   pc,
@@ -29,6 +30,19 @@ const rootArm = (sx: number, sy: number, ex: number, ey: number, hx: number, hy:
   sub(tuft('base', [hx, hy], [hx + dir * 16, hy + 6], 3, 16, false), 0.45),
 ];
 
+/** A frilled gill rim: a band under the rim line (x0, y0)–(x1, y1) with `n` scallops `drop` deep. */
+function frill(x0: number, y0: number, x1: number, y1: number, n: number, drop: number): string {
+  let d = `M${x0} ${y0}L${x1} ${y1}`;
+  for (let i = n; i > 0; i--) {
+    const xa = x0 + ((x1 - x0) * i) / n;
+    const ya = y0 + ((y1 - y0) * i) / n;
+    const xb = x0 + ((x1 - x0) * (i - 1)) / n;
+    const yb = y0 + ((y1 - y0) * (i - 1)) / n;
+    d += `Q${Math.round((xa + xb) / 2)} ${Math.round((ya + yb) / 2 + drop * 1.6)} ${Math.round(xb)} ${Math.round(yb)}`;
+  }
+  return `${d}Z`;
+}
+
 const candlecap = form({
   id: 'candlecap',
   family,
@@ -37,7 +51,7 @@ const candlecap = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('armF', 'armF', 1, ...rootArm(-18, -112, -42, -96, -58, -110, -1)),
+    pc('armF', 'armF', 1, ...rootArm(-24, -96, -48, -82, -64, -96, -1)),
     pc(
       'wisps',
       'legFN',
@@ -93,23 +107,18 @@ const candlecap = form({
       sub(lf('base', -26, -68, -44, -92, 15, -4), 0.45),
       lw('M-2 -60Q4 -78 4 -90', 0.6),
     ),
-    pc(
+    px(
       'gills',
       'head',
-      4,
-      el('second', 18, -134, 86, 22, 10),
-      lw('M-40 -140L-44 -132', 0.6),
-      lw('M60 -124L62 -116', 0.6),
-      lw('M84 -118L88 -110', 0.6),
-    ),
-    pc(
-      'spores',
-      'head',
-      5,
-      sub(ci('accent', -46, -128, 8), 0.45),
-      sub(lf('accent', -46, -122, -46, -102, 11, 0), 0.4),
-      sub(ci('accent', 72, -110, 8), 0.45),
-      sub(lf('accent', 72, -104, 72, -86, 11, 0), 0.4),
+      6.5,
+      { surface: 'matte' },
+      pa('second', frill(-27, -173, 68, -107, 6, 14)),
+      lw('M-6 -153L-12 -144', 0.5),
+      lw('M25 -133L21 -123', 0.5),
+      lw('M50 -117L48 -107', 0.5),
+      sub(ci('accent', -20, -146, 7), 0.4),
+      sub(ci('accent', 10, -124, 7.5), 0.4),
+      sub(ci('accent', 40, -104, 7), 0.4),
     ),
     px(
       'cap',
@@ -118,12 +127,13 @@ const candlecap = form({
       wax,
       pa(
         'base',
-        'M-68 -146C-76 -204 -14 -240 44 -230C94 -220 120 -180 114 -118C110 -108 100 -108 98 -116Q40 -124 -20 -136Q-50 -140 -68 -146Z',
+        'M-25 -170C-17 -230 29 -260 70 -239C109 -220 112 -172 90 -132C80 -114 79 -97 83 -82C68 -83 58 -96 61 -112Q16 -138 -25 -170Z',
       ),
-      lw('M-56 -170Q-30 -208 22 -214', 0.7),
-      lw('M20 -140Q52 -164 96 -160', 0.6),
+      lw('M-9 -165Q3 -221 54 -233', 0.6),
+      lw('M17 -145Q39 -199 82 -217', 0.6),
+      lw('M44 -126Q76 -160 94 -189', 0.6),
     ),
-    pc('arm', 'armN', 7, ...rootArm(22, -86, 46, -72, 64, -84, 1)),
+    pc('arm', 'armN', 7, ...rootArm(20, -70, 44, -58, 62, -70, 1)),
     px(
       'gas',
       'crest',
@@ -131,22 +141,22 @@ const candlecap = form({
       { role: 'hook', surface: 'gel' },
       pa(
         'accent',
-        'M116 -104C138 -110 146 -132 136 -150C134 -138 128 -134 124 -136C130 -150 124 -166 112 -174C114 -156 106 -150 100 -140C94 -128 100 -110 116 -104Z',
+        'M114 -54C132 -56 140 -76 132 -94C130 -86 126 -84 122 -86C126 -100 118 -112 106 -118C110 -102 102 -96 98 -86C92 -70 100 -54 114 -54Z',
       ),
-      sub(lf('base', 116, -110, 120, -134, 13, 2), 0.4),
+      sub(lf('base', 114, -62, 116, -84, 12, 2), 0.4),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [0, -104],
-      [30, -101],
+      [-8, -96],
+      [18, -92],
     ],
-    size: 30,
+    size: 28,
     iris: 'extra',
   },
-  head: [16, -108],
-  mouth: [26, -86],
+  head: [6, -96],
+  mouth: [10, -76],
   center: [-10, -110],
   motion: motion('hover', 'slam', 0.35, 0.04),
   anatomy: ['floating', 'hands'],

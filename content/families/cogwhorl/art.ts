@@ -70,6 +70,18 @@ const hood = (x: number, y: number, s: number): Prim[] => {
   ];
 };
 
+/** Ammonite suture lines: wavy septum seams across the outer whorl at the given angles. */
+const sutures = (cx: number, cy: number, r: number, angles: number[]): Prim[] =>
+  angles.map((a) => {
+    const t = (a * Math.PI) / 180;
+    const P = (k: number, w: number) =>
+      `${r1(cx + Math.cos(t) * r * k - Math.sin(t) * w)} ${r1(cy + Math.sin(t) * r * k + Math.cos(t) * w)}`;
+    return lw(
+      `M${P(0.7, 0)}Q${P(0.76, 6)} ${P(0.8, 0)}Q${P(0.86, -6)} ${P(0.9, 0)}Q${P(0.94, 5)} ${P(0.98, 0)}`,
+      0.6,
+    );
+  });
+
 const cogwhorl = form({
   id: 'cogwhorl',
   family,
@@ -84,77 +96,86 @@ const cogwhorl = form({
       1,
       ...tentacle(
         [
-          [62, -66, 7],
-          [74, -44, 6],
-          [88, -30, 5.5],
-          [100, -34, 5],
+          [64, -64, 8],
+          [82, -44, 7],
+          [100, -40, 6],
+          [110, -52, 5.5],
         ],
         'base',
         false,
       ),
       ...tentacle([
-        [44, -64, 7],
-        [38, -38, 6],
-        [42, -14, 5.5],
-        [54, -10, 5],
+        [40, -62, 8],
+        [32, -36, 7],
+        [36, -12, 6],
+        [50, -8, 5.5],
       ]),
     ),
-    px('cogs', 'tail1', 2, { role: 'hook' }, cogs(-30, -104, 72, 150, 395, 5, 16)),
+    pc('nubs', 'tail1', 2, cogs(-52, -96, 56, 220, 320, 3, 9)),
     px(
       'shell',
       'body',
       3,
-      { surface: 'glossy', marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.09, angle: -30 } },
-      ...shell(-30, -104, 72),
-      sub(el('accent', 30, -84, 12, 34, -16), 0.45),
+      {
+        surface: 'glossy',
+        role: 'hook',
+        marking: { kind: 'stripes', fill: 'second', n: 3, size: 0.1, angle: -30 },
+      },
+      ...shell(-52, -96, 56),
+      sub(el('accent', -2, -80, 10, 28, -16), 0.45),
     ),
-    pc('head', 'head', 4, el('base', 50, -86, 31, 28, -10), ...hood(50, -86, 30)),
+    pc(
+      'head',
+      'head',
+      4,
+      el('base', 34, -92, 44, 40, -8),
+      ...hood(34, -92, 42),
+      lw('M10 -62Q34 -52 60 -60', 0.6),
+    ),
     pc(
       'beard',
       'legFN',
       5,
       ...tentacle(
         [
-          [34, -66, 7.5],
-          [24, -42, 6.5],
-          [22, -18, 6],
-          [34, -8, 5.5],
+          [18, -62, 9],
+          [6, -40, 8],
+          [4, -16, 7],
+          [18, -6, 6],
         ],
         'base',
         false,
       ),
       ...tentacle([
-        [48, -62, 7.5],
-        [50, -36, 6.5],
-        [56, -14, 6],
-        [70, -10, 5.5],
+        [36, -56, 9],
+        [40, -32, 8],
+        [50, -12, 7],
+        [66, -8, 6],
       ]),
       ...tentacle([
-        [62, -64, 7],
-        [76, -46, 6],
-        [92, -42, 5.5],
-        [100, -52, 5],
+        [54, -60, 8.5],
+        [72, -42, 7.5],
+        [90, -32, 6.5],
+        [100, -40, 6],
       ]),
-      lw('M34 -62Q46 -56 60 -60', 0.6),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [50, -92],
-      [72, -94],
+      [36, -100],
+      [64, -102],
     ],
-    size: 26,
+    size: 34,
     iris: 'second',
   },
-  head: [52, -88],
-  mouth: [74, -68],
-  center: [-26, -100],
-  dx: 6,
-  dy: 3,
-  motion: motion('bob', 'slam', 0.4, 0.03),
+  head: [38, -94],
+  mouth: [64, -64],
+  center: [-30, -92],
+  dx: 4,
+  motion: motion('bob', 'slam', 0.45, 0.035),
   anatomy: ['shell', 'tentacles'],
-  hook: 'a coiled rose shell with five brass cog-teeth on its keel',
+  hook: 'a small coiled rose shell with three brass nubs on its keel',
 });
 
 const cogchamber = form({
@@ -193,9 +214,10 @@ const cogchamber = form({
       3,
       { surface: 'glossy', marking: { kind: 'stripes', fill: 'second', n: 5, size: 0.08, angle: -30 } },
       ...shell(-30, -108, 74),
+      ...sutures(-30, -108, 74, [160, 205, 250, 295, 340]),
       sub(el('accent', 30, -88, 12, 36, -16), 0.45),
     ),
-    pc('head', 'head', 4, el('base', 54, -90, 27, 25, -10), ...hood(54, -90, 27)),
+    pc('head', 'head', 4, el('base', 54, -90, 27, 25, -10), ...hood(50, -92, 34)),
     pc(
       'beard',
       'legFN',
@@ -251,12 +273,12 @@ function halo(cx: number, cy: number, r: number): Prim[] {
   const pts: T[] = [];
   for (let a = 0; a <= 360; a += 15) {
     const t = (a * Math.PI) / 180;
-    pts.push([r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 6]);
+    pts.push([r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 5]);
   }
   const out: Prim[] = [pa('second', tube(pts))];
   for (const a of [-90, -30, 30, 90, 150, 210]) {
     const t = (a * Math.PI) / 180;
-    out.push(sub(ci('extra', r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 8), 0.45));
+    out.push(sub(ci('extra', r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 7), 0.45));
   }
   return out;
 }
@@ -298,9 +320,10 @@ const cogoracle = form({
       3,
       { surface: 'glossy', marking: { kind: 'stripes', fill: 'second', n: 5, size: 0.08, angle: -30 } },
       ...shell(-26, -120, 68),
+      ...sutures(-26, -120, 68, [160, 205, 250, 295, 340]),
       sub(el('accent', 28, -100, 11, 32, -16), 0.45),
     ),
-    pc('head', 'head', 4, el('base', 52, -102, 24, 22, -10), ...hood(52, -102, 24)),
+    pc('head', 'head', 4, el('base', 52, -102, 24, 22, -10), ...hood(48, -104, 31)),
     pc(
       'beard',
       'legFN',

@@ -1,5 +1,5 @@
 import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
-import { el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'cablefry';
 /** Slate teal, pale belly, electric yellow, deep slate fins. */
@@ -40,14 +40,30 @@ function spark(x: number, y: number, r: number): Prim {
   return sub(po('accent', ...d), 0.4);
 }
 
-/** A barbel: a smooth tapering whisker from the lip whose tip crackles into a yellow zigzag and a spark. */
-function barbel(pts: [number, number, number][], crackle: XY[], s: number): Prim[] {
-  const t = crackle[crackle.length - 1] as XY;
-  return [
-    pa('base', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r)] as [number, number, number]))),
-    sub(zig(crackle, 12, 11, 'accent'), 0.4),
-    spark(t[0], t[1], s),
+/**
+ * A barbel: a straight tapering capsule from the lip (x, y) to (tx, ty); past the tip it crackles
+ * into a short yellow zigzag that ends in a spark.
+ */
+function barbel(x: number, y: number, tx: number, ty: number, r: number, s: number, fork = false): Prim[] {
+  const dx = tx - x;
+  const dy = ty - y;
+  const l = Math.hypot(dx, dy);
+  const ux = dx / l;
+  const uy = dy / l;
+  const at = (t: number, o: number): XY => [r1(tx + ux * t - uy * o), r1(ty + uy * t + ux * o)];
+  const crackle: XY[] = [at(-2, 0), at(7, 6), at(13, -5), at(20, 1)];
+  const tip = crackle[3] as XY;
+  const out: Prim[] = [
+    ca('base', x, y, tx, ty, r, 5.6),
+    sub(zig(crackle, 11.5, 11.5, 'accent'), 0.4),
+    spark(tip[0], tip[1], s),
   ];
+  if (fork) {
+    const f: XY[] = [at(-14, 0), at(-6, 12), at(2, 8), at(8, 18)];
+    const ft = f[3] as XY;
+    out.push(sub(zig(f, 11.5, 11.5, 'accent'), 0.4), spark(ft[0], ft[1], s * 0.8));
+  }
+  return out;
 }
 
 /** A yellow lightning band: a zigzag strip down the flank (a mark clipped to the body). */
@@ -87,6 +103,26 @@ function spinedFin(
   ];
 }
 
+/** A small fin with rays along its length, from (x, y) to (tx, ty). */
+const rayFin = (
+  x: number,
+  y: number,
+  tx: number,
+  ty: number,
+  w: number,
+  bend: number,
+  rays: number,
+): Prim[] => {
+  const out: Prim[] = [lf('base', x, y, tx, ty, w, bend)];
+  for (let i = 1; i <= rays; i++) {
+    const t = i / (rays + 1);
+    const px0 = x + (tx - x) * t;
+    const py0 = y + (ty - y) * t;
+    out.push(lw(`M${r1(px0)} ${r1(py0 + w * 0.2)}L${r1(px0 - 4)} ${r1(py0 - w * 0.25)}`, 0.5));
+  }
+  return out;
+};
+
 const cablefry = form({
   id: 'cablefry',
   family,
@@ -95,89 +131,61 @@ const cablefry = form({
   palette,
   batch: 'P02',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFin(-70, -72, 40, 52, 'base')),
-    pc('finF', 'wingF', 1, lf('base', 14, -50, -12, -24, 20, 3)),
+    pc(
+      'tail',
+      'tail2',
+      1,
+      pa(
+        'base',
+        'M-34 -96C-60 -124 -96 -118 -110 -90C-118 -76 -104 -62 -92 -66C-100 -54 -84 -36 -60 -46C-46 -52 -38 -60 -30 -66Z',
+      ),
+      lw('M-40 -82L-96 -96', 0.5),
+      lw('M-40 -78L-102 -78', 0.5),
+      lw('M-40 -74L-90 -56', 0.5),
+    ),
+    pc('finF', 'wingF', 1, lf('base', 22, -52, 0, -26, 18, 3)),
     px(
       'body',
       'body',
       2,
-      { surface: 'glossy', belly: { fill: 'second', depth: 0.34 } },
+      { surface: 'glossy', belly: { fill: 'second', depth: 0.36 } },
       pa(
         'base',
-        'M104 -70C102 -100 72 -122 30 -122C-10 -122 -42 -100 -76 -84L-76 -60C-42 -46 -10 -34 30 -34C70 -34 102 -46 104 -70Z',
+        'M-50 -82C-30 -110 0 -126 36 -128C76 -130 100 -104 100 -78C100 -50 76 -32 40 -32C4 -32 -26 -50 -50 -72Z',
       ),
-      zband(-30, -110, -40, 11, 6, 3),
-      sub(el('second', 90, -62, 16, 8, -8), 0.45),
-      lw('M104 -68Q92 -58 76 -62', 0.9),
-      lw('M18 -112Q6 -84 16 -54', 0.6),
-      lw('M-56 -78L-52 -66', 0.6),
+      zband(-12, -118, -40, 11, 6, 3),
+      sub(el('second', 86, -58, 14, 7, -12), 0.45),
+      lw('M100 -70Q90 -58 74 -60', 0.9),
+      lw('M16 -118Q2 -88 14 -42', 0.7),
+      lw('M-36 -78Q-16 -82 4 -80', 0.5),
     ),
-    pc('fin', 'wingN', 4, ...spinedFin(24, -48, -6, -16, 24, 'base')),
+    pc('fin', 'wingN', 4, ...spinedFin(30, -48, 4, -20, 22, 'base')),
     px(
       'barbels',
       'jaw',
       5,
       { role: 'hook' },
-      ...barbel(
-        [
-          [94, -60, 7],
-          [110, -48, 6],
-          [110, -30, 5.5],
-          [100, -20, 5],
-        ],
-        [
-          [100, -20],
-          [90, -10],
-          [82, -18],
-          [72, -8],
-        ],
-        12,
-      ),
-      ...barbel(
-        [
-          [96, -90, 7],
-          [110, -110, 6],
-          [102, -128, 5.5],
-          [88, -134, 5],
-        ],
-        [
-          [88, -134],
-          [80, -146],
-          [72, -136],
-          [62, -146],
-        ],
-        12,
-      ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [74, -40, 6],
-            [76, -26, 5.5],
-            [70, -16, 5],
-          ]),
-        ),
-        0.45,
-      ),
+      ...barbel(88, -58, 98, -34, 7, 11),
+      ...barbel(90, -94, 102, -116, 7, 11),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [50, -98],
-      [72, -98],
+      [46, -96],
+      [70, -98],
     ],
-    size: 26,
+    size: 28,
     iris: 'accent',
   },
-  head: [50, -84],
-  mouth: [94, -62],
-  center: [-6, -78],
-  dx: -6,
-  dy: -6,
-  motion: motion('swim', 'lunge', 0.55, 0.04),
+  head: [46, -86],
+  mouth: [92, -62],
+  center: [10, -80],
+  dx: -2,
+  dy: -2,
+  motion: motion('swim', 'lunge', 0.6, 0.045),
   anatomy: ['fins', 'tail', 'noLegs'],
-  hook: 'two short barbels whose tips crackle into yellow sparks',
+  hook: 'two short straight barbels whose tips crackle into yellow sparks',
 });
 
 const cablebarb = form({
@@ -188,10 +196,11 @@ const cablebarb = form({
   palette,
   batch: 'P02',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFin(-86, -70, 29, 48, 'base')),
-    pc('finF', 'wingF', 1, lf('base', 24, -52, -2, -26, 18, 3)),
-    pc('dorsal', 'crest', 1, lf('base', -6, -104, -40, -126, 20, -6), lw('M-10 -106L-32 -120', 0.6)),
-    pc('anal', 'tail1', 1, lf('base', -30, -50, -80, -54, 16, 4), lw('M-36 -51L-70 -53', 0.6)),
+    pc('tail', 'tail2', 1, ...tailFin(-90, -72, 22, 50, 'base')),
+    pc('finF', 'wingF', 1, lf('base', 26, -52, 0, -26, 18, 3)),
+    pc('dorsal', 'crest', 1, ...rayFin(-2, -104, -34, -128, 20, -6, 2)),
+    pc('adipose', 'tail1', 1, lf('base', -50, -92, -82, -86, 14, -5)),
+    pc('anal', 'tail1', 1, ...rayFin(-34, -50, -80, -56, 16, 4, 2)),
     px(
       'body',
       'body',
@@ -199,75 +208,26 @@ const cablebarb = form({
       { surface: 'glossy', belly: { fill: 'second', depth: 0.34 } },
       pa(
         'base',
-        'M108 -70C106 -96 80 -114 42 -114C2 -114 -40 -100 -90 -80L-90 -60C-40 -46 2 -40 42 -40C80 -40 106 -50 108 -70Z',
+        'M108 -70C106 -96 80 -114 42 -114C2 -114 -40 -100 -92 -82L-92 -62C-40 -46 2 -40 42 -40C80 -40 106 -50 108 -70Z',
       ),
       zband(-56, -96, -50, 10, 4, 2),
       zband(-26, -106, -44, 10, 5, 3),
       zband(4, -112, -40, 11, 5, 3),
       sub(el('second', 94, -60, 16, 7, -8), 0.45),
       lw('M108 -68Q96 -58 80 -62', 0.9),
-      lw('M32 -110Q22 -84 32 -50', 0.6),
+      lw('M32 -110Q20 -84 30 -48', 0.7),
+      lw('M22 -78Q-30 -80 -84 -72', 0.5),
     ),
-    pc('fin', 'wingN', 4, ...spinedFin(40, -50, 4, -20, 22, 'base')),
+    pc('fin', 'wingN', 4, ...spinedFin(40, -50, 2, -18, 22, 'base')),
     px(
       'barbels',
       'jaw',
       5,
       { role: 'hook' },
-      ...barbel(
-        [
-          [98, -60, 7],
-          [114, -48, 6],
-          [112, -30, 6],
-          [92, -20, 6],
-          [64, -18, 6],
-        ],
-        [
-          [64, -18],
-          [54, -8],
-          [44, -18],
-          [34, -8],
-        ],
-        11,
-      ),
-      ...barbel(
-        [
-          [100, -90, 7],
-          [116, -110, 6],
-          [106, -132, 6],
-          [80, -140, 6],
-          [54, -138, 6],
-        ],
-        [
-          [54, -138],
-          [44, -148],
-          [34, -138],
-          [24, -148],
-        ],
-        11,
-      ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [80, -44, 6],
-            [84, -30, 5.5],
-            [78, -18, 5],
-          ]),
-        ),
-        0.45,
-      ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [66, -42, 6],
-            [66, -28, 5.5],
-            [60, -20, 5],
-          ]),
-        ),
-        0.45,
-      ),
+      ...barbel(96, -58, 108, -32, 7, 11),
+      ...barbel(98, -92, 108, -120, 7, 11),
+      ca('base', 84, -44, 100, -32, 6, 5),
+      ca('base', 70, -42, 84, -30, 6, 5),
     ),
   ],
   eyes: {
@@ -283,10 +243,10 @@ const cablebarb = form({
   mouth: [98, -62],
   center: [-8, -76],
   dx: -2,
-  dy: -9,
+  dy: -14,
   motion: motion('swim', 'lunge', 0.45, 0.035),
   anatomy: ['fins', 'tail', 'noLegs'],
-  hook: 'long barbels whose tips crackle into yellow sparks',
+  hook: 'four lip barbels, the long pair crackling into yellow sparks',
 });
 
 const cablemaw = form({
@@ -297,136 +257,58 @@ const cablemaw = form({
   palette,
   batch: 'P02',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFin(-86, -76, 26, 56, 'base')),
-    pc('finF', 'wingF', 1, lf('base', 20, -48, -8, -16, 20, 3)),
-    pc('dorsal', 'crest', 1, lf('base', -4, -122, -42, -146, 22, -6), lw('M-10 -124L-34 -140', 0.6)),
-    pc('anal', 'tail1', 1, lf('base', -30, -50, -82, -56, 18, 4), lw('M-38 -51L-72 -55', 0.6)),
+    pc('tail', 'tail2', 1, ...tailFin(-90, -78, 18, 40, 'base')),
+    pc('finF', 'wingF', 1, lf('base', 34, -48, 8, -20, 20, 3)),
+    pc('dorsal', 'crest', 1, ...rayFin(4, -100, -32, -128, 22, -6, 2)),
+    pc('adipose', 'tail1', 1, lf('base', -56, -96, -86, -88, 14, -5)),
+    pc('anal', 'tail1', 1, ...rayFin(-8, -46, -88, -66, 20, 6, 4)),
     px(
       'body',
       'body',
       2,
-      { surface: 'glossy', belly: { fill: 'second', depth: 0.34 } },
+      { surface: 'glossy', belly: { fill: 'second', depth: 0.3 } },
       pa(
         'base',
-        'M110 -66C110 -106 76 -132 30 -130C-12 -128 -50 -110 -90 -88L-90 -64C-50 -46 -12 -36 30 -36C76 -36 110 -40 110 -66Z',
+        'M118 -52C122 -76 116 -98 96 -106C70 -114 30 -112 0 -104C-40 -96 -70 -88 -94 -84L-94 -70C-70 -64 -40 -54 -4 -44C30 -34 76 -30 104 -32C114 -34 118 -42 118 -52Z',
       ),
-      zband(-58, -104, -54, 10, 4, 2),
-      zband(-28, -118, -44, 10, 5, 3),
-      zband(2, -126, -38, 11, 6, 3),
+      zband(-60, -98, -60, 10, 4, 2),
+      zband(-30, -106, -50, 10, 5, 2),
+      zband(0, -110, -44, 11, 6, 3),
+      sub(el('second', 80, -40, 38, 9, -2), 0.45),
+      lw('M118 -54Q96 -48 42 -50', 1.1),
+      lw('M30 -106Q16 -76 28 -40', 0.7),
+      lw('M30 -72Q-30 -78 -86 -78', 0.5),
+      lw('M44 -98Q60 -94 70 -100', 0.5),
     ),
-    px(
-      'head',
-      'head',
-      3,
-      { surface: 'glossy' },
-      sub(el('second', 80, -54, 30, 8, -4), 0.45),
-      lw('M110 -64Q92 -58 56 -62', 1.1),
-      lw('M26 -124Q12 -88 24 -44', 0.6),
-    ),
-    pc('fin', 'wingN', 4, ...spinedFin(36, -46, -2, -10, 24, 'base')),
+    pc('fin', 'wingN', 4, ...spinedFin(46, -46, 8, -14, 24, 'base')),
     px(
       'barbels',
       'jaw',
       5,
       { role: 'hook' },
-      pa(
-        'base',
-        tube([
-          [104, -58, 8],
-          [118, -42, 7],
-          [112, -22, 6],
-          [90, -12, 6],
-        ]),
-      ),
-      ...barbel(
-        [
-          [90, -12, 6],
-          [66, -10, 6],
-        ],
-        [
-          [66, -10],
-          [56, 0],
-          [46, -10],
-          [36, 0],
-        ],
-        11,
-      ),
-      ...barbel(
-        [
-          [90, -12, 6],
-          [88, 2, 6],
-        ],
-        [
-          [88, 2],
-          [96, 12],
-          [86, 18],
-        ],
-        10,
-      ),
-      pa(
-        'base',
-        tube([
-          [106, -98, 8],
-          [120, -120, 7],
-          [110, -144, 6],
-          [86, -152, 6],
-        ]),
-      ),
-      ...barbel(
-        [
-          [86, -152, 6],
-          [60, -152, 6],
-        ],
-        [
-          [60, -152],
-          [50, -162],
-          [40, -152],
-          [30, -162],
-        ],
-        11,
-      ),
-      ...barbel(
-        [
-          [86, -152, 6],
-          [82, -166, 6],
-        ],
-        [
-          [82, -166],
-          [90, -176],
-          [80, -182],
-        ],
-        10,
-      ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [78, -40, 6],
-            [82, -26, 5.5],
-            [76, -14, 5],
-          ]),
-        ),
-        0.45,
-      ),
+      ...barbel(112, -56, 112, -26, 8, 11, true),
+      ...barbel(108, -98, 104, -122, 7.5, 11),
+      ca('base', 96, -34, 110, -18, 6, 5),
+      ca('base', 76, -32, 88, -16, 6, 5),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [62, -106],
-      [82, -106],
+      [82, -90],
+      [100, -88],
     ],
-    size: 20,
+    size: 18,
     iris: 'accent',
   },
-  head: [60, -86],
-  mouth: [100, -62],
-  center: [-10, -82],
-  dx: -4,
-  dy: -29,
+  head: [76, -76],
+  mouth: [110, -50],
+  center: [-10, -74],
+  dx: -6,
+  dy: -16,
   motion: motion('swim', 'lunge', 0.35, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'long barbels that fork into twin crackling sparks',
+  hook: 'long straight barbels that fork into twin crackling sparks',
 });
 
 /** An angular stone plate, a sub-part with a fine seam. */
@@ -440,7 +322,7 @@ const cablecrag = form({
   palette: crag,
   batch: 'P02',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFin(-86, -70, 27, 50, 'base')),
+    pc('tail', 'tail2', 1, ...tailFin(-86, -70, 24, 50, 'base')),
     pc('finF', 'wingF', 1, lf('base', 22, -42, -6, -12, 20, 3)),
     pc(
       'sail',
@@ -478,47 +360,9 @@ const cablecrag = form({
       'jaw',
       5,
       { role: 'hook' },
-      ...barbel(
-        [
-          [98, -44, 7],
-          [114, -36, 6],
-          [118, -20, 5.5],
-          [106, -10, 5],
-        ],
-        [
-          [106, -10],
-          [96, -2],
-          [88, -10],
-          [78, -2],
-        ],
-        11,
-      ),
-      ...barbel(
-        [
-          [100, -78, 7],
-          [114, -98, 6],
-          [106, -118, 5.5],
-          [88, -124, 5],
-        ],
-        [
-          [88, -124],
-          [80, -136],
-          [70, -126],
-          [60, -136],
-        ],
-        11,
-      ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [76, -30, 6],
-            [80, -18, 5.5],
-            [74, -8, 5],
-          ]),
-        ),
-        0.45,
-      ),
+      ...barbel(96, -42, 106, -18, 7, 11),
+      ...barbel(98, -78, 108, -104, 7, 11),
+      ca('base', 76, -32, 90, -16, 6, 5),
     ),
   ],
   eyes: {
@@ -534,7 +378,7 @@ const cablecrag = form({
   mouth: [90, -40],
   center: [-10, -76],
   dx: -2,
-  dy: -10,
+  dy: -12,
   motion: motion('swim', 'lunge', 0.3, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
   hook: 'crackling spark barbels on a stone-plated rapids catfish with a tall sail fin',

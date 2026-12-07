@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric', 'ice'],
-      change: 'base: a plump fluffy moth with broad rounded frost-fern wings held up over its back',
+      change: 'base: a stout fluffy moth with small round frost-fern wings and short comb antennae',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'ice'],
       change:
-        'wings grow long and pointed with more fern lobes; the hindwings draw out into long zigzag tails like frozen lightning',
+        'wings spread wide and high with both pairs showing, the antennae grow long and feathery; the hindwings draw out into long zigzag tails like frozen lightning',
       anatomy: ['wings', 'floating', 'legs'],
     },
   ],

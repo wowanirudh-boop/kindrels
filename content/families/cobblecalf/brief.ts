@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'a massive hippo, head carried low; the cobbles grow into boulder plates over the back and shoulders; adds lower tusks',
+        'a massive bull hippo with a shoulder hump and a blocky muzzle carried low; the cobbles grow into tall boulder slabs standing in a ridge; adds lower tusks',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {

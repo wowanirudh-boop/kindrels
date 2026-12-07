@@ -25,6 +25,9 @@ const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const r = Math.round;
 const shift = (pts: XY[], dx: number, dy: number): XY[] => pts.map(([x, y]) => [x + dx, y + dy]);
+/** The far wing seen raised on the other side: mirrored, foreshortened, reversed to stay anticlockwise. */
+const mirror = (pts: XY[], sx: number, sy: number): XY[] =>
+  pts.map(([x, y]): XY => [r(16 + (2 - x) * sx), r(-130 + (y + 128) * sy)]).reverse();
 
 /** A zigzag vein: a polyline with mitred joins, half-width tapering from w0 to w1. */
 function zig(pts: XY[], w0: number, w1: number, fill: 'accent' | 'base' = 'accent'): Prim {
@@ -102,17 +105,35 @@ function lobed(pts: XY[], lobe: number[]): string {
   return `${d}Z`;
 }
 
-/** A feathery comb antenna from `a` to `b`, `w` wide, with barbs and a spark at the tip. */
-function antenna(a: XY, b: XY, w: number, near: boolean): Prim[] {
-  const out: Prim[] = [lf('second', a[0], a[1], b[0], b[1], w, 3)];
-  if (near) {
-    for (const t of [0.35, 0.6]) {
-      const x = a[0] + (b[0] - a[0]) * t;
-      const y = a[1] + (b[1] - a[1]) * t;
-      out.push(lw(`M${r(x - w * 0.45)} ${r(y + 2)}L${r(x + w * 0.45)} ${r(y - 2)}`, 0.55));
-    }
+/**
+ * The frost-fern vein pattern: a narrow yellow zigzag rachis from `root` to `tip` (the static
+ * vein), with white fern leaflets branching back from its bends, each with a midrib.
+ */
+function fern(root: XY, tip: XY, n: number, amp: number, leaf: number, t: number): Prim[] {
+  const dx = tip[0] - root[0];
+  const dy = tip[1] - root[1];
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+  // Trailing side of the wing: rotate the vein direction towards the body's rear and down.
+  const px0 = -uy;
+  const py0 = ux;
+  const side = py0 > 0 ? 1 : -1;
+  const pts: XY[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = i === 0 || i === n ? 0 : (i % 2 ? amp : -amp) * side;
+    pts.push([r(root[0] + dx * (i / n) + px0 * a), r(root[1] + dy * (i / n) + py0 * a)]);
   }
-  out.push(spark(b[0] + 2, b[1] - 4, near ? 13 : 10));
+  const out: Prim[] = [];
+  for (let i = 1; i < n; i++) {
+    const [x, y] = pts[i] as XY;
+    const L = leaf * (1 - (i / n) * 0.35);
+    const ex = r(x + (px0 * side * 0.8 + ux * 0.6) * L);
+    const ey = r(y + (py0 * side * 0.8 + uy * 0.6) * L);
+    out.push(sub(lf('extra', x, y, ex, ey, 11 * t, 0), 0.4));
+    out.push(lw(`M${x} ${y}L${r(x + (ex - x) * 0.8)} ${r(y + (ey - y) * 0.8)}`, 0.5));
+  }
+  out.push(zig(pts, 10.5 * t, 10 * t));
   return out;
 }
 
@@ -126,13 +147,18 @@ interface MothOpts {
   hindLobe: number[];
   /** Dark frost tip patch on the forewing (clipped to the wing). */
   tip: string;
-  /** The zigzag rachis of the frost fern and its white pinnae [x1, y1, x2, y2, w]. */
-  rachis: XY[];
-  pinnae: [number, number, number, number, number][];
-  veins: string[];
+  /** The fern vein: root, tip, bends, amplitude, leaflet length. */
+  fern: [XY, XY, number, number, number];
+  hindVeins: string[];
   facets: [number, number, number][];
   hindFacet: XY;
+  /** Where the far pair sits relative to the near pair; `mirror` raises it forward instead. */
+  far: XY;
+  mirror?: boolean;
+  farVeins: string[];
   tail?: Prim[];
+  /** Near and far antenna tips, antenna width and barb count. */
+  ant: [XY, XY, number, number];
   /** Thorax and abdomen scale. */
   plump: number;
   k: number;
@@ -141,10 +167,24 @@ interface MothOpts {
   hook: string;
 }
 
+/** A feathery comb antenna from `a` to `b`, `w` wide, with `barbs` barbs and a spark at the tip. */
+function antenna(a: XY, b: XY, w: number, barbs: number): Prim[] {
+  const out: Prim[] = [lf('second', a[0], a[1], b[0], b[1], w, 3)];
+  for (let i = 1; i <= barbs; i++) {
+    const t = 0.15 + (0.65 * i) / (barbs + 1);
+    const x = a[0] + (b[0] - a[0]) * t;
+    const y = a[1] + (b[1] - a[1]) * t;
+    out.push(lw(`M${r(x - w * 0.42)} ${r(y + 3)}L${r(x + w * 0.42)} ${r(y - 3)}`, 0.55));
+  }
+  out.push(spark(b[0] + 2, b[1] - 4, barbs ? 13 : 10));
+  return out;
+}
+
 function moth(o: MothOpts) {
   const p = o.plump;
   /** Thickness compensation for the form's uniform scale. */
   const t = 1 / o.k;
+  const [fx, fy] = o.far;
   return form({
     id: o.id,
     family,
@@ -157,17 +197,22 @@ function moth(o: MothOpts) {
         'wingF',
         'wingF',
         1,
-        pa('base', lobed(shift(o.fore, 14, -12), o.foreLobe)),
-        pa('base', lobed(shift(o.hind, 12, -8), o.hindLobe)),
+        ...(o.mirror
+          ? [pa('base', lobed(mirror(o.fore, fx, fy), [...o.foreLobe].reverse()))]
+          : [
+              pa('base', lobed(shift(o.fore, fx, fy), o.foreLobe)),
+              pa('base', lobed(shift(o.hind, fx * 0.8, fy * 0.6), o.hindLobe)),
+            ]),
+        ...o.farVeins.map((v) => lw(v, 0.55)),
       ),
-      pc('antF', 'crest', 2, ...antenna([42, -164], [58, -218], 16, false)),
+      pc('antF', 'crest', 2, ...antenna([42, -164], o.ant[1], o.ant[2] * 0.8, 0)),
       px(
         'hind',
         'wingN',
         3,
         { role: 'hook' },
         pa('base', lobed(o.hind, o.hindLobe)),
-        ...o.veins.map((v) => lw(v, 0.55)),
+        ...o.hindVeins.map((v) => lw(v, 0.55)),
         ...(o.tail ?? []),
         hex(o.hindFacet[0], o.hindFacet[1], 8),
       ),
@@ -178,8 +223,7 @@ function moth(o: MothOpts) {
         { role: 'hook' },
         pa('base', lobed(o.fore, o.foreLobe)),
         mk(pa('second', o.tip)),
-        ...o.pinnae.map(([x1, y1, x2, y2, w]) => sub(lf('extra', x1, y1, x2, y2, w * t, 0), 0.4)),
-        zig(o.rachis, 11 * t, 10 * t),
+        ...fern(...o.fern, t),
         ...o.facets.map(([x, y, s]) => hex(x, y, s)),
       ),
       px(
@@ -194,17 +238,17 @@ function moth(o: MothOpts) {
           0.6,
         ),
         sub(el('base', 12, -116, 32 * p, 34 * p, -20), 0.55),
-        lw('M-4 -136Q-12 -118 -6 -98', 0.55),
+        sub(tuft('base', [-4, -84 + 30 * (p - 1)], [-30, -60 + 50 * (p - 1)], 4, 36 * p), 0.45),
       ),
       px(
         'head',
         'head',
         5,
         fur,
-        tuft('extra', [18, -120], [50, -98], 5, 48),
+        tuft('extra', [18, -120], [50, -98], 5, 48 * p),
         ci('base', 46, -142, 26),
         sub(tuft('extra', [40, -160], [44, -176], 3, 22), 0.45),
-        ...antenna([52, -164], [92, -214], 22, true),
+        ...antenna([52, -164], o.ant[0], o.ant[2], o.ant[3]),
       ),
       pc(
         'legs',
@@ -238,7 +282,7 @@ function moth(o: MothOpts) {
         [52, -146],
         [66, -142],
       ],
-      size: 24,
+      size: Math.max(24, 18.5 / o.k),
       iris: 'accent',
     },
     head: [46, -142],
@@ -258,51 +302,41 @@ const crysflit = moth({
   cls: 's',
   fore: [
     [2, -128],
-    [-30, -186],
-    [-72, -218],
-    [-108, -222],
-    [-126, -196],
-    [-122, -164],
-    [-100, -142],
-    [-70, -128],
-    [-36, -116],
-    [-6, -110],
+    [-24, -172],
+    [-60, -198],
+    [-92, -196],
+    [-106, -170],
+    [-100, -144],
+    [-78, -126],
+    [-48, -114],
+    [-16, -108],
   ],
-  foreLobe: [0.06, 0.08, 0.42, 0.45, 0.45, 0.45, 0.45, 0.4, 0.3, 0],
+  foreLobe: [0.08, 0.12, 0.4, 0.45, 0.45, 0.45, 0.42, 0.35, 0],
   hind: [
     [0, -106],
-    [-50, -114],
-    [-86, -98],
-    [-98, -66],
-    [-76, -42],
-    [-44, -44],
-    [-16, -70],
+    [-44, -110],
+    [-74, -94],
+    [-80, -66],
+    [-60, -48],
+    [-32, -54],
+    [-12, -76],
   ],
-  hindLobe: [0.1, 0.3, 0.35, 0.35, 0.3, 0.2, 0],
-  tip: 'M-160 -260L-84 -260Q-86 -204 -110 -186Q-126 -176 -132 -140L-160 -140Z',
-  rachis: [
-    [0, -124],
-    [-24, -158],
-    [-36, -150],
-    [-58, -188],
-    [-70, -182],
-    [-90, -208],
-  ],
-  pinnae: [
-    [-22, -150, -52, -138, 13],
-    [-34, -156, -40, -186, 12],
-    [-56, -180, -86, -166, 13],
-  ],
-  veins: ['M-6 -104L-60 -92', 'M-8 -100L-58 -60', 'M-20 -76L-74 -66'],
+  hindLobe: [0.1, 0.35, 0.4, 0.4, 0.35, 0.25, 0],
+  tip: 'M-140 -230L-70 -230Q-74 -186 -94 -172Q-106 -162 -112 -136L-140 -136Z',
+  fern: [[0, -124], [-74, -184], 4, 6, 34],
+  hindVeins: ['M-6 -104L-58 -92', 'M-8 -98L-52 -60'],
   facets: [
-    [-110, -204, 8],
-    [-116, -170, 6],
+    [-94, -182, 7],
+    [-100, -156, 6],
   ],
-  hindFacet: [-74, -84],
-  plump: 1,
-  k: 1,
-  dx: 16,
-  hook: 'broad lobed frost-fern wings with a yellow zigzag vein in each forewing',
+  hindFacet: [-60, -80],
+  far: [22, -10],
+  farVeins: ['M20 -142Q4 -176 -14 -192', 'M-22 -200Q-44 -212 -62 -212'],
+  ant: [[70, -198], [54, -198], 18, 1],
+  plump: 1.25,
+  k: 1.04,
+  dx: 12,
+  hook: 'small round frost-fern wings with a yellow zigzag vein and white fern leaflets',
 });
 
 const crystatic = moth({
@@ -310,69 +344,60 @@ const crystatic = moth({
   cls: 'm',
   fore: [
     [2, -128],
-    [-30, -192],
-    [-78, -236],
-    [-128, -252],
-    [-150, -232],
-    [-140, -200],
-    [-116, -170],
-    [-86, -146],
-    [-52, -126],
-    [-20, -112],
+    [-20, -196],
+    [-66, -246],
+    [-120, -264],
+    [-160, -250],
+    [-172, -214],
+    [-150, -178],
+    [-112, -150],
+    [-66, -128],
+    [-24, -112],
   ],
-  foreLobe: [0.05, 0.06, 0.1, 0.45, 0.45, 0.45, 0.45, 0.45, 0.35, 0],
+  foreLobe: [0.04, 0.06, 0.12, 0.42, 0.45, 0.45, 0.45, 0.42, 0.35, 0],
   hind: [
     [0, -106],
-    [-50, -116],
-    [-88, -104],
-    [-104, -76],
-    [-98, -50],
-    [-66, -40],
-    [-30, -58],
+    [-56, -112],
+    [-104, -100],
+    [-130, -72],
+    [-120, -44],
+    [-82, -36],
+    [-36, -58],
   ],
-  hindLobe: [0.1, 0.3, 0.35, 0.3, 0.3, 0.25, 0],
-  tip: 'M-180 -280L-104 -280Q-104 -224 -128 -206Q-146 -194 -152 -160L-180 -160Z',
-  rachis: [
-    [0, -124],
-    [-24, -160],
-    [-38, -152],
-    [-62, -196],
-    [-76, -188],
-    [-110, -232],
-  ],
-  pinnae: [
-    [-22, -152, -54, -140, 13],
-    [-36, -158, -44, -190, 12],
-    [-60, -188, -94, -172, 13],
-    [-74, -196, -84, -226, 12],
-  ],
-  veins: ['M-6 -104L-64 -96', 'M-8 -100L-66 -56', 'M-24 -72L-86 -70'],
+  hindLobe: [0.1, 0.35, 0.4, 0.4, 0.4, 0.3, 0],
+  tip: 'M-200 -300L-110 -300Q-120 -250 -140 -236Q-162 -220 -170 -190L-200 -190Z',
+  fern: [[0, -124], [-128, -234], 6, 7, 40],
+  hindVeins: ['M-6 -104L-80 -96', 'M-8 -98L-90 -54', 'M-20 -76L-60 -42'],
   facets: [
-    [-132, -230, 8],
-    [-138, -196, 6],
+    [-150, -238, 8],
+    [-156, -210, 6],
   ],
-  hindFacet: [-80, -84],
+  hindFacet: [-92, -76],
+  far: [0.42, 0.8],
+  mirror: true,
+  farVeins: ['M18 -134L66 -206', 'M20 -132L80 -168'],
+  ant: [[116, -238], [86, -242], 24, 4],
   tail: [
     zig(
       [
-        [-84, -50],
-        [-102, -34],
-        [-90, -26],
-        [-110, -6],
-        [-98, -2],
-        [-118, 18],
+        [-104, -50],
+        [-122, -30],
+        [-108, -22],
+        [-128, 2],
+        [-114, 6],
+        [-134, 28],
       ],
       26,
       14,
       'base',
     ),
-    spark(-120, 22, 14),
+    spark(-136, 32, 14),
   ],
-  plump: 1.12,
-  k: 0.78,
-  dx: 34,
-  dy: -30,
-  hook: 'long pointed frost-fern wings with yellow zigzag veins and hindwing tails like frozen lightning',
+  plump: 1.1,
+  k: 0.66,
+  dx: 40,
+  dy: -32,
+  hook: 'wide raised frost-fern wings with branching yellow zigzag veins, long feathery antennae and hindwing tails like frozen lightning',
 });
 
 export default {

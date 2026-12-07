@@ -5,7 +5,6 @@ import {
   el,
   form,
   lf,
-  limb,
   lw,
   mk,
   motion,
@@ -13,6 +12,7 @@ import {
   po,
   provenance,
   px,
+  rr,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -76,24 +76,68 @@ function lotus(x: number, y: number, s: number): Prim[] {
 
 interface Leg {
   hip: XY;
-  knee: XY;
   ankle: XY;
   t: number;
 }
 
-/** A short thick hippo leg on a broad four-toed foot. */
-const leg = (l: Leg) =>
-  limb({
-    hip: l.hip,
-    knee: l.knee,
-    ankle: l.ankle,
-    thigh: l.t * 0.82,
-    shin: l.t * 0.78,
-    fill: 'base',
-    foot: 'paw',
-    toes: 4,
-    footLen: l.t * 2.3,
-  });
+/**
+ * A short thick pillar leg on a broad four-toed foot. Legs are drawn behind the body, so the
+ * belly line crosses their tops; the haunch is a crease on the body, never a ball.
+ */
+function leg(l: Leg): Prim[] {
+  const [hx, hy] = l.hip;
+  const t = l.t;
+  const ax = l.ankle[0];
+  const ay = Math.min(l.ankle[1], -t * 0.9);
+  const fx = ax + t * 0.3;
+  const fw = t * 1.2;
+  const fh = Math.max(11, t * 0.5);
+  return [
+    ca('base', hx, hy, ax, ay, t, t * 0.86),
+    sub(el('base', r(fx), r(-fh), r(fw), r(fh)), 0.5),
+    ...[0.35, 0.7].map((u) => {
+      const x = r(fx + fw * (u - 0.1));
+      return lw(`M${x} ${r(-fh * 1.7)}Q${x + 2} ${r(-fh)} ${x} -2`, 0.65);
+    }),
+  ];
+}
+
+/** A haunch crease on the body over a leg top: a curved seam, not a circle. */
+const haunch = (l: Leg, up: number): Prim =>
+  lw(
+    `M${r(l.hip[0] - l.t * 1.1)} ${r(l.hip[1] + l.t * 0.4)}Q${r(l.hip[0] - l.t * 0.6)} ${r(l.hip[1] - up)} ${r(l.hip[0] + l.t * 0.4)} ${r(l.hip[1] - up * 0.7)}`,
+    0.7,
+  );
+
+/** An upright boulder slab standing on the back: a leaning pentagon with a crack. */
+function slab(fill: Slot, x: number, yb: number, w: number, h: number, lean: number, crack = false): Prim[] {
+  const out: Prim[] = [
+    sub(
+      po(
+        fill,
+        r(x - w / 2),
+        yb,
+        r(x - w / 2 - 3 + lean * 0.5),
+        r(yb - h * 0.7),
+        r(x - w * 0.1 + lean),
+        r(yb - h),
+        r(x + w / 2 + lean * 0.8),
+        r(yb - h * 0.78),
+        r(x + w / 2),
+        yb,
+      ),
+      0.5,
+    ),
+  ];
+  if (crack)
+    out.push(
+      lw(
+        `M${r(x + lean * 0.6)} ${r(yb - h * 0.9)}L${r(x - w * 0.1)} ${r(yb - h * 0.55)}L${r(x + w * 0.05)} ${r(yb - h * 0.3)}`,
+        0.7,
+      ),
+    );
+  return out;
+}
 
 interface HippoOpts {
   id: string;
@@ -101,9 +145,12 @@ interface HippoOpts {
   palette: { base: HexColour; second: HexColour; accent: HexColour; extra: HexColour };
   lip: Slot;
   body: [number, number, number, number, number];
+  /** An optional shoulder hump over the front of the body. */
+  hump?: [number, number, number, number, number];
   head: [number, number, number, number, number];
+  /** Muzzle: a soft oval, or a massive blocky snout when `block` is set. */
   muzzle: [number, number, number, number, number];
-  /** Mouth seam, nostril bumps, ear, eye bumps. */
+  block?: boolean;
   mouth: string;
   nostril: XY;
   ear: XY;
@@ -138,12 +185,13 @@ function hippo(o: HippoOpts) {
     batch: 'P02',
     pieces: [
       pc('legsF', 'legFF', 1, ...o.far.flatMap(leg)),
+      pc('legs', 'legFN', 2, ...o.near.flatMap(leg)),
       pc(
         'tail',
         'tail1',
         2,
-        ca('base', o.tail[0], o.tail[1], o.tail[2], o.tail[3], t * 0.42, t * 0.3),
-        sub(tuft('base', [o.tail[2], o.tail[3]], [o.tail[2] - 6, o.tail[3] + 18], 3, t * 0.7), 0.45),
+        ca('base', o.tail[0], o.tail[1], o.tail[2], o.tail[3], t * 0.38, t * 0.28),
+        sub(tuft('base', [o.tail[2], o.tail[3]], [o.tail[2] - 6, o.tail[3] + 18], 3, t * 0.62), 0.45),
       ),
       px(
         'body',
@@ -151,10 +199,11 @@ function hippo(o: HippoOpts) {
         3,
         { surface: 'matte' },
         el('base', bx, by, brx, bry, ba),
+        ...(o.hump ? [sub(el('base', ...o.hump), 0.55)] : []),
+        ...o.near.map((l) => haunch(l, t * 0.9)),
         ...o.folds.map((f) => lw(f, 0.6)),
       ),
       px('back', 'body', 4, { role: 'hook', surface: 'stone' }, ...o.back),
-      pc('legs', 'legFN', 5, ...o.near.flatMap(leg)),
       px(
         'head',
         'head',
@@ -163,14 +212,17 @@ function hippo(o: HippoOpts) {
         el('base', o.ear[0], o.ear[1], t * 0.5, t * 0.62, -20),
         mk(el(o.lip, o.ear[0] + 1, o.ear[1] + 1, t * 0.28, t * 0.38, -20)),
         el('base', ...o.head),
-        sub(el('base', mx, my, mrx, mry, ma), 0.55),
+        sub(
+          o.block ? rr('base', mx, my, mrx * 2, mry * 2, mry * 0.6, ma) : el('base', mx, my, mrx, mry, ma),
+          0.55,
+        ),
         mk(el(o.lip, mx + mrx * 0.1, my + mry * 0.72, mrx * 0.92, mry * 0.42, ma)),
-        sub(ci('base', o.nostril[0], o.nostril[1], t * 0.42), 0.45),
+        sub(ci('base', o.nostril[0], o.nostril[1], t * 0.4), 0.45),
         lw(
           `M${r(o.nostril[0] - 3)} ${r(o.nostril[1] - 2)}L${r(o.nostril[0] + 4)} ${r(o.nostril[1] - 4)}`,
           0.7,
         ),
-        sub(ci('base', o.eyeBump[0], o.eyeBump[1], t * 0.7), 0.5),
+        sub(ci('base', o.eyeBump[0], o.eyeBump[1], Math.min(t * 0.7, 16)), 0.5),
         lw(o.mouth, 0.9),
         ...(o.feature ?? []),
       ),
@@ -193,56 +245,44 @@ const cobblecalf = hippo({
   cls: 's',
   palette: rockPalette,
   lip: 'accent',
-  body: [-6, -76, 72, 56, -4],
-  head: [70, -98, 42, 38, -6],
-  muzzle: [106, -76, 36, 30, -6],
-  mouth: 'M140 -68Q116 -52 86 -62',
-  nostril: [126, -102],
-  ear: [50, -132],
-  eyeBump: [78, -126],
+  body: [-8, -72, 64, 52, -4],
+  head: [62, -102, 48, 44, -6],
+  muzzle: [102, -80, 38, 32, -6],
+  mouth: 'M138 -70Q114 -54 82 -64',
+  nostril: [124, -108],
+  ear: [38, -142],
+  eyeBump: [70, -134],
   near: [
-    { hip: [-40, -72], knee: [-46, -40], ankle: [-40, -14], t: 22 },
-    { hip: [40, -72], knee: [46, -40], ankle: [42, -14], t: 22 },
+    { hip: [-36, -40], ankle: [-36, -14], t: 22 },
+    { hip: [34, -40], ankle: [36, -14], t: 22 },
   ],
   far: [
-    { hip: [-54, -74], knee: [-60, -42], ankle: [-56, -14], t: 19 },
-    { hip: [24, -74], knee: [30, -42], ankle: [26, -14], t: 19 },
+    { hip: [-52, -42], ankle: [-54, -14], t: 19 },
+    { hip: [18, -42], ankle: [20, -14], t: 19 },
   ],
-  tail: [-70, -96, -84, -84],
+  tail: [-66, -86, -80, -74],
   back: [
-    cobble('second', -52, -126, 20, 14, 1),
-    cobble('extra', -18, -136, 22, 15, 2),
-    cobble('second', 18, -136, 20, 14, 3),
-    cobble('second', -32, -110, 14, 10, 4),
-    cobble('extra', 42, -126, 14, 11, 5),
-    lw('M-22 -136L-14 -124', 0.6),
+    cobble('second', -48, -114, 18, 12, 1),
+    cobble('extra', -18, -124, 20, 13, 2),
+    cobble('second', 12, -122, 16, 11, 3),
+    cobble('second', -32, -100, 12, 9, 4),
+    lw('M-22 -132L-14 -120', 0.6),
   ],
-  folds: ['M24 -44Q34 -60 28 -84', 'M-74 -50Q-80 -70 -70 -90'],
+  folds: ['M-66 -50Q-72 -70 -62 -90'],
   eyes: [
-    [78, -124],
-    [94, -120],
+    [70, -132],
+    [90, -128],
   ],
-  eye: 20,
+  eye: 24,
   k: 1,
-  dx: -16,
-  dy: -1.5,
+  dx: -12,
   hook: 'a round pygmy-hippo calf with a row of small angular river cobbles along its back',
 });
 
-/** The shared large frame: a massive barrel body on four pillar legs. */
-const bigNear: Leg[] = [
-  { hip: [-60, -92], knee: [-66, -50], ankle: [-60, -16], t: 30 },
-  { hip: [54, -92], knee: [60, -50], ankle: [56, -16], t: 30 },
-];
-const bigFar: Leg[] = [
-  { hip: [-80, -94], knee: [-88, -52], ankle: [-86, -16], t: 26 },
-  { hip: [34, -94], knee: [40, -52], ankle: [36, -16], t: 26 },
-];
-
 /** Tusks: two pale lower canines curving up out of the jaw. */
 const tusks = (x: number, y: number): Prim[] => [
-  sub(lf('second', x - 18, y + 4, x - 4, y - 40, 16, -6), 0.45),
-  sub(lf('second', x, y + 6, x + 18, y - 40, 17, -6), 0.45),
+  sub(lf('second', x - 22, y + 6, x - 6, y - 48, 19, -7), 0.45),
+  sub(lf('second', x, y + 8, x + 20, y - 46, 20, -7), 0.45),
 ];
 
 const cobblehulk = hippo({
@@ -250,39 +290,43 @@ const cobblehulk = hippo({
   cls: 'l',
   palette: rockPalette,
   lip: 'accent',
-  body: [-8, -96, 100, 68, -2],
-  head: [94, -92, 44, 40, 10],
-  muzzle: [126, -66, 40, 32, 4],
-  mouth: 'M162 -56Q136 -40 100 -50',
-  nostril: [148, -94],
-  ear: [72, -130],
-  eyeBump: [100, -122],
-  near: bigNear,
-  far: bigFar,
-  tail: [-102, -112, -116, -98],
+  body: [-20, -104, 104, 70, -4],
+  hump: [24, -142, 66, 48, -12],
+  head: [112, -96, 50, 46, 14],
+  muzzle: [152, -68, 38, 30, 8],
+  block: true,
+  mouth: 'M188 -50Q158 -32 118 -44',
+  nostril: [178, -102],
+  ear: [86, -140],
+  eyeBump: [114, -130],
+  near: [
+    { hip: [-70, -64], ankle: [-68, -18], t: 36 },
+    { hip: [58, -66], ankle: [66, -18], t: 38 },
+  ],
+  far: [
+    { hip: [-96, -66], ankle: [-98, -18], t: 32 },
+    { hip: [30, -68], ankle: [36, -18], t: 32 },
+  ],
+  tail: [-120, -122, -136, -106],
   back: [
-    cobble('second', -84, -146, 30, 22, 1),
-    cobble('extra', -40, -168, 36, 26, 2),
-    cobble('second', 8, -168, 34, 26, 3),
-    cobble('second', 50, -146, 30, 24, 6),
-    cobble('extra', -60, -126, 22, 15, 4),
-    cobble('second', -10, -138, 24, 16, 5),
-    cobble('extra', 32, -124, 20, 14, 7),
-    lw('M-46 -184L-34 -164L-40 -150', 0.7),
-    lw('M14 -186L6 -168', 0.7),
-    lw('M54 -164L44 -148', 0.7),
+    ...slab('second', -88, -150, 34, 40, -14),
+    ...slab('extra', -50, -166, 42, 62, -8, true),
+    ...slab('second', -6, -180, 46, 78, -2),
+    ...slab('extra', 40, -180, 42, 70, 6, true),
+    ...slab('second', 78, -158, 30, 46, 14),
+    cobble('second', -30, -150, 20, 13, 5),
+    cobble('extra', 18, -160, 18, 12, 7),
   ],
-  feature: tusks(158, -50),
-  folds: ['M34 -52Q46 -74 38 -104', 'M-96 -64Q-104 -90 -94 -116', 'M60 -110Q74 -96 72 -76'],
+  feature: tusks(180, -46),
+  folds: ['M90 -60Q104 -90 92 -122', 'M-110 -78Q-120 -106 -108 -132'],
   eyes: [
-    [100, -120],
-    [118, -114],
+    [114, -128],
+    [132, -124],
   ],
-  eye: 24,
-  k: 0.76,
-  dx: -7,
-  dy: -1.5,
-  hook: 'a massive hippo with boulder plates heaped over its back and shoulders',
+  eye: 27,
+  k: 0.68,
+  dx: -10,
+  hook: 'a massive bull hippo with tall boulder slabs standing in a ridge over its humped shoulders',
 });
 
 const cobblebloom = hippo({
@@ -297,8 +341,14 @@ const cobblebloom = hippo({
   nostril: [138, -152],
   ear: [66, -170],
   eyeBump: [94, -166],
-  near: bigNear,
-  far: bigFar,
+  near: [
+    { hip: [-60, -60], ankle: [-60, -16], t: 30 },
+    { hip: [54, -62], ankle: [58, -16], t: 30 },
+  ],
+  far: [
+    { hip: [-84, -62], ankle: [-86, -16], t: 26 },
+    { hip: [30, -64], ankle: [34, -16], t: 26 },
+  ],
   tail: [-106, -108, -120, -94],
   back: [
     ...pad(-84, -150, 32, 17, 8),
@@ -307,7 +357,7 @@ const cobblebloom = hippo({
     ...pad(-58, -132, 26, 13, 6),
   ],
   feature: lotus(84, -190, 40),
-  folds: ['M30 -52Q42 -74 36 -104', 'M-104 -64Q-112 -90 -102 -116'],
+  folds: ['M-104 -64Q-112 -90 -102 -116'],
   eyes: [
     [94, -162],
     [112, -160],
@@ -315,7 +365,6 @@ const cobblebloom = hippo({
   eye: 24,
   k: 0.76,
   dx: 2,
-  dy: -1.5,
   hook: 'a massive hippo with flat lily pads lying over its back and a glowing lotus on its head',
 });
 
