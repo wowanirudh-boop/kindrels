@@ -46,23 +46,24 @@ const forewing = (s: P, t: P, w: number, bend: number, band = true): Prim[] => {
   return out;
 };
 
-/** Plump furry thorax and banded abdomen ending in a fanned tail tuft. */
-const body = (x: number, y: number, s: number): Prim[] => [
-  el('base', x - 52 * s, y + 18 * s, 44 * s, 26 * s, 22),
-  sub(el('second', x - 58 * s, y + 21 * s, 12 * s, 25 * s, 22), 0.45),
-  sub(el('extra', x - 76 * s, y + 30 * s, 9 * s, 16 * s, 22), 0.45),
-  el('base', x, y, 36 * s, 32 * s, -10),
-  sub(tuft('base', [x + 20 * s, y - 24 * s], [x + 40 * s, y - 2 * s], 3, 34 * s), 0.45),
-  sub(el('extra', x + 2 * s, y + 18 * s, 26 * s, 13 * s, -10), 0.45),
+/** Furry thorax and a tapering banded abdomen (the tail fan is its own piece). */
+const body = (x: number, y: number, s: number, l: number): Prim[] => [
+  el('base', x - 58 * s * l, y + 6 * s, 50 * s * l, 24 * s, 6),
+  sub(el('second', x - 62 * s * l, y + 6 * s, 11 * s, 24 * s, 6), 0.45),
+  sub(el('second', x - 88 * s * l, y + 4 * s, 9 * s, 19 * s, 6), 0.45),
+  sub(el('extra', x - 76 * s * l, y + 10 * s, 7 * s, 7 * s), 0.45),
+  el('base', x, y, 34 * s, 28 * s, -6),
+  sub(tuft('base', [x + 18 * s, y - 22 * s], [x + 36 * s, y - 2 * s], 3, 32 * s), 0.45),
+  sub(el('extra', x + 4 * s, y + 16 * s, 22 * s, 10 * s, -6), 0.45),
 ];
 
-/** Head with clubbed, hooked antennae and a proboscis (a coil or a long sipping arc). */
+/** Head with a clubbed, hooked antenna and a proboscis (a coil or a long sipping arc) from under the chin. */
 const head = (x: number, y: number, r: number, pro: [number, number, number][]): Prim[] => [
-  ca('second', x - 2, y - r * 0.8, x + 16, y - r * 2.1, 5, 6.5),
-  ...claws('second', [[x + 16, y - r * 2.1]], 11, -10, 0.6),
   pa('second', tube(pro)),
   ci('base', x, y, r),
-  sub(el('extra', x + r * 0.38, y + r * 0.5, r * 0.5, r * 0.36, -20), 0.45),
+  ca('second', x + 4, y - r * 0.8, x + 34, y - r * 1.5, 6.2, 7),
+  ...claws('second', [[x + 34, y - r * 1.5]], 11, 40, 0.6),
+  sub(el('extra', x + r * 0.42, y + r * 0.52, r * 0.42, r * 0.3, -20), 0.45),
 ];
 
 /** Tucked legs under the thorax. */
@@ -74,7 +75,7 @@ const legs = (x: number, y: number): Prim[] => [
       [x + 14, y + 16],
       [x + 26, y + 18],
     ],
-    5.2,
+    7.4,
   ),
   ...jointLeg(
     'second',
@@ -83,8 +84,18 @@ const legs = (x: number, y: number): Prim[] => [
       [x - 6, y + 22],
       [x + 6, y + 28],
     ],
-    5.2,
+    7.4,
   ),
+];
+
+const coil: [number, number, number][] = [
+  [48, -98, 5.4],
+  [62, -90, 5.4],
+  [66, -74, 5.4],
+  [54, -62, 5.4],
+  [40, -68, 5.4],
+  [40, -82, 5.4],
+  [50, -84, 5.4],
 ];
 
 const hummoth = form({
@@ -94,52 +105,41 @@ const hummoth = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('wingF', 'wingF', 1, ...forewing([-6, -140], [-70, -226], 40, 14, false)),
-    px(
-      'hind',
-      'tail2',
-      2,
-      { role: 'feature' },
-      el('accent', -42, -126, 32, 22, -24),
-      lw('M-20 -120Q-44 -118 -66 -132', 0.6),
-    ),
+    pc('wingF', 'wingF', 1, ...forewing([-2, -134], [-58, -210], 42, 12, false)),
     px(
       'tail',
       'tail1',
-      3,
+      2,
       { role: 'feature', ...fur },
-      ...feathers('extra', [-82, -84], 150, 215, 4, 36, 18, { shrink: 0.2 }),
+      ...feathers('second', [-90, -104], 150, 210, 4, 32, 18, { shrink: 0.2 }),
     ),
-    px('body', 'body', 4, fur, ...body(0, -112, 1)),
-    pc('legs', 'legFN', 5, ...legs(10, -86)),
+    px('body', 'body', 3, fur, ...body(0, -112, 1.08, 0.82)),
     px(
-      'head',
-      'head',
-      6,
-      fur,
-      ...head(36, -126, 25, [
-        [50, -110, 5.5],
-        [70, -106, 5.5],
-        [84, -92, 5.5],
-        [80, -76, 5.5],
-        [66, -76, 5.5],
-        [64, -90, 5.5],
-      ]),
+      'hind',
+      'tail2',
+      4,
+      { role: 'feature' },
+      el('accent', -46, -128, 32, 19, -16),
+      lw('M-22 -124Q-46 -122 -70 -134', 0.6),
     ),
-    px('wing', 'wingN', 7, { role: 'hook' }, ...forewing([-4, -134], [-118, -196], 46, -18)),
+    pc('legs', 'legFN', 5, ...legs(12, -88)),
+    px('head', 'head', 6, fur, ...head(36, -116, 23, coil)),
+    px('wing', 'wingN', 7, { role: 'hook' }, ...forewing([-6, -130], [-96, -194], 44, -14)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [44, -132],
-      [58, -130],
+      [44, -122],
+      [58, -120],
     ],
     size: 24,
   },
-  head: [36, -126],
-  mouth: [56, -112],
-  center: [-12, -112],
-  dy: 40,
+  head: [36, -116],
+  mouth: [52, -96],
+  center: [-14, -110],
+  k: 1.06,
+  dx: 26,
+  dy: 46,
   motion: motion('hover', 'swoop', 0.8, 0.04),
   anatomy: ['wings', 'floating'],
   hook: 'swept crescent forewings over little orange hindwings; a coiled proboscis and a fanned tail tuft',
@@ -153,50 +153,52 @@ const galemoth = form({
   cls: 's',
   palette,
   pieces: [
-    pc('wingF', 'wingF', 1, ...forewing([-4, -146], [-40, -250], 40, 18, false)),
-    px(
-      'hind',
-      'tail2',
-      2,
-      { role: 'feature' },
-      el('accent', -46, -124, 38, 24, -20),
-      lw('M-20 -118Q-48 -114 -76 -130', 0.6),
-    ),
+    pc('wingF', 'wingF', 1, ...forewing([-2, -138], [-90, -238], 44, 22, false)),
     px(
       'tail',
       'tail1',
-      3,
+      2,
       { role: 'feature', ...fur },
-      ...feathers('extra', [-96, -78], 140, 225, 5, 46, 20, { shrink: 0.2 }),
+      ...feathers('second', [-124, -104], 145, 215, 5, 38, 20, { shrink: 0.2 }),
     ),
-    px('body', 'body', 4, fur, ...body(0, -112, 1.16)),
-    pc('legs', 'legFN', 5, ...legs(12, -82)),
+    px('body', 'body', 3, fur, ...body(0, -112, 1.14, 1.12)),
+    px(
+      'hind',
+      'tail2',
+      4,
+      { role: 'feature' },
+      el('accent', -52, -134, 38, 22, -18),
+      lw('M-24 -128Q-52 -126 -82 -142', 0.6),
+    ),
+    pc('legs', 'legFN', 5, ...legs(14, -88)),
     px(
       'head',
       'head',
       6,
       fur,
-      ...head(42, -128, 26, [
-        [56, -112, 5.5],
-        [84, -110, 5.5],
-        [112, -100, 5.5],
-        [130, -82, 5.5],
+      ...head(42, -120, 25, [
+        [54, -100, 6.2],
+        [80, -98, 6.2],
+        [102, -90, 6.2],
+        [118, -76, 6.2],
       ]),
     ),
-    px('wing', 'wingN', 7, { role: 'hook' }, ...forewing([-4, -138], [-140, -214], 52, -24)),
+    px('wing', 'wingN', 7, { role: 'hook' }, ...forewing([-6, -132], [-140, -204], 50, -28)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [50, -134],
-      [64, -132],
+      [50, -126],
+      [64, -124],
     ],
     size: 25,
   },
-  head: [42, -128],
-  mouth: [62, -112],
+  head: [42, -120],
+  mouth: [58, -100],
   center: [-14, -112],
-  dy: 36,
+  k: 0.84,
+  dx: 10,
+  dy: 18,
   motion: motion('hover', 'swoop', 0.9, 0.04),
   anatomy: ['wings', 'floating'],
   hook: 'long swept crescent forewings over orange hindwings; the proboscis uncoiled into a long sipping arc',
