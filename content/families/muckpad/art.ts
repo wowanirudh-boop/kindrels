@@ -29,17 +29,13 @@ type XY = [number, number];
 const duckweed = (seed: number) =>
   ({ kind: 'spots', fill: 'accent', n: 9, size: 0.05, seed, area: [0.05, 0, 0.8, 0.5] }) as const;
 
-/**
- * One water-hyacinth rosette lying on the water: a swollen float stalk and a round glossy leaf
- * turned up at angle `a` (degrees, 0 = right, -90 = up).
- */
+/** One round glossy water-hyacinth leaf on its stalk, turned at angle `a` (degrees, 0 = right, -90 = up). */
 function leaf(x: number, y: number, s: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const fx = r(x + Math.cos(t) * s * 0.45);
   const fy = r(y + Math.sin(t) * s * 0.45);
   return [
-    sub(el('accent', fx, fy, r(s * 0.32), r(s * 0.24), a), 0.45),
-    sub(lf('accent', fx, fy, r(x + Math.cos(t) * s * 1.35), r(y + Math.sin(t) * s * 1.35), r(s * 0.85), 3), 0.45),
+    sub(lf('accent', x, y, r(x + Math.cos(t) * s * 1.35), r(y + Math.sin(t) * s * 1.35), Math.max(14, r(s)), 3), 0.45),
     lw(
       `M${fx} ${fy}L${r(x + Math.cos(t) * s * 1.2)} ${r(y + Math.sin(t) * s * 1.2)}`,
       0.5,
@@ -146,44 +142,44 @@ const muckpad = form({
   batch: 'P09',
   pieces: [
     flipper('flipperF', 'legFF', 1, 36, -36, 58, -4, 18),
-    paddle(-104, -40, 28, 16, -18),
+    paddle(-98, -40, 26, 16, -18),
     body(
       [
-        [-82, -38, 14],
-        [-50, -46, 28],
-        [0, -52, 38],
-        [48, -52, 36],
-        [78, -50, 30],
+        [-76, -40, 16],
+        [-46, -50, 34],
+        [0, -58, 46],
+        [44, -60, 42],
+        [70, -62, 32],
       ],
-      ['M60 -82Q66 -64 62 -44', 'M-40 -70Q-36 -56 -40 -40'],
+      ['M54 -96Q62 -74 58 -48', 'M-36 -80Q-32 -60 -36 -42'],
       4,
     ),
     mat(
       [
-        [-92, -50, 16, -120],
-        [-78, -46, 14, -70],
-        [-112, -46, 14, -160],
+        [-88, -54, 16, -115],
+        [-72, -50, 15, -65],
+        [-106, -48, 15, -160],
       ],
       [
-        [-96, -36, [-118, -6], 4, 22],
-        [-78, -36, [-84, -8], 3, 14],
+        [-96, -36, [-128, -8], 5, 22],
+        [-76, -36, [-90, -8], 4, 16],
       ],
     ),
-    flipper('flipper', 'legFN', 6, 46, -34, 76, -4, 20, [...leaf(70, -10, 9, -40)]),
-    head(88, -56, 30),
+    flipper('flipper', 'legFN', 6, 46, -34, 76, -4, 20, [...leaf(64, -12, 14, -30)]),
+    head(84, -74, 32),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [88, -66],
-      [102, -66],
+      [84, -85],
+      [99, -85],
     ],
     size: 20,
     lid: 0.2,
   },
-  head: [88, -56],
-  mouth: [116, -36],
-  center: [0, -54],
+  head: [84, -74],
+  mouth: [114, -54],
+  center: [0, -58],
   motion: mo,
   anatomy: ['fins', 'jaws', 'tail'],
   k: 0.92,
@@ -193,22 +189,19 @@ const muckpad = form({
 
 /** A water-hyacinth flower spike: a short stalk and a cone of violet flowers with pale throats. */
 function spike(x: number, y: number, s: number): Prim[] {
-  const out: Prim[] = [ca('accent', x, y, x + 2, y - s * 1.1, 4, 3.5)];
+  const out: Prim[] = [ca('accent', x, y, x + 2, y - s * 1.1, 6, 5.5)];
   const rows: [number, number, number][] = [
-    [0, -1.15, 0.36],
-    [-0.32, -1.45, 0.34],
-    [0.32, -1.5, 0.34],
-    [0, -1.8, 0.32],
-    [-0.24, -2.1, 0.28],
-    [0.24, -2.12, 0.28],
-    [0, -2.4, 0.24],
+    [0, -1.15, 0.4],
+    [-0.36, -1.5, 0.38],
+    [0.36, -1.55, 0.38],
+    [0, -1.95, 0.36],
+    [-0.2, -2.35, 0.32],
+    [0.22, -2.4, 0.32],
   ];
   for (const [u, v, k] of rows) {
-    const cx = r(x + 2 + u * s);
-    const cy = r(y + v * s);
-    out.push(sub(el('extra', cx, cy, r(s * k), r(s * k * 0.82)), 0.45));
-    out.push(sub(el('second', cx, r(cy - s * k * 0.15), r(s * k * 0.35), r(s * k * 0.28)), 0.35));
+    out.push(sub(el('extra', r(x + 2 + u * s), r(y + v * s), r(s * k), r(s * k * 0.85)), 0.45));
   }
+  out.push(sub(lf('second', r(x + 2), r(y - s * 1.3), r(x + 2), r(y - s * 1.9), 12, 0), 0.35));
   return out;
 }
 
@@ -224,7 +217,7 @@ const muckbloom = form({
   palette,
   batch: 'P09',
   pieces: [
-    flipper('flipperF', 'legFF', 1, 44, -100, 66, -60, 18, [...leaf(62, -62, 10, 60)]),
+    flipper('flipperF', 'legFF', 1, 44, -100, 66, -60, 18, [...leaf(60, -66, 14, 60)]),
     paddle(-120, -26, 30, 14, -8),
     body(
       [
@@ -243,18 +236,17 @@ const muckbloom = form({
         [-108, -38, 18, -110],
         [-90, -34, 16, -65],
         [-128, -36, 16, -150],
-        [-72, -36, 14, -40],
-        [-140, -30, 13, 170],
+        [-72, -36, 15, -40],
       ],
       [
-        [-112, -24, [-150, 0], 5, 28],
-        [-90, -24, [-100, 0], 4, 20],
-        [-134, -24, [-168, -2], 3, 16],
+        [-112, -24, [-156, -8], 6, 26],
+        [-88, -24, [-104, -8], 4, 18],
+        [-132, -26, [-170, -12], 4, 16],
       ],
     ),
     head(62, -170, 36),
     flipper('flipper', 'legFN', 6, 34, -112, 94, -148, 22),
-    px('bloom', 'legFN', 7, { role: 'feature' }, ...spike(92, -152, 26)),
+    px('bloom', 'legFN', 7, { role: 'feature' }, ...spike(92, -152, 28)),
   ],
   eyes: {
     style: 'gentle',
@@ -270,8 +262,8 @@ const muckbloom = form({
   center: [-10, -70],
   motion: mo,
   anatomy: ['fins', 'jaws', 'tail'],
-  k: 0.9,
-  dx: 4,
+  k: 0.8,
+  dx: 10,
   hook: 'a manatee rearing from the water holding up a violet hyacinth spike, a hyacinth raft trailing from its tail',
 });
 

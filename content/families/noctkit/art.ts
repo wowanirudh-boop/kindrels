@@ -61,7 +61,7 @@ const bolt = (pts: XY[], w: number): Prim => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     const nx = -(b[1] - a[1]) / len;
     const ny = (b[0] - a[0]) / len;
-    const t = 1 - (0.35 * i) / pts.length;
+    const t = 1 - (0.25 * i) / pts.length;
     const [x, y] = pts[i] as XY;
     left.push(`${r(x + nx * w * t)} ${r(y + ny * w * t)}`);
     right.push(`${r(x - nx * w * t)} ${r(y - ny * w * t)}`);
@@ -75,7 +75,7 @@ const hand = (p: XY, len: number, ang: number, fill: 'base' | 'second' = 'base')
   for (const d of [-26, 0, 26]) {
     const a = ((ang + d) * Math.PI) / 180;
     const l = d === 0 ? len : len * 0.78;
-    out.push(sub(ca(fill, p[0], p[1], r(p[0] + Math.cos(a) * l), r(p[1] + Math.sin(a) * l), 7.5, 7), 0.45));
+    out.push(sub(ca(fill, p[0], p[1], r(p[0] + Math.cos(a) * l), r(p[1] + Math.sin(a) * l), 8, 7.5), 0.45));
   }
   return out;
 };
@@ -100,7 +100,8 @@ const head = (x: number, y: number, s: number, extra: Prim[] = []) =>
     ci('base', x, y, s),
     mk(el('second', r(x + s * 0.1), r(y - s * 0.52), r(s * 0.3), r(s * 0.22), -10)),
     mk(el('second', r(x + s * 0.68), r(y - s * 0.5), r(s * 0.26), r(s * 0.2), 10)),
-    ...muzzle('second', r(x + s * 0.55), r(y + s * 0.45), r(s * 0.4), r(s * 0.28), { nose: 'base', rot: -4 }),
+    ...muzzle('second', r(x + s * 0.55), r(y + s * 0.45), r(s * 0.4), r(s * 0.28), { rot: -4 }),
+    sub(el('base', r(x + s * 0.8), r(y + s * 0.34), 9, 7.5), 0.4),
     sub(
       tuft('second', [r(x - s * 0.55), r(y + s * 0.55)], [r(x - s * 0.95), r(y + s * 1.0)], 3, r(s * 0.7)),
       0.45,
@@ -243,18 +244,15 @@ const noctvolt = form({
       [
         [-84, -104, 14],
         [-112, -118, 13],
-        [-128, -150, 13],
-        [-124, -186, 12],
-        [-104, -206, 11],
+        [-130, -156, 13],
+        [-126, -196, 11],
+        [-104, -218, 10],
+        [-88, -204, 8],
       ],
       [
         [
-          [-128, -134],
-          [-148, -140],
-        ],
-        [
-          [-130, -172],
-          [-150, -182],
+          [-128, -140],
+          [-148, -146],
         ],
       ],
     ),
@@ -267,7 +265,7 @@ const noctvolt = form({
         knee: [-46, -52],
         ankle: [-76, -14],
         thigh: 24,
-        shin: 11,
+        shin: 12,
         fill: 'base',
         foot: 'paw',
         footLen: 40,
@@ -327,7 +325,7 @@ const noctvolt = form({
           [170, -80],
           [186, -64],
         ],
-        8,
+        8.5,
       ),
       bolt(
         [
@@ -336,7 +334,7 @@ const noctvolt = form({
           [172, -154],
           [188, -166],
         ],
-        7,
+        8.5,
       ),
     ),
     head(80, -140, 38),
@@ -358,7 +356,7 @@ const noctvolt = form({
   anatomy: ['legs', 'tail', 'hands', 'jaws'],
   hook: 'one arm flung far forward with lightning arcing from its long fingers, along a long low lunging night monkey',
   batch: 'P10',
-  k: 0.74,
+  k: 0.7,
   dx: -16,
 });
 

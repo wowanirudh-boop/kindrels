@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/squallow/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Squallow',
         types: ['air', 'water'],
         base: {
-          hp: 123,
-          atk: 81,
-          def: 77,
-          spa: 90,
-          spd: 99,
-          spe: 172,
+          hp: 129,
+          atk: 86,
+          def: 81,
+          spa: 95,
+          spd: 105,
+          spe: 146,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 90,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sneer',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'spark-arc',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 77,
             moveId: 'favouring-wind',
           },
           {
+            level: 77,
+            moveId: 'rising-knee',
+          },
+          {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'rain-chant',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 253,
-            moveId: 'umbral-wave',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 430,
             moveId: 'tempest-arc',
           },
           {
+            level: 430,
+            moveId: 'maelstrom-crush',
+          },
+          {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'sneer',
+          'battle-cry',
           'shoulder-bump',
           'spray-shot',
           'buffeting-wind',
-          'sly-nip',
+          'snap-jab',
           'undertow',
           'whistling-wind',
           'hold-fast',
-          'spark-arc',
+          'inner-force',
           'current-ram',
           'gale-slice',
           'steady-breath',
-          'gloom-pulse',
           'favouring-wind',
-          'breaker-slam',
+          'rising-knee',
+          'rain-chant',
           'echo-burst',
           'deluge-beam',
-          'storm-call',
+          'arc-lance',
           'vortex-lance',
           'talon-dive',
-          'arc-lance',
+          'storm-call',
           'gale-call',
-          'bracing-stance',
-          'riptide-rush',
-          'umbral-wave',
+          'all-in-rush',
           'tidal-mend',
+          'mountain-breaker',
+          'riptide-rush',
           'grand-clamour',
           'abyss-geyser',
           'jetstream-burst',
-          'midnight-requiem',
-          'maelstrom-crush',
+          'spirit-cannon',
           'tempest-arc',
-          'titan-press',
+          'maelstrom-crush',
+          'bracing-stance',
         ],
         teachable: [
           'beam',
@@ -277,5 +277,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   squallow:
-    'A colossal storm swallow that rides the squall line in over the port; its forked tail streamers trail behind it like sheets of rain, and a storm cloud billows round its neck.',
+    'A colossal storm-petrel that walks on the sea in a gale: it hangs into the wind with its long wings raised in a V and patters its webbed feet across the wave tops, and rain clouds trail from its wing tips over the port.',
 };

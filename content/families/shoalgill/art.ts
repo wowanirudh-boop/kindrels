@@ -206,11 +206,9 @@ function sturgeon(o: Sturgeon, hook: string) {
     lw(`M${Q(S * 0.3, -H * 0.5)}Q${Q(S * 0.7, -H * 0.26)} ${Q(S * 0.94, -H * 0.04)}`, 0.6),
   ];
   if (o.tubeMouth) {
-    // The short protruded tube: pale soft lips, no teeth, pointing down at the silt.
-    const [m0x, m0y] = hp(S * 0.04, H * 0.66);
-    const [m2x, m2y] = hp(S * 0.02, H * 0.9);
-    face.push(sub(ca('second', r(m0x), r(m0y), r(m2x), r(m2y), r(Math.max(5.5, H * 0.12)), r(Math.max(5.5, H * 0.14))), 0.45));
-    face.push(lw(`M${r(m2x - H * 0.1)} ${r(m2y + 1)}Q${r(m2x)} ${r(m2y + H * 0.08)} ${r(m2x + H * 0.1)} ${r(m2y)}`, 0.7));
+    // Adults push the soft, toothless lips out a little: a pale lip line under the small mouth.
+    const [m2x, m2y] = hp(S * 0.04, H * 0.8);
+    face.push(lw(`M${r(m2x - H * 0.16)} ${r(m2y - 2)}Q${r(m2x)} ${r(m2y + H * 0.1)} ${r(m2x + H * 0.16)} ${r(m2y - 2)}`, 0.7));
   }
   pieces.push(px('face', 'head', 5, { ...hide, belly: { fill: 'second', depth: 0.22 } }, ...face));
 
@@ -311,10 +309,10 @@ const sluicegill = sturgeon(
     x1: 22,
     yc: -46,
     h: 39,
-    tilt: 20,
+    tilt: 26,
     arch: 2,
     snout: 76,
-    pitch: 20,
+    pitch: 24,
     prof: [0.22, 0.42, 0.64, 0.84, 0.96, 1, 0.94],
     lobe: 1.7,
     pec: [1.9, 18, 32],
@@ -352,7 +350,7 @@ const sterngill = sturgeon(
     pitch: -6,
     prof: [0.24, 0.42, 0.62, 0.8, 0.94, 1, 1, 0.96, 0.9],
     lobe: 1.6,
-    pec: [1.7, 50, 34],
+    pec: [1.9, 62, 38],
     farPec: true,
     dorsal: 8,
     ss: 15,
@@ -363,8 +361,8 @@ const sterngill = sturgeon(
     barbel: 22,
     eye: 21,
     k: 0.9,
-    dx: 4,
-    dy: 0,
+    dx: 14,
+    dy: -8,
   },
   'a long, low giant canal sturgeon with a long pointed rostrum, dangling barbels and rows of broad bony plates',
 );

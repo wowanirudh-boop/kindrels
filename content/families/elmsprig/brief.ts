@@ -3,13 +3,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('elmsprig'),
-  version: 1,
+  version: 2,
   concept:
-    'A moss-furred wombat burrower whose back is a saddle of living turf: a sapling roots there, then a young elm, then a whole vase-crowned elm over a bark-plated rump.',
+    'A moss-tinged wombat burrower whose rump is a round bark shield: it backs into its burrow and plugs the entrance with it, as a real wombat does. Growth rings mark the shield, bracket fungus shelves and moss grow on its rim, and elm-leaf tufts fringe the cheeks and ears.',
   inspiration: [
-    'the wombat: a stocky clawed digger whose hard rump plugs its burrow',
-    'field elms and the turf banks of old hedgerows, where trees root on earthworks',
-    'moss and algae growing in the coats of slow animals',
+    'the wombat: a stocky clawed digger that blocks its burrow with a hard, armoured rump plate',
+    'cut elm logs and stumps: growth rings, bark rims, bracket fungus shelves and moss caps',
+    'hedgerow elms, whose leaves fringe the burrow banks',
   ],
   catalog: {
     kind: 'shared',
@@ -19,19 +19,22 @@ export const brief: FamilyBrief = {
   },
   habitats: ['ancient grassland burrows', 'giant-tree forest edges', 'hedge banks between fields'],
   plan: 'quadruped',
-  motion: 'breathe idle with the tree swaying slowly; lunge attack (Elmbastion slams with its bark rump)',
+  motion:
+    'breathe idle; lunge attack (Elmbastion braces and slams its rump shield into the foe)',
   typeLogic:
-    'Grass throughout: the turf, the fern fronds and the tree are part of its body, and it digs to plant seeds. It stays a single type because the line is about growing, not changing element.',
-  palette: { base: '#6E9A3E', second: '#5C3F2A', accent: '#B5D85A', extra: '#EADCB4' },
-  typeCueSlot: 'base',
-  shapeCues: { grass: 'leaf ovals and leafy sprouts; a sapling, then a lobed elm crown, on a turf saddle' },
-  hook: 'a tree growing from the turf saddle on its back: a sapling, a forked young elm, then a full vase-crowned elm',
+    'Grass throughout: elm-leaf tufts grow from its cheeks and ears, moss grows in its fur and on its shield, and fungus shelves root in the bark. It stays a single type because the line is about the shield growing old like a stump, not about changing element.',
+  palette: { base: '#76765A', second: '#5A3B28', accent: '#7DB547', extra: '#E8D4A6' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    grass: 'elm-leaf tufts fringing the cheeks and ear tips; a scalloped moss cap on the bark shield',
+  },
+  hook: 'the rump shield: a small bark disc, then a ringed bark plate with a fungus shelf, then a huge ringed shield with fungus shelves and a moss cap',
   anchors: [
-    'a scalloped light-green turf saddle with grass tufts over the back',
-    'a blocky wombat head with a short cream muzzle, a broad flat bark-brown nose pad and small rounded ears set back',
-    'short legs on bark-brown digging paws with cream claws',
+    'a blocky wombat head with a broad flat bark-brown nose pad, a cream chin and small rounded ears tipped with elm leaves',
+    'elm-leaf tufts fanning back from the cheeks',
+    'brown-grey fur with a moss tint, a cream belly, and short legs on bark-brown digging paws with cream claws',
   ],
-  eyes: 'gentle, two, small and set high on the blocky head (sleepy on Elmbastion); no mouth line beyond the muzzle seam',
+  eyes: 'gentle, two, small and set high on the blocky head (sleepy on Elmbastion); a short mouth seam under the nose pad',
   stages: [
     {
       formId: formId('elmsprig'),
@@ -41,7 +44,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'base: a round cub with a big blocky head on short legs, a small bark rump patch and a three-leaf sapling on its turf saddle',
+        'base: a round cub caught digging, head and forepaws down in a scrape, rump raised, a small bark disc on its rump',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -53,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'a long, low digger with broad clawed forepaws and a flatter face; the sapling becomes a forked young elm; adds a mane of two fern fronds sweeping back from its brow',
+        'a low, plodding walker with the head up; the rump disc grows into a ringed bark plate with a bracket fungus shelf on its rim',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -65,17 +68,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'a massive hulk with deep shoulders, thick columnar legs and its heavy head held low, carrying a whole vase-crowned elm; adds the bastion: its rump grows into a furrowed bark shield that plugs burrows',
+        'a massive, sturdy wombat braced side-on with its rump turned out: the shield is now huge, ringed like an old stump, with fungus shelves and a moss cap; it looks back over its shoulder at the foe',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Slateling line (woolly quadruped with a back feature): Elmsprig is low and round with a tree, never a stepped ridge.',
-    'Archetypes avoided: a quadruped with a plant bulb on its back (no bulb or flower: a tree with a trunk grows from a turf saddle); a big tortoise carrying a tree (furred mammal, no shell, the tree leans off a turf bank, the rump is bark).',
-    'The face stays a wombat (broad square muzzle, big nose, small ears), never a frog or reptile.',
+    'Roster: Slateling line (woolly quadruped with a back feature): Elmsprig carries nothing on its back; its feature is the rump shield, never a ridge.',
+    'Archetypes avoided: a quadruped with a plant bulb or a tree on its back (the back is bare fur; no plant grows upward from it); a big tortoise or turtle carrying a tree (furred mammal, no shell, no tree; the bark is a disc on the rump, seen end-on in the final).',
+    'The face stays a wombat (broad flat nose pad, small rounded ears), never a frog, reptile or bear; the green is limited to leaf tufts and moss.',
   ],
   nameNotes:
-    'Elm + sprig; elm + barrow (a burrow mound); elm + bastion (the rump that holds the burrow). Shared root: "elm".',
-  alternates: ['Turfwomb', 'Elmdelve'],
-  lore: 'Old Elmbastions sleep so long in one place that travellers mistake them for a copse on a bank.',
+    'Elm + sprig (the young one); elm + barrow (a burrow mound); elm + bastion (the rump shield that holds the burrow). Shared root: "elm". The names still fit: the elm now lives in the leaf tufts and the ringed bark shield.',
+  alternates: ['Ringbarrow', 'Stumpwomb'],
+  lore: 'Travellers who find a mossy stump blocking a bank burrow learn to walk on: the stump is an Elmbastion, and it is watching them over its shoulder.',
 };

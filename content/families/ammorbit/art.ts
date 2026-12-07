@@ -70,9 +70,9 @@ const at = (deg: number, d: number): XY => {
 /** One feathery arm at `deg` from straight up, curling outward at the tip; outer arms fork once. */
 function fan(deg: number, fork = false): Prim[] {
   const out = Math.sign(deg);
-  const main = arm([at(deg, 16), at(deg, 64), at(deg + out * 8, 100), at(deg + out * 26, 122)], 11, 12, 18);
+  const main = arm([at(deg, 16), at(deg, 70), at(deg + out * 6, 112), at(deg + out * 22, 136)], 10, 12, 18);
   if (!fork) return main;
-  return [...main, ...arm([at(deg + out * 4, 80), at(deg - out * 12, 112), at(deg - out * 22, 130)], 9, 10, 16)];
+  return [...main, ...arm([at(deg + out * 3, 84), at(deg - out * 10, 118), at(deg - out * 20, 138)], 9, 10, 16)];
 }
 
 const ammorbit = form({
@@ -84,7 +84,7 @@ const ammorbit = form({
   palette,
   surface: 'matte',
   pieces: [
-    px('armF', 'armF', 1, { surface: 'chitin' }, ...fan(-78, true), ...fan(-39), ...fan(0)),
+    px('armF', 'armF', 1, { surface: 'chitin' }, ...fan(-86, true), ...fan(-43), ...fan(0)),
     px(
       'holdfast',
       'body',
@@ -122,9 +122,13 @@ const ammorbit = form({
       'arms',
       'armN',
       5,
-      { surface: 'chitin', role: 'feature' },
-      ...fan(39),
-      ...fan(78, true),
+      {
+        surface: 'chitin',
+        role: 'feature',
+        marking: { kind: 'spots', fill: 'accent', n: 12, size: 0.05, seed: 7 },
+      },
+      ...fan(43),
+      ...fan(86, true),
     ),
   ],
   eyes: {

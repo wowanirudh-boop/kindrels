@@ -34,7 +34,8 @@ function fan(a: XY, b: XY, tips: XY[], cut: number, cells: [number, number, numb
   }
   const out = [pa('second', `${d}L${b[0]} ${b[1]}Z`)];
   for (const [x, y, s] of cells) out.push(hex(x, y, s));
-  for (const [x, y] of tips) out.push(lw(`M${r(m[0])} ${r(m[1])}L${r(m[0] + (x - m[0]) * 0.92)} ${r(m[1] + (y - m[1]) * 0.92)}`, 0.6));
+  for (const [x, y] of tips)
+    out.push(lw(`M${r(m[0])} ${r(m[1])}L${r(m[0] + (x - m[0]) * 0.92)} ${r(m[1] + (y - m[1]) * 0.92)}`, 0.6));
   return out;
 }
 
@@ -201,7 +202,13 @@ const pagofloe = form({
         [[8, -156, 8]],
       ),
     ),
-    pc('jaw', 'head', 2, pa('base', 'M64 -96L132 -78Q136 -70 128 -70L60 -82Z'), teeth(70, -90, 128, -76, 5, -6)),
+    pc(
+      'jaw',
+      'head',
+      2,
+      pa('base', 'M64 -96L132 -78Q136 -70 128 -70L60 -82Z'),
+      teeth(70, -90, 128, -76, 5, -6),
+    ),
     px(
       'body',
       'body',
@@ -217,9 +224,14 @@ const pagofloe = form({
           [62, -108, 26],
         ]),
       ),
+      lw('M40 -132Q30 -108 40 -84', 0.8),
+    ),
+    pc(
+      'snout',
+      'head',
+      4,
       pa('base', 'M56 -132Q96 -126 140 -108Q142 -98 134 -96L64 -94Q54 -110 56 -132Z'),
       teeth(70, -98, 134, -98, 6, 6),
-      lw('M40 -132Q30 -108 40 -84', 0.8),
     ),
     pc(
       'fin',
@@ -328,7 +340,13 @@ const pagorime = form({
         ],
       ),
     ),
-    pc('jaw', 'head', 2, pa('base', 'M70 -84L136 -50Q140 -40 130 -40L62 -66Z'), teeth(76, -76, 132, -48, 5, -6)),
+    pc(
+      'jaw',
+      'head',
+      2,
+      pa('base', 'M70 -84L136 -50Q140 -40 130 -40L62 -66Z'),
+      teeth(76, -76, 132, -48, 5, -6),
+    ),
     px(
       'body',
       'body',
@@ -344,9 +362,14 @@ const pagorime = form({
           [70, -96, 34],
         ]),
       ),
+      lw('M46 -132Q34 -100 46 -64', 0.8),
+    ),
+    pc(
+      'snout',
+      'head',
+      4,
       pa('base', 'M60 -128Q104 -120 146 -94Q148 -84 140 -82L70 -82Q56 -100 60 -128Z'),
       teeth(76, -86, 140, -84, 6, 6),
-      lw('M46 -132Q34 -100 46 -64', 0.8),
     ),
     pc(
       'fin',
