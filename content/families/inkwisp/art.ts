@@ -23,11 +23,11 @@ const palette = { base: '#8E86B8', second: '#E6E4F2', accent: '#2E2A4F', extra: 
 const r = Math.round;
 type XY = [number, number];
 
-/** A fin: a leaf with rays and a spirit-cyan edge. */
+/** A fin: a leaf with rays and a pale faded (ghost) edge. */
 function fin(a: XY, b: XY, w: number, bend: number, rays = 2) {
   const out = [lf('base', a[0], a[1], b[0], b[1], w, bend)];
   const tip: XY = [a[0] + (b[0] - a[0]) * 0.72, a[1] + (b[1] - a[1]) * 0.72];
-  out.push(sub(lf('extra', r(tip[0]), r(tip[1]), b[0], b[1], r(w * 0.55), bend * 0.5), 0.4));
+  out.push(sub(lf('second', r(tip[0]), r(tip[1]), b[0], b[1], r(w * 0.55), bend * 0.5), 0.4));
   for (let i = 0; i < rays; i++) {
     const s = rays === 1 ? 0 : (i / (rays - 1) - 0.5) * 0.22;
     const e: XY = [
