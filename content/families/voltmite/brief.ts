@@ -42,7 +42,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric', 'poison'],
-      change: 'base: a short flat millipede of six plates on many short legs, crackling antennae',
+      change:
+        'base: a short, low millipede of five flat plates with pointed side lobes, many thin legs, a hard head with mandibles and crackling antennae',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -53,7 +54,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['electric', 'poison'],
-      change: 'new feature: purple venom claws; it grows longer and rears its front on grasping legs',
+      change:
+        'new feature: purple venom claws; it grows to seven plates and raises its front on grasping legs',
       anatomy: ['legs', 'jaws'],
       branchNote: 'Suggested condition: level 18.',
     },
@@ -66,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'new feature: paired yellow spark spines with purple roots down the back; deeper plates, front reared high',
+        'new feature: yellow spark spines with purple roots on alternate plates; long and deep-plated, the front reared upright in an S with the head bent forward and big forked antennae',
       anatomy: ['legs', 'jaws'],
       branchNote: 'Suggested condition: level 38.',
     },

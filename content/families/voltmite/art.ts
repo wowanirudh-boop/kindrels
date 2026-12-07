@@ -47,7 +47,19 @@ const antenna = (a: XY, b: XY, c: XY, s: number): Prim[] => [
   ca('second', a[0], a[1], b[0], b[1], 6, 5.5),
   sub(ca('second', b[0], b[1], c[0], c[1], 5.5, 5.2), 0.45),
   sub(
-    po('accent', c[0] - 5 * s, c[1] + 4 * s, c[0] - 2 * s, c[1] - 14 * s, c[0] + 4 * s, c[1] - 4 * s, c[0] + 16 * s, c[1] - 10 * s, c[0] + 8 * s, c[1] + 6 * s),
+    po(
+      'accent',
+      c[0] - 5 * s,
+      c[1] + 4 * s,
+      c[0] - 2 * s,
+      c[1] - 14 * s,
+      c[0] + 4 * s,
+      c[1] - 4 * s,
+      c[0] + 16 * s,
+      c[1] - 10 * s,
+      c[0] + 8 * s,
+      c[1] + 6 * s,
+    ),
     0.4,
   ),
 ];
@@ -91,23 +103,39 @@ function mill(o: Mill) {
         0.5,
       );
     plates.push(plate('accent', 7), plate('base', 0));
-    if (i > 0 && i < 4) plates.push(lw(`M${L(-rx * 0.6, -ry * 0.5)}Q${L(0, -ry * 0.95)} ${L(rx * 0.6, -ry * 0.55)}`, 0.6));
+    if (i > 0 && i < 4)
+      plates.push(lw(`M${L(-rx * 0.6, -ry * 0.5)}Q${L(0, -ry * 0.95)} ${L(rx * 0.6, -ry * 0.55)}`, 0.6));
     if (i === o.n - 1) return;
     const hip: XY = [r1(cx - ry * 0.5 * s), r1(cy + ry * 0.5 * c)];
     if (hip[1] > -(o.legH + o.ry + 30)) {
       const kn: XY = [hip[0] + 12, r1(hip[1] * 0.5 - 4)];
-      legsN.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3), sub(ca('second', kn[0], kn[1], kn[0] - 4, -5.5, 5.3, 5.3), 0.45));
+      legsN.push(
+        ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3),
+        sub(ca('second', kn[0], kn[1], kn[0] - 4, -5.5, 5.3, 5.3), 0.45),
+      );
       if (i % 2 === 0) legsF.push(ca('second', hip[0] - 10, hip[1] - 2, hip[0] - 16, -5.5, 5.3, 5.3));
     } else {
       // Raised front segments hold their legs forward like grasping hooks.
       const kn: XY = [hip[0] + 16, hip[1] + 14];
-      legsN.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3), sub(ca('second', kn[0], kn[1], kn[0] + 12, kn[1] - 6, 5.3, 5.3), 0.45));
+      legsN.push(
+        ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3),
+        sub(ca('second', kn[0], kn[1], kn[0] + 12, kn[1] - 6, 5.3, 5.3), 0.45),
+      );
     }
     if (o.spines && i > 0 && i % 2 === 1) {
-      const p = L(-rx * 0.3, -ry * 0.75).split(' ').map(Number) as XY;
-      const q = L(-rx * 1.4, -ry * 0.8 - 56 * g).split(' ').map(Number) as XY;
-      const m = L(-rx * 0.6, -ry * 0.8 - 14 * g).split(' ').map(Number) as XY;
-      spines.push(lf('accent', p[0], p[1], q[0], q[1], 16, -4), sub(lf('extra', p[0], p[1], m[0], m[1], 13, -2), 0.4));
+      const p = L(-rx * 0.3, -ry * 0.75)
+        .split(' ')
+        .map(Number) as XY;
+      const q = L(-rx * 1.4, -ry * 0.8 - 66 * g)
+        .split(' ')
+        .map(Number) as XY;
+      const m = L(-rx * 0.6, -ry * 0.8 - 14 * g)
+        .split(' ')
+        .map(Number) as XY;
+      spines.push(
+        lf('accent', p[0], p[1], q[0], q[1], 16, -4),
+        sub(lf('extra', p[0], p[1], m[0], m[1], 13, -2), 0.4),
+      );
     }
   });
   const [lx, ly, , la] = pts[o.n - 1] as [number, number, number, number];
@@ -242,11 +270,11 @@ const voltmorass = mill({
   n: 8,
   step: 21,
   rx: 18,
-  ry: 29,
+  ry: 28,
   legH: 22,
-  t0: 0.3,
-  rear: 80,
-  curl: 70,
+  t0: 0.4,
+  rear: 88,
+  curl: 75,
   ant: 1.05,
   venom: true,
   spines: true,

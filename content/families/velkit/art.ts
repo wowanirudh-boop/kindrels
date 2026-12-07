@@ -32,6 +32,8 @@ interface Stalker {
   stripes: number;
   /** Shoulder hump (stage 3). */
   hump?: number;
+  /** A cub: round head, short muzzle, big round eyes, no brow. */
+  young?: boolean;
   k: number;
   dx?: number;
   eye: number;
@@ -45,6 +47,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) =>
 function stalker(o: Stalker) {
   const [bx, by, L, H, tilt] = o.b;
   const [hx, hy, hr] = o.h;
+  const y = !!o.young;
   const fx = bx + L * 0.58;
   const rx = bx - L * 0.6;
   const s = H / 30;
@@ -100,10 +103,15 @@ function stalker(o: Stalker) {
         'head',
         5,
         {},
-        el('base', hx, hy, hr * 1.06, hr * 0.78, 8),
+        el('base', hx, hy, hr * (y ? 0.98 : 1.06), hr * (y ? 0.9 : 0.78), y ? 0 : 8),
         sub(el('base', hx - hr * 0.2, hy + hr * 0.42, hr * 0.7, hr * 0.42, 8), 0.45),
-        ...muzzle('second', hx + hr * 0.96, hy + hr * 0.26, hr * 0.64, hr * 0.36, { nose: 'base', rot: 12 }),
-        sub(el('base', hx + hr * 0.18, hy - hr * 0.5, hr * 0.62, hr * 0.22, -6), 0.4),
+        ...(y
+          ? muzzle('second', hx + hr * 0.78, hy + hr * 0.34, hr * 0.46, hr * 0.32, { nose: 'base', rot: 6 })
+          : muzzle('second', hx + hr * 0.96, hy + hr * 0.26, hr * 0.64, hr * 0.36, {
+              nose: 'base',
+              rot: 12,
+            })),
+        ...(y ? [] : [sub(el('base', hx + hr * 0.18, hy - hr * 0.5, hr * 0.62, hr * 0.22, -6), 0.4)]),
       ),
       px(
         'fangs',
@@ -113,8 +121,8 @@ function stalker(o: Stalker) {
         ...claws(
           'second',
           [
-            [hx + hr * 1.12, hy + hr * 0.52],
-            [hx + hr * 0.78, hy + hr * 0.56],
+            [hx + hr * (y ? 0.98 : 1.12), hy + hr * (y ? 0.56 : 0.52)],
+            [hx + hr * (y ? 0.72 : 0.78), hy + hr * (y ? 0.6 : 0.56)],
           ],
           o.fang,
           96,
@@ -130,14 +138,14 @@ function stalker(o: Stalker) {
       ),
     ],
     eyes: {
-      style: 'keen',
+      style: y ? 'round' : 'keen',
       at: [
-        [hx + hr * 0.12, hy - hr * 0.14],
-        [hx + hr * 0.54, hy - hr * 0.1],
+        [hx + hr * (y ? 0.04 : 0.12), hy - hr * (y ? 0.08 : 0.14)],
+        [hx + hr * (y ? 0.5 : 0.54), hy - hr * (y ? 0.06 : 0.1)],
       ],
       size: o.eye,
       iris: 'extra',
-      tilt: 0.2,
+      tilt: y ? 0 : 0.2,
     },
     head: [hx, hy],
     mouth: [hx + hr * 1.3, hy + hr * 0.4],
@@ -153,14 +161,15 @@ function stalker(o: Stalker) {
 const velkit = stalker({
   id: 'velkit',
   cls: 's',
-  b: [-16, -70, 52, 30, -4],
-  h: [62, -110, 40],
-  fang: 13,
-  tail: 52,
+  b: [-12, -60, 46, 28, -4],
+  h: [56, -104, 46],
+  fang: 11,
+  young: true,
+  tail: 44,
   stripes: 3,
   k: 0.93,
   dx: 2,
-  eye: 24,
+  eye: 34,
   hook: 'a low striped-rump cub with a stiff straight tail and two small fangs',
 });
 

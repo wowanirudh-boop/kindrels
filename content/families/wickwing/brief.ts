@@ -15,7 +15,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds volcanic badlands', 'the hot updrafts over lava fields'],
   plan: 'drake',
-  motion: 'both stages crouch level, breathe with wings raised and swoop to attack; Wickblaze breathes slower',
+  motion:
+    'both stages crouch level, breathe with wings raised and swoop to attack; Wickblaze breathes slower',
   typeLogic:
     "Fire: its plumes hold heat like embers and glow at the tips (Wickblaze's tips burn). Air: it glides on four wings, riding the volcanic updrafts.",
   palette: { base: '#E0523A', second: '#F6D9B0', accent: '#FFB534', extra: '#3B2A30' },

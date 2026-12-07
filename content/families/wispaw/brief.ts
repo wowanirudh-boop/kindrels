@@ -15,7 +15,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds giant-tree forest canopy', 'mossy roots of the origin tree at dusk'],
   plan: 'climber',
-  motion: 'Wispaw sways on its long arms and pounces; Wispector hovers upright on legs that fade into mist and swoops',
+  motion:
+    'Wispaw sways on its long arms and pounces; Wispector hovers upright on legs that fade into mist and swoops',
   typeLogic:
     'Ghost: a creature named for the spirits of the dead, pale as mist, its tail fading into vapour and, when grown, glowing like a lantern carried at night.',
   palette: { base: '#A8B8D8', second: '#EEF0F8', accent: '#6C5A9E', extra: '#3E3C5C' },

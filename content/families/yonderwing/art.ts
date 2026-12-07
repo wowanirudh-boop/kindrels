@@ -40,7 +40,7 @@ const leg = (hip: [number, number], knee: [number, number], ankle: [number, numb
     knee,
     ankle,
     thigh: 20,
-    shin: 11,
+    shin: 13,
     fill: 'accent',
     foot: 'sole',
     footLen: 40,
@@ -51,6 +51,60 @@ const leg = (hip: [number, number], knee: [number, number], ankle: [number, numb
   sub(tuft('base', [hip[0] - 4, hip[1] - 8], [knee[0] - 4, knee[1] + 6], 3, 34), 0.45),
 ];
 
+type XY = [number, number];
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const P = (p: XY) => `${r1(p[0])} ${r1(p[1])}`;
+
+/**
+ * A wing spread high: the arm from shoulder `s` to the wing bend `w` (two clawed fingers there),
+ * `n` primaries fanning from the bend between angles a0 and a1 with storm-navy tips, and the
+ * secondaries' trailing edge sweeping back to `e`.
+ */
+function spread(s: XY, w: XY, a0: number, a1: number, n: number, len: number, e: XY, near: boolean): Prim[] {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const pBase: XY = [w[0] + Math.cos(rad(a0)) * len * 0.42, w[1] + Math.sin(rad(a0)) * len * 0.42];
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0 : i / (n - 1);
+    const a = rad(a0 + (a1 - a0) * t);
+    const l = len * (1 - 0.3 * t);
+    const tip: XY = [w[0] + Math.cos(a) * l, w[1] + Math.sin(a) * l];
+    out.push(sub(lf('base', r1(w[0]), r1(w[1]), r1(tip[0]), r1(tip[1]), 20, 2), 0.45));
+    if (near) {
+      const m: XY = [w[0] + Math.cos(a) * l * 0.74, w[1] + Math.sin(a) * l * 0.74];
+      out.push(sub(lf('extra', r1(m[0]), r1(m[1]), r1(tip[0]), r1(tip[1]), 15, 1), 0.4));
+    }
+  }
+  const mid: XY = [(s[0] + w[0]) / 2 + 8, (s[1] + w[1]) / 2 - 4];
+  out.unshift(
+    pa(
+      'base',
+      `M${P(s)}Q${P(mid)} ${P(w)}L${P(pBase)}Q${P([(pBase[0] + e[0]) / 2, (pBase[1] + e[1]) / 2 + 14])} ${P(e)}Q${P([(e[0] + s[0]) / 2, e[1] + 6])} ${P(s)}Z`,
+    ),
+  );
+  if (near) {
+    out.push(
+      lw(
+        `M${P([w[0] + (s[0] - w[0]) * 0.2, w[1] + (s[1] - w[1]) * 0.2])}L${P([(pBase[0] + e[0]) / 2, (pBase[1] + e[1]) / 2 + 6])}`,
+        0.6,
+      ),
+    );
+    out.push(
+      ...claws(
+        'accent',
+        [
+          [r1(w[0] + 2), r1(w[1] - 2)],
+          [r1(w[0] + 8), r1(w[1] + 2)],
+        ],
+        14,
+        -30,
+        0.35,
+      ),
+    );
+  }
+  return out;
+}
+
 const yonderwing = form({
   id: 'yonderwing',
   family,
@@ -60,14 +114,8 @@ const yonderwing = form({
   palette,
   surface: 'fur',
   pieces: [
-    // The far wing, raised behind the body.
-    pc(
-      'wingF',
-      'wingF',
-      1,
-      pa('base', 'M6 -150Q-6 -206 -26 -236Q-50 -206 -76 -176Q-52 -168 -30 -146Z'),
-      lw('M-24 -226L-40 -184', 0.6),
-    ),
+    // The far wing, raised high behind the head.
+    pc('wingF', 'wingF', 1, ...spread([30, -146], [70, -210], 286, 336, 4, 84, [74, -152], false)),
     px(
       'tail',
       'tail1',
@@ -97,34 +145,14 @@ const yonderwing = form({
       'wingN',
       5,
       { role: 'feature' },
-      // Arm up to the wing bend, the hand sweeping back, primaries trailing down.
-      pa(
-        'base',
-        'M30 -150Q22 -196 -4 -222Q-60 -210 -116 -168Q-100 -156 -84 -160Q-80 -142 -60 -140Q-52 -124 -30 -126Q2 -128 30 -150Z',
-      ),
-      ...feathers('base', [-20, -186], 170, 140, 3, 70, 20, { shrink: 0.3 }),
-      sub(pa('extra', 'M-80 -188Q-100 -178 -116 -168Q-100 -156 -84 -160Q-82 -174 -80 -188Z'), 0.4),
-      sub(pa('base', 'M28 -150Q20 -190 -2 -212Q-30 -196 -40 -168Q-8 -176 28 -150Z'), 0.45),
-      lw('M-30 -186L-70 -146', 0.6),
-      lw('M-14 -178L-40 -130', 0.6),
-      ...claws(
-        'accent',
-        [
-          [-2, -220],
-          [-10, -216],
-        ],
-        14,
-        -40,
-        0.35,
-      ),
+      ...spread([12, -132], [-38, -202], 168, 238, 5, 98, [-58, -112], true),
     ),
     px(
       'crest',
       'crest',
       6,
       { role: 'feature' },
-      ...feathers('base', [54, -204], 196, 236, 4, 76, 18, { shrink: 0.4, bend: -8 }),
-      ...feathers('second', [56, -206], 204, 228, 2, 50, 12, { shrink: 0.2, bend: -6 }),
+      ...feathers('second', [56, -204], 184, 210, 3, 96, 18, { shrink: 0.3, bend: -8 }),
     ),
     px(
       'head',
@@ -142,7 +170,7 @@ const yonderwing = form({
       { surface: 'glossy' },
       pa('accent', 'M86 -200Q112 -204 118 -182Q120 -166 108 -160Q110 -172 100 -176Q92 -172 86 -170Z'),
       lw('M88 -182Q100 -182 108 -176', 0.7),
-      sub(el('accent', 90, -196, 8, 6), 0.4),
+      sub(el('accent', 90, -196, 8, 6.5), 0.4),
     ),
   ],
   eyes: {
@@ -151,14 +179,14 @@ const yonderwing = form({
       [66, -192],
       [84, -194],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
   head: [66, -186],
   mouth: [112, -170],
   center: [6, -104],
-  k: 0.96,
-  dx: 2,
+  k: 0.82,
+  dx: 4,
   dy: -2,
   motion: motion('bob', 'swoop', 0.3, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],

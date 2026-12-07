@@ -132,7 +132,10 @@ function drake(o: Drake) {
       const e: XY = [r1(w[0] + Math.cos(a) * len), r1(w[1] + Math.sin(a) * len)];
       out.push(sub(lf('base', w[0], w[1], e[0], e[1], 17, 3), 0.45));
       if (tips) {
-        const m: XY = [r1(w[0] + Math.cos(a) * len * (fl ? 0.62 : 0.72)), r1(w[1] + Math.sin(a) * len * (fl ? 0.62 : 0.72))];
+        const m: XY = [
+          r1(w[0] + Math.cos(a) * len * (fl ? 0.62 : 0.72)),
+          r1(w[1] + Math.sin(a) * len * (fl ? 0.62 : 0.72)),
+        ];
         const e2: XY = fl ? [r1(e[0] + Math.cos(a) * 14), r1(e[1] + Math.sin(a) * 14)] : e;
         out.push(sub(lf('accent', m[0], m[1], e2[0], e2[1], 14, fl ? 6 : 1), 0.4));
       }
@@ -178,7 +181,17 @@ function drake(o: Drake) {
         'tail1',
         2,
         { role: 'feature' },
-        ...vane([tx + 40, ty - 2], [tx + 8, ty - 22], [tx - 30, ty + 2], [tx + 8, ty + 22], 3, 12, fl, true, false),
+        ...vane(
+          [tx + 40, ty - 2],
+          [tx + 8, ty - 22],
+          [tx - 30, ty + 2],
+          [tx + 8, ty + 22],
+          3,
+          12,
+          fl,
+          true,
+          false,
+        ),
         ca('base', bx - brx * 0.7, by - 2, tx + 10, ty, bry * 0.6, 10),
       ),
       px(
@@ -186,7 +199,17 @@ function drake(o: Drake) {
         'legBN',
         3,
         { role: 'feature' },
-        ...vane(add(shin, 4, 8), add(shin, 2, -20), add(shin, -50, -10), add(shin, -12, 22), 3, 12, fl, true, false),
+        ...vane(
+          add(shin, 4, 8),
+          add(shin, 2, -20),
+          add(shin, -50, -10),
+          add(shin, -12, 22),
+          3,
+          12,
+          fl,
+          true,
+          false,
+        ),
       ),
       px(
         'body',
@@ -215,7 +238,10 @@ function drake(o: Drake) {
         sub(el('extra', sx + hr * 0.45, hy + hr * 0.5, hr * 0.85, 6.5, 8), 0.45),
         ...teeth,
         sub(el('extra', sx + hr * 1.45, hy + hr * 0.02, 6.5, 6.2), 0.4),
-        lw(`M${r1(hx - hr * 0.2)} ${r1(hy - hr * 0.58)}Q${r1(hx + hr * 0.5)} ${r1(hy - hr * 0.72)} ${r1(sx + hr * 0.4)} ${r1(hy - hr * 0.2)}`, 0.7),
+        lw(
+          `M${r1(hx - hr * 0.2)} ${r1(hy - hr * 0.58)}Q${r1(hx + hr * 0.5)} ${r1(hy - hr * 0.72)} ${r1(sx + hr * 0.4)} ${r1(hy - hr * 0.2)}`,
+          0.7,
+        ),
         // Swept head plumes; on Wickblaze a flame crest.
         ...(fl
           ? [
@@ -223,7 +249,12 @@ function drake(o: Drake) {
               sub(lf('base', hx, hy - hr * 0.6, hx - hr * 1.6, hy - hr * 2.4, 16, -6), 0.45),
               sub(lf('accent', hx - hr * 1.5, hy - hr * 1.25, hx - hr * 2.6, hy - hr * 1.95, 14, -4), 0.4),
             ]
-          : [sub(tuft('base', [hx - hr * 0.5, hy - hr * 0.5], [hx - hr * 1.7, hy - hr * 0.9], 3, hr * 0.8), 0.45)]),
+          : [
+              sub(
+                tuft('base', [hx - hr * 0.5, hy - hr * 0.5], [hx - hr * 1.7, hy - hr * 0.9], 3, hr * 0.8),
+                0.45,
+              ),
+            ]),
       ),
       px(
         'wing',

@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'the abdomen ends in a round, ribbed sand-clay lid dappled with pebbles, the plug of its burrow',
   anchors: [
-    'stout oxblood plum body on eight thick, jointed legs with dark tarsal hooks',
+    'stout oxblood plum body on eight tapering, jointed legs with bristle tufts with dark tarsal hooks',
     'bulbous jaws with a black fang and pale rake spines',
     'amber eyes on a raised eye mound',
   ],
@@ -42,7 +42,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'dark'],
       change:
-        'base: a stout spider, round ribbed abdomen ending in a sand-clay lid, bulbous jaws with a fang and rake spines, eight thick jointed legs',
+        'base: a stout spider, plump ribbed abdomen ending in a round flat sand-clay lid, bulbous jaws with a fang and rake spines, eight thick jointed legs',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'dark'],
       change:
-        'grows big and heavy; the abdomen is now armoured in overlapping sand-clay stone plates that lead back to a broader lid',
+        'grows big and heavy and rears its front up, front legs raised and larger fangs bared; the abdomen is now armoured in overlapping sand-clay stone plates that lead back to a broader lid',
       anatomy: ['legs', 'jaws', 'shell'],
       branchNote:
         'Suggested condition: level up while dug in (holding a burrow move) in the red-rock desert.',

@@ -70,7 +70,7 @@ function spider(s: Spider): ArtPiece[] {
   const fy = cy + Math.sin(rad) * crx * 0.92 + cry * 0.35;
   const L = s.legs as XY[][];
   return [
-    pc('legsF', 'legBF', 1, ...s.far.flatMap((p) => leg(p, s.t * 0.7, 'extra', false))),
+    pc('legsF', 'legBF', 1, ...s.far.flatMap((p) => leg(p, s.t * 0.62, 'base', false))),
     px(
       'abdomen',
       'body',
@@ -80,22 +80,41 @@ function spider(s: Spider): ArtPiece[] {
       ...(s.plates
         ? scaleRows('second', ax + arx * 0.05, ay - ary * 0.1, arx * 0.84, ary * 0.8, 4, 24, { rim: 5 })
         : [
-            lw(`M${r(ax + arx * 0.6)} ${r(ay - ary * 0.75)}Q${r(ax)} ${r(ay - ary * 0.55)} ${r(ax - arx * 0.75)} ${r(ay - ary * 0.35)}`, 0.7),
-            lw(`M${r(ax + arx * 0.75)} ${r(ay - ary * 0.2)}Q${r(ax)} ${r(ay)} ${r(ax - arx * 0.8)} ${r(ay + ary * 0.15)}`, 0.7),
+            lw(
+              `M${r(ax + arx * 0.6)} ${r(ay - ary * 0.75)}Q${r(ax)} ${r(ay - ary * 0.55)} ${r(ax - arx * 0.75)} ${r(ay - ary * 0.35)}`,
+              0.7,
+            ),
+            lw(
+              `M${r(ax + arx * 0.75)} ${r(ay - ary * 0.2)}Q${r(ax)} ${r(ay)} ${r(ax - arx * 0.8)} ${r(ay + ary * 0.15)}`,
+              0.7,
+            ),
           ]),
     ),
     px(
       'disc',
       'tail1',
       3,
-      { surface: 'stone', role: 'hook', marking: { kind: 'dapples', fill: 'base', n: 4, size: 0.16, seed: 5 } },
+      {
+        surface: 'stone',
+        role: 'hook',
+        marking: { kind: 'dapples', fill: 'base', n: 4, size: 0.16, seed: 5 },
+      },
       el('second', dx, dy, drx, dry, da),
       sub(el('second', dx - drx * 0.15, dy, drx * 0.55, dry * 0.62, da), 0.45),
       ...[-0.75, -0.3, 0.3, 0.75].map((v) =>
-        lw(`M${r(dx - drx * 0.1)} ${r(dy + dry * v * 0.5)}L${r(dx - drx * 0.3)} ${r(dy + dry * v * 0.95)}`, 0.6),
+        lw(
+          `M${r(dx - drx * 0.1)} ${r(dy + dry * v * 0.5)}L${r(dx - drx * 0.3)} ${r(dy + dry * v * 0.95)}`,
+          0.6,
+        ),
       ),
     ),
-    pc('legsB', 'legBN', 4, ...[L[1], L[2], L[3]].flatMap((p) => leg(p ?? [], s.t, 'base')), hairs(L[3] ?? [], s.t)),
+    pc(
+      'legsB',
+      'legBN',
+      4,
+      ...[L[1], L[2], L[3]].flatMap((p) => leg(p ?? [], s.t, 'base')),
+      hairs(L[3] ?? [], s.t),
+    ),
     px(
       'head',
       'head',
@@ -103,7 +122,10 @@ function spider(s: Spider): ArtPiece[] {
       shell,
       el('base', cx, cy, crx, cry, ca0),
       sub(el('base', cx + crx * 0.15, cy - cry * 0.8, crx * 0.4, cry * 0.42, ca0), 0.5),
-      lw(`M${r(cx - crx * 0.7)} ${r(cy)}Q${r(cx - crx * 0.1)} ${r(cy - cry * 0.4)} ${r(cx + crx * 0.4)} ${r(cy - cry * 0.15)}`, 0.7),
+      lw(
+        `M${r(cx - crx * 0.7)} ${r(cy)}Q${r(cx - crx * 0.1)} ${r(cy - cry * 0.4)} ${r(cx + crx * 0.4)} ${r(cy - cry * 0.15)}`,
+        0.7,
+      ),
     ),
     pc('legsN', 'legFN', 6, ...leg(L[0] ?? [], s.t, 'base'), hairs(L[0] ?? [], s.t)),
     px(
@@ -135,17 +157,17 @@ const voidhatch = form({
   palette,
   surface: 'chitin',
   pieces: spider({
-    abd: [-40, -86, 50, 46, -14],
-    disc: [-86, -100, 16, 40, -14],
+    abd: [-40, -92, 50, 46, -14],
+    disc: [-86, -106, 16, 40, -14],
     ceph: [28, -62, 38, 26, -6],
     t: 12,
     fang: 22,
     legs: [
       [
-        [46, -56],
-        [80, -112],
-        [104, -64],
-        [112, -8],
+        [50, -48],
+        [92, -100],
+        [108, -56],
+        [110, -8],
       ],
       [
         [32, -50],
@@ -228,10 +250,10 @@ const voidwarden = form({
     plates: true,
     legs: [
       [
-        [50, -110],
-        [84, -180],
-        [124, -172],
-        [140, -134],
+        [64, -100],
+        [96, -176],
+        [132, -166],
+        [144, -128],
       ],
       [
         [38, -90],
@@ -254,10 +276,10 @@ const voidwarden = form({
     ],
     far: [
       [
-        [42, -112],
-        [66, -190],
-        [108, -194],
-        [128, -164],
+        [52, -110],
+        [74, -190],
+        [114, -192],
+        [132, -160],
       ],
       [
         [28, -98],
@@ -285,7 +307,7 @@ const voidwarden = form({
       [30, -128],
       [50, -136],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
   head: [32, -96],

@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'wings split day and night: a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon',
   anchors: [
-    'furry moon-white body and head with gold bands on the abdomen',
+    'plump, furry moon-white body and fluffy head with segment seams on the abdomen',
     'gold feathery antennae',
     'large dark compound eyes',
   ],
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'base: a small furry moth with a fluffy head, gold feathery antennae, a pale sun-spotted forewing over a dark moon-spotted hindwing, thin dark legs',
+        'base: a small, fluffy young moth with a plump furry body and a big fluffy head, gold feathery antennae, short rounded wings folded partly back (a pale sun-spotted forewing over a dark moon-spotted hindwing), thin dark legs',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'wings grow large and tall; the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
+        'spreads broad wings fully open on both sides, the hindwings drawn out into long tails; the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
       anatomy: ['wings', 'floating', 'legs'],
       branchNote: 'Suggested condition: level up during a full moon night on the glacier.',
     },
@@ -62,7 +62,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple poison moth with big compound eyes and fuzzy body scales; a fluffy white ice moth with frosted wings; a vivid patterned butterfly with regional wing patterns.',
     'The sun and moon are wing eye-spots, never stickers or a face on the wings.',
   ],
-  nameNotes: 'Wyn (an old letter-name, a soft night sound) + mote; wyn + eclipse. Both share the Wyn- prefix.',
+  nameNotes:
+    'Wyn (an old letter-name, a soft night sound) + mote; wyn + eclipse. Both share the Wyn- prefix.',
   alternates: ['Duskmoth', 'Halfmoon', 'Eclipsette'],
   lore: 'On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
 };

@@ -61,7 +61,8 @@ export const brief: FamilyBrief = {
     'Not a boulder or a ball with a face: plate seams, many jointed legs, antennae and tail prongs stay visible.',
     'Archetypes avoided: a rock boulder with arms; a steel-armoured bug that rolls into a spiky wheel; a spiked iron shell creature with a single eye.',
   ],
-  nameNotes: 'Vana (vanadium, an iron alloy metal) + roll; Van + bastion (shortened to three syllables). Shared Van- prefix.',
+  nameNotes:
+    'Vana (vanadium, an iron alloy metal) + roll; Van + bastion (shortened to three syllables). Shared Van- prefix.',
   alternates: ['Ironroll', 'Platepill'],
   lore: 'Climbers on the fossil cliffs check every round stone before they grab it; some of them have legs.',
 };

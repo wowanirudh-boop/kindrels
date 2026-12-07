@@ -18,7 +18,7 @@ export const brief: FamilyBrief = {
   motion: 'a slow sway of the long neck; strike attack, bringing the haloed head down',
   typeLogic:
     'Light: the antler-halo glows pale and the hide is banded in dawn gold. Normal: the plain, original grazer from which every Kindrel descends, with no element beyond the dawn.',
-  palette: { base: '#E8D9A8', second: '#D9967C', accent: '#EFA93A', extra: '#FFF8DC' },
+  palette: { base: '#E8D9A8', second: '#EEBFAA', accent: '#EFA93A', extra: '#FFF8DC' },
   typeCueSlot: 'extra',
   shapeCues: {
     light:
@@ -27,9 +27,9 @@ export const brief: FamilyBrief = {
   },
   hook: 'a halo of pale living antler, grown from the skull, ringing the small head',
   anchors: [
-    'ivory hide with a warm dawn-rose underside',
+    'ivory hide with a pale dawn-rose chest, throat and belly',
     'dawn-gold bands across the back and tail',
-    'column legs with rose toe pads and toenails',
+    'thick elephantine legs with deep haunches and rose toe pads',
     'a heavy tapering tail',
   ],
   eyes: 'gentle, half-lidded and ancient; gold irises',

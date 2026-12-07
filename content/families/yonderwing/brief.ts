@@ -32,7 +32,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'sky-teal plumage with a cloud-white face and breast',
     'horn-gold hooked beak, shanks and wing-bend claws',
-    'a crest of long swept plumes',
+    'a swept-back crest of long cloud-white plumes',
     'storm-navy bands on the streamer tips and primaries',
   ],
   eyes: 'stern, lidded eyes with horn-gold irises: old, calm and watchful',
@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air'],
       change:
-        'single legendary form: tail streamers (hook), a raised wing with two clawed fingers at the bend, a crest of swept plumes, a hooked beak',
+        'single legendary form: both wings spread wide and high (two clawed fingers at each near wing bend), tail streamers sweeping behind (hook), a swept-back crest of cloud-white plumes, a hooked beak',
       anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
     },
   ],

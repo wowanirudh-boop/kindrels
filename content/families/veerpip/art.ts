@@ -13,6 +13,7 @@ import {
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -26,25 +27,42 @@ const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
 const lerp = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /**
- * A membrane wing: the arm (shoulder to wrist) and the long fourth finger (wrist to tip) as bones
- * on the leading edge, the membrane bowing in from the tip to the hip, finger claws at the wrist
- * and fibre lines on the near wing.
+ * A membrane wing: the arm (shoulder to wrist) and the long fourth finger (wrist to tip, bowed by
+ * `bend` across its length) form a curved leading edge; the membrane runs back from the tip to the
+ * hip in three scallops (`bow` sets their depth), with finger claws at the wrist and fibre struts.
  */
-function wing(s: XY, w: XY, t: XY, h: XY, bow: number, arm: number, near = true) {
-  const m1 = lerp(t, h, 0.35);
-  const m2 = lerp(t, h, 0.72);
+function wing(s: XY, w: XY, t: XY, h: XY, bow: number, arm: number, near = true, bend = 0) {
+  const len = Math.hypot(t[0] - w[0], t[1] - w[1]);
+  const mid: XY = [
+    (w[0] + t[0]) / 2 + ((t[1] - w[1]) / len) * bend * len,
+    (w[1] + t[1]) / 2 - ((t[0] - w[0]) / len) * bend * len,
+  ];
+  const ctrl: XY = [2 * mid[0] - (w[0] + t[0]) / 2, 2 * mid[1] - (w[1] + t[1]) / 2];
+  const m1 = lerp(t, h, 0.36);
+  const m2 = lerp(t, h, 0.7);
   const c = lerp(s, w, 0.6);
   const pull = (p: XY): XY => [p[0] + (c[0] - p[0]) * bow, p[1] + (c[1] - p[1]) * bow];
   const out = [
     pa(
       'second',
-      `M${P(s)}L${P(w)}L${P(t)}Q${P(pull(lerp(t, m1, 0.5)))} ${P(m1)}Q${P(pull(lerp(m1, m2, 0.5)))} ${P(m2)}Q${P(pull(lerp(m2, h, 0.5)))} ${P(h)}Z`,
+      `M${P(s)}L${P(w)}Q${P(ctrl)} ${P(t)}Q${P(pull(lerp(t, m1, 0.5)))} ${P(m1)}Q${P(pull(lerp(m1, m2, 0.5)))} ${P(m2)}Q${P(pull(lerp(m2, h, 0.5)))} ${P(h)}Z`,
     ),
     ca('base', s[0], s[1], w[0], w[1], arm, arm * 0.75),
-    sub(ca('base', w[0], w[1], t[0], t[1], arm * 0.62, 6.5), 0.45),
+    sub(
+      pa(
+        'base',
+        tube([
+          [...w, arm * 0.6],
+          [...mid, arm * 0.46],
+          [...t, 6.5],
+        ]),
+      ),
+      0.45,
+    ),
   ];
   if (near) {
-    out.push(lw(`M${P(w)}L${P(lerp(m1, w, 0.12))}`, 0.6), lw(`M${P(w)}L${P(lerp(m2, w, 0.15))}`, 0.6));
+    out.push(lw(`M${P(w)}Q${P(lerp(mid, m1, 0.4))} ${P(lerp(m1, w, 0.06))}`, 0.6));
+    out.push(lw(`M${P(w)}L${P(lerp(m2, w, 0.08))}`, 0.6));
     out.push(...claws('extra', [w], 13, w[0] > s[0] ? -20 : -160, w[0] > s[0] ? 0.3 : -0.3));
   }
   return out;
@@ -197,7 +215,7 @@ const veercrag = form({
       'wingF',
       1,
       fur,
-      ...wing([-18, -112], [-30, -172], [-112, -222], [-70, -96], 0.14, 11, false),
+      ...wing([-18, -112], [-30, -172], [-112, -222], [-70, -96], 0.26, 11, false, 0.1),
     ),
     pc(
       'legs',
@@ -237,7 +255,7 @@ const veercrag = form({
       'wingN',
       4,
       { ...fur, role: 'feature' },
-      ...wing([4, -118], [8, -182], [-70, -240], [-44, -92], 0.16, 12),
+      ...wing([4, -118], [8, -182], [-70, -240], [-44, -92], 0.28, 12, true, 0.1),
     ),
     pc('neck', 'head', 5, ca('base', 14, -122, 42, -144, 19, 15)),
     px(
@@ -283,7 +301,7 @@ const veerspire = form({
       'wingF',
       1,
       fur,
-      ...wing([-14, -122], [-38, -182], [-124, -210], [-70, -102], 0.14, 13, false),
+      ...wing([-14, -122], [-34, -184], [-122, -214], [-72, -102], 0.26, 12, false, 0.1),
     ),
     pc(
       'legs',
@@ -323,7 +341,7 @@ const veerspire = form({
       'wingN',
       4,
       { ...fur, role: 'feature' },
-      ...wing([4, -112], [-26, -66], [-124, -44], [-76, -108], 0.08, 14),
+      ...wing([6, -114], [-30, -146], [-130, -140], [-62, -96], 0.24, 11, true, 0.1),
     ),
     pc('neck', 'head', 5, ca('base', 14, -122, 50, -150, 22, 17)),
     px(
