@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('shagling'),
-  version: 3,
+  version: 4,
   concept: 'A shaggy pack-yak whose back wool sets into slate ledges, one more terrace each stage.',
   inspiration: [
     'high-mountain yak and its long wool fringe',
@@ -11,15 +11,19 @@ export const brief: FamilyBrief = {
   ],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['terraced valleys', 'the high pass'],
-  plan: 'quadruped',
+  plan: 'ungulate',
   motion: 'breathe idle with a slow wool sway; lunge attack (Tierback slams)',
   typeLogic:
     'Normal: a plain, sturdy herd animal. Rock arrives when the wool has packed into stone, so the stone ledges carry the Rock cue.',
-  palette: { base: '#D9A464', second: '#F6E7C8', accent: '#5D7697', extra: '#5A3E2E' },
+  palette: { base: '#E8DBC0', second: '#4A3F3C', accent: '#5D7697', extra: '#C99A52' },
   typeCueSlot: 'accent',
   shapeCues: { normal: 'plain rounded wool mass, soft wedges', rock: 'flat-topped angular slate ledges' },
   hook: 'a stepped slate ridge growing out of the wool, one more step each stage',
-  anchors: ['scalloped wool fringe', 'cream muzzle with a smile line', 'dark hooves'],
+  anchors: [
+    'scalloped oat-wool fringe',
+    'charcoal face with a pale muzzle and a smile line',
+    'slender charcoal legs on cloven hooves',
+  ],
   eyes: 'sleepy (heavy-lidded, calm), two, set back from the muzzle; a small smile line under the muzzle',
   stages: [
     {

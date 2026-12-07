@@ -41,7 +41,7 @@ describe('ids', () => {
 describe('art contract', () => {
   it('has the agreed closed sets', () => {
     expect(SIZE_CLASSES).toEqual(['xs', 's', 'm', 'l', 'xl', 'colossal']);
-    expect(BODY_PLAN_IDS).toHaveLength(14);
+    expect(BODY_PLAN_IDS).toHaveLength(32);
     expect(unique(BODY_PLAN_IDS) && unique(BONE_IDS) && unique(ANATOMY_TAGS)).toBe(true);
   });
 });

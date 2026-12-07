@@ -1,0 +1,401 @@
+/**
+ * The battle HUD, in DOM over the canvas (ui-ux §3.9): plates, trainer strips, the log ticker
+ * and the command panel's frame, positioned from the battle layout in dp.
+ *
+ * Plates have a fixed height whatever they hold. Their rows: name, level, type chips and status;
+ * the HP bar (numbers on the player's side only); the stamina bar; and a badge row (stat stages,
+ * volatile statuses, the expertise bonus) that shows at most `MAX_BADGES` and then "+N".
+ * Focusing or tapping a plate opens a details sheet that lists everything.
+ */
+import type { SideId, SlotRef, StageStat } from '../../contracts/battle';
+import type { MoveId } from '../../contracts/ids';
+import { bar, pips, stageBadge, statusChip } from '../ui/kit/display';
+import { h } from '../ui/kit/dom';
+import { focusable } from '../ui/kit/focusDom';
+import type { Kit } from '../ui/kit/kit';
+import { infoSheet } from '../ui/kit/overlays';
+import { t } from '../ui/strings';
+import { typeChip } from '../ui/types/chip';
+import type { BattleLayout, Rect } from './layout';
+import type { DisplayState, SideDisplay, SlotDisplay } from './state';
+import { bt } from './strings';
+import { ensureBattleStyles } from './styles';
+
+/** Badges shown on a plate before "+N" (ui-ux §3.4). */
+export const MAX_BADGES = 4;
+
+const STAGE_ORDER: StageStat[] = ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion'];
+
+/** One badge: its element and the full text for the details sheet. */
+interface Badge {
+  el: HTMLElement;
+  text: string;
+}
+
+function volatileBadge(text: string, kind: string): HTMLElement {
+  return h('span', { class: `kr-chip kb-badge kb-badge--${kind}` }, text);
+}
+
+/** The badges of a slot, in order: stages, volatile statuses, windup, expertise. */
+export function badgesOf(d: SlotDisplay): Badge[] {
+  const out: Badge[] = [];
+  for (const stat of STAGE_ORDER) {
+    const n = d.stages[stat] ?? 0;
+    if (n === 0) continue;
+    const el = stageBadge(stat, n);
+    out.push({ el, text: el.getAttribute('aria-label') ?? '' });
+  }
+  for (const v of d.volatiles) {
+    if (v === 'flinch') continue;
+    const text = v === 'windup' ? bt('plate.windup') : bt(`volatile.${v}`);
+    out.push({ el: volatileBadge(text, v), text });
+  }
+  if (d.expertise && d.expertise > 0) {
+    const text = bt('plate.expertise', {
+      sign: '+',
+      n: Math.round(d.expertise * 100),
+      types: d.expertiseTypes.map((ty) => t(`type.${ty}`)).join('/'),
+    });
+    out.push({ el: h('span', { class: 'kr-chip kr-expertise kb-badge' }, text), text });
+  }
+  return out;
+}
+
+/** Renders a plate's content. Exported for the tests. */
+export function plateContent(d: SlotDisplay, own: boolean, ghostCost: number | null): HTMLElement[] {
+  const head = h(
+    'div',
+    { class: 'kb-plate__head' },
+    h('span', { class: 'kb-plate__name' }, d.name),
+    h('span', { class: 'kb-plate__lv' }, bt('plate.level', { level: d.level })),
+    h('span', { class: 'kb-plate__types' }, ...d.types.map((ty) => typeChip(ty))),
+    d.status ? statusChip(d.status) : null,
+  );
+  const hp = bar({ kind: 'hp', value: Math.max(0, d.hp), max: d.maxHp, numbers: own });
+  if (!own) hp.setAttribute('aria-label', bt('plate.foeHp'));
+  const ghost = ghostCost !== null ? Math.max(0, d.stamina - ghostCost) : undefined;
+  const stamina = bar({
+    kind: 'stamina',
+    value: d.stamina,
+    max: d.staminaMax,
+    ...(ghost !== undefined ? { ghost } : {}),
+  });
+  stamina.classList.add('kb-plate__stamina');
+  if (!own) stamina.removeAttribute('aria-valuenow');
+  const badges = badgesOf(d);
+  const shown = badges.length > MAX_BADGES ? badges.slice(0, MAX_BADGES) : badges;
+  const more = badges.length - shown.length;
+  const row = h(
+    'div',
+    { class: 'kb-plate__badges' },
+    ...shown.map((b) => b.el),
+    more > 0 ? h('span', { class: 'kr-chip kb-badge kb-badge--more' }, bt('plate.more', { n: more })) : null,
+  );
+  return [head, hp, stamina, row];
+}
+
+export interface HudHandlers {
+  /** A plate or sprite was picked while targeting; returns true if it was a valid target. */
+  pickTarget(ref: SlotRef): boolean;
+  moveName(id: MoveId): string;
+}
+
+const css = (r: Rect): Partial<Record<string, string>> => ({
+  left: `calc(var(--kr-dp) * ${r.x})`,
+  top: `calc(var(--kr-dp) * ${r.y})`,
+  width: `calc(var(--kr-dp) * ${r.w})`,
+  height: `calc(var(--kr-dp) * ${r.h})`,
+});
+
+export class BattleHud {
+  /** The layer over the safe area; everything is positioned in it. */
+  readonly frame: HTMLElement;
+  readonly panel: HTMLElement;
+  readonly commands: HTMLElement;
+  readonly ticker: HTMLElement;
+  private readonly tickerText: HTMLElement;
+  private readonly logButton: HTMLButtonElement;
+  readonly playerStrip: HTMLElement;
+  readonly foeStrip: HTMLElement;
+  private plates: HTMLElement[][] = [[], []];
+  private targets: HTMLElement[][] = [[], []];
+  private readonly log: { turn: number; lines: string[] }[] = [];
+  private ghost: { side: SideId; slot: number; cost: number } | null = null;
+  private state: DisplayState | null = null;
+  private targeting: SlotRef[] = [];
+  /** Whether the foe has a trainer (the foe strip shows its party). */
+  trainerBattle = true;
+
+  constructor(
+    private readonly kit: Kit,
+    private readonly handlers: HudHandlers,
+  ) {
+    ensureBattleStyles(kit.root.ownerDocument);
+    this.frame = h('div', { class: 'kb-frame' });
+    this.tickerText = h('span', { class: 'kb-ticker__text', 'aria-live': 'polite', role: 'log' });
+    this.logButton = focusable(
+      h('button', { type: 'button', class: 'kb-ticker__log', onclick: () => this.openLog() }, bt('log.open')),
+    );
+    this.ticker = h('div', { class: 'kb-ticker' }, this.tickerText, this.logButton);
+    this.playerStrip = h('div', { class: 'kb-strip kb-strip--player', 'aria-label': bt('strip.you') });
+    this.foeStrip = h('div', { class: 'kb-strip kb-strip--foe', 'aria-label': bt('strip.foe') });
+    this.commands = h('div', { class: 'kb-commands' });
+    this.panel = h('div', { class: 'kb-panel' });
+    this.frame.append(this.panel, this.ticker, this.playerStrip, this.commands, this.foeStrip);
+    kit.root.append(this.frame);
+  }
+
+  setLayout(l: BattleLayout): void {
+    const v = this.kit.viewport.get();
+    Object.assign(this.frame.style, {
+      left: `${v.safe.left}px`,
+      top: `${v.safe.top}px`,
+      width: `${l.w * v.k}px`,
+      height: `${l.h * v.k}px`,
+    });
+    this.frame.dataset.layout = l.cls;
+    this.frame.dataset.format = l.format;
+    this.frame.classList.toggle('kb-frame--compact', l.compact);
+    const place = (el: HTMLElement, r: Rect) => {
+      for (const [k, val] of Object.entries(css(r))) el.style.setProperty(k, val as string);
+    };
+    place(this.panel, l.panel);
+    place(this.ticker, l.ticker);
+    place(this.playerStrip, l.playerStrip);
+    place(this.commands, l.commands);
+    place(this.foeStrip, l.foeStrip);
+    for (const p of this.plates.flat()) p.remove();
+    for (const p of this.targets.flat()) p.remove();
+    this.plates = [[], []];
+    this.targets = [[], []];
+    for (const side of [0, 1] as const) {
+      const rects = side === 0 ? l.plates.player : l.plates.foe;
+      const boxes = side === 0 ? l.stages.player : l.stages.foe;
+      rects.forEach((r, slot) => {
+        const el = focusable(
+          h('div', {
+            class: `kb-plate kb-plate--${side === 0 ? 'player' : 'foe'}`,
+            role: 'group',
+            dataset: { side: String(side), slot: String(slot) },
+            onclick: () => this.plateActivated(side, slot),
+          }),
+          { activate: () => this.plateActivated(side, slot) },
+        );
+        place(el, r);
+        this.frame.append(el);
+        (this.plates[side] as HTMLElement[])[slot] = el;
+      });
+      boxes.forEach((b, slot) => {
+        const el = h('button', {
+          type: 'button',
+          class: 'kb-target',
+          dataset: { side: String(side), slot: String(slot) },
+          onclick: () => this.handlers.pickTarget({ side, slot: slot as 0 | 1 }),
+        });
+        place(el, b);
+        this.frame.append(el);
+        (this.targets[side] as HTMLElement[])[slot] = el;
+      });
+    }
+    if (this.state) this.render(this.state);
+    this.setTargets(this.targeting);
+  }
+
+  private plateActivated(side: SideId, slot: number): void {
+    if (this.targeting.some((r) => r.side === side && r.slot === slot)) {
+      this.handlers.pickTarget({ side, slot: slot as 0 | 1 });
+      return;
+    }
+    const d = this.state?.sides[side].slots[slot];
+    if (d) void this.openDetails(d, side === 0);
+  }
+
+  /** Redraws every plate and strip. */
+  render(s: DisplayState): void {
+    this.state = s;
+    for (const side of [0, 1] as const) {
+      const plates = this.plates[side] as HTMLElement[];
+      plates.forEach((el, slot) => {
+        this.renderPlate(side, slot, el, s.sides[side].slots[slot] ?? null);
+      });
+    }
+    this.renderStrip(this.playerStrip, s.sides[0], true);
+    this.renderStrip(this.foeStrip, s.sides[1], this.trainerBattle);
+  }
+
+  private renderPlate(side: SideId, slot: number, el: HTMLElement, d: SlotDisplay | null): void {
+    if (!d) {
+      el.replaceChildren();
+      el.classList.add('kb-plate--empty');
+      el.setAttribute('aria-label', '');
+      return;
+    }
+    el.classList.remove('kb-plate--empty');
+    el.classList.toggle('kb-plate--fainted', d.fainted);
+    const g = this.ghost && this.ghost.side === side && this.ghost.slot === slot ? this.ghost.cost : null;
+    // Keep the bars' elements so their widths can transition.
+    const fresh = plateContent(d, side === 0, g);
+    const old = el.children;
+    if (old.length === fresh.length && el.dataset.uid === d.uid) {
+      fresh.forEach((n, i) => {
+        const o = old[i] as HTMLElement;
+        if (n.classList.contains('kr-bar')) patchBar(o, n);
+        else o.replaceWith(n);
+      });
+    } else el.replaceChildren(...fresh);
+    el.dataset.uid = d.uid;
+    el.setAttribute('aria-label', `${d.name}, ${bt('plate.level', { level: d.level })}`);
+  }
+
+  private renderStrip(el: HTMLElement, s: SideDisplay, show: boolean): void {
+    if (!show) {
+      el.replaceChildren();
+      return;
+    }
+    const ok = s.party.filter((p) => p !== 'fainted').length;
+    el.replaceChildren(
+      h('span', { class: 'kb-strip__label' }, bt('strip.party')),
+      h(
+        'span',
+        {
+          class: 'kb-party',
+          role: 'img',
+          'aria-label': t('kit.pips.party', { filled: ok, total: s.party.length }),
+        },
+        ...s.party.map((p) => h('i', { class: `kb-party__pip kb-party__pip--${p}` })),
+      ),
+      h('span', { class: 'kb-strip__label' }, bt('strip.cp')),
+      pips({ kind: 'cp', filled: s.cp, total: Math.max(s.cp, 5) }),
+    );
+  }
+
+  /** Ghosts a stamina cost on a plate (focusing a Move), or clears it. */
+  previewCost(side: SideId, slot: number, cost: number | null): void {
+    this.ghost = cost === null ? null : { side, slot, cost };
+    if (this.state) this.render(this.state);
+  }
+
+  /** Marks valid targets on plates and over sprites; an empty list clears it. */
+  setTargets(refs: SlotRef[]): void {
+    this.targeting = refs;
+    for (const side of [0, 1] as const) {
+      (this.plates[side] as HTMLElement[]).forEach((el, slot) => {
+        el.classList.toggle(
+          'kb-plate--target',
+          refs.some((r) => r.side === side && r.slot === slot),
+        );
+      });
+      (this.targets[side] as HTMLElement[]).forEach((el, slot) => {
+        const on = refs.some((r) => r.side === side && r.slot === slot);
+        el.classList.toggle('kb-target--on', on);
+        el.tabIndex = -1;
+      });
+    }
+  }
+
+  /** Shows a line in the ticker and records it in the log. */
+  say(line: string, turn: number): void {
+    this.tickerText.textContent = line;
+    let last = this.log.at(-1);
+    if (!last || last.turn !== turn) {
+      last = { turn, lines: [] };
+      this.log.push(last);
+    }
+    last.lines.push(line);
+  }
+
+  /** A prompt in the ticker (not logged). */
+  prompt(line: string): void {
+    this.tickerText.textContent = line;
+  }
+
+  logLines(): string[] {
+    return this.log.flatMap((g) => g.lines);
+  }
+
+  private openLog(): void {
+    const body = h(
+      'div',
+      { class: 'kb-log' },
+      ...this.log.map((g) =>
+        h(
+          'section',
+          {},
+          h('h3', { class: 'kb-log__turn' }, g.turn > 0 ? bt('log.turn', { turn: g.turn }) : bt('log.title')),
+          ...g.lines.map((l) => h('p', {}, l)),
+        ),
+      ),
+    );
+    void infoSheet(this.kit, { title: bt('log.title'), body });
+  }
+
+  private openDetails(d: SlotDisplay, own: boolean): Promise<void> {
+    const rows: Node[] = [
+      h(
+        'p',
+        { class: 'kb-detail__row' },
+        bt('plate.level', { level: d.level }),
+        ' ',
+        ...d.types.map((ty) => typeChip(ty, { size: 'full' })),
+      ),
+      bar({ kind: 'hp', value: Math.max(0, d.hp), max: d.maxHp, numbers: own }),
+      bar({ kind: 'stamina', value: d.stamina, max: d.staminaMax, numbers: own }),
+    ];
+    if (d.status) rows.push(h('p', {}, statusChip(d.status)));
+    const badges = badgesOf(d);
+    if (badges.length)
+      rows.push(h('ul', { class: 'kb-detail__badges' }, ...badges.map((b) => h('li', {}, b.text))));
+    if (!own)
+      rows.push(
+        h(
+          'p',
+          {},
+          d.revealedMoves.length
+            ? bt('plate.revealed', {
+                moves: d.revealedMoves.map((m) => this.handlers.moveName(m)).join(', '),
+              })
+            : bt('plate.noneKnown'),
+        ),
+      );
+    return infoSheet(this.kit, { title: d.name, body: h('div', { class: 'kb-detail' }, ...rows) });
+  }
+
+  /** Screen rects (CSS px) of the HUD parts, for the layout checks. */
+  rects(): { plates: DOMRect[]; strips: DOMRect[]; panel: DOMRect; ticker: DOMRect } {
+    return {
+      plates: this.plates.flat().map((p) => p.getBoundingClientRect()),
+      strips: [this.foeStrip.getBoundingClientRect(), this.playerStrip.getBoundingClientRect()],
+      panel: this.panel.getBoundingClientRect(),
+      ticker: this.ticker.getBoundingClientRect(),
+    };
+  }
+
+  plateEl(side: SideId, slot: number): HTMLElement | undefined {
+    return this.plates[side]?.[slot];
+  }
+
+  destroy(): void {
+    this.frame.remove();
+  }
+}
+
+/** Updates a bar in place so the fill's width transitions (motion tokens set the duration). */
+function patchBar(old: HTMLElement, next: HTMLElement): void {
+  for (const a of ['aria-label', 'aria-valuenow', 'aria-valuemax', 'data-band']) {
+    const v = next.getAttribute(a);
+    if (v === null) old.removeAttribute(a);
+    else old.setAttribute(a, v);
+  }
+  const of = old.querySelector('.kr-bar__fill') as HTMLElement | null;
+  const nf = next.querySelector('.kr-bar__fill') as HTMLElement | null;
+  if (of && nf) of.style.width = nf.style.width;
+  const og = old.querySelector('.kr-bar__ghost');
+  const ng = next.querySelector('.kr-bar__ghost');
+  if (og || ng) {
+    og?.remove();
+    if (ng) old.querySelector('.kr-bar__track')?.prepend(ng);
+  }
+  const on = old.querySelector('.kr-bar__num');
+  const nn = next.querySelector('.kr-bar__num');
+  if (on && nn) on.textContent = nn.textContent;
+}
