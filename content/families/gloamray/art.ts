@@ -1,5 +1,23 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  hemBand,
+  hollowEyes,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  wispTrail,
+} from '../../art/plans/kit';
 
 const family = 'gloamray';
 const palette = { base: '#9FD8CC', second: '#2F5A5C', accent: '#A68AF0', extra: '#EFE6D2' };
@@ -92,20 +110,12 @@ const gloamray = form({
       'wingN',
       4,
       gel,
-      pa('base', 'M50 -96Q12 -58 -78 -26Q-58 -62 -62 -100Z'),
-      ...rays(
-        [36, -94],
-        [
-          [-66, -36],
-          [-60, -58],
-          [-54, -80],
-          [-14, -54],
-        ],
-      ),
+      wispTrail('base', [-64, -102], [52, -98], 76, { angle: 118, lobes: 3, curl: 0.5 }),
+      hemBand('extra', -140, 40, -50, 60, { n: 3, h: 7 }),
     ),
     px('head', 'head', 5, gel, ...head(96, -118, 1)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [92, -124],
@@ -113,7 +123,7 @@ const gloamray = form({
     ],
     size: 21,
     iris: 'accent',
-  },
+  }),
   head: [96, -116],
   mouth: [118, -98],
   center: [10, -108],
@@ -183,21 +193,12 @@ const gloamtide = form({
       'wingN',
       4,
       gel,
-      pa('base', 'M58 -112Q14 -60 -64 -14L-62 -32L-80 -28L-72 -48L-90 -50L-76 -68L-90 -80L-70 -92L-70 -116Z'),
-      ...rays(
-        [42, -110],
-        [
-          [-62, -24],
-          [-76, -54],
-          [-74, -84],
-          [-14, -60],
-        ],
-      ),
-      lf('accent', -62, -18, -88, 2, 13, 6),
+      wispTrail('base', [-72, -118], [60, -114], 104, { angle: 122, lobes: 4, curl: 0.6 }),
+      hemBand('extra', -160, 40, -50, 70, { n: 4, h: 8 }),
     ),
     px('head', 'head', 5, gel, ...head(102, -136, 1.1)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [98, -144],
@@ -205,7 +206,7 @@ const gloamtide = form({
     ],
     size: 22,
     iris: 'accent',
-  },
+  }),
   head: [102, -134],
   mouth: [126, -114],
   center: [10, -126],

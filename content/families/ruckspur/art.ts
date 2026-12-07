@@ -300,7 +300,7 @@ const ruckblaze = form({
  * between angles a0 and a1 (degrees) laid over it, and a pale inner fan at the root.
  */
 function frill(x: number, y: number, R0: number, R1: number, n: number, a0: number, a1: number) {
-  const out = [rayFrill('accent', [x, y], R0, R1 * 1.12, a0 - 8, a1 + 8, n + 1)];
+  const out = [rayFrill('accent', [x, y], R0 * 1.55, R1 * 1.08, a0 - 10, a1 + 10, n - 2)];
   for (let i = 0; i < n; i++) {
     const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
     out.push(

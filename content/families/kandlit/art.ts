@@ -4,6 +4,7 @@ import {
   claws,
   el,
   form,
+  glowRim,
   jointLeg,
   lf,
   lw,
@@ -13,6 +14,7 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
   sub,
 } from '../../art/plans/kit';
 
@@ -51,9 +53,15 @@ const lantern = (x: number, y: number, rx: number, ry: number, rot: number): Pri
   ];
 };
 
+/** Light: a gold ray frill of skin fanned out behind the pronotum shield, as a candle's glow. */
+const frill = (x: number, y: number, r0: number, r1x: number, a0: number, a1: number) =>
+  rayFrill('accent', [x, y], r0, r1x, a0, a1, 5);
+
 /** The pronotum: a rose shield over the head with a dark centre spot. */
 const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
   el('second', x, y, rx, ry, rot),
+  // Light: the shield's upper edge catches the light.
+  glowRim('extra', x, y, rx, ry, 6.5, 205 + rot, 330 + rot),
   mk(el('accent', r1(x + rx * 0.1), r1(y + ry * 0.75), r1(rx * 0.95), r1(ry * 0.32), rot)),
   lw(
     `M${r1(x - rx * 0.7)} ${r1(y - ry * 0.2)}Q${x} ${r1(y - ry * 0.75)} ${r1(x + rx * 0.7)} ${r1(y - ry * 0.5)}`,
@@ -152,6 +160,7 @@ const kandlit = form({
         0.5,
       ),
     ),
+    px('frill', 'crest', 5, { surface: 'gel' }, frill(50, -88, 22, 50, 175, 285)),
     px('shield', 'crest', 6, { surface: 'glossy' }, ...shield(52, -90, 32, 24, -16)),
     pc(
       'legs',
@@ -306,6 +315,7 @@ const kandlewing = form({
         0.5,
       ),
     ),
+    px('frill', 'crest', 6, { surface: 'gel' }, frill(54, -92, 24, 58, 180, 290)),
     px('shield', 'crest', 7, { surface: 'glossy' }, ...shield(56, -94, 34, 27, -18)),
     pc(
       'legs',

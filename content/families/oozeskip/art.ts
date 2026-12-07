@@ -384,15 +384,15 @@ const oozecrust = form({
     ),
     px('head', 'head', 7, fur, ...hC.skull),
   ],
-  eyes: { style: 'stern', at: hC.eyes, size: 21, iris: 'accent' },
+  eyes: { style: 'stern', at: hC.eyes, size: 24, iris: 'accent' },
   head: tC(0, 0),
   mouth: hC.mouth,
   center: [-18, -84],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
   hook: 'braced low and wide, a pale mineral crust and a row of big yellow sulphur crystals along its back venting violet steam',
-  k: 0.88,
-  dx: -6,
+  k: 0.78,
+  dx: -12,
   dy: -2,
 });
 

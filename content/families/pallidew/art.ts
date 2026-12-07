@@ -123,7 +123,14 @@ const pallidew = form({
       sub(tuft('base', [-12, -128], [-8, -100], 3, 34), 0.5),
     ),
     px('legN', 'legFN', 4, horn, ...leg([0, -114], [-8, -60], [2, 0], 5)),
-    px('wing', 'wingN', 5, down, ...wing(28, -152, -62, -122, 34)),
+    px(
+      'wing',
+      'wingN',
+      5,
+      down,
+      ...wing(28, -152, -62, -122, 34),
+      ...rayMarks('accent', [30, -150], 50, 92, 164, 186, 2, 20),
+    ),
     px(
       'head',
       'head',
@@ -192,7 +199,7 @@ const pallimorn = form({
       ...ray([42, -238], -162, 52, 13, 4, 10),
       ...ray([46, -242], -138, 58, 13, 3, 10),
       ...ray([52, -244], -114, 44, 13, 2),
-      rayFrill('accent', [44, -232], 18, 74, 185, 300, 5),
+      rayFrill('accent', [44, -232], 30, 62, 185, 300, 4),
     ),
     px(
       'body',
@@ -205,7 +212,14 @@ const pallimorn = form({
       sub(tuft('base', [-16, -136], [-12, -100], 3, 46), 0.5),
     ),
     px('legN', 'legFN', 5, horn, ...leg([0, -130], [-12, -70], [0, 0], 6.5)),
-    px('wing', 'wingN', 6, down, ...wing(26, -166, -74, -132, 44)),
+    px(
+      'wing',
+      'wingN',
+      6,
+      down,
+      ...wing(26, -166, -74, -132, 44),
+      ...rayMarks('accent', [28, -164], 56, 106, 162, 188, 2, 22),
+    ),
     px(
       'head',
       'head',

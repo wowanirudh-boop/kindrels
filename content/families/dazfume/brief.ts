@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'poison'],
-      change: 'base: a compact banded beetle with one curled abdomen nozzle and a single puff',
+      change:
+        'base: a compact, big-headed banded beetle crouched low on short legs, with one curled abdomen nozzle and a single puff',
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'poison'],
       change:
-        'larger and taller-legged; the abdomen splits into twin nozzles firing a double burst; three heat-vent ridges rise along the shell',
+        'larger and taller-legged, braced head-down to charge with the rump hoisted high; the abdomen splits into twin nozzles firing a double burst upward; three heat-vent ridges rise along the shell',
       anatomy: ['legs', 'jaws', 'wings'],
     },
   ],

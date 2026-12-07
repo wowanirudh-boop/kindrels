@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, claws, el, form, jointLeg, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  jointLeg,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'kuprapede';
 /** Hammered copper, verdigris green, dark umber head parts, pale brass legs and ore. */
@@ -40,17 +54,17 @@ function crust(pts: P[], from: number, to: number, depth = 0.5): Prim {
   for (let i = from; i <= to; i++) {
     const [x, y, r] = pts[i] as P;
     const f = frame(pts, i);
-    outer.push(`${r1(x + f.nx * r * 0.94)} ${r1(y + f.ny * r * 0.94)}`);
+    outer.push(`${r1(x + f.nx * r * 0.8)} ${r1(y + f.ny * r * 0.8)}`);
     const tooth = r * (1 - depth * 1.5);
-    const valley = r * (1 - depth * 0.6);
     inner.unshift(`${r1(x + f.nx * tooth)} ${r1(y + f.ny * tooth)}`);
     if (i < to) {
       const [x2, y2, rr] = pts[i + 1] as P;
       const g = frame(pts, i + 1);
       const v = ((r + rr) / 2) * (1 - depth * 0.6);
-      inner.unshift(`${r1((x + x2) / 2 + ((f.nx + g.nx) / 2) * v)} ${r1((y + y2) / 2 + ((f.ny + g.ny) / 2) * v)}`);
+      inner.unshift(
+        `${r1((x + x2) / 2 + ((f.nx + g.nx) / 2) * v)} ${r1((y + y2) / 2 + ((f.ny + g.ny) / 2) * v)}`,
+      );
     }
-    void valley;
   }
   return pa('extra', `M${outer.join('L')}L${inner.join('L')}Z`);
 }

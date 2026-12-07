@@ -5,7 +5,6 @@ import {
   claws,
   el,
   form,
-  hemBand,
   jointLeg,
   lf,
   ln,
@@ -18,7 +17,6 @@ import {
   provenance,
   px,
   spadeClaws,
-  strata,
   sub,
   tube,
   tuft,
@@ -763,7 +761,7 @@ const hexvolt = form({
         ],
         7,
       ),
-      ...spadeClaws('base', [68, -10], 28, { n: 3, angle: 12, spread: 34 }),
+      ...spadeClaws('base', [66, -10], 26, { n: 3, angle: -4, spread: 30 }),
     ),
     px(
       'body',
@@ -771,8 +769,14 @@ const hexvolt = form({
       2,
       { marking: ember('accent', 3, 19, [0.1, 0.0, 0.7, 0.45]) },
       pa('base', 'M-122 -46C-120 -84 -60 -108 10 -110L40 -106L40 -48C-20 -36 -90 -28 -122 -46Z'),
-      hemBand('second', -126, 44, -50, 40, { n: 5, h: 13, jag: true }),
-      ...strata('second', -110, 40, [-100], 9, 4),
+      // Terra: a soil crust caked on the underside, its top edge broken into clods.
+      sub(
+        pa(
+          'second',
+          'M40 -48C-20 -36 -90 -28 -118 -44L-104 -60L-88 -50L-70 -66L-54 -52L-36 -68L-20 -54L-2 -70L14 -56L30 -70L40 -62Z',
+        ),
+        0.45,
+      ),
       sub(
         zig(
           'accent',
@@ -858,7 +862,7 @@ const hexvolt = form({
         7,
         'second',
       ),
-      ...spadeClaws('base', [86, -10], 34, { n: 3, angle: 12, spread: 34 }),
+      ...spadeClaws('base', [84, -10], 30, { n: 3, angle: -4, spread: 30 }),
     ),
   ],
   eyes: {

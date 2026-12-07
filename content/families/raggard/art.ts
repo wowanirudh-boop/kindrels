@@ -15,8 +15,8 @@ import {
   provenance,
   px,
   sub,
-  tube,
   transformPath,
+  tube,
   tuft,
   wispTrail,
 } from '../../art/plans/kit';
@@ -143,7 +143,9 @@ const pennantom = form({
       { role: 'feature' },
       pa(
         'base',
-        lift('M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z'),
+        lift(
+          'M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z',
+        ),
       ),
       mk(pa('accent', lift('M52 -212C30 -220 6 -222 -14 -218L-10 -208C10 -208 30 -204 46 -198Z'))),
       lw(lift('M4 -214Q0 -198 -10 -186'), 0.6),
@@ -157,7 +159,7 @@ const pennantom = form({
         [-4, -108, 24],
       ],
       'M66 -164C60 -122 34 -94 6 -88C14 -112 34 -136 42 -168Z',
-      { a: [-38, -112], b: [56, -98], len: 140, angle: 146, hem: -58 },
+      { a: [-38, -112], b: [56, -98], len: 128, angle: 146, hem: -56 },
     ),
     px('paws', 'armN', 4, wisp, ...paw(64, -154, 108, -140, 20), ...paw(56, -138, 98, -114, 20)),
     px('head', 'head', 5, wisp, ...head(86, -222, 34)),
@@ -179,7 +181,7 @@ const pennantom = form({
   anatomy: ['floating', 'noLegs'],
   hook: 'a ghost marten whose pennant tail ends in a swallow fork with sky-blue streamers, and whose mane lifts into a swept cloth crest',
   batch: 'pilot-b',
-  k: 0.84,
+  k: 0.83,
   dx: 10,
   dy: -4,
 });

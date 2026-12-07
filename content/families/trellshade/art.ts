@@ -107,8 +107,8 @@ const trellshade = form({
       3,
       fur,
       // Ghost cue: the haunch trails off into broad mist lobes behind the wisp legs, pale at the hem.
-      wispTrail('base', [-62, -110], [14, -74], 86, { angle: 122, lobes: 3, curl: 0.8 }),
-      hemBand('second', -160, 30, -58, 70, { n: 3, h: 8 }),
+      wispTrail('base', [-60, -134], [-6, -74], 96, { angle: 148, lobes: 3, curl: 0.8 }),
+      hemBand('second', -190, 30, -84, 90, { n: 4, h: 8 }),
       el('base', -6, -116, 62, 50, -20),
       sub(tuft('base', [-24, -84], [-40, -46], 5, 70), 0.45),
       ...ivy(24, -154, 24, 20),
@@ -129,16 +129,19 @@ const trellshade = form({
       ...muzzle('second', 100, -154, 12, 10, { nose: 'extra', rot: 0 }),
     ),
   ],
-  eyes: hollowEyes({
-    style: 'sleepy',
-    at: [
-      [78, -174],
-      [100, -176],
-    ],
-    size: 22,
-    iris: 'accent',
-    lidFill: 'base',
-  }),
+  eyes: hollowEyes(
+    {
+      style: 'sleepy',
+      at: [
+        [78, -174],
+        [100, -176],
+      ],
+      size: 22,
+      iris: 'accent',
+      lidFill: 'base',
+    },
+    'second',
+  ),
   head: [66, -170],
   mouth: [104, -148],
   center: [-6, -116],

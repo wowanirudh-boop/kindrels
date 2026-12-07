@@ -23,7 +23,7 @@ const family = 'clodskip';
 /** Ochre hide, pale clay belly and fins, umber mud and fin, iridescent blue fin spots. */
 const palette = { base: '#B98A45', second: '#EFDDB8', accent: '#6E4A2C', extra: '#3FA6C4' };
 /** The fired branch: the same ochre hide and pale clay, a sail fired brick red, bone-gold horns. */
-const fired = { base: '#B98A45', second: '#EFDDB8', accent: '#9A3E22', extra: '#E8B341' };
+const fired = { base: '#B98A45', second: '#EFDDB8', accent: '#8E4426', extra: '#E8B341' };
 const wet = { surface: 'glossy' } as const;
 type XY = [number, number];
 
@@ -103,7 +103,7 @@ interface Skipper {
   dorsal: Prim[];
   hook: string;
   extra?: ArtPiece[];
-  /** Extra markings clipped to the body piece. */
+  /** Markings clipped to the body piece, in place of the generated dapples. */
   bodyMarks?: Prim[];
   anatomy: FormArt['anatomy'];
   mo: FormArt['motion'];
@@ -145,7 +145,18 @@ function skipper(s: Skipper): FormArt {
         {
           ...wet,
           belly: { fill: 'second', depth: 0.16 },
-          marking: { kind: 'dapples', fill: 'accent', n: 3, size: 0.08, seed: 4, area: [0.2, 0, 0.8, 0.45] },
+          ...(s.bodyMarks
+            ? {}
+            : {
+                marking: {
+                  kind: 'dapples',
+                  fill: 'accent',
+                  n: 3,
+                  size: 0.08,
+                  seed: 4,
+                  area: [0.2, 0, 0.8, 0.45],
+                },
+              }),
         },
         pa('base', tube(s.body)),
         ...(s.bodyMarks ?? []),
@@ -186,13 +197,6 @@ const cone = (x: number, y: number, h: number, w: number): Prim[] => [
   ),
   lw(`M${x + w * 0.4} ${y - h * 0.62}L${x + w * 0.62} ${y - h * 0.22}`, 0.6),
 ];
-
-/** Triangular dragon plates along the back: [x, y, height, half-width], leaning back. */
-const plates = (pts: [number, number, number, number][]): Prim[] =>
-  pts.flatMap(([x, y, h, w], i) => {
-    const p = po('accent', x + w, y + 6, x - w * 0.4, y - h, x - w, y + 6);
-    return [i === 0 ? p : sub(p, 0.45), lw(`M${x - w * 0.2} ${y - h * 0.62}L${x + w * 0.1} ${y}`, 0.55)];
-  });
 
 const clodskip = skipper({
   id: 'clodskip',
@@ -378,15 +382,15 @@ const clodwyrm = skipper({
     [2, -48, 33],
     [-40, -38, 26],
     [-80, -26, 18],
-    [-114, -18, 12],
-    [-138, -16, 8],
+    [-110, -18, 12],
+    [-128, -18, 8],
   ],
-  fin: [-164, -36, 24],
-  armN: [[60, -30], [98, -14], 34, 11],
-  armF: [[42, -34], [72, -14], 30, 10],
+  fin: [-150, -38, 22],
+  armN: [[60, -30], [98, -18], 34, 11],
+  armF: [[42, -34], [72, -18], 30, 10],
   pelvic: [-40, -12, -16, -2],
-  dorsal: sail([34, -78], [-24, -204], [-104, -30], 6),
-  bodyMarks: [hemBand('accent', -150, 80, -26, 40, { n: 5, h: 10, jag: true })],
+  dorsal: sail([30, -78], [-18, -198], [-84, -34], 5),
+  bodyMarks: [hemBand('accent', -150, 80, -22, 24, { n: 5, h: 8, jag: true })],
   extra: [
     px(
       'horns',
@@ -400,8 +404,8 @@ const clodwyrm = skipper({
   hook: 'a great fired-red sail raised along the whole back of a low, lunging ochre mud fish with swept-back horns',
   anatomy: ['fins', 'tail', 'jaws', 'horns'],
   mo: motion('breathe', 'slam', 0.35, 0.03),
-  k: 0.8,
-  dx: 0,
+  k: 0.78,
+  dx: 4,
 });
 
 export default {

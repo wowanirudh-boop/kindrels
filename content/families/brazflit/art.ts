@@ -39,7 +39,7 @@ const veins = (root: XY, tips: XY[]) =>
  * A plume antenna: a slender cream shaft arcing up and back from the head (base, bend, tip), with
  * a comb fringe of short barbs on both sides drawn as two zigzag lines.
  */
-const antenna = (b: XY, c: XY, t: XY): Prim[] => {
+const antenna = (b: XY, c: XY, t: XY, w = 1): Prim[] => {
   const at = (f: number): XY => {
     const g = 1 - f;
     return [g * g * b[0] + 2 * g * f * c[0] + f * f * t[0], g * g * b[1] + 2 * g * f * c[1] + f * f * t[1]];
@@ -63,9 +63,9 @@ const antenna = (b: XY, c: XY, t: XY): Prim[] => {
       pa(
         'second',
         tube([
-          [b[0], b[1], 5.6],
-          [at(0.5)[0], at(0.5)[1], 5.4],
-          [t[0], t[1], 5.4],
+          [b[0], b[1], 5.6 * w],
+          [at(0.5)[0], at(0.5)[1], 5.4 * w],
+          [t[0], t[1], 5.4 * w],
         ]),
       ),
       0.45,
@@ -111,9 +111,9 @@ function lantern(cx: number, cy: number, rx: number, ry: number, rot: number, ri
 }
 
 /** A thin jointed leg: femur and tibia with a seam at the knee. */
-const leg = ([a, b, c]: [XY, XY, XY]) => [
-  ca('extra', a[0], a[1], b[0], b[1], 6, 5.6),
-  sub(ca('extra', b[0], b[1], c[0], c[1], 5.6, 5.5), 0.45),
+const leg = ([a, b, c]: [XY, XY, XY], w = 6) => [
+  ca('extra', a[0], a[1], b[0], b[1], w, w * 0.94),
+  sub(ca('extra', b[0], b[1], c[0], c[1], w * 0.94, w * 0.92), 0.45),
 ];
 
 const brazflit = form({
@@ -225,40 +225,40 @@ const brazmoth = form({
       pa('base', 'M44 -132C34 -172 -14 -204 -66 -206C-58 -182 -20 -152 30 -122Z'),
       ...veins([40, -132], [[-56, -200]]),
     ),
-    px(
-      'abdomen',
-      'tail1',
-      2,
-      { surface: 'gel', role: 'hook' },
-      ...lantern(-12, -104, 22, 44, 80, 3),
-    ),
+    px('abdomen', 'tail1', 3, { surface: 'gel', role: 'hook' }, ...lantern(-14, -96, 24, 46, 76, 3)),
     pc(
       'legs',
       'legFN',
       2,
-      ...leg([
-        [50, -102],
-        [66, -82],
-        [62, -60],
-      ]),
-      ...leg([
-        [34, -100],
-        [40, -78],
-        [30, -62],
-      ]),
+      ...leg(
+        [
+          [50, -102],
+          [66, -82],
+          [62, -60],
+        ],
+        7,
+      ),
+      ...leg(
+        [
+          [34, -100],
+          [40, -78],
+          [30, -62],
+        ],
+        7,
+      ),
     ),
     px(
       'hindwing',
       'wingN',
-      3,
+      2,
       {},
-      pa('base', 'M22 -112C-26 -104 -96 -96 -124 -70C-102 -46 -48 -58 8 -96Z'),
-      ...coal(-78, -80, 14),
+      pa('base', 'M22 -112C-26 -100 -92 -84 -122 -54C-98 -34 -44 -52 8 -96Z'),
+      ...coal(-80, -70, 14),
       ...veins(
         [18, -108],
         [
-          [-116, -72],
-          [-60, -60],
+          [-114, -58],
+          [-60, -52],
         ],
       ),
     ),
@@ -277,8 +277,8 @@ const brazmoth = form({
       { role: 'feature' },
       pa('base', 'M36 -128C2 -162 -88 -190 -150 -180C-154 -152 -112 -126 -38 -114Z'),
       sub(lf('second', 26, -134, -142, -178, 13, 8), 0.45),
-      mk(ci('extra', -152, -168, 22)),
-      ...coal(-78, -152, 18),
+      mk(ci('extra', -152, -168, 17)),
+      ...coal(-78, -152, 16),
       ...veins(
         [32, -126],
         [
@@ -293,8 +293,8 @@ const brazmoth = form({
       'head',
       6,
       { surface: 'fur' },
-      ...antenna([70, -144], [50, -184], [8, -192]),
-      ...antenna([86, -146], [92, -188], [54, -204]),
+      ...antenna([70, -144], [50, -184], [8, -192], 1.2),
+      ...antenna([86, -146], [92, -188], [54, -204], 1.2),
       ci('base', 80, -122, 27),
       mk(el('second', 88, -114, 21, 19)),
       sub(tuft('base', [68, -144], [70, -160], 4, 26), 0.45),
@@ -306,14 +306,14 @@ const brazmoth = form({
       [82, -124],
       [98, -126],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
   head: [80, -122],
   mouth: [100, -108],
   center: [30, -116],
-  k: 0.9,
-  dx: 12,
+  k: 0.8,
+  dx: 10,
   motion: motion('hover', 'swoop', 0.7, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'a longer ribbed lantern abdomen glowing gold, trailing behind as it glides on two pairs of swept-back eye-spotted wings',
@@ -346,10 +346,10 @@ const brazlantern = form({
       2,
       { role: 'feature' },
       pa('base', flameWing),
-      sub(lf('accent', -102, -78, -120, -70, 12, 2), 0.4),
-      sub(lf('accent', -92, -46, -106, -38, 12, 2), 0.4),
-      sub(lf('accent', -76, -28, -78, -12, 12, -2), 0.4),
-      sub(lf('accent', -46, -30, -40, -14, 12, -2), 0.4),
+      sub(lf('accent', -102, -78, -120, -70, 14, 2), 0.4),
+      sub(lf('accent', -92, -46, -106, -38, 14, 2), 0.4),
+      sub(lf('accent', -76, -28, -78, -12, 14, -2), 0.4),
+      sub(lf('accent', -46, -30, -40, -14, 14, -2), 0.4),
       ...coal(-66, -110, 15),
       ...veins(
         [-4, -140],
@@ -376,16 +376,22 @@ const brazlantern = form({
       'legs',
       'legFN',
       4,
-      ...leg([
-        [40, -140],
-        [64, -126],
-        [70, -104],
-      ]),
-      ...leg([
-        [30, -136],
-        [46, -112],
-        [46, -90],
-      ]),
+      ...leg(
+        [
+          [40, -140],
+          [64, -126],
+          [70, -104],
+        ],
+        7.4,
+      ),
+      ...leg(
+        [
+          [30, -136],
+          [46, -112],
+          [46, -90],
+        ],
+        7.4,
+      ),
     ),
     px(
       'body',
@@ -419,8 +425,8 @@ const brazlantern = form({
       'head',
       7,
       { surface: 'fur' },
-      ...antenna([30, -214], [20, -254], [-14, -266]),
-      ...antenna([46, -216], [66, -254], [40, -274]),
+      ...antenna([30, -214], [20, -254], [-14, -266], 1.25),
+      ...antenna([46, -216], [66, -254], [40, -274], 1.25),
       ci('base', 40, -194, 26),
       mk(el('second', 48, -186, 20, 18)),
       sub(tuft('base', [28, -214], [30, -228], 4, 26), 0.45),
@@ -432,14 +438,14 @@ const brazlantern = form({
       [42, -196],
       [58, -198],
     ],
-    size: 21,
+    size: 24,
     iris: 'accent',
   },
   head: [40, -194],
   mouth: [60, -180],
   center: [18, -130],
-  k: 0.85,
-  dx: -2,
+  k: 0.76,
+  dx: -18,
   motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'a swollen banded lantern abdomen hanging below it, glowing with ember cells, as it hovers upright with wings raised in a wide V over low flame-tailed hindwings',

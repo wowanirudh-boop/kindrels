@@ -5,7 +5,6 @@ import {
   claws,
   feathers,
   form,
-  glowRim,
   lw,
   motion,
   pa,
@@ -75,7 +74,7 @@ const quillumen = form({
       'crest',
       0,
       { surface: 'glossy', role: 'hook' },
-      rayFrill('accent', [40, -232], 56, 118, 115, 255, 7),
+      rayFrill('accent', [40, -232], 56, 92, 118, 252, 7),
       ci('base', 40, -232, 58),
       ci('accent', 40, -232, 51),
       ...feathers('accent', [40, -232], 122, 244, 7, 92, 14, { line: 0.4 }),
@@ -95,7 +94,6 @@ const quillumen = form({
         'base',
         'M40 -180C42 -206 16 -216 -12 -206C-42 -194 -78 -168 -96 -142C-62 -136 -14 -138 16 -152C32 -160 40 -168 40 -180Z',
       ),
-      glowRim('accent', -24, -172, 66, 34, 11, 215, 330),
       sub(tuft('base', [32, -188], [42, -142], 5, 24), 0.45),
     ),
     px(
@@ -106,7 +104,7 @@ const quillumen = form({
       ...feathers('second', [-6, -184], 152, 166, 4, 124, 20, { line: 0.4 }),
       ...feathers('base', [6, -190], 150, 170, 4, 92, 22, { line: 0.45 }),
       ...feathers('base', [18, -194], 148, 174, 3, 58, 24, { line: 0.45 }),
-      ...rayMarks('accent', [-6, -184], 50, 120, 154, 166, 2, 12),
+      ...rayMarks('accent', [-6, -184], 72, 120, 153, 167, 2, 22),
       lw('M20 -194Q0 -182 -26 -178', 0.6),
     ),
     px(

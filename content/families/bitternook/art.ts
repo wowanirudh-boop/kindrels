@@ -164,14 +164,14 @@ const bitternight = form({
         ],
       ),
     ),
-    px('head', 'head', 8, { surface: 'fur' }, ...head(40, -204, 28)),
-    pc('bill', 'jaw', 9, ...bill(62, -200, 46, 18)),
+    px('head', 'head', 8, { surface: 'fur' }, ...head(40, -204, 25)),
+    pc('bill', 'jaw', 9, ...bill(58, -200, 48, 18)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [48, -210],
-      [62, -211],
+      [47, -209],
+      [60, -210],
     ],
     size: 21,
     iris: 'accent',

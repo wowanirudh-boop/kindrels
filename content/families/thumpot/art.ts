@@ -120,7 +120,7 @@ const thumpot = form({
       lw('M162 -104Q132 -100 98 -108', 0.9),
       lw('M140 -142Q146 -146 152 -142', 0.6),
       // Fighting cue: a heavy scarred brow over the near eye.
-      ...scarBrow('base', [98, -158], 14),
+      ...scarBrow('base', [96, -142], 17),
     ),
   ],
   eyes: {
@@ -223,7 +223,7 @@ const thumpjaw = form({
       lf('base', 32, -230, 14, -256, 20, 4),
       sub(el('second', 112, -204, 36, 11, -16), 0.4),
       lw('M24 -184L40 -174', 0.7),
-      ...scarBrow('base', [66, -246], 15),
+      ...scarBrow('base', [64, -228], 17),
     ),
     px(
       'arm',

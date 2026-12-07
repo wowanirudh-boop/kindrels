@@ -1,6 +1,7 @@
-import type { FormArtModule, MarkingSpec } from '../../../src/contracts/art';
+import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
 import {
   ca,
+  ci,
   claws,
   earLeaf,
   el,
@@ -65,7 +66,7 @@ function frond([a, b, w, bend]: Frond, rib = true) {
  * A tapir leg: a flat haunch (or shoulder) along the thigh that blends into the body, a slim dark
  * shin and a short three-toed foot with steel nails (near legs only carry nails and a toe seam).
  */
-const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true) => {
+const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true, bark = false) => {
   const len = Math.hypot(knee[0] - hip[0], knee[1] - hip[1]);
   const ang = (Math.atan2(knee[1] - hip[1], knee[0] - hip[0]) * 180) / Math.PI;
   const hx = hip[0] + (knee[0] - hip[0]) * 0.4;
@@ -79,6 +80,22 @@ const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true) => {
     near ? sub(haunch, 0.5) : haunch,
     sub(el('second', r(fx), r(fy), r(rs * 1.45), 8), 0.5),
   ];
+  if (bark) {
+    // Bark: furrows down the shin and a ring at the knee, like an old oak's trunk.
+    const dx = ankle[0] - knee[0];
+    const dy = ankle[1] - knee[1];
+    const L = Math.hypot(dx, dy) || 1;
+    const [ux, uy, vx, vy] = [dx / L, dy / L, -dy / L, dx / L];
+    const P = (u: number, v: number) => `${r(knee[0] + ux * u + vx * v)} ${r(knee[1] + uy * u + vy * v)}`;
+    for (const v of [-rs * 0.4, rs * 0.35])
+      out.push(
+        lw(
+          `M${P(L * 0.12, v)}Q${P(L * 0.4, v + rs * 0.25)} ${P(L * 0.62, v - rs * 0.1)}L${P(L * 0.85, v + rs * 0.15)}`,
+          0.7,
+        ),
+      );
+    out.push(lw(`M${P(L * 0.5, -rs * 0.9)}Q${P(L * 0.56, 0)} ${P(L * 0.5, rs * 0.9)}`, 0.6));
+  }
   if (near) {
     out.push(lw(`M${r(fx + rs * 0.35)} ${fy - 6}L${r(fx + rs * 0.4)} ${fy + 6}`, 0.6));
     out.push(
@@ -97,14 +114,61 @@ const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true) => {
   return out;
 };
 
-/** A short, drooping tapir proboscis from (x, y), `len` long, curling slightly at the tip. */
-const proboscis = (x: number, y: number, len: number, rad: number) =>
-  tube([
-    [x - 6, y - 4, rad * 1.1],
-    [x + len * 0.5, y + len * 0.12, rad * 0.9],
-    [x + len * 0.85, y + len * 0.42, rad * 0.85],
-    [x + len * 0.9, y + len * 0.62, rad * 0.85],
-  ]);
+/**
+ * A tapir proboscis from (x, y), `len` long: drooping with a slight curl at the tip, or (`curl`)
+ * a prehensile trunk that reaches forward and rolls up into a tight upward coil.
+ */
+const proboscis = (x: number, y: number, len: number, rad: number, curl = false) =>
+  tube(
+    curl
+      ? [
+          [x - 6, y - 4, rad * 1.1],
+          [x + len * 0.55, y + len * 0.22, rad * 0.92],
+          [x + len * 0.95, y + len * 0.2, rad * 0.82],
+          [x + len * 1.12, y - len * 0.12, rad * 0.74],
+          [x + len * 0.9, y - len * 0.36, rad * 0.66],
+          [x + len * 0.7, y - len * 0.16, rad * 0.6],
+        ]
+      : [
+          [x - 6, y - 4, rad * 1.1],
+          [x + len * 0.5, y + len * 0.12, rad * 0.9],
+          [x + len * 0.85, y + len * 0.42, rad * 0.85],
+          [x + len * 0.9, y + len * 0.62, rad * 0.85],
+        ],
+  );
+
+/** Turns a prim about `c` by `deg` (absolute paths only, as this file draws them). */
+function turn(p: Prim, c: XY, deg: number): Prim {
+  const a = (deg * Math.PI) / 180;
+  const [co, si] = [Math.cos(a), Math.sin(a)];
+  const R2 = (x: number, y: number): [number, number] => [
+    Math.round((c[0] + (x - c[0]) * co - (y - c[1]) * si) * 10) / 10,
+    Math.round((c[1] + (x - c[0]) * si + (y - c[1]) * co) * 10) / 10,
+  ];
+  if (typeof p.d === 'string') {
+    const nums: number[] = [];
+    const d = p.d;
+    d.replace(/-?\d+(?:\.\d+)?/g, (m) => {
+      nums.push(Number(m));
+      return m;
+    });
+    let i = 0;
+    const out = nums.map(() => 0);
+    for (; i + 1 < nums.length; i += 2) [out[i], out[i + 1]] = R2(nums[i] as number, nums[i + 1] as number);
+    let j = 0;
+    return { ...p, d: d.replace(/-?\d+(?:\.\d+)?/g, () => String(out[j++])) };
+  }
+  const v = [...p.d];
+  if (p.k === 'ellipse' || p.k === 'circle' || p.k === 'rrect') {
+    [v[0], v[1]] = R2(v[0] as number, v[1] as number);
+    if (p.k === 'ellipse') v[4] = (v[4] ?? 0) + deg;
+    if (p.k === 'rrect') v[5] = (v[5] ?? 0) + deg;
+  } else {
+    const n = p.k === 'poly' ? v.length : 4;
+    for (let i = 0; i + 1 < n; i += 2) [v[i], v[i + 1]] = R2(v[i] as number, v[i + 1] as number);
+  }
+  return { ...p, d: v };
+}
 
 interface TapirSpec {
   id: string;
@@ -133,16 +197,31 @@ interface TapirSpec {
   hook: string;
   k: number;
   dx: number;
+  /** Pose: the body, head, fronds and tail turn about a pivot by `deg` (legs are drawn in place). */
+  rot?: [number, number, number];
+  /** A prehensile trunk curled up at the tip (final stage). */
+  curl?: boolean;
+  /** Bark furrows on the legs (final stage). */
+  bark?: boolean;
 }
 
 function tapir(s: TapirSpec) {
   const [hx, hy] = s.head;
   const [sx, sy, sl, sr] = s.snout;
-  const tip: XY = [r(sx + sl * 0.9), r(sy + sl * 0.7)];
-  const coat: Record<'stripes' | 'faded', MarkingSpec> = {
-    stripes: { kind: 'stripes', fill: 'extra', n: 5, size: 0.1, angle: 8 },
-    faded: { kind: 'stripes', fill: 'extra', n: 3, size: 0.08, angle: 8, area: [0.2, 0.3, 0.75, 0.85] },
+  const [px0, py0, deg] = s.rot ?? [0, 0, 0];
+  const T = (p: Prim) => (deg ? turn(p, [px0, py0], deg) : p);
+  const TP = (q: XY): XY => {
+    if (!deg) return q;
+    const d = turn(ci('base', q[0], q[1], 1), [px0, py0], deg).d as number[];
+    return [r(d[0] as number), r(d[1] as number)];
   };
+  const nose: XY = s.curl ? [r(sx + sl * 0.72), r(sy - sl * 0.2)] : [r(sx + sl * 0.9), r(sy + sl * 0.64)];
+  const tip = TP(s.curl ? [r(sx + 4), r(sy + sr + 6)] : [r(sx + sl * 0.9), r(sy + sl * 0.7)]);
+  const coat: Record<'stripes' | 'faded', MarkingSpec> = {
+    stripes: { kind: 'stripes', fill: 'extra', n: 5, size: 0.1, angle: 8 + deg },
+    faded: { kind: 'stripes', fill: 'extra', n: 3, size: 0.08, angle: 8 + deg, area: [0.2, 0.3, 0.75, 0.85] },
+  };
+  const bark = !!s.bark;
   return form({
     id: s.id,
     family,
@@ -151,43 +230,59 @@ function tapir(s: TapirSpec) {
     palette,
     surface: 'matte',
     pieces: [
-      px('legsF', 'legFF', 1, hide, ...s.legsF.flatMap((l) => leg(l, false))),
+      px('legsF', 'legFF', 1, hide, ...s.legsF.flatMap((l) => leg(l, false, bark))),
       ...(s.frondsF.length
-        ? [px('frondsF', 'tail1', 1, { surface: 'metal' }, ...s.frondsF.flatMap((f) => frond(f, false)))]
+        ? [
+            px(
+              'frondsF',
+              'tail1',
+              1,
+              { surface: 'metal' },
+              ...s.frondsF.flatMap((f) => frond(f, false)).map(T),
+            ),
+          ]
         : []),
-      pc('tail', 'tail1', 2, ca('base', ...s.tail)),
+      pc('tail', 'tail1', 2, T(ca('base', ...s.tail))),
       px(
         'body',
         'body',
         3,
         s.coat ? { ...hide, marking: coat[s.coat] } : hide,
-        pa('base', s.body),
-        sub(pa('second', s.saddle), 0.5),
-        ...(s.folds ?? []).map((d) => lw(d, 0.7)),
+        T(pa('base', s.body)),
+        T(sub(pa('second', s.saddle), 0.5)),
+        ...(s.folds ?? []).map((d) => T(lw(d, 0.7))),
       ),
-      px('legs', 'legFN', 4, hide, ...s.legsN.flatMap((l) => leg(l))),
-      px('fronds', 'body', 5, { surface: 'metal', role: 'hook' }, ...s.fronds.flatMap((f) => frond(f))),
+      px('legs', 'legFN', 4, hide, ...s.legsN.flatMap((l) => leg(l, true, bark))),
+      px(
+        'fronds',
+        'body',
+        5,
+        { surface: 'metal', role: 'hook' },
+        ...s.fronds.flatMap((f) => frond(f)).map(T),
+      ),
       px(
         'head',
         'head',
         6,
         hide,
-        el('base', ...s.head),
-        sub(pa('base', proboscis(sx, sy, sl, sr)), 0.55),
-        sub(el('second', r(sx + sl * 0.9), r(sy + sl * 0.64), r(sr * 0.95), r(sr * 0.75), 20), 0.45),
-        lw(
-          `M${r(sx - 14)} ${r(sy + sr + 4)}Q${r(sx)} ${r(sy + sr + 10)} ${r(sx + 10)} ${r(sy + sr + 2)}`,
-          0.8,
-        ),
-        lw(
-          `M${r(sx + sl * 0.42)} ${r(sy + sl * 0.12 - sr * 0.8)}Q${r(sx + sl * 0.5)} ${r(sy + sl * 0.12)} ${r(sx + sl * 0.44)} ${r(sy + sl * 0.12 + sr * 0.8)}`,
-          0.6,
-        ),
+        ...[
+          el('base', ...s.head),
+          sub(pa('base', proboscis(sx, sy, sl, sr, s.curl)), 0.55),
+          sub(el('second', nose[0], nose[1], r(sr * 0.95), r(sr * 0.75), s.curl ? -60 : 20), 0.45),
+          lw(
+            `M${r(sx - 14)} ${r(sy + sr + 4)}Q${r(sx)} ${r(sy + sr + 10)} ${r(sx + 10)} ${r(sy + sr + 2)}`,
+            0.8,
+          ),
+          lw(
+            `M${r(sx + sl * 0.42)} ${r(sy + sl * 0.12 - sr * 0.8)}Q${r(sx + sl * 0.5)} ${r(sy + sl * 0.12)} ${r(sx + sl * 0.44)} ${r(sy + sl * 0.12 + sr * 0.8)}`,
+            0.6,
+          ),
+        ].map(T),
       ),
-      pc('ear', 'earN', 7, ...earLeaf('base', 'extra', s.ear[0], s.ear[1], s.ear[2], 4)),
+      pc('ear', 'earN', 7, ...earLeaf('base', 'extra', s.ear[0], s.ear[1], s.ear[2], 4).map(T)),
     ],
-    eyes: { style: 'gentle', at: s.eyes, size: s.eye, iris: 'second', lidFill: 'base' },
-    head: [hx, hy],
+    eyes: { style: 'gentle', at: s.eyes.map(TP), size: s.eye, iris: 'second', lidFill: 'base' },
+    head: TP([hx, hy]),
     mouth: tip,
     center: s.center,
     motion: motion('breathe', s.cls === 'l' ? 'slam' : 'lunge', 0.4, 0.03),

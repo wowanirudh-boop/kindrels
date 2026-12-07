@@ -24,7 +24,7 @@ type XY = [number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /** A curved fang-tusk from the upper jaw, sweeping down and back (the water deer's canine). */
-const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'base'): Prim =>
+const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'base' | 'accent'): Prim =>
   pa(
     fill,
     `M${r(x - w / 2)} ${y}L${r(x + w / 2)} ${y}Q${r(x + w * 0.4)} ${r(y + len * 0.7)} ${r(x - len * 0.28)} ${r(y + len)}Q${r(x - w * 0.6)} ${r(y + len * 0.55)} ${r(x - w / 2)} ${y}Z`,
@@ -34,11 +34,18 @@ const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'ba
  * The water deer head: a wedge skull with a long cream muzzle and dark nose, two big rounded
  * ears, and the fang-tusks hanging from the upper jaw (far tusk first).
  */
-const head = (h: XY, s: number, tl: number, tf: 'second' | 'base', ear = true): Prim[] => {
+const head = (
+  h: XY,
+  s: number,
+  tl: number,
+  tf: 'second' | 'base' | 'accent',
+  ear = true,
+  tw0 = 10,
+): Prim[] => {
   const [x, y] = h;
   const tx = x + s * 0.95;
   const ty = y + s * 0.42;
-  const tw = Math.max(10, s * 0.32);
+  const tw = Math.max(tw0, s * 0.32);
   return [
     tusk(r(tx + tw * 0.6), r(ty - 2), tl * 0.92, tw, tf),
     ...(ear
@@ -221,8 +228,8 @@ const tuskfloe = form({
   ...common,
   id: 'tuskfloe',
   cls: 'l',
-  k: 0.98,
-  dx: -6,
+  k: 0.88,
+  dx: -8,
   palette: floe,
   pieces: [
     pc(
@@ -250,7 +257,7 @@ const tuskfloe = form({
       ...leg([40, -102], [60, -62], [80, -16], 18),
       ...leg([-58, -104], [-70, -62], [-88, -16], 21),
     ),
-    px('head', 'head', 6, { role: 'hook' }, ...head([96, -140], 28, 58, 'accent')),
+    px('head', 'head', 6, { role: 'hook' }, ...head([96, -140], 28, 58, 'accent', true, 13)),
   ],
   eyes: {
     style: 'stern',
@@ -258,7 +265,7 @@ const tuskfloe = form({
       [96, -147],
       [112, -148],
     ],
-    size: 20,
+    size: 21,
     iris: 'accent',
   },
   head: [96, -140],

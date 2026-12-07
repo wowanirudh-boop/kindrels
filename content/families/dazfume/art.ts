@@ -313,10 +313,10 @@ const dazscorch = form({
       'body',
       4,
       {
-        belly: { fill: 'second', depth: 0.22 },
-        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.11, angle: 30, area: [0.12, 0, 0.88, 1] },
+        belly: { fill: 'second', depth: 0.14 },
+        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.1, angle: 30, area: [0.12, 0, 0.88, 1] },
       },
-      el('base', -22, -110, 84, 52, 22),
+      el('base', -22, -110, 90, 58, 22),
     ),
     px(
       'vents',
@@ -324,7 +324,7 @@ const dazscorch = form({
       5,
       { role: 'feature' },
       ...[-46, -10, 26].flatMap((u, i) => {
-        const top = 52 * Math.sqrt(1 - (u / 84) ** 2);
+        const top = 58 * Math.sqrt(1 - (u / 90) ** 2);
         const h = 30 - i * 3;
         return [
           sub(
@@ -344,7 +344,7 @@ const dazscorch = form({
       'body',
       6,
       {},
-      el('base', 52, -78, 30, 34, 36),
+      el('base', 56, -76, 32, 36, 36),
       lw('M34 -100Q52 -80 52 -50', 0.7),
       lw('M66 -108Q80 -100 84 -84', 0.6),
     ),
@@ -388,7 +388,7 @@ const dazscorch = form({
           [88, -46],
           [94, -8],
         ],
-        9.5,
+        8.5,
         true,
       ),
       ...leg(
@@ -397,7 +397,7 @@ const dazscorch = form({
           [32, -54],
           [22, -8],
         ],
-        9.5,
+        8.5,
         true,
       ),
       ...leg(
@@ -406,7 +406,7 @@ const dazscorch = form({
           [-84, -78],
           [-82, -8],
         ],
-        9.5,
+        8.5,
         true,
       ),
     ),

@@ -11,9 +11,11 @@ import {
   pc,
   provenance,
   px,
+  scarBrow,
   sub,
   tube,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'kragtusk';
@@ -109,16 +111,11 @@ const kragtusk = form({
       5,
       ca('base', 38, -130, 32, -80, 22, 20),
       ca('base', 32, -80, 50, -62, 20, 17),
+      // Fighting cue: the fore-flipper's wrist bound in broad ivory wraps above the fist.
+      ...wraps('second', [38, -130], [32, -80], 21, { n: 2, from: 0.45, to: 0.9, band: 13 }),
       ...fist(58, -62, 19, -14),
     ),
-    px(
-      'head',
-      'head',
-      6,
-      { surface: 'matte' },
-      el('base', 76, -192, 40, 34, -8),
-      lw('M54 -210Q66 -218 84 -218', 0.6),
-    ),
+    px('head', 'head', 6, { surface: 'matte' }, el('base', 76, -192, 40, 34, -8)),
     px(
       'tusks',
       'jaw',
@@ -137,7 +134,8 @@ const kragtusk = form({
       8,
       { surface: 'fur', role: 'feature' },
       sub(tuft('base', [102, -170], [104, -156], 4, 46), 0.45),
-      sub(lf('base', 70, -212, 112, -214, 13, -5), 0.5),
+      // Fighting cue: a heavy scarred dark brow over the near eye.
+      ...scarBrow('accent', [101, -199], 15),
       el('base', 91, -180, 20, 18),
       el('base', 113, -180, 20, 18),
       lw('M88 -172L86 -162', 0.7),

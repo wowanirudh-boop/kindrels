@@ -4,10 +4,10 @@ import {
   ci,
   el,
   form,
-  glowRim,
   lf,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pc,
@@ -40,6 +40,40 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, toe: Toe, haunch = true) =
     sub(el(toe, x + 3, y - 2, t * 0.62 + 2, 8), 0.5),
   ];
 };
+
+/**
+ * Light: a glow rim along the lit edge of a tilted ellipse body (cx, cy, rx, ry, rot), `thick`
+ * units deep between angles a0 and a1 of the body's own frame; a marking clipped to the body.
+ */
+function rim(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  thick: number,
+  a0: number,
+  a1: number,
+) {
+  const t = (rot * Math.PI) / 180;
+  const at = (a: number, rxx: number, ryy: number, dy = 0) => {
+    const u = rxx * Math.cos((a * Math.PI) / 180);
+    const v = ryy * Math.sin((a * Math.PI) / 180) + dy;
+    return [
+      Math.round(cx + u * Math.cos(t) - v * Math.sin(t)),
+      Math.round(cy + u * Math.sin(t) + v * Math.cos(t)),
+    ];
+  };
+  const pts: number[] = [];
+  for (let i = 0; i <= 8; i++) pts.push(...at(a0 + ((a1 - a0) * i) / 8, rx * 1.08, ry * 1.08));
+  for (let i = 8; i >= 0; i--)
+    pts.push(...at(a0 + ((a1 - a0) * i) / 8, rx - thick * 0.6, ry - thick, thick * 0.35));
+  return mk(po('accent', ...pts));
+}
+
+/** Rust-rose calf stripes over the haunch, drawn as markings so the glow rim can share the piece. */
+const stripes = (at: XY[], run: XY, w: number) =>
+  at.map(([x, y]) => mk(lf('extra', x, y, x + run[0], y + run[1], w, 0)));
 
 /**
  * The standing mane: one brush along the neck crest from poll to withers, its top edge cut into
@@ -116,10 +150,18 @@ const wakefoal = form({
       {
         ...fur,
         belly: { fill: 'second', depth: 0.34 },
-        marking: { kind: 'stripes', fill: 'extra', n: 4, size: 0.1, angle: 8, area: [0.08, 0, 0.62, 0.7] },
       },
       el('base', -8, -106, 58, 34, -4),
-      glowRim('accent', -8, -106, 58, 34, 11, 210, 300),
+      ...stripes(
+        [
+          [-54, -146],
+          [-38, -146],
+          [-22, -146],
+        ],
+        [-4, 50],
+        12,
+      ),
+      rim(-8, -106, 58, 34, -4, 11, 225, 320),
     ),
     pc(
       'legs',
@@ -167,7 +209,7 @@ const wakemane = form({
       'legsF',
       'legFF',
       1,
-      ...leg([28, -160], [62, -176], [84, -148], 15, 'accent'),
+      ...leg([26, -166], [62, -194], [94, -184], 15, 'accent'),
       ...leg([-64, -88], [-46, -52], [-72, -18], 17, 'accent'),
     ),
     pc(
@@ -184,24 +226,32 @@ const wakemane = form({
       {
         ...fur,
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'stripes', fill: 'extra', n: 3, size: 0.09, angle: 8, area: [0.05, 0, 0.42, 0.6] },
       },
-      el('base', -12, -124, 84, 40, -40),
-      glowRim('accent', -12, -124, 84, 40, 12, 200, 290),
+      el('base', -12, -124, 84, 44, -40),
+      ...stripes(
+        [
+          [-74, -134],
+          [-55, -150],
+          [-36, -166],
+        ],
+        [30, 40],
+        13,
+      ),
+      rim(-12, -124, 84, 44, -40, 11, 215, 290),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([40, -156], [78, -156], [74, -116], 16, 'accent'),
+      ...leg([40, -158], [84, -168], [92, -132], 16, 'accent'),
       ...leg([-48, -88], [-26, -52], [-44, -18], 18, 'accent'),
     ),
-    px('sun', 'crest', 4, { role: 'feature' }, rayFrill('accent', [56, -214], 22, 78, 170, 290, 6)),
+    px('sun', 'crest', 4, { role: 'feature' }, rayFrill('second', [50, -210], 22, 74, 160, 290, 6)),
     pc('neck', 'body', 5, ca('base', 34, -170, 64, -222, 30, 20)),
-    px('mane', 'crest', 5, { role: 'hook' }, ...mane([76, -252], [30, -176], 5, 40)),
+    px('mane', 'crest', 5, { role: 'hook' }, ...mane([76, -252], [30, -176], 5, 38)),
     pc('earF', 'earF', 5, lf('base', 76, -254, 64, -282, 16, 3)),
     px('head', 'head', 6, fur, ...head([80, -240], [112, -206], 22)),
-    pc('ear', 'earN', 7, lf('base', 86, -256, 92, -288, 17, -3), lf('second', 86, -260, 91, -282, 12, -2)),
+    pc('ear', 'earN', 7, lf('base', 86, -256, 92, -288, 17, -3), lf('second', 86, -260, 91, -282, 13, -2)),
     px('forelock', 'head', 7, { role: 'feature' }, sub(tuft('accent', [90, -254], [112, -264], 3, 18), 0.45)),
   ],
   eyes: {
@@ -210,7 +260,7 @@ const wakemane = form({
       [86, -236],
       [102, -232],
     ],
-    size: 21,
+    size: 23,
     iris: 'extra',
   },
   head: [94, -228],

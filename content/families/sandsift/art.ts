@@ -246,20 +246,57 @@ const duneloop = form({
   dx: 0,
 });
 
-/** Stage 3: rears up tall from a wide ground coil, the long tail laid flat behind it. */
-const STAR: P[] = [
-  [-156, -10, 8],
-  [-124, -14, 12],
-  [-86, -20, 16],
-  [-46, -24, 20],
-  [-6, -24, 23],
-  [30, -34, 24],
-  [50, -76, 24],
-  [44, -130, 23],
-  [56, -184, 22],
-  [90, -222, 21],
-  [130, -232, 20],
+/** Stage 3: the body wound up into a tall tower of three stacked coils, the neck rearing from the top. */
+const RINGS: P[][] = [
+  [
+    [-56, -140, 21],
+    [-30, -128, 23],
+    [2, -124, 24],
+    [32, -128, 24],
+    [54, -140, 23],
+  ],
+  [
+    [-88, -92, 25],
+    [-46, -78, 27],
+    [0, -74, 28],
+    [44, -78, 28],
+    [82, -92, 26],
+  ],
+  [
+    [-150, -14, 10],
+    [-112, -24, 22],
+    [-64, -26, 29],
+    [0, -24, 31],
+    [62, -28, 30],
+    [110, -44, 28],
+  ],
 ];
+const NECK: P[] = [
+  [40, -134, 23],
+  [62, -178, 22],
+  [52, -224, 21],
+  [62, -262, 20],
+  [92, -284, 19],
+];
+/** A pale star on the night-blue stripe at point i of a coil. */
+const star = (pts: P[], i: number) => {
+  const [x, y] = band(pts)[i] as P;
+  return mk(ci('extra', R(x), R(y), 9));
+};
+/** One coil of the tower: a tube with the star stripe and a star; the bottom coil is soil-crusted. */
+const coil = (id: string, pts: P[], z: number, at: number, soil = false) =>
+  px(
+    id,
+    'body',
+    z,
+    { ...scales, role: id === 'coil1' ? 'hook' : undefined },
+    pa('base', tube(pts)),
+    ...[pts[pts.length - 1] as P, ...(soil ? [] : [pts[0] as P])].map(([x, y, r]) => ci('base', x, y, r)),
+    mk(pa('accent', tube(band(pts)))),
+    star(pts, at),
+    ...(soil ? [crust(-170, 120, -18, 7), ...rattle(pts, 3)] : []),
+  );
+
 const starwinder = form({
   id: 'starwinder',
   family,
@@ -267,45 +304,41 @@ const starwinder = form({
   cls: 'l',
   palette,
   pieces: [
+    coil('coil3', RINGS[0] as P[], 1, 2),
     px(
       'body',
       'body',
-      1,
-      { ...scales, role: 'hook' },
-      el('base', -16, -26, 92, 24),
-      pa('base', tube(STAR)),
-      mk(pa('accent', tube(band(STAR)))),
-      mk(ci('extra', -84, -30, 8)),
-      mk(ci('extra', -20, -36, 8)),
-      mk(ci('extra', 40, -100, 8)),
-      mk(ci('extra', 64, -196, 8)),
-      lw('M-84 -30L-20 -36L40 -100L64 -196', 0.55),
-      ...keels(STAR, 4, 8, 'extra'),
-      ...rattle(STAR, 3),
-      crust(-170, 80, -16, 7),
+      1.2,
+      scales,
+      pa('base', tube(NECK)),
+      mk(pa('accent', tube(band(NECK)))),
+      star(NECK, 2),
+      ...keels(NECK, 1, 3, 'extra'),
     ),
-    px('head', 'head', 3, scales, ...head(160, -220, 44, 29, 22)),
-    belly(STAR, 4, [-170, 80, -16, 7]),
+    belly(NECK, 0),
+    coil('coil2', RINGS[1] as P[], 1.6, 1),
+    coil('coil1', RINGS[2] as P[], 1.8, 3, true),
+    px('head', 'head', 3, scales, ...head(124, -284, 44, 29, 14)),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [158, -230],
-      [178, -222],
+      [122, -294],
+      [142, -289],
     ],
     size: 20,
     iris: 'accent',
     lid: 0.2,
     tilt: 0.5,
   },
-  head: [158, -224],
-  mouth: [186, -192],
-  center: [0, -80],
+  head: [122, -288],
+  mouth: [152, -262],
+  center: [0, -90],
   motion: motion('slither', 'strike', 0.4, 0.03),
   anatomy: ['noLegs', 'jaws', 'tail'],
-  hook: 'rears tall; a night-blue stripe with pale stars runs down its back',
-  k: 0.84,
-  dx: -10,
+  hook: 'winds up into a tall tower of coils; a night-blue stripe with pale stars runs down its back',
+  k: 0.8,
+  dx: -2,
 });
 
 export default {

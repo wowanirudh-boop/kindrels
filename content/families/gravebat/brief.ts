@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a small lilac bat with scalloped finger-strutted wings, glowing ears, a tail wisp and a few linen tatters',
+        'base: a small upright lilac bat with scalloped finger-strutted wings folded round it like a cloak, glowing ears, a tail wisp and a few linen tatters',
       anatomy: ['wings', 'jaws', 'floating'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'the wings grow a fourth finger and tear into ragged teeth hung with long linen strips; a skull-pale mask with a fang appears (the new feature)',
+        'levels out into a swooping glide: the wings sweep up and back, grow a fourth finger and tear into ragged teeth hung with long linen strips, the body trails off into a long wisp, and a skull-pale mask with a fang appears (the new feature)',
       anatomy: ['wings', 'jaws', 'floating'],
     },
   ],
