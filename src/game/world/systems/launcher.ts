@@ -1,16 +1,14 @@
 /**
  * The battle launcher port (REVIEW.md C9). The world asks for battles with a `BattleRequest`;
- * the real launcher (`src/game/battle/launcher.ts`, built by the battle tracks) builds the
- * setup and runs the battle scene. Until it lands, the overworld uses the fake below, which
+ * the battle launcher (`src/game/battle/launcher.ts`) builds the setup and the battle scene
+ * (track T17) plays it. Until that scene lands, the overworld uses the fake below, which
  * records each request and answers with a win after a short pause.
  */
 import type { BattleRequest, BattleResult, StartBattle } from '../../../contracts/battle';
-import { rulesPresetId } from '../../../contracts/ids';
+import { presetIdFor } from '../../../engine/battle/features/presets';
 
-/** The rules preset a wild battle asks for (the battle tracks define the presets). */
-export const WILD_RULES_PRESET = rulesPresetId('wild');
-/** The rules preset of an ordinary trainer battle started by a script. */
-export const TRAINER_RULES_PRESET = rulesPresetId('trainer');
+/** The rules preset a wild battle asks for (the battle engine's preset for the kind). */
+export const WILD_RULES_PRESET = presetIdFor('wild');
 
 export type BattleLauncherPort = StartBattle;
 

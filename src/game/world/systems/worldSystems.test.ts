@@ -311,6 +311,21 @@ describe('scripts in the scene', () => {
     expect(t.world.value.quests['fx-lane-chat' as never]).toBe(1);
   });
 
+  it('a script battle goes through the launcher and keeps the trainer defeated', async () => {
+    const t = setup({ areaId: 'fx-lane', x: 10, y: 5, facing: 'up' });
+    await t.sys.scripts.run([{ cmd: 'battle', trainer: 'lane-master', kind: 'hall', format: 'doubles' }], {
+      region: 'tidewater',
+    });
+    expect(t.launcher.requests[0]).toMatchObject({
+      kind: 'hall',
+      format: 'doubles',
+      trainerIds: ['lane-master'],
+      rulesPreset: 'hall',
+      environment: { weather: expect.any(String) },
+    });
+    expect(t.flags.get()['trainer-lane-master-defeated' as FlagId]).toBe(true);
+  });
+
   it('defers a save asked for mid-script to the end', async () => {
     const t = setup({ areaId: 'fx-lane', x: 10, y: 5, facing: 'up' });
     t.sys.interact();

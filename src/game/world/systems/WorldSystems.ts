@@ -21,6 +21,7 @@ import {
 import type { Rng } from '../../../contracts/rng';
 import type { SliceHandle } from '../../../contracts/save';
 import type { FlagState, HabitatDef, WildEncounter, WorldEvents, WorldState } from '../../../contracts/world';
+import { presetIdFor } from '../../../engine/battle/features/presets';
 import { type EventRuntime, type QuestDef, ScriptEngine, type TriggerDef } from '../../../engine/script';
 import {
   type EncounterContext,
@@ -62,7 +63,7 @@ import {
   type TransportLine,
   type TravelItemRef,
 } from '../../../engine/world/traversal';
-import { type BattleLauncherPort, TRAINER_RULES_PRESET, WILD_RULES_PRESET } from './launcher';
+import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import type { WorldUi } from './ui';
 
 /** What the systems need from the scene. */
@@ -457,7 +458,7 @@ export class WorldSystems {
       kind,
       format,
       trainerIds: [trainerId as TrainerId],
-      rulesPreset: TRAINER_RULES_PRESET,
+      rulesPreset: presetIdFor(kind),
       environment: this.environmentHere(),
     };
     return this.during(async () => {
