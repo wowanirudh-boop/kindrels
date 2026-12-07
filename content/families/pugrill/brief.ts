@@ -3,35 +3,37 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('pugrill'),
-  version: 1,
+  version: 2,
   concept:
-    'A mantis shrimp of the shore beneath the Sky Shelf that boxes with two club fists folded under its head; it grows into a heavy armoured brawler.',
+    'A skeleton shrimp of the shore beneath the Sky Shelf: a gaunt stick of a crustacean that stands upright on hooked hind legs clamped to a stone and spars with a pair of big hinged jack-knife claws held up in a guard. It grows taller and braced, then armoured and spiked, lunging off its stone with massive claw forearms.',
   inspiration: [
-    'peacock mantis shrimp: smashing clubs folded under the head, stalked eyes, a segmented abdomen and a tail fan',
-    'a boxer in a crouched guard, fists up and shoulders armoured',
+    'skeleton shrimp (caprellid amphipods): a thin segmented body standing upright on hooked hind legs, big grasping claws on the second segment, gill paddles on the middle segments, two pairs of antennae',
+    'skeleton shrimp males that fight with their enlarged claws',
+    'a boxer in a high guard, then lunging',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: [
     'tide pools on the shore beneath the shelf',
-    'rubble reefs where fallen Astra stone meets the sea',
+    'weed-grown stones where fallen Astra stone meets the sea',
   ],
   plan: 'crustacean',
-  motion: 'bob idle with the clubs twitching; strike attack (a club punch); Pugmauler slams',
+  motion: 'sway idle with the claws twitching in guard; strike attack (a claw jab); Pugmauler slams',
   typeLogic:
-    'Fighting: the mantis shrimp punches with the fastest strike in the sea. The clubs are its fists, and the carapace grows trapezoid armour plates like a brawler’s guard.',
+    'Fighting: it spars with its claws held up like a boxer, guard then jab then lunge. Brick red and tan, with trapezoid plates and spines on the armoured final form.',
   palette: { base: '#C8453A', second: '#F2D0A4', accent: '#2FA39B', extra: '#6E2236' },
   typeCueSlot: 'base',
   shapeCues: {
     fighting:
-      'big fists: two club fists held forward under the head; trapezoid armour plates on the back; brick red with tan',
+      'big fists: two broad hinged claws held up in a guard, the tan finger folded like a jack-knife; maroon spines and a trapezoid plate at the last stage; brick red with tan',
   },
-  hook: 'two teal club fists folded under a head with stalked eyes; the clubs grow each stage',
+  hook: 'a gaunt upright stick-segmented body with big hinged jack-knife claws held up in a guard',
   anchors: [
-    'brick-red banded carapace with a tan belly',
-    'teal club heels and teal eye bulbs on stalks',
-    'segmented abdomen ending in a fanned tail',
+    'a thin brick-red body of stacked segments standing upright, with teal gill paddles on the middle segments',
+    'big hinged claws (a broad red palm with a tan hooked finger folded against maroon spines) held up in a guard',
+    'two pairs of antennae: a long red upper pair and a shorter tan lower pair',
+    'hooked hind legs clamped to a sandy stone',
   ],
-  eyes: 'round house eyes set in teal bulbs on two short stalks above the head; maroon iris',
+  eyes: 'round house eyes set low on the side of the small head, maroon iris; keen at stage 2, stern at stage 3',
   stages: [
     {
       formId: formId('pugrill'),
@@ -40,8 +42,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting'],
-      change: 'base: a small round mantis shrimp crouched low, two small club fists folded under its head',
-      anatomy: ['claws', 'legs', 'shell', 'tail'],
+      change:
+        'base: a small skeleton shrimp standing upright on three hooked hind legs on a stone, five body segments, one big claw raised in front of its face',
+      anatomy: ['claws', 'legs', 'shell'],
     },
     {
       formId: formId('pugstrike'),
@@ -52,8 +55,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'rears its front up into a boxing guard with bigger clubs raised; trapezoid armour plates appear along the back',
-      anatomy: ['claws', 'legs', 'shell', 'tail'],
+        'taller, with seven segments and three gill paddles; the hind legs brace wide across a broad stone and both claws go up, one high behind the head and one forward, in a full guard',
+      anatomy: ['claws', 'legs', 'shell'],
     },
     {
       formId: formId('pugmauler'),
@@ -64,16 +67,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'a heavy armoured brawler: huge clubs with a spiked heel guard held high, the back plates thickened into a shoulder ridge',
-      anatomy: ['claws', 'legs', 'shell', 'tail'],
+        'crouches into a forward lunge: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms',
+      anatomy: ['claws', 'legs', 'shell'],
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a crab. No wide flat carapace on splayed legs and no pincers: the body is long, the abdomen is segmented and ends in a tail fan, and the fists are clubs with no opening finger.',
-    'Archetypes avoided: a lobster with one giant pincer that fires water; a boxing kangaroo; a crab with a shell on its back. The fists are part of the body, never gloves.',
-    'Roster: other red fighting forms with big fists stand upright on two legs; this one stays low on walking legs with its tail on the ground.',
+    'Danger list: a mantis shrimp. No club fists, no stalked eyes, no tail fan, no wide carapace: the body is a stick of segments standing upright and the claws are broad palms with a folding finger.',
+    'Danger list: a praying mantis. It keeps crustacean antennae (two pairs), a segmented stick body with gill paddles, hooked hind legs and no wings or triangular head.',
+    'Archetypes avoided: a crab or lobster with pincers; a boxing kangaroo. The claws are part of the body, never gloves.',
   ],
-  nameNotes: 'Pug (pugilist, a boxer) + grill (krill, a shrimp); pug + strike; pug + mauler.',
+  nameNotes:
+    'Pug (pugilist, a boxer) + grill (krill, a small crustacean); pug + strike; pug + mauler. Names kept from version 1.',
   alternates: ['Pummelprawn', 'Pugsquill'],
-  lore: 'Gondola riders hear the shore beneath the Sky Shelf crack like a rifle at low tide: a Pugmauler opening shellfish on the fallen stone.',
+  lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
 };

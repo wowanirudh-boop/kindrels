@@ -555,7 +555,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'riftweave',
     'riftloom',
     'oozeskip',
-    'oozegill',
+    'oozewade',
     'oozebarrow',
     'nettlepuff',
     'nettlesail',

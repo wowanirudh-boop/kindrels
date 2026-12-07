@@ -2,7 +2,6 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
   el,
   form,
   lf,
@@ -11,129 +10,97 @@ import {
   motion,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'umbersnout';
-/** Umber fur, pale cream paws, a pink star nose, dark packed soil and roots. */
-const palette = { base: '#8A6A4A', second: '#E8D2AE', accent: '#E8848E', extra: '#584330' };
+/** Umber fur, cream belly and claws, pale tan spines, a dark leathery beak and soil. */
+const palette = { base: '#8A6A4A', second: '#E8D2AE', accent: '#D9B98A', extra: '#4E3A2A' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const rd = (v: number) => Math.round(v * 10) / 10;
 
-/** The star nose: a fan of fleshy pink rays around a nose disc. */
-function star(cx: number, cy: number, r: number, n: number) {
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const a = ((-150 + (300 * i) / (n - 1)) * Math.PI) / 180;
-    out.push(sub(lf('accent', cx, cy, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 14, 0), 0.4));
-  }
-  out.push(sub(ci('accent', cx, cy, r * 0.42), 0.4));
-  return out;
-}
-
 /**
- * A clean mound of packed soil sitting on the back from `l` to `r`, domed `h` high with a
- * gently lumped underside and a strata seam. A few kinked roots (x, y, length, sway) taper down
- * from its lower edge, with fine root hairs drawn on the soil above each; `w` is the root width.
+ * Spines poking out of the coarse fur along an elliptical back (cx, cy, rx, ry): one spine per
+ * angle in `angs` (degrees, -90 is straight up), each `len` long and `w` wide, leaning back by
+ * `lean` degrees. The base sits inside the fur so each spine reads as rooted.
  */
-function soil(l: XY, r: XY, h: number, roots: [number, number, number, number][], w: number) {
-  const at = (t: number): XY => [
-    rd(l[0] + (r[0] - l[0]) * t),
-    rd(l[1] + (r[1] - l[1]) * t - h * Math.sin(Math.PI * t) ** 0.5),
-  ];
-  const m = at(0.5);
-  let d = `M${l[0]} ${l[1]}Q${at(0.12).join(' ')} ${at(0.25).join(' ')}Q${m[0]} ${m[1] - 6} ${at(0.75).join(' ')}Q${at(0.88).join(' ')} ${r[0]} ${r[1]}`;
-  for (let i = 1; i <= 3; i++) {
-    const a = 1 - (i - 1) / 3;
-    const b = 1 - i / 3;
-    const x0 = l[0] + (r[0] - l[0]) * a;
-    const y0 = l[1] + (r[1] - l[1]) * a;
-    const x1 = l[0] + (r[0] - l[0]) * b;
-    const y1 = l[1] + (r[1] - l[1]) * b;
-    d += `Q${rd((x0 + x1) / 2)} ${rd((y0 + y1) / 2 + 12)} ${rd(x1)} ${rd(y1)}`;
-  }
-  const out = [pa('extra', `${d}Z`)];
-  const s0 = at(0.2);
-  const s1 = at(0.8);
-  out.push(
-    lw(
-      `M${s0[0]} ${rd(s0[1] + h * 0.35)}Q${m[0]} ${rd(m[1] + h * 0.25)} ${s1[0]} ${rd(s1[1] + h * 0.35)}`,
-      0.7,
-    ),
-  );
-  for (const [j, [x, y, len, sway]] of roots.entries()) {
-    const pts: [number, number, number][] = [
-      [x, y - 6, w],
-      [x + sway * 0.4, y + len * 0.35, w * 0.9],
-      [x - sway * 0.1, y + len * 0.68, w * 0.8],
-      [x + sway * 0.4, y + len * 0.9, w * 0.72],
-    ];
-    const tip: XY = [x + sway * 1.2, y + len];
-    const L: number[] = [];
-    const R: number[] = [];
-    pts.forEach(([px0, py0, pw], i) => {
-      const a = pts[Math.max(0, i - 1)] as [number, number, number];
-      const b = (pts[i + 1] ?? [...tip, 0]) as [number, number, number];
-      const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      const nx = (-(b[1] - a[1]) / n) * (pw / 2);
-      const ny = ((b[0] - a[0]) / n) * (pw / 2);
-      L.push(rd(px0 + nx), rd(py0 + ny));
-      R.unshift(rd(px0 - nx), rd(py0 - ny));
-    });
-    out.push(sub(po('extra', ...L, ...tip, ...R), 0.45));
-    if (j < roots.length - 1)
-      out.push(
-        lw(`M${x - 12} ${y - 12}L${x} ${y - 4}L${x + 10} ${y - 14}M${x} ${y - 4}L${x + 1} ${y - 16}`, 0.6),
-      );
-  }
-  return out;
-}
-
-/** A shovel forepaw: arm, a broad pale palm turned out with two seams, four long pale claws. */
-function spade(sh: XY, el0: XY, wr: XY, t: number, ang: number) {
-  const a = (ang * Math.PI) / 180;
-  const c: XY = [wr[0] + Math.cos(a) * t * 0.9, wr[1] + Math.sin(a) * t * 0.9];
-  const n: XY = [-Math.sin(a), Math.cos(a)];
-  const tips: XY[] = [-1.1, -0.4, 0.3, 1].map((v) => [
-    c[0] + Math.cos(a) * t * 0.9 + n[0] * v * t * 0.62,
-    c[1] + Math.sin(a) * t * 0.9 + n[1] * v * t * 0.62,
-  ]);
-  const seam = (v: number) =>
-    lw(
-      `M${c[0] + n[0] * v * t} ${c[1] + n[1] * v * t}l${Math.cos(a) * t * 0.8} ${Math.sin(a) * t * 0.8}`,
-      0.6,
+function spines(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  angs: number[],
+  len: number,
+  w: number,
+  lean: number,
+) {
+  return angs.map((a0, i) => {
+    const a = (a0 * Math.PI) / 180;
+    const bx = cx + rx * Math.cos(a);
+    const by = cy + ry * Math.sin(a);
+    // Outward normal of the ellipse, leaned back towards -x.
+    let nx = Math.cos(a) / rx;
+    let ny = Math.sin(a) / ry;
+    const n = Math.hypot(nx, ny);
+    nx /= n;
+    ny /= n;
+    const t = (-lean * Math.PI) / 180;
+    const ux = nx * Math.cos(t) - ny * Math.sin(t);
+    const uy = nx * Math.sin(t) + ny * Math.cos(t);
+    const l = len * (i % 2 === 0 ? 1 : 0.82);
+    return lf(
+      'accent',
+      rd(bx - ux * 8),
+      rd(by - uy * 8),
+      rd(bx + ux * l),
+      rd(by + uy * l),
+      w,
+      i % 2 ? 2 : -2,
     );
+  });
+}
+
+/** Coarse fur seams: short hooked strokes. */
+const seams = (pts: [number, number, number][]) =>
+  pts.map(([x, y, r]) => lw(`M${x - r} ${y - r * 0.4}Q${x} ${y + r * 0.5} ${x + r} ${y}`, 0.6));
+
+/** The tubular beak: a long tapering leathery tube with two crease rings and a nostril tip. */
+function beak(pts: [number, number, number][], rings: XY[], tip: XY) {
   return [
-    ca('base', sh[0], sh[1], el0[0], el0[1], t * 1.05, t * 0.85),
-    sub(ca('base', el0[0], el0[1], wr[0], wr[1], t * 0.85, t * 0.7), 0.5),
-    sub(el('second', c[0], c[1], t * 1.25, t * 0.9, ang), 0.5),
-    seam(-0.3),
-    seam(0.35),
-    ...claws('second', tips, t * 1.1, ang, 0.3),
+    sub(pa('extra', tube(pts)), 0.55),
+    ...rings.map(([x, y]) => lw(`M${x - 3} ${y - 7}Q${x + 3} ${y} ${x - 1} ${y + 7}`, 0.6)),
+    lw(`M${tip[0] - 4} ${tip[1] - 3}l3 3`, 0.7),
   ];
 }
 
-const hind = (hip: XY, knee: XY, ankle: XY, t: number, len = 2.6) =>
+const leg = (
+  hip: XY,
+  knee: XY,
+  ankle: XY,
+  t: number,
+  dir: 1 | -1,
+  fill: 'base' | 'extra' = 'base',
+  len = 2.8,
+) =>
   limb({
     hip,
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.55,
-    fill: 'base',
+    shin: t * 0.62,
+    fill,
     foot: 'paw',
-    footFill: 'second',
-    footLen: t * 0.55 * len,
+    footFill: 'base',
+    footLen: t * 0.62 * len,
+    toes: 3,
+    claws: 'second',
+    dir,
   });
-
-/** Velvet fur seams: short arcs. */
-const seams = (pts: [number, number, number][]) =>
-  pts.map(([x, y, r]) => lw(`M${x - r} ${y}Q${x} ${y + r * 0.7} ${x + r} ${y}`, 0.6));
 
 const umbersnout = form({
   id: 'umbersnout',
@@ -148,87 +115,89 @@ const umbersnout = form({
       'legsF',
       'legFF',
       1,
-      ...hind([-82, -70], [-56, -34], [-76, -12], 17),
-      ...spade([30, -54], [42, -32], [52, -16], 15, 0),
+      ...leg([-60, -52], [-70, -26], [-86, -12], 15, -1),
+      ...leg([26, -50], [38, -26], [46, -12], 15, 1),
     ),
+    pc('tail', 'tail1', 2, ca('base', -88, -58, -104, -52, 10, 7)),
     pc(
-      'tail',
-      'tail1',
-      2,
-      ca('base', -96, -74, -104, -98, 11, 7),
-      sub(tuft('base', [-102, -92], [-108, -114], 3, 16), 0.45),
-    ),
-    px(
-      'body',
+      'spines',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.26 } },
-      pa(
-        'base',
-        'M-108 -60C-110 -96 -70 -114 -20 -114C30 -114 60 -100 76 -80L70 -34C40 -20 -40 -18 -84 -26C-102 -32 -108 -44 -108 -60Z',
-      ),
-      ...seams([
-        [-82, -84, 10],
-        [-40, -78, 11],
-        [0, -84, 10],
-        [-60, -58, 10],
-        [-18, -56, 11],
-      ]),
+      ...spines(-14, -66, 80, 50, [-140, -127, -114, -101, -88, -75, -62, -49, -36], 54, 12, 22),
     ),
     px(
-      'clod',
+      'body',
       'body',
       4,
-      { surface: 'stone', role: 'hook' },
-      ...soil(
-        [-80, -100],
-        [14, -110],
-        34,
-        [
-          [-72, -100, 44, -10],
-          [-30, -102, 36, 10],
-          [8, -106, 30, 10],
-        ],
-        13,
+      { ...fur, belly: { fill: 'second', depth: 0.24 } },
+      pa(
+        'base',
+        'M-96 -52C-100 -94 -58 -118 -12 -118C34 -118 64 -98 72 -66C76 -42 58 -28 28 -24C-10 -20 -56 -20 -82 -28C-94 -32 -96 -42 -96 -52Z',
       ),
+      ...seams([
+        [-70, -76, 9],
+        [-38, -92, 10],
+        [-2, -94, 9],
+        [32, -84, 9],
+        [-56, -50, 9],
+        [-12, -58, 10],
+        [26, -52, 9],
+      ]),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...hind([-66, -72], [-30, -34], [-50, -12], 17),
-      ...spade([46, -60], [62, -36], [72, -17], 17, -4),
+      ...leg([-44, -46], [-50, -22], [-70, -12], 17, -1),
+      ...leg([40, -48], [56, -26], [62, -12], 16, 1),
     ),
     px(
       'head',
       'head',
       6,
-      fur,
-      el('base', 66, -92, 44, 36, -22),
-      sub(ca('base', 90, -110, 110, -136, 20, 14), 0.5),
-      lw('M100 -106Q110 -116 114 -126', 0.7),
-      sub(tuft('base', [36, -112], [34, -134], 3, 26), 0.45),
-      sub(tuft('second', [70, -66], [80, -54], 3, 20), 0.45),
-      ...star(117, -146, 17, 7),
+      { ...fur, role: 'hook' },
+      el('base', 70, -70, 30, 25, 12),
+      sub(tuft('base', [56, -90], [48, -104], 3, 18), 0.45),
+      ...beak(
+        [
+          [86, -64, 11],
+          [106, -50, 8.5],
+          [122, -32, 6],
+          [130, -18, 5],
+        ],
+        [
+          [98, -57],
+          [115, -41],
+        ],
+        [129, -17],
+      ),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [78, -110],
-      [96, -116],
+      [70, -78],
+      [84, -79],
     ],
-    size: 23,
+    size: 21,
     iris: 'extra',
   },
-  head: [66, -94],
-  mouth: [112, -112],
-  center: [-14, -70],
+  head: [70, -70],
+  mouth: [128, -20],
+  center: [-14, -60],
   motion: motion('breathe', 'lunge', 0.5, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a pink star nose and a flat clod of packed soil on its back, trailing pale rootlets',
-  k: 0.86,
+  hook: 'a long tubular leathery beak and short pale spines poking through coarse umber fur',
+  k: 0.89,
+  dx: -2,
+  dy: -1,
 });
+
+/** Soil clods kicked back by the hind feet, and the heap the beak and forepaws dig into. */
+function heap(l: number, r: number, h: number): string {
+  const m = (l + r) / 2;
+  return `M${l} 0C${l + 8} ${-h * 0.6} ${m - 30} ${-h} ${m} ${-h}C${m + 28} ${-h} ${r - 10} ${-h * 0.55} ${r} 0Z`;
+}
 
 const umberdelve = form({
   id: 'umberdelve',
@@ -243,91 +212,99 @@ const umberdelve = form({
       'legsF',
       'legFF',
       1,
-      ...hind([-90, -70], [-62, -36], [-88, -12], 22),
-      ...spade([30, -110], [58, -70], [76, -22], 20, -4),
+      ...leg([-80, -124], [-96, -68], [-128, -14], 20, -1, 'base', 2.6),
+      ...leg([48, -74], [70, -44], [84, -16], 21, 1),
     ),
+    pc('tail', 'tail1', 2, ca('base', -122, -150, -140, -160, 12, 9)),
     pc(
-      'tail',
-      'tail1',
-      2,
-      ca('base', -110, -44, -132, -30, 12, 8),
-      sub(tuft('base', [-126, -34], [-142, -24], 3, 18), 0.45),
+      'spines',
+      'body',
+      3,
+      ...spines(-26, -110, 112, 58, [-158, -144, -130, -116, -102, -88, -74, -60, -46, -32, -18], 64, 16, 8),
     ),
     px(
       'body',
       'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.26 } },
+      4,
+      { ...fur, belly: { fill: 'second', depth: 0.22 } },
       pa(
         'base',
-        'M-118 -40C-124 -84 -96 -132 -50 -164C-14 -190 30 -200 58 -186L80 -136C78 -96 60 -58 34 -36C-6 -18 -72 -14 -100 -20C-112 -24 -118 -32 -118 -40Z',
+        'M-138 -140C-140 -182 -84 -196 -30 -184C24 -172 80 -138 96 -96C106 -68 92 -46 62 -42C20 -38 -30 -50 -78 -70C-116 -86 -136 -112 -138 -140Z',
       ),
       ...seams([
-        [-88, -66, 11],
-        [-56, -90, 12],
-        [-50, -50, 11],
-        [-12, -70, 12],
-        [20, -96, 11],
-        [40, -130, 11],
+        [-104, -136, 10],
+        [-64, -150, 11],
+        [-20, -140, 10],
+        [20, -118, 10],
+        [-70, -100, 10],
+        [-24, -88, 10],
+        [40, -80, 9],
       ]),
     ),
     pc(
       'legs',
       'legFN',
-      4,
-      ...hind([-80, -92], [-22, -40], [-48, -12], 21, 3.3),
-      ...spade([48, -140], [92, -124], [120, -100], 22, 24),
-    ),
-    px(
-      'head',
-      'head',
       5,
-      fur,
-      el('base', 86, -176, 46, 34, 26),
-      sub(ca('base', 106, -162, 128, -140, 21, 14), 0.5),
-      lw('M110 -142Q120 -134 126 -132', 0.7),
-      sub(tuft('second', [78, -148], [84, -132], 3, 20), 0.45),
-      ...star(138, -130, 19, 9),
+      ...leg([-60, -108], [-66, -56], [-100, -14], 24, -1, 'base', 2.6),
+      ...leg([64, -70], [92, -46], [110, -18], 20, 1),
     ),
     px(
-      'mantle',
-      'body',
+      'head',
+      'head',
       6,
-      { surface: 'stone', role: 'hook' },
-      ...soil(
-        [-96, -122],
-        [40, -192],
-        44,
+      fur,
+      el('base', 104, -76, 34, 27, 32),
+      sub(tuft('base', [88, -100], [76, -118], 3, 22), 0.45),
+      ...beak(
         [
-          [-86, -126, 58, -12],
-          [-44, -148, 48, 12],
-          [-2, -168, 40, -10],
-          [32, -186, 34, 12],
+          [120, -60, 12],
+          [138, -40, 9.5],
+          [152, -20, 7.5],
         ],
-        16,
+        [[134, -46]],
+        [150, -16],
       ),
+    ),
+    px(
+      'heap',
+      'root',
+      7,
+      { surface: 'stone', role: 'hook' },
+      pa('extra', heap(108, 172, 38)),
+      sub(el('extra', 124, -38, 12, 9, -20), 0.5),
+      lw('M124 -18Q146 -26 164 -12', 0.6),
+    ),
+    px(
+      'spray',
+      'root',
+      8,
+      { surface: 'stone' },
+      // Clods kicked back by the digging hind feet.
+      sub(el('extra', -150, -66, 12, 9, -20), 0.5),
+      sub(el('extra', -156, -104, 10, 8, 30), 0.5),
+      sub(ci('extra', -146, -140, 8), 0.5),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [92, -186],
-      [110, -180],
+      [102, -88],
+      [118, -84],
     ],
-    size: 26,
+    size: 28,
     iris: 'extra',
   },
-  head: [92, -176],
-  mouth: [132, -126],
-  center: [-20, -100],
+  head: [104, -78],
+  mouth: [150, -24],
+  center: [-20, -110],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a slab of packed earth over the shoulders, fringed with hanging rootlets; one shovel paw raised to dig',
-  k: 0.74,
-  dx: -14,
+  hook: 'braced nose-down in a soil heap, rump high, long flared spines fanned up, hind claws spraying clods back',
+  k: 0.66,
+  dx: 0,
 });
 
 export default {
-  provenance: provenance('content/families/umbersnout/brief.ts', 'P12', 1),
+  provenance: provenance('content/families/umbersnout/brief.ts', 'P12', 2),
   arts: [umbersnout, umberdelve],
 } satisfies FormArtModule;

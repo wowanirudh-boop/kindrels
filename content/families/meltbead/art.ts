@@ -6,79 +6,30 @@ import {
   el,
   form,
   jointLeg,
+  lf,
   lw,
   mk,
   motion,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
 } from '../../art/plans/kit';
 
 const family = 'meltbead';
-/** Molten gold body, pale clear glass, ember orange-red, dark brown claws and antenna clubs. */
+/** Molten gold body, pale clear shield glass, ember orange-red, dark brown claws and antenna clubs. */
 const palette = { base: '#F2B230', second: '#FFF1CF', accent: '#E8552A', extra: '#6A3A22' };
-const mo = motion('breathe', 'slam', 0.35, 0.025);
-const glass = { surface: 'glossy' } as const;
 const r = Math.round;
 type XY = [number, number];
 
-/** A flame tongue from base (x, y) up to height h, half-width w, its tip leaning by `lean`. */
-const flame = (fill: 'accent' | 'second', x: number, y: number, h: number, w: number, lean = 0) =>
-  sub(
-    pa(
-      fill,
-      `M${x - w} ${y}Q${r(x - w * 1.1)} ${r(y - h * 0.55)} ${x + lean} ${y - h}Q${r(x + w * 1.1)} ${r(y - h * 0.55)} ${x + w} ${y}C${r(x + w)} ${r(y + w * 0.9)} ${r(x - w)} ${r(y + w * 0.9)} ${x - w} ${y}Z`,
-    ),
-    0.45,
+/** Legs on one side: each a femur and tibia from hip through knee to a hooked foot. */
+const legs = (hips: XY[], knees: XY[], feet: XY[], rad: number): Prim[] =>
+  hips.flatMap((h, i) =>
+    jointLeg('base', [h, knees[i] as XY, feet[i] as XY], rad, { hook: 'extra', knees: true }),
   );
 
-/** The ember: a pale glow, then flame tongues, each [x, h, w, lean], standing on y. */
-const ember = (cx: number, y: number, glow: number, tongues: number[][]): Prim[] => [
-  mk(el('second', cx, y - glow * 0.5, glow, glow * 0.95)),
-  ...tongues.map(([x = 0, h = 0, w = 0, l = 0]) => flame('accent', cx + x, y, h, w, l)),
-  flame('second', cx + 1, y + 2, r((tongues[0]?.[1] ?? 40) * 0.5), r((tongues[0]?.[2] ?? 12) * 0.5), 2),
-];
-
-/**
- * A tortoise-beetle shield as a glass dome: the clear outline `d`, the gold body dome seen through
- * it (a clipped patch), glass glints and seams.
- */
-/** Elytra and pronotum seams on the gold body seen through the glass. */
-function seams(g: Prim): Prim[] {
-  const [x = 0, y = 0, rx = 0, ry = 0] = g.d as number[];
-  return [
-    lw(
-      `M${r(x + rx * 0.45)} ${r(y - ry * 0.85)}Q${r(x + rx * 0.62)} ${r(y - ry * 0.4)} ${r(x + rx * 0.56)} ${y}`,
-      0.7,
-    ),
-    lw(
-      `M${r(x - rx * 0.9)} ${r(y - ry * 0.25)}Q${r(x - rx * 0.2)} ${r(y - ry * 0.5)} ${r(x + rx * 0.45)} ${r(y - ry * 0.3)}`,
-      0.6,
-    ),
-  ];
-}
-
-const dome = (d: string, gold: Prim, glints: string[]): Prim[] => [
-  pa('second', d),
-  mk(gold),
-  ...seams(gold),
-  ...glints.map((g) => lw(g, 0.7)),
-];
-
-/** Legs on one side: hips along y = hy at xs; each leg reaches out by `reach` (front forward). */
-function legs(xs: number[], hy: number, reach: number, rad: number): Prim[] {
-  return xs.flatMap((x, i) => {
-    const d = i === 0 ? 1 : i === xs.length - 1 ? -1 : 0.3;
-    const knee: XY = [r(x + d * reach * 0.75), r(hy * 0.5)];
-    const foot: XY = [r(x + d * reach), -5];
-    return jointLeg('base', [[x, hy], knee, foot], rad, { hook: 'extra', knees: true });
-  });
-}
-
-/** An elbowed, clubbed antenna: a short scape up to the elbow, a stalk forward, three dark beads. */
+/** An elbowed, clubbed antenna: a short scape up to the elbow, a stalk on, three dark beads. */
 const antenna = (x: number, y: number, ex: number, ey: number, tx: number, ty: number): Prim[] => [
   ca('base', x, y, ex, ey, 6, 5),
   sub(ca('base', ex, ey, tx, ty, 5, 5), 0.45),
@@ -87,25 +38,43 @@ const antenna = (x: number, y: number, ex: number, ey: number, tx: number, ty: n
   ),
 ];
 
-/** The beetle head under the shield front: a gold head, a clypeus plate, mandibles. */
+/** The beetle head: a gold head, a clypeus plate and two dark mandibles. */
 const head = (x: number, y: number, s: number): Prim[] => [
-  el('base', x, y, s, s * 0.8, -8),
-  sub(el('base', r(x + s * 0.62), r(y + s * 0.3), s * 0.42, s * 0.3, -20), 0.45),
+  el('base', x, y, s, s * 0.82, -8),
+  sub(el('base', r(x + s * 0.62), r(y + s * 0.34), s * 0.4, s * 0.28, -20), 0.45),
   ...claws(
     'extra',
     [
-      [r(x + s * 0.86), r(y + s * 0.5)],
-      [r(x + s * 0.66), r(y + s * 0.7)],
+      [r(x + s * 0.84), r(y + s * 0.52)],
+      [r(x + s * 0.64), r(y + s * 0.72)],
     ],
-    r(s * 0.42),
+    r(s * 0.4),
     40,
     0.6,
   ),
 ];
 
-/** The underbody between the legs (thorax and abdomen), so the legs are rooted. */
-const under = (x0: number, x1: number, y: number) =>
-  pc('under', 'body', 2, el('base', r((x0 + x1) / 2), y, r((x1 - x0) / 2), 16));
+/** Dark spots near the edge of the clear rim, and fine radial ribs in the glass. */
+const rimDetail = (cx: number, cy: number, rx: number, ry: number, spots: number[], ribs: number[] = []) => [
+  ...spots.map((a) => {
+    const t = (a * Math.PI) / 180;
+    return mk(ci('extra', r(cx + Math.cos(t) * rx * 0.8), r(cy + Math.sin(t) * ry * 0.72), 5));
+  }),
+  ...ribs.map((a) => {
+    const t = (a * Math.PI) / 180;
+    const p = [cx + Math.cos(t) * rx * 0.62, cy + Math.sin(t) * ry * 0.55];
+    const q = [cx + Math.cos(t) * rx * 0.94, cy + Math.sin(t) * ry * 0.9];
+    return lw(`M${r(p[0] ?? 0)} ${r(p[1] ?? 0)}L${r(q[0] ?? 0)} ${r(q[1] ?? 0)}`, 0.5);
+  }),
+];
+
+/* ---------------------------------------------------------------- Meltbead: a round little bead */
+
+/** The elytra: a gold dome with a fine seam, ember spots and a red-hot underglow along the rim. */
+const ely = { surface: 'glossy' } as const;
+/** Ember patches glowing through the elytra on either side of the seam. */
+const glow = (pts: [number, number, number, number][]) =>
+  pts.map(([x, y, rx, ry]) => mk(el('accent', x, y, rx, ry, -20)));
 
 const meltbead = form({
   id: 'meltbead',
@@ -115,42 +84,100 @@ const meltbead = form({
   palette,
   batch: 'P09',
   pieces: [
-    pc('antF', 'head', 1, ...antenna(80, -74, 92, -100, 116, -108)),
-    pc('legsF', 'legFF', 1, ...legs([36, 0, -36], -40, 26, 5)),
-    under(-48, 58, -40),
-    pc('head', 'head', 2, ...head(76, -56, 31)),
+    pc('antF', 'head', 1, ...antenna(82, -54, 94, -88, 118, -100)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs(
+        [
+          [34, -40],
+          [2, -40],
+          [-32, -40],
+        ],
+        [
+          [60, -40],
+          [12, -30],
+          [-54, -38],
+        ],
+        [
+          [72, -4],
+          [20, -4],
+          [-64, -4],
+        ],
+        5.5,
+      ),
+    ),
+    pc('under', 'body', 2, el('base', 4, -44, 60, 16)),
+    pc('head', 'head', 2, ...head(86, -44, 25)),
     px(
-      'dome',
+      'rim',
       'body',
       3,
-      { ...glass, role: 'hook' },
-      ...dome(
-        'M-66 -50C-90 -110 -54 -176 0 -176C54 -176 90 -110 66 -50Q0 -34 -66 -50Z',
-        el('base', 0, -66, 66, 56),
-        ['M-54 -104Q-50 -142 -20 -158', 'M-42 -128Q-40 -142 -30 -148'],
-      ),
-      ...ember(0, -86, 30, [[0, 56, 15, 4]]),
+      { surface: 'glossy', role: 'hook' },
+      el('second', 0, -60, 96, 30),
+      ...rimDetail(0, -60, 96, 30, [165, 20], [180, 145, 110, 30]),
+      lw('M-80 -50Q-56 -34 -16 -32', 0.6),
     ),
-    pc('legs', 'legFN', 4, ...legs([44, 6, -30], -38, 28, 5.5)),
-    pc('ant', 'head', 5, ...antenna(92, -78, 106, -104, 132, -106)),
+    px(
+      'elytra',
+      'body',
+      4,
+      ely,
+      pa('base', 'M-66 -62C-74 -190 56 -196 66 -66Q0 -46 -66 -62Z'),
+      sub(pa('base', 'M34 -146C60 -128 70 -100 66 -66Q54 -60 40 -58C48 -84 46 -120 34 -146Z'), 0.5),
+      mk(el('accent', -4, -54, 66, 22)),
+      ...glow([
+        [-30, -118, 12, 9],
+        [2, -146, 10, 7],
+        [-40, -86, 9, 7],
+      ]),
+      lw('M34 -140Q-10 -158 -56 -106', 0.8),
+      lw('M-42 -128Q-30 -146 -10 -152', 0.6),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...legs(
+        [
+          [44, -38],
+          [8, -36],
+          [-30, -38],
+        ],
+        [
+          [70, -34],
+          [20, -24],
+          [-56, -32],
+        ],
+        [
+          [86, -4],
+          [30, -4],
+          [-72, -4],
+        ],
+        6,
+      ),
+    ),
+    pc('ant', 'head', 6, ...antenna(94, -56, 108, -88, 132, -92)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [76, -64],
-      [94, -64],
+      [88, -50],
+      [104, -48],
     ],
-    size: 18,
+    size: 19,
   },
-  head: [78, -56],
-  mouth: [104, -38],
-  center: [0, -100],
-  k: 1.05,
-  dx: -34,
-  motion: mo,
+  head: [90, -46],
+  mouth: [110, -28],
+  center: [0, -80],
+  dx: -30,
+  motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['shell', 'legs'],
-  hook: 'a round bead of clear glass with a gold body and a small ember glowing inside, on six jointed legs',
+  hook: 'a round gold beetle dome inside a clear flat glass rim, glowing ember-red from within',
 });
+
+/* ------------------------------------------------- Meltdome: a broad glass skirt clamped to stone */
 
 const meltdome = form({
   id: 'meltdome',
@@ -160,73 +187,110 @@ const meltdome = form({
   palette,
   batch: 'P09',
   pieces: [
-    pc('antF', 'head', 1, ...antenna(96, -64, 104, -90, 124, -100)),
-    pc('legsF', 'legFF', 1, ...legs([50, 4, -46], -42, 28, 5.5)),
-    under(-70, 80, -42),
-    pc('head', 'head', 2, ...head(94, -54, 31)),
+    pc('antF', 'head', 1, ...antenna(90, -40, 104, -92, 92, -148)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...claws(
+        'extra',
+        [
+          [62, -12],
+          [-10, -10],
+          [-80, -14],
+        ],
+        14,
+        20,
+        0.3,
+      ),
+    ),
+    pc('head', 'head', 2, ...head(96, -30, 22)),
     px(
-      'dome',
+      'rim',
       'body',
       3,
-      { ...glass, role: 'hook' },
-      ...dome(
-        'M-92 -44C-92 -60 -84 -66 -74 -72C-68 -140 -36 -160 0 -160C36 -160 68 -140 74 -72C84 -66 90 -60 90 -44Q0 -30 -92 -44Z',
-        el('base', 0, -64, 70, 72),
-        ['M-60 -112Q-50 -138 -24 -146', 'M-84 -72Q0 -58 84 -72'],
-      ),
-      mk(ci('extra', -78, -56, 6)),
-      mk(ci('extra', 78, -56, 6)),
-      mk(ci('extra', -58, -50, 6)),
-      ...ember(0, -84, 32, [
-        [-14, 42, 12, -6],
-        [2, 62, 15, 4],
-      ]),
+      { surface: 'glossy', role: 'hook' },
+      el('second', 0, -74, 104, 66),
+      ...rimDetail(0, -74, 104, 66, [150, 205], [180, 135, 225, 300, 330, 90]),
+      lw('M-100 -46Q-60 -16 0 -12', 0.6),
     ),
-    pc('legs', 'legFN', 4, ...legs([58, 12, -40], -40, 30, 6)),
-    pc('ant', 'head', 5, ...antenna(108, -68, 118, -94, 136, -100)),
+    px(
+      'elytra',
+      'body',
+      4,
+      ely,
+      pa('base', 'M-88 -84C-88 -156 62 -168 84 -92C86 -56 42 -36 -2 -36C-54 -36 -88 -54 -88 -84Z'),
+      sub(pa('base', 'M54 -132C74 -122 86 -106 84 -88C76 -72 62 -64 48 -62C58 -86 60 -112 54 -132Z'), 0.5),
+      mk(el('accent', -10, -44, 84, 22)),
+      ...glow([
+        [-40, -112, 14, 9],
+        [0, -132, 12, 7],
+        [-56, -76, 10, 8],
+      ]),
+      lw('M52 -128Q-6 -140 -82 -88', 0.9),
+      lw('M-50 -118Q-30 -134 0 -136', 0.6),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...claws(
+        'extra',
+        [
+          [80, -10],
+          [24, -10],
+          [-50, -10],
+          [-94, -20],
+        ],
+        14,
+        20,
+        0.3,
+      ),
+    ),
+    pc('ant', 'head', 6, ...antenna(102, -40, 120, -88, 110, -146)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [94, -64],
-      [112, -64],
+      [98, -36],
+      [113, -33],
     ],
-    size: 18,
+    size: 19,
   },
-  head: [98, -54],
-  mouth: [124, -36],
-  center: [0, -96],
-  dx: -24,
-  motion: mo,
+  head: [100, -32],
+  mouth: [116, -16],
+  center: [0, -80],
+  dx: -6,
+  motion: motion('breathe', 'slam', 0.3, 0.02),
   anatomy: ['shell', 'legs'],
-  hook: 'a wide glass dome with a spotted clear flange rim around a gold body and a two-tongued ember',
+  hook: 'a broad flat glass skirt pressed to the stone, the gold back glowing ember-hot',
 });
 
-/** The vented crown: a stepped gold plate on the dome top with three dark vent slits. */
-const crown = (x: number, y: number): Prim[] => [
-  po(
-    'base',
-    x - 44,
-    y,
-    x - 36,
-    y - 14,
-    x - 24,
-    y - 14,
-    x - 20,
-    y - 26,
-    x + 20,
-    y - 26,
-    x + 24,
-    y - 14,
-    x + 36,
-    y - 14,
-    x + 44,
-    y,
+/* ---------------------------------------------- Meltlantern: elytra lifted, red hindwings spread */
+
+/** A lifted elytron: a clear glass blade with a gold core, hinged at h and raised to t. */
+const elytron = (h: XY, t: XY, w: number, bend: number, seam: string): Prim[] => [
+  lf('second', h[0], h[1], t[0], t[1], w, bend),
+  sub(
+    lf(
+      'base',
+      h[0] + 4,
+      h[1] - 2,
+      r(h[0] + (t[0] - h[0]) * 0.86),
+      r(h[1] + (t[1] - h[1]) * 0.86),
+      w * 0.62,
+      bend,
+    ),
+    0.5,
   ),
-  sub(rr4(x, y - 30), 0.45),
-  ...[-14, 0, 14].map((o) => sub(ca('extra', x + o, y - 8, x + o, y - 18, 5, 5), 0.4)),
+  lw(seam, 0.6),
 ];
-const rr4 = (x: number, y: number) => el('base', x, y, 12, 8);
+
+/** A spread hindwing: a hot red membrane with dark veins, fanned from the hinge. */
+const hindwing = (h: XY, t: XY, w: number, bend: number, veins: string[]): Prim[] => [
+  lf('accent', h[0], h[1], t[0], t[1], w, bend),
+  ...veins.map((v) => lw(v, 0.6)),
+];
 
 const meltlantern = form({
   id: 'meltlantern',
@@ -236,50 +300,120 @@ const meltlantern = form({
   palette,
   batch: 'P09',
   pieces: [
-    pc('antF', 'head', 1, ...antenna(92, -82, 100, -108, 118, -122)),
-    pc('legsF', 'legFF', 1, ...legs([50, 4, -46], -54, 30, 6)),
-    under(-70, 80, -54),
-    pc('head', 'head', 2, ...head(88, -68, 33)),
-    px('crown', 'body', 2, { role: 'feature' }, ...crown(0, -196), lw('M-30 -206L30 -206', 0.6)),
     px(
-      'dome',
-      'body',
-      3,
-      { ...glass, role: 'hook' },
-      ...dome(
-        'M-92 -58C-92 -72 -80 -78 -72 -84C-80 -150 -48 -200 0 -200C48 -200 80 -150 72 -84C80 -78 92 -72 92 -58Q0 -42 -92 -58Z',
-        el('base', 0, -78, 70, 66),
-        ['M-54 -130Q-48 -170 -20 -186', 'M-76 -84Q0 -70 76 -84', 'M-40 -158Q-36 -172 -28 -178'],
-      ),
-      mk(ci('extra', -78, -66, 6)),
-      mk(ci('extra', 78, -66, 6)),
-      ...ember(0, -100, 40, [
-        [-18, 48, 12, -8],
-        [18, 50, 12, 8],
-        [0, 76, 16, 2],
-      ]),
+      'wingF',
+      'wingF',
+      0,
+      { surface: 'gel' },
+      ...hindwing([-8, -118], [-82, -214], 40, -0.2, ['M-16 -130Q-48 -176 -76 -206']),
     ),
-    pc('legs', 'legFN', 4, ...legs([56, 10, -42], -52, 32, 6.5)),
-    pc('ant', 'head', 5, ...antenna(104, -86, 116, -112, 136, -120)),
+    px(
+      'elytF',
+      'wingF',
+      1,
+      { surface: 'glossy' },
+      ...elytron([12, -122], [-22, -226], 40, 0.2, 'M6 -134Q-6 -184 -18 -214'),
+    ),
+    pc('antF', 'head', 1, ...antenna(80, -104, 88, -142, 104, -168)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs(
+        [
+          [36, -84],
+          [8, -82],
+          [-20, -84],
+        ],
+        [
+          [66, -66],
+          [24, -56],
+          [-46, -60],
+        ],
+        [
+          [86, -7],
+          [30, -7],
+          [-56, -7],
+        ],
+        6,
+      ),
+    ),
+    px(
+      'body',
+      'body',
+      2,
+      { surface: 'glossy', marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.14, angle: 70 } },
+      el('base', -24, -96, 56, 30, -12),
+      sub(ci('second', -60, -90, 11), 0.5),
+    ),
+    pc('head', 'head', 3, ...head(86, -86, 24)),
+    px(
+      'pronotum',
+      'body',
+      4,
+      { surface: 'glossy', role: 'hook' },
+      el('second', 56, -106, 46, 30, -14),
+      sub(el('base', 46, -108, 26, 19, -14), 0.5),
+      mk(ci('extra', 88, -114, 5)),
+      lw('M24 -120Q46 -134 72 -126', 0.6),
+    ),
+    px(
+      'wingN',
+      'wingN',
+      5,
+      { surface: 'gel' },
+      ...hindwing([-14, -112], [-106, -164], 50, 0.15, ['M-26 -118Q-66 -144 -98 -160']),
+    ),
+    px(
+      'elytN',
+      'wingN',
+      6,
+      { surface: 'glossy', role: 'hook' },
+      ...elytron([16, -114], [-74, -200], 46, 0.15, 'M8 -124Q-30 -164 -66 -194'),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      7,
+      ...legs(
+        [
+          [44, -78],
+          [12, -76],
+          [-16, -78],
+        ],
+        [
+          [76, -58],
+          [32, -48],
+          [-52, -52],
+        ],
+        [
+          [100, -7],
+          [42, -7],
+          [-72, -7],
+        ],
+        6.5,
+      ),
+    ),
+    pc('ant', 'head', 8, ...antenna(90, -104, 102, -142, 122, -164)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [88, -78],
-      [107, -78],
+      [88, -92],
+      [103, -90],
     ],
-    size: 18,
+    size: 21,
   },
-  head: [90, -70],
-  mouth: [118, -48],
-  center: [0, -120],
-  dx: -16,
-  motion: mo,
-  anatomy: ['shell', 'legs'],
-  hook: 'a tall glass lantern dome over a gold body, holding a three-tongued flame under a vented crown',
+  head: [88, -88],
+  mouth: [108, -70],
+  center: [-20, -120],
+  dx: -6,
+  motion: motion('bob', 'pounce', 0.45, 0.03),
+  anatomy: ['shell', 'legs', 'wings'],
+  hook: 'clear-rimmed gold elytra lifted open over spread ember-red hindwings, a beetle taking off',
 });
 
 export default {
-  provenance: provenance('content/families/meltbead/brief.ts', 'P09', 1),
+  provenance: provenance('content/families/meltbead/brief.ts', 'P09', 2),
   arts: [meltbead, meltdome, meltlantern],
 } satisfies FormArtModule;

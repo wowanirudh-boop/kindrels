@@ -307,8 +307,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('mittenbud', 30, L.summit), // ice/light: misty summit meadows
-      slot('mushrime', 25, L.summit), // ice: frost-capped summit
+      slot('mittenfold', 30, L.summit), // ice/light: misty summit meadows
+      slot('mimleaf', 25, L.summit), // ice: frost-capped summit
       slot('rushpip', 20, L.summit), // air: open sky
       slot('rheokit', 12, L.summit, 'uncommon', { weather: STORM }), // electric/dragon: storm ledges
       slot('rivglim', 12, L.summit, 'uncommon', { weather: FOG }), // metal/light: damp ledges
@@ -374,7 +374,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
       'moxling moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
       'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
-      'maulpaw maulshine mindstomp mindquill mushrime mushfrost mittenbud mittenglow nectwade ' +
+      'maulpaw maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
       'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
       'nacrebrawl ohmspine',
   ),
@@ -387,7 +387,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadespine ' +
       'jadebloom langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
       'jetwisp jetswift jetcyclone riftspin riftweave riftloom thrumbit thrumcoil thrumline oozeskip ' +
-      'oozegill oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
+      'oozewade oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
       'tinselstilt fieldbore fieldtusk cowlspin cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
       'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
       'rivlantern threnwhelp threndrake lunspur lunbrute nacrab nacrestone outcrag outbastion ' +
