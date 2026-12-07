@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Jemscope',
         types: ['astra'],
         base: {
-          hp: 101,
-          atk: 90,
-          def: 74,
-          spa: 118,
-          spd: 79,
-          spe: 60,
+          hp: 74,
+          atk: 87,
+          def: 72,
+          spa: 115,
+          spd: 77,
+          spe: 97,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
         captureResistance: 55,
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jemscope:
-    'A stargazing tarsier of the observatory range: huge round eyes, long padded fingers, constellation dots in its indigo fur, and a long tail whose curl rings a pale moon orb.',
+    'A quick, stargazing tarsier of the observatory range: great round eyes, long padded fingers, constellation dots in its indigo fur, and a long tail whose curl rings a pale moon orb.',
 };

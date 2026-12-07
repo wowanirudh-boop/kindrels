@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'grows taller; the fiddlehead unrolls into an arching frond (its tip still curled) beside a new crozier, and the arms open into pinnate frond arms',
+        'grows tall as its fiddlehead unrolls into an arching frond and its little arms open into fronds; the fiddlehead unrolls into an arching frond (its tip still curled) beside a new crozier, and the arms open into pinnate frond arms',
       anatomy: ['roots', 'legs', 'hands'],
       branchNote: 'Suggested condition: level up.',
     },

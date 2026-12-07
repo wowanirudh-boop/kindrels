@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
         'long wings raised mid-stride; long sky-blue streamer plumes flow back in the wind and the crest is blown back',
       anatomy: ['beak', 'wings', 'legs'],
       branchNote:
-        'Terrace Highlands regional branch: Fenstilt levels up on the windy high pass instead of in the paddies. Reached only in Terrace Highlands.',
+        'Terrace Highlands only: Fenstilt levels up in the snow of the windy high pass (climate cold; the icefall-snow habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [

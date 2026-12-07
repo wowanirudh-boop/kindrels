@@ -18,4 +18,4 @@ The generator `tools/family-data/` turns each family's `brief.ts` and its catalo
 - **Talents:** element trees of the types, then role trees by the strongest stats; two family nodes (Grit, Focus) shared by all forms.
 - **Teachable tags, capture resistance (30/50/65, single 55, legendary 90), XP yield, obtain** (`wild` for stage 1, `evolution` after, `legendary` for legendary slots), **habitats** (climates from the brief's habitat words), **catalog text** (concept for stage 1, the stage's change after, the lore for the final form). Read the catalog text: it is a first pass.
 
-Hand edits are fine but a rerun overwrites them; say in your PR which files you edited by hand.
+Hand edits to `data.ts` are overwritten by a rerun. Tuning that must last (a stat spread with the same total, talent paths, the conditions of an evolution edge, catalog text) goes in `tools/family-data/overrides.ts`, keyed by form id.

@@ -39,6 +39,7 @@ import {
   MIN_BASE_STAT,
   STAT_TOTAL_BANDS,
 } from '../../src/engine/progression/validators/statTotals';
+import { FORM_OVERRIDES } from './overrides';
 
 // ---- catalog slots (content/catalog/plan.json) ----------------------------------------
 
@@ -145,6 +146,7 @@ export function hash(s: string): number {
   }
   return h >>> 0;
 }
+const sumStats = (b: BaseStats) => Object.values(b).reduce((t, v) => t + v, 0);
 /** A deterministic number in [0, 1) from a key. */
 const unit = (key: string) => hash(key) / 0x1_0000_0000;
 
@@ -634,7 +636,11 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       StatKey,
       number
     >;
-    bases.set(s.formId, spreadStats(targetTotal(famId, kind, s.stage), w, legendary));
+    const spread = spreadStats(targetTotal(famId, kind, s.stage), w, legendary);
+    const hand = FORM_OVERRIDES[s.formId as string]?.base;
+    if (hand && sumStats(hand) !== sumStats(spread))
+      throw new FamilyDataError(`${s.formId}: override total ${sumStats(hand)} is not ${sumStats(spread)}`);
+    bases.set(s.formId, hand ?? spread);
   }
   const rootBase = bases.get(root.formId) as BaseStats;
   const extras = familyNodes(brief, root, rootBase);
@@ -666,11 +672,14 @@ export function buildFamily(input: BuildInput): BuiltFamily {
           conditions.push({ kind: 'expertise', type: k.types[0], minPoints: BRANCH_EXPERTISE_POINTS });
         }
       }
-      return { to: k.formId, ep: edgeEp(s.stage, lineLength), conditions };
+      const hand = FORM_OVERRIDES[k.formId as string]?.conditions;
+      return { to: k.formId, ep: edgeEp(s.stage, lineLength), conditions: hand ? [...hand] : conditions };
     });
 
     const pilot = PILOT_TALENTS[s.formId as string];
-    const paths = pilot ? [...pilot.talentPaths] : talentPaths(s.types, base);
+    const paths = pilot
+      ? [...pilot.talentPaths]
+      : (FORM_OVERRIDES[s.formId as string]?.talentPaths ?? talentPaths(s.types, base));
     const talentExtras = pilot ? (pilot.talentExtras as unknown as TalentNodeDef[]) : extras;
 
     const sketch = { id: s.formId, types: s.types, anatomy: s.anatomy, base };
@@ -715,6 +724,11 @@ export function buildFamily(input: BuildInput): BuiltFamily {
     forms,
     habitats: habitatsFor(brief),
   };
-  const text = Object.fromEntries(stages.map((s) => [s.formId as string, catalogText(brief, s)]));
+  const text = Object.fromEntries(
+    stages.map((s) => [
+      s.formId as string,
+      FORM_OVERRIDES[s.formId as string]?.catalogText ?? catalogText(brief, s),
+    ]),
+  );
   return { data, catalogText: text, notes };
 }

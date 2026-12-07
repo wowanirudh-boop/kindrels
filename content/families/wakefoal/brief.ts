@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('wakefoal'),
   version: 1,
   concept:
-    'The dawn horse: a small striped three-toed forest horse that grows into a tall steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
+    'The dawn horse: a small striped three-toed forest horse that grows into a tall, swift steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
   inspiration: [
     'the earliest small forest horses with three toes, and wild steppe horses with short upright manes',
     'sunrise over open grassland',

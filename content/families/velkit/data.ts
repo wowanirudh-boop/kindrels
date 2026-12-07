@@ -743,8 +743,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   velkit:
-    'A sabre-toothed night stalker of the primordial caverns: a low, lean striped hunter whose fangs grow every stage until they hang as true sabres.',
-  velshade: 'Grows long and lean with its head held low.',
+    'A sabre-toothed night stalker of the primordial caverns: a low, lean striped hunter whose fangs keep growing until they hang as true sabres.',
+  velshade: 'Grows long and lean, stalking with its head held low and fangs that now reach past the chin.',
   velsabre:
-    'New feature: a deep, humped chest and shoulders. Cave walkers count the amber eye-pairs in the dark: two means a Velkit, and one long pair means walk back the way you came.',
+    'A deep, humped chest and shoulders build up behind fangs that have become true sabres. Cave walkers count the amber eye-pairs in the dark: two means a Velkit, and one long pair means walk back the way you came.',
 };

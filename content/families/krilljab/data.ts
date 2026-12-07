@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Krillbrawl',
         types: ['water', 'fighting'],
         base: {
-          hp: 66,
-          atk: 86,
-          def: 97,
+          hp: 73,
+          atk: 85,
+          def: 96,
           spa: 53,
-          spd: 64,
-          spe: 53,
+          spd: 63,
+          spe: 49,
         },
         anatomy: ['claws', 'legs', 'shell', 'tail'],
         captureResistance: 50,
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   krilljab:
     'A kelp-forest mantis shrimp that boxes: it folds its raptorial limbs into knuckle clubs and grows from a tiny jabber into an armoured bruiser.',
-  krillbrawl: 'Stands higher with bigger clubs.',
+  krillbrawl: 'Its knuckle clubs grow heavy enough to crack mussel shells, and cream stripes mark its shell.',
   krillmaul:
     'Heavy shingled armour plates on its back. Divers in the kelp forests hear a Krillmaul before they see it: each punch cracks like a shot underwater.',
 };

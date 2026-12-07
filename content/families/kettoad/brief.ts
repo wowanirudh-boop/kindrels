@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire'],
-      change: 'bigger; the two pores grow into a ridge of four steam chimneys',
+      change:
+        'its two vent pores grow into a ridge of four basalt chimneys that puff steam whenever it is angry; it is bigger',
       anatomy: ['legs', 'jaws'],
     },
     {
