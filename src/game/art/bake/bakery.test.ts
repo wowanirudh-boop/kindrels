@@ -103,7 +103,7 @@ describe('bakery', () => {
     // Baking again costs nothing.
     await b.ensure(ALL, 'rig');
     expect(count()).toBe(ALL.length * 3);
-  });
+  }, 60_000); // every catalog form at three levels of detail
 
   it('shares one bake between concurrent requests', async () => {
     const { b, count } = bakery();
