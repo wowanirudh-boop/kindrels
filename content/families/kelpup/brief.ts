@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },
   habitats: ['kelp forests', 'fjords', 'Harrowhaven harbour'],
   plan: 'biped',
-  motion: 'bob idle as the pup floats; sway when standing; lunge attack (Kelpwarden slams)',
+  motion: 'bob idle; sway when standing (Kelpwarden); lunge attack (Kelpwarden slams)',
   typeLogic:
     'Water: a marine otter that lives and hunts in the kelp forest; webbed feet, a rudder tail and sea-blue fur.',
   palette: { base: '#5C7891', second: '#EFE3C8', accent: '#9A8C2C', extra: '#535A68' },
@@ -23,11 +23,12 @@ export const brief: FamilyBrief = {
   shapeCues: {
     water: 'long wavy kelp blades, webbed flat hind feet and a flat rudder tail in sea-blue fur',
   },
-  hook: 'living kelp fronds with float bladders growing from the crown of its fur',
+  hook: 'a ruff of living kelp blades with float bladders growing from the nape of its fur',
   anchors: [
     'slate sea-blue fur with a cream face mask and chest',
     'olive kelp fronds with round float bladders',
-    'round otter head with a dark nose',
+    'flat broad otter head with tiny low ears, whisker pads and a slate nose',
+    'long sinuous body and a thick tapering rudder tail',
   ],
   eyes: 'gentle on the young stages, stern on Kelpwarden; two, dark',
   stages: [
@@ -39,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'base: a round pup leaning back as if afloat, two kelp sprigs on its crown, a pebble held to its chest',
+        'base: a long-bodied pup leaning back as if afloat, a short ruff of kelp blades from the nape over the shoulders, a pebble held to its chest',
       anatomy: ['legs', 'hands', 'tail', 'jaws'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'stands on its webbed hind feet; the tail grows into a long flat rudder',
+      change: 'rises into a semi-upright four-limbed crouch; the tail grows into a long thick rudder',
       anatomy: ['legs', 'hands', 'tail', 'jaws'],
     },
     {
@@ -62,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'a tall guardian with heavy clawed forearms; the kelp grows into a mane cascading down its back',
+        'stands tall and upright with a broad chest and clawed forearms; the kelp grows into a mane cascading down its back to the ground',
       anatomy: ['legs', 'hands', 'tail', 'jaws', 'claws'],
     },
   ],

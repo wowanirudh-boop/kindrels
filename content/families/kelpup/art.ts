@@ -5,40 +5,45 @@ import {
   claws,
   el,
   form,
-  lf,
   limb,
   lw,
   mk,
   motion,
-  muzzle,
   pa,
   pc,
   provenance,
   px,
   sub,
   tube,
-  tuft,
 } from '../../art/plans/kit';
 
 type XY = [number, number];
+type T = [number, number, number];
 const family = 'kelpup';
-/** Slate sea-blue fur, a cream face and chest, kelp olive fronds, a dark nose and pebble. */
+/** Slate sea-blue fur, a cream face and chest, kelp olive fronds, a slate nose and pebble. */
 const palette = { base: '#5C7891', second: '#EFE3C8', accent: '#9A8C2C', extra: '#535A68' };
 const fur = { surface: 'fur' } as const;
+const r1 = (v: number) => Math.round(v);
 
-/** An otter head: a round skull, a cream face mask, a muzzle with a dark nose, a small round ear. */
+/** A flat broad otter head: tiny low ear, cream mask, a wide blunt muzzle with whisker pads. */
 const head = (x: number, y: number, r: number) => [
-  ci('base', x - r * 0.62, y - r * 0.62, r * 0.3),
-  mk(ci('second', x - r * 0.6, y - r * 0.6, r * 0.17)),
-  ci('base', x, y, r),
-  mk(el('second', x + r * 0.42, y + r * 0.34, r * 0.78, r * 0.6, -8)),
-  ...muzzle('second', x + r * 0.82, y + r * 0.3, r * 0.44, r * 0.32, { nose: 'extra', rot: -6 }),
+  ci('base', x - r * 0.82, y - r * 0.38, Math.max(7, r * 0.22)),
+  el('base', x, y, r * 1.25, r * 0.8, -6),
+  mk(el('second', x + r * 0.55, y + r * 0.42, r * 0.95, r * 0.46, -6)),
+  sub(el('second', x + r * 1.08, y + r * 0.2, r * 0.46, r * 0.36, -6), 0.5),
+  sub(el('extra', x + r * 1.38, y - r * 0.12, Math.max(8, r * 0.22), Math.max(6.5, r * 0.15)), 0.4),
+  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.12)}l${r1(r * 0.36)} ${r1(-r * 0.04)}`, 0.6),
+  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.28)}l${r1(r * 0.36)} ${r1(r * 0.04)}`, 0.6),
+  lw(
+    `M${r1(x + r * 1.45)} ${r1(y + r * 0.42)}Q${r1(x + r * 1.1)} ${r1(y + r * 0.66)} ${r1(x + r * 0.7)} ${r1(y + r * 0.52)}`,
+    0.8,
+  ),
 ];
 
-/** A kelp frond: a float bladder on the fur, then a long wavy ribbon blade with a midrib. */
-function frond(a: XY, ang: number, len: number, w: number, wave = 1) {
+/** A kelp frond: a float bladder on the fur, then a long wavy ribbon blade with more bladders. */
+function frond(a: XY, ang: number, len: number, w: number, wave = 1, bladders = 0) {
   const t = (ang * Math.PI) / 180;
-  const pts: [number, number, number][] = [];
+  const pts: T[] = [];
   for (let i = 0; i <= 5; i++) {
     const u = (i / 5) * len;
     const v = Math.sin((i / 5) * Math.PI * 1.6) * w * 0.7 * wave;
@@ -48,26 +53,43 @@ function frond(a: XY, ang: number, len: number, w: number, wave = 1) {
       Math.max(5.5, w * Math.sin(0.25 + (i / 5) * 2.6)),
     ]);
   }
-  const mid = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${Math.round(x)} ${Math.round(y)}`).join('');
-  return [
+  const mid = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${r1(x)} ${r1(y)}`).join('');
+  const out = [
     pa('accent', tube(pts)),
     lw(mid.slice(0, mid.lastIndexOf('L')), 0.55),
     sub(ci('accent', a[0], a[1], Math.max(7, w * 0.6)), 0.45),
   ];
+  for (let i = 0; i < bladders; i++) {
+    const p = pts[2 + i * 2] as T;
+    out.push(sub(ci('accent', r1(p[0]), r1(p[1]), Math.max(7, w * 0.5)), 0.45));
+  }
+  return out;
 }
 
 /** A webbed hind leg: haunch, shin and a long flat sole with four toe seams. */
 const hind = (hip: XY, knee: XY, ankle: XY, t: number, len: number) =>
   limb({ hip, knee, ankle, thigh: t, shin: t * 0.6, fill: 'base', foot: 'sole', footLen: len, toes: 4 });
 
-/** A flat rudder tail: a paddle with two seams. */
-const rudder = (a: XY, b: XY, w: number, bend: number) => [
-  lf('base', a[0], a[1], b[0], b[1], w, bend),
-  lw(`M${a[0] + (b[0] - a[0]) * 0.3} ${a[1] + (b[1] - a[1]) * 0.3}l${-w * 0.2} ${w * 0.3}`, 0.6),
-  lw(`M${a[0] + (b[0] - a[0]) * 0.6} ${a[1] + (b[1] - a[1]) * 0.6}l${-w * 0.2} ${w * 0.3}`, 0.6),
-];
+/** A chain of tapered capsules through [x, y, r] points: one smooth limb, body or tail. */
+const chain = (fill: 'base' | 'second', pts: T[]) =>
+  pts.slice(1).map((p, i) => {
+    const q = pts[i] as T;
+    return ca(fill, q[0], q[1], p[0], p[1], q[2], p[2]);
+  });
 
-/** A forearm ending in a paw with short claws. */
+/** A thick tapering tail, flattened into a rudder, with seams across it. */
+function tail(pts: T[]) {
+  const out = chain('base', pts);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x, y, r] = pts[i] as T;
+    out.push(
+      lw(`M${r1(x - r * 0.2)} ${r1(y - r * 0.8)}q${r1(r * 0.4)} ${r1(r * 0.8)} 0 ${r1(r * 1.6)}`, 0.6),
+    );
+  }
+  return out;
+}
+
+/** A forearm ending in a paw, with short claws on the guardian. */
 const arm = (s: XY, e: XY, r: number, clawLen = 0) => [
   ca('base', s[0], s[1], e[0], e[1], r, r * 0.85),
   sub(el('base', e[0] + r * 0.3, e[1], r, r * 0.8), 0.5),
@@ -86,6 +108,9 @@ const arm = (s: XY, e: XY, r: number, clawLen = 0) => [
     : []),
 ];
 
+/** A long sinuous body tube with a cream throat and chest down its front. */
+const body = (pts: T[], chest: T[]) => [...chain('base', pts), ...chain('second', chest).map(mk)];
+
 const pebble = (x: number, y: number, rx: number, ry: number) => [
   el('extra', x, y, rx, ry, -10),
   lw(`M${x - rx * 0.5} ${y - ry * 0.2}Q${x} ${y - ry * 0.6} ${x + rx * 0.4} ${y - ry * 0.3}`, 0.6),
@@ -99,37 +124,67 @@ const kelpup = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...rudder([-56, -30], [-108, -14], 26, 6)),
+    pc(
+      'tail',
+      'tail1',
+      1,
+      ...tail([
+        [-50, -34, 22],
+        [-84, -26, 17],
+        [-114, -18, 11],
+        [-136, -14, 6],
+      ]),
+    ),
     pc('footF', 'legBN', 1, sub(el('base', 58, -14, 24, 11, -8), 0.5)),
-    px('body', 'body', 2, fur, el('base', -10, -72, 62, 66, -18), mk(el('second', 14, -76, 40, 52, -24))),
-    pc('leg', 'legFN', 3, ...hind([-14, -44], [18, -34], [34, -16], 22, 46)),
-    pc('head', 'head', 4, ...head(40, -138, 46)),
+    px(
+      'body',
+      'body',
+      2,
+      fur,
+      ...body(
+        [
+          [-56, -36, 32],
+          [-26, -48, 38],
+          [0, -70, 34],
+          [16, -98, 26],
+        ],
+        [
+          [-6, -40, 18],
+          [14, -62, 18],
+          [26, -92, 14],
+        ],
+      ),
+    ),
+    pc('leg', 'legFN', 3, ...hind([-24, -40], [12, -30], [30, -16], 22, 48)),
     px(
       'kelp',
       'crest',
-      3,
+      4,
       { role: 'hook' },
-      ...frond([12, -170], 215, 56, 12),
-      ...frond([2, -158], 180, 50, 11, -1),
+      ...frond([4, -118], 200, 52, 12),
+      ...frond([-2, -108], 165, 56, 12, -1),
+      ...frond([6, -100], 130, 46, 11),
     ),
-    pc('arms', 'armN', 6, ca('base', 4, -104, 34, -100, 12, 10), ca('base', 20, -92, 50, -66, 12, 10)),
-    px('pebble', 'armF', 7, { surface: 'stone', role: 'feature' }, ...pebble(58, -86, 24, 19)),
-    pc('paws', 'armN', 8, sub(el('base', 40, -100, 12, 10), 0.5), sub(el('base', 56, -66, 13, 10), 0.5)),
+    pc('head', 'head', 5, ...head(42, -124, 30)),
+    pc('arms', 'armN', 6, ca('base', 0, -82, 30, -86, 11, 9), ca('base', 12, -70, 44, -58, 11, 9)),
+    px('pebble', 'armF', 7, { surface: 'stone', role: 'feature' }, ...pebble(52, -76, 22, 18)),
+    pc('paws', 'armN', 8, sub(el('base', 36, -90, 11, 9), 0.5), sub(el('base', 52, -58, 12, 9), 0.5)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [50, -150],
-      [74, -152],
+      [50, -134],
+      [70, -135],
     ],
-    size: 24,
+    size: 20,
   },
-  head: [40, -138],
-  mouth: [80, -124],
-  center: [-10, -72],
+  head: [42, -124],
+  mouth: [82, -112],
+  center: [-20, -56],
   motion: motion('bob', 'lunge', 0.5, 0.035),
   anatomy: ['legs', 'hands', 'tail', 'jaws'],
-  hook: 'kelp fronds with float bladders growing from the crown of its fur',
+  hook: 'a ruff of living kelp blades with float bladders growing from its nape',
+  dx: 20,
 });
 
 const kelpaddle = form({
@@ -140,41 +195,79 @@ const kelpaddle = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { role: 'feature' }, ...rudder([-30, -56], [-124, -12], 34, 10)),
-    pc('legF', 'legBN', 1, ...hind([-2, -64], [-10, -34], [-4, -14], 20, 42)),
-    px('body', 'body', 2, fur, el('base', 0, -104, 48, 66, 8), mk(el('second', 22, -104, 28, 54, 8))),
-    pc('leg', 'legFN', 3, ...hind([12, -66], [18, -34], [24, -14], 20, 46)),
-    pc('armF', 'armF', 3, ...arm([-6, -138], [-30, -110], 11)),
-    pc('head', 'head', 4, ...head(30, -186, 40)),
+    px(
+      'tail',
+      'tail1',
+      1,
+      { role: 'feature' },
+      ...tail([
+        [-76, -62, 24],
+        [-100, -44, 19],
+        [-116, -24, 13],
+        [-126, -10, 8],
+      ]),
+    ),
+    pc(
+      'legF',
+      'legBN',
+      1,
+      ...hind([-46, -60], [-62, -34], [-48, -14], 22, 42),
+      ...arm([22, -84], [34, -14], 11),
+    ),
+    px(
+      'body',
+      'body',
+      2,
+      fur,
+      ...body(
+        [
+          [-74, -66, 30],
+          [-40, -76, 34],
+          [-4, -80, 32],
+          [24, -96, 26],
+          [40, -122, 20],
+        ],
+        [
+          [0, -60, 16],
+          [28, -82, 16],
+          [44, -112, 12],
+        ],
+      ),
+    ),
+    pc(
+      'leg',
+      'legFN',
+      3,
+      ...hind([-62, -54], [-36, -30], [-24, -14], 26, 50),
+      ...arm([30, -82], [52, -16], 12),
+    ),
     px(
       'kelp',
       'crest',
-      3,
+      4,
       { role: 'hook' },
-      ...frond([14, -214], 215, 64, 13),
-      ...frond([4, -202], 185, 64, 12, -1),
-      ...frond([0, -186], 150, 50, 11),
+      ...frond([36, -156], 200, 66, 12, 1, 1),
+      ...frond([30, -146], 182, 76, 12, -1, 1),
+      ...frond([26, -134], 162, 60, 11),
     ),
-    pc('arm', 'armN', 6, ca('base', 20, -142, 58, -122, 13, 11)),
-    px('pebble', 'armN', 7, { surface: 'stone' }, ...pebble(74, -118, 18, 14)),
-    pc('paw', 'armN', 8, sub(el('base', 62, -124, 13, 10), 0.5)),
+    pc('head', 'head', 5, ...head(64, -146, 30)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [40, -196],
-      [60, -198],
+      [72, -156],
+      [92, -157],
     ],
-    size: 22,
+    size: 24,
   },
-  head: [30, -186],
-  mouth: [66, -174],
-  center: [0, -104],
-  motion: motion('sway', 'lunge', 0.45, 0.03),
+  head: [64, -146],
+  mouth: [104, -134],
+  center: [-20, -76],
+  motion: motion('bob', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'jaws'],
-  hook: 'standing on webbed feet, kelp fronds on its crown and a long flat rudder tail',
-  k: 0.9,
-  dx: 8,
+  hook: 'a loping otter with a long kelp ruff along its neck and a thick rudder tail',
+  k: 0.86,
+  dx: 14,
 });
 
 const kelpwarden = form({
@@ -185,47 +278,69 @@ const kelpwarden = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { role: 'feature' }, ...rudder([-30, -64], [-136, -14], 40, 12)),
+    pc(
+      'tail',
+      'tail1',
+      1,
+      ...tail([
+        [-24, -40, 30],
+        [-64, -28, 24],
+        [-100, -18, 16],
+        [-124, -12, 8],
+      ]),
+    ),
     px(
       'mane',
       'crest',
-      3.5,
+      1.5,
       { role: 'hook' },
-      ...frond([12, -240], 210, 70, 12),
-      ...frond([2, -226], 175, 78, 12, -1),
-      ...frond([-8, -208], 140, 90, 12),
+      ...frond([4, -214], 200, 74, 11, 1, 1),
+      ...frond([-4, -206], 160, 110, 11, -1, 1),
+      ...frond([-8, -198], 138, 160, 11, 1, 2),
+      ...frond([-6, -186], 120, 172, 10, -1, 2),
     ),
-    pc('legF', 'legBN', 2, ...hind([-14, -70], [-24, -38], [-16, -14], 24, 48)),
-    pc('armF', 'armF', 2, ...arm([-16, -160], [-40, -112], 16, 12)),
+    pc('legF', 'legBN', 2, ...hind([-18, -60], [-30, -34], [-20, -14], 24, 46)),
+    pc('armF', 'armF', 2, ...arm([-14, -170], [-36, -110], 18, 12)),
     px(
       'body',
       'body',
       3,
       fur,
-      el('base', 2, -118, 62, 78, 6),
-      mk(el('second', 30, -120, 34, 62, 6)),
-      sub(tuft('base', [-20, -168], [-46, -140], 3, 34), 0.45),
+      ...body(
+        [
+          [-6, -50, 40],
+          [-2, -100, 50],
+          [6, -150, 46],
+          [16, -190, 30],
+        ],
+        [
+          [24, -70, 22],
+          [30, -116, 26],
+          [30, -160, 22],
+          [32, -192, 14],
+        ],
+      ),
     ),
-    pc('leg', 'legFN', 4, ...hind([10, -72], [18, -38], [24, -14], 24, 52)),
-    pc('head', 'head', 5, ...head(26, -206, 40)),
-    pc('arm', 'armN', 7, ca('base', 26, -166, 62, -128, 22, 19), ...arm([62, -128], [84, -168], 19, 15)),
+    pc('leg', 'legFN', 4, ...hind([14, -62], [26, -34], [34, -14], 26, 52)),
+    pc('head', 'head', 6, ...head(40, -214, 30)),
+    pc('arm', 'armN', 7, ca('base', 32, -162, 66, -128, 22, 19), ...arm([66, -128], [86, -166], 19, 15)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [36, -216],
-      [56, -218],
+      [48, -224],
+      [68, -225],
     ],
-    size: 22,
+    size: 20,
   },
-  head: [26, -206],
-  mouth: [62, -194],
-  center: [0, -116],
+  head: [40, -214],
+  mouth: [82, -202],
+  center: [0, -110],
   motion: motion('sway', 'slam', 0.35, 0.025),
   anatomy: ['legs', 'hands', 'tail', 'jaws', 'claws'],
-  hook: 'a tall otter guardian with a cascading mane of living kelp and heavy clawed forearms',
-  k: 0.84,
-  dx: 8,
+  hook: 'a tall otter guardian with a mane of living kelp cascading down its back to the ground',
+  k: 0.94,
+  dx: 10,
 });
 
 export default {
