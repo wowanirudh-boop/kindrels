@@ -7,7 +7,7 @@ import { createMapSaveStorage } from './testing';
 
 /**
  * The browser budget (≤ 100 ms in Chromium) is measured by
- * tests/fixtures/saves/bench/chromium.mjs. Here the bound is loose, so shared CI runners
+ * tests/e2e/saves.spec.ts. Here the bound is loose, so shared CI runners
  * do not flake, and the measured numbers are printed.
  */
 const NODE_ROUND_TRIP_BOUND_MS = 1000;

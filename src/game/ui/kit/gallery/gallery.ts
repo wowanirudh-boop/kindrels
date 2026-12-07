@@ -1,7 +1,7 @@
 /**
  * The kit gallery (`?scene=gallery`): every kit component on one page, reachable with the
  * keyboard, the gamepad and touch. The screenshot and reachability checks run against it
- * (./gallery.e2e.mjs).
+ * (tests/e2e/gallery.spec.ts).
  */
 import { TYPE_IDS } from '../../../../contracts/ids';
 import type { InputAction } from '../../../../contracts/input';
