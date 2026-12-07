@@ -24,16 +24,39 @@ test('catalog: 800 entries, virtualised, with totals', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-// The draft's target (ui-ux UI-5): at least 55 fps on a mid-range phone profile, here the phone
-// projects with the CPU throttled 4x. A fast fling moves about 3 rows a frame. The desktop
-// project has no such target; its number is reported, with a floor against regressions.
+// The draft's target (ui-ux UI-5): at least 55 fps on a mid-range phone profile. Chrome's CPU
+// throttle multiplies the host's speed, so a fixed rate gives a slower profile on a slower machine
+// (a CI runner). As Lighthouse does, the test first times a fixed script workload unthrottled and
+// picks the rate that makes the workload take PROFILE_BENCH_MS: the profile is a fixed CPU speed
+// (4x slower than the machine the target was set on), whatever runs the test. A fast fling moves
+// about 3 rows a frame. The desktop project has no target; its number is reported, with a floor
+// against regressions.
+const PROFILE_BENCH_MS = 70;
+
+/** The workload's time in ms, the fastest of five runs (unthrottled). */
+const benchMs = (): number => {
+  const once = () => {
+    const t0 = performance.now();
+    let x = 0;
+    const a: string[] = [];
+    for (let i = 0; i < 4_000_000; i++) {
+      x = (x * 31 + i) % 1_000_003;
+      if (i % 100 === 0) a.push(String(x));
+    }
+    return a.join(',').length >= 0 ? performance.now() - t0 : 0;
+  };
+  return Math.min(once(), once(), once(), once(), once());
+};
+
 test('catalog: a fast fling stays at 55 fps or better on a throttled phone profile', async ({
   page,
 }, info) => {
   await openShell(page, '&screen=catalog', '.kr-cat-list');
   await frames(page, 10);
+  const host = await page.evaluate(benchMs);
+  const rate = Math.min(8, Math.max(1, Math.round((PROFILE_BENCH_MS / host) * 10) / 10));
   const cdp = await page.context().newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate });
   // Three flings from different places; the best one counts (the usual way to keep other load on
   // the machine, such as parallel test workers, out of a frame-rate measurement).
   const result = await page.evaluate(async () => {
@@ -62,7 +85,10 @@ test('catalog: a fast fling stays at 55 fps or better on a throttled phone profi
     };
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-  info.annotations.push({ type: 'catalog-scroll', description: JSON.stringify(result) });
+  info.annotations.push({
+    type: 'catalog-scroll',
+    description: JSON.stringify({ ...result, hostBenchMs: host, throttle: rate }),
+  });
   expect(result.rows).toBeLessThan(60);
   expect(result.rowsPassed).toBeGreaterThan(400);
   expect(result.fps).toBeGreaterThanOrEqual(info.project.name === 'desktop' ? 35 : 55);

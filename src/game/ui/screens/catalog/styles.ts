@@ -16,7 +16,7 @@ export const T26_CSS = `
 .kr-cat-filter .kr-btn__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .kr-cat-list{position:relative;overflow-y:auto;overscroll-behavior:contain;border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(8)};background:var(--kr-card);min-height:${dp(64 * 3)};contain:strict}
 .kr-cat-list__inner{position:relative;width:100%}
-.kr-cat-row{position:absolute;top:0;left:0;right:0;cursor:pointer;border-bottom:1px solid var(--kr-paper-deep)}
+.kr-cat-row{position:absolute;top:0;left:0;right:0;height:var(--kr-cat-row-h);cursor:pointer;border-bottom:1px solid var(--kr-paper-deep)}
 .kr-cat-row[aria-selected="true"]{background:var(--kr-paper-deep);box-shadow:inset ${dp(5)} 0 0 var(--kr-accent)}
 .kr-cat-row__body{display:flex;align-items:center;gap:${dp(10)};height:100%;padding:0 ${dp(12)};min-width:0}
 .kr-cat-row__no{font-variant-numeric:tabular-nums;font-weight:800;color:var(--kr-ink-soft);min-width:${dp(36)}}

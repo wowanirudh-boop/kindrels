@@ -63,9 +63,12 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
   const rowPx = () => o.rowDp * kit.k();
 
   const paintSelection = (row: HTMLElement, i: number) => {
-    row.setAttribute('aria-selected', String(i === selected));
+    const on = String(i === selected);
+    if (row.getAttribute('aria-selected') !== on) row.setAttribute('aria-selected', on);
     if (i === selected) el.setAttribute('aria-activedescendant', row.id);
   };
+  /** Row offsets in px, by row: a row's place depends only on its index and the row height. */
+  const placedAt = new WeakMap<HTMLElement, number>();
 
   const makeRow = (i: number): HTMLElement => {
     const cached = built.get(i);
@@ -101,7 +104,11 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
   const draw = () => {
     frame = 0;
     const rp = rowPx();
-    inner.style.height = `${o.count * rp}px`;
+    const total = `${o.count * rp}px`;
+    if (inner.style.height !== total) {
+      inner.style.height = total;
+      inner.style.setProperty('--kr-cat-row-h', `${rp}px`);
+    }
     const first = Math.max(0, Math.floor(el.scrollTop / rp) - OVERSCAN_ROWS);
     const last = Math.min(o.count, Math.ceil((el.scrollTop + el.clientHeight) / rp) + OVERSCAN_ROWS);
     for (const [i, row] of live)
@@ -116,8 +123,11 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
         live.set(i, row);
         inner.append(row);
       }
-      row.style.transform = `translateY(${i * rp}px)`;
-      row.style.height = `${rp}px`;
+      // Only rows that are new or whose height changed (a resize, a text-size change) are moved.
+      if (placedAt.get(row) !== rp) {
+        row.style.transform = `translateY(${i * rp}px)`;
+        placedAt.set(row, rp);
+      }
       paintSelection(row, i);
     }
     el.dataset.first = String(first);
@@ -126,6 +136,25 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(draw);
+  };
+
+  // Rows are built ahead in idle time, outward from the view, so a fling only attaches them.
+  let idle = 0;
+  let nextAhead = 0;
+  const idleWin = el.ownerDocument.defaultView as
+    | (Window & {
+        requestIdleCallback?: (cb: (d: { timeRemaining(): number }) => void) => number;
+        cancelIdleCallback?: (id: number) => void;
+      })
+    | null;
+  const buildAhead = (d: { timeRemaining(): number }) => {
+    idle = 0;
+    while (nextAhead < o.count && d.timeRemaining() > 2) makeRow(nextAhead++);
+    if (nextAhead < o.count && el.isConnected) idle = idleWin?.requestIdleCallback?.(buildAhead) ?? 0;
+  };
+  const startAhead = () => {
+    nextAhead = Math.max(0, Math.floor(el.scrollTop / rowPx()));
+    if (!idle && idleWin?.requestIdleCallback) idle = idleWin.requestIdleCallback(buildAhead);
   };
 
   const reveal = () => {
@@ -192,12 +221,14 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
       if (o.scrollTop !== undefined) el.scrollTop = o.scrollTop;
       reveal();
       draw();
+      startAhead();
     },
     dispose: () => {
       ro?.disconnect();
       win?.removeEventListener('resize', onResize);
       if (frame) cancelAnimationFrame(frame);
       if (settleTimer) win?.clearTimeout(settleTimer);
+      if (idle) idleWin?.cancelIdleCallback?.(idle);
     },
   };
 }
