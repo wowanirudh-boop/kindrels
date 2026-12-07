@@ -11,25 +11,34 @@ import type { CharacterLook, LookTemplate } from './types';
 
 // ---- the player ------------------------------------------------------------------------------
 
-/** Selectable player presets; the first is the default (no new-game choice exists yet). */
+/**
+ * The player presets, chosen at new game (src/game/boot/lookPicker.ts); the save keeps the id
+ * (world slice v3), and the first is the default for saves from before the choice. Four youths
+ * with different skin tones, hair, headwear and outfit cuts, kept clear of the five rivals in
+ * `cast.ts`. Decided (planning/decisions/C1.md §14): no preset pairs a cap with a jacket, so
+ * none recalls a famous protagonist's signature outfit.
+ */
 export const PLAYER_LOOKS: readonly CharacterLook[] = [
+  // Field explorer: tousled hair, goggles up on the forehead, an ochre field vest over a leaf-green
+  // shirt, khaki shorts.
   {
     id: 'player-a',
     body: 'youth',
     hair: 'tousled',
-    outfit: 'track-top',
-    headwear: 'cap',
-    accessory: 'backpack',
+    outfit: 'explorer-vest',
+    headwear: 'goggles',
+    accessory: 'satchel',
     palette: {
       skin: 0xeec3a0,
       hair: 0x3b2a20,
-      main: 0x2a9d8f,
-      second: 0x3a4a5e,
-      accent: 0xe76f2f,
+      main: 0x3f8f5f,
+      second: 0x6b5a44,
+      accent: 0xd99a3a,
       trim: 0xf2efe6,
-      shoes: 0x33343c,
+      shoes: 0x4a3426,
     },
   },
+  // Coastal walker: high ponytail, bare head, an orange zip top, navy trousers.
   {
     id: 'player-b',
     body: 'youth',
@@ -47,12 +56,13 @@ export const PLAYER_LOOKS: readonly CharacterLook[] = [
       shoes: 0x2b2b33,
     },
   },
+  // Hill rambler: auburn bob, a plum hooded parka with a yellow zip, boots and a backpack.
   {
     id: 'player-c',
     body: 'youth',
     hair: 'bob',
-    outfit: 'track-top',
-    headwear: 'beanie',
+    outfit: 'parka',
+    headwear: 'none',
     accessory: 'backpack',
     palette: {
       skin: 0xdca37c,
@@ -62,6 +72,24 @@ export const PLAYER_LOOKS: readonly CharacterLook[] = [
       accent: 0xf0c04a,
       trim: 0xf2efe6,
       shoes: 0x2f2f36,
+    },
+  },
+  // Workshop tinkerer: a topknot, denim overalls with a coral bib, a tool belt.
+  {
+    id: 'player-d',
+    body: 'youth',
+    hair: 'topknot',
+    outfit: 'overalls',
+    headwear: 'none',
+    accessory: 'tool-belt',
+    palette: {
+      skin: 0x6b4630,
+      hair: 0x17110e,
+      main: 0x3f6fa8,
+      second: 0x2e3a4a,
+      accent: 0xd8604c,
+      trim: 0xd8c9a8,
+      shoes: 0x3a2a22,
     },
   },
 ];

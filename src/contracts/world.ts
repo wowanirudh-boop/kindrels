@@ -163,6 +163,11 @@ export interface WorldState {
   digLedger?: Partial<Record<string, number>>;
   /** First discoveries, by kind, in the order made. Slice v2. */
   discoveries?: Partial<Record<DiscoveryKind, string[]>>;
+  /**
+   * The player's look: a player preset id (`player-a` …), chosen at new game. Slice v3; absent
+   * reads as the default preset. An id, not an index, so reordering the presets moves no one.
+   */
+  playerLook?: string;
 }
 
 /** The `flags` save slice: script flags and variables, region-namespaced by id. */

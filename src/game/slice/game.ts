@@ -69,7 +69,7 @@ import {
   type SaveSystem,
 } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
-import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/world/travel';
+import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
 import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
@@ -243,6 +243,15 @@ export class SliceGame {
 
   setActive(ids: Iterable<ItemId>): void {
     this.invH.set({ ...this.invH.get(), active: [...new Set(ids)].sort() });
+  }
+
+  /** The player's look preset id (world slice v3; chosen at new game). */
+  playerLook(): string {
+    return playerLookOf(this.world.get());
+  }
+
+  setPlayerLook(id: string): void {
+    this.world.set({ ...this.world.get(), playerLook: id });
   }
 
   marks(): number {

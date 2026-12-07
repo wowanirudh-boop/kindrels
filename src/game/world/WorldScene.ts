@@ -5,6 +5,7 @@
  * the window-level input service; this scene adds no key listeners of its own.
  */
 import Phaser from 'phaser';
+import type { CharacterLook } from '../../../content/art/characters/types';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
@@ -45,6 +46,8 @@ export interface WorldSceneData {
   flags?: () => FlagState;
   /** Encounters, interaction, travel and scripts (track T16); none when absent. */
   systems?: WorldSystemsFactory;
+  /** The player's look: an index into the player presets (`PLAYER_LOOKS`); 0 when absent. */
+  playerLook?: number;
 }
 
 /**
@@ -67,6 +70,8 @@ export class WorldScene extends Phaser.Scene {
   private views = new Map<AreaId, AreaView>();
   private flagsNow: (() => FlagState) | undefined;
   private player!: ActorSprite;
+  /** The look the player is drawn with. */
+  private look!: CharacterLook;
   /** Every NPC on screen (track C1). */
   private actors!: ActorStage;
   /** NPCs walked or turned by scripts (session state, while their area is on screen). */
@@ -136,7 +141,8 @@ export class WorldScene extends Phaser.Scene {
     worldAudio.area(this.sim.area.meta);
     this.areas.preloadNeighbours(data.start.areaId);
 
-    this.player = new ActorSprite(this, playerLook(), PLAYER_MOTIONS);
+    this.look = playerLook(data.playerLook ?? 0);
+    this.player = new ActorSprite(this, this.look, PLAYER_MOTIONS);
     this.actors = new ActorStage(this);
     this.events.once('shutdown', () => this.actors.destroy());
 
@@ -228,6 +234,8 @@ export class WorldScene extends Phaser.Scene {
       mode: this.sim.mode,
       simMs: this.sim.timeMs,
       zoom: this.cameras.main.zoom,
+      /** The player preset id the player is drawn with. */
+      look: this.look.id,
     };
   }
 
