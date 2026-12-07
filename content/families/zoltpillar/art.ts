@@ -17,7 +17,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'zoltspore';
+const family = 'zoltpillar';
 /** Acid yellow-green fur, violet body and venom spines, electric yellow sparks, dark plum head and legs. */
 const palette = { base: '#B5C93A', second: '#7A3FA0', accent: '#FFE53B', extra: '#3E2450' };
 const rd = (v: number) => Math.round(v * 10) / 10;
@@ -69,8 +69,8 @@ const spine = (x: number, y: number, tx: number, ty: number): Prim[] => [
   sub(ci('second', x, y, 6), 0.45),
 ];
 
-const zoltspore = form({
-  id: 'zoltspore',
+const zoltpillar = form({
+  id: 'zoltpillar',
   family,
   batch: 'p16',
   plan: 'myriapod',
@@ -209,6 +209,6 @@ const zoltspore = form({
 });
 
 export default {
-  provenance: provenance('content/families/zoltspore/brief.ts', 'p16', 2),
-  arts: [zoltspore],
+  provenance: provenance('content/families/zoltpillar/brief.ts', 'p16', 2),
+  arts: [zoltpillar],
 } satisfies FormArtModule;

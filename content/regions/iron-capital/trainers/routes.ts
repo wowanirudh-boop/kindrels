@@ -347,7 +347,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       title: 'Channel diver',
       cls: CLASS.combat,
       ai: 'aggressor',
-      team: ['sheenink', 'shockprawn'],
+      team: ['sheenink', 'shockfin'],
       intro: 'I dive for what the barges drop. Today I found you.',
       defeat: 'Back in the water for me.',
       at: [23, 15, 'right'],

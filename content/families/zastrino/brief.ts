@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('zastrusk'),
+  familyId: familyId('zastrino'),
   version: 2,
   concept:
     'A woolly rhinoceros of the First Wilds glacier: a shaggy slate coat over a high shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
   eyes: 'small sleepy eyes with heavy slate lids, two, set low behind the horns',
   stages: [
     {
-      formId: formId('zastrusk'),
+      formId: formId('zastrino'),
       name: 'Zastrino',
       stage: 1,
       cls: 'l',
@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrino stands on four legs, has no tusks, no drill and no armour plates.',
   ],
   nameNotes:
-    'Zastrugi (wind-carved snow ridges) + rhino. The current name ends in "tusk", which no longer fits; proposed rename Zastrino (not applied: ids are stable until the integrator renames).',
-  alternates: ['Zastrino', 'Axerhine'],
+    'Zastrugi (wind-carved snow ridges) + rhino. Renamed from the walrus-era name when version 2 made it a woolly rhinoceros.',
+  alternates: ['Axerhine'],
   lore: 'Glacier herders follow a Zastrino across the snow steppe: where its horn has swept, the grass is bare to graze.',
 };

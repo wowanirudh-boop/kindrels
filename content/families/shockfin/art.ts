@@ -1,7 +1,7 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { form, lf, lw, motion, type PieceOpts, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
-const family = 'shockprawn';
+const family = 'shockfin';
 /** Fighting-red scales, electric-cyan fins, yellow zigzag fin rims, a dark plum gill beard. */
 const palette = { base: '#B8323F', second: '#3FC4E0', accent: '#FFE14A', extra: '#3A1830' };
 const scales = { surface: 'glossy' } as const;
@@ -104,8 +104,8 @@ const face = (x: number, y: number, s: number): Prim[] => [
  * Shockfin: a short-finned fighter, level and compact, fins half raised, the gill beard just
  * flaring under the jaw.
  */
-const shockprawn = form({
-  id: 'shockprawn',
+const shockfin = form({
+  id: 'shockfin',
   family,
   plan: 'swimmer',
   cls: 's',
@@ -185,7 +185,7 @@ const shockprawn = form({
  * anal fin spread into a D, the gill beard flared round the head like a mane, the jaw thrust out.
  */
 const shockveil = form({
-  id: 'smashprawn',
+  id: 'shockveil',
   family,
   plan: 'swimmer',
   cls: 'm',
@@ -262,6 +262,6 @@ const shockveil = form({
 });
 
 export default {
-  provenance: provenance('content/families/shockprawn/brief.ts', 'P13', 2),
-  arts: [shockprawn, shockveil],
+  provenance: provenance('content/families/shockfin/brief.ts', 'P13', 2),
+  arts: [shockfin, shockveil],
 } satisfies FormArtModule;

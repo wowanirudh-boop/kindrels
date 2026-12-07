@@ -4117,7 +4117,7 @@
           "types": ["fighting", "electric"]
         }
       ],
-      "family": "shockprawn"
+      "family": "shockfin"
     },
     {
       "slot": "ic-x2-03",
@@ -4411,7 +4411,7 @@
           "types": ["grass", "astra"]
         }
       ],
-      "family": "twinkcap"
+      "family": "twinkgeck"
     },
     {
       "slot": "fw-leg-01",
@@ -5041,7 +5041,7 @@
           "types": ["ice", "normal"]
         }
       ],
-      "family": "zastrusk"
+      "family": "zastrino"
     },
     {
       "slot": "sh-m-01",
@@ -8671,7 +8671,7 @@
           "types": ["poison", "electric"]
         }
       ],
-      "family": "zoltspore"
+      "family": "zoltpillar"
     },
     {
       "slot": "sh-1-06",

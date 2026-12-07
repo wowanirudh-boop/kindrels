@@ -1,7 +1,7 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
-const family = 'zastrusk';
+const family = 'zastrino';
 /** Slate wool, pale frost-rimed fringe and snout, glacier-ice horns, dark slate hide and feet. */
 const palette = { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' };
 const fur = { surface: 'fur' } as const;
@@ -30,8 +30,8 @@ const fringe = (pts: [number, number, number][], fill: 'base' | 'second' = 'base
 const shag = (pts: [number, number, number][]) =>
   pts.map(([x, y, l]) => sub(tuft('second', [x, y + 10], [x - l * 0.9, y - l * 0.4], 3, l * 0.75), 0.45));
 
-const zastrusk = form({
-  id: 'zastrusk',
+const zastrino = form({
+  id: 'zastrino',
   family,
   plan: 'heavy',
   cls: 'l',
@@ -153,6 +153,6 @@ const zastrusk = form({
 });
 
 export default {
-  provenance: provenance('content/families/zastrusk/brief.ts', 'p16', 2),
-  arts: [zastrusk],
+  provenance: provenance('content/families/zastrino/brief.ts', 'p16', 2),
+  arts: [zastrino],
 } satisfies FormArtModule;

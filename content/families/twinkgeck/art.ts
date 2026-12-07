@@ -19,7 +19,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'twinkcap';
+const family = 'twinkgeck';
 /** Night-indigo skin, pale lichen belly and fringes, gold star flecks, moss green frills. */
 const palette = { base: '#3F3F8F', second: '#D8E2C8', accent: '#F6D25A', extra: '#7EA85A' };
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -52,8 +52,8 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1, fill: 'base' 
   return [...limb({ hip, knee, ankle, thigh: t, shin: t * 0.72, fill, foot: 'none', dir }), ...toes];
 };
 
-const twinkcap = form({
-  id: 'twinkcap',
+const twinkgeck = form({
+  id: 'twinkgeck',
   family,
   plan: 'saurian',
   cls: 's',
@@ -156,6 +156,6 @@ const twinkcap = form({
 });
 
 export default {
-  provenance: provenance('content/families/twinkcap/brief.ts', 'P14', 2),
-  arts: [twinkcap],
+  provenance: provenance('content/families/twinkgeck/brief.ts', 'P14', 2),
+  arts: [twinkgeck],
 } satisfies FormArtModule;

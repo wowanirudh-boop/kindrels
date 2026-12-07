@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('zoltspore'),
+  familyId: familyId('zoltpillar'),
   version: 2,
   concept:
     'A stinging flannel-moth caterpillar: a long coat of acid-green hair swept into a crest and a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips crackle with yellow sparks.',
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
   eyes: 'bead, two, on the plum head capsule peeking out under the front of the coat; violet irises; a short mandible seam',
   stages: [
     {
-      formId: formId('zoltspore'),
+      formId: formId('zoltpillar'),
       name: 'Zoltpillar',
       stage: 1,
       cls: 's',
@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
     'The venom spines grow through the hair, never as painted spots.',
   ],
   nameNotes:
-    'Jolt (z sound) + spore (legacy id from the toadstool concept). Proposed rename for the caterpillar concept: Zoltpillar (jolt + caterpillar).',
-  alternates: ['Zoltpillar', 'Zapfleece'],
+    'Jolt (z sound) + caterpillar. Renamed from the toadstool-era name when version 2 made it a caterpillar.',
+  alternates: ['Zapcoat'],
   lore: 'Lanterns flicker when one crawls past, and anyone who strokes its soft coat learns twice over why they should not have.',
 };

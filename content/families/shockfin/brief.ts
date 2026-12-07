@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('shockprawn'),
+  familyId: familyId('shockfin'),
   version: 2,
   concept:
     'A fighting fish of the Iron Capital foundry channels: a red betta that flares a dark gill beard and fins rimmed with yellow zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
@@ -15,6 +15,7 @@ export const brief: FamilyBrief = {
   habitats: [
     'the warm, still outflow channels below the foundries',
     'rain barrels, cisterns and canal lock pools of the capital',
+    'the brackish tideway where the canals meet the harbour',
   ],
   plan: 'swimmer',
   motion: 'swims in place with its fins half raised; lunge attack (a darting ram with the beard flared)',
@@ -35,7 +36,7 @@ export const brief: FamilyBrief = {
   eyes: 'keen at stage 1, stern at stage 2; two, near the snout; no brows',
   stages: [
     {
-      formId: formId('shockprawn'),
+      formId: formId('shockfin'),
       name: 'Shockfin',
       stage: 1,
       cls: 's',
@@ -45,10 +46,10 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
     {
-      formId: formId('smashprawn'),
+      formId: formId('shockveil'),
       name: 'Shockveil',
       stage: 2,
-      from: formId('shockprawn'),
+      from: formId('shockfin'),
       cls: 'm',
       scale: 1,
       types: ['fighting', 'electric'],
@@ -62,7 +63,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a plain red carp that only splashes; a fish wearing boxing gloves (the fight is in the flared beard and fins, which are anatomy); a lightning-bolt sticker (the zigzags are fin and beard rims).',
   ],
   nameNotes:
-    'Version 2 changes the concept from a mantis shrimp to a fighting fish, so "-prawn" no longer fits. Proposed renames (letter s, ids kept): Shockfin (shock + fin) and Shockveil (shock + veil, the veil tail); the shared "Shock-" ties the pair. Display names stay until the integrator approves.',
+    'Shock + fin, and shock + veil (the veil tail) for the second stage; the shared "Shock-" ties the pair. Renamed from the mantis-shrimp names when version 2 made it a fighting fish.',
   alternates: ['Squarefin', 'Sizzlefin'],
   lore: 'Foundry hands keep a Shockfin in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
 };

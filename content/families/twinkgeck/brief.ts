@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('twinkcap'),
+  familyId: familyId('twinkgeck'),
   version: 2,
   concept:
     'A mossy leaf-tailed gecko of the Iron Capital rooftops: night-indigo skin flecked with gold star specks, ragged moss fringes along its jaw and flanks, and a broad flat leaf of a tail; it clings to mossy slates with round toe pads and watches the night sky with huge slit eyes.',
@@ -32,7 +32,7 @@ export const brief: FamilyBrief = {
   eyes: 'slit, huge, gold irises; a wide flat head with a long mouth seam',
   stages: [
     {
-      formId: formId('twinkcap'),
+      formId: formId('twinkgeck'),
       name: 'Twinkgeck',
       stage: 1,
       cls: 's',
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
     'The stars are flecks in the skin, never stickers.',
   ],
   nameNotes:
-    'Twinkle + cap (legacy id from the mushroom concept). Proposed rename for the gecko concept: Twinkgeck (twinkle + gecko).',
-  alternates: ['Twinkgeck', 'Tessmoss'],
+    'Twinkle + gecko. Renamed from the mushroom-era name when version 2 made it a gecko.',
+  alternates: ['Tessmoss'],
   lore: 'On a clear night the moss on a Twinkgeck’s back glitters with dew, and it lies so still on the slates that it passes for a patch of starry moss.',
 };

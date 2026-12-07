@@ -139,7 +139,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('sunpray', 12, L.harvestLane, 'uncommon', { periods: EVENING }),
     slot('croakbrawl', 3, L.harvestLane, 'rare'),
     slot('eavehang', 3, L.harvestLane, 'rare'),
-    slot('twinkcap', 3, L.harvestLane, 'rare'),
+    slot('twinkgeck', 3, L.harvestLane, 'rare'),
     slot('tapermoth', 3, L.harvestLane, 'rare', { periods: ['night'] }),
     slot('tombcarp', 3, L.harvestLane, 'rare', { periods: ['night'] }),
     slot('undertusk', 2, L.harvestLane, 'very-rare'),
@@ -177,7 +177,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   ]),
   habitat('tideway-channel', 'coast', 'open channel', 'water', false, [
     slot('sheenink', 25, L.tideway),
-    slot('shockprawn', 20, L.tideway),
+    slot('shockfin', 20, L.tideway),
     slot('zestink', 20, L.tideway),
     slot('shoalgill', 15, L.tideway),
     slot('nimbdip', 10, L.tideway),
@@ -196,7 +196,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('nookfern', 10, L.sawmill),
     slot('jetwisp', 10, L.sawmill),
     slot('urslow', 8, L.sawmill, 'uncommon', { periods: NIGHT }),
-    slot('zoltspore', 3, L.sawmill, 'rare'),
+    slot('zoltpillar', 3, L.sawmill, 'rare'),
   ]),
   // Underground.
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
