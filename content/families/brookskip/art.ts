@@ -3,8 +3,8 @@ import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
 import { el, form, lf, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'brookskip';
-/** Peat-brown velvet, a cream side stripe, water-cyan ripples, near-black fangs and eyelets. */
-const palette = { base: '#4E3D27', second: '#F1E5C4', accent: '#78D0DC', extra: '#21180E' };
+/** Dark olive velvet, a cream side stripe, water-cyan ripples, near-black fangs and eyelets. */
+const palette = { base: '#545A2E', second: '#F1E5C4', accent: '#78D0DC', extra: '#1F2410' };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A closed ellipse path; `rev` reverses the winding (cuts a hole in a ring). */
@@ -106,7 +106,7 @@ const brookskip = form({
   center: [0, -62],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs spread like a star on water dimples',
+  hook: 'a big-headed olive spiderling with a cream stripe down each side, legs spread like a star on water dimples',
 });
 
 const B2: XY = [-4, -56];

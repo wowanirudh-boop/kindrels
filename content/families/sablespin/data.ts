@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 44,
           spe: 49,
         },
-        anatomy: ['legs', 'claws'],
+        anatomy: ['legs', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'duskstalker', 'bulwark'],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -143,11 +143,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'ambush-maul',
+            moveId: 'magnetic-lance',
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'dig-in',
           'sly-nip',
           'stare-down',
           'mud-fling',
@@ -225,14 +225,14 @@ export const FAMILY = defineFamily(
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
+          'ecliptic-swing',
           'plate-up',
           'crushing-hug',
-          'ambush-maul',
-          'bedrock-pulse',
-          'forge-hammer',
           'magnetic-lance',
-          'fault-line',
+          'bolide-crash',
+          'forge-hammer',
+          'umbral-wave',
+          'quicksand-trap',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
@@ -241,12 +241,12 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'singularity-crush',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound'],
         evolutions: [
           {
             to: 'sabletrap',
@@ -266,13 +266,13 @@ export const FAMILY = defineFamily(
         types: ['metal', 'dark'],
         base: {
           hp: 69,
-          atk: 100,
-          def: 121,
-          spa: 65,
-          spd: 65,
-          spe: 73,
+          atk: 105,
+          def: 119,
+          spa: 64,
+          spd: 64,
+          spe: 72,
         },
-        anatomy: ['legs', 'claws'],
+        anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'duskstalker', 'bulwark'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -376,11 +376,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'ambush-maul',
+            moveId: 'magnetic-lance',
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'dig-in',
           'sly-nip',
           'stare-down',
           'mud-fling',
@@ -458,14 +458,14 @@ export const FAMILY = defineFamily(
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
+          'ecliptic-swing',
           'plate-up',
           'crushing-hug',
-          'ambush-maul',
-          'bedrock-pulse',
-          'forge-hammer',
           'magnetic-lance',
-          'fault-line',
+          'bolide-crash',
+          'forge-hammer',
+          'umbral-wave',
+          'quicksand-trap',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
@@ -474,12 +474,12 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'singularity-crush',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound'],
         evolutions: [],
         obtain: ['evolution'],
       },

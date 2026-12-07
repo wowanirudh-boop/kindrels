@@ -17,6 +17,7 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
   - Lint is clean on every form. The exceptions are two Spinorbit warnings: four eyes (allowed for bug/astra) and a base share of 36%, because the pale web is the stage change. The integrator accepted both.
   - `npm run check`, `npm run build` and `npm run family:data -- --catalog` pass.
 - **Out of scope:** the crabs fossipinch and pebclaw moved to T23d.
+- **Stats:** stats, types and learnsets match main 5145e1c (pinned generator inputs; see the decision log, item 9).
 
 ## Before and after, at a glance
 
@@ -56,7 +57,7 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
 
 ## Remaining risks for the integrator
 
-- **Brown cluster:** brookskip, mudlid and voidhatch are all brown spiders. Their posture and props differ (water rings, a stone lid, an egg sac), but a palette nudge, such as moving brookskip toward olive, would help.
+- **Brown cluster:** brookskip is now olive. Mudlid (warm ochre) and voidhatch (rust umber) stay brown, but their posture and props differ (a stone lid, an egg sac).
 - **Thick legs:** the 10-unit minimum feature thickness (`CAPS.minThickness`) keeps every leg about as thick as the old ones. That limits how thin a harvestman or net-caster leg can look.
 - **Names to review with N1, not renamed here:**
   - cowlspin: a whip scorpion does not spin; Cowlwhip was suggested.

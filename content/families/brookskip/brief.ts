@@ -7,7 +7,7 @@ export const brief: FamilyBrief = {
   concept:
     'A raft spider that stands on the still water of the reed channels, feeling for prey through the water film with its long splayed legs; grown, it spreads flat on a ring of ripples and drums the water with its raised forelegs to call fish and fry into reach.',
   inspiration: [
-    'raft and fishing spiders: a dark brown velvety body with a bold pale stripe along each side, legs resting flat on the water film',
+    'raft and fishing spiders: a dark olive-brown velvety body with a bold pale stripe along each side, legs resting flat on the water film',
     'surface tension: small dimples under each foot, and rings spreading from a drumming leg',
   ],
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
@@ -16,14 +16,14 @@ export const brief: FamilyBrief = {
   motion: 'breathe idle with a leg tremor on the water film; pounce attack across the water',
   typeLogic:
     'Bug: an eight-legged spider with bent, banded legs, a head-thorax with fangs and an abdomen behind it. Its water life is carried by the cyan dimples and the ripple ring, not by a second type.',
-  palette: { base: '#4E3D27', second: '#F1E5C4', accent: '#78D0DC', extra: '#21180E' },
+  palette: { base: '#545A2E', second: '#F1E5C4', accent: '#78D0DC', extra: '#1F2410' },
   typeCueSlot: 'second',
   shapeCues: {
     bug: 'eight bent legs with pale bands, knees above the body; a two-part body (head-thorax and abdomen) with fangs in front',
   },
-  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs spread like a star on water dimples',
+  hook: 'a big-headed olive spiderling with a cream stripe down each side, legs spread like a star on water dimples',
   anchors: [
-    'peat-brown body with a bold cream stripe along the side of head and abdomen',
+    'dark olive body with a bold cream stripe along the side of head and abdomen',
     'eight bent legs with cream bands, splayed wide on the water',
     'cyan ripple dimples (stage 1) or a ripple ring (stage 2) under the feet',
   ],
@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: the other arachnid families; this is the only peat-brown spider with a cream side stripe, and the only one with water ripples under its feet. Kept off navy so it no longer clusters with a navy crab.',
+    'Roster: the other arachnid families; this is the only olive spider with a cream side stripe (olive, to separate it from the brown trapdoor and wolf spiders), and the only one with water ripples under its feet. Kept off navy so it no longer clusters with a navy crab.',
     'Archetypes avoided: a fluffy tarantula with a round face; a web-spinning garden spider on a web (it never spins silk webs, the "ring" is water); a spider with a skull or bright warning pattern on its back.',
   ],
   nameNotes: 'Brook + skip (it skips over the water film); brook + weaver (it weaves rings of ripples).',

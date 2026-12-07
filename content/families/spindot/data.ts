@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Spindot',
         types: ['astra', 'bug'],
         base: {
-          hp: 49,
-          atk: 58,
-          def: 66,
-          spa: 78,
-          spd: 52,
-          spe: 53,
+          hp: 51,
+          atk: 61,
+          def: 52,
+          spa: 81,
+          spd: 55,
+          spe: 56,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'coilgun-blast',
+            moveId: 'jetstream-burst',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
         ],
         movePlan: [
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'chime-pulse',
+          'dust-spiral',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'magnetic-lance',
+          'bedrock-pulse',
           'nebula-ray',
           'bolide-crash',
           'vortex-lance',
@@ -237,14 +237,14 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'piston-drive',
+          'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'anvil-drop',
-          'nova-collapse',
+          'core-eruption',
+          'hive-onslaught',
           'thread-trap',
-          'coilgun-blast',
-          'titan-press',
+          'jetstream-burst',
+          'nova-collapse',
         ],
         teachable: [
           'beam',
@@ -276,12 +276,12 @@ export const FAMILY = defineFamily(
         name: 'Spinorbit',
         types: ['astra', 'bug'],
         base: {
-          hp: 71,
-          atk: 84,
-          def: 96,
-          spa: 113,
-          spd: 75,
-          spe: 77,
+          hp: 74,
+          atk: 88,
+          def: 76,
+          spa: 118,
+          spd: 79,
+          spe: 81,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -423,7 +423,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -447,11 +447,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'coilgun-blast',
+            moveId: 'jetstream-burst',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
         ],
         movePlan: [
@@ -464,7 +464,7 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'chime-pulse',
+          'dust-spiral',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
@@ -473,7 +473,7 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'magnetic-lance',
+          'bedrock-pulse',
           'nebula-ray',
           'bolide-crash',
           'vortex-lance',
@@ -481,14 +481,14 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'piston-drive',
+          'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'anvil-drop',
-          'nova-collapse',
+          'core-eruption',
+          'hive-onslaught',
           'thread-trap',
-          'coilgun-blast',
-          'titan-press',
+          'jetstream-burst',
+          'nova-collapse',
         ],
         teachable: [
           'beam',
