@@ -5,7 +5,8 @@
  *   → the rest of its halls → its championship to the end (the region completes, k = 1)
  *   → book a second region → its first hall → its championship's first stage battle,
  *
- * with a save and a reload between every step. The battles are played by the greedy agent.
+ * with a save and a reload between every step. The battles are played by the greedy agent, in
+ * one engine pass each (`simulate`).
  *
  * Test setup, not game behaviour: after the partner is chosen the party is topped up with
  * Kindrels caught in the region at the top of its band (`strengthen`), so the greedy agent
@@ -34,7 +35,7 @@ import { regionForms } from '../../../src/game/campaign/testStart';
 import { createSliceSaveSystem, PLAYER_ID, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
 import { PARTY_MAX } from '../../../src/game/slice/slices';
 import { createMemoryStorage } from '../../../src/platform/storage';
-import { play } from '../slice/helpers';
+import { simulate } from '../slice/helpers';
 
 const storage = createMemoryStorage();
 const system = createSliceSaveSystem(storage);
@@ -62,7 +63,7 @@ function battle(g: SliceGame, id: string, kind: BattleKind, format: BattleFormat
     rulesPreset: presetIdFor(kind),
     environment: { weather: 'clear' },
   });
-  const after = g.afterBattle(prepared, play(prepared));
+  const after = g.afterBattle(prepared, simulate(prepared));
   if (after.end === 'won') setFlag(g, trainerDefeatedFlag(id), true);
   g.healAll();
   return after.end === 'won' ? 'won' : 'lost';

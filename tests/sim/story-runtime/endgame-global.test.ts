@@ -29,7 +29,7 @@ import {
 } from '../../../src/game/endgame';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
 import { createMemoryStorage } from '../../../src/platform/storage';
-import { play } from '../slice/helpers';
+import { simulate } from '../slice/helpers';
 
 const SEED = 4242;
 
@@ -62,7 +62,8 @@ describe('the global championship in the game (I7)', () => {
     const prepared = run.prepare();
     expect(prepared.request.kind === 'championship' || prepared.request.kind === 'rival').toBe(true);
     expect(prepared.setup.sides[1].roster.length).toBeGreaterThan(0);
-    const result = play(prepared);
+    // One engine pass (no driver replay): the same battle, a tenth of the time.
+    const result = simulate(prepared);
     const r = run.reportResult(prepared, result);
     expect(g.marks()).toBe(marks0);
     expect(r.after.end === 'won' || r.after.end === 'lost').toBe(true);
