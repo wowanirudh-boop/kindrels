@@ -30,7 +30,7 @@ import type { MoveDef, PlayerCombo } from '../../../contracts/move';
 import type { ArchetypeDef, TalentNodeDef } from '../../../contracts/talent';
 import { addNotable, recordBattle, recordEvolution, visitRegion } from '../../../engine/progression/history';
 import { createKindrel } from '../../../engine/progression/kindrel';
-import { pointsForRank } from '../../../engine/progression/library';
+import { comboUsableProblem, pointsForRank } from '../../../engine/progression/library';
 import { FORM_NAMES } from '../../battle/fixtures';
 
 interface FormSpec {
@@ -519,10 +519,13 @@ function build(spec: KindrelSpec, db: ContentDb): Kindrel {
     xpInLevel: spec.level * 7,
     expertise: { ...(spec.expertise ?? {}) },
     combos,
-    loadout: { ...k.loadout, combos: k.loadout.combos.map((_, i) => combos[i]?.comboId ?? null) },
     talents,
     history,
   };
+  // Equip only combos the engine accepts (component ranks, form anatomy).
+  const kk = k;
+  const usable = combos.filter((c) => comboUsableProblem(kk, c.comboId, db) === null);
+  k = { ...k, loadout: { ...k.loadout, combos: k.loadout.combos.map((_, i) => usable[i]?.comboId ?? null) } };
   return k;
 }
 

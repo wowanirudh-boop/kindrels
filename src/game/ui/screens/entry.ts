@@ -302,7 +302,8 @@ export async function startShell(game: Phaser.Game, params: URLSearchParams): Pr
     }
   }
 
-  if (new URLSearchParams(location.search).has('test'))
+  // Release builds leave the hook out (`__TEST_HOOKS__` is false there).
+  if (__TEST_HOOKS__ && new URLSearchParams(location.search).has('test'))
     window.__kindrelsShell = {
       screens: () => host.ids(),
       open: (id, p) => void host.open(id as ShellScreenId, p),
