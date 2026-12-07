@@ -170,8 +170,9 @@ const scaldwade = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'two flame-tipped coral nape plumes trailing down the back of a hunched one-legged heron',
   batch: 'P13',
-  k: 1.05,
+  k: 1.03,
   dx: -14,
+  dy: -2,
 });
 
 /**
@@ -224,10 +225,10 @@ const scaldcrest = form({
       'wingN',
       5,
       plume,
-      ca('base', 14, -156, -22, -206, 14, 11),
-      ...feathers('base', [-22, -206], 192, 236, 5, 70, 16, { shrink: 0.3, bend: 2 }),
-      ...feathers('base', [-2, -178], 174, 200, 3, 58, 15, { shrink: 0.15 }),
-      lw('M10 -160Q-10 -184 -22 -204', 0.6),
+      ca('base', 12, -154, -34, -198, 14, 11),
+      ...feathers('base', [-34, -198], 188, 232, 5, 66, 16, { shrink: 0.3, bend: 2 }),
+      ...feathers('base', [-8, -174], 170, 196, 3, 56, 15, { shrink: 0.15 }),
+      lw('M8 -158Q-14 -180 -32 -196', 0.6),
     ),
     px(
       'crest',
@@ -236,27 +237,27 @@ const scaldcrest = form({
       { surface: 'fur', role: 'hook' },
       ...plumeTip(
         [
-          [74, -248, 6],
-          [36, -254, 5.5],
-          [-2, -244, 5.6],
-        ],
-        20,
-      ),
-      ...plumeTip(
-        [
-          [72, -242, 6],
-          [40, -236, 5.5],
-          [10, -218, 5.6],
-        ],
-        20,
-      ),
-      ...plumeTip(
-        [
-          [70, -236, 6],
-          [48, -220, 5.5],
-          [30, -196, 5.6],
+          [76, -252, 6],
+          [64, -270, 5.5],
+          [40, -280, 5.6],
         ],
         18,
+      ),
+      ...plumeTip(
+        [
+          [74, -248, 6],
+          [56, -260, 5.5],
+          [28, -262, 5.6],
+        ],
+        18,
+      ),
+      ...plumeTip(
+        [
+          [72, -244, 6],
+          [50, -248, 5.5],
+          [24, -240, 5.6],
+        ],
+        16,
       ),
     ),
     px(
@@ -290,8 +291,9 @@ const scaldcrest = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'three flame-tipped nape plumes, a raised fanned wing and flame-tipped aigrettes over the tail',
   batch: 'P13',
-  k: 0.9,
-  dx: -12,
+  k: 0.88,
+  dx: -10,
+  dy: -2,
 });
 
 export default {

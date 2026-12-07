@@ -23,8 +23,12 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
   });
 
 /** A frost-rimed wool fringe hanging from a line (x, y) points: each lock a soft tuft. */
-const fringe = (pts: [number, number, number][], fill: 'base' | 'second' = 'second') =>
-  pts.map(([x, y, l]) => sub(tuft(fill, [x, y - 6], [x - 4, y + l], 3, l * 0.9), 0.45));
+const fringe = (pts: [number, number, number][], fill: 'base' | 'second' = 'base') =>
+  pts.map(([x, y, l]) => sub(tuft(fill, [x, y - 8], [x - 8, y + l], 3, l * 0.8), 0.45));
+
+/** Shaggy locks laid along the back, each swept towards the tail (x, y, length). */
+const shag = (pts: [number, number, number][]) =>
+  pts.map(([x, y, l]) => sub(tuft('base', [x, y + 6], [x - l, y - l * 0.35], 3, l * 0.7), 0.45));
 
 const zastrusk = form({
   id: 'zastrusk',
@@ -34,14 +38,14 @@ const zastrusk = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('legsF', 'legFF', 1, fur, ...leg([36, -80], [40, -44], [40, -16], 20), ...leg([-80, -84], [-86, -46], [-82, -16], 21)),
+    px('legsF', 'legFF', 1, fur, ...leg([36, -80], [40, -44], [40, -16], 20), ...leg([-64, -84], [-70, -46], [-66, -16], 21)),
     px(
       'tail',
       'tail1',
       2,
       fur,
-      ca('base', -110, -112, -126, -84, 7, 5),
-      sub(tuft('extra', [-125, -88], [-130, -62], 3, 14), 0.45),
+      ca('base', -96, -116, -110, -86, 11, 10),
+      sub(tuft('extra', [-110, -90], [-114, -62], 3, 18), 0.45),
     ),
     px(
       'body',
@@ -50,11 +54,11 @@ const zastrusk = form({
       { surface: 'fur', belly: { fill: 'second', depth: 0.16 } },
       pa(
         'base',
-        'M-118 -96C-120 -130 -92 -152 -50 -156C-14 -160 14 -182 44 -180C70 -178 86 -152 90 -120L86 -66C60 -52 20 -50 -20 -52C-60 -52 -96 -56 -112 -66C-118 -74 -118 -86 -118 -96Z',
+        'M-102 -96C-104 -130 -80 -150 -44 -154C-12 -158 14 -182 44 -180C70 -178 86 -152 90 -120L86 -66C60 -52 20 -50 -20 -52C-56 -52 -84 -56 -96 -66C-102 -74 -102 -86 -102 -96Z',
       ),
-      lw('M-60 -140Q-50 -110 -56 -80', 0.6),
+      lw('M-50 -140Q-40 -110 -46 -80', 0.6),
       lw('M10 -160Q22 -128 16 -96', 0.6),
-      lw('M-96 -120Q-86 -100 -90 -78', 0.5),
+      lw('M-84 -120Q-74 -100 -78 -78', 0.5),
     ),
     px(
       'wool',
@@ -62,16 +66,20 @@ const zastrusk = form({
       3.5,
       { surface: 'fur', role: 'feature' },
       ...fringe([
-        [-96, -62, 22],
-        [-70, -56, 26],
-        [-42, -54, 28],
-        [-12, -54, 28],
-        [16, -56, 26],
+        [-84, -60, 20],
+        [-58, -54, 26],
+        [-30, -52, 30],
+        [0, -52, 30],
+        [28, -54, 26],
       ]),
-      sub(tuft('base', [-20, -170], [10, -196], 4, 50), 0.45),
-      sub(tuft('base', [30, -178], [52, -200], 4, 44), 0.45),
+      ...shag([
+        [-40, -152, 34],
+        [-6, -164, 38],
+        [30, -180, 40],
+        [64, -170, 34],
+      ]),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([54, -78], [60, -42], [58, -16], 22), ...leg([-62, -82], [-68, -44], [-62, -16], 23)),
+    px('legs', 'legFN', 4, fur, ...leg([54, -78], [60, -42], [58, -16], 22), ...leg([-46, -82], [-52, -44], [-46, -16], 23)),
     px(
       'head',
       'head',
@@ -83,14 +91,15 @@ const zastrusk = form({
       ),
       ...fringe(
         [
-          [72, -64, 30],
-          [92, -50, 24],
+          [74, -66, 34],
+          [96, -52, 28],
+          [116, -44, 20],
         ],
         'second',
       ),
-      sub(el('second', 144, -60, 16, 14, -20), 0.5),
-      lw('M128 -48Q140 -44 154 -54', 0.8),
-      lw('M146 -72Q150 -70 152 -66', 0.7),
+      sub(pa('extra', 'M140 -78C150 -78 158 -70 158 -60C158 -50 152 -44 142 -44C146 -54 146 -68 140 -78Z'), 0.5),
+      lw('M128 -50Q142 -48 156 -56', 0.8),
+      lw('M150 -70Q153 -68 154 -64', 0.7),
       lw('M88 -126Q98 -110 96 -92', 0.5),
     ),
     px(
@@ -98,18 +107,19 @@ const zastrusk = form({
       'earN',
       6,
       fur,
-      lf('base', 70, -142, 62, -176, 16, -3),
-      sub(lf('second', 69, -148, 63, -170, 8, -3), 0.4),
+      lf('base', 72, -140, 58, -178, 18, -4),
+      sub(lf('extra', 70, -146, 61, -170, 13, -4), 0.4),
     ),
     px(
       'horns',
       'crest',
       7,
       { surface: 'glossy', role: 'hook' },
-      pa('accent', 'M126 -96C130 -120 146 -152 178 -178C170 -150 160 -120 150 -88Z'),
-      lw('M134 -98L170 -168', 0.6),
-      lw('M140 -118L152 -116', 0.5),
-      lw('M146 -136L158 -134', 0.5),
+      pa('accent', 'M124 -94C136 -118 156 -146 196 -170C186 -146 170 -112 152 -84Z'),
+      lw('M134 -96C150 -120 166 -140 190 -164', 0.6),
+      lw('M140 -110L160 -104', 0.5),
+      lw('M154 -128L172 -122', 0.5),
+      lw('M168 -144L182 -140', 0.5),
       pa('accent', 'M106 -118C108 -132 114 -146 124 -154C124 -140 122 -126 120 -112Z'),
       lw('M112 -120L122 -148', 0.5),
     ),
@@ -120,7 +130,7 @@ const zastrusk = form({
       [102, -112],
       [114, -114],
     ],
-    size: 19,
+    size: 23,
     lidFill: 'extra',
   },
   head: [100, -96],
@@ -129,8 +139,8 @@ const zastrusk = form({
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'jaws', 'horns', 'tail'],
   hook: 'a long, flat, forward-swept horn of faceted glacier ice above a low shaggy rhinoceros head',
-  k: 0.8,
-  dx: -6,
+  k: 0.74,
+  dx: -32,
 });
 
 export default {

@@ -435,7 +435,7 @@ const exopummel = form({
         { hook: 'accent', knees: true },
       ),
     ),
-    pc('head', 'head', 7, ...head(14, -218, 0.9, 36)),
+    pc('head', 'head', 7, ...head(14, -218, 0.95, 36)),
     px(
       'shoulders',
       'crest',
@@ -467,7 +467,7 @@ const exopummel = form({
   hook: 'huge padded clubs raised high on both sides of the head, under broad trapezoid shoulder plates',
   k: 0.92,
   dx: 2,
-  dy: -2,
+  dy: -4,
 });
 
 /** Exogust: airborne: the body tilts up between two wide-spread kite wings, legs trailing below. */
