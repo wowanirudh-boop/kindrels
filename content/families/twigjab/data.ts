@@ -1008,7 +1008,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twigjab:
     'A brawling stick mantis, a thin bark-brown twig mottled with grey-green lichen that lies stretched along a branch, whose grasping forelegs end in heavy knotted-wood hammer clubs with rust strike faces. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
   twigbrawl:
-    'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
+    'Longer and stretched out like a twig; it rears its fore-body steeply with bigger knotted clubs up in a guard.',
   twigmaul:
     'Long and low along the branch with a knotted bark thorax. Canal workers hear a Twigjab before they see it: a sharp crack from a dead branch that was not there yesterday, and a snail shell split clean in two.',
   twigwader:
