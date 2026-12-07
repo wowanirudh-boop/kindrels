@@ -1,5 +1,5 @@
 /**
- * Browser entry for the save benchmark (run by chromium.mjs). It times the 1,500-Kindrel
+ * Browser entry for the save benchmark (run by tests/e2e/saves.spec.ts). It times the 1,500-Kindrel
  * round trip: engine only (encode, checksum, parse, validate) and through IndexedDB.
  */
 
