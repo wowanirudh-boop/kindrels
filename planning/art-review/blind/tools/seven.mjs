@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/kindrels/package.json')('playwright');
+const D = '$B1_SCRATCH';
+const art = JSON.parse(readFileSync(`${D}/art.json`, 'utf8'));
+const ids = process.argv.slice(3); const name = process.argv[2];
+const CSS = `body{margin:6px;background:#FBFAF6;font:12px system-ui}svg{display:block;flex:none}.r{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;border-bottom:1px solid #ccc;padding:4px 0}`;
+const rows = ids.map((f) => { const xs = art.filter((x) => x.fam === f); return `<b>${f}</b><div class="r">${xs.map((x) => x.s120).join('')}</div><div class="r" style="border-bottom:2px solid #8A8170">${xs.map((x) => x.rig).join('')}</div>`; }).join('');
+writeFileSync(`${D}/D/${name}.html`, `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${rows}</body></html>`);
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1300, height: 600 } }); const p = await ctx.newPage();
+await p.goto(`file://${D}/D/${name}.html`); await p.screenshot({ path: `${D}/D/${name}.png`, fullPage: true }); await b.close();
