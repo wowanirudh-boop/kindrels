@@ -6,12 +6,11 @@
  * Statuses, weather, terrain, side conditions and talent hooks live in the effect runtime
  * (`../effects`, `../field`); targeting in `../doubles`. The core calls them at fixed points.
  *
- * Seams for later tracks (T13): Calls, combos, items, capture, run, more than one action per
- * turn and objectives other than defeating every foe. Each is rejected up front.
+ * Calls, combos, items, capture, run, more than one action per turn and the objectives are
+ * the feature runtime's (`../features`, track T13); the core calls it at fixed points.
  */
 import {
   BATTLE_FORMATS,
-  type BattleAction,
   type BattleAgent,
   type BattleData,
   type BattleEvent,
@@ -27,7 +26,7 @@ import {
   type SlotRef,
   type TurnCommand,
 } from '../../../contracts/battle';
-import type { MoveId, TypeId } from '../../../contracts/ids';
+import type { ComboId, MoveId, TypeId } from '../../../contracts/ids';
 import type { EffectSpec, MoveCategory, MoveDef } from '../../../contracts/move';
 import type { CreateRng, Rng } from '../../../contracts/rng';
 import { FIELD_TARGETS, GUARD_ALLY_MUL, guardianOf, resolveTargets, SPREAD_MUL } from '../doubles/targeting';
@@ -35,6 +34,15 @@ import type { EffectEvent } from '../effects/events';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
 import { type EffectRegistry, validateBattleData, validateSetupEffects } from '../effects/registry';
 import { EffectRuntime, type LandedHit } from '../effects/runtime';
+import {
+  staminaCostOf,
+  staminaPoolDelta,
+  staminaRegenOf,
+  talentAccuracyMul,
+  talentMoveSum,
+} from '../effects/talents';
+import type { BattleFeatureOptions } from '../features/options';
+import { type FeatureEvent, FeatureRuntime, type PlannedTurn } from '../features/runtime';
 import { initField } from '../field/state';
 import { effectiveness } from '../types/effectiveness';
 import {
@@ -49,9 +57,9 @@ import {
 } from './constants';
 import { computeDamage, expertiseAgainst } from './damage';
 import type { CoreEvent, SwitchReason, Who } from './events';
-import { IllegalCommandError, validateCommand } from './legal';
-import { bracketOf, orderQueue, type QueueEntry } from './order';
-import { moveStaminaCost, type RegenCase, recoversFromExhaustion, regenAmount } from './stamina';
+import { IllegalCommandError } from './legal';
+import { orderQueue, type QueueEntry } from './order';
+import { type RegenCase, recoversFromExhaustion, regenAmount } from './stamina';
 import {
   activeAt,
   type BattleState,
@@ -82,6 +90,8 @@ export interface SimulateOptions {
   collectOrder?: readonly [SideId, SideId];
   /** The effect registry (defaults to the built-in kinds). */
   effects?: EffectRegistry;
+  /** Items, capture factors and scouting knowledge for the battle features (track T13). */
+  features?: BattleFeatureOptions;
 }
 
 export interface Simulation {
@@ -116,9 +126,11 @@ interface HitSpec {
   spread: number;
   /** Guard Ally's ×0.5, or 1. */
   guard: number;
+  /** Combo component power is already in `power`; set to skip accuracy on later strikes. */
+  sure?: boolean;
 }
 
-type OutEvent = CoreEvent | EffectEvent;
+type OutEvent = CoreEvent | EffectEvent | FeatureEvent;
 
 class CoreBattle {
   private readonly state: BattleState;
@@ -127,6 +139,8 @@ class CoreBattle {
   private readonly replacementLog: ReplacementLogEntry[] = [];
   private readonly streams: { order: Rng; hit: Rng; crit: Rng; roll: Rng; target: Rng };
   private readonly effects: EffectRuntime;
+  private readonly features: FeatureRuntime;
+  private readonly registry: EffectRegistry;
   private readonly activePerSide: number;
   private readonly aiRng: [Rng, Rng];
   private readonly collectOrder: readonly [SideId, SideId];
@@ -139,6 +153,7 @@ class CoreBattle {
     options: SimulateOptions,
   ) {
     const registry = options.effects ?? DEFAULT_EFFECTS;
+    this.registry = registry;
     validateSetup(setup, data, registry);
     this.activePerSide = ACTIVE_PER_SIDE[setup.format];
     const root = options.createRng(setup.seed);
@@ -159,17 +174,47 @@ class CoreBattle {
       end: null,
       field: initField(setup.environment),
     };
+    const self = this;
     this.effects = new EffectRuntime(
       {
         state: this.state,
         data,
         format: setup.format,
+        get features() {
+          return self.features;
+        },
         emit: (e) => this.emit(e),
         faint: (ks, by) => this.faint(ks, by),
       },
       registry,
       root.fork('effect'),
     );
+    this.features = new FeatureRuntime(
+      {
+        state: this.state,
+        data,
+        setup,
+        registry,
+        effects: this.effects,
+        emit: (e) => this.emit(e),
+        who: (ks) => this.who(ks),
+        pay: (ks, cost) => this.pay(ks, cost),
+        acted: (ks) => this.acted(ks),
+        useComponent: (ks, moveId, target, comboId, powerMul) =>
+          this.useMove(ks, moveId, target, { comboId, powerMul }),
+      },
+      options.features ?? {},
+      root,
+    );
+    // Talents may move the stamina pool by up to ±20 (§3.2).
+    for (const side of this.state.sides)
+      for (const ks of side.roster) {
+        const delta = staminaPoolDelta(registry, ks);
+        if (delta === 0) continue;
+        ks.k.staminaMax += delta;
+        ks.k.stamina = setup.rules.carryStamina ? Math.min(ks.k.stamina, ks.k.staminaMax) : ks.k.staminaMax;
+        ks.exhausted = ks.k.stamina === 0;
+      }
   }
 
   run(): Simulation {
@@ -187,6 +232,7 @@ class CoreBattle {
         this.sendIn(side, slot as SlotIndex, lead.rosterIndex, 'lead');
       });
     }
+    this.features.start();
     // Entry hazards can knock a lead out before the first turn.
     this.checkEnd();
     if (state.end === null) this.replacements();
@@ -222,34 +268,27 @@ class CoreBattle {
 
     // Sealed commit: both views exist before either agent is asked.
     const views = [this.view(0), this.view(1)] as const;
+    const requested = ([0, 1] as const).map((side) =>
+      this.features.requestSlots(side, slots[side] as SlotIndex[]),
+    );
     const commands: TurnCommand[] = [];
     for (const side of this.collectOrder)
       commands[side] = this.agents[side].chooseTurn(
         views[side],
-        { side, turn: state.turn, slots: slots[side] as SlotIndex[] },
+        { side, turn: state.turn, slots: requested[side] as SlotIndex[] },
         this.aiRng[side],
       );
-    const actions = ([0, 1] as const).map((side) =>
-      validateCommand(state, side, commands[side] as TurnCommand, this.data, slots[side]),
+    const turns = ([0, 1] as const).map((side) =>
+      this.features.validate(side, commands[side] as TurnCommand, requested[side] as SlotIndex[]),
     );
     this.commandLog.push([commands[0] as TurnCommand, commands[1] as TurnCommand]);
 
     const entries: QueueEntry[] = ([0, 1] as const).flatMap((side) =>
-      (actions[side] as BattleAction[]).map((action, i) => {
-        const slot = (slots[side] as SlotIndex[])[i] as SlotIndex;
-        const ks = activeAt(state, side, slot) as KindrelState;
-        return {
-          side,
-          slot,
-          uid: ks.k.uid,
-          action,
-          bracket: bracketOf(action),
-          priority: action.kind === 'move' ? (this.data.moves.get(action.moveId)?.priority ?? 0) : 0,
-          speed: this.effects.speedOf(ks),
-        };
-      }),
+      this.features.entries(side, turns[side] as PlannedTurn),
     );
-    for (const entry of orderQueue(entries, this.streams.order)) {
+    const queue = orderQueue(entries, this.streams.order);
+    this.features.beginTurn(queue);
+    for (const entry of queue) {
       this.execute(entry);
       this.checkEnd();
       if (state.end !== null) return;
@@ -258,11 +297,22 @@ class CoreBattle {
   }
 
   private execute(e: QueueEntry): void {
+    if (e.action.kind === 'call') {
+      this.features.runCall(e);
+      return;
+    }
     const ks = activeAt(this.state, e.side, e.slot);
     if (!ks || ks.k.uid !== e.uid || !isAble(ks)) return;
     const a = e.action;
     switch (a.kind) {
       case 'switch': {
+        if (e.via !== undefined)
+          this.features.paidWithdraw(
+            e.side,
+            e.via,
+            ks,
+            (this.state.sides[e.side].roster[a.rosterIndex] as KindrelState).k.uid,
+          );
         ks.guardChain = 0;
         ks.stages = zeroStages();
         this.emit({ kind: 'switchOut', who: this.who(ks) });
@@ -305,28 +355,59 @@ class CoreBattle {
       case 'move':
         this.useMove(ks, a.moveId, a.target);
         return;
+      case 'combo':
+        this.features.runCombo(ks, a.comboId, a.target);
+        return;
+      case 'item':
+        ks.guardChain = 0;
+        this.features.runItem(ks, a.itemId, a.target);
+        return;
+      case 'capture':
+        ks.guardChain = 0;
+        this.features.runCapture(ks, a.orbId, a.target);
+        return;
+      case 'run':
+        this.features.runRun(ks);
+        return;
       default:
-        throw new IllegalCommandError(`action "${a.kind}" reached execution`);
+        throw new IllegalCommandError(`action ${JSON.stringify(a)} reached execution`);
     }
   }
 
-  private useMove(ks: KindrelState, moveId: MoveId, chosen: SlotRef | undefined): void {
-    const em = ks.k.moves.find((m) => m.moveId === moveId);
+  /**
+   * One move. With `combo` it is a combo component: no cost, no action check and no move-use
+   * record (the combo has paid and is counted), and its power is multiplied by the combo's.
+   */
+  private useMove(
+    ks: KindrelState,
+    moveId: MoveId,
+    chosen: SlotRef | undefined,
+    combo?: { comboId: ComboId; powerMul: number },
+  ): void {
     const def = this.data.moves.get(moveId);
+    const em = ks.k.moves.find((m) => m.moveId === moveId) ?? (combo && def ? { moveId } : undefined);
     if (!em || !def) throw new IllegalCommandError(`unknown move "${moveId}"`);
-    const cost = moveStaminaCost(def, em, ks);
-    if (cost > ks.k.stamina) throw new IllegalCommandError(`"${moveId}" is not affordable`);
-    if (!this.effects.canAct(ks)) return;
     const who = this.who(ks);
-    this.emit({ kind: 'move', who, moveId });
+    if (combo) this.emit({ kind: 'move', who, moveId, combo: combo.comboId });
+    else {
+      const cost = staminaCostOf(this.registry, ks, def, em) + this.features.surchargeOf(ks);
+      // A boss's second action can find its stamina spent by the first.
+      if (cost > ks.k.stamina) {
+        this.emit({ kind: 'tooTired', who, moveId });
+        return;
+      }
+      if (!this.effects.canAct(ks)) return;
+      this.emit({ kind: 'move', who, moveId });
+      this.acted(ks);
+      this.pay(ks, cost);
+      ks.guardChain = def.tags.includes('guard') ? ks.guardChain + 1 : 0;
+      if (def.tags.includes('heal')) ks.healUses++;
+    }
     if (!ks.revealedMoves.includes(moveId)) ks.revealedMoves.push(moveId);
-    this.acted(ks);
-    this.pay(ks, cost);
-    ks.guardChain = def.tags.includes('guard') ? ks.guardChain + 1 : 0;
-    if (def.tags.includes('heal')) ks.healUses++;
 
     const plan = resolveTargets(this.state, ks, def.target, chosen, this.streams.target);
-    this.recordUse(ks, moveId, plan.targets.find((t) => t.side !== ks.side) ?? this.firstFoe(ks.side));
+    if (!combo)
+      this.recordUse(ks, moveId, plan.targets.find((t) => t.side !== ks.side) ?? this.firstFoe(ks.side));
     this.redirected(ks, plan.redirect);
     const variant = em.variantId === undefined ? undefined : def.variants.find((v) => v.id === em.variantId);
     const effects: EffectSpec[] = [...def.effects, ...(variant?.effects ?? [])];
@@ -344,18 +425,51 @@ class CoreBattle {
         )
           landed.push({ target, damage: 0 });
     } else {
+      const hits = this.hitRange(def);
       for (const target of plan.targets) {
-        const hit = this.strike(ks, target, plan.spread, {
-          power: def.power * (em.powerMul ?? 1),
+        const spec = {
+          power: combo ? def.power * (em.powerMul ?? 1) * combo.powerMul : def.power * (em.powerMul ?? 1),
           type: def.type,
           category: def.category,
           accuracy: def.accuracy === null ? null : def.accuracy + (em.accuracyAdd ?? 0),
           move: def,
-        });
-        if (hit) landed.push(hit);
+        };
+        const hit = this.strike(ks, target, plan.spread, spec);
+        if (!hit) continue;
+        // Multi-hit moves: one accuracy roll, then the remaining strikes while both stand.
+        const n = hits ? this.effects.int(hits[0], hits[1]) : 1;
+        let struck = 1;
+        for (; struck < n && isAble(ks) && isAble(hit.target); struck++) {
+          const more = this.strike(ks, hit.target, plan.spread, { ...spec, sure: true });
+          if (more) hit.damage += more.damage;
+        }
+        if (hits) this.emit({ kind: 'hits', who, target: this.who(hit.target), count: struck });
+        landed.push(hit);
       }
     }
     if (effects.length > 0) this.effects.applyMoveEffects(ks, def, effects, landed, plan.side, noKindrel);
+  }
+
+  /** The [min, max] strikes of a multi-hit move, or null. */
+  private hitRange(def: MoveDef): readonly [number, number] | null {
+    for (const spec of def.effects) {
+      const range = this.registry.has(spec.kind)
+        ? this.registry.get(spec.kind).moveHooks?.hits?.(spec)
+        : undefined;
+      if (range) return range;
+    }
+    return null;
+  }
+
+  /** The move's crit stage: its own effects plus the user's talents (0 for a plain move). */
+  private critStage(user: KindrelState, move: MoveDef | null): number {
+    let stage = 0;
+    for (const spec of move?.effects ?? []) {
+      const fn = this.registry.has(spec.kind) ? this.registry.get(spec.kind).moveHooks?.critStage : undefined;
+      if (fn) stage += fn(spec);
+    }
+    if (user.k.talents.length > 0) stage += talentMoveSum(this.registry, user, move, 'modifyCritStage');
+    return Math.max(0, Math.min(CRIT_CHANCE.length - 1, stage));
   }
 
   /** One single-target or spread hit, with Guard Ally applied. Returns what landed, if anything. */
@@ -365,6 +479,7 @@ class CoreBattle {
     spread: boolean,
     spec: Omit<HitSpec, 'spread' | 'guard'>,
   ): LandedHit | null {
+    if (!isAble(aimed)) return null;
     let target = aimed;
     let guard = 1;
     const guardian = spread ? null : guardianOf(this.state, aimed, user);
@@ -408,12 +523,14 @@ class CoreBattle {
     target: KindrelState,
     accuracy: number | null,
     type: TypeId | null,
+    move: MoveDef | null = null,
   ): boolean {
-    if (accuracy === null || this.effects.neverMisses(type)) return true;
+    if (accuracy === null || this.effects.neverMisses(type) || this.features.focused(user)) return true;
     const n = Math.max(-STAGE_LIMIT, Math.min(STAGE_LIMIT, user.stages.accuracy - target.stages.evasion));
     const [wn, wd] = this.effects.accuracyFactor();
     // Hit chance = accuracy% × (3+n)/3 for n ≥ 0, × 3/(3−n) below, as an integer fraction.
-    const num = Math.max(0, accuracy) * (n >= 0 ? 3 + n : 3) * wn;
+    let num = Math.max(0, accuracy) * (n >= 0 ? 3 + n : 3) * wn;
+    if (user.k.talents.length > 0) num = Math.floor(num * talentAccuracyMul(this.registry, user, move));
     const den = 100 * (n >= 0 ? 3 : 3 - n) * wd;
     if (this.streams.hit.chance(Math.min(num, den), den)) return true;
     this.emit({ kind: 'miss', who: this.who(user), target: this.who(target) });
@@ -425,24 +542,27 @@ class CoreBattle {
     const who = this.who(user);
     const tWho = this.who(target);
     if (!this.notBlocked(user, target, spec.move)) return null;
-    if (!this.accuracyHits(user, target, spec.accuracy, spec.type)) return null;
+    if (!spec.sure && !this.accuracyHits(user, target, spec.accuracy, spec.type, spec.move)) return null;
     const eff = effectiveness(this.data.typeChart, spec.type, target.k.types);
     if (eff === 0) {
       this.emit({ kind: 'immune', who, target: tWho });
       return null;
     }
-    const [cn, cd] = CRIT_CHANCE[0] as readonly [number, number];
-    const crit = this.streams.crit.chance(cn, cd);
+    const [cn, cd] = CRIT_CHANCE[this.critStage(user, spec.move)] as readonly [number, number];
+    // Focus: a focused Kindrel takes no critical hits (the roll is still drawn).
+    const crit = this.streams.crit.chance(cn, cd) && !this.features.focused(target);
     const roll = this.streams.roll.int(ROLL_MIN, ROLL_MAX);
     const physical = spec.category === 'physical';
     const status = user.k.status;
     const mods = this.effects.hitMods(user, target, spec.type, spec.category);
     const defence = physical ? target.k.stats.def : target.k.stats.spd;
+    const attack = physical ? user.k.stats.atk : user.k.stats.spa;
+    const featureMul = this.features.damageMul(user, target);
     const damage = computeDamage({
       power: spec.power,
       category: spec.category,
       attackerLevel: user.k.level,
-      attack: physical ? user.k.stats.atk : user.k.stats.spa,
+      attack: mods.attackMul === 1 ? attack : attack * mods.attackMul,
       defence: mods.defenceMul === 1 ? defence : defence * mods.defenceMul,
       attackStage: physical ? user.stages.atk : user.stages.spa,
       defenceStage: physical ? target.stages.def : target.stages.spd,
@@ -458,7 +578,7 @@ class CoreBattle {
       weather: mods.weather,
       terrain: mods.terrain,
       screens: mods.screens,
-      hook: mods.hook * spec.guard,
+      hook: featureMul === 1 ? mods.hook * spec.guard : mods.hook * spec.guard * featureMul,
     });
     const applied = Math.min(damage, target.k.hp);
     target.k.hp -= applied;
@@ -476,6 +596,7 @@ class CoreBattle {
       crit,
     });
     if (target.k.hp === 0) this.faint(target, user);
+    else this.features.onHit(target, spec.move, crit);
     return applied;
   }
 
@@ -486,7 +607,9 @@ class CoreBattle {
     for (const side of state.sides) {
       for (const ks of side.roster) {
         if (!isAble(ks)) continue;
-        const regen = regenAmount(this.regenCase(side, ks));
+        // A combo's recovery turn gets no regeneration; talents adjust the rest.
+        const base = this.features.regenBlocked(ks) ? 0 : regenAmount(this.regenCase(side, ks));
+        const regen = base > 0 && ks.k.talents.length > 0 ? staminaRegenOf(this.registry, ks, base) : base;
         const amount = Math.min(regen, ks.k.staminaMax - ks.k.stamina);
         if (amount > 0) {
           ks.k.stamina += amount;
@@ -498,16 +621,17 @@ class CoreBattle {
         }
       }
     }
-    // Duration ticks, then the faint check.
+    // Duration ticks, then the faint check; then CP and the survive objective.
     this.effects.durationTicks();
     this.checkEnd();
+    this.features.endOfTurn();
     this.emit({ kind: 'turnEnd', turn: state.turn });
   }
 
   private regenCase(side: SideState, ks: KindrelState): RegenCase {
     if (!isAble(ks)) return 'fainted';
     if (!side.active.includes(ks.rosterIndex)) return 'benched';
-    if (ks.switchedInTurn === this.state.turn) return 'switchedIn';
+    if (ks.switchedInTurn === this.state.turn && !this.features.switchWaived(ks)) return 'switchedIn';
     if (ks.restedTurn === this.state.turn) return 'rested';
     return 'active';
   }
@@ -600,6 +724,7 @@ class CoreBattle {
   private faint(ks: KindrelState, by: KindrelState | null): void {
     this.emit({ kind: 'faint', who: this.who(ks) });
     if (by && by.side !== ks.side) by.kos++;
+    this.features.onFaint(ks);
     ks.stages = zeroStages();
     ks.guardChain = 0;
     this.effects.onLeave(ks);
@@ -618,6 +743,11 @@ class CoreBattle {
 
   private checkEnd(): void {
     if (this.state.end !== null) return;
+    const objective = this.features.objectiveEnd();
+    if (objective) {
+      this.state.end = objective;
+      return;
+    }
     const wiped = this.state.sides.map((s) => !s.roster.some(isAble));
     if (wiped[0] && wiped[1]) this.state.end = { winner: 'draw', reason: 'allFainted' };
     else if (wiped[0]) this.state.end = { winner: 1, reason: 'allFainted' };
@@ -706,7 +836,14 @@ class CoreBattle {
   }
 
   private view(side: SideId): SideView {
-    return buildSideView(this.state, side, this.data, { kind: this.setup.kind, format: this.setup.format });
+    return buildSideView(this.state, side, this.data, {
+      kind: this.setup.kind,
+      format: this.setup.format,
+      callIds: this.setup.sides[side].callIds,
+      revealed: (uid) => this.features.revealedOf(uid),
+      knowledge: this.features.knowledgeOf(side),
+      registry: this.registry,
+    });
   }
 
   private observe(from: number): void {
@@ -726,7 +863,7 @@ class CoreBattle {
           turnsActive: ks.turnsActive,
           pairs: [...ks.pairs.values()].map(({ faced: _faced, ...p }) => p),
           moveUses: ks.moveUses,
-          comboUses: [],
+          comboUses: this.features.comboUsesOf(ks.k.uid),
           kos: ks.kos,
           fainted: ks.k.hp === 0,
           finalHp: ks.k.hp,
@@ -736,6 +873,7 @@ class CoreBattle {
       }
     }
     const end = state.end ?? { winner: 'draw' as const, reason: 'turnLimit' as const };
+    const captured = this.features.capturedInfo();
     return {
       kind: this.setup.kind,
       format: this.setup.format,
@@ -747,9 +885,10 @@ class CoreBattle {
       replacementLog: this.replacementLog,
       perKindrel,
       perSide: [
-        { callsUsed: [], cpSpent: 0, switches: state.sides[0].switches },
-        { callsUsed: [], cpSpent: 0, switches: state.sides[1].switches },
+        this.features.sideReport(0, state.sides[0].switches),
+        this.features.sideReport(1, state.sides[1].switches),
       ],
+      ...(captured ? { captured } : {}),
     };
   }
 }
@@ -805,10 +944,7 @@ function validateSetup(setup: BattleSetup, data: BattleData, registry: EffectReg
   for (const side of setup.sides)
     if (side.controllers.length < 1 || side.controllers.length > perSide)
       fail(`a side needs 1 to ${perSide} controllers, got ${side.controllers.length}`);
-  if (setup.rules.actionsPerTurn !== 1)
-    fail('more than one action per turn is not supported by the core yet');
-  if (setup.rules.objective.kind !== 'defeatAll')
-    fail(`objective "${setup.rules.objective.kind}" is not supported by the core yet`);
+  for (const m of FeatureRuntime.setupProblems(setup, perSide)) fail(m);
   const uids = new Set<string>();
   for (const side of setup.sides) {
     if (side.roster.length === 0) fail('a side has an empty roster');
@@ -818,6 +954,9 @@ function validateSetup(setup: BattleSetup, data: BattleData, registry: EffectReg
       uids.add(k.uid);
       for (const m of k.moves)
         if (!data.moves.has(m.moveId)) fail(`unknown move "${m.moveId}" on "${k.uid}"`);
+      for (const c of k.combos)
+        for (const m of c.components)
+          if (!data.moves.has(m)) fail(`unknown move "${m}" in combo "${c.comboId}" on "${k.uid}"`);
     }
   }
   const issues = [...validateBattleData(data, registry), ...validateSetupEffects(setup, registry)];

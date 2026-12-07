@@ -100,10 +100,22 @@ export function move(
   };
 }
 
-// Effect specs. The kinds are listed with their parameters in
-// src/engine/progression/library/effectKinds.ts; the battle effect registry (T7) implements them.
+// Effect specs. The kinds and their parameters are the battle effect registry's
+// (src/engine/battle/effects/kinds.ts); the catalog validates against that registry.
 
 type StageStatName = 'atk' | 'def' | 'spa' | 'spd' | 'spe' | 'accuracy' | 'evasion';
+
+/** A fraction as the registry's { num, den } (denominators up to 12; 0.33 is 1/3). */
+function ratio(fraction: number): { num: number; den: number } {
+  for (let den = 1; den <= 12; den++) {
+    const num = Math.round(fraction * den);
+    if (num > 0 && Math.abs(num / den - fraction) < 0.005) return { num, den };
+  }
+  throw new RangeError(`no small fraction for ${fraction}`);
+}
+
+/** Hazards go on the foe's side; screens and Following Wind on the user's. */
+const HAZARDS: readonly string[] = ['shards', 'caltrops'];
 
 /** A stat-stage change on the target, or on the user with `self`. `chance` is per cent. */
 export const stages = (stat: StageStatName, by: number, chance?: number, self?: boolean): EffectSpec => ({
@@ -114,8 +126,9 @@ export const stages = (stat: StageStatName, by: number, chance?: number, self?: 
   ...(self ? { self: true } : {}),
 });
 export const selfStages = (stat: StageStatName, by: number): EffectSpec => stages(stat, by, undefined, true);
+/** A major status on the target. */
 export const status = (s: string, chance?: number): EffectSpec => ({
-  kind: 'status',
+  kind: 'inflict',
   status: s,
   ...(chance !== undefined ? { chance } : {}),
 });
@@ -125,14 +138,27 @@ export const volatile = (s: string, chance?: number, self?: boolean): EffectSpec
   ...(chance !== undefined ? { chance } : {}),
   ...(self ? { self: true } : {}),
 });
-export const heal = (fraction: number): EffectSpec => ({ kind: 'heal', fraction });
-export const drain = (fraction: number): EffectSpec => ({ kind: 'drain', fraction });
-export const recoil = (fraction: number): EffectSpec => ({ kind: 'recoil', fraction });
+/** The target regains a fraction of its maximum HP. */
+export const heal = (fraction: number): EffectSpec => ({ kind: 'heal', ...ratio(fraction) });
+/** The user regains a fraction of the damage dealt. */
+export const drain = (fraction: number): EffectSpec => ({ kind: 'drain', ...ratio(fraction) });
+/** The user loses a fraction of the damage dealt. */
+export const recoil = (fraction: number): EffectSpec => ({ kind: 'recoil', ...ratio(fraction) });
 export const weather = (w: string): EffectSpec => ({ kind: 'weather', weather: w });
 export const terrain = (t: string): EffectSpec => ({ kind: 'terrain', terrain: t });
-export const sideCondition = (id: string): EffectSpec => ({ kind: 'sideCondition', id });
+export const sideCondition = (id: string): EffectSpec => ({
+  kind: 'sideCondition',
+  condition: id,
+  side: HAZARDS.includes(id) ? 'foe' : 'own',
+});
 export const multiHit = (min: number, max: number): EffectSpec => ({ kind: 'multiHit', min, max });
 export const critStage = (by: number): EffectSpec => ({ kind: 'critStage', by });
+/** The target loses stamina. */
 export const staminaDrain = (amount: number): EffectSpec => ({ kind: 'staminaDrain', amount });
-export const restoreStamina = (amount: number): EffectSpec => ({ kind: 'restoreStamina', amount });
+/** The user regains stamina. */
+export const restoreStamina = (amount: number): EffectSpec => ({
+  kind: 'restoreStamina',
+  amount,
+  self: true,
+});
 export const cure = (): EffectSpec => ({ kind: 'cure' });

@@ -13,11 +13,13 @@ import type { TalentNodeDef } from '../../../contracts/talent';
 import { STAMINA_POOL } from '../../battle/core/constants';
 import { expertiseFractions, seedExpertisePoints } from '../expertise/expertise';
 import { emptyHistory } from '../history/history';
+import { equippedMoves } from '../library/library';
+import { LOADOUT_SLOTS } from '../library/loadout';
 import { statsAt } from '../stats/stats';
 
-/** Equipped slots: 6 moves and 2 combos (owner question M1(a), recommended; provisional). */
-export const LOADOUT_MOVE_SLOTS = 6;
-export const LOADOUT_COMBO_SLOTS = 2;
+/** Equipped slots (owner question M1(a), recommended; provisional): one definition, `LOADOUT_SLOTS`. */
+export const LOADOUT_MOVE_SLOTS = LOADOUT_SLOTS.moves;
+export const LOADOUT_COMBO_SLOTS = LOADOUT_SLOTS.combos;
 
 export function formOf(db: Pick<ContentDb, 'forms'>, id: FormId): FormDef {
   const form = db.forms.get(id);
@@ -98,7 +100,7 @@ export function createKindrel(input: NewKindrel, db: Pick<ContentDb, 'forms'>): 
 
 /**
  * The battle copy (contract `ToBattleKindrel`): raw stats at the level, expertise as
- * fractions, the usable equipped moves with their variants applied, the equipped combos
+ * fractions, the usable equipped moves as `equippedMoves` gives them (mastery and variant), the equipped combos
  * whose two moves are usable, and the owned talents as active talents. Moves this form
  * cannot use stay in the library but are left out here (v0.27).
  */
@@ -109,20 +111,9 @@ export function toBattleKindrel(k: Kindrel, db: ContentDb): BattleKindrel {
     const def = db.moves.get(id);
     return def !== undefined && canUseMove(form, def);
   };
+  // The library's view of the loadout (mastery track and variant applied, T9), once per move.
   const moves: EquippedMove[] = [];
-  for (const id of k.loadout.moves) {
-    if (id === null || !usable(id) || moves.some((m) => m.moveId === id)) continue;
-    const entry = k.library.find((l) => l.moveId === id);
-    const variant = entry?.variantId && db.moves.get(id)?.variants.find((v) => v.id === entry.variantId);
-    const em: EquippedMove = { moveId: id };
-    if (variant) {
-      em.variantId = variant.id;
-      if (variant.powerMul !== undefined) em.powerMul = variant.powerMul;
-      if (variant.accuracyAdd !== undefined) em.accuracyAdd = variant.accuracyAdd;
-      if (variant.staminaCostMul !== undefined) em.staminaCostMul = variant.staminaCostMul;
-    }
-    moves.push(em);
-  }
+  for (const em of equippedMoves(k, db)) if (!moves.some((m) => m.moveId === em.moveId)) moves.push(em);
   const combos: PlayerCombo[] = [];
   for (const id of k.loadout.combos) {
     const c = id === null ? undefined : k.combos.find((x) => x.comboId === id);

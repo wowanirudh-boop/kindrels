@@ -3,8 +3,8 @@
  * (high first), then effective Speed (high first), then a tie roll from the `order` stream.
  * The queue is built once when resolution starts; mid-turn Speed changes do not re-sort (D3).
  */
-import type { BattleAction, SideId, SlotIndex } from '../../../contracts/battle';
-import type { KindrelUid } from '../../../contracts/ids';
+import type { BattleAction, SideId, SlotIndex, SlotRef } from '../../../contracts/battle';
+import type { CallId, KindrelUid } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
 import { EXHAUSTED_SPEED_MUL, PARALYSIS_SPEED_MUL } from './constants';
 import { stageMul } from './damage';
@@ -40,11 +40,20 @@ export function effectiveSpeed(ks: SpeedInput, fieldMul = 1): number {
   return s;
 }
 
+/** A command Call as the queue carries it (Call bracket; track T13). */
+export interface CallAction {
+  kind: 'call';
+  callId: CallId;
+  target?: SlotRef;
+}
+
 export interface QueueEntry {
   side: SideId;
   slot: SlotIndex;
   uid: KindrelUid;
-  action: BattleAction;
+  action: BattleAction | CallAction;
+  /** Set on a Withdraw switch: the Call that pays for it. */
+  via?: CallId;
   bracket: number;
   priority: number;
   speed: number;
