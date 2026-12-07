@@ -260,6 +260,6 @@ const mangrovern = form({
 });
 
 export default {
-  provenance: provenance('content/families/dropod/brief.ts', 'pilot-a-v3', 4),
+  provenance: provenance('content/families/dropod/brief.ts', 'pilot-a-v3', 3),
   arts: [dropod, stiltsprout, mangrovern],
 } satisfies FormArtModule;

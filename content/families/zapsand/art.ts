@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, claws, el, form, limb, ln, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, claws, form, limb, ln, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'zapsand';
 /** Rose sandstone, pale rose sand, cyan fulgurite glass, yellow spark. */

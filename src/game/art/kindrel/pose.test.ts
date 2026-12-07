@@ -19,13 +19,13 @@ async function pilot(): Promise<FormArt[]> {
 }
 
 describe('display sizes', () => {
-  it('follows 64 × 1.25^k px at the 720 px reference', () => {
+  it('follows 88 × 1.2^k px at the 720 px reference', () => {
     const e = { bbox: [200, 220] as [number, number], scale: 1 };
     expect(displayHeightOf({ ...e, cls: 'xl' }, 'singles')).toBe(SIZE_TABLE.xl.displayPx);
-    expect(Math.abs(SIZE_TABLE.xl.displayPx - 157)).toBeLessThanOrEqual(1);
-    expect(displayHeightOf({ ...e, cls: 'm' }, 'singles')).toBe(100);
-    expect(displayHeightOf({ ...e, cls: 'm' }, 'doubles')).toBeCloseTo(85);
-    expect(displayHeightOf({ ...e, cls: 'xs', scale: 1.1 }, 'singles', 1080)).toBeCloseTo(64 * 1.1 * 1.5);
+    expect(Math.abs(SIZE_TABLE.xl.displayPx - 182)).toBeLessThanOrEqual(1);
+    expect(displayHeightOf({ ...e, cls: 'm' }, 'singles')).toBe(127);
+    expect(displayHeightOf({ ...e, cls: 'm' }, 'doubles')).toBeCloseTo(127 * 0.85);
+    expect(displayHeightOf({ ...e, cls: 'xs', scale: 1.1 }, 'singles', 1080)).toBeCloseTo(88 * 1.1 * 1.5);
     expect(displayHeightOf({ ...e, cls: 'l' }, 'menu')).toBeCloseTo(64);
     expect(displayHeightOf({ ...e, bbox: [220, 110], cls: 'l' }, 'menu')).toBeCloseTo(32);
   });

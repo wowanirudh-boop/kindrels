@@ -233,6 +233,6 @@ const platefist = form({
 });
 
 export default {
-  provenance: provenance('content/families/curlguard/brief.ts', 'pilot-a-v3', 5),
+  provenance: provenance('content/families/curlguard/brief.ts', 'pilot-a-v3', 4),
   arts: [curlguard, platefist],
 } satisfies FormArtModule;

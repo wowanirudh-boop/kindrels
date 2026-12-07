@@ -202,6 +202,6 @@ const starwinder = form({
 });
 
 export default {
-  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-a-v3', 4),
+  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-a-v3', 2),
   arts: [sandsift, duneloop, starwinder],
 } satisfies FormArtModule;

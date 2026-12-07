@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dropod'),
-  version: 2,
+  version: 3,
   concept:
-    'A mangrove seed pod that drops into the delta, stands up on its roots and grows into a walking mangrove.',
+    'A mangrove seedling sprite: a pod-bodied creature with a leafy head that drops into the delta, walks on its roots and grows into a walking mangrove.',
   inspiration: [
     'mangrove propagules that fall and root upright in the mud',
     'stilt houses built over tidal water',
@@ -22,8 +22,8 @@ export const brief: FamilyBrief = {
     grass: 'leaf ovals, sprouting leaves, a round leafy canopy',
     water: 'a teal waterline band on the lower body',
   },
-  hook: 'a pointed propagule pod that walks on stilt roots',
-  anchors: ['green pod body with a face', 'brown stilt roots', 'pale leaf pair or canopy on top'],
+  hook: 'a pod creature with a leafy head and a brown propagule tail that walks on stilt roots',
+  anchors: ['green pod body with a leafy head', 'brown stilt roots', 'pale leaves or a leaf canopy on top'],
   eyes: 'round, large and glossy, set high on the pod; a small smile',
   stages: [
     {
@@ -33,8 +33,9 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['grass'],
-      change: 'base: a big-faced pod with a brown tip, two leaves and two root nubs',
-      anatomy: ['roots', 'legs'],
+      change:
+        'base: a small pod creature with a leafy head, a leaf arm, two root legs and its brown propagule tip as a tail',
+      anatomy: ['roots', 'legs', 'tail', 'hands'],
     },
     {
       formId: formId('stiltsprout'),
@@ -44,8 +45,9 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'water'],
-      change: 'rises tall and narrow on three straight stilt roots; a teal waterline appears',
-      anatomy: ['roots', 'legs'],
+      change:
+        'rises tall and narrow on three jointed stilt roots, with a neck and a leaf arm; a teal waterline appears',
+      anatomy: ['roots', 'legs', 'hands'],
     },
     {
       formId: formId('mangrovern'),

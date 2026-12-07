@@ -7,7 +7,6 @@ import {
   form,
   lf,
   limb,
-  ln,
   lw,
   mk,
   motion,
@@ -290,6 +289,6 @@ const hushfang = form({
 });
 
 export default {
-  provenance: provenance('content/families/echolet/brief.ts', 'pilot-a-v3', 4),
+  provenance: provenance('content/families/echolet/brief.ts', 'pilot-a-v3', 3),
   arts: [echolet, choirwing, hushfang],
 } satisfies FormArtModule;

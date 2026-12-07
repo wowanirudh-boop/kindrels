@@ -3,8 +3,8 @@
 // Builds the probe page (src/game/art/kindrel/check) on its own and checks:
 // - ensureFormArt for every pilot form at `rig` (lazy module loads included) takes < 250 ms;
 // - every clip's promise resolves within 900 ms;
-// - an `xl` foe in singles on a 720 px screen is 157 ± 5 px tall (art height, outline excluded;
-//   the painted height with the 3 px outline on both sides is reported too);
+// - an `xl` foe in singles on a 720 px screen is 182 ± 5 px tall (art height, outline excluded;
+//   the painted height with the 3.5 px outline on both sides is reported too);
 // - no page errors.
 // With --shots, writes a line-up and a clip strip to ./shots. Needs Playwright with Chromium.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -19,9 +19,10 @@ const { chromium } = require('playwright');
 
 export const BAKE_BUDGET_MS = 250;
 export const CLIP_BUDGET_MS = 900;
-export const XL_TARGET_PX = 157;
+export const XL_TARGET_PX = 182;
 export const XL_TOLERANCE_PX = 5;
-const OUTLINE_PX = 3;
+/** Rig outline at xl: 1.9% of 182 px, capped at 3.5 px (style v3). */
+const OUTLINE_PX = 3.5;
 const XL_FORMS = ['spirewhal', 'vaultmanta'];
 const SHOTS = join(import.meta.dirname, 'shots');
 

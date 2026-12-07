@@ -13,13 +13,18 @@ import {
   lintPlanShare,
   lintSamePlanLookalikes,
   MIN_DETAIL_PX,
+  n2,
+  OUTLINE_MIN_PX,
+  OUTLINE_SHARE,
   outlineColour,
+  outlineForHeight,
   PLAN_FAMILY_CAP,
   primRings,
   renderStats,
   SIZE_TABLE,
   silhouetteIoU,
   slotShares,
+  subpartLinePx,
   svgFrame,
 } from './index';
 
@@ -115,11 +120,11 @@ describe('art lint', () => {
     expect(rules(example())).toEqual([]);
   });
 
-  it('rejects more than 34 primitives', () => {
+  it('rejects more than 64 primitives', () => {
     const a = example();
-    const dots: Prim[] = Array.from({ length: 30 }, (_, i) => ({
+    const dots: Prim[] = Array.from({ length: 60 }, (_, i) => ({
       k: 'circle',
-      d: [-60 + i * 4, -100, 6],
+      d: [-60 + (i % 30) * 4, -100 + Math.floor(i / 30) * 12, 6],
       fill: 'second',
       mark: true,
     }));
@@ -196,7 +201,7 @@ describe('formArtToSvg', () => {
     expect(one).not.toMatch(/NaN|undefined/);
   });
 
-  it('draws the outline at exactly outlinePx at every level of detail', () => {
+  it('draws the outline at outlinePx on icons and at a share of the drawn height elsewhere', () => {
     for (const lod of ['icon', 'card', 'rig'] as const) {
       for (const px of [2, 3]) {
         const svg = formArtToSvg(example(), lod, px);
@@ -204,18 +209,39 @@ describe('formArtToSvg', () => {
         const width = Number(svg.match(/ width="([^"]+)"/)?.[1]);
         const pxPerUnit = width / (vb[2] as number);
         const stroke = Number(svg.match(/stroke-width="([^"]+)"/)?.[1]);
-        // the outline is drawn under the fill, so half the stroke shows
-        expect((stroke / 2) * pxPerUnit).toBeCloseTo(px, 1);
         const fr = svgFrame(example(), lod, px);
-        expect(fr.outlineUnits * fr.pxPerUnit).toBeCloseTo(px, 9);
+        // the outline is drawn under the fill, so half the stroke shows
+        expect((stroke / 2) * pxPerUnit).toBeCloseTo(fr.outlinePx, 1);
+        expect(fr.outlineUnits * fr.pxPerUnit).toBeCloseTo(fr.outlinePx, 9);
+        if (lod === 'icon') expect(fr.outlinePx).toBe(px);
+        else {
+          expect(fr.outlinePx).toBeLessThanOrEqual(px);
+          expect(fr.outlinePx).toBeGreaterThanOrEqual(Math.min(OUTLINE_MIN_PX, px));
+        }
       }
     }
+    // A size-m rig (127 px) gets 1.9% of its height, under the 3.5 px cap.
+    expect(svgFrame(example(), 'rig', 3.5).outlinePx).toBeCloseTo(SIZE_TABLE.m.displayPx * OUTLINE_SHARE, 9);
+    expect(outlineForHeight('rig', 3.5, 400)).toBe(3.5);
+    expect(outlineForHeight('card', 2.2, 40)).toBe(OUTLINE_MIN_PX);
+  });
+
+  it('draws sub-parts over their piece with a finer outline, and merges them at icon size', () => {
+    const a = example();
+    const sub: Prim = { k: 'ellipse', d: [40, -60, 14, 10, 0], fill: 'second', inner: 0.5 };
+    a.pieces[2]?.prims.push(sub);
+    const rig = formArtToSvg(a, 'rig', 3.5);
+    const fr = svgFrame(a, 'rig', 3.5);
+    const lw = subpartLinePx(fr.outlinePx, 0.5, 'rig');
+    expect(lw).toBeLessThan(fr.outlinePx);
+    expect(rig).toContain(`stroke-width="${n2((2 * lw) / fr.pxPerUnit)}"`);
+    expect(subpartLinePx(2, 0.5, 'icon')).toBe(0);
   });
 
   it('sizes the rig by class display height', () => {
     const a = example();
     const fr = svgFrame(a, 'rig', 3);
-    const artH = fr.viewBox[3] - (2 * (3 + 1)) / fr.pxPerUnit;
+    const artH = fr.viewBox[3] - (2 * (fr.outlinePx + 1)) / fr.pxPerUnit;
     expect(artH * fr.pxPerUnit).toBeCloseTo(SIZE_TABLE.m.displayPx, 5);
   });
 

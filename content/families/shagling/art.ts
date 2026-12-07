@@ -315,6 +315,6 @@ const tierback = form({
 });
 
 export default {
-  provenance: provenance('content/families/shagling/brief.ts', 'pilot-a-v3', 5),
+  provenance: provenance('content/families/shagling/brief.ts', 'pilot-a-v3', 4),
   arts: [shagling, ledgehorn, tierback],
 } satisfies FormArtModule;

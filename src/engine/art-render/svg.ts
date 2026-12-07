@@ -110,7 +110,10 @@ export function outlineForHeight(lod: ArtLod, outlinePx: number, artPx: number):
   return Math.max(Math.min(OUTLINE_MIN_PX, outlinePx), Math.min(outlinePx, artPx * OUTLINE_SHARE));
 }
 
-/** Works out the viewBox and the outline width in units so that the outline is `outlinePx` on screen. */
+/**
+ * Works out the viewBox and the outline width in units: `outlinePx` on screen at icon size, and
+ * `outlineForHeight` (a share of the drawn height, capped at `outlinePx`) on cards and the rig.
+ */
 export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOptions = {}): SvgFrame {
   const b0 = artBounds(art);
   const b = { ...b0 };

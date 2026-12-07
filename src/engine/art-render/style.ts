@@ -160,8 +160,8 @@ export const CAPS = {
   features: 3,
   /** The hook pieces must add at least this share of the 64 px silhouette. */
   hookSilhouetteShare: 0.02,
-  /** Family art.ts source budget in bytes (v1: 6 KB; v2 adds surface, marking and role data). */
-  familySourceBytes: 8 * 1024,
+  /** Family art.ts source budget in bytes (v1: 6 KB; v2: 8 KB; v3 adds sub-parts). Reported, not linted. */
+  familySourceBytes: 10 * 1024,
   /** Rendered card caps (table above). */
   renderShapes: 160,
   renderColours: 22,

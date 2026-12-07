@@ -174,6 +174,6 @@ const spirewhal = form({
 });
 
 export default {
-  provenance: provenance('content/families/narwee/brief.ts', 'pilot-a-v3', 3),
+  provenance: provenance('content/families/narwee/brief.ts', 'pilot-a-v3', 2),
   arts: [narwee, spirewhal],
 } satisfies FormArtModule;

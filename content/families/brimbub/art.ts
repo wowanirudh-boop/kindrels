@@ -159,6 +159,6 @@ const brimboil = form({
 });
 
 export default {
-  provenance: provenance('content/families/brimbub/brief.ts', 'pilot-a-v3', 2),
+  provenance: provenance('content/families/brimbub/brief.ts', 'pilot-a-v3', 3),
   arts: [brimbub, brimboil],
 } satisfies FormArtModule;
