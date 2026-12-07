@@ -1,8 +1,14 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, mk, motion, pa, pc, po, provenance, rr } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, mk, motion, pa, pc, po, provenance, px } from '../../art/plans/kit';
 
 const family = 'puffwick';
+/** Navy back, white face and chest, a gold bill with red lighthouse bands. */
 const palette = { base: '#2D4C74', second: '#F7F3EA', accent: '#F6B92B', extra: '#E2482F' };
+const down = { surface: 'fur' } as const;
+
+/** A webbed foot: a fan of three toes from the ankle. */
+const foot = (x: number, y: number, w: number) =>
+  po('accent', x - 4, y - 8, x + w, y - 4, x + w - 4, y + 4, x - w * 0.35, y + 4);
 
 const puffwick = form({
   id: 'puffwick',
@@ -11,42 +17,50 @@ const puffwick = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('feet', 'legFN', 1, el('accent', -30, -10, 26, 10), el('accent', 22, -10, 26, 10)),
+    pc('feet', 'legFN', 1, foot(-34, -6, 40), foot(16, -6, 40)),
     pc('tail', 'tail1', 1, po('base', -80, -110, -118, -84, -84, -70)),
-    pc(
+    px(
       'body',
       'body',
       2,
+      down,
       pa(
         'base',
         'M-6 -214C50 -214 92 -170 92 -110C92 -50 50 -16 -6 -16C-66 -16 -102 -58 -100 -112C-98 -168 -60 -214 -6 -214Z',
       ),
-      mk(el('second', 44, -104, 52, 74)),
+      mk(el('second', 40, -96, 50, 72, -8)),
+      mk(el('second', 40, -152, 40, 34)),
     ),
-    pc('wing', 'wingN', 3, lf('base', -10, -136, -66, -60, 38, -4)),
-    pc(
+    px('wing', 'wingN', 3, down, lf('base', -14, -136, -66, -56, 40, -4), ln('M-26 -118Q-46 -96 -54 -70')),
+    px(
       'beak',
       'jaw',
       4,
-      pa('accent', 'M70 -168C104 -170 124 -140 120 -108C108 -100 88 -98 70 -104Z'),
-      mk(rr('extra', 100, -136, 18, 90, 2, 8)),
-      ln('M74 -128Q96 -122 118 -118'),
+      {
+        surface: 'glossy',
+        role: 'hook',
+        marking: { kind: 'bands', fill: 'extra', n: 2, size: 0.2, angle: 8, area: [0.25, 0, 1, 1] },
+      },
+      pa('accent', 'M70 -170C106 -172 126 -140 122 -106C108 -98 88 -98 70 -104Z'),
+      ln('M74 -128Q98 -122 120 -118'),
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'wide',
     at: [
-      [30, -146],
-      [54, -150],
+      [30, -150],
+      [54, -153],
     ],
-    size: 34,
+    size: 30,
+    iris: 'accent',
   },
   head: [20, -140],
   mouth: [118, -110],
   center: [-6, -112],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'an oversized beak striped like a lighthouse',
+  hook: 'an oversized beak banded like a lighthouse',
+  k: 0.98,
 });
 
 const beaconbill = form({
@@ -60,45 +74,56 @@ const beaconbill = form({
       'feet',
       'legFN',
       1,
-      ca('accent', -26, -50, -30, -12, 8),
-      ca('accent', 14, -50, 18, -12, 8),
-      el('accent', -22, -8, 22, 8),
-      el('accent', 26, -8, 22, 8),
+      ca('accent', -26, -54, -30, -12, 8, 7),
+      ca('accent', 14, -54, 18, -12, 8, 7),
+      foot(-40, -6, 42),
+      foot(6, -6, 42),
     ),
-    pc('tail', 'tail1', 1, po('base', -60, -70, -98, -30, -54, -40)),
-    pc('body', 'body', 3, el('base', -6, -116, 58, 86, -8), mk(el('second', 26, -100, 36, 72, -8))),
-    pc('wing', 'wingN', 4, lf('base', -14, -140, -92, -214, 40, 10)),
-    pc('head', 'head', 5, ci('base', 10, -190, 46), mk(el('second', 38, -186, 30, 32))),
-    pc(
+    pc('tail', 'tail1', 1, po('base', -60, -70, -102, -30, -54, -40)),
+    px('body', 'body', 3, down, el('base', -6, -118, 60, 84, -8), mk(el('second', 28, -100, 36, 70, -8))),
+    px('wing', 'wingN', 4, down, lf('base', -16, -150, -86, -40, 40, -6), ln('M-30 -128Q-56 -92 -70 -60')),
+    px('head', 'head', 5, down, ci('base', 10, -192, 46), mk(el('second', 34, -186, 30, 32))),
+    px(
       'beak',
       'jaw',
       6,
-      po('accent', 112, -214, 120, -192, 142, -184, 120, -176, 112, -154, 104, -176, 82, -184, 104, -192),
-      pa('second', 'M46 -222C84 -226 112 -204 112 -168C98 -158 72 -156 50 -160Z'),
-      mk(rr('extra', 72, -190, 14, 100, 2, 8)),
-      mk(rr('extra', 96, -186, 14, 100, 2, 8)),
-      ln('M54 -184Q80 -180 104 -176'),
+      {
+        surface: 'glossy',
+        role: 'hook',
+        marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.15, angle: 4, area: [0.25, 0, 0.95, 1] },
+      },
+      pa('accent', 'M46 -222C86 -228 114 -204 114 -168C98 -158 72 -156 50 -160Z'),
+      ln('M54 -184Q80 -180 106 -176'),
+    ),
+    px(
+      'lamp',
+      'crest',
+      7,
+      { surface: 'gel', role: 'feature' },
+      po('accent', 118, -216, 124, -194, 146, -186, 124, -178, 118, -156, 112, -178, 90, -186, 112, -194),
+      ci('second', 118, -186, 9),
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'wide',
     at: [
       [22, -200],
       [42, -203],
     ],
     size: 24,
+    iris: 'accent',
   },
   head: [10, -190],
   mouth: [118, -166],
   center: [-6, -112],
   motion: motion('bob', 'swoop', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a lighthouse-striped beak whose tip glows like a lamp',
+  hook: 'a lighthouse-banded beak whose tip glows like a lamp',
   k: 0.95,
-  dx: -8,
+  dx: -12,
 });
 
 export default {
-  provenance: provenance('content/families/puffwick/brief.ts'),
+  provenance: provenance('content/families/puffwick/brief.ts', 'pilot-a-v2', 2),
   arts: [puffwick, beaconbill],
 } satisfies FormArtModule;
