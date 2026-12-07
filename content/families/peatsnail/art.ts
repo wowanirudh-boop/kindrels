@@ -11,12 +11,18 @@ type XY = [number, number];
 const grass = (pts: [number, number, number, number][]) =>
   pts.map(([x, y, h, w]) => tuft('accent', [x, y], [x + h * 0.15, y - h], 4, w, false));
 
-/** Dangling roots: a dark root knot under the clod and fine wavy strands hanging from it. */
-const roots = (pts: [number, number, number, number][]) =>
-  pts.flatMap(([x, y, len, bend]) => [
-    sub(el('extra', x, y + 2, 9, 6.5), 0.45),
-    lw(`M${x} ${y + 4}Q${x + bend} ${r1(y + len * 0.45)} ${x - bend * 0.2} ${r1(y + len * 0.7)}T${r1(x + bend * 0.5)} ${y + len}`, 1.2),
-  ]);
+/**
+ * The torn underside of the clod: a dark band of peat along the flat bottom from x0 to x1 at y,
+ * fringed with root tips hanging down (`tips`: x, length, lean).
+ */
+function roots(x0: number, x1: number, y: number, band: number, tips: [number, number, number][]) {
+  let d = `M${x0} ${y - band}L${x1} ${y - band}L${x1} ${y}`;
+  for (const [x, len, lean] of [...tips].sort((p, q) => q[0] - p[0])) {
+    d += `L${x + 7} ${y}Q${x + 4 + lean * 0.5} ${r1(y + len * 0.6)} ${x + lean} ${y + len}Q${x - 2 + lean * 0.3} ${r1(y + len * 0.5)} ${x - 7} ${y}`;
+  }
+  d += `L${x0} ${y}Z`;
+  return sub(pa('extra', d), 0.45);
+}
 
 /** A spiral whorl drawn into the side of the clod: the shell's growth line. */
 const whorl = (cx: number, cy: number, r: number) =>
@@ -71,7 +77,7 @@ const peatsnail = form({
       { surface: 'stone', role: 'hook' },
       pa(
         'base',
-        'M-108 -32L64 -32Q76 -70 58 -104Q46 -134 22 -146Q4 -162 -22 -160Q-48 -168 -66 -152Q-98 -136 -104 -96Q-114 -66 -108 -32Z',
+        'M-108 -36L64 -36Q76 -70 58 -104Q46 -134 22 -146Q4 -162 -22 -160Q-48 -168 -66 -152Q-98 -136 -104 -96Q-114 -66 -108 -36Z',
       ),
       mk(el('extra', -26, -170, 100, 30)),
       lw('M-108 -62Q-70 -54 -30 -62Q20 -70 62 -60', 0.7),
@@ -80,10 +86,12 @@ const peatsnail = form({
       sub(el('second', 30, -82, 8, 6.5), 0.45),
       sub(el('second', -86, -110, 7, 6), 0.45),
       sub(el('second', 16, -46, 7, 6), 0.45),
-      ...roots([
-        [-96, -34, 22, -6],
-        [-60, -32, 20, 5],
-        [50, -34, 18, 5],
+      roots(-106, 62, -30, 12, [
+        [-92, 20, -5],
+        [-70, 13, 3],
+        [-40, 17, -4],
+        [24, 14, 4],
+        [48, 19, 5],
       ]),
     ),
     pc(
