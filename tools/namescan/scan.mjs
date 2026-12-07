@@ -20,17 +20,6 @@ export function sha256(s) {
   return createHash('sha256').update(s, 'utf8').digest('hex');
 }
 
-/** Phrase hashes, memoised: code repeats the same short phrases (coordinates, helper names) thousands of times. */
-const HASHED = new Map();
-function phraseHash(p) {
-  let h = HASHED.get(p);
-  if (h === undefined) {
-    h = sha256(p);
-    HASHED.set(p, h);
-  }
-  return h;
-}
-
 /** Lower-case alphanumeric tokens of a string. */
 export function tokens(text) {
   return text
@@ -58,6 +47,17 @@ function* phrases(toks) {
     for (let n = 1; n <= MAX_PHRASE && i + n <= toks.length; n++) yield toks.slice(i, i + n).join(' ');
 }
 
+/** Phrase → hash, shared across files: the repository repeats most phrases many times. */
+const hashCache = new Map();
+function cachedSha256(p) {
+  let h = hashCache.get(p);
+  if (h === undefined) {
+    h = sha256(p);
+    hashCache.set(p, h);
+  }
+  return h;
+}
+
 /** Findings in one text: { line, hash } per denylisted phrase (each line reported once per hash). */
 export function scanText(text, denylist) {
   const found = [];
@@ -65,7 +65,7 @@ export function scanText(text, denylist) {
     const hits = new Set();
     for (const toks of [tokens(line), camelTokens(line)])
       for (const p of phrases(toks)) {
-        const h = phraseHash(p);
+        const h = cachedSha256(p);
         if (denylist.has(h)) hits.add(h);
       }
     for (const h of hits) found.push({ line: i + 1, hash: h });
