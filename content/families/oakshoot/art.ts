@@ -370,11 +370,11 @@ const oakshear = tapir({
     [94, -80],
     [110, -72],
   ],
-  eye: 21,
+  eye: 22,
   folds: ['M-48 -88Q-14 -80 22 -88', 'M-30 -84L-22 -100', 'M-6 -82L2 -96'],
   hook: 'a fan of five steel-edged frond blades along the spine',
   k: 0.84,
-  dx: -4,
+  dx: -14,
 });
 
 const oakglaive = tapir({
@@ -414,14 +414,14 @@ const oakglaive = tapir({
     [94, -102],
     [113, -98],
   ],
-  eye: 24,
+  eye: 25,
   hook: 'a great crest of seven steel-edged blade fronds over a heavy, low-headed tapir',
   /** Rears up on its hind legs, trunk curled, to slam down with its whole weight. */
   rot: [-90, -70, -32],
   curl: true,
   bark: true,
-  k: 0.76,
-  dx: 18,
+  k: 0.74,
+  dx: 16,
 });
 
 export default {

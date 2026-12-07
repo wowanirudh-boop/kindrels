@@ -134,7 +134,7 @@ const peatsnail = form({
       1,
       { surface: 'gel', belly: { fill: 'base', depth: 0.16 } },
       pa('second', 'M-112 -3Q-102 -18 -78 -26L58 -38Q78 -40 88 -24L98 -6Q60 0 -84 0Z'),
-      
+      hemBand('base', -116, 102, -7, 7, { n: 5, h: 6, jag: true }),
       lw('M-60 -14L-56 -5M-30 -15L-26 -6M20 -18L24 -8', 0.55),
     ),
     px(
@@ -142,7 +142,7 @@ const peatsnail = form({
       'head',
       2,
       { surface: 'gel' },
-      ca('second', 62, -22, 86, -50, 24, 26),
+      ca('second', 62, -25, 86, -52, 24, 26),
       ca('second', 100, -44, 114, -38, 6, 5.5),
       lw('M84 -30Q94 -24 102 -32', 0.8),
       ...stalks(86, -64, 30, 7, 14),

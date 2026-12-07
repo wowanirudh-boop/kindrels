@@ -47,10 +47,10 @@ const tail = (pts: [number, number, number][]) => {
   // The tip frays into a violet ghost wisp, drifting back and down.
   const [x, y, w] = pts[pts.length - 1] as [number, number, number];
   out.unshift(
-    wispTrail('accent', [x - w * 2.6, y - 8], [x + w * 2.2, y - 2], w * 6.5, {
-      angle: 120,
+    wispTrail('accent', [x - w * 1.8, y - 10], [x + w * 2.4, y - 4], w * 5.6, {
+      angle: 92,
       lobes: 2,
-      curl: 0.9,
+      curl: -0.7,
     }),
   );
   return out;

@@ -5,6 +5,9 @@ import {
   claws,
   el,
   form,
+  glowRim,
+  hemBand,
+  hollowEyes,
   lf,
   lw,
   motion,
@@ -13,8 +16,11 @@ import {
   po,
   provenance,
   px,
+  spadeClaws,
+  strata,
   sub,
   tube,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'axomere';
@@ -642,6 +648,8 @@ const axoglow = form({
       4,
       { ...skin, belly: { fill: 'extra', depth: 0.3 } },
       el('base', -4, -98, 56, 25, -14),
+      // Light: a gold lit rim along the back.
+      glowRim('second', -4, -98, 56, 25, 8, 190, 330),
     ),
     px(
       'legs',
@@ -659,7 +667,15 @@ const axoglow = form({
       star(44, -142, 54, 44, 18),
       ...crown(haloGills.near, haloGills.far, 13, 5),
     ),
-    px('head', 'head', 7, skin, ...head(66, -132, 36, 27, -10)),
+    px(
+      'head',
+      'head',
+      7,
+      skin,
+      ...head(66, -132, 36, 27, -10),
+      // Light: the crown of the head catches the halo's light.
+      glowRim('extra', 66, -132, 36, 27, 8, 200, 320),
+    ),
   ],
   eyes: {
     style: 'gentle',
@@ -705,11 +721,9 @@ const axowraith = form({
       'tail2',
       2,
       { role: 'feature' },
-      wisp([-96, -134], [-126, -174], 16, 8),
-      wisp([-94, -130], [-128, -134], 14, -4),
-      wisp([-90, -124], [-122, -100], 14, -8),
-      wisp([-30, -72], [-48, -36], 16, 6),
-      wisp([-12, -70], [-22, -40], 14, -4),
+      // Ghost: the tail end and the belly fray into broad curling wisp lobes.
+      wispTrail('second', [-82, -134], [-100, -116], 52, { angle: 200, lobes: 3, curl: 0.5 }),
+      wispTrail('second', [-44, -92], [10, -84], 50, { angle: 105, lobes: 3, curl: -0.4 }),
     ),
     px(
       'body',
@@ -717,6 +731,8 @@ const axowraith = form({
       3,
       {},
       pa('base', tube(wraithBody)),
+      // Ghost: a faded lavender hem along the underside, where the body thins into wisps.
+      hemBand('second', -70, 40, -76, 30, { n: 4, h: 6 }),
       lw('M14 -96Q20 -80 12 -64', 0.6),
       lw('M-6 -98Q0 -82 -8 -66', 0.6),
       lw('M-26 -100Q-20 -84 -28 -68', 0.6),
@@ -746,15 +762,14 @@ const axowraith = form({
     ),
     px('head', 'head', 6, {}, ...head(78, -102, 42, 20, -8)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [92, -110],
       [108, -114],
     ],
     size: 21,
-    iris: 'accent',
-  },
+  }),
   head: [78, -102],
   mouth: [114, -96],
   center: [0, -86],
@@ -798,6 +813,8 @@ const axodelve = form({
       4,
       { ...skin, belly: { fill: 'second', depth: 0.25 } },
       el('base', -8, -40, 70, 26, 0),
+      // Terra: a dark soil crust caked along the belly.
+      hemBand('extra', -80, 64, -30, 20, { n: 5, h: 8, jag: true }),
     ),
     px(
       'mound',
@@ -809,8 +826,8 @@ const axodelve = form({
         'M-74 -50Q-80 -80 -58 -86Q-54 -108 -30 -106Q-16 -126 6 -112Q34 -112 36 -88Q50 -80 44 -54Q-14 -62 -74 -50Z',
       ),
       sub(el('second', -8, -102, 18, 10, -10), 0.45),
-      ci('extra', -46, -70, 6),
-      ci('extra', 20, -74, 5.5),
+      // Terra: packed soil strata through the mud mound.
+      ...strata('extra', -80, 50, [-84, -66], 9, 4),
       lw('M-30 -96L-24 -80L-34 -66', 0.8),
       lw('M10 -100L14 -86', 0.7),
       lw('M30 -82L22 -70', 0.7),
@@ -820,7 +837,9 @@ const axodelve = form({
       'legFN',
       6,
       skin,
-      ...leg('base', [40, -40], [62, -26], [62, -8], 13, 1, 'extra', 1.25),
+      ...leg('base', [40, -40], [62, -26], [62, -8], 13, 1, undefined, 1.25),
+      // Terra: broad spade claws on the digging fore-foot.
+      ...spadeClaws('extra', [82, -10], 22, { n: 3, angle: 20, spread: 30 }),
       ...leg('base', [-42, -36], [-62, -24], [-56, -8], 13, -1, 'extra', 1.1),
     ),
     px(

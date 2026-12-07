@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug', 'electric'],
-      change: 'base: a chubby fuzzy moth hovering with small wings held closed up over its back, one zigzag band and big antennae',
+      change:
+        'base: a chubby fuzzy moth hovering with small wings held closed up over its back, one zigzag band and big antennae',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'electric'],
-      change: 'a sleek hawkmoth that glides with long pointed forewings swept back along its body; adds storm-eye spots on the hindwings',
+      change:
+        'a sleek hawkmoth that glides with long pointed forewings swept back along its body; adds storm-eye spots on the hindwings',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -60,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['bug', 'electric'],
-      change: 'rears upright and throws its wings wide open in an X; the hindwings sweep into long swallow tails, crackling with sparks',
+      change:
+        'rears upright and throws its wings wide open in an X; the hindwings sweep into long swallow tails, crackling with sparks',
       anatomy: ['wings', 'floating', 'legs'],
     },
   ],
