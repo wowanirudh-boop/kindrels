@@ -9,7 +9,6 @@ import {
   limb,
   ln,
   lw,
-  mk,
   motion,
   pa,
   pc,
@@ -64,8 +63,22 @@ function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 
       lw(`M${X(1.15)} ${Y(0.56)}L${X(1.15)} ${Y(1.0)}`, 0.6),
       sub(el('second', r1(pcx + pw * 0.58), r1(pcy - ph * 0.4), R(0.3 * p, 8), R(0.2 * p, 7), -20), 0.45),
       sub(el(clod, r1(pcx + pw * 0.62), r1(pcy - ph * 0.42), R(0.22 * p, 7), R(0.16 * p, 6), -20), 0.45),
-      sub(po(clod, r1(pcx + pw * 0.3), r1(pcy - ph * 0.6), r1(pcx + pw * 0.5), r1(pcy - ph * 0.95), r1(pcx + pw * 0.78), r1(pcy - ph * 0.6)), 0.45),
-      lw(`M${r1(pcx - pw * 0.6)} ${r1(pcy - ph * 0.3)}Q${r1(pcx - pw * 0.1)} ${r1(pcy + ph * 0.5)} ${r1(pcx + pw * 0.6)} ${r1(pcy + ph * 0.2)}`, 0.6),
+      sub(
+        po(
+          clod,
+          r1(pcx + pw * 0.3),
+          r1(pcy - ph * 0.6),
+          r1(pcx + pw * 0.5),
+          r1(pcy - ph * 0.95),
+          r1(pcx + pw * 0.78),
+          r1(pcy - ph * 0.6),
+        ),
+        0.45,
+      ),
+      lw(
+        `M${r1(pcx - pw * 0.6)} ${r1(pcy - ph * 0.3)}Q${r1(pcx - pw * 0.1)} ${r1(pcy + ph * 0.5)} ${r1(pcx + pw * 0.6)} ${r1(pcy + ph * 0.2)}`,
+        0.6,
+      ),
     ),
   ];
 }
@@ -410,6 +423,6 @@ const leachmaul = form({
 });
 
 export default {
-  provenance: provenance('content/families/loamsnout/brief.ts', batch, 1),
+  provenance: provenance('content/families/loamsnout/brief.ts', batch, 2),
   arts: [loamsnout, loambore, loamhulk, leachmaul],
 } satisfies FormArtModule;

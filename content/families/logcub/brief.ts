@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('logcub'),
-  version: 1,
+  version: 2,
   concept:
     'A hearth bear of the fjord pine woods: its shoulder fur glows like banked embers, its pelt grows in ridges like bark, and its paws leave warm prints in the snow.',
   inspiration: [
@@ -19,7 +19,7 @@ export const brief: FamilyBrief = {
   },
   habitats: ['pine woods above the fjord', 'abandoned hearths and charcoal kilns'],
   plan: 'heavy',
-  motion: 'breathe idle with the ember mane flickering; slam attack (Logblaze swipes from its hind legs)',
+  motion: 'breathe idle with the ember mane flickering; slam attack (Logblaze lunges from its hind legs)',
   typeLogic:
     'Normal: a plain, sturdy bear of the woods with round masses. Fire: the heat of a banked hearth lives in its shoulder fur, so the ember mane and glowing paw pads carry the cue.',
   palette: { base: '#9A3A2C', second: '#3B2626', accent: '#FFA23A', extra: '#EED3A6' },
@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'normal'],
-      change: 'base: a round cub with a big head and a small tuft of ember fur on the shoulders',
+      change:
+        'base: a round cub sitting back on its rump, hind feet forward, with a big head and a small tuft of ember fur on the shoulders',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -55,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'normal'],
       change:
-        'a long-legged walking bear with a high shoulder hump and a smouldering mane; adds a row of dark bark ridges along the spine',
+        'a long, low bear in mid-stride with its head carried low, a high shoulder hump and a smouldering mane; adds a row of dark bark ridges along the spine',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -67,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'normal'],
       change:
-        'rears up on its hind legs with clawed forepaws raised; the mane blazes over both shoulders and the bark ridges run down the back',
+        'rears into a forward lunge on one hind leg, the other striding back, clawed forepaws reaching; the mane blazes over both shoulders and the bark ridges run down the back',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

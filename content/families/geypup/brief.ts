@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'water'],
-      change: 'base: a plump pup lying flat on its belly, round head resting low and forward, two small steaming vents',
+      change:
+        'base: a plump pup lying flat on its belly, round head resting low and forward, two small steaming vents',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
@@ -48,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire', 'water'],
-      change: 'sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up; three vents climb its back',
+      change:
+        'sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up; three vents climb its back',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {

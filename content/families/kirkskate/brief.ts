@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
     'a row of slate thorns along the back and the long whip tail, which ends in a forked wisp',
     'lilac-grey disc with a moon-pale underside',
   ],
-  eyes: 'round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate; on Kirkhaunt they sit where a skate\'s nostrils mark its pale underside',
+  eyes: "round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate; on Kirkhaunt they sit where a skate's nostrils mark its pale underside",
   stages: [
     {
       formId: formId('kirkskate'),

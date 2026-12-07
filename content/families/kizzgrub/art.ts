@@ -1,10 +1,10 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 type XY = [number, number];
 type Seg = [number, number, number];
 const family = 'kizzgrub';
-/** Heath-green body, near-black bands, electric-yellow warts and sparks, olive prolegs. */
+/** Heath-green body, near-black rings, electric-yellow warts and sparks, olive true legs and mouth. */
 const palette = { base: '#9CCB34', second: '#353B47', accent: '#FFD23C', extra: '#5E7A22' };
 const r = (v: number) => Math.round(v);
 
@@ -24,15 +24,18 @@ const spark = (x: number, y: number, s: number, a = 0): Prim => {
  * the tail-to-head direction), `s` across, skipping the first and the last point.
  */
 function warts(pts: Seg[], s: number, lift = 0.85): Prim[] {
-  return pts.slice(1, -1).map((p, j) => {
+  return pts.slice(1, -1).flatMap((p, j) => {
     const a = pts[j] as Seg;
     const b = pts[j + 2] as Seg;
     const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
     const l = Math.hypot(dx, dy) || 1;
     const [nx, ny] = [dy / l, -dx / l];
     const [x, y] = [p[0] + nx * p[2] * lift, p[1] + ny * p[2] * lift];
-    return [sub(ci('accent', r(x), r(y), r(s * 0.34)), 0.4), spark(x + nx * s * 0.3, y + ny * s * 0.3, s * 0.62, Math.atan2(ny, nx))];
-  }).flat();
+    return [
+      sub(ci('accent', r(x), r(y), r(s * 0.34)), 0.4),
+      spark(x + nx * s * 0.3, y + ny * s * 0.3, s * 0.62, Math.atan2(ny, nx)),
+    ];
+  });
 }
 
 /** Near-black rings across the tube at each body point and between them (the segment bands). */
@@ -46,9 +49,11 @@ function rings(pts: Seg[], w: number): Prim[] {
     const l = Math.hypot(dx, dy) || 1;
     const [nx, ny] = [dy / l, -dx / l];
     const m: Seg = [(p[0] + b[0]) / 2, (p[1] + b[1]) / 2, (p[2] + b[2]) / 2];
-    for (const q of j < pts.length - 2 ? [p, m] : [p]) {
+    for (const q of j % 2 === 1 || j === pts.length - 2 ? [p] : [m]) {
       const h = q[2] * 0.92;
-      out.push(sub(ca('second', r(q[0] + nx * h), r(q[1] + ny * h), r(q[0] - nx * h), r(q[1] - ny * h), w, w), 0.4));
+      out.push(
+        sub(ca('second', r(q[0] + nx * h), r(q[1] + ny * h), r(q[0] - nx * h), r(q[1] - ny * h), w, w), 0.4),
+      );
     }
   }
   return out;
@@ -69,19 +74,13 @@ function zig(pts: XY[], w: number): Prim {
   return sub(po('accent', ...L, ...R), 0.45);
 }
 
-/** Stubby olive prolegs gripping the ground under the rear segments. */
-const prolegs = (xs: number[], w: number): Prim[] => xs.map((x) => ca('extra', x, -w * 1.6, x - 2, -w, w, w));
+/** Stubby green prolegs gripping the ground under the rear segments. */
+const prolegs = (xs: number[], w: number): Prim[] =>
+  xs.map((x) => sub(ca('base', x, -w * 1.6, x - 2, -w, w, w), 0.45));
 
 /** The banded body tube, with a pale underside. */
 const body = (pts: Seg[], n: number) =>
-  px(
-    'body',
-    'body',
-    3,
-    { surface: 'matte' },
-    pa('base', tube(pts)),
-    ...rings(pts, n),
-  );
+  px('body', 'body', 3, { surface: 'matte' }, pa('base', tube(pts)), ...rings(pts, n));
 
 const g1: Seg[] = [
   [-100, -24, 16],
@@ -100,12 +99,34 @@ const kizzgrub = form({
   palette,
   pieces: [
     pc('legsF', 'legBF', 1, ...prolegs([-90, -54, -18], 9)),
-    body(g1, 6),
-    pc('legs', 'legFN', 4, ...prolegs([-80, -44, -8, 20], 10), ca('extra', 56, -34, 62, -9, 7, 6.5), ca('extra', 72, -46, 82, -16, 7, 6.5)),
+    body(g1, 6.5),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...prolegs([-80, -44, -8, 20], 10),
+      ca('extra', 56, -34, 62, -9, 7, 6.5),
+      ca('extra', 72, -46, 82, -16, 7, 6.5),
+    ),
     pc('warts', 'crest', 5, ...warts(g1, 17)),
-    px('head', 'head', 6, { surface: 'glossy' }, el('base', 94, -84, 30, 27, -20), sub(el('extra', 112, -68, 10, 8, 20), 0.4)),
+    px(
+      'head',
+      'head',
+      6,
+      { surface: 'glossy' },
+      el('base', 94, -84, 30, 27, -20),
+      sub(el('extra', 112, -68, 10, 8, 20), 0.4),
+    ),
   ],
-  eyes: { style: 'round', at: [[90, -94], [112, -90]], size: 24, iris: 'second' },
+  eyes: {
+    style: 'round',
+    at: [
+      [90, -94],
+      [112, -90],
+    ],
+    size: 24,
+    iris: 'second',
+  },
   head: [96, -86],
   mouth: [114, -66],
   center: [-10, -44],
@@ -116,7 +137,7 @@ const kizzgrub = form({
 });
 
 const g2: Seg[] = [
-  [-150, -24, 18],
+  [-150, -18, 11],
   [-100, -32, 26],
   [-62, -38, 30],
   [-24, -46, 32],
@@ -148,12 +169,43 @@ const kizzbristle = form({
       'crest',
       6,
       { surface: 'gel', role: 'feature' },
-      zig([[-58, -92], [-44, -112], [-60, -126], [-30, -150]], 16),
-      zig([[-104, -74], [-88, -90], [-108, -104]], 16),
+      zig(
+        [
+          [-58, -92],
+          [-44, -112],
+          [-60, -126],
+          [-30, -150],
+        ],
+        16,
+      ),
+      zig(
+        [
+          [-104, -74],
+          [-88, -90],
+          [-108, -104],
+        ],
+        16,
+      ),
     ),
-    px('head', 'head', 7, { surface: 'glossy' }, el('base', 46, -222, 34, 30, 15), sub(el('extra', 68, -206, 11, 9, 40), 0.4)),
+    px(
+      'head',
+      'head',
+      7,
+      { surface: 'glossy' },
+      el('base', 46, -222, 34, 30, 15),
+      sub(el('extra', 68, -206, 11, 9, 40), 0.4),
+    ),
   ],
-  eyes: { style: 'keen', at: [[40, -234], [64, -226]], size: 24, iris: 'second', lidFill: 'base' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [40, -234],
+      [64, -226],
+    ],
+    size: 24,
+    iris: 'second',
+    lidFill: 'base',
+  },
   head: [46, -222],
   mouth: [68, -204],
   center: [-30, -80],

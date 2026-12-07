@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Quarrolith',
         types: ['ice', 'terra'],
         base: {
-          hp: 76,
-          atk: 107,
-          def: 106,
-          spa: 87,
-          spd: 72,
-          spe: 65,
+          hp: 83,
+          atk: 111,
+          def: 104,
+          spa: 85,
+          spd: 71,
+          spe: 59,
         },
         anatomy: ['legs', 'jaws', 'horns'],
         captureResistance: 65,
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   quarrox:
     'A glacier musk ox with a frost-crusted shoulder hump and a floor-length fur skirt; the elder carries glacier boulders frozen into its hump.',
   quarrolith:
-    'The hump rises high and glacier boulders are frozen into its fur. Where an old Quarrolith lies down for its last winter, a ring of boulders is left on the moor in spring.',
+    'A front-heavy wedge: the shoulder hump towers over a back that slopes down to a low rump, the head is lowered between braced forelegs behind the horn boss, the skirt sweeps the ground, and glacier boulders are frozen into the sloping back. Where an old Quarrolith lies down for its last winter, a ring of boulders is left on the moor in spring.',
 };

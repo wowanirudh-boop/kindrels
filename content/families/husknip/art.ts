@@ -8,7 +8,7 @@ type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 const R = (v: number) => Math.round(v);
 /** Thickness floor so parts stay readable after the stage scale. */
-const M = (v: number) => Math.max(13, R(v));
+const M = (v: number) => Math.max(14, R(v));
 
 /** A tapering wisp from (x, y) along angle `a` (degrees) that curls by `turn`. */
 function wisp(x: number, y: number, a: number, len: number, turn: number, w: number, fill: S = 'accent') {
@@ -206,7 +206,7 @@ const huskstilt = crab({
     [-20, -58],
     [14, 60],
   ],
-  leg: 13,
+  leg: 14,
   clawF: [[42, -122], [74, -116], [92, -132], 0.9, -24, 0.6],
   clawN: [[50, -134], [90, -154], [110, -184], 1.3, -48, 0.7],
   stalk: 46,
@@ -217,7 +217,7 @@ const huskstilt = crab({
     [-50, -164, 192, 110, 50, 13],
   ],
   eye: 26,
-  k: 0.78,
+  k: 0.74,
   dx: 0,
   hook: 'raised on stilt legs with horned eye stalks; a veil of cyan wisps streams from its shell',
   attack: 'slam',

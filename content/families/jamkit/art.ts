@@ -61,7 +61,7 @@ const head = (x: number, y: number, r: number, tooth: number): Prim[] => [
 
 const ear = (x: number, y: number, r: number): Prim[] => [
   el('base', x, y, r, r * 0.9),
-  mk(el('second', x + 1, y + 1, r * 0.5, r * 0.42)),
+  mk(el('second', x + 1, y + 1, r * 0.58, r * 0.52)),
 ];
 
 /** A short leg on a broad dark webbed paw (hind feet are long soles). */
@@ -104,7 +104,7 @@ function lodge(pts: [number, number, number, number][], mound: string): Prim[] {
     pa('second', mound),
     ...pts.map(([x, y, len, a]) => {
       const A = (a * Math.PI) / 180;
-      return sub(ca('extra', x, y, R(x + Math.cos(A) * len), R(y + Math.sin(A) * len), 7, 6), 0.45);
+      return sub(ca('extra', x, y, R(x + Math.cos(A) * len), R(y + Math.sin(A) * len), 9, 8), 0.45);
     }),
   ];
 }
@@ -119,7 +119,7 @@ const jamkit = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { surface: 'matte', role: 'feature' }, ...paddle([-62, -26], [-138, -14], 44)),
+    px('tail', 'tail1', 1, { surface: 'matte', role: 'feature' }, ...paddle([-56, -36], [-96, -52], 38)),
     px('legsB', 'legBF', 2, fur, ...leg([-52, -40], [-40, -24], [-34, -12], 18, 34, true)),
     px('legsF', 'legFF', 3, fur, ...leg([24, -48], [26, -28], [28, -12], 14, 26)),
     px(
@@ -142,7 +142,8 @@ const jamkit = form({
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'two clear-ice incisors on a round frosty kit with a flat mud-dark paddle tail',
   k: 1,
-  dx: 10,
+  dx: 2,
+  dy: -2,
 });
 
 const jamgnaw = form({
@@ -153,7 +154,7 @@ const jamgnaw = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { surface: 'matte', role: 'feature' }, ...paddle([-40, -18], [-150, -10], 56)),
+    px('tail', 'tail1', 1, { surface: 'matte', role: 'feature' }, ...paddle([-40, -34], [-128, -30], 52)),
     px('armF', 'legFF', 2, fur, ...hand([24, -132], [58, -112], 14)),
     px(
       'body',
@@ -166,7 +167,7 @@ const jamgnaw = form({
     px('legs', 'legBN', 4, fur, ...leg([-30, -60], [4, -44], [-6, -14], 30, 64, true)),
     px('block', 'crest', 5, { surface: 'glossy', role: 'hook' }, ...block(86, -146, 26)),
     px('arm', 'legFN', 6, fur, ...hand([30, -120], [70, -132], 16)),
-    px('ear', 'earN', 7, fur, ...ear(6, -226, 13)),
+    px('ear', 'earN', 7, fur, ...ear(6, -226, 15)),
     px('head', 'head', 8, fur, ...head(40, -200, 38, 26)),
   ],
   eyes: { style: 'keen', at: [[40, -211], [62, -213]], size: 23, iris: 'second', lidFill: 'base' },
@@ -188,7 +189,7 @@ const jamlodge = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('tail', 'tail1', 1, { surface: 'matte' }, ...paddle([-112, -30], [-210, -12], 64)),
+    px('tail', 'tail1', 1, { surface: 'matte' }, ...paddle([-100, -66], [-128, -156], 56)),
     px('legsB', 'legBF', 2, fur, ...leg([-90, -66], [-70, -40], [-66, -14], 30, 56, true)),
     px('legsF', 'legFF', 3, fur, ...leg([42, -80], [50, -44], [52, -14], 24, 40)),
     px(
@@ -219,18 +220,18 @@ const jamlodge = form({
       lw('M-96 -160Q-60 -170 -24 -176Q10 -178 36 -170', 0.6),
     ),
     px('legs', 'legFN', 6, fur, ...leg([-70, -64], [-46, -40], [-46, -14], 34, 64, true), ...leg([60, -78], [70, -44], [72, -14], 26, 44)),
-    px('ear', 'earN', 7, fur, ...ear(88, -144, 13)),
-    px('head', 'head', 8, fur, ...head(118, -112, 42, 38)),
+    px('ear', 'earN', 7, fur, ...ear(76, -142, 15)),
+    px('head', 'head', 8, fur, ...head(104, -108, 50, 40)),
   ],
-  eyes: { style: 'stern', at: [[120, -124], [144, -126]], size: 24, iris: 'second', lidFill: 'base' },
-  head: [118, -112],
-  mouth: [160, -86],
+  eyes: { style: 'stern', at: [[108, -120], [133, -122]], size: 26, iris: 'second', lidFill: 'base' },
+  head: [106, -108],
+  mouth: [150, -82],
   center: [-20, -100],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a lodge of frozen mud, willow sticks and ice shards built on its back; long chisel ice incisors',
-  k: 0.72,
-  dx: 2,
+  k: 0.76,
+  dx: -8,
 });
 
 export default {

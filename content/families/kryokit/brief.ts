@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },
   habitats: ['glacier ice field', 'pine islands in winter'],
   plan: 'quadruped',
-  motion: 'breathing idle (sitting, stalking, rearing by stage); pounce attack (Kryofang slams down from its rear)',
+  motion:
+    'breathing idle (sitting, stalking, rearing by stage); pounce attack (Kryofang slams down from its rear)',
   typeLogic:
     'Ice: it lives on the glacier, its fur is crevasse-blue and its claws are ice; the ice-white claws, band and shard ridge carry the cue.',
   palette: { base: '#A9CFE0', second: '#4E687E', accent: '#EAF7FC', extra: '#26303F' },
@@ -35,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ice'],
-      change: 'base: a round masked cub sitting up on its haunches, oversized clawed paws planted in front, bushy tail on the ground',
+      change:
+        'base: a round masked cub sitting up on its haunches, oversized clawed paws planted in front, bushy tail on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

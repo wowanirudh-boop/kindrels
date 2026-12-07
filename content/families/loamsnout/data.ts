@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/loamsnout/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['terra'],
         base: {
           hp: 42,
-          atk: 67,
+          atk: 77,
           def: 54,
-          spa: 50,
+          spa: 40,
           spd: 40,
           spe: 40,
         },
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'gall-strike',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'miasma-wave',
           },
           {
             level: 88,
@@ -139,23 +139,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 113,
             moveId: 'fault-line',
           },
           {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'blight-pulse',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'nova-collapse',
+            moveId: 'venom-deluge',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 460,
@@ -219,19 +219,19 @@ export const FAMILY = defineFamily(
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'glacier-glide',
+          'gall-strike',
           'quick-step',
-          'starshard-toss',
+          'glacier-glide',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'ecliptic-swing',
+          'miasma-wave',
           'rolling-charge',
-          'bedrock-pulse',
           'fault-line',
-          'frost-lance',
-          'bolide-crash',
-          'echo-burst',
+          'bedrock-pulse',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
           'frost-armour',
           'jagged-ground',
           'tremor-stomp',
@@ -240,10 +240,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'glacier-drop',
+          'acid-maw',
           'titan-press',
-          'nova-collapse',
-          'singularity-crush',
+          'venom-deluge',
+          'glacier-drop',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['terra'],
         base: {
           hp: 59,
-          atk: 94,
+          atk: 108,
           def: 76,
-          spa: 71,
+          spa: 57,
           spd: 57,
           spe: 56,
         },
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'gall-strike',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'miasma-wave',
           },
           {
             level: 88,
@@ -372,23 +372,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 113,
             moveId: 'fault-line',
           },
           {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'blight-pulse',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'nova-collapse',
+            moveId: 'venom-deluge',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 460,
@@ -452,19 +452,19 @@ export const FAMILY = defineFamily(
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'glacier-glide',
+          'gall-strike',
           'quick-step',
-          'starshard-toss',
+          'glacier-glide',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'ecliptic-swing',
+          'miasma-wave',
           'rolling-charge',
-          'bedrock-pulse',
           'fault-line',
-          'frost-lance',
-          'bolide-crash',
-          'echo-burst',
+          'bedrock-pulse',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
           'frost-armour',
           'jagged-ground',
           'tremor-stomp',
@@ -473,10 +473,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'glacier-drop',
+          'acid-maw',
           'titan-press',
-          'nova-collapse',
-          'singularity-crush',
+          'venom-deluge',
+          'glacier-drop',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -508,10 +508,10 @@ export const FAMILY = defineFamily(
         name: 'Loamhulk',
         types: ['terra'],
         base: {
-          hp: 79,
-          atk: 118,
-          def: 99,
-          spa: 85,
+          hp: 80,
+          atk: 131,
+          def: 101,
+          spa: 69,
           spd: 68,
           spe: 64,
         },
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'gall-strike',
           },
           {
             level: 35,
@@ -591,7 +591,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -607,7 +607,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'miasma-wave',
           },
           {
             level: 88,
@@ -615,23 +615,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 113,
             moveId: 'fault-line',
           },
           {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'blight-pulse',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
@@ -667,7 +667,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -675,11 +675,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'nova-collapse',
+            moveId: 'venom-deluge',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 460,
@@ -695,19 +695,19 @@ export const FAMILY = defineFamily(
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'glacier-glide',
+          'gall-strike',
           'quick-step',
-          'starshard-toss',
+          'glacier-glide',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'ecliptic-swing',
+          'miasma-wave',
           'rolling-charge',
-          'bedrock-pulse',
           'fault-line',
-          'frost-lance',
-          'bolide-crash',
-          'echo-burst',
+          'bedrock-pulse',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
           'frost-armour',
           'jagged-ground',
           'tremor-stomp',
@@ -716,10 +716,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'glacier-drop',
+          'acid-maw',
           'titan-press',
-          'nova-collapse',
-          'singularity-crush',
+          'venom-deluge',
+          'glacier-drop',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -735,12 +735,12 @@ export const FAMILY = defineFamily(
         name: 'Leachmaul',
         types: ['poison'],
         base: {
-          hp: 83,
-          atk: 111,
-          def: 89,
-          spa: 88,
-          spd: 76,
-          spe: 66,
+          hp: 74,
+          atk: 130,
+          def: 90,
+          spa: 71,
+          spd: 77,
+          spe: 71,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -986,11 +986,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   loamsnout:
-    'A velvet digging mole that feels its way through the loam with a pink star of fleshy nose rays; its spade paws grow into shovels and its shoulders crust over with packed earth.',
+    'A velvet pocket gopher that churns the loam with long spade claws and carries what it digs in fur-lined cheek pouches; the pouches swell each stage and its shoulders crust over with packed earth.',
   loambore:
-    'A long, stretched digging pose, rump high on pushing hind feet, spade paws driven into a mound of earth.',
+    'A long, stretched digging pose, rump high on pushing hind feet, spade paws driven into a mound of earth, incisors and pouch at the mound.',
   loamhulk:
-    'A high-shouldered bulldozer with huge elbowed shovel forelimbs and long ochre claws, head low between them. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep.',
+    'A high-shouldered bulldozer with huge elbowed shovel forelimbs and long ochre claws, head low between them and the pouches swollen with earth. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
   leachmaul:
-    'Heavy shovel forelimbs like Loamhulk. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep.',
+    'Long and low instead of high-shouldered: splayed shovel forelimbs, the head thrust forward with sulphur-stuffed pouches, the tail raised, and the back leached into an acid-green crust ridged with sulphur blisters and a drip. Peat cutters follow a Loamsnout to dry ground: it never digs where the bog is deep, and it carries the best loam home in its cheeks.',
 };

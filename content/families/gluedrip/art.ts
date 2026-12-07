@@ -66,12 +66,12 @@ const gluedrip = form({
       ...jointLeg('base', [[14, -66], [44, -106], [76, -8]], 8, { hook: 'second', knees: true }),
       ...jointLeg('base', [[-30, -60], [-54, -108], [-80, -8]], 8, { hook: 'second', knees: true }),
     ),
-    px('head', 'head', 5, chitin, ...head([40, -104], [76, -114], [112, -84], 20)),
-    pc('antenna', 'earN', 6, ...jointLeg('base', [[78, -128], [92, -172], [124, -196]], 7)),
-    px('foreleg', 'legFN', 7, { role: 'hook' }, ...glueLeg([[46, -76], [92, -120], [140, -104]], 8, 18)),
+    px('head', 'head', 5, chitin, ...head([40, -104], [76, -114], [114, -82], 23)),
+    pc('antenna', 'earN', 6, ...jointLeg('second', [[78, -128], [92, -172], [124, -196]], 7.5)),
+    px('foreleg', 'legFN', 7, { role: 'hook' }, ...glueLeg([[46, -76], [90, -96], [132, -66]], 8, 18)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
       [78, -120],
       [92, -122],
@@ -139,12 +139,12 @@ const gluelance = form({
       ...jointLeg('base', [[-40, -84], [-60, -124], [-92, -8]], 9, { hook: 'second', knees: true }),
     ),
     px('thorax', 'body', 6, chitin, ...shield(22, -150)),
-    px('head', 'head', 7, chitin, ...head([40, -180], [66, -214], [100, -178], 20)),
-    pc('antenna', 'earN', 8, ...jointLeg('base', [[62, -228], [60, -276], [24, -300]], 8.5)),
+    px('head', 'head', 7, chitin, ...head([40, -180], [66, -214], [104, -176], 24)),
+    pc('antenna', 'earN', 8, ...jointLeg('second', [[62, -228], [60, -276], [24, -300]], 8.5)),
     px('foreleg', 'legFN', 9, { role: 'hook' }, ...glueLeg([[40, -160], [92, -196], [118, -252]], 9, 19)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
       [66, -222],
       [80, -222],

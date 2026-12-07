@@ -104,7 +104,7 @@ const face = (
   lw(`M${hx - r * 0.5} ${hy + r * 0.55}Q${hx} ${hy + r * 0.85} ${hx + r * 0.4} ${hy + r * 0.62}`, 0.7),
 ];
 
-/** The cub sits up on its haunches, head raised to watch the sky for falling stars. */
+/** The cub digs: rump and plated back high, head down at the ground between short clawed forepaws. */
 const hailcub = form({
   id: 'hailcub',
   family,
@@ -117,21 +117,28 @@ const hailcub = form({
       'legsF',
       'legFF',
       1,
-      ...leg([-40, -62], [4, -44], [33, -18], 22, 13),
-      ...leg([13, -114], [18, -66], [20, -18], 14, 12),
+      ...leg([20, -74], [36, -44], [46, -16], 14, 12),
+      ...leg([-84, -100], [-94, -56], [-88, -16], 16, 13),
     ),
-    px('body', 'body', 3, { ...fur, marking: flecks }, el('base', -20, -92, 57, 77, -15), ci('base', 2, -139, 42)),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, marking: flecks },
+      el('base', -18, -98, 76, 46, 18),
+      ci('base', -46, -114, 42),
+    ),
     px(
       'mantle',
       'body',
       4,
       { surface: 'stone', role: 'hook' },
       ...mantle(
-        'M-68 -40C-88 -99 -59 -165 -11 -183C20 -191 37 -180 44 -165L26 -154C0 -165 -33 -150 -51 -114C-59 -92 -59 -66 -53 -44Z',
+        'M-100 -92C-102 -138 -64 -160 -22 -154C10 -150 32 -130 46 -106L30 -98C12 -118 -20 -130 -56 -126C-76 -122 -90 -110 -94 -86Z',
         [
-          [-73, -77, 26, 33],
-          [-66, -119, 31, 37],
-          [-40, -156, 33, 40],
+          [-84, -140, 24, 30],
+          [-50, -152, 30, 34],
+          [-14, -146, 26, 32],
         ],
       ),
     ),
@@ -139,28 +146,28 @@ const hailcub = form({
       'legs',
       'legFN',
       5,
-      ...leg([-29, -55], [26, -37], [55, -18], 26, 15),
-      ...leg([31, -114], [35, -66], [37, -18], 16, 14),
+      ...leg([34, -74], [58, -46], [70, -16], 16, 14),
+      ...leg([-66, -104], [-76, -58], [-68, -16], 19, 15),
     ),
-    px('head', 'head', 6, fur, ...face(40, -176, 46, 77, -187, 26, 19, -26)),
+    px('head', 'head', 6, fur, ...face(84, -62, 40, 114, -40, 23, 17, 14)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [46, -191],
-      [68, -196],
+      [92, -74],
+      [110, -74],
     ],
     size: 23,
     iris: 'accent',
   },
-  head: [40, -176],
-  mouth: [88, -165],
-  center: [-11, -106],
+  head: [84, -62],
+  mouth: [124, -30],
+  center: [-18, -92],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'a pale mantle of three pitted iron-stone plates down the back of a cub sitting up',
+  hook: 'a pale mantle of three pitted iron-stone plates on the high back of a digging cub',
   k: 0.93,
-  dx: 2,
+  dx: -6,
 });
 
 const hailbrute = form({
