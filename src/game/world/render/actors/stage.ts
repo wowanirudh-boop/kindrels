@@ -204,6 +204,14 @@ const OPPOSITE: Record<Direction, Direction> = { up: 'down', down: 'up', left: '
 /** All NPC actors on screen. The scene calls `sync` after its views change and `update` each frame. */
 export class ActorStage {
   private readonly areas = new Map<AreaId, AreaActors>();
+  /**
+   * Test builds only (`&actors=0`): draw no NPCs or props, for measuring their frame cost against
+   * the same scene without them.
+   */
+  private readonly off =
+    __TEST_HOOKS__ &&
+    typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('actors') === '0';
   /** NPCs turned to face the player: id → facing, and when the turn may end. */
   private readonly turned = new Map<string, Direction>();
   private turnUntil = 0;
@@ -217,6 +225,7 @@ export class ActorStage {
 
   /** Matches the scene's area views: same areas at the same origins. */
   sync(views: ReadonlyMap<AreaId, { area: CompiledArea; origin: { x: number; y: number } }>): void {
+    if (this.off) return;
     for (const [id, a] of this.areas)
       if (views.get(id)?.area !== a.area) {
         a.destroy();
