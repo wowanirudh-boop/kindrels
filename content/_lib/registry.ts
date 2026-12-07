@@ -97,12 +97,21 @@ export function buildContentDb(modules: Readonly<Record<string, unknown>>): Cont
     sourceOf.set(value, source);
   };
 
-  const addTalents = (nodes: readonly { id: string }[] | undefined, source: string) => {
+  // Family nodes are shared by the forms of one family (they keep them on evolving), so a node
+  // repeated within one family is one node when every copy is identical.
+  const familyNodeOwner = new Map<string, { family: string; json: string }>();
+  const addTalents = (nodes: readonly { id: string }[] | undefined, source: string, family?: string) => {
     for (const n of nodes ?? []) {
       const prev = talentIds.get(n.id);
+      const owner = familyNodeOwner.get(n.id);
       if (!isContentId(n.id)) issue('bad-id', source, `talent id ${JSON.stringify(n.id)} is not a valid id`);
+      else if (prev && family !== undefined && owner?.family === family && owner.json === JSON.stringify(n))
+        continue;
       else if (prev) issue('duplicate-id', source, `talent "${n.id}" is already defined in ${prev}`);
-      else talentIds.set(n.id, source);
+      else {
+        talentIds.set(n.id, source);
+        if (family !== undefined) familyNodeOwner.set(n.id, { family, json: JSON.stringify(n) });
+      }
     }
   };
 
@@ -126,7 +135,7 @@ export function buildContentDb(modules: Readonly<Record<string, unknown>>): Cont
         put(maps.families, 'family', d.family?.id, d.family, src);
         for (const f of d.forms ?? []) {
           put(maps.forms, 'form', f.id, f, src);
-          addTalents(f.talentExtras, src);
+          addTalents(f.talentExtras, src, d.family?.id);
         }
         return;
       }
