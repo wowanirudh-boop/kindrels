@@ -5,23 +5,23 @@ export const brief: FamilyBrief = {
   familyId: familyId("sporestar"),
   version: 3,
   concept:
-    "A starred agama of the old forest's sunny banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
+    "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
   inspiration: [
     "the starred agama (rough-tailed agama), a lizard of walls and terraces named for its pale star-shaped spots; it basks flat on warm ground, has a spiny rough tail, and males do push-up head-bob displays with a flushed throat",
-    "earthstar fungi and moss cushions on the forest floor: the pale stars and the moss fringe",
+    "earthstar fungi and moss cushions on the forest floor that puff spore clouds when stepped on: the pale stars and the moss fringe",
   ],
   catalog: { kind: "exclusive", home: "first-wilds", regions: ["first-wilds"] },
   habitats: [
-    "sunny banks in the old forest",
+    "warm banks in the old forest",
     "mossy banks and walls under the first trees",
   ],
   plan: "saurian",
   motion: "breathe idle, basking; lunge attack after a head-bob",
   typeLogic:
-    "Terra: a warm earth-coloured lizard that lives flat against sun-warmed ground. Grass: moss and lichen grow along its spine and tail base, and it hides in mossy banks.",
+    "Terra: a warm earth-coloured lizard that lives flat against warm ground. Grass: moss and lichen grow along its spine and tail base, and it hides in mossy banks.",
   palette: {
-    base: "#B98A4E",
-    second: "#EFDDBC",
+    base: "#A0703C",
+    second: "#FBF1DC",
     accent: "#6E9B3A",
     extra: "#56688F",
   },
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     "Danger list: a quadruped with a plant bulb on its back. The grass here is a low moss fringe along the spine, never a bulb or flower.",
-    "Roster: Lithgaze (mauve sea lizard with carved rune plates) - Sporestar is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and Sparkflue (monitors), Cymbolt (teal frilled lizard): different hue, pattern and crest.",
+    "Roster: Lithgaze (mauve sea lizard with carved rune plates) - Sporestar is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and the other monitor lizards, Cymbolt (teal frilled lizard): different hue, pattern and crest.",
   ],
   nameNotes:
     'Spore + star: the starred agama\'s star spots, an echo of earthstars on its mossy forest floor; spore + grove for the moss crest. "Spore" now only echoes the moss.',
