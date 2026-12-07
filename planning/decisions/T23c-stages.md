@@ -76,3 +76,16 @@ The integrator assigned 28 families that failed B1 round three (`claude/B1c` 45b
   - **For comparison:** the hue rule alone reaches precision 0.69 and recall 0.56, and misses oozeskip. oozeskip's legs shrink from 11% to 4% of its silhouette as it turns into a mound.
 - **Misses.** charlug, eonfern, fossipinch, humdrom, lomskitter and riftspin keep their limb area and hue but change species or read (for example a vehicle frame). Silhouette statistics cannot see that.
 - **Extra flags.** axomere, impkin, kuprapede, meltbead, narwee, nocivet, noxfuzz, quarrox and ulubell are typed branches or limbless-to-limbed changes that B1 did not call breaks. The lint stays a warning.
+
+### Art decisions in pass 2
+
+- **Ownership.** Only the 28 assigned families were edited. The bake hashes against main 3d5f9c0 show 70 changed forms, all in those 28 families, and none elsewhere. No kit change was needed.
+- **Stats untouched.** The 18 families whose briefs changed here and were not yet pinned are added to `tools/family-data/pins.ts`, with the brief fields as on main 3d5f9c0. The other 10 were already pinned. Counted over types, base, learnset, movePlan, teachable, talentPaths, talentExtras, evolutions, anatomy and habitats, the diff against main is 0 for the whole catalog. Every form's anatomy tags, plan and size class are unchanged, and every form keeps its eyes.
+- **Palette changes.** These were made where B1's reason needed a distinct value or a move away from a resemblance. Each stays within its own line, with final base ΔE under 19.
+  - **To move away from a franchise resemblance** (medium notes): jaspling (teal to plum-grey), kavespin (green to ink-indigo), hurlbur (green mat to straw-gold tumbleweed), gnawchick (mauve to verdigris teal), gristkit (sand to rust-cinnamon) and kizzgrub (near-black second colour to heather plum).
+  - **To break a 48 px look-alike:** gusherpup (slate teal to basalt red), lomskitter (dark slate back) and ignitad (the whole line to ember rose, away from the two other axolotl lines).
+  - **On the requested fix:** gnashnip, to red-brown as B1's fix asked.
+- **ignilorn is a Ghost form that keeps the line's rose palette.** B1's fix and the integrator's priority asked for the final to keep pink, while the standing rule says Ghost palettes stay as they are. The line break was the listed failure, so the line's palette won. The Ghost cue is carried by shape: glow eyes, a faded band and a smoke veil. Flagged to the integrator.
+- **hurlbur's final no longer stands upright.** It bounds on all fours under a tumbleweed coat, to leave the upright spiny-hedgehog resemblance. Limb count and plan are unchanged.
+- **hauntumbra stays the one dark form in hauntmite's line.** It is now the same cream moth body with dark crescent forewings, base ΔE 8.7. Its slot-share lint warnings come from the dark wings.
+- **Second iterations** were requested after review for hailcub (stages 1 and 2 shared a stance), lomskitter (still a cirrip look-alike) and gnashnip (stage 2 still the same silhouette). All three now pass on those reasons.

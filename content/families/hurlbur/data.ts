@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hurlbur:
-    'A tumbleweed hedgehog: its spines are a coat of springy green-gold stems; it has a pointed snout with a dark nose, small clawed feet and rolls with the desert wind. The final rears up on its hind feet: a tall bramble cape of curling stems and hooked seed burrs down its back, clawed arms raised and a bramble whip tail.',
+    'A tumbleweed hedgehog: its coat is a round ball of tangled dry straw-gold stems with green leaf sprouts, with a long russet snout, a dark nose and small clawed feet poking out; it rolls with the desert wind. The final grows long legs and bounds along on all fours at full stretch under a great tumbleweed of stems and hooked seed burrs, with a bramble whip tail.',
   hurlbramble:
-    'It rears up on two hind feet with raised clawed arms. After a windy night the dunes are seeded in lines: the tracks of rolling Hurlbrambles.',
+    'It grows long legs and bounds along on all fours at full stretch. After a windy night the dunes are seeded in lines: the tracks of rolling Hurlbrambles.',
 };

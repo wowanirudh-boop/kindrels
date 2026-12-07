@@ -514,7 +514,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jinxnip:
-    'A pale spider crab of the moonlit tomb beaches: a pear-shaped bone-lilac shell with a forked rostrum, four thick segmented legs with the knees high above the shell, dusk-violet eye stalks with hollow pale eyes, and a pale veil of algae that hangs from the rear of its shell and frays into wisps; the adult rears up on wide-spread stilt legs with both long claws raised high.',
+    'A pale spider crab of the moonlit tomb beaches: a wide, flat bone-lilac shell with a short forked rostrum, four thick segmented legs with the knees high above the shell, short dusk-violet eye stalks at the front with hollow pale eyes, and a pale will-o-the-wisp flame rising from the rear of its shell; the adult rears up on wide-spread stilt legs with rim spines on its shell and both heavy claws raised high.',
   jinxstilt:
-    'Rears up on wide-spread stilt legs with the knees higher, the shell tilted back and both long claws raised high over its head. Beachcombers who follow a Jinxstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
+    'Rears up on wide-spread stilt legs with the knees higher, the shell tilted back and grown a row of tall rim spines, both heavy claws raised high and gaping. Beachcombers who follow a Jinxstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
 };
