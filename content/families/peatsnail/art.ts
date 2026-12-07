@@ -1,11 +1,10 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'peatsnail';
 /** Umber peat shell, pale clay-cream snail skin, grass green tufts, dark peat roots and strata. */
 const palette = { base: '#B07D45', second: '#E6DDB2', accent: '#7DB043', extra: '#5B3A22' };
 const r1 = (v: number) => Math.round(v * 10) / 10;
-type XY = [number, number];
 
 /** Grass tufts on the clod: pointed blades fanning up from the soil. */
 const grass = (pts: [number, number, number, number][]) =>
@@ -122,7 +121,106 @@ const peatsnail = form({
   batch: 'P11',
 });
 
+const peatbarrow = form({
+  id: 'peatbarrow',
+  family,
+  plan: 'shelled',
+  cls: 'l',
+  palette,
+  surface: 'matte',
+  pieces: [
+    px(
+      'body',
+      'body',
+      1,
+      { surface: 'gel', belly: { fill: 'base', depth: 0.14 } },
+      pa('second', 'M-134 -3Q-122 -20 -94 -30L60 -46Q80 -48 88 -30L100 -8Q64 0 -96 0Z'),
+      lw('M-80 -10Q-10 -16 66 -12', 0.6),
+      lw('M34 -36L38 -24', 0.55),
+      lw('M56 -38L60 -26', 0.55),
+    ),
+    px(
+      'head',
+      'head',
+      2,
+      { surface: 'gel' },
+      ca('second', 62, -28, 104, -82, 28, 31),
+      ca('second', 120, -72, 138, -62, 7, 6.5),
+      lw('M100 -46Q112 -36 124 -46', 0.8),
+      lw('M66 -56Q72 -62 70 -72', 0.6),
+      ...stalks(104, -100, 54, 7.5, 15),
+    ),
+    px(
+      'sapling',
+      'earN',
+      3,
+      { role: 'feature' },
+      ca('extra', -34, -126, -44, -196, 8, 6),
+      ca('extra', -40, -170, -18, -190, 7, 6.5),
+      lf('accent', -44, -196, -80, -214, 28, -4),
+      lf('accent', -44, -196, -32, -236, 28, 4),
+      lf('accent', -18, -190, 8, -214, 24, 4),
+      lw('M-48 -200L-70 -211', 0.55),
+      lw('M-42 -204L-34 -226', 0.55),
+    ),
+    px(
+      'shell',
+      'crest',
+      4,
+      { surface: 'stone', role: 'hook' },
+      pa('base', 'M-116 -42L76 -42Q88 -72 70 -100Q48 -128 0 -132Q-56 -138 -92 -118Q-124 -98 -116 -42Z'),
+      mk(el('extra', -14, -140, 110, 20)),
+      lw('M-116 -70Q-60 -62 -20 -70Q30 -78 80 -68', 0.7),
+      sub(ci('base', 10, -90, 30), 0.5),
+      whorl(10, -90, 26),
+      sub(el('second', 52, -96, 8, 6.5), 0.45),
+      sub(el('second', -84, -96, 7, 6), 0.45),
+      sub(el('second', -50, -58, 8, 6), 0.45),
+      roots(-114, 74, -32, 16, [
+        [-100, 24, -6],
+        [-76, 16, 4],
+        [-46, 22, -5],
+        [-14, 14, 3],
+        [30, 18, 4],
+        [58, 24, 6],
+      ]),
+      lw(
+        'M-108 -46L-90 -34M-90 -46L-72 -34M-72 -46L-54 -34M-54 -46L-36 -34M-36 -46L-18 -34M-18 -46L0 -34M0 -46L18 -34M18 -46L36 -34M36 -46L54 -34M54 -46L70 -34',
+        0.6,
+      ),
+      lw('M-108 -34L-90 -46M-72 -34L-54 -46M-36 -34L-18 -46M0 -34L18 -46M36 -34L54 -46', 0.6),
+    ),
+    pc(
+      'grass',
+      'crest',
+      5,
+      ...grass([
+        [-86, -122, 30, 28],
+        [18, -132, 32, 30],
+        [60, -112, 26, 24],
+      ]),
+    ),
+  ],
+  eyes: {
+    style: 'gentle',
+    at: [
+      [90, -164],
+      [122, -160],
+    ],
+    size: 26,
+  },
+  head: [90, -80],
+  mouth: [112, -44],
+  center: [-20, -80],
+  k: 0.85,
+  dx: -4,
+  motion: motion('breathe', 'slam', 0.25, 0.02),
+  anatomy: ['shell', 'noLegs', 'roots'],
+  hook: 'a long grassy barrow-mound shell with a sapling on top and a root lattice beneath',
+  batch: 'P11',
+});
+
 export default {
   provenance: provenance('content/families/peatsnail/brief.ts', 'P11', 1),
-  arts: [peatsnail],
+  arts: [peatsnail, peatbarrow],
 } satisfies FormArtModule;

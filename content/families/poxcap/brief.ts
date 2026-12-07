@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#A9C23F', second: '#F0E6C4', accent: '#8E4FBF', extra: '#5C6A1C' },
   typeCueSlot: 'accent',
   shapeCues: {
-    poison: 'bulbs, drips, bubbles: a bulbous warty cap and a cloud of violet spore bubbles; acid green with violet',
+    poison:
+      'bulbs, drips, bubbles: a bulbous warty cap and a cloud of violet spore bubbles; acid green with violet',
   },
   hook: 'a warty chartreuse cap with a pore on top puffing violet spore bubbles',
   anchors: [

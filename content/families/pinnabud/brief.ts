@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass'],
-      change: 'base: a round crouching squirrel with one leaf blade folded along its flank and a samara tail curled up',
+      change:
+        'base: a round squirrel sitting up on long hind feet, one leaf blade folded along its flank, a samara tail standing up behind',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {

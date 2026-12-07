@@ -9,7 +9,6 @@ import {
   jointLeg,
   lf,
   lw,
-  mk,
   motion,
   pa,
   pc,
@@ -107,7 +106,10 @@ function club(sx: number, sy: number, ex: number, ey: number, s: number, near = 
   ];
   if (near) {
     out.push(
-      lw(`M${r1(ex + s * 0.1)} ${r1(ey - s * 0.9)}Q${r1(ex - s * 0.2)} ${r1(ey)} ${r1(ex + s * 0.3)} ${r1(ey + s)}`, 0.7),
+      lw(
+        `M${r1(ex + s * 0.1)} ${r1(ey - s * 0.9)}Q${r1(ex - s * 0.2)} ${r1(ey)} ${r1(ex + s * 0.3)} ${r1(ey + s)}`,
+        0.7,
+      ),
     );
   }
   return out;
@@ -436,7 +438,16 @@ const pugmauler = form({
       8,
       { ...shell, role: 'hook' },
       ...club(70, -142, 92, -124, 27),
-      ...claws('second', [[132, -136], [136, -112]], 18, 0, 0.2),
+      ...claws(
+        'second',
+        [
+          [132, -136],
+          [136, -112],
+        ],
+        18,
+        0,
+        0.2,
+      ),
     ),
   ],
   eyes: {

@@ -57,7 +57,7 @@ function rib(pts: XY[], w: number) {
   return sub(po('accent', ...left, ...r), 0.4);
 }
 
-/** A tentacle tip spark: a small four-point star. */
+/** A spark: a small four-point star. */
 const spark = (x: number, y: number, r: number) =>
   sub(
     po(
@@ -82,6 +82,61 @@ const spark = (x: number, y: number, r: number) =>
     0.4,
   );
 
+/** A hanging tentacle: a soft curling tube with charged nodes, ending in a zigzag tip. */
+const tentacle = (soft: [number, number, number][], tip: XY[]) => {
+  const last = soft[soft.length - 1] as [number, number, number];
+  return [
+    pa('base', tube(soft)),
+    ...zig([[last[0], last[1]], ...tip], 12, 10),
+    ...soft.slice(1, -1).map(([x, y]) => sub(ci('accent', x, y, 5.5), 0.4)),
+  ];
+};
+
+/**
+ * The sail: a stiff translucent membrane set along the float, from the front base to the back base,
+ * held up by lightning rays whose tips stand past a scalloped free edge (a fin, not a cone).
+ */
+const sail = (front: XY, back: XY, tips: XY[]) => {
+  let d = `M${front[0]} ${front[1]}`;
+  let prev = front;
+  for (const t of tips) {
+    const mx = Math.round((prev[0] + t[0]) / 2);
+    const my = Math.round((prev[1] + t[1]) / 2 + 12);
+    d += `Q${mx} ${my} ${t[0]} ${t[1]}`;
+    prev = t;
+  }
+  d += `Q${Math.round((prev[0] + back[0]) / 2 - 6)} ${Math.round((prev[1] + back[1]) / 2)} ${back[0]} ${back[1]}Z`;
+  const n = tips.length;
+  const ribs = tips.map((t, i) => {
+    const u = (i + 1) / (n + 1);
+    const b0: XY = [
+      Math.round(front[0] + (back[0] - front[0]) * u),
+      Math.round(front[1] + (back[1] - front[1]) * u),
+    ];
+    const m1: XY = [Math.round(b0[0] + (t[0] - b0[0]) * 0.4 + 7), Math.round(b0[1] + (t[1] - b0[1]) * 0.4)];
+    const m2: XY = [Math.round(b0[0] + (t[0] - b0[0]) * 0.65 - 7), Math.round(b0[1] + (t[1] - b0[1]) * 0.65)];
+    return rib([b0, m1, m2, t], 12);
+  });
+  return [pa('second', d), ...ribs];
+};
+
+/** The mantle hanging under the float: a rounded bell with a row of scalloped rim lobes. */
+const mantle = (cx: number, cy: number, rx: number, ry: number) => {
+  const lobes = [];
+  for (let i = 0; i < 5; i++) {
+    const x = cx - rx * 0.72 + ((rx * 1.44) / 4) * i;
+    const y = cy + ry * (0.9 - 0.25 * Math.abs(i - 2) ** 2 * 0.25);
+    lobes.push(sub(ci('base', Math.round(x), Math.round(y), 11), 0.45));
+  }
+  return [...lobes, el('base', cx, cy, rx, ry)];
+};
+
+/** Ring seams on the top of the float. */
+const rings = (cx: number, cy: number, rx: number, ry: number) => [
+  lw(`M${cx - rx * 0.8} ${cy - 2}Q${cx} ${cy - ry * 1.5} ${cx + rx * 0.8} ${cy - 2}`, 0.8),
+  lw(`M${cx - rx * 0.8} ${cy + 8}Q${cx} ${cy + ry * 0.9} ${cx + rx * 0.8} ${cy + 8}`, 0.8),
+];
+
 const plasmeda = form({
   id: 'plasmeda',
   family,
@@ -94,98 +149,68 @@ const plasmeda = form({
       'sail',
       'crest',
       1,
-      { surface: 'glossy', role: 'hook' },
-      pa(
-        'second',
-        'M0 -150C8 -186 0 -218 -24 -238C-36 -228 -50 -226 -60 -214C-60 -202 -72 -196 -82 -186C-78 -176 -86 -166 -94 -156Z',
-      ),
-      rib(
+      { surface: 'gel', role: 'hook' },
+      ...sail(
+        [52, -146],
+        [-88, -136],
         [
-          [-28, -160],
-          [-18, -184],
-          [-32, -200],
-          [-26, -226],
+          [24, -168],
+          [-6, -188],
+          [-36, -204],
+          [-64, -208],
         ],
-        12,
-      ),
-      rib(
-        [
-          [-60, -160],
-          [-54, -176],
-          [-68, -186],
-          [-66, -200],
-        ],
-        11,
       ),
     ),
     px(
       'tentaclesF',
-      'armF',
+      'tail1',
       2,
       gel,
-      ...zig(
+      ...tentacle(
         [
-          [-28, -74],
-          [-40, -60],
-          [-28, -46],
-          [-40, -32],
-          [-30, -18],
-          [-38, -6],
+          [-40, -66, 7],
+          [-50, -46, 6.5],
+          [-40, -30, 6],
         ],
-        15,
-        10,
-      ),
-      ...zig(
         [
-          [0, -70],
-          [12, -56],
-          [0, -42],
-          [12, -28],
-          [4, -14],
+          [-50, -20],
+          [-40, -12],
+          [-48, -4],
         ],
-        15,
-        10,
       ),
+      ...tentacle(
+        [
+          [-8, -62, 7],
+          [-2, -42, 6.5],
+          [-10, -28, 6],
+        ],
+        [
+          [0, -18],
+          [-10, -10],
+          [-2, -4],
+        ],
+      ),
+      spark(-24, -12, 10),
     ),
-    px(
-      'mantle',
-      'body',
-      3,
-      { surface: 'glossy' },
-      el('base', -30, -128, 50, 42, -28),
-      lw('M-70 -140Q-50 -168 -14 -160', 0.8),
-      lw('M-66 -118Q-46 -146 -10 -138', 0.8),
-    ),
+    px('float', 'body', 3, { surface: 'glossy' }, el('base', -10, -128, 88, 32), ...rings(-10, -128, 88, 32)),
+    px('mantle', 'head', 4, gel, ...mantle(8, -94, 74, 36), lw('M70 -86Q62 -74 50 -74', 0.7)),
     px(
       'tentacles',
-      'tail1',
-      4,
-      gel,
-      ...zig(
-        [
-          [-56, -92],
-          [-70, -78],
-          [-56, -62],
-          [-70, -46],
-          [-58, -30],
-          [-68, -16],
-        ],
-        15,
-        10,
-      ),
-      spark(-68, -12, 10),
-    ),
-    px(
-      'head',
-      'head',
+      'tail2',
       5,
       gel,
-      el('base', 16, -98, 48, 36, -6),
-      pa(
-        'base',
-        'M-32 -84Q-26 -64 -14 -78Q-4 -60 8 -74Q20 -58 32 -74Q44 -60 54 -76Q64 -66 66 -82L60 -92L-28 -96Z',
+      ...tentacle(
+        [
+          [24, -60, 7],
+          [32, -40, 6.5],
+          [22, -26, 6],
+        ],
+        [
+          [32, -16],
+          [22, -10],
+          [30, -4],
+        ],
       ),
-      lw('M-20 -106Q-8 -90 6 -88', 0.7),
     ),
     px(
       'arm',
@@ -194,14 +219,14 @@ const plasmeda = form({
       gel,
       ...arm(
         [
-          [34, -76, 11],
-          [58, -56, 9],
-          [64, -32, 7],
-          [50, -20, 6],
+          [56, -64, 10],
+          [76, -48, 8],
+          [80, -28, 7],
+          [68, -18, 6],
         ],
         [
-          [52, -60],
-          [58, -40],
+          [70, -52],
+          [78, -34],
         ],
       ),
     ),
@@ -209,18 +234,18 @@ const plasmeda = form({
   eyes: {
     style: 'gentle',
     at: [
-      [12, -106],
-      [40, -108],
+      [30, -100],
+      [56, -102],
     ],
-    size: 24,
+    size: 22,
     iris: 'second',
   },
-  head: [16, -100],
-  mouth: [34, -82],
-  center: [-10, -112],
+  head: [40, -96],
+  mouth: [62, -80],
+  center: [-6, -104],
   motion: motion('hover', 'strike', 0.35, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a deep-blue crested sail standing on a ringed gas float',
+  hook: 'a stiff deep-blue sail set diagonally along a ringed oval float',
   batch: 'P11',
 });
 
@@ -236,117 +261,76 @@ const plasmasail = form({
       'sail',
       'crest',
       1,
-      { surface: 'glossy', role: 'hook' },
-      pa(
-        'second',
-        'M10 -136C22 -178 14 -216 -8 -238C-22 -228 -38 -228 -48 -216C-50 -204 -64 -200 -74 -190C-72 -180 -84 -172 -94 -162C-92 -152 -100 -144 -110 -136Z',
-      ),
-      rib(
+      { surface: 'gel', role: 'hook' },
+      ...sail(
+        [62, -136],
+        [-104, -126],
         [
-          [-74, -140],
-          [-66, -158],
-          [-80, -168],
-          [-76, -184],
+          [36, -162],
+          [8, -190],
+          [-22, -214],
+          [-52, -232],
+          [-82, -226],
         ],
-        11,
-      ),
-      rib(
-        [
-          [-42, -146],
-          [-32, -170],
-          [-46, -186],
-          [-40, -212],
-        ],
-        12,
-      ),
-      rib(
-        [
-          [-10, -150],
-          [0, -174],
-          [-14, -192],
-          [-8, -222],
-        ],
-        12,
       ),
     ),
     px(
       'tentaclesF',
-      'armF',
+      'tail1',
       2,
       gel,
-      ...zig(
+      ...tentacle(
         [
-          [-34, -66],
-          [-48, -52],
-          [-34, -38],
-          [-48, -24],
-          [-38, -10],
+          [-56, -58, 7.5],
+          [-66, -40, 7],
+          [-56, -26, 6],
         ],
-        16,
-        10,
-      ),
-      spark(-38, -12, 10),
-      ...zig(
         [
-          [-4, -62],
-          [10, -48],
-          [-4, -34],
-          [8, -20],
-          [0, -6],
+          [-66, -16],
+          [-56, -10],
+          [-64, -4],
         ],
-        16,
-        10,
       ),
+      ...tentacle(
+        [
+          [-24, -54, 7.5],
+          [-18, -36, 7],
+          [-26, -24, 6],
+        ],
+        [
+          [-16, -16],
+          [-26, -10],
+          [-18, -4],
+        ],
+      ),
+      spark(-40, -12, 11),
     ),
     px(
-      'mantle',
+      'float',
       'body',
       3,
       { surface: 'glossy' },
-      el('base', -40, -118, 60, 48, -28),
-      lw('M-88 -130Q-64 -164 -20 -156', 0.8),
-      lw('M-84 -106Q-60 -138 -16 -132', 0.8),
+      el('base', -14, -116, 100, 32),
+      ...rings(-14, -116, 100, 32),
     ),
+    px('mantle', 'head', 4, gel, ...mantle(4, -82, 84, 34), lw('M76 -76Q68 -62 54 -62', 0.7)),
     px(
       'tentacles',
-      'tail1',
-      4,
-      gel,
-      ...zig(
-        [
-          [-70, -80],
-          [-86, -64],
-          [-70, -48],
-          [-86, -32],
-          [-72, -16],
-          [-82, -4],
-        ],
-        16,
-        10,
-      ),
-      ...zig(
-        [
-          [-50, -70],
-          [-56, -54],
-          [-44, -40],
-          [-54, -24],
-        ],
-        14,
-        10,
-      ),
-    ),
-    px(
-      'head',
-      'head',
+      'tail2',
       5,
       gel,
-      el('base', 12, -90, 58, 40, -6),
-      pa(
-        'base',
-        'M-46 -76Q-40 -54 -26 -70Q-14 -50 0 -66Q14 -48 28 -66Q42 -50 54 -68Q66 -56 70 -76L64 -88L-42 -92Z',
+      ...tentacle(
+        [
+          [12, -50, 7.5],
+          [22, -34, 7],
+          [12, -22, 6],
+        ],
+        [
+          [22, -14],
+          [12, -8],
+          [20, -4],
+        ],
       ),
-      lw('M-32 -100Q-18 -82 -2 -80', 0.7),
-      lw('M64 -104Q72 -92 66 -80', 0.7),
     ),
     px(
       'armB',
@@ -355,11 +339,11 @@ const plasmasail = form({
       gel,
       ...arm(
         [
-          [-16, -66, 11],
-          [-24, -44, 9],
-          [-12, -22, 7],
+          [-78, -56, 9],
+          [-90, -38, 8],
+          [-80, -20, 6],
         ],
-        [[-22, -40]],
+        [[-88, -34]],
       ),
     ),
     px(
@@ -369,16 +353,16 @@ const plasmasail = form({
       gel,
       ...arm(
         [
-          [34, -66, 13],
-          [64, -48, 10],
-          [78, -22, 8],
-          [64, -8, 7],
-          [48, -12, 6],
+          [54, -54, 11],
+          [78, -38, 9],
+          [86, -18, 7],
+          [74, -6, 6],
+          [60, -10, 5.5],
         ],
         [
-          [60, -52],
-          [74, -32],
-          [70, -14],
+          [72, -42],
+          [82, -26],
+          [78, -10],
         ],
       ),
     ),
@@ -386,18 +370,18 @@ const plasmasail = form({
   eyes: {
     style: 'gentle',
     at: [
-      [6, -98],
-      [38, -100],
+      [26, -90],
+      [56, -92],
     ],
-    size: 26,
+    size: 24,
     iris: 'second',
   },
-  head: [12, -94],
-  mouth: [34, -72],
-  center: [-14, -104],
+  head: [40, -86],
+  mouth: [64, -68],
+  center: [-8, -92],
   motion: motion('hover', 'strike', 0.3, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a tall deep-blue sail ribbed with yellow lightning over a ringed float',
+  hook: 'a tall diagonal sail with five lightning ribs over a ringed float',
   batch: 'P11',
 });
 

@@ -36,14 +36,26 @@ function puff(x: number, y: number, s: number, lean = 1) {
 
 /** A poison drip hanging from the cap rim. */
 const drip = (x: number, y: number, s: number) =>
-  sub(pa('accent', `M${x - s * 0.45} ${y}Q${x - s * 0.6} ${y + s * 1.2} ${x} ${y + s * 1.5}Q${x + s * 0.6} ${y + s * 1.2} ${x + s * 0.45} ${y}Z`), 0.45);
+  sub(
+    pa(
+      'accent',
+      `M${x - s * 0.45} ${y}Q${x - s * 0.6} ${y + s * 1.2} ${x} ${y + s * 1.5}Q${x + s * 0.6} ${y + s * 1.2} ${x + s * 0.45} ${y}Z`,
+    ),
+    0.45,
+  );
 
 /** Stubby feet with two toe seams each. */
 const feet = (pts: [number, number, number][]) =>
   pts.flatMap(([x, w, h]) => [
     sub(el('second', x, -h / 2, w, h / 2), 0.5),
-    lw(`M${r1(x + w * 0.4)} ${r1(-h * 0.92)}Q${r1(x + w * 0.47)} ${r1(-h * 0.5)} ${r1(x + w * 0.43)} -1`, 0.6),
-    lw(`M${r1(x + w * 0.02)} ${r1(-h * 0.98)}Q${r1(x + w * 0.09)} ${r1(-h * 0.5)} ${r1(x + w * 0.05)} -1`, 0.6),
+    lw(
+      `M${r1(x + w * 0.4)} ${r1(-h * 0.92)}Q${r1(x + w * 0.47)} ${r1(-h * 0.5)} ${r1(x + w * 0.43)} -1`,
+      0.6,
+    ),
+    lw(
+      `M${r1(x + w * 0.02)} ${r1(-h * 0.98)}Q${r1(x + w * 0.09)} ${r1(-h * 0.5)} ${r1(x + w * 0.05)} -1`,
+      0.6,
+    ),
   ]);
 
 /** A nub arm with two finger seams at the tip. */
@@ -66,7 +78,15 @@ const poxcap = form({
   surface: 'matte',
   pieces: [
     pc('armF', 'armF', 1, ...nub(-46, -68, 24, 12, 135)),
-    pc('feet', 'legFN', 2, ...feet([[-26, 24, 22], [34, 26, 22]])),
+    pc(
+      'feet',
+      'legFN',
+      2,
+      ...feet([
+        [-26, 24, 22],
+        [34, 26, 22],
+      ]),
+    ),
     px(
       'body',
       'body',
@@ -136,7 +156,15 @@ const poxbellow = form({
   surface: 'matte',
   pieces: [
     pc('armF', 'armF', 1, ...nub(-60, -72, 32, 14, 242)),
-    pc('feet', 'legFN', 2, ...feet([[-40, 30, 26], [44, 32, 26]])),
+    pc(
+      'feet',
+      'legFN',
+      2,
+      ...feet([
+        [-40, 30, 26],
+        [44, 32, 26],
+      ]),
+    ),
     px(
       'body',
       'body',
@@ -233,7 +261,10 @@ const poxspire = form({
       3,
       ca('second', -26, -60, -30, -20, 17, 15),
       ca('second', 30, -60, 34, -20, 17, 15),
-      ...feet([[-30, 28, 24], [40, 30, 24]]),
+      ...feet([
+        [-30, 28, 24],
+        [40, 30, 24],
+      ]),
     ),
     px(
       'body',

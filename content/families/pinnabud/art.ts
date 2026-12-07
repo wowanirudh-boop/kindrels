@@ -38,7 +38,12 @@ function blade(a: XY, b: XY, w: number, bend: number, n: number) {
   const ny = ux;
   const cx = mx + nx * bend;
   const cy = my + ny * bend;
-  out.push(lw(`M${a[0]} ${a[1]}Q${r1(cx)} ${r1(cy)} ${r1(a[0] + (b[0] - a[0]) * 0.92)} ${r1(a[1] + (b[1] - a[1]) * 0.92)}`, 0.8));
+  out.push(
+    lw(
+      `M${a[0]} ${a[1]}Q${r1(cx)} ${r1(cy)} ${r1(a[0] + (b[0] - a[0]) * 0.92)} ${r1(a[1] + (b[1] - a[1]) * 0.92)}`,
+      0.8,
+    ),
+  );
   for (let i = 1; i <= n; i++) {
     const t = i / (n + 1);
     // A point on the midrib (quadratic) and veins angled towards the tip on both sides.
@@ -74,13 +79,15 @@ function samara(root: XY, tip: XY, w: number, bend: number, seed: number) {
     const sy = root[1] + uy * len * t * 0.55 - ny * w * 0.15;
     const ex = root[0] + ux * len * (t + 0.28) + nx * w * 0.18;
     const ey = root[1] + uy * len * (t + 0.28) + ny * w * 0.18;
-    out.push(lw(`M${r1(sx)} ${r1(sy)}Q${r1((sx + ex) / 2 + nx * 6)} ${r1((sy + ey) / 2 + ny * 6)} ${r1(ex)} ${r1(ey)}`, 0.6));
+    out.push(
+      lw(
+        `M${r1(sx)} ${r1(sy)}Q${r1((sx + ex) / 2 + nx * 6)} ${r1((sy + ey) / 2 + ny * 6)} ${r1(ex)} ${r1(ey)}`,
+        0.6,
+      ),
+    );
   }
   return out;
 }
-
-const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, o: { haunch?: boolean } = {}) =>
-  limb({ hip, knee, ankle, thigh, shin, fill: 'base', foot: 'paw', footFill: 'second', toes: 3, ...o });
 
 const pinnabud = form({
   id: 'pinnabud',
@@ -107,7 +114,13 @@ const pinnabud = form({
         haunch: false,
       }),
     ),
-    px('tail', 'tail1', 2, { surface: 'matte', role: 'hook' }, ...samara([-56, -38], [-86, -196], 48, 14, 15)),
+    px(
+      'tail',
+      'tail1',
+      2,
+      { surface: 'matte', role: 'hook' },
+      ...samara([-56, -38], [-86, -196], 48, 14, 15),
+    ),
     px(
       'body',
       'body',
@@ -202,7 +215,7 @@ const pinnaglide = form({
       1,
       { surface: 'matte', role: 'feature' },
       sail([108, -66], [84, -186], [-100, -204], [-112, -60], 0.62),
-      
+
       lw('M-40 -162Q-70 -180 -94 -198', 0.8),
       lw('M40 -100Q74 -86 100 -70', 0.8),
       lw('M-44 -98Q-80 -82 -106 -64', 0.8),
@@ -218,7 +231,13 @@ const pinnaglide = form({
       ca('base', -48, -140, -90, -190, 10, 8),
       sub(el('second', -96, -196, 12, 9, -30), 0.5),
     ),
-    px('tail', 'tail1', 3, { surface: 'matte', role: 'hook' }, ...samara([-70, -128], [-122, -228], 42, -12, 16)),
+    px(
+      'tail',
+      'tail1',
+      3,
+      { surface: 'matte', role: 'hook' },
+      ...samara([-70, -128], [-122, -228], 42, -12, 16),
+    ),
     px(
       'body',
       'body',
@@ -294,7 +313,9 @@ function pinnateSail(nf: XY, ff: XY, fh: XY, nh: XY, n: number, depth: number, s
       tip[0] = m[0] - depth * 0.55 * s;
       const c1 = at(t0 + (t1 - t0) * 0.15);
       d += `Q${P(c1[0] + depth * 0.1, c1[1] + out * depth * 0.95)} ${P(tip[0], tip[1])}Q${P(e[0] + depth * 0.2, e[1] + out * depth * 0.75)} ${P(e[0], e[1])}`;
-      veins.push(`M${P(m[0] + depth * 0.15, m[1] - out * depth * 0.25)}L${P(tip[0] + depth * 0.12, tip[1] - out * depth * 0.18)}`);
+      veins.push(
+        `M${P(m[0] + depth * 0.15, m[1] - out * depth * 0.25)}L${P(tip[0] + depth * 0.12, tip[1] - out * depth * 0.18)}`,
+      );
     }
     return d;
   };
@@ -329,7 +350,13 @@ const pinnasail = form({
       ca('base', -52, -150, -98, -208, 11, 9),
       sub(el('second', -106, -214, 13, 10, -30), 0.5),
     ),
-    px('tail', 'tail1', 3, { surface: 'matte', role: 'hook' }, ...samara([-76, -134], [-134, -240], 46, -14, 18)),
+    px(
+      'tail',
+      'tail1',
+      3,
+      { surface: 'matte', role: 'hook' },
+      ...samara([-76, -134], [-134, -240], 46, -14, 18),
+    ),
     px(
       'body',
       'body',

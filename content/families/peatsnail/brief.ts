@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['terra', 'grass'],
-      change: 'base: a snail carrying a domed peat clod for a shell, two grass tufts on top and roots hanging below',
+      change:
+        'base: a snail carrying a domed peat clod for a shell, two grass tufts on top and roots hanging below',
       anatomy: ['shell', 'noLegs', 'roots'],
     },
     {

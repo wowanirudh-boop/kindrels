@@ -11,7 +11,10 @@ export const brief: FamilyBrief = {
     'a boxer in a crouched guard, fists up and shoulders armoured',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
-  habitats: ['tide pools on the shore beneath the shelf', 'rubble reefs where fallen Astra stone meets the sea'],
+  habitats: [
+    'tide pools on the shore beneath the shelf',
+    'rubble reefs where fallen Astra stone meets the sea',
+  ],
   plan: 'crustacean',
   motion: 'bob idle with the clubs twitching; strike attack (a club punch); Pugmauler slams',
   typeLogic:
