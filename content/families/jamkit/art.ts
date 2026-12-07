@@ -54,7 +54,7 @@ const incisors = (x: number, y: number, h: number, w: number): Prim[] => [
 const head = (x: number, y: number, r: number, tooth: number): Prim[] => [
   el('base', x, y, r * 1.12, r * 0.92, -6),
   sub(el('base', x + r * 0.78, y + r * 0.22, r * 0.52, r * 0.42, -8), 0.5),
-  ...muzzle('base', x + r * 0.92, y + r * 0.18, r * 0.36, r * 0.28, { nose: 'second', rot: -6 }),
+  ...muzzle('base', x + r * 0.92, y + r * 0.18, r * 0.36, Math.max(21, r * 0.28), { nose: 'second', rot: -6 }),
   ...incisors(R(x + r * 0.98), R(y + r * 0.52), tooth, R(Math.max(7, r * 0.17))),
   sub(tuft('base', [x - r * 0.55, y + r * 0.5], [x - r * 0.95, y + r * 0.85], 3, r * 0.7), 0.45),
 ];
@@ -232,6 +232,7 @@ const jamlodge = form({
   hook: 'a lodge of frozen mud, willow sticks and ice shards built on its back; long chisel ice incisors',
   k: 0.76,
   dx: -8,
+  dy: -2,
 });
 
 export default {

@@ -53,7 +53,14 @@ function head(x: number, y: number, r: number, a: number, open = false): Prim[] 
   const tip = at(r * 1.55, r * 0.1);
   const mz = at(r * 1.15, r * 0.22);
   return [
-    ...earLeaf('base', 'second', at(-r * 0.55, -r * 0.6), at(-r * 0.95, -r * 1.55), Math.max(13, r * 0.7), -0.2),
+    ...earLeaf(
+      'base',
+      'second',
+      at(-r * 0.55, -r * 0.6),
+      at(-r * 0.95, -r * 1.55),
+      Math.max(13, r * 0.7),
+      -0.2,
+    ),
     ci('base', x, y, r),
     ca('base', x, y, tip[0], tip[1], r * 0.72, r * 0.34),
     ...muzzle('second', mz[0], mz[1], r * 0.62, r * 0.36, { nose: 'base', rot: a, mouth: !open }),
@@ -63,8 +70,18 @@ function head(x: number, y: number, r: number, a: number, open = false): Prim[] 
           lw(`M${at(r * 0.55, r * 0.42).join(' ')}L${at(r * 1.5, r * 0.36).join(' ')}`, 0.8),
         ]
       : []),
-    ...earLeaf('base', 'second', at(-r * 0.15, -r * 0.82), at(-r * 0.3, -r * 1.85), Math.max(14, r * 0.74), 0.15),
-    lw(`M${at(-r * 0.6, r * 0.2).join(' ')}Q${at(-r * 0.75, r * 0.6).join(' ')} ${at(-r * 0.3, r * 0.9).join(' ')}`, 0.7),
+    ...earLeaf(
+      'base',
+      'second',
+      at(-r * 0.15, -r * 0.82),
+      at(-r * 0.3, -r * 1.85),
+      Math.max(14, r * 0.74),
+      0.15,
+    ),
+    lw(
+      `M${at(-r * 0.6, r * 0.2).join(' ')}Q${at(-r * 0.75, r * 0.6).join(' ')} ${at(-r * 0.3, r * 0.9).join(' ')}`,
+      0.7,
+    ),
   ];
 }
 
@@ -82,7 +99,17 @@ const plate = ([x, y]: XY, r: number, tilt = 0): Prim[] => {
     return [r1(x + c * u - s * v), r1(y + s * u + c * v)];
   };
   return [
-    sub(po('accent', ...p(-r, r * 0.5), ...p(-r * 0.7, -r * 0.6), ...p(r * 0.1, -r), ...p(r, -r * 0.3), ...p(r * 0.8, r * 0.6)), 0.5),
+    sub(
+      po(
+        'accent',
+        ...p(-r, r * 0.5),
+        ...p(-r * 0.7, -r * 0.6),
+        ...p(r * 0.1, -r),
+        ...p(r, -r * 0.3),
+        ...p(r * 0.8, r * 0.6),
+      ),
+      0.5,
+    ),
     lw(`M${p(-r * 0.7, -r * 0.6).join(' ')}L${p(0, 0).join(' ')}L${p(r * 0.8, r * 0.6).join(' ')}`, 0.6),
   ];
 };
@@ -127,11 +154,27 @@ const jotquoll = form({
       6,
       ca('base', 22, -110, 40, -86, 12, 10),
       sub(el('second', 46, -82, 12, 10, -20), 0.5),
-      ...claws('accent', [[56, -86], [58, -78]], 8, 20, 0.3),
+      ...claws(
+        'accent',
+        [
+          [56, -86],
+          [58, -78],
+        ],
+        8,
+        20,
+        0.3,
+      ),
       ...leg([12, -104], [20, -60], [24, -12], 13, 11).slice(1),
     ),
   ],
-  eyes: { style: 'round', at: [[30, -160], [44, -164]], size: 24 },
+  eyes: {
+    style: 'round',
+    at: [
+      [30, -160],
+      [44, -164],
+    ],
+    size: 24,
+  },
   head: [20, -150],
   mouth: [62, -150],
   center: [-14, -80],
@@ -181,7 +224,14 @@ const jotprowl = form({
     px('head', 'head', 5, { surface: 'fur' }, ...head(82, -68, 29, 14)),
     pc('legFN', 'legFN', 6, ...leg([52, -64], [80, -54], [96, -34], 14, 11)),
   ],
-  eyes: { style: 'round', at: [[88, -80], [102, -78]], size: 22 },
+  eyes: {
+    style: 'round',
+    at: [
+      [88, -80],
+      [102, -78],
+    ],
+    size: 22,
+  },
   head: [82, -68],
   mouth: [118, -54],
   center: [-10, -84],
@@ -240,7 +290,14 @@ const jothowler = form({
     ),
     pc('legFN', 'legFN', 7, ...leg([40, -112], [48, -60], [46, -12], 18, 14)),
   ],
-  eyes: { style: 'round', at: [[56, -196], [68, -204]], size: 22 },
+  eyes: {
+    style: 'round',
+    at: [
+      [56, -196],
+      [68, -204],
+    ],
+    size: 22,
+  },
   head: [56, -180],
   mouth: [84, -218],
   center: [-14, -110],

@@ -48,7 +48,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'grass'],
-      change: 'longer and higher on its legs, mid-stride with the head raised; four larger fronds',
+      change:
+        'a high walk: body lifted well off the ground on straight legs, head raised and the finned tail curled up over the back; four larger fronds streaming back',
       anatomy: ['legs', 'tail', 'jaws', 'fins'],
     },
     {

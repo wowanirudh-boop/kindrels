@@ -35,8 +35,10 @@ export const brief: FamilyBrief = {
   palette: { base: '#5A4E86', second: '#E6D2A8', accent: '#B67C3C', extra: '#EEE8FF' },
   typeCueSlot: 'base',
   shapeCues: {
-    astra: 'pale star spots scattered over a night-violet coat and tail; a pale tail tip; the final howls skyward',
-    terra: 'sand-coloured paws with ochre digging claws; angular ochre stone plates along the final\'s shoulders',
+    astra:
+      'pale star spots scattered over a night-violet coat and tail; a pale tail tip; the final howls skyward',
+    terra:
+      "sand-coloured paws with ochre digging claws; angular ochre stone plates along the final's shoulders",
   },
   hook: 'a night-violet quoll speckled with pale star spots, with a long bushy tail',
   anchors: [
@@ -54,7 +56,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['astra', 'terra'],
-      change: 'base: a young quoll sitting up on its haunches, one forepaw lifted, tail curled round its feet',
+      change:
+        'base: a young quoll sitting up on its haunches, one forepaw lifted, tail curled round its feet',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -87,8 +90,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a fox with a star on its forehead; a wolf howling at the moon with a crescent mark. The spots are scattered, not a single emblem, and the plates are on the shoulders, not a mane.',
     'Not a mole, armadillo, pangolin or pika: the kept star-nosed mole is Chasmole.',
   ],
-  nameNotes:
-    'Jot (a dot; the star spots) + quoll; jot + prowl; jot + howler. Shared morpheme: "jot-".',
+  nameNotes: 'Jot (a dot; the star spots) + quoll; jot + prowl; jot + howler. Shared morpheme: "jot-".',
   alternates: ['Jotstalker', 'Hushquoll'],
   lore: 'Star-watchers say no two Jothowlers wear the same constellation, and that each howls only at its own.',
 };
