@@ -42,7 +42,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['ice'],
-      change: 'long, low and arched with frost-crusted guard hairs; adds the pale ice side band under a slate saddle',
+      change:
+        'long, low and arched with frost-crusted guard hairs; adds the pale ice side band under a slate saddle',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

@@ -21,7 +21,11 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'base',
   shapeCues: { dark: 'near-black plum chitin, hooked fangs and a crescent hood curling over the eyes' },
   hook: 'a glossy plum-black abdomen crossed by pale wavy tide lines',
-  anchors: ['eight high-arched legs with pale joint bands', 'chelicerae with cream fangs', 'violet simple eyes above the main pair'],
+  anchors: [
+    'eight high-arched legs with pale joint bands',
+    'chelicerae with cream fangs',
+    'violet simple eyes above the main pair',
+  ],
   eyes: 'round house eyes for the main pair (stern on Kavelurk), violet iris; small violet simple eyes above them',
   stages: [
     {

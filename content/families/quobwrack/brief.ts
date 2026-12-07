@@ -18,7 +18,7 @@ export const brief: FamilyBrief = {
   motion: 'sways as if in a swell; strikes with a frond arm',
   typeLogic:
     'Grass: a seaweed, green fronds with midribs and forked blade tips; its air bladders let it float upright in the water.',
-  palette: { base: '#6E9A2E', second: '#D8BE52', accent: '#6B4E2E' },
+  palette: { base: '#6E9A2E', second: '#D8BE52', accent: '#6B4E2E', extra: '#B2CE62' },
   typeCueSlot: 'base',
   shapeCues: { grass: 'forked green frond blades with midribs, a stem and a rooting holdfast' },
   hook: 'forked kelp-frond arms carrying paired olive-gold air bladders',

@@ -1,92 +1,117 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, el, form, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'quobwrack';
-/** Sea-grass green fronds, olive-gold air bladders, an umber holdfast. */
-const palette = { base: '#6E9A2E', second: '#D8BE52', accent: '#6B4E2E' };
+/** Sea-grass green frond rims, a light translucent green inside, olive-gold bladders, umber holdfast. */
+const palette = { base: '#6E9A2E', second: '#D8BE52', accent: '#6B4E2E', extra: '#B2CE62' };
 type XY = [number, number];
-type T3 = [number, number, number];
 const r = (v: number) => Math.round(v);
 
-/** Paired air bladders straddling the midrib at `p`, set across the frond direction `a` (degrees). */
-function bladders(p: XY, a: number, s: number) {
-  const t = (a * Math.PI) / 180;
-  const nx = -Math.sin(t) * s * 0.75;
-  const ny = Math.cos(t) * s * 0.75;
-  return [
-    sub(el('second', r(p[0] + nx), r(p[1] + ny), s, r(s * 0.72), a), 0.45),
-    sub(el('second', r(p[0] - nx), r(p[1] - ny), s, r(s * 0.72), a), 0.45),
-  ];
+/** A smooth centre line through `pts` (Catmull-Rom), with the unit direction at each sample. */
+function line(pts: XY[], per = 8) {
+  const out: { p: XY; d: XY; t: number }[] = [];
+  const raw: XY[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)] as XY;
+    const p1 = pts[i] as XY;
+    const p2 = pts[i + 1] as XY;
+    const p3 = pts[Math.min(pts.length - 1, i + 2)] as XY;
+    for (let j = 0; j < per; j++) {
+      const t = j / per;
+      const c = (a: number, b: number, d: number, e: number) =>
+        0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t ** 3);
+      raw.push([c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  raw.push(pts[pts.length - 1] as XY);
+  raw.forEach((p, i) => {
+    const a = raw[Math.max(0, i - 1)] as XY;
+    const b = raw[Math.min(raw.length - 1, i + 1)] as XY;
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    out.push({ p, d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l], t: i / (raw.length - 1) });
+  });
+  return out;
 }
 
+/** A flat ribbon along `pts` whose half-width at t (0 → 1) is `hw(t)`. */
+function ribbon(pts: XY[], hw: (t: number) => number): string {
+  const c = line(pts);
+  const L: string[] = [];
+  const R: string[] = [];
+  for (const { p, d, t } of c) {
+    const w = hw(t);
+    L.push(`${r(p[0] - d[1] * w)} ${r(p[1] + d[0] * w)}`);
+    R.push(`${r(p[0] + d[1] * w)} ${r(p[1] - d[0] * w)}`);
+  }
+  return `M${L.join('L')}L${R.reverse().join('L')}Z`;
+}
+
+/** The light translucent inside of a frond: no outline of its own. */
+const glow = (d: string): Prim => ({ ...pa('extra', d), noOutline: true });
+
 /**
- * A forked frond: a flat ribbon through `pts`, splitting at its end into two blunt lobes (`fork`
- * long, `spread` degrees apart), with a midrib and paired bladders at the given points.
+ * A flat wrack frond: a wavy-margined ribbon tapering from `w0` to `w1` half-width, its light
+ * translucent inside, a midrib, two blunt forked lobes at the tip and paired bladders bulging from
+ * the midrib at the fractions `blad`.
  */
-function frond(pts: T3[], fork: number, spread: number, blad: number[] = [], s = 9) {
-  const end = pts[pts.length - 1] as T3;
-  const prev = pts[pts.length - 2] as T3;
-  const a = Math.atan2(end[1] - prev[1], end[0] - prev[0]);
-  const w = end[2] * 2.1;
+function frond(pts: XY[], w0: number, w1: number, blad: number[] = [], bs = 10, inner = true) {
+  const hw = (t: number) => (w0 + (w1 - w0) * t) * (1 + 0.14 * Math.sin(t * Math.PI * 5)) * Math.min(1, 0.55 + t * 3);
+  const c = line(pts);
+  const end = c[c.length - 1] as (typeof c)[number];
   const lobe = (da: number) => {
-    const b = a + (da * Math.PI) / 180;
-    return lf('base', end[0], end[1], r(end[0] + Math.cos(b) * fork), r(end[1] + Math.sin(b) * fork), w, 0);
+    const a = Math.atan2(end.d[1], end.d[0]) + (da * Math.PI) / 180;
+    const l = w1 * 1.7;
+    return ca('base', end.p[0], end.p[1], r(end.p[0] + Math.cos(a) * l), r(end.p[1] + Math.sin(a) * l), w1 * 0.75, w1 * 0.7);
   };
-  const mid = pts.map(([x, y]) => `${x} ${y}`).join('L');
-  const wavy: T3[] = [];
-  pts.forEach((p, i) => {
-    const q = pts[i + 1];
-    wavy.push(p);
-    if (q) wavy.push([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, Math.max(5.5, ((p[2] + q[2]) / 2) * 0.84)]);
-  });
-  const out = [pa('base', tube(wavy)), lobe(spread / 2), lobe(-spread / 2), lw(`M${mid}`, 0.6)];
-  for (const i of blad) {
-    const p = pts[i] as T3;
-    const a0 = pts[Math.max(0, i - 1)] as T3;
-    const a1 = pts[Math.min(pts.length - 1, i + 1)] as T3;
-    out.push(...bladders([p[0], p[1]], r((Math.atan2(a1[1] - a0[1], a1[0] - a0[0]) * 180) / Math.PI), s));
+  const out: Prim[] = [pa('base', ribbon(pts, hw)), lobe(34), lobe(-34)];
+  if (inner) out.push(glow(ribbon(pts, (t) => Math.max(5, hw(t) * 0.5))));
+  out.push(lw(`M${pts.map(([x, y]) => `${x} ${y}`).join('L')}`, 0.6));
+  for (const f of blad) {
+    const s = c[Math.round(f * (c.length - 1))] as (typeof c)[number];
+    const off = hw(f) * 0.8;
+    const ang = r((Math.atan2(s.d[1], s.d[0]) * 180) / Math.PI);
+    for (const sg of [1, -1])
+      out.push(
+        sub(el('second', r(s.p[0] - s.d[1] * off * sg), r(s.p[1] + s.d[0] * off * sg), bs, r(bs * 0.78), ang), 0.45),
+      );
   }
   return out;
 }
 
 /**
- * A frond blade (the head): a flat blade from (cx, y0) up to (cx, y1), `w` half-wide, its margin
- * scalloped like a wrack frond, with a midrib running up from the stem.
+ * The body: a slim swaying stipe that broadens into a frond blade around the face (from `swell` to
+ * the top), with its light inside and a midrib below the face.
  */
-function blade(cx: number, y0: number, y1: number, w: number, n = 4) {
-  const hw = (t: number) => 8 + (w - 8) * Math.sin(Math.PI * (0.12 + t * 0.8)) ** 0.8;
-  const pt = (t: number, side: number): XY => [r(cx + side * hw(t)), r(y0 + (y1 - y0) * t)];
-  const go = (side: number, from: number, to: number) => {
-    let d = '';
-    for (let i = 1; i <= n; i++) {
-      const a = pt(from + ((to - from) * (i - 1)) / n, side);
-      const b = pt(from + ((to - from) * i) / n, side);
-      d += `Q${r((a[0] + b[0]) / 2 + side * 10)} ${r((a[1] + b[1]) / 2)} ${b[0]} ${b[1]}`;
-    }
-    return d;
+function body(pts: XY[], stem: number, blade: number, swell: number) {
+  const hw = (t: number) => {
+    if (t < swell - 0.25) return stem;
+    const u = Math.min(1, (t - (swell - 0.25)) / 0.25);
+    const top = t > swell ? 1 - ((t - swell) / (1 - swell)) * 0.65 : 1;
+    return (stem + (blade - stem) * Math.sin((u * Math.PI) / 2)) * top * (1 + 0.05 * Math.sin(t * Math.PI * 9));
   };
-  const s0 = pt(0, -1);
-  const top2 = pt(1, 1);
+  const c = line(pts);
+  const mid = c.filter((q) => q.t < swell - 0.18).map((q) => `${r(q.p[0])} ${r(q.p[1])}`);
   return [
-    pa('base', `M${s0[0]} ${s0[1]}${go(-1, 0, 1)}Q${cx} ${r(y1 - 14)} ${top2[0]} ${top2[1]}${go(1, 1, 0)}Z`),
-    lw(`M${cx} ${y0}L${cx} ${r(y0 + (y1 - y0) * 0.2)}`, 0.6),
-    lw(`M${cx} ${r(y0 + (y1 - y0) * 0.82)}L${cx} ${y1 - 6}`, 0.6),
+    pa('base', ribbon(pts, hw)),
+    glow(ribbon(pts, (t) => Math.max(5, hw(t) * 0.62))),
+    lw(`M${mid.join('L')}`, 0.6),
   ];
 }
 
-/** The holdfast: a knotted umber base gripping the rock with curled haptera toes. */
-function holdfast(x: number, w: number, h: number, toes: number[]) {
-  const out = [el('accent', x, -h * 0.55, w, h * 0.55)];
-  for (const dx of toes) {
+/** The holdfast: a knot of umber haptera arching out and hooking down into the rock like claws. */
+function holdfast(x: number, h: number, reach: number[]) {
+  const out: Prim[] = [el('accent', x, -h, 18, 12)];
+  for (const dx of reach) {
     const s = Math.sign(dx) || 1;
     out.push(
       sub(
         pa(
           'accent',
           tube([
-            [x + dx * 0.4, -h * 0.5, 7],
-            [x + dx * 0.85, -h * 0.35, 6],
-            [x + dx * 1.1 + s * 6, -5, 5.5],
+            [x + dx * 0.2, -h, 7.5],
+            [x + dx * 0.65, -h - 6, 6.5],
+            [x + dx, -h * 0.55, 6],
+            [x + dx + s * 2, -3, 5.5],
           ]),
         ),
         0.45,
@@ -110,94 +135,97 @@ const quobwrack = form({
       1,
       ...frond(
         [
-          [-8, -98, 12],
-          [-40, -108, 13],
-          [-66, -100, 12],
-          [-84, -106, 11],
+          [-6, -102],
+          [-38, -112],
+          [-66, -104],
+          [-90, -110],
         ],
-        26,
-        60,
-        [1],
+        16,
+        12,
+        [0.4],
       ),
     ),
-    px('holdfast', 'root', 2, { surface: 'matte' }, ...holdfast(0, 30, 34, [-40, -20, 18, 40])),
-    px(
-      'stipe',
-      'body',
-      3,
-      {},
-      pa(
-        'base',
-        tube([
-          [0, -30, 13],
-          [4, -66, 14],
-          [6, -100, 16],
-        ]),
-      ),
-      lw('M2 -34Q6 -66 6 -100', 0.6),
-    ),
-    px(
+    pc(
       'crown',
       'crest',
-      4,
-      {},
+      2,
       ...frond(
         [
-          [-4, -184, 10],
-          [-26, -196, 10],
-          [-50, -196, 9],
+          [16, -186],
+          [2, -210],
+          [-22, -222],
         ],
-        20,
-        64,
-        [1],
+        15,
+        12,
+        [0.5],
         8,
       ),
       ...frond(
         [
-          [12, -190, 10],
-          [4, -212, 10],
-          [-18, -222, 9],
+          [8, -184],
+          [-14, -192],
+          [-40, -186],
         ],
-        20,
-        64,
-        [1],
+        15,
+        12,
+        [],
         8,
       ),
     ),
-    px('head', 'head', 5, {}, ...blade(6, -94, -194, 44, 5), ln('M14 -122Q24 -114 34 -122')),
+    px('holdfast', 'root', 3, {}, ...holdfast(0, 26, [-42, -20, 18, 40])),
+    px(
+      'body',
+      'body',
+      4,
+      {},
+      ...body(
+        [
+          [0, -28],
+          [-8, -66],
+          [-2, -104],
+          [10, -148],
+          [16, -194],
+        ],
+        9,
+        44,
+        0.66,
+      ),
+      ln('M14 -124Q22 -118 32 -124'),
+    ),
     px(
       'arm',
       'armN',
-      6,
+      5,
       { role: 'hook' },
       ...frond(
         [
-          [14, -94, 12],
-          [50, -106, 13],
-          [78, -92, 12],
-          [90, -64, 11],
+          [2, -100],
+          [36, -110],
+          [66, -98],
+          [84, -72],
         ],
-        28,
-        60,
-        [1, 2],
+        18,
+        13,
+        [0.35, 0.7],
       ),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [4, -146],
-      [30, -148],
+      [0, -152],
+      [26, -154],
     ],
-    size: 30,
+    size: 28,
   },
-  head: [8, -146],
-  mouth: [30, -118],
-  center: [4, -100],
-  k: 0.94,
+  head: [10, -150],
+  mouth: [24, -122],
+  center: [0, -100],
+  k: 0.96,
+  dx: 4,
   motion: motion('sway', 'strike', 0.45, 0.04),
   anatomy: ['roots', 'hands'],
-  hook: 'forked kelp-frond arms with paired olive-gold air bladders on a stipe stem gripping with a holdfast',
+  hook: 'flat forked wrack-frond arms with paired olive-gold bladders on a swaying stipe gripping with a holdfast',
 });
 
 const quobtangle = form({
@@ -215,27 +243,42 @@ const quobtangle = form({
       {},
       ...frond(
         [
-          [-10, -156, 11],
-          [-48, -158, 11],
-          [-80, -142, 10],
-          [-104, -134, 9],
+          [-4, -170],
+          [-40, -178],
+          [-76, -164],
+          [-108, -168],
         ],
-        22,
-        50,
-        [2],
+        15,
+        10,
+        [0.55],
         8,
+        false,
       ),
       ...frond(
         [
-          [-6, -110, 11],
-          [-40, -96, 11],
-          [-70, -84, 10],
-          [-98, -84, 9],
+          [-8, -118],
+          [-42, -110],
+          [-74, -96],
+          [-106, -98],
         ],
-        22,
-        50,
-        [2],
+        15,
+        10,
+        [0.5],
         8,
+        false,
+      ),
+      ...frond(
+        [
+          [-12, -70],
+          [-44, -58],
+          [-72, -44],
+          [-98, -44],
+        ],
+        13,
+        10,
+        [],
+        8,
+        false,
       ),
     ),
     pc(
@@ -244,51 +287,54 @@ const quobtangle = form({
       1,
       ...frond(
         [
-          [-10, -132, 11],
-          [-46, -128, 12],
-          [-74, -112, 11],
-          [-100, -108, 10],
+          [-6, -140],
+          [-40, -146],
+          [-70, -132],
+          [-100, -136],
         ],
-        26,
-        60,
-        [1],
+        18,
+        12,
+        [0.4],
       ),
     ),
-    px('holdfast', 'root', 2, { surface: 'matte' }, ...holdfast(0, 34, 36, [-46, -24, 22, 48])),
-    px(
-      'stipe',
-      'body',
-      3,
-      {},
-      pa(
-        'base',
-        tube([
-          [0, -32, 14],
-          [-4, -80, 15],
-          [4, -126, 17],
-          [6, -150, 17],
-        ]),
-      ),
-      lw('M0 -36Q-4 -80 4 -126', 0.6),
-      sub(lf('base', -2, -60, -28, -96, 14, 4), 0.45),
-      sub(lf('base', 2, -84, 26, -112, 14, -4), 0.45),
+    pc(
+      'floatStalks',
+      'crest',
+      2,
+      ca('base', 16, -214, -30, -232, 7, 7),
+      ca('base', 18, -216, -8, -248, 7, 7),
+      ca('base', 20, -216, 20, -252, 7, 7),
     ),
     px(
       'floats',
       'crest',
-      4,
+      3,
       { role: 'feature' },
-      lw('M-6 -206L-36 -224', 0.8),
-      lw('M2 -212L-10 -238', 0.8),
-      lw('M14 -212L26 -238', 0.8),
-      lw('M22 -206L52 -224', 0.8),
-      sub(el('second', -38, -226, 15, 11, -30), 0.45),
-      sub(el('second', -12, -240, 12, 15, -10), 0.45),
-      sub(el('second', 28, -240, 12, 15, 10), 0.45),
-      sub(el('second', 54, -226, 15, 11, 30), 0.45),
-      sub(el('second', 8, -230, 12, 13, 0), 0.45),
+      sub(el('second', -34, -232, 15, 11, -20), 0.45),
+      sub(el('second', -10, -250, 13, 15, -10), 0.45),
+      sub(el('second', 20, -254, 13, 15, 8), 0.45),
+      sub(el('second', 44, -238, 13, 11, 30), 0.45),
     ),
-    px('head', 'head', 5, {}, ...blade(8, -138, -218, 32, 5), ln('M16 -164Q26 -156 34 -164')),
+    px('holdfast', 'root', 4, {}, ...holdfast(0, 28, [-48, -24, 22, 46])),
+    px(
+      'body',
+      'body',
+      5,
+      {},
+      ...body(
+        [
+          [0, -30],
+          [-10, -84],
+          [-2, -136],
+          [12, -180],
+          [22, -218],
+        ],
+        10,
+        40,
+        0.72,
+      ),
+      ln('M20 -168Q28 -162 38 -168'),
+    ),
     px(
       'arm',
       'armN',
@@ -296,14 +342,14 @@ const quobtangle = form({
       { role: 'hook' },
       ...frond(
         [
-          [16, -126, 11],
-          [54, -138, 12],
-          [86, -122, 11],
-          [98, -92, 10],
+          [4, -136],
+          [42, -146],
+          [76, -132],
+          [96, -102],
         ],
-        28,
-        60,
-        [1, 2],
+        19,
+        13,
+        [0.3, 0.65],
         10,
       ),
     ),
@@ -311,19 +357,19 @@ const quobtangle = form({
   eyes: {
     style: 'keen',
     at: [
-      [6, -190],
-      [30, -192],
+      [8, -190],
+      [32, -192],
     ],
     size: 24,
   },
-  head: [8, -190],
-  mouth: [30, -162],
-  center: [2, -120],
-  k: 0.92,
-  dx: 4,
+  head: [16, -188],
+  mouth: [30, -166],
+  center: [0, -120],
+  k: 0.89,
+  dx: 6,
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['roots', 'hands'],
-  hook: 'a tall stipe in a thick tangle of forked fronds, frond arms with paired air bladders and a crown of air-bladder floats',
+  hook: 'a tall swaying stipe in a tangle of fronds streaming in the current, frond arms with paired bladders and a crown of bladder floats',
 });
 
 export default {

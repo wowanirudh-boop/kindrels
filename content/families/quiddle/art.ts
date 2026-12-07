@@ -1,5 +1,22 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, feathers, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  feathers,
+  form,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'quiddle';
 /** Cream-white down, eider-black flank and cap, a pale sea-green nape, an olive bill and feet. */
@@ -9,19 +26,16 @@ type XY = [number, number];
 
 /** A webbed foot on the ground: two toe tips joined by a scalloped web, with toe seams. */
 const foot = (x: number, w: number): Prim[] => [
-  sub(
-    pa(
-      'extra',
-      `M${x - 6} 0Q${x - 4} -11 ${x + 6} -12L${x + w} -10Q${x + w - 6} -5 ${x + w + 3} 0Z`,
-    ),
-    0.5,
-  ),
+  sub(pa('extra', `M${x - 6} 0Q${x - 4} -11 ${x + 6} -12L${x + w} -10Q${x + w - 6} -5 ${x + w + 3} 0Z`), 0.5),
   lw(`M${x + 4} -9L${x + w - 2} -8`, 0.6),
   lw(`M${x + 4} -6L${x + w * 0.7} -2`, 0.6),
 ];
 
 /** A short shank and a webbed foot. */
-const leg = (x: number, top: number, w: number, r = 7): Prim[] => [ca('extra', x, top, x + 2, -8, r, r * 0.8), ...foot(x, w)];
+const leg = (x: number, top: number, w: number, r = 7): Prim[] => [
+  ca('extra', x, top, x + 2, -8, r, r * 0.8),
+  ...foot(x, w),
+];
 
 /**
  * The eider head: a round crown whose forehead slopes straight down the bill (no stop), the bill a
@@ -30,7 +44,10 @@ const leg = (x: number, top: number, w: number, r = 7): Prim[] => [ca('extra', x
 const bill = (x: number, y: number, s: number): Prim[] => {
   const P = (dx: number, dy: number) => `${Math.round(x + dx * s)} ${Math.round(y + dy * s)}`;
   return [
-    pa('extra', `M${P(0, -14)}C${P(20, -8)} ${P(40, 0)} ${P(50, 6)}C${P(54, 10)} ${P(50, 15)} ${P(42, 14)}L${P(0, 12)}Z`),
+    pa(
+      'extra',
+      `M${P(0, -14)}C${P(20, -8)} ${P(40, 0)} ${P(50, 6)}C${P(54, 10)} ${P(50, 15)} ${P(42, 14)}L${P(0, 12)}Z`,
+    ),
     sub(el('extra', x + 46 * s, y + 9 * s, 7.5 * s, 7 * s), 0.4),
     ln(`M${P(48, 12)}Q${P(24, 9)} ${P(2, 6)}`),
   ];
@@ -45,8 +62,22 @@ const quiddle = form({
   pieces: [
     pc('feet', 'legFN', 1, ...leg(-40, -40, 34), ...leg(4, -40, 34)),
     px('tail', 'tail1', 2, down, tuft('base', [-78, -86], [-108, -104], 3, 26)),
-    px('body', 'body', 3, down, el('base', -16, -74, 72, 60), sub(tuft('base', [42, -66], [58, -44], 3, 26), 0.45)),
-    px('wing', 'wingN', 4, down, lf('base', -4, -98, -56, -60, 36, -6), sub(tuft('base', [-44, -70], [-64, -56], 3, 20), 0.45)),
+    px(
+      'body',
+      'body',
+      3,
+      down,
+      el('base', -16, -74, 72, 60),
+      sub(tuft('base', [42, -66], [58, -44], 3, 26), 0.45),
+    ),
+    px(
+      'wing',
+      'wingN',
+      4,
+      down,
+      lf('base', -4, -98, -56, -60, 36, -6),
+      sub(tuft('base', [-44, -70], [-64, -56], 3, 20), 0.45),
+    ),
     px(
       'head',
       'head',
@@ -59,7 +90,15 @@ const quiddle = form({
     ),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(74, -138, 0.96)),
   ],
-  eyes: { style: 'gentle', at: [[42, -152], [64, -154]], size: 30, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [42, -152],
+      [64, -154],
+    ],
+    size: 30,
+    iris: 'second',
+  },
   head: [30, -148],
   mouth: [120, -130],
   center: [-16, -74],
@@ -75,7 +114,12 @@ const eiderHead = (dx: number, dy: number): Prim[] => {
     return d.replace(/-?\d+/g, (m) => String(Number(m) + (i++ % 2 === 0 ? dx : dy)));
   };
   return [
-    pa('base', T('M44 -100C28 -128 34 -176 68 -184C92 -190 108 -176 114 -162L120 -148L80 -122C72 -108 60 -98 44 -100Z')),
+    pa(
+      'base',
+      T(
+        'M44 -100C28 -128 34 -176 68 -184C92 -190 108 -176 114 -162L120 -148L80 -122C72 -108 60 -98 44 -100Z',
+      ),
+    ),
     mk(pa('second', T('M40 -150C40 -180 70 -196 96 -186L118 -152C98 -164 68 -166 40 -150Z'))),
     mk(pa('accent', T('M36 -148C46 -156 58 -154 64 -144C66 -130 58 -116 46 -108C36 -120 32 -134 36 -148Z'))),
   ];
@@ -95,13 +139,31 @@ const quidwaddle = form({
       'body',
       3,
       { ...down, belly: { fill: 'second', depth: 0.46 } },
-      pa('base', 'M-112 -84C-106 -122 -50 -132 10 -128C62 -124 92 -104 94 -76C96 -44 60 -28 0 -28C-62 -28 -112 -48 -112 -84Z'),
+      pa(
+        'base',
+        'M-112 -84C-106 -122 -50 -132 10 -128C62 -124 92 -104 94 -76C96 -44 60 -28 0 -28C-62 -28 -112 -48 -112 -84Z',
+      ),
     ),
-    px('wing', 'wingN', 4, down, lf('base', 18, -112, -88, -90, 34, -8), ...feathers('base', [-36, -100], 162, 180, 3, 64, 20)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      down,
+      lf('base', 18, -112, -88, -90, 34, -8),
+      ...feathers('base', [-36, -100], 162, 180, 3, 64, 20),
+    ),
     px('head', 'head', 5, down, ...eiderHead(0, 0)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(116, -156, 1)),
   ],
-  eyes: { style: 'oval', at: [[84, -156], [100, -158]], size: 25, iris: 'second' },
+  eyes: {
+    style: 'oval',
+    at: [
+      [84, -156],
+      [100, -158],
+    ],
+    size: 25,
+    iris: 'second',
+  },
   head: [76, -156],
   mouth: [160, -142],
   center: [-8, -80],
@@ -159,7 +221,10 @@ const quidstorm = form({
       'body',
       3,
       { ...down, belly: { fill: 'second', depth: 0.44 } },
-      pa('base', 'M-104 -76C-100 -128 -46 -150 10 -150C62 -150 96 -118 96 -80C96 -44 60 -26 0 -26C-62 -26 -106 -40 -104 -76Z'),
+      pa(
+        'base',
+        'M-104 -76C-100 -128 -46 -150 10 -150C62 -150 96 -118 96 -80C96 -44 60 -26 0 -26C-62 -26 -106 -40 -104 -76Z',
+      ),
     ),
     px('wingN', 'wingN', 4, down, ...spread([-30, -118], [-74, -176], 52, 92)),
     px('head', 'head', 6, down, ...eiderHead(-4, -52)),
@@ -173,7 +238,15 @@ const quidstorm = form({
     ),
     px('bill', 'jaw', 7, { surface: 'glossy', role: 'hook' }, ...bill(112, -208, 1.04)),
   ],
-  eyes: { style: 'stern', at: [[80, -208], [96, -210]], size: 24, iris: 'second' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [80, -208],
+      [96, -210],
+    ],
+    size: 24,
+    iris: 'second',
+  },
   head: [72, -208],
   mouth: [160, -194],
   center: [-4, -88],

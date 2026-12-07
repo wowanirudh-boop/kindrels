@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'kaurelle';
 /** Indigo wings and fur, a cream ruff and antennae, aurora green and violet curtains. */
@@ -16,7 +16,7 @@ const curtain = (fill: 'accent' | 'extra', x: number, y: number, w: number, h: n
 
 /** A feathery antenna: a long narrow comb leaf with its rachis. */
 const antenna = (x: number, y: number, tx: number, ty: number, bend: number) => [
-  lf('second', x, y, tx, ty, 15, bend),
+  lf('second', x, y, tx, ty, 13, bend),
   lw(`M${x} ${y}Q${(x + tx) / 2 + bend * 0.6} ${(y + ty) / 2 - Math.abs(bend) * 0.3} ${tx} ${ty}`, 0.6),
 ];
 
@@ -50,7 +50,7 @@ const kaurelle = form({
           [40, -88],
           [44, -62],
         ],
-        6.6,
+        6.8,
       ),
       ...jointLeg(
         'base',
@@ -59,7 +59,7 @@ const kaurelle = form({
           [16, -76],
           [10, -52],
         ],
-        6.6,
+        6.8,
       ),
     ),
     px(
@@ -71,8 +71,6 @@ const kaurelle = form({
       lw('M-12 -70Q-2 -64 12 -72', 0.6),
       lw('M-12 -86Q0 -80 14 -88', 0.6),
       lw('M-14 -58Q-6 -54 4 -58', 0.6),
-      el('second', 14, -124, 28, 24, -24),
-      sub(tuft('second', [-6, -116], [-18, -94], 5, 34), 0.45),
     ),
     px(
       'hindwing',
@@ -111,13 +109,22 @@ const kaurelle = form({
       star(-108, -188),
     ),
     px(
-      'head',
-      'head',
+      'thorax',
+      'body',
       6,
+      { surface: 'fur' },
+      el('second', 18, -122, 26, 24, -24),
+      lw('M2 -110Q8 -104 4 -96', 0.6),
+      lw('M14 -104Q20 -98 16 -90', 0.6),
+      lw('M28 -104Q34 -100 34 -92', 0.6),
+    ),
+    px(
+      'head',
+      'head',
+      7,
       { surface: 'fur', role: 'feature' },
-      ...antenna(36, -166, 96, -240, 18),
-      ...antenna(48, -162, 124, -206, 16),
-      sub(tuft('second', [22, -150], [50, -124], 6, 44), 0.45),
+      ...antenna(40, -166, 62, -258, 10),
+      ...antenna(56, -158, 128, -206, -10),
       ci('base', 42, -146, 22),
       sub(el('extra', 46, -162, 8, 6.5, -10), 0.4),
     ),
@@ -137,7 +144,8 @@ const kaurelle = form({
   motion: motion('hover', 'swoop', 0.4, 0.035),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'two pairs of broad indigo wings hung with aurora curtains and star specks',
-  k: 0.96,
+  k: 0.93,
+  dx: -4,
 });
 
 export default {

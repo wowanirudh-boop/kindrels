@@ -24,7 +24,11 @@ export const brief: FamilyBrief = {
     electric: 'cyan zigzag sparks jumping from the gills and spark stars over the cap',
   },
   hook: 'a chartreuse honeycomb-pitted morel cap over sparking gills',
-  anchors: ['slate stem with the face under the cap', 'forked slate hypha arms', 'stubby root feet with root toes'],
+  anchors: [
+    'slate stem with the face under the cap',
+    'forked slate hypha arms',
+    'stubby root feet with root toes',
+  ],
   eyes: 'round on Kizzcap, keen on Kizzmorel; cyan iris; on the stem just under the gills',
   stages: [
     {
@@ -34,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['grass', 'electric'],
-      change: 'base: a broad honeycomb cap over sparking gills, a short slate stem, hypha arms and root feet; a few spore puffs',
+      change:
+        'base: a broad honeycomb cap over sparking gills, a short slate stem, hypha arms and root feet; a few spore puffs',
       anatomy: ['legs', 'hands', 'roots'],
     },
     {
@@ -45,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'electric'],
-      change: 'the cap grows tall and conical like a true morel; adds lightning-crack seams and spark spore crests',
+      change:
+        'the cap grows tall and conical like a true morel; adds lightning-crack seams and spark spore crests',
       anatomy: ['legs', 'hands', 'roots'],
     },
   ],
