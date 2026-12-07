@@ -402,7 +402,7 @@ const torrillow = bird({
   cls: 'm',
   palette: pal('#6C6E78', '#B08A5A'),
   pieces: [
-    pc('tail', 'tail1', 1, ...fork(-46, -84, 164, 84, 16, 22)),
+    pc('tail', 'tail1', 1, ...fork(-44, -78, 156, 76, 16, 22)),
     stout(-10, false),
     stout(24, true),
     px(
@@ -418,8 +418,8 @@ const torrillow = bird({
       'wingN',
       5,
       { surface: 'stone', role: 'hook' },
-      ...wing(-8, -164, -80, -58, 40, 3, -14),
-      ...plates(-8, -164, -72, 106, 11),
+      ...wing(-8, -164, -94, -42, 42, 3, -14),
+      ...plates(-8, -164, -86, 122, 11),
     ),
     pc(
       'head',

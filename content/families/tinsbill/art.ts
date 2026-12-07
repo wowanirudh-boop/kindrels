@@ -122,7 +122,7 @@ const tinsbill = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a crest plume arching over the bill to a glowing star lure',
   k: 0.9,
-  dx: -10,
+  dx: -16,
 });
 
 function ca2(x1: number, y1: number, x2: number, y2: number, r: number): Prim {
@@ -135,7 +135,7 @@ function ca2(x1: number, y1: number, x2: number, y2: number, r: number): Prim {
   );
 }
 
-const SK = 0.6;
+const SK = 0.56;
 const tinselstilt = form({
   id: 'tinselstilt',
   family,
@@ -143,25 +143,25 @@ const tinselstilt = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([18, -150], [36, -86], [30, -14], 10.5, 44, 18)),
+    pc('legsF', 'legFF', 1, ...leg([18, -150], [36, -86], [30, -14], 10.5, 44, 19)),
     px(
       'plume',
       'crest',
       2,
       { role: 'hook', surface: 'glossy' },
       plume([
-        [56, -346, 8.5],
-        [48, -380, 8],
-        [58, -404, 8],
+        [56, -346, 10],
+        [48, -380, 9.5],
+        [58, -404, 9.5],
       ]),
       plume([
-        [66, -350, 9],
-        [84, -392, 8.5],
-        [130, -410, 8.5],
-        [166, -390, 8.5],
-        [176, -362, 8],
+        [66, -350, 10.5],
+        [84, -392, 10],
+        [124, -412, 10],
+        [154, -392, 9.5],
+        [160, -366, 9.5],
       ]),
-      ...lure(178, -338, 32),
+      ...lure(162, -342, 32),
       ...lure(62, -412, 24),
     ),
     px(
@@ -184,7 +184,7 @@ const tinselstilt = form({
       el('base', -20, -184, 86, 52, -14),
       mk(el('extra', -40, -220, 74, 24, -14)),
     ),
-    pc('legs', 'legFN', 4, ...leg([-12, -152], [-34, -86], [-12, -14], 10.5, 46, 18)),
+    pc('legs', 'legFN', 4, ...leg([-12, -152], [-34, -86], [-12, -14], 10.5, 46, 19)),
     pc('wing', 'wingN', 5, ...wing(16, -202, 116, 30, 168, 194)),
     px(
       'head',
