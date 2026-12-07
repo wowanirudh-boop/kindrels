@@ -39,7 +39,7 @@ const isAttack = (m: MoveDef | undefined): m is MoveDef =>
 
 export interface CoverageIssue {
   formId: string;
-  kind: 'noAttack' | 'noStab' | 'oneAttackType' | 'lateFirstAttack';
+  kind: 'noAttack' | 'noStab' | 'oneAttackType' | 'lateFirstAttack' | 'offStatStab';
   detail: string;
 }
 
@@ -62,6 +62,16 @@ export function coverageIssues(forms: readonly FormDef[] = CATALOG_FORMS): Cover
         formId: f.id,
         kind: 'noStab',
         detail: `level ${level}: ${attacks.map((m) => m.id).join(', ')}`,
+      });
+    // Its own-type attacks all use its weaker attacking stat (the other one at least 20% higher).
+    const stab = attacks.filter((m) => f.types.includes(m.type));
+    const strong =
+      f.base.atk >= f.base.spa * 1.2 ? 'physical' : f.base.spa >= f.base.atk * 1.2 ? 'special' : null;
+    if (strong && stab.length > 0 && stab.every((m) => m.category !== strong))
+      out.push({
+        formId: f.id,
+        kind: 'offStatStab',
+        detail: `${strong} (atk ${f.base.atk}, spa ${f.base.spa}): ${stab.map((m) => m.id).join(', ')}`,
       });
     const all = f.learnset.map((e) => CONTENT.moves.get(e.moveId)).filter(isAttack);
     const types = new Set<TypeId>(all.map((m) => m.type));

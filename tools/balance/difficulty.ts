@@ -50,7 +50,8 @@ export function hallPlacement(h: number, halls: number): { relPos: number; story
 
 /** Assumption: the player's ace sits at the hall's position, and at 900 for the championship. */
 export const PLAYER_CHAMPIONSHIP_POS = 900;
-export const PLAYER_TEAM_SIZE = 6;
+/** GDD §17: a party of eight, and up to eight in a championship. */
+export const PLAYER_TEAM_SIZE = 8;
 /** Assumption: High Council, champion and rival field six. */
 export const STAFF_TEAM_SIZE = 6;
 /** Assumption: the rival meets the player at the champion's band position. */

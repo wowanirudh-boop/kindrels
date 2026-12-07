@@ -314,6 +314,13 @@ export function callUsage(
 // ---- 4. combos ------------------------------------------------------------------------------
 
 const RECIPES = [...CONTENT.combos.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+/** Recipes whose two components are both attacks: the only ones two allies can aim at one foe. */
+export const ATTACK_PAIRS = RECIPES.filter((r) =>
+  r.components.every((id) => {
+    const m = CONTENT.moves.get(id);
+    return m !== undefined && m.category !== 'status';
+  }),
+);
 
 /** Two catalog combos per Kindrel; their four moves become its moves (the most combo-heavy loadout). */
 export function giveCombos(roster: BattleKindrel[], rng: Rng, tier: 1 | 3 = 1): BattleKindrel[] {
@@ -330,23 +337,20 @@ export function giveCombos(roster: BattleKindrel[], rng: Rng, tier: 1 | 3 = 1): 
 }
 
 /** Partners split two catalog recipes between them (see `coordinateArm`). */
-export function splitRecipes(roster: BattleKindrel[], rng: Rng): BattleKindrel[] {
+export function splitRecipes(roster: BattleKindrel[], rng: Rng, attackPairsOnly = false): BattleKindrel[] {
+  const pool = attackPairsOnly ? ATTACK_PAIRS : RECIPES;
   const out = roster.map((k) => ({ ...k, combos: [] as PlayerCombo[] }));
   for (let i = 0; i + 1 < out.length; i += 2) {
     const picks: (typeof RECIPES)[number][] = [];
     while (picks.length < 2) {
-      const r = rng.pick(RECIPES);
+      const r = rng.pick(pool);
       const ids = new Set([...picks.flatMap((x) => x.components), ...r.components]);
       if (ids.size === (picks.length + 1) * 2) picks.push(r);
     }
     for (const [half, k] of [out[i], out[i + 1]].entries()) {
       if (!k) continue;
       const parts = picks.map((r) => r.components[half] as MoveId);
-      const own = k.moves
-        .map((m) => m.moveId)
-        .filter((id) => !parts.includes(id))
-        .slice(0, 2);
-      k.moves = [...parts, ...own].map((moveId) => ({ moveId }));
+      k.moves = parts.map((moveId) => ({ moveId }));
     }
   }
   return out;
@@ -458,12 +462,14 @@ export interface CoopRun {
   tier: AiTier;
   /** The tested side calls Coordinate whenever both its Kindrels attack the same foe and it has the CP. */
   force: boolean;
+  /** Partners split only attack-and-attack recipes. */
+  attackPairsOnly: boolean;
   battles: number;
   /** The side allowed Coordinate. */
   tested: Tally;
   /** Coordinate Calls per side-turn of the tested side. */
   coordinateShare: number;
-  /** Cooperative combos (×1.2) and fallback (+15%) turns per battle. */
+  /** Cooperative combos (recipe completed, ×1.2) per battle. */
   coopCombos: number;
   errors: string[];
 }
@@ -473,10 +479,17 @@ export interface CoopRun {
  * call Coordinate, the other has every other Call. Measures how often the AI calls it, how many
  * cooperative combos land, and what it is worth.
  */
-export function coordinateArm(tier: AiTier, battles: number, seed: number, force = false): CoopRun {
+export function coordinateArm(
+  tier: AiTier,
+  battles: number,
+  seed: number,
+  force = false,
+  attackPairsOnly = false,
+): CoopRun {
   const out: CoopRun = {
     tier,
     force,
+    attackPairsOnly,
     battles: 0,
     tested: new Tally(),
     coordinateShare: 0,
@@ -489,7 +502,7 @@ export function coordinateArm(tier: AiTier, battles: number, seed: number, force
   let coords = 0;
   let coops = 0;
   for (let i = 0; i < battles; i++) {
-    const s = seedOf(seed, `coop:${tier}`, i);
+    const s = seedOf(seed, `coop:${tier}:${attackPairsOnly}`, i);
     const rng = createRng(s);
     const forms = randomForms(rng, EVOLVED_FORMS, 6);
     const spec = {
@@ -501,9 +514,9 @@ export function coordinateArm(tier: AiTier, battles: number, seed: number, force
       format: 'doubles' as const,
     };
     // Partners (roster 2i and 2i+1) split two recipes: one knows both first components, the
-    // other both second ones, next to their own two best moves. No owned combos: Coordinate
-    // matches catalog recipes by the moves alone.
-    const base = splitRecipes(catalogTeam(spec, 't'), rng.fork('combos'));
+    // other both second ones, and nothing else (catalog recipes are early moves the AI drops
+    // for stronger ones). No owned combos: Coordinate matches catalog recipes by the moves alone.
+    const base = splitRecipes(catalogTeam(spec, 't'), rng.fork('combos'), attackPairsOnly);
     const other: BattleKindrel[] = base.map((k) => ({ ...structuredClone(k), uid: `${k.uid}o` as never }));
     const side: SideId = i % 2 === 0 ? 0 : 1;
     const calls: [CallId[], CallId[]] = side === 0 ? [all, without] : [without, all];

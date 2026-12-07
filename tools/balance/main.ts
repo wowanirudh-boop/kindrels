@@ -113,6 +113,7 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
   const coop = tiers(scale.coop).flatMap(([t, n]) => [
     coordinateArm(t, n, seed),
     coordinateArm(t, n, seed, true),
+    coordinateArm(t, n, seed, true, true),
   ]);
   const curves = scale.curves.map((c) => {
     log(`curve ${c.persona} on ${c.difficulty}`);
@@ -351,7 +352,7 @@ export function renderReport(run: BalanceRun): string {
 
   s.push('## 4. Learnset coverage');
   const cov = coverageIssues();
-  const kinds = ['noAttack', 'noStab', 'oneAttackType', 'lateFirstAttack'] as const;
+  const kinds = ['noAttack', 'noStab', 'oneAttackType', 'lateFirstAttack', 'offStatStab'] as const;
   s.push(
     table(
       ['Problem', 'Forms', 'Examples'],
