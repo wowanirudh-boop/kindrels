@@ -35,10 +35,10 @@ export const TITLE: SongDef = {
   sections: {
     intro: {
       lead: bars(
-        'D5:3 F#5:3 A5:2 r:8',
-        'C5:3 E5:3 G5:2 r:8',
-        'B4:3 D5:3 G5:2 r:8',
-        'E4:2 A4:2 C#5:2 E5:2 A5:8',
+        'A4:3 E5:3 D5:2 r:8',
+        'G4:3 D5:3 C5:2 r:8',
+        'F#4:3 E5:3 D5:2 r:8',
+        'A4:2 B4:2 C#5:2 E5:2 G5:4 E5:4',
       ),
       stab: bars(hit(D), hit('C4+E4+G4'), hit('B3+D4+G4'), 'r:16'),
       pad: bars('D3+A3:16', 'C3+G3:16', 'G2+D3:16', 'A2+E3:16'),
@@ -47,11 +47,11 @@ export const TITLE: SongDef = {
     },
     a: {
       lead: bars(
-        'D5:3 A4:1 D5:2 F#5:2 A5:6 F#5:2',
-        'G5:2 F#5:2 E5:2 D5:2 F#5:8',
+        'A4:3 F#5:1 E5:4 D5:2 E5:2 B4:4',
+        'D5:3 B5:1 A5:4 F#5:4 G5:2 F#5:2',
         'G5:2 A5:2 B5:4 D6:4 B5:4',
         'A5:8 E5:4 C#5:4',
-        'D5:3 A4:1 D5:2 F#5:2 A5:6 D6:2',
+        'A4:3 F#5:1 E5:4 D5:2 E5:2 F#5:2 A5:2',
         'C#6:4 A5:2 F#5:2 C#6:4 E6:4',
         'D6:6 B5:2 G5:4 A5:4',
         'E6:4 C#6:4 A5:8',
@@ -128,8 +128,8 @@ export const TITLE: SongDef = {
   meta: {
     key: 'D major (intro passes through C major), 4/4',
     motif:
-      'A dotted D–A–D call that leaps up the triad to a held A, then falls by step G–F#–E–D: a horn call answered by a settling line.',
+      'A dotted leap of a major sixth (A4–F#5) that lands on the ninth, E, before stepping down; repeated a third higher over B minor (D5–B5 landing on A, the seventh). The intro calls are a fifth or seventh leap onto a ninth that resolves down a step.',
     originality:
-      'Composed from scratch for this game: a three-hit fanfare on I–bVII–IV–V for the intro, then a I–vi–IV–V loop whose B section climbs through ii, V, iii and vi before a IV–V–I cadence. The horn-call contour was written fresh and is not derived from any existing title theme or film score; it avoids the common rising "level-up" arpeggio cliché by answering its leap with a stepwise descent.',
+      'Composed from scratch for this game: a three-hit fanfare on I–bVII–IV–V for the intro, then a I–vi–IV–V loop whose B section climbs through ii, V, iii and vi before a IV–V–I cadence. The contour was written fresh and is not derived from any existing title theme or film score. After an integrator review flagged the rising tonic-triad horn call of the first draft as too stock, the intro calls and the main motif were rewritten: no phrase climbs a plain tonic arpeggio, and each call leaps a sixth or seventh in a dotted rhythm onto a non-chord tone (a ninth or a seventh) that then resolves by step.',
   },
 };

@@ -35,11 +35,11 @@ Chords are joined with `+`. Bars that are all rest are intro bars where only the
 
 116 bpm, D major (intro passes through C major), 4/4. Sections: intro (bars 1–4), a (bars 5–8).
 
-1. D5 e., F#5 e., A5 e, r h
-2. C5 e., E5 e., G5 e, r h
-3. B4 e., D5 e., G5 e, r h
-4. E4 e, A4 e, C#5 e, E5 e, A5 h
-5. D5 e., A4 s, D5 e, F#5 e, A5 q., F#5 e
-6. G5 e, F#5 e, E5 e, D5 e, F#5 h
+1. A4 e., E5 e., D5 e, r h
+2. G4 e., D5 e., C5 e, r h
+3. F#4 e., E5 e., D5 e, r h
+4. A4 e, B4 e, C#5 e, E5 e, G5 q, E5 q
+5. A4 e., F#5 s, E5 q, D5 e, E5 e, B4 q
+6. D5 e., B5 s, A5 q, F#5 q, G5 e, F#5 e
 7. G5 e, A5 e, B5 q, D6 q, B5 q
 8. A5 h, E5 q, C#5 q

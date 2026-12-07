@@ -161,8 +161,8 @@ This file is generated from the song data by `tests/sim/audio/register.test.ts`
 - Written by: track A1 (code-synthesised; composed in this repository, December 2026)
 - Tempo and meter: 116 bpm, 4×4 steps per bar; loop 33.1 s
 - Key: D major (intro passes through C major), 4/4
-- Motif: A dotted D–A–D call that leaps up the triad to a held A, then falls by step G–F#–E–D: a horn call answered by a settling line.
-- Originality: Composed from scratch for this game: a three-hit fanfare on I–bVII–IV–V for the intro, then a I–vi–IV–V loop whose B section climbs through ii, V, iii and vi before a IV–V–I cadence. The horn-call contour was written fresh and is not derived from any existing title theme or film score; it avoids the common rising "level-up" arpeggio cliché by answering its leap with a stepwise descent.
+- Motif: A dotted leap of a major sixth (A4–F#5) that lands on the ninth, E, before stepping down; repeated a third higher over B minor (D5–B5 landing on A, the seventh). The intro calls are a fifth or seventh leap onto a ninth that resolves down a step.
+- Originality: Composed from scratch for this game: a three-hit fanfare on I–bVII–IV–V for the intro, then a I–vi–IV–V loop whose B section climbs through ii, V, iii and vi before a IV–V–I cadence. The contour was written fresh and is not derived from any existing title theme or film score. After an integrator review flagged the rising tonic-triad horn call of the first draft as too stock, the intro calls and the main motif were rewritten: no phrase climbs a plain tonic arpeggio, and each call leaps a sixth or seventh in a dotted rhythm onto a non-chord tone (a ninth or a seventh) that then resolves by step.
 
 ### town-canopy: "Vines over the Sunken Steps"
 
