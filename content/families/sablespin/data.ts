@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sablespin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sablespin:
-    'A bunker spider with black-iron legs ribbed like rebar and a raised abdomen marked with a silver crescent; it grows a bevelled plated dome.',
+    'A bunker pseudoscorpion: a flat gunmetal teardrop body with no tail, eight short legs and two very long pincer arms held out in front; grown, it plates its rim with riveted shell and raises both pincers wide in a guard.',
   sabletrap:
-    'The abdomen hardens into a bevelled plated dome with a bigger crescent. Bunker guards learned to read the silver crescent in the dark as a warning, not a moon.',
+    'Big and plated: riveted rim plates scallop the body edge, and both pincers are raised high and opened wide in a guard (posture change). Bunker guards learned that two crimson points in the dark mean a Sabletrap with its pincers open; they walk the long way round.',
 };

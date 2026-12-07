@@ -788,9 +788,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mudlid:
-    'A trapdoor spider whose abdomen ends in a hard ridged disc that plugs its burrow; on the ruin terraces the disc is carved like a stone seal. It grows from a level little burrower, to a head-down digger that tips its abdomen up so the seal faces the sky like a lid, to a reared-up guardian with forelegs high and fangs bared.',
-  mudlatch:
-    'Head down at the burrow mouth raking with its fangs, legs braced wide, the abdomen tipped up high so the disc (now with a second carved square and glyph notches) faces the sky like a lid.',
+    'A trapdoor spider of the ruin terraces that closes its burrow with a round, carved sandstone lid hinged on silk. It grows from a little burrower standing on its own closed lid, to a digger head-down at the burrow mouth holding the lid open over its back, to a guardian reared up in a threat pose with the lid standing open behind it.',
+  mudlatch: 'Head down at the dark burrow mouth, fangs raking, legs braced wide.',
   mudvault:
-    'Rears up in a threat pose: the front body lifted high, the first two pairs of legs raised and spread, big chelicerae with bared fangs. Some sealed doors in the pyramid are not doors at all, and the old builders knew it.',
+    'Rears up in a threat pose over the burrow: the front body lifted high, thick hairy front legs reaching up and forward, big fangs bared. Some sealed doors in the pyramid are not doors at all, and the old builders knew it.',
 };

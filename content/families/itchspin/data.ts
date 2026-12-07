@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/itchspin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   itchspin:
-    'A terrace field spider that flicks irritant bristles from tufts on its striped abdomen; it grows into a tall orb weaver, or on the terraces into a fluffy jumping spider.',
+    'A terrace field mite: one round plush body with no waist, velvet red, with cream bristle tufts that puff an itching dust. It grows into a spider-mite matriarch sitting on top of the silk tent it spins over its brood, or on the terraces into a big velvet mite that rears up with its front legs raised.',
   itchweaver:
-    'A tall orb weaver: the abdomen stands high and is covered in bristle tufts, long arched legs, spinnerets trailing a silk thread. Terrace farmers wear long sleeves at harvest because Itchspin nest in the stubble.',
+    'A spider-mite matriarch: an oval red body with two dark side blotches sitting on top of a pale draped silk tent, its legs gripping the dome and red brood under the silk. Terrace farmers wear long sleeves at harvest because Itchspin nest in the stubble.',
   itchpounce:
-    'A compact jumping spider: two huge front eyes, hairy front legs raised to pounce and a fluffy bristle crest. Terrace farmers wear long sleeves at harvest because Itchspin nest in the stubble.',
+    'A big plush velvet mite rearing up on its rear legs, the front legs raised high to quest and a fluffy bristle crest on its back. Terrace farmers wear long sleeves at harvest because Itchspin nest in the stubble.',
 };

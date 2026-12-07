@@ -1,69 +1,43 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lf,
-  ln,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'lycespin';
-/** Heather magenta, dark plum legs, cream lace, dew aqua. */
-const palette = { base: '#B04A86', second: '#4E2147', accent: '#F6E7D8', extra: '#8FD6E8' };
-type XY = [number, number];
+/** Heather pink body, deep plum leg bands and lace core, cream lace, dew cyan. */
+const palette = { base: '#DC86B6', second: '#5C2452', accent: '#F8ECDD', extra: '#8FD8EA' };
+const r0 = (v: number) => Math.round(v);
 
-/** A spider leg: femur (magenta on the near side), tibia and tarsus in plum, a knee cap at each bend. */
-function leg(near: boolean, pts: XY[], r: number, knee: 'base' | 'second' = 'second'): Prim[] {
-  const out: Prim[] = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const a = pts[i] as XY;
-    const b = pts[i + 1] as XY;
-    const r0 = Math.max(6, r * (1 - 0.12 * i));
-    const seg = ca(near && i === 0 ? 'base' : 'second', a[0], a[1], b[0], b[1], r0, Math.max(6, r0 * 0.88));
-    out.push(i === 0 ? seg : sub(seg, 0.45));
-  }
-  const k = pts[1] as XY;
-  out.push(sub(ci(knee, k[0], k[1], r * 1.15), 0.45));
-  return out;
-}
+/** A long crab arm (leg pair I or II): pink with a plum band below the knee and a plum tip. */
+const arm = (pts: XY[], r: number) => aLeg('base', pts, r, { band: 'second', claw: 'second' });
+/** A short rear leg. */
+const stub = (pts: XY[], r: number, near: boolean) => aLeg('base', pts, r, near ? { band: 'second' } : {});
 
-/** A silk thread (a thin ribbon) through points. */
-const silk = (pts: XY[], r = 6) => tube(pts.map(([x, y]) => [x, y, r] as [number, number, number]));
+/** A silk thread through points, as a thin ribbon. */
+const silk = (pts: XY[], r = 5.2) =>
+  pa('accent', tube(pts.map(([x, y]) => [x, y, r] as [number, number, number])));
 
 /** Dew beads along a thread. */
 const dew = (pts: [number, number, number][]) => pts.map(([x, y, r]) => sub(ci('extra', x, y, r), 0.4));
 
-/** The lace folium: a cream leaf pattern with a magenta core and scalloped lace edges. */
+/**
+ * The lace folium on the wide flat abdomen: a cream leaf with a plum core and scalloped lace
+ * edges along both flanks.
+ */
 function lace(x0: number, y0: number, x1: number, y1: number, w: number): Prim[] {
-  const mx = (x0 + x1) / 2;
-  const my = (y0 + y1) / 2;
   const out: Prim[] = [
     mk(lf('accent', x0, y0, x1, y1, w, 0)),
     mk(
       lf(
-        'base',
-        x0 + (x1 - x0) * 0.14,
-        y0 + (y1 - y0) * 0.14,
-        x1 - (x1 - x0) * 0.12,
-        y1 - (y1 - y0) * 0.12,
-        w * 0.5,
+        'second',
+        x0 + (x1 - x0) * 0.16,
+        y0 + (y1 - y0) * 0.16,
+        x1 - (x1 - x0) * 0.14,
+        y1 - (y1 - y0) * 0.14,
+        w * 0.36,
         0,
       ),
     ),
-    mk(ci('accent', mx, my, w * 0.13)),
   ];
-  // Scalloped lace edge: small arcs along both flanks.
   const dx = (x1 - x0) / 5;
   const dy = (y1 - y0) / 5;
   const len = Math.hypot(dx, dy);
@@ -75,39 +49,15 @@ function lace(x0: number, y0: number, x1: number, y1: number, w: number): Prim[]
       const t = 1 - Math.abs(i - 2.5) / 2.5;
       const cx = x0 + dx * i + s * nx * (0.55 + 0.45 * t);
       const cy = y0 + dy * i + s * ny * (0.55 + 0.45 * t);
-      d += `M${Math.round(cx - dx * 0.4)} ${Math.round(cy - dy * 0.4)}Q${Math.round(cx + s * nx * 0.4)} ${Math.round(cy + s * ny * 0.4)} ${Math.round(cx + dx * 0.4)} ${Math.round(cy + dy * 0.4)}`;
+      d += `M${r0(cx - dx * 0.4)} ${r0(cy - dy * 0.4)}Q${r0(cx + s * nx * 0.4)} ${r0(cy + s * ny * 0.4)} ${r0(cx + dx * 0.4)} ${r0(cy + dy * 0.4)}`;
     }
-  out.push(lw(d, 0.6));
+  out.push(lw(d, 0.55));
   return out;
-}
-
-/** Cephalothorax with a carapace groove, two small side eyes and tiny fangs. */
-function head(x: number, y: number, rx: number, ry: number): Prim[] {
-  return [
-    el('base', x, y, rx, ry, -8),
-    lw(
-      `M${x - rx * 0.7} ${y - ry * 0.2}Q${x - rx * 0.1} ${y - ry * 0.75} ${x + rx * 0.35} ${y - ry * 0.85}`,
-      0.6,
-    ),
-    sub(ci('second', x + rx * 0.05, y - ry * 0.92, 6), 0.4),
-    sub(ci('second', x + rx * 0.4, y - ry * 1.0, 6), 0.4),
-    ...claws(
-      'accent',
-      [
-        [x + rx * 0.72, y + ry * 0.55],
-        [x + rx * 0.5, y + ry * 0.75],
-      ],
-      11,
-      100,
-      0.45,
-    ),
-  ];
 }
 
 const lycespin = form({
   id: 'lycespin',
   family,
-  batch: 'P08',
   plan: 'arachnid',
   cls: 's',
   palette,
@@ -117,167 +67,131 @@ const lycespin = form({
       'legsF',
       'legBF',
       1,
-      ...leg(
-        false,
+      ...arm(
         [
-          [40, -70],
-          [64, -120],
-          [84, -140],
-          [98, -152],
+          [36, -62],
+          [44, -124],
+          [74, -152],
+          [98, -150],
         ],
         6,
       ),
-      ...leg(
-        false,
+      ...arm(
         [
-          [30, -60],
-          [74, -112],
-          [102, -66],
-          [108, -5],
+          [32, -54],
+          [76, -76],
+          [108, -64],
+          [118, -40],
         ],
         6,
       ),
-      ...leg(
-        false,
+      ...stub(
         [
-          [16, -60],
-          [22, -114],
-          [0, -62],
-          [4, -5],
+          [4, -48],
+          [-20, -78],
+          [-30, -46],
+          [-30, -18],
         ],
-        6,
+        5.6,
+        false,
       ),
-      ...leg(
-        false,
+      ...stub(
         [
-          [0, -58],
-          [-62, -114],
-          [-96, -60],
-          [-102, -5],
+          [-2, -50],
+          [-50, -86],
+          [-80, -54],
+          [-88, -18],
         ],
-        6,
+        5.6,
+        false,
       ),
     ),
     px(
       'abdomen',
-      'body',
+      'tail1',
       2,
       { surface: 'glossy' },
-      el('base', -46, -94, 58, 54, -20),
-      lw('M-94 -66Q-104 -92 -90 -120', 0.6),
-      lw('M-102 -84Q-106 -108 -92 -130', 0.6),
-      ...lace(-96, -82, 0, -120, 44),
-      sub(el('second', -100, -70, 10, 8, -30), 0.45),
+      el('base', -38, -60, 54, 38, -6),
+      ...lace(-84, -56, 4, -66, 40),
     ),
     pc(
-      'legs',
-      'legBN',
+      'body',
+      'body',
       3,
-      ...leg(
-        true,
+      ...carapace('base', 30, -50, 28, 22, -6),
+      ...fangs('base', 'second', 50, -40, 0.8, 16),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      4,
+      ...stub(
         [
-          [0, -48],
-          [-50, -96],
-          [-82, -52],
-          [-88, -5],
+          [2, -40],
+          [-36, -86],
+          [-66, -48],
+          [-82, -5],
         ],
-        6.5,
+        6.4,
+        true,
       ),
-      ...leg(
-        true,
+      ...stub(
         [
-          [14, -50],
-          [2, -102],
-          [-18, -58],
-          [-22, -5],
+          [12, -38],
+          [-2, -80],
+          [-18, -42],
+          [-28, -5],
         ],
-        6.5,
-      ),
-      ...leg(
+        6.4,
         true,
-        [
-          [30, -52],
-          [62, -102],
-          [88, -62],
-          [94, -5],
-        ],
-        6.5,
       ),
     ),
     px(
-      'thread',
-      'armN',
-      4,
-      { surface: 'gel', role: 'hook' },
-      ...leg(
-        true,
+      'arms',
+      'legFN',
+      5,
+      { role: 'hook' },
+      ...arm(
         [
-          [44, -56],
-          [84, -80],
-          [106, -90],
-          [120, -98],
+          [40, -54],
+          [58, -112],
+          [94, -134],
+          [116, -124],
         ],
-        6.5,
+        7,
       ),
-      pa(
-        'accent',
-        silk([
-          [98, -152],
-          [118, -146],
-          [130, -124],
-          [120, -98],
-        ]),
+      ...arm(
+        [
+          [36, -42],
+          [78, -62],
+          [108, -40],
+          [116, -14],
+        ],
+        7,
       ),
-      ...dew([
-        [114, -148, 8.5],
-        [129, -128, 10.5],
-        [126, -106, 8.5],
-      ]),
     ),
-    px('head', 'head', 5, { surface: 'glossy' }, ...head(28, -58, 36, 27), ln('M50 -40Q57 -35 64 -41')),
   ],
   eyes: {
     style: 'round',
     at: [
-      [32, -66],
-      [54, -63],
+      [34, -60],
+      [50, -58],
     ],
-    size: 26,
+    size: 20,
     iris: 'second',
   },
-  head: [30, -60],
-  mouth: [58, -38],
-  center: [-26, -80],
+  head: [36, -56],
+  mouth: [54, -24],
+  center: [-6, -70],
+  dx: -12,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a dew-beaded silk thread held up between the forelegs',
-  k: 0.94,
-  dx: -14,
+  hook: 'two pairs of long pink crab arms held wide open in ambush over a wide lace-backed abdomen',
 });
-
-/** A small orb web: radial spokes and two rings of silk, in one ribbon path. */
-function web(cx: number, cy: number, r: number, n = 6): string {
-  const at = (a: number, rr: number): XY => [
-    Math.round(cx + Math.cos(a) * rr),
-    Math.round(cy + Math.sin(a) * rr),
-  ];
-  let d = '';
-  for (let i = 0; i < n; i++) {
-    const a = (i * 2 * Math.PI) / n + 0.2;
-    d += silk([[cx, cy], at(a, r)]);
-  }
-  for (const rr of [r]) {
-    const ring: XY[] = [];
-    for (let i = 0; i <= n; i++) ring.push(at((i * 2 * Math.PI) / n + 0.2, rr));
-    for (let i = 0; i < n; i++) d += silk([ring[i] as XY, ring[i + 1] as XY]);
-  }
-  return d;
-}
 
 const lyceweaver = form({
   id: 'lyceweaver',
   family,
-  batch: 'P08',
   plan: 'arachnid',
   cls: 'm',
   palette,
@@ -287,142 +201,146 @@ const lyceweaver = form({
       'legsF',
       'legBF',
       1,
-      ...leg(
-        false,
+      ...arm(
         [
-          [40, -112],
-          [48, -160],
-          [58, -184],
-          [66, -194],
+          [24, -96],
+          [22, -158],
+          [48, -200],
+          [76, -206],
         ],
-        6.5,
+        6.4,
       ),
-      ...leg(
-        false,
+      ...arm(
         [
-          [32, -102],
-          [78, -160],
-          [108, -92],
-          [114, -5],
+          [30, -86],
+          [70, -108],
+          [102, -108],
+          [116, -90],
         ],
-        6.5,
+        6.4,
       ),
-      ...leg(
-        false,
+      ...stub(
         [
-          [18, -100],
-          [24, -162],
-          [-2, -92],
-          [2, -5],
+          [-2, -66],
+          [-30, -84],
+          [-44, -46],
+          [-44, -18],
         ],
-        6.5,
+        5.8,
+        false,
       ),
-      ...leg(
-        false,
+      ...stub(
         [
-          [0, -98],
-          [-62, -160],
-          [-94, -84],
-          [-100, -5],
+          [-8, -64],
+          [-60, -92],
+          [-88, -56],
+          [-94, -18],
         ],
-        6.5,
+        5.8,
+        false,
       ),
     ),
     px(
       'abdomen',
-      'body',
+      'tail1',
       2,
       { surface: 'glossy' },
-      el('base', -48, -150, 62, 54, -32),
-      lw('M-90 -112Q-102 -136 -98 -166', 0.6),
-      lw('M-98 -128Q-102 -152 -92 -180', 0.6),
-      ...lace(-92, -118, -10, -194, 48),
-      sub(el('second', -90, -110, 10, 8, -50), 0.45),
+      el('base', -40, -76, 52, 38, 16),
+      ...lace(-84, -62, -2, -88, 40),
     ),
     pc(
-      'legs',
-      'legBN',
+      'body',
+      'body',
       3,
-      ...leg(
-        true,
+      ...carapace('base', 18, -96, 28, 24, -40),
+      ...fangs('base', 'second', 40, -96, 0.8, 16),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      4,
+      ...stub(
         [
-          [0, -90],
-          [-56, -144],
-          [-84, -78],
-          [-90, -5],
+          [-4, -56],
+          [-42, -96],
+          [-72, -56],
+          [-84, -5],
         ],
-        7,
-        'base',
+        6.8,
+        true,
       ),
-      ...leg(
-        true,
+      ...stub(
         [
-          [14, -92],
-          [4, -150],
-          [-24, -88],
-          [-28, -5],
+          [6, -58],
+          [-6, -96],
+          [-18, -48],
+          [-18, -5],
         ],
-        7,
-        'base',
-      ),
-      ...leg(
+        6.8,
         true,
-        [
-          [30, -92],
-          [68, -148],
-          [94, -88],
-          [100, -5],
-        ],
-        7,
-        'base',
       ),
     ),
     px(
-      'web',
-      'armN',
-      4,
-      { surface: 'gel', role: 'hook' },
-      pa('accent', web(100, -176, 54)),
-      ...dew([
-        [100, -176, 11],
-        [140, -194, 8],
-        [64, -164, 8],
-        [124, -132, 9],
+      'thread',
+      'crest',
+      5,
+      { surface: 'gel', role: 'feature' },
+      silk([
+        [92, -214],
+        [112, -176],
+        [118, -136],
+        [124, -100],
       ]),
-      ...leg(
-        true,
+      ...dew([
+        [108, -186, 9],
+        [116, -150, 10],
+        [122, -116, 8.5],
+      ]),
+    ),
+    px(
+      'arms',
+      'legFN',
+      6,
+      { role: 'hook' },
+      ...arm(
         [
-          [46, -100],
-          [84, -122],
-          [110, -136],
-          [122, -150],
+          [30, -106],
+          [34, -168],
+          [64, -210],
+          [92, -214],
         ],
-        7,
-        'base',
+        7.2,
+      ),
+      ...arm(
+        [
+          [36, -94],
+          [78, -118],
+          [110, -116],
+          [124, -100],
+        ],
+        7.2,
       ),
     ),
-    px('head', 'head', 5, { surface: 'glossy' }, ...head(28, -98, 40, 30), ln('M52 -78Q60 -72 68 -78')),
   ],
   eyes: {
     style: 'round',
     at: [
-      [34, -108],
-      [58, -104],
+      [26, -112],
+      [38, -102],
     ],
-    size: 27,
+    size: 20,
     iris: 'second',
   },
-  head: [30, -100],
-  mouth: [62, -76],
-  center: [-26, -120],
+  head: [24, -104],
+  mouth: [44, -78],
+  center: [-10, -100],
+  dx: -9,
   motion: motion('sway', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a small dew-beaded orb web held out in the forelegs like a fan',
-  k: 0.86,
-  dx: -16,
+  hook: 'reared up with both long crab-arm pairs spread wide open, a dew-beaded silk thread strung between them',
 });
 
 export default {
-  provenance: provenance('content/families/lycespin/brief.ts', 'P08', 1),
+  provenance: provenance('content/families/lycespin/brief.ts', 'T23c', 2),
   arts: [lycespin, lyceweaver],
 } satisfies FormArtModule;

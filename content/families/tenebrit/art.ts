@@ -1,339 +1,153 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lw,
-  mk,
-  motion,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import { aLeg, type XY } from '../../art/plans/arachnid';
+import { ca, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'tenebrit';
-const batch = 'P14';
-/** Velvet plum, pale rose cream fangs, magenta poison chevrons, soot black. */
+/** Plum-black soot body, pale rose leg bands, magenta chevrons, soot-black far legs. */
 const palette = { base: '#5A2850', second: '#E9C8DC', accent: '#E0407A', extra: '#1E1420' };
-const fur = { surface: 'fur' } as const;
-type XY = [number, number];
-const r = Math.round;
 
 /**
- * An arching spider leg through hip, knee, ankle(s) and tip: tapering capsules, each later segment
- * a sub-part so the joints show seams; near legs get a short hair off each of the first two
- * segments.
+ * A harvestman's body: one fused oval (no waist), an eye turret on top, short palps and fangs at
+ * the front, magenta chevrons along the back.
  */
-function leg(fill: 'base' | 'extra', pts: XY[], r0: number, hair: boolean) {
-  const out = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [ax, ay] = pts[i] as XY;
-    const [bx, by] = pts[i + 1] as XY;
-    const ra = Math.max(5.8, r0 - i * 0.6);
-    const seg = ca(fill, ax, ay, bx, by, ra, Math.max(5.8, ra - 0.6));
-    out.push(i === 0 ? seg : sub(seg, 0.45));
-    if (hair && i < 2) {
-      const mx = (ax + bx) / 2;
-      const my = (ay + by) / 2;
-      const l = Math.hypot(bx - ax, by - ay) || 1;
-      const nx = (by - ay) / l;
-      const ny = -(bx - ax) / l;
-      const s = ny < 0 ? 1 : -1;
-      out.push(
-        lw(
-          `M${r(mx + s * nx * ra)} ${r(my + s * ny * ra)}L${r(mx + s * nx * (ra + 9) - 3)} ${r(my + s * ny * (ra + 9))}`,
-          0.6,
-        ),
-      );
-    }
-  }
-  return out;
-}
-const legs = (fill: 'base' | 'extra', list: XY[][], r0: number, hair: boolean) =>
-  list.flatMap((p) => leg(fill, p, r0, hair));
-
-/** A magenta chevron pointing forward-down, centred at (x, y). */
-const chevron = (x: number, y: number, w: number, h: number) =>
-  mk(
-    po(
-      'accent',
-      x - w,
-      y - h,
-      x,
-      y - h * 0.2,
-      x + w * 0.2,
-      y + h,
-      x - w * 0.2,
-      y + h * 0.3,
-      x - w * 1.1,
-      y - h * 0.2,
-    ),
-  );
-
-/** The front body: cephalothorax, chelicerae with fangs, pedipalps and a row of small eyes. */
-const front = (x: number, y: number, s: number) => {
-  const X = (u: number) => x + u * s;
-  const Y = (v: number) => y + v * s;
-  return [
-    ca('base', X(30), Y(2), X(40), Y(30), 9 * s, 7 * s),
-    el('base', x, y, 40 * s, 30 * s, -6),
-    sub(ca('base', X(24), Y(10), X(30), Y(40), 11 * s, 9 * s), 0.5),
-    sub(ca('base', X(36), Y(6), X(44), Y(36), 11 * s, 9 * s), 0.5),
-    ...claws(
-      'second',
-      [
-        [X(28), Y(42)],
-        [X(42), Y(38)],
-      ],
-      14 * s,
-      110,
-      -0.35,
-    ),
-    sub(ci('extra', X(-6), Y(-20), 6 * s), 0.4),
-    sub(ci('extra', X(8), Y(-25), 6 * s), 0.4),
-    sub(ci('extra', X(22), Y(-24), 6 * s), 0.4),
+function pill(x: number, y: number, rx: number, ry: number, tilt: number): Prim[] {
+  const t = (tilt * Math.PI) / 180;
+  const P = (u: number, v: number): XY => [
+    Math.round(x + u * Math.cos(t) - v * Math.sin(t)),
+    Math.round(y + u * Math.sin(t) + v * Math.cos(t)),
   ];
-};
+  const [tx, ty] = P(rx * 0.35, -ry * 0.95);
+  const [fx, fy] = P(rx * 0.92, ry * 0.3);
+  return [
+    el('base', x, y, rx, ry, tilt),
+    sub(el('base', tx, ty, 11, 9, tilt), 0.5),
+    lw(
+      `M${P(-rx * 0.8, 0).join(' ')}Q${P(-rx * 0.2, ry * 0.5).join(' ')} ${P(rx * 0.6, ry * 0.2).join(' ')}`,
+      0.5,
+    ),
+    sub(ca('base', fx, fy, fx + 14, fy + 14, 7, 6), 0.5),
+    ...claws('second', [[fx + 14, fy + 18]], 11, 120, 0.4),
+  ];
+}
 
-/** Fuzz on the abdomen: two soft hair tufts as sub-parts. */
-const fuzz = (x: number, y: number, s: number) => [
-  sub(tuft('base', [x, y], [x - 10 * s, y - 20 * s], 3, 30 * s), 0.45),
-  sub(tuft('base', [x - 34 * s, y + 24 * s], [x - 54 * s, y + 16 * s], 3, 24 * s), 0.45),
-];
+/** Chevrons: one marking on the back, magenta. */
+const CHEV = { kind: 'stripes', fill: 'accent', n: 3, size: 0.24, angle: 70 } as const;
+
+/**
+ * Harvestman legs on a ground ellipse: each leg leaves the body at angle `deg` (0 = forward, 90 =
+ * towards the viewer), climbs to a high knee and drops to a foot on the ellipse (cx, cy, rx, ry),
+ * so near feet sit low and far feet high and the eight legs never stand as parallel columns.
+ * Legs stay at the 10-unit minimum thickness: the small body is the mass.
+ */
+function fan(
+  body: XY,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  band?: PaletteSlot,
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [Math.round(cx + rx * Math.cos(a)), Math.round(cy + ry * Math.sin(a))];
+    const h: XY = [Math.round(body[0] + 12 * Math.cos(a)), Math.round(body[1] + 8 + 5 * Math.sin(a))];
+    const k: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.4), Math.round(Math.min(h[1], f[1]) - lift)];
+    const n: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.82), Math.round(k[1] + (f[1] - k[1]) * 0.45)];
+    return aLeg('base', [h, k, n, f], 5.2, band ? { band } : {});
+  });
+}
 
 const tenebrit = form({
   id: 'tenebrit',
   family,
-  batch,
   plan: 'arachnid',
   cls: 's',
+  surface: 'chitin',
   palette,
-  surface: 'fur',
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legs(
-        'extra',
-        [
-          [
-            [30, -74],
-            [26, -150],
-            [60, -6],
-          ],
-          [
-            [18, -72],
-            [-26, -150],
-            [-70, -6],
-          ],
-        ],
-        6,
-        false,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      2,
-      { ...fur, role: 'hook', belly: { fill: 'second', depth: 0.22 } },
-      el('base', -46, -88, 54, 44, -20),
-      chevron(-26, -110, 28, 18),
-      chevron(-54, -88, 30, 19),
-      chevron(-80, -66, 22, 15),
-      sub(el('base', -96, -60, 13, 10, -30), 0.5),
-      ...fuzz(-58, -126, 1),
-    ),
-    pc(
-      'legs',
-      'legBN',
-      3,
-      ...legs(
-        'base',
-        [
-          [
-            [46, -64],
-            [80, -134],
-            [110, -50],
-            [118, -6],
-          ],
-          [
-            [38, -66],
-            [52, -148],
-            [80, -50],
-            [88, -6],
-          ],
-          [
-            [16, -64],
-            [-8, -148],
-            [-40, -50],
-            [-50, -6],
-          ],
-          [
-            [8, -60],
-            [-46, -132],
-            [-90, -46],
-            [-104, -6],
-          ],
-        ],
-        6.4,
-        true,
-      ),
-    ),
-    px('head', 'head', 4, fur, ...front(28, -60, 1.05)),
+    pc('legsF', 'legBF', 1, ...fan([0, -112], [0, -46, 114, 40], [-22, -64, -116, -158], 84)),
+    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -112, 40, 29, -4)),
+    pc('legsN', 'legBN', 4, ...fan([0, -112], [0, -46, 116, 41], [166, 126, 54, 14], 76, 'second')),
   ],
   eyes: {
-    style: 'round',
+    style: 'bead',
     at: [
-      [30, -70],
-      [52, -68],
+      [8, -142],
+      [20, -141],
     ],
-    size: 28,
-    iris: 'accent',
+    size: 19,
   },
-  head: [32, -62],
-  mouth: [60, -26],
-  center: [-20, -78],
-  k: 0.98,
-  dy: 1,
-  motion: motion('breathe', 'pounce', 0.55, 0.025),
-  anatomy: ['legs', 'jaws', 'stinger'],
-  hook: 'a raised, fuzzy velvet abdomen with three magenta warning chevrons',
+  head: [14, -132],
+  mouth: [44, -96],
+  center: [0, -112],
+  dy: 8,
+  motion: motion('breathe', 'pounce', 0.55, 0.035),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a plum pill body with magenta chevrons, slung high between eight very long, thin bent legs',
 });
 
+/* Tenebrach: a much bigger body bobbed down almost to the ground, knees towering above it, the long second legs raised as feelers. */
 const tenebrach = form({
   id: 'tenebrach',
   family,
-  batch,
   plan: 'arachnid',
   cls: 'l',
+  surface: 'chitin',
   palette,
-  surface: 'fur',
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...legs(
-        'extra',
+      ...fan([0, -62], [0, -40, 112, 34], [-20, -118, -160], 132),
+      ...aLeg(
+        'base',
         [
-          [
-            [52, -104],
-            [86, -170],
-            [112, -60],
-            [116, -6],
-          ],
-          [
-            [42, -104],
-            [52, -182],
-            [84, -60],
-            [90, -6],
-          ],
-          [
-            [28, -102],
-            [-28, -178],
-            [-76, -6],
-          ],
+          [10, -70],
+          [40, -150],
+          [84, -196],
+          [112, -186],
         ],
-        6.4,
-        false,
+        5.2,
       ),
     ),
+    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -62, 56, 38, -6)),
     pc(
-      'legsR',
+      'legsN',
       'legBN',
-      2,
-      ...legs(
-        'base',
-        [
-          [
-            [30, -96],
-            [-6, -190],
-            [-44, -70],
-            [-56, -6],
-          ],
-          [
-            [20, -94],
-            [-60, -176],
-            [-98, -62],
-            [-110, -6],
-          ],
-        ],
-        7,
-        true,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, role: 'hook', belly: { fill: 'second', depth: 0.22 } },
-      el('base', -50, -132, 64, 52, -26),
-      chevron(-22, -162, 32, 20),
-      chevron(-56, -134, 36, 22),
-      chevron(-88, -104, 26, 17),
-      sub(el('base', -108, -92, 15, 12, -34), 0.5),
-      ...fuzz(-62, -176, 1.2),
-    ),
-    px(
-      'legs',
-      'legFN',
       4,
-      { role: 'feature' },
-      ...legs(
+      ...fan([0, -62], [0, -40, 114, 36], [164, 124, 16], 138, 'second'),
+      ...aLeg(
         'base',
         [
-          [
-            [66, -104],
-            [104, -168],
-            [124, -214],
-          ],
-          [
-            [56, -110],
-            [70, -198],
-            [100, -236],
-          ],
+          [20, -70],
+          [34, -156],
+          [66, -204],
+          [100, -212],
         ],
-        7.4,
-        true,
-      ),
-      ...claws(
-        'extra',
-        [
-          [124, -216],
-          [100, -238],
-        ],
-        12,
-        -60,
-        0.3,
+        5.2,
+        { band: 'second' },
       ),
     ),
-    px('head', 'head', 5, fur, ...front(40, -90, 1.3)),
   ],
   eyes: {
-    style: 'round',
+    style: 'bead',
     at: [
-      [42, -102],
-      [72, -100],
+      [14, -102],
+      [28, -100],
     ],
-    size: 34,
-    iris: 'accent',
+    size: 21,
   },
-  head: [44, -92],
-  mouth: [86, -40],
-  center: [-20, -112],
-  k: 0.88,
-  motion: motion('breathe', 'pounce', 0.45, 0.025),
-  anatomy: ['legs', 'jaws', 'stinger'],
-  hook: 'a big raised fuzzy abdomen with magenta chevrons, behind forelegs reared up in a threat pose',
+  head: [22, -92],
+  mouth: [62, -48],
+  center: [0, -70],
+  dy: 3,
+  motion: motion('breathe', 'pounce', 0.45, 0.04),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a big chevroned pill body bobbed low between towering knees, the long second legs raised as feelers',
 });
 
 export default {
-  provenance: provenance('content/families/tenebrit/brief.ts', batch, 1),
+  provenance: provenance('content/families/tenebrit/brief.ts', 'T23c', 2),
   arts: [tenebrit, tenebrach],
 } satisfies FormArtModule;
