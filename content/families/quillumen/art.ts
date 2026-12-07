@@ -5,7 +5,6 @@ import {
   claws,
   feathers,
   form,
-  lf,
   lw,
   motion,
   pa,
@@ -39,7 +38,18 @@ const leg = (hip: XY, heel: XY, foot: XY, near: boolean) => {
   ];
   if (near) {
     out.push(sub(ci('second', heel[0], heel[1], 8.2), 0.45));
-    out.push(...claws('extra', [[fx + 52, fy + 1], [fx + 34, fy + 5]], 13, 20, 0.3));
+    out.push(
+      ...claws(
+        'extra',
+        [
+          [fx + 52, fy + 1],
+          [fx + 34, fy + 5],
+        ],
+        13,
+        20,
+        0.3,
+      ),
+    );
     for (let i = 1; i <= 4; i++) {
       const t = i / 5;
       const x = heel[0] + (fx - heel[0]) * t;
