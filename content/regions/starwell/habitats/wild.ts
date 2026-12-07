@@ -85,6 +85,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('jaspling', 20, L.dunes), // dragon
       slot('gloamray', 15, L.dunes, { periods: ['evening', 'night'] }), // ghost
       slot('jawdash', 5, L.dunes, rare), // bug
+      slot('hauntmite', 25, L.dunes), // ghost/light
     ],
   },
   {
@@ -166,7 +167,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('gravebat', 30, L.tombs), // ghost
-      slot('hauntmite', 25, L.tombs), // ghost/light
       slot('cogwhorl', 20, L.tombs), // metal/psychic
       slot('gristkit', 15, L.tombs), // electric/normal
       slot('chasmole', 10, L.tombs), // psychic/dark
@@ -181,9 +181,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     method: 'dig',
     slots: [
       slot('jotquoll', 45, L.tombs), // astra/terra
-      slot('gritfluff', 25, L.tombs), // terra/normal
-      slot('hailcub', 20, L.tombs), // rock/astra
-      slot('jagscale', 10, L.tombs), // metal/rock
+      slot('cogwhorl', 30, L.tombs), // metal/psychic
+      slot('gristkit', 25, L.tombs), // electric/normal
     ],
   },
   // ---- Plains
@@ -313,6 +312,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gusherpup', 20, L.ember), // fire/water
       slot('rusefist', 15, L.ember), // astra/fighting
       slot('hearthorn', 5, L.ember, rare), // fire
+      slot('hailcub', 20, L.ember), // rock/astra
+      slot('lodestride', 6, L.ember, rare), // metal/astra
     ],
   },
   {
@@ -339,10 +340,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('gulpuff', 30, L.crater), // fire/poison
-      slot('rusefist', 25, L.crater), // astra/fighting
-      slot('hailcub', 20, L.crater), // rock/astra
       slot('zincoil', 20, L.crater), // bug/metal
-      slot('lodestride', 6, L.crater, rare), // metal/astra
     ],
   },
   {
@@ -353,10 +351,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('hailcub', 45, L.crater), // rock/astra
-      slot('jotquoll', 30, L.crater), // astra/terra
+      slot('gulpuff', 30, L.crater), // fire/poison
       slot('zincoil', 15, L.crater), // bug/metal
-      slot('lodestride', 5, L.crater, rare), // metal/astra
     ],
   },
   // ---- Cold
@@ -374,6 +370,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('icequill', 20, L.range), // poison/ice
       slot('jamkit', 15, L.range), // ice/terra
       slot('irnscute', 5, L.range, rare), // metal/dark
+      slot('lurewisp', 30, L.range), // grass/ghost
     ],
   },
   {
@@ -389,6 +386,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('fossipinch', 20, L.range), // rock
       slot('aerofuzz', 15, L.range), // bug/air
       slot('thrasaur', 5, L.range, rare), // dragon
+      slot('glimbush', 20, L.range), // astra/normal
+      slot('lodestride', 8, L.range, rare), // metal/astra
     ],
   },
   {
@@ -399,11 +398,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('lurewisp', 30, L.vault), // grass/ghost
-      slot('glimbush', 20, L.vault), // astra/normal
-      slot('leerpine', 20, L.vault), // normal/dark
       slot('nacrab', 15, L.vault), // water/rock
-      slot('irnscute', 6, L.vault, rare), // metal/dark
     ],
   },
   {
@@ -414,10 +409,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('fossipinch', 40, L.vault), // rock
-      slot('jamkit', 25, L.vault), // ice/terra
-      slot('jotquoll', 20, L.vault), // astra/terra
-      slot('lodestride', 8, L.vault, rare), // metal/astra
+      slot('nacrab', 15, L.vault), // water/rock
     ],
   },
 ];
