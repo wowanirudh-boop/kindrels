@@ -1,7 +1,9 @@
 # Overworld characters: review (track C1)
 
-All images were rendered from the code on `claude/C1`. The tiles in the world shots are still
-the placeholder tileset: E1's environment art was not on main when these were taken.
+All images were rendered from the code on `claude/C1`, with E1's environment art (claude/E1)
+merged in, so the world shots show the characters on E1's tiles. The 1× look sheets are the 2×
+renders downsampled, which is how the camera shows the 2× bake at zoom 1; their labels are
+only legible on the 2× sheets.
 
 ## Files
 
@@ -45,6 +47,8 @@ The 2× look sheets are quantised to 256 colours to stay under 1 MB; the world s
   yet.
 - **Profiles are narrow.** The side view is about 9 px wide at 1×. Characters with a
   backpack or cape read well; plain ones can look thin.
+- **The Stiltmoor boatwright stands on a market-stall row.** In the town shot the figure
+  overlaps E1's stall awning. This comes from the region data (its tile), not the renderer.
 - **Some small extras blur at 1×.** The badge, the glasses on darker skin, and the goggles on
   the forehead. They read at 2×.
 - **At zoom 1 the 2× bake is downsampled.** That makes it slightly soft. Zoom 2 and 3 (most

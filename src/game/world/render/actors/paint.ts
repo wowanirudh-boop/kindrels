@@ -10,7 +10,7 @@
  */
 import { outfitOf } from '../../../../../content/art/characters/parts';
 import type { CharacterLook, HeadwearId, OutfitDef } from '../../../../../content/art/characters/types';
-import { css, darken, INK, lighten } from './colour';
+import { css, darken, groundShadow, INK, lighten, volume } from '../paint/util';
 
 export const CELL_W = 32;
 export const CELL_H = 48;
@@ -114,6 +114,8 @@ const BODIES: Record<CharacterLook['body'], Body> = {
 const CX = 16;
 /** Fine interior lines (between pieces): ink at this alpha. */
 const LINE_ALPHA = 0.5;
+/** The outline under the figure, in world pixels (CONVENTIONS.md: 1.5–1.8 px for small parts). */
+export const OUTLINE_PX = 1.5;
 
 // ---- path helpers: each adds a subpath and returns its bounds --------------------------------
 
@@ -195,14 +197,10 @@ function piece(ctx: Ctx, colour: number, build: (c: Ctx) => Box | Box[], o: Piec
   ctx.fillStyle = css(o.far ? darken(colour, 0.14) : colour);
   ctx.fill();
   const k = o.shade ?? 1;
-  if (k > 0 && Number.isFinite(b[0])) {
-    const g = ctx.createLinearGradient(b[0], b[1], b[0] + (b[2] - b[0]) * 0.55, b[3]);
-    g.addColorStop(0, `rgba(255,255,255,${(0.22 * k).toFixed(3)})`);
-    g.addColorStop(0.45, 'rgba(255,255,255,0)');
-    g.addColorStop(1, css(INK, (o.far ? 0.34 : 0.24) * k));
-    ctx.fillStyle = g;
-    ctx.fill();
-  }
+  // The environment kit's volume overlay (planning/art-review/environment/CONVENTIONS.md),
+  // a little softer on these small pieces; far-side pieces darker.
+  if (k > 0 && Number.isFinite(b[0]))
+    volume(ctx, b[0], b[1], b[2] - b[0], b[3] - b[1], 0.8 * k, 0.32, o.far ? 0.5 : 0.38);
   if (o.line !== false) {
     ctx.strokeStyle = css(INK, LINE_ALPHA);
     ctx.stroke();
@@ -1334,22 +1332,11 @@ export function paintFrame(t: PaintTarget, look: CharacterLook, facing: Facing, 
   const out = t.ctx;
   out.save();
   out.setTransform(1, 0, 0, 1, 0, 0);
-  // Ground shadow.
+  // Ground shadow: the kit's soft ellipse, slightly right of centre (light from the upper left).
   const b = frame.body;
-  out.beginPath();
-  out.ellipse(
-    t.x + (CX + frame.ux * 0.5) * S,
-    t.y + (b.footY - 0.8) * S,
-    8.5 * S,
-    2.6 * S,
-    0,
-    0,
-    Math.PI * 2,
-  );
-  out.fillStyle = css(INK, 0.22);
-  out.fill();
-  // Outline: the ink silhouette at eight offsets of one world pixel.
-  const o = Math.max(1, Math.round(S));
+  groundShadow(out, t.x + (CX + 0.6 + frame.ux * 0.5) * S, t.y + (b.footY - 0.8) * S, 9.5 * S, 3 * S, 0.3);
+  // Outline: the ink silhouette at eight offsets of OUTLINE_PX.
+  const o = Math.max(1, Math.round(S * OUTLINE_PX));
   for (const [dx, dy] of [
     [-o, 0],
     [o, 0],

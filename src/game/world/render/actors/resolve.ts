@@ -26,7 +26,7 @@ import type {
   HairId,
   LookTemplate,
 } from '../../../../../content/art/characters/types';
-import { hashStr } from './colour';
+import { hashStr } from '../paint/util';
 
 /** What the resolver knows about a trainer standing in the world. */
 export interface TrainerInfo {

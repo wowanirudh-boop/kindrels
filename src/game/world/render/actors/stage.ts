@@ -12,9 +12,9 @@ import type { CharacterLook } from '../../../../../content/art/characters/types'
 import type { AreaId } from '../../../../contracts/ids';
 import type { CompiledArea, Direction } from '../../../../engine/world/format';
 import { actorDepth } from '../areaView';
+import { hashStr } from '../paint/util';
 import { TILE_PX } from '../tileset';
 import { ActorSprite } from './ActorSprite';
-import { hashStr } from './colour';
 import { isPerson, lookFor, type TrainerInfo } from './resolve';
 
 /** Main-thread time per frame spent baking the sheets of areas not yet entered (ms). */
