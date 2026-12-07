@@ -419,6 +419,7 @@ export function renderReport(run: BalanceRun): string {
       [
         'Tier',
         'Forced',
+        'Recipes',
         'Battles',
         'Tested side wins',
         'Coordinate per side-turn',
@@ -427,6 +428,7 @@ export function renderReport(run: BalanceRun): string {
       run.coop.map((c) => [
         c.tier,
         c.force ? 'yes' : 'no',
+        c.attackPairsOnly ? 'attack pairs' : 'all',
         c.battles,
         rateCell(c.tested),
         pct(c.coordinateShare, 1),
@@ -475,14 +477,12 @@ export function renderReport(run: BalanceRun): string {
   s.push(curveVerdicts(run.curves));
 
   s.push('## 8. Economy with simulated losses');
-  const normal = run.curves.find(
-    (c) => c.options.persona === 'strategist' && c.options.difficulty === 'normal',
+  s.push(
+    "T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 rival per region) replaced by the losses of a Normal curve above: a battle won with chance p costs 1/p − 1 losses (p floored at 20%), each paying that battle's prize. Income = field + halls + finds + championship prizes. Kit share is of income net of the simulated penalties (– when they exceed income).",
   );
-  if (normal) {
+  for (const normal of run.curves.filter((c) => c.options.difficulty === 'normal')) {
     const eco = economyCurve(normal);
-    s.push(
-      "T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 rival per region) replaced by the strategist-on-Normal losses above: a battle won with chance p costs 1/p − 1 losses (p floored at 20%), each paying that battle's prize. Income = field + halls + finds + championship prizes.",
-    );
+    s.push(`### ${normal.options.persona} player on normal`);
     s.push(
       table(
         [
