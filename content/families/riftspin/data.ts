@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/riftspin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,9 +743,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   riftspin:
-    'A quartz spider that spins conductive silk across the rifts between floating islands; quartz grows on its abdomen as a crystal cluster, and the largest weaves whole panels of glowing silk between its raised legs.',
+    'A hunched, knobby quartz spider of the floating islands that hunts without a web: it swings a single silk line tipped with a glowing sticky ball, a bolas. Grown, it hangs under a silk bridge strung between two crystal anchors, swinging two bolas, its abdomen split open like a geode.',
   riftweave:
-    'Stands tall on high-arched legs and raises its front pair with a zigzag strand of cyan silk between them.',
+    'Rears up on its back legs, abdomen tilted high with four quartz points, and raises one front leg to swing a white-blue silk line ending in a glowing cyan bolas.',
   riftloom:
-    'A broad loom spider: two raised leg pairs hold a fan of cyan silk like warp threads on a loom, and the abdomen becomes a geode with large crystals. Gondola engineers once followed Riftloom silk to find where to string the first cables across the rifts.',
+    'Hangs under a horizontal silk bridge strung between two quartz anchors, gripping it with its back legs and swinging two bolas. Gondola engineers once followed Riftloom bridge lines to find where to string the first cables across the rifts; the glowing bolas below them were the first signal lamps.',
 };

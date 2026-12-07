@@ -1,67 +1,94 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  jointLeg,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, type XY } from '../../art/plans/arachnid';
+import { ca, ci, claws, el, form, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'dartmite';
-/** Iridescent teal fur, dark teal far legs and bands, burnished steel plates, cream palps. */
+/** Iridescent green fur, dark teal bands and fangs, burnished steel plates and knee rings, cream palps. */
 const palette = { base: '#2FA37A', second: '#1E3B3A', accent: '#B9C6CF', extra: '#F1E7CC' };
 const fur = { surface: 'fur' } as const;
 const steel = { surface: 'metal' } as const;
-type XY = [number, number];
+const rd = Math.round;
 
-/**
- * A jumping-spider leg through hip, knee, tibia joint and foot (flat x, y pairs): the femur rises to a
- * high knee, then the leg bends down to a tarsal claw. Near legs get a steel knee cap and a hair tuft.
- */
-const leg = (fill: 'base' | 'second', r: number, near: boolean, ...n: number[]) => {
-  const pts: XY[] = [];
-  for (let i = 0; i < n.length; i += 2) pts.push([n[i] as number, n[i + 1] as number]);
-  const out = jointLeg(fill, pts, r, near ? { hook: 'second' } : {});
-  if (!near) return out;
-  const [h, k, j] = pts as [XY, XY, XY];
-  const m: XY = [Math.round((k[0] + j[0]) / 2), Math.round((k[1] + j[1]) / 2)];
-  if (r >= 9)
-    out.push(
-      sub(
-        tuft(fill, m, [Math.round(m[0] + (j[0] - h[0]) * 0.12), Math.round(m[1] - r * 1.4)], 3, r * 2),
-        0.45,
-      ),
-      sub(ci('accent', k[0], k[1], r + 2.5), 0.45),
-    );
-  return out;
+/** A local frame centred on (cx, cy), turned by `rot` degrees: P(u, v) gives the world point. */
+const frame = (cx: number, cy: number, rot: number) => {
+  const t = (rot * Math.PI) / 180;
+  const c = Math.cos(t);
+  const s = Math.sin(t);
+  return (u: number, v: number): XY => [rd(cx + u * c - v * s), rd(cy + u * s + v * c)];
 };
 
-/** A round rivet. */
-const rivet = (x: number, y: number) => sub(ci('second', x, y, 6.5), 0.4);
+/** Near leg: thick, fuzzy, a cream ring below the knee and a tarsal pad. */
+function nearLeg(pts: XY[], r: number): Prim[] {
+  const out = aLeg('base', pts, r, { claw: 'base' });
+  const [k, j] = [pts[1], pts[2]] as [XY, XY];
+  const at = (u: number): [number, number] => [rd(k[0] + (j[0] - k[0]) * u), rd(k[1] + (j[1] - k[1]) * u)];
+  const rr = Math.max(5.6, r * 0.88 + 0.8);
+  out.splice(2, 0, sub(ca('extra', ...at(0.14), ...at(0.3), rr, rr * 0.95), 0.45));
+  return out;
+}
+/** Far leg: shorter, behind, plain base (the renderer shades it). */
+const farLeg = (pts: XY[], r: number) => aLeg('base', pts, r);
 
-/** A bevelled steel plate (a closed path) with a seam and rivets. */
-const plate = (d: string, seam: string, ...xy: number[]) => [
-  pa('accent', d),
-  lw(seam, 0.6),
-  ...xy.filter((_, i) => i % 2 === 0).map((x, i) => rivet(x, xy[2 * i + 1] as number)),
+/**
+ * The boxy head-thorax of a jumping spider: high and square, the back rounded, the front cut flat
+ * as a face. Small dark side eyes along the upper flank. `a`, `b` are half width and half height.
+ */
+function headBox(cx: number, cy: number, a: number, b: number, rot: number): Prim[] {
+  const P = frame(cx, cy, rot);
+  const f = (u: number, v: number) => P(u, v).join(' ');
+  return [
+    pa(
+      'base',
+      `M${f(-a, 0)}C${f(-a, -b * 0.85)} ${f(-a * 0.55, -b)} ${f(0, -b)}C${f(a * 0.6, -b)} ${f(a, -b * 0.8)} ${f(a, -b * 0.3)}L${f(a, b * 0.45)}C${f(a, b)} ${f(a * 0.7, b)} ${f(a * 0.4, b)}L${f(-a * 0.55, b)}C${f(-a, b)} ${f(-a, b * 0.5)} ${f(-a, 0)}Z`,
+    ),
+    sub(ci('second', ...P(a * 0.18, -b * 0.42), 6), 0.4),
+    sub(ci('second', ...P(-a * 0.2, -b * 0.36), 5.5), 0.4),
+    lw(`M${f(-a * 0.8, b * 0.25)}Q${f(-a * 0.1, b * 0.55)} ${f(a * 0.45, b * 0.3)}`, 0.55),
+  ];
+}
+
+/**
+ * The riveted steel cap: a curved plate over the top of the head box, from the back to just above
+ * the eyes, with a seam and rivets. `t` is the plate's thickness.
+ */
+function capPlate(cx: number, cy: number, a: number, b: number, rot: number, t: number, n: number): Prim[] {
+  const P = frame(cx, cy, rot);
+  const f = (u: number, v: number) => P(u, v).join(' ');
+  const out: Prim[] = [
+    pa(
+      'accent',
+      `M${f(-a - 10, -b * 0.1)}C${f(-a - 10, -b - 18)} ${f(a * 0.5, -b - 20)} ${f(a + 4, -b * 0.66)}L${f(a - 6, -b * 0.42)}C${f(a * 0.45, -b + t)} ${f(-a + t, -b + t)} ${f(-a + t * 0.5, -b * 0.05)}Z`,
+    ),
+    lw(`M${f(-a * 0.1, -b)}L${f(-a * 0.14, -b + t - 2)}`, 0.6),
+  ];
+  const rv: [number, number][] = [
+    [-a * 0.8, -b * 0.7],
+    [a * 0.36, -b - 6],
+    [-a * 0.46, -b - 8],
+  ];
+  for (const [u, v] of rv.slice(0, n)) out.push(sub(ci('second', ...P(u, v + t * 0.35), 5.5), 0.4));
+  return out;
+}
+
+/** The face: dark chelicerae with fangs, and a cream fuzzy pedipalp held up in front. */
+function face(chel: XY, palp: [XY, XY, XY], r: number): Prim[] {
+  const [a, b, c] = palp;
+  return [
+    ca('second', chel[0], chel[1], chel[0] + 4, chel[1] + 20, r + 2, r),
+    ...claws('second', [[chel[0] + 4, chel[1] + 20]], 10, 120, 0.3),
+    ca('extra', a[0], a[1], b[0], b[1], r, r),
+    sub(ca('extra', b[0], b[1], c[0], c[1], r, r * 0.9), 0.45),
+    sub(tuft('extra', [c[0] - 2, c[1] - 6], [c[0] + 10, c[1] + 6], 3, r * 2.2), 0.45),
+  ];
+}
+
+/** A steel plate on the abdomen with one rivet. */
+const aPlate = (x: number, y: number, rx: number, ry: number, rot: number, rivet = true): Prim[] => [
+  sub(el('accent', x, y, rx, ry, rot), 0.5),
+  ...(rivet ? [sub(ci('second', x + 3, y - 1, 5.5), 0.4)] : []),
 ];
 
-/** Fuzzy pedipalp: two short segments ending in a cream tuft. */
-const palp = (a: XY, b: XY, c: XY, r: number) => [
-  ...jointLeg('extra', [a, b, c], r),
-  sub(tuft('extra', [c[0] - 2, c[1] - 4], [c[0] + 10, c[1] + 8], 3, r * 2.2), 0.45),
-];
-
+// Stage 1: a round fuzzy spiderling crouched low; the head box is most of it, eyes huge.
 const dartmite = form({
   id: 'dartmite',
   family,
@@ -69,90 +96,135 @@ const dartmite = form({
   cls: 's',
   palette,
   surface: 'fur',
+  batch: 'T23c',
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...leg('second', 8, false, 54, -58, 84, -114, 100, -70, 104, -7),
-      ...leg('second', 8, false, 20, -58, 2, -114, -18, -66, -24, -7),
-      ...leg('second', 8, false, -6, -58, -40, -120, -70, -70, -76, -7),
+      ...farLeg(
+        [
+          [58, -60],
+          [86, -92],
+          [100, -60],
+          [104, -24],
+        ],
+        7,
+      ),
+      ...farLeg(
+        [
+          [34, -62],
+          [44, -98],
+          [62, -66],
+          [68, -30],
+        ],
+        7,
+      ),
+      ...farLeg(
+        [
+          [8, -62],
+          [-6, -98],
+          [-28, -66],
+          [-34, -30],
+        ],
+        7,
+      ),
+      ...farLeg(
+        [
+          [-4, -62],
+          [-36, -102],
+          [-66, -66],
+          [-78, -26],
+        ],
+        7,
+      ),
     ),
     px(
       'abdomen',
       'tail1',
       2,
-      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.14, angle: 70 } },
-      el('base', -50, -60, 46, 40, -8),
-      sub(tuft('base', [-90, -56], [-108, -50], 3, 22), 0.45),
+      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.16, angle: 70 } },
+      el('base', -50, -68, 44, 38, -10),
+      sub(tuft('base', [-88, -64], [-104, -58], 3, 20), 0.45),
     ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      pa(
-        'base',
-        'M-8 -70C-12 -112 6 -134 40 -136C74 -138 96 -122 98 -96L98 -66C98 -50 88 -42 74 -42L8 -42C-4 -42 -8 -52 -8 -70Z',
-      ),
-      sub(ci('second', 30, -108, 6), 0.4),
-      sub(ci('second', 12, -102, 6), 0.4),
-    ),
-    px(
-      'plate',
-      'crest',
-      4,
-      { ...steel, role: 'hook' },
-      ...plate(
-        'M-6 -102C-2 -136 20 -152 48 -152C80 -152 102 -136 104 -110L90 -110C86 -126 72 -136 48 -136C26 -136 12 -124 8 -100Z',
-        'M30 -150L26 -136',
-        6,
-        -118,
-        48,
-        -144,
-        92,
-        -124,
-      ),
-    ),
+    px('body', 'body', 3, { ...fur, belly: { fill: 'second', depth: 0.2 } }, ...headBox(42, -92, 52, 46, 0)),
+    px('plate', 'crest', 4, { ...steel, role: 'hook' }, ...capPlate(42, -92, 52, 46, 0, 14, 3)),
     pc(
       'legs',
       'legBN',
       5,
-      ...leg('base', 9, true, -4, -50, -50, -126, -86, -66, -96, -7),
-      ...leg('base', 8, true, 12, -48, -10, -110, -34, -58, -40, -7),
-      ...leg('base', 8, true, 44, -46, 62, -104, 80, -56, 84, -7),
-      ...leg('base', 11, true, 64, -52, 104, -112, 118, -64, 116, -12),
+      ...nearLeg(
+        [
+          [-6, -52],
+          [-40, -98],
+          [-72, -50],
+          [-84, -6],
+        ],
+        8.5,
+      ),
+      ...nearLeg(
+        [
+          [14, -50],
+          [-2, -92],
+          [-28, -46],
+          [-36, -6],
+        ],
+        8.5,
+      ),
+      ...nearLeg(
+        [
+          [40, -50],
+          [52, -88],
+          [74, -46],
+          [80, -6],
+        ],
+        8.5,
+      ),
+      ...nearLeg(
+        [
+          [62, -52],
+          [84, -80],
+          [106, -44],
+          [112, -6],
+        ],
+        9.5,
+      ),
     ),
     px(
       'face',
       'head',
       6,
       fur,
-      ca('second', 80, -54, 84, -34, 10, 8),
-      ...claws('second', [[84, -34]], 10, 120, 0.3),
-      ...palp([86, -58], [106, -56], [108, -34], 8),
+      ...face(
+        [84, -60],
+        [
+          [92, -66],
+          [108, -58],
+          [112, -40],
+        ],
+        7.5,
+      ),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [60, -92],
-      [84, -90],
+      [70, -98],
+      [92, -94],
     ],
     size: 40,
     iris: 'second',
   },
-  head: [50, -80],
-  mouth: [84, -40],
-  center: [-20, -70],
+  head: [50, -92],
+  mouth: [90, -42],
+  center: [-10, -70],
   motion: motion('breathe', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'a riveted steel shield forming the top of the boxy head, above two huge front eyes',
-  batch: 'p03',
-  k: 0.92,
+  hook: 'a riveted steel cap over the top of the boxy head, above two huge front eyes',
   dx: -6,
 });
 
+// Stage 2: spring-loaded crouch, tilted forward; hind legs folded high, plates on the abdomen.
 const dartlunge = form({
   id: 'dartlunge',
   family,
@@ -160,127 +232,168 @@ const dartlunge = form({
   cls: 'm',
   palette,
   surface: 'fur',
+  batch: 'T23c',
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...leg('second', 9, false, 56, -56, 86, -118, 102, -74, 106, -7),
-      ...leg('second', 9, false, 22, -56, 4, -120, -20, -70, -28, -7),
-      ...leg('second', 9, false, -8, -56, -48, -126, -78, -76, -84, -7),
+      ...farLeg(
+        [
+          [62, -48],
+          [88, -74],
+          [104, -46],
+          [108, -20],
+        ],
+        7.5,
+      ),
+      ...farLeg(
+        [
+          [36, -56],
+          [52, -96],
+          [74, -60],
+          [80, -26],
+        ],
+        7.5,
+      ),
+      ...farLeg(
+        [
+          [4, -66],
+          [-12, -110],
+          [-30, -70],
+          [-34, -28],
+        ],
+        7.5,
+      ),
+      ...farLeg(
+        [
+          [-12, -74],
+          [-40, -150],
+          [-60, -100],
+          [-48, -24],
+        ],
+        7.5,
+      ),
     ),
     px(
       'abdomen',
       'tail1',
       2,
-      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.13, angle: 50 } },
-      el('base', -56, -62, 56, 40, -7),
-      sub(tuft('base', [-96, -56], [-104, -50], 3, 18), 0.45),
-      lw('M-80 -36Q-64 -28 -48 -30', 0.7),
+      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.15, angle: 50 } },
+      el('base', -54, -106, 48, 34, -24),
+      sub(tuft('base', [-92, -118], [-108, -128], 3, 20), 0.45),
     ),
     px(
       'aplates',
       'tail1',
       3,
       { ...steel, role: 'feature' },
-      ...[
-        [-92, -82, 36],
-        [-62, -98, 4],
-        [-30, -102, -14],
-      ].flatMap(([x, y, a]) => [
-        sub(el('accent', x as number, y as number, 22, 10, a as number), 0.5),
-        rivet((x as number) + 4, (y as number) - 2),
-      ]),
+      ...aPlate(-82, -126, 20, 10, -40, false),
+      ...aPlate(-52, -138, 20, 10, -18),
+      ...aPlate(-22, -132, 18, 10, 8, false),
     ),
-    px(
-      'body',
-      'body',
-      4,
-      { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      pa(
-        'base',
-        'M-8 -68C-12 -112 10 -136 46 -138C82 -140 102 -120 104 -92L104 -64C104 -48 94 -38 80 -38L8 -38C-4 -38 -8 -50 -8 -68Z',
-      ),
-      sub(ci('second', 36, -112, 6), 0.4),
-      sub(ci('second', 18, -106, 6), 0.4),
-      ln('M-2 -80Q8 -72 22 -72'),
-    ),
-    px(
-      'plate',
-      'crest',
-      5,
-      { ...steel, role: 'hook' },
-      ...plate(
-        'M-6 -104C-2 -140 22 -156 50 -156C84 -156 106 -138 108 -110L94 -110C90 -128 76 -140 50 -140C28 -140 14 -128 10 -102Z',
-        'M32 -154L28 -140',
-        8,
-        -122,
-        52,
-        -148,
-        96,
-        -126,
-      ),
-    ),
+    px('body', 'body', 4, { ...fur, belly: { fill: 'second', depth: 0.2 } }, ...headBox(42, -78, 54, 42, 14)),
+    px('plate', 'crest', 5, { ...steel, role: 'hook' }, ...capPlate(42, -78, 54, 42, 14, 14, 3)),
     pc(
       'legs',
       'legBN',
       6,
-      ...leg('base', 10, true, -6, -50, -54, -134, -86, -72, -92, -7),
-      ...leg('base', 8, true, 12, -46, -16, -114, -44, -62, -54, -7),
-      ...leg('base', 8, true, 46, -44, 68, -110, 90, -62, 96, -7),
-      ...leg('base', 12, true, 66, -50, 92, -140, 110, -128, 116, -104),
+      // The hind leg folded high, ready to spring: the knee far above the back, the foot tucked under.
+      ...nearLeg(
+        [
+          [-8, -66],
+          [-52, -168],
+          [-74, -96],
+          [-62, -6],
+        ],
+        9.5,
+      ),
+      ...nearLeg(
+        [
+          [10, -56],
+          [-10, -122],
+          [-30, -56],
+          [-28, -6],
+        ],
+        8.5,
+      ),
+      ...nearLeg(
+        [
+          [36, -42],
+          [52, -84],
+          [76, -42],
+          [86, -6],
+        ],
+        8.5,
+      ),
+      ...nearLeg(
+        [
+          [64, -34],
+          [92, -62],
+          [110, -34],
+          [112, -6],
+        ],
+        9.5,
+      ),
     ),
     px(
       'face',
       'head',
-      8,
+      7,
       fur,
-      ca('second', 86, -50, 90, -30, 10, 8),
-      ...claws('second', [[90, -30]], 10, 120, 0.3),
-      ...palp([92, -56], [110, -50], [112, -28], 8),
+      ...face(
+        [88, -40],
+        [
+          [94, -50],
+          [112, -40],
+          [114, -22],
+        ],
+        7.5,
+      ),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [66, -96],
-      [90, -94],
+      [76, -86],
+      [96, -78],
     ],
-    size: 44,
+    size: 42,
     iris: 'second',
   },
-  head: [54, -80],
-  mouth: [90, -38],
-  center: [-20, -80],
-  motion: motion('breathe', 'pounce', 0.6, 0.03),
+  head: [50, -78],
+  mouth: [94, -24],
+  center: [-20, -90],
+  motion: motion('breathe', 'pounce', 0.65, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'a riveted steel carapace band; the body coiled to spring, with riveted plates over the abdomen',
-  batch: 'p03',
-  k: 0.86,
-  dx: -6,
+  hook: 'a riveted steel cap over the forward-tilted head; steel plates over the raised abdomen',
+  dx: -2,
 });
 
-/** A chrome foreleg: thick plated segments with ring seams and a hooked claw at the tip. */
-const chromeLeg = (pts: XY[], r: number) => {
-  const out = jointLeg('accent', pts, r, { knees: true });
-  const [a, b, c] = pts as [XY, XY, XY];
-  for (const [p, q] of [
-    [a, b],
-    [b, c],
-  ] as [XY, XY][]) {
+/** A chrome foreleg raised in display: a furred femur, then plated segments with seam rings and a hooked claw. */
+function chromeLeg(pts: XY[], r: number): Prim[] {
+  // The femur stays furred; the plating starts at the knee.
+  const out = [
+    ...aLeg('base', pts.slice(0, 2), r),
+    ...aLeg('accent', pts.slice(1), r * 0.82).map((p) => sub(p, 0.45)),
+  ];
+  for (let i = 1; i + 1 < pts.length; i++) {
+    const p = pts[i] as XY;
+    const q = pts[i + 1] as XY;
     const mx = (p[0] + q[0]) / 2;
     const my = (p[1] + q[1]) / 2;
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const nx = (-(q[1] - p[1]) / l) * r;
-    const ny = ((q[0] - p[0]) / l) * r;
-    out.push(
-      lw(`M${Math.round(mx + nx)} ${Math.round(my + ny)}L${Math.round(mx - nx)} ${Math.round(my - ny)}`, 0.7),
-    );
+    const rr = r * (1 - (0.36 * (i + 0.5)) / (pts.length - 1));
+    const nx = (-(q[1] - p[1]) / l) * rr;
+    const ny = ((q[0] - p[0]) / l) * rr;
+    out.push(lw(`M${rd(mx + nx)} ${rd(my + ny)}L${rd(mx - nx)} ${rd(my - ny)}`, 0.6));
   }
-  out.push(...claws('second', [[c[0], c[1]]], r * 1.6, -40, 0.4));
+  const tip = pts[pts.length - 1] as XY;
+  out.push(...claws('second', [tip], r * 1.4, -30, 0.4));
   return out;
-};
+}
 
+// Stage 3: a big armoured jumper rearing up, first legs raised as chrome forelimbs.
 const dartchrome = form({
   id: 'dartchrome',
   family,
@@ -288,6 +401,7 @@ const dartchrome = form({
   cls: 'l',
   palette,
   surface: 'fur',
+  batch: 'T23c',
   pieces: [
     px(
       'armF',
@@ -296,85 +410,108 @@ const dartchrome = form({
       steel,
       ...chromeLeg(
         [
-          [74, -104],
-          [108, -166],
-          [86, -232],
+          [56, -116],
+          [72, -170],
+          [52, -214],
         ],
-        10,
+        9,
       ),
     ),
     pc(
       'legsF',
       'legBF',
       1,
-      ...leg('second', 9, false, 40, -84, 66, -136, 88, -80, 92, -7),
-      ...leg('second', 9, false, -10, -86, -56, -146, -92, -90, -100, -7),
+      ...farLeg(
+        [
+          [40, -90],
+          [70, -116],
+          [92, -70],
+          [98, -26],
+        ],
+        8,
+      ),
+      ...farLeg(
+        [
+          [16, -86],
+          [10, -130],
+          [-10, -80],
+          [-14, -30],
+        ],
+        8,
+      ),
+      ...farLeg(
+        [
+          [-6, -82],
+          [-40, -122],
+          [-70, -76],
+          [-80, -26],
+        ],
+        8,
+      ),
     ),
     px(
       'abdomen',
       'tail1',
       2,
-      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.13, angle: 70 } },
-      el('base', -64, -74, 56, 44, -8),
-      sub(tuft('base', [-112, -66], [-130, -60], 3, 24), 0.45),
-      lw('M-90 -46Q-74 -36 -56 -38', 0.7),
+      { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.14, angle: 80 } },
+      el('base', -56, -60, 54, 44, 12),
+      sub(tuft('base', [-96, -50], [-112, -46], 3, 22), 0.45),
     ),
-    px(
-      'aplates',
-      'tail1',
-      3,
-      { ...steel, role: 'feature' },
-      ...[
-        [-102, -96, 44],
-        [-72, -114, 8],
-        [-38, -114, -22],
-      ].map(([x, y, a]) => sub(el('accent', x as number, y as number, 22, 10, a as number), 0.5)),
-    ),
+    px('aplates', 'tail1', 3, { ...steel, role: 'feature' }, ...aPlate(-62, -100, 20, 10, -6)),
     px(
       'body',
       'body',
       4,
-      { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      pa(
-        'base',
-        'M-12 -104C-14 -156 8 -186 44 -188C80 -190 100 -166 100 -134L98 -100C96 -84 86 -76 72 -76L6 -76C-6 -76 -12 -88 -12 -104Z',
-      ),
-      sub(ci('second', 30, -160, 6.5), 0.4),
-      sub(ci('second', 10, -150, 6.5), 0.4),
-      ln('M-8 -116Q4 -106 20 -106'),
+      { ...fur, belly: { fill: 'second', depth: 0.2 } },
+      ...headBox(34, -128, 56, 50, -24),
     ),
-    px(
-      'plate',
-      'crest',
-      5,
-      { ...steel, role: 'feature' },
-      ...plate(
-        'M-10 -136C-6 -184 18 -204 48 -204C82 -204 104 -180 104 -146L90 -146C88 -172 72 -188 48 -188C26 -188 10 -170 6 -134Z',
-        'M30 -202L26 -188',
-        2,
-        -160,
-        50,
-        -196,
-        94,
-        -164,
-      ),
-    ),
+    px('plate', 'crest', 5, steel, ...capPlate(34, -128, 56, 50, -24, 14, 2)),
     pc(
       'legs',
       'legBN',
       6,
-      ...leg('base', 10, true, -6, -80, -70, -144, -112, -84, -122, -7),
-      ...leg('base', 9, true, 18, -78, -8, -136, -40, -72, -48, -7),
-      ...leg('base', 9, true, 52, -78, 80, -130, 104, -76, 108, -7),
+      ...nearLeg(
+        [
+          [-14, -80],
+          [-58, -128],
+          [-92, -64],
+          [-102, -6],
+        ],
+        10,
+      ),
+      ...nearLeg(
+        [
+          [8, -88],
+          [-10, -136],
+          [-36, -60],
+          [-44, -6],
+        ],
+        9.5,
+      ),
+      ...nearLeg(
+        [
+          [34, -92],
+          [64, -110],
+          [70, -50],
+          [70, -6],
+        ],
+        9.5,
+      ),
     ),
     px(
       'face',
       'head',
       7,
       fur,
-      ca('second', 80, -84, 84, -60, 11, 9),
-      ...claws('second', [[84, -60]], 11, 120, 0.3),
-      ...palp([86, -90], [106, -84], [110, -58], 9),
+      ...face(
+        [80, -118],
+        [
+          [86, -124],
+          [104, -112],
+          [104, -92],
+        ],
+        8,
+      ),
     ),
     px(
       'arm',
@@ -383,35 +520,33 @@ const dartchrome = form({
       { ...steel, role: 'hook' },
       ...chromeLeg(
         [
-          [92, -96],
-          [134, -134],
-          [130, -214],
+          [72, -96],
+          [114, -136],
+          [108, -206],
         ],
-        12,
+        11,
       ),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [56, -138],
-      [82, -136],
+      [60, -152],
+      [80, -140],
     ],
-    size: 48,
+    size: 44,
     iris: 'second',
   },
-  head: [44, -138],
-  mouth: [84, -76],
-  center: [-30, -100],
+  head: [40, -134],
+  mouth: [88, -100],
+  center: [-20, -90],
   motion: motion('breathe', 'pounce', 0.5, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'rears up with its first legs raised as thick chrome forelimbs, ringed and clawed',
-  batch: 'p03',
-  k: 0.82,
-  dx: -8,
+  dx: 0,
 });
 
 export default {
-  provenance: provenance('content/families/dartmite/brief.ts', 'p03', 1),
+  provenance: provenance('content/families/dartmite/brief.ts', 'T23c', 2),
   arts: [dartmite, dartlunge, dartchrome],
 } satisfies FormArtModule;

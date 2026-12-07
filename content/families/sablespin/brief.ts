@@ -4,33 +4,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sablespin'),
-  version: 1,
+  version: 2,
   concept:
-    'A bunker spider with black-iron legs ribbed like rebar and a raised abdomen marked with a silver crescent; it grows a bevelled plated dome.',
+    'A bunker pseudoscorpion: a flat gunmetal teardrop body with no tail, eight short legs and two very long pincer arms held out in front; grown, it plates its rim with riveted shell and raises both pincers wide in a guard.',
   inspiration: [
-    'trapdoor and orb-weaver spiders with a high, rounded abdomen',
-    'ribbed reinforcing bar and the ring couplings that join it in bunker concrete',
-    'a crescent moon seen through a bunker slit',
+    'pseudoscorpions: tiny tailless arachnids with a flat oval body and long pedipalps ending in swollen pincers',
+    'riveted bunker plate, blast doors and the steel grabs of salvage cranes',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['the old bunkers', 'metro service tunnels'],
   plan: 'arachnid',
-  motion: 'tense breathe idle, legs flexing; pounce attack with the fangs',
+  motion: 'tense breathe idle with the pincers twitching; pounce attack (Sabletrap slams both pincers down)',
   typeLogic:
-    'Metal for its black-iron rebar legs and plated dome; Dark for a hunter of unlit bunkers, marked with a crescent and armed with hooked fangs.',
-  palette: { base: '#3C4250', second: '#C9CFD9', accent: '#A3304A', extra: '#6A7384' },
+    'Metal for its gunmetal shell, steel fingers and riveted rim plates; Dark for a hunter of unlit bunkers that waits with its pincers open in the dark.',
+  palette: { base: '#5B6A7C', second: '#C8D1DC', accent: '#B8283E', extra: '#343D4A' },
   typeCueSlot: 'base',
   shapeCues: {
-    metal: 'rebar legs with straight ribs and ring joints; a bevelled plate dome at stage 2',
-    dark: 'a silver crescent on the abdomen and hooked crescent fangs',
+    metal: 'gunmetal plated shell, pale steel pincer fingers, riveted rim plates at stage 2',
+    dark: 'crimson-tipped pincers held open in a guard, dark plate seams',
   },
-  hook: 'a high raised abdomen with a big silver crescent, plated into a bevelled dome at stage 2',
+  hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
   anchors: [
-    'gunmetal black-iron legs ribbed like rebar with crimson knee bands',
-    'silver crescent mark with a crimson inner edge on the abdomen',
-    'hooked silver fangs with crimson tips under crimson eyes',
+    'a flat teardrop gunmetal body with plate seams and no tail',
+    'two very long pincer arms with swollen hands and pale steel fingers',
+    'crimson finger tips',
+    'eight short legs with steel bands',
   ],
-  eyes: 'bead, two large crimson-irised eyes on the front of the head with a smaller crimson pair above them',
+  eyes: 'bead, two on the front of the small carapace, just behind the pincer shoulders',
   stages: [
     {
       formId: formId('sablespin'),
@@ -39,8 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['metal', 'dark'],
-      change: 'base: a round-bodied spider with a high rounded abdomen and a silver crescent',
-      anatomy: ['legs', 'jaws'],
+      change: 'base: small and low, walking on eight short legs with both long pincers held forward and up',
+      anatomy: ['legs', 'claws'],
     },
     {
       formId: formId('sabletrap'),
@@ -51,16 +51,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'dark'],
       change:
-        'the abdomen hardens into a bevelled plated dome with a bigger crescent; rears up with the front legs raised over long hooked fangs',
-      anatomy: ['legs', 'jaws'],
+        'big and plated: riveted rim plates scallop the body edge, and both pincers are raised high and opened wide in a guard (posture change)',
+      anatomy: ['legs', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other arachnid forms; keep the abdomen high and crescent-marked, the legs ribbed like rebar.',
-    'Archetypes avoided: a red-and-black widow with an hourglass; a fuzzy tarantula; a spider with a face pattern on its back.',
-    'The dome is grown shell, never a helmet or a carried lid.',
+    'Roster: the scorpion line has a tail with a sting; this one has no tail at all, a flat teardrop body and much longer, thinner pincer arms.',
+    'Archetypes avoided: a red crab with big claws; a beetle with mandibles. Keep the arms long and thin with swollen hands.',
+    'The rim plates are grown shell, never armour or a carried shield.',
   ],
-  nameNotes: 'Sable (black) + spin; sable + trap. The shared "Sable-" carries the line.',
+  nameNotes:
+    'Sable (dark) + spin; sable + trap (the open pincer guard is the trap). "-spin" fits a pseudoscorpion only loosely (it spins silk only for its moulting nest); kept per the no-rename rule.',
   alternates: ['Rebarachne', 'Crescentrap'],
-  lore: 'Bunker guards learned to read the silver crescent in the dark as a warning, not a moon.',
+  lore: 'Bunker guards learned that two crimson points in the dark mean a Sabletrap with its pincers open; they walk the long way round.',
 };

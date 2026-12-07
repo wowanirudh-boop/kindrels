@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/lycespin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   lycespin:
-    'A heath orb-weaver that lives in the heather; its abdomen wears a lace pattern and it always carries a dew-beaded thread in its forelegs.',
+    'A heather-pink flower crab spider that waits in the heath bells with its two long front leg pairs held open like crab arms; grown, it rears up and strings a dew-beaded silk thread between its raised arms.',
   lyceweaver:
-    'Stands tall on long arched legs with the abdomen tipped up behind. Moor folk say the dew on a Lyceweaver web shows tomorrow’s weather, one bead for each fair hour.',
+    'Reared up, head-thorax tipped back: both long front pairs raised and spread wide open, a dew-beaded silk thread strung between their tips. Moor folk say the dew on a Lyceweaver thread shows tomorrow’s weather, one bead for each fair hour.',
 };

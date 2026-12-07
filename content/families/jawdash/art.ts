@@ -1,23 +1,47 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, jointLeg, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, carapace, type XY } from '../../art/plans/arachnid';
+import { ca, claws, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
-type XY = [number, number];
 const family = 'jawdash';
-/** Sand ochre, dark umber bands, pale hair, red-brown jaw tips. */
+/** Sand ochre, dark umber bands, pale joints, red-brown claw fingers and sting. */
 const palette = { base: '#C9913F', second: '#5E3B1E', accent: '#F3E0B2', extra: '#9A3B22' };
+const rd = (v: number) => Math.round(v);
 
-const legs = (fill: 'base' | 'second', ls: XY[][], r: number) =>
-  ls.flatMap((p) => jointLeg(fill, p, r, { hook: 'second', knees: fill === 'base' }));
-
-/** One pincer finger: a tapering hooked blade from the jaw base to a tip curling by `hook`. */
-function finger(x0: number, y0: number, x1: number, y1: number, w: number, hook: number) {
-  const mx = (x0 + x1) / 2;
-  const my = (y0 + y1) / 2 + hook;
-  return pa(
-    'extra',
-    `M${x0} ${y0 - w}Q${mx} ${my - w * 0.8} ${x1} ${y1}Q${mx} ${my + w * 0.4} ${x0} ${y0 + w}Z`,
-  );
+/** A pincer: upper arm, forearm, a swollen hand and two curved fingers gaping forward. */
+function pincer(sh: XY, el1: XY, wrist: XY, s: number, near: boolean): Prim[] {
+  const [wx, wy] = wrist;
+  return [
+    ca('base', sh[0], sh[1], el1[0], el1[1], 8 * s, 7 * s),
+    sub(ca('base', el1[0], el1[1], wx, wy, 7.5 * s, 9 * s), 0.45),
+    el('base', wx + 14 * s, wy - 2 * s, 20 * s, 13 * s, -8),
+    ...(near
+      ? [
+          lw(
+            `M${rd(wx + 4 * s)} ${rd(wy + 6 * s)}Q${rd(wx + 16 * s)} ${rd(wy + 10 * s)} ${rd(wx + 28 * s)} ${rd(wy + 4 * s)}`,
+            0.5,
+          ),
+        ]
+      : []),
+    pa(
+      'extra',
+      `M${rd(wx + 28 * s)} ${rd(wy - 12 * s)}Q${rd(wx + 42 * s)} ${rd(wy - 22 * s)} ${rd(wx + 52 * s)} ${rd(wy - 6 * s)}Q${rd(wx + 44 * s)} ${rd(wy - 10 * s)} ${rd(wx + 30 * s)} ${rd(wy - 1 * s)}Z`,
+    ),
+    pa(
+      'extra',
+      `M${rd(wx + 28 * s)} ${rd(wy + 2 * s)}Q${rd(wx + 40 * s)} ${rd(wy + 10 * s)} ${rd(wx + 47 * s)} ${rd(wy + 2 * s)}Q${rd(wx + 40 * s)} ${rd(wy - 1 * s)} ${rd(wx + 28 * s)} ${rd(wy - 6 * s)}Z`,
+    ),
+  ];
 }
+
+/** The raised tail: five segments of growing size curling up and over, ending in a bulb and sting. */
+const TAIL: [number, number, number][] = [
+  [-30, -46, 12],
+  [-54, -70, 12],
+  [-64, -104, 12.5],
+  [-54, -138, 13],
+  [-30, -156, 13.5],
+  [-2, -156, 14],
+];
 
 const jawdash = form({
   id: 'jawdash',
@@ -25,126 +49,146 @@ const jawdash = form({
   plan: 'arachnid',
   cls: 'm',
   surface: 'chitin',
-  batch: 'P06',
+  batch: 'T23c',
   palette,
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...legs(
+      ...aLeg(
         'second',
         [
-          [
-            [-12, -66],
-            [-50, -126],
-            [-78, -70],
-            [-90, -8],
-          ],
-          [
-            [4, -68],
-            [-2, -132],
-            [-10, -70],
-            [-12, -8],
-          ],
-          [
-            [20, -70],
-            [60, -126],
-            [92, -70],
-            [104, -8],
-          ],
+          [30, -42],
+          [52, -70],
+          [80, -44],
+          [92, -14],
         ],
-        10,
+        6,
+      ),
+      ...aLeg(
+        'second',
+        [
+          [18, -42],
+          [32, -72],
+          [56, -40],
+          [64, -14],
+        ],
+        6,
+      ),
+      ...aLeg(
+        'second',
+        [
+          [2, -42],
+          [-8, -72],
+          [-30, -40],
+          [-40, -14],
+        ],
+        6,
+      ),
+      ...aLeg(
+        'second',
+        [
+          [-12, -42],
+          [-32, -72],
+          [-56, -40],
+          [-66, -14],
+        ],
+        6,
       ),
     ),
+    pc('clawF', 'armF', 2, ...pincer([56, -54], [64, -88], [84, -92], 0.95, false)),
     px(
-      'abdomen',
-      'body',
-      2,
-      { marking: { kind: 'bands', fill: 'second', n: 4, size: 0.14, angle: 14 } },
-      el('base', -70, -60, 52, 36, 12),
-    ),
-    pc(
-      'legs',
-      'legBN',
+      'tail',
+      'tail1',
       3,
-      ...legs(
-        'base',
-        [
-          [
-            [-18, -60],
-            [-66, -120],
-            [-104, -64],
-            [-118, -8],
-          ],
-          [
-            [0, -62],
-            [-24, -128],
-            [-44, -66],
-            [-50, -8],
-          ],
-          [
-            [16, -64],
-            [42, -124],
-            [66, -66],
-            [72, -8],
-          ],
-        ],
-        10,
-      ),
-    ),
-    px('head', 'head', 5, {}, el('base', 26, -86, 40, 34, -16), sub(ci('base', 46, -116, 15), 0.5)),
-    px(
-      'jaws',
-      'head',
-      6,
       { role: 'hook' },
-      finger(104, -126, 170, -118, 16, -18),
-      finger(104, -86, 164, -108, 14, 16),
-      el('base', 80, -102, 50, 32, -14),
-      sub(el('second', 82, -118, 36, 11, -14), 0.45),
-      po('accent', 132, -122, 140, -108, 148, -120),
-      po('accent', 128, -96, 136, -110, 144, -100),
+      ...TAIL.map(([x, y, r], i) => {
+        const [nx, ny] = (TAIL[i + 1] ?? [x + 14, y + 8]) as [number, number, number];
+        const seg = ca('base', x, y, (x + nx) / 2, (y + ny) / 2, r, r);
+        return i ? sub(seg, 0.45) : seg;
+      }),
+      el('base', 16, -146, 17, 13, 30),
+      pa('extra', 'M26 -138Q42 -128 36 -108Q32 -122 18 -132Z'),
     ),
     px(
-      'palps',
-      'legBN',
+      'body',
+      'body',
       4,
-      { role: 'feature' },
-      ...jointLeg(
+      { marking: { kind: 'bands', fill: 'second', n: 4, size: 0.2, angle: 90 } },
+      el('base', 0, -46, 46, 22, -4),
+    ),
+    pc('head', 'head', 5, ...carapace('base', 50, -46, 24, 16, -4, 'base'), el('base', 58, -60, 12, 10)),
+    pc(
+      'legsN',
+      'legBN',
+      6,
+      ...aLeg(
         'base',
         [
-          [40, -100],
-          [62, -168],
-          [108, -186],
-          [134, -156],
+          [-14, -34],
+          [-38, -66],
+          [-64, -32],
+          [-76, -5],
         ],
-        10,
-        { knees: true },
+        7,
+        { band: 'accent' },
       ),
-      sub(el('accent', 136, -146, 12, 11), 0.45),
-      sub(tuft('accent', [70, -150], [54, -146], 3, 20), 0.45),
+      ...aLeg(
+        'base',
+        [
+          [0, -32],
+          [-10, -66],
+          [-34, -30],
+          [-46, -5],
+        ],
+        7,
+        { band: 'accent' },
+      ),
+      ...aLeg(
+        'base',
+        [
+          [16, -32],
+          [22, -60],
+          [52, -30],
+          [64, -5],
+        ],
+        7,
+        { band: 'accent' },
+      ),
+      ...aLeg(
+        'base',
+        [
+          [30, -34],
+          [44, -56],
+          [80, -32],
+          [94, -5],
+        ],
+        7,
+        { band: 'accent' },
+      ),
     ),
+    pc('clawN', 'armN', 7, ...pincer([62, -36], [80, -54], [96, -50], 1.1, true)),
+    pc('fang', 'jaw', 8, ...claws('extra', [[72, -38]], 12, 120, 0.4)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [52, -118],
-      [40, -120],
+      [54, -68],
+      [65, -67],
     ],
-    size: 26,
+    size: 19,
   },
-  head: [26, -86],
-  mouth: [164, -112],
-  center: [-40, -66],
-  k: 0.74,
-  dx: -10,
+  head: [56, -58],
+  mouth: [74, -36],
+  center: [0, -60],
+  dx: -26,
   motion: motion('breathe', 'pounce', 0.7, 0.025),
-  anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'huge two-part pincer jaws thrust forward, red-brown at the tips',
+  anatomy: ['legs', 'claws', 'tail', 'stinger'],
+  hook: 'a segmented tail curled high over the back, ending in a red-brown sting',
 });
 
 export default {
-  provenance: provenance('content/families/jawdash/brief.ts', 'P06', 1),
+  provenance: provenance('content/families/jawdash/brief.ts', 'T23c', 2),
   arts: [jawdash],
 } satisfies FormArtModule;
