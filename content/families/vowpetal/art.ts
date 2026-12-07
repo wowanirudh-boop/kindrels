@@ -21,7 +21,10 @@ const petalLeg = (hip: XY, knee: XY, foot: XY, lobe: number, side: 1 | -1) => {
   const n = Math.hypot(nx, ny) || 1;
   const off = (lobe * 0.42 * side) / n;
   return [
-    sub(lf('second', hip[0] + nx * off * 0.3, hip[1] + ny * off * 0.3, knee[0], knee[1], lobe, side * 6), 0.5),
+    sub(
+      lf('second', hip[0] + nx * off * 0.3, hip[1] + ny * off * 0.3, knee[0], knee[1], lobe, side * 6),
+      0.5,
+    ),
     ca('base', hip[0], hip[1], knee[0], knee[1], 6, 5.2),
     sub(ca('base', knee[0], knee[1], ank[0], ank[1], 5.2, 5), 0.45),
     sub(ca('base', ank[0], ank[1], toe[0], toe[1], 5, 5), 0.45),

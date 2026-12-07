@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'grows tall; the bill lengthens into a lance and the plume fan rises higher; a shaggy white throat appears (the one new feature)',
+        'grows tall; the bill lengthens into a lance and the plume fan rises higher; shaggy throat plumes appear: layered pointed white feathers hanging from the neck (the one new feature)',
       anatomy: ['beak', 'wings', 'legs'],
       branchNote: 'Suggested condition: level up while standing in shallow water.',
     },

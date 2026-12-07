@@ -24,13 +24,13 @@ export const brief: FamilyBrief = {
     fighting:
       'a wide stance on big three-toed feet, a heavy bone dome as a battering ram, a squared-up trapezoid body',
   },
-  hook: 'a thick cream bone dome on a bright-orange biped',
+  hook: 'a thick domed skull on a bright-orange biped, its crown bare cream bone with growth rings',
   anchors: [
     'burnt-orange hide with dark rust stripes across the back',
-    'cream bone dome with a row of knobs along its rim',
+    'a domed skull: orange hide wraps its sides, bare cream bone shows on the crown with growth rings, and skin-covered knobs grow from its rim',
     'strong legs on long three-toed feet with cream claws, small two-clawed arms',
   ],
-  eyes: 'stern, with dark rust irises, set just under the dome rim',
+  eyes: 'round and large at stage 1, stern at stage 2; the face sits under the front edge of the dome',
   stages: [
     {
       formId: formId('whambud'),
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'base: a small upright biped with a big head under a thick cream dome rimmed with knobs, a short tail and small arms',
+        'base: a small upright biped with a big head under a thick domed skull with a cream bone crown and rim knobs, a short tail and small arms',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

@@ -29,7 +29,9 @@ export const brief: FamilyBrief = {
   },
   hook: 'petal-shaped lobes on its pink legs, so it stands like a flower',
   anchors: [
-    'orchid-pink body with white bands on a petal-like raised abdomen',
+    'orchid-pink body with white bands on a curled-up abdomen edged with petals',
+    'a long thin upright neck (prothorax) under a big triangular head with eyes on its corners',
+    'white petal lobes on the mid and hind femurs',
     'raised, folded praying forelegs with white inner blades',
     'a triangular head with green compound eyes and two short antennae',
     'pale wings with fine veins',

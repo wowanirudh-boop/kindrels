@@ -41,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'base: a squat water nymph on six legs with a broad ringed abdomen, three tail spines, two wing buds and a hinged jaw folded out with two hooks',
+        'base: a low, flat water nymph on six splayed jointed legs, a long tapering ringed abdomen lying back along the ground ending in three gill paddles, two wing buds on the thorax and a hinged mask-jaw folded under the head with two hooks',
       anatomy: ['legs', 'jaws', 'tail', 'wings'],
     },
     {
