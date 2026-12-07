@@ -258,8 +258,8 @@ export const FAMILY = defineFamily(
             ep: 160,
             conditions: [
               {
-                kind: 'weather',
-                weather: 'rain',
+                kind: 'habitat',
+                climate: 'plains',
               },
             ],
           },
@@ -502,12 +502,12 @@ export const FAMILY = defineFamily(
         name: 'Itchpounce',
         types: ['poison'],
         base: {
-          hp: 93,
+          hp: 75,
           atk: 105,
-          def: 83,
+          def: 78,
           spa: 70,
-          spd: 85,
-          spe: 65,
+          spd: 80,
+          spe: 93,
         },
         anatomy: ['legs', 'jaws', 'stinger'],
         captureResistance: 65,

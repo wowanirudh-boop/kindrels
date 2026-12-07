@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('quagback'),
   version: 1,
   concept:
-    'A moor-bog tortoise whose shell is a stack of cut peat blocks, sprouting heather and cotton grass; it grows into a walking burial mound.',
+    'A moor-bog tortoise whose domed shell is made of cut-peat scutes, sprouting heather and cotton grass; it grows into a walking burial mound.',
   inspiration: [
     'land tortoises with domed, ridged shells and scaly clawed legs',
     'peat stacks cut and dried on northern moors, and grass-covered burial mounds ringed with standing stones',
@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'base',
   shapeCues: {
     terra:
-      'a flat-bottomed mound of stacked, flat-topped peat blocks in umber; a grassy barrow on the final stage',
+      'a domed carapace of cut-peat scutes with spade seams in umber; a grassy barrow on the final stage',
   },
   hook: 'a domed tortoise shell whose scutes are cut peat blocks with spade seams, topped with heather and cotton grass',
   anchors: [

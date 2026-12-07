@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'rock'],
       change:
-        'new feature: rock spikes on every other plate; it unrolls into a long walking isopod with seven plates, six leg pairs and a broad rust-rimmed head shield over its face',
+        'it unrolls into a long walking isopod with rock spikes on every other plate; it unrolls into a long walking isopod with seven plates, six leg pairs and a broad rust-rimmed head shield over its face',
       anatomy: ['legs', 'shell'],
       branchNote: 'Suggested condition: level 32.',
     },

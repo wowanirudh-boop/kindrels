@@ -63,7 +63,10 @@ export function scanText(text, denylist) {
   const found = [];
   text.split('\n').forEach((line, i) => {
     const hits = new Set();
-    for (const toks of [tokens(line), camelTokens(line)])
+    const plain = tokens(line);
+    // camelTokens only differs from tokens on lines with an upper-case letter.
+    const lists = /[A-Z]/.test(line) ? [plain, camelTokens(line)] : [plain];
+    for (const toks of lists)
       for (const p of phrases(toks)) {
         const h = cachedSha256(p);
         if (denylist.has(h)) hits.add(h);

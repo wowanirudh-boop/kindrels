@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('zenibound'),
   version: 1,
   concept:
-    'A night jerboa of the red-rock desert with towering ears and star-dotted violet fur; its very long tail ends in a hoop of fur that circles a pale star like an orbit.',
+    'A fast, darting night jerboa of the red-rock desert with tall ears and star-dotted violet fur; its very long tail ends in a hoop of fur that circles a pale star like an orbit.',
   inspiration: [
     'the long-eared jerboa: huge ears, kangaroo hind legs, a long tail with a tufted tip',
     'orbit diagrams and the bright dot clusters of constellations on a night sky',

@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'longer mantle and arms; one long near arm reaches forward and up, curling into a fog-wisp hand',
+        'one long near arm reaches forward and up, curling into a fog-wisp hand; the mantle and the other arms grow longer',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {

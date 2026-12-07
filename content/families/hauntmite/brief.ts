@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['ghost', 'light'],
-      change: 'broader wings; the eyespot grows a ring of radial star points and glows like a lamp',
+      change: 'the eyespot grows a ring of radial star points and glows like a lamp; the wings broaden',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {

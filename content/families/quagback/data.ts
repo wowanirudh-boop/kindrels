@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   quagback:
-    'A moor-bog tortoise whose shell is a stack of cut peat blocks, sprouting heather and cotton grass; it grows into a walking burial mound.',
+    'A moor-bog tortoise whose domed shell is made of cut-peat scutes, sprouting heather and cotton grass; it grows into a walking burial mound.',
   quagbarrow:
     'The shell grows into a tall burial-mound hump with earth strata and turf over its rim (low lichen-spotted stones bedded along it). Crofters once cut peat from a sleeping Quagbarrow, and it carried their winter fuel home for them.',
 };

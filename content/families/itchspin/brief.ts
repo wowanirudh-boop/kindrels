@@ -69,7 +69,8 @@ export const brief: FamilyBrief = {
       change:
         'a compact jumping spider: two huge front eyes, hairy front legs raised to pounce and a fluffy bristle crest; same colours',
       anatomy: ['legs', 'jaws', 'stinger'],
-      branchNote: 'Terrace Highlands only: levels up while sunning on a terrace dry-stone wall at midday.',
+      branchNote:
+        'Terrace Highlands only: Itchspin levels up in the barley terraces (climate plains; the barley-grass habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [

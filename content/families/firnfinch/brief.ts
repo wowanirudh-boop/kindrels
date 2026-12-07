@@ -84,7 +84,8 @@ export const brief: FamilyBrief = {
       change:
         'the monastery seer: the same bearded vulture with a violet facial disc, spiral eye-rings and a round halo ruff; no icicles, soft lilac wings folded',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
-      branchNote: 'Terrace Highlands only: Firnhawk levels up while perched at the pass monastery at dawn.',
+      branchNote:
+        'Terrace Highlands only: Firnhawk levels up on the prayer-flag ridge (climate plains; the ridge-flags habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [

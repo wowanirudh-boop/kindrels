@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'a sturdy boat-shaped sea duck; adds the adult eider plumage: black flank and a pale green nape',
+        'a sturdy, boat-shaped sea duck in adult plumage, with a black flank and a pale green nape, that rides the harbour swell asleep; it keeps the wedge bill',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
