@@ -169,7 +169,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gravebat', 30, L.tombs), // ghost
       slot('cogwhorl', 20, L.tombs), // metal/psychic
       slot('gristkit', 15, L.tombs), // electric/normal
-      slot('chasmole', 10, L.tombs), // psychic/dark
+      slot('jotquoll', 10, L.tombs), // astra/terra
     ],
   },
   {
@@ -281,6 +281,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('jamkit', 25, L.coast), // ice/terra
       slot('lampip', 20, L.coast), // light
       slot('nettlepuff', 20, L.coast), // air/poison
+      slot('chasmole', 10, L.coast), // psychic/dark: lagoon shores and reed peat banks
     ],
   },
   {
@@ -324,8 +325,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('twigjab', 30, L.ember), // bug/fighting
-      slot('oasthatch', 25, L.ember), // fire
+      slot('oasthatch', 30, L.ember), // fire
+      slot('hailcub', 25, L.ember), // rock/astra
       slot('gnawchick', 20, L.ember), // normal/poison
       slot('noxfuzz', 15, L.ember), // poison/bug
       slot('outcrag', 10, L.ember), // fighting/rock
@@ -385,6 +386,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('tizzfly', 25, L.range), // air/bug
       slot('fossipinch', 20, L.range), // rock
       slot('aerofuzz', 15, L.range), // bug/air
+      slot('twigjab', 25, L.range), // bug/fighting
       slot('thrasaur', 5, L.range, rare), // dragon
       slot('glimbush', 20, L.range), // astra/normal
       slot('lodestride', 8, L.range, rare), // metal/astra

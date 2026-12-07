@@ -185,7 +185,6 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dazfume', 30, L.cinder), // fire, poison
       slot('roastork', 25, L.cinder), // fire
       slot('ignitad', 20, L.cinder), // psychic, fire
-      slot('lycespin', 20, L.cinder), // bug
       slot('impkin', 15, L.cinder), // normal
       slot('fumarax', 5, L.cinder, rare), // dragon, fire
     ],

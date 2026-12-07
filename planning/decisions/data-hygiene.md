@@ -148,3 +148,117 @@ Field changes if regenerated (from the generator diff; catalog text also changes
 | impkin | impcinder | base | atk 102→104 def 72→73 spa 94→89 spd 76→77 spe 76→77 (total 503→503) |
 
 **After:** 9 stale, waiting for the ruling above. The other 383 families' committed data equal the generator output.
+
+## 3. Integrator rulings applied (follow-up)
+
+The integrator's rulings on the proposals above:
+
+- **Stale data.ts: pinned.** The 9 families (bloomote, bristlepig, bullfry, cirrip, delfkid, dimnook, dipotter, dunlurk, impkin) are in `tools/family-data/pins.ts`, pinned to the brief each `data.ts` was last generated from.
+  - Their regenerated `data.ts` now changes only briefVersion and catalog text.
+  - impkin needed its v1 brief (e66d36b9) and a form-id rekey (impyre → impcinder, from the N1 rename).
+  - Result: every family's committed `data.ts` now equals the generator output.
+- **Generator: only the heath bug is fixed.** The hot word `heat` became `heat(?!h)`, so "heath" and "heather" no longer read as hot ("heated" still does).
+  - The regenerated diff is climates only, in the 11 families the bug hit:
+    - kalfrost, kaurelle, lycespin, quarrox: cold/hot/plains → cold/plains (lycespin also keeps arid);
+    - kandlit, kizzgrub, kuprapede, quagback: hot → plains;
+    - knotnymph: forest/hot → forest;
+    - lyngdrone: cold/forest/hot → cold/forest;
+    - twigjab: cold/hot → cold.
+  - Nothing else changed in any family.
+  - The broader word-list additions in §1 are **rejected for now**; they are logged as a post-release proposal.
+- **Pin climate edits: accepted.** Each adds a habitat phrase whose words match a climate or underground word but no type word, so stats and learnsets stay the same.
+
+  | Family | Habitat phrase added | Climate change |
+  |---|---|---|
+  | oasthatch | "caldera lava tubes (underground)" | now underground |
+  | sumpcrawl | "flooded metro sumps (underground)" | now underground |
+  | ulubell | "bare island peaks" | now cold |
+  | gravebat | "desert ledges" | now arid |
+  | chasmole | "lagoon shores", "wet valley meadows" | now coast and plains |
+  | mindstomp | "open plains" | adds plains |
+  | cymbolt | "lighthouse coast" | adds coast |
+
+  - **Why coast for chasmole:** coast fits its wetland design (peat banks, flooded catacombs; star-nosed moles are wetland animals). Plains keeps its Fjord copper-mine slot valid. Arid fits nothing in its brief.
+- **impkin stays underground** (ruling d): it is one of only two hot underground forms.
+- **Drop chasmole from Canopy (ruling c): blocked; needs a new ruling.** It conflicts with binding GDD §4: every region has exactly 200 forms (60 exclusive + 140 shared), and chasmole's shared slot sh-2-58 puts 2 forms in Canopy.
+  - **Only compliant fix:** a swap. Chasmole goes from 4 regions to 3, and a two-form shared family now in 3 regions gains Canopy, which keeps the counts and the tier mix.
+  - **Candidates:**
+    - jinxnip (coast/forest, underground; fits Canopy's river caves; proposed);
+    - leerpine;
+    - zirbud.
+  - **Until then:** chasmole stays in Canopy; with its new coast climate, its Canopy slot fits.
+- **Misfit re-count after these changes.** The heath fix and the ulubell and chasmole pins uncovered 14 new misfits, mostly forms the bug had made "hot" in hot habitats, 6 of them in Fjord's vents. All 14 were moved, and the vents were refilled with hot forms of Fjord's catalog. chasmole's Starwell slot moved from the arid tombs to fog-coast-reeds.
+  - **Test exception removed:** Sky Shelf `ulubell@shard-fields` (ulubell is now cold and fits).
+
+**Final count: 184 → 39 misfit slots.**
+
+| Region | Climate | Underground | Total |
+|---|---|---|---|
+| canopy | 7 | 4 | 11 |
+| first-wilds | 6 | 8 | 14 |
+| fjord | 0 | 0 | 0 |
+| iron-capital | 0 | 1 | 1 |
+| sky-shelf | 4 | 2 | 6 |
+| starwell | 2 | 0 | 2 |
+| terrace | 0 | 0 | 0 |
+| tidewater | 0 | 5 | 5 |
+| **all** | 19 | 20 | **39** |
+
+### Remaining 39 misfit slots (left on purpose; this list replaces the one in §1)
+
+Causes, as in §1:
+- **Hot underground:** almost no hot underground forms exist, so magma chambers and lava tubes keep hot surface forms.
+- **Plains by fallback:** some briefs name these places but contain no climate word, so they default to plains.
+- **10% underground rule:** some slots are needed to keep at least 10% of a region's slots underground.
+
+| Region | Habitat | Form | Form climates |
+|---|---|---|---|
+| canopy | reef-water (coast) | langlet | cold/forest |
+| canopy | river-caves-pool (coast, underground) | newtflick | cold + underground |
+| canopy | river-caves-pool (coast, underground) | irnscute | cold/plains |
+| canopy | river-caves-gallery (coast, underground) | illumite | plains + underground |
+| canopy | sinkhole-galleries (forest, underground) | newtflick | cold + underground |
+| canopy | frostcap-summit (cold) | rivglim | plains |
+| canopy | lava-tubes-gallery (hot, underground) | meltbead | hot |
+| canopy | lava-tubes-gallery (hot, underground) | outcrag | arid/forest/hot/plains |
+| canopy | lava-tubes-dig (hot, underground) | clodskip | coast/hot/plains |
+| canopy | lava-tubes-dig (hot, underground) | jotquoll | arid/plains + underground |
+| canopy | lava-tubes-dig (hot, underground) | lodestride | cold/hot |
+| first-wilds | dawnstep-longgrass (plains) | twigjab | cold |
+| first-wilds | fossil-grit (arid) | vanacurl | plains + underground |
+| first-wilds | hollow-echoes (arid, underground) | velkit | plains + underground |
+| first-wilds | hollow-echoes (arid, underground) | ulubell | cold |
+| first-wilds | hollow-dig (arid, underground) | hailcub | arid/hot |
+| first-wilds | hollow-dig (arid, underground) | crinoplume | coast + underground |
+| first-wilds | magma-gallery (hot, underground) | hexember | hot/plains |
+| first-wilds | magma-gallery (hot, underground) | wardnub | arid/hot |
+| first-wilds | magma-gallery (hot, underground) | roastork | hot/plains |
+| first-wilds | magma-dig (hot, underground) | hailcub | arid/hot |
+| first-wilds | magma-dig (hot, underground) | hexember | hot/plains |
+| first-wilds | magma-dig (hot, underground) | wardnub | arid/hot |
+| first-wilds | magma-dig (hot, underground) | roastork | hot/plains |
+| first-wilds | glowroot-pools (forest, underground) | zincoil | plains + underground |
+| iron-capital | bunker-halls (plains, underground) | silkchime | plains |
+| sky-shelf | falls-pool (coast) | purlgob | plains |
+| sky-shelf | falls-pool (coast) | rillseal | plains |
+| sky-shelf | core-upper-galleries (hot, underground) | phosella | hot |
+| sky-shelf | core-upper-dig (hot, underground) | hailcub | arid/hot |
+| sky-shelf | core-heart-galleries (cold, underground) | pebblume | plains |
+| sky-shelf | core-root-galleries (coast, underground) | pendusk | plains |
+| starwell | crater-core-tubes (hot, underground) | zincoil | plains + underground |
+| starwell | crater-core-dig (hot, underground) | zincoil | plains + underground |
+| tidewater | steamvent-chamber (hot, underground) | tektibun | coast/hot |
+| tidewater | steamvent-chamber (hot, underground) | ruckspur | hot |
+| tidewater | steamvent-chamber (hot, underground) | cindrime | cold/hot |
+| tidewater | steamvent-dig (hot, underground) | hailcub | arid/hot |
+| tidewater | steamvent-dig (hot, underground) | clodskip | coast/hot/plains |
+
+### Still open for the integrator
+
+- **chasmole / Canopy:** the swap decision above.
+- **twigjab pin (new proposal).** Its pinned habitats ("rooftop gardens and canal reeds", "First Wilds tall grass", "Fjord Isles heath", "Starwell oasis scrub") read as cold only, because the word "fjord" counts as cold. Its design is plains, coast and arid.
+  - Proposed fix: add a plains phrase to the pin, such as "open plains", with no type words, like the accepted edits above.
+  - It then fits fjord moor-heath, iron-capital harvest-meadow and starwell glass-dunes-oasis.
+  - Its slots currently sit in cold habitats to match the pin.
+- **zincoil and silkchime:** their brief wording ("primordial caverns", "ventilation shafts") needs climate or underground words. These are unpinned briefs, so a fix would also touch their learnsets; this is post-release.
+- **Post-release proposal:** the broader word lists of §1, which the integrator rejected for now.

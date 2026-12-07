@@ -370,11 +370,6 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
 export const SKY_SHELF_CLIMATE_EXCEPTIONS: readonly { formId: FormId; habitatId: HabitatId; why: string }[] =
   [
     {
-      formId: 'ulubell' as FormId,
-      habitatId: 'shard-fields' as HabitatId,
-      why: 'Sky Shelf shattered island ruins',
-    },
-    {
       formId: 'purlgob' as FormId,
       habitatId: 'falls-pool' as HabitatId,
       why: 'the gravity waterfall that falls up',
