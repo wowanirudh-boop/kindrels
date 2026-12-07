@@ -9,7 +9,7 @@ const errors = (a: Parameters<typeof lintFormArt>[0]) =>
     .map((i) => `${a.formId} ${i.rule}: ${i.msg}`);
 
 describe('body plans', () => {
-  it('has all 14 plans, each with a yardstick that passes lint', () => {
+  it('has all 32 plans, each with a yardstick that passes lint', () => {
     const ps = plans();
     expect(ps.map((p) => p.id).sort()).toEqual([...BODY_PLAN_IDS].sort());
     for (const p of ps) {

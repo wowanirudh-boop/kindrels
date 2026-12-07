@@ -1,10 +1,25 @@
 /**
- * FormArt → SVG (planning/creature-design.md §3.2). Pure and deterministic: the same input gives
- * the same string. Flat fills, one coloured outline drawn under each piece, one automatic cel shade
- * on body and head pieces, interior lines at 60% of the outline width, and system-colour eyes.
+ * FormArt → SVG (planning/creature-design.md §3.2 v2). Pure and deterministic: the same input gives
+ * the same string. Style v2: flat slot colours under a volume overlay derived from each piece's
+ * surface (the MVP's light/base/dark stops), far-side pieces tinted darker, gloss highlights,
+ * countershading and generated markings clipped to their piece, interior lines of varying weight,
+ * the house eye, and a soft ground shadow. One coloured outline is drawn under each piece at a fixed
+ * screen width.
  */
-import type { ArtLod, EyeSpec, FormArt, PaletteSlot, Prim } from '../../contracts/art';
-import { darken, outlineColour } from './colour';
+import type { ArtLod, EyeSpec, FormArt, PaletteSlot, Prim, Surface } from '../../contracts/art';
+import { outlineColour } from './colour';
+import { eyesSvg, MIN_DETAIL_PX } from './eyes';
+import {
+  bellyRings,
+  GROUND_SHADOW,
+  highlightSvg,
+  mainPrim,
+  markingShapes,
+  overlayGradient,
+  pieceBounds,
+  pieceSurface,
+  shadowGradient,
+} from './finish';
 import {
   addPt,
   type Bounds,
@@ -15,9 +30,9 @@ import {
   primPathData,
   primRings,
 } from './geometry';
-import { displayHeightPx, INTERIOR_LINE_FACTOR, LOD_BOX_PX, OUTLINE_L, SHADE, SYSTEM_COLOURS } from './style';
+import { displayHeightPx, INTERIOR_LINE_FACTOR, LOD_BOX_PX, OUTLINE_L } from './style';
 
-/** Far-side bones (N = near, F = far) are drawn in the shade colour for depth. */
+/** Far-side bones (N = near, F = far) are drawn darker for depth. */
 const FAR_SIDE = /^(?:legFF|legBF|armF|wingF|earF)$/;
 
 export interface SvgOptions {
@@ -30,8 +45,10 @@ export interface SvgOptions {
   /** Solid black silhouette: no eyes, marks, lines or shade. */
   silhouette?: boolean;
   silhouetteColour?: string;
-  /** Automatic cel shade (default on; owner question M2a). */
+  /** Volume shading, gloss and far-side tint (default on). */
   shade?: boolean;
+  /** Soft ground shadow (default: card only). */
+  shadow?: boolean;
   /** Prefix for clip ids, so several SVGs can share one HTML page. */
   idPrefix?: string;
   /** Extra px of empty margin around the art. */
@@ -45,13 +62,6 @@ export const n2 = (v: number): string => {
 
 function eyeExtent(e: EyeSpec, b: Bounds) {
   const h = e.size / 2;
-  if (e.style === 'visor' && e.at.length) {
-    for (const [x, y] of e.at) {
-      addPt(b, [x - h, y - h]);
-      addPt(b, [x + h, y + h]);
-    }
-    return;
-  }
   for (const [x, y] of e.at) {
     addPt(b, [x - h, y - h]);
     addPt(b, [x + h, y + h]);
@@ -73,119 +83,6 @@ export function artBounds(art: FormArt): Bounds {
   return b;
 }
 
-function clipHalfPlane(poly: Pt[], a: Pt, bpt: Pt): Pt[] {
-  // keeps the points below the line a→b when a is left of b (y down)
-  const side = (p: Pt) => (bpt[0] - a[0]) * (p[1] - a[1]) - (bpt[1] - a[1]) * (p[0] - a[0]);
-  const out: Pt[] = [];
-  for (let i = 0; i < poly.length; i++) {
-    const p = poly[i] as Pt;
-    const q = poly[(i + 1) % poly.length] as Pt;
-    const sp = side(p);
-    const sq = side(q);
-    if (sp >= 0) out.push(p);
-    if (sp >= 0 !== sq >= 0) {
-      const t = sp / (sp - sq);
-      out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-    }
-  }
-  return out;
-}
-
-const polyPath = (pts: Pt[]) => `M${pts.map(([x, y]) => `${n2(x)} ${n2(y)}`).join('L')}Z`;
-
-function ellipsePts(cx: number, cy: number, rx: number, ry: number, n = 28): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * 2 * Math.PI;
-    out.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
-  }
-  return out;
-}
-
-function eyesSvg(e: EyeSpec, colour: (s: PaletteSlot) => string, outline: string, w: number): string {
-  const ink = SYSTEM_COLOURS.eyeInk;
-  const parts: string[] = [];
-  const s = e.size;
-  const catchlight = (x: number, y: number, k = 0.17) =>
-    `<circle cx="${n2(x + s * 0.14)}" cy="${n2(y - s * 0.16)}" r="${n2(s * k)}" fill="${SYSTEM_COLOURS.catchlight}"/>`;
-  const iris = (x: number, y: number, r: number) =>
-    e.iris ? `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 0.62)}" fill="${colour(e.iris)}"/>` : '';
-  if (e.style === 'visor') {
-    const xs = e.at.map((p) => p[0]);
-    const y = e.at.reduce((t, p) => t + p[1], 0) / Math.max(1, e.at.length);
-    const x0 = Math.min(...xs) - s * 0.3;
-    const x1 = Math.max(...xs) + s * 0.3;
-    const fill = e.iris ? colour(e.iris) : ink;
-    parts.push(
-      `<rect x="${n2(x0)}" y="${n2(y - s / 2)}" width="${n2(x1 - x0)}" height="${n2(s)}" rx="${n2(s / 2)}" fill="${fill}" stroke="${ink}" stroke-width="${n2(w * INTERIOR_LINE_FACTOR)}"/>`,
-    );
-    parts.push(catchlight(x1 - s * 0.5, y, 0.15));
-    return parts.join('');
-  }
-  for (const [x, y] of e.at) {
-    switch (e.style) {
-      case 'round':
-        parts.push(`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2)}" fill="${ink}"/>`);
-        parts.push(iris(x, y, s / 2));
-        parts.push(catchlight(x, y, 0.19));
-        parts.push(
-          `<circle cx="${n2(x - s * 0.16)}" cy="${n2(y + s * 0.2)}" r="${n2(s * 0.08)}" fill="${SYSTEM_COLOURS.catchlight}"/>`,
-        );
-        break;
-      case 'bead':
-        parts.push(`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2)}" fill="${ink}"/>`);
-        parts.push(iris(x, y, s / 2));
-        parts.push(catchlight(x, y, 0.13));
-        break;
-      case 'oval':
-        parts.push(
-          `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(s * 0.4)}" ry="${n2(s / 2)}" fill="${SYSTEM_COLOURS.eyeWhite}" stroke="${outline}" stroke-width="${n2(w * INTERIOR_LINE_FACTOR)}"/>`,
-        );
-        parts.push(
-          `<ellipse cx="${n2(x + s * 0.1)}" cy="${n2(y + s * 0.05)}" rx="${n2(s * 0.27)}" ry="${n2(s * 0.36)}" fill="${e.iris ? colour(e.iris) : ink}"/>`,
-        );
-        if (e.iris)
-          parts.push(
-            `<circle cx="${n2(x + s * 0.13)}" cy="${n2(y + s * 0.07)}" r="${n2(s * 0.15)}" fill="${ink}"/>`,
-          );
-        parts.push(catchlight(x + s * 0.02, y + s * 0.02, 0.12));
-        break;
-      case 'keen': {
-        const pts = clipHalfPlane(
-          ellipsePts(x, y, s * 0.48, s / 2),
-          [x - s, y - s * 0.62],
-          [x + s, y - s * 0.02],
-        );
-        parts.push(`<path d="${polyPath(pts)}" fill="${ink}"/>`);
-        parts.push(iris(x, y + s * 0.08, s * 0.4));
-        parts.push(catchlight(x, y + s * 0.12, 0.13));
-        break;
-      }
-      case 'sleepy': {
-        const pts = clipHalfPlane(
-          ellipsePts(x, y, s * 0.48, s / 2),
-          [x - s, y - s * 0.3],
-          [x + s, y - s * 0.18],
-        );
-        parts.push(`<path d="${polyPath(pts)}" fill="${ink}"/>`);
-        parts.push(catchlight(x, y + s * 0.1, 0.13));
-        break;
-      }
-      case 'mono':
-        parts.push(`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2 + w)}" fill="${outline}"/>`);
-        parts.push(
-          `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2)}" fill="${SYSTEM_COLOURS.eyeWhite}"/>`,
-        );
-        parts.push(
-          `<circle cx="${n2(x + s * 0.08)}" cy="${n2(y)}" r="${n2(s * 0.27)}" fill="${e.iris ? colour(e.iris) : ink}"/>`,
-        );
-        parts.push(catchlight(x + s * 0.02, y + s * 0.04, 0.1));
-        break;
-    }
-  }
-  return parts.join('');
-}
-
 export interface SvgFrame {
   viewBox: [number, number, number, number];
   widthPx: number;
@@ -196,12 +93,19 @@ export interface SvgFrame {
 
 /** Works out the viewBox and the outline width in units so that the outline is `outlinePx` on screen. */
 export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOptions = {}): SvgFrame {
-  const b = artBounds(art);
+  const b0 = artBounds(art);
+  const b = { ...b0 };
+  if (o.shadow) {
+    // Room for the ground shadow below the ground line and beside narrow forms.
+    const rx = ((b0.maxX - b0.minX) * GROUND_SHADOW.widthShare) / 2;
+    b.maxY = Math.max(b.maxY, rx * GROUND_SHADOW.flat);
+  }
   const bw = b.maxX - b.minX;
   const bh = b.maxY - b.minY;
   const margin = o.marginPx ?? 1;
   if (lod === 'rig') {
-    const pxPerUnit = displayHeightPx(art.size.cls, art.size.scale, o.format ?? 'singles') / bh;
+    const pxPerUnit =
+      displayHeightPx(art.size.cls, art.size.scale, o.format ?? 'singles') / (b0.maxY - b0.minY);
     const w = outlinePx / pxPerUnit;
     const pad = w + margin / pxPerUnit;
     const vb: [number, number, number, number] = [b.minX - pad, b.minY - pad, bw + 2 * pad, bh + 2 * pad];
@@ -229,13 +133,48 @@ export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOpt
   };
 }
 
+/** Screen px rules for the level of detail (style v2). */
+export const LOD_PX = {
+  /** Markings whose smallest side is below this are dropped. */
+  mark: 2,
+  /** Gloss highlights on shapes smaller than this are dropped. */
+  highlightShape: 14,
+  /** Interior lines shorter than this are dropped. */
+  lineLength: 6,
+} as const;
+
+/** Interior line width in screen px: never below the 1.5 px detail floor. */
+export function interiorLinePx(outlinePx: number, weight = 1): number {
+  return Math.max(MIN_DETAIL_PX, outlinePx * INTERIOR_LINE_FACTOR * weight);
+}
+
+const ringsPath = (rings: Pt[][]) =>
+  rings.map((ring) => `M${ring.map(([x, y]) => `${n2(x)} ${n2(y)}`).join('L')}Z`).join('');
+
+function lineLength(p: Prim): number {
+  let t = 0;
+  for (const ring of primRings(p))
+    for (let i = 1; i < ring.length; i++) {
+      const a = ring[i - 1] as Pt;
+      const b = ring[i] as Pt;
+      t += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }
+  return t;
+}
+
 /**
  * Renders a form. `outlinePx` is the visible outline width in screen px at this level of detail
  * (icon and card: a square box; rig: the battle display height of the size class).
+ *
+ * Style v2 paint order per piece: outline under, then each shape in its flat slot colour with the
+ * surface's volume overlay, then countershading and markings (clipped to the piece, shaded over the
+ * piece's box), the gloss highlight, and interior lines. Eyes follow the last head piece.
  */
 export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOptions = {}): string {
-  const fr = svgFrame(art, lod, outlinePx, o);
+  const shadowOn = (o.shadow ?? lod === 'card') && o.silhouette !== true;
+  const fr = svgFrame(art, lod, outlinePx, { ...o, shadow: shadowOn });
   const w = fr.outlineUnits;
+  const k = fr.pxPerUnit;
   const sil = o.silhouette === true;
   const silFill = o.silhouetteColour ?? '#000000';
   const shadeOn = o.shade !== false && !sil;
@@ -246,7 +185,6 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
     const c = art.palette[s];
     return c ?? art.palette.base;
   };
-  const shadeColour = (s: PaletteSlot) => darken(colour(s), SHADE.darkenL);
   const defs: string[] = [];
   const body: string[] = [];
   const order = art.pieces.map((p, i) => ({ p, i })).sort((a, b) => a.p.z - b.p.z || a.i - b.i);
@@ -254,11 +192,29 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
   for (const { p, i } of order) if (p.bone === 'head') eyesAfter = i;
   if (eyesAfter < 0) eyesAfter = order.length ? (order[order.length - 1] as { i: number }).i : -1;
   const sw = n2(2 * w);
-  const lw = n2(w * INTERIOR_LINE_FACTOR);
+  const overlays = new Set<string>();
+  const overlay = (s: Surface, far: boolean) => {
+    const id = `${pre}-v${far ? 'f' : ''}-${s}`;
+    if (!overlays.has(id)) {
+      overlays.add(id);
+      defs.push(overlayGradient(id, s, far));
+    }
+    return `url(#${id})`;
+  };
+
+  if (shadowOn) {
+    const b = artBounds(art);
+    const id = `${pre}-shadow`;
+    defs.push(shadowGradient(id));
+    const rx = ((b.maxX - b.minX) * GROUND_SHADOW.widthShare) / 2;
+    body.push(
+      `<g data-shadow="1"><ellipse cx="${n2((b.minX + b.maxX) / 2)}" cy="0" rx="${n2(rx)}" ry="${n2(rx * GROUND_SHADOW.flat)}" fill="url(#${id})"/></g>`,
+    );
+  }
 
   for (const { p: piece, i } of order) {
-    const far = FAR_SIDE.test(piece.bone) && !sil && o.shade !== false;
-    const paint = (slot: PaletteSlot) => (far ? shadeColour(slot) : colour(slot));
+    const far = FAR_SIDE.test(piece.bone) && shadeOn;
+    const surf = pieceSurface(art, piece);
     const fills = piece.prims.filter((q) => !q.mark && !isInteriorLine(q));
     const marks = piece.prims.filter((q) => q.mark && !isInteriorLine(q));
     const lines = piece.prims.filter((q) => isInteriorLine(q));
@@ -271,51 +227,72 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
           .join('')}</g>`,
       );
     }
-    for (const q of fills) g.push(`<path d="${primPathData(q)}" fill="${paint(q.fill)}"/>`);
-    if (!sil) {
+    for (const q of fills) {
+      const d = primPathData(q);
+      g.push(`<path d="${d}" fill="${colour(q.fill)}"/>`);
+      if (shadeOn) g.push(`<path d="${d}" fill="${overlay(surf, far)}"/>`);
+    }
+    if (!sil && fills.length) {
+      const pb = pieceBounds(piece);
       const clipId = `${pre}-c${i}`;
-      if (marks.length) {
-        defs.push(
-          `<clipPath id="${clipId}">${fills.map((q) => `<path d="${primPathData(q)}"/>`).join('')}</clipPath>`,
-        );
-        g.push(
-          `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${paint(q.fill)}"/>`).join('')}</g>`,
-        );
-      }
-      if (shadeOn && !far && fills.length) {
-        const pb = emptyBounds();
-        for (const q of fills) for (const r of primRings(q)) for (const pt of r) addPt(pb, pt);
-        const bw = pb.maxX - pb.minX;
-        const bh = pb.maxY - pb.minY;
-        if (Math.min(bw, bh) >= SHADE.minPieceUnits) {
-          // Crescent shade: the piece minus a copy of itself moved up and towards the front.
-          const sx = n2(bw * SHADE.shiftX);
-          const sy = n2(-bh * SHADE.shiftY);
-          const maskId = `${pre}-m${i}`;
-          const paths = fills.map((q) => `<path d="${primPathData(q)}"/>`).join('');
+      let clipped = false;
+      const clip = () => {
+        if (!clipped)
           defs.push(
-            `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="${n2(pb.minX - 2)}" y="${n2(pb.minY - 2)}" width="${n2(bw + 4)}" height="${n2(bh + 4)}"><g fill="#FFFFFF">${paths}</g><g fill="#000000" transform="translate(${sx} ${sy})">${paths}</g></mask>`,
+            `<clipPath id="${clipId}">${fills.map((q) => `<path d="${primPathData(q)}"/>`).join('')}</clipPath>`,
           );
-          const shadeMarks = marks.length
-            ? `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}</g>`
-            : '';
-          g.push(
-            `<g mask="url(#${maskId})">${fills.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}${shadeMarks}</g>`,
-          );
-        }
+        clipped = true;
+        return `url(#${clipId})`;
+      };
+      // Countershading, patches and generated markings, shaded over the piece's box.
+      const inner: { d: string; fill: string }[] = [];
+      const belly = bellyRings(piece);
+      if (belly.length && piece.belly) inner.push({ d: ringsPath(belly), fill: colour(piece.belly.fill) });
+      for (const q of marks) {
+        const mb = primBounds(q);
+        if (Math.min(mb.maxX - mb.minX, mb.maxY - mb.minY) * k >= LOD_PX.mark)
+          inner.push({ d: primPathData(q), fill: colour(q.fill) });
       }
-      if (lines.length) {
+      if (piece.marking) {
+        const shapes = markingShapes(piece);
+        if (shapes.length && Math.min(...shapes.map((m) => m.minSide)) * k >= LOD_PX.mark)
+          inner.push({ d: shapes.map((m) => ringsPath(m.rings)).join(''), fill: colour(piece.marking.fill) });
+      }
+      if (inner.length) {
+        const parts = inner.map((m) => `<path d="${m.d}" fill="${m.fill}" fill-rule="evenodd"/>`);
+        if (shadeOn) {
+          const gid = `${pre}-p${i}`;
+          defs.push(overlayGradient(gid, surf, far, pb));
+          parts.push(`<path d="${inner.map((m) => m.d).join('')}" fill="url(#${gid})" fill-rule="evenodd"/>`);
+        }
+        g.push(`<g clip-path="${clip()}">${parts.join('')}</g>`);
+      }
+      // Gloss highlight on the largest shape.
+      const main = mainPrim(piece);
+      if (shadeOn && !far && main) {
+        const mb = primBounds(main);
+        const hl = highlightSvg(mb, surf);
+        if (
+          hl &&
+          Math.min(mb.maxX - mb.minX, mb.maxY - mb.minY) * k >= LOD_PX.highlightShape &&
+          hl.minPx * k >= MIN_DETAIL_PX
+        )
+          g.push(`<g clip-path="${clip()}">${hl.markup}</g>`);
+      }
+    }
+    if (!sil && lines.length) {
+      for (const q of lines) {
+        if (lineLength(q) * k < LOD_PX.lineLength) continue;
+        const lw = interiorLinePx(outlinePx, q.w ?? 1) / k;
         g.push(
-          `<g fill="none" stroke="${outline}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round">${lines
-            .map((q) => `<path d="${primPathData(q)}"/>`)
-            .join('')}</g>`,
+          `<path d="${primPathData(q)}" fill="none" stroke="${outline}" stroke-width="${n2(lw)}" stroke-linecap="round" stroke-linejoin="round"/>`,
         );
       }
     }
     g.push('</g>');
     body.push(g.join(''));
     if (i === eyesAfter && !sil && art.eyes.at.length) {
-      body.push(`<g data-bone="eyes">${eyesSvg(art.eyes, colour, outline, w)}</g>`);
+      body.push(`<g data-bone="eyes">${eyesSvg(art.eyes, { colour, outline, k, pre, defs })}</g>`);
     }
   }
   const [vx, vy, vw, vh] = fr.viewBox;
