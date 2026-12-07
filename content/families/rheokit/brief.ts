@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   plan: 'saurian',
   motion: 'breathe idle; lunge attack (Rheostorm strikes upward, Rheoblaze slams)',
   typeLogic:
-    'Dragon: a long sprawling crocodilian with a ridge of paired keel scutes and a paddle tail crested with short fins; no wings at all. Electric: the porcelain insulator knob with a copper collar on the snout tip, copper scute tips, cyan-white sparks crackling round the knob. The fire branch turns the hide to soot, the scute tips to ember glow and the knob red-hot.',
+    'Dragon: a long sprawling crocodilian with a ridge of paired keel scutes and a paddle tail crested with short fins; only small skin flaps at the shoulders (the pinned wings) and two bony knobs behind the eyes (the pinned horns), never true dragon wings or horns. Electric: the porcelain insulator knob with a copper collar on the snout tip, copper scute tips, cyan-white sparks crackling round the knob. The fire branch turns the hide to soot, the scute tips to ember glow and the knob red-hot.',
   palette: { base: '#4F6B58', second: '#D8CC9C', accent: '#E4F8FA', extra: '#C7773F' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -93,7 +93,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a small purple winged quadruped dragon hero with a gold belly and swept-back horns. Nothing of that is left: no wings, no horns, no purple or gold; this is an olive crocodilian with a needle snout.',
+    'Danger list: a small purple winged quadruped dragon hero with a gold belly and swept-back horns. Nothing of that is left: no feathered or membrane wings and no swept-back horns (only small shoulder skin flaps and brow knobs), no purple or gold; this is an olive crocodilian with a needle snout.',
     'Danger list: a big-jawed blue cartoon crocodile with red back spikes, and a sandy desert crocodile with black stripes and dark eye patches. The needle snout and the porcelain knob are the signature: never a broad jaw, no red back spikes, no stripes or eye patches.',
     'Danger list: an orange dragon with a flame on its tail. The fire branch glows only in its scute tips and knob, never a tail flame.',
     'Archetypes avoided: a broad-jawed swamp gator; a dragon carrying a battery; a sail-backed reptile (the scutes stay short paired keels).',
