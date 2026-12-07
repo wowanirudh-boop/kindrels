@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lf, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'ammorbit';
 /** Night-indigo stalk and arms, pale star-stone plates and face, pale gold star dots, dusk-blue fringe. */
@@ -54,7 +54,7 @@ function arm(pts: XY[], w: number, h: number, step = 15): Prim[] {
   const end = pts[pts.length - 1] as XY;
   return [
     pa('base', `M${L.join('L')}L${R.reverse().join('L')}Z`),
-    sub(pa('extra', tube(pts.map((q) => [q[0], q[1], 5] as [number, number, number]))), 0.4),
+    lw(`M${pts.map((q) => `${q[0]} ${q[1]}`).join('L')}`, 0.6),
     sub(ci('accent', end[0], end[1], 7.5), 0.45),
   ];
 }

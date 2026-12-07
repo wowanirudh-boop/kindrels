@@ -35,11 +35,11 @@ function leaf(x: number, y: number, s: number, a: number): Prim[] {
   const fx = r(x + Math.cos(t) * s * 0.45);
   const fy = r(y + Math.sin(t) * s * 0.45);
   return [
-    sub(lf('accent', x, y, r(x + Math.cos(t) * s * 1.35), r(y + Math.sin(t) * s * 1.35), Math.max(14, r(s)), 3), 0.45),
-    lw(
-      `M${fx} ${fy}L${r(x + Math.cos(t) * s * 1.2)} ${r(y + Math.sin(t) * s * 1.2)}`,
-      0.5,
+    sub(
+      lf('accent', x, y, r(x + Math.cos(t) * s * 1.35), r(y + Math.sin(t) * s * 1.35), Math.max(14, r(s)), 3),
+      0.45,
     ),
+    lw(`M${fx} ${fy}L${r(x + Math.cos(t) * s * 1.2)} ${r(y + Math.sin(t) * s * 1.2)}`, 0.5),
   ];
 }
 

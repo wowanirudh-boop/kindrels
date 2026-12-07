@@ -51,7 +51,10 @@ function arm(sh: XY, elbow: XY, wrist: XY, t: number, C: number): Prim[] {
     sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], t * 0.8, t * 0.95), 0.5),
     sub(el('extra', rd(hx), rd(hy), rd(C * 0.9), rd(C * 0.64), ang), 0.55),
     sub(el('accent', face[0], face[1], rd(C * 0.7), rd(Math.max(6.5, C * 0.42)), ang), 0.45),
-    lw(`M${at(-C * 0.35, -C * 0.3).join(' ')}Q${at(-C * 0.1, -C * 0.05).join(' ')} ${at(-C * 0.3, C * 0.12).join(' ')}`, 0.5),
+    lw(
+      `M${at(-C * 0.35, -C * 0.3).join(' ')}Q${at(-C * 0.1, -C * 0.05).join(' ')} ${at(-C * 0.3, C * 0.12).join(' ')}`,
+      0.5,
+    ),
     lw(
       `M${at(-C * 0.75, -C * 0.4).join(' ')}Q${at(-C * 0.95, 0).join(' ')} ${at(-C * 0.75, C * 0.4).join(' ')}`,
       0.6,
@@ -206,7 +209,18 @@ const knot = (x: number, y: number, r: number): Prim[] => [sub(el('extra', x, y,
 /** Short bark wing pads lying flat along the back, with a vein. */
 const pads = (x: number, y: number, tx: number, ty: number, w: number): Prim[] => [
   sub(lf('base', x, y, tx, ty, w, -2), 0.5),
-  sub(lf('second', rd(x + (tx - x) * 0.35), rd(y + (ty - y) * 0.35 - 2), rd(x + (tx - x) * 0.8), rd(y + (ty - y) * 0.8 - 2), Math.max(12, rd(w * 0.7)), -1), 0.4),
+  sub(
+    lf(
+      'second',
+      rd(x + (tx - x) * 0.35),
+      rd(y + (ty - y) * 0.35 - 2),
+      rd(x + (tx - x) * 0.8),
+      rd(y + (ty - y) * 0.8 - 2),
+      Math.max(12, rd(w * 0.7)),
+      -1,
+    ),
+    0.4,
+  ),
   lw(`M${x} ${y}L${rd(x + (tx - x) * 0.85)} ${rd(y + (ty - y) * 0.85)}`, 0.6),
 ];
 

@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('zastrino'),
   version: 3,
   concept:
-    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
   inspiration: [
     'woolly rhinoceros: long flattened front horn, small second horn, high shoulder hump, a shaggy reddish-brown coat with a long belly fringe, short pillar legs and three-toed feet',
     'hoar frost settling on the tips of long winter fur',

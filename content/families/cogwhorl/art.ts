@@ -133,13 +133,7 @@ function rotifer(p: Spec): { pieces: ArtPiece[]; F: Frame } {
   );
   const pieces: ArtPiece[] = [
     px('foot', 'body', 2, { surface: 'gel' }, ...foot(p.feet, p.toe)),
-    px(
-      'head',
-      'head',
-      3,
-      { surface: 'gel', role: 'feature' },
-      ...head(F, p.head[0], p.head[1]),
-    ),
+    px('head', 'head', 3, { surface: 'gel', role: 'feature' }, ...head(F, p.head[0], p.head[1])),
     px('lorica', 'body', 4, { surface: 'metal' }, ...lorica(F, p.spines === true, p.plates)),
     ...wheels,
   ];

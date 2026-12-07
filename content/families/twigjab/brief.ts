@@ -98,7 +98,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: an upright green mantis with blade forearms and leaf-like wings; a crustacean with boxing claws. Here the body is a thin bark-brown twig held level, the wings are short bark pads or absent, and the last foreleg segment is a dark knotted-wood hammer with a rust strike face, never blades, pincers or glove-like balls.',
     'Catalog neighbours: Exojab and Rusefist (boxing mantises with clubs) are upright and padded or gold; Mortwig (dead-leaf mantis) and Bowreed (reed mantis) carry leaves or reed blades, not hammers.',
   ],
-  nameNotes: 'Twig + jab; twig + brawl; twig + maul; twig + wader. All share the Twig- prefix, which now matches the stick-mantis body directly.',
+  nameNotes:
+    'Twig + jab; twig + brawl; twig + maul; twig + wader. All share the Twig- prefix, which now matches the stick-mantis body directly.',
   alternates: ['Twigpunch', 'Knucklemantis', 'Twigsnorkel'],
   lore: 'Canal workers hear a Twigjab before they see it: a sharp crack from a dead branch that was not there yesterday, and a snail shell split clean in two.',
 };

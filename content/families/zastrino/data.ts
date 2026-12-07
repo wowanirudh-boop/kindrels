@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Zastrino',
         types: ['ice', 'normal'],
         base: {
-          hp: 100,
-          atk: 98,
-          def: 69,
-          spa: 86,
-          spd: 73,
-          spe: 57,
+          hp: 96,
+          atk: 94,
+          def: 87,
+          spa: 82,
+          spd: 70,
+          spe: 54,
         },
         anatomy: ['legs', 'jaws', 'horns', 'tail'],
         captureResistance: 55,
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zastrino:
-    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
 };

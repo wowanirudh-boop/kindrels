@@ -5,11 +5,11 @@ export const brief: FamilyBrief = {
   familyId: familyId('muckpad'),
   version: 2,
   concept:
-    'A slow, muddy river manatee of the flooded forest that drifts so long in the shallows that a mat of water hyacinth tangles round its tail and duckweed speckles its hide; the old ones rear up out of the water holding a violet hyacinth spike in one flipper.',
+    'A slow, heavy, patient river manatee of the flooded forest that drifts so long in the shallows that a mat of water hyacinth tangles round its tail and duckweed speckles its hide; the old ones rear up out of the water holding a violet hyacinth spike in one flipper.',
   inspiration: [
     'the Amazonian manatee: a smooth grey-blue river grazer with a blunt bristly snout, paddle tail and small flippers',
-    'floating water hyacinth: round glossy leaves on swollen stalks, long feathery violet roots and a spike of violet flowers',
-    'duckweed: tiny green specks that cling to anything that floats in still water',
+    'floating water hyacinth: round glossy leaves on swollen stalks, long trailing violet roots and a spike of violet flowers',
+    'duckweed: small green specks that cling to anything that floats in still water',
     'the walkway towns of the Canopy Ruins, which moor their rafts beside hyacinth beds',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
@@ -19,16 +19,18 @@ export const brief: FamilyBrief = {
     'river caves',
   ],
   plan: 'pinniped',
-  motion: 'breathe idle (a slow rise and fall); slam attack with the tail paddle, the hyacinth mat swinging after it',
+  motion:
+    'breathe idle (a slow rise and fall); slam attack with the tail paddle, the hyacinth mat swinging after it',
   typeLogic:
     'Water: a river manatee, smooth and glossy, with a paddle tail and flippers. Grass: floating water plants catch on it as it drifts: duckweed specks on the hide and a trailing mat of water-hyacinth leaves and roots tangled round the tail; nothing grows on the back.',
   palette: { base: '#6F8F9A', second: '#DCE4DC', accent: '#5FA347', extra: '#7656B0' },
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'a smooth glossy muddy blue-grey manatee body with a round paddle tail, flippers and a pale belly',
-    grass: 'green duckweed specks on the hide and round glossy hyacinth leaves with trailing violet roots draped over the tail and flippers',
+    grass:
+      'green duckweed specks on the hide and round glossy hyacinth leaves with trailing violet roots draped over the tail and flippers',
   },
-  hook: 'a trailing mat of water-hyacinth leaves and feathery violet roots tangled round its tail',
+  hook: 'a trailing mat of water-hyacinth leaves and fine violet roots tangled round its tail',
   anchors: [
     'a bare, smooth, muddy blue-grey back speckled with green duckweed',
     'blunt round snout with nostrils and a split upper lip',

@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Muckpad',
         types: ['water', 'grass'],
         base: {
-          hp: 63,
-          atk: 64,
-          def: 53,
-          spa: 46,
-          spd: 64,
-          spe: 50,
+          hp: 79,
+          atk: 60,
+          def: 50,
+          spa: 42,
+          spd: 69,
+          spe: 40,
         },
         anatomy: ['fins', 'jaws', 'tail'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['tidecaller', 'wildgrowth', 'bruiser'],
+        talentPaths: ['tidecaller', 'wildgrowth', 'marathoner'],
         talentExtras: [
           {
             id: 'muckpad-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spd',
                 mul: 1.04,
               },
             ],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'tide-pull',
+            moveId: 'sap-sip',
           },
           {
             level: 50,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'buffeting-wind',
+          'battle-cry',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'breeze-cut',
+          'snap-jab',
           'current-ram',
-          'quick-step',
+          'hold-fast',
           'leaf-dart',
           'clod-hurl',
-          'tide-pull',
+          'sap-sip',
           'breaker-slam',
           'steady-breath',
           'furrow-charge',
@@ -236,14 +236,14 @@ export const FAMILY = defineFamily(
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'gale-call',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
           'tectonic-crush',
           'wildwood-rite',
-          'zenith-plunge',
+          'vanguard-smash',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain', 'weather'],
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Muckbloom',
         types: ['water', 'grass'],
         base: {
-          hp: 101,
-          atk: 94,
-          def: 77,
-          spa: 66,
-          spd: 93,
-          spe: 69,
+          hp: 116,
+          atk: 88,
+          def: 73,
+          spa: 62,
+          spd: 102,
+          spe: 59,
         },
         anatomy: ['fins', 'jaws', 'tail'],
         captureResistance: 65,
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spd',
                 mul: 1.04,
               },
             ],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'tide-pull',
+            moveId: 'sap-sip',
           },
           {
             level: 50,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -445,16 +445,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'buffeting-wind',
+          'battle-cry',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'breeze-cut',
+          'snap-jab',
           'current-ram',
-          'quick-step',
+          'hold-fast',
           'leaf-dart',
           'clod-hurl',
-          'tide-pull',
+          'sap-sip',
           'breaker-slam',
           'steady-breath',
           'furrow-charge',
@@ -469,14 +469,14 @@ export const FAMILY = defineFamily(
           'tidal-mend',
           'all-in-rush',
           'riptide-rush',
-          'gale-call',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
           'tectonic-crush',
           'wildwood-rite',
-          'zenith-plunge',
+          'vanguard-smash',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain', 'weather'],
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   muckpad:
-    'A slow, muddy river manatee of the flooded forest that drifts so long in the shallows that a mat of water hyacinth tangles round its tail and duckweed speckles its hide; the old ones rear up out of the water holding a violet hyacinth spike in one flipper.',
+    'A slow, heavy, patient river manatee of the flooded forest that drifts so long in the shallows that a mat of water hyacinth tangles round its tail and duckweed speckles its hide; the old ones rear up out of the water holding a violet hyacinth spike in one flipper.',
   muckbloom:
     'A heavy adult that rears its fore-body up out of the water, one flipper raised to hold a violet hyacinth flower spike. Boat children in the walkway towns tuck their wishes into the hyacinth trailing from a Muckbloom’s tail; if it raises a flower by morning the wish is kept.',
 };
