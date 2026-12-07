@@ -121,6 +121,28 @@ const whips = (root: XY, tips: XY[], bend: number) =>
 
 const walk = (rows: XY[][], r: number) => rows.flatMap((p) => jointLeg('base', p, r));
 
+/** Tooth spines standing out of an ellipse rim at the given angles (degrees, in ellipse space). */
+function rimSpines(cx: number, cy: number, rx: number, ry: number, rot: number, ts: number[], len: number, fill: Slot = 'base') {
+  const a = (rot * Math.PI) / 180;
+  return ts.map((d) => {
+    const t = (d * Math.PI) / 180;
+    const lx = rx * Math.cos(t);
+    const ly = ry * Math.sin(t);
+    const x = cx + lx * Math.cos(a) - ly * Math.sin(a);
+    const y = cy + lx * Math.sin(a) + ly * Math.cos(a);
+    const nx0 = Math.cos(t) / rx;
+    const ny0 = Math.sin(t) / ry;
+    const n = Math.hypot(nx0, ny0);
+    const nx = (nx0 * Math.cos(a) - ny0 * Math.sin(a)) / n;
+    const ny = (nx0 * Math.sin(a) + ny0 * Math.cos(a)) / n;
+    return sub(lf(fill, r1(x - nx * 8), r1(y - ny * 8), r1(x + nx * len), r1(y + ny * len), 18, 0), 0.45);
+  });
+}
+
+/** A flat hexagon (rime plate) of radius r. */
+const hex = (x: number, y: number, r: number) =>
+  sub(po('extra', ...[0, 1, 2, 3, 4, 5].flatMap((i) => [r1(x + Math.cos((i * Math.PI) / 3) * r), r1(y + Math.sin((i * Math.PI) / 3) * r)])), 0.45);
+
 const langlet = form({
   id: 'langlet',
   family,
@@ -129,103 +151,23 @@ const langlet = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('whips', 'earF', 0, ...whips([40, -110], P(-104, -150, -112, -118), 40)),
-    pc('clawF', 'armF', 1, ...pincer([44, -74], [70, -100], [74, -126], [84, -206], 30, 0, 30)),
-    pc('legsF', 'legBF', 1, ...walk([P(-6, -60, -20, -32, -28, -6), P(18, -58, 14, -30, 8, -6)], 7)),
-    px(
-      'tail',
-      'tail1',
-      2,
-      shell,
-      ...tail(
-        [
-          [-40, -74, 32],
-          [-64, -68, 28],
-          [-80, -54, 24],
-          [-86, -40, 20],
-        ],
-        118,
-        36,
-        38,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      ...carapace(8, -80, 60, 42, -4),
-    ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...walk([P(0, -52, -8, -28, -16, -6), P(26, -50, 32, -28, 30, -6), P(48, -56, 62, -30, 64, -6)], 7),
-    ),
-    pc('stalks', 'head', 5, ...stalks([32, -108], [30, -134], [46, -106], [50, -132])),
-    px(
-      'claw',
-      'armN',
-      6,
-      { ...shell, role: 'hook' },
-      ...pincer([56, -60], [90, -66], [102, -94], [126, -172], 34, 0, 30),
-    ),
+    pc('whips', 'earF', 0, ...whips([40, -104], P(-84, -166, -100, -134), 36)),
+    pc('clawF', 'armF', 1, ...pincer([36, -70], [62, -82], [78, -94], [118, -116], 22, 0, 28)),
+    px('tail', 'tail1', 2, shell, ...tail([[-42, -70, 30], [-62, -54, 26], [-62, -32, 22]], 20, 34, 30)),
+    px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.3 } }, ...carapace(0, -74, 58, 44, -4)),
+    pc('legs', 'legBN', 4, ...walk([P(-14, -42, -26, -24, -30, -6), P(12, -38, 16, -22, 12, -6), P(36, -42, 48, -24, 50, -6)], 7)),
+    pc('stalks', 'head', 5, ...stalks([30, -106], [28, -122], [46, -104], [50, -120])),
+    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...pincer([46, -60], [74, -56], [92, -66], [136, -76], 26, 0, 28)),
   ],
-  eyes: { style: 'round', at: P(30, -140, 52, -138), size: 26, iris: 'accent' },
-  head: [60, -104],
-  mouth: [74, -66],
-  center: [0, -78],
+  eyes: { style: 'round', at: P(28, -130, 54, -128), size: 32, iris: 'accent' },
+  head: [40, -100],
+  mouth: [70, -60],
+  center: [0, -74],
   motion: motion('breathe', 'strike', 0.55, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'two slim pincers with red-tipped fingers raised like a greeting',
-  k: 0.89,
-  dx: -6,
+  hook: 'two small slim pincers held forward, red-tipped fingers open',
+  dx: -18,
 });
-
-/** A flat hexagon (rime plate) of radius r. */
-const hex = (x: number, y: number, r: number) =>
-  sub(
-    po(
-      'extra',
-      ...[0, 1, 2, 3, 4, 5].flatMap((i) => [
-        r1(x + Math.cos((i * Math.PI) / 3) * r),
-        r1(y + Math.sin((i * Math.PI) / 3) * r),
-      ]),
-    ),
-    0.45,
-  );
-
-/** Ice needles: leaves from each root along the given angle. */
-const needles = (roots: [number, number, number][], len: number) =>
-  roots.map(([x, y, a]) =>
-    sub(
-      lf(
-        'extra',
-        x,
-        y,
-        r1(x + Math.cos((a * Math.PI) / 180) * len),
-        r1(y + Math.sin((a * Math.PI) / 180) * len),
-        16,
-        0,
-      ),
-      0.4,
-    ),
-  );
-
-/** A crenellated rampart ridge on the carapace: square merlons with seams between them. */
-function rampart(x0: number, y0: number, n: number, w: number, h: number) {
-  const d: number[] = [x0, y0 + 14];
-  for (let i = 0; i < n; i++) {
-    const x = x0 + i * w * 1.6;
-    const lift = i * 4;
-    d.push(x, y0 - h - lift, x + w, y0 - h - lift, x + w, y0 - lift, x + w * 1.6, y0 - lift);
-  }
-  d.push(x0 + n * w * 1.6, y0 + 14 - n * 4);
-  return [
-    po('base', ...d.map(r1)),
-    lw(`M${x0 + 4} ${y0 + 6}L${r1(x0 + n * w * 1.6 - 6)} ${r1(y0 + 6 - n * 4)}`, 0.6),
-  ];
-}
 
 const langclaw = form({
   id: 'langclaw',
@@ -235,65 +177,24 @@ const langclaw = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('whips', 'earF', 0, ...whips([44, -128], P(-80, -200, -100, -176), 30)),
-    pc('clawF', 'armF', 1, ...pincer([44, -88], [70, -118], [84, -138], [134, -200], 30, 2, 26)),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...walk([P(-20, -76, -34, -44, -42, -6), P(6, -74, 0, -40, -6, -6), P(30, -74, 36, -40, 32, -6)], 7.5),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      shell,
-      ...tail(
-        [
-          [-40, -96, 34],
-          [-62, -108, 30],
-          [-76, -128, 26],
-          [-80, -150, 22],
-        ],
-        -96,
-        34,
-        44,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      ...carapace(12, -98, 64, 40, -6),
-    ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...walk(
-        [P(-12, -70, -20, -40, -28, -6), P(16, -68, 22, -38, 18, -6), P(42, -70, 56, -40, 58, -6)],
-        7.5,
-      ),
-    ),
-    pc('stalks', 'head', 5, ...stalks([44, -126], [42, -150], [58, -124], [62, -148])),
-    px(
-      'claw',
-      'armN',
-      6,
-      { ...shell, role: 'hook' },
-      ...pincer([62, -78], [94, -86], [106, -112], [150, -170], 34, 3, 26),
-    ),
+    pc('whips', 'earF', 0, ...whips([50, -100], P(-90, -150, -110, -126), 20)),
+    pc('clawF', 'armF', 1, ...pincer([56, -86], [74, -120], [82, -146], [104, -206], 26, 2, 26)),
+    pc('legsF', 'legBF', 1, ...walk([P(2, -62, -6, -34, -12, -6), P(38, -62, 42, -34, 38, -6)], 8)),
+    px('tail', 'tail1', 2, shell, ...tail([[-30, -82, 30], [-54, -82, 27], [-76, -82, 24], [-94, -84, 21]], 180, 38, 34)),
+    px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.3 } }, ...carapace(30, -80, 62, 34, 0)),
+    pc('legs', 'legBN', 4, ...walk([P(-8, -56, -18, -30, -26, -6), P(26, -54, 28, -28, 24, -6), P(58, -56, 70, -30, 74, -6)], 8)),
+    pc('stalks', 'head', 5, ...stalks([64, -108], [62, -128], [78, -106], [82, -126])),
+    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...pincer([74, -64], [106, -54], [124, -58], [180, -52], 30, 2, 24)),
   ],
-  eyes: { style: 'round', at: P(42, -156, 64, -154), size: 24, iris: 'accent' },
-  head: [56, -126],
-  mouth: [86, -84],
-  center: [-6, -98],
+  eyes: { style: 'round', at: P(62, -134, 84, -132), size: 24, iris: 'accent' },
+  head: [72, -100],
+  mouth: [100, -66],
+  center: [10, -80],
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'long spined pincers reaching forward, red-tipped fingers open',
-  k: 0.86,
-  dx: -16,
+  hook: 'one long spined pincer thrust forward low, the other raised, red-tipped fingers open',
+  k: 0.8,
+  dx: -20,
 });
 
 const langrampart = form({
@@ -304,63 +205,33 @@ const langrampart = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('whips', 'earF', 0, ...whips([40, -166], P(-96, -236, -112, -200), 30)),
-    pc('clawF', 'armF', 1, ...pincer([40, -116], [84, -138], [82, -170], [118, -250], 34, 3, 24)),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...walk([P(-30, -100, -50, -56, -56, -6), P(0, -98, -6, -52, -12, -6), P(26, -98, 34, -52, 30, -6)], 8),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      shell,
-      ...tail(
-        [
-          [-50, -116, 34],
-          [-72, -98, 30],
-          [-80, -74, 26],
-          [-72, -54, 22],
-        ],
-        30,
-        38,
-        40,
-      ),
-    ),
-    px('ridge', 'crest', 3.5, { role: 'feature' }, ...rampart(-48, -160, 4, 18, 30)),
+    pc('whips', 'earF', 0, ...whips([30, -200], P(-80, -252, -96, -220), 30)),
+    pc('clawF', 'armF', 1, ...pincer([22, -172], [46, -214], [70, -232], [124, -270], 28, 3, 26)),
+    pc('legsF', 'legBF', 1, ...walk([P(16, -104, 8, -56, 4, -6)], 9)),
+    px('tail', 'tail1', 2, shell, ...tail([[-22, -100, 34], [-36, -70, 30], [-38, -42, 26], [-26, -20, 22]], 10, 30, 40)),
     px(
       'body',
       'body',
       3,
       { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      ...carapace(6, -128, 70, 50, -8),
+      ...rimSpines(4, -150, 64, 44, -62, [-150, -120, -90, -60], 30),
+      ...carapace(4, -150, 64, 44, -62),
+      lw('M-40 -146Q-14 -134 2 -110', 0.6),
+      lw('M-24 -186Q4 -170 22 -142', 0.6),
     ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...walk([P(-20, -92, -34, -50, -40, -6), P(10, -90, 14, -48, 8, -6), P(38, -92, 52, -50, 54, -6)], 8.5),
-    ),
-    pc('stalks', 'head', 5, ...stalks([44, -162], [44, -186], [58, -160], [62, -184])),
-    px(
-      'claw',
-      'armN',
-      6,
-      { ...shell, role: 'hook' },
-      ...pincer([58, -104], [104, -116], [112, -150], [136, -236], 40, 4, 22),
-    ),
+    pc('legs', 'legBN', 4, ...walk([P(-4, -108, -26, -62, -32, -6), P(28, -124, 52, -104, 56, -78)], 9)),
+    pc('stalks', 'head', 5, ...stalks([34, -194], [30, -214], [48, -188], [52, -208])),
+    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...pincer([36, -136], [80, -118], [100, -134], [150, -150], 50, 0, 14)),
   ],
-  eyes: { style: 'keen', at: P(42, -192, 64, -190), size: 24, iris: 'accent' },
-  head: [56, -160],
-  mouth: [86, -112],
-  center: [-6, -128],
+  eyes: { style: 'keen', at: P(28, -220, 52, -214), size: 26, iris: 'accent' },
+  head: [40, -190],
+  mouth: [64, -150],
+  center: [0, -140],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'great spined pincers raised in guard over a rampart-crested shell',
+  hook: 'massive mismatched pincers, a crusher and a spined cutter, held wide like a shield wall',
   k: 0.86,
-  dx: -8,
+  dx: -12,
 });
 
 const langrime = form({
@@ -371,84 +242,25 @@ const langrime = form({
   palette: rime,
   surface: 'chitin',
   pieces: [
-    pc('whips', 'earF', 0, ...whips([50, -122], P(-60, -206, -86, -184), 40)),
-    pc('clawF', 'armF', 1, ...pincer([46, -84], [74, -116], [92, -130], [140, -176], 34, 1, 22, 'extra')),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...walk(
-        [P(-26, -70, -46, -40, -54, -6), P(4, -68, -4, -36, -10, -6), P(30, -68, 38, -36, 34, -6)],
-        8.5,
-      ),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      shell,
-      ...tail(
-        [
-          [-46, -88, 34],
-          [-70, -80, 30],
-          [-88, -68, 26],
-          [-100, -54, 22],
-        ],
-        150,
-        34,
-        36,
-      ),
-    ),
-    px(
-      'spines',
-      'crest',
-      2,
-      { surface: 'gel' },
-      ...needles(
-        [
-          [-34, -118, -116],
-          [-4, -130, -96],
-          [26, -132, -78],
-        ],
-        58,
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      ...carapace(14, -94, 70, 44, -4),
-      hex(0, -110, 15),
-    ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...walk(
-        [P(-16, -64, -26, -36, -34, -6), P(14, -62, 20, -34, 16, -6), P(42, -64, 56, -36, 58, -6)],
-        8.5,
-      ),
-    ),
-    pc('stalks', 'head', 5, ...stalks([52, -128], [52, -150], [66, -126], [70, -148])),
-    px(
-      'claw',
-      'armN',
-      6,
-      { ...shell, role: 'hook' },
-      ...pincer([64, -70], [100, -74], [116, -96], [168, -126], 40, 3, 22, 'extra'),
-      hex(126, -102, 11),
-    ),
+    pc('clawF', 'armF', 0, ...pincer([10, -78], [-14, -112], [-40, -124], [-104, -150], 30, 2, 24, 'extra')),
+    pc('legsF', 'legBF', 1, ...walk([P(0, -46, -20, -30, -30, -6), P(34, -46, 46, -28, 56, -6)], 8.5)),
+    px('tail', 'tail1', 2, shell, ...tail([[-50, -58, 30], [-76, -52, 27], [-100, -46, 24], [-120, -40, 20]], 170, 36, 32)),
+    px('spines', 'crest', 2, { surface: 'gel' }, ...rimSpines(14, -64, 74, 36, 0, [-140, -110, -80, -50], 40, 'extra')),
+    px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.3 } }, ...carapace(14, -64, 74, 36, 0), hex(-10, -76, 14), hex(22, -82, 12)),
+    pc('legs', 'legBN', 4, ...walk([P(-20, -40, -46, -26, -58, -6), P(14, -36, 14, -20, 10, -6), P(46, -40, 68, -24, 78, -6)], 8.5)),
+    pc('stalks', 'head', 5, ...stalks([60, -90], [62, -110], [74, -88], [80, -106])),
+    pc('whips', 'earN', 5, ...whips([78, -96], P(150, -170, 120, -184), -30)),
+    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...pincer([62, -46], [100, -34], [122, -40], [178, -40], 34, 3, 26, 'extra'), hex(134, -40, 10)),
   ],
-  eyes: { style: 'keen', at: P(50, -156, 72, -154), size: 24, iris: 'accent' },
-  head: [60, -126],
-  mouth: [92, -80],
-  center: [0, -94],
+  eyes: { style: 'keen', at: P(60, -116, 82, -112), size: 24, iris: 'accent' },
+  head: [70, -88],
+  mouth: [96, -50],
+  center: [0, -64],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'great reaching pincers bristling with ice needles, crusted with rime plates',
-  k: 0.77,
-  dx: -12,
+  hook: 'pincers flung wide, one forward and one back, bristling with ice needles and rime plates',
+  k: 0.78,
+  dx: -10,
 });
 
 export default {

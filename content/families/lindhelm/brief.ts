@@ -9,7 +9,7 @@ export const brief: FamilyBrief = {
     'A long-necked sea-dragon that hauls out on fjord skerries on four broad flippers; its skull grows a steel-grey helm crest and a row of steel-tipped fin spines runs down its back.',
   inspiration: [
     'long-necked marine reptiles from the fossil record (neck and flippers only)',
-    'old fjord sea-dragon tales and the overlapping plates of helmet neck guards',
+    'old fjord sea-dragon tales and the brow guards of old iron helmets',
   ],
   catalog: { kind: 'shared', home: 'fjord', tier: 2, regions: ['fjord', 'sky-shelf'] },
   habitats: ['Fjord Isles outer skerries', 'Sky Shelf cloud lakes'],
@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     dragon: 'a long serpentine neck, a swept-back crest spike and a dorsal fin ridge',
-    metal: 'steel-grey plates with straight edges and rivet seams: the skull crest and the spine tips',
+    metal: 'steel-grey blades with straight edges and seams: the brow blade and the spine tips',
   },
   hook: 'a steel crest grown from the skull: a brow ridge swept back into a long blade',
   anchors: [
