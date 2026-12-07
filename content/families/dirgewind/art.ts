@@ -15,7 +15,6 @@ import {
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -58,8 +57,24 @@ function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY, coverts = true) {
   const k2 = mid(mid(W, t0, 0.6), c, 0.35);
   return [
     pa('second', `${d}Z`),
-    ...(coverts ? [sub(pa('second', `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}L${P(mid(W, t0, 0.6))}Q${P(mid(k2, c, -0.1))} ${P(k2)}Q${P(mid(k1, B, 0.2))} ${P(k1)}Q${P(mid(k1, S, 0.5))} ${P(mid(S, B, 0.35))}Z`), 0.5),
-    sub(pa('second', `M${P(k1)}Q${P(mid(k2, c, 0.1))} ${P(k2)}L${P(mid(k2, c, 0.45))}Q${P(mid(c, B, 0.3))} ${P(mid(B, S, 0.3))}Z`), 0.45)] : []),
+    ...(coverts
+      ? [
+          sub(
+            pa(
+              'second',
+              `M${P(S)}Q${P([W[0] + 10, W[1] - 14])} ${P(W)}L${P(mid(W, t0, 0.6))}Q${P(mid(k2, c, -0.1))} ${P(k2)}Q${P(mid(k1, B, 0.2))} ${P(k1)}Q${P(mid(k1, S, 0.5))} ${P(mid(S, B, 0.35))}Z`,
+            ),
+            0.5,
+          ),
+          sub(
+            pa(
+              'second',
+              `M${P(k1)}Q${P(mid(k2, c, 0.1))} ${P(k2)}L${P(mid(k2, c, 0.45))}Q${P(mid(c, B, 0.3))} ${P(mid(B, S, 0.3))}Z`,
+            ),
+            0.45,
+          ),
+        ]
+      : []),
     ...shafts,
   ];
 }

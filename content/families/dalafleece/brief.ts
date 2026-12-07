@@ -18,12 +18,15 @@ export const brief: FamilyBrief = {
     'Normal: a plain, gentle herd animal of soft rounded fleece; her power is size and patience, not an element.',
   palette: { base: '#F3EEE4', second: '#B5804F', accent: '#D99088', extra: '#4A3A33' },
   typeCueSlot: 'base',
-  shapeCues: { normal: 'plain rounded fleece masses, soft hanging locks, gentle curves and no spikes' },
-  hook: 'a heavy cream ruff of long locks on her chest and neck, under a tall neck and banana ears',
+  shapeCues: {
+    normal:
+      'plain rounded fleece masses, soft hanging locks, gentle curves and no spikes; a pale ring of curled locks on the flank',
+  },
+  hook: 'a long flowing train of layered cream locks hanging from her neck and chest almost to the ground, under a tall neck and banana ears',
   anchors: [
     'fleece hanging in long pointed locks along the belly',
     'fawn face, legs and banana ears curving inwards',
-    'a soft split lip and dark eyes with long lashes',
+    'a soft split lip, dark eyes and a long forelock crest swept up between the ears',
     'padded two-toed feet with dark nails',
   ],
   eyes: 'gentle (large, dark, calm, long-lidded), two, set high on the small fawn head',
@@ -35,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['normal'],
-      change: 'single form: a towering long-necked camelid with a heavy fleece ruff',
+      change:
+        'single form: a towering long-necked camelid, head held high, with a fleece train to the ground',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],

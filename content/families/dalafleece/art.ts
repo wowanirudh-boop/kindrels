@@ -44,6 +44,19 @@ function fleece(back: string, from: XY, to: XY, n: number, drop: number): string
 const locks = (pts: [number, number, number][]) =>
   pts.map(([x, y, l]) => lw(`M${x} ${y}Q${x - 5} ${y + l / 2} ${x + 1} ${y + l}`, 0.6));
 
+/** The normal-type cue: a pale rosette of curled locks on the flank, six short curls in a ring. */
+const rosette = (cx: number, cy: number, rad: number) =>
+  [0, 1, 2, 3, 4, 5].map((i) => {
+    const a = (i * Math.PI) / 3;
+    const x = cx + Math.cos(a) * rad;
+    const y = cy + Math.sin(a) * rad;
+    const t = a + Math.PI / 2;
+    return lw(
+      `M${r(x - Math.cos(t) * 8)} ${r(y - Math.sin(t) * 8)}Q${r(x + Math.cos(a) * 6)} ${r(y + Math.sin(a) * 6)} ${r(x + Math.cos(t) * 8)} ${r(y + Math.sin(t) * 8)}`,
+      0.6,
+    );
+  });
+
 /** A slender camelid leg on a padded two-toed foot with dark nails. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
   limb({
@@ -71,16 +84,16 @@ const dalafleece = form({
       'legsF',
       'legFF',
       1,
-      ...leg([40, -102], [44, -58], [40, -14], 13),
-      ...leg([-64, -102], [-74, -58], [-62, -14], 15),
+      ...leg([40, -122], [44, -68], [40, -14], 13),
+      ...leg([-58, -122], [-68, -68], [-56, -14], 15),
     ),
-    pc('tail', 'tail1', 2, sub(tuft('base', [-84, -136], [-108, -106], 3, 22), 0.45)),
+    pc('tail', 'tail1', 2, sub(tuft('base', [-78, -156], [-104, -122], 3, 22), 0.45)),
     pc(
       'legs',
       'legFN',
       3,
-      ...leg([58, -98], [64, -56], [62, -14], 14),
-      ...leg([-46, -98], [-58, -56], [-44, -14], 16),
+      ...leg([58, -118], [64, -66], [62, -14], 14),
+      ...leg([-40, -118], [-52, -66], [-38, -14], 16),
     ),
     px(
       'body',
@@ -89,76 +102,75 @@ const dalafleece = form({
       fur,
       pa(
         'base',
-        fleece('C80 -136 56 -164 12 -166C-40 -168 -100 -158 -98 -114', [-94, -104], [74, -104], 7, 34),
+        fleece('C78 -156 56 -184 12 -186C-36 -188 -94 -178 -92 -134', [-88, -124], [72, -124], 6, 32),
       ),
       ...locks([
-        [-60, -136, 24],
-        [-28, -142, 26],
-        [6, -140, 26],
-        [-44, -108, 22],
-        [-10, -112, 22],
-        [26, -114, 22],
+        [-60, -160, 24],
+        [-58, -130, 22],
+        [30, -160, 24],
+        [26, -132, 22],
       ]),
+      ...rosette(-16, -150, 20),
+    ),
+    px(
+      'train',
+      'body',
+      5,
+      { surface: 'fur', role: 'hook' },
+      tuft('base', [48, -176], [72, -26], 5, 86),
+      sub(tuft('base', [58, -136], [86, -20], 4, 60), 0.45),
+      lw('M52 -120Q48 -90 54 -60', 0.6),
+      lw('M90 -92Q92 -70 94 -50', 0.6),
     ),
     px(
       'neck',
       'head',
       6,
       fur,
-      ca('base', 42, -126, 74, -214, 32, 22),
-      sub(tuft('base', [66, -196], [84, -150], 4, 34), 0.45),
-      sub(tuft('base', [56, -160], [80, -104], 5, 50), 0.45),
-    ),
-    px(
-      'ruff',
-      'body',
-      5,
-      { surface: 'fur', role: 'hook' },
-      tuft('base', [50, -150], [74, -66], 6, 80),
-      lw('M54 -128Q52 -104 58 -84', 0.6),
-      lw('M72 -126Q74 -102 78 -80', 0.6),
-      lw('M62 -196Q60 -180 64 -168', 0.6),
+      ca('base', 42, -146, 76, -232, 32, 22),
+      sub(tuft('base', [68, -216], [88, -164], 4, 34), 0.45),
+      sub(tuft('base', [58, -180], [84, -118], 5, 50), 0.45),
     ),
     px(
       'ears',
       'earN',
       7,
       { surface: 'fur', role: 'feature' },
-      lf('second', 70, -232, 66, -272, 17, 9),
-      lf('second', 82, -234, 96, -270, 17, -9),
-      lw('M72 -240Q70 -254 70 -264', 0.6),
+      lf('second', 72, -250, 68, -290, 17, 9),
+      lf('second', 84, -252, 98, -288, 17, -9),
+      lw('M74 -258Q72 -272 72 -282', 0.6),
     ),
     px(
       'head',
       'head',
       8,
       fur,
-      el('second', 88, -224, 26, 18, 18),
-      sub(tuft('base', [74, -238], [70, -256], 3, 24), 0.45),
-      ...muzzle('second', 106, -210, 13, 11, { nose: 'extra', rot: 24 }),
-      lw('M116 -206L114 -198', 0.6),
-      ln('M66 -214Q72 -206 82 -206'),
+      el('second', 90, -242, 26, 18, 18),
+      ...muzzle('second', 108, -228, 13, 11, { nose: 'extra', rot: 24 }),
+      sub(tuft('base', [80, -252], [104, -278], 3, 22), 0.45),
+      lw('M118 -224L116 -216', 0.6),
+      ln('M68 -232Q74 -224 84 -224'),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [84, -228],
-      [98, -226],
+      [86, -246],
+      [100, -244],
     ],
-    size: 22,
+    size: 23,
     iris: 'extra',
     lidFill: 'second',
   },
-  head: [88, -224],
-  mouth: [112, -204],
-  center: [-10, -120],
+  head: [90, -242],
+  mouth: [114, -222],
+  center: [-10, -140],
   motion: motion('sway', 'strike', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'a heavy cream ruff of long locks on her chest and neck, under a tall neck and banana ears',
+  hook: 'a long flowing train of layered cream locks from neck and chest almost to the ground',
   batch: 'p03',
-  k: 0.86,
-  dx: 4,
+  k: 0.82,
+  dx: 0,
 });
 
 export default {

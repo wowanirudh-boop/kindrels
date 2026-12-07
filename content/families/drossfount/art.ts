@@ -1,42 +1,105 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, limb, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'drossfount';
-/** Verdigris skin and gate plates, a pale belly, running water, weathered bronze bands and dapples. */
+/** Verdigris skin and crest, a pale belly and toe pads, running water, weathered bronze rims, rivets and dapples. */
 const palette = { base: '#2F8C8C', second: '#E3D6AE', accent: '#86D8EE', extra: '#B87A3E' };
 type XY = [number, number];
+const r = Math.round;
 
-/** A sprawling salamander leg: elbow out, a broad four-toed foot. */
+/** A salamander leg: haunch, shin and a broad four-toed foot with pale pads. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
   limb({
     hip,
     knee,
     ankle,
-    thigh: t * 0.72,
+    thigh: t * 0.78,
     shin: t * 0.72,
     fill: 'base',
     foot: 'paw',
+    footFill: 'second',
     toes: 4,
-    footLen: t * 2.8,
+    footLen: t * 2.9,
     dir,
   });
 
-/** A sluice-gate plate on the back: square-topped verdigris with a bronze gate band and a slot seam. */
-function gate(x: number, top: number, w: number) {
-  const l = x - w / 2;
-  const R = x + w / 2;
+/**
+ * One gate-plate of the dorsal crest: a flared plate standing on the back at `b`, leaning back by
+ * `tilt` degrees, `h` tall, with a bronze rim along its top edge and a rivet at its foot.
+ */
+function plate(b: XY, h: number, tilt: number, first = false) {
+  const a = ((tilt - 90) * Math.PI) / 180;
+  const up: XY = [Math.cos(a), Math.sin(a)];
+  const ac: XY = [-up[1], up[0]];
+  const at = (s: number, t: number): number[] => [
+    r(b[0] + up[0] * s + ac[0] * t),
+    r(b[1] + up[1] * s + ac[1] * t),
+  ];
+  const body = po(
+    'base',
+    ...at(-6, -12),
+    ...at(h - 6, -17),
+    ...at(h, -8),
+    ...at(h, 8),
+    ...at(h - 6, 17),
+    ...at(-6, 12),
+  );
   return [
-    pa(
-      'base',
-      `M${l} -66L${l} ${top + 5}Q${l} ${top} ${l + 5} ${top}L${R - 5} ${top}Q${R} ${top} ${R} ${top + 5}L${R} -66Z`,
+    first ? body : sub(body, 0.55),
+    sub(
+      po(
+        'extra',
+        ...at(h - 13, -16),
+        ...at(h - 6, -17),
+        ...at(h, -8),
+        ...at(h, 8),
+        ...at(h - 6, 17),
+        ...at(h - 13, 16),
+      ),
+      0.45,
     ),
-    sub(pa('extra', `M${l} ${top + 10}L${R} ${top + 8}L${R} ${top + 21}L${l} ${top + 23}Z`), 0.45),
-    lw(`M${x} ${top + 28}L${x} -78`, 0.6),
+    sub(ci('extra', ...(at(8, 0) as [number, number]), 6), 0.4),
   ];
 }
 
+/** A curved stream of water spilling from a channel between two plates down the flank. */
+const spill = (x: number, y: number, l: number) =>
+  pa(
+    'accent',
+    tube([
+      [x, y, 6.5],
+      [x - l * 0.3, y - 18, 6.5],
+      [x - l * 0.65, y - 10, 6],
+      [x - l * 0.85, y + 14, 6],
+    ]),
+  );
+
 /** A wrinkle fold seam along the flank. */
 const fold = (x: number, y: number, l: number) => lw(`M${x} ${y}Q${x + l / 2} ${y + 7} ${x + l} ${y}`, 0.65);
+
+const crest: [XY, number][] = [
+  [[-88, -74], 28],
+  [[-64, -82], 38],
+  [[-38, -92], 48],
+  [[-10, -104], 52],
+  [[18, -116], 48],
+  [[42, -126], 36],
+];
 
 const drossfount = form({
   id: 'drossfount',
@@ -50,107 +113,100 @@ const drossfount = form({
       'legsF',
       'legFF',
       1,
-      ...leg([40, -40], [60, -38], [66, -12], 14),
-      ...leg([-58, -40], [-78, -38], [-86, -12], 14, -1),
+      ...leg([40, -92], [62, -60], [54, -14], 15),
+      ...leg([-58, -54], [-82, -44], [-80, -12], 15, -1),
     ),
     px(
-      'gates',
       'crest',
-      2,
+      'crest',
+      5,
       { surface: 'metal', role: 'hook' },
-      ...gate(-56, -108, 28),
-      ...gate(-20, -126, 28),
-      ...gate(16, -118, 28),
-      ...gate(48, -102, 24),
+      ...crest.flatMap(([b, h], i) => plate(b, h, -14 - i * 2, i === 0)),
     ),
     px(
       'water',
       'tail1',
-      3,
+      4.5,
       { surface: 'gel', role: 'feature' },
+      spill(30, -150, 44),
+      spill(2, -144, 44),
+      spill(-26, -132, 44),
       pa(
         'accent',
         tube([
-          [60, -78, 6],
-          [20, -82, 7],
-          [-30, -80, 7],
-          [-70, -76, 7],
-          [-90, -78, 6],
-          [-106, -70, 5],
-          [-112, -60, 5],
+          [-80, -96, 6.5],
+          [-94, -104, 6],
+          [-104, -92, 6],
+          [-106, -72, 5.5],
         ]),
       ),
-      lw('M10 -82Q24 -84 34 -80', 0.6),
     ),
     px(
       'body',
       'body',
       4,
       {
-        belly: { fill: 'second', depth: 0.22 },
-        marking: { kind: 'dapples', fill: 'extra', n: 6, size: 0.12 },
+        belly: { fill: 'second', depth: 0.24 },
+        marking: { kind: 'dapples', fill: 'extra', n: 9, size: 0.07 },
       },
       pa(
         'base',
         tube([
-          [72, -50, 24],
-          [36, -54, 28],
-          [-14, -52, 28],
-          [-60, -48, 22],
-          [-96, -52, 13],
-          [-124, -60, 7],
-          [-134, -64, 5],
+          [72, -106, 24],
+          [44, -94, 30],
+          [6, -72, 30],
+          [-36, -56, 26],
+          [-70, -54, 18],
+          [-98, -52, 14],
+          [-116, -62, 10],
+          [-124, -88, 7],
+          [-118, -116, 6],
         ]),
       ),
-      sub(lf('base', -72, -66, -136, -70, 16, -4), 0.45),
-      sub(
-        pa(
-          'base',
-          'M-60 -44C-44 -38 -34 -36 -20 -40C-6 -34 8 -34 22 -40C36 -34 50 -36 62 -44L64 -26C36 -16 -26 -16 -60 -26Z',
-        ),
-        0.5,
-      ),
-      fold(-46, -50, 24),
-      fold(-14, -50, 26),
-      fold(18, -50, 26),
+      sub(lf('base', -104, -46, -130, -92, 18, -8), 0.45),
+      sub(lf('base', -114, -78, -112, -124, 16, 8), 0.45),
+      fold(-40, -58, 22),
+      fold(-12, -64, 22),
+      fold(16, -76, 22),
+      fold(40, -92, 18),
     ),
     pc(
       'legs',
       'legFN',
-      5,
-      ...leg([54, -38], [74, -34], [80, -10], 14),
-      ...leg([-48, -38], [-68, -34], [-72, -10], 15, -1),
+      7,
+      ...leg([58, -90], [84, -58], [76, -12], 17),
+      ...leg([-40, -50], [-62, -40], [-60, -10], 17, -1),
     ),
     px(
       'head',
       'head',
-      6,
+      8,
       {},
-      pa('base', 'M40 -62C62 -78 106 -78 124 -66C134 -58 136 -44 128 -36C108 -28 76 -28 44 -30Z'),
-      ln('M78 -42Q104 -36 132 -44'),
-      sub(el('base', 124, -58, 7, 6), 0.4),
-      lw('M62 -62Q70 -48 64 -34', 0.6),
-      lw('M80 -70Q96 -74 110 -72', 0.6),
+      pa('base', 'M60 -128C74 -152 116 -158 134 -142C140 -134 136 -126 126 -124L76 -114Z'),
+      sub(pa('base', 'M70 -110L124 -118C130 -110 124 -100 110 -98C94 -96 78 -98 66 -104Z'), 0.5),
+      ln('M76 -116Q100 -120 126 -124'),
+      sub(ci('base', 128, -136, 6), 0.4),
+      lw('M70 -136Q66 -120 72 -108', 0.6),
     ),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [96, -60],
-      [112, -60],
+      [98, -140],
+      [114, -142],
     ],
     size: 21,
     iris: 'accent',
     lid: 0.3,
   },
-  head: [96, -54],
-  mouth: [130, -42],
-  center: [-6, -56],
+  head: [100, -130],
+  mouth: [128, -118],
+  center: [-6, -80],
   motion: motion('breathe', 'slam', 0.3, 0.02),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'a row of verdigris sluice-gate plates along its back, with a channel of water running between them and spilling off',
+  hook: 'a flared dorsal crest of overlapping bronze gate-plates, water spilling in streams from the channels between them',
   batch: 'p03',
-  k: 0.88,
+  k: 0.89,
   dx: 0,
 });
 
