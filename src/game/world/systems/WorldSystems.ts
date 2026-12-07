@@ -1,0 +1,565 @@
+/**
+ * The overworld's systems (track T16): encounters, interaction, pickups, digging, fixed
+ * transport, region travel and event scripts, wired to the movement system's events. No
+ * Phaser here: the scene passes a `WorldHost` (placing the player, fades, its timer) and a
+ * `WorldUi` (dialogue), so the same code runs in unit tests.
+ *
+ * While a battle, a dialogue, a ride or a script is under way the systems are `busy`, and the
+ * scene gives the player no movement.
+ */
+
+import type { BattleFormat, BattleKind, BattleRequest } from '../../../contracts/battle';
+import {
+  type AreaId,
+  type FlagId,
+  type HabitatId,
+  type ItemId,
+  isRegionId,
+  type RegionId,
+  type TrainerId,
+} from '../../../contracts/ids';
+import type { Rng } from '../../../contracts/rng';
+import type { SliceHandle } from '../../../contracts/save';
+import type { FlagState, HabitatDef, WildEncounter, WorldEvents, WorldState } from '../../../contracts/world';
+import { type EventRuntime, type QuestDef, ScriptEngine, type TriggerDef } from '../../../engine/script';
+import {
+  type EncounterContext,
+  EncounterTracker,
+  encounterItemMod,
+  makeEncounter,
+  periodAt,
+  type WeatherTable,
+  weatherAt,
+} from '../../../engine/world/encounters';
+import {
+  type AreaLookup,
+  type CompiledArea,
+  type CompiledGate,
+  DIR_DELTA,
+  type Direction,
+} from '../../../engine/world/format';
+import {
+  championshipFlag,
+  gateClosedReason,
+  gateOpen,
+  recordAreaVisit,
+  regionBand,
+  startExpedition,
+  startRevisit,
+  trainerDefeatedFlag,
+  tryCompleteRegion,
+} from '../../../engine/world/travel';
+import {
+  capabilitiesFrom,
+  DEFAULT_DIG_WEIGHTS,
+  type DigLedger,
+  type DigTable,
+  destinations,
+  digSpot,
+  digSpotKey,
+  planRide,
+  stopAt,
+  type TransportLine,
+  type TravelItemRef,
+} from '../../../engine/world/traversal';
+import { type BattleLauncherPort, TRAINER_RULES_PRESET, WILD_RULES_PRESET } from './launcher';
+import type { WorldUi } from './ui';
+
+/** What the systems need from the scene. */
+export interface WorldHost {
+  lookup: AreaLookup;
+  area(): CompiledArea;
+  player(): { x: number; y: number; facing: Direction };
+  place(areaId: AreaId, x: number, y: number, facing?: Direction): void;
+  fade(to: 'out' | 'in', ms: number): Promise<void>;
+  /** Waits on the scene's clock. */
+  wait(ms: number): Promise<void>;
+}
+
+/** The player's items (the `inventory` slice is creatures-progression's). */
+export interface WorldInventory {
+  count(id: ItemId): number;
+  add(id: ItemId, n: number): void;
+  /** False, and nothing removed, when there are too few. */
+  remove(id: ItemId, n: number): boolean;
+  /** Items switched on, such as the Hush Charm. */
+  active(): ReadonlySet<ItemId>;
+}
+
+/** Time comes in from the game; the engine never reads the clock. */
+export interface WorldClock {
+  minuteOfDay(): number;
+  /** The in-game day for the weather (see `WorldState.gameDay`). */
+  day(): number;
+  alwaysDay(): boolean;
+}
+
+export type WorldEventSink = { [K in keyof WorldEvents]?: (e: WorldEvents[K]) => void };
+
+export interface WorldSystemsOptions {
+  host: WorldHost;
+  ui: WorldUi;
+  launcher: BattleLauncherPort;
+  world: SliceHandle<WorldState>;
+  flags: SliceHandle<FlagState>;
+  inventory: WorldInventory;
+  /** The world's random stream; the systems fork their own labelled streams from it. */
+  rng: Rng;
+  /** The save's seed, for the weather. */
+  seed: number;
+  clock: WorldClock;
+  habitats: readonly HabitatDef[];
+  triggers?: readonly TriggerDef[];
+  quests?: readonly QuestDef[];
+  transport?: readonly TransportLine[];
+  digTable?: (areaId: AreaId) => DigTable;
+  weatherOverrides?: ReadonlyMap<string, WeatherTable>;
+  travelItems?: readonly TravelItemRef[];
+  /** The Hush Charm's item id, once the items track defines it. */
+  hushCharmId?: ItemId | null;
+  /** Each region's core story flags (with the championship, they complete the region). */
+  coreFlags?: Partial<Record<RegionId, readonly FlagId[]>>;
+  save?: () => void | Promise<void>;
+  events?: WorldEventSink;
+}
+
+/** The flag that counts every step walked (dig spots refill by it). */
+export const STEPS_WALKED_FLAG = 'world-steps-walked' as FlagId;
+
+/** The flag a ground item sets once picked up. */
+export function pickupFlag(areaId: string, objectId: string): FlagId {
+  return `item-${areaId}-${objectId}-taken` as FlagId;
+}
+
+/** Default lines (strings for the UI pass; the strings table is ui-ux's). */
+export const WORLD_TEXT = {
+  gateLocked: 'The way back stays shut until this expedition is complete.',
+  gateNotOpen: 'The travel desk at the university arranges journeys from here.',
+  gateFlag: 'The way is closed for now.',
+  found: (item: string) => `Found ${item}.`,
+  digNeedsPick: 'The ground looks soft. A digging tool would help.',
+  digNotReady: 'This spot has been dug recently.',
+  dug: (what: string) => `Dug up ${what}.`,
+  riding: (line: string) => `Riding the ${line}…`,
+} as const;
+
+export interface WorldSystemsSnapshot {
+  busy: boolean;
+  stepsWalked: number;
+  encounters: number;
+  scripts: number;
+}
+
+export class WorldSystems {
+  readonly encounters: WildEncounter[] = [];
+  readonly scripts: ScriptEngine;
+  private readonly o: WorldSystemsOptions;
+  private readonly habitats: ReadonlyMap<HabitatId, HabitatDef>;
+  private readonly tracker = new EncounterTracker();
+  private readonly encounterRng: Rng;
+  private readonly digRng: Rng;
+  private readonly flags: FlagState;
+  private busyCount = 0;
+  private closedGateShown: string | null = null;
+
+  constructor(opts: WorldSystemsOptions) {
+    this.o = opts;
+    this.habitats = new Map(opts.habitats.map((h) => [h.id, h]));
+    this.encounterRng = opts.rng.fork('encounters');
+    this.digRng = opts.rng.fork('dig');
+    this.flags = opts.flags.get();
+    this.scripts = new ScriptEngine({
+      runtime: this.runtime(),
+      flags: this.flags,
+      quests: { ...opts.world.get().quests },
+      questDefs: opts.quests ?? [],
+      triggers: opts.triggers ?? [],
+      save: () => this.save(),
+      listeners: {
+        questStage: (e) => {
+          this.updateWorld((w) => ({ ...w, quests: { ...w.quests, [e.questId]: e.stage } }));
+          opts.events?.questStage?.(e);
+        },
+        scriptEnd: () => this.checkCompletion(),
+      },
+    });
+    this.registerTravelCommands();
+  }
+
+  // ---- State -----------------------------------------------------------------------------
+
+  busy(): boolean {
+    return this.busyCount > 0 || this.scripts.running;
+  }
+
+  snapshot(): WorldSystemsSnapshot {
+    return {
+      busy: this.busy(),
+      stepsWalked: this.stepsWalked(),
+      encounters: this.encounters.length,
+      scripts: this.scripts.log.length,
+    };
+  }
+
+  stepsWalked(): number {
+    const v = this.flags[STEPS_WALKED_FLAG];
+    return typeof v === 'number' ? v : 0;
+  }
+
+  caps() {
+    return capabilitiesFrom((id) => this.o.inventory.count(id) > 0, this.o.travelItems);
+  }
+
+  private world(): WorldState {
+    return this.o.world.get();
+  }
+
+  private updateWorld(f: (w: WorldState) => WorldState): void {
+    this.o.world.set(f(this.world()));
+  }
+
+  /** Asks for a save; deferred while a script runs. */
+  requestSave(): 'now' | 'deferred' {
+    return this.scripts.requestSave();
+  }
+
+  private async save(): Promise<void> {
+    const p = this.o.host.player();
+    this.updateWorld((w) => ({
+      ...w,
+      position: { areaId: this.o.host.area().meta.id as AreaId, x: p.x, y: p.y, facing: p.facing },
+    }));
+    this.o.flags.set(this.flags);
+    await this.o.save?.();
+  }
+
+  private async during<T>(f: () => Promise<T>): Promise<T> {
+    this.busyCount++;
+    try {
+      return await f();
+    } finally {
+      this.busyCount--;
+    }
+  }
+
+  private regionOf(area: CompiledArea): RegionId | 'hub' {
+    return area.meta.regionId;
+  }
+
+  // ---- Movement events -------------------------------------------------------------------
+
+  private encounterContext(area: CompiledArea, x: number, y: number): EncounterContext | null {
+    const region = area.meta.regionId;
+    if (!isRegionId(region)) return null;
+    const c = this.o.clock;
+    return {
+      area,
+      x,
+      y,
+      habitats: this.habitats,
+      band: regionBand(this.world(), region),
+      period: periodAt(c.minuteOfDay(), { alwaysDay: c.alwaysDay() }),
+      day: c.day(),
+      seed: this.o.seed,
+      itemMod: encounterItemMod(this.o.inventory.active(), this.o.hushCharmId ?? null),
+      ...(this.o.weatherOverrides ? { weatherOverrides: this.o.weatherOverrides } : {}),
+    };
+  }
+
+  /** A finished step: counts it, picks up items, rolls an encounter, runs tile triggers. */
+  onStepEnd(e: { areaId: AreaId; x: number; y: number; distance: number }): void {
+    this.closedGateShown = null;
+    this.flags[STEPS_WALKED_FLAG] = this.stepsWalked() + e.distance;
+    this.o.events?.step?.({ areaId: e.areaId, distance: e.distance });
+    const area = this.o.host.area();
+    if (area.meta.id !== e.areaId) return; // a warp moved the player on; the next area's turn
+    const item = area.objects.find((o) => o.kind === 'item' && o.x === e.x && o.y === e.y);
+    if (item?.kind === 'item' && (item.via ?? 'pickup') === 'pickup')
+      void this.pickUp(area, item.id, item.itemId);
+
+    const ctx = this.encounterContext(area, e.x, e.y);
+    const enc = ctx ? this.tracker.step(ctx, this.encounterRng) : null;
+    if (enc) {
+      void this.wildBattle(enc);
+      return;
+    }
+    this.scripts.enterTile(area.meta.id, e.x, e.y);
+    this.scripts.sight(area, { x: e.x, y: e.y }, (id) => {
+      const o = area.objects.find((x) => x.kind === 'npc' && x.id === id);
+      return o?.kind === 'npc' ? { x: o.x, y: o.y, facing: o.facing ?? 'down' } : undefined;
+    });
+  }
+
+  /** Entering an area: records the visit, tells the region, runs area triggers. */
+  onAreaChange(e: { from: AreaId; to: AreaId }): void {
+    const area = this.o.host.lookup(e.to);
+    if (!area) return;
+    const region = this.regionOf(area);
+    const fromRegion = this.o.host.lookup(e.from)?.meta.regionId;
+    if (isRegionId(region) && this.world().regions[region]) {
+      const first = (this.world().regions[region]?.visitedAreas.length ?? 0) === 0;
+      if (fromRegion !== region) this.o.events?.enterRegion?.({ regionId: region, first });
+      const r = recordAreaVisit(this.world(), region, e.to);
+      if (r.first) {
+        this.o.world.set(r.world);
+        this.o.events?.discover?.({ kind: 'area', id: e.to });
+      }
+    }
+    this.scripts.enterArea(e.to);
+  }
+
+  /** Whether a gate is open (the travel system's expedition lock plus the gate's flag). */
+  gateOpen(gate: CompiledGate, area: CompiledArea): boolean {
+    return gateOpen(this.world(), this.regionOf(area), gate, this.flags);
+  }
+
+  /** The movement system was blocked; a closed gate says why, once per approach. */
+  onBlocked(e: { reason: string; gate?: CompiledGate }): void {
+    if (e.reason !== 'gate-closed' || !e.gate || this.busy()) return;
+    if (this.closedGateShown === e.gate.id) return;
+    this.closedGateShown = e.gate.id;
+    const why = gateClosedReason(this.world(), this.regionOf(this.o.host.area()), e.gate, this.flags);
+    const text =
+      e.gate.closedText ??
+      (why === 'expedition-lock'
+        ? WORLD_TEXT.gateLocked
+        : why === 'flag'
+          ? WORLD_TEXT.gateFlag
+          : WORLD_TEXT.gateNotOpen);
+    void this.during(() => this.o.ui.say(undefined, [text]));
+  }
+
+  // ---- Interaction -----------------------------------------------------------------------
+
+  /** Confirm on the overworld: the object, stop or dig spot in front (or underfoot). */
+  interact(): void {
+    if (this.busy()) return;
+    const area = this.o.host.area();
+    const p = this.o.host.player();
+    const { dx, dy } = DIR_DELTA[p.facing];
+    const fx = p.x + dx;
+    const fy = p.y + dy;
+    const ahead = area.objects.find((o) => o.x === fx && o.y === fy);
+    const under = area.objects.find((o) => o.x === p.x && o.y === p.y && o.kind === 'dig');
+    const obj = ahead ?? under;
+    if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) return;
+    if (obj?.kind === 'sign') {
+      void this.during(() => this.o.ui.say(undefined, [obj.text]));
+      return;
+    }
+    if (obj?.kind === 'item') {
+      void this.pickUp(area, obj.id, obj.itemId);
+      return;
+    }
+    if (obj?.kind === 'dig') {
+      void this.dig(area, obj.id);
+      return;
+    }
+    const stop = stopAt(this.o.transport ?? [], area.meta.id, fx, fy);
+    if (stop) void this.ride(stop.line, stop.stop.id);
+  }
+
+  private async pickUp(area: CompiledArea, objectId: string, itemId: string): Promise<void> {
+    const flag = pickupFlag(area.meta.id, objectId);
+    if (this.flags[flag]) return;
+    this.scripts.setFlag(flag, true);
+    this.o.inventory.add(itemId as ItemId, 1);
+    await this.during(() => this.o.ui.say(undefined, [WORLD_TEXT.found(itemId)]));
+  }
+
+  private async dig(area: CompiledArea, objectId: string): Promise<void> {
+    const spot = digSpotKey(area.meta.id, objectId);
+    const ledger: DigLedger = {
+      lastDug: (s) => {
+        const v = this.flags[s as FlagId];
+        return typeof v === 'number' ? v : undefined;
+      },
+      record: (s, n) => this.scripts.setFlag(s as FlagId, n),
+    };
+    const table = this.o.digTable?.(area.meta.id as AreaId) ?? DEFAULT_DIG_WEIGHTS;
+    const r = digSpot(spot, ledger, this.stepsWalked(), table, this.caps(), this.digRng);
+    if (!r.ok) {
+      const text = r.reason === 'no-capability' ? WORLD_TEXT.digNeedsPick : WORLD_TEXT.digNotReady;
+      await this.during(() => this.o.ui.say(undefined, [text]));
+      return;
+    }
+    if (r.firstDig) this.o.events?.discover?.({ kind: 'dig', id: spot });
+    if (r.kind === 'encounter') {
+      const p = this.o.host.player();
+      const ctx = this.encounterContext(area, p.x, p.y);
+      const habitat = [...this.habitats.values()].find(
+        (h) => h.method === 'dig' && area.habitats.some((z) => z.habitatId === h.id),
+      );
+      const slot = habitat?.slots[0];
+      if (ctx && habitat && slot) {
+        const enc = makeEncounter(ctx, habitat, slot, weatherAt(ctx), this.digRng);
+        if (enc) await this.wildBattle(enc);
+        return;
+      }
+    }
+    if (r.itemId) this.o.inventory.add(r.itemId, 1);
+    await this.during(() => this.o.ui.say(undefined, [WORLD_TEXT.dug(r.itemId ?? r.kind)]));
+  }
+
+  private async ride(line: TransportLine, fromId: string): Promise<void> {
+    await this.during(async () => {
+      const options = destinations(line, fromId);
+      let to = options[0];
+      if (options.length > 1) {
+        const i = await this.o.ui.choose(
+          undefined,
+          [line.name],
+          options.map((s) => s.name),
+        );
+        to = options[i];
+      }
+      if (!to) return;
+      const r = planRide(line, fromId, to.id);
+      await this.o.host.fade('out', 150);
+      this.o.ui.toast(WORLD_TEXT.riding(line.name));
+      await this.o.host.wait(r.durationMs);
+      this.o.host.place(r.arrival.areaId, r.arrival.x, r.arrival.y, r.arrival.facing);
+      await this.o.host.fade('in', 150);
+    });
+  }
+
+  // ---- Battles ---------------------------------------------------------------------------
+
+  private environmentHere() {
+    const area = this.o.host.area();
+    const p = this.o.host.player();
+    const ctx = this.encounterContext(area, p.x, p.y);
+    return { weather: ctx ? weatherAt(ctx) : ('clear' as const) };
+  }
+
+  /** Starts a wild battle through the launcher; grace steps follow it. */
+  wildBattle(enc: WildEncounter): Promise<'won' | 'lost' | 'caught' | 'fled'> {
+    this.encounters.push(enc);
+    const req: BattleRequest = {
+      kind: 'wild',
+      format: 'singles',
+      wild: enc,
+      rulesPreset: WILD_RULES_PRESET,
+      environment: { weather: enc.weather },
+    };
+    return this.during(async () => {
+      const result = await this.o.launcher(req);
+      this.tracker.afterBattle();
+      if (result.captured) return 'caught';
+      if (result.endReason === 'run') return 'fled';
+      return result.winner === 0 ? 'won' : 'lost';
+    });
+  }
+
+  /** A trainer battle from a script; a win marks the trainer defeated for good. */
+  trainerBattle(trainerId: string, kind: BattleKind, format: BattleFormat): Promise<'won' | 'lost'> {
+    const req: BattleRequest = {
+      kind,
+      format,
+      trainerIds: [trainerId as TrainerId],
+      rulesPreset: TRAINER_RULES_PRESET,
+      environment: this.environmentHere(),
+    };
+    return this.during(async () => {
+      const result = await this.o.launcher(req);
+      this.tracker.afterBattle();
+      const won = result.winner === 0;
+      if (won) this.scripts.setFlag(trainerDefeatedFlag(trainerId), true);
+      return won ? 'won' : 'lost';
+    });
+  }
+
+  // ---- Travel ----------------------------------------------------------------------------
+
+  /** The championship track reports a won championship; the region may now complete. */
+  onChampionshipComplete(regionId: RegionId): void {
+    this.scripts.setFlag(championshipFlag(regionId), true);
+    this.checkCompletion();
+  }
+
+  private checkCompletion(): void {
+    const active = this.world().activeRegion;
+    if (!active) return;
+    const next = tryCompleteRegion(this.world(), active, this.flags, this.o.coreFlags?.[active] ?? []);
+    if (next !== this.world()) this.o.world.set(next);
+  }
+
+  private registerTravelCommands(): void {
+    const regionArg = (v: unknown): RegionId => {
+      if (typeof v !== 'string' || !isRegionId(v)) throw new Error(`not a region: ${String(v)}`);
+      return v;
+    };
+    // The travel desk: `travel.expedition { region }` and `travel.revisit { region }`.
+    this.scripts.registerCommand('travel.expedition', (c) => {
+      const id = regionArg(c.region);
+      this.updateWorld((w) => startExpedition(w, id));
+    });
+    this.scripts.registerCommand('travel.revisit', (c) => {
+      this.updateWorld((w) => startRevisit(w, regionArg(c.region)));
+    });
+  }
+
+  // ---- The script runtime ----------------------------------------------------------------
+
+  private runtime(): EventRuntime {
+    const host = this.o.host;
+    const ui = this.o.ui;
+    return {
+      say: (speaker, lines) => ui.say(speaker, lines),
+      choose: (speaker, lines, options) => ui.choose(speaker, lines, options),
+      battle: (r) => this.trainerBattle(r.trainerId, r.kind, r.format),
+      wildBattle: async (r) => {
+        const area = host.area();
+        const p = host.player();
+        const ctx = this.encounterContext(area, p.x, p.y);
+        const region = area.meta.regionId;
+        if (!ctx || !isRegionId(region)) return 'fled';
+        const habitat: HabitatDef = {
+          id: 'scripted' as HabitatId,
+          regionId: region,
+          climate: area.meta.climate ?? 'plains',
+          biome: 'scripted',
+          underground: area.meta.kind === 'underground',
+          method: 'static',
+          slots: [
+            {
+              formId: r.formId as never,
+              weight: 1,
+              relLevel: r.relLevel ?? [500, 500],
+              rarity: 'rare',
+            },
+          ],
+        };
+        const slot = habitat.slots[0];
+        const enc = slot ? makeEncounter(ctx, habitat, slot, weatherAt(ctx), this.encounterRng) : null;
+        if (!enc) return 'fled';
+        return this.wildBattle(r.level !== undefined ? { ...enc, level: r.level } : enc);
+      },
+      give: (id, n) => this.o.inventory.add(id as ItemId, n),
+      take: (id, n) => this.o.inventory.remove(id as ItemId, n),
+      // Actors other than the player are drawn by T6's area view as still shapes; moving and
+      // emoting them waits for the actor renderer. They take their time so scripts pace right.
+      moveActor: (_a, path) => host.wait(path.length * 250),
+      face: () => undefined,
+      camera: (c) => host.wait(c.ms),
+      fade: (to, ms) => host.fade(to, ms),
+      wait: (ms) => host.wait(ms),
+      emote: () => host.wait(400),
+      music: () => undefined,
+      sfx: () => undefined,
+      warp: async (to) => {
+        await host.fade('out', 150);
+        host.place(to.areaId as AreaId, to.x, to.y, to.facing);
+        await host.fade('in', 150);
+      },
+      setRespawn: (areaId) => this.updateWorld((w) => ({ ...w, respawn: areaId as AreaId })),
+      heal: () => host.wait(300),
+      shop: () => ui.say(undefined, ['The shop opens with the shop screens.']),
+      cutscene: () => host.wait(0),
+    };
+  }
+
+  dispose(): void {
+    this.o.ui.dispose?.();
+  }
+}
