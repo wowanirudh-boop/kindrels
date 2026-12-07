@@ -42,7 +42,7 @@ export const AREA = defineArea({
     'ToToooFFFFFFFooooo___oooooooooooTTTooooT',
     'TTooooooFTooooTooo___ooTooooooToooTooooT',
     'ToTToooTTTTTooTTTo___ToToToToTTTTToooToT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTT___TTTTTTTTTTTTTTTTTTT',
   ],
   seams: [{ edge: 'down', areaId: 'heartwood', offset: 10, range: [18, 21] }],
   objects: [

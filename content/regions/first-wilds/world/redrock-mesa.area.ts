@@ -13,7 +13,7 @@ export const AREA = defineArea({
   climate: 'arid',
   legend: FIRST_WILDS_LEGEND,
   ground: [
-    'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRRRRRRRR___RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
     'RRssRssRRRsRRRsRssRRRs___sRsRsRsRssRRRRRRsRssRRRRRRRRRsR',
     'RRssssRsssRssssssssRss___sssssssssRsRssssssRssRsssssssRR',
     'Rsssssssssssssssssssss___sssssssssssssssssssssssssssssRR',
@@ -52,7 +52,7 @@ export const AREA = defineArea({
     'RRssssssssssssssssssssssssssss___sssssssyyyyyyyyyysssssR',
     'RRRssssRsssssRsssRsRssssRssRss___ssssssssyyyyyyyRssssssR',
     'RRRRsRRRssRRsRRRRsRRsRsRRsssRR___sRRRRsssRsRRRyRRRRsRRsR',
-    'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR___RRRRRRRRRRRRRRRRRRRRRRR',
   ],
   seams: [
     { edge: 'up', areaId: 'stonecircle', offset: 0, range: [22, 25] },

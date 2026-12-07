@@ -42,7 +42,7 @@ export const AREA = defineArea({
     'lbbbbbbbbbaaaaaaaa___bbbbbbbbbbbbbbbbbll',
     'lbbbbbbbbbbbaaaaaa___bbbblbblblbblbblbll',
     'lblblbbbblllalblll___llbbbbbbbblbblbbbbl',
-    'llllllllllllllllllllllllllllllllllllllll',
+    'llllllllllllllllll___lllllllllllllllllll',
   ],
   seams: [{ edge: 'down', areaId: 'cinderfall-road', offset: 10, range: [18, 21] }],
   objects: [

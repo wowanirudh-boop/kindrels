@@ -13,7 +13,7 @@ export const AREA = defineArea({
   climate: 'cold',
   legend: FIRST_WILDS_LEGEND,
   ground: [
-    'IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII',
+    'IIIIIIIIIIIIIIIIIIIIII___IIIIIIIIIIIIIIIIIIIIIII',
     'InInIInIIInIInnnIIInnI___InnInnIIInIIIIIInnnIInI',
     'InnnInnnnnnnnnnnnnnnnn___nnnnnnnnnInnnnnnnnnnnII',
     'Innnnnnnnnnnnnnnnnnnnn___nnnnnnnnnnnnnnnnnnnnnII',
