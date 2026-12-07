@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
     terra: 'soil-brown honeycomb pits, rootlets clawing into the ground, a digging stance',
     grass: 'a two-leaf green sprout at the hood tip',
   },
-  hook: 'a tall honeycombed morel hood over the face',
+  hook: 'a tall morel hood of irregular honeycomb pits, its soft lobed rim overhanging the face like a brow',
   anchors: [
     'tan honeycomb hood with brown pits and ridges',
     'pale stout stem-body with the face under the hood rim',
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'larger; the hood grows tall and deeply ridged and leans forward as it crouches to dig with both root arms',
+        'larger; the hood grows tall and leans forward as it digs: one root arm drives its spread fingers into a heap of soil, the other swings back',
       anatomy: ['legs', 'hands', 'roots'],
     },
   ],

@@ -62,7 +62,7 @@ const forepaw = (sx: number, sy: number, px0: number, py: number, t: number) => 
 
 /** A subtle haunch (sub-part over the rear of the body) and a cream sole peeking under it. */
 const haunch = (x: number, y: number, r: number) => [
-  sub(el('base', x, y, r * 1.2, r, -20), 0.4),
+  sub(el('base', x, y + r * 0.15, r * 1.1, r * 0.8, -25), 0.3),
   sub(el('second', x + r * 0.5, -9, r * 0.9, 9), 0.45),
   lw(`M${rd(x + r * 1.1)} -16L${rd(x + r * 1.15)} -2`, 0.6),
 ];

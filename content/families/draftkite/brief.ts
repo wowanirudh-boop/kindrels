@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     dragon: 'swept-back gold horns, long-snouted head and a tasselled tail vane',
   },
-  hook: 'kite-sail wings: crimson membranes pulled taut between long cream finger-struts',
+  hook: 'raised kite-sail wings: an arm to a clawed wrist, long cream finger-struts fanning up and back, taut crimson panels (one dyed wine) with a scalloped trailing edge',
   anchors: [
     'crimson hide with a cream belly and throat',
     'long cream finger-struts fanning from a clawed wrist',
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'big and deep-chested; a second, lower sail layers under each wing, and the tail vane forks in two',
+        'big and deep-chested with a long neck held high; a small second sail spreads at the hips, and the tail vane forks in two',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],
