@@ -26,3 +26,13 @@ Chosen by comparing the families' battle-size line-ups side by side (preview ren
 - **Loamsnout keeps its name and ids** although the concept changed from a star-nosed mole to a pocket gopher. "Loam + snout" still fits a snout-first digger, and keeping the ids avoids touching Canopy region data.
 - **Kizzcap → Kizzgrub** (Kizzgrub, Kizzbristle; an electric emperor-moth caterpillar, fungus plan → myriapod plan) and **Krilljab → Kipscut** (Kipscut, Kipgrip, Kipclinch; a wrestling king crab). A pistol shrimp was not used because Clackpip (P02) already is one.
 - Brief and art provenance versions were raised to 2 for every redrawn family.
+- **Second-round renames, forced by the name checker** (`tools/catalog-solver/names.test.ts`): Husknip → Jinxnip / Jinxstilt (it shared the first syllable "hus" with a Fjord name), Quilscut → Kipscut / Kipgrip / Kipclinch (it shared "quil" with Quillumen in the Fjord), and Jotprowl → Jotstalk (it was within 3 edits of Knotprowl).
+- **Region references:** after main was merged, the old ids were replaced one for one in every `content/regions/*` file (138 references in 31 files). Weights, levels and teams are unchanged.
+- **Wild-table climates checked against the new briefs:**
+  - Gritfluff (sandgrouse) in dunes, canyon floor and tombs: fits.
+  - Jamkit (frost beaver) on glaciers, frost lines, coasts and headwaters: fits.
+  - Jotquoll (rock-den quoll) in mines, quarries, sinkholes and dunes: fits.
+  - Loamsnout (pocket gopher) on turf banks, moors and meadows: fits. Its ice-cave and depot slots are loose, but a burrower is plausible there.
+  - Kipscut (king crab) in kelp dives and sea caves: fits.
+  - Kizzgrub (caterpillar) on a vent slope: acceptable.
+  - Jinxnip (ghost crab) in a forest, cellars and dead-wood hollows is a weak climate fit for a beach crab. It is left as is: the slots were placed by ghost type in region data owned by the T24 tracks, so retuning them is their call.
