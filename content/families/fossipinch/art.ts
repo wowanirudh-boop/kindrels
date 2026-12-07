@@ -33,7 +33,7 @@ interface Shell {
   splay: number;
 }
 
-const HS = 0.3; // where the head shield's rear edge lies
+const HS = 0.16; // where the head shield's rear edge lies
 const PY = -0.55; // where the tail shield starts
 
 /** Half-width at `u`: a round head shield, a gently tapering thorax, a tapering tail shield. */
@@ -95,25 +95,34 @@ function furrows(s: Shell): Prim[] {
       const c = at(s, u - 0.03, sg * half(u) * 0.95);
       out.push(lw(`M${P(a)}L${P(c)}`, 0.6));
     }
-  out.push(lw(`M${P(at(s, PY, -half(PY) * 0.9))}Q${P(at(s, PY - 0.05, 0))} ${P(at(s, PY, half(PY) * 0.9))}`, 0.7));
+  out.push(
+    lw(`M${P(at(s, PY, -half(PY) * 0.9))}Q${P(at(s, PY - 0.05, 0))} ${P(at(s, PY, half(PY) * 0.9))}`, 0.7),
+  );
   return out;
 }
 
 /** The crescent head shield with long genal spines sweeping back, and its umber glabella. */
 function shield(s: Shell): Prim[] {
-  const pts: XY[] = [at(s, HS + 0.04, 0.82), at(s, HS - s.genal, 1 + s.splay), at(s, HS - 0.02, 1.02)];
+  // Each genal spine: a broad base at the shield's rear corner, tapering back to a blunt tip.
+  const spine = (sg: 1 | -1): XY[] => [
+    at(s, HS + 0.08, sg * 0.66),
+    at(s, HS - s.genal + 0.05, sg * (1.04 + s.splay)),
+    at(s, HS - s.genal, sg * (1.1 + s.splay)),
+    at(s, HS - 0.04, sg * 1.1),
+  ];
+  const pts: XY[] = spine(1);
   for (let i = 1; i < 12; i++) {
     const t = Math.PI / 2 - (Math.PI * i) / 12;
     const u = HS + (1 - HS) * Math.cos(t);
-    pts.push(at(s, u, Math.sin(t) * 1.02));
+    pts.push(at(s, u, Math.sin(t) * 1.1));
   }
-  pts.push(at(s, HS - 0.02, -1.02), at(s, HS - s.genal, -1 - s.splay), at(s, HS + 0.04, -0.82));
+  pts.push(...spine(-1).reverse());
   const back = at(s, HS + 0.12, 0);
-  const g = at(s, 0.62, 0);
+  const g = at(s, 0.56, 0);
   return [
     pa('base', `M${pts.map(P).join('L')}Q${P(back)} ${P(pts[0] as XY)}Z`),
-    sub(el('second', g[0], g[1], r(s.L * 0.24), r(s.W * 0.34), s.rot), 0.5),
-    lw(`M${P(at(s, 0.5, 0.86))}Q${P(at(s, 1.02, 0))} ${P(at(s, 0.5, -0.86))}`, 0.6),
+    sub(el('second', g[0], g[1], r(s.L * 0.3), r(s.W * 0.36), s.rot), 0.5),
+    lw(`M${P(at(s, 0.36, 0.92))}Q${P(at(s, 1.06, 0))} ${P(at(s, 0.36, -0.92))}`, 0.6),
   ];
 }
 
@@ -163,7 +172,6 @@ function chela(sh: XY, wr: XY, a: number, len: number, gape: number): Prim[] {
   ];
 }
 
-
 /** A jointed walking leg from under the shell, with a hooked dark tip. */
 const leg = (pts: XY[], rad: number) => jointLeg('second', pts, rad, { hook: 'extra' });
 
@@ -181,15 +189,16 @@ const farLegs = (s: Shell, us: number[], rad: number) =>
     return leg([at(s, u, -0.6), rim, [rim[0] - 6 + u * 10, rim[1] - 14]], rad);
   });
 
+/** Eye stalks from behind the glabella: the far one leans back, the near one forward. */
 const eyePair = (s: Shell, h: number): [XY, XY, XY, XY] => {
-  const a = at(s, 0.5, -0.5);
-  const b = at(s, 0.54, 0.5);
-  return [a, [a[0] - 2, a[1] - h], b, [b[0] + 2, b[1] - h]];
+  const a = at(s, 0.28, -0.46);
+  const b = at(s, 0.32, 0.46);
+  return [a, [a[0] - 14, a[1] - h * 0.8], b, [b[0] + 16, b[1] - h * 1.45]];
 };
 
 /* Stage 1: a small trilobite crawling, seen from above: a crescent head shield with long genal spines, an umber axial ridge down seven thin segments, a tapering tail shield, eyes up on stalks, two small claws in front. */
-const S1: Shell = { cx: -20, cy: -66, L: 92, W: 36, vx: -12, rot: -4, n: 7, genal: 0.5, splay: 0.2 };
-const E1 = eyePair(S1, 34);
+const S1: Shell = { cx: -30, cy: -62, L: 88, W: 48, vx: -6, rot: -4, n: 7, genal: 0.5, splay: 0.16 };
+const E1 = eyePair(S1, 52);
 const fossipinch = form({
   id: 'fossipinch',
   family,
@@ -199,7 +208,7 @@ const fossipinch = form({
   surface: 'chitin',
   pieces: [
     pc('legsF', 'legBF', 1, ...farLegs(S1, [0.12, -0.18, -0.46], 6)),
-    pc('clawF', 'armF', 2, ...chela(at(S1, 0.8, -0.5), [84, -100], -24, 22, 28)),
+    pc('clawF', 'armF', 2, ...chela(at(S1, 0.86, -0.4), [70, -92], -30, 22, 28)),
     px('body', 'body', 3, { surface: 'stone' }, trunk(S1), ...furrows(S1), ...axis(S1)),
     pc('legs', 'legBN', 4, ...nearLegs(S1, [0.16, -0.14, -0.44], 6.5)),
     px('head', 'head', 5, { surface: 'stone', role: 'feature' }, ...shield(S1)),
@@ -213,7 +222,7 @@ const fossipinch = form({
       ci('second', E1[1][0], E1[1][1] - 18, 6),
       ci('second', E1[3][0], E1[3][1] - 18, 6),
     ),
-    px('claw', 'armN', 7, { role: 'hook' }, ...chela(at(S1, 0.8, 0.55), [90, -44], -14, 24, 30)),
+    px('claw', 'armN', 7, { role: 'hook' }, ...chela(at(S1, 0.86, 0.5), [76, -48], -18, 24, 30)),
   ],
   eyes: {
     style: 'bead',
@@ -226,13 +235,14 @@ const fossipinch = form({
   head: [r(at(S1, 0.6, 0)[0]), r(at(S1, 0.6, 0)[1])],
   mouth: [r(at(S1, 1, 0.3)[0]), r(at(S1, 1, 0.3)[1])],
   center: [S1.cx, S1.cy],
+  dy: -3,
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a pale limestone trilobite: a crescent head shield with long genal spines, an umber ridge down its segmented back, eyes up on stalks',
 });
 
 /* Stage 2: grown longer, it rears its front up on its hind legs, head shield tilted to the sky, the legs underneath showing, longer genal spines and big claws raised high. */
-const S2: Shell = { cx: -14, cy: -96, L: 92, W: 38, vx: -10, rot: -36, n: 8, genal: 0.7, splay: 0.28 };
+const S2: Shell = { cx: -38, cy: -96, L: 86, W: 50, vx: -6, rot: -36, n: 8, genal: 0.7, splay: 0.22 };
 const E2 = eyePair(S2, 30);
 const fossiclast = form({
   id: 'fossiclast',
@@ -243,7 +253,7 @@ const fossiclast = form({
   surface: 'chitin',
   pieces: [
     pc('legsF', 'legBF', 1, ...farLegs(S2, [0.1, -0.2], 7)),
-    pc('clawF', 'armF', 2, ...chela(at(S2, 0.8, -0.5), [72, -190], -70, 30, 34)),
+    pc('clawF', 'armF', 2, ...chela(at(S2, 0.86, -0.4), [48, -170], -64, 28, 34)),
     px('body', 'body', 3, { surface: 'stone' }, trunk(S2), ...furrows(S2), ...axis(S2)),
     pc('legs', 'legBN', 4, ...nearLegs(S2, [0.2, -0.12, -0.42], 7.5, 22)),
     px('head', 'head', 5, { surface: 'stone', role: 'feature' }, ...shield(S2)),
@@ -256,7 +266,7 @@ const fossiclast = form({
       ci('second', E2[1][0], E2[1][1] - 19, 6),
       ci('second', E2[3][0], E2[3][1] - 19, 6),
     ),
-    px('claw', 'armN', 7, { role: 'hook' }, ...chela(at(S2, 0.75, 0.6), [96, -128], -56, 34, 38)),
+    px('claw', 'armN', 7, { role: 'hook' }, ...chela(at(S2, 0.86, 0.5), [70, -122], -46, 30, 38)),
   ],
   eyes: {
     style: 'bead',

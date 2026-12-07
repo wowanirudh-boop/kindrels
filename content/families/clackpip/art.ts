@@ -490,6 +490,22 @@ const clacknova = form({
       ]),
     ),
     pc('fan', 'tail1', 3, ...tailFan(-86, -22, 25, 178, 22)),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      ...spines(
+        [
+          [-94, -36],
+          [-88, -58],
+          [-72, -80],
+          [-48, -100],
+          [-26, -128],
+        ],
+        18,
+      ),
+    ),
     pc(
       'abdomen',
       'body',
@@ -638,6 +654,22 @@ const clackfist = form({
       ...tailFan(-84, -26, 33, 176, 28),
       sub(lf('base', -88, -36, -110, -70, 18, 6), 0.45),
       lw('M-92 -44L-102 -60', 0.6),
+    ),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      ...spines(
+        [
+          [-92, -40],
+          [-86, -62],
+          [-70, -86],
+          [-46, -106],
+          [-24, -136],
+        ],
+        18,
+      ),
     ),
     pc(
       'abdomen',

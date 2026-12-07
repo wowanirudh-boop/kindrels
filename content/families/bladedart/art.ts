@@ -201,9 +201,10 @@ const bladedart = form({
 });
 
 /**
- * Bladehawker: grown long and lean, it stoops on prey nose-down: the long banded tail swept up
- * behind and split into open shears, the four saw-edged blade wings spread into an X, the legs
- * held forward as a catching basket and wide sickle jaws open under the same gold-domed head.
+ * Bladehawker: grown into a long hawker in full flight, stretched out level: the banded abdomen
+ * fully extended far behind and forked into steel shears, all four saw-edged blade wings spread
+ * wide and flat (far pair up, near pair down), the same gold-domed head now small at the front with
+ * wide sickle jaws, the legs tucked up under the thorax.
  */
 const bladehawker = form({
   id: 'bladehawker',
@@ -213,54 +214,54 @@ const bladehawker = form({
   cls: 's',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([28, -140], [40, -232], 30, -1, false)),
-    px('wingFH', 'tail3', 1, steel, ...blade([14, -132], [-70, -226], 30, -1, false)),
-    px('wingH', 'wingN', 2, { ...steel, role: 'hook' }, ...blade([6, -124], [-90, -104], 36, 1, true, true)),
+    px('wingF', 'wingF', 1, steel, ...blade([38, -132], [74, -224], 30, 1, false)),
+    px('wingFH', 'tail3', 1, steel, ...blade([22, -130], [-48, -222], 32, -1, false)),
     px(
       'abdomen',
       'tail1',
-      3,
-      { marking: { kind: 'bands', fill: 'extra', n: 5, size: 0.17, angle: 30 } },
-      ...abdomen([-6, -120], [-88, -156], 17, 11, 6),
+      2,
+      { marking: { kind: 'bands', fill: 'extra', n: 7, size: 0.16, angle: 80 } },
+      ...abdomen([8, -122], [-100, -116], 15, 10, 8),
     ),
     px(
       'shears',
       'tail2',
-      3,
+      2,
       { ...steel, role: 'feature' },
-      // The tail splits into two long steel shear blades, open wide.
-      lf('second', -86, -164, -100, -206, 18, -8),
-      lf('second', -88, -152, -110, -142, 18, 8),
-      sub(lf('extra', -93, -189, -100, -206, 12, -4), 0.4),
-      sub(lf('extra', -98, -146, -110, -142, 12, 4), 0.4),
-      sub(ci('extra', -86, -158, 7), 0.45),
+      // The tail tip forks into two steel shear blades.
+      lf('second', -96, -120, -122, -140, 15, -6),
+      lf('second', -96, -112, -122, -94, 15, 6),
+      sub(lf('extra', -110, -131, -122, -140, 11, -3), 0.4),
+      sub(lf('extra', -110, -103, -122, -94, 11, 3), 0.4),
+      sub(ci('extra', -98, -116, 6), 0.45),
     ),
-    pc('legs', 'legFF', 3, ...legs(40, -92, 0.9)),
+    pc('legs', 'legFF', 3, ...legs(36, -110, 0.6)),
     px(
       'thorax',
       'body',
       4,
       { marking: { kind: 'stripes', fill: 'extra', n: 2, size: 0.16, angle: 32 } },
-      el('base', 22, -114, 38, 30, -36),
+      el('base', 30, -122, 32, 24, -8),
     ),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([16, -138], [-16, -246], 36, -1, true, true)),
-    px('head', 'head', 7, { surface: 'glossy' }, ...head(74, -92, 0.74, true)),
+    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([20, -114], [-52, -30], 36, 1, true, true)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([36, -114], [76, -26], 34, -1, true, true)),
+    px('head', 'head', 7, { surface: 'glossy' }, ...head(74, -128, 0.6, true)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [62, -117],
-      [90, -101],
+      [64, -148],
+      [87, -135],
     ],
     size: 18,
   },
-  head: [74, -92],
-  mouth: [100, -42],
-  center: [-6, -136],
-  dx: -2,
+  head: [74, -128],
+  mouth: [96, -88],
+  center: [-10, -120],
+  dx: 8,
   motion: motion('hover', 'swoop', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings', 'tail'],
-  hook: 'a long dragonfly stooping nose-down on four saw-edged steel blade wings spread in an X, wide sickle jaws open and its tail swept up into shears',
+  hook: 'a long hawker in full flight, its banded tail stretched far behind into steel shears, four saw-edged blade wings spread wide and flat, wide sickle jaws',
 });
 
 export default {

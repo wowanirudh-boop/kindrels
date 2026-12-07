@@ -2809,4 +2809,112 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
+  // Art pass 2 (T23c-franchise group A): briefs as on main 3d5f9c0.
+  eonfern: {
+    concept:
+      'A dawn-age feathered runner dinosaur whose feathers are fern fronds and whose back carries mudstone plates from the fossil cliffs; it grows from a crested chick into a heavy fern-maned stomper.',
+    hook: 'a coiled fiddlehead fern crest on the crown (Eoncomet: unrolled into a comet streak)',
+    inspiration: [
+      'small feathered running dinosaurs and their crests',
+      'tree-fern fronds and the coiled fiddlehead of a young fern',
+      'layered mudstone from fossil cliffs',
+    ],
+    habitats: [
+      'First Wilds fossil cliffs and ancient grassland',
+      'Terrace Valleys fern gullies',
+      'Iron Capital quarry edges',
+    ],
+    lore: 'Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    stages: {
+      eonfern: {
+        change:
+          'base: a big-headed hatchling squatting upright on folded legs, its pear-shaped body tall, its short frond tail resting on the ground; two mudstone plates and a coiled fiddlehead',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eonsprint: {
+        change:
+          'a level sprinter in full stride: body and stiff frond tail make one horizontal line, the near leg reaches forward while the far leg pushes off, the neck thrusts the head forward and the frond arms sweep back; three plates',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eonterran: {
+        change:
+          'a front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eoncomet: {
+        change:
+          'the fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail; plain feathers and pale plates',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  bloomote: {
+    concept:
+      'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
+    hook: 'four glowing rose crescents in a ring seen through the lilac bell, like a dreaming eye-ring',
+    inspiration: [
+      'the moon jellyfish: a clear saucer bell, four horseshoe gonad rings, frilled oral arms, a fringe of fine tentacles',
+      'the drifting reed fog of the delta at dawn',
+    ],
+    habitats: ['reed mazes in fog', 'the delta mouth at slack tide', 'Lantern Market canals at night'],
+    lore: 'Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
+    stages: {
+      bloomote: {
+        change:
+          'base: a small round dome bell hanging upright, with three short stubby frilled oral arms and four tentacle stubs',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+      bloomjelly: {
+        change:
+          'the bell flattens into a much wider moon-jelly saucer, tilted in a gliding pulse; four long ruffled oral arms stream back and down behind it, ringed by a wider fringe of trailing tentacles',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+    },
+  },
+  gaunstrike: {
+    concept:
+      'A colossal mantis of dry lightning that stalks the salt flats by the meteor crater; its raised forelegs end in forked lightning-rod spikes that call the storm down.',
+    hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
+    inspiration: [
+      'praying mantises: a raised prothorax, folded raptorial forelegs, a triangular head',
+      'lightning rods and forked dry-lightning strikes over salt flats',
+    ],
+    habitats: ['the salt lake', 'the rim of the meteor crater'],
+    lore: 'Dry storms over the salt lake are said to be Gaunstrike calling lightning down to the crater it fell beside.',
+    stages: {
+      gaunstrike: {
+        change: 'single form: legendary; the meteor-crater pair of Gemcinder',
+        anatomy: ['legs', 'claws', 'jaws', 'wings'],
+      },
+    },
+  },
+  cloakit: {
+    concept:
+      'A fog heron of the reed mazes whose legs fade into mist below the knee and whose back plumes grow into a cloak, longer each stage.',
+    hook: 'a cloak of pale plumes from the nape over the back, larger each stage, its hem pointed like frayed fog',
+    inspiration: [
+      'grey herons and breeding egrets with long lacy back plumes',
+      'river fog drifting low through reed beds at dawn',
+      'a hooded travelling cloak with a ragged hem',
+    ],
+    habitats: ['foggy reed mazes', 'flooded paddies at dusk', 'misty pools below the terraces'],
+    lore: 'Reed cutters say that when the fog lifts all at once, a Cloakwraith has just taken flight.',
+    stages: {
+      cloakit: {
+        change:
+          'base: a round downy chick with a big head, a short bill and a small plume hood over its shoulders',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+      cloakwade: {
+        change:
+          'grows a long S-neck and a dagger bill (egret build); the hood becomes a plume cloak reaching past the tail',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+      cloakwraith: {
+        change:
+          'stands tall and upright; adds two long crown plumes; the cloak hangs to the water and trails into long wisps',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+    },
+  },
 };
