@@ -64,5 +64,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Marble + nip (a small pinch); marble + claw. Both keep the marble stone idea.',
   alternates: ['Marblepinch', 'Slabclaw'],
-  lore: 'Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open.',
+  lore: 'Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open for the ants.',
 };

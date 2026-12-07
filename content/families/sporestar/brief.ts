@@ -3,38 +3,42 @@ import type { FamilyBrief } from "../../art/plans/types";
 
 export const brief: FamilyBrief = {
   familyId: familyId("sporestar"),
-  version: 2,
+  version: 3,
   concept:
-    "A harvestman of the old forest floor: one round, flat-bottomed ochre body slung between eight high-arched legs like the split rays of an earthstar, eyes on a little turret, moss tubercles on its back. Grown, it stalks on stilts with its long feeler legs raised.",
+    "A starred rock agama of the old forest's sunny stones: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat slate blue to hold its stone.",
   inspiration: [
-    "harvestmen (daddy-long-legs): one fused round body, eight long high-kneed legs, the second pair used as feelers, and two eyes on a turret",
-    "earthstar fungi, whose split rays arch down and lift the round sac off the ground, and moss cushions on forest soil",
+    "the starred agama (rough-tailed rock agama), a rock lizard of walls and terraces named for its pale star-shaped spots; it basks flat on warm stone, has a spiny rough tail, and males do push-up head-bob displays with a flushed throat",
+    "earthstar fungi and moss cushions on forest stones: the pale stars and the moss fringe",
   ],
   catalog: { kind: "exclusive", home: "first-wilds", regions: ["first-wilds"] },
-  habitats: ["old forest floor", "mossy banks under the first trees"],
-  plan: "arachnid",
-  motion: "bob idle, bouncing on its legs; pounce attack",
+  habitats: [
+    "sunny stones in the old forest",
+    "mossy banks and walls under the first trees",
+  ],
+  plan: "saurian",
+  motion: "breathe idle, basking; lunge attack after a head-bob",
   typeLogic:
-    "Terra: an earth-coloured forest-floor dweller whose body sits like a flat-bottomed mound between its legs. Grass: it lives in moss, and moss tubercles grow on its back.",
+    "Terra: a warm earth-coloured rock lizard that lives flat against sun-warmed stone. Grass: moss and lichen grow along its spine and tail base, and it hides in mossy banks.",
   palette: {
     base: "#B98A4E",
     second: "#EFDDBC",
     accent: "#6E9B3A",
-    extra: "#5E3D26",
+    extra: "#56688F",
   },
   typeCueSlot: "accent",
   shapeCues: {
-    terra: "a flat-bottomed mound of a body in ochre and umber",
-    grass: "moss-green tubercle tufts sprouting on its back",
+    terra:
+      "a low, flat-bellied ochre body pressed to the ground like a mound of earth",
+    grass: "moss-green leafy tufts fringing the spine and the tail base",
   },
-  hook: "a round ochre body slung between eight high-arched legs, with eyes on a turret",
+  hook: "pale star spots across an ochre back, fringed with moss along the spine",
   anchors: [
-    "ochre round body with an umber saddle and cream dapples",
-    "eight long ochre legs with high umber knees",
-    "two eyes on a turret on top of the body",
-    "moss tubercles on the back",
+    "warm ochre hide with a cream belly",
+    "pale cream star-shaped spots on the back",
+    "moss fringe along the spine",
+    "rough spiny tail",
   ],
-  eyes: "bead, two, on the eye turret, umber irises",
+  eyes: "keen, two, on a flat triangular agama head",
   stages: [
     {
       formId: formId("sporestar"),
@@ -61,12 +65,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    "Archetype avoided: a mushroom with a cap and a face; this is an animal, a harvestman, and has no cap.",
-    "Roster spiders (Brookskip, Itchspin, Noxfuzz and others): a spider has a waist between two body parts, fangs and many eyes; Sporestar has one round body, two eyes on a turret and much higher knees.",
-    "Roster: Chasmole is the star-nosed mole; Sporestar keeps the earthstar only as a likeness of its arched legs.",
+    "Danger list: a quadruped with a plant bulb on its back. The grass here is a low moss fringe along the spine, never a bulb or flower.",
+    "Roster: Lithgaze (mauve sea-cliff lizard with carved runestone scutes) - Sporestar is ochre with star spots and a moss fringe, no scutes. Brimbub (gold newt with a flame crest), Mantlegrip and Sparkflue (monitors), Cymbolt (teal frilled lizard): different hue, pattern and crest.",
   ],
   nameNotes:
-    'Spore + star: the earthstar likeness of its arched legs and its mossy forest floor; spore + grove. With the harvestman concept the "spore" part is only a habitat echo.',
+    'Spore + star: the starred agama\'s star spots, an echo of earthstars on its mossy forest stones; spore + grove for the moss crest. "Spore" now only echoes the moss.',
   alternates: ["Puffstar", "Earthstride"],
-  lore: "Children in the First Wilds tap a Sporestar for luck; it bobs up and down on its legs and stalks off offended.",
+  lore: "Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.",
 };

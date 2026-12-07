@@ -1,210 +1,289 @@
 import type { FormArtModule, Prim } from "../../../src/contracts/art";
 import {
   ca,
-  ci,
   el,
   form,
   lw,
+  mk,
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from "../../art/plans/kit";
 
 type XY = [number, number];
 const family = "sporestar";
 const batch = "T23d";
-/** Ochre body and legs, pale cream dapples and belly, moss-green tubercles, umber saddle and knees. */
+/** Warm ochre hide, cream star spots and belly, moss-green spine fringe, slate-blue display throat. */
 const palette = {
   base: "#B98A4E",
   second: "#EFDDBC",
   accent: "#6E9B3A",
-  extra: "#5E3D26",
+  extra: "#56688F",
 };
+const r = (v: number) => Math.round(v * 10) / 10;
 
-/**
- * A harvestman leg: from the body (`a`) up to a high knee (`k`), down to the foot (`f`), with a
- * dark knee joint and a short tarsus lying along the ground (or curling, when the leg is raised).
- * `t` is the femur radius; the leg tapers to the tip.
- */
-function leg(a: XY, k: XY, f: XY, t: number, tarsus: XY): Prim[] {
+/** A sprawling lizard leg: upper limb to the elbow or knee, forearm to the foot, splayed toes. */
+function leg(
+  hip: XY,
+  knee: XY,
+  foot: XY,
+  t: number,
+  dir: 1 | -1,
+  tr = 5.5,
+): Prim[] {
+  const [fx, fy] = foot;
+  const toe = (dx: number, dy: number) =>
+    sub(ca("base", fx, fy, r(fx + (dx * tr) / 5.5), r(fy + dy), tr, tr), 0.45);
   return [
-    ca("base", a[0], a[1], k[0], k[1], t, t * 0.9),
-    ca("base", k[0], k[1], f[0], f[1], t * 0.9, t * 0.8),
-    ca("base", f[0], f[1], tarsus[0], tarsus[1], t * 0.8, t * 0.8),
-    sub(ci("extra", k[0], k[1], t), 0.45),
+    ca("base", hip[0], hip[1], knee[0], knee[1], t, r(t * 0.85)),
+    ca("base", knee[0], knee[1], fx, fy, r(t * 0.85), r(t * 0.7)),
+    toe(dir * 17, 0),
+    toe(dir * 12, 3),
+    toe(dir * -5, 3),
   ];
 }
 
-/** A moss tubercle cluster on the back: a green tuft (grass) rooted in the hide. */
-const moss = (base: XY, tip: XY, n: number, w: number) =>
-  sub(tuft("accent", base, tip, n, w), 0.45);
-
-/**
- * The body: one fused, flat-bottomed dome (a harvestman has no waist) with a seam above the belly.
- */
-function body(cx: number, cy: number, rx: number, ry: number): Prim[] {
-  const R = (v: number) => Math.round(v * 10) / 10;
-  return [
-    pa(
-      "base",
-      `M${R(cx - rx)} ${R(cy + ry * 0.35)}C${R(cx - rx)} ${R(cy - ry * 1.1)} ${R(cx + rx)} ${R(cy - ry * 1.1)} ${R(cx + rx)} ${R(cy + ry * 0.35)}Q${R(cx)} ${R(cy + ry * 0.75)} ${R(cx - rx)} ${R(cy + ry * 0.35)}Z`,
-    ),
-    lw(
-      `M${R(cx - rx * 0.7)} ${R(cy - ry * 0.05)}Q${R(cx)} ${R(cy + ry * 0.15)} ${R(cx + rx * 0.7)} ${R(cy - ry * 0.05)}`,
-      0.6,
-    ),
-  ];
+/** A pale star spot (the starred agama's mark): `n` blunt points round (x, y). */
+function star(x: number, y: number, R: number, n = 5, rot = -90): Prim {
+  const pts: number[] = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = ((rot + (180 / n) * i) * Math.PI) / 180;
+    const rr = i % 2 ? R * 0.52 : R;
+    pts.push(r(x + Math.cos(a) * rr), r(y + Math.sin(a) * rr));
+  }
+  return mk(po("second", ...pts));
 }
+
+/** Rough-tail spines: small keeled points standing off the tail's upper edge. */
+const spines = (pts: [number, number, number][], h: number): Prim[] =>
+  pts.map(([x, y, a]) => {
+    const t = (a * Math.PI) / 180;
+    const [ux, uy] = [Math.cos(t), Math.sin(t)];
+    return sub(
+      po(
+        "base",
+        r(x - uy * 7),
+        r(y + ux * 7),
+        r(x + ux * h),
+        r(y + uy * h),
+        r(x + uy * 7),
+        r(y - ux * 7),
+      ),
+      0.45,
+    );
+  });
+
+/** Moss and lichen fringe along the spine: green tufts rooted in the skin. */
+const moss = (specs: [XY, XY, number][]): Prim[] =>
+  specs.map(([b, t, w]) => tuft("accent", b, t, 3, w));
 
 const sporestar = form({
   id: "sporestar",
   family,
-  plan: "arachnid",
+  plan: "saurian",
   cls: "xs",
   palette,
-  surface: "chitin",
   pieces: [
     pc(
       "legsF",
-      "legBF",
+      "legFF",
       1,
-      ...leg([30, -64], [44, -40], [54, -12], 7.5, [66, -8]),
-      ...leg([-30, -64], [-44, -40], [-54, -12], 7.5, [-66, -8]),
+      ...leg([36, -28], [58, -36], [66, -9], 10, 1, 6),
+      ...leg([-36, -28], [-60, -36], [-56, -9], 11, -1, 6),
+    ),
+    px(
+      "crest",
+      "crest",
+      2,
+      { role: "hook" },
+      ...moss([
+        [[34, -46], [26, -66], 22],
+        [[8, -48], [0, -70], 24],
+        [[-20, -46], [-28, -68], 24],
+        [[-48, -38], [-60, -58], 20],
+      ]),
+    ),
+    pc(
+      "tail",
+      "tail1",
+      2,
+      pa(
+        "base",
+        tube([
+          [-52, -28, 16],
+          [-86, -22, 12],
+          [-112, -38, 9.5],
+          [-118, -70, 8],
+          [-102, -98, 7],
+          [-82, -106, 6.5],
+        ]),
+      ),
+      ...spines(
+        [
+          [-78, -35, -100],
+          [-100, -38, -125],
+          [-116, -58, -170],
+        ],
+        12,
+      ),
     ),
     px(
       "body",
       "body",
       3,
-      {
-        belly: { fill: "second", depth: 0.3 },
-        marking: { kind: "dapples", fill: "second", n: 5, size: 0.14, seed: 2 },
-      },
-      ...body(0, -70, 66, 44),
-      moss([-34, -100], [-44, -128], 3, 26),
-      moss([-4, -108], [-6, -134], 3, 24),
+      { belly: { fill: "second", depth: 0.3 } },
+      el("base", -4, -30, 62, 21, -2),
+      star(-32, -36, 10),
+      star(-6, -40, 11, 6),
+      star(20, -36, 10),
+      star(-18, -24, 8, 4),
+      star(8, -24, 8, 4),
     ),
     pc(
-      "palps",
-      "head",
+      "legs",
+      "legFN",
       4,
-      ca("base", 52, -62, 68, -44, 7, 6.5),
-      sub(ca("extra", 68, -44, 72, -30, 6.5, 6), 0.45),
+      ...leg([30, -22], [50, -30], [56, -9], 11, 1, 6),
+      ...leg([-32, -22], [-54, -32], [-46, -9], 12, -1, 6),
     ),
     px(
-      "legs",
-      "legBN",
-      5,
-      { role: "hook" },
-      ...leg([56, -60], [100, -140], [110, -12], 7.5, [120, -7]),
-      ...leg([46, -84], [66, -156], [74, -12], 7.5, [88, -7]),
-      ...leg([-46, -84], [-66, -156], [-74, -12], 7.5, [-88, -7]),
-      ...leg([-56, -60], [-100, -140], [-110, -12], 7.5, [-120, -7]),
-    ),
-    pc(
-      "turret",
       "head",
-      6,
-      el("base", 26, -114, 23, 18),
-      sub(el("extra", 26, -100, 21, 6.5), 0.4),
+      "head",
+      5,
+      {},
+      ca("base", 40, -32, 58, -38, 18, 16),
+      el("base", 76, -40, 32, 18, -4),
+      sub(el("base", 98, -37, 15, 10, 4), 0.5),
+      lw("M110 -34Q94 -28 74 -32", 0.8),
     ),
   ],
   eyes: {
-    style: "bead",
+    style: "keen",
     at: [
-      [17, -118],
-      [36, -118],
+      [82, -48],
+      [95, -49],
     ],
-    size: 22,
-    iris: "extra",
+    size: 20,
   },
-  head: [26, -114],
-  mouth: [72, -30],
-  center: [0, -70],
-  k: 0.84,
-  motion: motion("bob", "pounce", 0.6, 0.03),
+  head: [76, -40],
+  mouth: [112, -34],
+  center: [-4, -30],
+  k: 0.9,
+  dx: 10,
+  motion: motion("breathe", "lunge", 0.4, 0.025),
   anatomy: ["legs"],
-  hook: "a round ochre body slung low between legs arched high like the split rays of an earthstar, eyes on a turret",
+  hook: "a flat ochre rock agama basking, its back spotted with pale stars and fringed with moss",
   batch,
 });
 
 const sporegrove = form({
   id: "sporegrove",
   family,
-  plan: "arachnid",
+  plan: "saurian",
   cls: "s",
   palette,
-  surface: "chitin",
   pieces: [
     pc(
       "legsF",
-      "legBF",
+      "legFF",
       1,
-      ...leg([24, -110], [40, -70], [52, -12], 9.5, [66, -8]),
-      ...leg([-24, -110], [-38, -70], [-46, -12], 9.5, [-60, -8]),
+      ...leg([52, -74], [80, -50], [92, -10], 12, 1, 7),
+      ...leg([-40, -40], [-66, -32], [-62, -10], 13, -1, 7),
+    ),
+    px(
+      "crest",
+      "crest",
+      2,
+      { role: "hook" },
+      ...moss([
+        [[52, -96], [40, -126], 26],
+        [[28, -84], [16, -116], 30],
+        [[2, -70], [-10, -102], 30],
+        [[-24, -56], [-38, -86], 28],
+        [[-50, -44], [-66, -66], 24],
+      ]),
+    ),
+    pc(
+      "tail",
+      "tail1",
+      2,
+      pa(
+        "base",
+        tube([
+          [-48, -40, 17],
+          [-90, -24, 13],
+          [-122, -36, 10.5],
+          [-132, -66, 9],
+          [-118, -96, 8],
+          [-96, -106, 7.5],
+        ]),
+      ),
+      ...spines(
+        [
+          [-76, -38, -100],
+          [-104, -38, -120],
+          [-128, -54, -165],
+        ],
+        14,
+      ),
     ),
     px(
       "body",
       "body",
       3,
-      {
-        belly: { fill: "second", depth: 0.3 },
-        marking: { kind: "dapples", fill: "second", n: 6, size: 0.14, seed: 5 },
-      },
-      ...body(0, -132, 70, 46),
-      moss([-38, -164], [-52, -200], 3, 32),
-      moss([-4, -172], [-6, -206], 3, 30),
-      moss([-64, -142], [-92, -156], 3, 24),
+      { belly: { fill: "second", depth: 0.3 } },
+      el("base", 2, -58, 64, 25, -22),
+      star(-26, -54, 11),
+      star(0, -66, 12, 6),
+      star(26, -78, 10),
+      star(-6, -46, 8, 4),
+      star(18, -60, 8, 4),
     ),
     pc(
-      "palps",
-      "head",
+      "legs",
+      "legFN",
       4,
-      ca("base", 56, -120, 78, -100, 9, 8.5),
-      sub(ca("extra", 78, -100, 84, -84, 8.5, 8), 0.45),
+      ...leg([40, -78], [52, -46], [58, -10], 13, 1, 7),
+      ...leg([-32, -34], [-56, -24], [-46, -10], 14, -1, 7),
     ),
     px(
-      "legs",
-      "legBN",
-      5,
-      { role: "hook" },
-      ...leg([62, -124], [118, -206], [160, -176], 9.5, [168, -156]),
-      ...leg([50, -146], [80, -234], [98, -12], 9.5, [114, -7]),
-      ...leg([-50, -146], [-82, -234], [-94, -12], 9.5, [-110, -7]),
-      ...leg([-62, -124], [-118, -200], [-140, -42], 9.5, [-152, -30]),
-    ),
-    pc(
-      "turret",
       "head",
-      6,
-      el("base", 28, -178, 28, 22),
-      sub(el("extra", 28, -161, 26, 8), 0.4),
+      "head",
+      5,
+      {},
+      ca("base", 46, -84, 66, -102, 21, 19),
+      sub(el("extra", 80, -98, 19, 10, -40), 0.5),
+      el("base", 90, -114, 33, 19, -16),
+      sub(el("base", 116, -124, 15, 10, -12), 0.5),
+      lw("M128 -122Q110 -108 88 -104", 0.8),
     ),
   ],
   eyes: {
-    style: "bead",
+    style: "keen",
     at: [
-      [17, -183],
-      [40, -183],
+      [94, -126],
+      [107, -130],
     ],
-    size: 27,
-    iris: "extra",
+    size: 23,
   },
-  head: [28, -178],
-  mouth: [84, -84],
-  center: [0, -132],
-  k: 0.69,
-  dx: -6,
-  motion: motion("bob", "pounce", 0.5, 0.035),
+  head: [90, -114],
+  mouth: [126, -120],
+  center: [2, -58],
+  k: 0.82,
+  dx: 4,
+  motion: motion("breathe", "lunge", 0.45, 0.03),
   anatomy: ["legs"],
-  hook: "raised high on stilt legs mid-stride, a long feeler leg lifted forward, moss tufts thick on its back",
+  hook: "reared up on straight forelegs mid head-bob, slate-blue throat flushed, a thick moss crest along its star-spotted back",
   batch,
 });
 
 export default {
-  provenance: provenance("content/families/sporestar/brief.ts", "T23d", 2),
+  provenance: provenance("content/families/sporestar/brief.ts", "T23d", 3),
   arts: [sporestar, sporegrove],
 } satisfies FormArtModule;

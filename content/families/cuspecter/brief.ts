@@ -5,9 +5,9 @@ export const brief: FamilyBrief = {
   familyId: familyId('cuspecter'),
   version: 2,
   concept:
-    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big dark eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
+    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big black eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
   inspiration: [
-    'praying mantis: a triangular head with large eyes on a long prothorax, raptorial forelegs folded in the praying pose, a long abdomen under folded wings',
+    'praying mantis: a triangular head with large eyes on a long prothorax, raptorial forelegs folded in the praying pose, a long abdomen under folded dead-leaf forewings',
     'old steel blades and serrated customs-house paper cutters, and drifting fog',
   ],
   catalog: {

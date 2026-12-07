@@ -65,6 +65,16 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
     catalogText:
       'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
   },
+  // T23d: art redesigns keep the stats the old briefs generated (a balance track owns stats);
+  // the new brief wording or anatomy would otherwise move them.
+  brimbub: { base: { hp: 58, atk: 67, def: 51, spa: 72, spd: 57, spe: 45 } },
+  brimboil: { base: { hp: 85, atk: 97, def: 75, spa: 104, spd: 83, spe: 66 } },
+  cymbolt: { base: { hp: 42, atk: 84, def: 51, spa: 57, spd: 42, spe: 61 } },
+  cymbastorm: { base: { hp: 63, atk: 123, def: 75, spa: 84, spd: 62, spe: 90 } },
+  fossiclast: { base: { hp: 76, atk: 93, def: 148, spa: 62, spd: 63, spe: 58 } },
+  tektibun: { base: { hp: 47, atk: 66, def: 59, spa: 87, spd: 44, spe: 39 } },
+  tektiflare: { base: { hp: 69, atk: 92, def: 88, spa: 129, spd: 65, spe: 59 } },
+  tektiforge: { base: { hp: 79, atk: 92, def: 100, spa: 113, spd: 63, spe: 55 } },
 };
 
 /**

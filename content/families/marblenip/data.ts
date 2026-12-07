@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'rubble-toss',
-          },
-          {
-            level: 23,
             moveId: 'geode-glint',
           },
           {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -115,19 +115,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 58,
             moveId: 'shard-scatter',
           },
           {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -135,19 +135,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 113,
             moveId: 'crystal-ray',
           },
           {
+            level: 113,
+            moveId: 'crag-crash',
+          },
+          {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'canopy-beam',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
@@ -187,7 +187,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 347,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-radiance',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'gentle-glow',
+          'silk-snare',
           'shoulder-bump',
           'granite-set',
-          'glimmer',
+          'mandible-nip',
           'stare-down',
-          'rubble-toss',
           'geode-glint',
-          'halo-strike',
+          'rubble-toss',
+          'chitter',
           'quick-step',
-          'leaf-dart',
-          'boulder-roll',
+          'swarm-darts',
           'shard-scatter',
-          'rolling-charge',
-          'bramble-swipe',
+          'boulder-roll',
           'steady-breath',
-          'crag-crash',
+          'bramble-swipe',
+          'rolling-charge',
           'crystal-ray',
-          'silver-mist',
-          'crushing-hug',
-          'timber-fall',
+          'crag-crash',
           'canopy-beam',
+          'crushing-hug',
+          'drone-wave',
+          'drowsy-pollen',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'lumen-ward',
+          'thread-trap',
           'bracing-stance',
           'landslip-barrage',
-          'forest-fury',
+          'chrysalis-flare',
           'titan-press',
-          'daystar-smite',
+          'hive-onslaught',
           'grand-clamour',
           'ironbark-ram',
-          'zenith-radiance',
+          'forest-fury',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'rubble-toss',
-          },
-          {
-            level: 23,
             moveId: 'geode-glint',
           },
           {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -348,19 +348,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 58,
             moveId: 'shard-scatter',
           },
           {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -368,19 +368,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 113,
             moveId: 'crystal-ray',
           },
           {
+            level: 113,
+            moveId: 'crag-crash',
+          },
+          {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'canopy-beam',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 347,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-radiance',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'gentle-glow',
+          'silk-snare',
           'shoulder-bump',
           'granite-set',
-          'glimmer',
+          'mandible-nip',
           'stare-down',
-          'rubble-toss',
           'geode-glint',
-          'halo-strike',
+          'rubble-toss',
+          'chitter',
           'quick-step',
-          'leaf-dart',
-          'boulder-roll',
+          'swarm-darts',
           'shard-scatter',
-          'rolling-charge',
-          'bramble-swipe',
+          'boulder-roll',
           'steady-breath',
-          'crag-crash',
+          'bramble-swipe',
+          'rolling-charge',
           'crystal-ray',
-          'silver-mist',
-          'crushing-hug',
-          'timber-fall',
+          'crag-crash',
           'canopy-beam',
+          'crushing-hug',
+          'drone-wave',
+          'drowsy-pollen',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'lumen-ward',
+          'thread-trap',
           'bracing-stance',
           'landslip-barrage',
-          'forest-fury',
+          'chrysalis-flare',
           'titan-press',
-          'daystar-smite',
+          'hive-onslaught',
           'grand-clamour',
           'ironbark-ram',
-          'zenith-radiance',
+          'forest-fury',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [],
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   marblenip:
     'A high-domed blue land crab of the ruin palms that stands tall on its leg tips, with one oversized crushing claw of cream marbled stone; it grows into a heavier mossy crab whose crusher is carved like a stone block.',
   marbleclaw:
-    'Heavier and set lower; the crusher grows into a carved stone block with step-glyph seams held forward; the dome grows a stepped, mossy stone ridge. Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open.',
+    'Heavier and set lower; the crusher grows into a carved stone block with step-glyph seams held forward; the dome grows a stepped, mossy stone ridge. Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open for the ants.',
 };

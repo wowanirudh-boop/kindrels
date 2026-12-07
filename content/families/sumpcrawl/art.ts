@@ -13,19 +13,19 @@ const R = 5.2;
 const limb = (fill: 'base' | 'second', ...p: XY[]): Prim => pa(fill, tube(p.map(([x, y]): P3 => [x, y, R])));
 
 /**
- * Walking legs under a low body: per hip, a femur reaching out level and a tibia dropping to the
- * ground (a clear knee), angled back (forward at the very front); near legs green, far legs violet
- * between them, so the fringe alternates.
+ * Walking legs under a low body, alternating near (green) and far (violet) down the row so each
+ * stands apart: a femur reaching out and a tibia dropping to the ground (a clear knee), fanned from
+ * swept back at the tail to forward at the head.
  */
 function walk(xs: number[], y: number, back: number, fore: number): { near: Prim[]; far: Prim[] } {
   const near: Prim[] = [];
   const far: Prim[] = [];
   xs.forEach((x, i) => {
     const dx = -back + ((back + fore) * i) / (xs.length - 1);
-    const h = Math.abs(xs[1]! - xs[0]!) / 2;
-    const sep = (q: Prim) => (i ? sub(q, 0.5) : q);
-    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.7), y + 3], [r1(x + dx), -2.5])));
-    far.push(sep(limb('second', [x + h, y - 3], [r1(x + h + dx * 0.75), y], [r1(x + h + dx * 1.05), -3.5])));
+    const f = i % 2 ? 'second' : 'base';
+    const q = limb(f, [x, y - (i % 2) * 3], [r1(x + dx * 0.7), y + 3], [r1(x + dx), -2.5]);
+    const row = i % 2 ? far : near;
+    row.push(row.length ? sub(q, 0.5) : q);
   });
   return { near, far };
 }
@@ -35,7 +35,8 @@ function sickle(base: XY, tip: XY, w: number, bulge: number): Prim {
   const [dx, dy] = [tip[0] - base[0], tip[1] - base[1]];
   const l = Math.hypot(dx, dy);
   const [nx, ny] = [dy / l, -dx / l];
-  const m = (f: number, o: number): string => `${r1(base[0] + dx * f + nx * o)} ${r1(base[1] + dy * f + ny * o)}`;
+  const m = (f: number, o: number): string =>
+    `${r1(base[0] + dx * f + nx * o)} ${r1(base[1] + dy * f + ny * o)}`;
   return sub(
     pa('accent', `M${m(0, w)}Q${m(0.55, bulge + w)} ${m(1, 0)}Q${m(0.5, bulge * 0.45)} ${m(0, -w)}Z`),
     0.45,
@@ -73,7 +74,7 @@ const bands = { kind: 'bands', fill: 'second', n: 10, size: 0.24 } as const;
 /* ------------------------------------- stage 1: a long, low, flat centipede on many legs */
 
 const legs1 = walk(
-  Array.from({ length: 12 }, (_, i) => -70 + i * 11.6),
+  Array.from({ length: 14 }, (_, i) => -72 + i * 10.4),
   -32,
   36,
   20,
@@ -162,7 +163,7 @@ const sumpcrawl = form({
 /* ------------------ stage 2: the front third reared, held legs out and forcipules spread */
 
 const legs2 = walk(
-  Array.from({ length: 9 }, (_, i) => -80 + i * 11.4),
+  Array.from({ length: 10 }, (_, i) => -82 + i * 10.4),
   -32,
   36,
   12,
@@ -187,7 +188,7 @@ const sumpmaw = form({
       'tail1',
       0,
       limb('second', [-88, -42], [-100, -62], [-112, -82]),
-      limb('base', [-88, -38], [-104, -50], [-118, -58]),
+      limb('base', [-88, -38], [-102, -50], [-114, -58]),
     ),
     pc('legs', 'legFN', 2, ...legs2.near),
     pc('legsF', 'legBF', 1, ...legs2.far, ...held([-90], 22, 'second', 4)),
@@ -217,11 +218,11 @@ const sumpmaw = form({
       pa(
         'base',
         tube([
-          [12, -46, 18],
-          [22, -64, 19],
-          [26, -86, 19],
-          [30, -104, 18],
-          [38, -118, 17],
+          [12, -46, 19],
+          [22, -64, 21],
+          [26, -86, 21],
+          [30, -104, 20],
+          [38, -118, 18],
         ]),
       ),
       ...[-66, -88].map((y) => sub(ca('second', 8, y - 4, 42, y + 6, 5.4, 5.4), 0.4)),
@@ -249,8 +250,8 @@ const sumpmaw = form({
       'head',
       7,
       { surface: 'chitin' },
-      limb('second', [66, -140], [82, -162], [104, -170]),
-      limb('second', [70, -134], [94, -146], [114, -140]),
+      limb('second', [74, -134], [92, -154], [114, -160]),
+      limb('second', [78, -128], [98, -138], [114, -132]),
       ...head(54, -126, 1.3, 18, true),
     ),
   ],

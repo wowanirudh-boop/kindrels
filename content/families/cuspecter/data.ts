@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gleam-lance',
+            moveId: 'bramble-swipe',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -211,10 +211,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'buffeting-wind',
+          'gentle-glow',
           'spectral-tap',
           'stare-down',
-          'breeze-cut',
+          'glimmer',
           'burnish',
           'gear-grind',
           'quick-step',
@@ -223,15 +223,15 @@ export const FAMILY = defineFamily(
           'fade-out',
           'rolling-charge',
           'lingering-dread',
-          'gleam-lance',
+          'bramble-swipe',
           'plate-up',
           'wisp-bolt',
           'crushing-hug',
           'forge-hammer',
-          'dawn-ray',
+          'canopy-beam',
           'wraith-raid',
           'magnetic-lance',
-          'talon-dive',
+          'timber-fall',
           'bulwark-plating',
           'all-in-rush',
           'hollowing-gaze',
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cuspecter:
-    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big dark eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
+    'A ghost mantis that haunts the sunken customs house: a fog-silver mantis with a triangular head, big black eyes and a long neck-like prothorax, holding serrated steel-blade forelegs in the praying pose, while its pale abdomen fades behind it into drifting wisps.',
 };

@@ -115,7 +115,13 @@ const jinxnip = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('veil', 'tail1', 4.5, { role: 'feature', surface: 'gel' }, wispTrail([-74, -66], [-34, -44], 56, 112, 3, 0.7)),
+    px(
+      'veil',
+      'tail1',
+      4.5,
+      { role: 'feature', surface: 'gel' },
+      wispTrail([-74, -66], [-34, -44], 56, 112, 3, 0.7),
+    ),
     pc(
       'legsF',
       'legBF',
@@ -150,7 +156,7 @@ const jinxnip = form({
   center: [-4, -60],
   motion: motion('breathe', 'strike', 0.55, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a pale pear-shaped spider-crab shell on thick arching legs, knees high above it, trailing a pale wisp veil',
+  hook: 'a pale pear-shaped spider-crab shell on thick arching legs, knees high above it, trailing a pale wisp veil from the shell rear',
   batch: 'T23d',
   dx: 0,
 });
@@ -204,13 +210,13 @@ const jinxstilt = form({
   center: [-12, -90],
   motion: motion('breathe', 'slam', 0.55, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a pale spider crab rearing on wide-spread arching legs, both long claws raised high, trailing pale algae',
+  hook: 'a pale spider crab rearing on wide-spread arching legs, both long claws raised high, a pale wisp veil trailing from the shell',
   batch: 'T23d',
   k: 0.9,
   dx: 0,
 });
 
 export default {
-  provenance: provenance('content/families/jinxnip/brief.ts', 'T23d', 3),
+  provenance: provenance('content/families/jinxnip/brief.ts', 'T23d', 4),
   arts: [jinxnip, jinxstilt],
 } satisfies FormArtModule;

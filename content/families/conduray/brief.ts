@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('conduray'),
-  version: 3,
+  version: 4,
   concept:
     'A torpedo ray of the delta shallows: a round golden disc with two kidney-shaped electric organs glowing through it, crackling with sparks.',
   inspiration: [
@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   habitats: ['sandy delta shallows', 'flooded cellars of the iron capital', 'lantern-barge moorings'],
   plan: 'ray',
   motion:
-    'swim idle, gliding flat a hand above the floor (drawn from above in a 3/4 view, the tail flicked to one side); swoop attack with a discharge',
+    'swim idle, gliding flat a hand above the floor (drawn from 3/4 above and front-side, the tail trailing back); swoop attack with a discharge',
   typeLogic:
     'Electric: a real electric ray. The two organs glow cyan through the disc with zigzag cells, and sparks jump from them; the hide is electric yellow-gold.',
   palette: {
@@ -31,9 +31,9 @@ export const brief: FamilyBrief = {
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'zigzag cells in the organs and zigzag sparks crackling along the disc rim',
+    electric: 'a row of glowing cyan electric spots along each disc edge and zigzag cells in the organs',
   },
-  hook: 'two kidney-shaped organs glowing cyan through the flat golden disc, zigzag-celled, with sparks crackling along its rim',
+  hook: 'a broad flat golden disc with a row of glowing cyan spots along each edge',
   anchors: [
     'a near-round disc with a pale underside rim',
     'a thick tail with two small dorsal fins and a rounded paddle tail fin',
