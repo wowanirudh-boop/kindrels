@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-armour',
+            moveId: 'frost-lance',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -170,23 +170,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 275,
             moveId: 'all-in-rush',
           },
           {
+            level: 253,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 298,
-            moveId: 'cataclysm-breath',
+            moveId: 'tyrant-crush',
           },
           {
             level: 322,
-            moveId: 'tyrant-crush',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 347,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'biting-chill',
           'shoulder-bump',
           'elder-gaze',
-          'frost-nip',
+          'mud-fling',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'inner-force',
+          'scaleflare',
+          'clod-hurl',
           'quick-step',
           'glacier-glide',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'rising-knee',
+          'furrow-charge',
           'rolling-charge',
           'ancestral-blast',
           'horncrest-charge',
-          'frost-lance',
+          'bedrock-pulse',
           'crushing-hug',
+          'frost-lance',
           'frost-armour',
-          'echo-burst',
           'hoard-guard',
           'skyrend-dive',
-          'crystal-ward',
-          'mountain-breaker',
           'all-in-rush',
-          'cataclysm-breath',
+          'crystal-ward',
+          'bracing-stance',
           'tyrant-crush',
+          'cataclysm-breath',
           'glacier-drop',
-          'grand-clamour',
-          'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'core-eruption',
+          'tectonic-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'recoil', 'sound'],
         evolutions: [],

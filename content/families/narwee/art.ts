@@ -19,12 +19,16 @@ import {
 
 const family = 'narwee';
 /** Sea blue with a pale belly; the ice of tusk and spire in pale cyan. */
-const palette = { base: '#4F8FBF', second: '#EAF4F7', accent: '#7FE0F5' };
+const palette = { base: '#4F8FBF', second: '#EAF4F7', accent: '#7FE0F5', extra: '#2B5A86' };
+
+/** A crescent blowhole on top of the head. */
+const blow = (x: number, y: number) => lw(`M${x - 8} ${y}Q${x} ${y + 6} ${x + 8} ${y}`, 0.8);
 const ice = { surface: 'glossy' } as const;
 
 /** A flipper: a leaf with a fine seam along its leading edge and two digit lines. */
 const flipper = (x: number, y: number, tx: number, ty: number, w: number) => [
   lf('base', x, y, tx, ty, w, 6),
+  sub(lf('extra', x + (tx - x) * 0.45, y + (ty - y) * 0.45, tx, ty, w * 0.55, 4), 0.4),
   lw(
     `M${x + (tx - x) * 0.2} ${y + (ty - y) * 0.2 - 4}Q${x + (tx - x) * 0.55} ${y + (ty - y) * 0.5 - 2} ${x + (tx - x) * 0.85} ${y + (ty - y) * 0.86}`,
     0.6,
@@ -80,11 +84,16 @@ const narwee = form({
       'body',
       'body',
       2,
-      { surface: 'glossy', belly: { fill: 'second', depth: 0.34 } },
+      {
+        surface: 'glossy',
+        belly: { fill: 'second', depth: 0.34 },
+        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.055, seed: 2, area: [0.05, 0.08, 0.7, 0.5] },
+      },
       el('base', -4, -74, 84, 70),
       lw('M30 -36Q46 -32 60 -40', 0.6),
       lw('M22 -26Q40 -20 56 -28', 0.6),
-      lw('M-12 -138Q-4 -142 4 -138', 0.8),
+      lw('M14 -16Q32 -10 48 -18', 0.6),
+      blow(6, -140),
     ),
     px('fin', 'wingN', 3, { surface: 'glossy' }, ...flipper(-6, -46, -46, -8, 30)),
     pc('face', 'head', 4, ln('M50 -58Q64 -48 78 -58')),
@@ -132,7 +141,7 @@ const spirewhal = form({
       {
         surface: 'glossy',
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.07, seed: 4, area: [0.1, 0.1, 0.75, 0.55] },
+        marking: { kind: 'dapples', fill: 'extra', n: 9, size: 0.06, seed: 4, area: [0.1, 0.1, 0.75, 0.5] },
       },
       pa(
         'base',
@@ -146,6 +155,7 @@ const spirewhal = form({
         ]),
       ),
       ci('base', 80, -92, 44),
+      blow(52, -134),
       lw('M60 -30Q80 -28 96 -40', 0.6),
       lw('M54 -20Q76 -16 94 -28', 0.6),
       lw('M-30 -96Q-14 -104 0 -100', 0.7),
@@ -174,6 +184,6 @@ const spirewhal = form({
 });
 
 export default {
-  provenance: provenance('content/families/narwee/brief.ts', 'pilot-a-v3', 2),
+  provenance: provenance('content/families/narwee/brief.ts', 'pilot-b', 3),
   arts: [narwee, spirewhal],
 } satisfies FormArtModule;

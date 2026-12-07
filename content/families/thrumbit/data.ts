@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'overload-crash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'silk-snare',
           'jolt-dash',
           'quick-step',
           'chitter',
-          'clod-hurl',
+          'current-ram',
           'swarm-darts',
           'numbing-pulse',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'breaker-slam',
           'spark-arc',
           'crushing-hug',
           'arc-lance',
-          'fault-line',
+          'guard-breaker',
           'storm-call',
           'husk-breaker',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'surge-ram',
-          'jagged-ground',
+          'second-wind',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'chrysalis-flare',
-          'tectonic-crush',
-          'thread-trap',
-          'vanguard-smash',
+          'abyss-geyser',
           'overload-crash',
+          'thread-trap',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: [
           'bite',
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -436,11 +436,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
@@ -448,11 +448,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'overload-crash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -460,36 +460,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'silk-snare',
           'jolt-dash',
           'quick-step',
           'chitter',
-          'clod-hurl',
+          'current-ram',
           'swarm-darts',
           'numbing-pulse',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'breaker-slam',
           'spark-arc',
           'crushing-hug',
           'arc-lance',
-          'fault-line',
+          'guard-breaker',
           'storm-call',
           'husk-breaker',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'surge-ram',
-          'jagged-ground',
+          'second-wind',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'chrysalis-flare',
-          'tectonic-crush',
-          'thread-trap',
-          'vanguard-smash',
+          'abyss-geyser',
           'overload-crash',
+          'thread-trap',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: [
           'beam',
@@ -582,7 +582,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -602,7 +602,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -622,7 +622,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -638,7 +638,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -650,7 +650,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -666,7 +666,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -682,11 +682,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
@@ -694,11 +694,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'overload-crash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -706,36 +706,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'silk-snare',
           'jolt-dash',
           'quick-step',
           'chitter',
-          'clod-hurl',
+          'current-ram',
           'swarm-darts',
           'numbing-pulse',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'breaker-slam',
           'spark-arc',
           'crushing-hug',
           'arc-lance',
-          'fault-line',
+          'guard-breaker',
           'storm-call',
           'husk-breaker',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'surge-ram',
-          'jagged-ground',
+          'second-wind',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'chrysalis-flare',
-          'tectonic-crush',
-          'thread-trap',
-          'vanguard-smash',
+          'abyss-geyser',
           'overload-crash',
+          'thread-trap',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'terrain'],
         evolutions: [],

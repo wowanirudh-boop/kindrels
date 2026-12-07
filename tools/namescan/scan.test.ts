@@ -37,8 +37,8 @@ describe('repository', () => {
     for (const h of list) expect(h).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  // Scans the whole repository; CI machines can take several seconds.
-  it('contains no denylisted term outside the design document', { timeout: 30_000 }, () => {
+  // Scans the whole repository: about 21 s on CI at main, and slower while the catalog-wide rig tests share the CPU.
+  it('contains no denylisted term outside the design document', { timeout: 120_000 }, () => {
     expect(scanRepo(process.cwd())).toEqual([]);
   });
 });

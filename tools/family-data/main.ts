@@ -6,8 +6,10 @@
  *   npm run family:data -- <family-id>@<slot> …         explicit slot, e.g. <id>@sw-x3-04
  *   npm run family:data -- --batch planning/production/P05.md   every family of a batch
  *   npm run family:data -- --check …                    build and validate, write nothing
+ *   npm run family:data -- --catalog                    validate the whole catalog as plan.json binds it
  *
- * A production family is matched to the batch slot whose stages, parents and types equal its
+ * A production family takes the slot `content/catalog/plan.json` binds it to (`family`). An
+ * unbound one is matched to the free batch slot whose stages, parents and types equal its
  * brief's; when two slots fit, the first free one in slot order is taken (pass @slot to choose).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,6 +17,7 @@ import type { FamilyBrief } from '../../content/art/plans/types';
 import { CONTENT } from '../../content/index';
 import type { FamilyData } from '../../src/contracts/form';
 import type { FormId } from '../../src/contracts/ids';
+import { FULL_CATALOG_RULES, validateCatalog } from '../../src/engine/progression/validators';
 import {
   type BuiltFamily,
   buildFamily,
@@ -25,6 +28,7 @@ import {
   PILOT_INDEX_START,
   slotIndexes,
 } from './build';
+import { checkRealPlan, planCatalogs, slotForms } from './catalog';
 import { emitFamily } from './emit';
 import { validateFamilies } from './validate';
 
@@ -112,11 +116,25 @@ export function resolveJobs(
     } else if (pilot.has(familyId)) jobs.push({ familyId, slot: null });
     else pending.push({ familyId, candidates: plan.families.map((f) => f.slot) });
   }
-  // Production families: the first free slot (in the given order) whose shape fits the brief.
+  // Production families: the slot the plan binds them to, else the first free slot (in the
+  // given order) whose shape fits the brief.
+  const bound = new Map(plan.families.filter((f) => f.family).map((f) => [f.family as string, f.slot]));
   for (const p of pending) {
     if (jobs.some((j) => j.familyId === p.familyId)) continue;
     const brief = briefs.get(p.familyId) as FamilyBrief;
+    const own = bound.get(p.familyId);
+    if (own) {
+      const slot = bySlot.get(own) as FamilySlot;
+      if (matchSlot(brief, slot) === null)
+        errors.push(`${p.familyId}: its bound slot ${own} does not match the brief`);
+      else {
+        taken.add(own);
+        jobs.push({ familyId: p.familyId, slot });
+      }
+      continue;
+    }
     const hit = p.candidates.find((s) => {
+      if (bySlot.get(s)?.family) return false;
       const slot = bySlot.get(s);
       return slot && !taken.has(s) && matchSlot(brief, slot) !== null;
     });
@@ -155,7 +173,39 @@ export function buildJobs(
   return { built, errors };
 }
 
+/** The whole-catalog check: slot bindings, catalog validators and the plan rules over the real forms. */
+export function catalogIssues(): { slots: string[]; catalog: string[]; plan: string[]; extras: FormId[] } {
+  const plan = loadPlan() as Parameters<typeof planCatalogs>[0];
+  const { forms, problems } = slotForms(plan, loadBriefs());
+  const catalogs = new Map(planCatalogs(plan, forms).map((c) => [c.regionId, c]));
+  const catalogued = new Set(forms.values());
+  // Pilot families stay outside the catalog (extras): their forms are left out of the count.
+  const extras = [...CONTENT.forms.keys()].filter((id) => !catalogued.has(id));
+  const bound = new Set(plan.families.map((f) => f.family));
+  const db = {
+    forms: new Map([...CONTENT.forms].filter(([id]) => catalogued.has(id))),
+    families: new Map([...CONTENT.families].filter(([id]) => bound.has(id))),
+    catalogs,
+  };
+  const catalog = validateCatalog(db, { rules: FULL_CATALOG_RULES }).map((i) => `${i.code}: ${i.message}`);
+  const plan2 = checkRealPlan(plan as never, forms, CONTENT.forms).issues.map(
+    (i) => `${i.rule}: ${i.message}`,
+  );
+  return { slots: problems, catalog, plan: plan2, extras };
+}
+
 export function runFamilyData(args: readonly string[]): { out: string; ok: boolean; written: string[] } {
+  if (args[0] === '--catalog') {
+    const r = catalogIssues();
+    const lines = [
+      `slots: ${r.slots.length ? r.slots.join('; ') : 'every slot bound once'}`,
+      `catalog validators: ${r.catalog.length ? `\n  ${r.catalog.join('\n  ')}` : 'ok'}`,
+      `plan rules over the real forms: ${r.plan.length ? `\n  ${r.plan.join('\n  ')}` : 'ok'}`,
+      `extras outside the catalog: ${r.extras.length} forms`,
+    ];
+    const ok = !r.slots.length && !r.catalog.length && !r.plan.length;
+    return { out: lines.join('\n'), ok, written: [] };
+  }
   if (!args.length)
     return {
       out: 'usage: npm run family:data -- <family-id[@slot]…> | --batch planning/production/Pxx.md [--check]',

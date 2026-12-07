@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,31 +90,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'eerie-whisper',
+            moveId: 'glimmer',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'eerie-whisper',
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
-          },
-          {
-            level: 23,
             moveId: 'quick-step',
           },
           {
+            level: 23,
+            moveId: 'leaf-dart',
+          },
+          {
             level: 29,
-            moveId: 'sap-sip',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'fade-out',
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'sap-sip',
           },
           {
             level: 50,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'grave-grasp',
           },
           {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'soul-siphon',
-          },
-          {
-            level: 158,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'wraith-raid',
+          },
+          {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 400,
             moveId: 'spectre-crash',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'forest-fury',
+          },
+          {
             level: 460,
-            moveId: 'wailing-tide',
+            moveId: 'daystar-smite',
           },
         ],
         movePlan: [
           'spectral-tap',
-          'battle-cry',
+          'dig-in',
           'thorn-flick',
           'stare-down',
+          'glimmer',
           'eerie-whisper',
-          'frost-nip',
-          'leaf-dart',
           'quick-step',
-          'sap-sip',
-          'glacier-glide',
+          'leaf-dart',
+          'clod-hurl',
           'fade-out',
+          'sap-sip',
           'bramble-swipe',
           'rolling-charge',
-          'drowsy-pollen',
-          'rising-knee',
           'grave-grasp',
-          'echo-burst',
+          'furrow-charge',
+          'drowsy-pollen',
+          'crushing-hug',
           'canopy-beam',
-          'grapple-throw',
-          'soul-siphon',
+          'silver-mist',
           'timber-fall',
-          'frost-armour',
+          'wraith-raid',
+          'bedrock-pulse',
           'hollowing-gaze',
           'all-in-rush',
           'wildwood-rite',
-          'mountain-breaker',
+          'radiant-rush',
           'phantom-surge',
           'titan-press',
           'ironbark-ram',
-          'forest-fury',
-          'glacier-drop',
+          'core-eruption',
           'spectre-crash',
           'bracing-stance',
-          'wailing-tide',
+          'forest-fury',
+          'daystar-smite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

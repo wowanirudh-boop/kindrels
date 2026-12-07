@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zapsand'),
-  version: 4,
+  version: 5,
   concept:
-    'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into an upright stone beast carrying a whole branching storm of glass.',
+    'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into a massive four-legged stone beast carrying a whole branching storm of glass.',
   inspiration: [
     'fulgurites: branching glass tubes left where lightning hits sand',
     'salt-flat storms and their forked bolts',
@@ -49,8 +49,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'electric'],
       change:
-        'stands up into a heavy-shouldered stone beast on two legs with long clawed arms; the glass branches three ways into a storm tree with a live yellow spark at one tip',
-      anatomy: ['legs', 'jaws', 'hands', 'claws'],
+        'grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer); the glass branches three ways into a storm tree with a live yellow spark, and shards break out along the spine',
+      anatomy: ['legs', 'jaws', 'tail', 'claws'],
     },
   ],
   lookAlikeWatch: [
