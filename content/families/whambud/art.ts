@@ -1,5 +1,19 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, claws, el, form, limb, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'whambud';
 /** Burnt orange hide, cream bone dome and belly, dark rust back stripes and claws. */
@@ -23,10 +37,10 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
     claws: 'second',
   });
 
-/** Bony knobs (sub-parts) along the rim of the dome, each bulging out from the dome centre c. */
+/** Skin-covered bony knobs (sub-parts) growing from the dome's rim, bulging out from the dome centre c. */
 const knobs = (pts: XY[], r: number, c: XY) =>
   pts.map(([x, y]) =>
-    sub(el('second', x, y, r * 1.35, r, Math.round((Math.atan2(y - c[1], x - c[0]) * 180) / Math.PI)), 0.45),
+    sub(el('base', x, y, r * 1.35, r, Math.round((Math.atan2(y - c[1], x - c[0]) * 180) / Math.PI)), 0.45),
   );
 
 /** A short arm with two cream claws. */
@@ -97,8 +111,10 @@ const whambud = form({
       'head',
       6,
       { ...bone, role: 'hook' },
-      el('second', 56, -178, 50, 40, -14),
-      lw('M18 -164Q56 -156 96 -184', 0.8),
+      el('base', 56, -176, 50, 40, -14),
+      mk(el('second', 48, -196, 42, 26, -14)),
+      lw('M22 -188Q50 -204 82 -206', 0.8),
+      lw('M34 -200Q52 -210 72 -212', 0.7),
       sub(el('base', 94, -158, 22, 9, -22), 0.5),
       ...knobs(
         [
@@ -192,9 +208,11 @@ const whamdome = form({
       'head',
       6,
       { ...bone, role: 'hook' },
-      el('second', 72, -152, 52, 42, 14),
-      lw('M36 -176Q70 -196 112 -164', 0.9),
-      lw('M30 -154Q66 -176 112 -146', 0.8),
+      el('base', 72, -150, 52, 42, 14),
+      mk(el('second', 64, -170, 46, 28, 14)),
+      lw('M30 -170Q66 -196 108 -170', 0.9),
+      lw('M42 -178Q68 -196 98 -182', 0.8),
+      lw('M54 -186Q70 -196 88 -190', 0.7),
       sub(el('base', 112, -128, 20, 9, 6), 0.5),
       ...knobs(
         [

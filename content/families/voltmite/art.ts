@@ -4,7 +4,6 @@ import {
   claws,
   el,
   form,
-  jointLeg,
   lf,
   lw,
   motion,
@@ -26,107 +25,100 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 interface Mill {
   id: string;
   cls: 's' | 'm' | 'l';
-  /** Segments, first x, step, plate half length and height, leg height, rise of the front. */
+  /** Segments, spacing, plate half length and height, leg height. */
   n: number;
-  x0: number;
   step: number;
   rx: number;
   ry: number;
   legH: number;
-  rise: number;
+  /** The front rears from body fraction `t0`, up to `rear` degrees; `curl` bends the head forward again (an S). */
+  t0: number;
+  rear: number;
+  curl?: number;
+  ant: number;
   venom?: boolean;
   spines?: boolean;
-  k: number;
-  dx?: number;
   hook: string;
+  shift?: number;
 }
 
-/** A crackling antenna: beaded segments rising forward, tipped with a forked spark. */
-const antenna = (pts: XY[], r: number): Prim[] => {
-  const out: Prim[] = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const a = pts[i] as XY;
-    const b = pts[i + 1] as XY;
-    out.push(i ? sub(ca('second', a[0], a[1], b[0], b[1], r, r), 0.45) : ca('second', ...a, ...b, r, r));
-  }
-  const [x, y] = pts[pts.length - 1] as XY;
-  out.push(sub(po('accent', x - 6, y + 4, x + 2, y - 14, x + 4, y - 4, x + 16, y - 10, x + 8, y + 6), 0.4));
-  return out;
-};
+/** A crackling antenna: two beaded segments tipped with a forked spark. */
+const antenna = (a: XY, b: XY, c: XY, s: number): Prim[] => [
+  ca('second', a[0], a[1], b[0], b[1], 6, 5.5),
+  sub(ca('second', b[0], b[1], c[0], c[1], 5.5, 5.2), 0.45),
+  sub(
+    po('accent', c[0] - 5 * s, c[1] + 4 * s, c[0] - 2 * s, c[1] - 14 * s, c[0] + 4 * s, c[1] - 4 * s, c[0] + 16 * s, c[1] - 10 * s, c[0] + 8 * s, c[1] + 6 * s),
+    0.4,
+  ),
+];
 
 function mill(o: Mill) {
-  const pts: [number, number, number][] = [];
+  // Walk the body from the tail: level, then rearing, then (Voltmorass) the head bends forward.
+  const pts: [number, number, number, number][] = [];
+  let x = 0;
+  let y = -(o.legH + o.ry * 0.7);
   for (let i = 0; i < o.n; i++) {
     const t = i / (o.n - 1);
-    const lift = o.rise * Math.max(0, (t - 0.45) / 0.55) ** 1.6;
-    // Plates grow from the tail to mid-body.
-    const g = 0.7 + 0.3 * Math.min(1, t * 2.2);
-    pts.push([o.x0 + i * o.step, -(o.legH + o.ry * 0.78 * g) - lift, g]);
+    const s = Math.max(0, Math.min(1, (t - o.t0) / (1 - o.t0)));
+    let a = -o.rear * s * s * (3 - 2 * s);
+    if (o.curl && i === o.n - 1) a += o.curl;
+    const g = 0.72 + 0.28 * Math.min(1, t * 2.5);
+    if (i) {
+      const p = pts[i - 1] as [number, number, number, number];
+      const am = ((a + p[3]) / 2) * (Math.PI / 180);
+      x = p[0] + Math.cos(am) * o.step;
+      y = p[1] + Math.sin(am) * o.step;
+    }
+    pts.push([r1(x), r1(y), g, a]);
   }
   const plates: Prim[] = [];
   const legsN: Prim[] = [];
   const legsF: Prim[] = [];
   const spines: Prim[] = [];
-  let lines = 0;
-  pts.forEach(([x, y, g], i) => {
+  pts.forEach(([cx, cy, g, a], i) => {
     const rx = o.rx * g;
     const ry = o.ry * g;
-    // A flat plate whose side lobe hangs back and down, its edge showing yellow underneath.
+    const c = Math.cos((a * Math.PI) / 180);
+    const s = Math.sin((a * Math.PI) / 180);
+    // Local frame: u forward along the body, v down across it.
+    const L = (u: number, v: number) => `${r1(cx + u * c - v * s)} ${r1(cy + u * s + v * c)}`;
     const plate = (f: 'base' | 'accent', d: number) =>
       sub(
         pa(
           f,
-          `M${r1(x - rx)} ${r1(y - ry * 0.1)}Q${r1(x - rx * 0.2)} ${r1(y - ry * 1.3)} ${r1(x + rx)} ${r1(y - ry * 0.2)}L${r1(x + rx * 0.8)} ${r1(y + ry * 0.5 + d)}Q${r1(x)} ${r1(y + ry * 0.7 + d)} ${r1(x - rx * 1.2 - d)} ${r1(y + ry * 0.95 + d)}Q${r1(x - rx * 1.05)} ${r1(y + ry * 0.4)} ${r1(x - rx)} ${r1(y - ry * 0.1)}Z`,
+          `M${L(-rx, -ry * 0.1)}Q${L(-rx * 0.2, -ry * 1.3)} ${L(rx, -ry * 0.25)}L${L(rx * 0.85, ry * 0.45 + d)}Q${L(0, ry * 0.5 + d)} ${L(-rx * 1.45 - d, ry * 1.05 + d)}Q${L(-rx * 1.0, ry * 0.3)} ${L(-rx, -ry * 0.1)}Z`,
         ),
         0.5,
       );
-    plates.push(plate('accent', 9), plate('base', 0));
-    if (lines < 4 && i > 1) {
-      lines++;
-      plates.push(
-        lw(
-          `M${r1(x - rx * 0.7)} ${r1(y - ry * 0.35)}Q${r1(x)} ${r1(y - ry * 0.85)} ${r1(x + rx * 0.7)} ${r1(y - ry * 0.4)}`,
-          0.6,
-        ),
-      );
-    }
-    const fy = y + ry * 0.55;
-    if (-fy < o.legH + 40 && i < o.n - 1) {
-      legsN.push(
-        ...jointLeg(
-          'second',
-          [
-            [x, fy],
-            [x + 14, r1(fy * 0.45)],
-            [x + 8, -6],
-          ],
-          7.8,
-        ),
-      );
-      legsF.push(ca('second', x - 8, fy - 2, x - 14, -7, 7, 7));
-    } else if (i < o.n - 1) {
+    plates.push(plate('accent', 7), plate('base', 0));
+    if (i > 0 && i < 4) plates.push(lw(`M${L(-rx * 0.6, -ry * 0.5)}Q${L(0, -ry * 0.95)} ${L(rx * 0.6, -ry * 0.55)}`, 0.6));
+    if (i === o.n - 1) return;
+    const hip: XY = [r1(cx - ry * 0.5 * s), r1(cy + ry * 0.5 * c)];
+    if (hip[1] > -(o.legH + o.ry + 30)) {
+      const kn: XY = [hip[0] + 12, r1(hip[1] * 0.5 - 4)];
+      legsN.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3), sub(ca('second', kn[0], kn[1], kn[0] - 4, -5.5, 5.3, 5.3), 0.45));
+      if (i % 2 === 0) legsF.push(ca('second', hip[0] - 10, hip[1] - 2, hip[0] - 16, -5.5, 5.3, 5.3));
+    } else {
       // Raised front segments hold their legs forward like grasping hooks.
-      legsN.push(
-        ...jointLeg(
-          'second',
-          [
-            [x + 2, fy],
-            [x + 16, fy + 16],
-            [x + 26, fy + 6],
-          ],
-          7.8,
-        ),
-      );
+      const kn: XY = [hip[0] + 16, hip[1] + 14];
+      legsN.push(ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3), sub(ca('second', kn[0], kn[1], kn[0] + 12, kn[1] - 6, 5.3, 5.3), 0.45));
     }
-    if (o.spines && i > 0 && i < o.n - 1 && i % 2 === 1) {
-      spines.push(lf('accent', x - 4, y - ry * 0.7, r1(x - 16), r1(y - ry * 0.8 - 42 * g), 17, -3));
-      spines.push(sub(lf('extra', x - 4, y - ry * 0.7, r1(x - 10), r1(y - ry * 0.7 - 14 * g), 14, -2), 0.4));
+    if (o.spines && i > 0 && i % 2 === 1) {
+      const p = L(-rx * 0.3, -ry * 0.75).split(' ').map(Number) as XY;
+      const q = L(-rx * 1.4, -ry * 0.8 - 56 * g).split(' ').map(Number) as XY;
+      const m = L(-rx * 0.6, -ry * 0.8 - 14 * g).split(' ').map(Number) as XY;
+      spines.push(lf('accent', p[0], p[1], q[0], q[1], 16, -4), sub(lf('extra', p[0], p[1], m[0], m[1], 13, -2), 0.4));
     }
   });
-  const [hx0, hy0] = pts[o.n - 1] as [number, number, number];
-  const hx = hx0 + o.rx * 0.9;
-  const hy = hy0 + 2;
-  const hr = o.ry * 0.96;
+  const [lx, ly, , la] = pts[o.n - 1] as [number, number, number, number];
+  const c = Math.cos((la * Math.PI) / 180);
+  const s = Math.sin((la * Math.PI) / 180);
+  const hr = o.ry * 1.05;
+  const hx = r1(lx + c * o.rx * 1.1);
+  const hy = r1(ly + s * o.rx * 1.1 + 2);
+  const A = o.ant;
+  const minX = (pts[0] as [number, number, number, number])[0] - o.rx * 1.6;
+  const maxX = hx + hr * 1.2 + 46 * A;
   const pieces = [
     pc('legsF', 'legBF', 1, ...legsF),
     ...(o.spines ? [px('spines', 'crest', 2, { surface: 'gel', role: 'feature' as const }, ...spines)] : []),
@@ -134,44 +126,36 @@ function mill(o: Mill) {
       'body',
       'body',
       3,
-      { marking: { kind: 'spots', fill: 'extra', n: o.n, size: 0.07, seed: 3, area: [0, 0.35, 0.9, 0.6] } },
-      pa('base', tube(pts.map(([x, y, g]) => [x, y, o.ry * g * 0.7]))),
+      { marking: { kind: 'spots', fill: 'extra', n: o.n, size: 0.1, seed: 3, area: [0, 0.35, 0.9, 0.6] } },
+      pa('base', tube(pts.map(([px0, py0, g]) => [px0, py0, o.ry * g * 0.6]))),
       ...plates,
     ),
     pc('legs', 'legFN', 3.5, ...legsN),
-    px(
-      'head',
-      'head',
-      5,
-      {},
-      el('base', hx, hy, hr * 1.1, hr * 0.9, -10),
-      sub(el('second', hx + hr * 0.7, hy + hr * 0.55, hr * 0.5, hr * 0.32, 20), 0.45),
-      lw(
-        `M${r1(hx - hr * 0.3)} ${r1(hy - hr * 0.88)}Q${r1(hx - hr * 0.5)} ${r1(hy)} ${r1(hx - hr * 0.2)} ${r1(hy + hr * 0.8)}`,
-        0.6,
-      ),
-    ),
     px(
       'antennae',
       'crest',
       4,
       { role: 'hook' },
-      ...antenna(
+      ...antenna([hx + hr * 0.3, hy - hr * 0.6], [hx + 20 * A, hy - 34 * A], [hx + 46 * A, hy - 44 * A], A),
+      ...antenna([hx - hr * 0.2, hy - hr * 0.7], [hx - 4, hy - 40 * A], [hx + 12 * A, hy - 66 * A], A),
+    ),
+    px(
+      'head',
+      'head',
+      5,
+      { surface: 'glossy' },
+      el('base', hx, hy, hr * 1.05, hr * 0.85, la * 0.5 - 6),
+      // A hard head shield over the crown, and two curved dark mandibles.
+      sub(el('base', hx - hr * 0.25, hy - hr * 0.35, hr * 0.8, hr * 0.48, la * 0.5 - 10), 0.5),
+      ...claws(
+        'second',
         [
-          [hx + hr * 0.3, hy - hr * 0.7],
-          [hx + 14, hy - 38],
-          [hx + 34, hy - 54],
-          [hx + 54, hy - 58],
+          [hx + hr * 0.85, hy + hr * 0.35],
+          [hx + hr * 0.6, hy + hr * 0.62],
         ],
-        7,
-      ),
-      ...antenna(
-        [
-          [hx - hr * 0.1, hy - hr * 0.8],
-          [hx - 8, hy - 42],
-          [hx + 2, hy - 64],
-        ],
-        7,
+        14,
+        30,
+        0.5,
       ),
     ),
     ...(o.venom
@@ -179,16 +163,16 @@ function mill(o: Mill) {
           px(
             'fangs',
             'jaw',
-            7,
+            6,
             { surface: 'glossy', role: 'feature' as const },
             ...claws(
               'extra',
               [
-                [hx + hr * 0.9, hy + hr * 0.5],
-                [hx + hr * 0.5, hy + hr * 0.8],
+                [hx + hr * 0.2, hy + hr * 0.8],
+                [hx - hr * 0.15, hy + hr * 0.85],
               ],
-              16,
-              60,
+              18,
+              70,
               0.45,
             ),
           ),
@@ -207,16 +191,16 @@ function mill(o: Mill) {
     eyes: {
       style: 'bead',
       at: [
-        [hx + hr * 0.2, hy - hr * 0.2],
-        [hx + hr * 0.66, hy - hr * 0.26],
+        [r1(hx + hr * 0.15), r1(hy - hr * 0.05)],
+        [r1(hx + hr * 0.6), r1(hy - hr * 0.12)],
       ],
-      size: 24,
+      size: 20,
     },
     head: [hx, hy],
-    mouth: [hx + hr, hy + hr * 0.6],
-    center: [(o.x0 + hx0) / 2, -(o.legH + o.ry)],
-    k: o.k,
-    dx: o.dx ?? 0,
+    mouth: [r1(hx + hr), r1(hy + hr * 0.5)],
+    center: [r1((minX + lx) / 2), -(o.legH + o.ry)],
+    k: 1,
+    dx: r1(-(minX + maxX) / 2 + (o.shift ?? 0)),
     motion: motion('slither', 'strike', 0.6, 0.025),
     anatomy: ['legs', 'jaws'],
     hook: o.hook,
@@ -226,48 +210,48 @@ function mill(o: Mill) {
 const voltmite = mill({
   id: 'voltmite',
   cls: 's',
-  n: 6,
-  x0: -96,
-  step: 30,
-  rx: 22,
+  n: 5,
+  step: 32,
+  rx: 23,
   ry: 26,
-  legH: 26,
-  rise: 14,
-  k: 0.88,
-  dx: -12,
-  hook: 'crackling beaded antennae over a flat body of plates edged in acid yellow',
+  legH: 22,
+  t0: 0.6,
+  rear: 12,
+  ant: 0.7,
+  hook: 'crackling beaded antennae over a short, flat body of plates edged in acid yellow',
 });
 
 const voltcrawl = mill({
   id: 'voltcrawl',
   cls: 'm',
-  n: 8,
-  x0: -112,
-  step: 26,
-  rx: 20,
-  ry: 30,
-  legH: 26,
-  rise: 36,
+  n: 7,
+  step: 25,
+  rx: 19,
+  ry: 26,
+  legH: 22,
+  t0: 0.45,
+  rear: 36,
+  ant: 0.8,
   venom: true,
-  k: 0.8,
-  dx: -12,
-  hook: 'rears its front on grasping legs under crackling antennae, purple venom fangs bared',
+  hook: 'rears its front on grasping legs under crackling antennae, purple venom claws bared',
 });
 
 const voltmorass = mill({
   id: 'voltmorass',
   cls: 'l',
   n: 8,
-  x0: -112,
-  step: 24,
-  rx: 20,
-  ry: 36,
-  legH: 26,
-  rise: 56,
+  step: 22,
+  rx: 18,
+  ry: 28,
+  legH: 22,
+  t0: 0.3,
+  rear: 80,
+  curl: 70,
+  ant: 1.05,
   venom: true,
   spines: true,
-  k: 0.82,
-  hook: 'a huge swamp millipede with paired spark spines down its back and crackling antennae',
+  shift: 8,
+  hook: 'a huge swamp millipede reared high in an S, paired spark spines down its back and big forked antennae',
 });
 
 export default {

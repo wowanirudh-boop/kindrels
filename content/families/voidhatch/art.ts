@@ -1,10 +1,10 @@
-import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   claws,
   el,
   form,
-  jointLeg,
   lw,
   motion,
   pc,
@@ -12,101 +12,117 @@ import {
   px,
   scaleRows,
   sub,
+  tuft,
 } from '../../art/plans/kit';
 
 const family = 'voidhatch';
-const palette = { base: '#6A3848', second: '#C8A27A', accent: '#F0A830', extra: '#2E1A22' };
+const palette = { base: '#6A3848', second: '#C8A27A', accent: '#F0A830', extra: '#3A1E2A' };
 const shell = { surface: 'chitin' } as const;
 type XY = [number, number];
+type F = 'base' | 'extra';
 const r = (v: number) => Math.round(v);
 
-/** The plug: the abdomen ends in a hard sand-clay disc, ribbed like a lid of packed soil and stone. */
-const disc = (x: number, y: number, rx: number, ry: number): ArtPiece =>
-  px(
-    'disc',
-    'tail1',
-    3,
-    { surface: 'stone', role: 'hook', marking: { kind: 'dapples', fill: 'base', n: 5, size: 0.14, seed: 3 } },
-    el('second', x, y, rx, ry, -8),
-    sub(el('second', x + 2, y, rx * 0.62, ry * 0.66, -8), 0.45),
-    ...[-0.7, -0.25, 0.25, 0.7].map((t) =>
-      lw(`M${r(x + rx * 0.5)} ${r(y + ry * t * 0.6)}L${r(x - rx * 0.9)} ${r(y + ry * t * 1.15)}`, 0.6),
-    ),
-  );
+/**
+ * A spider leg through hip, knee, ankle and foot: a thick femur tapering into the tibia and a thin
+ * metatarsus (fine seams at the joints), a knee cap and a tarsal hook on near legs.
+ */
+function leg(p: XY[], t: number, fill: F, near = true): Prim[] {
+  const [h, k, a, f] = p as [XY, XY, XY, XY];
+  const out: Prim[] = [
+    ca(fill, h[0], h[1], k[0], k[1], t, t * 0.82),
+    sub(ca(fill, k[0], k[1], a[0], a[1], t * 0.78, t * 0.6), 0.45),
+    sub(ca(fill, a[0], a[1], f[0], f[1], t * 0.58, t * 0.48), 0.45),
+  ];
+  if (near) {
+    out.push(sub(ci(fill, k[0], k[1], t * 0.95), 0.45));
+    const dir = f[0] >= a[0] ? 1 : -1;
+    out.push(...claws('extra', [[f[0], f[1] - t * 0.3]], t * 1.2, dir === 1 ? 10 : 170, dir * 0.25));
+  }
+  return out;
+}
+
+/** Bristle tufts on the upper femur of a leg (between hip and knee). */
+const hairs = (p: XY[], t: number): Prim => {
+  const [h, k] = p as [XY, XY];
+  const m: XY = [r(h[0] * 0.4 + k[0] * 0.6), r(h[1] * 0.4 + k[1] * 0.6)];
+  return sub(tuft('base', m, [m[0] + (k[1] - h[1]) * 0.25, m[1] - t * 1.6], 3, t * 1.6), 0.45);
+};
 
 interface Spider {
-  abd: [number, number, number, number];
-  disc: [number, number, number, number];
-  ceph: [number, number, number, number];
+  abd: [number, number, number, number, number];
+  disc: [number, number, number, number, number];
+  ceph: [number, number, number, number, number];
+  /** Near legs front to back; far legs front to back. */
   legs: XY[][];
   far: XY[][];
-  leg: number;
+  t: number;
   fang: number;
   plates?: boolean;
 }
 
-const nearLeg = (p: XY[], t: number) => jointLeg('base', p, t, { knees: true, hook: 'extra' });
-
-/** A trapdoor spider: far legs, abdomen with its plug, carapace with an eye mound, near legs, jaws. */
+/** A trapdoor spider: dark far legs, a plump abdomen ending in a round lid, carapace, jaws, near legs. */
 function spider(s: Spider): ArtPiece[] {
-  const [ax, ay, arx, ary] = s.abd;
-  const [cx, cy, crx, cry] = s.ceph;
-  const jx = cx + crx * 0.95;
-  const jy = cy + cry * 0.35;
+  const [ax, ay, arx, ary, aa] = s.abd;
+  const [dx, dy, drx, dry, da] = s.disc;
+  const [cx, cy, crx, cry, ca0] = s.ceph;
+  const rad = (ca0 * Math.PI) / 180;
+  const fx = cx + Math.cos(rad) * crx * 0.92;
+  const fy = cy + Math.sin(rad) * crx * 0.92 + cry * 0.35;
+  const L = s.legs as XY[][];
   return [
-    pc('legsF', 'legBF', 1, ...s.far.flatMap((p) => jointLeg('base', p, s.leg * 0.85))),
+    pc('legsF', 'legBF', 1, ...s.far.flatMap((p) => leg(p, s.t * 0.8, 'extra', false))),
     px(
       'abdomen',
       'body',
       2,
-      { ...shell, ...(s.plates ? {} : { belly: { fill: 'extra', depth: 0.18 } }) },
-      el('base', ax, ay, arx, ary, -8),
+      shell,
+      el('base', ax, ay, arx, ary, aa),
       ...(s.plates
-        ? scaleRows('second', ax + arx * 0.1, ay - ary * 0.12, arx * 0.82, ary * 0.78, 4, 26, { rim: 4 })
+        ? scaleRows('second', ax + arx * 0.05, ay - ary * 0.1, arx * 0.84, ary * 0.8, 4, 24, { rim: 5 })
         : [
-            lw(
-              `M${r(ax + arx * 0.6)} ${r(ay - ary * 0.8)}Q${r(ax)} ${r(ay - ary * 0.6)} ${r(ax - arx * 0.7)} ${r(ay - ary * 0.5)}`,
-              0.7,
-            ),
-            lw(
-              `M${r(ax + arx * 0.7)} ${r(ay - ary * 0.3)}Q${r(ax)} ${r(ay - ary * 0.1)} ${r(ax - arx * 0.75)} ${r(ay)}`,
-              0.7,
-            ),
+            lw(`M${r(ax + arx * 0.6)} ${r(ay - ary * 0.75)}Q${r(ax)} ${r(ay - ary * 0.55)} ${r(ax - arx * 0.75)} ${r(ay - ary * 0.35)}`, 0.7),
+            lw(`M${r(ax + arx * 0.75)} ${r(ay - ary * 0.2)}Q${r(ax)} ${r(ay)} ${r(ax - arx * 0.8)} ${r(ay + ary * 0.15)}`, 0.7),
           ]),
     ),
-    disc(...s.disc),
-    pc('legsM', 'legFN', 4, ...[s.legs[1], s.legs[2]].flatMap((p) => nearLeg(p ?? [], s.leg))),
+    px(
+      'disc',
+      'tail1',
+      3,
+      { surface: 'stone', role: 'hook', marking: { kind: 'dapples', fill: 'base', n: 4, size: 0.16, seed: 5 } },
+      el('second', dx, dy, drx, dry, da),
+      sub(el('second', dx - drx * 0.15, dy, drx * 0.55, dry * 0.62, da), 0.45),
+      ...[-0.75, -0.3, 0.3, 0.75].map((v) =>
+        lw(`M${r(dx - drx * 0.1)} ${r(dy + dry * v * 0.5)}L${r(dx - drx * 0.3)} ${r(dy + dry * v * 0.95)}`, 0.6),
+      ),
+    ),
+    pc('legsB', 'legBN', 4, ...[L[1], L[2], L[3]].flatMap((p) => leg(p ?? [], s.t, 'base')), hairs(L[3] ?? [], s.t)),
     px(
       'head',
       'head',
       5,
       shell,
-      el('base', cx, cy, crx, cry, -6),
-      sub(el('base', cx + crx * 0.2, cy - cry * 0.85, crx * 0.42, cry * 0.42, -6), 0.5),
-      lw(
-        `M${r(cx - crx * 0.7)} ${r(cy - cry * 0.1)}Q${r(cx - crx * 0.1)} ${r(cy - cry * 0.4)} ${r(cx + crx * 0.3)} ${r(cy - cry * 0.1)}`,
-        0.7,
-      ),
+      el('base', cx, cy, crx, cry, ca0),
+      sub(el('base', cx + crx * 0.15, cy - cry * 0.8, crx * 0.4, cry * 0.42, ca0), 0.5),
+      lw(`M${r(cx - crx * 0.7)} ${r(cy)}Q${r(cx - crx * 0.1)} ${r(cy - cry * 0.4)} ${r(cx + crx * 0.4)} ${r(cy - cry * 0.15)}`, 0.7),
     ),
-    pc('legs', 'legBN', 6, ...[s.legs[0], s.legs[3]].flatMap((p) => nearLeg(p ?? [], s.leg))),
+    pc('legsN', 'legFN', 6, ...leg(L[0] ?? [], s.t, 'base'), hairs(L[0] ?? [], s.t)),
     px(
       'jaws',
       'jaw',
       7,
       { ...shell, role: 'feature' },
-      el('base', jx, jy, crx * 0.42, cry * 0.85, 24),
-      ...claws('extra', [[jx + crx * 0.12, jy + cry * 0.55]], s.fang, 100, -0.35),
+      el('base', fx, fy, crx * 0.4, cry * 0.85, 20),
+      ...claws('extra', [[fx + crx * 0.1, fy + cry * 0.6]], s.fang, 100, -0.4),
       ...claws(
         'second',
         [
-          [jx + crx * 0.3, jy - cry * 0.2],
-          [jx + crx * 0.36, jy + cry * 0.25],
+          [fx + crx * 0.3, fy - cry * 0.25],
+          [fx + crx * 0.36, fy + cry * 0.2],
         ],
         s.fang * 0.5,
         -10,
         0.2,
       ),
-      ci('base', jx - crx * 0.1, jy - cry * 0.62, cry * 0.32),
     ),
   ];
 }
@@ -119,71 +135,81 @@ const voidhatch = form({
   palette,
   surface: 'chitin',
   pieces: spider({
-    abd: [-46, -98, 54, 46],
-    disc: [-94, -106, 22, 46],
-    ceph: [30, -72, 40, 28],
-    leg: 8,
+    abd: [-44, -72, 52, 44, -8],
+    disc: [-92, -78, 16, 40, -8],
+    ceph: [28, -60, 38, 26, -4],
+    t: 12,
     fang: 22,
     legs: [
       [
-        [52, -56],
-        [98, -106],
-        [118, -56],
-        [122, -5],
+        [46, -56],
+        [86, -110],
+        [118, -62],
+        [128, -6],
       ],
       [
-        [36, -66],
-        [56, -138],
-        [80, -70],
-        [86, -5],
+        [32, -52],
+        [60, -102],
+        [86, -50],
+        [94, -6],
       ],
       [
-        [14, -64],
-        [-10, -136],
-        [-30, -70],
-        [-38, -5],
+        [14, -50],
+        [-12, -104],
+        [-38, -52],
+        [-48, -6],
       ],
       [
-        [6, -56],
-        [-46, -80],
-        [-80, -44],
-        [-92, -5],
+        [4, -52],
+        [-36, -112],
+        [-80, -52],
+        [-100, -6],
       ],
     ],
     far: [
       [
-        [40, -70],
-        [72, -156],
-        [104, -5],
+        [40, -62],
+        [72, -122],
+        [104, -70],
+        [112, -10],
       ],
       [
-        [24, -70],
-        [24, -160],
-        [52, -5],
+        [26, -60],
+        [44, -120],
+        [70, -62],
+        [76, -10],
       ],
       [
-        [10, -70],
-        [-36, -152],
-        [-62, -5],
+        [10, -60],
+        [-22, -122],
+        [-52, -66],
+        [-62, -10],
+      ],
+      [
+        [0, -60],
+        [-44, -126],
+        [-98, -70],
+        [-114, -10],
       ],
     ],
   }),
   eyes: {
     style: 'round',
     at: [
-      [30, -96],
-      [46, -94],
+      [26, -86],
+      [44, -84],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [30, -76],
-  mouth: [74, -50],
-  center: [-24, -84],
-  k: 0.94,
+  head: [28, -62],
+  mouth: [70, -40],
+  center: [-24, -72],
+  k: 0.9,
+  dx: -2,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a stout plum trapdoor spider whose abdomen ends in a round, ribbed sand-clay lid of soil and stone',
+  hook: 'a stout plum trapdoor spider whose plump abdomen ends in a round, flat sand-clay lid of soil and stone',
 });
 
 const voidwarden = form({
@@ -194,73 +220,82 @@ const voidwarden = form({
   palette,
   surface: 'chitin',
   pieces: spider({
-    abd: [-50, -116, 64, 56],
-    disc: [-106, -124, 26, 56],
-    ceph: [34, -82, 48, 34],
-    leg: 8.5,
-    fang: 30,
+    abd: [-52, -86, 64, 56, -14],
+    disc: [-108, -100, 20, 50, -14],
+    ceph: [32, -96, 46, 30, -24],
+    t: 14,
+    fang: 36,
     plates: true,
     legs: [
       [
-        [62, -62],
-        [112, -122],
-        [130, -64],
-        [130, -5],
+        [50, -110],
+        [84, -180],
+        [124, -172],
+        [140, -134],
       ],
       [
-        [42, -76],
-        [64, -160],
-        [94, -78],
-        [100, -5],
+        [38, -90],
+        [80, -140],
+        [112, -70],
+        [120, -6],
       ],
       [
-        [18, -74],
-        [-10, -158],
-        [-34, -80],
-        [-42, -5],
+        [14, -80],
+        [-12, -140],
+        [-40, -66],
+        [-52, -6],
       ],
       [
-        [8, -64],
-        [-50, -92],
-        [-92, -48],
-        [-104, -5],
+        [2, -78],
+        [-44, -144],
+        [-96, -66],
+        [-118, -6],
       ],
     ],
     far: [
       [
-        [46, -82],
-        [82, -170],
-        [116, -5],
+        [42, -112],
+        [66, -190],
+        [108, -194],
+        [128, -164],
       ],
       [
-        [28, -82],
-        [28, -172],
-        [60, -5],
+        [28, -98],
+        [60, -152],
+        [92, -76],
+        [98, -10],
       ],
       [
-        [12, -82],
-        [-40, -164],
-        [-70, -5],
+        [10, -92],
+        [-22, -152],
+        [-56, -78],
+        [-70, -10],
+      ],
+      [
+        [0, -90],
+        [-48, -158],
+        [-104, -86],
+        [-126, -10],
       ],
     ],
   }),
   eyes: {
     style: 'stern',
     at: [
-      [36, -110],
-      [56, -108],
+      [30, -128],
+      [50, -136],
     ],
-    size: 21,
+    size: 22,
     iris: 'accent',
   },
-  head: [34, -86],
-  mouth: [86, -56],
-  center: [-28, -100],
-  k: 0.86,
-  dx: 2,
+  head: [32, -96],
+  mouth: [80, -70],
+  center: [-30, -92],
+  k: 0.84,
+  dx: -2,
   motion: motion('breathe', 'slam', 0.4, 0.02),
   anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a big trapdoor spider whose stone-plated abdomen ends in a broad ribbed lid of soil and stone',
+  hook: 'a heavy trapdoor spider rearing its front up, fangs bared, its stone-plated abdomen ending in a broad round lid of soil and stone',
 });
 
 export default {
