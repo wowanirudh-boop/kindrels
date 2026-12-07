@@ -29,7 +29,16 @@ export interface FinalFeatures {
 export interface FinalPair extends FinalFeatures {
   first: FormId;
   final: FormId;
+  /** A branch final whose primary type differs from stage 1 (reported; it does not exempt). */
+  typedBranch: boolean;
   broken: boolean;
+}
+
+/** What the lint needs from the brief: each stage's parent and primary type. */
+export interface StageInfo {
+  formId: FormId;
+  from?: FormId;
+  types: readonly string[];
 }
 
 /**
@@ -82,9 +91,21 @@ export function isBroken(f: FinalFeatures, t = FINAL_LINT): boolean {
   return f.base >= t.maxBase || f.plan > 0;
 }
 
-/** Stage 1 against the final of every evolution chain (each branch is its own chain). */
-export function finalPairs(arts: readonly FormArt[], chains: readonly FormId[][]): FinalPair[] {
+/**
+ * Stage 1 against the final of every evolution chain (each branch is its own chain). Branch
+ * finals whose primary type differs from stage 1 are marked `typedBranch` but still flagged:
+ * every line break B1 named is such a branch (decisions/T23c-stages.md).
+ */
+export function finalPairs(
+  arts: readonly FormArt[],
+  chains: readonly FormId[][],
+  stages: readonly StageInfo[] = [],
+): FinalPair[] {
   const byId = new Map(arts.map((a) => [a.formId, a]));
+  const info = new Map(stages.map((s) => [s.formId, s]));
+  const kids = new Map<string, number>();
+  for (const s of stages) if (s.from) kids.set(s.from, (kids.get(s.from) ?? 0) + 1);
+  const branchOf = (chain: readonly FormId[]) => chain.slice(0, -1).some((id) => (kids.get(id) ?? 0) > 1);
   const out: FinalPair[] = [];
   for (const chain of chains) {
     if (chain.length < 2) continue;
@@ -92,7 +113,8 @@ export function finalPairs(arts: readonly FormArt[], chains: readonly FormId[][]
     const b = byId.get(chain[chain.length - 1] as FormId);
     if (!a || !b) continue;
     const f = finalFeatures(a, b);
-    out.push({ first: a.formId, final: b.formId, ...f, broken: isBroken(f) });
+    const typedBranch = branchOf(chain) && info.get(a.formId)?.types[0] !== info.get(b.formId)?.types[0];
+    out.push({ first: a.formId, final: b.formId, ...f, typedBranch, broken: isBroken(f) });
   }
   return out;
 }

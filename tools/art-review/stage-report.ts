@@ -68,10 +68,12 @@ export function stageSheet(list: string): string {
 
 /** One row per evolution chain: stage 1 against the final, with the final-consistency features. */
 export function finalTsv(): string {
-  const rows = ['family\tfirst\tfinal\tbaseA\tbaseB\tbase\tdom\tmean\tbones\tparts\tplan\tbroken'];
+  const rows = [
+    'family\tfirst\tfinal\tbaseA\tbaseB\tbase\tdom\tmean\tbones\tparts\tplan\ttypedBranch\tbroken',
+  ];
   for (const f of families()) {
     if (f.arts.length < 2) continue;
-    for (const p of finalPairs(f.arts, chains(f.brief)))
+    for (const p of finalPairs(f.arts, chains(f.brief), f.brief.stages))
       rows.push(
         [
           f.id,
@@ -85,6 +87,7 @@ export function finalTsv(): string {
           p.bones.toFixed(2),
           p.parts.toFixed(2),
           p.plan,
+          p.typedBranch ? 'branch' : '',
           p.broken ? 'broken' : '',
         ].join('\t'),
       );
@@ -95,6 +98,8 @@ export function finalTsv(): string {
 /** Families with at least one chain whose final breaks from stage 1. */
 export function finalOffenders(): string[] {
   return families()
-    .filter((f) => f.arts.length > 1 && finalPairs(f.arts, chains(f.brief)).some((p) => p.broken))
+    .filter(
+      (f) => f.arts.length > 1 && finalPairs(f.arts, chains(f.brief), f.brief.stages).some((p) => p.broken),
+    )
     .map((f) => f.id);
 }
