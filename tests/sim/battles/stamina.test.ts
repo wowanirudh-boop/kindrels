@@ -51,11 +51,10 @@ describe('stamina sequences', () => {
     expect(tierCost('powerful', 0.5)).toBe(32);
   });
 
-  it('combo costs: max(50, round(0.8 × (a + b))); signature 75', () => {
+  it('combo costs: the sum of both moves (owner answer M1b)', () => {
     expect(comboStaminaCost(25, 25)).toBe(50);
-    expect(comboStaminaCost(40, 40)).toBe(64);
-    expect(comboStaminaCost(10, 10)).toBe(50);
-    expect(comboStaminaCost(40, 25, true)).toBe(75);
+    expect(comboStaminaCost(40, 25)).toBe(65);
+    expect(comboStaminaCost(10, 10)).toBe(20);
   });
 });
 

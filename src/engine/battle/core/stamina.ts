@@ -4,8 +4,6 @@
  */
 import type { EquippedMove, MoveDef, StaminaTier } from '../../../contracts/move';
 import {
-  COMBO_COST_FACTOR,
-  COMBO_COST_FLOOR,
   EXHAUSTED_RECOVER_AT,
   GUARD_ESCALATION,
   HEAL_ESCALATION,
@@ -13,7 +11,6 @@ import {
   REGEN_ACTIVE,
   REGEN_BENCHED,
   REGEN_REST,
-  SIGNATURE_COMBO_COST,
   STAMINA_COST,
 } from './constants';
 
@@ -39,10 +36,9 @@ export function moveStaminaCost(move: MoveDef, equipped: EquippedMove, counters:
   return cost;
 }
 
-/** A combo's cost from its components' costs (§3.2). */
-export function comboStaminaCost(costA: number, costB: number, signature = false): number {
-  if (signature) return SIGNATURE_COMBO_COST;
-  return Math.max(COMBO_COST_FLOOR, Math.round(COMBO_COST_FACTOR * (costA + costB)));
+/** A combo's cost from its components' costs: the sum of both (owner answer M1b). */
+export function comboStaminaCost(costA: number, costB: number): number {
+  return costA + costB;
 }
 
 /** Where a Kindrel was at the end of the turn, for regeneration. */

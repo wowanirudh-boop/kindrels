@@ -18,7 +18,7 @@ import { LOADOUT_SLOTS } from '../library/loadout';
 import { statsAt } from '../stats/stats';
 import { heldItemBattleTalent } from './held';
 
-/** Equipped slots (owner question M1(a), recommended; provisional): one definition, `LOADOUT_SLOTS`. */
+/** Equipped slots (owner answer M1a: 4 + 2): one definition, `LOADOUT_SLOTS`. */
 export const LOADOUT_MOVE_SLOTS = LOADOUT_SLOTS.moves;
 export const LOADOUT_COMBO_SLOTS = LOADOUT_SLOTS.combos;
 
@@ -69,7 +69,7 @@ export interface NewKindrel {
 
 /**
  * A new Kindrel at full HP with no EP, no expertise (v0.19, v0.22) and no talents owned. It
- * knows its form's learnset up to its level; the latest six are equipped.
+ * knows its form's learnset up to its level; the latest ones fill the move slots.
  */
 export function createKindrel(input: NewKindrel, db: Pick<ContentDb, 'forms'>): Kindrel {
   const form = formOf(db, input.formId);
