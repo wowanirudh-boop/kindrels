@@ -28,10 +28,10 @@ export const brief: FamilyBrief = {
   hook: 'a tree growing from the turf saddle on its back: a sapling, a forked young elm, then a full vase-crowned elm',
   anchors: [
     'a scalloped light-green turf saddle with grass tufts over the back',
-    'a round wombat head with a broad cream muzzle, a big bark-brown nose and small round ears',
+    'a blocky wombat head with a short cream muzzle, a broad flat bark-brown nose pad and small rounded ears set back',
     'short legs on bark-brown digging paws with cream claws',
   ],
-  eyes: 'gentle, two, small and set high on the round head (sleepy on Elmbastion); no mouth line beyond the muzzle seam',
+  eyes: 'gentle, two, small and set high on the blocky head (sleepy on Elmbastion); no mouth line beyond the muzzle seam',
   stages: [
     {
       formId: formId('elmsprig'),
@@ -41,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'base: a round, low wombat with a small bark rump patch and a three-leaf sapling on its turf saddle',
+        'base: a round cub with a big blocky head on short legs, a small bark rump patch and a three-leaf sapling on its turf saddle',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'longer and heavier; the sapling becomes a forked young elm, and adds a mane of two fern fronds sweeping back from its brow',
+        'a long, low digger with broad clawed forepaws and a flatter face; the sapling becomes a forked young elm; adds a mane of two fern fronds sweeping back from its brow',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -65,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'a massive low digger carrying a whole vase-crowned elm; adds the bastion: its rump grows into a furrowed bark shield that plugs burrows',
+        'a massive hulk with deep shoulders, thick columnar legs and its heavy head held low, carrying a whole vase-crowned elm; adds the bastion: its rump grows into a furrowed bark shield that plugs burrows',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
