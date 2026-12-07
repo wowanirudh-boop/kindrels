@@ -15,7 +15,8 @@
     "namescan": "node tools/namescan/check.mjs",
     "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test",
     "e2e": "playwright test",
-    "catalog-report": "node tools/catalog-report/run.mjs"
+    "catalog-report": "node tools/catalog-report/run.mjs",
+    "areas": "node tools/compile-areas/cli.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",

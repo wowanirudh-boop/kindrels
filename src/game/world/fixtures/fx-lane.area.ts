@@ -1,0 +1,60 @@
+/** Fixture: a lane joined to the meadow by a seam (offset 2), with the gatehouse door. */
+import type { AreaSource } from '../../../engine/world/format';
+import { FIXTURE_LEGEND } from './legend';
+
+const BLANK = ' '.repeat(30);
+const ROOF = `${' '.repeat(20)}rrrrrrrr  `;
+
+export const AREA: AreaSource = {
+  id: 'fx-lane',
+  regionId: 'tidewater',
+  kind: 'route',
+  name: 'Fixture lane',
+  climate: 'plains',
+  legend: FIXTURE_LEGEND,
+  ground: [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'T............................T',
+    'T....TT............,,,,......T',
+    '.....TT............,,,,......T',
+    '.............................T',
+    '.....,,,,....................T',
+    '.....,,,,...........WWWWWWWW.T',
+    '....................WWWWWWWW.T',
+    '....................WWWWWWWW.T',
+    '____________________DWWWWWWW.T',
+    '....................WWWWWWWW.T',
+    '....................WWWWWWWW.T',
+    '.....sssss...................T',
+    '.....sssss.......,,,,........T',
+    '.................,,,,........T',
+    '.............................T',
+    'T............................T',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ],
+  overhead: [
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    ROOF,
+    ROOF,
+    ROOF,
+    ROOF,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+    BLANK,
+  ],
+  seams: [{ edge: 'left', areaId: 'fx-meadow', offset: -2, range: [3, 16] }],
+  warps: [{ id: 'door', x: 20, y: 9, to: { areaId: 'fx-gatehouse', warpId: 'mat-west' }, exit: 'left' }],
+  objects: [{ kind: 'npc', id: 'lane-walker', x: 10, y: 4, facing: 'down' }],
+  habitats: [{ habitatId: 'fx-lane-grass', rect: [17, 13, 4, 2] }],
+  spawn: { x: 2, y: 9, facing: 'right' },
+};

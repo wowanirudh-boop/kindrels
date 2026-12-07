@@ -25,3 +25,8 @@ if (new URLSearchParams(location.search).has('test'))
 // The UI kit gallery, for review and screenshots: ?scene=gallery (track T5).
 if (new URLSearchParams(location.search).get('scene') === 'gallery')
   void import('../ui/kit/gallery/gallery').then((m) => m.mountGallery(document.body));
+
+// Engine fixtures for the overworld browser tests (track T6): `?scene=world-fixture`.
+const params = new URLSearchParams(window.location.search);
+if (params.get('scene') === 'world-fixture')
+  void import('../world/fixtureEntry').then((m) => m.startWorldFixture(game, params));
