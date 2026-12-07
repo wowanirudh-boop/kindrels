@@ -17,6 +17,7 @@ import type { AreaCache } from './sim/areaCache';
 import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
+import { pickupFlag } from './systems/pickupFlag';
 import type { WorldHost } from './systems/WorldSystems';
 import { installWorldTestApi } from './testApi';
 
@@ -46,7 +47,7 @@ export interface WorldSceneData {
  * so it stays out of the main chunk. Only when the caller passes no systems of its own.
  */
 function fixtureSystemsFromUrl(): WorldSystemsFactory | undefined {
-  if (typeof location === 'undefined') return undefined;
+  if (!__TEST_HOOKS__ || typeof location === 'undefined') return undefined;
   const params = new URLSearchParams(location.search);
   if (params.get('scene') !== 'world-fixture' || !params.has('systems')) return undefined;
   return (host) => import('./systems/fixture').then((m) => m.createFixtureSystems(host, params));
@@ -59,6 +60,7 @@ export class WorldScene extends Phaser.Scene {
   private sim!: WorldSim;
   private input0!: InputService;
   private views = new Map<AreaId, AreaView>();
+  private flagsNow: (() => FlagState) | undefined;
   private player!: Phaser.GameObjects.Rectangle;
   private nose!: Phaser.GameObjects.Rectangle;
   private camCentre = { x: 0, y: 0 };
@@ -78,6 +80,7 @@ export class WorldScene extends Phaser.Scene {
 
   create(data: WorldSceneData): void {
     this.areas = data.cache;
+    this.flagsNow = data.flags;
     this.input0 = getInput();
     // Presses and contexts go through a scope that is undone when the scene shuts down.
     const scope = createInputScope(this.input0, this.events);
@@ -140,7 +143,7 @@ export class WorldScene extends Phaser.Scene {
       if (unitsBefore !== undefined) nodes?.setMaxParallelTextureUnits(unitsBefore);
     });
     this.snapCamera();
-    installWorldTestApi(this);
+    if (__TEST_HOOKS__) installWorldTestApi(this);
   }
 
   private attachSystems(factory: WorldSystemsFactory | undefined): void {
@@ -151,6 +154,7 @@ export class WorldScene extends Phaser.Scene {
       area: () => this.sim.area,
       player: () => ({ x: this.sim.x, y: this.sim.y, facing: this.sim.facing }),
       place: (areaId, x, y, facing) => this.sim.place(areaId, x, y, facing),
+      hideObject: (areaId, objectId) => this.views.get(areaId)?.hideObject(objectId),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
         new Promise((resolve) => {
@@ -305,7 +309,7 @@ export class WorldScene extends Phaser.Scene {
       if (!view) {
         const a = this.areas.get(id);
         if (!a) continue;
-        view = new AreaView(this, a);
+        view = new AreaView(this, a, (objectId) => Boolean(this.flagsNow?.()[pickupFlag(id, objectId)]));
         this.views.set(id, view);
       }
       view.setOrigin(at.x, at.y);

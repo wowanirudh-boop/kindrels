@@ -3,6 +3,7 @@ import '@fontsource/nunito/400.css';
 import Phaser from 'phaser';
 import { getAudio } from '../../platform/audio';
 import { getInput } from '../../platform/input';
+import { installArtRuntime } from '../art/boot';
 import { BootScene } from './BootScene';
 
 /** Entry point. Later tracks replace the boot scene with the real scene flow. */
@@ -17,9 +18,11 @@ export const game = new Phaser.Game({
 // Window-level services start with the page, so no scene owns them (held keys, audio unlock).
 getInput();
 getAudio();
+// The creature-art runtime: manifest decoded, bakery ready; family art loads when a scene asks.
+installArtRuntime(game);
 
 // Test-only scene state for the browser checks: ?test=1 (track T18).
-if (new URLSearchParams(location.search).has('test'))
+if (__TEST_HOOKS__ && new URLSearchParams(location.search).has('test'))
   void import('../testApi').then((m) => m.installTestApi(game));
 
 // The UI kit gallery, for review and screenshots: ?scene=gallery (track T5).
@@ -28,11 +31,11 @@ if (new URLSearchParams(location.search).get('scene') === 'gallery')
 
 // Engine fixtures for the overworld browser tests (track T6): `?scene=world-fixture`.
 const params = new URLSearchParams(window.location.search);
-if (params.get('scene') === 'world-fixture')
+if (__TEST_HOOKS__ && params.get('scene') === 'world-fixture')
   void import('../world/fixtureEntry').then((m) => m.startWorldFixture(game, params));
 
 // The battle view on a fixture battle (track T17): `?scene=battle-fixture`.
-if (params.get('scene') === 'battle-fixture')
+if (__TEST_HOOKS__ && params.get('scene') === 'battle-fixture')
   void import('../battle/fixtureEntry').then((m) => m.startBattleFixture(game, params));
 // The playable Tidewater slice from the university hub (track T21): `?scene=slice`.
 if (params.get('scene') === 'slice')
