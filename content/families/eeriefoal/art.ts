@@ -206,8 +206,8 @@ const eeriesteed = form({
         ],
         [1, 2, 3],
         [
-          wispTrail('base', [-18, -116], [14, -44], 104, { angle: 140, lobes: 3, curl: 0.8 }),
-          hemBand('extra', -130, 0, -24, 40, { n: 3, h: 7 }),
+          wispTrail('base', [-6, -112], [10, -46], 120, { angle: 168, lobes: 3, curl: 0.9 }),
+          hemBand('extra', -130, -50, -40, 40, { n: 2, h: 7 }),
         ],
       ),
     ),

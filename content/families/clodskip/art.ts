@@ -4,6 +4,7 @@ import {
   ci,
   el,
   form,
+  hemBand,
   lf,
   ln,
   lw,
@@ -21,8 +22,8 @@ import {
 const family = 'clodskip';
 /** Ochre hide, pale clay belly and fins, umber mud and fin, iridescent blue fin spots. */
 const palette = { base: '#B98A45', second: '#EFDDB8', accent: '#6E4A2C', extra: '#3FA6C4' };
-/** The fired branch: brick-red hide, pale clay, deep teal plates, bone-gold horns. */
-const fired = { base: '#A94A22', second: '#F0CDA6', accent: '#1F6F78', extra: '#E8B341' };
+/** The fired branch: the same ochre hide and pale clay, a sail fired brick red, bone-gold horns. */
+const fired = { base: '#B98A45', second: '#EFDDB8', accent: '#9A3E22', extra: '#E8B341' };
 const wet = { surface: 'glossy' } as const;
 type XY = [number, number];
 
@@ -102,6 +103,8 @@ interface Skipper {
   dorsal: Prim[];
   hook: string;
   extra?: ArtPiece[];
+  /** Extra markings clipped to the body piece. */
+  bodyMarks?: Prim[];
   anatomy: FormArt['anatomy'];
   mo: FormArt['motion'];
   k?: number;
@@ -145,6 +148,7 @@ function skipper(s: Skipper): FormArt {
           marking: { kind: 'dapples', fill: 'accent', n: 3, size: 0.08, seed: 4, area: [0.2, 0, 0.8, 0.45] },
         },
         pa('base', tube(s.body)),
+        ...(s.bodyMarks ?? []),
       ),
       pc('legs', 'legBN', 5, sub(lf('second', ...s.pelvic, 18, -4), 0.45)),
       ...(s.extra ?? []),
@@ -345,60 +349,59 @@ const clodcrater = skipper({
   dx: 4,
 });
 
-/** Clodwyrm rears its front and arches its tail high over the back like a whip. */
+/**
+ * Clodwyrm: the same ochre mud fish, now long and low in a braced forward lunge, head dropped and
+ * jaws first, with a great fired-red sail raised along the whole back and a soil crust on its belly.
+ */
 const clodwyrm = skipper({
   id: 'clodwyrm',
   cls: 'l',
   pal: fired,
   head: {
-    c: [74, -92],
-    rx: 58,
-    ry: 32,
-    rot: -18,
+    c: [92, -50],
+    rx: 62,
+    ry: 36,
+    rot: 6,
     turrets: [
-      [54, -124],
-      [80, -134],
+      [70, -86],
+      [98, -90],
     ],
-    tr: 17,
+    tr: 18,
   },
   eyes: [
-    [54, -130],
-    [80, -140],
+    [70, -92],
+    [98, -96],
   ],
-  eye: 23,
+  eye: 24,
   body: [
-    [40, -76, 34],
-    [0, -56, 31],
-    [-40, -44, 24],
-    [-78, -56, 17],
-    [-100, -96, 13],
-    [-92, -140, 10],
-    [-66, -164, 8],
+    [44, -50, 38],
+    [2, -48, 33],
+    [-40, -38, 26],
+    [-80, -26, 18],
+    [-114, -18, 12],
+    [-138, -16, 8],
   ],
-  fin: [-26, -184, 26],
-  armN: [[44, -54], [64, -14], 30, 10],
-  armF: [[28, -56], [42, -14], 26, 9],
-  pelvic: [-30, -20, -10, -4],
-  dorsal: plates([
-    [22, -102, 40, 14],
-    [-4, -84, 34, 13],
-    [-30, -70, 26, 12],
-  ]),
+  fin: [-164, -36, 24],
+  armN: [[60, -30], [98, -14], 34, 11],
+  armF: [[42, -34], [72, -14], 30, 10],
+  pelvic: [-40, -12, -16, -2],
+  dorsal: sail([34, -78], [-24, -204], [-104, -30], 6),
+  bodyMarks: [hemBand('accent', -150, 80, -26, 40, { n: 5, h: 10, jag: true })],
   extra: [
     px(
       'horns',
       'earN',
       6,
       { surface: 'glossy', role: 'feature' },
-      lf('extra', 44, -120, 0, -160, 15, 8),
-      sub(lf('extra', 64, -132, 30, -180, 15, 8), 0.45),
+      lf('extra', 60, -80, 18, -112, 15, 8),
+      sub(lf('extra', 82, -86, 46, -126, 15, 8), 0.45),
     ),
   ],
-  hook: 'a row of triangular teal back plates where the sail fin was, tail whipped high over the back',
+  hook: 'a great fired-red sail raised along the whole back of a low, lunging ochre mud fish with swept-back horns',
   anatomy: ['fins', 'tail', 'jaws', 'horns'],
   mo: motion('breathe', 'slam', 0.35, 0.03),
-  k: 0.86,
-  dx: 4,
+  k: 0.8,
+  dx: 0,
 });
 
 export default {

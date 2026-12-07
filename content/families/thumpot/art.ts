@@ -15,7 +15,9 @@ import {
   po,
   provenance,
   px,
+  scarBrow,
   sub,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'thumpot';
@@ -32,7 +34,17 @@ const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, len: num
  * A fighting forelimb: a shoulder mass, then a trapezoid forearm widening from the elbow (w0) to a
  * huge round fist-foot (w1) with ivory nails pointing `nail` degrees and two toe seams.
  */
-function fore(sh: XY, e: XY, f: XY, wU: number, w0: number, w1: number, nail: number, delt = true): Prim[] {
+function fore(
+  sh: XY,
+  e: XY,
+  f: XY,
+  wU: number,
+  w0: number,
+  w1: number,
+  nail: number,
+  delt = true,
+  bound = 2,
+): Prim[] {
   const L = Math.hypot(f[0] - e[0], f[1] - e[1]);
   const nx = -(f[1] - e[1]) / L;
   const ny = (f[0] - e[0]) / L;
@@ -45,6 +57,8 @@ function fore(sh: XY, e: XY, f: XY, wU: number, w0: number, w1: number, nail: nu
   return [
     ca('base', sh[0], sh[1], e[0], e[1], wU, w0),
     po('base', ...q(e, w0, 1), ...q(f, w1, 1), ...q(f, w1, -1), ...q(e, w0, -1)),
+    // Fighting cue: the forearm taped in broad ivory wraps above the fist.
+    ...wraps('extra', e, f, (w0 + w1) / 2, { n: bound, from: 0.3, to: 0.62, band: 14 }),
     ...(delt ? [sub(el('base', sh[0], sh[1], r(wU * 1.05), r(wU * 0.85), r(ang - 90)), 0.55)] : []),
     sub(el('base', f[0], f[1], r(w1 * 0.8), r(w1 * 0.62), r(ang - 90)), 0.55),
     ...claws('extra', [tip(-w1 * 0.36), tip(0), tip(w1 * 0.36)], 12, nail, 0.1),
@@ -75,7 +89,7 @@ const thumpot = form({
       'legFF',
       1,
       ...leg([-78, -70], [-76, -40], [-76, -18], 26, 20, 48),
-      ...fore([24, -110], [30, -70], [34, -20], 26, 18, 26, 10),
+      ...fore([24, -110], [30, -70], [34, -20], 26, 18, 26, 10, true, 1),
     ),
     pc('tail', 'tail1', 2, lf('base', -96, -98, -112, -80, 16, -4)),
     px(
@@ -105,6 +119,8 @@ const thumpot = form({
       sub(lf('extra', 146, -96, 150, -120, 13, 0), 0.4),
       lw('M162 -104Q132 -100 98 -108', 0.9),
       lw('M140 -142Q146 -146 152 -142', 0.6),
+      // Fighting cue: a heavy scarred brow over the near eye.
+      ...scarBrow('base', [98, -158], 14),
     ),
   ],
   eyes: {
@@ -152,7 +168,7 @@ const thumpjaw = form({
         claws: 'extra',
         haunch: false,
       }),
-      ...fore([22, -134], [36, -80], [42, -24], 26, 18, 28, 10, false),
+      ...fore([22, -134], [36, -80], [42, -24], 26, 18, 28, 10, false, 1),
     ),
     pc('tail', 'tail1', 2, lf('base', -100, -94, -122, -72, 18, -4)),
     px(
@@ -207,6 +223,7 @@ const thumpjaw = form({
       lf('base', 32, -230, 14, -256, 20, 4),
       sub(el('second', 112, -204, 36, 11, -16), 0.4),
       lw('M24 -184L40 -174', 0.7),
+      ...scarBrow('base', [66, -246], 15),
     ),
     px(
       'arm',

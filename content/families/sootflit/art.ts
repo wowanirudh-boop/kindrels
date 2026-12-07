@@ -216,7 +216,7 @@ const sootwraith = form({
       'tail1',
       2,
       { role: 'hook', surface: 'matte' },
-      ...smokeTail([-38, -124], [36, -118], 128, 80, -66),
+      ...smokeTail([-50, -128], [46, -114], 112, 84, -54),
     ),
     px(
       'wing',

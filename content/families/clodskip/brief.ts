@@ -74,7 +74,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'rears up with its tail flicked high; the dorsal fin splits into a row of triangular teal plates; adds swept-back horns; the hide fires to a deep brick red',
+        'drops into a long, low forward lunge, head down and jaws first; the dorsal fin grows into a great sail along the whole back, fired brick red; adds swept-back horns; the ochre hide stays, with a crust of soil along the belly',
       anatomy: ['fins', 'tail', 'jaws', 'horns'],
       branchNote:
         'Regional branch: a Clodfin that basks on the hot mud volcanoes of the Tidewater flats fires hard like brick and becomes a dragon.',

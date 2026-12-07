@@ -83,7 +83,7 @@ const head = (x: number, y: number, r: number, crest: number, eye: XY) => [
   lw(`M${x + r * 0.4} ${y + r * 0.72}Q${x + r * 0.76} ${y + r * 0.84} ${x + r * 1.1} ${y + r * 0.64}`, 0.8),
   sub(ci('second', x - r * 0.62, y + r * 0.05, r * 0.24), 0.45),
   // Fighting cue: a heavy scarred brow frowning over the near eye.
-  ...scarBrow('second', eye, r * 0.48),
+  ...scarBrow('base', eye, r * 0.48),
 ];
 
 const outcrag = form({
@@ -110,7 +110,7 @@ const outcrag = form({
       lw('M-30 -150Q-10 -160 12 -158', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-42, -84], [-20, -46], [-40, -18], 24)),
-    px('head', 'head', 5, fur, ...head(90, -120, 35, 20, [114, -118])),
+    px('head', 'head', 5, fur, ...head(90, -120, 35, 20, [108, -110])),
     px('arm', 'legFN', 6, fur, ...arm([42, -144], [62, -78], [68, -34], 22)),
     px(
       'plates',
@@ -185,10 +185,10 @@ const outbastion = form({
       lw('M34 -222L36 -200', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-46, -88], [-22, -48], [-44, -18], 26)),
-    // Guard: the near fist cocked up beside the jaw, elbow low, the far fist braced on the ground.
-    px('arm', 'legFN', 6, fur, ...arm([40, -150], [84, -92], [112, -186], 25, -164, 1)),
-    px('plates', 'legFN', 7, { ...stone, role: 'hook' }, ...knuckles([112, -186], 25, 1.2, -164)),
-    px('head', 'head', 8, fur, ...head(88, -134, 36, 26, [114, -132])),
+    // Guard: the near fist cocked high over the head, the far fist braced on the ground.
+    px('arm', 'legFN', 6, fur, ...arm([40, -150], [90, -140], [114, -228], 25, -206, 2)),
+    px('plates', 'legFN', 7, { ...stone, role: 'hook' }, ...knuckles([114, -228], 25, 1.2, -206)),
+    px('head', 'head', 8, fur, ...head(88, -134, 36, 26, [110, -124])),
   ],
   eyes: {
     style: 'stern',

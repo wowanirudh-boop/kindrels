@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  hemBand,
   jointLeg,
   lf,
   ln,
@@ -16,6 +17,8 @@ import {
   po,
   provenance,
   px,
+  spadeClaws,
+  strata,
   sub,
   tube,
   tuft,
@@ -760,6 +763,7 @@ const hexvolt = form({
         ],
         7,
       ),
+      ...spadeClaws('base', [68, -10], 28, { n: 3, angle: 12, spread: 34 }),
     ),
     px(
       'body',
@@ -767,6 +771,8 @@ const hexvolt = form({
       2,
       { marking: ember('accent', 3, 19, [0.1, 0.0, 0.7, 0.45]) },
       pa('base', 'M-122 -46C-120 -84 -60 -108 10 -110L40 -106L40 -48C-20 -36 -90 -28 -122 -46Z'),
+      hemBand('second', -126, 44, -50, 40, { n: 5, h: 13, jag: true }),
+      ...strata('second', -110, 40, [-100], 9, 4),
       sub(
         zig(
           'accent',
@@ -852,6 +858,7 @@ const hexvolt = form({
         7,
         'second',
       ),
+      ...spadeClaws('base', [86, -10], 34, { n: 3, angle: 12, spread: 34 }),
     ),
   ],
   eyes: {

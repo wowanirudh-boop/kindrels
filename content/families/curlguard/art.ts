@@ -105,8 +105,8 @@ const curlguard = form({
       ...scaleRows('base', 36, -164, 40, 22, 2, 18, { span: [0.1, 0.7] }),
       ...muzzle('second', 104, -106, 26, 15, { nose: 'extra', rot: 8 }),
       lf('base', 30, -168, 6, -150, 22, 4),
-      // Fighting cue: a heavy scarred brow over the near eye.
-      ...scarBrow('base', [84, -142], 16),
+      // Fighting cue: a heavy scarred steel-grey brow over the near eye.
+      ...scarBrow('accent', [82, -136], 16),
     ),
     px('fists', 'armN', 4, { ...plates, role: 'hook' }, ...forearm(28, -88, 64, -78, 20)),
   ],
@@ -209,7 +209,7 @@ const platefist = form({
       ...scaleRows('base', -2, -222, 30, 18, 2, 16, { span: [0.05, 0.7] }),
       ...muzzle('second', 56, -190, 20, 11, { nose: 'extra', rot: 4 }),
       lf('base', -12, -230, -30, -216, 20, 4),
-      ...scarBrow('base', [32, -210], 15),
+      ...scarBrow('accent', [31, -205], 15),
     ),
     px(
       'armN',

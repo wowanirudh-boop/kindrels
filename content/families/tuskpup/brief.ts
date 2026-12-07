@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'grows into a sturdy buck braced with its fore hooves up on a rock ledge: thick neck, long curved stone tusks and angular granite plates on the shoulders (no antlers)',
+        'grows into a sturdy buck braced with its fore hooves up on a rock ledge: thick neck and long curved stone tusks (no antlers)',
       anatomy: ['legs', 'tail', 'jaws'],
       branchNote: 'Suggested condition: grows inland, in quarries and on river stones.',
     },
@@ -75,7 +75,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'ice'],
       change:
-        'swims long and low with only the back, neck and head clear, legs paddling; the coat turns blue-white, ice shards crust the back and the tusks frost over',
+        'the same granite deer braced low on the ice with its fore legs splayed and head dropped to charge; frost patches over the coat and belly, ice shards along the spine and long icicle tusks',
       anatomy: ['legs', 'tail', 'jaws'],
       branchNote:
         'Iron Capital regional branch. Suggested condition: grows on the frozen port coast in winter.',

@@ -231,14 +231,14 @@ const dawnstilt = form({
       sub(tuft('base', [6, -102], [14, -84], 3, 22), 0.45),
     ),
     pc('legs', 'legFN', 4, ...liftLeg([-6, -106], [26, -80], [14, -48], 6)),
-    px('wing', 'wingN', 5, { ...leafy, role: 'feature' }, ...spreadWing([-4, -124])),
+    px('wing', 'wingN', 5, { ...leafy, role: 'feature' }, ...spreadWing([-2, -124], 1.12)),
     px(
       'crest',
       'crest',
       7,
       { ...leafy, role: 'hook' },
-      ...ear([26, -220], [-16, -232], 14, -10, [-34, -216]),
-      ...ear([30, -222], [4, -238], 14, -8, [-12, -232]),
+      ...blade([28, -218], [-24, -230], 16, -8),
+      ...ear([30, -222], [2, -240], 14, -6, [-16, -236]),
     ),
     px('head', 'head', 8, plume, ...head(34, -206, 19, 46), sub(el('extra', 30, -219, 15, 8, -8), 0.45)),
   ],
@@ -256,6 +256,7 @@ const dawnstilt = form({
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a tall dancing crane, one leg raised and its leaf-feathered wings thrown open, rice-ear plumes trailing from its red crown',
+  k: 0.95,
   batch: 'p03',
 });
 

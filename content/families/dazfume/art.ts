@@ -86,6 +86,22 @@ const jaws = (x: number, y: number, s: number) =>
     0.5,
   );
 
+/**
+ * A frame on a tilted shell: centre `c`, turned `rot` degrees (clockwise, y down). Returns a point
+ * from local (along, up) coordinates, so vents and seams can sit on a tipped shell.
+ */
+const frame =
+  (c: XY, rot: number) =>
+  (u: number, v: number): XY => {
+    const a = (rot * Math.PI) / 180;
+    return [
+      Math.round(c[0] + u * Math.cos(a) + v * Math.sin(a)),
+      Math.round(c[1] + u * Math.sin(a) - v * Math.cos(a)),
+    ];
+  };
+const pts = (...p: XY[]) => p.map(([x, y]) => `${x} ${y}`);
+
+/** Stage 1: a young beetle crouched low on short legs, big-headed, its nozzle tucked under the rump. */
 const dazfume = form({
   id: 'dazfume',
   family,
@@ -100,27 +116,27 @@ const dazfume = form({
       1,
       ...leg(
         [
-          [40, -62],
-          [60, -38],
-          [64, -6],
+          [36, -44],
+          [56, -28],
+          [62, -6],
         ],
-        7.5,
+        8,
       ),
       ...leg(
         [
-          [-2, -62],
-          [10, -36],
-          [6, -6],
+          [-4, -44],
+          [6, -26],
+          [0, -6],
         ],
-        7.5,
+        8,
       ),
       ...leg(
         [
-          [-42, -60],
-          [-62, -38],
-          [-70, -6],
+          [-40, -44],
+          [-60, -28],
+          [-68, -6],
         ],
-        7.5,
+        8,
       ),
     ),
     pc(
@@ -128,12 +144,12 @@ const dazfume = form({
       'tail1',
       2,
       ...nozzle([
-        [-54, -66, 16],
-        [-80, -80, 12],
-        [-90, -102, 9],
+        [-54, -50, 16],
+        [-82, -60, 12.5],
+        [-92, -84, 10],
       ]),
     ),
-    px('puff', 'tail2', 3, { surface: 'gel', role: 'hook' }, ...puff(-90, -102, -98, -134, 28)),
+    px('puff', 'tail2', 3, { surface: 'gel', role: 'hook' }, ...puff(-92, -84, -104, -116, 27)),
     px(
       'shell',
       'body',
@@ -142,22 +158,22 @@ const dazfume = form({
         belly: { fill: 'second', depth: 0.22 },
         marking: { kind: 'bands', fill: 'accent', n: 2, size: 0.14, angle: 8, area: [0.15, 0, 0.85, 1] },
       },
-      el('base', -10, -84, 68, 40, -6),
-      ln('M-70 -96Q-16 -128 50 -104'),
+      el('base', -8, -70, 62, 42, -6),
+      ln('M-64 -84Q-14 -118 44 -94'),
     ),
-    px('pronotum', 'body', 5, {}, el('base', 58, -86, 26, 28, 10), lw('M48 -110Q60 -88 50 -64', 0.7)),
+    px('pronotum', 'body', 5, {}, el('base', 50, -66, 24, 28, 10), lw('M42 -90Q52 -68 44 -44', 0.7)),
     pc(
       'antennae',
       'earN',
       5,
       ...antenna(
         [
-          [96, -106],
-          [106, -130],
-          [122, -146],
-          [140, -150],
+          [90, -92],
+          [100, -124],
+          [114, -146],
+          [132, -154],
         ],
-        6,
+        6.5,
       ),
     ),
     pc(
@@ -166,45 +182,45 @@ const dazfume = form({
       3,
       ...antenna(
         [
-          [84, -104],
-          [84, -132],
-          [92, -152],
-          [104, -166],
+          [78, -92],
+          [76, -124],
+          [84, -150],
+          [98, -168],
         ],
-        6,
+        6.5,
         'base',
       ),
     ),
-    pc('head', 'head', 6, ci('base', 92, -84, 28), ...jaws(116, -66, 16), ln('M100 -64Q110 -60 118 -66')),
+    pc('head', 'head', 6, ci('base', 84, -64, 32), ...jaws(112, -44, 17), ln('M92 -40Q104 -36 114 -44')),
     pc(
       'legs',
       'legFN',
       7,
       ...leg(
         [
-          [48, -60],
-          [74, -40],
-          [80, -6],
+          [44, -42],
+          [68, -28],
+          [76, -6],
         ],
-        7.5,
+        8,
         true,
       ),
       ...leg(
         [
-          [8, -56],
-          [26, -32],
-          [20, -6],
+          [6, -40],
+          [22, -24],
+          [16, -6],
         ],
-        7.5,
+        8,
         true,
       ),
       ...leg(
         [
-          [-28, -56],
-          [-50, -34],
-          [-56, -6],
+          [-28, -40],
+          [-48, -24],
+          [-54, -6],
         ],
-        7.5,
+        8,
         true,
       ),
     ),
@@ -212,22 +228,26 @@ const dazfume = form({
   eyes: {
     style: 'bead',
     at: [
-      [90, -92],
-      [108, -93],
+      [84, -72],
+      [104, -73],
     ],
-    size: 22,
+    size: 25,
   },
-  head: [92, -84],
-  mouth: [118, -66],
-  center: [-10, -84],
-  k: 0.84,
-  dx: -8,
+  head: [84, -64],
+  mouth: [114, -44],
+  center: [-8, -70],
+  k: 0.87,
+  dx: -2,
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a banded magenta beetle whose curled abdomen tip puffs a hot sulphur burst',
   batch: 'p03',
 });
 
+/** The tipped shell of stage 2: rump high, head low. */
+const sh2 = frame([-22, -110], 22);
+
+/** Stage 2: head down and braced to charge, rump hoisted on long hind legs, twin nozzles aimed up. */
 const dazscorch = form({
   id: 'dazscorch',
   family,
@@ -242,27 +262,27 @@ const dazscorch = form({
       1,
       ...leg(
         [
-          [44, -74],
-          [70, -48],
-          [76, -6],
+          [44, -76],
+          [72, -48],
+          [72, -8],
         ],
-        8.5,
+        9,
       ),
       ...leg(
         [
-          [-2, -74],
-          [12, -44],
-          [6, -6],
+          [-8, -96],
+          [16, -58],
+          [2, -8],
         ],
-        8.5,
+        9,
       ),
       ...leg(
         [
-          [-50, -72],
-          [-74, -46],
-          [-82, -6],
+          [-62, -122],
+          [-104, -84],
+          [-106, -8],
         ],
-        8.5,
+        9,
       ),
     ),
     pc(
@@ -270,14 +290,14 @@ const dazscorch = form({
       'tail1',
       2,
       ...nozzle([
-        [-62, -90, 18],
-        [-86, -114, 13],
-        [-90, -142, 10],
+        [-86, -140, 18],
+        [-106, -176, 14],
+        [-94, -212, 11],
       ]),
       ...nozzle([
-        [-62, -76, 16],
-        [-92, -86, 12],
-        [-106, -106, 9],
+        [-74, -148, 16],
+        [-62, -186, 12.5],
+        [-38, -212, 10.5],
       ]),
     ),
     px(
@@ -285,8 +305,8 @@ const dazscorch = form({
       'tail2',
       3,
       { surface: 'gel', role: 'hook' },
-      ...puff(-90, -142, -96, -174, 28),
-      ...puff(-106, -106, -122, -128, 22).slice(0, 5),
+      ...puff(-94, -212, -108, -244, 30),
+      ...puff(-38, -212, -20, -240, 25).slice(0, 5),
     ),
     px(
       'shell',
@@ -294,31 +314,39 @@ const dazscorch = form({
       4,
       {
         belly: { fill: 'second', depth: 0.22 },
-        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.11, angle: 8, area: [0.12, 0, 0.88, 1] },
+        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.11, angle: 30, area: [0.12, 0, 0.88, 1] },
       },
-      el('base', -12, -104, 82, 50, -8),
+      el('base', -22, -110, 84, 52, 22),
     ),
     px(
       'vents',
       'crest',
       5,
       { role: 'feature' },
-      sub(pa('second', 'M-64 -128L-58 -150L-40 -154L-36 -140Z'), 0.5),
-      sub(pa('second', 'M-30 -146L-22 -168L-2 -170L0 -154Z'), 0.5),
-      sub(pa('second', 'M8 -152L18 -172L38 -170L36 -152Z'), 0.5),
-      sub(el('accent', -48, -149, 10, 7, -10), 0.4),
-      sub(el('accent', -12, -164, 11, 7, -4), 0.4),
-      sub(el('accent', 27, -165, 11, 7, 4), 0.4),
-      ln('M-80 -112Q-16 -160 62 -126'),
+      ...[-46, -10, 26].flatMap((u, i) => {
+        const top = 52 * Math.sqrt(1 - (u / 84) ** 2);
+        const h = 30 - i * 3;
+        return [
+          sub(
+            pa(
+              'second',
+              `M${pts(sh2(u - 18, top - 8), sh2(u - 12, top + h), sh2(u + 12, top + h), sh2(u + 16, top - 6)).join('L')}Z`,
+            ),
+            0.5,
+          ),
+          sub(el('accent', ...sh2(u, top + h * 0.6), 12, 8, 22), 0.4),
+        ];
+      }),
+      ln(`M${pts(sh2(-74, 22)).join('')}Q${pts(sh2(-6, 62)).join('')} ${pts(sh2(72, 28)).join('')}`),
     ),
     px(
       'pronotum',
       'body',
       6,
       {},
-      el('base', 68, -104, 30, 34, 10),
-      lw('M56 -132Q70 -106 58 -76', 0.7),
-      lw('M84 -128Q92 -116 92 -100', 0.6),
+      el('base', 52, -78, 30, 34, 36),
+      lw('M34 -100Q52 -80 52 -50', 0.7),
+      lw('M66 -108Q80 -100 84 -84', 0.6),
     ),
     pc(
       'antennae',
@@ -326,10 +354,10 @@ const dazscorch = form({
       6,
       ...antenna(
         [
-          [112, -124],
-          [122, -152],
-          [140, -168],
-          [160, -172],
+          [104, -74],
+          [124, -96],
+          [150, -104],
+          [170, -98],
         ],
         7.5,
       ),
@@ -340,16 +368,16 @@ const dazscorch = form({
       3,
       ...antenna(
         [
-          [98, -122],
-          [96, -152],
-          [104, -176],
-          [118, -192],
+          [92, -80],
+          [98, -110],
+          [114, -130],
+          [134, -138],
         ],
         7,
         'base',
       ),
     ),
-    pc('head', 'head', 7, ci('base', 106, -100, 32), ...jaws(136, -80, 20), ln('M114 -78Q126 -72 136 -80')),
+    pc('head', 'head', 7, ci('base', 92, -52, 32), ...jaws(122, -30, 21), ln('M100 -28Q112 -22 122 -30')),
     pc(
       'legs',
       'legFN',
@@ -357,28 +385,28 @@ const dazscorch = form({
       ...leg(
         [
           [54, -72],
-          [86, -50],
-          [94, -6],
+          [88, -46],
+          [94, -8],
         ],
-        9,
+        9.5,
         true,
       ),
       ...leg(
         [
-          [8, -68],
-          [30, -40],
-          [22, -6],
+          [2, -90],
+          [32, -54],
+          [22, -8],
         ],
-        9,
+        9.5,
         true,
       ),
       ...leg(
         [
-          [-34, -68],
-          [-60, -42],
-          [-66, -6],
+          [-46, -116],
+          [-84, -78],
+          [-82, -8],
         ],
-        9,
+        9.5,
         true,
       ),
     ),
@@ -386,19 +414,19 @@ const dazscorch = form({
   eyes: {
     style: 'keen',
     at: [
-      [104, -108],
-      [124, -110],
+      [92, -60],
+      [112, -62],
     ],
     size: 25,
   },
-  head: [106, -100],
-  mouth: [138, -80],
-  center: [-12, -104],
+  head: [92, -52],
+  mouth: [124, -30],
+  center: [-22, -110],
   k: 0.74,
-  dx: -10,
+  dx: -16,
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'twin abdomen nozzles fire a double sulphur burst behind a vent-ridged magenta shell',
+  hook: 'rump hoisted high, twin abdomen nozzles fire a double sulphur burst over a vent-ridged magenta shell',
   batch: 'p03',
 });
 

@@ -85,7 +85,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'poison'],
       change:
-        'sits upright on its haunches like a dog, lichen-grey fur, a crust of yellow sulphur crystals down its back venting curls of violet toxic steam',
+        'braced low and wide on all four legs, bigger and armoured: the same algae-olive fur under a pale mineral crust, a row of big yellow sulphur crystals along its back venting curls of violet toxic steam',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (catalog slot ca-rb-05): reached only in Canopy Ruins when Oozewade levels up while soaking in the sulphur springs near the caldera.',

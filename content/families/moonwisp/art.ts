@@ -5,6 +5,8 @@ import {
   earLeaf,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   ln,
   lw,
@@ -17,6 +19,7 @@ import {
   sub,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'moonwisp';
@@ -114,7 +117,6 @@ const moonwisp = form({
       el('base', -6, -112, 34, 54, 40),
       mk(el('second', 8, -104, 18, 38, 40)),
       sub(tuft('base', [-30, -130], [-48, -150], 4, 34), 0.45),
-      ...mist(-20, -70, -54, -18, 3, 34),
     ),
     px(
       'leg',
@@ -123,7 +125,9 @@ const moonwisp = form({
       {},
       el('base', -20, -82, 38, 20, 40),
       lw('M-46 -104Q-24 -86 -2 -60', 0.6),
-      ...mist(-2, -60, -80, -6, 3, 34),
+      // Ghost cue: below the haunch the body trails off into broad mist lobes with a pale hem.
+      wispTrail('base', [-52, -96], [16, -60], 84, { angle: 118, lobes: 3, curl: 0.8 }),
+      hemBand('second', -130, 20, -38, 60, { n: 3, h: 8 }),
     ),
     px(
       'ears',
@@ -166,7 +170,7 @@ const moonwisp = form({
       ),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [20, -170],
@@ -174,7 +178,7 @@ const moonwisp = form({
     ],
     size: 44,
     iris: 'accent',
-  },
+  }),
   head: [40, -168],
   mouth: [42, -130],
   center: [-6, -112],

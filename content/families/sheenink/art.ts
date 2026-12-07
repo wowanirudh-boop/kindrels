@@ -209,7 +209,7 @@ function cuttle(o: Cuttle, hook: string) {
   });
 }
 
-/** Stage 1: a round juvenile perched on its short arms, big head, plain banded mantle (no ring yet). */
+/** Stage 1: a round juvenile hovering low on hanging arms, big head, one small focal ring set back. */
 const sheenink = cuttle(
   {
     id: 'sheenink',
@@ -222,13 +222,13 @@ const sheenink = cuttle(
     hr: 38,
     reach: 54,
     droop: 82,
-    rings: [],
+    rings: [[-40, -98, 15, 1]],
     waves: 6,
     eye: 34,
     k: 1,
     dy: 6,
   },
-  'a little rose cuttlefish perched on its short arms, its round mantle pulsing with oval chromatophore bands',
+  'a little rose cuttlefish whose mantle pulses with oval chromatophore bands around one hypnotic ring',
 );
 
 /** Stage 2: a longer mantle tipped steeply up as it rises, arms trailing down under the head. */

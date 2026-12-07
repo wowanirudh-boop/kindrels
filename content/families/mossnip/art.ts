@@ -160,7 +160,7 @@ const mossnip = form({
       'body',
       3,
       { belly: { fill: 'second', depth: 0.34 } },
-      el('base', -4, -86, 46, 56, -18),
+      el('base', -2, -86, 52, 58, -16),
       sub(tuft('accent', [-26, -124], [-40, -140], 3, 34), 0.45),
       sub(tuft('accent', [-40, -98], [-58, -108], 3, 26), 0.45),
     ),

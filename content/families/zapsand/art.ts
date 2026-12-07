@@ -179,7 +179,12 @@ const zapsand = form({
 });
 
 /** A long knuckle-walking stone arm: upper arm, forearm and a clenched fist planted on the ground. */
-const knuckleArm = (shoulder: [number, number], elbow: [number, number], wrist: [number, number], t: number) => [
+const knuckleArm = (
+  shoulder: [number, number],
+  elbow: [number, number],
+  wrist: [number, number],
+  t: number,
+) => [
   ca('base', shoulder[0], shoulder[1], elbow[0], elbow[1], t, t * 0.86),
   sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], t * 0.86, t * 0.95), 0.5),
   sub(el('base', wrist[0] + 6, -t * 0.82, t * 1.15, t * 0.8), 0.5),

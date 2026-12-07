@@ -69,7 +69,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark'],
       change:
-        'near-black hide with dark jasper bands; crouched low with wings folded like a cloak, two crescent horns and a tail ending in a raised hook',
+        'the teal hide stays, with darker jasper bands and a dusk-gold horn colour; crouched low with wings folded like a cloak, the frill kept, two crescent horns and a tail ending in a raised hook',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-02): Jaspling levelled up at night on the Starwell battlefields.',

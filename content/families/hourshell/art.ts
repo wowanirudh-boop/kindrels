@@ -12,7 +12,7 @@ import {
   po,
   provenance,
   px,
-  rayMarks,
+  rayFrill,
   sub,
 } from '../../art/plans/kit';
 
@@ -85,6 +85,8 @@ const hourshell = form({
       'head',
       2,
       skin,
+      // Light: a sun-white ray frill of skin fanned behind the head, as the dial's sun.
+      sub(rayFrill('accent', [110, -134], 28, 50, 115, 265, 6), 0.5),
       pa('second', 'M56 -62C72 -86 84 -114 96 -134L120 -118C104 -96 92 -62 70 -44Z'),
       el('second', 116, -136, 32, 25, -14),
       po('extra', 134, -152, 152, -136, 148, -116, 136, -124),
@@ -121,10 +123,12 @@ const hourshell = form({
       ...scute(-50, -84, 22, 20),
       ...scute(4, -86, 22, 20),
       ...scute(50, -76, 18, 18),
-      // Light: sun-white sundial rays fanning down from the apex and a lit upper rim.
-      ...rayMarks('accent', [-16, -140], 14, 80, 54, 126, 3, 18),
+      // Light: a lit upper rim on the sundial dome.
       glowRim('accent', -18, -44, 100, 94, 6, 225, 315),
       rim(-114, 80, -48, 9, 10),
+      ln('M-16 -136Q-44 -96 -76 -52'),
+      ln('M-16 -136Q-24 -92 -26 -50'),
+      ln('M-16 -136Q12 -94 30 -50'),
     ),
   ],
   eyes: {

@@ -316,8 +316,8 @@ const jaspermaw = form({
   dy: -1,
 });
 
-/** Near-black hide, dark jasper, pale moon horn, deep teal. */
-const nightPal = { base: '#22292C', second: '#8E2F2A', accent: '#E6DFC4', extra: '#2D5C5F' };
+/** The same canyon teal hide; only the accents darken: deep jasper, dusk-gold horn, shadowed cream belly. */
+const nightPal = { base: '#1F6F73', second: '#8A2E28', accent: '#C9A465', extra: '#C8B898' };
 
 /** A crescent horn from (x, y): an outer arc to the tip and an inner arc back, as a moon crescent. */
 const crescent = (x: number, y: number, tx: number, ty: number, w: number) =>
@@ -411,7 +411,7 @@ const jaspernight = form({
       ),
     ),
     pc('legs', 'legFN', 7, ...leg([30, -52], [58, -34], [62, -12], 19, 2)),
-    px('frill', 'crest', 8, { role: 'feature' }, ...frill([62, -90], 150, 280, 5, 40, 22)),
+    px('frill', 'crest', 8, { role: 'feature' }, ...frill([64, -94], 110, 290, 8, 60, 26)),
     pc('neck', 'head', 9, ca('base', 30, -70, 70, -88, 26, 22)),
     px(
       'head',
@@ -437,7 +437,7 @@ const jaspernight = form({
   center: [-14, -70],
   motion: motion('breathe', 'pounce', 0.35, 0.025),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a tail raised into a pale scythe hook over a crouched near-black body, crescent horns',
+  hook: 'a tail raised into a pale scythe hook over a crouched teal body, a dark jasper frill and crescent horns',
   k: 0.84,
   dx: -6,
   dy: -1,
