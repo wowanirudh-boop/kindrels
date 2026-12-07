@@ -35,7 +35,7 @@ export const AREA = defineArea({
     '#................_.......T.........#',
     '#....T..........._.............T...#',
     '#................_.................#',
-    '####################################',
+    '#################g##################',
   ],
   overhead: [
     '                                    ',
@@ -63,6 +63,7 @@ export const AREA = defineArea({
   ],
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
+    { id: 'first-wilds-arch', x: 17, y: 21, to: { areaId: 'emberroot', warpId: 'hub-gate' }, exit: 'up' },
   ],
   gates: [
     {
@@ -73,8 +74,17 @@ export const AREA = defineArea({
       leadsTo: 'tidewater',
       closedText: 'The east gate opens once the travel desk has booked a journey to the Tidewater Delta.',
     },
+    {
+      id: 'first-wilds-gate',
+      x: 17,
+      y: 21,
+      to: { areaId: 'emberroot', warpId: 'hub-gate' },
+      leadsTo: 'first-wilds',
+      closedText: 'The south gate opens once the travel desk has booked a journey to the First Wilds.',
+    },
   ],
   objects: [
+    { kind: 'sign', id: 'south-gate-sign', x: 15, y: 19, text: 'South gate: the First Wilds.' },
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: the Tidewater Delta.' },

@@ -1,0 +1,87 @@
+/**
+ * Heartwood, the eighth route (forest): the deep giant-tree forest, with a root-cellar stair
+ * down to the Glowroot Caverns, the Origin Tree to the north and the World Arena to the east.
+ */
+import { defineArea } from '../../../_lib';
+import { FIRST_WILDS_LEGEND } from './legend';
+
+export const AREA = defineArea({
+  id: 'heartwood',
+  regionId: 'first-wilds',
+  kind: 'route',
+  name: 'Heartwood',
+  climate: 'forest',
+  legend: FIRST_WILDS_LEGEND,
+  ground: [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTToooTTToooTToTToooTTTooToT___TTTTTToTTTFTTTTooTToTTTToToTT',
+    'ToooooooooooToooTToooooooooo___oooooTFFFFFFFTooToooToooTooTT',
+    'TToooooooooooooooooooooooooo___oooooFFFFFFFFFFFooooooooooTTT',
+    'TooooooooooooooooTTToooooooo___oooooFFFFFFFFFFoooooooooooooT',
+    'TToooooooooo~~~~~TTToooooooo___oooooFFFFFFFTFFFoooooooooooTT',
+    'TTooooooo~~~~~~~~~~~oooooooo___ooooFFFFFFFFTTTFoooooooooooTT',
+    'TTooooooo~~~~~~~~~~~oooooooo___oooooFFFFFFTTTTTooooooooooooT',
+    'TToooooo~~~~~~~~~~~~oooooooo___oooooooFFFFTTTToooTTTooooooTT',
+    'TToooooo~o~~~~~~~~~~oooooooo___ooooooooooFoToooooTTTTooooooT',
+    'TTooooooo~~~~~~~~~~~oooooooo___ooooooooooooooooooTTToooooooT',
+    'Tooooooooooo~~~o~ooooooooooo___oooooooooooooooooooTooooooooT',
+    'TToooooooooooooooooooooooooo___ooooooooooooooooooooooooooooT',
+    'TToooooooooooooooooooooooooo___ooooooooooooooooooooooooooooT',
+    'TToooooooooooooooooooooooooo___oooooooooooooooooooooooooooTT',
+    'T__________________________________________________________T',
+    'T__________________________________________________________T',
+    'T__________________________________________________________T',
+    'Toooooooo___ooooooooooooooooooooooooooooooooooooooooooooooTT',
+    'TTToooooo___ooooooooooooooooooooooooooooooooooooooooooooooTT',
+    'TTToooooo___ooooooooooooooooooooooooooooooooooooooooooooooTT',
+    'Toooooooo___ooooooooooFFFFFFooooooooooooooooooooooooooooooTT',
+    'ToToooooo___oooooooFFoFFFFFooooooooooFooFooooooooooFoooTTooT',
+    'Toooooooo___oooooooFFFFFFFFFFFooooFFFFFFFFFooooooFFFFFTTTTTT',
+    'Toooooooo___oooooooTTFFFFFFFFFFooFFFFFFFFFFoooooFFFFFFTTTooT',
+    'TTooooooo___ooooooTTTFFFFFFFFFFooFFFFFFFFFFFFoooFFFFFFFFoooT',
+    'Toooooooo___oooooTTTFFFFFFFFFFFooFFFFFFFFFFFooooFFFFFFFoooTT',
+    'TTooooooo___ooooTTTTTFFFFFFFFFoooFFFFFFFFFFFooooFFFFFFFooooT',
+    'TTooooooo___ooooTTTTTFFFFFFoooooooFFFFFFFFFoFoTTTooooooooooT',
+    'ToToooooT___ooooTTTTTFoooooooooooooFFFFFFFFooooToooooooooooT',
+    'Toooooooo___oooooTTToooooooooooooooFoFoFFoooooTToooooooooooT',
+    'TTooooooo___ooooooooooooooooooooooooooooooooTTTTTooooooooooT',
+    'TTooooooooooooooooooooTTTooooooooooooooooooTTTTTTooooooooooT',
+    'TooooooooouoooooooooooooooooooooooooooooooooTTTTToooooTTToTT',
+    'ToooooooooooooooooooooooooooooooooooooooooooooTTooooooTTTooT',
+    'ToooTTooooTooooooooooToooooooooooooTooooooToooooooooooTTTooT',
+    'ToooooToToTTToTTTTTToooToooTooTooTooToTTTToooToToTTTTTToTToT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ],
+  warps: [
+    {
+      id: 'glowroot-mouth',
+      x: 10,
+      y: 33,
+      to: { areaId: 'cavern-glowroot', warpId: 'heartwood-stair' },
+      exit: 'up',
+    },
+  ],
+  seams: [
+    { edge: 'left', areaId: 'rootgather', offset: 0, range: [15, 18] },
+    { edge: 'right', areaId: 'world-arena', offset: 0, range: [15, 18] },
+    { edge: 'up', areaId: 'origin-tree', offset: -10, range: [28, 31] },
+  ],
+  objects: [
+    {
+      kind: 'sign',
+      id: 'wood-sign',
+      x: 5,
+      y: 14,
+      text: 'Heartwood. North, the Origin Tree. East, the World Arena.',
+    },
+    { kind: 'sign', id: 'cave-sign', x: 12, y: 31, text: 'A root-cellar stair, going down.' },
+  ],
+  habitats: [
+    { habitatId: 'heartwood-pools', rect: [8, 5, 12, 7] },
+    { habitatId: 'heartwood-floor', rect: [33, 22, 12, 9] },
+    { habitatId: 'heartwood-floor', rect: [35, 1, 12, 9] },
+    { habitatId: 'heartwood-floor', rect: [19, 21, 12, 9] },
+    { habitatId: 'heartwood-floor', rect: [48, 22, 8, 6] },
+  ],
+  spawn: { x: 2, y: 16, facing: 'right' },
+});
