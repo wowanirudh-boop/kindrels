@@ -58,7 +58,7 @@ const plume = (root: XY, ang: number, len: number, w: number, amp = 10, waves = 
     const t = i / 6;
     const [x, y] = at(t);
     pts.push([x, y, Math.round(Math.max(5, w * (prof[i] as number)))]);
-    if (i >= 1 && i <= 5) inner.push([x, y, Math.round(Math.max(5, w * 0.32 * (prof[i] as number)))]);
+    if (i >= 2 && i <= 4) inner.push([x, y, Math.round(Math.max(6.5, w * 0.3 * (prof[i] as number)))]);
   }
   return [pa('accent', tube(pts)), sub(pa('extra', tube(inner)), 0.4)];
 };
@@ -96,7 +96,7 @@ const glaredown = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-34, -60], [-20, -16], 20)),
+    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-34, -60], [-20, -16], 21)),
     px(
       'plumes',
       'tail1',
@@ -169,8 +169,8 @@ const glarestride = form({
       'tail1',
       2,
       { surface: 'glossy' },
-      ...plume([-74, -150], 154, 100, 16, 12),
-      ...plume([-64, -136], 134, 96, 15, 12),
+      ...plume([-74, -150], 154, 100, 14, 12),
+      ...plume([-64, -136], 134, 96, 13, 12),
     ),
     px('wingF', 'wingF', 2, down, ...wing([0, -168], [-50, -214], 34, 8)),
     pc('legs', 'legBN', 3, ...leg([12, -124], [36, -74], [54, -18], 26)),
@@ -206,8 +206,8 @@ const glarestride = form({
       'wingN',
       6,
       { surface: 'glossy', role: 'hook' },
-      ...plume([-52, -206], 176, 100, 15, 12),
-      ...plume([-48, -198], 158, 104, 16, 12),
+      ...plume([-52, -206], 176, 100, 13, 12),
+      ...plume([-48, -198], 158, 104, 14, 12),
       ...wing([24, -160], [-56, -208], 42, 10),
     ),
   ],
@@ -227,7 +227,7 @@ const glarestride = form({
   anatomy: ['legs', 'tail', 'claws', 'beak'],
   hook: 'half-raised display wings streaming long wavy violet mirage plumes with pale-gold shimmer bands',
   batch: 'P05',
-  k: 0.84,
+  k: 0.81,
   dx: 10,
 });
 
