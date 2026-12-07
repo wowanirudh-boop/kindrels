@@ -8,7 +8,6 @@ import {
   mk,
   motion,
   pa,
-  pc,
   po,
   provenance,
   px,
@@ -102,7 +101,7 @@ const pelvic = (x: number, y: number, s: number) => [
 
 /** Two small dorsal fins near the tail tip, as on a skate: low rounded lobes over the tail. */
 const dorsals = (at: XY[], s: number) =>
-  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, Math.max(12, s * 0.55), 3), 0.45));
+  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, Math.max(15, s * 0.62), 3), 0.45));
 
 /**
  * A long whip tail through `pts` with a thorn row, its tip fraying into a ghost wisp of three
@@ -256,7 +255,7 @@ const kirkskate = form({
   head: t1(0, -176),
   mouth: t1(0, -198),
   center: [0, -142],
-  k: 0.9,
+  k: 1.02,
   motion: motion('hover', 'swoop', 0.45, 0.05),
   anatomy: ['fins', 'tail', 'floating'],
   hook: 'a small pale skate disc seen from above, snout up, with a pale ridge and thorn row down its back, wing edges fraying into wisps, and a thorny tail',
