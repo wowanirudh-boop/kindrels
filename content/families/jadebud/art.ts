@@ -293,8 +293,8 @@ const jadethorn = form({
 });
 
 /* Stage 3: it rears up and throws its leaf wings open in a fan, showing gold-ringed eyespots. */
-const jadeleaf = form({
-  id: 'jadeleaf',
+const jadefrond = form({
+  id: 'jadefrond',
   family,
   plan: 'insect',
   cls: 'l',
@@ -510,5 +510,5 @@ const jadewraith = form({
 
 export default {
   provenance: provenance('content/families/jadebud/brief.ts', 'P06', 2),
-  arts: [jadebud, jadethorn, jadeleaf, jadewraith],
+  arts: [jadebud, jadethorn, jadefrond, jadewraith],
 } satisfies FormArtModule;
