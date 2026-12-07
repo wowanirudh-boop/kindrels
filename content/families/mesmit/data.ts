@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/mesmit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -777,7 +777,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mesmit:
     'A hovering hummingbird whose throat gorget crackles with static, carved on the ruins as the messenger that carries word to the dead.',
-  mesmerhum: 'Slims down and grows two long racket tail streamers.',
+  mesmerhum:
+    'Takes to the air in a level display dive: the body stretches out horizontally, both wings sweep back over the body, the gorget flares wide past the cheeks, the tail opens into a broad five-feather fan, the bill lengthens and tilts up, feet tucked.',
   mesmeray:
-    'The crest opens into a halo-like fan with a spark eye-mark. Walkway towns leave a flower on the grave steps; if a Mesmeray drinks from it, word has been carried.',
+    'Large and upright in a hovering display: the body hangs vertical, both wings are raised high in a V over the back, the crest opens into a halo-like fan with a spark eye-mark, and two long racket streamers trail back from a short tail. Walkway towns leave a flower on the grave steps; if a Mesmeray drinks from it, word has been carried.',
 };

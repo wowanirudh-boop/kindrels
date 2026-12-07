@@ -3,11 +3,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('nimbdip'),
-  version: 1,
+  version: 2,
   concept:
-    'A turquoise kingfisher with a dagger bill and a shaggy crest that grows into long swept-back storm-grey feathers.',
+    'A turquoise kingfisher whose stages are its hunting postures: a perched chick, a bill-first plunge, a hovering storm-crested adult with racket streamers, and a crouched bank-digger.',
   inspiration: [
-    'river kingfishers: dagger bill, shaggy crest, spotted wing coverts, rufous belly, plunge-diving',
+    'river kingfishers: dagger bill, shaggy crest, spotted wing coverts, rufous belly, perch-hunting, plunge-diving and hovering over water',
+    'paradise kingfishers: long racket-tipped central tail streamers',
+    'bank-nesting kingfishers: short strong feet used to dig nest tunnels in river banks',
     'cumulonimbus storm clouds building over a river gorge',
   ],
   catalog: {
@@ -25,16 +27,18 @@ export const brief: FamilyBrief = {
     'canal locks and mill races (iron-capital)',
   ],
   plan: 'avian',
-  motion: 'quick bob; swoop attack (Nimbburrow slams its bill down)',
+  motion:
+    'quick bob on the perch (Nimbdip); hover in place (Nimbplunge, Nimbstorm); swoop attack (Nimbburrow breathes and slams its bill down)',
   typeLogic:
     'Air/water: a bird that plunges from the air into rivers. The final crest turns storm grey with cloud-white tips. The burrow branch digs its nest into a river bank, so its plumage takes on earth and it becomes Air/Terra.',
   palette: { base: '#1FA3B8', second: '#EE9A5C', accent: '#EAF0F2', extra: '#26303C' },
   typeCueSlot: 'base',
   shapeCues: {
-    air: 'a swept dagger bill and raked crest; swept crescent wing and streamer tail; a long swept-back storm-grey crest with cloud-white tips',
-    terra: 'a flat-bottomed heavy body with clay bands, a heavy wedge bill',
+    air: 'a dagger bill; wings swept back in the dive and raised high in the hover; racket streamer tail; a swept-back storm-grey crest with cloud-white tips',
+    terra:
+      'a low flat-bottomed crouch on huge digging feet, clay bands and a clay-caked crest, a short heavy wedge bill',
   },
-  hook: 'the long charcoal dagger bill with the shaggy crest behind it',
+  hook: 'the charcoal dagger bill, carried in a different hunting posture at every stage',
   anchors: [
     'turquoise back with white-spotted wing coverts',
     'rufous-cream belly and a rufous ear stripe from the bill base under the eye to the nape',
@@ -49,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['air', 'water'],
-      change: 'base: a round big-headed chick with a short dagger bill and a small shaggy crest',
+      change:
+        'base: a small upright perched chick, big round head, short dagger bill, a small crest tuft, short tail pointing down',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -60,7 +65,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['air', 'water'],
-      change: 'sleeker, leaning forward to dive; a longer bill and crest; adds a half-raised wing',
+      change:
+        'leaves the perch: a bill-first plunge, the body tipped almost vertical, the long bill pointing straight down, both wings folded back past the tail like a dart, the crest flattened back, feet tucked',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -72,7 +78,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'water'],
       change:
-        'stands tall; the crest sweeps back in long storm-slate feathers with cloud-white tips and a darker underside (the bill darkens to the same slate); adds two long streamer tail feathers with pale racket tips',
+        'a large bird hovering over the water: body tilted forward, head looking down the bill, both wings raised high over the back; the crest sweeps back in storm-slate feathers with cloud-white tips (the bill darkens to the same slate); a broad tail fan with two long racket-tipped streamers trailing behind; feet tucked',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -84,7 +90,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'terra'],
       change:
-        'a stocky bank-digger: a heavy deep wedge bill angled down, clay-coloured crest and earthen bands across the back',
+        'grounded and crouched low at a burrow mouth: a long stocky body close to the ground, huge heavy feet with long splayed toes and blunt claws, a clay-caked spiky crest, a short thick wedge bill angled down, earthen bands across the back, a short stubby tail',
       anatomy: ['beak', 'wings', 'legs'],
       branchNote:
         'Regional branch (catalog slot ca-rb-03): reached only in Canopy Ruins when Nimbplunge levels up after digging a nest burrow in a river-bank sinkhole.',
@@ -92,7 +98,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Roster: other birds (Puffwick line uses a banded bill; the Orbwade ibis uses a curved gold bill); Nimbdip keeps a straight charcoal dagger bill and turquoise back.',
-    'Archetypes avoided: a pelican-billed water bird; a fluffy cloud-winged songbird; a bird with an electric crest.',
+    'Archetypes avoided: a pelican-billed water bird; a fluffy cloud-winged songbird; a bird with an electric crest; a long-tailed bird of paradise (Nimbstorm keeps only two thin racket streamers).',
     'The storm crest is anatomy (long swept-back crest feathers), never a floating cloud, wig or hat.',
   ],
   nameNotes:
