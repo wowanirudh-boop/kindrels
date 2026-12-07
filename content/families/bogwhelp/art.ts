@@ -3,6 +3,8 @@ import {
   ca,
   el,
   form,
+  lf,
+  po,
   limb,
   lw,
   motion,
@@ -23,31 +25,37 @@ type T3 = [number, number, number];
 const r = Math.round;
 
 /**
- * A fin-ray sail: a teal membrane from `a` to `b` along the back, stretched over rays rising to
- * the `tips`; the top edge dips between the tips, each ray a fine line from the back.
+ * A ridge of keeled osteoderm plates along the dorsal line `pts` (tail to head): each plate a
+ * short leaf raked back from the line by `h`, overlapping the one behind with a fine seam, and a
+ * keel line on every second plate.
  */
-function sail(a: XY, b: XY, tips: XY[]) {
-  let d = `M${a[0]} ${a[1]}`;
-  let prev = a;
-  for (const t of tips) {
-    d += `Q${r((prev[0] + t[0]) / 2)} ${r(Math.max(prev[1], t[1]) - 2)} ${t[0]} ${t[1]}`;
-    prev = t;
+function ridge(pts: XY[], h: number[], w: number) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i] as XY;
+    const a = pts[Math.max(0, i - 1)] as XY;
+    const b = pts[Math.min(pts.length - 1, i + 1)] as XY;
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const tx = (b[0] - a[0]) / l;
+    const ty = (b[1] - a[1]) / l;
+    const hh = h[i] ?? h[h.length - 1] ?? 12;
+    const tip: XY = [r(p[0] + ty * hh - tx * hh * 0.45), r(p[1] - tx * hh - ty * hh * 0.45)];
+    const base: XY = [r(p[0] + tx * w * 0.5), r(p[1] + ty * w * 0.5)];
+    const back: XY = [r(p[0] - tx * w * 0.6), r(p[1] - ty * w * 0.6)];
+    const plate = po('accent', back[0], back[1], tip[0], tip[1], base[0], base[1], r(p[0] - ty * 3), r(p[1] + tx * 3));
+    out.push(i === 0 ? plate : sub(plate, 0.45));
+    if (i % 2 === 1) out.push(lw(`M${base[0]} ${base[1]}L${r((base[0] + tip[0] * 2) / 3)} ${r((base[1] + tip[1] * 2) / 3)}`, 0.6));
   }
-  d += `Q${r((prev[0] + b[0]) / 2)} ${r((prev[1] + b[1]) / 2 + 4)} ${b[0]} ${b[1]}Z`;
-  const n = tips.length;
-  return [
-    pa('accent', d),
-    ...tips.map((t, i) => {
-      const bx = r(a[0] + ((b[0] - a[0]) * (i + 1)) / (n + 1));
-      const by = r(a[1] + ((b[1] - a[1]) * (i + 1)) / (n + 1));
-      return lw(`M${bx} ${by + 4}L${t[0]} ${t[1] + 3}`, 0.8);
-    }),
-  ];
+  return out;
 }
 
 /** A long tail: a tube with a cream underside band and scale seams. */
 const tail = (pts: T3[]) => {
-  const b = tubeBelly(pts, 0.35, 2);
+  const b = tubeBelly(
+    pts.filter((p) => p[2] >= 12),
+    0.3,
+    2,
+  );
   return [pa('base', tube(pts)), sub(pa('second', tube(b.band)), 0.4), ...b.scutes.map((s) => lw(s, 0.6))];
 };
 
@@ -64,8 +72,9 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
     hip,
     knee,
     ankle,
-    thigh: r(t * 0.8),
-    shin: r(t * 0.64),
+    thigh: r(t * 0.62),
+    shin: r(t * 0.75),
+    haunch: false,
     fill: 'base',
     foot: 'paw',
     footFill: 'base',
@@ -92,6 +101,23 @@ const head = (cx: number, cy: number, s: number, jaw: number) => [
   ),
 ];
 
+/** The ribbed teal neck frill around a head centred at (cx, cy). */
+const frill = (cx: number, cy: number) => {
+  const dx = cx - 72;
+  const dy = cy + 150;
+  const P = (x: number, y: number) => `${x + dx} ${y + dy}`;
+  return [
+    pa(
+      'accent',
+      `M${P(44, -126)}Q${P(20, -146)} ${P(26, -178)}Q${P(30, -196)} ${P(42, -204)}Q${P(52, -186)} ${P(58, -184)}Q${P(64, -204)} ${P(78, -206)}Q${P(80, -190)} ${P(86, -184)}Q${P(100, -198)} ${P(110, -190)}Q${P(100, -172)} ${P(96, -160)}Q${P(88, -130)} ${P(66, -122)}Z`,
+    ),
+    lw(`M${P(60, -150)}L${P(34, -176)}`, 0.8),
+    lw(`M${P(62, -152)}L${P(50, -196)}`, 0.8),
+    lw(`M${P(66, -152)}L${P(76, -198)}`, 0.8),
+    lw(`M${P(70, -150)}L${P(102, -186)}`, 0.8),
+  ];
+};
+
 const bogwhelp = form({
   id: 'bogwhelp',
   family,
@@ -104,86 +130,86 @@ const bogwhelp = form({
       'legsF',
       'legFF',
       1,
-      ...leg([30, -62], [52, -44], [46, -14], 13),
-      ...leg([-50, -62], [-28, -44], [-34, -14], 14),
-    ),
-    px(
-      'sail',
-      'crest',
-      2,
-      { surface: 'gel', role: 'hook' },
-      ...sail(
-        [-48, -76],
-        [36, -78],
-        [
-          [-42, -122],
-          [-24, -148],
-          [-4, -162],
-          [14, -150],
-          [30, -116],
-        ],
-      ),
+      ...leg([26, -44], [50, -60], [56, -12], 10),
+      ...leg([-46, -44], [-70, -60], [-80, -12], 10),
     ),
     pc(
       'tail',
       'tail1',
-      3,
+      2,
       ...tail([
-        [-112, -4, 5],
-        [-122, -14, 8],
-        [-110, -34, 12],
-        [-86, -52, 17],
-        [-54, -62, 22],
+        [-124, -146, 4],
+        [-108, -148, 5],
+        [-96, -128, 6],
+        [-100, -98, 8],
+        [-110, -70, 10],
+        [-100, -44, 13],
+        [-74, -34, 16],
+        [-44, -40, 20],
       ]),
     ),
     px(
       'body',
       'body',
-      4,
+      3,
       {
-        belly: { fill: 'second', depth: 0.32 },
-        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] },
+        belly: { fill: 'second', depth: 0.3 },
+        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.07, seed: 3, area: [0.1, 0, 0.9, 0.5] },
       },
-      el('base', -10, -66, 58, 28, -4),
-      pa(
-        'base',
-        tube([
-          [30, -70, 20],
-          [46, -94, 17],
-          [56, -120, 15],
-        ]),
-      ),
-      lw('M40 -80Q50 -86 54 -78', 0.6),
-      lw('M48 -98Q58 -104 62 -96', 0.6),
+      el('base', -2, -40, 56, 24, -3),
+      pa('base', tube([[36, -46, 20], [54, -88, 15], [64, -128, 13]])),
+      lw('M44 -64Q54 -70 58 -62', 0.6),
+      lw('M52 -88Q62 -94 66 -86', 0.6),
     ),
-    px('head', 'head', 5, {}, ...head(66, -134, 1, 4), tongue(108, -122, 4)),
+    px(
+      'ridge',
+      'crest',
+      4,
+      { surface: 'stone', role: 'hook' },
+      ...ridge(
+        [
+          [-62, -56],
+          [-42, -62],
+          [-22, -65],
+          [-2, -65],
+          [18, -62],
+          [36, -60],
+          [46, -80],
+          [54, -106],
+          [60, -128],
+        ],
+        [15, 18, 19, 19, 18, 16, 14, 13, 12],
+        16,
+      ),
+    ),
+    px('head', 'head', 5, {}, ...head(76, -144, 0.95, 4), tongue(119, -132, 4)),
     pc(
       'legs',
       'legFN',
       6,
-      ...leg([40, -60], [62, -40], [56, -12], 15),
-      ...leg([-40, -62], [-16, -40], [-24, -12], 16),
+      ...leg([36, -38], [62, -58], [70, -10], 11),
+      ...leg([-34, -38], [-60, -60], [-58, -10], 12),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [64, -140],
-      [82, -142],
+      [74, -150],
+      [90, -152],
     ],
     size: 20,
     iris: 'extra',
   },
-  head: [68, -134],
-  mouth: [110, -122],
-  center: [-10, -66],
+  head: [78, -144],
+  mouth: [120, -132],
+  center: [-6, -44],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a teal sail of five fin-rays along a monitor back',
+  hook: 'a teal ridge of keeled osteoderm plates from neck to tail on a low sprawling monitor',
   batch: 'P01',
-  k: 0.92,
-  dx: 6,
-  dy: -2,
+  k: 0.9,
+  dx: 0,
+  dy: -1,
 });
 
 const bogdragoon = form({
@@ -198,98 +224,84 @@ const bogdragoon = form({
       'legsF',
       'legFF',
       1,
-      ...leg([30, -84], [44, -50], [40, -14], 17),
-      ...leg([-60, -84], [-44, -50], [-52, -14], 18),
-    ),
-    px(
-      'sail',
-      'crest',
-      2,
-      { surface: 'gel', role: 'hook' },
-      ...sail(
-        [-72, -100],
-        [28, -116],
-        [
-          [-70, -140],
-          [-52, -170],
-          [-30, -190],
-          [-8, -196],
-          [12, -178],
-          [26, -150],
-        ],
-      ),
+      ...leg([22, -54], [50, -76], [56, -14], 15),
+      ...leg([-52, -54], [-78, -78], [-90, -14], 15),
     ),
     pc(
       'tail',
       'tail1',
-      3,
+      2,
       ...tail([
-        [-120, -10, 9],
-        [-124, -34, 12],
-        [-112, -60, 16],
-        [-90, -80, 21],
-        [-62, -92, 27],
+        [-126, -132, 5],
+        [-110, -142, 6],
+        [-98, -122, 8],
+        [-104, -92, 11],
+        [-116, -64, 14],
+        [-102, -36, 18],
+        [-72, -28, 22],
+        [-44, -48, 27],
       ]),
     ),
     px(
       'body',
       'body',
-      4,
+      3,
       {
-        belly: { fill: 'second', depth: 0.32 },
+        belly: { fill: 'second', depth: 0.3 },
         marking: { kind: 'spots', fill: 'second', n: 7, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] },
       },
-      el('base', -18, -94, 64, 38, -8),
-      pa(
-        'base',
-        tube([
-          [28, -108, 28],
-          [48, -132, 22],
-          [58, -150, 20],
-        ]),
-      ),
+      el('base', -6, -54, 62, 32, -3),
+      pa('base', tube([[34, -62, 26], [48, -96, 21], [56, -128, 19]])),
+      lw('M42 -82Q54 -90 60 -80', 0.6),
     ),
     px(
-      'frill',
-      'earN',
-      5,
-      { surface: 'gel', role: 'feature' },
-      pa(
-        'accent',
-        'M44 -126Q20 -146 26 -178Q30 -196 42 -204Q52 -186 58 -184Q64 -204 78 -206Q80 -190 86 -184Q100 -198 110 -190Q100 -172 96 -160Q88 -130 66 -122Z',
+      'ridge',
+      'crest',
+      4,
+      { surface: 'stone', role: 'hook' },
+      ...ridge(
+        [
+          [-72, -66],
+          [-50, -80],
+          [-28, -84],
+          [-6, -85],
+          [16, -82],
+          [34, -80],
+          [42, -102],
+          [48, -124],
+        ],
+        [18, 21, 23, 23, 22, 19, 16, 14],
+        19,
       ),
-      lw('M60 -150L34 -176', 0.8),
-      lw('M62 -152L50 -196', 0.8),
-      lw('M66 -152L76 -198', 0.8),
-      lw('M70 -150L102 -186', 0.8),
     ),
-    px('head', 'head', 6, {}, ...head(72, -150, 1.25, 8), tongue(124, -136, 0)),
+    px('frill', 'earN', 5, { surface: 'gel', role: 'feature' }, ...frill(68, -146)),
+    px('head', 'head', 6, {}, ...head(76, -150, 1.2, 10), tongue(132, -136, 0)),
     pc(
       'legs',
       'legFN',
       7,
-      ...leg([40, -86], [58, -52], [52, -12], 19),
-      ...leg([-46, -88], [-28, -50], [-36, -12], 20),
+      ...leg([34, -48], [66, -76], [74, -12], 17),
+      ...leg([-40, -48], [-70, -78], [-66, -12], 18),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [72, -160],
-      [94, -162],
+      [74, -158],
+      [96, -160],
     ],
     size: 23,
     iris: 'extra',
   },
-  head: [76, -152],
-  mouth: [124, -136],
-  center: [-18, -94],
+  head: [78, -150],
+  mouth: [132, -136],
+  center: [-10, -56],
   motion: motion('breathe', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a tall teal fin-ray sail on a heavy monitor drake with a deep jaw and a ribbed neck frill',
+  hook: 'a teal ridge of keeled osteoderm plates on a heavy monitor drake with a deep jaw and a ribbed neck frill',
   batch: 'P01',
-  k: 0.86,
-  dx: -4,
+  k: 0.85,
+  dx: -8,
 });
 
 export default {

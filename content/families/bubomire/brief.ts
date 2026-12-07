@@ -19,9 +19,9 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     poison:
-      'violet steam puffs and bubbles rising from bulbous glands; dark mud-cone warts with violet craters',
+      'billowing violet vapour clouds and a bubble rising from bulbous gland cones; dark mud-cone warts with violet craters',
   },
-  hook: 'two bulging glands behind the eyes venting tall violet plumes of poison steam',
+  hook: 'two parotoid glands raised like little mud volcanoes, venting billowing clouds of violet poison vapour',
   anchors: [
     'acid-olive warty hide with a pale cream belly and throat sac',
     'dark mud-cone warts with violet craters',

@@ -18,45 +18,55 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'bonfox';
-/** Rust fur, cream cheeks, ember-gold finger bones, charcoal-plum membranes. */
+/** Rust fur, cream cheeks and chest, ember-gold finger bones, charcoal-plum membranes. */
 const palette = { base: '#C2502F', second: '#F7DDBF', accent: '#FFB23E', extra: '#4A2633' };
 const fur = { surface: 'fur' } as const;
 const r = Math.round;
 type XY = [number, number];
 
 /**
- * A membrane wing: the arm from shoulder `s` over elbow `e` to wrist `w`, finger bones from the
- * wrist to each tip, the charcoal membrane between them with a scalloped trailing edge that runs
- * back to the flank at `back`, and a thumb claw at the wrist.
+ * A membrane wing: the arm from shoulder `s` over elbow `e` to wrist `w` runs inside the leading
+ * edge (the membrane stands `arm + 3` units proud of it), finger bones run from the wrist and stop
+ * just short of each tip, so every bone ends at the membrane edge, and the trailing edge scallops
+ * between the fingertips back to the flank at `back`. A thumb claw sits at the wrist. A far wing
+ * (`glow` false) draws its bones in the membrane colour, as seams.
  */
-function wing(
-  s: XY,
-  e: XY,
-  w: XY,
-  tips: XY[],
-  back: XY,
-  arm: number,
-  finger: number,
-  thumb: number,
-  glow = true,
-) {
+function wing(s: XY, e: XY, w: XY, tips: XY[], back: XY, arm: number, thumb: number, glow = true) {
   const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
+  const all = [...tips, back];
+  const c: XY = [all.reduce((a, p) => a + p[0], 0) / all.length, all.reduce((a, p) => a + p[1], 0) / all.length];
+  const out = (p: XY, by: number): XY => {
+    const dx = p[0] - c[0];
+    const dy = p[1] - c[1];
+    const l = Math.hypot(dx, dy) || 1;
+    return [p[0] + (dx / l) * by, p[1] + (dy / l) * by];
+  };
   const pull = (a: XY, b: XY, k: number): XY => {
     const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     return [m[0] + (w[0] - m[0]) * k, m[1] + (w[1] - m[1]) * k];
   };
   const first = tips[0] as XY;
-  let d = `M${P(s)}L${P(e)}L${P(w)}L${P(first)}`;
+  let d = `M${P(out(s, arm + 3))}L${P(out(e, arm + 3))}L${P(out(w, arm + 3))}L${P(first)}`;
   for (let i = 1; i < tips.length; i++)
-    d += `Q${P(pull(tips[i - 1] as XY, tips[i] as XY, 0.3))} ${P(tips[i] as XY)}`;
+    d += `Q${P(pull(tips[i - 1] as XY, tips[i] as XY, 0.32))} ${P(tips[i] as XY)}`;
   const last = tips[tips.length - 1] as XY;
   d += `Q${P(pull(last, back, 0.25))} ${P(back)}Z`;
+  const bone = glow ? 'accent' : 'extra';
+  const armFill = glow ? 'base' : 'extra';
+  const short = (t: XY): XY => {
+    const l = Math.hypot(t[0] - w[0], t[1] - w[1]);
+    const k = (l - 9) / l;
+    return [w[0] + (t[0] - w[0]) * k, w[1] + (t[1] - w[1]) * k];
+  };
   return [
     pa('extra', d),
-    ...tips.map((t) => sub(ca(glow ? 'accent' : 'extra', w[0], w[1], t[0], t[1], finger, finger), 0.45)),
-    ca(glow ? 'base' : 'extra', s[0], s[1], e[0], e[1], arm, arm * 0.85),
-    sub(ca(glow ? 'base' : 'extra', e[0], e[1], w[0], w[1], arm * 0.85, Math.max(5.3, arm * 0.7)), 0.45),
-    ...claws('second', [w], 13, thumb, 0.3),
+    ...tips.map((t) => {
+      const [x, y] = short(t);
+      return sub(ca(bone, w[0], w[1], r(x), r(y), 5.1, 5.1), 0.35);
+    }),
+    sub(ca(armFill, s[0], s[1], e[0], e[1], arm, arm * 0.85), 0.45),
+    sub(ca(armFill, e[0], e[1], w[0], w[1], arm * 0.85, Math.max(5.3, arm * 0.7)), 0.45),
+    ...claws('second', [out(w, arm)], 13, thumb, 0.3),
   ];
 }
 
@@ -75,32 +85,31 @@ const bonfox = form({
       1,
       { surface: 'matte' },
       ...wing(
-        [24, -118],
-        [14, -160],
-        [36, -200],
+        [22, -128],
+        [12, -166],
+        [32, -200],
         [
-          [16, -244],
-          [-40, -238],
-          [-62, -196],
+          [14, -240],
+          [-36, -236],
+          [-58, -200],
         ],
-        [-10, -130],
-        6.4,
-        5.3,
+        [-8, -138],
+        6.6,
         40,
         false,
       ),
     ),
-    pc('earF', 'earF', 2, lf('base', 48, -140, 36, -178, 22, 3)),
+    pc('earF', 'earF', 2, lf('base', 46, -150, 30, -190, 22, 3)),
     pc(
       'legs',
       'legBN',
       2,
-      ca('base', -40, -90, -78, -74, 10, 8),
+      ca('base', -44, -84, -84, -70, 10, 8),
       ...claws(
         'extra',
         [
-          [-80, -76],
-          [-80, -68],
+          [-86, -72],
+          [-86, -64],
         ],
         13,
         160,
@@ -112,62 +121,62 @@ const bonfox = form({
       'body',
       3,
       fur,
-      el('base', -4, -98, 50, 32, 8),
-      mk(el('second', 22, -90, 26, 18, 8)),
-      sub(tuft('base', [-46, -96], [-62, -96], 3, 22), 0.45),
-    ),
-    px(
-      'head',
-      'head',
-      4,
-      fur,
-      ci('base', 56, -118, 31),
-      ca('base', 70, -112, 100, -102, 15, 10),
-      sub(el('second', 72, -104, 18, 11, 12), 0.45),
-      sub(el('extra', 102, -104, 7, 6.5), 0.4),
-      ln('M98 -96Q90 -92 80 -94'),
-      sub(tuft('base', [36, -104], [24, -94], 3, 20), 0.45),
-    ),
-    pc(
-      'ear',
-      'earN',
-      5,
-      lf('base', 62, -140, 72, -182, 24, -2),
-      mk(lf('second', 63, -146, 71, -176, 13, -2)),
+      el('base', -2, -96, 56, 38, 8),
+      mk(el('second', 28, -88, 28, 22, 8)),
+      sub(tuft('base', [-50, -94], [-68, -94], 3, 24), 0.45),
     ),
     px(
       'wing',
       'wingN',
-      6,
+      4,
       { surface: 'matte', role: 'hook' },
       ...wing(
-        [6, -112],
-        [-22, -152],
-        [4, -196],
+        [0, -116],
+        [-28, -146],
+        [-8, -184],
         [
-          [-34, -242],
-          [-100, -214],
-          [-114, -154],
+          [-42, -228],
+          [-100, -204],
+          [-112, -150],
         ],
-        [-42, -108],
-        6.6,
-        5.3,
+        [-48, -104],
+        6.8,
         30,
       ),
     ),
+    px(
+      'chest',
+      'body',
+      5,
+      fur,
+      sub(tuft('second', [36, -118], [42, -78], 4, 34), 0.45),
+    ),
+    px(
+      'head',
+      'head',
+      6,
+      fur,
+      ci('base', 58, -124, 36),
+      ca('base', 76, -116, 112, -104, 17, 11),
+      sub(el('second', 80, -107, 22, 12, 12), 0.45),
+      sub(el('extra', 114, -106, 7.5, 7), 0.4),
+      ln('M108 -97Q98 -93 88 -95'),
+      sub(tuft('base', [30, -110], [16, -98], 3, 22), 0.45),
+    ),
+    pc('ear', 'earN', 7, lf('base', 66, -152, 78, -196, 26, -2), mk(lf('second', 67, -158, 77, -190, 14, -2))),
   ],
   eyes: {
     style: 'round',
     at: [
-      [58, -124],
-      [76, -122],
+      [60, -130],
+      [80, -128],
     ],
-    size: 22,
+    size: 24,
     iris: 'extra',
   },
-  head: [60, -118],
-  mouth: [96, -96],
-  center: [-4, -110],
+  head: [62, -124],
+  mouth: [104, -96],
+  center: [-2, -110],
   motion: motion('hover', 'swoop', 0.6, 0.05),
   anatomy: ['wings', 'jaws', 'floating', 'claws'],
   hook: 'charcoal wings raised in an upstroke, strutted with three glowing ember finger bones each',
@@ -188,32 +197,31 @@ const bonflare = form({
       1,
       { surface: 'matte' },
       ...wing(
-        [10, -134],
+        [12, -140],
         [2, -178],
-        [28, -212],
+        [22, -208],
         [
-          [4, -236],
-          [-50, -232],
-          [-80, -198],
+          [2, -244],
+          [-48, -238],
+          [-76, -204],
         ],
-        [-20, -140],
-        6.4,
-        5.3,
+        [-22, -146],
+        6.6,
         40,
         false,
       ),
     ),
-    pc('earF', 'earF', 2, lf('base', 54, -150, 44, -184, 20, 3)),
+    pc('earF', 'earF', 2, lf('base', 52, -160, 38, -198, 22, 3)),
     pc(
       'legs',
       'legBN',
       2,
-      ca('base', -58, -104, -98, -94, 11, 8),
+      ca('base', -62, -104, -100, -92, 11, 8),
       ...claws(
         'extra',
         [
-          [-100, -96],
-          [-100, -88],
+          [-102, -94],
+          [-102, -86],
         ],
         14,
         165,
@@ -225,70 +233,63 @@ const bonflare = form({
       'body',
       3,
       fur,
-      el('base', -16, -116, 64, 32, 4),
-      mk(el('second', 20, -104, 30, 16, 4)),
-      sub(tuft('base', [-70, -116], [-90, -118], 3, 24), 0.45),
-    ),
-    px(
-      'mane',
-      'crest',
-      4,
-      { surface: 'fur', role: 'feature' },
-      sub(tuft('base', [30, -120], [-6, -166], 5, 56), 0.5),
-      sub(tuft('accent', [34, -124], [6, -158], 4, 42), 0.45),
-      sub(tuft('accent', [38, -110], [28, -80], 3, 30), 0.45),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      ci('base', 58, -132, 30),
-      ca('base', 72, -126, 106, -114, 16, 10),
-      sub(el('second', 76, -117, 20, 11, 12), 0.45),
-      sub(el('extra', 108, -116, 7, 6.5), 0.4),
-      ln('M104 -108Q94 -104 84 -106'),
-    ),
-    pc(
-      'ear',
-      'earN',
-      6,
-      lf('base', 64, -154, 72, -194, 24, -2),
-      mk(lf('second', 65, -160, 71, -188, 13, -2)),
+      el('base', -14, -118, 70, 38, 4),
+      mk(el('second', 22, -106, 32, 18, 4)),
+      sub(tuft('base', [-76, -118], [-96, -120], 3, 24), 0.45),
     ),
     px(
       'wing',
       'wingN',
-      7,
+      4,
       { surface: 'matte', role: 'hook' },
       ...wing(
-        [-2, -124],
-        [-40, -150],
-        [-62, -180],
+        [-6, -128],
+        [-40, -144],
+        [-62, -168],
         [
-          [-112, -204],
-          [-114, -146],
-          [-96, -100],
+          [-112, -198],
+          [-116, -142],
+          [-94, -100],
         ],
-        [-52, -108],
-        6.8,
-        5.4,
+        [-52, -106],
+        7,
         150,
       ),
     ),
+    px(
+      'mane',
+      'crest',
+      5,
+      { surface: 'fur', role: 'feature' },
+      sub(tuft('base', [32, -126], [-6, -174], 5, 58), 0.5),
+      sub(tuft('accent', [36, -130], [8, -166], 4, 44), 0.45),
+      sub(tuft('accent', [42, -112], [36, -76], 4, 40), 0.45),
+    ),
+    px(
+      'head',
+      'head',
+      6,
+      fur,
+      ci('base', 62, -136, 34),
+      ca('base', 78, -128, 112, -116, 17, 11),
+      sub(el('second', 82, -119, 22, 12, 12), 0.45),
+      sub(el('extra', 114, -118, 7.5, 7), 0.4),
+      ln('M108 -109Q98 -105 88 -107'),
+    ),
+    pc('ear', 'earN', 7, lf('base', 68, -162, 78, -204, 26, -2), mk(lf('second', 69, -168, 77, -198, 14, -2))),
   ],
   eyes: {
     style: 'round',
     at: [
-      [58, -140],
-      [78, -138],
+      [64, -144],
+      [84, -142],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
-  head: [62, -132],
-  mouth: [100, -108],
-  center: [-16, -120],
+  head: [66, -136],
+  mouth: [104, -108],
+  center: [-14, -124],
   motion: motion('hover', 'swoop', 0.45, 0.04),
   anatomy: ['wings', 'jaws', 'floating', 'claws'],
   hook: 'charcoal wings spread wide in a glide, strutted with glowing ember finger bones, under a flame-coloured mane',

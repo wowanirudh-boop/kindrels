@@ -178,7 +178,7 @@ const bubomire = form({
   center: [-12, -70],
   motion: motion('breathe', 'pounce', 0.4, 0.035),
   anatomy: ['legs', 'jaws'],
-  hook: 'two bulging glands behind the eyes venting tall violet plumes of poison steam',
+  hook: 'two parotoid glands raised like little mud volcanoes, venting billowing clouds of violet poison vapour',
   k: 0.94,
   dx: 2,
   batch: 'P01',

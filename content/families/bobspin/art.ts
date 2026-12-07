@@ -80,12 +80,12 @@ const bobspin = form({
       'legsF',
       'legBF',
       1,
-      ...paddle([-40, -42], [-100, -26], 24, false),
+      ...paddle([-44, -50], [-108, -74], 24, false),
       ...fore(
         [
-          [50, -54],
-          [76, -66],
-          [100, -40],
+          [50, -48],
+          [80, -44],
+          [102, -18],
         ],
         5.5,
       ),
@@ -111,8 +111,8 @@ const bobspin = form({
       'paddles',
       'legBN',
       4,
-      ...paddle([-20, -38], [-84, -22], 30),
-      ...paddle([18, -36], [-22, -20], 26),
+      ...paddle([-30, -38], [-106, -36], 30),
+      ...paddle([16, -34], [-30, -14], 26),
     ),
     px(
       'head',
@@ -130,9 +130,9 @@ const bobspin = form({
       6,
       ...fore(
         [
-          [62, -46],
-          [92, -58],
-          [116, -30],
+          [62, -42],
+          [94, -38],
+          [118, -12],
         ],
         6,
       ),
@@ -150,7 +150,7 @@ const bobspin = form({
   mouth: [110, -60],
   center: [-14, -92],
   dx: -10,
-  dy: 8,
+  dy: 2,
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a glossy domed whirligig with split eyes above and below a ridge, on fringed gold paddles',
@@ -161,13 +161,13 @@ const bobspin = form({
  * at the top, with two thrown drops.
  */
 const whirl = () => [
-  el('accent', -10, -9, 112, 9),
+  el('accent', -6, -8, 98, 8),
   pa(
     'accent',
     'M-40 -24C-82 -24 -110 -60 -105 -112C-101 -150 -77 -176 -48 -176C-30 -176 -18 -160 -21 -142C-25 -126 -40 -122 -48 -132C-40 -134 -35 -142 -38 -150C-43 -160 -60 -158 -74 -144C-91 -124 -91 -80 -74 -56C-64 -42 -50 -36 -35 -36Z',
   ),
-  sub(ci('accent', -96, -186, 6.5), 0.4),
-  sub(ci('accent', -112, -160, 5.5), 0.4),
+  sub(ci('accent', -88, -186, 6.5), 0.4),
+  sub(ci('accent', -106, -162, 5.5), 0.4),
   lw('M-88 -116Q-88 -146 -64 -160', 0.6),
   lw('M-94 -80Q-98 -60 -78 -44', 0.6),
 ];
@@ -186,12 +186,12 @@ const bobwhirl = form({
       'legsF',
       'legBF',
       1,
-      ...paddle([-30, -36], [-98, -22], 26, false),
+      ...paddle([-34, -44], [-102, -66], 26, false),
       ...fore(
         [
-          [56, -48],
-          [82, -58],
-          [104, -34],
+          [56, -44],
+          [84, -40],
+          [104, -16],
         ],
         5.5,
       ),
@@ -217,8 +217,8 @@ const bobwhirl = form({
       'paddles',
       'legBN',
       4,
-      ...paddle([-12, -32], [-88, -16], 34),
-      ...paddle([24, -30], [-20, -14], 28),
+      ...paddle([-20, -34], [-104, -30], 34),
+      ...paddle([24, -30], [-26, -12], 28),
     ),
     px(
       'head',
@@ -236,9 +236,9 @@ const bobwhirl = form({
       6,
       ...fore(
         [
-          [66, -42],
-          [96, -52],
-          [120, -26],
+          [64, -40],
+          [94, -36],
+          [114, -14],
         ],
         6,
       ),
@@ -255,8 +255,8 @@ const bobwhirl = form({
   head: [92, -76],
   mouth: [114, -54],
   center: [-6, -80],
-  dx: -8,
-  dy: 6,
+  dx: -6,
+  dy: -1,
   motion: motion('bob', 'pounce', 0.5, 0.035),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a streamlined glossy whirligig with split eyes, spinning up a curling whirl of water behind it',

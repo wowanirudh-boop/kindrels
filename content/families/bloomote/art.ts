@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { form, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'bloomote';
 /** Lilac bell, deep-violet oral arms, glowing pink ring, pale rim and tentacles. */
@@ -51,17 +51,30 @@ function frill(x0: number, y0: number, x1: number, y1: number, w: number, n: num
 /** A fine tentacle: a wavy tube through the given points. */
 const tentacle = (pts: XYR[]) => pa('base', tube(pts));
 
-/** The four-leaf ring seen at a slant: four glowing petals around (cx, cy). */
-const ring = (cx: number, cy: number, rx: number, ry: number, w: number) => [
-  ...[
-    [1, 0],
-    [0, 1],
-    [-1, 0],
-    [0, -1],
-  ].map(([a = 0, b = 0]) =>
-    mk(lf('accent', r(cx + a * rx * 0.2), r(cy + b * ry * 0.2), r(cx + a * rx), r(cy + b * ry), w, 0)),
-  ),
-  mk(el('extra', cx, cy, w * 0.4, w * 0.3)),
+/**
+ * A gonad crescent seen through the bell: a horseshoe ring of radius `R` and band width `t`,
+ * its gap facing `open` degrees (0 = right, 90 = down), squashed to `sq` in height by the slant.
+ */
+function crescent(cx: number, cy: number, R: number, t: number, open: number, sq = 0.8) {
+  const out: number[] = [];
+  const inner: number[] = [];
+  const a0 = ((open + 50) * Math.PI) / 180;
+  const a1 = ((open + 310) * Math.PI) / 180;
+  for (let i = 0; i <= 10; i++) {
+    const a = a0 + ((a1 - a0) * i) / 10;
+    out.push(r(cx + Math.cos(a) * R), r(cy + Math.sin(a) * R * sq));
+    inner.unshift(r(cy + Math.sin(a) * (R - t) * sq));
+    inner.unshift(r(cx + Math.cos(a) * (R - t)));
+  }
+  return mk(po('accent', ...out, ...inner));
+}
+
+/** The four gonad crescents in a ring around the bell centre, seen at a slant. */
+const gonads = (cx: number, cy: number, rx: number, ry: number, R: number, t: number) => [
+  crescent(cx, cy - ry, R * 0.8, t * 0.9, 270, 0.7),
+  crescent(cx - rx, cy, R, t, 180),
+  crescent(cx + rx, cy, R, t, 0),
+  crescent(cx, cy + ry, R * 1.1, t, 90),
 ];
 
 /** Six wavy tentacles hanging from the rim, each through three or four points. */
@@ -132,7 +145,7 @@ const bloomote = form({
       3,
       { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.14 } },
       pa('base', bell(-104, 104, -112, -210, 9, 14)),
-      ...ring(-2, -168, 56, 20, 26),
+      ...gonads(-2, -170, 46, 16, 19, 12),
       lw('M-56 -160Q-74 -142 -86 -118', 0.6),
       lw('M-30 -154Q-40 -136 -44 -116', 0.6),
       lw('M62 -158Q78 -140 88 -118', 0.6),
@@ -154,7 +167,7 @@ const bloomote = form({
   center: [0, -150],
   motion: motion('hover', 'swoop', 0.4, 0.05),
   anatomy: ['floating', 'noLegs', 'tentacles'],
-  hook: 'a glowing pink four-leaf ring on a broad scalloped lilac bell',
+  hook: 'four glowing rose crescents in a ring seen through a broad scalloped lilac bell',
 });
 
 const bloomjelly = form({
@@ -173,28 +186,28 @@ const bloomjelly = form({
       { surface: 'gel' },
       ...fringe([
         [
-          [-42, -150, 6],
-          [-66, -128, 5.5],
-          [-80, -96, 5.5],
-          [-106, -76, 5],
+          [-54, -148, 6],
+          [-74, -118, 5.5],
+          [-84, -84, 5.5],
+          [-112, -56, 5],
         ],
         [
-          [-22, -142, 6],
-          [-46, -108, 5.5],
-          [-56, -72, 5.5],
-          [-84, -48, 5],
+          [-34, -142, 6],
+          [-52, -108, 5.5],
+          [-60, -76, 5.5],
+          [-84, -44, 5],
         ],
         [
-          [94, -144, 6],
-          [80, -108, 5.5],
-          [70, -76, 5.5],
-          [44, -52, 5],
+          [78, -142, 6],
+          [70, -106, 5.5],
+          [74, -74, 5.5],
+          [60, -40, 5],
         ],
         [
-          [112, -150, 6],
-          [104, -112, 5.5],
-          [100, -80, 5.5],
-          [80, -54, 5],
+          [96, -148, 6],
+          [96, -112, 5.5],
+          [102, -80, 5.5],
+          [92, -50, 5],
         ],
       ]),
     ),
@@ -203,42 +216,45 @@ const bloomjelly = form({
       'tail1',
       2,
       { surface: 'glossy' },
-      pa('second', frill(6, -144, -96, -18, 34, 7, -14)),
-      pa('second', frill(58, -144, 10, -28, 28, 6, -12)),
-      sub(pa('second', frill(30, -144, -46, -4, 34, 7, 14)), 0.5),
-      lw('M2 -130Q-36 -90 -78 -36', 0.6),
-      lw('M28 -130Q-4 -80 -34 -22', 0.6),
-      lw('M56 -130Q40 -90 18 -46', 0.6),
+      pa('second', frill(-16, -146, -110, -24, 36, 9, -16)),
+      pa('second', frill(62, -146, 34, -40, 26, 6, -8)),
+      pa('second', frill(40, -146, -14, -20, 32, 8, -12)),
+      sub(pa('second', frill(12, -146, -62, -16, 38, 9, 14)), 0.5),
+      lw('M-20 -132Q-60 -86 -96 -34', 0.6),
+      lw('M10 -132Q-20 -80 -54 -22', 0.6),
+      lw('M38 -132Q20 -80 -6 -30', 0.6),
+      lw('M60 -132Q54 -96 40 -56', 0.6),
     ),
     px(
       'bell',
       'body',
       3,
-      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.12 } },
-      pa('base', bell(-54, 124, -144, -238, 9, 14)),
-      ...ring(32, -200, 54, 20, 26),
-      lw('M-22 -192Q-38 -172 -44 -150', 0.6),
-      lw('M2 -186Q-6 -168 -8 -148', 0.6),
-      lw('M90 -190Q104 -170 112 -150', 0.6),
-      lw('M-36 -212Q-48 -196 -52 -176', 0.5),
+      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.1 } },
+      pa('base', bell(-64, 104, -146, -244, 10, 14)),
+      mk(pa('extra', 'M-38 -150C-40 -200 82 -200 80 -150Z')),
+      ...gonads(20, -212, 42, 14, 17, 11),
+      lw('M-36 -196Q-52 -176 -56 -152', 0.6),
+      lw('M-10 -202Q-26 -186 -34 -170', 0.5),
+      lw('M76 -202Q92 -180 96 -152', 0.6),
+      lw('M50 -204Q62 -190 68 -176', 0.5),
     ),
-    pc('face', 'head', 4, ln('M50 -156Q56 -151 62 -156')),
+    pc('face', 'head', 4, ln('M30 -156Q36 -151 42 -156')),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [36, -170],
-      [74, -170],
+      [16, -170],
+      [54, -170],
     ],
     size: 22,
     iris: 'second',
   },
-  head: [56, -172],
-  mouth: [56, -154],
-  center: [30, -190],
+  head: [36, -170],
+  mouth: [36, -154],
+  center: [20, -190],
   motion: motion('hover', 'swoop', 0.3, 0.05),
   anatomy: ['floating', 'noLegs', 'tentacles'],
-  hook: 'a lilac bell crowned by a glowing four-leaf ring, trailing long frilled curtains as it drifts',
+  hook: 'a tall lilac dome with an inner bell and a ring of glowing rose crescents, trailing long ruffled curtains',
 });
 
 export default {
