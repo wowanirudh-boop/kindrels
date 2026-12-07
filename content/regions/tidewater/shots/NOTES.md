@@ -28,3 +28,6 @@ Layout choices:
 - **Habitat zones are rectangles over the patches**, ordered so no zone shadows another.
 - **Interiors are not separate areas** for the boatwright and the travel desk (open counters),
   to keep the slice small; houses are solid blocks with roofs on the overhead layer.
+
+The slice's notes above describe the six areas of track T21. Track R1 completed the region (24
+areas); see `../NOTES.md` for the whole region, and `<area>.png` / `<area>-map.png` here for each.

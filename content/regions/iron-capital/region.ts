@@ -1,0 +1,99 @@
+/**
+ * The Iron Capital (world-regions draft §9; track R7): the Dominion's industrial capital, the
+ * second advanced region (`ADVANCED_REGION_IDS`, order 2). Signature landscape: the geothermal
+ * field that powers the forges (hot), so the hot climate holds the most tiles: the Foundry Ward,
+ * the two geothermal routes, and the Citadel arena and the metro, which sit on the same heat.
+ *
+ * Climate map: geothermal field (hot) / northern mountains (cold) / farm plains / quarry desert
+ * (arid) / port coast / logging forest. Seven halls, one building each (owner answer M4a).
+ *
+ * Plain data, not a registry pack (as Tidewater's): a pack would need the travel items'
+ * definitions, which belong to the items track. The game and the tests read this module.
+ */
+import type { AreaId, HallId, ItemId } from '../../../src/contracts/ids';
+import type { RegionDef } from '../../../src/contracts/world';
+
+const area = (id: string) => id as AreaId;
+const item = (id: string) => id as ItemId;
+
+/** The region's areas, in the order a first walk meets them. */
+export const IRON_CAPITAL_AREAS = [
+  'foundry-ward',
+  'smelter-road',
+  'slagfield',
+  'depot-row',
+  'frostline-pass',
+  'old-quarter',
+  'citadel-arena',
+  'harvest-lane',
+  'grainhold',
+  'quarry-track',
+  'quarrytown',
+  'canal-ward',
+  'tideway-cut',
+  'portwatch',
+  'sawmill-trail',
+  'timberfall',
+  'deep-mines',
+  'metro-concourse',
+  'bunker-complex',
+  'foundry-hall',
+  'old-quarter-hall',
+  'canal-hall',
+  'grainhold-hall',
+  'quarry-hall',
+  'portwatch-hall',
+  'timberfall-hall',
+] as const;
+
+/**
+ * The seven hall buildings in story order (the sketch's order: metal, electric, poison,
+ * fighting, dark tactical, doubles, fire endurance), with the town each stands in. The hall
+ * ids are working ids for track T24 to replace with its hall definitions.
+ */
+export const IRON_CAPITAL_HALLS = [
+  { hallId: 'iron-capital-metal', area: 'quarry-hall', town: 'quarrytown', theme: 'metal' },
+  { hallId: 'iron-capital-electric', area: 'portwatch-hall', town: 'portwatch', theme: 'electric' },
+  { hallId: 'iron-capital-poison', area: 'timberfall-hall', town: 'timberfall', theme: 'poison' },
+  { hallId: 'iron-capital-fighting', area: 'grainhold-hall', town: 'grainhold', theme: 'fighting' },
+  { hallId: 'iron-capital-dark', area: 'old-quarter-hall', town: 'old-quarter', theme: 'dark tactical' },
+  { hallId: 'iron-capital-doubles', area: 'canal-hall', town: 'canal-ward', theme: 'doubles' },
+  { hallId: 'iron-capital-fire', area: 'foundry-hall', town: 'foundry-ward', theme: 'fire endurance' },
+] as const;
+
+export const IRON_CAPITAL_REGION: RegionDef = {
+  id: 'iron-capital',
+  tier: 'advanced',
+  order: 2,
+  name: 'Iron Capital',
+  signature: 'hot',
+  climateMap: {
+    hot: [
+      area('foundry-ward'),
+      area('smelter-road'),
+      area('slagfield'),
+      area('citadel-arena'),
+      area('metro-concourse'),
+    ],
+    cold: [area('depot-row'), area('frostline-pass'), area('bunker-complex')],
+    plains: [area('old-quarter'), area('harvest-lane'), area('grainhold')],
+    arid: [area('quarry-track'), area('quarrytown'), area('deep-mines')],
+    coast: [area('canal-ward'), area('tideway-cut'), area('portwatch')],
+    forest: [area('sawmill-trail'), area('timberfall')],
+  },
+  /** The region gate's town: the flood fill for reachability starts at its spawn. */
+  hubArea: area('foundry-ward'),
+  venueArea: area('citadel-arena'),
+  /**
+   * Empty until the hall track defines the halls, as in the other regions: the registry checks
+   * these ids against hall definitions. The working ids stay in `IRON_CAPITAL_HALLS`.
+   */
+  hallIds: [] as HallId[],
+  travelItems: [
+    { capability: 'water', itemId: item('reed-skiff') },
+    { capability: 'climb', itemId: item('grapple-line') },
+    { capability: 'light', itemId: item('glow-lantern') },
+    { capability: 'sand', itemId: item('dune-treads') },
+    { capability: 'dig', itemId: item('survey-pick') },
+  ],
+};
