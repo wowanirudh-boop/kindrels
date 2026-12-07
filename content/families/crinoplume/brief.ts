@@ -3,33 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('crinoplume'),
-  version: 2,
+  version: 3,
   concept:
-    'A living sea lily out of the fossil cliffs: it stands on a stalk of stacked star-shaped stone plates, a night-indigo cup with big eyes at the top, and a crown of feathery, branching arms spread like a star chart, each pale-fringed and tipped with a pale star; it sways in the estuary pools and combs the current for food.',
+    'A free-swimming feather star out of the fossil-cliff pools: no stalk and no roots, just a plated periwinkle cup with a big pale face on its front and a crown of long feathery arms that it sweeps in slow strokes to row through the water, the upper arms lifting while the lower pair pull down and back; each arm fades to star-stone pale at the tip and ends in a pale gold star',
   inspiration: [
-    'crinoids (sea lilies): a jointed stalk whose segments are star-shaped (the fossil "star stones" found in cliffs), a cup-shaped calyx and feathery branching arms',
+    'feather stars, the unstalked crinoids that let go of the sea floor and swim by raising and lowering their feathery arms in turn; a cup-shaped calyx of plates',
+    'the fossil "star stones" of crinoid plates found in cliffs: one pale star-shaped plate on the cup',
     'star charts and constellations: rays from a centre, dots of pale light on night blue',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['tidal estuary pools below the fossil cliffs', 'flooded primordial caverns'],
   plan: 'plant',
   motion:
-    'sway idle from the holdfast, the feathery arms opening and closing; strike attack (it lashes the foe with its arms)',
+    'swim idle, the feathery arms rising and falling in alternate strokes as it bobs off the ground; strike attack (it lashes the foe with its arms)',
   typeLogic:
-    'Astra: a creature older than the continents that keeps the shape of the heavens: its stalk is a stack of star-shaped plates, its arms spread like the rays of a star chart, and pale star dots cluster on its night-indigo cup and arm tips.',
-  palette: { base: '#36317A', second: '#E4DDF4', accent: '#F3E2A0', extra: '#5C7FB8' },
+    'Astra: a creature older than the continents that keeps the shape of the heavens: its arms spread from the cup like the rays of a star chart, a pale star-shaped plate sits on its cup, and pale star dots cap its arm tips and freckle its periwinkle body.',
+  palette: { base: '#5F59C2', second: '#E4DDF4', accent: '#F3E2A0', extra: '#2E2A72' },
   typeCueSlot: 'accent',
   shapeCues: {
     astra:
-      'five-pointed star plates stacked up the stalk, arms radiating from a centre like a star chart, pale dot clusters on deep indigo',
+      'a five-pointed star plate on the cup, arms radiating from the rim like a star chart, pale star dots on the arm tips and body',
   },
-  hook: 'a stalk of stacked pale star-shaped stone plates under a crown of feathery, star-tipped arms',
+  hook: 'a free-swimming feather star mid-stroke: pale-tipped feathery arms sweeping round a plated cup with a big face',
   anchors: [
-    'a night-indigo cup (calyx) with a pale face and a dusk-blue rim',
-    'four feathery arms with pale pinnule fringes, the outer two forked',
-    'a spreading indigo holdfast of root-like cirri',
+    'a periwinkle cup (calyx) with dark navy plates, a pale star plate and a big pale face on its front',
+    'five long feathery arms with comb-like pinnules, turning pale for their last third and capped with pale gold stars',
+    'no stalk, holdfast or roots: it floats clear of the ground mid-swim',
   ],
-  eyes: 'round, two, large with dusk-blue irises, on a pale face patch on the front of the cup; a small mouth seam below',
+  eyes: 'round, two, large with navy irises, on a big pale face patch on the front of the cup; a small mouth seam below',
   stages: [
     {
       formId: formId('crinoplume'),
@@ -39,17 +40,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra'],
       change:
-        'single form: upright on its star-plate stalk and holdfast, the feathery arms raised in a fan above the cup',
-      anatomy: ['roots', 'tentacles'],
+        'single form: swimming free with no stalk, the face forward on the cup, upper arms lifted and curling back, lower arms pulled down and back in the power stroke',
+      anatomy: ['shell', 'tentacles', 'floating'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other plant-plan forms (stalked flowers, sundews, kelp); the stack of star-shaped plates and the night-indigo palette are the read.',
-    'Archetypes avoided: a fossil sea lily whose face sits in a ring of short petal tentacles (here the arms are long, feathery and raised in a fan above the cup, never ringing the face); a spiral-shelled fossil cephalopod; a palm tree.',
+    'Roster: other tentacled forms (octopus, jellyfish and squid shapes); the comb-fringed feathery arms with pale tips and the plated cup with a star plate are the read, never smooth suckered tentacles.',
+    'Archetypes avoided: the stalked fossil sea lily (no stalk, no holdfast, no root cirri, and the face is large on the cup, never sunk in a stalk or ringed by short petal tentacles); a spiral-shelled fossil cephalopod; a feather duster.',
     'No spiral anywhere. The star dots are markings and arm tips, never a badge.',
   ],
   nameNotes:
     'Ammonite + orbit; the ammonite half no longer fits the sea-lily design (proposed replacements in the report; not renamed).',
   alternates: ['Crinova', 'Lilystar', 'Stellalily'],
-  lore: 'The star stones that wash out of the fossil cliffs after storms are the stalk plates of old Crinoplume; the living ones still stand in the pools below.',
+  lore: 'The star stones that wash out of the fossil cliffs after storms are the cup plates of old Crinoplume; the living ones let go of the rocks long ago and row through the pools below.',
 };

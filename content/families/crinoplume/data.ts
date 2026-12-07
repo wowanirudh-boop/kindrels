@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/crinoplume/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Crinoplume',
         types: ['astra'],
         base: {
-          hp: 60,
-          atk: 64,
-          def: 110,
-          spa: 116,
-          spd: 76,
-          spe: 63,
+          hp: 66,
+          atk: 58,
+          def: 103,
+          spa: 117,
+          spd: 79,
+          spe: 66,
         },
         anatomy: ['shell', 'tentacles', 'floating'],
         captureResistance: 55,
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   crinoplume:
-    'A living sea lily out of the fossil cliffs: it stands on a stalk of stacked star-shaped stone plates, a night-indigo cup with big eyes at the top, and a crown of feathery, branching arms spread like a star chart, each pale-fringed and tipped with a pale star; it sways in the estuary pools and combs the current for food.',
+    'A free-swimming feather star out of the fossil-cliff pools: no stalk and no roots, just a plated periwinkle cup with a big pale face on its front and a crown of long feathery arms that it sweeps in slow strokes to row through the water, the upper arms lifting while the lower pair pull down and back; each arm fades to star-stone pale at the tip and ends in a pale gold star.',
 };

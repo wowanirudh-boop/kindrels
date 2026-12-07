@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sablepinch/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sablepinch:
-    'A bunker pseudoscorpion: a flat gunmetal teardrop body with no tail, eight short legs and two very long pincer arms held out in front; grown, it plates its rim with riveted shell and raises both pincers wide in a guard.',
+    'A bunker pseudoscorpion: a flat gunmetal teardrop body with no tail, a big head-thorax with large eyes, eight short legs and two very long pincer arms held out in front; grown, it bears a domed pale-steel riveted shell with crimson plates and raises both pincers wide in a guard.',
   sabletrap:
-    'Big and plated: riveted rim plates scallop the body edge, and both pincers are raised high and opened wide in a guard (posture change). Bunker guards learned that two crimson points in the dark mean a Sabletrap with its pincers open; they walk the long way round.',
+    'Big and shelled: a domed pale-steel riveted shell grows over the abdomen with crimson plates along its crest, and both pincers are raised high and opened wide in a guard (posture change, new feature). Bunker guards learned that two crimson points in the dark mean a Sabletrap with its pincers open; they walk the long way round.',
 };

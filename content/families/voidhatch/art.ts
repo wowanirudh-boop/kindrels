@@ -3,8 +3,8 @@ import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
 import { ci, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'voidhatch';
-/** Dusty rust-umber body, sand bands, egg sac and spiderlings, amber fangs, burrow-dark extra. */
-const palette = { base: '#7E4A30', second: '#DCC08F', accent: '#F0A830', extra: '#2E1E16' };
+/** Mid-grey charcoal body, cream banding, egg sac and spiderlings, warm sand fangs, burrow-dark extra. */
+const palette = { base: '#686460', second: '#EEE4CA', accent: '#D6A464', extra: '#262422' };
 const r1 = (v: number) => Math.round(v);
 
 /** Round bumps (riding spiderlings) as one path. */
@@ -19,10 +19,10 @@ const dots = (fill: 'second' | 'base', pts: XY[], r: number): Prim =>
       .join(''),
   );
 
-/** The wolf spider's back: a sand stripe down the carapace (one marking per piece). */
+/** The wolf spider's back: a cream stripe down the carapace (one marking per piece). */
 const STRIPE = { kind: 'stripes', fill: 'second', n: 1, size: 0.3, angle: 0 } as const;
-/** Abdomen: sand chevrons. */
-const CHEV = { kind: 'stripes', fill: 'second', n: 2, size: 0.16, angle: 70 } as const;
+/** Abdomen: cream chevron banding. */
+const CHEV = { kind: 'stripes', fill: 'second', n: 3, size: 0.14, angle: 70 } as const;
 
 /** The egg sac: a round pale silk ball held at the spinnerets, with seams of silk. */
 function eggSac(x: number, y: number, r: number): Prim[] {
@@ -69,7 +69,13 @@ const voidhatch = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...fan([22, -58], 18, [10, -36, 96, 36], [-18, -52, -128, -162], 50, 6)),
     px('sac', 'tail2', 2, { role: 'hook', surface: 'matte' }, ...eggSac(-74, -104, 38)),
-    px('abdomen', 'tail1', 3, { marking: CHEV }, el('base', -30, -72, 42, 31, -26)),
+    px(
+      'abdomen',
+      'tail1',
+      3,
+      { marking: CHEV, belly: { fill: 'accent', depth: 0.3 } },
+      el('base', -30, -72, 42, 31, -26),
+    ),
     px(
       'body',
       'body',
@@ -93,7 +99,7 @@ const voidhatch = form({
   center: [-10, -62],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a low, wide-legged rust-umber wolf spider holding a round pale egg sac up at its spinnerets',
+  hook: 'a low, wide-legged mid-grey wolf spider holding a round pale egg sac up at its spinnerets',
 });
 
 /**
@@ -112,7 +118,7 @@ function shell(x: number, y: number, rx: number, ry: number, tilt: number): Prim
     const [px0, py0] = P(deg, 0.8);
     const a = tilt + deg - 90 + i * 4;
     const ar = (a * Math.PI) / 180;
-    // A dark plate edge, then the rust plate face lifted towards the body centre over it.
+    // A dark plate edge, then the grey plate face lifted towards the body centre over it.
     return [
       sub(el('extra', px0, py0, 27, 19, a), 0.45),
       sub(el('base', r1(px0 + Math.sin(ar) * 6), r1(py0 - Math.cos(ar) * 6), 25, 16, a), 0.45),
@@ -188,7 +194,13 @@ const voidcradle = form({
         6,
       ),
     ),
-    px('abdomen', 'tail1', 2, { marking: CHEV }, el('base', -44, -88, 58, 44, -14)),
+    px(
+      'abdomen',
+      'tail1',
+      2,
+      { marking: CHEV, belly: { fill: 'accent', depth: 0.3 } },
+      el('base', -44, -88, 58, 44, -14),
+    ),
     pc('shell', 'tail1', 2, ...shell(-44, -88, 58, 44, -14)),
     px(
       'brood',
@@ -269,10 +281,10 @@ const voidcradle = form({
   center: [-14, -96],
   motion: motion('breathe', 'pounce', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a rearing rust-umber wolf spider at its burrow rim, its back heaped with pale riding spiderlings',
+  hook: 'a rearing mid-grey wolf spider at its burrow rim, its back heaped with pale riding spiderlings',
 });
 
 export default {
-  provenance: provenance('content/families/voidhatch/brief.ts', 'T23c', 2),
+  provenance: provenance('content/families/voidhatch/brief.ts', 'T23c', 3),
   arts: [voidhatch, voidcradle],
 } satisfies FormArtModule;

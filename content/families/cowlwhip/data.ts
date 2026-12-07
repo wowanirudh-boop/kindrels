@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cowlwhip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cowlwhip:
-    'A whip scorpion of the mangrove pools: a low, flat, segmented body under a hood-like carapace with a pale crescent, big spiny palps raised before the face, long feeler legs and a thin whip tail.',
+    'A mahogany whip scorpion of the mangrove pools: a big hooded head-thorax with large eyes and a pale crescent, big spiny palps, six walking legs, two thin feelers reaching forward and one clean whip tail.',
   cowlfang:
-    'Rears up on its hind legs in the spray-threat pose: palps flung up and open wide, a front leg lifted, the whip arched high behind (posture change). Barge children say a Cowlwhip under the pier counts every footstep with its feelers; by the hundredth it knows you, and the air smells of vinegar.',
+    'Rears up on its hind legs in the spray-threat pose: palps flung up and open wide with bigger spines, the whip arched high over the back, an ivory sour mist bursting from the whip base (posture change, new feature). Barge children say a Cowlwhip under the pier counts every footstep with its feelers; by the hundredth it knows you, and the air smells of vinegar.',
 };
