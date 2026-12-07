@@ -1,9 +1,9 @@
 /**
- * The review packet for pilot A in style v2: one HTML page (inline SVG, plus the two comparison PNGs
- * beside it) and PNG sheets. v1 cards come from the frozen v1-forms.json snapshot.
+ * The review packet for pilot A in style v3: one HTML page (inline SVG, plus the two comparison PNGs
+ * beside it) and PNG sheets. v2 cards come from the frozen v2-forms.json snapshot.
  */
 
-import v1Forms from '../../planning/art-review/pilot-a-v2/v1-forms.json';
+import v2Forms from '../../planning/art-review/pilot-a-v3/v2-forms.json';
 import type { FormArt } from '../../src/contracts/art';
 import {
   deltaE,
@@ -108,7 +108,7 @@ function familySection(fam: Family, es: Entry[]): string {
       } · ${esc(e.change)}</span><br><span class="note">hook: ${esc(e.art.hook)}</span></div>
   <div class="views"><div class="cell">${icon(e.art, 48)}48</div><div class="cell">${icon(e.art, 64)}64</div>
   <div class="cell">${icon(e.art, 160)}card</div><div class="cell">${rig(e.art)}battle</div>
-  <div class="cell" style="opacity:.92">${v1Card(e.art.formId)}v1 card</div></div></div>`,
+  <div class="cell" style="opacity:.92">${v2Card(e.art.formId)}v2 card</div></div></div>`,
     )
     .join('');
   return `<div class="fam" id="${fam.id}"><h3>${esc(
@@ -125,9 +125,9 @@ function familySection(fam: Family, es: Entry[]): string {
   <div class="note"><b>Look-alike watch:</b> ${b.lookAlikeWatch.map(esc).join(' ')}</div></div>`;
 }
 
-const V1 = v1Forms as Record<string, { card: string }>;
-/** The v1 card of a form (frozen snapshot), for the v1-beside-v2 view. */
-const v1Card = (id: string) => V1[id]?.card ?? '<i>no v1</i>';
+const V2 = v2Forms as Record<string, { card: string }>;
+/** The v2 card of a form (frozen snapshot), for the v2-beside-v3 view. */
+const v2Card = (id: string) => V2[id]?.card ?? '<i>no v2</i>';
 
 function yardstickSheet(): string {
   return `<div class="grid">${plans()
@@ -261,8 +261,8 @@ export function packet(): string {
   <details><summary>Answer key</summary><ol>${order
     .map((k) => `<li>${esc((es[k] as Entry).name)}: ${esc((es[k] as Entry).types.join('/'))}</li>`)
     .join('')}</ol></details>`;
-  const body = `<h1>Pilot A in style v2 — creature art review</h1>
-  <p class="note">Twelve families, ${es.length} forms, redrawn in style v2 (volume shading, surfaces, the house eye, markings, a ground shadow) and checked against lint v2. Creature images are inline SVG; sections 8 and 9 show two PNG sheets saved beside this page. Battle sizes are true size (class display height). Section 1 shows each family at 48, 64, card and battle size, with the v1 card last for comparison.</p>
+  const body = `<h1>Pilot A in style v3 — creature art review</h1>
+  <p class="note">Twelve families, ${es.length} forms, redrawn in style v3 (v2's volume, surfaces, house eye and markings, plus a thinner outline that scales with height, layered sub-parts with finer lines, and the 88 × 1.2^k size table) and checked against lint v3. Creature images are inline SVG; sections 8 and 9 show two PNG sheets saved beside this page. Battle sizes are true size (class display height). Section 1 shows each family at 48, 64, card and battle size, with the v2 card last for comparison.</p>
   <nav>${nav}</nav>
   <h2>1. Families</h2>${famHtml}
   <h2>2. Contact sheet (card size)</h2>${contact}
@@ -271,11 +271,11 @@ export function packet(): string {
   <h2>5. Foe side (mirrored, battle size)</h2>${foe}
   <h2>6. Blind silhouette quiz</h2>${quiz}
   <h2>7. Look-alike report (roster)</h2>${lookAlikeTable()}
-  <h2>8. MVP beside v2 at the same pixel sizes</h2><p class="note">Four MVP creatures (top of each pair) beside four v2 creatures, at 48, 64 and 160 px boxes and at 180 px tall (the MVP's median foe height at 1280×720).</p><img src="mvp-compare.png" alt="MVP and v2 comparison" style="max-width:100%">
-  <h2>9. Battle size</h2><p class="note">v2 at the current size table, v2 at the proposed table, and MVP foes at their measured heights (720 px reference).</p><img src="size-compare.png" alt="battle size comparison" style="max-width:100%">
+  <h2>8. MVP beside v3 at the same pixel sizes</h2><p class="note">Four MVP creatures (top of each pair) beside four v3 creatures, at 48, 64 and 160 px boxes and at 180 px tall (the MVP's median foe height at 1280×720).</p><img src="mvp-compare.png" alt="MVP and v3 comparison" style="max-width:100%">
+  <h2>9. Battle size</h2><p class="note">v2 at its old size table (64 × 1.25^k), v3 at the new table (88 × 1.2^k), and MVP foes at their measured heights (720 px reference).</p><img src="size-compare.png" alt="battle size comparison" style="max-width:100%">
   <h2>10. Body-plan yardsticks (all ${plans().length})</h2>${yardstickSheet()}
   <h2>11. Batch checks</h2>${batchTable()}`;
-  return doc('Pilot A v2 creature review', body, CSS);
+  return doc('Pilot A v3 creature review', body, CSS);
 }
 
 /** PNG sheets: contact sheet, silhouettes, line-up. */
@@ -311,12 +311,12 @@ export function sheets(): { name: string; html: string }[] {
     },
     { name: 'yardsticks', html: doc('yardsticks', yardstickSheet(), CSS) },
     {
-      name: 'v1-v2',
+      name: 'v2-v3',
       html: grid(
         es
           .map(
             (e) =>
-              `<div class="cell" style="width:340px"><div style="display:flex;gap:6px;align-items:flex-end">${v1Card(e.art.formId)}${icon(e.art, 160)}</div>${label(e)} <span>v1 · v2</span></div>`,
+              `<div class="cell" style="width:340px"><div style="display:flex;gap:6px;align-items:flex-end">${v2Card(e.art.formId)}${icon(e.art, 160)}</div>${label(e)} <span>v2 · v3</span></div>`,
           )
           .join(''),
       ),
