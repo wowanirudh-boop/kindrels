@@ -29,7 +29,7 @@ export const brief: FamilyBrief = {
   stages: [
     {
       formId: formId('zastrusk'),
-      name: 'Zastrusk',
+      name: 'Zastrino',
       stage: 1,
       cls: 'l',
       scale: 1,
@@ -40,11 +40,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrusk is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtusk (the catalog walrus) shares only the ice-age mood.',
-    'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrusk stands on four legs, has no tusks, no drill and no armour plates.',
+    'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrino is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtusk (the catalog walrus) shares only the ice-age mood.',
+    'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrino stands on four legs, has no tusks, no drill and no armour plates.',
   ],
   nameNotes:
     'Zastrugi (wind-carved snow ridges) + rhino. The current name ends in "tusk", which no longer fits; proposed rename Zastrino (not applied: ids are stable until the integrator renames).',
   alternates: ['Zastrino', 'Axerhine'],
-  lore: 'Glacier herders follow a Zastrusk across the snow steppe: where its horn has swept, the grass is bare to graze.',
+  lore: 'Glacier herders follow a Zastrino across the snow steppe: where its horn has swept, the grass is bare to graze.',
 };

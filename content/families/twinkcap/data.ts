@@ -29,7 +29,7 @@ export const FAMILY = defineFamily(
         familyId: 'twinkcap',
         stage: 1,
         final: true,
-        name: 'Twinkcap',
+        name: 'Twinkgeck',
         types: ['grass', 'astra'],
         base: {
           hp: 93,
@@ -46,7 +46,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'twinkcap-family-grit',
-            name: 'Twinkcap Grit',
+            name: 'Twinkgeck Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'twinkcap-family-focus',
-            name: 'Twinkcap Focus',
+            name: 'Twinkgeck Focus',
             tier: 2,
             cost: 15,
             effects: [

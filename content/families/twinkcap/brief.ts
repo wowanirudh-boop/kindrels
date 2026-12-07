@@ -33,7 +33,7 @@ export const brief: FamilyBrief = {
   stages: [
     {
       formId: formId('twinkcap'),
-      name: 'Twinkcap',
+      name: 'Twinkgeck',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -51,5 +51,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Twinkle + cap (legacy id from the mushroom concept). Proposed rename for the gecko concept: Twinkgeck (twinkle + gecko).',
   alternates: ['Twinkgeck', 'Tessmoss'],
-  lore: 'On a clear night the moss on a Twinkcap’s back glitters with dew, and it lies so still on the slates that it passes for a patch of starry moss.',
+  lore: 'On a clear night the moss on a Twinkgeck’s back glitters with dew, and it lies so still on the slates that it passes for a patch of starry moss.',
 };

@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, limb, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, el, form, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'slushtusk';
 /** Deep steel-teal fur, navy paddle, feet, muzzle and waterline, white and pale-cyan faceted ice. */

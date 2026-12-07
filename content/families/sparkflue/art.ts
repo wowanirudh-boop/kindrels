@@ -61,7 +61,7 @@ function head(x0: number, y0: number, L: number, H: number, tilt: number): Prim[
   return [
     pa('base', d),
     sub(lf('base', r(b1[0]), r(b1[1]), r(b2[0]), r(b2[1]), 12.5, -3), 0.5),
-    sub(el('base', r(n[0]), r(n[1]), 6.5, 5.8, r(tilt - 10)), 0.45),
+    sub(el('base', r(n[0]), r(n[1]), 7, 6.2, r(tilt - 10)), 0.45),
     ln(`M${Q(L - 4, H * 0.08)}Q${Q(L * 0.5, H * 0.3)} ${Q(L * 0.1, H * 0.14)}`),
   ];
 }
@@ -95,7 +95,7 @@ function dewlap(C: XY, N: XY, D: number, n: number): Prim[] {
     const a = Math.PI * (0.15 + 0.7 * t);
     const rx = Math.abs(C[0] - N[0]) / 2;
     const tip: XY = [B[0] + Math.cos(a) * rx * 0.85, B[1] - D * 0.5 + Math.sin(a) * D * 0.42];
-    out.push(sub(ca('accent', r(apex[0]), r(apex[1]), r(tip[0]), r(tip[1]), 5.6, r(D * 0.08 + 4)), 0.45));
+    out.push(sub(ca('accent', r(apex[0]), r(apex[1]), r(tip[0]), r(tip[1]), 6, r(D * 0.08 + 4)), 0.45));
   }
   return out;
 }
@@ -210,18 +210,18 @@ const s1 = lizard({
   ],
   neck: [
     [28, -38, 16],
-    [44, -50, 14],
-    [54, -60, 13],
+    [46, -56, 14],
+    [58, -72, 13],
   ],
   tail: [
     [-50, -24, 15],
-    [-80, -15, 11],
-    [-106, -10, 8],
-    [-126, -14, 6],
-    [-136, -28, 6],
+    [-78, -14, 11],
+    [-102, -12, 8],
+    [-116, -24, 6],
+    [-112, -44, 6],
   ],
-  head: [50, -68, 56, 36, -10],
-  dewlap: [[86, -64], [50, -46], 14, 3],
+  head: [56, -82, 56, 36, -12],
+  dewlap: [[90, -78], [54, -58], 16, 3],
   far: [sprawl([30, -36], [46, -50], [58, -10], 9), sprawl([-40, -32], [-30, -54], [-54, -10], 10, -1)],
   near: [sprawl([18, -30], [34, -48], [44, -8], 10), sprawl([-34, -26], [-20, -50], [-44, -8], 11, -1)],
   coals: [
@@ -242,8 +242,8 @@ const sparkflue = form({
   palette,
   surface: 'matte',
   ...s1,
-  k: 1.04,
-  dx: 10,
+  k: 1,
+  dx: 4,
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a pleated ember dewlap hanging from the jaw, glowing between its folds like a forge bellows',
@@ -254,55 +254,55 @@ const sparkflue = form({
  * and clawed, neck high, the pouch blown up and the forked tongue flicking. */
 const s2 = lizard({
   body: [
-    [-36, -40, 18],
-    [-18, -66, 21],
-    [0, -92, 19],
-    [14, -112, 15],
+    [-36, -40, 22],
+    [-26, -66, 25],
+    [-14, -92, 23],
+    [-4, -112, 18],
   ],
   neck: [
-    [12, -114, 15],
-    [24, -134, 13],
-    [34, -148, 12],
+    [-6, -114, 15],
+    [6, -134, 13],
+    [16, -148, 12],
   ],
   tail: [
-    [-38, -36, 16],
-    [-66, -16, 12],
-    [-96, -8, 9],
-    [-124, -6, 7],
-    [-146, -14, 6],
+    [-38, -36, 19],
+    [-64, -16, 14],
+    [-90, -10, 10],
+    [-110, -20, 7],
+    [-116, -40, 6],
   ],
-  head: [30, -156, 70, 30, -20],
-  dewlap: [[68, -158], [26, -126], 26, 4],
+  head: [12, -156, 70, 30, -20],
+  dewlap: [[50, -158], [8, -126], 26, 3],
   far: [
-    sprawl([-24, -44], [0, -30], [6, -8], 11),
-    arm([20, -108], [42, -96], [58, -110], 9),
+    sprawl([-24, -44], [2, -30], [8, -8], 13),
+    arm([4, -96], [28, -74], [50, -84], 11),
   ],
   near: [
-    sprawl([-32, -40], [-8, -26], [-14, -8], 12),
-    arm([10, -100], [30, -84], [48, -96], 10),
+    sprawl([-32, -40], [-6, -26], [-12, -8], 14),
+    arm([-6, -86], [16, -62], [40, -70], 12),
   ],
   coals: [
-    [-44, -54, 11],
-    [-30, -78, 12],
-    [-14, -102, 12],
-    [0, -124, 10],
+    [-52, -56, 11],
+    [-42, -80, 12],
+    [-30, -104, 12],
+    [-18, -126, 10],
   ],
   seams: [
     [
-      [-8, -52],
-      [-26, -46],
+      [-12, -52],
+      [-30, -46],
     ],
     [
-      [8, -78],
-      [-8, -72],
+      [0, -78],
+      [-16, -72],
     ],
   ],
-  extra: tongue(98, -186, -20),
+  extra: tongue(80, -186, -20),
   vents: [
-    sub(flame('base', [82, -184], [84, -202], 12, 2), 0.5),
-    sub(el('extra', 82, -190, 5.6, 5.6), 0.4),
+    sub(flame('base', [64, -184], [66, -202], 12, 2), 0.5),
+    sub(el('extra', 64, -190, 5.6, 5.6), 0.4),
   ],
-  center: [-8, -80],
+  center: [-20, -80],
 });
 
 const scorchflue = form({
@@ -314,8 +314,9 @@ const scorchflue = form({
   surface: 'matte',
   ...s2,
   eyes: { ...s2.eyes, size: 21 },
-  k: 0.92,
+  k: 0.98,
   dx: 12,
+  dy: -2,
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a blown-up pleated ember dewlap on a reared neck; a flue vent glows on the snout and the forked tongue flicks',
@@ -337,13 +338,13 @@ const s3 = lizard({
     [62, -56, 20],
   ],
   tail: [
-    [-66, -54, 22],
-    [-96, -62, 17],
-    [-116, -80, 13],
-    [-122, -104, 9],
-    [-112, -120, 7],
+    [-66, -52, 22],
+    [-94, -38, 17],
+    [-116, -24, 12],
+    [-130, -22, 8],
+    [-138, -32, 7],
   ],
-  head: [58, -58, 74, 42, 10],
+  head: [58, -60, 84, 40, 8],
   dewlap: [[106, -46], [48, -40], 30, 4],
   far: [sprawl([34, -56], [62, -66], [72, -12], 15), sprawl([-56, -52], [-44, -82], [-70, -12], 16, -1)],
   near: [sprawl([20, -48], [48, -58], [58, -10], 17), sprawl([-44, -46], [-30, -76], [-56, -10], 18, -1)],
@@ -362,7 +363,6 @@ const s3 = lizard({
     sub(flame('extra', [-10, -104], [-12, -138], 15, -3), 0.4),
     sub(flame('extra', [-36, -100], [-44, -128], 13, -3), 0.4),
   ],
-  vents: [sub(flame('base', [116, -66], [124, -82], 14, 2), 0.5), sub(el('extra', 118, -70, 6, 6), 0.4)],
   center: [-14, -62],
 });
 
@@ -374,9 +374,10 @@ const smeltflue = form({
   palette,
   surface: 'matte',
   ...s3,
-  eyes: { ...s3.eyes, style: 'stern', size: 21 },
-  k: 0.92,
-  dx: 2,
+  eyes: { ...s3.eyes, style: 'stern', size: 23 },
+  k: 0.83,
+  dx: -6,
+  dy: -2,
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a huge pleated dewlap glowing between its folds under a lowered head; a crest of flame scutes along the humped back',

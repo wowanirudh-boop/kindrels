@@ -29,7 +29,7 @@ export const FAMILY = defineFamily(
         familyId: 'zastrusk',
         stage: 1,
         final: true,
-        name: 'Zastrusk',
+        name: 'Zastrino',
         types: ['ice', 'normal'],
         base: {
           hp: 91,
@@ -46,7 +46,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'zastrusk-family-grit',
-            name: 'Zastrusk Grit',
+            name: 'Zastrino Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'zastrusk-family-focus',
-            name: 'Zastrusk Focus',
+            name: 'Zastrino Focus',
             tier: 2,
             cost: 15,
             effects: [

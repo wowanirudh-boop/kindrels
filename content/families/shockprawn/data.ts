@@ -29,7 +29,7 @@ export const FAMILY = defineFamily(
         familyId: 'shockprawn',
         stage: 1,
         final: false,
-        name: 'Shockprawn',
+        name: 'Shockfin',
         types: ['fighting', 'electric'],
         base: {
           hp: 47,
@@ -46,7 +46,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'shockprawn-family-grit',
-            name: 'Shockprawn Grit',
+            name: 'Shockfin Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'shockprawn-family-focus',
-            name: 'Shockprawn Focus',
+            name: 'Shockfin Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -262,7 +262,7 @@ export const FAMILY = defineFamily(
         familyId: 'shockprawn',
         stage: 2,
         final: true,
-        name: 'Smashprawn',
+        name: 'Shockveil',
         types: ['fighting', 'electric'],
         base: {
           hp: 69,
@@ -279,7 +279,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'shockprawn-family-grit',
-            name: 'Shockprawn Grit',
+            name: 'Shockfin Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -292,7 +292,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'shockprawn-family-focus',
-            name: 'Shockprawn Focus',
+            name: 'Shockfin Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -512,5 +512,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shockprawn:
     'A fighting fish of the Iron Capital foundry channels: a red betta that flares a dark gill beard and fins rimmed with yellow zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
   smashprawn:
-    'Full display: the tail opens into a half-moon fan, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and long ventral streamers hang below. Foundry hands keep a Shockprawn in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
+    'Full display: the tail opens into a half-moon fan, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and long ventral streamers hang below. Foundry hands keep a Shockfin in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
 };

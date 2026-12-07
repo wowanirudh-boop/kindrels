@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
   stages: [
     {
       formId: formId('zoltspore'),
-      name: 'Zoltspore',
+      name: 'Zoltpillar',
       stage: 1,
       cls: 's',
       scale: 1,

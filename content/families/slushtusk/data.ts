@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'hollowing-gaze',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -215,32 +215,32 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'biting-chill',
-          'snap-jab',
+          'rivet-tap',
           'current-ram',
           'hold-fast',
           'rime-dart',
+          'gear-grind',
           'glacier-glide',
-          'sweep-kick',
           'frost-armour',
           'rolling-charge',
           'rain-chant',
-          'rising-knee',
+          'alloy-lash',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'guard-breaker',
+          'forge-hammer',
           'fin-blade',
           'frost-lance',
           'iron-stance',
           'crystal-ward',
           'all-in-rush',
           'riptide-rush',
-          'hollowing-gaze',
+          'bulwark-plating',
           'cold-snap',
           'titan-press',
           'glacier-drop',
           'abyss-geyser',
-          'spectre-crash',
+          'anvil-drop',
           'tidal-mend',
           'vanguard-smash',
           'maelstrom-crush',
@@ -265,5 +265,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   slushtusk:
-    "The port's icebreaker: a colossal ice-age beaver with frost-pale fur, chisel incisors of faceted ice and a broad paddle tail tiled with hexagonal ice scales; when the harbour freezes it gnaws the winter channel open and slaps the pack ice to pieces with its tail.",
+    "The port's icebreaker: a colossal ice-age beaver with deep steel-teal fur, a crown of frozen spray shards rising from its hunched shoulders, broad chisel incisors of faceted ice and a paddle tail tiled with hexagonal ice scales; when the harbour freezes it gnaws the winter channel open and slaps the pack ice to pieces with its tail.",
 };

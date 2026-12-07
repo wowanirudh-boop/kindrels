@@ -29,7 +29,7 @@ export const FAMILY = defineFamily(
         familyId: 'zoltspore',
         stage: 1,
         final: true,
-        name: 'Zoltspore',
+        name: 'Zoltpillar',
         types: ['poison', 'electric'],
         base: {
           hp: 77,
@@ -46,7 +46,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'zoltspore-family-grit',
-            name: 'Zoltspore Grit',
+            name: 'Zoltpillar Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'zoltspore-family-focus',
-            name: 'Zoltspore Focus',
+            name: 'Zoltpillar Focus',
             tier: 2,
             cost: 15,
             effects: [

@@ -36,7 +36,7 @@ export const brief: FamilyBrief = {
   stages: [
     {
       formId: formId('shockprawn'),
-      name: 'Shockprawn',
+      name: 'Shockfin',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
     },
     {
       formId: formId('smashprawn'),
-      name: 'Smashprawn',
+      name: 'Shockveil',
       stage: 2,
       from: formId('shockprawn'),
       cls: 'm',
@@ -64,5 +64,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Version 2 changes the concept from a mantis shrimp to a fighting fish, so "-prawn" no longer fits. Proposed renames (letter s, ids kept): Shockfin (shock + fin) and Shockveil (shock + veil, the veil tail); the shared "Shock-" ties the pair. Display names stay until the integrator approves.',
   alternates: ['Squarefin', 'Sizzlefin'],
-  lore: 'Foundry hands keep a Shockprawn in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
+  lore: 'Foundry hands keep a Shockfin in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
 };
