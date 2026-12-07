@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds giant-tree forest canopy', 'mossy roots of the origin tree at dusk'],
   plan: 'climber',
-  motion: 'sway idle on its long arms; Wispaw pounces, Wispector swoops down from a branch',
+  motion: 'Wispaw sways on its long arms and pounces; Wispector hovers upright on legs that fade into mist and swoops',
   typeLogic:
     'Ghost: a creature named for the spirits of the dead, pale as mist, its tail fading into vapour and, when grown, glowing like a lantern carried at night.',
   palette: { base: '#A8B8D8', second: '#EEF0F8', accent: '#6C5A9E', extra: '#3E3C5C' },
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a big-headed lemur crouched on long arms, tufted ears, a pointed muzzle with a dark nose, a ringed spiral tail whose fur frays into mist',
+        'base: a young, round lemur with a big head and huge eyes, crouched on long arms, tufted ears, a pointed muzzle with a dark nose, a ringed spiral tail whose fur frays into mist',
       anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
     {
@@ -51,8 +51,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'stands tall on its hind legs with longer arms and pale hooked claws; one ring at the top of the tail spiral glows lantern gold',
-      anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
+        'stands upright and tall with a long body, one long arm reaching out with long pale hooked fingers; its lower legs fade into mist wisps so it hovers, and one ring at the top of the tail spiral glows lantern gold',
+      anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws', 'floating'],
       branchNote: 'Suggested condition: level up at night in the giant-tree forest.',
     },
   ],

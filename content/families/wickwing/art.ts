@@ -157,7 +157,7 @@ function drake(o: Drake) {
   const [tx, ty] = o.tail;
   // Snout: long and narrow, upper jaw over a soot lower jaw, three small teeth.
   const sx = hx + hr * 0.7;
-  const teeth = [0.35, 0.6, 0.85].map((f) => {
+  const teeth = [0.45, 0.85].map((f) => {
     const x = r1(sx + hr * 1.5 * f);
     const y = r1(hy + hr * 0.5 - f * 3);
     return sub(lf('second', x, y - 2, x - 2, y + 10, 12.5, 0), 0.35);
@@ -171,7 +171,7 @@ function drake(o: Drake) {
     palette,
     surface: 'fur',
     pieces: [
-      pc('wingF', 'wingF', 1, ...wing(add(sh, -18, -10), 0.82, false)),
+      pc('wingF', 'wingF', 1, ...wing(add(sh, 22, -4), 0.86, false)),
       pc('legF', 'legBF', 1, ...leg(-16)),
       px(
         'tail',
@@ -180,7 +180,6 @@ function drake(o: Drake) {
         { role: 'feature' },
         ...vane([tx + 40, ty - 2], [tx + 8, ty - 22], [tx - 30, ty + 2], [tx + 8, ty + 22], 3, 12, fl, true, false),
         ca('base', bx - brx * 0.7, by - 2, tx + 10, ty, bry * 0.6, 10),
-        lw(`M${r1(bx - brx * 0.9)} ${r1(by - bry * 0.45)}L${tx + 16} ${ty - 4}`, 0.6),
       ),
       px(
         'legwing',
@@ -223,7 +222,6 @@ function drake(o: Drake) {
               sub(lf('base', hx - hr * 0.2, hy - hr * 0.5, hx - hr * 2.4, hy - hr * 1.8, 18, -8), 0.45),
               sub(lf('base', hx, hy - hr * 0.6, hx - hr * 1.6, hy - hr * 2.4, 16, -6), 0.45),
               sub(lf('accent', hx - hr * 1.5, hy - hr * 1.25, hx - hr * 2.6, hy - hr * 1.95, 14, -4), 0.4),
-              sub(lf('accent', hx - hr * 0.9, hy - hr * 1.6, hx - hr * 1.75, hy - hr * 2.6, 14, -4), 0.4),
             ]
           : [sub(tuft('base', [hx - hr * 0.5, hy - hr * 0.5], [hx - hr * 1.7, hy - hr * 0.9], 3, hr * 0.8), 0.45)]),
       ),
@@ -260,7 +258,7 @@ function drake(o: Drake) {
 const wickwing = drake({
   id: 'wickwing',
   cls: 's',
-  body: [-14, -84, 46, 26],
+  body: [-14, -86, 50, 30],
   head: [66, -132, 20],
   hip: [-32, -82],
   knee: [-6, -50],
@@ -270,7 +268,7 @@ const wickwing = drake({
     [-34, -54],
     [-30, 26],
   ],
-  tail: [-96, -96],
+  tail: [-96, -74],
   k: 0.94,
   dx: 2,
   eye: 21,
@@ -280,17 +278,17 @@ const wickwing = drake({
 const wickblaze = drake({
   id: 'wickblaze',
   cls: 'l',
-  body: [-10, -92, 54, 30],
+  body: [-10, -96, 58, 34],
   head: [76, -160, 22],
   hip: [-30, -90],
   knee: [-2, -54],
   ankle: [-28, -16],
   wing: [
-    [4, 86],
+    [4, 92],
     [-42, -78],
     [-36, 34],
   ],
-  tail: [-106, -108],
+  tail: [-106, -82],
   flame: true,
   k: 0.84,
   dx: 6,

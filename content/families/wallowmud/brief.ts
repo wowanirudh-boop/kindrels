@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#8C8A48', second: '#E6DDB4', accent: '#B5533A', extra: '#45422A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    terra: 'a ridge of clay-red warts that crusts into cracked clay plates on the back; dark horn spades on the heels',
+    terra:
+      'a ridge of clay-red warts that crusts into cracked clay plates on the back; dark horn spades on the heels',
   },
   hook: 'a ridge of big clay-red warts along the back that crusts over into cracked earth plates',
   anchors: [
@@ -48,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['terra'],
-      change: 'grows huge and sits up; the warts crust over into cracked earth plates, and pointed horns rise over the eyes',
+      change:
+        'grows huge and sits up; the warts crust over into cracked earth plates, and pointed horns rise over the eyes',
       anatomy: ['legs', 'jaws', 'horns'],
       branchNote: 'Suggested condition: level.',
     },

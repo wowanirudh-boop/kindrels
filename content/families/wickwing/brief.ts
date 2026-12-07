@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds volcanic badlands', 'the hot updrafts over lava fields'],
   plan: 'drake',
-  motion: 'both stages breathe with feathers raised and swoop to attack; Wickblaze breathes slower',
+  motion: 'both stages crouch level, breathe with wings raised and swoop to attack; Wickblaze breathes slower',
   typeLogic:
     "Fire: its plumes hold heat like embers and glow at the tips (Wickblaze's tips burn). Air: it glides on four wings, riding the volcanic updrafts.",
   palette: { base: '#E0523A', second: '#F6D9B0', accent: '#FFB534', extra: '#3B2A30' },
@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
     'ember-red plumage with a cream throat and belly',
     'flight feathers on the arms and on the legs',
     'a long feathered tail ending in a fan',
-    'a toothy snout with a soot-dark jaw and a swept-back head crest',
+    'a long, narrow reptilian snout with small teeth over a soot-dark lower jaw',
   ],
   eyes: 'keen lidded eyes with yellow-orange irises',
   stages: [
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'air'],
       change:
-        'base: a small feathered raptor on two clawed legs with flight feathers on its arms and legs, glowing tips and a fan tail',
+        'base: a small crouching feathered raptor, body level on two planted clawed legs, feathered forelimbs raised, leg feathers and a fan tail, glowing tips',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'air'],
       change:
-        'new feature: the arm and leg flight feathers end in licking flames; larger, with wings raised high',
+        'new feature: the glow turns to flame (flame-tipped primaries and a swept flame crest); bigger, crouched lower, wings spread wide and high',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level 30.',
     },

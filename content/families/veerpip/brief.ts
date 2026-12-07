@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock', 'air'],
-      change: 'base: a fuzzy chick standing on its hind feet with small wings half open and a two-plate crest',
+      change:
+        'base: a fuzzy chick standing on its hind feet with small wings half open and a two-plate crest',
       anatomy: ['legs', 'wings', 'jaws', 'claws'],
     },
     {

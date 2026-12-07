@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, claws, el, form, limb, lw, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'veerpip';
 /** Terracotta fuzz, pale sandstone membranes and belly, slate-blue layered rock crest, ivory teeth. */
@@ -21,7 +36,10 @@ function wing(s: XY, w: XY, t: XY, h: XY, bow: number, arm: number, near = true)
   const c = lerp(s, w, 0.6);
   const pull = (p: XY): XY => [p[0] + (c[0] - p[0]) * bow, p[1] + (c[1] - p[1]) * bow];
   const out = [
-    pa('second', `M${P(s)}L${P(w)}L${P(t)}Q${P(pull(lerp(t, m1, 0.5)))} ${P(m1)}Q${P(pull(lerp(m1, m2, 0.5)))} ${P(m2)}Q${P(pull(lerp(m2, h, 0.5)))} ${P(h)}Z`),
+    pa(
+      'second',
+      `M${P(s)}L${P(w)}L${P(t)}Q${P(pull(lerp(t, m1, 0.5)))} ${P(m1)}Q${P(pull(lerp(m1, m2, 0.5)))} ${P(m2)}Q${P(pull(lerp(m2, h, 0.5)))} ${P(h)}Z`,
+    ),
     ca('base', s[0], s[1], w[0], w[1], arm, arm * 0.75),
     sub(ca('base', w[0], w[1], t[0], t[1], arm * 0.62, 6.5), 0.45),
   ];
@@ -32,24 +50,25 @@ function wing(s: XY, w: XY, t: XY, h: XY, bow: number, arm: number, near = true)
   return out;
 }
 
-/** A folded wing walked on: high elbow, forearm down to the wrist on the ground, membrane tucked. */
-function foldedWing(s: XY, e: XY, w: XY, h: XY, t: number) {
-  return [
-    pa('second', `M${P(s)}L${P(e)}Q${P(lerp(e, h, 0.5))} ${P([h[0], h[1]])}Q${P(lerp(s, h, 0.5))} ${P(s)}Z`),
-    ca('base', s[0], s[1], e[0], e[1], t, t * 0.8),
-    sub(ca('base', e[0], e[1], w[0], w[1], t * 0.8, t * 0.62), 0.45),
-    sub(el('base', w[0] + 6, -7, t * 1.2, 7), 0.45),
-    ...claws('extra', [[w[0] + 10, -10]], 13, -10, 0.35),
-  ];
-}
-
 /** A long skull drawn out into a toothy beak, jaws slightly apart, ivory teeth and cheek fuzz. */
 function head(x: number, y: number, s: number, len: number) {
   const q = (dx: number, dy: number): XY => [x + dx * s, y + dy * s];
   return [
     el('base', x, y, r(28 * s), r(21 * s), -8),
-    sub(pa('base', `M${P(q(8, -16))}Q${P(q(len * 0.5, -14))} ${P(q(len, 0))}Q${P(q(len * 0.5, 0))} ${P(q(12, 8))}Z`), 0.55),
-    sub(pa('base', `M${P(q(10, 10))}Q${P(q(len * 0.5, 8))} ${P(q(len * 0.88, 9))}Q${P(q(len * 0.5, 21))} ${P(q(8, 23))}Z`), 0.55),
+    sub(
+      pa(
+        'base',
+        `M${P(q(8, -16))}Q${P(q(len * 0.5, -14))} ${P(q(len, 0))}Q${P(q(len * 0.5, 0))} ${P(q(12, 8))}Z`,
+      ),
+      0.55,
+    ),
+    sub(
+      pa(
+        'base',
+        `M${P(q(10, 10))}Q${P(q(len * 0.5, 8))} ${P(q(len * 0.88, 9))}Q${P(q(len * 0.5, 21))} ${P(q(8, 23))}Z`,
+      ),
+      0.55,
+    ),
     sub(po('extra', ...q(len * 0.42, -4), ...q(len * 0.42 + 12, -3), ...q(len * 0.42 + 5, 9)), 0.4),
     sub(po('extra', ...q(len * 0.66, -2), ...q(len * 0.66 + 11, -1), ...q(len * 0.66 + 4, 10)), 0.4),
     sub(tuft('base', q(-14, 12), q(-30, 26), 3, 26 * s), 0.45),
@@ -70,7 +89,10 @@ function crest(a: XY, b: XY, tip: XY, n: number) {
     const b0 = lerp(b, tip, t0);
     const a1 = lerp(a, tip, t1);
     const b1 = lerp(b, tip, t1);
-    const pts = i === n - 1 ? [a0, tip, [tip[0] + 9, tip[1] + 7] as XY, b0] : [a0, a1, b1, [b0[0] - jut, b0[1] + 2] as XY];
+    const pts =
+      i === n - 1
+        ? [a0, tip, [tip[0] + 9, tip[1] + 7] as XY, b0]
+        : [a0, a1, b1, [b0[0] - jut, b0[1] + 2] as XY];
     out.push(sub(po('accent', ...pts.flatMap((p) => [r(p[0]), r(p[1])])), 0.5));
   }
   return out;
@@ -88,9 +110,18 @@ const veerpip = form({
       'legsF',
       'legBF',
       1,
-      ...limb({ hip: [-36, -56], knee: [-52, -34], ankle: [-44, -12], thigh: 13, shin: 8, fill: 'base', foot: 'sole', footLen: 30 }),
+      ...limb({
+        hip: [-36, -56],
+        knee: [-52, -34],
+        ankle: [-44, -12],
+        thigh: 13,
+        shin: 8,
+        fill: 'base',
+        foot: 'sole',
+        footLen: 30,
+      }),
     ),
-    px('wingF', 'wingF', 1, fur, ...wing([-4, -86], [-20, -132], [-92, -170], [-54, -72], 0.12, 10, false)),
+    px('wingF', 'wingF', 1, fur, ...wing([-4, -88], [-34, -124], [-106, -132], [-56, -70], 0.12, 10, false)),
     px(
       'body',
       'body',
@@ -103,14 +134,44 @@ const veerpip = form({
       'legs',
       'legBN',
       3,
-      ...limb({ hip: [-26, -50], knee: [-36, -28], ankle: [-26, -12], thigh: 14, shin: 9, fill: 'base', foot: 'sole', footLen: 32, claws: 'extra' }),
+      ...limb({
+        hip: [-26, -50],
+        knee: [-36, -28],
+        ankle: [-26, -12],
+        thigh: 14,
+        shin: 9,
+        fill: 'base',
+        foot: 'sole',
+        footLen: 32,
+        claws: 'extra',
+      }),
     ),
-    px('wing', 'wingN', 4, { ...fur, role: 'feature' }, ...wing([14, -88], [14, -142], [-56, -196], [-26, -62], 0.14, 11)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { ...fur, role: 'feature' },
+      ...wing([12, -90], [-10, -132], [-88, -148], [-34, -60], 0.12, 11),
+    ),
     pc('neck', 'head', 5, ca('base', 10, -84, 36, -116, 19, 15)),
-    px('crest', 'crest', 5, { surface: 'stone', role: 'hook' }, ...crest([10, -114], [60, -150], [-50, -184], 2)),
+    px(
+      'crest',
+      'crest',
+      5,
+      { surface: 'stone', role: 'hook' },
+      ...crest([12, -112], [46, -150], [-58, -176], 2),
+    ),
     px('head', 'head', 6, fur, ...head(44, -126, 1, 76)),
   ],
-  eyes: { style: 'round', at: [[38, -132], [56, -134]], size: 23, iris: 'accent' },
+  eyes: {
+    style: 'round',
+    at: [
+      [38, -132],
+      [56, -134],
+    ],
+    size: 23,
+    iris: 'accent',
+  },
   head: [44, -126],
   mouth: [96, -120],
   center: [-16, -66],
@@ -131,13 +192,37 @@ const veercrag = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('wingF', 'wingF', 1, fur, ...wing([-18, -112], [-30, -172], [-112, -222], [-70, -96], 0.14, 11, false)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      fur,
+      ...wing([-18, -112], [-30, -172], [-112, -222], [-70, -96], 0.14, 11, false),
+    ),
     pc(
       'legs',
       'legBN',
       2,
-      ...limb({ hip: [-46, -96], knee: [-70, -80], ankle: [-90, -70], thigh: 12, shin: 8, fill: 'base', foot: 'none', haunch: false }),
-      ...claws('extra', [[-94, -68], [-90, -62]], 14, 150, -0.3),
+      ...limb({
+        hip: [-46, -96],
+        knee: [-70, -80],
+        ankle: [-90, -70],
+        thigh: 12,
+        shin: 8,
+        fill: 'base',
+        foot: 'none',
+        haunch: false,
+      }),
+      ...claws(
+        'extra',
+        [
+          [-94, -68],
+          [-90, -62],
+        ],
+        14,
+        150,
+        -0.3,
+      ),
     ),
     px(
       'body',
@@ -147,12 +232,32 @@ const veercrag = form({
       el('base', -12, -108, 46, 30, -22),
       sub(tuft('base', [-52, -98], [-74, -92], 3, 22), 0.45),
     ),
-    px('wing', 'wingN', 4, { ...fur, role: 'feature' }, ...wing([4, -118], [8, -182], [-70, -240], [-44, -92], 0.16, 12)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { ...fur, role: 'feature' },
+      ...wing([4, -118], [8, -182], [-70, -240], [-44, -92], 0.16, 12),
+    ),
     pc('neck', 'head', 5, ca('base', 14, -122, 42, -144, 19, 15)),
-    px('crest', 'crest', 5, { surface: 'stone', role: 'hook' }, ...crest([20, -142], [68, -176], [-56, -214], 3)),
+    px(
+      'crest',
+      'crest',
+      5,
+      { surface: 'stone', role: 'hook' },
+      ...crest([22, -138], [56, -180], [-64, -212], 3),
+    ),
     px('head', 'head', 6, fur, ...head(54, -152, 1.04, 82)),
   ],
-  eyes: { style: 'keen', at: [[48, -158], [66, -160]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [48, -158],
+      [66, -160],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [54, -152],
   mouth: [106, -146],
   center: [-12, -108],
@@ -173,28 +278,72 @@ const veerspire = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('wingF', 'wingF', 1, fur, ...wing([-14, -122], [-38, -182], [-124, -210], [-70, -102], 0.14, 13, false)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      fur,
+      ...wing([-14, -122], [-38, -182], [-124, -210], [-70, -102], 0.14, 13, false),
+    ),
     pc(
       'legs',
       'legBN',
       2,
-      ...limb({ hip: [-50, -100], knee: [-76, -86], ankle: [-98, -80], thigh: 14, shin: 10, fill: 'base', foot: 'none', haunch: false }),
-      ...claws('extra', [[-102, -78], [-98, -72]], 15, 160, -0.3),
+      ...limb({
+        hip: [-50, -100],
+        knee: [-76, -86],
+        ankle: [-98, -80],
+        thigh: 14,
+        shin: 10,
+        fill: 'base',
+        foot: 'none',
+        haunch: false,
+      }),
+      ...claws(
+        'extra',
+        [
+          [-102, -78],
+          [-98, -72],
+        ],
+        15,
+        160,
+        -0.3,
+      ),
     ),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.38 } },
-      el('base', -14, -112, 56, 36, -14),
+      el('base', -14, -112, 58, 40, -14),
       sub(tuft('base', [-58, -106], [-84, -102], 3, 26), 0.45),
     ),
-    px('wing', 'wingN', 4, { ...fur, role: 'feature' }, ...wing([4, -112], [-26, -66], [-124, -44], [-76, -108], 0.08, 14)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { ...fur, role: 'feature' },
+      ...wing([4, -112], [-26, -66], [-124, -44], [-76, -108], 0.08, 14),
+    ),
     pc('neck', 'head', 5, ca('base', 14, -122, 50, -150, 22, 17)),
-    px('crest', 'crest', 5, { surface: 'stone', role: 'hook' }, ...crest([26, -146], [78, -184], [-46, -262], 4)),
+    px(
+      'crest',
+      'crest',
+      5,
+      { surface: 'stone', role: 'hook' },
+      ...crest([28, -142], [66, -188], [-50, -262], 4),
+    ),
     px('head', 'head', 6, fur, ...head(62, -158, 1.08, 84)),
   ],
-  eyes: { style: 'stern', at: [[58, -162], [76, -164]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [58, -162],
+      [76, -164],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [62, -158],
   mouth: [118, -150],
   center: [-14, -112],

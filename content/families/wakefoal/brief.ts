@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['light', 'terra'],
-      change: 'base: a small arched-back foal with striped flanks, three dark toes per foot and a short gold brush mane',
+      change:
+        'base: a small arched-back foal with striped flanks, three dark toes per foot and a short gold brush mane',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['light', 'terra'],
-      change: 'grows tall and long-legged; the mane rises into a tall gold fan with a forelock, and the toes turn shining gold',
+      change:
+        'grows tall and long-legged; the mane rises into a tall gold fan with a forelock, and the toes turn shining gold',
       anatomy: ['legs', 'tail', 'jaws'],
       branchNote: 'Suggested condition: level up at dawn.',
     },

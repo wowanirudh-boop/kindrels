@@ -21,13 +21,14 @@ export const brief: FamilyBrief = {
   palette: { base: '#E8D9A8', second: '#D9967C', accent: '#EFA93A', extra: '#FFF8DC' },
   typeCueSlot: 'extra',
   shapeCues: {
-    light: 'a ring of pale antler with short tines raying outward like a sunrise, and dawn-gold bands across the back',
+    light:
+      'a ring of pale antler with short tines raying outward like a sunrise, and dawn-gold bands across the back',
     normal: 'an unadorned grazer silhouette: column legs, deep body, long neck and tail',
   },
   hook: 'a halo of pale living antler, grown from the skull, ringing the small head',
   anchors: [
     'ivory hide with a warm dawn-rose underside',
-    'three dawn-gold bands across the back',
+    'dawn-gold bands across the back and tail',
     'column legs with rose toe pads and toenails',
     'a heavy tapering tail',
   ],

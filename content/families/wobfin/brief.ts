@@ -77,6 +77,6 @@ export const brief: FamilyBrief = {
   ],
   nameNotes:
     'Wob (the wobbling first steps) + fin; wob + stride; wob + maw. Shared "Wob" prefix: the walk out of the water.',
-  alternates: ['Mudlobe', 'Tidewalker', 'Wadefin'],
+  alternates: ['Mudlobe', 'Tidewalker'],
   lore: 'Fossil-cliff scholars say every walking Kindrel owes its first step to a Wobfin hauling itself up the estuary mud.',
 };

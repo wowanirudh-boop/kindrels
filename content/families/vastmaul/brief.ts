@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#A4453A', second: '#5A3530', accent: '#EFE2C4', extra: '#E9A383' },
   typeCueSlot: 'accent',
   shapeCues: {
-    fighting: 'oversized forearms on knuckle pads with three great bone claws folded back, a hunched guarded stance',
+    fighting:
+      'oversized forearms on knuckle pads with three great bone claws folded back, a hunched guarded stance',
   },
   hook: 'huge knuckle-walking forearms with three great hooked bone claws',
   anchors: [
