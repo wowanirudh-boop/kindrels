@@ -1,147 +1,81 @@
-import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, ci, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'sumpcrawl';
-/** Acid green tergites, sludge-violet warning stripes, far legs and claws, violet glands, pale bile drips. */
+/** Acid green body and near legs, sludge-violet warning stripes and far legs, violet glands and forcipules, pale bile drips. */
 const palette = { base: '#B8C83A', second: '#4A3550', accent: '#9A5CC8', extra: '#E9F0A8' };
 
 type XY = [number, number];
-/** A spine point: x, y, segment radius. Spines run tail first. */
-type S3 = [number, number, number];
+type P3 = [number, number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
-
-/** Tangent (u, towards the head) and ventral normal (n) of the spine at i, and a local mapper. */
-function frame(sp: S3[], i: number) {
-  const a = sp[Math.max(0, i - 1)] as S3;
-  const b = sp[Math.min(sp.length - 1, i + 1)] as S3;
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const ux = (b[0] - a[0]) / l;
-  const uy = (b[1] - a[1]) / l;
-  const [x, y] = sp[i] as S3;
-  const L = (u: number, v: number): XY => [r1(x + ux * u - uy * v), r1(y + uy * u + ux * v)];
-  return { ux, uy, nx: -uy, ny: ux, deg: (Math.atan2(uy, ux) * 180) / Math.PI, L };
-}
-
-const leg = (fill: 'base' | 'second', p: XY[], r: number): Prim[] =>
-  p.slice(1).map((q, i) => {
-    const a = p[i] as XY;
-    const c = ca(
-      fill,
-      a[0],
-      a[1],
-      q[0],
-      q[1],
-      r1(Math.max(5.8, r * (1 - 0.1 * i))),
-      r1(Math.max(5.8, r * (0.9 - 0.1 * i))),
-    );
-    return i ? sub(c, 0.45) : c;
-  });
-
-interface Crawl {
-  sp: S3[];
-  /** Splay of the walking legs: rear legs sweep back by `back`, front legs forward by `fore`. */
-  back: number;
-  fore: number;
-  glands: number[];
-  drips: number[];
-  /** Segments from this index on hold their legs out instead of standing. */
-  held: number;
-}
+const R = 5.2;
+/** A thin bent limb (or antenna) at the thickness floor through the given points. */
+const limb = (fill: 'base' | 'second', ...p: XY[]): Prim => pa(fill, tube(p.map(([x, y]): P3 => [x, y, R])));
 
 /**
- * A centipede trunk: armoured tergites with a dark warning stripe on each, arched splayed legs
- * (femur out, tibia down; the rear ones sweep back, the front ones forward), violet gland bulbs
- * on alternate segments with bile drips, and legs held out on the reared segments.
+ * Walking legs under a low body: per hip, a femur reaching out level and a tibia dropping to the
+ * ground (a clear knee), angled back (forward at the very front); near legs green, far legs violet
+ * between them, so the fringe alternates.
  */
-function trunk(c: Crawl): ArtPiece[] {
-  const { sp } = c;
+function walk(xs: number[], y: number, back: number, fore: number): { near: Prim[]; far: Prim[] } {
   const near: Prim[] = [];
   const far: Prim[] = [];
-  const held: Prim[] = [];
-  const body: Prim[] = [];
-  const glands: Prim[] = [];
-  sp.forEach(([x, y, r], i) => {
-    const f = frame(sp, i);
-    const seg = el('base', x, y, r1(r * 0.82), r, r1(f.deg));
-    body.push(i ? sub(seg, 0.55) : seg);
-    body.push(sub(ca('second', ...f.L(-r * 0.5, -r * 0.82), ...f.L(-r * 0.5, r * 0.55), 5.8, 5.8), 0.4));
-    if (c.glands.includes(i)) {
-      const [gx, gy] = f.L(r * 0.05, -r * 0.92);
-      glands.push(ci('accent', gx, gy, r1(Math.max(8, r * 0.5))));
-      if (c.drips.includes(i))
-        glands.push(sub(lf('extra', r1(gx + 6), r1(gy + 2), r1(gx + 9), r1(gy + r * 0.95), 12, 0), 0.4));
-    }
-    const hip = f.L(0, r * 0.6);
-    if (i >= c.held) {
-      const k = f.L(r * 0.5, r + 22);
-      held.push(...leg('base', [hip, k, f.L(r * 1.5, r + 40)], 6.4));
-      return;
-    }
-    const s = i / Math.max(1, c.held - 1);
-    const dx = -c.back + (c.back + c.fore) * s;
-    const knee: XY = [r1(hip[0] + dx * 0.55), r1(hip[1] - 2)];
-    near.push(...leg('base', [hip, knee, [r1(hip[0] + dx * 1.25), -5]], 6.4));
-    if (i % 2 === 1) {
-      const fh: XY = [hip[0] + 7, hip[1] - 6];
-      far.push(...leg('second', [fh, [r1(fh[0] + dx * 0.6), r1(fh[1] - 6)], [r1(fh[0] + dx * 1.3), -7]], 6));
-    }
+  xs.forEach((x, i) => {
+    const dx = -back + ((back + fore) * i) / (xs.length - 1);
+    near.push(limb('base', [x, y], [r1(x + dx * 0.65), y + 2], [r1(x + dx), -5]));
+    far.push(limb('second', [x + 5, y - 4], [r1(x + 5 + dx * 0.7), y - 4], [r1(x + 5 + dx * 1.05), -6]));
   });
-  return [
-    pc('legsF', 'legBF', 1, ...far),
-    pc('legs', 'legFN', 2, ...near),
-    px('body', 'body', 3, { surface: 'chitin' }, ...body),
-    px('glands', 'body', 4, { surface: 'glossy', role: 'hook' }, ...glands),
-    ...(held.length ? [pc('held', 'armN', 5, ...held)] : []),
-  ];
+  return { near, far };
 }
 
-/** The long trailing last pair of legs, swept back like a second set of antennae. */
-const tailLegs = (sp: S3[], a: XY[], b: XY[]): Prim[] => {
-  const [x, y] = sp[0] as S3;
-  return [...leg('second', [[x, y], ...b], 5.2), ...leg('base', [[x, y + 4], ...a], 5.6)];
-};
+/** A sickle: a curved claw from base to tip, bulging to one side (`bulge` > 0: to the left of travel). */
+function sickle(base: XY, tip: XY, w: number, bulge: number): Prim {
+  const [dx, dy] = [tip[0] - base[0], tip[1] - base[1]];
+  const l = Math.hypot(dx, dy);
+  const [nx, ny] = [dy / l, -dx / l];
+  const m = (f: number, o: number): string => `${r1(base[0] + dx * f + nx * o)} ${r1(base[1] + dy * f + ny * o)}`;
+  return sub(
+    pa('accent', `M${m(0, w)}Q${m(0.55, bulge + w)} ${m(1, 0)}Q${m(0.5, bulge * 0.45)} ${m(0, -w)}Z`),
+    0.45,
+  );
+}
 
 /**
- * The head: a flat armoured plate (a raised dark crest plate when `crest`), segmented antennae
- * and the violet forcipules hooking forward from under it (`open` spreads them apart).
+ * The head: a flat wedge plate (tilted by `tilt`), an optional raised dark crest plate at its back,
+ * and the two sickle forcipules under it curving towards each other until the tips meet.
  */
-function head(
-  x: number,
-  y: number,
-  s: number,
-  tilt: number,
-  ant: XY[][],
-  open: number,
-  crest: boolean,
-): Prim[] {
+function head(x: number, y: number, s: number, tilt: number, crest: boolean): Prim[] {
   const a = (tilt * Math.PI) / 180;
   const P = (u: number, v: number): XY => [
     r1(x + (u * Math.cos(a) - v * Math.sin(a)) * s),
     r1(y + (u * Math.sin(a) + v * Math.cos(a)) * s),
   ];
   const poly = (...uv: XY[]) => uv.flatMap(([u, v]) => P(u, v));
-  const antennae = ant.flatMap((p) => leg('second', p, 5.2));
   return [
-    ...antennae,
-    po('base', ...poly([-22, -12], [0, -17], [26, -11], [34, 2], [22, 13], [-18, 14])),
-    ...(crest ? [sub(po('second', ...poly([-20, -11], [0, -24], [22, -14], [6, -8], [-12, -4])), 0.45)] : []),
-    lw(`M${P(-8, -12).join(' ')}Q${P(2, -2).join(' ')} ${P(-6, 10).join(' ')}`, 0.6),
-    ...claws('accent', [P(14, 12)], r1(26 * s), tilt + 10 - open, 0.75),
-    ...claws('accent', [P(4, 13)], r1(24 * s), tilt + 40 + open, 0.6),
+    po('base', ...poly([-18, -10], [2, -14], [24, -9], [30, 1], [20, 10], [-16, 11])),
+    ...(crest ? [sub(po('second', ...poly([-17, -9], [-6, -22], [8, -15], [2, -8], [-10, -5])), 0.45)] : []),
+    lw(`M${P(-6, -10).join(' ')}Q${P(2, 0).join(' ')} ${P(-4, 9).join(' ')}`, 0.6),
+    sickle(P(12, 6), P(36, 14), 6.5, 9),
+    sickle(P(6, 11), P(35, 18), 6.5, -10),
   ];
 }
 
-/* ------------------------------------------------- stage 1: a long low centipede on the prowl */
-
-const sp1: S3[] = [
-  [-72, -54, 17],
-  [-48, -56, 20],
-  [-22, -58, 21],
-  [4, -58, 21],
-  [30, -59, 21],
-  [56, -62, 20],
+/** Violet gland bulbs on the back (with an optional bile drip from the first listed). */
+const glands = (at: XY[], r: number, drip?: XY): Prim[] => [
+  ...at.map(([x, y]) => ci('accent', x, y, r)),
+  ...(drip ? [sub(lf('extra', drip[0], drip[1], drip[0] + 3, drip[1] + 18, 12, 0), 0.4)] : []),
 ];
-const ant = (...p: number[]): XY[] => p.flatMap((v, i) => (i % 2 ? [] : [[v, p[i + 1]] as XY]));
+
+const bands = { kind: 'bands', fill: 'second', n: 12, size: 0.32 } as const;
+
+/* ------------------------------------- stage 1: a long, low, flat centipede on many legs */
+
+const legs1 = walk(
+  Array.from({ length: 13 }, (_, i) => -70 + i * 10.5),
+  -26,
+  24,
+  12,
+);
 
 const sumpcrawl = form({
   id: 'sumpcrawl',
@@ -151,55 +85,88 @@ const sumpcrawl = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('cerci', 'tail1', 0, ...tailLegs(sp1, ant(-96, -66, -118, -60), ant(-92, -78, -110, -96))),
-    ...trunk({ sp: sp1, back: 30, fore: 26, glands: [0, 2, 4], drips: [2], held: 99 }),
+    pc(
+      'cerci',
+      'tail1',
+      0,
+      limb('second', [-78, -34], [-96, -50], [-118, -64]),
+      limb('base', [-78, -30], [-98, -40], [-120, -44]),
+    ),
+    pc('legsF', 'legBF', 1, ...legs1.far),
+    pc('legs', 'legFN', 2, ...legs1.near),
+    px(
+      'body',
+      'body',
+      3,
+      { surface: 'chitin', marking: bands },
+      pa(
+        'base',
+        tube([
+          [-82, -32, 8],
+          [-68, -33, 11],
+          [-40, -34, 13],
+          [0, -34, 13],
+          [40, -35, 13],
+          [64, -37, 12],
+        ]),
+      ),
+    ),
+    px(
+      'glands',
+      'body',
+      4,
+      { surface: 'glossy', role: 'hook' },
+      ...glands(
+        [
+          [-56, -46],
+          [-30, -47],
+          [-4, -47],
+          [22, -47],
+          [48, -48],
+        ],
+        8,
+        [-2, -46],
+      ),
+    ),
     px(
       'head',
       'head',
       6,
       { surface: 'chitin' },
-      ...head(
-        84,
-        -66,
-        1.05,
-        6,
-        [ant(98, -76, 116, -92, 128, -110), ant(92, -78, 100, -100, 102, -118)],
-        0,
-        false,
-      ),
+      limb('second', [84, -44], [96, -70], [104, -104]),
+      limb('second', [90, -42], [108, -62], [124, -84]),
+      ...head(78, -36, 1, 4, false),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [86, -72],
-      [100, -70],
+      [78, -42],
+      [91, -40],
     ],
-    size: 20,
+    size: 18,
     iris: 'accent',
   },
-  head: [84, -66],
-  mouth: [110, -52],
-  center: [-6, -58],
-  k: 0.9,
-  dx: -2,
+  head: [78, -36],
+  mouth: [108, -22],
+  center: [-6, -34],
+  dx: -4,
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'violet gland bulbs on alternate dark-striped acid-green segments, over arched legs that splay fore and aft',
+  hook: 'violet gland bulbs on a long, low, violet-striped acid-green centipede over a fringe of many bent legs',
 });
 
-/* ---------------------- stage 2: the front third reared, forcipules spread, glands swollen */
+/* ------------------ stage 2: the front third reared, held legs out and forcipules spread */
 
-const sp2: S3[] = [
-  [-84, -58, 17],
-  [-64, -52, 20],
-  [-38, -49, 22],
-  [-12, -51, 23],
-  [12, -62, 23],
-  [26, -84, 23],
-  [32, -108, 23],
-  [40, -130, 22],
-];
+const legs2 = walk(
+  Array.from({ length: 10 }, (_, i) => -80 + i * 10),
+  -24,
+  24,
+  10,
+);
+/** Legs held out from the reared column, bent at the knee, grasping forward. */
+const held = (ys: number[], x: number, fill: 'base' | 'second', o: number) =>
+  ys.map((y) => limb(fill, [x + o, y], [x + 24 + o, y - 4], [x + 34 + o, y + 10]));
 
 const sumpmaw = form({
   id: 'sumpmaw',
@@ -209,41 +176,93 @@ const sumpmaw = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('cerci', 'tail1', 0, ...tailLegs(sp2, ant(-104, -66, -122, -58), ant(-100, -78, -114, -94))),
-    ...trunk({ sp: sp2, back: 22, fore: 30, glands: [1, 3, 5, 7], drips: [3], held: 5 }),
+    pc(
+      'cerci',
+      'tail1',
+      0,
+      limb('second', [-88, -34], [-104, -52], [-124, -66]),
+      limb('base', [-88, -30], [-106, -40], [-128, -44]),
+    ),
+    pc('legsF', 'legBF', 1, ...legs2.far, ...held([-82, -110], 22, 'second', 4)),
+    pc('legs', 'legFN', 2, ...legs2.near),
+    px(
+      'body',
+      'body',
+      3,
+      { surface: 'chitin', marking: { ...bands, n: 9 } },
+      pa(
+        'base',
+        tube([
+          [-92, -30, 8],
+          [-78, -31, 12],
+          [-50, -32, 14],
+          [-20, -33, 15],
+          [4, -36, 16],
+          [20, -50, 16],
+        ]),
+      ),
+    ),
+    px(
+      'neck',
+      'body',
+      4,
+      { surface: 'chitin' },
+      pa(
+        'base',
+        tube([
+          [12, -42, 16],
+          [22, -62, 17],
+          [26, -88, 17],
+          [30, -112, 16],
+          [38, -130, 15],
+        ]),
+      ),
+      ...[-62, -84, -106].map((y) => sub(ca('second', 10, y - 4, 40, y + 6, 5.4, 5.4), 0.4)),
+    ),
+    pc('held', 'armN', 5, ...held([-70, -96, -120], 26, 'base', 0)),
+    px(
+      'glands',
+      'body',
+      6,
+      { surface: 'glossy', role: 'hook' },
+      ...glands(
+        [
+          [-64, -46],
+          [-36, -48],
+          [-8, -50],
+          [8, -72],
+          [12, -98],
+        ],
+        9.5,
+        [-34, -46],
+      ),
+    ),
     px(
       'head',
       'head',
-      6,
+      7,
       { surface: 'chitin' },
-      ...head(
-        60,
-        -152,
-        1.25,
-        14,
-        [ant(82, -168, 106, -174, 126, -160), ant(74, -170, 94, -188, 118, -192)],
-        26,
-        true,
-      ),
+      limb('second', [64, -156], [84, -176], [110, -180]),
+      limb('second', [68, -150], [94, -160], [118, -156]),
+      ...head(52, -142, 1.25, 18, true),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [64, -160],
-      [80, -156],
+      [54, -150],
+      [69, -145],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [60, -152],
-  mouth: [94, -128],
-  center: [-20, -56],
-  k: 0.9,
-  dx: 2,
+  head: [52, -142],
+  mouth: [84, -118],
+  center: [-20, -40],
+  dx: 4,
   motion: motion('slither', 'strike', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a striped centipede rearing its front third with violet forcipules spread, glands swollen and dripping',
+  hook: 'a striped centipede rearing its front third, legs held out to grab and sickle forcipules ready, violet glands swollen and dripping',
 });
 
 export default {

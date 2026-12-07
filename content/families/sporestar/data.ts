@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sporestar:
     'A harvestman of the old forest floor: one round, flat-bottomed ochre body slung between eight high-arched legs like the split rays of an earthstar, eyes on a little turret, moss tubercles on its back. Grown, it stalks on stilts with its long feeler legs raised.',
   sporegrove:
-    'Raised high on longer stilt legs mid-stride, the long feeler legs lifted forward. Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
+    'Raised high on longer stilt legs mid-stride, the long feeler legs lifted forward. Children in the First Wilds tap a Sporestar for luck; it bobs up and down on its legs and stalks off offended.',
 };

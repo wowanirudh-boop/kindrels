@@ -68,5 +68,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Spore + star: the earthstar likeness of its arched legs and its mossy forest floor; spore + grove. With the harvestman concept the "spore" part is only a habitat echo.',
   alternates: ["Puffstar", "Earthstride"],
-  lore: "Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.",
+  lore: "Children in the First Wilds tap a Sporestar for luck; it bobs up and down on its legs and stalks off offended.",
 };

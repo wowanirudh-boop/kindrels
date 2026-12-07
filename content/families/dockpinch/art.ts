@@ -244,6 +244,6 @@ const dockrivet = form({
 });
 
 export default {
-  provenance: provenance('content/families/dockpinch/brief.ts', 'T23d', 2),
+  provenance: provenance('content/families/dockpinch/brief.ts', 'T23d', 3),
   arts: [dockpinch, dockrivet],
 } satisfies FormArtModule;
