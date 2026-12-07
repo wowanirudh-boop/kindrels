@@ -43,7 +43,7 @@ const flipLeg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) => {
 /** A dorsal fin spine rising from the back at (x, y), leaning back, with a steel tip. */
 const spine = (x: number, y: number, h: number) => [
   lf('extra', x + 4, y + 10, x - h * 0.45, y - h, 26, -4),
-  sub(lf('accent', x - h * 0.3, y - h * 0.62, x - h * 0.45, y - h, 14, -2), 0.45),
+  sub(lf('accent', x - h * 0.26, y - h * 0.55, x - h * 0.45, y - h, 18, -2), 0.45),
 ];
 
 /** A seam across the pale underside (a belly scute) or across a flank plate. */
@@ -131,7 +131,7 @@ const lindhelm = form({
       { ...hide, role: 'hook' },
       el('base', 78, -314, 56, 38, 6),
       sub(el('base', 126, -298, 38, 22, 10), 0.5),
-      sub(ci('extra', 152, -306, 7.5), 0.4),
+      sub(ci('extra', 152, -306, 9), 0.4),
       sub(po('second', 120, -286, 128, -268, 136, -286), 0.4),
       sub(po('second', 140, -284, 146, -268, 154, -284), 0.4),
       ln('M162 -290Q130 -280 92 -292'),
@@ -155,7 +155,7 @@ const lindhelm = form({
   head: [84, -316],
   mouth: [150, -288],
   center: [-30, -100],
-  k: 0.6,
+  k: 0.585,
   dx: 22,
   dy: -2,
   motion: motion('sway', 'strike', 0.3, 0.025),

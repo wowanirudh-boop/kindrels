@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
   palette: { base: '#6E5574', second: '#F0A3B4', accent: '#C98A3C', extra: '#3E2D44' },
   typeCueSlot: 'accent',
   shapeCues: {
-    terra: 'a flat-bottomed mound of a body, ochre digging claws and slabs of packed loam',
+    terra: 'ochre digging claws, a flat-bottomed mound of dug earth and clods of packed loam in the fur',
     poison: 'bulbous sulphur blisters, vent bubbles and drips on the crust',
   },
   hook: 'the pink star of fleshy nose rays, larger every stage',
@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['terra'],
-      change: 'base: a round velvet mound with a small nose star, two spade paws splayed in front',
+      change:
+        'base: a small round pup with a big head, sitting up with its spade hands held at its chest and the nose star forward',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -55,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra'],
       change:
-        'a longer body tipped nose-down in a digging stroke, one spade paw raised; adds a saddle of packed loam slabs on the shoulders',
+        'a long, stretched digging pose, rump high on pushing hind feet, spade paws driven into a mound of earth; the star is larger',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -67,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra'],
       change:
-        'a towering shoulder hump shingled with loam plates; the forepaws become huge shovels planted in front; the star is a full ring',
+        'a high-shouldered bulldozer with huge elbowed shovel forelimbs and long ochre claws, head low between them; adds clods and stones of packed earth caught in a shoulder ruff',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -79,7 +80,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison'],
       change:
-        'long and low, sprawled on the shovels; the loam saddle has leached into acid-green crust with sulphur-yellow blisters and dripping vents',
+        'heavy shovel forelimbs like Loamhulk; the back has leached into an acid-green crust with lumpy sulphur blisters set into the hide and a drip',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
         'Regional branch (fjord only): a Loambore that levels up while dug into the sulphur vents of the fjord hot springs becomes Leachmaul instead of Loamhulk.',
@@ -88,7 +89,7 @@ export const brief: FamilyBrief = {
   lookAlikeWatch: [
     'Roster: Curlguard (round armoured digger); keep the soft velvet and the nose star, never scale armour.',
     'Archetypes avoided: a mole with a drill or sunglasses; a ground-type mole that is only a head in a hole; a sludge blob.',
-    'The loam slabs sit flat like turf, never as spikes or a shell.',
+    'The earth is clods caught in the fur, never a cap, shell or spikes.',
   ],
   nameNotes:
     'Loam + snout; loam + bore; loam + hulk; leach (toxins leaching from the vent) + maul. Shared sound: "loam/l-".',
