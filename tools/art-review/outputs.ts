@@ -1,6 +1,7 @@
 /** Maps a review command to the files it writes (HTML, and whether to screenshot it). */
 import { packet, sheets } from './packet';
 import { lintReport, preview } from './pages';
+import { pilotBSheets } from './pilotb';
 
 export interface Output {
   name: string;
@@ -20,5 +21,6 @@ export function outputs(page: string, arg: string): Output[] {
       { name: 'review', html: packet(), png: false },
       ...sheets().map((s) => ({ ...s, png: true, width: 1100 })),
     ];
+  if (page === 'pilot-b') return pilotBSheets().map((s) => ({ ...s, png: true, width: s.width ?? 1100 }));
   throw new Error(`unknown page ${page}`);
 }
