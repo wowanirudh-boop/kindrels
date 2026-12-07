@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a low sprawling monitor, belly near the ground, elbows and knees bent out, head raised on a long neck and a whip tail',
+      change:
+        'base: a low sprawling monitor, belly near the ground, elbows and knees bent out, head raised on a long neck and a whip tail',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -49,8 +50,7 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dragon'],
-      change:
-        'a heavier, deeper head and thicker jointed legs; a ribbed teal frill flares around the neck',
+      change: 'a heavier, deeper head and thicker jointed legs; a ribbed teal frill flares around the neck',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],

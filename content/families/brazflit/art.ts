@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'brazflit';
 /** Ember-orange wings, a cream fuzzy collar, a gold lantern glow, coal-dark eye-spots and legs. */
@@ -322,7 +338,14 @@ const brazlantern = form({
       sub(lf('accent', -78, -22, -80, -6, 12, -2), 0.4),
       sub(lf('accent', -50, -20, -44, -4, 12, -2), 0.4),
       ...coal(-70, -96, 15),
-      ...veins([4, -112], [[-104, -100], [-84, -50], [-50, -30]]),
+      ...veins(
+        [4, -112],
+        [
+          [-104, -100],
+          [-84, -50],
+          [-50, -30],
+        ],
+      ),
     ),
     px(
       'abdomen',
@@ -369,7 +392,14 @@ const brazlantern = form({
       sub(lf('second', 10, -154, -98, -212, 14, 10), 0.45),
       mk(ci('extra', -124, -200, 24)),
       ...coal(-58, -164, 18),
-      ...veins([18, -136], [[-104, -200], [-114, -156], [-70, -118]]),
+      ...veins(
+        [18, -136],
+        [
+          [-104, -200],
+          [-114, -156],
+          [-70, -118],
+        ],
+      ),
     ),
     px(
       'head',

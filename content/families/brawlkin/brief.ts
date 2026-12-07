@@ -21,13 +21,13 @@ export const brief: FamilyBrief = {
   shapeCues: {
     fighting: 'big rounded red fists on trapezoid forearms, a squared boxer guard',
   },
-  hook: 'red club fists folded under the head, ready to punch',
+  hook: 'faceted club heels on folded raptorial arms, red on the striking face',
   anchors: [
-    'stalked compound eyes with a violet band',
+    'stalked violet eyes with a dark midband',
     'a segmented green body with a pale belly',
     'a violet-spotted tail fan',
   ],
-  eyes: 'compound eyes on stalks, violet irises; no other face beyond small mouthparts',
+  eyes: 'eyes on stalks, violet with a dark midband across each (a three-band eye); no other face beyond small mouthparts',
   stages: [
     {
       formId: formId('brawlkin'),

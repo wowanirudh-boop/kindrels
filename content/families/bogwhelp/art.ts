@@ -4,12 +4,12 @@ import {
   el,
   form,
   lf,
-  po,
   limb,
   lw,
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -42,9 +42,22 @@ function ridge(pts: XY[], h: number[], w: number) {
     const tip: XY = [r(p[0] + ty * hh - tx * hh * 0.45), r(p[1] - tx * hh - ty * hh * 0.45)];
     const base: XY = [r(p[0] + tx * w * 0.5), r(p[1] + ty * w * 0.5)];
     const back: XY = [r(p[0] - tx * w * 0.6), r(p[1] - ty * w * 0.6)];
-    const plate = po('accent', back[0], back[1], tip[0], tip[1], base[0], base[1], r(p[0] - ty * 3), r(p[1] + tx * 3));
+    const plate = po(
+      'accent',
+      back[0],
+      back[1],
+      tip[0],
+      tip[1],
+      base[0],
+      base[1],
+      r(p[0] - ty * 3),
+      r(p[1] + tx * 3),
+    );
     out.push(i === 0 ? plate : sub(plate, 0.45));
-    if (i % 2 === 1) out.push(lw(`M${base[0]} ${base[1]}L${r((base[0] + tip[0] * 2) / 3)} ${r((base[1] + tip[1] * 2) / 3)}`, 0.6));
+    if (i % 2 === 1)
+      out.push(
+        lw(`M${base[0]} ${base[1]}L${r((base[0] + tip[0] * 2) / 3)} ${r((base[1] + tip[1] * 2) / 3)}`, 0.6),
+      );
   }
   return out;
 }
@@ -157,7 +170,14 @@ const bogwhelp = form({
         marking: { kind: 'spots', fill: 'second', n: 6, size: 0.07, seed: 3, area: [0.1, 0, 0.9, 0.5] },
       },
       el('base', -2, -40, 56, 24, -3),
-      pa('base', tube([[36, -46, 20], [54, -88, 15], [64, -128, 13]])),
+      pa(
+        'base',
+        tube([
+          [36, -46, 20],
+          [54, -88, 15],
+          [64, -128, 13],
+        ]),
+      ),
       lw('M44 -64Q54 -70 58 -62', 0.6),
       lw('M52 -88Q62 -94 66 -86', 0.6),
     ),
@@ -251,7 +271,14 @@ const bogdragoon = form({
         marking: { kind: 'spots', fill: 'second', n: 7, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] },
       },
       el('base', -6, -54, 62, 32, -3),
-      pa('base', tube([[34, -62, 26], [48, -96, 21], [56, -128, 19]])),
+      pa(
+        'base',
+        tube([
+          [34, -62, 26],
+          [48, -96, 21],
+          [56, -128, 19],
+        ]),
+      ),
       lw('M42 -82Q54 -90 60 -80', 0.6),
     ),
     px(

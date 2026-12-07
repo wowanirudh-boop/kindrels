@@ -34,7 +34,10 @@ type XY = [number, number];
 function wing(s: XY, e: XY, w: XY, tips: XY[], back: XY, arm: number, thumb: number, glow = true) {
   const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
   const all = [...tips, back];
-  const c: XY = [all.reduce((a, p) => a + p[0], 0) / all.length, all.reduce((a, p) => a + p[1], 0) / all.length];
+  const c: XY = [
+    all.reduce((a, p) => a + p[0], 0) / all.length,
+    all.reduce((a, p) => a + p[1], 0) / all.length,
+  ];
   const out = (p: XY, by: number): XY => {
     const dx = p[0] - c[0];
     const dy = p[1] - c[1];
@@ -140,17 +143,11 @@ const bonfox = form({
           [-112, -150],
         ],
         [-48, -104],
-        6.8,
+        6.2,
         30,
       ),
     ),
-    px(
-      'chest',
-      'body',
-      5,
-      fur,
-      sub(tuft('second', [36, -118], [42, -78], 4, 34), 0.45),
-    ),
+    px('chest', 'body', 5, fur, sub(tuft('second', [36, -118], [42, -78], 4, 34), 0.45)),
     px(
       'head',
       'head',
@@ -163,7 +160,13 @@ const bonfox = form({
       ln('M108 -97Q98 -93 88 -95'),
       sub(tuft('base', [30, -110], [16, -98], 3, 22), 0.45),
     ),
-    pc('ear', 'earN', 7, lf('base', 66, -152, 78, -196, 26, -2), mk(lf('second', 67, -158, 77, -190, 14, -2))),
+    pc(
+      'ear',
+      'earN',
+      7,
+      lf('base', 66, -152, 78, -196, 26, -2),
+      mk(lf('second', 67, -158, 77, -190, 14, -2)),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -252,7 +255,7 @@ const bonflare = form({
           [-94, -100],
         ],
         [-52, -106],
-        7,
+        6.2,
         150,
       ),
     ),
@@ -276,7 +279,13 @@ const bonflare = form({
       sub(el('extra', 114, -118, 7.5, 7), 0.4),
       ln('M108 -109Q98 -105 88 -107'),
     ),
-    pc('ear', 'earN', 7, lf('base', 68, -162, 78, -204, 26, -2), mk(lf('second', 69, -168, 77, -198, 14, -2))),
+    pc(
+      'ear',
+      'earN',
+      7,
+      lf('base', 68, -162, 78, -204, 26, -2),
+      mk(lf('second', 69, -168, 77, -198, 14, -2)),
+    ),
   ],
   eyes: {
     style: 'round',

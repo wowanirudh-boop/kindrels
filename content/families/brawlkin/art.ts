@@ -57,34 +57,63 @@ const fan = (root: XY, a: number, len: number) => {
 };
 
 /**
- * A raptorial arm: a green upper segment from the shoulder to the wrist, a red forearm swelling
- * into the club (a heel-shaped knob with a knuckle seam), and the cream dactyl spike folded back
- * along the forearm like a jackknife. `s` sizes the club.
+ * A raptorial arm: an upper segment from the shoulder to the wrist, the forearm (propodus) out to
+ * the club, and the club itself: the swollen, faceted heel of the folded dactyl, green with a red
+ * striking face at the front, a facet seam, and the cream dactyl spike folded back along the
+ * forearm from a hinge seam. `s` sizes the club.
  */
 const fist = (sh: XY, wr: XY, c: XY, s: number, fill: 'base' | 'second' = 'base') => {
   const r = Math.round;
-  const ang = (Math.atan2(c[1] - wr[1], c[0] - wr[0]) * 180) / Math.PI;
-  const a = (ang * Math.PI) / 180;
-  const ox = Math.sin(a);
-  const oy = -Math.cos(a);
+  const a = Math.atan2(c[1] - wr[1], c[0] - wr[0]);
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  // "Up" across the arm (towards -y when the arm points right).
+  const vx = uy;
+  const vy = -ux;
+  const L = (u: number, v: number): [number, number] => [
+    r(c[0] + ux * u * s + vx * v * s),
+    r(c[1] + uy * u * s + vy * v * s),
+  ];
+  const P = (...pts: [number, number][]) => pts.flat();
+  const ang = (a * 180) / Math.PI;
+  const hinge = L(-0.35, 0.62);
   return [
     ca(fill, sh[0], sh[1], wr[0], wr[1], r(s * 0.42), r(s * 0.45)),
-    sub(ca('accent', wr[0], wr[1], c[0], c[1], r(s * 0.42), r(s * 0.62)), 0.5),
+    sub(ca(fill, wr[0], wr[1], ...L(-0.5, 0), r(s * 0.44), r(s * 0.56)), 0.5),
     sub(
-      el('accent', r(c[0] + Math.cos(a) * s * 0.25), r(c[1] + Math.sin(a) * s * 0.25), s, r(s * 0.8), r(ang)),
+      po(
+        'base',
+        ...P(
+          L(-0.7, 0.55),
+          L(-0.1, 0.8),
+          L(0.55, 0.62),
+          L(0.95, 0.15),
+          L(0.85, -0.5),
+          L(0.35, -0.82),
+          L(-0.45, -0.62),
+          L(-0.8, -0.05),
+        ),
+      ),
       0.5,
     ),
-    lw(
-      `M${r(c[0] + ox * s * 0.7)} ${r(c[1] + oy * s * 0.7)}Q${r(c[0] + Math.cos(a) * s * 0.3)} ${r(c[1] + Math.sin(a) * s * 0.3)} ${r(c[0] - ox * s * 0.65)} ${r(c[1] - oy * s * 0.65)}`,
-      0.6,
+    sub(
+      po(
+        'accent',
+        ...P(
+          L(0.25, 0.72),
+          L(0.55, 0.62),
+          L(0.95, 0.15),
+          L(0.85, -0.5),
+          L(0.35, -0.82),
+          L(0.12, -0.76),
+          L(0.08, -0.1),
+        ),
+      ),
+      0.45,
     ),
-    ...claws(
-      'second',
-      [[r(c[0] + ox * s * 0.55), r(c[1] + oy * s * 0.55)]],
-      r(s * 1.1),
-      ang + 180,
-      ang > 90 || ang < -90 ? 0.3 : -0.3,
-    ),
+    lw(`M${L(-0.1, 0.78).join(' ')}L${L(-0.15, -0.68).join(' ')}`, 0.6),
+    lw(`M${hinge.join(' ')}L${L(0.1, 0.2).join(' ')}`, 0.6),
+    ...claws('second', [hinge], r(s * 1.25), ang + 180, ang > 90 || ang < -90 ? 0.25 : -0.25),
   ];
 };
 
@@ -196,7 +225,7 @@ const brawlkin = form({
     px('fist', 'armN', 7, { role: 'hook' }, ...fist([42, -92], [66, -68], [86, -78], 20)),
   ],
   eyes: {
-    style: 'compound',
+    style: 'bar',
     at: [
       [40, -156],
       [74, -152],
@@ -294,7 +323,7 @@ const brawlprawn = form({
     px('fist', 'armN', 8, { role: 'hook' }, ...fist([40, -128], [70, -110], [92, -128], 22)),
   ],
   eyes: {
-    style: 'compound',
+    style: 'bar',
     at: [
       [34, -200],
       [68, -196],
@@ -426,7 +455,7 @@ const brawlhammer = form({
     px('fist', 'armN', 10, { role: 'hook' }, ...fist([20, -150], [64, -144], [98, -152], 26)),
   ],
   eyes: {
-    style: 'compound',
+    style: 'bar',
     at: [
       [20, -225],
       [54, -221],
