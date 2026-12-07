@@ -150,6 +150,10 @@ function fist(cx: number, cy: number, rx: number, ry: number, rot: number): Prim
   ];
 }
 
+/** Dorsal spines: pale steel thorns standing up and back along the top of the shell, one per point. */
+const spines = (at: XY[], h: number): Prim[] =>
+  at.map(([x, y]) => po('second', x - 8, y + 4, x + 7, y + 2, r1(x - 6), r1(y - h)));
+
 /** Walking legs: hip, raised knee, ankle, foot; near legs end in a pale dactyl hook. */
 const legs = (fill: PaletteSlot, list: XY[][], r: number, hook = false): Prim[] =>
   list.flatMap((pts) => jointLeg(fill, pts, r, hook ? { hook: 'second' } : {}));
@@ -333,6 +337,23 @@ const clackstar = form({
       ]),
     ),
     pc('fan', 'tail1', 3, ...tailFan(-86, -58, 24, 150, 20)),
+    px(
+      'spines',
+      'body',
+      3,
+      { surface: 'metal', role: 'feature' },
+      // Grown: a row of steel thorns along the back, from the carapace to the tail.
+      ...spines(
+        [
+          [-68, -86],
+          [-48, -95],
+          [-24, -102],
+          [0, -116],
+          [22, -116],
+        ],
+        18,
+      ),
+    ),
     pc(
       'abdomen',
       'body',

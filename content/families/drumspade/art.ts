@@ -3,7 +3,7 @@ import { ca, el, form, jointLeg, lf, lw, motion, po, provenance, px, sub } from 
 
 const family = 'drumspade';
 /** Soil-brown velvet, pale tan teeth, belly and wings, dark spade chitin, green rice shoots. */
-const palette = { base: '#9B6A44', second: '#E9D3A6', accent: '#4E3222', extra: '#7DBA48' };
+const palette = { base: '#C9935A', second: '#F3E2BE', accent: '#3E2618', extra: '#86D23C' };
 type XY = [number, number];
 const R = (v: number) => Math.round(v);
 
@@ -153,8 +153,8 @@ const drumspade = form({
       'crest',
       3,
       { role: 'feature' },
-      shoot([-34, -70], [-60, -138], 16, -6),
-      shoot([-22, -72], [-12, -150], 16, 4),
+      shoot([-36, -68], [-70, -144], 22, -6),
+      shoot([-20, -70], [-8, -156], 22, 4),
     ),
     px(
       'abdomen',
@@ -291,9 +291,9 @@ const drumsward = form({
       'crest',
       7,
       { role: 'feature' },
-      shoot([2, -144], [-26, -196], 15, -6),
-      shoot([14, -150], [14, -210], 15, 2),
-      shoot([26, -146], [50, -192], 15, 6),
+      shoot([0, -142], [-32, -200], 20, -6),
+      shoot([14, -148], [14, -214], 20, 2),
+      shoot([28, -144], [56, -196], 20, 6),
     ),
     px('shield', 'body', 8, { surface: 'glossy' }, ...shield(22, -110, 46, 40, -34)),
     px(

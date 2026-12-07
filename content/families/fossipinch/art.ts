@@ -215,7 +215,16 @@ const fossipinch = form({
       { surface: 'stone', role: 'feature', belly: { fill: 'second', depth: 0.14 } },
       ...shield([46, -86], 46, -54, -38),
     ),
-    pc('eyes', 'head', 6, ...stalk([34, -116], [26, -142], 6.5), ...stalk([62, -112], [64, -138], 7)),
+    pc(
+      'eyes',
+      'head',
+      6,
+      ...stalk([34, -116], [26, -142], 6.5),
+      ...stalk([62, -112], [64, -138], 7),
+      // Caps behind the eye tops, so the rig frame holds the eye outlines.
+      ci('second', 25, -161, 6),
+      ci('second', 65, -157, 6),
+    ),
     px('claw', 'armN', 7, { role: 'hook' }, ...chela([72, -42], [88, -44], -30, 26, 30)),
   ],
   eyes: {
@@ -313,7 +322,15 @@ const fossiclast = form({
       ...shield([44, -98], 50, -84, -44),
       ...horn([80, -112]),
     ),
-    pc('eyes', 'head', 6, ...stalk([30, -132], [22, -154], 7), ...stalk([60, -128], [60, -150], 7.5)),
+    pc(
+      'eyes',
+      'head',
+      6,
+      ...stalk([30, -132], [22, -154], 7),
+      ...stalk([60, -128], [60, -150], 7.5),
+      ci('second', 21, -173, 6),
+      ci('second', 60, -169, 6),
+    ),
     px('claw', 'armN', 7, { role: 'hook' }, ...chela([76, -54], [96, -84], -62, 30, 38)),
   ],
   eyes: {

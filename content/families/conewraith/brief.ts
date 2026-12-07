@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'single legendary form: a huge straight cone shell rising to the rear, four bold chamber walls and a central tube, the tip and underside streaming into a few broad, smooth pale wisps (never a jagged frill); a hooded head with two glowing eyes sits in the open end over a short fan of four arms curling under (hook: the cone; features: the hood and the arms)',
+        'single legendary form: a short, thick, straight cone shell laid nearly level, in three bold value steps (lilac, two broad dark chamber bands, a ghost-white rear) streaming off its tip in one smooth wisp; a big ghost-white head under a large dark hood with very large glowing eyes sits in the open end over three thick arms curling under (hook: the cone; features: the hood and the arms)',
       anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
     },
   ],
