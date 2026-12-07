@@ -11,6 +11,7 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -19,10 +20,14 @@ const family = 'hoopcoil';
 type XY = [number, number];
 type T = [number, number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
-/** Glossy black-brown rings, amber legs, cream keel spots, dark umber mouthparts. */
-const palette = { base: '#2B2522', second: '#D98A3A', accent: '#F1E4C0', extra: '#7A4E36' };
-/** Hoopflare: deep night blue rings, pale gold glowing keels, white-gold glow, dusk violet. */
-const flarePal = { base: '#1F2752', second: '#F2D27A', accent: '#FFF6D6', extra: '#6F7FD0' };
+/**
+ * One glossy black-brown body colour on every form; only the keel plates change: taupe on the
+ * juvenile, rust-umber on Hoopmarch, glowing pale gold on Hoopflare. Amber legs, cream spots.
+ */
+const BODY = '#3A2F2A';
+const palette = { base: BODY, second: '#D98A3A', accent: '#F1E4C0', extra: '#9A5A34' };
+/** Hoopflare: the same body; pale gold glowing keels, white-gold glow, amber legs. */
+const flarePal = { base: BODY, second: '#D98A3A', accent: '#F4D57E', extra: '#FFF6D6' };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Centre, radius, unit tangent (towards the head) and unit down-normal at body point i. */
@@ -138,18 +143,19 @@ function head(x: number, y: number, s: number, ant: S, cheek: S, lift = 0, nose 
   ];
 }
 
-/** Hoopcoil, the juvenile: paler dusky taupe rings and keels, cream spots, amber legs. */
-const juvPal = { base: '#5E544D', second: '#D98A3A', accent: '#F1E4C0', extra: '#2B2522' };
+/** Hoopcoil, the juvenile: the same body with dusky taupe keels, cream spots, amber legs. */
+const juvPal = { base: BODY, second: '#D98A3A', accent: '#F1E4C0', extra: '#8C7A6C' };
 
-/* Stage 1: a short, plump juvenile lying flat on the sand, head down, nosing the ground. */
+/* Stage 1: a short young millipede of few rings, flat on the sand, lifting its head to sniff the air. */
 const coilPts: T[] = [
-  [-76, -22, 16],
-  [-58, -36, 29],
-  [-32, -44, 36],
-  [-2, -46, 38],
-  [26, -42, 34],
-  [46, -32, 26],
-  [60, -24, 20],
+  [-92, -16, 12],
+  [-76, -25, 18],
+  [-54, -31, 23],
+  [-28, -34, 25],
+  [-2, -35, 25],
+  [24, -35, 24],
+  [44, -36, 22],
+  [58, -40, 19],
 ];
 
 const hoopcoil = form({
@@ -168,25 +174,25 @@ const hoopcoil = form({
       3,
       { role: 'hook' },
       ...rings(coilPts),
-      ...keels(coilPts, 1, 6, 'base', 'accent', 7.5, 1.02),
+      ...keels(coilPts, 1, 7, 'extra', 'accent', 6.5, 0.95),
     ),
-    px('legs', 'legFN', 4, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 3, 4, 5], 'second', 6, 7)),
-    px('head', 'head', 5, {}, ...head(72, -24, 1.05, 'second', 'extra', 0, true)),
+    px('legs', 'legFN', 4, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 3, 4, 5, 6], 'second', 6, 7, 16)),
+    px('head', 'head', 5, {}, ...head(70, -46, 1.1, 'second', 'base', 22)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [72, -30],
-      [86, -28],
+      [72, -54],
+      [88, -52],
     ],
-    size: 18,
+    size: 21,
   },
-  head: [72, -24],
-  mouth: [90, -12],
-  center: [-20, -36],
+  head: [70, -46],
+  mouth: [90, -32],
+  center: [-16, -30],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a short, plump flat-backed body of cream-brown square keels, lying flat with its head down in the sand',
+  hook: 'a short young millipede of taupe square keels with cream spots, flat on the sand with its head lifted',
   dx: 0,
 });
 
@@ -224,7 +230,7 @@ const hoopmarch = form({
       3,
       { role: 'hook' },
       ...rings(marchPts),
-      ...keels(marchPts, 1, 8, 'base', 'accent', 6.5),
+      ...keels(marchPts, 1, 8, 'extra', 'accent', 6.5),
     ),
     px(
       'legs',
@@ -233,7 +239,7 @@ const hoopmarch = form({
       { surface: 'chitin' },
       ...legs(marchPts, [1, 2, 3, 4, 5, 6, 7], 'second', 6, 7, 20),
     ),
-    px('head', 'head', 5, {}, ...head(66, -126, 1.1, 'second', 'extra', 4)),
+    px('head', 'head', 5, {}, ...head(66, -126, 1.1, 'second', 'base', 4)),
   ],
   eyes: {
     style: 'keen',
@@ -249,22 +255,27 @@ const hoopmarch = form({
   center: [-30, -40],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a long march of square keeled rings, cream-spotted, the front third raised',
+  hook: 'a long march of rust square keels with cream spots, the front third raised',
   dx: 0,
 });
 
-/* Branch: a night-blue millipede marching in a high arch, every keel glowing pale gold. */
+/*
+ * Branch: the same black-brown millipede glowing in the Starwell night: it lies in a low U, the
+ * tail curled up behind and the head raised, every keel a pale gold lamp and a radiant gold
+ * frill fanned behind its head.
+ */
 const flarePts: T[] = [
-  [-100, -28, 12],
-  [-86, -42, 16],
-  [-72, -66, 18],
-  [-52, -90, 19],
-  [-26, -102, 20],
-  [0, -100, 20],
-  [22, -84, 20],
-  [38, -62, 19],
-  [50, -42, 18],
-  [64, -32, 17],
+  [-96, -104, 11],
+  [-101, -80, 14],
+  [-95, -56, 17],
+  [-79, -38, 19],
+  [-57, -30, 20],
+  [-33, -29, 21],
+  [-9, -31, 21],
+  [14, -38, 21],
+  [31, -52, 20],
+  [41, -72, 19],
+  [46, -94, 18],
 ];
 
 const hoopflare = form({
@@ -275,51 +286,42 @@ const hoopflare = form({
   palette: flarePal,
   surface: 'glossy',
   pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      { surface: 'chitin' },
-      ...legs(flarePts, [1, 8], 'base', 5.5, -4, 18),
-      ...legs(flarePts, [4], 'base', 5.5, 0, 10),
-    ),
+    px('glowF', 'crest', 0, { surface: 'gel' }, rayFrill('accent', [46, -110], 22, 56, 120, 330, 7)),
+    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(flarePts, [4, 6], 'second', 5.5, -4, 18)),
     px('body', 'body', 3, {}, ...rings(flarePts)),
     px(
       'glow',
       'crest',
       4,
       { role: 'hook', surface: 'gel' },
-      ...keels(flarePts, 1, 9, 'second', 'accent', 5.5),
-      ca('second', -78, -54, -50, -100, 5),
-      ca('second', -44, -110, 22, -96, 5),
-      ca('second', 26, -92, 54, -46, 5),
+      ...keels(flarePts, 2, 10, 'accent', 'extra', 6, 1.05),
     ),
     px(
       'legs',
       'legFN',
       5,
       { surface: 'chitin' },
-      ...legs(flarePts, [1, 2, 7, 8], 'base', 6, 7, 18),
-      ...legs(flarePts, [3, 5], 'base', 5.5, 4, 12),
+      ...legs(flarePts, [3, 4, 5, 6, 7, 8], 'second', 6, 7, 18),
+      ...legs(flarePts, [1, 2], 'second', 5.5, 6, 14),
     ),
-    px('head', 'head', 6, {}, ...head(80, -32, 1.05, 'second', 'extra', 4)),
+    px('head', 'head', 6, {}, ...head(60, -110, 1.1, 'second', 'base', 4)),
   ],
   eyes: {
     style: 'glow',
     at: [
-      [80, -38],
-      [96, -36],
+      [62, -118],
+      [78, -116],
     ],
-    size: 19,
+    size: 20,
     iris: 'accent',
   },
-  head: [80, -32],
-  mouth: [98, -18],
-  center: [-20, -90],
+  head: [60, -110],
+  mouth: [78, -94],
+  center: [-30, -40],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a lattice of pale gold glowing keels along a night-blue body marching in a high arch',
-  dx: -8,
+  hook: 'a black-brown millipede in a low U, every keel a pale gold lamp, a radiant gold frill behind its head',
+  dx: 4,
 });
 
 export default {

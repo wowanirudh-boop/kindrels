@@ -21,8 +21,8 @@ import {
 const family = 'lithgaze';
 /** Rose-grey scales, pale belly, violet glyphs, pale runestone. */
 const palette = { base: '#9E7B82', second: '#EED9D4', accent: '#B463D6', extra: '#C9BDB7' };
-/** Lithmurk: venom-dark scales, acid-green glints, dark stone. */
-const murkPal = { base: '#5E4858', second: '#C9B5BC', accent: '#9BD43A', extra: '#3B2D3A' };
+/** Lithmurk: the same mauve scales and runestones, darkened; acid-green glyphs and venom. */
+const murkPal = { base: '#765866', second: '#DCC6C4', accent: '#9BD43A', extra: '#A3949A' };
 type XY = [number, number];
 type T = [number, number, number];
 
@@ -271,10 +271,13 @@ const lithglyph = form({
   dx: 2,
 });
 
-/** A hooked crescent spine with an acid glint. */
-const hook = (x: number, y: number, len: number): Prim[] => [
-  ...claws('extra', [[x, y]], len, -100, -0.55),
-  sub(ci('accent', x - 1, y - len * 0.3, 5.5), 0.4),
+/**
+ * A darkened runestone whose tip has grown into a hooked crescent spine curling back (Dark), its
+ * glyph turned acid green (Poison).
+ */
+const hookStone = (x: number, y: number, w: number, h: number): Prim[] => [
+  ...stone(x, y, w, h, -10),
+  ...claws('extra', [[x - 9, y - h + 7]], h * 0.6, -140, -0.7),
 ];
 
 /** Venom fangs with a hanging drip. */
@@ -336,9 +339,9 @@ const lithmurk = form({
       'crest',
       4,
       { surface: 'glossy', role: 'hook' },
-      ...hook(-48, -54, 38),
-      ...hook(-18, -58, 48),
-      ...hook(12, -58, 40),
+      ...hookStone(-42, -54, 24, 34),
+      ...hookStone(-12, -58, 28, 44),
+      ...hookStone(18, -58, 24, 36),
     ),
     pc(
       'legs',
@@ -358,7 +361,7 @@ const lithmurk = form({
     ),
   ],
   eyes: {
-    style: 'slit',
+    style: 'keen',
     at: [
       [80, -102],
       [100, -100],
@@ -371,7 +374,7 @@ const lithmurk = form({
   center: [-6, -40],
   motion: motion('breathe', 'lunge', 0.4, 0.02),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'hooked dark crescent spines along the back and venom dripping from the fangs',
+  hook: 'its runestone scutes darkened, each tip hooked into a crescent spine, and venom dripping from the fangs',
   k: 0.92,
   dx: 2,
 });

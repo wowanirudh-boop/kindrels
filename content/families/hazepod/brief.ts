@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'a lavender octopus whose arm tips fray into pale curling fog wisps',
   anchors: [
-    'lavender mantle swept up and back with violet chromatophore spots',
+    'lavender mantle with a row of three big violet spots',
     'pale undersides with sucker seams on the near arms',
     'bar-pupil octopus eyes on raised eye bulges',
   ],
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a big-eyed little octopus sitting upright, its egg-shaped mantle standing tall and its short wisp-tipped arms curled under it',
+        'base: a big-eyed little octopus hovering upright, its egg-shaped mantle tipped back with a row of three violet spots and its four short wisp-tipped arms fanned wide apart',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'posture changes to a jet pose: the long mantle sweeps up and back on a diagonal, the arms stream forward below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand',
+        'posture changes to a jet pose: the long spotted mantle sweeps up and back on a diagonal, the arms stream apart below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {

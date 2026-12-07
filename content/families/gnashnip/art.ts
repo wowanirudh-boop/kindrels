@@ -3,8 +3,8 @@ import { aLeg, type XY } from '../../art/plans/arachnid';
 import { claws, el, form, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'gnashnip';
-/** Red-brown head and legs, dark umber jaw fingers, pale lime pads, sand abdomen and leg bands. */
-const palette = { base: '#A8442C', second: '#3A1E16', accent: '#C6E070', extra: '#EBCB94' };
+/** Red-brown head and legs, sand abdomen and leg bands, pale lime pads, dark umber jaw fingers and bristles. */
+const palette = { base: '#A8442C', second: '#EBCB94', accent: '#C6E070', extra: '#3A1E16' };
 const r = Math.round;
 
 /**
@@ -28,12 +28,12 @@ function jaw(
   const mid = at(len * 0.26, 0);
   const out: Prim[] = [
     el('base', mid[0], mid[1], len * 0.36, t, a),
-    ...claws('second', [at(len * 0.5, -t * 0.4)], len * 0.6, a - gape, 0.5),
-    ...claws('second', [at(len * 0.5, t * 0.45)], len * 0.46, a + gape, -0.5),
+    ...claws('extra', [at(len * 0.5, -t * 0.4)], len * 0.6, a - gape, 0.5),
+    ...claws('extra', [at(len * 0.5, t * 0.45)], len * 0.46, a + gape, -0.5),
   ];
   if (near) {
     for (let i = 0; i < teeth; i++)
-      out.push(...claws('extra', [at(len * (0.5 + 0.12 * i), -t * 0.1)], 12, a + 60, 0.1));
+      out.push(...claws('second', [at(len * (0.5 + 0.12 * i), -t * 0.1)], 12, a + 60, 0.1));
     out.push(
       lw(
         `M${at(len * 0.18, -t * 0.85).join(' ')}Q${at(len * 0.28, 0).join(' ')} ${at(len * 0.18, t * 0.85).join(' ')}`,
@@ -49,7 +49,7 @@ function palp(pts: XY[], rad: number): Prim[] {
   const f = pts[pts.length - 1] as XY;
   const p = pts[pts.length - 2] as XY;
   const a = (Math.atan2(f[1] - p[1], f[0] - p[0]) * 180) / Math.PI;
-  return [...aLeg('base', pts, rad, { band: 'extra', at: 1 }), sub(el('accent', f[0], f[1], 11, 8, a), 0.45)];
+  return [...aLeg('base', pts, rad), sub(el('accent', f[0], f[1], 11, 8, a), 0.45)];
 }
 
 /** The hairy, sand-coloured segmented abdomen with red-brown bands and a bristle tuft at the rear. */
@@ -58,8 +58,8 @@ function abdomen(x: number, y: number, rx: number, ry: number, tilt: number, bri
   const rear: XY = [r(x - rx * Math.cos(t) * 0.9), r(y - rx * Math.sin(t) * 0.9)];
   const dir: XY = [-Math.cos(t), -Math.sin(t)];
   return [
-    el('extra', x, y, rx, ry, tilt),
-    sub(tuft('extra', rear, [r(rear[0] + dir[0] * bristle), r(rear[1] + dir[1] * bristle - 6)], 3, 26), 0.45),
+    el('second', x, y, rx, ry, tilt),
+    sub(tuft('second', rear, [r(rear[0] + dir[0] * bristle), r(rear[1] + dir[1] * bristle - 6)], 3, 26), 0.45),
   ];
 }
 
@@ -68,12 +68,12 @@ function head(x: number, y: number, rx: number, ry: number, tilt: number): Prim[
   return [
     el('base', r(x - rx * 0.85), r(y + ry * 0.25), r(rx * 0.7), r(ry * 0.7), tilt),
     el('base', x, y, rx, ry, tilt),
-    sub(el('extra', r(x + rx * 0.05), r(y - ry * 0.55), r(rx * 0.5), r(ry * 0.36), tilt), 0.45),
+    sub(el('second', r(x + rx * 0.05), r(y - ry * 0.55), r(rx * 0.5), r(ry * 0.36), tilt), 0.45),
     lw(`M${r(x - rx * 0.62)} ${r(y - ry * 0.7)}Q${r(x - rx * 0.4)} ${r(y)} ${r(x - rx * 0.62)} ${r(y + ry * 0.7)}`, 0.6),
   ];
 }
 
-/** Gnashnip: a low sprint, three pairs of thick legs splayed wide, palps and jaws thrust forward. */
+/** Gnashnip: a low sprint, three pairs of thick legs splayed wide, palps raised ahead, jaws thrust forward. */
 const gnashnip = form({
   id: 'gnashnip',
   family,
@@ -87,133 +87,52 @@ const gnashnip = form({
       'legsF',
       'legBF',
       1,
-      ...aLeg(
-        'base',
-        [
-          [34, -34],
-          [62, -62],
-          [86, -26],
-          [94, -4],
-        ],
-        7,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [14, -34],
-          [22, -66],
-          [44, -26],
-          [50, -4],
-        ],
-        7,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-4, -34],
-          [-26, -64],
-          [-52, -26],
-          [-60, -4],
-        ],
-        7,
-      ),
+      ...aLeg('base', [[40, -40], [64, -96], [90, -40], [98, -5.5]], 7),
+      ...aLeg('base', [[18, -40], [24, -100], [44, -40], [50, -5.5]], 7),
+      ...aLeg('base', [[-2, -40], [-22, -98], [-50, -40], [-58, -5.5]], 7),
     ),
-    pc(
-      'palpF',
-      'armF',
-      2,
-      ...palp(
-        [
-          [56, -50],
-          [80, -84],
-          [114, -82],
-        ],
-        7,
-      ),
-    ),
+    pc('palpF', 'armF', 2, ...palp([[52, -58], [74, -122], [104, -134]], 7)),
     px(
       'abdomen',
       'tail1',
       3,
       { surface: 'fur', marking: { kind: 'bands', fill: 'base', n: 4, size: 0.14, angle: 78 } },
-      ...abdomen(-46, -34, 42, 26, 4, 22),
+      ...abdomen(-44, -40, 38, 26, 4, 14),
     ),
     pc(
       'legsN',
       'legBN',
       4,
-      ...aLeg(
-        'base',
-        [
-          [-2, -28],
-          [-34, -62],
-          [-70, -22],
-          [-84, -4],
-        ],
-        8.6,
-        { band: 'extra' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [16, -26],
-          [10, -66],
-          [-4, -22],
-          [-8, -4],
-        ],
-        8.6,
-        { band: 'extra' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [34, -28],
-          [58, -64],
-          [74, -22],
-          [80, -4],
-        ],
-        8.6,
-        { band: 'extra' },
-      ),
+      ...aLeg('base', [[-4, -34], [-34, -92], [-72, -32], [-82, -5.5]], 8.6, { band: 'second' }),
+      ...aLeg('base', [[14, -32], [6, -96], [-8, -32], [-12, -5.5]], 8.6, { band: 'second' }),
+      ...aLeg('base', [[34, -34], [56, -94], [78, -32], [84, -5.5]], 8.6, { band: 'second' }),
     ),
-    pc('jawF', 'jaw', 5, ...jaw(62, -46, 62, 12, -4, 14, false)),
-    pc('head', 'head', 6, ...head(36, -48, 32, 26, -4)),
-    pc(
-      'palp',
-      'armN',
-      7,
-      ...palp(
-        [
-          [58, -40],
-          [92, -70],
-          [126, -60],
-        ],
-        8,
-      ),
-    ),
-    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(62, -34, 70, 15, 6, 16, true)),
+    pc('jawF', 'jaw', 5, ...jaw(56, -54, 56, 11, -4, 14, false)),
+    pc('head', 'head', 6, ...head(30, -54, 30, 25, -4)),
+    pc('palp', 'armN', 7, ...palp([[58, -42], [90, -94], [118, -108]], 8)),
+    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(56, -42, 62, 14, 6, 16, true)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [40, -62],
-      [56, -58],
+      [28, -70],
+      [43, -67],
     ],
-    size: 22,
+    size: 21,
   },
-  head: [40, -52],
-  mouth: [104, -36],
-  center: [0, -36],
-  dx: -18,
+  head: [30, -58],
+  mouth: [96, -42],
+  center: [0, -44],
+  dx: -14,
   motion: motion('breathe', 'pounce', 0.75, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'a huge two-part jaw thrust forward from the head, umber fingers with cream teeth; on the final the jaws gape and cross like shears',
 });
 
 /**
- * Gnashfang: a threat display. The hairy abdomen swings up high behind with a bristle crest, the
- * head drops low and forward, the front legs lift and the palps fling wide; the jaws grow enormous
- * with a row of cream teeth, gaping and crossed like shears.
+ * Gnashfang: a threat display. The hairy abdomen swings up high behind under a dark bristle
+ * crest, the head drops low and forward, a front leg lifts and the palps fling wide; the jaws grow
+ * enormous with a row of cream teeth, gaping and crossed like shears.
  */
 const gnashfang = form({
   id: 'gnashfang',
@@ -228,128 +147,47 @@ const gnashfang = form({
       'legsF',
       'legBF',
       1,
-      ...aLeg(
-        'base',
-        [
-          [26, -50],
-          [64, -96],
-          [100, -92],
-          [118, -74],
-        ],
-        7.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [8, -48],
-          [20, -86],
-          [44, -34],
-          [52, -4],
-        ],
-        7.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-12, -52],
-          [-28, -92],
-          [-50, -34],
-          [-56, -4],
-        ],
-        7.4,
-      ),
+      ...aLeg('base', [[30, -54], [62, -110], [90, -114], [104, -100]], 7.4),
+      ...aLeg('base', [[10, -50], [20, -100], [42, -40], [48, -5.5]], 7.4),
+      ...aLeg('base', [[-12, -54], [-26, -104], [-48, -40], [-54, -5.5]], 7.4),
     ),
-    pc(
-      'palpF',
-      'armF',
-      2,
-      ...palp(
-        [
-          [50, -66],
-          [62, -124],
-          [96, -150],
-        ],
-        7.4,
-      ),
-    ),
+    pc('palpF', 'armF', 2, ...palp([[46, -70], [50, -130], [82, -156]], 7.4)),
     px(
       'abdomen',
       'tail1',
       3,
       { surface: 'fur', marking: { kind: 'bands', fill: 'base', n: 5, size: 0.13, angle: 38 } },
-      ...abdomen(-52, -100, 52, 32, -48, 30),
-      // Bristle crest: three stiff tufts along the raised abdomen's back.
-      sub(tuft('second', [-58, -128], [-84, -142], 3, 24, false), 0.45),
-      sub(tuft('second', [-34, -144], [-50, -166], 3, 22, false), 0.45),
-      sub(tuft('second', [-82, -100], [-110, -104], 3, 22, false), 0.45),
+      ...abdomen(-44, -102, 46, 30, -52, 16),
+      // Bristle crest: three stiff dark tufts along the raised abdomen's back.
+      sub(tuft('extra', [-50, -128], [-74, -140], 3, 18, false), 0.45),
+      sub(tuft('extra', [-30, -142], [-42, -164], 3, 17, false), 0.45),
+      sub(tuft('extra', [-70, -104], [-96, -106], 3, 17, false), 0.45),
     ),
     pc(
       'legsN',
       'legBN',
       4,
-      ...aLeg(
-        'base',
-        [
-          [-10, -46],
-          [-44, -86],
-          [-82, -30],
-          [-96, -4],
-        ],
-        9.4,
-        { band: 'extra' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [12, -40],
-          [4, -84],
-          [-6, -30],
-          [-10, -4],
-        ],
-        9.4,
-        { band: 'extra' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [32, -44],
-          [70, -86],
-          [96, -40],
-          [104, -4],
-        ],
-        9.4,
-        { band: 'extra' },
-      ),
+      ...aLeg('base', [[-10, -46], [-40, -98], [-78, -34], [-88, -5.5]], 9.4, { band: 'second' }),
+      ...aLeg('base', [[10, -42], [4, -98], [-8, -34], [-12, -5.5]], 9.4, { band: 'second' }),
+      ...aLeg('base', [[30, -44], [62, -98], [86, -36], [92, -5.5]], 9.4, { band: 'second' }),
     ),
-    pc('jawF', 'jaw', 5, ...jaw(70, -52, 82, 14, -22, 26, false)),
-    pc('head', 'head', 6, ...head(40, -56, 38, 30, 12)),
-    pc(
-      'palp',
-      'armN',
-      7,
-      ...palp(
-        [
-          [58, -52],
-          [100, -104],
-          [142, -116],
-        ],
-        8.6,
-      ),
-    ),
-    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(66, -36, 92, 18, 18, 26, true, 3)),
+    pc('jawF', 'jaw', 5, ...jaw(60, -56, 64, 13, -20, 26, false)),
+    pc('head', 'head', 6, ...head(36, -58, 35, 29, 12)),
+    pc('palp', 'armN', 7, ...palp([[56, -50], [88, -104], [112, -124]], 8.6)),
+    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(58, -38, 74, 17, 18, 26, true, 3)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [46, -74],
-      [64, -68],
+      [36, -78],
+      [52, -73],
     ],
-    size: 24,
+    size: 23,
   },
-  head: [44, -60],
-  mouth: [130, -36],
-  center: [-10, -70],
-  dx: -14,
+  head: [40, -62],
+  mouth: [124, -28],
+  center: [-6, -76],
+  dx: -18,
   motion: motion('breathe', 'lunge', 0.8, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'a huge two-part jaw thrust forward from the head, umber fingers with cream teeth; on the final the jaws gape and cross like shears',

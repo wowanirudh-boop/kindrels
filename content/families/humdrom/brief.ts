@@ -44,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['psychic'],
-      change: 'base: a big-headed calf on long knobbed legs with one ringed orb hump and two ossicone knobs',
+      change:
+        'base: a big-headed calf couched on the sand like a resting camel, its long knobbed legs folded under it, with one ringed orb hump and two ossicone knobs',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -67,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'it drops into a low drake crouch: legs splayed and bent, the thick neck thrust forward level with the back, two long swept horns, triangular plates along the neck and over the orb hump, and a thick tail raised in an S-curve ending in a spade',
+        'it stands braced in a drake stance on splayed, bent legs; the long neck stays raised but arches up and forward with triangular plates along its back edge, two long swept horns replace the knobs, the ringed orb hump grows larger, and a thick tail rises in an S-curve ending in a spade',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-03): Humdrom levelled up while holding a dragon scale on the Starwell canyon rims.',

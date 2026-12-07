@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'gluedrip';
 /** Crimson body, leaf-green legs and wings, a violet venom drip, amber resin globs. */
@@ -18,34 +35,33 @@ const drop = (fill: 'accent' | 'extra' | 'second', c: XY, r: number, h: number) 
 const glueLeg = (pts: XY[], r: number, g: number) => {
   const f = pts[pts.length - 1] as XY;
   return [
-    ...jointLeg('second', pts, r, { knees: true }),
+    ...jointLeg('base', pts, r, { knees: true }),
     sub(ci('extra', f[0], f[1], g), 0.5),
     sub(drop('extra', [f[0] - g * 0.15, f[1] + g * 1.75], g * 0.55, g * 1.6), 0.5),
   ];
 };
 
-/** A walking leg with a leaf-shaped flange along its shin (a leaf-footed bug's leg). */
+/** A walking leg with a leaf-shaped flange along the back of its shin (a leaf-footed bug's leg). */
 const leafLeg = (pts: XY[], r: number, flange: number) => {
   const k = pts[1] as XY;
   const f = pts[2] as XY;
+  const len = Math.hypot(f[0] - k[0], f[1] - k[1]) || 1;
+  // Offset towards the back of the shin (away from the way the foot points).
+  const side = f[0] >= k[0] ? -1 : 1;
+  const ox = (side * Math.abs(f[1] - k[1]) * flange * 0.42) / len;
+  const oy = (-Math.abs(f[0] - k[0]) * flange * 0.2) / len;
+  const at = (t: number): XY => [
+    Math.round(k[0] + (f[0] - k[0]) * t + ox),
+    Math.round(k[1] + (f[1] - k[1]) * t + oy),
+  ];
+  const a = at(0.12);
+  const b = at(0.82);
+  const m = at(0.2);
+  const n = at(0.7);
   return [
-    sub(
-      lf(
-        'second',
-        k[0] + (f[0] - k[0]) * 0.12,
-        k[1] + (f[1] - k[1]) * 0.12,
-        k[0] + (f[0] - k[0]) * 0.8,
-        k[1] + (f[1] - k[1]) * 0.8,
-        flange,
-        f[0] > k[0] ? 0.35 : -0.35,
-      ),
-      0.5,
-    ),
-    ...jointLeg('second', pts, r, { hook: 'base', knees: true }),
-    lw(
-      `M${k[0] + (f[0] - k[0]) * 0.2} ${k[1] + (f[1] - k[1]) * 0.2}L${k[0] + (f[0] - k[0]) * 0.7} ${k[1] + (f[1] - k[1]) * 0.7}`,
-      0.6,
-    ),
+    ...jointLeg('base', pts, r, { hook: 'second', knees: true }),
+    sub(lf('second', a[0], a[1], b[0], b[1], flange, 0), 0.5),
+    lw(`M${m[0]} ${m[1]}L${n[0]} ${n[1]}`, 0.7),
   ];
 };
 
@@ -85,20 +101,15 @@ const head = (neck: XY, c: XY, tip: XY, r: number, venom: number, hooks: number)
       ),
       0.5,
     ),
-    lw(`M${c[0] + r * 0.4} ${c[1] + r * 0.35}Q${tip[0] - r * 0.3} ${c[1] + r * 0.3} ${tip[0] - r * 0.15} ${tip[1] - r * 0.25}`, 0.7),
+    lw(
+      `M${c[0] + r * 0.4} ${c[1] + r * 0.35}Q${tip[0] - r * 0.3} ${c[1] + r * 0.3} ${tip[0] - r * 0.15} ${tip[1] - r * 0.25}`,
+      0.7,
+    ),
   ];
   if (hooks > 0) {
-    const hx = c[0] + r * 0.55;
-    const hy = c[1] + r * 0.75;
-    out.push(
-      sub(
-        pa(
-          'second',
-          `M${hx - hooks * 0.3} ${hy - hooks * 0.2}Q${hx + hooks * 0.7} ${hy + hooks * 0.1} ${hx + hooks * 0.55} ${hy + hooks * 1.05}Q${hx + hooks * 0.25} ${hy + hooks * 0.45} ${hx - hooks * 0.35} ${hy + hooks * 0.45}Z`,
-        ),
-        0.5,
-      ),
-    );
+    // Two sickle mandibles under the beak, the far one first.
+    out.unshift(...claws('accent', [[c[0] + r * 0.1, c[1] + r * 0.55]], hooks * 0.85, 50, 0.55));
+    out.push(...claws('accent', [[c[0] + r * 0.5, c[1] + r * 0.6]], hooks, 25, 0.6));
   }
   out.push(sub(drop('accent', [tip[0] - 1, tip[1] + venom * 1.9], venom, venom * 1.9), 0.45));
   return out;
@@ -120,32 +131,32 @@ const gluedrip = form({
       'legFF',
       1,
       ...jointLeg(
-        'second',
+        'base',
         [
-          [30, -44],
-          [72, -64],
-          [96, -6],
+          [28, -46],
+          [64, -70],
+          [88, -9],
         ],
-        7.5,
-        { hook: 'base' },
+        8,
+        { hook: 'second' },
       ),
       ...jointLeg(
-        'second',
+        'base',
         [
-          [-6, -44],
-          [-60, -70],
-          [-96, -6],
+          [-4, -46],
+          [-50, -76],
+          [-80, -9],
         ],
-        7.5,
-        { hook: 'base' },
+        8,
+        { hook: 'second' },
       ),
       ...glueLeg(
         [
-          [44, -62],
-          [72, -110],
-          [116, -118],
+          [44, -70],
+          [56, -126],
+          [92, -158],
         ],
-        7.5,
+        8,
         14,
       ),
     ),
@@ -153,13 +164,13 @@ const gluedrip = form({
       'abdomen',
       'body',
       2,
-      { ...chitin, belly: { fill: 'accent', depth: 0.22 } },
-      el('base', -62, -64, 76, 44, -3),
+      { ...chitin, belly: { fill: 'accent', depth: 0.2 } },
+      el('base', -50, -64, 66, 44, -4),
       ...venomMarks(
         [
-          [-110, -58],
-          [-72, -52],
-          [-34, -52],
+          [-92, -58],
+          [-56, -52],
+          [-20, -54],
         ],
         9,
       ),
@@ -169,34 +180,41 @@ const gluedrip = form({
       'body',
       3,
       chitin,
-      el('base', 26, -72, 32, 28, -10),
-      sub(pa('base', 'M4 -94Q26 -106 50 -92L46 -80Q26 -90 8 -80Z'), 0.5),
+      el('base', 26, -74, 32, 28, -10),
+      sub(pa('base', 'M4 -96Q26 -108 50 -94L46 -82Q26 -92 8 -82Z'), 0.5),
     ),
-    px('pads', 'body', 4, chitin, ...leaf([30, -86], [-74, -104], 42, -0.1)),
+    px(
+      'pads',
+      'body',
+      4,
+      chitin,
+      ...leaf([22, -98], [-62, -124], 38, 0.1),
+      ...leaf([30, -86], [-78, -96], 44, -0.1),
+    ),
     pc(
       'legsN',
       'legFN',
       5,
       ...leafLeg(
         [
-          [8, -48],
-          [-52, -76],
-          [-112, -6],
+          [8, -50],
+          [-46, -80],
+          [-100, -9],
         ],
-        8,
+        8.5,
         26,
       ),
       ...leafLeg(
         [
-          [34, -50],
-          [70, -80],
-          [70, -6],
+          [34, -52],
+          [66, -84],
+          [64, -9],
         ],
-        8,
+        8.5,
         20,
       ),
     ),
-    px('head', 'head', 6, chitin, ...head([48, -78], [84, -84], [134, -40], 20, 9, 0)),
+    px('head', 'head', 8, chitin, ...head([42, -84], [86, -112], [146, -70], 30, 10, 0)),
     pc(
       'antenna',
       'earN',
@@ -204,9 +222,9 @@ const gluedrip = form({
       ...jointLeg(
         'second',
         [
-          [88, -100],
-          [104, -138],
-          [136, -156],
+          [92, -136],
+          [112, -176],
+          [144, -194],
         ],
         8,
       ),
@@ -218,11 +236,11 @@ const gluedrip = form({
       { role: 'hook' },
       ...glueLeg(
         [
-          [52, -60],
-          [100, -96],
-          [148, -104],
+          [50, -60],
+          [86, -40],
+          [118, -38],
         ],
-        8,
+        8.5,
         17,
       ),
     ),
@@ -230,14 +248,14 @@ const gluedrip = form({
   eyes: {
     style: 'round',
     at: [
-      [86, -92],
-      [100, -92],
+      [88, -122],
+      [106, -122],
     ],
-    size: 22,
+    size: 27,
   },
-  head: [84, -84],
-  mouth: [130, -44],
-  center: [-30, -64],
+  head: [86, -112],
+  mouth: [142, -74],
+  center: [-24, -64],
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws'],
   hook: 'forelegs held out in front, each foot buried in a dripping glob of amber resin',
@@ -267,24 +285,24 @@ const gluelance = form({
       'legFF',
       1,
       ...jointLeg(
-        'second',
+        'base',
         [
           [10, -118],
           [56, -150],
-          [92, -6],
+          [92, -10],
         ],
         10.5,
-        { hook: 'base' },
+        { hook: 'second' },
       ),
       ...jointLeg(
-        'second',
+        'base',
         [
           [-20, -110],
           [-80, -150],
-          [-112, -6],
+          [-112, -10],
         ],
         10.5,
-        { hook: 'base' },
+        { hook: 'second' },
       ),
       ...glueLeg(
         [
@@ -321,7 +339,7 @@ const gluelance = form({
         [
           [-4, -112],
           [-70, -150],
-          [-138, -6],
+          [-138, -10],
         ],
         11,
         30,
@@ -330,14 +348,14 @@ const gluelance = form({
         [
           [22, -120],
           [76, -150],
-          [72, -6],
+          [72, -10],
         ],
         11,
         24,
       ),
     ),
     px('thorax', 'body', 6, chitin, ...shield(24, -150)),
-    px('head', 'head', 7, chitin, ...head([42, -176], [70, -212], [128, -150], 22, 12, 30)),
+    px('head', 'head', 10, chitin, ...head([40, -174], [72, -214], [136, -150], 28, 12, 50)),
     pc(
       'antenna',
       'earN',
@@ -345,9 +363,9 @@ const gluelance = form({
       ...jointLeg(
         'second',
         [
-          [66, -228],
-          [72, -276],
-          [104, -306],
+          [70, -240],
+          [80, -282],
+          [112, -306],
         ],
         9.5,
       ),
@@ -360,8 +378,8 @@ const gluelance = form({
       ...glueLeg(
         [
           [44, -160],
-          [100, -190],
-          [134, -250],
+          [104, -186],
+          [144, -246],
         ],
         11,
         20,
@@ -369,15 +387,15 @@ const gluelance = form({
     ),
   ],
   eyes: {
-    style: 'keen',
+    style: 'round',
     at: [
-      [70, -222],
-      [84, -222],
+      [72, -226],
+      [90, -226],
     ],
-    size: 24,
+    size: 28,
   },
-  head: [70, -212],
-  mouth: [124, -154],
+  head: [72, -214],
+  mouth: [130, -156],
   center: [-40, -110],
   motion: motion('sway', 'pounce', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],

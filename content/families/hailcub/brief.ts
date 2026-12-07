@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'astra'],
       change:
-        'base: a big-headed cub caught digging: rump and three mantle plates high, head down between short clawed forepaws',
+        'base: a big-headed cub standing square on short clawed legs, head up and alert, a stub tail up and a pale mantle from crown to rump topped with three small plates',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'astra'],
       change:
-        'a low brawler stance, head lowered and forepaws splayed; the plates grow into a raised ridge of five; huge digging claws',
+        'a lunging brawler stance: the shoulders hunch into a raised hump ridged with five plates, the longer snout swings low and forward and the hind legs drive back; huge digging claws',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -69,7 +69,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'astra'],
       change:
-        'stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters; rump and head both low',
+        'rears up on its hind legs, forepaws raised with huge claws and head high; the pale mantle grows into a hump down its back pocked with ringed impact craters',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

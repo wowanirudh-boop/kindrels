@@ -2,10 +2,10 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   el,
   form,
-  hemBand,
   hollowEyes,
   lf,
   lw,
+  mk,
   motion,
   pa,
   pc,
@@ -13,7 +13,6 @@ import {
   px,
   sub,
   tube,
-  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'inkwisp';
@@ -58,6 +57,57 @@ function scales(rows: [number, number, number, number][], n: number, sz: number)
   });
 }
 
+/**
+ * Ghost: the rear body hangs and trails off into smoke tongues instead of a tail fin. Each tongue
+ * is [x0, x1, len, sway]: rooted between x0 and x1 at `y` (hidden under the body), it hangs `len`
+ * down and drifts `sway` sideways at the tip, with a pale wisp of mist along its inner edge.
+ */
+function smoke(y: number, tongues: [number, number, number, number][]) {
+  return tongues.flatMap(([x0, x1, len, sway]) => {
+    const w = x1 - x0;
+    const tx = (x0 + x1) / 2 + sway;
+    const ty = y + len;
+    const d = `M${x0} ${y}C${r(x0 - 4)} ${r(y + len * 0.5)} ${r(tx - w * 0.5)} ${r(ty - len * 0.3)} ${r(tx - w * 0.12)} ${ty}Q${r(tx + w * 0.1)} ${r(ty + 3)} ${r(tx + w * 0.18)} ${r(ty - w * 0.3)}C${r(tx + w * 0.4)} ${r(ty - len * 0.45)} ${r(x1 + 4)} ${r(y + len * 0.4)} ${x1} ${y}Z`;
+    const h = lf('second', r(x0 + w * 0.3), r(y + len * 0.2), r(tx - w * 0.06), r(ty - len * 0.16), 14, 0.2);
+    return [pa('base', d), mk(h)];
+  });
+}
+
+/**
+ * The ink-cloud fin (the line's signature): a billowing cloud of ink rising from the back, rooted
+ * along the line from `a` (rear) to `b` (front), with `n` round billows; the middle billows rise
+ * highest (`h`). The root line is hidden under the body.
+ */
+function inkCloud(a: XY, b: XY, n: number, h: number) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u: XY = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const up: XY = [u[1], -u[0]];
+  const step = len / n;
+  const P = (t: number, lift: number): XY => [
+    r(a[0] + u[0] * len * t + up[0] * lift),
+    r(a[1] + u[1] * len * t + up[1] * lift),
+  ];
+  const lift = (t: number) => h * Math.sin(Math.PI * Math.min(1, Math.max(0, t))) ** 0.8;
+  let d = `M${P(0, -6).join(' ')}L${P(0, lift(0.02) * 0.6).join(' ')}`;
+  for (let i = 0; i < n; i++) {
+    const t0 = i / n;
+    const t1 = (i + 1) / n;
+    const hb = step * (0.75 + 0.2 * Math.sin(Math.PI * ((i + 0.5) / n)));
+    const s0 = lift(t0) * 0.75;
+    const s1 = i === n - 1 ? 0 : lift(t1) * 0.75;
+    const c1 = P(t0 - 0.12 / n, s0 + hb);
+    const c2 = P(t1 + 0.12 / n, s1 + hb);
+    d += `C${c1.join(' ')} ${c2.join(' ')} ${P(t1, s1).join(' ')}`;
+  }
+  d += `L${P(1, -6).join(' ')}Z`;
+  // A curl of ink inside the biggest billow.
+  const c = P(0.5, lift(0.5) * 0.7);
+  return [
+    pa('accent', d),
+    lw(`M${r(c[0] - step * 0.3)} ${r(c[1] + 4)}Q${r(c[0] - step * 0.1)} ${r(c[1] - step * 0.3)} ${r(c[0] + step * 0.25)} ${r(c[1] - 2)}`, 0.7),
+  ];
+}
+
 /** A carp head: skull, a gill cover seam, round lips and two barbels. */
 function carpHead(x: number, y: number, s: number, barbel: number) {
   return [
@@ -93,28 +143,31 @@ const inkwisp = form({
       'tail1',
       2,
       { surface: 'gel', role: 'hook' },
-      wispTrail('base', [-24, -176], [-16, -96], 86, { angle: 166, lobes: 3, curl: 1 }),
+      ...smoke(-116, [
+        [-52, -20, 80, -18],
+        [-28, 4, 66, -14],
+        [-4, 22, 48, -10],
+      ]),
       pa(
         'base',
         tube([
-          [-20, -150, 22],
-          [-50, -160, 15],
-          [-80, -172, 11],
-          [-98, -190, 8],
-          [-90, -208, 6],
-          [-74, -204, 6],
-          [-76, -190, 5.5],
+          [-20, -148, 22],
+          [-52, -160, 16],
+          [-78, -180, 12.5],
+          [-80, -206, 10],
+          [-60, -218, 8.5],
+          [-44, -204, 7],
+          [-54, -192, 6],
+          [-64, -198, 5.5],
         ]),
       ),
-      hemBand('second', -140, -30, -108, 40, { n: 3, h: 7 }),
     ),
     px(
       'dorsal',
       'crest',
       3,
-      {},
-      pa('accent', 'M52 -176C30 -206 -4 -210 -26 -196L-16 -190L-28 -180C-6 -180 18 -176 36 -168Z'),
-      lw('M28 -184L6 -196', 0.6),
+      { role: 'feature' },
+      ...inkCloud([-40, -176], [56, -188], 4, 42),
     ),
     px(
       'body',
@@ -146,9 +199,9 @@ const inkwisp = form({
         [100, -148],
       ],
       size: 22,
-      iris: 'second',
+      iris: 'extra',
     },
-    'second',
+    'extra',
   ),
   head: [78, -134],
   mouth: [116, -120],
@@ -187,16 +240,18 @@ const inkwraith = form({
           [-72, -168, 5.5],
         ]),
       ),
-      wispTrail('base', [-94, -146], [-60, -110], 66, { angle: 96, lobes: 3, curl: -0.7 }),
-      hemBand('second', -170, -40, -74, 60, { n: 3, h: 7 }),
+      ...smoke(-112, [
+        [-76, -40, 92, -22],
+        [-48, -14, 76, -18],
+        [-20, 8, 56, -12],
+      ]),
     ),
     px(
       'dorsal',
       'crest',
       3,
       { role: 'feature' },
-      pa('accent', 'M84 -200C64 -244 22 -236 -10 -166L4 -170L-8 -152L8 -156C22 -174 40 -186 62 -192Z'),
-      lw('M50 -212L30 -200', 0.6),
+      ...inkCloud([-12, -152], [78, -214], 5, 58),
     ),
     px(
       'body',
@@ -206,11 +261,11 @@ const inkwraith = form({
       pa(
         'base',
         tube([
-          [100, -170, 30],
-          [64, -172, 34],
-          [30, -152, 32],
-          [0, -122, 27],
-          [-28, -106, 21],
+          [100, -170, 32],
+          [64, -170, 38],
+          [30, -150, 36],
+          [0, -124, 30],
+          [-28, -108, 22],
           [-52, -110, 15],
         ]),
       ),
@@ -224,7 +279,7 @@ const inkwraith = form({
         11,
       ),
     ),
-    px('veil', 'wingN', 5, {}, ...fin([-6, -102], [-74, -52], 30, 12, 2)),
+    px('veil', 'wingN', 5, {}, ...fin([4, -104], [-24, -62], 26, 10, 1)),
     px('head', 'head', 6, {}, ...carpHead(100, -174, 0.84, 56)),
     px('fin', 'armN', 7, {}, ...fin([56, -140], [-34, -76], 34, 16, 2)),
   ],
@@ -236,9 +291,9 @@ const inkwraith = form({
         [120, -188],
       ],
       size: 22,
-      iris: 'second',
+      iris: 'extra',
     },
-    'second',
+    'extra',
   ),
   head: [100, -174],
   mouth: [132, -162],

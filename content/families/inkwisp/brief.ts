@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   palette: { base: '#8E86B8', second: '#E6E4F2', accent: '#2E2A4F', extra: '#6FE3D6' },
   typeCueSlot: 'base',
   shapeCues: {
-    ghost: 'a rear body tapering into wisps and spiral mist curls, no feet, lavender-grey',
+    ghost: 'a rear body trailing off into hanging smoke tongues and a spiral mist curl, no feet, lavender-grey',
   },
   hook: 'the ink-mist curls where the tail should be',
   anchors: [
@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ghost'],
-      change: 'base: a short round carp spirit, two mist curls for a tail, a small dorsal fin',
+      change:
+        'base: a short round carp spirit, an ink-mist spiral for a tail, its rear trailing off into hanging smoke tongues, a billowing ink-cloud dorsal fin',
       anatomy: ['floating', 'noLegs', 'fins'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'a long arched ghost carp with long barbels and flowing veil fins; the dorsal fin is a torn ink brushstroke and the mist tail winds into a big spiral',
+        'a long arched ghost carp with long barbels and flowing fins; the ink-cloud dorsal fin billows up tall, the smoke tongues hang longer and the mist tail winds into a big spiral',
       anatomy: ['floating', 'noLegs', 'fins'],
     },
   ],

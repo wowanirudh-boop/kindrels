@@ -75,7 +75,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'rears up with wing cases open and veined hindwings spread; the rose shield flares into a crown of glowing star points',
+        'takes to the air: legs tucked, wing cases raised and a second pair of veined hindwings spread wide; the great lantern hangs low in a sunburst of light and the rose shield flares into a crown of glowing star points',
       anatomy: ['legs', 'jaws', 'wings'],
     },
   ],
