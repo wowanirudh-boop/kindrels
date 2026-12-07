@@ -1,5 +1,5 @@
 // T26: the playable loop's menu opens the Catalog and the Map on live game data (a new game with
-// its starter), and Back returns to the menu with the world still waiting underneath.
+// a partner), and Back returns to the menu with the world still waiting underneath.
 import { expect, test } from '@playwright/test';
 import { frames } from '../helpers';
 
@@ -9,9 +9,9 @@ test('the slice menu opens the catalog and the map', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.goto('/?test=1&speed=0&seed=5&start=campus,16,16');
+  // `partner=` skips chapter 0 and starts with that partner (the slice's test parameter).
+  await page.goto('/?test=1&speed=0&seed=5&start=campus,16,16&partner=puffwick');
   await page.locator('[data-title="new"]').click(SLOW);
-  await page.locator('[data-starter="puffwick"]').click();
   await page.waitForFunction(
     () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
     null,
