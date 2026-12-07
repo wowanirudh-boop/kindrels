@@ -12,8 +12,15 @@ export const PLAN_PATH = 'content/catalog/plan.json';
 /** The seed the committed plan was solved with. */
 export const PLAN_SEED = 1;
 
-export function solvedPlanJson(): string {
-  return `${JSON.stringify(solveCatalog(catalogRules(LEGENDARY_COUNT), { seed: PLAN_SEED }), null, 2)}\n`;
+/**
+ * The solved plan as written to disk. Slot bindings (`family`, set by the creatures integrator)
+ * are carried over from `previous` for every slot the solver still produces.
+ */
+export function solvedPlanJson(previous?: CatalogPlan): string {
+  const plan = solveCatalog(catalogRules(LEGENDARY_COUNT), { seed: PLAN_SEED });
+  const bound = new Map((previous?.families ?? []).map((f) => [f.slot, f.family]));
+  for (const f of plan.families) f.family = bound.get(f.slot) ?? f.family;
+  return `${JSON.stringify(plan, null, 2)}\n`;
 }
 
 export function loadPlan(root: string): CatalogPlan {
