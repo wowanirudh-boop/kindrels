@@ -76,3 +76,36 @@ test('music playing keeps the overworld inside its frame budget', async ({ page 
   expect(s && s.busyMs / s.ticks).toBeLessThan(1);
   expect([...silent.errors, ...music.errors]).toEqual([]);
 });
+
+test('the music scheduler costs little main-thread time per second during a battle theme', async ({
+  page,
+}, info) => {
+  test.skip(
+    !['desktop', 'phone-portrait'].includes(info.project.name),
+    'measured on desktop and phone portrait',
+  );
+  await page.goto('/?test=1&audio=1');
+  await page.waitForFunction(() => !!window.__kindrelsAudio);
+  await page.keyboard.press('Shift');
+  await page.evaluate(() => window.__kindrelsAudio?.play('battle-wild'));
+  await expect.poll(() => page.evaluate(() => window.__kindrelsAudio?.playing())).toBe('battle-wild');
+  const before = await page.evaluate(() => ({
+    s: window.__kindrelsAudio?.schedulerStats(),
+    t: performance.now(),
+  }));
+  await page.waitForTimeout(5000);
+  const after = await page.evaluate(() => ({
+    s: window.__kindrelsAudio?.schedulerStats(),
+    t: performance.now(),
+  }));
+  const secs = (after.t - before.t) / 1000;
+  const busy = (after.s?.busyMs ?? 0) - (before.s?.busyMs ?? 0);
+  const ticks = (after.s?.ticks ?? 0) - (before.s?.ticks ?? 0);
+  const perSecond = busy / secs;
+  const summary = `battle-wild: ${perSecond.toFixed(2)} ms of scheduler time per second (${ticks} ticks, ${(busy / Math.max(1, ticks)).toFixed(3)} ms each, max so far ${after.s?.maxMs.toFixed(2)} ms)`;
+  info.annotations.push({ type: 'audio scheduler', description: summary });
+  console.log(`[${info.project.name}] ${summary}`);
+  expect(ticks).toBeGreaterThan(50);
+  // Under 1% of the main thread.
+  expect(perSecond).toBeLessThan(10);
+});

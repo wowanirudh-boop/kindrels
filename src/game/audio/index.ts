@@ -56,6 +56,7 @@ export class GameAudio {
   private worldTheme: string | null = null;
   private inBattle = false;
   private lowHpOn = false;
+  private pinned: string | null = null;
   private readonly warned = new Set<string>();
   /** Every theme request, newest last (browser checks read it). */
   readonly log: string[] = [];
@@ -116,8 +117,15 @@ export class GameAudio {
     return this.wanted;
   }
 
+  /** Test builds only: keep playing `id` whatever the scenes ask for. */
+  pin(id: string): void {
+    this.music(id);
+    this.pinned = id;
+  }
+
   /** Plays a looping theme by id (crossfade). */
   music(id: string): void {
+    if (this.pinned) return;
     this.wanted = id;
     this.log.push(id);
     if (this.log.length > 50) this.log.shift();
@@ -138,6 +146,7 @@ export class GameAudio {
 
   /** A battle begins: the stinger, then the battle's theme on the beat. */
   battleStart(kind: BattleKind): void {
+    if (this.pinned) return;
     this.inBattle = true;
     const id = themeForBattle(kind);
     this.wanted = id;
@@ -152,6 +161,7 @@ export class GameAudio {
 
   /** The battle is decided: a fanfare on a win, a fade on a loss or an escape. */
   battleEnd(won: boolean, kind: BattleKind): void {
+    if (this.pinned) return;
     this.lowHp(false);
     this.wanted = null;
     const e = this.ensure();
@@ -172,6 +182,7 @@ export class GameAudio {
 
   /** The healing jingle, then the overworld theme again. */
   heal(): void {
+    if (this.pinned) return;
     const e = this.ensure();
     const jingle = this.song(HEAL_JINGLE);
     if (!e || !jingle) return;
@@ -227,12 +238,22 @@ export function gameAudio(): GameAudio {
   if (!shared) {
     // Browser checks run silent (no engine, no scheduling) so audio cannot skew other specs'
     // timing; a spec that wants sound passes `&audio=1`. Themes are still chosen and logged.
+    // A performance build (`VITE_E2E_AUDIO=<theme id> vite build --mode e2e`) instead plays that
+    // theme throughout, so the existing frame-rate gates can be measured with music on.
+    const forced = __TEST_HOOKS__ ? (import.meta.env.VITE_E2E_AUDIO as string | undefined) : undefined;
     const silent =
       __TEST_HOOKS__ &&
+      !forced &&
       typeof navigator !== 'undefined' &&
       navigator.webdriver === true &&
       !new URLSearchParams(location.search).has('audio');
     shared = new GameAudio(typeof window === 'undefined' || silent ? null : getAudio());
+    if (__TEST_HOOKS__ && forced) {
+      shared.pin(forced);
+      // Measurement runs launch the browser without the autoplay gesture rule, so this starts
+      // the theme even in specs that never press a key; elsewhere it fails quietly.
+      getAudio().tryUnlock();
+    }
     if (__TEST_HOOKS__ && typeof window !== 'undefined') installAudioTestApi(shared);
   }
   return shared;
@@ -248,6 +269,8 @@ export interface AudioTestApi {
   log(): string[];
   lowHp(): boolean;
   levels(): MixLevels;
+  /** Plays a theme now (tests that measure a particular piece). */
+  play(id: string): void;
   /** Renders a piece (or `sfx:<id>`) offline and returns its level, notes and onsets. */
   render(id: string, seconds: number, withWav?: boolean): Promise<import('./render').RenderStats>;
 }
@@ -262,6 +285,7 @@ function installAudioTestApi(a: GameAudio): void {
   window.__kindrelsAudio = {
     theme: () => a.theme,
     playing: () => a.playing,
+    play: (id) => a.music(id),
     schedulerStats: () => a.schedulerStats(),
     log: () => [...a.log],
     lowHp: () => a.lowHpActive,
