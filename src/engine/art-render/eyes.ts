@@ -19,7 +19,7 @@ export const EYE_LIDS: Partial<Record<EyeStyle, { lid: number; tilt: number; low
   keen: { lid: 0.3, tilt: 0.55 },
   stern: { lid: 0.38, tilt: 0.1 },
   sleepy: { lid: 0.5, tilt: -0.25 },
-  gentle: { lid: 0.24, tilt: -0.2, lower: true },
+  gentle: { lid: 0.13, tilt: -0.2, lower: true },
 };
 
 /** Width ÷ height of the eye ball per style. */
