@@ -6,15 +6,13 @@
  */
 import { describe, expect, it } from 'vitest';
 import { provenanceProblems } from '../../../content/_lib/provenance';
+import { CONTENT } from '../../../content/index';
+import { IRON_CAPITAL_CATALOG } from '../../../content/regions/iron-capital/habitats/catalog';
 import {
+  IRON_CAPITAL_HABITAT_PROVENANCE,
   IRON_CAPITAL_HABITATS,
   IRON_CAPITAL_LEVELS,
-  IRON_CAPITAL_STAND_IN_CATALOG,
 } from '../../../content/regions/iron-capital/habitats/habitats';
-import {
-  IRON_STAND_IN_FORMS,
-  IRON_STAND_IN_PROVENANCE,
-} from '../../../content/regions/iron-capital/habitats/stand-ins';
 import {
   IRON_CAPITAL_AREAS,
   IRON_CAPITAL_HALLS,
@@ -94,8 +92,8 @@ describe('the Iron Capital areas', () => {
       region: IRON_CAPITAL_REGION,
       areas: new Map([...AREAS, [campus.meta.id as AreaId, campus]]),
       habitats: IRON_CAPITAL_HABITATS,
-      catalog: IRON_CAPITAL_STAND_IN_CATALOG,
-      forms: IRON_STAND_IN_FORMS,
+      catalog: IRON_CAPITAL_CATALOG,
+      forms: CONTENT.forms,
     });
     expect(issues).toEqual([]);
   });
@@ -210,13 +208,14 @@ describe('reachability with the region’s own items (rule D3)', () => {
 });
 
 describe('Iron Capital habitats', () => {
-  it('uses only stand-in forms, with a provenance note', () => {
+  it('uses only the region’s catalog forms (track T24), with a provenance note', () => {
+    const inCatalog = new Set<string>([...IRON_CAPITAL_CATALOG.exclusive, ...IRON_CAPITAL_CATALOG.shared]);
     for (const h of IRON_CAPITAL_HABITATS)
       for (const s of h.slots) {
-        expect(IRON_STAND_IN_FORMS.has(s.formId), s.formId).toBe(true);
-        expect(s.formId.startsWith('standin-iron-'), s.formId).toBe(true);
+        expect(CONTENT.forms.has(s.formId), s.formId).toBe(true);
+        expect(inCatalog.has(s.formId), s.formId).toBe(true);
       }
-    expect(provenanceProblems(IRON_STAND_IN_PROVENANCE)).toEqual([]);
+    expect(provenanceProblems(IRON_CAPITAL_HABITAT_PROVENANCE)).toEqual([]);
   });
 
   it('places every habitat, with a water habitat on the coast and a climate habitat for all six', () => {
