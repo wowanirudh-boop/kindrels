@@ -1,389 +1,158 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  claws,
-  el,
-  feathers,
-  form,
-  jointLeg,
-  lf,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-  tubeBelly,
-} from '../../art/plans/kit';
+import { el, feathers, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
-const family = 'lashrill';
-/** Vivid teal body, cream belly, coral club segments, gold fan. */
-const palette = { base: '#1FA88C', second: '#F2E4BE', accent: '#E8553E', extra: '#F4C443' };
-/** Lashtide: the raptorial segments turn sea blue. */
-const tidePal = { ...palette, accent: '#2F78D4' };
+const family = 'lunspur';
+/** Slate-plum plumage, cream neck band and underwing, coral bill and wrist spurs, gold feet. */
+const palette = { base: '#4A4560', second: '#ECE4D2', accent: '#E2483A', extra: '#F2B33D' };
+/** Lunswell: bill and spurs turn sea blue. */
+const swellPal = { ...palette, accent: '#2F86C8' };
+const down = { surface: 'fur' } as const;
 type XY = [number, number];
 type T = [number, number, number];
-const shell = { surface: 'chitin' } as const;
-const r1 = (v: number) => Math.round(v);
+const R = Math.round;
 
-/** The segmented tail: a teal tube with a cream belly band and a seam across every segment. */
-function abdomen(pts: T[]): Prim[] {
-  const { band, scutes } = tubeBelly([...pts].reverse(), 0.38, 1);
-  const out: Prim[] = [pa('base', tube(pts)), sub(pa('second', tube(band)), 0.4)];
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [ax, ay] = pts[i - 1] as T;
-    const [bx, by] = pts[i + 1] as T;
-    const [x, y, r] = pts[i] as T;
-    const l = Math.hypot(bx - ax, by - ay) || 1;
-    const nx = (-(by - ay) / l) * r;
-    const ny = ((bx - ax) / l) * r;
-    out.push(
-      lw(
-        `M${r1(x - nx)} ${r1(y - ny)}Q${r1(x + (bx - ax) / 8)} ${r1(y)} ${r1(x + nx * 0.4)} ${r1(y + ny * 0.4)}`,
-        0.7,
-      ),
-    );
-  }
-  return out.concat(scutes.slice(0, 2).map((s) => lw(s, 0.6)));
-}
-
-/** A banded tail fan: gold blades with coral tips and a cream telson. */
-function fan(root: XY, a0: number, a1: number, len: number, w: number, n = 4): Prim[] {
-  const rad = (a: number) => (a * Math.PI) / 180;
-  const tips: Prim[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = rad(a0 + ((a1 - a0) * i) / (n - 1));
-    tips.push(
-      sub(
-        el(
-          'accent',
-          root[0] + Math.cos(a) * len * 0.82,
-          root[1] + Math.sin(a) * len * 0.82,
-          w * 0.34,
-          w * 0.3,
-        ),
-        0.4,
-      ),
-    );
-  }
-  const m = rad((a0 + a1) / 2);
-  const tel = lf(
-    'second',
-    root[0],
-    root[1],
-    root[0] + Math.cos(m) * len * 0.7,
-    root[1] + Math.sin(m) * len * 0.7,
-    w * 0.8,
-  );
-  return [...feathers('extra', root, a0, a1, n, len, w, { line: 0.45 }), ...tips, sub(tel, 0.45)];
-}
-
-/** Head: carapace, two eye stalks, one antenna behind, and one rostrum plate between the stalks. */
-function head(x: number, y: number, s: number, e: number[], ant: XY): Prim[] {
-  const [ax = 0, ay = 0, bx = 0, by = 0] = e;
-  return [
-    ca('base', x + 2 * s, y - 8 * s, ant[0], ant[1], 6, 5.5),
-    ca('base', x - 8 * s, y - 10 * s, ax, ay + 6, 8, 7),
-    ca('base', x + 8 * s, y - 10 * s, bx, by + 6, 8, 7),
-    el('base', x, y, 26 * s, 19 * s, -8),
-    sub(
-      po('base', x - 7 * s, y - 14 * s, x + 2 * s, y - 30 * s, x + 12 * s, y - 15 * s, x + 4 * s, y - 8 * s),
-      0.5,
-    ),
-    lw(`M${x + 2 * s} ${y - 26 * s}L${x + 3 * s} ${y - 11 * s}`, 0.6),
-    ln(`M${x + 6 * s} ${y + 11 * s}Q${x + 14 * s} ${y + 8 * s} ${x + 22 * s} ${y + 9 * s}`),
-  ];
-}
-
-/**
- * A folded raptorial limb: the teal merus from shoulder S to the fold F, then the coral propodus
- * folded back along it, ending at F in a heavy heel-shaped dactyl club with ridge seams.
- * `side` picks which flank of the merus the propodus lies on.
- */
-function raptor(S: XY, F: XY, r: number, c: number, side: 1 | -1 = 1): Prim[] {
-  const L = Math.hypot(S[0] - F[0], S[1] - F[1]);
-  const u: XY = [(S[0] - F[0]) / L, (S[1] - F[1]) / L];
-  const p: XY = [-u[1] * side, u[0] * side];
-  const at = (a: number, b: number) => `${r1(F[0] + u[0] * a + p[0] * b)} ${r1(F[1] + u[1] * a + p[1] * b)}`;
-  const P = (a: number, b: number): XY => [r1(F[0] + u[0] * a + p[0] * b), r1(F[1] + u[1] * a + p[1] * b)];
-  const [q0, q1] = [P(c * 0.6, c * 0.45), P(L * 0.85, r * 1.2)];
-  return [
-    ca('base', S[0], S[1], F[0], F[1], r, r * 0.9),
-    sub(ca('accent', q0[0], q0[1], q1[0], q1[1], r * 0.8, r * 0.6), 0.45),
-    sub(
-      pa(
-        'accent',
-        `M${at(c * 1.2, c * 0.95)}L${at(c * 0.1, c * 1.05)}Q${at(-c * 0.85, c * 0.9)} ${at(-c * 0.8, 0)}Q${at(-c * 0.6, -c * 0.62)} ${at(0, -c * 0.55)}L${at(c * 1.1, -c * 0.1)}Z`,
-      ),
-      0.5,
-    ),
-    lw(`M${at(-c * 0.35, c * 0.85)}Q${at(-c * 0.55, c * 0.2)} ${at(-c * 0.3, -c * 0.45)}`, 0.7),
-    lw(`M${at(c * 0.15, c * 0.95)}Q${at(-c * 0.05, c * 0.3)} ${at(c * 0.2, -c * 0.4)}`, 0.7),
-  ];
-}
-
-/** Walking legs, each given as a flat list of hip, knee and foot coordinates. */
-const legs = (list: number[][], r: number, hook = false) =>
-  list.flatMap((q) =>
-    jointLeg(
-      'second',
-      [0, 2, 4].map((i) => [q[i], q[i + 1]] as XY),
-      r,
-      hook ? { hook: 'second' } : {},
-    ),
-  );
-
-const lashrill = form({
-  id: 'lashrill',
-  family,
-  batch: 'P08',
-  plan: 'mantid',
-  cls: 's',
-  palette,
-  surface: 'chitin',
-  pieces: [
-    px('fan', 'tail2', 1, shell, ...fan([-82, -28], 160, 228, 44, 22)),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legs(
-        [
-          [4, -56, 18, -34, 12, -7],
-          [-22, -44, -12, -26, -20, -7],
-        ],
-        6,
-      ),
-    ),
-    pc('armF', 'armF', 2, ...raptor([30, -114], [62, -112], 10, 15)),
-    px(
-      'body',
-      'body',
-      3,
-      shell,
-      ...abdomen([
-        [14, -72, 26],
-        [-20, -52, 24],
-        [-50, -38, 20],
-        [-74, -30, 15],
-        [-86, -28, 11],
-      ]),
-      ca('base', 12, -74, 24, -116, 27, 22),
-      sub(el('base', 26, -108, 20, 22, -20), 0.45),
-      lw('M2 -92Q16 -98 30 -92', 0.6),
-    ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...legs(
-        [
-          [18, -60, 36, -34, 34, -7],
-          [-6, -50, 8, -28, 2, -7],
-        ],
-        6.5,
-        true,
-      ),
-    ),
-    px('head', 'head', 5, shell, ...head(40, -130, 1.2, [30, -160, 58, -158], [4, -176])),
-    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...raptor([34, -106], [70, -84], 11, 20)),
-  ],
-  eyes: {
-    style: 'round',
-    at: [
-      [30, -162],
-      [58, -160],
-    ],
-    size: 28,
-    iris: 'extra',
-  },
-  head: [40, -134],
-  mouth: [62, -122],
-  center: [-14, -70],
-  motion: motion('sway', 'strike', 0.5, 0.025),
-  anatomy: ['legs', 'claws', 'tail'],
-  hook: 'coral raptorial arms folded under the chin, each ending in a heavy heel-shaped club',
-});
-
-/** A broad carapace with a trapezoid shield plate and its rim seams. */
-const carapace = (x: number, y: number) => [
-  el('base', x, y, 46, 36, -8),
-  sub(po('base', x - 40, y + 6, x - 30, y - 30, x + 26, y - 38, x + 42, y - 4), 0.5),
-  lw(`M${x - 28} ${y - 14}L${x + 30} ${y - 22}`, 0.7),
-  lw(`M${x - 2} ${y - 34}L${x + 2} ${y - 2}`, 0.6),
+/** A gold shank and a webbed foot with toe seams. */
+const leg = (x: number, top: number, w: number, r = 6): Prim[] => [
+  pa('extra', tube([[x, top, r], [x + 2, -10, r * 0.8]])),
+  sub(pa('extra', `M${x - 6} 0Q${x - 4} -11 ${x + 6} -12L${x + w} -8Q${x + w - 6} -4 ${x + w + 3} 0Z`), 0.5),
+  lw(`M${x + 4} -8L${x + w - 2} -6`, 0.6),
 ];
 
-const lashbrawl = form({
-  id: 'lashbrawl',
+/** The S neck: a plum tube with a cream band at the throat. */
+const neck = (pts: T[]): Prim[] => {
+  const band = pts.map(([x, y, r]) => [x + r * 0.35, y, r * 0.5] as T);
+  return [pa('base', tube(pts)), sub(pa('second', tube(band.slice(0, 3))), 0.4)];
+};
+
+/** Head facing right: a long skull, a coral wedge bill with a black knob at its base. */
+const head = (x: number, y: number, s: number, fill: 'accent' = 'accent'): Prim[] => {
+  const P = (dx: number, dy: number) => `${R(x + dx * s)} ${R(y + dy * s)}`;
+  return [
+    el('base', x, y, 30 * s, 22 * s, -8),
+    pa(fill, `M${P(18, -14)}C${P(38, -12)} ${P(56, -4)} ${P(62, 6)}C${P(58, 12)} ${P(40, 12)} ${P(16, 10)}Z`),
+    sub(el('base', x + 20 * s, y - 14 * s, 9 * s, 8 * s), 0.5),
+    ln(`M${P(60, 6)}Q${P(40, 4)} ${P(20, 2)}`),
+  ];
+};
+
+/** A bony wrist spur: a coral horn jutting from the bend of the wing. */
+const spur = (at: XY, ang: number, len: number, w: number, fill: 'accent' = 'accent'): Prim[] => {
+  const a = (ang * Math.PI) / 180;
+  const tip: XY = [R(at[0] + Math.cos(a) * len), R(at[1] + Math.sin(a) * len)];
+  const nx = -Math.sin(a) * w;
+  const ny = Math.cos(a) * w;
+  return [
+    pa(fill, `M${R(at[0] + nx)} ${R(at[1] + ny)}Q${R(at[0] + Math.cos(a) * len * 0.6)} ${R(at[1] + Math.sin(a) * len * 0.6 + w * 0.3)} ${tip[0]} ${tip[1]}L${R(at[0] - nx)} ${R(at[1] - ny)}Z`),
+    sub(el(fill, at[0], at[1], w * 1.1, w * 1.1), 0.5),
+  ];
+};
+
+/** A bent wing: arm blade from shoulder to wrist, primaries trailing back from the wrist. */
+const wing = (sh: XY, wr: XY, w: number, a0: number, a1: number, len: number, f: 'base' | 'second' = 'second'): Prim[] => [
+  ...feathers(f, wr, a0, a1, 4, len, 16, { shrink: 0.3, bend: 3 }),
+  lf('base', sh[0], sh[1], wr[0], wr[1], w, -10),
+  lw(`M${sh[0] + (wr[0] - sh[0]) * 0.2} ${sh[1] + (wr[1] - sh[1]) * 0.2 + 6}L${sh[0] + (wr[0] - sh[0]) * 0.8} ${sh[1] + (wr[1] - sh[1]) * 0.8 + 6}`, 0.6),
+];
+
+const lunspur = form({
+  id: 'lunspur',
   family,
-  batch: 'P08',
-  plan: 'mantid',
+  plan: 'avian',
+  cls: 's',
+  palette,
+  pieces: [
+    pc('feet', 'legFN', 1, ...leg(-34, -50, 32, 7), ...leg(6, -50, 32, 7)),
+    px('tail', 'tail1', 2, down, tuft('base', [-76, -84], [-122, -100], 4, 30)),
+    px('body', 'body', 3, { ...down, belly: { fill: 'second', depth: 0.42 } }, el('base', -14, -84, 80, 52, -6)),
+    px('neck', 'head', 4, down, ...neck([[40, -104, 24], [54, -140, 17], [40, -168, 15], [50, -192, 15]])),
+    px('wing', 'wingN', 5, down, lf('base', 30, -104, -90, -80, 40, -6), ...feathers('second', [-50, -86], 170, 188, 3, 50, 16)),
+    px('spur', 'wingN', 6, { surface: 'glossy', role: 'hook' }, ...spur([30, -102], 6, 44, 11)),
+    px('head', 'head', 7, down, ...head(58, -202, 1.1)),
+  ],
+  eyes: { style: 'gentle', at: [[56, -208], [70, -210]], size: 24, iris: 'extra' },
+  head: [58, -202],
+  mouth: [126, -196],
+  center: [-10, -82],
+  motion: motion('bob', 'swoop', 0.6, 0.04),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'a coral bony spur jutting forward from the bend of each folded wing',
+});
+
+const lunbrute = form({
+  id: 'lunbrute',
+  family,
+  plan: 'avian',
   cls: 'm',
   palette,
-  surface: 'chitin',
   pieces: [
-    px('fan', 'tail2', 1, shell, ...fan([-96, -28], 168, 232, 42, 24, 5)),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legs(
-        [
-          [34, -74, 66, -46, 82, -7],
-          [-18, -62, -46, -38, -60, -7],
-        ],
-        7.5,
-      ),
-    ),
-    pc('armF', 'armF', 2, ...raptor([28, -128], [-34, -172], 13, 21, -1)),
+    px('wingF', 'wingN', 1, down, ...wing([22, -170], [92, -206], 34, 150, 196, 80, 'base')),
+    px('spurF', 'wingN', 1, { surface: 'glossy', role: 'hook' }, ...spur([92, -206], -20, 30, 9)),
+    pc('feet', 'legFN', 2, ...leg(-62, -60, 34, 8), ...leg(26, -60, 34, 8)),
+    px('tail', 'tail1', 3, down, tuft('base', [-60, -80], [-110, -56], 4, 28)),
     px(
       'body',
       'body',
-      3,
-      shell,
-      ...abdomen([
-        [4, -82, 32],
-        [-32, -66, 30],
-        [-62, -48, 25],
-        [-86, -34, 18],
-        [-98, -28, 13],
-      ]),
-      ...carapace(18, -100),
-    ),
-    pc(
-      'legs',
-      'legBN',
       4,
-      ...legs(
-        [
-          [40, -70, 74, -40, 94, -7],
-          [-8, -58, -32, -32, -40, -7],
-        ],
-        8,
-        true,
-      ),
+      { ...down, belly: { fill: 'second', depth: 0.44 } },
+      pa('base', 'M-74 -70C-90 -120 -40 -196 14 -200C58 -202 70 -160 62 -116C54 -74 30 -50 -14 -50C-46 -50 -66 -56 -74 -70Z'),
     ),
-    px('head', 'head', 5, shell, ...head(62, -142, 1.25, [52, -178, 78, -176], [30, -192])),
-    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...raptor([38, -114], [-4, -180], 14, 26, -1)),
+    px('neck', 'head', 5, down, ...neck([[20, -184, 24], [-2, -222, 17], [8, -258, 15], [30, -272, 15]])),
+    px('head', 'head', 6, down, ...head(40, -280, 1.05)),
+    px('wingN', 'wingN', 7, down, ...wing([-12, -160], [64, -150], 40, 160, 210, 92)),
+    px('spurN', 'wingN', 8, { surface: 'glossy', role: 'hook' }, ...spur([64, -150], -8, 36, 11)),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [52, -180],
-      [78, -178],
-    ],
-    size: 30,
-    iris: 'extra',
-  },
-  head: [62, -144],
-  mouth: [86, -130],
-  center: [-8, -90],
-  motion: motion('breathe', 'slam', 0.4, 0.025),
-  anatomy: ['legs', 'claws', 'tail'],
-  hook: 'both coral heel-clubs cocked back high over a broad shielded carapace',
-  k: 0.94,
+  eyes: { style: 'stern', at: [[38, -286], [52, -288]], size: 25, iris: 'extra' },
+  head: [40, -280],
+  mouth: [104, -274],
+  center: [-6, -124],
+  motion: motion('bob', 'swoop', 0.4, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'stands up tall in a boxer guard, both wings bent forward with big coral wrist spurs as knuckles',
+  k: 0.76,
   dx: 6,
 });
 
-/** A slim barbed spear arm: merus forward, the blue dactyl lance pointing ahead with barbs. */
-function spearArm(sh: XY, elbow: XY, tip: XY, r: number): Prim[] {
-  const [dx, dy] = [tip[0] - elbow[0], tip[1] - elbow[1]];
-  const barbs: XY[] = [0.35, 0.6, 0.85].map((t) => [elbow[0] + dx * t, elbow[1] + dy * t - 4]);
-  return [
-    ca('base', sh[0], sh[1], elbow[0], elbow[1], r, r * 0.9),
-    ...claws('accent', barbs, 11, -150, -0.3),
-    sub(lf('accent', elbow[0] - 4, elbow[1] + 2, tip[0], tip[1], 16, -3), 0.5),
-    sub(el('accent', elbow[0], elbow[1], r * 1.1, r), 0.45),
-  ];
-}
+/** A wave crest under the swimming bird: blue water with a curling white lip. */
+const wake: Prim[] = [
+  pa('accent', 'M-130 0C-110 -24 -80 -10 -40 -20C10 -30 60 -12 100 -22C116 -26 126 -16 130 0Z'),
+  sub(pa('second', 'M-130 0C-118 -20 -96 -22 -84 -10C-94 -14 -108 -10 -114 0Z'), 0.5),
+  lw('M-60 -12Q0 -22 70 -12', 0.6),
+];
 
-const lashtide = form({
-  id: 'lashtide',
+const lunswell = form({
+  id: 'lunswell',
   family,
-  batch: 'P08',
-  plan: 'mantid',
+  plan: 'avian',
   cls: 'm',
-  palette: tidePal,
-  surface: 'chitin',
+  palette: swellPal,
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...legs(
-        [
-          [32, -66, 46, -38, 40, -7],
-          [4, -62, 14, -36, 6, -7],
-        ],
-        7,
-      ),
-    ),
-    px(
-      'fan',
-      'tail2',
-      1,
-      { ...shell, role: 'feature' },
-      ...fan([-70, -128], 200, 310, 54, 22, 5),
-      lw('M-76 -138L-104 -152', 0.6),
-      lw('M-68 -142L-62 -172', 0.6),
-    ),
-    pc('armF', 'armF', 2, ...spearArm([66, -104], [92, -92], [130, -92], 9)),
+    px('wingF', 'wingN', 1, down, lf('base', -30, -76, -120, -168, 60, -24), ...feathers('second', [-70, -130], 190, 240, 3, 56, 16)),
+    px('tail', 'tail1', 2, down, tuft('base', [-110, -46], [-150, -78], 3, 22)),
     px(
       'body',
       'body',
       3,
-      shell,
-      ...feathers('second', [-20, -52], 100, 140, 3, 26, 13, { line: 0.45 }),
-      ...feathers('second', [-50, -60], 110, 150, 2, 22, 12, { line: 0.45 }),
-      ...abdomen([
-        [30, -78, 25],
-        [-6, -68, 23],
-        [-40, -68, 20],
-        [-62, -88, 16],
-        [-70, -124, 12],
-      ]),
-      ca('base', 28, -80, 60, -100, 25, 21),
+      { ...down, belly: { fill: 'second', depth: 0.36 } },
+      pa('base', 'M-130 -46C-120 -88 -40 -98 20 -92C66 -88 92 -66 90 -40C88 -20 60 -12 0 -12C-60 -12 -126 -20 -130 -46Z'),
     ),
-    pc(
-      'legs',
-      'legBN',
-      4,
-      ...legs(
-        [
-          [46, -72, 62, -40, 60, -7],
-          [18, -64, 30, -36, 24, -7],
-        ],
-        7,
-        true,
-      ),
-    ),
-    px('head', 'head', 5, shell, ...head(74, -116, 1.1, [64, -148, 90, -144], [40, -160])),
-    px('spear', 'armN', 6, { ...shell, role: 'hook' }, ...spearArm([70, -98], [94, -76], [132, -58], 10)),
+    px('wingN', 'wingN', 4, down, lf('base', 14, -80, -96, -196, 72, -30), ...feathers('second', [-40, -170], 180, 236, 4, 76, 18, { shrink: 0.3, bend: 3 }), lw('M0 -100Q-40 -170 -80 -186', 0.6)),
+    px('spurN', 'wingN', 5, { surface: 'glossy', role: 'hook' }, ...spur([-14, -176], -40, 40, 11)),
+    px('neck', 'head', 6, down, ...neck([[60, -70, 22], [108, -84, 16], [112, -132, 14], [96, -168, 13], [110, -192, 13]])),
+    px('head', 'head', 7, down, ...head(118, -196, 1)),
+    pc('wake', 'root', 8, ...wake),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [64, -150],
-      [90, -146],
-    ],
-    size: 24,
-    iris: 'extra',
-  },
-  head: [74, -118],
-  mouth: [94, -106],
-  center: [-6, -80],
-  motion: motion('swim', 'lunge', 0.45, 0.03),
-  anatomy: ['legs', 'claws', 'tail', 'fins'],
-  hook: 'slim blue barbed spears held forward and a broad fin-rayed fan tail arched high',
-  k: 0.94,
-  dx: -2,
+  eyes: { style: 'oval', at: [[116, -202], [130, -204]], size: 26, iris: 'extra' },
+  head: [118, -196],
+  mouth: [180, -190],
+  center: [-10, -60],
+  motion: motion('bob', 'swoop', 0.45, 0.03),
+  anatomy: ['beak', 'wings', 'tail'],
+  hook: 'swims low with both wings arched high over its back like sails, sea-blue spurs raised',
+  k: 0.74,
+  dx: -16,
 });
 
 export default {
-  provenance: provenance('content/families/lashrill/brief.ts', 'P08', 1),
-  arts: [lashrill, lashbrawl, lashtide],
+  provenance: provenance('content/families/lunspur/brief.ts', 'P08', 1),
+  arts: [lunspur, lunbrute, lunswell],
 } satisfies FormArtModule;

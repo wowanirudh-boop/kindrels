@@ -1,15 +1,15 @@
-// Catalog slot: sh-2-33 (branch fj-rb-04: Lashtide)
+// Catalog slot: sh-2-33 (branch fj-rb-04: Lunswell)
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('lashrill'),
+  familyId: familyId('lunspur'),
   version: 1,
   concept:
-    'A mantis-shrimp brawler of the fjord shallows that keeps its raptorial arms folded, each ending in a heavy heel-shaped club, and strikes faster than the eye can follow.',
+    'A spur-winged swan brawler of the fjord shallows: a bony horn juts from the bend of each wing, and it settles quarrels by boxing with its wings.',
   inspiration: [
-    'smasher mantis shrimps with folded club arms, stalked eyes and a banded tail fan',
-    'a boxer winding up a punch, and the bare-knuckle bouts of harbour fairs',
+    'spur-winged geese with a sharp horn at the wrist of each wing, and mute swans that buffet rivals with their wings',
+    'a boxer in a high guard, fists up and chin tucked, at the bare-knuckle bouts of harbour fairs',
   ],
   catalog: {
     kind: 'shared',
@@ -22,69 +22,69 @@ export const brief: FamilyBrief = {
     'river stones under the canopy',
     'old harbour piers',
   ],
-  plan: 'mantid',
-  motion: 'sway idle with the folded clubs bobbing; strike attack (Lashbrawl slams; Lashtide lunges)',
+  plan: 'avian',
+  motion: 'bob idle with the neck swaying; swoop attack (Lunbrute throws a wing jab; Lunswell surges forward on a wave)',
   typeLogic:
-    'Fighting: the folded raptorial arms end in coral heel-shaped dactyl clubs with ridge seams, and Lashbrawl plants a wide stance under a broad shielded carapace with both clubs cocked back. Water (fjord branch): the clubs turn into slim barbed spears, and a fin-rayed fan tail and swimmerets carry it through the water.',
-  palette: { base: '#1FA88C', second: '#F2E4BE', accent: '#E8553E', extra: '#F4C443' },
+    'Fighting: coral bony spurs at the wing wrists are its fists, and Lunbrute rears upright in a boxer guard with both bent wings held forward, spurs out like knuckles. Water (fjord branch): it swims low, wings arched over the back like sails, the spurs turn sea blue and a wave crest carries it.',
+  palette: { base: '#4A4560', second: '#ECE4D2', accent: '#E2483A', extra: '#F2B33D' },
   typeCueSlot: 'accent',
   shapeCues: {
-    fighting: 'heavy hammer-heel clubs on folded arms, a trapezoid shield plate, a wide grounded stance',
-    water: 'a broad fin-rayed fan tail, swimmeret fins and long sweeping curves of the antennae',
+    fighting: 'horn spurs at the wing wrists, an upright high-guard stance, a wide planted footing',
+    water: 'wings arched high over the back like sails, a low swimming hull and a curling wave crest',
   },
-  hook: 'folded raptorial arms ending in heavy coral heel-shaped clubs',
+  hook: 'a coral bony spur jutting forward from the bend of each wing',
   anchors: [
-    'vivid teal segmented body with a cream belly band and segment seams',
-    'stalked eyes standing up from the head',
-    'a gold tail fan banded with coral',
-    'one pointed rostrum plate between the eye stalks',
+    'slate-plum plumage with a cream throat band and cream flight feathers',
+    'a long S-curved neck',
+    'a coral wedge bill with a black knob at its base',
+    'gold webbed feet',
   ],
-  eyes: 'compound eyes on short stalks, two, with a gold iris band; a short serious mouth line',
+  eyes: 'two gold eyes set high on a long head; a short serious mouth line along the bill',
   stages: [
     {
-      formId: formId('lashrill'),
-      name: 'Lashrill',
+      formId: formId('lunspur'),
+      name: 'Lunspur',
       stage: 1,
       cls: 's',
       scale: 1,
       types: ['fighting'],
       change:
-        'base: a small mantis shrimp half-raised on its walking legs, the segmented tail curving back to a banded fan, two coral raptorial arms folded under its chin, each ending in a heel-shaped club',
-      anatomy: ['legs', 'claws', 'tail'],
+        'base: a young swan standing on short gold legs, neck in a tight S, wings folded with a small coral spur poking forward from each wrist',
+      anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {
-      formId: formId('lashbrawl'),
-      name: 'Lashbrawl',
+      formId: formId('lunbrute'),
+      name: 'Lunbrute',
       stage: 2,
-      from: formId('lashrill'),
+      from: formId('lunspur'),
       cls: 'm',
       scale: 1,
       types: ['fighting'],
       change:
-        'a heavier brawler planted on wide-set walking legs, both clubs cocked back high over the back ready to strike; adds a broad carapace with a trapezoid shield plate',
-      anatomy: ['legs', 'claws', 'tail'],
+        'rears upright on a wide stance with a deep chest, neck drawn back, both wings bent forward in a high guard; adds big coral spurs held out like knuckles',
+      anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {
-      formId: formId('lashtide'),
-      name: 'Lashtide',
+      formId: formId('lunswell'),
+      name: 'Lunswell',
       stage: 2,
-      from: formId('lashrill'),
+      from: formId('lunspur'),
       cls: 'm',
       scale: 1,
       types: ['water'],
       change:
-        'stretches out long and low with the tail arched high behind; the club heels become slim blue barbed spears and the fan opens into a broad fin-rayed tail with swimmerets beneath',
-      anatomy: ['legs', 'claws', 'tail', 'fins'],
+        'lies long and low on the water with the neck reaching forward, both wings arched high over the back like sails; the spurs and bill turn sea blue and a wave crest rides under it',
+      anatomy: ['beak', 'wings', 'tail'],
       branchNote:
         'Fjord branch: evolves only while it lives in the fjord kelp shallows (levels up in fjord water at high tide).',
     },
   ],
   lookAlikeWatch: [
-    'Roster: the lobster line (Langlet) has pincers and a hard red shell; Lashrill has clubs, stalked eyes and a teal body, never pincers.',
-    'Archetypes avoided: a punching kangaroo-like fighter; a fighting crab with one huge claw; a praying mantis with scythe arms.',
-    'Lashtide keeps the teal body and stalked eyes so it never reads as a separate prawn species.',
+    'Roster: the sea duck line (Quiddle) is a round cream eider with a flat wedge bill; Lunspur is slate-plum with a long S neck, a knobbed coral bill and wrist spurs.',
+    'Archetypes avoided: a punching kangaroo-like fighter; a karate bird with a headband; a plain white swan.',
+    'Lunswell keeps the plum plumage, spurs and knobbed bill so it never reads as a separate swan species.',
   ],
-  nameNotes: 'Lash (a fast strike) + shrill/krill; lash + brawl; lash + tide. Shared sound: "lash".',
-  alternates: ['Clubkrill', 'Punchprawn'],
-  lore: 'Fishers hear a Lashbrawl before they see it: one crack under the water, then a split shell on the rocks.',
+  nameNotes: 'Lunge + spur; lunge + brute; lunge + swell. Shared sound: "lun".',
+  alternates: ['Lunwing', 'Lunbuff'],
+  lore: 'Ferrymen give a Lunbrute the whole slipway: it will box a rowing boat that drifts too close to its nest.',
 };
