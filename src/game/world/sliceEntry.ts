@@ -2,7 +2,7 @@
  * The playable slice (tracks T21, R1–R8): the university hub, the travel desk, the gates and
  * all eight region worlds, with T16's world systems. `?scene=slice`, with optional
  * `&area=<id>&x=<n>&y=<n>` (start elsewhere; a start inside a region books its expedition first),
- * `&seed=<n>`, `&hour=<0-23>`, `&day=<n>`, `&items=<id,id>` (items to start with) and
+ * `&seed=<n>`, `&story=<scene id>` (play one story scene), `&hour=<0-23>`, `&day=<n>`, `&items=<id,id>` (items to start with) and
  * `&quiet=1` (the Hush Charm on: no wild encounters, for walking tests and screenshots).
  *
  * Saves are in memory and battles go to the fake launcher until the save flow and the battle
@@ -33,6 +33,7 @@ import { TERRACE_REGION } from '../../../content/regions/terrace/region';
 import { TERRACE_TRIGGERS } from '../../../content/regions/terrace/world/scripts';
 import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
+import { sliceSceneScript } from '../../../content/regions/tidewater/story';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
 import type { AreaId, ItemId } from '../../contracts/ids';
 import type { FlagState, RegionDef, WorldState } from '../../contracts/world';
@@ -143,6 +144,7 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
     inventory.add(HUSH_CHARM, 1);
     (inventory.active() as Set<ItemId>).add(HUSH_CHARM);
   }
+  const story = params.get('story');
   const travelItems = SLICE_TRAVEL_ITEMS;
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
 
@@ -183,6 +185,7 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
         },
       });
       if (__TEST_HOOKS__) installWorldSystemsTestApi(systems, launcher.requests);
+      if (__TEST_HOOKS__ && story) playSliceScene(systems, story);
       return systems;
     },
   };
@@ -193,4 +196,17 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
   };
   if (game.isBooted) go();
   else game.events.once('ready', go);
+}
+
+/**
+ * `&story=<scene id>` plays one chapter 0 or Tidewater scene once, for checks (track T22),
+ * until the story runtime is wired into the world. The story's own commands do nothing here:
+ * clues, regard and rival slots belong to the story runtime.
+ */
+function playSliceScene(systems: WorldSystems, id: string): void {
+  const s = sliceSceneScript(id);
+  if (!s) throw new Error(`unknown story scene "${id}"`);
+  for (const name of ['story.clue', 'story.regard', 'story.rivalSlot'])
+    systems.scripts.registerCommand(name, () => {});
+  void systems.scripts.run(s.script, { region: s.region, source: `story:${id}` });
 }
