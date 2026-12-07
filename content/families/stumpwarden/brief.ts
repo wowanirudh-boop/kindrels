@@ -1,0 +1,51 @@
+// Catalog slot: ic-leg-01
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('stumpwarden'),
+  version: 1,
+  concept:
+    'The spirit of the clear-cut logging forest: an ancient long-necked browser whose back carries a crown of sawn stumps, each sprouting a sapling.',
+  inspiration: [
+    'giraffe and okapi browsers, with the bulk and pillar legs of a long-necked sauropod',
+    'clear-cut stumps with their growth rings, and the saplings that regrow from a felled forest',
+  ],
+  catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
+  habitats: ['logging forest (the oldest clear-cut)', 'northern mountains (tree line)'],
+  plan: 'longneck',
+  motion: 'slow sway idle with the saplings nodding; slam attack (stamps its root feet)',
+  typeLogic:
+    'Grass: a living forest on four legs. Its hide is moss, its legs are bark-plated trunks rooted at the toes, and every stump the loggers left regrows on its back.',
+  palette: { base: '#4F7F3E', second: '#6A4A30', accent: '#A9D65C', extra: '#E2A54A' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    grass: 'leaf ovals: sprouting saplings, a leafy mane, a leaf-tufted tail; root toes',
+  },
+  hook: 'a crown of three sawn stumps on the back, growth rings showing, each sprouting a sapling',
+  anchors: [
+    'moss-green hide on bark-plated trunk legs with root toes',
+    'a leafy mane down the long neck',
+    'branching twig ossicones',
+  ],
+  eyes: 'gentle (calm, heavy lower lid), two, amber iris (the sap colour), set high on a small browser head',
+  stages: [
+    {
+      formId: formId('stumpwarden'),
+      name: 'Stumpwarden',
+      stage: 1,
+      cls: 'colossal',
+      scale: 1,
+      types: ['grass'],
+      change: 'single legendary form',
+      anatomy: ['legs', 'tail', 'jaws', 'horns', 'roots'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Roster: other leafy quadrupeds; the hook is the sawn stumps with growth rings, never a flower or a bulb.',
+    'Archetypes avoided: a quadruped carrying a plant bulb on its back; a moss-covered grazing goat; a tree-shelled tortoise. Keep the long neck, the stumps (cut flat, rings showing) and the twig ossicones.',
+  ],
+  nameNotes: 'Stump (the felled tree) + warden (keeper of the forest). Two syllables plus a clear role word.',
+  alternates: ['Ringwarden', 'Fellstride'],
+  lore: 'Loggers count the rings on its back stumps and leave that many trees standing.',
+};
