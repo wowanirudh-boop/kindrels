@@ -38,7 +38,17 @@ function crystal(x: number, y: number, len: number, w: number, a: number) {
   const s = Math.sin((a * Math.PI) / 180);
   const P = (u: number, v: number) => [r1(x + c * u - s * v), r1(y + s * u + c * v)];
   return [
-    sub(po('accent', ...P(0, -w / 2), ...P(len * 0.72, -w / 2), ...P(len, 0), ...P(len * 0.72, w / 2), ...P(0, w / 2)), 0.5),
+    sub(
+      po(
+        'accent',
+        ...P(0, -w / 2),
+        ...P(len * 0.72, -w / 2),
+        ...P(len, 0),
+        ...P(len * 0.72, w / 2),
+        ...P(0, w / 2),
+      ),
+      0.5,
+    ),
     lw(`M${P(2, 0).join(' ')}L${P(len * 0.8, 0).join(' ')}`, 0.6),
   ];
 }
@@ -46,7 +56,12 @@ function crystal(x: number, y: number, len: number, w: number, a: number) {
 /** A round bear head: ears, frost spectacle rings, a frost muzzle with a dark nose, cheek ruff. */
 const head = (x: number, y: number, r: number) => [
   ci('base', x, y, r),
-  mk(pa('second', `M${x + r * 0.05} ${y - r * 0.12}C${x + r * 0.1} ${y - r * 0.6} ${x + r * 0.75} ${y - r * 0.62} ${x + r * 1.05} ${y - r * 0.3}L${x + r * 1.1} ${y + r * 0.3}L${x + r * 0.3} ${y + r * 0.3}C${x + r * 0.08} ${y + r * 0.18} ${x + r * 0.02} ${y + r * 0.04} ${x + r * 0.05} ${y - r * 0.12}Z`)),
+  mk(
+    pa(
+      'second',
+      `M${x + r * 0.05} ${y - r * 0.12}C${x + r * 0.1} ${y - r * 0.6} ${x + r * 0.75} ${y - r * 0.62} ${x + r * 1.05} ${y - r * 0.3}L${x + r * 1.1} ${y + r * 0.3}L${x + r * 0.3} ${y + r * 0.3}C${x + r * 0.08} ${y + r * 0.18} ${x + r * 0.02} ${y + r * 0.04} ${x + r * 0.05} ${y - r * 0.12}Z`,
+    ),
+  ),
   ...muzzle('second', x + r * 0.72, y + r * 0.34, r * 0.5, r * 0.36, { nose: 'extra', rot: 8 }),
   sub(tuft('base', [x - r * 0.55, y + r * 0.6], [x - r * 0.95, y + r * 1.05], 3, r * 0.8), 0.45),
 ];
@@ -65,10 +80,23 @@ const frostbur = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([30, -62], [38, -36], [36, -14], 14, 13, false), ...leg([-58, -60], [-66, -34], [-58, -14], 16, 13, false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([30, -62], [38, -36], [36, -14], 14, 13, false),
+      ...leg([-58, -60], [-66, -34], [-58, -14], 16, 13, false),
+    ),
     pc('tail', 'tail1', 2, sub(tuft('base', [-80, -92], [-100, -100], 3, 18), 0.45)),
     px('body', 'body', 3, { ...fur, belly: { fill: 'second', depth: 0.22 } }, el('base', -12, -80, 72, 54)),
-    px('legs', 'legFN', 4, fur, ...leg([48, -66], [56, -38], [54, -14], 18, 14), ...leg([-42, -64], [-50, -36], [-42, -14], 22, 14)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...leg([48, -66], [56, -38], [54, -14], 18, 14),
+      ...leg([-42, -64], [-50, -36], [-42, -14], 22, 14),
+    ),
     px(
       'lichen',
       'crest',
@@ -90,7 +118,15 @@ const frostbur = form({
     pc('ear', 'earN', 6, ...ears(66, -104, 44)),
     px('head', 'head', 7, fur, ...head(66, -104, 44)),
   ],
-  eyes: { style: 'gentle', at: [[78, -116], [100, -116]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [78, -116],
+      [100, -116],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [66, -102],
   mouth: [104, -84],
   center: [-12, -80],
@@ -110,17 +146,33 @@ const frostmantle = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -84], [48, -48], [46, -16], 18, 16, false), ...leg([-76, -78], [-88, -44], [-76, -16], 20, 16, false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -84], [48, -48], [46, -16], 18, 16, false),
+      ...leg([-76, -78], [-88, -44], [-76, -16], 20, 16, false),
+    ),
     pc('tail', 'tail1', 2, sub(tuft('base', [-96, -96], [-118, -104], 3, 18), 0.45)),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      pa('base', 'M-100 -80C-104 -130 -60 -150 -10 -152C30 -162 62 -142 76 -110L70 -64C30 -48 -50 -46 -84 -56C-98 -62 -100 -70 -100 -80Z'),
+      pa(
+        'base',
+        'M-100 -80C-104 -130 -60 -150 -10 -152C30 -162 62 -142 76 -110L70 -64C30 -48 -50 -46 -84 -56C-98 -62 -100 -70 -100 -80Z',
+      ),
       lw('M-56 -118Q-46 -98 -52 -76', 0.7),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([56, -88], [68, -50], [66, -16], 22, 17), ...leg([-58, -82], [-70, -46], [-58, -16], 26, 17)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...leg([56, -88], [68, -50], [66, -16], 22, 17),
+      ...leg([-58, -82], [-70, -46], [-58, -16], 26, 17),
+    ),
     px(
       'mantle',
       'crest',
@@ -145,7 +197,15 @@ const frostmantle = form({
     pc('ear', 'earN', 6, ...ears(96, -96, 36)),
     px('head', 'head', 7, fur, ...head(96, -96, 36)),
   ],
-  eyes: { style: 'gentle', at: [[104, -105], [124, -105]], size: 20, iris: 'accent' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [104, -105],
+      [124, -105],
+    ],
+    size: 20,
+    iris: 'accent',
+  },
   head: [96, -96],
   mouth: [130, -80],
   center: [-12, -100],
@@ -165,18 +225,34 @@ const frostbruin = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([40, -92], [54, -52], [52, -18], 22, 20, false), ...leg([-84, -88], [-98, -50], [-84, -18], 24, 20, false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([40, -92], [54, -52], [52, -18], 22, 20, false),
+      ...leg([-84, -88], [-98, -50], [-84, -18], 24, 20, false),
+    ),
     pc('tail', 'tail1', 2, sub(tuft('base', [-106, -104], [-128, -112], 3, 20), 0.45)),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.2 } },
-      pa('base', 'M-110 -90C-116 -150 -70 -180 -14 -182C40 -186 78 -150 88 -112L82 -70C40 -50 -56 -50 -96 -62C-108 -70 -110 -80 -110 -90Z'),
+      pa(
+        'base',
+        'M-110 -90C-116 -150 -70 -180 -14 -182C40 -186 78 -150 88 -112L82 -70C40 -50 -56 -50 -96 -62C-108 -70 -110 -80 -110 -90Z',
+      ),
       lw('M-62 -140Q-50 -112 -58 -84', 0.7),
       lw('M44 -150Q56 -128 50 -104', 0.7),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([62, -96], [76, -56], [74, -18], 26, 22), ...leg([-64, -92], [-78, -52], [-64, -18], 30, 22)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...leg([62, -96], [76, -56], [74, -18], 26, 22),
+      ...leg([-64, -92], [-78, -52], [-64, -18], 30, 22),
+    ),
     px(
       'forest',
       'crest',
@@ -185,7 +261,10 @@ const frostbruin = form({
       ...crystal(-46, -178, 40, 15, -112),
       ...crystal(-12, -188, 58, 18, -94),
       ...crystal(22, -184, 46, 16, -74),
-      sub(pa('base', 'M-80 -160C-70 -196 -20 -204 10 -200C44 -198 72 -178 76 -150C40 -164 -40 -168 -80 -160Z'), 0.5),
+      sub(
+        pa('base', 'M-80 -160C-70 -196 -20 -204 10 -200C44 -198 72 -178 76 -150C40 -164 -40 -168 -80 -160Z'),
+        0.5,
+      ),
       ...tassels(
         [
           [-76, -158, 48],
@@ -202,7 +281,15 @@ const frostbruin = form({
     pc('ear', 'earN', 6, ...ears(108, -92, 36)),
     px('head', 'head', 7, fur, ...head(108, -92, 36)),
   ],
-  eyes: { style: 'stern', at: [[116, -101], [136, -101]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [116, -101],
+      [136, -101],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [108, -92],
   mouth: [142, -76],
   center: [-12, -110],

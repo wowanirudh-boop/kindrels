@@ -1,7 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  claws,
   el,
   form,
   lf,
@@ -55,7 +54,12 @@ const wing = (sh: XY, el0: XY, wr: XY, tips: XY[], end: XY, r: number) => {
       'accent',
       `M${wr[0]} ${wr[1]}L${a[0]} ${a[1]}Q${m(a, b, 16)} ${b[0]} ${b[1]}Q${m(b, c, 16)} ${c[0]} ${c[1]}Q${m(c, end, 8)} ${end[0]} ${end[1]}L${el0[0]} ${el0[1]}Z`,
     ),
-    ...tips.map((t) => lw(`M${wr[0]} ${wr[1]}L${Math.round(t[0] * 0.92 + wr[0] * 0.08)} ${Math.round(t[1] * 0.92 + wr[1] * 0.08)}`, 1.3)),
+    ...tips.map((t) =>
+      lw(
+        `M${wr[0]} ${wr[1]}L${Math.round(t[0] * 0.92 + wr[0] * 0.08)} ${Math.round(t[1] * 0.92 + wr[1] * 0.08)}`,
+        1.3,
+      ),
+    ),
     ca('base', sh[0], sh[1], el0[0], el0[1], r + 2, r),
     sub(ca('base', el0[0], el0[1], wr[0], wr[1], r, r * 0.8), 0.45),
   ];

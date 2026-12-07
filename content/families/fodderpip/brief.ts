@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal'],
-      change: 'base: a round crouching pika with round ears, long hind feet and cheeks bulging with hay stalks',
+      change:
+        'base: a round crouching pika with round ears, long hind feet and cheeks bulging with hay stalks',
       anatomy: ['legs', 'jaws'],
     },
     {

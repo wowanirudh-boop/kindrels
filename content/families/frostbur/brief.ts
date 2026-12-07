@@ -71,7 +71,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a white polar bear with an icy beard; a cub with a crescent on its chest; a bear with a tree on its back.',
     'The green comes from fur and lichen, the ice only from crystals and frost tips, so it is never a snow-white bear.',
   ],
-  nameNotes: 'Frost + bur (a burr, a small rough ball; a cub); frost + mantle; frost + bruin (an old word for a bear).',
+  nameNotes:
+    'Frost + bur (a burr, a small rough ball; a cub); frost + mantle; frost + bruin (an old word for a bear).',
   alternates: ['Lichenbear', 'Rimeursa'],
   lore: 'Travellers lost in the cloud forest follow the tinkling of a Frostmantle’s frozen tassels down to the terraces.',
 };

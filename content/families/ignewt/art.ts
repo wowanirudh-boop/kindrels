@@ -1,13 +1,14 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import type { AnatomyTag, ArtPiece, FormArtModule, MotionProfile, Prim } from '../../../src/contracts/art';
+import { ca, ci, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'ignewt';
 /** Magenta-pink skin, cream belly, flame-orange gills, a violet eye-spot. */
 const palette = { base: '#D9548A', second: '#FBE3D4', accent: '#FF7A2F', extra: '#7B4FC9' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
+type E = [number, number, number, number, number];
 
-/** A flame frond: a teardrop gill tongue with a side flicker, curling at the tip, and a cream hot core. */
+/** A flame frond: a teardrop gill tongue with a side flicker, curling at the tip, and a hot core. */
 function frond(r: XY, t: XY, w: number, bend: number, fill: S = 'accent', core: S = 'second'): Prim[] {
   const L = Math.hypot(t[0] - r[0], t[1] - r[1]);
   const ux = (t[0] - r[0]) / L;
@@ -16,451 +17,245 @@ function frond(r: XY, t: XY, w: number, bend: number, fill: S = 'accent', core: 
   const P = (u: number, v: number) =>
     `${Math.round(r[0] + ux * u * L - uy * v * w)} ${Math.round(r[1] + uy * u * L + ux * v * w)}`;
   const d = `M${P(0, -0.45)}Q${P(0.3, -0.72 + b * 0.2)} ${P(0.55, -0.34 + b * 0.3)}L${P(0.7, -0.66 + b * 0.4)}Q${P(0.76, -0.2 + b * 0.5)} ${P(1, b * 0.7)}Q${P(0.62, 0.62 + b * 0.3)} ${P(0, 0.45)}Z`;
+  const x2 = r[0] + ux * L * 0.7 - uy * w * b * 0.2;
+  const y2 = r[1] + uy * L * 0.7 + ux * w * b * 0.2;
   return [
     pa(fill, d),
-    sub(
-      lf(
-        core,
-        r[0] + ux * L * 0.14,
-        r[1] + uy * L * 0.14,
-        r[0] + ux * L * 0.7 - uy * w * b * 0.2,
-        r[1] + uy * L * 0.7 + ux * w * b * 0.2,
-        Math.max(11, w * 0.5),
-        bend * 0.4,
-      ),
-      0.4,
-    ),
+    sub(lf(core, r[0] + ux * L * 0.14, r[1] + uy * L * 0.14, x2, y2, Math.max(14, w * 0.5), bend * 0.4), 0.4),
   ];
 }
+const fronds = (f: [number, number, number, number, number, number][], fill?: S, core?: S) =>
+  f.flatMap(([a, b, c, d, w, bend]) => frond([a, b], [c, d], w, bend, fill, core));
 
-/** A splayed newt leg: upper limb, forearm, a palm and four spread fingers. */
-function leg(s: XY, e: XY, w: XY, r: number, fill: S = 'base', fingers = 4): Prim[] {
+/**
+ * A sprawling newt leg: the upper limb angles out to a bent elbow (or knee), the forearm reaches
+ * to a hand planted wide on the ground (gy), fingers spread flat. `dir` 1 points the hand forward.
+ */
+function leg(s: XY, e: XY, w: XY, r: number, o: { dir?: 1 | -1; gy?: number; n?: number; fr?: number } = {}): Prim[] {
+  const dir = o.dir ?? 1;
+  const gy = o.gy ?? 0;
+  const n = o.n ?? 4;
+  const fr = o.fr ?? 5.5;
+  const hx = w[0] + dir * 5;
   const out: Prim[] = [
-    ca(fill, s[0], s[1], e[0], e[1], r, r * 0.85),
-    sub(ca(fill, e[0], e[1], w[0], w[1], r * 0.85, r * 0.7), 0.5),
+    ca('base', s[0], s[1], e[0], e[1], r, r * 0.85),
+    sub(ca('base', e[0], e[1], w[0], w[1], r * 0.8, r * 0.7), 0.5),
+    sub(ci('base', e[0], e[1], r * 0.9), 0.45),
+    sub(el('base', hx, gy - 7, r * 1.1, 7), 0.5),
   ];
-  if (fingers > 3) out.push(sub(ci(fill, e[0], e[1], r * 0.95), 0.45));
-  const gy = 0;
-  out.push(sub(el(fill, w[0] + 4, gy - 7, r * 1.2, 6.5), 0.5));
-  for (let i = 0; i < fingers; i++) {
-    const a = ((-10 + (i * 150) / Math.max(1, fingers - 1)) * Math.PI) / 180;
-    const x = w[0] + 4 + Math.cos(a) * r * 0.9;
-    out.push(sub(ca(fill, w[0] + 4, gy - 6, Math.round(x + Math.cos(a) * 8), gy - 6, 5.5, 5.5), 0.4));
+  for (let i = 0; i < n; i++) {
+    const a = ((-70 + (i * 140) / Math.max(1, n - 1)) * Math.PI) / 180;
+    const len = 13 + r * 0.5;
+    const fy = gy - fr - 0.5;
+    out.push(sub(ca('base', hx, fy, Math.round(hx + dir * Math.cos(a) * len), Math.round(fy - Math.abs(Math.sin(a)) * 5), fr, fr), 0.4));
   }
   return out;
 }
 
 /** Costal grooves: short vertical skin folds along the flank. */
 const grooves = (x: number, y: number, n: number, step: number, h: number): Prim[] =>
-  Array.from({ length: n }, (_, i) =>
-    lw(`M${x + i * step} ${y - h / 2}Q${x + i * step + 3} ${y} ${x + i * step} ${y + h / 2}`, 0.6),
-  );
+  Array.from({ length: n }, (_, i) => lw(`M${x + i * step} ${y - h / 2}Q${x + i * step + 3} ${y} ${x + i * step} ${y + h / 2}`, 0.6));
 
-const ignewt = form({
-  id: 'ignewt',
-  family,
-  plan: 'saurian',
-  cls: 'xs',
-  palette,
-  surface: 'glossy',
-  pieces: [
-    px(
-      'gillsF',
-      'earF',
-      1,
-      { role: 'feature' },
-      ...frond([46, -92], [44, -136], 24, 4),
-      ...frond([40, -90], [18, -130], 24, 4),
-    ),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([12, -36], [28, -26], [32, -10], 8, 'base', 3),
-      ...leg([-50, -36], [-68, -28], [-68, -10], 8, 'base', 3),
-    ),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      pa('base', 'M-56 -60C-84 -76 -114 -74 -126 -52C-112 -34 -84 -24 -56 -26Z'),
-      lw('M-68 -42Q-96 -48 -118 -52', 0.8),
-      lw('M-88 -68L-94 -60', 0.6),
-      lw('M-108 -66L-112 -58', 0.6),
-    ),
+/** A dorsal crest fin: a wavy membrane over the back with fin rays. */
+const crest = (d: string, rays: string[], fill: S = 'base'): Prim[] => [pa(fill, d), ...rays.map((r) => lw(r, 0.6))];
+
+interface Newt {
+  id: string;
+  cls: 'xs' | 's' | 'm';
+  pal?: typeof palette;
+  body: E;
+  neck?: number[];
+  head: E;
+  spot: XY;
+  core: S;
+  mouth: string;
+  eyes: XY[];
+  eye: number;
+  glow?: boolean;
+  tail: Prim[];
+  crest?: Prim[];
+  gillsN: Prim[];
+  gillsF: Prim[];
+  legsN: Prim[];
+  legsF: Prim[];
+  grooves: number[];
+  spots: number;
+  anatomy: AnatomyTag[];
+  hook: string;
+  motion: MotionProfile;
+  k?: number;
+  dx?: number;
+}
+
+function newt(n: Newt) {
+  const [bx, by, brx, bry, brot] = n.body;
+  const [hx, hy, hrx, hry, hrot] = n.head;
+  const [gx, gy, gn, gs, gh] = n.grooves as [number, number, number, number, number];
+  const pieces: ArtPiece[] = [
+    px('gillsF', 'earF', 1, { role: 'feature' }, ...n.gillsF),
+    pc('legsF', 'legFF', 1, ...n.legsF),
+    ...(n.crest ? [px('crest', 'crest', 2, { role: 'feature' }, ...n.crest)] : []),
+    pc('tail', 'tail1', 2, ...n.tail),
     px(
       'body',
       'body',
       3,
-      {
-        belly: { fill: 'second', depth: 0.32 },
-        marking: { kind: 'spots', fill: 'extra', n: 4, size: 0.13, seed: 3, area: [0.1, 0, 0.85, 0.55] },
-      },
-      el('base', -16, -42, 56, 25, -3),
-      ...grooves(-44, -40, 3, 18, 16),
+      { belly: { fill: 'second', depth: 0.32 }, marking: { kind: n.glow ? 'dapples' : 'spots', fill: 'extra', n: n.spots, size: 0.12, seed: n.spots, area: [0.1, 0, 0.85, 0.55] } },
+      el('base', bx, by, brx, bry, brot),
+      ...grooves(gx, gy, gn, gs, gh),
     ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([28, -34], [48, -28], [52, -10], 9.5),
-      ...leg([-42, -34], [-62, -28], [-58, -10], 10),
-    ),
+    pc('legs', 'legFN', 4, ...n.legsN),
     px(
       'head',
       'head',
       5,
       { belly: { fill: 'second', depth: 0.3 } },
-      el('base', 60, -64, 48, 35, -4),
-      mk(el('extra', 58, -91, 13, 8, -4)),
-      mk(el('second', 59, -91, 6, 5, -4)),
-      ln('M106 -58Q90 -44 64 -46'),
+      ...(n.neck ? [ca('base', ...(n.neck as [number, number, number, number, number, number]))] : []),
+      el('base', hx, hy, hrx, hry, hrot),
+      mk(el('extra', n.spot[0], n.spot[1], 13, 8, hrot)),
+      mk(el(n.core, n.spot[0] + 1, n.spot[1], 7, 7, hrot)),
+      ln(n.mouth),
     ),
-    px(
-      'gills',
-      'earN',
-      6,
-      { role: 'hook' },
-      ...frond([28, -80], [-2, -124], 26, 6),
-      ...frond([22, -72], [-28, -96], 26, 4),
-      ...frond([22, -62], [-28, -60], 24, -4),
-    ),
-  ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [76, -72],
-      [98, -74],
-    ],
-    size: 25,
-    iris: 'extra',
-  },
-  head: [60, -64],
-  mouth: [104, -54],
-  center: [-16, -42],
-  motion: motion('breathe', 'lunge', 0.35, 0.025),
+    px('gills', 'earN', 6, { role: 'hook' }, ...n.gillsN),
+  ];
+  return form({
+    id: n.id,
+    family,
+    plan: 'saurian',
+    cls: n.cls,
+    palette: n.pal ?? palette,
+    surface: 'glossy',
+    pieces,
+    eyes: { style: n.glow ? 'glow' : 'gentle', at: n.eyes, size: n.eye, iris: n.glow ? 'accent' : 'extra' },
+    head: [hx, hy],
+    mouth: [hx + hrx * 0.9, hy + hry * 0.4],
+    center: [bx, by],
+    motion: n.motion,
+    anatomy: n.anatomy,
+    hook: n.hook,
+    batch: 'p04',
+    k: n.k,
+    dx: n.dx,
+  });
+}
+
+const ignewt = newt({
+  id: 'ignewt',
+  cls: 'xs',
+  body: [-22, -38, 50, 24, -2],
+  head: [52, -64, 54, 42, -4],
+  spot: [50, -96],
+  core: 'second',
+  mouth: 'M104 -56Q88 -40 60 -42',
+  eyes: [[70, -72], [94, -74]],
+  eye: 27,
+  tail: [pa('base', 'M-58 -50C-86 -66 -112 -64 -124 -46C-110 -30 -86 -24 -60 -28Z'), lw('M-70 -40Q-96 -44 -116 -46', 0.8)],
+  gillsF: fronds([[44, -100, 42, -144, 24, 4], [38, -98, 14, -140, 24, 4]]),
+  gillsN: fronds([[22, -90, -8, -134, 26, 6], [14, -80, -34, -104, 26, 4], [14, -68, -34, -64, 24, -4]]),
+  legsF: [...leg([4, -40], [-4, -26], [20, -14], 8, { gy: -6, n: 3 }), ...leg([-60, -38], [-46, -26], [-74, -14], 8, { gy: -6, n: 3, dir: -1 })],
+  legsN: [...leg([18, -32], [8, -18], [38, -8], 9.5), ...leg([-48, -30], [-30, -18], [-58, -8], 10, { dir: -1 })],
+  grooves: [-50, -38, 3, 16, 16],
+  spots: 3,
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
-  hook: 'three short flame frills either side of a big flat head',
-  batch: 'p04',
+  hook: 'three short flame frills either side of a big round head',
+  motion: motion('breathe', 'lunge', 0.35, 0.025),
   dx: 6,
 });
 
-/** A dorsal crest fin: a wavy membrane over the back with fin rays. */
-const crest = (d: string, rays: string[], fill: S = 'base'): Prim[] => [
-  pa(fill, d),
-  ...rays.map((r) => lw(r, 0.6)),
-];
-
-const ignisage = form({
+const ignisage = newt({
   id: 'ignisage',
-  family,
-  plan: 'saurian',
   cls: 's',
-  palette,
-  surface: 'glossy',
-  pieces: [
-    px(
-      'gillsF',
-      'earF',
-      1,
-      { role: 'feature' },
-      ...frond([58, -112], [62, -168], 26, 4),
-      ...frond([52, -110], [32, -164], 26, 4),
-      ...frond([48, -106], [12, -152], 24, 4),
-    ),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([16, -50], [32, -36], [36, -10], 9, 'base', 3),
-      ...leg([-56, -50], [-76, -40], [-76, -10], 9, 'base', 3),
-    ),
-    px(
-      'crest',
-      'crest',
-      2,
-      { role: 'feature' },
-      ...crest(
-        'M-96 -68C-82 -96 -60 -82 -46 -98C-30 -110 -14 -88 2 -102C16 -112 26 -94 40 -94L30 -70L-90 -60Z',
-        ['M-62 -76L-58 -90', 'M-30 -82L-26 -100', 'M2 -84L4 -98'],
-      ),
-    ),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      pa('base', 'M-62 -76C-96 -98 -122 -92 -128 -66C-124 -44 -118 -26 -104 -12C-100 -30 -84 -46 -60 -42Z'),
-      lw('M-74 -60Q-108 -66 -114 -36', 0.8),
-      lw('M-110 -86L-104 -76', 0.6),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      {
-        belly: { fill: 'second', depth: 0.32 },
-        marking: { kind: 'spots', fill: 'extra', n: 5, size: 0.12, seed: 4, area: [0.1, 0, 0.85, 0.55] },
-      },
-      el('base', -18, -60, 64, 26, -6),
-      ...grooves(-52, -54, 4, 18, 18),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([30, -50], [54, -38], [58, -10], 10.5),
-      ...leg([-44, -48], [-68, -38], [-64, -10], 11),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      { belly: { fill: 'second', depth: 0.3 } },
-      ca('base', 30, -70, 56, -88, 24, 26),
-      el('base', 70, -92, 44, 30, -8),
-      mk(el('extra', 66, -116, 12, 8, -8)),
-      mk(el('second', 67, -116, 6.5, 6, -8)),
-      ln('M112 -88Q98 -72 72 -72'),
-    ),
-    px(
-      'gills',
-      'earN',
-      6,
-      { role: 'hook' },
-      ...frond([44, -106], [24, -168], 24, 8),
-      ...frond([38, -98], [-22, -142], 24, 6),
-      ...frond([36, -86], [-36, -96], 24, 2),
-    ),
-  ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [84, -100],
-      [104, -104],
-    ],
-    size: 22,
-    iris: 'extra',
-  },
-  head: [70, -92],
-  mouth: [110, -82],
-  center: [-18, -60],
-  motion: motion('breathe', 'lunge', 0.32, 0.025),
+  body: [-18, -52, 64, 26, -6],
+  neck: [30, -62, 56, -80, 24, 26],
+  head: [70, -86, 44, 30, -8],
+  spot: [66, -110],
+  core: 'second',
+  mouth: 'M112 -82Q98 -66 72 -66',
+  eyes: [[84, -94], [104, -98]],
+  eye: 22,
+  crest: crest('M-96 -60C-82 -88 -60 -74 -46 -90C-30 -102 -14 -80 2 -94C16 -104 26 -86 40 -86L30 -62L-90 -52Z', ['M-62 -68L-58 -82', 'M-30 -74L-26 -92', 'M2 -76L4 -90']),
+  tail: [pa('base', 'M-62 -68C-96 -90 -122 -84 -128 -58C-124 -36 -118 -22 -104 -10C-100 -26 -84 -40 -60 -36Z'), lw('M-74 -52Q-108 -58 -114 -30', 0.8)],
+  gillsF: fronds([[58, -106, 62, -162, 26, 4], [52, -104, 32, -158, 26, 4], [48, -100, 12, -146, 24, 4]]),
+  gillsN: fronds([[44, -100, 24, -162, 24, 8], [38, -92, -22, -136, 24, 6], [36, -80, -36, -90, 24, 2]]),
+  legsF: [...leg([12, -54], [0, -36], [28, -14], 9, { gy: -6, n: 2 }), ...leg([-62, -52], [-44, -36], [-80, -14], 9, { gy: -6, n: 2, dir: -1 })],
+  legsN: [...leg([28, -46], [16, -26], [50, -8], 10.5), ...leg([-50, -44], [-28, -26], [-64, -8], 11, { dir: -1 })],
+  grooves: [-52, -46, 4, 18, 18],
+  spots: 5,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
   hook: 'three long flame fronds either side of the head',
-  batch: 'p04',
+  motion: motion('breathe', 'lunge', 0.32, 0.025),
   k: 0.97,
   dx: 6,
 });
 
-const ignoracle = form({
+const ignoracle = newt({
   id: 'ignoracle',
-  family,
-  plan: 'saurian',
   cls: 'm',
-  palette,
-  surface: 'glossy',
-  pieces: [
-    px(
-      'gillsF',
-      'earF',
-      1,
-      { role: 'feature' },
-      ...frond([72, -170], [90, -230], 24, -6),
-      ...frond([66, -170], [62, -238], 24, 2),
-      ...frond([60, -166], [34, -228], 24, 6),
-    ),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([8, -60], [26, -42], [30, -10], 11, 'base', 2),
-      ...leg([-70, -58], [-92, -44], [-92, -10], 11, 'base', 2),
-    ),
-    px(
-      'crest',
-      'crest',
-      2,
-      { role: 'feature' },
-      ...crest(
-        'M-116 -58C-104 -92 -84 -80 -70 -98C-54 -116 -38 -92 -20 -110C-4 -126 10 -104 26 -118C36 -124 40 -112 44 -106L30 -80L-100 -48Z',
-        ['M-86 -72L-82 -88', 'M-40 -90L-36 -106', 'M10 -100L14 -114'],
-      ),
-    ),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      pa(
-        'base',
-        'M-80 -80C-116 -98 -134 -76 -128 -48C-122 -22 -96 -8 -64 -14C-84 -24 -98 -36 -92 -52C-88 -60 -80 -60 -70 -56Z',
-      ),
-      lw('M-90 -76Q-122 -70 -112 -36', 0.8),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      {
-        belly: { fill: 'second', depth: 0.32 },
-        marking: { kind: 'spots', fill: 'extra', n: 6, size: 0.11, seed: 6, area: [0.08, 0, 0.9, 0.55] },
-      },
-      el('base', -28, -72, 72, 32, -10),
-      ...grooves(-60, -64, 3, 24, 22),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([24, -62], [54, -44], [58, -10], 13),
-      ...leg([-56, -58], [-84, -44], [-80, -10], 13.5),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      { belly: { fill: 'second', depth: 0.3 } },
-      ca('base', 28, -88, 58, -132, 28, 26),
-      el('base', 78, -146, 42, 28, -8),
-      mk(el('extra', 74, -168, 13, 8, -8)),
-      mk(el('accent', 75, -168, 7, 6, -8)),
-      ln('M118 -142Q104 -126 80 -126'),
-    ),
-    px(
-      'gills',
-      'earN',
-      6,
-      { role: 'hook' },
-      ...frond([54, -162], [46, -228], 24, 8),
-      ...frond([48, -154], [0, -212], 24, 6),
-      ...frond([46, -144], [-28, -180], 22, 4),
-      ...frond([46, -132], [-30, -136], 22, 0),
-    ),
-  ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [92, -152],
-      [110, -156],
-    ],
-    size: 20,
-    iris: 'extra',
-    lid: 0.2,
-  },
-  head: [78, -146],
-  mouth: [116, -136],
-  center: [-28, -72],
-  motion: motion('breathe', 'strike', 0.28, 0.02),
+  body: [-30, -48, 82, 28, -3],
+  neck: [30, -56, 60, -84, 26, 24],
+  head: [84, -96, 42, 28, -10],
+  spot: [80, -120],
+  core: 'accent',
+  mouth: 'M124 -94Q110 -78 86 -78',
+  eyes: [[98, -104], [116, -108]],
+  eye: 25,
+  crest: crest(
+    'M40 -78C30 -94 18 -82 6 -92C-8 -102 -20 -84 -36 -94C-50 -102 -62 -84 -78 -90C-92 -96 -104 -78 -118 -80C-130 -82 -140 -68 -154 -70C-160 -70 -166 -66 -170 -62L-150 -50L-100 -60L-20 -70Z',
+    ['M-14 -78L-12 -90', 'M-62 -76L-60 -88', 'M-112 -68L-112 -80'],
+  ),
+  tail: [pa('base', tube([[-96, -46, 22], [-126, -40, 16], [-154, -38, 12], [-172, -50, 9]])), lw('M-104 -38Q-136 -32 -160 -40', 0.8)],
+  gillsF: fronds([[76, -116, 100, -200, 24, -6], [68, -114, 62, -212, 24, 4]]),
+  gillsN: fronds([[60, -110, 30, -204, 26, 8], [54, -102, -14, -180, 26, 6], [52, -92, -44, -140, 24, 4], [54, -80, -48, -92, 24, 0]]),
+  legsF: [...leg([14, -54], [2, -34], [30, -14], 12, { gy: -6, n: 2, fr: 7 }), ...leg([-96, -52], [-76, -36], [-110, -14], 12, { gy: -6, n: 2, dir: -1, fr: 7 })],
+  legsN: [...leg([30, -44], [18, -24], [54, -12], 14, { fr: 7 }), ...leg([-80, -42], [-56, -24], [-92, -12], 15, { dir: -1, fr: 7 })],
+  grooves: [-70, -44, 3, 26, 22],
+  spots: 6,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
-  hook: 'a crown of flame fronds around a raised head with a glowing brow eye-spot',
-  batch: 'p04',
-  k: 0.94,
-  dx: 4,
+  hook: 'a big crown of flame fronds around the head with a glowing brow eye-spot',
+  motion: motion('breathe', 'strike', 0.28, 0.02),
+  k: 0.76,
+  dx: 10,
 });
 
-/** Ignilorn: the drowned branch. Pale translucent body, deep-blue veil gills, violet wisps. */
+/** Ignilorn: the drowned branch. Pale translucent body, deep-blue veil gills, lilac wisps; it hovers. */
 const lorn = { base: '#B2C6C9', second: '#E8F6F4', accent: '#3C6FB0', extra: '#8E7FD6' };
-const ignilorn = form({
+const ignilorn = newt({
   id: 'ignilorn',
-  family,
-  plan: 'saurian',
   cls: 'm',
-  palette: lorn,
-  surface: 'glossy',
-  pieces: [
-    px(
-      'veilsF',
-      'earF',
-      1,
-      { role: 'feature' },
-      ...frond([60, -134], [0, -186], 22, -12, 'accent', 'extra'),
-      ...frond([56, -130], [-34, -160], 22, -10, 'accent', 'extra'),
+  pal: lorn,
+  body: [-14, -88, 58, 26, -12],
+  neck: [30, -98, 58, -118, 24, 24],
+  head: [82, -126, 42, 28, -10],
+  spot: [76, -150],
+  core: 'second',
+  mouth: 'M122 -120Q108 -104 84 -106',
+  eyes: [[96, -132], [116, -136]],
+  eye: 24,
+  glow: true,
+  tail: [
+    ...fronds(
+      [
+        [-48, -84, -136, -118, 26, -6],
+        [-50, -76, -140, -76, 26, -2],
+        [-46, -68, -118, -32, 24, 4],
+      ],
+      'base',
+      'second',
     ),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([10, -56], [28, -40], [32, -10], 10, 'base', 3),
-      ...leg([-66, -54], [-88, -42], [-88, -10], 10, 'base', 3),
-    ),
-    px(
-      'crest',
-      'crest',
-      2,
-      { role: 'feature' },
-      ...crest(
-        'M-110 -58C-96 -84 -74 -70 -60 -88C-44 -104 -26 -84 -10 -100C4 -112 18 -96 30 -100L24 -72L-96 -48Z',
-        ['M-74 -68L-70 -82', 'M-38 -80L-34 -96', 'M-2 -86L2 -100'],
-        'extra',
-      ),
-    ),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      pa(
-        'base',
-        'M-76 -78C-100 -88 -114 -86 -130 -98C-120 -82 -124 -72 -126 -62C-116 -68 -108 -60 -124 -42C-108 -46 -98 -40 -92 -30C-88 -44 -80 -50 -66 -48Z',
-      ),
-      lw('M-80 -64Q-104 -72 -120 -88', 0.7),
-      lw('M-84 -56Q-100 -56 -112 -46', 0.7),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      {
-        belly: { fill: 'second', depth: 0.34 },
-        marking: { kind: 'dapples', fill: 'extra', n: 5, size: 0.12, seed: 2, area: [0.1, 0, 0.85, 0.5] },
-      },
-      el('base', -24, -66, 68, 28, -8),
-      ...grooves(-60, -60, 4, 20, 20),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([26, -56], [52, -42], [56, -10], 12),
-      ...leg([-50, -54], [-76, -42], [-72, -10], 12.5),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      { belly: { fill: 'second', depth: 0.3 } },
-      ca('base', 30, -78, 56, -110, 26, 26),
-      el('base', 78, -118, 44, 30, -10),
-      mk(el('extra', 72, -142, 12, 8, -10)),
-      mk(el('second', 73, -142, 6.5, 6, -10)),
-      ln('M120 -112Q106 -96 80 -98'),
-    ),
-    px(
-      'veils',
-      'earN',
-      6,
-      { role: 'hook' },
-      ...frond([46, -128], [-44, -168], 22, -14, 'accent', 'extra'),
-      ...frond([42, -118], [-72, -126], 22, -12, 'accent', 'extra'),
-      ...frond([42, -106], [-50, -82], 22, -10, 'accent', 'extra'),
-    ),
+    ...fronds([[-60, -80, -112, -56, 20, 2]], 'extra', 'second'),
   ],
-  eyes: {
-    style: 'glow',
-    at: [
-      [92, -124],
-      [112, -128],
-    ],
-    size: 22,
-    iris: 'accent',
-  },
-  head: [78, -118],
-  mouth: [118, -106],
-  center: [-24, -66],
+  crest: crest('M-56 -98C-44 -122 -26 -104 -12 -120C2 -132 16 -114 30 -118L26 -96L-50 -84Z', ['M-36 -104L-32 -116', 'M0 -110L4 -124'], 'extra'),
+  gillsF: fronds([[64, -142, 4, -194, 20, -12], [60, -138, -30, -168, 20, -10]], 'extra', 'second'),
+  gillsN: fronds([[50, -136, -30, -180, 20, -14], [46, -126, -60, -140, 20, -12], [46, -114, -44, -100, 20, -10]], 'accent', 'second'),
+  legsF: leg([18, -92], [8, -70], [32, -50], 9, { gy: -44, n: 3, fr: 6 }),
+  legsN: leg([32, -84], [20, -62], [52, -40], 10.5, { gy: -34, fr: 6 }),
+  grooves: [-46, -84, 3, 20, 20],
+  spots: 4,
+  anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins', 'floating'],
+  hook: 'long trailing veil gills; the hind half frays into veil wisps',
   motion: motion('hover', 'swoop', 0.3, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
-  hook: 'long trailing veil gills streaming back from both sides of the head',
-  batch: 'p04',
-  k: 0.93,
-  dx: 6,
+  k: 0.88,
+  dx: 4,
 });
 
 export default {

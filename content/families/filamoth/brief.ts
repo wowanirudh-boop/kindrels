@@ -17,12 +17,20 @@ export const brief: FamilyBrief = {
   plan: 'moth',
   motion: 'gentle hover with slow wing beats; swoop attack',
   typeLogic:
-    'Light: its wing panes hold the day\'s light and glow after dark, so the light comes from the wings themselves, never from a carried object.',
-  palette: { base: '#F6E3A1', second: '#FFFBEF', accent: '#F2A65A', extra: '#6A4C93' },
+    "Light: its wing panes hold the day's light and glow after dark, so the light comes from the wings themselves, never from a carried object.",
+  palette: { base: '#E6C468', second: '#FFFBEF', accent: '#F2A65A', extra: '#6A4C93' },
   typeCueSlot: 'accent',
-  shapeCues: { light: 'glowing amber and white panes radiating from the wing root like a rose window; a radial star of veins' },
+  shapeCues: {
+    light:
+      'glowing amber and white panes radiating from the wing root like a rose window; a radial star of veins',
+  },
   hook: 'stained-glass panes on the forewings, divided by deep violet veins',
-  anchors: ['pale gold fur and wing rims', 'a warm white neck ruff', 'violet feathery antennae', 'long hindwing tails'],
+  anchors: [
+    'pale gold fur and wing rims',
+    'a warm white neck ruff',
+    'violet feathery antennae',
+    'long hindwing tails',
+  ],
   eyes: 'large round dark eyes with violet irises and big catchlights; no mouth line',
   stages: [
     {

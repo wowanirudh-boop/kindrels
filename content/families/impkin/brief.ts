@@ -1,7 +1,13 @@
 import { familyId, formId, type TypeId } from '../../../src/contracts/ids';
 import type { FamilyBrief, StageBrief } from '../../art/plans/types';
 
-const branch = (id: string, name: string, types: [TypeId] | [TypeId, TypeId], change: string, note: string): StageBrief => ({
+const branch = (
+  id: string,
+  name: string,
+  types: [TypeId] | [TypeId, TypeId],
+  change: string,
+  note: string,
+): StageBrief => ({
   formId: formId(id),
   name,
   stage: 2,
@@ -33,7 +39,7 @@ export const brief: FamilyBrief = {
     'Normal base: a plain, adaptable monkey. Each branch takes its type from where it grew up: geodes and meditation (psychic/rock), sunrise boxing (fighting/light), frost lichen (poison/ice), magnetite mines (rock/electric), night raids (dark), hot springs (fire).',
   palette: {
     base: '#B9B2AC',
-    second: '#E58C84',
+    second: 'branch: #C8625D (rose face; #E58C84 on Impshade so it reads against the sooty fur)',
     accent: 'branch: #F1ECE4 (impkin cheek fur), #8E6BD1, #F2C230, #8A4FB0, #4A4E5A, #3A3550, #FF7A2A',
     extra: 'branch: #6F6660 (impkin), #9A9488, #F1ECE4, #9FE0F0, #FFE14A, #C2367A, #C8402E',
   },

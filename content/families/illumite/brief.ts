@@ -57,7 +57,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple centipede with a poison tail spike; a wheel-shaped curled bug; a glowing angler fish lure.',
     'Never a lamp or lantern object: the lights are pores in living plates, with legs, joints and a jawed head.',
   ],
-  nameNotes: 'Illumine + mite (a small creature); illumine + -pede (feet, as in millipede). Shared root: illum-.',
+  nameNotes:
+    'Illumine + mite (a small creature); illumine + -pede (feet, as in millipede). Shared root: illum-.',
   alternates: ['Lampede', 'Cellarglow'],
   lore: 'Monks never light the lowest cellar: an Illumipede lives there, and its halo shows the way.',
 };

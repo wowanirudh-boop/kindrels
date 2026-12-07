@@ -25,8 +25,8 @@ type XY = [number, number];
 
 /** A plantigrade leg in loam with a broad paw; `big` adds the long cream digging claws. */
 const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, big = 0, near = false) => [
-  ...limb({ hip, knee, ankle, thigh, shin, fill: 'accent', foot: 'paw', toes: 3, haunch: near }).map((p, i) =>
-    i === 1 && near ? { ...p, fill: 'base' as const } : p,
+  ...limb({ hip, knee, ankle, thigh, shin, fill: 'accent', foot: 'paw', toes: 3, haunch: near }).map(
+    (p, i) => (i === 1 && near ? { ...p, fill: 'base' as const } : p),
   ),
   ...(big
     ? claws(
@@ -89,23 +89,64 @@ const fieldbore = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([28, -76], [38, -46], [38, -16], 14, 11, 18), ...leg([-58, -72], [-70, -42], [-60, -16], 16, 11)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([28, -76], [38, -46], [38, -16], 14, 11, 18),
+      ...leg([-58, -72], [-70, -42], [-60, -16], 16, 11),
+    ),
     pc('tail', 'tail1', 2, ...tail(-74, -90, 26)),
-    px('ridge', 'crest', 2, fur, pa('accent', ridge([[-70, -104], [-48, -120], [-22, -128], [4, -129], [28, -122]], 17))),
+    px(
+      'ridge',
+      'crest',
+      2,
+      fur,
+      pa(
+        'accent',
+        ridge(
+          [
+            [-70, -104],
+            [-48, -120],
+            [-22, -128],
+            [4, -129],
+            [28, -122],
+          ],
+          17,
+        ),
+      ),
+    ),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
-      pa('base', 'M-80 -78C-82 -112 -50 -128 -10 -128C28 -128 56 -112 60 -86L54 -58C24 -44 -36 -44 -66 -52C-78 -56 -80 -66 -80 -78Z'),
+      pa(
+        'base',
+        'M-80 -78C-82 -112 -50 -128 -10 -128C28 -128 56 -112 60 -86L54 -58C24 -44 -36 -44 -66 -52C-78 -56 -80 -66 -80 -78Z',
+      ),
       lw('M-6 -116Q4 -100 0 -82', 0.7),
     ),
-    px('legs', 'legFN', 4, { ...fur, role: 'feature' }, ...leg([-44, -74], [-54, -42], [-44, -16], 17, 12, 0, true), ...leg([46, -80], [56, -46], [56, -16], 15, 12, 22, true)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      { ...fur, role: 'feature' },
+      ...leg([-44, -74], [-54, -42], [-44, -16], 17, 12, 0, true),
+      ...leg([46, -80], [56, -46], [56, -16], 15, 12, 22, true),
+    ),
     pc('ear', 'earN', 5, el('base', 50, -126, 13, 12), mk(el('accent', 52, -125, 7, 6))),
     px('head', 'head', 6, fur, ...head(64, -106, 28)),
     px('snout', 'head', 7, { ...fur, role: 'hook' }, ...snout(84, -98, 108, -68, 16, 12)),
   ],
-  eyes: { style: 'bead', at: [[68, -112], [84, -113]], size: 18 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [68, -112],
+      [84, -113],
+    ],
+    size: 18,
+  },
   head: [64, -106],
   mouth: [116, -66],
   center: [-10, -86],
@@ -138,14 +179,33 @@ const fieldtusk = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -94], [48, -54], [46, -18], 18, 15, 24), ...leg([-76, -88], [-90, -50], [-78, -18], 20, 15)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -94], [48, -54], [46, -18], 18, 15, 24),
+      ...leg([-76, -88], [-90, -50], [-78, -18], 20, 15),
+    ),
     pc('tail', 'tail1', 2, ...tail(-92, -104, 32)),
     px(
       'ridge',
       'crest',
       2,
       fur,
-      pa('accent', ridge([[-88, -120], [-66, -146], [-40, -164], [-10, -172], [20, -168], [46, -152]], 22)),
+      pa(
+        'accent',
+        ridge(
+          [
+            [-88, -120],
+            [-66, -146],
+            [-40, -164],
+            [-10, -172],
+            [20, -168],
+            [46, -152],
+          ],
+          22,
+        ),
+      ),
       clod(-52, -170, 10),
       clod(4, -186, 11),
       clod(34, -176, 9),
@@ -155,10 +215,20 @@ const fieldtusk = form({
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.28 } },
-      pa('base', 'M-96 -92C-100 -136 -60 -168 -10 -170C36 -170 70 -140 74 -104L66 -66C28 -50 -40 -50 -80 -60C-92 -66 -96 -78 -96 -92Z'),
+      pa(
+        'base',
+        'M-96 -92C-100 -136 -60 -168 -10 -170C36 -170 70 -140 74 -104L66 -66C28 -50 -40 -50 -80 -60C-92 -66 -96 -78 -96 -92Z',
+      ),
       lw('M-6 -156Q8 -136 2 -112', 0.7),
     ),
-    px('legs', 'legFN', 4, { ...fur, role: 'feature' }, ...leg([-56, -90], [-70, -50], [-56, -18], 20, 15, 0, true), ...leg([58, -98], [72, -56], [70, -18], 18, 16, 28, true)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      { ...fur, role: 'feature' },
+      ...leg([-56, -90], [-70, -50], [-56, -18], 20, 15, 0, true),
+      ...leg([58, -98], [72, -56], [70, -18], 18, 16, 28, true),
+    ),
     pc('ear', 'earN', 5, el('base', 66, -138, 14, 13), mk(el('accent', 68, -137, 8, 7))),
     px('head', 'head', 6, fur, ...head(82, -112, 32)),
     px(
@@ -171,7 +241,15 @@ const fieldtusk = form({
       ...tusks(98, -72, 26),
     ),
   ],
-  eyes: { style: 'stern', at: [[86, -120], [104, -121]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [86, -120],
+      [104, -121],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [82, -112],
   mouth: [144, -86],
   center: [-14, -110],

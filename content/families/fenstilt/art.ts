@@ -27,13 +27,13 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
  * long tarsus and a foot of two long toes, all in charcoal.
  */
 function leg(hip: XY, knee: XY, foot: XY, s = 1): Prim[] {
-  const toeY = foot[1] - 5;
+  const toeY = foot[1] + 2;
   return [
-    ca('second', hip[0], hip[1], knee[0], knee[1], 6.5 * s, 6 * s),
+    ca('second', hip[0], hip[1], knee[0], knee[1], 6.2 * s, 6 * s),
     sub(ca('second', knee[0], knee[1], foot[0], foot[1], 6 * s, 5.8 * s), 0.45),
     sub(ci('second', knee[0], knee[1], 7.5 * s), 0.45),
-    sub(lf('second', foot[0] - 2, toeY, r1(foot[0] + 34 * s), toeY + 2, 11, -2), 0.45),
-    sub(lf('second', foot[0] + 2, toeY, r1(foot[0] - 20 * s), toeY + 2, 11, 2), 0.45),
+    sub(lf('second', foot[0] - 2, toeY, r1(foot[0] + 34 * s), toeY + 2, r1(12 * s), -2), 0.45),
+    sub(lf('second', foot[0] + 2, toeY, r1(foot[0] - 20 * s), toeY + 2, r1(12 * s), 2), 0.45),
   ];
 }
 
@@ -44,7 +44,15 @@ function wing(root: XY, tip: XY, w: number, dark: boolean): Prim[] {
   const mid: XY = [r1(root[0] + (tip[0] - root[0]) * 0.4), r1(root[1] + (tip[1] - root[1]) * 0.4)];
   return [
     ...feathers(dark ? 'second' : 'base', mid, a - 8, a + 8, 3, len * 0.66, w * 0.42, { shrink: 0.15 }),
-    lf('base', root[0], root[1], r1(root[0] + (tip[0] - root[0]) * 0.72), r1(root[1] + (tip[1] - root[1]) * 0.72), w, -6),
+    lf(
+      'base',
+      root[0],
+      root[1],
+      r1(root[0] + (tip[0] - root[0]) * 0.72),
+      r1(root[1] + (tip[1] - root[1]) * 0.72),
+      w,
+      -6,
+    ),
     ...feathers('accent', [root[0] + 8, root[1] + 6], a + 4, a - 6, 3, len * 0.5, w * 0.46, { line: 0.4 }),
     ...feathers('base', [root[0] + 10, root[1] + 4], a + 6, a - 4, 3, len * 0.44, w * 0.42, { line: 0.4 }),
   ];
@@ -57,14 +65,23 @@ function head(c: XY, r: number, bill: number, ang: number): Prim[] {
   const tip: XY = [r1(b0[0] + Math.cos(a) * bill), r1(b0[1] + Math.sin(a) * bill)];
   return [
     ci('base', c[0], c[1], r),
-    sub(lf('second', b0[0], b0[1], tip[0], tip[1], Math.max(12, r * 0.5), 1), 0.5),
-    lw(`M${r1(b0[0] + 4)} ${r1(b0[1] + 2)}L${r1(tip[0] - Math.cos(a) * 8)} ${r1(tip[1] - Math.sin(a) * 8 + 1)}`, 0.7),
+    sub(lf('second', b0[0], b0[1], tip[0], tip[1], Math.max(14, r * 0.5), 1), 0.5),
+    lw(
+      `M${r1(b0[0] + 4)} ${r1(b0[1] + 2)}L${r1(tip[0] - Math.cos(a) * 8)} ${r1(tip[1] - Math.sin(a) * 8 + 1)}`,
+      0.7,
+    ),
   ];
 }
 
 /** The bare red crown (a skin patch) over the eye. */
 const crown = (c: XY, r: number) =>
-  sub(pa('extra', `M${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Q${r1(c[0])} ${r1(c[1] - r * 1.12)} ${r1(c[0] + r * 0.72)} ${r1(c[1] - r * 0.58)}Q${r1(c[0] + r * 0.1)} ${r1(c[1] - r * 0.4)} ${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Z`), 0.5);
+  sub(
+    pa(
+      'extra',
+      `M${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Q${r1(c[0])} ${r1(c[1] - r * 1.12)} ${r1(c[0] + r * 0.72)} ${r1(c[1] - r * 0.58)}Q${r1(c[0] + r * 0.1)} ${r1(c[1] - r * 0.4)} ${r1(c[0] - r * 0.55)} ${r1(c[1] - r * 0.62)}Z`,
+    ),
+    0.5,
+  );
 
 interface Bird {
   id: string;
@@ -76,6 +93,8 @@ interface Bird {
   feature?: Prim[];
   wing: [XY, XY, number, boolean];
   wingPrims?: Prim[];
+  far?: Prim[];
+  crestZ?: number;
   wingRole?: boolean;
   body: [number, number, number, number, number];
   tail: Prim[];
@@ -96,9 +115,12 @@ const bird = (o: Bird) =>
     palette: o.palette,
     surface: 'matte',
     pieces: [
-      pc('legsF', 'legFF', 1, ...leg(...(o.legs[1] as [XY, XY, XY]), 0.92)),
+      ...(o.far ? [px('wingF', 'wingF', 1, { surface: 'fur' }, ...o.far)] : []),
+      pc('legsF', 'legFF', 1, ...leg(...(o.legs[1] as [XY, XY, XY]), Math.max(1, 0.9 / o.k))),
       pc('tail', 'tail1', 2, ...o.tail),
-      ...(o.feature ? [px('crest', 'crest', 7, { surface: 'fur', role: 'feature' }, ...o.feature)] : []),
+      ...(o.feature
+        ? [px('crest', 'crest', o.crestZ ?? 7, { surface: 'fur', role: 'feature' }, ...o.feature)]
+        : []),
       px(
         'body',
         'body',
@@ -107,8 +129,14 @@ const bird = (o: Bird) =>
         el('base', ...o.body),
         pa('base', tube(o.neck)),
       ),
-      pc('legs', 'legFN', 4, ...leg(...(o.legs[0] as [XY, XY, XY]), 0.92)),
-      px('wing', 'wingN', 5, { surface: 'fur', ...(o.wingRole ? { role: 'feature' as const } : {}) }, ...(o.wingPrims ?? wing(...o.wing))),
+      pc('legs', 'legFN', 4, ...leg(...(o.legs[0] as [XY, XY, XY]), Math.max(1, 0.9 / o.k))),
+      px(
+        'wing',
+        'wingN',
+        5,
+        { surface: 'fur', ...(o.wingRole ? { role: 'feature' as const } : {}) },
+        ...(o.wingPrims ?? wing(...o.wing)),
+      ),
       px('head', 'head', 6, { surface: 'fur' }, ...head(...o.head), crown(o.head[0], o.head[1])),
       px('hook', o.hookBone, o.hookBone === 'crest' ? 7 : 2, { surface: 'fur', role: 'hook' }, ...o.hook),
     ],
@@ -133,7 +161,7 @@ const bird = (o: Bird) =>
   });
 
 /** A plume of soft nape feathers trailing back from the crown. */
-const nape = (c: XY, r: number, len: number, fill: 'base' | 'second' | 'accent', a0 = 176, a1 = 146) =>
+const nape = (c: XY, r: number, len: number, fill: 'base' | 'second' | 'accent', a0 = 150, a1 = 118) =>
   feathers(fill, [c[0] - r * 0.6, c[1] - r * 0.1], a0, a1, 3, len, 14, { shrink: 0.3, bend: 5 });
 
 const fenstilt = bird({
@@ -154,8 +182,16 @@ const fenstilt = bird({
   ],
   head: [[44, -200], 22, 56, 10],
   legs: [
-    [[2, -110], [12, -64], [6, -2]],
-    [[-18, -110], [-32, -72], [-18, -46]],
+    [
+      [2, -110],
+      [12, -64],
+      [6, -10],
+    ],
+    [
+      [-18, -110],
+      [-32, -72],
+      [-18, -46],
+    ],
   ],
   k: 1,
   dx: -10,
@@ -163,18 +199,33 @@ const fenstilt = bird({
 });
 
 /** A raised open wing: coverts from shoulder to wrist, sky-edged secondaries, charcoal primaries fanning from the wrist. */
-function openWing(sh: XY, wr: XY, a0: number, a1: number, len: number): Prim[] {
+function openWing(sh: XY, wr: XY, back: XY, a0: number, a1: number, len: number): Prim[] {
+  const mid: XY = [r1((wr[0] + back[0]) / 2), r1((wr[1] + back[1]) / 2)];
   return [
-    ...feathers('second', wr, a0, a1, 4, len, 20, { shrink: 0.2, bend: 4 }),
-    ...feathers('accent', [r1((sh[0] + wr[0]) / 2), r1((sh[1] + wr[1]) / 2)], a1 + 10, a1 + 40, 3, len * 0.8, 18, { shrink: 0.2, bend: 3 }),
-    lf('base', sh[0], sh[1], wr[0], wr[1], 46, -10),
-    ...feathers('base', [r1(sh[0] - 4), r1(sh[1] - 4)], a1 + 18, a1 + 44, 3, len * 0.62, 18, { line: 0.4 }),
+    ...feathers('second', wr, a0, a1, 5, len, 20, { shrink: 0.22, bend: 4 }),
+    ...feathers('accent', mid, a1 - 14, a1 + 18, 3, len * 0.78, 22, { shrink: 0.15, bend: 3 }),
+    pa(
+      'base',
+      `M${sh[0]} ${sh[1]}Q${r1(sh[0] + 6)} ${r1((sh[1] + wr[1]) / 2)} ${wr[0]} ${wr[1]}Q${r1(mid[0] - 4)} ${r1(mid[1] - 14)} ${back[0]} ${back[1]}Q${r1(back[0] + 4)} ${r1((back[1] + sh[1]) / 2 + 10)} ${r1(sh[0] - 30)} ${r1(sh[1] + 10)}Z`,
+    ),
+    lw(
+      `M${r1(sh[0] - 4)} ${r1((sh[1] + wr[1]) / 2)}Q${r1(mid[0] + 6)} ${r1(mid[1] + 4)} ${r1(back[0] + 8)} ${r1(back[1] - 4)}`,
+      0.7,
+    ),
+    lw(
+      `M${r1(sh[0] - 6)} ${r1(sh[1] - 16)}Q${r1((sh[0] + back[0]) / 2)} ${r1((sh[1] + back[1]) / 2 - 4)} ${r1(back[0] + 14)} ${r1(back[1] + 12)}`,
+      0.7,
+    ),
   ];
 }
 
 /** Long wind streamers: tapering feather ribbons flowing back from `root`, each [dx, dy, bend]. */
 const streamers = (root: XY, at: [number, number, number][], w: number) =>
-  at.map(([dx, dy, b], i) => (i ? sub(lf('accent', root[0], root[1], root[0] + dx, root[1] + dy, w, b), 0.45) : lf('accent', root[0], root[1], root[0] + dx, root[1] + dy, w, b)));
+  at.map(([dx, dy, b], i) =>
+    i
+      ? sub(lf('accent', root[0], root[1], root[0] + dx, root[1] + dy, w, b), 0.45)
+      : lf('accent', root[0], root[1], root[0] + dx, root[1] + dy, w, b),
+  );
 
 const fenstrider = bird({
   id: 'fenstrider',
@@ -186,22 +237,30 @@ const fenstrider = bird({
   ],
   hookBone: 'body',
   hookText: 'a fan of back plumes over dark wing tips, a long S neck and a red crown',
-  feature: nape([46, -236], 20, 40, 'second'),
+  feature: nape([48, -246], 20, 42, 'second'),
   wing: [[16, -160], [-86, -128], 40, true],
   body: [-16, -150, 56, 34, -14],
   tail: [...feathers('second', [-62, -146], 160, 186, 3, 36, 18)],
   neck: [
     [24, -166, 16],
-    [44, -186, 12],
-    [36, -208, 11],
-    [42, -228, 14],
+    [46, -190, 11],
+    [34, -216, 11],
+    [42, -238, 13],
   ],
-  head: [[46, -236], 20, 62, 8],
+  head: [[48, -246], 20, 62, 8],
   legs: [
-    [[2, -128], [12, -74], [6, -2]],
-    [[-22, -128], [-14, -76], [-28, -2]],
+    [
+      [2, -128],
+      [12, -74],
+      [6, -10],
+    ],
+    [
+      [-22, -128],
+      [-14, -76],
+      [-28, -10],
+    ],
   ],
-  k: 0.92,
+  k: 0.9,
   dx: -2,
   motion: motion('bob', 'strike', 0.35, 0.025),
 });
@@ -211,42 +270,52 @@ const fengale = bird({
   cls: 'm',
   palette: { ...palette, accent: '#7FC4F0' },
   hook: streamers(
-    [-58, -150],
+    [-56, -136],
     [
-      [-66, -28, 6],
-      [-70, 4, -4],
-      [-56, 30, -6],
+      [-70, -24, 6],
+      [-76, 6, -4],
+      [-60, 32, -6],
     ],
     16,
   ),
   hookBone: 'tail1',
-  hookText: 'long sky-blue streamer plumes flowing back in the wind from raised wings and crest',
+  hookText: 'long sky-blue streamer plumes flowing back in the wind under raised wings',
   feature: streamers(
-    [44, -206],
+    [52, -216],
     [
-      [-64, -26, 6],
-      [-56, -4, -4],
+      [-62, -22, 6],
+      [-58, 2, -4],
     ],
     14,
   ),
+  crestZ: 5.5,
   wing: [[16, -160], [-86, -128], 40, true],
-  wingPrims: openWing([16, -164], [-36, -222], 196, 236, 74),
+  wingPrims: openWing([2, -150], [-50, -238], [-92, -176], 186, 226, 92),
   wingRole: true,
-  body: [-14, -148, 54, 32, -18],
-  tail: [...feathers('second', [-56, -150], 166, 190, 3, 34, 18)],
+  far: openWing([20, -156], [-6, -252], [-40, -210], 220, 256, 72),
+  body: [-12, -136, 54, 32, -16],
+  tail: [...feathers('second', [-54, -134], 166, 190, 3, 34, 18)],
   neck: [
-    [26, -164, 16],
-    [44, -180, 12],
-    [44, -196, 12],
-    [52, -204, 14],
+    [28, -154, 16],
+    [46, -172, 12],
+    [48, -194, 12],
+    [56, -210, 14],
   ],
-  head: [[56, -208], 20, 60, 14],
+  head: [[62, -214], 20, 60, 12],
   legs: [
-    [[4, -126], [30, -84], [18, -42]],
-    [[-18, -126], [-12, -74], [-24, -2]],
+    [
+      [4, -116],
+      [30, -80],
+      [18, -40],
+    ],
+    [
+      [-16, -116],
+      [-10, -68],
+      [-22, -10],
+    ],
   ],
-  k: 0.88,
-  dx: 2,
+  k: 0.78,
+  dx: 12,
   motion: motion('sway', 'swoop', 0.5, 0.03),
 });
 

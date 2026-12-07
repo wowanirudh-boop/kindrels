@@ -41,7 +41,19 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
 /** A jagged slate plate standing on the back, tilted back, with one strata seam. */
 const plate = (x: number, y: number, h: number, w: number, seam: number) => [
   sub(
-    po('base', x - w / 2, y + 8, x - w / 2 - 6, y - h * 0.55, x - w * 0.15, y - h, x + w / 2, y - h * 0.62, x + w / 2 + 2, y + 8),
+    po(
+      'base',
+      x - w / 2,
+      y + 8,
+      x - w / 2 - 6,
+      y - h * 0.55,
+      x - w * 0.15,
+      y - h,
+      x + w / 2,
+      y - h * 0.62,
+      x + w / 2 + 2,
+      y + 8,
+    ),
     0.55,
   ),
   lw(`M${x - w / 2 - 3} ${y - h * seam}L${x + w / 2} ${y - h * seam - 3}`, 0.7),
@@ -79,13 +91,7 @@ const faultfang = form({
   surface: 'stone',
   pieces: [
     pc('legsF', 'legBF', 1, ...leg([-30, -112], [-4, -74], [-26, -28], 22)),
-    pc(
-      'armF',
-      'armF',
-      1,
-      ca('base', 32, -130, 50, -108, 8, 7),
-      ...claws('extra', [[52, -104]], 12, 60, 0.3),
-    ),
+    pc('armF', 'armF', 1, ca('base', 32, -130, 50, -108, 8, 7), ...claws('extra', [[52, -104]], 12, 60, 0.3)),
     px(
       'tail',
       'tail1',
@@ -134,12 +140,7 @@ const faultfang = form({
         15,
       ),
     ),
-    pc(
-      'legs',
-      'legBN',
-      5,
-      ...leg([-12, -116], [18, -76], [-4, -26], 26),
-    ),
+    pc('legs', 'legBN', 5, ...leg([-12, -116], [18, -76], [-4, -26], 26)),
     px(
       'head',
       'head',

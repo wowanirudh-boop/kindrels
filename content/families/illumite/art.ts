@@ -134,7 +134,14 @@ const illumite = form({
     ),
     px('head', 'head', 6, shell, ...head(76, -110, 25)),
   ],
-  eyes: { style: 'bead', at: [[80, -118], [96, -116]], size: 20 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [80, -118],
+      [96, -116],
+    ],
+    size: 20,
+  },
   head: [76, -110],
   mouth: [98, -94],
   center: [-10, -44],
@@ -196,7 +203,14 @@ const illumipede = form({
     ),
     px('head', 'head', 6, shell, ...head(66, -164, 27)),
   ],
-  eyes: { style: 'bead', at: [[70, -172], [88, -170]], size: 22 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [70, -172],
+      [88, -170],
+    ],
+    size: 22,
+  },
   head: [66, -164],
   mouth: [90, -146],
   center: [-10, -50],

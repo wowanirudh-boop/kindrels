@@ -11,6 +11,7 @@ import {
   mk,
   motion,
   muzzle,
+  type PieceOpts,
   pa,
   pc,
   po,
@@ -19,7 +20,6 @@ import {
   sub,
   tube,
   tuft,
-  type PieceOpts,
 } from '../../art/plans/kit';
 
 const family = 'impkin';
@@ -58,7 +58,18 @@ interface Ape {
 
 /** A furred limb: haunch or upper arm, shin or forearm, and a hand or foot with toe seams. */
 const lim = (h: XY, k: XY, a: XY, t: number, haunch: boolean, foot: S = 'base') =>
-  limb({ hip: h, knee: k, ankle: a, thigh: t, shin: t * 0.78, fill: 'base', foot: 'paw', footFill: foot, toes: 3, haunch });
+  limb({
+    hip: h,
+    knee: k,
+    ankle: a,
+    thigh: t,
+    shin: t * 0.78,
+    fill: 'base',
+    foot: 'paw',
+    footFill: foot,
+    toes: 3,
+    haunch,
+  });
 
 const off = ([x, y]: XY, dx: number, dy: number): XY => [x + dx, y + dy];
 
@@ -71,6 +82,8 @@ function ape(o: Ape) {
   const tdx = end[0] - prev[0];
   const tdy = end[1] - prev[1];
   const tl = Math.hypot(tdx, tdy) || 1;
+  const ux = tdx / tl;
+  const uy = tdy / tl;
   const pieces: ArtPiece[] = [
     px(
       'tail',
@@ -79,11 +92,26 @@ function ape(o: Ape) {
       { ...fur, ...o.tailOpts },
       pa('base', tube(o.tail)),
       ...(o.tuft
-        ? [sub(tuft(o.tuft, [end[0] - (tdx / tl) * 6, end[1] - (tdy / tl) * 6], [end[0] + (tdx / tl) * 30, end[1] + (tdy / tl) * 30], 4, 26), 0.45)]
+        ? [
+            sub(
+              el(o.tuft, end[0] + ux * 12, end[1] + uy * 12, 18, 14, (Math.atan2(uy, ux) * 180) / Math.PI),
+              0.45,
+            ),
+            sub(
+              lf(o.tuft, end[0] + ux * 16, end[1] + uy * 16, end[0] + ux * 46, end[1] + uy * 46, 22, 4),
+              0.45,
+            ),
+          ]
         : []),
       ...(o.onTail ?? []),
     ),
-    px('armF', 'armF', 1, fur, ...lim(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9, false)),
+    px(
+      'armF',
+      'armF',
+      1,
+      fur,
+      ...lim(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9, false),
+    ),
     px('legsF', 'legBF', 1, fur, ...lim(off(hp, -16, -2), off(kn, -18, -2), off(an, -18, 0), 15, false)),
     px(
       'body',
@@ -91,7 +119,16 @@ function ape(o: Ape) {
       3,
       { ...fur, ...o.bodyOpts },
       el('base', ...o.body),
-      sub(tuft('base', [o.body[0] - o.body[2] * 0.7, o.body[1] + o.body[3] * 0.4], [o.body[0] - o.body[2] * 1.1, o.body[1] + o.body[3] * 0.75], 3, 26), 0.45),
+      sub(
+        tuft(
+          'base',
+          [o.body[0] - o.body[2] * 0.7, o.body[1] + o.body[3] * 0.4],
+          [o.body[0] - o.body[2] * 1.1, o.body[1] + o.body[3] * 0.75],
+          3,
+          26,
+        ),
+        0.45,
+      ),
     ),
     px('legs', 'legBN', 4, fur, ...lim(hp, kn, an, 17, true, 'second')),
     px('arm', 'armN', 5, fur, ...lim(sh, elb, wr, o.armT, false, 'second'), ...(o.onArm ?? [])),
@@ -107,7 +144,13 @@ function ape(o: Ape) {
       ...muzzle('second', hx + r * 0.78, hy + r * 0.46, r * 0.36, r * 0.28, { rot: -8 }),
       ...(o.onHead ?? []),
     ),
-    pc('ear', 'earN', 7, el('base', hx - r * 0.42, hy - r * 0.08, r * 0.28, r * 0.34), mk(el('second', hx - r * 0.4, hy - r * 0.06, r * 0.17, r * 0.22))),
+    pc(
+      'ear',
+      'earN',
+      7,
+      el('base', hx - r * 0.42, hy - r * 0.08, r * 0.28, r * 0.34),
+      mk(el('second', hx - r * 0.4, hy - r * 0.06, r * 0.17, r * 0.22)),
+    ),
     ...(o.more ?? []),
   ];
   return form({
@@ -147,9 +190,17 @@ const mo = motion('sway', 'pounce', 0.45, 0.03);
 const hunch = {
   body: [-6, -104, 58, 46, -24] as [number, number, number, number, number],
   head: [62, -150, 36] as [number, number, number],
-  arm: [[44, -122], [66, -72], [68, -20]] as [XY, XY, XY],
+  arm: [
+    [44, -122],
+    [66, -72],
+    [68, -20],
+  ] as [XY, XY, XY],
   armT: 12,
-  leg: [[-26, -72], [-50, -44], [-40, -14]] as [XY, XY, XY],
+  leg: [
+    [-26, -72],
+    [-50, -44],
+    [-40, -14],
+  ] as [XY, XY, XY],
 };
 
 const impkin = ape({
@@ -208,10 +259,16 @@ const impolith = ape({
   ],
   tuft: null,
   cheek: 'base',
-  eyes: { style: 'sleepy', iris: 'accent', lid: 0.2 },
+  eyes: { style: 'sleepy', iris: 'accent', lid: 0.1 },
   more: [
     px('geode', 'tail2', 2, { surface: 'stone', role: 'hook' }, ...geode(-90, -176)),
-    px('brow', 'crest', 8, { surface: 'stone', role: 'feature' }, sub(po('extra', 8, -190, 34, -200, 64, -192, 60, -178, 30, -184, 10, -178), 0.5)),
+    px(
+      'brow',
+      'crest',
+      8,
+      { surface: 'stone', role: 'feature' },
+      sub(po('extra', 10, -184, 26, -194, 50, -194, 64, -184, 54, -178, 32, -184, 14, -176), 0.5),
+    ),
   ],
   motion: motion('breathe', 'strike', 0.3, 0.025),
   hook: 'sits upright and calm; violet geode crystals grow from its tail tip; a pale stone brow ridge',
@@ -222,8 +279,10 @@ const impolith = ape({
 /** A big fist with a gold knuckle pad. */
 const fist = (x: number, y: number, rx: number) => [
   sub(el('base', x, y, rx, rx * 0.82), 0.5),
-  sub(el('accent', x + rx * 0.55, y - 2, rx * 0.42, rx * 0.62), 0.45),
-  lw(`M${x + rx * 0.2} ${y - rx * 0.5}Q${x + rx * 0.35} ${y} ${x + rx * 0.2} ${y + rx * 0.5}`, 0.7),
+  sub(el('accent', x + rx * 0.5, y - 3, rx * 0.5, rx * 0.68, -8), 0.45),
+  lw(`M${x + rx * 0.62} ${y - rx * 0.28}L${x + rx * 0.98} ${y - rx * 0.3}`, 0.7),
+  lw(`M${x + rx * 0.62} ${y + rx * 0.1}L${x + rx * 1.0} ${y + rx * 0.08}`, 0.7),
+  lw(`M${x - rx * 0.4} ${y - rx * 0.3}Q${x - rx * 0.1} ${y + rx * 0.1} ${x - rx * 0.3} ${y + rx * 0.5}`, 0.6),
 ];
 
 /** A radiant crest: fur rays fanning behind the head. */
@@ -263,11 +322,11 @@ const impugil = ape({
   tuft: 'extra',
   cheek: 'extra',
   eyes: { style: 'stern', iris: 'accent' },
-  onArm: [sub(ca('base', 76, -100, 82, -52, 22, 20), 0.5), ...fist(90, -40, 26)],
+  onArm: [sub(ca('base', 76, -100, 88, -56, 15, 22), 0.5), ...fist(98, -32, 30)],
   more: [px('crest', 'crest', 2, { surface: 'glossy', role: 'feature' }, rays(36, -170, 64))],
   motion: motion('breathe', 'strike', 0.45, 0.03),
   hook: 'huge forearms ending in big fists with gold-lit knuckle pads, and a radiant crest',
-  k: 0.96,
+  k: 0.93,
   dx: 2,
 });
 // The fists are the hook: the near arm carries them.
@@ -317,11 +376,24 @@ const imprime = ape({
   dx: 2,
 });
 
-/** A spark arc: a yellow zigzag bridging two points. */
-const arc = (x1: number, y1: number, x2: number, y2: number) => {
-  const mx = (x1 + x2) / 2;
-  return sub(po('extra', x1, y1, mx - 4, y1 - 20, mx + 2, y1 - 8, x2, y2, mx + 8, y1 - 30, mx - 2, y1 - 40), 0.4);
-};
+/** A zigzag strip (spark arc) through points, `w` wide, with mitred joins. */
+function zig(pts: XY[], w: number) {
+  const l: number[] = [];
+  const r: number[][] = [];
+  pts.forEach(([x, y], i) => {
+    const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
+    const [bx, by] = pts[Math.min(pts.length - 1, i + 1)] as XY;
+    const d = Math.hypot(bx - ax, by - ay) || 1;
+    const nx = (-(by - ay) / d) * (w / 2);
+    const ny = ((bx - ax) / d) * (w / 2);
+    l.push(Math.round(x + nx), Math.round(y + ny));
+    r.unshift([Math.round(x - nx), Math.round(y - ny)]);
+  });
+  return sub(po('extra', ...l, ...r.flat()), 0.4);
+}
+
+/** A magnetite shard: an angular plate with a bevel seam. */
+const shard = (...d: number[]) => [sub(po('accent', ...d), 0.55)];
 
 const impulsite = ape({
   id: 'impulsite',
@@ -354,12 +426,24 @@ const impulsite = ape({
       'plates',
       'body',
       5.5,
-      { surface: 'metal', role: 'hook' },
-      po('accent', -8, -140, 8, -206, 22, -150),
-      po('accent', 44, -146, 66, -200, 66, -140),
-      po('accent', -20, -130, 6, -158, 56, -158, 72, -128, 52, -104, 0, -106),
-      sub(po('accent', 22, -152, 58, -152, 66, -128, 30, -126), 0.5),
-      arc(10, -196, 62, -192),
+      { surface: 'stone', role: 'hook' },
+      po('accent', -2, -150, 6, -206, 22, -156),
+      po('accent', 42, -160, 58, -210, 62, -154),
+      ...shard(-14, -128, -6, -160, 20, -170, 30, -134),
+      ...shard(12, -140, 30, -178, 54, -170, 58, -132),
+      ...shard(42, -128, 62, -158, 78, -138, 70, -112),
+      lw('M-2 -150L22 -150', 0.7),
+      lw('M30 -160L52 -156', 0.7),
+      zig(
+        [
+          [8, -198],
+          [22, -214],
+          [32, -196],
+          [46, -214],
+          [56, -202],
+        ],
+        14,
+      ),
     ),
   ],
   motion: motion('sway', 'slam', 0.5, 0.03),
@@ -373,7 +457,7 @@ const impshade = ape({
   cls: 'm',
   palette: { base: '#7C7682', second: '#E58C84', accent: '#3A3550', extra: '#C2367A' },
   body: [-12, -78, 66, 34, -6],
-  head: [76, -100, 32],
+  head: [76, -102, 35],
   arm: [
     [48, -94],
     [80, -66],
@@ -387,15 +471,14 @@ const impshade = ape({
   ],
   tail: [
     [-70, -86, 10],
-    [-106, -100, 9],
-    [-122, -136, 8],
-    [-108, -168, 7],
-    [-84, -170, 7],
+    [-100, -104, 9],
+    [-108, -140, 8],
+    [-90, -164, 7],
   ],
   tuft: 'accent',
   cheek: 'base',
   eyes: { style: 'slit', iris: 'extra' },
-  onHead: [mk(el('accent', 92, -104, 30, 13, -4))],
+  onHead: [sub(el('accent', 92, -108, 26, 12, -4), 0.4)],
   more: [
     px(
       'claws',
@@ -405,29 +488,29 @@ const impshade = ape({
       ...claws(
         'accent',
         [
-          [106, -14],
-          [102, -10],
-          [98, -6],
+          [104, -20],
+          [100, -14],
+          [96, -8],
         ],
-        26,
-        -10,
-        0.55,
+        30,
+        -18,
+        0.6,
       ),
       ...claws(
         'accent',
         [
-          [86, -14],
-          [80, -10],
+          [80, -18],
+          [76, -12],
         ],
-        22,
-        -10,
-        0.55,
+        24,
+        -18,
+        0.6,
       ),
     ),
   ],
   motion: motion('breathe', 'pounce', 0.5, 0.03),
   hook: 'a lean night raider with a dark mask, slit eyes and long hooked claws',
-  k: 1,
+  k: 0.9,
   dx: 2,
 });
 
@@ -469,11 +552,11 @@ const impyre = ape({
       'crest',
       2,
       { surface: 'glossy', role: 'hook' },
-      ...flame(30, -196, 18, -246, 22),
-      ...flame(14, -188, -14, -232, 22),
-      ...flame(0, -170, -36, -196, 22),
-      ...flame(-6, -150, -48, -160, 22),
-      ...flame(-20, -132, -60, -128, 22),
+      ...flame(40, -198, 34, -250, 24),
+      ...flame(22, -192, 6, -240, 24),
+      ...flame(4, -172, -18, -222, 24),
+      ...flame(-12, -150, -40, -196, 24),
+      ...flame(-28, -128, -58, -168, 22),
     ),
   ],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
