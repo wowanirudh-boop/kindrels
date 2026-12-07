@@ -25,7 +25,8 @@ export const brief: FamilyBrief = {
     'Fjord Isles stony stream mouths',
   ],
   plan: 'crustacean',
-  motion: 'breathe idle with a sideways claw sway; strike attack (Nacrestone slams the boulder claw; Nacrebrawl jabs)',
+  motion:
+    'breathe idle with a sideways claw sway; strike attack (Nacrestone slams the boulder claw; Nacrebrawl jabs)',
   typeLogic:
     'Water/Rock: river-blue stone carapace (water cue in the base) with tan barnacle nubs and stone surfaces (rock cue: angular nubs, a boulder claw). Fighting branch: two equal rounded fists in a guard with red wrap-like bands (fighting cue: big fists, red bands).',
   palette: { base: '#4E79B0', second: '#EAE3F0', accent: '#C9A87E', extra: '#D4573F' },

@@ -20,8 +20,8 @@ import {
 
 type XY = [number, number];
 const family = 'nivisnout';
-/** Pale ice-cyan wing cases, deep frost-navy head, snout and legs, white rime, a violet sheen. */
-const palette = { base: '#BFE8F0', second: '#35507A', accent: '#F4FCFF', extra: '#8E86D6' };
+/** Pale ice-cyan shell and snout, frost blue-grey legs and antennae, white rime, violet tips. */
+const palette = { base: '#BFE8F0', second: '#6E87AE', accent: '#F4FCFF', extra: '#7A6CC8' };
 
 /** A rime crystal: a hexagonal facet stood on the shell, with a facet seam. */
 const hex = (x: number, y: number, r: number, tilt = 0) => {
@@ -50,8 +50,8 @@ const leg = (pts: XY[], r: number) => {
   const d = f[0] >= p[0] ? 1 : -1;
   return [
     ...jointLeg('second', pts, r, { knees: true }),
-    sub(ca('second', f[0], f[1], f[0] + d * 16, f[1] + 1, 6, 6), 0.45),
-    ...claws('extra', [[f[0] + d * 16, f[1]]], 10, d === 1 ? 20 : 160, d * 0.3),
+    sub(ca('second', f[0], f[1], f[0] + d * 14, f[1] + 1, 5, 5), 0.45),
+    ...claws('extra', [[f[0] + d * 16, f[1]]], 9, d === 1 ? 20 : 160, d * 0.3),
   ];
 };
 
@@ -69,62 +69,60 @@ const nivisnout = form({
       1,
       ...leg(
         [
-          [24, -74],
-          [56, -70],
-          [64, -6],
+          [26, -72],
+          [50, -62],
+          [52, -6],
         ],
-        7,
+        5,
       ),
       ...leg(
         [
-          [-14, -64],
-          [14, -54],
-          [8, -6],
+          [-14, -62],
+          [8, -50],
+          [2, -6],
         ],
-        7,
+        5,
       ),
       ...leg(
         [
-          [-58, -62],
-          [-88, -58],
-          [-100, -6],
+          [-58, -60],
+          [-82, -50],
+          [-86, -6],
         ],
-        7,
+        5,
       ),
     ),
     px(
       'shell',
       'body',
       3,
-      {
-        marking: { kind: 'spots', fill: 'accent', n: 8, size: 0.05, seed: 4, area: [0.12, 0.2, 0.85, 0.75] },
-      },
-      el('base', -40, -96, 84, 54, -5),
-      ln('M38 -108Q-24 -164 -116 -112'),
-      lw('M34 -92Q-30 -138 -114 -92', 0.6),
-      lw('M28 -74Q-36 -104 -108 -70', 0.6),
+      { marking: { kind: 'spots', fill: 'accent', n: 8, size: 0.05, seed: 4, area: [0.12, 0.2, 0.85, 0.75] } },
+      el('base', -34, -92, 74, 50, -5),
+      ln('M34 -104Q-24 -156 -106 -108'),
+      lw('M30 -88Q-30 -130 -104 -88', 0.6),
+      lw('M24 -70Q-34 -98 -98 -66', 0.6),
     ),
     px(
       'rime',
       'crest',
       4,
       { role: 'hook', surface: 'glossy' },
-      hex(-78, -150, 13, 10),
-      hex(-48, -162, 16, -6),
-      hex(-14, -152, 12, 14),
-      hex(-104, -124, 10, 0),
-      icicle(-122, -90, 28, -6),
-      icicle(-110, -62, 28, -4),
-      icicle(-86, -46, 22, 0),
-      lw('M-48 -180L-48 -146', 0.6),
+      hex(-70, -138, 12, 10),
+      hex(-42, -150, 15, -6),
+      hex(-12, -140, 11, 14),
+      hex(-94, -114, 10, 0),
+      icicle(-104, -84, 24, -4),
+      icicle(-94, -58, 24, -2),
+      icicle(-76, -42, 20, 0),
+      lw('M-42 -166L-42 -134', 0.6),
     ),
     pc(
       'thorax',
       'body',
       5,
-      el('base', 40, -94, 30, 32, -10),
-      sub(el('base', 48, -120, 14, 8, -20), 0.45),
-      lw('M28 -122Q44 -108 48 -66', 0.6),
+      el('base', 36, -88, 26, 28, -10),
+      sub(el('base', 42, -110, 12, 7, -20), 0.45),
+      lw('M26 -112Q40 -100 44 -64', 0.6),
     ),
     pc(
       'head',
@@ -133,35 +131,35 @@ const nivisnout = form({
       pa(
         'base',
         tube([
-          [62, -104, 11],
-          [92, -98, 9],
-          [116, -82, 7.5],
-          [130, -60, 6],
-          [134, -42, 5],
+          [62, -96, 10],
+          [84, -88, 8],
+          [98, -70, 7],
+          [104, -48, 6],
+          [104, -28, 5.5],
         ]),
       ),
-      ci('base', 66, -102, 20),
-      sub(ca('second', 124, -66, 134, -44, 6.5, 6), 0.45),
-      lw('M84 -104Q108 -96 124 -70', 0.6),
+      ci('base', 60, -96, 17),
+      lw('M76 -96Q94 -86 100 -60', 0.6),
+      sub(ca('second', 104, -42, 104, -28, 6, 5.5), 0.45),
       ...claws(
         'extra',
         [
-          [132, -44],
-          [127, -40],
+          [100, -24],
+          [107, -24],
         ],
-        11,
-        100,
-        0.4,
+        9,
+        80,
+        0.35,
       ),
     ),
     pc(
       'antenna',
       'earN',
       7,
-      ca('second', 102, -96, 108, -128, 6, 6),
-      sub(ca('second', 108, -128, 124, -138, 6, 6), 0.45),
-      sub(el('extra', 128, -142, 9, 13, -40), 0.45),
-      lw('M122 -146L132 -138', 0.6),
+      ca('second', 90, -78, 112, -86, 5, 5),
+      sub(ca('second', 112, -86, 118, -104, 5, 5), 0.45),
+      sub(el('extra', 119, -110, 7, 10, 15), 0.45),
+      lw('M114 -112L124 -110', 0.6),
     ),
     pc(
       'legs',
@@ -169,48 +167,46 @@ const nivisnout = form({
       8,
       ...leg(
         [
-          [40, -70],
-          [74, -62],
-          [82, -6],
+          [38, -66],
+          [62, -54],
+          [66, -6],
         ],
-        7.5,
+        5.5,
       ),
       ...leg(
         [
-          [-2, -56],
-          [28, -44],
-          [24, -6],
+          [-2, -54],
+          [22, -42],
+          [16, -6],
         ],
-        7.5,
+        5.5,
       ),
       ...leg(
         [
-          [-48, -56],
-          [-80, -50],
-          [-90, -6],
+          [-48, -54],
+          [-72, -44],
+          [-76, -6],
         ],
-        7.5,
+        5.5,
       ),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [64, -108],
-      [78, -106],
+      [58, -102],
+      [70, -100],
     ],
-    size: 21,
+    size: 18,
     iris: 'extra',
   },
-  head: [66, -102],
-  mouth: [132, -44],
-  center: [-30, -96],
+  head: [60, -96],
+  mouth: [104, -26],
+  center: [-30, -92],
   motion: motion('bob', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a long curved frost-navy snout and a domed wing case crusted with hexagonal rime crystals and icicles',
+  hook: 'a long down-curved ice snout and a domed wing case crusted with hexagonal rime crystals and icicles',
   batch: 'P10',
-  k: 0.88,
-  dx: -8,
 });
 
 export default {

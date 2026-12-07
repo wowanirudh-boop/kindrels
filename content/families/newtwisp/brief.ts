@@ -54,7 +54,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'ghost'],
-      change: 'longer body and head raised; the gill fronds lengthen; adds a scalloped fin-crest along the back',
+      change:
+        'longer body and head raised; the gill fronds lengthen; adds a scalloped fin-crest along the back',
       anatomy: ['legs', 'tail', 'jaws', 'fins'],
     },
     {

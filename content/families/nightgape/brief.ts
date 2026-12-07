@@ -13,7 +13,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: ['rainforest canopy', 'overgrown ruins', 'step-pyramid'],
   plan: 'round',
-  motion: 'bob idle (a slow sleepy sway on its perch); pounce attack (a sudden lunge with the gape wide open)',
+  motion:
+    'bob idle (a slow sleepy sway on its perch); pounce attack (a sudden lunge with the gape wide open)',
   typeLogic:
     'Normal: a plain, soft, everyday night bird whose only weapons are its startling eyes and its gape.',
   palette: { base: '#B9A9C6', second: '#EFE6DA', accent: '#F4C430', extra: '#5E4636' },

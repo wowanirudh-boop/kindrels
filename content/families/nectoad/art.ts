@@ -76,7 +76,10 @@ const nectoad = form({
       'body',
       'body',
       3,
-      { ...skin, marking: { kind: 'spots', fill: 'second', n: 4, size: 0.08, seed: 3, area: [0.1, 0, 0.8, 0.45] } },
+      {
+        ...skin,
+        marking: { kind: 'spots', fill: 'second', n: 4, size: 0.08, seed: 3, area: [0.1, 0, 0.8, 0.45] },
+      },
       el('base', -16, -66, 66, 46, -22),
       ln('M-74 -86Q-50 -60 -20 -54'),
     ),
@@ -188,7 +191,10 @@ const nectopond = form({
       'body',
       'body',
       3,
-      { ...skin, marking: { kind: 'spots', fill: 'second', n: 6, size: 0.08, seed: 3, area: [0.05, 0, 0.8, 0.45] } },
+      {
+        ...skin,
+        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.08, seed: 3, area: [0.05, 0, 0.8, 0.45] },
+      },
       el('base', -10, -56, 92, 46, -8),
       ln('M-96 -62Q-60 -40 -10 -36'),
     ),

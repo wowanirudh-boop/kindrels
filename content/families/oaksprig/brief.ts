@@ -60,7 +60,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'metal'],
-      change: 'the stripes fade to a plain hide with a dark underside; the sprig becomes a fan of steel-edged fronds along the spine',
+      change:
+        'the stripes fade to a plain hide with skin folds; the sprig becomes a fan of steel-edged fronds along the spine',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -71,7 +72,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['grass', 'metal'],
-      change: 'a heavy, low-headed tapir under a great crest of blade fronds; adds a long prehensile trunk-snout curled at the tip',
+      change:
+        'a heavy, low-headed tapir under a great crest of blade fronds; adds a long prehensile trunk-snout curled at the tip',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],

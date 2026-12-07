@@ -43,7 +43,10 @@ function plume([a, c, b, w]: Plume, n = 5, rachis = true) {
       const ny = q.y + q.ux * qw;
       f.push({
         n: P(nx, ny),
-        c: P((tx + nx) / 2 - p.uy * hw * 0.5 * sg + p.ux * hw * 0.3, (ty + ny) / 2 + p.ux * hw * 0.5 * sg + p.uy * hw * 0.3),
+        c: P(
+          (tx + nx) / 2 - p.uy * hw * 0.5 * sg + p.ux * hw * 0.3,
+          (ty + ny) / 2 + p.ux * hw * 0.5 * sg + p.uy * hw * 0.3,
+        ),
         t: P(tx, ty),
       });
     }
@@ -123,9 +126,7 @@ function newt(s: NewtSpec) {
     pieces: [
       px('legsF', 'legFF', 1, mat, ...s.legsF.flatMap((l) => leg(l, 'second'))),
       px('gillsF', 'earF', 1, mat, ...s.gillsFar.flatMap((g) => plume(g, 4, false))),
-      ...(s.wisps
-        ? [px('wisps', 'tail2', 1, { ...mat, role: 'feature' }, pa('extra', s.wisps))]
-        : []),
+      ...(s.wisps ? [px('wisps', 'tail2', 1, { ...mat, role: 'feature' }, pa('extra', s.wisps))] : []),
       px('fin', 'tail1', 2, mat, pa('second', tube(s.fin)), ...rays(s.tail, s.fin, s.finRays)),
       ...(s.crest ? [px('crest', 'crest', 2, { ...mat, role: 'feature' }, pa('second', s.crest))] : []),
       pc('tail', 'tail1', 3, pa('base', tube(s.tail))),

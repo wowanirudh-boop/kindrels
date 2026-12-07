@@ -32,7 +32,10 @@ const arm = (sh: XY, elb: XY, wr: XY, r: number, gy = 0) => [
   sub(ca('base', elb[0], elb[1], wr[0], wr[1], r * 0.88, r * 0.8), 0.5),
   sub(tuft('base', [elb[0] - r * 0.4, elb[1] - 4], [elb[0] - r * 1.4, elb[1] + 10], 3, r * 1.1), 0.45),
   sub(el('base', wr[0] + r * 0.35, gy - r * 0.8, r * 1.1, r * 0.8, -6), 0.5),
-  lw(`M${wr[0] + r * 0.6} ${gy - r * 0.5}Q${wr[0] + r * 0.9} ${gy - r * 0.2} ${wr[0] + r * 1.2} ${gy - r * 0.4}`, 0.6),
+  lw(
+    `M${wr[0] + r * 0.6} ${gy - r * 0.5}Q${wr[0] + r * 0.9} ${gy - r * 0.2} ${wr[0] + r * 1.2} ${gy - r * 0.4}`,
+    0.6,
+  ),
 ];
 
 /** Sandstone knuckle plates (the hook): three angular shards over the fist, with seams. */
@@ -51,7 +54,19 @@ function knuckles(wr: XY, r: number, s = 1, gy = 0) {
 
 /** A short plantigrade hind leg with a broad sole and toe seams. */
 const hind = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.62, fill: 'base', foot: 'sole', footLen: t * 2.4, footFill: 'second', toes: 3, dir: 1 });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.62,
+    fill: 'base',
+    foot: 'sole',
+    footLen: t * 2.4,
+    footFill: 'second',
+    toes: 3,
+    dir: 1,
+  });
 
 /** The head: crest dome and skull, a charcoal face under a furred brow shelf, muzzle, nostrils, mouth. */
 const head = (x: number, y: number, r: number, crest: number) => [
@@ -80,7 +95,10 @@ const outcrag = form({
       'body',
       3,
       fur,
-      pa('base', 'M-100 -96C-104 -124 -70 -152 -20 -172C30 -194 78 -180 84 -144C88 -108 70 -80 40 -70L-64 -60C-88 -62 -100 -76 -100 -96Z'),
+      pa(
+        'base',
+        'M-100 -96C-104 -124 -70 -152 -20 -172C30 -194 78 -180 84 -144C88 -108 70 -80 40 -70L-64 -60C-88 -62 -100 -76 -100 -96Z',
+      ),
       mk(el('second', 46, -100, 30, 34, -20)),
       sub(tuft('base', [-86, -128], [-112, -116], 3, 26), 0.45),
       lw('M-30 -150Q-10 -160 12 -158', 0.6),
@@ -138,7 +156,10 @@ const outbastion = form({
       'body',
       3,
       fur,
-      pa('base', 'M-108 -100C-112 -134 -76 -170 -16 -196C36 -218 84 -200 90 -156C94 -120 74 -86 42 -74L-70 -64C-96 -66 -108 -80 -108 -100Z'),
+      pa(
+        'base',
+        'M-108 -100C-112 -134 -76 -170 -16 -196C36 -218 84 -200 90 -156C94 -120 74 -86 42 -74L-70 -64C-96 -66 -108 -80 -108 -100Z',
+      ),
       mk(el('second', 50, -106, 32, 36, -20)),
       mk(pa('extra', 'M-104 -108C-100 -140 -66 -166 -24 -184L-30 -118C-60 -108 -86 -102 -104 -108Z')),
       sub(tuft('base', [-94, -130], [-120, -118], 3, 26), 0.45),
@@ -158,7 +179,7 @@ const outbastion = form({
       lw('M34 -222L36 -200', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-46, -88], [-22, -48], [-44, -18], 26)),
-        px('arm', 'legFN', 6, fur, ...arm([40, -150], [80, -50], [124, -72], 25, -50)),
+    px('arm', 'legFN', 6, fur, ...arm([40, -150], [80, -50], [124, -72], 25, -50)),
     px('plates', 'legFN', 7, { ...stone, role: 'hook' }, ...knuckles([124, -72], 25, 1.2, -50)),
     px('head', 'head', 8, fur, ...head(88, -134, 36, 26)),
   ],

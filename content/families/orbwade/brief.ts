@@ -48,7 +48,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['astra'],
-      change: 'base: an ibis on stilt legs with an S-neck, indigo hood and star-dotted wingtips, crescent bill',
+      change:
+        'base: an ibis on stilt legs with an S-neck, indigo hood and star-dotted wingtips, crescent bill',
       anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {

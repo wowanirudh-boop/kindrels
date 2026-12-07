@@ -21,8 +21,14 @@ function carapace(cx: number, cy: number, rx: number, ry: number, nubs: [number,
     el('second', cx + 2, cy + 8, rx + 6, ry),
     sub(el('base', cx - 2, cy - 2, rx, ry), 0.5),
     ...nubs.map(([x, y, r]) => sub(ci('accent', x, y, r), 0.45)),
-    lw(`M${cx - rx * 0.5} ${cy - ry * 0.2}Q${cx - rx * 0.1} ${cy - ry * 0.45} ${cx + rx * 0.3} ${cy - ry * 0.25}`, 0.6),
-    lw(`M${cx + rx * 0.7} ${cy + ry * 0.55}Q${cx + rx * 0.82} ${cy + ry * 0.75} ${cx + rx * 0.9} ${cy + ry * 0.5}`, 0.7),
+    lw(
+      `M${cx - rx * 0.5} ${cy - ry * 0.2}Q${cx - rx * 0.1} ${cy - ry * 0.45} ${cx + rx * 0.3} ${cy - ry * 0.25}`,
+      0.6,
+    ),
+    lw(
+      `M${cx + rx * 0.7} ${cy + ry * 0.55}Q${cx + rx * 0.82} ${cy + ry * 0.75} ${cx + rx * 0.9} ${cy + ry * 0.5}`,
+      0.7,
+    ),
   ];
 }
 
@@ -47,7 +53,8 @@ function cheliped(sh: XY, wr: XY, s: number, a: number, palm = 1) {
   ];
   const p0: XY = [wr[0] + u[0] * 20 * s * palm, wr[1] + u[1] * 20 * s * palm];
   const t = Math.min(1.3, s);
-  const fin = (b: XY, e: XY, w: number, bend: number) => sub(lf('base', b[0], b[1], e[0], e[1], Math.max(12, w * s), bend), 0.5);
+  const fin = (b: XY, e: XY, w: number, bend: number) =>
+    sub(lf('base', b[0], b[1], e[0], e[1], Math.max(12, w * s), bend), 0.5);
   const tip = (b: XY, e: XY) => sub(lf('extra', b[0], b[1], e[0], e[1], Math.max(12, 9 * s), 0), 0.4);
   return [
     ca('base', sh[0], sh[1], wr[0], wr[1], Math.max(7, 8 * t), Math.max(6.5, 7 * t)),
@@ -77,7 +84,17 @@ const nacrab = form({
     ),
     pc('clawF', 'armF', 2, ...cheliped([30, -92], [56, -122], 0.8, -40)),
     pc('stalks', 'head', 2, ...stalks([30, -112], [48, -108], 28)),
-    px('body', 'body', 3, { ...stone, role: 'hook' }, ...carapace(0, -86, 76, 42, [[-34, -122, 9], [-6, -128, 8], [-56, -106, 7]])),
+    px(
+      'body',
+      'body',
+      3,
+      { ...stone, role: 'hook' },
+      ...carapace(0, -86, 76, 42, [
+        [-34, -122, 9],
+        [-6, -128, 8],
+        [-56, -106, 7],
+      ]),
+    ),
     pc(
       'legs',
       'legBN',

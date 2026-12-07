@@ -61,7 +61,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire'],
-      change: 'loses the stripes, stretches into a running stride with a long neck; the casque sweeps back; adds red dangling wattles',
+      change:
+        'loses the stripes, stretches into a running stride with a long neck; the casque sweeps back; adds red dangling wattles',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

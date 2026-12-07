@@ -1,5 +1,5 @@
 import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'onyxcoil';
 /** Slate-grey stone and skin, cream bands and foot frill, onyx-black bands, moss green. */
@@ -13,7 +13,16 @@ const skin = { surface: 'gel' } as const;
  * A spiral ribbon on a whorl: the band f0 to f1 units inside a log spiral r = R q^(turns done),
  * from angle a0 (degrees, clockwise on screen) for `turns` turns, as smooth cubic segments.
  */
-function ribbon(cx: number, cy: number, R: number, q: number, a0: number, turns: number, f0: number, f1: number) {
+function ribbon(
+  cx: number,
+  cy: number,
+  R: number,
+  q: number,
+  a0: number,
+  turns: number,
+  f0: number,
+  f1: number,
+) {
   const n = Math.round(turns * 4);
   const b = Math.log(q) / (2 * Math.PI);
   const pt = (i: number, f: number) => {
@@ -55,7 +64,10 @@ function foot(x0: number, x1: number, h: number, scallops: number) {
   let rim = `M${x1} -6`;
   for (let i = scallops - 1; i >= 0; i--) rim += `Q${r(x0 + (i + 0.5) * step)} 4 ${r(x0 + i * step)} -6`;
   return {
-    body: pa('base', `M${x0 - 16} -8Q${x0} ${-h} ${r(x0 + (x1 - x0) * 0.4)} ${-h}L${x1} ${-h - 6}L${x1 + 4} -8Z`),
+    body: pa(
+      'base',
+      `M${x0 - 16} -8Q${x0} ${-h} ${r(x0 + (x1 - x0) * 0.4)} ${-h}L${x1} ${-h - 6}L${x1 + 4} -8Z`,
+    ),
     rim: sub(pa('second', `${rim}L${x0} -14L${x1} -16Z`), 0.5),
   };
 }
@@ -102,15 +114,32 @@ function snail(s: SnailSpec) {
     surface: 'gel',
     pieces: [
       px('stalkF', 'head', 1, skin, ...stalk([h + 74, -70], [h + 70, -132], 7)),
-      px('tail', 'tail1', 1, skin, pa('base', `M${x0 + 50} -10Q${x0 + 6} -18 ${x0 - 14} -4Q${x0 + 6} 2 ${x0 + 50} 0Z`)),
-      px('foot', 'body', 2, { ...skin, marking: { kind: 'dapples', fill: 'accent', n: 6, size: 0.16, seed: 4 } }, f.body, f.rim, lw(`M${x0 + 60} -24Q${x0 + 80} -28 ${x0 + 100} -24`, 0.6)),
+      px(
+        'tail',
+        'tail1',
+        1,
+        skin,
+        pa('base', `M${x0 + 50} -10Q${x0 + 6} -18 ${x0 - 14} -4Q${x0 + 6} 2 ${x0 + 50} 0Z`),
+      ),
+      px(
+        'foot',
+        'body',
+        2,
+        { ...skin, marking: { kind: 'dapples', fill: 'accent', n: 6, size: 0.16, seed: 4 } },
+        f.body,
+        f.rim,
+        lw(`M${x0 + 60} -24Q${x0 + 80} -28 ${x0 + 100} -24`, 0.6),
+      ),
       ...(spire.length
         ? [
             px(
               'spire',
               'body',
               3,
-              { ...stone, marking: { kind: 'bands', fill: 'accent', n: spire.length, size: s.bands ?? 0.1, angle: 66 } },
+              {
+                ...stone,
+                marking: { kind: 'bands', fill: 'accent', n: spire.length, size: s.bands ?? 0.1, angle: 66 },
+              },
               ...spire.map(([x, y, rx, ry, t]) => el('base', x, y, rx, ry, t)),
               ...spire.slice(1).map(([x, y, rx, ry, t]) => {
                 const a = (t * Math.PI) / 180;
@@ -133,17 +162,31 @@ function snail(s: SnailSpec) {
           const a = (d * Math.PI) / 180;
           const c = Math.cos(a);
           const n = Math.sin(a);
-          return lw(`M${r(cx + c * (R - 1))} ${r(cy + n * (R - 1))}L${r(cx + c * (R - 26))} ${r(cy + n * (R - 26))}`, 0.6);
+          return lw(
+            `M${r(cx + c * (R - 1))} ${r(cy + n * (R - 1))}L${r(cx + c * (R - 26))} ${r(cy + n * (R - 26))}`,
+            0.6,
+          );
         }),
-        sub(pa('second', `M${r(cx + R * 0.56)} ${r(cy + R * 0.84)}Q${cx + R + 12} ${r(cy + R * 0.3)} ${r(cx + R * 0.9)} ${r(cy - R * 0.24)}Q${r(cx + R * 0.82)} ${r(cy + R * 0.36)} ${r(cx + R * 0.36)} ${r(cy + R * 0.96)}Z`), 0.5),
+        sub(
+          pa(
+            'second',
+            `M${r(cx + R * 0.56)} ${r(cy + R * 0.84)}Q${cx + R + 12} ${r(cy + R * 0.3)} ${r(cx + R * 0.9)} ${r(cy - R * 0.24)}Q${r(cx + R * 0.82)} ${r(cy + R * 0.36)} ${r(cx + R * 0.36)} ${r(cy + R * 0.96)}Z`,
+          ),
+          0.5,
+        ),
       ),
-      ...(s.overgrowth ? [px('moss', 'body', 5, { surface: 'matte', role: 'feature' }, ...s.overgrowth)] : []),
+      ...(s.overgrowth
+        ? [px('moss', 'body', 5, { surface: 'matte', role: 'feature' }, ...s.overgrowth)]
+        : []),
       px(
         'head',
         'head',
         6,
         skin,
-        pa('base', `M${h + 40} -20Q${h + 50} -76 ${h + 92} -74Q${h + 122} -70 ${h + 124} -40Q${h + 126} -16 ${h + 108} -10L${h + 40} -8Z`),
+        pa(
+          'base',
+          `M${h + 40} -20Q${h + 50} -76 ${h + 92} -74Q${h + 122} -70 ${h + 124} -40Q${h + 126} -16 ${h + 108} -10L${h + 40} -8Z`,
+        ),
         ...stalk([h + 96, -70], [h + 104, -134], 7),
         ca('base', h + 112, -30, h + 134, -18, 7, 6.5),
         lw(`M${h + 48} -14Q${h + 44} -40 ${h + 56} -62`, 0.7),
@@ -220,7 +263,10 @@ const onyxspire = snail({
     'M6 -172L10 -150',
   ],
   overgrowth: [
-    sub(pa('extra', 'M-104 -200Q-98 -222 -76 -218Q-68 -234 -48 -226Q-32 -228 -24 -212Q-56 -204 -104 -200Z'), 0.5),
+    sub(
+      pa('extra', 'M-104 -200Q-98 -222 -76 -218Q-68 -234 -48 -226Q-32 -228 -24 -212Q-56 -204 -104 -200Z'),
+      0.5,
+    ),
     sub(pa('extra', 'M-104 -268Q-96 -286 -78 -280Q-64 -284 -58 -270Q-80 -264 -104 -268Z'), 0.5),
     sub(
       pa(

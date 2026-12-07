@@ -1,671 +1,342 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, claws, el, form, jointLeg, lw, motion, provenance, px, sub, tuft } from '../../art/plans/kit';
+import type { ArtPiece, EyeSpec, FormArtModule, Prim } from '../../../src/contracts/art';
+import { ci, claws, el, form, lw, mk, motion, pa, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'noxfuzz';
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
-/** Velvet purple, deep plum, poison-green bristles, pink toe pads. */
+type E = [number, number, number, number, number];
+/** Velvet purple, deep plum legs, poison-green bristles, pink toe tips. */
 const palette = { base: '#A23FB0', second: '#3B1F4A', accent: '#9EE34B', extra: '#F7B3D2' };
-/** Basalt-dark branch: ash grey, ember orange hairs, yellow glow. */
+/** Basalt branch: dark basalt, ash grey, ember orange, yellow glow. */
 const cinder = { base: '#3A2F42', second: '#9A8F98', accent: '#FF8A2A', extra: '#FFD45A' };
-const fur = { surface: 'fur' } as const;
+const r = Math.round;
 
-/** A tarantula leg (hip, knee, ankle, foot) with a pale ring at the knee and a toe pad on the ground. */
-function leg(fill: S, p0: XY[], r: number, ring: S | null, pad: S): Prim[] {
-  const p = p0.map(([x, y]): XY => [x, y > -24 ? Math.min(y, -r * 0.95) : y]);
-  const out = jointLeg(fill, p, r);
-  const k = p[1] as XY;
-  if (ring) out.push(sub(ci(ring, k[0], k[1], Math.max(5.5, r * 0.95)), 0.45));
-  const f = p[p.length - 1] as XY;
-  const a = p[p.length - 2] as XY;
-  const dir = f[0] >= a[0] ? 1 : -1;
-  const ry = Math.max(5, r * 0.75);
-  const py = f[1] > -24 ? -ry : f[1];
-  out.push(sub(el(pad, f[0] + dir * r * 0.5, py, r * 1.25, ry, f[1] > -24 ? 0 : 50), 0.45));
-  return out;
-}
-const legs = (fill: S, list: XY[][], r: number, ring: S | null, pad: S) =>
-  list.flatMap((p) => leg(fill, p, r, ring, pad));
-
-/** Bristle tufts: [base, tip, locks, spread]. */
-const tufts = (fill: S, list: [XY, XY, number, number][], soft = true) =>
-  list.map(([b, t, n, s]) => tuft(fill, b, t, n, s, soft));
-
-type L = [number, number][];
-/** Leg lists as flat [x, y] quads: hip, knee, ankle, foot. */
-const q = (...v: number[]): L[] => {
-  const out: L[] = [];
+/** Leg lists as flat numbers, four points each: hip, knee, ankle, foot. */
+const q = (...v: number[]): XY[][] => {
+  const out: XY[][] = [];
   for (let i = 0; i < v.length; i += 8)
-    out.push([0, 2, 4, 6].map((j) => [v[i + j] as number, v[i + j + 1] as number]));
+    out.push([0, 2, 4, 6].map((j): XY => [v[i + j] as number, v[i + j + 1] as number]));
   return out;
 };
-/** A pedipalp: a short jointed feeler in front of the jaws. */
-const palp = (fill: S, p: L, r: number) => jointLeg(fill, p, r);
 
-/** Chelicerae with fangs curling down and back. */
-const jaws = (x: number, y: number, s: number, fang: S, fill: S = 'base') => [
-  sub(el(fill, x, y, s * 0.9, s, 12), 0.5),
-  ...claws(fang, [[x + s * 0.3, y + s * 0.7]], s * 1.1, 110, -0.4),
-];
+interface LegStyle {
+  fill: S;
+  knee: S | null;
+  tip: S;
+  r: number;
+}
 
-const mo = motion('breathe', 'pounce', 0.6, 0.03);
+/**
+ * A segmented tarantula leg (femur, tibia, tarsus) tapering from `s.r` to `min`, the later
+ * segments overlapping at fine joint seams, with a knee ring, a tarsal claw tip and optionally a
+ * hair tuft on the femur. Feet on the ground rest their rounded end on the ground line.
+ */
+function leg(p0: XY[], s: LegStyle, min: number, hairy: S | null): Prim[] {
+  const p = p0.map(([x, y]): XY => [x, y > -12 ? -min : y]);
+  const out: Prim[] = [];
+  for (let i = 0; i + 1 < p.length; i++) {
+    const a = p[i] as XY;
+    const b = p[i + 1] as XY;
+    const r0 = Math.max(min, s.r * (1 - 0.14 * i));
+    const r1 = Math.max(min, s.r * (1 - 0.14 * (i + 1)));
+    const c: Prim = { k: 'capsule', d: [a[0], a[1], b[0], b[1], r0, r1], fill: s.fill };
+    out.push(i === 0 ? c : sub(c, 0.45));
+  }
+  if (s.knee) {
+    const k = p[1] as XY;
+    out.push(sub(ci(s.knee, k[0], k[1], Math.max(min + 0.5, s.r * 0.95)), 0.45));
+  }
+  const f = p[p.length - 1] as XY;
+  const g = p[p.length - 2] as XY;
+  const dir = f[0] >= g[0] ? 1 : -1;
+  if (f[1] > -24) out.push(sub(el(s.tip, f[0] + dir * min * 0.6, -min, min * 1.5, min), 0.4));
+  else out.push(...claws(s.tip, [[f[0], f[1] - min * 0.4]], min * 2.2, dir === 1 ? 70 : 110, dir * 0.2));
+  if (hairy) {
+    const [a, b] = [p[0], p[1]] as XY[];
+    const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const n: XY = [((b[1] - a[1]) / d) * 14, (-(b[0] - a[0]) / d) * 14];
+    const up = n[1] < 0 ? 1 : -1;
+    out.push(sub(tuft(hairy, m, [r(m[0] + n[0] * up), r(m[1] + n[1] * up)], 3, 14), 0.4));
+  }
+  return out;
+}
 
-const noxfuzz = form({
-  id: 'noxfuzz',
-  family,
-  plan: 'arachnid',
-  cls: 'xs',
-  palette,
-  surface: 'fur',
-  pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      {},
-      ...legs(
-        'second',
-        q(
-          56,
-          -70,
-          96,
-          -122,
-          106,
-          -66,
-          100,
-          -6,
-          36,
-          -70,
-          46,
-          -126,
-          60,
-          -66,
-          52,
-          -6,
-          -60,
-          -70,
-          -84,
-          -118,
-          -92,
-          -64,
-          -80,
-          -6,
-        ),
-        7.5,
-        'base',
-        'extra',
-      ),
-    ),
+interface Spider {
+  id: string;
+  cls: 'xs' | 's' | 'm';
+  pal: typeof palette;
+  abd: E;
+  car: E;
+  near: XY[][];
+  far: XY[][];
+  leg: LegStyle;
+  /** Indices of near legs with a hair tuft on the femur. */
+  hairy?: number[];
+  hair: S;
+  tufts: [XY, XY, number, number][];
+  /** Pointed (flame) tufts instead of soft locks. */
+  sharp?: boolean;
+  abdFill: S;
+  abdMark: Prim[];
+  abdMarking?: ArtPiece['marking'];
+  /** Two tiny side eyes beside the main pair. */
+  small: [XY, XY];
+  eyes: EyeSpec;
+  /** Chelicera centre and size (fangs bared on later stages). */
+  jaw?: [number, number, number];
+  palp?: XY[];
+  mane?: [XY, XY, number, number][];
+  hook: string;
+  attack: 'pounce' | 'slam';
+  k: number;
+  dx?: number;
+}
+
+function spider(o: Spider) {
+  const min = r((5.2 / o.k) * 10) / 10;
+  const [ax, ay, arx, ary, arot] = o.abd;
+  const [cx, cy, crx, cry, crot] = o.car;
+  const head: Prim[] = [
+    el('base', cx, cy, crx, cry, crot),
+    sub(el('base', cx - crx * 0.2, cy - cry * 0.55, crx * 0.55, cry * 0.4, crot), 0.45),
+    lw(`M${r(cx - crx * 0.85)} ${r(cy + cry * 0.3)}Q${cx} ${r(cy + cry * 0.8)} ${r(cx + crx * 0.8)} ${r(cy + cry * 0.4)}`, 0.7),
+    ...o.small.map(([x, y]) => sub(ci('second', x, y, min + 0.6), 0.4)),
+  ];
+  const front: Prim[] = [];
+  if (o.palp) front.push(...leg(o.palp, { ...o.leg, knee: null, r: o.leg.r * 0.85 }, min, null));
+  if (o.jaw) {
+    const [jx, jy, js] = o.jaw;
+    front.push(
+      sub(el('base', jx, jy, js * 0.8, js, 14), 0.5),
+      ...claws(o.pal === cinder ? 'accent' : 'second', [[jx + js * 0.2, jy + js * 0.75]], js * 1.2, 100, -0.45),
+    );
+  }
+  const pieces: ArtPiece[] = [
+    px('legsF', 'legBF', 1, {}, ...o.far.flatMap((p) => leg(p, { ...o.leg, knee: null }, min, null))),
     px(
       'bristles',
       'body',
       2,
       { role: 'hook' },
-      ...tufts('accent', [
-        [[-30, -122], [-28, -164], 3, 30],
-        [[-68, -112], [-86, -150], 3, 30],
-        [[-92, -80], [-114, -94], 3, 26],
-      ]),
+      ...o.tufts.map(([b, t, n, s]) => tuft('accent', b, t, n, s, !o.sharp)),
     ),
     px(
       'abdomen',
       'body',
       3,
-      { ...fur, marking: { kind: 'stripes', fill: 'second', n: 3, size: 0.1, angle: -24 } },
-      el('base', -46, -80, 60, 52, -14),
+      { surface: 'fur', ...(o.abdMarking ? { marking: o.abdMarking } : {}) },
+      el(o.abdFill, ax, ay, arx, ary, arot),
+      sub(tuft(o.abdFill, [ax - arx * 0.7, ay + ary * 0.2], [ax - arx * 1.12, ay + ary * 0.35], 3, ary * 0.6), 0.45),
+      ...o.abdMark,
     ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      {},
-      ...legs(
-        'second',
-        q(
-          56,
-          -54,
-          100,
-          -112,
-          116,
-          -60,
-          108,
-          -6,
-          36,
-          -48,
-          62,
-          -116,
-          80,
-          -56,
-          74,
-          -6,
-          10,
-          -48,
-          -14,
-          -108,
-          -24,
-          -54,
-          -20,
-          -6,
-          -4,
-          -50,
-          -52,
-          -104,
-          -72,
-          -54,
-          -90,
-          -6,
-        ),
-        8,
-        'base',
-        'extra',
-      ),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      el('base', 38, -72, 46, 38, -6),
-      sub(el('base', 30, -98, 26, 14, -6), 0.45),
-      lw('M4 -56Q32 -42 66 -50', 0.7),
-      ...palp(
-        'second',
-        [
-          [64, -50],
-          [92, -62],
-          [100, -34],
-        ],
-        6,
-      ),
-      ...jaws(76, -44, 15, 'second'),
-    ),
+    px('legs', 'legBN', 4, {}, ...o.near.flatMap((p, i) => leg(p, o.leg, min, o.hairy?.includes(i) ? o.hair : null))),
+  ];
+  if (o.mane) pieces.push(px('mane', 'head', 5, { role: 'feature' }, ...o.mane.map(([b, t, n, s]) => tuft('accent', b, t, n, s))));
+  pieces.push(px('head', 'head', 6, { surface: 'fur' }, ...head, ...front));
+  return form({
+    id: o.id,
+    family,
+    plan: 'arachnid',
+    cls: o.cls,
+    palette: o.pal,
+    surface: 'fur',
+    pieces,
+    eyes: o.eyes,
+    head: [cx, cy],
+    mouth: o.jaw ? [o.jaw[0], o.jaw[1]] : [cx + crx, cy + cry * 0.4],
+    center: [ax, ay],
+    motion: motion('breathe', o.attack, 0.55, 0.03),
+    anatomy: ['legs', 'jaws'],
+    hook: o.hook,
+    k: o.k,
+    dx: o.dx ?? 0,
+  });
+}
+
+const plumLeg: LegStyle = { fill: 'second', knee: 'base', tip: 'extra', r: 6 };
+
+const noxfuzz = spider({
+  id: 'noxfuzz',
+  cls: 'xs',
+  pal: palette,
+  abd: [-48, -96, 62, 56, -10],
+  car: [40, -66, 40, 30, -4],
+  near: q(
+    60, -52, 100, -112, 120, -62, 122, -8,
+    44, -46, 64, -118, 84, -60, 82, -8,
+    22, -44, 0, -96, -16, -50, -22, -8,
+    10, -46, -36, -74, -66, -40, -82, -8,
+  ),
+  far: q(
+    54, -58, 86, -128, 106, -70, 104, -8,
+    38, -56, 44, -132, 60, -70, 56, -8,
+    20, -56, -10, -110, -36, -60, -44, -8,
+  ),
+  leg: plumLeg,
+  hairy: [1, 2],
+  hair: 'second',
+  tufts: [
+    [[-34, -140], [-30, -178], 3, 30],
+    [[-72, -130], [-92, -164], 3, 30],
+    [[-100, -100], [-124, -112], 3, 24],
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [44, -80],
-      [70, -82],
-    ],
-    size: 34,
-    iris: 'accent',
-  },
-  head: [38, -72],
-  mouth: [80, -40],
-  center: [-30, -78],
-  motion: mo,
-  anatomy: ['legs', 'jaws'],
+  abdFill: 'base',
+  abdMark: [],
+  abdMarking: { kind: 'stripes', fill: 'second', n: 3, size: 0.1, angle: -24 },
+  small: [
+    [26, -84],
+    [68, -88],
+  ],
+  eyes: { style: 'round', at: [[42, -76], [60, -78]], size: 22, iris: 'accent' },
   hook: 'poison-green bristle tufts sprouting from a fuzzy purple abdomen',
+  attack: 'pounce',
+  k: 0.92,
+  dx: -2,
 });
 
-const noxbristle = form({
+const noxbristle = spider({
   id: 'noxbristle',
-  family,
-  plan: 'arachnid',
   cls: 's',
-  palette,
-  surface: 'fur',
-  pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      {},
-      ...legs(
-        'second',
-        q(
-          40,
-          -92,
-          66,
-          -170,
-          100,
-          -184,
-          116,
-          -158,
-          24,
-          -92,
-          40,
-          -162,
-          66,
-          -90,
-          62,
-          -6,
-          -60,
-          -96,
-          -82,
-          -160,
-          -80,
-          -90,
-          -70,
-          -6,
-        ),
-        8,
-        'base',
-        'extra',
-      ),
-    ),
-    px(
-      'bristles',
-      'body',
-      2,
-      { role: 'hook' },
-      ...tufts('accent', [
-        [[-14, -138], [-8, -178], 3, 28],
-        [[-46, -144], [-52, -186], 3, 30],
-        [[-78, -132], [-100, -168], 3, 30],
-        [[-98, -106], [-122, -126], 3, 26],
-        [[-92, -74], [-120, -70], 3, 24],
-      ]),
-    ),
-    px(
-      'abdomen',
-      'body',
-      3,
-      { ...fur, marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.09, angle: -24 } },
-      el('base', -50, -102, 58, 46, -18),
-    ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      {},
-      ...legs(
-        'second',
-        q(
-          44,
-          -84,
-          80,
-          -152,
-          112,
-          -160,
-          124,
-          -132,
-          32,
-          -78,
-          70,
-          -146,
-          96,
-          -80,
-          98,
-          -6,
-          6,
-          -76,
-          -12,
-          -150,
-          -30,
-          -80,
-          -34,
-          -6,
-          -6,
-          -78,
-          -60,
-          -150,
-          -92,
-          -80,
-          -108,
-          -6,
-        ),
-        8.5,
-        'base',
-        'extra',
-      ),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      el('base', 30, -96, 38, 30, -10),
-      sub(el('base', 22, -118, 22, 12, -10), 0.45),
-      lw('M2 -80Q26 -70 56 -78', 0.7),
-      ...palp(
-        'second',
-        [
-          [56, -78],
-          [84, -96],
-          [96, -70],
-        ],
-        7,
-      ),
-      ...jaws(64, -72, 14, 'second'),
-    ),
+  pal: palette,
+  abd: [-54, -104, 58, 48, -16],
+  car: [34, -82, 36, 26, -10],
+  near: q(
+    52, -72, 86, -146, 116, -156, 126, -126,
+    40, -66, 66, -146, 92, -80, 96, -8,
+    20, -64, -4, -130, -24, -70, -30, -8,
+    8, -66, -40, -96, -76, -56, -100, -8,
+  ),
+  far: q(
+    46, -78, 70, -168, 102, -178, 114, -150,
+    32, -76, 42, -158, 66, -90, 62, -8,
+    16, -76, -14, -140, -40, -80, -52, -8,
+  ),
+  leg: { ...plumLeg, r: 6.5 },
+  hairy: [1, 2],
+  hair: 'second',
+  tufts: [
+    [[-16, -140], [-10, -176], 3, 26],
+    [[-46, -148], [-52, -188], 3, 30],
+    [[-80, -138], [-102, -170], 3, 28],
+    [[-104, -110], [-126, -126], 3, 24],
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [34, -104],
-      [54, -106],
-    ],
-    size: 26,
-    iris: 'accent',
-  },
-  head: [30, -96],
-  mouth: [68, -66],
-  center: [-30, -100],
-  motion: mo,
-  anatomy: ['legs', 'jaws'],
-  hook: 'five green bristle tufts along the abdomen; front legs raised to warn',
+  abdFill: 'base',
+  abdMark: [],
+  abdMarking: { kind: 'stripes', fill: 'second', n: 4, size: 0.09, angle: -24 },
+  small: [
+    [22, -98],
+    [60, -102],
+  ],
+  eyes: { style: 'round', at: [[36, -92], [52, -94]], size: 21, iris: 'accent' },
+  palp: [
+    [62, -70],
+    [84, -86],
+    [96, -60],
+  ],
+  jaw: [62, -60, 11],
+  hook: 'four green bristle tufts along the abdomen; front legs raised to warn',
+  attack: 'pounce',
   k: 0.9,
   dx: -4,
 });
 
-const noxdread = form({
+const noxdread = spider({
   id: 'noxdread',
-  family,
-  plan: 'arachnid',
   cls: 'm',
-  palette,
-  surface: 'fur',
-  pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      {},
-      ...legs(
-        'second',
-        q(
-          46,
-          -100,
-          74,
-          -184,
-          110,
-          -194,
-          120,
-          -160,
-          30,
-          -98,
-          56,
-          -168,
-          80,
-          -90,
-          78,
-          -6,
-          -50,
-          -100,
-          -80,
-          -164,
-          -84,
-          -90,
-          -72,
-          -6,
-        ),
-        9,
-        'base',
-        'extra',
-      ),
-    ),
-    px(
-      'bristles',
-      'body',
-      2,
-      { role: 'hook' },
-      ...tufts('accent', [
-        [[-30, -132], [-30, -172], 3, 30],
-        [[-66, -136], [-80, -176], 3, 32],
-        [[-100, -112], [-124, -140], 3, 28],
-        [[-108, -78], [-126, -70], 3, 24],
-      ]),
-    ),
-    px(
-      'abdomen',
-      'body',
-      3,
-      { ...fur, marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.09, angle: -20 } },
-      el('base', -58, -94, 62, 50, -10),
-    ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      {},
-      ...legs(
-        'second',
-        q(
-          54,
-          -92,
-          96,
-          -160,
-          124,
-          -150,
-          122,
-          -112,
-          40,
-          -84,
-          82,
-          -152,
-          106,
-          -80,
-          110,
-          -6,
-          10,
-          -80,
-          -6,
-          -152,
-          -24,
-          -80,
-          -26,
-          -6,
-          -4,
-          -80,
-          -60,
-          -150,
-          -96,
-          -80,
-          -110,
-          -6,
-        ),
-        10,
-        'base',
-        'extra',
-      ),
-    ),
-    px(
-      'mane',
-      'head',
-      5,
-      { role: 'feature' },
-      ...tufts('accent', [
-        [[6, -124], [-10, -164], 4, 40],
-        [[34, -132], [40, -170], 3, 32],
-      ]),
-    ),
-    px(
-      'head',
-      'head',
-      6,
-      fur,
-      el('base', 34, -104, 44, 34, -16),
-      lw('M2 -86Q30 -74 66 -86', 0.7),
-      ...palp(
-        'second',
-        [
-          [62, -86],
-          [92, -108],
-          [104, -80],
-        ],
-        7,
-      ),
-      ...jaws(74, -78, 20, 'second'),
-    ),
+  pal: palette,
+  abd: [-58, -100, 62, 54, -8],
+  car: [36, -94, 42, 30, -14],
+  near: q(
+    58, -82, 96, -158, 126, -160, 128, -124,
+    44, -74, 80, -152, 108, -84, 112, -8,
+    24, -72, 0, -146, -24, -80, -28, -8,
+    10, -72, -46, -108, -88, -62, -112, -8,
+  ),
+  far: q(
+    52, -92, 76, -184, 110, -196, 122, -164,
+    36, -90, 54, -172, 80, -96, 78, -8,
+    18, -90, -16, -156, -48, -90, -62, -8,
+  ),
+  leg: { ...plumLeg, r: 7 },
+  hairy: [1, 2, 3],
+  hair: 'second',
+  tufts: [
+    [[-30, -142], [-28, -182], 3, 30],
+    [[-68, -146], [-84, -186], 3, 32],
+    [[-104, -120], [-128, -144], 3, 28],
   ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [42, -114],
-      [64, -118],
-    ],
-    size: 24,
-    iris: 'accent',
-  },
-  head: [34, -104],
-  mouth: [80, -68],
-  center: [-30, -100],
-  motion: motion('breathe', 'slam', 0.45, 0.03),
-  anatomy: ['legs', 'jaws'],
+  abdFill: 'base',
+  abdMark: [],
+  abdMarking: { kind: 'stripes', fill: 'second', n: 4, size: 0.09, angle: -20 },
+  small: [
+    [22, -112],
+    [66, -118],
+  ],
+  eyes: { style: 'stern', at: [[40, -106], [56, -110]], size: 22, iris: 'accent' },
+  palp: [
+    [66, -82],
+    [92, -104],
+    [106, -74],
+  ],
+  jaw: [68, -70, 16],
+  mane: [
+    [[8, -112], [-12, -146], 4, 36],
+    [[34, -120], [38, -152], 3, 28],
+  ],
   hook: 'green bristle tufts on the abdomen and a bristle mane over the carapace, fangs bared',
-  k: 0.9,
+  attack: 'slam',
+  k: 0.88,
   dx: 2,
 });
 
-const noxcinder = form({
+/** Glowing fissures across the ash abdomen. */
+const cracks = [
+  mk(pa('accent', tube([[-90, -116, 6], [-74, -98, 6], [-80, -82, 6], [-62, -62, 5.8]]))),
+  mk(pa('accent', tube([[-44, -134, 6], [-32, -112, 6], [-42, -94, 6], [-26, -70, 5.8]]))),
+];
+
+const noxcinder = spider({
   id: 'noxcinder',
-  family,
-  plan: 'arachnid',
   cls: 'm',
-  palette: cinder,
-  surface: 'fur',
-  pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      {},
-      ...legs(
-        'base',
-        q(
-          50,
-          -52,
-          92,
-          -150,
-          112,
-          -74,
-          106,
-          -6,
-          30,
-          -52,
-          44,
-          -156,
-          60,
-          -68,
-          58,
-          -6,
-          -60,
-          -60,
-          -90,
-          -150,
-          -104,
-          -74,
-          -94,
-          -6,
-        ),
-        9,
-        'accent',
-        'extra',
-      ),
-    ),
-    px(
-      'embers',
-      'body',
-      2,
-      { role: 'hook' },
-      ...tufts(
-        'accent',
-        [
-          [[-16, -92], [-10, -158], 3, 34],
-          [[-48, -100], [-56, -176], 3, 36],
-          [[-82, -92], [-110, -146], 3, 34],
-          [[-106, -68], [-128, -92], 3, 24],
-        ],
-        false,
-      ),
-      ...tufts(
-        'extra',
-        [
-          [[-14, -100], [-10, -128], 3, 16],
-          [[-48, -108], [-52, -140], 3, 18],
-          [[-80, -100], [-96, -128], 3, 16],
-        ],
-        false,
-      ).map((p) => sub(p, 0.4)),
-    ),
-    px(
-      'abdomen',
-      'body',
-      3,
-      { ...fur, marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.14, seed: 3 } },
-      el('base', -50, -58, 70, 48, -6),
-    ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      {},
-      ...legs(
-        'second',
-        q(
-          60,
-          -44,
-          100,
-          -126,
-          122,
-          -60,
-          116,
-          -6,
-          40,
-          -40,
-          64,
-          -134,
-          86,
-          -56,
-          84,
-          -6,
-          10,
-          -40,
-          -14,
-          -132,
-          -34,
-          -56,
-          -40,
-          -6,
-          -4,
-          -40,
-          -64,
-          -128,
-          -100,
-          -56,
-          -112,
-          -6,
-        ),
-        10,
-        'accent',
-        'extra',
-      ),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      el('base', 44, -58, 44, 32, -4),
-      sub(el('second', 36, -80, 26, 12, -4), 0.45),
-      lw('M10 -42Q40 -30 74 -38', 0.7),
-      ...palp(
-        'second',
-        [
-          [68, -40],
-          [96, -56],
-          [108, -28],
-        ],
-        7,
-      ),
-      ...jaws(82, -34, 16, 'accent'),
-    ),
+  pal: cinder,
+  abd: [-50, -84, 68, 54, -4],
+  car: [42, -62, 40, 28, -4],
+  near: q(
+    62, -50, 98, -124, 124, -66, 126, -8,
+    46, -44, 68, -128, 90, -60, 90, -8,
+    26, -42, 2, -112, -22, -54, -30, -8,
+    12, -44, -40, -86, -80, -44, -104, -8,
+  ),
+  far: q(
+    56, -56, 86, -142, 108, -72, 108, -8,
+    40, -54, 46, -146, 64, -72, 60, -8,
+    22, -54, -12, -124, -44, -66, -56, -8,
+  ),
+  leg: { fill: 'base', knee: 'accent', tip: 'extra', r: 7 },
+  hairy: [1, 2],
+  hair: 'accent',
+  tufts: [
+    [[-20, -128], [-14, -176], 3, 34],
+    [[-56, -134], [-64, -186], 3, 36],
+    [[-92, -116], [-120, -150], 3, 32],
   ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [50, -66],
-      [72, -68],
-    ],
-    size: 24,
-    iris: 'extra',
-  },
-  head: [44, -58],
-  mouth: [88, -28],
-  center: [-30, -58],
-  motion: motion('breathe', 'slam', 0.4, 0.03),
-  anatomy: ['legs', 'jaws'],
-  hook: 'glowing ember tufts on a low basalt-dark abdomen dusted with ash',
+  sharp: true,
+  abdFill: 'second',
+  abdMark: cracks,
+  small: [
+    [28, -78],
+    [70, -82],
+  ],
+  eyes: { style: 'stern', at: [[44, -72], [60, -74]], size: 22, iris: 'extra' },
+  palp: [
+    [70, -50],
+    [94, -64],
+    [106, -38],
+  ],
+  jaw: [70, -42, 14],
+  hook: 'ember-tipped hair tufts and glowing cracks on an ash-grey abdomen, ember-jointed basalt legs',
+  attack: 'slam',
   k: 0.9,
 });
 

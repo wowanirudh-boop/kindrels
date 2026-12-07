@@ -60,7 +60,15 @@ const bill = (x: number, y: number, s: number) => [
 const plumes = (root: XY, a0: number, a1: number, n: number, len: number, w: number) => {
   const a = (((a0 + a1) / 2) * Math.PI) / 180;
   return [
-    lf('second', root[0], root[1], root[0] + Math.cos(a) * len * 0.9, root[1] + Math.sin(a) * len * 0.9, w * 1.4, 0),
+    lf(
+      'second',
+      root[0],
+      root[1],
+      root[0] + Math.cos(a) * len * 0.9,
+      root[1] + Math.sin(a) * len * 0.9,
+      w * 1.4,
+      0,
+    ),
     ...feathers('second', root, a0, a1, n, len, w),
   ];
 };
@@ -102,14 +110,7 @@ const orbwade = form({
     pc('legsF', 'legFF', 1, ...stilt([-22, -114], [-32, -62], [-26, 0])),
     px('tips', 'wingF', 2, stars(3, 6), ...plumes([-40, -130], 164, 184, 3, 78, 22)),
     pc('tail', 'tail1', 2, ...feathers('base', [-62, -136], 172, 192, 3, 36, 16)),
-    px(
-      'body',
-      'body',
-      3,
-      down,
-      el('base', -8, -142, 64, 34, -8),
-      lw('M40 -124Q22 -110 -4 -110', 0.6),
-    ),
+    px('body', 'body', 3, down, el('base', -8, -142, 64, 34, -8), lw('M40 -124Q22 -110 -4 -110', 0.6)),
     pc('legs', 'legFN', 4, ...stilt([8, -114], [-2, -62], [8, 0])),
     px('wing', 'wingN', 5, down, ...wing(34, -164)),
     px(
@@ -166,14 +167,7 @@ const orbcrescent = form({
     pc('legsF', 'legFF', 1, ...stilt([-24, -116], [-36, -64], [-28, 0], false, 6.8)),
     px('train', 'tail1', 2, stars(11, 6), ...plumes([-56, -134], 118, 148, 4, 128, 24)),
     px('tips', 'wingF', 2, stars(5, 6), ...plumes([-42, -134], 164, 184, 3, 68, 22)),
-    px(
-      'body',
-      'body',
-      3,
-      down,
-      el('base', -10, -146, 66, 36, -12),
-      lw('M40 -126Q22 -112 -6 -112', 0.6),
-    ),
+    px('body', 'body', 3, down, el('base', -10, -146, 66, 36, -12), lw('M40 -126Q22 -112 -6 -112', 0.6)),
     pc('legs', 'legFN', 4, ...stilt([8, -116], [30, -84], [50, -70], true, 6.8)),
     px('wing', 'wingN', 5, down, ...wing(34, -170)),
     px(
@@ -196,7 +190,14 @@ const orbcrescent = form({
       pa('base', 'M56 -252Q20 -306 -38 -276Q4 -286 40 -238Z'),
       lw('M48 -254Q18 -286 -20 -280', 0.6),
     ),
-    px('head', 'head', 6, stars(9, 4), ci('second', 62, -240, 24), sub(lf('second', 46, -238, 22, -240, 14, 4), 0.45)),
+    px(
+      'head',
+      'head',
+      6,
+      stars(9, 4),
+      ci('second', 62, -240, 24),
+      sub(lf('second', 46, -238, 22, -240, 14, 4), 0.45),
+    ),
     px('bill', 'jaw', 7, { surface: 'glossy', role: 'hook' }, ...bill(78, -240, 1.1)),
   ],
   eyes: {

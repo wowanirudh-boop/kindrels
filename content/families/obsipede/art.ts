@@ -6,6 +6,7 @@ import {
   form,
   jointLeg,
   lf,
+  lw,
   motion,
   pa,
   pc,
@@ -25,13 +26,13 @@ const r = (v: number) => Math.round(v * 10) / 10;
 
 /** The body's centre line, tail to neck: [x, y, radius]. */
 const spine: P3[] = [
-  [-112, -44, 13],
-  [-86, -56, 18],
-  [-52, -52, 20],
-  [-18, -50, 21],
-  [14, -56, 21],
-  [42, -72, 20],
-  [60, -96, 18],
+  [-108, -46, 15],
+  [-82, -58, 21],
+  [-48, -56, 24],
+  [-14, -54, 25],
+  [18, -60, 24],
+  [44, -76, 22],
+  [60, -98, 19],
 ];
 
 /** A point and the tangent angle (degrees) at fraction t along the spine polyline. */
@@ -74,8 +75,8 @@ function legs(ts: number[], fill: 'second', rad: number, reach: number, hook: bo
     const [x, y, s] = at(t);
     const d = i % 2 ? reach : -reach;
     const hip: XY = [r(x), r(y + s * 0.5)];
-    const knee: XY = [r(x + d), r(y + s + 8)];
-    const foot: XY = [r(x + d * 1.8), -6];
+    const knee: XY = [r(x + d * 1.3), r(y + s + 2)];
+    const foot: XY = [r(x + d * 2.1), -6];
     return jointLeg(fill, [hip, knee, foot], rad, hook ? { hook: 'accent' } : {});
   });
 }
@@ -95,24 +96,17 @@ const obsipede = form({
       'legsF',
       'legBF',
       1,
-      ...legs([0.12, 0.3, 0.48, 0.66], 'second', 6, 9, false),
-      ca('second', -106, -44, -140, -26, 6, 5),
+      ...legs([0.12, 0.3, 0.48, 0.66], 'second', 7, 11, false),
+      ca('second', -106, -46, -140, -26, 6.5, 6),
     ),
-    px(
-      'core',
-      'body',
-      2,
-      { surface: 'gel', role: 'hook' },
-      pa('accent', tube(spine)),
-      ...flames(7),
-    ),
+    px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(7)),
     px('plates', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.22 } }, ...plates(7)),
     pc(
       'legs',
       'legFN',
       4,
-      ...legs([0.2, 0.38, 0.56, 0.74], 'second', 6.5, 10, true),
-      ca('second', -110, -40, -142, -8, 6.5, 5.5),
+      ...legs([0.2, 0.38, 0.56, 0.74], 'second', 7.5, 12, true),
+      ca('second', -110, -42, -142, -8, 7, 6),
     ),
     px(
       'head',
@@ -153,7 +147,7 @@ const obsipede = form({
       [84, -118],
       [98, -114],
     ],
-    size: 18,
+    size: 21,
   },
   head: [80, -114],
   mouth: [104, -94],
@@ -161,8 +155,8 @@ const obsipede = form({
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'glowing molten seams between the basalt plates, flickering up in flame tips',
-  k: 0.92,
-  dx: 6,
+  k: 0.88,
+  dx: 4,
 });
 
 export default {

@@ -1,5 +1,22 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, feathers, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  feathers,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'nimbdip';
 /** Turquoise back, rufous-cream belly and cheek, a pale cloud-white throat, a charcoal bill. */
@@ -7,7 +24,14 @@ const sky = { base: '#1FA3B8', second: '#EE9A5C', accent: '#EAF0F2', extra: '#26
 /** The burrow branch: the pale cloud slot turns river clay. */
 const clay = { base: '#1FA3B8', second: '#E39A5E', accent: '#A8683A', extra: '#26303C' };
 const r = Math.round;
-const spots = { kind: 'spots', fill: 'accent', n: 5, size: 0.07, seed: 3, area: [0, 0, 0.7, 0.7] } as const;
+const spots: MarkingSpec = {
+  kind: 'spots',
+  fill: 'accent',
+  n: 5,
+  size: 0.07,
+  seed: 3,
+  area: [0, 0, 0.7, 0.7],
+};
 
 /** The dagger bill from (x, y), `len` long and `d` deep at the base, tilted `ang` degrees down. */
 function bill(x: number, y: number, len: number, d: number, ang: number): Prim[] {
@@ -15,7 +39,10 @@ function bill(x: number, y: number, len: number, d: number, ang: number): Prim[]
   const s = Math.sin((ang * Math.PI) / 180);
   const P = (u: number, v: number) => `${r(x + c * u - s * v)} ${r(y + s * u + c * v)}`;
   return [
-    pa('extra', `M${P(-8, -d * 0.5)}Q${P(len * 0.5, -d * 0.42)} ${P(len, 0)}Q${P(len * 0.5, d * 0.5)} ${P(-8, d * 0.5)}Z`),
+    pa(
+      'extra',
+      `M${P(-8, -d * 0.5)}Q${P(len * 0.5, -d * 0.42)} ${P(len, 0)}Q${P(len * 0.5, d * 0.5)} ${P(-8, d * 0.5)}Z`,
+    ),
     lw(`M${P(0, d * 0.06)}L${P(len * 0.86, d * 0.02)}`, 0.8),
     lw(`M${P(len * 0.08, -d * 0.36)}Q${P(len * 0.3, -d * 0.3)} ${P(len * 0.5, -d * 0.22)}`, 0.6),
   ];
@@ -47,11 +74,21 @@ const head = (x: number, y: number, h: number): Prim[] => [
   ci('base', x, y, h),
   mk(el('accent', r(x + h * 0.55), r(y + h * 0.72), r(h * 0.6), r(h * 0.34), -8)),
   mk(el('second', r(x + h * 0.2), r(y + h * 0.32), r(h * 0.62), r(h * 0.22), -6)),
-  lw(`M${r(x - h * 0.5)} ${r(y + h * 0.66)}Q${r(x - h * 0.2)} ${r(y + h * 0.9)} ${r(x + h * 0.2)} ${r(y + h * 0.96)}`, 0.6),
+  lw(
+    `M${r(x - h * 0.5)} ${r(y + h * 0.66)}Q${r(x - h * 0.2)} ${r(y + h * 0.9)} ${r(x + h * 0.2)} ${r(y + h * 0.96)}`,
+    0.6,
+  ),
 ];
 
 /** The shaggy crest: ragged locks raking back from the crown. */
-const crest = (x: number, y: number, len: number, spread: number, n: number, fill: 'base' | 'accent' = 'base'): Prim[] => [
+const crest = (
+  x: number,
+  y: number,
+  len: number,
+  spread: number,
+  n: number,
+  fill: 'base' | 'accent' = 'base',
+): Prim[] => [
   tuft(fill, [x, y], [x - len, y - len * 0.45], n, spread),
   sub(tuft(fill, [x + len * 0.3, y - 4], [x - len * 0.35, y - len * 0.5], 3, spread * 0.6), 0.45),
 ];
@@ -72,7 +109,15 @@ const nimbdip = form({
     px('head', 'head', 5, {}, ...head(24, -146, 52)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(66, -146, 72, 30, 8)),
   ],
-  eyes: { style: 'round', at: [[24, -154], [50, -156]], size: 28, iris: 'extra' },
+  eyes: {
+    style: 'round',
+    at: [
+      [24, -154],
+      [50, -156],
+    ],
+    size: 28,
+    iris: 'extra',
+  },
   head: [24, -146],
   mouth: [134, -136],
   center: [-12, -80],
@@ -108,7 +153,15 @@ const nimbplunge = form({
     px('head', 'head', 5, {}, ...head(40, -148, 42)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(74, -146, 88, 30, 28)),
   ],
-  eyes: { style: 'keen', at: [[38, -155], [60, -157]], size: 24, iris: 'extra' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [38, -155],
+      [60, -157],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
   head: [40, -148],
   mouth: [140, -114],
   center: [-16, -96],
@@ -160,7 +213,15 @@ const nimbstorm = form({
     px('head', 'head', 5, {}, ...head(30, -178, 44)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(68, -174, 86, 34, 14)),
   ],
-  eyes: { style: 'keen', at: [[28, -186], [50, -188]], size: 24, iris: 'extra' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [28, -186],
+      [50, -188],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
   head: [30, -178],
   mouth: [158, -150],
   center: [-14, -112],
@@ -186,7 +247,10 @@ const nimbburrow = form({
       'body',
       'body',
       2,
-      { belly: { fill: 'second', depth: 0.45 }, marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.09, angle: 70, area: [0, 0, 0.75, 0.6] } },
+      {
+        belly: { fill: 'second', depth: 0.45 },
+        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.09, angle: 70, area: [0, 0, 0.75, 0.6] },
+      },
       el('base', -16, -92, 72, 58, -8),
     ),
     px('wing', 'wingN', 3, {}, ...wing(-4, -118, -78, -56, 42)),
@@ -194,7 +258,15 @@ const nimbburrow = form({
     px('head', 'head', 5, {}, ...head(48, -136, 46)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(86, -128, 82, 46, 34)),
   ],
-  eyes: { style: 'stern', at: [[46, -144], [70, -146]], size: 23, iris: 'extra' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [46, -144],
+      [70, -146],
+    ],
+    size: 23,
+    iris: 'extra',
+  },
   head: [48, -136],
   mouth: [150, -82],
   center: [-16, -92],

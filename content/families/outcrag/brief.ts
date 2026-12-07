@@ -19,11 +19,12 @@ export const brief: FamilyBrief = {
   plan: 'heavy',
   motion: 'breathe idle with a slow shoulder roll; slam attack (both fists hammer the ground)',
   typeLogic:
-    'Fighting/Rock: a big-fisted brawler body (fighting cue: oversized knuckled fists, trapezoid shoulders) wearing angular sandstone plates on knuckles and shoulders (rock cue: angular polygons in sand tones).',
+    'Fighting/Rock: a big-fisted brawler body (fighting cue: oversized knuckled fists, trapezoid shoulders) with angular sandstone plates grown on knuckles and shoulders (rock cue: angular polygons in sand tones).',
   palette: { base: '#5C6070', second: '#2C2D38', accent: '#B9976E', extra: '#C4C8D2' },
   typeCueSlot: 'accent',
   shapeCues: {
-    fighting: 'huge knuckled fists planted on the ground, a trapezoid of shoulders, forward-leaning brawler stance',
+    fighting:
+      'huge knuckled fists planted on the ground, a trapezoid of shoulders, forward-leaning brawler stance',
   },
   hook: 'angular sandstone plates armouring the knuckles',
   anchors: [

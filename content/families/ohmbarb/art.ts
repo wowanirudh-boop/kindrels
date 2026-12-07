@@ -24,35 +24,27 @@ const palette = { base: '#E2A9B4', second: '#F8EADF', accent: '#F5CF2E', extra: 
 /** The cistern branch trades the sparks for venom: purple spines and acid-green drips. */
 const venom = { base: '#E2A9B4', second: '#F8EADF', accent: '#9A4CC8', extra: '#B5D93A' };
 
-/** A four-point spark star. */
-const spark = (x: number, y: number, r: number) => {
-  const q = r * 0.3;
-  return po(
-    'accent',
-    x,
-    y - r,
-    x + q,
-    y - q,
-    x + r,
-    y,
-    x + q,
-    y + q,
-    x,
-    y + r,
-    x - q,
-    y + q,
-    x - r,
-    y,
-    x - q,
-    y - q,
-  );
+/**
+ * A barbel: a fleshy feeler along a gentle S through [x, y, radius] points, tapering to the tip;
+ * the charged pair ends in a glowing yellow bulb that grows from the tip.
+ */
+const barbel = (pts: P, bulb = 0) => {
+  const t = pts[pts.length - 1] as [number, number, number];
+  return [pa('base', tube(pts)), ...(bulb ? [sub(el('accent', t[0], t[1] + bulb * 0.5, bulb * 0.8, bulb), 0.45)] : [])];
 };
 
-/** A barbel: a tapering fleshy feeler, with a spark of radius `zap` at the tip when charged. */
-const barbel = (pts: P, zap = 0) => {
-  const t = pts[pts.length - 1] as [number, number, number];
-  return [pa('base', tube(pts)), ...(zap ? [sub(spark(t[0], t[1], zap), 0.4)] : [])];
-};
+/** Short chin barbels hanging straight down from the lower lip. */
+const chin = (xs: number[], y: number, l: number, r: number) =>
+  xs.map((x) =>
+    pa(
+      'base',
+      tube([
+        [x, y, r],
+        [x + 1, y + l * 0.55, r * 0.85],
+        [x + 2, y + l, 2.5],
+      ]),
+    ),
+  );
 
 /** A hanging acid drip under a spine tip. */
 const drip = (x: number, y: number) =>
@@ -142,7 +134,8 @@ const ohmbarb = form({
         'base',
         'M86 -86C86 -126 58 -148 18 -148C-22 -148 -52 -126 -78 -104L-84 -100L-84 -74L-78 -70C-50 -52 -14 -42 22 -42C62 -42 86 -58 86 -86Z',
       ),
-      sub(el('base', -56, -122, 15, 7, -26), 0.45),
+      sub(el('accent', -56, -124, 15, 7, -26), 0.45),
+      sub(el('base', -54, -120, 13, 6, -26), 0.45),
       lw('M50 -138Q36 -100 48 -52', 0.8),
       lw('M36 -96Q-14 -92 -78 -88', 0.55),
     ),
@@ -155,30 +148,25 @@ const ohmbarb = form({
       { role: 'hook' },
       ...barbel(
         [
-          [84, -94, 6.5],
-          [102, -104, 6],
-          [116, -124, 5.5],
-          [116, -148, 4.5],
+          [82, -86, 5.8],
+          [100, -92, 5.6],
+          [118, -90, 5.6],
+          [130, -80, 5.6],
+          [138, -70, 3.5],
         ],
-        13,
+        7,
       ),
       ...barbel(
         [
-          [88, -74, 6.5],
-          [106, -66, 6],
-          [122, -70, 5.5],
-          [128, -86, 4.5],
+          [86, -80, 6.5],
+          [106, -80, 6],
+          [124, -72, 5.6],
+          [134, -58, 5.6],
+          [136, -44, 3.5],
         ],
-        11,
+        7,
       ),
-      pa(
-        'base',
-        tube([
-          [76, -60, 6],
-          [66, -46, 5.5],
-          [50, -40, 4.5],
-        ]),
-      ),
+      ...chin([80, 68], -60, 20, 6),
     ),
   ],
   eyes: {
@@ -195,7 +183,7 @@ const ohmbarb = form({
   center: [-4, -94],
   motion: motion('swim', 'lunge', 0.55, 0.04),
   anatomy: ['fins', 'tail', 'noLegs'],
-  hook: 'long pink barbels curling up from the lips, tipped with yellow sparks',
+  hook: 'long pink barbels sweeping down from the lips, tipped with glowing yellow bulbs',
   batch: 'P10',
   k: 0.92,
   dx: -10,
@@ -232,7 +220,8 @@ const ohmgulper = form({
         'base',
         'M104 -120C100 -156 64 -172 20 -170C-24 -168 -56 -146 -82 -126L-90 -120L-90 -90L-82 -86C-52 -56 -10 -38 34 -38C70 -38 94 -48 100 -64L54 -96Z',
       ),
-      sub(el('base', -58, -146, 17, 8, -28), 0.45),
+      sub(el('accent', -58, -148, 17, 8, -28), 0.45),
+      sub(el('base', -56, -144, 15, 7, -28), 0.45),
       lw('M42 -160Q28 -118 38 -48', 0.8),
       lw('M28 -104Q-20 -104 -84 -104', 0.55),
     ),
@@ -252,33 +241,25 @@ const ohmgulper = form({
       { role: 'hook' },
       ...barbel(
         [
-          [100, -124, 7],
-          [120, -140, 6.5],
-          [134, -164, 6],
-          [130, -192, 5],
-          [114, -206, 4.5],
+          [96, -122, 7],
+          [118, -130, 6.5],
+          [140, -126, 6.3],
+          [156, -114, 6.3],
+          [166, -100, 4],
         ],
-        15,
+        8,
       ),
       ...barbel(
         [
-          [98, -62, 7],
-          [120, -52, 6.5],
-          [138, -60, 5.5],
-          [144, -80, 4.5],
+          [100, -116, 8],
+          [124, -114, 7.5],
+          [146, -102, 6.5],
+          [158, -84, 6.3],
+          [160, -64, 4],
         ],
-        13,
+        9,
       ),
-      pa(
-        'base',
-        tube([
-          [84, -50, 6.5],
-          [72, -34, 6],
-          [52, -28, 5],
-          [36, -30, 4.5],
-        ]),
-      ),
-      sub(po('accent', 154, -150, 142, -136, 152, -132, 144, -116, 160, -134, 150, -138), 0.4),
+      ...chin([88, 74, 60], -52, 26, 7),
     ),
   ],
   eyes: {
@@ -287,7 +268,7 @@ const ohmgulper = form({
       [60, -144],
       [76, -147],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
   head: [62, -128],
@@ -295,10 +276,10 @@ const ohmgulper = form({
   center: [-6, -104],
   motion: motion('swim', 'lunge', 0.4, 0.035),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'charged barbels arching over a huge gulping mouth',
+  hook: 'long bulb-tipped charged barbels and a beard of chin barbels under a huge gulping mouth',
   batch: 'P10',
-  k: 0.82,
-  dx: -16,
+  k: 0.78,
+  dx: -20,
 });
 
 const ohmspine = form({
@@ -359,26 +340,20 @@ const ohmspine = form({
       6,
       { role: 'hook' },
       ...barbel([
-        [92, -90, 6.5],
-        [112, -98, 6],
-        [128, -96, 5.5],
-        [138, -84, 4.5],
+        [92, -86, 6.5],
+        [112, -92, 6],
+        [130, -88, 6.2],
+        [142, -76, 6.2],
+        [150, -66, 4],
       ]),
       ...barbel([
-        [94, -66, 6.5],
-        [102, -48, 6],
-        [92, -30, 5.5],
-        [68, -22, 5],
-        [42, -22, 4],
+        [96, -80, 7],
+        [116, -80, 6.5],
+        [134, -70, 6.2],
+        [142, -52, 6.2],
+        [140, -36, 4],
       ]),
-      pa(
-        'base',
-        tube([
-          [86, -58, 6],
-          [76, -44, 5.5],
-          [60, -40, 4.5],
-        ]),
-      ),
+      ...chin([86, 74], -58, 22, 6.5),
     ),
   ],
   eyes: {
@@ -397,8 +372,8 @@ const ohmspine = form({
   anatomy: ['fins', 'tail', 'noLegs', 'stinger'],
   hook: 'long trailing barbels under a crest of venom spines',
   batch: 'P10',
-  k: 0.88,
-  dx: -8,
+  k: 0.84,
+  dx: -10,
 });
 
 export default {
