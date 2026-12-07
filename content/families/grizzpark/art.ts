@@ -206,8 +206,8 @@ const grizzvolt = form({
     ),
     pc('leg', 'legFN', 4, ...tiptoe([10, -72], [26, -46], [18, -24], [40, -4], 19, 13)),
     pc('arm', 'armN', 7, ...arm([20, -168], [42, -146], [56, -152], 11)),
-    px('head', 'head', 6, fur, ...head([16, -212], 30, [50, -204, 22, 14, 8], [32, -222])),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-4, -234], [-6, -254], 22)),
+    px('head', 'head', 6, fur, ...head([16, -212], 30, [50, -202, 24, 20, 8], [32, -222])),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-4, -234], [-6, -254], 26)),
   ],
   eyes: {
     style: 'round',
@@ -223,7 +223,7 @@ const grizzvolt = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'the bushy grizzled tail swept up and over the head as an open parasol canopy, its rim crackling with spark tips',
-  k: 0.76,
+  k: 0.75,
   dx: 0,
 });
 
