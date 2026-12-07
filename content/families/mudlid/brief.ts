@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'bug'],
       change:
-        'base: a small trapdoor spider standing level on its own closed burrow lid, a flat round sandstone slab carved with a ring and a stepped glyph',
+        'base: a squat little trapdoor spider crouched on short thick legs on top of its own closed burrow lid, a raised round sandstone drum with a lip, a carved ring and a stepped glyph, set in a dark soil ring',
       anatomy: ['legs', 'jaws', 'shell'],
     },
     {

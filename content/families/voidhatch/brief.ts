@@ -41,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'dark'],
       change:
-        'base: a stout wolf spider standing low and level on eight bent, splayed legs, a round pale egg sac held at its spinnerets behind the abdomen',
+        'base: a stout wolf spider crouched low, eight bent legs spread wide on the ground (near feet low, far feet behind), a round pale egg sac held up at its spinnerets behind the raised abdomen',
       anatomy: ['legs', 'jaws'],
     },
     {

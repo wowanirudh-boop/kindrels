@@ -83,7 +83,7 @@ const gnashnip = form({
       ...aLeg('base', [[14, -36], [22, -88], [38, -44], [44, -5]], 6.6, { band: 'extra' }),
       ...aLeg('base', [[22, -38], [56, -84], [84, -44], [96, -5]], 6.6, { band: 'extra' }),
     ),
-    pc('jawF', 'jaw', 5, ...jaw(52, -64, 56, 11, -8, 14, false)),
+    pc('jawF', 'jaw', 5, ...jaw(52, -62, 62, 12, -6, 14, false)),
     pc(
       'head',
       'head',
@@ -93,7 +93,7 @@ const gnashnip = form({
       sub(el('second', 38, -74, 12, 8, -6), 0.45),
     ),
     pc('palp', 'armN', 7, ...palp([[50, -46], [76, -88], [94, -122], [102, -142]], 7)),
-    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(54, -52, 60, 13, 2, 16, true)),
+    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(54, -52, 68, 14, 4, 16, true)),
   ],
   eyes: {
     style: 'bead',
@@ -112,7 +112,72 @@ const gnashnip = form({
   hook: 'a huge two-part jaw thrust forward from the head, umber fingers with cream teeth; on the final the jaws gape and cross like shears',
 });
 
+/** Gnashfang: rears the front half high, palps flung up, enormous jaws gaping and crossed like shears. */
+const gnashfang = form({
+  id: 'gnashfang',
+  family,
+  plan: 'arachnid',
+  cls: 'm',
+  surface: 'chitin',
+  batch: 'T23c',
+  palette,
+  pieces: [
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...aLeg('base', [[6, -76], [40, -124], [72, -120], [90, -102]], 5.8),
+      ...aLeg('base', [[0, -66], [30, -100], [56, -60], [64, -18]], 5.8),
+      ...aLeg('base', [[-8, -60], [-20, -104], [-24, -60], [-20, -18]], 5.8),
+      ...aLeg('base', [[-14, -58], [-58, -90], [-80, -50], [-84, -18]], 5.8),
+    ),
+    pc('palpF', 'armF', 2, ...palp([[20, -100], [22, -150], [6, -178], [-6, -190]], 6.4)),
+    px(
+      'abdomen',
+      'tail1',
+      3,
+      { surface: 'fur', marking: { kind: 'bands', fill: 'second', n: 4, size: 0.16, angle: 64 } },
+      ...abdomen(-42, -40, 38, 23, 18),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      4,
+      ...aLeg('base', [[-14, -50], [-56, -86], [-90, -44], [-106, -5]], 7, { band: 'extra' }),
+      ...aLeg('base', [[-8, -54], [-30, -100], [-46, -48], [-52, -5]], 7, { band: 'extra' }),
+      ...aLeg('base', [[0, -60], [22, -104], [42, -52], [48, -5]], 7, { band: 'extra' }),
+      ...aLeg('base', [[6, -70], [44, -110], [80, -94], [100, -72]], 7, { band: 'extra' }),
+    ),
+    pc('jawF', 'jaw', 5, ...jaw(30, -110, 74, 13, -38, 24, false)),
+    pc(
+      'head',
+      'head',
+      6,
+      el('base', -6, -62, 21, 17, -40),
+      el('base', 14, -94, 26, 22, -40),
+      sub(el('second', 2, -110, 13, 8, -40), 0.45),
+    ),
+    pc('palp', 'armN', 7, ...palp([[28, -86], [62, -128], [90, -158], [104, -176]], 7.4)),
+    px('jaw', 'jaw', 8, { role: 'hook' }, ...jaw(34, -96, 82, 16, 8, 26, true)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [0, -116],
+      [12, -114],
+    ],
+    size: 19,
+  },
+  head: [14, -96],
+  mouth: [90, -90],
+  center: [-10, -80],
+  dx: 0,
+  motion: motion('breathe', 'lunge', 0.8, 0.03),
+  anatomy: ['legs', 'jaws', 'claws'],
+  hook: 'a huge two-part jaw thrust forward from the head, umber fingers with cream teeth; on the final the jaws gape and cross like shears',
+});
+
 export default {
   provenance: provenance('content/families/gnashnip/brief.ts', 'T23c', 2),
-  arts: [gnashnip],
+  arts: [gnashnip, gnashfang],
 } satisfies FormArtModule;
