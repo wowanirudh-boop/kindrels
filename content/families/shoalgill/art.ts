@@ -187,34 +187,29 @@ function sturgeon(o: Sturgeon, hook: string) {
 
   // Body tube and the head: a rounded gill cover behind a long, flat shovel snout.
   pieces.push(
-    px(
-      'body',
-      'body',
-      2,
-      { ...hide, belly: { fill: 'second', depth: 0.26 } },
-      pa('base', tube(pts)),
-    ),
+    px('body', 'body', 2, { ...hide, belly: { fill: 'second', depth: 0.26 } }, pa('base', tube(pts))),
   );
 
   // Near pectoral fin with rays, under the gill cover.
   const [p1x, p1y] = pecTip(o.pec[0], o.pec[1]);
-  pieces.push(
-    px(
-      'fin',
-      'wingN',
-      4,
-      hide,
-      ...fin([fx, fy], [p1x, p1y], o.pec[2]),
-    ),
-  );
+  pieces.push(px('fin', 'wingN', 4, hide, ...fin([fx, fy], [p1x, p1y], o.pec[2])));
 
   // Head details: mouth pad, gill-cover seam, snout ridge, optional tube mouth.
   const face: Prim[] = [
     pa(
-        'base',
-        `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
+      'base',
+      `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
+    ),
+    sub(
+      el(
+        'second',
+        ...hp(S * 0.06, H * 0.62).map(r),
+        r(Math.max(10, S * 0.15)),
+        r(Math.max(6, H * 0.12)),
+        r(o.pitch - 20),
       ),
-    sub(el('second', ...hp(S * 0.06, H * 0.62).map(r), r(Math.max(10, S * 0.15)), r(Math.max(6, H * 0.12)), r(o.pitch - 20)), 0.45),
+      0.45,
+    ),
     lw(`M${Q(-H * 0.12, -H * 0.62)}Q${Q(H * 0.15, 0)} ${Q(-H * 0.14, H * 0.64)}`, 0.8),
     lw(`M${Q(S * 0.3, -H * 0.5)}Q${Q(S * 0.7, -H * 0.26)} ${Q(S * 0.94, -H * 0.04)}`, 0.6),
   ];
@@ -223,7 +218,12 @@ function sturgeon(o: Sturgeon, hook: string) {
     const [m2x, m2y] = hp(S * 0.14, H * 0.86);
     face.push(sub(ca('base', r(m0x), r(m0y), r(m2x), r(m2y), r(H * 0.16), r(H * 0.19)), 0.45));
     face.push(sub(el('second', r(m2x), r(m2y + H * 0.06), r(H * 0.22), r(H * 0.14)), 0.45));
-    face.push(lw(`M${r(m2x - H * 0.18)} ${r(m2y + 2)}Q${r(m2x)} ${r(m2y + H * 0.12)} ${r(m2x + H * 0.18)} ${r(m2y)}`, 0.7));
+    face.push(
+      lw(
+        `M${r(m2x - H * 0.18)} ${r(m2y + 2)}Q${r(m2x)} ${r(m2y + H * 0.12)} ${r(m2x + H * 0.18)} ${r(m2y)}`,
+        0.7,
+      ),
+    );
   }
   pieces.push(px('face', 'head', 5, { ...hide, belly: { fill: 'second', depth: 0.22 } }, ...face));
 
@@ -233,7 +233,9 @@ function sturgeon(o: Sturgeon, hook: string) {
     return lw(`M${r(bx)} ${r(by)}Q${r(bx - 2)} ${r(by + len * 0.6)} ${r(bx - 7)} ${r(by + len)}`, 1.2);
   };
   const B = o.barbel;
-  pieces.push(px('barbels', 'jaw', 7, hide, bar(0.36, B), bar(0.46, B * 1.1), bar(0.58, B), bar(0.68, B * 0.8)));
+  pieces.push(
+    px('barbels', 'jaw', 7, hide, bar(0.36, B), bar(0.46, B * 1.1), bar(0.58, B), bar(0.68, B * 0.8)),
+  );
 
   // Scute rows: keeled shields along the back, rivet diamonds along the flank and belly.
   const sc: Prim[] = [];
@@ -249,7 +251,8 @@ function sturgeon(o: Sturgeon, hook: string) {
       sc.push(flankScute(x, y, s0 * (0.75 + 0.35 * Math.sin(Math.PI * t)), tall));
     }
   };
-  if (o.lateral) flank(-0.12, o.plates ? o.dorsal : o.dorsal, o.ss * (o.plates ? 0.46 : 0.36), o.plates ? 0.78 : 0.62);
+  if (o.lateral)
+    flank(-0.12, o.plates ? o.dorsal : o.dorsal, o.ss * (o.plates ? 0.46 : 0.36), o.plates ? 0.78 : 0.62);
   if (o.ventral) flank(0.55, o.dorsal - 1, o.ss * 0.26);
 
   pieces.push(px('scutes', 'body', 6, { surface: 'metal', role: 'hook' }, ...sc));

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/shoalgill/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Sluicegill',
         types: ['water'],
         base: {
-          hp: 92,
-          atk: 54,
-          def: 85,
-          spa: 64,
-          spd: 76,
-          spe: 56,
+          hp: 90,
+          atk: 52,
+          def: 84,
+          spa: 63,
+          spd: 75,
+          spe: 63,
         },
         anatomy: ['fins', 'tail', 'noLegs'],
         captureResistance: 50,
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shoalgill:
     "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant armoured with rows of broad bony plates like a barge hull.",
-  sluicegill: 'Grows long and lean; a second row of rivet scutes runs along the flank.',
+  sluicegill:
+    'Grows long and lean and dives nose-down to the silt: a long shovel snout trailing long barbels, the tail lobe high behind, the pectoral fins swept back like glider wings, and a second row of rivet scutes along the flank.',
   sterngill:
-    'A deeper, longer giant; its flank row broadens into a line of bony plates and its back scutes grow tall. Lock keepers count the scutes of the Shoalgill they pass; a Sterngill with a full row is older than the canal.',
+    'A hump-backed giant rising nose-up like a barge bow: the flank row broadens into bony plates, a belly row appears, the back scutes grow tall, broad keel-like pectoral fins spread down and the tube mouth hangs pushed out to feed. Lock keepers count the scutes of the Shoalgill they pass; a Sterngill with a full row is older than the canal.',
 };

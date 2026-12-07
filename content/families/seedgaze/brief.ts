@@ -22,10 +22,9 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'base',
   shapeCues: {
     grass: 'leaf ovals: leaf-shaped wing, tail and ear-tuft feathers in leaf green',
-    psychic:
-      'circles and radial symmetry: a round facial disc ringed by petal feathers, seeds speckled in it',
+    psychic: 'circles and symmetry: a symmetric heart-shaped facial disc ringed by short petal feathers',
   },
-  hook: 'a sunflower face: a gold petal-feather ruff round a plum facial disc speckled with seeds',
+  hook: 'an owl face: a plum heart-shaped facial disc edged by a narrow ruff of short gold petal-feathers, a few seeds speckled low in the disc',
   anchors: [
     'gold breast streaked with umber',
     'leaf-green wings, tail and crown',
@@ -41,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'psychic'],
       change:
-        'base: a round, downy owlet standing on short feathered legs, wings folded, its face a small sunflower',
+        'base: a round, downy owlet standing on short feathered legs, wings folded, with a broad green owl head and a heart-shaped plum facial disc',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
     },
     {
@@ -53,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'psychic'],
       change:
-        'a tall upright eagle-owl that mantles: both wings spread wide in leaf-feather fans, two tall leaf ear tufts, a longer tail and a bigger double petal ruff',
+        'a big eagle-owl in a forward-leaning hunting crouch, wings half-open and raised over its back, two tall leaf ear tufts, its head swivelled to look back over its shoulder',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
     },
   ],

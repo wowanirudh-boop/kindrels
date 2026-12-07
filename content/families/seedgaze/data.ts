@@ -532,5 +532,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   seedgaze:
     'A sunflower owl of the farm plains: a gold-breasted owl in leaf-green plumage whose facial disc is a plum sunflower seed disc ringed by gold petal feathers; it swivels its head to hold your gaze.',
   swivelgaze:
-    'A tall upright eagle-owl that mantles: both wings spread wide in leaf-feather fans, two tall leaf ear tufts, a longer tail and a bigger double petal ruff. In a Seedgaze field every bloom faces the traveller, and one of them blinks.',
+    'A big eagle-owl in a forward-leaning hunting crouch, wings half-open and raised over its back, two tall leaf ear tufts, its head swivelled to look back over its shoulder. In a Seedgaze field every bloom faces the traveller, and one of them blinks.',
 };

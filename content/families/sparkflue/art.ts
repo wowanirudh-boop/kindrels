@@ -1,5 +1,20 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, claws, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'sparkflue';
 /** Charcoal hide, ash-grey belly and claws, ember orange glow, flame yellow. */
@@ -271,16 +286,10 @@ const s2 = lizard({
     [-110, -24, 9],
     [-114, -48, 7],
   ],
-  head: [12, -156, 70, 30, -20],
-  dewlap: [[50, -158], [8, -126], 26, 3],
-  far: [
-    sprawl([-24, -44], [2, -30], [8, -8], 13),
-    arm([4, -96], [28, -74], [50, -84], 11),
-  ],
-  near: [
-    sprawl([-32, -40], [-6, -26], [-12, -8], 14),
-    arm([-6, -86], [16, -62], [40, -70], 12),
-  ],
+  head: [12, -156, 70, 32, -12],
+  dewlap: [[52, -156], [6, -124], 32, 3],
+  far: [sprawl([-24, -44], [2, -30], [8, -8], 13), arm([4, -96], [28, -74], [50, -84], 11)],
+  near: [sprawl([-32, -40], [-6, -26], [-12, -8], 14), arm([-6, -86], [16, -62], [40, -70], 12)],
   coals: [
     [-52, -56, 11],
     [-42, -80, 12],
@@ -297,11 +306,8 @@ const s2 = lizard({
       [-16, -72],
     ],
   ],
-  extra: tongue(80, -186, -20),
-  vents: [
-    sub(flame('base', [64, -184], [66, -202], 12, 2), 0.5),
-    sub(el('extra', 64, -190, 5.6, 5.6), 0.4),
-  ],
+  extra: tongue(84, -176, -12),
+  vents: [sub(flame('base', [64, -176], [68, -194], 12, 2), 0.5), sub(el('extra', 65, -182, 5.6, 5.6), 0.4)],
   center: [-20, -80],
 });
 

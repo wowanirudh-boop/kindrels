@@ -70,8 +70,8 @@ const crest = (c: XY, a0: number, a1: number, len: number[], w: number): Prim[] 
 const head = (x: number, y: number, s: number): Prim[] => {
   const tx = x + s * 1.02;
   const ty = y + s * 0.5;
-  const tw = Math.max(10, s * 0.24);
-  const tl = Math.max(12, s * 0.32);
+  const tw = Math.max(12, s * 0.3);
+  const tl = Math.max(16, s * 0.46);
   return [
     po(
       'accent',
@@ -112,7 +112,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot: number): Prim[] => {
       shin: t * 0.72,
       fill: 'base',
       foot: 'paw',
-      toes: 3,
+      toes: 2,
       footLen: foot,
     }),
     ...claws(
@@ -135,19 +135,15 @@ const rattle = (x: number, y: number, a: number, l: number, w: number): Prim[] =
   const uy = Math.sin(t);
   const P = (u: number, v: number): number[] => [r1(x + ux * u - uy * v), r1(y + uy * u + ux * v)];
   return [
-    sub(
-      po(
-        'second',
-        ...P(0, -w * 0.35),
-        ...P(l * 0.75, -w * 0.55),
-        ...P(l, -w * 0.15),
-        ...P(l * 0.96, w * 0.35),
-        ...P(l * 0.75, w * 0.55),
-        ...P(0, w * 0.35),
-      ),
-      0.45,
+    po(
+      'second',
+      ...P(0, -w * 0.35),
+      ...P(l * 0.75, -w * 0.55),
+      ...P(l, -w * 0.15),
+      ...P(l * 0.96, w * 0.35),
+      ...P(l * 0.75, w * 0.55),
+      ...P(0, w * 0.35),
     ),
-    lw(`M${P(l * 0.72, -w * 0.48).join(' ')}L${P(l * 0.72, w * 0.48).join(' ')}`, 0.6),
   ];
 };
 
@@ -178,7 +174,7 @@ const vanacurl = form({
       'body',
       3,
       { ...quillOpts, role: 'feature' },
-      ...coat([-12, -66, 64, 50], 160, 300, 10, 48, [58, 70, 74, 80, 76, 72, 66, 60, 52, 44], 20),
+      ...coat([-12, -66, 64, 50], 165, 295, 8, 46, [60, 72, 80, 84, 78, 70, 60, 50], 20),
       el('base', -18, -82, 50, 34, -8),
     ),
     px(
@@ -236,22 +232,21 @@ const vanaguard = form({
       ...leg([-50, -66], [-60, -40], [-56, -16], 18, 34),
       ...leg([30, -62], [36, -40], [32, -16], 18, 34),
     ),
-    pc('rattle', 'body', 1.5, ...rattle(-78, -84, 200, 36, 22), ...rattle(-76, -68, 172, 38, 22)),
+    px(
+      'rattle',
+      'body',
+      3.5,
+      { surface: 'stone' },
+      ...rattle(-70, -82, 188, 40, 24),
+      ...rattle(-66, -62, 160, 40, 24),
+    ),
     px('body', 'body', 2, {}, el('base', -12, -92, 66, 46, -6)),
     px(
       'quills',
       'body',
       3,
       { ...quillOpts, role: 'feature' },
-      ...coat(
-        [-12, -96, 66, 48],
-        170,
-        300,
-        12,
-        14,
-        [92, 112, 124, 132, 136, 132, 126, 116, 104, 92, 78, 64],
-        22,
-      ),
+      ...coat([-12, -96, 66, 48], 196, 300, 9, 8, [66, 96, 118, 132, 134, 126, 112, 94, 74], 23),
       el('base', -16, -110, 54, 36, -8),
     ),
     px(
@@ -268,7 +263,7 @@ const vanaguard = form({
       'head',
       6,
       { role: 'hook', surface: 'metal' },
-      ...crest([52, -112], 226, 268, [70, 84, 92, 82, 66], 13),
+      ...crest([52, -112], 226, 268, [74, 90, 92, 72], 13),
     ),
   ],
   eyes: {
