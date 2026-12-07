@@ -37,27 +37,38 @@ const at = (sp: P[], i: number, u: number, v: number): [number, number] => {
   return [r1(x + Math.cos(a) * u + Math.sin(a) * v), r1(y + Math.sin(a) * u - Math.cos(a) * v)];
 };
 
-/** The body: a tube through the spine, then one plate per segment, tail first, each with a seam. */
+const pt = (q: [number, number]) => `${q[0]} ${q[1]}`;
+const half = (sp: P[], i: number) => {
+  const next = sp[Math.min(sp.length - 1, i + 1)] as P;
+  const prev = sp[Math.max(0, i - 1)] as P;
+  return Math.hypot(next[0] - prev[0], next[1] - prev[1]) / 4;
+};
+
+/**
+ * The body: a tube through the spine, then a tergite plate per segment drawn tail first, so each
+ * plate's bulging rear edge overlaps the plate behind it with a seam; the lilac underside shows below.
+ */
 function body(sp: P[]): Prim[] {
-  const [tx, ty, tr] = sp[0] as P;
-  const out: Prim[] = [pa('base', tube(sp)), ci('base', tx, ty, tr)];
-  sp.forEach(([x, y, r], i) => {
+  const out: Prim[] = [pa('base', tube(sp))];
+  sp.forEach(([, , r], i) => {
     if (i === 0) return;
-    const next = sp[Math.min(sp.length - 1, i + 1)] as P;
-    const prev = sp[Math.max(0, i - 1)] as P;
-    const len = Math.hypot(next[0] - prev[0], next[1] - prev[1]) / 2;
-    out.push(sub(el('base', x, y, r1(len * 0.62), r1(r * 1.08), r1((dirAt(sp, i) * 180) / Math.PI)), 0.5));
+    const L = half(sp, i);
+    const d = `M${pt(at(sp, i, -L * 1.1, -r * 0.32))}Q${pt(at(sp, i, -L * 1.7, r * 0.4))} ${pt(at(sp, i, -L * 1.1, r * 1.06))}L${pt(at(sp, i, L * 1.05, r * 1.08))}L${pt(at(sp, i, L * 1.05, -r * 0.32))}Z`;
+    out.push(sub(pa('base', d), 0.55));
   });
   return out;
 }
 
-/** Lantern pores: a dorsal dome on each segment (it breaks the back line) and a side spot below it. */
+/** Lantern pores: one glowing slit on the near side of each plate, the far side's pore peeking over the back. */
 const pores = (sp: P[], from: number, to: number): Prim[] => {
   const out: Prim[] = [];
   for (let i = from; i <= to; i++) {
     const r = (sp[i] as P)[2];
-    out.push(sub(ci('accent', ...at(sp, i, 0, r * 0.88), r1(Math.max(6.5, r * 0.4))), 0.5));
-    out.push({ ...sub(ci('accent', ...at(sp, i, 1, r * 0.12), r1(Math.max(6, r * 0.3)))), noOutline: true });
+    const L = half(sp, i);
+    out.push(sub(ci('accent', ...at(sp, i, L * 0.1, r * 1.02), 6.5), 0.45));
+    out.push(
+      sub(lf('accent', ...at(sp, i, -L * 0.75, r * 0.38), ...at(sp, i, L * 0.75, r * 0.38), 11, 0), 0.4),
+    );
   }
   return out;
 };
@@ -85,20 +96,40 @@ const legs = (sp: P[], from: number, to: number, near: boolean): Prim[] => {
   return out;
 };
 
-/** A raised head: domed plate, collar seam, lilac mandibles and a mouth seam. */
+/** A raised head: a domed head plate, a collar, lilac mandibles and a short mouth palp. */
 const head = (x: number, y: number, r: number) => [
   el('base', x, y, r * 1.1, r * 0.92, -24),
-  sub(el('base', x - r * 0.62, y + r * 0.2, r * 0.42, r * 0.8, -24), 0.5),
-  ...claws('second', [[x + r * 0.62, y + r * 0.62]], r * 0.5, 50, 0.5),
-  lw(`M${x + r * 0.95} ${y + r * 0.2}Q${x + r * 0.6} ${y + r * 0.55} ${x + r * 0.2} ${y + r * 0.6}`, 0.7),
+  sub(el('base', x - r * 0.7, y + r * 0.22, r * 0.42, r * 0.86, -24), 0.5),
+  ...claws(
+    'second',
+    [
+      [x + r * 0.78, y + r * 0.5],
+      [x + r * 0.52, y + r * 0.72],
+    ],
+    r * 0.5,
+    60,
+    0.5,
+  ),
+  sub(ca('second', x + r * 0.3, y + r * 0.72, x + r * 0.42, y + r * 1.18, 6, 5.5), 0.45),
+  lw(
+    `M${r1(x + r * 1.0)} ${r1(y + r * 0.2)}Q${r1(x + r * 0.62)} ${r1(y + r * 0.5)} ${r1(x + r * 0.2)} ${r1(y + r * 0.56)}`,
+    0.7,
+  ),
 ];
 
-/** A jointed feeler from (x, y) through a knee to a glowing tip. */
-const feeler = (x: number, y: number, kx: number, ky: number, tx: number, ty: number, glow: number) => [
-  ca('second', x, y, kx, ky, 6.5, 6),
-  sub(ca('second', kx, ky, tx, ty, 6, 6), 0.45),
-  sub(ci('accent', tx, ty, glow), 0.45),
-];
+/** A segmented antenna through `pts`, each joint a seam, ending in a small glowing tip. */
+const antenna = (pts: [number, number][]) => {
+  const out: Prim[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, ay] = pts[i] as [number, number];
+    const [bx, by] = pts[i + 1] as [number, number];
+    const c = ca('second', ax, ay, bx, by, 6, 5.5);
+    out.push(i ? sub(c, 0.45) : c);
+  }
+  const [tx, ty] = pts[pts.length - 1] as [number, number];
+  out.push(sub(ci('accent', tx, ty, 6.5), 0.45));
+  return out;
+};
 
 const sp1: P[] = [
   [-112, -62, 12],
@@ -129,25 +160,35 @@ const illumite = form({
       'earN',
       5,
       { role: 'feature' },
-      ...feeler(68, -128, 72, -154, 94, -168, 9),
-      ...feeler(84, -126, 100, -146, 124, -150, 9),
+      ...antenna([
+        [66, -134],
+        [66, -156],
+        [78, -174],
+        [98, -182],
+      ]),
+      ...antenna([
+        [86, -132],
+        [98, -150],
+        [116, -158],
+        [134, -156],
+      ]),
     ),
-    px('head', 'head', 6, shell, ...head(76, -110, 25)),
+    px('head', 'head', 6, shell, ...head(78, -108, 30)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [80, -118],
-      [96, -116],
+      [82, -118],
+      [102, -116],
     ],
-    size: 20,
+    size: 22,
   },
-  head: [76, -110],
-  mouth: [98, -94],
+  head: [78, -108],
+  mouth: [104, -90],
   center: [-10, -44],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a double row of glowing lantern pores along indigo segments',
+  hook: 'glowing lantern pores on every indigo tergite plate',
   batch: 'p04',
   k: 0.92,
   dx: 2,
@@ -168,15 +209,17 @@ const sp2: P[] = [
   [56, -136, 23],
 ];
 
-/** The halo: a fan of glowing feelers and palps radiating round the head. */
+/** The halo: a fan of curved, tapering glowing palps round the head, each with a small bright tip. */
 const halo = (x: number, y: number, n: number, len: number) => {
   const out: Prim[] = [];
   for (let i = 0; i < n; i++) {
-    const a = ((-196 + (212 * i) / (n - 1)) * Math.PI) / 180;
-    const tx = r1(x + Math.cos(a) * len);
-    const ty = r1(y + Math.sin(a) * len);
-    out.push(lf('extra', r1(x + Math.cos(a) * 16), r1(y + Math.sin(a) * 16), tx, ty, 16, i % 2 ? 4 : -4));
-    out.push(sub(ci('accent', tx, ty, 8.5), 0.45));
+    const deg = -200 + (220 * i) / (n - 1);
+    const a = (deg * Math.PI) / 180;
+    const b = ((deg + 14) * Math.PI) / 180;
+    const tx = r1(x + Math.cos(b) * len);
+    const ty = r1(y + Math.sin(b) * len);
+    out.push(lf('extra', r1(x + Math.cos(a) * 18), r1(y + Math.sin(a) * 18), tx, ty, 14, 9));
+    out.push(sub(ci('accent', tx, ty, 6), 0.45));
   }
   return out;
 };
@@ -189,10 +232,10 @@ const illumipede = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...legs(sp2, 4, 7, false)),
-    px('halo', 'crest', 2, { surface: 'gel', role: 'feature' }, ...halo(66, -164, 5, 66)),
+    pc('legsF', 'legBF', 1, ...legs(sp2, 4, 6, false)),
+    px('halo', 'crest', 2, { surface: 'gel', role: 'feature' }, ...halo(66, -162, 5, 70)),
     px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.32 } }, ...body(sp2)),
-    px('pores', 'body', 4, { surface: 'gel', role: 'hook' }, ...pores(sp2, 2, 11)),
+    px('pores', 'body', 4, { surface: 'gel', role: 'hook' }, ...pores(sp2, 2, 10)),
     pc(
       'legs',
       'legFN',
@@ -201,22 +244,22 @@ const illumipede = form({
       sub(ca('second', 54, -70, 76, -60, 7, 6.5), 0.45),
       sub(ca('second', 64, -98, 86, -90, 7, 6.5), 0.45),
     ),
-    px('head', 'head', 6, shell, ...head(66, -164, 27)),
+    px('head', 'head', 6, shell, ...head(66, -162, 32)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [70, -172],
-      [88, -170],
+      [72, -172],
+      [94, -170],
     ],
-    size: 22,
+    size: 24,
   },
-  head: [66, -164],
-  mouth: [90, -146],
+  head: [66, -162],
+  mouth: [94, -142],
   center: [-10, -50],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a double row of glowing lantern pores; the front third rears up under a halo of feelers',
+  hook: 'glowing lantern pores on every plate; the front third rears up under a halo of glowing palps',
   batch: 'p04',
   k: 0.85,
   dx: 2,

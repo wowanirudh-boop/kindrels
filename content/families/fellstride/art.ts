@@ -1,10 +1,10 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   el,
   form,
   lf,
-  limb,
   lw,
   mk,
   motion,
@@ -24,23 +24,29 @@ const palette = { base: '#E9E1D6', second: '#3D3A44', accent: '#C4674A', extra: 
 const fleece = { surface: 'fur' } as const;
 type XY = [number, number];
 
-/** A slender bare leg with a knee and a two-toed padded foot. */
+/** A slender bare leg: upper leg, knee joint, a slim cannon and a two-toed peach pad. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number) => [
-  ...limb({ hip, knee, ankle, thigh: t, shin: 8.2, fill: 'second', foot: 'none', haunch: false }),
-  sub(el('extra', ankle[0] + 6, -7.5, 17, 7.5), 0.5),
-  lw(`M${ankle[0] + 10} -14Q${ankle[0] + 12} -8 ${ankle[0] + 10} -1`, 0.7),
+  ca('second', hip[0], hip[1], knee[0], knee[1], t, 7),
+  sub(ci('second', knee[0], knee[1], 7.6), 0.45),
+  sub(ca('second', knee[0], knee[1], ankle[0], ankle[1], 6.6, 6.4), 0.45),
+  sub(el('extra', ankle[0] + 7, -7.5, 16, 7.5), 0.5),
+  lw(`M${ankle[0] + 11} -14Q${ankle[0] + 13} -8 ${ankle[0] + 11} -1`, 0.7),
 ];
 
-/** Fleece: a body with a back line, then a scalloped hanging fringe back along the belly. */
-function fringe(x0: number, x1: number, y: number, n: number, drop: number): string {
-  const step = (x1 - x0) / n;
-  let d = `M${x0} ${y}C${x0 - 18} ${y - 40} ${x0 + 10} ${y - 70} ${x0 + 50} ${y - 72}C${x0 + 100} ${y - 76} ${x1 - 10} ${y - 70} ${x1} ${y - 30}`;
-  for (let i = n - 1; i >= 0; i--) {
+/** Wool body: a back line from rump to chest, then a scalloped fringe back along the belly. */
+function wool(back: string, x0: number, x1: number, y: number, tufts: number, drop: number): string {
+  const step = (x1 - x0) / tufts;
+  let d = `M${x0} ${y}${back}`;
+  for (let i = tufts - 1; i >= 0; i--) {
     const x = x0 + i * step;
     d += `Q${x + step / 2} ${y + drop} ${x} ${y}`;
   }
   return `${d}Z`;
 }
+
+/** Wool curl seams. */
+const curls = (pts: [number, number, number][]) =>
+  pts.map(([x, y, r]) => lw(`M${x - r} ${y}Q${x} ${y - r * 0.9} ${x + r} ${y}`, 0.7));
 
 const neck: [number, number, number][] = [
   [26, -140, 24],
@@ -61,36 +67,38 @@ const fellstride = form({
       'legsF',
       'legFF',
       1,
-      ...leg([24, -112], [30, -62], [26, -18], 10),
-      ...leg([-58, -112], [-48, -62], [-62, -18], 12),
+      ...leg([24, -118], [30, -66], [22, -18], 7.5),
+      ...leg([-60, -118], [-80, -68], [-86, -18], 8),
     ),
     px(
       'tail',
       'tail1',
       2,
       fleece,
-      ci('base', -90, -146, 15),
-      sub(tuft('base', [-94, -138], [-110, -118], 3, 24), 0.45),
+      ci('base', -94, -150, 15),
+      sub(tuft('base', [-98, -142], [-114, -122], 3, 24), 0.45),
     ),
     pc(
       'legs',
       'legFN',
       2,
-      ...leg([40, -110], [46, -60], [42, -16], 11),
-      ...leg([-40, -112], [-28, -60], [-44, -16], 13),
+      ...leg([40, -118], [62, -72], [62, -16], 8),
+      ...leg([-42, -120], [-54, -64], [-44, -16], 8.5),
     ),
     px(
       'body',
       'body',
       4,
       fleece,
-      pa('base', fringe(-86, 50, -112, 7, 22)),
-      mk(el('accent', -24, -186, 80, 30, -2)),
-      sub(tuft('base', [42, -152], [56, -96], 4, 36), 0.5),
-      lw('M-60 -150Q-50 -158 -38 -152', 0.7),
-      lw('M-24 -154Q-12 -162 0 -154', 0.7),
-      lw('M-50 -128Q-40 -136 -28 -130', 0.7),
-      lw('M-10 -132Q2 -140 14 -132', 0.7),
+      pa('base', wool('C-114 -144 -90 -184 -36 -184C14 -188 52 -176 60 -146L58 -116', -92, 58, -116, 8, 20)),
+      ...curls([
+        [-66, -156, 11],
+        [-30, -166, 12],
+        [6, -162, 11],
+        [-48, -134, 11],
+        [-10, -138, 12],
+        [28, -134, 11],
+      ]),
     ),
     px(
       'neck',

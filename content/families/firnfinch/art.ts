@@ -284,7 +284,13 @@ const firnlammer = form({
   cls: 'l',
   palette,
   pieces: [
-    px('wingF', 'wingF', 0, down, ...wing([36, -132], -12, 30, 5, 98, 26, { ice: 30, iw: 15, cov: 0.45, shrink: 0.1 })),
+    px(
+      'wingF',
+      'wingF',
+      0,
+      down,
+      ...wing([36, -132], -12, 30, 5, 98, 26, { ice: 30, iw: 15, cov: 0.45, shrink: 0.1 }),
+    ),
     pc('tail', 'tail1', 1, ...feathers('second', [-20, -70], 112, 134, 4, 76, 26)),
     pc('legs', 'legFN', 2, ...talon(-14, -50, 9), ...talon(26, -50, 9)),
     px(
@@ -295,7 +301,13 @@ const firnlammer = form({
       el('base', 6, -104, 50, 66, 8),
       mk(pa('second', 'M-42 -96C-44 -140 -24 -166 8 -170C-6 -148 -14 -108 -20 -48C-34 -58 -42 -76 -42 -96Z')),
     ),
-    px('wing', 'wingN', 4, { ...down, role: 'hook' }, ...wing([-12, -144], 152, 204, 5, 136, 28, { ice: 34, iw: 15, cov: 0.42, shrink: 0.1 })),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { ...down, role: 'hook' },
+      ...wing([-12, -144], 152, 204, 5, 136, 28, { ice: 34, iw: 15, cov: 0.42, shrink: 0.1 }),
+    ),
     px(
       'neck',
       'head',
@@ -313,9 +325,25 @@ const firnlammer = form({
       mk(pa('second', 'M24 -214C28 -234 48 -246 66 -242C80 -238 88 -230 92 -220C72 -228 50 -226 34 -208Z')),
       mk(pa('extra', 'M66 -216C76 -224 90 -222 96 -212L82 -206C76 -210 70 -212 66 -216Z')),
     ),
-    px('beak', 'jaw', 7, { surface: 'glossy' }, ...hookBeak(86, -208, 30), sub(tuft('extra', [92, -192], [88, -156], 3, 16, false), 0.45)),
+    px(
+      'beak',
+      'jaw',
+      7,
+      { surface: 'glossy' },
+      ...hookBeak(86, -208, 30),
+      sub(tuft('extra', [92, -192], [88, -156], 3, 16, false), 0.45),
+    ),
   ],
-  eyes: { style: 'keen', at: [[64, -214], [82, -216]], size: 26, iris: 'accent', lid: 0.15 },
+  eyes: {
+    style: 'keen',
+    at: [
+      [64, -214],
+      [82, -216],
+    ],
+    size: 26,
+    iris: 'accent',
+    lid: 0.15,
+  },
   head: [58, -208],
   mouth: [116, -196],
   center: [6, -104],

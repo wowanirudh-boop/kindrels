@@ -9,6 +9,7 @@ import {
   lf,
   lw,
   motion,
+  pa,
   pc,
   po,
   provenance,
@@ -48,272 +49,180 @@ function ammonite(cx: number, cy: number, R: number, ribs = 4, inset = false): P
   return out;
 }
 
-/** A stone-knuckled claw: arm, a swollen palm with knuckle bumps, two pincer fingers, dark tips. */
+/**
+ * A chela held up: arm from the shoulder, a swollen palm with knuckle seams, a fixed finger and a
+ * movable finger with a clear gap between them, dark tips. Local frame: fingers point along +x,
+ * the movable finger on -y; `rot` turns it, `s` scales it.
+ */
 function claw(sh: XY, wr: XY, s: number, rot: number): Prim[] {
   const a = (rot * Math.PI) / 180;
   const T = (x: number, y: number): XY => [
     r(wr[0] + (x * Math.cos(a) - y * Math.sin(a)) * s),
     r(wr[1] + (x * Math.sin(a) + y * Math.cos(a)) * s),
   ];
-  const el0: XY = [r((sh[0] + wr[0]) / 2 - 4), r(Math.max(sh[1], wr[1]) + 10)];
+  const seam = (x: number) => {
+    const [p, q] = [T(x, -16), T(x + 4, 16)];
+    return lw(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`, 0.7);
+  };
   return [
-    ca('base', sh[0], sh[1], el0[0], el0[1], r(8 * s + 2), r(7 * s + 2)),
-    sub(ca('base', el0[0], el0[1], ...T(-6, 0), r(7 * s + 2), r(9 * s + 1)), 0.45),
-    lf('base', ...T(26, 8), ...T(70, 12), r(17 * s), r(4 * s)),
-    el('base', ...T(16, 0), r(28 * s), r(20 * s), rot),
-    sub(lf('base', ...T(24, -12), ...T(66, -6), r(16 * s), r(-5 * s)), 0.45),
-    sub(ci('base', ...T(4, -16), r(Math.max(6.5, 7 * s))), 0.45),
-    sub(ci('base', ...T(20, -18), r(Math.max(6.5, 6 * s))), 0.45),
-    ...claws('extra', [T(62, 11), T(58, -6)], r(Math.max(11, 13 * s)), rot + 10, 0.2),
+    ca('base', sh[0], sh[1], ...T(-14, 0), r(9 * s + 2), r(9 * s + 2)),
+    lf('base', ...T(22, 8), ...T(66, 18), r(16 * s), r(-3 * s)),
+    el('base', ...T(10, 0), r(26 * s), r(21 * s), rot),
+    sub(lf('base', ...T(20, -10), ...T(62, -22), r(15 * s), r(4 * s)), 0.45),
+    seam(-2),
+    seam(12),
+    ...claws('extra', [T(56, 16), T(52, -20)], r(Math.max(11, 12 * s)), rot + 6, 0),
+    sub(ci('extra', ...T(26, -10), r(Math.max(6, 5 * s))), 0.4),
   ];
 }
 
 /** A rock outcrop on the carapace holding the ammonite. */
 const outcrop = (...pts: number[]) => po('base', ...pts);
 
-/** A walking leg ending in a dark pointed tip. */
-const leg = (fill: 'base' | 'second', pts: XY[], w: number) => jointLeg(fill, pts, w, { hook: 'extra' });
+/** A crab leg: coxa hidden under the carapace, a high knee, then down and out to a dark tip. */
+const leg = (pts: XY[], w: number) => jointLeg('base', pts, w, { hook: 'extra' });
 
-const fossipinch = form({
-  id: 'fossipinch',
-  family,
-  batch,
-  plan: 'crustacean',
-  cls: 's',
-  palette,
-  surface: 'chitin',
-  pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...leg(
-        'second',
-        [
-          [26, -50],
-          [52, -90],
-          [66, -44],
-          [68, -6],
-        ],
-        8,
+/** A wide, low carapace with a rounded front and marginal teeth along the front edge. */
+function carapace(w: number, h: number, y: number, teeth: number): Prim[] {
+  const top = y - h;
+  let d = `M${-w} ${y - h * 0.3}Q${-w * 0.9} ${top} ${-w * 0.3} ${top}L${r(w * 0.3)} ${top}`;
+  for (let i = 0; i < teeth; i++) {
+    const t0 = 0.3 + (0.7 * i) / teeth;
+    const t1 = 0.3 + (0.7 * (i + 1)) / teeth;
+    const ya = (t: number) => r(top + h * 0.7 * t * t);
+    const tm = (t0 + t1) / 2;
+    d += `L${r(w * tm + 4)} ${ya(tm) - 8}L${r(w * t1)} ${ya(t1)}`;
+  }
+  d += `Q${w} ${y} ${r(w * 0.6)} ${y + 6}L${r(-w * 0.6)} ${y + 6}Q${-w} ${y} ${-w} ${y - h * 0.3}Z`;
+  return [pa('base', d)];
+}
+
+interface Crab {
+  id: string;
+  cls: 's' | 'm';
+  w: number;
+  h: number;
+  y: number;
+  teeth: number;
+  extras: Prim[];
+  fossil: Prim[];
+  big: number;
+  small: number;
+  k: number;
+  hook: string;
+  eyes: 'bead' | 'stern';
+}
+
+function crab(o: Crab) {
+  const y = o.y;
+  const legT = 9;
+  return form({
+    id: o.id,
+    family,
+    batch,
+    plan: 'crustacean',
+    cls: o.cls,
+    palette,
+    surface: 'chitin',
+    pieces: [
+      pc(
+        'legsF',
+        'legBF',
+        1,
+        ...leg([[-o.w * 0.7, y - 10], [-o.w - 14, y - o.h - 16], [-o.w - 34, y - 6], [-o.w - 30, -4]], legT),
+        ...leg([[-o.w * 0.5, y - 4], [-o.w + 4, y - o.h - 30], [-o.w - 14, y + 8], [-o.w - 8, -4]], legT),
+        ...leg([[-o.w * 0.3, y], [-o.w * 0.6, y - o.h - 36], [-o.w * 0.78, y + 14], [-o.w * 0.72, -4]], legT),
       ),
-      ...leg(
-        'second',
-        [
-          [36, -56],
-          [72, -98],
-          [90, -48],
-          [94, -6],
-        ],
-        8,
+      pc(
+        'legs',
+        'legBN',
+        2,
+        ...leg([[o.w * 0.5, y - 4], [o.w + 6, y - o.h - 24], [o.w + 26, y + 6], [o.w + 22, -4]], legT),
+        ...leg([[o.w * 0.3, y], [o.w * 0.66, y - o.h - 34], [o.w * 0.86, y + 14], [o.w * 0.8, -4]], legT),
       ),
-    ),
-    px('clawF', 'armF', 2, stone, ...claw([30, -76], [48, -118], 0.72, -44)),
-    pc(
-      'legs',
-      'legBN',
-      6,
-      ...leg(
-        'base',
-        [
-          [-56, -66],
-          [-98, -106],
-          [-118, -52],
-          [-122, -6],
-        ],
-        8,
+      px('fossil', 'crest', 3, { surface: 'stone', role: 'hook' }, ...o.fossil),
+      px(
+        'shell',
+        'body',
+        4,
+        {
+          surface: 'stone',
+          belly: { fill: 'second', depth: 0.3 },
+          marking: { kind: 'spots', fill: 'accent', n: 4, size: 0.07, seed: 7, area: [0.5, 0.05, 1, 0.5] },
+        },
+        ...carapace(o.w, o.h, y, o.teeth),
+        lw(`M${r(-o.w * 0.8)} ${y - o.h * 0.35}Q0 ${y - o.h * 0.5} ${r(o.w * 0.8)} ${y - o.h * 0.4}`, 0.8),
+        ...o.extras,
       ),
-      ...leg(
-        'base',
-        [
-          [-48, -56],
-          [-80, -92],
-          [-96, -44],
-          [-98, -6],
-        ],
-        8,
+      pc(
+        'head',
+        'head',
+        5,
+        ca('base', 4, y - o.h + 6, 0, y - o.h - 26, 7, 6.5),
+        ca('base', 34, y - o.h + 6, 38, y - o.h - 26, 7, 6.5),
+        sub(po('second', 6, y - 6, 32, y - 6, 26, y + 8, 12, y + 8), 0.45),
       ),
-      ...leg(
-        'base',
-        [
-          [-40, -48],
-          [-60, -78],
-          [-72, -38],
-          [-72, -6],
-        ],
-        8,
+      px('clawF', 'armF', 6, stone, ...claw([-24, y - 10], [-44, y - o.h - 34], o.small, -72)),
+      px(
+        'claw',
+        'armN',
+        7,
+        { surface: 'stone', ...(o.big > o.small * 1.4 ? { role: 'feature' as const } : {}) },
+        ...claw([60, y - 10], [84, y - o.h - 28 + (o.big - 1) * 20], o.big, -108),
       ),
-    ),
-    px(
-      'fossil',
-      'crest',
-      4,
-      { surface: 'stone', role: 'hook' },
-      outcrop(-64, -86, -60, -136, -30, -166, 6, -156, 22, -90),
-      ...ammonite(-22, -126, 32),
-    ),
-    px(
-      'shell',
-      'body',
-      5,
-      {
-        surface: 'stone',
-        belly: { fill: 'second', depth: 0.32 },
-        marking: { kind: 'spots', fill: 'accent', n: 4, size: 0.08, seed: 7, area: [0.45, 0.05, 1, 0.5] },
-      },
-      po('base', -76, -60, -62, -96, 20, -102, 54, -90, 66, -64, 50, -40, -62, -38),
-      lw('M-70 -64L58 -68', 0.8),
-      lw('M-62 -84L-54 -68', 0.6),
-      lw('M34 -94L26 -70', 0.6),
-    ),
-    pc(
-      'head',
-      'head',
-      6,
-      ca('base', 26, -94, 20, -124, 7, 6),
-      ca('base', 46, -92, 50, -122, 7, 6),
-      sub(po('second', 52, -62, 70, -60, 64, -44, 54, -48), 0.45),
-    ),
-    px('claw', 'armN', 8, stone, ...claw([46, -56], [62, -92], 0.86, -32)),
-  ],
-  eyes: {
-    style: 'bead',
-    at: [
-      [20, -130],
-      [50, -130],
     ],
-    size: 22,
-  },
-  head: [36, -102],
-  mouth: [64, -52],
-  center: [-6, -68],
-  motion: motion('breathe', 'strike', 0.5, 0.03),
-  anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a slab crab with an ammonite fossil set in a stone outcrop on its back',
-  k: 0.9,
-  dx: 0,
+    eyes: {
+      style: o.eyes,
+      at: [
+        [0, y - o.h - 32],
+        [38, y - o.h - 32],
+      ],
+      size: 22,
+    },
+    head: [20, y - o.h - 10],
+    mouth: [20, y],
+    center: [0, y - o.h / 2],
+    motion: motion('breathe', o.cls === 's' ? 'strike' : 'slam', 0.45, 0.03),
+    anatomy: ['claws', 'legs', 'shell'],
+    hook: o.hook,
+    k: o.k,
+  });
+}
+
+const fossipinch = crab({
+  id: 'fossipinch',
+  cls: 's',
+  w: 84,
+  h: 44,
+  y: -40,
+  teeth: 3,
+  fossil: [outcrop(-60, -70, -54, -104, -28, -124, 2, -118, 12, -74), ...ammonite(-24, -98, 26)],
+  extras: [lw('M-70 -58L-58 -46', 0.6)],
+  big: 0.9,
+  small: 0.78,
+  k: 0.92,
+  hook: 'a wide, low crab with an ammonite fossil set in a stone outcrop on its carapace',
+  eyes: 'bead',
 });
 
-const fossiclast = form({
+const fossiclast = crab({
   id: 'fossiclast',
-  family,
-  batch,
-  plan: 'crustacean',
   cls: 'm',
-  palette,
-  surface: 'chitin',
-  pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...leg(
-        'second',
-        [
-          [26, -58],
-          [56, -104],
-          [70, -50],
-          [72, -6],
-        ],
-        9,
-      ),
-      ...leg(
-        'second',
-        [
-          [36, -64],
-          [78, -112],
-          [96, -54],
-          [98, -6],
-        ],
-        9,
-      ),
-    ),
-    px('clawF', 'armF', 2, stone, ...claw([30, -110], [52, -150], 0.9, -40)),
-    pc(
-      'legs',
-      'legBN',
-      6,
-      ...leg(
-        'base',
-        [
-          [-80, -76],
-          [-112, -122],
-          [-128, -60],
-          [-128, -6],
-        ],
-        9,
-      ),
-      ...leg(
-        'base',
-        [
-          [-72, -64],
-          [-96, -104],
-          [-106, -50],
-          [-104, -6],
-        ],
-        9,
-      ),
-      ...leg(
-        'base',
-        [
-          [-62, -54],
-          [-82, -90],
-          [-92, -42],
-          [-90, -6],
-        ],
-        9,
-      ),
-    ),
-    px(
-      'fossil',
-      'crest',
-      4,
-      { surface: 'stone', role: 'hook' },
-      outcrop(-90, -120, -84, -170, -50, -204, -14, -196, 0, -150),
-      ...ammonite(-46, -164, 34),
-    ),
-    px(
-      'shell',
-      'body',
-      5,
-      {
-        surface: 'stone',
-        belly: { fill: 'second', depth: 0.25 },
-        marking: { kind: 'spots', fill: 'accent', n: 5, size: 0.06, seed: 11, area: [0.4, 0.05, 1, 0.55] },
-      },
-      po('base', -104, -80, -98, -130, -60, -150, -6, -164, 40, -146, 62, -112, 70, -80, 50, -54, -84, -50),
-      ...ammonite(8, -122, 18, 2, true),
-      ...ammonite(-70, -96, 15, 2, true),
-      lw('M-98 -88L-20 -84L62 -96', 0.8),
-      lw('M-6 -164L8 -144L0 -104', 0.7),
-      lw('M50 -132L34 -110', 0.6),
-    ),
-    pc(
-      'head',
-      'head',
-      6,
-      ca('base', 30, -138, 26, -168, 7.5, 7),
-      ca('base', 50, -130, 56, -160, 7.5, 7),
-      sub(po('second', 60, -76, 78, -74, 72, -58, 62, -62), 0.45),
-    ),
-    px('crusher', 'armN', 8, { surface: 'stone', role: 'feature' }, ...claw([40, -64], [62, -90], 1.45, -30)),
+  w: 90,
+  h: 60,
+  y: -44,
+  teeth: 4,
+  fossil: [outcrop(-76, -84, -70, -128, -36, -152, 0, -144, 10, -90), ...ammonite(-32, -118, 30)],
+  extras: [
+    ...ammonite(54, -76, 14, 2, true),
+    ...ammonite(-62, -62, 12, 2, true),
+    lw('M8 -104L18 -84L10 -60', 0.7),
   ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [26, -174],
-      [56, -166],
-    ],
-    size: 24,
-  },
-  head: [40, -146],
-  mouth: [72, -66],
-  center: [-14, -100],
-  motion: motion('breathe', 'slam', 0.35, 0.03),
-  anatomy: ['claws', 'legs', 'shell'],
+  big: 1.35,
+  small: 0.74,
+  k: 0.84,
   hook: 'a broken boulder carapace with three ammonite spirals and one huge crushing claw',
-  k: 0.78,
-  dx: -6,
+  eyes: 'stern',
 });
 
 export default {

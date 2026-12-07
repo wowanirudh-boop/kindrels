@@ -1,5 +1,21 @@
 import type { AnatomyTag, ArtPiece, FormArtModule, MotionProfile, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'ignewt';
 /** Magenta-pink skin, cream belly, flame-orange gills, a violet eye-spot. */
@@ -31,7 +47,13 @@ const fronds = (f: [number, number, number, number, number, number][], fill?: S,
  * A sprawling newt leg: the upper limb angles out to a bent elbow (or knee), the forearm reaches
  * to a hand planted wide on the ground (gy), fingers spread flat. `dir` 1 points the hand forward.
  */
-function leg(s: XY, e: XY, w: XY, r: number, o: { dir?: 1 | -1; gy?: number; n?: number; fr?: number } = {}): Prim[] {
+function leg(
+  s: XY,
+  e: XY,
+  w: XY,
+  r: number,
+  o: { dir?: 1 | -1; gy?: number; n?: number; fr?: number } = {},
+): Prim[] {
   const dir = o.dir ?? 1;
   const gy = o.gy ?? 0;
   const n = o.n ?? 4;
@@ -47,17 +69,35 @@ function leg(s: XY, e: XY, w: XY, r: number, o: { dir?: 1 | -1; gy?: number; n?:
     const a = ((-70 + (i * 140) / Math.max(1, n - 1)) * Math.PI) / 180;
     const len = 13 + r * 0.5;
     const fy = gy - fr - 0.5;
-    out.push(sub(ca('base', hx, fy, Math.round(hx + dir * Math.cos(a) * len), Math.round(fy - Math.abs(Math.sin(a)) * 5), fr, fr), 0.4));
+    out.push(
+      sub(
+        ca(
+          'base',
+          hx,
+          fy,
+          Math.round(hx + dir * Math.cos(a) * len),
+          Math.round(fy - Math.abs(Math.sin(a)) * 5),
+          fr,
+          fr,
+        ),
+        0.4,
+      ),
+    );
   }
   return out;
 }
 
 /** Costal grooves: short vertical skin folds along the flank. */
 const grooves = (x: number, y: number, n: number, step: number, h: number): Prim[] =>
-  Array.from({ length: n }, (_, i) => lw(`M${x + i * step} ${y - h / 2}Q${x + i * step + 3} ${y} ${x + i * step} ${y + h / 2}`, 0.6));
+  Array.from({ length: n }, (_, i) =>
+    lw(`M${x + i * step} ${y - h / 2}Q${x + i * step + 3} ${y} ${x + i * step} ${y + h / 2}`, 0.6),
+  );
 
 /** A dorsal crest fin: a wavy membrane over the back with fin rays. */
-const crest = (d: string, rays: string[], fill: S = 'base'): Prim[] => [pa(fill, d), ...rays.map((r) => lw(r, 0.6))];
+const crest = (d: string, rays: string[], fill: S = 'base'): Prim[] => [
+  pa(fill, d),
+  ...rays.map((r) => lw(r, 0.6)),
+];
 
 interface Newt {
   id: string;
@@ -100,7 +140,17 @@ function newt(n: Newt) {
       'body',
       'body',
       3,
-      { belly: { fill: 'second', depth: 0.32 }, marking: { kind: n.glow ? 'dapples' : 'spots', fill: 'extra', n: n.spots, size: 0.12, seed: n.spots, area: [0.1, 0, 0.85, 0.55] } },
+      {
+        belly: { fill: 'second', depth: 0.32 },
+        marking: {
+          kind: n.glow ? 'dapples' : 'spots',
+          fill: 'extra',
+          n: n.spots,
+          size: 0.12,
+          seed: n.spots,
+          area: [0.1, 0, 0.85, 0.55],
+        },
+      },
       el('base', bx, by, brx, bry, brot),
       ...grooves(gx, gy, gn, gs, gh),
     ),
@@ -147,13 +197,32 @@ const ignewt = newt({
   spot: [50, -96],
   core: 'second',
   mouth: 'M104 -56Q88 -40 60 -42',
-  eyes: [[70, -72], [94, -74]],
+  eyes: [
+    [70, -72],
+    [94, -74],
+  ],
   eye: 27,
-  tail: [pa('base', 'M-58 -50C-86 -66 -112 -64 -124 -46C-110 -30 -86 -24 -60 -28Z'), lw('M-70 -40Q-96 -44 -116 -46', 0.8)],
-  gillsF: fronds([[44, -100, 42, -144, 24, 4], [38, -98, 14, -140, 24, 4]]),
-  gillsN: fronds([[22, -90, -8, -134, 26, 6], [14, -80, -34, -104, 26, 4], [14, -68, -34, -64, 24, -4]]),
-  legsF: [...leg([4, -40], [-4, -26], [20, -14], 8, { gy: -6, n: 3 }), ...leg([-60, -38], [-46, -26], [-74, -14], 8, { gy: -6, n: 3, dir: -1 })],
-  legsN: [...leg([18, -32], [8, -18], [38, -8], 9.5), ...leg([-48, -30], [-30, -18], [-58, -8], 10, { dir: -1 })],
+  tail: [
+    pa('base', 'M-58 -50C-86 -66 -112 -64 -124 -46C-110 -30 -86 -24 -60 -28Z'),
+    lw('M-70 -40Q-96 -44 -116 -46', 0.8),
+  ],
+  gillsF: fronds([
+    [44, -100, 42, -144, 24, 4],
+    [38, -98, 14, -140, 24, 4],
+  ]),
+  gillsN: fronds([
+    [22, -90, -8, -134, 26, 6],
+    [14, -80, -34, -104, 26, 4],
+    [14, -68, -34, -64, 24, -4],
+  ]),
+  legsF: [
+    ...leg([4, -40], [-4, -26], [20, -14], 8, { gy: -6, n: 3 }),
+    ...leg([-60, -38], [-46, -26], [-74, -14], 8, { gy: -6, n: 3, dir: -1 }),
+  ],
+  legsN: [
+    ...leg([18, -32], [8, -18], [38, -8], 9.5),
+    ...leg([-48, -30], [-30, -18], [-58, -8], 10, { dir: -1 }),
+  ],
   grooves: [-50, -38, 3, 16, 16],
   spots: 3,
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
@@ -171,14 +240,37 @@ const ignisage = newt({
   spot: [66, -110],
   core: 'second',
   mouth: 'M112 -82Q98 -66 72 -66',
-  eyes: [[84, -94], [104, -98]],
+  eyes: [
+    [84, -94],
+    [104, -98],
+  ],
   eye: 22,
-  crest: crest('M-96 -60C-82 -88 -60 -74 -46 -90C-30 -102 -14 -80 2 -94C16 -104 26 -86 40 -86L30 -62L-90 -52Z', ['M-62 -68L-58 -82', 'M-30 -74L-26 -92', 'M2 -76L4 -90']),
-  tail: [pa('base', 'M-62 -68C-96 -90 -122 -84 -128 -58C-124 -36 -118 -22 -104 -10C-100 -26 -84 -40 -60 -36Z'), lw('M-74 -52Q-108 -58 -114 -30', 0.8)],
-  gillsF: fronds([[58, -106, 62, -162, 26, 4], [52, -104, 32, -158, 26, 4], [48, -100, 12, -146, 24, 4]]),
-  gillsN: fronds([[44, -100, 24, -162, 24, 8], [38, -92, -22, -136, 24, 6], [36, -80, -36, -90, 24, 2]]),
-  legsF: [...leg([12, -54], [0, -36], [28, -14], 9, { gy: -6, n: 2 }), ...leg([-62, -52], [-44, -36], [-80, -14], 9, { gy: -6, n: 2, dir: -1 })],
-  legsN: [...leg([28, -46], [16, -26], [50, -8], 10.5), ...leg([-50, -44], [-28, -26], [-64, -8], 11, { dir: -1 })],
+  crest: crest(
+    'M-96 -60C-82 -88 -60 -74 -46 -90C-30 -102 -14 -80 2 -94C16 -104 26 -86 40 -86L30 -62L-90 -52Z',
+    ['M-62 -68L-58 -82', 'M-30 -74L-26 -92', 'M2 -76L4 -90'],
+  ),
+  tail: [
+    pa('base', 'M-62 -68C-96 -90 -122 -84 -128 -58C-124 -36 -118 -22 -104 -10C-100 -26 -84 -40 -60 -36Z'),
+    lw('M-74 -52Q-108 -58 -114 -30', 0.8),
+  ],
+  gillsF: fronds([
+    [58, -106, 62, -162, 26, 4],
+    [52, -104, 32, -158, 26, 4],
+    [48, -100, 12, -146, 24, 4],
+  ]),
+  gillsN: fronds([
+    [44, -100, 24, -162, 24, 8],
+    [38, -92, -22, -136, 24, 6],
+    [36, -80, -36, -90, 24, 2],
+  ]),
+  legsF: [
+    ...leg([12, -54], [0, -36], [28, -14], 9, { gy: -6, n: 2 }),
+    ...leg([-62, -52], [-44, -36], [-80, -14], 9, { gy: -6, n: 2, dir: -1 }),
+  ],
+  legsN: [
+    ...leg([28, -46], [16, -26], [50, -8], 10.5),
+    ...leg([-50, -44], [-28, -26], [-64, -8], 11, { dir: -1 }),
+  ],
   grooves: [-52, -46, 4, 18, 18],
   spots: 5,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
@@ -197,17 +289,45 @@ const ignoracle = newt({
   spot: [80, -120],
   core: 'accent',
   mouth: 'M124 -94Q110 -78 86 -78',
-  eyes: [[98, -104], [116, -108]],
+  eyes: [
+    [98, -104],
+    [116, -108],
+  ],
   eye: 25,
   crest: crest(
     'M40 -78C30 -94 18 -82 6 -92C-8 -102 -20 -84 -36 -94C-50 -102 -62 -84 -78 -90C-92 -96 -104 -78 -118 -80C-130 -82 -140 -68 -154 -70C-160 -70 -166 -66 -170 -62L-150 -50L-100 -60L-20 -70Z',
     ['M-14 -78L-12 -90', 'M-62 -76L-60 -88', 'M-112 -68L-112 -80'],
   ),
-  tail: [pa('base', tube([[-96, -46, 22], [-126, -40, 16], [-154, -38, 12], [-172, -50, 9]])), lw('M-104 -38Q-136 -32 -160 -40', 0.8)],
-  gillsF: fronds([[76, -116, 100, -200, 24, -6], [68, -114, 62, -212, 24, 4]]),
-  gillsN: fronds([[60, -110, 30, -204, 26, 8], [54, -102, -14, -180, 26, 6], [52, -92, -44, -140, 24, 4], [54, -80, -48, -92, 24, 0]]),
-  legsF: [...leg([14, -54], [2, -34], [30, -14], 12, { gy: -6, n: 2, fr: 7 }), ...leg([-96, -52], [-76, -36], [-110, -14], 12, { gy: -6, n: 2, dir: -1, fr: 7 })],
-  legsN: [...leg([30, -44], [18, -24], [54, -12], 14, { fr: 7 }), ...leg([-80, -42], [-56, -24], [-92, -12], 15, { dir: -1, fr: 7 })],
+  tail: [
+    pa(
+      'base',
+      tube([
+        [-96, -46, 22],
+        [-126, -40, 16],
+        [-154, -38, 12],
+        [-172, -50, 9],
+      ]),
+    ),
+    lw('M-104 -38Q-136 -32 -160 -40', 0.8),
+  ],
+  gillsF: fronds([
+    [76, -116, 100, -200, 24, -6],
+    [68, -114, 62, -212, 24, 4],
+  ]),
+  gillsN: fronds([
+    [60, -110, 30, -204, 26, 8],
+    [54, -102, -14, -180, 26, 6],
+    [52, -92, -44, -140, 24, 4],
+    [54, -80, -48, -92, 24, 0],
+  ]),
+  legsF: [
+    ...leg([14, -54], [2, -34], [30, -14], 12, { gy: -6, n: 2, fr: 7 }),
+    ...leg([-96, -52], [-76, -36], [-110, -14], 12, { gy: -6, n: 2, dir: -1, fr: 7 }),
+  ],
+  legsN: [
+    ...leg([30, -44], [18, -24], [54, -12], 14, { fr: 7 }),
+    ...leg([-80, -42], [-56, -24], [-92, -12], 15, { dir: -1, fr: 7 }),
+  ],
   grooves: [-70, -44, 3, 26, 22],
   spots: 6,
   anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
@@ -229,7 +349,10 @@ const ignilorn = newt({
   spot: [76, -150],
   core: 'second',
   mouth: 'M122 -120Q108 -104 84 -106',
-  eyes: [[96, -132], [116, -136]],
+  eyes: [
+    [96, -132],
+    [116, -136],
+  ],
   eye: 24,
   glow: true,
   tail: [
@@ -244,9 +367,30 @@ const ignilorn = newt({
     ),
     ...fronds([[-60, -80, -112, -56, 20, 2]], 'extra', 'second'),
   ],
-  crest: crest('M-56 -98C-44 -122 -26 -104 -12 -120C2 -132 16 -114 30 -118L26 -96L-50 -84Z', ['M-36 -104L-32 -116', 'M0 -110L4 -124'], 'extra'),
-  gillsF: fronds([[64, -142, 4, -194, 20, -12], [60, -138, -30, -168, 20, -10]], 'extra', 'second'),
-  gillsN: fronds([[50, -136, -30, -180, 20, -14], [46, -126, -60, -140, 20, -12], [46, -114, -44, -100, 20, -10]], 'accent', 'second'),
+  crest: crest(
+    'M-56 -98C-44 -122 -26 -104 -12 -120C2 -132 16 -114 30 -118L26 -96L-50 -84Z',
+    ['M-36 -104L-32 -116', 'M0 -110L4 -124'],
+    'extra',
+  ),
+  gillsF: fronds(
+    [
+      [64, -142, 4, -194, 20, -12],
+      [60, -138, -30, -168, 20, -10],
+    ],
+    'extra',
+    'second',
+  ),
+  gillsN: [
+    ...fronds(
+      [
+        [50, -136, -30, -180, 20, -14],
+        [46, -126, -60, -140, 20, -12],
+      ],
+      'accent',
+      'second',
+    ),
+    ...fronds([[46, -114, -44, -100, 20, -10]], 'extra', 'second'),
+  ],
   legsF: leg([18, -92], [8, -70], [32, -50], 9, { gy: -44, n: 3, fr: 6 }),
   legsN: leg([32, -84], [20, -62], [52, -40], 10.5, { gy: -34, fr: 6 }),
   grooves: [-46, -84, 3, 20, 20],
