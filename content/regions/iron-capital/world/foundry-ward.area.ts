@@ -1,5 +1,5 @@
 /**
- * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, and the region gate. The fire endurance hall stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward. The gate's link is a stand-in until the hub gets a Foundry arch (see NOTES.md).
+ * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, and the region gate. The metal hall stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward. The gate's link is a stand-in until the hub gets a Foundry arch (see NOTES.md).
  */
 import { defineArea } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
@@ -20,7 +20,7 @@ export const AREA = defineArea({
     '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
     '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
     '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#...................___.......BBBBBDBBBB...#',
+    '#...kk.kk...........___.......BBBBBDBBBB...#',
     '#...................___....................#',
     '#...................___...iii..............#',
     '#.......ii..........___...iii.......ii.....#',
@@ -37,10 +37,10 @@ export const AREA = defineArea({
     '#..BBBBBBBBBB.......___.BBBBB.BBBBBBBBBB...#',
     '#..BBBBBBBBBB.......___.BBBBB.BBBBBBBBBB...#',
     '#..BBBBBBBBBB.......___.BBBBB.BBBBBBBBBB...#',
-    '#...................___.BBuBB..............#',
-    '#...................___....................#',
-    '#...................___.......iiiiii.......#',
-    '#...................___....................#',
+    '#...................___.BBuBB............C.#',
+    '#..BBBBB..BBBBB.....___................OO..#',
+    '#..BBBBB..BBBBB.....___.......iiiiii...OO..#',
+    '#..BBBBB..BBBBB.....___....................#',
     '##################_______###################',
   ],
   overhead: [
@@ -70,8 +70,8 @@ export const AREA = defineArea({
     '   rrrrrrrrrr           rrrrr rrrrrrrrrr    ',
     '                        rrrrr               ',
     '                                            ',
-    '                                            ',
-    '                                            ',
+    '   rrrrr  rrrrr                             ',
+    '   rrrrr  rrrrr                             ',
     '                                            ',
     '                                            ',
   ],
@@ -109,9 +109,24 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Foundry Ward.' },
-    { kind: 'sign', id: 'hall-sign', x: 33, y: 9, text: 'Foundry Hall: fire endurance.' },
+    { kind: 'sign', id: 'hall-sign', x: 33, y: 9, text: 'Foundry Hall: metal.' },
     { kind: 'sign', id: 'metro-sign', x: 24, y: 26, text: 'Metro: Foundry stop.' },
     { kind: 'npc', id: 'gate-warden', x: 3, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'foundry-shop-clerk', x: 6, y: 8, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 10, y: 8, text: 'Shop: orbs, salves and charms.' },
+    { kind: 'npc', id: 'foundry-healer', x: 14, y: 8, facing: 'down' },
+    { kind: 'sign', id: 'clinic-sign', x: 16, y: 8, text: 'Forge clinic: the healer is in.' },
+    {
+      kind: 'sign',
+      id: 'road-sign',
+      x: 23,
+      y: 2,
+      text: 'North: Smelter Road, the great smokestacks and Depot Row.',
+    },
+    { kind: 'sign', id: 'yard-sign', x: 37, y: 25, text: 'Ore yard. Mind the steam vents.' },
+    { kind: 'npc', id: 'foundry-stoker', x: 12, y: 2, facing: 'down' },
+    { kind: 'npc', id: 'foundry-kid', x: 16, y: 17, facing: 'right' },
+    { kind: 'npc', id: 'foundry-welder', x: 38, y: 26, facing: 'left' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });
