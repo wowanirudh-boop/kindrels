@@ -14,7 +14,15 @@
  */
 import type { FormArt, PaletteSlot } from '../../src/contracts/art';
 import type { FormId } from '../../src/contracts/ids';
-import { artBounds, deltaE, hexToLab, labToHex, slotShares } from '../../src/engine/art-render';
+import {
+  artBounds,
+  count,
+  deltaE,
+  hexToLab,
+  labToHex,
+  silhouetteMask,
+  slotShares,
+} from '../../src/engine/art-render';
 
 export interface FinalFeatures {
   /** ΔE between the base slots. */
@@ -24,9 +32,59 @@ export interface FinalFeatures {
   bones: number;
   parts: number;
   plan: number;
+  /** Limb bones (legs, arms, wings) that carry pieces, on stage 1 and on the final. */
+  limbsA: number;
+  limbsB: number;
+  /** Posture class from the art bounds: 'upright' (taller than wide), 'long' or 'level'. */
+  postureA: Posture;
+  postureB: Posture;
 }
 
-export interface FinalPair extends FinalFeatures {
+/** Chain-level body-plan features: every later stage against stage 1. */
+export interface ChainPlan {
+  /** Lowest share of stage 1's limb area that any later stage keeps (9 when stage 1 shows < 5% limbs). */
+  limbKeep: number;
+  /** Largest change in limb-bone count from stage 1 at any later stage. */
+  limbDelta: number;
+}
+
+export type Posture = 'upright' | 'level' | 'long';
+
+const LIMB_BONES = new Set(['legFN', 'legFF', 'legBN', 'legBF', 'armN', 'armF', 'wingN', 'wingF']);
+
+export function limbCount(a: FormArt): number {
+  return new Set(a.pieces.map((p) => p.bone as string).filter((b) => LIMB_BONES.has(b))).size;
+}
+
+/** Share of the 64 px silhouette that only limb pieces cover. */
+export function limbShare(a: FormArt): number {
+  const all = count(silhouetteMask(a, 64));
+  const limbIds = new Set(a.pieces.filter((p) => LIMB_BONES.has(p.bone as string)).map((p) => p.id));
+  const rest = count(silhouetteMask(a, 64, false, (id) => limbIds.has(id)));
+  return (all - rest) / Math.max(1, all);
+}
+
+export function chainPlan(chain: readonly FormArt[]): ChainPlan {
+  const [first, ...later] = chain;
+  if (!first) return { limbKeep: 9, limbDelta: 0 };
+  const s0 = limbShare(first);
+  const l0 = limbCount(first);
+  let limbKeep = 9;
+  let limbDelta = 0;
+  for (const a of later) {
+    if (s0 >= 0.05) limbKeep = Math.min(limbKeep, limbShare(a) / s0);
+    limbDelta = Math.max(limbDelta, Math.abs(limbCount(a) - l0));
+  }
+  return { limbKeep, limbDelta };
+}
+
+export function postureClass(a: FormArt): Posture {
+  const b = artBounds(a);
+  const r = (b.maxX - b.minX) / Math.max(1e-6, b.maxY - b.minY);
+  return r < 0.8 ? 'upright' : r > 1.6 ? 'long' : 'level';
+}
+
+export interface FinalPair extends FinalFeatures, ChainPlan {
   first: FormId;
   final: FormId;
   /** A branch final whose primary type differs from stage 1 (reported; it does not exempt). */
@@ -42,12 +100,15 @@ export interface StageInfo {
 }
 
 /**
- * Threshold on the base-slot ΔE between stage 1 and the final, calibrated on B1's line breaks
- * (planning/decisions/T23c-stages.md). The dominant-fill, mean-colour and topology features are
- * reported but do not flag: they did not separate the breaks from intended changes (a grub that
- * becomes a beetle changes most of its bones).
+ * Thresholds, calibrated on B1's line breaks (planning/decisions/T23c-stages.md):
+ * - hue: base-slot ΔE between stage 1 and the final of 19 or more;
+ * - body plan: a later stage keeps under 35% of stage 1's limb area (legs vanish into a mound or a
+ *   fish body), or its limb-bone count changes by 3 or more.
+ * The dominant-fill, mean-colour, bone-set and posture-class features are reported but do not flag:
+ * they did not separate the breaks from intended changes (a grub that becomes a beetle changes most
+ * of its bones; a final that rears changes its posture class by design).
  */
-export const FINAL_LINT = { maxBase: 19 };
+export const FINAL_LINT = { maxBase: 19, minLimbKeep: 0.35, maxLimbDelta: 3 };
 
 function colours(a: FormArt): { dom: string; mean: string } {
   const b = artBounds(a);
@@ -84,11 +145,16 @@ export function finalFeatures(first: FormArt, final: FormArt): FinalFeatures {
     bones: jaccard(new Set(first.pieces.map((p) => p.bone)), new Set(final.pieces.map((p) => p.bone))),
     parts: jaccard(new Set(first.pieces.map((p) => p.id)), new Set(final.pieces.map((p) => p.id))),
     plan: first.plan === final.plan ? 0 : 1,
+    limbsA: limbCount(first),
+    limbsB: limbCount(final),
+    postureA: postureClass(first),
+    postureB: postureClass(final),
   };
 }
 
-export function isBroken(f: FinalFeatures, t = FINAL_LINT): boolean {
-  return f.base >= t.maxBase || f.plan > 0;
+export function isBroken(f: FinalFeatures, c?: ChainPlan, t = FINAL_LINT): boolean {
+  const planBreak = !!c && (c.limbKeep < t.minLimbKeep || c.limbDelta >= t.maxLimbDelta);
+  return f.base >= t.maxBase || f.plan > 0 || planBreak;
 }
 
 /**
@@ -113,8 +179,9 @@ export function finalPairs(
     const b = byId.get(chain[chain.length - 1] as FormId);
     if (!a || !b) continue;
     const f = finalFeatures(a, b);
+    const c = chainPlan(chain.map((id) => byId.get(id)).filter((x): x is FormArt => !!x));
     const typedBranch = branchOf(chain) && info.get(a.formId)?.types[0] !== info.get(b.formId)?.types[0];
-    out.push({ first: a.formId, final: b.formId, ...f, typedBranch, broken: isBroken(f) });
+    out.push({ first: a.formId, final: b.formId, ...f, typedBranch, ...c, broken: isBroken(f, c) });
   }
   return out;
 }

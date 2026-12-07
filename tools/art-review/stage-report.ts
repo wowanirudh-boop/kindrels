@@ -69,7 +69,7 @@ export function stageSheet(list: string): string {
 /** One row per evolution chain: stage 1 against the final, with the final-consistency features. */
 export function finalTsv(): string {
   const rows = [
-    'family\tfirst\tfinal\tbaseA\tbaseB\tbase\tdom\tmean\tbones\tparts\tplan\ttypedBranch\tbroken',
+    'family\tfirst\tfinal\tbaseA\tbaseB\tbase\tdom\tmean\tbones\tparts\tplan\tlimbsA\tlimbsB\tpostureA\tpostureB\tlimbKeep\tlimbDelta\ttypedBranch\tbroken',
   ];
   for (const f of families()) {
     if (f.arts.length < 2) continue;
@@ -87,6 +87,12 @@ export function finalTsv(): string {
           p.bones.toFixed(2),
           p.parts.toFixed(2),
           p.plan,
+          p.limbsA,
+          p.limbsB,
+          p.postureA,
+          p.postureB,
+          p.limbKeep.toFixed(2),
+          p.limbDelta,
           p.typedBranch ? 'branch' : '',
           p.broken ? 'broken' : '',
         ].join('\t'),
