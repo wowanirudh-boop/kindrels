@@ -32,8 +32,9 @@ export interface CatalogRules {
   typeCapShare: number;
   /** Regions a type leans towards (soft preference). */
   leans: Partial<Record<TypeId, readonly RegionId[]>>;
-  /** Stage mix targets (shares of all forms) and tolerance (absolute share). */
-  stageMix: Readonly<Record<StageRole, number>>;
+  /** A lean pulls a type up to this share of a leaning region's catalog, no further. */
+  leanMaxShare: number;
+  /** Stage mix tolerance (absolute share) around `stageTargets`. */
   stageMixTolerance: number;
   /** Primary-type targets may bend by this share when families force it (§3.5: ±15%); the solver hits them exactly. */
   typeTargetBend: number;
@@ -95,7 +96,7 @@ export function catalogRules(legendaryCount = LEGENDARY_COUNT): CatalogRules {
     typeFloor: { forms: 6, families: 2, astraForms: 4 },
     typeCapShare: 0.14,
     leans: { astra: ['starwell', 'sky-shelf', 'first-wilds'], ice: ['terrace', 'fjord'] },
-    stageMix: STAGE_MIX,
+    leanMaxShare: 0.09,
     stageMixTolerance: 0.03,
     typeTargetBend: 0.15,
   };
@@ -104,7 +105,13 @@ export function catalogRules(legendaryCount = LEGENDARY_COUNT): CatalogRules {
 /** Exclusive singles per region: what is left of the 60 exclusive forms. */
 export function exclusiveSingles(r: CatalogRules): number {
   const legends = r.legendaryCount / r.regions.length;
-  return r.exclusivePerRegion - legends - 3 * r.exclusive.three - 2 * r.exclusive.two - r.exclusive.regionalBranches;
+  return (
+    r.exclusivePerRegion -
+    legends -
+    3 * r.exclusive.three -
+    2 * r.exclusive.two -
+    r.exclusive.regionalBranches
+  );
 }
 
 /** Short slot-id prefixes per region. */
@@ -118,3 +125,41 @@ export const REGION_SLOT: Readonly<Record<RegionId, string>> = {
   'iron-capital': 'ic',
   'first-wilds': 'fw',
 };
+
+/**
+ * Stage-mix targets implied by the structure: over all forms, and per region (exclusive forms
+ * plus the shared entries at the shared pool's mix). With 40 legendaries the overall shares are
+ * §3.5's exactly.
+ */
+export function stageTargets(r: CatalogRules): {
+  overall: Record<StageRole, number>;
+  region: Record<StageRole, number>;
+} {
+  const R = r.regions.length;
+  const legends = r.legendaryCount / R;
+  const ex: Record<StageRole, number> = {
+    stage1: r.exclusive.three + r.exclusive.two,
+    middle: r.exclusive.three,
+    final: r.exclusive.three + r.exclusive.two + r.exclusive.regionalBranches,
+    single: exclusiveSingles(r),
+    legendary: legends,
+  };
+  const s = r.shared;
+  const sh: Record<StageRole, number> = {
+    stage1: s.multiBranch + s.three + s.two,
+    middle: s.three,
+    final: s.multiBranch * (s.multiBranchForms - 1) + s.three + s.two,
+    single: s.singles,
+    legendary: 0,
+  };
+  const shTotal = STAGE_ROLES.reduce((t, k) => t + sh[k], 0);
+  const total = R * r.exclusivePerRegion + shTotal;
+  const perRegion = r.exclusivePerRegion + r.sharedPerRegion;
+  const overall = {} as Record<StageRole, number>;
+  const region = {} as Record<StageRole, number>;
+  for (const k of STAGE_ROLES) {
+    overall[k] = (R * ex[k] + sh[k]) / total;
+    region[k] = (ex[k] + (r.sharedPerRegion * sh[k]) / shTotal) / perRegion;
+  }
+  return { overall, region };
+}

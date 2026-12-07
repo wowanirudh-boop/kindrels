@@ -5,8 +5,8 @@
 import Phaser from 'phaser';
 import type { ClipId } from '../../../../contracts/art';
 import type { FormId } from '../../../../contracts/ids';
-import { bakeryFor, ensureFormArt } from '../../bake/phaser';
 import { gameArtManifest } from '../../bake/library';
+import { bakeryFor, ensureFormArt } from '../../bake/phaser';
 import { createKindrelSprite, type PhaserKindrelSprite } from '../KindrelSprite';
 import { CLIP_MS } from '../pose';
 
@@ -59,7 +59,8 @@ function paintedBounds(x: number, y: number, w: number, h: number) {
       for (let j = 0; j < h; j++)
         for (let i = 0; i < w; i++) {
           const k = (j * w + i) * 4;
-          const diff = Math.abs((d[k] ?? 0) - br) + Math.abs((d[k + 1] ?? 0) - bg) + Math.abs((d[k + 2] ?? 0) - bb);
+          const diff =
+            Math.abs((d[k] ?? 0) - br) + Math.abs((d[k + 1] ?? 0) - bg) + Math.abs((d[k + 2] ?? 0) - bb);
           if (diff > 24) {
             top = Math.min(top, j);
             bottom = Math.max(bottom, j);
@@ -90,7 +91,11 @@ const api = {
   /** Plays every clip on one sprite and returns how long each promise took to resolve. */
   async clips(id: string) {
     clear();
-    const s = createKindrelSprite(scene(), id as FormId, { facing: -1, box: { w: 220, h: 170 }, format: 'singles' });
+    const s = createKindrelSprite(scene(), id as FormId, {
+      facing: -1,
+      box: { w: 220, h: 170 },
+      format: 'singles',
+    });
     sprites.push(s);
     s.setPosition(900, 330);
     await s.ready;
@@ -107,7 +112,11 @@ const api = {
   async foe(id: string) {
     clear();
     const box = { x: 800, y: 120, w: 220, h: 170 };
-    const s = createKindrelSprite(scene(), id as FormId, { facing: -1, box: { w: box.w, h: box.h }, format: 'singles' });
+    const s = createKindrelSprite(scene(), id as FormId, {
+      facing: -1,
+      box: { w: box.w, h: box.h },
+      format: 'singles',
+    });
     sprites.push(s);
     s.placeInBox(box.x, box.y);
     s.setIdle(false);
@@ -119,19 +128,24 @@ const api = {
   /** A line-up of forms in singles at the reference size, for a review screenshot. */
   async lineup(ids: string[], status = 'none') {
     clear();
-    let x = 70;
-    let y = 300;
+    let x = 20;
+    let y = 190;
     for (const id of ids) {
-      const s = createKindrelSprite(scene(), id as FormId, { facing: 1, box: { w: 120, h: 200 }, format: 'singles' });
+      const s = createKindrelSprite(scene(), id as FormId, {
+        facing: 1,
+        box: { w: 120, h: 200 },
+        format: 'singles',
+      });
       await s.ready;
       s.setStatusLook(status as never);
-      const w = (s.displayH * (gameArtManifest().forms.get(id as FormId)?.bbox[0] ?? 1)) / 200;
+      const bb = gameArtManifest().forms.get(id as FormId)?.bbox ?? [1, 1];
+      const w = (s.displayH * bb[0]) / bb[1];
       if (x + w > W - 20) {
-        x = 70;
-        y += 230;
+        x = 20;
+        y += 220;
       }
       s.setPosition(x + w / 2, y);
-      x += w + 24;
+      x += w + 8;
       sprites.push(s);
     }
     await frames(3);
@@ -139,7 +153,11 @@ const api = {
   /** Freezes one sprite at a fraction through a clip, for the clip strip. */
   async clipFrame(id: string, clip: ClipId, at: number, x: number, y: number, keep: boolean) {
     if (!keep) clear();
-    const s = createKindrelSprite(scene(), id as FormId, { facing: 1, box: { w: 150, h: 170 }, format: 'singles' });
+    const s = createKindrelSprite(scene(), id as FormId, {
+      facing: 1,
+      box: { w: 150, h: 170 },
+      format: 'singles',
+    });
     sprites.push(s);
     s.setPosition(x, y);
     s.setIdle(false);

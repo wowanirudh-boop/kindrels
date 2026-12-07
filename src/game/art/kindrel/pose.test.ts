@@ -30,9 +30,11 @@ describe('display sizes', () => {
     expect(displayHeightOf({ ...e, bbox: [220, 110], cls: 'l' }, 'menu')).toBeCloseTo(32);
   });
 
-  it('keeps the colossal height a named constant (196 px, taller than the 170 px foe box)', () => {
+  it('keeps the colossal height a named constant', () => {
     expect(COLOSSAL_DISPLAY_PX).toBe(SIZE_TABLE.colossal.displayPx);
-    expect(displayHeightOf({ bbox: [1, 1], scale: 1, cls: 'colossal' }, 'singles')).toBe(SIZE_TABLE.colossal.displayPx);
+    expect(displayHeightOf({ bbox: [1, 1], scale: 1, cls: 'colossal' }, 'singles')).toBe(
+      SIZE_TABLE.colossal.displayPx,
+    );
   });
 });
 

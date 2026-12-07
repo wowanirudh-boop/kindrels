@@ -30,7 +30,10 @@ const html = await buildProbe(out);
 const page0 = `/${relative(out, html).replaceAll('\\', '/')}`;
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css' };
 const server = createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(
+    /^(\.\.[/\\])+/,
+    '',
+  );
   try {
     const file = join(out, path);
     res.setHeader('content-type', TYPES[extname(file)] ?? 'application/octet-stream');
@@ -56,7 +59,9 @@ try {
   const forms = await page.evaluate(() => window.__kindrelCheck.forms());
 
   const rig = await page.evaluate((ids) => window.__kindrelCheck.bake(ids, 'rig'), forms);
-  console.log(`ensureFormArt(${forms.length} forms, rig): ${rig.ms.toFixed(1)} ms, ${rig.pages} atlas page(s)`);
+  console.log(
+    `ensureFormArt(${forms.length} forms, rig): ${rig.ms.toFixed(1)} ms, ${rig.pages} atlas page(s)`,
+  );
   if (rig.ms >= BAKE_BUDGET_MS) fail(`rig bake took ${rig.ms.toFixed(1)} ms (budget ${BAKE_BUDGET_MS} ms)`);
   for (const lod of ['icon', 'card']) {
     const r = await page.evaluate(([ids, l]) => window.__kindrelCheck.bake(ids, l), [forms, lod]);
@@ -66,7 +71,11 @@ try {
   for (const id of [XL_FORMS[0], forms[0]]) {
     const clips = await page.evaluate((f) => window.__kindrelCheck.clips(f), id);
     const worst = Object.entries(clips).sort((a, b) => b[1] - a[1])[0];
-    console.log(`clips on ${id}: ${Object.entries(clips).map(([c, ms]) => `${c} ${ms.toFixed(0)}`).join(', ')} ms`);
+    console.log(
+      `clips on ${id}: ${Object.entries(clips)
+        .map(([c, ms]) => `${c} ${ms.toFixed(0)}`)
+        .join(', ')} ms`,
+    );
     for (const [c, ms] of Object.entries(clips))
       if (ms > CLIP_BUDGET_MS) fail(`clip ${c} on ${id} resolved after ${ms.toFixed(0)} ms`);
     if (!worst) fail('no clips played');
@@ -75,8 +84,11 @@ try {
   for (const id of XL_FORMS) {
     const r = await page.evaluate((f) => window.__kindrelCheck.foe(f), id);
     const art = r.painted - 2 * OUTLINE_PX;
-    console.log(`xl foe ${id}: art ${art} px (expected ${r.expected.toFixed(1)}), painted ${r.painted} px with outline`);
-    if (Math.abs(art - XL_TARGET_PX) > XL_TOLERANCE_PX) fail(`xl foe ${id} is ${art} px tall, not ${XL_TARGET_PX} ± ${XL_TOLERANCE_PX}`);
+    console.log(
+      `xl foe ${id}: art ${art} px (expected ${r.expected.toFixed(1)}), painted ${r.painted} px with outline`,
+    );
+    if (Math.abs(art - XL_TARGET_PX) > XL_TOLERANCE_PX)
+      fail(`xl foe ${id} is ${art} px tall, not ${XL_TARGET_PX} ± ${XL_TOLERANCE_PX}`);
   }
   if (process.argv.includes('--shots')) {
     mkdirSync(SHOTS, { recursive: true });
@@ -89,7 +101,7 @@ try {
       for (const [j, u] of at.entries()) {
         await page.evaluate(
           ([f, c, uu, x, y, keep]) => window.__kindrelCheck.clipFrame(f, c, uu, x, y, keep),
-          ['shagling', clip, u, 160 + j * 300, 135 + i * 140, !first],
+          ['ledgehorn', clip, u, 170 + j * 300, 140 + i * 140, !first],
         );
         first = false;
       }
