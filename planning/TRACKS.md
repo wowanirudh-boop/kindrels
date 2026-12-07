@@ -47,13 +47,18 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | T21 Slice world: Tidewater | Done (PRs #31, #38): `?scene=slice` |
 | I2 Contract batch (non-battle) | Done (PR #33) |
 | T19 Championships, rivals, halls | Done (PRs #43, #53) |
-| T20 Team, Kindrel, shell screens | Running (`claude/T20`) |
+| T20 Team, Kindrel, shell screens | Done (PR #58) |
 | T12b Story bible and cast | Done (PR #44); owner chose to proceed without reading it |
 | T28 Economy | Done (PR #41) |
 | I3 Cleanup, CI sharding | Done (PRs #42, #53): e2e in 6 shards; `npm run build:e2e` before browser tests |
-| R1–R8 Region worlds | PRs #45–#52 from cloud sessions; a cloud regions integrator batches them (`claude/integ-regions`) |
-| I4 Playable slice loop | Running (cloud, `claude/I4`): real battles, catching, prizes, healing, save/continue, default entry; owner playtest build |
-| T22 Slice story | Running (cloud, `claude/T22`) |
+| R1–R8 Region worlds | Done (PR #62, batch of #45–#52) |
+| I4 Playable slice loop | Done (PR #59): owner playtest build |
+| T22 Slice story | Done (PR #56) |
+| D0 Family data kit | Done (PR #60) |
+| T23 Creature production P01–P16 | Art and data PRs #63–#78; creatures integrator batching (`claude/integ-creatures`) |
+| I5 Chapter 0 and first partner | Running (cloud, `claude/I5`) |
+| T26 Catalog, Map, Championship screens | Running (cloud, `claude/T26`) |
+| T27 Endgame | Running (cloud, `claude/T27`) |
 | T23a Pilot B | Running (cloud, `claude/T23a`): 20 families plus pilot A fixes; blind review after |
 
 **How tracks run (owner direction 2026-12-07: "as many as possible").** New tracks run as separate cloud sessions, one machine each; the integrator's machine only integrates. Domain integrator sessions pre-merge and review batches (regions first). The repository is public (owner, 2026-12-07), so CI minutes are not limited.
