@@ -1,4 +1,4 @@
-// Catalog slot: sh-3-35; forms: jadebud=sh-3-35-a, jadethorn=sh-3-35-b, jadeleaf=sh-3-35-c, jadewraith=sw-rb-06
+// Catalog slot: sh-3-35; forms: jadebud=sh-3-35-a, jadethorn=sh-3-35-b, jadefrond=sh-3-35-c, jadewraith=sw-rb-06
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -58,8 +58,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
-      formId: formId('jadeleaf'),
-      name: 'Jadeleaf',
+      formId: formId('jadefrond'),
+      name: 'Jadefrond',
       stage: 3,
       from: formId('jadethorn'),
       cls: 'l',
@@ -92,5 +92,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Jade + bud (a young leaf bud); jade + spine (its spined legs); jade + bloom (the wings fan open like a bloom); jade + wraith.',
   alternates: ['Moonleaf', 'Lanternhop'],
-  lore: 'Travellers in the Starwell dunes steer by Jadeleaf: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+  lore: 'Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
 };

@@ -1089,7 +1089,7 @@ Applied by the creatures integrator on 2026-12-07 with `npm run family:rename` (
 | Furlin | Furlcoil | B | family | first clear option |
 | Hailbrute | Hailbrawn | B | form of Hailcub | first clear option |
 | Impyre | Impcinder | B | form of Impkin | first clear option |
-| Jadebloom | Jadeleaf | B | form of Jadebud | INVENTED (N1 to screen): N1's options are flowers; the line is now a leaf katydid (T23c-franchise is redesigning it; name only) |
+| Jadebloom | Jadefrond | B | form of Jadebud | INVENTED: N1's options are flowers; the line is now a leaf katydid (T23c-franchise is redesigning it; name only). First applied as Jadeleaf; N1 rated that a borderline conflict, so the integrator chose N1's clear alternative Jadefrond. |
 | Jadespine | Jadethorn | B | form of Jadebud | first clear option; a thorn katydid |
 | Kragtusk | Kragtitan | B | family | first clear option |
 | Lithrune | Lithglyph | B | form of Lithgaze | first clear option |
@@ -1117,3 +1117,5 @@ Screened on 2026-12-07 against `claude/integ-names` at `13b4eea`, using the same
 | Jadeveil | clear | Only "Jade Veil" as a paint-colour name; no trademark record. |
 
 Also screened and not recommended: Jadevein (watch; close to Guild Wars 2's "Jadeite Vein" resource node).
+
+**Integrator decision (2026-12-07):** Jadeleaf → **Jadefrond**, the alternative that best fits a leaf-winged katydid, applied with `npm run family:rename -- jadeleaf jadefrond`. Thatchgeck and Ridgetusk stand.
