@@ -27,17 +27,6 @@ const metal = { surface: 'metal', role: 'hook' } as const;
 
 type XY = [number, number];
 
-/** A wiry body: a back line from rump to chest, then a spiky fringe back along the belly. */
-function wiry(back: string, x0: number, x1: number, y: number, n: number, drop: number): string {
-  const step = (x1 - x0) / n;
-  let d = `M${x0} ${y}${back}`;
-  for (let i = n - 1; i >= 0; i--) {
-    const x = x0 + i * step;
-    d += `L${x + step * 0.4} ${y + drop}L${x} ${y}`;
-  }
-  return `${d}Z`;
-}
-
 /** Steel-wool curl seams. */
 const curls = (pts: [number, number, number][]) =>
   pts.map(([x, y, r]) => lw(`M${x - r} ${y}Q${x} ${y - r} ${x + r} ${y}`, 0.6));
@@ -71,7 +60,8 @@ const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, haunch =
   limb({ hip, knee, ankle, thigh, shin, fill: 'base', haunch, toes: 3, claws: 'extra' });
 
 /** A spiky wire-hair chest fringe hanging from a chest edge. */
-const fringe = (base: XY, tip: XY, n: number, spread: number) => sub(tuft('base', base, tip, n, spread, false), 0.45);
+const fringe = (base: XY, tip: XY, n: number, spread: number) =>
+  sub(tuft('base', base, tip, n, spread, false), 0.45);
 
 /** Stage 1: a sitting pup, big head and big paws, rump on the ground, three bosses on a sloping back. */
 const scrapmutt = form({
@@ -108,7 +98,15 @@ const scrapmutt = form({
       lf('base', -78, -46, -104, -96, 20, -6),
       sub(tuft('base', [-98, -84], [-112, -108], 3, 14, false), 0.45),
     ),
-    px('spine', 'body', 3, metal, ...boss([-84, -76], 14), ...boss([-62, -106], 15), ...boss([-32, -128], 15)),
+    px(
+      'spine',
+      'body',
+      3,
+      metal,
+      ...boss([-84, -76], 14),
+      ...boss([-62, -106], 15),
+      ...boss([-32, -128], 15),
+    ),
     px(
       'body',
       'body',

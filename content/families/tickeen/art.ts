@@ -12,7 +12,6 @@ import {
   type PieceOpts,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
@@ -41,7 +40,15 @@ const wing = (root: XY, tip: XY, w: number) => {
   const mx = root[0] + (tip[0] - root[0]) * 0.42;
   const my = root[1] + (tip[1] - root[1]) * 0.42;
   return [
-    lf('base', root[0], root[1], root[0] + (tip[0] - root[0]) * 0.78, root[1] + (tip[1] - root[1]) * 0.78, w, -6),
+    lf(
+      'base',
+      root[0],
+      root[1],
+      root[0] + (tip[0] - root[0]) * 0.78,
+      root[1] + (tip[1] - root[1]) * 0.78,
+      w,
+      -6,
+    ),
     ...feathers('accent', [mx, my], a - 8, a + 8, 3, len * 0.62, w * 0.46),
     mk(el('second', root[0] - 2, root[1] + w * 0.15, w * 0.62, w * 0.42, a)),
   ];
@@ -167,14 +174,7 @@ const ticksentry = form({
       sub(lf('second', -4, -122, -50, -84, 16, -4), 0.45),
       mk(el('second', 20, -164, 32, 18, -48)),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      plume,
-      ci('base', 52, -210, 36),
-      lw('M82 -202Q74 -192 62 -192', 0.7),
-    ),
+    px('head', 'head', 5, plume, ci('base', 52, -210, 36), lw('M82 -202Q74 -192 62 -192', 0.7)),
     px(
       'beak',
       'jaw',

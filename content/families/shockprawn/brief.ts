@@ -4,33 +4,35 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('shockprawn'),
-  version: 1,
+  version: 2,
   concept:
-    "A dock mantis shrimp that rears up on its tail and walking legs and keeps its raptorial clubs folded like a boxer's guard; each strike lands so fast it sparks, and Smashprawn, a heavyweight, can crack a mooring chain.",
+    'A fighting fish of the Iron Capital foundry channels: a red betta that flares a dark gill beard and fins rimmed with yellow zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
   inspiration: [
-    'mantis shrimps: stalked eyes, antennal scales, a segmented body, a tail fan and folded raptorial clubs that strike fast enough to make light',
-    'boxers holding a guard, and arc sparks off dockside welding',
+    'the betta (Siamese fighting fish): an upturned jutting jaw, a dark gill membrane it flares to threaten, and short fins on wild fighters but a huge half-moon tail on display males',
+    'a boxer squaring up, and arc sparks off dockside welding',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
-  habitats: ['harbour dock pilings on the port coast', 'the warm outflow channels below the foundries'],
-  plan: 'crustacean',
-  motion: 'bouncing breathe idle with the clubs in guard; strike attack (a lightning-fast club punch)',
+  habitats: [
+    'the warm, still outflow channels below the foundries',
+    'rain barrels, cisterns and canal lock pools of the capital',
+  ],
+  plan: 'swimmer',
+  motion: 'swims in place with its fins half raised; lunge attack (a darting ram with the beard flared)',
   typeLogic:
-    'Fighting: two big folded fists held in a guard, a reared boxer stance. Electric: yellow zigzag ridges on the clubs and antennal scales, and a spark where each club strikes.',
-  palette: { base: '#E07A3A', second: '#2E8C8A', accent: '#FFE14A', extra: '#FBEBD0' },
+    'Fighting: it is a fighting fish that flares and squares up to any rival, with a jutting underbite and a beard raised like a guard. Electric: its fins are rimmed with yellow zigzags and spangled electric cyan, and they crackle when it flares.',
+  palette: { base: '#B8323F', second: '#3FC4E0', accent: '#FFE14A', extra: '#3A1830' },
   typeCueSlot: 'base',
   shapeCues: {
-    fighting: 'huge rounded club fists with the dactyl curled round them like fingers, held up in a guard',
-    electric:
-      'yellow zigzag ridges on the clubs and antennal scales, a four-point spark at the striking face',
+    fighting: 'a jutting underbite jaw and a flared dark gill beard raised behind the head like a guard',
+    electric: 'yellow zigzag rims on the tail fan and the gill beard, and electric-cyan spangles on the fins',
   },
-  hook: 'folded raptorial club fists with yellow zigzag ridges that spark on impact',
+  hook: 'a dark gill beard flared behind the jutting jaw, rimmed with a yellow zigzag',
   anchors: [
-    'big teal compound eyes on stalks',
-    'teal antennal scales with zigzag edges',
-    'a segmented orange body ending in a teal tail fan',
+    'a fighting-red body with electric-cyan spangles',
+    'a red tail fan rimmed with a yellow zigzag',
+    'an upturned jutting jaw and a cyan pectoral fin',
   ],
-  eyes: 'compound, large, on short stalks above the head, with teal irises; no brows',
+  eyes: 'keen at stage 1, stern at stage 2; two, near the snout; no brows',
   stages: [
     {
       formId: formId('shockprawn'),
@@ -39,8 +41,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting', 'electric'],
-      change: 'base: a reared mantis shrimp with its clubs folded in a guard, one spark at the near club',
-      anatomy: ['claws', 'legs', 'shell', 'tail'],
+      change: 'base: a short-finned, level fighter with a round tail fan, the gill beard just flaring',
+      anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
     {
       formId: formId('smashprawn'),
@@ -51,15 +53,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'electric'],
       change:
-        'stands near upright as a heavyweight with huge club fists; a row of armour spines with a zigzag yellow stripe runs down its back',
-      anatomy: ['claws', 'legs', 'shell', 'tail'],
+        'full display: the tail opens into a half-moon fan, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and long ventral streamers hang below',
+      anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: no other crustacean yet. Avoided a lobster with pincers (no pincers: the clubs are blunt fists) and a crab outline (the body is a long segmented prawn body reared up).',
-    "Archetypes avoided: a shrimp wearing boxing gloves (the fists are the animal's own clubs, with the dactyl curled round them); a lightning-bolt sticker (the zigzags are ridges on anatomy).",
+    'Roster: Cablefry and Ohmbarb (electric catfish) and Galafin (a star pupfish) are the nearest fish; this line has no barbels, a jutting underbite, a dark flared beard and red-and-cyan colouring.',
+    'Archetypes avoided: a plain red carp that only splashes; a fish wearing boxing gloves (the fight is in the flared beard and fins, which are anatomy); a lightning-bolt sticker (the zigzags are fin and beard rims).',
   ],
-  nameNotes: 'Shock + prawn; smash + prawn. The shared "-prawn" ties the pair.',
-  alternates: ['Jabprawn', 'Arcshrimp'],
-  lore: 'Dock crews hear a Shockprawn before they see it: a crack like a snapped cable and a flash under the pilings.',
+  nameNotes:
+    'Version 2 changes the concept from a mantis shrimp to a fighting fish, so "-prawn" no longer fits. Proposed renames (letter s, ids kept): Shockfin (shock + fin) and Shockveil (shock + veil, the veil tail); the shared "Shock-" ties the pair. Display names stay until the integrator approves.',
+  alternates: ['Squarefin', 'Sizzlefin'],
+  lore: 'Foundry hands keep a Shockprawn in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
 };

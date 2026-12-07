@@ -523,13 +523,7 @@ const exogust = form({
         [-96, -36, 7],
       ]),
     ),
-    px(
-      'wingN',
-      'wingN',
-      4,
-      { surface: 'glossy' },
-      ...kite('second', [-14, -140], [-128, -224], 54, 14, 3),
-    ),
+    px('wingN', 'wingN', 4, { surface: 'glossy' }, ...kite('second', [-14, -140], [-128, -224], 54, 14, 3)),
     pc('armF', 'armF', 5, ...raptor([14, -158], [36, -140], [62, -150], 9, 17)),
     pc(
       'body',

@@ -3,7 +3,6 @@ import {
   claws,
   el,
   form,
-  lf,
   limb,
   lw,
   mk,
@@ -15,7 +14,6 @@ import {
   provenance,
   px,
   sub,
-  tube,
 } from '../../art/plans/kit';
 
 const family = 'tuskpup';
@@ -77,7 +75,7 @@ const ear = (x: number, y: number, s: number): Prim[] => [
 ];
 
 /** The flat, scaly paddle tail: a dark rounded blade with a crosshatch of scale seams. */
-const paddle = (c: XY, len: number, w: number, rot: number): Prim[] => {
+const paddle = (c: XY, len: number, w: number, rot: number, fill: 'extra' | 'accent' = 'extra'): Prim[] => {
   const a = (rot * Math.PI) / 180;
   const ux = Math.cos(a);
   const uy = Math.sin(a);
@@ -85,11 +83,7 @@ const paddle = (c: XY, len: number, w: number, rot: number): Prim[] => {
   const seams: Prim[] = [];
   for (const u of [-0.5, -0.12, 0.26])
     seams.push(lw(`M${at(len * u, -w * 0.85)}L${at(len * u + w * 0.6, w * 0.85)}`, 0.6));
-  return [
-    el('extra', c[0], c[1], len, w, rot),
-    ...seams,
-    lw(`M${at(-len * 0.8, 0)}L${at(len * 0.55, 0)}`, 0.6),
-  ];
+  return [el(fill, c[0], c[1], len, w, rot), ...seams, lw(`M${at(-len * 0.8, 0)}L${at(len * 0.55, 0)}`, 0.6)];
 };
 
 /** A big webbed hind foot: a fan of long toes with web seams and small dark claws. */
@@ -182,7 +176,7 @@ const boulder = (x: number, y: number, z: number): Prim[] => {
   const [bx, by] = pt(3);
   const [cx, cy] = pt(5);
   return [
-    po('base', ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => pt(i))),
+    po('second', ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => pt(i))),
     lw(`M${ax} ${ay}L${r(x + z * 0.1)} ${r(y)}L${bx} ${by}`, 0.8),
     lw(`M${r(x + z * 0.1)} ${r(y)}L${cx} ${cy}`, 0.7),
   ];
@@ -339,7 +333,7 @@ const tuskfloe = form({
   palette: floe,
   surface: 'glossy',
   pieces: [
-    pc('tail', 'tail1', 1, ...paddle([-92, -120], 46, 14, -78)),
+    pc('tail', 'tail1', 1, ...paddle([-92, -120], 46, 14, -78, 'accent')),
     pc('legsF', 'legFF', 1, ...foreLeg([36, -30], [48, -18], [56, -12], 13)),
     pc(
       'ice',
