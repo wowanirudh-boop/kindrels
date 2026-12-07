@@ -167,7 +167,7 @@ const bobspin = beetle({
     [94, 56, 34],
     [112, 54, 0],
   ],
-  water: ripples(-8, -22, 92, 21, 1),
+  water: ripples(-8, -18, 80, 17, 1),
   hook: 'a glossy oval whirligig seen from above in its ripple rings, wing-case seam and split eyes',
 });
 
@@ -176,7 +176,7 @@ const bobspin = beetle({
  * a splash behind it and a silver air bubble held under the tips of its wing cases.
  */
 const splash: Prim[] = [
-  ...ripples(-16, -18, 80, 16, 1),
+  ...ripples(-14, -15, 66, 13, 1),
   sub(lf('accent', -56, -30, -92, -76, 15, -4), 0.45),
   sub(lf('accent', -36, -30, -46, -94, 16, 3), 0.45),
   sub(lf('accent', -72, -24, -108, -46, 14, -3), 0.45),

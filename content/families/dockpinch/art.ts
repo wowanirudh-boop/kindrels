@@ -238,7 +238,7 @@ const dockrivet = form({
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a hull-plated fiddler crab with rivet rows and bolt heads, waving one giant pale claw held high',
-  k: 0.95,
+  k: 0.94,
   dx: -4,
   batch: 'T23d',
 });
