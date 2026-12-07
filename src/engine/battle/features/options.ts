@@ -1,0 +1,36 @@
+/**
+ * What a battle needs beyond the contract's `BattleData` to resolve items, capture and
+ * scouting. The game layer (launcher) fills it; tests pass fixtures.
+ *
+ * Contract proposal: `items` belongs in `BattleData` next to moves, combos and Calls.
+ */
+import type { BattleKindrel, ScoutKnowledge, SideId } from '../../../contracts/battle';
+import type { ItemId } from '../../../contracts/ids';
+import type { ItemDef } from '../../../contracts/item';
+import type { CaptureFactors } from '../../progression/capture/odds';
+
+/** The capture factors that do not change during the battle (§22; progression's odds). */
+export type CaptureStaticFactors = Pick<
+  CaptureFactors,
+  'resistance' | 'orbQuality' | 'orbSpecialtyFits' | 'classBonus' | 'trainerCapability' | 'knowledge'
+>;
+
+export interface CaptureContext {
+  /** The capturing side. */
+  side: SideId;
+  orbId: ItemId;
+  /** The wild Kindrel's battle copy, as it is now. */
+  target: BattleKindrel;
+}
+
+/** The static capture factors for one throw, or null when this orb cannot be used on it. */
+export type CaptureResolver = (ctx: CaptureContext) => CaptureStaticFactors | null;
+
+export interface BattleFeatureOptions {
+  /** The item catalog (healing items and orbs). Without it no item can be used. */
+  items?: ReadonlyMap<ItemId, ItemDef>;
+  /** Capture factors; without it no capture is legal. */
+  capture?: CaptureResolver;
+  /** Scouting knowledge per side, from earlier encounters (trainers-competition's). */
+  knowledge?: readonly [ScoutKnowledge | undefined, ScoutKnowledge | undefined];
+}

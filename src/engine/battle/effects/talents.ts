@@ -44,7 +44,7 @@ export function talentHandlers<K extends HookName>(
 /** What a move costs this Kindrel now: tier, mastery, escalation, then talents (at least 0). */
 export function staminaCostOf(
   registry: EffectRegistry,
-  ks: KindrelState,
+  ks: Pick<KindrelState, 'k' | 'side' | 'guardChain' | 'healUses'>,
   move: MoveDef,
   equipped: EquippedMove,
 ): number {
@@ -71,7 +71,7 @@ export function staminaPoolDelta(registry: EffectRegistry, ks: Pick<KindrelState
 /** A move-level sum or product over the holder's talents. */
 export function talentMoveSum(
   registry: EffectRegistry,
-  ks: KindrelState,
+  ks: Pick<KindrelState, 'k' | 'side'>,
   move: MoveDef | null,
   hook: 'modifyCritStage' | 'modifyPriority',
 ): number {
@@ -80,7 +80,11 @@ export function talentMoveSum(
   return sum;
 }
 
-export function talentAccuracyMul(registry: EffectRegistry, ks: KindrelState, move: MoveDef | null): number {
+export function talentAccuracyMul(
+  registry: EffectRegistry,
+  ks: Pick<KindrelState, 'k' | 'side'>,
+  move: MoveDef | null,
+): number {
   let mul = 1;
   for (const { spec, fn } of talentHandlers(registry, ks, 'modifyAccuracy'))
     mul *= fn(spec, { holder: ks, move });

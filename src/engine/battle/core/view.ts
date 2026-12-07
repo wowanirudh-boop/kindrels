@@ -9,16 +9,19 @@ import type {
   BattleData,
   OwnKindrelView,
   PublicKindrelView,
+  ScoutKnowledge,
   SideId,
   SideView,
   StageStat,
 } from '../../../contracts/battle';
-import type { MoveId, TypeId } from '../../../contracts/ids';
+import type { CallId, KindrelUid, MoveId, TypeId } from '../../../contracts/ids';
 import type { VolatileStatusId } from '../../../contracts/statuses';
+import { DEFAULT_EFFECTS } from '../effects/kinds';
+import type { EffectRegistry } from '../effects/registry';
+import { staminaCostOf } from '../effects/talents';
 import { conditionsView, currentTerrain, currentWeather } from '../field/state';
 import { WEATHER_TO_FIELD } from '../field/weather';
 import { expertiseAgainst } from './damage';
-import { moveStaminaCost } from './stamina';
 import { type BattleState, foeOf, isAble, type KindrelState, maxHp, STAGE_STATS } from './state';
 
 /** An integer per cent, 0 only when the value is 0. */
@@ -33,7 +36,21 @@ function nonZeroStages(ks: KindrelState): Partial<Record<StageStat, number>> {
   return out;
 }
 
-function publicView(ks: KindrelState, opposingTypes: readonly TypeId[]): PublicKindrelView {
+/** What a view builder may add beyond the state (Calls, Analyse, scouting; track T13). */
+export interface ViewExtras {
+  callIds?: readonly CallId[];
+  /** True when Analyse revealed this Kindrel's moves and talents to the other side. */
+  revealed?: (uid: KindrelUid) => boolean;
+  knowledge?: ScoutKnowledge;
+  /** Prices moves with talents (defaults to the built-in registry). */
+  registry?: EffectRegistry;
+}
+
+function publicView(
+  ks: KindrelState,
+  opposingTypes: readonly TypeId[],
+  revealedAll = false,
+): PublicKindrelView {
   return {
     uid: ks.k.uid,
     formId: ks.k.formId,
@@ -45,17 +62,27 @@ function publicView(ks: KindrelState, opposingTypes: readonly TypeId[]): PublicK
     volatiles: (Object.keys(ks.volatiles) as VolatileStatusId[]).sort(),
     stages: nonZeroStages(ks),
     expertiseBonus: expertiseAgainst(ks.k.expertise, opposingTypes),
-    windup: false,
-    revealedMoves: [...ks.revealedMoves],
-    revealedTalents: [],
+    windup: ks.volatiles.windup !== undefined,
+    revealedMoves: revealedAll
+      ? [
+          ...ks.revealedMoves,
+          ...ks.k.moves.map((m) => m.moveId).filter((id) => !ks.revealedMoves.includes(id)),
+        ]
+      : [...ks.revealedMoves],
+    revealedTalents: revealedAll ? ks.k.talents.map((t) => t.id) : [],
   };
 }
 
-function ownView(ks: KindrelState, opposingTypes: readonly TypeId[], data: BattleData): OwnKindrelView {
+function ownView(
+  ks: KindrelState,
+  opposingTypes: readonly TypeId[],
+  data: BattleData,
+  registry: EffectRegistry,
+): OwnKindrelView {
   const moveCosts: { moveId: MoveId; cost: number }[] = [];
   for (const em of ks.k.moves) {
     const def = data.moves.get(em.moveId);
-    if (def) moveCosts.push({ moveId: em.moveId, cost: moveStaminaCost(def, em, ks) });
+    if (def) moveCosts.push({ moveId: em.moveId, cost: staminaCostOf(registry, ks, def, em) });
   }
   return {
     ...publicView(ks, opposingTypes),
@@ -79,8 +106,10 @@ export function buildSideView(
   state: BattleState,
   side: SideId,
   data: BattleData,
-  setup: { kind: SideView['kind']; format: SideView['format'] },
+  setup: { kind: SideView['kind']; format: SideView['format'] } & ViewExtras,
 ): SideView {
+  const registry = setup.registry ?? DEFAULT_EFFECTS;
+  const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? false;
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];
   const foeTypes = firstActive(state, foeOf(side))?.k.types ?? [];
@@ -92,22 +121,22 @@ export function buildSideView(
     own: {
       active: own.active.map((i) => {
         const ks = i === null ? undefined : own.roster[i];
-        return ks ? ownView(ks, foeTypes, data) : null;
+        return ks ? ownView(ks, foeTypes, data, registry) : null;
       }),
       bench: own.roster
         .filter((ks) => !own.active.includes(ks.rosterIndex))
-        .map((ks) => ownView(ks, foeTypes, data)),
+        .map((ks) => ownView(ks, foeTypes, data, registry)),
       cp: own.cp,
-      callIds: [],
+      callIds: [...(setup.callIds ?? [])],
     },
     foe: {
       active: foe.active.map((i) => {
         const ks = i === null ? undefined : foe.roster[i];
-        return ks ? publicView(ks, ownTypes) : null;
+        return ks ? publicView(ks, ownTypes, all(ks)) : null;
       }),
       revealedBench: foe.roster
         .filter((ks) => ks.revealed && !foe.active.includes(ks.rosterIndex))
-        .map((ks) => publicView(ks, ownTypes)),
+        .map((ks) => publicView(ks, ownTypes, all(ks))),
       rosterSize: foe.roster.length,
       cp: foe.cp,
     },
@@ -117,5 +146,6 @@ export function buildSideView(
       turn: state.turn,
       sideConditions: [conditionsView(state.field, 0), conditionsView(state.field, 1)],
     },
+    ...(setup.knowledge ? { knowledge: structuredClone(setup.knowledge) } : {}),
   };
 }

@@ -43,7 +43,7 @@ export interface DamageHookContext {
 
 /** What a move-level talent hook sees: the holder and the move it uses (null for Strain). */
 export interface MoveHookContext {
-  holder: KindrelState;
+  holder: Pick<KindrelState, 'k' | 'side'>;
   move: MoveDef | null;
 }
 

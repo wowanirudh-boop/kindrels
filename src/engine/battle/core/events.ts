@@ -3,7 +3,7 @@
  * event is plain JSON, so the log hashes and replays.
  */
 import type { BattleEvent, EndReason, SideId, SlotIndex } from '../../../contracts/battle';
-import type { KindrelUid, MoveId } from '../../../contracts/ids';
+import type { ComboId, KindrelUid, MoveId } from '../../../contracts/ids';
 
 export interface Who {
   side: SideId;
@@ -16,7 +16,9 @@ export type CoreEvent =
   | { kind: 'turnStart'; turn: number }
   | { kind: 'switchIn'; who: Who; rosterIndex: number; hp: number; stamina: number; reason: SwitchReason }
   | { kind: 'switchOut'; who: Who }
-  | { kind: 'move'; who: Who; moveId: MoveId }
+  | { kind: 'move'; who: Who; moveId: MoveId; combo?: ComboId }
+  | { kind: 'tooTired'; who: Who; moveId: MoveId }
+  | { kind: 'hits'; who: Who; target: Who; count: number }
   | { kind: 'strain'; who: Who }
   | { kind: 'rest'; who: Who }
   | { kind: 'stamina'; who: Who; cost: number; stamina: number }
