@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['meltwater lakes on the high cold islands', 'ice shelves at the island rims'],
   plan: 'swimmer',
-  motion: 'swim idle with fins fanned; the fry and hunter lunge snout-first, the adult slams with its sails raised',
+  motion:
+    'swim idle with fins fanned; the fry and hunter lunge snout-first, the adult slams with its sails raised',
   typeLogic:
     'Water: a lean finned fish with a fan tail that hunts in meltwater lakes. Ice: clear blood and ghost-white skin, and fin membranes that freeze into hexagonal ice facets, growing into ice sails.',
   palette: { base: '#E4ECEF', second: '#86B8D0', accent: '#CDF3FF', extra: '#2E4A5E' },

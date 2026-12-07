@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'chandlewisp';
 /** Pale silvery-lilac skin, dusky lilac fins, violet venom spine, dark plum marbling. */

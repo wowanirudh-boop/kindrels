@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/narwee/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Narwee',
         types: ['water', 'ice'],
         base: {
-          hp: 82,
-          atk: 75,
-          def: 50,
-          spa: 57,
-          spd: 61,
-          spe: 40,
+          hp: 71,
+          atk: 72,
+          def: 64,
+          spa: 54,
+          spd: 58,
+          spe: 46,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 30,
@@ -266,12 +266,12 @@ export const FAMILY = defineFamily(
         name: 'Spirewhal',
         types: ['water', 'ice'],
         base: {
-          hp: 119,
-          atk: 108,
-          def: 72,
-          spa: 82,
-          spd: 87,
-          spe: 57,
+          hp: 113,
+          atk: 103,
+          def: 93,
+          spa: 78,
+          spd: 83,
+          spe: 55,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 65,
@@ -505,7 +505,8 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  narwee: 'A tusked whale whose spiral tusk freezes into a tall ice spire as it grows.',
+  narwee:
+    'A lean, torpedo-shaped tusked whale of the fjord: a slate-grey calf with a spiral ice tusk bud grows into a mottled grey-white adult that arches up through the pack ice, its long spiral tusk frozen into a tall ice spire.',
   spirewhal:
-    'Breaching pose with the fluke raised. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
+    'Its long mottled body arches up out of broken pack ice. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
 };

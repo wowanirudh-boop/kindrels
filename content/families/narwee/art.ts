@@ -15,7 +15,15 @@ function fluke(x: number, y: number, s: number, ang: number) {
     Math.round(x + u * Math.cos(a) - v * Math.sin(a)),
     Math.round(y + u * Math.sin(a) + v * Math.cos(a)),
   ];
-  const p = [T(0, -6), T(-s * 0.55, -s * 0.9), T(-s, -s * 0.62), T(-s * 0.62, 0), T(-s, s * 0.62), T(-s * 0.55, s * 0.9), T(0, 6)];
+  const p = [
+    T(0, -6),
+    T(-s * 0.55, -s * 0.9),
+    T(-s, -s * 0.62),
+    T(-s * 0.62, 0),
+    T(-s, s * 0.62),
+    T(-s * 0.55, s * 0.9),
+    T(0, 6),
+  ];
   const [m0, m1] = [T(-4, 0), T(-s * 0.5, 0)];
   return [
     pa(
@@ -63,7 +71,14 @@ const narwee = form({
       {
         surface: 'glossy',
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.075, seed: 3, area: [0.1, 0.05, 0.85, 0.45] },
+        marking: {
+          kind: 'dapples',
+          fill: 'extra',
+          n: 8,
+          size: 0.075,
+          seed: 3,
+          area: [0.1, 0.05, 0.85, 0.45],
+        },
       },
       pa(
         'base',
@@ -148,7 +163,31 @@ const spirewhal = form({
       'floe',
       'tail1',
       3,
-      po('second', -116, 0, -110, -24, -84, -46, -60, -30, -36, -52, -10, -22, 20, -34, 40, -14, 70, -40, 100, -20, 108, 0),
+      po(
+        'second',
+        -116,
+        0,
+        -110,
+        -24,
+        -84,
+        -46,
+        -60,
+        -30,
+        -36,
+        -52,
+        -10,
+        -22,
+        20,
+        -34,
+        40,
+        -14,
+        70,
+        -40,
+        100,
+        -20,
+        108,
+        0,
+      ),
       sub(po('accent', -84, -46, -60, -30, -70, -14, -100, -16), 0.4),
       sub(po('accent', 70, -40, 100, -20, 80, -8, 52, -14), 0.4),
       sub(po('accent', -36, -52, -10, -22, -30, -12, -50, -26), 0.4),

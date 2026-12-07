@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'pagofin';
 /** Ghost-white clear-blooded skin, ice-blue fin membranes, pale cyan hex ice, slate spines and teeth line. */

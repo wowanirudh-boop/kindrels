@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -19,13 +19,13 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'dukehop';
-/** Woolly red-brown fur, charcoal fist-paws, yellow static, cream muzzle, chest and scut. */
-const palette = { base: '#B7412F', second: '#2E2A30', accent: '#FFD23F', extra: '#F3E3CF' };
+/** Warm grey-brown agouti fur, black ear tips and nose, blue-white static, pale belly, muzzle and scut. */
+const palette = { base: '#9C7E62', second: '#26232A', accent: '#BFEAFF', extra: '#EFE6D8' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A point `t` along base→tip and `o` across it. */
+/** A point `u` along base→tip and `o` across it. */
 const at = (b: XY, t: XY, u: number, o: number): [number, number] => {
   const l = Math.hypot(t[0] - b[0], t[1] - b[1]);
   const nx = -(t[1] - b[1]) / l;
@@ -33,82 +33,73 @@ const at = (b: XY, t: XY, u: number, o: number): [number, number] => {
   return [r1(b[0] + (t[0] - b[0]) * u + nx * o), r1(b[1] + (t[1] - b[1]) * u + ny * o)];
 };
 
-/** A long ear: outer leaf, cream inner ear and a yellow zigzag tip (both clipped). */
-const ear = (b: XY, t: XY, w: number, bend = 0, inner = true) => {
+/** A long, narrow ear laid back: outer leaf, pale inner ear and a solid black tip (both clipped). */
+const ear = (b: XY, t: XY, w: number, bend = 0, inner = true): Prim[] => {
   const out = [lf('base', b[0], b[1], t[0], t[1], w, bend)];
-  const m = at(b, t, 0.14, 0);
-  if (inner) out.push(mk(lf('extra', m[0], m[1], ...at(b, t, 0.8, 0), w * 0.5, bend)));
-  out.push(
-    mk(
-      po(
-        'accent',
-        ...at(b, t, 0.62, -w),
-        ...at(b, t, 0.74, -w * 0.3),
-        ...at(b, t, 0.66, w * 0.25),
-        ...at(b, t, 0.78, w),
-        ...at(b, t, 1.1, w),
-        ...at(b, t, 1.1, -w),
-      ),
-    ),
-  );
+  if (inner) out.push(mk(lf('extra', ...at(b, t, 0.12, 0), ...at(b, t, 0.72, 0), Math.max(12, w * 0.5), bend)));
+  out.push(mk(po('second', ...at(b, t, 0.74, -w), ...at(b, t, 0.8, w), ...at(b, t, 1.1, w), ...at(b, t, 1.1, -w))));
   return out;
 };
 
-/** A fist-paw: a big round charcoal paw with a thumb pad and knuckle seams, facing `dir`. */
-const fist = (x: number, y: number, r: number, dir: 1 | -1 = 1) => [
-  ci('second', x, y, r),
-  sub(el('second', r1(x - dir * r * 0.35), r1(y + r * 0.55), r1(r * 0.5), r1(r * 0.32), -dir * 15), 0.45),
+/** A furred fist-paw: a big round paw with a pale palm pad and knuckle seams, facing `dir`. */
+const fist = (x: number, y: number, r: number, dir: 1 | -1 = 1): Prim[] => [
+  ci('base', x, y, r),
+  sub(el('extra', r1(x - dir * r * 0.3), r1(y + r * 0.5), r1(r * 0.48), r1(r * 0.34), -dir * 15), 0.45),
   lw(
-    `M${r1(x + dir * r * 0.45)} ${r1(y - r * 0.75)}Q${r1(x + dir * r * 0.8)} ${r1(y - r * 0.2)} ${r1(x + dir * r * 0.5)} ${r1(y + r * 0.2)}`,
+    `M${r1(x + dir * r * 0.45)} ${r1(y - r * 0.75)}Q${r1(x + dir * r * 0.85)} ${r1(y - r * 0.2)} ${r1(x + dir * r * 0.55)} ${r1(y + r * 0.2)}`,
     0.7,
   ),
   lw(
-    `M${r1(x + dir * r * 0.05)} ${r1(y - r * 0.9)}Q${r1(x + dir * r * 0.45)} ${r1(y - r * 0.4)} ${r1(x + dir * r * 0.2)} ${r1(y + r * 0.05)}`,
+    `M${r1(x + dir * r * 0.0)} ${r1(y - r * 0.95)}Q${r1(x + dir * r * 0.45)} ${r1(y - r * 0.45)} ${r1(x + dir * r * 0.2)} ${r1(y + r * 0.05)}`,
     0.7,
   ),
 ];
 
-/** A long hind leg folded under a big haunch, on a long sole with toe seams. */
-const hindLeg = (
-  hip: XY,
-  knee: XY,
-  ankle: XY,
-  thigh: number,
-  len: number,
-  fill: 'base' | 'second' = 'base',
-) => limb({ hip, knee, ankle, thigh, shin: thigh * 0.5, fill, foot: 'sole', footLen: len, toes: 3 });
-
-/** A yellow zigzag spark from (x, y) towards angle `a` (degrees), `len` long, `w` wide. */
-const spark = (x: number, y: number, a: number, len: number, w = 14) => {
+/** A blue-white static bolt from (x, y) towards angle `a` (degrees), `len` long. */
+const spark = (x: number, y: number, a: number, len = 26): Prim => {
   const c = Math.cos((a * Math.PI) / 180);
   const s = Math.sin((a * Math.PI) / 180);
-  const zig: XY[] = [
-    [0, 0],
-    [0.38, w * 0.9],
-    [0.62, -w * 0.9],
-    [1, 0],
-  ].map(([u, o]) => [
-    x + c * (u as number) * len - s * (o as number),
-    y + s * (u as number) * len + c * (o as number),
-  ]);
-  const left: number[] = [];
-  const right: number[] = [];
-  zig.forEach(([px0, py0], i) => {
-    const p = zig[Math.max(0, i - 1)] as XY;
-    const q = zig[Math.min(zig.length - 1, i + 1)] as XY;
-    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const h = i === zig.length - 1 ? 0.5 : w * 0.5;
-    left.push(r1(px0 - ((q[1] - p[1]) / l) * h), r1(py0 + ((q[0] - p[0]) / l) * h));
-    right.unshift(r1(py0 - ((q[0] - p[0]) / l) * h), r1(px0 + ((q[1] - p[1]) / l) * h));
-  });
-  for (let i = 0; i < right.length; i += 2)
-    [right[i], right[i + 1]] = [right[i + 1] as number, right[i] as number];
-  return sub(po('accent', ...left, ...right), 0.4);
+  const L = (along: number, across: number) => {
+    const u = (along / 22) * len;
+    return [r1(x + c * u - s * across), r1(y + s * u + c * across)];
+  };
+  return sub(
+    po('accent', ...L(0, 2), ...L(11, -6), ...L(11, 1), ...L(22, -3), ...L(8, 9), ...L(8, 2), ...L(0, 6)),
+    0.4,
+  );
 };
 
-/** Stage 1: a woolly leveret crouched low like a loaf, ears laid back, fist-paws tucked under the chin. */
-/** Stage 1: a woolly leveret crouched low like a loaf, ears laid back, fist-paws tucked under the chin. */
-/** Stage 1: a woolly leveret crouched low like a loaf, ears laid back, fist-paws tucked under the chin. */
+/** A big hind leg: heavy haunch, shin and a long foot planted flat, with toe seams and claws. */
+const hindLeg = (hip: XY, knee: XY, ankle: XY, thigh: number, len: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh,
+    shin: thigh * 0.52,
+    fill: 'base',
+    foot: 'sole',
+    footLen: len,
+    toes: 3,
+    claws: 'second',
+  });
+
+/** A bent boxing arm: upper arm and forearm (a fine seam at the elbow) ending in a fist-paw. */
+const arm = (sh: XY, elb: XY, f: XY, r: number, fr: number, dir: 1 | -1 = 1): Prim[] => [
+  ca('base', sh[0], sh[1], elb[0], elb[1], r, r * 0.9),
+  sub(ca('base', elb[0], elb[1], f[0], f[1], r * 0.9, r * 0.8), 0.5),
+  ...fist(f[0], f[1], fr, dir),
+];
+
+/** A pale fluffy scut. */
+const scut = (x: number, y: number, r: number): Prim[] => [
+  ci('extra', x, y, r),
+  sub(tuft('extra', [x - 6, y - 4], [x - r - 8, y - 10], 3, r * 1.2), 0.45),
+];
+
+/* ---------------------------------------------------------------- stage 1: Dukehop (s) */
+
+/** A leveret crouched low like a loaf on its long feet, ears laid flat along the back, fists tucked under the chin. */
 const dukehop = form({
   id: 'dukehop',
   family,
@@ -117,73 +108,60 @@ const dukehop = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([30, -120], [-70, -168], 20, 8, false)),
-    px(
-      'fistF',
-      'armF',
-      1,
-      { ...fur, role: 'hook' },
-      ca('base', 50, -66, 78, -38, 10, 9),
-      ...fist(84, -30, 19),
-    ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      fur,
-      ci('extra', -96, -60, 17),
-      sub(tuft('extra', [-102, -64], [-122, -72], 3, 20), 0.45),
-    ),
+    pc('earF', 'earF', 1, ...ear([30, -120], [-62, -150], 20, 6, false)),
+    px('fistF', 'armF', 1, { ...fur, role: 'hook' }, ca('base', 50, -66, 76, -40, 10, 9), ...fist(84, -34, 19)),
+    px('tail', 'tail1', 2, fur, ...scut(-96, -60, 17)),
     px(
       'body',
       'body',
       3,
-      fur,
+      { ...fur, belly: { fill: 'extra', depth: 0.16 } },
       el('base', -16, -60, 82, 50, -6),
-      mk(el('extra', 40, -46, 22, 28, -20)),
-      sub(tuft('base', [-50, -104], [-74, -118], 3, 26), 0.45),
+      sub(tuft('base', [-50, -104], [-74, -116], 3, 26), 0.45),
     ),
-    pc('legs', 'legBN', 4, ...hindLeg([-46, -58], [-6, -30], [-66, -12], 30, 104)),
+    pc('legs', 'legBN', 4, ...hindLeg([-46, -54], [-6, -28], [-60, -12], 30, 108)),
     px(
       'head',
       'head',
       5,
       fur,
-      ci('base', 62, -96, 40),
-      sub(tuft('base', [32, -78], [16, -60], 3, 24), 0.45),
-      ...muzzle('extra', 94, -82, 19, 15, { nose: 'second', rot: -6 }),
+      ci('base', 62, -94, 38),
+      sub(tuft('base', [32, -76], [16, -60], 3, 24), 0.45),
+      ...muzzle('extra', 94, -80, 19, 15, { nose: 'second', rot: -6 }),
     ),
-    px('ear', 'earN', 6, fur, ...ear([44, -126], [-56, -186], 24, 8)),
+    px('ear', 'earN', 6, fur, ...ear([44, -124], [-50, -168], 22, 6)),
     px(
       'fist',
       'armN',
       7,
       { ...fur, role: 'hook' },
-      ca('base', 30, -54, 92, -44, 12, 11),
-      ...fist(108, -46, 22),
+      ca('base', 30, -54, 92, -46, 12, 11),
+      ...fist(108, -48, 22),
+      spark(126, -64, -40, 30),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [60, -106],
-      [82, -108],
+      [60, -104],
+      [82, -106],
     ],
     size: 22,
-    iris: 'accent',
   },
-  head: [62, -98],
-  mouth: [100, -76],
+  head: [62, -96],
+  mouth: [100, -74],
   center: [-16, -60],
   motion: motion('bob', 'pounce', 0.55, 0.035),
   anatomy: ['legs', 'jaws', 'hands'],
-  hook: 'a woolly leveret crouched low, ears laid back, two big charcoal fist-paws tucked under its chin',
+  hook: 'a grey-brown leveret crouched low, black-tipped ears laid back, two big fist-paws tucked under its chin with a blue-white spark',
   batch: 'p03',
   k: 0.88,
   dx: -4,
 });
 
-/** Stage 2: up on its hind legs in a sparring stance, feet apart, one fist-paw jabbing straight out. */
+/* ---------------------------------------------------------------- stage 2: Dukejab (m) */
+
+/** A wide, low boxer's crouch: long feet planted flat and far apart, head tucked behind a high guard. */
 const dukejab = form({
   id: 'dukejab',
   family,
@@ -192,75 +170,69 @@ const dukejab = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([-6, -250], [-38, -318], 26, -6, false)),
-    pc('legsF', 'legBF', 1, ...hindLeg([-26, -108], [-14, -62], [-72, -18], 34, 70)),
+    pc('earF', 'earF', 1, ...ear([0, -200], [-86, -222], 20, 4, false)),
+    pc('legsF', 'legBF', 1, ...hindLeg([-26, -84], [-66, -52], [-80, -14], 32, 92)),
     px(
       'fistF',
       'armF',
       1,
       { ...fur, role: 'hook' },
-      ca('base', -4, -176, 46, -160, 12, 10),
-      ...fist(60, -170, 22),
+      ...arm([-4, -160], [50, -168], [92, -200], 13, 22),
+      spark(108, -226, -60, 34),
     ),
-    px(
-      'tail',
-      'tail1',
-      2,
-      fur,
-      ci('extra', -50, -112, 15),
-      sub(tuft('extra', [-56, -114], [-74, -120], 3, 18), 0.45),
-    ),
+    px('tail', 'tail1', 2, fur, ...scut(-58, -96, 16)),
     px(
       'body',
       'body',
       3,
-      fur,
-      el('base', -8, -150, 50, 72, -10),
-      sub(tuft('base', [-40, -180], [-58, -194], 3, 24), 0.45),
+      { ...fur, belly: { fill: 'extra', depth: 0.18 } },
+      el('base', -8, -126, 52, 64, 14),
+      sub(tuft('base', [-46, -160], [-68, -172], 3, 24), 0.45),
     ),
-    pc('legs', 'legBN', 4, ...hindLeg([0, -104], [40, -60], [16, -16], 36, 80)),
-    px('ruff', 'body', 5, { ...fur, role: 'feature' }, tuft('extra', [20, -200], [38, -156], 4, 42)),
+    pc('legs', 'legBN', 4, ...hindLeg([12, -82], [52, -50], [34, -14], 34, 96)),
     px(
       'head',
       'head',
       6,
       fur,
-      ci('base', 14, -222, 40),
-      sub(tuft('base', [-16, -210], [-28, -192], 3, 22), 0.45),
-      ...muzzle('extra', 42, -206, 24, 22, { nose: 'second', rot: -8 }),
-      lw('M18 -244Q30 -250 44 -244', 0.8),
+      ci('base', 22, -186, 33),
+      sub(tuft('base', [-6, -172], [-22, -156], 3, 22), 0.45),
+      ...muzzle('extra', 48, -172, 20, 17, { nose: 'second', rot: 4 }),
+      lw('M24 -208Q36 -212 48 -204', 0.8),
     ),
-    px('ear', 'earN', 7, fur, ...ear([8, -252], [4, -328], 30, -4)),
+    px('ear', 'earN', 7, fur, ...ear([10, -210], [-78, -246], 22, 4)),
     px(
       'fist',
       'armN',
       8,
       { ...fur, role: 'hook' },
-      ca('base', -6, -170, 60, -176, 13, 12),
-      sub(ca('base', 56, -176, 112, -180, 12, 11), 0.5),
-      ...fist(130, -180, 25),
+      ...arm([14, -146], [56, -126], [94, -150], 14, 25),
+      spark(118, -164, -20, 34),
+      spark(116, -130, 35, 30),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [12, -232],
-      [38, -234],
+      [22, -194],
+      [42, -195],
     ],
-    size: 27,
-    iris: 'accent',
+    size: 24,
   },
-  head: [16, -224],
-  mouth: [50, -200],
-  center: [-8, -148],
+  head: [22, -186],
+  mouth: [54, -166],
+  center: [-8, -126],
   motion: motion('bob', 'pounce', 0.55, 0.035),
   anatomy: ['legs', 'jaws', 'hands'],
-  hook: 'stands up in a sparring stance, one charcoal fist-paw jabbing straight out, the other guarding the chin',
+  hook: 'a wide, low boxing crouch on long flat feet, ears laid back, a high guard of two fist-paws crackling blue-white',
   batch: 'p03',
-  k: 0.72,
+  k: 0.9,
+  dx: 0,
 });
 
-/** Stage 3: a burly hare-boxer in a leaping kick, long ears streaming back and throwing sparks. */
+/* ---------------------------------------------------------------- stage 3: Dukevolt (l) */
+
+/** A stocky heavyweight leaning in: a hunched shoulder hump over a low head, thick legs planted wide, huge sparking fists. */
 const dukevolt = form({
   id: 'dukevolt',
   family,
@@ -269,99 +241,69 @@ const dukevolt = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([-40, -206], [-120, -214], 26, 6, false)),
+    pc('earF', 'earF', 1, ...ear([10, -168], [-88, -176], 22, 4, false)),
+    pc('legsF', 'legBF', 1, ...hindLeg([-50, -70], [-92, -46], [-100, -14], 36, 92)),
     px(
       'fistF',
       'armF',
       1,
       { ...fur, role: 'hook' },
-      ca('base', -60, -158, -96, -150, 15, 13),
-      ...fist(-108, -150, 22, -1),
+      ...arm([20, -150], [70, -166], [108, -162], 16, 27),
+      spark(130, -186, -45, 36),
     ),
-    pc('legsF', 'legBF', 1, ...hindLeg([-40, -84], [-12, -50], [-50, -14], 32, 84)),
-    px(
-      'tail',
-      'tail1',
-      2,
-      fur,
-      ci('extra', -84, -92, 16),
-      sub(tuft('extra', [-90, -94], [-108, -100], 3, 20), 0.45),
-    ),
+    px('tail', 'tail1', 2, fur, ...scut(-94, -92, 17)),
     px(
       'body',
       'body',
       3,
-      fur,
-      el('base', -38, -122, 50, 64, 28),
-      sub(el('base', -40, -162, 54, 30, 16), 0.5),
-      sub(tuft('base', [-80, -150], [-104, -162], 3, 24), 0.45),
-      lw('M-60 -88Q-48 -78 -32 -82', 0.7),
+      { ...fur, belly: { fill: 'extra', depth: 0.16 } },
+      el('base', -16, -110, 80, 60, -16),
+      sub(el('base', -2, -150, 62, 42, -24), 0.5),
+      sub(tuft('base', [-34, -178], [-60, -194], 4, 28), 0.45),
+      lw('M-26 -132Q8 -140 40 -118', 0.7),
     ),
-    px('ruff', 'body', 4, fur, tuft('extra', [-6, -168], [10, -126], 4, 36)),
+    pc('legs', 'legBN', 4, ...hindLeg([-6, -70], [38, -46], [22, -14], 38, 100)),
     px(
-      'legs',
-      'legBN',
-      5,
-      fur,
-      ca('base', 34, -98, 80, -112, 16, 13),
-      sub(el('base', 10, -96, 46, 32, -6), 0.55),
-      sub(el('base', 102, -116, 32, 15, -22), 0.5),
-      mk(el('extra', 104, -106, 24, 6, -22)),
-      lw('M118 -132Q124 -124 122 -114', 0.7),
-      lw('M106 -128Q112 -120 110 -108', 0.7),
-    ),
-    px(
-      'sparks',
-      'crest',
+      'head',
+      'head',
       6,
-      { surface: 'glossy', role: 'feature' },
-      spark(-120, -214, 176, 26, 16),
-      spark(-112, -246, -170, 28, 16),
-      spark(-26, -226, -110, 26, 16),
-    ),
-    px(
-      'head',
-      'head',
-      7,
       fur,
-      ci('base', -14, -192, 32),
-      sub(tuft('base', [-36, -210], [-64, -222], 4, 22), 0.5),
-      sub(tuft('base', [-38, -186], [-54, -168], 3, 20), 0.45),
-      ...muzzle('extra', 14, -180, 20, 18, { nose: 'second', rot: -8 }),
-      lw('M-12 -214Q0 -220 14 -212', 0.8),
+      ci('base', 52, -130, 31),
+      sub(tuft('base', [26, -118], [10, -104], 3, 22), 0.45),
+      ...muzzle('extra', 76, -118, 19, 16, { nose: 'second', rot: 8 }),
+      lw('M52 -152Q64 -156 76 -148', 0.8),
     ),
-    px('ear', 'earN', 8, fur, ...ear([-30, -214], [-112, -246], 30, 6)),
+    px('ear', 'earN', 7, fur, ...ear([30, -156], [-74, -192], 24, 4)),
     px(
       'fist',
       'armN',
-      9,
+      8,
       { ...fur, role: 'hook' },
-      ca('base', -24, -150, 8, -122, 16, 14),
-      sub(ca('base', 6, -122, 26, -128, 14, 12), 0.5),
-      ...fist(40, -132, 26),
+      ...arm([10, -112], [56, -82], [104, -86], 18, 31),
+      spark(134, -104, -15, 36),
+      spark(128, -62, 40, 32),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [-14, -202],
-      [8, -204],
+      [52, -138],
+      [70, -139],
     ],
-    size: 26,
-    iris: 'accent',
+    size: 24,
   },
-  head: [-12, -192],
-  mouth: [20, -174],
-  center: [-30, -120],
+  head: [52, -130],
+  mouth: [82, -112],
+  center: [-16, -110],
   motion: motion('bob', 'slam', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'hands'],
-  hook: 'a burly boxing hare in a leaping kick, fists up, long ears streaming back and crackling with sparks',
+  hook: 'a stocky heavyweight hare leaning in under a hunched shoulder hump, thick legs planted wide on long flat feet, huge fist-paws crackling blue-white',
   batch: 'p03',
-  k: 0.84,
-  dx: 4,
+  k: 0.83,
+  dx: -12,
 });
 
 export default {
-  provenance: provenance('content/families/dukehop/brief.ts', 'p03', 2),
+  provenance: provenance('content/families/dukehop/brief.ts', 'p03', 3),
   arts: [dukehop, dukejab, dukevolt],
 } satisfies FormArtModule;

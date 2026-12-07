@@ -6,11 +6,11 @@ export const brief: FamilyBrief = {
   familyId: familyId('rheokit'),
   version: 2,
   concept:
-    'A gliding dragon lizard of the gondola masts: no shoulder wings, but copper rib-fans (skin membranes held out on its own long ribs) that fold flat along its flanks and open to glide from mast to mast. A copper rod spike on the snout calls lightning down, and a throat dewlap flag flicks out and sparks. A forge-hearted branch crouches by the foundry furnaces, its rib-fans glowing like hot grilles.',
+    'A river-current dragon modelled on the gharial: a long, low, sprawling crocodilian with a needle-thin snout lined with fine interlocking teeth. On the snout tip grows a bulbous knob, a glazed copper-and-porcelain insulator bulb that gathers lightning from storm clouds over the river. Paired copper-tipped keel scutes run down its back, and its flat paddle tail carries a crest of short fins. A forge-hearted branch lies by the foundry outflows, soot-black, its scute rows glowing like embers.',
   inspiration: [
-    'flying dragon lizards that glide on rib-supported skin flaps and signal with a throat flag',
-    'lightning rods and copper earthing wire on masts, and cyan-white electric arcs',
-    'a blacksmith forge grille glowing between its iron bars (branch)',
+    'the gharial: a needle-snouted fish-eating crocodilian whose males grow a bulbous knob on the snout tip',
+    'glazed porcelain insulators with copper collars on power and gondola lines, and cyan-white electric arcs',
+    'a blacksmith forge: soot-black iron with ember-glowing seams (branch)',
   ],
   catalog: {
     kind: 'shared',
@@ -18,27 +18,29 @@ export const brief: FamilyBrief = {
     tier: 6,
     regions: ['tidewater', 'starwell', 'fjord', 'canopy', 'sky-shelf', 'first-wilds'],
   },
-  habitats: ['storm ledges above the gondola masts', 'thundercloud islands', 'sea cliffs in storm season'],
-  plan: 'drake',
-  motion: 'breathe idle (the glider hovers); swoop attack (Rheoblaze lunges)',
+  habitats: [
+    'storm-swollen rivers under the gondola lines',
+    'mooring posts and river docks',
+    'estuary channels in storm season',
+  ],
+  plan: 'saurian',
+  motion: 'breathe idle (Rheowyrm swims); lunge attack (Rheostorm strikes upward, Rheoblaze slams)',
   typeLogic:
-    'Dragon: a long-bodied lizard drake with a pointed wedge head, whip tail and rib-fans in place of wings. Electric: a copper rod spike on the snout, copper rib-fans and dewlap carrying cyan-white charge veins, sparks at the dewlap tip and fan edges. The fire branch turns the hide to soot and the fans into glowing forge grilles: ember membrane between thick dark rib bars.',
-  palette: { base: '#3D7A72', second: '#C7773F', accent: '#C9F7FF', extra: '#D4D6CD' },
+    'Dragon: a long sprawling crocodilian with a ridge of paired keel scutes and a paddle tail crested with short fins; no wings at all. Electric: the porcelain insulator knob with a copper collar on the snout tip, copper scute tips, cyan-white sparks crackling round the knob. The fire branch turns the hide to soot, the scute tips to ember glow and the knob red-hot.',
+  palette: { base: '#4F6B58', second: '#D8CC9C', accent: '#E4F8FA', extra: '#C7773F' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric:
-      'a copper rod spike on the snout, cyan-white charge veins along the fan edges, sparks at the dewlap tip',
-    dragon:
-      'a long lizard body with a pointed wedge head, a long whip tail and rib-supported flank fans instead of wings',
-    fire: 'soot-black hide, rib-fans that glow ember orange between thick dark rib bars like a forge grille (branch)',
+    electric: 'a porcelain insulator knob with a copper collar on the snout tip, cyan-white sparks round it',
+    dragon: 'a long low crocodilian body with paired keel scutes down the back and a finned paddle tail',
+    fire: 'soot-black hide, ember-glowing scute rows and a red-hot snout knob (branch)',
   },
-  hook: 'copper rib-fans that fold along the flanks and open to glide, with a sparking throat dewlap flag',
+  hook: 'a needle-thin snout tipped with a porcelain-and-copper insulator knob',
   anchors: [
-    'verdigris-teal hide with a pale stone-grey belly',
-    'copper rib-fans on the flanks, veined with cyan-white charge',
-    'one short copper rod spike on the snout and a copper dewlap flag under the jaw',
+    'olive-verdigris hide with a pale khaki belly',
+    'a very long needle snout with fine interlocking teeth and a porcelain knob on the tip',
+    'paired copper-tipped keel scutes down the back and a finned paddle tail',
   ],
-  eyes: 'round with cyan-white irises on the hatchling, slit on the glider, keen on Rheostorm; Rheoblaze has stern hot-yellow eyes',
+  eyes: 'raised on top of the skull: round with copper irises on the hatchling, slit on Rheowyrm, keen on Rheostorm; Rheoblaze has stern ember-yellow eyes',
   stages: [
     {
       formId: formId('rheokit'),
@@ -48,8 +50,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dragon'],
       change:
-        'base: a hatchling clinging head-up to a copper-clad mast stub with long-toed climbing feet, its rib-fans folded along its flanks, a small dewlap flag sparking under its chin and its whip tail curled at the foot of the mast',
-      anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        'base: a small hatchling basking draped over a mooring post, its head raised on a short needle snout tipped with only a porcelain nub, three pairs of copper-tipped scutes and the paddle tail hanging down the post',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
       formId: formId('rheowyrm'),
@@ -60,8 +62,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dragon'],
       change:
-        'glides level in mid-air with both rib-fans spread wide, legs splayed and the whip tail curled up behind; cyan-white charge veins run along the fan edges and the dewlap flag trails a spark',
-      anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        'swims in an S-curve, side on, the long needle snout held straight forward; the knob swells into a porcelain bulb on a copper collar, the legs fold back and the finned paddle tail arches high',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
       formId: formId('rheostorm'),
@@ -72,8 +74,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dragon'],
       change:
-        'rears up on its hind legs and tail with both rib-fans raised behind it, crackling with sparks; the dewlap flag flares long down its chest and the copper snout spike calls lightning',
-      anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        'rears its front half high out of the river, braced on its hind legs and the curled paddle tail, jaws open to the sky; the big porcelain knob crackles with sparks and calls lightning down',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
       formId: formId('rheoblaze'),
@@ -84,20 +86,20 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'branch: crouches low and wide by the furnace, heavy and soot-black; one rib-fan arches over its back and the other hangs along its flank, both glowing ember orange between thick dark rib bars like a forge grille',
-      anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        'branch: a heavy, broad-bodied soot-black crocodilian lying low with its snout resting forward; the scute rows glow ember orange like forge coals and the knob turns red-hot',
+      anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
         'Suggested condition: evolves after a battle won beside the gondola foundry furnaces on Sky Shelf.',
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a small purple winged quadruped dragon hero with a gold belly and swept-back horns. None of that here: no shoulder wings, no horn pair, no purple or gold; a verdigris-teal lizard glider with copper rib-fans on its flanks, a single snout spike and a throat flag.',
-    'Danger list: an orange dragon with a flame on its tail, and a blue electric dragon with a mane. No tail flame, no mane; the fire branch glows in its rib grilles only.',
-    'In-catalog watch: another family is a sage-green rib-winged lizard with a big round yellow dewlap and upright sails. Keep this line apart: copper and verdigris colours, a narrow pennant dewlap (never a round fan), fans spread sideways in a glide or raised behind, a mast-clinging hatchling and a snout spike.',
-    'Archetypes avoided: a bat-winged dragon; a lightning wolf; a dragon carrying a battery; a sail-backed reptile (the branch fan arches as a grille hood, not a fixed sail).',
+    'Danger list: a small purple winged quadruped dragon hero with a gold belly and swept-back horns. Nothing of that is left: no wings, no horns, no purple or gold; this is an olive crocodilian with a needle snout.',
+    'Danger list: a big-jawed blue cartoon crocodile with red back spikes, and a sandy desert crocodile with black stripes and dark eye patches. The needle snout and the porcelain knob are the signature: never a broad jaw, no red back spikes, no stripes or eye patches.',
+    'Danger list: an orange dragon with a flame on its tail. The fire branch glows only in its scute tips and knob, never a tail flame.',
+    'Archetypes avoided: a broad-jawed swamp gator; a dragon carrying a battery; a sail-backed reptile (the scutes stay short paired keels).',
   ],
   nameNotes:
-    'Rheo (flow, as in rheostat) + kit; rheo + wyrm; rheo + storm; rheo + blaze. Shared "rheo" root; still fits an electric current glider.',
-  alternates: ['Rheoling', 'Rheoglide'],
-  lore: 'Gondola masts on the stormy side of Sky Shelf carry copper rods so that Rheowyrms glide from mast to mast during storms; crews say a mast with a hatchling clinging to it will not be struck twice.',
+    'Rheo (flow, current, as in rheostat) + kit; rheo + wyrm; rheo + storm; rheo + blaze. The "rheo" root now reads both as river flow and electric current, so the names fit the river dragon even better.',
+  alternates: ['Rheoling', 'Rheognath'],
+  lore: 'Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
 };

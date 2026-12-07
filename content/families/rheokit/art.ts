@@ -37,7 +37,15 @@ const spark = (x: number, y: number, r: number, fill: S = 'accent') =>
  * fine interlocking teeth, and on the snout tip the knob: a copper collar under a porcelain bulb
  * (`knob` is its radius; under 9 it is only a nub).
  */
-function ghHead(o: XY, s: number, rot: number, len: number, open: number, knob: number, k: { bulb: S; collar: S }) {
+function ghHead(
+  o: XY,
+  s: number,
+  rot: number,
+  len: number,
+  open: number,
+  knob: number,
+  k: { bulb: S; collar: S },
+) {
   const L = at(o, s, rot);
   const tip = 18 + len;
   const hinge: XY = [12, 8];
@@ -101,10 +109,15 @@ const scutes = (list: [number, number, number, number][], tip: S) =>
 
 /** A short splayed leg: upper and lower capsules and three short toes fanning from `c`. */
 function leg(a: XY, b: XY, c: XY, r: number, toes: number[], tl = 16) {
-  const out = [ca('base', a[0], a[1], b[0], b[1], r, r * 0.85), sub(ca('base', b[0], b[1], c[0], c[1], r * 0.85, Math.max(6.8, r * 0.7)), 0.5)];
+  const out = [
+    ca('base', a[0], a[1], b[0], b[1], r, r * 0.85),
+    sub(ca('base', b[0], b[1], c[0], c[1], r * 0.85, Math.max(6.8, r * 0.7)), 0.5),
+  ];
   for (const ang of toes) {
     const t = (ang * Math.PI) / 180;
-    out.push(sub(ca('base', c[0], c[1], rd(c[0] + Math.cos(t) * tl), rd(c[1] + Math.sin(t) * tl), 7, 6.8), 0.4));
+    out.push(
+      sub(ca('base', c[0], c[1], rd(c[0] + Math.cos(t) * tl), rd(c[1] + Math.sin(t) * tl), 7, 6.8), 0.4),
+    );
   }
   return out;
 }
@@ -417,10 +430,10 @@ const rheoblaze = form({
           [-56, -50, 30],
           [-92, -42, 22],
           [-120, -54, 16],
-          [-132, -80, 12],
+          [-134, -88, 12],
         ]),
       ),
-      ...paddle([-130, -70], [-132, -84], 40, 26),
+      ...paddle([-133, -76], [-134, -90], 44, 26),
       ...fins([
         [-94, -62, -100, 20],
         [-124, -66, -150, 18],
@@ -443,10 +456,10 @@ const rheoblaze = form({
       ),
       ...scutes(
         [
-          [-56, -82, -120, 18],
-          [-34, -100, -105, 20],
-          [-8, -108, -92, 22],
-          [18, -102, -78, 20],
+          [-56, -82, -120, 20],
+          [-34, -100, -105, 27],
+          [-8, -108, -92, 30],
+          [18, -102, -78, 22],
         ],
         'second',
       ),
@@ -481,6 +494,6 @@ const rheoblaze = form({
 });
 
 export default {
-  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 3),
+  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 2),
   arts: [rheokit, rheowyrm, rheostorm, rheoblaze],
 } satisfies FormArtModule;

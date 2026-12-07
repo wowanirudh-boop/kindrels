@@ -139,7 +139,7 @@ function seams(pts: T, at: number[]): Prim[] {
 
 function stick(o: Stick) {
   const [hx, hy, s] = o.hd;
-  const far = (pts: XY[]) => pts.map(([x, y], i) => [x + 12, i === pts.length - 1 ? y : y - 4] as XY);
+  const far = (pts: XY[]) => pts.map(([x, y], i) => [x + 18, i === pts.length - 1 ? y : y - 4] as XY);
   const [tx0, ty0] = o.th[0] as [number, number, number];
   const [tx1, ty1] = o.th[o.th.length - 1] as [number, number, number];
   const pieces: ArtPiece[] = [
@@ -206,51 +206,50 @@ const knot = (x: number, y: number, r: number): Prim[] => [sub(el('extra', x, y,
 /** Short bark wing pads lying flat along the back, with a vein. */
 const pads = (x: number, y: number, tx: number, ty: number, w: number): Prim[] => [
   sub(lf('base', x, y, tx, ty, w, -2), 0.5),
-  sub(lf('second', rd(x + (tx - x) * 0.35), rd(y + (ty - y) * 0.35 - 2), rd(x + (tx - x) * 0.8), rd(y + (ty - y) * 0.8 - 2), rd(w * 0.7), -1), 0.4),
+  sub(lf('second', rd(x + (tx - x) * 0.35), rd(y + (ty - y) * 0.35 - 2), rd(x + (tx - x) * 0.8), rd(y + (ty - y) * 0.8 - 2), Math.max(12, rd(w * 0.7)), -1), 0.4),
   lw(`M${x} ${y}L${rd(x + (tx - x) * 0.85)} ${rd(y + (ty - y) * 0.85)}`, 0.6),
 ];
 
-/** The nymph: a wingless twig with its thin abdomen curled up over its back, small clubs low and forward. */
+/** The nymph: a wingless twig, its thin abdomen tilted up like a snapped-off stick, small clubs low and forward. */
 const twigjab = stick({
   id: 'twigjab',
   cls: 's',
   abd: [
-    [-14, -66, 9],
-    [-44, -64, 10],
-    [-70, -72, 9],
-    [-86, -92, 8],
-    [-86, -118, 7],
-    [-72, -136, 6],
+    [-12, -52, 9],
+    [-42, -56, 10],
+    [-66, -68, 8],
+    [-80, -94, 7],
+    [-86, -130, 6],
   ],
   th: [
-    [-18, -66, 8],
-    [14, -72, 7],
-    [44, -82, 7],
+    [-16, -52, 8],
+    [16, -58, 7],
+    [42, -70, 7],
   ],
-  hd: [58, -92, 17],
+  hd: [56, -82, 17],
   legs: [
     [
-      [6, -70],
-      [30, -100],
-      [52, -4],
+      [6, -56],
+      [28, -98],
+      [50, -4],
     ],
     [
-      [-12, -66],
-      [-40, -96],
-      [-72, -4],
+      [-12, -52],
+      [-38, -94],
+      [-70, -4],
     ],
   ],
   lr: 5,
   arms: {
     near: [
-      [42, -82],
-      [60, -58],
-      [78, -80],
+      [40, -70],
+      [58, -46],
+      [76, -68],
     ],
     far: [
-      [36, -84],
-      [52, -66],
-      [88, -90],
+      [34, -72],
+      [50, -54],
+      [86, -78],
     ],
     t: 7,
     C: 16,
@@ -264,49 +263,47 @@ const twigjab = stick({
 const twigbrawl = stick({
   id: 'twigbrawl',
   cls: 'm',
-  k: 0.92,
-  dx: 6,
   abd: [
-    [-18, -76, 11],
-    [-58, -74, 12],
-    [-98, -74, 10],
-    [-132, -80, 7],
+    [-18, -60, 10],
+    [-56, -60, 11],
+    [-94, -62, 9],
+    [-122, -70, 6],
   ],
   th: [
-    [-20, -76, 9],
-    [6, -98, 8],
-    [24, -128, 8],
+    [-20, -60, 8],
+    [4, -84, 8],
+    [20, -114, 7],
   ],
-  hd: [36, -144, 19],
+  hd: [32, -130, 18],
   legs: [
     [
-      [0, -86],
-      [30, -112],
+      [0, -70],
+      [30, -104],
       [56, -4],
     ],
     [
-      [-24, -78],
-      [-58, -106],
+      [-24, -62],
+      [-56, -100],
       [-94, -4],
     ],
   ],
   lr: 5.5,
   arms: {
     near: [
-      [22, -122],
-      [54, -104],
-      [68, -138],
+      [18, -108],
+      [48, -92],
+      [62, -124],
     ],
     far: [
-      [16, -124],
-      [40, -112],
-      [82, -148],
+      [12, -110],
+      [36, -100],
+      [76, -134],
     ],
     t: 8,
-    C: 20,
+    C: 19,
   },
   E: 22,
-  wings: pads(-12, -88, -66, -86, 15),
+  wings: pads(-12, -72, -62, -70, 15),
   anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
   seed: 5,
 });
@@ -315,50 +312,49 @@ const twigbrawl = stick({
 const twigmaul = stick({
   id: 'twigmaul',
   cls: 'l',
-  k: 0.9,
-  dx: 2,
+  dx: -6,
   abd: [
-    [-24, -64, 13],
-    [-64, -60, 14],
-    [-102, -62, 11],
-    [-128, -72, 8],
+    [-22, -56, 12],
+    [-58, -54, 13],
+    [-90, -56, 10],
+    [-112, -64, 7],
   ],
   th: [
-    [-26, -64, 11],
-    [10, -68, 10],
-    [44, -76, 10],
+    [-24, -56, 10],
+    [8, -60, 9],
+    [36, -68, 9],
   ],
-  hd: [58, -88, 21],
+  hd: [50, -80, 19],
   legs: [
     [
-      [4, -70],
-      [34, -100],
-      [60, -4],
+      [4, -62],
+      [32, -100],
+      [56, -5],
     ],
     [
-      [-24, -64],
-      [-60, -98],
-      [-100, -4],
+      [-22, -56],
+      [-56, -98],
+      [-92, -5],
     ],
   ],
-  lr: 6.5,
+  lr: 6,
   arms: {
     near: [
-      [40, -80],
-      [60, -124],
-      [94, -134],
+      [34, -72],
+      [50, -116],
+      [78, -126],
     ],
     far: [
-      [34, -82],
-      [40, -132],
-      [74, -150],
+      [28, -74],
+      [32, -124],
+      [58, -142],
     ],
-    t: 10,
-    C: 28,
+    t: 9,
+    C: 25,
   },
   E: 24,
-  wings: pads(-16, -74, -94, -74, 18),
-  knots: [...knot(-8, -72, 8), ...knot(26, -78, 7)],
+  wings: pads(-14, -66, -86, -66, 17),
+  knots: [...knot(-6, -64, 8), ...knot(24, -70, 7)],
   anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
   seed: 9,
 });
@@ -386,7 +382,7 @@ const paddle = (hip: XY, knee: XY, foot: XY, w: number): Prim[] => [
 
 /** A breathing siphon filament: a thin tapered tube with segment rings. */
 const siphon = (x0: number, y0: number, x1: number, y1: number): Prim[] => [
-  ca('extra', x0, y0, x1, y1, 6, 5.5),
+  ca('base', x0, y0, x1, y1, 6, 5.5),
   ...[0.3, 0.55, 0.8].map((f) => {
     const x = x0 + (x1 - x0) * f;
     const y = y0 + (y1 - y0) * f;

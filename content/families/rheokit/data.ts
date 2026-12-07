@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Rheokit',
         types: ['electric', 'dragon'],
         base: {
-          hp: 40,
-          atk: 60,
-          def: 37,
-          spa: 64,
-          spd: 38,
-          spe: 79,
+          hp: 43,
+          atk: 65,
+          def: 40,
+          spa: 70,
+          spd: 42,
+          spe: 58,
         },
-        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['stormcaller', 'skydancer', 'tempo'],
+        talentPaths: ['stormcaller', 'skydancer', 'arcanist'],
         talentExtras: [
           {
             id: 'rheokit-family-grit',
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'coil-lash',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'talon-rend',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -155,23 +155,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'storm-call',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 212,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'magma-surge',
+          },
+          {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -215,50 +215,38 @@ export const FAMILY = defineFamily(
           'cinder-flick',
           'scale-swipe',
           'stare-down',
+          'spray-shot',
           'static-nip',
-          'battle-cry',
           'scaleflare',
           'spark-arc',
-          'inner-force',
           'hold-fast',
+          'undertow',
           'jolt-dash',
           'numbing-pulse',
-          'rolling-charge',
-          'regal-poise',
-          'flare-lash',
+          'steady-breath',
           'coil-lash',
+          'rain-chant',
+          'talon-rend',
           'echo-burst',
           'ancestral-blast',
-          'furnace-breath',
+          'deluge-beam',
           'arc-lance',
+          'furnace-breath',
           'storm-call',
-          'blaze-rush',
-          'magma-surge',
           'charged-field',
-          'bracing-stance',
+          'magma-surge',
+          'all-in-rush',
           'hoard-guard',
           'skyrend-dive',
           'grand-clamour',
           'cataclysm-breath',
-          'pyre-burst',
+          'abyss-geyser',
           'tempest-arc',
-          'spirit-cannon',
+          'pyre-burst',
           'overload-crash',
-          'titan-press',
+          'bracing-stance',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'charge',
-          'contact',
-          'guard',
-          'interrupt',
-          'powder',
-          'priority',
-          'sound',
-          'terrain',
-          'weather',
-        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'rheowyrm',
@@ -277,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Rheowyrm',
         types: ['electric', 'dragon'],
         base: {
-          hp: 54,
-          atk: 87,
-          def: 50,
-          spa: 88,
-          spd: 52,
-          spe: 107,
+          hp: 59,
+          atk: 90,
+          def: 55,
+          spa: 96,
+          spd: 57,
+          spe: 81,
         },
-        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['stormcaller', 'skydancer', 'tempo'],
+        talentPaths: ['stormcaller', 'skydancer', 'arcanist'],
         talentExtras: [
           {
             id: 'rheokit-family-grit',
@@ -336,11 +324,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -352,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -368,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'coil-lash',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'talon-rend',
           },
           {
             level: 100,
@@ -392,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -400,23 +388,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'storm-call',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 212,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'magma-surge',
+          },
+          {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
@@ -436,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -444,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 430,
@@ -452,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -460,50 +448,38 @@ export const FAMILY = defineFamily(
           'cinder-flick',
           'scale-swipe',
           'stare-down',
+          'spray-shot',
           'static-nip',
-          'battle-cry',
           'scaleflare',
           'spark-arc',
-          'inner-force',
           'hold-fast',
+          'undertow',
           'jolt-dash',
           'numbing-pulse',
-          'rolling-charge',
-          'regal-poise',
-          'flare-lash',
+          'steady-breath',
           'coil-lash',
+          'rain-chant',
+          'talon-rend',
           'echo-burst',
           'ancestral-blast',
-          'furnace-breath',
+          'deluge-beam',
           'arc-lance',
+          'furnace-breath',
           'storm-call',
-          'blaze-rush',
-          'magma-surge',
           'charged-field',
-          'bracing-stance',
+          'magma-surge',
+          'all-in-rush',
           'hoard-guard',
           'skyrend-dive',
           'grand-clamour',
           'cataclysm-breath',
-          'pyre-burst',
+          'abyss-geyser',
           'tempest-arc',
-          'spirit-cannon',
+          'pyre-burst',
           'overload-crash',
-          'titan-press',
+          'bracing-stance',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'charge',
-          'contact',
-          'guard',
-          'interrupt',
-          'powder',
-          'priority',
-          'sound',
-          'terrain',
-          'weather',
-        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'rheostorm',
@@ -532,17 +508,17 @@ export const FAMILY = defineFamily(
         name: 'Rheostorm',
         types: ['electric', 'dragon'],
         base: {
-          hp: 67,
-          atk: 101,
-          def: 62,
-          spa: 109,
-          spd: 65,
-          spe: 134,
+          hp: 73,
+          atk: 110,
+          def: 68,
+          spa: 118,
+          spd: 70,
+          spe: 99,
         },
-        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['stormcaller', 'skydancer', 'tempo'],
+        talentPaths: ['stormcaller', 'skydancer', 'arcanist'],
         talentExtras: [
           {
             id: 'rheokit-family-grit',
@@ -591,11 +567,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -607,11 +583,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -623,19 +599,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'coil-lash',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'talon-rend',
           },
           {
             level: 100,
@@ -647,7 +623,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -655,23 +631,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'storm-call',
           },
           {
             level: 193,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 212,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'magma-surge',
+          },
+          {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
@@ -691,7 +667,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -699,7 +675,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 430,
@@ -707,7 +683,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -715,50 +691,38 @@ export const FAMILY = defineFamily(
           'cinder-flick',
           'scale-swipe',
           'stare-down',
+          'spray-shot',
           'static-nip',
-          'battle-cry',
           'scaleflare',
           'spark-arc',
-          'inner-force',
           'hold-fast',
+          'undertow',
           'jolt-dash',
           'numbing-pulse',
-          'rolling-charge',
-          'regal-poise',
-          'flare-lash',
+          'steady-breath',
           'coil-lash',
+          'rain-chant',
+          'talon-rend',
           'echo-burst',
           'ancestral-blast',
-          'furnace-breath',
+          'deluge-beam',
           'arc-lance',
+          'furnace-breath',
           'storm-call',
-          'blaze-rush',
-          'magma-surge',
           'charged-field',
-          'bracing-stance',
+          'magma-surge',
+          'all-in-rush',
           'hoard-guard',
           'skyrend-dive',
           'grand-clamour',
           'cataclysm-breath',
-          'pyre-burst',
+          'abyss-geyser',
           'tempest-arc',
-          'spirit-cannon',
+          'pyre-burst',
           'overload-crash',
-          'titan-press',
+          'bracing-stance',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'charge',
-          'contact',
-          'guard',
-          'interrupt',
-          'powder',
-          'priority',
-          'sound',
-          'terrain',
-          'weather',
-        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -771,17 +735,17 @@ export const FAMILY = defineFamily(
         name: 'Rheoblaze',
         types: ['fire'],
         base: {
-          hp: 92,
-          atk: 115,
-          def: 85,
-          spa: 104,
-          spd: 72,
-          spe: 70,
+          hp: 96,
+          atk: 116,
+          def: 84,
+          spa: 110,
+          spd: 74,
+          spe: 58,
         },
-        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['flamekeeper', 'tempo', 'skirmisher'],
+        talentPaths: ['flamekeeper', 'arcanist', 'marksman'],
         talentExtras: [
           {
             id: 'rheokit-family-grit',
@@ -985,18 +949,7 @@ export const FAMILY = defineFamily(
           'charged-field',
           'titan-press',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'charge',
-          'contact',
-          'guard',
-          'interrupt',
-          'powder',
-          'priority',
-          'sound',
-          'weather',
-        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -1005,9 +958,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheokit',
         habitats: [
-          'storm ledges above the gondola masts',
-          'thundercloud islands',
-          'sea cliffs in storm season',
+          'storm-swollen rivers under the gondola lines',
+          'mooring posts and river docks',
+          'estuary channels in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -1015,9 +968,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheowyrm',
         habitats: [
-          'storm ledges above the gondola masts',
-          'thundercloud islands',
-          'sea cliffs in storm season',
+          'storm-swollen rivers under the gondola lines',
+          'mooring posts and river docks',
+          'estuary channels in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -1025,9 +978,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheostorm',
         habitats: [
-          'storm ledges above the gondola masts',
-          'thundercloud islands',
-          'sea cliffs in storm season',
+          'storm-swollen rivers under the gondola lines',
+          'mooring posts and river docks',
+          'estuary channels in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -1035,9 +988,9 @@ export const FAMILY = defineFamily(
       {
         formId: 'rheoblaze',
         habitats: [
-          'storm ledges above the gondola masts',
-          'thundercloud islands',
-          'sea cliffs in storm season',
+          'storm-swollen rivers under the gondola lines',
+          'mooring posts and river docks',
+          'estuary channels in storm season',
         ],
         climates: ['coast'],
         underground: false,
@@ -1049,11 +1002,10 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rheokit:
-    'A gliding dragon lizard of the gondola masts: no shoulder wings, but copper rib-fans (skin membranes held out on its own long ribs) that fold flat along its flanks and open to glide from mast to mast. A copper rod spike on the snout calls lightning down, and a throat dewlap flag flicks out and sparks. A forge-hearted branch crouches by the foundry furnaces, its rib-fans glowing like hot grilles.',
-  rheowyrm:
-    'Glides level in mid-air with both rib-fans spread wide, legs splayed and the whip tail curled up behind.',
+    'A river-current dragon modelled on the gharial: a long, low, sprawling crocodilian with a needle-thin snout lined with fine interlocking teeth. On the snout tip grows a bulbous knob, a glazed copper-and-porcelain insulator bulb that gathers lightning from storm clouds over the river. Paired copper-tipped keel scutes run down its back, and its flat paddle tail carries a crest of short fins. A forge-hearted branch lies by the foundry outflows, soot-black, its scute rows glowing like embers.',
+  rheowyrm: 'Swims in an S-curve, side on, the long needle snout held straight forward.',
   rheostorm:
-    'Rears up on its hind legs and tail with both rib-fans raised behind it, crackling with sparks. Gondola masts on the stormy side of Sky Shelf carry copper rods so that Rheowyrms glide from mast to mast during storms; crews say a mast with a hatchling clinging to it will not be struck twice.',
+    'Rears its front half high out of the river, braced on its hind legs and the curled paddle tail, jaws open to the sky. Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
   rheoblaze:
-    'Branch: crouches low and wide by the furnace, heavy and soot-black. Gondola masts on the stormy side of Sky Shelf carry copper rods so that Rheowyrms glide from mast to mast during storms; crews say a mast with a hatchling clinging to it will not be struck twice.',
+    'Branch: a heavy, broad-bodied soot-black crocodilian lying low with its snout resting forward. Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
 };

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/limbopus/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
-            moveId: 'spectral-tap',
-          },
-          {
-            level: 5,
             moveId: 'stare-down',
           },
           {
+            level: 5,
+            moveId: 'spectral-tap',
+          },
+          {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'fade-out',
+            moveId: 'inner-force',
           },
           {
             level: 29,
-            moveId: 'undertow',
+            moveId: 'fade-out',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'rime-dart',
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'rising-knee',
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'frost-armour',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'cold-snap',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'sun-call',
+            moveId: 'crystal-ward',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'abyss-geyser',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'whiteout',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tidal-mend',
+            moveId: 'second-wind',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'cinder-flick',
-          'spectral-tap',
+          'frost-nip',
           'stare-down',
-          'spray-shot',
+          'spectral-tap',
+          'battle-cry',
           'shoulder-bump',
           'wisp-bolt',
+          'inner-force',
           'fade-out',
-          'undertow',
+          'rime-dart',
           'hold-fast',
-          'current-ram',
           'lingering-dread',
           'rolling-charge',
-          'rain-chant',
-          'breaker-slam',
+          'rising-knee',
           'steady-breath',
+          'frost-armour',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'deluge-beam',
-          'furnace-breath',
+          'frost-lance',
+          'guard-breaker',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'magma-surge',
+          'cold-snap',
           'bracing-stance',
-          'sun-call',
+          'crystal-ward',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'abyss-geyser',
-          'pyre-burst',
+          'spirit-cannon',
+          'whiteout',
           'titan-press',
-          'tidal-mend',
+          'second-wind',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard'],
         evolutions: [],
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   limbopus:
-    'A pale ghost octopus that haunts a drowned church in the fjord; its suckers burn like candle flames and its mantle trails off into a wisp.',
+    'A glass octopus that haunts a drowned church in the fjord: its body is so clear it is nearly invisible, showing only two rod-like eyes and a faint amber gut, and it jets through the cold nave mantle-first with its slender arms streaming behind.',
 };

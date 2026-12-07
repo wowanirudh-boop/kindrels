@@ -58,7 +58,7 @@ function rings(pts: T[], fill: S = 'base'): Prim[] {
  * juts back past the back line as a small tooth, so the dorsal edge reads as a row of square flanges.
  * Each keel carries a round spot near its outer edge (cream on the ground forms, glow on Hoopflare).
  */
-function keels(pts: T[], from: number, to: number, fill: S, spot: S | null, spotR = 6): Prim[] {
+function keels(pts: T[], from: number, to: number, fill: S, spot: S | null, spotR = 6, tall = 1): Prim[] {
   const out: Prim[] = [];
   for (let i = from; i <= to; i++) {
     const f = frame(pts, i);
@@ -66,8 +66,8 @@ function keels(pts: T[], from: number, to: number, fill: S, spot: S | null, spot
     const up = (k: number): XY => [f.x - f.nx * f.r * k, f.y - f.ny * f.r * k];
     const P = (p: XY, u: number) => [r1(p[0] + f.tx * u), r1(p[1] + f.ty * u)];
     const lo = up(0.1);
-    const hi = up(1.16);
-    const tooth = up(1.32);
+    const hi = up(1.16 * tall);
+    const tooth = up(1.32 * tall);
     out.push(
       sub(
         po(
@@ -82,7 +82,7 @@ function keels(pts: T[], from: number, to: number, fill: S, spot: S | null, spot
       ),
     );
     if (spot) {
-      const c = up(0.62);
+      const c = up(0.62 * tall);
       out.push(sub(ci(spot, r1(c[0] - f.tx * 2), r1(c[1] - f.ty * 2), spotR), 0.4));
     }
   }
@@ -102,26 +102,33 @@ function legs(pts: T[], idx: number[], fill: S, r: number, lean = 6, dangle = 22
 }
 
 /** A rounded millipede head with a cheek plate, a lip and two short elbowed antennae. */
-function head(x: number, y: number, s: number, ant: S, cheek: S, lift = 0): Prim[] {
-  return [
-    ...jointLeg(
-      ant,
-      [
+function head(x: number, y: number, s: number, ant: S, cheek: S, lift = 0, nose = false): Prim[] {
+  /* `nose`: the head tipped down to the sand, antennae angled forward and down. */
+  const a1: XY[] = nose
+    ? [
+        [x + 6 * s, y - 14 * s],
+        [x + 26 * s, y - 18 * s],
+        [x + 40 * s, y + 4 * s],
+      ]
+    : [
         [x + 2 * s, y - 14 * s],
         [x + 10 * s, y - (32 + lift) * s],
         [x + 28 * s, y - (36 + lift) * s],
-      ],
-      6,
-    ),
-    ...jointLeg(
-      ant,
-      [
+      ];
+  const a2: XY[] = nose
+    ? [
+        [x + 14 * s, y - 8 * s],
+        [x + 34 * s, y - 6 * s],
+        [x + 44 * s, y + 16 * s],
+      ]
+    : [
         [x + 12 * s, y - 10 * s],
         [x + 26 * s, y - (24 + lift) * s],
         [x + 42 * s, y - (20 + lift) * s],
-      ],
-      6,
-    ),
+      ];
+  return [
+    ...jointLeg(ant, a1, 6),
+    ...jointLeg(ant, a2, 6),
     el('base', x, y, 23 * s, 19 * s, -10),
     sub(el(cheek, r1(x + 12 * s), r1(y + 10 * s), r1(10 * s), r1(7 * s), -20), 0.45),
     lw(
@@ -131,17 +138,18 @@ function head(x: number, y: number, s: number, ant: S, cheek: S, lift = 0): Prim
   ];
 }
 
-/* Stage 1: a short flat-backed millipede lying in a loose S on the ground. */
+/** Hoopcoil, the juvenile: paler dusky taupe rings and keels, cream spots, amber legs. */
+const juvPal = { base: '#5E544D', second: '#D98A3A', accent: '#F1E4C0', extra: '#2B2522' };
+
+/* Stage 1: a short, plump juvenile lying flat on the sand, head down, nosing the ground. */
 const coilPts: T[] = [
-  [-108, -24, 10],
-  [-92, -38, 13],
-  [-72, -52, 15],
-  [-50, -56, 17],
-  [-28, -46, 18],
-  [-4, -34, 19],
-  [20, -32, 19],
-  [42, -40, 18],
-  [56, -54, 17],
+  [-76, -22, 16],
+  [-58, -36, 29],
+  [-32, -44, 36],
+  [-2, -46, 38],
+  [26, -42, 34],
+  [46, -32, 26],
+  [60, -24, 20],
 ];
 
 const hoopcoil = form({
@@ -149,30 +157,37 @@ const hoopcoil = form({
   family,
   plan: 'myriapod',
   cls: 's',
-  palette,
+  scale: 0.9,
+  palette: juvPal,
   surface: 'glossy',
   pieces: [
-    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 4, 6, 7], 'second', 5.5, -4)),
-    px('body', 'body', 3, { role: 'hook' }, ...rings(coilPts), ...keels(coilPts, 1, 8, 'base', 'accent', 6)),
-    px('legs', 'legFN', 4, { surface: 'chitin' }, ...legs(coilPts, [1, 3, 4, 5, 6, 7], 'second', 5.5, 7)),
-    px('head', 'head', 5, {}, ...head(70, -70, 1, 'second', 'extra', 8)),
+    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 3, 4, 5], 'second', 5.5, -4)),
+    px(
+      'body',
+      'body',
+      3,
+      { role: 'hook' },
+      ...rings(coilPts),
+      ...keels(coilPts, 1, 6, 'base', 'accent', 7.5, 1.02),
+    ),
+    px('legs', 'legFN', 4, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 3, 4, 5], 'second', 6, 7)),
+    px('head', 'head', 5, {}, ...head(72, -24, 1.05, 'second', 'extra', 0, true)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
-      [70, -76],
-      [84, -74],
+      [72, -30],
+      [86, -28],
     ],
     size: 18,
   },
-  head: [70, -70],
-  mouth: [86, -58],
-  center: [-20, -46],
+  head: [72, -24],
+  mouth: [90, -12],
+  center: [-20, -36],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a flat-backed body of square keels, each with a cream spot, lying in a loose S',
-  k: 1,
-  dx: -4,
+  hook: 'a short, plump flat-backed body of cream-brown square keels, lying flat with its head down in the sand',
+  dx: 0,
 });
 
 /* Stage 2: a long marcher, the front third raised high. */
