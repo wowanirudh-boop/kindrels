@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A fjord king crab that wrestles: a spiny juvenile that scuttles low in the kelp grows tall on long kneed legs and finally rears upright to slam rivals with a huge crusher claw.',
   kipgrip: 'Rises high on long legs with knees raised above the shield.',
   kipclinch:
-    'Rears upright on planted hind legs, the shield tall and tilted with longer spines, both claws raised overhead to slam. Fjord fishers say two Quilclinches locked claw to claw can wrestle on the sea floor from one tide to the next.',
+    'Rears upright on planted hind legs, the shield tall and tilted with longer spines, both claws raised overhead to slam. Fjord fishers say two Kipclinches locked claw to claw can wrestle on the sea floor from one tide to the next.',
 };

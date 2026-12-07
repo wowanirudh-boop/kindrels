@@ -185,7 +185,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('cirrip', 30, L.reef), // air: tidal flats
       slot('clodskip', 28, L.reef), // terra: mud flats
       slot('tuskpup', 20, L.reef), // rock: breakwaters, river stones
-      slot('lashrill', 15, L.reef), // fighting: river stones, piers
+      slot('lunspur', 15, L.reef), // fighting: river stones, piers
       slot('cowlspin', 12, L.reef, 'uncommon'), // dark: mangrove pools
       slot('lampip', 12, L.reef, 'uncommon', { periods: NIGHT }), // light: harbour lanes at night
       slot('aurapuff', 3, L.reef, 'rare'), // light, single stage: sunny coastal shallows
@@ -390,7 +390,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'oozegill oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
       'tinselstilt fieldbore fieldtusk cowlspin cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
       'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
-      'rivlantern threnwhelp threndrake lashrill lashbrawl nacrab nacrestone outcrag outbastion ' +
+      'rivlantern threnwhelp threndrake lunspur lunbrute nacrab nacrestone outcrag outbastion ' +
       'noctkit noctvolt jaspling jaspermaw tumbhare tumblebuck ohmbarb ohmgulper tuskpup tuskboulder ' +
       'chasmole chasmseer tickeen ticksentry lockantler undertusk nivisnout aurapuff lyngdrone ' +
       'irnscute lodestride oldbrowse asterfist fifecada',

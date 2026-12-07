@@ -16,6 +16,7 @@ Each family was rendered with `node tools/art-review/run.mjs preview <id>`, look
 | Loamsnout line (sh-3-11, branch Leachmaul) | star-nosed mole (repeat of Chasmole) → pocket gopher | quadruped | 69 → 66% | Cheek pouches packed with loam and orange incisors; sitting, digging, a hulking shoveller, and a long, low sulphur-crusted branch. Names and ids kept. Weak: Leachmaul's blisters still read a little as coins. |
 | Kizzcap → **Kizzgrub** / Kizzbristle (fj-x2-02) | mushroom with a face → emperor-moth caterpillar | fungus → myriapod | 71 → 39% | Green with dark rings and spark-star bristle warts; stage 2 rears like a sphinx with lightning between the tufts. Weak: the tail tip is blunt. |
 | Krilljab → **Kipscut** / Kipgrip / Kipclinch (fj-x3-04) | mantis-shrimp boxer (repeat of Lashrill) → wrestling king crab | crustacean | 69 → 41% | A spiny shield on long kneed legs: crouched, then on stilts with the claw thrust forward, then reared with both claws overhead. |
+| Lashrill → **Lunspur** / Lunbrute; branch Lunswell (sh-2-33) | mantis shrimp (the integrator kept Brawlkin) → spur-winged swan brawler | mantid → avian | n/a → 44% | A young swan with coral wrist spurs; Lunbrute rears in a boxer's guard with its wings forward; Lunswell swims low under sail-arched wings. Weak: Lunswell's blue spur reads a little like a cone. |
 
 ## Flat evolution lines (concept and names kept)
 

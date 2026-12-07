@@ -81,7 +81,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('lazepup', 30, L.strand), // normal: skerries and slipways
       slot('quiddle', 30, L.strand), // normal: Harrowhaven harbour
-      slot('lashrill', 20, L.strand, uncommon), // fighting: rock pools
+      slot('lunspur', 20, L.strand, uncommon), // fighting: rock pools
       slot('tinsbill', 12, L.strand, { ...uncommon, ...NIGHT }), // light/electric: lamp-lit quays
       slot('lampip', 10, L.strand, { ...uncommon, ...NIGHT }), // light: harbour lanes at night
     ],

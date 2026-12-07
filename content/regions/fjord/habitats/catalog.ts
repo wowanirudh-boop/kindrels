@@ -70,7 +70,7 @@ export const FJORD_EXCLUSIVE_FORMS = ids([
   'lomhollow',
   'langrime',
   'leamstorm',
-  'lashtide',
+  'lunswell',
   'lithmurk',
 ]);
 
@@ -177,8 +177,8 @@ export const FJORD_SHARED_FORMS = ids([
   'rivlantern',
   'threnwhelp',
   'threndrake',
-  'lashrill',
-  'lashbrawl',
+  'lunspur',
+  'lunbrute',
   'nacrab',
   'nacrestone',
   'cragpup',

@@ -264,7 +264,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 280,
     cls: 'combat-specialist',
     ai: 'aggressor',
-    team: ['voidhatch', 'wallowmud', 'lashrill'],
+    team: ['voidhatch', 'wallowmud', 'lunspur'],
     intro: 'The dunes slow everyone down. Not my team.',
     defeat: 'Slowed down at last.',
     at: ['redrock-mesa', 14, 20, 'left'],

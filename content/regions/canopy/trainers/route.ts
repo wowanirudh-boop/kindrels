@@ -319,7 +319,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     story: 560,
     cls: 'tactician',
     ai: 'counterSpecialist',
-    team: [m('lashrill', { form: 'lashbrawl' }), m('cowlspin'), m('tinsbill')],
+    team: [m('lunspur', { form: 'lunbrute' }), m('cowlspin'), m('tinsbill')],
     intro: 'Stay on the roots. The mud keeps what it catches.',
     defeat: 'You know the roots now.',
   }),

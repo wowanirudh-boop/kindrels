@@ -162,7 +162,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('redrock-scrub', 'arid', 'red scrub', 'walk', false, L.redrock, [
     ['rubbun', 35],
     ['tuskpup', 25],
-    ['lashrill', 20, 'uncommon'],
+    ['lunspur', 20, 'uncommon'],
     ['leadwart', 15, 'uncommon'],
     ['vanacurl', 10, 'uncommon'],
   ]),

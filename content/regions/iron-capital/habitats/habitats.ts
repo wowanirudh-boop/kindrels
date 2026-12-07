@@ -115,7 +115,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   habitat('frostline-tarn', 'cold', 'frozen tarn', 'water', false, [
     slot('ebbpinch', 35, L.frostline),
     slot('tuskpup', 30, L.frostline),
-    slot('lashrill', 25, L.frostline, 'uncommon'),
+    slot('lunspur', 25, L.frostline, 'uncommon'),
     slot('jamkit', 10, L.frostline),
   ]),
   // Plains: the farmland, and the city's underground (the briefs' city Kindrels are plains).
@@ -181,7 +181,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('zestink', 20, L.tideway),
     slot('shoalgill', 15, L.tideway),
     slot('nimbdip', 10, L.tideway),
-    slot('lashrill', 10, L.tideway),
+    slot('lunspur', 10, L.tideway),
     slot('tuskpup', 10, L.tideway),
     slot('tanglewisp', 6, L.tideway, 'rare', { weather: ['storm', 'rain'] }),
   ]),

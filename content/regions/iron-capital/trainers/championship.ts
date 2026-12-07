@@ -78,7 +78,7 @@ export const IRON_CAPITAL_COUNCIL_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [
       'ebbpinch',
-      'lashrill>lashbrawl',
+      'lunspur>lunbrute',
       'jamkit',
       'twillow>tundrillow',
       'nimbdip>nimbstorm',
@@ -303,7 +303,7 @@ export const IRON_CAPITAL_ROSTER_FAMILIES: readonly { familyId: FamilyId; types:
   fam('ryefawn', 'grass'),
   fam('rivglim', 'metal', 'light'),
   fam('threnwhelp', 'dragon', 'ghost'),
-  fam('lashrill', 'fighting'),
+  fam('lunspur', 'fighting'),
   fam('tenebrit', 'dark', 'poison'),
   fam('jaspling', 'dragon'),
   fam('lithgaze', 'rock', 'psychic'),

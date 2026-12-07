@@ -36,3 +36,4 @@ Chosen by comparing the families' battle-size line-ups side by side (preview ren
   - Kipscut (king crab) in kelp dives and sea caves: fits.
   - Kizzgrub (caterpillar) on a vent slope: acceptable.
   - Jinxnip (ghost crab) in a forest, cellars and dead-wood hollows is a weak climate fit for a beach crab. It is left as is: the slots were placed by ghost type in region data owned by the T24 tracks, so retuning them is their call.
+- **Lashrill → Lunspur** (Lunspur, Lunbrute, Lunswell; a spur-winged swan that boxes with its wing spurs, mantid plan → avian plan), after the Brawlkin ruling. Its region references were replaced like the others. Its slots (reef, tideway, frost line, rock-pool strand) fit a waterbird.

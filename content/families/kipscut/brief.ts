@@ -70,7 +70,8 @@ export const brief: FamilyBrief = {
     'Roster: many crustacean-plan crabs (Dockpinch, Glintnip, Pebclaw and others) carry one oversized crusher on a smooth carapace; this one is the spiny king crab on long kneed legs, and its stages change stance (crouch, stilt, rear).',
     'Archetypes avoided: a red river crab with one giant hammer claw (blue-green, small claws early, spines everywhere); a mantis-shrimp boxer; a pistol shrimp.',
   ],
-  nameNotes: 'Kip (a nap of bristles; its spines) + scuttle / grip / clinch (a wrestling hold). Shared root: Kip-. Quil- was dropped: it shares a first syllable with Quillumen in the Fjord.',
-  alternates: ['Quilhold', 'Quilgrapple'],
-  lore: 'Fjord fishers say two Quilclinches locked claw to claw can wrestle on the sea floor from one tide to the next.',
+  nameNotes:
+    'Kip (a nap of bristles; its spines) + scuttle / grip / clinch (a wrestling hold). Shared root: Kip-. Quil- was dropped: it shares a first syllable with Quillumen in the Fjord.',
+  alternates: ['Kiphold', 'Kipgrapple'],
+  lore: 'Fjord fishers say two Kipclinches locked claw to claw can wrestle on the sea floor from one tide to the next.',
 };
