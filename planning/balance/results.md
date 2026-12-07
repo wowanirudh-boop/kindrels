@@ -191,14 +191,14 @@ Mirror teams where every Kindrel carries two catalog combos whose four moves are
 
 Cooperative combos (doubles): partners split two catalog recipes; the tested side may call Coordinate, the other may not. "Forced" adds Coordinate whenever both partners attack one foe and the side has the CP (a measuring device, not an AI).
 
-| Tier | Forced | Battles | Tested side wins | Coordinate per side-turn | Cooperative combos per battle |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2 | no | 100 | 59% ± 10 | 0.0% | 0.00 |
-| 2 | yes | 100 | 56% ± 10 | 6.6% | 0.17 |
-| 2 | yes | 100 | 52% ± 10 | 11.6% | 0.28 |
-| 3 | no | 60 | 43% ± 13 | 0.0% | 0.00 |
-| 3 | yes | 60 | 42% ± 12 | 3.3% | 0.10 |
-| 3 | yes | 60 | 57% ± 13 | 5.3% | 0.15 |
+| Tier | Forced | Recipes | Battles | Tested side wins | Coordinate per side-turn | Cooperative combos per battle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | no | all | 100 | 59% ± 10 | 0.0% | 0.00 |
+| 2 | yes | all | 100 | 56% ± 10 | 6.6% | 0.17 |
+| 2 | yes | attack pairs | 100 | 52% ± 10 | 11.6% | 0.28 |
+| 3 | no | all | 60 | 43% ± 13 | 0.0% | 0.00 |
+| 3 | yes | all | 60 | 42% ± 12 | 3.3% | 0.10 |
+| 3 | yes | attack pairs | 60 | 57% ± 13 | 5.3% | 0.15 |
 
 ## 7. Difficulty curve
 
@@ -846,7 +846,9 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 
 ## 8. Economy with simulated losses
 
-T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 rival per region) replaced by the strategist-on-Normal losses above: a battle won with chance p costs 1/p − 1 losses (p floored at 20%), each paying that battle's prize. Income = field + halls + finds + championship prizes.
+T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 rival per region) replaced by the losses of a Normal curve above: a battle won with chance p costs 1/p − 1 losses (p floored at 20%), each paying that battle's prize. Income = field + halls + finds + championship prizes. Kit share is of income net of the simulated penalties (– when they exceed income).
+
+### strategist player on normal
 
 | k | Income | Planned penalties | Simulated penalties | Kit cost | Kit share of net | Balance at end |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -858,3 +860,16 @@ T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 riva
 | 5 | 138621 | 25200 | 119458 | 60900 | 318% | 0 |
 | 6 | 186081 | 30800 | 155399 | 80000 | 261% | 0 |
 | 7 | 202211 | 36960 | 151949 | 89800 | 179% | 0 |
+
+### expert player on normal
+
+| k | Income | Planned penalties | Simulated penalties | Kit cost | Kit share of net | Balance at end |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 33760 | 5600 | 50294 | 8650 | – | 0 |
+| 1 | 49640 | 8400 | 74275 | 16000 | – | 0 |
+| 2 | 68660 | 11760 | 47179 | 28650 | 133% | 0 |
+| 3 | 90820 | 15680 | 38212 | 37500 | 71% | 15108 |
+| 4 | 116500 | 20160 | 52788 | 44600 | 70% | 34220 |
+| 5 | 138621 | 25200 | 46746 | 60900 | 66% | 65195 |
+| 6 | 186081 | 30800 | 52206 | 80000 | 60% | 119070 |
+| 7 | 202211 | 36960 | 63507 | 89800 | 65% | 167974 |

@@ -118,7 +118,7 @@ This is a strong signal but depends on two assumptions (the player's kit, and th
 
 - T28's curve plans 2 hall-master losses, 1 councillor and 1 rival per region.
 - With the strategist-on-Normal win rates, expected loss penalties exceed income at k = 0–4. The balance ends at 0 in every region, and the kit is unaffordable.
-- With the expert curve, penalties fall but stay far above plan in the championship (see `results.md` §8).
+- With the expert curve, penalties are about 9× plan at k = 0–1 and 1.7–4× plan from k = 2. The kit is affordable only from k = 3, where the balance first ends above 0 (see `results.md` §8).
 - Prices themselves look sound. The kit is 48–90% of the planned income, and T28's targets hold with the planned losses.
 - The risk is the loss assumption, which depends on the difficulty fix (P6). No price change is proposed.
 
