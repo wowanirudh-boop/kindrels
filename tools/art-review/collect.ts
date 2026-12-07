@@ -14,7 +14,7 @@ const artMods = import.meta.glob<{ default: FormArtModule }>('../../content/fami
 
 /** Pilot-A families in the order of creature-design §3.9. */
 export const PILOT_A = [
-  'shagling',
+  'slateling',
   'curlguard',
   'puffwick',
   'sandsift',
@@ -22,7 +22,7 @@ export const PILOT_A = [
   'nutgrub',
   'brimbub',
   'raggard',
-  'dropod',
+  'dripseed',
   'zapsand',
   'kiteray',
   'echolet',
@@ -40,7 +40,7 @@ export const PILOT_B = [
   'forgling',
   'rimestilt',
   'zingfish',
-  'prickstat',
+  'prongstat',
   'whorlip',
   'sepiro',
   'blarecalf',

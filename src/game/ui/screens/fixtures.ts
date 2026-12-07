@@ -83,7 +83,7 @@ const FAMILY_SPECS: readonly (readonly FormSpec[])[] = [
   ],
   [
     {
-      id: 'dropod',
+      id: 'dripseed',
       types: ['grass'],
       base: [48, 44, 50, 60, 56, 42],
       anatomy: ['legs'],
@@ -251,10 +251,10 @@ const FAMILY_SPECS: readonly (readonly FormSpec[])[] = [
       base: [72, 80, 82, 50, 60, 52],
       anatomy: ['claws', 'legs', 'tail'],
       paths: ['stoneguard', 'charger', 'marathoner'],
-      evolutions: [{ to: 'starwinder', ep: 450 }],
+      evolutions: [{ to: 'starcoil', ep: 450 }],
     },
     {
-      id: 'starwinder',
+      id: 'starcoil',
       types: ['terra', 'astra'],
       base: [90, 92, 96, 88, 80, 70],
       anatomy: ['claws', 'legs', 'tail', 'wings'],
@@ -263,7 +263,7 @@ const FAMILY_SPECS: readonly (readonly FormSpec[])[] = [
   ],
   [
     {
-      id: 'shagling',
+      id: 'slateling',
       types: ['normal'],
       base: [60, 52, 56, 36, 50, 40],
       anatomy: ['horns', 'legs'],
@@ -439,7 +439,7 @@ const PARTY: KindrelSpec[] = [
   { form: 'glasstorm', level: 26, region: 'starwell', hpFraction: 0.15 },
   { form: 'brimbub', level: 9, region: 'tidewater', ep: 30 },
   { form: 'narwee', level: 14, region: 'tidewater', hpFraction: 0 },
-  { form: 'shagling', level: 11, region: 'terrace' },
+  { form: 'slateling', level: 11, region: 'terrace' },
   { form: 'raggard', level: 16, region: 'tidewater', nickname: 'Tatters' },
 ];
 
@@ -449,7 +449,7 @@ const STORAGE_FORMS = [
   'puffwick',
   'zapsand',
   'curlguard',
-  'dropod',
+  'dripseed',
   'seedroller',
   'duneloop',
   'beaconbill',

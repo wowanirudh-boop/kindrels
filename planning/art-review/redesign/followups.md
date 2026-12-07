@@ -6,7 +6,7 @@ Integrator rulings of 2026-12-07; fixes are assigned later.
 
 - **Slushtusk** (P13): a giant ice beaver, a repeat of Jamkit (P07), which keeps the beaver.
 - **Mythroll** (P09): an armadillo, a repeat of Ferrumble (P04).
-- **Pagorime** (P11, Pagofin's final stage): a walrus, a repeat of Kragtusk (P07), which keeps the walrus.
+- **Pagorime** (P11, Pagofin's final stage): a walrus, a repeat of Kragtitan (P07), which keeps the walrus.
 - **Tuskfloe** (Tuskpup's regional branch): still reads close to a seal (T23b-d's note).
 
 ## Region wild and dig tables that disagree with the briefs
@@ -17,7 +17,7 @@ Integrator rulings of 2026-12-07; fixes are assigned later.
 
 | Habitat (climate) | Form | Brief climates |
 |---|---|---|
-| canopy/savanna-grass (plains) | moxling | forest |
+| canopy/savanna-grass (plains) | moxidart | forest |
 | canopy/sinkhole-galleries (forest, underground) | meltbead | hot |
 | canopy/sinkhole-dig (forest, underground) | jotquoll | arid/plains + underground |
 | canopy/sinkhole-dig (forest, underground) | loamsnout | cold/plains |

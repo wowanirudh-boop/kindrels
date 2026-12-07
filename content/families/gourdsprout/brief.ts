@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dropod line (mangrove plant, green pod body); here the body is a teal bottle trunk with a waterline, never a pod or a leaf head.',
+    'Roster: Dripseed line (mangrove plant, green pod body); here the body is a teal bottle trunk with a waterline, never a pod or a leaf head.',
     'Archetypes avoided: a walking tree that is really a rock; a coconut-headed palm with three heads; a pot or jug with a face. It has a distinct bud head with brow and jaw above a scaled trunk body, frond hands and root legs.',
   ],
   nameNotes:

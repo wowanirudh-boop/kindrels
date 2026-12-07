@@ -64,30 +64,30 @@ Every form is one of the twelve pilot families (stand-ins, `FJORD_STAND_IN_PROVE
 types, not the forms, are the plan: a real Fjord Isles catalog replaces a slot with a form of
 the same types and the diversity checks keep passing. `*` marks rare (evolved) slots.
 
-| Habitat                 | Area            | Climate             | Method | Level (‰) | Stand-ins (types)                                                                                        |
-| ----------------------- | --------------- | ------------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------- |
-| `strand-shore`          | `harrow-strand` | coast               | walk   | 40–120    | shagling (normal), nutgrub (bug), zapsand (rock/electric), ledgehorn (normal/rock)*                      |
-| `strand-tide`           | `harrow-strand` | coast               | water  | 60–140    | puffwick (water), narwee (water/ice), beaconbill (water/light)*                                          |
-| `kelp-water`            | `kelp-sound`    | coast               | water  | 200–300   | narwee (water/ice), stiltsprout (grass/water), zapsand (rock/electric), spirewhal (water/ice)*           |
-| `kelp-dive`             | `kelp-sound`    | coast               | dive   | 220–320   | narwee (water/ice), beaconbill (water/light), brimbub (fire/poison), spirewhal (water/ice)*              |
-| `kelp-islet`            | `kelp-sound`    | coast               | walk   | 190–290   | raggard (ghost), echolet (normal), pennantom (ghost/air)_, choirwing (psychic)_                          |
-| `cliff-thrift`          | `cliff-walk`    | coast               | walk   | 240–340   | kiteray (dragon), ledgehorn (normal/rock), pennantom (ghost/air), raydrake (dragon/air)*                 |
-| `sea-cave-galleries`    | `sea-caves`     | coast, underground  | walk   | 280–380   | echolet (normal), raggard (ghost), hushfang (dark)_, choirwing (psychic)_                                |
-| `sea-cave-pools`        | `sea-caves`     | coast, underground  | water  | 280–380   | narwee (water/ice), beaconbill (water/light), hushfang (dark)*                                           |
-| `sea-cave-dig`          | `sea-caves`     | coast, underground  | dig    | 280–380   | sandsift (terra), zapsand (rock/electric), starwinder (terra/astra)*                                     |
-| `moor-heath`            | `heather-moor`  | plains              | walk   | 100–180   | shagling (normal), curlguard (fighting/metal), nutgrub (bug), seedroller (bug/grass)_, kiteray (dragon)_ |
-| `moor-peat`             | `heather-moor`  | plains              | walk   | 120–200   | raggard (ghost), brimbub (fire/poison), dropod (grass), hushfang (dark)*                                 |
-| `copper-mine-galleries` | `copper-mine`   | plains, underground | walk   | 320–420   | curlguard (fighting/metal), zapsand (rock/electric), echolet (normal), platefist (fighting/metal)*       |
-| `copper-mine-dig`       | `copper-mine`   | plains, underground | dig    | 320–420   | sandsift (terra), brimbub (fire/poison), tierback (normal/rock)*                                         |
-| `pine-floor`            | `pine-isles`    | forest              | walk   | 150–250   | dropod (grass), nutgrub (bug), raggard (ghost), seedroller (bug/grass)_, hushfang (dark)_                |
-| `pine-sound`            | `pine-isles`    | forest              | water  | 160–260   | stiltsprout (grass/water), dropod (grass), mangrovern (grass/water)*                                     |
-| `glacier-snow`          | `glacier-field` | cold                | walk   | 440–560   | shagling (normal), ledgehorn (normal/rock), kiteray (dragon)_, choirwing (psychic)_                      |
-| `glacier-melt`          | `glacier-field` | cold                | water  | 460–580   | narwee (water/ice), spirewhal (water/ice)*, raggard (ghost)                                              |
-| `vent-grate`            | `vent-fields`   | hot                 | walk   | 520–640   | brimbub (fire/poison), zapsand (rock/electric), sandsift (terra), brimboil (fire/poison)*                |
-| `vent-slope`            | `vent-fields`   | hot                 | walk   | 540–660   | curlguard (fighting/metal), duneloop (terra), brimbub (fire/poison), platefist (fighting/metal)*         |
-| `vent-springs`          | `vent-fields`   | hot                 | water  | 530–650   | puffwick (water), brimboil (fire/poison)*                                                                |
-| `basalt-sand`           | `basalt-flats`  | arid                | walk   | 620–740   | sandsift (terra), duneloop (terra), zapsand (rock/electric), starwinder (terra/astra)*                   |
-| `basalt-gully`          | `basalt-flats`  | arid                | walk   | 640–760   | hushfang (dark), raggard (ghost), ledgehorn (normal/rock), tierback (normal/rock)*                       |
+| Habitat                 | Area            | Climate             | Method | Level (‰) | Stand-ins (types)                                                                                         |
+| ----------------------- | --------------- | ------------------- | ------ | --------- | --------------------------------------------------------------------------------------------------------- |
+| `strand-shore`          | `harrow-strand` | coast               | walk   | 40–120    | slateling (normal), nutgrub (bug), zapsand (rock/electric), ledgehorn (normal/rock)*                      |
+| `strand-tide`           | `harrow-strand` | coast               | water  | 60–140    | puffwick (water), narwee (water/ice), beaconbill (water/light)*                                           |
+| `kelp-water`            | `kelp-sound`    | coast               | water  | 200–300   | narwee (water/ice), stiltsprout (grass/water), zapsand (rock/electric), spirewhal (water/ice)*            |
+| `kelp-dive`             | `kelp-sound`    | coast               | dive   | 220–320   | narwee (water/ice), beaconbill (water/light), brimbub (fire/poison), spirewhal (water/ice)*               |
+| `kelp-islet`            | `kelp-sound`    | coast               | walk   | 190–290   | raggard (ghost), echolet (normal), pennantom (ghost/air)_, choirwing (psychic)_                           |
+| `cliff-thrift`          | `cliff-walk`    | coast               | walk   | 240–340   | kiteray (dragon), ledgehorn (normal/rock), pennantom (ghost/air), raydrake (dragon/air)*                  |
+| `sea-cave-galleries`    | `sea-caves`     | coast, underground  | walk   | 280–380   | echolet (normal), raggard (ghost), hushfang (dark)_, choirwing (psychic)_                                 |
+| `sea-cave-pools`        | `sea-caves`     | coast, underground  | water  | 280–380   | narwee (water/ice), beaconbill (water/light), hushfang (dark)*                                            |
+| `sea-cave-dig`          | `sea-caves`     | coast, underground  | dig    | 280–380   | sandsift (terra), zapsand (rock/electric), starcoil (terra/astra)*                                        |
+| `moor-heath`            | `heather-moor`  | plains              | walk   | 100–180   | slateling (normal), curlguard (fighting/metal), nutgrub (bug), seedroller (bug/grass)_, kiteray (dragon)_ |
+| `moor-peat`             | `heather-moor`  | plains              | walk   | 120–200   | raggard (ghost), brimbub (fire/poison), dripseed (grass), hushfang (dark)*                                |
+| `copper-mine-galleries` | `copper-mine`   | plains, underground | walk   | 320–420   | curlguard (fighting/metal), zapsand (rock/electric), echolet (normal), platefist (fighting/metal)*        |
+| `copper-mine-dig`       | `copper-mine`   | plains, underground | dig    | 320–420   | sandsift (terra), brimbub (fire/poison), tierback (normal/rock)*                                          |
+| `pine-floor`            | `pine-isles`    | forest              | walk   | 150–250   | dripseed (grass), nutgrub (bug), raggard (ghost), seedroller (bug/grass)_, hushfang (dark)_               |
+| `pine-sound`            | `pine-isles`    | forest              | water  | 160–260   | stiltsprout (grass/water), dripseed (grass), mangrovern (grass/water)*                                    |
+| `glacier-snow`          | `glacier-field` | cold                | walk   | 440–560   | slateling (normal), ledgehorn (normal/rock), kiteray (dragon)_, choirwing (psychic)_                      |
+| `glacier-melt`          | `glacier-field` | cold                | water  | 460–580   | narwee (water/ice), spirewhal (water/ice)*, raggard (ghost)                                               |
+| `vent-grate`            | `vent-fields`   | hot                 | walk   | 520–640   | brimbub (fire/poison), zapsand (rock/electric), sandsift (terra), brimboil (fire/poison)*                 |
+| `vent-slope`            | `vent-fields`   | hot                 | walk   | 540–660   | curlguard (fighting/metal), duneloop (terra), brimbub (fire/poison), platefist (fighting/metal)*          |
+| `vent-springs`          | `vent-fields`   | hot                 | water  | 530–650   | puffwick (water), brimboil (fire/poison)*                                                                 |
+| `basalt-sand`           | `basalt-flats`  | arid                | walk   | 620–740   | sandsift (terra), duneloop (terra), zapsand (rock/electric), starcoil (terra/astra)*                      |
+| `basalt-gully`          | `basalt-flats`  | arid                | walk   | 640–760   | hushfang (dark), raggard (ghost), ledgehorn (normal/rock), tierback (normal/rock)*                        |
 
 Totals: 82 slots, 17 underground (21 %, the draft asks for at least 10 %), all 19 types wild.
 The most common type is water at 16 of 82 slots (19.5 %): that is the headroom against the 20 %

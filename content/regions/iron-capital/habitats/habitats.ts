@@ -126,7 +126,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('fieldbore', 15, L.harvestLane),
     slot('ryefawn', 15, L.harvestLane),
     slot('rushpip', 15, L.harvestLane),
-    slot('furlin', 15, L.harvestLane),
+    slot('furlcoil', 15, L.harvestLane),
     slot('folihop', 12, L.harvestLane),
     slot('fenstilt', 12, L.harvestLane),
     slot('sparkflue', 12, L.harvestLane),
@@ -139,10 +139,10 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('sunpray', 12, L.harvestLane, 'uncommon', { periods: EVENING }),
     slot('croakbrawl', 3, L.harvestLane, 'rare'),
     slot('eavehang', 3, L.harvestLane, 'rare'),
-    slot('twinkgeck', 3, L.harvestLane, 'rare'),
+    slot('thatchgeck', 3, L.harvestLane, 'rare'),
     slot('tapermoth', 3, L.harvestLane, 'rare', { periods: ['night'] }),
     slot('tombcarp', 3, L.harvestLane, 'rare', { periods: ['night'] }),
-    slot('undertusk', 2, L.harvestLane, 'very-rare'),
+    slot('ridgetusk', 2, L.harvestLane, 'very-rare'),
   ]),
   // Arid: the quarry desert.
   habitat('quarry-scrub', 'arid', 'quarry scrub', 'walk', false, [
@@ -177,7 +177,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   ]),
   habitat('tideway-channel', 'coast', 'open channel', 'water', false, [
     slot('sheenink', 25, L.tideway),
-    slot('shockfin', 20, L.tideway),
+    slot('shockbarb', 20, L.tideway),
     slot('zestink', 20, L.tideway),
     slot('shoalgill', 15, L.tideway),
     slot('nimbdip', 10, L.tideway),

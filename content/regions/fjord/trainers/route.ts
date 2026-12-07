@@ -362,7 +362,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     title: 'Nomad',
     relLevel: [720, 760],
     aiProfile: 'strategist',
-    members: [m('humdrom', 'humseer'), m('jadebud', 'jadebloom'), m('thrasaur')],
+    members: [m('humdrom', 'humseer'), m('jadebud', 'jadeleaf'), m('thrasaur')],
     intro: ['The rain never reaches here. Nor do many travellers.'],
     defeat: ['A traveller worth meeting.'],
   }),

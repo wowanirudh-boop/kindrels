@@ -175,8 +175,8 @@ const gravebat = form({
   batch: 'P05',
 });
 
-const gravewing = form({
-  id: 'gravewing',
+const graveshroud = form({
+  id: 'graveshroud',
   family,
   plan: 'chiropter',
   cls: 'm',
@@ -267,5 +267,5 @@ const gravewing = form({
 
 export default {
   provenance: provenance('content/families/gravebat/brief.ts', 'P05', 1),
-  arts: [gravebat, gravewing],
+  arts: [gravebat, graveshroud],
 } satisfies FormArtModule;

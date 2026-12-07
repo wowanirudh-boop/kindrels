@@ -20,7 +20,7 @@ const slot = (types: string[][], parentless = false): FamilySlot =>
   }) as FamilySlot;
 
 describe('family data kit', () => {
-  const shag = loadBriefs().get('shagling');
+  const shag = loadBriefs().get('slateling');
 
   it('matches a brief to a slot by stage, parent and types (type order ignored)', () => {
     expect(shag).toBeDefined();
@@ -54,7 +54,7 @@ describe('family data kit with a slot', () => {
     const s = slot([['normal'], ['normal', 'rock'], ['normal', 'rock']]);
     s.home = 'fjord';
     const built = buildFamily({
-      brief: loadBriefs().get('shagling') as never,
+      brief: loadBriefs().get('slateling') as never,
       slot: s,
       indexes: new Map([
         ['zz-x3-01-a', 11],

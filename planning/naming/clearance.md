@@ -1055,3 +1055,45 @@ These are names checked on `main` before the T23b renames replaced them. They ar
 | Jutpup | clear |  |
 | Oozegill | clear |  |
 | Twinkcap | conflict | Reclassified by integrator of N1: leading syllable 'twink' is English sexual slang; offensive-meaning rule makes this a conflict. Also near Pont Packaging TWINCAP (unrelated class). No TM record for Twinkcap (batched Justia/USPTO search). |
+
+## Applied renames
+
+Applied by the creatures integrator on 2026-12-07 with `npm run family:rename` (ids follow names; plan.json, region and story references, tests and talent node ids included). All 32 conflicts (Tier A and B) plus the 3 linked forms. Three names are invented and still need N1's screen: **Thatchgeck**, **Jadeleaf**, **Ridgetusk**. Every new name passes the repository name checker (length, distance ≥ 3, no shared 5-letter prefix, no shared first syllable in a region, namescan).
+
+| Old | New | N1 class | Kind | Reason |
+|---|---|---|---|---|
+| Bladewing | Bladehawker | A | form of Bladedart | N1's first clear option; a hawker is a dragonfly |
+| Candlecap | Chandlewisp | A | family | first clear option; fits the wisp-borne ghost-pipe bud (T23c-franchise is redesigning it; name only) |
+| Cosmolamp | Cosmoflare | A | family | Cometfly (first clear) shares the first syllable with Coronip in Tidewater; next clear option |
+| Forgemaul | Forgewyrm | A | form of Forgling | first clear option; metal/dragon final |
+| Frostmantle | Frostshawl | A | form of Frostbur | first clear option; keeps the lichen-mantle read |
+| Galvantis | Gaunstrike | A | family | first clear option |
+| Geypup | Gusherpup | A | family | first clear option |
+| Geyspout | Gushspout | linked | form of Gusherpup | matched to Gusherpup |
+| Gizzchick | Gnawchick | A | family | Gulletchick (first clear) shares the first syllable with Gulpuff in Starwell; next clear pair |
+| Gizzcondor | Gnawcondor | linked | form of Gnawchick | matched to Gnawchick |
+| Gravewing | Graveshroud | A | form of Gravebat | first clear option |
+| Grizzpark | Gristkit | linked | family | first clear option; whole grizz- family renamed |
+| Grizzvolt | Gristshade | A | form of Gristkit | first clear option; fits the parasol-tail ground squirrel |
+| Moxling | Moxidart | A | family | first clear option; keeps the Moxi- line |
+| Prickstat | Prongstat | A | family | first clear option |
+| Prickstorm | Prongstorm | A | form of Prongstat | first clear option, matched |
+| Shagling | Slateling | A | family (pilot A) | first clear option |
+| Starwinder | Starcoil | A | form of Sandsift | first clear option |
+| Swirlink | Swashink | A | form of Sheenink | clear; keeps the line's -ink (Sheenink, Sigilink) over Sheencoil |
+| Twinkgeck | Thatchgeck | A | family | INVENTED (N1 to screen): N1's options assume the old mushroom; Thatch- from N1's clear Thatchcap fits the mossy rooftop gecko. Tuftgeck shared a first syllable with Tuffcub |
+| Voidwarden | Voidlidder | A | form of Voidhatch | first clear option; trapdoor lid |
+| Wobfin | Woblobe | A | family | first clear option; a lobe-finned walking fish |
+| Cobblehulk | Cobblebrute | B | form of Cobblecalf | first clear option |
+| Dropod | Dripseed | B | family (pilot A, a starter) | first clear option; PLAYTEST.md updated |
+| Furlin | Furlcoil | B | family | first clear option |
+| Hailbrute | Hailbrawn | B | form of Hailcub | first clear option |
+| Impyre | Impcinder | B | form of Impkin | first clear option |
+| Jadebloom | Jadeleaf | B | form of Jadebud | INVENTED (N1 to screen): N1's options are flowers; the line is now a leaf katydid (T23c-franchise is redesigning it; name only) |
+| Jadespine | Jadethorn | B | form of Jadebud | first clear option; a thorn katydid |
+| Kragtusk | Kragtitan | B | family | first clear option |
+| Lithrune | Lithglyph | B | form of Lithgaze | first clear option |
+| Maulpaw | Maulbruin | B | family | first clear option |
+| Shockfin | Shockbarb | B | family | first clear option; a barb is a fish (the line is a betta) |
+| Undertusk | Ridgetusk | B | family | INVENTED (N1 to screen): Upheaver and Uprootusk share the first syllable with Uplume in Sky Shelf; a P12 r-name for the mud-plated boar |
+| Zenibound | Zenorbit | B | family | first clear option |

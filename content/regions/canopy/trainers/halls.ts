@@ -98,7 +98,7 @@ const pyramidMaster = trainer({
   story: 250,
   cls: 'combat-specialist',
   ai: 'strategist',
-  team: [m('marblenip'), m('threnwhelp'), m('jaspling'), m('mossnip'), m('moxling')],
+  team: [m('marblenip'), m('threnwhelp'), m('jaspling'), m('mossnip'), m('moxidart')],
   intro: 'The builders carved dragons on every step. They were not decoration.',
   defeat: 'The old stones approve. The Step Crest is yours.',
 });
@@ -113,7 +113,7 @@ const pyramidJuniors = [
     story: 230,
     cls: 'warden',
     ai: 'defensive',
-    team: [m('onyxcoil'), m('moxling')],
+    team: [m('onyxcoil'), m('moxidart')],
     intro: 'I sweep these steps every morning. Today I sweep you.',
     defeat: 'Swept aside. Fair enough.',
   }),

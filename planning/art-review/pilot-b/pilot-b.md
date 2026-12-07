@@ -24,10 +24,10 @@ Regenerate with `node tools/art-review/run.mjs pilot-b x planning/art-review/pil
 | Lumoris → Solmoris | climber | light → light/psychic | First Wilds | A slow loris: huge eyes in umber teardrop rings, grasping hands with finger seams, a soft cream ruff with a few sun-ray points (hook). Solmoris is a long-tailed langur with a two-layer sunburst ruff and orchid eyes. |
 | Glacinip → Glaciclaw → Glaciwyrm | drake | dragon/ice ×3 | Fjord Isles | An indigo frost drake: horned skull, frost belly, a ridge of cyan hexagonal ice facets down spine and tail (hook). The pup has wing buds; Glaciclaw raises membrane wings with finger spars and a frosted trailing edge; Glaciwyrm rears a long neck with wings spread. |
 | Thornash → Kilnthorn | saurian | fire → fire/terra | Starwell Desert | A thorny-devil lizard covered in conical spines with ember tips (hook), dark saddles and a false-head knob. Kilnthorn raises its chest, grows a frill of ember spines and cinder bands. |
-| Forgling → Forgestrut → Forgemaul | theropod | metal → metal → metal/dragon | Iron Capital | A cassowary: charcoal hair-plumage, dagger toe claw, a bevelled brass casque that grows each stage (hook). The chick is striped; Forgestrut adds the blue neck, red wattles and a layered plumage mantle; Forgemaul charges with an anvil-horn casque and a plated tail. |
+| Forgling → Forgestrut → Forgewyrm | theropod | metal → metal → metal/dragon | Iron Capital | A cassowary: charcoal hair-plumage, dagger toe claw, a bevelled brass casque that grows each stage (hook). The chick is striped; Forgestrut adds the blue neck, red wattles and a layered plumage mantle; Forgewyrm charges with an anvil-horn casque and a plated tail. |
 | Rimestilt → Rimeheron | wader | ice → ice/air | Terrace Highlands | A snow heron: S-neck, dark dagger bill and eye stripe, slate flight feathers; crest plumes whose tips are frozen into faceted ice (hook). Rimeheron adds breast plumes and three swept crescent back plumes. |
 | Zingfish → Zingspear | avian | electric/water ×2 | Canopy Ruins | A kingfisher: big head, long dark dagger bill (hook), orange breast, cyan zigzag on the wing. Zingspear hovers head-down before a dive, wings raised, with a zigzag spark crest. |
-| Prickstat → Prickstorm | round | electric ×2 | Terrace Highlands | A hedgehog in lemon spines that kink like sparks with cyan tips (hook); snout, ear and clawed paws peek out of the curled ball. Prickstorm half-uncurls on jointed hind legs with a crown of spark spines. |
+| Prongstat → Prongstorm | round | electric ×2 | Terrace Highlands | A hedgehog in lemon spines that kink like sparks with cyan tips (hook); snout, ear and clawed paws peek out of the curled ball. Prongstorm half-uncurls on jointed hind legs with a crown of spark spines. |
 | Whorlip → Venowhorl | shelled | poison/water ×2 | Tidewater Delta | A sea snail on an acid-green foot with drip papillae, eye stalks and a siphon; no face on the shell. Whorlip has a globe moon-snail shell with a spiral band (hook); Venowhorl a stepped cone shell and a barbed venom harpoon. |
 | Sepiro → Sepiomind | tentacled | psychic/water ×2 | Fjord Isles | A cuttlefish: shield mantle with a rippled fin skirt and violet chromatophore rings (hook), arms with sucker strips, a club tentacle. Sepiomind has a long mantle with a large target ring and raises its front arms in display. |
 | Blarecalf → Blarehorn | pinniped | water → water/normal | Fjord Isles | A slate-teal elephant seal with a wet-sheen streak and clawed flippers. The pup is round with a whiskered muzzle; the bull rears with a folded chest shield, scars, an open jaw and the hanging trunk-nose (hook). |
@@ -38,13 +38,13 @@ Regenerate with `node tools/art-review/run.mjs pilot-b x planning/art-review/pil
 | Whirrmoth → Tempestmoth | moth | air/bug ×2 | Sky Shelf | A hummingbird hawk-moth: furry thorax, banded abdomen, swept crescent forewings (hook), small orange hindwings, a fanned tail tuft. Tempestmoth is longer, wings swept further, proboscis uncoiled. |
 | Sporestar → Sporegrove | fungus | terra/grass ×2 | First Wilds | An earthstar fungus: an ochre spore sac with a beaked pore standing on split star rays (hook) with a cream inner layer. Sporegrove has more, longer rays in a stride, moss tufts and a soil mound. |
 
-**Type coverage.** All 19 types are a primary type of at least one family (electric twice: Zingfish and Prickstat); 19 of the 20 families have at least one dual-typed form (Prickstat's line is pure electric). **Regions:** Tidewater 3, Terrace 2, Starwell 2, Fjord 3, Canopy 4, Sky Shelf 2, Iron Capital 1, First Wilds 3.
+**Type coverage.** All 19 types are a primary type of at least one family (electric twice: Zingfish and Prongstat); 19 of the 20 families have at least one dual-typed form (Prongstat's line is pure electric). **Regions:** Tidewater 3, Terrace 2, Starwell 2, Fjord 3, Canopy 4, Sky Shelf 2, Iron Capital 1, First Wilds 3.
 
 ## Honest judgment per family
 
 Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
 
-- **Good** (reads as the animal at every size, stages clearly distinct): Nocivet line, Lofthop, Glacinip line, Thornash line, Forgling line (after a revision), Zingfish, Prickstat line, Whorlip, Spindot line, Whirrmoth line, Fernokap line (after a texture pass).
+- **Good** (reads as the animal at every size, stages clearly distinct): Nocivet line, Lofthop, Glacinip line, Thornash line, Forgling line (after a revision), Zingfish, Prongstat line, Whorlip, Spindot line, Whirrmoth line, Fernokap line (after a texture pass).
 - **Fair** (reads correctly, with a named weakness):
   - Driftloft: the gliding flap reads at card size; the 48 px silhouette is compact.
   - Thumpjaw: rebuilt once; now a rearing, tusked hippo, but still busy at 48 px and the hind paws are lumpy.
@@ -63,7 +63,7 @@ Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
 
 - **Raggard → Pennantom** (brief v5): no rectangle. Raggard is a rearing ghost stoat whose *tail* is the pennant: it waves behind the body with the indigo stripe following the wave, a tattered hem and a forked end; body, belly, forepaws and a wisp below the hip stay visible. Pennantom adds a swept cloth mane with a stripe and two sky-blue streamers at the fork. Two earlier attempts (a cape over the whole body, then a rising tail) read as a blanket and as a bat wing and were dropped.
 - **Hushfang** (Echolet brief v4): the elbows now sit just above the back and the membranes lie flat along it like a mantle; no tent or peak, a clear quadruped silhouette.
-- **Sandsift, Duneloop, Starwinder** (brief v3): a row of keeled dorsal saddle scales (cream star scales on Starwinder), a lateral scale-row seam, a three-bead tail rattle, a viper jowl and a dark eye stripe; Starwinder's star dots are linked by a constellation line. A brow horn was tried and dropped (it read as a cat ear), and jaw scale seams were dropped (they read as teeth).
+- **Sandsift, Duneloop, Starcoil** (brief v3): a row of keeled dorsal saddle scales (cream star scales on Starcoil), a lateral scale-row seam, a three-bead tail rattle, a viper jowl and a dark eye stripe; Starcoil's star dots are linked by a constellation line. A brow horn was tried and dropped (it read as a cat ear), and jaw scale seams were dropped (they read as teeth).
 - **Narwee, Spirewhal** (brief v3): a deep-blue `extra` slot for narwhal mottling, flipper edges, a third throat groove and a blowhole crescent. A row of dorsal-ridge bumps was tried and dropped (it read as bubbles).
 - **Platefist vs Glasstorm** (Zapsand brief v5): Glasstorm now stands on four pillar legs as a high-shouldered stone beast, with glass shards along the spine. Silhouette overlap with Platefist fell from 64% to 45% (ΔE unchanged at 14); Zapsand–Glasstorm stage overlap is 60%.
 
@@ -73,7 +73,7 @@ Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
 - **Gate 1 (silhouette):** all 44 new forms and the fixed pilot A forms pass lint v3 with no errors; hooks add at least 2% of the 64 px silhouette; stage overlaps are at most 0.76 (Glaciclaw–Glaciwyrm). The blind check by a fresh session is for the separate reviewer.
 - **Gate 2 (line-up):** heights are exact by class (size table unchanged); see `lineup.png`.
 - **Gate 3 (type readability):** shape cues declared for every primary type; the 48 px detail test and render caps pass. The blind type quiz is for the separate reviewer.
-- **Gate 4 (look-alike):** across all 74 forms of pilot A and B, no pair reaches overlap ≥ 0.80 with ΔE < 15. Closest pairs: Puffwick–Prickstorm 0.80 (ΔE 107), Brimbub–Prickstat 0.73 (ΔE 15.3; both round and yellow, a watch item), Curlguard–Puffwick 0.74. Franchise look-alike watch notes are in each brief.
+- **Gate 4 (look-alike):** across all 74 forms of pilot A and B, no pair reaches overlap ≥ 0.80 with ΔE < 15. Closest pairs: Puffwick–Prongstorm 0.80 (ΔE 107), Brimbub–Prongstat 0.73 (ΔE 15.3; both round and yellow, a watch item), Curlguard–Puffwick 0.74. Franchise look-alike watch notes are in each brief.
 - **Gate 5 (batch):** palette spread, plan share and same-plan look-alikes pass for the 32 families.
 
 ## Decisions taken in this track (minor)
@@ -81,7 +81,7 @@ Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
 1. **No `animate` family.** The plan is defined as "an object come alive", which conflicts with gate 4's object-with-a-face rule and the owner's notes. The 20th family uses `avian` (a kingfisher, distinct from Puffwick). Reversible: an animate family can be added later if the owner wants one.
 2. **Names, regions, types and identity colours** were fixed up front in one allocation table, checked against the name rules and the palette-spread rule before drawing.
 3. **Pebclaw is drawn front-on** like the crustacean yardstick, not facing right.
-4. **Anatomy:** snails use `noLegs`; Venowhorl adds `stinger`; Sepiro line is `floating` with a swim idle; Driftloft has `wings` for its gliding flaps; Spindot drops the plan's default stinger; Forgemaul adds `tail`.
+4. **Anatomy:** snails use `noLegs`; Venowhorl adds `stinger`; Sepiro line is `floating` with a swim idle; Driftloft has `wings` for its gliding flaps; Spindot drops the plan's default stinger; Forgewyrm adds `tail`.
 5. **Packed interior lines:** some group C forms draw several short seams as one open path. Counted per sub-path they still stay at or under 19 lines, within the cap of 24.
 6. **Palettes** per family are in each brief.
 7. **Pose test timeout** (`src/game/art/kindrel/pose.test.ts`) raised to 30 s: the test walks every form through every clip and took 5.1 s with 74 forms under the full suite.

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'sandsift',
       root: 'sandsift',
-      forms: ['sandsift', 'duneloop', 'starwinder'],
+      forms: ['sandsift', 'duneloop', 'starcoil'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -506,7 +506,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
         evolutions: [
           {
-            to: 'starwinder',
+            to: 'starcoil',
             ep: 450,
             conditions: [],
           },
@@ -514,12 +514,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'starwinder',
+        id: 'starcoil',
         index: 825,
         familyId: 'sandsift',
         stage: 3,
         final: true,
-        name: 'Starwinder',
+        name: 'Starcoil',
         types: ['terra', 'astra'],
         base: {
           hp: 84,
@@ -767,7 +767,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'starwinder',
+        formId: 'starcoil',
         habitats: ['dunes', 'the observatory ruins'],
         climates: ['arid'],
         underground: false,
@@ -781,6 +781,6 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sandsift:
     'A desert snake that rears its neck in an S-curve; its tail curls into a loop, and at the final the loop becomes a star map.',
   duneloop: 'Adds the tail loop; three spots.',
-  starwinder:
+  starcoil:
     'Rears tall; the spots become pale stars on a night-blue stripe along the back. Old maps of the desert sky were copied from the backs of sleeping Starwinders.',
 };

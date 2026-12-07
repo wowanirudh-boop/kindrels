@@ -90,10 +90,10 @@ describe('chapter 0 and the first partner', () => {
     const system = createSliceSaveSystem(createMemoryStorage());
     const g = SliceGame.create(system, 7, { now: () => 1_700_000_000_000 });
     const log: Log = { said: [], battles: [], prompts: [] };
-    const dropod = STARTER_FORMS[1] as FormId;
+    const dripseed = STARTER_FORMS[1] as FormId;
     const scripts = scriptsFor(g, log, (options) =>
-      options.length === STARTER_FORMS.length && options.some((o) => o.startsWith('Dropod'))
-        ? options.findIndex((o) => o.startsWith('Dropod'))
+      options.length === STARTER_FORMS.length && options.some((o) => o.startsWith('Dripseed'))
+        ? options.findIndex((o) => o.startsWith('Dripseed'))
         : 0,
     );
 
@@ -120,7 +120,7 @@ describe('chapter 0 and the first partner', () => {
     scripts.enterArea('stiltmoor');
     await scripts.idle();
     expect(log.prompts).toContain(STARTER_PROMPT);
-    expect(g.party().map((k) => k.formId)).toEqual([dropod]);
+    expect(g.party().map((k) => k.formId)).toEqual([dripseed]);
     expect(g.party()[0]?.level).toBe(5);
     expect(g.party()[0]?.capture.method).toBe('starter');
     expect(flag(g, STARTER_FLAG)).toBe(true);

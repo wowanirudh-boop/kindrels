@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dropod line (mangrove plant); Zirbud has a cone body and needle crown, never leaves or a pod.',
+    'Roster: Dripseed line (mangrove plant); Zirbud has a cone body and needle crown, never leaves or a pod.',
     'Archetypes avoided: a rock creature that mimics a tree; a quadruped with a plant bulb on its back; a grass seedling with a single leaf on its head.',
   ],
   nameNotes: 'Zirbel (stone pine) + bud; Zir + cone + pine. Shared "Zir".',
