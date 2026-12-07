@@ -181,7 +181,7 @@ const threnwhelp = form({
       'head',
       'head',
       7,
-      sub(tuft('base', [46, -158], [14, -178], 3, 28), 0.45),
+      sub(tuft('base', [42, -152], [8, -168], 3, 30), 0.45),
       el('base', 66, -142, 34, 28, -10),
       ...muzzle('base', 100, -128, 28, 13, { rot: -10 }),
       sub(lf('base', 44, -160, 94, -156, 14, -4), 0.5),
@@ -206,7 +206,128 @@ const threnwhelp = form({
   hook: 'one raised tattered veil wing with finger bones and torn scalloped edges, over a smoky wisp tail',
 });
 
+const threndrake = form({
+  id: 'threndrake',
+  family,
+  batch,
+  plan: 'drake',
+  cls: 'xl',
+  palette,
+  pieces: [
+    pc(
+      'wingF',
+      'wingF',
+      1,
+      ...wing(
+        [14, -136],
+        [22, -236],
+        [
+          [-46, -282],
+          [-78, -236],
+          [-64, -184],
+        ],
+        [-20, -128],
+        10,
+        false,
+      ),
+    ),
+    pc(
+      'legsF',
+      'legBF',
+      2,
+      ...leg([-38, -88], [-58, -52], [-46, -16], 20, false),
+      ...leg([48, -84], [62, -50], [58, -16], 19, false),
+    ),
+    px(
+      'tail',
+      'tail1',
+      3,
+      {},
+      ...wisp(
+        [
+          [-74, -98, 22],
+          [-120, -70, 17],
+          [-154, -84, 13],
+          [-164, -114, 10],
+        ],
+        -160,
+        -116,
+        1.25,
+      ),
+    ),
+    pc(
+      'body',
+      'body',
+      4,
+      el('base', -20, -100, 74, 46, -4),
+      pa(
+        'base',
+        tube([
+          [26, -104, 30],
+          [50, -146, 25],
+          [62, -180, 22],
+          [86, -206, 20],
+        ]),
+      ),
+      ...ribs(40, -116, 24, 42, 4),
+    ),
+    pc(
+      'legs',
+      'legBN',
+      5,
+      ...leg([-58, -88], [-80, -52], [-66, -16], 23, true),
+      ...leg([28, -84], [42, -50], [38, -16], 19, true),
+    ),
+    px(
+      'wing',
+      'wingN',
+      6,
+      { role: 'hook' },
+      ...wing(
+        [-8, -136],
+        [-42, -234],
+        [
+          [-134, -272],
+          [-160, -190],
+          [-124, -124],
+        ],
+        [-70, -106],
+        16,
+      ),
+    ),
+    px(
+      'head',
+      'head',
+      7,
+      { role: 'feature' },
+      lf('extra', 96, -224, 26, -262, 18, -8),
+      sub(tuft('base', [84, -206], [52, -214], 3, 30), 0.45),
+      el('base', 112, -212, 38, 27, -14),
+      ...muzzle('base', 148, -196, 34, 14, { rot: -14 }),
+      sub(lf('base', 90, -230, 140, -222, 17, -4), 0.5),
+      sub(lf('extra', 106, -230, 46, -276, 18, -8), 0.45),
+    ),
+  ],
+  eyes: {
+    style: 'glow',
+    at: [
+      [106, -218],
+      [126, -222],
+    ],
+    size: 30,
+    iris: 'accent',
+  },
+  head: [114, -212],
+  mouth: [160, -190],
+  center: [-20, -104],
+  k: 0.66,
+  dx: 2,
+  motion: motion('breathe', 'swoop', 0.32, 0.03),
+  anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
+  hook: 'great spread tattered veil wings with finger bones and torn scalloped edges, a smoke tail and swept pale horns',
+});
+
 export default {
   provenance: provenance('content/families/threnwhelp/brief.ts', batch, 1),
-  arts: [threnwhelp],
+  arts: [threnwhelp, threndrake],
 } satisfies FormArtModule;

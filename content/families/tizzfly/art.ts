@@ -20,7 +20,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'tizzfly';
-const palette = { base: '#3DB4A6', second: '#EAF7F3', accent: '#F0C83A', extra: '#2A3E4A' };
+const palette = { base: '#3DB4A6', second: '#CDEFE4', accent: '#F0C83A', extra: '#2A3E4A' };
 type P = [number, number, number][];
 const r = Math.round;
 
@@ -86,19 +86,22 @@ const head = (x: number, y: number, s: number) => [
   ),
 ];
 
-/** Thin jointed legs, each [hip x, y, knee x, y, foot x, y], with a tarsal hook; `spines` adds a spine on each shin. */
-const legs = (fill: 'extra' | 'base', specs: number[][], spines = false, rr = 5) =>
+/**
+ * Thin legs tucked under the thorax, each [hip x, y, knee x, y, foot x, y]: a femur and a tibia
+ * meeting at a sharp knee, and a short tarsus line; `spines` adds a gold spine on each tibia.
+ */
+const legs = (specs: number[][], spines = false) =>
   specs.flatMap(([hx = 0, hy = 0, kx = 0, ky = 0, fx = 0, fy = 0]) => [
     ...jointLeg(
-      fill,
+      'extra',
       [
         [hx, hy],
         [kx, ky],
         [fx, fy],
       ],
-      rr,
-      { hook: fill },
+      5,
     ),
+    lw(`M${fx} ${fy}L${r(fx + (fx - kx) * 0.35 + 6)} ${r(fy + (fy - ky) * 0.35)}`, 0.8),
     ...(spines ? claws('accent', [[r((kx + fx) / 2), r((ky + fy) / 2)]], 11, fx > kx ? -150 : -30, 0.3) : []),
   ]);
 
@@ -128,7 +131,6 @@ const tizzfly = form({
   cls: 's',
   pieces: [
     px('wingsF', 'wingF', 1, glass, ...wing(30, -84, 86, -202, 30, -6), ...wing(18, -84, -30, -206, 32, 6)),
-    pc('legsF', 'legFF', 2, ...legs('base', [[24, -48, 34, -26, 42, -5]])),
     px(
       'abdomen',
       'tail1',
@@ -147,10 +149,10 @@ const tizzfly = form({
       'legs',
       'legFN',
       5,
-      ...legs('extra', [
-        [44, -48, 60, -28, 66, -5],
-        [28, -44, 26, -24, 20, -5],
-        [12, -46, -4, -26, -12, -5],
+      ...legs([
+        [42, -46, 66, -40, 74, -5],
+        [28, -42, 40, -26, 32, -5],
+        [12, -44, 2, -30, -14, -5],
       ]),
     ),
     px('head', 'head', 6, glass, ...head(66, -76, 28)),
@@ -185,61 +187,66 @@ const tizzhawk = form({
   id: 'tizzhawk',
   cls: 'm',
   pieces: [
-    px('wingsF', 'wingF', 1, glass, ...wing(34, -96, 100, -190, 32, -8), ...wing(20, -96, -70, -196, 34, 8)),
-    pc('legsF', 'legFF', 2, ...legs('base', [[30, -60, 50, -40, 62, -5]], true)),
+    px(
+      'wingsF',
+      'wingF',
+      1,
+      glass,
+      ...wing(34, -128, 104, -184, 30, -6),
+      ...wing(20, -128, -90, -186, 32, 6),
+    ),
     px(
       'abdomen',
       'tail1',
-      3,
+      2,
       { belly: { fill: 'second', depth: 0.25 } },
       ...abdomen([
-        [8, -80, 15],
-        [-28, -80, 12],
-        [-62, -78, 10],
-        [-90, -74, 8],
-        [-106, -68, 6],
+        [8, -110, 15],
+        [-30, -108, 12],
+        [-66, -104, 10],
+        [-92, -94, 8],
+        [-106, -76, 6.5],
       ]),
     ),
-    px('thorax', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, ...thorax(28, -80, 32, 27, -14)),
+    px(
+      'wings',
+      'wingN',
+      3,
+      { ...glass, role: 'hook' },
+      ...wing(34, -122, 114, -140, 36, -6),
+      ...wing(20, -122, -104, -142, 38, 6),
+    ),
+    px('thorax', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, ...thorax(30, -108, 30, 25, -6)),
     pc(
       'legs',
       'legFN',
       5,
       ...legs(
-        'extra',
         [
-          [50, -62, 78, -44, 92, -5],
-          [32, -56, 36, -32, 28, -5],
-          [14, -58, -8, -34, -18, -5],
+          [44, -92, 70, -80, 96, -88],
+          [32, -88, 50, -64, 78, -60],
+          [18, -90, 22, -56, 50, -26],
         ],
         true,
       ),
     ),
-    px('head', 'head', 6, glass, ...head(74, -96, 28)),
-    px(
-      'wings',
-      'wingN',
-      7,
-      { ...glass, role: 'hook' },
-      ...wing(34, -92, 112, -106, 38, -6),
-      ...wing(20, -92, -106, -114, 40, 6),
-    ),
+    px('head', 'head', 6, glass, ...head(76, -118, 28)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [68, -112],
-      [90, -108],
+      [70, -134],
+      [92, -130],
     ],
     size: 36,
     iris: 'accent',
   },
-  head: [74, -96],
-  mouth: [98, -74],
-  center: [0, -80],
-  motion: motion('bob', 'pounce', 0.8, 0.03),
+  head: [76, -118],
+  mouth: [100, -96],
+  center: [0, -110],
+  motion: motion('hover', 'pounce', 0.8, 0.03),
   anatomy: ['legs', 'jaws', 'wings', 'claws'],
-  hook: 'longer glass wings swept wide and low for hawking, over spined catching legs',
+  hook: 'long glass wings spread flat and wide in flight, a long curved abdomen and spined legs held forward as a basket',
 });
 
 const tizzwire = form({
@@ -248,7 +255,6 @@ const tizzwire = form({
   cls: 'm',
   pieces: [
     px('wingsF', 'wingF', 1, glass, ...wing(24, -74, 92, -122, 38, -6), ...wing(8, -74, -82, -126, 40, 6)),
-    pc('legsF', 'legFF', 2, ...legs('base', [[20, -46, 30, -24, 38, -5]])),
     px(
       'abdomen',
       'tail1',
@@ -270,10 +276,10 @@ const tizzwire = form({
       'legs',
       'legFN',
       5,
-      ...legs('extra', [
-        [40, -44, 56, -26, 62, -5],
-        [24, -40, 22, -22, 16, -5],
-        [8, -42, -8, -24, -16, -5],
+      ...legs([
+        [38, -42, 62, -36, 68, -5],
+        [24, -38, 36, -24, 28, -5],
+        [8, -40, -4, -26, -20, -5],
       ]),
     ),
     px('head', 'head', 6, glass, ...head(60, -70, 26)),

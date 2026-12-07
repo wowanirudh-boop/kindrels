@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, motion, pa, pc, provenance, px, scaleRows, sub } from '../../art/plans/kit';
+import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, shingles, sub } from '../../art/plans/kit';
 
 type XY = [number, number];
 const r = Math.round;
@@ -33,7 +33,7 @@ const tombcarp = form({
   plan: 'swimmer',
   cls: 'm',
   batch: 'P14',
-  k: 0.74,
+  k: 0.7,
   dx: 32,
   dy: -4,
   palette: { base: '#B9C3E6', second: '#F4F1FA', accent: '#6B4FA0', extra: '#3C3F6E' },
@@ -98,7 +98,7 @@ const tombcarp = form({
         'base',
         'M110 -122C110 -158 74 -172 20 -170C-30 -168 -66 -142 -92 -122C-66 -102 -30 -76 20 -76C74 -76 110 -88 110 -122Z',
       ),
-      ...shingles('base', -4, -126, 62, 36, 4, 5, 16),
+      ...shingles('base', -6, -126, 62, 38, 4, 5, 26),
       lw('M70 -160Q56 -124 70 -88', 0.9),
       lw('M-86 -122L-60 -122', 0.6),
     ),
@@ -106,18 +106,18 @@ const tombcarp = form({
       'mouth',
       'head',
       4,
-      sub(el('base', 110, -114, 12, 11), 0.5),
+      sub(el('base', 110, -114, 13, 12), 0.5),
       lw('M122 -114L106 -112', 0.7),
-      sub(lf('accent', 108, -106, 126, -62, 14, 8), 0.45),
-      sub(lf('accent', 100, -104, 90, -58, 14, -8), 0.45),
+      sub(lf('accent', 108, -106, 126, -62, 15, 8), 0.45),
+      sub(lf('accent', 100, -104, 90, -58, 15, -8), 0.45),
     ),
     px(
       'lantern',
       'head',
       5,
       { surface: 'gel', role: 'feature' },
-      ci('accent', 60, -94, 16),
-      sub(ci('second', 60, -94, 10), 0.4),
+      el('second', 60, -94, 18, 14),
+      sub(lf('accent', 60, -82, 62, -108, 15, 2), 0.4),
     ),
     pc(
       'fin',
@@ -150,7 +150,7 @@ const tombcarp = form({
       [78, -136],
       [96, -138],
     ],
-    size: 24,
+    size: 27,
     iris: 'accent',
   },
   head: [80, -128],

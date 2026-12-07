@@ -41,7 +41,7 @@ const wispLeg = (hip: [number, number], knee: [number, number], tip: [number, nu
   const [tx, ty] = tip;
   return [
     pa(
-      'base',
+      'second',
       `M${kx - t} ${ky}C${kx - t} ${ky + 26} ${tx + 10} ${ty - 30} ${tx + 14} ${ty}C${tx - 6} ${ty - 6} ${tx - 26} ${ty - 2} ${tx - 40} ${ty - 12}C${tx - 18} ${ty - 20} ${kx - t - 10} ${ky + 14} ${kx - t - 6} ${ky - 8}Z`,
     ),
     sub(el('base', (hip[0] + kx) / 2, (hip[1] + ky) / 2, t * 1.5, t, -60), 0.5),
@@ -97,7 +97,7 @@ const trellshade = form({
       ...ivy(-44, -186, 22, 70),
     ),
     pc('armF', 'armF', 1, ...arm([34, -140], [52, -80], [50, -30], 13, 10)),
-    pc('legsF', 'legBF', 1, ...wispLeg([-30, -96], [-38, -58], [-30, -6], 12)),
+    pc('legsF', 'legBF', 1, ...wispLeg([-30, -96], [-40, -64], [-74, -30], 12)),
     px(
       'body',
       'body',
@@ -108,7 +108,7 @@ const trellshade = form({
       ...ivy(24, -154, 24, 20),
       ...ivy(2, -160, 22, -30),
     ),
-    pc('legs', 'legBN', 4, ...wispLeg([-14, -94], [-14, -56], [0, -4], 14)),
+    pc('legs', 'legBN', 4, ...wispLeg([-14, -94], [-18, -60], [-40, -16], 14)),
     pc('arm', 'armN', 5, ...arm([56, -140], [86, -84], [86, -32], 15, 11)),
     px(
       'head',
@@ -129,7 +129,7 @@ const trellshade = form({
       [78, -174],
       [100, -176],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
     lidFill: 'base',
   },

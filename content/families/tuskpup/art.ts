@@ -12,7 +12,6 @@ import {
   po,
   provenance,
   px,
-  rr,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -24,7 +23,7 @@ type P = [number, number, number][];
 const r = Math.round;
 
 /**
- * The head: skull, a broad split muzzle pad (bristle bosses as a seam, no whiskers), nostrils,
+ * The head: skull, a broad split muzzle pad (bristle bosses as a seam, no whiskers), nostril slits,
  * a mouth seam and two tusks hanging below the pad, far tusk first.
  */
 const head = (x: number, y: number, s: number, tusk: number, tw: number) => {
@@ -40,7 +39,8 @@ const head = (x: number, y: number, s: number, tusk: number, tw: number) => {
       `M${r(mx + rx * 0.15)} ${r(my - ry * 0.6)}Q${r(mx + rx * 0.05)} ${r(my)} ${r(mx + rx * 0.2)} ${r(my + ry * 0.7)}`,
       0.7,
     ),
-    sub(el('extra', r(mx + rx * 0.72), r(my - ry * 0.62), 8, 6, -20), 0.4),
+    lw(`M${r(mx + rx * 0.5)} ${r(my - ry * 0.7)}l6 6`, 0.8),
+    lw(`M${r(mx + rx * 0.8)} ${r(my - ry * 0.62)}l4 7`, 0.8),
     lf('second', r(mx - rx * 0.15), r(my + ry * 0.6), r(mx - rx * 0.1), r(my + ry * 0.6 + tusk), tw, 4),
     lw(
       `M${r(mx - rx * 0.12)} ${r(my + ry * 0.45 + tusk * 0.35)}L${r(mx + rx * 0.05)} ${r(my + ry * 0.45 + tusk * 0.32)}`,
@@ -112,11 +112,23 @@ const body = (pts: P, seams: string[], fill: 'base' = 'base', spots = 5) =>
     ...seams.map((d) => lw(d, 0.8)),
   );
 
-/** A blocky granite boulder on the back (a quarry block with rounded corners), with a crack seam. */
-const boulder = (x: number, y: number, w: number, h: number, rot: number) => [
-  rr('base', x, y, w, h, 10, rot),
-  lw(`M${r(x - w * 0.2)} ${r(y - h * 0.45)}L${r(x)} ${r(y)}L${r(x + w * 0.12)} ${r(y + h * 0.4)}`, 0.6),
-];
+/** A faceted granite boulder (an irregular hexagon) with two facet edges meeting at a ridge. */
+const boulder = (x: number, y: number, z: number, rot: number) => {
+  const R = [1, 0.82, 1.05, 0.9, 0.78, 0.95];
+  const pt = (i: number, k = 1) => {
+    const a = ((rot + i * 60 - 90) * Math.PI) / 180;
+    return [r(x + Math.cos(a) * z * (R[i] ?? 1) * k), r(y + Math.sin(a) * z * (R[i] ?? 1) * k * 0.8)];
+  };
+  const [rx, ry] = [r(x + z * 0.12), r(y - z * 0.18)];
+  const [ax, ay] = pt(0);
+  const [bx, by] = pt(2);
+  const [cx, cy] = pt(4);
+  return [
+    po('base', ...[0, 1, 2, 3, 4, 5].flatMap((i) => pt(i))),
+    lw(`M${ax} ${ay}L${rx} ${ry}L${bx} ${by}`, 0.7),
+    lw(`M${rx} ${ry}L${cx} ${cy}`, 0.7),
+  ];
+};
 
 /** An angular ice shard rising from the back. */
 const shard = (x: number, y: number, h: number, lean: number, fill: 'second' | 'accent' = 'second') =>
@@ -197,9 +209,8 @@ const tuskboulder = form({
       'crest',
       4,
       { marking: { kind: 'spots', fill: 'accent', n: 4, size: 0.12, seed: 5 } },
-      ...boulder(-78, -66, 38, 28, -18),
-      ...boulder(-42, -102, 46, 34, -30),
-      ...boulder(-6, -138, 38, 30, -44),
+      ...boulder(-62, -84, 36, -14),
+      ...boulder(-12, -128, 40, 8),
     ),
     pc('flipper', 'legFN', 5, ...flipper(34, -84, 84, 38)),
     px(

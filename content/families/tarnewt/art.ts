@@ -99,7 +99,7 @@ function newt(o: Newt) {
     [bx - R - T * 0.2, by + Y * 0.2, Y * 0.64],
     [bx - R - T * 0.5, by + Y * 0.1, Y * 0.5],
     [bx - R - T * 0.78, by - Y * 0.3 * o.curl, Y * 0.34],
-    [bx - R - T * 0.96, by - Y * o.curl, 5],
+    [bx - R - T * 0.96, by - Y * o.curl, 1.5],
   ];
   const up = (i: number) => `${r((tail[i] as P3)[0])} ${r((tail[i] as P3)[1] - (tail[i] as P3)[2] * 0.45)}`;
   const fin = `M${up(1)}Q${up(2)} ${up(3)}`;
@@ -130,19 +130,28 @@ function newt(o: Newt) {
               0.7,
             ),
           ]
-        : [
-            sub(
-              pa(
-                'base',
-                `M${r(bx - R * 0.72)} ${r(by + Y * 0.18)}Q${r(bx)} ${r(by + Y * 0.02)} ${r(bx + R * 0.6)} ${r(by + Y * 0.12)}Q${r(bx + R * 0.52)} ${r(by + Y * 1.08)} ${r(bx + R * 0.3)} ${r(by + Y * 0.9)}Q${r(bx + R * 0.1)} ${r(by + Y * 1.16)} ${r(bx - R * 0.12)} ${r(by + Y * 0.92)}Q${r(bx - R * 0.36)} ${r(by + Y * 1.18)} ${r(bx - R * 0.55)} ${r(by + Y * 0.9)}Q${r(bx - R * 0.74)} ${r(by + Y * 1.02)} ${r(bx - R * 0.72)} ${r(by + Y * 0.18)}Z`,
+        : [];
+  const flapPiece: ArtPiece[] =
+    o.folds === 2
+      ? [
+          px(
+            'folds',
+            'body',
+            5.5,
+            { belly: { fill: lime, depth: 0.2 } },
+            pa(
+              'base',
+              `M${r(bx - R * 0.7)} ${r(by + Y * 0.05)}Q${r(bx)} ${r(by - Y * 0.12)} ${r(bx + R * 0.58)} ${r(by + Y * 0.05)}Q${r(bx + R * 0.5)} ${r(by + Y * 1.05)} ${r(bx + R * 0.28)} ${r(by + Y * 0.82)}Q${r(bx + R * 0.06)} ${r(by + Y * 1.12)} ${r(bx - R * 0.14)} ${r(by + Y * 0.84)}Q${r(bx - R * 0.36)} ${r(by + Y * 1.12)} ${r(bx - R * 0.54)} ${r(by + Y * 0.82)}Q${r(bx - R * 0.74)} ${r(by + Y * 0.95)} ${r(bx - R * 0.7)} ${r(by + Y * 0.05)}Z`,
+            ),
+            ...[0.28, -0.14, -0.54].map((f) =>
+              lw(
+                `M${r(bx + R * (f - 0.05))} ${r(by + Y * 0.3)}Q${r(bx + R * f)} ${r(by + Y * 0.55)} ${r(bx + R * f)} ${r(by + Y * 0.8)}`,
+                0.6,
               ),
-              0.5,
             ),
-            lw(
-              `M${r(bx - R * 0.55)} ${r(by + Y * 0.42)}Q${r(bx)} ${r(by + Y * 0.56)} ${r(bx + R * 0.45)} ${r(by + Y * 0.38)}`,
-              0.6,
-            ),
-          ];
+          ),
+        ]
+      : [];
   const skin = o.moss
     ? {}
     : { marking: { kind: 'spots' as const, fill: 'accent' as const, n: 6, size: 0.09, seed: 3 } };
@@ -152,6 +161,7 @@ function newt(o: Newt) {
     px('body', 'body', 3, { ...skin, belly: { fill: lime, depth: 0.26 } }, pa('base', tube(trunk)), ...fold),
     o.crest(top, bx, R),
     pc('legs', 'legFN', 5, ...legs(true)),
+    ...flapPiece,
     px(
       'head',
       'head',
@@ -231,17 +241,17 @@ const glands =
 const tarnewt = newt({
   id: 'tarnewt',
   cls: 's',
-  R: 46,
-  Y: 22,
+  R: 42,
+  Y: 24,
   c: 14,
-  T: 58,
-  H: 30,
-  E: 26,
+  T: 52,
+  H: 36,
+  E: 30,
   eye: 'round',
   neck: 1.5,
-  curl: 1.8,
+  curl: 0.9,
   folds: 0,
-  crest: glands(5, -46, 24, 8, 9),
+  crest: glands(5, -44, 18, 8, 9),
   k: 1.1,
 });
 
@@ -251,12 +261,12 @@ const tarslink = newt({
   R: 54,
   Y: 22,
   c: 12,
-  T: 62,
+  T: 58,
   H: 30,
   E: 22,
   eye: 'keen',
-  neck: 2.0,
-  curl: 2.3,
+  neck: 2.2,
+  curl: 2.4,
   folds: 1,
   crest: glands(7, -56, 36, 8, 11),
   k: 0.95,
@@ -272,10 +282,10 @@ const tarwarden = newt({
   H: 40,
   E: 22,
   eye: 'stern',
-  neck: 1.3,
-  curl: 2.1,
+  neck: 1.6,
+  curl: 1.4,
   folds: 2,
-  crest: glands(6, -56, 40, 11, 15, true),
+  crest: glands(5, -54, 36, 12, 16, true),
   k: 0.95,
   jaw: true,
 });

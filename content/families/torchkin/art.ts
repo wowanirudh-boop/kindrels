@@ -53,7 +53,7 @@ const neck = (pts: P3[], glow = false): Prim[] => {
   const out: Prim[] = [pa('base', tube(pts)), mk(pa('second', tube(t.band)))];
   if (glow) {
     const g = tubeBelly(pts, 0.3, 1);
-    out.push(mk(pa('accent', tube(g.band.slice(1, -1)))));
+    out.push(mk(pa('accent', tube(g.band.slice(1, -1).map(([x, y, r]): P3 => [x, y, Math.max(r, 10)])))));
     out.push(...g.scutes.slice(0, 3).map((d) => lw(d, 0.6)));
   }
   return out;
@@ -75,9 +75,9 @@ const head = (x: number, y: number, s: number, rot: number, t = 1): Prim[] => [
 /** Soot-dark armoured vent rings around the neck, with glowing slits between them. */
 const vents = (rows: [number, number, number][]): Prim[] =>
   rows.flatMap(([x, y, r], i) => [
-    sub(ca('extra', x - r - 3, y + 7, x + r + 3, y - 7, 9, 9), 0.5),
+    sub(ca('extra', x - r - 3, y + 7, x + r + 3, y - 7, 9.6, 9.6), 0.5),
     ...(i < rows.length - 1
-      ? [sub(ca('accent', r1(x + r * 0.1), y - 18, r1(x + r * 0.75), y - 23, 9, 9), 0.4)]
+      ? [sub(ca('accent', r1(x + r * 0.1), y - 18, r1(x + r * 0.75), y - 23, 9.6, 9.6), 0.4)]
       : []),
   ]);
 
@@ -313,7 +313,7 @@ const torchstack = form({
       [80, -348],
       [101, -345],
     ],
-    size: 32,
+    size: 34,
     iris: 'extra',
     lid: 0.2,
   },

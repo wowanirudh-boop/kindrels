@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, lw, motion, pa, provenance, px, rr, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'turrivet';
 /** Steel-blue plate, pale steel skin and rim, brass rivets, gunmetal beak and claws. */
@@ -21,6 +21,29 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near: boolean) =>
     ...(near ? { claws: 'extra' as const } : {}),
   });
 
+/** A hexagonal steel scute with a brass boss rivet at its centre. */
+const plate = (cx: number, cy: number, rx: number, ry: number) => [
+  sub(
+    po(
+      'base',
+      cx - rx,
+      cy,
+      cx - rx / 2,
+      cy - ry,
+      cx + rx / 2,
+      cy - ry,
+      cx + rx,
+      cy,
+      cx + rx / 2,
+      cy + ry,
+      cx - rx / 2,
+      cy + ry,
+    ),
+    0.6,
+  ),
+  sub(ci('accent', cx, cy, 7), 0.4),
+];
+
 /** Brass rivet heads along a row. */
 const rivets = (pts: XY[], r = 6.2) => pts.map(([x, y]) => sub(ci('accent', x, y, r), 0.4));
 
@@ -41,21 +64,21 @@ const turrivet = form({
       ...leg([30, -46], [34, -30], [34, -14], 18, false),
       ...leg([-86, -46], [-90, -30], [-88, -14], 18, false),
     ),
-    px('tail', 'tail1', 1, { surface: 'matte' }, lf('second', -100, -46, -124, -30, 16, 3)),
+    px('tail', 'tail1', 1, { surface: 'matte' }, lf('second', -100, -54, -126, -34, 16, 3)),
     px(
       'head',
       'head',
       2,
       { surface: 'matte' },
-      ca('second', 58, -66, 104, -112, 24, 19),
-      lw('M80 -76Q90 -92 84 -102', 0.6),
-      lw('M92 -84Q102 -98 96 -110', 0.6),
-      el('second', 120, -122, 32, 24, -8),
+      ca('second', 58, -78, 104, -122, 24, 19),
+      lw('M80 -88Q90 -104 84 -114', 0.6),
+      lw('M92 -96Q102 -110 96 -122', 0.6),
+      el('second', 120, -132, 32, 24, -8),
       sub(
-        pa('extra', 'M128 -134Q156 -134 158 -108Q154 -98 146 -96Q148 -106 136 -108Q128 -110 128 -134Z'),
+        pa('extra', 'M128 -144Q156 -144 158 -118Q154 -108 146 -106Q148 -116 136 -118Q128 -120 128 -144Z'),
         0.5,
       ),
-      lw('M144 -104Q130 -100 112 -106', 0.8),
+      lw('M144 -114Q130 -110 112 -116', 0.8),
     ),
     px(
       'legs',
@@ -70,56 +93,44 @@ const turrivet = form({
       'body',
       4,
       { role: 'hook' },
-      pa('base', 'M-112 -44C-118 -232 96 -238 86 -44Z'),
-      sub(rr('second', -13, -44, 214, 22, 10), 0.6),
-      sub(pa('base', 'M-92 -64C-96 -200 72 -206 66 -64Q-12 -54 -92 -64Z'), 0.6),
-      sub(pa('base', 'M-62 -100C-62 -192 42 -196 38 -100Q-12 -92 -62 -100Z'), 0.6),
-      lw('M-12 -94L-12 -60', 0.6),
-      lw('M-50 -96L-66 -64', 0.6),
-      lw('M26 -96L40 -64', 0.6),
-      lw('M-30 -166L-16 -144L4 -166', 0.6),
+      pa('base', 'M-112 -56C-120 -240 98 -246 88 -56Z'),
+      ...plate(-76, -108, 34, 30),
+      ...plate(-12, -110, 34, 32),
+      ...plate(50, -108, 32, 30),
+      ...plate(-44, -164, 28, 24),
+      ...plate(18, -164, 28, 24),
+      sub(pa('second', 'M-120 -46Q-12 -36 94 -46L90 -72Q-12 -60 -114 -72Z'), 0.6),
+      lw('M-84 -68L-86 -46', 0.6),
+      lw('M-48 -63L-48 -42', 0.6),
+      lw('M-12 -61L-12 -40', 0.6),
+      lw('M24 -62L24 -41', 0.6),
+      lw('M60 -66L62 -44', 0.6),
       ...rivets([
-        [-96, -44],
-        [-62, -44],
-        [-28, -44],
-        [6, -44],
-        [40, -44],
-        [72, -44],
+        [-102, -58],
+        [-66, -54],
+        [-30, -52],
+        [6, -52],
+        [42, -53],
+        [76, -56],
       ]),
-      ...rivets([
-        [-78, -70],
-        [-46, -66],
-        [24, -66],
-        [54, -72],
-      ]),
-      ...rivets(
-        [
-          [-46, -102],
-          [-22, -98],
-          [2, -98],
-          [24, -102],
-        ],
-        6.2,
-      ),
-      ...rivets([[-14, -176]], 7),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [116, -130],
-      [132, -132],
+      [116, -140],
+      [132, -142],
     ],
     size: 22,
     iris: 'base',
   },
-  head: [120, -122],
-  mouth: [146, -104],
+  head: [120, -132],
+  mouth: [146, -114],
   center: [-14, -96],
   motion: motion('breathe', 'slam', 0.3, 0.02),
   anatomy: ['shell', 'legs', 'beak', 'claws'],
-  hook: 'a domed shell of three overlapping steel plates pinned by rows of brass rivets',
-  k: 0.84,
+  hook: 'a high dome of hexagonal steel scutes, each pinned by a brass boss, over a riveted pale rim',
+  k: 0.82,
   dx: -8,
 });
 

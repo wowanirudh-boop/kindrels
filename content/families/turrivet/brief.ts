@@ -19,9 +19,9 @@ export const brief: FamilyBrief = {
   palette: { base: '#5F7B8F', second: '#D6DEE3', accent: '#C99A3E', extra: '#323C46' },
   typeCueSlot: 'accent',
   shapeCues: {
-    metal: 'a domed shell of overlapping bevelled plates with brass rivet rows and straight seams',
+    metal: 'a domed shell of straight-edged hexagonal plates with brass boss rivets and a riveted rim',
   },
-  hook: 'a domed shell of three overlapping steel plates pinned by rows of brass rivets',
+  hook: 'a high dome of hexagonal steel scutes, each pinned by a brass boss, over a riveted pale rim',
   anchors: [
     'steel-blue layered dome with a pale bevelled rim',
     'pale steel skin, a dark hooked beak and a wrinkled neck',

@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   motion: 'bob idle with a wing shiver; pounce attack (Tizzhawk swoops)',
   typeLogic:
     'Air and Bug: a hunting dragonfly on four wings. Electric/Normal branch: a city dragonfly that perches on live wires; its abdomen rings turn copper and its wing tips carry sparks.',
-  palette: { base: '#3DB4A6', second: '#EAF7F3', accent: '#F0C83A', extra: '#2A3E4A' },
+  palette: { base: '#3DB4A6', second: '#CDEFE4', accent: '#F0C83A', extra: '#2A3E4A' },
   typeCueSlot: 'second',
   shapeCues: {
     air: 'four long glassy wings raised in a wide X, swept by the wind',
@@ -51,7 +51,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['air', 'bug'],
-      change: 'longer wings swept wide and low for hawking; the legs grow spines to make a catching basket',
+      change:
+        'takes to the air: the body levels and lengthens, the wings spread flat and wide, and the legs grow spines and are held forward as a catching basket',
       anatomy: ['legs', 'jaws', 'wings', 'claws'],
       branchNote: 'Suggested condition: grows in open country away from towns.',
     },
