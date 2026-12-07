@@ -188,7 +188,7 @@ const choirwing = form({
 });
 
 /**
- * A folded wing walked on: the upper arm rises from the shoulder to a high, pointed elbow, the
+ * A folded wing walked on: the upper arm rises from the shoulder to an elbow just above the back, the
  * forearm comes down to the wrist on the ground (a foreleg), a thumb claw points forward, and the
  * folded membrane trails back along the flank.
  */
@@ -212,7 +212,7 @@ const hushfang = form({
   surface: 'fur',
   pieces: [
     pc('earF', 'earF', 1, ...ear(52, -134, 34, 15, 140, false)),
-    px('wingF', 'wingF', 1, fur, ...foldedWing(4, -86, -30, -176, 26, -80, 12)),
+    px('wingF', 'wingF', 1, fur, ...foldedWing(4, -86, -24, -114, 18, -84, 12)),
     pc(
       'legsF',
       'legBF',
@@ -254,7 +254,7 @@ const hushfang = form({
         claws: 'second',
       }),
     ),
-    px('wing', 'wingN', 5, { ...fur, role: 'hook' }, ...foldedWing(24, -80, -4, -194, 52, -60, 13)),
+    px('wing', 'wingN', 5, { ...fur, role: 'hook' }, ...foldedWing(24, -80, -4, -120, 44, -74, 13)),
     px(
       'head',
       'head',
@@ -285,10 +285,10 @@ const hushfang = form({
   dx: -2,
   motion: motion('breathe', 'pounce', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a low stalker that walks on its folded plum wings, elbows raised high like hackles, with two cream fangs',
+  hook: 'a low stalker that walks on its folded wings, the plum membranes laid along its back like a mantle, with two cream fangs',
 });
 
 export default {
-  provenance: provenance('content/families/echolet/brief.ts', 'pilot-a-v3', 3),
+  provenance: provenance('content/families/echolet/brief.ts', 'pilot-b', 4),
   arts: [echolet, choirwing, hushfang],
 } satisfies FormArtModule;

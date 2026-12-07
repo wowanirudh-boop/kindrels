@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zapsand/brief.ts; tools/family-data (track D0)',
-    briefVersion: 4,
+    briefVersion: 5,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -25,19 +25,19 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'zapsand',
-        index: 799,
+        index: 829,
         familyId: 'zapsand',
         stage: 1,
         final: false,
         name: 'Zapsand',
         types: ['rock', 'electric'],
         base: {
-          hp: 48,
-          atk: 76,
-          def: 85,
-          spa: 52,
-          spd: 44,
-          spe: 55,
+          hp: 62,
+          atk: 74,
+          def: 83,
+          spa: 51,
+          spd: 43,
+          spe: 47,
         },
         anatomy: ['legs', 'jaws', 'tail', 'claws'],
         captureResistance: 30,
@@ -260,21 +260,21 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'glasstorm',
-        index: 800,
+        index: 830,
         familyId: 'zapsand',
         stage: 2,
         final: true,
         name: 'Glasstorm',
         types: ['rock', 'electric'],
         base: {
-          hp: 77,
-          atk: 108,
+          hp: 90,
+          atk: 101,
           def: 120,
           spa: 79,
           spd: 62,
-          spe: 74,
+          spe: 68,
         },
-        anatomy: ['legs', 'jaws', 'hands', 'claws'],
+        anatomy: ['legs', 'jaws', 'tail', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'stoneguard', 'arcanist'],
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -466,7 +466,7 @@ export const FAMILY = defineFamily(
           'boulder-roll',
           'echo-burst',
           'arc-lance',
-          'grapple-throw',
+          'guard-breaker',
           'storm-call',
           'crag-crash',
           'frost-lance',
@@ -508,7 +508,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zapsand:
-    'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into an upright stone beast carrying a whole branching storm of glass.',
+    'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into a massive four-legged stone beast carrying a whole branching storm of glass.',
   glasstorm:
-    'Stands up into a heavy-shouldered stone beast on two legs with long clawed arms. After a storm on the salt lake, the flats are dotted with new Zapsand, each where a bolt came down.',
+    'Grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer). After a storm on the salt lake, the flats are dotted with new Zapsand, each where a bolt came down.',
 };
