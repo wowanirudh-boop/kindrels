@@ -14,7 +14,7 @@ export interface FeatureHost {
   reveal(target: KindrelState, moves: boolean, talents: boolean): void;
   /** Brace: damage the target takes this turn is multiplied by `mul`. */
   brace(target: KindrelState, mul: number): void;
-  /** Disrupt: the target's combo windup is cancelled (it pays half the cost). */
+  /** Disrupt: the target's charge breaks (charge moves; it pays half the cost). */
   disrupt(target: KindrelState): void;
   /** Coordinate: the side's second hit on one target this turn gets `1 + bonus`. */
   coordinate(side: SideId, bonus: number): void;

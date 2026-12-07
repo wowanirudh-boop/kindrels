@@ -1,5 +1,5 @@
 /**
- * On-screen sizes per size class (creature-design §3.2): display height = 64 × 1.25^k px for the
+ * On-screen sizes per size class (creature-design §3.2): display height = 88 × 1.2^k px for the
  * foe in singles on a 720 px reference screen, × 0.85 in doubles, × the form's in-class scale.
  */
 import type { SizeClass } from '../../../contracts/art';

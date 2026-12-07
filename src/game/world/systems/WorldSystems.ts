@@ -71,6 +71,7 @@ import {
   type TravelItemRef,
 } from '../../../engine/world/traversal';
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
+import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
 
 /** What the systems need from the scene. */
@@ -82,6 +83,8 @@ export interface WorldHost {
   fade(to: 'out' | 'in', ms: number): Promise<void>;
   /** Waits on the scene's clock. */
   wait(ms: number): Promise<void>;
+  /** Stops drawing a ground object once it is taken. */
+  hideObject(areaId: AreaId, objectId: string): void;
 }
 
 /** The player's items (the `inventory` slice is creatures-progression's). */
@@ -125,6 +128,8 @@ export interface WorldSystemsOptions {
   travelItems?: readonly TravelItemRef[];
   /** The Hush Charm's item id, once the items track defines it. */
   hushCharmId?: ItemId | null;
+  /** The display name of an item, for the "Found …" line; the id when absent. */
+  itemName?: (id: ItemId) => string;
   /** Each region's core story flags (with the championship, they complete the region). */
   coreFlags?: Partial<Record<RegionId, readonly FlagId[]>>;
   save?: () => void | Promise<void>;
@@ -137,17 +142,14 @@ export interface WorldSystemsOptions {
  */
 export const STEPS_WALKED_FLAG = LEGACY_STEPS_WALKED_FLAG;
 
-/** The flag a ground item sets once picked up. */
-export function pickupFlag(areaId: string, objectId: string): FlagId {
-  return `item-${areaId}-${objectId}-taken` as FlagId;
-}
+export { pickupFlag };
 
 /** Default lines (strings for the UI pass; the strings table is ui-ux's). */
 export const WORLD_TEXT = {
   gateLocked: 'The way back stays shut until this expedition is complete.',
   gateNotOpen: 'The travel desk at the university arranges journeys from here.',
   gateFlag: 'The way is closed for now.',
-  found: (item: string) => `Found ${item}.`,
+  found: (itemName: string) => `Found ${itemName}.`,
   digNeedsPick: 'The ground looks soft. A digging tool would help.',
   digNotReady: 'This spot has been dug recently.',
   dug: (what: string) => `Dug up ${what}.`,
@@ -388,7 +390,9 @@ export class WorldSystems {
     if (this.flags[flag]) return;
     this.scripts.setFlag(flag, true);
     this.o.inventory.add(itemId as ItemId, 1);
-    await this.during(() => this.o.ui.say(undefined, [WORLD_TEXT.found(itemId)]));
+    this.o.host.hideObject(area.meta.id as AreaId, objectId);
+    const name = this.o.itemName?.(itemId as ItemId) ?? itemId;
+    await this.during(() => this.o.ui.say(undefined, [WORLD_TEXT.found(name)]));
   }
 
   private async dig(area: CompiledArea, objectId: string): Promise<void> {

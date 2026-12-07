@@ -2,7 +2,7 @@
 
 import { CONTENT_ID_PATTERN } from '../../../contracts/ids';
 import type { ComboDef, MoveDef } from '../../../contracts/move';
-import { BASIC_COMBO_MAX_LEARN_TIER, COMBO_NAME_MAX, rolesCompatible } from './rules';
+import { BASIC_COMBO_MAX_LEARN_TIER, COMBO_NAME_MAX, comboPairProblem } from './rules';
 
 export interface ComboRecipeIssue {
   comboId: string;
@@ -25,6 +25,8 @@ export function comboRecipeIssues(
     else names.set(key, c.id);
     if (c.resolution !== 'sequential') bad('predefined recipes are sequential');
     if (c.condition !== undefined) bad('predefined recipes have no condition');
+    // Owner answer M1b: both components resolve at full power, so a recipe sets no multiplier.
+    if (c.powerMul !== undefined && c.powerMul !== 1) bad('components resolve at full power (no powerMul)');
     const [a, b] = c.components;
     if (a === b) bad('both components are the same move');
     const pair = `${a}+${b}`;
@@ -39,8 +41,8 @@ export function comboRecipeIssues(
     for (const m of [ma, mb])
       if (m.learnTier > BASIC_COMBO_MAX_LEARN_TIER)
         bad(`${m.id} is learn tier ${m.learnTier}; recipes use tier ≤ ${BASIC_COMBO_MAX_LEARN_TIER}`);
-    if (!rolesCompatible(ma.comboRole, mb.comboRole))
-      bad(`roles ${ma.comboRole} + ${mb.comboRole} do not combine`);
+    const problem = a === b ? null : comboPairProblem(ma, mb);
+    if (problem) bad(problem);
   }
   return out;
 }

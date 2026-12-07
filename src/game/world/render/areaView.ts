@@ -18,12 +18,15 @@ const OBJECT_COLORS = { npc: 0x3050c0, sign: 0x8a5a2a, item: 0xf0d040, dig: 0x5a
 export class AreaView {
   private readonly layers: BakedLayer[] = [];
   private readonly objects: Phaser.GameObjects.Shape[] = [];
+  private readonly byId = new Map<string, Phaser.GameObjects.Shape>();
   private ox = 0;
   private oy = 0;
 
   constructor(
     scene: Phaser.Scene,
     readonly area: CompiledArea,
+    /** Objects already taken when the view is built (a picked-up item stays hidden). */
+    isHidden: (objectId: string) => boolean = () => false,
   ) {
     const { key } = ensureTileset(scene, area);
     const ground = (i: number) => frameOf(area.ground[i] ?? 0, area.elevation[i] ?? 0);
@@ -50,6 +53,8 @@ export class AreaView {
       const z = area.elevation[o.y * area.width + o.x] ?? 0;
       shape.setData('base', { x: cx, y: cy, z });
       this.objects.push(shape);
+      this.byId.set(o.id, shape);
+      if (isHidden(o.id)) shape.setVisible(false);
     }
     this.setOrigin(0, 0);
   }
@@ -66,6 +71,11 @@ export class AreaView {
     }
   }
 
+  /** Stops drawing one object (a picked-up item). */
+  hideObject(objectId: string): void {
+    this.byId.get(objectId)?.setVisible(false);
+  }
+
   /** Bakes the chunks under the camera's view (world pixels). */
   updateVisible(view: { x: number; y: number; width: number; height: number }): void {
     for (const l of this.layers) l.update(view);
@@ -80,5 +90,6 @@ export class AreaView {
     for (const s of this.objects) s.destroy();
     this.layers.length = 0;
     this.objects.length = 0;
+    this.byId.clear();
   }
 }

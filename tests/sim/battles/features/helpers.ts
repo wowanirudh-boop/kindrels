@@ -59,6 +59,23 @@ export const F_MOVES = {
   flurry: move('flurry', { power: 20, accuracy: null, effects: [{ kind: 'multiHit', min: 3, max: 3 }] }),
   sapper: move('sapper', { power: 20, accuracy: null, effects: [{ kind: 'staminaDrain', amount: 30 }] }),
   wisp: move('wisp', { power: 40, accuracy: 50 }),
+  /** A charge move: it charges for a turn, then resolves (track T13c). */
+  heave: move('heave', { power: 80, accuracy: null, staminaTier: 'advanced', tags: ['charge'] }),
+  /** A quick, cheap strike (priority +1). */
+  quick: move('quick', { power: 30, accuracy: null, priority: 1, tags: ['contact'] }),
+  /** A support move that raises the user's Attack. */
+  rouse: move('rouse', {
+    category: 'status',
+    power: 0,
+    accuracy: null,
+    target: 'self',
+    effects: [{ kind: 'stages', stat: 'atk', by: 2, self: true }],
+  }),
+  /** Powerful attacks of two types, and an attack of a third. */
+  blast: move('blast', { power: 120, accuracy: null, staminaTier: 'powerful', type: 'fire' }),
+  crush: move('crush', { power: 120, accuracy: null, staminaTier: 'powerful' }),
+  smash: move('smash', { power: 110, accuracy: null, staminaTier: 'powerful' }),
+  splash: move('splash', { power: 40, accuracy: null, type: 'water' }),
 } as const;
 export type FMove = keyof typeof F_MOVES;
 export const fm = (m: FMove) => F_MOVES[m].id;
@@ -89,7 +106,7 @@ export const CALLS = {
   disrupt: call('disrupt', 2, 'foe', [{ kind: 'staminaCostAdd', add: 20 }, { kind: 'dropCharge' }]),
   counter: call('counter', 2, 'foe', [{ kind: 'dropCharge' }], {
     timing: 'reaction',
-    trigger: { on: 'foeWindup' },
+    trigger: { on: 'foeCharge' },
   }),
   recover: call('recover', 2, 'selfOrAlly', [{ kind: 'cure' }]),
   coordinate: call('coordinate', 3, 'ownSide', [{ kind: 'coordinate', fallbackMul: 1.15 }], {

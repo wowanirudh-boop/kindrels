@@ -4,7 +4,7 @@
  * state condition when they resolve.
  *
  * Event triggers (reactive):
- *   foeWindup    a foe begins a combo windup (target: that foe)
+ *   foeCharge    a foe begins charging a charge move or combo (target: that foe)
  *   hit          the holder is hit by a foe's attack and still stands (target: the attacker)
  *   allyHit      the holder's ally is hit by a foe's attack and still stands (target: the attacker)
  *   foeSwitchIn  a foe switches in by choice (target: the newcomer)
@@ -23,7 +23,7 @@ import { currentTerrain, currentWeather } from '../field/state';
 import { isTerrainId } from '../field/terrain';
 import { isBattleWeather } from '../field/weather';
 
-export const REACTIVE_TRIGGERS = ['foeWindup', 'hit', 'allyHit', 'foeSwitchIn'] as const;
+export const REACTIVE_TRIGGERS = ['foeCharge', 'hit', 'allyHit', 'foeSwitchIn'] as const;
 export type ReactiveTrigger = (typeof REACTIVE_TRIGGERS)[number];
 
 export const CONDITIONAL_TRIGGERS = ['foeStatus', 'weather', 'terrain', 'userHpBelow'] as const;

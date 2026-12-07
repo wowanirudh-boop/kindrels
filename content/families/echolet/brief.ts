@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('echolet'),
-  version: 2,
+  version: 3,
   concept:
     'A cave-echo puffball with huge listening ears. It hears moods as well as sounds, and grows either into a hovering singer or a silent night stalker.',
   inspiration: ['long-eared bats and desert foxes (ears only)', 'cave echoes and choirs', 'tuning forks'],
@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     normal: 'a plain round furry ball with stub feet and two small bat wings',
     psychic: 'wide scalloped wings with violet tips, a crest, floating on a wisp',
-    dark: 'wings folded into a cloak, ears laid flat, a mask band, fangs and a crouch',
+    dark: 'folded wings it walks on, elbows high like hackles; ears swept back, a mask band, fangs and a crouch',
   },
   hook: 'huge ears with cream inner ears, kept on every branch',
   anchors: [
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark'],
       change:
-        'drops low and stalks; the wings fold back into a cloak over the body; the ears sweep back flat; a dark mask and fangs appear',
+        'drops low and stalks on its folded wings, elbows raised high; the ears sweep back; a dark mask and fangs appear',
       anatomy: ['legs', 'jaws', 'wings'],
       branchNote: 'Suggested condition: grows at night in a cave.',
     },

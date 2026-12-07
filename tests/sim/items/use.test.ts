@@ -26,7 +26,6 @@ import {
   encounterItemMul,
   FOSSIL_REVIVAL_LEVEL,
   giveHeldItem,
-  heldItemTalent,
   manualMove,
   orbFactors,
   removeItem,
@@ -36,9 +35,16 @@ import {
   teachLevel,
   travelItemFor,
   useHealingItem,
-  withHeldItem,
 } from '../../../src/engine/progression/items';
-import { decodeKindrel, encodeKindrel, formOf, maxHpOf } from '../../../src/engine/progression/kindrel';
+import {
+  decodeKindrel,
+  encodeKindrel,
+  formOf,
+  heldItemBattleTalent,
+  heldItemTalentId,
+  maxHpOf,
+  toBattleKindrel,
+} from '../../../src/engine/progression/kindrel';
 import { libraryEntry } from '../../../src/engine/progression/library';
 import { createRng } from '../../../src/engine/rng';
 import { F_DATA, fm, fSetup, k, resting, script } from '../battles/features/helpers';
@@ -206,8 +212,10 @@ describe('held items', () => {
       expect(back.kindrel.heldItem).toBeUndefined();
       expect(back.inventory[item.id]).toBe(1);
 
-      const bk: BattleKindrel = withHeldItem(k('h'), item.id, CONTENT.items);
-      expect(bk.talents).toEqual([heldItemTalent(item)]);
+      const talent = heldItemBattleTalent(item.id, CONTENT.items);
+      expect(talent?.id).toBe(heldItemTalentId(item.id));
+      const bk: BattleKindrel = { ...k('h'), talents: talent ? [talent] : [] };
+      expect(bk.talents).toHaveLength(1);
       const setup = fSetup([bk], [k('foe')]);
       expect(validateSetupEffects(setup, DEFAULT_EFFECTS), item.id).toEqual([]);
       const hooks = Object.keys(
@@ -216,6 +224,19 @@ describe('held items', () => {
       expect(hooks.length, item.id).toBeGreaterThan(0);
       const handlers = talentHandlers(DEFAULT_EFFECTS, { k: bk, side: 0 }, hooks[0] as HookName);
       expect(handlers.length, item.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('the battle copy carries a held item as exactly one talent', () => {
+    const base = fxKindrel(db, SCHOLAR, 30);
+    for (const item of itemsOf('held')) {
+      const given = value(giveHeldItem(base, item.id, inv(item.id), db, FREE));
+      const bk = toBattleKindrel(given.kindrel, db);
+      const held = bk.talents.filter((t) => t.id === heldItemTalentId(item.id));
+      expect(held, item.id).toHaveLength(1);
+      expect(held[0]).toEqual(heldItemBattleTalent(item.id, db.items));
+      // Without the item there is no held talent.
+      expect(toBattleKindrel(base, db).talents.some((t) => String(t.id).startsWith('held-'))).toBe(false);
     }
   });
 
@@ -235,7 +256,8 @@ describe('held items', () => {
   it('a type charm raises that type’s damage in battle', () => {
     const fire = (charm: boolean) => {
       const attacker = { ...k('a', { moves: ['tap'] }) };
-      const bk = charm ? withHeldItem(attacker, iid('normal-charm'), CONTENT.items) : attacker;
+      const talent = heldItemBattleTalent(iid('normal-charm'), CONTENT.items);
+      const bk = charm && talent ? { ...attacker, talents: [talent] } : attacker;
       const s = fSetup([bk], [k('wall', { stats: { hp: 100_000 } })], { rules: { turnLimit: 1 } });
       const sim = simulateBattle(
         s,
