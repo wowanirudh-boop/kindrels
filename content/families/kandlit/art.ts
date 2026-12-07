@@ -261,7 +261,7 @@ const kandlewing = form({
       lw('M10 -100Q4 -76 10 -52', 0.7),
     ),
     px('wings', 'wingN', 4, { surface: 'gel' }, ...wing(2, -100, -54, -202, 38)),
-    px('elytron', 'wingN', 5, { surface: 'chitin', role: 'feature' }, ...elytron(-12, -138, 50, 21, 60)),
+    px('elytron', 'wingN', 5, { surface: 'chitin', role: 'feature' }, ...elytron(-12, -138, 50, 21, 60).filter((p) => !p.mark)),
     px('head', 'head', 6, { surface: 'chitin' }, ...headPrims(86, -66, 40)),
     px('shield', 'crest', 7, { surface: 'glossy' }, ...shield(44, -96, 36, 25, -16)),
     pc(

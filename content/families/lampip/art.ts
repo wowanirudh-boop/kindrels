@@ -345,7 +345,7 @@ const lampcrown = form({
       1,
       ...legs('second', [P(20, -114, 38, -88, 30, -62), P(-10, -102, -12, -76, -24, -56)], 7, false),
     ),
-    px('elytraF', 'wingF', 1, {}, ...elytron([6, -156], [-6, -250], 32, 8)),
+    px('elytraF', 'wingF', 1, {}, ...elytron([6, -156], [-4, -236], 32, 8)),
     px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-52, -82, 46, 34, -66, 3, 11, 6)),
     px(
       'body',
