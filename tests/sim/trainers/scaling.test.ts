@@ -181,7 +181,7 @@ describe('kit unlocks', () => {
     expect(kitUnlocks(KIT_UNLOCK.allCalls as NpcKitTier).allCalls).toBe(true);
   });
 
-  it('map onto the contract kit tier for movesets', () => {
-    expect([0, 3, 4, 9].map((k) => movesetKitTier(k as NpcKitTier))).toEqual([0, 3, 4, 4]);
+  it('pass the full 0–9 contract kit tier to movesets (no cap at 4)', () => {
+    expect([0, 3, 4, 9].map((k) => movesetKitTier(k as NpcKitTier))).toEqual([0, 3, 4, 9]);
   });
 });

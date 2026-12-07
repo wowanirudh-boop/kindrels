@@ -5,7 +5,13 @@
  * kit-tier and expertise tables. Everything here is computed when a battle is built and never
  * stored, so a difficulty change outside battle applies at once (draft D4).
  */
-import type { Difficulty, TrainerRole } from '../../contracts/trainer';
+import {
+  type AiTier,
+  type Difficulty,
+  KIT_TIER_MAX,
+  type KitTier,
+  type TrainerRole,
+} from '../../contracts/trainer';
 
 /** One role's row of the draft's §3.1 table. */
 export interface RoleScaling {
@@ -63,12 +69,13 @@ export const DIFFICULTY_KIT: Readonly<Record<Difficulty, number>> = Object.freez
 export const AI_TIER_MAX = 4;
 /** The k step per extra AI tier: `floor(k / 3)`. */
 export const AI_TIER_K_STEP = 3;
-/** The draft's kit tiers run 0–9; the contract's `KitTier` stops at 4 (see `movesetKitTier`). */
-export const NPC_KIT_TIER_MAX = 9;
+/** Kit tiers run 0–9 (the contract's `KIT_TIER_MAX`). */
+export const NPC_KIT_TIER_MAX = KIT_TIER_MAX;
 
-/** A kit tier on the draft's 0–9 scale. */
-export type NpcKitTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-export type NpcAiTier = 0 | 1 | 2 | 3 | 4;
+/** The contract's `KitTier` (0–9); kept as an alias for existing callers. */
+export type NpcKitTier = KitTier;
+/** The contract's `AiTier` (0–4); kept as an alias for existing callers. */
+export type NpcAiTier = AiTier;
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 

@@ -2,7 +2,7 @@
  * Trainers, classes, halls and the championship stages (trainers-competition draft §3–4;
  * REVIEW.md C14, C25, C26, D1, D7). Working terms: hall, hall master, High Council.
  */
-import type { RelLevel } from './bands';
+import type { LevelBand, RelLevel } from './bands';
 import type { BattleFormat } from './battle';
 import type {
   AreaId,
@@ -47,8 +47,13 @@ export type Difficulty = (typeof DIFFICULTIES)[number];
 
 /** AI tier 0–4 (design document §20). */
 export type AiTier = 0 | 1 | 2 | 3 | 4;
-/** Team kit tier: moves, talents, combos and class use scale with k (§10 v0.51). */
-export type KitTier = 0 | 1 | 2 | 3 | 4;
+/**
+ * Team kit tier 0–9: moves, talents, combos and class use scale with k (§10 v0.51;
+ * trainers-competition draft §3.1). Tiers above 4 add combos and team synergy.
+ */
+export type KitTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+/** The highest kit tier. */
+export const KIT_TIER_MAX = 9;
 
 export interface TeamMemberTemplate {
   familyId: FamilyId;
@@ -101,6 +106,11 @@ export interface TrainerClassDef {
   /** Per-Call changes for this class's enhanced Calls. */
   callMods: Partial<Record<CallId, EffectSpec[]>>;
   fieldPerk: string;
+  /**
+   * The class-relevant accomplishments that earn mastery points. Absent: the engine's
+   * default rules for the class id, if any.
+   */
+  masteryRules?: AccomplishmentRule[];
 }
 
 /** C26: one hall. A region lists its halls in `RegionDef.hallIds`. */
@@ -143,4 +153,74 @@ export interface ChampionshipProgress {
   councilIndex: number;
   /** Loadouts are locked inside endurance stages. */
   locked: boolean;
+}
+
+/** What NPC team building needs to know about the moment (trainers-competition draft §4). */
+export interface ScalingCtx {
+  /** Completed regions when the trainer's region was first entered. */
+  k: number;
+  /** The band stored at first entry (REVIEW.md C16); defaults to `bandFor(k)`. */
+  band?: LevelBand;
+  difficulty: Difficulty;
+  saveSeed: number;
+  /** The capture region for a trainer whose `regionId` is `'global'`. */
+  regionId?: RegionId;
+  /** Whole stages added to every member's stage (a faction doctrine, draft D13). */
+  stageBias?: number;
+  /** Per-difficulty level factors in per mille; defaults to the engine's table. */
+  levelFactors?: Readonly<Record<Difficulty, number>>;
+}
+
+// ---- The accomplishment ledger (trainers-competition draft §3.3; design document §19) ----
+
+export const ACCOMPLISHMENT_KINDS = [
+  /** Any won trainer battle. */
+  'battleWin',
+  /** A win over a stronger opponent (higher-level team or higher AI tier). */
+  'upsetWin',
+  'hallWin',
+  'championshipTitle',
+  /** A top-three championship finish without the title. */
+  'championshipPlacing',
+  'habitatDiscovered',
+  'capture',
+  'comboCreated',
+  'itemCrafted',
+  /** A session at a training facility. */
+  'trainingSession',
+] as const;
+export type AccomplishmentKind = (typeof ACCOMPLISHMENT_KINDS)[number];
+
+/** One ledger entry. `classId` is the class active when it was earned. */
+export interface Accomplishment {
+  readonly kind: AccomplishmentKind;
+  readonly gameDay: number;
+  readonly regionId?: RegionId | 'world';
+  readonly classId?: ClassId;
+  /** Facts about the deed, e.g. `{ withdraws: 12, fainted: 0 }` for a hall win. */
+  readonly stats?: Readonly<Record<string, number>>;
+}
+
+/**
+ * Append-only. Ranks and class mastery are derived from it on demand and never stored; it
+ * is the `trainer` save slice's core.
+ */
+export interface AccomplishmentLedger {
+  readonly entries: readonly Accomplishment[];
+}
+
+/** A class-mastery rule: entries of `kind` whose stats meet every bound earn `points`. */
+export interface AccomplishmentRule {
+  readonly kind: AccomplishmentKind;
+  readonly min?: Readonly<Record<string, number>>;
+  readonly max?: Readonly<Record<string, number>>;
+  readonly points: number;
+}
+
+/**
+ * The `trainer` save slice: the accomplishment ledger. Later versions may add the player's
+ * class choices next to it.
+ */
+export interface TrainerState {
+  ledger: AccomplishmentLedger;
 }

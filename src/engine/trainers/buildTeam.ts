@@ -4,25 +4,22 @@
  * `relLevel`, the stage from `storyPos`, the kit from the kit tier, and every Kindrel from the
  * Kindrel pipeline. The result is deterministic for a save seed and trainer.
  */
-import { bandFor, type LevelBand } from '../../contracts/bands';
-import type { BattleFormat } from '../../contracts/battle';
+import { bandFor } from '../../contracts/bands';
 import type { ContentDb } from '../../contracts/content';
 import type { FormDef } from '../../contracts/form';
 import {
-  type CallId,
-  type ClassId,
   type FormId,
   type ItemId,
   type MoveId,
-  type RegionId,
   type TalentId,
   TYPE_IDS,
   type TypeId,
 } from '../../contracts/ids';
 import type { Kindrel, LevelMoveset } from '../../contracts/kindrel';
+import type { NpcTeam } from '../../contracts/npcTeam';
 import type { CreateRng, Rng } from '../../contracts/rng';
 import { TALENT_ALLOWANCE } from '../../contracts/talent';
-import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../contracts/trainer';
+import type { ScalingCtx, TeamMemberTemplate, TrainerDef } from '../../contracts/trainer';
 import { matchup, type TypeChart } from '../../contracts/typechart';
 import { createKindrel, formTalentNodes, LOADOUT_MOVE_SLOTS, seedNpcExpertise } from '../progression/kindrel';
 import { makeLevelMoveset } from '../progression/learnsets';
@@ -35,7 +32,6 @@ import {
   kitTierFor,
   movesetKitTier,
   NPC_HEAL_ITEMS,
-  type NpcAiTier,
   type NpcKitTier,
   npcExpertisePoints,
   npcMemberLevel,
@@ -43,21 +39,9 @@ import {
 } from '../scaling';
 import { npcCallIds } from './calls';
 
-/** What team building needs to know about the moment (draft §4 `ScalingCtx`). */
-export interface ScalingCtx {
-  /** Completed regions when the trainer's region was first entered. */
-  k: number;
-  /** The band stored at first entry (REVIEW.md C16); defaults to `bandFor(k)`. */
-  band?: LevelBand;
-  difficulty: Difficulty;
-  saveSeed: number;
-  /** The capture region for a trainer whose `regionId` is `'global'`. */
-  regionId?: RegionId;
-  /** Whole stages added to every member's stage (a faction doctrine, draft D13). */
-  stageBias?: number;
-  /** Per-difficulty level factors in per mille; defaults to `DIFFICULTY_LEVEL_FACTOR`. */
-  levelFactors?: Readonly<Record<Difficulty, number>>;
-}
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export type { NpcTeam } from '../../contracts/npcTeam';
+export type { ScalingCtx } from '../../contracts/trainer';
 
 export type NpcTeamDb = Pick<
   ContentDb,
@@ -72,21 +56,6 @@ export interface NpcTeamDeps {
   healItemId?: ItemId;
   /** Defaults to the engine's sfc32. */
   createRng?: CreateRng;
-}
-
-export interface NpcTeam {
-  trainerId: TrainerDef['id'];
-  format: BattleFormat;
-  aiTier: NpcAiTier;
-  kitTier: NpcKitTier;
-  /** The mechanical class, from kit tier 2. */
-  classId?: ClassId;
-  callIds: CallId[];
-  items: Partial<Record<ItemId, number>>;
-  /** Expertise points seeded on every member, and the types they were seeded against. */
-  expertisePoints: number;
-  threats: TypeId[];
-  kindrels: Kindrel[];
 }
 
 export class NpcTeamError extends Error {

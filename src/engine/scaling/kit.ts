@@ -56,9 +56,9 @@ export function kitUnlocks(kit: NpcKitTier): KitUnlocks {
 }
 
 /**
- * The contract's `KitTier` (0–4) for `LevelMoveset`: the draft's tiers above 4 add combos and
- * synergy, not moves, so they read as 4. Remove once the contract covers 0–9.
+ * The kit tier passed to `LevelMoveset`. The contract's `KitTier` now covers 0–9, so this is
+ * the identity; kept for existing callers.
  */
 export function movesetKitTier(kit: NpcKitTier): KitTier {
-  return Math.min(kit, 4) as KitTier;
+  return kit;
 }
