@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/noctkit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   noctkit:
-    'A black jungle cat whose rosettes glow electric yellow in the dark; the cub grows into a sleek night jaguar with crackling rosette rings, a static-charged ruff along the nape and a long ringed tail.',
+    'A night monkey of the ruined canopy whose shaggy charcoal coat builds static as it climbs; it raises one long finger and a spark jumps from the tip, and grown, it lunges along the branches flinging lightning from its fingers.',
   noctvolt:
-    'A long low prowling jaguar with rosette rings all along the flank and a long ringed tail. Ruin guides count rosettes in the dark: the more they see, the closer the Noctvolt is.',
+    'Stretches long and low in a lunge along the branch, one arm flung far forward with lightning arcing from its fingers. Ruin guides say that when the hair on your arms rises on a still night, a Noctvolt is watching from the branches overhead.',
 };

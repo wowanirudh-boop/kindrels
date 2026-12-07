@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ci,
   el,
   form,
   lf,
@@ -17,8 +18,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'nocivet';
-/** Plum-charcoal fur, pale lavender rings and underparts, moon-gold crescents, lilac ear and nose. */
-const palette = { base: '#3A3350', second: '#CFC5DC', accent: '#E9C35E', extra: '#A47CC8' };
+/** Smoke-grey fur, lavender-grey underparts and spots, silver-white moons and bands, lilac eyes. */
+const palette = { base: '#5D586C', second: '#C4BED0', accent: '#EEF1F8', extra: '#A47CC8' };
 const fur = { surface: 'fur' } as const;
 type T = [number, number, number];
 type XY = [number, number];
@@ -147,7 +148,7 @@ const nocivet = form({
       [96, -120],
     ],
     size: 32,
-    iris: 'accent',
+    iris: 'extra',
   },
   head: [70, -108],
   mouth: [112, -90],
@@ -239,7 +240,7 @@ const shadivet = form({
       [146, -104],
     ],
     size: 27,
-    iris: 'accent',
+    iris: 'extra',
   },
   head: [124, -92],
   mouth: [158, -78],
@@ -251,13 +252,19 @@ const shadivet = form({
   k: 0.7,
 });
 
-const C: [number, number] = [-112, -168];
+const C: [number, number] = [-96, -196];
 const loop = (deg: number, rad: number, w: number): T => [
   r(C[0] + Math.cos((deg * Math.PI) / 180) * rad),
   r(C[1] + Math.sin((deg * Math.PI) / 180) * rad),
   w,
 ];
 
+/**
+ * Stage 3 sits up on its haunches like a watcher on a branch: front legs straight, the head high
+ * and turned to the foe, a silver-white crescent on the haunch and shoulder, and the silver-banded
+ * tail raised behind it and coiled into a full moon-circle. A soft lavender ruff tipped in lilac
+ * frames the throat.
+ */
 const umbrivet = form({
   id: 'umbrivet',
   family,
@@ -266,94 +273,95 @@ const umbrivet = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear([108, -182], [124, -224], 30, -4)),
-    pc(
-      'legsF',
-      'legFF',
-      1,
-      ...leg([44, -92], [50, -50], [50, -12], 15, 13),
-      ...leg([-78, -92], [-58, -52], [-80, -12], 21, 13),
+    pc('earF', 'earF', 1, ...ear([60, -238], [62, -290], 38, -6)),
+    px(
+      'moon',
+      'tail1',
+      0,
+      { surface: 'glossy', role: 'feature' },
+      ci('second', C[0], C[1], 40),
+      sub(ci('extra', C[0] + 6, C[1] - 4, 30), 0.35),
+      sub(ci('second', C[0] + 14, C[1] - 10, 25), 0.35),
     ),
     px(
       'tail',
       'tail1',
-      2,
+      1,
       { role: 'hook' },
       ...tail(
         [
-          [-88, -104, 15],
-          [-112, -114, 14],
-          loop(90, 50, 14),
-          loop(150, 50, 13),
-          loop(210, 50, 12),
-          loop(270, 50, 11),
-          loop(330, 50, 10),
-          loop(20, 38, 10),
-          loop(80, 28, 10),
+          [-60, -34, 17],
+          [-104, -46, 16],
+          [-138, -86, 15],
+          loop(110, 52, 14),
+          loop(160, 52, 13),
+          loop(215, 52, 12),
+          loop(270, 52, 12),
+          loop(325, 52, 11),
+          loop(20, 46, 11),
+          loop(70, 36, 10),
         ],
-        [1.5, 2.2, 2.9, 3.6, 4.3, 5.0, 5.7, 6.4],
+        [0.6, 1.3, 2.0, 2.7, 3.4, 4.1, 4.8, 5.5, 6.2, 6.9, 7.6, 8.3],
         'accent',
       ),
     ),
+    pc('legsF', 'legFF', 2, ...leg([30, -120], [30, -60], [32, -12], 14, 12)),
     px(
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      el('base', -14, -98, 90, 36, -4),
-      el('base', 58, -118, 34, 44, -40),
-      crescent(-58, -112, 17, 225),
-      crescent(-18, -116, 18, 225),
-      crescent(18, -104, 16, 225),
-      crescent(-36, -88, 14, 225),
-    ),
-    px(
-      'crest',
-      'crest',
-      4,
-      { role: 'feature' },
-      tuft('base', [64, -156], [34, -188], 4, 44),
-      sub(tuft('extra', [62, -164], [42, -184], 3, 24), 0.4),
-      tuft('base', [14, -128], [-14, -152], 3, 36),
-      sub(tuft('extra', [12, -134], [-6, -150], 3, 20), 0.4),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.28 } },
+      pa(
+        'base',
+        'M-78 -40C-92 -96 -60 -150 -6 -186C24 -206 62 -206 70 -176C78 -146 64 -100 58 -60C52 -22 20 -8 -20 -8C-58 -8 -74 -20 -78 -40Z',
+      ),
+      crescent(-20, -132, 16, 200),
+      crescent(14, -158, 13, 200),
+      mk(el('second', -30, -96, 10, 9)),
+      mk(el('second', 4, -112, 9, 8)),
+      mk(el('second', 30, -128, 9, 8)),
     ),
     pc(
-      'legs',
-      'legFN',
-      5,
-      ...leg([70, -96], [80, -52], [78, -12], 16, 13),
-      ...leg([-60, -94], [-36, -54], [-58, -12], 23, 13),
+      'legsB',
+      'legBN',
+      4,
+      sub(el('base', -36, -52, 46, 42, -15), 0.55),
+      crescent(-44, -60, 18, 200),
+      sub(el('base', 2, -11, 34, 11), 0.5),
     ),
+    pc('legs', 'legFN', 5, ...leg([48, -120], [52, -60], [56, -12], 15, 13)),
     px(
-      'head',
-      'head',
+      'ruff',
+      'body',
       6,
-      fur,
-      ...head(102, -164, 1.0),
-      sub(tuft('base', [82, -146], [68, -126], 3, 22), 0.45),
+      { role: 'feature' },
+      tuft('second', [52, -200], [86, -150], 5, 46),
+      sub(tuft('second', [58, -178], [84, -134], 4, 32), 0.45),
     ),
-    pc('ear', 'earN', 7, ...ear([92, -180], [84, -228], 28, 5)),
+    px('head', 'head', 7, fur, ...head(70, -224, 1.15)),
+    pc('ear', 'earN', 8, ...ear([46, -244], [30, -298], 42, 6)),
   ],
   eyes: {
     style: 'glow',
     at: [
-      [102, -172],
-      [124, -174],
+      [72, -234],
+      [98, -236],
     ],
-    size: 27,
+    size: 30,
     iris: 'extra',
   },
-  head: [102, -164],
-  mouth: [138, -148],
-  center: [-14, -98],
+  head: [70, -224],
+  mouth: [112, -206],
+  center: [-10, -110],
   motion: motion('sway', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'a gold-ringed tail coiled into a full moon-circle; a lilac-tipped dorsal mane',
+  hook: 'a silver-banded tail raised high and coiled into a full moon-circle behind a sitting genet',
   batch: 'pilot-b',
-  k: 0.71,
+  k: 0.72,
+  dx: 6,
 });
 
 export default {
-  provenance: provenance('content/families/nocivet/brief.ts', 'pilot-b', 1),
+  provenance: provenance('content/families/nocivet/brief.ts', 'pilot-b', 2),
   arts: [nocivet, shadivet, umbrivet],
 } satisfies FormArtModule;

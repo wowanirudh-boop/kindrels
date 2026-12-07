@@ -3,12 +3,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('oastchick'),
-  version: 1,
+  version: 3,
   concept:
-    'A flightless cassowary-like bird whose casque is a smouldering kiln coal, growing from a nub on a striped chick to a tall glowing crown.',
+    'A beaked, egg-brooding dinosaur of the kilns, built like an oviraptor: scaly soot-dark hide with no feathers, a toothless parrot beak, long grasping three-fingered hands, a long stiff tail and long running legs for a sprint. On its crown stands a tall hollow casque shaped like an oast-house cowl that vents embers, and it broods its clutch on a nest of kiln-hot coals.',
   inspiration: [
-    'cassowary: casque, hair-like plumage, bare wing quills and a dagger inner-toe claw',
-    'brick kilns and drying oasts with a glowing fire mouth',
+    'oviraptorid dinosaurs: toothless parrot-like beaks, tall hollow head crests, long three-fingered hands, and adults found brooding their clutches with arms spread over the nest',
+    'oast houses: the tall roof cowl that turns its open vent away from the wind and lets out the heat of the kiln',
+    'brick kilns: soot-blackened brick, fired terracotta, coals glowing in the firebox',
   ],
   catalog: {
     kind: 'shared',
@@ -26,23 +27,23 @@ export const brief: FamilyBrief = {
     'old-growth forest (first-wilds)',
   ],
   plan: 'theropod',
-  motion: 'bobbing chick, then a breathing stance; pounce, lunge, then slam (Oastvolt strikes)',
+  motion: 'bobbing hatchling, then a breathing stance; pounce, a sprint lunge, then slam (Oastvolt strikes)',
   typeLogic:
-    'Fire: the casque stores heat like a kiln coal and glows brighter as the bird grows. The storm branch keeps the bird but turns the casque into a lightning rod, so it becomes Electric.',
-  palette: { base: '#F08A2C', second: '#2E2628', accent: '#FFC83D', extra: '#D8322A' },
+    'Fire: the hollow casque is a chimney cowl that vents the heat of its body as embers, and it keeps its eggs warm on a nest of kiln-hot coals. The storm branch keeps the dinosaur, but its casque forks and crackles with charge instead of embers, so it becomes Electric.',
+  palette: { base: '#3F302C', second: '#C8693E', accent: '#FF5A1F', extra: '#FFC23D' },
   typeCueSlot: 'accent',
   shapeCues: {
-    fire: 'a teardrop casque swept back to a flame point, in kiln gold over ember-orange plumage',
-    electric: 'a forked zigzag lightning-rod crest in electric cyan, with blue wattles',
+    fire: 'a terracotta cowl casque hooded back to a glowing vent, with teardrop embers rising from it; glowing coal-eggs on the final',
+    electric:
+      'a forked, jagged casque with zigzag yellow and white sparks crackling around it, on slate hide',
   },
-  hook: 'the casque: a nub, then a flame-swept ember crest, then a tall glowing kiln-coal crown',
+  hook: 'the cowl casque: a small terracotta bump, then a hooded cowl venting embers, then a tall venting cowl over a nest of glowing coal-eggs',
   anchors: [
-    'ember-orange hair-like plume locks in layers, with charcoal tips hanging below as a shaggy fringe',
-    'a long bare-skin neck in the accent colour with a plume collar (from stage 2)',
-    'charcoal dagger beak; feathered drumsticks with a knee fringe over jointed scaly charcoal shanks',
-    'gold claws on three-toed feet',
+    'soot-dark scaly hide with a fired-clay terracotta belly; no feathers or fluff anywhere',
+    'a short deep head with a toothless hooked terracotta parrot beak; ember-red irises',
+    'long three-fingered grasping hands with terracotta claws, long running legs with long-toed soles, a long stiff tail',
   ],
-  eyes: 'round (chick) then keen with gold irises; a long gape seam along the beak',
+  eyes: 'round on the hatchling, then keen with ember irises (stern on Oastvolt)',
   stages: [
     {
       formId: formId('oastchick'),
@@ -51,7 +52,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire'],
-      change: 'base: a round downy chick with charcoal stripes and a stubby casque nub',
+      change:
+        'base: a scaly, long-tailed hatchling crouched beside the half eggshell it came out of, with a small terracotta casque bump on its crown',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -63,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'loses the stripes, stretches into a running stride with a long neck; the casque sweeps back; adds red dangling wattles',
+        'stretches into a long, level sprinter with its neck forward and stiff tail straight out; the bump grows into a hooded cowl casque venting embers',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -75,7 +77,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'a heavy upright adult with a tall glowing casque and a dagger inner-toe claw; adds black quill plumes over the rump and flank',
+        'a tall adult standing over a low ring of glowing coal-eggs with its long arms spread to shield them; the cowl casque grows tall and vents embers',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -87,19 +89,19 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'the same heavy adult, but the casque splits into a forked lightning-rod crest and the wattles turn crackling blue',
+        'the adult on slate hide, crouched to spring with its tail raised; the casque forks into jagged prongs crackling with yellow-white sparks',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
         'Regional branch (catalog slot ca-rb-02): reached only in Canopy Ruins when Oastrunner levels up during a thunderstorm while standing at a ruin.',
     },
   ],
   lookAlikeWatch: [
-    'Roster: other flightless birds; the casque is the only head ornament in the line (no crests of feathers, no horns).',
-    'Archetypes avoided: a fire chick that grows into a kicking fighter bird with a feathered mane; a running ostrich with two heads; a flaming-maned horse.',
-    'Stays a heavy, plumed ground bird on thick legs: no arms, no flame tail, no fire mane.',
+    'Roster: Forgling line (cassowary with a brass casque): Oastchick is a scaly dinosaur with no feathers or plumage, three-fingered hands and a hooked parrot beak; its casque is a terracotta hooded cowl venting embers, never a straight bevelled brass blade, and its colours are soot and terracotta, not slate, blue and brass. Ruckspur line (small orange kicking dinosaur with glowing shin spurs): Oastchick is soot-dark, beaked, with no spurs; its fire is in the casque only.',
+    'Roster: Brewdash line (crested lizard with a back sail): Oastchick has no sail and no lizard snout.',
+    'Archetypes avoided: an orange fluffy fire chick that grows into a kicking fighter bird (no feathers, no fluff, the hatchling is scaly and long-tailed); an orange lizard with a flame on its tail tip (the tail never burns); a crested duck-billed dinosaur (the beak is short, deep and hooked; the casque is a hooded cowl with a vent).',
   ],
   nameNotes:
-    'Catalog slot sh-3-24; form slots sh-3-24-a (Oastchick), sh-3-24-b (Oastrunner), sh-3-24-c (Oastcrown), branch ca-rb-02 (Oastvolt). Oast (a kiln for drying hops) + chick; runner; crown (the casque); volt.',
-  alternates: ['Oastling', 'Ovencrest'],
-  lore: 'Ruin villagers bank their cooking fires with a coal an Oastcrown has shed from its casque.',
+    'Catalog slot sh-3-24; form slots sh-3-24-a (Oastchick), sh-3-24-b (Oastrunner), sh-3-24-c (Oastcrown), branch ca-rb-02 (Oastvolt). Oast (a kiln for drying hops, whose roof cowl the casque copies) + chick; runner; crown (the tall cowl casque); volt. "Chick" reads as a fluffy bird; proposed renames for the base form are Oasthatch or Oastkin (owner decision; ids unchanged).',
+  alternates: ['Oasthatch', 'Oastkin'],
+  lore: 'Kiln villagers leave their cooling firebox coals for the Oastcrowns, which roll them into a ring and brood their eggs on them through the winter.',
 };

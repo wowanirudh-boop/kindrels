@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/jadebud/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1021,11 +1021,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jadebud:
-    'A moonlit leaf katydid of the night dunes: a jade nymph that crouches on huge spined jumping legs, grows leaf wings whose veins glow gold, and finally rears up to fan its wings open like a bloom, flashing glowing eyespots; in the salt wind it can dry into a bleached skeleton leaf that hovers.',
+    'A pink-morph leaf katydid of the night dunes: a rose-pink nymph that crouches on long jumping legs, grows rose leaf wings whose veins glow moon-gold, and finally tents its wings into one big closed leaf; in the salt wind it can dry into a bleached skeleton leaf that hovers.',
   jadethorn:
-    'Stands tall on its legs; leaf wings folded like a roof over its back, veins dotted with glowing gold.',
+    'Walks level on long legs; rose leaf wings with glowing gold veins folded flat along its back, and a curved sabre ovipositor (its thorn) at the tail.',
   jadefrond:
-    'Rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots. Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+    'Stays level but holds its rose wings tented high like one big closed leaf, with a gold midrib and a leaf stalk at the tip, and raises its long antennae forward. Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
   jadewraith:
-    'Regional branch: dried into a bleached skeleton leaf. Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+    'Regional branch: dried into a bleached skeleton leaf. Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
 };

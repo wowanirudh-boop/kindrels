@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/narwee/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -505,7 +505,8 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  narwee: 'A tusked whale whose spiral tusk freezes into a tall ice spire as it grows.',
+  narwee:
+    'A lean, torpedo-shaped tusked narwhal of the fjord: a dusky grey calf with a spiral ice tusk bud grows into a mottled grey-white adult that arches up through the pack ice, its long spiral tusk frozen into a tall ice spire.',
   spirewhal:
-    'Breaching pose with the fluke raised. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
+    'Its long mottled body arches up out of broken pack ice. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
 };

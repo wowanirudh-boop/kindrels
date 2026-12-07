@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/croakbrawl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -268,5 +268,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   croakbrawl:
-    'An upright cane-toad wrestler of the lantern-barge docks: a squat warty olive body on bent webbed legs, huge wedge forearms ending in knuckled fists, a wide jaw, and swollen violet poison glands behind the eyes and on the shoulders that bead with venom when it squares up.',
+    'A platypus brawler of the lantern-barge docks: an upright, stocky, water-sleek cocoa body with a broad leathery bill, webbed forepaws whose webbing folds back over the knuckles like tape, a flat paddle tail it plants as a third foot, and violet venom spurs on its hind ankles that it lands with every kick.',
 };

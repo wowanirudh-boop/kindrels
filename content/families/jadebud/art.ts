@@ -1,8 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
-  claws,
   el,
   form,
   jointLeg,
@@ -18,83 +16,94 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'jadebud';
-/** Jade leaf green, deep green legs and veins, moon-gold glow on the veins, amber eyespot centre. */
-const palette = { base: '#6CB86F', second: '#2F5E45', accent: '#FFF0B0', extra: '#F2B23A' };
+/** Pink-morph katydid: rose leaf wings and body, pale jade legs, moon-gold veins, deep rose antennae. */
+const palette = { base: '#E3899F', second: '#A6D9B4', accent: '#F4CF62', extra: '#9A4762' };
 /** The ghost branch: a bleached skeleton leaf, slate veins, lilac glow, mint wisps. */
-const ghost = { base: '#D9DDC8', second: '#55604E', accent: '#D8CCF4', extra: '#8EF2C4' };
+const ghost = { base: '#E2E1DA', second: '#5E6A57', accent: '#D8CCF4', extra: '#8EF2C4' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 const R = (v: number) => Math.round(v);
 const rad = (a: number) => (a * Math.PI) / 180;
 
-/** A long sweeping antenna: a thin tube from the head curving back over the body. */
-const antenna = (pts: XY[], r = 5): Prim =>
-  pa('second', tube(pts.map(([x, y], i) => [x, y, Math.max(r, r + 2 - i)])));
+/** A long antenna: a thin tube from the head through `pts`. */
+const antenna = (pts: XY[], r = 5.5, fill: S = 'base'): Prim =>
+  pa(fill, tube(pts.map(([x, y], i) => [x, y, Math.max(r, r + 1 - i * 0.5)])));
 
-/** The big jumping hind leg: a broad spined femur, a slim tibia down to the ground and a foot. */
-function hind(hip: XY, knee: XY, foot: XY, w: number, t = 7, fill: S = 'base'): Prim[] {
+/** The big jumping hind leg, smooth: a broad femur, a slim tibia to the ground and a foot. */
+function hind(hip: XY, knee: XY, foot: XY, w: number, t: number, fill: S): Prim[] {
   const d = foot[0] < knee[0] ? -1 : 1;
-  const spines = [0.3, 0.55, 0.8].map((u) => {
-    const x = knee[0] + (foot[0] - knee[0]) * u;
-    const y = knee[1] + (foot[1] - knee[1]) * u;
-    return sub(lf(fill, R(x), R(y), R(x - d * 12), R(y - 6), R(t * 1.45), 0), 0.4);
-  });
   return [
-    lf('base', ...hip, ...knee, w, -6),
+    lf(fill, ...hip, ...knee, w, -5),
     lw(`M${hip[0]} ${hip[1]}L${R(hip[0] * 0.3 + knee[0] * 0.7)} ${R(hip[1] * 0.3 + knee[1] * 0.7)}`, 0.6),
     ca(fill, ...knee, ...foot, t, R(t * 0.86)),
-    ...spines,
-    sub(ca(fill, foot[0], foot[1], foot[0] + d * 18, -6, R(t * 0.86), R(t * 0.72)), 0.45),
-    ...claws(fill, [[foot[0] + d * 20, -6]], 10, d === 1 ? 10 : 170, 0.2),
+    sub(ca(fill, foot[0], foot[1], foot[0] + d * 18, -6, R(t * 0.86), R(t * 0.8)), 0.45),
   ];
 }
 
-/** A small walking leg with a knee and a hooked foot. */
-const walk = (pts: XY[], r = 6, fill: S = 'base'): Prim[] =>
-  jointLeg(fill, pts, r, { knees: true, hook: fill });
+/** A walking leg with a knee and a hooked foot. */
+const walk = (pts: XY[], r: number, fill: S): Prim[] => jointLeg(fill, pts, r, { knees: true, hook: fill });
 
-/** A leaf wing: a leaf blade with a midrib, side veins and glowing gold vein-dots (`skel` leaves only veins). */
-function wing(a: XY, b: XY, w: number, bend: number, dots: number, skel = false): Prim[] {
+/**
+ * A leaf wing from base `a` to tip `b`: a leaf blade with a gold midrib and gold side veins
+ * (`skel`: a bleached lace leaf whose veins are fine lines only).
+ */
+function wing(a: XY, b: XY, w: number, bend: number, veins: number, skel = false): Prim[] {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   const at = (t: number, o: number): XY => [
     R(a[0] + Math.cos(ang) * len * t - Math.sin(ang) * o),
     R(a[1] + Math.sin(ang) * len * t + Math.cos(ang) * o),
   ];
-  const out: Prim[] = [skel ? sub(lf('base', ...a, ...b, w, bend), 0.5) : lf('base', ...a, ...b, w, bend)];
-  out.push(lw(`M${at(0.04, 0).join(' ')}L${at(0.86, bend * 0.2).join(' ')}`, 0.8));
-  for (const t of [0.25, 0.45, 0.65, 0.82]) {
-    const s = w * 0.3 * Math.sin(Math.PI * (t + 0.1));
-    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.1, s).join(' ')}`, 0.55));
-    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.1, -s).join(' ')}`, 0.55));
+  const out: Prim[] = [lf('base', ...a, ...b, w, bend)];
+  if (skel) {
+    out.push(lw(`M${at(0.04, 0).join(' ')}L${at(0.9, bend * 0.2).join(' ')}`, 0.9));
+    for (const t of [0.2, 0.38, 0.56, 0.74]) {
+      const s = w * 0.34 * Math.sin(Math.PI * (t + 0.08));
+      out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.12, s).join(' ')}`, 0.6));
+      out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.12, -s).join(' ')}`, 0.6));
+    }
+    return out;
   }
-  for (let i = 0; i < dots; i++) {
-    const t = 0.3 + (0.55 * i) / Math.max(1, dots - 1);
-    out.push(sub(ci('accent', ...at(t + 0.06, (i % 2 ? -1 : 1) * w * 0.2), 9), 0.4));
+  out.push(sub(ca('accent', ...at(0.06, 0), ...at(0.88, bend * 0.15), 6, 6), 0.4));
+  for (let i = 0; i < veins; i++) {
+    const t = 0.2 + (0.6 * i) / Math.max(1, veins - 1);
+    const s = w * 0.3 * Math.sin(Math.PI * (t + 0.08));
+    const side = i % 2 ? -1 : 1;
+    out.push(sub(lf('accent', ...at(t, 0), ...at(t + 0.14, side * s), 12, 0), 0.4));
   }
   return out;
 }
 
-/** The tall katydid face: a vertical oval head with a jaw plate. */
-const head = (x: number, y: number, r: number): Prim[] => [
-  el('base', x, y, r * 0.86, r * 1.1, -12),
-  sub(el('second', R(x + r * 0.32), R(y + r * 0.82), R(r * 0.34), R(r * 0.3), -12), 0.45),
+/** The tall katydid face: an upright oval head with a jaw plate and mouth seam. */
+const head = (x: number, y: number, r: number, fill: S, jaw: S): Prim[] => [
+  el(fill, x, y, r * 0.86, r * 1.1, -10),
+  sub(el(jaw, R(x + r * 0.3), R(y + r * 0.84), R(r * 0.34), R(r * 0.28), -12), 0.45),
   ln(
     `M${R(x + r * 0.1)} ${R(y + r * 0.55)}Q${R(x + r * 0.45)} ${R(y + r * 0.7)} ${R(x + r * 0.62)} ${R(y + r * 0.5)}`,
   ),
 ];
 
-/** Thorax and abdomen: a segmented body with a saddle shield (pronotum). */
-const body = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
-  el('base', x, y, rx, ry, rot),
-  ...[-0.5, -0.2, 0.1].map((t) =>
+/** A level body: thorax shield and segmented abdomen. */
+const body = (x: number, y: number, rx: number, ry: number, fill: S): Prim[] => [
+  el(fill, x, y, rx, ry, 0),
+  ...[-0.55, -0.3, -0.05].map((t) =>
     lw(
       `M${R(x + rx * t)} ${R(y - ry * 0.85)}Q${R(x + rx * (t - 0.08))} ${R(y)} ${R(x + rx * t)} ${R(y + ry * 0.85)}`,
       0.5,
     ),
   ),
-  sub(el('base', R(x + rx * 0.62), R(y - ry * 0.25), R(rx * 0.36), R(ry * 0.8), rot - 8), 0.5),
+  sub(el(fill, R(x + rx * 0.6), R(y - ry * 0.2), R(rx * 0.36), R(ry * 0.82), -6), 0.5),
 ];
+
+/** The sabre ovipositor: a curved blade from the abdomen tip sweeping up and back. */
+const sabre = (x: number, y: number, len: number, fill: S): Prim =>
+  sub(
+    pa(
+      fill,
+      `M${x} ${y - 9}Q${R(x - len * 0.6)} ${R(y - 2)} ${R(x - len)} ${R(y - len * 0.42)}Q${R(x - len * 0.5)} ${R(y + 20)} ${x} ${y + 10}Z`,
+    ),
+    0.45,
+  );
 
 /** A ghost wisp trailing from a skeleton-leaf wing tip. */
 function wisp(x: number, y: number, a: number, len: number, turn: number, w: number): Prim {
@@ -118,7 +127,7 @@ function wisp(x: number, y: number, a: number, len: number, turn: number, w: num
 const leafy = { surface: 'matte' } as const;
 const shell = { surface: 'chitin' } as const;
 
-/* Stage 1: a wingless nymph crouched low on huge jumping legs, antennae swept back. */
+/* Stage 1: a rose-pink nymph crouched level and low, wing buds on its back, antennae swept back. */
 const jadebud = form({
   id: 'jadebud',
   family,
@@ -133,16 +142,16 @@ const jadebud = form({
       0,
       shell,
       antenna([
-        [60, -116],
-        [30, -150],
-        [-30, -168],
-        [-90, -150],
+        [58, -100],
+        [30, -128],
+        [-30, -138],
+        [-96, -118],
       ]),
       antenna([
-        [66, -112],
-        [56, -156],
-        [10, -186],
-        [-40, -196],
+        [64, -98],
+        [52, -138],
+        [10, -160],
+        [-44, -164],
       ]),
     ),
     px(
@@ -150,56 +159,63 @@ const jadebud = form({
       'legFF',
       1,
       shell,
-      ...walk([
-        [20, -54],
-        [36, -30],
-        [30, -6],
-      ]),
-      ...hind([-30, -62], [-62, -112], [-96, -6], 26),
+      ...walk(
+        [
+          [22, -44],
+          [36, -26],
+          [32, -6],
+        ],
+        6,
+        'second',
+      ),
+      ...hind([-28, -50], [-70, -82], [-98, -6], 24, 7, 'second'),
     ),
     px(
       'body',
       'body',
       3,
-      { ...shell, belly: { fill: 'second', depth: 0.22 } },
-      ...body(-10, -64, 52, 32, -8),
-      ...wing([-2, -84], [-50, -104], 30, 4, 3),
-      sub(ci('accent', 30, -66, 7), 0.4),
-      sub(ci('accent', -40, -52, 7), 0.4),
+      { ...shell, belly: { fill: 'second', depth: 0.2 } },
+      ...body(-8, -56, 52, 28, 'base'),
+      sub(lf('base', 6, -78, -34, -86, 22, 3), 0.5),
+      sub(ca('accent', 2, -80, -26, -85, 5, 5), 0.4),
     ),
     px(
       'legs',
       'legFN',
       4,
       { ...shell, role: 'hook' },
-      ...hind([-16, -56], [-48, -104], [-70, -6], 30),
-      ...walk([
-        [34, -52],
-        [56, -32],
-        [52, -6],
-      ]),
+      ...hind([-14, -48], [-56, -84], [-72, -6], 28, 7.5, 'second'),
+      ...walk(
+        [
+          [36, -42],
+          [56, -26],
+          [54, -6],
+        ],
+        6.5,
+        'second',
+      ),
     ),
-    px('head', 'head', 5, shell, ...head(62, -86, 32)),
+    px('head', 'head', 5, shell, ...head(60, -74, 30, 'base', 'extra')),
   ],
   eyes: {
     style: 'round',
     at: [
-      [60, -98],
-      [80, -96],
+      [58, -86],
+      [76, -84],
     ],
-    size: 22,
+    size: 21,
     iris: 'extra',
   },
-  head: [62, -86],
-  mouth: [80, -56],
-  center: [-10, -64],
+  head: [60, -74],
+  mouth: [76, -48],
+  center: [-10, -56],
   motion: motion('breathe', 'pounce', 0.55, 0.035),
   anatomy: ['legs', 'jaws'],
-  hook: 'huge spined jumping legs and long swept-back antennae on a jade nymph with two glowing wing buds',
+  hook: 'a rose-pink katydid nymph crouched level on long pale jade jumping legs, antennae swept back',
   dx: 10,
 });
 
-/* Stage 2: the adult stands tall with leaf wings folded into a roof over its back. */
+/* Stage 2: the adult walks level, rose leaf wings folded flat over a pale jade body, sabre tail. */
 const jadethorn = form({
   id: 'jadethorn',
   family,
@@ -215,21 +231,21 @@ const jadethorn = form({
       shell,
       antenna(
         [
-          [78, -170],
-          [70, -220],
-          [20, -246],
-          [-50, -240],
+          [78, -122],
+          [50, -160],
+          [-20, -176],
+          [-100, -160],
         ],
-        7,
+        5.5,
       ),
       antenna(
         [
-          [84, -166],
-          [110, -214],
-          [96, -250],
-          [60, -264],
+          [86, -120],
+          [80, -164],
+          [40, -196],
+          [-20, -204],
         ],
-        7,
+        5.5,
       ),
     ),
     px(
@@ -239,60 +255,55 @@ const jadethorn = form({
       shell,
       ...walk(
         [
-          [40, -96],
-          [62, -60],
-          [58, -6],
+          [40, -70],
+          [62, -44],
+          [60, -6],
         ],
-        8,
+        7,
+        'second',
       ),
-      ...hind([-30, -100], [-70, -168], [-110, -6], 30, 8.5),
+      ...hind([-30, -76], [-66, -120], [-100, -6], 26, 8, 'second'),
     ),
-    px(
-      'body',
-      'body',
-      2,
-      { ...shell, belly: { fill: 'second', depth: 0.25 } },
-      ...body(4, -104, 62, 30, -14),
-    ),
-    px('wings', 'wingN', 3, { ...leafy, role: 'hook' }, ...wing([48, -128], [-130, -94], 70, 14, 4)),
+    px('body', 'body', 2, shell, ...body(4, -80, 64, 28, 'base'), sabre(-54, -62, 64, 'extra')),
+    px('wings', 'wingN', 3, { ...leafy, role: 'hook' }, ...wing([52, -104], [-118, -92], 52, 6, 4)),
     px(
       'legs',
       'legFN',
       4,
       shell,
-      ...hind([-10, -96], [-50, -176], [-80, -6], 34, 8.5),
+      ...hind([-14, -72], [-48, -124], [-76, -6], 30, 8, 'second'),
       ...walk(
         [
-          [56, -98],
-          [86, -64],
-          [84, -6],
+          [56, -70],
+          [82, -44],
+          [82, -6],
         ],
-        8,
+        7,
+        'second',
       ),
     ),
-    px('head', 'head', 5, shell, ...head(82, -138, 34)),
+    px('head', 'head', 5, shell, ...head(82, -96, 30, 'base', 'extra')),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [80, -150],
-      [101, -148],
+      [80, -108],
+      [98, -106],
     ],
-    size: 23,
+    size: 21,
     iris: 'extra',
     lidFill: 'base',
   },
-  head: [82, -138],
-  mouth: [100, -106],
-  center: [-10, -110],
+  head: [82, -96],
+  mouth: [98, -68],
+  center: [-10, -84],
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a leaf wing folded like a roof over its back, veins dotted with glowing gold',
-  k: 0.86,
-  dx: 14,
+  hook: 'rose leaf wings with gold veins folded flat and level over a pale jade katydid with a sabre tail',
+  dx: 8,
 });
 
-/* Stage 3: it rears up and throws its leaf wings open in a fan, showing gold-ringed eyespots. */
+/* Stage 3: the wings tented high like one closed rose leaf with a stalk; antennae raised forward. */
 const jadefrond = form({
   id: 'jadefrond',
   family,
@@ -308,90 +319,87 @@ const jadefrond = form({
       shell,
       antenna(
         [
-          [44, -196],
-          [70, -240],
-          [110, -262],
-          [140, -250],
+          [70, -128],
+          [92, -190],
+          [116, -222],
+          [134, -222],
         ],
-        8,
+        5.5,
       ),
       antenna(
         [
-          [50, -194],
-          [96, -226],
-          [140, -222],
-          [160, -200],
+          [80, -124],
+          [110, -166],
+          [128, -184],
+          [138, -174],
         ],
-        8,
+        5.5,
       ),
     ),
-    px('wingsF', 'wingF', 1, leafy, ...wing([-20, -130], [-70, -280], 74, -12, 3)),
-    px('legsF', 'legFF', 2, shell, ...hind([-40, -70], [-96, -120], [-120, -6], 32, 9.5)),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      shell,
+      ...walk(
+        [
+          [36, -72],
+          [60, -46],
+          [58, -6],
+        ],
+        7.5,
+        'second',
+      ),
+      ...hind([-30, -78], [-74, -118], [-104, -6], 28, 8.5, 'second'),
+    ),
+    px('body', 'body', 2, shell, ...body(0, -82, 64, 30, 'base'), sabre(-56, -64, 56, 'extra')),
     px(
       'wings',
       'wingN',
       3,
       { ...leafy, role: 'hook' },
-      ...wing([-14, -120], [-150, -226], 76, 16, 3),
-      sub(ci('extra', -88, -184, 24), 0.45),
-      sub(ci('accent', -88, -184, 14), 0.4),
-      sub(ci('extra', -46, -234, 18), 0.45),
-      sub(ci('accent', -46, -234, 10), 0.4),
-    ),
-    px(
-      'body',
-      'body',
-      4,
-      { ...shell, belly: { fill: 'second', depth: 0.25 } },
-      ...body(-10, -110, 66, 34, -40),
+      ...wing([56, -112], [-112, -150], 104, 10, 5),
+      sub(ca('extra', -108, -150, -122, -164, 6, 6), 0.45),
     ),
     px(
       'legs',
       'legFN',
-      5,
+      4,
       shell,
-      ...hind([-30, -76], [-80, -130], [-80, -6], 38, 9.5),
+      ...hind([-14, -74], [-56, -122], [-80, -6], 32, 8.5, 'second'),
       ...walk(
         [
-          [10, -128],
-          [34, -84],
-          [40, -6],
+          [52, -72],
+          [80, -46],
+          [82, -6],
         ],
-        9.5,
-      ),
-      ...walk(
-        [
-          [28, -150],
-          [64, -150],
-          [84, -176],
-        ],
-        9.5,
+        7.5,
+        'second',
       ),
     ),
-    px('head', 'head', 6, shell, ...head(40, -170, 36)),
+    px('head', 'head', 5, shell, ...head(76, -98, 32, 'base', 'extra')),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [38, -182],
-      [60, -180],
+      [74, -110],
+      [94, -108],
     ],
-    size: 25,
+    size: 23,
     iris: 'extra',
     lidFill: 'base',
   },
-  head: [40, -170],
-  mouth: [58, -136],
-  center: [-20, -130],
+  head: [76, -98],
+  mouth: [94, -68],
+  center: [-20, -110],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'rears up with both leaf wings fanned open like a bloom, gold-ringed glowing eyespots on them',
-  k: 0.74,
-  dx: 2,
-  dy: -3,
+  hook: 'rose wings tented high like one closed leaf with a gold midrib and stalk, long antennae raised forward',
+  k: 0.88,
+  dx: -8,
 });
 
-/* Branch: the bleached skeleton-leaf ghost hovers with lace wings spread and legs dangling. */
+/* Branch: a bleached skeleton-leaf katydid hovering level, lace wings lifted, legs dangling. */
 const jadewraith = form({
   id: 'jadewraith',
   family,
@@ -407,24 +415,26 @@ const jadewraith = form({
       shell,
       antenna(
         [
-          [70, -206],
-          [90, -250],
-          [60, -276],
-          [20, -280],
+          [80, -156],
+          [60, -196],
+          [10, -214],
+          [-50, -206],
         ],
-        8,
+        5.5,
+        'second',
       ),
       antenna(
         [
-          [76, -202],
-          [110, -232],
-          [134, -230],
-          [146, -214],
+          [86, -154],
+          [96, -196],
+          [70, -226],
+          [30, -236],
         ],
-        8,
+        5.5,
+        'second',
       ),
     ),
-    px('wingsF', 'wingF', 1, leafy, ...wing([0, -150], [-20, -290], 96, -10, 0, true)),
+    px('wingsF', 'wingF', 1, leafy, ...wing([10, -138], [-80, -236], 70, -8, 0, true)),
     px(
       'legsF',
       'legFF',
@@ -432,19 +442,21 @@ const jadewraith = form({
       shell,
       ...walk(
         [
-          [-20, -110],
-          [-40, -70],
-          [-36, -30],
+          [-24, -102],
+          [-44, -70],
+          [-40, -36],
         ],
-        9.5,
+        8,
+        'base',
       ),
       ...walk(
         [
-          [30, -120],
-          [40, -80],
-          [34, -40],
+          [34, -104],
+          [44, -72],
+          [38, -40],
         ],
-        9.5,
+        8,
+        'base',
       ),
     ),
     px(
@@ -452,18 +464,17 @@ const jadewraith = form({
       'wingN',
       3,
       { ...leafy, role: 'hook' },
-      ...wing([6, -140], [-110, -262], 98, 14, 0, true),
-      wisp(-106, -256, 200, 60, 40, 13),
-      wisp(-110, -214, 170, 56, -40, 12),
-      wisp(-22, -286, 240, 50, 40, 11),
-      wisp(-20, -110, 150, 56, -40, 12),
+      ...wing([20, -132], [-118, -176], 80, 10, 0, true),
+      wisp(-116, -176, 190, 56, 40, 12),
+      wisp(-78, -232, 220, 50, -40, 11),
+      wisp(-60, -112, 160, 50, -40, 11),
     ),
     px(
       'body',
       'body',
       4,
-      { ...shell, belly: { fill: 'second', depth: 0.25 } },
-      ...body(10, -140, 64, 36, -24),
+      { ...shell, belly: { fill: 'second', depth: 0.2 } },
+      ...body(10, -118, 62, 28, 'base'),
     ),
     px(
       'legs',
@@ -472,43 +483,45 @@ const jadewraith = form({
       shell,
       ...walk(
         [
-          [-6, -126],
-          [-50, -90],
-          [-60, -40],
+          [-10, -104],
+          [-46, -78],
+          [-54, -36],
         ],
-        9.5,
+        8,
+        'base',
       ),
       ...walk(
         [
-          [40, -126],
-          [56, -84],
-          [52, -44],
+          [50, -104],
+          [64, -72],
+          [60, -34],
         ],
-        9.5,
+        8,
+        'base',
       ),
     ),
-    px('head', 'head', 6, shell, ...head(68, -182, 32)),
+    px('head', 'head', 6, shell, ...head(84, -132, 30, 'base', 'second')),
   ],
   eyes: {
     style: 'round',
     at: [
-      [66, -194],
-      [86, -192],
+      [82, -144],
+      [100, -142],
     ],
-    size: 25,
+    size: 22,
     iris: 'accent',
   },
-  head: [68, -182],
-  mouth: [84, -150],
-  center: [0, -150],
+  head: [84, -132],
+  mouth: [100, -104],
+  center: [0, -130],
   motion: motion('hover', 'strike', 0.3, 0.04),
   anatomy: ['legs', 'jaws', 'wings', 'floating'],
-  hook: 'hovers on bleached lace skeleton-leaf wings whose tips fray into mint wisps',
-  k: 0.74,
-  dx: 14,
+  hook: 'hovers level on bleached lace skeleton-leaf wings whose tips fray into mint wisps',
+  k: 0.85,
+  dx: 18,
 });
 
 export default {
-  provenance: provenance('content/families/jadebud/brief.ts', 'P06', 2),
+  provenance: provenance('content/families/jadebud/brief.ts', 'P06', 3),
   arts: [jadebud, jadethorn, jadefrond, jadewraith],
 } satisfies FormArtModule;

@@ -4,348 +4,359 @@ import {
   claws,
   el,
   form,
-  lf,
+  limb,
   lw,
+  mk,
   motion,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
-  tuft,
+  tube,
 } from '../../art/plans/kit';
 
 const family = 'oastchick';
-/** Ember-orange plumage, charcoal legs, beak and quills, a kiln-gold casque, red wattles. */
-const fire = { base: '#F08A2C', second: '#2E2628', accent: '#FFC83D', extra: '#D8322A' };
-/** The storm branch: the casque turns electric cyan and the wattles crackle blue. */
-const volt = { base: '#F08A2C', second: '#2E2628', accent: '#8FE8FF', extra: '#3D7BEB' };
+/** Soot-dark scaly hide, fired-clay terracotta belly, beak and cowl casque, ember glow, coal-yellow sparks. */
+const fire = { base: '#3F302C', second: '#C8693E', accent: '#FF5A1F', extra: '#FFC23D' };
+/** The storm branch: slate hide, pale clay belly, beak and casque, electric yellow, a white-hot spark. */
+const volt = { base: '#3E4A5C', second: '#B99A74', accent: '#FFE14A', extra: '#EEF8FF' };
 type XY = [number, number];
-const r = Math.round;
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const P = (p: XY) => `${r1(p[0])} ${r1(p[1])}`;
 
-/**
- * A bird leg: a feathered drumstick tapering into the knee with a fringe of plume locks, a jointed
- * scaly charcoal shank with scute seams, three toes and a hind toe; the inner toe claw becomes a
- * long dagger when `dagger` is set.
- */
-function leg(hip: XY, knee: XY, x: number, t: number, toe: number, dagger = 0): Prim[] {
-  const s = t * 0.42;
-  const at = (f: number): XY => [r(x + (knee[0] - x) * f), r(-10 + (knee[1] + 10) * f)];
+/** A long running leg: haunch, shin and a long three-toed sole with terracotta claws. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, fl: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.64,
+    fill: 'base',
+    foot: 'sole',
+    footLen: fl,
+    toes: 3,
+    claws: 'second',
+  });
+
+/** A long grasping arm: upper arm, forearm and three long clawed fingers fanned from the wrist. */
+function arm(sh: XY, elb: XY, wr: XY, r: number, spread = 1): Prim[] {
+  const a = Math.atan2(wr[1] - elb[1], wr[0] - elb[0]);
   const out: Prim[] = [
-    ca('second', knee[0], knee[1], x, -10, s, s * 0.85),
-    sub(ca('second', knee[0], knee[1], at(0.55)[0], at(0.55)[1], s * 1.15, s), 0.5),
+    ca('base', sh[0], sh[1], elb[0], elb[1], r, r * 0.85),
+    sub(ca('base', elb[0], elb[1], wr[0], wr[1], r * 0.85, r * 0.75), 0.45),
   ];
-  for (const f of [0.22, 0.4, 0.62]) {
-    const [ax, ay] = at(f);
-    out.push(lw(`M${r(ax - s)} ${ay}l${r(s * 2)} 3`, 0.6));
+  const tips: XY[] = [];
+  for (const d of [-0.5, 0, 0.5]) {
+    const g = a + d * spread;
+    const tip: XY = [r1(wr[0] + Math.cos(g) * r * 2.4), r1(wr[1] + Math.sin(g) * r * 2.4)];
+    out.push(sub(ca('base', wr[0], wr[1], tip[0], tip[1], 6.8, 6.4), 0.4));
+    tips.push(tip);
   }
-  out.push(
-    sub(ca('base', hip[0], hip[1], knee[0], knee[1] - t * 0.3, t, t * 0.55), 0.55),
-    sub(tuft('base', [knee[0] - 2, knee[1] - t * 0.7], [knee[0] - 8, knee[1] + t * 0.55], 3, t * 1.3), 0.5),
-    sub(ca('second', x - 4, -9, x - toe * 0.4, -8, 7.5, 7), 0.5),
-    ca('second', x, -9, x + toe, -8, 7.5, 7),
-    sub(ca('second', x, -8, x + toe * 0.72, -8, 8, 7.5), 0.5),
-    ...claws('accent', [[x + toe + 3, -9]], 12, 20, 0.3),
-    ...claws('accent', [[x + toe * 0.72 + 3, -8]], dagger || 12, dagger ? 0 : 20, 0.15),
-  );
+  out.push(...claws('second', tips, r * 1.4, (a * 180) / Math.PI + 30, 0.35));
   return out;
 }
 
-/** A plume lock hanging back and down from (x, y). */
-const lock = (fill: 'base' | 'second', x: number, y: number, l: number, w: number): Prim =>
-  tuft(fill, [x, y], [x - l * 0.4, y + l], 3, w);
+/**
+ * The head: a neck from `nb`, a short deep skull, a toothless hooked parrot beak in terracotta with
+ * a gape seam. `s` scales it; `open` drops the lower bill.
+ */
+function head(nb: XY, x: number, y: number, s: number, open = 0): Prim[] {
+  const bx = x + 18 * s;
+  return [
+    ca('base', nb[0], nb[1], r1(x - 10 * s), r1(y + 8 * s), 14 * s, 13 * s),
+    el('base', x, y, 26 * s, 22 * s, 0),
+    sub(
+      pa(
+        'second',
+        `M${P([bx - 4 * s, y - 16 * s])}Q${P([bx + 26 * s, y - 20 * s])} ${P([bx + 30 * s, y + 6 * s])}Q${P([bx + 26 * s, y + 16 * s])} ${P([bx + 20 * s, y + 10 * s])}Q${P([bx + 10 * s, y + 2 * s])} ${P([bx - 6 * s, y + 6 * s])}Z`,
+      ),
+      0.5,
+    ),
+    sub(
+      pa(
+        'second',
+        `M${P([bx - 6 * s, y + 8 * s])}Q${P([bx + 10 * s, y + (6 + open) * s])} ${P([bx + 18 * s, y + (12 + open) * s])}Q${P([bx + 8 * s, y + (22 + open) * s])} ${P([bx - 8 * s, y + 18 * s])}Z`,
+      ),
+      0.5,
+    ),
+  ];
+}
 
-/** Where the body's lower edge is at x. */
-const edge = (cx: number, cy: number, rx: number, ry: number, x: number) =>
-  cy + ry * 0.8 * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+/**
+ * The casque: a tall hollow cowl like an oast-house roof cowl, a cone rising from the crown whose
+ * top bends back into a hood with a round vent glowing inside; `l` is its height. `fork` makes the
+ * storm form's casque: a jagged front edge and a split top.
+ */
+function casque(x: number, y: number, s: number, l: number, fork = false): Prim[] {
+  const u = l / 60;
+  const at = (a: number, b: number): string => P([x + a * u - 2 * s, y - 12 * s - b * u]);
+  const body = fork
+    ? `M${at(12, -4)}L${at(16, 18)}L${at(8, 24)}L${at(16, 40)}L${at(6, 46)}L${at(16, 70)}L${at(-2, 56)}L${at(-10, 72)}L${at(-22, 58)}L${at(-36, 48)}L${at(-32, 30)}L${at(-14, 32)}L${at(-22, -4)}Z`
+    : `M${at(12, -4)}Q${at(16, 30)} ${at(10, 46)}Q${at(6, 62)} ${at(-12, 62)}Q${at(-32, 60)} ${at(-38, 46)}L${at(-30, 30)}Q${at(-18, 32)} ${at(-12, 34)}Q${at(-14, 12)} ${at(-22, -4)}Z`;
+  const [vx, vy] = [x + -31 * u - 2 * s, y - 12 * s - 40 * u];
+  return [
+    pa('second', body),
+    sub(el('accent', r1(vx), r1(vy), r1(Math.max(6.5, 7 * u)), r1(Math.max(7.5, 12 * u)), 18), 0.4),
+    lw(`M${at(4, 2)}Q${at(8, 30)} ${at(2, 48)}`, 0.6),
+  ];
+}
 
-/** Charcoal plume tips hanging below the body, drawn behind it (their roots are hidden). */
-function underPlumes(cx: number, cy: number, rx: number, ry: number, n: number, len: number): Prim[] {
+/** Embers rising from the vent: teardrop sparks drifting up and back, smaller as they rise. */
+function embers(x: number, y: number, n: number, l: number, rise = 0.75): Prim[] {
   const out: Prim[] = [];
   for (let i = 0; i < n; i++) {
-    const x = cx + rx * (0.4 - (1.25 * i) / (n - 1));
-    out.push(lock('second', r(x), r(edge(cx, cy, rx, ry, x) - 10), len, (rx * 1.5) / (n - 1)));
-  }
-  return out;
-}
-
-/**
- * Cassowary plumage: the body mass, then orange hair-like locks over it in two layers (raking back
- * along the back, then a hanging fringe that stops short of the charcoal tips drawn behind).
- */
-function plumage(cx: number, cy: number, rx: number, ry: number, n: number, len: number): Prim[] {
-  const out: Prim[] = [el('base', cx, cy, rx, ry, 0)];
-  for (let i = 0; i < 2; i++) {
-    const x = cx + rx * (0.25 - 0.55 * i);
-    const y = cy - ry * (0.5 - 0.12 * i);
-    out.push(sub(tuft('base', [r(x), r(y)], [r(x - rx * 0.45), r(y + ry * 0.4)], 3, ry * 0.6), 0.5));
-  }
-  for (let i = 0; i < n; i++) {
-    const x = cx + rx * (0.4 - (1.25 * i) / (n - 1));
+    const bx = x - i * l * 0.7;
+    const by = y - i * l * rise;
+    const k = 1 - i * 0.18;
     out.push(
-      sub(lock('base', r(x + 3), r(edge(cx, cy, rx, ry, x) - 16), len * 0.62, (rx * 1.5) / (n - 1)), 0.5),
+      sub(
+        pa(
+          i % 2 ? 'extra' : 'accent',
+          `M${r1(bx)} ${r1(by)}Q${r1(bx + 9 * k)} ${r1(by - 4 * k)} ${r1(bx + 4 * k)} ${r1(by - l * k)}Q${r1(bx - 3 * k)} ${r1(by - l * 0.55 * k)} ${r1(bx - 7 * k)} ${r1(by - 6 * k)}Q${r1(bx - 5 * k)} ${r1(by + 4 * k)} ${r1(bx)} ${r1(by)}Z`,
+        ),
+        0.4,
+      ),
     );
   }
   return out;
 }
 
-/** The rump: a long charcoal-tipped plume cascade hanging back. */
-const rump = (x: number, y: number, l: number, w: number): Prim[] => [
-  tuft('second', [x, y], [x - l * 0.6, y + l], 4, w),
-  sub(tuft('base', [x + 6, y - 6], [x - l * 0.4, y + l * 0.62], 4, w * 0.9), 0.5),
+/** A broken half eggshell with a zigzag rim. */
+const shell = (x: number, s: number): Prim[] => [
+  pa(
+    'second',
+    `M${x - 22 * s} ${-28 * s}L${x - 14 * s} ${-38 * s}L${x - 6 * s} ${-28 * s}L${x + 2 * s} ${-40 * s}L${x + 10 * s} ${-28 * s}L${x + 18 * s} ${-36 * s}L${x + 22 * s} ${-26 * s}Q${x + 24 * s} 0 ${x} 0Q${x - 24 * s} 0 ${x - 22 * s} ${-28 * s}Z`,
+  ),
+  mk(el('extra', x, -32 * s, 18 * s, 5 * s)),
 ];
 
-/** A long bare-skin neck with skin folds, a plume collar where it meets the body. */
-function neck(nb: XY, hx: number, hy: number, h: number, fill: 'base' | 'accent'): Prim[] {
-  const tx = hx - h * 0.25;
-  const ty = hy + h * 0.35;
-  const m = (f: number): XY => [r(nb[0] + (tx - nb[0]) * f), r(nb[1] + (ty - nb[1]) * f)];
-  const out: Prim[] = [ca(fill, nb[0], nb[1], r(tx), r(ty), h * 0.52, h * 0.42)];
-  if (fill === 'accent')
-    for (const f of [0.45, 0.68]) {
-      const [x, y] = m(f);
-      out.push(lw(`M${x - 8} ${y - 6}q6 6 14 3`, 0.6));
-    }
-  out.push(
-    sub(tuft('base', [nb[0] - 2, nb[1] + h * 0.1], [nb[0] - h * 0.4, nb[1] + h * 0.75], 3, h * 0.95), 0.5),
-  );
-  return out;
-}
+/** Coal-eggs of the nest: glowing ovals with a hot core, each tilted a little. */
+const eggs = (xs: number[], y: number): Prim[] =>
+  xs.flatMap((x, i) => [
+    sub(el('accent', x, y, 16, 13, i % 2 ? 10 : -10), 0.45),
+    mk(el('extra', x + 2, y + 2, 9, 6.5)),
+  ]);
 
-/** A rounded feathered head with a charcoal dagger beak and a gape seam. */
-function head(hx: number, hy: number, h: number, beak: number): Prim[] {
-  const bx = hx + h * 0.7;
-  return [
-    el('base', hx, hy, h, h * 0.84, -6),
-    sub(
-      pa(
-        'second',
-        `M${r(bx)} ${r(hy - h * 0.42)}Q${r(bx + beak * 0.6)} ${r(hy - h * 0.32)} ${r(bx + beak)} ${r(hy + h * 0.12)}Q${r(bx + beak * 0.45)} ${r(hy + h * 0.46)} ${r(bx - h * 0.05)} ${r(hy + h * 0.4)}Z`,
-      ),
-      0.5,
-    ),
-    lw(`M${r(bx)} ${r(hy + h * 0.02)}L${r(bx + beak * 0.85)} ${r(hy + h * 0.1)}`, 0.7),
-  ];
-}
-
-/** Two keen eyes placed on the head. */
-const eyesAt = (hx: number, hy: number, h: number): [number, number][] => [
-  [r(hx - h * 0.12), r(hy - h * 0.22)],
-  [r(hx + h * 0.42), r(hy - h * 0.26)],
-];
-
-/**
- * The casque: a laterally flat helmet rising from the beak ridge and sweeping back to a flame point;
- * grown casques show a glowing ember core and a growth line along the front edge.
- */
-function casque(hx: number, hy: number, h: number, H: number, flame: boolean): Prim[] {
-  const fb: XY = [r(hx + h * 0.95), r(hy - h * 0.3)];
-  const bb: XY = [r(hx - h * 0.7), r(hy - h * 0.45)];
-  const tp: XY = [r(hx - H * 0.2), r(hy - h * 0.6 - H)];
-  const P = (x: number, y: number) => `${r(x)} ${r(y)}`;
-  const front = `M${P(...fb)}C${P(fb[0] + h * 0.15, fb[1] - H * 0.7)} ${P(tp[0] + h * 0.7, tp[1])} ${P(...tp)}`;
-  if (!flame)
-    return [
-      pa(
-        'accent',
-        `${front}C${P(tp[0] - h * 0.35, tp[1] + H * 0.15)} ${P(bb[0] - h * 0.2, bb[1] - H * 0.4)} ${P(...bb)}Z`,
-      ),
-    ];
-  // Two flame licks trail from the back edge.
-  const p1: XY = [tp[0] - h * 0.75, tp[1] + H * 0.38];
-  const n1: XY = [tp[0] - h * 0.05, tp[1] + H * 0.42];
-  const p2: XY = [bb[0] - h * 0.65, bb[1] - H * 0.22];
-  return [
-    pa(
-      'accent',
-      `${front}Q${P(tp[0] - h * 0.2, tp[1] + H * 0.1)} ${P(...p1)}Q${P(tp[0] - h * 0.25, tp[1] + H * 0.32)} ${P(...n1)}Q${P(n1[0] - h * 0.2, n1[1] + H * 0.25)} ${P(...p2)}Q${P(bb[0] - h * 0.1, bb[1] - H * 0.15)} ${P(...bb)}Z`,
-    ),
-    lw(
-      `M${P(fb[0] - 8, fb[1] - 8)}C${P(fb[0] - 2, fb[1] - H * 0.6)} ${P(tp[0] + h * 0.5, tp[1] + 10)} ${P(tp[0] + 2, tp[1] + 10)}`,
-      0.6,
-    ),
-    lw(
-      `M${P(n1[0] + 2, n1[1] + 4)}Q${P(n1[0] + h * 0.3, n1[1] + H * 0.2)} ${P(hx + h * 0.1, hy - h * 0.6)}`,
-      0.6,
-    ),
-  ];
-}
-
-/** The storm crest: a low casque whose tip shoots up into a forked zigzag lightning rod. */
-function rod(hx: number, hy: number, h: number): Prim[] {
-  const [tx, ty] = [r(hx - h * 0.15), r(hy - h * 0.95)];
-  return [
-    po(
-      'accent',
-      tx - 10,
-      ty + 8,
-      tx - 2,
-      ty - 18,
-      tx - 14,
-      ty - 20,
-      tx - 2,
-      ty - 40,
-      tx - 26,
-      ty - 60,
-      tx,
-      ty - 52,
-      tx + 6,
-      ty - 74,
-      tx + 14,
-      ty - 40,
-      tx + 4,
-      ty - 26,
-      tx + 16,
-      ty - 22,
-      tx + 10,
-      ty + 8,
-    ),
-    lw(`M${tx - 4} ${ty - 24}L${tx + 4} ${ty - 37}`, 0.7),
-    ...casque(hx, hy, h, h * 0.45, false),
-  ];
-}
-
-/** Dangling throat wattles. */
-const wattles = (x: number, y: number, len: number): Prim[] => [
-  lf('extra', x - 6, y, x - 12, y + len, 15, -3),
-  sub(lf('extra', x + 5, y - 2, x + 5, y + len * 0.8, 14, 3), 0.5),
-];
-
+/* Oastchick: a scaly hatchling crouched beside its half eggshell, a small casque bump on its crown. */
 const oastchick = form({
   id: 'oastchick',
   family,
+  batch: 'P10',
   plan: 'theropod',
   cls: 's',
   palette: fire,
-  surface: 'fur',
+  surface: 'matte',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-30, -82], [-36, -46], -36, 18, 28)),
-    pc('tail', 'tail1', 2, ...rump(-58, -110, 46, 34), ...underPlumes(-8, -100, 64, 54, 3, 30)),
-    px(
-      'body',
-      'body',
+    pc('egg', 'root', 0, ...shell(-84, 1.15)),
+    pc('legsF', 'legBF', 1, ...leg([-26, -56], [-4, -40], [-22, -16], 15, 30)),
+    pc('armF', 'armF', 2, ...arm([26, -70], [40, -50], [54, -48], 7)),
+    pc(
+      'tail',
+      'tail1',
       3,
-      { marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.1, angle: 84 } },
-      ...plumage(-8, -100, 64, 54, 3, 30),
+      pa(
+        'base',
+        tube([
+          [-34, -66, 15],
+          [-70, -88, 11],
+          [-100, -110, 7],
+          [-114, -122, 5.5],
+        ]),
+      ),
     ),
-    pc('legs', 'legBN', 4, ...leg([-2, -80], [-8, -46], -6, 20, 30)),
-    px('neck', 'body', 5, {}, ...neck([28, -122], 60, -154, 34, 'base')),
-    px('casque', 'crest', 6, { surface: 'glossy', role: 'hook' }, ...casque(60, -154, 34, 26, false)),
-    px(
-      'head',
-      'head',
-      7,
-      { marking: { kind: 'stripes', fill: 'second', n: 2, size: 0.12, angle: 84, area: [0, 0.3, 0.55, 1] } },
-      ...head(60, -154, 34, 26),
-    ),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.34 } }, el('base', -4, -58, 42, 30, -14)),
+    pc('legs', 'legBN', 5, ...leg([-14, -52], [12, -36], [-4, -16], 16, 32)),
+    pc('arm', 'armN', 6, ...arm([30, -66], [46, -44], [62, -40], 8)),
+    px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(60, -104, 1.05, 24)),
+    px('head', 'head', 8, {}, ...head([30, -74], 60, -104, 1.05)),
   ],
-  eyes: { style: 'round', at: eyesAt(60, -154, 34), size: 22, iris: 'accent' },
-  head: [60, -154],
-  mouth: [108, -152],
-  center: [-8, -100],
+  eyes: {
+    style: 'round',
+    at: [
+      [54, -112],
+      [70, -114],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
+  head: [60, -104],
+  mouth: [104, -98],
+  center: [-4, -58],
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a stubby ember casque nub on a striped downy chick',
-  batch: 'P10',
+  hook: 'a small terracotta cowl bump on a scaly hatchling crouched by its half eggshell',
+  dx: 4,
+  dy: -2,
 });
 
+/* Oastrunner: a long, level sprinter, neck stretched forward, stiff tail straight out behind. */
 const oastrunner = form({
   id: 'oastrunner',
-  legacyOffset: true,
   family,
+  batch: 'P10',
   plan: 'theropod',
   cls: 'm',
   palette: fire,
-  surface: 'fur',
+  surface: 'matte',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-30, -106], [-52, -64], -74, 22, 32)),
-    pc('tail', 'tail1', 2, ...rump(-70, -128, 66, 48), ...underPlumes(-12, -120, 72, 48, 4, 40)),
-    px('body', 'body', 3, {}, ...plumage(-12, -120, 72, 48, 4, 40)),
-    pc('legs', 'legBN', 4, ...leg([-2, -104], [22, -64], 32, 24, 34)),
-    px('neck', 'body', 5, { surface: 'glossy' }, ...neck([40, -140], 94, -196, 34, 'accent')),
-    px('wattle', 'jaw', 6, { surface: 'glossy', role: 'feature' }, ...wattles(98, -176, 32)),
-    px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(94, -196, 34, 48, true)),
-    px('head', 'head', 8, {}, ...head(94, -196, 34, 36)),
-  ],
-  eyes: { style: 'keen', at: eyesAt(94, -196, 34), size: 23, iris: 'accent' },
-  head: [94, -196],
-  mouth: [150, -190],
-  center: [-12, -120],
-  motion: motion('breathe', 'lunge', 0.45, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a growing ember casque swept back like a flame, with red wattles',
-  batch: 'P10',
-  k: 0.84,
-  dx: -8,
-});
-
-/** The heavy adult, shared by the fire final and the storm branch. */
-function adult(hx: number, hy: number, crest: Prim[], ry = 56): ArtPiece[] {
-  return [
-    pc('legsF', 'legBF', 1, ...leg([-30, -112], [-44, -62], -40, 28, 36, 20)),
-    pc('tail', 'tail1', 2, ...rump(-84, -142, 74, 52), ...underPlumes(-14, -136, 80, ry, 5, 46)),
-    px('body', 'body', 3, {}, ...plumage(-14, -136, 80, ry, 5, 46)),
-    pc('legs', 'legBN', 4, ...leg([0, -110], [-4, -60], 10, 30, 38, 28)),
-    px(
-      'quills',
-      'body',
-      5,
-      { surface: 'glossy', role: 'feature' },
-      ...[0, 1, 2].map((i) =>
-        sub(lf('second', 24 - i * 14, -146 + i * 4, -14 - i * 18, -100 + i * 8, 14, 3), 0.5),
+    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-30, -64], [-42, -30], 21, 34)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      pa(
+        'base',
+        tube([
+          [-46, -108, 20],
+          [-88, -112, 14],
+          [-108, -114, 10],
+          [-120, -114, 7],
+        ]),
       ),
     ),
-    px('neck', 'body', 6, { surface: 'glossy' }, ...neck([36, -152], hx, hy, 36, 'accent')),
-    px('wattle', 'jaw', 7, { surface: 'glossy' }, ...wattles(hx + 4, hy + 20, 42)),
-    px('casque', 'crest', 8, { surface: 'gel', role: 'hook' }, ...crest),
-    px('head', 'head', 9, {}, ...head(hx, hy, 36, 42)),
-  ];
-}
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.34 } }, el('base', -8, -106, 58, 34, 4)),
+    pc('arm', 'armN', 4, ...arm([30, -100], [42, -80], [58, -78], 8, 0.8)),
+    pc('legs', 'legBN', 5, ...leg([6, -98], [36, -76], [22, -24], 21, 36)),
+    px('embers', 'crest', 6, { surface: 'gel', role: 'feature' }, ...embers(50, -150, 2, 22, 0.15)),
+    px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(96, -120, 1, 46)),
+    px('head', 'head', 8, {}, ...head([36, -112], 96, -120, 1)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [90, -128],
+      [106, -130],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
+  head: [96, -120],
+  mouth: [142, -114],
+  center: [-6, -108],
+  motion: motion('breathe', 'lunge', 0.5, 0.03),
+  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  hook: 'a hollow terracotta cowl casque puffing embers over a level, neck-forward sprinter',
+  k: 0.88,
+  dx: 0,
+});
 
+/* Oastcrown: a tall adult standing over its ring of glowing coal-eggs, arms spread, casque venting. */
 const oastcrown = form({
   id: 'oastcrown',
-  legacyOffset: true,
   family,
+  batch: 'P10',
   plan: 'theropod',
   cls: 'l',
   palette: fire,
-  surface: 'fur',
-  pieces: adult(88, -214, casque(88, -214, 36, 60, true)),
-  eyes: { style: 'keen', at: eyesAt(88, -214, 36), size: 24, iris: 'accent' },
-  head: [88, -214],
-  mouth: [144, -208],
-  center: [-14, -136],
+  surface: 'matte',
+  pieces: [
+    pc('nest', 'root', 0, ...eggs([-74, -40, 12, 50], -16)),
+    pc('legsF', 'legBF', 1, ...leg([-18, -96], [-48, -62], [-62, -24], 22, 40)),
+    pc('armF', 'armF', 2, ...arm([-6, -160], [-40, -172], [-70, -166], 8.6)),
+    pc(
+      'tail',
+      'tail1',
+      3,
+      pa(
+        'base',
+        tube([
+          [-26, -100, 20],
+          [-66, -76, 14],
+          [-104, -56, 9],
+          [-132, -44, 6],
+        ]),
+      ),
+    ),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.36 } }, el('base', 0, -132, 40, 56, 18)),
+    pc('legs', 'legBN', 5, ...leg([4, -94], [36, -60], [44, -24], 24, 42)),
+    pc('eggs', 'root', 6, ...eggs([-20, 22], -13)),
+    pc('arm', 'armN', 7, ...arm([22, -158], [56, -170], [86, -160], 9)),
+    px('embers', 'crest', 8, { surface: 'gel', role: 'feature' }, ...embers(-4, -238, 3, 24)),
+    px('casque', 'crest', 9, { surface: 'glossy', role: 'hook' }, ...casque(36, -196, 1.1, 64)),
+    px('head', 'head', 10, {}, ...head([12, -172], 36, -196, 1.1)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [30, -205],
+      [48, -207],
+    ],
+    size: 23,
+    iris: 'accent',
+  },
+  head: [36, -196],
+  mouth: [86, -190],
+  center: [0, -132],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a tall glowing kiln-coal casque over black-tipped plumes and a dagger toe claw',
-  batch: 'P10',
-  k: 0.8,
-  dx: 2,
+  hook: 'a tall hollow cowl casque venting smoke and embers over a ring of glowing coal-eggs',
+  k: 0.82,
 });
+
+/* Oastvolt: crouched to spring, tail stiff and raised, the casque forked and crackling. */
+const voltPieces: ArtPiece[] = [
+  pc('legsF', 'legBF', 1, ...leg([-26, -92], [4, -64], [-24, -22], 20, 38)),
+  pc('armF', 'armF', 2, ...arm([30, -100], [52, -84], [72, -88], 8, 1.2)),
+  pc(
+    'tail',
+    'tail1',
+    3,
+    pa(
+      'base',
+      tube([
+        [-46, -108, 21],
+        [-82, -120, 15],
+        [-104, -132, 10],
+        [-114, -136, 7.5],
+      ]),
+    ),
+  ),
+  px('body', 'body', 4, { belly: { fill: 'second', depth: 0.34 } }, el('base', -6, -104, 58, 36, -8)),
+  pc('legs', 'legBN', 5, ...leg([-10, -90], [24, -58], [0, -22], 22, 40)),
+  pc('arm', 'armN', 6, ...arm([38, -100], [62, -86], [84, -92], 8, 1.2)),
+  px(
+    'sparks',
+    'crest',
+    7,
+    { surface: 'gel', role: 'feature' },
+    pa('accent', 'M40 -200L70 -180L56 -176L76 -152L36 -174L50 -178Z'),
+    pa('extra', 'M124 -214L112 -186L126 -186L114 -158L144 -192L130 -192Z'),
+  ),
+  px('casque', 'crest', 8, { surface: 'glossy', role: 'hook' }, ...casque(92, -130, 1.05, 62, true)),
+  px('head', 'head', 9, {}, ...head([42, -112], 92, -130, 1.05, 6)),
+];
 
 const oastvolt = form({
   id: 'oastvolt',
-  legacyOffset: true,
   family,
+  batch: 'P10',
   plan: 'theropod',
   cls: 'l',
   palette: volt,
-  surface: 'fur',
-  pieces: adult(86, -186, rod(86, -186, 36), 66),
-  eyes: { style: 'keen', at: eyesAt(86, -186, 36), size: 24, iris: 'accent' },
-  head: [86, -186],
-  mouth: [142, -180],
-  center: [-14, -136],
+  surface: 'matte',
+  pieces: voltPieces,
+  eyes: {
+    style: 'stern',
+    at: [
+      [86, -138],
+      [103, -139],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [92, -130],
+  mouth: [140, -120],
+  center: [-6, -104],
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a forked lightning-rod casque over a cyan neck and crackling blue wattles',
-  batch: 'P10',
-  k: 0.8,
-  dx: -2,
+  hook: 'a forked hollow casque crackling with yellow-white sparks on a crouched slate dinosaur',
+  k: 0.9,
+  dx: -4,
 });
 
 export default {
-  provenance: provenance('content/families/oastchick/brief.ts', 'P10', 1),
+  provenance: provenance('content/families/oastchick/brief.ts', 'P10', 3),
   arts: [oastchick, oastrunner, oastcrown, oastvolt],
 } satisfies FormArtModule;

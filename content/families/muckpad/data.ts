@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/muckpad/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   muckpad:
-    'A slow river manatee of the flooded forest that lets a giant rimmed water lily grow on its back; the old ones carry a whole floating lily garden with a white-to-pink flower.',
+    'A slow, heavy, patient river manatee of the flooded forest that drifts so long in the shallows that a mat of water hyacinth tangles round its tail and duckweed speckles its hide; the old ones rear up out of the water holding a violet hyacinth spike in one flipper.',
   muckbloom:
-    'A heavy adult carrying a lily garden of pads, with a white-to-pink lily flower rising from it. Boat children in the walkway towns lay their wishes on a Muckbloom’s pads; if the flower turns pink by morning the wish is kept.',
+    'A heavy adult that rears its fore-body up out of the water, one flipper raised to hold a violet hyacinth flower spike. Boat children in the walkway towns tuck their wishes into the hyacinth trailing from a Muckbloom’s tail; if it raises a flower by morning the wish is kept.',
 };

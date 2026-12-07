@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/rheokit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1002,10 +1002,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rheokit:
-    'A storm drake that grows copper lightning-rod horns and a tail ringed like a stack of capacitors; it calls lightning down onto the gondola masts and stores it in its tail. A forge-hearted branch keeps the heat instead of the charge.',
-  rheowyrm: 'Stands on all fours with the neck reaching forward and the wings half raised.',
+    'A river-current dragon modelled on the gharial: a long, low, sprawling crocodilian with a needle-thin snout lined with fine interlocking teeth. On the snout tip grows a bulbous knob, a glazed copper-and-porcelain insulator bulb that gathers lightning from storm clouds over the river. Paired copper-tipped keel scutes run down its back, and its flat paddle tail carries a crest of short fins. A forge-hearted branch lies by the foundry outflows, soot-black, its scute rows glowing like embers.',
+  rheowyrm:
+    'Sprawls long and low, belly down with its legs out to the sides and the long needle snout held straight forward.',
   rheostorm:
-    'Rears up on its hind legs with wings spread high. Gondola masts on the stormy side of Sky Shelf are capped with copper balls, so that the Rheostorms perch there instead of on the cabins.',
+    'Rears its front half high out of the river, braced on its hind legs and the curled paddle tail, jaws open to the sky. Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
   rheoblaze:
-    'Branch: prowls low with its head forward and its wings folded high. Gondola masts on the stormy side of Sky Shelf are capped with copper balls, so that the Rheostorms perch there instead of on the cabins.',
+    'Branch: a heavy, broad-bodied soot-black crocodilian lying low with its snout resting forward. Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
 };

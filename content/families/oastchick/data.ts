@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/oastchick/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1018,10 +1018,10 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   oastchick:
-    'A flightless cassowary-like bird whose casque is a smouldering kiln coal, growing from a nub on a striped chick to a tall glowing crown.',
-  oastrunner: 'Loses the stripes, stretches into a running stride with a long neck.',
+    'A beaked, egg-brooding dinosaur of the kilns, built like an oviraptor: scaly soot-dark hide with no feathers, a toothless parrot beak, long grasping three-fingered hands, a long stiff tail and long running legs for a sprint. On its crown stands a tall hollow casque shaped like an oast-house cowl that vents embers, and it broods its clutch on a nest of kiln-hot coals.',
+  oastrunner: 'Stretches into a long, level sprinter with its neck forward and stiff tail straight out.',
   oastcrown:
-    'A heavy upright adult with a tall glowing casque and a dagger inner-toe claw. Ruin villagers bank their cooking fires with a coal an Oastcrown has shed from its casque.',
+    'A tall adult standing over a low ring of glowing coal-eggs with its long arms spread to shield them. Kiln villagers leave their cooling firebox coals for the Oastcrowns, which roll them into a ring and brood their eggs on them through the winter.',
   oastvolt:
-    'The same heavy adult, but the casque splits into a forked lightning-rod crest and the wattles turn crackling blue. Ruin villagers bank their cooking fires with a coal an Oastcrown has shed from its casque.',
+    'The adult on slate hide, crouched to spring with its tail raised. Kiln villagers leave their cooling firebox coals for the Oastcrowns, which roll them into a ring and brood their eggs on them through the winter.',
 };

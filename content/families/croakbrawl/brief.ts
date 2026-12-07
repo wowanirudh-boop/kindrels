@@ -3,12 +3,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('croakbrawl'),
-  version: 1,
+  version: 2,
   concept:
-    'An upright cane-toad wrestler of the lantern-barge docks: a squat warty olive body on bent webbed legs, huge wedge forearms ending in knuckled fists, a wide jaw, and swollen violet poison glands behind the eyes and on the shoulders that bead with venom when it squares up.',
+    'A platypus brawler of the lantern-barge docks: an upright, stocky, water-sleek cocoa body with a broad leathery bill, webbed forepaws whose webbing folds back over the knuckles like tape, a flat paddle tail it plants as a third foot, and violet venom spurs on its hind ankles that it lands with every kick.',
   inspiration: [
-    'the cane toad: warty olive hide, bony brow ridges and big parotoid venom glands behind the eyes',
-    'dockside wrestlers and stevedores with heavy forearms and a low, wide stance',
+    'the platypus: a broad leathery bill, dense sleek fur, a flat paddle tail, webbing that folds back from the claws on land, and a venom spur on each hind ankle',
+    'dockside wrestlers and stevedores who tape their knuckles and fight low and planted',
   ],
   catalog: { kind: 'shared', home: 'tidewater', tier: 2, regions: ['tidewater', 'iron-capital'] },
   habitats: [
@@ -17,22 +17,24 @@ export const brief: FamilyBrief = {
     'canal locks of the iron capital',
   ],
   plan: 'biped',
-  motion: 'sway idle, rocking from foot to foot with the fists up; strike attack',
+  motion:
+    'sway idle, rocking on the planted foot and tail with the wrapped fists up; strike attack (a spur kick)',
   typeLogic:
-    'Poison: swollen violet gland bulbs behind the eyes and on the shoulders, beading with drips. Fighting: wedge-shaped (trapezoid) forearms, big knuckled fists and a wide, low stance.',
-  palette: { base: '#6E7F3A', second: '#E6DCA6', accent: '#8A4FC2', extra: '#46521F' },
+    'Poison: violet venom spurs on both hind ankles, the one weapon it carries. Fighting: a planted wrestler’s stance on one foot and the tail, knuckles wrapped in folded webbing, one fist forward and one knee cocked for a kick.',
+  palette: { base: '#5B3A26', second: '#E9D8B4', accent: '#A15CE8', extra: '#6E7B86' },
   typeCueSlot: 'accent',
   shapeCues: {
-    poison: 'swollen round gland bulbs with hanging venom drips',
-    fighting: 'trapezoid forearms widening to big knuckled fists, wide planted feet',
+    poison: 'curved violet spurs jutting back from the hind ankles',
+    fighting:
+      'wrapped fists held up in guard, a knee cocked for a kick, a wide planted base on one foot and the paddle tail',
   },
-  hook: 'huge wedge forearms ending in knuckled fists, with swollen violet venom glands behind the eyes',
+  hook: 'a broad leathery bill on a stocky cocoa wrestler, with violet venom spurs on its hind ankles',
   anchors: [
-    'swollen violet parotoid glands behind the eyes and smaller ones on the shoulders, beading with drips',
-    'warty moss-olive hide with a cream belly and chin',
-    'a very wide jaw under bony brow ridges',
+    'a broad, flat slate-grey bill with two nostril marks near the tip',
+    'deep cocoa fur with a cream belly, and a flat cocoa paddle tail with a crosshatch of fine lines',
+    'cream knuckle wraps of folded webbing on both fists, and violet spurs at the ankles',
   ],
-  eyes: 'stern (bony brow ridge as the lid), two, high on the head, with a pale gold iris',
+  eyes: 'stern, small and set close above the root of the bill, with a pale cream iris',
   stages: [
     {
       formId: formId('croakbrawl'),
@@ -42,16 +44,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'fighting'],
       change:
-        'single stage: a squat upright toad in a wrestler’s stance, one fist forward and one raised in guard',
-      anatomy: ['hands', 'legs', 'jaws'],
+        'single stage: a stocky upright platypus in a wrestler’s stance, one wrapped fist forward to punch, the near knee cocked to kick with its spur, balanced on one foot and the tail',
+      anatomy: ['hands', 'legs', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the scaled boxer (Platefist) and the reef boxer shrimp (Clackfist); Croakbrawl is a soft warty amphibian with violet glands, no scales or shell.',
-    'Archetypes avoided: a blue frog with a plant bulb on its back; a blue-black boxing frog with a red throat sac; a purple sludge. No throat sac, no plants, and the venom stays in round glands and small drips.',
-    'The fists are its own hands with knuckle seams, never gloves or wraps.',
+    'Roster: the scaled boxer (Platefist) and the reef boxer shrimp (Clackfist); Croakbrawl is a furred, billed mammal with a paddle tail, no scales or shell. Against the beaver (Jamkit) and otter (Kelpcalf, Dipotter) families, the bill and ankle spurs, not the tail, identify it.',
+    'Archetypes avoided: an upright poison frog or toad boxer with a throat sac and cheek glands (no amphibian features at all: no warts, no throat sac, no glands behind the eyes); a blue-black boxer with red gloves. The venom lives only in the ankle spurs.',
+    'The knuckle wraps are its own folded webbing in cream bands, never gloves.',
   ],
-  nameNotes: 'Croak + brawl. Single-stage form shared with the iron capital docks.',
-  alternates: ['Toadgrapple', 'Wartbrawn'],
-  lore: 'Barge hands settle disputes by whose Croakbrawl blinks first; nobody touches the loser’s shoulders for a day.',
+  nameNotes:
+    'Croak (the low grunt a platypus makes when cornered) + brawl. Single-stage form shared with the iron capital docks.',
+  alternates: ['Spurbrawl', 'Billbrawn'],
+  lore: 'Barge hands bet on Croakbrawl bouts but never stand on its kicking side; a spur graze leaves a leg aching for a week.',
 };

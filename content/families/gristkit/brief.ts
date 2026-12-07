@@ -3,33 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('gristkit'),
-  version: 3,
+  version: 4,
   concept:
-    'A desert ground squirrel that shades itself under its own bushy tail held up like a parasol; the grizzled tail hairs crackle with static in the dry heat, and the adult stands tall with the tail fanned right over its head as a sparking canopy.',
+    'A sandy-cinnamon desert ground squirrel that shades itself under its own broad, flat, sparse-haired tail held up like a sunshade; dry static gathers at the hair tips as small sparks. The young forages low on all fours with the tail arched over its back; the adult stands bolt upright on watch with the tail fanned flat over its head.',
   inspiration: [
-    'Cape ground squirrels, which flick their bushy tails over their backs as sunshades in the open desert',
+    'Cape ground squirrels, which flick their flat, sparsely haired tails up over their backs as sunshades in the open desert',
+    'ground squirrels standing upright on sentry duty at the burrow mouth',
     'static electricity making dry hair stand on end and crackle',
-    'a parasol held up against the noon sun',
   ],
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['savanna steppe burrows', 'the dune sea edges by the fallen star-gate'],
   plan: 'biped',
-  motion: 'sway idle with the tail parasol tilting; strike attack with a static jolt from the tail tips',
+  motion:
+    'sway idle with the tail sunshade tilting; strike attack with a static jolt from the tail hair tips',
   typeLogic:
-    'Electric: the grizzled tail hairs are charged with static and end in sharp yellow spark tips. Normal: a plain, soft-bodied burrow mammal.',
-  palette: { base: '#EFE2B4', second: '#34323B', accent: '#FFCF0A', extra: '#FFFBF0' },
+    'Electric: dry static gathers at the tips of the sparse tail hairs and jumps off as small yellow sparks. Normal: a plain, soft-bodied burrowing mammal with one white flank stripe.',
+  palette: { base: '#C98F5A', second: '#8E5634', accent: '#FFD43A', extra: '#FFF8EC' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'sharp yellow spark tips and zigzag ticks along the edge of the tail parasol',
-    normal: 'a plain, soft upright body with a white side stripe and belly',
+    electric: 'small yellow zigzag sparks at a few tail hair tips',
+    normal: 'a plain, soft sandy-cinnamon body with a darker back and one crisp white flank stripe',
   },
-  hook: 'a huge bushy grizzled tail held up as a parasol, its hairs tipped with static sparks: arched up behind at stage 1, fanned over the head as a canopy at stage 2',
+  hook: 'a broad, flat, sparse-haired tail held over itself as a sunshade, combed into separate locks with pale tips and small sparks: arched over the back while it forages on all fours at stage 1, fanned flat over the head as it stands sentinel at stage 2',
   anchors: [
-    'pale sand-cream fur with a white side stripe and white eye rings',
-    'small round ears and long charcoal digging claws',
-    'a banded charcoal-and-white bushy tail',
+    'sandy-cinnamon fur with a darker back and one crisp white flank stripe',
+    'white eye rings, small rounded ears and dark digging claws',
+    'a flat combed tail with a dark centre line and pale hair tips',
   ],
-  eyes: 'round, dark, with white eye rings',
+  eyes: 'round and dark with white eye rings; keen on the upright sentinel',
   stages: [
     {
       formId: formId('gristkit'),
@@ -39,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'normal'],
       change:
-        'base: a squirrel sitting up on its haunches, paws at the chest, the bushy tail arched up behind like a furled parasol',
+        'base: a low forager on all fours, nose to the ground, the broad flat tail arched up and forward over its back as a sunshade',
       anatomy: ['legs', 'hands', 'tail', 'claws'],
     },
     {
@@ -51,16 +52,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'normal'],
       change:
-        'stands tall on its hind legs with one paw raised; the tail sweeps up and over its head as a wide open canopy, spark ticks crackling along its rim',
+        'rises bolt upright on its hind legs as a sentinel, forepaws tucked at the chest; the flat tail fans wider, right over its head, with sparks at more of its hair tips',
       anatomy: ['legs', 'hands', 'tail', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the meerkat sentry (Heedkit) stands upright too; this line is a squirrel read by the parasol tail, not a sentinel with a crest.',
-    'Danger list: a small yellow electric rodent with red cheek circles and a zigzag tail. This line has a pale cream body, no cheek circles, and a broad round bushy banded tail; yellow is only on small spark tips at the tail rim.',
+    'Roster: the meerkat sentry (Heedkit) stands upright too; this line is a squirrel read by the flat sunshade tail, not a sentinel with a crest.',
+    'Archetypes avoided: a white or cream electric squirrel with a huge round fluffy tail (this line is sandy-cinnamon with a darker back, and its tail is broad, flat and sparse, combed into separate locks); a small yellow electric rodent with cheek circles and a zigzag tail (no cheek marks, yellow only on small sparks at hair tips); a chipmunk with several back stripes (one white flank stripe only).',
   ],
   nameNotes:
-    'Slot sw-x2-01. Grizz (grizzled tail fur) + spark; grizz + volt. Both stages keep "Grizz". Renamed from Guardkit when the concept changed from a meerkat sentry to a ground squirrel.',
+    'Slot sw-x2-01. Grist (grizzled, sand-coloured fur; also the dry grit it lives in) + kit; grist + shade (the tail sunshade). Both stages keep "Grist". Renamed from Guardkit when the concept changed from a meerkat sentry to a ground squirrel; the v4 redesign (flat sparse tail, sandy-cinnamon coat, forage crouch) keeps both names.',
   alternates: ['Gristail', 'Grisol'],
-  lore: 'Herders say a Gristshade’s parasol hums before a dust storm, and that standing under it once will make your hair stand up all day.',
+  lore: 'Herders say a Gristshade on watch makes your hair stand up from across the dune, and that its tail hums before a dust storm.',
 };

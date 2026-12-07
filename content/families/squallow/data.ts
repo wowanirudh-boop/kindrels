@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/squallow/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -277,5 +277,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   squallow:
-    'A colossal storm swallow that rides the squall line in over the port; its forked tail streamers trail behind it like sheets of rain, and a storm cloud billows round its neck.',
+    'A colossal storm-petrel that walks on the sea in a gale: it hangs into the wind with its long wings raised in a V and patters its webbed feet across the wave tops, bringing the squall in over the port behind it.',
 };

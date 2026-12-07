@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/xylonip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   xylonip:
-    'A wood-boring stag beetle whose mandibles grow like a deer’s antlers; in the First Wilds some young turn into an upright, dragon-plated brawler.',
+    'A wood-boring stag beetle whose mandibles grow like a deer’s antlers; in the First Wilds some young turn instead into a low, dragon-scaled charger that rams rivals off the oldest logs with one long horn.',
   xylostag:
-    'The body lengthens on tall legs and the mandibles branch into full three-tine antlers. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck.',
+    'The body lengthens on tall legs and the mandibles branch into full three-tine antlers. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck. In the First Wilds a Xylodrake can shove a fallen giant-tree log a full length with one charge.',
   xylodrake:
-    'Stands upright on four legs and boxes with clubbed front legs. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck.',
+    'Drops into a low, wide armoured charging crouch. Xylostags shed their antler mandibles every spring; the old ones are hung over forest doorways for luck. In the First Wilds a Xylodrake can shove a fallen giant-tree log a full length with one charge.',
 };

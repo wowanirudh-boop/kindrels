@@ -13,6 +13,7 @@ import {
   po,
   provenance,
   px,
+  shingles,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -291,11 +292,19 @@ const xylostag = form({
   hook: 'branching antler mandibles held high on a long chestnut stag beetle',
 });
 
-/** Triangular dragon plates down the wing cases, as sub-parts with a fine seam. */
-const plates = (pts: XY[], s: number) =>
+/** Dragon-scale rows over the wing cases: shingled scales with free edges pointing back. */
+const scaleCase = (cx: number, cy: number, rx: number, ry: number) =>
+  shingles('base', cx, cy, rx, ry, 4, 5, 20, { tilt: 24 });
+
+/** Small jade ridge plates along the seam of the wing cases. */
+const ridge = (pts: XY[], s: number) =>
   pts.map(([x, y]) =>
-    sub(po('extra', x - s, y + s * 0.4, x + s * 0.2, y - s * 0.9, x + s * 0.6, y + s * 0.6), 0.45),
+    sub(po('extra', x - s, y + s * 0.3, x - s * 0.1, y - s * 0.95, x + s * 0.7, y + s * 0.35), 0.45),
   );
+
+/** A charging leg: braced, splayed to the ground, with a tarsal hook. */
+const brace = (hip: XY, knee: XY, foot: XY, r: number) =>
+  jointLeg('second', [hip, knee, foot], r, { hook: 'second' });
 
 const xylodrake = form({
   id: 'xylodrake',
@@ -309,175 +318,93 @@ const xylodrake = form({
       'legsF',
       'legFF',
       1,
-      ...jointLeg(
-        'second',
-        [
-          [-30, -70],
-          [-62, -42],
-          [-70, -9],
-        ],
-        8,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [-14, -80],
-          [10, -44],
-          [2, -9],
-        ],
-        8,
-        { hook: 'second' },
-      ),
+      ...brace([18, -44], [50, -44], [70, -8], 8),
+      ...brace([-20, -40], [-4, -30], [-10, -8], 8),
+      ...brace([-56, -42], [-88, -38], [-102, -8], 8),
     ),
-    pc(
-      'armF',
-      'armF',
-      2,
-      ...jointLeg(
-        'second',
-        [
-          [4, -150],
-          [-14, -120],
-          [24, -118],
-        ],
-        8,
-      ),
-      sub(ci('second', 30, -118, 12), 0.45),
-    ),
+    pc('tail', 'tail1', 2, sub(lf('extra', -86, -56, -116, -42, 18, 4), 0.45)),
     px(
-      'abdomen',
+      'elytra',
       'body',
       3,
-      { ...shell, belly: { fill: 'second', depth: 0.25 } },
-      el('base', -26, -104, 46, 76, 22),
-      ...plates(
+      { ...shell, belly: { fill: 'second', depth: 0.22 } },
+      el('base', -30, -58, 74, 40, 4),
+      ...scaleCase(-34, -62, 58, 28),
+      ...ridge(
         [
-          [-56, -60],
-          [-60, -96],
-          [-56, -130],
-          [-44, -160],
+          [-74, -92],
+          [-44, -100],
+          [-12, -98],
         ],
         14,
       ),
-      sub(el('base', 4, -156, 30, 26, 30), 0.5),
+    ),
+    px(
+      'pronotum',
+      'head',
+      4,
+      shell,
+      el('base', 40, -64, 32, 30, 10),
+      sub(lf('base', 18, -86, 62, -80, 18, -3), 0.5),
+      el('base', 74, -46, 22, 19, 8),
+      lw('M86 -34Q94 -32 98 -38', 0.7),
+    ),
+    px(
+      'horn',
+      'crest',
+      5,
+      { surface: 'glossy', role: 'hook' },
+      pa(
+        'accent',
+        tube([
+          [42, -84, 15],
+          [68, -94, 13],
+          [90, -112, 10],
+          [102, -132, 7],
+        ]),
+      ),
+      sub(lf('accent', 100, -128, 104, -152, 13, 2), 0.45),
+      lw('M60 -104Q66 -92 62 -80', 0.6),
+      lw('M80 -116Q86 -106 82 -96', 0.6),
+      lw('M94 -124Q100 -118 98 -110', 0.6),
+    ),
+    pc('antenna', 'earN', 6, ...antenna(80, -60, 90, -72, 104, -72)),
+    px(
+      'jaws',
+      'jaw',
+      7,
+      { surface: 'glossy' },
+      ...claws('accent', [[90, -40]], 16, 20, 0.4),
+      ...claws('accent', [[88, -30]], 14, 10, -0.3),
     ),
     pc(
       'legs',
       'legFN',
-      4,
-      ...jointLeg(
-        'second',
-        [
-          [-10, -58],
-          [24, -36],
-          [16, -9],
-        ],
-        9,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [-34, -50],
-          [-40, -28],
-          [-60, -9],
-        ],
-        9,
-        { hook: 'second' },
-      ),
-    ),
-    px(
-      'horns',
-      'earN',
-      5,
-      { surface: 'glossy', role: 'feature' },
-      pa('extra', 'M8 -192Q-30 -196 -56 -218Q-14 -220 20 -206Z'),
-      sub(pa('extra', 'M18 -204Q-4 -220 -30 -230Q10 -228 32 -212Z'), 0.45),
-    ),
-    px(
-      'head',
-      'head',
-      6,
-      shell,
-      el('base', 30, -188, 36, 28, -12),
-      sub(el('base', 64, -190, 22, 15, -14), 0.5),
-      sub(lf('base', 14, -206, 60, -206, 14, -3), 0.5),
-      lw('M70 -196Q80 -196 84 -188', 0.7),
-      lw('M40 -170Q52 -166 60 -172', 0.7),
-    ),
-    px(
-      'jaws',
-      'crest',
-      7,
-      { surface: 'glossy', role: 'hook' },
-      ...antler(
-        [
-          [58, -204],
-          [86, -222],
-          [110, -228],
-        ],
-        [
-          [
-            [84, -222],
-            [82, -232],
-          ],
-        ],
-        9,
-      ),
-      ...claws('accent', [[118, -230]], 14, 100, 0.3),
-      ...antler(
-        [
-          [58, -176],
-          [86, -164],
-          [110, -164],
-        ],
-        [
-          [
-            [84, -166],
-            [84, -150],
-          ],
-        ],
-        8,
-      ),
-      ...claws('accent', [[118, -166]], 14, -100, -0.3),
-    ),
-    pc(
-      'arm',
-      'armN',
       8,
-      ...jointLeg(
-        'second',
-        [
-          [20, -144],
-          [18, -108],
-          [58, -116],
-        ],
-        9,
-      ),
-      sub(ci('second', 66, -118, 15), 0.45),
-      lw('M66 -128L70 -110', 0.6),
+      ...brace([32, -38], [64, -32], [84, -8], 9),
+      ...brace([-6, -32], [14, -24], [12, -8], 9),
+      ...brace([-46, -34], [-74, -28], [-90, -8], 9),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [32, -194],
-      [50, -196],
+      [68, -54],
+      [82, -54],
     ],
-    size: 20,
+    size: 18,
     iris: 'second',
   },
-  head: [30, -188],
-  mouth: [62, -180],
-  center: [-20, -110],
-  motion: motion('breathe', 'strike', 0.45, 0.03),
-  anatomy: ['legs', 'jaws', 'horns', 'hands'],
-  hook: 'the antler mandibles now open like fanged dragon jaws either side of a horned snout',
+  head: [74, -46],
+  mouth: [92, -36],
+  center: [-20, -64],
+  motion: motion('breathe', 'lunge', 0.45, 0.03),
+  anatomy: ['legs', 'jaws', 'horns'],
+  hook: 'one long pale dragon horn thrust forward from the plated shield, over a low charging crouch',
   dx: -4,
 });
 
 export default {
-  provenance: provenance('content/families/xylonip/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/xylonip/brief.ts', 'p16', 2),
   arts: [xylonip, xylostag, xylodrake],
 } satisfies FormArtModule;

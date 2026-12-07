@@ -73,18 +73,12 @@ const LEGACY_OFFSET_FORMS = [
   'moxidrake',
   'moxiglide',
   'moxidart',
-  'muckbloom',
-  'muckpad',
-  'oastcrown',
-  'oastrunner',
-  'oastvolt',
   'peatbarrow',
-  'twigbrawl',
   'umbersnout',
 ];
 
 describe('legacyOffset', () => {
-  it('is used only by the families of the 26 pinned forms, and only in art files', () => {
+  it('is used only by the families of the 20 pinned forms, and only in art files', () => {
     const root = 'content/families';
     const users = readdirSync(root).filter((f) => {
       try {
@@ -104,10 +98,7 @@ describe('legacyOffset', () => {
       'meandrel',
       'mossnip',
       'moxidart',
-      'muckpad',
-      'oastchick',
       'peatsnail',
-      'twigjab',
       'umbersnout',
     ]);
     const forms = users.flatMap((f) => {
