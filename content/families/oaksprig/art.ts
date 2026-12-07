@@ -1,11 +1,11 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, MarkingSpec } from '../../../src/contracts/art';
 import {
   ca,
+  claws,
   earLeaf,
   el,
   form,
   lf,
-  limb,
   lw,
   motion,
   pa,
@@ -13,6 +13,7 @@ import {
   provenance,
   px,
   sub,
+  tube,
 } from '../../art/plans/kit';
 
 const family = 'oaksprig';
@@ -60,24 +61,50 @@ function frond([a, b, w, bend]: Frond, rib = true) {
   return out;
 }
 
-/** A sturdy tapir leg: a green haunch over a dark pine shin and a three-toed foot with steel nails. */
+/**
+ * A tapir leg: a flat haunch (or shoulder) along the thigh that blends into the body, a slim dark
+ * shin and a short three-toed foot with steel nails (near legs only carry nails and a toe seam).
+ */
 const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true) => {
-  const [shin, thigh, ...foot] = limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.72,
-    fill: 'second',
-    foot: 'paw',
-    toes: 3,
-    ...(near ? { claws: 'accent' as const } : {}),
-    footLen: t * 2.3,
-    haunch: false,
-  });
-  const th = { ...(thigh as ReturnType<typeof el>), fill: 'base' as const };
-  return [shin as ReturnType<typeof el>, near ? sub(th, 0.55) : th, ...foot];
+  const len = Math.hypot(knee[0] - hip[0], knee[1] - hip[1]);
+  const ang = (Math.atan2(knee[1] - hip[1], knee[0] - hip[0]) * 180) / Math.PI;
+  const hx = hip[0] + (knee[0] - hip[0]) * 0.4;
+  const hy = hip[1] + (knee[1] - hip[1]) * 0.4;
+  const haunch = el('base', r(hx), r(hy), r(len * 0.6 + t * 0.35), r(t * 0.9), r(ang));
+  const rs = Math.max(8, t * 0.5);
+  const fy = ankle[1] + 9;
+  const fx = ankle[0] + rs * 0.45;
+  const out = [
+    ca('second', knee[0], knee[1], ankle[0], ankle[1], rs, r(rs * 0.88)),
+    near ? sub(haunch, 0.5) : haunch,
+    sub(el('second', r(fx), r(fy), r(rs * 1.45), 8), 0.5),
+  ];
+  if (near) {
+    out.push(lw(`M${r(fx + rs * 0.35)} ${fy - 6}L${r(fx + rs * 0.4)} ${fy + 6}`, 0.6));
+    out.push(
+      ...claws(
+        'accent',
+        [
+          [r(fx + rs * 1.25), fy - 2],
+          [r(fx + rs * 0.7), fy + 2],
+        ],
+        10,
+        25,
+        0.3,
+      ),
+    );
+  }
+  return out;
 };
+
+/** A short, drooping tapir proboscis from (x, y), `len` long, curling slightly at the tip. */
+const proboscis = (x: number, y: number, len: number, rad: number) =>
+  tube([
+    [x - 6, y - 4, rad * 1.1],
+    [x + len * 0.5, y + len * 0.12, rad * 0.9],
+    [x + len * 0.85, y + len * 0.42, rad * 0.85],
+    [x + len * 0.9, y + len * 0.62, rad * 0.85],
+  ]);
 
 interface TapirSpec {
   id: string;
@@ -87,11 +114,12 @@ interface TapirSpec {
   center: XY;
   /** Head centre, radii and tilt. */
   head: [number, number, number, number, number];
-  /** Snout as a tapered capsule (or a curled trunk path). */
-  snout: [number, number, number, number, number, number];
-  trunk?: string;
-  /** Mouth and snout seams (default: from the snout capsule). */
-  headLines?: string[];
+  /** Proboscis root, length and root radius. */
+  snout: [number, number, number, number];
+  /** The dark dorsal saddle: its top follows the back line. */
+  saddle: string;
+  /** Flank marking: calf stripes or their faint remnants. */
+  coat?: 'stripes' | 'faded';
   /** Skin folds on the body: shoulder and flank. */
   folds?: string[];
   ear: [XY, XY, number];
@@ -102,7 +130,6 @@ interface TapirSpec {
   tail: [number, number, number, number, number, number];
   eyes: XY[];
   eye: number;
-  stripes?: boolean;
   hook: string;
   k: number;
   dx: number;
@@ -110,7 +137,12 @@ interface TapirSpec {
 
 function tapir(s: TapirSpec) {
   const [hx, hy] = s.head;
-  const [sx0, sy0, sx1, sy1, sr0, sr1] = s.snout;
+  const [sx, sy, sl, sr] = s.snout;
+  const tip: XY = [r(sx + sl * 0.9), r(sy + sl * 0.7)];
+  const coat: Record<'stripes' | 'faded', MarkingSpec> = {
+    stripes: { kind: 'stripes', fill: 'extra', n: 5, size: 0.1, angle: 8 },
+    faded: { kind: 'stripes', fill: 'extra', n: 3, size: 0.08, angle: 8, area: [0.2, 0.3, 0.75, 0.85] },
+  };
   return form({
     id: s.id,
     family,
@@ -126,10 +158,9 @@ function tapir(s: TapirSpec) {
         'body',
         'body',
         3,
-        s.stripes
-          ? { ...hide, marking: { kind: 'stripes', fill: 'extra', n: 5, size: 0.1, angle: 8 } }
-          : hide,
+        s.coat ? { ...hide, marking: coat[s.coat] } : hide,
         pa('base', s.body),
+        sub(pa('second', s.saddle), 0.5),
         ...(s.folds ?? []).map((d) => lw(d, 0.7)),
       ),
       px('legs', 'legFN', 4, hide, ...s.legsN.flatMap((l) => leg(l))),
@@ -140,19 +171,22 @@ function tapir(s: TapirSpec) {
         6,
         hide,
         el('base', ...s.head),
-        s.trunk ? sub(pa('second', s.trunk), 0.55) : sub(ca('second', sx0, sy0, sx1, sy1, sr0, sr1), 0.55),
-        ...(
-          s.headLines ?? [
-            `M${r(sx0 - 2)} ${r(sy0 + sr0 * 0.9)}Q${r(sx0 + 8)} ${r(sy0 + sr0 * 1.3)} ${r(sx0 + 18)} ${r(sy0 + sr0 * 0.8)}`,
-            `M${r(sx0 + (sx1 - sx0) * 0.45 - 2)} ${r(sy0 + (sy1 - sy0) * 0.45 - sr0 * 0.85)}L${r(sx0 + (sx1 - sx0) * 0.45 + 4)} ${r(sy0 + (sy1 - sy0) * 0.45 + sr0 * 0.8)}`,
-          ]
-        ).map((d) => lw(d, 0.7)),
+        sub(pa('base', proboscis(sx, sy, sl, sr)), 0.55),
+        sub(el('second', r(sx + sl * 0.9), r(sy + sl * 0.64), r(sr * 0.95), r(sr * 0.75), 20), 0.45),
+        lw(
+          `M${r(sx - 14)} ${r(sy + sr + 4)}Q${r(sx)} ${r(sy + sr + 10)} ${r(sx + 10)} ${r(sy + sr + 2)}`,
+          0.8,
+        ),
+        lw(
+          `M${r(sx + sl * 0.42)} ${r(sy + sl * 0.12 - sr * 0.8)}Q${r(sx + sl * 0.5)} ${r(sy + sl * 0.12)} ${r(sx + sl * 0.44)} ${r(sy + sl * 0.12 + sr * 0.8)}`,
+          0.6,
+        ),
       ),
       pc('ear', 'earN', 7, ...earLeaf('base', 'extra', s.ear[0], s.ear[1], s.ear[2], 4)),
     ],
     eyes: { style: 'gentle', at: s.eyes, size: s.eye, iris: 'second', lidFill: 'base' },
     head: [hx, hy],
-    mouth: [sx1, sy1 + 4],
+    mouth: tip,
     center: s.center,
     motion: motion('breathe', s.cls === 'l' ? 'slam' : 'lunge', 0.4, 0.03),
     anatomy: ['legs', 'tail', 'jaws'],
@@ -167,17 +201,20 @@ const oaksprig = tapir({
   id: 'oaksprig',
   cls: 's',
   body: 'M58 -54C72 -82 62 -112 32 -116C2 -120 -20 -126 -46 -130C-84 -134 -102 -106 -98 -80C-94 -56 -78 -46 -56 -44L40 -42Z',
+  saddle:
+    'M32 -116C2 -120 -20 -126 -46 -130C-84 -134 -102 -106 -98 -84Q-80 -98 -58 -102Q-20 -98 8 -104Q24 -106 32 -116Z',
+  coat: 'stripes',
   center: [-14, -86],
   head: [72, -94, 38, 32, 18],
-  snout: [98, -82, 128, -62, 15, 11],
+  snout: [100, -84, 32, 12],
   ear: [[56, -116], [48, -144], 22],
   legsN: [
-    [[40, -62], [44, -36], [44, -16], 16],
-    [[-52, -66], [-60, -38], [-56, -16], 18],
+    [[40, -70], [46, -40], [46, -18], 15],
+    [[-56, -84], [-60, -42], [-56, -18], 20],
   ],
   legsF: [
-    [[24, -62], [26, -36], [26, -16], 14],
-    [[-70, -66], [-76, -38], [-72, -16], 15],
+    [[24, -70], [28, -40], [28, -18], 13],
+    [[-72, -84], [-78, -42], [-72, -18], 16],
   ],
   fronds: [
     [[-14, -120], [-74, -172], 28, -6],
@@ -191,7 +228,6 @@ const oaksprig = tapir({
     [94, -102],
   ],
   eye: 21,
-  stripes: true,
   hook: 'a single sprig of three steel-edged leaflets on the back of a striped calf',
   k: 0.96,
   dx: -10,
@@ -201,17 +237,20 @@ const oakshear = tapir({
   id: 'oakshear',
   cls: 'm',
   body: 'M66 -70C82 -100 70 -134 38 -138C6 -142 -24 -146 -52 -150C-96 -154 -114 -122 -110 -94C-106 -70 -90 -60 -66 -58L48 -56Z',
+  saddle:
+    'M38 -138C6 -142 -24 -146 -52 -150C-96 -154 -114 -122 -110 -98Q-90 -114 -64 -118Q-24 -112 10 -120Q28 -124 38 -138Z',
+  coat: 'faded',
   center: [-18, -104],
-  head: [82, -112, 40, 32, 24],
-  snout: [108, -98, 142, -72, 16, 11],
-  ear: [[64, -136], [56, -164], 22],
+  head: [86, -92, 40, 32, 32],
+  snout: [110, -78, 38, 12.5],
+  ear: [[70, -116], [60, -144], 22],
   legsN: [
-    [[46, -80], [50, -44], [50, -16], 15],
-    [[-64, -86], [-72, -46], [-66, -16], 19],
+    [[48, -84], [70, -56], [80, -32], 16],
+    [[-66, -98], [-70, -50], [-64, -18], 21],
   ],
   legsF: [
-    [[28, -80], [30, -44], [30, -16], 13],
-    [[-82, -86], [-90, -46], [-84, -16], 15],
+    [[30, -84], [32, -46], [30, -18], 14],
+    [[-84, -98], [-92, -50], [-86, -18], 17],
   ],
   fronds: [
     [[22, -134], [36, -188], 24, 6],
@@ -226,11 +265,11 @@ const oakshear = tapir({
   ],
   tail: [-104, -114, -116, -102, 7.5, 6.5],
   eyes: [
-    [86, -122],
-    [104, -120],
+    [90, -102],
+    [108, -98],
   ],
   eye: 21,
-  folds: ['M36 -118Q26 -96 32 -74', 'M-50 -128Q-30 -104 -40 -80'],
+  folds: ['M-48 -88Q-14 -80 22 -88', 'M-30 -84L-22 -100', 'M-6 -82L2 -96'],
   hook: 'a fan of five steel-edged frond blades along the spine',
   k: 0.86,
   dx: -12,
@@ -240,21 +279,20 @@ const oakglaive = tapir({
   id: 'oakglaive',
   cls: 'l',
   body: 'M70 -64C88 -100 78 -142 40 -150C4 -156 -30 -160 -60 -162C-108 -164 -126 -128 -120 -94C-116 -66 -96 -54 -70 -52L52 -50Z',
+  saddle:
+    'M40 -150C4 -156 -30 -160 -60 -162C-108 -164 -126 -128 -120 -104Q-98 -124 -70 -128Q-30 -124 8 -132Q28 -136 40 -150Z',
   center: [-22, -106],
   head: [88, -90, 42, 34, 34],
-  snout: [110, -78, 140, -40, 16, 11],
-  trunk:
-    'M104 -98Q128 -90 138 -66Q148 -44 140 -32Q130 -22 120 -30Q116 -38 126 -42Q132 -46 128 -56Q120 -72 104 -70Q96 -84 104 -98Z',
-  ear: [[70, -118], [60, -142], 23],
-  headLines: ['M98 -64Q108 -56 118 -62', 'M126 -84L136 -78', 'M138 -58L148 -56'],
-  folds: ['M40 -120Q30 -96 36 -70', 'M-56 -136Q-36 -110 -44 -80', 'M-20 -62Q0 -56 20 -60'],
+  snout: [112, -76, 46, 14],
+  ear: [[70, -118], [60, -142], 25],
+  folds: ['M40 -120Q30 -96 36 -72', 'M-60 -92Q-20 -82 20 -92', 'M-40 -88L-30 -106', 'M-12 -84L-4 -102'],
   legsN: [
-    [[50, -74], [54, -42], [54, -16], 19],
-    [[-70, -84], [-78, -44], [-72, -16], 22],
+    [[52, -80], [56, -44], [56, -18], 18],
+    [[-72, -100], [-78, -50], [-72, -18], 24],
   ],
   legsF: [
-    [[30, -74], [32, -42], [32, -16], 16],
-    [[-92, -84], [-98, -44], [-92, -16], 18],
+    [[32, -80], [34, -44], [34, -18], 15],
+    [[-94, -100], [-100, -50], [-94, -18], 19],
   ],
   fronds: [
     [[30, -140], [52, -194], 24, 6],
@@ -274,10 +312,10 @@ const oakglaive = tapir({
     [94, -102],
     [113, -98],
   ],
-  eye: 23,
+  eye: 24,
   hook: 'a great crest of seven steel-edged blade fronds over a heavy, low-headed tapir',
-  k: 0.8,
-  dx: -2,
+  k: 0.77,
+  dx: -6,
 });
 
 export default {

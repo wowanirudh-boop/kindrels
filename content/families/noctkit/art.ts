@@ -23,13 +23,28 @@ const family = 'noctkit';
 /** Near-black indigo coat, dusky muzzle, electric-yellow rosettes, cyan spark tips. */
 const palette = { base: '#2E2F4C', second: '#5E5F8C', accent: '#FFD83A', extra: '#7FE8FF' };
 type XY = [number, number];
-const rosettes = (n: number, seed: number) =>
-  ({
-    surface: 'fur',
-    role: 'hook',
-    belly: { fill: 'second', depth: 0.22 },
-    marking: { kind: 'rings', fill: 'accent', n, size: 0.22, seed, area: [0, 0, 1, 0.78] },
-  }) as const;
+const coat = {
+  surface: 'fur',
+  role: 'hook',
+  belly: { fill: 'second', depth: 0.22 },
+} as const;
+
+/** A dot as a closed cubic circle (path data). */
+const dot = (x: number, y: number, r: number) => {
+  const c = r * 0.552;
+  return `M${x + r} ${y}C${x + r} ${y + c} ${x + c} ${y + r} ${x} ${y + r}C${x - c} ${y + r} ${x - r} ${y + c} ${x - r} ${y}C${x - r} ${y - c} ${x - c} ${y - r} ${x} ${y - r}C${x + c} ${y - r} ${x + r} ${y - c} ${x + r} ${y}Z`;
+};
+
+/** Jaguar rosettes: broken rings of glowing dots around an open centre, as one clipped mark. */
+function rosettes(at: [number, number, number][], dr: number) {
+  let d = '';
+  for (const [x, y, r] of at)
+    for (let i = 0; i < 4; i++) {
+      const a = ((i * 90 + 20 + x * 2) * Math.PI) / 180;
+      d += dot(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r), dr);
+    }
+  return mk(pa('accent', d));
+}
 
 /** A ringed tail: a smooth tube with glowing rings (marks) across it at the given points. */
 function tail(pts: [number, number, number][], at: number[]) {
@@ -50,11 +65,25 @@ const paw = (hip: XY, knee: XY, ankle: XY, t: number, s: number) =>
 /** The head: skull, cheek ruffs swept back, muzzle with nose, ears with dusky inner ears. */
 function head(x: number, y: number, r: number, ear: number) {
   return [
-    ...earLeaf('base', 'second', [x - r * 0.62, y - r * 0.62], [x - r * 0.72, y - r * 0.62 - ear], ear * 0.8, -4),
+    ...earLeaf(
+      'base',
+      'second',
+      [x - r * 0.62, y - r * 0.62],
+      [x - r * 0.72, y - r * 0.62 - ear],
+      ear * 0.8,
+      -4,
+    ),
     ci('base', x, y, r),
     sub(tuft('base', [x - r * 0.35, y + r * 0.45], [x - r * 1.05, y + r * 0.75], 3, r * 0.6), 0.45),
     ...muzzle('second', x + r * 0.66, y + r * 0.36, r * 0.46, r * 0.34, { nose: 'base', rot: -6 }),
-    ...earLeaf('base', 'second', [x + r * 0.05, y - r * 0.82], [x + r * 0.18, y - r * 0.82 - ear], ear * 0.85, 4),
+    ...earLeaf(
+      'base',
+      'second',
+      [x + r * 0.05, y - r * 0.82],
+      [x + r * 0.18, y - r * 0.82 - ear],
+      ear * 0.85,
+      4,
+    ),
   ];
 }
 
@@ -66,7 +95,13 @@ const noctkit = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...paw([26, -66], [30, -40], [28, -14], 13, 10), ...paw([-50, -70], [-38, -40], [-50, -14], 18, 10)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...paw([26, -66], [30, -40], [28, -14], 13, 10),
+      ...paw([-50, -70], [-38, -40], [-50, -14], 18, 10),
+    ),
     px(
       'tail',
       'tail1',
@@ -87,11 +122,28 @@ const noctkit = form({
       'body',
       'body',
       3,
-      rosettes(5, 4),
-      pa('base', 'M-74 -80C-78 -114 -40 -128 2 -124C40 -122 60 -104 58 -80C56 -56 30 -46 0 -46C-42 -46 -72 -54 -74 -80Z'),
+      coat,
+      pa(
+        'base',
+        'M-74 -80C-78 -114 -40 -128 2 -124C40 -122 60 -104 58 -80C56 -56 30 -46 0 -46C-42 -46 -72 -54 -74 -80Z',
+      ),
+      rosettes(
+        [
+          [-50, -100, 14],
+          [-8, -104, 14],
+          [26, -88, 12],
+        ],
+        5.6,
+      ),
       lw('M-56 -100Q-62 -84 -54 -66', 0.6),
     ),
-    pc('legs', 'legFN', 4, ...paw([42, -66], [46, -40], [46, -14], 14, 11), ...paw([-34, -70], [-22, -40], [-34, -14], 19, 11)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...paw([42, -66], [46, -40], [46, -14], 14, 11),
+      ...paw([-34, -70], [-22, -40], [-34, -14], 19, 11),
+    ),
     px('head', 'head', 6, { surface: 'fur' }, ...head(72, -120, 44, 40)),
   ],
   eyes: {
@@ -166,10 +218,20 @@ const noctvolt = form({
       'body',
       'body',
       3,
-      rosettes(6, 9),
+      coat,
       pa(
         'base',
         'M-88 -114C-86 -138 -52 -142 -12 -136C28 -132 56 -142 74 -122C88 -102 76 -80 50 -76C22 -74 -2 -86 -30 -86C-62 -86 -88 -88 -88 -114Z',
+      ),
+      rosettes(
+        [
+          [-66, -116, 14],
+          [-24, -118, 14],
+          [14, -110, 14],
+          [-2, -84, 12],
+          [44, -116, 11],
+        ],
+        6.1,
       ),
       lw('M-66 -128Q-76 -110 -66 -92', 0.6),
       lw('M36 -126Q48 -108 42 -84', 0.6),

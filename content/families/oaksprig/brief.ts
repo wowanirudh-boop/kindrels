@@ -36,8 +36,8 @@ export const brief: FamilyBrief = {
   },
   hook: 'the steel-edged frond crest on the back',
   anchors: [
-    'leaf-green hide with dark pine legs and snout',
-    'a short, drooping tapir snout and small cream-rimmed round ears',
+    'leaf-green hide with a dark pine dorsal saddle and dark pine shins',
+    'a short, drooping tapir proboscis with a dark nose pad, and small cream-rimmed round ears',
     'dark pine frond blades with bright steel edges',
   ],
   eyes: 'gentle, two, small with dark pine irises and a soft lower lid; set above the base of the snout',
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'metal'],
       change:
-        'the stripes fade to a plain hide with skin folds; the sprig becomes a fan of steel-edged fronds along the spine',
+        'head lowered mid-stride; the calf stripes fade to faint remnants and leaf-vein seams show on the flank; the sprig becomes a fan of steel-edged fronds along the spine',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -73,7 +73,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'metal'],
       change:
-        'a heavy, low-headed tapir under a great crest of blade fronds; adds a long prehensile trunk-snout curled at the tip',
+        'a heavy, low-headed tapir under a great crest of blade fronds; adds a longer prehensile proboscis that droops over the mouth with a curl at the tip (still about head length)',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],

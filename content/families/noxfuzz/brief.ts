@@ -35,7 +35,7 @@ export const brief: FamilyBrief = {
     'dark tapering warning stripes over the abdomen',
     'round eyes with a green iris',
   ],
-  eyes: 'round, two, high on the front of the carapace, green iris; stern lids on the finals',
+  eyes: 'a small cluster on the front of the carapace: two big round eyes with a green iris plus two tiny side eyes; stern lids on the finals',
   stages: [
     {
       formId: formId('noxfuzz'),
@@ -80,7 +80,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'terra'],
       change:
-        'basalt-dark and low to the ground; the bristles glow as ember tufts and the abdomen turns ashen',
+        'basalt-dark legs with ember-orange joints; the bristles become flame-tipped ember tufts and the abdomen turns ash grey with glowing cracks',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (catalog slot ca-rb-01): reached only in Canopy Ruins when Noxbristle moults inside a volcanic burrow in the caldera lava tubes.',

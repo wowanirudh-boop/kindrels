@@ -51,6 +51,33 @@ const hang = (x: number, y: number, n: number, amp: number, w = 7, end = -6, dri
 };
 
 /** A small closed mouth and two gill slits behind the face. */
+/**
+ * A ruffled, pleated crest along the float from `a` (rear) to `b` (front), arching `h` high with
+ * the peak swept back, the top edge in `n` scallops and a pleat seam down from each notch.
+ */
+function ruff(a: [number, number], b: [number, number], h: number, n: number): Prim[] {
+  const top = (t: number): [number, number] => [
+    a[0] + (b[0] - a[0]) * t - h * 0.25 * Math.sin(Math.PI * t),
+    a[1] + (b[1] - a[1]) * t - h * Math.sin(Math.PI * (0.15 + 0.85 * t)) * (1 - 0.35 * t),
+  ];
+  const [x0, y0] = top(0);
+  let d = `M${a[0]} ${a[1]}L${r(x0)} ${r(y0)}`;
+  const pleats: Prim[] = [];
+  for (let i = 1; i <= n; i++) {
+    const [x, y] = top(i / n);
+    const [mx, my] = top((i - 0.5) / n);
+    d += `Q${r(mx + 6)} ${r(my - 26)} ${r(x)} ${r(y)}`;
+    if (i < n) {
+      const bx = a[0] + ((b[0] - a[0]) * i) / n;
+      const by = a[1] + ((b[1] - a[1]) * i) / n;
+      pleats.push(
+        lw(`M${r(x)} ${r(y + 2)}Q${r((x + bx) / 2 - 6)} ${r((y + by) / 2)} ${r(bx)} ${r(by)}`, 0.6),
+      );
+    }
+  }
+  return [pa('accent', `${d}L${b[0]} ${b[1]}Z`), ...pleats];
+}
+
 const face = (x: number, y: number) => [
   lw(`M${x} ${y}Q${x + 6} ${y + 5} ${x + 12} ${y - 1}`, 0.8),
   lw(`M${x - 50} ${y - 44}Q${x - 56} ${y - 26} ${x - 50} ${y - 6}`, 0.6),
@@ -144,7 +171,7 @@ const nettlesail = form({
         hang(-58, -100, 4, 8, 6, -40, 36),
       ]),
     ),
-    px('sail', 'body', 2, { role: 'hook' }, ...sail([-56, -164], [-106, -236], [44, -172], 4)),
+    px('sail', 'body', 2, { role: 'hook' }, ...ruff([-60, -160], [44, -168], 78, 5)),
     pc('fin', 'tail1', 2, lf('accent', -78, -126, -118, -100, 24, -4), lw('M-84 -124L-110 -104', 0.6)),
     pc(
       'arms',

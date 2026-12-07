@@ -89,15 +89,15 @@ const wing = (x: number, y: number) => [
   lw(`M${x - 64} ${y + 28}Q${x - 80} ${y + 26} ${x - 94} ${y + 32}`, 0.6),
 ];
 
-/** S-neck in cream with the indigo hood running down its upper half. */
-const neck = (pts: [number, number, number][]) => [
-  pa('base', tube(pts)),
-  mk(pa('second', tube(pts.slice(2) as [number, number, number][]))),
-  lw(
-    `M${(pts[1] as number[])[0] + 6} ${(pts[1] as number[])[1] + 10}Q${(pts[1] as number[])[0] + 10} ${(pts[1] as number[])[1]} ${(pts[1] as number[])[0] + 2} ${(pts[1] as number[])[1] - 10}`,
-    0.6,
-  ),
-];
+/** S-neck in cream with the indigo hood running down its upper half, and a throat fold seam. */
+const neck = (pts: [number, number, number][]) => {
+  const [mx, my] = pts[1] as [number, number, number];
+  return [
+    pa('base', tube(pts)),
+    mk(pa('second', tube(pts.slice(2)))),
+    lw(`M${mx + 6} ${my + 10}Q${mx + 10} ${my} ${mx + 2} ${my - 10}`, 0.6),
+  ];
+};
 
 const orbwade = form({
   id: 'orbwade',

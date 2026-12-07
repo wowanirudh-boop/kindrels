@@ -1,8 +1,8 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
+  ci,
   claws,
-  el,
   form,
   jointLeg,
   lf,
@@ -26,13 +26,13 @@ const r = (v: number) => Math.round(v * 10) / 10;
 
 /** The body's centre line, tail to neck: [x, y, radius]. */
 const spine: P3[] = [
-  [-108, -46, 15],
-  [-82, -58, 21],
-  [-48, -56, 24],
-  [-14, -54, 25],
-  [18, -60, 24],
-  [44, -76, 22],
-  [60, -98, 19],
+  [-108, -62, 15],
+  [-82, -76, 20],
+  [-48, -76, 23],
+  [-14, -74, 23],
+  [18, -78, 22],
+  [44, -92, 21],
+  [60, -108, 19],
 ];
 
 /** A point and the tangent angle (degrees) at fraction t along the spine polyline. */
@@ -69,20 +69,32 @@ function flames(n: number): Prim[] {
   return out;
 }
 
-/** Legs from the underside at fractions `ts` of the spine, each knee out and down to a foot. */
-function legs(ts: number[], fill: 'second', rad: number, reach: number, hook: boolean): Prim[] {
-  return ts.flatMap((t, i) => {
+/**
+ * Legs rooted at the lower edge of plates `from`..`to`: femur out and down, tibia to the ankle,
+ * tarsus to the ground. Front legs splay forward, rear legs back (`flip` reverses for the far
+ * side); `rings` adds a glowing joint ring at each knee.
+ */
+function legs(n: number, ts: number[], rad: number, reach: number, flip: number, rings: boolean): Prim[] {
+  return ts.flatMap((t) => {
     const [x, y, s] = at(t);
-    const d = i % 2 ? reach : -reach;
-    const hip: XY = [r(x), r(y + s * 0.5)];
-    const knee: XY = [r(x + d * 1.3), r(y + s + 2)];
-    const foot: XY = [r(x + d * 2.1), -6];
-    return jointLeg(fill, [hip, knee, foot], rad, hook ? { hook: 'accent' } : {});
+    const d = (t < 0.5 ? -reach : reach) * flip;
+    const hip: XY = [r(x), r(y + s - 4)];
+    const knee: XY = [r(x + d), r(y + s + 10)];
+    const ankle: XY = [r(x + d * 1.7), -16];
+    const foot: XY = [r(x + d * 2.3), -6];
+    const out = jointLeg('second', [hip, knee, ankle, foot], rad);
+    if (rings) out.push(ci('accent', knee[0], knee[1], rad * 0.85));
+    return n ? out : out;
   });
 }
 
-/** Wavy heat-shimmer antenna: a thin glowing tube through a few points. */
-const antenna = (pts: P3[]) => sub(pa('accent', tube(pts)), 0.45);
+/** A segmented antenna: capsules through the points, each joint a fine seam. */
+const antenna = (pts: XY[], seams = true): Prim[] =>
+  pts.slice(1).map((q, i) => {
+    const p = pts[i] as XY;
+    const c = ca('extra', p[0], p[1], q[0], q[1], 7.2 - i * 0.3, 7 - i * 0.3);
+    return seams ? sub(c, 0.45) : c;
+  });
 
 const obsipede = form({
   id: 'obsipede',
@@ -96,67 +108,58 @@ const obsipede = form({
       'legsF',
       'legBF',
       1,
-      ...legs([0.12, 0.3, 0.48, 0.66], 'second', 7, 11, false),
-      ca('second', -106, -46, -140, -26, 6.5, 6),
+      ...legs(4, [0.14, 0.36, 0.6, 0.84], 8.1, 9, -1, false),
+      ...antenna([
+        [104, -126],
+        [104, -156],
+        [80, -180],
+        [42, -190],
+      ], false),
     ),
-    px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(7)),
+    px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(6)),
     px('plates', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.22 } }, ...plates(7)),
     pc(
       'legs',
       'legFN',
       4,
-      ...legs([0.2, 0.38, 0.56, 0.74], 'second', 7.5, 12, true),
-      ca('second', -110, -42, -142, -8, 7, 6),
+      ...legs(6, [0.04, 0.2, 0.36, 0.52, 0.68, 0.84], 8.2, 11, 1, true),
+      ca('second', -108, -60, -142, -10, 7.5, 6.5),
     ),
     px(
       'head',
       'head',
       5,
       { surface: 'stone' },
-      antenna([
-        [72, -126, 5.5],
-        [70, -146, 5.5],
-        [84, -160, 5.5],
-        [80, -180, 5.5],
+      ca('base', 52, -100, 64, -114, 18, 16),
+      pa('accent', 'M50 -130C70 -144 108 -140 120 -120C124 -110 118 -98 106 -96L62 -98C48 -102 42 -120 50 -130Z'),
+      sub(pa('base', 'M54 -124C72 -136 104 -132 114 -118C116 -110 112 -104 104 -103L64 -104C54 -106 50 -118 54 -124Z'), 0.5),
+      lw('M66 -122Q88 -128 106 -120', 0.6),
+      ...antenna([
+        [94, -128],
+        [86, -158],
+        [56, -176],
+        [18, -178],
       ]),
-      antenna([
-        [88, -122, 5.5],
-        [102, -136, 5.5],
-        [100, -152, 5.5],
-        [116, -166, 5.5],
-      ]),
-      ca('base', 50, -86, 62, -112, 18, 17),
-      el('base', 80, -114, 30, 22, -24),
-      sub(el('base', 72, -126, 18, 10, -24), 0.45),
-      lw('M58 -100L72 -92', 0.6),
-      ...claws(
-        'extra',
-        [
-          [98, -102],
-          [92, -94],
-        ],
-        20,
-        70,
-        0.5,
-      ),
+      ...claws('extra', [[104, -100]], 24, 60, 0.8),
+      ...claws('extra', [[94, -96]], 20, 30, 0.9),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [84, -118],
-      [98, -114],
+      [86, -118],
+      [102, -116],
     ],
     size: 21,
   },
-  head: [80, -114],
-  mouth: [104, -94],
+  head: [84, -116],
+  mouth: [108, -92],
   center: [-10, -54],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'glowing molten seams between the basalt plates, flickering up in flame tips',
-  k: 0.88,
-  dx: 4,
+  k: 0.86,
+  dx: 8,
 });
 
 export default {

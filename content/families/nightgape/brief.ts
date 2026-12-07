@@ -36,7 +36,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'single form: a round night bird with layered folded wings, a long cryptic tail, a wide hooked bill with rictal bristles and a yellow gape flange, perched on a broken branch stub',
+        'single form: an upright round night bird with layered folded wings, a long hanging tail, a short hooked bill with bristle tufts and a wide gape lined in yellow that sweeps back under the eyes, perched upright on a broken branch stump with its long tail hanging down beside it',
       anatomy: ['legs', 'beak', 'wings', 'claws'],
     },
   ],

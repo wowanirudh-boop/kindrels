@@ -68,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'poison'],
       change:
-        'the sail towers over the float and the tentacles become a long curtain that reaches the ground',
+        'the sail grows into a tall ruffled, pleated crest and the tentacles into a long curtain that reaches the ground',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
   ],
