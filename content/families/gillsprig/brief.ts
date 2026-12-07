@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion: 'breathe idle with the fronds swaying; lunge attack (a wide-mouthed snap)',
   typeLogic:
     'Water: an aquatic salamander with fin membranes, breathing through its gills. Grass: those gills have grown into living fern fronds that photosynthesise in the river shade.',
-  palette: { base: '#E98C7F', second: '#4E9A47', accent: '#56C6D2', extra: '#F6EAD0' },
+  palette: { base: '#8C6A4C', second: '#5DAA4C', accent: '#5CCAD4', extra: '#EFE2BE' },
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'aqua fin membrane along a long curved tail',
@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'pinnate fern-frond gills lying back from the rear of the head like external gills, one tip curled as a fiddlehead; more fronds each stage',
   anchors: [
-    'soft coral glossy skin with a cream belly and throat',
+    'river-mud brown glossy skin with moss-green spots, a cream belly and throat, and an aqua dorsal crest',
     'a wide flat head with small round eyes and a long mouth line',
     'splayed jointed legs with long fanned toes',
   ],
@@ -67,6 +67,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Roster: Zapsand (sprawling lizard); keep the soft wide head, frond gills and finned tail, never stone plates.',
+    'Roster: the pink psychic axolotl line and the magenta fire axolotl line; this line is brown and spotted with a dorsal crest, never pink.',
     'Archetypes avoided: a pink smiling salamander mascot; a blue mudfish with orange cheek fins; a leaf-crowned grass lizard.',
     'Gillgrove rears up in a threat display, a salamander posture, never a biped walker. The fronds are gills on the head, not a crest or a plant growing on the back; the mouth is a straight line, not a grin.',
   ],

@@ -1,6 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import type { Prim } from '../../../src/contracts/art';
 import {
-  ca,
   claws,
   el,
   form,
@@ -20,53 +20,79 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'draftkite';
-/** Crimson hide and sails, cream belly and struts, festival-gold horns and tassels, wine claws. */
-const palette = { base: '#CF3F5A', second: '#F4E2C8', accent: '#F2B33D', extra: '#5A2238' };
+/**
+ * Sky-blue hide over a pale sky-white belly, festival-gold horns and tail bows, and night-blue
+ * spars, claws and tail vanes; each kite has one gold and one sky-white panel.
+ */
+const palette = { base: '#4F8BCB', second: '#DDEEF7', accent: '#F2B33D', extra: '#22325E' };
 type XY = [number, number];
-const P = (p: XY) => `${p[0]} ${p[1]}`;
+
+/** Where the long spar (t to d) crosses the cross spar (f to b). */
+function cross(t: XY, d: XY, f: XY, b: XY): XY {
+  const [x1, y1] = t;
+  const [x2, y2] = d;
+  const [x3, y3] = f;
+  const [x4, y4] = b;
+  const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4) || 1;
+  const u = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+  return [Math.round(x1 + u * (x2 - x1)), Math.round(y1 + u * (y2 - y1))];
+}
 
 /**
- * A kite sail wing: a clawed arm from the shoulder `sh` to the wrist `wr`, long cream finger-struts
- * fanning from the wrist to their tips, and the membrane pulled taut between them (edges barely
- * bowing in), closing back to the body at `back`. Every other panel is dyed wine, like a kite.
+ * A kite sail wing: a straight-edged diamond (top `t`, leading corner `f`, foot `d` at the
+ * shoulder, trailing corner `b`) held taut on a long spar and a cross spar; with `grip`, the
+ * wing's wrist claw hooks out at the leading corner. Two opposite
+ * panels are dyed, one festival gold and one sky-white, like a festival kite.
  */
-function sail(sh: XY, elb: XY, wr: XY, tips: XY[], back: XY, dyed: number[] = [], strut = 7, sag = 0.24) {
-  let d = `M${P(sh)}L${P(elb)}L${P(wr)}L${P(tips[0] as XY)}`;
-  const all = [...tips, back];
-  for (let i = 1; i < all.length; i++) {
-    const a = all[i - 1] as XY;
-    const b = all[i] as XY;
-    const mx = (a[0] + b[0]) / 2;
-    const my = (a[1] + b[1]) / 2;
-    d += `Q${Math.round(mx + (wr[0] - mx) * sag)} ${Math.round(my + (wr[1] - my) * sag)} ${P(b)}`;
-  }
+function kite(t: XY, f: XY, d: XY, b: XY, grip: boolean, r = 14) {
+  const c = cross(t, d, f, b);
   return [
-    pa('base', `${d}Z`),
-    ...dyed.map((i) => mk(po('extra', ...wr, ...(all[i] as XY), ...(all[i + 1] as XY)))),
-    ...tips.map((t) => sub(ca('second', wr[0], wr[1], t[0], t[1], strut, strut), 0.45)),
-    ca('base', sh[0], sh[1], elb[0], elb[1], strut * 1.45, strut * 1.2),
-    sub(ca('base', elb[0], elb[1], wr[0], wr[1], strut * 1.2, strut), 0.45),
-    ...claws('extra', [wr], 13, -50, 0.3),
+    po('base', ...t, ...f, ...d, ...b),
+    mk(po('accent', ...t, ...f, ...c)),
+    mk(po('second', ...d, ...b, ...c)),
+    lw(`M${t[0]} ${t[1]}L${d[0]} ${d[1]}`, 1.4),
+    lw(`M${f[0]} ${f[1]}L${b[0]} ${b[1]}`, 1.4),
+    ...(grip ? claws('extra', [f], r * 1.3, -40, 0.3) : []),
   ];
 }
 
 /**
- * A tasselled vane at the tail tip (x, y), pointing along (ux, uy): a gold diamond vane (two lobes
- * when forked) and two tassels hanging from its root.
+ * The corners of a kite whose foot sits at `d`, leaning back by `lean` degrees from upright,
+ * `len` long and `span` wide, the cross spar a third of the way down from the top.
  */
-const tassel = (x: number, y: number, s: number, ux: number, uy: number, fork = false, tw = s * 0.42) => {
-  const at = (l: number, o: number): XY => [Math.round(x + ux * l - uy * o), Math.round(y + uy * l + ux * o)];
-  const vane = fork
-    ? [
-        sub(lf('accent', x, y, ...at(s * 1.1, s * 0.55), s * 0.62, -4), 0.45),
-        sub(lf('accent', x, y, ...at(s * 1.1, -s * 0.55), s * 0.62, 4), 0.45),
-      ]
-    : [sub(lf('accent', x, y, ...at(s * 1.25, 0), s * 0.8, 0), 0.45)];
+function corners(d: XY, lean: number, len: number, span: number): [XY, XY, XY, XY] {
+  const a = (lean * Math.PI) / 180;
+  const ux = -Math.sin(a);
+  const uy = -Math.cos(a);
+  const at = (l: number, o: number): XY => [
+    Math.round(d[0] + ux * l - uy * o),
+    Math.round(d[1] + uy * l + ux * o),
+  ];
+  return [at(len, 0), at(len * 0.7, span / 2), d, at(len * 0.7, -span / 2)];
+}
+
+/** A small gold bow knotted on the tail, like the bows on a kite's tail string. */
+const bow = (x: number, y: number, s: number, tilt = 0): Prim[] => {
+  const a = (tilt * Math.PI) / 180;
+  const at = (u: number, v: number): number[] => [
+    Math.round(x + u * Math.cos(a) - v * Math.sin(a)),
+    Math.round(y + u * Math.sin(a) + v * Math.cos(a)),
+  ];
   return [
-    ...vane,
-    sub(lf('accent', ...at(s * 0.1, 3), x - s * 0.5, y + s * 0.95, tw, -3), 0.45),
-    sub(lf('accent', ...at(s * 0.1, -3), x - s * 0.95, y + s * 0.6, tw, -3), 0.45),
-    lw(`M${x} ${y}L${P(at(s * (fork ? 0.5 : 0.95), 0))}`, 0.6),
+    sub(po('accent', x, y, ...at(-s * 0.4, -s), ...at(s * 0.4, -s)), 0.45),
+    sub(po('accent', x, y, ...at(-s * 0.4, s), ...at(s * 0.4, s)), 0.45),
+  ];
+};
+
+/** A sharp night-blue diamond vane at the tail tip (x, y), pointing along (ux, uy), with a spar. */
+const vane = (x: number, y: number, s: number, ux: number, uy: number): Prim[] => {
+  const at = (l: number, o: number): number[] => [
+    Math.round(x + ux * l - uy * o),
+    Math.round(y + uy * l + ux * o),
+  ];
+  return [
+    sub(po('extra', x, y, ...at(s * 0.65, s * 0.42), ...at(s * 1.5, 0), ...at(s * 0.65, -s * 0.42)), 0.45),
+    lw(`M${x} ${y}L${at(s * 1.35, 0).join(' ')}`, 0.6),
   ];
 };
 
@@ -77,7 +103,7 @@ const horns = (x: number, y: number, s: number, w = s * 0.32) => [
   lw(`M${x - s * 0.35} ${y - s * 0.12}L${x - s * 0.28} ${y - s * 0.3}`, 0.6),
 ];
 
-/** A clawed dragon leg: haunch, shin and a paw with wine claws. */
+/** A clawed dragon leg: haunch, shin and a paw with night-blue claws. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
   limb({
     hip,
@@ -87,11 +113,11 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
     shin: Math.max(12, t * 0.62),
     fill: 'base',
     foot: 'paw',
-    toes: near ? 3 : 0,
+    toes: near ? 2 : 0,
     ...(near ? { claws: 'extra' } : {}),
   });
 
-/** The dragon head: skull, a long cream jaw with a mouth seam and a nostril. */
+/** The dragon head: skull, a long pale jaw with a mouth seam and a nostril. */
 const head = (x: number, y: number, s: number) => [
   el('base', x, y, s, s * 0.66, -8),
   sub(el('base', x + s * 0.8, y + s * 0.12, s * 0.62, s * 0.34, -6), 0.5),
@@ -104,26 +130,7 @@ const head = (x: number, y: number, s: number) => [
 const neck = (pts: [number, number, number][]) =>
   px('neck', 'body', 7, { belly: { fill: 'second', depth: 0.4 } }, pa('base', tube(pts)));
 
-/** A raised foreleg (rearing): upper arm, forearm and a clawed paw reaching forward. */
-const arm = (sh: XY, elb: XY, wr: XY, r: number, near = true) => [
-  ca('base', sh[0], sh[1], elb[0], elb[1], r, r * 0.85),
-  sub(ca('base', elb[0], elb[1], wr[0], wr[1], r * 0.85, r * 0.75), 0.45),
-  sub(el('base', wr[0] + r * 0.4, wr[1] - r * 0.2, r * 1.05, r * 0.85, -30), 0.5),
-  ...(near
-    ? claws(
-        'extra',
-        [
-          [wr[0] + r * 1.1, wr[1] - r * 0.7],
-          [wr[0] + r * 1.3, wr[1] + r * 0.1],
-        ],
-        r * 1.1,
-        30,
-        0.35,
-      )
-    : []),
-];
-
-/** Stage 1: a young drake crouched low on short legs, big head, sails half-raised and swept back. */
+/** Stage 1: a slim, low, long-bodied young drake on four short splayed legs, one kite per side. */
 const draftkite = form({
   id: 'draftkite',
   family,
@@ -132,29 +139,13 @@ const draftkite = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc(
-      'wingF',
-      'wingF',
-      1,
-      ...sail(
-        [-6, -98],
-        [-6, -142],
-        [-26, -178],
-        [
-          [-70, -200],
-          [-112, -186],
-        ],
-        [-44, -100],
-        [],
-        8,
-      ).slice(0, -1),
-    ),
+    px('wingF', 'wingF', 1, { surface: 'matte' }, ...kite(...corners([30, -82], 8, 136, 84), false)),
     pc(
       'legsF',
       'legFF',
       2,
-      ...leg([28, -66], [32, -40], [42, -14], 16, false),
-      ...leg([-58, -70], [-30, -42], [-56, -14], 19, false),
+      ...leg([30, -52], [50, -30], [44, -10], 17, false),
+      ...leg([-60, -54], [-42, -30], [-60, -10], 18, false),
     ),
     px(
       'tail',
@@ -164,78 +155,78 @@ const draftkite = form({
       pa(
         'base',
         tube([
-          [-60, -74, 18],
-          [-94, -48, 13],
-          [-126, -40, 10],
-          [-152, -50, 8],
-          [-162, -72, 7.5],
+          [-62, -62, 18],
+          [-98, -50, 13],
+          [-132, -58, 10],
+          [-156, -82, 8.5],
+          [-166, -108, 8],
         ]),
       ),
     ),
-    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-162, -76, 30, -0.15, -1, false, 14)),
+    px(
+      'fin',
+      'tail2',
+      3,
+      { role: 'feature' },
+      ...vane(-167, -110, 30, -0.2, -1),
+      ...bow(-114, -52, 14, 15),
+      ...bow(-148, -72, 12, 45),
+    ),
     px(
       'body',
       'body',
       4,
-      { belly: { fill: 'second', depth: 0.38 } },
-      el('base', -10, -72, 58, 32, -4),
-      sub(el('base', -46, -66, 26, 26, 20), 0.5),
+      { belly: { fill: 'second', depth: 0.36 } },
+      el('base', -10, -60, 68, 26, -3),
+      sub(el('base', -50, -58, 25, 23, 10), 0.5),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...leg([38, -62], [44, -38], [56, -14], 16),
-      ...leg([-44, -68], [-14, -42], [-40, -14], 21),
+      ...leg([40, -50], [62, -30], [58, -10], 17),
+      ...leg([-48, -52], [-26, -30], [-44, -10], 19),
     ),
     px(
       'wing',
       'wingN',
       6,
-      { role: 'hook' },
-      ...sail(
-        [4, -94],
-        [-12, -138],
-        [-40, -168],
-        [
-          [-92, -184],
-          [-138, -160],
-          [-158, -118],
-        ],
-        [-62, -94],
-        [1],
-        8,
-      ),
+      { role: 'hook', surface: 'matte' },
+      ...kite(...corners([8, -76], 28, 156, 96), true, 16),
     ),
     neck([
-      [24, -80, 22],
-      [50, -98, 17],
-      [66, -116, 15],
+      [36, -66, 19],
+      [60, -78, 16],
+      [80, -90, 15],
     ]),
-    pc('horns', 'earN', 8, ...horns(78, -138, 38, 14)),
-    pc('head', 'head', 9, ...head(86, -126, 34)),
+    pc('horns', 'earN', 8, ...horns(88, -112, 38, 16)),
+    pc('head', 'head', 9, ...head(98, -98, 36)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [88, -133],
-      [106, -134],
+      [100, -106],
+      [120, -107],
     ],
-    size: 27,
+    size: 30,
     iris: 'accent',
   },
-  head: [88, -126],
-  mouth: [126, -114],
-  center: [-10, -74],
-  k: 0.73,
-  dx: 12,
+  head: [100, -98],
+  mouth: [140, -86],
+  center: [-10, -62],
+  k: 0.66,
+  dx: 10,
   motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'raised crimson kite-sail wings: taut panels on long cream finger-struts, one panel dyed wine',
+  hook: 'diamond kite-sail wings, two-tone sky panels on night-blue spars, and gold bows on a long kite-string tail',
   batch: 'p03',
 });
 
-/** Stage 2: reared up on its hind legs, forelegs clawing, neck high and both sails spread wide. */
+/**
+ * Stage 2: big, deep-chested and standing tall on four legs with the long neck held high; a gold
+ * nose horn and a spined night-blue crest are new; both kites spread wide, a small hip kite, and
+ * the tail ends in two vanes.
+ */
 const draftwyrm = form({
   id: 'draftwyrm',
   family,
@@ -244,29 +235,13 @@ const draftwyrm = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc(
-      'wingF',
-      'wingF',
-      1,
-      ...sail(
-        [10, -224],
-        [24, -284],
-        [10, -346],
-        [
-          [-14, -380],
-          [-58, -388],
-        ],
-        [-20, -238],
-        [],
-        9,
-      ).slice(0, -1),
-    ),
+    px('wingF', 'wingF', 1, { surface: 'matte' }, ...kite(...corners([40, -160], 4, 246, 150), false)),
     pc(
       'legsF',
       'legFF',
       2,
-      ...leg([-46, -108], [-12, -66], [-46, -16], 24, false),
-      ...arm([22, -206], [54, -196], [72, -226], 14, false),
+      ...leg([40, -104], [60, -60], [48, -14], 26, false),
+      ...leg([-84, -106], [-62, -60], [-84, -14], 27, false),
     ),
     px(
       'tail',
@@ -276,95 +251,87 @@ const draftwyrm = form({
       pa(
         'base',
         tube([
-          [-48, -100, 26],
-          [-88, -50, 19],
-          [-128, -28, 14],
-          [-162, -38, 11],
-          [-176, -66, 9],
-          [-174, -92, 8.5],
+          [-96, -116, 28],
+          [-140, -92, 20],
+          [-180, -104, 15],
+          [-202, -142, 12],
+          [-206, -186, 10],
         ]),
       ),
     ),
-    px('fin', 'tail2', 3, { role: 'feature' }, ...tassel(-174, -94, 36, 0.05, -1, true, 17)),
-    pc(
+    px(
+      'fin',
+      'tail2',
+      3,
+      { role: 'feature' },
+      ...vane(-206, -190, 30, -0.55, -0.85),
+      ...vane(-206, -190, 30, 0.3, -0.95),
+      ...bow(-160, -94, 16, 10),
+      ...bow(-196, -124, 15, 60),
+    ),
+    px(
       'sail2',
       'tail1',
       4,
-      ...sail(
-        [-48, -126],
-        [-60, -138],
-        [-78, -150],
-        [
-          [-132, -168],
-          [-142, -122],
-        ],
-        [-92, -110],
-        [0],
-        9,
-      ).slice(0, 4),
+      { surface: 'matte' },
+      ...kite([-160, -250], [-110, -236], [-96, -136], [-186, -170], false),
     ),
     px(
       'body',
       'body',
       5,
-      { belly: { fill: 'second', depth: 0.38 } },
-      el('base', -8, -152, 84, 46, -58),
-      sub(el('base', -34, -106, 36, 34, 20), 0.5),
-      sub(el('base', 22, -204, 30, 30, -20), 0.5),
+      { belly: { fill: 'second', depth: 0.4 } },
+      el('base', -20, -124, 102, 46, -6),
+      sub(el('base', 52, -136, 48, 44, -10), 0.5),
+      sub(el('base', -80, -118, 38, 36, 10), 0.5),
     ),
     pc(
       'legs',
       'legFN',
       6,
-      ...leg([-28, -112], [10, -70], [-16, -16], 27),
-      ...arm([32, -194], [66, -176], [88, -202], 15),
+      ...leg([56, -102], [78, -58], [70, -14], 27),
+      ...leg([-70, -106], [-42, -60], [-66, -14], 30),
     ),
     px(
       'wing',
       'wingN',
       7,
-      { role: 'hook' },
-      ...sail(
-        [-6, -212],
-        [-44, -262],
-        [-76, -318],
-        [
-          [-118, -356],
-          [-186, -338],
-          [-230, -282],
-          [-236, -214],
-        ],
-        [-62, -172],
-        [2],
-        9,
-      ),
+      { role: 'hook', surface: 'matte' },
+      ...kite(...corners([14, -150], 34, 290, 180), true, 20),
     ),
     neck([
-      [20, -206, 30],
-      [36, -250, 22],
-      [44, -288, 18],
-      [58, -314, 16],
+      [62, -144, 32],
+      [92, -190, 25],
+      [108, -234, 21],
+      [126, -262, 19],
     ]),
-    pc('horns', 'earN', 8, ...horns(70, -338, 48, 17)),
-    pc('head', 'head', 9, ...head(78, -324, 40)),
+    pc(
+      'crest',
+      'head',
+      8,
+      sub(po('extra', 76, -170, 80, -232, 102, -204), 0.45),
+      sub(po('extra', 92, -212, 94, -274, 112, -238), 0.45),
+    ),
+    pc('horns', 'earN', 8, ...horns(140, -286, 54, 20)),
+    pc('head', 'head', 9, ...head(148, -270, 42), sub(lf('accent', 186, -280, 206, -318, 20, 4), 0.45)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [80, -332],
-      [100, -333],
+      [150, -279],
+      [173, -280],
     ],
-    size: 31,
+    size: 36,
     iris: 'accent',
   },
-  head: [80, -324],
-  mouth: [122, -310],
-  center: [-8, -152],
-  k: 0.6,
-  dx: 38,
+  head: [150, -270],
+  mouth: [196, -254],
+  center: [-20, -124],
+  k: 0.54,
+  dx: 2,
   motion: motion('breathe', 'swoop', 0.3, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'reared up with tall kite sails spread on long struts, a small hind sail at the hips, and a forked tasselled vane',
+  hook: 'two wide diamond kites on night-blue spars, a small kite at the hips, a gold nose horn, a spined crest and twin tail vanes',
   batch: 'p03',
 });
 

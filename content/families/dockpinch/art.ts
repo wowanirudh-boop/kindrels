@@ -87,19 +87,44 @@ const stalks = (a: XY, b: XY, h: number): Prim[] => [
   ca('base', ...b, b[0] + 6, b[1] - h + 6, 6, 5.6),
 ];
 
-/** The square fiddler carapace with straight bevelled edges, a copper seam and a rivet row. */
-function shell(x0: number, x1: number, top: number, bot: number, seam: number): Prim[] {
+/**
+ * The rounded crab carapace: a broad dome, widest at the front, with a toothed front rim, the
+ * curved branchial grooves of a crab shell and a copper skirt along the lower edge.
+ */
+function shell(x0: number, x1: number, top: number, bot: number): Prim[] {
   const m = R((x0 + x1) / 2);
+  const w = x1 - x0;
+  const h = bot - top;
   return [
     pa(
       'base',
-      `M${x0} ${bot - 4}L${x0 - 6} ${top + 12}Q${x0 - 4} ${top} ${x0 + 12} ${top}L${x1 - 10} ${top - 2}Q${x1 + 4} ${top} ${x1 + 6} ${top + 12}L${x1 + 2} ${bot - 4}Q${m} ${bot + 10} ${x0} ${bot - 4}Z`,
+      `M${x0} ${bot - 6}C${x0 - 14} ${R(top + h * 0.45)} ${R(x0 + w * 0.12)} ${top} ${R(x0 + w * 0.55)} ${top}C${R(x1 - w * 0.08)} ${top} ${x1 + 14} ${R(top + h * 0.4)} ${x1} ${bot - 6}Q${m} ${bot + 12} ${x0} ${bot - 6}Z`,
     ),
-    sub(ca('accent', seam, top + 2, seam - 2, bot + 2, 5.6, 5.6), 0.45),
-    lw(`M${x0 + 4} ${top + 14}L${x1 - 2} ${top + 12}`, 0.7),
-    lw(`M${x0 + 10} ${bot - 10}L${x0 + 4} ${top + 18}`, 0.6),
+    sub(
+      pa(
+        'accent',
+        `M${x0 - 4} ${bot - 36}Q${m} ${bot - 16} ${x1 + 4} ${bot - 36}L${x1 + 4} ${bot - 22}Q${m} ${bot - 2} ${x0 - 4} ${bot - 22}Z`,
+      ),
+      0.45,
+    ),
+    lw(
+      `M${R(x0 + w * 0.28)} ${R(top + h * 0.2)}Q${R(x0 + w * 0.5)} ${R(top + h * 0.5)} ${R(x0 + w * 0.36)} ${R(bot - h * 0.22)}`,
+      0.6,
+    ),
+    lw(
+      `M${R(x0 + w * 0.72)} ${R(top + h * 0.16)}Q${R(x0 + w * 0.56)} ${R(top + h * 0.48)} ${R(x0 + w * 0.68)} ${R(bot - h * 0.22)}`,
+      0.6,
+    ),
+    lw(
+      `M${R(x0 + w * 0.1)} ${R(top + h * 0.42)}Q${R(x0 + w * 0.2)} ${R(top + h * 0.6)} ${R(x0 + w * 0.12)} ${R(bot - h * 0.24)}`,
+      0.5,
+    ),
   ];
 }
+
+/** A sooty-tipped frontal tooth on the shell rim. */
+const tooth = (x: number, y: number, s: number): Prim =>
+  sub(lf('base', x - s * 0.4, y + s * 0.4, x + s, y - s * 0.2, 12, 2), 0.45);
 
 const dockpinch = form({
   id: 'dockpinch',
@@ -116,18 +141,19 @@ const dockpinch = form({
       ...walk([-26, -80], [-60, -104], [-80, -2], 7.5),
       ...walk([4, -80], [32, -102], [44, -2], 7.5),
     ),
-    pc('eyes', 'head', 2, ...stalks([16, -110], [32, -110], 44)),
+    pc('eyes', 'head', 2, ...stalks([14, -114], [32, -112], 50)),
     pc('clawF', 'armF', 2, ...minor([38, -70], [58, -58], 24)),
     px(
       'body',
       'body',
       3,
       { surface: 'metal', belly: { fill: 'second', depth: 0.22 } },
-      ...shell(-58, 48, -114, -54, -6),
+      ...shell(-64, 54, -132, -52),
+      tooth(44, -106, 14),
       ...rivets([
-        [-7, -100],
-        [-7, -82],
-        [-8, -64],
+        [-30, -60],
+        [-4, -56],
+        [22, -58],
       ]),
     ),
     pc(
@@ -150,17 +176,17 @@ const dockpinch = form({
   eyes: {
     style: 'bead',
     at: [
-      [18, -154],
-      [38, -148],
+      [16, -166],
+      [40, -160],
     ],
-    size: 20,
+    size: 22,
   },
-  head: [30, -120],
+  head: [30, -128],
   mouth: [50, -70],
   center: [-4, -82],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a square rust-red fiddler crab with tall eye stalks and one big pale copper-banded claw held forward',
+  hook: 'a round rust-red fiddler crab with tall eye stalks and one big pale copper-banded claw held forward',
   k: 0.97,
   dx: -12,
   batch: 'T23d',
@@ -187,25 +213,23 @@ const dockrivet = form({
       ...walk([-38, -86], [-80, -112], [-102, -2], 8),
       ...walk([0, -86], [34, -110], [50, -2], 8),
     ),
-    pc('eyes', 'head', 2, ...stalks([14, -126], [32, -126], 46)),
+    pc('eyes', 'head', 2, ...stalks([10, -136], [28, -134], 52)),
     pc('clawF', 'armF', 2, ...minor([44, -78], [70, -66], 22)),
     px(
       'body',
       'body',
       3,
       { surface: 'metal', belly: { fill: 'second', depth: 0.2 } },
-      ...shell(-74, 54, -128, -62, -12),
-      sub(po('base', -70, -114, -60, -126, 44, -128, 52, -116), 0.45),
+      ...shell(-80, 52, -146, -62),
+      tooth(46, -122, 16),
       ...rivets([
-        [-50, -104],
-        [-30, -104],
-        [8, -104],
-        [28, -104],
-        [-13, -88],
-        [-14, -72],
+        [-50, -70],
+        [-22, -64],
+        [8, -64],
+        [34, -68],
       ]),
-      ...bolt(-48, -126, 11),
-      ...bolt(-22, -128, 13),
+      ...bolt(-52, -128, 12),
+      ...bolt(-24, -140, 14),
     ),
     pc(
       'legs',
@@ -221,25 +245,25 @@ const dockrivet = form({
       'armN',
       5,
       { surface: 'glossy', role: 'hook' },
-      ...major([40, -72], [70, -90], [88, -128], 56, 54, -72),
+      ...major([40, -72], [66, -98], [82, -134], 62, 70, -74),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [16, -176],
-      [38, -170],
+      [12, -190],
+      [36, -184],
     ],
-    size: 21,
+    size: 23,
   },
-  head: [28, -140],
+  head: [24, -150],
   mouth: [56, -76],
   center: [-8, -94],
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a hull-plated fiddler crab with rivet rows and bolt heads, waving one giant pale claw held high',
-  k: 0.94,
-  dx: -4,
+  k: 0.92,
+  dx: -8,
   batch: 'T23d',
 });
 

@@ -28,7 +28,7 @@ const steel = { surface: 'metal' } as const;
  * curved trailing edge, a fuller groove along the blade and a brass wing spot near the tip.
  * `detail` false draws the blade alone (far wings).
  */
-function blade(root: XY, tip: XY, w: number, up: 1 | -1, detail = true) {
+function blade(root: XY, tip: XY, w: number, up: 1 | -1, detail = true, saw = false) {
   const dx = tip[0] - root[0];
   const dy = tip[1] - root[1];
   const l = Math.hypot(dx, dy);
@@ -52,6 +52,24 @@ function blade(root: XY, tip: XY, w: number, up: 1 | -1, detail = true) {
     const s2 = at(0.8, w * 0.02);
     const s3 = at(0.66, w * 0.02);
     out.push(sub(po('accent', ...s0, ...s1, ...s2, ...s3), 0.4));
+  }
+  if (saw) {
+    // The grown blade: a navy tempered tip and saw teeth along the trailing edge.
+    out.push(sub(lf('extra', ...at(0.86, w * 0.1), ...tip, r1(w * 0.34), 0), 0.4));
+    const q = (t: number): XY => {
+      const u = 1 - t;
+      return [
+        r1(u * u * tip[0] + 2 * u * t * c[0] + t * t * d[0]),
+        r1(u * u * tip[1] + 2 * u * t * c[1] + t * t * d[1]),
+      ];
+    };
+    for (const t of [0.22, 0.42, 0.62]) {
+      const a0 = q(t - 0.08);
+      const a1 = q(t + 0.08);
+      const m = q(t);
+      const tp: XY = [r1(m[0] - nx * w * 0.42 - ux * w * 0.18), r1(m[1] - ny * w * 0.42 - uy * w * 0.18)];
+      out.unshift(pa('second', `M${P(a0)}L${P(tp)}L${P(a1)}Z`));
+    }
   }
   return out;
 }
@@ -107,9 +125,20 @@ const legs = (x: number, y: number, s: number) => [
  * front (the far one peeking over the top), facet lines across the near dome, and a small pale
  * face plate with a mouth line below them.
  */
-const head = (x: number, y: number, s: number) => {
+const head = (x: number, y: number, s: number, jaws = false) => {
   const P = (dx: number, dy: number) => `${r1(x + dx * s)} ${r1(y + dy * s)}`;
+  const J = (dx: number, dy: number): XY => [r1(x + dx * s), r1(y + dy * s)];
+  // The grown hunter's jaws: two wide steel sickles hooking forward and in under the face.
+  const sickles = jaws
+    ? [
+        lf('extra', ...J(2, 38), ...J(52, 90), r1(24 * s), 18),
+        sub(lf('second', ...J(12, 46), ...J(45, 83), 10, 12), 0.4),
+        lf('extra', ...J(28, 26), ...J(70, 72), r1(24 * s), -18),
+        sub(lf('second', ...J(35, 32), ...J(63, 66), 10, -12), 0.4),
+      ]
+    : [];
   return [
+    ...sickles,
     ci('base', x, y, r1(46 * s)),
     sub(el('accent', r1(x - 20 * s), r1(y - 32 * s), r1(26 * s), r1(18 * s), -20), 0.5),
     sub(el('accent', r1(x + 8 * s), r1(y - 14 * s), r1(40 * s), r1(32 * s), -20), 0.55),
@@ -171,6 +200,11 @@ const bladedart = form({
   hook: 'a big-eyed young dragonfly hovering on four stubby steel blade wings with brass spots',
 });
 
+/**
+ * Bladehawker: grown long and lean, it stoops on prey nose-down: the long banded tail swept up
+ * behind and split into open shears, the four saw-edged blade wings spread into an X, the legs
+ * held forward as a catching basket and wide sickle jaws open under the same gold-domed head.
+ */
 const bladehawker = form({
   id: 'bladehawker',
   family,
@@ -179,51 +213,54 @@ const bladehawker = form({
   cls: 's',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, steel, ...blade([40, -146], [50, -228], 30, -1, false)),
-    px('wingFH', 'tail3', 1, steel, ...blade([28, -140], [-66, -222], 32, -1, false)),
+    px('wingF', 'wingF', 1, steel, ...blade([28, -140], [40, -232], 30, -1, false)),
+    px('wingFH', 'tail3', 1, steel, ...blade([14, -132], [-70, -226], 30, -1, false)),
+    px('wingH', 'wingN', 2, { ...steel, role: 'hook' }, ...blade([6, -124], [-90, -104], 36, 1, true, true)),
     px(
       'abdomen',
       'tail1',
-      2,
-      { marking: { kind: 'bands', fill: 'extra', n: 6, size: 0.14, angle: 8 } },
-      ...abdomen([12, -116], [-108, -92], 15, 9, 7),
+      3,
+      { marking: { kind: 'bands', fill: 'extra', n: 5, size: 0.17, angle: 30 } },
+      ...abdomen([-6, -120], [-88, -156], 17, 11, 6),
     ),
     px(
       'shears',
       'tail2',
-      2,
+      3,
       { ...steel, role: 'feature' },
-      lf('second', -100, -100, -120, -128, 15, -5),
-      lf('second', -100, -88, -120, -62, 15, 5),
-      sub(ci('extra', -104, -93, 6), 0.45),
+      // The tail splits into two long steel shear blades, open wide.
+      lf('second', -86, -164, -100, -206, 18, -8),
+      lf('second', -88, -152, -110, -142, 18, 8),
+      sub(lf('extra', -93, -189, -100, -206, 12, -4), 0.4),
+      sub(lf('extra', -98, -146, -110, -142, 12, 4), 0.4),
+      sub(ci('extra', -86, -158, 7), 0.45),
     ),
-    pc('legs', 'legFF', 3, ...legs(40, -98, 1)),
+    pc('legs', 'legFF', 3, ...legs(40, -92, 0.9)),
     px(
       'thorax',
       'body',
       4,
       { marking: { kind: 'stripes', fill: 'extra', n: 2, size: 0.16, angle: 32 } },
-      el('base', 36, -120, 36, 30, -28),
+      el('base', 22, -114, 38, 30, -36),
     ),
-    px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([24, -136], [-104, -176], 38, -1)),
-    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([32, -144], [-16, -226], 34, -1)),
-    px('head', 'head', 7, { surface: 'glossy' }, ...head(84, -130, 0.66)),
+    px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([16, -138], [-16, -246], 36, -1, true, true)),
+    px('head', 'head', 7, { surface: 'glossy' }, ...head(74, -92, 0.74, true)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [72, -151],
-      [96, -138],
+      [62, -117],
+      [90, -101],
     ],
     size: 18,
   },
-  head: [84, -130],
-  mouth: [116, -106],
-  center: [10, -118],
-  dx: 2,
+  head: [74, -92],
+  mouth: [100, -42],
+  center: [-6, -136],
+  dx: -2,
   motion: motion('hover', 'swoop', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings', 'tail'],
-  hook: 'a long dragonfly hovering on four long swept steel blade wings with brass spots, its tail forked into shears',
+  hook: 'a long dragonfly stooping nose-down on four saw-edged steel blade wings spread in an X, wide sickle jaws open and its tail swept up into shears',
 });
 
 export default {

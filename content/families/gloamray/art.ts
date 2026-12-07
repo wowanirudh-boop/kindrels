@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ci,
   el,
@@ -150,6 +150,64 @@ const gloamray = form({
   batch: 'P05',
 });
 
+/**
+ * Tilts a stage drawn level: every prim and socket turns by `deg` degrees about `pivot`
+ * (negative lifts the nose). Paths here use only absolute M, L, Q, C and Z commands.
+ */
+function tilt(deg: number, pivot: P) {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  const rd = (v: number) => Math.round(v * 10) / 10;
+  const T = ([x, y]: P): P => {
+    const dx = x - pivot[0];
+    const dy = y - pivot[1];
+    return [rd(pivot[0] + dx * c - dy * s), rd(pivot[1] + dx * s + dy * c)];
+  };
+  const prim = (p: Prim): Prim => {
+    if (typeof p.d === 'string') {
+      const nums = p.d.match(/-?(?:\d+\.?\d*|\.\d+)/g) ?? [];
+      let i = 0;
+      const d = p.d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, () => {
+        const k = i++;
+        const even = k % 2 === 0;
+        const x = Number(nums[even ? k : k - 1]);
+        const y = Number(nums[even ? k + 1 : k]);
+        const q = T([x, y]);
+        return String(even ? q[0] : q[1]);
+      });
+      return { ...p, d };
+    }
+    const d = [...p.d];
+    const n = p.k === 'poly' ? d.length / 2 : p.k === 'capsule' || p.k === 'leaf' ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const q = T([d[2 * i] as number, d[2 * i + 1] as number]);
+      d[2 * i] = q[0];
+      d[2 * i + 1] = q[1];
+    }
+    if (p.k === 'ellipse') d[4] = ((d[4] as number | undefined) ?? 0) + deg;
+    return { ...p, d };
+  };
+  return { T, piece: (q: ArtPiece): ArtPiece => ({ ...q, prims: q.prims.map(prim) }) };
+}
+
+/** The lure: a slender slate stalk arching forward off the crown to a glowing violet bulb. */
+const lure = (pts: [number, number, number][], r: number) => {
+  const [x, y] = pts[pts.length - 1] as [number, number, number];
+  return [
+    pa('second', tube(pts)),
+    ci('accent', x, y, r),
+    sub(ci('extra', x - r * 0.3, y - r * 0.3, r * 0.45), 0.4),
+  ];
+};
+
+/**
+ * Gloamtide: drawn level, then banked nose-up as it rises. Its pectoral wings have grown into long
+ * scythes raised high in an upstroke, their trailing edges torn into fog, and a glowing lure arches
+ * off its crown in front of the snout.
+ */
+const climb = tilt(-10, [10, -126]);
+
 const gloamtide = form({
   id: 'gloamtide',
   family,
@@ -164,14 +222,15 @@ const gloamtide = form({
       1,
       pa(
         'base',
-        'M44 -146Q-6 -206 -100 -240L-90 -220L-104 -208L-84 -196L-94 -180L-74 -172L-80 -156L-60 -150L-64 -134Z',
+        'M60 -146Q24 -222 -46 -292Q-40 -268 -56 -256L-40 -244L-60 -232L-40 -218L-58 -202L-34 -192L-48 -172L-22 -166L-20 -146Z',
       ),
       ...rays(
-        [24, -148],
+        [40, -150],
         [
-          [-88, -222],
-          [-82, -192],
-          [-70, -164],
+          [-44, -278],
+          [-46, -240],
+          [-42, -206],
+          [-30, -172],
         ],
       ),
     ),
@@ -182,11 +241,46 @@ const gloamtide = form({
       { ...gel, role: 'hook' },
       ...tail([
         [-66, -124, 11],
-        [-94, -120, 9],
-        [-112, -104, 8],
-        [-118, -80, 7],
-        [-114, -58, 6],
+        [-92, -116, 9],
+        [-102, -94, 8],
+        [-98, -70, 7.5],
+        [-82, -56, 7],
       ]),
+    ),
+    px(
+      'wing',
+      'wingN',
+      2,
+      gel,
+      pa(
+        'base',
+        'M40 -140Q-16 -212 -106 -276Q-98 -252 -110 -240L-90 -230L-110 -214L-86 -202L-102 -184L-78 -176L-92 -156L-66 -150L-70 -130Z',
+      ),
+      ...rays(
+        [16, -144],
+        [
+          [-98, -262],
+          [-98, -222],
+          [-90, -190],
+          [-78, -160],
+        ],
+      ),
+    ),
+    px(
+      'lure',
+      'crest',
+      2,
+      { surface: 'glossy' },
+      ...lure(
+        [
+          [96, -150, 6.5],
+          [104, -186, 6.4],
+          [126, -206, 6.2],
+          [146, -200, 6],
+          [151, -182, 6],
+        ],
+        14,
+      ),
     ),
     px(
       'body',
@@ -194,6 +288,8 @@ const gloamtide = form({
       3,
       { ...gel, role: 'hook', belly: { fill: 'second', depth: 0.3 } },
       pa('base', 'M-78 -124Q-34 -160 46 -158Q110 -152 132 -128Q106 -102 46 -98Q-34 -94 -78 -124Z'),
+      pa('base', 'M44 -104Q14 -60 -44 -46Q-30 -74 -34 -100Z'),
+      lw('M34 -100Q6 -70 -34 -56', 0.5),
       mk(pa('accent', 'M74 -140Q0 -146 -66 -134Q0 -120 74 -124Z')),
       ...nubs([
         [60, -132, 7],
@@ -204,43 +300,23 @@ const gloamtide = form({
         [-62, -124, 6],
       ]),
     ),
-    px(
-      'wing',
-      'wingN',
-      4,
-      gel,
-      pa('base', 'M58 -112Q14 -60 -64 -14L-62 -32L-80 -28L-72 -48L-90 -50L-76 -68L-90 -80L-70 -92L-70 -116Z'),
-      ...rays(
-        [42, -110],
-        [
-          [-62, -24],
-          [-76, -54],
-          [-74, -84],
-          [-14, -60],
-        ],
-      ),
-      lf('accent', -62, -18, -88, 2, 13, 6),
-      hemBand('extra', -100, 30, -58, 50, { n: 3, h: 8 }),
-    ),
     px('head', 'head', 5, gel, ...head(102, -136, 1.1)),
-  ],
+  ].map(climb.piece),
   eyes: hollowEyes({
     style: 'glow',
-    at: [
-      [98, -144],
-      [116, -134],
-    ],
+    at: [climb.T([98, -144]), climb.T([116, -134])],
     size: 22,
     iris: 'accent',
   }),
-  head: [102, -134],
-  mouth: [126, -114],
-  center: [10, -126],
-  k: 0.88,
-  dy: -4,
+  head: climb.T([102, -134]),
+  mouth: climb.T([126, -114]),
+  center: [10, -150],
+  k: 0.84,
+  dx: -8,
+  dy: 6,
   motion: motion('hover', 'swoop', 0.3, 0.035),
   anatomy: ['fins', 'tail', 'floating'],
-  hook: 'a vast ghost skate with a glowing row of bone thorns and drifting, tattered fin edges',
+  hook: 'a vast ghost skate rising on long fog-torn scythe wings raised high, a glowing lure arched off its crown above the bone-thorn row',
   batch: 'P05',
 });
 

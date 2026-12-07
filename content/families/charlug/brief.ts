@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     normal: 'a plain round barrel body and soft wedge snout',
     fire: 'stiff dark bristles along the spine with glowing ember-orange tips, and ember-lit tusk tips on the adult',
-    grass: 'upright rice-blade leaves and drooping grain heads along the spine, in the accent slot only',
+    grass: 'green rice shoots sprouting from the warm ash along the spine, in the accent slot only',
   },
   hook: 'a ridge of stiff dark bristles with ember-glowing tips along the spine, longer and more numerous each stage',
   anchors: [
@@ -91,7 +91,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'the same heavy sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind; the ember bristles have sprouted into green rice blades and drooping grain heads, and its legs are caked in paddy mud',
+        'the same heavy sooty boar with tusks, walking on all fours with its head level; the ember bristles have swollen into big smouldering kiln vents along the spine, and green rice shoots sprout from the warm ash between them',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
       branchNote:
         'Regional branch: a Charsnout that wallows in the flooded Tidewater rice paddies at planting time grows rice instead of embers.',

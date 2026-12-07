@@ -2,8 +2,8 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import { el, form, lf, limb, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'gillsprig';
-/** Soft coral skin, fern-green gill fronds, aqua fin membranes, a cream belly. */
-const palette = { base: '#E98C7F', second: '#4E9A47', accent: '#56C6D2', extra: '#F6EAD0' };
+/** River-mud brown skin with moss spots, fern-green gill fronds, aqua fin membranes, a cream belly. */
+const palette = { base: '#8C6A4C', second: '#5DAA4C', accent: '#5CCAD4', extra: '#EFE2BE' };
 type XY = [number, number];
 type P = [number, number, number][];
 const R = (v: number) => Math.round(v);
@@ -103,6 +103,53 @@ const leg = (
   ),
 ];
 
+/**
+ * The river newt's dorsal crest: a scalloped aqua fin membrane standing along the back from the
+ * nape towards the tail, raised off the body tube on its upper side, with fin rays.
+ */
+function crest(body: P, from: number, to: number, h: number) {
+  const pt = (i: number) => body[Math.max(0, Math.min(body.length - 1, i))] ?? [0, 0, 0];
+  const top: XY[] = [];
+  const raised: XY[] = [];
+  for (let i = from; i <= to; i++) {
+    const [x, y, r] = pt(i);
+    const q = pt(i + 1);
+    const o = pt(i - 1);
+    const tx = q[0] - o[0];
+    const ty = q[1] - o[1];
+    const l = Math.hypot(tx, ty) || 1;
+    const nx = ty / l;
+    const ny = -tx / l;
+    top.push([x + nx * r * 0.55, y + ny * r * 0.55]);
+    const hh = h * Math.sin((Math.PI * (i - from + 0.5)) / (to - from + 1)) + h * 0.25;
+    raised.push([x + nx * (r + hh), y + ny * (r + hh)]);
+  }
+  const T = (i: number): XY => top[Math.min(top.length - 1, i)] ?? [0, 0];
+  let d = `M${R(T(0)[0])} ${R(T(0)[1])}`;
+  raised.forEach((p, i) => {
+    const m = T(i + 1);
+    const mid: XY = [(p[0] + m[0]) / 2, (p[1] + m[1]) / 2];
+    d += `Q${R(p[0] - 6)} ${R(p[1] - 2)} ${R(p[0])} ${R(p[1])}`;
+    if (i + 1 < raised.length)
+      d += `Q${R(mid[0] + 4)} ${R(mid[1])} ${R(m[0] * 0.6 + p[0] * 0.4)} ${R(m[1] * 0.6 + p[1] * 0.4)}`;
+  });
+  d += `L${R(T(top.length - 1)[0])} ${R(T(top.length - 1)[1])}Z`;
+  const rays = raised.map((p, i) =>
+    lw(`M${R(T(i)[0])} ${R(T(i)[1])}L${R(p[0] * 0.8 + T(i)[0] * 0.2)} ${R(p[1] * 0.8 + T(i)[1] * 0.2)}`, 0.5),
+  );
+  return [pa('accent', d), ...rays];
+}
+
+/** Moss-green spots along the flank, the river-bed camouflage of the line. */
+const spots = (body: P, idx: number[]) =>
+  idx.map((i) => {
+    const [x, y, r] = body[i] ?? [0, 0, 0];
+    return sub(
+      el('second', R(x + 4), R(y - r * 0.3), R(Math.max(7.5, r * 0.28)), R(Math.max(7, r * 0.22))),
+      0.4,
+    );
+  });
+
 interface Newt {
   id: string;
   cls: 's' | 'm' | 'l';
@@ -117,6 +164,9 @@ interface Newt {
   eye: number;
   k: number;
   hook: string;
+  /** Dorsal crest: first and last body point and height. */
+  crest: [number, number, number];
+  spots: number[];
   /** Belly depth on the body (default 0.18) and horizontal shift. */
   belly?: number;
   dx?: number;
@@ -142,6 +192,7 @@ function newt(c: Newt) {
         { surface: 'matte', role: 'hook' },
         ...c.fronds.flatMap(([x, y, a, l, w], i) => frond([x, y], a, l, w, c.k, i === c.fronds.length - 1)),
       ),
+      px('crest', 'body', 2, { surface: 'gel', role: 'feature' }, ...crest(c.body, ...c.crest)),
       pc('legsF', 'legFF', 1, ...far.flatMap(([h, k, a, t]) => leg(h, k, a, t))),
       px(
         'fin',
@@ -157,6 +208,7 @@ function newt(c: Newt) {
         3,
         { surface: 'glossy', belly: { fill: 'extra', depth: c.belly ?? 0.18 } },
         pa('base', tube(c.body)),
+        ...spots(c.body, c.spots),
       ),
       pc('legs', 'legFN', 4, ...near.flatMap(([h, k, a, t]) => leg(h, k, a, t))),
       px(
@@ -218,6 +270,8 @@ const gillsprig = newt({
   ],
   eye: 19.6,
   k: 0.92,
+  crest: [1, 4, 20],
+  spots: [2, 3, 4],
   hook: 'three pinnate fern-frond gills lying back from a wide head, one curled as a fiddlehead',
 });
 
@@ -255,6 +309,8 @@ const gillfern = newt({
   ],
   eye: 23,
   k: 0.8,
+  crest: [2, 5, 22],
+  spots: [3, 4, 5],
   dx: 34,
   belly: 0.08,
   hook: 'four longer fern-frond gills streaming back; walks high off the ground with the head raised and the finned tail curled up',
@@ -295,6 +351,8 @@ const gillgrove = newt({
   ],
   eye: 27,
   k: 0.72,
+  crest: [2, 5, 26],
+  spots: [3, 4, 5],
   belly: 0.04,
   dx: 36,
   hook: 'rears up on its hind legs and leafy tail in a threat display, five long fern-frond gills flared round the head like a crown',

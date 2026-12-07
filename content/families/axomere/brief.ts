@@ -29,11 +29,11 @@ export const brief: FamilyBrief = {
   typeLogic:
     'Psychic base: the gills sense thoughts, arranged as a symmetric crown, with violet thought-spots. Each branch is a metamorphosis to its nursery: a frozen cave (ice/terra: frost hexagon plates on stone-grey skin), a rough shallows where it wrestles currents (fighting: huge forearms and knuckle pads), a black swamp (dark/grass: moss-green dapples and a crest of dark hooked leaves along the spine), the sunlit lake surface (light/psychic: the gills spread into a radial sun-halo and it floats), a sunless cave pool (ghost: a pale olm whose tail frays into wisps, no hind feet), and the mud flats (terra: a spade snout and an ochre mud mound on its back).',
   palette: {
-    base: '#E58FB4',
-    second: '#FBE3EA',
-    accent: '#C2417E',
+    base: '#F5D7E5',
+    second: '#B9A2E4',
+    accent: '#B42D6E',
     extra:
-      'branch: #8D5CC0 (psychic spots); each branch shifts base within ±20° and carries its type in second/extra',
+      'branch: #7E4FB8 (psychic spots); each branch shifts base within ±20° and carries its type in second/extra',
   },
   typeCueSlot: 'accent',
   shapeCues: {
