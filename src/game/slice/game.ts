@@ -71,6 +71,8 @@ import {
 import { buildNpcTeam } from '../../engine/trainers';
 import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
+import { hallDef, hallParty } from '../campaign/halls';
+import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
@@ -180,7 +182,7 @@ export class SliceGame {
     readonly system: SaveSystem,
     o: SliceGameOptions = {},
   ) {
-    this.db = o.db ?? sliceDb(SLICE_TRAINERS);
+    this.db = o.db ?? sliceDb([...SLICE_TRAINERS, ...allRegionTrainers()]);
     this.data = battleDataFrom(this.db);
     this.now = o.now ?? (() => 0);
     this.world = system.handle(save, WORLD_SLICE);
@@ -345,8 +347,19 @@ export class SliceGame {
     return out;
   }
 
-  private roster(): BattleKindrel[] {
-    return this.party().map((k) => toBattleKindrel(k, this.db));
+  private roster(request?: BattleRequest): BattleKindrel[] {
+    return this.battleParty(request).map((k) => toBattleKindrel(k, this.db));
+  }
+
+  /**
+   * The Kindrels that battle: the party, or for a hall battle the hall party (track I6: only
+   * Kindrels caught in the hall's region, `../campaign/halls`).
+   */
+  battleParty(request?: BattleRequest): Kindrel[] {
+    const id = request?.trainerIds?.[0];
+    const hall = request?.kind === 'hall' && id ? hallOfTrainer(id) : undefined;
+    const def = hall ? hallDef(hall.id) : undefined;
+    return def ? hallParty(def, this.party()) : this.party();
   }
 
   trainer(id: TrainerId | string): TrainerDef {
@@ -384,13 +397,18 @@ export class SliceGame {
 
   /** Sets up the battle a world request asks for. */
   prepare(request: BattleRequest): PreparedBattle {
-    if (this.party().every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');
+    if (this.battleParty(request).every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');
     let foe: () => BattleAgent = () =>
       createAiAgent('wild', { tier: 0, data: this.data, forms: this.db.forms });
     let trainerName = '';
     const setup = buildBattleSetup(request, {
       seed: this.nextBattleSeed(),
-      player: { trainerId: PLAYER_ID, roster: this.roster(), callIds: [...PLAYER_CALLS], items: this.bag() },
+      player: {
+        trainerId: PLAYER_ID,
+        roster: this.roster(request),
+        callIds: [...PLAYER_CALLS],
+        items: this.bag(),
+      },
       trainerSide: (id) => {
         const t = this.trainerSide(id);
         foe = t.agent;

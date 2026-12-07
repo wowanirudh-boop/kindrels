@@ -6,17 +6,14 @@
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
-import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
-import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
-import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
 import type { AreaId, ItemId } from '../../contracts/ids';
 import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
-import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
+import { capabilitiesFrom } from '../../engine/world/traversal';
 import { BattleView } from '../battle/view';
+import { campaignWorldInputs, registerCampaign } from '../campaign/play';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
@@ -104,12 +101,13 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
-  const cache = new AreaCache(withSlicePlacements(contentAreaSources()));
+  const campaign = campaignWorldInputs();
+  const cache = new AreaCache(withSlicePlacements(campaign.areaSources(contentAreaSources())));
   const pos = g.world.get().position;
   const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
   if (!cache.get(start.areaId)) Object.assign(start, { areaId: 'campus', x: 17, y: 16, facing: 'up' });
   const inventory = inventoryOf(g);
-  const travelItems = TIDEWATER_REGION.travelItems;
+  const travelItems = campaign.travelItems;
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
   let systems: WorldSystems | null = null;
   let hud: SliceHud | null = null;
@@ -205,10 +203,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         rng: createRng(g.save.seed),
         seed: g.save.seed,
         clock: { minuteOfDay: () => 12 * 60, day: () => g.world.get().gameDay, alwaysDay: () => false },
-        habitats: TIDEWATER_HABITATS,
+        habitats: campaign.habitats,
         triggers: [
-          ...HUB_TRIGGERS,
-          ...TIDEWATER_TRIGGERS,
+          ...campaign.hubTriggers(HUB_TRIGGERS),
+          ...campaign.triggers,
           ...SLICE_TRIGGERS,
           // Tidewater's story scenes at their hooks (track T22); the arrival offers the partner (I5).
           ...sliceStoryTriggers(),
@@ -216,11 +214,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
-        digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
+        digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
         save,
       });
       // Clues and regard go to the story slice; rival slots stay inert (./story).
       registerSliceStory(s.scripts, g);
+      // Halls, the championship and the travel desk (track I6, ../campaign).
+      registerCampaign({ game: g, systems: s, host, ui });
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         await host.wait(300);
