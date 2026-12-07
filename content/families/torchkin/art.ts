@@ -276,8 +276,7 @@ const torchlope = form({
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
-      el('base', -16, -150, 80, 42, -6),
-      ...coat(-14, -150, 72, 38, 1.4),
+      el('base', -16, -148, 82, 48, -6),...coat(-14, -150, 72, 38, 1.4),
       sub(tuft('second', [46, -160], [62, -104], 4, 46), 0.45),
     ),
     pc(
