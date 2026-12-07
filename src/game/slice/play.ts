@@ -13,7 +13,7 @@ import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { BattleView } from '../battle/view';
-import { campaignWorldInputs, registerCampaign } from '../campaign/play';
+import { campaignAreaEntered, campaignWake, campaignWorldInputs, registerCampaign } from '../campaign/play';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
@@ -30,7 +30,7 @@ import {
   registerSliceStory,
   sliceStoryTriggers,
 } from './story';
-import { HEAL_COMMAND, healerFor, SLICE_TRIGGERS, withSlicePlacements } from './world';
+import { HEAL_COMMAND, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
 
@@ -101,7 +101,7 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
-  const campaign = campaignWorldInputs();
+  const campaign = campaignWorldInputs(g.db);
   const cache = new AreaCache(withSlicePlacements(campaign.areaSources(contentAreaSources())));
   const pos = g.world.get().position;
   const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
@@ -167,9 +167,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     const ui = uiRef;
     for (const line of after.lines) await ui?.say(undefined, [line]);
     if (after.end === 'lost') {
-      const healer = healerFor(g.world.get().respawn);
+      const wake = campaignWake(g.world.get().respawn, (id) => cache.get(id)?.spawn);
       await host.fade('out', 200);
-      host.place(healer.areaId, healer.wake.x, healer.wake.y, healer.wake.facing);
+      host.place(wake.areaId, wake.x, wake.y, wake.facing);
       await host.fade('in', 200);
     }
     systems?.requestSave();
@@ -239,6 +239,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onStepEnd: (e) => s.onStepEnd(e),
         onAreaChange: (e) => {
           s.onAreaChange(e);
+          campaignAreaEntered(g, e.to);
           playChapter0(s, e.to);
           s.requestSave();
         },

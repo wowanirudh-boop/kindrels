@@ -229,12 +229,23 @@ export function regionPack(id: RegionId | string): RegionPack | undefined {
   return regionPacks().get(id as RegionId);
 }
 
-/** Every region's habitats. */
-export function allHabitats(): HabitatDef[] {
-  return uniqueById(
+/**
+ * Every region's habitats. With `forms`, only catalog forms spawn (track I6 goal 5): slots naming
+ * a form the database lacks (a region still on stand-in forms) are dropped, and a habitat left
+ * empty is dropped with them.
+ */
+export function allHabitats(forms?: Pick<ContentDb['forms'], 'has'>): HabitatDef[] {
+  const all = uniqueById(
     [...regionPacks().values()].flatMap((p) => p.habitats),
     (h) => h.id as HabitatId as string,
   );
+  if (!forms) return all;
+  return all
+    .map((h) => {
+      const slots = h.slots.filter((s) => forms.has(s.formId));
+      return slots.length === h.slots.length ? h : { ...h, slots };
+    })
+    .filter((h) => h.slots.length > 0);
 }
 
 /** Every region's trainers (region data; the slice's stand-ins are added by the caller). */

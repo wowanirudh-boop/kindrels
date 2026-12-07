@@ -8,22 +8,25 @@
  * - `registerCampaign(...)`: the script commands for halls, the travel desk and the
  *   championship.
  */
-import type { RegionId } from '../../contracts/ids';
+import type { ContentDb } from '../../contracts/content';
+import type { AreaId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef } from '../../contracts/world';
 import type { TriggerDef } from '../../engine/script';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
+import { healerFor, SLICE_HEALERS } from '../slice/world';
 import type { WorldUi } from '../world/systems/ui';
 import type { WorldHost, WorldSystems } from '../world/systems/WorldSystems';
 import { championshipTriggers, registerChampionship } from './championship';
 import { deskTriggers, registerDesk } from './desk';
 import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
-import { allHabitats, regionPack } from './regions';
+import { allHabitats, regionPack, regionPacks } from './regions';
 import { campaignTrainerTriggers, HALL_COMMAND, speakerOf } from './trainers';
 import { allRegionTriggers, allTravelItems, digTableOf, withCampaignPlacements } from './world';
 
 /** A trigger from any source; the script engine takes them as they are. */
 type AnyTrigger = { id: string };
+type Facing = 'up' | 'down' | 'left' | 'right';
 
 export interface CampaignWorldInputs {
   habitats: readonly HabitatDef[];
@@ -36,9 +39,10 @@ export interface CampaignWorldInputs {
   digTable(regionId: RegionId | string | undefined): DigTable;
 }
 
-export function campaignWorldInputs(): CampaignWorldInputs {
+/** The world inputs; `db` filters the wild tables to catalog forms. */
+export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorldInputs {
   return {
-    habitats: allHabitats(),
+    habitats: allHabitats(db?.forms),
     travelItems: allTravelItems(),
     triggers: [
       ...allRegionTriggers(),
@@ -102,6 +106,30 @@ export function registerHallCommand(d: CampaignDeps): void {
     }
     s.requestSave();
   });
+}
+
+/** Where a beaten player wakes: beside the respawn area's healer, else at its spawn. */
+export function campaignWake(
+  respawn: string,
+  spawnOf: (areaId: string) => { x: number; y: number; facing: Facing } | undefined,
+): { areaId: AreaId; x: number; y: number; facing: Facing } {
+  const healer = SLICE_HEALERS.find((h) => h.areaId === respawn);
+  if (healer) return { areaId: healer.areaId, ...healer.wake };
+  const spawn = spawnOf(respawn);
+  if (spawn) return { areaId: respawn as AreaId, ...spawn };
+  const medic = healerFor(undefined);
+  return { areaId: medic.areaId, ...medic.wake };
+}
+
+/**
+ * On entering an area: a region's hub town becomes the respawn point (regions have no healers
+ * placed yet; the slice's Stiltmoor healer keeps Tidewater's).
+ */
+export function campaignAreaEntered(g: SliceGame, areaId: string): void {
+  if (SLICE_HEALERS.some((h) => h.areaId === areaId)) return; // its healer sets the respawn
+  const w = g.world.get();
+  const isHub = [...regionPacks().values()].some((p) => p.def.hubArea === areaId);
+  if (isHub && w.respawn !== areaId) g.world.set({ ...w, respawn: areaId as AreaId });
 }
 
 /** Registers every campaign command on a fresh world systems instance. */
