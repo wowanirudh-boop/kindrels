@@ -264,21 +264,38 @@ test.describe('doubles turn by one input', () => {
       (window as unknown as { __pad: typeof pad }).__pad = pad;
       navigator.getGamepads = () => [pad] as unknown as (Gamepad | null)[];
     });
+    // Hold until the page reacts (focus or mode changes), but release well before the
+    // focus manager's auto-repeat delay (380 ms) so one press never moves twice on a slow runner.
     const padPress = async (button: number) => {
-      await page.evaluate((b) => {
-        const w = window as unknown as { __pad: { buttons: { pressed: boolean; value: number }[] } };
-        const btn = w.__pad.buttons[b] as { pressed: boolean; value: number };
-        btn.pressed = true;
-        btn.value = 1;
-      }, button);
-      await frames(page, 6);
-      await page.evaluate((b) => {
-        const w = window as unknown as { __pad: { buttons: { pressed: boolean; value: number }[] } };
-        const btn = w.__pad.buttons[b] as { pressed: boolean; value: number };
-        btn.pressed = false;
-        btn.value = 0;
-      }, button);
-      await frames(page, 6);
+      await page.evaluate(
+        (b) =>
+          new Promise<void>((resolve) => {
+            const w = window as unknown as { __pad: { buttons: { pressed: boolean; value: number }[] } };
+            const btn = w.__pad.buttons[b] as { pressed: boolean; value: number };
+            const snap = () =>
+              `${(document.activeElement as HTMLElement | null)?.dataset.opt ?? ''}|${
+                document.querySelector('.kb-commands')?.getAttribute('data-mode') ?? ''
+              }|${document.querySelector('.kb-ticker__text')?.textContent ?? ''}`;
+            const before = snap();
+            const t0 = performance.now();
+            let n = 0;
+            btn.pressed = true;
+            btn.value = 1;
+            const tick = () => {
+              n++;
+              if ((n >= 2 && snap() !== before) || performance.now() - t0 > 250) {
+                btn.pressed = false;
+                btn.value = 0;
+                resolve();
+                return;
+              }
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }),
+        button,
+      );
+      await frames(page, 3);
     };
     const d: Driver = {
       press: (dir) => padPress(PAD[dir]),
