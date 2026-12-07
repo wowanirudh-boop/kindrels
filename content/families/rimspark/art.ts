@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, form, ln, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, el, form, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'rimspark';
 /** Slate-blue stone, charcoal magnetite, yellow spark, pale underside. */
@@ -82,7 +82,7 @@ function blockClaw(cx: number, cy: number, s: number, ang: number, filings = 3) 
 }
 
 /** A crab walking leg: a thick upper segment, a seam at each joint and a pointed dactyl. */
-const leg = (fill: 'base' | 'second', [a, b, c, d]: XY[], r: number) => [
+const leg = (fill: 'base' | 'second', [a, b, c, d]: [XY, XY, XY, XY], r: number) => [
   ca(fill, a[0], a[1], b[0], b[1], r, r * 0.9),
   sub(ca(fill, b[0], b[1], c[0], c[1], r * 0.9, r * 0.75), 0.45),
   sub(ca(fill, c[0], c[1], d[0], d[1], r * 0.72, 7), 0.45),
@@ -165,8 +165,11 @@ const rimspark = form({
       sub(po('base', -56, -86, -14, -108, 22, -94, -16, -76), 0.5),
       lw('M64 -108L88 -84', 0.7),
       lw('M26 -96L60 -78', 0.6),
-      ln('M50 -58Q62 -50 74 -58'),
-      lw('M58 -56L56 -48', 0.6),
+      sub(el('extra', 66, -58, 16, 10, -10), 0.45),
+      lw('M58 -62L60 -50', 0.6),
+      lw('M70 -64L72 -52', 0.6),
+      sub(po('base', -60, -120, -50, -146, -34, -128), 0.45),
+      sub(po('base', -20, -136, -4, -160, 12, -138), 0.45),
     ),
     px(
       'legs',
@@ -228,7 +231,7 @@ const rimspark = form({
       [20, -164],
       [52, -162],
     ],
-    size: 24,
+    size: 29,
     iris: 'accent',
   },
   head: [38, -140],

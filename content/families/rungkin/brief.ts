@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   plan: 'climber',
   motion: 'gentle sway; pounce attack (Rungwarden slams a long arm down)',
   typeLogic: 'Normal: a plain, friendly animal; its strength is reach and grip, not any element.',
-  palette: { base: '#B8B4C4', second: '#F2ECE0', accent: '#4C4658' },
+  palette: { base: '#B8B4C4', second: '#4E4560', accent: '#F2ECE0' },
   typeCueSlot: 'base',
   shapeCues: { normal: 'plain round head and body, soft fur wedges, warm grey neutrals' },
   hook: 'a long prehensile tail twisted like braided cable that curls into a hook',

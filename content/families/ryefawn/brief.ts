@@ -25,10 +25,16 @@ export const brief: FamilyBrief = {
   palette: { base: '#8DBF5A', second: '#F2E8C4', accent: '#D9A53A', extra: '#4E6B33' },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'a mane of golden grain ears and leaf blades along the neck, leaf-shaped ears, leaf-tufted horn nubs',
+    grass:
+      'a mane of golden grain ears and leaf blades along the neck, leaf-shaped ears, leaf-tufted horn nubs',
   },
   hook: 'a mane of golden grain ears running down the back of the neck',
-  anchors: ['leaf-green coat with darker dapples', 'cream muzzle, belly and inner ears', 'big leaf-shaped ears', 'dark green hooves'],
+  anchors: [
+    'leaf-green coat with darker dapples',
+    'cream muzzle, belly and inner ears',
+    'big leaf-shaped ears',
+    'dark green hooves',
+  ],
   eyes: 'oval and gentle, set high at the front of a narrow head, under the ears',
   stages: [
     {
@@ -38,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass'],
-      change: 'base: a leggy fawn standing alert, big leaf ears, three grain ears sprouting along a short neck',
+      change:
+        'base: a leggy fawn standing alert, big leaf ears, three grain ears sprouting along a short neck',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {

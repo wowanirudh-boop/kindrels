@@ -62,22 +62,10 @@ function soil(l: XY, r: XY, h: number, lumps: number, roots: [number, number, nu
   const s0 = at(0.18);
   const s1 = at(0.82);
   out.push(lw(`M${s0[0].toFixed(1)} ${(s0[1] + h * 0.3).toFixed(1)}Q${at(0.5)[0].toFixed(1)} ${(at(0.5)[1] + h * 0.2).toFixed(1)} ${s1[0].toFixed(1)} ${(s1[1] + h * 0.3).toFixed(1)}`, 0.7));
-  for (const [x, y, len] of roots)
-    out.push(
-      sub(
-        pa(
-          'second',
-          tube([
-            [x, y, 7],
-            [x - 6, y + len * 0.45, 6.5],
-            [x + 4, y + len * 0.8, 6.5],
-            [x - 2, y + len, 6.5],
-          ]),
-        ),
-        0.45,
-      ),
-    );
-  for (const [x, y] of fringe) out.push(sub(tuft('second', [x, y], [x - 2, y + 32], 3, 22), 0.45));
+  const strand = (x: number, y: number, len: number, sway: number) =>
+    sub(lf('second', x, y - 6, x + sway, y + len, 14, sway * 0.9), 0.45);
+  roots.forEach(([x, y, len], i) => out.push(strand(x, y, len + 10, i % 2 ? 10 : -10)));
+  for (const [x, y] of fringe) out.push(strand(x, y, 30, 6));
   return out;
 }
 

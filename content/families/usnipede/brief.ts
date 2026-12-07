@@ -6,10 +6,10 @@ export const brief: FamilyBrief = {
   familyId: familyId('usnipede'),
   version: 1,
   concept:
-    'A sage-green millipede of damp island undersides whose back plates grow leaf-edged keels and trail beards of hanging lichen; grown, small flowering shrubs root on its plates.',
+    'A sage-green millipede of damp island undersides whose plates grow leaf-edged keels and bushy tufts of beard lichen, with a long lichen beard under its jaws; grown, small flowering shrubs root on its plates.',
   inspiration: [
     'flat-backed millipedes with keeled tergites, many paired legs and elbowed antennae',
-    'old-man\'s-beard lichen hanging from branches, and moss gardens on stones',
+    "old-man's-beard lichen hanging from branches, and moss gardens on stones",
   ],
   catalog: {
     kind: 'shared',
@@ -21,15 +21,20 @@ export const brief: FamilyBrief = {
   plan: 'myriapod',
   motion: 'a rippling slither; strikes by rearing and dropping its front segments',
   typeLogic:
-    'Bug: a segmented millipede with plates, many jointed legs, antennae and mandibles. Grass: lichen beards hang from its keels, the keels are leaf-shaped, and the grown form carries shrubs rooted on its back.',
-  palette: { base: '#9DB58A', second: '#4D5D43', accent: '#E4ECD0', extra: '#A8643F' },
+    'Bug: a segmented millipede with plates, many jointed legs, antennae and mandibles. Grass: beard lichen grows in tufts on its plates and hangs as a beard under its jaws, the keels are leaf-shaped, and the grown form carries shrubs rooted on its back.',
+  palette: { base: '#9DB58A', second: '#4D5D43', accent: '#DCE6C4', extra: '#A8643F' },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'pale lichen beards hanging from leaf-edged keels; flowering shrubs rooted on the plates (final)',
+    grass:
+      'pale bushy lichen tufts on the plates, a hanging lichen beard, leaf-edged keels; flowering shrubs rooted on the plates (final)',
     bug: 'overlapping domed segment plates, many paired jointed legs, elbowed antennae and small mandibles',
   },
-  hook: 'pale beards of hanging lichen draped from its segment plates',
-  anchors: ['sage-green domed plates with dark olive seams', 'dark olive legs and underside', 'elbowed antennae'],
+  hook: 'pale beard lichen: bushy tufts on its plates and a long beard hanging under its jaws',
+  anchors: [
+    'sage-green domed plates with dark olive seams',
+    'dark olive legs and underside',
+    'elbowed antennae',
+  ],
   eyes: 'bead eyes, big and glossy, at the front of a rounded head',
   stages: [
     {
@@ -39,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'bug'],
-      change: 'base: a low millipede crawling flat, the head lifted, lichen beards hanging from its keels',
+      change:
+        'base: a low millipede crawling on a comb of legs, the head lifted, lichen tufts on its back and a lichen beard',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -59,7 +65,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple centipede with venom claws; a wheel-rolling armoured bug; a caterpillar with a leaf hat.',
     'Never a plain tube: every stage shows separate plates, keels and paired legs.',
   ],
-  nameNotes: 'Usnea (beard lichen) + -pede; usni- + grove (it carries a small grove). Shared morpheme "usni".',
+  nameNotes:
+    'Usnea (beard lichen) + -pede; usni- + grove (it carries a small grove). Shared morpheme "usni".',
   alternates: ['Usnicrawl', 'Usnibloom'],
   lore: 'Gardeners on the islands welcome Usnigroves: wherever one sleeps for a season, a hedge grows.',
 };
