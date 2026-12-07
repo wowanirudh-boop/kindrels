@@ -71,7 +71,12 @@ function foot(pts: T[], toe: number): Prim[] {
 }
 
 /** The vase-shaped brass lorica, optional rim spines and engraved plate seams. */
-function lorica(F: Frame, spines: boolean, plates: number): Prim[] {
+function lorica(F0: Frame, spines: boolean, plates: number, cup = 1): Prim[] {
+  const F = {
+    ...F0,
+    W: (u: number, v: number) => F0.W(u, v * cup),
+    S: (u: number, v: number) => F0.S(u, v * cup),
+  };
   const S = F.S;
   const out: Prim[] = [
     pa(
@@ -118,10 +123,14 @@ interface Spec {
   head: [number, number];
   spines?: boolean;
   plates: number;
+  /** Lorica height as a share of the full cup (the head and wheels sit lower to match). */
+  cup?: number;
 }
 
 function rotifer(p: Spec): { pieces: ArtPiece[]; F: Frame } {
-  const F = frame(p.o, p.lean, p.s);
+  const L = frame(p.o, p.lean, p.s);
+  const cup = p.cup ?? 1;
+  const F = frame(L.W(0, 94 * (1 - cup)), p.lean, p.s);
   const wheels = p.wheels.map((w, i) =>
     px(
       i === 0 && p.wheels.length > 1 ? 'wheelF' : i === 0 ? 'wheel' : 'wheelN',
@@ -134,15 +143,22 @@ function rotifer(p: Spec): { pieces: ArtPiece[]; F: Frame } {
   const pieces: ArtPiece[] = [
     px('foot', 'body', 2, { surface: 'gel' }, ...foot(p.feet, p.toe)),
     px('head', 'head', 3, { surface: 'gel', role: 'feature' }, ...head(F, p.head[0], p.head[1])),
-    px('lorica', 'body', 4, { surface: 'metal' }, ...lorica(F, p.spines === true, p.plates)),
+    px('lorica', 'body', 4, { surface: 'metal' }, ...lorica(L, p.spines === true, p.plates, cup)),
     ...wheels,
   ];
   return { pieces, F };
 }
 
-const eyesAt = (F: Frame, size: number) => ({
+const eyesAt = (
+  F: Frame,
+  size: number,
+  at: [XY, XY] = [
+    [14, -128],
+    [42, -130],
+  ],
+) => ({
   style: 'gentle' as const,
-  at: [F.W(14, -128), F.W(42, -130)] as XY[],
+  at: [F.W(...at[0]), F.W(...at[1])] as XY[],
   size,
   iris: 'accent' as const,
 });
@@ -158,9 +174,10 @@ const b1 = rotifer({
     [0, -62, 20],
   ],
   toe: 34,
-  wheels: [{ at: [-4, -178], r: 38, n: 10, h: 12 }],
-  head: [60, 46],
+  wheels: [{ at: [-6, -186], r: 38, n: 10, h: 12 }],
+  head: [72, 58],
   plates: 1,
+  cup: 0.62,
 });
 const cogwhorl = form({
   id: 'cogwhorl',
@@ -170,7 +187,10 @@ const cogwhorl = form({
   cls: 'xs',
   palette,
   pieces: b1.pieces,
-  eyes: eyesAt(b1.F, 40),
+  eyes: eyesAt(b1.F, 52, [
+    [8, -130],
+    [48, -132],
+  ]),
   head: b1.F.W(4, -124),
   mouth: b1.F.W(40, -94),
   center: b1.F.W(0, -50),
