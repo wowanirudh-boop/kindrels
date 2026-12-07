@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim, SizeClass } from '../../../src/contracts/art';
-import { ci, el, form, lf, ln, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lf, ln, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'sheenink';
 /** Rose-magenta skin, a pale pink skirt and underside, violet chromatophore rings, an iridescent cyan core. */
@@ -47,7 +47,7 @@ interface Cuttle {
   /** Head centre and radius. */
   h: XY;
   hr: number;
-  /** The arm cone: its reach past the head and its droop (degrees, positive down). */
+  /** The arm fan: arm length and the fan's middle direction (degrees, positive down). */
   reach: number;
   droop: number;
   /** Ring sets on the mantle: [x, y, radius, bands]. */
@@ -61,36 +61,50 @@ interface Cuttle {
   dy?: number;
 }
 
-/** The arms held together in a cone ahead of the head, their tips just parted, with seams between. */
-function armCone(o: Cuttle): Prim[] {
+/**
+ * Short arms fanning forward and down from under the head: each a tapering tube that curls a
+ * little at its tip; near arms show a pale sucker underside.
+ */
+function armFan(o: Cuttle, near: boolean): Prim[] {
   const [hx, hy] = o.h;
-  const T: XY = [hx + o.hr * 0.5, hy - o.hr * 0.62];
-  const B: XY = [hx + o.hr * 0.36, hy + o.hr * 0.8];
-  const a = (o.droop * Math.PI) / 180;
-  const d: XY = [Math.cos(a), Math.sin(a)];
-  const n: XY = [-d[1], d[0]];
-  const M: XY = [(T[0] + B[0]) / 2, (T[1] + B[1]) / 2];
-  const at = (u: number, v: number): string =>
-    `${r(M[0] + d[0] * u + n[0] * v)} ${r(M[1] + d[1] * u + n[1] * v)}`;
-  const R = o.reach;
-  const w = o.hr * 0.7;
-  const path =
-    `M${r(T[0])} ${r(T[1])}` +
-    `Q${at(R * 0.5, -w * 0.9)} ${at(R, -w * 0.34)}` +
-    `L${at(R * 0.8, -w * 0.12)}L${at(R * 1.06, w * 0.06)}` +
-    `L${at(R * 0.82, w * 0.24)}L${at(R * 0.92, w * 0.5)}` +
-    `Q${at(R * 0.45, w * 1.05)} ${r(B[0])} ${r(B[1])}Z`;
+  const root: XY = [hx + o.hr * 0.42, hy + o.hr * 0.42];
+  const out: Prim[] = [];
+  const n = 6;
+  const tip = 6.4;
+  for (let i = 0; i < n; i++) {
+    if ((i % 2 === 0) !== near) continue;
+    const t = i / (n - 1);
+    const ang = ((o.droop - 40 + 80 * t) * Math.PI) / 180;
+    const L = o.reach * (0.86 + 0.24 * Math.sin(Math.PI * t));
+    const d: XY = [Math.cos(ang), Math.sin(ang)];
+    const nrm: XY = [-d[1], d[0]];
+    const at = (u: number, v: number): [number, number] => [
+      root[0] + d[0] * L * u + nrm[0] * v,
+      root[1] + d[1] * L * u + nrm[1] * v,
+    ];
+    const curl = -L * 0.12;
+    const pts: [number, number, number][] = [
+      [...at(0, 0), 12],
+      [...at(0.45, 0), 10],
+      [...at(0.82, curl * 0.3), 7.5],
+      [...at(1, curl), tip],
+    ];
+    out.push(pa('base', tube(pts)));
+    if (near) {
+      const [ax, ay] = at(0.32, 5);
+      const [bx, by] = at(0.9, curl * 0.5 + 4);
+      out.push(sub(lf('second', r(ax), r(ay), r(bx), r(by), 12, 0), 0.35));
+    }
+  }
+  return out;
+}
+
+/** Chromatophore bands: oval bands following the mantle, inside it (clipped marks). */
+function bands(o: Cuttle): Prim[] {
+  const [cx, cy] = o.m;
   return [
-    pa('base', path),
-    lw(`M${at(R * 0.2, -w * 0.2)}Q${at(R * 0.55, -w * 0.18)} ${at(R * 0.8, -w * 0.12)}`, 0.6),
-    lw(`M${at(R * 0.2, w * 0.3)}Q${at(R * 0.55, w * 0.3)} ${at(R * 0.82, w * 0.24)}`, 0.6),
-    sub(
-      pa(
-        'second',
-        `M${at(R * 0.15, w * 0.62)}Q${at(R * 0.5, w * 0.7)} ${at(R * 0.88, w * 0.46)}L${at(R * 0.5, w * 0.42)}Z`,
-      ),
-      0.35,
-    ),
+    mk(el('accent', r(cx), r(cy), r(o.rx * 0.88), r(o.ry * 0.8), o.rot)),
+    mk(el('base', r(cx), r(cy), r(o.rx * 0.74), r(o.ry * 0.64), o.rot)),
   ];
 }
 
@@ -144,8 +158,9 @@ function cuttle(o: Cuttle, hook: string) {
       'body',
       3,
       { ...skin, role: 'hook', belly: { fill: 'second', depth: 0.22 } },
-      skirt(o.m[0] + o.rx * 0.04, o.m[1], o.rx * 0.9, o.ry, o.rot, o.waves, 22),
+      skirt(o.m[0] + o.rx * 0.02, o.m[1] + o.ry * 0.14, o.rx * 0.96, o.ry * 0.94, o.rot, o.waves, 20),
       el('base', r(o.m[0]), r(o.m[1]), r(o.rx), r(o.ry), o.rot),
+      ...bands(o),
       ...o.rings.filter((q) => q[2] > 0).flatMap(([x, y, rad, b]) => bullseye(x, y, rad, b)),
     ),
   );
@@ -161,8 +176,9 @@ function cuttle(o: Cuttle, hook: string) {
       ),
     ),
   );
-  // The arm cone, held ahead of the head.
-  pieces.push(px('arms', 'armN', 5, skin, ...armCone(o)));
+  // Short arms fanning from under the head: far ones behind the head, near ones in front.
+  pieces.push(px('armsF', 'armF', 3.5, skin, ...armFan(o, false)));
+  pieces.push(px('arms', 'armN', 5, skin, ...armFan(o, true)));
   return form({
     id: o.id,
     family,
@@ -172,7 +188,7 @@ function cuttle(o: Cuttle, hook: string) {
     palette,
     pieces,
     eyes: {
-      style: 'wide',
+      style: 'slit',
       at: [
         [r(hx - o.hr * 0.12), r(hy - o.hr * 0.3)],
         [r(hx + o.hr * 0.5), r(hy - o.hr * 0.38)],
@@ -197,63 +213,63 @@ const sheenink = cuttle(
   {
     id: 'sheenink',
     cls: 'xs',
-    m: [-34, -96],
-    rx: 62,
-    ry: 58,
+    m: [-36, -100],
+    rx: 68,
+    ry: 56,
     rot: -6,
-    h: [42, -86],
-    hr: 36,
-    reach: 62,
-    droop: 32,
-    rings: [[-38, -100, 34, 3]],
+    h: [40, -94],
+    hr: 34,
+    reach: 68,
+    droop: 52,
+    rings: [[-38, -100, 22, 2]],
     waves: 6,
-    eye: 32,
+    eye: 30,
     k: 1,
-    dy: 10,
+    dy: 6,
   },
-  'a little rose cuttlefish with one pulsing ring of violet chromatophores on its mantle',
+  'a little rose cuttlefish whose mantle pulses with oval chromatophore bands around one hypnotic ring',
 );
 
 const swirlink = cuttle(
   {
     id: 'swirlink',
     cls: 's',
-    m: [-30, -104],
-    rx: 68,
-    ry: 55,
-    rot: -22,
-    h: [42, -138],
-    hr: 34,
+    m: [-34, -104],
+    rx: 64,
+    ry: 60,
+    rot: -24,
+    h: [44, -130],
+    hr: 32,
     reach: 70,
-    droop: 34,
+    droop: 58,
     rings: [
-      [-22, -110, 30, 3],
-      [-76, -86, 18, 2],
+      [-34, -104, 22, 2],
+      [-78, -85, 11, 1],
     ],
     waves: 8,
-    eye: 28,
+    eye: 26,
     k: 1,
-    dy: 30,
+    dy: 20,
   },
-  'longer and rising, with a second ring set pulsing along the mantle',
+  'longer and rising, with a second ring pulsing near the tail of its banded mantle',
 );
 
 const sigilink = cuttle(
   {
     id: 'sigilink',
     cls: 'm',
-    m: [-52, -116],
-    rx: 58,
-    ry: 62,
-    rot: -12,
-    h: [26, -128],
-    hr: 36,
-    reach: 56,
-    droop: 2,
+    m: [-50, -112],
+    rx: 70,
+    ry: 58,
+    rot: -10,
+    h: [34, -124],
+    hr: 34,
+    reach: 68,
+    droop: 52,
     rings: [
-      [-54, -117, 30, 3],
-      [-94, -107, 13, 2],
-      [-15, -125, 12, 2],
+      [-50, -112, 22, 2],
+      [-100, -103, 11, 1],
+      [-2, -121, 11, 1],
     ],
     tentacles: [
       [
@@ -264,15 +280,15 @@ const sigilink = cuttle(
       ],
       [
         [46, -98, 6],
-        [60, -62, 5.5],
-        [82, -34, 5.5],
-        [106, -34, 5.5],
-        [118, -54, 5.5],
+        [58, -56, 5.5],
+        [80, -22, 5.5],
+        [104, -16, 5.5],
+        [118, -34, 5.5],
       ],
     ],
     waves: 10,
     eye: 26,
-    k: 0.9,
+    k: 0.86,
     dy: 2,
   },
   'two long clubbed hunting tentacles and a ring-sigil of three hypnotic eye-rings on the mantle',

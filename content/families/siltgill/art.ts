@@ -2,8 +2,8 @@ import type { ArtPiece, FormArtModule, SizeClass } from '../../../src/contracts/
 import { el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'siltgill';
-/** Canal teal hide, a cream belly, bronze scutes; pale gold barbels. */
-const palette = { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A', extra: '#E8C77E' };
+/** Canal teal hide, a cream belly, bronze scutes. */
+const palette = { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A' };
 const hide = { surface: 'glossy' } as const;
 
 const r = (v: number) => Math.round(v);
@@ -185,12 +185,12 @@ function sturgeon(o: Sturgeon, hook: string) {
   }
   const flank = (side: number, n: number, s0: number) => {
     for (let i = 0; i < n; i++) {
-      const t = 0.1 + (0.76 * i) / Math.max(1, n - 1);
+      const t = 0.08 + (0.8 * i) / Math.max(1, n - 1);
       const [x, y] = along(pts, t, side);
       sc.push(flankScute(x, y, s0 * (0.75 + 0.35 * Math.sin(Math.PI * t))));
     }
   };
-  if (o.lateral) flank(-0.12, o.plates ? o.dorsal + 1 : o.dorsal, o.ss * (o.plates ? 0.5 : 0.4));
+  if (o.lateral) flank(-0.12, o.plates ? o.dorsal + 1 : o.dorsal, o.ss * (o.plates ? 0.44 : 0.36));
 
   pieces.push(px('scutes', 'body', 6, { surface: 'metal', role: 'hook' }, ...sc));
   return form({
@@ -273,8 +273,8 @@ const sterngill = sturgeon(
     arch: 12,
     snout: 80,
     prof: [0.2, 0.42, 0.66, 0.86, 0.98, 1, 0.98, 0.9],
-    dorsal: 7,
-    ss: 18,
+    dorsal: 6,
+    ss: 17,
     lateral: true,
     plates: true,
     eye: 21,

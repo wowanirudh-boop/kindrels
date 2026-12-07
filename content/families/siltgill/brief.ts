@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('siltgill'),
   version: 1,
   concept:
-    "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant with a plated head and broad flank plates like a barge hull.",
+    "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant armoured with rows of broad bony plates like a barge hull.",
   inspiration: [
     'sturgeons: rows of bony scutes, a shovel snout with barbels and a shark-like upper tail lobe',
     'riveted iron canal walls, lock gates and barge hulls',
@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   motion: 'slow swim in place with the long tail lobe sweeping; lunge attack',
   typeLogic:
     'Water: a bottom-feeding canal fish, all fins and long curves, in canal teal with a cream belly. The bronze scutes are its natural armour, not metal.',
-  palette: { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A', extra: '#E8C77E' },
+  palette: { base: '#2F7F8A', second: '#F0E4C4', accent: '#C2843A' },
   typeCueSlot: 'base',
   shapeCues: {
     water:
@@ -25,11 +25,11 @@ export const brief: FamilyBrief = {
   },
   hook: 'rows of bronze bony scutes along the back (and, later, the flanks), like rivet rows',
   anchors: [
-    'a long shovel snout with pale gold barbels',
+    'a long pointed shovel snout with fine barbels hanging beneath',
     'the up-swept upper tail lobe',
     'keen eyes with bronze irises',
   ],
-  eyes: 'keen, set on top of the head behind the snout, with bronze irises; no brows',
+  eyes: 'keen, one small eye on the side of the head behind the snout (side view), with a bronze iris; no brows',
   stages: [
     {
       formId: formId('siltgill'),
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'base: a stubby young sturgeon with a big head, two barbels and one row of keeled scutes along the back',
+        'base: a young sturgeon with a long snout, fine barbels and one row of keeled scutes along the back',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'a deep-bodied giant rising through the water; its flank scutes broaden into plates and bony plates armour the whole head',
+        'a deeper, longer giant; its flank row broadens into a line of bony plates and its back scutes grow tall',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
   ],

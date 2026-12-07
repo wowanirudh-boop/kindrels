@@ -20,7 +20,9 @@ export const brief: FamilyBrief = {
     'Fire: it lives in scalding water and its plumes burn at the tips. The flame tips are teardrop points in gold, on a coral body.',
   palette: { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A', extra: '#3A2C30' },
   typeCueSlot: 'accent',
-  shapeCues: { fire: 'teardrop flame tips on the long nape plumes (and on the back aigrettes at the final stage)' },
+  shapeCues: {
+    fire: 'teardrop flame tips on the long nape plumes (and on the back aigrettes at the final stage)',
+  },
   hook: 'long trailing coral nape plumes, each ending in a gold teardrop flame tip',
   anchors: [
     'coral-red plumage with a pale steam-peach throat stripe',
@@ -36,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire'],
-      change: 'base: a slim, slanted wading heron with a long S-neck, stilt legs and two flame-tipped nape plumes',
+      change:
+        'base: a slim, slanted wading heron with a long S-neck, stilt legs and two flame-tipped nape plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
