@@ -32,7 +32,10 @@ const curtain = (fill: 'accent' | 'extra', x: number, y: number, w: number, h: n
 /** A feathery antenna: a long narrow comb leaf with its rachis. */
 const antenna = (x: number, y: number, tx: number, ty: number, bend: number) => [
   lf('second', x, y, tx, ty, 13, bend),
-  lw(`M${x} ${y}Q${(x + tx) / 2 + bend * 0.6} ${(y + ty) / 2 - Math.abs(bend) * 0.3} ${tx} ${ty}`, 0.6),
+  lw(
+    `M${x} ${y}Q${(x + tx) / 2 + bend * 0.6} ${(y + ty) / 2 - Math.abs(bend) * 0.3} ${tx - (tx - x) * 0.15} ${ty - (ty - y) * 0.15}`,
+    0.6,
+  ),
 ];
 
 /** A star speck: a small pale dot with no outline. */

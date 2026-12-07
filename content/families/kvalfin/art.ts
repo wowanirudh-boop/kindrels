@@ -1,6 +1,7 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
+  ci,
   el,
   form,
   lf,
@@ -150,6 +151,8 @@ const kvalfin = form({
         ],
         0.25,
       ),
+      // A rounded ray tip: keeps the outline's sharp corner inside the form's bounds.
+      ci('accent', -121, -106, 5.5),
     ),
     px(
       'body',

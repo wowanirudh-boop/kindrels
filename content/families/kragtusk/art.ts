@@ -117,7 +117,7 @@ const kragtusk = form({
       6,
       { surface: 'matte' },
       el('base', 76, -192, 40, 34, -8),
-      lw('M52 -216Q64 -228 84 -228', 0.6),
+      lw('M54 -210Q66 -218 84 -218', 0.6),
     ),
     px(
       'tusks',

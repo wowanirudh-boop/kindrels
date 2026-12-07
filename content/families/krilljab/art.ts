@@ -59,12 +59,12 @@ function club(sh: XY, c: number, ridges: number) {
   const f: XY = [e[0] + c * 1.5, e[1] - c * 0.5];
   const out = [
     ca('base', sh[0], sh[1], e[0], e[1], Math.max(7, c * 0.32), Math.max(6, c * 0.28)),
-    sub(lf('accent', e[0] - c * 0.2, e[1] + c * 0.1, f[0], f[1], c * 0.8, -2), 0.5),
+    lf('accent', e[0] - c * 0.2, e[1] + c * 0.1, f[0], f[1], c * 0.8, -2),
     lw(
       `M${f[0] - c * 0.2} ${f[1] + c * 0.32}Q${e[0] + c * 0.5} ${e[1] + c * 0.3} ${e[0] + c * 0.1} ${e[1] + c * 0.25}`,
       0.8,
     ),
-    sub(ci('accent', f[0], f[1], c * 0.56), 0.5),
+    ci('accent', f[0], f[1], c * 0.56),
   ];
   for (let i = 0; i < ridges; i++)
     out.push(
