@@ -12,6 +12,7 @@ import { walletView } from '../../../../engine/economy/view';
 import { teachFromManual, useHealingItem } from '../../../../engine/progression/items';
 import { SECONDARY_CLASS_MIN_RANK } from '../../../../engine/trainers/classes';
 import { trainerRank } from '../../../../engine/trainers/ledger';
+import { gameAudio } from '../../../audio';
 import { button, h, panel, screen, segmented, slider, tabs, toggle } from '../../kit';
 import type { ScreenCtx, ScreenView } from '../host';
 import { difficultyLock, saveLock } from '../model';
@@ -162,6 +163,17 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
 
 // ---- Options ------------------------------------------------------------------------------
 
+/** Mute (track A1): kept with the audio levels, not in Settings. */
+function muteToggle(): HTMLElement {
+  const el = toggle({
+    label: st('options.mute'),
+    value: gameAudio().getLevels().muted,
+    onChange: (v) => gameAudio().setLevels({ muted: v }),
+  });
+  el.dataset.setting = 'muted';
+  return el;
+}
+
 export function optionsScreen(ctx: ScreenCtx): ScreenView {
   const { model, host, kit } = ctx;
   const s = model.state.settings;
@@ -227,7 +239,10 @@ export function optionsScreen(ctx: ScreenCtx): ScreenView {
       step: 5,
       value: s[key],
       format: (v) => st('options.percent', { n: v }),
-      onChange: (v) => set({ [key]: v }),
+      onChange: (v) => {
+        set({ [key]: v });
+        gameAudio().setLevels({ [key]: v });
+      },
     });
     el.dataset.setting = key;
     return el;
@@ -290,7 +305,7 @@ export function optionsScreen(ctx: ScreenCtx): ScreenView {
       }),
       panel({
         title: st('options.sound'),
-        body: [vol(st('options.music'), 'music'), vol(st('options.sfx'), 'sfx')],
+        body: [vol(st('options.music'), 'music'), vol(st('options.sfx'), 'sfx'), muteToggle()],
       }),
       panel({
         title: st('options.controls'),

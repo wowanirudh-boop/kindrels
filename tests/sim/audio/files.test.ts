@@ -23,10 +23,13 @@ describe('song files', () => {
     expect(songs.length).toBeGreaterThan(0);
   });
 
-  it.each(songs.map(([p, s]) => [p.split('/').pop() as string, s] as const))('%s is well formed', (file, s) => {
-    expect(file).toBe(`${s.id}.ts`);
-    expect(checkSong(s)).toEqual([]);
-  });
+  it.each(songs.map(([p, s]) => [p.split('/').pop() as string, s] as const))(
+    '%s is well formed',
+    (file, s) => {
+      expect(file).toBe(`${s.id}.ts`);
+      expect(checkSong(s)).toEqual([]);
+    },
+  );
 
   it('every song file is in the registry', () => {
     for (const [, s] of songs) expect(MUSIC[s.id]).toBe(s);

@@ -124,7 +124,8 @@ function compile(song: SongDef): { compiled: CompiledSong; errors: string[] } {
       let inBar = 0;
       let count = 0;
       const closeBar = () => {
-        if (inBar !== stepsPerBar) errors.push(`${where}: bar ${count + 1} has ${inBar} steps, not ${stepsPerBar}`);
+        if (inBar !== stepsPerBar)
+          errors.push(`${where}: bar ${count + 1} has ${inBar} steps, not ${stepsPerBar}`);
         count++;
         inBar = 0;
       };
@@ -134,7 +135,8 @@ function compile(song: SongDef): { compiled: CompiledSong; errors: string[] } {
       }
       if (inBar > 0) closeBar();
       if (tokens[0]?.kind === 'tie') errors.push(`${where}: starts with a tie`);
-      if (bars !== null && bars !== count) errors.push(`${where}: ${count} bars, other channels have ${bars}`);
+      if (bars !== null && bars !== count)
+        errors.push(`${where}: ${count} bars, other channels have ${bars}`);
       bars ??= count;
       byChannel.set(ch, tokens);
     }

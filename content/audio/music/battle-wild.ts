@@ -86,7 +86,8 @@ export const BATTLE_WILD: SongDef = {
   loopFrom: 1,
   meta: {
     key: 'E minor (harmonic minor colour from D#), 4/4',
-    motif: 'Three repeated stabs on E, then on D, rising to a held B; the tune climbs a minor triad and turns on F#–E–D.',
+    motif:
+      'Three repeated stabs on E, then on D, rising to a held B; the tune climbs a minor triad and turns on F#–E–D.',
     originality:
       'Written from scratch for this game. The intro is a rhythmic three-hit figure rather than a scale run, so it avoids the descending chromatic openings common to the genre; no existing battle theme was used as a model.',
   },

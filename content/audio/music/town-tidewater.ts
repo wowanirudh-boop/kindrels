@@ -46,7 +46,16 @@ export const TOWN_TIDEWATER: SongDef = {
         oom('D4+F4+Bb4'),
         oom('F4+A4+C5'),
       ),
-      bass: bars('F2:3 C3:3', 'C2:3 G2:3', 'D2:3 A2:3', 'F2:3 C3:3', 'Bb1:3 F2:3', 'C2:3 G2:3', 'Bb1:3 C2:3', 'F2:3 C2:3'),
+      bass: bars(
+        'F2:3 C3:3',
+        'C2:3 G2:3',
+        'D2:3 A2:3',
+        'F2:3 C3:3',
+        'Bb1:3 F2:3',
+        'C2:3 G2:3',
+        'Bb1:3 C2:3',
+        'F2:3 C2:3',
+      ),
       drums: bars(
         'k h h t h h',
         'k h h t h h',
@@ -80,7 +89,16 @@ export const TOWN_TIDEWATER: SongDef = {
         oom('E4+G4+C5'),
         oom('F4+A4+C5'),
       ),
-      bass: bars('D2:3 A2:3', 'C2:3 G2:3', 'Bb1:3 F2:3', 'D2:3 A2:3', 'D2:3 F2:3', 'G1:3 G2:3', 'C2:3 C3:3', 'F2:3 C3:3'),
+      bass: bars(
+        'D2:3 A2:3',
+        'C2:3 G2:3',
+        'Bb1:3 F2:3',
+        'D2:3 A2:3',
+        'D2:3 F2:3',
+        'G1:3 G2:3',
+        'C2:3 C3:3',
+        'F2:3 C3:3',
+      ),
       drums: bars(
         'k h h k h h',
         'k h h t h h',
@@ -97,7 +115,8 @@ export const TOWN_TIDEWATER: SongDef = {
   loopFrom: 1,
   meta: {
     key: 'F major (B section leans on D minor), 6/8',
-    motif: 'Rising F–A–C with a step back to A, answered by a falling G–E–C; mallet echoes fill each phrase end.',
+    motif:
+      'Rising F–A–C with a step back to A, answered by a falling G–E–C; mallet echoes fill each phrase end.',
     originality:
       'Written note by note for this game from a plain I–V–vi–I progression in compound time. No existing melody was consulted or adapted; the contour (leap up a third twice, then a stepwise fall) was chosen to sound like swaying boats.',
   },

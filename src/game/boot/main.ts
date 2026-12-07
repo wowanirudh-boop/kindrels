@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { getAudio } from '../../platform/audio';
 import { getInput } from '../../platform/input';
 import { installArtRuntime } from '../art/boot';
+import { installUiSounds } from '../audio';
 import { BootScene } from './BootScene';
 
 /** Entry point. Later tracks replace the boot scene with the real scene flow. */
@@ -18,6 +19,8 @@ export const game = new Phaser.Game({
 // Window-level services start with the page, so no scene owns them (held keys, audio unlock).
 getInput();
 getAudio();
+// Menu move, confirm and cancel sounds for every DOM menu (track A1).
+installUiSounds();
 // The creature-art runtime: manifest decoded, bakery ready; family art loads when a scene asks.
 installArtRuntime(game);
 

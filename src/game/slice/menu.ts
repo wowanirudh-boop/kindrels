@@ -8,6 +8,7 @@ import type { ItemId, KindrelUid } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
+import { soundPanel } from '../audio/panel';
 import { bar, button, createKit, type DialogHandle, h, type Kit, openDialog, toast } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
 import { catalogScreen } from '../ui/screens/catalog/catalog';
@@ -241,6 +242,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       button({ label: 'Bag', onPress: bagView }),
       button({ label: 'Catalog', onPress: () => openScreen('catalog') }),
       button({ label: 'Map', onPress: () => openScreen('map') }),
+      button({ label: 'Sound', onPress: () => show('Sound', soundPanel(), mainView) }),
       button({
         label: 'Save',
         onPress: () => {
