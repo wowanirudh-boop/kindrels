@@ -7,7 +7,8 @@
  * habitats. Evolved forms are reached by evolution, and the five legendaries by their own
  * events, so neither is in a habitat. Single-stage forms are rare or very rare; forms follow
  * their briefs' habitat lines where a brief names a First Wilds place (the volcanic scree, the
- * estuary mud flats, the night forest), and otherwise their types' climate.
+ * estuary mud flats, the night forest), and otherwise their own climates (the family data's
+ * `climates` and `underground`).
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). First Wilds is the
  * third advanced region, so its band on first entry is `bandFor(FIRST_WILDS_COMPLETED)`
@@ -236,8 +237,9 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wispaw', 20, 'uncommon', night()],
     ['oldbrowse', 5, 'rare'],
   ]),
-  // Primordial caverns (underground). The region has no hot underground form, so the magma
-  // galleries keep its hot surface forms; see planning/DECISIONS.md is not touched here.
+  // Primordial caverns (underground). No form of the catalog is both hot and underground, so the
+  // magma chambers hold the region's hot forms; the hollows and glowroot follow the forms'
+  // climates, except the brief-named cavern dwellers (velkit, ulubell, crinoplume, zincoil).
   habitat('hollow-echoes', 'arid', 'echoing galleries', 'walk', true, L.hollows, [
     ['velkit', 35],
     ['ulubell', 25],
