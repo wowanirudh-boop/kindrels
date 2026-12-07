@@ -4,9 +4,9 @@ import {
   claws,
   el,
   form,
-  mk,
   jointLeg,
   lw,
+  mk,
   motion,
   pa,
   pc,
@@ -111,7 +111,7 @@ const reach = (pts: P[], at: number[], len: number): Prim[] =>
     const hx = x + f.nx * r * 0.5;
     const hy = y + f.ny * r * 0.5;
     const a = Math.atan2(f.ny + 0.9, f.nx + 0.2);
-    return ca('accent', r1(hx), r1(hy), r1(hx + Math.cos(a) * len), r1(hy + Math.sin(a) * len), 5.6, 4.6);
+    return ca('accent', r1(hx), r1(hy), r1(hx + Math.cos(a) * len), r1(hy + Math.sin(a) * len), 5.6, 5);
   });
 
 /** The head: a dark capsule head behind a verdigris collar, mandibles and two jointed antennae. */
@@ -179,12 +179,11 @@ function shield(x: number, y: number): Prim[] {
       'base',
       `M${x - 36} ${y - 14}Q${x - 30} ${y - 50} ${x + 8} ${y - 56}Q${x + 42} ${y - 60} ${x + 54} ${y - 38}L${x + 56} ${y - 14}L${x + 44} ${y - 24}L${x + 36} ${y - 12}L${x + 28} ${y - 26}Q${x + 10} ${y - 28} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Z`,
     ),
-    sub(
+    mk(
       pa(
         'second',
         `M${x + 54} ${y - 38}L${x + 55} ${y - 26}Q${x + 30} ${y - 34} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Q${x - 26} ${y - 30} ${x - 2} ${y - 37}Q${x + 30} ${y - 46} ${x + 54} ${y - 38}Z`,
       ),
-      0.45,
     ),
   ];
 }
@@ -322,7 +321,7 @@ const kuprocoil = form({
       'legs',
       'legFN',
       4,
-      ...legs(body2, true, 0, [0, 1, 2, 8, 9, 10, 11]),
+      ...legs(body2, true, 0, [0, 1, 2, 4, 8, 9, 10, 11]),
       ...reach(body2, [7, 8, 9, 10], 34),
     ),
     px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10, [1.12, 1.04])),

@@ -25,7 +25,8 @@ export const brief: FamilyBrief = {
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'a leaf-green segmented caterpillar body with stubby gripping prolegs and a ruff of leaf-shaped lobes at the neck',
+    grass:
+      'a leaf-green segmented caterpillar body with stubby gripping prolegs and a ruff of leaf-shaped lobes at the neck',
     electric:
       'an electric-yellow lightning-bolt bristle from the wart on every ring, and a bolt-shaped tail horn that grows huge when it rears',
   },

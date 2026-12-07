@@ -7,7 +7,6 @@ import {
   form,
   glowRim,
   jointLeg,
-  lf,
   lw,
   motion,
   pa,

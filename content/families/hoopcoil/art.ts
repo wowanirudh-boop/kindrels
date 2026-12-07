@@ -1,6 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
-  ca,
   ci,
   el,
   form,
@@ -265,7 +264,8 @@ const hoopmarch = form({
  * frill fanned behind its head.
  */
 const flarePts: T[] = [
-  [-96, -104, 11],
+  [-84, -112, 6],
+  [-98, -102, 10],
   [-101, -80, 14],
   [-95, -56, 17],
   [-79, -38, 19],
@@ -287,22 +287,22 @@ const hoopflare = form({
   surface: 'glossy',
   pieces: [
     px('glowF', 'crest', 0, { surface: 'gel' }, rayFrill('accent', [46, -110], 22, 56, 120, 330, 7)),
-    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(flarePts, [4, 6], 'second', 5.5, -4, 18)),
+    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(flarePts, [5, 7], 'second', 5.5, -4, 18)),
     px('body', 'body', 3, {}, ...rings(flarePts)),
     px(
       'glow',
       'crest',
       4,
       { role: 'hook', surface: 'gel' },
-      ...keels(flarePts, 2, 10, 'accent', 'extra', 6, 1.05),
+      ...keels(flarePts, 3, 11, 'accent', 'extra', 6, 1.05),
     ),
     px(
       'legs',
       'legFN',
       5,
       { surface: 'chitin' },
-      ...legs(flarePts, [3, 4, 5, 6, 7, 8], 'second', 6, 7, 18),
-      ...legs(flarePts, [1, 2], 'second', 5.5, 6, 14),
+      ...legs(flarePts, [4, 5, 6, 7, 8, 9], 'second', 6, 7, 18),
+      ...legs(flarePts, [2, 3], 'second', 5.5, 6, 14),
     ),
     px('head', 'head', 6, {}, ...head(60, -110, 1.1, 'second', 'base', 4)),
   ],

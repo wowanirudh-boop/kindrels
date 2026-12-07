@@ -142,9 +142,7 @@ const parasol = (pts: Pt[], locks: number, sparkAt: number[], bolt = false): Pri
   const c = comb(pts, locks, 0.9);
   return [
     pa('base', c.blade),
-    bolt
-      ? mk(boltLine(pts))
-      : mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
+    bolt ? mk(boltLine(pts)) : mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
     mk(pa('extra', c.tips)),
     ...sparkAt.map((i) => {
       const e = c.ends[i] as (typeof c.ends)[number];
@@ -154,9 +152,17 @@ const parasol = (pts: Pt[], locks: number, sparkAt: number[], bolt = false): Pri
 };
 
 /** Head: skull, white eye ring, a blunt muzzle with a dark nose, a small rounded ear. */
-const head = (c: XY, r: number, mz: [number, number, number, number, number], ring: XY, rot = 0) => [
+const head = (
+  c: XY,
+  r: number,
+  mz: [number, number, number, number, number],
+  ring: XY,
+  rot = 0,
+  pouch?: [number, number, number, number],
+) => [
   ci('base', c[0], c[1], r),
   mk(el('extra', ring[0], ring[1], r * 0.4, r * 0.32, rot)),
+  ...(pouch ? [sub(el('base', pouch[0], pouch[1], pouch[2], pouch[3], -15), 0.5)] : []),
   ...muzzle('base', mz[0], mz[1], mz[2], mz[3], { nose: 'second', rot: mz[4] }),
 ];
 
@@ -280,8 +286,8 @@ const gristshade = form({
       'armF',
       'armF',
       2,
-      ca('base', 10, -150, 40, -150, 10, 9),
-      ...claws('second', [[42, -152]], 12, -40, 0.25),
+      ca('base', 8, -150, 32, -128, 10, 9),
+      ...claws('second', [[34, -122]], 12, 95, 0.25),
     ),
     px(
       'body',
@@ -297,17 +303,16 @@ const gristshade = form({
       'arm',
       'armN',
       5,
-      ca('base', 22, -148, 52, -142, 11, 10),
-      ...claws('second', [[56, -144]], 12, -30, 0.25),
+      ca('base', 20, -150, 44, -130, 11, 10),
+      sub(el('base', 46, -126, 12, 10, 30), 0.5),
+      ...claws('second', [[48, -120]], 12, 95, 0.25),
     ),
-    px('spark', 'armN', 6, {}, spark(60, -150, -80, 34), spark(48, -164, -120, 26)),
     px(
       'head',
       'head',
       7,
       fur,
-      ...head([20, -196], 32, [50, -188, 21, 20, 4], [28, -206], -4),
-      sub(el('base', 30, -176, 22, 17, -10), 0.5),
+      ...head([20, -196], 32, [50, -188, 21, 20, 4], [28, -206], -4, [18, -178, 24, 19]),
     ),
     pc('ear', 'earN', 8, ...earLeaf('base', 'second', [0, -218], [-6, -242], 25, -4)),
   ],

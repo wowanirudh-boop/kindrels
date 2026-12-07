@@ -25,7 +25,8 @@ type XY = [number, number];
 const family = 'lomskitter';
 /** Snow-white body, sky-grey mantle, lemon bill, ink wingtips and legs. */
 const palette = { base: '#F2F5F8', second: '#9DB4C8', accent: '#F2C230', extra: '#2A3242' };
-const burrow = { base: '#F2F5F8', second: '#8A6A4C', accent: '#F2C230', extra: '#5A3F8E' };
+/** Lomhollow keeps the white-and-grey gull: a turf-stained grey mantle and violet-ink wingtips. */
+const burrow = { base: '#F2F5F8', second: '#A09A94', accent: '#F2C230', extra: '#463A5E' };
 const down = { surface: 'fur' } as const;
 const r1 = (v: number) => Math.round(v);
 const P = (...v: number[]): XY[] => v.flatMap((x, i): XY[] => (i % 2 ? [] : [[x, v[i + 1] as number]]));
@@ -42,6 +43,9 @@ const leg = (hx: number, hy: number, ax: number, w: number, r = 8) => [
   ca('extra', hx, hy, ax, -8, r, r * 0.8),
   ...foot(ax - 6, -6, w),
 ];
+
+/** The line's ink ear spot: a dark smudge behind the eye, on every stage. */
+const earSpot = (x: number, y: number, r: number) => sub(el('extra', x, y, r, r * 0.8, -20), 0.35);
 
 /** A slim gull bill from the face to a hooked tip, with the gape seam and a nostril. */
 const bill = (x: number, y: number, len: number, h: number, down = 4) => [
@@ -134,6 +138,7 @@ const lomskitter = form({
       4,
       down,
       ci('base', 42, -156, 46),
+      earSpot(26, -150, 10),
       sub(tuft('base', [36, -196], [24, -226], 3, 28), 0.5),
       sub(tuft('base', [70, -128], [82, -110], 3, 20), 0.5),
       lw('M12 -118Q30 -110 50 -114', 0.6),
@@ -195,6 +200,7 @@ const lomgale = form({
       down,
       pa('base', 'M44 -140C40 -176 52 -214 86 -216C114 -218 128 -198 124 -172C120 -152 100 -144 80 -136Z'),
       lw('M50 -162Q62 -146 86 -144', 0.6),
+      earSpot(78, -186, 10),
       sub(tuft('base', [60, -208], [36, -214], 3, 18), 0.5),
     ),
     px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(118, -190, 46, 9, 6)),
@@ -262,6 +268,7 @@ const lomstack = form({
       pa('base', 'M56 -188C52 -222 70 -254 106 -256C136 -258 150 -236 146 -210C142 -188 120 -180 96 -174Z'),
       sub(tuft('base', [80, -246], [52, -250], 3, 22), 0.5),
       lw('M64 -200Q78 -186 104 -186', 0.6),
+      earSpot(96, -222, 11),
     ),
     px('bill', 'jaw', 6, { surface: 'glossy' }, ...bill(140, -230, 48, 11, 8)),
   ],
@@ -297,9 +304,8 @@ const lomhollow = form({
       'legsF',
       'legFF',
       1,
-      sub(el('second', -28, -70, 15, 24, 10), 0.5),
-      ca('accent', -28, -56, -34, -12, 9, 8),
-      ...foot(-46, -6, 38, 'accent'),
+      ca('extra', -28, -64, -34, -12, 9, 8),
+      ...foot(-46, -6, 38),
       hemBand('second', -80, 20, -22, 40, { jag: true, n: 5, h: 8 }),
     ),
     px(
@@ -330,9 +336,8 @@ const lomhollow = form({
       'legs',
       'legFN',
       3,
-      sub(el('second', 24, -70, 16, 26, -8), 0.5),
-      ca('accent', 26, -54, 30, -12, 10, 9),
-      ...foot(18, -6, 42, 'accent'),
+      ca('extra', 26, -64, 30, -12, 10, 9),
+      ...foot(18, -6, 42),
       hemBand('second', 0, 80, -22, 40, { jag: true, n: 5, h: 8 }),
       ...spadeClaws('second', [54, -10], 31, { n: 2, angle: 4, spread: 16 }),
     ),
@@ -343,9 +348,10 @@ const lomhollow = form({
       down,
       ca('base', 40, -150, 78, -150, 30, 28),
       el('base', 92, -150, 40, 36),
+      earSpot(70, -144, 10),
       lw('M62 -124Q76 -116 96 -120', 0.6),
     ),
-    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(124, -144, 40, 12, 8)),
+    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(124, -146, 44, 10, 5)),
     px(
       'plumes',
       'crest',

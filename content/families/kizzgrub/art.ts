@@ -102,7 +102,10 @@ function leafRuff(at: XY, len: number, w: number, angles: number[]): Prim[] {
     const mid: XY = [r(at[0] + Math.cos(t) * len * 0.75), r(at[1] + Math.sin(t) * len * 0.75)];
     return [
       lf('base', at[0], at[1], tip[0], tip[1], w, 0.15),
-      lw(`M${r(at[0] + Math.cos(t) * len * 0.25)} ${r(at[1] + Math.sin(t) * len * 0.25)}L${mid[0]} ${mid[1]}`, 0.7),
+      lw(
+        `M${r(at[0] + Math.cos(t) * len * 0.25)} ${r(at[1] + Math.sin(t) * len * 0.25)}L${mid[0]} ${mid[1]}`,
+        0.7,
+      ),
     ];
   });
 }

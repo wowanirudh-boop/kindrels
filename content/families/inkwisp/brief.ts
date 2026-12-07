@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#8E86B8', second: '#E6E4F2', accent: '#2E2A4F', extra: '#6FE3D6' },
   typeCueSlot: 'base',
   shapeCues: {
-    ghost: 'a rear body trailing off into hanging smoke tongues and a spiral mist curl, no feet, lavender-grey',
+    ghost:
+      'a rear body trailing off into hanging smoke tongues and a spiral mist curl, no feet, lavender-grey',
   },
   hook: 'the ink-mist curls where the tail should be',
   anchors: [

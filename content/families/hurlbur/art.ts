@@ -26,20 +26,24 @@ function ball(cx: number, cy: number, rx: number, ry: number, a0: number, a1: nu
   return `${d}Z`;
 }
 
-/** Tangled stems inside the ball: long crossing arcs, so the coat reads as a tumbleweed, not spines. */
+/**
+ * Tangled stems inside the ball: long crossing stem arcs drawn as heavy interior lines, so the coat
+ * reads as a woven tumbleweed, not spines or a mat.
+ */
 function tangle(cx: number, cy: number, rx: number, ry: number): Prim[] {
   const arcs: [number, number, number, number][] = [
-    [-150, -40, 0.62, 0.3],
-    [-200, -90, 0.7, -0.25],
-    [-120, 10, 0.5, 0.35],
-    [-60, -170, 0.78, 0.2],
-    [160, 250, 0.55, -0.3],
+    [-170, -20, 0.8, 0.3],
+    [-220, -95, 0.72, -0.34],
+    [-130, 30, 0.6, 0.4],
+    [-60, 170, 0.62, 0.36],
+    [140, 250, 0.7, -0.3],
+    [-100, -200, 0.45, 0.5],
   ];
   return arcs.map(([a, b, k, bend]) => {
-    const p = [cx + Math.cos(rad(a)) * rx * k, cy + Math.sin(rad(a)) * ry * k];
-    const q = [cx + Math.cos(rad(b)) * rx * k, cy + Math.sin(rad(b)) * ry * k];
-    const m = [(p[0]! + q[0]!) / 2 - (q[1]! - p[1]!) * bend, (p[1]! + q[1]!) / 2 + (q[0]! - p[0]!) * bend];
-    return lw(`M${r(p[0]!)} ${r(p[1]!)}Q${r(m[0]!)} ${r(m[1]!)} ${r(q[0]!)} ${r(q[1]!)}`, 0.7);
+    const p: [number, number] = [cx + Math.cos(rad(a)) * rx * k, cy + Math.sin(rad(a)) * ry * k];
+    const q: [number, number] = [cx + Math.cos(rad(b)) * rx * k, cy + Math.sin(rad(b)) * ry * k];
+    const m: [number, number] = [(p[0] + q[0]) / 2 - (q[1] - p[1]) * bend, (p[1] + q[1]) / 2 + (q[0] - p[0]) * bend];
+    return lw(`M${r(p[0])} ${r(p[1])}Q${r(m[0])} ${r(m[1])} ${r(q[0])} ${r(q[1])}`, 1.2);
   });
 }
 
@@ -137,14 +141,14 @@ const hurlbur = form({
       'body',
       4,
       { surface: 'matte', role: 'hook' },
-      pa('base', ball(-18, -96, 82, 78, -10, 330, 11, 14)),
+      pa('base', ball(-18, -96, 82, 78, -10, 330, 15, 10)),
       ...tangle(-18, -96, 82, 78),
       loop(-94, -150, 18, 180, 1),
       loop(40, -172, 16, 250, -1),
       loop(-108, -60, 15, 140, -1),
-      ...sprout(-20, -176, 0, -206, 18),
-      ...sprout(-82, -150, -112, -170, 17),
-      ...sprout(46, -150, 74, -168, 16),
+      ...sprout(-20, -174, 2, -212, 24),
+      ...sprout(-82, -148, -118, -172, 22),
+      ...sprout(44, -150, 78, -172, 22),
     ),
     ...face(64, -64, 38, 128, -50),
   ],
@@ -215,16 +219,16 @@ const hurlbramble = form({
       'body',
       3,
       { surface: 'matte', role: 'hook' },
-      pa('base', ball(-14, -150, 96, 80, -20, 330, 13, 16)),
+      pa('base', ball(-14, -150, 96, 80, -20, 330, 17, 12)),
       ...tangle(-14, -150, 96, 80),
       loop(-112, -196, 20, 180, 1),
       loop(-118, -122, 18, 140, -1),
       loop(34, -232, 18, 250, -1),
       ...burr(-62, -186, 14),
       ...burr(4, -206, 13),
-      ...sprout(-24, -234, -4, -262, 19),
-      ...sprout(-96, -214, -124, -236, 18),
-      ...sprout(58, -200, 86, -220, 17),
+      ...sprout(-24, -232, 0, -272, 26),
+      ...sprout(-96, -212, -132, -240, 25),
+      ...sprout(56, -200, 94, -224, 24),
     ),
     pc(
       'legs',

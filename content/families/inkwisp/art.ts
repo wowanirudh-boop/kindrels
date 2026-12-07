@@ -104,7 +104,10 @@ function inkCloud(a: XY, b: XY, n: number, h: number) {
   const c = P(0.5, lift(0.5) * 0.7);
   return [
     pa('accent', d),
-    lw(`M${r(c[0] - step * 0.3)} ${r(c[1] + 4)}Q${r(c[0] - step * 0.1)} ${r(c[1] - step * 0.3)} ${r(c[0] + step * 0.25)} ${r(c[1] - 2)}`, 0.7),
+    lw(
+      `M${r(c[0] - step * 0.3)} ${r(c[1] + 4)}Q${r(c[0] - step * 0.1)} ${r(c[1] - step * 0.3)} ${r(c[0] + step * 0.25)} ${r(c[1] - 2)}`,
+      0.7,
+    ),
   ];
 }
 
@@ -162,13 +165,7 @@ const inkwisp = form({
         ]),
       ),
     ),
-    px(
-      'dorsal',
-      'crest',
-      3,
-      { role: 'feature' },
-      ...inkCloud([-40, -176], [56, -188], 4, 42),
-    ),
+    px('dorsal', 'crest', 3, { role: 'feature' }, ...inkCloud([-40, -176], [56, -188], 4, 42)),
     px(
       'body',
       'body',
@@ -220,7 +217,7 @@ const inkwraith = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('finF', 'armF', 1, ...fin([50, -148], [-30, -104], 28, 10, 1)),
+    pc('finF', 'armF', 1, ...fin([44, -140], [40, -84], 26, 8, 1)),
     px(
       'mist',
       'tail1',
@@ -246,13 +243,7 @@ const inkwraith = form({
         [-20, 8, 56, -12],
       ]),
     ),
-    px(
-      'dorsal',
-      'crest',
-      3,
-      { role: 'feature' },
-      ...inkCloud([-12, -152], [78, -214], 5, 58),
-    ),
+    px('dorsal', 'crest', 3, { role: 'feature' }, ...inkCloud([-12, -152], [78, -214], 5, 58)),
     px(
       'body',
       'body',
@@ -281,7 +272,7 @@ const inkwraith = form({
     ),
     px('veil', 'wingN', 5, {}, ...fin([4, -104], [-24, -62], 26, 10, 1)),
     px('head', 'head', 6, {}, ...carpHead(100, -174, 0.84, 56)),
-    px('fin', 'armN', 7, {}, ...fin([56, -140], [-34, -76], 34, 16, 2)),
+    px('fin', 'armN', 7, {}, ...fin([62, -138], [80, -76], 32, -8, 2)),
   ],
   eyes: hollowEyes(
     {

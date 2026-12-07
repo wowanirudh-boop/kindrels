@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['terra'],
-      change: 'base: a low millipede of seven copper rings, head raised, its tail end still sunk in a spoil heap',
+      change:
+        'base: a low millipede of seven copper rings, head raised, its tail end still sunk in a spoil heap',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra'],
       change:
-        'longer, it rears its front half up from a tail coil; a crest of ore-nodule plates grows along the raised neck, a toothed copper shovel shield covers its brow and the tail tip grows brass forceps',
+        'longer, it rears its front half up from a tail coil; a crest of ore-nodule plates grows along the raised neck, a toothed copper shovel shield covers its brow, the legs of the reared half splay forward and the tail tip grows brass forceps',
       anatomy: ['legs', 'jaws'],
     },
   ],

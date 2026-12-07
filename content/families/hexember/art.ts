@@ -1,4 +1,4 @@
-import type { FormArtModule, MarkingSpec, PaletteSlot } from '../../../src/contracts/art';
+import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -27,16 +27,6 @@ const family = 'hexember';
 const ORANGE = '#EE7A2B';
 const COAL = '#3B2A2E';
 const EMBER = '#FFD24A';
-
-/** The family anchor: a row of round glowing ember spots. */
-const ember = (fill: PaletteSlot, n: number, seed: number, area: MarkingSpec['area']): MarkingSpec => ({
-  kind: 'spots',
-  fill,
-  n,
-  size: 0.11,
-  seed,
-  area,
-});
 
 /** Three jointed legs, each [hip, knee, foot], with optional tarsal hooks. */
 const legs = (fill: PaletteSlot, ls: [XY, XY, XY][], r: number, hook?: PaletteSlot) =>
@@ -100,8 +90,8 @@ const sickles = (fill: PaletteSlot, x: number, y: number, len: number, a = -20) 
  */
 const hexHead = (coal: PaletteSlot, glow: PaletteSlot, x: number, y: number, s = 1, rot = 10) => [
   el('base', x, y, Math.round(26 * s), Math.round(22 * s), rot),
-  sub(hex(coal, Math.round(x - 12 * s), Math.round(y - 20 * s), Math.round(15 * s), 0), 0.45),
-  sub(ci(glow, Math.round(x - 12 * s), Math.round(y - 20 * s), Math.round(7 * s)), 0.4),
+  sub(hex(coal, Math.round(x - 20 * s), Math.round(y - 22 * s), Math.round(15 * s), 0), 0.45),
+  sub(ci(glow, Math.round(x - 20 * s), Math.round(y - 22 * s), Math.round(7 * s)), 0.4),
   ...sickles(coal, Math.round(x + 20 * s), Math.round(y + 16 * s), Math.round(16 * s), 30),
 ];
 
@@ -566,7 +556,7 @@ const hexlace = form({
       'abdomen',
       'body',
       2,
-      { marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.16, angle: 70 } },
+      {},
       pa(
         'base',
         tube([
@@ -586,6 +576,9 @@ const hexlace = form({
         ],
         11,
       ),
+      lw('M-12 -82Q-8 -66 -12 -50', 0.6),
+      lw('M-46 -74Q-42 -60 -46 -46', 0.6),
+      lw('M-80 -62Q-76 -50 -80 -38', 0.6),
     ),
     px(
       'wings',
