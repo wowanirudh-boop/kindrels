@@ -77,7 +77,9 @@ async function battle(page: Page): Promise<void> {
 test('new game → a real wild battle in the flats → a catch', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'a long walk; the phone layouts are checked by the save spec');
   test.setTimeout(180_000);
-  const errors = await open(page, '&seed=3&start=glasswater-flats,29,16&items=field-orb:30');
+  // Seed 1: with the real pilot family data (track D0) the seed-3 starter loses its first
+  // flats battle and wakes in campus, where no wild battle can start.
+  const errors = await open(page, '&seed=1&start=glasswater-flats,29,16&items=field-orb:30');
   await newGame(page, 'brimbub');
   expect((await play(page))?.party).toHaveLength(1);
   for (let n = 0; n < 8 && (await play(page))?.party.length === 1; n++) {
