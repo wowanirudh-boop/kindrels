@@ -70,7 +70,7 @@ const options = (page: Page): Promise<Opt[]> =>
  * Plays the battle on screen to its end: `prefer` names the option tried first each turn
  * (`run` for wild battles); otherwise replacements, targets and Moves, rotating through the
  * usable Moves (a "Strong" one first, never one marked "No effect"), and switching out when
- * every Move of the lead has no effect.
+ * every Move of the lead has no effect; with no Move affordable it Rests (or Strains).
  */
 async function finishBattle(page: Page, prefer: string | null): Promise<void> {
   let turn = 0;
@@ -94,6 +94,9 @@ async function finishBattle(page: Page, prefer: string | null): Promise<void> {
       turn++;
       return live.find((m) => m.text.includes('Strong')) ?? live[turn % live.length];
     }
+    // No Move has the stamina it needs (long, high-level battles): Rest to recover it, else Strain.
+    const recover = usable(o, 'rest')[0] ?? usable(o, 'strain')[0];
+    if (recover && o.some((x) => x.id.startsWith('move:'))) return recover;
     const sw = o.find((x) => x.id === 'switch' && !x.off);
     if (wantSwitch && sw) {
       wantSwitch = false;
