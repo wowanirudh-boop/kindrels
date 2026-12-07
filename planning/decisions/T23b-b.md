@@ -6,7 +6,7 @@ Track T23b, share b: the families whose production batch is P05, P06, P07 or P08
 
 Chosen by comparing the families' battle-size line-ups side by side (preview renders of every family in each repeat group).
 
-- **Mantis-shrimp boxer: keep Lashrill (P08).** It has the most anatomical read (folded raptorial arms with heel clubs, segmented tail fan) and three distinct stage silhouettes (IoU 26–50%). Brawlkin (P01) is the next best. Krilljab (P07, in this share) is redesigned. Pugrill (P11) and Shockprawn (P13) belong to other shares.
+- **Mantis-shrimp boxer:** this share first judged Lashrill (P08) the best version. The integrator later ruled for the whole catalog (from T23b-a) that Brawlkin (P01) keeps the concept, so Krilljab and Lashrill are both redesigned here.
 - **Star-nosed mole: keep Chasmole (P02).** It has the clearest star-nose read, a dark coat and a bulldozer final stage. Holsnout (P06) and Loamsnout (P08), both in this share, are redesigned.
 - **Walrus or tusked seal: keep Kragtusk (P07).** As a colossal legendary walrus with barnacle scars, it is the boldest single read. Jutpup (P06, in this share) is redesigned. Slushtusk, Tuskpup and Zastrusk belong to other shares.
 - **Meerkat sentry: keep Heedkit (P06).** It has three stages with clearly different postures (IoU 39–59%) and a coiled-tail final stage. Guardkit (P05, in this share) is redesigned. Tickeen belongs to another share.
