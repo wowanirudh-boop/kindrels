@@ -13,7 +13,7 @@ These answers override `design/GDD.md` wherever they differ (notably GDD v0.33's
   - both moves need the mastery requirement first;
   - the same combo cannot be used two turns in a row.
 - **M1c Items in battle:** capped (as recommended): unlimited in wild battles, at most 2 per hall or championship battle, and using one takes the action.
-- **M1d Championship final stage:** between final-stage battles, the player may heal with items without limit. Losing any final-stage battle means repeating **the whole final stage**.
+- **M1d Healing:** once any trainer battle ends, the player may heal freely with items, including between High Council battles and final-stage battles (owner's clarification). A loss restarts the current stage only.
 - **M2a** see M2 above. **M2b** one pose, foe mirrored (default). **M2c UI look:** paper and ink with a per-region accent. **M2d** non-creature art follows the creature style.
 - **M3 Story:** (a) Starfall; (b) 5 rivals; (c) one ending with flavour; (d) owner's own option: **each standard region has 1–2 local factions, and one of the two global factions is active there too**. That is the integrator's reading of "1-2 location factions + one of the global factions". Local factions need not be villains.
 - **M4 Counts:** (a) 6 halls per standard region, 5/7/5 in the advanced ones (47 halls); (b) 40 legendaries, met in the story where linked but captured only in endgame rare expeditions.
