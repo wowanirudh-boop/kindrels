@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('raggard'),
-  version: 4,
+  version: 5,
   concept:
-    'The ghost of a little bridge stoat that has merged with the lost pennant it haunts: a face and forepaws in front, weathered cloth behind. It grows into a long marten streaming into a wind banner.',
+    'The ghost of a little bridge stoat whose tail has become the lost pennant it haunts: a rearing stoat in front, its tail a weathered striped banner waving behind. It grows into a marten whose mane also turns to cloth and whose tail forks into a swallow-tailed signal pennant.',
   inspiration: ['prayer and trail flags left on mountain passes', 'swallow-tailed signal pennants on ships'],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['rope bridges', 'the high pass'],
@@ -19,9 +19,9 @@ export const brief: FamilyBrief = {
     ghost: 'a body that thins into tattered cloth with no hind legs; pale lavender',
     air: 'swept crescent streamers in sky blue',
   },
-  hook: 'a ghost stoat whose back half is a tattered pennant with one stripe; it grows a swallow tail',
+  hook: 'a rearing ghost stoat whose tail is a waving, tattered pennant with one stripe; the final adds a cloth mane and sky-blue streamers',
   anchors: [
-    'pale lavender fur that becomes cloth',
+    'pale lavender fur that becomes cloth at the hip',
     'one indigo stripe and a white hoist edge',
     'white eyes with indigo pupils',
   ],
@@ -35,7 +35,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a small ghost stoat (head, cheek ruff, ears, two forepaws) whose back half is a tattered striped pennant',
+        'base: a small rearing ghost stoat (head, cheek ruff, ears, two forepaws, a wisp below the hip) whose tail is a waving, forked, tattered striped pennant',
       anatomy: ['floating', 'noLegs'],
     },
     {
@@ -47,12 +47,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost', 'air'],
       change:
-        'stretches into a long ghost marten whose body streams into a swallow-tailed banner; two sky-blue swept streamers',
+        'a larger ghost marten: the mane turns to a swept cloth crest with a stripe, and two sky-blue streamers fly from the pennant tail',
       anatomy: ['floating', 'noLegs'],
     },
   ],
   lookAlikeWatch: [
-    'Archetypes avoided: a sheet ghost with arms; a living kite with a string; a haunted cape; a flag with a face (v3 gives it an animal head and paws).',
+    'Archetypes avoided: a sheet ghost with arms; a living kite with a string; a haunted cape; a flag with a face (pilot B makes the cloth the tail and mane of one animal silhouette, never a rectangle).',
   ],
   nameNotes: 'Rag + -gard (weathered guard flag); pennant + phantom. Linked by the "-ant/-ard" cloth sounds.',
   alternates: ['Tatterflag', 'Pennshade'],

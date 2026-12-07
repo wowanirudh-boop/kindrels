@@ -1,0 +1,249 @@
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, claws, el, form, jointLeg, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
+
+const family = 'kuprapede';
+/** Hammered copper, verdigris green, dark umber head parts, pale brass legs and ore. */
+const palette = { base: '#C8642A', second: '#4FA88A', accent: '#4A3022', extra: '#EDB868' };
+type P = [number, number, number];
+const r1 = (v: number) => Math.round(v * 10) / 10;
+
+/** Unit direction and ventral normal at point i of a centre line. */
+function frame(pts: P[], i: number) {
+  const a = pts[Math.max(0, i - 1)] as P;
+  const b = pts[Math.min(pts.length - 1, i + 1)] as P;
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const dx = (b[0] - a[0]) / l;
+  const dy = (b[1] - a[1]) / l;
+  return { dx, dy, nx: -dy, ny: dx, ang: (Math.atan2(dy, dx) * 180) / Math.PI };
+}
+
+/** Ring plates along a centre line: a verdigris ring with a copper plate set forward over it. */
+function rings(pts: P[]): Prim[] {
+  const out: Prim[] = [];
+  pts.forEach(([x, y, r], i) => {
+    const f = frame(pts, i);
+    out.push(sub(el('second', x, y, r1(r * 0.74), r, r1(f.ang)), 0.5));
+    const px2 = x + f.dx * 4.5 - f.nx * 1.5;
+    const py2 = y + f.dy * 4.5 - f.ny * 1.5;
+    out.push(sub(el('base', r1(px2), r1(py2), r1(r * 0.6), r1(r * 0.88), r1(f.ang)), 0.45));
+  });
+  return out;
+}
+
+/** Hammer seams: a short ridge arc across each other plate. */
+const ridges = (pts: P[], every = 2) =>
+  pts
+    .filter((_, i) => i % every === 1)
+    .map(([x, y, r]) =>
+      lw(`M${r1(x + 2)} ${r1(y - r * 0.6)}Q${r1(x + 7)} ${r1(y)} ${r1(x + 2)} ${r1(y + r * 0.5)}`, 0.6),
+    );
+
+/** One short leg per ring on the ventral side; legs under a level body reach the ground. */
+function legs(pts: P[], near: boolean, shift: number, skip: number[] = []): Prim[] {
+  const out: Prim[] = [];
+  pts.forEach(([x, y, r], i) => {
+    if (skip.includes(i)) return;
+    const f = frame(pts, i);
+    const hx = x + f.nx * r * 0.6 + shift;
+    const hy = y + f.ny * r * 0.6;
+    let knee: [number, number];
+    let foot: [number, number];
+    if (f.ny > 0.75) {
+      knee = [hx + 7, (hy - 4) / 2 - 3];
+      foot = [hx + 3, -5];
+    } else {
+      knee = [hx + f.nx * 10 + f.dx * 2, hy + f.ny * 10 + 4];
+      foot = [hx + f.nx * 15 + f.dx * 6, hy + f.ny * 15 + 9];
+    }
+    const h: [number, number] = [r1(hx), r1(hy)];
+    const f2: [number, number] = [r1(foot[0]), r1(foot[1])];
+    if (near) out.push(...jointLeg('accent', [h, [r1(knee[0]), r1(knee[1])], f2], 5.4));
+    else out.push(ca('accent', h[0], h[1], f2[0], f2[1], 5.4, 5.4));
+  });
+  return out;
+}
+
+/** The head: a dark capsule head behind a verdigris collar, mandibles and two jointed antennae. */
+function head(x: number, y: number, s: number, tilt: number): Prim[] {
+  const a = (tilt * Math.PI) / 180;
+  const fx = Math.cos(a);
+  const fy = Math.sin(a);
+  return [
+    ...jointLeg(
+      'extra',
+      [
+        [r1(x + 8 * s), r1(y - 16 * s)],
+        [r1(x + 20 * s), r1(y - 42 * s)],
+        [r1(x + 44 * s), r1(y - 56 * s)],
+      ],
+      5.4,
+    ),
+    sub(el('second', r1(x - 14 * s * fx), r1(y - 14 * s * fy), r1(14 * s), r1(24 * s), tilt), 0.5),
+    el('accent', x, y, r1(28 * s), r1(22 * s), tilt),
+    sub(el('base', r1(x - 4 * s), r1(y - 9 * s), r1(18 * s), r1(10 * s), tilt), 0.45),
+    ...claws(
+      'extra',
+      [
+        [r1(x + 24 * s * fx), r1(y + 10 * s)],
+        [r1(x + 18 * s * fx), r1(y + 16 * s)],
+      ],
+      r1(13 * s),
+      tilt + 70,
+      0.5,
+    ),
+  ];
+}
+
+const body1: P[] = [
+  [-100, -30, 15],
+  [-86, -33, 20],
+  [-62, -35, 23],
+  [-36, -36, 25],
+  [-8, -38, 26],
+  [20, -44, 26],
+  [44, -58, 24],
+];
+
+const kuprapede = form({
+  id: 'kuprapede',
+  family,
+  batch: 'P07',
+  plan: 'myriapod',
+  cls: 's',
+  palette,
+  surface: 'chitin',
+  pieces: [
+    pc('legsF', 'legBF', 1, ...legs(body1, false, -9, [0])),
+    pc(
+      'antF',
+      'earF',
+      2,
+      ...jointLeg(
+        'extra',
+        [
+          [64, -104],
+          [70, -130],
+          [94, -146],
+        ],
+        5.4,
+      ),
+    ),
+    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body1), ...ridges(body1)),
+    pc('legs', 'legFN', 4, ...legs(body1, true, 0, [0])),
+    px('head', 'head', 5, { surface: 'chitin' }, ...head(70, -86, 1, -24)),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [74, -92],
+      [90, -98],
+    ],
+    size: 19,
+  },
+  head: [70, -86],
+  mouth: [96, -70],
+  center: [-20, -40],
+  motion: motion('slither', 'strike', 0.6, 0.025),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a run of hammered copper ring plates, each with a green verdigris rim',
+});
+
+/** Kuprocoil: the tail coils on the ground and the front half rears up, head bent forward. */
+const body2: P[] = [
+  [-62, -74, 12],
+  [-86, -70, 15],
+  [-100, -48, 18],
+  [-88, -27, 21],
+  [-62, -29, 24],
+  [-36, -31, 26],
+  [-10, -33, 28],
+  [14, -46, 30],
+  [28, -72, 30],
+  [32, -102, 30],
+  [30, -132, 29],
+  [38, -160, 26],
+];
+
+/** Ore nodules: faceted brass nuggets standing along the raised neck, each with a facet seam. */
+const ore = (pts: [number, number, number][]) =>
+  pts.flatMap(([x, y, r]) => [
+    sub(
+      po(
+        'extra',
+        x - r,
+        y + r * 0.3,
+        x - r * 0.5,
+        y - r * 0.8,
+        x + r * 0.5,
+        y - r,
+        x + r,
+        y,
+        x + r * 0.4,
+        y + r,
+        x - r * 0.6,
+        y + r * 0.9,
+      ),
+      0.5,
+    ),
+    lw(`M${x - r * 0.5} ${y - r * 0.8}L${x} ${y}L${x + r * 0.4} ${y + r}`, 0.6),
+  ]);
+
+const kuprocoil = form({
+  id: 'kuprocoil',
+  family,
+  batch: 'P07',
+  plan: 'myriapod',
+  cls: 'l',
+  palette,
+  surface: 'chitin',
+  pieces: [
+    pc('legsF', 'legBF', 1, ...legs(body2, false, -8, [0, 1, 2, 3, 5, 7, 8, 9, 10, 11])),
+    pc(
+      'antF',
+      'earF',
+      2,
+      ...jointLeg(
+        'extra',
+        [
+          [58, -190],
+          [64, -216],
+          [88, -230],
+        ],
+        5.4,
+      ),
+    ),
+    px(
+      'crest',
+      'crest',
+      2,
+      { surface: 'stone', role: 'feature' },
+      ...ore([
+        [-8, -102, 15],
+        [-8, -134, 17],
+        [8, -166, 18],
+      ]),
+    ),
+    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2), ...ridges(body2, 3)),
+    pc('legs', 'legFN', 4, ...legs(body2, true, 0, [0, 1, 2, 10, 11])),
+    px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10)),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [68, -178],
+      [86, -182],
+    ],
+    size: 19,
+  },
+  head: [64, -172],
+  mouth: [92, -160],
+  center: [-10, -60],
+  motion: motion('slither', 'slam', 0.45, 0.025),
+  anatomy: ['legs', 'jaws'],
+  hook: 'copper ring plates with verdigris rims, reared up from a coil with an ore-nodule crest',
+});
+
+export default {
+  provenance: provenance('content/families/kuprapede/brief.ts', 'P07', 1),
+  arts: [kuprapede, kuprocoil],
+} satisfies FormArtModule;
