@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'fighting'],
       change:
-        'grows tall with long wing cases over a lowered abdomen and throws a straight jab; comet-tail streamers flow back from both fists',
+        'grows tall with long wing cases over a lowered abdomen and throws a straight jab; comet-tail streamers flow back from its jabbing fist',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
   ],

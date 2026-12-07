@@ -93,7 +93,8 @@ const shield = (x0: number, y0: number, x1: number, y1: number, w0: number, w1: 
 const walk = (pts: XY[], r: number, knees = true) => jointLeg('base', pts, r, { hook: 'second', knees });
 
 const rusejab = form({
-  k: 0.97,
+  k: 0.96,
+  dx: 6,
   id: 'rusejab',
   family,
   plan: 'mantid',
@@ -111,7 +112,7 @@ const rusejab = form({
           [-52, -70],
           [-80, -4],
         ],
-        6.2,
+        6.4,
       ),
       ...walk(
         [
@@ -119,7 +120,7 @@ const rusejab = form({
           [32, -74],
           [46, -4],
         ],
-        6.2,
+        6.4,
       ),
     ),
     px(
@@ -206,17 +207,14 @@ const rusejab = form({
   hook: 'raptorial forearms ending in round gold comet-head fists dotted with star clusters',
 });
 
-/** Comet-tail streamers: tapering wavy tubes flowing back from a club, alternately gold and pale. */
-const cometTail = (lines: XY[][], w: number): Prim[] =>
-  lines.map((pts, i) =>
-    sub(
-      pa(
-        i % 2 ? 'second' : 'accent',
-        tube(pts.map(([x, y], j) => [x, y, Math.max(5.6, w * (1 - j / pts.length))] as [number, number, number])),
-      ),
-      0.45,
-    ),
-  );
+/**
+ * Comet-tail streamers: long pointed streaks from a club at (x, y) back to each tip, alternately
+ * gold and pale, with a fine centre seam on the first.
+ */
+const cometTail = (x: number, y: number, tips: XY[], w: number): Prim[] => [
+  ...tips.map(([tx, ty], i) => sub(lf(i % 2 ? 'second' : 'accent', x, y, tx, ty, w - i * 3, i % 2 ? -6 : 6), 0.45)),
+  lw(`M${x} ${y}Q${R((x + (tips[0] as XY)[0]) / 2)} ${R((y + (tips[0] as XY)[1]) / 2 - 4)} ${R(x + ((tips[0] as XY)[0] - x) * 0.8)} ${R(y + ((tips[0] as XY)[1] - y) * 0.8)}`, 0.5),
+];
 
 const rusecomet = form({
   id: 'rusecomet',
@@ -254,17 +252,6 @@ const rusecomet = form({
       'armF',
       1,
       { ...chitin, role: 'feature' },
-      ...cometTail(
-        [
-          [
-            [60, -186],
-            [40, -204],
-            [16, -208],
-            [-8, -222],
-          ],
-        ],
-        12,
-      ),
       ...cometArm([2, -166], [28, -134], [60, -186], 18, 10),
     ),
     px(
@@ -338,27 +325,14 @@ const rusecomet = form({
       { ...chitin, role: 'hook' },
       ...cometArm([10, -166], [56, -134], [108, -150], 22, 11),
       ...cometTail(
+        108,
+        -150,
         [
-          [
-            [108, -150],
-            [80, -172],
-            [52, -176],
-            [30, -194],
-            [6, -196],
-          ],
-          [
-            [108, -150],
-            [78, -126],
-            [50, -118],
-            [28, -102],
-          ],
-          [
-            [108, -150],
-            [74, -150],
-            [52, -150],
-          ],
+          [6, -194],
+          [20, -142],
+          [30, -100],
         ],
-        15,
+        22,
       ),
       sub(ci('accent', 108, -150, 22), 0.55),
       ...stars(110, -151, 22),
@@ -375,7 +349,7 @@ const rusecomet = form({
   head: [32, -204],
   mouth: [38, -184],
   center: [-14, -110],
-  k: 0.92,
+  k: 0.9,
   dx: 2,
   motion: motion('sway', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
