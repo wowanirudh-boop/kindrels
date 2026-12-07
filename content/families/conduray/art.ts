@@ -161,7 +161,7 @@ const conduray = form({
   motion: motion('swim', 'swoop', 0.45, 0.04),
   anatomy: ['fins', 'tail', 'floating'],
   hook: 'twin kidney organs glowing cyan through a flat round golden disc, sparks crackling along its rim, a short straight paddle-finned tail',
-  dx: 4,
+  dx: 7,
 });
 
 export default {

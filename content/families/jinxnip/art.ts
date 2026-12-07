@@ -45,7 +45,7 @@ function wispTrail(a: XY, b: XY, len: number, angle: number, n = 3, curl = 0.4):
 function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
   const d = Math.sign(f[0] - h[0]) || 1;
   const a: XY = [R(k[0] + (f[0] - k[0]) * 0.62 + d * 8), R(k[1] + (f[1] - k[1]) * 0.6)];
-  const tip: XY = [f[0], -4];
+  const tip: XY = [f[0], -1];
   return [
     ca('base', ...h, ...k, r * 1.15, r * 0.9),
     sub(ca('base', ...k, ...a, r * 0.85, Math.max(6, r * 0.66)), 0.45),
@@ -115,7 +115,7 @@ const jinxnip = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('veil', 'tail1', 2.5, { role: 'feature', surface: 'gel' }, wispTrail([-60, -84], [-52, -50], 70, 168)),
+    px('veil', 'tail1', 4.5, { role: 'feature', surface: 'gel' }, wispTrail([-74, -66], [-34, -44], 56, 112, 3, 0.7)),
     pc(
       'legsF',
       'legBF',
@@ -166,9 +166,9 @@ const jinxstilt = form({
     px(
       'veil',
       'tail1',
-      2.5,
+      4.5,
       { role: 'feature', surface: 'gel' },
-      wispTrail([-84, -98], [-72, -56], 84, 166, 4),
+      wispTrail([-98, -74], [-46, -50], 70, 108, 3, 0.7),
     ),
     pc(
       'legsF',

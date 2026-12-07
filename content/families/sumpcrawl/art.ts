@@ -24,8 +24,8 @@ function walk(xs: number[], y: number, back: number, fore: number): { near: Prim
     const dx = -back + ((back + fore) * i) / (xs.length - 1);
     const h = Math.abs(xs[1]! - xs[0]!) / 2;
     const sep = (q: Prim) => (i ? sub(q, 0.5) : q);
-    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.55), y + 3], [r1(x + dx * 1.15), -5.2])));
-    far.push(sep(limb('second', [x + h, y - 4], [r1(x + h + dx * 0.6), y - 1], [r1(x + h + dx * 1.2), -5.2])));
+    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.5), y - 5], [r1(x + dx * 1.1), -5.2])));
+    far.push(sep(limb('second', [x + h, y - 2], [r1(x + h + dx * 0.5), y - 4], [r1(x + h + dx * 1.15), -5.2])));
   });
   return { near, far };
 }
@@ -68,14 +68,14 @@ const glands = (at: XY[], r: number, drip?: XY): Prim[] => [
   ...(drip ? [sub(lf('extra', drip[0], drip[1], drip[0] + 3, drip[1] + 18, 12, 0), 0.4)] : []),
 ];
 
-const bands = { kind: 'bands', fill: 'second', n: 10, size: 0.2 } as const;
+const bands = { kind: 'bands', fill: 'second', n: 10, size: 0.24 } as const;
 
 /* ------------------------------------- stage 1: a long, low, flat centipede on many legs */
 
 const legs1 = walk(
-  Array.from({ length: 11 }, (_, i) => -68 + i * 12.6),
-  -26,
-  22,
+  Array.from({ length: 12 }, (_, i) => -70 + i * 11.6),
+  -34,
+  26,
   10,
 );
 
@@ -91,11 +91,11 @@ const sumpcrawl = form({
       'cerci',
       'tail1',
       0,
-      limb('second', [-78, -34], [-92, -54], [-108, -74]),
-      limb('base', [-78, -30], [-96, -42], [-112, -50]),
+      limb('second', [-78, -42], [-92, -62], [-106, -84]),
+      limb('base', [-78, -38], [-96, -50], [-112, -56]),
     ),
     pc('legsF', 'legBF', 1, ...legs1.far),
-    pc('legs', 'legFN', 2, ...legs1.near),
+
     px(
       'body',
       'body',
@@ -104,30 +104,31 @@ const sumpcrawl = form({
       pa(
         'base',
         tube([
-          [-82, -32, 8],
-          [-68, -33, 11],
-          [-40, -34, 13],
-          [0, -34, 13],
-          [40, -35, 13],
-          [64, -37, 12],
+          [-82, -40, 8],
+          [-68, -41, 11],
+          [-40, -42, 12],
+          [0, -42, 12],
+          [40, -43, 12],
+          [64, -45, 11],
         ]),
       ),
     ),
+    pc('legs', 'legFN', 4, ...legs1.near),
     px(
       'glands',
       'body',
-      4,
+      5,
       { surface: 'glossy', role: 'hook' },
       ...glands(
         [
-          [-56, -46],
-          [-30, -47],
-          [-4, -47],
-          [22, -47],
-          [48, -48],
+          [-56, -53],
+          [-30, -54],
+          [-4, -54],
+          [22, -54],
+          [48, -55],
         ],
         8,
-        [-2, -46],
+        [-2, -53],
       ),
     ),
     px(
@@ -135,22 +136,22 @@ const sumpcrawl = form({
       'head',
       6,
       { surface: 'chitin' },
-      limb('second', [82, -44], [90, -74], [96, -110]),
-      limb('second', [88, -44], [102, -68], [114, -92]),
-      ...head(78, -36, 1, 4, false),
+      limb('second', [82, -52], [90, -80], [96, -114]),
+      limb('second', [88, -52], [102, -76], [114, -100]),
+      ...head(78, -44, 1, 4, false),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [78, -42],
-      [91, -40],
+      [78, -50],
+      [91, -48],
     ],
     size: 18,
     iris: 'accent',
   },
-  head: [78, -36],
-  mouth: [108, -22],
+  head: [78, -44],
+  mouth: [108, -30],
   center: [-6, -34],
   dx: -4,
   motion: motion('slither', 'strike', 0.6, 0.025),
@@ -161,9 +162,9 @@ const sumpcrawl = form({
 /* ------------------ stage 2: the front third reared, held legs out and forcipules spread */
 
 const legs2 = walk(
-  Array.from({ length: 8 }, (_, i) => -78 + i * 12),
-  -26,
-  22,
+  Array.from({ length: 9 }, (_, i) => -80 + i * 11.4),
+  -32,
+  26,
   8,
 );
 /** Legs held out from the reared column, bent at the knee, grasping forward. */
@@ -185,11 +186,11 @@ const sumpmaw = form({
       'cerci',
       'tail1',
       0,
-      limb('second', [-88, -36], [-100, -56], [-114, -76]),
-      limb('base', [-88, -32], [-104, -44], [-118, -52]),
+      limb('second', [-88, -42], [-100, -62], [-112, -82]),
+      limb('base', [-88, -38], [-104, -50], [-118, -58]),
     ),
     pc('legsF', 'legBF', 1, ...legs2.far, ...held([-90], 22, 'second', 4)),
-    pc('legs', 'legFN', 2, ...legs2.near),
+
     px(
       'body',
       'body',
@@ -198,12 +199,12 @@ const sumpmaw = form({
       pa(
         'base',
         tube([
-          [-92, -34, 9],
-          [-78, -35, 14],
-          [-50, -36, 17],
-          [-20, -37, 18],
-          [4, -40, 18],
-          [20, -54, 18],
+          [-92, -40, 9],
+          [-78, -41, 13],
+          [-50, -42, 16],
+          [-20, -43, 17],
+          [4, -46, 17],
+          [20, -58, 17],
         ]),
       ),
     ),
@@ -224,6 +225,7 @@ const sumpmaw = form({
       ),
       ...[-66, -88].map((y) => sub(ca('second', 8, y - 4, 42, y + 6, 5.4, 5.4), 0.4)),
     ),
+    pc('legs', 'legFN', 4, ...legs2.near),
     pc('held', 'armN', 5, ...held([-76, -100], 30, 'base', 0)),
     px(
       'glands',
@@ -232,14 +234,14 @@ const sumpmaw = form({
       { surface: 'glossy', role: 'hook' },
       ...glands(
         [
-          [-64, -52],
-          [-36, -54],
-          [-8, -56],
+          [-64, -57],
+          [-36, -59],
+          [-8, -61],
           [6, -78],
           [10, -100],
         ],
         9.5,
-        [-34, -52],
+        [-34, -57],
       ),
     ),
     px(
