@@ -3,7 +3,7 @@
  * branching), the synthetic move catalog, the content talent paths, Calls and type chart.
  */
 
-import { PATHS } from '../../../content/archetypes/paths';
+import { ELEMENT_TREES } from '../../../content/archetypes/elements';
 import { CONTENT } from '../../../content/index';
 import type { FamilyDef, FormDef, FormStage, LearnEntry } from '../../../src/contracts/form';
 import {
@@ -96,7 +96,7 @@ export function fixtureDb(): NpcTeamDb {
     families: families(),
     forms: new Map(FORMS.map((f) => [f.id, f])),
     moves: fxCatalog(),
-    archetypes: new Map(PATHS.entries.map((a: ArchetypeDef) => [a.id, a])),
+    archetypes: new Map(ELEMENT_TREES.entries.map((a: ArchetypeDef) => [a.id, a])),
     calls: CONTENT.calls,
     typeChart: CONTENT.typeChart,
   };

@@ -4,22 +4,15 @@
  */
 
 import { defineContent } from '../_lib';
-import type { PendingEffects } from '../calls/pending';
 import { CLASS_PROVENANCE } from './_shared';
 
 export const CLASS = defineContent('class', CLASS_PROVENANCE, [
   {
     id: 'tactician',
     name: 'Tactician',
-    passive: [{ kind: 'effect', effects: [] }],
+    passive: [{ kind: 'effect', effects: [{ kind: 'withdrawFollowUp', maxStamina: 10 }] }],
     enhancedCalls: ['withdraw', 'analyse'],
-    callMods: {},
+    callMods: { analyse: [{ kind: 'cpCostSet', cp: 0, usesPerBattle: 1 }] },
     fieldPerk: "scouting shows bracket opponents' last-used leads",
   },
 ]);
-
-/** Effects waiting for registered kinds (see `content/calls/pending.ts`). */
-export const PENDING_EFFECTS: PendingEffects = {
-  effects: [{ kind: 'withdrawFollowUp', maxStamina: 10 }],
-  callMods: { analyse: [{ kind: 'cpCostSet', cp: 0, usesPerBattle: 1 }] },
-};

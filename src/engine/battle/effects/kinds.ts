@@ -22,13 +22,16 @@
  *   staminaDrain  { amount, chance? }               the target loses stamina (5..50)
  *   revive        { num, den }                      item: a fainted Kindrel returns with num/den HP
  *
- * Calls and talents add their kinds from `../features/kinds` (track T13); the registry is one.
+ * Calls and talents add their kinds from `../features/kinds` (track T13), class passives from
+ * `../features/classKinds` and items from `progression/items/effectKinds` (track T14); the
+ * registry is one.
  */
 
 import type { StageStat, TerrainId } from '../../../contracts/battle';
 import { TYPE_IDS, type TypeId } from '../../../contracts/ids';
 import type { EffectSpec } from '../../../contracts/move';
 import { isMajorStatusId, type MajorStatusId, type VolatileStatusId } from '../../../contracts/statuses';
+import { ITEM_EFFECT_KINDS } from '../../progression/items/effectKinds';
 import { STAGE_STATS } from '../core/state';
 import { FEATURE_EFFECT_KINDS } from '../features/kinds';
 import type { SideConditionId } from '../field/sideConditions';
@@ -290,12 +293,13 @@ export const CATALOG_EFFECT_KINDS: readonly EffectKindDef[] = [
   },
 ];
 
-/** A fresh registry with every kind (built-in, catalog, Calls and talents); add more with `register`. */
+/** A fresh registry with every kind (built-in, catalog, Calls, talents, classes, items); add more with `register`. */
 export function createEffectRegistry(): EffectRegistry {
   const r = new EffectRegistry();
   for (const def of BUILTIN_EFFECT_KINDS) r.register(def);
   for (const def of CATALOG_EFFECT_KINDS) r.register(def);
   for (const def of FEATURE_EFFECT_KINDS) r.register(def);
+  for (const def of ITEM_EFFECT_KINDS) r.register(def);
   return r;
 }
 
