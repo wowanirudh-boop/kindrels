@@ -1,0 +1,34 @@
+{
+  "name": "kindrels",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Kindrels: Eight Horizons, an original creature-collecting RPG",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "layers": "depcruise src content tests tools --config .dependency-cruiser.cjs",
+    "purity": "node tools/purity/check.mjs",
+    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run test"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "@fontsource/nunito": "5.3.1",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@swc/core": "1.16.30",
+    "@types/node": "22.20.7",
+    "dependency-cruiser": "18.9.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

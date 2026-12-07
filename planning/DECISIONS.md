@@ -14,4 +14,6 @@ Minor decisions taken by the assistant, each with its rationale. Major decisions
 | 2026-12-07 | Every championship final stage has at least one rival battle. | §5 v0.8 and v0.51 require a rival battle (REVIEW D7, m7). |
 | 2026-12-07 | Expertise is stored as 0–100 points per type and converted only through `expertiseFraction(points)` (100 points = 30%). | One scale for all areas (REVIEW C8). |
 | 2026-12-07 | Catalog plan: 360 families for 800 forms, as in the creature-design draft. | Its arithmetic checks out (800 forms, 1,120 shared catalog entries) (REVIEW N11). |
-
+| 2026-12-07 | The determinism check bans `Math.random`, `Date.now`, `performance.now` and `crypto.getRandomValues` in `src/contracts`, `src/engine` and `content/`. | Wall-clock reads break replays as surely as ambient randomness; time is passed in from the game layer. |
+| 2026-12-07 | dependency-cruiser parses with swc (`@swc/core`), not the TypeScript compiler. | dependency-cruiser 18.9 cannot use the TypeScript 7.0 API; checked with planted violations (engine → game, engine → Phaser, content → engine, content → Phaser), all four caught. Revisit at TypeScript 7.1. |
+| 2026-12-07 | `noUncheckedIndexedAccess` is on from the start. | Array and record lookups by id are common in content code; turning it on later would mean a large retrofit. |
