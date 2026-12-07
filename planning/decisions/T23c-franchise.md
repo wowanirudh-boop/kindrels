@@ -22,3 +22,26 @@ Recorded by the T23c-franchise track session. Each line: decision, rationale.
 12. **Before/after sheets** use the T23b-d method (line-up band, before above after, 75%), quantised to 256 colours to stay small (all under 100 KB).
 13. **Twigbrawl catalog text** in `tools/family-data/overrides.ts` now matches the stick-mantis art (approved by the integrator).
 14. **Review fixes after the integrator's look:** nectwade hind legs anchored by thighs; rheokit hatchling without the mooring post and Rheowyrm belly-down; cogwhorl stage-1 head and eyes enlarged; squallow redrawn in side view. Grades for every family are in the review notes.
+15. **Data follow-ups: pinned gameplay anatomy versus the new art** (integrator ruling: fine under pins, listed for the data and balance tracks). Gameplay reads the pinned `FormDef.anatomy`; the briefs and art carry the new animals' tags. Forms whose two sets differ (gameplay → art):
+   - noctkit: gameplay [legs, tail, jaws] vs art [legs, tail, hands, jaws]
+   - noctvolt: gameplay [legs, tail, jaws] vs art [legs, tail, hands, jaws]
+   - rheokit: gameplay [legs, wings, tail, jaws, claws, horns] vs art [legs, tail, jaws, claws]
+   - rheowyrm: gameplay [legs, wings, tail, jaws, claws, horns] vs art [legs, tail, jaws, claws]
+   - rheostorm: gameplay [legs, wings, tail, jaws, claws, horns] vs art [legs, tail, jaws, claws]
+   - rheoblaze: gameplay [legs, wings, tail, jaws, claws, horns] vs art [legs, tail, jaws, claws]
+   - cogwhorl: gameplay [shell, tentacles] vs art [jaws, shell, noLegs]
+   - cogchamber: gameplay [shell, tentacles] vs art [jaws, shell, noLegs]
+   - cogsage: gameplay [shell, tentacles] vs art [jaws, shell, noLegs]
+   - ammorbit: gameplay [shell, tentacles, floating] vs art [roots, tentacles]
+   - snugcheek: gameplay [legs, tail, jaws, hands] vs art [legs, jaws, hands]
+   - stashcheek: gameplay [legs, tail, jaws, hands] vs art [legs, jaws, hands, claws]
+   - whambud: gameplay [legs, tail, jaws, claws] vs art [beak, wings, legs, tail, claws]
+   - whamdome: gameplay [legs, tail, jaws, claws] vs art [beak, wings, legs, tail, claws]
+   - chandlewisp: gameplay [floating, hands] vs art [fins, tail, noLegs, stinger, floating]
+   - croakbrawl: gameplay [hands, legs, jaws] vs art [hands, legs, tail]
+   - pagofin: gameplay [fins, jaws, tail] vs art [fins, jaws, tail, noLegs]
+   - pagofloe: gameplay [fins, jaws, tail] vs art [fins, jaws, tail, noLegs]
+   - pagorime: gameplay [fins, jaws, tail, horns] vs art [fins, jaws, tail, noLegs]
+   - xylodrake: gameplay [legs, jaws, horns, hands] vs art [legs, jaws, horns]
+
+   The most visible: the rheokit line keeps wings and horns in gameplay (a wingless, hornless gharial now); cogwhorl and ammorbit keep shell (no shell now); croakbrawl and whambud keep jaws (a bill and a beak now); chandlewisp keeps hands (a fish now).
