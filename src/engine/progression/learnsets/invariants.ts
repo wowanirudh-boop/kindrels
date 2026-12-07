@@ -8,8 +8,8 @@ import type { ContentDb } from '../../../contracts/content';
 import type { FormDef } from '../../../contracts/form';
 import type { FormId } from '../../../contracts/ids';
 import type { MoveDef } from '../../../contracts/move';
-import { learnsetIssues as bandIssues } from '../validators/learnsets';
 import { canUse } from '../library/library';
+import { learnsetIssues as bandIssues } from '../validators/learnsets';
 import { HIGH_TIER, HIGH_TIER_BY_LEVEL, inTierWindow, tierWindow } from './tiers';
 
 export const LEARNSET_ISSUE_CODES = [
@@ -60,7 +60,8 @@ export function learnsetInvariantIssues(form: FormDef, moves: Moves): LearnsetIs
         `${form.id} learns ${moveId} (tier ${move.learnTier}) at level ${level}, which takes tier ${w.lo}–${w.hi}`,
       );
     }
-    if (!canUse(form, move)) add('learnset-incompatible', `${form.id} cannot use ${moveId} (needs ${move.requires.join(', ')})`);
+    if (!canUse(form, move))
+      add('learnset-incompatible', `${form.id} cannot use ${moveId} (needs ${move.requires.join(', ')})`);
     if (level <= HIGH_TIER_BY_LEVEL && move.learnTier >= HIGH_TIER) highTierEarly = true;
   }
   if (!highTierEarly)

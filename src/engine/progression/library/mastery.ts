@@ -11,15 +11,19 @@ import type { EquippedMove, LibraryEntry, MasteryTrack, MoveDef, MoveVariant } f
 import { MIN_STAMINA_COST_MUL } from '../../battle/core/constants';
 
 /** Cumulative points needed for ranks 1..5. */
-export const MASTERY_RANK_THRESHOLDS: readonly number[] = Object.freeze([8, 20, 36, 56, 80]);
+export const MASTERY_RANK_POINTS = Object.freeze([8, 20, 36, 56, 80] as const);
 export const MAX_MASTERY_RANK = 5;
 export type MasteryRank = 0 | 1 | 2 | 3 | 4 | 5;
 
-/** From this level ratio up, a use earns min(MASTERY_RATIO_CAP, r) points. */
+/** From this level ratio up, a use earns min(MASTERY_MAX_PER_USE, r) points. */
 export const MASTERY_FULL_RATIO = 0.75;
-export const MASTERY_RATIO_CAP = 1.5;
+export const MASTERY_MAX_PER_USE = 1.5;
 /** Below the full ratio a use earns r^MASTERY_WEAK_EXPONENT. */
 export const MASTERY_WEAK_EXPONENT = 4;
+/** Mastery points are stored to hundredths (r = 0.5 gives 0.0625, stored as 0.06). */
+export const MASTERY_STEPS_PER_POINT = 100;
+/** Assumed: each combo use earns one point (the drafts give no combo rate). */
+export const COMBO_MASTERY_PER_USE = 1;
 
 /** Training facilities raise mastery up to this rank without battle use. */
 export const TRAINING_MAX_RANK: MasteryRank = 2;
@@ -43,28 +47,33 @@ export const MASTERY_TRACK_PER_RANK = Object.freeze({
   stamina: 0.04,
 });
 
-/** Mastery points for one meaningful use at level ratio r = foe level / user level. */
-export function masteryGain(r: number): number {
-  if (!(r > 0)) return 0;
-  if (r >= MASTERY_FULL_RATIO) return Math.min(MASTERY_RATIO_CAP, r);
+/** Mastery points for one meaningful use at level ratio r = foe level / user level (unrounded). */
+export function masteryPerUse(r: number): number {
+  if (!(r >= 0)) throw new RangeError(`level ratio must be a non-negative number, got ${r}`);
+  if (r >= MASTERY_FULL_RATIO) return Math.min(MASTERY_MAX_PER_USE, r);
   return r ** MASTERY_WEAK_EXPONENT;
+}
+
+/** Points rounded to the stored precision (hundredths). */
+export function roundMastery(points: number): number {
+  return Math.round(points * MASTERY_STEPS_PER_POINT) / MASTERY_STEPS_PER_POINT;
 }
 
 /** The rank reached with these points. */
 export function masteryRank(points: number): MasteryRank {
   let rank = 0;
-  for (const t of MASTERY_RANK_THRESHOLDS) if (points >= t) rank++;
+  for (const t of MASTERY_RANK_POINTS) if (points >= t) rank++;
   return rank as MasteryRank;
 }
 
 /** Points needed to reach a rank (0 for rank 0). */
 export function pointsForRank(rank: MasteryRank): number {
-  return rank === 0 ? 0 : (MASTERY_RANK_THRESHOLDS[rank - 1] as number);
+  return rank === 0 ? 0 : (MASTERY_RANK_POINTS[rank - 1] as number);
 }
 
 /** A library entry after one meaningful use at level ratio r. */
 export function recordMasteryUse<E extends { masteryPts: number }>(entry: E, r: number): E {
-  return { ...entry, masteryPts: entry.masteryPts + masteryGain(r) };
+  return { ...entry, masteryPts: roundMastery(entry.masteryPts + masteryPerUse(r)) };
 }
 
 /**
@@ -74,11 +83,15 @@ export function recordMasteryUse<E extends { masteryPts: number }>(entry: E, r: 
 export function applyTraining<E extends { masteryPts: number }>(entry: E, points: number): E {
   const cap = pointsForRank(TRAINING_MAX_RANK);
   if (points <= 0 || entry.masteryPts >= cap) return entry;
-  return { ...entry, masteryPts: Math.min(cap, entry.masteryPts + points) };
+  return { ...entry, masteryPts: roundMastery(Math.min(cap, entry.masteryPts + points)) };
 }
 
 /** Why a variant choice is refused, or null when it is allowed. */
-export function variantChoiceProblem(entry: LibraryEntry, move: MoveDef, variantId: string | null): string | null {
+export function variantChoiceProblem(
+  entry: LibraryEntry,
+  move: MoveDef,
+  variantId: string | null,
+): string | null {
   if (variantId === null) return null;
   if (masteryRank(entry.masteryPts) < VARIANT_UNLOCK_RANK)
     return `${move.name} needs mastery rank ${VARIANT_UNLOCK_RANK} before a variant can be chosen`;

@@ -19,7 +19,14 @@ import {
 import { MIN_STAMINA_COST_MUL } from '../../battle/core/constants';
 import { effectSpecProblems, HAZARD_SIDE_CONDITIONS } from './effectKinds';
 
-export const MOVE_ISSUE_CODES = ['move-schema', 'move-rule', 'move-variant', 'move-effect', 'catalog-duplicate', 'catalog-coverage'] as const;
+export const MOVE_ISSUE_CODES = [
+  'move-schema',
+  'move-rule',
+  'move-variant',
+  'move-effect',
+  'catalog-duplicate',
+  'catalog-coverage',
+] as const;
 export type MoveIssueCode = (typeof MOVE_ISSUE_CODES)[number];
 
 export interface MoveIssue {
@@ -113,13 +120,16 @@ export function moveIssues(m: MoveDef): MoveIssue[] {
     'hazard',
     m.effects.some((e) => e.kind === 'sideCondition' && HAZARD_SIDE_CONDITIONS.includes(e.id as string)),
   );
-  agree('priority', m.priority > 0);
+  // Priority attacks carry the tag; guard moves go first without it.
+  if (tagged('priority') ? m.priority <= 0 : m.priority > 0 && m.category !== 'status')
+    rule(`the "priority" tag and the move's priority disagree`);
   if (tagged('guard') && (m.category !== 'status' || m.staminaTier !== 'defensive'))
     rule('guard moves are defensive-tier status moves');
   if (tagged('contact') && m.category !== 'physical') rule('only physical moves make contact');
 
   for (const e of m.effects)
-    for (const p of effectSpecProblems(e)) out.push({ code: 'move-effect', moveId: m.id, message: `${at}: ${p}` });
+    for (const p of effectSpecProblems(e))
+      out.push({ code: 'move-effect', moveId: m.id, message: `${at}: ${p}` });
 
   // Variants.
   const variantIds = new Set<string>();
@@ -132,11 +142,17 @@ export function moveIssues(m: MoveDef): MoveIssue[] {
     if (!v.name?.trim()) bad('has no name');
     const changes = [v.powerMul, v.accuracyAdd, v.staminaCostMul].filter((x) => x !== undefined).length;
     if (changes === 0 && !v.effects?.length) bad('changes nothing');
-    if (v.powerMul !== undefined && (m.category === 'status' || v.powerMul <= 1 || v.powerMul > VARIANT_MAX_POWER_MUL))
+    if (
+      v.powerMul !== undefined &&
+      (m.category === 'status' || v.powerMul <= 1 || v.powerMul > VARIANT_MAX_POWER_MUL)
+    )
       bad(`powerMul must be in (1, ${VARIANT_MAX_POWER_MUL}] on a damaging move`);
     if (
       v.accuracyAdd !== undefined &&
-      (m.accuracy === null || !Number.isInteger(v.accuracyAdd) || v.accuracyAdd < 1 || v.accuracyAdd > VARIANT_MAX_ACCURACY_ADD)
+      (m.accuracy === null ||
+        !Number.isInteger(v.accuracyAdd) ||
+        v.accuracyAdd < 1 ||
+        v.accuracyAdd > VARIANT_MAX_ACCURACY_ADD)
     )
       bad(`accuracyAdd must be 1–${VARIANT_MAX_ACCURACY_ADD} on a move that can miss`);
     if (v.staminaCostMul !== undefined && (v.staminaCostMul < MIN_STAMINA_COST_MUL || v.staminaCostMul >= 1))
@@ -147,7 +163,9 @@ export function moveIssues(m: MoveDef): MoveIssue[] {
 }
 
 /** Moves per type and learn tier: `[type][tier − 1]`, all moves and those needing no anatomy. */
-export function catalogCoverage(moves: Iterable<MoveDef>): Record<TypeId, { all: number[]; unrestricted: number[] }> {
+export function catalogCoverage(
+  moves: Iterable<MoveDef>,
+): Record<TypeId, { all: number[]; unrestricted: number[] }> {
   const out = Object.fromEntries(
     TYPE_IDS.map((t) => [t, { all: [0, 0, 0, 0, 0, 0], unrestricted: [0, 0, 0, 0, 0, 0] }]),
   ) as Record<TypeId, { all: number[]; unrestricted: number[] }>;
@@ -155,7 +173,8 @@ export function catalogCoverage(moves: Iterable<MoveDef>): Record<TypeId, { all:
     const row = out[m.type];
     if (!row || !LEARN_TIERS.includes(m.learnTier)) continue;
     row.all[m.learnTier - 1] = (row.all[m.learnTier - 1] ?? 0) + 1;
-    if (m.requires.length === 0) row.unrestricted[m.learnTier - 1] = (row.unrestricted[m.learnTier - 1] ?? 0) + 1;
+    if (m.requires.length === 0)
+      row.unrestricted[m.learnTier - 1] = (row.unrestricted[m.learnTier - 1] ?? 0) + 1;
   }
   return out;
 }
@@ -169,12 +188,21 @@ export function moveCatalogIssues(moves: Iterable<MoveDef>): MoveIssue[] {
   for (const m of list) {
     const key = m.name.trim().toLowerCase();
     const prev = names.get(key);
-    if (prev) out.push({ code: 'catalog-duplicate', moveId: m.id, message: `"${m.name}" is also the name of "${prev}"` });
+    if (prev)
+      out.push({
+        code: 'catalog-duplicate',
+        moveId: m.id,
+        message: `"${m.name}" is also the name of "${prev}"`,
+      });
     else names.set(key, m.id);
     for (const v of m.variants) {
       const owner = variants.get(v.id);
       if (owner && owner !== m.id)
-        out.push({ code: 'catalog-duplicate', moveId: m.id, message: `variant id "${v.id}" is also used by "${owner}"` });
+        out.push({
+          code: 'catalog-duplicate',
+          moveId: m.id,
+          message: `variant id "${v.id}" is also used by "${owner}"`,
+        });
       else variants.set(v.id, m.id);
     }
   }

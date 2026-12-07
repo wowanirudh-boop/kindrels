@@ -9,7 +9,7 @@
  * Pure and deterministic: the same form, catalog and options always give the same plan.
  */
 import type { FormDef, LearnEntry } from '../../../contracts/form';
-import { TYPE_IDS, type MoveId, type TypeId } from '../../../contracts/ids';
+import { type MoveId, TYPE_IDS, type TypeId } from '../../../contracts/ids';
 import type { MoveCategory, MoveDef } from '../../../contracts/move';
 import type { TypeChart } from '../../../contracts/typechart';
 import { LEARN_LEVELS } from '../bands/learnLevels';
@@ -36,7 +36,7 @@ export const PLAN_POOL_SHARE: Readonly<Record<PlanPool, number>> = Object.freeze
 /** Target share of each kind of move: the form's stronger attacking side, the other side, status. */
 export const PLAN_KIND_SHARE = Object.freeze({ preferred: 0.5, other: 0.2, status: 0.3 });
 
-/** Coverage types a generated plan draws from when none are given. */
+/** Coverage types a generated plan draws from when none are given (one more for Normal forms). */
 export const DEFAULT_COVERAGE_TYPES = 2;
 
 /** Scoring weights: pool balance first, then preferring the slot's own tier, then kind balance. */
@@ -59,7 +59,11 @@ export interface GeneratedPlan {
 }
 
 /** Attacking types that hit the most types super-effectively that `own` does not, best first. */
-export function chooseCoverageTypes(own: readonly TypeId[], chart: TypeChart | undefined, n: number): TypeId[] {
+export function chooseCoverageTypes(
+  own: readonly TypeId[],
+  chart: TypeChart | undefined,
+  n: number,
+): TypeId[] {
   const hitsHard = (t: TypeId) => new Set(TYPE_IDS.filter((d) => chart?.[t]?.[d] === 2));
   const covered = new Set<TypeId>();
   for (const t of own) for (const d of hitsHard(t)) covered.add(d);
@@ -96,11 +100,7 @@ interface Candidate {
  * fit (as the generator does), other slots take the lowest-tier move that fits. Windows only
  * move upward, so taking the lowest tier first is optimal.
  */
-function feasible(
-  levels: readonly number[],
-  pinned: readonly MoveDef[],
-  free: readonly number[],
-): boolean {
+function feasible(levels: readonly number[], pinned: readonly MoveDef[], free: readonly number[]): boolean {
   const tiers = [...free].sort((a, b) => a - b);
   let p = 0;
   for (const level of levels) {
@@ -130,18 +130,23 @@ export function generatePlan(
 ): GeneratedPlan {
   const schedule = opts.schedule ?? LEARN_LEVELS;
   const own = [...form.types] as TypeId[];
-  const coverage = [...(opts.coverage ?? chooseCoverageTypes(own, opts.chart, DEFAULT_COVERAGE_TYPES))];
+  const coverage = [
+    ...(opts.coverage ??
+      chooseCoverageTypes(own, opts.chart, DEFAULT_COVERAGE_TYPES + (own.includes('normal') ? 1 : 0))),
+  ];
   const preferred: MoveCategory = form.base.atk >= form.base.spa ? 'physical' : 'special';
   const poolOf = (t: TypeId): PlanPool | null =>
     own.includes(t) ? 'own' : t === 'normal' ? 'normal' : coverage.includes(t) ? 'coverage' : null;
-  const kindOf = (m: MoveDef): Kind => (m.category === 'status' ? 'status' : m.category === preferred ? 'preferred' : 'other');
+  const kindOf = (m: MoveDef): Kind =>
+    m.category === 'status' ? 'status' : m.category === preferred ? 'preferred' : 'other';
 
   const all = [...catalog].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const byId = new Map(all.map((m) => [m.id as string, m]));
   const pinned: MoveDef[] = (opts.pinned ?? []).map((id) => {
     const m = byId.get(id);
     if (!m) throw new RangeError(`${form.id}: pinned move "${id}" is not in the catalog`);
-    if (!canUse(form, m)) throw new RangeError(`${form.id}: pinned move "${id}" needs ${m.requires.join(', ')}`);
+    if (!canUse(form, m))
+      throw new RangeError(`${form.id}: pinned move "${id}" needs ${m.requires.join(', ')}`);
     return m;
   });
   if (new Set(pinned.map((m) => m.id)).size !== pinned.length)
@@ -168,14 +173,19 @@ export function generatePlan(
       pool.filter((c) => !used.has(c.move.id) && c.move.id !== except).map((c) => c.move.learnTier as number);
     const next = pinned[p];
     if (next && next.learnTier < w.lo)
-      throw new RangeError(`${form.id}: pinned move "${next.id}" (tier ${next.learnTier}) cannot be placed by level ${level}`);
+      throw new RangeError(
+        `${form.id}: pinned move "${next.id}" (tier ${next.learnTier}) cannot be placed by level ${level}`,
+      );
     let chosen: Candidate | null = null;
     if (next && next.learnTier <= w.hi) {
       chosen = { move: next, pool: poolOf(next.type) ?? 'coverage', kind: kindOf(next) };
       p++;
     } else {
       // A tier IV+ move is needed by level 180 if none has come yet and this is the last chance.
-      const lastHighChance = !highTierEarly && level <= HIGH_TIER_BY_LEVEL && !rest.some((l) => l <= HIGH_TIER_BY_LEVEL && tierWindow(l).hi >= HIGH_TIER);
+      const lastHighChance =
+        !highTierEarly &&
+        level <= HIGH_TIER_BY_LEVEL &&
+        !rest.some((l) => l <= HIGH_TIER_BY_LEVEL && tierWindow(l).hi >= HIGH_TIER);
       const n = i + 1;
       const score = (c: Candidate) =>
         PLAN_WEIGHTS.pool * (PLAN_POOL_SHARE[c.pool] * n - poolCount[c.pool]) +
@@ -193,7 +203,7 @@ export function generatePlan(
         }
       if (!chosen)
         throw new RangeError(
-          `${form.id}: no move of tier ${w.lo}–${w.hi} fits slot ${i + 1} (level ${level}) from types ${[...own, 'normal', ...coverage].join(', ')}`,
+          `${form.id}: no move of tier ${w.lo}–${w.hi} fits slot ${i + 1} (level ${level}) from types ${[...new Set([...own, 'normal', ...coverage])].join(', ')}`,
         );
     }
     used.add(chosen.move.id);

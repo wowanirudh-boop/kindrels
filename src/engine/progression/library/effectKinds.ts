@@ -14,7 +14,16 @@ import type { EffectSpec } from '../../../contracts/move';
 import { MAJOR_STATUS_IDS, VOLATILE_STATUS_IDS } from '../../../contracts/statuses';
 
 /** Battle weathers a move may set (combat's mapping of `FieldWeather`, without 'none'). */
-export const MOVE_WEATHERS = ['rain', 'storm', 'sun', 'sandstorm', 'snow', 'fog', 'gale', 'starfall'] as const;
+export const MOVE_WEATHERS = [
+  'rain',
+  'storm',
+  'sun',
+  'sandstorm',
+  'snow',
+  'fog',
+  'gale',
+  'starfall',
+] as const;
 /** Side conditions a move may set; `shards` and `caltrops` are hazards. */
 export const MOVE_SIDE_CONDITIONS = ['barrier', 'ward', 'followingWind', 'shards', 'caltrops'] as const;
 export const HAZARD_SIDE_CONDITIONS: readonly string[] = ['shards', 'caltrops'];
@@ -25,13 +34,17 @@ type Check = (spec: EffectSpec) => string[];
 const oneOf =
   (key: string, values: readonly string[]): Check =>
   (s) =>
-    typeof s[key] === 'string' && values.includes(s[key] as string) ? [] : [`${key} must be one of ${values.join(', ')}`];
+    typeof s[key] === 'string' && values.includes(s[key] as string)
+      ? []
+      : [`${key} must be one of ${values.join(', ')}`];
 const intIn =
   (key: string, lo: number, hi: number, optional = false): Check =>
   (s) => {
     const v = s[key];
     if (v === undefined && optional) return [];
-    return Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? [] : [`${key} must be an integer ${lo}–${hi}`];
+    return Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi
+      ? []
+      : [`${key} must be an integer ${lo}–${hi}`];
   };
 const fraction =
   (key: string): Check =>
@@ -52,7 +65,13 @@ const chance = intIn('chance', 1, 99, true);
 /** Every kind the catalog may use, with a check of its parameters. */
 export const CATALOG_EFFECT_KINDS: Readonly<Record<string, Check>> = Object.freeze({
   /** Stat stages: `{ stat, by: −3..3 (not 0), chance?, self? }`. */
-  stages: all(oneOf('stat', STAGE_STATS), intIn('by', -3, 3), (s) => (s.by === 0 ? ['by must not be 0'] : []), chance, flag('self')),
+  stages: all(
+    oneOf('stat', STAGE_STATS),
+    intIn('by', -3, 3),
+    (s) => (s.by === 0 ? ['by must not be 0'] : []),
+    chance,
+    flag('self'),
+  ),
   /** A major status: `{ status, chance? }`. */
   status: all(oneOf('status', MAJOR_STATUS_IDS), chance),
   /** A volatile status: `{ status, chance?, self? }`. */
@@ -70,7 +89,9 @@ export const CATALOG_EFFECT_KINDS: Readonly<Record<string, Check>> = Object.free
   /** Adds a side condition on the move's target side: `{ id }`. */
   sideCondition: oneOf('id', MOVE_SIDE_CONDITIONS),
   /** Hits several times: `{ min, max }`, 2 ≤ min ≤ max ≤ 5. */
-  multiHit: all(intIn('min', 2, 5), intIn('max', 2, 5), (s) => ((s.min as number) > (s.max as number) ? ['min must not exceed max'] : [])),
+  multiHit: all(intIn('min', 2, 5), intIn('max', 2, 5), (s) =>
+    (s.min as number) > (s.max as number) ? ['min must not exceed max'] : [],
+  ),
   /** Raises the critical-hit stage for this move: `{ by: 1..2 }`. */
   critStage: intIn('by', 1, 2),
   /** The target loses stamina: `{ amount: 5..50 }`. */

@@ -49,8 +49,7 @@ export function levelMovesetFor(
   const out: MoveDef[] = [];
   const room = slots.moves;
   const attackRoom = Math.max(1, room - Math.min(NPC_MAX_STATUS_MOVES, statuses.length));
-  for (const m of attacks)
-    if (out.length < attackRoom && !out.some((o) => o.type === m.type)) out.push(m);
+  for (const m of attacks) if (out.length < attackRoom && !out.some((o) => o.type === m.type)) out.push(m);
   for (const m of statuses.slice(0, NPC_MAX_STATUS_MOVES)) if (out.length < room) out.push(m);
   for (const m of attacks) if (out.length < room && !out.includes(m)) out.push(m);
 
@@ -67,7 +66,10 @@ export function levelMovesetFor(
 }
 
 /** Binds `LevelMoveset` to a content database (the contract's factory). */
-export function makeLevelMoveset(db: Pick<ContentDb, 'forms' | 'moves'>, slots: LoadoutSlots = LOADOUT_SLOTS): LevelMoveset {
+export function makeLevelMoveset(
+  db: Pick<ContentDb, 'forms' | 'moves'>,
+  slots: LoadoutSlots = LOADOUT_SLOTS,
+): LevelMoveset {
   return (formId: FormId, level: number, kitTier: KitTier) => {
     const form = db.forms.get(formId);
     if (!form) throw new RangeError(`unknown form "${formId}"`);

@@ -28,7 +28,12 @@ export function rolesCompatible(a: ComboRole, b: ComboRole): boolean {
 export const BASIC_COMBO_MAX_LEARN_TIER: LearnTier = 3;
 
 /** Mastery rank both components need, per combo tier. */
-export const COMBO_MIN_COMPONENT_RANK: Readonly<Record<ComboTier, number>> = Object.freeze({ 1: 1, 2: 3, 3: 4, 4: 5 });
+export const COMBO_MIN_COMPONENT_RANK: Readonly<Record<ComboTier, number>> = Object.freeze({
+  1: 1,
+  2: 3,
+  3: 4,
+  4: 5,
+});
 
 /** Talent effect kinds that unlock tier 3 and tier 4 combos (owned by the talent track). */
 export const COMBO_REACTIVE_TALENT_KIND = 'comboReactive';

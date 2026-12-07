@@ -1,6 +1,7 @@
 /** Validation of predefined (tier 1) combo recipes against the move catalog. */
-import type { ComboDef, MoveDef } from '../../../contracts/move';
+
 import { CONTENT_ID_PATTERN } from '../../../contracts/ids';
+import type { ComboDef, MoveDef } from '../../../contracts/move';
 import { BASIC_COMBO_MAX_LEARN_TIER, COMBO_NAME_MAX, rolesCompatible } from './rules';
 
 export interface ComboRecipeIssue {
@@ -8,7 +9,10 @@ export interface ComboRecipeIssue {
   message: string;
 }
 
-export function comboRecipeIssues(combos: Iterable<ComboDef>, moves: ReadonlyMap<string, MoveDef>): ComboRecipeIssue[] {
+export function comboRecipeIssues(
+  combos: Iterable<ComboDef>,
+  moves: ReadonlyMap<string, MoveDef>,
+): ComboRecipeIssue[] {
   const out: ComboRecipeIssue[] = [];
   const names = new Map<string, string>();
   const pairs = new Map<string, string>();
@@ -35,7 +39,8 @@ export function comboRecipeIssues(combos: Iterable<ComboDef>, moves: ReadonlyMap
     for (const m of [ma, mb])
       if (m.learnTier > BASIC_COMBO_MAX_LEARN_TIER)
         bad(`${m.id} is learn tier ${m.learnTier}; recipes use tier ≤ ${BASIC_COMBO_MAX_LEARN_TIER}`);
-    if (!rolesCompatible(ma.comboRole, mb.comboRole)) bad(`roles ${ma.comboRole} + ${mb.comboRole} do not combine`);
+    if (!rolesCompatible(ma.comboRole, mb.comboRole))
+      bad(`roles ${ma.comboRole} + ${mb.comboRole} do not combine`);
   }
   return out;
 }

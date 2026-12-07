@@ -81,7 +81,13 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
     if (masteryRank(entry.masteryPts) < minRank)
       return no('insufficient', `${m.name} needs mastery rank ${minRank}.`);
   }
-  if (k.combos.some((c) => c.comboId === playerComboId(req.tier, a, b) || (req.tier === 1 && c.components[0] === a && c.components[1] === b && c.tier === 1)))
+  if (
+    k.combos.some(
+      (c) =>
+        c.comboId === playerComboId(req.tier, a, b) ||
+        (req.tier === 1 && c.components[0] === a && c.components[1] === b && c.tier === 1),
+    )
+  )
     return no('incompatible', 'It already knows this combo.');
 
   if (req.tier === 1) {
@@ -90,15 +96,20 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
   }
   if (!ctx.atFacility) return no('insufficient', 'Combos are created at a training facility.');
   const name = req.name?.trim() ?? '';
-  if (name === '' || name.length > COMBO_NAME_MAX) return no('incompatible', `Give the combo a name of 1–${COMBO_NAME_MAX} characters.`);
+  if (name === '' || name.length > COMBO_NAME_MAX)
+    return no('incompatible', `Give the combo a name of 1–${COMBO_NAME_MAX} characters.`);
   if (!rolesCompatible(ma.comboRole, mb.comboRole))
-    return no('incompatible', `${ma.name} (${ma.comboRole}) and ${mb.name} (${mb.comboRole}) do not combine.`);
+    return no(
+      'incompatible',
+      `${ma.name} (${ma.comboRole}) and ${mb.name} (${mb.comboRole}) do not combine.`,
+    );
   if (req.tier === 3) {
     if (!hasTalentEffect(ctx.talents, COMBO_REACTIVE_TALENT_KIND))
       return no('insufficient', 'Needs a talent that unlocks conditional and reactive combos.');
     if (!req.trigger) return no('incompatible', 'A conditional or reactive combo needs a trigger.');
     const res = req.resolution ?? 'conditional';
-    if (!comboResolutionsFor(3).includes(res)) return no('incompatible', `Tier 3 combos are conditional or reactive.`);
+    if (!comboResolutionsFor(3).includes(res))
+      return no('incompatible', `Tier 3 combos are conditional or reactive.`);
   }
   if (req.tier === 4) {
     if (!form.final) return no('insufficient', 'Signature combos need a final form.');
@@ -116,7 +127,12 @@ function basicRecipe(db: Db, a: MoveId, b: MoveId) {
 }
 
 /** Creates the combo (gates as in `comboGate`); it starts at mastery 0 and unequipped. */
-export function createCombo(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: Db): Result<Kindrel, LockReason> {
+export function createCombo(
+  k: Kindrel,
+  req: ComboRequest,
+  ctx: ComboContext,
+  db: Db,
+): Result<Kindrel, LockReason> {
   const reason = comboGate(k, req, ctx, db);
   if (reason) return { ok: false, error: reason };
   const [a, b] = req.components;
@@ -143,7 +159,10 @@ export function availableBasicCombos(k: Kindrel, db: Db): PlayerCombo['comboId']
   const ctx: ComboContext = { inBattle: false, stageLocked: false, atFacility: false, talents: [] };
   const out: PlayerCombo['comboId'][] = [];
   for (const c of db.combos.values())
-    if (!k.combos.some((o) => o.comboId === c.id) && comboGate(k, { tier: 1, components: c.components }, ctx, db) === null)
+    if (
+      !k.combos.some((o) => o.comboId === c.id) &&
+      comboGate(k, { tier: 1, components: c.components }, ctx, db) === null
+    )
       out.push(c.id);
   return out;
 }

@@ -26,7 +26,10 @@ export interface LibraryContext {
 }
 
 /** The context outside battle, from the championship progress (null when not in one). */
-export function libraryContext(championship: Pick<ChampionshipProgress, 'locked'> | null, inBattle = false): LibraryContext {
+export function libraryContext(
+  championship: Pick<ChampionshipProgress, 'locked'> | null,
+  inBattle = false,
+): LibraryContext {
   return { inBattle, stageLocked: championship?.locked ?? false };
 }
 
@@ -37,7 +40,8 @@ const refuse = <T>(code: LockReason['code'], text: string): Result<T, LockReason
 
 /** The first lock that forbids changing the loadout, or null. */
 export function loadoutLock(ctx: LibraryContext): LockReason | null {
-  if (ctx.stageLocked) return { code: 'championshipStage', text: 'Moves are locked until this stage is over.' };
+  if (ctx.stageLocked)
+    return { code: 'championshipStage', text: 'Moves are locked until this stage is over.' };
   if (ctx.inBattle) return { code: 'inBattle', text: 'Moves cannot be changed during a battle.' };
   return null;
 }
@@ -129,7 +133,10 @@ export function equip(
   }
   return {
     ok: true,
-    value: { ...k, loadout: { moves: pad(loadout.moves, slots.moves), combos: pad(loadout.combos, slots.combos) } },
+    value: {
+      ...k,
+      loadout: { moves: pad(loadout.moves, slots.moves), combos: pad(loadout.combos, slots.combos) },
+    },
   };
 }
 
@@ -152,5 +159,7 @@ export function equippedMoves(k: Kindrel, db: Db): EquippedMove[] {
 
 /** The equipped combos the current form can use, in slot order. */
 export function equippedCombos(k: Kindrel, db: Db): ComboId[] {
-  return k.loadout.combos.filter((id): id is ComboId => id !== null && comboUsableProblem(k, id, db) === null);
+  return k.loadout.combos.filter(
+    (id): id is ComboId => id !== null && comboUsableProblem(k, id, db) === null,
+  );
 }

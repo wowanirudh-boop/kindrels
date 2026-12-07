@@ -5,8 +5,9 @@
  * compatible role pair (design document §15). Cost and power come from combat's numbers
  * (REVIEW N3), so recipes carry no overrides.
  */
-import { defineContent, type Raw } from '../_lib';
+
 import type { ComboDef } from '../../src/contracts/move';
+import { defineContent, type Raw } from '../_lib';
 
 const PROVENANCE = {
   method: 'hand-written',
