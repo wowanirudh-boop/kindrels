@@ -77,8 +77,9 @@ function raptor(fill: S, sh: XY, cox: XY, knee: XY, hook: XY, t: number, wrapped
 const head = (x: number, y: number, w: number, h: number, eye: XY, br: number): Prim[] => [
   po('base', x - w / 2, y - 4, x - w * 0.1, y - h * 0.34, x + w / 2, y - 6, x + w * 0.08, y + h * 0.62),
   sub(po('second', x - 6, y + h * 0.3, x + 11, y + h * 0.3, x + w * 0.08, y + h * 0.62), 0.45),
-  // Fighting cue: a heavy scarred brow ridge frowning over the near eye.
-  ...scarBrow('second', eye, br),
+  // Fighting cue: a heavy scarred brow ridge over the near eye, in the head's own pale chitin so
+  // it reads as a battle-scarred ridge rather than a dark frown.
+  ...scarBrow('base', eye, br),
 ];
 
 /**
@@ -103,9 +104,10 @@ const walk = (fill: S, legs: [XY, XY, XY][], w: number): Prim[] =>
   legs.flatMap(([a, k, f]) => jointLeg(fill, [a, k, f], w));
 
 /**
- * Stage 1: a young mantis (nymph) crouched with its abdomen curled up over its back and only
- * small wing pads; it holds its thick spined forelegs raised in a guard before its face, a
- * lamp bulb glowing at each hook, the star crest behind its head.
+ * Stage 1: a young mantis (nymph) crouched low with its plump abdomen curled up over its back
+ * and only small wing pads; short walking legs tucked under the body; it holds its thick spined
+ * forelegs raised in a guard before its face, a lamp bulb glowing at each hook, the star crest
+ * behind its head.
  */
 const sunpray = form({
   id: 'sunpray',
@@ -123,14 +125,14 @@ const sunpray = form({
         'second',
         [
           [
-            [-6, -66],
-            [-52, -112],
-            [-84, -26],
+            [-8, -50],
+            [-32, -62],
+            [-48, -8],
           ],
           [
-            [8, -68],
-            [48, -112],
-            [70, -26],
+            [14, -52],
+            [38, -62],
+            [52, -8],
           ],
         ],
         8,
@@ -140,98 +142,97 @@ const sunpray = form({
       'armF',
       'armF',
       2,
-      ...raptor('second', [34, -124], [44, -98], [70, -138], [58, -104], 12, false),
-      ...lamp(56, -96, 1),
+      ...raptor('second', [34, -112], [46, -88], [72, -128], [60, -94], 13, false),
+      ...lamp(58, -86, 1),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.16, angle: 50 } },
-      // The nymph's abdomen curls up over its back.
+      { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.15, angle: 50 } },
+      // The nymph's plump abdomen curls up over its back.
       pa(
         'base',
         tube([
-          [-4, -66, 23],
-          [-38, -70, 23],
-          [-62, -90, 19],
-          [-66, -118, 15],
-          [-54, -136, 11],
+          [-4, -52, 28],
+          [-40, -56, 28],
+          [-66, -74, 24],
+          [-76, -96, 19],
+          [-70, -116, 14],
         ]),
       ),
     ),
-    pc('wing', 'wingF', 3, lf('second', -4, -84, -50, -88, 24, 4), lw('M-8 -84L-44 -87', 0.6)),
+    pc('wing', 'wingF', 3, lf('second', -8, -70, -54, -76, 26, 4), lw('M-12 -70L-48 -75', 0.6)),
     px(
       'crest',
       'crest',
       4,
       { role: 'hook', surface: 'glossy' },
-      star('base', 34, -170, 40, 19, 7, -100),
-      sub(star('accent', 34, -170, 24, 12, 7, -100), 0.4),
-    ),
-    px(
-      'body',
-      'body',
-      5,
-      {},
-      ca('base', -10, -66, 14, -72, 20, 18),
-      sub(ca('base', 10, -74, 36, -134, 15, 12), 0.45),
-      glowRim('accent', 22, -104, 16, 34, 7, 200, 290),
+      star('base', 34, -158, 40, 19, 7, -100),
+      sub(star('accent', 34, -158, 24, 12, 7, -100), 0.4),
     ),
     pc(
       'legs',
       'legFN',
-      6,
+      5,
       ...walk(
-        'second',
+        'base',
         [
           [
-            [-12, -62],
-            [-62, -108],
-            [-100, -26],
+            [-16, -46],
+            [-42, -58],
+            [-60, -8],
           ],
           [
-            [4, -64],
-            [40, -110],
-            [58, -26],
+            [6, -48],
+            [30, -58],
+            [42, -8],
           ],
         ],
         9,
       ),
     ),
-    px('head', 'head', 7, {}, ...head(50, -152, 60, 50, [70, -152], 15)),
+    px(
+      'body',
+      'body',
+      6,
+      {},
+      ca('base', -12, -54, 16, -60, 25, 23),
+      sub(ca('base', 12, -64, 38, -122, 19, 15), 0.45),
+      glowRim('accent', 24, -94, 19, 32, 8, 200, 290),
+    ),
+    px('head', 'head', 7, {}, ...head(52, -140, 62, 50, [72, -140], 15)),
     px(
       'arm',
       'armN',
       8,
       { role: 'feature' },
-      ...raptor('base', [36, -118], [52, -94], [84, -136], [70, -98], 15),
-      ...lamp(68, -88, 1.25),
+      ...raptor('base', [38, -106], [54, -82], [88, -126], [74, -86], 17),
+      ...lamp(72, -76, 1.3),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [30, -156],
-      [70, -158],
+      [32, -144],
+      [72, -146],
     ],
     size: 22,
     iris: 'extra',
   },
-  head: [50, -152],
-  mouth: [54, -124],
-  center: [-14, -90],
-  k: 1.06,
-  dx: 4,
-  dy: 18,
+  head: [52, -140],
+  mouth: [56, -112],
+  center: [-14, -76],
+  k: 1.2,
+  dx: 2,
   motion: motion('sway', 'strike', 0.45, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
-  hook: 'a crouched mantis nymph, abdomen curled over its back, thick spined forelegs raised in a guard with glowing lamp-filament hooks; a star-point crest behind its triangular head',
+  hook: 'a crouched mantis nymph, plump abdomen curled over its back, thick spined forelegs raised in a guard with glowing lamp-filament hooks; a star-point crest behind its triangular head',
   batch,
 });
 
 /**
- * Stage 2: an adult lunging en garde: long body thrust low and forward on long straddled legs,
+ * Stage 2: an adult lunging en garde: a long heavy body thrust forward on short braced legs,
  * the near foreleg grown into a sabre thrust out with a star flare at the tip, the far foreleg
  * raised high behind the head, and both full wings fanned up in a sunburst display.
  */
@@ -243,7 +244,7 @@ const sunsabre = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('wingFan', 'wingF', 1, { role: 'feature', surface: 'matte' }, ...fan([-34, -118], 92, 186, 300, 5)),
+    px('wingFan', 'wingF', 1, { role: 'feature', surface: 'matte' }, ...fan([-34, -100], 82, 186, 300, 5)),
     pc(
       'legsF',
       'legBF',
@@ -252,14 +253,14 @@ const sunsabre = form({
         'second',
         [
           [
-            [-30, -86],
-            [-84, -124],
-            [-120, -7],
+            [-34, -66],
+            [-70, -84],
+            [-98, -8],
           ],
           [
-            [-4, -88],
-            [42, -122],
-            [70, -7],
+            [-6, -70],
+            [30, -88],
+            [54, -8],
           ],
         ],
         9,
@@ -271,89 +272,89 @@ const sunsabre = form({
       2,
       {},
       // The far foreleg raised high behind the head, as a fencer's back arm.
-      ca('second', 40, -150, 28, -176, 12, 11),
-      ...wraps('extra', [40, -150], [28, -176], 12, { n: 1, from: 0.5, to: 0.5, band: 13 }),
-      sub(ca('second', 28, -176, -6, -212, 11, 9), 0.45),
-      sub(ca('second', -6, -212, 10, -232, 9, 7), 0.45),
-      sub(star('accent', 12, -236, 18, 8, 4, -90), 0.4),
+      ca('second', 40, -136, 28, -162, 13, 12),
+      ...wraps('extra', [40, -136], [28, -162], 13, { n: 1, from: 0.5, to: 0.5, band: 13 }),
+      sub(ca('second', 28, -162, -6, -198, 12, 10), 0.45),
+      sub(ca('second', -6, -198, 10, -218, 10, 8), 0.45),
+      sub(star('accent', 12, -222, 18, 8, 4, -90), 0.4),
     ),
     px(
       'tail',
       'tail1',
       2,
-      { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.17, angle: 74 } },
-      el('base', -74, -82, 64, 24, 12),
-      sub(el('base', -122, -70, 24, 15, 12), 0.45),
+      { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.15, angle: 74 } },
+      el('base', -74, -66, 70, 32, 10),
+      sub(el('base', -128, -54, 28, 19, 10), 0.45),
     ),
-    pc('wing', 'wingN', 3, lf('second', -20, -100, -124, -86, 30, 4), lw('M-26 -99L-112 -88', 0.6)),
+    pc('wing', 'wingN', 3, lf('second', -20, -86, -118, -80, 28, 4), lw('M-26 -85L-108 -81', 0.6)),
     px(
       'crest',
       'crest',
       4,
       { role: 'hook', surface: 'glossy' },
-      star('base', 54, -180, 48, 22, 8, -100),
-      sub(star('accent', 54, -180, 30, 14, 8, -100), 0.4),
-    ),
-    px(
-      'body',
-      'body',
-      5,
-      {},
-      ca('base', -30, -86, -2, -96, 21, 19),
-      sub(ca('base', -4, -98, 46, -148, 16, 13), 0.45),
-      glowRim('accent', 20, -122, 18, 40, 7, 200, 290),
+      star('base', 54, -166, 48, 22, 8, -100),
+      sub(star('accent', 54, -166, 30, 14, 8, -100), 0.4),
     ),
     pc(
       'legs',
       'legFN',
-      6,
+      5,
       ...walk(
-        'second',
+        'base',
         [
           [
-            [-24, -82],
-            [-74, -118],
-            [-104, -7],
+            [-26, -62],
+            [-58, -80],
+            [-80, -8],
           ],
           [
-            [-2, -86],
-            [56, -118],
-            [92, -7],
+            [0, -66],
+            [42, -82],
+            [68, -8],
           ],
         ],
-        10,
+        10.5,
       ),
     ),
-    px('head', 'head', 7, {}, ...head(68, -168, 62, 50, [88, -168], 19)),
+    px(
+      'body',
+      'body',
+      6,
+      {},
+      ca('base', -30, -70, 0, -80, 27, 24),
+      sub(ca('base', 0, -84, 50, -132, 20, 16), 0.45),
+      glowRim('accent', 24, -108, 20, 38, 8, 200, 290),
+    ),
+    px('head', 'head', 7, {}, ...head(68, -154, 62, 50, [88, -154], 19)),
     px(
       'arm',
       'armN',
       8,
       { role: 'feature' },
       // The near foreleg thrust forward as a sabre.
-      ca('base', 46, -142, 58, -118, 13, 12),
-      sub(ca('base', 58, -118, 104, -132, 16, 13), 0.45),
-      ...spines([58, -118], [104, -132], 3, 80),
-      ...wraps('extra', [58, -118], [104, -132], 16, { n: 2, from: 0.3, to: 0.8, band: 13 }),
-      sub(ca('base', 104, -132, 160, -150, 11, 7), 0.45),
-      lw('M112 -134L152 -147', 0.55),
-      sub(star('accent', 164, -152, 22, 9, 4, -90), 0.4),
+      ca('base', 46, -128, 58, -104, 15, 14),
+      sub(ca('base', 58, -104, 106, -118, 18, 14), 0.45),
+      ...spines([58, -104], [106, -118], 3, 80),
+      ...wraps('extra', [58, -104], [106, -118], 18, { n: 2, from: 0.3, to: 0.8, band: 13 }),
+      sub(ca('base', 106, -118, 160, -136, 12, 8), 0.45),
+      lw('M114 -120L152 -133', 0.55),
+      sub(star('accent', 164, -138, 22, 9, 4, -90), 0.4),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [46, -172],
-      [88, -174],
+      [46, -158],
+      [88, -160],
     ],
-    size: 26,
+    size: 27,
     iris: 'extra',
   },
-  head: [68, -168],
-  mouth: [72, -140],
-  center: [-30, -110],
-  k: 0.72,
-  dx: -14,
+  head: [68, -154],
+  mouth: [72, -126],
+  center: [-30, -90],
+  k: 0.7,
+  dx: -10,
   motion: motion('sway', 'strike', 0.5, 0.02),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
   hook: 'lunging en garde with wings fanned up in a sunburst display: a spined sabre foreleg thrust out with a star flare at the tip, the other raised behind a star crest',

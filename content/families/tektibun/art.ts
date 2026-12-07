@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'tektibun';
 const batch = 'art2-d';
@@ -18,7 +34,17 @@ const r = (v: number) => Math.round(v * 10) / 10;
  * degrees counter-clockwise from facing right. The edge is a row of `n` short flat quill tips
  * `len` long, swept `sweep` degrees towards the rear; the underside follows the flank at `under`.
  */
-function dome(c: XY, rx: number, ry: number, a0: number, a1: number, n: number, len: number, sweep: number, under: XY): Prim[] {
+function dome(
+  c: XY,
+  rx: number,
+  ry: number,
+  a0: number,
+  a1: number,
+  n: number,
+  len: number,
+  sweep: number,
+  under: XY,
+): Prim[] {
   const P = (a: number, l = 0): string => {
     const t = (a * Math.PI) / 180;
     return `${r(c[0] + Math.cos(t) * (rx + l))} ${r(c[1] - Math.sin(t) * (ry + l))}`;
@@ -30,9 +56,7 @@ function dome(c: XY, rx: number, ry: number, a0: number, a1: number, n: number, 
     pts.push(P(a0 + step * (i + 1)));
   }
   const U = `${r(under[0])} ${r(under[1])}`;
-  return [
-    pa('second', `M${pts.join('L')}Q${U} ${P(a0)}Z`),
-  ];
+  return [pa('second', `M${pts.join('L')}Q${U} ${P(a0)}Z`)];
 }
 
 /** Quill grain: short swept strokes in rows across the dome (they merge away at icon size). */
@@ -46,8 +70,9 @@ const grain = (pts: XY[], l: number): Prim[] =>
 function beads(at: [number, number, number, boolean][]): Prim[] {
   const out: Prim[] = [];
   for (const [x, y, s, hot] of at) {
+    // A hot bead glows from below: an ember halo seeps out under its lower rim.
+    if (hot) out.push(sub(el('accent', x, r(y + s * 0.5), r(s * 1.24), r(s * 0.94), -12), 0.3));
     out.push(sub(el('extra', x, y, s, r(s * 0.86), -12), 0.5));
-    if (hot) out.push(sub(ci('accent', r(x + s * 0.12), r(y + s * 0.3), r(Math.max(6, s * 0.56))), 0.3));
   }
   return out;
 }
@@ -83,7 +108,10 @@ function ears(a: XY, len: number, w: number, lean: number): Prim[] {
   const one = (o: XY, t: XY, ww: number): Prim[] => {
     const m: XY = [r(o[0] + (t[0] - o[0]) * 0.2), r(o[1] + (t[1] - o[1]) * 0.2)];
     const e: XY = [r(t[0] - (t[0] - o[0]) * 0.1), r(t[1] - (t[1] - o[1]) * 0.1)];
-    return [lf('base', o[0], o[1], t[0], t[1], ww, -2), mk(lf('extra', m[0], m[1], e[0], e[1], r(ww * 0.42), -2))];
+    return [
+      lf('base', o[0], o[1], t[0], t[1], ww, -2),
+      mk(lf('extra', m[0], m[1], e[0], e[1], r(ww * 0.42), -2)),
+    ];
   };
   // The far ear peeks out behind and a little lower; the near ear stands in front of it.
   const b: XY = [r(a[0] - w * 0.42), r(a[1] + 4)];
@@ -157,7 +185,13 @@ const tektibun = form({
     ),
     px('earsN', 'earN', 5, { role: 'hook' }, ...ears([44, -64], 50, 34, -4)),
     px('head', 'head', 6, {}, ...head([44, -38], 36, [84, -18])),
-    pc('legs', 'legFN', 7, ...leg([-16, -22], [-18, -14], [-20, -10], 12), ...leg([28, -20], [32, -14], [34, -10], 11)),
+    pc(
+      'legs',
+      'legFN',
+      7,
+      ...leg([-16, -22], [-18, -14], [-20, -10], 12),
+      ...leg([28, -20], [32, -14], [34, -10], 11),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -266,7 +300,9 @@ const tektiflare = form({
 
 /** Forged studs: diamond plates of tektite iron set in a lattice over the dome (the iron armour). */
 const studs = (at: XY[], s: number): Prim[] =>
-  at.map(([x, y]) => sub(po('extra', x, r(y - s), r(x + s * 0.8), y, x, r(y + s * 0.9), r(x - s * 0.8), y), 0.5));
+  at.map(([x, y]) =>
+    sub(po('extra', x, r(y - s), r(x + s * 0.8), y, x, r(y + s * 0.9), r(x - s * 0.8), y), 0.5),
+  );
 
 /**
  * The iron branch: braced low and wide on stout legs, head lowered, the quills forged into a

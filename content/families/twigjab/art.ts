@@ -30,54 +30,79 @@ const rd = (v: number) => Math.round(v * 10) / 10;
 const R = (v: number) => rd(Math.max(5.6, v));
 
 /**
- * A raptorial smashing foreleg, folded like a mantis's: a stout coxa from the shoulder down to the
- * elbow, a thick femur up to the wrist, and the last segment folded forward and swollen into a
- * dark knotted-wood club with a rust strike knuckle. With `wrap`, two rust wraps bind the femur
- * (the fighting cue); `spines` adds dark spines along its inner edge.
+ * A raptorial smashing foreleg folded like a mantis's "7": a stout coxa from the shoulder down
+ * to the elbow, a thick femur up to the knuckle, and the tibia folded back down along the femur's
+ * front, ending in a hooked spine. The knuckle swells into a dark knotted-wood club with a rust
+ * strike face on its leading side (`face`: degrees, 0 forward, -90 up, 90 down). With `wrap`, two
+ * rust wraps bind the femur (the fighting cue); `spines` adds dark spines along its front edge.
  */
 function arm(
   sh: XY,
   elbow: XY,
-  wrist: XY,
-  tip: XY,
+  knuckle: XY,
   t: number,
   C: number,
-  o: { wrap?: boolean; spines?: number } = {},
+  o: { wrap?: boolean; spines?: number; face?: number } = {},
 ) {
+  const [dx, dy] = [knuckle[0] - elbow[0], knuckle[1] - elbow[1]];
+  const l = Math.hypot(dx, dy) || 1;
+  const [ux, uy] = [dx / l, dy / l];
+  // f: the femur's front (ventral) side, the side facing forward.
+  let [fx, fy] = [-uy, ux];
+  if (fx < 0) [fx, fy] = [-fx, -fy];
+  const P = (along: number, front: number): XY => [
+    rd(elbow[0] + ux * along + fx * front),
+    rd(elbow[1] + uy * along + fy * front),
+  ];
+  const tibEnd = P(l * 0.3, t * 1.5);
+  const ang = rd((Math.atan2(uy, ux) * 180) / Math.PI);
+  const fa = ((o.face ?? -30) * Math.PI) / 180;
+  const club: XY = [rd(knuckle[0] + ux * C * 0.15), rd(knuckle[1] + uy * C * 0.15)];
+  const face: XY = [rd(club[0] + Math.cos(fa) * C * 0.5), rd(club[1] + Math.sin(fa) * C * 0.5)];
   const out: Prim[] = [
     ca('base', sh[0], sh[1], elbow[0], elbow[1], R(t * 0.9), R(t * 0.8)),
-    sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], R(t * 1.05), R(t * 0.85)), 0.5),
+    sub(ca('base', elbow[0], elbow[1], knuckle[0], knuckle[1], R(t * 0.95), R(t * 1.15)), 0.5),
   ];
-  const [dx, dy] = [wrist[0] - elbow[0], wrist[1] - elbow[1]];
-  const l = Math.hypot(dx, dy) || 1;
-  // n: across the femur, towards the folded club (its inner edge).
-  const [cx, cy] = [tip[0] - elbow[0], tip[1] - elbow[1]];
-  const side = dx * cy - dy * cx >= 0 ? 1 : -1;
-  const [nx, ny] = [(-dy / l) * side, (dx / l) * side];
   const n = o.spines ?? 0;
   if (n > 0) {
     const pts: XY[] = [];
-    for (let i = 0; i < n; i++) {
-      const f = 0.3 + (0.45 * i) / Math.max(1, n - 1);
-      pts.push([rd(elbow[0] + dx * f + nx * t * 0.8), rd(elbow[1] + dy * f + ny * t * 0.8)]);
-    }
+    for (let i = 0; i < n; i++) pts.push(P(l * (0.25 + (0.4 * i) / Math.max(1, n - 1)), t * 0.9));
     out.push(
-      ...claws('extra', pts, rd(t * 1.4), rd((Math.atan2(ny - dy / l, nx - dx / l) * 180) / Math.PI), 0.2),
+      ...claws(
+        'extra',
+        pts,
+        rd(t * 1.3),
+        rd((Math.atan2(fy - uy * 0.8, fx - ux * 0.8) * 180) / Math.PI),
+        0.15,
+      ),
     );
   }
-  if (o.wrap) out.push(...wraps('accent', elbow, wrist, t, { n: 2, from: 0.3, to: 0.65 }));
-  const [ux, uy] = [
-    (tip[0] - wrist[0]) / Math.hypot(tip[0] - wrist[0], tip[1] - wrist[1]),
-    (tip[1] - wrist[1]) / Math.hypot(tip[0] - wrist[0], tip[1] - wrist[1]),
-  ];
-  const ang = rd((Math.atan2(uy, ux) * 180) / Math.PI);
-  const end: XY = [rd(tip[0] + ux * C * 0.1), rd(tip[1] + uy * C * 0.1)];
-  const knot: XY = [rd(wrist[0] + ux * C * 0.35), rd(wrist[1] + uy * C * 0.35)];
+  if (o.wrap) out.push(...wraps('accent', elbow, knuckle, t * 1.05, { n: 2, from: 0.22, to: 0.5 }));
   out.push(
-    sub(ca('extra', wrist[0], wrist[1], tip[0], tip[1], R(t * 0.85), R(C * 0.5)), 0.55),
-    sub(el('accent', end[0], end[1], R(C * 0.3), R(C * 0.44), ang), 0.45),
+    // The folded tibia down the femur's front, with its hooked tip.
+    sub(
+      ca(
+        'base',
+        knuckle[0] + fx * t * 0.6,
+        knuckle[1] + fy * t * 0.6,
+        tibEnd[0],
+        tibEnd[1],
+        R(t * 0.8),
+        R(t * 0.6),
+      ),
+      0.45,
+    ),
+    ...claws(
+      'extra',
+      [tibEnd],
+      rd(t * 1.6),
+      rd((Math.atan2(-uy + fy * 0.6, -ux + fx * 0.6) * 180) / Math.PI),
+      -0.3,
+    ),
+    sub(el('extra', club[0], club[1], R(C * 0.62), R(C * 0.52), ang), 0.55),
+    sub(el('accent', face[0], face[1], R(C * 0.22), R(C * 0.42), rd((fa * 180) / Math.PI)), 0.45),
     lw(
-      `M${rd(knot[0] - uy * t)} ${rd(knot[1] + ux * t)}Q${rd(knot[0] + ux * 4)} ${rd(knot[1] + uy * 4)} ${rd(knot[0] + uy * t)} ${rd(knot[1] - ux * t)}`,
+      `M${rd(club[0] - ux * C * 0.3 - fx * C * 0.35)} ${rd(club[1] - uy * C * 0.3 - fy * C * 0.35)}Q${rd(club[0] - ux * C * 0.05)} ${rd(club[1] - uy * C * 0.05)} ${rd(club[0] - ux * C * 0.3 + fx * C * 0.35)} ${rd(club[1] - uy * C * 0.3 + fy * C * 0.35)}`,
       0.7,
     ),
   );
@@ -175,12 +200,13 @@ interface Mantis {
   legs: XY[][];
   lr: number;
   arms: {
-    near: [XY, XY, XY, XY];
-    far: [XY, XY, XY, XY];
+    near: [XY, XY, XY];
+    far: [XY, XY, XY];
     t: number;
     C: number;
     spines?: number;
     wrap?: boolean;
+    face?: number;
   };
   E: number;
   /** Wings behind the thorax (pads or the raised flash). */
@@ -202,7 +228,13 @@ function mantis(o: Mantis) {
   const e2: XY = [rd(hx + s * 0.42), rd(hy - s * 0.52)];
   const pieces: ArtPiece[] = [
     ...(o.wings ? [px('wings', 'wingF', 0.3, chitin, ...o.wings)] : []),
-    px('armF', 'armF', 0.5, chitin, ...arm(...o.arms.far, o.arms.t * 0.9, o.arms.C * 0.9)),
+    px(
+      'armF',
+      'armF',
+      0.5,
+      chitin,
+      ...arm(...o.arms.far, o.arms.t * 0.9, o.arms.C * 0.9, { face: o.arms.face }),
+    ),
     pc('legsF', 'legBF', 1, ...o.legs.flatMap((p) => jointLeg('base', far(p), o.lr))),
     px(
       'abdomen',
@@ -232,7 +264,11 @@ function mantis(o: Mantis) {
       'armN',
       6,
       { ...chitin, role: 'hook' },
-      ...arm(...o.arms.near, o.arms.t, o.arms.C, { wrap: o.arms.wrap, spines: o.arms.spines }),
+      ...arm(...o.arms.near, o.arms.t, o.arms.C, {
+        wrap: o.arms.wrap,
+        spines: o.arms.spines,
+        face: o.arms.face,
+      }),
     ),
   ];
   return form({
@@ -310,6 +346,7 @@ const twigjab = mantis({
   id: 'twigjab',
   cls: 's',
   dx: 0,
+  k: 1.05,
   abd: [
     [-6, -44, 14],
     [-34, -44, 16],
@@ -341,20 +378,19 @@ const twigjab = mantis({
   lr: 5,
   arms: {
     near: [
-      [28, -68],
-      [46, -52],
-      [66, -80],
-      [82, -62],
+      [28, -66],
+      [50, -54],
+      [68, -92],
     ],
     far: [
       [24, -70],
-      [50, -60],
-      [78, -92],
-      [94, -74],
+      [48, -64],
+      [84, -84],
     ],
     t: 8,
-    C: 19,
+    C: 24,
     wrap: true,
+    face: -20,
   },
   E: 24,
   brow: true,
@@ -397,21 +433,20 @@ const twigbrawl = mantis({
   lr: 5,
   arms: {
     near: [
-      [14, -100],
-      [36, -78],
-      [62, -116],
-      [80, -96],
+      [16, -98],
+      [44, -86],
+      [62, -136],
     ],
     far: [
       [10, -102],
-      [40, -88],
-      [74, -122],
-      [92, -104],
+      [40, -96],
+      [80, -118],
     ],
     t: 9,
-    C: 23,
+    C: 28,
     wrap: true,
     spines: 2,
+    face: -20,
   },
   E: 24,
   wings: pads(-12, -70, -68, -68, 20),
@@ -428,9 +463,9 @@ const twigmaul = mantis({
   dx: 0,
   abd: [
     [-18, -48, 18],
-    [-54, -46, 20],
-    [-90, -50, 15],
-    [-116, -58, 10],
+    [-50, -46, 20],
+    [-80, -50, 15],
+    [-104, -58, 10],
   ],
   th: [
     [-20, -48, 17],
@@ -447,32 +482,31 @@ const twigmaul = mantis({
     ],
     [
       [-24, -46],
-      [-64, -88],
-      [-98, -12],
-      [-112, -4],
+      [-60, -88],
+      [-88, -12],
+      [-102, -4],
     ],
   ],
   lr: 5.2,
   arms: {
     near: [
       [36, -80],
-      [62, -68],
-      [76, -146],
-      [104, -140],
+      [66, -76],
+      [82, -162],
     ],
     far: [
-      [30, -82],
-      [56, -76],
-      [62, -156],
-      [92, -166],
+      [30, -84],
+      [54, -90],
+      [58, -178],
     ],
     t: 11,
-    C: 28,
+    C: 34,
     wrap: true,
     spines: 3,
+    face: 60,
   },
   E: 24,
-  wings: flash([-14, -66], [-88, -150], 46),
+  wings: flash([-14, -66], [-82, -150], 46),
   knots: [
     ...claws(
       'extra',
@@ -534,10 +568,10 @@ const twigwader = form({
       'tail2',
       0.5,
       { surface: 'glossy' },
-      ...siphon(-60, -54, -112, -104),
-      ...siphon(-58, -46, -114, -92),
+      ...siphon(-50, -52, -94, -112),
+      ...siphon(-46, -46, -100, -100),
     ),
-    px('armF', 'armF', 1, chitin, ...arm([50, -80], [66, -58], [82, -110], [96, -90], 8, 16)),
+    px('armF', 'armF', 1, chitin, ...arm([50, -82], [64, -66], [82, -116], 8, 18)),
     pc(
       'legsF',
       'legBF',
@@ -566,7 +600,7 @@ const twigwader = form({
       'body',
       2,
       { surface: 'chitin', marking: lichen(11) },
-      el('base', -2, -60, 66, 28, -10),
+      el('base', 2, -60, 58, 28, -12),
       sub(lf('base', 50, -82, -66, -42, 40, -0.1), 0.5),
       lw('M48 -82Q-8 -66 -62 -44', 0.7),
       lw('M10 -78L-6 -96', 0.5),
@@ -576,7 +610,7 @@ const twigwader = form({
       'legs',
       'legFN',
       3,
-      ...paddle([-28, -48], [-52, -84], [-82, -6], 20),
+      ...paddle([-24, -48], [-46, -84], [-76, -6], 20),
       ...paddle([6, -52], [4, -88], [-14, -10], 18),
     ),
     px('head', 'head', 4, chitin, ...head(70, -94, 20), ...brow([78, -105], 20)),
@@ -585,7 +619,7 @@ const twigwader = form({
       'armN',
       5,
       { ...chitin, role: 'hook' },
-      ...arm([56, -86], [76, -60], [92, -118], [108, -96], 9, 19, { wrap: true }),
+      ...arm([56, -86], [76, -60], [94, -112], 9, 20, { wrap: true, face: -20 }),
     ),
   ],
   eyes: {

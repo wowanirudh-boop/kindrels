@@ -3,8 +3,8 @@ import {
   ca,
   dustKick,
   el,
-  hemBand,
   form,
+  hemBand,
   lf,
   limb,
   lw,
@@ -62,15 +62,7 @@ function spines(
     const ux = nx * Math.cos(t) - ny * Math.sin(t);
     const uy = nx * Math.sin(t) + ny * Math.cos(t);
     const l = len * (i % 2 === 0 ? 1 : 0.82);
-    return lf(
-      fill,
-      rd(bx - ux * 8),
-      rd(by - uy * 8),
-      rd(bx + ux * l),
-      rd(by + uy * l),
-      w,
-      i % 2 ? 2 : -2,
-    );
+    return lf(fill, rd(bx - ux * 8), rd(by - uy * 8), rd(bx + ux * l), rd(by + uy * l), w, i % 2 ? 2 : -2);
   });
 }
 
@@ -219,12 +211,7 @@ const umberdelve = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc(
-      'dust',
-      'root',
-      0,
-      ...dustKick('accent', [-120, -4], 24, -1, 3),
-    ),
+    pc('dust', 'root', 0, ...dustKick('accent', [-120, -4], 24, -1, 3)),
     pc('legsBF', 'legBF', 1, ...leg([-78, -100], [-98, -60], [-112, -14], 22, 1)),
     pc('legsFF', 'legFF', 1.5, ...leg([40, -136], [62, -84], [70, -14], 20, 1)),
     pc('tail', 'tail1', 2, ca('base', -112, -92, -132, -84, 12, 9)),

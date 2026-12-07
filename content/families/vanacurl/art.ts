@@ -232,7 +232,17 @@ const club = (root: XY, tip: XY, w: number): Prim[] => {
     ...rattle(tip[0], tip[1], deg - 34, w * 1.5, w * 1.1),
     ...rattle(tip[0], tip[1], deg + 30, w * 1.4, w * 1.05),
     ...rattle(tip[0], tip[1], deg, w * 1.8, w * 1.2),
-    sub(el('second', r1(tip[0] + Math.cos(a) * w * 0.3), r1(tip[1] + Math.sin(a) * w * 0.3), r1(w * 0.75), r1(w * 0.65), r1(deg)), 0.45),
+    sub(
+      el(
+        'second',
+        r1(tip[0] + Math.cos(a) * w * 0.3),
+        r1(tip[1] + Math.sin(a) * w * 0.3),
+        r1(w * 0.75),
+        r1(w * 0.65),
+        r1(deg),
+      ),
+      0.45,
+    ),
   ];
 };
 
@@ -258,7 +268,7 @@ const vanaguard = form({
       ...leg([-56, -96], [-74, -56], [-70, -16], 18, 34),
       ...leg([30, -70], [44, -44], [46, -16], 18, 34),
     ),
-    
+
     px('body', 'body', 2, {}, el('base', -10, -100, 70, 44, 16)),
     px(
       'quills',

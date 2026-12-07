@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   plan: 'quadruped',
   motion: 'breathe idle; lunge with the tusks (the buck slams; the floe form braces low and butts)',
   typeLogic:
-    "Rock: granite coat with lichen spots and stone fang-tusks; the buck grows a heavy granite-grey hump and butts like a falling boulder. Water/Ice branch: on the port coast it wades among the floes; ice shards crust its back, frost patches its coat and the tusks turn to icicles, on the same granite body.",
+    'Rock: granite coat with lichen spots and stone fang-tusks; the buck grows a heavy granite-grey hump and butts like a falling boulder. Water/Ice branch: on the port coast it wades among the floes; ice shards crust its back, frost patches its coat and the tusks turn to icicles, on the same granite body.',
   palette: { base: '#8F8579', second: '#E8E1D6', accent: '#D9A441', extra: '#4A4440' },
   typeCueSlot: 'base',
   shapeCues: {

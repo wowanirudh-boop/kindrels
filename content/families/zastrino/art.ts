@@ -38,8 +38,8 @@ const mane = (pts: [number, number, number][]): Prim[] =>
     const tx = x - l * 0.9;
     const ty = y - l * 0.5;
     return [
-      sub(lf('base', x, y + 8, tx, ty, l * 0.36, -5), 0.4),
-      sub(lf('second', x - l * 0.48, y - l * 0.24, tx, ty, l * 0.24, -3), 0.35),
+      sub(lf('base', x, y + 8, tx, ty, l * 0.44, -5), 0.4),
+      sub(lf('second', x - l * 0.4, y - l * 0.2, tx, ty, l * 0.32, -3), 0.35),
     ];
   });
 
@@ -93,9 +93,9 @@ const zastrino = form({
         [28, -54, 26],
       ]),
       ...mane([
-        [-20, -150, 42],
-        [20, -166, 50],
-        [60, -176, 48],
+        [-20, -150, 44],
+        [20, -166, 52],
+        [60, -176, 50],
       ]),
     ),
     px(
