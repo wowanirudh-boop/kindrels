@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'dockpinch';
-/** Rust-red shell and legs, a pale copper-cream fiddler claw, copper seams and rivets, dark tips. */
-const palette = { base: '#A84A34', second: '#EBC9A0', accent: '#D0843E', extra: '#4A2220' };
+/** Rust-red shell and legs, a pale rust-orange fiddler claw, copper seams and rivets, dark tips. */
+const palette = { base: '#A84A34', second: '#E39468', accent: '#D8963C', extra: '#4A2220' };
 const R = Math.round;
 type XY = [number, number];
 
@@ -42,36 +42,34 @@ const paddle = (h: XY, k: XY, t: XY, r: number): Prim[] => [
 ];
 
 /**
- * The fiddler's major claw along angle `a`: merus and carpus from the shoulder to the wrist, a long
- * pale palm with a riveted copper band, a fixed finger in front and a curved dactyl behind, both
- * dark-tipped, with tooth seams on the gape.
+ * The fiddler's major claw along angle `a`: merus and carpus from the shoulder to the wrist, a long,
+ * laterally flattened palm (a slab deepening towards the fingers) with a riveted copper band, and
+ * two long slim fingers with an open gape, dark tips and tooth seams.
  */
 function major(sh: XY, wr: XY, c: XY, L: number, W: number, a: number): Prim[] {
   const t = (a * Math.PI) / 180;
   const u: XY = [Math.cos(t), Math.sin(t)];
   const at = (f: number, g: number): XY => [R(c[0] + (u[0] * f - u[1] * g)), R(c[1] + (u[1] * f + u[0] * g))];
-  const fin = (b: XY, e: XY, w: number, bend: number, fill: 'second' | 'extra' = 'second') =>
-    sub(lf(fill, ...b, ...e, w, bend), 0.5);
-  const tooth = (f: number) => {
-    const p = at(f * L, W * 0.05);
-    const q = at(f * L + L * 0.08, W * 0.18);
-    return lw(`M${p.join(' ')}L${q.join(' ')}`, 0.7);
-  };
+  const S = (f: number, g: number) => at(f * L, g * W).join(' ');
+  const tip = (b: XY, e: XY) => sub(lf('extra', ...b, ...e, 11, 0), 0.45);
+  const tooth = (f: number) => lw(`M${S(f, 0.2)}L${S(f + 0.06, 0.08)}`, 0.7);
   return [
-    ca('base', ...sh, ...wr, W * 0.26, W * 0.24),
-    sub(ci('base', ...wr, W * 0.3), 0.45),
-    el('second', ...c, L * 0.55, W * 0.5, a),
-    lf('second', ...at(L * 0.3, W * 0.2), ...at(L * 1.35, W * 0.1), W * 0.42, 4),
-    fin(at(L * 1.05, W * 0.14), at(L * 1.37, W * 0.1), Math.max(11, W * 0.26), 2, 'extra'),
-    lf('second', ...at(L * 0.2, -W * 0.3), ...at(L * 1.3, -W * 0.08), W * 0.4, -10),
-    fin(at(L * 1.0, -W * 0.16), at(L * 1.32, -W * 0.08), Math.max(11, W * 0.24), -4, 'extra'),
-    sub(
-      { k: 'rrect', d: [...at(-L * 0.22, 0), Math.max(11, L * 0.16), W * 0.98, 4, a], fill: 'accent' },
-      0.45,
+    ca('base', ...sh, ...wr, Math.max(7, W * 0.24), Math.max(6.5, W * 0.22)),
+    sub(ci('base', ...wr, Math.max(7, W * 0.27)), 0.45),
+    pa(
+      'second',
+      `M${S(-0.6, -0.34)}L${S(0.5, -0.5)}Q${S(0.68, 0)} ${S(0.5, 0.5)}L${S(-0.6, 0.36)}Q${S(-0.8, 0)} ${S(-0.6, -0.34)}Z`,
     ),
-    ...rivets([at(-L * 0.22, -W * 0.3), at(-L * 0.22, W * 0.3)], Math.max(5.6, W * 0.07)),
-    tooth(0.62),
-    tooth(0.86),
+    sub(lf('second', ...at(L * 0.42, W * 0.32), ...at(L * 1.85, W * 0.16), Math.max(12, W * 0.26), 3), 0.5),
+    tip(at(L * 1.55, W * 0.2), at(L * 1.86, W * 0.16)),
+    sub(lf('second', ...at(L * 0.4, -W * 0.32), ...at(L * 1.78, -W * 0.02), Math.max(12, W * 0.24), -7), 0.5),
+    tip(at(L * 1.48, -W * 0.1), at(L * 1.79, -W * 0.02)),
+    sub({ k: 'rrect', d: [...at(-L * 0.3, 0), Math.max(11, L * 0.14), W * 0.8, 4, a], fill: 'accent' }, 0.45),
+    ...rivets([at(-L * 0.3, -W * 0.22), at(-L * 0.3, W * 0.22)], 5.6),
+    lw(`M${S(-0.1, -0.3)}L${S(0.42, -0.4)}`, 0.5),
+    tooth(0.8),
+    tooth(1.1),
+    tooth(1.4),
   ];
 }
 
@@ -146,7 +144,7 @@ const dockpinch = form({
       'armN',
       5,
       { surface: 'glossy', role: 'hook' },
-      ...major([36, -66], [56, -86], [76, -96], 46, 38, -16),
+      ...major([36, -66], [52, -84], [70, -94], 38, 34, -14),
     ),
   ],
   eyes: {
@@ -223,7 +221,7 @@ const dockrivet = form({
       'armN',
       5,
       { surface: 'glossy', role: 'hook' },
-      ...major([40, -72], [76, -104], [90, -138], 68, 52, -78),
+      ...major([40, -72], [70, -90], [88, -128], 56, 54, -72),
     ),
   ],
   eyes: {
@@ -240,8 +238,8 @@ const dockrivet = form({
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a hull-plated fiddler crab with rivet rows and bolt heads, waving one giant pale claw held high',
-  k: 0.97,
-  dx: 2,
+  k: 0.95,
+  dx: -4,
   batch: 'T23d',
 });
 
