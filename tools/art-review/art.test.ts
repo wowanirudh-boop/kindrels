@@ -86,7 +86,8 @@ describe.each(PILOTS)('%s families', (_name, ids) => {
   });
 });
 
-describe('batch checks on the content', () => {
+// Compares every family's forms (392 families): give it room beyond the 5 s default.
+describe('batch checks on the content', { timeout: 60_000 }, () => {
   const fams = families();
 
   it('spreads the family palettes (no brown/tan sameness)', () => {

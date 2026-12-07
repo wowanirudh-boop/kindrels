@@ -51,7 +51,8 @@ async function allArts(): Promise<FormArt[]> {
   return ALL.map((id) => lib.art(id) as FormArt);
 }
 
-describe('rig layers', () => {
+// Walks every form in the catalog (874 forms): give it room beyond the 5 s default.
+describe('rig layers', { timeout: 60_000 }, () => {
   it('finds the top-level elements of markup', () => {
     const s = '<svg><g a="1"><path/></g><defs><mask id="m"><g/></mask></defs><circle r="1"/></svg>';
     expect(topLevelElements(s, 5, s.length - 6).map(([a, b]) => s.slice(a, b))).toEqual([
@@ -89,7 +90,7 @@ describe('rig layers', () => {
   });
 });
 
-describe('bakery', () => {
+describe('bakery', { timeout: 60_000 }, () => {
   it('bakes every pilot form at every level of detail with one raster each', async () => {
     const { b, pages, count } = bakery();
     for (const lod of ['icon', 'card', 'rig'] as ArtLod[]) await b.ensure(ALL, lod);
