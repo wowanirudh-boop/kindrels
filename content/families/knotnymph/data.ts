@@ -754,19 +754,19 @@ export const FAMILY = defineFamily(
       {
         formId: 'knotnymph',
         habitats: ['pine islands', 'heath and moor at the forest edge'],
-        climates: ['forest', 'hot'],
+        climates: ['forest'],
         underground: false,
       },
       {
         formId: 'knotprowl',
         habitats: ['pine islands', 'heath and moor at the forest edge'],
-        climates: ['forest', 'hot'],
+        climates: ['forest'],
         underground: false,
       },
       {
         formId: 'knotscythe',
         habitats: ['pine islands', 'heath and moor at the forest edge'],
-        climates: ['forest', 'hot'],
+        climates: ['forest'],
         underground: false,
       },
     ],

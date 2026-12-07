@@ -492,7 +492,7 @@ export const FAMILY = defineFamily(
           'dry-stone walls of the terraces',
           'old garden walls in the city',
         ],
-        climates: ['arid', 'cold', 'hot', 'plains'],
+        climates: ['arid', 'cold', 'plains'],
         underground: false,
       },
       {
@@ -502,7 +502,7 @@ export const FAMILY = defineFamily(
           'dry-stone walls of the terraces',
           'old garden walls in the city',
         ],
-        climates: ['arid', 'cold', 'hot', 'plains'],
+        climates: ['arid', 'cold', 'plains'],
         underground: false,
       },
     ],

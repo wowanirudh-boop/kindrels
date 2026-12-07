@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/delfkid/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   delfkid:
     'A cliff ibex whose horns grow as ridged stone, ring upon ring of strata, and whose hooves are knapped flint; it climbs the sheer walls above the terraces.',
-  delfbuck: 'A lean buck standing tall, head high.',
+  delfbuck: 'A lean buck rearing up on its hind legs with its forehooves tucked, head high.',
   delfcrag:
-    'Enormous scimitar stone horns sweeping back over the body. Quarrymen read the age of a Delfcrag from its horn rings, one stratum for every winter.',
+    'A heavy climber perched on a crag with all four hooves gathered on its top. Quarrymen read the age of a Delfcrag from its horn rings, one stratum for every winter.',
 };

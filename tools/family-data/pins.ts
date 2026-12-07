@@ -862,7 +862,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     habitats: [
       'rainforest floor under the canopy',
       'step-pyramid terraces',
-      'caldera lava tubes',
+      'caldera lava tubes (underground)',
       'mangrove river mouth',
       'coastal scrub (tidewater)',
       'high meadows (sky-shelf)',
@@ -1272,7 +1272,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'the star-nosed mole of wet meadows: twenty-two fleshy nose rays, outward-facing spade hands, a thick tail',
       'mandala rosettes and the concentric ripples of a stone dropped into still water',
     ],
-    habitats: ['peat banks of the reed mazes', 'flooded catacomb walls', 'under the sunken customs house'],
+    habitats: [
+      'peat banks of the reed mazes',
+      'flooded catacomb walls',
+      'under the sunken customs house',
+      'lagoon shores',
+      'wet valley meadows',
+    ],
     lore: 'Ferrymen keep a Chasmole in the bilge: its star flickers before the hull touches a hidden mudbank.',
     stages: {
       chasmole: {
@@ -1334,7 +1340,12 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'flying lizards (gliding dragons) and the finger-boned wings of bats',
       'anvil-shaped thunderheads and forked lightning over a flat delta',
     ],
-    habitats: ['the tidal lighthouse gallery', 'storm-lashed headlands', 'high open plains before a storm'],
+    habitats: [
+      'the tidal lighthouse gallery',
+      'storm-lashed headlands',
+      'high open plains before a storm',
+      'lighthouse coast',
+    ],
     lore: 'Lighthouse keepers say the lamp is never lit on nights a Cymbastorm spreads its wings over the gallery, because the sky lights the sea for it.',
     stages: {
       cymbolt: {
@@ -1823,7 +1834,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'the bulbous glands of toxic millipedes and sea slugs',
       'the sump pits and overflow grates of an industrial sewer',
     ],
-    habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps'],
+    habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps (underground)'],
     lore: 'Canal workers learned to listen for the drip that follows a Sumpmaw through the dark.',
     stages: {
       sumpcrawl: {
@@ -1887,6 +1898,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'Sky Shelf shattered island ruins',
       'Iron Capital old bell towers',
       'First Wilds misty hollows',
+      'bare island peaks',
     ],
     lore: 'In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
     stages: {
@@ -2316,7 +2328,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'linen burial wrappings, frayed and torn',
       'paper lanterns glowing from inside',
     ],
-    habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
+    habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk', 'desert ledges'],
     lore: 'Tomb keepers say the lights that bob in the dark halls are not lamps but the ears of a Gravebat listening for thieves.',
     stages: {
       gravebat: {
@@ -2425,7 +2437,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'secretary bird: a terrestrial raptor on very long legs with black feathered thighs, an orange bare face, a hooked beak and a crest of long quills; it kills snakes by stamping',
       'quill pens tucked behind a scribe’s ear and the glyph inscriptions on the ruin stelae',
     ],
-    habitats: ['savanna at the forest edge', 'open ruin plazas'],
+    habitats: ['savanna at the forest edge', 'open ruin plazas', 'open plains'],
     lore: 'Ruin scribes copied the glyphs a Mindquill left in the dust after a hunt; some say the stelae are its notes.',
     stages: {
       mindstomp: {
@@ -2806,6 +2818,251 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
         change:
           'grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer); the glass branches three ways into a storm tree with a live yellow spark, and shards break out along the spine',
         anatomy: ['legs', 'jaws', 'tail', 'claws'],
+      },
+    },
+  },
+  // Data hygiene (2026-12-07): the T23b-a families whose briefs changed after their data was
+  // generated; brief fields as at each data.ts's last generation, so stats stay as committed.
+  bloomote: {
+    concept:
+      'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
+    hook: 'four glowing rose crescents in a ring seen through the lilac bell, like a dreaming eye-ring',
+    inspiration: [
+      'the moon jellyfish: a clear saucer bell, four horseshoe gonad rings, frilled oral arms, a fringe of fine tentacles',
+      'the drifting reed fog of the delta at dawn',
+    ],
+    habitats: ['reed mazes in fog', 'the delta mouth at slack tide', 'Lantern Market canals at night'],
+    lore: 'Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
+    stages: {
+      bloomote: {
+        change:
+          'base: a broad saucer bell with two short frilled oral arms and a short fringe of tentacle stubs',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+      bloomjelly: {
+        change:
+          'the bell deepens into a tall dome with a visible inner bell; adds long ruffled oral-arm curtains that trail far below it',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+    },
+  },
+  bristlepig: {
+    concept:
+      'A delta forest pig that swims from island to island; its upper tusks grow up through the top of its snout and curl back towards its brow, and a bristly crest rises along its back.',
+    hook: 'ivory tusks that grow up through the top of the snout and curl back towards the eyes',
+    inspiration: [
+      'the babirusa: upper tusks that pierce the snout and curl back over the face',
+      'striped wild piglets and bristle-maned forest hogs',
+      'mangrove islands crossed by swimming pigs at low tide',
+    ],
+    habitats: ['mangrove islands', 'rice-grass floodplain', 'reed mazes'],
+    lore: "A Bristletusk's tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.",
+    stages: {
+      bristlepig: {
+        change:
+          'base: a round piglet with a short bristle crest and two small tusk curls just breaking through the snout',
+        anatomy: ['legs', 'jaws', 'tail'],
+      },
+      bristletusk: {
+        change:
+          'a heavy humped boar; the stripes fade and the crest stands tall; the upper tusks curl right back to the brow; adds a lower tusk pair sweeping up from the jaw',
+        anatomy: ['legs', 'jaws', 'tail'],
+      },
+    },
+  },
+  bullfry: {
+    concept:
+      'A darting delta archerfish that knocks insects off the reeds with a beam-straight jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw and a spiny dorsal crest.',
+    hook: 'a jutting upturned lower jaw like a spout, under a big eye set near the snout',
+    inspiration: [
+      'archerfish spitting water jets at insects on overhanging leaves',
+      'harbour signal cannons and bamboo water pistols at the Lantern Market',
+    ],
+    habitats: ['mangrove channels under the roots', 'canals between the floating market barges'],
+    lore: 'Lantern Market cooks keep a Bullarcher in the canal: no moth ever reaches the fish stall.',
+    stages: {
+      bullfry: {
+        change:
+          'base: a chubby fry with a huge eye, a small upturned spout jaw, three back bars and stubby fins',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+      bullspout: {
+        change:
+          'stretches into the flat-backed archer shape; long rayed dorsal and anal fins open at the rear',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+      bullarcher: {
+        change:
+          'a deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, and the dorsal rays harden into a tall spiny crest',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+    },
+  },
+  cirrip: {
+    concept:
+      'A tern line of the delta winds: a fluffy wind-chick grows into a sleek black-capped tern and then a great frigate-tern that rides the storm fronts on crescent wings.',
+    hook: 'a forked swallow tail whose two streamers grow longer each stage',
+    inspiration: [
+      'terns and their black caps, red bills and forked tails',
+      'frigatebirds gliding for days on long swept wings; cirrus cloud streaks',
+    ],
+    habitats: ['tidal flats', 'mangrove crowns', 'storm fronts over the delta'],
+    lore: 'When the Cirrogusts fly inland in a line, the delta towns tie down their barges.',
+    stages: {
+      cirrip: {
+        change: 'base: a fluffy round chick with wing stubs, a fuzzy cap and a short forked tail',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      cirrotern: {
+        change: 'a sleek standing tern: long folded wings crossing over long tail streamers; sharp cap',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      cirrogust: {
+        change:
+          'takes to the air: huge swept crescent wings spread in a glide; streamers twice the body length',
+        anatomy: ['beak', 'wings', 'floating'],
+      },
+    },
+  },
+  delfkid: {
+    concept:
+      'A cliff ibex whose horns grow as ridged stone, ring upon ring of strata, and whose hooves are knapped flint; it climbs the sheer walls above the terraces.',
+    hook: 'back-curving grey stone horns ringed with strata ridges, longer each stage',
+    inspiration: [
+      'wild mountain ibex and their ringed, back-curving horns on sheer cliffs',
+      'layered sedimentary strata and knapped flint tools',
+    ],
+    habitats: ['cliff faces above the terraces', 'the high pass', 'scree slopes'],
+    lore: 'Quarrymen read the age of a Delfcrag from its horn rings, one stratum for every winter.',
+    stages: {
+      delfkid: {
+        change:
+          'base: a leggy kid with a big head and two short ringed stone horn stubs, one forehoof raised mid-skip',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+      delfbuck: {
+        change: 'a lean buck standing tall, head high; the horns grow into long arcs with more strata rings',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+      delfcrag: {
+        change:
+          'enormous scimitar stone horns sweeping back over the body; adds a dark chin beard; stands with its forehooves up on a crag',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+    },
+  },
+  dimnook: {
+    concept:
+      'A shaggy cellar ape of the monastery vaults: small, sly and pale-faced, it grows into a hulking hunched night guardian cloaked in its own long fur.',
+    hook: 'a shaggy hood of fur swept back from the brow over the shoulders, growing into a long mantle',
+    inspiration: [
+      'mountain snow-ape folklore and real great apes: long arms, knuckle-walking, big flat feet',
+      'monastery cellars and storerooms, lamp-lit night watches and long wool cloaks',
+    ],
+    habitats: ['monastery cellars and vaults', 'grain stores and caves under the terraces'],
+    lore: 'Monastery cooks say a Dimnook in the cellar means the stores will last the winter; a Dimvault at the door means no thief will reach them.',
+    stages: {
+      dimnook: {
+        change: 'base: a small crouching shaggy ape with long arms, big feet and a swept-back shaggy hood',
+        anatomy: ['legs', 'hands', 'jaws'],
+      },
+      dimvault: {
+        change:
+          'hulking and hunched, knuckle-walking on big fists; the shaggy hood grows into a long mantle that sweeps to the ground',
+        anatomy: ['legs', 'hands', 'jaws'],
+      },
+    },
+  },
+  dipotter: {
+    concept:
+      'A glacier-lake seal-otter: an otter head and tail on a sleek seal body, dense blue fur, clawed webbed forepaws; it grows a pale ice-blue blaze, then a thick ruff of wet fur.',
+    hook: 'an otter head on a seal body, propped on big clawed webbed forepaws',
+    inspiration: [
+      'freshwater lake seals that live far from the sea',
+      'river otters (round ears, broad muzzle, thick tapering tail, clawed webbed paws)',
+      'milky-blue glacier lakes under the high terraces',
+    ],
+    habitats: ['glacier lakes', 'cold terrace reservoirs'],
+    lore: 'Terrace farmers say a Dipmoraine surfacing in the reservoir means the glacier will send water all summer.',
+    stages: {
+      dipotter: {
+        change: 'base: a small round pup with a big head and stubby webbed paws',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+      diptarn: {
+        change: 'a long sleek swimmer with the chest raised; adds a pale ice-blue chest blaze',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+      dipmoraine: {
+        change: 'big and powerful, head held high; the blaze grows into a thick ruff of wet ice-blue fur',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+    },
+  },
+  dunlurk: {
+    concept:
+      'A flat crevice lizard of the dry-stone terrace walls that slips into the gaps between the stones; grown, it gulps air and puffs its body round, bracing its legs against the wall so nothing can pull it out.',
+    hook: 'a wide, blunt lizard head over loose neck folds, on a flat body with splayed clawed legs',
+    inspiration: [
+      'the chuckwalla, a desert lizard that wedges into rock crevices by gulping air and inflating its body',
+      'dry-stone terrace walls: flat stones laid in courses with staggered joints, no mortar',
+      'the loose neck and flank skin folds of crevice-dwelling lizards',
+    ],
+    habitats: ['the gaps of dry-stone terrace walls', 'sun-warmed scree slopes below the high pass'],
+    lore: 'Pull a Dunbloat from the wall and the wall comes with it; terrace farmers just build around it.',
+    stages: {
+      dunlurk: {
+        change:
+          'base: a flat, low lizard with its body pressed to the stone and its forelegs propped to raise a wide head; loose skin folds on neck and flank, splayed legs and a thick blunt tail; slate pebble scales along the back',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      dunbloat: {
+        change:
+          'the inflated defensive posture: the body gulped full of air into a tall dome, legs spread wide and braced, head tucked low, the tail thick and ochre-banded; the back pebbles have become flat stone plates laid in courses like a dry-stone wall',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  impkin: {
+    concept:
+      'A highland snow macaque youngster: hunched, long arms to the ground, short legs, a long curling tufted tail, a bare rose face and thick cream cheek fur. It adapts to wherever it grows up, and each of its six grown forms carries one new feature of that place.',
+    hook: 'the long curling tail with a cream tuft and the bare rose face; each branch adds one feature of its place',
+    inspiration: [
+      'snow macaques bathing in hot springs',
+      'mountain monasteries, mines, geodes and frost fields of the highlands',
+      'boxers and night raiders of folk tales',
+    ],
+    habitats: ['terrace hot springs', 'Canopy Ruins treetops', 'Iron Capital rooftops and mine tips'],
+    lore: 'Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    stages: {
+      impkin: {
+        change: 'base: a hunched young macaque with a curling cream-tufted tail',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impolith: {
+        change:
+          'sits upright and calm; geode crystals grow from the tail tip, with a small second cluster on one shoulder',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impugil: {
+        change: 'huge forearms with gold-lit knuckle pads; a radiant fur crest like sun rays',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      imprime: {
+        change: 'frost-lichen fur in violet patches; icicle spikes along the tail; frosty cheek fur',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impulsite: {
+        change: 'magnetite plates over the shoulders with yellow spark arcs between two shoulder spikes',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impshade: {
+        change: 'sooty fur, a dark mask, long hooked claws, a lean crouch and slit eyes',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impcinder: {
+        change: 'steaming fur; an ember-glowing crest and mane on the head and shoulders; ember cheek fur',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
       },
     },
   },

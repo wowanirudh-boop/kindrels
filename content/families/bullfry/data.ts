@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/bullfry/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,8 +743,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bullfry:
-    'A darting delta archerfish that knocks insects off the reeds with a beam-straight jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw and a spiny dorsal crest.',
-  bullspout: 'Stretches into the flat-backed archer shape.',
+    'A darting delta archerfish that knocks insects off the reeds with a beam-straight jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw, a spined nape and long trailing fins.',
+  bullspout: 'Stretches into a sleek, flat-backed archer tilted snout-up to aim, its spout jaw gaping open.',
   bullarcher:
-    'A deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, and the dorsal rays harden into a tall spiny crest. Lantern Market cooks keep a Bullarcher in the canal: no moth ever reaches the fish stall.',
+    'A deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, three hard spines rise from the hunched nape, and the dorsal and anal fins trail back past the tail as long rayed streamers, with long hanging pelvic fins. Lantern Market cooks keep a Bullarcher in the canal: no moth ever reaches the fish stall.',
 };

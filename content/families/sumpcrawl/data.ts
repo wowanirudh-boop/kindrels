@@ -487,15 +487,15 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'sumpcrawl',
-        habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps'],
+        habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps (underground)'],
         climates: ['plains'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'sumpmaw',
-        habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps'],
+        habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps (underground)'],
         climates: ['plains'],
-        underground: false,
+        underground: true,
       },
     ],
   },

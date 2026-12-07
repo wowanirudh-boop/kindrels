@@ -265,7 +265,7 @@ export const FAMILY = defineFamily(
       {
         formId: 'lyngdrone',
         habitats: ['Fjord Isles heather moors', 'Canopy Ruins flower glades'],
-        climates: ['cold', 'forest', 'hot'],
+        climates: ['cold', 'forest'],
         underground: false,
       },
     ],

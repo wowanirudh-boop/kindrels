@@ -487,14 +487,14 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'gravebat',
-        habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
-        climates: ['plains'],
+        habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk', 'desert ledges'],
+        climates: ['arid'],
         underground: true,
       },
       {
         formId: 'graveshroud',
-        habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
-        climates: ['plains'],
+        habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk', 'desert ledges'],
+        climates: ['arid'],
         underground: true,
       },
     ],

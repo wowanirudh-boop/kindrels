@@ -963,7 +963,7 @@ export const FAMILY = defineFamily(
           'Fjord Isles heath',
           'Starwell oasis scrub',
         ],
-        climates: ['cold', 'hot'],
+        climates: ['cold'],
         underground: false,
       },
       {
@@ -974,7 +974,7 @@ export const FAMILY = defineFamily(
           'Fjord Isles heath',
           'Starwell oasis scrub',
         ],
-        climates: ['cold', 'hot'],
+        climates: ['cold'],
         underground: false,
       },
       {
@@ -985,7 +985,7 @@ export const FAMILY = defineFamily(
           'Fjord Isles heath',
           'Starwell oasis scrub',
         ],
-        climates: ['cold', 'hot'],
+        climates: ['cold'],
         underground: false,
       },
       {
@@ -996,7 +996,7 @@ export const FAMILY = defineFamily(
           'Fjord Isles heath',
           'Starwell oasis scrub',
         ],
-        climates: ['cold', 'hot'],
+        climates: ['cold'],
         underground: false,
       },
     ],

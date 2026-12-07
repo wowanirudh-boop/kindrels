@@ -507,14 +507,14 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'mindstomp',
-        habitats: ['savanna at the forest edge', 'open ruin plazas'],
-        climates: ['forest'],
+        habitats: ['savanna at the forest edge', 'open ruin plazas', 'open plains'],
+        climates: ['forest', 'plains'],
         underground: false,
       },
       {
         formId: 'mindquill',
-        habitats: ['savanna at the forest edge', 'open ruin plazas'],
-        climates: ['forest'],
+        habitats: ['savanna at the forest edge', 'open ruin plazas', 'open plains'],
+        climates: ['forest', 'plains'],
         underground: false,
       },
     ],
