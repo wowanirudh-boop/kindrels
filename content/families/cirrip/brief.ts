@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
     'sharp orange-red bill and webbed orange feet',
     'sky-blue wings over a white body',
   ],
-  eyes: 'keen, two, inside the black cap at the front of the head; sky irises',
+  eyes: 'two, dark-irised, just under the black cap at the front of the head: round on the chick, keen on the adults',
   stages: [
     {
       formId: formId('cirrip'),
@@ -56,7 +56,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['air'],
-      change: 'takes to the air: huge swept crescent wings spread in a glide; streamers twice the body length',
+      change:
+        'takes to the air: huge swept crescent wings spread in a glide; streamers twice the body length',
       anatomy: ['beak', 'wings', 'floating'],
     },
   ],

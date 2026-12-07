@@ -13,7 +13,6 @@ import {
   po,
   provenance,
   px,
-  rr,
   sub,
   tube,
 } from '../../art/plans/kit';

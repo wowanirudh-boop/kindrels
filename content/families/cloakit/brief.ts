@@ -35,7 +35,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ghost'],
-      change: 'base: a round downy chick with a big head, a short bill and a small plume hood over its shoulders',
+      change:
+        'base: a round downy chick with a big head, a short bill and a small plume hood over its shoulders',
       anatomy: ['beak', 'wings', 'tail', 'floating'],
     },
     {

@@ -1,5 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import type { Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -29,8 +28,26 @@ const hide = { surface: 'fur' } as const;
 type XY = [number, number];
 
 /** A hog leg: haunch and shin in `fill`, a cloven hoof in `hoof` (the shin can be mud-caked). */
-function hogLeg(hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, near: boolean, mud = false): Prim[] {
-  const l = limb({ hip, knee, ankle, thigh, shin, fill: 'base', foot: 'hoof', footFill: mud ? 'base' : 'second', haunch: near });
+function hogLeg(
+  hip: XY,
+  knee: XY,
+  ankle: XY,
+  thigh: number,
+  shin: number,
+  near: boolean,
+  mud = false,
+): Prim[] {
+  const l = limb({
+    hip,
+    knee,
+    ankle,
+    thigh,
+    shin,
+    fill: 'base',
+    foot: 'hoof',
+    footFill: mud ? 'base' : 'second',
+    haunch: near,
+  });
   if (mud && l[0]) l[0] = { ...l[0], fill: 'second' };
   return l;
 }
@@ -45,7 +62,15 @@ function embers(pts: [number, number, number][], lean = -112): Prim[] {
     out.push(lf('accent', x, y, Math.round(tx), Math.round(ty), Math.max(14, h * 0.5), -h * 0.12));
     out.push(
       sub(
-        lf('extra', x + 1, y - 2, Math.round(x + Math.cos(a) * h * 0.55), Math.round(y + Math.sin(a) * h * 0.55), Math.max(12.5, h * 0.26), -h * 0.06),
+        lf(
+          'extra',
+          x + 1,
+          y - 2,
+          Math.round(x + Math.cos(a) * h * 0.55),
+          Math.round(y + Math.sin(a) * h * 0.55),
+          Math.max(12.5, h * 0.26),
+          -h * 0.06,
+        ),
         0.4,
       ),
     );
@@ -125,7 +150,17 @@ const charlug = form({
       ...hogLeg([-48, -58], [-54, -36], [-50, -14], 14, 9, false),
       ...hogLeg([34, -60], [38, -36], [36, -14], 12, 9, false),
     ),
-    px('ridge', 'crest', 2, { surface: 'gel', role: 'hook' }, ...embers([[30, -126, 34], [6, -130, 38], [-20, -126, 32]])),
+    px(
+      'ridge',
+      'crest',
+      2,
+      { surface: 'gel', role: 'hook' },
+      ...embers([
+        [30, -126, 34],
+        [6, -130, 38],
+        [-20, -126, 32],
+      ]),
+    ),
     pc('tail', 'tail1', 2, ...curl(-86, -96, 14)),
     pc('earF', 'earF', 2, lf('base', 46, -132, 50, -166, 22, -4)),
     pc(

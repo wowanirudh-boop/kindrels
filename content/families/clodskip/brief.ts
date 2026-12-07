@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['terra'],
-      change: 'props its front up high on the pectoral fins; the dorsal fin grows tall; adds a low second dorsal fin',
+      change:
+        'props its front up high on the pectoral fins; the dorsal fin grows tall; adds a low second dorsal fin',
       anatomy: ['fins', 'tail', 'jaws'],
     },
     {
@@ -60,7 +61,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['terra'],
-      change: 'a heavy, broad-headed adult; two small mud-volcano cones grow on its back behind the dorsal fin',
+      change:
+        'a heavy, broad-headed adult; two small mud-volcano cones grow on its back behind the dorsal fin',
       anatomy: ['fins', 'tail', 'jaws'],
     },
     {
@@ -81,9 +83,9 @@ export const brief: FamilyBrief = {
   lookAlikeWatch: [
     'Roster: other amphibious and frog-like hoppers; keep the long tapering fish tail and the fin-arms so it never reads as a frog or toad.',
     'Archetypes avoided: a blue mud fish with orange gills; a round brown ground fish with whiskers; a desert ground dragon.',
-    'The final\'s cones are small and flat-bottomed, sitting low on the back, never cannons or a shell.',
+    "The final's cones are small and flat-bottomed, sitting low on the back, never cannons or a shell.",
   ],
   nameNotes: 'Clod + skip; clod + fin; clod + crater. Branch: clay + drake. Shared sound: "clod", "clay".',
   alternates: ['Mudgoggle', 'Flatskipper'],
-  lore: 'On the evening flats, a Clodcrater\'s cones smoke when the tide comes in, and fishers row home.',
+  lore: "On the evening flats, a Clodcrater's cones smoke when the tide comes in, and fishers row home.",
 };

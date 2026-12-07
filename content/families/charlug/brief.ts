@@ -15,7 +15,16 @@ export const brief: FamilyBrief = {
     kind: 'shared',
     home: 'tidewater',
     tier: 8,
-    regions: ['tidewater', 'terrace', 'starwell', 'fjord', 'canopy', 'sky-shelf', 'iron-capital', 'first-wilds'],
+    regions: [
+      'tidewater',
+      'terrace',
+      'starwell',
+      'fjord',
+      'canopy',
+      'sky-shelf',
+      'iron-capital',
+      'first-wilds',
+    ],
   },
   habitats: ['charcoal clearings at forest edges', 'kiln yards of stilt towns', 'burnt stubble fields'],
   plan: 'ungulate',
@@ -55,7 +64,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal', 'fire'],
-      change: 'longer legs and a long rooting snout; the ridge runs from the nape to mid-back with five flames',
+      change:
+        'longer legs and a long rooting snout; the ridge runs from the nape to mid-back with five flames',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {

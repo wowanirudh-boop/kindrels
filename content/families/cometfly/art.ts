@@ -39,8 +39,8 @@ function orbit(cx: number, cy: number, rx: number, ry: number, tilt: number, fro
   return pa('accent', tube(pts));
 }
 
-const legs = (sets: [number, number][][], r: number) =>
-  sets.flatMap((pts) => jointLeg('base', pts, r, { hook: 'extra' }));
+const legs = (sets: [number, number][][], r: number, fill: 'base' | 'second') =>
+  sets.flatMap((pts) => jointLeg(fill, pts, r, { hook: 'extra' }));
 
 const cometfly = form({
   id: 'cometfly',
@@ -74,6 +74,7 @@ const cometfly = form({
           ],
         ],
         6.6,
+        'base',
       ),
     ),
     pc(
@@ -83,9 +84,9 @@ const cometfly = form({
       pa(
         'base',
         tube([
-          [74, -108, 5.5],
-          [82, -138, 5.5],
-          [90, -168, 5.5],
+          [76, -108, 5.5],
+          [90, -132, 5.5],
+          [104, -146, 5.5],
         ]),
       ),
     ),
@@ -107,8 +108,8 @@ const cometfly = form({
       'wingN',
       4,
       { surface: 'matte' },
-      lf('accent', 18, -106, -96, -136, 34, -10),
-      lw('M10 -108Q-40 -130 -86 -132', 0.6),
+      lf('accent', 14, -108, -70, -188, 36, -12),
+      lw('M8 -112Q-32 -150 -60 -176', 0.6),
     ),
     px(
       'elytra',
@@ -141,6 +142,7 @@ const cometfly = form({
           ],
         ],
         6.5,
+        'second',
       ),
     ),
     px('orbit', 'tail1', 7, { surface: 'glossy' }, orbit(-66, -62, 50, 15, -22, true)),
@@ -149,17 +151,18 @@ const cometfly = form({
       'head',
       8,
       shell,
-      ci('second', 74, -82, 28),
+      ci('base', 74, -82, 28),
+      mk(el('second', 84, -78, 22, 24, -10)),
       pa('base', 'M28 -96C28 -124 74 -132 98 -106C102 -98 96 -92 88 -96C72 -106 50 -104 28 -96Z'),
       mk(pa('extra', 'M30 -104C44 -128 80 -130 98 -106C88 -114 62 -120 30 -104Z')),
       ...claws(
-        'extra',
+        'base',
         [
-          [96, -76],
-          [92, -68],
+          [92, -66],
+          [84, -62],
         ],
         11,
-        30,
+        80,
         0.5,
       ),
     ),
@@ -171,13 +174,13 @@ const cometfly = form({
         'base',
         tube([
           [86, -104, 5.5],
-          [100, -130, 5.5],
-          [112, -156, 5.5],
-          [118, -184, 5.5],
+          [104, -124, 5.5],
+          [120, -134, 5.5],
+          [130, -152, 5.5],
         ]),
       ),
-      sub(ci('base', 100, -130, 6.5), 0.4),
-      sub(ci('base', 112, -156, 6.5), 0.4),
+      sub(ci('base', 104, -124, 6.5), 0.4),
+      sub(ci('base', 120, -134, 6.5), 0.4),
     ),
   ],
   eyes: {
@@ -196,8 +199,9 @@ const cometfly = form({
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a glowing segmented lantern abdomen holding a constellation, circled by a small orbit ring',
   batch: 'P02',
-  k: 0.96,
+  k: 0.94,
   dy: 20,
+  dx: -4,
 });
 
 export default {

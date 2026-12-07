@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug', 'ice'],
-      change: 'base: a short millipede whose rear half is rolled up into a frosted wheel behind its walking front',
+      change:
+        'base: a short millipede whose rear half is rolled up into a frosted wheel behind its walking front',
       anatomy: ['legs', 'jaws'],
     },
     {

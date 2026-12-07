@@ -1,6 +1,21 @@
-import type { ArtPiece, FormArt, Prim } from '../../../src/contracts/art';
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import type { ArtPiece, FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'clodskip';
 /** Ochre hide, pale clay belly and fins, umber mud and fin, iridescent blue fin spots. */
@@ -104,7 +119,11 @@ function skipper(s: Skipper): FormArt {
         3,
         s.pal
           ? { surface: 'stone', role: 'hook' }
-          : { surface: 'matte', role: 'hook', marking: { kind: 'spots', fill: 'extra', n: 4, size: 0.1, seed: 3 } },
+          : {
+              surface: 'matte',
+              role: 'hook',
+              marking: { kind: 'spots', fill: 'extra', n: 4, size: 0.1, seed: 3 },
+            },
         ...s.dorsal,
       ),
       px(
@@ -120,7 +139,13 @@ function skipper(s: Skipper): FormArt {
       ),
       pc('legs', 'legBN', 5, sub(lf('second', ...s.pelvic, 18, -4), 0.45)),
       ...(s.extra ?? []),
-      px('head', 'head', 7, wet, ...skull(s.head.c, s.head.rx, s.head.ry, s.head.rot, s.head.turrets, s.head.tr)),
+      px(
+        'head',
+        'head',
+        7,
+        wet,
+        ...skull(s.head.c, s.head.rx, s.head.ry, s.head.rot, s.head.turrets, s.head.tr),
+      ),
       pc('arm', 'legFN', 8, ...finArm(...s.armN)),
     ],
     eyes: { style: 'round', at: s.eyes, size: s.eye, iris: 'accent' },
@@ -152,7 +177,17 @@ const plates = (pts: [number, number, number, number][]): Prim[] =>
 const clodskip = skipper({
   id: 'clodskip',
   cls: 'xs',
-  head: { c: [44, -62], rx: 60, ry: 36, rot: -8, turrets: [[26, -98], [54, -106]], tr: 19 },
+  head: {
+    c: [44, -62],
+    rx: 60,
+    ry: 36,
+    rot: -8,
+    turrets: [
+      [26, -98],
+      [54, -106],
+    ],
+    tr: 19,
+  },
   eyes: [
     [26, -104],
     [54, -112],
@@ -177,7 +212,17 @@ const clodskip = skipper({
 const clodfin = skipper({
   id: 'clodfin',
   cls: 's',
-  head: { c: [54, -92], rx: 56, ry: 34, rot: -18, turrets: [[34, -124], [62, -136]], tr: 18 },
+  head: {
+    c: [54, -92],
+    rx: 56,
+    ry: 34,
+    rot: -18,
+    turrets: [
+      [34, -124],
+      [62, -136],
+    ],
+    tr: 18,
+  },
   eyes: [
     [34, -130],
     [62, -142],
@@ -214,7 +259,17 @@ const clodfin = skipper({
 const clodcrater = skipper({
   id: 'clodcrater',
   cls: 'l',
-  head: { c: [54, -82], rx: 64, ry: 40, rot: -12, turrets: [[30, -118], [62, -130]], tr: 20 },
+  head: {
+    c: [54, -82],
+    rx: 64,
+    ry: 40,
+    rot: -12,
+    turrets: [
+      [30, -118],
+      [62, -130],
+    ],
+    tr: 20,
+  },
   eyes: [
     [30, -124],
     [62, -136],
@@ -253,7 +308,17 @@ const claydrake = skipper({
   id: 'claydrake',
   cls: 'l',
   pal: fired,
-  head: { c: [62, -126], rx: 56, ry: 34, rot: -28, turrets: [[38, -156], [64, -172]], tr: 18 },
+  head: {
+    c: [62, -126],
+    rx: 56,
+    ry: 34,
+    rot: -28,
+    turrets: [
+      [38, -156],
+      [64, -172],
+    ],
+    tr: 18,
+  },
   eyes: [
     [38, -162],
     [64, -178],

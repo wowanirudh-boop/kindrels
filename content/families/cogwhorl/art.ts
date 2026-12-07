@@ -1,5 +1,5 @@
 import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'cogwhorl';
 /** Pale rose shell, plum hood and stripes, brass cogs, cream glow. */
@@ -68,23 +68,6 @@ const hood = (x: number, y: number, s: number): Prim[] => {
     ),
     lw(`M${P(-0.9, -0.55)}Q${P(-0.2, -1.05)} ${P(0.7, -0.82)}`, 0.6),
   ];
-};
-
-/** A brass chamber band across the outer whorl at angle a. */
-const band = (cx: number, cy: number, r: number, a: number): Prim => {
-  const t = (a * Math.PI) / 180;
-  return sub(
-    ca(
-      'accent',
-      r1(cx + Math.cos(t) * r * 0.68),
-      r1(cy + Math.sin(t) * r * 0.68),
-      r1(cx + Math.cos(t) * r * 0.97),
-      r1(cy + Math.sin(t) * r * 0.97),
-      6,
-      7,
-    ),
-    0.45,
-  );
 };
 
 const cogwhorl = form({
@@ -210,9 +193,6 @@ const cogchamber = form({
       3,
       { surface: 'glossy', marking: { kind: 'stripes', fill: 'second', n: 5, size: 0.08, angle: -30 } },
       ...shell(-30, -108, 74),
-      band(-30, -108, 74, 200),
-      band(-30, -108, 74, 250),
-      band(-30, -108, 74, 300),
       sub(el('accent', 30, -88, 12, 36, -16), 0.45),
     ),
     pc('head', 'head', 4, el('base', 54, -90, 27, 25, -10), ...hood(54, -90, 27)),
@@ -263,18 +243,18 @@ const cogchamber = form({
   dx: 4,
   motion: motion('bob', 'slam', 0.35, 0.03),
   anatomy: ['shell', 'tentacles'],
-  hook: 'a coiled rose shell ringed with brass cog-teeth and brass chamber bands',
+  hook: 'a coiled rose shell ringed with a full row of brass cog-teeth',
 });
 
-/** The halo: a brass ring arc standing behind the shell, studded with pale beads. */
+/** The halo: a plum ring standing behind the shell, studded with six evenly spaced pale beads. */
 function halo(cx: number, cy: number, r: number): Prim[] {
   const pts: T[] = [];
-  for (let a = 170; a <= 370; a += 12.5) {
+  for (let a = 0; a <= 360; a += 15) {
     const t = (a * Math.PI) / 180;
     pts.push([r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 6]);
   }
-  const out: Prim[] = [pa('accent', tube(pts))];
-  for (const a of [195, 232, 270, 308, 345]) {
+  const out: Prim[] = [pa('second', tube(pts))];
+  for (const a of [-90, -30, 30, 90, 150, 210]) {
     const t = (a * Math.PI) / 180;
     out.push(sub(ci('extra', r1(cx + Math.cos(t) * r), r1(cy + Math.sin(t) * r), 8), 0.45));
   }
@@ -289,17 +269,17 @@ const cogoracle = form({
   palette,
   batch: 'P02',
   pieces: [
-    px('halo', 'crest', 0, { role: 'feature' }, ...halo(-26, -120, 92)),
+    px('halo', 'crest', 0, { role: 'feature' }, ...halo(-26, -116, 90)),
     pc(
       'beardF',
       'legFF',
       1,
       ...tentacle(
         [
-          [66, -80, 7],
-          [88, -70, 6],
-          [110, -78, 5.5],
-          [118, -96, 5],
+          [64, -80, 7],
+          [84, -70, 6],
+          [104, -78, 5.5],
+          [110, -96, 5],
         ],
         'base',
         false,
@@ -318,9 +298,6 @@ const cogoracle = form({
       3,
       { surface: 'glossy', marking: { kind: 'stripes', fill: 'second', n: 5, size: 0.08, angle: -30 } },
       ...shell(-26, -120, 68),
-      band(-26, -120, 68, 200),
-      band(-26, -120, 68, 250),
-      band(-26, -120, 68, 300),
       sub(el('accent', 28, -100, 11, 32, -16), 0.45),
     ),
     pc('head', 'head', 4, el('base', 52, -102, 24, 22, -10), ...hood(52, -102, 24)),
@@ -349,9 +326,9 @@ const cogoracle = form({
       ...tentacle([
         [60, -80, 7.5],
         [80, -66, 6.5],
-        [100, -70, 6],
-        [110, -88, 5.5],
-        [102, -102, 5],
+        [96, -70, 6],
+        [104, -88, 5.5],
+        [96, -102, 5],
       ]),
       lw('M32 -76Q44 -70 58 -74', 0.6),
     ),

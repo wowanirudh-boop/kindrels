@@ -16,11 +16,11 @@ export const brief: FamilyBrief = {
   motion:
     'bob idle with the tentacle beard swaying; slam attack: it rolls its cog shell forward like a wheel',
   typeLogic:
-    'Metal: the brass cog-teeth on the shell keel and the brass bands at the aperture. Psychic: the concentric ring whorls of the shell with a calm glowing eye-spot at the centre, and the symmetric halo ring of Cogoracle.',
+    'Metal: the brass cog-teeth on the shell keel and the brass lip of the aperture. Psychic: the concentric ring whorls of the shell with a calm glowing eye-spot at the centre, and the symmetric bead-set halo ring of Cogoracle.',
   palette: { base: '#E9AEBF', second: '#7C4A76', accent: '#D9A441', extra: '#FFF1DE' },
   typeCueSlot: 'accent',
   shapeCues: {
-    metal: 'straight-edged brass cog-teeth around the keel, brass bands at the aperture',
+    metal: 'straight-edged brass cog-teeth around the keel, a brass aperture lip',
     psychic: 'concentric whorl rings with a glowing circle at the centre; a symmetric halo ring on the final',
   },
   hook: 'a coiled rose shell ringed with brass cog-teeth',
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'the shell grows a full row of cog-teeth and brass chamber bands; the tentacle beard lengthens and curls',
+        'the shell grows a full row of cog-teeth; the head is smaller against the shell and the tentacle beard lengthens and curls',
       anatomy: ['shell', 'tentacles'],
     },
     {
@@ -63,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'a symmetric brass halo ring stands behind the shell; long tentacles rise in a calm, poised fan',
+        'a symmetric plum halo ring set with six pale beads stands behind the shell; long tentacles rise in a calm, poised fan',
       anatomy: ['shell', 'tentacles'],
     },
   ],

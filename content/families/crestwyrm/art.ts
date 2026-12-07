@@ -1,6 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
-  ca,
   el,
   form,
   lf,
@@ -98,7 +97,7 @@ const leg = (hip: [number, number], knee: [number, number], ankle: [number, numb
     hip,
     knee,
     ankle,
-    thigh: 17,
+    thigh: 15,
     shin: 11,
     fill: 'base',
     foot: 'paw',
@@ -116,7 +115,13 @@ const crestwyrm = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([30, -104], [42, -60], [38, -16], false), ...leg([-52, -104], [-36, -66], [-58, -16], false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([30, -104], [42, -60], [38, -16], false),
+      ...leg([-52, -104], [-36, -66], [-58, -16], false),
+    ),
     px('tail', 'tail1', 2, scaly, pa('base', tube(tail))),
     px(
       'plates',
@@ -158,7 +163,13 @@ const crestwyrm = form({
       mk(pa('second', tube(nb.band))),
       ...nb.scutes.map((d) => lw(d, 0.6)),
     ),
-    pc('legs', 'legFN', 6, ...leg([40, -100], [52, -58], [48, -14], true), ...leg([-40, -100], [-22, -64], [-44, -14], true)),
+    pc(
+      'legs',
+      'legFN',
+      6,
+      ...leg([40, -100], [52, -58], [48, -14], true),
+      ...leg([-40, -100], [-22, -64], [-44, -14], true),
+    ),
     px(
       'frill',
       'earN',
@@ -174,7 +185,10 @@ const crestwyrm = form({
       'head',
       7,
       { ...scaly, belly: { fill: 'second', depth: 0.3 } },
-      pa('base', 'M72 -236C76 -256 106 -262 120 -248L148 -234C154 -228 152 -218 142 -216L106 -212C88 -212 72 -222 72 -236Z'),
+      pa(
+        'base',
+        'M72 -236C76 -256 106 -262 120 -248L148 -234C154 -228 152 -218 142 -216L106 -212C88 -212 72 -222 72 -236Z',
+      ),
       lw('M150 -224Q126 -222 100 -226', 0.8),
       lw('M138 -236L144 -234', 0.7),
       lf('accent', 86, -248, 46, -276, 14, 8),

@@ -47,7 +47,19 @@ function plate(x: number, y: number, w: number, h: number, lean = 0): Prim[] {
     ),
     lw(`M${x + lean * 0.9} ${t + 6}L${x} ${y - 8}`, 0.6),
     sub(
-      po('second', x - hw, y, x - hw + lean * 0.1, y - h * 0.34, x + hw + lean * 0.1, y - h * 0.34, x + hw, y, x, y + h * 0.18),
+      po(
+        'second',
+        x - hw,
+        y,
+        x - hw + lean * 0.1,
+        y - h * 0.34,
+        x + hw + lean * 0.1,
+        y - h * 0.34,
+        x + hw,
+        y,
+        x,
+        y + h * 0.18,
+      ),
       0.4,
     ),
   ];
@@ -73,7 +85,13 @@ const cindrime = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([52, -54], [74, -60], [80, -12], 'base'), ...leg([-36, -52], [-58, -56], [-56, -12], 'base')),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([52, -54], [74, -60], [80, -12], 'base'),
+      ...leg([-36, -52], [-58, -56], [-56, -12], 'base'),
+    ),
     px(
       'tail',
       'tail1',
@@ -98,7 +116,10 @@ const cindrime = form({
       'body',
       4,
       { belly: { fill: 'second', depth: 0.42 } },
-      pa('base', 'M-62 -60C-60 -84 -20 -94 20 -92C56 -90 80 -80 82 -60C84 -36 56 -28 14 -28C-30 -28 -64 -36 -62 -60Z'),
+      pa(
+        'base',
+        'M-62 -60C-60 -84 -20 -94 20 -92C56 -90 80 -80 82 -60C84 -36 56 -28 14 -28C-30 -28 -64 -36 -62 -60Z',
+      ),
       mk(lf('second', -36, -62, -16, -66, 13, 3)),
       mk(lf('second', -2, -66, 18, -70, 14, 3)),
       mk(lf('second', 34, -66, 52, -68, 12, 3)),

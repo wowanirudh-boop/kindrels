@@ -280,7 +280,7 @@ const cobblehulk = hippo({
   ],
   eye: 24,
   k: 0.76,
-  dx: 0,
+  dx: -7,
   dy: -1.5,
   hook: 'a massive hippo with boulder plates heaped over its back and shoulders',
 });
