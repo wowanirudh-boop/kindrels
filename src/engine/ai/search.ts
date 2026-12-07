@@ -32,7 +32,7 @@ import {
   STRAIN_RECOIL_DIVISOR,
 } from '../battle/core';
 import type { EffectRegistry } from '../battle/effects/registry';
-import { comboCost, WITHDRAW_KIND } from '../battle/features';
+import { COOP_COMBO_POWER_MUL, comboCost, WITHDRAW_KIND } from '../battle/features';
 import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed } from '../battle/view';
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
@@ -59,6 +59,13 @@ export const PAYOFF = Object.freeze({
    * this turn. 0: NPCs spend their one-use items to save a Kindrel, not to top it up.
    */
   HEAL_ITEM_VALUE: 0,
+  /**
+   * Call overuse (T25): above this share of turns one Call starts to cost more, so no Call
+   * becomes a habit; a big enough payoff (escaping or landing a knockout) still pays for it.
+   */
+  CALL_RATE_TARGET: 0.2,
+  /** Payoff per unit of Call rate above the target, divided by the profile's Call-use weight. */
+  CALL_OVERUSE: 600,
 });
 
 /** The decision context: one per decision. */
@@ -395,7 +402,12 @@ function preMoves(ctx: Ctx, own: TurnCommand): { v: SideView; brace: Set<SlotInd
   if (c) {
     const def = ctx.data.calls.get(c.callId);
     if (def) {
-      bonus -= (def.cpCost * PAYOFF.CP_VALUE) / Math.max(0.25, ctx.profile.callUse);
+      const over = Math.max(
+        0,
+        ctx.memory.callRateIfUsed(def.id, ctx.view.field.turn) - PAYOFF.CALL_RATE_TARGET,
+      );
+      bonus -=
+        (def.cpCost * PAYOFF.CP_VALUE + over * PAYOFF.CALL_OVERUSE) / Math.max(0.25, ctx.profile.callUse);
       if (c.withdraw?.kind === 'switch') {
         const w = c.withdraw;
         const b = v.own.bench.find((x) => x.rosterIndex === w.rosterIndex);
@@ -432,14 +444,45 @@ function callExtras(ctx: Ctx, effects: readonly EffectSpec[], own: TurnCommand, 
     if (e.kind === 'staminaCostAdd' && foe) bonus += foe.staminaPct <= 35 ? 6 : 1.5;
     else if (e.kind === 'reveal' && foe)
       bonus += ctx.view.field.turn <= 3 && foe.revealedMoves.length < 3 ? 4 * ctx.profile.callUse : 0;
-    else if (e.kind === 'coordinate') {
-      const targets = own.actions.flatMap((a) =>
-        a.kind === 'move' && a.target ? [`${a.target.side}:${a.target.slot}`] : [],
-      );
-      if (targets.length === 2 && targets[0] === targets[1]) bonus += 6;
-    }
+    else if (e.kind === 'coordinate') bonus += coordinateWorth(ctx, own, e);
   }
   return bonus;
+}
+
+/**
+ * Coordinate's worth for a command (T25): when both allies hit the same foe, the second hit is
+ * worth ×`COOP_COMBO_POWER_MUL` if the pair is a catalog recipe (either order: the runtime
+ * matches the order they resolve in) and ×`fallbackMul` otherwise, so the extra is that share
+ * of the smaller expected hit, in per cent of the foe's HP. The forecast cannot see it.
+ */
+function coordinateWorth(ctx: Ctx, own: TurnCommand, e: EffectSpec): number {
+  const hits = own.actions.filter(
+    (a): a is Extract<BattleAction, { kind: 'move' }> => a.kind === 'move' && a.target?.side === ctx.foe,
+  );
+  const [x, y] = hits;
+  if (!x || !y || hits.length !== 2 || x.target?.slot !== y.target?.slot) return 0;
+  const target = x.target as SlotRef;
+  const foe = fighterAt(ctx.view, target, ctx.beliefs.priors);
+  if (!foe || foe.maxHp <= 0) return 0;
+  const dmg = (a: typeof x) =>
+    (expectedDamage(
+      ctx.view,
+      { side: ctx.me, slot: a.slot },
+      a.moveId,
+      target,
+      ctx.data,
+      ctx.beliefs.priors,
+    ) *
+      100) /
+    foe.maxHp;
+  const second = Math.min(dmg(x), dmg(y));
+  const recipe = [...ctx.data.combos.values()].some(
+    (c) =>
+      (c.components[0] === x.moveId && c.components[1] === y.moveId) ||
+      (c.components[0] === y.moveId && c.components[1] === x.moveId),
+  );
+  const mul = recipe ? COOP_COMBO_POWER_MUL : ((e as { fallbackMul?: number }).fallbackMul ?? 1);
+  return second * (mul - 1) * ctx.profile.aggression;
 }
 
 /**
