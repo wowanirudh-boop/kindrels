@@ -1,109 +1,22 @@
 /**
- * The authoring format of an Area (world-regions draft §3.2). One `*.area.ts` module per Area
- * exports an `AreaSource`: ASCII layers read through a legend, plus typed links, objects and
- * zones. It is plain data, diffable and type-checked; `compileArea` turns it into runtime data.
- *
- * Coordinates are tiles, x to the right and y down, (0, 0) at the top-left.
+ * The authoring format of an Area now lives in the contracts (`src/contracts/area.ts`), so
+ * content can type its `*.area.ts` files; this module re-exports it for the engine.
  */
-import type { RegionId } from '../../../contracts/ids';
-import type { AreaKind, Capability, Climate } from '../../../contracts/world';
-import type { TileFlagName } from './flags';
+import type { TileFlagName } from '../../../contracts/area';
+import type { Capability } from '../../../contracts/world';
 
-export const DIRECTIONS = ['up', 'down', 'left', 'right'] as const;
-export type Direction = (typeof DIRECTIONS)[number];
-
-/** One legend entry: what a character of the ground (or overhead) layer means. */
-export interface LegendEntry {
-  /** Visual key of the tile, e.g. 'grass', 'water-deep'; the asset manifest lists them. */
-  tile: string;
-  flags?: readonly TileFlagName[];
-  /** Elevation 0–3 when the elevation layer leaves this tile at '.'. */
-  elevation?: number;
-  /** Placeholder colour (0xRRGGBB) until real environment art exists. */
-  color?: number;
-}
-
-/** Character → entry. A region shares one legend; an area may extend it. */
-export type Legend = Readonly<Record<string, LegendEntry>>;
-
-/** A door, stair, hole or fixed-transport stop. Arriving puts the actor one tile past `exit`. */
-export interface WarpSource {
-  id: string;
-  x: number;
-  y: number;
-  /** The destination warp, in this area or another. */
-  to: { areaId: string; warpId: string };
-  /** The side an actor arriving here steps out to; also its facing on arrival. */
-  exit: Direction;
-  /** Declares a deliberate one-way link (a drop, a slide); otherwise the target must link back. */
-  oneWay?: boolean;
-}
-
-/** A seamless edge: walking off `edge` continues into `areaId`. */
-export interface SeamSource {
-  edge: Direction;
-  areaId: string;
-  /**
-   * Where this area's coordinates sit along the edge in the neighbour's frame: for a left or
-   * right seam, a tile at row y continues at row y + offset over there; for an up or down
-   * seam, column x continues at column x + offset. The neighbour's seam carries −offset.
-   */
-  offset: number;
-  /** The rows (left/right) or columns (up/down) of this edge the seam covers, [from, to). Default: all. */
-  range?: readonly [number, number];
-}
-
-/** A region gate: a warp that leaves the region and may be closed (expedition lock). */
-export interface GateSource {
-  id: string;
-  /** The trigger rectangle (tiles). */
-  x: number;
-  y: number;
-  w?: number;
-  h?: number;
-  to: { areaId: string; warpId: string };
-  /** The region (or the hub) on the far side. */
-  leadsTo: RegionId | 'hub';
-  /** Open only while this flag is set; without it the gate's openness is the travel system's call. */
-  opensWhen?: string;
-  /** Shown when the gate is closed. */
-  closedText?: string;
-}
-
-export type AreaObjectSource =
-  /** An item on the ground or handed over by a fixed NPC; `itemId` may be a travel item. */
-  | { kind: 'item'; id: string; x: number; y: number; itemId: string; via?: 'pickup' | 'npc' }
-  | { kind: 'sign'; id: string; x: number; y: number; text: string }
-  | { kind: 'npc'; id: string; x: number; y: number; facing?: Direction; sprite?: string }
-  | { kind: 'dig'; id: string; x: number; y: number };
-
-/** A rectangle [x, y, w, h] in tiles. */
-export type Rect = readonly [number, number, number, number];
-
-export interface AreaSource {
-  id: string;
-  regionId: RegionId | 'hub';
-  kind: AreaKind;
-  name: string;
-  /** Required for outdoor and underground kinds (town, route, underground, venue). */
-  climate?: Climate;
-  climateZones?: readonly { rect: Rect; climate: Climate }[];
-  legend: Legend;
-  /** The ground layer: one string per row, one legend character per tile. */
-  ground: readonly string[];
-  /** Per-tile elevation digits 0–3; '.' keeps the legend's elevation. Same size as ground. */
-  elevation?: readonly string[];
-  /** Drawn above actors (roofs, canopies); ' ' or '.' for none. Purely visual. */
-  overhead?: readonly string[];
-  warps?: readonly WarpSource[];
-  seams?: readonly SeamSource[];
-  gates?: readonly GateSource[];
-  objects?: readonly AreaObjectSource[];
-  /** Where habitats spawn; the encounter system reads them. */
-  habitats?: readonly { habitatId: string; rect: Rect }[];
-  /** The default spawn point (new games, debug entry). */
-  spawn?: { x: number; y: number; facing?: Direction };
-}
+export {
+  type AreaObjectSource,
+  type AreaSource,
+  DIRECTIONS,
+  type Direction,
+  type GateSource,
+  type Legend,
+  type LegendEntry,
+  type Rect,
+  type SeamSource,
+  type WarpSource,
+} from '../../../contracts/area';
 
 /** The capability each tile flag needs before it can be entered, if any. */
 export const FLAG_CAPABILITY: Readonly<Partial<Record<TileFlagName, Capability>>> = {

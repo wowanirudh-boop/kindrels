@@ -11,7 +11,7 @@ import type { ArtModuleLoaders, ContentDb, ContentIssue } from '../src/contracts
 import { artModuleOf, buildContentDb } from './_lib';
 
 const dataModules = import.meta.glob(
-  ['./**/*.ts', '!./index.ts', '!./_lib/**', '!./**/*.test.ts', '!./**/art.ts'],
+  ['./**/*.ts', '!./index.ts', '!./_lib/**', '!./**/*.test.ts', '!./**/art.ts', '!./**/*.area.ts'],
   { eager: true },
 );
 
