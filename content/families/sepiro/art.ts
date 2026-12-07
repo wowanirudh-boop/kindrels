@@ -11,7 +11,17 @@ type T = [number, number, number][];
  * The fin skirt: a rippled frill around the ellipse (cx, cy, rx, ry, rot degrees), standing `d`
  * past it with `n` ripples, from angle a0 to a1 (the head end stays clear).
  */
-function skirt(cx: number, cy: number, rx: number, ry: number, rot: number, d: number, n: number, a0 = 30, a1 = 330) {
+function skirt(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  d: number,
+  n: number,
+  a0 = 30,
+  a1 = 330,
+) {
   const c = Math.cos((rot * Math.PI) / 180);
   const s = Math.sin((rot * Math.PI) / 180);
   const at = (a: number, k: number) => {
@@ -49,7 +59,15 @@ const lim = (x1: number, y1: number, x2: number, y2: number, w: number, bend: nu
   const my = (y1 + y2) / 2 + ((x2 - x1) * bend) / 40;
   const tx = x2 + (x2 - x1) * 0.12 + ((y2 - y1) * bend) / 90;
   const ty = y2 + (y2 - y1) * 0.12 - ((x2 - x1) * bend) / 90;
-  return pa('base', tube([[x1, y1, w / 2], [mx, my, w * 0.4], [x2, y2, w * 0.27], [tx, ty, 2]]));
+  return pa(
+    'base',
+    tube([
+      [x1, y1, w / 2],
+      [mx, my, w * 0.4],
+      [x2, y2, w * 0.27],
+      [tx, ty, 2],
+    ]),
+  );
 };
 
 /* Stage 1: a young cuttlefish hovering: short mantle with a fin skirt, big head, arms in a cone. */
@@ -67,7 +85,14 @@ const sepiro = form({
       'tail2',
       2,
       { role: 'feature' },
-      ...tentacle([[70, -98, 7], [84, -60, 6], [88, -30, 5]], [86, -34, 102, -4, 0]),
+      ...tentacle(
+        [
+          [70, -98, 7],
+          [84, -60, 6],
+          [88, -30, 5],
+        ],
+        [86, -34, 102, -4],
+      ),
     ),
     px(
       'mantle',
@@ -90,7 +115,15 @@ const sepiro = form({
       lw('M98 -104Q118 -98 132 -92M96 -90Q112 -76 124 -66', 0.6),
     ),
   ],
-  eyes: { style: 'bar', at: [[46, -128], [80, -134]], size: 32, iris: 'extra' },
+  eyes: {
+    style: 'bar',
+    at: [
+      [46, -128],
+      [80, -134],
+    ],
+    size: 32,
+    iris: 'extra',
+  },
   head: [58, -122],
   mouth: [100, -90],
   center: [-30, -128],
@@ -116,7 +149,14 @@ const mindsepia = form({
       'tail2',
       2,
       { role: 'feature' },
-      ...tentacle([[74, -100, 7], [96, -60, 6], [104, -26, 5]], [102, -30, 124, -4, 0]),
+      ...tentacle(
+        [
+          [74, -100, 7],
+          [96, -60, 6],
+          [104, -26, 5],
+        ],
+        [102, -30, 124, -4],
+      ),
     ),
     px(
       'mantle',
@@ -125,7 +165,17 @@ const mindsepia = form({
       { role: 'hook' },
       pa('second', skirt(-40, -126, 92, 52, -10, 11, 18, 24, 336)),
       el('base', -40, -126, 92, 52, -10),
-      mk(pa('accent', rings([[-52, -122, 40, 14], [-52, -122, 20, 13], [-106, -110, 17, 13], [6, -136, 17, 13]]))),
+      mk(
+        pa(
+          'accent',
+          rings([
+            [-52, -122, 40, 14],
+            [-52, -122, 20, 13],
+            [-106, -110, 17, 13],
+            [6, -136, 17, 13],
+          ]),
+        ),
+      ),
       lw('M-126 -102Q-40 -82 36 -108', 0.6),
     ),
     px('head', 'head', 4, {}, el('base', 58, -120, 38, 38), lw('M28 -90Q58 -78 92 -94', 0.7)),
@@ -141,7 +191,15 @@ const mindsepia = form({
       lw('M100 -150Q114 -166 126 -178M104 -122Q124 -126 142 -128', 0.6),
     ),
   ],
-  eyes: { style: 'bar', at: [[46, -126], [80, -132]], size: 32, iris: 'extra' },
+  eyes: {
+    style: 'bar',
+    at: [
+      [46, -126],
+      [80, -132],
+    ],
+    size: 32,
+    iris: 'extra',
+  },
   head: [58, -120],
   mouth: [104, -100],
   center: [-34, -124],

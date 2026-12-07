@@ -19,7 +19,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#E07AB8', second: '#F8DDEC', accent: '#7E46C8', extra: '#F2C75A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    psychic: 'concentric violet rings across the mantle and head; at stage 2 a large target ring and a raised, fanned arm display',
+    psychic:
+      'concentric violet rings across the mantle and head; at stage 2 a large target ring and a raised, fanned arm display',
     water: 'a rippling fin skirt, gel skin and a floating, swimming pose',
   },
   hook: 'a pink mantle ringed with violet chromatophore circles and edged by a rippling pale fin skirt',
@@ -61,5 +62,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Sepia (the cuttlefish genus word and its ink) + -ro; mind + sepia.',
   alternates: ['Ringsepia', 'Cuttlemind'],
-  lore: 'Fjord divers are told never to watch a Sepiro\'s rings for long; those who do lose track of the time.',
+  lore: "Fjord divers are told never to watch a Sepiro's rings for long; those who do lose track of the time.",
 };

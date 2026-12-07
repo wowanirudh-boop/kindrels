@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'water'],
       change:
-        'rears up on its hind legs with both forelimbs raised in a guard; long ivory tusks jut up from the lower jaw; scarred hide',
+        'rears up in a three-point boxer stance: one forelimb planted, one raised forward in guard; the jaw gapes on long ivory tusks; scarred hide',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],

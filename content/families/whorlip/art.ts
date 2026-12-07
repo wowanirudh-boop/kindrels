@@ -37,7 +37,10 @@ const bubbles = (pts: [number, number, number][]) =>
     pa(
       'accent',
       pts
-        .map(([x, y, s]) => `M${P(x - s, y)}C${P(x - s, y - s * 1.3)} ${P(x + s, y - s * 1.3)} ${P(x + s, y)}C${P(x + s, y + s * 1.3)} ${P(x - s, y + s * 1.3)} ${P(x - s, y)}Z`)
+        .map(
+          ([x, y, s]) =>
+            `M${P(x - s, y)}C${P(x - s, y - s * 1.3)} ${P(x + s, y - s * 1.3)} ${P(x + s, y)}C${P(x + s, y + s * 1.3)} ${P(x - s, y + s * 1.3)} ${P(x - s, y)}Z`,
+        )
         .join(''),
     ),
   );
@@ -67,7 +70,12 @@ const whorlip = form({
       { role: 'hook' },
       ci('base', -12, -102, 82),
       pa('base', 'M-66 -156C-72 -176 -60 -190 -46 -188L-36 -168Z'),
-      mk(pa('extra', `M${spiral(sx, sy, 76, 1.2, 0.8, 1).join('L')}L${spiral(sx, sy, 76, 1.2, 0.8, 0.72).reverse().join('L')}Z`)),
+      mk(
+        pa(
+          'extra',
+          `M${spiral(sx, sy, 76, 1.2, 0.8, 1).join('L')}L${spiral(sx, sy, 76, 1.2, 0.8, 0.72).reverse().join('L')}Z`,
+        ),
+      ),
       lw(`M${spiral(sx, sy, 80, 1.2, 1.8).join('L')}`, 1),
       lw(`M${spiral(sx, sy, 62, 1.6, 0.5).join('L')}`, 0.6),
       sub(el('accent', 54, -54, 14, 28, -24), 0.5),
@@ -77,7 +85,10 @@ const whorlip = form({
       'tail1',
       3,
       { surface: 'gel', role: 'feature' },
-      pa('second', 'M-124 -4C-120 -22 -98 -30 -76 -32C-40 -40 0 -38 34 -38C60 -54 88 -66 106 -58C124 -46 124 -20 112 -4Q0 6 -124 -4Z'),
+      pa(
+        'second',
+        'M-124 -4C-120 -22 -98 -30 -76 -32C-40 -40 0 -38 34 -38C60 -54 88 -66 106 -58C124 -46 124 -20 112 -4Q0 6 -124 -4Z',
+      ),
       ...drips([
         [-92, -28, 7],
         [-58, -34, 8],
@@ -92,7 +103,13 @@ const whorlip = form({
       ]),
       lw('M-110 -10Q0 -2 106 -12', 0.6),
     ),
-    pc('siphon', 'crest', 4, ca('second', 56, -60, 86, -98, 12, 10), sub(el('extra', 88, -101, 11, 8, -50), 0.4)),
+    pc(
+      'siphon',
+      'crest',
+      4,
+      ca('second', 56, -60, 86, -98, 12, 10),
+      sub(el('extra', 88, -101, 11, 8, -50), 0.4),
+    ),
     px(
       'head',
       'head',
@@ -104,7 +121,14 @@ const whorlip = form({
       lw('M110 -28Q120 -26 126 -30', 0.7),
     ),
   ],
-  eyes: { style: 'bead', at: [[94, -120], [120, -112]], size: 20 },
+  eyes: {
+    style: 'bead',
+    at: [
+      [94, -120],
+      [120, -112],
+    ],
+    size: 20,
+  },
   head: [104, -60],
   mouth: [126, -28],
   center: [-12, -102],
@@ -138,10 +162,11 @@ const venowhorl = form({
       'tail1',
       2,
       { surface: 'gel', role: 'feature' },
-      pa('second', 'M-116 -4C-114 -22 -100 -34 -76 -38C-20 -46 50 -50 92 -52C118 -46 120 -22 108 -4Q0 6 -116 -4Z'),
-      ...drips([
-        [-96, -30, 7],
-      ]),
+      pa(
+        'second',
+        'M-116 -4C-114 -22 -100 -34 -76 -38C-20 -46 50 -50 92 -52C118 -46 120 -22 108 -4Q0 6 -116 -4Z',
+      ),
+      ...drips([[-96, -30, 7]]),
       bubbles([
         [-74, -18, 6],
         [-20, -24, 7],
@@ -153,13 +178,43 @@ const venowhorl = form({
       'shell',
       'body',
       3,
-      { role: 'hook', marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.09, angle: Math.round((Math.atan2(D[1], D[0]) * 180) / Math.PI), area: [0.25, 0, 1, 1] } },
+      {
+        role: 'hook',
+        marking: {
+          kind: 'bands',
+          fill: 'extra',
+          n: 4,
+          size: 0.09,
+          angle: Math.round((Math.atan2(D[1], D[0]) * 180) / Math.PI),
+          area: [0.25, 0, 1, 1],
+        },
+      },
       pa('base', cone),
       lw(`M${C(0.06, -w * 0.3)}L${C(0.06, w * 0.3)}M${C(0.14, -w * 0.66)}L${C(0.14, w * 0.66)}`, 0.7),
       lw(`M${C(0.21, -w * 0.82)}Q${C(0.24, 0)} ${C(0.21, w * 0.82)}`, 0.9),
-      sub(pa('accent', `M${C(0.58, w * 0.7)}Q${C(0.8, w * 0.56)} ${C(0.97, w * 0.24)}L${C(0.9, 0)}Q${C(0.78, w * 0.3)} ${C(0.58, w * 0.36)}Z`), 0.45),
+      sub(
+        pa(
+          'accent',
+          `M${C(0.58, w * 0.7)}Q${C(0.8, w * 0.56)} ${C(0.97, w * 0.24)}L${C(0.9, 0)}Q${C(0.78, w * 0.3)} ${C(0.58, w * 0.36)}Z`,
+        ),
+        0.45,
+      ),
     ),
-    pc('siphon', 'armN', 4, pa('second', tube([[70, -60, 11], [82, -100, 10], [80, -136, 9], [96, -156, 9]])), sub(el('extra', 100, -160, 11, 8, -40), 0.4)),
+    pc(
+      'siphon',
+      'armN',
+      4,
+      pa(
+        'second',
+        tube([
+          [70, -60, 11],
+          [82, -100, 10],
+          [80, -136, 9],
+          [96, -156, 9],
+        ]),
+      ),
+      sub(el('extra', 100, -160, 11, 8, -40), 0.4),
+    ),
     px(
       'harpoon',
       'jaw',
@@ -178,7 +233,14 @@ const venowhorl = form({
       lw('M110 -26Q118 -28 122 -34', 0.7),
     ),
   ],
-  eyes: { style: 'keen', at: [[96, -124], [122, -116]], size: 22 },
+  eyes: {
+    style: 'keen',
+    at: [
+      [96, -124],
+      [122, -116],
+    ],
+    size: 22,
+  },
   head: [100, -60],
   mouth: [160, -46],
   center: [-10, -100],

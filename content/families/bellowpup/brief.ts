@@ -19,7 +19,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#3F6E73', second: '#D9E3DE', accent: '#8ED6DE', extra: '#1F3436' },
   typeCueSlot: 'accent',
   shapeCues: {
-    water: 'a glossy wet hide with a long aqua sheen streak, flippers with digit seams, a body made of long curves',
+    water:
+      'a glossy wet hide with a long aqua sheen streak, flippers with digit seams, a body made of long curves',
     normal: 'plain heavy rounds and soft wedges: the barrel body, the round head and the hanging trunk-nose',
   },
   hook: 'a round furry pup head with huge dark eyes and whisker pads at stage 1; a drooping trunk-nose over a bellowing mouth at stage 2',

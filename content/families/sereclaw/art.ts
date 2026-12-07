@@ -40,11 +40,13 @@ const raptor = (d: number[], w: number): Prim[] => {
 /** Triangular mantis head: wide at the bulging eyes, tapering to the mouthparts. */
 const head = (x: number, y: number, s: number): Prim[] => [
   po('base', x - 22 * s, y - 12 * s, x, y - 22 * s, x + 24 * s, y - 14 * s, x + 12 * s, y + 22 * s),
-  sub(po('second', x + 2 * s, y + 6 * s, x + 16 * s, y + 2 * s, x + 12 * s, y + 21 * s), 0.45),
+  sub(po('second', x + 6 * s, y + 10 * s, x + 16 * s, y + 8 * s, x + 12 * s, y + 21 * s), 0.45),
+  ca('base', x - 4 * s, y - 18 * s, x - 30 * s, y - 34 * s, 5.2, 5),
+  sub(ca('base', x - 30 * s, y - 34 * s, x - 54 * s, y - 32 * s, 5, 5), 0.4),
 ];
 
 /** Walking legs, near or far: thin jointed legs with tarsal hooks. */
-const walk = (fill: 'extra' | 'second', ls: number[][], r: number): Prim[] =>
+const walk = (fill: 'base' | 'second', ls: number[][], r: number): Prim[] =>
   ls.flatMap((d) => jointLeg(fill, pairs(d), r, { hook: fill === 'second' ? 'accent' : undefined }));
 
 const sereclaw = form({
@@ -60,12 +62,12 @@ const sereclaw = form({
       'legBF',
       1,
       ...walk(
-        'extra',
+        'base',
         [
-          [14, -90, 52, -74, 70, -6],
-          [-20, -90, -62, -74, -86, -6],
+          [14, -84, 50, -104, 80, -6],
+          [-18, -86, -58, -106, -96, -6],
         ],
-        6,
+        5.6,
       ),
     ),
     px(
@@ -85,15 +87,15 @@ const sereclaw = form({
       ...walk(
         'second',
         [
-          [8, -88, 40, -66, 52, -6],
-          [-12, -88, -46, -66, -64, -6],
+          [8, -82, 40, -100, 62, -6],
+          [-12, -84, -46, -102, -76, -6],
         ],
-        6.5,
+        6,
       ),
     ),
     px('shield', 'crest', 5, { role: 'feature' }, ...leaf('base', [-2, -86], [36, -164], 40, -6, 2)),
     pc('head', 'head', 6, ...head(48, -176, 1.25)),
-    px('arm', 'armN', 7, { role: 'hook' }, ...raptor([30, -150, 54, -112, 90, -152, 64, -128], 24)),
+    px('arm', 'armN', 7, { role: 'hook' }, ...raptor([30, -150, 58, -110, 96, -146, 70, -118], 24)),
   ],
   eyes: {
     style: 'compound',
@@ -126,12 +128,12 @@ const sereblade = form({
       'legBF',
       1,
       ...walk(
-        'extra',
+        'base',
         [
-          [14, -96, 56, -78, 76, -6],
-          [-22, -96, -66, -78, -94, -6],
+          [14, -92, 52, -114, 84, -6],
+          [-22, -94, -62, -116, -96, -6],
         ],
-        6.5,
+        6,
       ),
     ),
     px(
@@ -139,9 +141,9 @@ const sereblade = form({
       'tail1',
       2,
       { marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.14, angle: 70 } },
-      ...leaf('base', [-6, -98], [-124, -100], 50, -10, 3),
+      ...leaf('base', [-6, -98], [-112, -100], 50, -10, 3),
     ),
-    px('wing', 'wingF', 3, { role: 'feature' }, ...leaf('second', [0, -114], [-126, -126], 40, -14, 3)),
+    px('wing', 'wingF', 3, { role: 'feature' }, ...leaf('second', [0, -114], [-112, -126], 40, -14, 3)),
     px(
       'crest',
       'crest',
@@ -159,14 +161,14 @@ const sereblade = form({
       ...walk(
         'second',
         [
-          [6, -98, 46, -72, 60, -6],
-          [-14, -98, -54, -72, -72, -6],
+          [6, -92, 42, -110, 66, -6],
+          [-14, -94, -52, -112, -82, -6],
         ],
-        7,
+        6.5,
       ),
     ),
     pc('head', 'head', 7, ...head(50, -192, 1.3)),
-    px('arm', 'armN', 8, { role: 'hook' }, ...raptor([32, -166, 60, -132, 100, -180, 128, -150], 26)),
+    px('arm', 'armN', 8, { role: 'hook' }, ...raptor([32, -166, 60, -132, 96, -178, 114, -146], 26)),
   ],
   eyes: {
     style: 'compound',
@@ -180,6 +182,7 @@ const sereblade = form({
   head: [50, -192],
   mouth: [66, -166],
   center: [-10, -120],
+  dx: 0,
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
   hook: 'larger crescent blades raised to strike under a hooded leaf crest; folded leaf wings',

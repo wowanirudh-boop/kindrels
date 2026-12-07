@@ -19,7 +19,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#7A4FA0', second: '#A8D83C', accent: '#E8F6B4', extra: '#3E2558' },
   typeCueSlot: 'second',
   shapeCues: {
-    poison: 'drip-shaped papillae and round bubble spots on an acid-green foot; a barbed venom harpoon at stage 2',
+    poison:
+      'drip-shaped papillae and round bubble spots on an acid-green foot; a barbed venom harpoon at stage 2',
     water: 'a wet glossy shell, a gel foot and a siphon tube raised like a snorkel',
   },
   hook: 'a violet spiral shell carried on a broad acid-green foot: a globe with a winding dark band at stage 1, a tall stepped cone at stage 2',

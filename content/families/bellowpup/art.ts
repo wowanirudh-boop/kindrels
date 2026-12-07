@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, lw, mk, motion, muzzle, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  muzzle,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'bellowpup';
 /** Slate-teal hide, silver-cream belly, muzzle and chest shield, aqua wet sheen, dark slate nose. */
@@ -41,13 +58,28 @@ const bellowpup = form({
   surface: 'matte',
   pieces: [
     pc('flipperF', 'legFF', 1, ...flipper(28, -48, 56, -8, 24, 4, false)),
-    pc('tail', 'tail1', 2, ...flipper(-96, -26, -134, -48, 26, 4, false), ...flipper(-96, -20, -136, -6, 24, -4, false)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ...flipper(-96, -26, -134, -48, 26, 4, false),
+      ...flipper(-96, -20, -136, -6, 24, -4, false),
+    ),
     px(
       'body',
       'body',
       3,
       { ...slick, belly: { fill: 'second', depth: 0.32 } },
-      pa('base', tube([[-104, -22, 14], [-70, -40, 40], [-14, -56, 56], [38, -70, 50], [64, -98, 38]])),
+      pa(
+        'base',
+        tube([
+          [-104, -22, 14],
+          [-70, -40, 40],
+          [-14, -56, 56],
+          [38, -70, 50],
+          [64, -98, 38],
+        ]),
+      ),
       sheen('M-86 -62Q-30 -114 32 -116Q-26 -94 -74 -52Z'),
       lw('M30 -112Q44 -98 44 -78', 0.6),
     ),
@@ -64,7 +96,14 @@ const bellowpup = form({
       lw('M118 -106L144 -112M120 -100L146 -98M118 -94L142 -84', 0.5),
     ),
   ],
-  eyes: { style: 'round', at: [[70, -134], [102, -134]], size: 34 },
+  eyes: {
+    style: 'round',
+    at: [
+      [70, -134],
+      [102, -134],
+    ],
+    size: 34,
+  },
   head: [78, -124],
   mouth: [120, -96],
   center: [-14, -56],
@@ -85,13 +124,28 @@ const bellowhorn = form({
   surface: 'matte',
   pieces: [
     pc('flipperF', 'legFF', 1, ...flipper(24, -60, 54, -12, 28, 4, false)),
-    pc('tail', 'tail1', 2, ...flipper(-110, -26, -150, -52, 30, 4, false), ...flipper(-110, -20, -150, -12, 26, -4, false)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ...flipper(-110, -26, -150, -52, 30, 4, false),
+      ...flipper(-110, -20, -150, -12, 26, -4, false),
+    ),
     px(
       'body',
       'body',
       3,
       { ...slick, belly: { fill: 'second', depth: 0.22 } },
-      pa('base', tube([[-118, -22, 16], [-80, -46, 44], [-20, -70, 68], [26, -110, 60], [44, -158, 44]])),
+      pa(
+        'base',
+        tube([
+          [-118, -22, 16],
+          [-80, -46, 44],
+          [-20, -70, 68],
+          [26, -110, 60],
+          [44, -158, 44],
+        ]),
+      ),
       sheen('M-104 -66Q-52 -128 2 -152Q-40 -106 -88 -56Z'),
       lw('M-46 -120Q-30 -112 -26 -96M-10 -150Q4 -140 6 -124', 0.6),
     ),
@@ -113,13 +167,38 @@ const bellowhorn = form({
       pa('extra', 'M70 -198L106 -218L120 -166L74 -176Z'),
       sub(ca('base', 62, -202, 102, -216, 17, 12), 0.5),
       sub(ca('base', 62, -174, 114, -164, 14, 11), 0.5),
-      ...claws('second', [[104, -174], [90, -177]], 13, -100, 0.2),
-      pa('base', tube([[66, -220, 12], [94, -238, 14], [118, -228, 15], [130, -204, 14], [128, -180, 12]])),
+      ...claws(
+        'second',
+        [
+          [104, -174],
+          [90, -177],
+        ],
+        13,
+        -100,
+        0.2,
+      ),
+      pa(
+        'base',
+        tube([
+          [66, -220, 12],
+          [94, -238, 14],
+          [118, -228, 15],
+          [130, -204, 14],
+          [128, -180, 12],
+        ]),
+      ),
       sub(el('extra', 126, -176, 9, 7, 70), 0.4),
       lw('M92 -252Q100 -240 92 -228M110 -248Q118 -236 108 -224M132 -222Q142 -210 128 -200', 0.7),
     ),
   ],
-  eyes: { style: 'stern', at: [[38, -200], [60, -206]], size: 24 },
+  eyes: {
+    style: 'stern',
+    at: [
+      [38, -200],
+      [60, -206],
+    ],
+    size: 24,
+  },
   head: [62, -190],
   mouth: [96, -156],
   center: [-20, -64],

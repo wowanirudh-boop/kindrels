@@ -4,7 +4,6 @@ import {
   claws,
   el,
   form,
-  lf,
   limb,
   lw,
   mk,
@@ -15,7 +14,6 @@ import {
   provenance,
   px,
   sub,
-  tuft,
 } from '../../art/plans/kit';
 
 const family = 'bristat';
@@ -29,7 +27,16 @@ const fur = { surface: 'fur' } as const;
  * right, -90 = up) carries `n` spines `len` long, swept back by `sweep`. Each spine kinks once
  * near the tip like a spark. Returns the coat outline, the spark tips (a mark) and spine seams.
  */
-function coat(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n: number, len: number) {
+function coat(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  a0: number,
+  a1: number,
+  n: number,
+  len: number,
+) {
   const P = (a: number): [number, number] => {
     const t = (a * Math.PI) / 180;
     return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
@@ -55,7 +62,8 @@ function coat(cx: number, cy: number, rx: number, ry: number, a0: number, a1: nu
     const h = Math.hypot(b[0] - f[0], b[1] - f[1]) / 2;
     const nx = (f[0] - b[0]) / (2 * h);
     const ny = (f[1] - b[1]) / (2 * h);
-    const Q = (s: number, o: number) => `${r(mx + ux * L * s + nx * h * o)} ${r(my + uy * L * s + ny * h * o)}`;
+    const Q = (s: number, o: number) =>
+      `${r(mx + ux * L * s + nx * h * o)} ${r(my + uy * L * s + ny * h * o)}`;
     d += `${i ? 'L' : 'M'}${r(f[0])} ${r(f[1])}L${Q(0.55, 0.1)}L${Q(0.66, 0.62)}L${Q(1, -0.35)}L${Q(0.5, -0.75)}L${r(b[0])} ${r(b[1])}`;
     tips += `M${Q(0.62, 0.7)}L${Q(1.05, -0.35)}L${Q(0.6, -0.95)}L${Q(0.7, -0.1)}Z`;
     if (i % 2 === 0 && i > 0) seams += `M${Q(-0.6, 0.2)}L${Q(0.2, 0.05)}`;
@@ -113,14 +121,24 @@ const bristat = form({
       'head',
       5,
       fur,
-      pa('second', 'M30 -96C44 -118 84 -112 104 -88C116 -76 126 -70 128 -62C120 -52 100 -46 80 -44C52 -40 26 -58 30 -96Z'),
+      pa(
+        'second',
+        'M30 -96C44 -118 84 -112 104 -88C116 -76 126 -70 128 -62C120 -52 100 -46 80 -44C52 -40 26 -58 30 -96Z',
+      ),
       mk(pa('extra', 'M60 -60C76 -66 104 -72 124 -64C114 -52 92 -48 70 -48Z')),
       ...muzzle('extra', 112, -64, 16, 9, { nose: 'second', rot: 12, mouth: false }),
       lw('M84 -52Q96 -50 106 -54', 0.7),
     ),
     pc('paws', 'legFN', 6, ...paw(64, -14, 22, 13), ...paw(96, -36, 17, 12)),
   ],
-  eyes: { style: 'round', at: [[66, -84], [88, -84]], size: 24 },
+  eyes: {
+    style: 'round',
+    at: [
+      [66, -84],
+      [88, -84],
+    ],
+    size: 24,
+  },
   head: [70, -78],
   mouth: [116, -56],
   center: [-8, -98],
@@ -146,7 +164,17 @@ const bristorm = form({
       'legF',
       'legBN',
       1,
-      ...limb({ hip: [-6, -48], knee: [10, -26], ankle: [2, -10], thigh: 20, shin: 12, fill: 'second', foot: 'paw', footLen: 40, claws: 'extra' }),
+      ...limb({
+        hip: [-6, -48],
+        knee: [10, -26],
+        ankle: [2, -10],
+        thigh: 20,
+        shin: 12,
+        fill: 'second',
+        foot: 'paw',
+        footLen: 40,
+        claws: 'extra',
+      }),
     ),
     px(
       'spines',
@@ -179,7 +207,17 @@ const bristorm = form({
       'legN',
       'legFN',
       5,
-      ...limb({ hip: [-28, -52], knee: [-6, -30], ankle: [-14, -10], thigh: 24, shin: 13, fill: 'second', foot: 'paw', footLen: 46, claws: 'extra' }),
+      ...limb({
+        hip: [-28, -52],
+        knee: [-6, -30],
+        ankle: [-14, -10],
+        thigh: 24,
+        shin: 13,
+        fill: 'second',
+        foot: 'paw',
+        footLen: 46,
+        claws: 'extra',
+      }),
     ),
     pc('ear', 'earN', 6, ci('second', 34, -172, 14), mk(ci('extra', 36, -170, 7))),
     px(
@@ -187,7 +225,10 @@ const bristorm = form({
       'head',
       7,
       fur,
-      pa('second', 'M16 -168C34 -194 82 -186 102 -162C114 -150 128 -142 132 -132C122 -122 100 -118 80 -118C50 -118 14 -136 16 -168Z'),
+      pa(
+        'second',
+        'M16 -168C34 -194 82 -186 102 -162C114 -150 128 -142 132 -132C122 -122 100 -118 80 -118C50 -118 14 -136 16 -168Z',
+      ),
       mk(pa('extra', 'M56 -134C78 -142 108 -146 128 -136C116 -124 92 -120 66 -122Z')),
       ...muzzle('extra', 116, -134, 16, 9, { nose: 'second', rot: 10, mouth: false }),
       lw('M84 -124Q98 -122 108 -126', 0.7),
@@ -202,7 +243,15 @@ const bristorm = form({
       ...paw(78, -80, 15, 11),
     ),
   ],
-  eyes: { style: 'keen', at: [[56, -158], [80, -158]], size: 24, lid: 0.15 },
+  eyes: {
+    style: 'keen',
+    at: [
+      [56, -158],
+      [80, -158],
+    ],
+    size: 24,
+    lid: 0.15,
+  },
   head: [64, -152],
   mouth: [120, -126],
   center: [-10, -110],

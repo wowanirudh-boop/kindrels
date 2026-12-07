@@ -13,12 +13,14 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['dry terrace grass', 'stone field walls'],
   plan: 'round',
-  motion: 'Bristat bobs and pounces as a rolling ball; Bristorm breathes and strikes with a spine-first lunge',
+  motion:
+    'Bristat bobs and pounces as a rolling ball; Bristorm breathes and strikes with a spine-first lunge',
   typeLogic: 'Electric: every spine kinks like a spark and its tip carries a cyan static charge.',
   palette: { base: '#E8D04A', second: '#7A5136', accent: '#3CCBEA', extra: '#F3E4C4' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'spines kinked once near the tip like a lightning fork, with cyan spark tips; a tall zigzag crown at stage 2',
+    electric:
+      'spines kinked once near the tip like a lightning fork, with cyan spark tips; a tall zigzag crown at stage 2',
   },
   hook: 'a coat of lemon spines, each kinked like a spark with a cyan tip; at stage 2 a tall crown of spark spines over the head',
   anchors: [
