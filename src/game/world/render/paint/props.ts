@@ -1014,8 +1014,8 @@ const chimney: PropFn = (ctx, a) => {
   inked(ctx, css(darken(brick, 0.2)), 2);
   for (let i = 0; i < 3; i++) {
     const r = 6 + i * 3;
-    const x = 18 + i * 4;
-    const y = -27 - i * 6;
+    const x = 20 + i * 6;
+    const y = -14 - i * 3;
     const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
     grad.addColorStop(0, 'rgba(120,120,128,0.6)');
     grad.addColorStop(1, 'rgba(120,120,128,0)');

@@ -255,6 +255,20 @@ export class EnvironmentArt {
       }
     if (best >= 0) return best;
     if (r.under) return this.groundId(r.under, undefined, UNDER_COLORS[r.under] ?? r.color);
+    const nearMass = [
+      [0, -1],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+    ].some(([dx, dy]) => {
+      const nx = x0 + (dx ?? 0);
+      const ny = y0 + (dy ?? 0);
+      return this.inside(nx, ny) && this.res(this.idx(nx, ny)).kind === 'mass';
+    });
+    if (nearMass && r.under === undefined) {
+      // Set into rock or walls: stand on dark stone like the mass around it, not on a lit floor.
+      return this.groundId('cave-floor', undefined, darken(this.style.stone, 0.35));
+    }
     if (r.under === undefined && r.kind === 'prop') {
       // No ground neighbour (a wall of trees): a dark earth tinted by the prop.
       return this.groundId('forest-floor', undefined, darken(r.color, 0.35));
@@ -442,23 +456,31 @@ export class EnvironmentArt {
     });
   }
 
-  private undersideSprite(g: number): HTMLCanvasElement {
-    return this.sprite(`u:${g}`, T, T, (ctx) => {
+  private undersideSprite(g: number, v: number): HTMLCanvasElement {
+    return this.sprite(`u:${g}:${v}`, T, T, (ctx) => {
       const info = this.grounds[g] as GroundInfo;
       const stone = mix(this.style.stone, info.color, 0.25);
+      const rng = new Rng(hash(g, v, 31));
+      // A tapering rock mass under the land edge; depth varies along the edge so it never reads as teeth.
+      const depth = (x: number) => 20 + Math.sin((x + v * T) * 0.11) * 6 + Math.sin((x + v * T) * 0.29) * 2;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(T, 0);
-      for (let x = T; x >= 0; x -= 4) ctx.lineTo(x, 14 + Math.sin(x * 0.7) * 3 + (x % 8 ? 4 : 0));
+      for (let x = T; x >= 0; x -= 2) ctx.lineTo(x, depth(x));
       ctx.closePath();
-      const grad = ctx.createLinearGradient(0, 0, 0, 22);
-      grad.addColorStop(0, css(darken(stone, 0.1)));
+      const grad = ctx.createLinearGradient(0, 0, 0, 28);
+      grad.addColorStop(0, css(lighten(stone, 0.05)));
       grad.addColorStop(1, css(darken(stone, 0.55)));
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.strokeStyle = css(INK, 0.8);
       ctx.lineWidth = 1.5;
       ctx.stroke();
+      // Strata and a lit top band.
+      ctx.fillStyle = css(lighten(stone, 0.18));
+      ctx.fillRect(0, 2, T, 2);
+      ctx.fillStyle = css(darken(stone, 0.3), 0.7);
+      for (const y of [8, 13]) ctx.fillRect(Math.round(rng.range(0, 6)), y, Math.round(rng.range(18, 26)), 1);
       ctx.fillStyle = css(INK, 0.85);
       ctx.fillRect(0, 0, T, 2);
     });
@@ -633,7 +655,10 @@ export class EnvironmentArt {
         if (r.kind === 'special') ctx.drawImage(this.specialSprite(r, rid, x, y, true), px, py);
         else if (r.kind === 'ground' && r.ground >= 0) ctx.drawImage(this.groundSprite(r.ground, 0), px, py);
         else if (r.kind === 'mass') ctx.drawImage(this.massSprite(r, rid, x, y), px, py);
-        else ctx.drawImage(this.propSprite(r, rid, 0, 0), px - PROP_OX, py - PROP_OY);
+        else {
+          const conn = this.overConn(x, y, r.entry);
+          ctx.drawImage(this.propSprite(r, rid, conn, hash(x, y, 3) % 3), px - PROP_OX, py - PROP_OY);
+        }
       }
     const g = this.style.grade;
     if (g.alpha > 0) {
@@ -704,7 +729,7 @@ export class EnvironmentArt {
         const land = nr.kind === 'mass' || !LIQUID_GROUND.has(o.painter);
         if (land && me.painter === 'void' && d === 0) {
           // Land above a chasm or the open sky: its rock underside hangs into the void.
-          ctx.drawImage(this.undersideSprite(ng), px, py);
+          ctx.drawImage(this.undersideSprite(ng, x % 3), px, py);
         } else if (land && me.painter !== 'void') {
           const hard = nr.kind === 'mass' || HARD_GROUND.has(o.painter);
           ctx.drawImage(this.shoreSprite(g, d, hard), px, py);

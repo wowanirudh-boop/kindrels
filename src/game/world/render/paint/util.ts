@@ -71,7 +71,10 @@ export function hashStr(s: string): number {
 export class Rng {
   private s: number;
   constructor(seed: number) {
-    this.s = seed >>> 0 || 1;
+    // Re-hash the seed and drop two values: small nearby seeds otherwise start almost alike.
+    this.s = hash(seed, 0x9e3779b9) || 1;
+    this.next();
+    this.next();
   }
   next(): number {
     this.s = (this.s + 0x6d2b79f5) >>> 0;

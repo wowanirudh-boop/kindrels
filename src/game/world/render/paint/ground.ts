@@ -729,17 +729,32 @@ const lava: GroundFn = (ctx, c, rng) => {
   }
 };
 
-const voidFn: GroundFn = (ctx, c, _rng, v) => {
+const voidFn: GroundFn = (ctx, c, rng, v) => {
   if (v === 'sky') {
     const grad = ctx.createLinearGradient(0, 0, 0, T);
-    grad.addColorStop(0, css(lighten(c, 0.1)));
+    grad.addColorStop(0, css(lighten(c, 0.08)));
     grad.addColorStop(1, css(c));
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, T, T);
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.beginPath();
-    ctx.ellipse(10, 20, 8, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
+    // Zero to two soft cloud puffs, placed and sized per variant, wrapped so they cross tiles.
+    const n = rng.int(3);
+    for (let i = 0; i < n; i++) {
+      const x = rng.range(0, T);
+      const y = rng.range(0, T);
+      const rx = rng.range(6, 13);
+      wrapped(ctx, () => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rx);
+        g.addColorStop(0, 'rgba(255,255,255,0.32)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1, 0.45);
+        ctx.translate(-x, -y);
+        ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2);
+        ctx.restore();
+      });
+    }
     return;
   }
   fill(ctx, darken(c, 0.55));

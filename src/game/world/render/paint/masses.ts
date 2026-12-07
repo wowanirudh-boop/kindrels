@@ -41,7 +41,7 @@ function cliffColors(a: MassArgs): { top: number; face: number } {
   let base = mix(a.color, a.style.stone, 0.45);
   if (a.variant === 'canyon') base = mix(a.color, 0xb4643e, 0.35);
   if (a.variant === 'ice') base = mix(a.color, 0x9ad0f0, 0.4);
-  if (a.variant === 'cave') {
+  if (a.variant === 'cave' || a.variant === 'ore') {
     // Cave rock: a dark mass whose lit faces show where the passages run.
     base = mix(a.color, a.style.stone, 0.3);
     return { top: darken(base, 0.35), face: lighten(base, 0.05) };
@@ -1064,33 +1064,63 @@ function dais(ctx: Ctx, a: SpecialArgs): void {
   }
 }
 
-/** Overhead foliage: a dense leaf mass, lobed where it ends. */
+/** Overhead foliage: a dense leaf mass, lobed and outlined where it ends, shaded like a crown. */
 function canopyTile(ctx: Ctx, a: SpecialArgs): void {
   const c = mix(a.color, a.style.foliage.color, a.style.foliage.mix);
   const r = a.rng;
-  const inset = (bit: number) => (a.conn & bit ? 0 : 5);
+  const open = (bit: number) => !(a.conn & bit);
+  const inset = (bit: number) => (open(bit) ? 7 : 0);
   const l = inset(W);
   const t = inset(N);
   const rr = T - inset(E);
   const b = T - inset(S);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(l, t, rr - l, b - t);
-  // Lobes along open edges.
-  if (!(a.conn & N)) for (let x = l + 4; x < rr; x += 8) ctx.arc(x, t, 5, 0, Math.PI * 2);
-  if (!(a.conn & S)) for (let x = l + 4; x < rr; x += 8) ctx.arc(x, b, 5, 0, Math.PI * 2);
-  if (!(a.conn & W)) for (let y = t + 4; y < b; y += 8) ctx.arc(l, y, 5, 0, Math.PI * 2);
-  if (!(a.conn & E)) for (let y = t + 4; y < b; y += 8) ctx.arc(rr, y, 5, 0, Math.PI * 2);
+  const lobes: [number, number][] = [];
+  if (open(N)) for (let x = l + 3; x < rr; x += 9) lobes.push([x + r.range(0, 2), t]);
+  if (open(S)) for (let x = l + 3; x < rr; x += 9) lobes.push([x + r.range(0, 2), b]);
+  if (open(W)) for (let y = t + 3; y < b; y += 9) lobes.push([l, y + r.range(0, 2)]);
+  if (open(E)) for (let y = t + 3; y < b; y += 9) lobes.push([rr, y + r.range(0, 2)]);
+  const path = () => {
+    ctx.beginPath();
+    ctx.rect(l, t, rr - l, b - t);
+    for (const [x, y] of lobes) {
+      ctx.moveTo(x + 6.5, y);
+      ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+    }
+  };
+  // Ink only shows where the canopy ends: stroke first, then the fill covers inner strokes.
+  path();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = css(INK, 0.85);
+  ctx.stroke();
+  path();
   ctx.fillStyle = css(c);
   ctx.fill('nonzero');
+  ctx.save();
+  path();
   ctx.clip('nonzero');
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 10; i++) {
     const x = r.range(0, T);
     const y = r.range(0, T);
-    ctx.fillStyle = css(i % 3 === 0 ? darken(c, 0.25) : lighten(c, 0.15), 0.8);
+    const rad = r.range(4, 7);
+    ctx.fillStyle = css(darken(c, 0.28), 0.7);
     ctx.beginPath();
-    ctx.arc(x, y, r.range(3, 6), 0, Math.PI * 2);
+    ctx.arc(x + 1.5, y + 2, rad, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = css(lighten(c, 0.14), 0.85);
+    ctx.beginPath();
+    ctx.arc(x, y, rad * 0.75, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Volume across the tile, and the dark underside where the canopy ends to the south.
+  ctx.beginPath();
+  ctx.rect(0, 0, T, T);
+  volume(ctx, 0, 0, T, T, 0.7);
+  if (open(S)) {
+    const g = ctx.createLinearGradient(0, b - 8, 0, b + 6);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, css(INK, 0.4));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, b - 8, T, 14);
   }
   ctx.restore();
 }
