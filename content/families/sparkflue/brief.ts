@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sparkflue'),
-  version: 1,
+  version: 2,
   concept:
     'A forge monitor lizard that lives in the foundry flues: it gulps air into a pleated throat pouch and pumps it like a bellows to fan the banked coals along its back.',
   inspiration: [

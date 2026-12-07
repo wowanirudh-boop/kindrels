@@ -9,8 +9,8 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v);
 
 /** The paddle tail's frame: raised behind the rump, leaning back by `TILT` degrees. */
-const TC: XY = [-136, -168];
-const TILT = -40;
+const TC: XY = [-130, -182];
+const TILT = -34;
 const rot = ([x, y]: XY): XY => {
   const a = (TILT * Math.PI) / 180;
   return [r1(TC[0] + x * Math.cos(a) - y * Math.sin(a)), r1(TC[1] + x * Math.sin(a) + y * Math.cos(a))];
@@ -40,7 +40,7 @@ function paddle(): Prim[] {
     outline.push(`${i ? 'L' : 'M'}${x} ${y}`);
   }
   const out: Prim[] = [
-    ca('second', -98, -96, rot([0, 56])[0], rot([0, 56])[1], 18, 14),
+    ca('second', -100, -100, rot([0, 56])[0], rot([0, 56])[1], 18, 14),
     pa('second', `${outline.join('')}Z`),
   ];
   const r = 14;
@@ -55,9 +55,20 @@ function paddle(): Prim[] {
 /** The paired chisel incisors: one broad faceted ice block with a centre seam and bevel facets. */
 function incisors(x: number, y: number, w: number, len: number): Prim[] {
   return [
-    po('accent', x - w / 2, y, x + w / 2, y - 3, x + w / 2 + 2, y + len - 6, x + w / 2 - 4, y + len, x - w / 2 + 1, y + len - 4),
+    po(
+      'accent',
+      x - w / 2,
+      y,
+      x + w / 2,
+      y - 3,
+      x + w / 2 + 2,
+      y + len - 6,
+      x + w / 2 - 4,
+      y + len,
+      x - w / 2 + 1,
+      y + len - 4,
+    ),
     lw(`M${x} ${y - 1}L${x + 1} ${y + len - 2}`, 0.7),
-    lw(`M${x - w / 2 + 2} ${y + len * 0.55}L${x + w / 2} ${y + len * 0.5}`, 0.5),
   ];
 }
 
@@ -132,7 +143,6 @@ const slushtusk = form({
         'base',
         'M-112 -80C-116 -118 -96 -146 -58 -150C-22 -154 2 -170 38 -178C72 -184 98 -164 112 -134C120 -116 122 -96 118 -76L108 -44C70 -32 10 -30 -42 -32C-82 -34 -108 -50 -112 -80Z',
       ),
-      lw('M84 -164Q100 -130 96 -96', 0.6),
     ),
     px(
       'legs',
@@ -152,8 +162,13 @@ const slushtusk = form({
         'base',
         'M88 -140C104 -152 128 -146 148 -132C166 -120 186 -100 198 -88C204 -76 196 -62 180 -60L134 -62C112 -64 96 -76 88 -94C82 -110 80 -128 88 -140Z',
       ),
-      sub(pa('second', 'M168 -96C182 -100 200 -94 202 -80C204 -68 194 -60 180 -60C170 -62 164 -70 164 -80C164 -88 164 -92 168 -96Z'), 0.5),
-      sub(el('second', 194, -90, 9, 7), 0.4),
+      sub(
+        pa(
+          'second',
+          'M168 -96C182 -100 200 -94 202 -80C204 -68 194 -60 180 -60C170 -62 164 -70 164 -80C164 -88 164 -92 168 -96Z',
+        ),
+        0.5,
+      ),
       sub(pa('base', 'M120 -138C134 -146 152 -138 160 -124L150 -118C142 -128 130 -132 120 -130Z'), 0.5),
       lw('M140 -66Q156 -70 166 -66', 0.7),
     ),

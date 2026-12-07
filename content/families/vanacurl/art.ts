@@ -1,249 +1,275 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  motion,
+  muzzle,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'vanacurl';
-/** Gunmetal plates edged in rust-ore, a pale steel underside, grey-brown rock spikes. */
-const palette = { base: '#7A8698', second: '#D4DAE2', accent: '#C0652F', extra: '#8C7A62' };
+/** Gunmetal quills banded in rust-ore, dark umber fur and face, a pale steel crest. */
+const palette = { base: '#6E7A8C', second: '#4A3F38', accent: '#C0652F', extra: '#E2E6EC' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
+const rad = (d: number) => (d * Math.PI) / 180;
 
-interface Iso {
-  id: string;
-  cls: 'xs' | 'm';
-  /** Dome ellipse and the point low inside it where the plate seams converge. */
-  c: [number, number, number, number];
-  apex: XY;
-  /** Dome angles (degrees, 180 = rear, 270 = top, 360 = front) and plate count. */
-  a0: number;
-  a1: number;
-  n: number;
-  legs: number;
-  face: [number, number, number];
-  spikes?: boolean;
-  /** A broad head shield over the face (the grown, unrolled form). */
-  shield?: boolean;
-  k: number;
-  dx?: number;
-  eye: number;
-  hook: string;
-  idle: 'bob' | 'breathe';
-}
+/**
+ * A fan of quills from `c` between angles a0 and a1 (degrees, 180 = back, 270 = up), each a long
+ * pointed leaf `w` wide; lengths follow `len` (cycled). Drawn back to front as sub-parts so each
+ * quill keeps a fine seam; the piece's `bands` marking rings them in rust.
+ */
+const quills = (
+  fill: 'base' | 'second',
+  c: XY,
+  a0: number,
+  a1: number,
+  n: number,
+  len: number[],
+  w: number,
+): Prim[] => {
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = rad(a0 + ((a1 - a0) * i) / Math.max(1, n - 1));
+    const l = len[i % len.length] ?? 60;
+    const bx = c[0] + Math.cos(a) * 14;
+    const by = c[1] + Math.sin(a) * 14;
+    out.push(
+      sub(lf(fill, r1(bx), r1(by), r1(c[0] + Math.cos(a) * l), r1(c[1] + Math.sin(a) * l), w, 0), 0.45),
+    );
+  }
+  return out;
+};
 
-function iso(o: Iso) {
-  const [cx, cy, rx, ry] = o.c;
-  const at = (deg: number, grow = 0): XY => {
-    const t = (deg * Math.PI) / 180;
-    return [r1(cx + (rx + grow) * Math.cos(t)), r1(cy + (ry + grow) * Math.sin(t))];
-  };
-  const inner = (deg: number): XY => {
-    const t = (deg * Math.PI) / 180;
-    return [r1(o.apex[0] + 16 * Math.cos(t)), r1(o.apex[1] + 16 * Math.sin(t))];
-  };
-  /** One plate: a wedge from the apex out to the dome rim between two angles. */
-  const wedge = (f: 'base' | 'accent', d0: number, d1: number, grow: number): Prim => {
-    const m = (d0 + d1) / 2;
-    const h = (((d1 - d0) / 2) * Math.PI) / 180;
-    const a = at(d0, grow);
-    const b = at(d1, grow);
-    const ctl = (() => {
-      const t = (m * Math.PI) / 180;
-      return [
-        r1(cx + ((rx + grow) * Math.cos(t)) / Math.cos(h)),
-        r1(cy + ((ry + grow) * Math.sin(t)) / Math.cos(h)),
-      ];
-    })();
-    const ia = inner(d0);
-    const ib = inner(d1);
-    return sub(
-      pa(f, `M${ia[0]} ${ia[1]}L${a[0]} ${a[1]}Q${ctl[0]} ${ctl[1]} ${b[0]} ${b[1]}L${ib[0]} ${ib[1]}Z`),
-      0.5,
-    );
-  };
-  const step = (o.a1 - o.a0) / o.n;
-  const plates: Prim[] = [el('base', cx, cy, rx, ry)];
-  const spikes: Prim[] = [];
-  // Rear plates first; each front plate overlaps the one behind it.
-  for (let i = 0; i < o.n; i++) {
-    const d0 = o.a0 + i * step;
-    plates.push(wedge('accent', d0 - 3, d0 + step, 5), wedge('base', d0 + 2, d0 + step + 1, 0));
-    if (o.spikes && i % 2 === 1) {
-      const mid = d0 + step * 0.55;
-      const p = at(mid, -6);
-      const q = at(mid - 6, 40);
-      // A faceted stone spike: two base corners, a shoulder and the tip, with a facet seam.
-      const ux = q[0] - p[0];
-      const uy = q[1] - p[1];
-      const l = Math.hypot(ux, uy);
-      const nx = (-uy / l) * 14;
-      const ny = (ux / l) * 14;
-      spikes.push(
-        po(
-          'extra',
-          r1(p[0] + nx),
-          r1(p[1] + ny),
-          r1(p[0] + ux * 0.55 + nx * 0.9),
-          r1(p[1] + uy * 0.55 + ny * 0.9),
-          q[0],
-          q[1],
-          r1(p[0] + ux * 0.4 - nx),
-          r1(p[1] + uy * 0.4 - ny),
-          r1(p[0] - nx),
-          r1(p[1] - ny),
-        ),
-      );
-      spikes.push(
-        lw(
-          `M${r1(p[0] + ux * 0.4 - nx)} ${r1(p[1] + uy * 0.4 - ny)}L${r1(p[0] + ux * 0.85)} ${r1(p[1] + uy * 0.85)}`,
-          0.6,
-        ),
-      );
-    }
-  }
-  const [fx, fy, fr] = o.face;
-  const legs: Prim[] = [];
-  const legsF: Prim[] = [];
-  for (let i = 0; i < o.legs; i++) {
-    const x = r1(cx - rx * 0.62 + (rx * 1.3 * i) / Math.max(1, o.legs - 1));
-    const y = r1(cy + ry * 0.5);
-    legs.push(
-      ...jointLeg(
-        'second',
-        [
-          [x, y],
-          [x + 10, r1(y * 0.4)],
-          [x + 4, -9],
-        ],
-        10,
-        { hook: i === o.legs - 1 ? 'accent' : undefined },
-      ),
-    );
-    legsF.push(ca('second', x - 12, y - 4, x - 16, -7, 7.5, 7));
-  }
-  const tailX = r1(cx - rx * 0.92);
-  return form({
-    id: o.id,
-    family,
-    plan: 'round',
-    batch: 'p15',
-    cls: o.cls,
-    palette,
-    surface: 'metal',
-    pieces: [
-      pc('legsF', 'legBF', 1, ...legsF),
-      pc(
-        'tail',
-        'tail1',
-        1,
-        lf('second', tailX + 10, r1(cy + ry * 0.55), tailX - 16, r1(cy + ry * 0.72), 15, 4),
-        lf('second', tailX + 12, r1(cy + ry * 0.62), tailX - 10, r1(cy + ry * 0.9), 14, 2),
-      ),
-      ...(o.spikes
-        ? [px('spikes', 'crest', 2, { surface: 'stone', role: 'feature' as const }, ...spikes)]
-        : []),
-      px('plates', 'body', 3, { role: 'hook' }, ...plates),
-      pc('legs', 'legFN', 4, ...legs),
-      px(
-        'face',
-        'head',
-        5,
-        { surface: 'matte' },
-        el('second', fx, fy, fr * 1.1, fr * 0.8, -10),
-        ...(o.shield
-          ? [
-              sub(
-                el('accent', r1(fx - fr * 0.3), r1(fy - fr * 0.62), r1(fr * 1.32), r1(fr * 0.58), -12),
-                0.5,
-              ),
-              sub(el('base', r1(fx - fr * 0.32), r1(fy - fr * 0.7), r1(fr * 1.26), r1(fr * 0.5), -12), 0.5),
-            ]
-          : []),
-        sub(el('second', fx + fr * 0.8, fy + fr * 0.4, fr * 0.36, fr * 0.26), 0.45),
-        lw(
-          `M${r1(fx + fr * 0.5)} ${r1(fy + fr * 0.5)}Q${r1(fx + fr * 0.75)} ${r1(fy + fr * 0.7)} ${r1(fx + fr)} ${r1(fy + fr * 0.5)}`,
-          0.7,
-        ),
-      ),
-      px(
-        'antennae',
-        'earN',
-        6,
-        { role: 'feature' },
-        ...jointLeg(
-          'base',
-          [
-            [fx + fr * 0.2, fy - fr * 0.6],
-            [fx + fr * 1.1, fy - fr * 1.5],
-            [fx + fr * 2.1, fy - fr * 1.2],
-          ],
-          9.6,
-        ),
-        ...jointLeg(
-          'base',
-          [
-            [fx - fr * 0.2, fy - fr * 0.7],
-            [fx + fr * 0.4, fy - fr * 1.9],
-            [fx + fr * 1.2, fy - fr * 2.3],
-          ],
-          9.6,
-        ),
-      ),
-    ],
-    eyes: {
-      style: 'round',
-      at: [
-        [r1(fx - fr * 0.2), r1(fy - fr * 0.1)],
-        [r1(fx + fr * 0.45), r1(fy - fr * 0.14)],
+/**
+ * The porcupine head: a blunt, deep dark-umber face with a broad muzzle and a big round nose, a
+ * small round ear, and two rust-orange chisel incisors under the muzzle.
+ */
+const head = (x: number, y: number, s: number): Prim[] => [
+  po(
+    'accent',
+    r1(x + s * 0.92),
+    r1(y + s * 0.5),
+    r1(x + s * 1.12),
+    r1(y + s * 0.5),
+    r1(x + s * 1.1),
+    r1(y + s * 0.5 + Math.max(12, s * 0.32)),
+    r1(x + s * 0.94),
+    r1(y + s * 0.5 + Math.max(10, s * 0.26)),
+  ),
+  el('extra', x, y, s * 1.02, s * 0.88, -6),
+  ...muzzle('extra', r1(x + s * 0.72), r1(y + s * 0.26), r1(s * 0.5), r1(s * 0.42), {
+    nose: 'base',
+    rot: -10,
+  }),
+];
+
+/** A small round ear with a pale rim. */
+const ear = (x: number, y: number, s: number): Prim[] => [
+  el('extra', x, y, s, s * 0.9),
+  sub(el('base', x + 1, y + 1, s * 0.55, s * 0.5), 0.4),
+];
+
+/** A stout leg on a broad paw with pale claws (claws kept above the ground line). */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot: number): Prim[] => {
+  const front = ankle[0] + foot * 0.72;
+  const h = Math.max(11, t * 0.72 * 1.25);
+  return [
+    ...limb({
+      hip,
+      knee,
+      ankle,
+      thigh: t,
+      shin: t * 0.72,
+      fill: 'extra',
+      foot: 'paw',
+      toes: 3,
+      footLen: foot,
+    }),
+    ...claws(
+      'second',
+      [
+        [front - 3, -h * 0.75],
+        [front - foot * 0.2, -h * 0.7],
       ],
-      size: o.eye,
-    },
-    head: [fx, fy],
-    mouth: [r1(fx + fr), r1(fy + fr * 0.5)],
-    center: [cx, cy],
-    k: o.k,
-    dx: o.dx ?? 0,
-    motion: motion(o.idle, o.idle === 'bob' ? 'pounce' : 'slam', 0.45, 0.04),
-    anatomy: ['legs', 'shell'],
-    hook: o.hook,
-  });
-}
+      Math.max(10, t * 0.6),
+      -6,
+      0.25,
+    ),
+  ];
+};
 
-const vanacurl = iso({
+/** A thick, angular rattle quill at the tail: a stone-capped hollow stub (rock cue). */
+const rattle = (x: number, y: number, a: number, l: number, w: number): Prim[] => {
+  const t = rad(a);
+  const ux = Math.cos(t);
+  const uy = Math.sin(t);
+  const P = (u: number, v: number): number[] => [r1(x + ux * u - uy * v), r1(y + uy * u + ux * v)];
+  return [
+    sub(
+      po(
+        'second',
+        ...P(0, -w * 0.4),
+        ...P(l * 0.8, -w * 0.55),
+        ...P(l, -w * 0.2),
+        ...P(l, w * 0.3),
+        ...P(l * 0.8, w * 0.55),
+        ...P(0, w * 0.4),
+      ),
+      0.45,
+    ),
+    lw(`M${P(l * 0.78, -w * 0.5).join(' ')}L${P(l * 0.78, w * 0.5).join(' ')}`, 0.6),
+  ];
+};
+
+/** The porcupette: a round ball of short banded quills on stubby legs, a short pale crest on the crown. */
+const vanacurl = form({
   id: 'vanacurl',
+  family,
+  plan: 'round',
+  batch: 'p15',
   cls: 'xs',
-  c: [-6, -110, 96, 92],
-  apex: [10, -54],
-  a0: 150,
-  a1: 360,
-  n: 6,
-  legs: 4,
-  face: [72, -58, 34],
-  k: 0.9,
-  dx: -14,
-  eye: 26,
-  idle: 'bob',
-  hook: 'a ball of overlapping gunmetal plates edged in rust-ore, a little face and antennae peeking out under the front',
+  k: 0.98,
+  dx: 2,
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc(
+      'legsF',
+      'legBN',
+      1,
+      ...leg([-46, -40], [-48, -24], [-50, -14], 15, 30),
+      ...leg([30, -40], [32, -24], [30, -14], 15, 30),
+    ),
+    px(
+      'quills',
+      'body',
+      2,
+      { surface: 'metal', marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.12, seed: 2 } },
+      ...quills('base', [-14, -82], 150, 300, 9, [74, 86, 80, 92, 84, 88, 76, 70, 62], 18),
+    ),
+    px('body', 'body', 3, { belly: { fill: 'extra', depth: 0.35 } }, ci('base', -14, -76, 58)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...leg([-30, -40], [-30, -24], [-32, -14], 17, 34),
+      ...leg([40, -44], [44, -26], [44, -14], 17, 34),
+    ),
+    pc('ear', 'earN', 5, ...ear(28, -118, 14)),
+    px('head', 'head', 6, {}, ...head(58, -94, 40)),
+    px(
+      'crest',
+      'head',
+      7,
+      { role: 'hook', surface: 'metal' },
+      ...quills('second', [34, -122], 206, 250, 4, [52, 60, 56, 46], 12),
+    ),
+  ],
+  eyes: {
+    style: 'round',
+    at: [
+      [62, -104],
+      [82, -106],
+    ],
+    size: 24,
+  },
+  head: [58, -94],
+  mouth: [96, -76],
+  center: [-14, -76],
+  motion: motion('bob', 'pounce', 0.5, 0.04),
+  anatomy: ['legs', 'claws', 'jaws'],
+  hook: 'a crest of pale steel quills sweeping back from the crown, over a ball of rust-banded gunmetal quills',
 });
 
-const vanaguard = iso({
+/**
+ * The guardian: up on long legs with the quills raised in a huge banded fan, the pale crest
+ * standing tall from the nape, the head held low and stone rattle quills shaking at the tail.
+ */
+const vanaguard = form({
   id: 'vanaguard',
+  family,
+  plan: 'round',
+  batch: 'p15',
   cls: 'm',
-  c: [-20, -92, 100, 80],
-  apex: [-20, -26],
-  a0: 170,
-  a1: 330,
-  n: 7,
-  legs: 6,
-  face: [92, -44, 34],
-  spikes: true,
-  shield: true,
-  k: 0.74,
-  dx: -6,
-  eye: 26,
-  idle: 'breathe',
-  hook: 'a big walking armoured isopod: rust-edged gunmetal plates with rock spikes, antennae sweeping forward',
+  k: 0.92,
+  dx: 4,
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc(
+      'legsF',
+      'legBN',
+      1,
+      ...leg([-50, -70], [-60, -40], [-56, -16], 18, 36),
+      ...leg([34, -66], [40, -40], [36, -16], 18, 36),
+    ),
+    px(
+      'quills',
+      'body',
+      2,
+      {
+        surface: 'metal',
+        role: 'feature',
+        marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.1, seed: 4 },
+      },
+      ...quills(
+        'base',
+        [-26, -104],
+        150,
+        300,
+        13,
+        [118, 136, 128, 146, 132, 150, 140, 148, 134, 140, 120, 108, 96],
+        20,
+      ),
+    ),
+    pc('rattle', 'body', 2.5, ...rattle(-84, -86, 196, 40, 22), ...rattle(-80, -70, 168, 42, 22)),
+    px('body', 'body', 3, { belly: { fill: 'extra', depth: 0.4 } }, el('base', -12, -94, 68, 50, -8)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...leg([-34, -76], [-42, -42], [-38, -16], 22, 42),
+      ...leg([48, -72], [56, -42], [52, -16], 22, 42),
+    ),
+    pc('ear', 'earN', 5, ...ear(46, -118, 14)),
+    px('head', 'head', 6, {}, ...head(74, -90, 38)),
+    px(
+      'crest',
+      'head',
+      7,
+      { role: 'hook', surface: 'metal' },
+      ...quills('second', [42, -118], 214, 262, 5, [82, 96, 104, 92, 74], 13),
+    ),
+  ],
+  eyes: {
+    style: 'stern',
+    at: [
+      [80, -100],
+      [98, -102],
+    ],
+    size: 22,
+  },
+  head: [74, -90],
+  mouth: [110, -72],
+  center: [-12, -94],
+  motion: motion('breathe', 'slam', 0.4, 0.03),
+  anatomy: ['legs', 'claws', 'jaws', 'tail'],
+  hook: 'a tall crest of pale steel quills over a raised fan of rust-banded gunmetal quills, stone rattle quills at the tail',
 });
 
 export default {
-  provenance: provenance('content/families/vanacurl/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/vanacurl/brief.ts', 'p15', 2),
   arts: [vanacurl, vanaguard],
 } satisfies FormArtModule;
