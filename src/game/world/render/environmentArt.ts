@@ -599,7 +599,9 @@ export class EnvironmentArt {
         }
         if (r.kind === 'prop') {
           const painter = r.spec.paint as PropPainter;
-          const conn = JOINED_PROPS.has(painter) ? this.conn(x, y, (o) => o.entry === r.entry) : 0;
+          // Region props always get their neighbour mask, so they can draw ends on a row.
+          const joins = JOINED_PROPS.has(painter) || painter === 'regional';
+          const conn = joins ? this.conn(x, y, (o) => o.entry === r.entry) : 0;
           const v = PLAIN_JOINED.has(painter) ? 0 : hash(x, y, 3) % 3;
           ctx.drawImage(this.propSprite(r, rid, conn, v), px - PROP_OX, py - PROP_OY);
         }
@@ -741,7 +743,7 @@ export class EnvironmentArt {
   private paintHardEdges(ctx: Ctx, x: number, y: number, px: number, py: number, g: number): void {
     const me = this.grounds[g] as GroundInfo;
     const other = (dx: number, dy: number) =>
-      this.groundAt(x + dx, y + dy) !== g || this.resAt(x + dx, y + dy).kind !== 'ground';
+      this.groundAt(x + dx, y + dy) !== g || !['ground', 'prop'].includes(this.resAt(x + dx, y + dy).kind);
     const dark = css(darken(me.color, 0.45));
     if (other(0, 1)) {
       const below = this.grounds[this.groundAt(x, y + 1)] as GroundInfo;
