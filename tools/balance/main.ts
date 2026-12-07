@@ -15,6 +15,7 @@ import {
   stageSummaries,
   withinTries,
 } from './difficulty';
+import { type EarlyRow, earlyRouteCheck } from './early';
 import { economyCurve } from './economy';
 import {
   byRole,
@@ -47,6 +48,8 @@ export interface Scale {
   coop: Partial<Record<AiTier, number>>;
   curves: { persona: Persona; difficulty: Difficulty; runs: number; opponents?: OpponentSource }[];
   ks: number[];
+  /** Runs per matchup of the early-route check (0: skipped). */
+  early: number;
 }
 
 export const SCALES: Record<'smoke' | 'full', Scale> = {
@@ -61,6 +64,7 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
     coop: { 2: 2 },
     curves: [{ persona: 'strategist', difficulty: 'normal', runs: 1 }],
     ks: [0],
+    early: 2,
   },
   full: {
     name: 'full',
@@ -80,13 +84,14 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
       { persona: 'expert', difficulty: 'normal', runs: 12, opponents: 'generated' },
     ],
     ks: [0, 1, 2, 3, 4, 5, 6, 7],
+    early: 40,
   },
 };
 
 export const SEED = 2026_12_07;
 
 /** Report sections a run can be limited to (`run.mjs --only=`): the rest are skipped. */
-export const SECTIONS = ['duels', 'teams', 'calls', 'combos', 'coop', 'curves'] as const;
+export const SECTIONS = ['duels', 'teams', 'calls', 'combos', 'coop', 'curves', 'early'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** `scale` with only `only` kept (the economy follows the curves). */
@@ -102,6 +107,7 @@ export function onlySections(scale: Scale, only: readonly Section[]): Scale {
     combos: keep('combos') ? scale.combos : {},
     coop: keep('coop') ? scale.coop : {},
     curves: keep('curves') ? scale.curves : [],
+    early: keep('early') ? scale.early : 0,
   };
 }
 const COMBO_ARMS: ComboArm[] = [
@@ -120,6 +126,7 @@ export interface BalanceRun {
   combos: ComboArmRun[];
   coop: CoopRun[];
   curves: CurveRun[];
+  early: EarlyRow[];
   errors: number;
 }
 
@@ -158,14 +165,17 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
       ...(c.opponents ? { opponents: c.opponents } : {}),
     });
   });
+  if (scale.early > 0) log('early routes');
+  const early = scale.early > 0 ? earlyRouteCheck(scale.early, seed) : { rows: [], errors: [] };
   const errors =
     duels.errors.length +
     teams.errors.length +
     calls.reduce((s, c) => s + c.errors.length, 0) +
     combos.reduce((s, c) => s + c.errors.length, 0) +
     coop.reduce((s, c) => s + c.errors.length, 0) +
-    curves.reduce((s, c) => s + c.errors.length, 0);
-  return { scale, duels, teams, calls, combos, coop, curves, errors };
+    curves.reduce((s, c) => s + c.errors.length, 0) +
+    early.errors.length;
+  return { scale, duels, teams, calls, combos, coop, curves, early: early.rows, errors };
 }
 
 // ---- rendering ------------------------------------------------------------------------------
@@ -552,6 +562,30 @@ export function renderReport(run: BalanceRun): string {
           pct(e.kitShare),
           e.end,
         ]),
+      ),
+    );
+  }
+  if (run.early.length > 0) {
+    s.push('## 9. Early routes: starters against the first two habitats');
+    s.push(
+      "Each region's first two walking habitats, each starter one on one against every species, at the slot's middle level (the starter never below level 5). Standard regions as the opening region (k = 0, stage-1 starters); advanced regions at their own k with the starters' final forms. Casual persona (AI tier 1, one heal item, no Calls) against the Wild tier, wild-battle rules. Flagged: under 50%. Encounter share: the species' share of the habitat's encounter weight.",
+    );
+    const flagged = run.early.filter((r) => r.result.rate < 0.5);
+    s.push(`${flagged.length} of ${run.early.length} matchups flagged.`);
+    const byKey = new Map<string, { share: number; who: string[] }>();
+    for (const r of flagged) {
+      const key = `${r.regionId} / ${r.habitatId} / ${r.starter}`;
+      const e = byKey.get(key) ?? { share: 0, who: [] };
+      e.share += r.weightShare;
+      e.who.push(`${r.wild} ${pct(r.result.rate)}`);
+      byKey.set(key, e);
+    }
+    s.push(
+      table(
+        ['Region / habitat / starter', 'Encounter share lost', 'Flagged species (starter win rate)'],
+        [...byKey]
+          .sort((a, b) => b[1].share - a[1].share || (a[0] < b[0] ? -1 : 1))
+          .map(([k, e]) => [k, pct(e.share), e.who.join(', ')]),
       ),
     );
   }

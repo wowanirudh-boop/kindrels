@@ -3,7 +3,8 @@
  * of a region's first two walking habitats, one on one, at the level the player meets them.
  *
  * - Habitats: the region's first two `walk` habitats in authored order (`regionPacks`).
- * - Level: each slot's middle band position at the region's k; both sides at that level.
+ * - Level: each slot's middle band position at the region's k; the starter at that level too,
+ *   never below the starting level 5 (`STARTER_LEVEL`).
  * - Standard regions are checked as an opening region (k = 0, stage-1 starters), since any
  *   standard region can offer the starters; advanced regions at their own k with the starter
  *   families' final forms.
@@ -30,6 +31,8 @@ import { REGION_BY_K } from './difficulty';
 import { outcome, play, Tally } from './sims';
 import { agent, bag } from './teams';
 
+/** The level a starter is given (`STARTER_LEVEL` in the slice game). */
+export const STARTER_LEVEL = 5;
 /** The three starters (`STARTER_FORMS` in the slice game). */
 export const STARTERS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
 
@@ -39,7 +42,11 @@ export interface EarlyRow {
   habitatId: string;
   starter: FormId;
   wild: FormId;
+  /** The wild Kindrel's level, and the starter's: the same, but never below `STARTER_LEVEL`. */
   level: number;
+  starterLevel: number;
+  /** The species' share of the habitat's encounter weight (all its slots). */
+  weightShare: number;
   result: Tally;
 }
 
@@ -100,6 +107,7 @@ export function earlyRouteCheck(runs: number, seed: number): { rows: EarlyRow[];
     const starters = advanced ? STARTERS.map(finalForm) : STARTERS;
     for (const h of firstHabitats(regionId)) {
       const seen = new Set<string>();
+      const total = h.slots.reduce((n, x) => n + x.weight, 0);
       for (const slot of h.slots) {
         if (seen.has(slot.formId)) continue;
         seen.add(slot.formId);
@@ -112,12 +120,16 @@ export function earlyRouteCheck(runs: number, seed: number): { rows: EarlyRow[];
             starter,
             wild: slot.formId,
             level,
+            starterLevel: advanced ? level : Math.max(STARTER_LEVEL, level),
+            weightShare:
+              h.slots.filter((x) => x.formId === slot.formId).reduce((n, x) => n + x.weight, 0) /
+              Math.max(1, total),
             result: new Tally(),
           };
           for (let r = 0; r < runs; r++) {
             const s = deriveSeed(base, fnv1a32(`${h.id}:${slot.formId}:${starter}`) + r);
             const side = (r % 2) as 0 | 1;
-            const p = kindrel(starter, level, `p${r}`, regionId);
+            const p = kindrel(starter, row.starterLevel, `p${r}`, regionId);
             const w = kindrel(slot.formId, level, `w${r}`, regionId);
             const agents = [agent(1, 'player', s + 1), agent(0, 'wild', s + 2)] as const;
             const sim = play(
