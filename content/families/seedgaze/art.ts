@@ -1,7 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import type { PieceOpts } from '../../art/plans/kit';
 import {
-  ci,
   claws,
   el,
   feathers,

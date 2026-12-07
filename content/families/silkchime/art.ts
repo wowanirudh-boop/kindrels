@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, jointLeg, lw, motion, pa, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import { ci, el, form, jointLeg, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'silkchime';
 /** Violet wings and fur, cream fur and dial faces, gold dial rims, deep plum dial hands. */
@@ -49,16 +49,6 @@ function antenna(b: XY, t: XY, w: number, n = 5): Prim[] {
   d += `L${P(...at(0, -3))}Z`;
   return [pa('second', d), lw(`M${P(...at(0.02, 0))}L${P(...at(0.9, 0))}`, 0.6)];
 }
-
-/** A pendulum tail: a slim streamer from the hindwing ending in a gold lens bob with a cream face. */
-const pendulum = (pts: [number, number, number][], bob: number): Prim[] => {
-  const [x, y] = pts[pts.length - 1] as [number, number, number];
-  return [
-    pa('base', tube(pts)),
-    sub(el('accent', x, y + bob * 0.8, bob * 0.78, bob), 0.45),
-    sub(ci('second', x, y + bob * 0.8, Math.max(7, bob * 0.44)), 0.4),
-  ];
-};
 
 /** The furred head: a round violet head with a cream fluff over the brow and a short coiled proboscis. */
 const headParts = (x: number, y: number, rad: number): Prim[] => [
@@ -171,7 +161,14 @@ const silkchime = form({
   dy: -2,
 });
 
-/* Swaychime: hovering upright, wings raised high over the back, two pendulum tails hanging straight down. */
+/** A gold pendulum bob with a cream face, at the end of a moon-moth tail. */
+const bob = (x: number, y: number, rad: number): Prim[] => [
+  sub(el('accent', x, y, rad * 0.8, rad), 0.45),
+  sub(ci('second', x, y, Math.max(7, rad * 0.46)), 0.4),
+];
+
+/* Swaychime: hovering upright, forewings raised high over the back, the hindwings drawn out into
+ * two long moon-moth tails that hang and swing below like pendulums. */
 const swaychime = form({
   id: 'swaychime',
   family,
@@ -191,32 +188,18 @@ const swaychime = form({
       'tails',
       'tail1',
       1,
-      { surface: 'fur', role: 'feature' },
-      ...pendulum(
-        [
-          [-50, -104, 9],
-          [-70, -84, 7],
-          [-84, -64, 6],
-        ],
-        13,
-      ),
-      ...pendulum(
-        [
-          [-72, -102, 10],
-          [-98, -84, 8],
-          [-116, -60, 7],
-          [-122, -40, 6],
-        ],
-        15,
-      ),
+      fur,
+      pa('base', 'M-2 -126Q-40 -132 -54 -106Q-56 -94 -50 -86Q-58 -64 -64 -44L-54 -42Q-48 -64 -38 -86Q-20 -98 -2 -110Z'),
+      ...bob(-60, -36, 14),
     ),
     px(
       'hindwing',
       'wingN',
       2,
-      fur,
-      pa('base', 'M6 -132Q-60 -146 -90 -110Q-78 -92 -56 -100Q-20 -106 4 -116Z'),
-      lw('M0 -122L-66 -108', 0.6),
+      { surface: 'fur', role: 'feature' },
+      pa('base', 'M6 -134Q-62 -148 -90 -112Q-94 -98 -88 -90Q-100 -68 -112 -46L-101 -42Q-88 -64 -72 -88Q-30 -96 4 -116Z'),
+      lw('M0 -124Q-40 -126 -74 -104', 0.6),
+      ...bob(-108, -36, 16),
     ),
     px(
       'body',
@@ -286,14 +269,15 @@ const swaychime = form({
   center: [0, -130],
   motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'floating', 'legs', 'tail'],
-  hook: 'clock-dial eyespots on forewings raised high over the back, over two long pendulum tails hanging straight down',
+  hook: 'clock-dial eyespots on forewings raised high over the back, over two long moon-moth pendulum tails',
   batch: 'P13',
   k: 0.9,
   dx: 16,
   dy: 2,
 });
 
-/* Solemnchime: wings spread wide and flat, two dial eyespots per side, a thick ruff, tails swung back in an arc. */
+/* Solemnchime: gliding level with all four wings spread wide and flat, a dial eyespot on fore and
+ * hind wing, a thick cream ruff, and the pendulum tails swung back behind it in an arc. */
 const solemnchime = form({
   id: 'solemnchime',
   family,
@@ -306,49 +290,35 @@ const solemnchime = form({
       'wingF',
       1,
       fur,
-      pa('base', 'M50 -140Q78 -214 140 -222Q150 -170 62 -118Z'),
-      lw('M56 -140Q90 -190 134 -210', 0.6),
+      pa('base', 'M52 -136Q70 -206 128 -222Q146 -168 66 -116Z'),
+      lw('M58 -138Q82 -186 122 -208', 0.6),
     ),
     px(
       'tails',
       'tail1',
       1,
-      { surface: 'fur', role: 'feature' },
-      ...pendulum(
-        [
-          [-100, -78, 11],
-          [-130, -84, 9],
-          [-154, -76, 7],
-          [-166, -58, 6],
-        ],
-        15,
-      ),
-      ...pendulum(
-        [
-          [-84, -60, 10],
-          [-104, -48, 8],
-          [-114, -30, 6],
-        ],
-        13,
-      ),
+      fur,
+      pa('base', 'M-4 -102Q-40 -104 -56 -84Q-60 -70 -56 -62Q-76 -48 -100 -36L-94 -28Q-70 -40 -46 -54Q-20 -68 -4 -86Z'),
+      ...bob(-104, -28, 14),
     ),
     px(
       'hindwing',
       'wingN',
       2,
-      fur,
-      pa('base', 'M8 -104Q-70 -128 -116 -92Q-128 -56 -92 -48Q-40 -50 4 -84Z'),
-      ...dial(-70, -80, 22, -40, 230),
+      { surface: 'fur', role: 'feature' },
+      pa('base', 'M14 -104Q-60 -116 -100 -90Q-110 -72 -100 -62Q-126 -58 -150 -48L-146 -38Q-120 -44 -90 -48Q-40 -54 10 -86Z'),
+      ...dial(-62, -82, 22, -40, 230),
+      ...bob(-156, -40, 16),
     ),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.25 } },
-      el('base', 6, -98, 26, 50, 30),
-      el('base', 30, -132, 34, 34),
-      lw('M-20 -94Q-6 -84 10 -90', 0.6),
-      lw('M-22 -70Q-10 -62 4 -68', 0.6),
+      { ...fur, belly: { fill: 'second', depth: 0.3 } },
+      el('base', -4, -100, 54, 26, -8),
+      el('base', 40, -114, 30, 30),
+      lw('M-12 -122Q-4 -100 -12 -78', 0.6),
+      lw('M-34 -116Q-26 -98 -34 -82', 0.6),
     ),
     px(
       'legs',
@@ -358,18 +328,18 @@ const solemnchime = form({
       ...jointLeg(
         'extra',
         [
-          [46, -112],
-          [62, -98],
-          [72, -88],
+          [48, -94],
+          [62, -80],
+          [74, -74],
         ],
         8,
       ),
       ...jointLeg(
         'extra',
         [
-          [30, -104],
-          [36, -86],
-          [32, -74],
+          [32, -90],
+          [38, -74],
+          [32, -62],
         ],
         8,
       ),
@@ -379,45 +349,45 @@ const solemnchime = form({
       'wingN',
       5,
       { surface: 'fur', role: 'hook' },
-      pa('base', 'M20 -150Q-20 -236 -126 -226Q-160 -170 -110 -132Q-50 -112 14 -128Z'),
-      ...dial(-72, -180, 36, -80, 150),
-      lw('M-80 -214Q-122 -214 -130 -178Q-128 -152 -108 -142', 0.6),
+      pa('base', 'M30 -138Q-10 -218 -126 -214Q-160 -160 -116 -122Q-60 -106 24 -118Z'),
+      ...dial(-74, -162, 36, -80, 150),
+      lw('M-84 -198Q-120 -196 -128 -164Q-128 -140 -110 -130', 0.6),
     ),
     px(
       'ruff',
       'body',
       6,
       { surface: 'fur', role: 'feature' },
-      tuft('second', [44, -158], [20, -100], 5, 60),
-      tuft('second', [58, -150], [80, -108], 4, 44),
+      tuft('second', [56, -140], [38, -84], 5, 58),
+      tuft('second', [70, -136], [92, -98], 4, 42),
     ),
     px(
       'head',
       'head',
       7,
       fur,
-      ...antenna([60, -188], [14, -246], 38, 5),
-      ...antenna([76, -186], [92, -252], 36, 5),
-      ...headParts(70, -166, 28),
+      ...antenna([72, -140], [28, -200], 38, 5),
+      ...antenna([86, -140], [108, -206], 36, 5),
+      ...headParts(80, -120, 26),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [72, -168],
-      [92, -168],
+      [82, -122],
+      [100, -122],
     ],
     size: 25,
     iris: 'accent',
   },
-  head: [70, -166],
-  mouth: [94, -148],
-  center: [0, -120],
+  head: [80, -120],
+  mouth: [102, -104],
+  center: [0, -110],
   motion: motion('hover', 'swoop', 0.4, 0.03),
   anatomy: ['wings', 'floating', 'legs', 'tail'],
-  hook: 'broad wings spread flat with big clock-dial eyespots, pendulum tails swung back and a cream ruff',
+  hook: 'four wings spread flat with big clock-dial eyespots, pendulum tails swung back and a cream ruff',
   batch: 'P13',
-  k: 0.75,
+  k: 0.78,
   dx: 12,
   dy: -14,
 });

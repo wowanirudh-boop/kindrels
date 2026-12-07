@@ -125,7 +125,12 @@ function folded(s: XY, e: XY, w: XY, tip: XY, back: XY, arm: number, near = true
   const mid = lerp(w, tip, 0.45);
   const out = [
     ...(near
-      ? [pa('second', `M${P(w)}Q${P([mid[0] - 6, mid[1] + 4])} ${P(tip)}Q${P(lerp(tip, back, 0.5))} ${P(back)}Z`)]
+      ? [
+          pa(
+            'second',
+            `M${P(w)}Q${P([mid[0] - 6, mid[1] + 4])} ${P(tip)}Q${P(lerp(tip, back, 0.5))} ${P(back)}Z`,
+          ),
+        ]
       : []),
     sub(
       pa(
@@ -143,7 +148,18 @@ function folded(s: XY, e: XY, w: XY, tip: XY, back: XY, arm: number, near = true
   ];
   if (near) {
     out.push(lw(`M${P(lerp(w, tip, 0.2))}Q${P(lerp(mid, back, 0.35))} ${P(lerp(tip, back, 0.4))}`, 0.6));
-    out.push(...claws('extra', [[w[0] + 4, w[1] + 2], [w[0] + 10, w[1] + 4]], 12, 10, 0.3));
+    out.push(
+      ...claws(
+        'extra',
+        [
+          [w[0] + 4, w[1] + 2],
+          [w[0] + 10, w[1] + 4],
+        ],
+        12,
+        10,
+        0.3,
+      ),
+    );
   }
   return out;
 }

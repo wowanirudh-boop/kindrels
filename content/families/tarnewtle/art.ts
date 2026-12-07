@@ -275,7 +275,7 @@ function newt(o: Newt) {
             sub(
               pa(
                 'second',
-                `M${r(hx - W * 0.3)} ${r(hy + H * 0.26)}Q${r(hx + W * 0.4)} ${r(hy + H * 0.36)} ${r(hx + W * 0.92)} ${r(hy + H * 0.58)}Q${r(hx + W * 0.4)} ${r(hy + H * 0.56)} ${r(hx - W * 0.3)} ${r(hy + H * 0.42)}Z`,
+                `M${r(hx - W * 0.3)} ${r(hy + H * 0.24)}Q${r(hx + W * 0.4)} ${r(hy + H * 0.32)} ${r(hx + W * 0.86)} ${r(hy + H * 0.5)}L${r(hx + W * 0.84)} ${r(hy + H * 0.68)}Q${r(hx + W * 0.3)} ${r(hy + H * 0.66)} ${r(hx - W * 0.3)} ${r(hy + H * 0.5)}Z`,
               ),
               0.45,
             ),
@@ -445,7 +445,7 @@ const tarthicket = newt({
   cls: 'l',
   R: 60,
   Y: 30,
-  c: 30,
+  c: 22,
   T: 56,
   H: 40,
   E: 22,
@@ -458,9 +458,9 @@ const tarthicket = newt({
   tailPts: (bx, by, R, Y, T) => [
     [bx - R * 0.6, by + Y * 0.06, Y * 0.8],
     [bx - R - T * 0.2, by + Y * 0.5, Y * 0.62],
-    [bx - R - T * 0.45, by + Y * 1.2, Y * 0.48],
-    [bx - R - T * 0.72, by + Y * 1.65, Y * 0.32],
-    [bx - R - T * 0.98, by + Y * 1.8, 1.5],
+    [bx - R - T * 0.45, by + Y * 1.0, Y * 0.48],
+    [bx - R - T * 0.72, by + Y * 1.3, Y * 0.32],
+    [bx - R - T * 0.98, by + Y * 1.42, 1.5],
   ],
   crest: fronds,
   moss: true,

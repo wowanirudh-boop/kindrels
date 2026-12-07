@@ -25,17 +25,13 @@ const palette = { base: '#2E2B45', second: '#F4F2F6', accent: '#9A6AD0', extra: 
 const plume = { surface: 'fur' } as const;
 type XY = [number, number];
 
-/** The wedge tail: graduated feathers with violet sheen bands and teal tips (the hook). */
-const sheen = (n: number): PieceOpts => ({
-  surface: 'glossy',
-  role: 'hook',
-  marking: { kind: 'bands', fill: 'accent', n, size: n < 3 ? 0.26 : 0.16, area: [0.15, 0, 0.85, 1] },
-});
+/** The wedge tail (the hook): graduated black feathers, each with a violet sheen vane and a teal tip. */
+const sheen: PieceOpts = { surface: 'glossy', role: 'hook' };
 
 /** A perching foot: three forward toes and a hind toe, dark, with small claws. */
 const foot = (x: number, y: number, s: number) => [
-  ca('base', x - s * 0.4, y, x + s, y + 1, 6.5, 6),
-  sub(ca('base', x, y - 1, x + s * 0.8, y - 5, 6, 6), 0.45),
+  ca('base', x - s * 0.4, y, x + s, y + 1, 7, 6.5),
+  sub(ca('base', x, y - 1, x + s * 0.8, y - 5, 6.5, 6.5), 0.45),
 ];
 
 /** A folded wing: covert leaf, layered primaries with violet sheen, a round white shoulder patch. */
@@ -65,16 +61,17 @@ const tickeen = form({
       1,
       ca('base', -16, -44, -18, -10, 8, 7),
       ca('base', 14, -44, 16, -10, 8, 7),
-      ...foot(-18, -6, 26),
-      ...foot(16, -6, 26),
+      ...foot(-18, -7, 26),
+      ...foot(16, -7, 26),
     ),
     px(
       'tail',
       'tail1',
       2,
-      sheen(2),
+      sheen,
       lf('base', -64, -94, -124, -76, 30, 0),
       ...feathers('base', [-70, -96], 152, 176, 3, 66, 22),
+      ...feathers('accent', [-80, -92], 156, 172, 2, 46, 11),
       sub(lf('extra', -112, -78, -136, -70, 14, 0), 0.45),
     ),
     px(
@@ -138,16 +135,17 @@ const ticksentry = form({
       1,
       ca('base', 8, -76, 2, -10, 8, 7),
       ca('base', 32, -76, 34, -10, 8, 7),
-      ...foot(2, -6, 28),
-      ...foot(34, -6, 28),
+      ...foot(2, -7, 28),
+      ...foot(34, -7, 28),
     ),
     px(
       'tail',
       'tail1',
       2,
-      sheen(4),
+      sheen,
       lf('base', -22, -104, -128, -176, 34, 0),
       ...feathers('base', [-22, -104], 206, 220, 4, 150, 26, { shrink: 0.32 }),
+      ...feathers('accent', [-40, -116], 208, 218, 3, 110, 13, { shrink: 0.3 }),
       sub(lf('extra', -132, -174, -152, -190, 18, 0), 0.45),
     ),
     px(
@@ -201,7 +199,7 @@ const ticksentry = form({
   motion: motion('bob', 'swoop', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
   hook: 'a long graduated wedge tail cocked up behind it, with violet sheen bands and teal tips',
-  k: 0.82,
+  k: 0.81,
   dx: 8,
 });
 

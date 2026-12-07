@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/yewcurl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Yewcurl',
         types: ['grass'],
         base: {
-          hp: 86,
-          atk: 49,
-          def: 49,
-          spa: 48,
-          spd: 63,
-          spe: 26,
+          hp: 68,
+          atk: 73,
+          def: 43,
+          spa: 43,
+          spd: 57,
+          spe: 37,
         },
-        anatomy: ['roots', 'legs', 'hands'],
+        anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'yewcurl-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -115,23 +115,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
+            moveId: 'bramble-swipe',
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 67,
-            moveId: 'grave-grasp',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -139,27 +139,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 113,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'fault-line',
           },
           {
             level: 142,
-            moveId: 'grapple-throw',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -171,35 +171,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'hollowing-gaze',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 253,
             moveId: 'mountain-breaker',
           },
           {
-            level: 298,
-            moveId: 'forest-fury',
+            level: 275,
+            moveId: 'bracing-stance',
           },
           {
-            level: 322,
+            level: 298,
             moveId: 'ironbark-ram',
           },
           {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'tectonic-crush',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'jagged-ground',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -215,38 +215,38 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'mud-fling',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'sweep-kick',
+          'clod-hurl',
           'quick-step',
-          'fade-out',
+          'sweep-kick',
+          'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
-          'grave-grasp',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'canopy-beam',
           'timber-fall',
-          'echo-burst',
-          'grapple-throw',
-          'guard-breaker',
+          'canopy-beam',
+          'fault-line',
+          'bedrock-pulse',
           'crushing-hug',
+          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
-          'hollowing-gaze',
           'all-in-rush',
           'mountain-breaker',
-          'forest-fury',
-          'ironbark-ram',
-          'grand-clamour',
-          'spectre-crash',
           'bracing-stance',
-          'vanguard-smash',
+          'ironbark-ram',
+          'forest-fury',
+          'tectonic-crush',
           'titan-press',
+          'jagged-ground',
+          'vanguard-smash',
+          'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'yewfrond',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Yewfrond',
         types: ['grass'],
         base: {
-          hp: 118,
-          atk: 67,
-          def: 67,
-          spa: 66,
-          spd: 87,
-          spe: 36,
+          hp: 94,
+          atk: 100,
+          def: 60,
+          spa: 59,
+          spd: 78,
+          spe: 50,
         },
-        anatomy: ['roots', 'legs', 'hands'],
+        anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'yewcurl-family-grit',
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -348,23 +348,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
+            moveId: 'bramble-swipe',
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 67,
-            moveId: 'grave-grasp',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -372,27 +372,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 113,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'fault-line',
           },
           {
             level: 142,
-            moveId: 'grapple-throw',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -404,35 +404,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'hollowing-gaze',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 253,
             moveId: 'mountain-breaker',
           },
           {
-            level: 298,
-            moveId: 'forest-fury',
+            level: 275,
+            moveId: 'bracing-stance',
           },
           {
-            level: 322,
+            level: 298,
             moveId: 'ironbark-ram',
           },
           {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'tectonic-crush',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'jagged-ground',
           },
           {
             level: 430,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -448,38 +448,38 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'mud-fling',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'sweep-kick',
+          'clod-hurl',
           'quick-step',
-          'fade-out',
+          'sweep-kick',
+          'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
-          'grave-grasp',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'canopy-beam',
           'timber-fall',
-          'echo-burst',
-          'grapple-throw',
-          'guard-breaker',
+          'canopy-beam',
+          'fault-line',
+          'bedrock-pulse',
           'crushing-hug',
+          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
-          'hollowing-gaze',
           'all-in-rush',
           'mountain-breaker',
-          'forest-fury',
-          'ironbark-ram',
-          'grand-clamour',
-          'spectre-crash',
           'bracing-stance',
-          'vanguard-smash',
+          'ironbark-ram',
+          'forest-fury',
+          'tectonic-crush',
           'titan-press',
+          'jagged-ground',
+          'vanguard-smash',
+          'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'yewtower',
@@ -498,17 +498,17 @@ export const FAMILY = defineFamily(
         name: 'Yewtower',
         types: ['grass'],
         base: {
-          hp: 145,
-          atk: 82,
-          def: 82,
-          spa: 81,
-          spd: 107,
-          spe: 44,
+          hp: 115,
+          atk: 123,
+          def: 73,
+          spa: 73,
+          spd: 95,
+          spe: 62,
         },
-        anatomy: ['roots', 'legs'],
+        anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'yewcurl-family-grit',
@@ -518,7 +518,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spd',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -581,27 +581,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
+            moveId: 'bramble-swipe',
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
-            moveId: 'inner-force',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'fault-line',
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'wraith-raid',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
+            level: 253,
+            moveId: 'mountain-breaker',
+          },
+          {
             level: 275,
-            moveId: 'hollowing-gaze',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -657,15 +657,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'tectonic-crush',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'titan-press',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'jagged-ground',
           },
           {
             level: 430,
@@ -681,38 +681,38 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'mud-fling',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'sweep-kick',
+          'clod-hurl',
           'quick-step',
-          'fade-out',
+          'sweep-kick',
+          'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'inner-force',
           'timber-fall',
           'canopy-beam',
+          'fault-line',
+          'bedrock-pulse',
           'crushing-hug',
-          'guard-breaker',
-          'wraith-raid',
-          'echo-burst',
+          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
           'all-in-rush',
-          'hollowing-gaze',
+          'mountain-breaker',
+          'bracing-stance',
           'ironbark-ram',
           'forest-fury',
+          'tectonic-crush',
           'titan-press',
-          'spectre-crash',
-          'bracing-stance',
+          'jagged-ground',
           'vanguard-smash',
           'grand-clamour',
         ],
-        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -720,20 +720,29 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'yewcurl',
-        habitats: ['First Wilds giant-tree forest floor', 'damp ravines around the origin tree'],
-        climates: ['forest'],
+        habitats: [
+          'First Wilds giant-tree forest floor (dens under roots)',
+          'damp ravines and fern meadows around the origin tree',
+        ],
+        climates: ['forest', 'plains'],
         underground: false,
       },
       {
         formId: 'yewfrond',
-        habitats: ['First Wilds giant-tree forest floor', 'damp ravines around the origin tree'],
-        climates: ['forest'],
+        habitats: [
+          'First Wilds giant-tree forest floor (dens under roots)',
+          'damp ravines and fern meadows around the origin tree',
+        ],
+        climates: ['forest', 'plains'],
         underground: false,
       },
       {
         formId: 'yewtower',
-        habitats: ['First Wilds giant-tree forest floor', 'damp ravines around the origin tree'],
-        climates: ['forest'],
+        habitats: [
+          'First Wilds giant-tree forest floor (dens under roots)',
+          'damp ravines and fern meadows around the origin tree',
+        ],
+        climates: ['forest', 'plains'],
         underground: false,
       },
     ],
@@ -743,9 +752,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   yewcurl:
-    'A tree-fern sprite of the giant-tree forest: a little fern creature on root feet with a fiddlehead rolled over its top, which unrolls into an arching frond and frond arms, and finally grows into a walking tree-fern with a shaggy trunk and a crown of fronds.',
+    'A moss-backed beaked grazer from before the dinosaurs: a tusked, turtle-beaked burrower that sleeps curled in its den and grows seed-fern tongue leaves from the moss on its back, then a sprawling herd grazer, then a pillar-legged giant carrying a fan of leaves on its shoulders.',
   yewfrond:
-    'Grows tall as its fiddlehead unrolls into an arching frond and its little arms open into fronds.',
+    'A long, low sprawling grazer: elbows and knees bent out, head carried forward, longer tusks, two clumps of tongue leaves along its back.',
   yewtower:
-    'Becomes a tree-fern: a tall shaggy brown trunk of old frond bases on three root feet, a crown of arching fronds and a new fiddlehead curling up from its centre. Yewtowers stand so still among the giant trees that travellers shelter under them, and wake to find they have been walked a mile.',
+    'A giant on straight pillar legs with a high shoulder hump, long tusks, and a tall fan of tongue leaves rising from its shoulders. Yewtowers stand so still among the giant trees that travellers shelter under the leaves on their shoulders, and wake to find they have been walked a mile.',
 };

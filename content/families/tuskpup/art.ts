@@ -109,8 +109,8 @@ const webFoot = (heel: XY, len: number, h: number, dir: 1 | -1 = 1): Prim[] => {
     ...claws(
       'extra',
       [
-        [tip - dir * 2, y - h * 0.62],
-        [tip, y - h * 0.3],
+        [tip - dir * 2, y - Math.max(10, h * 0.62)],
+        [tip, y - Math.max(6.5, h * 0.3)],
       ],
       9,
       dir === 1 ? -10 : 190,
@@ -119,20 +119,25 @@ const webFoot = (heel: XY, len: number, h: number, dir: 1 | -1 = 1): Prim[] => {
   ];
 };
 
-/** A short fore leg with a small clawed hand. */
-const foreLeg = (hip: XY, knee: XY, ankle: XY, t: number, fill: 'base' | 'extra' = 'base'): Prim[] =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t * 0.85,
-    shin: t * 0.7,
-    fill,
-    foot: 'paw',
-    toes: 3,
-    footLen: t * 2,
-    claws: 'extra',
-  });
+/** A short fore leg with a small paw and two dark claws curling forward over the ground. */
+const foreLeg = (hip: XY, knee: XY, ankle: XY, t: number, fill: 'base' | 'extra' = 'base'): Prim[] => {
+  const fl = t * 2;
+  const front = ankle[0] + fl * 0.72;
+  const h = Math.max(11, t * 0.7 * 1.25);
+  return [
+    ...limb({ hip, knee, ankle, thigh: t * 0.85, shin: t * 0.7, fill, foot: 'paw', toes: 3, footLen: fl }),
+    ...claws(
+      'extra',
+      [
+        [front - 3, -h * 0.75],
+        [front - fl * 0.22, -h * 0.7],
+      ],
+      Math.max(10, t * 0.7),
+      -6,
+      0.25,
+    ),
+  ];
+};
 
 /** A hind haunch and shin ending in a webbed foot. */
 const hindLeg = (hip: XY, knee: XY, ankle: XY, t: number, foot: number, dir: 1 | -1 = 1): Prim[] => [
@@ -334,7 +339,7 @@ const tuskfloe = form({
   palette: floe,
   surface: 'glossy',
   pieces: [
-    pc('tail', 'tail1', 1, ...paddle([-92, -112], 46, 15, -76)),
+    pc('tail', 'tail1', 1, ...paddle([-92, -120], 46, 14, -78)),
     pc('legsF', 'legFF', 1, ...foreLeg([36, -30], [48, -18], [56, -12], 13)),
     pc(
       'ice',
@@ -376,7 +381,7 @@ const tuskfloe = form({
   mouth: [110, -54],
   center: [-20, -46],
   motion: motion('breathe', 'lunge', 0.35, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'claws', 'fins'],
+  anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'long frosted incisor tusks on a low, sleek blue-white beaver with ice shards and a raised paddle tail',
 });
 

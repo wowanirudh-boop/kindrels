@@ -23,7 +23,8 @@ export const brief: FamilyBrief = {
     'Iron Capital quarry edges',
   ],
   plan: 'theropod',
-  motion: 'bobs and darts like a running bird; Eonterran breathes heavily and stomps',
+  motion:
+    'Eonfern bobs where it squats; Eonsprint darts like a running bird; Eonterran breathes heavily and stomps',
   typeLogic:
     'Grass: its feathers are fern fronds and its crest is a fiddlehead. Terra: it wallows in fossil-cliff mud that sets into flat mudstone plates on its back. The astra branch grows on starlit First Wilds plains: the fiddlehead unrolls into a comet streak with pale star dots, and its fronds turn into plain feathers (normal).',
   palette: { base: '#3F8A6A', second: '#C99A58', accent: '#A8D45A', extra: '#F2E6C8' },
@@ -48,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'terra'],
-      change: 'base: a big-headed chick with a short frond tail, two mudstone plates and a coiled fiddlehead',
+      change:
+        'base: a big-headed hatchling squatting upright on folded legs, its pear-shaped body tall, its short frond tail resting on the ground; two mudstone plates and a coiled fiddlehead',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -59,7 +61,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'terra'],
-      change: 'a lean sprinter in mid-stride with a long neck, a long frond tail and three plates',
+      change:
+        'a level sprinter in full stride: body and stiff frond tail make one horizontal line, the near leg reaches forward while the far leg pushes off, the neck thrusts the head forward and the frond arms sweep back; three plates',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -71,7 +74,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'terra'],
       change:
-        'a massive stomper: barrel body, thick columnar legs, a long heavy-jawed head, a thick dragging tail and four large plates; adds a ruff of fern fronds round the neck',
+        'a front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

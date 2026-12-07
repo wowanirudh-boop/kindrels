@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['the fossil cliffs', 'red-rock desert updrafts'],
   plan: 'chiropter',
-  motion: 'Veerpip bobs as it walks on its folded wings; Veercrag hangs on updrafts; Veerspire banks and glides; all swoop to attack',
+  motion:
+    'Veerpip bobs as it walks on its folded wings; Veercrag hangs on updrafts; Veerspire banks and glides; all swoop to attack',
   typeLogic:
     'Rock: the crest grows in slate strata like the cliffs it nests on. Air: membrane wings on a long finger ride cliff updrafts.',
   palette: { base: '#C8764E', second: '#F1D6BC', accent: '#5F6F86', extra: '#FFF3DE' },

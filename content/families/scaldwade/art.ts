@@ -47,7 +47,6 @@ function plumeTip(pts: [number, number, number][], flen: number, fw = 8) {
   return [sub(pa('base', tube(pts)), 0.45), flame(x, y, ang, flen, fw)];
 }
 
-
 /**
  * A heron leg: a short feathered coral thigh, a bare pale shin to the backward-bending ankle,
  * a long tarsus and long toes. `toe` is the toe direction in degrees (0 = flat forward on the
@@ -57,10 +56,7 @@ function stilt(hip: XY, ankle: XY, foot: XY, r: number, toe = 0) {
   const [fx, fy] = foot;
   const k: XY = [R(hip[0] + (ankle[0] - hip[0]) * 0.35), R(hip[1] + (ankle[1] - hip[1]) * 0.35)];
   const a = (toe * Math.PI) / 180;
-  const T = (len: number, da = 0): XY => [
-    R(fx + Math.cos(a + da) * len),
-    R(fy + Math.sin(a + da) * len),
-  ];
+  const T = (len: number, da = 0): XY => [R(fx + Math.cos(a + da) * len), R(fy + Math.sin(a + da) * len)];
   const front = T(34);
   const mid = T(26, toe ? 0.25 : 0.04);
   const hind = T(-20);

@@ -15,7 +15,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['the geothermal field’s hot-spring terraces', 'warm outflow channels of the foundry canals'],
   plan: 'wader',
-  motion: 'Scaldwade dozes and bobs on one leg; Scaldcrest wades with a slow bob; both strike with the bill like a thrown spear',
+  motion:
+    'Scaldwade dozes and bobs on one leg; Scaldcrest wades with a slow bob; both strike with the bill like a thrown spear',
   typeLogic:
     'Fire: it lives in scalding water and its plumes burn at the tips. The flame tips are teardrop points in gold, on a coral body.',
   palette: { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A', extra: '#3A2C30' },

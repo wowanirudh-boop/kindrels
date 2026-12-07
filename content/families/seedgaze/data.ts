@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/seedgaze/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Seedgaze',
         types: ['grass', 'psychic'],
         base: {
-          hp: 73,
-          atk: 56,
-          def: 60,
-          spa: 69,
-          spd: 69,
-          spe: 35,
+          hp: 57,
+          atk: 62,
+          def: 56,
+          spa: 63,
+          spd: 63,
+          spe: 61,
         },
-        anatomy: ['roots', 'hands'],
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'mindweaver', 'marathoner'],
+        talentPaths: ['wildgrowth', 'mindweaver', 'arcanist'],
         talentExtras: [
           {
             id: 'seedgaze-family-grit',
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gravity-tug',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'kinetic-shove',
+            moveId: 'bramble-swipe',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'nebula-ray',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -175,11 +175,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'pulsar-burst',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -191,62 +191,75 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'wildwood-rite',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
-            moveId: 'nova-collapse',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'mind-tempest',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'buffeting-wind',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'breeze-cut',
+          'mud-fling',
           'dim-thoughts',
           'leaf-dart',
           'sap-sip',
           'quick-step',
-          'gravity-tug',
+          'dust-spiral',
           'thought-lance',
           'calm-focus',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'drowsy-pollen',
-          'kinetic-shove',
+          'bramble-swipe',
           'echo-burst',
           'canopy-beam',
-          'nebula-ray',
+          'bedrock-pulse',
           'mindfield-weave',
           'mind-spike',
-          'bolide-crash',
+          'ambush-maul',
           'clear-mind',
           'bracing-stance',
           'verdant-siphon',
-          'pulsar-burst',
-          'telekinetic-slam',
+          'eclipse-rend',
+          'wildwood-rite',
           'grand-clamour',
           'forest-fury',
-          'ironbark-ram',
-          'jetstream-burst',
-          'wildwood-rite',
-          'nova-collapse',
+          'core-eruption',
           'mind-tempest',
+          'ironbark-ram',
+          'midnight-requiem',
+          'neural-tide',
         ],
-        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'interrupt', 'powder', 'terrain'],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [
           {
             to: 'swivelgaze',
@@ -265,17 +278,17 @@ export const FAMILY = defineFamily(
         name: 'Swivelgaze',
         types: ['grass', 'psychic'],
         base: {
-          hp: 105,
-          atk: 81,
-          def: 87,
-          spa: 99,
-          spd: 99,
-          spe: 51,
+          hp: 82,
+          atk: 90,
+          def: 80,
+          spa: 91,
+          spd: 91,
+          spe: 88,
         },
-        anatomy: ['roots', 'hands'],
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'mindweaver', 'marathoner'],
+        talentPaths: ['wildgrowth', 'mindweaver', 'arcanist'],
         talentExtras: [
           {
             id: 'seedgaze-family-grit',
@@ -312,7 +325,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +337,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -344,7 +357,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gravity-tug',
+            moveId: 'dust-spiral',
           },
           {
             level: 42,
@@ -360,7 +373,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -368,7 +381,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'kinetic-shove',
+            moveId: 'bramble-swipe',
           },
           {
             level: 100,
@@ -380,7 +393,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'nebula-ray',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -392,7 +405,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -408,11 +421,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'pulsar-burst',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -424,62 +437,75 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'wildwood-rite',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
-            moveId: 'nova-collapse',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'mind-tempest',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'buffeting-wind',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'breeze-cut',
+          'mud-fling',
           'dim-thoughts',
           'leaf-dart',
           'sap-sip',
           'quick-step',
-          'gravity-tug',
+          'dust-spiral',
           'thought-lance',
           'calm-focus',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'drowsy-pollen',
-          'kinetic-shove',
+          'bramble-swipe',
           'echo-burst',
           'canopy-beam',
-          'nebula-ray',
+          'bedrock-pulse',
           'mindfield-weave',
           'mind-spike',
-          'bolide-crash',
+          'ambush-maul',
           'clear-mind',
           'bracing-stance',
           'verdant-siphon',
-          'pulsar-burst',
-          'telekinetic-slam',
+          'eclipse-rend',
+          'wildwood-rite',
           'grand-clamour',
           'forest-fury',
-          'ironbark-ram',
-          'jetstream-burst',
-          'wildwood-rite',
-          'nova-collapse',
+          'core-eruption',
           'mind-tempest',
+          'ironbark-ram',
+          'midnight-requiem',
+          'neural-tide',
         ],
-        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'heal', 'interrupt', 'powder', 'terrain'],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -504,7 +530,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   seedgaze:
-    'A sunflower of the farm plains that turns to watch you: a leafy bud-headed plant creature framed by a sunflower frill whose seed disc spirals hypnotically.',
+    'A sunflower owl of the farm plains: a gold-breasted owl in leaf-green plumage whose facial disc is a plum sunflower seed disc ringed by gold petal feathers; it swivels its head to hold your gaze.',
   swivelgaze:
-    'A tall twisted stalk that swivels the head round. In a Seedgaze field every bloom faces the traveller, not the sun.',
+    'A tall upright eagle-owl that mantles: both wings spread wide in leaf-feather fans, two tall leaf ear tufts, a longer tail and a bigger double petal ruff. In a Seedgaze field every bloom faces the traveller, and one of them blinks.',
 };

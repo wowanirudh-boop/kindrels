@@ -294,7 +294,7 @@ const eonsprint = form({
   motion: motion('bob', 'lunge', 0.5, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a fiddlehead fern crest on a level sprinter in full stride; three mudstone plates on the back',
-  k: 0.8,
+  k: 0.77,
   dx: -4,
 });
 
@@ -342,7 +342,7 @@ const eonterran = form({
     pc('neck', 'body', 5, ca('base', 54, -126, 100, -104, 38, 30)),
     px('mane', 'head', 6, { role: 'feature' }, ...frond('accent', [86, -118], 195, 268, 5, 54, 24)),
     pc('arm', 'armN', 7, ca('base', 84, -84, 100, -62, 13, 11), sub(el('extra', 104, -56, 11, 10), 0.4)),
-    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([124, -126], [112, -168], 22, 9)),
+    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([124, -126], [112, -168], 22, 11)),
     pc('head', 'head', 9, sub(ca('base', 106, -72, 170, -74, 16, 11), 0.5), ...skull(120, -98, 1.45)),
   ],
   eyes: {

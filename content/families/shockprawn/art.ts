@@ -1,16 +1,16 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { form, lf, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { form, lf, lw, motion, type PieceOpts, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'shockprawn';
 /** Fighting-red scales, electric-cyan fins, yellow zigzag fin rims, a dark plum gill beard. */
 const palette = { base: '#B8323F', second: '#3FC4E0', accent: '#FFE14A', extra: '#3A1830' };
 const scales = { surface: 'glossy' } as const;
-const fin = {
+const fin: PieceOpts = {
   marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.08, seed: 9, area: [0.05, 0.05, 0.95, 0.95] },
-} as const;
-const smallFin = {
+};
+const smallFin: PieceOpts = {
   marking: { kind: 'dapples', fill: 'second', n: 3, size: 0.16, seed: 4, area: [0.1, 0.1, 0.9, 0.9] },
-} as const;
+};
 
 const r = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
@@ -120,7 +120,7 @@ const shockprawn = form({
       { ...fin, role: 'feature' },
       ...fan([-62, -70], 64, 142, 218, 4),
       ...rays([-62, -70], 146, 214, 5, 14, 50),
-      zigArc([-62, -70], 60, 150, 210, 5, 14, 12),
+      zigArc([-62, -70], 60, 150, 210, 5, 12, 15),
     ),
     px('anal', 'tail1', 1.5, smallFin, ...fan([-6, -48], 40, 96, 152, 3)),
     px('dorsal', 'crest', 2, smallFin, ...fan([-18, -102], 42, 196, 252, 3)),
@@ -156,9 +156,9 @@ const shockprawn = form({
       { role: 'hook' },
       pa(
         'extra',
-        'M66 -106C48 -106 38 -92 38 -76C38 -60 44 -46 60 -36C68 -36 74 -40 78 -46C68 -54 62 -64 62 -76C62 -88 66 -98 74 -102Z',
+        'M68 -114C46 -112 34 -94 34 -76C34 -56 42 -36 58 -22C68 -22 76 -30 80 -40C68 -50 62 -62 62 -76C62 -90 68 -100 76 -106Z',
       ),
-      zigArc([64, -74], 28, 112, 238, 6, 9, 12),
+      zigArc([64, -72], 32, 108, 242, 6, 9, 14),
     ),
   ],
   eyes: {
@@ -199,7 +199,7 @@ const shockveil = form({
       { ...fin, role: 'feature' },
       ...fan([-50, -100], 96, 106, 254, 7),
       ...rays([-50, -100], 110, 250, 9, 20, 80),
-      zigArc([-50, -100], 92, 112, 248, 9, 16, 12),
+      zigArc([-50, -100], 92, 112, 248, 9, 14, 15),
     ),
     px('anal', 'tail1', 1.5, smallFin, ...fan([10, -64], 70, 92, 140, 4)),
     px('dorsal', 'crest', 2, smallFin, ...fan([14, -126], 70, 216, 268, 4)),
