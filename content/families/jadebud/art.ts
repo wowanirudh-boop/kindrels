@@ -52,8 +52,8 @@ const cArm = (a: XY, b: XY, c: XY, t: number): Prim[] => [
 /** A closed bud with two dark sepals. */
 const bud = (x: number, y: number, h: number): Prim[] => [
   lf('accent', x, y, x + 3, y - h, h * 0.55, 3),
-  sub(lf('second', x, y + 2, x - h * 0.45, y - h * 0.5, h * 0.32, -3), 0.45),
-  sub(lf('second', x, y + 2, x + h * 0.5, y - h * 0.45, h * 0.32, 3), 0.45),
+  sub(lf('second', x, y + 2, x - h * 0.45, y - h * 0.5, h * 0.38, -3), 0.45),
+  sub(lf('second', x, y + 2, x + h * 0.5, y - h * 0.45, h * 0.38, 3), 0.45),
 ];
 
 const jadebud = form({
@@ -167,7 +167,7 @@ const jadebloom = form({
   head: [6, -196],
   mouth: [48, -170],
   center: [0, -120],
-  k: 0.84,
+  k: 0.83,
   dx: 8,
   dy: -4,
   motion: mo,
