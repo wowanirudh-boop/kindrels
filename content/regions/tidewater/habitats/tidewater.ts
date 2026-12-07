@@ -199,7 +199,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
   // --- Arid: Leeward Dunes (route 8) ---
   hab('leeward-dunes', 'arid', 'dune belt', 'walk', [
     slot('hailcub', 20, L.dunes), // rock/astra
-    slot('holsnout', 20, L.dunes), // astra/terra
+    slot('jotquoll', 20, L.dunes), // astra/terra
     slot('hauntmite', 20, L.dunes, { periods: ['evening', 'night'] }), // ghost/light: night dunes
     slot('revclick', 15, L.dunes), // electric/bug: dune grass
     slot('cogwhorl', 10, L.dunes, { rarity: 'uncommon' }), // metal/psychic: fossil shells
@@ -213,7 +213,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('chillcurl', 25, L.headwater), // bug/ice
     slot('cragpup', 20, L.headwater), // rock
     slot('loamsnout', 15, L.headwater), // terra
-    slot('jutpup', 15, L.headwater), // ice/terra
+    slot('jamkit', 15, L.headwater), // ice/terra
     slot('lockantler', 5, L.headwater, { rarity: 'rare' }), // metal, single stage
   ]),
   hab('headwater-meltwater', 'cold', 'meltwater tarn', 'water', [

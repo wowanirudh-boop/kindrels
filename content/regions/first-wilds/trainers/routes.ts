@@ -350,7 +350,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 400,
     cls: 'tactician',
     ai: 'counterSpecialist',
-    team: ['ulubell', 'holsnout', 'hailcub'],
+    team: ['ulubell', 'jotquoll', 'hailcub'],
     intro: 'I hear a move before it is made. Usually.',
     defeat: 'Not this time.',
     at: ['cavern-hollows', 29, 15, 'left'],

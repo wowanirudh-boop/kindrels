@@ -187,8 +187,8 @@ const jotquoll = form({
 });
 
 /** Stage 2: a long, low stalk, head down and forward, one forepaw lifted, the tail arched high. */
-const jotprowl = form({
-  id: 'jotprowl',
+const jotstalk = form({
+  id: 'jotstalk',
   family,
   plan: 'quadruped',
   cls: 'm',
@@ -311,5 +311,5 @@ const jothowler = form({
 
 export default {
   provenance: provenance('content/families/jotquoll/brief.ts', 'P06', 2),
-  arts: [jotquoll, jotprowl, jothowler],
+  arts: [jotquoll, jotstalk, jothowler],
 } satisfies FormArtModule;

@@ -382,7 +382,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
     'impkin impolith impugil imprime impulsite impshade impyre newtflick newtshade newtwraith ' +
       'onyxcoil onyxwhorl onyxspire hailcub hailbrute hailcrater heedkit heedmeer heedwatch cirrip ' +
       'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
-      'loamhulk jotquoll jotprowl jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
+      'loamhulk jotquoll jotstalk jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
       'logcub logsmolder logblaze nubhowl nubbellow nubthunder oastchick oastrunner oastcrown nimbdip ' +
       'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadespine ' +
       'jadebloom langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +

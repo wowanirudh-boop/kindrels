@@ -102,7 +102,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('nivisnout', 3, L.depotRow, 'rare'),
   ]),
   habitat('frostline-drift', 'cold', 'high snow drifts', 'walk', false, [
-    slot('jutpup', 25, L.frostline),
+    slot('jamkit', 25, L.frostline),
     slot('twillow', 20, L.frostline),
     slot('lithgaze', 20, L.frostline),
     slot('nettlepuff', 10, L.frostline),
@@ -116,7 +116,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('ebbpinch', 35, L.frostline),
     slot('tuskpup', 30, L.frostline),
     slot('lashrill', 25, L.frostline, 'uncommon'),
-    slot('jutpup', 10, L.frostline),
+    slot('jamkit', 10, L.frostline),
   ]),
   // Plains: the farmland, and the city's underground (the briefs' city Kindrels are plains).
   habitat('harvest-meadow', 'plains', 'farm meadows', 'walk', false, [
@@ -148,7 +148,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   habitat('quarry-scrub', 'arid', 'quarry scrub', 'walk', false, [
     slot('rubbun', 30, L.quarryTrack),
     slot('tuffcub', 25, L.quarryTrack),
-    slot('holsnout', 20, L.quarryTrack),
+    slot('jotquoll', 20, L.quarryTrack),
     slot('jetwisp', 15, L.quarryTrack),
     slot('jaspling', 8, L.quarryTrack, 'uncommon', { periods: NIGHT }),
     slot('conduray', 3, L.quarryTrack, 'very-rare', { weather: ['storm', 'sandstorm'] }),
@@ -167,7 +167,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('tinsbill', 20, L.tideway),
     slot('cowlspin', 15, L.tideway),
     slot('nookfern', 15, L.tideway),
-    slot('jutpup', 15, L.tideway),
+    slot('jamkit', 15, L.tideway),
     slot('lampip', 15, L.tideway),
     slot('lithgaze', 10, L.tideway),
     slot('nettlepuff', 10, L.tideway),
@@ -201,14 +201,14 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   // Underground.
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
     slot('tuffcub', 25, L.mines),
-    slot('holsnout', 25, L.mines),
+    slot('jotquoll', 25, L.mines),
     slot('rubbun', 15, L.mines),
     slot('speckshell', 15, L.mines),
     slot('jaspling', 10, L.mines),
     slot('conduray', 3, L.mines, 'rare'),
   ]),
   habitat('mines-dig', 'arid', 'mine dig chamber', 'dig', true, [
-    slot('holsnout', 30, L.mines),
+    slot('jotquoll', 30, L.mines),
     slot('rubbun', 25, L.mines),
     slot('tuffcub', 20, L.mines),
     slot('speckshell', 10, L.mines),
@@ -221,7 +221,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('tenebrit', 15, L.metro),
     slot('scrapmutt', 15, L.metro),
     slot('sablespin', 10, L.metro),
-    slot('holsnout', 10, L.metro),
+    slot('jotquoll', 10, L.metro),
     slot('turrivet', 3, L.metro, 'very-rare'),
   ]),
   habitat('metro-dig', 'hot', 'metro dig chamber', 'dig', true, [
@@ -243,7 +243,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   habitat('bunker-dig', 'cold', 'bunker vault', 'dig', true, [
     slot('tuskpup', 35, L.bunker),
     slot('lithgaze', 30, L.bunker),
-    slot('jutpup', 20, L.bunker),
+    slot('jamkit', 20, L.bunker),
     slot('nivisnout', 8, L.bunker, 'rare'),
     slot('asterfist', 3, L.bunker, 'very-rare'),
   ]),

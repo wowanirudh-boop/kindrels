@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('quilscut'),
+  familyId: familyId('kipscut'),
   version: 2,
   concept:
     'A fjord king crab that wrestles: a spiny juvenile that scuttles low in the kelp grows tall on long kneed legs and finally rears upright to slam rivals with a huge crusher claw.',
@@ -29,11 +29,11 @@ export const brief: FamilyBrief = {
     'three pairs of long kneed walking legs, navy on the far side',
     'a larger near crusher claw with orange finger tips and knuckle spines',
   ],
-  eyes: 'bead on Quilscut, keen on Quilgrip and Quilclinch; on short stalks over the front rim',
+  eyes: 'bead on Kipscut, keen on Kipgrip and Kipclinch; on short stalks over the front rim',
   stages: [
     {
-      formId: formId('quilscut'),
-      name: 'Quilscut',
+      formId: formId('kipscut'),
+      name: 'Kipscut',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -42,10 +42,10 @@ export const brief: FamilyBrief = {
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
-      formId: formId('quilgrip'),
-      name: 'Quilgrip',
+      formId: formId('kipgrip'),
+      name: 'Kipgrip',
       stage: 2,
-      from: formId('quilscut'),
+      from: formId('kipscut'),
       cls: 'm',
       scale: 1,
       types: ['water', 'fighting'],
@@ -54,10 +54,10 @@ export const brief: FamilyBrief = {
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
-      formId: formId('quilclinch'),
-      name: 'Quilclinch',
+      formId: formId('kipclinch'),
+      name: 'Kipclinch',
       stage: 3,
-      from: formId('quilgrip'),
+      from: formId('kipgrip'),
       cls: 'l',
       scale: 1,
       types: ['water', 'fighting'],
@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
     'Roster: many crustacean-plan crabs (Dockpinch, Glintnip, Pebclaw and others) carry one oversized crusher on a smooth carapace; this one is the spiny king crab on long kneed legs, and its stages change stance (crouch, stilt, rear).',
     'Archetypes avoided: a red river crab with one giant hammer claw (blue-green, small claws early, spines everywhere); a mantis-shrimp boxer; a pistol shrimp.',
   ],
-  nameNotes: 'Quill (its spines) + scuttle / grip / clinch (a wrestling hold). Shared root: Quil-.',
+  nameNotes: 'Kip (a nap of bristles; its spines) + scuttle / grip / clinch (a wrestling hold). Shared root: Kip-. Quil- was dropped: it shares a first syllable with Quillumen in the Fjord.',
   alternates: ['Quilhold', 'Quilgrapple'],
   lore: 'Fjord fishers say two Quilclinches locked claw to claw can wrestle on the sea floor from one tide to the next.',
 };

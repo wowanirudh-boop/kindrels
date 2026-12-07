@@ -1,9 +1,9 @@
-// Catalog slot: sh-2-43; forms: husknip=sh-2-43-a, huskstilt=sh-2-43-b
+// Catalog slot: sh-2-43; forms: jinxnip=sh-2-43-a, jinxstilt=sh-2-43-b
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('husknip'),
+  familyId: familyId('jinxnip'),
   version: 2,
   concept:
     'A pale ghost crab of the moonlit tomb beaches: a square bone-white shell on tiptoe legs, tall black eye stalks, and cyan wisps that trail from its shell when it runs; the adult stalks on stilt legs with horned eyes and a veil of wisps.',
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'round, two, on top of tall eye stalks; cyan iris',
   stages: [
     {
-      formId: formId('husknip'),
-      name: 'Husknip',
+      formId: formId('jinxnip'),
+      name: 'Jinxnip',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -43,10 +43,10 @@ export const brief: FamilyBrief = {
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
-      formId: formId('huskstilt'),
-      name: 'Huskstilt',
+      formId: formId('jinxstilt'),
+      name: 'Jinxstilt',
       stage: 2,
-      from: formId('husknip'),
+      from: formId('jinxnip'),
       cls: 'm',
       scale: 1,
       types: ['ghost'],
@@ -57,10 +57,10 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Not an object with a face: a crab with jointed legs, claws and eye stalks; no face on the shell.',
-    'Nearest roster forms: the crustacean-plan crabs (Glintnip, Pebclaw, Halnip). Husknip is the only pale ghost crab: tall eye stalks, a square shell, wisps instead of a crest.',
+    'Nearest roster forms: the crustacean-plan crabs (Glintnip, Pebclaw, Halnip). Jinxnip is the only pale ghost crab: tall eye stalks, a square shell, wisps instead of a crest.',
     'Archetypes avoided: a sheet ghost, a hermit crab in a skull.',
   ],
-  nameNotes: 'Husk (a pale shed shell) + nip; husk + stilt (its stilt legs).',
+  nameNotes: 'Jinx (a haunting; the ghost type) + nip; jinx + stilt (its stilt legs). Shared root: Jinx-.',
   alternates: ['Wispcrab', 'Palestalk'],
-  lore: 'Beachcombers who follow a Huskstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
+  lore: 'Beachcombers who follow a Jinxstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
 };

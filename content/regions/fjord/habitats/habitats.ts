@@ -123,7 +123,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'dive',
     slots: [
-      slot('krilljab', 35, L.kelpDive), // water/fighting
+      slot('kipscut', 35, L.kelpDive), // water/fighting
       slot('kerafrill', 30, L.kelpDive), // poison
       slot('clackpip', 15, L.kelpDive, uncommon), // metal/astra: reefs
       slot('kvalfin', 6, L.kelpDive, rare), // dragon/water
@@ -182,7 +182,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'water',
     slots: [
-      slot('krilljab', 40, L.seaCaves), // water/fighting
+      slot('kipscut', 40, L.seaCaves), // water/fighting
       slot('nacrab', 30, L.seaCaves), // water/rock
       slot('kirkskate', 8, L.seaCaves, rare), // ghost
     ],
@@ -258,7 +258,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('holsnout', 45, L.mine), // astra/terra: burrows
+      slot('jotquoll', 45, L.mine), // astra/terra: burrows
       slot('zincoil', 20, L.mine, uncommon), // bug/metal
       slot('asterfist', 8, L.mine, rare), // fighting/astra
     ],
@@ -279,7 +279,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('charlug', 15, L.pine, uncommon), // normal/fire: charcoal clearings
       slot('zirbud', 15, L.pine, uncommon), // ice/grass: pine slopes
       slot('lyngdrone', 12, L.pine, uncommon), // bug
-      slot('hobcap', 12, L.pine, { ...uncommon, ...NIGHT }), // ghost: dead-wood hollows
+      slot('jinxnip', 12, L.pine, { ...uncommon, ...NIGHT }), // ghost: dead-wood hollows
       slot('riftspin', 6, L.pine, rare), // electric/rock
       slot('lockantler', 5, L.pine, rare), // metal: birch forests
     ],
@@ -311,7 +311,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('kryokit', 30, L.glacier), // ice: the ice field
       slot('quarrox', 25, L.glacier), // ice/terra
       slot('cragpup', 25, L.glacier), // rock: skerries and scree
-      slot('jutpup', 15, L.glacier, uncommon), // ice/terra: ice shelves
+      slot('jamkit', 15, L.glacier, uncommon), // ice/terra: ice shelves
       slot('crysflit', 15, L.glacier, uncommon), // electric/ice
       slot('twillow', 15, L.glacier, uncommon), // air: ice ledges
       slot('tizzfly', 12, L.glacier, uncommon), // air/bug: marsh edges
@@ -361,7 +361,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('kuprapede', 30, L.ventSlope), // terra: spoil heaps
       slot('twigjab', 25, L.ventSlope), // bug/fighting
-      slot('kizzcap', 20, L.ventSlope, uncommon), // grass/electric
+      slot('kizzgrub', 20, L.ventSlope, uncommon), // grass/electric
       slot('lyngdrone', 15, L.ventSlope, uncommon), // bug
       slot('kolskink', 15, L.ventSlope, uncommon), // terra
     ],
@@ -392,7 +392,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('hoopcoil', 20, L.basalt), // bug: dune hollows
       slot('jagscale', 15, L.basalt, uncommon), // metal/rock: outcrops
       slot('cogwhorl', 12, L.basalt, uncommon), // metal/psychic: fossil shells
-      slot('holsnout', 12, L.basalt, uncommon), // astra/terra: soft sand
+      slot('jotquoll', 12, L.basalt, uncommon), // astra/terra: soft sand
     ],
   },
   {

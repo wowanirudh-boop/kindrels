@@ -2,7 +2,7 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, el, form, jointLeg, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 type XY = [number, number];
-const family = 'quilscut';
+const family = 'kipscut';
 /** Blue-green shell, a cream underside, orange-red spines and claw fingers, navy in the shadows. */
 const palette = { base: '#2E9E8C', second: '#F2D7B0', accent: '#EE5A36', extra: '#2B4A73' };
 const r = (v: number) => Math.round(v);
@@ -98,8 +98,8 @@ const stalks = (a: XY, b: XY, h: number): Prim[] => [
   lw(`M${b[0] + 6} ${b[1] - 4}Q${b[0] + 24} ${b[1] - 20} ${b[0] + 34} ${b[1] - 10}`, 0.8),
 ];
 
-const quilscut = form({
-  id: 'quilscut',
+const kipscut = form({
+  id: 'kipscut',
   family,
   plan: 'crustacean',
   cls: 'xs',
@@ -192,8 +192,8 @@ const quilscut = form({
   hook: 'a spiny blue-green king-crab shield bristling with orange spines, held low on short legs with two small fists up',
 });
 
-const quilgrip = form({
-  id: 'quilgrip',
+const kipgrip = form({
+  id: 'kipgrip',
   family,
   plan: 'crustacean',
   cls: 'm',
@@ -293,8 +293,8 @@ const quilgrip = form({
   hook: 'a spiny king crab stalking high on long kneed legs, a heavy orange-tipped crusher claw thrust forward in a grappler guard',
 });
 
-const quilclinch = form({
-  id: 'quilclinch',
+const kipclinch = form({
+  id: 'kipclinch',
   family,
   plan: 'crustacean',
   cls: 'l',
@@ -386,6 +386,6 @@ const quilclinch = form({
 });
 
 export default {
-  provenance: provenance('content/families/quilscut/brief.ts', 'P07', 1),
-  arts: [quilscut, quilgrip, quilclinch],
+  provenance: provenance('content/families/kipscut/brief.ts', 'P07', 1),
+  arts: [kipscut, kipgrip, kipclinch],
 } satisfies FormArtModule;

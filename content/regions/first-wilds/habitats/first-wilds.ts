@@ -183,7 +183,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('fossil-dig', 'arid', 'fossil beds', 'dig', false, L.fossil, [
     ['wardnub', 35],
     ['onyxcoil', 30],
-    ['holsnout', 15, 'uncommon'],
+    ['jotquoll', 15, 'uncommon'],
     ['zenibound', 4, 'very-rare'],
   ]),
   // Tidal estuary (coast).
@@ -239,7 +239,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['leadwart', 15, 'uncommon'],
   ]),
   habitat('hollow-dig', 'arid', 'hollow dig chamber', 'dig', true, L.hollows, [
-    ['holsnout', 35],
+    ['jotquoll', 35],
     ['wallowmud', 25],
     ['hailcub', 20, 'uncommon'],
     ['ammorbit', 4, 'very-rare'],

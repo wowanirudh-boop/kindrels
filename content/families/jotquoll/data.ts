@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'jotquoll',
       root: 'jotquoll',
-      forms: ['jotquoll', 'jotprowl', 'jothowler'],
+      forms: ['jotquoll', 'jotstalk', 'jothowler'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
-            to: 'jotprowl',
+            to: 'jotstalk',
             ep: 100,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'jotprowl',
+        id: 'jotstalk',
         index: 499,
         familyId: 'jotquoll',
         stage: 2,
         final: false,
-        name: 'Jotprowl',
+        name: 'Jotstalk',
         types: ['astra', 'terra'],
         base: {
           hp: 62,
@@ -725,7 +725,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'jotprowl',
+        formId: 'jotstalk',
         habitats: ['rock crevices under meteor fields', 'dens below the observatory', 'night dunes'],
         climates: ['arid', 'plains'],
         underground: false,
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jotquoll:
     'A spotted quoll of the night dunes whose dark violet coat is jotted with pale spots in the shapes of constellations; it dens in rock crevices and grows ochre stone plates along its shoulders.',
-  jotprowl:
+  jotstalk:
     'Down on all fours in a long, low stalk: head low and forward, one forepaw lifted mid-step, the tail arched high over its back like a question mark.',
   jothowler:
     'Stands tall on straight forelegs with a high, hunched chest, a row of angular ochre stone plates along its shoulders, and its head thrown back to howl at the sky. Star-watchers say no two Jothowlers wear the same constellation, and that each howls only at its own.',

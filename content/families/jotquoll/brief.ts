@@ -1,4 +1,4 @@
-// Catalog slot: sh-3-12; forms: jotquoll=sh-3-12-a, jotprowl=sh-3-12-b, jothowler=sh-3-12-c
+// Catalog slot: sh-3-12; forms: jotquoll=sh-3-12-a, jotstalk=sh-3-12-b, jothowler=sh-3-12-c
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -61,8 +61,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('jotprowl'),
-      name: 'Jotprowl',
+      formId: formId('jotstalk'),
+      name: 'Jotstalk',
       stage: 2,
       from: formId('jotquoll'),
       cls: 'm',
@@ -76,7 +76,7 @@ export const brief: FamilyBrief = {
       formId: formId('jothowler'),
       name: 'Jothowler',
       stage: 3,
-      from: formId('jotprowl'),
+      from: formId('jotstalk'),
       cls: 'l',
       scale: 1,
       types: ['astra', 'terra'],
@@ -90,7 +90,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a fox with a star on its forehead; a wolf howling at the moon with a crescent mark. The spots are scattered, not a single emblem, and the plates are on the shoulders, not a mane.',
     'Not a mole, armadillo, pangolin or pika: the kept star-nosed mole is Chasmole.',
   ],
-  nameNotes: 'Jot (a dot; the star spots) + quoll; jot + prowl; jot + howler. Shared morpheme: "jot-".',
+  nameNotes: 'Jot (a dot; the star spots) + quoll; jot + stalk; jot + howler. Shared morpheme: "jot-".',
   alternates: ['Jotstalker', 'Hushquoll'],
   lore: 'Star-watchers say no two Jothowlers wear the same constellation, and that each howls only at its own.',
 };

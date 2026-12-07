@@ -1,7 +1,7 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
-const family = 'husknip';
+const family = 'jinxnip';
 /** Bone-pale lilac shell, dusk-violet joints and underside, spectral cyan wisps, ink-dark eyes. */
 const palette = { base: '#DCD8EC', second: '#6E6488', accent: '#8FE8DA', extra: '#F6F4FB' };
 type XY = [number, number];
@@ -159,8 +159,8 @@ function crab(c: Crab) {
   });
 }
 
-const husknip = crab({
-  id: 'husknip',
+const jinxnip = crab({
+  id: 'jinxnip',
   cls: 'xs',
   cy: -54,
   rx: 56,
@@ -191,8 +191,8 @@ const husknip = crab({
   attack: 'strike',
 });
 
-const huskstilt = crab({
-  id: 'huskstilt',
+const jinxstilt = crab({
+  id: 'jinxstilt',
   cls: 'm',
   cy: -136,
   rx: 72,
@@ -226,6 +226,6 @@ const huskstilt = crab({
 });
 
 export default {
-  provenance: provenance('content/families/husknip/brief.ts', 'P06', 2),
-  arts: [husknip, huskstilt],
+  provenance: provenance('content/families/jinxnip/brief.ts', 'P06', 2),
+  arts: [jinxnip, jinxstilt],
 } satisfies FormArtModule;

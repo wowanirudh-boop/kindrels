@@ -22,7 +22,7 @@ Chosen by comparing the families' battle-size line-ups side by side (preview ren
 
 ## Renames and references
 
-- **Holsnout → Jotquoll** (Jotquoll, Jotprowl, Jothowler; a star-spotted quoll). The Canopy region files referenced the old form ids (`content/regions/canopy/habitats/wild.ts`, `trainers/route.ts`, `trainers/halls.ts`), so the ids were substituted there one for one. This is the minimum change that keeps the build green; slot weights, levels and teams are unchanged.
+- **Holsnout → Jotquoll** (Jotquoll, Jotstalk, Jothowler; a star-spotted quoll). The Canopy region files referenced the old form ids (`content/regions/canopy/habitats/wild.ts`, `trainers/route.ts`, `trainers/halls.ts`), so the ids were substituted there one for one. This is the minimum change that keeps the build green; slot weights, levels and teams are unchanged.
 - **Loamsnout keeps its name and ids** although the concept changed from a star-nosed mole to a pocket gopher. "Loam + snout" still fits a snout-first digger, and keeping the ids avoids touching Canopy region data.
-- **Kizzcap → Kizzgrub** (Kizzgrub, Kizzbristle; an electric emperor-moth caterpillar, fungus plan → myriapod plan) and **Krilljab → Quilscut** (Quilscut, Quilgrip, Quilclinch; a wrestling king crab). A pistol shrimp was not used because Clackpip (P02) already is one.
+- **Kizzcap → Kizzgrub** (Kizzgrub, Kizzbristle; an electric emperor-moth caterpillar, fungus plan → myriapod plan) and **Krilljab → Kipscut** (Kipscut, Kipgrip, Kipclinch; a wrestling king crab). A pistol shrimp was not used because Clackpip (P02) already is one.
 - Brief and art provenance versions were raised to 2 for every redrawn family.
