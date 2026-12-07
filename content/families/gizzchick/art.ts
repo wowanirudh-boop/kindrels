@@ -184,8 +184,8 @@ const gizzcondor = form({
   motion: motion('bob', 'swoop', 0.35, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
   hook: 'a great toxic-violet ruff with drip bulbs at the base of a bare rose neck; huge layered wings held half-open',
-  k: 0.88,
-  dx: 4,
+  k: 0.84,
+  dx: 6,
 });
 
 export default {

@@ -46,7 +46,17 @@ function toes(F: XY, a: number, L: number) {
 }
 
 /** A bird leg: feathered trouser to the heel, a tarsus (scaled gaiter when `g`) and taloned toes. */
-function leg(hip: XY, heel: XY, foot: XY, r: number, a: number, L: number, g: number, tw = r * 3.2, tf: 'base' | 'second' = 'base') {
+function leg(
+  hip: XY,
+  heel: XY,
+  foot: XY,
+  r: number,
+  a: number,
+  L: number,
+  g: number,
+  tw = r * 3.2,
+  tf: 'base' | 'second' = 'base',
+) {
   const out = [
     ca(g ? 'accent' : 'second', heel[0], heel[1], foot[0], foot[1], r, r * 0.8),
     ...toes(foot, a, L),
@@ -73,7 +83,10 @@ function plumes(root: XY, angles: number[], len: number) {
     const l = len * (1 - i * 0.18);
     const tip: XY = [r1(root[0] + Math.cos(t) * l), r1(root[1] + Math.sin(t) * l)];
     const m: XY = [r1(root[0] + Math.cos(t) * l * 0.7), r1(root[1] + Math.sin(t) * l * 0.7)];
-    return [sub(lf('base', root[0], root[1], tip[0], tip[1], 16, -3), 0.5), sub(lf('second', m[0], m[1], tip[0], tip[1], 12, -1), 0.45)];
+    return [
+      sub(lf('base', root[0], root[1], tip[0], tip[1], 16, -3), 0.5),
+      sub(lf('second', m[0], m[1], tip[0], tip[1], 12, -1), 0.45),
+    ];
   });
 }
 
@@ -84,7 +97,15 @@ function wing(root: XY, tip: XY, w: number, n: number) {
   const m: XY = [root[0] + (tip[0] - root[0]) * 0.45, root[1] + (tip[1] - root[1]) * 0.45];
   return [
     ...feathers('second', m, a - 8, a + 8, n, len * 0.62, w * 0.42),
-    lf('base', root[0], root[1], r1(root[0] + (tip[0] - root[0]) * 0.72), r1(root[1] + (tip[1] - root[1]) * 0.72), w, -6),
+    lf(
+      'base',
+      root[0],
+      root[1],
+      r1(root[0] + (tip[0] - root[0]) * 0.72),
+      r1(root[1] + (tip[1] - root[1]) * 0.72),
+      w,
+      -6,
+    ),
     sub(lf('base', root[0] + 6, root[1] + 4, m[0], m[1], w * 0.6, -4), 0.5),
   ];
 }
@@ -114,7 +135,13 @@ const gaitpeck = form({
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...leg([-22, -92], [-30, -66], [-26, -10], 7, 0, 34, 0, 26)),
-    px('crest', 'crest', 2, { role: 'hook' }, ...feathers('second', [12, -204], 190, 236, 3, 48, 14, { bend: 4 })),
+    px(
+      'crest',
+      'crest',
+      2,
+      { role: 'hook' },
+      ...feathers('second', [12, -204], 190, 236, 3, 48, 14, { bend: 4 }),
+    ),
     px(
       'body',
       'body',
@@ -169,7 +196,13 @@ const gaitstride = form({
   pieces: [
     pc('legsF', 'legFF', 1, ...leg([-36, -126], [-62, -78], [-86, -10], 7, 0, 36, 4)),
     pc('tail', 'tail1', 1, ...feathers('second', [-74, -140], 166, 186, 3, 60, 18, { shrink: 0.2 })),
-    px('crest', 'crest', 2, { role: 'hook' }, ...feathers('second', [42, -210], 170, 232, 5, 64, 12, { bend: 3, shrink: 0.15 })),
+    px(
+      'crest',
+      'crest',
+      2,
+      { role: 'hook' },
+      ...feathers('second', [42, -210], 170, 232, 5, 64, 12, { bend: 3, shrink: 0.15 }),
+    ),
     px('body', 'body', 3, { belly: { fill: 'extra', depth: 0.3 } }, el('base', -24, -146, 62, 32, -6)),
     px('legs', 'legFN', 4, { role: 'feature' }, ...leg([2, -124], [30, -82], [26, -10], 8, 0, 40, 4)),
     pc('wing', 'wingN', 5, ...wing([18, -160], [-88, -132], 40, 3)),
@@ -217,13 +250,7 @@ const gaitstomp = form({
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...leg([-20, -122], [-8, -74], [-14, -10], 9, 0, 44, 5, 34)),
-    px(
-      'tail',
-      'tail1',
-      1,
-      { role: 'feature' },
-      ...plumes([-70, -140], [112, 124], 150),
-    ),
+    px('tail', 'tail1', 1, { role: 'feature' }, ...plumes([-70, -140], [112, 124], 150)),
     px(
       'crest',
       'crest',

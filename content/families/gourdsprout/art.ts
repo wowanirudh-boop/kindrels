@@ -10,7 +10,16 @@ const bark = { surface: 'matte' } as const;
 const leafy = { surface: 'glossy' } as const;
 
 /** A bottle trunk: a swollen water belly narrowing to a neck at `top`, waterline on the belly. */
-function trunk(cx: number, bot: number, by: number, rx: number, ry: number, top: number, nw: number, dp: number) {
+function trunk(
+  cx: number,
+  bot: number,
+  by: number,
+  rx: number,
+  ry: number,
+  top: number,
+  nw: number,
+  dp: number,
+) {
   const d = `M${cx - nw} ${top}C${cx - nw} ${top + (by - top) * 0.45} ${cx - rx} ${by - ry * 0.75} ${cx - rx} ${by}C${cx - rx} ${by + ry * 0.7} ${cx - rx * 0.6} ${bot} ${cx} ${bot}C${cx + rx * 0.6} ${bot} ${cx + rx} ${by + ry * 0.7} ${cx + rx} ${by}C${cx + rx} ${by - ry * 0.75} ${cx + nw} ${top + (by - top) * 0.45} ${cx + nw} ${top}Z`;
   const wy = bot - (bot - top) * dp;
   const wave = `M${r1(cx - rx * 0.9)} ${r1(wy)}Q${r1(cx - rx * 0.5)} ${r1(wy - 7)} ${cx} ${r1(wy)}T${r1(cx + rx * 0.9)} ${r1(wy)}`;
@@ -92,7 +101,9 @@ function arch(x1: number, y1: number, x2: number, w1: number, w2: number, bend: 
 const face = (x: number, y: number, s: number) => [
   sub(lf('base', x - 22 * s, y - 2, x + 26 * s, y - 6 * s, 13 * s, -6 * s), 0.5),
   sub(el('base', x + 6 * s, y + 46 * s, 12 * s, 6.5 * s), 0.45),
-  ln(`M${r1(x - 8 * s)} ${r1(y + 40 * s)}Q${r1(x + 6 * s)} ${r1(y + 47 * s)} ${r1(x + 22 * s)} ${r1(y + 38 * s)}`),
+  ln(
+    `M${r1(x - 8 * s)} ${r1(y + 40 * s)}Q${r1(x + 6 * s)} ${r1(y + 47 * s)} ${r1(x + 22 * s)} ${r1(y + 38 * s)}`,
+  ),
 ];
 
 const gourdsprout = form({
@@ -103,14 +114,41 @@ const gourdsprout = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('crown', 'crest', 1, { ...leafy, role: 'feature' }, ...frond([-2, -148], [-34, -206], [-76, -192], 18, 5), ...frond([4, -150], [36, -214], [80, -200], 19, 5)),
+    px(
+      'crown',
+      'crest',
+      1,
+      { ...leafy, role: 'feature' },
+      ...frond([-2, -148], [-34, -206], [-76, -192], 18, 5),
+      ...frond([4, -150], [36, -214], [80, -200], 19, 5),
+    ),
     px('armF', 'armF', 2, leafy, ...frond([-48, -102], [-76, -104], [-92, -82], 14, 3)),
-    pc('legs', 'legFN', 2, ...rootLeg([-28, -42], [-34, -24], -36, 11), ...rootLeg([24, -42], [32, -24], 34, 11)),
-    px('trunk', 'body', 3, { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.26 } }, ...trunk(0, -28, -92, 62, 58, -150, 16, 0.26)),
+    pc(
+      'legs',
+      'legFN',
+      2,
+      ...rootLeg([-28, -42], [-34, -24], -36, 11),
+      ...rootLeg([24, -42], [32, -24], 34, 11),
+    ),
+    px(
+      'trunk',
+      'body',
+      3,
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.26 } },
+      ...trunk(0, -28, -92, 62, 58, -150, 16, 0.26),
+    ),
     pc('face', 'head', 4, ...face(28, -124, 1)),
     px('armN', 'armN', 5, leafy, ...frond([46, -96], [80, -108], [100, -86], 15, 3)),
   ],
-  eyes: { style: 'gentle', at: [[20, -114], [44, -116]], size: 28, iris: 'accent' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [20, -114],
+      [44, -116],
+    ],
+    size: 28,
+    iris: 'accent',
+  },
   head: [28, -110],
   mouth: [36, -80],
   center: [0, -92],
@@ -137,14 +175,42 @@ const gourdpalm = form({
       ...frond([4, -204], [40, -262], [80, -256], 16, 5),
       ...frond([6, -200], [70, -246], [112, -196], 18, 6),
     ),
-    px('armF', 'armF', 2, leafy, ca('base', -34, -122, -58, -132, 7), ...frond([-56, -132], [-92, -150], [-106, -118], 15, 4)),
+    px(
+      'armF',
+      'armF',
+      2,
+      leafy,
+      ca('base', -34, -122, -58, -132, 7),
+      ...frond([-56, -132], [-92, -150], [-106, -118], 15, 4),
+    ),
     pc('legsF', 'legFF', 2, ...rootLeg([-24, -52], [-40, -30], -50, 12)),
-    px('trunk', 'body', 3, { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.3 } }, ...trunk(0, -46, -100, 52, 54, -204, 13, 0.3)),
+    px(
+      'trunk',
+      'body',
+      3,
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.3 } },
+      ...trunk(0, -46, -100, 52, 54, -204, 13, 0.3),
+    ),
     pc('legs', 'legFN', 4, ...rootLeg([22, -52], [40, -32], 46, 13)),
     pc('face', 'head', 5, ...face(26, -130, 0.9)),
-    px('armN', 'armN', 6, leafy, ca('base', 38, -122, 62, -138, 8), ...frond([60, -138], [94, -172], [118, -150], 16, 4)),
+    px(
+      'armN',
+      'armN',
+      6,
+      leafy,
+      ca('base', 38, -122, 62, -138, 8),
+      ...frond([60, -138], [94, -172], [118, -150], 16, 4),
+    ),
   ],
-  eyes: { style: 'gentle', at: [[20, -122], [42, -124]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [20, -122],
+      [42, -124],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [26, -118],
   mouth: [34, -90],
   center: [0, -104],
@@ -159,7 +225,10 @@ const dates = (x: number, y: number, dir: 1 | -1) => {
   const tx = x + dir * 30;
   const ty = y + 12;
   return [
-    pa('extra', `M${x} ${y - 5}Q${x + dir * 18} ${y - 14} ${tx + dir * 3} ${ty - 6}L${tx - dir * 4} ${ty + 4}Q${x + dir * 14} ${y - 2} ${x} ${y + 5}Z`),
+    pa(
+      'extra',
+      `M${x} ${y - 5}Q${x + dir * 18} ${y - 14} ${tx + dir * 3} ${ty - 6}L${tx - dir * 4} ${ty + 4}Q${x + dir * 14} ${y - 2} ${x} ${y + 5}Z`,
+    ),
     el('extra', tx - dir * 6, ty + 10, 6, 9, dir * 14),
     el('extra', tx + dir * 7, ty + 9, 6, 9, -dir * 10),
     sub(el('extra', tx, ty + 20, 6, 9, 0), 0.45),
@@ -176,7 +245,15 @@ const gourdwell = form({
   cls: 'l',
   palette,
   pieces: [
-    px('pool', 'root', 0, { surface: 'gel' }, el('accent', 0, -12, 122, 12), lw('M-100 -12Q-88 -16 -76 -12', 0.7), lw('M78 -12Q90 -16 102 -12', 0.7)),
+    px(
+      'pool',
+      'root',
+      0,
+      { surface: 'gel' },
+      el('accent', 0, -12, 122, 12),
+      lw('M-100 -12Q-88 -16 -76 -12', 0.7),
+      lw('M78 -12Q90 -16 102 -12', 0.7),
+    ),
     px(
       'crown',
       'crest',
@@ -188,14 +265,49 @@ const gourdwell = form({
       ...frond([4, -178], [46, -246], [100, -222], 18, 6),
       ...frond([6, -174], [80, -222], [126, -144], 20, 7),
     ),
-    px('dates', 'crest', 4, { surface: 'glossy', role: 'feature' }, ...dates(-16, -172, -1), ...dates(18, -172, 1)),
+    px(
+      'dates',
+      'crest',
+      4,
+      { surface: 'glossy', role: 'feature' },
+      ...dates(-16, -172, -1),
+      ...dates(18, -172, 1),
+    ),
     pc('legsF', 'legFF', 2, ...arch(-40, -60, -104, 26, 13, 20), ...arch(40, -60, 104, 26, 13, -20)),
-    px('trunk', 'body', 3, { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.28 } }, ...trunk(0, -40, -104, 78, 66, -176, 20, 0.28)),
-    pc('legs', 'legFN', 4, ...arch(-30, -52, -62, 28, 14, 10), ...arch(4, -46, 8, 26, 13, 2), ...arch(36, -52, 66, 28, 14, -10)),
+    px(
+      'trunk',
+      'body',
+      3,
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.28 } },
+      ...trunk(0, -40, -104, 78, 66, -176, 20, 0.28),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...arch(-30, -52, -62, 28, 14, 10),
+      ...arch(4, -46, 8, 26, 13, 2),
+      ...arch(36, -52, 66, 28, 14, -10),
+    ),
     pc('face', 'head', 5, ...face(30, -130, 1)),
-    px('armN', 'armN', 6, leafy, ca('base', 62, -118, 84, -112, 9), ...frond([82, -112], [112, -110], [122, -76], 17, 3)),
+    px(
+      'armN',
+      'armN',
+      6,
+      leafy,
+      ca('base', 62, -118, 84, -112, 9),
+      ...frond([82, -112], [112, -110], [122, -76], 17, 3),
+    ),
   ],
-  eyes: { style: 'gentle', at: [[22, -120], [46, -122]], size: 24, iris: 'accent' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [22, -120],
+      [46, -122],
+    ],
+    size: 24,
+    iris: 'accent',
+  },
   head: [30, -116],
   mouth: [38, -86],
   center: [0, -98],

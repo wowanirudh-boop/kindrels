@@ -48,7 +48,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'grass'],
-      change: 'the trunk stretches into a bottle neck with a crown of four fronds; walks on jointed root legs, one frond arm raised',
+      change:
+        'the trunk stretches into a bottle neck with a crown of four fronds; walks on jointed root legs, one frond arm raised',
       anatomy: ['roots', 'legs', 'hands'],
     },
     {
