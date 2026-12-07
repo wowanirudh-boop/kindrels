@@ -23,17 +23,27 @@ const palette = { base: '#3E5E7A', second: '#EEF1E6', accent: '#7FD0DD', extra: 
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A leg: jointed segments through `pts` (hip, knee, …, foot). */
+/**
+ * A thin tapered leg through `pts` (hip, knee, …, foot): body-coloured femur and tibia, a dark
+ * tip segment, and pale bands at the joints of the near legs (raft-spider banding).
+ */
 const leg = (pts: XY[], r: number) => {
+  const n = pts.length - 1;
   const out = pts.slice(1).map((b, i) => {
     const a = pts[i] as XY;
-    const r0 = Math.max(5.6, r * (1 - 0.1 * i));
-    const seg = ca('base', a[0], a[1], b[0], b[1], r1(r0), r1(Math.max(5.6, r0 * 0.88)));
+    const ra = Math.max(5.1, r - 0.3 * i);
+    const seg = ca(
+      i === n - 1 && n > 2 ? 'extra' : 'base',
+      a[0],
+      a[1],
+      b[0],
+      b[1],
+      r1(ra),
+      r1(Math.max(5.05, ra - 0.3)),
+    );
     return i === 0 ? seg : sub(seg, 0.45);
   });
-  // Near legs (four joints) get knee caps over the joints.
-  if (pts.length > 3)
-    for (const [x, y] of pts.slice(1, 3)) out.push(sub(ci('base', x, y, r1(r * 1.12)), 0.45));
+  if (n > 2) for (const [x, y] of pts.slice(1, n)) out.push(sub(ci('second', x, y, 6), 0.4));
   return out;
 };
 
@@ -100,19 +110,19 @@ const brookskip = form({
       1,
       ...leg(
         [
-          [36, -70],
-          [72, -124],
-          [100, -8],
+          [34, -50],
+          [62, -92],
+          [88, -6],
         ],
-        5.5,
+        5.4,
       ),
       ...leg(
         [
-          [26, -70],
-          [42, -116],
-          [52, -8],
+          [24, -48],
+          [40, -84],
+          [52, -6],
         ],
-        5.5,
+        5.4,
       ),
     ),
     pc(
@@ -121,19 +131,19 @@ const brookskip = form({
       1,
       ...leg(
         [
-          [-8, -70],
-          [-22, -118],
-          [-32, -8],
+          [-8, -48],
+          [-26, -84],
+          [-40, -6],
         ],
-        5.5,
+        5.4,
       ),
       ...leg(
         [
-          [-20, -70],
-          [-62, -128],
-          [-84, -8],
+          [-20, -50],
+          [-52, -92],
+          [-80, -6],
         ],
-        5.5,
+        5.4,
       ),
     ),
     px(
@@ -141,11 +151,11 @@ const brookskip = form({
       'body',
       2,
       { surface: 'fur' },
-      el('base', -48, -62, 46, 36, 8),
-      mk(lf('second', -92, -56, -6, -44, 15, 5)),
-      sub(el('base', -90, -72, 9, 8, 8), 0.45),
-      lw('M-30 -92Q-42 -84 -58 -90', 0.6),
-      lw('M-48 -96Q-60 -88 -74 -92', 0.6),
+      el('base', -44, -46, 44, 32, 8),
+      mk(lf('second', -86, -40, -4, -30, 14, 5)),
+      sub(el('base', -84, -56, 9, 8, 8), 0.45),
+      lw('M-28 -74Q-40 -66 -56 -72', 0.6),
+      lw('M-46 -78Q-58 -70 -72 -74', 0.6),
     ),
     pc(
       'legsBN',
@@ -153,25 +163,25 @@ const brookskip = form({
       3,
       ...leg(
         [
-          [-6, -52],
-          [-26, -114],
-          [-46, -62],
-          [-58, -8],
+          [-6, -38],
+          [-34, -78],
+          [-56, -50],
+          [-68, -6],
         ],
-        6,
+        5.6,
       ),
       ...leg(
         [
-          [-16, -58],
-          [-54, -152],
-          [-88, -80],
-          [-102, -8],
+          [-16, -44],
+          [-40, -134],
+          [-76, -76],
+          [-94, -6],
         ],
-        6,
+        5.6,
       ),
-      fringe([-54, -152], [-88, -80], 12, 4, 1),
-      dimple(-58, 11),
-      dimple(-102, 11),
+      fringe([-40, -134], [-80, -72], 11, 4, 1),
+      dimple(-68, 9),
+      dimple(-94, 9),
     ),
     px(
       'legsFN',
@@ -180,71 +190,69 @@ const brookskip = form({
       { role: 'hook' },
       ...leg(
         [
-          [30, -54],
-          [56, -112],
-          [74, -62],
-          [84, -8],
+          [28, -38],
+          [58, -78],
+          [80, -50],
+          [90, -6],
         ],
-        6,
+        5.6,
       ),
       ...leg(
         [
-          [40, -62],
-          [76, -150],
-          [106, -78],
-          [118, -8],
+          [38, -46],
+          [58, -134],
+          [92, -76],
+          [106, -6],
         ],
-        6,
+        5.6,
       ),
-      fringe([76, -150], [106, -78], 12, 4, -1),
-      fringe([106, -78], [118, -8], 10, 4, -1),
-      dimple(84, 11),
-      dimple(118, 11),
+      fringe([58, -134], [98, -72], 11, 4, -1),
+      dimple(90, 9),
+      dimple(106, 9),
     ),
     px(
       'head',
       'head',
       5,
       {},
-      el('base', 24, -66, 46, 42),
-      mk(lf('second', -18, -50, 60, -38, 14, 6)),
+      el('base', 24, -50, 42, 38),
+      mk(lf('second', -16, -34, 58, -24, 13, 6)),
       ...eyelets([
-        [14, -98],
-        [28, -104],
-        [44, -104],
+        [14, -80],
+        [28, -86],
+        [43, -86],
       ]),
     ),
     pc(
       'mouth',
       'jaw',
       6,
-      ...jaws(56, -34, 14),
+      ...jaws(54, -28, 13),
       ...leg(
         [
-          [62, -42],
-          [84, -52],
-          [94, -28],
+          [60, -32],
+          [80, -40],
+          [90, -16],
         ],
-        5.6,
+        5.2,
       ),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [36, -74],
-      [62, -76],
+      [36, -58],
+      [60, -60],
     ],
-    size: 32,
+    size: 30,
   },
-  head: [26, -70],
-  mouth: [62, -30],
-  center: [-10, -62],
-  k: 0.94,
-  dx: -9,
+  head: [26, -54],
+  mouth: [60, -16],
+  center: [-10, -46],
+  dx: -4,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a big-headed spiderling with a white side stripe, standing on eight long hair-fringed legs that dimple the water',
+  hook: 'a big-headed spiderling with a white side stripe, standing low on eight long banded, hair-fringed legs that dimple the water',
 });
 
 const brookweaver = form({
@@ -261,7 +269,7 @@ const brookweaver = form({
       'root',
       0,
       { surface: 'gel', role: 'feature' },
-      pa('accent', `${ellPath(0, -20, 116, 20)}${ellPath(0, -23, 90, 6, true)}`),
+      pa('accent', `${ellPath(0, -20, 114, 20)}${ellPath(0, -23, 88, 6, true)}`),
       lw('M-70 -34Q0 -44 70 -34', 0.6),
     ),
     pc(
@@ -270,19 +278,19 @@ const brookweaver = form({
       1,
       ...leg(
         [
-          [40, -84],
-          [76, -150],
-          [104, -18],
+          [38, -62],
+          [66, -108],
+          [94, -18],
         ],
-        5.5,
+        5.4,
       ),
       ...leg(
         [
-          [30, -84],
-          [44, -142],
-          [56, -18],
+          [28, -60],
+          [46, -100],
+          [58, -18],
         ],
-        5.5,
+        5.4,
       ),
     ),
     pc(
@@ -291,19 +299,19 @@ const brookweaver = form({
       1,
       ...leg(
         [
-          [-10, -84],
-          [-26, -144],
-          [-38, -18],
+          [-10, -60],
+          [-30, -100],
+          [-44, -18],
         ],
-        5.5,
+        5.4,
       ),
       ...leg(
         [
-          [-22, -84],
-          [-68, -154],
-          [-92, -18],
+          [-22, -62],
+          [-60, -108],
+          [-88, -18],
         ],
-        5.5,
+        5.4,
       ),
     ),
     px(
@@ -311,12 +319,12 @@ const brookweaver = form({
       'body',
       2,
       { surface: 'fur' },
-      el('base', -50, -82, 60, 40, 10),
-      mk(lf('second', -110, -78, -4, -58, 16, 6)),
-      sub(el('base', -108, -96, 9, 8, 10), 0.45),
-      lw('M-26 -116Q-40 -106 -56 -112', 0.6),
-      lw('M-48 -120Q-62 -110 -78 -116', 0.6),
-      lw('M-70 -118Q-82 -110 -96 -114', 0.6),
+      el('base', -48, -62, 58, 36, 10),
+      mk(lf('second', -106, -58, -4, -40, 15, 6)),
+      sub(el('base', -104, -76, 9, 8, 10), 0.45),
+      lw('M-24 -92Q-38 -82 -54 -88', 0.6),
+      lw('M-46 -96Q-60 -86 -76 -92', 0.6),
+      lw('M-68 -94Q-80 -86 -94 -90', 0.6),
     ),
     pc(
       'legsBN',
@@ -324,25 +332,25 @@ const brookweaver = form({
       3,
       ...leg(
         [
-          [-8, -70],
-          [-28, -146],
-          [-50, -84],
-          [-62, -18],
+          [-8, -50],
+          [-38, -94],
+          [-62, -64],
+          [-74, -18],
         ],
-        6,
+        5.6,
       ),
       ...leg(
         [
-          [-20, -76],
-          [-60, -180],
-          [-94, -100],
-          [-110, -18],
+          [-20, -58],
+          [-48, -152],
+          [-84, -88],
+          [-108, -18],
         ],
-        6.5,
+        5.6,
       ),
-      fringe([-28, -146], [-50, -84], 11, 4, 1),
-      fringe([-60, -180], [-94, -100], 12, 5, 1),
-      fringe([-94, -100], [-110, -18], 10, 4, 1),
+      fringe([-38, -94], [-62, -64], 10, 4, 1),
+      fringe([-48, -152], [-84, -88], 11, 5, 1),
+      fringe([-84, -88], [-108, -18], 10, 4, 1),
     ),
     px(
       'legsFN',
@@ -351,70 +359,68 @@ const brookweaver = form({
       { role: 'hook' },
       ...leg(
         [
-          [36, -70],
-          [62, -146],
-          [80, -84],
-          [90, -18],
+          [34, -50],
+          [64, -94],
+          [88, -64],
+          [98, -18],
         ],
-        6,
+        5.6,
       ),
       ...leg(
         [
-          [46, -78],
-          [84, -180],
-          [110, -100],
-          [124, -18],
+          [44, -58],
+          [68, -152],
+          [100, -88],
+          [114, -18],
         ],
-        6.5,
+        5.6,
       ),
-      fringe([62, -146], [80, -84], 11, 4, -1),
-      fringe([84, -180], [110, -100], 12, 5, -1),
-      fringe([110, -100], [124, -18], 10, 4, -1),
+      fringe([64, -94], [88, -64], 10, 4, -1),
+      fringe([68, -152], [100, -88], 11, 5, -1),
+      fringe([100, -88], [114, -18], 10, 4, -1),
     ),
     px(
       'head',
       'head',
       5,
       {},
-      el('base', 32, -82, 40, 33),
-      mk(lf('second', -8, -66, 64, -58, 13, 5)),
+      el('base', 30, -62, 38, 32),
+      mk(lf('second', -8, -46, 62, -38, 13, 5)),
       ...eyelets([
-        [22, -106],
-        [36, -112],
-        [51, -112],
+        [20, -86],
+        [34, -92],
+        [49, -92],
       ]),
     ),
     pc(
       'mouth',
       'jaw',
       6,
-      ...jaws(58, -58, 14),
+      ...jaws(56, -38, 13),
       ...leg(
         [
-          [64, -66],
-          [90, -78],
-          [100, -52],
+          [62, -46],
+          [86, -56],
+          [96, -32],
         ],
-        5.6,
+        5.2,
       ),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [46, -90],
-      [67, -91],
+      [44, -70],
+      [65, -71],
     ],
     size: 24,
   },
-  head: [36, -84],
-  mouth: [66, -52],
-  center: [-14, -80],
-  k: 0.96,
-  dx: -4,
+  head: [34, -64],
+  mouth: [64, -32],
+  center: [-14, -62],
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a white-striped raft spider on high-arched fringed legs, drumming a ring of ripples around itself',
+  hook: 'a white-striped raft spider low on long banded, fringed legs, drumming a ring of ripples around itself',
 });
 
 export default {

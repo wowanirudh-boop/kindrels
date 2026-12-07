@@ -41,8 +41,8 @@ const leaf = (x1: number, y1: number, x2: number, y2: number, w: number, bend = 
 /** Bark rings across a root tube at the given points (x, y, half-length, angle). */
 const rings = (pts: [number, number, number, number][]) =>
   pts.map(([x, y, r, a]) => {
-    const c = Math.cos((a * Math.PI) / 180) * r;
-    const s = Math.sin((a * Math.PI) / 180) * r;
+    const c = Math.cos((a * Math.PI) / 180) * r * 0.8;
+    const s = Math.sin((a * Math.PI) / 180) * r * 0.8;
     return lw(
       `M${Math.round(x - c)} ${Math.round(y - s)}Q${x + 2} ${y + 2} ${Math.round(x + c)} ${Math.round(y + s)}`,
       0.7,

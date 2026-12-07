@@ -102,14 +102,28 @@ const legs = (x: number, y: number, s: number) => [
   ),
 ];
 
-/** The face plate under the compound eyes, with a mouth line. */
-const face = (x: number, y: number, s: number) => [
-  sub(el('second', x, y, 20 * s, 12 * s, -32), 0.5),
-  lw(
-    `M${r1(x - 4 * s)} ${r1(y + 8 * s)}Q${r1(x + 6 * s)} ${r1(y + 6 * s)} ${r1(x + 14 * s)} ${r1(y - 4 * s)}`,
-    0.7,
-  ),
-];
+/**
+ * A dragonfly head of radius 46·s at (x, y): two amber compound-eye domes wrapping the crown and
+ * front (the far one peeking over the top), facet lines across the near dome, and a small pale
+ * face plate with a mouth line below them.
+ */
+const head = (x: number, y: number, s: number) => {
+  const P = (dx: number, dy: number) => `${r1(x + dx * s)} ${r1(y + dy * s)}`;
+  return [
+    ci('base', x, y, r1(46 * s)),
+    sub(el('accent', r1(x - 20 * s), r1(y - 32 * s), r1(26 * s), r1(18 * s), -20), 0.5),
+    sub(el('accent', r1(x + 8 * s), r1(y - 14 * s), r1(40 * s), r1(32 * s), -20), 0.55),
+    lw(`M${P(-22, -18)}Q${P(4, -2)} ${P(38, -12)}`, 0.5),
+    lw(`M${P(-12, -38)}Q${P(12, -22)} ${P(44, -30)}`, 0.5),
+    lw(`M${P(2, -44)}Q${P(-4, -14)} ${P(6, 14)}`, 0.5),
+    lw(`M${P(24, -42)}Q${P(18, -14)} ${P(28, 12)}`, 0.5),
+    sub(
+      el('second', r1(x + 36 * s), r1(y + 30 * s), r1(Math.max(12, 14 * s)), r1(Math.max(7, 9 * s)), -30),
+      0.45,
+    ),
+    lw(`M${P(26, 38)}Q${P(36, 38)} ${P(46, 28)}`, 0.7),
+  ];
+};
 
 const bladedart = form({
   id: 'bladedart',
@@ -139,16 +153,15 @@ const bladedart = form({
     ),
     px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([-6, -114], [-90, -158], 36, -1)),
     px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([2, -120], [-16, -200], 34, -1)),
-    px('head', 'head', 7, { surface: 'glossy' }, ci('base', 58, -106, 46), ...face(90, -78, 1)),
+    px('head', 'head', 7, { surface: 'glossy' }, ...head(58, -106, 1)),
   ],
   eyes: {
-    style: 'compound',
+    style: 'bead',
     at: [
-      [48, -122],
-      [82, -120],
+      [42, -140],
+      [80, -118],
     ],
-    size: 46,
-    iris: 'base',
+    size: 18,
   },
   head: [58, -106],
   mouth: [100, -76],
@@ -194,16 +207,15 @@ const bladewing = form({
     ),
     px('wingH', 'wingN', 5, { ...steel, role: 'hook' }, ...blade([24, -136], [-104, -176], 38, -1)),
     px('wing', 'wingN', 6, { ...steel, role: 'hook' }, ...blade([32, -144], [-16, -226], 34, -1)),
-    px('head', 'head', 7, { surface: 'glossy' }, ci('base', 84, -130, 30), ...face(104, -112, 0.75)),
+    px('head', 'head', 7, { surface: 'glossy' }, ...head(84, -130, 0.66)),
   ],
   eyes: {
-    style: 'compound',
+    style: 'bead',
     at: [
-      [78, -142],
-      [100, -140],
+      [72, -151],
+      [96, -138],
     ],
-    size: 32,
-    iris: 'base',
+    size: 18,
   },
   head: [84, -130],
   mouth: [116, -106],

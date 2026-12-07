@@ -213,8 +213,8 @@ const bogwhelp = form({
   eyes: {
     style: 'keen',
     at: [
-      [74, -150],
-      [90, -152],
+      [74, -146],
+      [90, -148],
     ],
     size: 20,
     iris: 'extra',

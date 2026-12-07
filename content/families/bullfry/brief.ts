@@ -58,7 +58,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'a deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, and the dorsal rays harden into a tall spiny crest',
+      change:
+        'a deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, and the dorsal rays harden into a tall spiny crest',
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
   ],

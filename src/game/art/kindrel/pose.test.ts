@@ -88,7 +88,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 60_000); // Walks every form in the catalog; time grows with each production batch.
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

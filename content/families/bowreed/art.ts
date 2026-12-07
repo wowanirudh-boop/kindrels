@@ -48,8 +48,19 @@ function stem(a: XY, b: XY, ra: number, rb: number, at: number[]) {
   ];
 }
 
+/** Shortens a straight seam "Mx yLx y" about its midpoint to `f` of its length. */
+const inset = (d: string, f: number) => {
+  const [x1 = 0, y1 = 0, x2 = 0, y2 = 0] = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  return `M${r1(mx + (x1 - mx) * f)} ${r1(my + (y1 - my) * f)}L${r1(mx + (x2 - mx) * f)} ${r1(my + (y2 - my) * f)}`;
+};
+
 /** A segmented abdomen: a tube with a seam across it at every inner point. */
-const abdomen = (pts: T3[]) => [pa('base', tube(pts)), ...tubeBelly(pts, 1, 1).scutes.map((d) => lw(d, 0.6))];
+const abdomen = (pts: T3[]) => [
+  pa('base', tube(pts)),
+  ...tubeBelly(pts, 1, 1).scutes.map((d) => lw(inset(d, 0.8), 0.6)),
+];
 
 /** Reed-leaf wing cases folded flat: an under wing and a top wing, each with a vein. */
 const wings = (root: XY, tip: XY, w: number) => [

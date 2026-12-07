@@ -46,8 +46,8 @@ const antenna = (b: XY, c: XY, t: XY): Prim[] => {
   };
   const comb = (side: 1 | -1) => {
     let d = '';
-    for (let i = 0; i <= 6; i++) {
-      const f = 0.3 + i * 0.1;
+    for (let i = 0; i <= 5; i++) {
+      const f = 0.25 + i * 0.1;
       const [x, y] = at(f);
       const [x2, y2] = at(Math.min(1, f + 0.02));
       const len = Math.hypot(x2 - x, y2 - y) || 1;
@@ -271,7 +271,7 @@ const brazmoth = form({
         [12, -124],
         [
           [-96, -216],
-          [-112, -168],
+          [-106, -168],
           [-74, -124],
         ],
       ),
