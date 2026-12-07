@@ -62,6 +62,7 @@ import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/w
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
+import { ENDGAME_SLICE } from '../endgame/endgameSlice';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
 import { formName, sliceDb } from './catalog';
@@ -103,6 +104,7 @@ export const SLICE_SLICES = [
   PARTY_SLICE,
   INVENTORY_SLICE,
   storageSlice,
+  ENDGAME_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
