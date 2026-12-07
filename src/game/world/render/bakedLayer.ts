@@ -105,6 +105,27 @@ export class BakedLayer {
     this.complete = missing === 0;
   }
 
+  /**
+   * Drops the chunks along one edge of the area, so they bake again with what now lies across
+   * that edge (a seam neighbour whose art arrived after they were baked).
+   */
+  invalidateEdge(edge: 'up' | 'down' | 'left' | 'right'): void {
+    const maxCx = Math.ceil(this.area.width / CHUNK_TILES) - 1;
+    const maxCy = Math.ceil(this.area.height / CHUNK_TILES) - 1;
+    for (const [id, c] of this.chunks) {
+      const hit =
+        (edge === 'left' && c.cx === 0) ||
+        (edge === 'right' && c.cx === maxCx) ||
+        (edge === 'up' && c.cy === 0) ||
+        (edge === 'down' && c.cy === maxCy);
+      if (!hit) continue;
+      this.drop(c);
+      this.chunks.delete(id);
+    }
+    this.lastRange = '';
+    this.complete = false;
+  }
+
   destroy(): void {
     for (const c of this.chunks.values()) this.drop(c);
     this.chunks.clear();
