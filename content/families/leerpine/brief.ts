@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('leerpine'),
   version: 1,
   concept:
-    'A pine-marten thief of the pine islands: an inky climber with a bandit mask, a cream bib and a plumed tail it hides its loot under.',
+    'A quick, darting pine-marten thief of the pine islands: an inky climber with a bandit mask, a cream bib and a plumed tail it hides its loot under.',
   inspiration: [
     'pine marten: long body, cream throat bib, bushy tail, tree-climbing claws',
     'island folk tales of a masked thief that steals bright things from boats',
