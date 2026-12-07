@@ -228,8 +228,8 @@ const wobstride = form({
   eyes: {
     style: 'round',
     at: [
-      [74, -114],
-      [96, -118],
+      [74, -109],
+      [96, -112],
     ],
     size: 24,
     iris: 'second',
@@ -321,8 +321,8 @@ const wobmaw = form({
   eyes: {
     style: 'stern',
     at: [
-      [82, -174],
-      [106, -178],
+      [82, -168],
+      [106, -171],
     ],
     size: 25,
     iris: 'second',
