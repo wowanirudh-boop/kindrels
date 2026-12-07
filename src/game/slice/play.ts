@@ -1,0 +1,233 @@
+/**
+ * The playable slice (track I4): the T21 world with T16's systems, played on a `SliceGame`.
+ * Battles go to the real battle view; the world sleeps underneath and wakes when it ends.
+ * Saves go to the slot after every battle, on every area change and from the menu.
+ */
+import type Phaser from 'phaser';
+import { CONTENT } from '../../../content';
+import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
+import { REGION_EXCAVATION } from '../../../content/items/excavation';
+import { HUSH_CHARM_ID } from '../../../content/items/traversal';
+import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
+import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
+import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
+import type { BattleRequest, BattleResult } from '../../contracts/battle';
+import type { AreaId, ItemId } from '../../contracts/ids';
+import { createRng } from '../../engine/rng';
+import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
+import { BattleView } from '../battle/view';
+import { contentAreaSources } from '../world/areas';
+import { AreaCache } from '../world/sim/areaCache';
+import type { WorldSystemsHook } from '../world/systems/host';
+import { createKitUi } from '../world/systems/kitUi';
+import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
+import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import type { AfterBattle, SliceGame } from './game';
+import { createSliceHud, type SliceHud } from './menu';
+import { HEAL_COMMAND, healerFor, SLICE_TRIGGERS, withSlicePlacements } from './world';
+
+const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
+
+export interface PlayOptions {
+  /** Battle animation speed: 1 normal, 0 skips waits (browser tests). */
+  speed?: number;
+  /** Back to the title. */
+  quit?: () => void;
+}
+
+/** What the browser checks read (`?test=1` builds only). */
+export interface PlayTestApi {
+  state(): {
+    party: { formId: string; level: number; hp: number; maxHp: number }[];
+    stored: number;
+    items: Record<string, number>;
+    marks: number;
+    areaId: string;
+    busy: boolean;
+    inBattle: boolean;
+    battles: number;
+  };
+  lastBattle(): AfterBattle | null;
+  menuOpen(): boolean;
+}
+
+declare global {
+  interface Window {
+    __kindrelsPlay?: PlayTestApi;
+  }
+}
+
+/** The world's inventory port over the game's bag. */
+function inventoryOf(g: SliceGame): WorldInventory {
+  const active = new Set<ItemId>(g.activeItems());
+  return {
+    count: (id) => g.items()[id] ?? 0,
+    add: (id, n) => g.setItems({ ...g.items(), [id]: (g.items()[id] ?? 0) + n }),
+    remove: (id, n) => {
+      const have = g.items()[id] ?? 0;
+      if (have < n) return false;
+      g.setItems({ ...g.items(), [id]: have - n });
+      return true;
+    },
+    active: () => active,
+  };
+}
+
+export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
+  const cache = new AreaCache(withSlicePlacements(contentAreaSources()));
+  const pos = g.world.get().position;
+  const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
+  if (!cache.get(start.areaId)) Object.assign(start, { areaId: 'campus', x: 17, y: 16, facing: 'up' });
+  const inventory = inventoryOf(g);
+  const travelItems = TIDEWATER_REGION.travelItems;
+  const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
+  let systems: WorldSystems | null = null;
+  let hud: SliceHud | null = null;
+  let inBattle = false;
+  let last: AfterBattle | null = null;
+  let battles = 0;
+
+  let pending: Promise<void> = Promise.resolve();
+  const save = (): Promise<void> => {
+    pending = g.saveTo();
+    return pending;
+  };
+
+  const runBattle = async (
+    req: BattleRequest,
+    host: Parameters<NonNullable<WorldSceneData['systems']>>[0],
+  ) => {
+    const prepared = g.prepare(req);
+    inBattle = true;
+    // Encounters fire inside the world scene's update; Phaser queues scene changes made there,
+    // so leave the update before the battle scene is added and started.
+    await new Promise((r) => setTimeout(r, 0));
+    hud?.setVisible(false);
+    game.scene.sleep(WORLD_SCENE_KEY);
+    const view = new BattleView(game, {
+      setup: prepared.setup,
+      data: prepared.data,
+      features: prepared.features,
+      foe: prepared.foe,
+      items: prepared.items,
+      nameOfForm: prepared.nameOfForm,
+      trainerName: prepared.trainerName,
+      motion: 'full',
+      speed: o.speed ?? 1,
+      hints: 'learned',
+      confirmCommit: false,
+      endChoices: 'continue',
+    });
+    let result: BattleResult;
+    try {
+      result = (await view.run()).result;
+    } finally {
+      view.dispose();
+      game.scene.wake(WORLD_SCENE_KEY);
+      hud?.setVisible(true);
+      inBattle = false;
+    }
+    const after = g.afterBattle(prepared, result);
+    last = after;
+    battles++;
+    const ui = uiRef;
+    for (const line of after.lines) await ui?.say(undefined, [line]);
+    if (after.end === 'lost') {
+      const healer = healerFor(g.world.get().respawn);
+      await host.fade('out', 200);
+      host.place(healer.areaId, healer.wake.x, healer.wake.y, healer.wake.facing);
+      await host.fade('in', 200);
+    }
+    systems?.requestSave();
+    return result;
+  };
+  let uiRef: ReturnType<typeof createKitUi> | null = null;
+
+  const data: WorldSceneData = {
+    cache,
+    start,
+    caps,
+    flags: () => g.flags.get(),
+    systems: (host) => {
+      const ui = createKitUi();
+      uiRef = ui;
+      const s = new WorldSystems({
+        host,
+        ui,
+        launcher: (req) => runBattle(req, host),
+        world: g.world,
+        flags: g.flags,
+        inventory,
+        rng: createRng(g.save.seed),
+        seed: g.save.seed,
+        clock: { minuteOfDay: () => 12 * 60, day: () => g.world.get().gameDay, alwaysDay: () => false },
+        habitats: TIDEWATER_HABITATS,
+        triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS, ...SLICE_TRIGGERS],
+        travelItems,
+        hushCharmId: HUSH_CHARM,
+        itemName: (id) => CONTENT.items.get(id)?.name ?? id,
+        digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
+        save,
+      });
+      s.scripts.registerCommand(HEAL_COMMAND, async () => {
+        g.healAll();
+        await host.wait(300);
+      });
+      systems = s;
+      hud = createSliceHud({
+        game: g,
+        busy: () => s.busy() || inBattle,
+        save: () => saveNow(),
+        ...(o.quit ? { quit: o.quit } : {}),
+      });
+      // Autosave on every area change (after the systems record the visit).
+      const hook: WorldSystemsHook = {
+        busy: () => s.busy() || inBattle || (hud?.isOpen() ?? false),
+        onStepEnd: (e) => s.onStepEnd(e),
+        onAreaChange: (e) => {
+          s.onAreaChange(e);
+          s.requestSave();
+        },
+        onBlocked: (e) => s.onBlocked(e),
+        interact: () => {
+          if (!hud?.isOpen()) s.interact();
+        },
+        gateOpen: (gate, area) => s.gateOpen(gate, area),
+        dispose: () => {
+          hud?.dispose();
+          hud = null;
+          s.dispose();
+          systems = null;
+        },
+      };
+      return hook;
+    },
+  };
+
+  /** A save from the menu: the systems record the position, then write through `save`. */
+  const saveNow = async () => {
+    if (systems?.requestSave() === 'now') await pending;
+    else await save();
+  };
+
+  if (__TEST_HOOKS__ && typeof window !== 'undefined')
+    window.__kindrelsPlay = {
+      state: () => ({
+        party: g.party().map((k) => ({ formId: k.formId, level: k.level, hp: k.hp, maxHp: g.maxHp(k) })),
+        stored: g.stored().length,
+        items: { ...g.items() } as Record<string, number>,
+        marks: g.marks(),
+        areaId: g.world.get().position.areaId,
+        busy: systems?.busy() ?? false,
+        inBattle,
+        battles,
+      }),
+      lastBattle: () => last,
+      menuOpen: () => hud?.isOpen() ?? false,
+    };
+
+  for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
+  if (!game.scene.getScene(WORLD_SCENE_KEY)) game.scene.add(WORLD_SCENE_KEY, WorldScene, false);
+  game.scene.start(WORLD_SCENE_KEY, data);
+  return () => game.scene.stop(WORLD_SCENE_KEY);
+}
