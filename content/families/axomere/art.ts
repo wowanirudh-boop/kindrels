@@ -717,7 +717,7 @@ const axowraith = form({
       2,
       { role: 'feature' },
       // Ghost: the tail end and the belly fray into broad curling wisp lobes.
-      wispTrail('second', [-68, -139], [-92, -115], 72, { angle: 218, lobes: 3, curl: 0.8 }),
+      wispTrail('second', [-64, -138], [-98, -108], 62, { angle: 212, lobes: 3, curl: 0.35 }),
       wispTrail('second', [-46, -94], [14, -86], 64, { angle: 100, lobes: 3, curl: -0.5 }),
     ),
     px(
@@ -834,7 +834,7 @@ const axodelve = form({
       skin,
       ...leg('base', [40, -40], [62, -26], [62, -8], 13, 1, undefined, 1.25),
       // Terra: broad spade claws on the digging fore-foot.
-      ...spadeClaws('extra', [82, -10], 28, { n: 3, angle: 20, spread: 30 }),
+      ...spadeClaws('extra', [80, -16], 28, { n: 3, angle: 8, spread: 26 }),
       ...leg('base', [-42, -36], [-62, -24], [-56, -8], 13, -1, 'extra', 1.1),
     ),
     px(

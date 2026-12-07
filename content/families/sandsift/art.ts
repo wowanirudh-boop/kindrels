@@ -53,6 +53,9 @@ function frame(pts: P[], i: number) {
 }
 const R = (v: number) => Math.round(v);
 
+/** Round umber saddle spots on the back (patches, clipped to the body). */
+const spots = (...at: [number, number][]) => at.map(([x, y]) => mk(el('second', x, y, 17, 12, -10)));
+
 /** A row of keeled dorsal scales along the back (sub-parts), on points `from`..`to`. */
 function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 'second') {
   const out = [];
@@ -70,7 +73,7 @@ function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 's
           R(cy - f.ty * h),
           R(cx + f.tx * h),
           R(cy + f.ty * h),
-          R(Math.max(12, r * 0.5)),
+          R(Math.max(14, r * 0.55)),
         ),
         0.4,
       ),
@@ -133,15 +136,15 @@ const crust = (x0: number, x1: number, y: number, n: number) =>
 
 /** Stage 1: a hatchling sidewinding flat across the sand, only its head lifted. */
 const SAND: P[] = [
-  [-128, -10, 8],
-  [-100, -16, 14],
-  [-66, -30, 19],
-  [-30, -30, 22],
-  [4, -22, 24],
-  [36, -26, 24],
-  [60, -44, 23],
-  [74, -68, 22],
-  [96, -84, 21],
+  [-120, -10, 8],
+  [-94, -16, 14],
+  [-62, -30, 19],
+  [-28, -30, 22],
+  [4, -24, 24],
+  [36, -28, 24],
+  [58, -48, 23],
+  [68, -78, 22],
+  [88, -102, 21],
 ];
 const sandsift = form({
   id: 'sandsift',
@@ -154,36 +157,35 @@ const sandsift = form({
       'body',
       'body',
       1,
-      {
-        ...scales,
-        marking: { kind: 'spots', fill: 'second', n: 9, size: 0.15, seed: 3, area: [0, 0, 1, 0.8] },
-      },
+      scales,
       pa('base', tube(SAND)),
+      ...spots([-62, -40], [6, -36]),
       ...keels(SAND, 2, 6),
       flank(SAND, 1),
       ...rattle(SAND, 2),
       crust(-140, 70, -12, 6),
     ),
-    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(122, -94, 48, 31, 4)),
+    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(116, -116, 48, 31, 4)),
     belly(SAND, 1, [-140, 70, -12, 6]),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [120, -102],
-    [144, -102],
+      [114, -124],
+      [138, -124],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   },
-  head: [120, -98],
-  mouth: [162, -80],
+  head: [114, -120],
+  mouth: [156, -102],
   center: [-10, -30],
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck over a short sand body',
-  k: 0.9,
-  dx: -8,
+  k: 0.787,
+  dx: -13,
+  dy: 0,
 });
 
 /** Stage 2: coiled on the sand, rattle tail raised behind, neck drawn back in a striking S. */
@@ -211,12 +213,10 @@ const duneloop = form({
       'body',
       'body',
       1,
-      {
-        ...scales,
-        marking: { kind: 'spots', fill: 'second', n: 11, size: 0.13, seed: 5, area: [0, 0, 1, 0.85] },
-      },
+      scales,
       el('base', -30, -26, 86, 24),
       pa('base', tube(LOOP)),
+      ...spots([-90, -84], [-30, -32], [44, -86]),
       ...keels(LOOP, 3, 9),
       flank(LOOP, 3),
       ...rattle(LOOP, 3),
@@ -231,7 +231,7 @@ const duneloop = form({
       [68, -171],
       [88, -170],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
     lid: 0.15,
     tilt: 0.4,
@@ -242,8 +242,9 @@ const duneloop = form({
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck and a tail curled into a loop',
-  k: 0.92,
-  dx: 0,
+  k: 1.028,
+  dx: 3,
+  dy: -2,
 });
 
 /** Stage 3: the body wound up into a tall tower of three stacked coils, the neck rearing from the top. */
@@ -281,7 +282,7 @@ const NECK: P[] = [
 /** A pale star on the night-blue stripe at point i of a coil. */
 const star = (pts: P[], i: number) => {
   const [x, y] = band(pts)[i] as P;
-  return mk(ci('extra', R(x), R(y), 9));
+  return sub(ci('extra', R(x), R(y), 10), 0.4);
 };
 /** One coil of the tower: a tube with the star stripe and a star; the bottom coil is soil-crusted. */
 const coil = (id: string, pts: P[], z: number, at: number, soil = false) =>
@@ -326,7 +327,7 @@ const starwinder = form({
       [122, -294],
       [142, -289],
     ],
-    size: 20,
+    size: 27,
     iris: 'accent',
     lid: 0.2,
     tilt: 0.5,
@@ -337,8 +338,9 @@ const starwinder = form({
   motion: motion('slither', 'strike', 0.4, 0.03),
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'winds up into a tall tower of coils; a night-blue stripe with pale stars runs down its back',
-  k: 0.8,
-  dx: -2,
+  k: 0.701,
+  dx: -1,
+  dy: -5,
 });
 
 export default {
