@@ -232,7 +232,14 @@ const voidlidder = form({
       ),
     ),
     px('abdomen', 'tail1', 2, { marking: CHEV }, el('base', -44, -88, 58, 44, -14)),
-    px('brood', 'crest', 3, { role: 'hook' }, dots('second', BROOD.slice(0, 5), 12), dots('second', BROOD.slice(5), 11)),
+    px(
+      'brood',
+      'crest',
+      3,
+      { role: 'hook' },
+      dots('second', BROOD.slice(0, 5), 12),
+      dots('second', BROOD.slice(5), 11),
+    ),
     px(
       'body',
       'body',

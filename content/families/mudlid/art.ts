@@ -12,7 +12,16 @@ const r1 = (v: number) => Math.round(v);
  * a stepped glyph, moss on its top rim. (cx, cy) is the face centre; the slab is turned by `rot`
  * and its edge shows on the side given by (ex, ey).
  */
-function lid(cx: number, cy: number, rx: number, ry: number, rot: number, ex: number, ey: number, moss = true): Prim[] {
+function lid(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  ex: number,
+  ey: number,
+  moss = true,
+): Prim[] {
   const t = (rot * Math.PI) / 180;
   const P = (u: number, v: number): XY => [
     r1(cx + u * Math.cos(t) - v * Math.sin(t)),
@@ -41,7 +50,10 @@ const abdomen = (x: number, y: number, rx: number, ry: number, tilt: number) =>
     3,
     { surface: 'fur', belly: { fill: 'accent', depth: 0.2 } },
     el('base', x, y, rx, ry, tilt),
-    lw(`M${r1(x - rx * 0.6)} ${r1(y - ry * 0.45)}Q${x} ${r1(y - ry * 0.75)} ${r1(x + rx * 0.5)} ${r1(y - ry * 0.55)}`, 0.5),
+    lw(
+      `M${r1(x - rx * 0.6)} ${r1(y - ry * 0.45)}Q${x} ${r1(y - ry * 0.75)} ${r1(x + rx * 0.5)} ${r1(y - ry * 0.55)}`,
+      0.5,
+    ),
   );
 
 const BAND = { band: 'second' } as const;
@@ -102,7 +114,13 @@ const mudlid = form({
       ),
     ),
     abdomen(-38, -92, 42, 34, -10),
-    pc('body', 'body', 4, ...carapace('base', 26, -88, 34, 24, -6, 'base'), ...fangs('base', 'accent', 54, -74, 1, 20)),
+    pc(
+      'body',
+      'body',
+      4,
+      ...carapace('base', 26, -88, 34, 24, -6, 'base'),
+      ...fangs('base', 'accent', 54, -74, 1, 20),
+    ),
     pc(
       'legsN',
       'legBN',
@@ -179,12 +197,7 @@ const mudlatch = form({
   palette,
   pieces: [
     px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(-24, -158, 98, 28, -28, -4, 8)),
-    pc(
-      'hole',
-      'tail2',
-      1,
-      el('accent', 52, -9, 50, 8, 0),
-    ),
+    pc('hole', 'tail2', 1, el('accent', 52, -9, 50, 8, 0)),
     pc(
       'legsF',
       'legBF',

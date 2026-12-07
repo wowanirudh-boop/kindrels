@@ -5,10 +5,10 @@ export const brief: FamilyBrief = {
   familyId: familyId('mudlid'),
   version: 2,
   concept:
-    'A trapdoor spider whose abdomen ends in a hard ridged disc that plugs its burrow; on the ruin terraces the disc is carved like a stone seal. It grows from a level little burrower, to a head-down digger that tips its abdomen up so the seal faces the sky like a lid, to a reared-up guardian with forelegs high and fangs bared.',
+    'A trapdoor spider of the ruin terraces that closes its burrow with a round, carved sandstone lid hinged on silk. It grows from a little burrower standing on its own closed lid, to a digger head-down at the burrow mouth holding the lid open over its back, to a guardian reared up in a threat pose with the lid standing open behind it.',
   inspiration: [
-    'trapdoor spiders: stout furred legs, digging rake spines on the jaws, a silk-hinged soil lid over the burrow',
-    'the hourglass trapdoor spider, whose abdomen is cut off in a hard ridged disc that plugs the burrow',
+    'trapdoor spiders: stout glossy ochre bodies, a high head with big chelicerae, a silk-hinged soil lid over the burrow',
+    'the threat pose of burrowing spiders: front body lifted, front legs raised and spread, fangs bared',
     'carved round seal stones with stepped-square glyphs on overgrown step-pyramids',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
@@ -21,21 +21,21 @@ export const brief: FamilyBrief = {
   motion:
     'still, breathing idle; pounce attack out of the burrow (Mudvault strikes down from its rearing pose)',
   typeLogic:
-    'Terra: a burrower that lives in the soil, wears a soil crust on its back and plugs its hole with an earthen disc. Bug: an eight-legged spider with fangs and a cluster of eyes.',
-  palette: { base: '#B07A45', second: '#5C3D26', accent: '#C9BDA4', extra: '#7FA046' },
+    'Terra: a burrower that lives in the soil and closes its hole with a stone lid carved like a ruin seal. Bug: an eight-legged spider with a clear head-thorax and abdomen, banded bent legs and fangs.',
+  palette: { base: '#B07A45', second: '#D2C4A6', accent: '#5C3D26', extra: '#7FA046' },
   typeCueSlot: 'second',
   shapeCues: {
-    terra: 'a crust of soil with earth clods on the back and a flat earthen plug disc',
-    bug: 'eight stout jointed legs, a cephalothorax with two large and two small eyes, raking chelicerae with dark curved fangs',
+    terra:
+      'a thick round sandstone lid carved with a ring and a stepped glyph, moss on its rim, a dark burrow mouth',
+    bug: 'eight bent, splayed legs with pale bands, a head-thorax with two eyes and dark fangs, a round furred abdomen behind a waist',
   },
-  hook: 'the seal-disc abdomen: the furred abdomen narrows into a sandstone plug disc carved with stepped squares, like a burrow lid',
+  hook: 'the round carved sandstone burrow lid: closed under it, held open over its back, standing open behind it',
   anchors: [
-    'ochre clay body and legs with dark umber soil crust',
-    'two bead eyes with two small side eyes on a dark eye mound',
-    'raking fangs with spines',
-    'the rear sandstone disc with carved stepped squares',
+    'warm ochre body and legs with pale sandstone bands below the knee',
+    'two dark bead eyes on a high head, dark umber fangs',
+    'the thick round sandstone lid with a carved ring and stepped glyph',
   ],
-  eyes: 'two glossy bead eyes at the front of the carapace, with two small dark side eyes beside them',
+  eyes: 'two dark bead eyes on the front of the high head',
   stages: [
     {
       formId: formId('mudlid'),
@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'bug'],
       change:
-        'base: a small round burrower standing level on eight legs, its abdomen ending in a little sandstone plug carved with one stepped square',
+        'base: a small trapdoor spider standing level on its own closed burrow lid, a flat round sandstone slab carved with a ring and a stepped glyph',
       anatomy: ['legs', 'jaws', 'shell'],
     },
     {
@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'bug'],
       change:
-        'head down at the burrow mouth raking with its fangs, legs braced wide, the abdomen tipped up high so the disc (now with a second carved square and glyph notches) faces the sky like a lid',
+        'head down at the dark burrow mouth, fangs raking, legs braced wide; the hinged lid, now bigger and mossy, is swung open and held up over its back',
       anatomy: ['legs', 'jaws', 'shell'],
     },
     {
@@ -69,13 +69,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'bug'],
       change:
-        'rears up in a threat pose: the front body lifted high, the first two pairs of legs raised and spread, big chelicerae with bared fangs; the abdomen drops behind with a huge moss-grown stepped seal as its plug',
+        'rears up in a threat pose over the burrow: the front body lifted high, thick hairy front legs reaching up and forward, big fangs bared; the huge mossy lid stands open behind it',
       anatomy: ['legs', 'jaws', 'shell'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: no other arachnid yet; the Nutgrub and Mulchip lines are six-legged insects with plants, this is an eight-legged earth spider with a stone disc.',
-    'Archetypes avoided: a spider with a face pattern on its back; a giant hairy tarantula with a mask; a turtle-like shell creature; a round stone with legs (the disc is always the end of a furred abdomen).',
+    'Roster: Voidhatch is the darker rust-umber wolf spider with an egg sac; this line is lighter warm ochre and always has its stone lid as a separate hinged slab, never part of the body (so it cannot read as a shell or shield).',
+    'Archetypes avoided: a spider with a face pattern on its back; a giant hairy tarantula with a mask; a turtle-like shell creature; a crab (the head-thorax and abdomen stay split by a waist and the forelegs end in feet, not pincers).',
   ],
   nameNotes: 'Mud + lid (the burrow lid); + latch; + vault (a sealed ruin vault).',
   alternates: ['Mudplug', 'Mudseal'],

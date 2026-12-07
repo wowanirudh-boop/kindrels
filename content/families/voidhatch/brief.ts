@@ -4,35 +4,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('voidhatch'),
-  version: 1,
+  version: 2,
   concept:
-    'An ancient trapdoor spider of the red-rock desert burrows: a stout plum spider with a digging rake on its jaws whose abdomen ends in a hard, ribbed lid of packed soil and stone that plugs its burrow; grown, its whole abdomen is plated in stone.',
+    'A wolf spider mother of the red-rock desert burrows: a stout, hairy, rust-umber hunter with two big forward eyes that drags a round pale egg sac behind it from its spinnerets. Grown, it rears at the rim of its burrow with its front legs raised, its back heaped with riding spiderlings.',
   inspiration: [
-    'trapdoor spiders whose blunt, disc-ended abdomen plugs the burrow (a living-fossil spider lineage)',
-    'mud-brick and stone well lids of desert settlements',
-    'red-rock desert pebble pavements',
+    'wolf spiders: stout hairy hunters with a large forward pair of eyes, a pale stripe down the carapace and burrows in open ground',
+    'female wolf spiders, which drag their round egg sac from the spinnerets and later carry the hatched spiderlings on their back',
+    'red-rock desert sand and rust-stained stone',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
   plan: 'arachnid',
   motion:
-    'breathe idle, crouched over its burrow; Voidhatch pounces out of the hole, Voidlidder slams down with its forelegs',
+    'breathe idle; Voidhatch pounces from a low crouch, Voidlidder lunges down from its rearing pose at the burrow rim',
   typeLogic:
-    'Terra: a burrower that digs with the rake on its jaws and carries a lid of soil and stone as part of its body. Dark: an ambush hunter that waits unseen in the dark of its hole, plum-black with amber night eyes.',
-  palette: { base: '#6A3848', second: '#C8A27A', accent: '#F0A830', extra: '#2E1A22' },
+    'Terra: a ground hunter that digs a burrow in the red-rock sand, coloured like rust-stained stone with a sand stripe. Dark: a night hunter that waits in the dark of its burrow, with big dark eyes and amber fangs.',
+  palette: { base: '#7E4A30', second: '#DCC08F', accent: '#F0A830', extra: '#2E1E16' },
   typeCueSlot: 'second',
   shapeCues: {
-    terra:
-      'a round sand-clay lid of soil and stone, pebble dapples, stone plates, a digging rake of spines on the jaws',
-    dark: 'oxblood plum chitin, near-black fangs and belly, amber eyes glinting from shadow',
+    terra: 'sand stripe and sand chevrons on rust-umber, a dark burrow mouth under Voidlidder',
+    dark: 'two big dark forward eyes, a burrow-dark hole, amber fangs glinting',
   },
-  hook: 'the abdomen ends in a round, ribbed sand-clay lid dappled with pebbles, the plug of its burrow',
+  hook: 'a stout rust-umber wolf spider dragging a round pale egg sac at its spinnerets',
   anchors: [
-    'stout oxblood plum body on eight tapering, jointed legs with bristle tufts with dark tarsal hooks',
-    'bulbous jaws with a black fang and pale rake spines',
-    'amber eyes on a raised eye mound',
+    'stout rust-umber body with a sand stripe down the carapace and sand chevrons on the abdomen',
+    'bent, splayed legs with sand bands below the knee',
+    'two big dark eyes facing forward, amber fangs',
   ],
-  eyes: 'two amber bead eyes on a raised mound; Voidlidder narrows them under a heavy brow',
+  eyes: 'two big dark bead eyes on the front of the head, facing forward',
   stages: [
     {
       formId: formId('voidhatch'),
@@ -42,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'dark'],
       change:
-        'base: a stout spider, plump ribbed abdomen ending in a round flat sand-clay lid, bulbous jaws with a fang and rake spines, eight thick jointed legs',
+        'base: a stout wolf spider standing low and level on eight bent, splayed legs, a round pale egg sac held at its spinnerets behind the abdomen',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -54,18 +53,18 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'dark'],
       change:
-        'grows big and heavy and rears its front up, front legs raised and larger fangs bared; the abdomen is now armoured in overlapping sand-clay stone plates that lead back to a broader lid',
-      anatomy: ['legs', 'jaws', 'shell'],
+        'grows big and rears at the rim of its burrow, front legs raised and fangs bared; the egg sac has hatched and ten pale spiderlings ride heaped on its abdomen',
+      anatomy: ['legs', 'jaws'],
       branchNote:
         'Suggested condition: level up while dug in (holding a burrow move) in the red-rock desert.',
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: other arachnids (legs arching over a raised abdomen); the blunt disc-ended abdomen and stout legs set this one apart.',
-    'Archetypes avoided: a green and yellow striped spider with a horn and a face pattern on its back; a red and purple long-legged spider with a horn; a water spider with a bubble on its head.',
-    'The lid is part of the abdomen (ribbed chitin and packed soil), never a separate object, and it has no face.',
+    'Roster: Mudlid is the trapdoor spider with a stone lid (lighter ochre); Tenebrit is the plum harvestman. This line is darker rust-umber, never plum, and carries an egg sac, then spiderlings.',
+    'Archetypes avoided: a green and yellow striped spider with a horn and a face pattern on its back; a red and purple long-legged spider with a horn; a water spider with a bubble on its head. No raised tail: it must never read as a scorpion.',
   ],
-  nameNotes: 'Void (the dark hole of the burrow) + hatch (a trapdoor); void + warden (it guards the hole).',
-  alternates: ['Plughollow', 'Lidlurk', 'Burrowlid'],
-  lore: 'Desert children tell a lucky stone from a Voidhatch by tapping it: the stone stays still, the Voidhatch backs down into the dark.',
+  nameNotes:
+    'Void (the dark hole of the burrow) + hatch (the egg sac hatching); void + lidder. "Lidder" was chosen for the earlier trapdoor concept and fits a wolf spider less well.',
+  alternates: ['Broodhollow', 'Sacprowl'],
+  lore: 'Desert herders step around a pale ball rolling over the red sand at dusk: a Voidhatch is never far behind its egg sac.',
 };

@@ -49,15 +49,18 @@ function whip(pts: XY[]): Prim[] {
  */
 function palp(coxa: XY, elbow: XY, hand: XY, s: number, near: boolean, hookDeg: number): Prim[] {
   const out: Prim[] = [
-    ca('base', coxa[0], coxa[1], elbow[0], elbow[1], 9.5 * s, 9 * s),
-    sub(ca('base', elbow[0], elbow[1], hand[0], hand[1], 9 * s, 10 * s), 0.45),
+    ca('base', coxa[0], coxa[1], elbow[0], elbow[1], 9 * s, 8 * s),
+    sub(ca('base', elbow[0], elbow[1], hand[0], hand[1], 8 * s, 9.5 * s), 0.45),
     ...claws('accent', [hand], 20 * s, hookDeg, 0.6),
   ];
   if (near) {
-    // Spines on the inside of the femur and tibia: the vinegaroon's raking palp teeth.
-    const m1: XY = [r((coxa[0] + elbow[0]) / 2), r((coxa[1] + elbow[1]) / 2)];
-    const m2: XY = [r((elbow[0] + hand[0]) / 2), r((elbow[1] + hand[1]) / 2)];
-    out.push(...claws('accent', [m1, m2], 14 * s, hookDeg + 10, 0.2));
+    // Spines: forward off the femur and up off the tibia, the vinegaroon's raking palp teeth.
+    const deg = (a: XY, b: XY) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    const at = (a: XY, b: XY, u: number): XY => [r(a[0] + (b[0] - a[0]) * u), r(a[1] + (b[1] - a[1]) * u)];
+    out.push(
+      ...claws('accent', [at(coxa, elbow, 0.6)], 15 * s, deg(coxa, elbow) + 90, -0.2),
+      ...claws('accent', [at(elbow, hand, 0.5)], 15 * s, deg(elbow, hand) - 90, 0.2),
+    );
   }
   return out;
 }
@@ -103,7 +106,7 @@ const cowlspin = form({
       ...aLeg('base', [[22, -38], [22, -66], [24, -16]], 5.6),
       ...aLeg('base', [[4, -36], [-22, -62], [-40, -16]], 5.6),
     ),
-    pc('palpF', 'armF', 2, ...palp([54, -46], [60, -122], [88, -112], 1.2, false, 120)),
+    pc('palpF', 'armF', 2, ...palp([54, -46], [56, -112], [88, -124], 1, false, 110)),
     px(
       'tail',
       'tail1',
@@ -115,7 +118,8 @@ const cowlspin = form({
         [-84, -56],
         [-96, -74],
         [-104, -98],
-        [-108, -126],
+        [-108, -124],
+        [-108, -148],
       ]),
     ),
     px(
@@ -135,7 +139,7 @@ const cowlspin = form({
       ...aLeg('base', [[38, -28], [66, -54], [88, -5]], 6.6, { band: 'second' }),
     ),
     pc('feeler', 'legFN', 7, ...aLeg('base', [[62, -34], [86, -56], [104, -46], [114, -26]], 5.8, { band: 'second' })),
-    px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -34], [82, -104], [108, -86], 1.4, true, 125)),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -36], [78, -92], [110, -96], 1.1, true, 110)),
   ],
   eyes: {
     style: 'bead',
@@ -175,7 +179,7 @@ const cowlfang = form({
       ...aLeg('base', [[13, -69], [14, -98], [8, -16]], 6),
       ...aLeg('base', [[-2, -58], [-30, -84], [-48, -16]], 6),
     ),
-    pc('palpF', 'armF', 2, ...palp([36, -92], [26, -168], [56, -176], 1.3, false, 100)),
+    pc('palpF', 'armF', 2, ...palp([36, -92], [22, -160], [52, -186], 1.1, false, 90)),
     px(
       'tail',
       'tail1',
@@ -186,8 +190,8 @@ const cowlfang = form({
         [-64, -60],
         [-74, -90],
         [-84, -118],
-        [-98, -138],
-        [-114, -146],
+        [-94, -140],
+        [-106, -152],
       ]),
     ),
     px(
@@ -207,7 +211,7 @@ const cowlfang = form({
       ...aLeg('base', [[32, -68], [64, -92], [82, -5]], 7.2, { band: 'second' }),
     ),
     pc('feeler', 'legFN', 7, ...aLeg('base', [[49, -85], [80, -104], [102, -90], [114, -64]], 6, { band: 'second' })),
-    px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [88, -146], [114, -136], 1.5, true, 115)),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [84, -140], [114, -146], 1.25, true, 105)),
   ],
   eyes: {
     style: 'bead',
