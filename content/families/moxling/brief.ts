@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'extra',
   shapeCues: {
     normal: 'plain sage hide, a round lizard body and simple rounded snout',
-    dragon: 'a spiny nuchal crest, rib struts through the wing membranes, rust wing bars, curved horns and a stepped head crest',
+    dragon:
+      'a spiny nuchal crest, rib struts through the wing membranes, rust wing bars, curved horns and a stepped head crest',
   },
   hook: 'rib-strutted skin wings plus a bright yellow throat dewlap',
   anchors: [
@@ -60,7 +61,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['normal', 'dragon'],
-      change: 'a big drake with a long neck, curved horns and a stepped ruin crest; the wings still show rib struts',
+      change:
+        'a big drake with a long neck, curved horns and a stepped ruin crest; the wings still show rib struts',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
     },
   ],

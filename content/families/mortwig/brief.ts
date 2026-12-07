@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['dark', 'bug'],
-      change: 'grows the flared dead-leaf shield over its thorax; the abdomen lies back under folded leaf wings',
+      change:
+        'grows the flared dead-leaf shield over its thorax; the abdomen lies back under folded leaf wings',
       anatomy: ['legs', 'claws', 'jaws', 'tail', 'wings'],
     },
     {

@@ -1,5 +1,21 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, jointLeg, lf, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'mortwig';
 /** Dead-leaf brown, dry tan veins, violet eyespots, dark umber display face. */
@@ -30,13 +46,21 @@ function rag(fill: Slot, p0: XY, p1: XY, w: number, bend: number, n: number) {
     }
     return out;
   };
-  return pa(fill, `M${p0[0]} ${p0[1]}L${side(1).join('L')}L${p1[0]} ${p1[1]}L${side(-1).reverse().join('L')}Z`);
+  return pa(
+    fill,
+    `M${p0[0]} ${p0[1]}L${side(1).join('L')}L${p1[0]} ${p1[1]}L${side(-1).reverse().join('L')}Z`,
+  );
 }
 
 /** Leaf veins: a bowed midrib and `k` side veins running forward to alternate edges. */
 function veins(p0: XY, p1: XY, w: number, bend: number, k: number) {
   const [m] = along(p0, p1, bend, 0.5);
-  const out = [lw(`M${p0[0]} ${p0[1]}Q${R(2 * m[0] - (p0[0] + p1[0]) / 2)} ${R(2 * m[1] - (p0[1] + p1[1]) / 2)} ${R(p0[0] + (p1[0] - p0[0]) * 0.9)} ${R(p0[1] + (p1[1] - p0[1]) * 0.9)}`, 0.7)];
+  const out = [
+    lw(
+      `M${p0[0]} ${p0[1]}Q${R(2 * m[0] - (p0[0] + p1[0]) / 2)} ${R(2 * m[1] - (p0[1] + p1[1]) / 2)} ${R(p0[0] + (p1[0] - p0[0]) * 0.9)} ${R(p0[1] + (p1[1] - p0[1]) * 0.9)}`,
+      0.7,
+    ),
+  ];
   for (let i = 0; i < k; i++) {
     const t = 0.22 + (0.56 * i) / Math.max(1, k - 1);
     const [a] = along(p0, p1, bend, t);
@@ -58,9 +82,21 @@ function raptor(sh: XY, el0: XY, top: XY, s: number) {
   return [
     ca('base', sh[0], sh[1], el0[0], el0[1], s * 0.9, s * 0.8),
     ca('base', el0[0], el0[1], top[0], top[1], s, s * 0.8),
-    mk(el('extra', m[0], m[1] - s * 0.1, s * 1.6, s * 0.7, R((Math.atan2(top[1] - el0[1], top[0] - el0[0]) * 180) / Math.PI))),
+    mk(
+      el(
+        'extra',
+        m[0],
+        m[1] - s * 0.1,
+        s * 1.6,
+        s * 0.7,
+        R((Math.atan2(top[1] - el0[1], top[0] - el0[0]) * 180) / Math.PI),
+      ),
+    ),
     mk(ci('accent', m[0], m[1] - s * 0.1, s * 0.5)),
-    sub(ca('second', top[0] - 2, top[1] + s * 0.9, el0[0] + s * 1.6, el0[1] + s * 0.9, s * 0.5, s * 0.46), 0.45),
+    sub(
+      ca('second', top[0] - 2, top[1] + s * 0.9, el0[0] + s * 1.6, el0[1] + s * 0.9, s * 0.5, s * 0.46),
+      0.45,
+    ),
     ...claws('second', [P(0.35, s * 1.3), P(0.7, s * 1.3)], s, 110, 0.3),
   ];
 }
@@ -70,7 +106,10 @@ const head = (x: number, y: number, s: number) => [
   po('base', x - s, y - s * 0.2, x + s, y - s * 0.4, x + s * 0.2, y + s * 0.9),
   po('base', x - s * 0.5, y - s * 0.3, x - s * 0.2, y - s * 1.35, x + s * 0.25, y - s * 0.35),
   sub(po('second', x - s * 0.1, y + s * 0.3, x + s * 0.5, y + s * 0.25, x + s * 0.2, y + s * 0.9), 0.45),
-  lw(`M${R(x + s * 0.2)} ${R(y - s * 0.4)}Q${R(x + s * 0.9)} ${R(y - s * 1.4)} ${R(x + s * 1.9)} ${R(y - s * 1.6)}`, 0.8),
+  lw(
+    `M${R(x + s * 0.2)} ${R(y - s * 0.4)}Q${R(x + s * 0.9)} ${R(y - s * 1.4)} ${R(x + s * 1.9)} ${R(y - s * 1.6)}`,
+    0.8,
+  ),
 ];
 
 const walk = (fill: Slot, a: XY[], b: XY[], r: number) => [

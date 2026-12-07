@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, ln, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'moxling';
 /** Sage hide, cream belly and wing membranes, yellow dewlap, rust wing bars and horns. */
@@ -9,7 +24,19 @@ const R = Math.round;
 
 /** A clawed lizard leg (haunch, shin, a paw with toe seams and cream claws). */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.72, fill: 'base', foot: 'paw', toes: 3, claws: 'second', footLen: t * 2.4, dir });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.72,
+    fill: 'base',
+    foot: 'paw',
+    toes: 3,
+    claws: 'second',
+    footLen: t * 2.4,
+    dir,
+  });
 
 /**
  * A rib-strutted skin wing: `n` rib struts fanning from `root` between angles a0 and a1 (degrees,
@@ -39,7 +66,10 @@ function ribWing(root: XY, a0: number, a1: number, n: number, len: number, spar 
 
 /** A pointed yellow dewlap hanging from the throat at (x, y), `h` long, with two fold lines. */
 const dewlap = (x: number, y: number, h: number, w: number) => [
-  pa('accent', `M${x - w * 0.5} ${y}Q${x - w * 0.5} ${y + h * 0.6} ${x + w * 0.3} ${y + h}Q${x + w * 0.7} ${y + h * 0.45} ${x + w * 0.7} ${y - 2}Z`),
+  pa(
+    'accent',
+    `M${x - w * 0.5} ${y}Q${x - w * 0.5} ${y + h * 0.6} ${x + w * 0.3} ${y + h}Q${x + w * 0.7} ${y + h * 0.45} ${x + w * 0.7} ${y - 2}Z`,
+  ),
   lw(`M${x} ${y + 4}Q${x + w * 0.05} ${y + h * 0.5} ${x + w * 0.28} ${y + h * 0.86}`, 0.6),
 ];
 
@@ -64,7 +94,10 @@ const head = (x: number, y: number, s: number) => {
       'base',
       `M${P(-0.85, -0.2)}Q${P(-0.5, -0.78)} ${P(0.2, -0.7)}Q${P(1.1, -0.55)} ${P(1.55, -0.05)}Q${P(1.62, 0.3)} ${P(1.3, 0.42)}Q${P(0.4, 0.68)} ${P(-0.7, 0.55)}Z`,
     ),
-    sub(pa('base', `M${P(-0.3, -0.62)}Q${P(0.3, -0.86)} ${P(0.8, -0.5)}Q${P(0.3, -0.5)} ${P(-0.3, -0.5)}Z`), 0.5),
+    sub(
+      pa('base', `M${P(-0.3, -0.62)}Q${P(0.3, -0.86)} ${P(0.8, -0.5)}Q${P(0.3, -0.5)} ${P(-0.3, -0.5)}Z`),
+      0.5,
+    ),
     ln(`M${P(1.5, 0.2)}Q${P(0.8, 0.36)} ${P(0, 0.26)}`),
     lw(`M${P(1.38, -0.12)}l3 -2`, 0.6),
   ];
@@ -224,8 +257,32 @@ const moxiglide = form({
 
 /** Curved ivory horns sweeping back from the crown at (x, y), with growth rings, and a stepped ruin crest. */
 const crown = (x: number, y: number, s: number) => [
-  po('extra', x - s * 1.3, y + s * 0.1, x - s * 1.3, y - s * 0.3, x - s * 0.9, y - s * 0.3, x - s * 0.9, y - s * 0.7, x - s * 0.5, y - s * 0.7, x - s * 0.5, y - s * 1.05, x - s * 0.1, y - s * 1.05, x + s * 0.1, y - s * 0.2),
-  sub(pa('second', `M${R(x - s * 0.1)} ${R(y - s * 0.5)}Q${R(x - s * 0.2)} ${R(y - s * 1.5)} ${R(x - s * 1.2)} ${R(y - s * 1.6)}Q${R(x - s * 0.5)} ${R(y - s * 1.2)} ${R(x + s * 0.4)} ${R(y - s * 0.4)}Z`), 0.5),
+  po(
+    'extra',
+    x - s * 1.3,
+    y + s * 0.1,
+    x - s * 1.3,
+    y - s * 0.3,
+    x - s * 0.9,
+    y - s * 0.3,
+    x - s * 0.9,
+    y - s * 0.7,
+    x - s * 0.5,
+    y - s * 0.7,
+    x - s * 0.5,
+    y - s * 1.05,
+    x - s * 0.1,
+    y - s * 1.05,
+    x + s * 0.1,
+    y - s * 0.2,
+  ),
+  sub(
+    pa(
+      'second',
+      `M${R(x - s * 0.1)} ${R(y - s * 0.5)}Q${R(x - s * 0.2)} ${R(y - s * 1.5)} ${R(x - s * 1.2)} ${R(y - s * 1.6)}Q${R(x - s * 0.5)} ${R(y - s * 1.2)} ${R(x + s * 0.4)} ${R(y - s * 0.4)}Z`,
+    ),
+    0.5,
+  ),
   lw(`M${R(x - s * 0.2)} ${R(y - s * 1.0)}l${R(s * 0.3)} ${R(s * 0.06)}`, 0.6),
   lw(`M${R(x - s * 0.55)} ${R(y - s * 1.35)}l${R(s * 0.16)} ${R(s * 0.2)}`, 0.6),
 ];
@@ -271,8 +328,6 @@ const moxidrake = form({
       el('base', -6, -98, 72, 38, -10),
       pa('base', 'M22 -128Q58 -150 74 -196L102 -182Q86 -136 52 -94Z'),
       spines([-40, -132], [72, -200], 8, 13, 13),
-      lw('M66 -150Q74 -144 84 -148', 0.6),
-      lw('M60 -128Q68 -122 78 -126', 0.6),
     ),
     px(
       'legs',
