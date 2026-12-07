@@ -30,10 +30,10 @@ const head = (x: number, y: number, r: number) => [
   ci('base', x - r * 0.82, y - r * 0.38, Math.max(7, r * 0.22)),
   el('base', x, y, r * 1.25, r * 0.8),
   mk(el('second', x + r * 0.55, y + r * 0.42, r * 0.95, r * 0.46, -6)),
-  el('second', x + r * 1.08, y + r * 0.2, r * 0.46, r * 0.36, -6),
+  sub(el('second', x + r * 1.08, y + r * 0.2, r * 0.46, r * 0.36, -6), 0.5),
   sub(el('extra', x + r * 1.3, y - r * 0.12, Math.max(8, r * 0.22), Math.max(6.5, r * 0.15)), 0.4),
-  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.12)}l${r1(r * 0.36)} ${r1(-r * 0.04)}`, 0.6),
-  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.28)}l${r1(r * 0.36)} ${r1(r * 0.04)}`, 0.6),
+  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.12)}L${r1(x + r * 1.26)} ${r1(y + r * 0.08)}`, 0.6),
+  lw(`M${r1(x + r * 0.9)} ${r1(y + r * 0.28)}L${r1(x + r * 1.26)} ${r1(y + r * 0.32)}`, 0.6),
   lw(
     `M${r1(x + r * 1.45)} ${r1(y + r * 0.42)}Q${r1(x + r * 1.1)} ${r1(y + r * 0.66)} ${r1(x + r * 0.7)} ${r1(y + r * 0.52)}`,
     0.8,
@@ -83,7 +83,10 @@ function tail(pts: T[]) {
   for (let i = 1; i < pts.length - 1; i++) {
     const [x, y, r] = pts[i] as T;
     out.push(
-      lw(`M${r1(x - r * 0.2)} ${r1(y - r * 0.8)}q${r1(r * 0.4)} ${r1(r * 0.8)} 0 ${r1(r * 1.6)}`, 0.6),
+      lw(
+        `M${r1(x - r * 0.2)} ${r1(y - r * 0.8)}Q${r1(x + r * 0.2)} ${r1(y)} ${r1(x - r * 0.2)} ${r1(y + r * 0.8)}`,
+        0.6,
+      ),
     );
   }
   return out;
