@@ -186,6 +186,8 @@ export interface TeamRun {
   byType: Map<string, Tally>;
   meanTurns: number;
   turnLimit: number;
+  /** Wins per side (a draw counts half to each). */
+  sideWins: [number, number];
   errors: string[];
 }
 
@@ -211,6 +213,7 @@ export function teamBattles(o: TeamOptions): TeamRun {
     byType: new Map(),
     meanTurns: 0,
     turnLimit: 0,
+    sideWins: [0, 0],
     errors: [],
   };
   let turns = 0;
@@ -245,6 +248,7 @@ export function teamBattles(o: TeamOptions): TeamRun {
     const rosters: [BattleKindrel[], BattleKindrel[]] = [a, b];
     for (const side of [0, 1] as const) {
       const res = outcome(r, side);
+      out.sideWins[side] += res === 'win' ? 1 : res === 'draw' ? 0.5 : 0;
       for (const k of rosters[side]) {
         for (const t of k.types) tallyOf(out.byType, t).add(res);
         for (const m of k.moves) moveStat(out.moves, m.moveId).carried++;

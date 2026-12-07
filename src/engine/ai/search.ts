@@ -33,6 +33,7 @@ import {
 } from '../battle/core';
 import type { EffectRegistry } from '../battle/effects/registry';
 import { COOP_COMBO_POWER_MUL, comboCost, WITHDRAW_KIND } from '../battle/features';
+import { FOLLOWING_WIND_SPEED_MUL, isBattleWeather, isTerrainId, WEATHER_TO_FIELD } from '../battle/field';
 import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed } from '../battle/view';
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
@@ -66,6 +67,15 @@ export const PAYOFF = Object.freeze({
   CALL_RATE_TARGET: 0.2,
   /** Payoff per unit of Call rate above the target, divided by the profile's Call-use weight. */
   CALL_OVERUSE: 600,
+  /**
+   * Lasting status effects (T25b, balance proposal P4): own stat raises, weather, terrain and
+   * own side conditions are worth their forecast change in the user's best hit on the foe and
+   * the foe's best hit on the user, counted for this many future turns. The one-turn payoff
+   * alone cannot see a benefit that starts next turn, so the AI never set up.
+   */
+  SETUP_HORIZON: 1.5,
+  /** Worth per horizon turn of making the user faster than the foe it was slower than. */
+  SPEED_FLIP: 6,
 });
 
 /** The decision context: one per decision. */
@@ -281,15 +291,105 @@ const STATUS_VALUE: Record<string, number> = {
 };
 const VOLATILE_VALUE: Record<string, number> = { confused: 7, bound: 4, provoked: 5, drawFire: 3 };
 
+const STAGE_CAP = 6;
+
+/**
+ * The view after a status move's lasting effects (own stat raises, weather, terrain, own side
+ * conditions), or null when it has none that change anything. Chance effects are left out.
+ */
+export function lastingView(ctx: Ctx, v: SideView, user: Fighter, m: MoveDef): SideView | null {
+  if (m.category !== 'status' || !user.own) return null;
+  let out = v;
+  let changed = false;
+  for (const e of m.effects) {
+    if (((e.chance as number | undefined) ?? 100) < 100) continue;
+    const self = e.self === true || m.target === 'self';
+    if (e.kind === 'stages' && self && (e.by as number) > 0) {
+      const stat = e.stat as string;
+      out = patchOwn(out, user.ref.slot, (o) => {
+        const cur = (o.stages as Record<string, number | undefined>)[stat] ?? 0;
+        const next = Math.min(STAGE_CAP, cur + (e.by as number));
+        if (next !== cur) changed = true;
+        return { ...o, stages: { ...o.stages, [stat]: next } };
+      });
+    } else if (e.kind === 'terrain' && isTerrainId(e.terrain) && out.field.terrain !== e.terrain) {
+      out = { ...out, field: { ...out.field, terrain: e.terrain } };
+      changed = true;
+    } else if (e.kind === 'weather' && isBattleWeather(e.weather)) {
+      const w = WEATHER_TO_FIELD[e.weather];
+      if (out.field.weather !== w) {
+        out = { ...out, field: { ...out.field, weather: w } };
+        changed = true;
+      }
+    } else if (e.kind === 'sideCondition' && e.side === 'own') {
+      const c = e.condition as string;
+      const conds = out.field.sideConditions[ctx.me];
+      if (conds[c] === undefined) {
+        const sc = out.field.sideConditions.slice() as SideView['field']['sideConditions'];
+        sc[ctx.me] = { ...conds, [c]: 1 };
+        out = { ...out, field: { ...out.field, sideConditions: sc } };
+        changed = true;
+      }
+    }
+  }
+  return changed ? out : null;
+}
+
+/** The best expected hit, in per cent of the target's maximum HP, of `from`'s moves on `to`. */
+function bestHitPct(ctx: Ctx, v: SideView, from: SlotRef, to: SlotRef, moves: readonly string[]): number {
+  const target = fighterAt(v, to, ctx.beliefs.priors);
+  if (!target || target.maxHp <= 0) return 0;
+  let best = 0;
+  for (const id of moves) {
+    const m = ctx.data.moves.get(id as MoveDef['id']);
+    if (!m || m.category === 'status') continue;
+    best = Math.max(best, expectedDamage(v, from, m.id, to, ctx.data, ctx.beliefs.priors));
+  }
+  return (best * 100) / target.maxHp;
+}
+
+function speedWith(v: SideView, f: Fighter, side: SideId): number {
+  const wind = v.field.sideConditions[side]?.followingWind !== undefined;
+  return viewSpeed(f) * (wind ? FOLLOWING_WIND_SPEED_MUL : 1);
+}
+
+/**
+ * The future worth of a status move's lasting effects (see `PAYOFF.SETUP_HORIZON`), before the
+ * profile and safety weights: the gain in the user's best hit on `target`, the fall in the
+ * target's best hit on the user (which can be negative when the field helps the foe), and a
+ * speed flip. `after` is `lastingView`'s result.
+ */
+export function lastingWorth(ctx: Ctx, v: SideView, after: SideView, user: Fighter, target: Fighter): number {
+  const ownMoves = user.moves.map((x) => x.moveId as string);
+  const foeMoves = ctx.beliefs.foeMoves(target.view) as readonly string[];
+  const userAfter = fighterAt(after, user.ref, ctx.beliefs.priors) as Fighter;
+  const offence =
+    bestHitPct(ctx, after, user.ref, target.ref, ownMoves) -
+    bestHitPct(ctx, v, user.ref, target.ref, ownMoves);
+  const defence =
+    bestHitPct(ctx, v, target.ref, user.ref, foeMoves) -
+    bestHitPct(ctx, after, target.ref, user.ref, foeMoves);
+  const foeSpeed = speedWith(v, target, ctx.foe);
+  const flip =
+    speedWith(v, user, ctx.me) <= foeSpeed && speedWith(after, userAfter, ctx.me) > foeSpeed
+      ? PAYOFF.SPEED_FLIP
+      : 0;
+  return PAYOFF.SETUP_HORIZON * (offence + defence + flip);
+}
+
 /** The value of a move's non-damage effects, from `user` (own) on `target`. */
 function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | null, m: MoveDef): number {
   const p = ctx.profile;
   let total = 0;
   const foeThreat = target ? 1 - target.hp / Math.max(1, target.maxHp) : 0;
   const safety = Math.max(0, Math.min(1, user.hp / Math.max(1, user.maxHp) - 0.25));
+  const after = target ? lastingView(ctx, v, user, m) : null;
+  if (after && target) total += lastingWorth(ctx, v, after, user, target) * p.setup * safety;
   for (const e of m.effects) {
     const chance = ((e.chance as number | undefined) ?? 100) / 100;
     const self = e.self === true || m.target === 'self' || m.target === 'selfOrAlly' || m.target === 'ally';
+    // Lasting effects already valued by `lastingWorth` (a status move's certain effects).
+    if (after && chance === 1 && isLasting(e, self)) continue;
     switch (e.kind) {
       case 'stages': {
         const by = e.by as number;
@@ -354,6 +454,15 @@ function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | nul
     }
   }
   return total;
+}
+
+function isLasting(e: EffectSpec, self: boolean): boolean {
+  return (
+    (e.kind === 'stages' && self && (e.by as number) > 0) ||
+    e.kind === 'weather' ||
+    e.kind === 'terrain' ||
+    (e.kind === 'sideCondition' && e.side === 'own')
+  );
 }
 
 function staminaValue(s: number): number {
