@@ -25,7 +25,15 @@ function frame(sp: S3[], i: number) {
 const leg = (fill: 'base' | 'second', p: XY[], r: number): Prim[] =>
   p.slice(1).map((q, i) => {
     const a = p[i] as XY;
-    const c = ca(fill, a[0], a[1], q[0], q[1], r1(Math.max(5.8, r * (1 - 0.1 * i))), r1(Math.max(5.8, r * (0.9 - 0.1 * i))));
+    const c = ca(
+      fill,
+      a[0],
+      a[1],
+      q[0],
+      q[1],
+      r1(Math.max(5.8, r * (1 - 0.1 * i))),
+      r1(Math.max(5.8, r * (0.9 - 0.1 * i))),
+    );
     return i ? sub(c, 0.45) : c;
   });
 
@@ -97,7 +105,15 @@ const tailLegs = (sp: S3[], a: XY[], b: XY[]): Prim[] => {
  * The head: a flat armoured plate (a raised dark crest plate when `crest`), segmented antennae
  * and the violet forcipules hooking forward from under it (`open` spreads them apart).
  */
-function head(x: number, y: number, s: number, tilt: number, ant: XY[][], open: number, crest: boolean): Prim[] {
+function head(
+  x: number,
+  y: number,
+  s: number,
+  tilt: number,
+  ant: XY[][],
+  open: number,
+  crest: boolean,
+): Prim[] {
   const a = (tilt * Math.PI) / 180;
   const P = (u: number, v: number): XY => [
     r1(x + (u * Math.cos(a) - v * Math.sin(a)) * s),
@@ -142,7 +158,15 @@ const sumpcrawl = form({
       'head',
       6,
       { surface: 'chitin' },
-      ...head(84, -66, 1.05, 6, [ant(98, -76, 116, -92, 128, -110), ant(92, -78, 100, -100, 102, -118)], 0, false),
+      ...head(
+        84,
+        -66,
+        1.05,
+        6,
+        [ant(98, -76, 116, -92, 128, -110), ant(92, -78, 100, -100, 102, -118)],
+        0,
+        false,
+      ),
     ),
   ],
   eyes: {
@@ -192,7 +216,15 @@ const sumpmaw = form({
       'head',
       6,
       { surface: 'chitin' },
-      ...head(60, -152, 1.25, 14, [ant(82, -168, 106, -174, 126, -160), ant(74, -170, 94, -188, 118, -192)], 26, true),
+      ...head(
+        60,
+        -152,
+        1.25,
+        14,
+        [ant(82, -168, 106, -174, 126, -160), ant(74, -170, 94, -188, 118, -192)],
+        26,
+        true,
+      ),
     ),
   ],
   eyes: {

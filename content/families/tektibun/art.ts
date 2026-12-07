@@ -26,7 +26,7 @@ function mantle(
   sweep: number,
   gap = 9,
   pits = true,
-  under: 'accent' | 'extra' = 'accent',
+  under: 'accent' | 'base' = 'accent',
 ): Prim[] {
   const P = (a: number, k: number, l = 0): string => {
     const t = (a * Math.PI) / 180;
@@ -135,10 +135,10 @@ const tektiflare = form({
   surface: 'stone',
   pieces: [
     pc('legsF', 'legBN', 1, ...leg([-56, -48], [-78, -12], 15), ...leg([80, -46], [104, -12], 14)),
-    px('body', 'body', 2, {}, el('base', 10, -62, 96, 40, 0)),
-    px('quills', 'body', 3, { role: 'hook' }, ...mantle([-14, -76], 100, 64, 30, 194, 6, 2, 32, 16)),
+    px('body', 'body', 2, {}, el('base', 14, -62, 86, 40, 0)),
+    px('quills', 'body', 3, { role: 'hook' }, ...mantle([-6, -80], 88, 70, 30, 190, 6, 2, 30, 14)),
     px('crest', 'crest', 4, { role: 'feature' }, ...crest([74, -112], [-6, -172], 40)),
-    px('head', 'head', 5, {}, ...ear(86, -94, 1.4), ...face([104, -70], 32, 26, [150, -60], 10)),
+    px('head', 'head', 5, {}, ...ear(88, -92, 1.15), ...face([104, -70], 32, 26, [150, -60], 10)),
     pc('legs', 'legFN', 6, ...leg([-36, -44], [-28, -12], 16), ...leg([62, -44], [52, -12], 15)),
   ],
   eyes: {
@@ -170,7 +170,7 @@ const tektiforge = form({
   pieces: [
     pc('legsF', 'legBN', 1, ...leg([-50, -60], [-70, -12], 17), ...leg([40, -60], [58, -12], 16)),
     px('body', 'body', 2, {}, el('base', 4, -84, 70, 44)),
-    px('quills', 'body', 3, { role: 'hook' }, ...mantle([-10, -116], 80, 70, -6, 246, 8, 2, 42, 0, 7, false, 'extra')),
+    px('quills', 'body', 3, { role: 'hook' }, ...mantle([-10, -116], 80, 70, -6, 246, 8, 2, 42, 0, 7, false, 'base')),
     px('crest', 'crest', 4, { role: 'feature' }, ...crest([40, -158], [70, -214], 36)),
     px('head', 'head', 5, {}, ...face([66, -62], 30, 26, [102, -38], 9)),
     pc('legs', 'legFN', 6, ...leg([-26, -56], [-40, -12], 18), ...leg([56, -50], [80, -12], 17)),

@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ghost', 'bug'],
-      change: 'base: a short juvenile of nine rings curled in a C on its side, legs tucked inward, its tail thinning into two wisps',
+      change:
+        'base: a short juvenile of nine rings curled in a C on its side, legs tucked inward, its tail thinning into two wisps',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
@@ -48,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ghost', 'bug'],
-      change: 'uncurled: long and low with eleven rings crawling on a fringe of short legs; the tail rings thin into two drifting wisps',
+      change:
+        'uncurled: long and low with eleven rings crawling on a fringe of short legs; the tail rings thin into two drifting wisps',
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {

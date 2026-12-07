@@ -166,7 +166,8 @@ const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, clawed 
 const nap = (pts: XY[]) => pts.map(([x, y]) => lw(`M${x - 10} ${y}Q${x} ${y - 7} ${x + 10} ${y + 2}`, 0.6));
 
 /** A tail: short, thin and naked, held low. */
-const tail = (a: XY, b: XY, t: number) => pc('tail', 'tail1', 2, ca('second', a[0], a[1], b[0], b[1], t, 5.5));
+const tail = (a: XY, b: XY, t: number) =>
+  pc('tail', 'tail1', 2, ca('second', a[0], a[1], b[0], b[1], t, 6.5));
 
 /** Earth packed in the shoulder fur: velvet locks with ochre clods and dark stones caught in them. */
 const ruff = (locks: [XY, XY, number][], clods: number[][], stones: [number, number, number][]) =>
@@ -239,7 +240,7 @@ const loambore = form({
   pieces: [
     pc('footF', 'legBF', 1, ...hind([-70, -100], [-90, -60], [-102, -16], 17, 14)),
     pc('handF', 'legFF', 1, ...hand([40, -70], [62, -30], 15, 16, 12, 15, 3, 16)),
-    tail([-84, -118], [-110, -104], 7),
+    tail([-84, -118], [-108, -106], 8),
     px(
       'body',
       'body',
@@ -304,14 +305,14 @@ const loamhulk = form({
   surface: 'fur',
   pieces: [
     pc('footF', 'legBF', 1, ...hind([-92, -50], [-80, -34], [-96, -16], 17, 14, false)),
-    pc('handF', 'legFF', 1, ...hand([50, -100], [66, -30], 24, 24, 16, 8, 4, 26)),
-    tail([-110, -34], [-140, -26], 8),
+    pc('handF', 'legFF', 1, ...hand([50, -100], [66, -40], 24, 24, 16, 8, 4, 26)),
+    tail([-110, -34], [-132, -28], 8),
     px(
       'body',
       'body',
       3,
       fur,
-      pa('base', 'M-116 -28C-132 -84 -100 -150 -30 -168C24 -180 76 -156 88 -110L74 -46Q0 -24 -116 -28Z'),
+      pa('base', 'M-116 -28C-132 -84 -96 -160 -26 -182C24 -196 76 -160 88 -110L74 -46Q0 -24 -116 -28Z'),
       ...nap([
         [-80, -110],
         [-30, -140],
@@ -323,14 +324,14 @@ const loamhulk = form({
     ),
     ruff(
       [
-        [[-14, -170], [-22, -190], 18],
-        [[24, -168], [34, -188], 18],
+        [[-14, -184], [-22, -204], 18],
+        [[24, -182], [34, -202], 18],
       ],
-      [[-4, -174, 2, -188, 14, -190, 20, -180, 12, -170]],
-      [[-32, -160, 6]],
+      [[-4, -188, 2, -202, 14, -204, 20, -194, 12, -184]],
+      [],
     ),
     pc('foot', 'legBN', 5, ...hind([-74, -52], [-60, -34], [-76, -16], 22, 15)),
-    pc('hand', 'legFN', 5, ...hand([30, -112], [48, -30], 28, 26, 17, 8, 4, 32, [20, -70])),
+    pc('hand', 'legFN', 5, ...hand([30, -112], [48, -40], 28, 26, 17, 8, 4, 32)),
     ...gopher(100, -96, 34, 1.35, 'extra', 6),
   ],
   eyes: {
@@ -349,7 +350,7 @@ const loamhulk = form({
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'huge loam-packed cheek pouches and orange incisors held low between shovel forelimbs, under a ruff of packed earth',
-  k: 0.83,
+  k: 0.82,
   dx: -2,
 });
 
@@ -375,7 +376,7 @@ const leachmaul = form({
   pieces: [
     pc('handF', 'legFF', 1, ...hand([30, -100], [66, -34], 22, 22, 15, 8, 4, 24)),
     pc('footF', 'legBF', 1, ...hind([-76, -60], [-92, -40], [-100, -16], 17, 14, false)),
-    tail([-88, -36], [-116, -26], 8),
+    tail([-88, -36], [-104, -30], 8),
     px(
       'body',
       'body',

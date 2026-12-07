@@ -4,9 +4,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('vigilpod'),
-  version: 1,
+  version: 2,
   concept:
-    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows the dots join into a glowing constellation and its tail spine streams like a comet.',
+    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows it levers its front up on its tail spike to face the sky, the dots join into a glowing constellation and the spike tip glows like a comet.',
   inspiration: [
     'horseshoe crabs (the domed horseshoe shell, hinged abdomen with side spines, long tail spine, compound eyes)',
     'star charts and constellation lines',
@@ -24,12 +24,12 @@ export const brief: FamilyBrief = {
     psychic: 'violet compound eyes that watch without blinking and a violet glow on the shell',
     astra: 'star-white dots scattered like a star map, joined into a constellation with a bright star',
   },
-  hook: 'a smooth domed horseshoe shell dotted like a star map, trailing a long raised tail spine',
+  hook: 'a smooth domed horseshoe shell dotted like a star map, with a spined hinged tail plate and a long tail spike lying low behind',
   anchors: [
     'deep indigo-blue domed shell with a star-white rim',
     'star-white star-map dots',
     'violet compound eyes',
-    'the hinged spined abdomen and the raised tail spine',
+    'the hinged spined abdomen and the long tail spine lying low behind',
   ],
   eyes: 'compound eyes with violet irises, set high on the front of the dome',
   stages: [
@@ -41,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'astra'],
       change:
-        'base: a low horseshoe dome with a few star dots, small pincers, jointed legs and a raised tail spine',
+        'base: a low horseshoe dome seen from above with a few star dots and two compound eyes, jointed legs with small pincers peeking under the rim, a hinged spined tail plate and a long tail spike lying low on the sand',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {
@@ -53,13 +53,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'astra'],
       change:
-        'its tail spine streams a pale gold comet glow and the star dots on its dome join into a constellation; the dome grows high and its dots join into a constellation with a violet star',
+        'levers its front up off the sand on its planted tail spike to face the night sky, showing its walking legs; the star dots on its dome join into a constellation with a violet star and a gold bright star, and the spike tip glows pale gold like a comet',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
       branchNote: 'Suggested condition: level up at night under a clear sky.',
     },
   ],
   lookAlikeWatch: [
-    'Not a helmet or a bowl with eyes: jointed legs, pincers, the hinged abdomen and the tail spine stay visible.',
+    'Not a helmet or a bowl with eyes: jointed legs, pincers, the hinged abdomen and the tail spine stay visible. The tail spike lies low or is planted as a lever, never raised like a pole.',
     'Archetypes avoided: a brown fossil shell creature with eyes peering from under a dome; a starfish with a jewel core; a trilobite with a single plate.',
   ],
   nameNotes: 'Vigil + pod; vigil + star. Shared Vigil- prefix.',

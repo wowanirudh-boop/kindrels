@@ -298,7 +298,8 @@ const ulushroud = form({
   mouth: tS(0, 30),
   center: tS(0, -20),
   k: 0.94,
-  dx: 2,
+  dx: 8,
+  dy: -10,
   motion: motion('hover', 'strike', 0.28, 0.05),
   anatomy: ['tentacles', 'noLegs', 'floating'],
   hook: "a wide saucer bell over a lion's-mane curtain of hair-fine tentacles streaming back, each lock curling into a wisp",
@@ -359,8 +360,8 @@ function pad(w: number, h: number, feet: number): Prim[] {
 }
 
 const cairnEyes: XY[] = [
-  [-6, -34],
-  [34, -34],
+  [-62, -24],
+  [62, -24],
 ];
 const ulucairn = form({
   id: 'ulucairn',
@@ -416,7 +417,7 @@ const ulucairn = form({
       pebble(-80, -112, 7),
       pebble(76, -124, 7),
     ),
-    px('pad', 'body', 3, gel, ...pad(100, 52, 6), ...eyeRings(cairnEyes, 17)),
+    px('pad', 'body', 3, gel, ...pad(100, 52, 6), ...eyeRings(cairnEyes, 13)),
     px(
       'frondsN',
       'armN',
@@ -447,7 +448,7 @@ const ulucairn = form({
       pebble(10, -150, 6),
     ),
   ],
-  eyes: { style: 'sleepy', at: cairnEyes, size: 24 },
+  eyes: { style: 'bead', at: cairnEyes, size: 20 },
   head: [14, -40],
   mouth: [4, -64],
   center: [0, -60],

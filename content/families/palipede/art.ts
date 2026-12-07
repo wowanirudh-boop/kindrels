@@ -68,7 +68,8 @@ function make(s: Spec) {
     const stands = f.down > 0.7 && hip[1] > -60;
     const foot: XY = stands ? [r1(hip[0] - 9), -7] : f.L(-6, r + 18);
     near.push(ca('second', hip[0], hip[1], foot[0], foot[1], 6.2, 6.2));
-    if (i % 2 === 0 && side > 0) far.push(ca('extra', hip[0] + 6, hip[1] - 4, foot[0] + 8, foot[1] - 2, 6.2, 6.2));
+    if (i % 2 === 0 && side > 0)
+      far.push(ca('extra', hip[0] + 6, hip[1] - 4, foot[0] + 8, foot[1] - 2, 6.2, 6.2));
   });
   const [hx, hy, hr, tilt] = s.head;
   const head: Prim[] = [
@@ -79,7 +80,10 @@ function make(s: Spec) {
     el('base', hx, hy, hr, r1(hr * 0.85), tilt),
     sub(el('second', r1(hx + hr * 0.2), r1(hy + hr * 0.55), r1(hr * 0.55), r1(hr * 0.3), tilt), 0.45),
     ...claws('extra', [[r1(hx + hr * 0.6), r1(hy + hr * 0.6)]], 11, tilt + 80, 0.4),
-    lw(`M${r1(hx - hr * 0.55)} ${r1(hy - hr * 0.6)}Q${r1(hx - hr * 0.2)} ${r1(hy)} ${r1(hx - hr * 0.5)} ${r1(hy + hr * 0.7)}`, 0.7),
+    lw(
+      `M${r1(hx - hr * 0.55)} ${r1(hy - hr * 0.6)}Q${r1(hx - hr * 0.2)} ${r1(hy)} ${r1(hx - hr * 0.5)} ${r1(hy + hr * 0.7)}`,
+      0.7,
+    ),
   ];
   const wisps = s.wisps.map((w, i) => {
     const p = pa('base', tube(trip(...w)));

@@ -61,7 +61,15 @@ function lobopods(pts: P3[], ts: number[], far: boolean): Prim[] {
 const antenna = (pts: XY[], r: number) =>
   pts.slice(0, -1).map((a, i) => {
     const b = pts[i + 1] as XY;
-    const seg = ca('base', a[0], a[1], b[0], b[1], r1(Math.max(6, r - i * 1.2)), r1(Math.max(6, r - i * 1.2 - 1)));
+    const seg = ca(
+      'base',
+      a[0],
+      a[1],
+      b[0],
+      b[1],
+      r1(Math.max(6, r - i * 1.2)),
+      r1(Math.max(6, r - i * 1.2 - 1)),
+    );
     return i ? sub(seg, 0.45) : seg;
   });
 
@@ -162,7 +170,14 @@ function worm(o: Worm) {
           ? velvet
           : {
               ...velvet,
-              marking: { kind: 'spots', fill: 'accent', n: 9, size: 0.09, seed: 3, area: [0.05, 0, 0.85, 0.35] },
+              marking: {
+                kind: 'spots',
+                fill: 'accent',
+                n: 9,
+                size: 0.09,
+                seed: 3,
+                area: [0.05, 0, 0.85, 0.35],
+              },
             },
         pa('base', tube(o.body)),
         ...annuli(o.body, 11),
@@ -177,7 +192,10 @@ function worm(o: Worm) {
         5,
         velvet,
         el('base', hx, hy, hr * 1.1, hr, 10),
-        lw(`M${r1(hx + hr * 0.5)} ${r1(hy + hr * 0.75)}Q${r1(hx + hr * 0.8)} ${r1(hy + hr * 0.9)} ${r1(hx + hr * 1.05)} ${r1(hy + hr * 0.55)}`, 0.7),
+        lw(
+          `M${r1(hx + hr * 0.5)} ${r1(hy + hr * 0.75)}Q${r1(hx + hr * 0.8)} ${r1(hy + hr * 0.9)} ${r1(hx + hr * 1.05)} ${r1(hy + hr * 0.55)}`,
+          0.7,
+        ),
         ...antenna(o.ant[0] as XY[], 7.5),
       ),
       px(
