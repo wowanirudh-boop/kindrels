@@ -84,6 +84,26 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
 };
 
 export const SEED = 2026_12_07;
+
+/** Report sections a run can be limited to (`run.mjs --only=`): the rest are skipped. */
+export const SECTIONS = ['duels', 'teams', 'calls', 'combos', 'coop', 'curves'] as const;
+export type Section = (typeof SECTIONS)[number];
+
+/** `scale` with only `only` kept (the economy follows the curves). */
+export function onlySections(scale: Scale, only: readonly Section[]): Scale {
+  const keep = (x: Section) => only.includes(x);
+  return {
+    ...scale,
+    name: `${scale.name} (only ${only.join(', ')})`,
+    duelsPerForm: keep('duels') ? scale.duelsPerForm : 0,
+    teamBattles: keep('teams') ? scale.teamBattles : 0,
+    calls: keep('calls') ? scale.calls : {},
+    doublesCalls: keep('calls') ? scale.doublesCalls : {},
+    combos: keep('combos') ? scale.combos : {},
+    coop: keep('coop') ? scale.coop : {},
+    curves: keep('curves') ? scale.curves : [],
+  };
+}
 const COMBO_ARMS: ComboArm[] = [
   'combosOnVsOff',
   'reactiveVsSequential',

@@ -58,6 +58,15 @@ export function tallyOf<K>(m: Map<K, Tally>, key: K): Tally {
 export const outcome = (r: BattleResult, side: SideId): 'win' | 'loss' | 'draw' =>
   r.winner === 'draw' ? 'draw' : r.winner === side ? 'win' : 'loss';
 
+/**
+ * Feature options applied to every battle of a run (T25b), e.g. `{ comboCap: 2 }` to measure an
+ * owner rule before it is wired into the game. Set by `run.mjs --features`; empty by default.
+ */
+let runFeatures: BattleFeatureOptions = {};
+export function setRunFeatures(f: BattleFeatureOptions): void {
+  runFeatures = { ...f };
+}
+
 /** One battle; null (and an error recorded) when it throws. */
 export function play(
   setup: BattleSetup,
@@ -68,7 +77,7 @@ export function play(
   try {
     return simulateBattle(setup, agents, BALANCE_DATA, {
       createRng,
-      features: { items: ITEM_DEFS, ...features },
+      features: { items: ITEM_DEFS, ...runFeatures, ...features },
     });
   } catch (e) {
     errors.push(`${setup.seed}: ${e instanceof Error ? e.message : String(e)}`);
