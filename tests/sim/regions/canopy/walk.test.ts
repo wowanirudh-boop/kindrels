@@ -26,11 +26,11 @@ import { bandFor, type LevelBand, levelAt } from '../../../../src/contracts/band
 import type { AreaId, FamilyId, FormId, HabitatId, TrainerId, TypeId } from '../../../../src/contracts/ids';
 import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
 import {
-  CHAMPION_BAND_POS,
   COUNCIL_BAND_POS,
   createChampionship,
   entrantTrainerDef,
   generateEntrants,
+  REGIONAL_CHAMPION_BAND_POS,
   register,
   validateRoster,
 } from '../../../../src/engine/competition';
@@ -121,9 +121,11 @@ for (const k of [0, 7])
         expect(lv.length).toBeGreaterThanOrEqual(6);
       });
       const champ = levels(CANOPY_CHAMPION, k, 1);
-      expect(CANOPY_CHAMPION.relLevel).toEqual([CHAMPION_BAND_POS, CHAMPION_BAND_POS]);
-      expect(champ[0]).toBe(band.hi);
-      expect(champ).toHaveLength(8);
+      // Champion (integrator ruling P6, provisional): six Kindrels, ace at most 2 levels above 900.
+      expect(CANOPY_CHAMPION.relLevel).toEqual([REGIONAL_CHAMPION_BAND_POS, REGIONAL_CHAMPION_BAND_POS]);
+      expect(champ[0]).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+      expect((champ[0] ?? 0) - levelAt(band, 900)).toBeLessThanOrEqual(2);
+      expect(champ).toHaveLength(6);
       const lastHall = CANOPY_HALLS[CANOPY_HALLS.length - 1];
       expect(levelAt(band, CANOPY_COUNCIL[0]?.relLevel[0] ?? 0)).toBeGreaterThan(
         levelAt(band, lastHall?.relLevel[1] ?? 0),

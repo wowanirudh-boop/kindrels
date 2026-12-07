@@ -28,7 +28,6 @@ import type { NpcTeam } from '../../src/contracts/npcTeam';
 import type { AiTier, Difficulty, TrainerDef, TrainerRole } from '../../src/contracts/trainer';
 import {
   beginBattle,
-  CHAMPION_BAND_POS,
   CHAMPIONSHIP_STORY_POS,
   COUNCIL_BAND_POS,
   createChampionship,
@@ -39,6 +38,7 @@ import {
   type EntrantSpec,
   entrantTrainerDef,
   generateEntrants,
+  REGIONAL_CHAMPION_BAND_POS,
   REGIONAL_NPC_COUNT,
   type RosterFamily,
   register,
@@ -75,7 +75,7 @@ export const PLAYER_TEAM_SIZE = 8;
 /** Assumption: High Council, champion and rival field six. */
 export const STAFF_TEAM_SIZE = 6;
 /** Assumption: the rival meets the player at the champion's band position. */
-export const RIVAL_BAND_POS = CHAMPION_BAND_POS;
+export const RIVAL_BAND_POS = REGIONAL_CHAMPION_BAND_POS;
 
 export type Stage = 'halls' | 'bracket' | 'council' | 'final';
 
@@ -268,7 +268,7 @@ export function regionOpponents(k: number, source: OpponentSource = 'authored'):
     label: 'champion',
     stage: 'final',
     role: 'champion',
-    relPos: CHAMPION_BAND_POS,
+    relPos: REGIONAL_CHAMPION_BAND_POS,
     storyPos: CHAMPIONSHIP_STORY_POS,
     size: STAFF_TEAM_SIZE,
   });
@@ -329,6 +329,8 @@ export interface CurveOptions {
   seed: number;
   /** Authored region trainers where they exist (default), or T25's generated stand-ins. */
   opponents?: OpponentSource;
+  /** Only the opponents this keeps (e.g. one hall, measured with many runs). */
+  filter?: (o: Opponent) => boolean;
 }
 
 export interface CurveRow {
@@ -384,6 +386,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
       return p;
     };
     for (const [j, opp] of opponents.entries()) {
+      if (o.filter && !o.filter(opp)) continue;
       const row: CurveRow = {
         k,
         label: opp.label,

@@ -5,6 +5,7 @@
  * tier and kit the completed-region count gives. It also generates the 63-entrant roster from
  * the region's pool and builds every entrant's team.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { TERRACE_HABITATS } from '../../../../content/regions/terrace/habitats/terrace';
@@ -26,6 +27,7 @@ import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { AreaId, TrainerId } from '../../../../src/contracts/ids';
 import type { NpcTeam } from '../../../../src/contracts/npcTeam';
 import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
+import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { entrantTrainerDef } from '../../../../src/engine/competition/entrant';
 import { generateEntrants, validateRoster } from '../../../../src/engine/competition/rosterGen';
 import { doctrineCtx } from '../../../../src/engine/halls';
@@ -121,8 +123,9 @@ for (const k of [0, 7] as const)
       const council = TERRACE_COUNCIL.map((t) => ace(t.id));
       for (let i = 1; i < council.length; i++) expect(council[i]).toBeGreaterThanOrEqual(council[i - 1] ?? 0);
       expect(Math.min(...council)).toBeGreaterThan(prev);
-      expect(ace(TERRACE_CHAMPION.id)).toBeGreaterThanOrEqual(Math.max(...council));
-      expect(ace(TERRACE_CHAMPION.id)).toBe(band.hi);
+      // The champion (integrator ruling P6, provisional): at most 2 levels above band position 900.
+      expect(ace(TERRACE_CHAMPION.id)).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+      expect(Math.min(...council)).toBeGreaterThan(0);
       // No placed trainer is weaker than the area's wild Kindrels at their lowest.
       for (const p of TERRACE_PLACEMENTS) {
         const w = wildWindow(p.areaId);

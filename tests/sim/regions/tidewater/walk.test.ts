@@ -97,11 +97,11 @@ for (const k of [0, 7]) {
         for (const s of h.slots) expect(levelAt(band, s.relLevel[1]), h.id).toBeLessThan(ace(lastHall, k));
     });
 
-    it('ends at the top of the band: High Council 96–99%, the champion at the band maximum', () => {
+    it('ends near the top of the band: High Council 96–99%, the champion at 93% (ruling P6)', () => {
       TIDEWATER_COUNCIL_TRAINERS.forEach((s, i) => {
         expect(ace(s.def, k)).toBe(levelAt(band, 960 + 10 * i));
       });
-      expect(ace(TIDEWATER_CHAMPION.def, k)).toBe(band.hi);
+      expect(ace(TIDEWATER_CHAMPION.def, k)).toBe(levelAt(band, 930)); // ruling P6 (T25c)
       const lastHall = trainer(TIDEWATER_HALLS[5]?.hallMasterId as string);
       expect(ace(TIDEWATER_COUNCIL_TRAINERS[0]?.def as TrainerDef, k)).toBeGreaterThan(ace(lastHall, k));
     });

@@ -4,6 +4,7 @@
  * Every team is built by the real team builder; levels must stay in the region's band, rise
  * along the story, and put each hall master above everything met before its hall.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { FJORD_HABITATS } from '../../../../content/regions/fjord/habitats/habitats';
@@ -16,6 +17,7 @@ import {
 } from '../../../../content/regions/fjord/trainers';
 import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { CATALOG_FORMS } from './fixtures';
 
@@ -97,8 +99,9 @@ for (const k of [0, 7])
         for (const x of field) expect(council[0] ?? 0, x.trainer.id).toBeGreaterThanOrEqual(x.ace);
         for (let i = 1; i < council.length; i++)
           expect(council[i] ?? 0).toBeGreaterThanOrEqual(council[i - 1] ?? 0);
-        expect(champion).toBe(band.hi);
-        expect(champion).toBeGreaterThanOrEqual(council.at(-1) ?? 0);
+        // Champion (integrator ruling P6, provisional): ace at most 2 levels above band position 900.
+        expect(champion).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+        expect(champion - levelAt(band, 900)).toBeLessThanOrEqual(2);
       });
 
     it('puts the first hall’s master at a beatable level and the champion at the band top', () => {

@@ -42,9 +42,9 @@ import {
 import { ENTRANT_ROLE, type EntrantSpec, isEntrantSpec, matchSeed, simulateMatch } from './entrant';
 import {
   buildFinalOrder,
-  CHAMPION_BAND_POS,
   COUNCIL_BAND_POS,
   type FinalBattle,
+  REGIONAL_CHAMPION_BAND_POS,
   staffRating,
 } from './finalStage';
 import { drawBracket } from './seeding';
@@ -328,7 +328,7 @@ function placingOf(b: BracketState): 1 | 2 | 3 | null {
 
 function enterCouncil(s: ChampionshipState, bracket: BracketState): ChampionshipState {
   const final = simulateNpcMatches(s, bracket);
-  const championRating = staffRating('champion', CHAMPION_BAND_POS, s.band, s.k);
+  const championRating = staffRating('champion', REGIONAL_CHAMPION_BAND_POS, s.band, s.k);
   const finalOrder = buildFinalOrder({
     regionId: s.regionId,
     saveSeed: s.saveSeed,
