@@ -72,12 +72,10 @@ const hab = (
 export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
   // --- Coast: Glasswater Flats (route 1, before the first hall) ---
   hab('glasswater-saltgrass', 'coast', 'tidal flats', 'walk', [
-    slot('bellowpip', 25, L.flats), // normal
-    slot('boughkin', 20, L.flats), // grass
-    slot('cirrip', 20, L.flats), // air
-    slot('bristlepig', 15, L.flats), // normal
-    slot('clodskip', 12, L.flats), // terra: tidal mud
-    slot('flitglow', 8, L.flats, { rarity: 'uncommon' }), // light/air
+    // The first route holds light, catchable stage-1 forms (stat totals 305-317, HP 44-54).
+    slot('boughkin', 35, L.flats), // grass
+    slot('cirrip', 30, L.flats), // air
+    slot('flitglow', 20, L.flats), // light/air
   ]),
   hab('glasswater-lagoon', 'coast', 'lagoon and tidal channel', 'water', [
     slot('bullfry', 45, L.lagoon), // water
@@ -125,6 +123,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('bindlebug', 15, L.floodplain), // normal/bug
     slot('cablefry', 15, L.floodplain), // electric: flooded rice-grass
     slot('bladedart', 12, L.floodplain), // air/metal
+    slot('clodskip', 12, L.floodplain), // terra: muddy dikes (not on the first route: it walls fire starters)
     slot('folihop', 12, L.floodplain), // air/grass
     slot('usnipede', 12, L.floodplain), // grass/bug
     slot('beamwhelk', 10, L.floodplain), // light/rock
@@ -156,6 +155,8 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
   // --- Coast: Eveningtide Flats (route 4) ---
   hab('eveningtide-saltgrass', 'coast', 'evening-flooded flats', 'walk', [
     slot('lomskitter', 20, L.eveningtide), // air/normal
+    slot('bristlepig', 15, L.eveningtide), // normal: mangrove islands
+    slot('bellowpip', 15, L.eveningtide), // normal: delta channels
     slot('bitternook', 20, L.eveningtide, { periods: ['evening', 'night'] }), // dark/air
     slot('eeriefoal', 20, L.eveningtide), // ghost: foggy estuary
     slot('zodiweb', 15, L.eveningtide, { periods: ['evening', 'night'] }), // dark/astra: pier pilings
