@@ -8,7 +8,7 @@
  */
 import type { ArtLod, EyeSpec, FormArt, PaletteSlot, Prim, Surface } from '../../contracts/art';
 import { outlineColour } from './colour';
-import { eyesSvg, MIN_DETAIL_PX } from './eyes';
+import { eyeReach, eyesSvg, MIN_DETAIL_PX } from './eyes';
 import {
   bellyRings,
   GROUND_SHADOW,
@@ -68,16 +68,24 @@ export const n2 = (v: number): string => {
   return s === '-0' ? '0' : s;
 };
 
-function eyeExtent(e: EyeSpec, b: Bounds) {
-  const h = e.size / 2;
+/**
+ * An eye counts as its half-size; with `drawn`, as far as its drawing reaches (`eyeReach`: its
+ * outline ring and lid edge too), which is what a frame must hold.
+ */
+function eyeExtent(e: EyeSpec, b: Bounds, drawn = false) {
+  const h = drawn ? eyeReach(e) : e.size / 2;
   for (const [x, y] of e.at) {
     addPt(b, [x - h, y - h]);
     addPt(b, [x + h, y + h]);
   }
 }
 
-/** Bounding box of a form's filled shapes and eyes, in art units (marks are clipped, so they never count). */
-export function artBounds(art: FormArt): Bounds {
+/**
+ * Bounding box of a form's filled shapes and eyes, in art units (marks are clipped, so they never
+ * count). This is the art's measured size (lint, metrics, the bake manifest). With `drawnEyes`,
+ * eyes count as far as their drawing reaches, which is the box a frame must hold.
+ */
+export function artBounds(art: FormArt, drawnEyes = false): Bounds {
   const b = emptyBounds();
   for (const piece of art.pieces) {
     for (const p of piece.prims) {
@@ -87,7 +95,7 @@ export function artBounds(art: FormArt): Bounds {
       addPt(b, [pb.maxX, pb.maxY]);
     }
   }
-  eyeExtent(art.eyes, b);
+  eyeExtent(art.eyes, b, drawnEyes);
   return b;
 }
 
@@ -115,8 +123,9 @@ export function outlineForHeight(lod: ArtLod, outlinePx: number, artPx: number):
  * `outlineForHeight` (a share of the drawn height, capped at `outlinePx`) on cards and the rig.
  */
 export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOptions = {}): SvgFrame {
+  // The scale comes from the art's measured size; the frame holds everything drawn, eyes included.
   const b0 = artBounds(art);
-  const b = { ...b0 };
+  const b = artBounds(art, true);
   if (o.shadow) {
     // Room for the ground shadow below the ground line and beside narrow forms.
     const rx = ((b0.maxX - b0.minX) * GROUND_SHADOW.widthShare) / 2;
