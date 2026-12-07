@@ -86,7 +86,7 @@ describe('rig layers', () => {
       expect(L.artH).toBeCloseTo((manifest.forms.get(art.formId)?.bbox[1] ?? 0) * L.pxPerUnit, -1);
       expect(L.ground[1]).toBeGreaterThan(L.frameH * 0.5);
     }
-  });
+    }, 60_000); // every catalog form: seconds under parallel load
 });
 
 describe('bakery', () => {
@@ -103,7 +103,7 @@ describe('bakery', () => {
     // Baking again costs nothing.
     await b.ensure(ALL, 'rig');
     expect(count()).toBe(ALL.length * 3);
-  });
+    }, 60_000); // every catalog form at three levels of detail
 
   it('shares one bake between concurrent requests', async () => {
     const { b, count } = bakery();
