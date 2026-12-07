@@ -11,7 +11,7 @@ import {
   silhouetteIoU,
 } from '../../src/engine/art-render';
 import { chains, families, PILOT_A, PILOT_B, planById, plans } from './collect';
-import { stageOffenders } from './stage-report';
+import { finalOffenders, stageOffenders } from './stage-report';
 import { STAGE_LINT, stageFeatures, stageScore } from './stages';
 
 const errors = (a: Parameters<typeof lintFormArt>[0]) =>
@@ -124,5 +124,16 @@ describe('stage distinctness (warning only, track T23c-stages)', () => {
           flat.map((x) => `${x.family} ${x.score.toFixed(2)}`).join(', '),
       );
     expect(Array.isArray(flat)).toBe(true);
+  }, 120_000); // Walks the whole catalog.
+});
+
+describe('final-form consistency (warning only, track T23c-stages)', () => {
+  it('lists the lines whose final breaks from stage 1 (base colour or body plan)', () => {
+    const broken = finalOffenders();
+    if (broken.length)
+      console.warn(
+        `final lint: ${broken.length} lines whose final breaks from stage 1: ${broken.join(', ')}`,
+      );
+    expect(Array.isArray(broken)).toBe(true);
   }, 120_000); // Walks the whole catalog.
 });

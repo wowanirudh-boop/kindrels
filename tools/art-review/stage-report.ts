@@ -1,5 +1,6 @@
 /** Text reports for the stage-distinctness lint: every consecutive stage pair, with its features. */
 import { chains, families } from './collect';
+import { finalPairs } from './finals';
 import { doc, esc, icon } from './pages';
 import { familyFlatness, STAGE_LINT, stagePairs } from './stages';
 
@@ -63,4 +64,37 @@ export function stageSheet(list: string): string {
     rows.join(''),
     '.r{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #ccc;padding:4px 0}.m{width:120px;font-size:11px}.c{display:inline-flex;flex-direction:column;align-items:center;font-size:10px}.c i{font-style:normal}.i{display:flex;gap:2px}',
   );
+}
+
+/** One row per evolution chain: stage 1 against the final, with the final-consistency features. */
+export function finalTsv(): string {
+  const rows = ['family\tfirst\tfinal\tbaseA\tbaseB\tbase\tdom\tmean\tbones\tparts\tplan\tbroken'];
+  for (const f of families()) {
+    if (f.arts.length < 2) continue;
+    for (const p of finalPairs(f.arts, chains(f.brief)))
+      rows.push(
+        [
+          f.id,
+          p.first,
+          p.final,
+          f.arts.find((a) => a.formId === p.first)?.palette.base,
+          f.arts.find((a) => a.formId === p.final)?.palette.base,
+          p.base.toFixed(1),
+          p.dom.toFixed(1),
+          p.mean.toFixed(1),
+          p.bones.toFixed(2),
+          p.parts.toFixed(2),
+          p.plan,
+          p.broken ? 'broken' : '',
+        ].join('\t'),
+      );
+  }
+  return rows.join('\n');
+}
+
+/** Families with at least one chain whose final breaks from stage 1. */
+export function finalOffenders(): string[] {
+  return families()
+    .filter((f) => f.arts.length > 1 && finalPairs(f.arts, chains(f.brief)).some((p) => p.broken))
+    .map((f) => f.id);
 }
