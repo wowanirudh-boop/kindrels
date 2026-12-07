@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 18,
@@ -103,39 +103,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'undertow',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'read-intent',
           },
           {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
             level: 50,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'rain-chant',
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'calm-focus',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -167,11 +167,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 460,
@@ -216,34 +216,34 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'frost-nip',
+          'stardust-flick',
           'thought-lance',
-          'undertow',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'read-intent',
-          'breaker-slam',
-          'steady-breath',
-          'rime-dart',
-          'kinetic-shove',
+          'gravity-tug',
+          'undertow',
           'calm-focus',
+          'rolling-charge',
+          'rain-chant',
+          'ecliptic-swing',
+          'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'frost-lance',
+          'nebula-ray',
           'mind-spike',
           'mindfield-weave',
-          'guard-breaker',
+          'bolide-crash',
           'clear-mind',
-          'cold-snap',
-          'all-in-rush',
+          'pulsar-burst',
+          'bracing-stance',
           'tidal-mend',
           'riptide-rush',
           'grand-clamour',
           'abyss-geyser',
           'mind-tempest',
-          'spirit-cannon',
+          'nova-collapse',
           'neural-tide',
-          'whiteout',
+          'spirit-cannon',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 18,
@@ -336,39 +336,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'undertow',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'read-intent',
           },
           {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
             level: 50,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'rain-chant',
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'calm-focus',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -400,11 +400,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 460,
@@ -449,34 +449,34 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'frost-nip',
+          'stardust-flick',
           'thought-lance',
-          'undertow',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'read-intent',
-          'breaker-slam',
-          'steady-breath',
-          'rime-dart',
-          'kinetic-shove',
+          'gravity-tug',
+          'undertow',
           'calm-focus',
+          'rolling-charge',
+          'rain-chant',
+          'ecliptic-swing',
+          'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'frost-lance',
+          'nebula-ray',
           'mind-spike',
           'mindfield-weave',
-          'guard-breaker',
+          'bolide-crash',
           'clear-mind',
-          'cold-snap',
-          'all-in-rush',
+          'pulsar-burst',
+          'bracing-stance',
           'tidal-mend',
           'riptide-rush',
           'grand-clamour',
           'abyss-geyser',
           'mind-tempest',
-          'spirit-cannon',
+          'nova-collapse',
           'neural-tide',
-          'whiteout',
+          'spirit-cannon',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 18,
@@ -569,39 +569,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'undertow',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'read-intent',
           },
           {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
             level: 50,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'rain-chant',
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'calm-focus',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -633,11 +633,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 460,
@@ -682,34 +682,34 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'frost-nip',
+          'stardust-flick',
           'thought-lance',
-          'undertow',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'read-intent',
-          'breaker-slam',
-          'steady-breath',
-          'rime-dart',
-          'kinetic-shove',
+          'gravity-tug',
+          'undertow',
           'calm-focus',
+          'rolling-charge',
+          'rain-chant',
+          'ecliptic-swing',
+          'breaker-slam',
           'echo-burst',
           'deluge-beam',
-          'frost-lance',
+          'nebula-ray',
           'mind-spike',
           'mindfield-weave',
-          'guard-breaker',
+          'bolide-crash',
           'clear-mind',
-          'cold-snap',
-          'all-in-rush',
+          'pulsar-burst',
+          'bracing-stance',
           'tidal-mend',
           'riptide-rush',
           'grand-clamour',
           'abyss-geyser',
           'mind-tempest',
-          'spirit-cannon',
+          'nova-collapse',
           'neural-tide',
-          'whiteout',
+          'spirit-cannon',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],

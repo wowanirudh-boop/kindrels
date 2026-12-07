@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'horncrest-charge',
           },
           {
+            level: 127,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'ancestral-blast',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'sweep-kick',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
           'talon-rend',
-          'furrow-charge',
+          'favouring-wind',
           'drowsy-pollen',
           'crushing-hug',
-          'ancestral-blast',
-          'fault-line',
-          'canopy-beam',
           'horncrest-charge',
-          'iron-stance',
+          'vortex-lance',
+          'timber-fall',
+          'ancestral-blast',
+          'guard-breaker',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'jagged-ground',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'tectonic-crush',
-          'wildwood-rite',
           'vanguard-smash',
+          'wildwood-rite',
+          'zenith-plunge',
           'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'ancestral-blast',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'horncrest-charge',
           },
           {
+            level: 127,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'ancestral-blast',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -448,35 +448,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'sweep-kick',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
           'talon-rend',
-          'furrow-charge',
+          'favouring-wind',
           'drowsy-pollen',
           'crushing-hug',
-          'ancestral-blast',
-          'fault-line',
-          'canopy-beam',
           'horncrest-charge',
-          'iron-stance',
+          'vortex-lance',
+          'timber-fall',
+          'ancestral-blast',
+          'guard-breaker',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'jagged-ground',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'tectonic-crush',
-          'wildwood-rite',
           'vanguard-smash',
+          'wildwood-rite',
+          'zenith-plunge',
           'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],

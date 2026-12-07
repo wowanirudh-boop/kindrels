@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   snugcheek:
     'A granary dormouse: a round ball of cream fur with huge taut grain-stuffed cheek pouches, paws pressed to them, and a dense bushy cinnamon tail.',
   stashcheek:
-    'Sits up pear-shaped. A miller who finds a Stashcheek asleep in the loft is said to lose no grain that winter.',
+    'Sits up pear-shaped; both cheeks bulge past the face, and the tail grows as long as the body and wraps round its feet like a blanket. A miller who finds a Stashcheek asleep in the loft is said to lose no grain that winter.',
 };

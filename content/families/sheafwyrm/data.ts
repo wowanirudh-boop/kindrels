@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'elder-gaze',
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'gear-grind',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
           'talon-rend',
-          'furrow-charge',
+          'alloy-lash',
           'drowsy-pollen',
           'crushing-hug',
           'ancestral-blast',
-          'fault-line',
+          'forge-hammer',
           'canopy-beam',
           'horncrest-charge',
-          'iron-stance',
+          'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'jagged-ground',
+          'bulwark-plating',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
+          'anvil-drop',
           'cataclysm-breath',
-          'tectonic-crush',
           'wildwood-rite',
-          'vanguard-smash',
+          'zenith-plunge',
           'tyrant-crush',
         ],
         teachable: [
