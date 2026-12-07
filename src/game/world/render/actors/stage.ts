@@ -8,6 +8,7 @@
  * index has loaded (on demand), and are re-dressed then.
  */
 import type Phaser from 'phaser';
+import type { CharacterLook } from '../../../../../content/art/characters/types';
 import type { AreaId } from '../../../../contracts/ids';
 import type { CompiledArea, Direction } from '../../../../engine/world/format';
 import { actorDepth } from '../areaView';
@@ -15,6 +16,9 @@ import { TILE_PX } from '../tileset';
 import { ActorSprite } from './ActorSprite';
 import { hashStr } from './colour';
 import { isPerson, lookFor, type TrainerInfo } from './resolve';
+
+/** Main-thread time per frame spent baking the sheets of areas not yet entered (ms). */
+const BAKE_BUDGET_MS = 3;
 
 /** Each NPC breathes on its own clock: one idle frame change per this many ms, offset per NPC. */
 const BREATH_MS = 900;
@@ -50,6 +54,8 @@ interface Npc {
   z: number;
   facing: Direction;
   phase: number;
+  /** The look still to bake (deferred areas). */
+  pending: CharacterLook | null;
 }
 
 class AreaActors {
@@ -67,9 +73,19 @@ class AreaActors {
       const look = npcLook(o.id, area.meta.regionId);
       if (!look) continue;
       const facing = o.facing ?? 'down';
-      const sprite = new ActorSprite(scene, look).show(facing, 'idle', 0);
+      // Sheets are baked later (`bakeSome`), a few per frame, so a seam neighbour never stalls a walk.
+      const sprite = new ActorSprite(scene, null).show(facing, 'idle', 0);
       const z = area.elevation[o.y * area.width + o.x] ?? 0;
-      this.npcs.set(o.id, { id: o.id, sprite, x: o.x, y: o.y, z, facing, phase: hashStr(o.id) % BREATH_MS });
+      this.npcs.set(o.id, {
+        id: o.id,
+        sprite,
+        x: o.x,
+        y: o.y,
+        z,
+        facing,
+        phase: hashStr(o.id) % BREATH_MS,
+        pending: look,
+      });
     }
   }
 
@@ -87,10 +103,23 @@ class AreaActors {
     return { x: this.ox, y: this.oy };
   }
 
+  /** Bakes pending sheets until `deadline` (performance.now ms); all of them without one. */
+  bakeSome(deadline = Number.POSITIVE_INFINITY): boolean {
+    for (const n of this.npcs.values()) {
+      if (!n.pending) continue;
+      if (performance.now() > deadline) return false;
+      n.sprite.setLook(n.pending);
+      n.pending = null;
+    }
+    return true;
+  }
+
+  /** Re-resolves every look (the trainer data arrived) and queues the bakes. */
   redress(): void {
     for (const n of this.npcs.values()) {
       const look = npcLook(n.id, this.area.meta.regionId);
-      if (look) n.sprite.setLook(look);
+      if (!look) continue;
+      n.pending = look;
     }
   }
 
@@ -138,6 +167,8 @@ export class ActorStage {
       }
       const o = a.origin;
       if (o.x !== v.origin.x || o.y !== v.origin.y) a.setOrigin(v.origin.x, v.origin.y);
+      // The area the player stands in (origin 0, 0) is baked at once: entries happen under a fade.
+      if (v.origin.x === 0 && v.origin.y === 0) a.bakeSome();
     }
   }
 
@@ -184,6 +215,8 @@ export class ActorStage {
   }
 
   update(timeMs: number): void {
+    const deadline = performance.now() + BAKE_BUDGET_MS;
+    for (const a of this.areas.values()) if (!a.bakeSome(deadline)) break;
     for (const a of this.areas.values()) a.update(timeMs, this.turned);
   }
 

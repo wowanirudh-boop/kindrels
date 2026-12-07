@@ -42,7 +42,8 @@ export const ALL_HALLS: readonly HallDef[] = [
   ...FIRST_WILDS_HALL_DEFS,
 ];
 
-export function trainerInfo(def: TrainerDef, hallType?: string): TrainerInfo {
+export function trainerInfo(def: TrainerDef, hall?: HallDef): TrainerInfo {
+  const hallType = hall ? (hall.identity ?? 'normal') : def.role === 'hallMaster' ? 'normal' : undefined;
   return {
     id: def.id,
     title: def.title,
@@ -53,17 +54,15 @@ export function trainerInfo(def: TrainerDef, hallType?: string): TrainerInfo {
     ...(def.factionId ? { factionId: def.factionId } : {}),
     ...(def.rivalId ? { rivalId: def.rivalId } : {}),
     ...(hallType ? { hallType } : {}),
+    ...(hall ? { hallTheme: `${hall.philosophy} ${hall.teaches}` } : {}),
   };
 }
 
 /** Trainer id → what the resolver needs. */
 export function buildTrainerIndex(): Map<string, TrainerInfo> {
-  const hallType = new Map<string, string>();
-  for (const h of ALL_HALLS) hallType.set(h.hallMasterId, h.identity ?? 'normal');
+  const halls = new Map<string, HallDef>();
+  for (const h of ALL_HALLS) halls.set(h.hallMasterId, h);
   const out = new Map<string, TrainerInfo>();
-  for (const d of ALL_TRAINERS) {
-    const t = hallType.get(d.id);
-    out.set(d.id, trainerInfo(d, t ?? (d.role === 'hallMaster' ? 'normal' : undefined)));
-  }
+  for (const d of ALL_TRAINERS) out.set(d.id, trainerInfo(d, halls.get(d.id)));
   return out;
 }

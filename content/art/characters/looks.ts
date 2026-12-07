@@ -551,7 +551,7 @@ export const TITLE_ARCHETYPES: readonly { words: readonly string[]; look: LookTe
     },
   },
   {
-    words: ['lighthouse', 'lamp', 'lantern', 'keeper', 'watch'],
+    words: ['lighthouse', 'lamp', 'lantern'],
     look: {
       body: 'elder',
       hair: 'crop',
@@ -942,3 +942,94 @@ export const HALL_TYPE_LOOKS: Readonly<Record<string, LookTemplate>> = {
     palette: pal(0x2a3070, 0x1e2040, 0xc0a8e6, 0xf0d070, 0x1a1c30),
   },
 };
+
+/**
+ * Halls without a type are told apart by their philosophy and what they teach: the first theme
+ * whose words appear in that text dresses the master. Halls with a type use `HALL_TYPE_LOOKS`.
+ */
+export const HALL_THEME_LOOKS: readonly { words: readonly string[]; look: LookTemplate }[] = [
+  // The field and the weather: a storm-reader's parka and goggles.
+  {
+    words: ['weather', 'terrain', 'field changes'],
+    look: {
+      body: 'adult',
+      hair: 'tousled',
+      outfit: 'parka',
+      headwear: 'goggles',
+      accessory: 'scarf',
+      palette: pal(0x4a8a8a, 0x2e3a44, 0xe6d080, 0x5a6470, 0x22262e),
+    },
+  },
+  // Partners and doubles: a crew captain's coat with a bright sash.
+  {
+    words: ['doubles', 'partner', 'two '],
+    look: {
+      body: 'tall',
+      hair: 'ponytail',
+      outfit: 'longcoat',
+      headwear: 'peaked-cap',
+      accessory: 'sash',
+      palette: pal(0x8a3a5a, 0x2e2a3a, 0xf0c04a, 0xe6dcc0, 0x22202a),
+    },
+  },
+  // Endurance: a farmer who outlasts the storm.
+  {
+    words: ['endur', 'stamina', 'outlast'],
+    look: {
+      body: 'stout',
+      hair: 'crop',
+      outfit: 'overalls',
+      headwear: 'straw-hat',
+      accessory: 'tool-belt',
+      palette: pal(0xe6dcc0, 0x5a7a4a, 0xc9a24a, 0x6b4a2e, 0x3a2e28),
+    },
+  },
+  // Adaptation: a quick-change strategist with a book of copied plans.
+  {
+    words: ['adapt', 'versatil', 'copies'],
+    look: {
+      body: 'adult',
+      hair: 'swept',
+      outfit: 'vest',
+      headwear: 'none',
+      accessory: 'book',
+      palette: pal(0xe6e2d6, 0x3a3a4a, 0x3a8a6a, 0xc9a24a, 0x22242a),
+    },
+  },
+  // Precision and speed: a runner's top, a visor, nothing loose.
+  {
+    words: ['precision', 'speed', 'priority', 'moment'],
+    look: {
+      body: 'adult',
+      hair: 'crop',
+      outfit: 'track-top',
+      headwear: 'visor',
+      accessory: 'none',
+      palette: pal(0xe6e2d6, 0x2e3440, 0xd0482e, 0x2e3440, 0x22242a),
+    },
+  },
+  // Striking unseen: a hooded cloak.
+  {
+    words: ['dark', 'unseen', 'prediction'],
+    look: {
+      body: 'tall',
+      hair: 'swept',
+      outfit: 'cloak',
+      headwear: 'hood',
+      accessory: 'none',
+      palette: pal(0x3a3e4e, 0x22242e, 0x4a4e64, 0xa8a0b8, 0x1e1c24),
+    },
+  },
+  // Status and analysis: a scholar's kaftan and glasses.
+  {
+    words: ['status', 'cannot see', 'analyse'],
+    look: {
+      body: 'elder',
+      hair: 'bun',
+      outfit: 'scholar-kaftan',
+      headwear: 'none',
+      accessory: 'glasses',
+      palette: pal(0x6a4a8a, 0x3a2e44, 0xa8d04a, 0xc9a24a, 0x2a2232),
+    },
+  },
+];

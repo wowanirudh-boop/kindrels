@@ -670,9 +670,13 @@ function paintHeadwear(ctx: Ctx, f: Frame, cx: number, hy: number, view: 'down' 
       break;
     }
     case 'headwrap': {
-      piece(ctx, a, (c) => ell(c, cx, hy - 2, rx + 1.2, ry - 0.4));
-      line(ctx, [cx - rx, hy - 2.6, cx + rx * 0.6, hy - 5.2], darken(a, 0.3), 0.6, f.fine);
-      line(ctx, [cx - rx * 0.6, hy - 0.6, cx + rx, hy - 3.4], darken(a, 0.3), 0.6, f.fine);
+      // In front the wrap stops above the brow so the eyes show; behind, it covers the head.
+      const front = view === 'down';
+      const wy = front ? hy - 3.7 : prof ? hy - 2.6 : hy - 2;
+      const wry = front ? 3.6 : prof ? ry - 1 : ry - 0.4;
+      piece(ctx, a, (c) => ell(c, cx + (prof ? 0.8 : 0), wy, rx + 1.2, wry));
+      line(ctx, [cx - rx, wy - 0.4, cx + rx * 0.6, wy - 3], darken(a, 0.3), 0.6, f.fine);
+      line(ctx, [cx - rx * 0.6, wy + 1.6, cx + rx, wy - 1.2], darken(a, 0.3), 0.6, f.fine);
       if (view !== 'down')
         piece(ctx, a, (c) =>
           cap(c, cx + (prof ? rx - 1 : 0), hy + 1, cx + (prof ? rx + 1.5 : 0.5), hy + 7, 2.6),
@@ -918,12 +922,7 @@ function paintAccessoryBody(ctx: Ctx, f: Frame, cx: number, view: 'down' | 'up')
       );
       break;
     case 'rope-coil':
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ell(ctx, cx - b.shoulder + 2, sy + 4.5, 3.4, 4.2);
-      ctx.strokeStyle = css(p.accent);
-      ctx.stroke();
-      ctx.lineWidth = f.fine;
+      paintCoil(ctx, f, cx - b.shoulder + 0.4, sy + 4.6);
       break;
     case 'tool-belt':
       for (const s of [-1, 1])
@@ -947,6 +946,25 @@ function paintAccessoryBody(ctx: Ctx, f: Frame, cx: number, view: 'down' | 'up')
     default:
       break;
   }
+}
+
+/** A coiled rope worn over one shoulder: two inked loops. */
+function paintCoil(ctx: Ctx, f: Frame, x: number, y: number): void {
+  const col = f.look.palette.accent;
+  for (const [rx, ry, dx] of [
+    [2.5, 3.4, 0],
+    [1.9, 2.8, 0.5],
+  ] as const) {
+    ctx.beginPath();
+    ell(ctx, x + dx, y, rx, ry);
+    ctx.strokeStyle = css(INK, 0.75);
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.strokeStyle = css(col);
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+  }
+  ctx.lineWidth = f.fine;
 }
 
 function paintStaff(ctx: Ctx, f: Frame, x: number, sy: number): void {
@@ -1082,14 +1100,7 @@ function paintProfile(ctx: Ctx, f: Frame): void {
   if (look.accessory === 'sash')
     piece(ctx, p.accent, (c) => rr(c, cx - half - 0.4, wy - 1.4, half * 2 + 0.6, 2.2, 0.5), { shade: 0.5 });
   if (look.accessory === 'book') piece(ctx, p.accent, (c) => rr(c, cx - half - 1.6, wy - 5, 3, 4.4, 0.6));
-  if (look.accessory === 'rope-coil') {
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ell(ctx, cx + 0.4, sy + 4.5, 3, 4);
-    ctx.strokeStyle = css(p.accent);
-    ctx.stroke();
-    ctx.lineWidth = f.fine;
-  }
+  if (look.accessory === 'rope-coil') paintCoil(ctx, f, cx + 0.6, sy + 4.6);
   if (look.accessory === 'staff') paintStaff(ctx, f, cx - half - 2.6, sy);
   if (look.accessory === 'net') {
     line(ctx, [cx + half + 2, wy + 2, cx - half - 3, sy - 9], p.trim, 1, 1.2);

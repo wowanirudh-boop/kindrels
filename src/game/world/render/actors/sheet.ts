@@ -1,7 +1,8 @@
 /**
  * Baked character sheets (track C1): every frame of a look painted once into one canvas
- * texture, then shown by frame name. A sheet holds four facings × (two idle + four walk
- * frames), plus four run frames for the player. Equal looks share one sheet.
+ * texture, then shown by frame name. A sheet holds four facings × the motions it was asked
+ * for: two idle frames, four walk and four run frames. The player bakes all three; NPCs, who
+ * stand still for now, bake idle only (a third of the cost). Equal looks share one sheet.
  */
 import type Phaser from 'phaser';
 import type { CharacterLook } from '../../../../../content/art/characters/types';
@@ -27,11 +28,10 @@ export const frameName = (facing: Facing, motion: Motion, i: number): string => 
 /** The foot point as a fraction of the cell height (the sprite's origin). */
 export const FOOT_ORIGIN_Y = 44.4 / CELL_H;
 
-/** Bakes (once) and returns the texture key of `look`'s sheet. */
-export function ensureSheet(scene: Phaser.Scene, look: CharacterLook, withRun = false): string {
-  const key = `actor:${withRun ? 'run:' : ''}${lookKey(look)}`;
+/** Bakes (once) and returns the texture key of `look`'s sheet with `motions`. */
+export function ensureSheet(scene: Phaser.Scene, look: CharacterLook, motions: readonly Motion[]): string {
+  const key = `actor:${motions.join('+')}:${lookKey(look)}`;
   if (scene.textures.exists(key)) return key;
-  const motions: Motion[] = withRun ? ['idle', 'walk', 'run'] : ['idle', 'walk'];
   const cols = motions.reduce((n, m) => n + POSES[m].length, 0);
   const cw = CELL_W * BAKE_SCALE;
   const ch = CELL_H * BAKE_SCALE;

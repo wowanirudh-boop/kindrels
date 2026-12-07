@@ -11,7 +11,7 @@ import type { Capability, FlagState } from '../../contracts/world';
 import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
-import { ActorSprite } from './render/actors/ActorSprite';
+import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
 import { AreaView, actorDepth } from './render/areaView';
@@ -119,7 +119,7 @@ export class WorldScene extends Phaser.Scene {
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
     this.areas.preloadNeighbours(data.start.areaId);
 
-    this.player = new ActorSprite(this, playerLook(), true);
+    this.player = new ActorSprite(this, playerLook(), PLAYER_MOTIONS);
     this.actors = new ActorStage(this);
     this.events.once('shutdown', () => this.actors.destroy());
 
@@ -203,6 +203,11 @@ export class WorldScene extends Phaser.Scene {
       simMs: this.sim.timeMs,
       zoom: this.cameras.main.zoom,
     };
+  }
+
+  /** The facing an NPC is drawn with (tests). */
+  npcFacing(id: string): string | undefined {
+    return this.actors.facingOf(id);
   }
 
   update(_time: number, delta: number): void {

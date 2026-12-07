@@ -11,6 +11,7 @@ import { FACTION_LOOKS } from '../../../../../content/art/characters/factions';
 import {
   CLASS_LOOKS,
   COUNCIL_LOOK,
+  HALL_THEME_LOOKS,
   HALL_TYPE_LOOKS,
   HEALER_LOOK,
   PLAYER_LOOKS,
@@ -39,6 +40,8 @@ export interface TrainerInfo {
   name?: string;
   /** The hall's type, for a hall master. */
   hallType?: string;
+  /** The hall's philosophy and what it teaches, for a master of a hall without a type. */
+  hallTheme?: string;
 }
 
 export interface LookContext {
@@ -148,6 +151,11 @@ function archetypeFor(text: string): LookTemplate | null {
   return null;
 }
 
+function hallThemeLook(text: string): LookTemplate | undefined {
+  const s = text.toLowerCase();
+  return HALL_THEME_LOOKS.find((t) => t.words.some((w) => s.includes(w)))?.look;
+}
+
 /** The look of an NPC (`null` when the id names a thing rather than a person). */
 export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | null {
   if (!isPerson(npcId)) return null;
@@ -165,7 +173,8 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
 
   if (tr) {
     if (tr.role === 'hallMaster') {
-      const t = HALL_TYPE_LOOKS[tr.hallType ?? 'normal'] ?? HALL_TYPE_LOOKS.normal;
+      const theme = tr.hallType && tr.hallType !== 'normal' ? undefined : hallThemeLook(tr.hallTheme ?? '');
+      const t = theme ?? HALL_TYPE_LOOKS[tr.hallType ?? 'normal'] ?? HALL_TYPE_LOOKS.normal;
       if (t) {
         // The region's first cloth colour trims the master's outfit: same type, different region.
         const regional: LookTemplate = { ...t, palette: { ...t.palette, trim: cloth[0] ?? t.palette.trim } };
