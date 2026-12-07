@@ -15,7 +15,9 @@ import { actorDepth } from '../areaView';
 import { hashStr } from '../paint/util';
 import { TILE_PX } from '../tileset';
 import { ActorSprite } from './ActorSprite';
+import { ensurePropTexture, propKindOf } from './props';
 import { isPerson, lookFor, type TrainerInfo } from './resolve';
+import { BAKE_SCALE, FOOT_ORIGIN_Y } from './sheet';
 
 /** Main-thread time per frame spent baking the sheets of areas not yet entered (ms). */
 const BAKE_BUDGET_MS = 3;
@@ -58,8 +60,17 @@ interface Npc {
   pending: CharacterLook | null;
 }
 
+/** A prop standing where an interaction point is authored as an NPC (track C1b). */
+interface Prop {
+  image: Phaser.GameObjects.Image;
+  x: number;
+  y: number;
+  z: number;
+}
+
 class AreaActors {
   readonly npcs = new Map<string, Npc>();
+  private readonly props: Prop[] = [];
   /** NaN until first placed. */
   private ox = Number.NaN;
   private oy = Number.NaN;
@@ -69,7 +80,18 @@ class AreaActors {
     readonly area: CompiledArea,
   ) {
     for (const o of area.objects) {
-      if (o.kind !== 'npc' || !isPerson(o.id)) continue;
+      if (o.kind !== 'npc') continue;
+      if (!isPerson(o.id)) {
+        const kind = propKindOf(o.id);
+        if (kind) {
+          const image = scene.add
+            .image(0, 0, ensurePropTexture(scene, kind))
+            .setOrigin(0.5, FOOT_ORIGIN_Y)
+            .setScale(1 / BAKE_SCALE);
+          this.props.push({ image, x: o.x, y: o.y, z: area.elevation[o.y * area.width + o.x] ?? 0 });
+        }
+        continue;
+      }
       const look = npcLook(o.id, area.meta.regionId);
       if (!look) continue;
       const facing = o.facing ?? 'down';
@@ -96,6 +118,10 @@ class AreaActors {
       const px = (n.x + ox) * TILE_PX + TILE_PX / 2;
       const footY = (n.y + oy) * TILE_PX + TILE_PX;
       n.sprite.place(px, footY - 3, actorDepth(footY, n.z));
+    }
+    for (const p of this.props) {
+      const footY = (p.y + oy) * TILE_PX + TILE_PX;
+      p.image.setPosition((p.x + ox) * TILE_PX + TILE_PX / 2, footY - 3).setDepth(actorDepth(footY, p.z));
     }
   }
 
@@ -132,6 +158,8 @@ class AreaActors {
 
   destroy(): void {
     for (const n of this.npcs.values()) n.sprite.destroy();
+    for (const p of this.props) p.image.destroy();
+    this.props.length = 0;
     this.npcs.clear();
   }
 }

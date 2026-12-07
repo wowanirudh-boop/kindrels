@@ -11,6 +11,7 @@ import { OUTFITS } from '../../../../../content/art/characters/parts';
 import { CAST } from '../../../../../content/story/cast';
 import { FACTIONS } from '../../../../../content/story/factions';
 import { TYPE_IDS } from '../../../../contracts/ids';
+import { propKindOf } from './props';
 import { isPerson, lookFor, lookKey } from './resolve';
 import { ALL_HALLS, ALL_TRAINERS, buildTrainerIndex } from './trainerIndex';
 
@@ -80,5 +81,31 @@ describe('character looks', () => {
     expect(present.length).toBe(ALL_HALLS.length);
     const keys = new Set(present.map((l) => (l ? lookKey(l) : '')));
     expect(keys.size).toBe(present.length);
+  });
+
+  it('mark same-type hall masters of different regions with a different silhouette', () => {
+    const index = buildTrainerIndex();
+    const byType = new Map<string, { region: string; sil: string }[]>();
+    for (const h of ALL_HALLS) {
+      const info = index.get(h.hallMasterId);
+      const l = info ? lookFor(h.hallMasterId, { trainer: info }) : null;
+      if (!l) continue;
+      expect(l.rank, h.hallMasterId).toBe('master');
+      const list = byType.get(h.identity ?? 'normal') ?? [];
+      list.push({ region: h.regionId, sil: `${l.headwear}/${l.accessory}` });
+      byType.set(h.identity ?? 'normal', list);
+    }
+    for (const [type, list] of byType)
+      for (const a of list)
+        for (const b of list)
+          if (a.region !== b.region) expect(a.sil, `${type}: ${a.region} vs ${b.region}`).not.toBe(b.sil);
+  });
+
+  it('give every non-person NPC id a prop', () => {
+    for (const id of ['loom-inscription', 'lab-core', 'survey-tent', 'venue-gate']) {
+      expect(isPerson(id), id).toBe(false);
+      expect(propKindOf(id), id).not.toBeNull();
+    }
+    expect(propKindOf('gate-warden')).toBeNull();
   });
 });

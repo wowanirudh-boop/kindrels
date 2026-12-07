@@ -1047,3 +1047,27 @@ export const HALL_THEME_LOOKS: readonly { words: readonly string[]; look: LookTe
     },
   },
 ];
+
+/**
+ * Each region's mark on its hall masters: a headwear and a carried prop that replace the type
+ * template's, so two masters of the same type in different regions differ in silhouette, not
+ * only in trim. Type still sets the outfit and colours; the rank cape is shared by all.
+ */
+export const REGION_MASTER_MARKS: Readonly<Record<string, Pick<LookTemplate, 'headwear' | 'accessory'>>> = {
+  // Delta fishers: a wide straw hat and a net over the shoulder.
+  tidewater: { headwear: 'straw-hat', accessory: 'net' },
+  // Rope-bridge mountain folk: a headband and a rope coil.
+  terrace: { headwear: 'headband', accessory: 'rope-coil' },
+  // Observatory scholars: a head wrap and a book of star charts.
+  starwell: { headwear: 'headwrap', accessory: 'book' },
+  // Sailors and keepers: a sou'wester and a lantern.
+  fjord: { headwear: 'sou-wester', accessory: 'lantern' },
+  // Ruin explorers: a pith hat and a satchel.
+  canopy: { headwear: 'pith-hat', accessory: 'satchel' },
+  // Lab staff: goggles and a tool belt.
+  'sky-shelf': { headwear: 'goggles', accessory: 'tool-belt' },
+  // Officers of the city: a peaked cap and a badge.
+  'iron-capital': { headwear: 'peaked-cap', accessory: 'badge' },
+  // Elders: a circlet and a staff.
+  'first-wilds': { headwear: 'circlet', accessory: 'staff' },
+};
