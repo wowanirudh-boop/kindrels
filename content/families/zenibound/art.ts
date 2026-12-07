@@ -43,11 +43,18 @@ function band(cx: number, cy: number, rx: number, ry: number, rot: number, w: nu
 
 /** The orbit tuft: the tail tip's fur grows into a tilted hoop, a pale gold star at its centre. */
 const orbit = (cx: number, cy: number, rx: number, ry: number, rot: number): Prim[] => [
-  pa('second', band(cx, cy, rx, ry, rot, 11, 172, 368)),
-  sub(pa('second', band(cx, cy, rx, ry, rot, 11, -8, 188)), 0.45),
-  lw(`M${cx - rx * 0.62} ${cy + ry * 0.62}l-4 6`, 0.6),
-  lw(`M${cx + rx * 0.5} ${cy - ry * 0.95}l4 -6`, 0.6),
-  sub(po('accent', cx, cy - 11, cx + 3, cy - 3, cx + 11, cy, cx + 3, cy + 3, cx, cy + 11, cx - 3, cy + 3, cx - 11, cy, cx - 3, cy - 3), 0.4),
+  pa('second', band(cx, cy, rx, ry, rot, 10.5, 172, 368)),
+  sub(pa('second', band(cx, cy, rx, ry, rot, 10.5, -8, 188)), 0.45),
+  ...[150, 250, 330].map((deg) => {
+    const t = (deg * Math.PI) / 180;
+    const r = (rot * Math.PI) / 180;
+    const x = rx * 0.92 * Math.cos(t);
+    const y = ry * 0.92 * Math.sin(t);
+    const bx = cx + x * Math.cos(r) - y * Math.sin(r);
+    const by = cy + x * Math.sin(r) + y * Math.cos(r);
+    return sub(tuft('second', [rd(bx), rd(by)], [rd(bx + (bx - cx) * 0.5), rd(by + (by - cy) * 0.7)], 3, 20), 0.4);
+  }),
+  sub(po('accent', cx, cy - 12, cx + 3, cy - 3, cx + 12, cy, cx + 3, cy + 3, cx, cy + 12, cx - 3, cy + 3, cx - 12, cy, cx - 3, cy - 3), 0.4),
 ];
 
 const zenibound = form({
@@ -82,7 +89,7 @@ const zenibound = form({
           [-90, -142, 5.5],
         ]),
       ),
-      ...orbit(-84, -172, 34, 20, -24),
+      ...orbit(-80, -176, 42, 25, -24),
     ),
     pc('earF', 'earF', 2, ...earLeaf('base', 'second', [44, -146], [66, -222], 46, 6)),
     px(

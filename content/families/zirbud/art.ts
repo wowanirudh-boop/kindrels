@@ -23,7 +23,7 @@ function bundle(root: XY, deg: number, len: number, w = 14): Prim[] {
   return [
     lf('base', root[0], root[1], ...t2, w * 0.85, 2),
     lf('base', root[0], root[1], ...t, w, -2),
-    ...crystal(...at(0, len + 4), 9),
+    ...crystal(...at(0, len + 3), 8),
   ];
 }
 
@@ -37,7 +37,7 @@ function tier(cx: number, y: number, hw: number, h: number, n: number, drop: num
     tips.push([R(x), y + drop]);
     d += `L${R(x)} ${y + drop}L${R(nx)} ${i === 0 ? y : y - h * 0.15}`;
   }
-  return [pa('base', `${d}Z`), lw(`M${cx - hw * 0.6} ${y - h * 0.5}Q${cx} ${y - h * 0.9} ${cx + hw * 0.6} ${y - h * 0.5}`, 0.6), ...tips.flatMap(([x, yy]) => crystal(x, yy + 6, 9))];
+  return [pa('base', `${d}Z`), lw(`M${cx - hw * 0.6} ${y - h * 0.5}Q${cx} ${y - h * 0.9} ${cx + hw * 0.6} ${y - h * 0.5}`, 0.6), ...tips.flatMap(([x, yy]) => crystal(x, yy + 5, 7.5))];
 }
 
 /** A root foot: three rootlet toes splayed on the ground. */
@@ -55,7 +55,7 @@ const zirbud = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('armF', 'armF', 1, ca('second', -30, -84, -54, -100, 6.5, 6), ...bundle([-52, -100], -150, 30, 12)),
+    pc('armF', 'armF', 1, ca('second', -30, -84, -54, -100, 6.5, 6), ...bundle([-52, -100], -150, 30, 13)),
     pc(
       'legs',
       'legFN',
@@ -90,10 +90,10 @@ const zirbud = form({
       4,
       { surface: 'matte' },
       ci('base', 12, -140, 48),
-      mk(el('extra', 28, -128, 32, 26, -6)),
+      mk(el('extra', 30, -126, 26, 20, -6)),
       lw('M40 -112Q48 -108 54 -114', 0.8),
     ),
-    pc('arm', 'armN', 5, ca('second', 30, -84, 58, -70, 7, 6), ...bundle([56, -72], -10, 32, 13), ...bundle([56, -72], 30, 28, 12)),
+    pc('arm', 'armN', 5, ca('second', 30, -84, 58, -70, 7, 6), ...bundle([56, -72], -10, 32, 13), ...bundle([56, -72], 30, 28, 13)),
   ],
   eyes: {
     style: 'round',
@@ -128,12 +128,12 @@ const zirconifer = form({
       2,
       { surface: 'stone' },
       pa('second', 'M-42 -40C-48 -90 -40 -132 -30 -162L36 -162C44 -132 50 -90 42 -40Z'),
-      ...scaleRows('base', 4, -84, 28, 34, 4, 12, { to: 'down' }),
+      ...scaleRows('base', 4, -74, 26, 28, 3, 12, { to: 'down' }),
       lw('M-30 -60Q-36 -100 -24 -140', 0.7),
       lw('M32 -56Q38 -96 30 -128', 0.7),
-      lw('M2 -122Q14 -116 24 -122', 0.9),
+      lw('M0 -104Q12 -98 24 -104', 0.9),
     ),
-    px('canopy', 'crest', 3, { role: 'hook' }, ...tier(0, -160, 112, 22, 6, 20), ...tier(4, -196, 86, 20, 5, 18), ...tier(8, -228, 56, 18, 3, 16)),
+    px('canopy', 'crest', 3, { role: 'hook' }, ...tier(0, -164, 112, 22, 6, 24), ...tier(4, -200, 84, 20, 5, 22), ...tier(8, -232, 54, 18, 3, 18)),
     pc(
       'legs',
       'legFN',
@@ -155,14 +155,14 @@ const zirconifer = form({
   eyes: {
     style: 'stern',
     at: [
-      [-6, -140],
-      [20, -142],
+      [-6, -120],
+      [20, -122],
     ],
     size: 24,
     lidFill: 'second',
   },
-  head: [6, -136],
-  mouth: [14, -120],
+  head: [6, -118],
+  mouth: [14, -102],
   center: [0, -110],
   motion: motion('sway', 'slam', 0.3, 0.025),
   anatomy: ['roots', 'legs', 'hands'],
