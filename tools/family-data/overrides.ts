@@ -70,10 +70,17 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
 /**
  * Renamed families keep the id they were generated under as the seed of the generator's
  * deterministic choices (stat jitter, stat leanings, coverage tie-breaks), so a rename changes
- * no stats or learnsets. New family id → seed id (N1 rename wave, 2026-12-07).
+ * no stats or learnsets. New family id → seed id (N1 rename waves, 2026-12-07; the second wave's seven added by T23c-arach).
  */
 export const SEED_IDS: Readonly<Record<string, string>> = {
   chimarrow: 'candlecap',
+  conewraith: 'wraithcoil',
+  cowlwhip: 'cowlspin',
+  crinoplume: 'ammorbit',
+  muckdrift: 'muckpad',
+  oasthatch: 'oastchick',
+  sablepinch: 'sablespin',
+  spurbrawl: 'croakbrawl',
   cosmoflare: 'cosmolamp',
   dripseed: 'dropod',
   furlcoil: 'furlin',

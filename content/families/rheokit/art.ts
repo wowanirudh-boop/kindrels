@@ -4,8 +4,11 @@ import { ca, ci, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } f
 const family = 'rheokit';
 /** Olive-verdigris hide, pale khaki belly, porcelain-white knob and cyan-white sparks, copper tips. */
 const palette = { base: '#4F6B58', second: '#D8CC9C', accent: '#E4F8FA', extra: '#C7773F' };
-/** Branch: soot-black hide, ember-orange glowing scutes, white-hot sparks, red-hot knob and belly. */
-const blaze = { base: '#2F2B2A', second: '#E8622A', accent: '#FFD45A', extra: '#C23A28' };
+/**
+ * Branch: the line's green hide, darker and warmer, with a warm khaki belly; the fire shows only in
+ * accents: ember-glowing scute tips, collar and sparks, red-hot snout bulb and shoulder flaps.
+ */
+const blaze = { base: '#3E5C3F', second: '#D8C08C', accent: '#FFB23A', extra: '#D63A22' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 const rd = (v: number) => Math.round(v * 10) / 10;
@@ -453,7 +456,7 @@ const rheostorm = form({
   hook: 'reared out of the river, jaws open to the sky, the porcelain knob crackling with sparks',
 });
 
-const blazeHead = ghHead([52, -44], 1.12, 6, 52, 0, 13, { bulb: 'extra', collar: 'second' }, 24, 'accent');
+const blazeHead = ghHead([52, -44], 1.12, 6, 52, 0, 13, { bulb: 'extra', collar: 'accent' }, 24, 'accent');
 const rheoblaze = form({
   id: 'rheoblaze',
   family,
@@ -494,7 +497,7 @@ const rheoblaze = form({
       'body',
       'body',
       3,
-      { ...hide, belly: { fill: 'extra', depth: 0.2 } },
+      { ...hide, belly: { fill: 'second', depth: 0.3 } },
       pa(
         'base',
         tube([
@@ -512,9 +515,9 @@ const rheoblaze = form({
           [-8, -108, -92, 30],
           [18, -102, -78, 22],
         ],
-        'second',
+        'accent',
       ),
-      ...sail([26, -70], -140, 56, 60, 'second'),
+      ...sail([26, -70], -140, 56, 60, 'extra'),
     ),
     px(
       'legs',
@@ -542,10 +545,10 @@ const rheoblaze = form({
   dx: 4,
   motion: motion('breathe', 'slam', 0.25, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws', 'wings', 'horns'],
-  hook: 'lying low and broad, soot-black with ember-glowing scute rows and a red-hot snout knob',
+  hook: "lying low and broad in the line's green, ember-glowing scute tips, ember shoulder flaps and a red-hot snout knob",
 });
 
 export default {
-  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 2),
+  provenance: provenance('content/families/rheokit/brief.ts', 'P12', 3),
   arts: [rheokit, rheowyrm, rheostorm, rheoblaze],
 } satisfies FormArtModule;

@@ -70,7 +70,7 @@ function arm(pts: XY[], w: number, h: number, step = 12, pale = 0.6): Prim[] {
 }
 
 /** Arm centre lines, rooted on the cup rim (its oral side faces up and back). */
-const ARM: Record<string, XY[]> = {
+const ARM: Record<'up' | 'upF' | 'backF' | 'down' | 'low', XY[]> = {
   up: [
     [66, -184],
     [70, -220],
