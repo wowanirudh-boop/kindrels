@@ -41,6 +41,13 @@ const modules = import.meta.glob<{ AREA: AreaSource }>(
   ['../../../content/regions/tidewater/world/*.area.ts', '../../../content/hub/world/*.area.ts'],
   { eager: true },
 );
+/** Every region's areas: the hub's gates lead into other regions too, and links resolve against all of them. */
+const allRegionModules = import.meta.glob<{ AREA: AreaSource }>(
+  '../../../content/regions/*/world/*.area.ts',
+  {
+    eager: true,
+  },
+);
 const briefs = import.meta.glob<{ brief: FamilyBrief }>('../../../content/families/*/brief.ts', {
   eager: true,
 });
@@ -74,7 +81,12 @@ describe('the Tidewater slice areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    expect(checkLinks('hub' as never, [area('campus')], AREAS)).toEqual([]);
+    const linkable = new Map(AREAS);
+    for (const mod of Object.values(allRegionModules)) {
+      const { area: a } = compileArea(mod.AREA);
+      if (a) linkable.set(a.meta.id as AreaId, a);
+    }
+    expect(checkLinks('hub' as never, [area('campus')], linkable)).toEqual([]);
     const own = [...AREAS.values()].filter((a) => a.meta.regionId === 'tidewater');
     expect(checkLinks('tidewater', own, AREAS)).toEqual([]);
     expect(own.flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);

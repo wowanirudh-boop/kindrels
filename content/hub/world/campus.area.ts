@@ -14,7 +14,7 @@ export const AREA = defineArea({
   climate: 'plains',
   legend: HUB_LEGEND,
   ground: [
-    '####################################',
+    '##############################g#####',
     '#.........BBBBBBBBBBBBBBBB.........#',
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
@@ -63,6 +63,7 @@ export const AREA = defineArea({
   ],
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
+    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'anchorrest', warpId: 'hub-gate' }, exit: 'down' },
   ],
   gates: [
     {
@@ -73,11 +74,20 @@ export const AREA = defineArea({
       leadsTo: 'tidewater',
       closedText: 'The east gate opens once the travel desk has booked a journey to the Tidewater Delta.',
     },
+    {
+      id: 'sky-shelf-gate',
+      x: 30,
+      y: 0,
+      to: { areaId: 'anchorrest', warpId: 'hub-gate' },
+      leadsTo: 'sky-shelf',
+      closedText: 'The north gate opens once the travel desk has booked a journey to the Sky Shelf.',
+    },
   ],
   objects: [
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: the Tidewater Delta.' },
+    { kind: 'sign', id: 'north-gate-sign', x: 31, y: 1, text: 'North gate: the Sky Shelf.' },
   ],
   spawn: { x: 17, y: 16, facing: 'up' },
 });
