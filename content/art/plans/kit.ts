@@ -149,3 +149,36 @@ export const motion = (
   tempo = 0.4,
   amp = 0.03,
 ): MotionProfile => ({ idle, tempo, amp, attack });
+
+/** A tube along a smooth (Catmull-Rom) centre line through [x, y, radius] points. */
+export function tube(pts: [number, number, number][]): string {
+  const c: [number, number, number][] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)] as [number, number, number];
+    const p1 = pts[i] as [number, number, number];
+    const p2 = pts[i + 1] as [number, number, number];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)] as [number, number, number];
+    for (let j = 0; j < 6; j++) {
+      const t = j / 6;
+      const cr = (a: number, b: number, d: number, e: number) =>
+        0.5 *
+        (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t);
+      c.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1]), p1[2] + (p2[2] - p1[2]) * t]);
+    }
+  }
+  c.push(pts[pts.length - 1] as [number, number, number]);
+  const left: string[] = [];
+  const right: string[] = [];
+  const f = (v: number) => Math.round(v);
+  for (let i = 0; i < c.length; i++) {
+    const [x, y, r] = c[i] as [number, number, number];
+    const [ax, ay] = c[Math.max(0, i - 1)] as [number, number, number];
+    const [bx, by] = c[Math.min(c.length - 1, i + 1)] as [number, number, number];
+    const len = Math.hypot(bx - ax, by - ay) || 1;
+    const nx = -(by - ay) / len;
+    const ny = (bx - ax) / len;
+    left.push(`${f(x + nx * r)} ${f(y + ny * r)}`);
+    right.push(`${f(x - nx * r)} ${f(y - ny * r)}`);
+  }
+  return `M${left.join('L')}L${right.reverse().join('L')}Z`;
+}

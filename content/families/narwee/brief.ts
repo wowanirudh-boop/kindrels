@@ -11,7 +11,7 @@ export const brief: FamilyBrief = {
   plan: 'swimmer',
   motion: 'swim idle; Narwee lunges, Spirewhal slams with the spire',
   typeLogic: 'Water: a whale. Ice: the tusk grows from frozen sea water into a crystal spire.',
-  palette: { base: '#7FA7B8', second: '#E9F1F2', accent: '#6CC7E0' },
+  palette: { base: '#4F8FBF', second: '#EAF4F7', accent: '#7FE0F5' },
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'a long curved body, flipper and tail fluke',
@@ -19,7 +19,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'a spiral tusk that becomes an ice spire',
   anchors: ['blue-grey body with a white belly', 'two-lobed tail fluke', 'cyan tusk on the brow'],
-  eyes: 'round, two, gentle; large on the calf',
+  eyes: 'round and glossy, two, set back from the snout; a small smile line',
   stages: [
     {
       formId: formId('narwee'),
@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['water', 'ice'],
-      change: 'base: a round calf with a short grooved tusk',
+      change: 'base: a round calf, nearly all head, with a short grooved ice tusk',
       anatomy: ['fins', 'tail', 'noLegs', 'horns'],
     },
     {
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['water', 'ice'],
-      change: 'the tusk becomes a tall faceted ice spire',
+      change: 'breaching pose with the fluke raised; the tusk becomes a tall faceted ice spire',
       anatomy: ['fins', 'tail', 'noLegs', 'horns'],
     },
   ],

@@ -58,12 +58,12 @@ function eyeExtent(e: EyeSpec, b: Bounds) {
   }
 }
 
-/** Bounding box of a form's filled shapes and eyes, in art units. */
+/** Bounding box of a form's filled shapes and eyes, in art units (marks are clipped, so they never count). */
 export function artBounds(art: FormArt): Bounds {
   const b = emptyBounds();
   for (const piece of art.pieces) {
     for (const p of piece.prims) {
-      if (isInteriorLine(p)) continue;
+      if (isInteriorLine(p) || p.mark) continue;
       const pb = primBounds(p);
       addPt(b, [pb.minX, pb.minY]);
       addPt(b, [pb.maxX, pb.maxY]);

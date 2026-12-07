@@ -1,8 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, ln, mk, motion, pa, pc, po, provenance } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, mk, motion, pa, pc, po, provenance, tube } from '../../art/plans/kit';
 
 const family = 'narwee';
-const palette = { base: '#7FA7B8', second: '#E9F1F2', accent: '#6CC7E0' };
+const palette = { base: '#4F8FBF', second: '#EAF4F7', accent: '#7FE0F5' };
 
 const narwee = form({
   id: 'narwee',
@@ -11,43 +11,19 @@ const narwee = form({
   cls: 's',
   palette,
   pieces: [
-    pc('fluke', 'tail2', 1, po('base', -76, -62, -122, -104, -104, -60, -122, -18)),
-    pc(
-      'tusk',
-      'crest',
-      2,
-      ca('accent', 58, -86, 116, -128, 12, 5),
-      ln('M78 -110L86 -96'),
-      ln('M95 -121L101 -109'),
-    ),
-    pc(
-      'body',
-      'body',
-      3,
-      pa(
-        'base',
-        'M-90 -60C-90 -106 -40 -122 10 -122C62 -122 84 -94 84 -60C84 -22 50 -4 0 -4C-50 -4 -90 -22 -90 -60Z',
-      ),
-      mk(el('second', 14, -22, 74, 30)),
-    ),
-    pc('fin', 'wingN', 4, lf('base', -2, -46, -40, -12, 28, 6)),
+    pc('fluke', 'tail2', 1, po('base', -70, -64, -114, -100, -100, -62, -114, -22)),
+    pc('tusk', 'crest', 1, ca('accent', 54, -108, 108, -150, 13, 5), ln('M72 -128L80 -114'), ln('M88 -140L94 -128')),
+    pc('body', 'body', 2, el('base', -4, -74, 84, 70), mk(el('second', 16, -26, 74, 34))),
+    pc('fin', 'wingN', 3, lf('base', -6, -46, -42, -12, 30, 6)),
+    pc('face', 'head', 4, ln('M54 -56Q64 -49 75 -56')),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [38, -78],
-      [60, -80],
-    ],
-    size: 22,
-  },
-  head: [40, -76],
-  mouth: [80, -52],
-  center: [-4, -62],
+  eyes: { style: 'round', at: [[36, -90], [62, -92]], size: 28 },
+  head: [40, -80],
+  mouth: [70, -54],
+  center: [-4, -74],
   motion: motion('swim', 'lunge', 0.5, 0.04),
   anatomy: ['fins', 'tail', 'noLegs', 'horns'],
-  hook: 'a short spiral tusk on a round whale calf',
-  k: 0.96,
-  dx: 0,
+  hook: 'a short grooved ice tusk on a round whale calf',
 });
 
 const spirewhal = form({
@@ -57,42 +33,34 @@ const spirewhal = form({
   cls: 'xl',
   palette,
   pieces: [
-    pc('fluke', 'tail2', 1, po('base', -90, -72, -128, -122, -110, -70, -128, -20)),
+    pc('fluke', 'tail2', 1, po('base', -104, -128, -126, -186, -96, -160, -70, -184, -84, -126)),
     pc(
       'spire',
       'crest',
       2,
-      po('accent', 88, -110, 102.9, -117, 120.3, -195.9, 114, -228, 94.9, -201.5, 77.5, -122.6),
-      ln('M88 -110L108 -199'),
+      po('accent', 60, -130, 76, -140, 104, -212, 96, -238, 78, -218, 48, -144),
+      ln('M62 -136L88 -214'),
     ),
     pc(
       'body',
       'body',
       3,
-      pa(
-        'base',
-        'M-98 -70C-98 -116 -36 -132 30 -132C92 -132 114 -100 114 -68C114 -26 72 -6 2 -6C-60 -6 -98 -30 -98 -70Z',
-      ),
-      mk(el('second', 24, -30, 92, 32)),
+      pa('base', tube([[-92, -124, 14], [-82, -82, 26], [-50, -56, 40], [0, -48, 46], [50, -60, 48], [80, -92, 44]])),
+      ci('base', 80, -92, 44),
+      mk(el('second', 20, -14, 96, 30, -4)),
     ),
-    pc('fin', 'wingN', 4, lf('base', 10, -54, -36, -8, 32, 8)),
+    pc('fin', 'wingN', 4, lf('base', 14, -48, -26, -6, 32, 8)),
+    pc('face', 'head', 5, ln('M96 -64Q106 -58 117 -64')),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [62, -94],
-      [82, -96],
-    ],
-    size: 19,
-  },
-  head: [60, -100],
-  mouth: [110, -70],
-  center: [0, -76],
+  eyes: { style: 'round', at: [[78, -100], [100, -102]], size: 22 },
+  head: [80, -92],
+  mouth: [112, -62],
+  center: [0, -60],
   motion: motion('swim', 'slam', 0.3, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'horns'],
-  hook: 'a tall faceted ice spire in place of the tusk',
+  hook: 'a tall faceted ice spire rising from the brow',
   k: 0.96,
-  dx: -4,
+  dx: -2,
 });
 
 export default {
