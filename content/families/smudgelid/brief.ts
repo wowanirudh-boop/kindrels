@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('smudgelid'),
   version: 1,
   concept:
-    'A smokestack slow loris with huge glowing eyes set in concentric pale face rings; it climbs chimneys at a hypnotic crawl and stares foes into stillness.',
+    'A smokestack slow loris with huge glowing eyes ringed in pink inside dark teardrop fur patches; it climbs chimneys at a hypnotic crawl and stares foes into stillness.',
   inspiration: [
     'slow loris: round head, huge forward eyes in dark patches, a pale nose stripe, long slow grasping limbs',
     'factory smokestacks and soot plumes at dusk, the ring bands on a chimney',
@@ -21,18 +21,18 @@ export const brief: FamilyBrief = {
   plan: 'climber',
   motion: 'a slow, deliberate sway; pounces after a long stare',
   typeLogic:
-    'Psychic: its unblinking ringed stare hypnotises prey. The face rings are concentric circles set symmetrically round two glowing eyes.',
+    'Psychic: its unblinking ringed stare hypnotises prey. Each eye sits in concentric rings (fur patch, glow ring, eye), set symmetrically about the nose stripe.',
   palette: { base: '#B07AA6', second: '#D2C8CE', accent: '#F28DB8', extra: '#4E4450' },
   typeCueSlot: 'base',
   shapeCues: {
     psychic:
-      'concentric round face rings, symmetric about the nose stripe, around two big round glowing eyes',
+      'concentric rings round each eye (dark teardrop patch, pink glow ring, glowing eye), symmetric about the pale nose stripe',
   },
-  hook: 'huge glowing pink eyes inside concentric pale-ash and soot face rings',
+  hook: 'huge glowing pink eyes, each ringed in pink inside a dark teardrop fur patch that runs down to the muzzle',
   anchors: [
     'dusk-mauve smoky fur with an ash belly',
-    'pale nose stripe and a small pink nose',
-    'long, thin grasping arms with four-fingered hands',
+    'a pale nose stripe that widens onto the forehead, and a small pink nose',
+    'long, thin grasping arms with long-fingered gripping hands',
   ],
   eyes: 'glow style, huge and round with pink irises; a steady, unblinking stare',
   stages: [

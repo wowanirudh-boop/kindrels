@@ -2,7 +2,7 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, ci, claws, el, form, limb, lw, motion, muzzle, pa, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'smudgelid';
-/** Dusk-mauve smoky fur, pale ash face rings, soot eye patches, pink glow and nose. */
+/** Dusk-mauve smoky fur, pale ash stripe and belly, soot eye patches, pink glow rings and nose. */
 const palette = { base: '#B07AA6', second: '#D2C8CE', accent: '#F28DB8', extra: '#4E4450' };
 const fur = { surface: 'fur' } as const;
 
@@ -144,7 +144,7 @@ const smudgelid = form({
   center: [-10, -96],
   motion: motion('sway', 'pounce', 0.3, 0.03),
   anatomy: ['legs', 'hands', 'jaws'],
-  hook: 'huge glowing eyes inside concentric pale face rings',
+  hook: 'huge glowing eyes ringed in pink inside dark teardrop fur patches',
   batch: 'P13',
   dx: -6,
   dy: -6,
@@ -203,7 +203,7 @@ const smoglid = form({
   center: [-10, -116],
   motion: motion('sway', 'pounce', 0.3, 0.03),
   anatomy: ['legs', 'hands', 'jaws'],
-  hook: 'huge glowing eyes inside concentric pale face rings, under a streaming soot plume',
+  hook: 'huge pink-ringed glowing eyes in dark teardrop patches, under a streaming soot plume',
   batch: 'P13',
   k: 0.8,
   dx: -4,
@@ -265,7 +265,7 @@ const stacklid = form({
   center: [-14, -108],
   motion: motion('sway', 'slam', 0.25, 0.025),
   anatomy: ['legs', 'hands', 'jaws', 'claws'],
-  hook: 'huge glowing eyes inside concentric pale face rings; one long arm raised as if climbing a stack',
+  hook: 'huge pink-ringed glowing eyes in dark teardrop patches; one long arm raised as if climbing a stack',
   batch: 'P13',
   k: 0.82,
   dx: -8,
