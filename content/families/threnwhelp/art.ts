@@ -7,6 +7,7 @@ import {
   lf,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pa,
@@ -20,60 +21,64 @@ import {
 
 const family = 'threnwhelp';
 const batch = 'P14';
-/** Mourning lavender hide, pale veil membranes and ribs, lantern teal eyes, dusk-violet shadow. */
+/** Mourning lavender hide, pale veil membranes and ribs, lantern teal glow, dusk-violet shadow. */
 const palette = { base: '#6E64B0', second: '#E6E2F5', accent: '#6FE0C8', extra: '#2C2850' };
 type XY = [number, number];
+type Pts = [number, number, number][];
 const r = Math.round;
 const lerp = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const pull = (p: XY, to: XY, t: number): XY => lerp(p, to, t);
 const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
 
 /**
- * A tattered membrane wing: the arm runs from the shoulder S to the wrist W, three finger bones
- * reach the tips, and between the tips the trailing edge scallops in towards the wrist with a torn
- * notch in each scallop, ending on the body at E.
+ * A tattered veil wing: humerus from the shoulder S to the elbow, forearm to the wrist W with a
+ * thumb claw, three finger bones to the tips; between the tips the trailing hem scallops in towards
+ * the wrist with two torn notches per scallop, ending on the body at E. `glow` draws the finger
+ * bones as teal glow lines (marks) instead of plain seams.
  */
-function wing(S: XY, W: XY, tips: [XY, XY, XY], E: XY, t: number, claw = true) {
-  let d = `M${P(S)}L${P(W)}L${P(tips[0])}`;
+function wing(S: XY, elbow: XY, W: XY, tips: [XY, XY, XY], E: XY, t: number, glow: number) {
+  let d = `M${P(S)}L${P(elbow)}L${P(W)}L${P(tips[0])}`;
   const pts = [tips[0], tips[1], tips[2], E];
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1] as XY;
     const b = pts[i] as XY;
-    const x1 = pull(lerp(a, b, 0.5), W, 0.26);
-    const x2 = pull(lerp(a, b, 0.6), W, 0.1);
-    d += `Q${P(pull(lerp(a, b, 0.2), W, 0.28))} ${P(x1)}L${P(x2)}Q${P(pull(lerp(a, b, 0.85), W, 0.16))} ${P(b)}`;
+    const at = (u: number, k: number) => P(lerp(lerp(a, b, u), W, k));
+    d += `Q${at(0.15, 0.2)} ${at(0.32, 0.24)}L${at(0.38, 0.12)}Q${at(0.5, 0.3)} ${at(0.64, 0.24)}L${at(0.7, 0.1)}Q${at(0.86, 0.14)} ${P(b)}`;
   }
-  const out = [
-    pa('second', `${d}Z`),
-    ...tips.map((p) => lw(`M${P(W)}L${P(lerp(W, p, 0.94))}`, 1.2)),
-    ca('base', S[0], S[1], W[0], W[1], t, t * 0.75),
-  ];
-  if (claw) out.push(...claws('second', [[W[0] + 2, W[1] - t * 0.5]], t * 1.4, -70, 0.3));
+  const out = [pa('second', `${d}Z`)];
+  for (const p of tips)
+    out.push(
+      glow
+        ? mk(ca('accent', W[0], W[1], ...lerp(W, p, 0.9), glow, glow))
+        : lw(`M${P(W)}L${P(lerp(W, p, 0.92))}`, 1.1),
+    );
+  out.push(ca('base', S[0], S[1], elbow[0], elbow[1], t, t * 0.85));
+  out.push(sub(ca('base', elbow[0], elbow[1], W[0], W[1], t * 0.85, t * 0.8), 0.5));
+  if (glow) out.push(...claws('second', [[W[0] + 2, W[1] - t * 0.6]], t * 1.8, -80, 0.3));
   return out;
 }
 
-/** A clawed drake leg (claws only on the near side). */
+/** A clawed drake leg with a bent knee or hock and a tapering shin (claws on the near side). */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, near: boolean) =>
   limb({
     hip,
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.66,
+    shin: t * 0.6,
     fill: 'base',
     foot: 'paw',
     footFill: near ? 'base' : 'extra',
     toes: near ? 2 : 0,
     ...(near ? { claws: 'second' as const } : {}),
-    footLen: t * 2.1,
+    footLen: t * 2.2,
     haunch: near,
   });
 
 /**
- * A smoky wisp tail: a tapering tube whose tip breaks into two pale S-curled smoke tongues
+ * A smoky wisp tail: a tapering tube whose tip breaks into pale S-curled smoke tongues
  * (drawn relative to the tip at (x, y), scaled by s).
  */
-const wisp = (pts: [number, number, number][], x: number, y: number, s: number) => {
+const wisp = (pts: Pts, x: number, y: number, s: number) => {
   const Q = (u: number, v: number) => `${r(x + u * s)} ${r(y + v * s)}`;
   return [
     pa('base', tube(pts)),
@@ -87,13 +92,11 @@ const wisp = (pts: [number, number, number][], x: number, y: number, s: number) 
   ];
 };
 
-/** Ribbed chest seams over a pale chest plate. */
-const ribs = (x: number, y: number, rx: number, ry: number, n: number) => [
-  sub(el('second', x, y, rx, ry, -24), 0.5),
-  ...Array.from({ length: n }, (_, i) => {
-    const yy = y - ry * 0.55 + ((ry * 1.1) / (n - 1)) * i;
-    return lw(`M${r(x - rx * 0.6)} ${r(yy - 4)}Q${r(x)} ${r(yy + 6)} ${r(x + rx * 0.65)} ${r(yy - 6)}`, 0.6);
-  }),
+/** A pale chest plate with two teal glowing rib lines (marks), from (x, y) sloping up to the throat. */
+const ribs = (x: number, y: number, rx: number, ry: number, g: number): ReturnType<typeof el>[] => [
+  mk(el('second', x, y, rx, ry, -24)),
+  mk(ca('accent', x - rx * 0.6, y - ry * 0.2, x + rx * 0.5, y - ry * 0.45, g, g)),
+  mk(ca('accent', x - rx * 0.5, y + ry * 0.3, x + rx * 0.6, y + ry * 0.05, g, g)),
 ];
 
 const threnwhelp = form({
@@ -110,23 +113,24 @@ const threnwhelp = form({
       1,
       ...wing(
         [12, -112],
-        [22, -184],
+        [28, -150],
+        [22, -186],
         [
           [-22, -222],
           [-40, -188],
           [-28, -150],
         ],
         [-4, -110],
-        11,
-        false,
+        7,
+        0,
       ),
     ),
     pc(
       'legsF',
       'legBF',
       2,
-      ...leg([-28, -74], [-44, -46], [-34, -14], 14, false),
-      ...leg([40, -70], [50, -46], [48, -14], 12, false),
+      ...leg([-28, -76], [-14, -48], [-36, -20], 14, false),
+      ...leg([40, -72], [34, -44], [48, -16], 13, false),
     ),
     px(
       'tail',
@@ -151,14 +155,14 @@ const threnwhelp = form({
       4,
       el('base', -14, -82, 54, 36, -4),
       ca('base', 26, -94, 50, -128, 24, 20),
-      ...ribs(26, -88, 20, 30, 3),
+      ...ribs(26, -88, 20, 30, 6),
     ),
     pc(
       'legs',
       'legBN',
       5,
-      ...leg([-42, -74], [-58, -46], [-48, -14], 16, true),
-      ...leg([24, -70], [34, -46], [30, -14], 13, true),
+      ...leg([-44, -78], [-28, -48], [-52, -20], 16, true),
+      ...leg([24, -72], [18, -44], [32, -16], 13, true),
     ),
     px(
       'wing',
@@ -166,15 +170,17 @@ const threnwhelp = form({
       6,
       { role: 'hook' },
       ...wing(
-        [-4, -110],
-        [-20, -188],
+        [-4, -112],
+        [4, -158],
+        [-24, -196],
         [
-          [-92, -206],
-          [-112, -158],
-          [-84, -118],
+          [-106, -222],
+          [-126, -158],
+          [-92, -112],
         ],
-        [-44, -100],
-        12,
+        [-46, -98],
+        7.2,
+        6.2,
       ),
     ),
     pc(
@@ -203,7 +209,7 @@ const threnwhelp = form({
   dx: 6,
   motion: motion('breathe', 'swoop', 0.45, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
-  hook: 'one raised tattered veil wing with finger bones and torn scalloped edges, over a smoky wisp tail',
+  hook: 'one raised tattered veil wing with teal-glowing finger bones and a torn, notched hem',
 });
 
 const threndrake = form({
@@ -219,24 +225,25 @@ const threndrake = form({
       'wingF',
       1,
       ...wing(
-        [14, -136],
-        [22, -236],
+        [16, -152],
+        [34, -222],
+        [14, -296],
         [
-          [-46, -282],
-          [-78, -236],
-          [-64, -184],
+          [-40, -350],
+          [-84, -318],
+          [-70, -252],
         ],
-        [-20, -128],
+        [-20, -150],
         10,
-        false,
+        0,
       ),
     ),
     pc(
       'legsF',
       'legBF',
       2,
-      ...leg([-38, -88], [-58, -52], [-46, -16], 20, false),
-      ...leg([48, -84], [62, -50], [58, -16], 19, false),
+      ...leg([-46, -100], [-26, -60], [-56, -26], 21, false),
+      ...leg([46, -100], [40, -56], [56, -20], 21, false),
     ),
     px(
       'tail',
@@ -245,38 +252,40 @@ const threndrake = form({
       {},
       ...wisp(
         [
-          [-74, -98, 22],
-          [-120, -70, 17],
-          [-154, -84, 13],
-          [-164, -114, 10],
+          [-80, -104, 24],
+          [-128, -76, 19],
+          [-160, -88, 15],
+          [-168, -116, 12],
+          [-154, -140, 10],
         ],
-        -160,
-        -116,
-        1.25,
+        -150,
+        -142,
+        1.3,
       ),
     ),
     pc(
       'body',
       'body',
       4,
-      el('base', -20, -100, 74, 46, -4),
+      el('base', -20, -112, 72, 44, -12),
       pa(
         'base',
         tube([
-          [26, -104, 30],
-          [50, -146, 25],
-          [62, -180, 22],
-          [86, -206, 20],
+          [26, -122, 30],
+          [48, -174, 25],
+          [36, -222, 22],
+          [52, -258, 20],
+          [88, -282, 19],
         ]),
       ),
-      ...ribs(40, -116, 24, 42, 4),
+      ...ribs(36, -126, 26, 40, 8),
     ),
     pc(
       'legs',
       'legBN',
       5,
-      ...leg([-58, -88], [-80, -52], [-66, -16], 23, true),
-      ...leg([28, -84], [42, -50], [38, -16], 19, true),
+      ...leg([-66, -100], [-44, -58], [-76, -24], 24, true),
+      ...leg([28, -100], [22, -56], [40, -20], 22, true),
     ),
     px(
       'wing',
@@ -284,15 +293,17 @@ const threndrake = form({
       6,
       { role: 'hook' },
       ...wing(
-        [-8, -136],
-        [-42, -234],
+        [-10, -150],
+        [-18, -226],
+        [-72, -290],
         [
-          [-134, -272],
-          [-160, -190],
-          [-124, -124],
+          [-152, -344],
+          [-178, -252],
+          [-150, -172],
         ],
-        [-70, -106],
-        16,
+        [-76, -122],
+        10.4,
+        8.4,
       ),
     ),
     px(
@@ -300,31 +311,31 @@ const threndrake = form({
       'head',
       7,
       { role: 'feature' },
-      lf('extra', 96, -224, 26, -262, 18, -8),
-      sub(tuft('base', [84, -206], [52, -214], 3, 30), 0.45),
-      el('base', 112, -212, 38, 27, -14),
-      ...muzzle('base', 148, -196, 34, 14, { rot: -14 }),
-      sub(lf('base', 90, -230, 140, -222, 17, -4), 0.5),
-      sub(lf('extra', 106, -230, 46, -276, 18, -8), 0.45),
+      lf('extra', 96, -304, 28, -344, 18, -8),
+      sub(tuft('base', [84, -288], [50, -296], 3, 30), 0.45),
+      el('base', 114, -290, 38, 27, -14),
+      ...muzzle('base', 150, -276, 34, 14, { rot: -14 }),
+      sub(lf('base', 92, -310, 142, -302, 17, -4), 0.5),
+      sub(lf('extra', 106, -310, 50, -356, 18, -8), 0.45),
     ),
   ],
   eyes: {
     style: 'glow',
     at: [
-      [106, -218],
-      [126, -222],
+      [108, -298],
+      [128, -302],
     ],
     size: 30,
     iris: 'accent',
   },
-  head: [114, -212],
-  mouth: [160, -190],
-  center: [-20, -104],
-  k: 0.66,
-  dx: 2,
+  head: [116, -290],
+  mouth: [162, -268],
+  center: [-20, -116],
+  k: 0.65,
+  dx: 0,
   motion: motion('breathe', 'swoop', 0.32, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'great spread tattered veil wings with finger bones and torn scalloped edges, a smoke tail and swept pale horns',
+  hook: 'great raised veil wings with teal-glowing finger bones and torn hems, on a long S-necked horned drake',
 });
 
 export default {

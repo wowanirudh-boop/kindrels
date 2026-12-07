@@ -42,8 +42,8 @@ function leg(hip: XY, elbow: XY, wrist: XY, t: number, near: boolean, dir: 1 | -
     [px0 - dir * t * 1.1, -tr - 1],
   ];
   const out: Prim[] = [
-    ca('base', hip[0], hip[1], elbow[0], elbow[1], m(t * 0.92), m(t * 0.74)),
-    sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], m(t * 0.72), m(t * 0.6)), 0.5),
+    ca('base', hip[0], hip[1], elbow[0], elbow[1], m(t * 0.8), m(t * 0.66)),
+    sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], m(t * 0.64), m(t * 0.54)), 0.5),
     ...(near ? digits : digits.slice(0, 3)).map(([x, y]) =>
       sub(ca('base', r(px0), r(py0), r(x), r(y), tr, tr), 0.45),
     ),
@@ -201,6 +201,14 @@ function newt(o: Newt) {
           seed: 3,
         },
       };
+  /** One broad flat wedge from the neck to a rounded snout, flat below; the eyes bulge above it. */
+  const W = o.wide ? H * 1.15 : H;
+  const T2 = o.wide ? H * 0.36 : H * 0.42;
+  const wedge = `M${r(hx - W * 0.8)} ${r(hy - T2 * 0.6)}Q${r(hx)} ${r(hy - T2 * 1.1)} ${r(hx + W * 0.8)} ${r(hy - T2 * 0.55)}Q${r(hx + W * 1.12)} ${r(hy - T2 * 0.3)} ${r(hx + W * 1.08)} ${r(hy + H * 0.08)}Q${r(hx + W * 0.98)} ${r(hy + H * 0.32)} ${r(hx + W * 0.5)} ${r(hy + H * 0.34)}L${r(hx - W * 0.6)} ${r(hy + H * 0.3)}Q${r(hx - W * 0.95)} ${r(hy + H * 0.1)} ${r(hx - W * 0.8)} ${r(hy - T2 * 0.6)}Z`;
+  const eyeAt: XY[] = [
+    [r(hx + W * 0.12), r(hy - T2 * 0.85)],
+    [r(hx + W * 0.5), r(hy - T2 * 0.95)],
+  ];
   const pieces: ArtPiece[] = [
     pc('legsF', 'legFF', 1, ...legs(false)),
     px('tail', 'tail1', 2, { belly: { fill: lime, depth: 0.22 } }, pa('base', tube(tail)), lw(fin, 0.6)),
@@ -221,31 +229,23 @@ function newt(o: Newt) {
       'head',
       6,
       { belly: { fill: lime, depth: 0.22 } },
-      el('base', hx, hy, o.wide ? H * 1.12 : H, o.wide ? H * 0.4 : H * 0.46, o.wide ? -2 : -4),
-      ...(o.jaw
-        ? [sub(el('base', r(hx + H * 0.05), r(hy + H * 0.24), r(H * 1.0), r(H * 0.2), -2), 0.5)]
-        : []),
+      pa('base', wedge),
+      ...eyeAt.map(([x, y]) => sub(ci('base', x, r(y + o.E * 0.12), r(o.E * 0.56)), 0.5)),
       sub(
         el(
           o.moss ? 'accent' : 'second',
-          r(hx - H * 0.55),
-          r(hy - H * 0.22),
-          r(H * 0.36),
-          r(Math.max(6.5, H * 0.18)),
-          -10,
+          r(hx - W * 0.45),
+          r(hy - H * 0.04),
+          r(H * 0.26),
+          r(Math.max(6.6, H * 0.14)),
+          -6,
         ),
         0.5,
       ),
       ln(
-        o.wide
-          ? `M${r(hx + H * 1.1)} ${r(hy + H * 0.08)}Q${r(hx + H * 0.5)} ${r(hy + H * 0.26)} ${r(hx - H * 0.7)} ${r(hy + H * 0.16)}`
-          : `M${r(hx + H * 0.96)} ${r(hy + H * 0.06)}Q${r(hx + H * 0.6)} ${r(hy + H * 0.3)} ${r(hx + H * 0.05)} ${r(hy + H * 0.26)}`,
+        `M${r(hx + W * 1.02)} ${r(hy + H * 0.1)}Q${r(hx + W * 0.3)} ${r(hy + H * 0.24)} ${r(hx - W * (o.wide ? 0.55 : 0.3))} ${r(hy + H * 0.14)}`,
       ),
-      lw(`M${r(hx + H * 0.82)} ${r(hy - H * 0.24)}l3 1`, 0.6),
-      lw(
-        `M${r(hx - H * 0.72)} ${r(hy - H * 0.2)}Q${r(hx - H * 0.56)} ${r(hy - H * 0.3)} ${r(hx - H * 0.4)} ${r(hy - H * 0.2)}`,
-        0.6,
-      ),
+      lw(`M${r(hx + W * 0.92)} ${r(hy - H * 0.12)}l3 1`, 0.6),
     ),
     ...(o.extra?.(hx, hy, H) ?? []),
   ];
@@ -259,10 +259,7 @@ function newt(o: Newt) {
     pieces,
     eyes: {
       style: o.eye,
-      at: [
-        [r(hx + H * 0.1), r(hy - H * 0.22)],
-        [r(hx + H * 0.5), r(hy - H * 0.28)],
-      ],
+      at: eyeAt,
       size: o.E,
       iris: 'accent',
     },
@@ -337,7 +334,7 @@ const tarslink = newt({
   T: 58,
   H: 30,
   E: 22,
-  eye: 'keen',
+  eye: 'round',
   neck: 2.2,
   curl: 2.4,
   folds: 1,
@@ -354,7 +351,7 @@ const tarwarden = newt({
   T: 50,
   H: 44,
   E: 22,
-  eye: 'stern',
+  eye: 'round',
   neck: 1.6,
   curl: 1.4,
   folds: 2,

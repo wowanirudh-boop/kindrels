@@ -161,11 +161,11 @@ const tanglewisp = form({
 
 /** A point on an arm streaming sideways in a current: drift grows with depth, plus a wave. */
 const at = (x: number, y: number, len: number, drift: number, t: number): [number, number] => [
-  r1(x + drift * t ** 1.4 + Math.sin(t * Math.PI * 2) * 8),
+  r1(x + drift * t ** 1.4 + Math.sin(t * Math.PI * 2.2) * 13),
   r1(y + len * t),
 ];
 const stream = (x: number, y: number, len: number, drift: number, fill: 'base' | 'second' = 'base') =>
-  pa(fill, tube([0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => [...at(x, y, len, drift, t), r1(6.4 - t * 0.4)] as T)));
+  pa(fill, tube([0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => [...at(x, y, len, drift, t), r1(7 - t * 1)] as T)));
 
 /** Arcing current: a zigzag of spark capsules between two points. */
 function arc(a: [number, number], b: [number, number], n: number, amp: number) {
@@ -193,13 +193,13 @@ function skirt(cx: number, y: number, rx: number, n: number, drop: number) {
   const step = (2 * rx) / n;
   for (let i = 1; i <= n; i++)
     d += `Q${r1(cx + rx - step * (i - 0.5))} ${y + drop + 8} ${r1(cx + rx - step * i)} ${y + drop}`;
-  return sub(pa('second', `${d}Z`), 0.5);
+  return pa('second', `${d}Z`);
 }
 
-const VX = [-70, -30, 10, 50, 90];
+const VX = [-92, -46, 0, 46, 92];
 const VY = -150;
 const VL = 136;
-const VD = -64;
+const VD = -48;
 
 const tanglevolt = form({
   id: 'tanglevolt',
@@ -232,11 +232,12 @@ const tanglevolt = form({
       'tail2',
       4,
       { surface: 'glossy', role: 'feature' },
-      ...arc(at(-70, VY, VL, VD, 0.5), at(-30, VY, VL, VD, 0.58), 3, 7),
-      ...arc(at(10, VY, VL, VD, 0.42), at(50, VY, VL, VD, 0.5), 3, 7),
-      ...arc(at(50, VY, VL, VD, 0.74), at(90, VY, VL, VD, 0.8), 3, 7),
+      ...arc(at(-92, VY, VL, VD, 0.46), at(-46, VY, VL, VD, 0.56), 4, 8),
+      ...arc(at(0, VY, VL, VD, 0.36), at(46, VY, VL, VD, 0.46), 4, 8),
+      ...arc(at(46, VY, VL, VD, 0.72), at(92, VY, VL, VD, 0.8), 4, 8),
     ),
-    px('bell', 'body', 5, gel, skirt(0, VY + 2, 104, 10, 16), ...bell(0, -222, 112, 72, 11)),
+    pc('skirt', 'body', 4, skirt(0, VY + 2, 106, 9, 24)),
+    px('bell', 'body', 5, gel, ...bell(0, -222, 112, 72, 11)),
   ],
   eyes: {
     style: 'oval',

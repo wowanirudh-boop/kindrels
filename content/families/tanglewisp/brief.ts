@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'ghost'],
       change:
-        'a broad bell with tentacles fanning wide, more of them sparking; adds a crown of spark bolts on top of the bell',
+        'a wide flat bell over a frilled skirt; long arms streaming sideways in a current; adds arcs of spark current linking arm to arm',
       anatomy: ['tentacles', 'noLegs', 'floating'],
       branchNote: 'Suggested condition: levels up anywhere outside the Iron Capital deep bunkers.',
     },
@@ -83,7 +83,7 @@ export const brief: FamilyBrief = {
   lookAlikeWatch: [
     'Roster: other floaters and tentacled forms; the sparking tentacles and the frilled bell with eyes are its read.',
     'Archetypes avoided: a blue jellyfish with red gems on its head; a ghostly white jellyfish with a crown; a floating balloon ghost with string arms.',
-    'No gems or orbs on the bell; the crown on Tanglevolt is sparks, not a crown shape.',
+    'No gems, orbs or crown on the bell; the sparks live on the arms.',
   ],
   nameNotes:
     'Tangle (tentacles) + wisp (a ghost light); tangle + volt; tangle + murk. Shared "Tangle-" root.',

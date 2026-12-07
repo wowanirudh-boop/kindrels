@@ -201,7 +201,9 @@ const tinselstilt = form({
       6,
       {},
       pa('base', tube(neckPts)),
-      mk(pa('second', tube(tubeBelly(neckPts, 0.45, 1).band.map(([x, y, r]): P3 => [x, y, Math.max(r, 10)])))),
+      mk(
+        pa('second', tube(tubeBelly(neckPts, 0.45, 1).band.map(([x, y, r]): P3 => [x, y, Math.max(r, 10)]))),
+      ),
       ...head(126, -240, 30, 66, 19, 34),
     ),
   ],
@@ -220,7 +222,9 @@ const tinselstilt = form({
   motion: motion('bob', 'strike', 0.3, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'white nape plumes arching forward to a star lure dangling before the stabbing bill',
-  k: SK, dx: -16,});
+  k: SK,
+  dx: -16,
+});
 
 export default {
   provenance: provenance('content/families/tinsbill/brief.ts', 'P14', 1),

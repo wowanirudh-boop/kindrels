@@ -44,12 +44,13 @@ const leg = (pts: XY[], r: number, t: number, haunch = false): Prim[] => {
   const [sx, sy] = pts[1] as XY;
   const [fx, fy] = pts[pts.length - 1] as XY;
   const w = r * 0.85;
-  const top = fy - 4 * t;
+  const gb = fy > -30 * t ? 0 : fy + 12 * t;
+  const top = gb - 16 * t;
   return [
     ...jointLeg('base', pts, r),
     ...(haunch ? [sub(ca('base', hx, hy, sx, sy, r * 1.7, r * 1.15), 0.5)] : []),
-    sub(po('extra', fx - w, fy + 12 * t, fx - w + 1, top, fx + w + 1, top, fx + w + 4, fy + 12 * t), 0.55),
-    lw(`M${r1(fx + 1)} ${r1(top + 2)}L${r1(fx + 2)} ${r1(fy + 11 * t)}`, 0.7),
+    sub(po('extra', fx - w, gb, fx - w + 1, top, fx + w + 1, top, fx + w + 4, gb), 0.55),
+    lw(`M${r1(fx + 1)} ${r1(top + 2)}L${r1(fx + 2)} ${r1(gb - 1)}`, 0.7),
   ];
 };
 
@@ -83,7 +84,9 @@ const coat = (cx: number, cy: number, rx: number, ry: number, s = 1): Prim[] =>
 /** A camelid head: far ear, skull, near ear, a cream muzzle with a soot nose (`t` thickens for scale). */
 const ear = (b: XY, e: XY, w: number, bend: number): Prim[] => [
   lf('base', b[0], b[1], e[0], e[1], w, bend),
-  mk(lf('second', r1(b[0] + (e[0] - b[0]) * 0.2), r1(b[1] + (e[1] - b[1]) * 0.2), e[0], e[1], w * 0.6, bend)),
+  mk(
+    lf('second', r1(b[0] + (e[0] - b[0]) * 0.2), r1(b[1] + (e[1] - b[1]) * 0.2), e[0], e[1], w * 0.62, bend),
+  ),
 ];
 const head = (x: number, y: number, s: number, rot: number, t = 1): Prim[] => [
   ...ear([x - 4 * s, y - 14 * s], [x + 4 * s, y - 48 * s], 20 * s, 3),
@@ -96,9 +99,9 @@ const head = (x: number, y: number, s: number, rot: number, t = 1): Prim[] => [
 /** Armoured neck scutes: soot plates on the throat side, overlapping upwards, gold glowing in each seam. */
 const plates = (rows: [number, number, number][], t: number): Prim[] =>
   rows.flatMap(([x, y, r], i) => [
-    sub(el('extra', x, y, r, 24 * t, -8), 0.55),
+    sub(el('extra', x, y, r, 18, -8), 0.55),
     ...(i < rows.length - 1
-      ? [sub(ca('accent', x - r * 0.75, y - 17 * t, x + r * 0.8, y - 21 * t, 5.5 * t, 5.5 * t), 0.4)]
+      ? [sub(ca('accent', x - r * 0.7, y - 23, x + r * 0.75, y - 27, 5 * t, 5 * t), 0.4)]
       : []),
   ]);
 
@@ -258,21 +261,22 @@ const torchlope = form({
       2,
       { surface: 'glossy', role: 'hook' },
       ...mane([
-        [14, -168, 74, -146, 30],
-        [24, -200, 78, -136, 30],
-        [34, -232, 78, -126, 30],
-        [44, -262, 76, -116, 30],
-        [56, -292, 74, -104, 30],
+        [2, -150, 72, -166, 30],
+        [14, -168, 78, -156, 30],
+        [24, -200, 82, -146, 30],
+        [34, -232, 82, -136, 30],
+        [44, -262, 80, -124, 30],
+        [56, -292, 76, -110, 30],
         [70, -316, 70, -86, 30],
       ]),
     ),
-    pc('tail', 'tail1', 2, lf('base', -72, -166, -100, -192, 20, 3), ...flame(-94, -188, 68, -128, 28)),
+    pc('tail', 'tail1', 2, lf('base', -72, -166, -100, -192, 20, 3), ...flame(-96, -186, 90, -134, 32)),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
-      el('base', -14, -150, 72, 38, -6),
+      el('base', -16, -150, 80, 42, -6),
       ...coat(-14, -150, 72, 38, 1.4),
       sub(tuft('second', [44, -156], [56, -112], 3, 34), 0.45),
     ),
@@ -371,7 +375,6 @@ const torchstack = form({
         ],
         17,
         ST,
-        true,
       ),
     ),
     px(
@@ -385,9 +388,8 @@ const torchstack = form({
         [38, -330, 104, -134, 42],
         [46, -380, 100, -126, 42],
         [54, -430, 96, -118, 42],
-        [62, -500, 100, -110, 44],
-        [84, -508, 104, -88, 44],
-        [104, -500, 90, -62, 42],
+        [62, -470, 100, -110, 44],
+        [84, -478, 104, -88, 44],
       ]),
     ),
     pc('tail', 'tail1', 2, lf('base', -100, -210, -136, -238, 30, 3), ...flame(-128, -234, 84, -132, 42)),
@@ -398,8 +400,6 @@ const torchstack = form({
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
       el('base', -20, -196, 100, 60, -4),
       sub(el('base', 52, -190, 54, 64, -10), 0.5),
-      ...coat(-30, -196, 90, 60, 2),
-      sub(tuft('second', [70, -196], [84, -126], 4, 60), 0.45),
     ),
     pc(
       'legs',
@@ -434,35 +434,35 @@ const torchstack = form({
       fur,
       ...neck([
         [44, -200, 48],
-        [52, -300, 38],
-        [60, -400, 34],
-        [68, -470, 32],
+        [52, -290, 38],
+        [60, -380, 34],
+        [68, -440, 32],
       ]),
       ...plates(
         [
-          [66, -236, 40],
-          [70, -284, 36],
-          [74, -332, 33],
-          [78, -380, 31],
-          [82, -428, 29],
+          [66, -236, 38],
+          [70, -282, 35],
+          [74, -328, 32],
+          [78, -374, 30],
+          [82, -416, 28],
         ],
         ST,
       ),
-      ...head(92, -494, 2.0, 14, ST),
+      ...head(92, -464, 2.0, 14, ST),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [92, -508],
-      [118, -504],
+      [92, -478],
+      [118, -474],
     ],
     size: 44,
     iris: 'extra',
     lid: 0.2,
   },
-  head: [92, -494],
-  mouth: [148, -470],
+  head: [92, -464],
+  mouth: [148, -440],
   center: [-20, -196],
   motion: motion('sway', 'strike', 0.25, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
