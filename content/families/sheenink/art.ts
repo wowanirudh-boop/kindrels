@@ -193,8 +193,8 @@ function cuttle(o: Cuttle, hook: string) {
       skin,
       ...(o.papillae
         ? [
-            lf('base', r(hx - o.hr * 0.2), r(hy - o.hr * 0.7), r(hx - o.hr * 0.75), r(hy - o.hr * 1.75), r(o.hr * 0.5), -4),
-            lf('base', r(hx + o.hr * 0.3), r(hy - o.hr * 0.72), r(hx + o.hr * 0.05), r(hy - o.hr * 1.8), r(o.hr * 0.5), -4),
+            lf('base', r(hx - o.hr * 0.05), r(hy - o.hr * 0.6), r(hx + o.hr * 0.3), r(hy - o.hr * 1.85), r(o.hr * 0.36), 8),
+            lf('base', r(hx + o.hr * 0.45), r(hy - o.hr * 0.55), r(hx + o.hr * 1.0), r(hy - o.hr * 1.55), r(o.hr * 0.34), 8),
           ]
         : []),
       el('base', r(hx), r(hy), r(o.hr), r(o.hr * 1.04)),
@@ -241,9 +241,9 @@ const sheenink = cuttle(
   {
     id: 'sheenink',
     cls: 'xs',
-    m: [-30, -96],
-    rx: 58,
-    ry: 46,
+    m: [-26, -98],
+    rx: 52,
+    ry: 48,
     rot: 8,
     h: [36, -84],
     hr: 38,
@@ -284,7 +284,7 @@ const swashink = cuttle(
     eye: 26,
     k: 1.1,
     dx: -10,
-    dy: 34,
+    dy: 31,
   },
   'longer and rising, with a second ring pulsing near the tail of its banded mantle',
 );
@@ -299,7 +299,7 @@ const sigilink = cuttle(
     cls: 'm',
     m: [-44, -150],
     rx: 84,
-    ry: 54,
+    ry: 52,
     rot: 8,
     h: [36, -118],
     hr: 38,
@@ -330,7 +330,7 @@ const sigilink = cuttle(
     papillae: true,
     eye: 30,
     k: 0.8,
-    dx: -1,
+    dx: 2,
     dy: 12,
   },
   'two long clubbed hunting tentacles and a ring-sigil of three hypnotic eye-rings on the mantle',

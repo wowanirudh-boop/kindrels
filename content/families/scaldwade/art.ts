@@ -19,10 +19,10 @@ import {
 
 const family = 'scaldwade';
 /**
- * Coral head, neck and belly, pale steam-peach throat and legs, gold flame tips and bill, and the
- * purple heron's charcoal back: a dark mantle and wings that set it apart from all-red birds.
+ * Orange-coral head, neck and body, a pale steam-peach throat stripe and belly, gold flame tips and
+ * bill, and a grey heron's ash-grey wings, tail and legs that set it apart from all-red birds.
  */
-const palette = { base: '#F0803C', second: '#F8DCC8', accent: '#FFD447', extra: '#8592AA' };
+const palette = { base: '#F0803C', second: '#8592AA', accent: '#FFD447', extra: '#F8DCC8' };
 const batch = 'art2-d';
 const plume = { surface: 'fur' } as const;
 const R = (v: number) => Math.round(v);
@@ -52,7 +52,7 @@ function plumeTip(pts: [number, number, number][], flen: number, fw = 8) {
 }
 
 /**
- * A heron leg: a short feathered coral thigh, a bare pale shin to the backward-bending ankle,
+ * A heron leg: a short feathered coral thigh, a bare ash-grey shin to the backward-bending ankle,
  * a long tarsus and long toes. `toe` is the toe direction in degrees (0 = flat forward on the
  * ground; a lifted foot lets its toes hang, about 60–80).
  */
@@ -78,7 +78,7 @@ function stilt(hip: XY, ankle: XY, foot: XY, r: number, toe = 0) {
 /** The neck with its pale throat stripe. */
 const neck = (pts: [number, number, number][]) => [
   pa('base', tube(pts)),
-  pa('second', tube(tubeBelly(pts, 0.42).band)),
+  pa('extra', tube(tubeBelly(pts, 0.42).band)),
 ];
 
 /** Head and dagger bill, the bill pointing `tilt` units down at its tip. */
@@ -100,12 +100,12 @@ const scaldwade = form({
   cls: 'm',
   palette,
   pieces: [
-    px('tail', 'tail1', 2, plume, ...feathers('extra', [-46, -104], 112, 136, 3, 44, 18)),
+    px('tail', 'tail1', 2, plume, ...feathers('second', [-46, -104], 112, 136, 3, 44, 18)),
     px(
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.34 } },
+      { surface: 'fur', belly: { fill: 'extra', depth: 0.22 } },
       el('base', -6, -140, 46, 58, 22),
       ...feathers('base', [28, -170], 70, 104, 3, 42, 14, { shrink: 0.2 }),
     ),
@@ -115,8 +115,8 @@ const scaldwade = form({
       'wingN',
       5,
       plume,
-      lf('extra', 20, -178, -44, -94, 40, -8),
-      ...feathers('extra', [-26, -112], 104, 124, 3, 40, 13),
+      lf('second', 20, -178, -44, -94, 40, -8),
+      ...feathers('second', [-26, -112], 104, 124, 3, 40, 13),
       lw('M10 -166Q-12 -134 -30 -108', 0.6),
     ),
     px(
@@ -193,7 +193,7 @@ const scaldcrest = form({
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...stilt([-10, -122], [-26, -70], [-14, -5], 6)),
-    px('tail', 'tail1', 2, plume, ...feathers('extra', [-62, -128], 160, 186, 3, 46, 18)),
+    px('tail', 'tail1', 2, plume, ...feathers('second', [-62, -128], 160, 186, 3, 46, 18)),
     px(
       'aigrettes',
       'tail1',
@@ -220,7 +220,7 @@ const scaldcrest = form({
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.32 } },
+      { surface: 'fur', belly: { fill: 'extra', depth: 0.12 } },
       el('base', -12, -140, 64, 30, -10),
       ...feathers('base', [36, -150], 70, 96, 3, 40, 13, { shrink: 0.2 }),
     ),
@@ -231,8 +231,8 @@ const scaldcrest = form({
       5,
       plume,
       ca('base', 12, -154, -34, -198, 14, 11),
-      ...feathers('extra', [-34, -198], 188, 232, 5, 66, 16, { shrink: 0.3, bend: 2 }),
-      ...feathers('extra', [-8, -174], 170, 196, 3, 56, 15, { shrink: 0.15 }),
+      ...feathers('second', [-34, -198], 188, 232, 5, 66, 16, { shrink: 0.3, bend: 2 }),
+      ...feathers('second', [-8, -174], 170, 196, 3, 56, 15, { shrink: 0.15 }),
       lw('M8 -158Q-14 -180 -32 -196', 0.6),
     ),
     px(
@@ -243,21 +243,19 @@ const scaldcrest = form({
       ...plumeTip(
         [
           [76, -252, 6.5],
-          [52, -262, 6],
-          [20, -260, 5.6],
-          [-8, -244, 5.4],
+          [60, -260, 6],
+          [42, -258, 5.6],
         ],
-        22,
+        20,
         9,
       ),
       ...plumeTip(
         [
-          [72, -244, 6.5],
-          [50, -244, 6],
-          [28, -236, 5.6],
-          [12, -220, 5.4],
+          [72, -246, 6.5],
+          [56, -248, 6],
+          [42, -240, 5.6],
         ],
-        20,
+        18,
         8,
       ),
     ),

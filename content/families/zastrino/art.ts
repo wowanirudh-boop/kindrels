@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zastrino';
@@ -30,14 +30,18 @@ const fringe = (pts: [number, number, number][]) =>
   ]);
 
 /**
- * The mane: long russet locks standing up off the shoulder hump and swept back (x, y, length),
- * each tipped with hoar frost, so the hump carries a pale frosted crest.
+ * The mane: long russet locks rising off the shoulder hump and swept back towards the tail
+ * (x, y, length), each tipped white with hoar frost, so the hump carries a frosted crest.
  */
-const shag = (pts: [number, number, number][]) =>
-  pts.flatMap(([x, y, l]) => [
-    sub(tuft('base', [x, y + 12], [x - l * 0.7, y - l * 0.8], 4, l * 0.7), 0.4),
-    sub(tuft('second', [x - l * 0.42, y - l * 0.38], [x - l * 0.72, y - l * 0.84], 3, l * 0.46), 0.35),
-  ]);
+const mane = (pts: [number, number, number][]): Prim[] =>
+  pts.flatMap(([x, y, l]) => {
+    const tx = x - l * 0.9;
+    const ty = y - l * 0.5;
+    return [
+      sub(lf('base', x, y + 8, tx, ty, l * 0.36, -5), 0.4),
+      sub(lf('second', x - l * 0.48, y - l * 0.24, tx, ty, l * 0.24, -3), 0.35),
+    ];
+  });
 
 const zastrino = form({
   id: 'zastrino',
@@ -83,17 +87,15 @@ const zastrino = form({
       3.5,
       { surface: 'fur', role: 'feature' },
       ...fringe([
-        [-84, -60, 20],
-        [-58, -54, 26],
-        [-30, -52, 30],
-        [0, -52, 30],
+        [-76, -58, 24],
+        [-40, -52, 30],
+        [-4, -52, 30],
         [28, -54, 26],
       ]),
-      ...shag([
-        [-26, -150, 34],
-        [8, -164, 44],
-        [42, -178, 50],
-        [72, -164, 38],
+      ...mane([
+        [-20, -150, 42],
+        [20, -166, 50],
+        [60, -176, 48],
       ]),
     ),
     px(
