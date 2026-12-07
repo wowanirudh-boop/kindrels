@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'brookskip';
 /** Peat-brown velvet, a cream side stripe, water-cyan ripples, near-black fangs and eyelets. */
@@ -29,10 +29,6 @@ const ring = (x: number, y: number, rx: number, ry: number, t = 5.2) =>
 
 /** A small solid dimple under a foot. */
 const dimple = (x: number, y: number, rx: number) => sub(el('accent', x, y, rx, 5.2), 0.45);
-
-/** A near leg: bent, pale band below the knee, a dark tarsal pad. */
-const nLeg = (pts: XY[], r = 6.4) => aLeg('base', pts, r, { band: 'second', claw: 'extra' });
-const fLeg = (pts: XY[], r = 5.4) => aLeg('base', pts, r);
 
 /** The cream side stripe along head and abdomen: the raft spider's mark. */
 const stripe = (x0: number, y0: number, x1: number, y1: number, w: number, bend: number) =>
@@ -87,16 +83,15 @@ const brookskip = form({
       el('base', -38, -78, 44, 34, -14),
       lw('M-22 -104Q-38 -98 -54 -102', 0.55),
     ),
-    pc('body', 'body', 3, ...carapace('base', 30, -66, 32, 25, -4), ...fangs('extra', 'second', 54, -48, 0.85, 16)),
-    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B1, F1, [156, 116, 64, 24], 52, true)),
-    px(
-      'stripe',
+    pc(
       'body',
-      5,
-      {},
-      stripe(-80, -62, -2, -68, 15, 6),
-      stripe(4, -56, 60, -54, 12, 4),
+      'body',
+      3,
+      ...carapace('base', 30, -66, 32, 25, -4),
+      ...fangs('extra', 'second', 54, -48, 0.85, 16),
     ),
+    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B1, F1, [156, 116, 64, 24], 52, true)),
+    px('stripe', 'body', 5, {}, stripe(-80, -62, -2, -68, 15, 6), stripe(4, -56, 60, -54, 12, 4)),
   ],
   eyes: {
     style: 'bead',
@@ -125,7 +120,7 @@ const brookweaver = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-4, -28, 106, 24, 5.2)),
+    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-4, -28, 102, 24, 5.2)),
     pc(
       'legsF',
       'legBF',
@@ -151,16 +146,15 @@ const brookweaver = form({
       lw('M-30 -88Q-46 -82 -62 -86', 0.55),
       lw('M-60 -88Q-74 -82 -90 -84', 0.55),
     ),
-    pc('body', 'body', 3, ...carapace('base', 26, -58, 30, 22, -4), ...fangs('extra', 'second', 48, -44, 0.8, 16)),
-    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B2, F2, [160, 120, 64], 42, true, false)),
-    px(
-      'stripe',
+    pc(
       'body',
-      5,
-      {},
-      stripe(-100, -58, 0, -56, 14, 5),
-      stripe(2, -50, 52, -48, 11, 3),
+      'body',
+      3,
+      ...carapace('base', 26, -58, 30, 22, -4),
+      ...fangs('extra', 'second', 48, -44, 0.8, 16),
     ),
+    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B2, F2, [160, 120, 64], 42, true, false)),
+    px('stripe', 'body', 5, {}, stripe(-100, -58, 0, -56, 14, 5), stripe(2, -50, 52, -48, 11, 3)),
     pc(
       'drum',
       'legFN',
@@ -169,9 +163,9 @@ const brookweaver = form({
         'base',
         [
           [44, -52],
-          [70, -124],
-          [98, -140],
-          [110, -116],
+          [68, -130],
+          [94, -148],
+          [106, -124],
         ],
         6.2,
         { band: 'second', claw: 'extra' },

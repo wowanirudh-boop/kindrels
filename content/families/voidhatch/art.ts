@@ -33,7 +33,32 @@ function eggSac(x: number, y: number, r: number): Prim[] {
   ];
 }
 
-/* Voidhatch: a stout wolf spider, level and low, dragging a round pale egg sac behind it. */
+/**
+ * Legs on a ground ellipse: each leg leaves the hip line at angle `deg` (0 = forward, 90 = towards
+ * the viewer), rises to a knee only `lift` above the hip and drops on a diagonal shin to a foot on
+ * the ellipse (cx, cy, rx, ry), so near feet sit low, far feet high, and no leg stands as a column.
+ */
+function fan(
+  hip: XY,
+  spread: number,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  r: number,
+  band?: 'second',
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [r1(cx + rx * Math.cos(a)), r1(cy + ry * Math.sin(a))];
+    const h: XY = [r1(hip[0] + spread * Math.cos(a)), r1(hip[1] + 6 * Math.sin(a))];
+    const k: XY = [r1(h[0] + (f[0] - h[0]) * 0.36), r1(h[1] - lift)];
+    const n: XY = [r1(h[0] + (f[0] - h[0]) * 0.74), r1(k[1] + (f[1] - k[1]) * 0.4)];
+    return aLeg('base', [h, k, n, f], r, band ? { band } : {});
+  });
+}
+
+/* Voidhatch: a low wolf spider, legs spread wide on the ground, its round egg sac held up behind. */
 const voidhatch = form({
   id: 'voidhatch',
   family,
@@ -42,125 +67,33 @@ const voidhatch = form({
   surface: 'fur',
   palette,
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...aLeg(
-        'base',
-        [
-          [52, -66],
-          [80, -132],
-          [102, -92],
-          [108, -50],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [38, -66],
-          [54, -134],
-          [76, -88],
-          [80, -46],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [22, -66],
-          [8, -146],
-          [-12, -90],
-          [-16, -50],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [14, -66],
-          [-22, -138],
-          [-50, -94],
-          [-58, -52],
-        ],
-        6,
-      ),
-    ),
-    px('sac', 'tail2', 6, { role: 'hook', surface: 'matte' }, ...eggSac(-82, -50, 34)),
-    px('abdomen', 'tail1', 3, { marking: CHEV }, el('base', -26, -78, 44, 32, -8)),
+    pc('legsF', 'legBF', 1, ...fan([22, -58], 18, [10, -36, 96, 36], [-18, -52, -128, -162], 50, 6)),
+    px('sac', 'tail2', 2, { role: 'hook', surface: 'matte' }, ...eggSac(-74, -104, 38)),
+    px('abdomen', 'tail1', 3, { marking: CHEV }, el('base', -30, -72, 42, 31, -26)),
     px(
       'body',
       'body',
       4,
       { marking: STRIPE },
-      ...carapace('base', 36, -70, 34, 24, -4),
-      ...fangs('base', 'accent', 64, -56, 1, 20),
+      ...carapace('base', 32, -56, 34, 23, -4),
+      ...fangs('base', 'accent', 60, -44, 1, 18),
     ),
-    pc(
-      'legsN',
-      'legBN',
-      5,
-      ...aLeg(
-        'base',
-        [
-          [12, -56],
-          [-24, -120],
-          [-72, -70],
-          [-92, -6],
-        ],
-        7.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [24, -54],
-          [2, -114],
-          [-28, -58],
-          [-38, -6],
-        ],
-        7.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [38, -50],
-          [44, -108],
-          [72, -58],
-          [80, -6],
-        ],
-        7.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [54, -56],
-          [92, -112],
-          [110, -56],
-          [116, -6],
-        ],
-        7.4,
-        { band: 'second' },
-      ),
-    ),
+    pc('legsN', 'legBN', 5, ...fan([22, -52], 18, [10, -36, 98, 36], [18, 58, 122, 162], 44, 7.4, 'second')),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [58, -88],
-      [70, -84],
+      [52, -70],
+      [64, -66],
     ],
     size: 20,
   },
-  head: [60, -78],
-  mouth: [72, -36],
-  center: [-10, -70],
+  head: [58, -64],
+  mouth: [68, -22],
+  center: [-10, -62],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a stout rust-umber wolf spider dragging a round pale egg sac at its spinnerets',
+  hook: 'a low, wide-legged rust-umber wolf spider holding a round pale egg sac up at its spinnerets',
 });
 
 /* Voidlidder: big, rearing at the rim of its burrow, front legs raised, spiderlings on its back. */

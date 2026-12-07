@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'eight bent legs with pale bands, knees above the body; a two-part body (head-thorax and abdomen) with fangs in front',
   },
-  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs splayed wide on water dimples',
+  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs spread like a star on water dimples',
   anchors: [
     'peat-brown body with a bold cream stripe along the side of head and abdomen',
     'eight bent legs with cream bands, splayed wide on the water',
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'base: a big-headed spiderling, legs splayed wide and low on the water; the outer knees stand highest, and each foot rests in a small cyan dimple',
+        'base: a big-headed spiderling sitting low, its eight legs spread like a star on the water: near feet low, far feet high behind it, knees only a little above the body, each near foot in a cyan dimple',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'a long low body spread flat on a wide ring of ripples; the front leg pair is raised and bent forward to drum the water (posture change)',
+        'a long low body; the six walking legs spread flat on a wide ring of ripples, and the front leg pair is raised and bent forward to drum the water (posture change)',
       anatomy: ['legs', 'jaws'],
     },
   ],

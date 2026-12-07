@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ca, el, form, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, el, form, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'mudlid';
 /** Warm ochre clay body, pale sandstone lid and leg bands, dark umber burrow and fangs, moss. */
@@ -58,7 +58,47 @@ const abdomen = (x: number, y: number, rx: number, ry: number, tilt: number) =>
 
 const BAND = { band: 'second' } as const;
 
-/* Mudlid: a small trapdoor spider standing level on its own closed stone lid. */
+/**
+ * Short thick legs on a ground ellipse (the tenebrit technique): each leg leaves the hip line at
+ * `deg` (0 = forward, 90 = towards the viewer), rises to a knee only `lift` above the hip and drops
+ * on a diagonal shin to a foot on the ellipse, so near feet sit low and far feet high.
+ */
+function fan(
+  hip: XY,
+  spread: number,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  r: number,
+  band?: 'second',
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [r1(cx + rx * Math.cos(a)), r1(cy + ry * Math.sin(a))];
+    const h: XY = [r1(hip[0] + spread * Math.cos(a)), r1(hip[1] + 6 * Math.sin(a))];
+    const k: XY = [r1(h[0] + (f[0] - h[0]) * 0.4), r1(h[1] - lift)];
+    const n: XY = [r1(h[0] + (f[0] - h[0]) * 0.76), r1(k[1] + (f[1] - k[1]) * 0.4)];
+    return aLeg('base', [h, k, n, f], r, band ? { band } : {});
+  });
+}
+
+/**
+ * The closed lid as a raised drum: a dark soil ring it sits in, a thick sandstone side with a
+ * moss tuft, and a top face with a raised lip, a carved ring and a stepped glyph.
+ */
+function closedLid(): Prim[] {
+  return [
+    el('accent', 0, -9, 104, 9, 0),
+    pa('second', 'M-92 -50L-92 -24Q-92 -4 0 -4Q92 -4 92 -24L92 -50Z'),
+    lw('M-92 -34Q-92 -16 0 -16Q92 -16 92 -34', 0.5),
+    ...lid(0, -50, 92, 18, 0, 0, 0, false).slice(1),
+    sub(el('second', 0, -50, 80, 13, 0), 0.5),
+    tuft('extra', [-70, -26], [-80, -52], 3, 26),
+  ];
+}
+
+/* Mudlid: a squat little trapdoor spider crouched on top of its own closed stone lid. */
 const mudlid = form({
   id: 'mudlid',
   family,
@@ -67,124 +107,32 @@ const mudlid = form({
   surface: 'chitin',
   palette,
   pieces: [
-    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(0, -27, 108, 20, 0, 0, 6, false)),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...aLeg(
-        'base',
-        [
-          [44, -96],
-          [78, -142],
-          [100, -98],
-          [104, -48],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [30, -96],
-          [44, -144],
-          [66, -100],
-          [70, -46],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [10, -96],
-          [-14, -144],
-          [-38, -100],
-          [-44, -46],
-        ],
-        6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [2, -96],
-          [-38, -140],
-          [-72, -96],
-          [-84, -46],
-        ],
-        6,
-      ),
-    ),
-    abdomen(-38, -92, 42, 34, -10),
+    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...closedLid()),
+    pc('legsF', 'legBF', 1, ...fan([12, -80], 16, [4, -52, 100, 20], [-20, -56, -124, -160], 28, 6.4)),
+    abdomen(-34, -100, 42, 34, -22),
     pc(
       'body',
       'body',
       4,
-      ...carapace('base', 26, -88, 34, 24, -6, 'base'),
-      ...fangs('base', 'accent', 54, -74, 1, 20),
+      ...carapace('base', 24, -82, 32, 22, -6, 'base'),
+      ...fangs('base', 'accent', 50, -70, 1, 18),
     ),
-    pc(
-      'legsN',
-      'legBN',
-      5,
-      ...aLeg(
-        'base',
-        [
-          [4, -82],
-          [-30, -134],
-          [-72, -84],
-          [-94, -30],
-        ],
-        7.6,
-        BAND,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [14, -80],
-          [-4, -130],
-          [-30, -76],
-          [-38, -26],
-        ],
-        7.6,
-        BAND,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [28, -78],
-          [44, -128],
-          [70, -76],
-          [78, -26],
-        ],
-        7.6,
-        BAND,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [42, -82],
-          [80, -132],
-          [108, -82],
-          [114, -30],
-        ],
-        7.6,
-        BAND,
-      ),
-    ),
+    pc('legsN', 'legBN', 5, ...fan([12, -74], 16, [4, -52, 102, 20], [20, 60, 120, 160], 24, 8.4, 'second')),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [42, -102],
-      [54, -98],
+      [40, -96],
+      [52, -92],
     ],
     size: 18,
   },
-  head: [48, -96],
-  mouth: [62, -50],
-  center: [-6, -90],
+  head: [46, -90],
+  mouth: [58, -48],
+  center: [-6, -86],
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws', 'shell'],
-  hook: 'a small ochre trapdoor spider standing on its own closed round sandstone lid',
+  hook: 'a squat ochre trapdoor spider crouched on top of its own closed, carved sandstone lid',
 });
 
 /* Mudlatch: head-down at its burrow mouth, the hinged lid swung open and held up over its back. */
