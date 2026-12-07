@@ -57,8 +57,8 @@ function arm(
   const tibEnd = P(l * 0.3, t * 1.5);
   const ang = rd((Math.atan2(uy, ux) * 180) / Math.PI);
   const fa = ((o.face ?? -30) * Math.PI) / 180;
-  const club: XY = [rd(knuckle[0] + ux * C * 0.15), rd(knuckle[1] + uy * C * 0.15)];
-  const face: XY = [rd(club[0] + Math.cos(fa) * C * 0.5), rd(club[1] + Math.sin(fa) * C * 0.5)];
+  const club: XY = [rd(knuckle[0] + ux * C * 0.3), rd(knuckle[1] + uy * C * 0.3)];
+  const face: XY = [rd(club[0] + Math.cos(fa) * C * 0.42), rd(club[1] + Math.sin(fa) * C * 0.42)];
   const out: Prim[] = [
     ca('base', sh[0], sh[1], elbow[0], elbow[1], R(t * 0.9), R(t * 0.8)),
     sub(ca('base', elbow[0], elbow[1], knuckle[0], knuckle[1], R(t * 0.95), R(t * 1.15)), 0.5),
@@ -99,8 +99,8 @@ function arm(
       rd((Math.atan2(-uy + fy * 0.6, -ux + fx * 0.6) * 180) / Math.PI),
       -0.3,
     ),
-    sub(el('extra', club[0], club[1], R(C * 0.62), R(C * 0.52), ang), 0.55),
-    sub(el('accent', face[0], face[1], R(C * 0.22), R(C * 0.42), rd((fa * 180) / Math.PI)), 0.45),
+    sub(el('base', club[0], club[1], R(C * 0.78), R(C * 0.42), ang), 0.55),
+    sub(el('accent', face[0], face[1], R(C * 0.2), R(C * 0.36), rd((fa * 180) / Math.PI)), 0.45),
     lw(
       `M${rd(club[0] - ux * C * 0.3 - fx * C * 0.35)} ${rd(club[1] - uy * C * 0.3 - fy * C * 0.35)}Q${rd(club[0] - ux * C * 0.05)} ${rd(club[1] - uy * C * 0.05)} ${rd(club[0] - ux * C * 0.3 + fx * C * 0.35)} ${rd(club[1] - uy * C * 0.3 + fy * C * 0.35)}`,
       0.7,
@@ -221,7 +221,7 @@ interface Mantis {
 
 function mantis(o: Mantis) {
   const [hx, hy, s] = o.hd;
-  const far = (pts: XY[]) => pts.map(([x, y], i) => [x + 14, i >= pts.length - 2 ? y - 4 : y - 6] as XY);
+  const far = (pts: XY[]) => pts.map(([x, y], i) => [x + 16, i >= pts.length - 2 ? y - 4 : y - 8] as XY);
   const [tx0, ty0] = o.th[0] as [number, number, number];
   const [tx1, ty1] = o.th[o.th.length - 1] as [number, number, number];
   const e1: XY = [rd(hx - s * 0.25), rd(hy - s * 0.5)];
@@ -235,7 +235,7 @@ function mantis(o: Mantis) {
       chitin,
       ...arm(...o.arms.far, o.arms.t * 0.9, o.arms.C * 0.9, { face: o.arms.face }),
     ),
-    pc('legsF', 'legBF', 1, ...o.legs.flatMap((p) => jointLeg('base', far(p), o.lr))),
+    pc('legsF', 'legBF', 1, ...jointLeg('base', far(o.legs[0] as XY[]).slice(0, 3), o.lr)),
     px(
       'abdomen',
       'tail1',
@@ -348,17 +348,17 @@ const twigjab = mantis({
   dx: 0,
   k: 1.05,
   abd: [
-    [-6, -44, 14],
-    [-34, -44, 16],
-    [-58, -52, 14],
-    [-74, -72, 11],
-    [-76, -98, 8.5],
-    [-64, -116, 6.5],
+    [-6, -44, 17],
+    [-36, -44, 20],
+    [-62, -54, 17],
+    [-78, -76, 13],
+    [-80, -102, 10],
+    [-68, -120, 7],
   ],
   th: [
-    [-8, -44, 13],
-    [12, -54, 12.5],
-    [26, -72, 11.5],
+    [-8, -44, 17],
+    [12, -54, 16],
+    [26, -70, 14],
   ],
   hd: [38, -94, 26],
   legs: [
@@ -378,14 +378,14 @@ const twigjab = mantis({
   lr: 5,
   arms: {
     near: [
-      [28, -66],
-      [50, -54],
-      [68, -92],
+      [30, -62],
+      [46, -40],
+      [66, -60],
     ],
     far: [
-      [24, -70],
-      [48, -64],
-      [84, -84],
+      [26, -64],
+      [46, -48],
+      [78, -52],
     ],
     t: 8,
     C: 24,
@@ -405,15 +405,15 @@ const twigbrawl = mantis({
   cls: 'm',
   dx: 0,
   abd: [
-    [-14, -54, 16],
-    [-50, -52, 18],
-    [-86, -56, 14],
-    [-112, -64, 9],
+    [-14, -54, 20],
+    [-52, -52, 22],
+    [-88, -56, 17],
+    [-116, -64, 10],
   ],
   th: [
-    [-16, -54, 15],
-    [0, -78, 14],
-    [12, -108, 12],
+    [-16, -54, 19],
+    [0, -78, 17],
+    [12, -106, 14],
   ],
   hd: [22, -128, 24],
   legs: [
@@ -433,14 +433,14 @@ const twigbrawl = mantis({
   lr: 5,
   arms: {
     near: [
-      [16, -98],
-      [44, -86],
-      [62, -136],
+      [16, -94],
+      [34, -70],
+      [56, -96],
     ],
     far: [
-      [10, -102],
-      [40, -96],
-      [80, -118],
+      [12, -96],
+      [36, -78],
+      [70, -90],
     ],
     t: 9,
     C: 28,
@@ -462,15 +462,15 @@ const twigmaul = mantis({
   cls: 'l',
   dx: 0,
   abd: [
-    [-18, -48, 18],
-    [-50, -46, 20],
-    [-80, -50, 15],
-    [-104, -58, 10],
+    [-18, -48, 22],
+    [-52, -46, 24],
+    [-84, -50, 18],
+    [-108, -58, 11],
   ],
   th: [
-    [-20, -48, 17],
-    [10, -56, 16],
-    [32, -76, 14],
+    [-20, -48, 21],
+    [10, -56, 19],
+    [32, -76, 16],
   ],
   hd: [40, -104, 24],
   legs: [
@@ -509,11 +509,11 @@ const twigmaul = mantis({
   wings: flash([-12, -66], [-84, -160], 54),
   knots: [
     ...claws(
-      'extra',
+      'base',
       [
-        [-4, -66],
-        [14, -72],
-        [28, -84],
+        [-4, -70],
+        [14, -76],
+        [28, -88],
       ],
       24,
       -105,
@@ -559,7 +559,7 @@ const twigwader = form({
   family,
   plan: 'mantid',
   cls: 'l',
-  palette: { ...palette, base: '#74755A', accent: '#3E98AC' },
+  palette: { ...palette, base: '#74755A' },
   surface: 'chitin',
   batch,
   dx: 0,
