@@ -6,7 +6,8 @@
  *   reveal          { moves?, talents? }   Analyse: the target's moves and talents are shown for the battle
  *   skipAccuracy    {}                     Focus: the target's moves skip accuracy and it takes no crits (this turn)
  *   damageTakenMul  { mul, bothActives? }  Brace: the target (or both actives) take damage ×mul this turn
- *   staminaCostAdd  { add }                Disrupt: the target's move or combo this turn costs +add
+ *   staminaCostAdd  { add, staminaTier? }  Disrupt: the target's move or combo this turn costs +add; with
+ *                                          a stamina tier, a class passive (talent hook) on that tier's moves
  *   dropCharge      {}                     Disrupt: cancels the target's combo windup (half the cost is paid)
  *   waiveSwitchCost {}                     Withdraw: the command's `withdraw` switch runs in the switch
  *                                          bracket, and the incoming Kindrel keeps its regeneration and
@@ -26,10 +27,17 @@
  *   comboSignature {}                       unlocks signature combos (read by progression)
  */
 import { TYPE_IDS } from '../../../contracts/ids';
-import { type EffectSpec, MOVE_CATEGORIES, MOVE_TAGS, type MoveDef } from '../../../contracts/move';
+import {
+  type EffectSpec,
+  MOVE_CATEGORIES,
+  MOVE_TAGS,
+  type MoveDef,
+  STAMINA_TIERS,
+} from '../../../contracts/move';
 import { COMBO_REACTIVE_TALENT_KIND, COMBO_SIGNATURE_TALENT_KIND } from '../../progression/combos/rules';
 import { type Check, checks, intIn, known } from '../effects/checks';
 import type { EffectKindDef } from '../effects/registry';
+import { CLASS_EFFECT_KINDS } from './classKinds';
 
 /** A talent's move filter; every given field must match. */
 export interface MoveFilter {
@@ -131,12 +139,26 @@ export const CALL_EFFECT_KINDS: readonly EffectKindDef[] = [
     },
   },
   {
+    // Disrupt's surcharge (a Call, `{ add }`), or, with a stamina tier, a class passive that
+    // changes the holder's cost for moves of that tier (Warden, track T14).
     kind: 'staminaCostAdd',
-    sources: ['call'],
+    sources: ['call', 'talent'],
     order: 63,
-    validate: checks(known('add'), intIn('add', 1, 40)),
+    validate: checks(known('add', 'staminaTier'), (s) => {
+      if (s.staminaTier === undefined) return intIn('add', 1, 40)(s);
+      if (!(STAMINA_TIERS as readonly string[]).includes(s.staminaTier as string))
+        return 'staminaTier must be a stamina tier';
+      return intIn('add', -20, 20)(s) ?? nonZero('add')(s);
+    }),
     apply(ctx, spec) {
-      if (ctx.target) ctx.host.features.surcharge(ctx.target, spec.add as number);
+      if (ctx.target && spec.staminaTier === undefined)
+        ctx.host.features.surcharge(ctx.target, spec.add as number);
+    },
+    hooks: {
+      modifyStaminaCost: (spec, cost, ctx) =>
+        spec.staminaTier !== undefined && ctx.move?.staminaTier === spec.staminaTier
+          ? cost + (spec.add as number)
+          : cost,
     },
   },
   {
@@ -251,4 +273,8 @@ export const TALENT_EFFECT_KINDS: readonly EffectKindDef[] = [
   { kind: COMBO_SIGNATURE_TALENT_KIND, sources: ['talent'], order: 91, validate: checks(known()) },
 ];
 
-export const FEATURE_EFFECT_KINDS: readonly EffectKindDef[] = [...CALL_EFFECT_KINDS, ...TALENT_EFFECT_KINDS];
+export const FEATURE_EFFECT_KINDS: readonly EffectKindDef[] = [
+  ...CALL_EFFECT_KINDS,
+  ...TALENT_EFFECT_KINDS,
+  ...CLASS_EFFECT_KINDS,
+];
