@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('gourdsprout'),
-  version: 1,
+  version: 2,
   concept:
     'A walking bottle-palm of the oases whose swollen trunk stores water to a visible waterline; it grows from a gourd-bellied sprout into a date palm that keeps its own pool.',
   inspiration: [
@@ -24,9 +24,9 @@ export const brief: FamilyBrief = {
   },
   hook: 'the swollen water-trunk with its wavy waterline, round at stage 1, bottle-necked at stage 2, a great gourd at stage 3',
   anchors: [
-    'teal bark trunk with leaf-scar rings on the neck',
-    'a face on the trunk: bark brow ridge, gentle eyes, a lipped mouth',
-    'jointed root legs with rootlet toes',
+    'teal bark body with overlapping diamond leaf-base scales on the upper trunk and leaf-scar rings at the neck',
+    'a rounded bud head above the trunk, where the fronds sprout: bark brow ridge, gentle eyes, a mouth with a lower jaw',
+    'jointed root legs with rootlet toes; frond arms ending in three-leaflet hands',
   ],
   eyes: 'gentle (lower lid, calm) with aqua irises under a bark brow ridge',
   stages: [
@@ -67,7 +67,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Roster: Dropod line (mangrove plant, green pod body); here the body is a teal bottle trunk with a waterline, never a pod or a leaf head.',
-    'Archetypes avoided: a walking tree that is really a rock; a coconut-headed palm with three heads; a pot or jug with a face. The face is on living bark with a brow ridge and lips, on root legs.',
+    'Archetypes avoided: a walking tree that is really a rock; a coconut-headed palm with three heads; a pot or jug with a face. It has a distinct bud head with brow and jaw above a scaled trunk body, frond hands and root legs.',
   ],
   nameNotes:
     'Slot sw-x3-06. Gourd (the swollen water-trunk) + sprout / palm / well. Every stage keeps "Gourd"; the last stage becomes the oasis well itself.',

@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'water'],
       change:
-        'a larger, ornate fish swimming upward with long trailing comet fins; adds a tall starry dorsal sail',
+        'a larger, sleek, elongated fish with a longer comet tail fin and a trailing streamer; adds a long rayed starry dorsal sail along the back',
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
   ],

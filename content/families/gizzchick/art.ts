@@ -46,16 +46,14 @@ function leg(hip: XY, foot: XY, r: number, L: number) {
   ];
 }
 
-/** The ruff: a collar of lobed violet feathers with drip-bulb tips. */
-function ruff(c: XY, rx: number, ry: number, n: number, drips: XY[], back: XY) {
+/** The ruff: layered downy violet feather tufts ringing the base of the bare neck, bone-cream at the inner edge. */
+function ruff(c: XY, r: number, back: XY) {
+  const [x, y] = c;
   return [
-    tuft('accent', [c[0] - rx * 0.5, c[1] - ry * 0.2], back, 3, ry * 1.6),
-    el('accent', c[0], c[1], rx, ry, -10),
-    sub(
-      tuft('accent', [c[0] - rx * 0.2, c[1] + ry * 0.3], [c[0] - rx * 0.05, c[1] + ry * 1.55], n, rx * 1.7),
-      0.45,
-    ),
-    ...drips.map(([x, y]) => sub(ci('accent', x, y, 6.5), 0.4)),
+    ...feathers('accent', c, 20, 250, 6, r * 1.15, r * 0.62, { shrink: 0.1 }),
+    sub(tuft('accent', [x - r * 0.3, y - r * 0.2], back, 4, r * 1.1), 0.45),
+    sub(tuft('accent', [x + r * 0.05, y + r * 0.25], [x + r * 0.3, y + r * 1.35], 4, r * 1.5), 0.45),
+    sub(tuft('extra', [x + r * 0.05, y - r * 0.05], [x + r * 0.35, y + r * 0.6], 3, r * 0.9), 0.4),
   ];
 }
 
@@ -72,7 +70,8 @@ function head(neck: [number, number, number][], c: XY, r: number, s: number) {
     ln(`M${x + r * 0.85} ${y + r * 0.1}Q${x + r * 1.3} ${y + r * 0.16} ${x + r * 1.6 * s} ${y + r * 0.1}`),
     lw(`M${x + r * 0.95} ${y - r * 0.3}L${x + r * 1.2} ${y - r * 0.3}`, 0.8),
     sub(lf('second', x + r * 0.55, y + r * 0.45, x + r * 0.5, y + r * 1.35, r * 0.5, 2), 0.45),
-    sub(ci('second', x + r * 0.5, y + r * 1.4, Math.max(6, r * 0.3)), 0.45),
+    sub(ci('accent', x + r * 0.5, y + r * 1.4, Math.max(6, r * 0.3)), 0.45),
+    sub(ci('accent', x + r * 0.35, y - r * 0.9, Math.max(5.5, r * 0.24)), 0.45),
   ];
 }
 
@@ -91,7 +90,10 @@ function wing(root: XY, tip: XY, w: number, prim: [number, number, number, numbe
       w,
       -8,
     ),
-    sub(lf('extra', root[0] + 8, root[1] + 8, Math.round(m[0]), Math.round(m[1]) + 6, w * 0.34, -4), 0.45),
+    sub(
+      lf('extra', root[0] + 6, root[1] + 8, Math.round(m[0] + 4), Math.round(m[1]) + 8, w * 0.48, -4),
+      0.45,
+    ),
     lw(
       `M${root[0] + 4} ${root[1] - 6}Q${Math.round(m[0] + 10)} ${Math.round(m[1] - 14)} ${Math.round(m[0] - 6)} ${Math.round(m[1] - 10)}`,
       0.7,
@@ -106,10 +108,11 @@ function spread(
   w: number,
   fing: [number, number, number, number],
   sec: [number, number, number, number],
+  sf: 'base' | 'extra' = 'extra',
 ) {
   const mid: XY = [Math.round((sh[0] + wr[0]) / 2), Math.round((sh[1] + wr[1]) / 2)];
   return [
-    ...feathers('base', mid, sec[0], sec[1], sec[2], sec[3], 24, { shrink: 0.1 }),
+    ...feathers(sf, mid, sec[0], sec[1], sec[2], sec[3], 24, { shrink: 0.1 }),
     ...feathers('base', wr, fing[0], fing[1], fing[2], fing[3], 18, { shrink: 0.2, bend: 3 }),
     lf('base', sh[0], sh[1], wr[0], wr[1], w, -10),
     sub(lf('extra', sh[0] - 6, sh[1] + 8, wr[0] + 10, wr[1] + 14, w * 0.34, -6), 0.45),
@@ -136,23 +139,7 @@ const gizzchick = form({
       sub(tuft('base', [-60, -120], [-82, -100], 3, 28), 0.45),
     ),
     px('wing', 'wingN', 3, down, ...wing([-12, -116], [-64, -66], 34, [-10, 12, 3, 38])),
-    px(
-      'ruff',
-      'crest',
-      4,
-      { ...down, role: 'hook' },
-      ...ruff(
-        [40, -134],
-        34,
-        20,
-        4,
-        [
-          [22, -102],
-          [50, -100],
-        ],
-        [-2, -178],
-      ),
-    ),
+    px('ruff', 'crest', 4, { ...down, role: 'hook' }, ...ruff([40, -136], 30, [-2, -178])),
     px(
       'head',
       'head',
@@ -184,7 +171,7 @@ const gizzchick = form({
   center: [-8, -96],
   motion: motion('bob', 'swoop', 0.55, 0.04),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'a small toxic-violet ruff collar with drip-bulb tips under a bare rose head',
+  hook: 'a small ruff of downy toxic-violet feather tufts at the base of a bare rose neck',
   dx: -6,
 });
 
@@ -201,9 +188,9 @@ const gizzcondor = form({
       'wingF',
       0,
       down,
-      ...spread([-4, -150], [-20, -206], 38, [240, 280, 3, 54], [150, 170, 2, 40]),
+      ...spread([-4, -150], [-20, -206], 38, [240, 280, 3, 54], [150, 170, 2, 40], 'base'),
     ),
-    pc('tail', 'tail1', 1, ...feathers('base', [-60, -80], 150, 176, 4, 58, 22, { shrink: 0.15 })),
+    pc('tail', 'tail1', 1, ...feathers('base', [-60, -80], 150, 176, 3, 58, 22, { shrink: 0.15 })),
     pc(
       'legs',
       'legFN',
@@ -214,25 +201,8 @@ const gizzcondor = form({
       sub(tuft('base', [6, -84], [8, -46], 3, 30), 0.45),
     ),
     px('body', 'body', 3, down, el('base', -18, -104, 64, 46, -14)),
-    px('wing', 'wingN', 4, down, ...spread([2, -132], [-84, -186], 54, [192, 244, 5, 70], [116, 146, 4, 64])),
-    px(
-      'ruff',
-      'crest',
-      5,
-      { ...down, role: 'hook' },
-      ...ruff(
-        [40, -146],
-        36,
-        24,
-        5,
-        [
-          [16, -112],
-          [38, -106],
-          [60, -112],
-        ],
-        [14, -194],
-      ),
-    ),
+    px('wing', 'wingN', 4, down, ...spread([2, -132], [-84, -186], 54, [196, 244, 4, 72], [118, 146, 3, 54])),
+    px('ruff', 'crest', 5, { ...down, role: 'hook' }, ...ruff([40, -148], 38, [8, -198])),
     px(
       'head',
       'head',
@@ -264,12 +234,12 @@ const gizzcondor = form({
   center: [-16, -112],
   motion: motion('bob', 'swoop', 0.35, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'a great toxic-violet ruff with drip bulbs at the base of a bare rose neck; huge layered wings held half-open',
+  hook: 'a great ruff of layered toxic-violet feather tufts ringing a bare rose neck; huge layered wings held half-open',
   k: 0.84,
   dx: 6,
 });
 
 export default {
-  provenance: provenance('content/families/gizzchick/brief.ts', 'P05', 1),
+  provenance: provenance('content/families/gizzchick/brief.ts', 'P05', 2),
   arts: [gizzchick, gizzcondor],
 } satisfies FormArtModule;

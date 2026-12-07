@@ -1,21 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  el,
-  feathers,
-  form,
-  lf,
-  limb,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import { el, form, lf, limb, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'glaredown';
 /** Rose-mauve plumage, dark plum legs and skin, violet-magenta mirage plumes, pale-gold shimmer. */

@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal', 'psychic'],
-      change: 'base: a young ratite with a folded wing and three short wavy plumes streaming back from the rump',
+      change:
+        'base: a young ratite with a folded wing and three short wavy plumes streaming back from the rump',
       anatomy: ['legs', 'tail', 'claws', 'beak'],
     },
     {

@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('gizzchick'),
-  version: 1,
+  version: 2,
   concept:
     'A desert vulture with a bare rose head and a ruff collar that turns toxic violet; the adult mantles over carrion with huge layered wings half-open.',
   inspiration: [
@@ -15,18 +15,18 @@ export const brief: FamilyBrief = {
   plan: 'avian',
   motion: 'slow bob with the ruff puffing; swoop attack',
   typeLogic:
-    'Normal: a plain scavenger bird with soft round shapes. Poison: it digests what kills others, and its ruff carries the toxin as violet drip-bulb feathers.',
+    'Normal: a plain scavenger bird with soft round shapes. Poison: it digests what kills others; the toxin shows as a violet ruff and violet-tipped caruncles on the bare head.',
   palette: { base: '#5E4A5C', second: '#E8939C', accent: '#9B4FD8', extra: '#EFE3C8' },
   typeCueSlot: 'accent',
   shapeCues: {
     normal: 'a plain round, downy body and a round bare head',
-    poison: 'a violet ruff whose lobes end in drip-shaped bulbs; a bulb-tipped wattle',
+    poison: 'violet bulb-tipped wattle and caruncles like toxin drips; a toxic-violet feather ruff',
   },
-  hook: 'the toxic-violet ruff collar at the base of the neck, small at stage 1, a great drip-lobed ruff at stage 2',
+  hook: 'a ruff of layered downy toxic-violet feather tufts with a bone-cream inner edge ringing the base of the bare neck, small at stage 1, great at stage 2',
   anchors: [
     'dusky charcoal-mauve plumage',
     'bare rose-pink head, neck, wattle and legs',
-    'hooked bone-cream beak and talons',
+    'hooked bone-cream beak and talons; bone-cream wing bars and secondaries',
   ],
   eyes: 'round (curious) on the chick, stern on the adult, both with violet irises',
   stages: [
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'poison'],
       change:
-        'a large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great drip-lobed collar; the neck lengthens',
+        'a large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great layered feather collar; the neck lengthens',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
     },
   ],

@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, el, form, lf, ln, lw, motion, pa, pc, provenance, px, shingles, sub } from '../../art/plans/kit';
 
 const family = 'gourdsprout';
 /** Teal water-trunk, frond green, aqua water, date amber. */
@@ -97,14 +97,35 @@ function arch(x1: number, y1: number, x2: number, w1: number, w2: number, bend: 
   ];
 }
 
-/** The face on the trunk: a bark brow ridge over the eyes and a lipped mouth. */
-const face = (x: number, y: number, s: number) => [
-  sub(lf('base', x - 22 * s, y - 2, x + 26 * s, y - 6 * s, 13 * s, -6 * s), 0.5),
-  sub(el('base', x + 6 * s, y + 46 * s, 12 * s, 6.5 * s), 0.45),
+/** A rounded bud head: a bark brow ridge over the eyes, a mouth seam and a lower jaw. */
+const head = (x: number, y: number, rx: number, ry: number) => [
+  el('base', x, y, rx, ry, -6),
+  sub(lf('base', x - rx * 0.3, y - ry * 0.45, x + rx * 1.02, y - ry * 0.6, 12, -5), 0.5),
+  sub(el('base', x + rx * 0.62, y + ry * 0.72, rx * 0.5, 10, -10), 0.45),
   ln(
-    `M${r1(x - 8 * s)} ${r1(y + 40 * s)}Q${r1(x + 6 * s)} ${r1(y + 47 * s)} ${r1(x + 22 * s)} ${r1(y + 38 * s)}`,
+    `M${r1(x + rx * 0.15)} ${r1(y + ry * 0.48)}Q${r1(x + rx * 0.6)} ${r1(y + ry * 0.62)} ${r1(x + rx * 1.02)} ${r1(y + ry * 0.4)}`,
   ),
 ];
+
+/** A frond arm: a woody petiole ending in a hand of three leaflet fingers. */
+function arm(sh: XY, wr: XY, r: number, dir: 1 | -1) {
+  const a = Math.atan2(wr[1] - sh[1], wr[0] - sh[0]);
+  const f = [-0.7, 0, 0.7].map((o) => {
+    const t = a + o;
+    const l = r * (o === 0 ? 3.4 : 2.8);
+    return sub(
+      lf('second', wr[0], wr[1], r1(wr[0] + Math.cos(t) * l), r1(wr[1] + Math.sin(t) * l), 12, dir * 2),
+      0.45,
+    );
+  });
+  return [ca('base', sh[0], sh[1], wr[0], wr[1], r, r * 0.8), ...f];
+}
+
+/** Diamond leaf-base scales over the upper trunk. */
+const scales = (cx: number, cy: number, rx: number, ry: number, cols: number, s: number) =>
+  shingles('base', cx, cy, rx, ry, 3, cols, s, { tilt: 70 });
+
+const eyes = (a: XY, b: XY, size: number) => ({ style: 'gentle', at: [a, b], size, iris: 'accent' }) as const;
 
 const gourdsprout = form({
   id: 'gourdsprout',
@@ -119,42 +140,36 @@ const gourdsprout = form({
       'crest',
       1,
       { ...leafy, role: 'feature' },
-      ...frond([-2, -148], [-34, -206], [-76, -192], 18, 5),
-      ...frond([4, -150], [36, -214], [80, -200], 19, 5),
+      ...frond([0, -186], [-34, -236], [-78, -214], 17, 5),
+      ...frond([8, -188], [40, -240], [84, -222], 18, 5),
     ),
-    px('armF', 'armF', 2, leafy, ...frond([-48, -102], [-76, -104], [-92, -82], 14, 3)),
+    px('armF', 'armF', 2, leafy, ...arm([-36, -96], [-62, -104], 7, -1)),
     pc(
       'legs',
       'legFN',
       2,
-      ...rootLeg([-28, -42], [-34, -24], -36, 11),
-      ...rootLeg([24, -42], [32, -24], 34, 11),
+      ...rootLeg([-24, -40], [-30, -22], -32, 11),
+      ...rootLeg([22, -40], [28, -22], 30, 11),
     ),
     px(
       'trunk',
       'body',
       3,
-      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.26 } },
-      ...trunk(0, -28, -92, 62, 58, -150, 16, 0.26),
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.22 } },
+      ...trunk(0, -28, -78, 56, 46, -140, 20, 0.22),
+      ...scales(0, -108, 40, 22, 4, 15),
     ),
-    pc('face', 'head', 4, ...face(28, -124, 1)),
-    px('armN', 'armN', 5, leafy, ...frond([46, -96], [80, -108], [100, -86], 15, 3)),
+    px('head', 'head', 4, bark, ...head(12, -164, 40, 30)),
+    px('armN', 'armN', 5, leafy, ...arm([40, -96], [66, -106], 7, 1)),
   ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [20, -114],
-      [44, -116],
-    ],
-    size: 28,
-    iris: 'accent',
-  },
-  head: [28, -110],
-  mouth: [36, -80],
-  center: [0, -92],
+  eyes: eyes([16, -166], [38, -168], 24),
+  head: [12, -164],
+  mouth: [52, -150],
+  center: [0, -80],
+  k: 0.94,
   motion: motion('sway', 'strike', 0.5, 0.04),
   anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a round water-gourd trunk with a visible waterline, sprouting two fronds',
+  hook: 'a round water-gourd body with a visible waterline under a bud head that sprouts two fronds',
 });
 
 const gourdpalm = form({
@@ -170,70 +185,47 @@ const gourdpalm = form({
       'crest',
       1,
       { ...leafy, role: 'feature' },
-      ...frond([-2, -200], [-56, -250], [-108, -206], 18, 6),
-      ...frond([0, -204], [-14, -262], [-50, -262], 16, 5),
-      ...frond([4, -204], [40, -262], [80, -256], 16, 5),
-      ...frond([6, -200], [70, -246], [112, -196], 18, 6),
+      ...frond([-2, -208], [-56, -254], [-108, -212], 17, 6),
+      ...frond([0, -212], [-14, -266], [-50, -266], 15, 5),
+      ...frond([6, -212], [40, -266], [82, -258], 15, 5),
+      ...frond([8, -208], [70, -250], [114, -202], 17, 6),
     ),
-    px(
-      'armF',
-      'armF',
-      2,
-      leafy,
-      ca('base', -34, -122, -58, -132, 7),
-      ...frond([-56, -132], [-92, -150], [-106, -118], 15, 4),
-    ),
-    pc('legsF', 'legFF', 2, ...rootLeg([-24, -52], [-40, -30], -50, 12)),
+    px('armF', 'armF', 2, leafy, ...arm([-34, -112], [-62, -128], 8, -1)),
+    pc('legsF', 'legFF', 2, ...rootLeg([-22, -52], [-38, -30], -48, 12)),
     px(
       'trunk',
       'body',
       3,
-      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.3 } },
-      ...trunk(0, -46, -100, 52, 54, -204, 13, 0.3),
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.24 } },
+      ...trunk(0, -44, -94, 50, 48, -168, 16, 0.24),
+      ...scales(0, -130, 34, 24, 4, 15),
     ),
-    pc('legs', 'legFN', 4, ...rootLeg([22, -52], [40, -32], 46, 13)),
-    pc('face', 'head', 5, ...face(26, -130, 0.9)),
-    px(
-      'armN',
-      'armN',
-      6,
-      leafy,
-      ca('base', 38, -122, 62, -138, 8),
-      ...frond([60, -138], [94, -172], [118, -150], 16, 4),
-    ),
+    pc('legs', 'legFN', 4, ...rootLeg([20, -52], [38, -32], 44, 13)),
+    px('head', 'head', 5, bark, ...head(12, -188, 36, 26)),
+    px('armN', 'armN', 6, leafy, ...arm([36, -114], [64, -144], 8, 1)),
   ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [20, -122],
-      [42, -124],
-    ],
-    size: 22,
-    iris: 'accent',
-  },
-  head: [26, -118],
-  mouth: [34, -90],
-  center: [0, -104],
-  k: 0.89,
+  eyes: eyes([16, -190], [36, -192], 22),
+  head: [12, -188],
+  mouth: [48, -176],
+  center: [0, -94],
+  k: 0.88,
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a bottle-palm trunk swollen with water to a wavy waterline, under a crown of fronds',
+  hook: 'a bottle-palm body swollen with water to a wavy waterline, a ringed neck, a bud head under a crown of fronds',
 });
 
-/** A hanging bunch of dates: a stalk arching out from the crown base and five oval fruits. */
+/** A hanging bunch of dates: a stalk arching out and four oval fruits. */
 const dates = (x: number, y: number, dir: 1 | -1) => {
-  const tx = x + dir * 30;
-  const ty = y + 12;
+  const tx = x + dir * 26;
+  const ty = y + 10;
   return [
     pa(
       'extra',
-      `M${x} ${y - 5}Q${x + dir * 18} ${y - 14} ${tx + dir * 3} ${ty - 6}L${tx - dir * 4} ${ty + 4}Q${x + dir * 14} ${y - 2} ${x} ${y + 5}Z`,
+      `M${x} ${y - 5}Q${x + dir * 16} ${y - 12} ${tx + dir * 3} ${ty - 6}L${tx - dir * 4} ${ty + 4}Q${x + dir * 12} ${y - 2} ${x} ${y + 5}Z`,
     ),
     el('extra', tx - dir * 6, ty + 10, 6, 9, dir * 14),
     el('extra', tx + dir * 7, ty + 9, 6, 9, -dir * 10),
-    sub(el('extra', tx, ty + 20, 6, 9, 0), 0.45),
-    sub(el('extra', tx - dir * 9, ty + 26, 5.5, 8.5, dir * 18), 0.45),
-    sub(el('extra', tx + dir * 8, ty + 27, 5.5, 8.5, -dir * 14), 0.45),
+    sub(el('extra', tx, ty + 21, 6, 9, 0), 0.45),
   ];
 };
 
@@ -250,74 +242,51 @@ const gourdwell = form({
       'root',
       0,
       { surface: 'gel' },
-      el('accent', 0, -12, 122, 12),
-      lw('M-100 -12Q-88 -16 -76 -12', 0.7),
-      lw('M78 -12Q90 -16 102 -12', 0.7),
+      el('accent', 0, -10, 104, 10),
+      lw('M-92 -10Q-80 -14 -68 -10', 0.7),
     ),
     px(
       'crown',
       'crest',
       1,
       { ...leafy, role: 'feature' },
-      ...frond([-4, -174], [-74, -222], [-124, -150], 20, 7),
-      ...frond([-2, -178], [-40, -244], [-98, -226], 18, 6),
-      ...frond([2, -180], [6, -248], [-22, -252], 16, 5),
-      ...frond([4, -178], [46, -246], [100, -222], 18, 6),
-      ...frond([6, -174], [80, -222], [126, -144], 20, 7),
-    ),
-    px(
-      'dates',
-      'crest',
-      4,
-      { surface: 'glossy', role: 'feature' },
-      ...dates(-16, -172, -1),
-      ...dates(18, -172, 1),
+      ...frond([-2, -206], [-72, -246], [-124, -176], 19, 6),
+      ...frond([0, -210], [-36, -268], [-92, -252], 17, 6),
+      ...frond([6, -210], [46, -270], [100, -248], 17, 6),
+      ...frond([8, -206], [80, -246], [126, -170], 19, 6),
     ),
     pc('legsF', 'legFF', 2, ...arch(-40, -60, -104, 26, 13, 20), ...arch(40, -60, 104, 26, 13, -20)),
     px(
       'trunk',
       'body',
       3,
-      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.28 } },
-      ...trunk(0, -40, -104, 78, 66, -176, 20, 0.28),
+      { ...bark, role: 'hook', belly: { fill: 'accent', depth: 0.22 } },
+      ...trunk(0, -40, -98, 76, 56, -162, 24, 0.22),
+      ...scales(0, -136, 52, 22, 5, 16),
     ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...arch(-30, -52, -62, 28, 14, 10),
-      ...arch(4, -46, 8, 26, 13, 2),
-      ...arch(36, -52, 66, 28, 14, -10),
-    ),
-    pc('face', 'head', 5, ...face(30, -130, 1)),
+    pc('legs', 'legFN', 4, ...arch(-30, -52, -62, 28, 14, 10), ...arch(36, -52, 66, 28, 14, -10)),
     px(
-      'armN',
-      'armN',
-      6,
-      leafy,
-      ca('base', 62, -118, 84, -112, 9),
-      ...frond([82, -112], [112, -110], [122, -76], 17, 3),
+      'dates',
+      'crest',
+      5,
+      { surface: 'glossy', role: 'feature' },
+      ...dates(-26, -166, -1),
+      ...dates(34, -164, 1),
     ),
+    px('head', 'head', 6, bark, ...head(14, -186, 40, 28)),
+    px('armN', 'armN', 7, leafy, ...arm([62, -118], [92, -112], 9, 1)),
   ],
-  eyes: {
-    style: 'gentle',
-    at: [
-      [22, -120],
-      [46, -122],
-    ],
-    size: 24,
-    iris: 'accent',
-  },
-  head: [30, -116],
-  mouth: [38, -86],
+  eyes: eyes([18, -188], [42, -190], 24),
+  head: [14, -186],
+  mouth: [54, -172],
   center: [0, -98],
-  k: 0.92,
+  k: 0.87,
   motion: motion('sway', 'slam', 0.3, 0.03),
   anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a great gourd trunk brimming to its waterline, fronds and date clusters above, a pool at its roots',
+  hook: 'a great gourd body brimming to its waterline under a bud head, fronds and date clusters above, a pool at its roots',
 });
 
 export default {
-  provenance: provenance('content/families/gourdsprout/brief.ts', 'P05', 1),
+  provenance: provenance('content/families/gourdsprout/brief.ts', 'P05', 2),
   arts: [gourdsprout, gourdpalm, gourdwell],
 } satisfies FormArtModule;
