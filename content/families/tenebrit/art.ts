@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
 import { ca, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
@@ -33,6 +33,30 @@ function pill(x: number, y: number, rx: number, ry: number, tilt: number): Prim[
 /** Chevrons: one marking on the back, magenta. */
 const CHEV = { kind: 'stripes', fill: 'accent', n: 3, size: 0.24, angle: 70 } as const;
 
+/**
+ * Harvestman legs on a ground ellipse: each leg leaves the body at angle `deg` (0 = forward, 90 =
+ * towards the viewer), climbs to a high knee and drops to a foot on the ellipse (cx, cy, rx, ry),
+ * so near feet sit low and far feet high and the eight legs never stand as parallel columns.
+ * Legs stay at the 10-unit minimum thickness: the small body is the mass.
+ */
+function fan(
+  body: XY,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  band?: PaletteSlot,
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [Math.round(cx + rx * Math.cos(a)), Math.round(cy + ry * Math.sin(a))];
+    const h: XY = [Math.round(body[0] + 12 * Math.cos(a)), Math.round(body[1] + 8 + 5 * Math.sin(a))];
+    const k: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.4), Math.round(Math.min(h[1], f[1]) - lift)];
+    const n: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.82), Math.round(k[1] + (f[1] - k[1]) * 0.45)];
+    return aLeg('base', [h, k, n, f], 5.2, band ? { band } : {});
+  });
+}
+
 const tenebrit = form({
   id: 'tenebrit',
   family,
@@ -41,120 +65,28 @@ const tenebrit = form({
   surface: 'chitin',
   palette,
   pieces: [
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...aLeg(
-        'base',
-        [
-          [13, -96],
-          [52, -174],
-          [88, -120],
-          [105, -55],
-        ],
-        5.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [7, -99],
-          [26, -177],
-          [45, -131],
-          [53, -75],
-        ],
-        5.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-7, -99],
-          [-26, -177],
-          [-45, -131],
-          [-53, -75],
-        ],
-        5.4,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-13, -96],
-          [-52, -174],
-          [-88, -120],
-          [-105, -55],
-        ],
-        5.4,
-      ),
-    ),
-    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -104, 30, 22, -4)),
-    pc(
-      'legsN',
-      'legBN',
-      4,
-      ...aLeg(
-        'base',
-        [
-          [-14, -93],
-          [-54, -171],
-          [-93, -109],
-          [-110, -34],
-        ],
-        5.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-9, -89],
-          [-34, -167],
-          [-58, -98],
-          [-69, -13],
-        ],
-        5.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [9, -89],
-          [34, -167],
-          [58, -98],
-          [69, -13],
-        ],
-        5.4,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [14, -93],
-          [54, -171],
-          [93, -109],
-          [110, -34],
-        ],
-        5.4,
-        { band: 'second' },
-      ),
-    ),
+    pc('legsF', 'legBF', 1, ...fan([0, -112], [0, -46, 114, 40], [-22, -64, -116, -158], 84)),
+    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -112, 40, 29, -4)),
+    pc('legsN', 'legBN', 4, ...fan([0, -112], [0, -46, 116, 41], [166, 126, 54, 14], 76, 'second')),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [6, -120],
-      [16, -119],
+      [8, -142],
+      [20, -141],
     ],
-    size: 18,
+    size: 19,
   },
-  head: [12, -112],
-  mouth: [34, -86],
-  center: [0, -98],
-  dy: 7,
+  head: [14, -132],
+  mouth: [44, -96],
+  center: [0, -112],
+  dy: 8,
   motion: motion('breathe', 'pounce', 0.55, 0.035),
   anatomy: ['legs', 'jaws'],
-  hook: 'a small plum pill body with magenta chevrons, slung high between eight very long bent legs',
+  hook: 'a plum pill body with magenta chevrons, slung high between eight very long, thin bent legs',
 });
 
-/* Tenebrach: bigger, bobbing low between its knees, the long second legs raised as feelers. */
+/* Tenebrach: a much bigger body bobbed down almost to the ground, knees towering above it, the long second legs raised as feelers. */
 const tenebrach = form({
   id: 'tenebrach',
   family,
@@ -167,94 +99,33 @@ const tenebrach = form({
       'legsF',
       'legBF',
       1,
+      ...fan([0, -62], [0, -40, 112, 34], [-20, -118, -160], 132),
       ...aLeg(
         'base',
         [
-          [15, -72],
-          [56, -158],
-          [95, -110],
-          [112, -51],
+          [10, -70],
+          [40, -150],
+          [84, -196],
+          [112, -186],
         ],
-        5.6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [8, -84],
-          [44, -168],
-          [92, -194],
-          [112, -170],
-        ],
-        5.6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-8, -75],
-          [-28, -161],
-          [-47, -121],
-          [-55, -72],
-        ],
-        5.6,
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-15, -72],
-          [-56, -158],
-          [-95, -110],
-          [-112, -51],
-        ],
-        5.6,
+        5.2,
       ),
     ),
-    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -76, 38, 27, -10)),
+    px('body', 'body', 3, { role: 'hook', marking: CHEV }, ...pill(0, -62, 56, 38, -6)),
     pc(
       'legsN',
       'legBN',
       4,
+      ...fan([0, -62], [0, -40, 114, 36], [164, 124, 16], 138, 'second'),
       ...aLeg(
         'base',
         [
-          [-16, -69],
-          [-57, -155],
-          [-96, -99],
-          [-110, -31],
+          [20, -70],
+          [34, -156],
+          [66, -204],
+          [100, -212],
         ],
-        5.6,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [-9, -65],
-          [-34, -151],
-          [-58, -88],
-          [-69, -11],
-        ],
-        5.6,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [16, -72],
-          [30, -150],
-          [68, -194],
-          [96, -204],
-        ],
-        5.8,
-        { band: 'second' },
-      ),
-      ...aLeg(
-        'base',
-        [
-          [16, -69],
-          [57, -155],
-          [96, -99],
-          [110, -31],
-        ],
-        5.6,
+        5.2,
         { band: 'second' },
       ),
     ),
@@ -262,18 +133,18 @@ const tenebrach = form({
   eyes: {
     style: 'bead',
     at: [
-      [12, -102],
-      [24, -100],
+      [14, -102],
+      [28, -100],
     ],
-    size: 19,
+    size: 21,
   },
-  head: [18, -94],
-  mouth: [44, -60],
-  center: [0, -90],
-  dy: 5,
+  head: [22, -92],
+  mouth: [62, -48],
+  center: [0, -70],
+  dy: 3,
   motion: motion('breathe', 'pounce', 0.45, 0.04),
   anatomy: ['legs', 'jaws'],
-  hook: 'the chevroned pill body dipped low between high knees, the long second legs raised as feelers',
+  hook: 'a big chevroned pill body bobbed low between towering knees, the long second legs raised as feelers',
 });
 
 export default {

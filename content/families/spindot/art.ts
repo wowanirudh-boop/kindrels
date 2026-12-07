@@ -112,8 +112,8 @@ const spindot = form({
         6,
       ),
     ),
-    px('abdomen', 'tail1', 2, { role: 'hook', surface: 'glossy' }, ...plate(-30, -96, 54, 34, -14, 30)),
-    pc('body', 'body', 3, ...carapace('base', 30, -50, 28, 19), ...fangs('base', 'accent', 52, -40, 0.9)),
+    px('abdomen', 'tail1', 2, { role: 'hook', surface: 'glossy' }, ...plate(-38, -98, 54, 34, -20, 30)),
+
     pc(
       'legsN',
       'legBN',
@@ -163,17 +163,18 @@ const spindot = form({
         { band: 'second' },
       ),
     ),
+    pc('body', 'body', 5, ...carapace('base', 36, -52, 28, 20), ...fangs('base', 'accent', 58, -42, 0.9)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [46, -58],
-      [58, -55],
+      [52, -61],
+      [64, -58],
     ],
     size: 19,
   },
-  head: [48, -54],
-  mouth: [56, -26],
+  head: [54, -56],
+  mouth: [62, -28],
   center: [-10, -80],
   dx: -6,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
