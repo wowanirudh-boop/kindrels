@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nocivet/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,8 +743,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nocivet:
-    'A night-canopy genet whose pale flank spots wax into crescent moons; its ringed tail coils into a full moon at the last stage.',
+    'A smoke-grey night-canopy genet whose pale flank spots wax into silver-white crescent moons; at the last stage it sits up like a watcher on a branch and its silver-banded tail coils into a full moon.',
   shadivet: 'Long, low stalking body with a pointed snout.',
   umbrivet:
-    'Stands tall with the head raised. Canopy folk count the crescents on a Shadivet to tell its age, one per moon it has hunted under.',
+    'Sits up on its haunches with the head high and a pale throat ruff. Canopy folk count the crescents on a Shadivet to tell its age, one per moon it has hunted under.',
 };

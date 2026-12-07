@@ -54,10 +54,17 @@ const ridge = (c: XY, r: number, a0: number, a1: number, w: number): Prim => {
  * A coiled brass shell tilted back over the body: spire whorls, the body whorl with its seam and
  * growth lines, and the aperture lip flaring into a bronze singing-bowl rim at the front.
  */
-function shell(c: XY, r: number, spire: [number, number], ridges: [number, number, number][], lip: XY) {
+function shell(
+  c: XY,
+  r: number,
+  spire: [number, number],
+  ridges: [number, number, number][],
+  lip: XY,
+  rot = 0,
+) {
   const [len, seams] = spire;
-  const b = at(c, r * 0.42, 238);
-  const t = at(b, len, 236);
+  const b = at(c, r * 0.42, 238 + rot);
+  const t = at(b, len, 236 + rot);
   return px(
     'shell',
     'body',
@@ -67,29 +74,30 @@ function shell(c: XY, r: number, spire: [number, number], ridges: [number, numbe
       'second',
       (() => {
         const w = r * 0.74;
-        const p1 = at(b, w, 152);
-        const p2 = at(b, w, 332);
-        const m1 = at(at(b, len * 0.45, 236), w * 0.8, 152);
-        const m2 = at(at(b, len * 0.45, 236), w * 0.8, 332);
+        const p1 = at(b, w, 152 + rot);
+        const p2 = at(b, w, 332 + rot);
+        const m1 = at(at(b, len * 0.45, 236 + rot), w * 0.8, 152 + rot);
+        const m2 = at(at(b, len * 0.45, 236 + rot), w * 0.8, 332 + rot);
         return `M${p1[0]} ${p1[1]}Q${m1[0]} ${m1[1]} ${t[0]} ${t[1]}Q${m2[0]} ${m2[1]} ${p2[0]} ${p2[1]}Z`;
       })(),
     ),
     ...Array.from({ length: seams }, (_, i) => {
       const q = 0.5 + (0.4 * (i + 1)) / (seams + 1);
-      const m = at(b, len * q, 236);
+      const m = at(b, len * q, 236 + rot);
       const w = r * 0.74 * (1 - q) * 1.5;
-      const a = at(m, w, 152);
-      const z = at(m, w, 332);
+      const a = at(m, w, 152 + rot);
+      const z = at(m, w, 332 + rot);
       return lw(`M${a[0]} ${a[1]}Q${r1(m[0] + 5)} ${r1(m[1] + 4)} ${z[0]} ${z[1]}`, 0.7);
     }),
-    el('second', c[0], c[1], r * 1.04, r, -15),
-    spiral([c[0] - r * 0.18, c[1] - r * 0.16], r * 0.8, -30),
-    ...[200, 240, 290].map((a) => {
+    el('second', c[0], c[1], r * 1.04, r, -15 + rot),
+    spiral([c[0] - r * 0.18, c[1] - r * 0.16], r * 0.8, -30 + rot),
+    ...[200, 240, 290].map((a0) => {
+      const a = a0 + rot;
       const [x0, y0] = at(c, r * 0.97, a);
       const [x1, y1] = at(c, r * 0.72, a + 8);
       return lw(`M${x0} ${y0}L${x1} ${y1}`, 0.6);
     }),
-    ...ridges.map(([rr, a0, a1]) => ridge([c[0] - r * 0.1, c[1] - r * 0.1], r * rr, a0, a1, 6)),
+    ...ridges.map(([rr, a0, a1]) => ridge([c[0] - r * 0.1, c[1] - r * 0.1], r * rr, a0 + rot, a1 + rot, 7.5)),
     sub(el('accent', lip[0], lip[1], r * 0.24, r * 0.56, 22), 0.55),
     sub(el('second', lip[0] - r * 0.04, lip[1] + 1, r * 0.12, r * 0.42, 22), 0.4),
   );
@@ -131,6 +139,7 @@ const head = (cx: number, cy: number, r: number, tips: XY[]) =>
 
 const eyes = (a: XY, b: XY, size: number) => ({ style: 'round' as const, at: [a, b], size });
 
+/** Stage 1: a hatchling hunched under a big upright shell, its large head resting low at the front. */
 const dingwhelk = form({
   id: 'dingwhelk',
   family,
@@ -141,39 +150,37 @@ const dingwhelk = form({
   pieces: [
     foot(
       [
-        [-124, -6, 5.5],
-        [-98, -12, 11],
-        [-62, -18, 18],
-        [-10, -22, 22],
-        [38, -24, 24],
-        [68, -44, 24],
-        [80, -70, 24],
+        [-82, -6, 6],
+        [-62, -12, 12],
+        [-26, -18, 18],
+        [20, -22, 22],
+        [50, -28, 22],
+        [64, -42, 22],
       ],
-      [
-        [64, -30],
-        [74, -52],
-      ],
-      [-100, 56],
+      [[60, -36]],
+      [-64, 40],
     ),
-    shell([-22, -92], 54, [66, 1], [], [28, -64]),
-    mantle(-90, 10, -30),
-    head(90, -90, 30, [
-      [80, -152],
-      [114, -146],
+    shell([-14, -86], 62, [46, 1], [], [38, -54], 24),
+    mantle(-70, 18, -28),
+    head(82, -58, 32, [
+      [74, -112],
+      [106, -106],
     ]),
   ],
-  eyes: eyes([80, -152], [114, -146], 21),
-  head: [90, -90],
-  mouth: [118, -76],
-  center: [-18, -70],
+  eyes: eyes([74, -112], [106, -106], 22),
+  head: [82, -58],
+  mouth: [112, -44],
+  center: [-14, -76],
   motion: mo,
   anatomy: ['shell', 'noLegs'],
   hook: 'a coiled hammered-brass shell whose lip flares into a singing-bowl rim',
   batch: 'p03',
-  k: 0.9,
+  k: 1.04,
+  dx: -10,
   dy: -1,
 });
 
+/** Stage 2: stretched out in a long glide, shell laid back, neck lifted high and reaching forward. */
 const dinbellow = form({
   id: 'dinbellow',
   family,
@@ -184,41 +191,43 @@ const dinbellow = form({
   pieces: [
     foot(
       [
-        [-140, -6, 5.5],
-        [-114, -12, 11],
-        [-80, -18, 18],
-        [-24, -22, 22],
-        [30, -24, 24],
-        [72, -46, 22],
-        [92, -96, 22],
+        [-138, -6, 6],
+        [-110, -12, 12],
+        [-70, -18, 18],
+        [-14, -22, 22],
+        [40, -24, 22],
+        [78, -40, 21],
+        [96, -74, 20],
+        [106, -106, 19],
       ],
       [
-        [70, -34],
-        [82, -60],
-        [88, -86],
+        [82, -46],
+        [96, -72],
+        [102, -96],
       ],
-      [-116, 60],
+      [-112, 56],
     ),
-    shell([-30, -100], 62, [88, 2], [[1.0, 190, 300]], [26, -66]),
-    mantle(-106, 4, -32),
-    head(102, -126, 28, [
-      [90, -188],
-      [124, -180],
+    shell([-52, -82], 58, [80, 2], [[1.0, 190, 300]], [-2, -50], -34),
+    mantle(-100, 0, -30),
+    head(120, -130, 29, [
+      [110, -190],
+      [142, -180],
     ]),
   ],
-  eyes: eyes([90, -188], [124, -180], 22),
-  head: [102, -126],
-  mouth: [128, -110],
-  center: [-26, -80],
+  eyes: eyes([110, -190], [142, -180], 24.5),
+  head: [120, -130],
+  mouth: [148, -112],
+  center: [-40, -70],
   motion: mo,
   anatomy: ['shell', 'noLegs'],
-  hook: 'a coiled brass shell with a second flared bowl-rim ridge along the whorl',
+  hook: 'a coiled brass shell laid back with a second flared bowl-rim ridge along the whorl',
   batch: 'p03',
-  k: 0.835,
-  dx: 2,
+  k: 0.76,
+  dx: -2,
   dy: -1,
 });
 
+/** Stage 3: reared tall up a column of foot, spire pointing skyward, striker club cocked behind. */
 const dingthrum = form({
   id: 'dingthrum',
   family,
@@ -235,56 +244,60 @@ const dingthrum = form({
       pa(
         'base',
         tube([
-          [-90, -18, 18],
-          [-124, -34, 14],
-          [-140, -70, 11],
-          [-132, -104, 10],
+          [-30, -16, 18],
+          [-80, -20, 15],
+          [-120, -40, 13],
+          [-138, -80, 12],
+          [-132, -118, 11],
         ]),
       ),
-      sub(ci('extra', -130, -118, 22), 0.5),
-      lw('M-148 -124Q-130 -112 -112 -124', 0.7),
-      lw('M-146 -108Q-130 -98 -114 -110', 0.7),
+      sub(ci('extra', -130, -134, 26), 0.5),
+      lw('M-150 -142Q-130 -128 -110 -142', 0.7),
+      lw('M-148 -124Q-130 -112 -112 -126', 0.7),
     ),
     foot(
       [
-        [-106, -14, 14],
-        [-70, -20, 20],
-        [-14, -24, 24],
-        [40, -26, 26],
-        [80, -50, 24],
-        [100, -90, 24],
+        [-40, -14, 14],
+        [0, -22, 24],
+        [44, -32, 27],
+        [68, -76, 27],
+        [74, -128, 25],
+        [78, -180, 23],
+        [88, -214, 21],
       ],
       [
-        [80, -40],
-        [92, -66],
+        [70, -110],
+        [74, -150],
+        [80, -186],
       ],
-      [-96, 66],
+      [-30, 70],
     ),
     shell(
-      [-20, -104],
-      64,
-      [124, 3],
+      [4, -150],
+      66,
+      [110, 3],
       [
         [1.0, 185, 300],
         [0.62, 200, 320],
       ],
-      [38, -72],
+      [52, -100],
+      34,
     ),
-    mantle(-90, 16, -38),
-    head(112, -118, 32, [
-      [100, -186],
-      [136, -176],
+    mantle(-48, 40, -46),
+    head(106, -238, 33, [
+      [96, -306],
+      [134, -296],
     ]),
   ],
-  eyes: eyes([100, -186], [136, -176], 24),
-  head: [112, -118],
-  mouth: [142, -100],
-  center: [-20, -100],
+  eyes: eyes([96, -306], [134, -296], 25),
+  head: [106, -238],
+  mouth: [138, -220],
+  center: [10, -140],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['shell', 'noLegs', 'tail'],
-  hook: 'a tall coiled brass spire with flared bowl-rim ridges; the foot lifts a padded striker club',
+  hook: 'reared tall, a skyward coiled brass spire with flared bowl-rim ridges; the foot cocks a padded striker club',
   batch: 'p03',
-  k: 0.76,
+  k: 0.72,
   dx: -2,
   dy: -2,
 });

@@ -3,6 +3,8 @@ import {
   ci,
   earLeaf,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   lw,
   mk,
@@ -13,8 +15,10 @@ import {
   provenance,
   px,
   sub,
+  transformPath,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'raggard';
@@ -34,9 +38,27 @@ const head = (x: number, y: number, r: number) => [
   ...muzzle('second', x + r * 0.78, y + r * 0.3, r * 0.5, r * 0.36, { nose: 'accent', rot: -6 }),
 ];
 
-/** The ghost body: a rearing weasel tube from the neck to the hip, a pale belly and a wisp below. */
-const body = (pts: [number, number, number][], belly: string, wispD: string) =>
-  px('body', 'body', 2, wisp, pa('base', tube(pts)), sub(pa('second', belly), 0.4), pa('base', wispD));
+type XY = [number, number];
+
+/**
+ * The ghost body: a rearing weasel tube from the neck to the hip and a pale belly; below the hip
+ * the body trails off into broad wisp lobes (no legs) that fade to a pale hem (ghost cue).
+ */
+const body = (
+  pts: [number, number, number][],
+  belly: string,
+  trail: { a: XY; b: XY; len: number; angle: number; hem: number },
+) =>
+  px(
+    'body',
+    'body',
+    2,
+    wisp,
+    wispTrail('base', trail.a, trail.b, trail.len, { angle: trail.angle, lobes: 3, curl: 0.8 }),
+    hemBand('second', trail.a[0] - trail.len * 1.2, trail.b[0] + 10, trail.hem, trail.len, { n: 3, h: 8 }),
+    pa('base', tube(pts)),
+    sub(pa('second', belly), 0.4),
+  );
 
 /** The pennant tail: waves back from the hip, a forked end, a tattered lower hem. */
 const BANNER =
@@ -75,13 +97,13 @@ const raggard = form({
         [-4, -108, 24],
       ],
       'M56 -146C50 -118 30 -96 8 -88C24 -104 38 -122 44 -150Z',
-      'M10 -88C6 -66 -8 -54 -28 -46C-14 -62 -12 -76 -14 -92Z',
+      { a: [-34, -106], b: [46, -92], len: 80, angle: 92, hem: -40 },
     ),
     px('paws', 'armN', 4, wisp, ...paw(54, -134, 98, -118, 21), ...paw(46, -120, 84, -94, 21)),
     px('head', 'head', 5, wisp, ...head(74, -188, 36)),
     px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'second', [80, -216], [92, -254], 26, 4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'wide',
     at: [
       [68, -196],
@@ -89,7 +111,7 @@ const raggard = form({
     ],
     size: 26,
     iris: 'accent',
-  },
+  }),
   head: [74, -188],
   mouth: [106, -168],
   center: [-10, -130],
@@ -102,6 +124,9 @@ const raggard = form({
   dy: 6,
 });
 
+/** Pennantom rears higher than raggard: its neck, mane and head are lifted and drawn forward. */
+const lift = (d: string) => transformPath(d, 1, 6, -22);
+
 const pennantom = form({
   id: 'pennantom',
   family,
@@ -109,7 +134,7 @@ const pennantom = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('earF', 'earF', 1, lf('base', 62, -222, 44, -256, 22, -4)),
+    pc('earF', 'earF', 1, lf('base', 68, -244, 50, -278, 22, -4)),
     tail([lf('extra', -112, -150, -146, -184, 18, -6), lf('extra', -120, -100, -156, -84, 18, 6)]),
     px(
       'mane',
@@ -118,43 +143,45 @@ const pennantom = form({
       { role: 'feature' },
       pa(
         'base',
-        'M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z',
+        lift(
+          'M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z',
+        ),
       ),
-      mk(pa('accent', 'M52 -212C30 -220 6 -222 -14 -218L-10 -208C10 -208 30 -204 46 -198Z')),
-      lw('M4 -214Q0 -198 -10 -186', 0.6),
-      lw('M28 -212Q24 -190 16 -172', 0.6),
+      mk(pa('accent', lift('M52 -212C30 -220 6 -222 -14 -218L-10 -208C10 -208 30 -204 46 -198Z'))),
+      lw(lift('M4 -214Q0 -198 -10 -186'), 0.6),
+      lw(lift('M28 -212Q24 -190 16 -172'), 0.6),
     ),
     body(
       [
-        [70, -186, 24],
-        [54, -150, 28],
+        [76, -208, 24],
+        [62, -162, 28],
         [28, -118, 30],
         [-4, -108, 24],
       ],
-      'M64 -154C58 -118 34 -94 6 -88C14 -110 32 -130 40 -158Z',
-      'M10 -88C6 -64 -10 -50 -32 -42C-16 -60 -14 -76 -16 -92Z',
+      'M66 -164C60 -122 34 -94 6 -88C14 -112 34 -136 42 -168Z',
+      { a: [-38, -112], b: [56, -98], len: 128, angle: 146, hem: -56 },
     ),
-    px('paws', 'armN', 4, wisp, ...paw(60, -140, 104, -124, 20), ...paw(52, -126, 92, -100, 20)),
-    px('head', 'head', 5, wisp, ...head(80, -200, 34)),
-    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [72, -226], [44, -258], 24, -6)),
+    px('paws', 'armN', 4, wisp, ...paw(64, -154, 108, -140, 20), ...paw(56, -138, 98, -114, 20)),
+    px('head', 'head', 5, wisp, ...head(86, -222, 34)),
+    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [78, -248], [50, -280], 24, -6)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'wide',
     at: [
-      [74, -208],
-      [98, -210],
+      [80, -230],
+      [104, -232],
     ],
     size: 24,
     iris: 'accent',
-  },
-  head: [80, -200],
-  mouth: [110, -182],
+  }),
+  head: [86, -222],
+  mouth: [116, -204],
   center: [-10, -150],
   motion: motion('hover', 'swoop', 0.35, 0.05),
   anatomy: ['floating', 'noLegs'],
   hook: 'a ghost marten whose pennant tail ends in a swallow fork with sky-blue streamers, and whose mane lifts into a swept cloth crest',
   batch: 'pilot-b',
-  k: 0.84,
+  k: 0.83,
   dx: 10,
   dy: -4,
 });

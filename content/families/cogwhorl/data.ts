@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cogwhorl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -755,9 +755,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cogwhorl:
-    'A calm nautilus of the delta mouth whose rose shell grows brass cog-teeth along its keel; it drifts in the flooded catacombs reading the tides, and the ring-marked whorls of its shell glow when it thinks.',
-  cogchamber:
-    'The shell outgrows the head and gains a full row of brass cog-teeth, with wavy ammonite suture lines across the whorl.',
+    'A giant wheel animalcule of the delta mouth: a glassy, vase-shaped body in a brass armour lorica, a corona of beating cilia that turns like brass cog-wheels on its head, and a violet jaw-organ that glows through its glassy head like a thinking engine; it anchors on a telescoping two-toed foot in the flooded catacombs and reads the tides.',
+  cogchamber: 'The corona splits into twin cog-wheels.',
   cogsage:
-    'A symmetric plum halo ring set with six pale beads stands behind the shell. Catacomb keepers say a Cogsage can tell the next flood tide by the turning of its halo.',
+    'Stately and upright, anchored on a long five-segment telescoped foot with wide-set toes. Catacomb keepers say a Cogsage turns its wheels a little faster before every flood tide, and they set their bells by it.',
 };

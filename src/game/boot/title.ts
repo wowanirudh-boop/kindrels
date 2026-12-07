@@ -28,6 +28,7 @@ import { startExpedition } from '../../engine/world/travel';
 import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
 import { getViewport } from '../../platform/viewport';
+import { gameAudio } from '../audio';
 import type { RegionTestInfo } from '../campaign/testStart';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { startPlay } from '../slice/play';
@@ -53,6 +54,7 @@ export function mountTitle(
     style: { position: 'fixed', inset: '0', 'z-index': '4', 'pointer-events': 'none' },
   });
   document.body.append(root);
+  gameAudio().title();
   const kit = createKit(root, getInput(), getViewport());
   const { storage, persistent } = openStorage();
   const system = createSliceSaveSystem(storage);

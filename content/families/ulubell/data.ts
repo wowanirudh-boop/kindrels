@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/ulubell/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -759,9 +759,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ulubell:
-    'A sky jelly that drifts through the shattered island ruins: a frosted lavender bell with ringed eyes and glowing ring organs inside, ruffled oral arms and tentacles that taper into ghostly wisps.',
+    "A sky jelly that drifts through the shattered island ruins: a frosted lavender bell with ringed eye spots on its rim and glowing ring organs inside, ruffled oral arms and tentacles that taper into ghostly wisps; grown, it becomes a lion's-mane jelly with a curtain of hair-fine tentacles.",
   ulushroud:
-    'Leans forward into a drift; the bell grows tall and its rim lobes lengthen into a hanging shroud veil; the tentacles stream far behind in long wisps. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
+    "Grows into a lion's-mane jelly: the bell flattens into a wide saucer with deep rim lobes, and a dense curtain of hair-fine tentacles in locks streams down and back as it drifts, each lock curling into a wisp. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.",
   ulucairn:
     'Turns upside down and settles on the soil: the bell flattens into a wide pad on the ground with its rim lobes pressed out like gripping feet. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
 };

@@ -4,6 +4,8 @@ import {
   el,
   feathers,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   ln,
   lw,
@@ -14,6 +16,7 @@ import {
   px,
   sub,
   tube,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'eeriefoal';
@@ -53,8 +56,8 @@ const wisp = (
 };
 
 /** A seahorse tail: the tube curl, ring seams on it, and wisps fraying from the curl. */
-function tail(pts: T, rings: number[], wisps: [XY, XY, number, number][]): Prim[] {
-  const out: Prim[] = [...wisps.flatMap(([a, b, w, bend]) => wisp(a, b, w, bend)), pa('base', tube(pts))];
+function tail(pts: T, rings: number[], trail: Prim[]): Prim[] {
+  const out: Prim[] = [...trail, pa('base', tube(pts))];
   for (const i of rings) {
     const [x, y, r] = pts[i] as [number, number, number];
     const [ax, ay] = pts[i - 1] as [number, number, number];
@@ -125,9 +128,8 @@ const eeriefoal = form({
         ],
         [1, 2, 3],
         [
-          [[-30, -44], [-96, -56], 16, -8],
-          [[-28, -30], [-98, -24], 15, 4],
-          [[-20, -20], [-70, -4], 13, 6],
+          wispTrail('base', [-30, -110], [4, -46], 90, { angle: 136, lobes: 3, curl: 0.8 }),
+          hemBand('extra', -130, -10, -22, 40, { n: 3, h: 7 }),
         ],
       ),
     ),
@@ -153,7 +155,7 @@ const eeriefoal = form({
       ...finEar([10, -200], [-2, -244], 20, 4),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'gentle',
     at: [
       [16, -178],
@@ -161,7 +163,7 @@ const eeriefoal = form({
     ],
     size: 34,
     iris: 'accent',
-  },
+  }),
   head: [12, -170],
   mouth: [104, -146],
   center: [0, -120],
@@ -204,9 +206,8 @@ const eeriesteed = form({
         ],
         [1, 2, 3],
         [
-          [[-16, -34], [-96, -48], 16, -10],
-          [[-18, -22], [-100, -14], 14, 4],
-          [[-10, -14], [-60, -10], 12, 6],
+          wispTrail('base', [-6, -112], [10, -46], 120, { angle: 168, lobes: 3, curl: 0.9 }),
+          hemBand('extra', -130, -50, -40, 40, { n: 2, h: 7 }),
         ],
       ),
     ),
@@ -253,7 +254,7 @@ const eeriesteed = form({
       ...finEar([50, -222], [50, -256], 18, 6),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'keen',
     at: [
       [56, -208],
@@ -261,7 +262,7 @@ const eeriesteed = form({
     ],
     size: 24,
     iris: 'accent',
-  },
+  }),
   head: [52, -202],
   mouth: [124, -170],
   center: [8, -120],

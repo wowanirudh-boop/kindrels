@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/dartmite/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,8 +743,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dartmite:
-    'A high-altitude jumping spider whose carapace and leg joints grow burnished, riveted metal plates; it stalks the terrace walls and pounces.',
-  dartlunge: 'A longer body tilted forward in a spring-loaded crouch, hind legs folded high.',
+    'A high-altitude jumping spider: a big boxy head with a flat face and two huge forward eyes, short thick fuzzy legs and a compact abdomen; its cuticle sets into burnished, riveted steel plates. It stalks the terrace walls and pounces.',
+  dartlunge:
+    'A spring-loaded crouch: the head tilted down and forward, the abdomen raised, hind legs folded with the knees high above the back.',
   dartchrome:
-    'A big armoured jumper rearing up with its first legs raised as chrome-plated, clawed forelimbs. Terrace farmers leave a Dartmite in the tea rows: it jumps on every pest and never on the leaves.',
+    'A big armoured jumper rearing up, head tilted back, its first legs raised high as chrome-plated, ringed and clawed forelimbs (the jumping-spider display). Terrace farmers leave a Dartmite in the tea rows: it jumps on every pest and never on the leaves.',
 };

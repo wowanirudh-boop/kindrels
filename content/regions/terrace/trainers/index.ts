@@ -94,7 +94,7 @@ export const TERRACE_ROSTER_FAMILY_IDS: readonly FamilyId[] = (
     'illumite',
     'tinsbill',
     'fieldbore',
-    'cowlspin',
+    'cowlwhip',
     'ebbpinch',
     'fenstilt',
     'folihop',

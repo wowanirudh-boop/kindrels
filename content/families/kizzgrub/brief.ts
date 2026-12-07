@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('kizzgrub'),
-  version: 2,
+  version: 3,
   concept:
     'A heath-moor emperor-moth caterpillar whose bristle warts build static as it crawls through the heather; grown huge, it rears up like a sphinx and lightning arcs between its tufts.',
   inspiration: [
@@ -16,20 +16,26 @@ export const brief: FamilyBrief = {
   plan: 'myriapod',
   motion: 'slither idle at stage 1, a rearing sway at stage 2; strike attack',
   typeLogic:
-    'Grass: a leaf-green heather-eating caterpillar with gripping prolegs. Electric: its bristle warts are electric-yellow spark tufts, and lightning zigzags jump between them once it rears.',
-  palette: { base: '#9CCB34', second: '#353B47', accent: '#FFD23C', extra: '#5E7A22' },
+    'Grass: a leaf-green heather-eating caterpillar with gripping prolegs. Electric: the bristle tufts on its warts build static and crackle electric yellow, flaring larger once it rears.',
+  palette: {
+    base: '#58B83E',
+    second: '#25282E',
+    accent: '#FFDC3C',
+    extra: '#E86A9C',
+  },
   typeCueSlot: 'accent',
   shapeCues: {
     grass: 'a leaf-green segmented caterpillar body with stubby gripping prolegs',
-    electric: 'electric-yellow spark-star bristle tufts on every ring, and yellow zigzag bolts between them',
+    electric:
+      'electric-yellow bristle tufts crackling from the wart on every ring, flaring larger when it rears',
   },
-  hook: 'a leaf-green caterpillar ringed in near-black, each ring crowned with an electric-yellow spark tuft',
+  hook: 'a leaf-green caterpillar ringed in near-black, each ring crowned with a pink wart whose bristles crackle electric yellow',
   anchors: [
-    'round green head with an olive mouth',
-    'near-black segment rings',
-    'stubby green prolegs and olive true legs',
+    'a green caterpillar head capsule with a head seam, short antenna stubs, a dark mouth and mandibles',
+    'near-black segment rings, each with a pink bristle wart',
+    'stubby dark-soled green prolegs and near-black true legs',
   ],
-  eyes: 'round on Kizzgrub, keen on Kizzbristle; dark iris; high on the round head',
+  eyes: 'small bead eyes on Kizzgrub, keen on Kizzbristle; dark iris; on the side of the head capsule',
   stages: [
     {
       formId: formId('kizzgrub'),
@@ -50,12 +56,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'electric'],
       change:
-        'rears its front half upright like a sphinx on gripping prolegs, true legs held up in front; bigger spark tufts and lightning bolts arcing between them',
+        'rears its front half upright like a sphinx on gripping prolegs, head tucked down and true legs held up in front; every wart flares a bigger sparking bristle tuft',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: myriapod-plan millipedes (Thrumbit, Voltmite) carry many legs and plates; this is a soft caterpillar with few prolegs, round warts and an upright rearing final.',
+    'Roster: myriapod-plan millipedes (Thrumbit, Voltmite) carry many legs and plates; Zoltpillar is a gold hair teardrop; Sumpcrawl is an acid-green centipede. This is the only leaf-green soft caterpillar, black-ringed with pink warts, and an upright rearing final.',
     'Archetypes avoided: a green caterpillar with a red antenna fork; a mushroom with a face (the former concept); a bee.',
   ],
   nameNotes: 'Kizz (the fizz of static) + grub, bristle. Shared root: Kizz-.',

@@ -5,7 +5,7 @@
  * the dialogue box itself is the UI kit's, checked at every viewport elsewhere.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames } from '../helpers';
+import { frames, talkUntil } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -23,16 +23,6 @@ async function open(page: Page, query: string): Promise<string[]> {
 
 const story = (page: Page) => page.evaluate(() => window.__kindrelsStory?.state());
 const play = (page: Page) => page.evaluate(() => window.__kindrelsPlay?.state());
-
-/** Advances dialogue with Enter (a choice takes its first option) until `done` holds. */
-async function talkUntil(page: Page, done: () => Promise<boolean>): Promise<void> {
-  for (let i = 0; i < 300; i++) {
-    if ((await done()) && !(await play(page))?.busy) return;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(100);
-  }
-  throw new Error('the dialogue did not end');
-}
 
 test('the Terrace arrival plays in Stepvale with its rival slot', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'desktop only');

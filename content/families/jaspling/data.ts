@@ -758,9 +758,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jaspling:
-    'A canyon drake whose hide is layered in teal and jasper-red strata like a cut canyon wall; it flares a frilled-lizard neck frill to warn, and grows great banded membrane wings. On the Starwell night battlefields it turns near-black, with crescent horns and a hooked tail.',
+    'A canyon drake whose hide is layered in teal and jasper-red strata like a cut canyon wall; it flares a frilled-lizard neck frill to warn, and grows great banded membrane wings. On the Starwell night battlefields its jasper bands darken to dusk, with crescent horns and a hooked tail.',
   jaspermaw:
     'A long raised neck with the frill flared wide, great banded membrane wings spread high, a heavy jaw. Canyon guides read the cliff strata and the Jaspermaw frill the same way: red means turn back.',
   jaspernight:
-    'Near-black hide with dark jasper bands. Canyon guides read the cliff strata and the Jaspermaw frill the same way: red means turn back.',
+    'The teal hide stays, with darker jasper bands and a dusk-gold horn colour. Canyon guides read the cliff strata and the Jaspermaw frill the same way: red means turn back.',
 };

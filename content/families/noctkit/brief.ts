@@ -3,13 +3,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('noctkit'),
-  version: 1,
+  version: 2,
   concept:
-    'A black jungle cat whose rosettes glow electric yellow in the dark; the cub grows into a sleek night jaguar with crackling rosette rings, a static-charged ruff along the nape and a long ringed tail.',
+    'A night monkey of the ruined canopy whose shaggy charcoal coat builds static as it climbs; it raises one long finger and a spark jumps from the tip, and grown, it lunges along the branches flinging lightning from its fingers.',
   inspiration: [
-    'black jaguars, whose rosettes still show faintly through the dark coat',
-    'bioluminescent fungus rings on the rainforest floor at night',
-    'static electricity raising fur',
+    'night monkeys, the only nocturnal monkeys: huge round amber eyes under pale brow patches split by a dark stripe, a grizzled shaggy coat and a long furred tail',
+    'static electricity: fur rubbed the wrong way that stands on end and snaps a spark from a fingertip',
+    'heat lightning flickering over the canopy on still nights',
   ],
   catalog: { kind: 'shared', home: 'canopy', tier: 2, regions: ['canopy', 'first-wilds'] },
   habitats: [
@@ -17,22 +17,24 @@ export const brief: FamilyBrief = {
     'Canopy Ruins vine-choked aqueduct',
     'First Wilds night forest',
   ],
-  plan: 'quadruped',
-  motion: 'breathe idle with a slow tail curl; pounce attack',
+  plan: 'climber',
+  motion: 'sway idle with the finger raised; pounce attack (a lunge with the arm flung out)',
   typeLogic:
-    'Electric/Dark: a near-black indigo coat (dark cue: near-black, crescent ears and claws) lit by glowing yellow rosette rings (electric cue: yellow, sharp spark tips on the nape ruff).',
-  palette: { base: '#2E2F4C', second: '#5E5F8C', accent: '#FFD83A', extra: '#7FE8FF' },
+    'Electric/Dark: a nocturnal monkey (dark cue: charcoal night shag, dark face stripe, huge night eyes) that charges its coat with static and snaps electric-cyan sparks and arcs from its fingertips (electric cue: cyan four-point sparks and jagged arcs).',
+  palette: { base: '#4A3F3A', second: '#D8D0C2', accent: '#7FE8FF', extra: '#E9C27E' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'glowing ring rosettes and sharp spark-tipped fur on the nape; never a zigzag tail',
+    electric:
+      'four-point cyan sparks at the fingertip and on the tips of the raised guard hairs, and jagged arcs from the fingers; never a zigzag tail',
+    dark: 'charcoal-brown night shag, a dark stripe between pale brow patches, huge round night eyes',
   },
-  hook: 'glowing electric-yellow rosettes on the dark coat',
+  hook: 'one long finger raised with an electric-cyan spark at its tip; grown, lightning arcs from its outflung hand',
   anchors: [
-    'near-black indigo coat with a dusky muzzle, chest and inner ears',
-    'glowing yellow ring rosettes on body and tail',
-    'yellow eyes with slit pupils',
+    'charcoal-brown shaggy coat with grizzled pale guard-hair tips at the shoulders',
+    'an owl-like face: two pale brow patches over huge amber eyes, split by a dark stripe, and a pale muzzle',
+    'long thin fingers and a long furred tail with no rings or bands',
   ],
-  eyes: 'slit, two, electric-yellow iris; round and wide on the cub, narrower on the final',
+  eyes: 'wide, two, pale amber iris; very large and round on both stages (night sight), a slight lid on the grown form',
   stages: [
     {
       formId: formId('noctkit'),
@@ -41,8 +43,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric', 'dark'],
-      change: 'base: a big-headed cub with oversized paws, a few glowing rosettes and a curled-up tail',
-      anatomy: ['legs', 'tail', 'jaws'],
+      change:
+        'base: a small hunched night monkey sitting upright like an owl, one long finger raised with a spark at its tip and the tail curled down beside it',
+      anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
     {
       formId: formId('noctvolt'),
@@ -53,17 +56,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dark'],
       change:
-        'a long low prowling jaguar with rosette rings all along the flank and a long ringed tail; adds a static-charged ruff of spiky fur along the nape',
-      anatomy: ['legs', 'tail', 'jaws'],
+        'stretches long and low in a lunge along the branch, one arm flung far forward with lightning arcing from its fingers; adds a static-raised shag of cyan-tipped guard hairs along the back',
+      anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other cats and canines; the read is the black coat with glowing ring rosettes, not stripes or a mane.',
-    'Archetypes avoided: a small yellow electric rodent with red cheek circles and a zigzag tail; a blue-black electric lion with a star-tipped tail; a black cat with a golden ring on its brow.',
-    'No cheek circles, no forehead mark, and the tail curls smoothly (no zigzag).',
+    'Roster: the other night primates (the tapping-finger omen primate with huge bare ears, the galago, the tarsiers and lorises); this line is told apart by small hidden ears, the owl-like pale brow patches, the charcoal-brown shag and the electric sparks.',
+    'Archetypes avoided: a sleek black cat or fox with glowing yellow rings on its ears, legs and tail (no rings, rosettes or yellow markings here, and it is a shaggy monkey, not a cat); a small yellow electric rodent with red cheek circles and a zigzag tail; a blue-black electric lion with a star-tipped tail.',
+    'No cheek circles and no forehead mark; the tail is plain and smooth (no zigzag, no bands).',
   ],
   nameNotes:
-    'Nocturnal + kit; nocturnal + volt. Catalog slot sh-2-44; form slots sh-2-44-a (Noctkit), sh-2-44-b (Noctvolt).',
+    'Nocturnal + kit (a small young animal); nocturnal + volt. Catalog slot sh-2-44; form slots sh-2-44-a (Noctkit), sh-2-44-b (Noctvolt).',
   alternates: ['Nightkit', 'Nightvolt'],
-  lore: 'Ruin guides count rosettes in the dark: the more they see, the closer the Noctvolt is.',
+  lore: 'Ruin guides say that when the hair on your arms rises on a still night, a Noctvolt is watching from the branches overhead.',
 };

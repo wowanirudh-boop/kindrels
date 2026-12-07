@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a slim young drake with one kite sail per side and a single diamond tail vane',
+      change:
+        'base: a young drake crouched low on short legs, big-headed, one kite sail per side swept back over the tail, and a single diamond tail vane',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
     {
@@ -49,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'big and deep-chested with a long neck held high; a small second sail spreads at the hips, and the tail vane forks in two',
+        'reared up on its hind legs with the forelegs clawing the air; big and deep-chested with a long neck held high and both sails spread wide; a small second sail spreads at the hips, and the tail vane forks in two',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],

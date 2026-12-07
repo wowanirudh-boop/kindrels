@@ -43,7 +43,7 @@ export const FJORD_COUNCIL: readonly TrainerDef[] = [
     classId: 'tactician',
     aiProfile: 'disruptor',
     archetype: 'status then sweep',
-    members: [m('kirkskate'), m('limbopus'), m('kavespin'), m('cowlspin'), m('lurewisp'), m('newtflick')],
+    members: [m('kirkskate'), m('limbopus'), m('kavespin'), m('cowlwhip'), m('lurewisp'), m('newtflick')],
     intro: ['The sea caves taught my Kindrels to fight in the dark.', 'Let us dim the lights.'],
     defeat: ['You found your way through. Few do.'],
   }),

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nectwade/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nectwade:
-    'A blue tree frog that keeps a bromeliad tank on its back: a rosette of leaves cupping rainwater, droplets and, later, tadpoles.',
+    'A leaf-thin, flat pond toad that carries its brood sunk into honeycomb pockets in its back skin: a broad triangular head with tiny eyes on top, long probing fingers splayed at the tips, a patient sprawl, and pearl eggs set in the pockets.',
   nectopond:
-    'A heavy, low crouching frog whose whole back is the rosette. Canopy travellers drink from a sleeping Nectopond’s back; it does not mind, so long as they leave the tadpoles.',
+    'A broad, very flat toad sitting low on the pond bed with its fingers fanned. A Nectopond is a pond that walks: when the pockets on its back open, a dozen toadlets swim off at once, and the old toad settles back into the silt.',
 };

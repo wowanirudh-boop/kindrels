@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/brookskip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brookskip:
-    'A raft spider that skates on the still channels of the reed mazes, feeling for prey through the water film with its long fringed legs; grown, it drums a ring of ripples around itself to call fish and fry into reach.',
+    'A raft spider that stands on the still water of the reed channels, feeling for prey through the water film with its long splayed legs; grown, it spreads flat on a ring of ripples and drums the water with its raised forelegs to call fish and fry into reach.',
   brookweaver:
-    'A longer abdomen, smaller head and higher-arched legs. Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+    'A long low body; the six walking legs spread flat on a wide ring of ripples, and the front leg pair is raised and bent forward to drum the water (posture change). Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
 };

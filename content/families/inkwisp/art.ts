@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  el,
+  form,
+  hemBand,
+  hollowEyes,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  wispTrail,
+} from '../../art/plans/kit';
 
 const family = 'inkwisp';
 const batch = 'p04';
@@ -8,11 +23,11 @@ const palette = { base: '#8E86B8', second: '#E6E4F2', accent: '#2E2A4F', extra: 
 const r = Math.round;
 type XY = [number, number];
 
-/** A fin: a leaf with rays and a spirit-cyan edge. */
+/** A fin: a leaf with rays and a pale faded (ghost) edge. */
 function fin(a: XY, b: XY, w: number, bend: number, rays = 2) {
   const out = [lf('base', a[0], a[1], b[0], b[1], w, bend)];
   const tip: XY = [a[0] + (b[0] - a[0]) * 0.72, a[1] + (b[1] - a[1]) * 0.72];
-  out.push(sub(lf('extra', r(tip[0]), r(tip[1]), b[0], b[1], r(w * 0.55), bend * 0.5), 0.4));
+  out.push(sub(lf('second', r(tip[0]), r(tip[1]), b[0], b[1], r(w * 0.55), bend * 0.5), 0.4));
   for (let i = 0; i < rays; i++) {
     const s = rays === 1 ? 0 : (i / (rays - 1) - 0.5) * 0.22;
     const e: XY = [
@@ -78,6 +93,7 @@ const inkwisp = form({
       'tail1',
       2,
       { surface: 'gel', role: 'hook' },
+      wispTrail('base', [-24, -176], [-16, -96], 86, { angle: 166, lobes: 3, curl: 1 }),
       pa(
         'base',
         tube([
@@ -90,28 +106,7 @@ const inkwisp = form({
           [-76, -190, 5.5],
         ]),
       ),
-      pa(
-        'second',
-        tube([
-          [-28, -128, 16],
-          [-60, -128, 11],
-          [-90, -132, 8],
-          [-108, -120, 6],
-          [-100, -104, 5.5],
-          [-88, -112, 5.5],
-        ]),
-      ),
-      pa(
-        'base',
-        tube([
-          [-20, -108, 20],
-          [-52, -104, 14],
-          [-80, -98, 10],
-          [-100, -84, 7],
-          [-98, -66, 6],
-          [-84, -66, 5.5],
-        ]),
-      ),
+      hemBand('second', -140, -30, -108, 40, { n: 3, h: 7 }),
     ),
     px(
       'dorsal',
@@ -143,15 +138,18 @@ const inkwisp = form({
     px('head', 'head', 5, {}, ...carpHead(78, -134, 0.9, 26)),
     px('fin', 'armN', 6, {}, ...fin([28, -100], [58, -52], 30, 6, 2)),
   ],
-  eyes: {
-    style: 'glow',
-    at: [
-      [80, -146],
-      [100, -148],
-    ],
-    size: 22,
-    iris: 'extra',
-  },
+  eyes: hollowEyes(
+    {
+      style: 'glow',
+      at: [
+        [80, -146],
+        [100, -148],
+      ],
+      size: 22,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [78, -134],
   mouth: [116, -120],
   center: [10, -130],
@@ -189,16 +187,8 @@ const inkwraith = form({
           [-72, -168, 5.5],
         ]),
       ),
-      pa(
-        'second',
-        tube([
-          [-36, -100, 13],
-          [-72, -84, 9],
-          [-104, -84, 7],
-          [-118, -100, 6],
-          [-108, -112, 5.5],
-        ]),
-      ),
+      wispTrail('base', [-94, -146], [-60, -110], 66, { angle: 96, lobes: 3, curl: -0.7 }),
+      hemBand('second', -170, -40, -74, 60, { n: 3, h: 7 }),
     ),
     px(
       'dorsal',
@@ -238,15 +228,18 @@ const inkwraith = form({
     px('head', 'head', 6, {}, ...carpHead(100, -174, 0.84, 56)),
     px('fin', 'armN', 7, {}, ...fin([56, -140], [-34, -76], 34, 16, 2)),
   ],
-  eyes: {
-    style: 'glow',
-    at: [
-      [100, -186],
-      [120, -188],
-    ],
-    size: 22,
-    iris: 'extra',
-  },
+  eyes: hollowEyes(
+    {
+      style: 'glow',
+      at: [
+        [100, -186],
+        [120, -188],
+      ],
+      size: 22,
+      iris: 'second',
+    },
+    'second',
+  ),
   head: [100, -174],
   mouth: [132, -162],
   center: [10, -140],

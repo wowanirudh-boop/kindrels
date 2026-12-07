@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  glowRim,
   jointLeg,
   lf,
   lw,
@@ -13,6 +14,7 @@ import {
   pc,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -100,6 +102,8 @@ const legs = (sp: P[], from: number, to: number, near: boolean): Prim[] => {
 /** A raised head: a domed head plate, a collar, lilac mandibles and a short mouth palp. */
 const head = (x: number, y: number, r: number) => [
   el('base', x, y, r * 1.1, r * 0.92, -24),
+  // Light: a gold lit crown along the head plate.
+  glowRim('accent', x, y, r * 1.1, r * 0.92, Math.max(8, r * 0.26), 200, 315),
   sub(el('base', x - r * 0.7, y + r * 0.22, r * 0.42, r * 0.86, -24), 0.5),
   ...claws(
     'second',
@@ -116,6 +120,17 @@ const head = (x: number, y: number, r: number) => [
     `M${r1(x + r * 1.0)} ${r1(y + r * 0.2)}Q${r1(x + r * 0.62)} ${r1(y + r * 0.5)} ${r1(x + r * 0.2)} ${r1(y + r * 0.56)}`,
     0.7,
   ),
+];
+
+/**
+ * Light: a warm amber ray frill of skin fanned behind the head (`r` the head radius; the final
+ * stage's halo of palps takes its place), and a glowing lantern bulb on the tail tip.
+ */
+const frill = (x: number, y: number, r: number, len: number) =>
+  rayFrill('extra', [x - r * 0.2, y + r * 0.1], r * 0.8, r + len, 95, 250, 5);
+const lantern = (x: number, y: number, rx: number, ry: number, tilt: number): Prim[] => [
+  el('extra', x, y, rx, ry, tilt),
+  sub(el('accent', r1(x - rx * 0.08), r1(y - ry * 0.12), r1(rx * 0.66), r1(ry * 0.66), tilt), 0.4),
 ];
 
 /** A segmented antenna through `pts`, each joint a seam, ending in a small glowing tip. */
@@ -153,6 +168,8 @@ const illumite = form({
   surface: 'chitin',
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(sp1, 2, 6, false)),
+    px('frill', 'head', 2, { surface: 'gel' }, frill(74, -106, 30, 40)),
+    px('lantern', 'body', 2, { surface: 'gel' }, ...lantern(-118, -76, 17, 21, -20)),
     px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.32 } }, ...body(sp1)),
     px('pores', 'body', 4, { surface: 'gel', role: 'hook' }, ...pores(sp1, 2, 8)),
     pc('legs', 'legFN', 5, ...legs(sp1, 2, 6, true)),
@@ -235,8 +252,9 @@ const illumipede = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(sp2, 4, 6, false)),
     px('halo', 'crest', 2, { surface: 'gel', role: 'feature' }, ...halo(66, -162, 5, 70)),
+    px('lantern', 'body', 2, { surface: 'gel' }, ...lantern(-108, -110, 22, 27, 15)),
     px('body', 'body', 3, { ...shell, belly: { fill: 'second', depth: 0.32 } }, ...body(sp2)),
-    px('pores', 'body', 4, { surface: 'gel', role: 'hook' }, ...pores(sp2, 2, 10)),
+    px('pores', 'body', 4, { surface: 'gel', role: 'hook' }, ...pores(sp2, 3, 10)),
     pc(
       'legs',
       'legFN',

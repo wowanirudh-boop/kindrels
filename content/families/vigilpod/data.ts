@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/vigilpod/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -510,7 +510,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   vigilpod:
-    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows the dots join into a glowing constellation and its tail spine streams like a comet.',
+    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows it levers its front up on its tail spike to face the sky, the dots join into a glowing constellation and the spike tip glows like a comet.',
   vigilstar:
-    'Its tail spine streams a pale gold comet glow and the star dots on its dome join into a constellation. On the night before a great storm, every Vigilpod on the estuary turns its tail spine the same way.',
+    'Levers its front up off the sand on its planted tail spike to face the night sky, showing its walking legs. On the night before a great storm, every Vigilpod on the estuary turns its tail spine the same way.',
 };

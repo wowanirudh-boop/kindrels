@@ -51,7 +51,7 @@ Dig and gallery tables placing forms whose brief has no underground habitat.
 |---|---|---|
 | canopy/sinkhole-galleries (forest, underground) | micaflit | forest |
 | canopy/lava-tubes-gallery (hot, underground) | meltbead | hot |
-| canopy/lava-tubes-gallery (hot, underground) | oastchick | coast/forest/hot/plains |
+| canopy/lava-tubes-gallery (hot, underground) | oasthatch | coast/forest/hot/plains |
 | first-wilds/hollow-dig (arid, underground) | hailcub | arid/hot |
 | first-wilds/magma-dig (hot, underground) | hailcub | arid/hot |
 | first-wilds/magma-dig (hot, underground) | wardnub | arid/hot |
@@ -62,7 +62,7 @@ Dig and gallery tables placing forms whose brief has no underground habitat.
 | iron-capital/bunker-halls (plains, underground) | ulubell | plains |
 | iron-capital/bunker-dig (cold, underground) | tuskpup | cold/coast |
 | iron-capital/bunker-dig (cold, underground) | jamkit | cold/coast |
-| sky-shelf/core-upper-galleries (hot, underground) | oastchick | coast/forest/hot/plains |
+| sky-shelf/core-upper-galleries (hot, underground) | oasthatch | coast/forest/hot/plains |
 | sky-shelf/core-upper-dig (hot, underground) | hailcub | arid/hot |
 | sky-shelf/core-heart-dig (cold, underground) | loamsnout | cold/plains |
 | starwell/sun-tombs-galleries (arid, underground) | hauntmite | arid |
@@ -75,5 +75,5 @@ Dig and gallery tables placing forms whose brief has no underground habitat.
 | terrace/ice-caves-galleries (cold, underground) | tuskpup | cold/coast |
 | terrace/ice-caves-dig (cold, underground) | loamsnout | cold/plains |
 | terrace/ice-caves-dig (cold, underground) | tuskpup | cold/coast |
-| tidewater/steamvent-chamber (hot, underground) | oastchick | coast/forest/hot/plains |
+| tidewater/steamvent-chamber (hot, underground) | oasthatch | coast/forest/hot/plains |
 | tidewater/steamvent-dig (hot, underground) | hailcub | arid/hot |

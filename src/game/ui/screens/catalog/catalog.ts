@@ -21,6 +21,7 @@ import type { ScreenCtx, ScreenFactory, ScreenView } from '../host';
 import { worldData } from '../map/regions';
 import { st } from '../strings';
 import { facts, subhead } from '../widgets';
+import { hideCoveredCanvases } from './cover';
 import {
   type CatalogFilter,
   type CatalogSource,
@@ -278,12 +279,31 @@ export function catalogScreen(deps: CatalogDeps = {}): ScreenFactory {
     s.filter ??= { ...NO_FILTER };
     const src = s.source;
     const list = filterForms(src, s.filter, s.all);
-    if (s.detail) {
-      const at = list.findIndex((f) => f.id === s.detail);
-      const form = src.db.forms.get(s.detail);
-      if (form) return detailView(ctx, src, form, list, at);
-    }
-    return listView(ctx, src, list);
+    const at = s.detail ? list.findIndex((f) => f.id === s.detail) : -1;
+    const form = s.detail ? src.db.forms.get(s.detail) : undefined;
+    return coveringGame(form ? detailView(ctx, src, form, list, at) : listView(ctx, src, list));
+  };
+}
+
+/**
+ * The screen hides the game canvas it covers while it is up (see `cover.ts`). The host mounts
+ * the view right after the factory returns, so the check runs in a microtask, once it is in place.
+ */
+function coveringGame(view: ScreenView): ScreenView {
+  let show: (() => void) | null = null;
+  let live = true;
+  queueMicrotask(() => {
+    if (live && view.el.isConnected) show = hideCoveredCanvases(view.el);
+  });
+  const dispose = view.dispose;
+  return {
+    ...view,
+    dispose: () => {
+      live = false;
+      show?.();
+      show = null;
+      dispose?.();
+    },
   };
 }
 

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/mittenfold/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -526,7 +526,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   mittenfold:
-    'A snow-white tent-making bat of the frosty summit canopy: it roosts upside down wrapped in its pale wings like a pair of mittens, and flies out on wide frosted wings led by a glowing gold nose-leaf.',
+    'A slim, frost-grey tent-making bat of the frosty summit canopy: it roosts upside down wrapped in its ice-blue wings like a pair of mittens, and flies out on wide ice-blue wings led by a tall, narrow, glowing gold nose-leaf shaped like a lance.',
   mittenglow:
-    'Turns upright and takes flight: the wings unfold into a wide frosted span with four finger bones and icicles at the finger tips, the legs hang below, and the nose-leaf grows into a tall glowing lancet between taller gold-rimmed ears. Summit walkers follow the Mittenglow lights through the fog; they always fly where the path is safe.',
+    'Turns upright and takes flight: the wings unfold into a wide ice-blue span with four finger bones and icicles at the finger tips, the legs hang below, and the glowing gold lance rises tall between the ears. Summit walkers follow the Mittenglow lights through the fog; they always fly where the path is safe.',
 };

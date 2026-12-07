@@ -16,6 +16,7 @@ import {
   po,
   provenance,
   px,
+  spadeClaws,
   sub,
   tube,
   tuft,
@@ -760,6 +761,7 @@ const hexvolt = form({
         ],
         7,
       ),
+      ...spadeClaws('base', [64, -10], 30, { n: 3, angle: -4, spread: 30 }),
     ),
     px(
       'body',
@@ -767,6 +769,14 @@ const hexvolt = form({
       2,
       { marking: ember('accent', 3, 19, [0.1, 0.0, 0.7, 0.45]) },
       pa('base', 'M-122 -46C-120 -84 -60 -108 10 -110L40 -106L40 -48C-20 -36 -90 -28 -122 -46Z'),
+      // Terra: a soil crust caked on the underside, its top edge broken into clods.
+      sub(
+        pa(
+          'second',
+          'M40 -48C-20 -36 -90 -28 -118 -44L-104 -60L-88 -50L-70 -66L-54 -52L-36 -68L-20 -54L-2 -70L14 -56L30 -70L40 -62Z',
+        ),
+        0.45,
+      ),
       sub(
         zig(
           'accent',
@@ -852,6 +862,7 @@ const hexvolt = form({
         7,
         'second',
       ),
+      ...spadeClaws('base', [84, -10], 30, { n: 3, angle: -4, spread: 30 }),
     ),
   ],
   eyes: {

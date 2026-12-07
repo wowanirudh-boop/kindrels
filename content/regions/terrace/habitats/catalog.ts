@@ -159,7 +159,7 @@ export const TERRACE_CATALOG: RegionCatalog = {
     'tinselstilt',
     'fieldbore',
     'fieldtusk',
-    'cowlspin',
+    'cowlwhip',
     'cowlfang',
     'ebbpinch',
     'ebbcleaver',

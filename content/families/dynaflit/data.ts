@@ -780,7 +780,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dynaflit:
     'A high-altitude storm moth: a furry body, feathery antennae that work as lightning rods with spark tips, and yellow wings banded with zigzag storm fronts; it grows eyespots, then broad swallow-tailed wings.',
-  dynamoth: 'Broad pointed forewings and rounded hindwings.',
+  dynamoth: 'A sleek hawkmoth that glides with long pointed forewings swept back along its body.',
   dynastorm:
-    'Wide wings whose hindwings sweep into long swallow tails, crackling with sparks. Herders on the high pass watch the Dynastorms: when they all fly uphill, lightning follows within the hour.',
+    'Rears upright and throws its wings wide open in an X. Herders on the high pass watch the Dynastorms: when they all fly uphill, lightning follows within the hour.',
 };

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/dukehop/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,8 +743,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dukehop:
-    'A boxing mountain hare with woolly red-brown fur that crackles with static and big charcoal fist-paws; it spars on the terrace walls.',
-  dukejab: 'Rises onto its hind legs in a boxing stance, one fist jabbing forward.',
+    'A boxing brown hare of the terrace walls: warm grey-brown agouti fur with a pale belly and black ear tips, long narrow ears laid back, and big furred fist-paws that crackle with blue-white static. It fights from a heavy, wide, low crouch on long hind feet planted flat, and grows from a crouching leveret into a stocky heavyweight with hunched shoulders.',
+  dukejab:
+    'Rises into a heavy, wide, low boxing crouch: long feet planted flat and far apart, knees bent, head tucked behind a high guard of both fists, ears still laid back.',
   dukevolt:
-    'A burly hare-boxer with heavy shoulders. Herders say two Dukejabs boxing in the frost can light the dry grass with their sparks.',
+    'A stocky heavyweight: massive hunched shoulders over a low head, thick legs planted wide on long flat feet, leaning in behind huge fist-paws that throw bigger blue-white bolts. Herders say two Dukejabs boxing in the frost can light the dry grass with their sparks, and that a Dukevolt never takes a step back.',
 };

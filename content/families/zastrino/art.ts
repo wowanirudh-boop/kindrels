@@ -2,8 +2,8 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zastrino';
-/** Slate wool, pale frost-rimed fringe and snout, glacier-ice horns, dark slate hide and feet. */
-const palette = { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' };
+/** Russet-ginger wool, pale frost tips on the fringe, glacier-ice horns, dark umber hide, snout and feet. */
+const palette = { base: '#A45F33', second: '#EFE6DA', accent: '#9FE8F6', extra: '#4A3024' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 
@@ -22,13 +22,16 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
     footLen: t * 2,
   });
 
-/** A frost-rimed wool fringe hanging from a line (x, y) points: each lock a soft tuft. */
-const fringe = (pts: [number, number, number][], fill: 'base' | 'second' = 'base') =>
-  pts.map(([x, y, l]) => sub(tuft(fill, [x, y - 8], [x - 8, y + l], 3, l * 0.8), 0.45));
+/** A thick russet wool fringe hanging from a line of (x, y, length) points, each lock tipped with frost. */
+const fringe = (pts: [number, number, number][]) =>
+  pts.flatMap(([x, y, l]) => [
+    sub(tuft('base', [x, y - 8], [x - 8, y + l], 3, l * 0.85), 0.45),
+    sub(tuft('second', [x - 6, y + l * 0.62], [x - 9, y + l * 0.95], 3, l * 0.42), 0.35),
+  ]);
 
-/** Shaggy locks laid along the back, each swept towards the tail (x, y, length). */
+/** Soft russet locks lying flat over the hump, swept back towards the tail (x, y, length). */
 const shag = (pts: [number, number, number][]) =>
-  pts.map(([x, y, l]) => sub(tuft('second', [x, y + 10], [x - l * 0.9, y - l * 0.4], 3, l * 0.75), 0.45));
+  pts.map(([x, y, l]) => sub(tuft('base', [x, y + 12], [x - l, y - l * 0.32], 4, l * 0.7), 0.4));
 
 const zastrino = form({
   id: 'zastrino',
@@ -63,9 +66,10 @@ const zastrino = form({
         'base',
         'M-102 -96C-104 -130 -80 -150 -44 -154C-12 -158 14 -182 44 -180C70 -178 86 -152 90 -120L86 -66C60 -52 20 -50 -20 -52C-56 -52 -84 -56 -96 -66C-102 -74 -102 -86 -102 -96Z',
       ),
-      lw('M-50 -140Q-40 -110 -46 -80', 0.6),
-      lw('M10 -160Q22 -128 16 -96', 0.6),
-      lw('M-84 -120Q-74 -100 -78 -78', 0.5),
+      lw('M-60 -136q8 6 4 14q-6 8 2 16', 0.6),
+      lw('M0 -150q8 6 4 14q-6 8 2 16q6 8 0 16', 0.6),
+      lw('M-86 -116q6 6 2 12q-4 8 2 14', 0.5),
+      lw('M40 -150q8 6 4 14q-6 8 2 16', 0.5),
     ),
     px(
       'wool',
@@ -82,8 +86,8 @@ const zastrino = form({
       ...shag([
         [-30, -150, 34],
         [2, -162, 38],
-        [38, -176, 40],
-        [72, -160, 30],
+        [38, -178, 44],
+        [70, -166, 34],
       ]),
     ),
     px(
@@ -103,13 +107,10 @@ const zastrino = form({
         'base',
         'M60 -150C82 -150 104 -126 122 -104C134 -90 150 -82 156 -70C160 -58 152 -44 138 -42C118 -40 100 -46 86 -54C70 -64 58 -84 56 -110Z',
       ),
-      ...fringe(
-        [
-          [76, -66, 32],
-          [98, -52, 24],
-        ],
-        'base',
-      ),
+      ...fringe([
+        [76, -66, 32],
+        [98, -52, 24],
+      ]),
       sub(
         pa('extra', 'M140 -78C150 -78 158 -70 158 -60C158 -50 152 -44 142 -44C146 -54 146 -68 140 -78Z'),
         0.5,
@@ -153,6 +154,6 @@ const zastrino = form({
 });
 
 export default {
-  provenance: provenance('content/families/zastrino/brief.ts', 'p16', 2),
+  provenance: provenance('content/families/zastrino/brief.ts', 'p16', 3),
   arts: [zastrino],
 } satisfies FormArtModule;

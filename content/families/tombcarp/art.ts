@@ -1,5 +1,21 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, shingles, sub } from '../../art/plans/kit';
+import {
+  el,
+  form,
+  hemBand,
+  hollowEyes,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  shingles,
+  sub,
+  wispTrail,
+} from '../../art/plans/kit';
 
 type XY = [number, number];
 const r = Math.round;
@@ -100,11 +116,14 @@ const tombcarp = form({
       'body',
       3,
       { surface: 'glossy', belly: { fill: 'second', depth: 0.3 } },
+      // Ghost cue: the rear belly frays into broad trailing wisps, and the wisps fade to a pale hem.
+      wispTrail('base', [-96, -118], [4, -84], 118, { angle: 102, lobes: 3, curl: 0.8 }),
       pa(
         'base',
         'M110 -122C110 -158 74 -172 20 -170C-30 -168 -66 -142 -92 -122C-66 -102 -30 -76 20 -76C74 -76 110 -88 110 -122Z',
       ),
       ...shingles('base', -10, -126, 60, 38, 3, 4, 34),
+      hemBand('second', -190, 30, -46, 70, { n: 3, h: 8 }),
       lw('M70 -160Q56 -124 70 -88', 0.9),
       lw('M-86 -122L-60 -122', 0.6),
     ),
@@ -153,7 +172,7 @@ const tombcarp = form({
       ),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'glow',
     at: [
       [78, -136],
@@ -161,7 +180,7 @@ const tombcarp = form({
     ],
     size: 28,
     iris: 'accent',
-  },
+  }),
   head: [80, -128],
   mouth: [112, -112],
   center: [0, -122],

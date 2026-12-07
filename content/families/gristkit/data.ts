@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/gristkit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gristkit:
-    'A desert ground squirrel that shades itself under its own bushy tail held up like a parasol; the grizzled tail hairs crackle with static in the dry heat, and the adult stands tall with the tail fanned right over its head as a sparking canopy.',
+    'A sandy-cinnamon desert ground squirrel that shades itself under its own broad, flat, sparse-haired tail held up like a sunshade; dry static gathers at the hair tips as small sparks. The young forages low on all fours with the tail arched over its back; the adult stands bolt upright on watch with the tail fanned flat over its head.',
   gristshade:
-    'Stands tall on its hind legs with one paw raised. Herders say a Gristshade’s parasol hums before a dust storm, and that standing under it once will make your hair stand up all day.',
+    'Rises bolt upright on its hind legs as a sentinel, forepaws tucked at the chest. Herders say a Gristshade on watch makes your hair stand up from across the dune, and that its tail hums before a dust storm.',
 };

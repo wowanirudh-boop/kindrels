@@ -4,32 +4,32 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('limbopus'),
-  version: 1,
+  version: 2,
   concept:
-    'A pale ghost octopus that haunts a drowned church in the fjord; its suckers burn like candle flames and its mantle trails off into a wisp.',
+    'A glass octopus that haunts a drowned church in the fjord: its body is so clear it is nearly invisible, showing only two rod-like eyes and a faint amber gut, and it jets through the cold nave mantle-first with its slender arms streaming behind.',
   inspiration: [
-    'deep-sea dumbo and glass octopuses, pale and see-through',
-    'votive candles flickering in a flooded stone nave',
-    'will-o-the-wisp lights over cold water',
+    'glass octopus: a transparent deep-sea octopus whose rod-shaped eyes and spindle-shaped gut are the only things you can see',
+    'jet-propelled squid and octopus swimming mantle-first with the arms trailed in a bundle',
+    'cold light leaking through the stained glass of a flooded nave',
   ],
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },
   habitats: ['the drowned church under the fjord', 'cold, still harbour depths at night'],
   plan: 'tentacled',
-  motion: 'sway idle, drifting a little above the floor; strike attack with the candle arms',
+  motion: 'sway idle as it hangs mid-jet; strike attack whipping the trailing arms forward',
   typeLogic:
-    'Ghost: it floats with no feet, its mantle tapering into a curling wisp and its arms into thin trailing tips; the cold candle-flame suckers are its ghost-light.',
-  palette: { base: '#C4ECE3', second: '#2E5560', accent: '#FFB648', extra: '#9A92C8' },
+    'Ghost: a see-through, nearly invisible body that floats with no feet, outlined by a faint teal glow; only its inner organs give it away.',
+  palette: { base: '#D3F1EC', second: '#3F7E86', accent: '#62E3D3', extra: '#C99A55' },
   typeCueSlot: 'base',
   shapeCues: {
-    ghost: 'a mantle that tapers into a curling wisp, arm tips that thin into wisps, no feet',
+    ghost: 'a pale glassy see-through body with a teal glow rim, visible inner organs and no feet',
   },
-  hook: 'amber candle-flame suckers burning along the curled arms',
+  hook: 'a see-through glass body with its rod eyes and amber gut showing inside',
   anchors: [
-    'pale mint-white mantle with faint lavender mottles',
-    'deep teal far arms and webbing shadow',
-    'glowing amber oval eyes',
+    'clear glassy aqua mantle with a teal glow rim',
+    'two dark teal rod-like optic organs and an amber spindle gut inside',
+    'slender arms streamed back behind in a bundle',
   ],
-  eyes: 'oval, two, low on the mantle above the arms, with amber irises that glow like the suckers',
+  eyes: 'oval, two, small and teal-irised on top of dark rod-like optic organs at the arm base',
   stages: [
     {
       formId: formId('limbopus'),
@@ -39,16 +39,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'single form: a drifting octopus with its mantle swept back into a wisp, four near arms curling and a candle flame on each sucker row',
+        'single form: a clear glass octopus jetting diagonally mantle-first, rod eyes and gut visible, arms streaming behind',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other tentacled forms; Limbopus is the only pale, flame-lit one, and its mantle ends in a wisp.',
-    'Archetypes avoided: a sheet ghost with arms; a jellyfish with a crown; a cannon-mouthed octopus.',
-    'The flames sit on the suckers, never as held candles or a lantern object.',
+    'Roster: Hazepod (a lavender fog octopus with curling arm tips); Limbopus is clear and glassy, jets diagonally with straight streaming arms and shows its organs inside.',
+    'Archetypes avoided: a chandelier or lamp with flames on hanging arms; a sheet ghost with arms; a jellyfish with a crown.',
+    'No flames and no hanging arms: the arms always trail behind the jetting body.',
   ],
-  nameNotes: 'Limbo + -opus (octopus). Plain compound in the batch letter.',
-  alternates: ['Candlepus', 'Naveling'],
-  lore: 'Divers who see candlelight in the drowned nave say a Limbopus is keeping vigil for the bell that sank.',
+  nameNotes: 'Limbo + -opus (octopus): a creature caught between seen and unseen. Still fits.',
+  alternates: ['Glassopus', 'Naveling'],
+  lore: 'Divers in the drowned nave sometimes see two dark rods and a speck of amber cross the altar light, and nothing else: a Limbopus passing.',
 };

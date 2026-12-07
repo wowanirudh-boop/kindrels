@@ -8,9 +8,13 @@ import Phaser from 'phaser';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
-import { type CompiledArea, type Direction, seamShift } from '../../engine/world/format';
+import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
+import { worldAudio } from '../audio/hooks';
+import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
+import { playerLook } from './render/actors/resolve';
+import { ActorStage } from './render/actors/stage';
 import { AreaView, actorDepth } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
@@ -61,8 +65,11 @@ export class WorldScene extends Phaser.Scene {
   private input0!: InputService;
   private views = new Map<AreaId, AreaView>();
   private flagsNow: (() => FlagState) | undefined;
-  private player!: Phaser.GameObjects.Rectangle;
-  private nose!: Phaser.GameObjects.Rectangle;
+  private player!: ActorSprite;
+  /** Every NPC on screen (track C1). */
+  private actors!: ActorStage;
+  /** Distance walked in tiles, for the walk cycle; and when the player last moved. */
+  private stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
   private camCentre = { x: 0, y: 0 };
   private lastDir: Direction | null = null;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
@@ -85,7 +92,7 @@ export class WorldScene extends Phaser.Scene {
     // Presses and contexts go through a scope that is undone when the scene shuts down.
     const scope = createInputScope(this.input0, this.events);
     scope.pushContext('overworld');
-    scope.onPress('confirm', () => this.systems?.interact());
+    scope.onPress('confirm', () => this.confirm());
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
@@ -100,21 +107,28 @@ export class WorldScene extends Phaser.Scene {
       listeners: {
         stepStart: (e) => {
           this.steps.push(e);
+          worldAudio.step(e);
           if (this.steps.length > 4000) this.steps.splice(0, 1000);
         },
         stepEnd: (e) => this.systems?.onStepEnd(e),
         areaChange: (e) => {
           this.onAreaChange(e);
+          worldAudio.area(this.sim.area.meta, e.via);
           this.systems?.onAreaChange(e);
         },
-        blocked: (e) => this.systems?.onBlocked(e),
+        blocked: (e) => {
+          worldAudio.blocked(e);
+          this.systems?.onBlocked(e);
+        },
       },
     });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
+    worldAudio.area(this.sim.area.meta);
     this.areas.preloadNeighbours(data.start.areaId);
 
-    this.player = this.add.rectangle(0, 0, 22, 26, 0xf4efe6).setStrokeStyle(2, 0x10141c);
-    this.nose = this.add.rectangle(0, 0, 6, 6, 0xd04030);
+    this.player = new ActorSprite(this, playerLook(), PLAYER_MOTIONS);
+    this.actors = new ActorStage(this);
+    this.events.once('shutdown', () => this.actors.destroy());
 
     this.startWarmUp();
     this.applyZoom();
@@ -198,6 +212,11 @@ export class WorldScene extends Phaser.Scene {
     };
   }
 
+  /** The facing an NPC is drawn with (tests). */
+  npcFacing(id: string): string | undefined {
+    return this.actors.facingOf(id);
+  }
+
   update(_time: number, delta: number): void {
     if (this.warm) {
       this.stepWarmUp();
@@ -208,6 +227,8 @@ export class WorldScene extends Phaser.Scene {
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
     this.drawPlayer();
+    if (!this.systems?.busy()) this.actors.release(this.time.now);
+    this.actors.update(this.time.now);
     this.followPlayer();
   }
 
@@ -228,7 +249,6 @@ export class WorldScene extends Phaser.Scene {
       images.push(this.add.image(0, 0, key).setVisible(false).setAlpha(0.01));
     }
     this.player.setVisible(false);
-    this.nose.setVisible(false);
     this.warm = { images, frame: 0 };
     this.stepWarmUp();
   }
@@ -247,7 +267,6 @@ export class WorldScene extends Phaser.Scene {
     for (const im of w.images) im.destroy();
     this.warm = null;
     this.player.setVisible(true);
-    this.nose.setVisible(true);
     this.showArea(this.sim.area);
     this.snapCamera();
     this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);
@@ -314,6 +333,21 @@ export class WorldScene extends Phaser.Scene {
       }
       view.setOrigin(at.x, at.y);
     }
+    this.actors.sync(this.views);
+  }
+
+  /** Confirm: an NPC in front turns to face the player, then the systems handle the interaction. */
+  private confirm(): void {
+    if (!this.systems || this.systems.busy() || this.sim.moving) return void this.systems?.interact();
+    const { dx, dy } = DIR_DELTA[this.sim.facing];
+    this.actors.faceTowards(
+      this.sim.area.meta.id,
+      this.sim.x + dx,
+      this.sim.y + dy,
+      this.sim.facing,
+      this.time.now,
+    );
+    this.systems.interact();
   }
 
   private bounds(): Bounds {
@@ -334,10 +368,23 @@ export class WorldScene extends Phaser.Scene {
 
   private drawPlayer(): void {
     const c = this.playerCentre();
-    const z = this.sim.position().z;
-    this.player.setPosition(c.x, c.y - 3).setDepth(actorDepth(c.y + TILE_PX / 2, z));
-    const off = { up: [0, -10], down: [0, 6], left: [-8, -2], right: [8, -2] }[this.sim.facing];
-    this.nose.setPosition(c.x + (off[0] ?? 0), c.y - 3 + (off[1] ?? 0)).setDepth(this.player.depth + 1);
+    const p = this.sim.position();
+    const st = this.stride;
+    const moved = Math.abs(p.x - st.x) + Math.abs(p.y - st.y);
+    // A seam or warp jumps the position: not a step.
+    if (moved > 0 && moved < 1) {
+      st.dist += moved;
+      st.movedAt = this.time.now;
+    }
+    st.x = p.x;
+    st.y = p.y;
+    // Between two chained steps the sim may rest for a frame; keep walking through it.
+    const walking = this.sim.moving || this.time.now - st.movedAt < 60;
+    const footY = c.y + TILE_PX / 2;
+    const motion = !walking ? 'idle' : this.sim.mode === 'walk' ? 'walk' : 'run';
+    // Two frames per tile: one full stride over two tiles.
+    const frame = motion === 'idle' ? Math.floor(this.time.now / 900) % 2 : Math.floor(st.dist * 2 + 0.5);
+    this.player.show(this.sim.facing, motion, frame).place(c.x, footY - 3, actorDepth(footY, p.z));
   }
 
   private view(): { w: number; h: number } {

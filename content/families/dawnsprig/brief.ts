@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'water'],
       change:
-        'base: a young crane with a short neck, a two-leaf seedling crest and three seedling tail plumes',
+        'base: a downy crane chick crouched on short legs with its neck tucked, a two-leaf seedling crest and seedling tail plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'water'],
       change:
-        'tall on long legs with an S-curved neck; the crest becomes sweeping rice-ear plumes; adds wing panels of layered green feathers',
+        'tall on long legs with an S-curved neck, dancing on one leg with its wings thrown open and raised; the crest becomes sweeping rice-ear plumes and the primaries become layered green leaf feathers',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

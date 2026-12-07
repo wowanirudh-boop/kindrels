@@ -1003,10 +1003,9 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ignitad:
     'A hot-spring newt whose external gill frills burn like flame fronds; it sits as still as a meditator and reads minds through a pigment eye-spot on its brow.',
-  ignisage:
-    'A longer body on taller legs; the frills grow into three long flame fronds a side; adds a dorsal crest fin.',
+  ignisage: 'A longer body up on tall legs in mid stride, the paddle tail raised.',
   ignaugur:
-    'A big salamander with the head raised. Bathers at the high springs say an Ignaugur that closes its eyes is listening to your thoughts.',
+    'A big salamander that sits up on its haunches like a seer, hands raised. Bathers at the high springs say an Ignaugur that closes its eyes is listening to your thoughts.',
   ignilorn:
-    'The drowned glacier-lake form: a pale translucent body that hovers. Bathers at the high springs say an Ignaugur that closes its eyes is listening to your thoughts.',
+    'The drowned glacier-lake form: a pale translucent body that hovers, rising at a slant with the forelimbs hanging. Bathers at the high springs say an Ignaugur that closes its eyes is listening to your thoughts.',
 };

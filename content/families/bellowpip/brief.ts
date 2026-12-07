@@ -32,7 +32,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal'],
-      change: 'base: a round downy chick on big webbed feet, with a stubby bill and a small pouch',
+      change:
+        'base: a round downy chick squatting on big webbed feet, stubby bill and small pouch tipped up to beg, wing stubs flapping',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -44,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'a gangly juvenile on long legs with a long S-neck; its folded wings grow slate flight feathers',
+        'a gangly juvenile striding on long legs, its long neck thrust out level; its lifted wings grow slate flight feathers and the pouch starts to hang',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -55,7 +56,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['normal'],
-      change: 'a great pelican whose pouch billows into a huge round sack; a shaggy white nape crest',
+      change:
+        'a great pelican drawn up tall with its chest out and wings half spread; the pouch billows into a huge round sack; a shaggy white nape crest',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

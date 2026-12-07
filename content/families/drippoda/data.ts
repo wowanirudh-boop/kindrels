@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   drippoda:
     'An ice-cave centipede: violet back plates rimmed with frost, a venom-dripping pair of fangs, and an icicle spine on every segment that grows longer each stage.',
-  driprime: 'Seven plates in a wave, the head raised.',
+  driprime: 'Seven plates in a deep wave, the head raised.',
   drimelash:
-    'A long lash of a body rearing up in an S, longest spines. Ice-cave pilgrims listen for a dry tick on the ice: a Drimelash counts its legs before it strikes.',
+    'A long lash of a body rearing up in an S, its raised legs reaching forward, longest spines. Ice-cave pilgrims listen for a dry tick on the ice: a Drimelash counts its legs before it strikes.',
 };

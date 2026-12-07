@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/hoopcoil/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hoopcoil:
-    'A glossy plum desert millipede that coils into a hoop when threatened; it grows into a long armoured marcher with keeled segment plates, or, under the Starwell night sky, into a pale glowing hoop whose keels shine like a ring of stars.',
+    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
   hoopmarch:
-    'Uncoils into a long armoured marcher with keeled side plates on every segment, the tail ending in a single curl. Children in the dunes roll pebbles at a Hoopcoil to watch it curl; old folk say a Hoopflare rolling at night is a star that lost its sky.',
+    'Stretches into a long, heavy armoured marcher with broad flat keels on every ring, the front third raised high. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
   hoopflare:
-    'Pale segments; the body closes into a full upright hoop whose keels glow gold and end in star points. Children in the dunes roll pebbles at a Hoopcoil to watch it curl; old folk say a Hoopflare rolling at night is a star that lost its sky.',
+    'Night-blue rings whose keels glow pale gold in a lattice. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
 };

@@ -2,6 +2,7 @@
 import type { BattleResult, SideView, SlotRef, TurnCommand } from '../../../src/contracts/battle';
 import type { AreaId, FormId, HabitatId, ItemId, RegionId } from '../../../src/contracts/ids';
 import type { WildEncounter } from '../../../src/contracts/world';
+import { simulateBattle } from '../../../src/engine/battle/core';
 import { greedyAgent } from '../../../src/engine/battle/view';
 import { createRng } from '../../../src/engine/rng';
 import { BattleDriver } from '../../../src/game/battle/driver';
@@ -28,6 +29,20 @@ export function play(p: PreparedBattle, player: Player = () => null): BattleResu
     else step = driver.answerTurn(player(pr.view, pr.req.turn) ?? greedy.chooseTurn(pr.view, pr.req, rng));
   }
   throw new Error('battle did not end');
+}
+
+/**
+ * Runs a prepared battle to its end in one pass of the engine, the greedy agent playing the
+ * player's side. `play` goes through the battle driver, as the UI does, which replays the
+ * battle from the start for every decision: right for the UI, but its cost grows with the
+ * square of the turns, so a long high-level battle there takes seconds (3.4 s against 0.35 s for
+ * the global championship's first battle). Use this where no turn needs a scripted answer.
+ */
+export function simulate(p: PreparedBattle): BattleResult {
+  return simulateBattle(p.setup, [greedyAgent('player', p.data), p.foe()], p.data, {
+    createRng,
+    features: p.features,
+  }).result;
 }
 
 export const wild = (formId: string, level: number): WildEncounter => ({

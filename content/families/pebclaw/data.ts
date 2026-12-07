@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/pebclaw/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pebclaw:
-    'A tidewater stone crab whose shell grows like granite: it cracks oysters with one huge crusher claw, and the adult carries a crag of rock and barnacles on its back like a small reef.',
+    'A tidewater stone crab whose shell grows like granite: it cracks oysters with one huge crusher claw, and it sits low and wide on splayed legs; the adult is crusted with barnacles and it lifts the crusher high to threaten.',
   pebtor:
-    'The carapace grows a crag of stacked rock polygons crusted with barnacles, like a small reef. Oyster farmers count the cracked shells on the rocks each morning to tell how many Pebclaw live on the bed.',
+    'The carapace grows broader and a crown of barnacle cones crusts its rim. Oyster farmers count the cracked shells on the rocks each morning to tell how many Pebclaw live on the bed.',
 };

@@ -1,503 +1,432 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { ca, ci, el, form, lw, mk, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'riftspin';
-/** Charcoal teal, pale quartz, cyan glow. */
-const palette = { base: '#3E5560', second: '#D2E8EA', accent: '#3FE0F0', extra: '#2A3940' };
-type XY = [number, number];
+/** Slate blue-grey stone, white-blue quartz and silk, electric cyan bolas glow. */
+const palette = { base: '#66788F', second: '#E4EDF7', accent: '#3FE6F2' };
 const rd = (v: number) => Math.round(v * 10) / 10;
-const stone = { surface: 'stone' } as const;
 
-/** A jointed spider leg: tapering segments through the points, pale quartz bands at the joints. */
-function sleg(pts: XY[], r: number, fill: 'base' | 'extra' = 'base') {
-  const out = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const a = pts[i] as XY;
-    const b = pts[i + 1] as XY;
-    const seg = ca(
-      fill,
-      a[0],
-      a[1],
-      b[0],
-      b[1],
-      rd(Math.max(6.4, r * (1 - 0.14 * i))),
-      rd(Math.max(6.4, r * (0.86 - 0.14 * i))),
-    );
-    out.push(i === 0 ? seg : sub(seg, 0.45));
-  }
-  for (let i = 1; i + 1 < pts.length; i++) {
-    const k = pts[i] as XY;
-    out.push(sub(ci('second', k[0], k[1], rd(r * (1.02 - 0.12 * i))), 0.45));
-  }
-  return out;
-}
-
-/** A hexagonal quartz crystal from (x, y), `len` long and `w` wide, pointing at `ang` degrees. */
-function crystal(x: number, y: number, len: number, w: number, ang: number, core = false) {
+/** A hexagonal quartz point from (x, y), `len` long and `w` wide, pointing at `ang` degrees. */
+function crystal(x: number, y: number, len: number, w: number, ang: number): Prim[] {
   const a = (ang * Math.PI) / 180;
   const [c, s] = [Math.cos(a), Math.sin(a)];
   const F = (u: number, v: number): number[] => [rd(x + u * c - v * s), rd(y + u * s + v * c)];
   const h = w / 2;
-  const out = [
-    sub(po('second', ...F(0, -h), ...F(len * 0.72, -h), ...F(len, 0), ...F(len * 0.72, h), ...F(0, h)), 0.5),
-    lw(
-      `M${F(len * 0.72, -h).join(' ')}L${F(len * 0.84, 0).join(' ')}L${F(len * 0.72, h).join(' ')}M${F(len * 0.84, 0).join(' ')}L${F(len * 0.1, 0).join(' ')}`,
-      0.6,
-    ),
+  return [
+    sub(po('second', ...F(0, -h), ...F(len * 0.7, -h), ...F(len, 0), ...F(len * 0.7, h), ...F(0, h)), 0.5),
+    lw(`M${F(len * 0.7, -h).join(' ')}L${F(len * 0.82, 0).join(' ')}L${F(len * 0.1, 0).join(' ')}`, 0.55),
   ];
-  if (core)
-    out.splice(
-      1,
-      0,
-      mk(
-        po(
-          'accent',
-          ...F(len * 0.12, -h * 0.5),
-          ...F(len * 0.6, -h * 0.5),
-          ...F(len * 0.6, h * 0.2),
-          ...F(len * 0.12, h * 0.2),
-        ),
-      ),
-    );
-  return out;
 }
 
-/** The front body: carapace, a pale brow plate, two ocelli, fangs and palps. */
-const ceph = (x: number, y: number, rx: number, ry: number) => [
-  el('base', x, y, rx, ry, -6),
-  sub(el('second', x - rx * 0.25, y - ry * 0.55, rx * 0.5, ry * 0.32, -10), 0.45),
-  ...claws(
-    'base',
-    [
-      [x + rx * 0.72, y + ry * 0.45],
-      [x + rx * 0.5, y + ry * 0.62],
-    ],
-    ry * 0.62,
-    100,
-    -0.4,
-  ),
-  ca('base', x + rx * 0.7, y + ry * 0.1, x + rx * 1.12, y + ry * 0.5, 6.5, 6),
-];
+/** The bolas: a white-blue silk line from the leg tip down to a glowing cyan sticky ball. */
+function bolas(from: XY, to: XY, r: number): Prim[] {
+  return [
+    sub(ca('second', from[0], from[1], to[0], to[1], 5.2, 5.2), 0.4),
+    el('accent', to[0], to[1], r, r * 1.05, 0),
+    mk(ci('second', rd(to[0] - r * 0.3), rd(to[1] - r * 0.35), rd(Math.max(5.5, r * 0.32)))),
+  ];
+}
 
-/** The abdomen: a stone dome with a pale belly and a quartz chevron down the back. */
-const abdomen = (x: number, y: number, rx: number, ry: number, rot: number) => [
-  el('base', x, y, rx, ry, rot),
-  mk(
-    po(
-      'second',
-      rd(x + rx * 0.5),
-      rd(y - ry * 0.7),
-      rd(x - rx * 0.1),
-      rd(y - ry * 0.35),
-      rd(x - rx * 0.7),
-      rd(y - ry * 0.4),
-      rd(x - rx * 0.1),
-      rd(y - ry * 0.02),
-    ),
-  ),
-  lw(
-    `M${rd(x + rx * 0.85)} ${rd(y + ry * 0.1)}Q${rd(x)} ${rd(y + ry * 0.45)} ${rd(x - rx * 0.92)} ${rd(y + ry * 0.2)}`,
-    0.7,
-  ),
-];
-const shell = { ...stone, belly: { fill: 'second', depth: 0.22 } } as const;
+/** Knobby bumps along the abdomen rim (the bolas spider's warty back). */
+const knobs = (pts: [number, number, number][]): Prim[] =>
+  pts.map(([x, y, r]) => sub(ci('base', x, y, r), 0.5));
 
-/** A strand of cyan silk along the points. */
-const silk = (pts: [number, number, number][]) => sub(pa('accent', tube(pts)), 0.4);
+const leg = (pts: XY[], r: number, near = false) =>
+  aLeg('base', pts, r, near ? { band: 'second', claw: 'base' } : {});
 
+/* Riftspin: a small hunched, knobby spider crouched low, three quartz points on its abdomen. */
 const riftspin = form({
   id: 'riftspin',
   family,
   plan: 'arachnid',
-  surface: 'chitin',
   cls: 's',
+  surface: 'chitin',
   palette,
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...sleg(
+      ...leg(
         [
-          [34, -60],
-          [70, -104],
-          [96, -64],
-          [108, -8],
+          [42, -52],
+          [70, -98],
+          [98, -58],
+          [106, -12],
         ],
-        8,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [16, -60],
-          [34, -112],
-          [50, -60],
-          [56, -8],
+          [32, -50],
+          [48, -96],
+          [74, -54],
+          [82, -12],
         ],
-        8,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [-6, -60],
-          [-34, -110],
-          [-62, -60],
-          [-76, -8],
+          [10, -52],
+          [-24, -94],
+          [-60, -56],
+          [-72, -12],
         ],
-        8,
-        'extra',
+        6,
       ),
     ),
     px(
-      'body',
-      'body',
+      'abdomen',
+      'tail1',
       2,
-      { ...shell, role: 'hook' },
-      ...crystal(-76, -118, 48, 24, -114, true),
-      ...crystal(-52, -118, 38, 20, -72),
-      ...crystal(-96, -100, 32, 18, -150),
-      ...abdomen(-62, -78, 58, 50, -14),
+      { role: 'hook', surface: 'stone' },
+      ...crystal(-22, -126, 44, 18, -66),
+      ...crystal(-44, -132, 54, 20, -96),
+      ...crystal(-70, -118, 40, 16, -132),
+      el('base', -38, -86, 56, 48, -12),
+      ...knobs([
+        [-90, -78, 12],
+        [-84, -50, 10],
+        [-62, -126, 11],
+      ]),
+      lw('M-80 -70Q-40 -48 6 -70', 0.6),
     ),
     pc(
-      'legs',
-      'legBN',
+      'body',
+      'body',
       3,
-      ...sleg(
+      ...carapace('base', 26, -56, 27, 20),
+      ...fangs('base', 'accent', 48, -44, 0.85, 20),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      4,
+      ...leg(
         [
-          [30, -50],
-          [80, -96],
-          [110, -54],
-          [122, -8],
+          [8, -46],
+          [-30, -100],
+          [-72, -52],
+          [-88, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [14, -46],
-          [42, -100],
-          [66, -54],
-          [74, -8],
+          [16, -42],
+          [-4, -92],
+          [-34, -46],
+          [-44, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [-4, -46],
-          [-24, -100],
-          [-48, -54],
-          [-56, -8],
+          [30, -42],
+          [40, -94],
+          [64, -46],
+          [70, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [-16, -48],
-          [-60, -92],
-          [-96, -50],
-          [-114, -8],
+          [40, -46],
+          [72, -104],
+          [104, -52],
+          [112, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
     ),
-    pc('head', 'head', 4, ...ceph(34, -62, 40, 32)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [40, -70],
-      [62, -68],
+      [40, -64],
+      [53, -61],
     ],
-    size: 24,
+    size: 19,
     iris: 'accent',
   },
-  head: [34, -62],
-  mouth: [66, -38],
-  center: [-30, -74],
-  k: 0.9,
-  dx: -2,
+  head: [42, -60],
+  mouth: [54, -28],
+  center: [-20, -80],
+  dx: -6,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a small crouched spider crowned by three quartz points',
+  hook: 'a hunched knobby abdomen crowned by three pale quartz points',
 });
 
+/* Riftweave: rears up on its back legs, one front leg raised high, swinging a glowing bolas. */
 const riftweave = form({
   id: 'riftweave',
   family,
   plan: 'arachnid',
-  surface: 'chitin',
   cls: 'm',
+  surface: 'chitin',
   palette,
   pieces: [
     pc(
       'legsF',
       'legBF',
       1,
-      ...sleg(
+      ...leg(
         [
-          [40, -96],
-          [70, -170],
-          [104, -200],
+          [30, -96],
+          [56, -138],
+          [80, -110],
+          [86, -70],
         ],
-        8,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [18, -94],
-          [40, -166],
-          [64, -110],
-          [72, -8],
+          [18, -88],
+          [36, -132],
+          [62, -84],
+          [70, -12],
         ],
-        8,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [-6, -94],
-          [-36, -164],
-          [-66, -110],
-          [-80, -8],
+          [-4, -86],
+          [-36, -128],
+          [-62, -80],
+          [-74, -12],
         ],
-        8,
-        'extra',
+        6,
       ),
-      silk([
-        [104, -200, 5],
-        [124, -178, 6],
-        [104, -158, 6],
-        [126, -136, 6],
-        [118, -118, 5],
-      ]),
     ),
     px(
-      'body',
-      'body',
+      'abdomen',
+      'tail1',
       2,
-      { ...shell, role: 'hook' },
-      ...crystal(-70, -152, 58, 26, -110, true),
-      ...crystal(-46, -150, 44, 22, -68, true),
-      ...crystal(-94, -136, 42, 20, -146),
-      ...crystal(-58, -156, 34, 18, -88),
-      ...crystal(-108, -108, 30, 18, -172),
-      ...abdomen(-62, -108, 60, 52, -22),
+      { role: 'hook', surface: 'stone' },
+      ...crystal(-34, -164, 50, 20, -72),
+      ...crystal(-58, -168, 62, 22, -100),
+      ...crystal(-84, -152, 50, 18, -132),
+      ...crystal(-6, -150, 34, 16, -48),
+      el('base', -54, -118, 58, 52, -24),
+      ...knobs([
+        [-98, -90, 12],
+        [-80, -70, 10],
+      ]),
+      lw('M-96 -104Q-56 -78 -8 -104', 0.6),
     ),
     pc(
-      'legs',
-      'legBN',
+      'body',
+      'body',
       3,
-      ...sleg(
+      ...carapace('base', 14, -94, 28, 21, -22),
+      ...fangs('base', 'accent', 36, -86, 0.85, 20),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      4,
+      ...leg(
         [
-          [44, -84],
-          [84, -134],
-          [118, -116],
+          [-6, -80],
+          [-46, -122],
+          [-82, -64],
+          [-94, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [24, -80],
-          [58, -150],
-          [88, -100],
-          [98, -8],
+          [2, -78],
+          [-12, -126],
+          [-34, -64],
+          [-38, -5],
         ],
-        8.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [4, -80],
-          [-20, -154],
-          [-46, -100],
-          [-54, -8],
+          [18, -80],
+          [44, -126],
+          [58, -64],
+          [54, -5],
         ],
-        8.5,
-      ),
-      ...sleg(
-        [
-          [-12, -82],
-          [-60, -150],
-          [-96, -96],
-          [-112, -8],
-        ],
-        8.5,
+        7.4,
+        true,
       ),
     ),
-    pc('head', 'head', 4, ...ceph(36, -90, 40, 32)),
+    px(
+      'bolas',
+      'legFN',
+      5,
+      { role: 'feature' },
+      ...leg(
+        [
+          [30, -100],
+          [58, -168],
+          [90, -196],
+          [104, -178],
+        ],
+        7.4,
+        true,
+      ),
+      ...bolas([104, -178], [100, -54], 19),
+    ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [42, -98],
-      [64, -96],
+      [26, -104],
+      [39, -99],
     ],
-    size: 24,
+    size: 19,
     iris: 'accent',
   },
-  head: [36, -90],
-  mouth: [68, -66],
-  center: [-30, -100],
-  k: 0.84,
-  dx: -2,
+  head: [28, -100],
+  mouth: [42, -66],
+  center: [-30, -110],
+  dx: -4,
   motion: motion('breathe', 'pounce', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'raised on high legs, a five-crystal cluster on its back and a zigzag of cyan silk between its front legs',
+  hook: 'rears on its back legs with a four-crystal cluster, one front leg raised to swing a glowing cyan bolas',
 });
 
+/* Riftloom: hangs under a silk bridge strung between two crystal anchors, swinging two bolas. */
+const LINE = -214;
 const riftloom = form({
   id: 'riftloom',
   family,
   plan: 'arachnid',
-  surface: 'chitin',
   cls: 'l',
+  surface: 'chitin',
   palette,
   pieces: [
+    px(
+      'bridge',
+      'crest',
+      0,
+      { role: 'feature', surface: 'stone' },
+      sub(ca('second', -96, LINE, 96, LINE, 5.4, 5.4), 0.4),
+      ...crystal(-100, LINE - 4, 22, 16, -100),
+      ...crystal(-98, LINE + 6, 26, 14, 70),
+      ...crystal(100, LINE - 4, 22, 16, -80),
+      ...crystal(98, LINE + 6, 26, 14, 110),
+      el('base', -100, LINE, 14, 12, 0),
+      el('base', 100, LINE, 14, 12, 0),
+    ),
     pc(
       'legsF',
       'legBF',
       1,
-      ...sleg(
+      ...leg(
         [
-          [34, -84],
-          [50, -170],
-          [70, -222],
+          [-10, -150],
+          [-34, -186],
+          [-54, LINE + 2],
         ],
-        9,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [12, -80],
-          [-6, -140],
-          [-40, -90],
-          [-56, -8],
+          [10, -150],
+          [34, -186],
+          [48, LINE + 2],
         ],
-        9,
-        'extra',
+        6,
       ),
-      ...sleg(
+      ...leg(
         [
-          [-12, -80],
-          [-56, -132],
-          [-92, -84],
-          [-108, -8],
+          [30, -136],
+          [60, -150],
+          [74, -124],
         ],
-        9,
-        'extra',
+        6,
       ),
-    ),
-    pc(
-      'loom',
-      'legBF',
-      2,
-      silk([
-        [70, -222, 6],
-        [100, -204, 6],
-        [128, -178, 6],
-      ]),
-      silk([
-        [84, -214, 6],
-        [86, -150, 6],
-        [84, -96, 6],
-      ]),
-      silk([
-        [102, -202, 6],
-        [106, -140, 6],
-        [106, -84, 6],
-      ]),
-      silk([
-        [118, -188, 6],
-        [124, -130, 6],
-        [126, -76, 6],
-      ]),
+      ...bolas([74, -124], [100, -74], 18),
     ),
     px(
+      'abdomen',
+      'tail1',
+      2,
+      { role: 'hook', surface: 'stone' },
+      ...crystal(-46, -152, 66, 22, -118),
+      ...crystal(-50, -150, 70, 24, -150),
+      ...crystal(-50, -146, 62, 22, 176),
+      ...crystal(-48, -142, 48, 18, 136),
+      el('base', -40, -148, 56, 50, -8),
+      sub(el('second', -58, -154, 26, 28, -20), 0.5),
+      ...knobs([
+        [-4, -186, 11],
+        [-34, -194, 11],
+        [-8, -108, 10],
+      ]),
+    ),
+    pc(
       'body',
       'body',
       3,
-      { ...shell, role: 'hook' },
-      ...crystal(-66, -142, 70, 32, -104, true),
-      ...crystal(-40, -134, 54, 28, -62, true),
-      ...crystal(-96, -126, 52, 26, -140),
-      ...crystal(-114, -96, 38, 22, -172),
-      ...abdomen(-60, -94, 70, 60, -10),
+      ...carapace('base', 26, -142, 30, 22, 8),
+      ...fangs('base', 'accent', 50, -130, 0.9, 20),
     ),
     pc(
-      'legs',
+      'legsN',
       'legBN',
       4,
-      ...sleg(
+      ...leg(
         [
-          [48, -72],
-          [90, -132],
-          [128, -178],
+          [-4, -156],
+          [-20, -192],
+          [-28, LINE + 2],
         ],
-        9.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [28, -66],
-          [74, -112],
-          [100, -64],
-          [112, -8],
+          [16, -156],
+          [54, -186],
+          [76, LINE + 2],
         ],
-        9.5,
+        7.4,
+        true,
       ),
-      ...sleg(
+      ...leg(
         [
-          [6, -64],
-          [-12, -128],
-          [-36, -70],
-          [-40, -8],
+          [10, -128],
+          [-14, -100],
+          [-36, -104],
         ],
-        9.5,
+        7.4,
+        true,
       ),
-      ...sleg(
-        [
-          [-14, -68],
-          [-62, -118],
-          [-100, -70],
-          [-120, -8],
-        ],
-        9.5,
-      ),
+      ...bolas([-36, -104], [-92, -76], 20),
     ),
-    pc('head', 'head', 5, ...ceph(38, -74, 44, 34)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [44, -82],
-      [68, -80],
+      [40, -150],
+      [53, -146],
     ],
-    size: 25,
+    size: 19,
     iris: 'accent',
   },
-  head: [38, -74],
-  mouth: [74, -48],
-  center: [-30, -90],
-  k: 0.83,
-  dx: 0,
-  motion: motion('breathe', 'slam', 0.4, 0.02),
+  head: [42, -146],
+  mouth: [56, -114],
+  center: [0, -150],
+  motion: motion('hover', 'slam', 0.4, 0.02),
   anatomy: ['legs', 'jaws'],
-  hook: 'a geode abdomen with large crystals, and a harp of cyan silk warp threads strung between raised legs',
+  hook: 'a split geode abdomen bristling with large quartz crystals, hung under a silk bridge and swinging two glowing bolas',
 });
 
 export default {
-  provenance: provenance('content/families/riftspin/brief.ts', 'P12', 1),
+  provenance: provenance('content/families/riftspin/brief.ts', 'T23c', 2),
   arts: [riftspin, riftweave, riftloom],
 } satisfies FormArtModule;

@@ -6,6 +6,8 @@ import {
   earLeaf,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lw,
   motion,
   muzzle,
@@ -16,6 +18,7 @@ import {
   sub,
   tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'gravebat';
@@ -83,13 +86,10 @@ function wing(shoulder: P, wrist: P, tips: P[], flank: P, rag: number, strips: [
   ];
 }
 
-/** A ghostly tail wisp hanging from the belly and curling back. */
-const wisp = (x: number, y: number, len: number, w: number) =>
-  pa(
-    'base',
-    `M${x - w} ${y}Q${x - w * 0.6} ${y + len * 0.6} ${x - w * 1.8} ${y + len}Q${x + w * 0.2} ${y + len * 0.9} ${x + w} ${y + len * 0.2}Q${x + w * 0.9} ${y} ${x + w * 0.6} ${y - 6}Z`,
-  );
-
+/**
+ * Gravebat: a roosting juvenile, upright and compact, with both wings folded down around the body
+ * like a cloak (finger struts and thumb claws showing), huge lantern ears and a short tail wisp.
+ */
 const gravebat = form({
   id: 'gravebat',
   family,
@@ -98,32 +98,39 @@ const gravebat = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...earLeaf('base', 'accent', [0, -170], [-26, -232], 30, -4)),
+    pc('earF', 'earF', 1, ...earLeaf('base', 'accent', [4, -186], [-30, -250], 34, -4)),
     pc(
       'wingF',
       'wingF',
       1,
       ...wing(
-        [-14, -122],
-        [-50, -150],
+        [-18, -136],
+        [-60, -158],
         [
-          [-112, -196],
-          [-116, -140],
-          [-96, -104],
+          [-80, -96],
+          [-64, -58],
+          [-30, -44],
         ],
-        [-30, -92],
+        [-4, -88],
         0,
         [[3, 16, 11]],
       ),
     ),
-    px('tail', 'tail1', 2, fur, wisp(-6, -70, 66, 16)),
+    px(
+      'tail',
+      'tail1',
+      2,
+      fur,
+      wispTrail('base', [-14, -84], [14, -78], 64, { angle: 118, lobes: 2, curl: -0.5 }),
+    ),
     px(
       'body',
       'body',
       3,
       fur,
-      el('base', 0, -104, 36, 42),
-      sub(tuft('base', [-6, -132], [-14, -148], 3, 28), 0.45),
+      el('base', 0, -112, 34, 44),
+      sub(tuft('base', [-4, -142], [-12, -158], 3, 26), 0.45),
+      hemBand('extra', -40, 40, -90, 50, { n: 3, h: 7 }),
     ),
     px(
       'wing',
@@ -131,18 +138,18 @@ const gravebat = form({
       4,
       { role: 'hook' },
       ...wing(
-        [18, -122],
-        [52, -152],
+        [16, -132],
+        [60, -156],
         [
-          [114, -200],
-          [118, -142],
-          [98, -100],
+          [80, -92],
+          [62, -52],
+          [24, -38],
         ],
-        [28, -84],
+        [-4, -84],
         0,
         [
           [3, 18, 11],
-          [5, 16, 11],
+          [5, 14, 10],
         ],
       ),
     ),
@@ -151,30 +158,35 @@ const gravebat = form({
       'head',
       5,
       fur,
-      ci('base', 22, -160, 32),
-      ...muzzle('base', 48, -148, 15, 11, { nose: 'second', rot: -4 }),
-      sub(tuft('base', [2, -142], [-12, -134], 3, 20), 0.45),
+      ci('base', 14, -176, 36),
+      ...muzzle('base', 44, -164, 15, 11, { nose: 'second', rot: -4 }),
+      sub(tuft('base', [-8, -156], [-20, -148], 3, 20), 0.45),
     ),
-    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'accent', [34, -176], [58, -238], 32, 4)),
+    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'accent', [30, -196], [54, -262], 36, 4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'round',
     at: [
-      [18, -166],
-      [40, -168],
+      [8, -182],
+      [32, -184],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
-  },
-  head: [22, -160],
-  mouth: [52, -142],
-  center: [0, -110],
+  }),
+  head: [14, -176],
+  mouth: [48, -158],
+  center: [0, -116],
+  k: 0.88,
   motion: motion('hover', 'swoop', 0.6, 0.05),
   anatomy: ['wings', 'jaws', 'floating'],
-  hook: 'finger-strutted violet-grey wings with scalloped edges and pale linen tatters',
+  hook: 'finger-strutted violet-grey wings folded like a cloak, with scalloped edges and pale linen tatters',
   batch: 'P05',
 });
 
+/**
+ * Graveshroud: a swooping glide. The body levels out and leans into the dive, both wings sweep up
+ * and back torn into ragged teeth, the ears lie back, and the body trails off into a long wisp.
+ */
 const graveshroud = form({
   id: 'graveshroud',
   family,
@@ -183,35 +195,40 @@ const graveshroud = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...earLeaf('base', 'accent', [4, -184], [-22, -236], 24, -4)),
+    pc('earF', 'earF', 1, ...earLeaf('base', 'accent', [60, -166], [24, -204], 22, 4)),
     px(
       'wingF',
       'wingF',
       1,
       { role: 'hook' },
       ...wing(
-        [-14, -130],
-        [-56, -178],
+        [34, -150],
+        [36, -236],
         [
-          [-110, -170],
-          [-116, -112],
-          [-98, -60],
-          [-62, -36],
+          [44, -294],
+          [10, -306],
+          [-22, -290],
         ],
-        [-20, -80],
-        0.14,
-        [[10, 26, 12]],
+        [-6, -164],
+        0.16,
+        [[6, 24, 12]],
       ),
     ),
-    px('tail', 'tail1', 2, fur, wisp(-4, -60, 58, 20)),
+    px(
+      'tail',
+      'tail1',
+      2,
+      fur,
+      wispTrail('base', [-30, -148], [-22, -110], 112, { angle: 170, lobes: 3, curl: 0.5 }),
+    ),
     px(
       'body',
       'body',
       3,
       fur,
-      el('base', 2, -108, 40, 54, 8),
-      sub(tuft('base', [-14, -150], [-24, -166], 3, 30), 0.45),
-      sub(tuft('base', [14, -66], [18, -50], 3, 22), 0.45),
+      el('base', 10, -130, 52, 30, -12),
+      sub(tuft('base', [40, -154], [32, -172], 3, 26), 0.45),
+      hemBand('extra', -50, 70, -110, 40, { n: 4, h: 7 }),
     ),
     px(
       'wing',
@@ -219,19 +236,19 @@ const graveshroud = form({
       4,
       { role: 'hook' },
       ...wing(
-        [24, -128],
-        [64, -180],
+        [16, -148],
+        [-14, -236],
         [
-          [116, -172],
-          [120, -112],
-          [102, -58],
-          [66, -32],
+          [-40, -300],
+          [-92, -278],
+          [-120, -222],
+          [-90, -166],
         ],
-        [26, -74],
-        0.14,
+        [-22, -128],
+        0.16,
         [
           [6, 22, 12],
-          [10, 30, 12],
+          [10, 32, 12],
         ],
       ),
     ),
@@ -240,28 +257,30 @@ const graveshroud = form({
       'head',
       5,
       { ...fur, role: 'feature' },
-      ci('base', 26, -170, 30),
-      sub(el('extra', 40, -168, 24, 15, -6), 0.45),
-      ...muzzle('extra', 52, -158, 14, 10, { nose: 'second', rot: -4 }),
-      ...claws('extra', [[48, -150]], 10, 90, 0.1),
+      ci('base', 76, -148, 28),
+      sub(el('extra', 90, -146, 22, 14, -8), 0.45),
+      ...muzzle('extra', 102, -136, 14, 10, { nose: 'second', rot: -4 }),
+      ...claws('extra', [[98, -128]], 10, 90, 0.1),
     ),
-    px('ear', 'earN', 6, fur, ...earLeaf('base', 'accent', [36, -188], [58, -238], 26, 4)),
+    px('ear', 'earN', 6, fur, ...earLeaf('base', 'accent', [76, -168], [44, -216], 26, 6)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'keen',
     at: [
-      [24, -176],
-      [44, -178],
+      [76, -154],
+      [94, -156],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
-  },
-  head: [26, -170],
-  mouth: [54, -152],
-  center: [0, -110],
+  }),
+  head: [76, -148],
+  mouth: [104, -130],
+  center: [10, -130],
+  k: 0.88,
+  dy: 30,
   motion: motion('hover', 'swoop', 0.4, 0.05),
   anatomy: ['wings', 'jaws', 'floating'],
-  hook: 'huge finger-strutted wings torn into ragged teeth, trailing strips of old burial linen',
+  hook: 'huge finger-strutted wings swept back and torn into ragged teeth, trailing strips of old burial linen',
   batch: 'P05',
 });
 

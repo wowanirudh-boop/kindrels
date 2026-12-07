@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nacrab/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -765,9 +765,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nacrab:
-    'A river crab whose carapace is a rounded, water-worn river stone with a mother-of-pearl rim and barnacle-like stone nubs; it grows a massive boulder claw, or, in the ruin-arena pools, two equal closed fighting chelae.',
+    'A river crab whose carapace is a smooth, rounded, water-worn olive river stone with an iridescent mother-of-pearl rim, on compact legs with flattened paddle-like last legs; it grows a broad flat stone shell and one massive boulder claw held high, or, in the ruin-arena pools, rears up behind two equal closed fighting chelae.',
   nacrestone:
-    'A domed boulder carapace with more nubs. Fishers stack river stones to cross the shallows, and now and then one of the stones walks away.',
+    'The shell grows broad and flat like a big river stone. Fishers stack river stones to cross the shallows, and now and then one of the stones walks away.',
   nacrebrawl:
-    'Stands high on braced legs and holds two equal closed chelae up in a guard (fixed and movable fingers shut on a notched seam), with a mottled red band grown into each palm and tan tubercles on the knuckle ridge. Fishers stack river stones to cross the shallows, and now and then one of the stones walks away.',
+    'Rears up on braced legs, shell tilted back, and holds two equal closed chelae high in a guard (fixed and movable fingers shut on a notched seam), with a mottled red band grown into each palm. Fishers stack river stones to cross the shallows, and now and then one of the stones walks away.',
 };

@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  wraps,
+} from '../../art/plans/kit';
 
 const family = 'tongpinch';
 /** Teal carapace, cream underside, ember-red claw faces and tips, dark teal legs and grooves. */
@@ -28,19 +43,14 @@ const path = (f: (x: number, y: number) => XY, d: string) => {
   });
 };
 
-/** A thick claw arm: a merus and a carpus with a seam band across the merus and a knuckle at the wrist. */
-function arm(sh: XY, el1: XY, wr: XY, r: number): Prim[] {
-  const m: XY = [r1((sh[0] + el1[0]) / 2), r1((sh[1] + el1[1]) / 2)];
-  const a = Math.atan2(el1[1] - sh[1], el1[0] - sh[0]);
-  const nx = -Math.sin(a) * r;
-  const ny = Math.cos(a) * r;
+/** A thick claw arm: a merus and a carpus, bound in boxer's wraps. */
+function arm(sh: XY, el1: XY, wr: XY, r: number, merus = true): Prim[] {
   return [
     ca('base', ...sh, ...el1, r, r * 0.95),
-    lw(
-      `M${r1(m[0] + nx)} ${r1(m[1] + ny)}Q${r1(m[0] + Math.cos(a) * 5)} ${r1(m[1] + Math.sin(a) * 5)} ${r1(m[0] - nx)} ${r1(m[1] - ny)}`,
-      0.6,
-    ),
     sub(ca('base', ...el1, ...wr, r * 0.95, r * 0.85), 0.5),
+    // Fighting cue: cream tape bound round the merus and the wrist, as a boxer's wraps.
+    ...(merus ? wraps('second', sh, el1, r, { n: 1, from: 0.55, to: 0.55, band: 14 }) : []),
+    ...wraps('second', el1, wr, r * 0.9, { n: 1, from: 0.55, to: 0.55, band: 14 }),
   ];
 }
 
@@ -85,7 +95,7 @@ function body(w: number, h: number, spikes: boolean): Prim[] {
   const top = -78 - h;
   for (const d of [-1, 1]) {
     // Margin teeth from the eye notch down the front-side rim.
-    const n = 3;
+    const n = spikes ? 2 : 3;
     for (let i = 0; i < n; i++) {
       const t = (i + 0.6) / (n + 0.4);
       const x = d * w * (0.42 + 0.58 * t);
@@ -176,7 +186,7 @@ const tongpinch = form({
       'armF',
       4,
       { role: 'hook' },
-      ...arm([-36, -84], [-62, -104], [-60, -128], 11),
+      ...arm([-36, -84], [-62, -104], [-60, -128], 11, false),
       ...tong([-58, -132], 0.62, -62),
     ),
     px(
@@ -239,7 +249,7 @@ const tongcrusher = form({
       'armF',
       4,
       { role: 'hook' },
-      ...arm([-50, -84], [-92, -94], [-102, -120], 14),
+      ...arm([-50, -84], [-92, -94], [-102, -120], 14, false),
       ...tong([-102, -124], 0.85, -122),
     ),
     px(

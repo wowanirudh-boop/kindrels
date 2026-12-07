@@ -3,30 +3,30 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('spindot'),
-  version: 1,
+  version: 2,
   concept:
-    'An orb-weaver spider of the night sky whose abdomen carries a pale constellation; it grows to spin a silk orbit ring around itself.',
+    'A spiny orb-weaver of the night sky: its hard abdomen is a pale star-shaped plate with six violet spines and an indigo constellation of dots; grown, it hangs head-down at the hub of its orb web, beaded with gold dew stars.',
   inspiration: [
-    'orb-weaver spiders with angular shoulder humps on a round abdomen and banded legs',
-    'star charts: pale stars joined by fine lines, and planetary rings',
+    'spiny orb-weavers (kite spiders): a hard abdomen wider than long, rimmed with spines and dotted with dark sigilla; they rest head-down at the web hub',
+    'star charts: dark star dots on a pale chart, and the rings and spokes of an orrery',
   ],
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['observatory ruins', 'crater rims where webs catch dew at night'],
   plan: 'arachnid',
-  motion: 'breathe idle on high-kneed legs; pounce attack',
+  motion: 'breathe idle on short splayed legs; pounce attack',
   typeLogic:
-    'Astra: indigo body with pale star dots linked into a constellation, and later a silk orbit ring with star beads. Bug: eight jointed, banded legs, a segmented spider body and fangs.',
-  palette: { base: '#2F3470', second: '#CFC8F0', accent: '#FFE9A8', extra: '#8F78D8' },
+    'Astra: a star-shaped plate with six points carrying a constellation of dots, and later an orb web beaded with gold stars. Bug: eight jointed, banded legs, a two-part spider body and fangs.',
+  palette: { base: '#2F3470', second: '#E4DEF8', accent: '#FFD970', extra: '#8F78D8' },
   typeCueSlot: 'accent',
   shapeCues: {
-    astra: 'pale star dots linked into a constellation on the abdomen; an orbit ring of silk with star beads',
-    bug: 'eight jointed legs with pale bands at the knees, a two-part spider body, fangs and palps',
+    astra: 'a six-pointed star plate with a constellation of dots; an orb web with gold dew stars on its rim',
+    bug: 'eight jointed legs with pale bands below the knees, a two-part spider body and fangs',
   },
-  hook: 'a round raised abdomen with two shoulder humps carrying a pale constellation',
+  hook: 'a wide pale abdomen plate with six violet spines like star points and an indigo constellation',
   anchors: [
-    'indigo body with lilac knee bands on every leg',
-    'pale star dots joined by lines on the abdomen',
-    'violet fangs and spinnerets',
+    'indigo body and legs with pale lilac knee bands',
+    'pale star plate with violet spines and indigo dots',
+    'gold fang tips and dew stars',
   ],
   eyes: 'bead, glossy, two on Spindot and four on Spinorbit (allowed for bug and astra forms)',
   stages: [
@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['astra', 'bug'],
-      change: 'base: a small orb-weaver on arched banded legs, a constellation of five stars on the abdomen',
+      change:
+        'base: a small spiny orb-weaver on short splayed banded legs, a pale six-spined star plate with five dots',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -49,16 +50,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'bug'],
       change:
-        'a silk orbit ring with star beads circles the abdomen; it rears its front legs, has taller shoulder humps and four eyes',
+        'hangs head-down at the hub of an orb web with gold dew stars, legs spread on the spokes; four eyes',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
     'Archetype avoided: a cute round spider with a face on the abdomen. The face is on the small front body, the abdomen carries only the star chart.',
-    'Archetype avoided: a striped yellow-and-black garden spider or a red hourglass widow; this one is indigo with pale dots.',
-    'Not a ringed planet with legs: the ring is thin silk around a clearly spider-shaped abdomen with spinnerets.',
+    'Archetype avoided: a striped yellow-and-black garden spider or a red hourglass widow; this one is indigo with a pale star plate.',
+    'Not a wheel or a shield: the web is open rings and spokes with the spider at the hub; the plate has a spider body and legs around it.',
   ],
-  nameNotes: 'Spin + dot (a star dot); spin + orbit.',
+  nameNotes: 'Spin + dot (a star dot); spin + orbit (the web is its orbit).',
   alternates: ['Webstar', 'Orbweave'],
   lore: 'Old sky-charts of the Starwell were copied from the backs of Spindots asleep in their webs.',
 };

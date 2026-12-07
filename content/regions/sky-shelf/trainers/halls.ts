@@ -317,7 +317,7 @@ const TWINSTEP = hall({
       storyPos: 600,
       format: 'doubles',
       aiProfile: 'disruptor',
-      members: [member('oozeskip'), member('cowlspin')],
+      members: [member('oozeskip'), member('cowlwhip')],
       intro: 'Marit says we argue too much to win. We will prove her wrong.',
       defeat: 'We will argue about whose fault that was.',
     }),

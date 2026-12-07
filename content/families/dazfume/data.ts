@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dazfume:
     'A bombardier beetle of the sulphur vents: banded magenta elytra and a swivelling abdomen tip that puffs a hot toxic burst.',
   dazscorch:
-    'Larger and taller-legged; the abdomen splits into twin nozzles firing a double burst; three heat-vent ridges rise along the shell. Terrace farmers follow the pop of a Dazfume at dawn to find new warm vents for drying tea.',
+    'Larger and taller-legged, braced head-down to charge with the rump hoisted high. Terrace farmers follow the pop of a Dazfume at dawn to find new warm vents for drying tea.',
 };

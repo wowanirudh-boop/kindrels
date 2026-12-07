@@ -167,7 +167,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('phosella', L.kiln),
       slot('pyrepray', L.kiln),
-      slot('oastchick', L.kiln),
+      slot('oasthatch', L.kiln),
       slot('tektibun', L.kiln, uncommon),
     ],
   },
@@ -256,7 +256,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('oakshoot', L.falls),
       slot('oozeskip', L.falls),
-      slot('cowlspin', L.falls),
+      slot('cowlwhip', L.falls),
       slot('nimbdip', L.falls, uncommon),
     ],
   },
@@ -311,7 +311,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('phosella', L.coreUpper),
       slot('tektibun', L.coreUpper, uncommon),
-      slot('oastchick', L.coreUpper, uncommon),
+      slot('oasthatch', L.coreUpper, uncommon),
     ],
   },
   {
@@ -360,7 +360,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('pendusk', L.coreRoot),
       slot('oozeskip', L.coreRoot),
-      slot('cowlspin', L.coreRoot, uncommon),
+      slot('cowlwhip', L.coreRoot, uncommon),
     ],
   },
   {
@@ -524,7 +524,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'nubhowl',
     'nubbellow',
     'nubthunder',
-    'oastchick',
+    'oasthatch',
     'oastrunner',
     'oastcrown',
     'nimbdip',
@@ -571,7 +571,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'crystatic',
     'tinsbill',
     'tinselstilt',
-    'cowlspin',
+    'cowlwhip',
     'cowlfang',
     'ebbpinch',
     'ebbcleaver',

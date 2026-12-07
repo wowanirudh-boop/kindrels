@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  glowRim,
+  lf,
+  lw,
+  motion,
+  po,
+  provenance,
+  px,
+  rayMarks,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'aurapuff';
 const R = (v: number) => Math.round(v);
@@ -77,10 +91,12 @@ const aurapuff = form({
       'body',
       2,
       {
-        belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'spots', fill: 'extra', n: 7, size: 0.06, seed: 4, area: [0.05, 0, 0.7, 0.45] },
+        belly: { fill: 'second', depth: 0.24 },
       },
       ci('base', cx, cy, 72),
+      // Light: a warm lit rim along the top and broad sunburst stripes fanning back from the face.
+      glowRim('second', cx, cy, 72, 72, 11, 200, 325),
+      ...rayMarks('extra', [cx + 24, cy - 6], 30, 86, 150, 250, 4, 15),
     ),
     px(
       'face',

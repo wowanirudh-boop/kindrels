@@ -59,7 +59,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon', 'ghost'],
       change:
-        'base: a whelp with a big head, short neck, one raised pair of small torn wings and a wisp tail',
+        'base: a whelp sitting up on its haunches, with a big head, short neck, one half-raised pair of small torn wings and a wisp tail curled on the ground',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
     },
     {
@@ -70,7 +70,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['dragon', 'ghost'],
-      change: 'rears up on a long S-curved neck with great raised veil wings; swept-back dark horns appear',
+      change:
+        'rears up on its hind legs with the forelegs clawing the air, a long S-curved neck and great veil wings spread wide; swept-back dark horns appear',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
       branchNote: 'Suggested condition: level up at night at a memorial site.',
     },

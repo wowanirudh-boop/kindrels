@@ -4,29 +4,32 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('snugcheek'),
-  version: 2,
+  version: 3,
   concept:
-    'A granary dormouse: a round ball of cream fur with huge taut grain-stuffed cheek pouches, paws pressed to them, and a dense bushy cinnamon tail.',
+    'A field hamster of the farm plains in three bold colours, a russet back, white cheek and flank blazes and a black belly, with no tail at all; it stuffs its cheeks with grain and, cornered, rears up on its hind legs to bare its black belly.',
   inspiration: [
-    'hazel and garden dormice curled into a ball for their long winter sleep',
-    'hamsters stuffing their cheek pouches, and the grain stores of a farm granary',
+    'the wild field hamster of farmland, with its reverse colouring: a black belly under a russet back and white cheek patches',
+    'the threat display of a cornered hamster: it rears upright, puffs its cheeks, raises its forepaws and hisses',
+    'the grain hoards that field hamsters carry home in their cheek pouches to their burrows',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['farm plains (granaries and barns)', 'capital wards (bakery cellars and flour mills)'],
   plan: 'round',
-  motion: 'bob idle with a slow chew; pounce attack (a rolling tackle)',
+  motion: 'bob idle with a slow chew; pounce attack (Snugcheek) and an upright slam (Stashcheek)',
   typeLogic:
-    'Normal: a plain, homely rodent of barns and mills, built from soft rounds; its power is only how much it can carry.',
-  palette: { base: '#EBD6B3', second: '#B5784A', accent: '#E8B347', extra: '#FBF3E4' },
+    'Normal: a plain, homely rodent of fields and barns built from soft rounds; its only tricks are a full pair of cheeks and a bold rearing bluff.',
+  palette: { base: '#C25A2C', second: '#2B2528', accent: '#E3929A', extra: '#F3EEE6' },
   typeCueSlot: 'base',
-  shapeCues: { normal: 'plain rounds and soft wedges: a ball body, round ears, round cheek pouches' },
-  hook: 'huge taut cheek pouches stuffed with grain, a seam where they stretch from the face, kernels at the lip and forepaws pressed to them',
+  shapeCues: {
+    normal: 'plain rounds and soft wedges: a ball body, round ears, round puffed cheeks, no tail',
+  },
+  hook: 'a tailless round hamster in three colours: russet back, white cheek and flank blazes, a black belly and chest',
   anchors: [
-    'a dense bushy cinnamon tail with tufted edges',
-    'small rounded cinnamon-lined ears set low, a pale belly, toed hind feet',
-    'large glossy dark bead eyes over a blunt snout with a cinnamon nose pad',
+    'russet back and crown; a black belly and chest; white cheek, flank and foot blazes',
+    'small round ears with pink insides, a pink nose, no tail',
+    'glossy dark bead eyes over a short blunt white muzzle',
   ],
-  eyes: 'bead (large, glossy, dark), two, set above the pouch; a blunt short snout with a cinnamon nose pad',
+  eyes: 'bead (glossy, dark), two, set high above the white cheek; a blunt short muzzle with a pink nose',
   stages: [
     {
       formId: formId('snugcheek'),
@@ -36,8 +39,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'base: a ball of fur with one huge taut cheek pouch, forepaws pressed to it, and a bushy tail raised behind',
-      anatomy: ['legs', 'tail', 'jaws', 'hands'],
+        'base: a low round hamster crouched on all fours, one white cheek half-stuffed with grain, the black belly showing beneath',
+      anatomy: ['legs', 'jaws', 'hands'],
     },
     {
       formId: formId('stashcheek'),
@@ -48,15 +51,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'sits up pear-shaped; both cheeks bulge past the face, and the tail grows as long as the body and wraps round its feet like a blanket',
-      anatomy: ['legs', 'tail', 'jaws', 'hands'],
+        'rears straight up on its hind legs in a threat pose: the black chest and belly bared, both forepaws raised high with digging claws spread, both cheeks puffed and the mouth open in a hiss',
+      anatomy: ['legs', 'jaws', 'hands', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other round-plan mammals (huge-eared ball bats); keep the taut cheek pouches and the wrapped tail as the read.',
-    'Archetypes avoided: a small yellow electric rodent with red cheek circles (these cheeks are cream pouches, never coloured discs, and there is no zigzag tail); a round pink balloon singer; a squirrel with an acorn.',
+    'Roster: the other cheek-pouch rodents (a pika and a pocket gopher); this line is told apart by its three-colour coat with the black belly, by having no tail, and by the rearing threat pose.',
+    'Archetypes avoided: a brown-and-cream cheek-stuffing squirrel with a big curled tail (no tail here, no brown-cream scheme); a small yellow electric rodent with red cheek circles (these cheeks are white fur, never coloured discs); a round pink balloon singer.',
   ],
-  nameNotes: 'Snug + cheek; stash (a hidden hoard) + cheek. Shared "-cheek".',
+  nameNotes:
+    'Snug + cheek; stash (a hidden hoard) + cheek. Shared "-cheek". Catalog slot ic-x2-04; form slots ic-x2-04-a (Snugcheek), ic-x2-04-b (Stashcheek).',
   alternates: ['Grainpouch', 'Hoardle'],
-  lore: 'A miller who finds a Stashcheek asleep in the loft is said to lose no grain that winter.',
+  lore: 'Farmhands say never to corner a Stashcheek: it stands up, shows its black belly and will not back down, even to a plough horse.',
 };

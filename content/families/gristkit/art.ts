@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -6,9 +6,7 @@ import {
   earLeaf,
   el,
   form,
-  lf,
   limb,
-  lw,
   mk,
   motion,
   muzzle,
@@ -19,63 +17,154 @@ import {
   px,
   sub,
   tube,
-  tuft,
 } from '../../art/plans/kit';
 
 const family = 'gristkit';
-/** Sand-cream fur, charcoal claws and tail bands, electric-yellow spark tips, white stripe and belly. */
-const palette = { base: '#EFE2B4', second: '#34323B', accent: '#FFCF0A', extra: '#FFFBF0' };
+/** Sandy-cinnamon fur, a dark cinnamon back and tail core, small electric-yellow sparks, white stripe and hair tips. */
+const palette = { base: '#C98F5A', second: '#8E5634', accent: '#FFD43A', extra: '#FFF8EC' };
 type XY = [number, number];
+type Pt = [number, number, number];
 const fur = { surface: 'fur' } as const;
+const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A hind leg: bent haunch, shin and a long charcoal sole with pale claws. */
-const hind = (hip: XY, knee: XY, ankle: XY, t: number, s: number, fl: number) =>
+/** Samples a smooth (Catmull-Rom) spine through [x, y, half-width] points: position, width, unit normal and tangent. */
+function spine(
+  pts: Pt[],
+  n: number,
+): { x: number; y: number; r: number; nx: number; ny: number; tx: number; ty: number }[] {
+  const raw: Pt[] = [];
+  const seg = pts.length - 1;
+  for (let s = 0; s <= n; s++) {
+    const u = (s / n) * seg;
+    const i = Math.min(seg - 1, Math.floor(u));
+    const t = u - i;
+    const p0 = pts[Math.max(0, i - 1)] as Pt;
+    const p1 = pts[i] as Pt;
+    const p2 = pts[i + 1] as Pt;
+    const p3 = pts[Math.min(seg, i + 2)] as Pt;
+    const cr = (a: number, b: number, c: number, d: number) =>
+      0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+    raw.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1]), p1[2] + (p2[2] - p1[2]) * t]);
+  }
+  return raw.map(([x, y, r], i) => {
+    const a = raw[Math.max(0, i - 1)] as Pt;
+    const b = raw[Math.min(raw.length - 1, i + 1)] as Pt;
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const tx = (b[0] - a[0]) / l;
+    const ty = (b[1] - a[1]) / l;
+    return { x, y, r, nx: ty, ny: -tx, tx, ty };
+  });
+}
+
+/**
+ * The flat parasol tail seen edge-on: a broad flat blade whose two edges are combed into sparse,
+ * separate hair locks raking towards the tip.
+ */
+function comb(pts: Pt[], locks: number, rake: number) {
+  const s = spine(pts, locks * 2);
+  const P = (x: number, y: number) => `${r1(x)} ${r1(y)}`;
+  const at = (i: number, side: 1 | -1, k: number, lean: number): XY => {
+    const q = s[i] as (typeof s)[number];
+    const w = q.r * (side === 1 ? 1 : 0.75) * k;
+    return [q.x + side * q.nx * w + q.tx * lean * q.r, q.y + side * q.ny * w + q.ty * lean * q.r];
+  };
+  const T = 1.2;
+  // Each lock swells out from a notch, curves to a soft point raked towards the tip, and returns.
+  const edge = (side: 1 | -1) => {
+    const out: string[] = [];
+    for (let i = 0; i + 2 < s.length; i += 2) {
+      const tipP = at(i + 2, side, T, rake);
+      out.push(`Q${P(...at(i + 1, side, 1.0, rake * 0.2))} ${P(...tipP)}`);
+      out.push(
+        `Q${P(...at(i + 2, side, 0.8, 0.1))} ${P(...at(Math.min(s.length - 1, i + 3), side, 0.62, 0))}`,
+      );
+    }
+    return out;
+  };
+  const end = s[s.length - 1] as (typeof s)[number];
+  const tip: XY = [end.x + end.tx * end.r * 1.1, end.y + end.ty * end.r * 1.1];
+  const back = (side: 1 | -1) => {
+    // The same lock outline traced from the tip back to the root.
+    const out: string[] = [];
+    for (let i = s.length - 1; i - 2 >= 0; i -= 2) {
+      const j = i - 1;
+      out.push(`L${P(...at(Math.min(s.length - 1, j + 2), side, 0.62, 0))}`);
+      out.push(`Q${P(...at(j + 1, side, 0.8, 0.1))} ${P(...at(j + 1, side, T, rake))}`);
+      out.push(`Q${P(...at(j, side, 1.0, rake * 0.2))} ${P(...at(Math.max(0, j - 1), side, 0.62, 0))}`);
+    }
+    return out;
+  };
+  const blade = `M${P(...at(0, 1, 0.62, 0))}${edge(1).join('')}L${P(...tip)}${back(-1).join('')}Z`;
+  // Pale hair tips: a small triangle at each lock's end, on the outer (upper) edge.
+  let tips = '';
+  const ends: { p: XY; a: number }[] = [];
+  for (let i = 2; i < s.length; i += 2) {
+    const a = at(i - 1, 1, 0.98, 0.7);
+    const b = at(i, 1, T, rake);
+    const c = at(i, 1, 0.86, 0.15);
+    tips += `M${P(...a)}L${P(...b)}L${P(...c)}Z`;
+    const q = s[i] as (typeof s)[number];
+    ends.push({ p: b, a: (Math.atan2(q.ny + q.ty * rake * 0.6, q.nx + q.tx * rake * 0.6) * 180) / Math.PI });
+  }
+  return { blade, tips, ends };
+}
+
+/** A small static spark: a yellow zigzag bolt at a hair tip, pointing along `a` degrees. */
+const spark = (x: number, y: number, a: number, len = 24): Prim => {
+  const c = Math.cos((a * Math.PI) / 180);
+  const s = Math.sin((a * Math.PI) / 180);
+  const L = (along: number, across: number) => {
+    const u = (along / 22) * len;
+    return [r1(x + c * u - s * across), r1(y + s * u + c * across)];
+  };
+  return sub(
+    po('accent', ...L(0, 2), ...L(11, -6), ...L(11, 1), ...L(22, -3), ...L(8, 9), ...L(8, 2), ...L(0, 6)),
+    0.4,
+  );
+};
+
+/** The parasol tail: a flat combed blade, a dark shaft along its middle, pale hair tips, sparks on some locks. */
+const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
+  const c = comb(pts, locks, 0.9);
+  return [
+    pa('base', c.blade),
+    mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
+    mk(pa('extra', c.tips)),
+    ...sparkAt.map((i) => {
+      const e = c.ends[i] as (typeof c.ends)[number];
+      return spark(e.p[0], e.p[1], e.a);
+    }),
+  ];
+};
+
+/** Head: skull, white eye ring, a blunt muzzle with a dark nose, a small rounded ear. */
+const head = (c: XY, r: number, mz: [number, number, number, number, number], ring: XY, rot = 0) => [
+  ci('base', c[0], c[1], r),
+  mk(el('extra', ring[0], ring[1], r * 0.4, r * 0.32, rot)),
+  ...muzzle('base', mz[0], mz[1], mz[2], mz[3], { nose: 'second', rot: mz[4] }),
+];
+
+/** A foreleg planted on the ground: upper arm, forearm and a small paw with dark claws. */
+const foreleg = (sh: XY, el0: XY, paw: XY, r: number) =>
   limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: s,
+    hip: sh,
+    knee: el0,
+    ankle: paw,
+    thigh: r,
+    shin: r * 0.8,
     fill: 'base',
-    foot: 'sole',
-    footFill: 'second',
-    footLen: fl,
-    claws: 'extra',
+    foot: 'paw',
+    footLen: r * 2.6,
+    claws: 'second',
+    toes: 0,
+    haunch: false,
   });
 
-/** A forearm held at the chest with the charcoal paw drooping and three pale claws. */
-const arm = (sh: XY, el0: XY, paw: XY, r: number, ang = 100) => [
-  ca('base', sh[0], sh[1], el0[0], el0[1], r, r * 0.85),
-  sub(ca('base', el0[0], el0[1], paw[0], paw[1], r * 0.85, r * 0.75), 0.45),
-  sub(el('second', paw[0] + 2, paw[1] + r * 0.5, r * 0.9, r * 1.1, 10), 0.45),
-  ...claws(
-    'extra',
-    [
-      [paw[0] + r * 0.3, paw[1] + r * 1.4],
-      [paw[0] + r * 1.2, paw[1] + r * 1.2],
-    ],
-    10,
-    ang,
-    0.2,
-  ),
-];
+/** A hind leg: haunch, shin and a long sole with dark claws. */
+const hind = (hip: XY, knee: XY, ankle: XY, t: number, s: number, fl: number) =>
+  limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'base', foot: 'sole', footLen: fl, claws: 'second' });
 
-/** The parasol tail: a bushy banded plume along `pts`, its rim fringed with yellow spark tips. */
-const parasol = (pts: [number, number, number][], tips: [XY, XY, number, number][]) => [
-  pa('base', tube(pts)),
-  ...tips.map(([b, t, n, w]) => sub(tuft('accent', b, t, n, w, false), 0.45)),
-];
-
-/** Head: skull, a white eye ring, a blunt muzzle with a charcoal nose, a small round ear. */
-function head(c: XY, r: number, mz: [number, number, number, number, number], ring: XY) {
-  const [x, y] = c;
-  return [
-    ci('base', x, y, r),
-    sub(tuft('base', [x - r * 0.6, y + r * 0.5], [x - r * 1.05, y + r * 0.95], 3, r * 0.8, false), 0.45),
-    mk(el('extra', ring[0], ring[1], r * 0.42, r * 0.34, -6)),
-    ...muzzle('extra', mz[0], mz[1], mz[2], mz[3], { nose: 'second', rot: mz[4] }),
-  ];
-}
+/* ------------------------------------------------ stage 1: Gristkit, foraging on all fours */
 
 const gristkit = form({
   id: 'gristkit',
@@ -93,67 +182,53 @@ const gristkit = form({
       { ...fur, role: 'hook' },
       ...parasol(
         [
-          [-22, -46, 12],
-          [-62, -70, 22],
-          [-90, -122, 32],
-          [-88, -184, 34],
-          [-60, -226, 28],
-          [-22, -240, 16],
+          [-60, -60, 10],
+          [-82, -104, 22],
+          [-66, -152, 32],
+          [-16, -176, 36],
+          [36, -164, 30],
+          [62, -136, 16],
         ],
-        [
-          [[-118, -150], [-150, -158], 3, 50],
-          [[-104, -206], [-130, -232], 3, 44],
-          [[-50, -248], [-42, -280], 3, 40],
-        ],
+        8,
+        [1, 4, 7],
       ),
-      lw('M-66 -96Q-82 -140 -80 -186', 0.7),
-      mk(pa('second', 'M-112 -112C-96 -122 -76 -124 -60 -118L-64 -104C-78 -108 -94 -106 -108 -98Z')),
-      mk(pa('second', 'M-120 -176C-104 -182 -84 -182 -64 -176L-66 -160C-84 -164 -100 -164 -118 -160Z')),
     ),
-    pc('legF', 'legBN', 1, ...hind([-22, -58], [-6, -32], [-18, -14], 18, 13, 40)),
-    pc('armF', 'armF', 1, ...arm([-4, -132], [14, -112], [26, -116], 8)),
+    pc('legF', 'legBN', 1, ...hind([-44, -50], [-22, -24], [-50, -10], 20, 12, 40)),
+    pc('armF', 'armF', 1, ...foreleg([40, -44], [42, -22], [46, -8], 10)),
     px(
       'body',
       'body',
       2,
-      { belly: { fill: 'extra', depth: 0.14 } },
-      el('base', -2, -96, 42, 58, 8),
-      mk(pa('extra', 'M-38 -112Q-6 -128 30 -114L28 -104Q-6 -116 -38 -102Z')),
+      fur,
+      el('base', -4, -56, 64, 34, 6),
+      mk(pa('second', 'M-80 -60Q-50 -80 0 -82Q44 -80 72 -66L72 -100L-80 -100Z')),
+      mk(pa('extra', 'M-62 -50Q-10 -78 58 -62L56 -50Q-8 -66 -60 -38Z')),
     ),
-    pc('leg', 'legFN', 3, ...hind([8, -56], [30, -32], [18, -14], 20, 13, 44)),
-    pc('arm', 'armN', 4, ...arm([16, -136], [36, -114], [50, -120], 9)),
-    px('head', 'head', 6, fur, ...head([12, -170], 36, [52, -160, 24, 16, 10], [32, -180])),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-8, -196], [-8, -222], 22)),
+    pc('leg', 'legFN', 3, ...hind([-32, -46], [-8, -22], [-36, -10], 20, 12, 44)),
+    pc('arm', 'armN', 4, ...foreleg([56, -48], [60, -24], [64, -8], 11)),
+    px('head', 'head', 6, fur, ...head([78, -50], 30, [104, -38, 18, 14, 18], [84, -60], 10)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [64, -74], [58, -94], 21, -4)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [26, -180],
-      [40, -182],
+      [80, -60],
+      [94, -60],
     ],
-    size: 22,
+    size: 20,
   },
-  head: [12, -170],
-  mouth: [72, -158],
-  center: [-2, -96],
+  head: [78, -50],
+  mouth: [112, -32],
+  center: [-4, -56],
   motion: motion('sway', 'strike', 0.55, 0.04),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
-  hook: 'a bushy grizzled tail arched up behind like a furled parasol, its rim tipped with yellow static sparks',
-  k: 0.84,
-  dx: 20,
-  dy: -2,
+  hook: 'a broad, flat, sparse-haired tail arched over its back as a sunshade, small sparks at the hair tips',
+  k: 0.9,
+  dx: 2,
+  dy: -1.5,
 });
 
-/** A leg up on tiptoe: haunch, shin, a raised charcoal foot with pale claws at the toe. */
-const tiptoe = (hip: XY, knee: XY, ankle: XY, toe: XY, t: number, s: number) => [
-  ...limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'base', foot: 'none' }),
-  sub(lf('second', ankle[0], ankle[1], toe[0], toe[1], 17, 2), 0.5),
-  ...claws('extra', [[toe[0] - 2, toe[1] - 2]], 10, 20, 0.2),
-];
-
-/** A static spark tick: a small yellow bolt. */
-const spark = (x: number, y: number) =>
-  po('accent', x, y, x + 12, y - 12, x + 5, y - 12, x + 16, y - 26, x - 2, y - 9, x + 5, y - 9);
+/* ------------------------------------------------ stage 2: Gristshade, an upright sentinel */
 
 const gristshade = form({
   id: 'gristshade',
@@ -171,63 +246,66 @@ const gristshade = form({
       { ...fur, role: 'hook' },
       ...parasol(
         [
-          [-22, -70, 12],
-          [-52, -110, 20],
-          [-66, -170, 26],
-          [-58, -228, 30],
-          [-24, -268, 32],
-          [30, -280, 32],
-          [76, -262, 26],
-          [104, -230, 16],
+          [-22, -58, 10],
+          [-56, -100, 24],
+          [-66, -162, 36],
+          [-32, -214, 42],
+          [28, -228, 40],
+          [76, -206, 30],
+          [96, -170, 16],
         ],
-        [
-          [[-86, -222], [-118, -232], 3, 44],
-          [[-40, -290], [-56, -310], 3, 40],
-          [[80, -286], [102, -304], 3, 40],
-          [[106, -230], [124, -204], 3, 30],
-        ],
+        9,
+        [1, 4, 6, 8],
       ),
-      lw('M-68 -150Q-72 -210 -36 -250Q10 -276 70 -258', 0.7),
-      mk(pa('second', 'M-96 -190C-78 -198 -58 -198 -40 -190L-44 -174C-60 -180 -78 -180 -94 -174Z')),
-      mk(pa('second', 'M-10 -306C-2 -290 2 -272 -2 -252L12 -250C16 -270 12 -290 6 -308Z')),
-      mk(pa('second', 'M62 -294C60 -278 56 -262 48 -248L62 -242C70 -258 74 -276 76 -290Z')),
-      spark(-128, -238),
-      spark(120, -192),
     ),
-    pc('legF', 'legBN', 1, ...tiptoe([-16, -72], [-6, -46], [-14, -24], [6, -4], 17, 12)),
-    pc('armF', 'armF', 5, ...arm([4, -170], [34, -200], [54, -230], 11, 10)),
+    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 22, 14, 44)),
+    pc(
+      'armF',
+      'armF',
+      2,
+      ca('base', 6, -158, 24, -138, 9, 8),
+      ...claws('second', [[26, -134]], 11, 100, 0.2),
+    ),
     px(
       'body',
       'body',
       3,
-      { belly: { fill: 'extra', depth: 0.14 } },
-      el('base', -4, -124, 34, 74, 4),
-      mk(pa('extra', 'M-34 -170Q-8 -150 26 -114L16 -100Q-14 -138 -36 -152Z')),
+      fur,
+      el('base', 0, -112, 32, 68, 4),
+      mk(pa('second', 'M-40 -190L-14 -190Q-24 -140 -18 -60L-40 -60Z')),
+      mk(pa('extra', 'M-22 -160Q-14 -112 -2 -70L-12 -66Q-26 -110 -32 -152Z')),
     ),
-    pc('leg', 'legFN', 4, ...tiptoe([10, -72], [26, -46], [18, -24], [40, -4], 19, 13)),
-    pc('arm', 'armN', 7, ...arm([20, -168], [42, -146], [56, -152], 11)),
-    px('head', 'head', 6, fur, ...head([16, -212], 30, [50, -202, 24, 20, 8], [32, -222])),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-4, -234], [-6, -254], 26)),
+    pc('leg', 'legFN', 4, ...hind([8, -66], [26, -40], [10, -12], 21, 14, 48)),
+    pc(
+      'arm',
+      'armN',
+      5,
+      ca('base', 18, -160, 36, -136, 10, 9),
+      sub(ca('base', 36, -136, 44, -146, 9, 8), 0.45),
+      ...claws('second', [[46, -142]], 11, 100, 0.2),
+    ),
+    px('head', 'head', 6, fur, ...head([14, -194], 30, [42, -186, 20, 15, 4], [22, -204], -4)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -236], 24, -4)),
   ],
   eyes: {
-    style: 'round',
+    style: 'keen',
     at: [
-      [28, -222],
-      [42, -224],
+      [20, -204],
+      [34, -205],
     ],
-    size: 26,
+    size: 24,
   },
-  head: [16, -212],
-  mouth: [72, -202],
-  center: [-4, -124],
+  head: [14, -194],
+  mouth: [56, -180],
+  center: [0, -112],
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
-  hook: 'the bushy grizzled tail swept up and over the head as an open parasol canopy, its rim crackling with spark tips',
-  k: 0.75,
-  dx: 0,
+  hook: 'stands bolt upright as a sentinel under its broad flat tail, fanned right over its head as a sparking sunshade',
+  k: 0.78,
+  dx: -6,
 });
 
 export default {
-  provenance: provenance('content/families/gristkit/brief.ts', 'P05', 3),
+  provenance: provenance('content/families/gristkit/brief.ts', 'P05', 4),
   arts: [gristkit, gristshade],
 } satisfies FormArtModule;

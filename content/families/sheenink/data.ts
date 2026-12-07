@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sheenink:
     "A harbour cuttlefish that hovers under the capital's piers and pulses rings of colour across its mantle until whatever watches it forgets to move; it grows from a tiny ringed hatchling into Sigilink, a hunter whose rings form a three-eyed sigil and whose clubbed tentacles strike from among its short arms.",
-  swashink: 'A mantle tilted up as it rises.',
+  swashink: 'A longer mantle tipped steeply up as it rises.',
   sigilink:
-    'Two long clubbed hunting tentacles, one raised and one reaching. Dock workers who stare too long at a Sigilink under the pier lose a whole tide and never remember it.',
+    'The long mantle held high and level, the head lowered to hunt. Dock workers who stare too long at a Sigilink under the pier lose a whole tide and never remember it.',
 };

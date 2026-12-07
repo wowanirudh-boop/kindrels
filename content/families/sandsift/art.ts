@@ -3,6 +3,7 @@ import {
   ci,
   el,
   form,
+  hemBand,
   lf,
   ln,
   lw,
@@ -27,10 +28,18 @@ const band = (pts: P[]): P[] => pts.map(([x, y, r]) => [x, y - r * 0.55, Math.ma
 const mo = motion('slither', 'strike', 0.5, 0.04);
 
 /** The cream belly band with scute seams, drawn over the body tube (style v3). */
-function belly(pts: P[], from: number): ArtPiece {
-  const b = tubeBelly(pts.slice(from), 0.3, 1);
+function belly(pts: P[], from: number, soil?: [number, number, number, number], share = 0.3): ArtPiece {
+  const b = tubeBelly(pts.slice(from), share, 1);
   const prim = { ...pa('extra', tube(b.band)), noOutline: true };
-  return px('belly', 'body', 1.5, scales, prim, ...b.scutes.map((d) => lw(d, 0.6)));
+  return px(
+    'belly',
+    'body',
+    1.5,
+    scales,
+    prim,
+    ...b.scutes.map((d) => lw(d, 0.6)),
+    ...(soil ? [crust(...soil)] : []),
+  );
 }
 
 /** Unit tangent and back-side normal of a tube at point i (the back is left of the direction of travel). */
@@ -43,6 +52,9 @@ function frame(pts: P[], i: number) {
   return { tx, ty, nx: ty, ny: -tx };
 }
 const R = (v: number) => Math.round(v);
+
+/** Round umber saddle spots on the back (patches, clipped to the body). */
+const spots = (...at: [number, number][]) => at.map(([x, y]) => mk(el('second', x, y, 17, 12, -10)));
 
 /** A row of keeled dorsal scales along the back (sub-parts), on points `from`..`to`. */
 function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 'second') {
@@ -61,7 +73,7 @@ function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 's
           R(cy - f.ty * h),
           R(cx + f.tx * h),
           R(cy + f.ty * h),
-          R(Math.max(12, r * 0.5)),
+          R(Math.max(15, r * 0.55)),
         ),
         0.4,
       ),
@@ -114,15 +126,25 @@ const head = (x: number, y: number, rx: number, ry: number, rot: number) => [
   mk(lf('second', R(x - rx * 0.05), R(y - ry * 0.15), R(x - rx * 0.95), R(y + ry * 0.3), R(ry * 0.5), 2)),
 ];
 
+/**
+ * Terra cue: the coils that drag on the ground are crusted with umber soil, a jagged hem along the
+ * lower edge of the body and the belly (clipped to each), and the sand they push up kicks back in
+ * two or three big puffs.
+ */
+const crust = (x0: number, x1: number, y: number, n: number) =>
+  hemBand('second', x0, x1, y, 40, { jag: true, n, h: 9 });
+
+/** Stage 1: a hatchling sidewinding flat across the sand, only its head lifted. */
 const SAND: P[] = [
-  [-98, -8, 7],
-  [-66, -16, 15],
-  [-30, -22, 21],
-  [8, -23, 23],
-  [40, -28, 23],
-  [58, -60, 22],
-  [44, -94, 21],
-  [50, -112, 20],
+  [-120, -10, 8],
+  [-94, -16, 14],
+  [-62, -30, 19],
+  [-28, -30, 22],
+  [4, -24, 24],
+  [36, -28, 24],
+  [58, -48, 23],
+  [68, -78, 22],
+  [88, -102, 21],
 ];
 const sandsift = form({
   id: 'sandsift',
@@ -135,49 +157,50 @@ const sandsift = form({
       'body',
       'body',
       1,
-      {
-        ...scales,
-        marking: { kind: 'spots', fill: 'second', n: 9, size: 0.15, seed: 3, area: [0, 0, 1, 0.8] },
-      },
+      scales,
       pa('base', tube(SAND)),
-      ...keels(SAND, 2, 5),
+      ...spots([-62, -40], [6, -36]),
+      ...keels(SAND, 2, 6),
       flank(SAND, 1),
       ...rattle(SAND, 2),
+      crust(-140, 70, -12, 6),
     ),
-    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(78, -124, 46, 30, -6)),
-    belly(SAND, 1),
+    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(116, -116, 48, 31, 4)),
+    belly(SAND, 1, [-140, 70, -12, 6]),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [76, -132],
-      [100, -135],
+      [114, -124],
+      [138, -124],
     ],
-    size: 22,
+    size: 25,
     iris: 'accent',
   },
-  head: [76, -128],
-  mouth: [116, -112],
-  center: [0, -40],
+  head: [114, -120],
+  mouth: [156, -102],
+  center: [-10, -30],
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck over a short sand body',
-  k: 0.98,
-  dx: -3,
+  k: 0.787,
+  dx: -13,
+  dy: 0,
 });
 
+/** Stage 2: coiled on the sand, rattle tail raised behind, neck drawn back in a striking S. */
 const LOOP: P[] = [
-  [-52, -58, 7],
-  [-76, -78, 10],
-  [-106, -58, 13],
-  [-104, -22, 16],
-  [-70, -17, 18],
-  [-26, -21, 21],
-  [16, -22, 22],
-  [50, -30, 22],
-  [72, -72, 21],
-  [54, -112, 20],
-  [60, -142, 19],
+  [-92, -132, 7],
+  [-100, -104, 10],
+  [-96, -70, 13],
+  [-74, -36, 16],
+  [-38, -20, 19],
+  [4, -20, 21],
+  [42, -30, 22],
+  [60, -58, 21],
+  [42, -94, 20],
+  [26, -126, 19],
+  [40, -154, 18],
 ];
 const duneloop = form({
   id: 'duneloop',
@@ -190,53 +213,91 @@ const duneloop = form({
       'body',
       'body',
       1,
-      {
-        ...scales,
-        marking: { kind: 'spots', fill: 'second', n: 11, size: 0.13, seed: 5, area: [0, 0, 1, 0.85] },
-      },
+      scales,
+      el('base', -30, -26, 86, 24),
       pa('base', tube(LOOP)),
-      ...keels(LOOP, 2, 9),
-      flank(LOOP, 1),
+      ...spots([-90, -84], [-30, -32], [44, -86]),
+      ...keels(LOOP, 3, 9),
+      flank(LOOP, 3),
       ...rattle(LOOP, 3),
+      crust(-120, 70, -24, 6),
     ),
-    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(88, -154, 40, 26, -8)),
-    belly(LOOP, 4),
+    px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(70, -164, 40, 26, 6)),
+    belly(LOOP, 3, [-120, 70, -24, 6]),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [86, -161],
-      [106, -164],
+      [68, -171],
+      [88, -170],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
     lid: 0.15,
     tilt: 0.4,
   },
-  head: [86, -156],
-  mouth: [120, -142],
+  head: [68, -166],
+  mouth: [104, -148],
   center: [-10, -50],
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck and a tail curled into a loop',
-  k: 0.92,
-  dx: -2,
+  k: 1.028,
+  dx: 3,
+  dy: -2,
 });
 
-const STAR: P[] = [
-  [-40, -73, 8],
-  [-60, -99, 11],
-  [-100, -91, 15],
-  [-108, -47, 19],
-  [-80, -24, 21],
-  [-36, -26, 23],
-  [8, -29, 24],
-  [40, -49, 24],
-  [50, -99, 23],
-  [28, -143, 22],
-  [36, -187, 20],
-  [62, -207, 19],
+/** Stage 3: the body wound up into a tall tower of three stacked coils, the neck rearing from the top. */
+const RINGS: P[][] = [
+  [
+    [-56, -140, 21],
+    [-30, -128, 23],
+    [2, -124, 24],
+    [32, -128, 24],
+    [54, -140, 23],
+  ],
+  [
+    [-88, -92, 25],
+    [-46, -78, 27],
+    [0, -74, 28],
+    [44, -78, 28],
+    [82, -92, 26],
+  ],
+  [
+    [-150, -14, 10],
+    [-112, -24, 22],
+    [-64, -26, 29],
+    [0, -24, 31],
+    [62, -28, 30],
+    [110, -44, 28],
+  ],
 ];
+const NECK: P[] = [
+  [40, -134, 23],
+  [62, -178, 22],
+  [52, -224, 21],
+  [62, -262, 20],
+  [92, -284, 19],
+];
+/** A pale star on the night-blue stripe at point i of a coil. */
+const star = (pts: P[], i: number) => {
+  const [x, y] = band(pts)[i] as P;
+  return sub(ci('extra', R(x), R(y), 10), 0.4);
+};
+/** One coil of the tower: a tube with the star stripe and a star; the bottom coil is soil-crusted. */
+const coil = (id: string, pts: P[], z: number, at: number, soil = false) =>
+  px(
+    id,
+    'body',
+    z,
+    { ...scales, role: id === 'coil1' ? 'hook' : undefined },
+    pa('base', tube(pts)),
+    ...[pts[pts.length - 1] as P, ...(soil ? [] : [pts[0] as P])].map(([x, y, r]) => ci('base', x, y, r)),
+    mk(pa('accent', tube(band(pts)))),
+    star(pts, at),
+    ...(soil ? [crust(-170, 120, -18, 7), ...rattle(pts, 3)] : []),
+  );
+
 const starcoil = form({
   id: 'starcoil',
   family,
@@ -247,40 +308,41 @@ const starcoil = form({
     px(
       'body',
       'body',
-      1,
-      { ...scales, role: 'hook' },
-      pa('base', tube(STAR)),
-      mk(pa('accent', tube(band(STAR)))),
-      mk(ci('extra', -100, -64, 7)),
-      mk(ci('extra', -50, -40, 7)),
-      mk(ci('extra', 14, -46, 7)),
-      mk(ci('extra', 38, -112, 7)),
-      lw('M-100 -64L-50 -40L14 -46L38 -112', 0.55),
-      ...keels(STAR, 3, 10, 'extra'),
-      ...rattle(STAR, 3),
+      1.2,
+      scales,
+      pa('base', tube(RINGS[0] as P[])),
+      ci('base', -56, -140, 21),
+      pa('base', tube(NECK)),
+      mk(pa('accent', tube(band(RINGS[0] as P[])) + tube(band(NECK)))),
+      star(RINGS[0] as P[], 1),
+      star(NECK, 2),
+      ...keels(NECK, 1, 3, 'extra'),
     ),
-    px('head', 'head', 3, scales, ...head(90, -210, 42, 28, -8)),
-    belly(STAR, 4),
+    belly(NECK, 0, undefined, 0.42),
+    coil('coil2', RINGS[1] as P[], 1.6, 1),
+    coil('coil1', RINGS[2] as P[], 1.8, 3, true),
+    px('head', 'head', 3, scales, ...head(124, -284, 44, 29, 14)),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [88, -216],
-      [108, -219],
+      [122, -294],
+      [142, -289],
     ],
-    size: 20,
+    size: 27,
     iris: 'accent',
     lid: 0.2,
     tilt: 0.5,
   },
-  head: [88, -212],
-  mouth: [124, -198],
-  center: [-10, -60],
+  head: [122, -288],
+  mouth: [152, -262],
+  center: [0, -90],
   motion: motion('slither', 'strike', 0.4, 0.03),
   anatomy: ['noLegs', 'jaws', 'tail'],
-  hook: 'rears tall; a night-blue stripe with pale stars runs down its back',
-  k: 0.9,
-  dx: 2,
+  hook: 'winds up into a tall tower of coils; a night-blue stripe with pale stars runs down its back',
+  k: 0.701,
+  dx: -1,
+  dy: -5,
 });
 
 export default {

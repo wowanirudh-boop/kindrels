@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/kizzgrub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -528,5 +528,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kizzgrub:
     'A heath-moor emperor-moth caterpillar whose bristle warts build static as it crawls through the heather; grown huge, it rears up like a sphinx and lightning arcs between its tufts.',
   kizzbristle:
-    'Rears its front half upright like a sphinx on gripping prolegs, true legs held up in front. Before a storm the heath is said to crackle where Kizzbristles stand up out of the heather.',
+    'Rears its front half upright like a sphinx on gripping prolegs, head tucked down and true legs held up in front. Before a storm the heath is said to crackle where Kizzbristles stand up out of the heather.',
 };

@@ -2,6 +2,7 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
   ci,
+  dustKick,
   earLeaf,
   el,
   form,
@@ -15,6 +16,7 @@ import {
   po,
   provenance,
   px,
+  strata,
   sub,
   tube,
   tuft,
@@ -90,6 +92,13 @@ function tail(pts: [number, number, number][], tip: XY, to: XY, w: number) {
   ];
 }
 
+/** Terra cue for a body ellipse (cx, rx): slate rock strata banding the back, like its stone plates. */
+const earth = (cx: number, rx: number, bands: number[], thick: number) =>
+  strata('accent', cx - rx, cx + rx, bands, thick, 5);
+
+/** Terra cue: a dust kick on the ground at a pushing-off or stamping foot. */
+const dust = (at: XY, r: number, dir: 1 | -1) => dustKick('second', at, r, dir, 3);
+
 /** A short foreleg held at the chest, with a small paw. */
 const arm = (a: XY, b: XY, r: number) => [
   ca('base', a[0], a[1], b[0], b[1], r, r * 0.85),
@@ -140,6 +149,7 @@ const rubbun = form({
       4,
       { ...fur, belly: { fill: 'second', depth: 0.38 } },
       el('base', -8, -76, 40, 48, -12),
+      ...earth(-8, 40, [-104], 11),
     ),
     pc('legs', 'legBN', 5, ...hind([-20, -56], [6, -34], [-22, -9], [44, -9], 23, 9, 1)),
     pc('arm', 'legFN', 6, ...arm([38, -94], [48, -74], 7)),
@@ -209,8 +219,10 @@ const rubspring = form({
       el('base', 2, -106, 64, 46, -22),
       lw('M-26 -128Q-14 -122 -4 -130', 0.6),
       lw('M2 -142Q14 -136 24 -144', 0.6),
+      ...earth(2, 64, [-136, -112], 13),
     ),
     pc('legs', 'legBN', 5, ...hind([-28, -88], [6, -60], [-34, -46], [-66, -9], 30, 10, 2)),
+    pc('dust', 'legBN', 0, ...dust([-96, -4], 22, -1)),
     pc('arm', 'legFN', 6, ...arm([54, -114], [78, -100], 8)),
     px(
       'head',
@@ -269,6 +281,7 @@ const rubblejack = form({
       ),
     ),
     pc('earF', 'head', 1, ...ear([46, -206], [58, -280], 44, 8)),
+    pc('dust', 'legBF', 0, ...dust([46, -4], 18, 1)),
     pc('legsF', 'legBF', 2, ...hind([-30, -80], [-4, -48], [-36, -11], [44, -11], 32, 11, 3, true)),
     pc('armF', 'legFF', 3, ...arm([36, -140], [56, -118], 9)),
     px(
@@ -279,6 +292,7 @@ const rubblejack = form({
       el('base', -6, -110, 58, 66, -8),
       lw('M-40 -110Q-30 -104 -22 -112', 0.6),
       lw('M-36 -150Q-26 -144 -18 -152', 0.6),
+      ...earth(-6, 58, [-156, -128], 13),
     ),
     pc('legs', 'legBN', 5, ...hind([-12, -86], [34, -106], [22, -68], [70, -46], 34, 12, 3, true)),
     pc('arm', 'legFN', 6, ...arm([46, -134], [66, -108], 10)),

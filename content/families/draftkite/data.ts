@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   draftkite:
     'A high-pass kite dragon: crimson wing membranes stretched taut on long finger-struts like kite sails, and a very long tail ending in a tasselled fin.',
   draftwyrm:
-    'Big and deep-chested with a long neck held high. On festival days the children of the pass fly crimson kites, and the Draftkites come down to race them.',
+    'Reared up on its hind legs with the forelegs clawing the air. On festival days the children of the pass fly crimson kites, and the Draftkites come down to race them.',
 };

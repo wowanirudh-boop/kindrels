@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  dustKick,
+  el,
+  form,
+  hemBand,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  strata,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'wallowmud';
 /** Olive mud skin, pale clay belly, clay-red warts, brows and plates, dark horn spades. */
@@ -59,6 +76,15 @@ function head(x: number, y: number, w: number, h: number) {
     lw(`M${r(x + w * 0.7)} ${r(y - h * 0.32)}L${r(x + w * 0.78)} ${r(y - h * 0.26)}`, 0.7),
   ];
 }
+
+/**
+ * Terra cue for the body ellipse (cx, cy, rx, ry): a jagged crust of red clay mud caked over
+ * the lower body, and a band of pale dried clay across the flank.
+ */
+const caked = (cx: number, cy: number, rx: number, ry: number, clay: number) => [
+  hemBand('accent', cx - rx, cx + rx * 0.7, cy + ry * 0.46, ry, { n: 6, h: ry * 0.32, jag: true }),
+  ...strata('second', cx - rx, cx + rx * 0.5, [clay], Math.max(11, ry * 0.2), 5),
+];
 
 /** Brow horns: a pointed fleshy horn rising up and back from the top of each eye bump. */
 function brows(x: number, y: number, w: number, h: number, len: number, bw: number) {
@@ -142,7 +168,14 @@ const wallowmud = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...hindLeg([-30, -60], [6, -40], [-26, -14], 34, 22).slice(0, 3)),
     pc('armF', 'legFF', 2, ...arm([46, -52], [60, -14], 10)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.38 } }, el('base', -14, -66, 78, 46, -12)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.38 } },
+      el('base', -14, -66, 78, 46, -12),
+      ...caked(-14, -66, 78, 46, -84),
+    ),
     px('warts', 'body', 3, { role: 'hook' }, ...warts(-14, -66, 78, 46, [156, 136, 116, 96, 78], 11)),
     pc('legs', 'legBN', 4, ...hindLeg([-46, -58], [-4, -30], [-50, -12], 30, 26)),
     pc('arm', 'legFN', 5, ...arm([60, -58], [76, -14], 12)),
@@ -179,7 +212,14 @@ const wallowquake = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...hindLeg([-30, -74], [10, -48], [-24, -16], 44, 26).slice(0, 3)),
     pc('armF', 'legFF', 2, ...arm([54, -84], [66, -16], 13)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.34 } }, el('base', -12, -86, 86, 60, -20)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.34 } },
+      el('base', -12, -86, 86, 60, -20),
+      ...caked(-12, -86, 86, 60, -104),
+    ),
     px(
       'plates',
       'body',
@@ -189,6 +229,8 @@ const wallowquake = form({
       ...crust(-12, -86, 60, 38, 160, 90, 3, -2, 16),
     ),
     pc('legs', 'legBN', 5, ...hindLeg([-50, -72], [0, -38], [-54, -14], 38, 32)),
+    // Terra cue: a kick of dried mud dust behind the heel spades as it braces to slam.
+    pc('dust', 'legBN', 0, ...dustKick('second', [-62, -4], 19, -1, 3)),
     pc('arm', 'legFN', 6, ...arm([70, -90], [86, -16], 15)),
     px('head', 'head', 7, { belly: { fill: 'second', depth: 0.3 } }, ...head(80, -130, 58, 36)),
     px('brows', 'crest', 8, { role: 'feature' }, ...brows(80, -130, 58, 36, 30, 18)),

@@ -5,6 +5,8 @@ import {
   claws,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lf,
   lw,
   mk,
@@ -16,8 +18,8 @@ import {
   provenance,
   px,
   sub,
-  tube,
   tuft,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'sootflit';
@@ -63,6 +65,16 @@ function wing(sh: XY, wr: XY, tips: XY[], back: XY, depth: number, embers = true
   );
   return out;
 }
+
+/**
+ * Ghost cue: the soot body trails off below into broad smoke lobes (no feet), the trail fading
+ * to a pale hem at `hem` and below, with one inner curl line.
+ */
+const smokeTail = (a: XY, b: XY, len: number, angle: number, hem: number): Prim[] => [
+  wispTrail('base', a, b, len, { angle, lobes: 3, curl: 0.8 }),
+  hemBand('second', a[0] - len, b[0] + 20, hem, len, { n: 3, h: 9 }),
+  lw(`M${a[0] + 14} ${a[1] + 14}Q${a[0] + 4} ${a[1] + len * 0.4} ${a[0] + 18} ${a[1] + len * 0.6}`, 0.6),
+];
 
 /** A tall pointed ear with an ember-lit inner ear. */
 const ear = (base: XY, tip: XY, w: number, bend: number, inner = true): Prim[] => [
@@ -115,18 +127,7 @@ const sootflit = form({
       'tail1',
       2,
       { role: 'hook', surface: 'matte' },
-      pa(
-        'second',
-        tube([
-          [0, -110, 26],
-          [-6, -78, 20],
-          [6, -52, 14],
-          [26, -40, 9],
-          [38, -50, 6],
-        ]),
-      ),
-      sub(lf('second', -10, -74, -40, -40, 16, 6), 0.45),
-      lw('M-8 -92Q-16 -76 -6 -62', 0.6),
+      ...smokeTail([-34, -110], [32, -104], 84, 116, -46),
     ),
     px(
       'wing',
@@ -164,7 +165,7 @@ const sootflit = form({
     ),
     pc('ear', 'earN', 6, ...ear([22, -184], [48, -232], 30, -4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'round',
     at: [
       [4, -166],
@@ -172,7 +173,7 @@ const sootflit = form({
     ],
     size: 26,
     iris: 'accent',
-  },
+  }),
   head: [8, -160],
   mouth: [40, -140],
   center: [0, -120],
@@ -215,21 +216,7 @@ const sootwraith = form({
       'tail1',
       2,
       { role: 'hook', surface: 'matte' },
-      pa(
-        'second',
-        tube([
-          [0, -118, 26],
-          [-14, -86, 21],
-          [-8, -52, 16],
-          [14, -28, 12],
-          [42, -20, 9],
-          [58, -34, 7],
-          [50, -50, 5],
-        ]),
-      ),
-      sub(lf('second', -14, -80, -50, -46, 18, 8), 0.45),
-      sub(lf('second', 2, -46, -20, -6, 14, -6), 0.45),
-      lw('M-12 -100Q-22 -80 -12 -60', 0.6),
+      ...smokeTail([-50, -128], [46, -114], 112, 84, -54),
     ),
     px(
       'wing',
@@ -271,15 +258,15 @@ const sootwraith = form({
     ),
     pc('ear', 'earN', 6, ...ear([20, -206], [42, -252], 26, -4)),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'keen',
     at: [
       [6, -192],
       [26, -194],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
-  },
+  }),
   head: [10, -186],
   mouth: [38, -168],
   center: [0, -134],
