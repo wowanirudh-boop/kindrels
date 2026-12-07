@@ -106,7 +106,7 @@ export const PILOT_FAMILIES = [
   'sepiro',
   'sereclaw',
   'spindot',
-  'sporestar',
+  'spangbask',
   'thornash',
   'thumpot',
   'whorlip',

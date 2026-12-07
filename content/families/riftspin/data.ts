@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'riftspin',
       root: 'riftspin',
-      forms: ['riftspin', 'riftweave', 'riftloom'],
+      forms: ['riftspin', 'riftlasso', 'riftloom'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
-            to: 'riftweave',
+            to: 'riftlasso',
             ep: 100,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'riftweave',
+        id: 'riftlasso',
         index: 621,
         familyId: 'riftspin',
         stage: 2,
         final: false,
-        name: 'Riftweave',
+        name: 'Riftlasso',
         types: ['electric', 'rock'],
         base: {
           hp: 58,
@@ -725,7 +725,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'riftweave',
+        formId: 'riftlasso',
         habitats: ['rifts between floating islands', 'fjord cliff cracks', 'ruined towers in the canopy'],
         climates: ['cold', 'forest'],
         underground: false,
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   riftspin:
     'A slate stone spider of the floating islands whose abdomen grows pale quartz points charged with cyan current. The spiderling crouches with a big head and three small points; it stalks on long arched legs with its abdomen tipped up under a bigger crown, and grown it rears on its back legs, front legs raised, its abdomen cracked open like a geode round a glowing cyan core.',
-  riftweave:
+  riftlasso:
     'Stalks on long arched legs, one front leg reaching out ahead, its abdomen tipped up under a bigger crown of four large quartz points with a cyan crackle seam across it.',
   riftloom:
     'Rears on its back legs with its front legs raised high. Gondola engineers once followed the cyan glow of Riftloom geodes along the rifts at night to find where the rock was sound enough to anchor the first cables.',

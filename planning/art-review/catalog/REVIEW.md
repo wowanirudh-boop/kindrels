@@ -5,7 +5,7 @@ Reviewer: the creatures integrator, by looking at the sheets in this folder (one
 ## Scope
 
 - 360 catalog families (800 forms) from P01–P16, every slot of `content/catalog/plan.json` bound once.
-- 32 pilot families (12 pilot A, 20 pilot B; 74 forms) stay **outside the catalog as extras**: no slot was free, and the few slots their shapes fit (pilot types and stages) hold production families at or near the bar (Halnip vs Pebclaw, Plasmeda vs Prongstat, Dazfume and Phosella vs Brimbub, Dormorel and Peatsnail vs Sporestar). Their art is kept; their field indexes start at 801.
+- 32 pilot families (12 pilot A, 20 pilot B; 74 forms) stay **outside the catalog as extras**: no slot was free, and the few slots their shapes fit (pilot types and stages) hold production families at or near the bar (Halnip vs Pebclaw, Plasmeda vs Prongstat, Dazfume and Phosella vs Brimbub, Dormorel and Peatsnail vs Spangbask). Their art is kept; their field indexes start at 801.
 - Renamed forms keep their old names in the older sheets (`planning/art-review/pilot-b/*.png`, the batch sheets in `production/`); the Markdown records were updated.
 
 ## Whole-catalog checks
@@ -40,13 +40,13 @@ Scale: A at the accepted pilot finish throughout; B mostly at or near the bar wi
 | P08 | shared | B− | Good: Logcub, Leamling, Lycespin. Lurewisp a flower with a face; Loamsnout the third star-nosed mole; Lashrill another mantis-shrimp boxer. |
 | P09 | Canopy | C+ | Good: Mulchip, Mudlid, Mesmit, Mortwig. Meltbead is a glass dome with a flame on legs; Mushrime and Mittenbud faces on a cap and a bud; Mantlegrip is a plain legendary. |
 | P10 | shared | B− | Good: Noxfuzz, Nookfern, Noctkit, Obsipede. Nimbdip's four forms are one kingfisher; Oozeskip repeats Clodskip; Nettlepuff a fish head on a jelly. |
-| P11 | Sky Shelf | B− | Good: Pendusk, Peachflit, Prowlasp, Pyrepray. Poxpuff line a mushroom on legs; Pugrill another mantis-shrimp boxer; Pangroll repeats Ferrumble. |
-| P12 | shared | B− | Good: Rheokit, Rakulit, Riftspin, Ruckspur. Umbersnout the fourth star-nosed mole; Rockpika repeats Digbun; Ulucairn a jelly in a cairn. |
+| P11 | Sky Shelf | B− | Good: Pendusk, Peachflit, Prowlasp, Pyrepray. Poxpuff line a mushroom on legs; Pugstilt another mantis-shrimp boxer; Pangroll repeats Ferrumble. |
+| P12 | shared | B− | Good: Rheokit, Rakulit, Riftspin, Ruckspur. Umbersnout the fourth star-nosed mole; Rockpika repeats Digbun; Ulufrond a jelly in a cairn. |
 | P13 | Iron Capital | B− | Good: Sparkflue, Smudgelid, Sablepinch, Scaldwade. Shockbarb the fifth mantis-shrimp boxer; Sedgejab repeats Dukehop's boxing hare; Seedgaze a sunflower with a face. |
 | P14 | shared | B− | Good: Torchkin, Twigjab, Tizzfly, Thrumbit. Thatchgeck (redrawn cap, still a face under a cap); Tickeen the third meerkat; Tuskpup another walrus. |
 | P15 | First Wilds | B | Good: Velkit, Veerpip, Wickwing, Wardnub, Yonderwing. Yewcurl a plant with a face; Vanacurl the third metal armadillo. |
 | P16 | shared | B | Good: Axomere branches, Exojab, Zincoil, Eonfern. Zoltpillar a mushroom with a face; Asterfist the fifth star-nosed mole; Zastrino another walrus. |
-| Pilots | extras | B | Pilot A fixes landed (Raggard, Hushfang, Sandsift). Sporestar is still a cap on legs. |
+| Pilots | extras | B | Pilot A fixes landed (Raggard, Hushfang, Sandsift). Spangbask is still a cap on legs. |
 
 ## Concept repeats across batches
 
@@ -54,7 +54,7 @@ The batches drew in parallel from region lists, so several animal concepts came 
 
 | Concept | Families |
 |---|---|
-| Mantis-shrimp boxer | Brawlkin (P01), Krilljab (P07), Lashrill (P08), Pugrill (P11), Shockbarb (P13) |
+| Mantis-shrimp boxer | Brawlkin (P01), Krilljab (P07), Lashrill (P08), Pugstilt (P11), Shockbarb (P13) |
 | Star-nosed mole | Chasmole (P02), Holsnout (P06), Loamsnout (P08), Umbersnout (P12), Asterfist (P16) |
 | Walrus or tusked seal | Jutpup (P06), Kragtitan (P07), Slushtusk (P13), Tuskpup (P14), Zastrino (P16) |
 | Rolling armadillo or pill bug | Ferrumble (P04), Pangroll (P11), Vanacurl (P15), Bindlebug (P01) |
@@ -79,7 +79,7 @@ The batches drew in parallel from region lists, so several animal concepts came 
 11. **Jadebud** line (P06): a cactus with a face.
 12. **Mittenbud** line (P09): a bud with a face and mitten leaves; no clear animal or plant read.
 13. **Yewcurl** line (P15): a curled shoot with a face.
-14. **Ulucairn** (P12): a jelly sitting in a stone cairn; object read.
+14. **Ulufrond** (P12): a jelly sitting in a stone cairn; object read.
 15. **Gluedrip** line (P05): a red blob with stalks.
 16. **Shockbarb** line (P13): the fifth mantis-shrimp boxer (concept repeat).
 17. **Umbersnout** line (P12): the fourth star-nosed mole (concept repeat).

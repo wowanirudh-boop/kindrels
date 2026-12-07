@@ -11,10 +11,10 @@ Track T23c-stages. Sheets were rendered from main 68d48bf ("before") and from th
 
 The calibration method, the data and the rulings are in `planning/decisions/T23c-stages.md`. The data is `stages-b1-pairs.tsv` and the script is `stages-calibrate.py`.
 
-**Stage lint, current offenders** (flattest first; mean score): puddlop 0.55, fieldbore 0.54, brewdash 0.51, sporestar 0.50, dockpinch 0.49, pagofin 0.47, marblenip 0.47, pyrepray 0.45, oasthatch 0.44, pebclaw 0.42, nettlepuff 0.40, kalfrost 0.38, fernokap 0.38, torchkin 0.37, cobblecalf 0.37, mazemite 0.35, ryefawn 0.35, ohmbarb 0.35, boughkin 0.35, heedkit 0.34, ponderlet 0.34, nectwade 0.33, boilcalf 0.33, gloamray 0.32, forgling 0.32, newtflick 0.31, whirrmoth 0.31, kerafrill 0.31, phosella 0.30, vigilpod 0.30, cragpup 0.30, speckshell 0.30, whambud 0.29, onyxcoil 0.29, rusefist 0.29, wickwing 0.28, nookfern 0.28.
+**Stage lint, current offenders** (flattest first; mean score): puddlop 0.55, fieldbore 0.54, brewdash 0.51, spangbask 0.50, dockpinch 0.49, pagofin 0.47, marblenip 0.47, pyrepray 0.45, oasthatch 0.44, pebclaw 0.42, nettlepuff 0.40, kalfrost 0.38, fernokap 0.38, torchkin 0.37, cobblecalf 0.37, mazemite 0.35, ryefawn 0.35, ohmbarb 0.35, boughkin 0.35, heedkit 0.34, ponderlet 0.34, nectwade 0.33, boilcalf 0.33, gloamray 0.32, forgling 0.32, newtflick 0.31, whirrmoth 0.31, kerafrill 0.31, phosella 0.30, vigilpod 0.30, cragpup 0.30, speckshell 0.30, whambud 0.29, onyxcoil 0.29, rusefist 0.29, wickwing 0.28, nookfern 0.28.
 
 Most of these belong to other tracks or were outside this pass:
-- T23d: sporestar, dockpinch, marblenip, pebclaw, nettlepuff, mazemite, vigilpod.
+- T23d: spangbask, dockpinch, marblenip, pebclaw, nettlepuff, mazemite, vigilpod.
 - T23c-franchise: pagofin, oasthatch, nectwade, whambud.
 - gloamray carries type cues only; its B1 redraw (gloamtide) is still to do.
 

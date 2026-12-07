@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'ulubell',
       root: 'ulubell',
-      forms: ['ulubell', 'ulushroud', 'ulucairn'],
+      forms: ['ulubell', 'ulushroud', 'ulufrond'],
       homeRegion: 'sky-shelf',
       branching: true,
     },
@@ -254,7 +254,7 @@ export const FAMILY = defineFamily(
             conditions: [],
           },
           {
-            to: 'ulucairn',
+            to: 'ulufrond',
             ep: 160,
             conditions: [
               {
@@ -494,12 +494,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'ulucairn',
+        id: 'ulufrond',
         index: 639,
         familyId: 'ulubell',
         stage: 2,
         final: true,
-        name: 'Ulucairn',
+        name: 'Ulufrond',
         types: ['terra', 'ghost'],
         base: {
           hp: 80,
@@ -745,7 +745,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'ulucairn',
+        formId: 'ulufrond',
         habitats: [
           'Sky Shelf shattered island ruins',
           'Iron Capital old bell towers',
@@ -765,6 +765,6 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     "A sky jelly that drifts through the shattered island ruins: a tall flared lavender bell with ringed eye spots on its rim, glowing ring organs inside and a deep violet inner bell showing through the open rim, ruffled oral arms and tentacles that stream back into ghostly wisps; grown, it becomes a lion's-mane jelly with a curtain of hair-fine tentacles, or settles on the island soil, its bell crusted with soil and stones and its tentacles spread like roots.",
   ulushroud:
     "Grows into a lion's-mane jelly: the bell flattens into a wide saucer with deep rim lobes, and a dense curtain of hair-fine tentacles in locks streams down and back as it drifts, each lock curling into a wisp. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.",
-  ulucairn:
+  ulufrond:
     'Comes down and stands on the soil: the flared bell grows big and heavy, its skirt caked in a jagged ochre soil crust with set stones. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
 };

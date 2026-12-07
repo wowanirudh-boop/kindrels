@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'brookskip',
       root: 'brookskip',
-      forms: ['brookskip', 'brookweaver'],
+      forms: ['brookskip', 'brookripple'],
       homeRegion: 'tidewater',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
           {
-            to: 'brookweaver',
+            to: 'brookripple',
             ep: 160,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'brookweaver',
+        id: 'brookripple',
         index: 40,
         familyId: 'brookskip',
         stage: 2,
         final: true,
-        name: 'Brookweaver',
+        name: 'Brookripple',
         types: ['bug'],
         base: {
           hp: 76,
@@ -492,7 +492,7 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
-        formId: 'brookweaver',
+        formId: 'brookripple',
         habitats: ['reed maze channels', 'mangrove pools', 'flooded catacomb cisterns'],
         climates: ['coast'],
         underground: true,
@@ -505,6 +505,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brookskip:
     'A raft spider that stands on the still water of the reed channels, feeling for prey through the water film with its long splayed legs; grown, it spreads flat on a ring of ripples and drums the water with its raised forelegs to call fish and fry into reach.',
-  brookweaver:
-    'A long low body with a row of cream spots on the abdomen. Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+  brookripple:
+    'A long low body with a row of cream spots on the abdomen. Fishers in the stilt towns tap the water with a reed to call a Brookripple, then follow its ripples to the fish.',
 };

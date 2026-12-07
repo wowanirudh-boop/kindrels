@@ -221,9 +221,9 @@ const riftspin = form({
   hook: 'a hunched slate spiderling with three pale quartz points on its round abdomen',
 });
 
-/* Riftweave: stalks with its abdomen tipped up under a bigger crown, the front legs reaching out ahead. */
-const riftweave = form({
-  id: 'riftweave',
+/* Riftlasso: stalks with its abdomen tipped up under a bigger crown, the front legs reaching out ahead. */
+const riftlasso = form({
+  id: 'riftlasso',
   family,
   plan: 'arachnid',
   cls: 'm',
@@ -516,5 +516,5 @@ const riftloom = form({
 
 export default {
   provenance: provenance('content/families/riftspin/brief.ts', batch, 3),
-  arts: [riftspin, riftweave, riftloom],
+  arts: [riftspin, riftlasso, riftloom],
 } satisfies FormArtModule;

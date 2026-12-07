@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('brookweaver'),
-      name: 'Brookweaver',
+      formId: formId('brookripple'),
+      name: 'Brookripple',
       stage: 2,
       from: formId('brookskip'),
       cls: 's',
@@ -59,5 +59,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Brook + skip (it skips over the water film); brook + weaver (it weaves rings of ripples).',
   alternates: ['Rillskater', 'Filmstrider'],
-  lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+  lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookripple, then follow its ripples to the fish.',
 };

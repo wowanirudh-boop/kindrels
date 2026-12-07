@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('pugrill'),
+  familyId: familyId('pugstilt'),
   version: 4,
   concept:
     'A skeleton shrimp of the shore beneath the Sky Shelf: a thin stick of beaded segments that perches upright, its short hooked hind legs gripping a hydroid stalk, and spars with a pair of big hinged jack-knife claws held up in a guard. Young, it is squat and hunched; it grows tall and upright, then armoured and spiked, lunging off its stalk with massive claw forearms.',
@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
   eyes: 'round house eyes set low on the side of the small head, maroon iris; keen at stage 2, stern at stage 3',
   stages: [
     {
-      formId: formId('pugrill'),
-      name: 'Pugrill',
+      formId: formId('pugstilt'),
+      name: 'Pugstilt',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       formId: formId('pugstrike'),
       name: 'Pugstrike',
       stage: 2,
-      from: formId('pugrill'),
+      from: formId('pugstilt'),
       cls: 'm',
       scale: 1,
       types: ['fighting'],
@@ -84,5 +84,5 @@ export const brief: FamilyBrief = {
   nameNotes:
     'Pug (pugilist, a boxer) + grill (krill, a small crustacean); pug + strike; pug + mauler. Names kept from version 1.',
   alternates: ['Pummelprawn', 'Pugsquill'],
-  lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
+  lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugstilt on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
 };

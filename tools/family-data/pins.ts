@@ -26,13 +26,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'surface tension: dimples under each foot and rings spreading from a drumming leg',
     ],
     habitats: ['reed maze channels', 'mangrove pools', 'flooded catacomb cisterns'],
-    lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+    lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookripple, then follow its ripples to the fish.',
     stages: {
       brookskip: {
         change: 'base: a big-headed spiderling on eight fringed legs, each foot dimpling the water',
         anatomy: ['legs', 'jaws'],
       },
-      brookweaver: {
+      brookripple: {
         change:
           'a longer abdomen, smaller head and higher-arched legs; the foot dimples widen into a ring of ripples it drums around itself',
         anatomy: ['legs', 'jaws'],
@@ -295,7 +295,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
         change: 'base: a small crouched spider with a round abdomen crowned by three quartz points',
         anatomy: ['legs', 'jaws'],
       },
-      riftweave: {
+      riftlasso: {
         change:
           'stands tall on high-arched legs and raises its front pair with a zigzag strand of cyan silk between them; the cluster grows to five crystals',
         anatomy: ['legs', 'jaws'],
@@ -1715,7 +1715,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  pugrill: {
+  pugstilt: {
     concept:
       'A skeleton shrimp of the shore beneath the Sky Shelf: a gaunt stick of a crustacean that stands upright on hooked hind legs clamped to a stone and spars with a pair of big hinged jack-knife claws held up in a guard. It grows taller and braced, then armoured and spiked, lunging off its stone with massive claw forearms.',
     hook: 'a gaunt upright stick-segmented body with big hinged jack-knife claws held up in a guard',
@@ -1728,9 +1728,9 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'tide pools on the shore beneath the shelf',
       'weed-grown stones where fallen Astra stone meets the sea',
     ],
-    lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
+    lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugstilt on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
     stages: {
-      pugrill: {
+      pugstilt: {
         change:
           'base: a small skeleton shrimp standing upright on three hooked hind legs on a stone, five body segments, one big claw raised in front of its face',
         anatomy: ['claws', 'legs', 'shell'],
@@ -1803,7 +1803,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  sporestar: {
+  spangbask: {
     concept:
       'An earthstar fungus that walks: a papery spore sac raised on its own split star rays, puffing spores from a beaked pore.',
     hook: 'a puffball sac standing on split, pointed star rays used as legs, with a beaked pore puffing spores',
@@ -1812,13 +1812,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'puffballs releasing spore clouds when tapped, and moss cushions on forest soil',
     ],
     habitats: ['old forest floor', 'mossy banks under the first trees'],
-    lore: 'Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
+    lore: 'Children in the First Wilds tap a Spangbask for luck; it answers with a puff of spores and walks off offended.',
     stages: {
-      sporestar: {
+      spangbask: {
         change: 'base: a squat sac on six short split rays, puffing a small spore cloud',
         anatomy: ['legs'],
       },
-      sporegrove: {
+      spangcrest: {
         change:
           'more and longer rays, one lifted mid-stride; a mossy rim on the collar and soil mounds gathered at its feet; a bigger spore puff',
         anatomy: ['legs'],
@@ -1912,7 +1912,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
           'leans forward into a drift; the bell grows tall and its rim lobes lengthen into a hanging shroud veil; the tentacles stream far behind in long wisps',
         anatomy: ['tentacles', 'noLegs', 'floating'],
       },
-      ulucairn: {
+      ulufrond: {
         change:
           'turns upside down and settles on the soil: the bell flattens into a wide pad on the ground with its rim lobes pressed out like gripping feet; the oral arms rise upward as wavy lavender fronds with frost frills, curling tips and pebbles caught in them (a ground-dwelling, upward-reaching silhouette)',
         anatomy: ['tentacles', 'noLegs', 'roots'],
@@ -2186,7 +2186,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
           'base: a small round snail with a big head; a coiled brass shell with one flared bowl-rim lip and a short spire',
         anatomy: ['shell', 'noLegs'],
       },
-      dinbellow: {
+      dingchime: {
         change: 'longer foot and a raised neck; a second flared bowl-rim ridge grows along the whorl',
         anatomy: ['shell', 'noLegs'],
       },

@@ -355,7 +355,7 @@ const SPECS: readonly RouteSpec[] = [
     rel: [520, 600],
     story: 560,
     ai: 'defensive',
-    team: ['pugrill', 'lazepup', ['zestink', 'zestoxin']],
+    team: ['pugstilt', 'lazepup', ['zestink', 'zestoxin']],
     intro: 'The tide brings up Astra chips from below. I keep them. Want to try for one?',
     defeat: 'Here. Not that one. This one.',
   },

@@ -144,7 +144,7 @@ export const FJORD_SHARED_FORMS = ids([
   'rheowyrm',
   'rheostorm',
   'riftspin',
-  'riftweave',
+  'riftlasso',
   'riftloom',
   'lurewisp',
   'lurebog',

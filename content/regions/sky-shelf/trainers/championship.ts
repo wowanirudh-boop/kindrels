@@ -123,7 +123,7 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
     member('rushpip', 'rushgale'),
     member('ponderlet'),
     member('pebblume'),
-    member('pugrill'),
+    member('pugstilt'),
     member('purlgob'),
     member('pinnabud'),
     member('urslow', 'ursorbit'),

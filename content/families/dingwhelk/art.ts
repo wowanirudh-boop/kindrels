@@ -177,8 +177,8 @@ const dingwhelk = form({
 });
 
 /** Stage 2: stretched out in a long glide, shell laid back, neck lifted high and reaching forward. */
-const dinbellow = form({
-  id: 'dinbellow',
+const dingchime = form({
+  id: 'dingchime',
   family,
   plan: 'shelled',
   cls: 'm',
@@ -290,5 +290,5 @@ const dingthrum = form({
 
 export default {
   provenance: provenance('content/families/dingwhelk/brief.ts', 'p03', 1),
-  arts: [dingwhelk, dinbellow, dingthrum],
+  arts: [dingwhelk, dingchime, dingthrum],
 } satisfies FormArtModule;

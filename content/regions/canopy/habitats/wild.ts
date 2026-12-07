@@ -383,7 +383,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'logcub logsmolder logblaze nubhowl nubbellow nubthunder oasthatch oastrunner oastcrown nimbdip ' +
       'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadethorn ' +
       'jadefrond langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
-      'jetwisp jetswift jetcyclone riftspin riftweave riftloom thrumbit thrumcoil thrumline oozeskip ' +
+      'jetwisp jetswift jetcyclone riftspin riftlasso riftloom thrumbit thrumcoil thrumline oozeskip ' +
       'oozewade oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
       'tinselstilt fieldbore fieldtusk cowlwhip cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
       'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +

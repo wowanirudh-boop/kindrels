@@ -17,7 +17,7 @@ import {
   wraps,
 } from '../../art/plans/kit';
 
-const family = 'pugrill';
+const family = 'pugstilt';
 /** Brick-red chitin, sand-tan wraps and mouthparts, sea-teal gill paddles, deep maroon spines and fingers. */
 const palette = {
   base: '#C8453A',
@@ -115,7 +115,7 @@ function gnathopod(
 const grip = (pts: XY[], rad: number) => jointLeg('base', pts, rad, { hook: 'extra', knees: true });
 
 interface Shrimp {
-  id: 'pugrill' | 'pugstrike' | 'pugmauler';
+  id: 'pugstilt' | 'pugstrike' | 'pugmauler';
   cls: 's' | 'm' | 'l';
   /** Body joints from the hips up to the neck, and each segment's half-thickness. */
   body: XY[];
@@ -237,11 +237,11 @@ function shrimp(o: Shrimp) {
 }
 
 /**
- * Pugrill: a squat young skeleton shrimp standing hunched on its hooked hind legs, a big round
+ * Pugstilt: a squat young skeleton shrimp standing hunched on its hooked hind legs, a big round
  * head with large eyes, three thick segments curled forward and both claws up in a boxer's guard.
  */
-const pugrill = shrimp({
-  id: 'pugrill',
+const pugstilt = shrimp({
+  id: 'pugstilt',
   cls: 's',
   body: [
     [-30, -46],
@@ -464,6 +464,6 @@ const pugmauler = shrimp({
 });
 
 export default {
-  provenance: provenance('content/families/pugrill/brief.ts', 'ART2-C', 4),
-  arts: [pugrill, pugstrike, pugmauler],
+  provenance: provenance('content/families/pugstilt/brief.ts', 'ART2-C', 4),
+  arts: [pugstilt, pugstrike, pugmauler],
 } satisfies FormArtModule;

@@ -38,7 +38,7 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
 
 | Family | Reading | Stage IoU | Judgment (what is still weak at 48 px) |
 |---|---|---|---|
-| brookskip | raft spider on the water film | 40 | Low and star-spread now, columns gone. The striped head and abdomen look alike at card size, and Brookweaver is a low mound plus the raised drumming legs. |
+| brookskip | raft spider on the water film | 40 | Low and star-spread now, columns gone. The striped head and abdomen look alike at card size, and Brookripple is a low mound plus the raised drumming legs. |
 | cowlwhip | whip scorpion (vinegaroon) | 26 | Distinct whip tail and raised spiny palps. Stage 1 can read as a cat with its tail up, and the hood crescent is small. |
 | dartmite | jumping spider | 41–57 | The big front eyes and boxy head read. Dartmite and Dartlunge differ mainly by tilt and the raised hind knee, and the steel cap is close to a helmet. |
 | gnashnip | sun spider | 37 | Huge forward jaws read; legs fan from one thorax. The lime palp tips can read as antennae, and Gnashfang's crossed jaws read as one big gape. |

@@ -49,7 +49,7 @@ export const PILOT_B = [
   'palipede',
   'sereclaw',
   'whirrmoth',
-  'sporestar',
+  'spangbask',
 ] as const;
 
 export interface Family {

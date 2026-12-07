@@ -231,8 +231,8 @@ const b2 = body({
   ],
 });
 
-const brookweaver = form({
-  id: 'brookweaver',
+const brookripple = form({
+  id: 'brookripple',
   family,
   plan: 'arachnid',
   cls: 's',
@@ -352,5 +352,5 @@ const brookweaver = form({
 
 export default {
   provenance: provenance('content/families/brookskip/brief.ts', 'T23c', 2),
-  arts: [brookskip, brookweaver],
+  arts: [brookskip, brookripple],
 } satisfies FormArtModule;

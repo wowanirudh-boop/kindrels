@@ -36,7 +36,7 @@ Regenerate with `node tools/art-review/run.mjs pilot-b x planning/art-review/pil
 | Palipede → Shroudipede → Phantipede | myriapod | ghost/bug ×3 | First Wilds | A pale blind cave millipede of ring segments with teal glow pores (hook), jointed legs and a tail fraying into ghostly tongues; 6, 9 and 11 rings; Phantipede rears its front third into an arch. |
 | Sereclaw → Sereblade | mantid | bug/dark ×2 | Canopy Ruins | A wine dead-leaf mantis: veined leaf shield on the thorax, triangular head, crescent raptorial forelegs with dark hooks (hook). Sereblade adds a hooded leaf crest and folded leaf wings, blades raised. |
 | Whirrmoth → Tempestmoth | moth | air/bug ×2 | Sky Shelf | A hummingbird hawk-moth: furry thorax, banded abdomen, swept crescent forewings (hook), small orange hindwings, a fanned tail tuft. Tempestmoth is longer, wings swept further, proboscis uncoiled. |
-| Sporestar → Sporegrove | fungus | terra/grass ×2 | First Wilds | An earthstar fungus: an ochre spore sac with a beaked pore standing on split star rays (hook) with a cream inner layer. Sporegrove has more, longer rays in a stride, moss tufts and a soil mound. |
+| Spangbask → Spangcrest | fungus | terra/grass ×2 | First Wilds | An earthstar fungus: an ochre spore sac with a beaked pore standing on split star rays (hook) with a cream inner layer. Spangcrest has more, longer rays in a stride, moss tufts and a soil mound. |
 
 **Type coverage.** All 19 types are a primary type of at least one family (electric twice: Zingfish and Prongstat); 19 of the 20 families have at least one dual-typed form (Prongstat's line is pure electric). **Regions:** Tidewater 3, Terrace 2, Starwell 2, Fjord 3, Canopy 4, Sky Shelf 2, Iron Capital 1, First Wilds 3.
 
@@ -57,7 +57,7 @@ Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
   - Pebclaw line: structure good, legs stick-like; the two stages differ mainly by the crag and claw size (67% overlap).
   - Palipede line: the ghost tail reads more as a feather fan than smoke; antenna tips are a little cartoony.
   - Sereclaw line: walking legs stilt-like; the dark crescent cue is small at icon size.
-- **Weak:** Sporestar and Sporegrove. They read as a sac on star rays, but this is still close to "a round body with a face on legs", the closest thing in the batch to an object with a face. The spore puff is not drawn (every drawn version read as an object). A redesign candidate if the reviewer agrees.
+- **Weak:** Spangbask and Spangcrest. They read as a sac on star rays, but this is still close to "a round body with a face on legs", the closest thing in the batch to an object with a face. The spore puff is not drawn (every drawn version read as an object). A redesign candidate if the reviewer agrees.
 
 ## Pilot A fixes (`pilot-a-fixes.png`)
 
@@ -88,7 +88,7 @@ Looked at in the contact sheet, the icons, the line-up and beside the MVP rows.
 
 ## Known weak spots
 
-- Sporestar line (see above); Thumpjaw and Blarehorn at icon size; Sepiro line plainness.
+- Spangbask line (see above); Thumpjaw and Blarehorn at icon size; Sepiro line plainness.
 - The 10-unit thickness floor makes heron legs, spider legs and the moth proboscis heavier than the animals'.
 - Dark bases (Nocivet line, Forgling line before its revision) lose interior detail; the Forgling base was lightened to #474B5C for this reason.
 - Kiteray, Raydrake and Vaultmanta were not touched (not on the fix list), and remain among the plainer pilot A forms.

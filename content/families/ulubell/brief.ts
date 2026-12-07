@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   habitats: ['Sky Shelf shattered island ruins', 'Iron Capital old bell towers', 'First Wilds misty hollows'],
   plan: 'tentacled',
   motion:
-    'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulucairn sways its heavy bell and slams it down',
+    'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulufrond sways its heavy bell and slams it down',
   typeLogic:
     'Psychic: it reads thoughts through the rose rings around its eyes and the ring organs in its bell (circles, symmetry). Ghost: it drifts without feet and its tentacles fade into curling wisps. The terra branch comes down onto the island soil: its flared bell grows a jagged crust of soil with set stones (ochre #B39A72, its extra colour), its tentacles spread over the ground like roots and pebbles catch in its oral arms.',
   palette: {
@@ -73,8 +73,8 @@ export const brief: FamilyBrief = {
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
-      formId: formId('ulucairn'),
-      name: 'Ulucairn',
+      formId: formId('ulufrond'),
+      name: 'Ulufrond',
       stage: 2,
       from: formId('ulubell'),
       cls: 'm',
@@ -88,8 +88,8 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Must stay a living jelly: a real bell with rim lobes, oral arms and tapering tentacles, never a bell-shaped object or a lamp with a face. Ulucairn carries no stacked cairn: only a soil crust with set stones on its skirt and loose pebbles in its oral arms.',
-    'Ulucairn must not read as coral, an anemone or a potted plant: keep the standing bell with rim eyes and ring organs, the frilled oral arms and the curled wisp tips.',
+    'Must stay a living jelly: a real bell with rim lobes, oral arms and tapering tentacles, never a bell-shaped object or a lamp with a face. Ulufrond carries no stacked cairn: only a soil crust with set stones on its skirt and loose pebbles in its oral arms.',
+    'Ulufrond must not read as coral, an anemone or a potted plant: keep the standing bell with rim eyes and ring organs, the frilled oral arms and the curled wisp tips.',
     'Not Bloomote: that is a round, pink-lilac dome hanging its arms straight down; Ulubell is a tall flared bell with a dark inner rim, leaning and streaming its tentacles back.',
     'No crown, frill collar or hat-like cap; no grin on the bell.',
     'Archetypes avoided: a blue jellyfish with red crystal orbs; a floating purple gas ghost with a grin; a squid-like dark creature.',

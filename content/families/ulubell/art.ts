@@ -348,7 +348,7 @@ const ulushroud = form({
   hook: "a wide saucer bell over a lion's-mane curtain of hair-fine tentacles streaming back, each lock curling into a wisp",
 });
 
-/** Ulucairn: lavender pad, frost-white fronds, rose rings, ochre pebbles and soil. */
+/** Ulufrond: lavender pad, frost-white fronds, rose rings, ochre pebbles and soil. */
 const cairnPalette = {
   base: '#B4A0DC',
   second: '#EEE8FA',
@@ -360,7 +360,7 @@ const stone = { surface: 'stone' } as const;
 const pebble = (x: number, y: number, r: number) => sub(ci('extra', x, y, r), 0.45);
 
 /*
- * Ulucairn: the jelly has come down onto the island soil. Its bell still stands, but it has
+ * Ulufrond: the jelly has come down onto the island soil. Its bell still stands, but it has
  * grown a crust of soil strata and set stones, and its tentacles spread over the ground like roots
  * that grip the soil, each tip still curling into a wisp; the frilled oral arms hang to the
  * ground with pebbles caught in them.
@@ -369,8 +369,8 @@ const tC = frame(0, -46, 0);
 const cairnEyes: XY[] = [tC(-60, 2), tC(60, 2)];
 /** A rooting tentacle over the ground through world points [x, y, radius], tip curled up. */
 const root = (pts: [number, number, number][]) => wisp(I, pts);
-const ulucairn = form({
-  id: 'ulucairn',
+const ulufrond = form({
+  id: 'ulufrond',
   family,
   plan: 'tentacled',
   cls: 'm',
@@ -475,5 +475,5 @@ const ulucairn = form({
 
 export default {
   provenance: provenance('content/families/ulubell/brief.ts', 'art2-d', 4),
-  arts: [ulubell, ulushroud, ulucairn],
+  arts: [ulubell, ulushroud, ulufrond],
 } satisfies FormArtModule;

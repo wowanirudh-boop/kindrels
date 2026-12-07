@@ -18,7 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 type XY = [number, number];
-const family = 'sporestar';
+const family = 'spangbask';
 const batch = 'art2-d';
 /** Warm ochre hide, cream rosette spots, belly, claws and dust, moss-green spine fringe, deep blue display throat. */
 const palette = {
@@ -137,8 +137,8 @@ const dust = (x: number, w: number, h: number): Prim =>
   );
 
 /** Stage 1: a flat, big-headed young agama basking with its belly on warm ground, tail curled up. */
-const sporestar = form({
-  id: 'sporestar',
+const spangbask = form({
+  id: 'spangbask',
   family,
   plan: 'saurian',
   cls: 'xs',
@@ -243,8 +243,8 @@ const sporestar = form({
  * throat fan flares, a tall moss crest with spore knobs stands along neck and spine, and the tail
  * streams straight back along the ground. Pale digging claws and a dust kick at the forefeet.
  */
-const sporegrove = form({
-  id: 'sporegrove',
+const spangcrest = form({
+  id: 'spangcrest',
   family,
   plan: 'saurian',
   cls: 's',
@@ -352,6 +352,6 @@ const sporegrove = form({
 });
 
 export default {
-  provenance: provenance('content/families/sporestar/brief.ts', batch, 4),
-  arts: [sporestar, sporegrove],
+  provenance: provenance('content/families/spangbask/brief.ts', batch, 4),
+  arts: [spangbask, spangcrest],
 } satisfies FormArtModule;

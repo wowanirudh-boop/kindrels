@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('sporestar'),
+  familyId: familyId('spangbask'),
   version: 4,
   concept:
     "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
@@ -37,8 +37,8 @@ export const brief: FamilyBrief = {
   eyes: 'keen, two, on a flat triangular agama head',
   stages: [
     {
-      formId: formId('sporestar'),
-      name: 'Sporestar',
+      formId: formId('spangbask'),
+      name: 'Spangbask',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -48,10 +48,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs'],
     },
     {
-      formId: formId('sporegrove'),
-      name: 'Sporegrove',
+      formId: formId('spangcrest'),
+      name: 'Spangcrest',
       stage: 2,
-      from: formId('sporestar'),
+      from: formId('spangbask'),
       cls: 's',
       scale: 1,
       types: ['terra', 'grass'],
@@ -62,10 +62,10 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Danger list: a quadruped with a plant bulb on its back. The grass here is a low moss fringe along the spine, never a bulb or flower.',
-    'Roster: Lithgaze (mauve sea lizard with carved rune plates) - Sporestar is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and the other monitor lizards, Cymbolt (teal frilled lizard): different hue, pattern and crest.',
+    'Roster: Lithgaze (mauve sea lizard with carved rune plates) - Spangbask is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and the other monitor lizards, Cymbolt (teal frilled lizard): different hue, pattern and crest.',
   ],
   nameNotes:
     'Spore + star: the starred agama\'s star spots, an echo of earthstars on its mossy forest floor; spore + grove for the moss crest. "Spore" now only echoes the moss.',
   alternates: ['Puffstar', 'Earthstride'],
-  lore: 'Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.',
+  lore: 'Children in the First Wilds tap a Spangbask for luck; it bobs its head at them and stalks off offended.',
 };

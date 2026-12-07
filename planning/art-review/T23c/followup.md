@@ -62,7 +62,7 @@ The wraps are charcoal, not cream. In cream they pushed that colour's share to 1
 - `rig.ts` uses it for the eye layer.
 - `svgFrame` frames `artBounds(art, true)`, with eyes counted at their drawn reach.
 - The art's measured size still counts half-size eyes. That size drives the scale, lint, metrics, the bake manifest and the ground shadow, so no lint result changes. (Counting drawn eyes there too had pushed five forms and two yardsticks over the size, aspect or fill limits.)
-- The seven `eyeCap()`s are removed: cuspecter, dockpinch, marblenip, nacrab, pebclaw, sporegrove, vigilpod. Their manifest heights drop by 2–5 units, because the caps were their top.
+- The seven `eyeCap()`s are removed: cuspecter, dockpinch, marblenip, nacrab, pebclaw, spangcrest, vigilpod. Their manifest heights drop by 2–5 units, because the caps were their top.
 
 ## Rebake: 78 forms, all intended
 
@@ -70,8 +70,8 @@ The bake hash (`tools/art-review/bakehash.mjs`) was compared against integ-w17 o
 
 | Cause | Forms |
 |---|---|
-| Eye-cap removal | 7: cuspecter, dockpinch, marblenip, nacrab, pebclaw, sporegrove, vigilpod |
-| Eye-extent kit fix only: an eye is a frame edge, so the frame grows to hold its outline (the art is unchanged) | 42: axofen, axoglow, axomere, axotarn, axowraith, brazmoth, brimbub, brimboil, cogwhorl, dinbellow, dingthrum, gelmoth, hauntmite, hoarsprig, ignilorn, ignisage, ignitad, jadebud, jadethorn, jadewraith, lampbeam, lampip, leycoil, newtflick, newtshade, newtwraith, oozeskip, outcrag, oxsickle, peatsnail, plushfleece, quallveil, revspool, rungkin, rungwarden, silkchime, smeltflue, tarnewtle, wallowmud, whirbolt, whirdart, zoltpillar |
+| Eye-cap removal | 7: cuspecter, dockpinch, marblenip, nacrab, pebclaw, spangcrest, vigilpod |
+| Eye-extent kit fix only: an eye is a frame edge, so the frame grows to hold its outline (the art is unchanged) | 42: axofen, axoglow, axomere, axotarn, axowraith, brazmoth, brimbub, brimboil, cogwhorl, dingchime, dingthrum, gelmoth, hauntmite, hoarsprig, ignilorn, ignisage, ignitad, jadebud, jadethorn, jadewraith, lampbeam, lampip, leycoil, newtflick, newtshade, newtwraith, oozeskip, outcrag, oxsickle, peatsnail, plushfleece, quallveil, revspool, rungkin, rungwarden, silkchime, smeltflue, tarnewtle, wallowmud, whirbolt, whirdart, zoltpillar |
 | Anatomy cues | 27 forms, as in the table above (cogwhorl also in the kit-fix row) |
 | dukehop Fighting cue | 3: dukehop, dukejab, dukevolt |
 
