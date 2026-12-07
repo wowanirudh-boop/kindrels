@@ -36,7 +36,7 @@ const fLeg = (pts: XY[], r = 5.4) => aLeg('base', pts, r);
 
 /** The cream side stripe along head and abdomen: the raft spider's mark. */
 const stripe = (x0: number, y0: number, x1: number, y1: number, w: number, bend: number) =>
-  mk(lf('second', x0, y0, x1, y1, w, bend));
+  sub(lf('second', x0, y0, x1, y1, w, bend), 0.45);
 
 /**
  * Raft-spider legs spread like a star on the water: each leg leaves the body at angle `deg`
@@ -68,7 +68,7 @@ function star(
 }
 
 const B1: XY = [0, -62];
-const F1: [number, number, number, number] = [0, -46, 100, 44];
+const F1: [number, number, number, number] = [0, -48, 108, 46];
 
 const brookskip = form({
   id: 'brookskip',
@@ -78,7 +78,7 @@ const brookskip = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...star(B1, F1, [-24, -66, -114, -156], 40, false)),
+    pc('legsF', 'legBF', 1, ...star(B1, F1, [-24, -66, -114, -156], 48, false)),
     px(
       'abdomen',
       'tail1',
@@ -88,12 +88,12 @@ const brookskip = form({
       lw('M-22 -104Q-38 -98 -54 -102', 0.55),
     ),
     pc('body', 'body', 3, ...carapace('base', 30, -66, 32, 25, -4), ...fangs('extra', 'second', 54, -48, 0.85, 16)),
-    pc('legsN', 'legBN', 4, ...star(B1, F1, [154, 116, 64, 26], 48, true)),
+    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B1, F1, [156, 116, 64, 24], 52, true)),
     px(
       'stripe',
       'body',
       5,
-      { role: 'hook' },
+      {},
       stripe(-80, -62, -2, -68, 15, 6),
       stripe(4, -56, 60, -54, 12, 4),
     ),
@@ -109,14 +109,13 @@ const brookskip = form({
   head: [40, -68],
   mouth: [56, -28],
   center: [0, -62],
-  dy: 2,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'a big-headed brown spiderling with a cream stripe down each side, legs spread like a star on water dimples',
 });
 
 const B2: XY = [-4, -56];
-const F2: [number, number, number, number] = [-6, -30, 102, 30];
+const F2: [number, number, number, number] = [-6, -32, 104, 28];
 
 const brookweaver = form({
   id: 'brookweaver',
@@ -126,7 +125,7 @@ const brookweaver = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-4, -26, 106, 24, 5.2)),
+    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-4, -28, 106, 24, 5.2)),
     pc(
       'legsF',
       'legBF',
@@ -153,12 +152,12 @@ const brookweaver = form({
       lw('M-60 -88Q-74 -82 -90 -84', 0.55),
     ),
     pc('body', 'body', 3, ...carapace('base', 26, -58, 30, 22, -4), ...fangs('extra', 'second', 48, -44, 0.8, 16)),
-    pc('legsN', 'legBN', 4, ...star(B2, F2, [160, 120, 64], 42, true, false)),
+    px('legsN', 'legBN', 4, { role: 'hook' }, ...star(B2, F2, [160, 120, 64], 42, true, false)),
     px(
       'stripe',
       'body',
       5,
-      { role: 'hook' },
+      {},
       stripe(-100, -58, 0, -56, 14, 5),
       stripe(2, -50, 52, -48, 11, 3),
     ),
