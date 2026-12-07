@@ -72,9 +72,9 @@ export const DESCRIBED_KINDS = [
   'staminaChange',
   'revive',
   'call',
-  'windup',
+  'charge',
   'combo',
-  'comboInterrupted',
+  'chargeInterrupted',
   'comboStopped',
   'item',
   'capture',
@@ -223,12 +223,14 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
       return [bt('ev.revive', { name })];
     case 'call':
       return [bt('ev.call', { side: sideName(e.side as SideId), call: ctx.callName(e.callId as string) })];
-    case 'windup':
-      return [bt('ev.windup', { name, combo: ctx.comboName(e.comboId as string) })];
+    case 'charge': {
+      const what = e.comboId ? ctx.comboName(e.comboId as string) : ctx.moveName(e.moveId as MoveId);
+      return [bt('ev.charge', { name, what })];
+    }
     case 'combo':
       return [bt('ev.combo', { name, combo: ctx.comboName(e.comboId as string) })];
-    case 'comboInterrupted':
-      return [bt('ev.comboInterrupted', { name })];
+    case 'chargeInterrupted':
+      return [bt('ev.chargeInterrupted', { name })];
     case 'comboStopped':
       return [bt('ev.comboStopped', { name })];
     case 'item':

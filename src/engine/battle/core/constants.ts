@@ -16,11 +16,6 @@ export const STAMINA_COST: Readonly<Record<StaminaTier, number>> = Object.freeze
   powerful: 40,
 });
 
-/** Combo costs (§3.2): max(floor, round(factor × (a + b))); signature combos are flat. */
-export const COMBO_COST_FLOOR = 50;
-export const COMBO_COST_FACTOR = 0.8;
-export const SIGNATURE_COMBO_COST = 75;
-
 /** Mastery can cut a move's cost by at most 20% (the variant's `staminaCostMul`). */
 export const MIN_STAMINA_COST_MUL = 0.8;
 

@@ -1,30 +1,51 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  muzzle,
+  pa,
+  pc,
+  provenance,
+  px,
+  scaleRows,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'curlguard';
 /** Rust-red forged scales, cream skin, steel claws (the metal cue), a brass nose. */
 const palette = { base: '#A8473C', second: '#F0DDBE', accent: '#A9BCCB', extra: '#E8B040' };
 const plates = { surface: 'glossy' } as const;
 
-/** A row of overlapping scales: a scalloped line from (x0, y0) to (x1, y1) with `n` scallops. */
-function scales(x0: number, y0: number, x1: number, y1: number, n: number, depth: number): string {
-  let d = `M${x0} ${y0}`;
-  for (let i = 1; i <= n; i++) {
-    const x = x0 + ((x1 - x0) * i) / n;
-    const y = y0 + ((y1 - y0) * i) / n;
-    const mx = x0 + ((x1 - x0) * (i - 0.5)) / n;
-    const my = y0 + ((y1 - y0) * (i - 0.5)) / n;
-    d += `Q${Math.round(mx)} ${Math.round(my + depth)} ${Math.round(x)} ${Math.round(y)}`;
-  }
-  return d;
-}
+/** A scallop seam across a limb at (x, y) of radius r (two scales, free edges pointing back). */
+const scallop = (x: number, y: number, r: number) =>
+  `M${Math.round(x)} ${Math.round(y - r * 0.8)}Q${Math.round(x - r * 0.7)} ${Math.round(y - r * 0.4)} ${Math.round(x)} ${Math.round(y)}Q${Math.round(x - r * 0.7)} ${Math.round(y + r * 0.4)} ${Math.round(x)} ${Math.round(y + r * 0.8)}`;
 
-/** A scaled forearm end with three long steel digging claws curving down and forward. */
-const paw = (x: number, y: number, r: number) => [
-  lf('accent', x, y - r * 0.5, x + r * 1.7, y + r * 0.3, r * 0.62, 5),
-  lf('accent', x - r * 0.1, y, x + r * 1.5, y + r * 0.95, r * 0.62, 5),
-  lf('accent', x - r * 0.3, y + r * 0.45, x + r * 1.1, y + r * 1.5, r * 0.62, 5),
-  ci('base', x, y, r * 0.8),
+/** A scaled forearm ending in a cream paw with three long steel digging claws curving forward. */
+const forearm = (sx: number, sy: number, ex: number, ey: number, r: number) => [
+  ca('base', sx, sy, ex, ey, r, r * 0.88),
+  lw(scallop(sx + (ex - sx) * 0.25, sy + (ey - sy) * 0.25, r), 0.7),
+  lw(scallop(sx + (ex - sx) * 0.6, sy + (ey - sy) * 0.6, r), 0.7),
+  sub(el('second', ex + r * 0.3, ey + r * 0.2, r * 0.75, r * 0.62), 0.5),
+  ...claws(
+    'accent',
+    [
+      [ex + r * 0.75, ey - r * 0.4],
+      [ex + r * 0.95, ey + r * 0.15],
+      [ex + r * 0.7, ey + r * 0.65],
+    ],
+    r * 1.15,
+    40,
+    0.45,
+  ),
 ];
 
 const curlguard = form({
@@ -35,13 +56,32 @@ const curlguard = form({
   palette,
   surface: 'matte',
   pieces: [
-    pc('feet', 'legFN', 1, el('second', -50, -12, 30, 12), el('second', 18, -12, 30, 12)),
+    pc(
+      'feet',
+      'legFN',
+      1,
+      el('second', -50, -12, 30, 12),
+      el('second', 18, -12, 30, 12),
+      ...claws(
+        'accent',
+        [
+          [44, -16],
+          [36, -11],
+        ],
+        14,
+        0,
+        0.2,
+      ),
+      ln('M30 -20Q32 -12 30 -4'),
+    ),
     px(
       'tail',
       'tail1',
       1,
       { ...plates, role: 'feature' },
       pa('base', 'M-80 -60C-130 -80 -128 -170 -70 -184C-96 -150 -96 -100 -50 -76Z'),
+      lw('M-112 -150Q-98 -140 -100 -124', 0.7),
+      lw('M-110 -110Q-94 -102 -90 -88', 0.7),
     ),
     px(
       'body',
@@ -49,9 +89,7 @@ const curlguard = form({
       2,
       plates,
       ci('base', -16, -96, 86),
-      lw(scales(-84, -150, -30, -176, 3, 14), 0.8),
-      lw(scales(-100, -96, -24, -132, 4, 14), 0.8),
-      lw(scales(-92, -40, -10, -70, 4, 14), 0.8),
+      ...scaleRows('base', -16, -96, 86, 86, 5, 30, { span: [0.02, 0.82] }),
     ),
     px(
       'head',
@@ -59,26 +97,18 @@ const curlguard = form({
       3,
       plates,
       ci('base', 50, -132, 54),
-      el('second', 74, -116, 36, 38),
-      ca('second', 90, -110, 120, -102, 18, 12),
-      ci('extra', 122, -102, 10),
-      lf('base', 30, -170, 100, -160, 26, -6),
-      ln('M94 -90Q102 -86 110 -90'),
+      mk(el('second', 72, -112, 40, 40)),
+      ...scaleRows('base', 36, -164, 40, 22, 2, 18, { span: [0.1, 0.7] }),
+      ...muzzle('second', 104, -106, 26, 15, { nose: 'extra', rot: 8 }),
+      lf('base', 30, -168, 6, -150, 22, 4),
     ),
-    px(
-      'fists',
-      'armN',
-      4,
-      { ...plates, role: 'hook' },
-      ca('base', 34, -86, 64, -74, 17, 15),
-      ...paw(70, -72, 20),
-    ),
+    px('fists', 'armN', 4, { ...plates, role: 'hook' }, ...forearm(28, -88, 64, -78, 20)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [60, -142],
-      [84, -146],
+      [60, -140],
+      [84, -144],
     ],
     size: 24,
     iris: 'extra',
@@ -89,7 +119,7 @@ const curlguard = form({
   motion: motion('bob', 'slam', 0.5, 0.03),
   anatomy: ['hands', 'legs', 'tail', 'claws'],
   hook: 'a ball of overlapping forged scales with a clawed paw raised in guard',
-  k: 0.94,
+  k: 0.92,
   dx: -2,
 });
 
@@ -106,41 +136,73 @@ const platefist = form({
       'tail1',
       1,
       plates,
-      ca('base', -40, -62, -100, -26, 20, 10),
-      lw(scales(-50, -70, -96, -40, 2, 10), 0.7),
+      ca('base', -40, -62, -104, -22, 22, 11),
+      lw(scallop(-60, -50, 18), 0.7),
+      lw(scallop(-84, -36, 15), 0.7),
     ),
     px(
       'armF',
       'armF',
       1,
       { ...plates, role: 'feature' },
-      ca('base', -14, -172, 30, -150, 17, 15),
-      ca('base', 30, -150, 62, -178, 16, 14),
-      ...paw(68, -182, 20),
+      ca('base', -14, -172, 30, -152, 17, 15),
+      ...forearm(30, -152, 60, -178, 16),
     ),
-    pc('legF', 'legBN', 2, ca('base', -30, -88, -40, -26, 22, 15), el('second', -40, -12, 28, 11)),
+    pc(
+      'legF',
+      'legBN',
+      2,
+      ...limb({
+        hip: [-30, -96],
+        knee: [-36, -56],
+        ankle: [-40, -22],
+        thigh: 26,
+        shin: 18,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'second',
+        footLen: 56,
+        claws: 'accent',
+        dir: 1,
+      }),
+    ),
     px(
       'body',
       'body',
       3,
       plates,
       el('base', -6, -124, 58, 76),
-      lw(scales(-56, -176, 30, -184, 4, 14), 0.8),
-      lw(scales(-62, -128, 40, -130, 5, 14), 0.8),
-      lw(scales(-56, -80, 36, -82, 4, 14), 0.8),
+      mk(el('second', 40, -116, 30, 62, -8)),
+      ...scaleRows('base', -18, -124, 46, 76, 6, 24, { to: 'down', span: [0, 0.96] }),
     ),
-    pc('legN', 'legFN', 4, ca('base', 18, -88, 32, -26, 24, 17), el('second', 46, -12, 32, 11)),
+    pc(
+      'legN',
+      'legFN',
+      4,
+      ...limb({
+        hip: [18, -96],
+        knee: [26, -56],
+        ankle: [30, -22],
+        thigh: 28,
+        shin: 19,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'second',
+        footLen: 60,
+        claws: 'accent',
+      }),
+      lw(scallop(22, -84, 22), 0.7),
+    ),
     px(
       'head',
       'head',
       5,
       plates,
       ci('base', 10, -206, 38),
-      el('second', 32, -196, 24, 20),
-      ca('second', 40, -194, 66, -190, 13, 9),
-      ci('extra', 68, -190, 8),
-      lf('base', -10, -232, 46, -224, 20, -4),
-      ln('M40 -180Q48 -177 56 -181'),
+      mk(el('second', 30, -196, 28, 22)),
+      ...scaleRows('base', -2, -222, 30, 18, 2, 16, { span: [0.05, 0.7] }),
+      ...muzzle('second', 56, -190, 20, 11, { nose: 'extra', rot: 4 }),
+      lf('base', -12, -230, -30, -216, 20, 4),
     ),
     px(
       'armN',
@@ -148,9 +210,7 @@ const platefist = form({
       6,
       { ...plates, role: 'hook' },
       ca('base', 16, -166, 40, -112, 21, 18),
-      ca('base', 40, -112, 90, -134, 19, 17),
-      lw(scales(36, -130, 84, -148, 2, 8), 0.7),
-      ...paw(96, -136, 24),
+      ...forearm(40, -112, 90, -134, 19),
     ),
   ],
   eyes: {
@@ -159,20 +219,20 @@ const platefist = form({
       [14, -210],
       [32, -212],
     ],
-    size: 19,
+    size: 20,
     iris: 'extra',
   },
   head: [10, -206],
   mouth: [62, -180],
   center: [0, -124],
-  k: 0.95,
-  dx: -4,
+  k: 0.93,
+  dx: -2,
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['hands', 'legs', 'tail', 'claws'],
   hook: 'two huge scale-plated forearms with steel digging claws, raised in a guard',
 });
 
 export default {
-  provenance: provenance('content/families/curlguard/brief.ts', 'pilot-a-v2', 4),
+  provenance: provenance('content/families/curlguard/brief.ts', 'pilot-a-v3', 4),
   arts: [curlguard, platefist],
 } satisfies FormArtModule;

@@ -356,7 +356,9 @@ export class CommandPanel {
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
       o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
       o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
-      o.interruptible ? h('span', {}, bt('cmd.interruptible')) : null,
+      o.priority !== undefined
+        ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
+        : null,
       hint ? h('span', { class: 'kb-opt__hint' }, hint) : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
     ];

@@ -91,8 +91,9 @@ describe('Combat Specialist', () => {
       const { events } = tRun(s, [script('a', [useCombo(c)]), watcher('w', views)]);
       return { paid: total(events, 'stamina', 'cost', byUid('a')) };
     };
-    expect(run(false).paid).toBe(50);
-    expect(run(true).paid).toBe(40);
+    // tap (10) + hammer (25), summed (owner answer M1b); ×0.8 with the passive.
+    expect(run(false).paid).toBe(35);
+    expect(run(true).paid).toBe(28);
   });
 
   it('Focus also raises the target’s power by 10%', () => {
@@ -262,7 +263,7 @@ describe('secondary class', () => {
     );
     expect(
       total(tRun(s, [script('a', [useCombo(c)]), resting('w')]).events, 'stamina', 'cost', byUid('a')),
-    ).toBe(45);
+    ).toBe(32);
 
     const rally = secondary('warden', 'beastmaster', 'rally');
     expect(rally.callMods).toEqual({ rally: [{ kind: 'restoreStamina', amount: 15 }] });

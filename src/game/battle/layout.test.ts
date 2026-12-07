@@ -86,15 +86,20 @@ describe('size classes against the stage boxes', () => {
     expect(classHeightDp(entry('spirewhal'), 'singles', 'foe')).toBeCloseTo(classDisplayPx('xl') * 0.75, 6);
   });
 
-  it('draws colossal and xl at scale 1.1 at their class height in the 170 dp foe box (singles, wide)', () => {
+  it('draws xl at scale 1.1 at its class height in the 170 dp foe box (singles, wide); colossal fits the box', () => {
     const box = battleLayout(wide, 'singles').stages.foe[0];
     if (!box) throw new Error('no box');
     expect(box.h).toBe(170);
-    for (const id of ['stub-colossal', 'stub-xl-big', 'spirewhal']) {
+    for (const id of ['stub-xl-big', 'spirewhal']) {
       const p = stageSprite(entry(id), box, 'foe', 'singles');
       expect(p.by).toBe('class');
       expect(p.heightDp).toBeLessThanOrEqual(170);
     }
+    // Since the 88 × 1.2^k size table (style v3), colossal at scale 1.1 (181 dp) is taller than the
+    // box allows, so it is drawn at the box limit, still taller than any xl.
+    const c = stageSprite(entry('stub-colossal'), box, 'foe', 'singles');
+    expect(c.by).toBe('box');
+    expect(c.heightDp).toBeGreaterThan(stageSprite(entry('stub-xl-big'), box, 'foe', 'singles').heightDp);
   });
 
   it('keeps the class order: a taller class is never drawn shorter in the same box', () => {

@@ -81,6 +81,10 @@ These answers override `design/GDD.md` wherever they differ (notably GDD v0.33's
 
 - REVIEW.md D8: in the story draft, the rival Nadia leaves competition for the Liberation Front, but §6 v0.39 says every rival keeps competing for world number one. Proposed fix: she argues with the Front but keeps competing.
 
+### Combo strength (asked 2026-12-07, after T13c)
+- **Answer:** keep the combo rules as they are and judge in playtest. T25 re-measures with combos on both sides; a per-battle combo cap is built as a switch, off by default.
+- Context: with two combos per creature, combos-on beat combos-off 83–90% (target ≤ 65%).
+
 ## Owner actions (not decisions)
 
 - **Deployment.** Create a Cloudflare Workers project for this repository, linked to `main`, as for the prototype. Not needed until there is something playable (vertical slice, wave 4).
