@@ -46,7 +46,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['terra'],
-      change: 'longer and higher on its legs; adds raised basalt column scutes along the spine',
+      change:
+        'its spine scales rise into raised basalt columns, warm from the sun on the black sand; it is longer and higher on its legs',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

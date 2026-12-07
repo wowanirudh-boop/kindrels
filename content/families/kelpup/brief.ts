@@ -51,7 +51,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'rises into a semi-upright four-limbed crouch; the tail grows into a long thick rudder',
+      change:
+        'its tail grows into a long, thick rudder and it rises into a semi-upright crouch, ready to dive; the kelp ruff lengthens along its neck',
       anatomy: ['legs', 'hands', 'tail', 'jaws'],
     },
     {
