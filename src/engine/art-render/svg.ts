@@ -30,7 +30,15 @@ import {
   primPathData,
   primRings,
 } from './geometry';
-import { displayHeightPx, INTERIOR_LINE_FACTOR, LOD_BOX_PX, OUTLINE_L } from './style';
+import {
+  displayHeightPx,
+  INTERIOR_LINE_FACTOR,
+  INTERIOR_LINE_MIN_PX,
+  LOD_BOX_PX,
+  OUTLINE_L,
+  OUTLINE_MIN_PX,
+  OUTLINE_SHARE,
+} from './style';
 
 /** Far-side bones (N = near, F = far) are drawn darker for depth. */
 const FAR_SIDE = /^(?:legFF|legBF|armF|wingF|earF)$/;
@@ -88,10 +96,24 @@ export interface SvgFrame {
   widthPx: number;
   heightPx: number;
   pxPerUnit: number;
+  /** The outline drawn, in screen px (icon: as asked; card and rig: a share of the art height). */
+  outlinePx: number;
   outlineUnits: number;
 }
 
-/** Works out the viewBox and the outline width in units so that the outline is `outlinePx` on screen. */
+/**
+ * The outline width drawn for an art `artPx` tall: `OUTLINE_SHARE` of it, between
+ * `OUTLINE_MIN_PX` and the cap `outlinePx` (style v3). Icons keep `outlinePx` exactly.
+ */
+export function outlineForHeight(lod: ArtLod, outlinePx: number, artPx: number): number {
+  if (lod === 'icon') return outlinePx;
+  return Math.max(Math.min(OUTLINE_MIN_PX, outlinePx), Math.min(outlinePx, artPx * OUTLINE_SHARE));
+}
+
+/**
+ * Works out the viewBox and the outline width in units: `outlinePx` on screen at icon size, and
+ * `outlineForHeight` (a share of the drawn height, capped at `outlinePx`) on cards and the rig.
+ */
 export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOptions = {}): SvgFrame {
   const b0 = artBounds(art);
   const b = { ...b0 };
@@ -106,7 +128,8 @@ export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOpt
   if (lod === 'rig') {
     const pxPerUnit =
       displayHeightPx(art.size.cls, art.size.scale, o.format ?? 'singles') / (b0.maxY - b0.minY);
-    const w = outlinePx / pxPerUnit;
+    const opx = outlineForHeight(lod, outlinePx, (b0.maxY - b0.minY) * pxPerUnit);
+    const w = opx / pxPerUnit;
     const pad = w + margin / pxPerUnit;
     const vb: [number, number, number, number] = [b.minX - pad, b.minY - pad, bw + 2 * pad, bh + 2 * pad];
     return {
@@ -114,13 +137,15 @@ export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOpt
       widthPx: vb[2] * pxPerUnit,
       heightPx: vb[3] * pxPerUnit,
       pxPerUnit,
+      outlinePx: opx,
       outlineUnits: w,
     };
   }
   const box = o.boxPx ?? LOD_BOX_PX[lod];
   const inner = Math.max(bw, bh);
   const pxPerUnit = (box - 2 * outlinePx - 2 * margin) / inner;
-  const w = outlinePx / pxPerUnit;
+  const opx = outlineForHeight(lod, outlinePx, (b0.maxY - b0.minY) * pxPerUnit);
+  const w = opx / pxPerUnit;
   const side = box / pxPerUnit;
   const cx = (b.minX + b.maxX) / 2;
   const cy = (b.minY + b.maxY) / 2;
@@ -129,6 +154,7 @@ export function svgFrame(art: FormArt, lod: ArtLod, outlinePx: number, o: SvgOpt
     widthPx: box,
     heightPx: box,
     pxPerUnit,
+    outlinePx: opx,
     outlineUnits: w,
   };
 }
@@ -143,9 +169,17 @@ export const LOD_PX = {
   lineLength: 6,
 } as const;
 
-/** Interior line width in screen px: never below the 1.5 px detail floor. */
-export function interiorLinePx(outlinePx: number, weight = 1): number {
-  return Math.max(MIN_DETAIL_PX, outlinePx * INTERIOR_LINE_FACTOR * weight);
+/** Interior line width in screen px: never below the level of detail's floor (1.5 px at icon size). */
+export function interiorLinePx(outlinePx: number, weight = 1, lod: ArtLod = 'icon'): number {
+  return Math.max(INTERIOR_LINE_MIN_PX[lod], outlinePx * INTERIOR_LINE_FACTOR * weight);
+}
+
+/** Default outline weight of a sub-part (`Prim.inner`), as a fraction of the outline. */
+export const SUBPART_LINE = 0.5;
+/** A sub-part's own outline in screen px; none at icon size, where sub-parts merge into their piece. */
+export function subpartLinePx(outlinePx: number, weight: number, lod: ArtLod): number {
+  if (lod === 'icon') return 0;
+  return Math.max(INTERIOR_LINE_MIN_PX[lod], outlinePx * weight);
 }
 
 const ringsPath = (rings: Pt[][]) =>
@@ -175,6 +209,7 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
   const fr = svgFrame(art, lod, outlinePx, { ...o, shadow: shadowOn });
   const w = fr.outlineUnits;
   const k = fr.pxPerUnit;
+  const opx = fr.outlinePx;
   const sil = o.silhouette === true;
   const silFill = o.silhouetteColour ?? '#000000';
   const shadeOn = o.shade !== false && !sil;
@@ -215,11 +250,13 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
   for (const { p: piece, i } of order) {
     const far = FAR_SIDE.test(piece.bone) && shadeOn;
     const surf = pieceSurface(art, piece);
-    const fills = piece.prims.filter((q) => !q.mark && !isInteriorLine(q));
+    const solid = piece.prims.filter((q) => !q.mark && !isInteriorLine(q));
+    const fills = solid.filter((q) => q.inner === undefined);
+    const subs = solid.filter((q) => q.inner !== undefined);
     const marks = piece.prims.filter((q) => q.mark && !isInteriorLine(q));
     const lines = piece.prims.filter((q) => isInteriorLine(q));
     const g: string[] = [`<g data-piece="${piece.id}" data-bone="${piece.bone}">`];
-    const outlined = fills.filter((q) => !q.noOutline);
+    const outlined = solid.filter((q) => !q.noOutline);
     if (outlined.length) {
       g.push(
         `<g fill="${outline}" stroke="${outline}" stroke-width="${sw}" stroke-linejoin="round">${outlined
@@ -280,10 +317,21 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
           g.push(`<g clip-path="${clip()}">${hl.markup}</g>`);
       }
     }
+    // Sub-parts (thighs, toes, tufts, feathers, muzzles) over the piece, each with a finer outline.
+    for (const q of subs) {
+      const d = primPathData(q);
+      const sp = sil || q.noOutline ? 0 : subpartLinePx(opx, q.inner ?? SUBPART_LINE, lod);
+      if (sp > 0)
+        g.push(
+          `<path d="${d}" fill="${outline}" stroke="${outline}" stroke-width="${n2((2 * sp) / k)}" stroke-linejoin="round"/>`,
+        );
+      g.push(`<path d="${d}" fill="${colour(q.fill)}"/>`);
+      if (shadeOn) g.push(`<path d="${d}" fill="${overlay(surf, far)}"/>`);
+    }
     if (!sil && lines.length) {
       for (const q of lines) {
         if (lineLength(q) * k < LOD_PX.lineLength) continue;
-        const lw = interiorLinePx(outlinePx, q.w ?? 1) / k;
+        const lw = interiorLinePx(opx, q.w ?? 1, lod) / k;
         g.push(
           `<path d="${primPathData(q)}" fill="none" stroke="${outline}" stroke-width="${n2(lw)}" stroke-linecap="round" stroke-linejoin="round"/>`,
         );
@@ -302,7 +350,7 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(vx)} ${n2(vy)} ${n2(vw)} ${n2(vh)}" ` +
     `width="${n2(fr.widthPx)}" height="${n2(fr.heightPx)}" data-form="${art.formId}" data-lod="${lod}" ` +
-    `data-outline-px="${n2(outlinePx)}" data-outline-units="${n2(w)}">` +
+    `data-outline-px="${n2(opx)}" data-outline-units="${n2(w)}">` +
     (defs.length ? `<defs>${defs.join('')}</defs>` : '') +
     inner +
     '</svg>'

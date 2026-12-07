@@ -1,7 +1,9 @@
 /**
  * The battle features (combat draft §3.9; REVIEW.md C5, C14, P6; track T13): Calls and the CP
- * economy, combos (gate M1b: windup), items (gate M1c: `ItemPolicy`), capture, running, more
- * than one action per turn for a boss side, and the guard-an-ally and survive objectives.
+ * economy, combos (owner answer M1b: one action, full power, summed cost, the higher priority,
+ * no repeat two turns in a row), charge moves, items (gate M1c: `ItemPolicy`), capture,
+ * running, more than one action per turn for a boss side, and the guard-an-ally and survive
+ * objectives.
  *
  * The core owns the turn loop and calls this runtime at fixed points: when it asks for and
  * validates commands, builds the queue, executes a feature action, scores a hit, regenerates
@@ -47,15 +49,24 @@ import type { EffectRuntime } from '../effects/runtime';
 import { staminaCostOf, talentMoveSum } from '../effects/talents';
 import { callCostFor, callModsOf, classPassive, mergeCallEffects, passiveMax, passiveSum } from './classes';
 import { FIELD_TURNS_ADD_KIND, ITEM_USES_ADD_KIND, WITHDRAW_FOLLOW_UP_KIND } from './classKinds';
-import { comboCost, comboMoves, comboPowerMul, comboPriority, ownedCombo } from './combos';
+import {
+  comboCharges,
+  comboCost,
+  comboMoves,
+  comboPairAllowed,
+  comboPriority,
+  comboResolveOrder,
+  ownedCombo,
+} from './combos';
 import { WITHDRAW_KIND } from './kinds';
 import type { BattleFeatureOptions } from './options';
 import {
   BATTLE_ITEM_KINDS,
   BOSS_SIDE,
-  COMBO_INTERRUPT_COST_DIVISOR,
-  COMBO_RECOVERY_TURNS,
-  CONDITIONAL_COMBO_POWER_MUL,
+  CHARGE_INTERRUPT_COST_DIVISOR,
+  CHARGE_TURNS,
+  COMBO_REPEAT_LOCK_TURNS,
+  CONDITIONAL_COMBO_COST_MUL,
   COOP_COMBO_POWER_MUL,
   MAX_ACTIONS_PER_TURN,
   REACTION_TRIGGERS,
@@ -68,10 +79,12 @@ import { comboModeOf, conditionHolds, type ReactiveTrigger } from './triggers';
 /** Events the features add. Plain JSON, public, played in order by the UI. */
 export type FeatureEvent =
   | { kind: 'call'; side: SideId; callId: CallId; target: Who | null; cp: number; reaction: boolean }
-  | { kind: 'windup'; who: Who; comboId: ComboId }
+  /** A charge move, or a combo with one, begins charging; it resolves next turn. */
+  | { kind: 'charge'; who: Who; moveId?: MoveId; comboId?: ComboId }
+  /** An `interrupt` move or Disrupt broke the charge; the user paid part of the cost. */
+  | { kind: 'chargeInterrupted'; who: Who; cause: 'interrupt' | 'disrupt' }
   /** `trigger` is set when a reactive combo fires on it (track T13b). */
   | { kind: 'combo'; who: Who; comboId: ComboId; trigger?: ReactiveTrigger }
-  | { kind: 'comboInterrupted'; who: Who; comboId: ComboId; cause: 'interrupt' | 'crit' | 'disrupt' }
   | { kind: 'comboStopped'; who: Who; comboId: ComboId }
   | { kind: 'item'; side: SideId; itemId: ItemId; target: Who }
   | { kind: 'capture'; side: SideId; target: Who; orbId: ItemId; caught: boolean; odds: number }
@@ -126,10 +139,11 @@ export interface FeaturePort {
   ): void;
 }
 
-interface Windup {
-  comboId: ComboId;
-  cost: number;
-  cancelled: boolean;
+/** A charging Kindrel: the action it releases, the turn it began, and whether it broke. */
+interface Charge {
+  action: BattleAction;
+  since: number;
+  broken: boolean;
 }
 
 interface CoopFirst {
@@ -150,8 +164,9 @@ export class FeatureRuntime implements FeatureHost {
   private readonly items: [Partial<Record<ItemId, number>>, Partial<Record<ItemId, number>>];
   private readonly itemsUsed: [number, number] = [0, 0];
   private readonly runAttempts: [number, number] = [0, 0];
-  private readonly windups = new Map<KindrelUid, Windup>();
-  private readonly recovery = new Map<KindrelUid, number>();
+  private readonly charges = new Map<KindrelUid, Charge>();
+  /** Each Kindrel's last combo and the turn it resolved (the repeat rule). */
+  private readonly lastCombo = new Map<KindrelUid, { comboId: ComboId; turn: number }>();
   private readonly comboUses = new Map<KindrelUid, Map<ComboId, number>>();
   private readonly revealedMoves = new Set<KindrelUid>();
   private readonly revealedTalents = new Set<KindrelUid>();
@@ -312,6 +327,15 @@ export class FeatureRuntime implements FeatureHost {
       const actor =
         incoming && call?.withdraw?.slot === slot ? incoming : (activeAt(state, side, slot) as KindrelState);
       if (!actor || !isAble(actor)) this.fail(side, `slot ${slot} has no able Kindrel`);
+      // A charging Kindrel releases its charge: whatever was chosen for it is replaced (its
+      // extra actions as a boss rest).
+      const charge = this.chargeOf(actor);
+      if (charge) {
+        const forced: BattleAction = k === 0 ? { ...charge.action, slot } : { kind: 'rest', slot };
+        if (forced.kind === 'combo') combos++;
+        out.push({ slot, action: forced, actor, nth: k });
+        continue;
+      }
       const bad = () => this.fail(side, `illegal action ${JSON.stringify(action)}`);
       if (k > 0 && !['move', 'strain', 'rest', 'combo'].includes(action.kind)) bad();
       if (slot === followSlot && k === followNth && !this.followUpLegal(actor, action, followUpMax)) bad();
@@ -420,6 +444,7 @@ export class FeatureRuntime implements FeatureHost {
       if (w?.kind !== 'switch' || !requested.includes(w.slot)) bad('Withdraw needs a switch for a slot');
       const sw = w as { slot: SlotIndex; rosterIndex: number };
       const ks = activeAt(state, side, sw.slot) as KindrelState;
+      if (this.chargeOf(ks)) bad('a charging Kindrel cannot withdraw');
       if (
         !legalActionsOf(state, ks, port.data, sw.slot, port.registry).some((l) =>
           sameAction(l, w as BattleAction),
@@ -431,13 +456,17 @@ export class FeatureRuntime implements FeatureHost {
     return out;
   }
 
-  /** Whether `ks` can start this combo now (and aim it at `target`, if given). */
+  /**
+   * Whether `ks` can start this combo now (and aim it at `target`, if given): owned, an
+   * allowed pair, not the combo it used last turn, affordable, not provoked into a status move.
+   */
   comboLegal(ks: KindrelState, comboId: ComboId, target: SlotRef | undefined): boolean {
     const combo = ownedCombo(ks, comboId);
     if (!combo || comboModeOf(combo) === 'invalid') return false;
     const moves = comboMoves(this.port.data, combo);
-    if (!moves) return false;
-    if (this.inRecovery(ks)) return false;
+    if (!moves || !comboPairAllowed(this.port.data, combo)) return false;
+    if (this.comboLocked(ks) === comboId) return false;
+    if (comboModeOf(combo) === 'reactive' && comboCharges(this.port.data, combo)) return false;
     if (ks.volatiles.provoked && moves.some((m) => m.category === 'status')) return false;
     const cost = comboCost(this.port.registry, ks, combo, this.port.data);
     if (cost === null || cost > ks.k.stamina) return false;
@@ -452,10 +481,29 @@ export class FeatureRuntime implements FeatureHost {
     return true;
   }
 
-  /** In its combo recovery turn (public, like the windup). */
-  inRecovery(ks: KindrelState): boolean {
-    const until = this.recovery.get(ks.k.uid);
-    return until !== undefined && this.state.turn <= until;
+  /** The combo this Kindrel may not use this turn under the repeat rule (public), if any. */
+  comboLocked(ks: KindrelState): ComboId | undefined {
+    const last = this.lastCombo.get(ks.k.uid);
+    if (!last) return undefined;
+    const ago = this.state.turn - last.turn;
+    return ago >= 1 && ago <= COMBO_REPEAT_LOCK_TURNS ? last.comboId : undefined;
+  }
+
+  /** The charge this Kindrel releases this turn (or is still charging), if any. */
+  private chargeOf(ks: KindrelState): Charge | undefined {
+    const c = this.charges.get(ks.k.uid);
+    if (!c || c.broken) return undefined;
+    if (ks.volatiles.windup === undefined) {
+      // It left the field and lost the charge with its volatiles.
+      this.charges.delete(ks.k.uid);
+      return undefined;
+    }
+    return c;
+  }
+
+  /** The action this Kindrel is charging, for its own side's view (its only legal action). */
+  chargingAction(ks: KindrelState): BattleAction | undefined {
+    return this.chargeOf(ks)?.action;
   }
 
   private itemDef(itemId: ItemId): ItemDef | undefined {
@@ -569,13 +617,8 @@ export class FeatureRuntime implements FeatureHost {
     return best;
   }
 
-  /**
-   * Once the queue is built: combos enter their public windup (a reaction armed on a foe's
-   * windup may answer it at once), and reactive combos arm in secret.
-   */
+  /** Once the queue is built: reactive combos arm in secret. */
   beginTurn(queue: readonly QueueEntry[]): void {
-    // Reactive combos arm first, so they can answer a windup anywhere in the queue.
-    const winding: { ks: KindrelState; combo: PlayerCombo }[] = [];
     for (const e of queue) {
       if (e.action.kind !== 'combo') continue;
       const ks = activeAt(this.state, e.side, e.slot);
@@ -583,29 +626,96 @@ export class FeatureRuntime implements FeatureHost {
       const combo = ownedCombo(ks, e.action.comboId) as PlayerCombo;
       if (comboModeOf(combo) === 'reactive')
         this.armed.set(ks.k.uid, { comboId: combo.comboId, on: combo.trigger?.on as ReactiveTrigger });
-      else winding.push({ ks, combo });
     }
-    for (const { ks, combo } of winding) {
-      if (!isAble(ks)) continue;
-      const cost = comboCost(this.port.registry, ks, combo, this.port.data) as number;
-      this.windups.set(ks.k.uid, { comboId: combo.comboId, cost, cancelled: false });
-      ks.volatiles.windup = { turnsLeft: null, since: this.state.turn, by: ks.k.uid };
-      this.port.emit({ kind: 'windup', who: this.port.who(ks), comboId: combo.comboId });
-      this.trigger('foeWindup', ks, null);
-      this.flushReactions();
+  }
+
+  // ---- charge moves -----------------------------------------------------------------
+
+  /** True when this move or combo action charges for a turn before it resolves. */
+  private isChargeAction(ks: KindrelState, action: BattleAction): boolean {
+    if (action.kind === 'move')
+      return this.port.data.moves.get(action.moveId)?.tags.includes('charge') ?? false;
+    if (action.kind !== 'combo') return false;
+    const combo = ownedCombo(ks, action.comboId);
+    return combo !== undefined && comboCharges(this.port.data, combo);
+  }
+
+  /**
+   * Charge moves (tag `charge`; a combo with one charges the same way). The first time the
+   * action runs, the Kindrel charges in public for `CHARGE_TURNS` and nothing else happens;
+   * the turn after, its command is replaced by the same action, which resolves (returns
+   * false: go on). Returns true when this run only charged, or its charge had broken.
+   */
+  chargeStep(ks: KindrelState, action: BattleAction): boolean {
+    const uid = ks.k.uid;
+    const c = this.charges.get(uid);
+    if (c && c.since < this.state.turn) {
+      // Broken: the queued release does nothing.
+      if (c.broken) {
+        this.charges.delete(uid);
+        return true;
+      }
+      if (ks.volatiles.windup !== undefined) {
+        // Still charging, or released now.
+        if (this.state.turn - c.since < CHARGE_TURNS) return true;
+        this.charges.delete(uid);
+        delete ks.volatiles.windup;
+        return false;
+      }
+      // It left the field since and lost the charge with its volatiles.
+      this.charges.delete(uid);
     }
+    if (!this.isChargeAction(ks, action)) return false;
+    if (!this.port.effects.canAct(ks)) return true;
+    this.port.acted(ks);
+    this.charges.set(uid, { action: { ...action }, since: this.state.turn, broken: false });
+    // Removed on release or break; the count only bounds it.
+    ks.volatiles.windup = { turnsLeft: CHARGE_TURNS + 1, since: this.state.turn, by: uid };
+    this.port.emit({
+      kind: 'charge',
+      who: this.port.who(ks),
+      ...(action.kind === 'move' ? { moveId: action.moveId } : {}),
+      ...(action.kind === 'combo' ? { comboId: action.comboId } : {}),
+    });
+    this.trigger('foeCharge', ks, null);
+    return true;
+  }
+
+  /** What the charged action would cost now (a combo at its plain price). */
+  private chargeCost(ks: KindrelState, action: BattleAction): number {
+    const { registry, data } = this.port;
+    if (action.kind === 'combo') {
+      const combo = ownedCombo(ks, action.comboId);
+      return combo ? (comboCost(registry, ks, combo, data) ?? 0) : 0;
+    }
+    if (action.kind !== 'move') return 0;
+    const def = data.moves.get(action.moveId);
+    const em = ks.k.moves.find((m) => m.moveId === action.moveId);
+    return def && em ? staminaCostOf(registry, ks, def, em) : 0;
+  }
+
+  /** Breaks a charge: the action is lost and its user pays part of its cost now. */
+  private interrupt(ks: KindrelState, cause: 'interrupt' | 'disrupt'): void {
+    const c = this.charges.get(ks.k.uid);
+    if (!c || c.broken || !isAble(ks) || ks.volatiles.windup === undefined) return;
+    delete ks.volatiles.windup;
+    // A release already queued this turn does nothing; the entry goes at the end of the turn.
+    c.broken = true;
+    this.port.emit({ kind: 'chargeInterrupted', who: this.port.who(ks), cause });
+    const cost = this.chargeCost(ks, c.action);
+    this.port.pay(ks, Math.min(ks.k.stamina, Math.ceil(cost / CHARGE_INTERRUPT_COST_DIVISOR)));
   }
 
   // ---- triggers and reactions ---------------------------------------------------------
 
   /**
-   * A trigger happened: `subject` began a windup (`foeWindup`), was hit by `by` (`hit`, and
+   * A trigger happened: `subject` began charging (`foeCharge`), was hit by `by` (`hit`, and
    * `allyHit` for its ally), or switched in (`foeSwitchIn`). Matching reaction Calls and
    * reactive combos queue up and resolve in `flushReactions`, after the current action. A
    * reaction never triggers another.
    */
   private trigger(
-    on: 'foeWindup' | 'hit' | 'foeSwitchIn',
+    on: 'foeCharge' | 'hit' | 'foeSwitchIn',
     subject: KindrelState,
     by: KindrelState | null,
   ): void {
@@ -673,7 +783,7 @@ export class FeatureRuntime implements FeatureHost {
       isAble(aimed) && isActive(this.state, aimed)
         ? { side: aimed.side, slot: this.port.who(aimed).slot }
         : undefined;
-    this.resolveCombo(ks, combo, cost, target, comboPowerMul(this.port.data, combo));
+    this.resolveCombo(ks, combo, cost, target);
   }
 
   // ---- execution --------------------------------------------------------------------
@@ -778,43 +888,48 @@ export class FeatureRuntime implements FeatureHost {
   }
 
   /**
-   * A combo action: fails if its windup was cancelled; otherwise both components resolve. A
-   * reactive combo's own action does nothing: it fires on its trigger (`fireCombo`) or not at all.
+   * A combo action: one action in which both components resolve at full power (a charge
+   * component first charges for a turn: `chargeStep`). A reactive combo's own action does
+   * nothing: it fires on its trigger (`fireCombo`) or not at all.
    */
   runCombo(ks: KindrelState, comboId: ComboId, target: SlotRef | undefined): void {
     const combo = ownedCombo(ks, comboId) as PlayerCombo;
     const mode = comboModeOf(combo);
     if (mode === 'reactive') return;
-    const w = this.windups.get(ks.k.uid);
-    this.windups.delete(ks.k.uid);
-    if (!w || w.cancelled) return;
-    delete ks.volatiles.windup;
+    const action: BattleAction = {
+      kind: 'combo',
+      slot: this.port.who(ks).slot,
+      comboId,
+      ...(target ? { target } : {}),
+    };
+    if (this.chargeStep(ks, action)) return;
     if (!this.port.effects.canAct(ks)) {
       this.port.emit({ kind: 'comboStopped', who: this.port.who(ks), comboId });
       return;
     }
-    const cost = w.cost + this.surchargeOf(ks);
+    let cost = comboCost(this.port.registry, ks, combo, this.port.data) ?? 0;
+    let met = false;
+    if (mode === 'conditional') {
+      met = conditionHolds(combo.trigger as TriggerSpec, this.state, ks, this.comboTarget(ks, target));
+      if (met) cost = Math.round(cost * CONDITIONAL_COMBO_COST_MUL);
+    }
+    cost += this.surchargeOf(ks);
     if (cost > ks.k.stamina) {
       this.port.emit({ kind: 'comboStopped', who: this.port.who(ks), comboId });
       return;
     }
     this.port.emit({ kind: 'combo', who: this.port.who(ks), comboId });
-    let mul = comboPowerMul(this.port.data, combo);
-    if (mode === 'conditional') {
-      const met = conditionHolds(combo.trigger as TriggerSpec, this.state, ks, this.comboTarget(ks, target));
+    if (mode === 'conditional')
       this.port.emit({ kind: 'comboCondition', who: this.port.who(ks), comboId, met });
-      if (met) mul = Math.max(mul, CONDITIONAL_COMBO_POWER_MUL);
-    }
-    this.resolveCombo(ks, combo, cost, target, mul);
+    this.resolveCombo(ks, combo, cost, target);
   }
 
-  /** Pays, records and resolves a combo's components, then the recipe's effects. */
+  /** Pays, records and resolves a combo's components (support first), then the recipe's effects. */
   private resolveCombo(
     ks: KindrelState,
     combo: PlayerCombo,
     cost: number,
     target: SlotRef | undefined,
-    mul: number,
   ): void {
     const comboId = combo.comboId;
     this.port.acted(ks);
@@ -823,10 +938,11 @@ export class FeatureRuntime implements FeatureHost {
     const uses = this.comboUses.get(ks.k.uid) ?? new Map<ComboId, number>();
     uses.set(comboId, (uses.get(comboId) ?? 0) + 1);
     this.comboUses.set(ks.k.uid, uses);
-    this.recovery.set(ks.k.uid, this.state.turn + COMBO_RECOVERY_TURNS);
-    for (const moveId of combo.components) {
+    this.lastCombo.set(ks.k.uid, { comboId, turn: this.state.turn });
+    const order = comboResolveOrder(this.port.data, combo) ?? [];
+    for (const def of order) {
       if (!isAble(ks) || this.state.end !== null) return;
-      this.port.useComponent(ks, moveId, target, comboId, mul);
+      this.port.useComponent(ks, def.id, target, comboId, 1);
     }
     this.comboEffects(ks, this.port.data.combos.get(comboId), this.comboTarget(ks, target));
   }
@@ -849,16 +965,6 @@ export class FeatureRuntime implements FeatureHost {
   private comboEffects(ks: KindrelState, def: ComboDef | undefined, target: KindrelState | null): void {
     if (!def?.effects?.length || this.state.end !== null) return;
     this.applyEffects(def.effects, ks, target, 'combo');
-  }
-
-  /** Cancels a pending windup: the combo fails and half its cost is paid now. */
-  private interrupt(ks: KindrelState, cause: 'interrupt' | 'crit' | 'disrupt'): void {
-    const w = this.windups.get(ks.k.uid);
-    if (!w || w.cancelled || !isAble(ks)) return;
-    w.cancelled = true;
-    delete ks.volatiles.windup;
-    this.port.emit({ kind: 'comboInterrupted', who: this.port.who(ks), comboId: w.comboId, cause });
-    this.port.pay(ks, Math.min(ks.k.stamina, Math.ceil(w.cost / COMBO_INTERRUPT_COST_DIVISOR)));
   }
 
   // ---- cooperative combos (Coordinate, doubles) ---------------------------------------
@@ -986,28 +1092,21 @@ export class FeatureRuntime implements FeatureHost {
   }
 
   /**
-   * After a hit lands and the target still stands: an `interrupt` move or a critical hit breaks
-   * its windup, and a hit from a foe may set off its side's reactions.
+   * After a hit lands and the target still stands: an `interrupt` move breaks its charge, and
+   * a hit from a foe may set off its side's reactions.
    */
-  onHit(target: KindrelState, move: MoveDef | null, crit: boolean, by?: KindrelState): void {
+  onHit(target: KindrelState, move: MoveDef | null, by?: KindrelState): void {
     if (by && by.side !== target.side && (this.armed.size > 0 || this.reactions[target.side] !== null))
       this.trigger('hit', target, by);
-    if (!this.windups.has(target.k.uid)) return;
-    if (move?.tags.includes('interrupt')) this.interrupt(target, 'interrupt');
-    else if (crit) this.interrupt(target, 'crit');
-  }
-
-  /** The regeneration case after a combo: none in the recovery turn. */
-  regenBlocked(ks: KindrelState): boolean {
-    const until = this.recovery.get(ks.k.uid);
-    return until !== undefined && until === this.state.turn;
+    if (move?.tags.includes('interrupt') && this.charges.has(target.k.uid))
+      this.interrupt(target, 'interrupt');
   }
 
   /** CP for the side whose Kindrel was knocked out. */
   onFaint(ks: KindrelState): void {
     const cp = this.rules.cp;
     if (cp.onFaint > 0) this.gainCp(ks.side, cp.onFaint, 'faint');
-    this.windups.delete(ks.k.uid);
+    this.charges.delete(ks.k.uid);
     this.armed.delete(ks.k.uid);
   }
 
@@ -1026,7 +1125,7 @@ export class FeatureRuntime implements FeatureHost {
     this.reactions[1] = null;
     this.surcharges.clear();
     this.waived.clear();
-    this.windups.clear();
+    for (const [uid, c] of this.charges) if (c.broken) this.charges.delete(uid);
     this.armed.clear();
     this.boosted.clear();
     this.coopFirst[0] = null;

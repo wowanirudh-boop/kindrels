@@ -293,13 +293,15 @@ export class BattleDisplay {
         return onWho((d) => {
           const id = e.moveId as MoveId;
           if (!d.revealedMoves.includes(id)) d.revealedMoves.push(id);
+          d.volatiles = d.volatiles.filter((v) => v !== 'windup');
         });
-      case 'windup':
+      // A charge (shown with the 'windup' badge) ends when it resolves or breaks.
+      case 'charge':
         return onWho((d) => {
           if (!d.volatiles.includes('windup')) d.volatiles.push('windup');
         });
       case 'combo':
-      case 'comboInterrupted':
+      case 'chargeInterrupted':
       case 'comboStopped':
         return onWho((d) => {
           d.volatiles = d.volatiles.filter((v) => v !== 'windup');

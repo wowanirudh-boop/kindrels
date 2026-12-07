@@ -48,7 +48,7 @@ describe('view fields', () => {
     expect(f.sideConditions).toEqual([{ barrier: 3 }, { caltrops: 1 }]);
   });
 
-  it('rules, items left, Call and combo costs, actions per turn, class and recovery', () => {
+  it('rules, items left, Call and combo costs, actions per turn, class and the repeat lock', () => {
     const c = pc('tap', 'hammer');
     const salve = itemId('mending-salve');
     let s = fSetup([k('a', { moves: ['tap', 'hammer'], combos: [c] })], [wall()], {
@@ -81,12 +81,14 @@ describe('view fields', () => {
       { callId: 'analyse', cp: 1 },
       { callId: 'rally', cp: 2 },
     ]);
-    expect(v1.own.active[0]?.comboCosts).toEqual([{ comboId: c.comboId, cost: 40 }]);
+    // The sum of both moves (10 + 25), then the Combat Specialist's ×0.8.
+    expect(v1.own.active[0]?.comboCosts).toEqual([{ comboId: c.comboId, cost: 28 }]);
     expect(v1.own.trainerClass?.classId).toBe('combat-specialist');
     expect([v1.own.actionsPerTurn, v1.foe.actionsPerTurn]).toEqual([1, 2]);
     expect([v1.own.itemsLeft, v1.own.itemUsesLeft]).toEqual([{ [salve]: 2 }, 2]);
-    expect(v2.own.active[0]?.recovering).toBe(true);
-    expect(v3.own.active[0]?.recovering).toBe(false);
+    expect(v1.own.active[0]?.comboLocked).toBeUndefined();
+    expect(v2.own.active[0]?.comboLocked).toBe(c.comboId);
+    expect(v3.own.active[0]?.comboLocked).toBeUndefined();
     expect([v3.own.itemsLeft, v3.own.itemUsesLeft]).toEqual([{ [salve]: 1 }, 1]);
   });
 });

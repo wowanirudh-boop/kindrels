@@ -59,8 +59,6 @@ export const PAYOFF = Object.freeze({
    * this turn. 0: NPCs spend their one-use items to save a Kindrel, not to top it up.
    */
   HEAL_ITEM_VALUE: 0,
-  /** A combo's recovery turn (no regeneration, no second combo). */
-  COMBO_RECOVERY: 5,
 });
 
 /** The decision context: one per decision. */
@@ -526,14 +524,9 @@ export function payoff(ctx: Ctx, own: TurnCommand, foe: TurnCommand): PairResult
       ? foe.call.target.slot
       : -1;
 
-  const interrupts = (cmd: TurnCommand) =>
-    cmd.actions.some(
-      (a) => a.kind === 'move' && (data.moves.get(a.moveId)?.tags.includes('interrupt') ?? false),
-    );
-  const foeInterrupts = interrupts(foe);
-  const ownInterrupts = interrupts(own);
-  const ownAttacks = own.actions.filter((a) => a.kind === 'move' || (a.kind === 'combo' && !foeInterrupts));
-  const foeAttacks = foe.actions.filter((a) => a.kind === 'move' || (a.kind === 'combo' && !ownInterrupts));
+  // Combos have no windup to break (owner answer M1b): they resolve like moves.
+  const ownAttacks = own.actions.filter((a) => a.kind === 'move' || a.kind === 'combo');
+  const foeAttacks = foe.actions.filter((a) => a.kind === 'move' || a.kind === 'combo');
   const cmds: [TurnCommand, TurnCommand] =
     ctx.me === 0
       ? [{ actions: ownAttacks }, { actions: foeAttacks }]
@@ -604,10 +597,8 @@ export function payoff(ctx: Ctx, own: TurnCommand, foe: TurnCommand): PairResult
     } else if (a.kind === 'combo') {
       const c = o.kindrel.combos.find((x) => x.comboId === (a.comboId as ComboId));
       const cost = c ? (comboCost(ctx.registry, { k: o.kindrel, side: ctx.me }, c, data) ?? 0) : 0;
-      st = st - cost;
-      value -= PAYOFF.COMBO_RECOVERY;
+      st = st - cost + REGEN_ACTIVE;
       value += (p.combo - 1) * 8;
-      if (foeInterrupts) value -= 4;
     } else if (a.kind === 'rest') {
       st += REGEN_REST;
       value += (p.stall - 1) * 3;

@@ -2,10 +2,11 @@
  * Items in the world (world-regions draft §3.4, §3.5, §3.7): traversal capabilities, the Hush
  * Charm's encounter modifier, excavation tables and Artificer crafting.
  */
+import type { Raw } from '../../../../content/_lib';
 import type { ClassId, ItemId } from '../../../contracts/ids';
 import type { Inventory, ItemDef, ItemKind } from '../../../contracts/item';
 import type { LockReason, Result } from '../../../contracts/ui';
-import type { Capability } from '../../../contracts/world';
+import type { Capability, DigEntry } from '../../../contracts/world';
 import { addItem, countOf, removeItem } from './inventory';
 
 /** Every capability whose traversal item the inventory holds. */
@@ -37,11 +38,7 @@ export function encounterItemMul(active: Iterable<ItemId>, items: ReadonlyMap<It
 // ---- excavation ---------------------------------------------------------------------
 
 /** One excavation table entry, in the world track's `DigTable` shape (track T16). */
-export interface ExcavationEntryLike {
-  readonly kind: string;
-  readonly weight: number;
-  readonly itemIds?: readonly string[];
-}
+export type ExcavationEntryLike = Raw<DigEntry>;
 
 /** The item kind each dig result kind must name. */
 export const DIG_ITEM_KINDS: Readonly<Record<string, ItemKind | null>> = Object.freeze({

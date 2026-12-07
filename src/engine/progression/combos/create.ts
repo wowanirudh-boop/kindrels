@@ -4,12 +4,13 @@
  * | Tier | Needs |
  * |---|---|
  * | 1 basic | a predefined recipe; both components in the library at mastery ≥ 1 |
- * | 2 custom | both ≥ 3, a compatible role pair, made at a facility, named by the player |
+ * | 2 custom | both ≥ 3, made at a facility, named by the player |
  * | 3 conditional / reactive | both ≥ 4, a talent with the reactive combo effect, a trigger |
  * | 4 signature | a final form, both rank 5, a capstone talent with the signature effect; one at a time |
  *
- * Every tier also needs both components usable by the current form, and no battle or stage
- * lock. Combos live on the Kindrel with their own mastery and survive evolution; one whose
+ * Every tier also needs an allowed pair (owner answer M1b: `comboPairProblem`), both
+ * components usable by the current form, and no battle or stage lock. A reactive combo fires
+ * outside its user's turn, so it cannot hold a charge move (which needs a turn to charge). Combos live on the Kindrel with their own mastery and survive evolution; one whose
  * component the new form cannot use stays owned but cannot be equipped.
  */
 import type { ContentDb } from '../../../contracts/content';
@@ -24,6 +25,7 @@ import {
 } from '../../../contracts/move';
 import type { TalentNodeDef } from '../../../contracts/talent';
 import type { LockReason, Result } from '../../../contracts/ui';
+import { isReactiveTrigger } from '../../battle/features/triggers';
 import { canUse, type LibraryContext, libraryEntry, loadoutLock } from '../library/library';
 import { masteryRank } from '../library/mastery';
 import {
@@ -32,9 +34,9 @@ import {
   COMBO_NAME_MAX,
   COMBO_REACTIVE_TALENT_KIND,
   COMBO_SIGNATURE_TALENT_KIND,
+  comboPairProblem,
   MAX_SIGNATURE_COMBOS,
   playerComboId,
-  rolesCompatible,
 } from './rules';
 
 export interface ComboRequest {
@@ -73,6 +75,8 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
   const ma = db.moves.get(a);
   const mb = db.moves.get(b);
   if (!ma || !mb) return no('incompatible', `Unknown move "${!ma ? a : b}".`);
+  const pair = comboPairProblem(ma, mb);
+  if (pair) return no('incompatible', pair);
   const minRank = COMBO_MIN_COMPONENT_RANK[req.tier];
   for (const m of [ma, mb]) {
     const entry = libraryEntry(k, m.id);
@@ -98,11 +102,6 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
   const name = req.name?.trim() ?? '';
   if (name === '' || name.length > COMBO_NAME_MAX)
     return no('incompatible', `Give the combo a name of 1–${COMBO_NAME_MAX} characters.`);
-  if (!rolesCompatible(ma.comboRole, mb.comboRole))
-    return no(
-      'incompatible',
-      `${ma.name} (${ma.comboRole}) and ${mb.name} (${mb.comboRole}) do not combine.`,
-    );
   if (req.tier === 3) {
     if (!hasTalentEffect(ctx.talents, COMBO_REACTIVE_TALENT_KIND))
       return no('insufficient', 'Needs a talent that unlocks conditional and reactive combos.');
@@ -110,6 +109,11 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
     const res = req.resolution ?? 'conditional';
     if (!comboResolutionsFor(3).includes(res))
       return no('incompatible', `Tier 3 combos are conditional or reactive.`);
+    if (
+      (res === 'reactive' || isReactiveTrigger(req.trigger)) &&
+      [ma, mb].some((m) => m.tags.includes('charge'))
+    )
+      return no('incompatible', 'A reactive combo cannot hold a charge move.');
   }
   if (req.tier === 4) {
     if (!form.final) return no('insufficient', 'Signature combos need a final form.');

@@ -59,11 +59,11 @@ export const MARKING_DEFAULTS: Record<MarkingSpec['kind'], { n: number; size: nu
 
 const r1 = (v: number) => Math.round(v * 100) / 100;
 
-/** Bounds of the filled (non-mark, non-line) primitives of a piece. */
+/** Bounds of the piece's own filled primitives (not marks, lines or sub-parts). */
 export function pieceBounds(piece: ArtPiece): Bounds {
   const b = emptyBounds();
   for (const q of piece.prims) {
-    if (q.mark || isInteriorLine(q)) continue;
+    if (q.mark || isInteriorLine(q) || q.inner !== undefined) continue;
     const pb = primBounds(q);
     addPt(b, [pb.minX, pb.minY]);
     addPt(b, [pb.maxX, pb.maxY]);
@@ -108,7 +108,7 @@ export function mainPrim(piece: ArtPiece): Prim | undefined {
   let best: Prim | undefined;
   let area = 0;
   for (const q of piece.prims) {
-    if (q.mark || isInteriorLine(q)) continue;
+    if (q.mark || isInteriorLine(q) || q.inner !== undefined) continue;
     const b = primBounds(q);
     const a = (b.maxX - b.minX) * (b.maxY - b.minY);
     if (a > area) {
@@ -263,5 +263,7 @@ export function markingShapes(piece: ArtPiece): { rings: Pt[][]; minSide: number
 
 /** Rings of every filled primitive of a piece (its clip region). */
 export function pieceRings(piece: ArtPiece): Pt[][] {
-  return piece.prims.filter((q) => !q.mark && !isInteriorLine(q)).flatMap((q) => primRings(q));
+  return piece.prims
+    .filter((q) => !q.mark && !isInteriorLine(q) && q.inner === undefined)
+    .flatMap((q) => primRings(q));
 }

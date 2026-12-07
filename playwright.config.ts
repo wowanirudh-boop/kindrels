@@ -2,8 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Browser checks (architecture-tooling A5). They run against the production build served by
- * `vite preview`, at three viewports: desktop, phone portrait and phone landscape. Run
- * `npm run build` first, then `npm run e2e`.
+ * `vite preview`, at three viewports: desktop, phone portrait and phone landscape. The bundle must
+ * be the test-hook build (`vite build --mode e2e`): `npm run e2e` builds it and runs everything; CI
+ * shards run `npm run build:e2e` and then `playwright test --project <name> --shard <i>/<n>`.
  */
 const PORT = 4173;
 const CI = !!process.env.CI;

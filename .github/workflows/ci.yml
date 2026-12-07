@@ -49,10 +49,17 @@ jobs:
           path: dist
           retention-days: 7
 
-  e2e:
-    name: e2e (browser checks)
+  # The browser checks run in shards (one job per viewport project and shard); a failed shard shows
+  # as its own red job. The aggregate job below keeps the required check name.
+  e2e-shard:
+    name: e2e shard (${{ matrix.project }} ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, phone-portrait, phone-landscape]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,13 +68,27 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run build
-      - run: npm run e2e
+      - run: npm run build:e2e
+      - run: npx playwright test --project ${{ matrix.project }} --shard ${{ matrix.shard }}/2
         env:
           CI: 'true'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: e2e-results
+          name: e2e-results-${{ matrix.project }}-${{ matrix.shard }}
           path: test-results
           retention-days: 7
+
+  e2e:
+    name: e2e (browser checks)
+    needs: e2e-shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All shards passed
+        env:
+          RESULT: ${{ needs.e2e-shard.result }}
+        run: |
+          echo "e2e shards: $RESULT"
+          test "$RESULT" = "success"
