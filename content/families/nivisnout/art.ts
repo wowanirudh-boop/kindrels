@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'nivisnout';
@@ -56,7 +71,14 @@ const nivisnout = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -46], 1, false), ...leg([-4, -40], 1, false), ...leg([-44, -40], -1, false)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -46], 1, false),
+      ...leg([-4, -40], 1, false),
+      ...leg([-44, -40], -1, false),
+    ),
     px(
       'shell',
       'body',
@@ -68,7 +90,7 @@ const nivisnout = form({
       lw('M36 -100Q-14 -138 -74 -108', 0.6),
       lw('M42 -82Q-12 -112 -80 -88', 0.6),
       // Frost bloom: a white rime cap over the crown of the dome.
-      sub(pa('accent', 'M-66 -118Q-30 -146 12 -130Q-6 -124 -24 -126Q-46 -122 -66 -118Z'), 0.4),
+      sub(pa('accent', 'M-70 -112Q-34 -150 14 -128Q-4 -114 -26 -116Q-50 -112 -70 -112Z'), 0.4),
     ),
     px(
       'rime',
@@ -88,7 +110,7 @@ const nivisnout = form({
       5,
       // The pronotum: a rounded collar between the wing cases and the head.
       el('base', 46, -72, 26, 30, 12),
-      sub(el('accent', 50, -88, 9, 6, -30), 0.4),
+      lw('M30 -96Q24 -72 32 -48', 0.6),
     ),
     px(
       'head',
@@ -125,9 +147,10 @@ const nivisnout = form({
       'earN',
       7,
       // Elbowed antenna from mid-rostrum: a long scape forward along the snout, then a bent club.
-      ca('second', 112, -60, 124, -90, 5.5, 5.5),
-      sub(ca('second', 124, -90, 140, -100, 5.5, 5.5), 0.45),
-      sub(el('extra', 146, -102, 10, 7.5, 20), 0.45),
+      ca('second', 106, -62, 134, -66, 5.5, 5.5),
+      sub(ca('second', 134, -66, 146, -88, 5.5, 5.5), 0.45),
+      sub(el('extra', 149, -95, 6.5, 9, 20), 0.45),
+      lw('M144 -96L154 -93', 0.4),
     ),
     pc('legs', 'legFN', 8, ...leg([42, -44], 1), ...leg([4, -38], 1), ...leg([-34, -38], -1)),
   ],

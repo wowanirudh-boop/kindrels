@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ci,
   earLeaf,
@@ -15,7 +15,6 @@ import {
   provenance,
   px,
   sub,
-  transformPath,
   tube,
   tuft,
   wispTrail,
@@ -24,6 +23,7 @@ import {
 const family = 'raggard';
 const palette = { base: '#C7BCEA', second: '#F5F2FF', accent: '#5B5FC7', extra: '#5EB6EC' };
 const wisp = { surface: 'fur' } as const;
+type XY = [number, number];
 
 /** A wispy ghost paw reaching forward: a tapered leaf with a pale tip. */
 const paw = (x1: number, y1: number, x2: number, y2: number, w: number) => [
@@ -35,51 +35,103 @@ const paw = (x1: number, y1: number, x2: number, y2: number, w: number) => [
 const head = (x: number, y: number, r: number) => [
   ci('base', x, y, r),
   sub(tuft('second', [x - r * 0.1, y + r * 0.55], [x - r * 0.45, y + r * 1.05], 4, r * 0.95), 0.4),
-  ...muzzle('second', x + r * 0.78, y + r * 0.3, r * 0.5, r * 0.36, { nose: 'accent', rot: -6 }),
+  ...muzzle('second', x + r * 0.8, y + r * 0.3, r * 0.52, r * 0.36, { nose: 'accent', rot: -6 }),
 ];
 
-type XY = [number, number];
-
 /**
- * The ghost body: a rearing weasel tube from the neck to the hip and a pale belly; below the hip
- * the body trails off into broad wisp lobes (no legs) that fade to a pale hem (ghost cue).
+ * The rearing ghost-stoat body: a long weasel neck rising from the hip like a flagpole, a pale
+ * throat, and a short wisp below the chest that trails off (no legs) into a pale hem.
  */
-const body = (
-  pts: [number, number, number][],
-  belly: string,
-  trail: { a: XY; b: XY; len: number; angle: number; hem: number },
-) =>
+const body = (pts: [number, number, number][], throat: string, a: XY, b: XY, len: number, hem: number) =>
   px(
     'body',
     'body',
     2,
     wisp,
-    wispTrail('base', trail.a, trail.b, trail.len, { angle: trail.angle, lobes: 3, curl: 0.8 }),
-    hemBand('second', trail.a[0] - trail.len * 1.2, trail.b[0] + 10, trail.hem, trail.len, { n: 3, h: 8 }),
+    wispTrail('base', a, b, len, { angle: 112, lobes: 3, curl: 0.7 }),
+    hemBand('second', a[0] - len, b[0] + 10, hem, len, { n: 3, h: 7 }),
     pa('base', tube(pts)),
-    sub(pa('second', belly), 0.4),
+    sub(pa('second', throat), 0.4),
   );
 
-/** The pennant tail: waves back from the hip, a forked end, a tattered lower hem. */
-const BANNER =
-  'M-2 -131C-19 -158 -37 -169 -58 -147C-75 -128 -90 -128 -104 -158L-120 -180L-110 -139L-126 -112C-112 -107 -102 -90 -96 -77L-88 -96L-78 -69L-69 -90L-58 -72L-48 -96L-37 -85L-27 -104L-14 -80L-3 -90Z';
-const STRIPE =
-  'M-5 -115C-24 -136 -40 -150 -59 -128C-78 -107 -93 -112 -114 -144L-115 -126C-94 -93 -78 -90 -59 -109C-40 -131 -24 -117 -6 -98Z';
-const tail = (extra: Prim[]) =>
+/**
+ * The pennant tail: a tapering banner from the hoist at the hip (`w0` deep) that waves back and
+ * up along a curve (p0, c1, c2, p3) to a notched tip (`w1` deep, fork `fork` deep). The upper edge
+ * is smooth, the lower edge tattered; one indigo stripe runs along its length and fold lines cross
+ * it.
+ */
+function pennant(p0: XY, c1: XY, c2: XY, p3: XY, w0: number, w1: number, fork: number) {
+  const r = Math.round;
+  const at = (t: number): XY => {
+    const u = 1 - t;
+    return [
+      u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0],
+      u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1],
+    ];
+  };
+  const nrm = (t: number): XY => {
+    const a = at(Math.max(0, t - 0.01));
+    const b = at(Math.min(1, t + 0.01));
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    // Left of the direction of travel (the banner runs back, so this is its upper edge).
+    return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
+  };
+  const half = (t: number) => (w0 + (w1 - w0) * t) / 2;
+  const off = (t: number, f: number): string => {
+    const c = at(t);
+    const n = nrm(t);
+    return `${r(c[0] + n[0] * half(t) * f)} ${r(c[1] + n[1] * half(t) * f)}`;
+  };
+  const N = 12;
+  let d = `M${off(0, 1)}`;
+  for (let i = 1; i <= N; i++) d += `L${off(i / N, 1)}`;
+  // The forked tip: the two points reach on past the end, the notch cuts back into it.
+  const e = at(1);
+  const n1 = nrm(1);
+  const dir: XY = [-n1[1], n1[0]];
+  const tipU = `${r(e[0] + n1[0] * half(1) + dir[0] * 14)} ${r(e[1] + n1[1] * half(1) + dir[1] * 14)}`;
+  const notch = `${r(e[0] - dir[0] * fork)} ${r(e[1] - dir[1] * fork)}`;
+  const tipL = `${r(e[0] - n1[0] * half(1) + dir[0] * 20)} ${r(e[1] - n1[1] * half(1) + dir[1] * 20)}`;
+  d += `L${tipU}L${notch}L${tipL}`;
+  // Tattered lower edge: teeth from the tip back to the hoist.
+  for (let i = N; i >= 0; i--) d += `L${off(i / N, i > 1 && i < N - 1 && i % 2 ? -0.5 : -1.06)}`;
+  d += 'Z';
+  let stripe = `M${off(0, 0.5)}`;
+  for (let i = 1; i <= N; i++) stripe += `L${off(i / N, 0.5)}`;
+  stripe += `L${off(1.04, 0.5)}L${off(1.04, -0.12)}`;
+  for (let i = N; i >= 0; i--) stripe += `L${off(i / N, -0.12)}`;
+  stripe += 'Z';
+  const folds = [0.36, 0.68].map((t) => `M${off(t, 0.9)}Q${off(t + 0.04, 0)} ${off(t, -0.8)}`);
+  const tipXY = (f: number, reach: number): XY => [
+    e[0] + n1[0] * half(1) * f + dir[0] * reach,
+    e[1] + n1[1] * half(1) * f + dir[1] * reach,
+  ];
+  return { d, stripe, folds, tips: { u: tipXY(1, 14), l: tipXY(-1, 20), dir, n: n1 } };
+}
+
+/** A sky-blue streamer flying on from a fork tip, splaying away from the other tip. */
+const streamer = (at: XY, dir: XY, n: XY, side: 1 | -1) => {
+  const L = 46;
+  const tx = at[0] + dir[0] * L * 0.75 + n[0] * side * L * 0.6;
+  const ty = at[1] + dir[1] * L * 0.75 + n[1] * side * L * 0.6;
+  const bx = at[0] - dir[0] * 10;
+  const by = at[1] - dir[1] * 10;
+  return sub(lf('extra', Math.round(bx), Math.round(by), Math.round(tx), Math.round(ty), 22, side * 6), 0.45);
+};
+
+const tail = (p: { d: string; stripe: string; folds: string[] }, id = 'tail') =>
   px(
-    'tail',
+    id,
     'tail1',
     1,
     { role: 'hook' },
-    pa('base', BANNER),
-    mk(pa('accent', STRIPE)),
-    mk(pa('second', 'M-2 -134L-13 -144L-16 -85L-5 -90Z')),
-    lw('M-32 -158Q-37 -126 -32 -96', 0.6),
-    lw('M-64 -139Q-70 -109 -67 -85', 0.6),
-    lw('M-93 -134Q-98 -112 -94 -90', 0.6),
-    ...extra,
+    pa('base', p.d),
+    mk(pa('accent', p.stripe)),
+    ...p.folds.map((f) => lw(f, 0.6)),
   );
 
+/* Stage 1: a small stoat rearing at the hoist of its pennant; the banner waves back and up behind. */
+const p1 = pennant([-2, -106], [-66, -92], [-100, -128], [-110, -188], 74, 40, 18);
 const raggard = form({
   id: 'raggard',
   family,
@@ -87,46 +139,52 @@ const raggard = form({
   cls: 's',
   palette,
   pieces: [
-    pc('earF', 'earF', 1, lf('base', 58, -212, 44, -246, 22, -4)),
-    tail([]),
+    pc('earF', 'earF', 1, lf('base', 58, -194, 46, -226, 22, -4)),
+    tail(p1),
     body(
       [
-        [64, -176, 24],
-        [50, -144, 28],
-        [26, -116, 30],
-        [-4, -108, 24],
+        [66, -164, 22],
+        [54, -126, 26],
+        [28, -102, 28],
+        [-2, -98, 24],
       ],
-      'M56 -146C50 -118 30 -96 8 -88C24 -104 38 -122 44 -150Z',
-      { a: [-34, -106], b: [46, -92], len: 80, angle: 92, hem: -40 },
+      'M60 -130C54 -106 40 -88 18 -80C30 -96 40 -112 46 -136Z',
+      [-8, -86],
+      [42, -80],
+      56,
+      -40,
     ),
-    px('paws', 'armN', 4, wisp, ...paw(54, -134, 98, -118, 21), ...paw(46, -120, 84, -94, 21)),
-    px('head', 'head', 5, wisp, ...head(74, -188, 36)),
-    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'second', [80, -216], [92, -254], 26, 4)),
+    px('paws', 'armN', 4, wisp, ...paw(56, -118, 102, -102, 22), ...paw(46, -104, 90, -78, 22)),
+    px('head', 'head', 5, wisp, ...head(76, -172, 34)),
+    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'second', [80, -198], [92, -234], 26, 4)),
   ],
   eyes: hollowEyes({
     style: 'wide',
     at: [
-      [68, -196],
-      [94, -198],
+      [70, -180],
+      [94, -182],
     ],
     size: 26,
     iris: 'accent',
   }),
-  head: [74, -188],
-  mouth: [106, -168],
-  center: [-10, -130],
+  head: [76, -172],
+  mouth: [108, -152],
+  center: [-10, -120],
   motion: motion('hover', 'swoop', 0.4, 0.05),
   anatomy: ['floating', 'noLegs'],
-  hook: 'a rearing ghost stoat whose tail is a tattered striped pennant waving behind it, forked at the end',
-  batch: 'pilot-b',
-  k: 0.94,
-  dx: 8,
-  dy: 6,
+  hook: 'a rearing ghost stoat whose tail is a tattered striped pennant waving back and up behind it, notched at the end',
+  batch: 'ART2-C',
+  k: 0.92,
+  dx: 6,
+  dy: 2,
 });
 
-/** Pennantom rears higher than raggard: its neck, mane and head are lifted and drawn forward. */
-const lift = (d: string) => transformPath(d, 1, 6, -22);
-
+/*
+ * Stage 2: a ghost marten rearing high on a long neck. New: a swept cloth mane with a stripe
+ * running back from the crown, a longer pennant that dips and then climbs to a deep swallow-tail
+ * fork, and two sky-blue streamers flying from the fork tips.
+ */
+const p2 = pennant([-2, -120], [-104, -100], [-128, -170], [-112, -250], 80, 60, 46);
 const pennantom = form({
   id: 'pennantom',
   family,
@@ -134,8 +192,16 @@ const pennantom = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('earF', 'earF', 1, lf('base', 68, -244, 50, -278, 22, -4)),
-    tail([lf('extra', -112, -150, -146, -184, 18, -6), lf('extra', -120, -100, -156, -84, 18, 6)]),
+    pc('earF', 'earF', 1, lf('base', 74, -238, 56, -268, 22, -4)),
+    px(
+      'streamers',
+      'tail1',
+      0,
+      { role: 'feature' },
+      streamer(p2.tips.u, p2.tips.dir, p2.tips.n, 1),
+      streamer(p2.tips.l, p2.tips.dir, p2.tips.n, -1),
+    ),
+    tail(p2, 'swallowtail'),
     px(
       'mane',
       'body',
@@ -143,50 +209,51 @@ const pennantom = form({
       { role: 'feature' },
       pa(
         'base',
-        lift(
-          'M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z',
-        ),
+        'M96 -232C72 -252 34 -258 -6 -250L4 -232L-16 -222L8 -212L-4 -192L22 -194L16 -170L40 -180L40 -156L58 -172L66 -150Z',
       ),
-      mk(pa('accent', lift('M52 -212C30 -220 6 -222 -14 -218L-10 -208C10 -208 30 -204 46 -198Z'))),
-      lw(lift('M4 -214Q0 -198 -10 -186'), 0.6),
-      lw(lift('M28 -212Q24 -190 16 -172'), 0.6),
+      mk(pa('accent', 'M88 -230C62 -244 30 -248 0 -244L4 -232C30 -232 60 -226 84 -216Z')),
+      lw('M30 -234Q22 -210 14 -190', 0.6),
+      lw('M58 -230Q50 -206 42 -182', 0.6),
     ),
     body(
       [
-        [76, -208, 24],
-        [62, -162, 28],
-        [28, -118, 30],
-        [-4, -108, 24],
+        [80, -200, 24],
+        [66, -154, 28],
+        [36, -118, 30],
+        [-2, -108, 26],
       ],
-      'M66 -164C60 -122 34 -94 6 -88C14 -112 34 -136 42 -168Z',
-      { a: [-38, -112], b: [56, -98], len: 128, angle: 146, hem: -56 },
+      'M72 -156C66 -120 48 -98 20 -88C36 -108 50 -132 56 -160Z',
+      [-10, -92],
+      [48, -86],
+      66,
+      -46,
     ),
-    px('paws', 'armN', 4, wisp, ...paw(64, -154, 108, -140, 20), ...paw(56, -138, 98, -114, 20)),
-    px('head', 'head', 5, wisp, ...head(86, -222, 34)),
-    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [78, -248], [50, -280], 24, -6)),
+    px('paws', 'armN', 4, wisp, ...paw(68, -146, 118, -128, 24), ...paw(56, -128, 106, -100, 24)),
+    px('head', 'head', 5, wisp, ...head(92, -212, 34)),
+    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [90, -240], [68, -274], 26, -6)),
   ],
   eyes: hollowEyes({
     style: 'wide',
     at: [
-      [80, -230],
-      [104, -232],
+      [86, -220],
+      [110, -222],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   }),
-  head: [86, -222],
-  mouth: [116, -204],
-  center: [-10, -150],
+  head: [92, -212],
+  mouth: [124, -192],
+  center: [-20, -140],
   motion: motion('hover', 'swoop', 0.35, 0.05),
   anatomy: ['floating', 'noLegs'],
-  hook: 'a ghost marten whose pennant tail ends in a swallow fork with sky-blue streamers, and whose mane lifts into a swept cloth crest',
-  batch: 'pilot-b',
-  k: 0.83,
-  dx: 10,
-  dy: -4,
+  hook: 'a ghost marten whose pennant tail climbs to a deep swallow fork with sky-blue streamers, and whose mane lifts into a swept cloth crest',
+  batch: 'ART2-C',
+  k: 0.79,
+  dx: 14,
+  dy: 10,
 });
 
 export default {
-  provenance: provenance('content/families/raggard/brief.ts', 'pilot-b', 5),
+  provenance: provenance('content/families/raggard/brief.ts', 'ART2-C', 5),
   arts: [raggard, pennantom],
 } satisfies FormArtModule;

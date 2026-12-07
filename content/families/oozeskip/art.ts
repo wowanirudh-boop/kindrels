@@ -1,5 +1,22 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, lf, limb, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  spadeClaws,
+  strata,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'oozeskip';
 type XY = [number, number];
@@ -85,19 +102,51 @@ const arm = (sh: XY, elb: XY, paw: XY, t: number, ang = 0) => [
   lw(`M${R(paw[0] + t * 0.3)} ${R(paw[1] - t * 0.5)}L${R(paw[0] + t * 0.7)} ${R(paw[1])}`, 0.6),
 ];
 
+/** A webbed foot: three toes fanning from `at` towards `deg`, the web scalloped between them. */
+function webFoot(at: XY, deg: number, len: number): Prim[] {
+  const tip = (d: number, l: number): XY => {
+    const a = ((deg + d) * Math.PI) / 180;
+    return [R(at[0] + Math.cos(a) * l), R(at[1] + Math.sin(a) * l)];
+  };
+  const [a, b, c] = [tip(-28, len), tip(0, len * 1.08), tip(28, len)];
+  const [m1, m2] = [tip(-14, len * 0.72), tip(14, len * 0.72)];
+  return [
+    sub(
+      pa(
+        'base',
+        `M${at.join(' ')}L${a.join(' ')}Q${m1.join(' ')} ${b.join(' ')}Q${m2.join(' ')} ${c.join(' ')}Z`,
+      ),
+      0.5,
+    ),
+    ...[a, b, c].map((p) => lw(`M${at.join(' ')}L${p.join(' ')}`, 0.55)),
+  ];
+}
+
 /** A water drop (leaf pointing up-out from `a` to `b`). */
 const drop = (a: XY, b: XY, w: number) => sub(lf('accent', a[0], a[1], b[0], b[1], w, 0), 0.4);
 
+/**
+ * The capybara barrel in a local frame (facing right, about 200 units long, origin at its centre):
+ * a high rounded rump with no tail, a long level back (raised by `hump` over the shoulders on the
+ * bull) and a deep chest running into the thick neck.
+ */
+const barrel = (t: T, hump = 0) =>
+  pa(
+    'base',
+    `M${P(t, -100, 6)}C${P(t, -110, -46)} ${P(t, -86, -80)} ${P(t, -46, -80)}C${P(t, -6, -80 - hump)} ${P(t, 40, -70 - hump)} ${P(t, 80, -46)}C${P(t, 104, -30)} ${P(t, 106, 8)} ${P(t, 90, 30)}C${P(t, 62, 48)} ${P(t, -60, 50)} ${P(t, -86, 38)}C${P(t, -98, 30)} ${P(t, -100, 20)} ${P(t, -100, 6)}Z`,
+  );
+
 /* ---------------------------------------------------------------------------------------------
- * Oozeskip: a pup skipping through the shallows, nose up, front feet tucked mid-hop.
+ * Oozeskip: a round capybara pup skipping through a puddle, nose up, one forefoot lifted mid-step.
  * ------------------------------------------------------------------------------------------- */
-const tS = frame(60, -122, -14, 0.86);
+const bS = frame(-26, -72, -4, 0.66);
+const tS = frame(54, -112, -22, 0.8);
 const hS = head(tS);
 const oozeskip = form({
   id: 'oozeskip',
   family,
   plan: 'quadruped',
-  batch: 'P10',
+  batch: 'ART2-C',
   cls: 'xs',
   palette,
   surface: 'fur',
@@ -106,8 +155,8 @@ const oozeskip = form({
       'legsF',
       'legFF',
       1,
-      ...leg([-72, -66], [-62, -38], [-84, -12], 22),
-      ...arm([14, -86], [34, -60], [50, -70], 12, -30),
+      ...leg([-76, -60], [-74, -36], [-80, -12], 18),
+      ...arm([18, -62], [36, -46], [50, -40], 11, -20),
     ),
     pc('ear', 'earN', 2, ...hS.ear),
     px(
@@ -115,20 +164,20 @@ const oozeskip = form({
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
-      el('base', -16, -80, 70, 48, -22),
+      barrel(bS),
       ...seams([
-        [-58, -78, 9],
-        [-28, -104, 10],
-        [4, -112, 9],
-        [-30, -70, 10],
+        [-70, -96, 8],
+        [-36, -112, 8],
+        [-4, -110, 8],
+        [-44, -80, 8],
       ]),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([-50, -62], [-34, -38], [-54, -12], 25),
-      ...arm([28, -82], [52, -60], [70, -72], 13, -30),
+      ...leg([-54, -58], [-50, -34], [-56, -12], 20),
+      ...leg([28, -58], [34, -34], [30, -12], 16),
     ),
     px('head', 'head', 5, fur, ...hS.skull),
     px(
@@ -136,22 +185,23 @@ const oozeskip = form({
       'root',
       6,
       { surface: 'glossy', role: 'hook' },
-      pa('accent', 'M-116 0C-110 -12 -70 -14 -30 -12C4 -10 20 -6 24 0Z'),
-      drop([-96, -14], [-118, -42], 14),
-      drop([-82, -16], [-92, -50], 13),
-      drop([-104, -10], [-128, -22], 13),
-      lw('M-90 -5Q-60 -9 -26 -5', 0.6),
+      pa('accent', 'M-100 0C-96 -10 -60 -12 -10 -11C30 -10 52 -6 56 0Z'),
+      drop([-86, -12], [-100, -44], 13),
+      drop([-94, -8], [-112, -26], 12),
+      drop([48, -8], [62, -34], 12),
+      lw('M-80 -5Q-40 -9 20 -5', 0.6),
     ),
   ],
   eyes: { style: 'round', at: hS.eyes, size: 20 },
-  head: [58, -124],
+  head: tS(0, 0),
   mouth: hS.mouth,
-  center: [-16, -80],
+  center: [-26, -72],
   motion: motion('bob', 'pounce', 0.5, 0.035),
   anatomy: ['legs', 'jaws'],
-  hook: 'a round algae-olive water pup skipping nose-up through a splash, a big blunt boxy muzzle',
-  k: 0.92,
-  dx: 2,
+  hook: 'a round algae-olive capybara pup skipping nose-up through a puddle, a big blunt boxy muzzle',
+  k: 0.98,
+  dx: 8,
+  dy: -2,
 });
 
 /* ---------------------------------------------------------------------------------------------
@@ -164,7 +214,7 @@ const oozewade = form({
   id: 'oozewade',
   family,
   plan: 'quadruped',
-  batch: 'P10',
+  batch: 'ART2-C',
   cls: 's',
   palette,
   surface: 'fur',
@@ -176,26 +226,30 @@ const oozewade = form({
       { surface: 'glossy' },
       pa('accent', 'M-104 -4C-90 -30 100 -32 120 -6C100 -8 -84 -8 -104 -4Z'),
     ),
-    // A hind foot kicking up through the surface behind it.
-    pc('legsF', 'legFF', 1, ...arm([-76, -4], [-90, -24], [-98, -42], 13, -60)),
+    // A webbed hind foot kicking up through the surface behind it.
+    pc('legsF', 'legFF', 1, ca('base', -76, -4, -92, -26, 14, 11), ...webFoot([-92, -26], -120, 36)),
     pc('ear', 'earN', 2, ...hW.ear),
     px(
       'body',
       'body',
       3,
       fur,
-      pa('base', 'M-92 0C-96 -36 -62 -62 -16 -64C30 -66 62 -54 72 -30L74 0Z'),
+      pa('base', 'M-92 0C-100 -40 -76 -66 -40 -66C0 -66 50 -60 72 -30L74 0Z'),
       ca('base', 34, -40, 52, -84, 30, 28),
+      // A mantle of wallow ooze over the back, dripping down the flanks (new at this stage).
+      mk(
+        pa(
+          'extra',
+          'M-100 -34C-96 -64 -60 -74 -20 -72C20 -70 52 -62 70 -44L64 -40Q58 -30 52 -42L34 -52Q28 -36 20 -52L-6 -56Q-12 -40 -20 -56L-48 -54Q-54 -38 -62 -50L-100 -28Z',
+        ),
+      ),
       ...seams([
-        [-64, -34, 10],
-        [-32, -48, 10],
-        [2, -50, 10],
         [-30, -20, 10],
         [10, -24, 10],
       ]),
     ),
-    // A front paw breaking the surface in a paddle stroke.
-    pc('legs', 'legFN', 4, ...arm([70, -2], [84, -12], [98, -10], 12, 10)),
+    // A webbed front paw breaking the surface in a paddle stroke.
+    pc('legs', 'legFN', 4, ca('base', 70, -2, 86, -12, 13, 11), ...webFoot([86, -12], -10, 26)),
     px('head', 'head', 5, fur, ...hW.skull),
     px(
       'ring',
@@ -213,112 +267,126 @@ const oozewade = form({
   center: [-14, -44],
   motion: motion('swim', 'pounce', 0.4, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'swims half-submerged in a ripple ring, nose held high: only the top line of back, eyes, ears and nose above the water',
+  hook: 'swims half-submerged in a ripple ring, nose held high, a mantle of wallow ooze on its back and webbed feet paddling',
   k: 0.94,
   dx: -4,
   dy: -20,
 });
 
 /* ---------------------------------------------------------------------------------------------
- * Oozebarrow: the wallow bull, lying in its mud mound, a high fur hump where wading birds perch.
+ * Oozebarrow: the wallow bull, standing heavy in its mud mound and digging in with spade-clawed
+ * forefeet: a raised coarse-haired shoulder hump caked in a soil crust with earth strata, and the
+ * dark scent gland on its snout.
  * ------------------------------------------------------------------------------------------- */
-const tB = frame(92, -84, 12, 1.0);
+const bB = frame(-30, -98, 0, 1);
+const tB = frame(82, -100, 16, 0.95);
 const hB = head(tB, true);
+/**
+ * The caked crust over the back and hump (clipped to the body): a band along the top line with a
+ * lumpy, dripping lower edge, so the fur still shows on the flanks. `hump` matches the barrel's.
+ */
+const crust = (fill: 'second' | 'extra', hump: number) => {
+  const y = (v: number) => R(v + 14 - hump * 0.4);
+  return mk(
+    pa(
+      fill,
+      `M-150 -100L-150 ${y(-200)}L100 ${y(-200)}L100 -128L80 -122Q72 -106 62 -${R(128 + hump * 0.3)}L30 ${y(-140)}Q20 ${y(-118)} 8 ${y(-142)}L-28 ${y(-144)}Q-38 ${y(-122)} -50 ${y(-142)}L-84 ${y(-136)}Q-96 ${y(-114)} -106 ${y(-130)}L-150 -112Z`,
+    ),
+  );
+};
 const oozebarrow = form({
   id: 'oozebarrow',
   family,
   plan: 'quadruped',
-  batch: 'P10',
+  batch: 'ART2-C',
   cls: 'm',
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...arm([24, -60], [52, -48], [76, -46], 15, 0)),
+    px(
+      'mound',
+      'root',
+      0,
+      { surface: 'stone', role: 'hook' },
+      pa(
+        'second',
+        'M-136 0C-134 -26 -110 -40 -80 -36C-50 -32 -20 -30 10 -30C50 -30 96 -34 116 -18C124 -12 126 -4 126 0Z',
+      ),
+      sub(el('second', -112, -36, 18, 11, -12), 0.5),
+      sub(el('accent', 10, -10, 34, 7, 0), 0.45),
+      lw('M-120 -16Q-80 -22 -40 -16', 0.6),
+    ),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([-100, -78], [-104, -44], [-112, -14], 26),
+      ...leg([30, -78], [40, -46], [34, -14], 22),
+    ),
     pc('ear', 'earN', 2, ...hB.ear),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.2 } },
-      pa(
-        'base',
-        'M-118 -40C-128 -100 -100 -140 -64 -156C-40 -204 14 -216 44 -184C70 -156 86 -122 84 -86C84 -60 64 -40 36 -34C-20 -26 -86 -26 -118 -40Z',
-      ),
-      lw('M-36 -170L-41 -178M-18 -180L-20 -189M2 -183L5 -192M22 -174L28 -182', 0.7),
-      sub(el('base', -84, -70, 40, 32, -20), 0.55),
+      barrel(bB, 26),
+      // The soil crust caked over the hump, banded with earth strata (Terra).
+      crust('extra', 26),
+      ...strata('second', -130, 80, [-168], 14, 4),
+      lw('M-70 -150L-62 -136M-20 -190L-24 -174M30 -150L36 -136', 0.7),
       ...seams([
-        [-100, -100, 11],
-        [-64, -122, 12],
-        [-20, -164, 12],
-        [20, -156, 11],
-        [-60, -140, 11],
-        [50, -112, 11],
-        [-30, -96, 12],
-        [10, -92, 11],
+        [-60, -96, 11],
+        [-20, -92, 11],
+        [20, -96, 11],
       ]),
     ),
-    px('head', 'head', 4, fur, ...hB.skull),
-    pc('legs', 'legFN', 5, ...arm([44, -64], [78, -40], [110, -30], 17, 0)),
-    px(
-      'mound',
-      'root',
-      6,
-      { surface: 'stone', role: 'hook' },
-      pa(
-        'second',
-        'M-130 0C-126 -34 -100 -48 -60 -46C-20 -44 10 -36 40 -30C80 -24 112 -26 124 -14C130 -8 132 -2 132 0Z',
-      ),
-      sub(el('second', -104, -32, 20, 12, -10), 0.5),
-      sub(el('second', 96, -16, 18, 10, 6), 0.5),
-      sub(el('accent', 30, -8, 34, 7, 0), 0.45),
-      lw('M-110 -18Q-60 -28 -10 -20', 0.6),
-      lw('M60 -12Q100 -18 130 -8', 0.6),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([-72, -76], [-76, -42], [-82, -14], 30),
+      ...arm([52, -80], [72, -50], [88, -30], 18, 20),
+      ...spadeClaws('second', [98, -30], 34, { angle: 30 }),
     ),
+    px('head', 'head', 5, fur, ...hB.skull),
   ],
   eyes: { style: 'stern', at: hB.eyes, size: 25 },
   head: tB(0, 0),
   mouth: hB.mouth,
-  center: [-20, -96],
+  center: [-30, -98],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'a huge bull lying low in its mud mound, a high coarse-haired hump, a dark scent gland on its snout',
+  hook: 'a heavy bull digging into its mud mound with spade-clawed forefeet, a soil crust with earth strata over its high hump, a dark scent gland on its snout',
   k: 0.72,
-  dx: -2,
+  dx: 2,
 });
 
 /* ---------------------------------------------------------------------------------------------
- * Oozecrust: braced low and wide in a sulphur spring, heavier than the bull and armoured: a pale
- * mineral crust over the back and a row of big yellow crystals along the spine venting violet steam.
+ * Oozecrust: the same bull braced low and wide in a sulphur spring: its mud crust has turned to a
+ * pale mineral crust, and clusters of short yellow sulphur crystals with toxic violet tips break
+ * through it, venting curls of violet steam.
  * ------------------------------------------------------------------------------------------- */
-/** Sulphur crystals along the back, each a sharp prism (`accent`) with a facet line. */
-function crystals(spots: [number, number, number, number][]): Prim[] {
-  const out: Prim[] = [];
-  for (const [x, y, len, deg] of spots) {
-    const a = (deg * Math.PI) / 180;
-    const ux = Math.cos(a);
-    const uy = Math.sin(a);
-    const w = len * 0.32;
-    out.push(
-      sub(
-        po(
-          'accent',
-          R(x - uy * w),
-          R(y + ux * w),
-          R(x + ux * len * 0.7 - uy * w * 0.8),
-          R(y + uy * len * 0.7 + ux * w * 0.8),
-          R(x + ux * len),
-          R(y + uy * len),
-          R(x + ux * len * 0.7 + uy * w * 0.8),
-          R(y + uy * len * 0.7 - ux * w * 0.8),
-          R(x + uy * w),
-          R(y - ux * w),
-        ),
-        0.5,
+/** A short sulphur crystal prism (`accent`) from (x, y) along `deg`, with a toxic violet tip. */
+function crystal(x: number, y: number, len: number, deg: number): Prim[] {
+  const a = (deg * Math.PI) / 180;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  const w = len * 0.34;
+  const at = (u: number, v: number) => [R(x + ux * u - uy * v), R(y + uy * u + ux * v)];
+  return [
+    sub(
+      po(
+        'accent',
+        ...at(0, -w),
+        ...at(len * 0.72, -w * 0.85),
+        ...at(len, 0),
+        ...at(len * 0.72, w * 0.85),
+        ...at(0, w),
       ),
-    );
-    out.push(lw(`M${R(x)} ${R(y)}L${R(x + ux * len * 0.85)} ${R(y + uy * len * 0.85)}`, 0.5));
-  }
-  return out;
+      0.5,
+    ),
+    sub(po('extra', ...at(len * 0.8, -w * 0.62), ...at(len * 1.04, 0), ...at(len * 0.8, w * 0.62)), 0.45),
+  ];
 }
 /** A rising curl of toxic steam: a tapering S-shaped wisp from (x, y) upward. */
 const wisp = (x: number, y: number, h: number, sw: number) =>
@@ -329,13 +397,14 @@ const wisp = (x: number, y: number, h: number, sw: number) =>
     ),
     0.45,
   );
-const tC = frame(96, -96, 10, 0.9);
+const bC = frame(-26, -92, 0, 1);
+const tC = frame(86, -116, 0, 0.92);
 const hC = head(tC);
 const oozecrust = form({
   id: 'oozecrust',
   family,
   plan: 'quadruped',
-  batch: 'P10',
+  batch: 'ART2-C',
   cls: 'm',
   palette: crustPal,
   surface: 'fur',
@@ -344,59 +413,58 @@ const oozecrust = form({
       'legsF',
       'legFF',
       1,
-      ...leg([-78, -70], [-108, -42], [-120, -12], 26, 'sole', 2.4),
-      ...leg([30, -72], [46, -44], [40, -12], 20, 'paw', 2.2),
+      ...leg([-96, -74], [-118, -42], [-130, -14], 26, 'sole', 2.4),
+      ...leg([30, -74], [48, -44], [52, -14], 22),
     ),
-    pc('steam', 'tail1', 2, wisp(-62, -172, 56, 16), wisp(-24, -186, 50, -14)),
+    pc('steam', 'tail1', 2, wisp(-74, -170, 50, 14), wisp(10, -180, 46, -12)),
     pc('ear', 'earN', 3, ...hC.ear),
     px(
-      'crust',
+      'crystals',
       'body',
       3,
       { surface: 'stone', role: 'hook' },
-      ...crystals([
-        [-80, -106, 40, -150],
-        [-56, -124, 50, -120],
-        [-24, -132, 56, -95],
-        [8, -128, 44, -70],
-      ]),
+      ...crystal(-96, -140, 40, -135),
+      ...crystal(-84, -150, 50, -105),
+      ...crystal(-40, -158, 46, -112),
+      ...crystal(-28, -160, 54, -82),
+      ...crystal(18, -150, 42, -66),
     ),
     px(
       'body',
       'body',
       4,
-      { ...fur, belly: { fill: 'second', depth: 0.22 } },
-      el('base', -18, -84, 100, 52, -4),
-      mk(pa('second', 'M-120 -96C-100 -150 40 -160 84 -112L84 -104C40 -130 -80 -132 -120 -84Z')),
-      lw('M-70 -122L-62 -108M-30 -132L-26 -116M10 -128L8 -112', 0.7),
+      { ...fur, belly: { fill: 'second', depth: 0.2 } },
+      barrel(bC, 14),
+      // The pale mineral crust that has replaced the mud.
+      crust('second', 14),
+      lw('M-70 -150L-62 -138M-30 -156L-26 -142M10 -152L8 -138', 0.7),
       ...seams([
-        [-60, -80, 10],
-        [-20, -92, 10],
-        [20, -84, 10],
+        [-60, -86, 10],
+        [-20, -84, 10],
+        [20, -88, 10],
       ]),
     ),
     pc(
       'legs',
       'legFN',
       6,
-      ...leg([-56, -66], [-84, -40], [-92, -12], 34, 'sole', 2.6),
-      ...leg([50, -70], [72, -42], [70, -12], 24, 'paw', 2.2),
+      ...leg([-66, -72], [-90, -42], [-98, -14], 32, 'sole', 2.6),
+      ...leg([52, -74], [74, -44], [80, -14], 24),
     ),
     px('head', 'head', 7, fur, ...hC.skull),
   ],
   eyes: { style: 'stern', at: hC.eyes, size: 24, iris: 'accent' },
   head: tC(0, 0),
   mouth: hC.mouth,
-  center: [-18, -84],
+  center: [-26, -92],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'braced low and wide, a pale mineral crust and a row of big yellow sulphur crystals along its back venting violet steam',
+  hook: 'braced low and wide, a pale mineral crust broken by clusters of short yellow sulphur crystals with violet tips, venting violet steam',
   k: 0.78,
-  dx: -12,
-  dy: -2,
+  dx: -6,
 });
 
 export default {
-  provenance: provenance('content/families/oozeskip/brief.ts', 'P10', 2),
+  provenance: provenance('content/families/oozeskip/brief.ts', 'ART2-C', 2),
   arts: [oozeskip, oozewade, oozebarrow, oozecrust],
 } satisfies FormArtModule;

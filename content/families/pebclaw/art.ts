@@ -1,8 +1,8 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, form, jointLeg, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'pebclaw';
-/** Granite grey shell, sand underside and joints, black crusher tips, pale barnacle knobs. */
+/** Granite grey shell, sand underside and palm, black crusher tips, pale barnacle cones. */
 const palette = {
   base: '#8C8F96',
   second: '#D8C6A2',
@@ -13,96 +13,76 @@ const stone = { surface: 'stone' } as const;
 type XY = [number, number];
 const r = Math.round;
 
-/** Walking legs seen from the front: hip under the shell rim, a high knee, then out and down to a dark tip. */
+/**
+ * Walking legs seen from the front: a thick upper segment out and up to a high knee, a lower
+ * segment slanting down and out, and a dark pointed dactyl hooked back in to the ground.
+ */
 const legs = (list: XY[][], rad: number) =>
-  (list as [XY, XY, XY][]).flatMap(([h, k, f]) => [
-    ...jointLeg('base', [h, k, f] as XY[], rad, { knees: true }),
-    sub(
-      ca('accent', r(k[0] + (f[0] - k[0]) * 0.78), r(k[1] + (f[1] - k[1]) * 0.78), f[0], f[1], rad * 0.78, 5),
-      0.45,
-    ),
+  (list as [XY, XY, XY, XY][]).flatMap(([h, k, m, f]) => [
+    ca('base', h[0], h[1], k[0], k[1], rad * 1.2, rad),
+    sub(ca('base', k[0], k[1], m[0], m[1], rad * 0.95, rad * 0.78), 0.45),
+    sub(lf('accent', m[0], m[1], f[0], f[1], Math.max(12, rad * 0.8), 0), 0.45),
   ]);
 
 /**
- * A chela held forward, palm centred at `p` (size `z`), fingers pointing along `a` degrees:
- * a faceted palm, a fixed and a hinged finger with black tips, a molar knob, a palm seam.
+ * A stone-crab chela, palm centred at `p` (size `z`), fingers pointing along `a` degrees: a round
+ * sand palm, a heavy black fixed finger and a hinged black finger opened by `gape`, a molar knob.
  */
-function chela(s: XY, p: XY, z: number, a: number, gape = 1): Prim[] {
+function chela(s: XY, p: XY, z: number, a: number, gape = 1, armR = 0.34): Prim[] {
   const t = (a * Math.PI) / 180;
   const c = Math.cos(t);
   const n = Math.sin(t);
   const L = (u: number, v: number): XY => [r(p[0] + c * u * z - n * v * z), r(p[1] + n * u * z + c * v * z)];
-  const fl = (u0: number, v0: number, u1: number, v1: number, wd: number, b: number, f: 'base' | 'accent') =>
-    lf(f, ...L(u0, v0), ...L(u1, v1), Math.max(14, r(wd * z)), b);
-  const palm = [L(-1, -0.75), L(0.35, -0.9), L(1, -0.45), L(1.05, 0.5), L(0.2, 0.9), L(-0.95, 0.65)].flat();
   return [
-    ca('base', s[0], s[1], ...L(-0.6, 0), Math.max(10, r(z * 0.34)), Math.max(10, r(z * 0.3))),
-    fl(0.6, 0.38, 2.05, 0.32, 0.55, 4, 'base'),
-    sub(fl(1.45, 0.34, 2.1, 0.3, 0.36, 3, 'accent'), 0.45),
-    fl(0.5, -0.45, 2.0, -0.38 - 0.22 * gape, 0.58, -5, 'base'),
-    sub(fl(1.4, -0.44 - 0.16 * gape, 2.05, -0.38 - 0.22 * gape, 0.38, -4, 'accent'), 0.45),
-    po('second', ...palm),
-    sub(ci('second', ...L(0.98, -0.02), Math.max(8, r(z * 0.15))), 0.4),
-    lw(
-      `M${L(-0.5, -0.78).join(' ')}L${L(0.05, 0).join(' ')}L${L(-0.35, 0.74).join(' ')}M${L(0.05, 0).join(' ')}L${L(1, -0.45).join(' ')}`,
-      0.7,
-    ),
+    ca('base', s[0], s[1], ...L(-0.7, 0), Math.max(10, r(z * armR)), Math.max(10, r(z * (armR - 0.04)))),
+    el('second', ...L(0, 0), r(z * 1.0), r(z * 0.66), a),
+    // hinged finger (dactyl), opened away from the fixed one
+    sub(lf('accent', ...L(0.45, -0.3), ...L(2.1, -0.4 - 0.5 * gape), Math.max(12, r(z * 0.3)), r(-z * 0.16)), 0.6),
+    // fixed finger (pollex): sand root, black tip
+    sub(lf('second', ...L(0.5, 0.26), ...L(2.05, 0.3), Math.max(12, r(z * 0.32)), r(z * 0.1)), 0.6),
+    sub(lf('accent', ...L(1.25, 0.3), ...L(2.08, 0.3), Math.max(12, r(z * 0.24)), r(z * 0.05)), 0.45),
+    sub(ci('extra', ...L(0.62, -0.02), Math.max(6, r(z * 0.14))), 0.45),
+    lw(`M${L(-0.5, -0.5).join(' ')}Q${L(-0.1, 0).join(' ')} ${L(-0.5, 0.5).join(' ')}`, 0.7),
   ];
 }
 
-/** Barnacle knobs: small pale cones with a dark pore. */
+/** Barnacle cones: pale volcano cones with a dark pore. */
 const barnacles = (pts: [number, number, number][]) =>
   pts.map(([x, y, q]) =>
-    sub(po('extra', x - q, y + q * 0.5, x - q * 0.5, y - q, x + q * 0.5, y - q, x + q, y + q * 0.5), 0.45),
+    sub(po('extra', x - q, y + q * 0.6, x - q * 0.45, y - q * 0.9, x + q * 0.45, y - q * 0.9, x + q, y + q * 0.6), 0.5),
   );
 
-/** A wide, flat faceted granite carapace (front view) with split-stone seams. */
-const shell = (w: number, top: number, bot: number): Prim[] => [
-  po(
-    'base',
-    -w,
-    -58,
-    -w * 0.82,
-    top + 14,
-    -w * 0.32,
-    top,
-    w * 0.36,
-    top,
-    w * 0.84,
-    top + 12,
-    w,
-    -58,
-    w * 0.72,
-    bot,
-    -w * 0.72,
-    bot,
-  ),
-  lw(
-    `M${r(-w * 0.82)} ${top + 14}L${r(-w * 0.3)} -66L${r(w * 0.36)} ${top}M${r(-w * 0.3)} -66L${r(w * 0.3)} -62L${r(w * 0.84)} ${top + 12}M${r(w * 0.3)} -62L${r(w)} -58`,
-    0.7,
-  ),
-];
+/** Eye stalks: a granite stalk from `a` up to `b`, with a sand ring under the eye. */
+const stalks = (pairs: [XY, XY][], rad: number) =>
+  pairs.flatMap(([a, b]) => [
+    ca('base', a[0], a[1], b[0], b[1], rad * 1.15, rad),
+    sub(ci('second', b[0], b[1] + rad * 0.9, Math.max(6.2, rad * 0.9)), 0.4),
+  ]);
 
+/* Stage 1 legs (left side; the right side mirrors): low arches splayed sideways. */
 const F1: XY[][] = [
   [
-    [-52, -70],
-    [-82, -112],
-    [-88, -6],
+    [-48, -66],
+    [-70, -102],
+    [-80, -26],
+    [-72, -2],
   ],
   [
-    [-60, -58],
-    [-96, -90],
-    [-100, -6],
+    [-56, -58],
+    [-84, -84],
+    [-94, -24],
+    [-86, -2],
   ],
   [
-    [-60, -44],
-    [-104, -64],
-    [-110, -6],
+    [-56, -50],
+    [-88, -62],
+    [-100, -22],
+    [-94, -2],
   ],
 ];
 const N1: XY[][] = F1.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
-/* Stage 1: a low, wide stone crab; legs splayed sideways, both pincers held forward, one a crusher. */
+/* Stage 1: a low, flat, smooth granite pebble of a shell; short eye stalks; both claws low. */
 const pebclaw = form({
   id: 'pebclaw',
   family,
@@ -111,115 +91,137 @@ const pebclaw = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...legs(F1, 6.5)),
-    pc('legs', 'legBN', 1, ...legs(N1, 7)),
-    pc('eyes', 'head', 2, ca('base', 0, -92, -4, -132, 6, 5.5), ca('base', 26, -92, 32, -130, 6, 5.5)),
+    pc('legsF', 'legBF', 1, ...legs(F1, 8)),
+    pc('legs', 'legBN', 1, ...legs(N1, 8.5)),
+    pc('eyes', 'head', 2, ...stalks([[[-14, -92], [-18, -120]], [[16, -92], [20, -120]]], 6)),
     px(
       'body',
       'body',
       3,
       {
         ...stone,
-        belly: { fill: 'second', depth: 0.26 },
-        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.07 },
+        belly: { fill: 'second', depth: 0.3 },
+        marking: { kind: 'dapples', fill: 'extra', n: 7, size: 0.06 },
       },
-      ...shell(70, -100, -22),
-      ...barnacles([
-        [-38, -80, 9],
-        [44, -78, 8],
-      ]),
+      po('base', -80, -64, -62, -94, -24, -104, 24, -104, 62, -94, 80, -64, 58, -38, -58, -38),
+      lw('M-62 -94L-20 -82L22 -82L62 -94M-20 -82L-30 -50M22 -82L30 -50', 0.7),
+      ...barnacles([[-44, -88, 9]]),
     ),
-    pc('clawF', 'armF', 4, ...chela([-34, -40], [-44, -26], 16, 0, 0.8)),
-    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([40, -46], [40, -26], 29, 184, 1.1)),
+    pc('clawF', 'armF', 4, ...chela([-52, -50], [-54, -26], 13, 20, 0.4)),
+    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([58, -52], [40, -32], 28, 188, 0.7)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [-4, -134],
-      [32, -132],
+      [-18, -124],
+      [20, -124],
     ],
     size: 22,
   },
-  head: [14, -92],
-  mouth: [6, -40],
-  center: [0, -64],
+  head: [0, -98],
+  mouth: [0, -40],
+  center: [0, -62],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'one oversized black-tipped crusher claw held forward under a wide, flat granite carapace',
+  hook: 'one oversized black-tipped crusher claw held low and forward under a flat granite carapace',
 });
 
+/* Stage 2 legs: longer and steeper, lifting the shell clear of the ground. */
 const F2: XY[][] = [
   [
-    [-58, -76],
-    [-86, -122],
-    [-90, -6],
+    [-60, -82],
+    [-87, -134],
+    [-102, -34],
+    [-93, -2],
   ],
   [
-    [-66, -62],
-    [-100, -98],
-    [-102, -6],
+    [-70, -70],
+    [-106, -110],
+    [-119, -32],
+    [-110, -2],
   ],
   [
-    [-66, -46],
-    [-106, -70],
-    [-110, -6],
+    [-70, -58],
+    [-117, -84],
+    [-132, -30],
+    [-125, -2],
   ],
 ];
 const N2: XY[][] = F2.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
-/* Stage 2: a bigger stone crab crusted with barnacles along its rim; the crusher is raised high in threat. */
+/** Knobbed granite ridge plates along the top of the adult carapace. */
+const knobs = (pts: [number, number, number][]) => pts.map(([x, y, q]) => ci('base', x, y, q));
+
+/* Stage 2: a tall, ridged granite carapace crowned with barnacle cones, raised on long legs;
+ * tall eye stalks and the crusher lifted high overhead with its fingers open. */
 const pebtor = form({
   id: 'pebtor',
   family,
   plan: 'crustacean',
   cls: 'm',
+  k: 0.84,
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...legs(F2, 7)),
-    pc('legs', 'legBN', 1, ...legs(N2, 7.5)),
-    pc('eyes', 'head', 2, ca('base', -22, -96, -30, -128, 6.5, 6), ca('base', 6, -96, 10, -126, 6.5, 6)),
+    pc('legsF', 'legBF', 1, ...legs(F2, 9)),
+    pc('legs', 'legBN', 1, ...legs(N2, 9.5)),
+    pc('eyes', 'head', 2, ...stalks([[[-30, -120], [-40, -170]], [[0, -120], [6, -170]]], 6.5)),
     px(
       'body',
       'body',
       3,
       {
         ...stone,
-        belly: { fill: 'second', depth: 0.26 },
-        marking: { kind: 'dapples', fill: 'extra', n: 9, size: 0.07 },
+        belly: { fill: 'second', depth: 0.22 },
+        marking: { kind: 'dapples', fill: 'extra', n: 8, size: 0.05 },
       },
-      ...shell(78, -106, -22),
+      ...knobs([
+        [-68, -114, 18],
+        [-34, -138, 19],
+        [4, -142, 19],
+        [40, -132, 18],
+        [72, -108, 16],
+      ]),
+      po('base', -92, -70, -74, -114, -36, -136, 6, -140, 44, -128, 78, -104, 92, -70, 66, -44, -66, -44),
+      lw('M-74 -114L-44 -98L-6 -104L30 -96L78 -104M-44 -98L-52 -56M-6 -104L-4 -54M30 -96L40 -56', 0.8),
+      lw('M-86 -72L86 -72', 0.6),
       ...barnacles([
-        [-62, -88, 12],
-        [-28, -102, 13],
-        [8, -106, 11],
-        [50, -96, 12],
-        [74, -72, 10],
-        [-80, -64, 10],
+        [-58, -122, 13],
+        [-14, -142, 14],
+        [30, -134, 12],
+        [72, -110, 11],
+        [-84, -88, 10],
       ]),
     ),
-    pc('clawF', 'armF', 4, ...chela([-38, -40], [-46, -26], 18, 0, 0.8)),
-    px('claw', 'armN', 5, { ...stone, role: 'hook' }, ...chela([60, -74], [80, -138], 34, -112, 1.4)),
+    pc('clawF', 'armF', 4, ...chela([-62, -56], [-50, -30], 17, -12, 0.5)),
+    px(
+      'claw',
+      'armN',
+      5,
+      { ...stone, role: 'hook' },
+      ca('base', 70, -72, 104, -120, 14, 13),
+      ...chela([104, -120], [96, -162], 30, -122, 0.9, 0.3),
+    ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [-30, -134],
-      [10, -132],
+      [-40, -174],
+      [6, -174],
     ],
     size: 24,
   },
-  head: [-10, -104],
-  mouth: [6, -40],
-  center: [0, -70],
+  head: [-16, -140],
+  mouth: [0, -48],
+  center: [0, -84],
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a huge black-tipped crusher claw raised high beside a barnacle-crusted granite carapace',
+  hook: 'a huge black-tipped crusher claw raised high over a tall, knobbed, barnacle-crowned granite carapace',
 });
 
 /**
- * Rig frame fix: a small cap behind the top of each eye. The eyes are this form's highest point,
- * and the frame counts an eye as `size / 2` while its outline reaches a little further.
+ * Rig frame fix: a small cap behind the top of each eye, so the eye outline does not poke above
+ * the frame where the eyes are the highest point of the art.
  */
 function eyeCap(a: FormArt): FormArt {
   const h = a.eyes.size / 2;
@@ -232,6 +234,6 @@ function eyeCap(a: FormArt): FormArt {
 }
 
 export default {
-  provenance: provenance('content/families/pebclaw/brief.ts', 'T23d', 2),
-  arts: [eyeCap(pebclaw), pebtor],
+  provenance: provenance('content/families/pebclaw/brief.ts', 'ART2-C', 2),
+  arts: [eyeCap(pebclaw), eyeCap(pebtor)],
 } satisfies FormArtModule;

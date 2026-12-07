@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { el, form, limb, lw, motion, pa, pc, po, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  el,
+  form,
+  hemBand,
+  limb,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'quarrox';
 /** Umber fur, frost white, ice cyan crystals (ice cue), pale horn, hooves and boulders. */
@@ -55,7 +70,7 @@ const hoofLeg = (
   });
 
 /** The head: a low furred head, a frosted muzzle, a beard, and the horn boss sweeping down and up. */
-function head(x: number, y: number, s: number): Prim[] {
+function head(x: number, y: number, s: number, horn: 'extra' | 'accent' = 'extra'): Prim[] {
   const P = (dx: number, dy: number, r: number): [number, number, number] => [
     r1(x + dx * s),
     r1(y + dy * s),
@@ -70,10 +85,10 @@ function head(x: number, y: number, s: number): Prim[] {
       `M${r1(x + 34 * s)} ${r1(y + 30 * s)}Q${r1(x + 26 * s)} ${r1(y + 34 * s)} ${r1(x + 16 * s)} ${r1(y + 30 * s)}`,
       0.7,
     ),
-    sub(el('extra', r1(x - 2 * s), r1(y - 26 * s), r1(26 * s), r1(11 * s), -6), 0.5),
+    sub(el(horn, r1(x - 2 * s), r1(y - 26 * s), r1(26 * s), r1(11 * s), -6), 0.5),
     sub(
       pa(
-        'extra',
+        horn,
         tube([
           P(8, -26, 9.5),
           P(-12, -22, 10),
@@ -93,7 +108,7 @@ function head(x: number, y: number, s: number): Prim[] {
 const quarrox = form({
   id: 'quarrox',
   family,
-  batch: 'P07',
+  batch: 'ART2-C',
   plan: 'heavy',
   cls: 's',
   palette,
@@ -171,10 +186,28 @@ const boulder = (x: number, y: number, r: number, rot: number): Prim[] => {
   ];
 };
 
+/**
+ * New at stage 2, on the head: glacier horns (the boss crusted in ice, see `head`, with ice
+ * crystals standing on it) and an icicle beard hanging under the chin.
+ */
+function glacier(x: number, y: number, s: number): Prim[] {
+  const P = (dx: number, dy: number): [number, number] => [r1(x + dx * s), r1(y + dy * s)];
+  const icicle = (a: number, b: number, len: number, w: number) =>
+    sub(po('accent', ...P(a - w, b), ...P(a + w, b), ...P(a + w * 0.1, b + len)), 0.45);
+  return [
+    ...hex(...P(-20, -40), r1(9 * s), 0),
+    ...hex(...P(0, -42), r1(7.5 * s), 20),
+    sub(tuft('second', P(20, 26), P(20, 40), 4, r1(30 * s)), 0.45),
+    icicle(10, 34, 18, 4),
+    icicle(19, 36, 24, 4.5),
+    icicle(28, 33, 16, 4),
+  ];
+}
+
 const quarrolith = form({
   id: 'quarrolith',
   family,
-  batch: 'P07',
+  batch: 'ART2-C',
   plan: 'heavy',
   cls: 'xl',
   palette,
@@ -214,6 +247,8 @@ const quarrolith = form({
       lw('M-84 -104Q-76 -88 -80 -72', 0.6),
       lw('M-44 -130Q-34 -112 -38 -96', 0.6),
       lw('M40 -170Q50 -146 44 -126', 0.6),
+      // The skirt hem frozen white, a jagged frost fringe sweeping the ground.
+      hemBand('second', -116, 96, -40, 30, { n: 7, h: 10, jag: true }),
     ),
     px(
       'boulders',
@@ -234,28 +269,28 @@ const quarrolith = form({
       ...hex(-20, -212, 11, 20),
       ...hex(58, -192, 9, 30),
     ),
-    px('head', 'head', 6, { surface: 'fur' }, ...head(108, -60, 1.18)),
+    px('head', 'head', 6, { surface: 'fur' }, ...head(108, -76, 1.18, 'accent'), ...glacier(108, -76, 1.18)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [120, -70],
-      [137, -70],
+      [120, -86],
+      [137, -86],
     ],
     size: 21,
     iris: 'accent',
   },
-  head: [108, -60],
-  mouth: [144, -36],
+  head: [108, -76],
+  mouth: [144, -52],
   center: [-10, -100],
   k: 0.86,
   dx: -11,
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'horns'],
-  hook: 'a towering frost-capped shoulder hump of hexagonal crystals over a lowered horn boss, with glacier boulders frozen into the sloping back',
+  hook: 'a towering frost-capped shoulder hump of hexagonal crystals over a lowered head with ice-bladed glacier horns and an icicle beard',
 });
 
 export default {
-  provenance: provenance('content/families/quarrox/brief.ts', 'P07', 1),
+  provenance: provenance('content/families/quarrox/brief.ts', 'ART2-C', 1),
   arts: [quarrox, quarrolith],
 } satisfies FormArtModule;
