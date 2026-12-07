@@ -17,9 +17,9 @@ Open the game's page with no parameters. The title offers **New game** and **Con
 4. **Wild battles**: walk through tall grass in the delta (Glasswater Flats, east of
    Stiltmoor). Fight, throw an orb (**Capture**), or **Run**. A catch joins your party (up to
    6; then storage). Wild battles pay no money.
-5. **Trainers**: Wren (sparring student, east side of the campus green) and Pell (delta angler,
-   on the Stiltmoor boardwalk). Talk to them to battle. A win pays the prize; a loss costs the
-   same amount (never below 0). A beaten trainer stays beaten.
+5. **Trainers**: Tidewater's route and town trainers stand along the delta (the Stiltmoor
+   boardwalk and the routes beyond). Talk to them to battle. A win pays the prize; a loss
+   costs the same amount (never below 0). A beaten trainer stays beaten.
 6. **Healing**: the campus medic (just left of the start) and the Stiltmoor healer (on the
    boardwalk near the gate) restore the party. Outside battle you can also use healing items
    from **Menu → Bag** at any time. If your party is beaten, you wake by the last healer you
@@ -31,9 +31,10 @@ Open the game's page with no parameters. The title offers **New game** and **Con
 
 ## Regions
 
-All eight regions are in the game: the five standard regions (Tidewater Delta, the Terraces,
-Starwell, the Fjord, the Canopy) and, once all five are complete, the three advanced ones in
-order (Sky Shelf, Iron Capital, First Wilds).
+All eight regions are in the game: the five standard regions (Tidewater Delta, Terrace
+Highlands, Starwell Desert, Fjord Isles, Canopy Ruins) and, once all five are complete, the
+three advanced ones in order (Sky Shelf, Iron Capital, First Wilds). Every region has its own
+wild tables, route and town trainers, faction trainers, halls, High Council and champion.
 
 - **Travel**: the travel desk on the campus lists every region you can book now, with the
   level band it would get on first entry. Booking starts an expedition and opens that
@@ -55,11 +56,12 @@ order (Sky Shelf, Iron Capital, First Wilds).
   can be booked: 0 to 4 for a standard region, exactly 5, 6 or 7 for Sky Shelf, Iron Capital
   and First Wilds. Add `&spot=grass` to start in encounter grass, or `&spot=trainer` to start
   facing a placed trainer. `&seed=<n>` fixes the party and the battles.
-- **Placeholder**: every region's creatures are the pilot stand-ins (Iron Capital's wild
-  tables name forms the catalog does not hold yet, so it has no wild encounters); only the
-  Canopy has its own trainers, halls and championship staff so far, and other regions'
-  trainers appear as their data lands (Tidewater keeps the slice's two stand-in trainers
-  until then). Regions place no healers of their own yet.
+- **Placeholder**: regions place no healers of their own yet (a beaten player wakes at the
+  region's hub town, healed). The Fjord Isles' trainers are placed by area only, so the game
+  stands them on a free tile it finds. The championship's final stage is the champion alone
+  (the rivals join once the rivals runtime is wired), and nothing stops you leaving the venue
+  mid-stage. There is no hall door screen: a hall battle uses your party's Kindrels caught in
+  that region, in party order. Faction story battles that start from scenes are I7's.
 
 ## Controls
 
@@ -80,8 +82,7 @@ keys and Enter.
 - **Creatures**: the 12 pilot families stand in for the real Tidewater roster. Their names,
   types and art are the pilot's; **stats, learnsets, talent paths, capture resistance and
   evolution costs are generated placeholders** (`src/game/slice/catalog.ts`).
-- **Trainers and healers**: two stand-in trainers and two healers placed by the slice
-  (`src/game/slice/world.ts`), functional lines only. No halls yet.
+- **Healers**: two healers placed by the slice (campus and Stiltmoor), functional lines only.
 - **Story**: chapter 0 and Tidewater's scenes play at their places, on plain dialogue boxes
   (no portraits, no staging). Rival beats inside scenes (rival slots) do not play yet, and
   clues and rival regard are saved but not shown. The offer's prompt line is the slice's.

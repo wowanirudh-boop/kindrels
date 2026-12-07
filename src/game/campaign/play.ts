@@ -15,9 +15,11 @@ import type { TriggerDef } from '../../engine/script';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
 import { healerFor, SLICE_HEALERS } from '../slice/world';
-import type { WorldUi } from '../world/systems/ui';
-import type { WorldHost, WorldSystems } from '../world/systems/WorldSystems';
 import { championshipTriggers, registerChampionship } from './championship';
+import type { CampaignDeps } from './deps';
+
+export type { CampaignDeps } from './deps';
+
 import { deskTriggers, registerDesk } from './desk';
 import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, regionPack, regionPacks } from './regions';
@@ -57,13 +59,6 @@ export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorl
     areaSources: withCampaignPlacements,
     digTable: digTableOf,
   };
-}
-
-export interface CampaignDeps {
-  game: SliceGame;
-  systems: WorldSystems;
-  host: WorldHost;
-  ui: WorldUi;
 }
 
 /** The region's display name. */

@@ -9,6 +9,7 @@ import { CHAPTER_0_SCENES } from '../../../content/story/hub/chapter0';
 import type { FormId } from '../../../src/contracts/ids';
 import { createSaveSystem } from '../../../src/engine/save';
 import { type EventRuntime, ScriptEngine } from '../../../src/engine/script';
+import { campaignTrainerTriggers, placedTrainers } from '../../../src/game/campaign/trainers';
 import {
   createSliceSaveSystem,
   NO_PARTNER_LINE,
@@ -77,7 +78,7 @@ function scriptsFor(g: SliceGame, log: Log, pick?: (options: readonly string[]) 
     runtime: fakeRuntime(log, pick),
     flags: g.flags.get(),
     quests: {},
-    triggers: [...SLICE_TRIGGERS, ...sliceStoryTriggers()] as never,
+    triggers: [...SLICE_TRIGGERS, ...campaignTrainerTriggers(), ...sliceStoryTriggers()] as never,
   });
   registerSliceStory(scripts, g);
   return scripts;
@@ -111,7 +112,10 @@ describe('chapter 0 and the first partner', () => {
     // No battle before a partner: wild grass and trainers leave the player be.
     expect(g.battleBlocked()).toBe(NO_PARTNER_LINE);
     expect(() => g.prepare(wildRequest(wild('stiltsprout', 3)))).toThrow();
-    scripts.interact('campus', 'slice-sparring-wren');
+    // A Tidewater route trainer (track I6: the region's T24 trainers replaced Wren and Pell).
+    const routeTrainer = placedTrainers().find((t) => t.region === 'tidewater' && t.def.role === 'route');
+    if (!routeTrainer) throw new Error('no Tidewater route trainer placed');
+    scripts.interact(routeTrainer.placement.areaId, routeTrainer.def.id);
     await scripts.idle();
     expect(log.battles).toEqual([]);
     expect(log.said.at(-1)).toContain('No partner yet');
@@ -134,9 +138,9 @@ describe('chapter 0 and the first partner', () => {
     expect(log.prompts).toHaveLength(prompts);
 
     // The trainer now battles, and a wild battle runs.
-    scripts.interact('campus', 'slice-sparring-wren');
+    scripts.interact(routeTrainer.placement.areaId, routeTrainer.def.id);
     await scripts.idle();
-    expect(log.battles).toEqual(['slice-sparring-wren']);
+    expect(log.battles).toEqual([routeTrainer.def.id]);
     const p = g.prepare(wildRequest(wild('stiltsprout', 3)));
     const after = g.afterBattle(p, play(p));
     expect(['won', 'lost']).toContain(after.end);

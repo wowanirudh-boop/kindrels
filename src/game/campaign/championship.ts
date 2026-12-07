@@ -17,7 +17,7 @@ import {
 } from '../../engine/world/format';
 import { STARTER_FLAG } from '../slice/world';
 import { talkToRegistrar } from './championshipRun';
-import type { CampaignDeps } from './play';
+import type { CampaignDeps } from './deps';
 import { regionPacks } from './regions';
 import type { CampaignTrigger, NpcObject } from './trainers';
 

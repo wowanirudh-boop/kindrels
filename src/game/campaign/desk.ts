@@ -17,7 +17,7 @@ import { bandFor, completedRegionCount, type LevelBand } from '../../contracts/b
 import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
 import { regionStatus, startExpedition, startRevisit, TravelError } from '../../engine/world/travel/regions';
-import type { CampaignDeps } from './play';
+import type { CampaignDeps } from './deps';
 import { regionPack } from './regions';
 
 /** The command the desk trigger runs. */

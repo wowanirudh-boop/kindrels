@@ -12,7 +12,7 @@ import type { ContentDb } from '../../contracts/content';
 import type { FamilyId, HallId, TrainerId, TypeId } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
 import type { RegionDef } from '../../contracts/world';
-import type { Facing, ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './regions';
+import type { Facing, ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
 
 type Obj = Record<string, unknown>;
 const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
