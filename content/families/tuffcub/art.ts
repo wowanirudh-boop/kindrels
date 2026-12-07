@@ -219,7 +219,7 @@ const tuffdigger = form({
       4,
       { surface: 'fur', belly: { fill: 'second', depth: 0.28 } },
       furBody(-18, -72, 98, 38, 9, 5),
-      sub(tuft('base', [-108, -84], [-128, -96], 3, 20), 0.45),
+      sub(tuft('base', [-104, -84], [-120, -96], 3, 20), 0.45),
       ...roots(digPlates),
       lw('M-60 -70Q-44 -76 -28 -70', 0.6),
     ),
@@ -232,12 +232,12 @@ const tuffdigger = form({
       ...claws(
         'second',
         [
-          [124, -22],
-          [124, -15],
-          [122, -8],
+          [124, -26],
+          [124, -19],
+          [122, -12],
         ],
-        22,
-        12,
+        18,
+        6,
         0.3,
       ),
     ),
@@ -259,7 +259,7 @@ const tuffdigger = form({
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'a long low digger with five tuff plates rising out of the fur along its back; long digging claws forward',
-  k: 0.9,
+  k: 0.86,
   dx: -2,
 });
 
