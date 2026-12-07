@@ -254,7 +254,9 @@ export class EnvironmentArt {
         if (nr.ground < 0) continue;
         const g = this.grounds[nr.ground];
         if (r.under && g?.painter !== r.under) continue;
-        counts.set(nr.ground, (counts.get(nr.ground) ?? 0) + (dx && dy ? 1 : 2));
+        // Natural ground wins over paving, so a boulder by a road stands in the grass.
+        const soft = g && !HARD_GROUND.has(g.painter) ? 4 : 1;
+        counts.set(nr.ground, (counts.get(nr.ground) ?? 0) + (dx && dy ? 1 : 2) * soft);
       }
     let best = -1;
     let bestN = 0;

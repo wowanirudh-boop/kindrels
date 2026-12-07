@@ -649,7 +649,14 @@ const arena: GroundFn = (ctx, c, rng, v) => {
 
 /** Water: a calm base with light bands; the shore and depth come from the composer. */
 const water: GroundFn = (ctx, c0, rng, v) => {
-  const c = v === 'cave' ? darken(c0, 0.1) : v === 'hot' ? lighten(c0, 0.05) : c0;
+  const c =
+    v === 'cave'
+      ? darken(c0, 0.1)
+      : v === 'hot'
+        ? lighten(c0, 0.05)
+        : v === 'glacier'
+          ? mix(c0, 0x8ad8d0, 0.4) // milky glacial turquoise
+          : c0;
   fill(ctx, c);
   mottle(ctx, c, rng, 3, 0.04, 10);
   // Wavelets: short light arcs with a dark underside.

@@ -1026,7 +1026,10 @@ function ropeBridge(ctx: Ctx, a: SpecialArgs): void {
     ctx.fillStyle = css(mix(plank, a.rng.next() < 0.5 ? 0xffffff : INK, a.rng.range(0, 0.12)));
     ctx.fillRect(x + 0.5, 7, 3.5, 16);
   }
-  for (const y of [5, 23]) {
+  // Rails only on the open sides, so a wide span reads as one bridge.
+  const railN = vertical ? !(a.conn & E) : !(a.conn & N);
+  const railS = vertical ? !(a.conn & W) : !(a.conn & S);
+  for (const y of [...(railN ? [5] : []), ...(railS ? [23] : [])]) {
     ctx.fillStyle = css(INK, 0.85);
     ctx.fillRect(0, y - 1, T, 3);
     ctx.fillStyle = css(0xc8a870);
