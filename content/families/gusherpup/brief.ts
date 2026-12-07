@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('gusherpup'),
   version: 1,
   concept:
-    'A geyser seal of the hot springs where the lava fields meet the fog coast: blowhole vents along its back puff steam, one more vent and a taller plume each stage.',
+    'A geyser seal of the hot springs where the lava fields meet the fog coast: its hide runs basalt-red and hot, with ember flame marks along the back, and ember-orange vent cones on its back puff flame-licked steam, one more vent and a taller plume each stage.',
   inspiration: [
     'elephant seal bulls and their inflatable proboscis',
     'hot-spring geysers and fumarole cones on a volcanic shore',
@@ -15,16 +15,16 @@ export const brief: FamilyBrief = {
   plan: 'pinniped',
   motion: 'breathe idle with the steam puffs swelling; slam attack (belly-flop onto the foe)',
   typeLogic:
-    'Fire: the seal’s blubber is heated by the springs it basks in, and its vents run hot. Water: a sea mammal of the fog coast; the steam is boiled sea water.',
-  palette: { base: '#4E7C8A', second: '#F0E4CC', accent: '#EC7434', extra: '#F7FAFB' },
+    'Fire: the seal’s blubber is heated by the springs it basks in, and its vents run hot. Water: a sea mammal of the fog coast with a pale sea-aqua belly; the steam is boiled sea water.',
+  palette: { base: '#7E3A30', second: '#A9DCE0', accent: '#F28A2E', extra: '#F7FAFB' },
   typeCueSlot: 'accent',
   shapeCues: {
-    fire: 'ember-orange cone vents with teardrop steam plumes',
-    water: 'flippers, fanned hind flippers and a long curved body',
+    fire: 'big ember-orange cone vents with a flame licking up into each steam plume; ember flame marks along the basalt-red back',
+    water: 'flippers, fanned hind flippers, a long curved body and a pale sea-aqua belly',
   },
   hook: 'ember-rimmed blowhole vents along the back puffing steam; more vents and a taller plume each stage',
   anchors: [
-    'slate-teal glossy hide with a cream belly and muzzle',
+    'basalt-red glossy hide with ember flame marks, a pale sea-aqua belly and muzzle',
     'fanned hind flippers and clawed fore flippers',
     'wide eyes with ember irises',
   ],
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'water'],
       change:
-        'base: a plump pup lying flat on its belly, round head resting low and forward, two small steaming vents',
+        'base: a plump pup lying flat on its belly, round head resting low and forward, two flame-licked steaming vent cones and three ember flame marks',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
