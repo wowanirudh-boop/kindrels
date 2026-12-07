@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'spark-arc',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'spark-arc',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'numbing-pulse',
           },
           {
             level: 100,
@@ -191,23 +191,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
-          },
-          {
-            level: 400,
             moveId: 'overload-crash',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'midnight-requiem',
+          },
+          {
             level: 460,
-            moveId: 'tempest-arc',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
@@ -215,18 +215,18 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'frost-nip',
+          'spray-shot',
           'sneer',
-          'spark-arc',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'spark-arc',
+          'current-ram',
           'jolt-dash',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
-          'coil-lash',
+          'breaker-slam',
+          'numbing-pulse',
           'crushing-hug',
           'arc-lance',
           'guard-breaker',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'eclipse-rend',
           'grand-clamour',
           'grim-reckoning',
-          'glacier-drop',
-          'midnight-requiem',
+          'abyss-geyser',
           'overload-crash',
           'bracing-stance',
-          'tempest-arc',
+          'midnight-requiem',
+          'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -332,7 +332,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'spark-arc',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'spark-arc',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'numbing-pulse',
           },
           {
             level: 100,
@@ -424,23 +424,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
-          },
-          {
-            level: 400,
             moveId: 'overload-crash',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'midnight-requiem',
+          },
+          {
             level: 460,
-            moveId: 'tempest-arc',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
@@ -448,18 +448,18 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'static-nip',
           'stare-down',
-          'frost-nip',
+          'spray-shot',
           'sneer',
-          'spark-arc',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'spark-arc',
+          'current-ram',
           'jolt-dash',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'frost-armour',
-          'coil-lash',
+          'breaker-slam',
+          'numbing-pulse',
           'crushing-hug',
           'arc-lance',
           'guard-breaker',
@@ -473,11 +473,11 @@ export const FAMILY = defineFamily(
           'eclipse-rend',
           'grand-clamour',
           'grim-reckoning',
-          'glacier-drop',
-          'midnight-requiem',
+          'abyss-geyser',
           'overload-crash',
           'bracing-stance',
-          'tempest-arc',
+          'midnight-requiem',
+          'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],

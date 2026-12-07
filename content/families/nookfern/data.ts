@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'plate-up',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -179,23 +179,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 322,
             moveId: 'forest-fury',
           },
           {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'burnish',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'mandible-nip',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
+          'gear-grind',
           'quick-step',
-          'sweep-kick',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'plate-up',
+          'alloy-lash',
           'steady-breath',
           'canopy-beam',
           'timber-fall',
           'echo-burst',
-          'guard-breaker',
+          'forge-hammer',
+          'husk-breaker',
           'crushing-hug',
-          'frost-lance',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
+          'bulwark-plating',
           'all-in-rush',
-          'crystal-ward',
-          'ironbark-ram',
+          'piston-drive',
           'forest-fury',
-          'titan-press',
-          'glacier-drop',
-          'bracing-stance',
-          'vanguard-smash',
+          'ironbark-ram',
           'grand-clamour',
+          'anvil-drop',
+          'bracing-stance',
+          'hive-onslaught',
+          'titan-press',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 35,
@@ -359,7 +359,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -371,11 +371,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'plate-up',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -395,15 +395,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'forge-hammer',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -415,7 +415,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -423,23 +423,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 322,
             moveId: 'forest-fury',
           },
           {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -447,48 +447,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'burnish',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'mandible-nip',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
+          'gear-grind',
           'quick-step',
-          'sweep-kick',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'plate-up',
+          'alloy-lash',
           'steady-breath',
           'canopy-beam',
           'timber-fall',
           'echo-burst',
-          'guard-breaker',
+          'forge-hammer',
+          'husk-breaker',
           'crushing-hug',
-          'frost-lance',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
+          'bulwark-plating',
           'all-in-rush',
-          'crystal-ward',
-          'ironbark-ram',
+          'piston-drive',
           'forest-fury',
-          'titan-press',
-          'glacier-drop',
-          'bracing-stance',
-          'vanguard-smash',
+          'ironbark-ram',
           'grand-clamour',
+          'anvil-drop',
+          'bracing-stance',
+          'hive-onslaught',
+          'titan-press',
         ],
         teachable: [
           'bite',
@@ -540,5 +540,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nookfern:
     'A chestnut mouse-deer whose antlers are fern fiddleheads, curled on the fawn and unfurled into fronds on the adult, with leaf-shaped dapples on the coat.',
   nookhart:
-    'Stands tall on a raised neck. A Nookhart sheds its fronds in the dry season, and new fiddleheads curl up where they fall.',
+    'Stands tall on a raised neck; the fiddleheads unfurl into two fern-frond antlers with curled tips. A Nookhart sheds its fronds in the dry season, and new fiddleheads curl up where they fall.',
 };

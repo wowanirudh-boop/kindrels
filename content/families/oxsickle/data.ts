@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'biting-chill',
+          'gentle-glow',
           'rivet-tap',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'halo-strike',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
           'swarm-signal',
-          'furrow-charge',
+          'boulder-roll',
           'chitter',
           'crushing-hug',
           'drone-wave',
-          'fault-line',
+          'silver-mist',
           'forge-hammer',
-          'magnetic-lance',
-          'frost-armour',
+          'husk-breaker',
+          'crystal-ray',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'lumen-ward',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'glacier-drop',
+          'daystar-smite',
           'thread-trap',
-          'tectonic-crush',
+          'landslip-barrage',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],

@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -585,7 +585,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 127,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 253,
@@ -649,7 +649,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -673,48 +673,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'granite-set',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'boulder-roll',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'crystal-ray',
           'echo-burst',
-          'fault-line',
-          'frost-lance',
+          'crag-crash',
+          'deluge-beam',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'crystal-ward',
+          'sand-call',
           'bracing-stance',
-          'tremor-stomp',
+          'monolith-drop',
           'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'tidal-mend',
+          'maelstrom-crush',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [],

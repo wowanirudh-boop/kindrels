@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'clear-mind',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'kindle',
           'snap-jab',
           'stare-down',
-          'mind-prod',
+          'cinder-flick',
           'battle-cry',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'glacier-glide',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'shard-scatter',
-          'kinetic-shove',
+          'ecliptic-swing',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'mindfield-weave',
+          'blaze-rush',
           'crag-crash',
+          'furnace-breath',
           'grapple-throw',
-          'frost-lance',
           'sand-call',
-          'all-in-rush',
+          'bracing-stance',
           'monolith-drop',
-          'clear-mind',
+          'starfall-rite',
           'mountain-breaker',
           'grand-clamour',
           'landslip-barrage',
-          'glacier-drop',
+          'kiln-crash',
           'spirit-cannon',
           'second-wind',
           'titan-press',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'mindfield-weave',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -400,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'clear-mind',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -445,35 +445,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'kindle',
           'snap-jab',
           'stare-down',
-          'mind-prod',
+          'cinder-flick',
           'battle-cry',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'glacier-glide',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'shard-scatter',
-          'kinetic-shove',
+          'ecliptic-swing',
           'boulder-roll',
           'echo-burst',
           'crystal-ray',
-          'mindfield-weave',
+          'blaze-rush',
           'crag-crash',
+          'furnace-breath',
           'grapple-throw',
-          'frost-lance',
           'sand-call',
-          'all-in-rush',
+          'bracing-stance',
           'monolith-drop',
-          'clear-mind',
+          'starfall-rite',
           'mountain-breaker',
           'grand-clamour',
           'landslip-barrage',
-          'glacier-drop',
+          'kiln-crash',
           'spirit-cannon',
           'second-wind',
           'titan-press',

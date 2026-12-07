@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
-          },
-          {
-            level: 29,
             moveId: 'ash-cloud',
           },
           {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 77,
             moveId: 'steady-breath',
           },
           {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'jagged-ground',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'kindle',
-          'frost-nip',
+          'mud-fling',
           'stare-down',
           'hot-paw',
-          'inner-force',
           'ash-cloud',
-          'rime-dart',
-          'hold-fast',
+          'dust-spiral',
+          'quick-step',
+          'cheap-shot',
           'searing-brand',
-          'rolling-charge',
-          'rising-knee',
+          'gloom-pulse',
           'steady-breath',
-          'frost-armour',
+          'rolling-charge',
+          'goad',
           'furnace-breath',
           'blaze-rush',
           'echo-burst',
-          'frost-lance',
-          'guard-breaker',
+          'bedrock-pulse',
+          'umbral-wave',
           'crushing-hug',
           'magma-surge',
           'sun-call',
-          'cold-snap',
+          'dark-scheme',
           'bracing-stance',
-          'crystal-ward',
+          'eclipse-rend',
           'pyre-burst',
           'kiln-crash',
           'grand-clamour',
-          'spirit-cannon',
-          'whiteout',
+          'core-eruption',
+          'midnight-requiem',
           'titan-press',
-          'second-wind',
+          'jagged-ground',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],

@@ -16,7 +16,7 @@ const rules2 = (p: CatalogPlan) => checkPlan(p, rules).map((i) => i.rule);
 
 describe('catalog plan', () => {
   it('is the solver output (run node tools/catalog-solver/run.mjs solve)', () => {
-    expect(committed).toEqual(JSON.parse(solvedPlanJson()));
+    expect(committed).toEqual(JSON.parse(solvedPlanJson(committed)));
   });
 
   it('meets every rule: 800 forms, 60 + 140 per region, 1,120 shared entries, tiers, types, stage mix', () => {

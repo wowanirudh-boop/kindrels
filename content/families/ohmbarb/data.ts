@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'bile-spit',
           },
           {
             level: 29,
@@ -119,11 +119,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'numbing-pulse',
+            moveId: 'miasma-wave',
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'numbing-pulse',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'coil-lash',
+            moveId: 'undertow',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'coil-lash',
           },
           {
             level: 100,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'blight-pulse',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'storm-call',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -163,15 +163,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
-            level: 232,
+            level: 212,
             moveId: 'charged-field',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'venom-deluge',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'shoulder-bump',
           'static-hum',
-          'frost-nip',
+          'snap-jab',
           'static-nip',
           'spark-arc',
-          'dust-spiral',
+          'bile-spit',
           'hold-fast',
           'inner-force',
           'jolt-dash',
+          'miasma-wave',
           'numbing-pulse',
-          'rime-dart',
           'steady-breath',
+          'undertow',
           'coil-lash',
-          'frost-armour',
           'arc-lance',
           'echo-burst',
-          'bedrock-pulse',
-          'frost-lance',
+          'blight-pulse',
           'storm-call',
+          'deluge-beam',
           'crushing-hug',
-          'cold-snap',
           'bracing-stance',
           'charged-field',
+          'purge-draught',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'spirit-cannon',
           'overload-crash',
-          'whiteout',
+          'venom-deluge',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'terrain'],
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -346,7 +346,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'bile-spit',
           },
           {
             level: 29,
@@ -362,11 +362,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'numbing-pulse',
+            moveId: 'miasma-wave',
           },
           {
             level: 58,
-            moveId: 'rime-dart',
+            moveId: 'numbing-pulse',
           },
           {
             level: 67,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'coil-lash',
+            moveId: 'undertow',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'coil-lash',
           },
           {
             level: 100,
@@ -390,15 +390,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'blight-pulse',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'storm-call',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -406,15 +406,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
-            level: 232,
+            level: 212,
             moveId: 'charged-field',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
           },
           {
             level: 253,
@@ -422,7 +422,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'venom-deluge',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'shoulder-bump',
           'static-hum',
-          'frost-nip',
+          'snap-jab',
           'static-nip',
           'spark-arc',
-          'dust-spiral',
+          'bile-spit',
           'hold-fast',
           'inner-force',
           'jolt-dash',
+          'miasma-wave',
           'numbing-pulse',
-          'rime-dart',
           'steady-breath',
+          'undertow',
           'coil-lash',
-          'frost-armour',
           'arc-lance',
           'echo-burst',
-          'bedrock-pulse',
-          'frost-lance',
+          'blight-pulse',
           'storm-call',
+          'deluge-beam',
           'crushing-hug',
-          'cold-snap',
           'bracing-stance',
           'charged-field',
+          'purge-draught',
           'all-in-rush',
-          'crystal-ward',
+          'second-wind',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'spirit-cannon',
           'overload-crash',
-          'whiteout',
+          'venom-deluge',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound', 'terrain'],
@@ -766,5 +766,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ohmgulper:
     'A deep heavy body and a huge open gulping mouth with tooth pads. Fishers in the canals swear an Ohmgulper can tell a lie from the tremble of a line.',
   ohmspine:
-    'A longer, sleeker body. Fishers in the canals swear an Ohmgulper can tell a lie from the tremble of a line.',
+    'A longer, sleeker body; the dorsal fin becomes three purple venom spines and the pectoral fin a serrated spike, both dripping acid green; the barbels lose their bulbs. Fishers in the canals swear an Ohmgulper can tell a lie from the tremble of a line.',
 };
