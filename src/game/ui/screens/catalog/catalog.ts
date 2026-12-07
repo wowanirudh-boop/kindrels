@@ -125,6 +125,51 @@ function conditionText(c: EvoCondition, src: CatalogSource): string {
   }
 }
 
+/** Type chips for rows, built once per type and cloned (parsing each chip's icon is the costly part). */
+const chipTemplates = new Map<TypeId, HTMLElement>();
+function rowChip(ty: TypeId): HTMLElement {
+  let tpl = chipTemplates.get(ty);
+  if (!tpl) {
+    tpl = typeChip(ty);
+    chipTemplates.set(ty, tpl);
+  }
+  return tpl.cloneNode(true) as HTMLElement;
+}
+
+/** Replaces a row's pending frame with the form's art (see `rowPortrait`). */
+function settleRow(row: HTMLElement, src: CatalogSource): void {
+  const pending = row.querySelector<HTMLElement>('[data-pending-art]');
+  if (!pending) return;
+  const form = src.db.forms.get(pending.dataset.pendingArt as FormId);
+  if (!form) return;
+  pending.replaceWith(
+    formPortrait(form.id, { name: form.name, types: form.types, sizeDp: CATALOG_THUMB_DP }),
+  );
+}
+
+/** Row portraits: forms with art go through the art runtime; the kit's placeholder is cloned. */
+const placeholderTemplates = new Map<string, HTMLElement>();
+function rowPortrait(f: FormDef): HTMLElement {
+  // Art is drawn when the list settles (`settleRow`); until then an empty frame holds its place.
+  if (artEntry(f.id))
+    return h('span', {
+      class: 'kr-portrait kr-cat-pending',
+      role: 'img',
+      'aria-label': f.name,
+      dataset: { pendingArt: f.id },
+      style: { '--kr-size': String(CATALOG_THUMB_DP) },
+    });
+  const key = f.types.join('/');
+  let tpl = placeholderTemplates.get(key);
+  if (!tpl) {
+    tpl = formPortrait(f.id, { name: '', types: f.types, sizeDp: CATALOG_THUMB_DP });
+    placeholderTemplates.set(key, tpl);
+  }
+  const el = tpl.cloneNode(true) as HTMLElement;
+  el.querySelector('svg')?.setAttribute('aria-label', f.name);
+  return el;
+}
+
 function rowContent(f: FormDef, src: CatalogSource): HTMLElement {
   const status = statusOf(src, f.id);
   const known = status !== 'unseen';
@@ -132,14 +177,12 @@ function rowContent(f: FormDef, src: CatalogSource): HTMLElement {
     'div',
     { class: 'kr-cat-row__body', dataset: { form: f.id, status } },
     h('span', { class: 'kr-cat-row__no' }, numberOf(f)),
-    known
-      ? formPortrait(f.id, { name: f.name, types: f.types, sizeDp: CATALOG_THUMB_DP })
-      : blankFrame(CATALOG_THUMB_DP),
+    known ? rowPortrait(f) : blankFrame(CATALOG_THUMB_DP),
     h('span', { class: 'kr-cat-row__name' }, known ? f.name : '—'),
     h(
       'span',
       { class: 'kr-cat-row__types' },
-      ...(status === 'caught' ? f.types.map((ty) => typeChip(ty)) : []),
+      ...(status === 'caught' ? f.types.map((ty) => rowChip(ty)) : []),
     ),
     h(
       'span',
@@ -393,6 +436,7 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
           });
         },
         onOpen: open,
+        settle: (row) => settleRow(row, src),
         onSelect: (i) => {
           s.selected = i;
         },

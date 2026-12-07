@@ -22,7 +22,15 @@ export interface CatalogListOptions {
   labelOf(i: number): string;
   onOpen(i: number): void;
   onSelect?(i: number): void;
+  /**
+   * Called for each row in view once scrolling has stopped for `SETTLE_MS`: costly content (the
+   * art) is filled in then, so a fling only moves light rows.
+   */
+  settle?(row: HTMLElement, i: number): void;
 }
+
+/** Quiet time after the last scroll before rows settle. */
+export const SETTLE_MS = 120;
 
 export interface CatalogList {
   el: HTMLElement;
@@ -50,6 +58,8 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
     inner,
   );
   const live = new Map<number, HTMLElement>();
+  /** Rows built so far, kept while the list lives: scrolling back re-attaches them. */
+  const built = new Map<number, HTMLElement>();
   const rowPx = () => o.rowDp * kit.k();
 
   const paintSelection = (row: HTMLElement, i: number) => {
@@ -58,6 +68,8 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
   };
 
   const makeRow = (i: number): HTMLElement => {
+    const cached = built.get(i);
+    if (cached) return cached;
     const row = h(
       'div',
       {
@@ -69,7 +81,20 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
       },
       o.render(i),
     );
+    built.set(i, row);
     return row;
+  };
+
+  let settleTimer = 0;
+  const settleNow = () => {
+    settleTimer = 0;
+    if (o.settle) for (const [i, row] of live) o.settle(row, i);
+  };
+  const scheduleSettle = () => {
+    const w = el.ownerDocument.defaultView;
+    if (!o.settle || !w) return;
+    if (settleTimer) w.clearTimeout(settleTimer);
+    settleTimer = w.setTimeout(settleNow, SETTLE_MS);
   };
 
   let frame = 0;
@@ -97,6 +122,7 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
     }
     el.dataset.first = String(first);
     el.dataset.last = String(last);
+    scheduleSettle();
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(draw);
@@ -171,6 +197,7 @@ export function catalogList(kit: Kit, o: CatalogListOptions): CatalogList {
       ro?.disconnect();
       win?.removeEventListener('resize', onResize);
       if (frame) cancelAnimationFrame(frame);
+      if (settleTimer) win?.clearTimeout(settleTimer);
     },
   };
 }
