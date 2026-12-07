@@ -175,7 +175,7 @@ const shockbarb = form({
       5,
       {},
       // The paired fin under the chest cocked forward like a fist.
-      ...fist([40, -48], [62, -18], 26),
+      ...fist([20, -46], [34, -16], 26),
     ),
     // The gill beard: a dark frilled membrane flaring from under the gill cover, past the throat.
     px(
@@ -280,7 +280,7 @@ const shockveil = form({
       // A violet ventral fin swept back along the belly, and the near one thrown forward like an
       // uppercut fist.
       sub(lf('second', 30, -68, -8, -44, 16, 4), 0.45),
-      ...fist([40, -70], [70, -36], 32),
+      ...fist([22, -70], [40, -34], 32),
     ),
   ],
   eyes: {
