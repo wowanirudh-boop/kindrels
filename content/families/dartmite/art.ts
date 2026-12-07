@@ -181,7 +181,7 @@ const dartlunge = form({
     px(
       'aplates',
       'tail1',
-      7,
+      3,
       { ...steel, role: 'feature' },
       ...[
         [-92, -82, 36],

@@ -39,35 +39,49 @@ const rotPt = ([x, y]: XY, c: number, s: number, px: number, py: number): XY => 
   Math.round(py + (x - px) * s + (y - py) * c),
 ];
 
+/** Pits of the stage-1 hood, hand-placed so they never line up: [x, y, size]. */
+const PITS: [number, number, number][] = [
+  [2, -224, 8],
+  [24, -210, 9],
+  [-18, -202, 11],
+  [10, -190, 12],
+  [40, -186, 9],
+  [-42, -178, 9],
+  [-14, -170, 13],
+  [22, -162, 10],
+  [50, -158, 12],
+  [-52, -148, 10],
+  [-26, -140, 12],
+  [6, -138, 9],
+  [32, -130, 13],
+  [60, -132, 8],
+  [-56, -122, 8],
+  [-6, -118, 10],
+];
+const frac = (v: number) => v - Math.floor(v);
+
 /**
  * A honeycombed morel hood (drawn upright, then leaned by `lean` degrees about its rim centre):
- * staggered rows of long brown pits (narrower towards the sides), the tan ridges between them, and a
- * rim seam.
+ * irregular five- and six-sided brown pits of varied size, so the tan ridges between them meet at
+ * angles, over a soft lobed rim that overhangs the face like a brow. `map` places the stage-1 pit
+ * layout on this hood.
  */
-function cap(d: string, rows: [number, number[]][], cx: number, hw: number, lean = 0, pv: XY = [0, -100]) {
+function cap(d: string, map: (p: XY) => XY, scale: number, lean = 0, pv: XY = [0, -100]) {
   const a = (lean * Math.PI) / 180;
   const c = Math.cos(a);
   const s = Math.sin(a);
-  const pits = rows.flatMap(([y, xs]) =>
-    xs.map((x) => {
-      const t = Math.min(1, Math.abs(x - cx) / hw);
-      const [qx, qy] = rotPt([x, y], c, s, pv[0], pv[1]);
-      // An irregular six-sided pit, taller than wide, narrower towards the sides of the hood.
-      const w = 11.5 * (1 - 0.4 * t * t);
-      const j = ((x * 7 + y * 3) % 5) - 2;
-      const q: number[] = [];
-      for (const [u, v] of [
-        [0, -15 - j],
-        [w, -7 + j],
-        [w - 1, 8],
-        [j * 0.6, 15],
-        [-w, 7 - j],
-        [-w + 1, -8],
-      ] as XY[])
-        q.push(...rotPt([qx + u, qy + v], c, s, qx, qy));
-      return sub(po('accent', ...q), 0.4);
-    }),
-  );
+  const pits = PITS.map(([x0, y0, r0], i) => {
+    const [x, y] = map([x0, y0]);
+    const r = r0 * scale;
+    const n = i % 3 === 0 ? 5 : 6;
+    const q: number[] = [];
+    for (let k = 0; k < n; k++) {
+      const ang = (k / n) * Math.PI * 2 + frac(i * 0.37) * 1.2;
+      const rr = r * (0.8 + 0.4 * frac(Math.sin(i * 12.9 + k * 7.3) * 43758));
+      q.push(...rotPt([x + Math.cos(ang) * rr, y + Math.sin(ang) * rr * 1.3], c, s, pv[0], pv[1]));
+    }
+    return sub(po('accent', ...q), 0.4);
+  });
   return px(
     'cap',
     'crest',
@@ -78,12 +92,25 @@ function cap(d: string, rows: [number, number[]][], cx: number, hw: number, lean
   );
 }
 
+/** A hood outline: a tall dome from the rim ends up to the tip, back along a lobed overhanging rim. */
+const hood = (hw: number, top: number, rim: number, cx = 2) => {
+  const L = cx - hw;
+  const R = cx + hw;
+  const lobe = (hw * 2) / 4;
+  let d = `M${L} ${rim}Q${L - 10} ${rim - (rim - top) * 0.48} ${cx - hw * 0.55} ${rim - (rim - top) * 0.78}Q${cx - hw * 0.2} ${top} ${cx} ${top}Q${cx + hw * 0.25} ${top} ${cx + hw * 0.6} ${rim - (rim - top) * 0.78}Q${R + 12} ${rim - (rim - top) * 0.46} ${R} ${rim}`;
+  for (let k = 1; k <= 4; k++) {
+    const x1 = R - lobe * k;
+    d += `Q${Math.round(x1 + lobe / 2)} ${rim + 16} ${Math.round(x1)} ${rim + (k < 4 ? 2 : 0)}`;
+  }
+  return `${d}Z`;
+};
+
 /** A root arm: a knobbly tube with root-node seams, ending in pale mycelium fingers. */
-const rootArm = (pts: T[], fingerTip: XY, nodes: number[]) => {
+const rootArm = (pts: T[], fingerTip: XY, nodes: number[], spread = 2.4) => {
   const end = pts[pts.length - 1] as T;
   const out = [
     pa('second', tube(pts)),
-    sub(tuft('second', [end[0], end[1]], fingerTip, 4, end[2] * 2.4), 0.45),
+    sub(tuft('second', [end[0], end[1]], fingerTip, 4, end[2] * spread), 0.45),
   ];
   for (const i of nodes) {
     const a = pts[i] as T;
@@ -143,11 +170,11 @@ const dormorel = form({
       1,
       ...rootArm(
         [
-          [-30, -76, 11],
-          [-58, -62, 10],
-          [-70, -40, 9],
+          [-30, -70, 11],
+          [-58, -56, 10],
+          [-70, -34, 9],
         ],
-        [-80, -14],
+        [-80, -8],
         [0],
       ),
     ),
@@ -157,34 +184,25 @@ const dormorel = form({
       'body',
       3,
       { surface: 'matte' },
-      rr('second', 2, -64, 92, 110, 38),
-      lw('M-30 -40Q-34 -26 -28 -16', 0.6),
-      lw('M40 -44Q44 -30 38 -18', 0.6),
-      ln('M6 -52Q16 -46 26 -52'),
+      rr('second', 2, -62, 94, 114, 40),
+      lw('M-32 -36Q-36 -24 -30 -14', 0.6),
+      lw('M42 -40Q46 -28 40 -16', 0.6),
+      ln('M0 -52Q12 -42 26 -50'),
+      sub(el('accent', 13, -46, 8, 6.5), 0.45),
     ),
-    cap(
-      'M-66 -108Q-74 -172 -36 -212Q-10 -242 6 -242Q24 -240 46 -210Q78 -170 70 -108Q36 -94 2 -100Q-32 -94 -66 -108Z',
-      [
-        [-214, [-8, 20]],
-        [-186, [-26, 4, 34]],
-        [-156, [-46, -16, 14, 44]],
-        [-126, [-36, -6, 24, 52]],
-      ],
-      2,
-      64,
-    ),
-    sprout(6, -242, 22),
+    cap(hood(70, -242, -110), (p) => p, 1),
+    sprout(2, -242, 22),
     pc(
       'arm',
       'armN',
       6,
       ...rootArm(
         [
-          [36, -74, 11],
-          [64, -84, 10],
-          [80, -104, 9],
+          [38, -66, 11],
+          [64, -80, 10],
+          [80, -102, 9],
         ],
-        [92, -132],
+        [92, -130],
         [0],
       ),
     ),
@@ -192,19 +210,19 @@ const dormorel = form({
   eyes: {
     style: 'round',
     at: [
-      [-6, -76],
-      [28, -76],
+      [-10, -78],
+      [30, -78],
     ],
-    size: 28,
+    size: 40,
     iris: 'accent',
   },
   head: [10, -76],
-  mouth: [16, -52],
+  mouth: [13, -48],
   center: [2, -100],
   k: 0.86,
   motion: motion('sway', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'hands', 'roots'],
-  hook: 'a tall honeycombed morel hood over a pale stem body, one root arm waving',
+  hook: 'a tall honeycombed morel hood with a lobed brow rim over a pale stem body, one root arm waving',
   batch: 'p03',
 });
 
@@ -222,51 +240,54 @@ const dorburrow = form({
       1,
       ...rootArm(
         [
-          [-48, -62, 12],
-          [-84, -50, 11],
-          [-100, -26, 10],
+          [-40, -70, 12],
+          [-74, -90, 11],
+          [-92, -116, 10],
         ],
-        [-110, -2],
+        [-98, -146],
         [0, 1],
       ),
     ),
-    pc('feet', 'legFN', 2, ...foot(-62, 28, -1), ...foot(10, 30, 1)),
+    pc('feet', 'legFN', 2, ...foot(-56, 28, -1), ...foot(16, 30, 1)),
     px(
       'stem',
       'body',
       3,
       { surface: 'matte' },
-      rr('second', -14, -62, 104, 120, 44, 14),
-      lw('M-62 -46Q-66 -30 -60 -18', 0.6),
-      lw('M-36 -30Q-38 -20 -34 -12', 0.6),
-      ln('M16 -38Q28 -30 40 -34'),
+      rr('second', -10, -64, 104, 124, 44, 12),
+      lw('M-58 -44Q-62 -30 -56 -18', 0.6),
+      lw('M30 -36Q32 -24 26 -14', 0.6),
+      ln('M12 -50Q26 -40 40 -46'),
+      sub(el('accent', 26, -43, 9, 7, 10), 0.45),
     ),
     cap(
-      'M-74 -112Q-84 -196 -40 -248Q-14 -284 6 -286Q28 -284 50 -248Q92 -196 82 -112Q42 -96 4 -102Q-36 -96 -74 -112Z',
-      [
-        [-262, [-4, 20]],
-        [-234, [-24, 6, 34]],
-        [-204, [-42, -12, 18, 48]],
-        [-172, [-56, -26, 4, 34, 62]],
-        [-140, [-48, -18, 12, 42, 68]],
-      ],
-      4,
-      72,
+      hood(80, -288, -114),
+      ([x, y]) => [Math.round(2 + (x - 2) * 1.12), Math.round(-114 + (y + 110) * 1.33)],
+      1.15,
       14,
-      [4, -104],
+      [2, -110],
     ),
-    sprout(...rotPt([6, -286], Math.cos(0.244), Math.sin(0.244), 4, -104), 24),
+    sprout(...rotPt([2, -288], Math.cos(0.244), Math.sin(0.244), 2, -110), 24),
+    px(
+      'soil',
+      'legFF',
+      5,
+      { surface: 'matte' },
+      pa('accent', 'M74 0Q78 -14 96 -16Q118 -18 134 -6L136 0Z'),
+      sub(el('accent', 124, -26, 13, 10, -15), 0.45),
+      lw('M90 -8Q100 -12 112 -8', 0.6),
+    ),
     pc(
       'arm',
       'armN',
       6,
       ...rootArm(
         [
-          [32, -38, 13],
-          [68, -40, 12],
-          [90, -20, 11],
+          [30, -52, 14],
+          [70, -58, 12],
+          [96, -34, 11],
         ],
-        [100, -2],
+        [106, -4],
         [0, 1],
       ),
     ),
@@ -274,20 +295,20 @@ const dorburrow = form({
   eyes: {
     style: 'stern',
     at: [
-      [2, -66],
-      [34, -60],
+      [0, -78],
+      [38, -72],
     ],
-    size: 28,
+    size: 38,
     iris: 'accent',
   },
-  head: [18, -62],
-  mouth: [28, -34],
+  head: [18, -72],
+  mouth: [28, -44],
   center: [0, -110],
-  k: 0.79,
-  dx: -8,
+  k: 0.78,
+  dx: -6,
   motion: motion('sway', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'hands', 'roots'],
-  hook: 'a taller, deeply pitted morel hood leaning forward over a stem body crouched to dig',
+  hook: 'a taller, deeply pitted morel hood leaning forward as it digs into the soil with spread root fingers',
   batch: 'p03',
 });
 

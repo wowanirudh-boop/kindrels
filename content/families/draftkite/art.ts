@@ -101,7 +101,8 @@ const head = (x: number, y: number, s: number) => [
 ];
 
 /** The neck as its own piece, so it reads in front of the raised wing. */
-const neck = (pts: [number, number, number][]) => px('neck', 'body', 7, { belly: { fill: 'second', depth: 0.4 } }, pa('base', tube(pts)));
+const neck = (pts: [number, number, number][]) =>
+  px('neck', 'body', 7, { belly: { fill: 'second', depth: 0.4 } }, pa('base', tube(pts)));
 
 const draftkite = form({
   id: 'draftkite',
@@ -111,7 +112,23 @@ const draftkite = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('wingF', 'wingF', 1, ...sail([0, -118], [22, -172], [0, -234], [[-56, -248], [-100, -214]], [-50, -124], [], 6).slice(0, -1)),
+    pc(
+      'wingF',
+      'wingF',
+      1,
+      ...sail(
+        [0, -118],
+        [22, -172],
+        [0, -234],
+        [
+          [-56, -248],
+          [-100, -214],
+        ],
+        [-50, -124],
+        [],
+        6,
+      ).slice(0, -1),
+    ),
     pc(
       'legsF',
       'legFF',
@@ -156,7 +173,20 @@ const draftkite = form({
       'wingN',
       6,
       { role: 'hook' },
-      ...sail([12, -114], [38, -170], [14, -234], [[-40, -248], [-90, -220], [-118, -170], [-110, -122]], [-56, -118], [1], 6),
+      ...sail(
+        [12, -114],
+        [38, -170],
+        [14, -234],
+        [
+          [-40, -248],
+          [-90, -220],
+          [-118, -170],
+          [-110, -122],
+        ],
+        [-56, -118],
+        [1],
+        6,
+      ),
     ),
     neck([
       [20, -104, 22],
@@ -194,7 +224,21 @@ const draftwyrm = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('wingF', 'wingF', 1, ...sail([2, -138], [28, -198], [2, -272], [[-60, -290], [-110, -252]], [-50, -144]).slice(0, -1)),
+    pc(
+      'wingF',
+      'wingF',
+      1,
+      ...sail(
+        [2, -138],
+        [28, -198],
+        [2, -272],
+        [
+          [-60, -290],
+          [-110, -252],
+        ],
+        [-50, -144],
+      ).slice(0, -1),
+    ),
     pc(
       'legsF',
       'legFF',
@@ -223,7 +267,17 @@ const draftwyrm = form({
       'sail2',
       'tail1',
       4,
-      ...sail([-60, -116], [-70, -126], [-84, -134], [[-140, -134], [-136, -94]], [-96, -104], [0]).slice(0, 4),
+      ...sail(
+        [-60, -116],
+        [-70, -126],
+        [-84, -134],
+        [
+          [-140, -134],
+          [-136, -94],
+        ],
+        [-96, -104],
+        [0],
+      ).slice(0, 4),
     ),
     px(
       'body',
@@ -246,7 +300,19 @@ const draftwyrm = form({
       'wingN',
       7,
       { role: 'hook' },
-      ...sail([16, -134], [44, -196], [18, -270], [[-44, -286], [-100, -254], [-130, -196], [-120, -150]], [-56, -140], [1]),
+      ...sail(
+        [16, -134],
+        [44, -196],
+        [18, -270],
+        [
+          [-44, -286],
+          [-100, -254],
+          [-130, -196],
+          [-120, -150],
+        ],
+        [-56, -140],
+        [1],
+      ),
     ),
     neck([
       [30, -122, 28],

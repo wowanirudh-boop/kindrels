@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, ln, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'dingwhelk';
 /** Periwinkle body, hammered brass shell, bronze bowl rims, pale striker pad. */
@@ -101,13 +101,7 @@ const mantle = (x0: number, x1: number, y: number) => {
   const step = (x1 - x0) / n;
   let d = `M${x0} ${y}`;
   for (let i = 0; i < n; i++) d += `Q${r1(x0 + step * (i + 0.5))} ${y + 6} ${r1(x0 + step * (i + 1))} ${y}`;
-  return px(
-    'mantle',
-    'body',
-    4,
-    { surface: 'glossy' },
-    lw(d, 0.6),
-  );
+  return px('mantle', 'body', 4, { surface: 'glossy' }, lw(d, 0.6));
 };
 
 /** Head with two ringed eye stalks (bulb tips carry the eyes), a feeler and a mouth. */
@@ -130,7 +124,9 @@ const head = (cx: number, cy: number, r: number, tips: XY[]) =>
     }),
     ci('base', cx, cy, r),
     sub(ca('base', cx + r * 0.72, cy + r * 0.3, cx + r * 1.28, cy + r * 0.62, 8.5, 7), 0.45),
-    ln(`M${cx + r * 0.35} ${cy + r * 0.58}Q${cx + r * 0.6} ${cy + r * 0.82} ${cx + r * 0.86} ${cy + r * 0.62}`),
+    ln(
+      `M${cx + r * 0.35} ${cy + r * 0.58}Q${cx + r * 0.6} ${cy + r * 0.82} ${cx + r * 0.86} ${cy + r * 0.62}`,
+    ),
   );
 
 const eyes = (a: XY, b: XY, size: number) => ({ style: 'round' as const, at: [a, b], size });

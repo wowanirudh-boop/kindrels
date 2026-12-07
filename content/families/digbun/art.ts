@@ -5,7 +5,6 @@ import {
   claws,
   el,
   form,
-  limb,
   lw,
   mk,
   motion,
@@ -61,20 +60,21 @@ const forepaw = (sx: number, sy: number, px0: number, py: number, t: number) => 
   ),
 ];
 
-/** A crouched hind leg: a big haunch over the body and a long cream sole with toe seams. */
-const hind = (x: number, t: number) =>
-  limb({
-    hip: [x, -50],
-    knee: [x + t * 0.9, -30],
-    ankle: [x - t * 0.2, -12],
-    thigh: t,
-    shin: t * 0.5,
-    fill: 'base',
-    foot: 'sole',
-    footFill: 'second',
-    footLen: t * 2.4,
-    toes: 3,
-  });
+/** A subtle haunch (sub-part over the rear of the body) and a cream sole peeking under it. */
+const haunch = (x: number, y: number, r: number) => [
+  sub(el('base', x, y, r * 1.2, r, -20), 0.4),
+  sub(el('second', x + r * 0.5, -9, r * 0.9, 9), 0.45),
+  lw(`M${rd(x + r * 1.1)} -16L${rd(x + r * 1.15)} -2`, 0.6),
+];
+
+/**
+ * The pika face on the front of the body (no separate head): a short rounded cream muzzle with a
+ * dark nose, and a fur cheek tuft bridging the face and the chest.
+ */
+const face = (x: number, y: number, s: number) => [
+  ...muzzle('second', x, y, 15 * s, 12 * s, { nose: 'extra', rot: -10 }),
+  sub(tuft('base', [x - 40 * s, y + 4 * s], [x - 50 * s, y + 30 * s], 3, 30 * s), 0.45),
+];
 
 const digbun = form({
   id: 'digbun',
@@ -84,48 +84,43 @@ const digbun = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear(4, -196, 22)),
-    pc('pawF', 'armF', 1, ...forepaw(46, -70, 62, -28, 13)),
+    pc('earF', 'earF', 1, ...ear(2, -168, 20)),
+    pc('pawF', 'armF', 1, ...forepaw(44, -58, 66, -26, 13)),
     px(
       'body',
       'body',
       2,
-      { ...fur, belly: { fill: 'second', depth: 0.3 } },
-      pa('base', 'M-96 -10C-112 -60 -100 -150 -34 -172C20 -188 72 -164 82 -112C90 -66 68 -10 30 -6L-86 -6Z'),
-      pebble(-56, -148, 14, 10),
-      pebble(-22, -166, 12, 40),
-      pebble(-84, -108, 13, 25),
-      pebble(-48, -116, 10, 0),
-      sub(tuft('base', [-92, -40], [-112, -30], 3, 26), 0.45),
+      { ...fur, belly: { fill: 'second', depth: 0.26 } },
+      pa(
+        'base',
+        'M-98 -8C-114 -70 -92 -140 -36 -160C8 -176 56 -166 80 -136C96 -118 102 -104 92 -94C84 -84 80 -64 70 -36C64 -18 56 -8 40 -6Z',
+      ),
+      pebble(-60, -128, 14, 10),
+      pebble(-28, -148, 12, 40),
+      pebble(-84, -92, 13, 25),
+      pebble(-48, -102, 10, 0),
+      ...haunch(-58, -42, 26),
+      ...face(84, -108, 1),
+      lw('M10 -158Q20 -124 38 -98', 0.6),
     ),
-    pc('feet', 'legBN', 3, ...hind(-56, 26)),
-    px(
-      'head',
-      'head',
-      4,
-      fur,
-      ci('base', 46, -130, 50),
-      ...muzzle('second', 86, -112, 20, 15, { nose: 'extra', rot: -6 }),
-      sub(tuft('base', [30, -92], [24, -70], 3, 24), 0.45),
-    ),
-    pc('ear', 'earN', 5, ...ear(24, -184, 24)),
-    px('paw', 'armN', 6, { ...fur, role: 'hook' }, ...forepaw(52, -76, 74, -30, 17)),
+    pc('ear', 'earN', 3, ...ear(30, -168, 22)),
+    px('paw', 'armN', 4, { ...fur, role: 'hook' }, ...forepaw(50, -66, 78, -26, 17)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [56, -140],
-      [78, -142],
+      [50, -128],
+      [70, -130],
     ],
-    size: 24,
+    size: 22,
   },
-  head: [46, -130],
-  mouth: [94, -106],
-  center: [-10, -96],
+  head: [50, -124],
+  mouth: [92, -100],
+  center: [-10, -90],
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'claws', 'jaws'],
-  hook: 'big forward digging forepaws with long ochre claws under a round pebbled body',
-  k: 0.96,
+  hook: 'big forward digging forepaws with long ochre claws under a round pebbled pika body',
+  k: 0.98,
   batch: 'p03',
 });
 
@@ -151,14 +146,20 @@ const digboulder = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('earF', 'earF', 1, ...ear(40, -150, 19)),
-    pc('pawF', 'armF', 1, ...forepaw(58, -46, 72, -28, 15)),
+    pc('earF', 'earF', 1, ...ear(26, -140, 19)),
+    pc('pawF', 'armF', 1, ...forepaw(58, -42, 76, -26, 15)),
     px(
       'body',
       'body',
       2,
-      { ...fur, belly: { fill: 'second', depth: 0.24 } },
-      pa('base', 'M-114 -8C-128 -80 -94 -146 -22 -150C40 -154 88 -116 94 -70C98 -36 84 -8 50 -6Z'),
+      { ...fur, belly: { fill: 'second', depth: 0.22 } },
+      pa(
+        'base',
+        'M-114 -8C-128 -80 -94 -146 -22 -150C30 -154 70 -134 92 -104C104 -90 106 -78 96 -70C90 -60 86 -40 76 -24C70 -12 60 -8 46 -6Z',
+      ),
+      ...haunch(-70, -40, 30),
+      ...face(92, -80, 1.05),
+      lw('M30 -136Q36 -100 54 -72', 0.6),
       sub(tuft('base', [-106, -34], [-118, -22], 3, 24), 0.45),
     ),
     px(
@@ -173,37 +174,27 @@ const digboulder = form({
       pebble(-64, -94, 12, 15),
       pebble(-30, -114, 11, 40),
     ),
-    pc('feet', 'legBN', 4, ...hind(-70, 30)),
-    px(
-      'head',
-      'head',
-      5,
-      fur,
-      ci('base', 64, -92, 48),
-      ...muzzle('second', 102, -76, 20, 15, { nose: 'extra', rot: -6 }),
-      sub(tuft('base', [46, -50], [40, -28], 3, 24), 0.45),
-    ),
-    pc('ear', 'earN', 6, ...ear(54, -134, 21)),
-    px('paw', 'armN', 7, { ...fur, role: 'hook' }, ...forepaw(70, -56, 92, -30, 18)),
-    px('hay', 'jaw', 8, { role: 'feature' }, ...hay(96, -66)),
+    pc('ear', 'earN', 4, ...ear(50, -136, 21)),
+    px('paw', 'armN', 5, { ...fur, role: 'hook' }, ...forepaw(64, -54, 90, -26, 18)),
+    px('hay', 'jaw', 6, { role: 'feature' }, ...hay(94, -70)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [74, -102],
-      [94, -104],
+      [58, -106],
+      [76, -108],
     ],
     size: 22,
     lidFill: 'base',
   },
-  head: [64, -88],
-  mouth: [104, -66],
+  head: [56, -100],
+  mouth: [100, -72],
   center: [-14, -76],
   motion: motion('bob', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'claws', 'jaws', 'shell'],
   hook: 'big digging forepaws with long ochre claws under a stone-plated boulder of a back',
   k: 0.86,
-  dx: -10,
+  dx: -8,
   batch: 'p03',
 });
 
