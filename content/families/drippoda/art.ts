@@ -173,7 +173,7 @@ function centipede(
   ];
 }
 
-/** Stage 1: a short low centipede of five plates, big head lowered to the ground, nosing forward. */
+/** Stage 1: a short low centipede of five plates, big head held low, nosing forward. */
 const drippoda = form({
   id: 'drippoda',
   family,
@@ -268,9 +268,9 @@ const driprime = form({
 });
 
 /**
- * Stage 3: a long, low lash of eight plates hugging the ground in a shallow wave, the tail plates
- * lifted with long cerci, the head raised to strike; the longest spines, long icicle antennae
- * swept back, and acid-green warning bands on alternate plates.
+ * Stage 3: a long, low lash of seven plates hugging the ground in a shallow wave, the tail plates
+ * lifted with long cerci, the head raised to strike; the longest spines, icicle antennae
+ * reaching forward, and acid-green warning bands on alternate plates.
  */
 const drimelash = form({
   id: 'drimelash',

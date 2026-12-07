@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lw, mk, motion, pa, provenance, px, sub, tube, wispTrail } from '../../art/plans/kit';
 
 const family = 'conewraith';
 /** Ghost-white body, veil and wisps, pale spectral lilac shell, dusky plum hood, aqua ghost-light. */
@@ -9,10 +9,10 @@ type XY = [number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /** The straight cone shell: its axis runs from the aperture A back to the tip B, radius RA to RB. */
-const A: XY = [12, -98];
-const B: XY = [-164, -190];
-const RA = 44;
-const RB = 8;
+const A: XY = [14, -118];
+const B: XY = [-156, -208];
+const RA = 48;
+const RB = 11;
 const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: XY = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: XY = [-U[1], U[0]];
@@ -30,21 +30,28 @@ const S = (p: XY) => `${p[0]} ${p[1]}`;
 const cone = (): Prim =>
   pa(
     'second',
-    `M${S(C(0, -1))}L${S(C(1, -1))}Q${S(C(1.06, 0))} ${S(C(1, 1))}L${S(C(0, 1))}Q${S(C(0, 0, 22))} ${S(C(0, -1))}Z`,
+    `M${S(C(0, -1))}L${S(C(1, -1))}Q${S(C(1.05, 0))} ${S(C(1, 1))}L${S(C(0, 1))}Q${S(C(0, 0, 20))} ${S(C(0, -1))}Z`,
   );
 
-/** A septum ring across the cone at `t`, bowed towards the aperture as the chamber walls are. */
+/** A chamber wall across the cone at `t`, bowed towards the aperture as the septa are. */
 const septum = (t: number): Prim =>
-  lw(`M${S(C(t, -0.94))}Q${S(C(t, 0, 10 * (1 - t) + 4))} ${S(C(t, 0.94))}`, 0.75);
+  lw(`M${S(C(t, -0.95))}Q${S(C(t, 0, 12 * (1 - t) + 4))} ${S(C(t, 0.95))}`, 1.1);
 
 /** A short arm: a tapering tube whose tip curls, with an optional aqua glow at the tip. */
 function tentacle(pts: P[], glow = false, fill: 'second' | 'base' = 'base'): Prim[] {
   const e = pts[pts.length - 1] as P;
   const out: Prim[] = [pa(fill, tube(pts))];
-  if (glow) out.push(sub(ci('extra', e[0], e[1], 7), 0.45));
+  if (glow) out.push(sub(ci('extra', e[0], e[1], 8), 0.45));
   return out;
 }
 
+/**
+ * The single legendary form, read as one animal: a ghostly straight-shelled cephalopod. A long,
+ * smooth, tapering cone shell with four bold chamber walls and the dusky siphuncle tube; its rear
+ * fades ghost-white and streams off the tip in two broad wisps, and three more broad, smooth
+ * wisps hang from its underside (no jagged frill). At the open end, the head sits in the aperture
+ * under a dark fleshy hood, with big glowing eyes and a short fan of arms curling under.
+ */
 const conewraith = form({
   id: 'conewraith',
   family,
@@ -53,16 +60,12 @@ const conewraith = form({
   palette,
   pieces: [
     px(
-      'veil',
-      'tail2',
+      'tailWisp',
+      'tail1',
       0,
       { surface: 'gel' },
-      pa(
-        'base',
-        'M-6 -90Q-10 -48 -40 -26Q-35 -47 -46 -76Q-50 -51 -94 -46Q-82 -71 -86 -104Q-90 -84 -134 -84Q-119 -105 -120 -134Q-124 -121 -160 -128Q-141 -142 -138 -164L-60 -150Z',
-      ),
-      lw('M-24 -80Q-44 -66 -58 -52', 0.6),
-      lw('M-76 -110Q-96 -98 -110 -88', 0.6),
+      wispTrail('base', C(0.84, -0.95), C(0.84, 0.95), 72, { angle: 204, lobes: 2, curl: -0.5 }),
+      wispTrail('base', C(0.12, -0.8), C(0.78, -0.85), 84, { angle: 118, lobes: 3, curl: -0.4 }),
     ),
     px(
       'armsF',
@@ -71,33 +74,14 @@ const conewraith = form({
       { surface: 'gel' },
       ...tentacle(
         [
-          [66, -96, 10],
-          [92, -106, 8.5],
-          [112, -108, 7],
-          [122, -98, 6],
+          [62, -104, 13],
+          [92, -112, 11],
+          [114, -108, 9],
+          [124, -94, 8],
         ],
         false,
         'second',
       ),
-      ...tentacle(
-        [
-          [64, -84, 10],
-          [90, -80, 8.5],
-          [108, -70, 7],
-          [112, -56, 6],
-        ],
-        false,
-        'second',
-      ),
-    ),
-    px(
-      'tailWisp',
-      'tail1',
-      1,
-      { surface: 'gel' },
-      sub(lf('base', ...C(0.9, -0.3), -172, -224, 18, -10), 0.45),
-      sub(lf('base', ...C(0.92, 0), -184, -206, 16, 6), 0.45),
-      sub(lf('base', ...C(0.88, 0.4), -178, -168, 14, 8), 0.45),
     ),
     px(
       'shell',
@@ -105,54 +89,60 @@ const conewraith = form({
       2,
       { surface: 'glossy', role: 'hook' },
       cone(),
-      ...[0.1, 0.2, 0.3, 0.39, 0.48, 0.56, 0.64, 0.71, 0.78].map(septum),
-      sub(pa('accent', tube([[...C(0.04, 0.05), 8] as P, [...C(0.8, 0.05), 7.5] as P])), 0.4),
-      sub(
-        pa('base', `M${S(C(0.84, -1))}L${S(C(1, -1))}Q${S(C(1.06, 0))} ${S(C(1, 1))}L${S(C(0.84, 1))}Z`),
-        0.4,
-      ),
+      ...[0.16, 0.34, 0.52, 0.7].map(septum),
+      sub(pa('accent', tube([[...C(0.02, 0.05), 9] as P, [...C(0.82, 0.05), 7.5] as P])), 0.4),
+      mk(pa('base', `M${S(C(0.8, -1.2))}L${S(C(1.1, -1.2))}L${S(C(1.1, 1.2))}L${S(C(0.8, 1.2))}Z`)),
     ),
     px(
       'head',
       'head',
       3,
       { surface: 'gel' },
-      el('base', 42, -92, 36, 30, -14),
-      lw('M60 -72Q70 -68 78 -74', 0.7),
+      el('base', 46, -108, 38, 34, -10),
+      lw('M66 -84Q76 -80 84 -86', 0.8),
     ),
     px(
       'hood',
       'head',
       4,
       { surface: 'matte', role: 'feature' },
-      pa('accent', 'M0 -126Q22 -142 48 -132Q70 -124 76 -104Q58 -114 40 -112Q20 -110 10 -94Q-2 -108 0 -126Z'),
+      pa(
+        'accent',
+        'M-2 -150Q24 -164 52 -152Q76 -142 82 -118Q62 -130 42 -128Q20 -126 10 -108Q-6 -124 -2 -150Z',
+      ),
     ),
     px(
       'arms',
       'armN',
       5,
       { surface: 'gel', role: 'feature' },
+      ...tentacle([
+        [38, -88, 12],
+        [42, -64, 10.5],
+        [36, -46, 9],
+        [24, -40, 8],
+      ]),
       ...tentacle(
         [
-          [70, -88, 11],
-          [98, -92, 9.5],
-          [118, -88, 8],
-          [126, -76, 6.5],
+          [72, -100, 13],
+          [102, -98, 11],
+          [120, -86, 9.5],
+          [122, -70, 8.5],
         ],
         true,
       ),
       ...tentacle([
-        [64, -78, 11],
-        [84, -60, 9.5],
-        [100, -46, 8],
-        [112, -46, 6.5],
+        [66, -90, 13],
+        [90, -72, 11],
+        [102, -54, 9.5],
+        [96, -40, 8.5],
       ]),
       ...tentacle(
         [
-          [54, -72, 11],
-          [58, -48, 9.5],
-          [66, -30, 8],
-          [80, -24, 6.5],
+          [54, -86, 13],
+          [64, -62, 11],
+          [68, -44, 9.5],
+          [60, -30, 8.5],
         ],
         true,
       ),
@@ -161,19 +151,19 @@ const conewraith = form({
   eyes: {
     style: 'glow',
     at: [
-      [46, -98],
-      [68, -104],
+      [48, -110],
+      [72, -114],
     ],
-    size: 30,
+    size: 32,
     iris: 'extra',
   },
-  head: [44, -94],
-  mouth: [70, -74],
+  head: [48, -108],
+  mouth: [74, -86],
   center: [-60, -140],
   motion: motion('hover', 'strike', 0.25, 0.03),
   anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
-  k: 0.74,
-  dx: 22,
+  k: 0.72,
+  dx: 26,
   hook: 'a very long, straight, tapering cone shell ringed with chamber walls, fading into a wisp at its far tip',
 });
 

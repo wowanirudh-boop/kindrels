@@ -16,15 +16,15 @@ export const brief: FamilyBrief = {
   motion: 'breathe idle with a leg tremor on the water film; pounce attack across the water',
   typeLogic:
     'Bug: an eight-legged spider with bent, banded legs, a head-thorax with fangs and an abdomen behind it. Its water life is carried by the cyan dimples and the ripple ring, not by a second type.',
-  palette: { base: '#545A2E', second: '#F1E5C4', accent: '#78D0DC', extra: '#1F2410' },
+  palette: { base: '#8A9848', second: '#F1E5C4', accent: '#78D0DC', extra: '#3E4722' },
   typeCueSlot: 'second',
   shapeCues: {
     bug: 'eight bent legs with pale bands, knees above the body; a two-part body (head-thorax and abdomen) with fangs in front',
   },
-  hook: 'a big-headed olive spiderling with a cream stripe down each side, legs spread like a star on water dimples',
+  hook: 'a big round-headed olive spiderling with a cream stripe down each side, standing high on eight long dark legs over water dimples',
   anchors: [
-    'dark olive body with a bold cream stripe along the side of head and abdomen',
-    'eight bent legs with cream bands, splayed wide on the water',
+    'light olive body with a round head and a bold cream stripe along the side of head and abdomen',
+    'eight long dark olive legs with cream bands, splayed wide on the water',
     'cyan ripple dimples (stage 1) or a ripple ring (stage 2) under the feet',
   ],
   eyes: 'bead (large, glossy), two, on the front of the head; dark chelicerae with cream fang tips below',
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'base: a big-headed spiderling sitting low, its eight legs spread like a star on the water: near feet low, far feet high behind it, knees only a little above the body, each near foot in a cyan dimple',
+        'base: a big round-headed spiderling standing high on eight long dark legs, knees well above the body, near feet low and far feet high behind it, each near foot in a cyan dimple',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'a long low body; the six walking legs spread flat on a wide ring of ripples, and the front leg pair is raised and bent forward to drum the water (posture change)',
+        'a long low body with a row of cream spots on the abdomen; the six walking legs spread flat on a wide ring of ripples, and the front leg pair is raised and bent forward to drum the water (posture change)',
       anatomy: ['legs', 'jaws'],
     },
   ],

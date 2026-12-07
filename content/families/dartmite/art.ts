@@ -26,8 +26,8 @@ function nearLeg(pts: XY[], r: number): Prim[] {
   out.splice(2, 0, sub(ca('extra', ...at(0.14), ...at(0.3), rr, rr * 0.95), 0.45));
   return out;
 }
-/** Far leg: shorter, behind, plain base (the renderer shades it). */
-const farLeg = (pts: XY[], r: number) => aLeg('base', pts, r);
+/** Far leg: shorter, behind, in the dark band colour so it reads as the shadow side. */
+const farLeg = (pts: XY[], r: number) => aLeg('second', pts, r);
 
 /**
  * The boxy head-thorax of a jumping spider: high and square, the back rounded, the front cut flat
@@ -102,41 +102,42 @@ const dartmite = form({
       'legsF',
       'legBF',
       1,
+      // Far legs: the big first leg peeks ahead, the rest sit low between the near feet.
       ...farLeg(
         [
-          [58, -60],
-          [86, -92],
-          [100, -60],
-          [104, -24],
+          [54, -66],
+          [86, -96],
+          [104, -66],
+          [102, -30],
         ],
-        7,
+        9,
       ),
       ...farLeg(
         [
-          [34, -62],
-          [44, -98],
-          [62, -66],
-          [68, -30],
+          [32, -66],
+          [40, -90],
+          [54, -64],
+          [56, -30],
         ],
-        7,
+        6.5,
       ),
       ...farLeg(
         [
-          [8, -62],
-          [-6, -98],
-          [-28, -66],
-          [-34, -30],
+          [6, -66],
+          [-6, -92],
+          [-22, -66],
+          [-18, -30],
         ],
-        7,
+        6.5,
       ),
       ...farLeg(
         [
-          [-4, -62],
-          [-36, -102],
-          [-66, -66],
-          [-78, -26],
+          [-8, -66],
+          [-40, -96],
+          [-56, -66],
+          [-56, -30],
         ],
-        7,
+        6.5,
       ),
     ),
     px(
@@ -155,39 +156,40 @@ const dartmite = form({
       5,
       ...nearLeg(
         [
-          [-6, -52],
-          [-40, -98],
+          [-8, -52],
+          [-42, -92],
           [-72, -50],
           [-84, -6],
         ],
-        8.5,
+        8,
       ),
       ...nearLeg(
         [
-          [14, -50],
-          [-2, -92],
-          [-28, -46],
-          [-36, -6],
+          [12, -50],
+          [-2, -84],
+          [-26, -46],
+          [-32, -6],
         ],
-        8.5,
+        7.5,
       ),
       ...nearLeg(
         [
-          [40, -50],
-          [52, -88],
-          [74, -46],
-          [80, -6],
+          [38, -50],
+          [46, -82],
+          [66, -46],
+          [72, -6],
         ],
-        8.5,
+        7.5,
       ),
+      // The big first leg: thick, reaching forward.
       ...nearLeg(
         [
-          [62, -52],
-          [84, -80],
-          [106, -44],
-          [112, -6],
+          [62, -56],
+          [94, -88],
+          [114, -54],
+          [118, -9],
         ],
-        9.5,
+        11.5,
       ),
     ),
     px(

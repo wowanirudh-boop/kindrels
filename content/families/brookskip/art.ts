@@ -3,8 +3,8 @@ import { aLeg, fangs, type XY } from '../../art/plans/arachnid';
 import { ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'brookskip';
-/** Light reed olive velvet, a cream side stripe, water-cyan ripples, dark olive fangs and pads. */
-const palette = { base: '#7E8B42', second: '#F1E5C4', accent: '#78D0DC', extra: '#2A3014' };
+/** Light reed-olive body, dark olive legs and fangs, a cream side stripe and leg bands, water-cyan ripples. */
+const palette = { base: '#8A9848', second: '#F1E5C4', accent: '#78D0DC', extra: '#3E4722' };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A closed ellipse path; `rev` reverses the winding (cuts a hole in a ring). */
@@ -36,7 +36,7 @@ const dimple = (x: number, y: number, rx: number) => sub(el('accent', x, y, rx, 
  * adds the grown spider's pale hair fringe along the shin.
  */
 function leg(pts: [XY, XY, XY, XY], near: boolean, fringe = false): Prim[] {
-  const out = near ? aLeg('base', pts, 6, { band: 'second', claw: 'extra' }) : aLeg('base', pts, 5.2);
+  const out = near ? aLeg('extra', pts, 6, { band: 'second', claw: 'extra' }) : aLeg('extra', pts, 5.2);
   if (fringe) {
     const [, k, a] = pts;
     const m: XY = [r1((k[0] + a[0]) / 2), r1((k[1] + a[1]) / 2)];
@@ -133,13 +133,13 @@ const brookskip = form({
 
 // Stage 2: grown long and low on a wide ring of ripples, the front pair raised to drum the water.
 const b2 = body({
-  head: [36, -64],
-  hr: 27,
-  abd: [-38, -62, 54, 30, -4],
+  head: [36, -70],
+  hr: 29,
+  abd: [-40, -76, 56, 34, -8],
   spots: [
-    [-12, -80],
-    [-36, -84],
-    [-60, -80],
+    [-10, -100],
+    [-36, -104],
+    [-62, -98],
   ],
 });
 
@@ -151,23 +151,24 @@ const brookweaver = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-8, -18, 100, 18, 13)),
+    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-6, -18, 96, 18, 13)),
     pc(
       'legsF',
       'legBF',
       1,
-      ...leg([[40, -58], [58, -146], [82, -168], [94, -150]], false),
-      ...leg([[-4, -58], [-22, -112], [-50, -82], [-62, -36]], false),
-      ...leg([[-28, -60], [-66, -106], [-96, -78], [-104, -36]], false),
+      ...leg([[48, -58], [68, -144], [88, -166], [98, -148]], false),
+      ...leg([[10, -58], [30, -98], [56, -70], [66, -34]], false),
+      ...leg([[-6, -58], [-26, -100], [-52, -72], [-62, -34]], false),
+      ...leg([[-28, -60], [-64, -104], [-90, -74], [-96, -34]], false),
     ),
     px('abdomen', 'tail1', 2, { surface: 'fur' }, ...b2.abdomen),
     pc(
       'legsN',
       'legBN',
       3,
-      ...leg([[22, -48], [44, -110], [70, -60], [82, -16]], true),
-      ...leg([[-8, -48], [-34, -104], [-62, -58], [-72, -16]], true),
-      ...leg([[-26, -50], [-76, -100], [-102, -56], [-110, -16]], true),
+      ...leg([[22, -50], [50, -84], [80, -50], [92, -14]], true),
+      ...leg([[-8, -48], [-34, -80], [-68, -48], [-80, -14]], true),
+      ...leg([[-26, -52], [-72, -88], [-94, -50], [-100, -14]], true),
     ),
     px('body', 'body', 4, {}, ...b2.head),
     px('stripe', 'body', 5, {}, ...b2.stripe),
@@ -177,20 +178,21 @@ const brookweaver = form({
       6,
       { role: 'hook' },
       // The front pair raised high and bent forward, ready to drum the water.
-      ...leg([[48, -52], [66, -152], [94, -176], [106, -150]], true, true),
+      ...leg([[56, -50], [82, -146], [100, -174], [108, -150]], true),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [40, -72],
-      [57, -68],
+      [40, -80],
+      [58, -75],
     ],
-    size: 22,
+    size: 23,
   },
-  head: [36, -64],
-  mouth: [52, -32],
+  head: [36, -70],
+  mouth: [52, -36],
   center: [-10, -62],
+  dx: -2,
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'a long cream-striped raft spider on a wide ring of ripples, fringed legs spread and the front pair raised to drum the water',

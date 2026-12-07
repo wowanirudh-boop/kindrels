@@ -59,39 +59,6 @@ function leafWing(fill: PaletteSlot, a: XY, b: XY, w: number, bend: number, n: n
   return out;
 }
 
-/** A skeleton leaf: an open net of veins (rim, midrib, side veins) with holes between them. */
-function skeletonWing(a: XY, b: XY, w: number, bend: number, n: number) {
-  const rim = (s: number) => {
-    const pts: [number, number, number][] = [];
-    for (let i = 0; i <= 8; i++) {
-      const [x, y] = edge(a, b, w, bend, i / 8, s, 0.9);
-      pts.push([r(x), r(y), i === 0 || i === 8 ? 5 : 6]);
-    }
-    return pa('second', tube(pts));
-  };
-  const out = [rim(1), rim(-1)];
-  const m = edge(a, b, w, bend, 0.5, 0);
-  out.push(
-    pa(
-      'second',
-      tube([
-        [a[0], a[1], 7],
-        [r(m[0]), r(m[1]), 6],
-        [b[0], b[1], 5],
-      ]),
-    ),
-  );
-  for (let i = 0; i < n; i++) {
-    const t = 0.22 + (0.56 * i) / Math.max(1, n - 1);
-    const p = edge(a, b, w, bend, t, 0);
-    for (const s of [1, -1]) {
-      const q = edge(a, b, w, bend, Math.min(0.92, t + 0.2), s, 0.9);
-      out.push(sub(ca('second', r(p[0]), r(p[1]), r(q[0]), r(q[1]), 5.5, 5.5), 0.4));
-    }
-  }
-  return out;
-}
-
 /** A raptorial foreleg: coxa, a raised femur with a pink inner face and spines, a folded tibia. */
 function scythe(sh: XY, elb: XY, wr: XY, tip: XY, s = 1) {
   const at = (t: number): XY => [r(sh[0] + (elb[0] - sh[0]) * t), r(sh[1] + (elb[1] - sh[1]) * t)];
@@ -250,12 +217,16 @@ interface Adult {
 
 function adult(o: Adult) {
   const g = o.ghosted;
+  // The ghost keeps the same two leaf wings, bleached pale with the veins standing out.
+  // Folighast hovers with both wings raised in a V; its legs hang and trail back.
   const wF = g
-    ? skeletonWing([-8, -150], [-70, -242], 70, 6, 2)
+    ? leafWing('base', [-6, -150], [-40, -268], 60, 10, 2)
     : leafWing('base', [-6, -150], [-112, -226], 74, 8, 3);
   const wN = g
-    ? skeletonWing([-12, -144], [-118, -196], 70, -6, 2)
+    ? leafWing('base', [-10, -144], [-132, -222], 62, -8, 2)
     : leafWing('base', [-10, -140], [-128, -136], 70, -10, 3);
+  /** Foot points: planted, or (ghost) hanging and trailing back. */
+  const ft = (x: number, y: number): XY => (g ? [x - 30, y - 34] : [x, y]);
   const eyeAt: [number, number][] = [
     [21, -211],
     [53, -213],
@@ -278,20 +249,20 @@ function adult(o: Adult) {
           [
             [-16, -94],
             [-48, -64],
-            [-62, -6],
+            ft(-62, -6),
           ],
           7,
-          !g,
+          false,
         ),
         ...walk(
           'second',
           [
             [2, -96],
             [26, -60],
-            [34, -6],
+            ft(34, -6),
           ],
           7,
-          !g,
+          false,
         ),
       ),
       px('wingF', 'wingF', 2, { surface: g ? 'gel' : 'glossy', role: 'hook' }, ...wF),
@@ -330,20 +301,24 @@ function adult(o: Adult) {
           [
             [-10, -92],
             [-36, -56],
-            [-46, -6],
+            ft(-46, -6),
           ],
           7,
-          !g,
+          false,
         ),
         ...walk(
           'base',
           [
             [10, -96],
             [40, -62],
-            [58, -6],
+            ft(58, -6),
           ],
           7,
+          false,
         ),
+        // Leaf armour: a leaf flange grown along each near thigh, as on a flower mantis.
+        sub(lf(g ? 'second' : 'base', -12, -90, -40, -54, 13, -5), 0.5),
+        sub(lf(g ? 'second' : 'base', 12, -92, 44, -58, 13, 5), 0.5),
       ),
       px('head', 'head', 7, { surface: 'glossy' }, ...headTri(36, -200, 0.95)),
       px('arm', 'armN', 8, { role: 'feature' }, ...scythe([30, -164], [92, -182], [80, -140], [98, -132])),
@@ -357,10 +332,11 @@ function adult(o: Adult) {
     motion: motion(g ? 'hover' : 'sway', 'strike', 0.4, 0.025),
     anatomy: ['legs', 'claws', 'jaws', 'wings'],
     hook: g
-      ? 'skeleton-leaf wings: an open net of pale veins held up in a V'
+      ? 'bleached ghost-leaf wings with their veins standing out, raised in a V as it hovers'
       : 'two broad leaf wings spread open like a glider',
     k: 0.92,
     dx: 2,
+    dy: g ? -6 : 0,
   });
 }
 

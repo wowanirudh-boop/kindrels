@@ -1,5 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   el,
   feathers,
@@ -102,7 +103,7 @@ const cloakit = form({
   batch: 'P02',
   pieces: [
     wisps([-30, -62], [8, -62], 44),
-    pc('tail', 'tail1', 2, ...feathers('base', [-58, -96], 170, 198, 3, 34, 16)),
+    pc('tail', 'tail1', 2, ...feathers('base', [-50, -84], 165, 200, 3, 56, 18)),
     px(
       'body',
       'body',
@@ -116,16 +117,16 @@ const cloakit = form({
       4,
       { ...down, role: 'hook' },
       ...drape({
-        throat: [30, -118],
-        peak: [4, -208],
-        back: [-78, -150],
-        hem0: [-66, -84],
-        hem1: [8, -78],
+        throat: [26, -116],
+        peak: [6, -206],
+        back: [-60, -168],
+        hem0: [-52, -112],
+        hem1: [6, -106],
         n: 3,
-        depth: 20,
+        depth: 16,
       }),
     ),
-    px('wing', 'wingN', 5, down, ...wing([4, -116], [-46, -84], 28)),
+    px('wing', 'wingN', 5, down, ...wing([2, -110], [-56, -76], 28)),
     px(
       'head',
       'head',
@@ -155,9 +156,83 @@ const cloakit = form({
   center: [-8, -104],
   motion: motion('hover', 'strike', 0.5, 0.04),
   anatomy: ['beak', 'wings', 'tail', 'floating'],
-  hook: 'a downy chick under a small pointed plume hood, its hem fraying into lavender wisps',
+  hook: 'a compact downy chick in a short plume cowl, its hem fraying into lavender wisps',
 });
 
+/** A dagger bill angled by `ang` degrees (positive tips it down), with a mouth seam. */
+function billAt(x: number, y: number, len: number, h: number, ang: number) {
+  const c = Math.cos((ang * Math.PI) / 180);
+  const sn = Math.sin((ang * Math.PI) / 180);
+  const T = (u: number, v: number) => P([x + u * c - v * sn, y + u * sn + v * c]);
+  return [
+    pa(
+      'extra',
+      `M${T(0, -h * 0.6)}Q${T(len * 0.5, -h * 0.62)} ${T(len, h * 0.3)}Q${T(len * 0.5, h * 0.7)} ${T(0, h * 0.5)}Z`,
+    ),
+    ln(`M${T(4, h * 0.05)}Q${T(len * 0.5, h * 0.15)} ${T(len * 0.9, h * 0.28)}`),
+  ];
+}
+
+/** A half-opened wing lifted from under the cloak: arm, a fan of flight feathers, slate tips. */
+function liftedWing(root: XY, a0: number, a1: number, len: number) {
+  const r0 = (a0 * Math.PI) / 180;
+  const wrist: XY = [root[0] + Math.cos(r0) * len * 0.5, root[1] + Math.sin(r0) * len * 0.5];
+  return [
+    ...feathers('extra', wrist, a0 - 6, a1 - 6, 3, len * 0.72, 16),
+    ...feathers('base', wrist, a0, a1, 4, len * 0.62, 22),
+    lf('base', root[0], root[1], wrist[0], wrist[1], 26, -4),
+  ];
+}
+
+/**
+ * The wing-cloak: the cloak spread like a cape between both outstretched wings. The top edge
+ * runs from the hood peak out to each wrist (a wing arm along it, slate primaries fanning from
+ * the wrist), the sides fall to a wide ragged hem tipped with lavender wisps.
+ */
+function cape(k: XY, wl: XY, wr: XY, hl: XY, hr: XY, n: number, depth: number) {
+  const notch = (t: number): XY => toward(hr, hl, t);
+  const tip = (i: number): XY => {
+    const m = notch((i + 0.5) / n);
+    return [m[0] - 6, m[1] + depth * (0.7 + 0.3 * Math.sin((Math.PI * (i + 0.5)) / n))];
+  };
+  const top = (w: XY): XY => [(k[0] + w[0]) * 0.55, k[1] - 4];
+  const side = (w: XY, h: XY): XY => [h[0] + (w[0] - h[0]) * 0.12, (w[1] + h[1]) / 2];
+  let d = `M${P(k)}Q${P(top(wr))} ${P(wr)}`;
+  d += `Q${P(side(wr, hr))} ${P(hr)}`;
+  for (let i = 0; i < n; i++) d += `L${P(tip(i))}L${P(notch((i + 1) / n))}`;
+  d += `Q${P(side(wl, hl))} ${P(wl)}Q${P(top(wl))} ${P(k)}Z`;
+  const out = [pa('base', d)];
+  for (let i = 0; i < n; i++) {
+    const t = tip(i);
+    out.push(sub(lf('accent', t[0] + 4, t[1] - depth * 1.1, t[0] - 2, t[1] + 6, 16, 3), 0.45));
+  }
+  for (let i = 1; i < n; i++) {
+    const m = notch(i / n);
+    const from = i < n / 2 ? toward(k, wr, 0.75) : toward(k, wl, 0.75);
+    out.push(
+      lw(`M${P(from)}Q${P([(from[0] + m[0]) / 2 + 6, (from[1] + m[1]) / 2])} ${P([m[0], m[1] - 4])}`, 0.55),
+    );
+  }
+  /** The wing arm along the cape's top edge: shoulder to elbow to wrist, slate primaries fanned. */
+  const arm = (w: XY, dir: number) => {
+    const c = top(w);
+    const B = (t: number): XY => [
+      (1 - t) ** 2 * k[0] + 2 * (1 - t) * t * c[0] + t * t * w[0],
+      (1 - t) ** 2 * k[1] + 2 * (1 - t) * t * c[1] + t * t * w[1] + 9,
+    ];
+    const s0 = B(0.15);
+    const e = B(0.55);
+    const w1 = B(0.97);
+    return [
+      ...feathers('extra', w, dir > 0 ? -40 : 220, dir > 0 ? 10 : 170, 3, 34, 14),
+      ca('base', s0[0], s0[1], e[0], e[1], 11, 9),
+      sub(ca('base', e[0], e[1], w1[0], w1[1], 9, 8), 0.5),
+    ];
+  };
+  return { cape: out, armL: arm(wl, -1), armR: arm(wr, 1) };
+}
+
+/** Stage 2: taller, the neck rising out of a hood at the shoulders, bill angled down to strike. */
 const cloakwade = form({
   id: 'cloakwade',
   family,
@@ -167,29 +242,15 @@ const cloakwade = form({
   surface: 'fur',
   batch: 'P02',
   pieces: [
-    wisps([-40, -50], [0, -52], 50),
-    pc('tail', 'tail1', 2, ...feathers('base', [-98, -84], 168, 196, 3, 40, 18)),
+    wisps([-50, -48], [-10, -50], 50),
+    pc('tail', 'tail1', 1, ...feathers('base', [-100, -74], 166, 198, 3, 44, 18)),
+    px('wingF', 'wingF', 2, down, ...liftedWing([-24, -146], -150, -100, 120)),
     px(
       'body',
       'body',
       3,
       { ...down, belly: { fill: 'second', depth: 0.36 } },
-      el('base', -10, -112, 62, 46, -10),
-    ),
-    px(
-      'neck',
-      'head',
-      6,
-      down,
-      pa(
-        'base',
-        tube([
-          [24, -120, 18],
-          [42, -150, 14],
-          [36, -180, 13],
-          [50, -204, 15],
-        ]),
-      ),
+      el('base', -26, -104, 64, 42, -12),
     ),
     px(
       'cloak',
@@ -197,49 +258,59 @@ const cloakwade = form({
       4,
       { ...down, role: 'hook' },
       ...drape({
-        throat: [22, -122],
-        peak: [20, -264],
-        back: [-126, -172],
-        hem0: [-122, -64],
-        hem1: [20, -68],
+        throat: [6, -118],
+        peak: [-30, -178],
+        back: [-118, -150],
+        hem0: [-112, -54],
+        hem1: [6, -58],
         n: 5,
-        depth: 24,
+        depth: 22,
       }),
+      sub(tuft('second', [-30, -176], [-62, -196], 3, 18), 0.5),
     ),
-    px('wing', 'wingN', 5, down, ...wing([6, -146], [-70, -96], 34)),
     px(
+      'neck',
       'head',
-      'head',
-      7,
-      down,
-      el('accent', 44, -212, 37, 35, 0),
-      ci('base', 54, -210, 26),
-      sub(tuft('second', [18, -260], [-16, -284], 3, 20), 0.5),
+      6,
+      { ...down, belly: { fill: 'second', depth: 0.3 } },
+      el('accent', -8, -146, 30, 22, -30),
+      pa(
+        'base',
+        tube([
+          [-4, -136, 19],
+          [20, -170, 14],
+          [16, -204, 13],
+          [36, -228, 15],
+        ]),
+      ),
+      ci('base', 48, -232, 23),
     ),
-    px('bill', 'jaw', 8, { surface: 'glossy' }, ...bill(70, -210, 64, 13)),
+    px('bill', 'jaw', 8, { surface: 'glossy' }, ...billAt(62, -226, 72, 13, 38)),
   ],
   eyes: hollowEyes(
     {
       style: 'gentle',
       at: [
-        [58, -216],
-        [73, -217],
+        [50, -240],
+        [66, -238],
       ],
       size: 22,
       iris: 'second',
     },
     'second',
   ),
-  head: [54, -210],
-  mouth: [130, -202],
-  center: [-10, -120],
+  head: [48, -232],
+  mouth: [116, -180],
+  center: [-26, -108],
   motion: motion('hover', 'strike', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'tail', 'floating'],
-  hook: 'a hooded plume cloak over the head and the whole back, its five-point hem fraying into wisps',
+  hook: 'the neck rises out of a shoulder hood, bill angled down to strike, one wing half-opened from under the cloak',
   k: 0.84,
-  dx: -4,
+  dx: 6,
 });
 
+/** Stage 3: the wing-cloak, spread wide like a cape on both outstretched wings, hood peaked. */
+const wc = cape([0, -156], [-126, -258], [116, -252], [-52, -44], [44, -50], 5, 32);
 const cloakwraith = form({
   id: 'cloakwraith',
   family,
@@ -249,85 +320,67 @@ const cloakwraith = form({
   surface: 'fur',
   batch: 'P02',
   pieces: [
-    wisps([-30, -36], [16, -38], 40),
-    pc('tail', 'tail1', 2, ...feathers('base', [-100, -70], 160, 190, 3, 40, 18)),
-    px(
-      'body',
-      'body',
-      3,
-      { ...down, belly: { fill: 'second', depth: 0.42 } },
-      el('base', 2, -124, 50, 66, -70),
-    ),
-    px(
-      'neck',
-      'head',
-      6,
-      down,
-      pa(
-        'base',
-        tube([
-          [24, -150, 18],
-          [42, -184, 14],
-          [34, -212, 13],
-          [48, -234, 15],
-        ]),
-      ),
-    ),
-    px(
-      'cloak',
-      'crest',
-      4,
-      { ...down, role: 'hook' },
-      ...drape({
-        throat: [22, -148],
-        peak: [18, -294],
-        back: [-140, -190],
-        hem0: [-124, -34],
-        hem1: [34, -40],
-        n: 6,
-        depth: 30,
-      }),
-    ),
+    wisps([-24, -40], [16, -42], 40),
+    px('wingF', 'wingF', 1, down, ...wc.armL),
+    px('cloak', 'crest', 2, { ...down, role: 'hook' }, ...wc.cape),
     px(
       'streamers',
       'tail1',
-      4,
+      1,
       { ...down, role: 'feature' },
-      sub(lf('base', -60, -150, -150, -90, 22, -6), 0.5),
-      sub(lf('accent', -132, -102, -168, -76, 16, -3), 0.45),
+      sub(lf('base', -60, -70, -104, -14, 20, -6), 0.5),
+      sub(lf('accent', -96, -26, -112, -2, 14, -3), 0.45),
     ),
-    px('wing', 'wingN', 5, down, ...wing([14, -172], [-60, -110], 38)),
+    pc('tail', 'tail1', 3, ...feathers('second', [-10, -82], 100, 130, 3, 40, 16)),
+    px('wing', 'wingN', 4, down, ...wc.armR),
+    px(
+      'body',
+      'body',
+      5,
+      { ...down, belly: { fill: 'second', depth: 0.42 } },
+      el('base', 0, -124, 34, 54, -8),
+    ),
     px(
       'head',
       'head',
       7,
       down,
-      el('accent', 42, -242, 36, 34, 0),
-      ci('base', 52, -240, 25),
-      sub(tuft('second', [16, -290], [-24, -314], 4, 24), 0.5),
+      pa(
+        'base',
+        tube([
+          [8, -160, 17],
+          [26, -186, 13],
+          [20, -208, 13],
+          [32, -224, 15],
+        ]),
+      ),
+      pa('base', 'M-12 -176Q-40 -244 -10 -276Q52 -262 58 -206Q40 -178 -12 -176Z'),
+      el('accent', 26, -232, 34, 32, 0),
+      ci('base', 36, -230, 24),
+      sub(tuft('second', [-4, -252], [-30, -284], 4, 22), 0.5),
     ),
-    px('bill', 'jaw', 9, { surface: 'glossy' }, ...bill(68, -242, 68, 13)),
+    px('bill', 'jaw', 9, { surface: 'glossy' }, ...bill(52, -232, 68, 13)),
   ],
   eyes: hollowEyes(
     {
       style: 'gentle',
       at: [
-        [57, -247],
-        [72, -248],
+        [40, -238],
+        [56, -239],
       ],
       size: 24,
       iris: 'second',
     },
     'second',
   ),
-  head: [52, -240],
-  mouth: [134, -234],
-  center: [-10, -140],
+  head: [36, -230],
+  mouth: [118, -224],
+  center: [0, -130],
   motion: motion('hover', 'strike', 0.35, 0.03),
   anatomy: ['beak', 'wings', 'tail', 'floating'],
-  hook: 'a tall hooded plume cloak falling from a pointed hood to a six-point ragged hem of lavender wisps',
-  k: 0.75,
-  dx: 10,
+  hook: 'the wing-cloak: the plume cloak spread like a cape on both outstretched wings under a peaked hood, streamers trailing',
+  k: 0.76,
+  dx: 4,
 });
 
 export default {
