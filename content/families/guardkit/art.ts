@@ -179,7 +179,7 @@ const guardvolt = form({
       ),
     ),
     pc('legF', 'legBN', 1, ...tiptoe([-16, -72], [-6, -46], [-14, -24], [6, -7], 17, 10)),
-    pc('armF', 'armF', 1, ...arm([2, -166], [20, -146], [32, -150], 9)),
+    pc('armF', 'armF', 5, ...arm([4, -170], [34, -206], [52, -242], 9, 10)),
     px(
       'crest',
       'crest',
@@ -190,9 +190,9 @@ const guardvolt = form({
         [[-14, -200], [-52, -234], 4, 36],
         [[6, -230], [-12, -270], 5, 42],
       ]),
-      spark(-74, -188),
-      spark(-60, -236),
-      spark(-22, -272),
+      spark(-70, -192),
+      spark(-58, -228),
+      spark(-34, -252),
     ),
     px(
       'body',
@@ -200,15 +200,17 @@ const guardvolt = form({
       3,
       {
         belly: { fill: 'extra', depth: 0.14 },
-        marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.12, angle: 90, area: [0, 0.3, 0.45, 0.8] },
       },
       el('base', -4, -124, 34, 74, 4),
+      lw('M-38 -150Q-28 -144 -20 -150', 1.2),
+      lw('M-38 -134Q-28 -128 -20 -134', 1.2),
+      lw('M-36 -118Q-28 -112 -20 -118', 1.2),
       lw('M10 -156Q20 -150 28 -156', 0.6),
       lw('M12 -134Q22 -128 30 -134', 0.6),
       lw('M10 -112Q20 -106 28 -112', 0.6),
     ),
     pc('leg', 'legFN', 4, ...tiptoe([10, -72], [26, -46], [18, -24], [40, -7], 19, 11)),
-    pc('arm', 'armN', 5, ...arm([20, -168], [50, -186], [44, -228], 10, 10)),
+    pc('arm', 'armN', 7, ...arm([20, -168], [42, -146], [56, -152], 10)),
     px(
       'head',
       'head',
@@ -238,7 +240,7 @@ const guardvolt = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'a tall crackling crest of static-raised fur from crown to shoulders with spark ticks, and a lightning-bolt dark mask',
-  k: 0.82,
+  k: 0.86,
   dx: 12,
 });
 

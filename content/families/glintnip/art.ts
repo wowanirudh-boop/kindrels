@@ -62,7 +62,17 @@ function crest(root: XY, a0: number, a1: number, n: number, len: number, w: numb
     const tip: XY = [R(x + Math.cos(a) * l), R(root[1] + Math.sin(a) * l)];
     out.push(
       sub(lf('base', x, root[1], ...tip, w, 5), 0.5),
-      sub(lf('extra', R(x + Math.cos(a) * l * 0.3 - 3), R(root[1] + Math.sin(a) * l * 0.3), ...tip, R(Math.max(14, w * 0.55)), 3), 0.35),
+      sub(
+        lf(
+          'extra',
+          R(x + Math.cos(a) * l * 0.3 - 3),
+          R(root[1] + Math.sin(a) * l * 0.3),
+          ...tip,
+          R(Math.max(14, w * 0.55)),
+          3,
+        ),
+        0.35,
+      ),
     );
   }
   return out;
@@ -73,8 +83,24 @@ function shellParts(cy: number, rx: number, ry: number, rot: number) {
   const fx = R(rx * 0.86);
   return [
     el('base', 0, cy, rx, ry, rot),
-    lw(`M${R(-rx * 0.5)} ${R(cy - ry * 0.3)}Q${R(rx * 0.1)} ${R(cy - ry * 0.05)} ${R(rx * 0.5)} ${R(cy + ry * 0.05)}`, 0.6),
-    sub(po('second', fx - 6, R(cy + ry * 0.05), fx + 14, R(cy + ry * 0.1), fx + 12, R(cy + ry * 0.5), fx - 8, R(cy + ry * 0.55)), 0.45),
+    lw(
+      `M${R(-rx * 0.5)} ${R(cy - ry * 0.3)}Q${R(rx * 0.1)} ${R(cy - ry * 0.05)} ${R(rx * 0.5)} ${R(cy + ry * 0.05)}`,
+      0.6,
+    ),
+    sub(
+      po(
+        'second',
+        fx - 6,
+        R(cy + ry * 0.05),
+        fx + 14,
+        R(cy + ry * 0.1),
+        fx + 12,
+        R(cy + ry * 0.5),
+        fx - 8,
+        R(cy + ry * 0.55),
+      ),
+      0.45,
+    ),
     ln(`M${fx - 2} ${R(cy + ry * 0.2)}L${fx + 8} ${R(cy + ry * 0.45)}`),
   ];
 }

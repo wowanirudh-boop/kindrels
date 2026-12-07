@@ -1,5 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ci,
   claws,
   el,
   form,
@@ -31,19 +32,19 @@ const leg = (hip: [number, number], knee: [number, number], ankle: [number, numb
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.68,
+    shin: t * 0.74,
     fill: 'base',
     foot: 'paw',
     toes: 3,
     claws: 'second',
-    footLen: t * 2.1,
+    footLen: t * 2.3,
   });
 
 /** A gold hour line: a bar fanning out from the dial centre under the hump, wider at its tip. */
 const hour = (a: number, r0: number, r1: number) => {
   const t = (a * Math.PI) / 180;
   const [ux, uy, nx, ny] = [Math.cos(t), Math.sin(t), -Math.sin(t), Math.cos(t)];
-  const P = (r: number, w: number) => [Math.round(-6 + ux * r + nx * w), Math.round(-84 + uy * r + ny * w)];
+  const P = (r: number, w: number) => [Math.round(-10 + ux * r + nx * w), Math.round(-80 + uy * r + ny * w)];
   return mk(po('accent', ...P(r0, -5.5), ...P(r1, -6.5), ...P(r1, 6.5), ...P(r0, 5.5)));
 };
 
@@ -74,11 +75,13 @@ const gnomarch = form({
       'crest',
       2,
       { surface: 'stone', role: 'hook' },
-      po('extra', -34, -136, 46, -156, -48, -254),
-      sub(po('accent', 46, -156, -48, -254, -38, -262, 58, -166), 0.5),
-      lw('M-22 -168L14 -176', 0.7),
-      lw('M-32 -198L-8 -204', 0.7),
-      lw('M-42 -226L-28 -230', 0.7),
+      po('extra', -40, -130, 52, -154, -56, -272),
+      sub(po('accent', 52, -154, -56, -272, -46, -282, 66, -164), 0.5),
+      sub(po('accent', -40, -130, -56, -272, -66, -266, -52, -128), 0.5),
+      lw('M-10 -146L-52 -262', 0.7),
+      lw('M22 -150L-48 -258', 0.7),
+      lw('M-30 -176L4 -182L-6 -196', 0.7),
+      lw('M-40 -212L-20 -216L-28 -230', 0.7),
     ),
     px(
       'body',
@@ -89,15 +92,18 @@ const gnomarch = form({
         'base',
         'M-114 -80C-118 -112 -92 -128 -60 -134C-36 -164 -6 -184 28 -182C66 -180 90 -150 94 -116C102 -90 96 -64 80 -52C36 -44 -40 -46 -86 -52C-104 -56 -112 -66 -114 -80Z',
       ),
-      ...[-160, -132, -104, -76, -48, -20].map((a) => hour(a, 44, 68)),
+      ...[-160, -125, -90, -55, -20].map((a) => hour(a, 40, 64)),
+      mk(ci('accent', -10, -80, 15)),
     ),
     px(
       'mane',
       'earN',
       4,
       { surface: 'fur', role: 'feature' },
-      sub(tuft('base', [52, -164], [18, -202], 4, 46), 0.5),
-      sub(tuft('base', [84, -136], [72, -174], 3, 34), 0.5),
+      pa('second', 'M30 -174C64 -200 110 -184 118 -140C124 -110 112 -76 96 -54C92 -84 88 -120 72 -144C60 -160 46 -168 30 -174Z'),
+      sub(tuft('second', [52, -186], [30, -214], 4, 40), 0.5),
+      sub(tuft('second', [96, -176], [100, -206], 3, 30), 0.5),
+      lw('M60 -170Q88 -156 98 -110', 0.7),
     ),
     pc(
       'legs',
@@ -111,17 +117,15 @@ const gnomarch = form({
       'head',
       6,
       fur,
-      el('base', 108, -116, 38, 32, 10),
-      ...muzzle('second', 138, -98, 30, 18, { nose: 'extra', rot: 16 }),
-      lf('base', 86, -136, 80, -168, 24, 4),
-      sub(lf('second', 86, -140, 82, -162, 14, 3), 0.4),
-      sub(po('extra', 92, -136, 116, -144, 134, -128, 108, -130), 0.45),
-      ln('M88 -92Q102 -78 120 -82'),
+      el('base', 112, -94, 42, 34, 14),
+      ...muzzle('second', 144, -70, 32, 19, { nose: 'extra', rot: 22 }),
+      sub(po('extra', 88, -116, 118, -128, 146, -110, 140, -100, 114, -110, 92, -104), 0.45),
+      ln('M96 -66Q110 -52 130 -56'),
       ...claws(
         'second',
         [
-          [124, -82],
-          [140, -86],
+          [128, -56],
+          [144, -58],
         ],
         17,
         96,
@@ -130,17 +134,17 @@ const gnomarch = form({
     ),
   ],
   eyes: {
-    style: 'stern',
+    style: 'glow',
     at: [
-      [112, -122],
-      [126, -120],
+      [114, -102],
+      [130, -98],
     ],
     size: 24,
     iris: 'accent',
     lidFill: 'extra',
   },
-  head: [108, -116],
-  mouth: [158, -90],
+  head: [112, -94],
+  mouth: [166, -64],
   center: [-10, -90],
   motion: motion('breathe', 'slam', 0.25, 0.025),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],

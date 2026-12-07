@@ -15,7 +15,9 @@ const nubs = (pts: [number, number, number][]) =>
 
 /** Faint cartilage fin rays fanning from the wing root. */
 const rays = (root: P, tips: P[]) =>
-  tips.map(([x, y]) => lw(`M${root[0]} ${root[1]}Q${(root[0] + x) / 2} ${(root[1] + y) / 2 + 4} ${x} ${y}`, 0.5));
+  tips.map(([x, y]) =>
+    lw(`M${root[0]} ${root[1]}Q${(root[0] + x) / 2} ${(root[1] + y) / 2 + 4} ${x} ${y}`, 0.5),
+  );
 
 /** A slate whip tail with bone vertebrae and a violet wisp at the tip. */
 const tail = (pts: [number, number, number][]) => {
@@ -154,10 +156,10 @@ const gloamtide = form({
       { ...gel, role: 'hook' },
       ...tail([
         [-66, -124, 11],
-        [-98, -118, 9],
-        [-120, -98, 8],
-        [-124, -70, 7],
-        [-112, -46, 6],
+        [-94, -120, 9],
+        [-112, -104, 8],
+        [-118, -80, 7],
+        [-114, -58, 6],
       ]),
     ),
     px(

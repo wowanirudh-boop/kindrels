@@ -16,7 +16,10 @@ function frond(root: XY, ang: number, len: number, w: number, k: number, curl: b
   const a = (ang * Math.PI) / 180;
   const u: XY = [Math.cos(a), Math.sin(a)];
   const n: XY = [-u[1], u[0]];
-  const c: XY = [root[0] + u[0] * len * 0.55 + n[0] * len * 0.12, root[1] + u[1] * len * 0.55 + n[1] * len * 0.12];
+  const c: XY = [
+    root[0] + u[0] * len * 0.55 + n[0] * len * 0.12,
+    root[1] + u[1] * len * 0.55 + n[1] * len * 0.12,
+  ];
   const tip: XY = [root[0] + u[0] * len + n[0] * len * 0.06, root[1] + u[1] * len + n[1] * len * 0.06];
   const B = (t: number): XY => [
     (1 - t) ** 2 * root[0] + 2 * (1 - t) * t * c[0] + t * t * tip[0],
@@ -57,7 +60,10 @@ function frond(root: XY, ang: number, len: number, w: number, k: number, curl: b
     const [x, y] = B(1);
     out.push(
       sub(el('second', R(x), R(y), R(r), R(r)), 0.5),
-      lw(`M${R(x + r * 0.55)} ${R(y)}Q${R(x)} ${R(y - r * 0.7)} ${R(x - r * 0.4)} ${R(y)}Q${R(x)} ${R(y + r * 0.35)} ${R(x + 1)} ${R(y)}`, 0.6),
+      lw(
+        `M${R(x + r * 0.55)} ${R(y)}Q${R(x)} ${R(y - r * 0.7)} ${R(x - r * 0.4)} ${R(y)}Q${R(x)} ${R(y + r * 0.35)} ${R(x + 1)} ${R(y)}`,
+        0.6,
+      ),
     );
   }
   return out;
@@ -72,7 +78,15 @@ const leg = (
   dir: 1 | -1 = 1,
   fy = ankle[1] > -24 ? -R(Math.max(12, t * 1.2) / 2) - 3 : ankle[1] + 4,
 ) => [
-  ...limb({ hip, knee, ankle, thigh: R(Math.max(7, t * 0.62)), shin: R(Math.max(9, t * 0.7)), fill: 'base', foot: 'none' }),
+  ...limb({
+    hip,
+    knee,
+    ankle,
+    thigh: R(Math.max(7, t * 0.62)),
+    shin: R(Math.max(9, t * 0.7)),
+    fill: 'base',
+    foot: 'none',
+  }),
   ...[-1, 0, 1].map((i) =>
     sub(
       lf(
@@ -200,7 +214,7 @@ const gillsprig = newt({
   ],
   eye: 19.6,
   k: 0.92,
-  hook: 'three fern-frond gills fanning from the back of a wide head',
+  hook: 'three pinnate fern-frond gills lying back from a wide head, one curled as a fiddlehead',
 });
 
 const gillfern = newt({
@@ -273,7 +287,7 @@ const gillgrove = newt({
   ],
   eye: 25,
   k: 0.72,
-  hook: 'a crown of five long fern-frond gills and a broad leaf-shaped tail fin',
+  hook: 'five long pinnate fern-frond gills lying back and a broad leaf-shaped tail fin',
 });
 
 export default {

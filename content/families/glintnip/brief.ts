@@ -13,22 +13,23 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['the salt lake', 'brine pools at the edge of the dune sea'],
   plan: 'crustacean',
-  motion: 'breathe idle with the claws flexing; strike attack (a shearing pinch)',
+  motion:
+    'breathe idle with the claws flexing; strike attack (a shearing pinch); Glintbastion slams its gate claws',
   typeLogic:
     'Water: a crab of the brine lake, with aqua claw tips wet from the shallows. Metal: the salt it filters sets into polished pewter plates that flash like mirrors.',
   palette: { base: '#8EA7BF', second: '#27385E', accent: '#3FD2C8', extra: '#F3F5EF' },
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'smooth curved carapace and claws with aqua tips',
-    metal: 'straight-edged bevelled mirror plates with a glint band',
+    metal: 'polished bevelled mirror-steel shield plates with a bright highlight streak',
   },
-  hook: 'mirror-bright salt plates standing up on the carapace; more and taller each stage until they form ramparts',
+  hook: 'a crest of overlapping curved mirror-steel shield plates with salt-white highlight streaks, rising from the rear of the shell; more and taller each stage until it is a rampart',
   anchors: [
-    'steel blue-silver carapace with a serrated front rim',
-    'navy far legs and underside',
-    'stalked bead eyes with aqua irises',
+    'steel blue-silver domed carapace over a navy underside and mouthparts',
+    'navy jointed legs with aqua knee joints',
+    'short eye stalks at the front edge with aqua irises',
   ],
-  eyes: 'bead, two, on stalks at the front of the carapace, aqua irises',
+  eyes: 'round, two, on short stalks at the front edge of the carapace, aqua irises',
   stages: [
     {
       formId: formId('glintnip'),
@@ -37,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['water', 'metal'],
-      change: 'base: a small crab with two little mirror plates and even pincers',
+      change:
+        'base: a low, sidling crab with three crest plates and its small pincers tucked in front of its face',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -48,7 +50,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'metal'],
-      change: 'adds one oversized shear claw held high; three taller mirror plates',
+      change: 'adds one giant shear claw raised high overhead; four taller crest plates',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -60,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'metal'],
       change:
-        'a fortress crab: the plates join into a crenellated mirror rampart; both claws are great shears',
+        'a broad, planted fortress crab: six tall plates make a mirror rampart; both claws are great shears held forward like gates',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

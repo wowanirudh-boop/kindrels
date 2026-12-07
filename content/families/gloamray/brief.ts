@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     ghost: 'a tapering violet tail wisp, no feet, see-through gel flesh, drifting tattered fin edges',
   },
-  hook: 'a row of bone thorns (fossil vertebra knobs) down the midline of the disc, continuing as a vertebrae chain along the whip tail',
+  hook: 'a row of rounded bone thorn nubs (fossil vertebra knobs) spaced down the body midline, continuing as a vertebrae chain along the whip tail',
   anchors: [
     'pale seafoam see-through disc with a slate-teal underside',
     'bone thorns down the midline and vertebrae along the slate whip tail',
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a small pale skate, a flat diamond disc in three-quarter view with a pointed rostrum, a row of bone thorns, cartilage ridges in the near wing and a beaded whip tail with a violet wisp',
+        'base: a small pale skate gliding level, broad triangular wings above and below the body with faint cartilage rays, a pointed snout, spaced bone thorn nubs down the midline and a beaded whip tail with a violet wisp',
       anatomy: ['fins', 'tail', 'floating'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'grows vast and banks steeper; the fin edges tear and drift like fog (the new feature) and a violet glow runs under the thorn row',
+        'grows vast; the wing trailing edges tear and drift like fog (the new feature) and a violet glow band runs under the thorn row',
       anatomy: ['fins', 'tail', 'floating'],
     },
   ],

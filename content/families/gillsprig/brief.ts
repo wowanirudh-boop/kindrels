@@ -20,15 +20,15 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'aqua fin membrane along a long curved tail',
-    grass: 'saw-toothed fern fronds and a leaf-shaped tail fin',
+    grass: 'pinnate fern fronds with rounded leaflets and a fiddlehead curl, and a leaf-shaped tail fin',
   },
-  hook: 'fern-frond gills fanning from the back of the head; more fronds each stage',
+  hook: 'pinnate fern-frond gills lying back from the rear of the head like external gills, one tip curled as a fiddlehead; more fronds each stage',
   anchors: [
     'soft coral glossy skin with a cream belly and throat',
     'a wide flat head with small round eyes and a long mouth line',
     'splayed jointed legs with long fanned toes',
   ],
-  eyes: 'round, two, small, aqua irises, set high on the sides of a wide head; no smile, a straight wide mouth',
+  eyes: 'round, two, small, aqua irises, a slight upper lid, set high on the sides of a wide head; no smile, a straight wide mouth',
   stages: [
     {
       formId: formId('gillsprig'),
@@ -59,7 +59,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['water', 'grass'],
-      change: 'a big river newt; five long fronds form a crown, and the tail fin becomes a broad green leaf',
+      change:
+        'a big river newt; five long fronds lie back over the shoulders, and the tail fin becomes a broad green leaf',
       anatomy: ['legs', 'tail', 'jaws', 'fins'],
     },
   ],
