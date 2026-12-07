@@ -231,8 +231,14 @@ export class SliceGame {
     return (r && this.world.get().regions[r]?.completedAtEntry) || 0;
   }
 
+  /**
+   * Sets a flag in place: the world's script engine holds the same flags object and writes it
+   * back on save, so a copy here would be overwritten.
+   */
   private setFlag(id: string, v: boolean | number): void {
-    this.flags.set({ ...this.flags.get(), [id]: v });
+    const f = this.flags.get() as Record<string, boolean | number>;
+    f[id] = v;
+    this.flags.set(f as FlagState);
   }
 
   private nextBattleSeed(): number {

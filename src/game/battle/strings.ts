@@ -212,6 +212,7 @@ export const BATTLE_EN = {
   'end.title.capture': 'Captured',
   'end.turns': { one: 'After {count} turn', other: 'After {count} turns' },
   'end.again': 'Play again',
+  'end.continue': 'Continue',
   'end.format': 'Switch to {format}',
   'format.singles': 'singles',
   'format.doubles': 'doubles',

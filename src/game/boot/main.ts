@@ -37,6 +37,10 @@ if (__TEST_HOOKS__ && params.get('scene') === 'world-fixture')
 // The battle view on a fixture battle (track T17): `?scene=battle-fixture`.
 if (__TEST_HOOKS__ && params.get('scene') === 'battle-fixture')
   void import('../battle/fixtureEntry').then((m) => m.startBattleFixture(game, params));
-// The playable Tidewater slice from the university hub (track T21): `?scene=slice`.
+// The playable game (track I4): the title, then the slice loop. The default entry; also `?scene=play`.
+const sceneParam = params.get('scene');
+if (sceneParam === null || sceneParam === 'play')
+  void import('./title').then((m) => m.mountTitle(game, params));
+// The Tidewater slice walk-through with a fake battle launcher (track T21): `?scene=slice`.
 if (params.get('scene') === 'slice')
   void import('../world/sliceEntry').then((m) => m.startSlice(game, params));

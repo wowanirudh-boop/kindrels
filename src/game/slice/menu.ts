@@ -1,0 +1,270 @@
+/**
+ * The slice's minimal in-world menu (track I4): party, bag with "use", wallet and save. PLAIN
+ * PLACEHOLDER built from the UI kit's dialog; T20 owns the real screens and replaces this.
+ * Opened with Menu (Esc, M, Start) or the on-screen Menu button; touch players get the kit's
+ * touch controls (stick, A, B, Run, Menu).
+ */
+import type { ItemId, KindrelUid } from '../../contracts/ids';
+import type { Kindrel } from '../../contracts/kindrel';
+import { getInput } from '../../platform/input';
+import { getViewport } from '../../platform/viewport';
+import { bar, button, createKit, type DialogHandle, h, type Kit, openDialog, toast } from '../ui/kit';
+import { type TouchControls, touchControls } from '../ui/kit/touch';
+import { formName } from './catalog';
+import type { SliceGame } from './game';
+
+export interface MenuDeps {
+  game: SliceGame;
+  /** True while the world is busy (a dialogue, a battle, a script): no menu then. */
+  busy(): boolean;
+  save(): Promise<void>;
+  /** Back to the title (after saving). */
+  quit?(): void;
+}
+
+export interface SliceHud {
+  kit: Kit;
+  /** Opens the menu (no-op while busy or already open). */
+  open(): void;
+  isOpen(): boolean;
+  /** Hides the HUD buttons and touch controls (during battles). */
+  setVisible(on: boolean): void;
+  dispose(): void;
+}
+
+const STATUS_TEXT: Record<string, string> = {
+  burn: 'burned',
+  frostbite: 'frostbitten',
+  poison: 'poisoned',
+  venom: 'badly poisoned',
+  paralysis: 'paralysed',
+  sleep: 'asleep',
+};
+
+function isTouch(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+}
+
+export function createSliceHud(deps: MenuDeps): SliceHud {
+  const root = h('div', {
+    class: 'kr-slice-ui',
+    style: { position: 'fixed', inset: '0', 'pointer-events': 'none', 'z-index': '6' },
+  });
+  document.body.append(root);
+  const kit = createKit(root, getInput(), getViewport());
+  const g = deps.game;
+  let dialog: DialogHandle | null = null;
+
+  const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
+  menuBtn.dataset.slice = 'menu';
+  const marks = h('span', { class: 'kr-slice-marks', style: { 'font-weight': '600' } });
+  const bar0 = h(
+    'div',
+    {
+      class: 'kr-slice-bar',
+      style: {
+        position: 'absolute',
+        top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+        right: 'calc(var(--kr-safe-right, 0px) + 8px)',
+        display: 'flex',
+        gap: '8px',
+        'align-items': 'center',
+        'pointer-events': 'auto',
+        background: 'rgba(244, 239, 230, 0.92)',
+        color: '#1b1712',
+        padding: '4px 8px',
+        'border-radius': '8px',
+      },
+    },
+    marks,
+    menuBtn,
+  );
+  root.append(bar0);
+  const refreshBar = () => {
+    marks.textContent = `${g.marks()} marks`;
+  };
+  refreshBar();
+  const tick = window.setInterval(refreshBar, 500);
+
+  let touch: TouchControls | null = null;
+  if (isTouch()) {
+    touch = touchControls(kit);
+    root.append(touch.el);
+  }
+
+  const close = () => {
+    dialog?.close();
+    dialog = null;
+    refreshBar();
+  };
+
+  const kindrelRow = (k: Kindrel, extra?: HTMLElement) => {
+    const max = g.maxHp(k);
+    const status = k.hp <= 0 ? 'fainted' : k.status ? (STATUS_TEXT[k.status] ?? k.status) : '';
+    return h(
+      'div',
+      {
+        class: 'kr-slice-kindrel',
+        dataset: { uid: k.uid },
+        style: {
+          display: 'grid',
+          gap: '4px',
+          padding: '6px 0',
+          'border-bottom': '1px solid rgba(0,0,0,0.12)',
+        },
+      },
+      h(
+        'div',
+        { style: { display: 'flex', 'justify-content': 'space-between', gap: '8px' } },
+        h('strong', {}, `${k.nickname ?? formName(g.db, k.formId)}  Lv ${k.level}`),
+        h('span', {}, `${Math.max(0, k.hp)}/${max} HP${status ? ` · ${status}` : ''}`),
+      ),
+      bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
+      extra ?? null,
+    );
+  };
+
+  const show = (title: string, body: Node, back: (() => void) | null) => {
+    dialog?.close();
+    dialog = openDialog(kit, {
+      title,
+      body,
+      actions: back ? [{ label: 'Back', onPress: back }] : [{ label: 'Close', onPress: close }],
+      onCancel: back ?? close,
+    });
+  };
+
+  const partyView = () => {
+    const party = g.party();
+    const stored = g.stored().length;
+    show(
+      'Party',
+      h(
+        'div',
+        {},
+        ...party.map((k) => kindrelRow(k)),
+        stored ? h('p', {}, `${stored} more in storage.`) : null,
+      ),
+      mainView,
+    );
+  };
+
+  const useOn = (itemId: ItemId) => {
+    const def = g.db.items.get(itemId);
+    const rows = g.party().map((k) =>
+      kindrelRow(
+        k,
+        button({
+          label: `Use on ${k.nickname ?? formName(g.db, k.formId)}`,
+          variant: 'primary',
+          onPress: () => {
+            const r = g.useItem(k.uid as KindrelUid, itemId);
+            if (r.ok) toast(kit, `Used ${def?.name ?? itemId}.`, 'success');
+            else toast(kit, r.reason, 'warn');
+            if ((g.items()[itemId] ?? 0) > 0) useOn(itemId);
+            else bagView();
+          },
+        }),
+      ),
+    );
+    show(def?.name ?? itemId, h('div', {}, h('p', {}, def?.description ?? ''), ...rows), bagView);
+  };
+
+  const bagView = () => {
+    const entries = (Object.entries(g.items()) as [ItemId, number][]).filter(([, n]) => n > 0);
+    const rows = entries.map(([id, n]) => {
+      const def = g.db.items.get(id);
+      const healing = def?.kind === 'healing' && def.effects.some((e) => e.kind !== 'restoreStamina');
+      return h(
+        'div',
+        {
+          class: 'kr-slice-item',
+          dataset: { item: id },
+          style: {
+            display: 'flex',
+            'justify-content': 'space-between',
+            'align-items': 'center',
+            gap: '8px',
+            padding: '4px 0',
+          },
+        },
+        h('span', {}, `${def?.name ?? id} ×${n}`),
+        healing ? button({ label: 'Use', onPress: () => useOn(id) }) : null,
+      );
+    });
+    show(
+      'Bag',
+      h(
+        'div',
+        {},
+        h('p', {}, `Wallet: ${g.marks()} marks`),
+        ...(rows.length ? rows : [h('p', {}, 'Empty.')]),
+      ),
+      mainView,
+    );
+  };
+
+  function mainView() {
+    const actions = [
+      button({ label: 'Party', variant: 'primary', onPress: partyView }),
+      button({ label: 'Bag', onPress: bagView }),
+      button({
+        label: 'Save',
+        onPress: () => {
+          void deps.save().then(
+            () => toast(kit, 'Saved.', 'success'),
+            (e) => toast(kit, `Could not save: ${String((e as Error).message ?? e)}`, 'warn'),
+          );
+        },
+      }),
+      deps.quit
+        ? button({
+            label: 'Save and quit',
+            variant: 'ghost',
+            onPress: () => {
+              void deps.save().then(() => {
+                close();
+                deps.quit?.();
+              });
+            },
+          })
+        : null,
+    ];
+    for (const a of actions) if (a) a.dataset.slice = a.textContent?.toLowerCase().replace(/\s+/g, '-') ?? '';
+    show(
+      'Menu',
+      h(
+        'div',
+        { style: { display: 'grid', gap: '8px' } },
+        h('p', {}, `${g.party().length} Kindrel${g.party().length === 1 ? '' : 's'} · ${g.marks()} marks`),
+        ...actions.filter((a): a is HTMLButtonElement => a !== null),
+      ),
+      null,
+    );
+  }
+
+  function open() {
+    if (dialog || deps.busy()) return;
+    mainView();
+  }
+
+  const offMenu = getInput().onPress('menu', () => open());
+
+  return {
+    kit,
+    open,
+    isOpen: () => dialog !== null,
+    setVisible(on) {
+      bar0.style.display = on ? 'flex' : 'none';
+      if (touch) touch.el.style.display = on ? '' : 'none';
+    },
+    dispose() {
+      offMenu();
+      window.clearInterval(tick);
+      close();
+      touch?.dispose();
+      kit.dispose();
+      root.remove();
+    },
+  };
+}
