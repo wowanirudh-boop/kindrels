@@ -21,7 +21,11 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: { ice: 'hexagonal faceted ice shards and long ice-white claws on icy pale-blue fur' },
   hook: 'broad slate paws with long ice-white claws',
-  anchors: ['dark slate mask over the eyes with a pale muzzle', 'small rounded ears', 'bushy slate tail'],
+  anchors: [
+    'broad flat dark slate face and short muzzle under a pale forehead band',
+    'small rounded ears',
+    'bushy slate tail',
+  ],
   eyes: 'round on the cub, keen then stern; slate iris and lids; set inside the dark mask',
   stages: [
     {
