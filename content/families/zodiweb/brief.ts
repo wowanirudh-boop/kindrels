@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   plan: 'arachnid',
   motion: 'breathe idle low on its legs; pounce attack',
   typeLogic:
-    'Dark: a near-black plum night hunter with crescent hook marks and hooked fangs. Astra: its abdomen is a star chart, pale dots joined by constellation lines, and Zodispinner holds an orbit-ring of silk. Regional branch: in First Wilds thunderstorms the dots fade and the abdomen lights with zigzag bolts ending in a forked spark (electric).',
+    'Dark: a near-black plum night hunter with crescent hook marks and hooked fangs. Astra: its abdomen is a star chart, pale dots joined by constellation lines, and Zodispin holds an orbit-ring of silk. Regional branch: in First Wilds thunderstorms the dots fade and the abdomen lights with zigzag bolts ending in a forked spark (electric).',
   palette: { base: '#3A2B4A', second: '#8C6FA6', accent: '#EDE6FF' },
   typeCueSlot: 'base',
   shapeCues: {
@@ -40,8 +40,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('zodispinner'),
-      name: 'Zodispinner',
+      formId: formId('zodispin'),
+      name: 'Zodispin',
       stage: 2,
       from: formId('zodiweb'),
       cls: 'm',
@@ -71,7 +71,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a green-and-red spider with a face pattern on its back; a yellow electric tick that clings to others. The abdomen carries stars and crescents, never a face, and the body stays plum.',
     'The plan’s default stinger is left out: a spider has none (anatomy legs and jaws only).',
   ],
-  nameNotes: 'Zodi- (zodiac) + web; zodi + spinner; zodi + volt. All three share the zodi- root.',
+  nameNotes: 'Zodi- (zodiac) + web; zodi + spin; zodi + volt. All three share the zodi- root.',
   alternates: ['Starweave', 'Zodiorb'],
-  lore: 'Estuary fishers say every Zodispinner carries one constellation, and no two webs in a reed bed share a sky.',
+  lore: 'Estuary fishers say every Zodispin carries one constellation, and no two webs in a reed bed share a sky.',
 };

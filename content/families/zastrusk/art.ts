@@ -16,7 +16,7 @@ import {
   sub,
 } from '../../art/plans/kit';
 
-const family = 'avalusk';
+const family = 'zastrusk';
 /** Slate blue-grey hide, pale frost snout and belly, glacier-ice tusks, dark slate lids and nails. */
 const palette = { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' };
 const R = Math.round;
@@ -99,8 +99,8 @@ function fore(
   return out;
 }
 
-const avalusk = form({
-  id: 'avalusk',
+const zastrusk = form({
+  id: 'zastrusk',
   family,
   batch: 'p16',
   plan: 'pinniped',
@@ -171,6 +171,6 @@ const avalusk = form({
 });
 
 export default {
-  provenance: provenance('content/families/avalusk/brief.ts', 'p16', 1),
-  arts: [avalusk],
+  provenance: provenance('content/families/zastrusk/brief.ts', 'p16', 1),
+  arts: [zastrusk],
 } satisfies FormArtModule;

@@ -1,7 +1,7 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ci, el, form, lf, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = 'ammonova';
+const family = 'ammorbit';
 /** Deep indigo shell with pale gold star dots, cream-pink body and tentacles, a teal-dusk hood. */
 const palette = { base: '#36317A', second: '#F2C9C2', accent: '#F3E2A0', extra: '#5C7FB8' };
 const rd = (v: number) => Math.round(v * 10) / 10;
@@ -36,8 +36,8 @@ function scallopRim(cx: number, cy: number, r: number, n: number, h: number): Pr
 /** A tentacle: a tapering tube ending in a small curl. */
 const tentacle = (pts: [number, number, number][]): Prim => sub(pa('second', tube(pts)), 0.45);
 
-const ammonova = form({
-  id: 'ammonova',
+const ammorbit = form({
+  id: 'ammorbit',
   family,
   batch: 'p16',
   plan: 'shelled',
@@ -80,7 +80,7 @@ const ammonova = form({
         },
       },
       scallopRim(-36, -118, 82, 18, 5),
-      ...ribs(-42, -114, 60, 84, [140, 165, 190, 215, 240, 265, 290, 315, 340, 5, 30]),
+      ...ribs(-42, -114, 60, 78, [140, 165, 190, 215, 240, 265, 290, 315, 340, 5, 30]),
       sub(ci('base', -48, -112, 58), 0.55),
       ...ribs(-50, -110, 40, 58, [150, 190, 230, 270, 310, 350, 30]),
       sub(ci('base', -54, -108, 38), 0.55),
@@ -151,6 +151,6 @@ const ammonova = form({
 });
 
 export default {
-  provenance: provenance('content/families/ammonova/brief.ts', 'p16', 1),
-  arts: [ammonova],
+  provenance: provenance('content/families/ammorbit/brief.ts', 'p16', 1),
+  arts: [ammorbit],
 } satisfies FormArtModule;

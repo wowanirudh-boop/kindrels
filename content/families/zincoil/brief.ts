@@ -19,7 +19,7 @@ export const brief: FamilyBrief = {
   habitats: ['primordial caverns', 'fossil cliffs', 'damp leaf litter under the giant trees'],
   plan: 'myriapod',
   motion:
-    'bob idle with the head antennae swaying (Zincrawl and Zincarmada slither); strike attack (Zincarmada slams)',
+    'bob idle with the head antennae swaying (Zincrawl and Zincrampart slither); strike attack (Zincrampart slams)',
   typeLogic:
     'Bug: a many-legged, segmented millipede. Metal: its rings are mineral-hard zinc plates it builds from the ores it eats in the caverns, with brass rivets and bevels.',
   palette: { base: '#5E8C8F', second: '#D6E0DA', accent: '#D4A742', extra: '#2C3E44' },
@@ -34,7 +34,7 @@ export const brief: FamilyBrief = {
     'a round helmet head with a pale lip, two elbowed slate antennae and small brass mandibles',
     'pale jointed legs in a row under the body',
   ],
-  eyes: 'bead, two, wide and dark at the front of the helmet (stern on Zincarmada)',
+  eyes: 'bead, two, wide and dark at the front of the helmet (stern on Zincrampart)',
   stages: [
     {
       formId: formId('zincoil'),
@@ -60,8 +60,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('zincarmada'),
-      name: 'Zincarmada',
+      formId: formId('zincrampart'),
+      name: 'Zincrampart',
       stage: 3,
       from: formId('zincrawl'),
       cls: 'l',
@@ -77,7 +77,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple poisonous centipede that curls into a spiked wheel (no spikes, no poison colours, zinc and brass only); a rock snake of boulders (rings are bevelled plates on a legged bug).',
     'The rearing pose stays a millipede column on a coiled tail, not a cobra hood.',
   ],
-  nameNotes: 'Zinc + coil; zinc + crawl; zinc + armada (an armoured column). Shared root: "zinc".',
+  nameNotes: 'Zinc + coil; zinc + crawl; zinc + rampart (an armoured wall). Shared root: "zinc".',
   alternates: ['Zincurl', 'Rivetpede'],
   lore: 'Miners listen for the rattle of a Zincoil rolling down a shaft: it means a fresh ore seam below.',
 };

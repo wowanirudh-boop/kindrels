@@ -204,8 +204,8 @@ const orb = (x: number, y: number, r: number) => {
   ];
 };
 
-const zodispinner = form({
-  id: 'zodispinner',
+const zodispin = form({
+  id: 'zodispin',
   family,
   plan: 'arachnid',
   cls: 'm',
@@ -452,5 +452,5 @@ const zodivolt = form({
 
 export default {
   provenance: provenance('content/families/zodiweb/brief.ts', 'p16', 1),
-  arts: [zodiweb, zodispinner, zodivolt],
+  arts: [zodiweb, zodispin, zodivolt],
 } satisfies FormArtModule;

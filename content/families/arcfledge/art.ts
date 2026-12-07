@@ -189,8 +189,8 @@ const stilt = (hx: number, hy: number, ax: number, ay: number, fx: number, toe: 
   sub(lf('second', fx + 4, -5, fx - toe * 0.5, -5, 11), 0.45),
 ];
 
-const arcegret = form({
-  id: 'arcegret',
+const arcstilt = form({
+  id: 'arcstilt',
   family,
   plan: 'wader',
   cls: 'l',
@@ -311,5 +311,5 @@ const arcegret = form({
 
 export default {
   provenance: provenance('content/families/arcfledge/brief.ts', 'p16', 1),
-  arts: [arcfledge, arcegret],
+  arts: [arcfledge, arcstilt],
 } satisfies FormArtModule;

@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('eofern'),
+  familyId: familyId('eonfern'),
   version: 1,
   concept:
     'A dawn-age feathered runner dinosaur whose feathers are fern fronds and whose back carries mudstone plates from the fossil cliffs; it grows from a crested chick into a heavy fern-maned stomper.',
@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
     'Iron Capital quarry edges',
   ],
   plan: 'theropod',
-  motion: 'bobs and darts like a running bird; Eoterran breathes heavily and stomps',
+  motion: 'bobs and darts like a running bird; Eonterran breathes heavily and stomps',
   typeLogic:
     'Grass: its feathers are fern fronds and its crest is a fiddlehead. Terra: it wallows in fossil-cliff mud that sets into flat mudstone plates on its back. The astra branch grows on starlit First Wilds plains: the fiddlehead unrolls into a comet streak with pale star dots, and its fronds turn into plain feathers (normal).',
   palette: { base: '#3F8A6A', second: '#C99A58', accent: '#A8D45A', extra: '#F2E6C8' },
@@ -31,19 +31,19 @@ export const brief: FamilyBrief = {
   shapeCues: {
     grass: 'fern-frond leaflets on the tail tip, arms and mane; a coiled fiddlehead crest',
     terra: 'flat-bottomed ochre mudstone mounds along the back, with strata seams',
-    normal: 'Eocomet: plain pale plates and smooth unfronded limbs',
-    astra: 'Eocomet: an indigo comet streak and tail plume dotted with pale star clusters',
+    normal: 'Eoncomet: plain pale plates and smooth unfronded limbs',
+    astra: 'Eoncomet: an indigo comet streak and tail plume dotted with pale star clusters',
   },
-  hook: 'a coiled fiddlehead fern crest on the crown (Eocomet: unrolled into a comet streak)',
+  hook: 'a coiled fiddlehead fern crest on the crown (Eoncomet: unrolled into a comet streak)',
   anchors: [
     'flat-bottomed mudstone plates along the back, one more each stage up to four',
     'teal-green hide with an ochre belly, a long snout and three-toed clawed feet',
   ],
-  eyes: 'round on Eofern, keen on Eosprint and Eocomet, stern on Eoterran; two, set high on the skull; a jaw line along the snout',
+  eyes: 'round on Eonfern, keen on Eonsprint and Eoncomet, stern on Eonterran; two, set high on the skull; a jaw line along the snout',
   stages: [
     {
-      formId: formId('eofern'),
-      name: 'Eofern',
+      formId: formId('eonfern'),
+      name: 'Eonfern',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -52,10 +52,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('eosprint'),
-      name: 'Eosprint',
+      formId: formId('eonsprint'),
+      name: 'Eonsprint',
       stage: 2,
-      from: formId('eofern'),
+      from: formId('eonfern'),
       cls: 'm',
       scale: 1,
       types: ['grass', 'terra'],
@@ -63,10 +63,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('eoterran'),
-      name: 'Eoterran',
+      formId: formId('eonterran'),
+      name: 'Eonterran',
       stage: 3,
-      from: formId('eosprint'),
+      from: formId('eonsprint'),
       cls: 'l',
       scale: 1,
       types: ['grass', 'terra'],
@@ -75,10 +75,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('eocomet'),
-      name: 'Eocomet',
+      formId: formId('eoncomet'),
+      name: 'Eoncomet',
       stage: 3,
-      from: formId('eosprint'),
+      from: formId('eonsprint'),
       cls: 'l',
       scale: 1,
       types: ['normal', 'astra'],
@@ -86,16 +86,16 @@ export const brief: FamilyBrief = {
         'the fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail; plain feathers and pale plates',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
-        'Regional branch, First Wilds only: Eosprint levels up at night on the open First Wilds grassland.',
+        'Regional branch, First Wilds only: Eonsprint levels up at night on the open First Wilds grassland.',
     },
   ],
   lookAlikeWatch: [
-    'Roster: Zapsand (low plated lizard) and other plated backs; Eofern stands on two legs with a fern crest, never on four.',
+    'Roster: Zapsand (low plated lizard) and other plated backs; Eonfern stands on two legs with a fern crest, never on four.',
     'Archetypes avoided: an orange two-legged fire lizard with a flaming tail tip; a green long-necked herbivore with a leaf collar; a green leaf-headed starter dinosaur. The crest is a coiled fiddlehead, never a single leaf, and there is no flame anywhere.',
-    'Eocomet keeps the teal body: only the crest and tail plume carry indigo.',
+    'Eoncomet keeps the teal body: only the crest and tail plume carry indigo.',
   ],
   nameNotes:
-    'Eo- (dawn, the dawn age) + fern; Eosprint (runner), Eoterran (terra), Eocomet (comet). Shared root eo-.',
-  alternates: ['Frondrex', 'Dawnfern'],
-  lore: 'Eoterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    'Eon (the dawn age) + fern; Eonsprint (runner), Eonterran (terra), Eoncomet (comet). Shared root eon-.',
+  alternates: ['Eofern', 'Dawnfern'],
+  lore: 'Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
 };

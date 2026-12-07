@@ -18,10 +18,10 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'eofern';
+const family = 'eonfern';
 /** Fern teal-green hide, ochre mudstone plates and belly, young-fern lime crozier, cream claws. */
 const palette = { base: '#3F8A6A', second: '#C99A58', accent: '#A8D45A', extra: '#F2E6C8' };
-/** Eocomet: a deeper teal, plain pale-stone plates, an indigo comet streak dotted with pale stars. */
+/** Eoncomet: a deeper teal, plain pale-stone plates, an indigo comet streak dotted with pale stars. */
 const cometPalette = { base: '#327E6E', second: '#D9D0BC', accent: '#3D3F8C', extra: '#F4EEDA' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
@@ -126,8 +126,8 @@ function skull(cx: number, cy: number, s: number, fill: S = 'base', nose: S = 'b
   ];
 }
 
-const eofern = form({
-  id: 'eofern',
+const eonfern = form({
+  id: 'eonfern',
   family,
   plan: 'theropod',
   cls: 's',
@@ -190,8 +190,8 @@ const eofern = form({
   dx: -18,
 });
 
-const eosprint = form({
-  id: 'eosprint',
+const eonsprint = form({
+  id: 'eonsprint',
   family,
   plan: 'theropod',
   cls: 'm',
@@ -256,8 +256,8 @@ const eosprint = form({
   dx: 2,
 });
 
-const eoterran = form({
-  id: 'eoterran',
+const eonterran = form({
+  id: 'eonterran',
   family,
   plan: 'theropod',
   cls: 'l',
@@ -334,8 +334,8 @@ const streak = (root: XY, tip: XY, w: number, bend: number) => [
   ),
 ];
 
-const eocomet = form({
-  id: 'eocomet',
+const eoncomet = form({
+  id: 'eoncomet',
   family,
   plan: 'theropod',
   cls: 'l',
@@ -404,6 +404,6 @@ const eocomet = form({
 });
 
 export default {
-  provenance: provenance('content/families/eofern/brief.ts', 'p16', 1),
-  arts: [eofern, eosprint, eoterran, eocomet],
+  provenance: provenance('content/families/eonfern/brief.ts', 'p16', 1),
+  arts: [eonfern, eonsprint, eonterran, eoncomet],
 } satisfies FormArtModule;

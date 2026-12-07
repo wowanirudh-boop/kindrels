@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'zoltspore';
 /** Acid yellow-green flesh and warts, a violet cap, electric yellow sparks, dark plum gills. */
@@ -24,9 +40,23 @@ function bolt(pts: [number, number][], w0: number, w1: number): Prim {
   return po('accent', ...left, ...right);
 }
 
-
 /** A wart: an acid bulb standing on the cap. */
 const wart = (x: number, y: number, r: number) => sub(ci('base', x, y, r), 0.45);
+
+/** The gill frill: a dark scalloped ring of gills around the face, under the cap rim. */
+function frill(cx: number, cy: number, rx: number, ry: number, n: number): Prim {
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = Math.PI * (1 - i / n) - 0.15 * (1 - (2 * i) / n);
+    const p = `${rd(cx + Math.cos(a) * rx)} ${rd(cy + Math.sin(a) * ry * 1.1 + 10)}`;
+    if (i === 0) d = `M${p}`;
+    else {
+      const m = Math.PI * (1 - (i - 0.5) / n);
+      d += `Q${rd(cx + Math.cos(m) * (rx + 14))} ${rd(cy + Math.sin(m) * (ry + 14) * 1.1 + 10)} ${p}`;
+    }
+  }
+  return pa('extra', `${d}L${cx + rx} ${cy - 30}L${cx - rx} ${cy - 30}Z`);
+}
 
 /** A jointed arm: upper arm, forearm and a three-fingered hand (`dir` 1 reaches right). */
 const arm = (sh: [number, number], elb: [number, number], wr: [number, number], dir: 1 | -1) => [
@@ -48,8 +78,18 @@ const arm = (sh: [number, number], elb: [number, number], wr: [number, number], 
 
 /** A leg with a broad foot, toe seams and two rootlet toes reaching into the ground. */
 const leg = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number) => [
-  ...limb({ hip, knee, ankle, thigh: t, shin: t * 0.75, fill: 'base', foot: 'sole', toes: 3, footLen: t * 3 }),
-  sub(lf('base', ankle[0] + t * 1.2, -6, ankle[0] + t * 2.6, -2, 10, 2), 0.4),
+  ...limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.75,
+    fill: 'base',
+    foot: 'sole',
+    toes: 3,
+    footLen: t * 3,
+  }),
+  sub(lf('base', ankle[0] + t * 1.2, -6, ankle[0] + t * 2.6, -2, 11, 2), 0.4),
 ];
 
 const zoltspore = form({
@@ -60,9 +100,16 @@ const zoltspore = form({
   cls: 's',
   palette,
   pieces: [
-    px('armF', 'armF', 1, { surface: 'matte' }, ...arm([-26, -92], [-54, -72], [-66, -46], -1)),
+    px('armF', 'armF', 1, { surface: 'matte' }, ...arm([-28, -84], [-56, -66], [-68, -42], -1)),
     pc('legsF', 'legFF', 1, ...leg([-26, -44], [-34, -26], [-30, -14], 15)),
-    px('tail', 'tail1', 1, { surface: 'matte' }, lf('base', -40, -50, -76, -30, 20, 6), lw('M-50 -44L-62 -38', 0.6)),
+    px(
+      'tail',
+      'tail1',
+      1,
+      { surface: 'matte' },
+      lf('base', -40, -50, -76, -30, 20, 6),
+      lw('M-50 -44L-62 -38', 0.6),
+    ),
     px(
       'body',
       'body',
@@ -79,21 +126,19 @@ const zoltspore = form({
       'head',
       4,
       { surface: 'matte', role: 'feature' },
-      pa(
-        'extra',
-        'M-34 -150Q-46 -132 -36 -112Q-30 -98 -16 -96Q-6 -88 6 -92Q20 -84 32 -92Q46 -88 54 -100Q68 -104 70 -120Q80 -134 72 -150Z',
-      ),
-      lw('M-22 -104L-26 -112', 0.6),
-      lw('M44 -96L48 -104', 0.6),
+      frill(20, -124, 58, 46, 11),
+      lw('M-24 -112L-32 -116', 0.6),
+      lw('M20 -80L20 -88', 0.6),
+      lw('M62 -104L70 -108', 0.6),
     ),
     px(
       'head',
       'head',
       5,
       { surface: 'matte' },
-      el('base', 20, -128, 40, 32),
-      sub(el('base', 46, -116, 16, 12), 0.45),
-      lw('M30 -108Q42 -102 54 -110', 0.8),
+      el('base', 22, -122, 44, 36),
+      sub(el('base', 52, -110, 18, 13), 0.45),
+      lw('M34 -100Q48 -94 62 -102', 0.8),
     ),
     px(
       'cap',
@@ -103,7 +148,7 @@ const zoltspore = form({
       wart(-50, -206, 12),
       wart(0, -226, 13),
       wart(50, -208, 11),
-      pa('second', 'M-82 -150Q-84 -224 8 -228Q94 -222 96 -150Q60 -140 8 -144Q-40 -140 -82 -150Z'),
+      pa('second', 'M-78 -150Q-80 -218 8 -222Q90 -216 92 -150Q60 -140 8 -144Q-40 -140 -78 -150Z'),
       sub(ci('base', -22, -192, 10), 0.45),
       sub(ci('base', 28, -186, 9), 0.45),
       sub(ci('base', 70, -170, 8), 0.45),
@@ -111,7 +156,7 @@ const zoltspore = form({
       lw('M-60 -148L-56 -156', 0.6),
       lw('M80 -148L76 -156', 0.6),
     ),
-    px('arm', 'armN', 7, { surface: 'matte' }, ...arm([26, -92], [52, -72], [66, -50], 1)),
+    px('arm', 'armN', 7, { surface: 'matte' }, ...arm([28, -76], [54, -58], [72, -38], 1)),
     px(
       'sparks',
       'crest',
@@ -162,14 +207,14 @@ const zoltspore = form({
   eyes: {
     style: 'stern',
     at: [
-      [18, -132],
-      [42, -132],
+      [22, -128],
+      [48, -128],
     ],
     size: 22,
     iris: 'second',
   },
-  head: [20, -128],
-  mouth: [44, -108],
+  head: [22, -122],
+  mouth: [52, -100],
   center: [-4, -66],
   motion: motion('sway', 'slam', 0.45, 0.03),
   anatomy: ['legs', 'roots', 'hands', 'jaws', 'tail'],

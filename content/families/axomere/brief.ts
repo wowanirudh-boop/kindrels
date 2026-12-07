@@ -21,11 +21,11 @@ export const brief: FamilyBrief = {
     'First Wilds tidal estuary pools and the mirror lakes below the origin tree',
     'Tidewater reed lagoons',
     'Terrace irrigation ponds',
-    'primordial caverns (Axotundra, Axowraith) and the fossil-cliff mud flats (Axodelve)',
+    'primordial caverns (Axotarn, Axowraith) and the fossil-cliff mud flats (Axodelve)',
   ],
   plan: 'saurian',
   motion:
-    'Axomere breathes with a gill flutter and pounces; Axotundra and Axodelve plod and slam; Axobrawl lunges with a punch; Axofen stalks low; Axohalo and Axowraith hover and drift',
+    'Axomere breathes with a gill flutter and pounces; Axotarn and Axodelve plod and slam; Axobrawl lunges with a punch; Axofen stalks low; Axoglow and Axowraith hover and drift',
   typeLogic:
     'Psychic base: the gills sense thoughts, arranged as a symmetric crown, with violet thought-spots. Each branch is a metamorphosis to its nursery: a frozen cave (ice/terra: frost hexagon plates on stone-grey skin), a rough shallows where it wrestles currents (fighting: huge forearms and knuckle pads), a black swamp (dark/grass: moss-green dapples and a crest of dark hooked leaves along the spine), the sunlit lake surface (light/psychic: the gills spread into a radial sun-halo and it floats), a sunless cave pool (ghost: a pale olm whose tail frays into wisps, no hind feet), and the mud flats (terra: a spade snout and an ochre mud mound on its back).',
   palette: {
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    psychic: 'a symmetric crown of gill stalks, round violet thought-spots; on Axohalo a full circular halo',
+    psychic: 'a symmetric crown of gill stalks, round violet thought-spots; on Axoglow a full circular halo',
     ice: 'hexagonal frost plates on the back and icicle fringe under the belly',
     fighting: 'huge trapezoid knuckle pads on thick forearms, a broad chest',
     dark: 'dark swept-back leaf blades curved like hooked crescents along the spine, a crescent-curled tail, keen eyes',
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
     'a broad axolotl head with a wide smile line and a pale throat',
     'a finned tail (the fin a pale membrane with fin rays) and a dorsal fin seam',
   ],
-  eyes: 'round and small-set on the base; branches use stern (Axotundra, Axobrawl), keen (Axofen), gentle (Axohalo), glow (Axowraith, nearly blind) and sleepy (Axodelve)',
+  eyes: 'round and small-set on the base; branches use stern (Axotarn, Axobrawl), keen (Axofen), gentle (Axoglow), glow (Axowraith, nearly blind) and sleepy (Axodelve)',
   stages: [
     {
       formId: formId('axomere'),
@@ -65,8 +65,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'fins'],
     },
     {
-      formId: formId('axotundra'),
-      name: 'Axotundra',
+      formId: formId('axotarn'),
+      name: 'Axotarn',
       stage: 2,
       from: formId('axomere'),
       cls: 'm',
@@ -104,8 +104,8 @@ export const brief: FamilyBrief = {
       branchNote: 'Suggested condition: level up at night in a swamp or marsh.',
     },
     {
-      formId: formId('axohalo'),
-      name: 'Axohalo',
+      formId: formId('axoglow'),
+      name: 'Axoglow',
       stage: 2,
       from: formId('axomere'),
       cls: 'm',
@@ -150,7 +150,7 @@ export const brief: FamilyBrief = {
     'Each branch differs in silhouette: high-fronted plated (ice/terra), heavy-armed (fighting), low with a leaf-blade crest and a curled tail (dark/grass), floating with a halo (light/psychic), eel-long and wisp-tailed (ghost), flat with a back mound (terra).',
   ],
   nameNotes:
-    'Axo- (axolotl) + mere (a lake); every branch keeps the Axo- prefix: tundra, brawl, fen, halo, wraith, delve.',
+    'Axo- (axolotl) + mere (a lake); every branch keeps the Axo- prefix: tarn (a glacier lake), brawl, fen, glow, wraith, delve.',
   alternates: ['Axomire', 'Gillmere', 'Axolume'],
   lore: 'Look into a still lake and an Axomere will look back, wearing your mood on its gills.',
 };

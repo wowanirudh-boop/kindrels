@@ -143,8 +143,8 @@ const zirbud = form({
   k: 0.92,
 });
 
-const zirconifer = form({
-  id: 'zirconifer',
+const zircopine = form({
+  id: 'zircopine',
   family,
   batch: 'p16',
   plan: 'plant',
@@ -218,5 +218,5 @@ const zirconifer = form({
 
 export default {
   provenance: provenance('content/families/zirbud/brief.ts', 'p16', 1),
-  arts: [zirbud, zirconifer],
+  arts: [zirbud, zircopine],
 } satisfies FormArtModule;

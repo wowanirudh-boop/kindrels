@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'first-wilds', tier: 2, regions: ['canopy', 'first-wilds'] },
   habitats: ['First Wilds giant-tree forest', 'First Wilds ancient grassland', 'Canopy Ruins vine walls'],
   plan: 'mantid',
-  motion: 'bobs on its toes like a boxer and strikes with the clubs; Exogale sways and hovers on its wings',
+  motion: 'bobs on its toes like a boxer and strikes with the clubs; Exogust sways and hovers on its wings',
   typeLogic:
     'Bug: a segmented insect on paired jointed legs. Fighting: it boxes, with big cream club fists and, at the final, trapezoid shoulder plates. The air branch spreads long kite wings in the gale-swept First Wilds grassland.',
   palette: { base: '#C8502E', second: '#F0DCB8', accent: '#4A2A22', extra: '#9BC94A' },
@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'segmented banded abdomen, paired jointed legs, compound eyes and antennae',
     fighting: 'big padded club fists in a raised guard; trapezoid shoulder plates on the final',
-    air: 'long swept kite wings spread above the body (Exogale)',
+    air: 'long swept kite wings spread above the body (Exogust)',
   },
   hook: 'raptorial forelegs that end in big cream padded clubs, held up in a boxer’s guard (every stage)',
   anchors: [
@@ -65,8 +65,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
     {
-      formId: formId('exogale'),
-      name: 'Exogale',
+      formId: formId('exogust'),
+      name: 'Exogust',
       stage: 3,
       from: formId('exohook'),
       cls: 'm',
@@ -84,7 +84,7 @@ export const brief: FamilyBrief = {
     'No worn items: the clubs are part of the leg (seams, spur), not gloves.',
   ],
   nameNotes:
-    'Exo (exoskeleton) + jab; Exohook, Exopummel and Exogale keep the exo- root with a punch or wind word.',
+    'Exo (exoskeleton) + jab; Exohook, Exopummel and Exogust keep the exo- root with a punch or wind word.',
   alternates: ['Mantijab', 'Clubmantis'],
   lore: 'In the First Wilds grass, two Exopummel will box at dawn until one of them bows its antennae.',
 };

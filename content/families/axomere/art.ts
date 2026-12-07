@@ -316,7 +316,7 @@ const radial = (cx: number, cy: number, r0: number, r1: number, near: number[], 
   return { near: mk3(near), far: mk3(far) };
 };
 
-/* ---- Axotundra: frost-crusted, stone-plated cave newt (ice/terra) ---------------------------- */
+/* ---- Axotarn: frost-crusted, stone-plated cave newt (ice/terra) ---------------------------- */
 
 const tundraTail = finTail(
   [
@@ -328,8 +328,8 @@ const tundraTail = finTail(
   9,
 );
 
-const axotundra = form({
-  id: 'axotundra',
+const axotarn = form({
+  id: 'axotarn',
   family,
   plan: 'saurian',
   cls: 'm',
@@ -605,7 +605,7 @@ const axofen = form({
   hook: 'the pink gill crown on a low plum swamp newt with a dark leaf crest of hooked leaves along its spine, dappled with moss',
 });
 
-/* ---- Axohalo: floating light newt with a radial sun-halo of gills (light/psychic) ------------ */
+/* ---- Axoglow: floating light newt with a radial sun-halo of gills (light/psychic) ------------ */
 
 const haloTail = finTail(
   [
@@ -619,8 +619,8 @@ const haloTail = finTail(
 );
 const haloGills = radial(44, -142, 26, 70, [145, 180, -145], [-120, -90, -60]);
 
-const axohalo = form({
-  id: 'axohalo',
+const axoglow = form({
+  id: 'axoglow',
   family,
   plan: 'saurian',
   cls: 'm',
@@ -873,5 +873,5 @@ const axodelve = form({
 
 export default {
   provenance: provenance('content/families/axomere/brief.ts', 'p16', 1),
-  arts: [axomere, axotundra, axobrawl, axofen, axohalo, axowraith, axodelve],
+  arts: [axomere, axotarn, axobrawl, axofen, axoglow, axowraith, axodelve],
 } satisfies FormArtModule;

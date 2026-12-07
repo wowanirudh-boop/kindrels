@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('ammonova'),
+  familyId: familyId('ammorbit'),
   version: 1,
   concept:
     'A living ammonite out of the fossil cliffs: a knob-keeled spiral shell of night indigo dotted with pale stars, and a soft cream-pink body with a hood, big eyes and a fan of tentacles that swims low over the estuary floor.',
@@ -29,8 +29,8 @@ export const brief: FamilyBrief = {
   eyes: 'round, two, very large with dusk-blue irises, set under the hood; a small mouth seam below',
   stages: [
     {
-      formId: formId('ammonova'),
-      name: 'Ammonova',
+      formId: formId('ammorbit'),
+      name: 'Ammorbit',
       stage: 1,
       cls: 'm',
       scale: 1,
@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a blue fossil spiral shell with small tentacles under a face in its opening (here the body is out of the shell: a hooded head with big eyes above a fan of long tentacles, the shell knob-keeled and star-dotted in indigo, never blue-white).',
     'The star dots are a marking on the shell, never a badge.',
   ],
-  nameNotes: 'Ammonite + nova (a new star). Single form.',
-  alternates: ['Whorlstar', 'Fossilune'],
-  lore: 'Ammonova shells wash out of the fossil cliffs after storms, and some of them are still alive.',
+  nameNotes: 'Ammonite + orbit. Single form.',
+  alternates: ['Ammonova', 'Whorlstar'],
+  lore: 'Ammorbit shells wash out of the fossil cliffs after storms, and some of them are still alive.',
 };

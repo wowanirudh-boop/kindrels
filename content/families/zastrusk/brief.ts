@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('avalusk'),
+  familyId: familyId('zastrusk'),
   version: 1,
   concept:
     'A primeval walrus of the First Wilds glacier: long faceted tusks of glacier ice, a broad whiskerless snout crusted with hexagonal frost, and heavy blubber folds.',
@@ -28,8 +28,8 @@ export const brief: FamilyBrief = {
   eyes: 'small sleepy eyes with heavy slate lids, two',
   stages: [
     {
-      formId: formId('avalusk'),
-      name: 'Avalusk',
+      formId: formId('zastrusk'),
+      name: 'Zastrusk',
       stage: 1,
       cls: 'l',
       scale: 1,
@@ -39,10 +39,10 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Narwee and Spirewhal (whales with an ice horn); Avalusk lies on flippers and has paired downward tusks.',
-    'Archetypes avoided: a white sea lion with a horn; a round seal that balances a ball; an upright round blue walrus with a white fur moustache and mane (Avalusk is whiskerless, slate grey, lies low and its tusks are faceted ice).',
+    'Roster: Narwee and Spirewhal (whales with an ice horn); Zastrusk lies on flippers and has paired downward tusks.',
+    'Archetypes avoided: a white sea lion with a horn; a round seal that balances a ball; an upright round blue walrus with a white fur moustache and mane (Zastrusk is whiskerless, slate grey, lies low and its tusks are faceted ice).',
   ],
-  nameNotes: 'Avalanche + tusk. Single form.',
-  alternates: ['Glaciusk', 'Frosttusk'],
-  lore: 'An old Avalusk can split a floe with one heave of its tusks; the glacier herders build their winter camps on the pieces.',
+  nameNotes: 'Zastrugi (wind-carved snow ridges) + tusk. Single form.',
+  alternates: ['Avalusk', 'Glaciusk'],
+  lore: 'An old Zastrusk can split a floe with one heave of its tusks; the glacier herders build their winter camps on the pieces.',
 };

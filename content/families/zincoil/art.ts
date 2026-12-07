@@ -276,7 +276,7 @@ const zincrawl = form({
   dy: -12,
 });
 
-/* Zincarmada: an armoured column rearing up, tail wheel behind, a brass-rimmed fore-shield. */
+/* Zincrampart: an armoured column rearing up, tail wheel behind, a brass-rimmed fore-shield. */
 const coilC = spiral(-78, -66, -330, 70, 18, 46, 12, 12, 24);
 const bodyC: P[] = [
   [-50, -30, 23],
@@ -287,8 +287,8 @@ const bodyC: P[] = [
   [60, -110, 26],
   [64, -144, 25],
 ];
-const zincarmada = form({
-  id: 'zincarmada',
+const zincrampart = form({
+  id: 'zincrampart',
   family,
   batch: 'p16',
   plan: 'myriapod',
@@ -357,5 +357,5 @@ const zincarmada = form({
 
 export default {
   provenance: provenance('content/families/zincoil/brief.ts', 'p16', 1),
-  arts: [zincoil, zincrawl, zincarmada],
+  arts: [zincoil, zincrawl, zincrampart],
 } satisfies FormArtModule;

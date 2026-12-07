@@ -74,7 +74,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Ammonova (shelled, astra) also has a tentacled head; Zestink has no spiral shell and Zestplate keeps a flat cuttlebone plate, never a coil.',
+    'Roster: Ammorbit (shelled, astra) also has a tentacled head; Zestink has no spiral shell and Zestplate keeps a flat cuttlebone plate, never a coil.',
     'Archetypes avoided: a pale squid that turns upside down; a jellyfish with red gems; a purple sludge blob (the mantle has a crisp fin skirt, arms and eyes).',
   ],
   nameNotes: 'Zest (acid) + ink; Zest + toxin; Zest + plate. All three share "Zest".',

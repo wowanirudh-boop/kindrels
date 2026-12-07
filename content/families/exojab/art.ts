@@ -22,7 +22,7 @@ const family = 'exojab';
 const palette = { base: '#C8502E', second: '#F0DCB8', accent: '#4A2A22', extra: '#9BC94A' };
 /** Exohook: a mid tawny accent, so its folded wings read as wings rather than a dark slab. */
 const hookPalette = { ...palette, accent: '#9C6A48' };
-/** Exogale: the same red-orange body, pale sky-white wings and pads, slate wing veins. */
+/** Exogust: the same red-orange body, pale sky-white wings and pads, slate wing veins. */
 const galePalette = { base: '#CC5A32', second: '#DCEBF2', accent: '#3E5670', extra: '#9BC94A' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -50,8 +50,8 @@ function abdomen(pts: [number, number, number][], belly = true) {
     const b = pts[i + 1] as [number, number, number];
     const [x, y, r] = pts[i] as [number, number, number];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = (-(b[1] - a[1]) / l) * r * 0.95;
-    const ny = ((b[0] - a[0]) / l) * r * 0.95;
+    const nx = (-(b[1] - a[1]) / l) * r * 0.8;
+    const ny = ((b[0] - a[0]) / l) * r * 0.8;
     const tx = ((b[0] - a[0]) / l) * r * 0.25;
     const ty = ((b[1] - a[1]) / l) * r * 0.25;
     out.push(lw(`M${r1(x + nx)} ${r1(y + ny)}Q${r1(x + tx)} ${r1(y + ty)} ${r1(x - nx)} ${r1(y - ny)}`, 0.7));
@@ -97,14 +97,12 @@ function raptor(sh: XY, el0: XY, wr: XY, r: number, clubR: number, pad: 'second'
 function head(cx: number, cy: number, s: number, antL: number) {
   const P = (x: number, y: number): [number, number] => [r1(cx + x * s), r1(cy + y * s)];
   return [
-    po('base', ...P(-34, -14), ...P(-4, -30), ...P(32, -22), ...P(26, 12), ...P(10, 32), ...P(-14, 18)),
+    po('base', ...P(-34, -14), ...P(-4, -36), ...P(32, -30), ...P(26, 12), ...P(10, 32), ...P(-14, 18)),
     sub(po('second', ...P(0, 20), ...P(20, 14), ...P(12, 36)), 0.45),
     sub(lf('base', ...P(-6, -12), ...P(14, -12), 12 * s, 0), 0.45),
-    lw(`M${P(-2, -28).join(' ')}Q${P(-24, -30 - antL * 0.6).join(' ')} ${P(-46, -30 - antL).join(' ')}`, 1),
-    lw(
-      `M${P(10, -28).join(' ')}Q${P(0, -34 - antL * 0.7).join(' ')} ${P(-12, -36 - antL * 1.1).join(' ')}`,
-      1,
-    ),
+    // Antennae swept back over the thorax, inside the art bounds (lines do not widen the rig frame).
+    lw(`M${P(-2, -26).join(' ')}Q${P(-26, -27).join(' ')} ${P(-52 - antL * 0.2, -20).join(' ')}`, 1),
+    lw(`M${P(10, -26).join(' ')}Q${P(-8, -28).join(' ')} ${P(-28 - antL * 0.2, -24).join(' ')}`, 1),
   ];
 }
 
@@ -194,8 +192,8 @@ const exojab = form({
   eyes: {
     style: 'compound',
     at: [
-      [4, -178],
-      [50, -184],
+      [4, -173],
+      [50, -179],
     ],
     size: 30,
     iris: 'extra',
@@ -337,8 +335,8 @@ const exohook = form({
   eyes: {
     style: 'compound',
     at: [
-      [20, -200],
-      [60, -206],
+      [20, -195],
+      [60, -201],
     ],
     size: 26,
     iris: 'extra',
@@ -452,8 +450,8 @@ const exopummel = form({
   eyes: {
     style: 'compound',
     at: [
-      [-4, -230],
-      [34, -234],
+      [-4, -225],
+      [34, -229],
     ],
     size: 24,
     iris: 'extra',
@@ -469,8 +467,8 @@ const exopummel = form({
   dy: -2,
 });
 
-const exogale = form({
-  id: 'exogale',
+const exogust = form({
+  id: 'exogust',
   family,
   plan: 'mantid',
   cls: 'm',
@@ -561,8 +559,8 @@ const exogale = form({
   eyes: {
     style: 'compound',
     at: [
-      [16, -210],
-      [54, -216],
+      [16, -205],
+      [54, -211],
     ],
     size: 24,
     iris: 'extra',
@@ -580,5 +578,5 @@ const exogale = form({
 
 export default {
   provenance: provenance('content/families/exojab/brief.ts', 'p16', 1),
-  arts: [exojab, exohook, exopummel, exogale],
+  arts: [exojab, exohook, exopummel, exogust],
 } satisfies FormArtModule;

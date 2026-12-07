@@ -40,8 +40,8 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
-      formId: formId('arcegret'),
-      name: 'Arcegret',
+      formId: formId('arcstilt'),
+      name: 'Arcstilt',
       stage: 2,
       from: formId('arcfledge'),
       cls: 'l',
@@ -56,7 +56,8 @@ export const brief: FamilyBrief = {
     'Nearest roster form: Beaconbill (a lit bill on a seabird). Arcfledge is a white stilt-legged heron shape with a plain dagger bill; the light lives in the plumes, not the bill.',
     'Archetypes avoided: a yellow electric rodent; a three-headed or spiky electric bird with a bolt-shaped body. The bird body stays a plain white egret; only the plumes are bolts.',
   ],
-  nameNotes: 'Arc (electric arc) + fledge (a fledgling); arc + egret. Both names share the arc- root.',
+  nameNotes:
+    'Arc (electric arc) + fledge (a fledgling); arc + stilt (its long wading legs). Both names share the arc- root.',
   alternates: ['Voltheron', 'Flashwade'],
-  lore: 'Estuary fishers say a storm is an hour away when the Arcegrets start to glow in the reeds.',
+  lore: 'Estuary fishers say a storm is an hour away when the Arcstilts start to glow in the reeds.',
 };
