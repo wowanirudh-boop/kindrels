@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('hoopcoil'),
   version: 2,
   concept:
-    'A glossy black-brown flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot; it grows into a long, heavy marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
+    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
   inspiration: [
     'flat-backed millipedes: broad keels (side plates) on every ring, two pairs of legs per ring, pale warning spots on a dark back',
     'bioluminescent desert millipedes that glow along their keels at night',
@@ -37,10 +37,10 @@ export const brief: FamilyBrief = {
       name: 'Hoopcoil',
       stage: 1,
       cls: 's',
-      scale: 1,
+      scale: 0.9,
       types: ['bug'],
       change:
-        'base: a short flat-backed millipede of square keeled rings, each keel with a cream spot, lying low in a loose S with its head lifted',
+        'base: a short, plump juvenile of few rings in dusky taupe, square keels each with a cream spot, lying flat on the sand with its head down nosing the ground and its antennae angled forward and down',
       anatomy: ['legs', 'jaws'],
     },
     {

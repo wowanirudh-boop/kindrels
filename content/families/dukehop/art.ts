@@ -227,7 +227,7 @@ const dukejab = form({
   hook: 'a wide, low boxing crouch on long flat feet, ears laid back, a high guard of two fist-paws crackling blue-white',
   batch: 'p03',
   k: 0.9,
-  dx: 0,
+  dx: -10,
 });
 
 /* ---------------------------------------------------------------- stage 3: Dukevolt (l) */

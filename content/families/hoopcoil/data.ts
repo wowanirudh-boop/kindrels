@@ -747,7 +747,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hoopcoil:
-    'A glossy black-brown flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot; it grows into a long, heavy marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
+    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
   hoopmarch:
     'Stretches into a long, heavy armoured marcher with broad flat keels on every ring, the front third raised high. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
   hoopflare:

@@ -70,22 +70,21 @@ function head(nb: XY, x: number, y: number, s: number, open = 0): Prim[] {
 }
 
 /**
- * The casque: a tall hollow cowl like an oast-house roof cowl, rising from the crown and hooding
- * back to an open vent that glows. `l` is its height; `fork` splits it into two prongs.
+ * The casque: a tall hollow cowl like an oast-house roof cowl, a cone rising from the crown whose
+ * top bends back into a hood with a round vent glowing inside; `l` is its height. `fork` makes the
+ * storm form's casque: a jagged front edge and a split top.
  */
 function casque(x: number, y: number, s: number, l: number, fork = false): Prim[] {
-  const f: XY = [x + 12 * s, y - 14 * s];
-  const b: XY = [x - 18 * s, y - 16 * s];
-  const top: XY = [x - 2 * s, y - 16 * s - l];
-  const lip: XY = [top[0] - l * 0.5, top[1] + l * 0.26];
-  const shape = fork
-    ? `M${P(f)}L${P([top[0] + l * 0.3, top[1] - l * 0.1])}L${P([top[0] + l * 0.08, top[1] + l * 0.28])}L${P([top[0] - l * 0.06, top[1] - l * 0.22])}L${P(lip)}L${P([b[0] - 4, b[1] - l * 0.38])}L${P(b)}Z`
-    : `M${P(f)}C${P([f[0] + 2, f[1] - l * 0.7])} ${P([top[0] + l * 0.2, top[1]])} ${P(top)}Q${P([top[0] - l * 0.4, top[1] - l * 0.04])} ${P(lip)}L${P([lip[0] + l * 0.06, lip[1] + l * 0.28])}Q${P([b[0] - 2, b[1] - l * 0.2])} ${P(b)}Z`;
-  const vent: XY = [lip[0] + l * 0.06, lip[1] + l * 0.13];
+  const u = l / 60;
+  const at = (a: number, b: number): string => P([x + a * u - 2 * s, y - 12 * s - b * u]);
+  const body = fork
+    ? `M${at(12, -4)}L${at(16, 18)}L${at(8, 24)}L${at(16, 40)}L${at(6, 46)}L${at(16, 70)}L${at(-2, 56)}L${at(-10, 72)}L${at(-22, 58)}L${at(-36, 48)}L${at(-32, 30)}L${at(-14, 32)}L${at(-22, -4)}Z`
+    : `M${at(12, -4)}Q${at(16, 30)} ${at(10, 46)}Q${at(6, 62)} ${at(-12, 62)}Q${at(-32, 60)} ${at(-38, 46)}L${at(-30, 30)}Q${at(-18, 32)} ${at(-12, 34)}Q${at(-14, 12)} ${at(-22, -4)}Z`;
+  const [vx, vy] = [x + -31 * u - 2 * s, y - 12 * s - 40 * u];
   return [
-    pa('second', shape),
-    sub(el('accent', r1(vent[0]), r1(vent[1]), r1(Math.max(6, l * 0.12)), r1(Math.max(7, l * 0.2)), 10), 0.4),
-    lw(`M${P([f[0] - 6, f[1] - 6])}Q${P([f[0] - 4, f[1] - l * 0.6])} ${P([top[0] - 2, top[1] + 10])}`, 0.6),
+    pa('second', body),
+    sub(el('accent', r1(vx), r1(vy), r1(Math.max(5.5, 6 * u)), r1(Math.max(6.5, 10 * u)), 18), 0.4),
+    lw(`M${at(4, 2)}Q${at(8, 30)} ${at(2, 48)}`, 0.6),
   ];
 }
 
@@ -121,8 +120,8 @@ const shell = (x: number, s: number): Prim[] => [
 /** Coal-eggs of the nest: glowing ovals with a hot core, each tilted a little. */
 const eggs = (xs: number[], y: number): Prim[] =>
   xs.flatMap((x, i) => [
-    sub(el('accent', x, y, 15, 12, i % 2 ? 10 : -10), 0.45),
-    mk(el('extra', x + 2, y + 2, 7, 5)),
+    sub(el('accent', x, y, 16, 13, i % 2 ? 10 : -10), 0.45),
+    mk(el('extra', x + 2, y + 2, 9, 6.5)),
   ]);
 
 /* Oastchick: a scaly hatchling crouched beside its half eggshell, a small casque bump on its crown. */
@@ -171,6 +170,7 @@ const oastchick = form({
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a small terracotta cowl bump on a scaly hatchling crouched by its half eggshell',
+  dx: 4,
 });
 
 /* Oastrunner: a long, level sprinter, neck stretched forward, stiff tail straight out behind. */
@@ -183,7 +183,7 @@ const oastrunner = form({
   palette: fire,
   surface: 'matte',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-40, -66], [-64, -32], 21, 34)),
+    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-36, -64], [-54, -30], 21, 34)),
     pc(
       'tail',
       'tail1',
@@ -193,8 +193,8 @@ const oastrunner = form({
         tube([
           [-46, -108, 20],
           [-88, -112, 14],
-          [-118, -114, 9],
-          [-134, -114, 6.5],
+          [-112, -114, 10],
+          [-126, -114, 7],
         ]),
       ),
     ),
@@ -203,7 +203,7 @@ const oastrunner = form({
       'body',
       3,
       { belly: { fill: 'second', depth: 0.34 } },
-      el('base', -8, -106, 56, 32, 4),
+      el('base', -8, -106, 58, 34, 4),
     ),
     pc('arm', 'armN', 4, ...arm([30, -100], [42, -80], [58, -78], 8, 0.8)),
     pc('legs', 'legBN', 5, ...leg([6, -98], [40, -78], [28, -24], 21, 36)),
@@ -217,7 +217,7 @@ const oastrunner = form({
   center: [-6, -108],
   motion: motion('breathe', 'lunge', 0.5, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a hollow terracotta cowl casque puffing smoke over a level, neck-forward sprinter',
+  hook: 'a hollow terracotta cowl casque puffing embers over a level, neck-forward sprinter',
   k: 0.88,
   dx: 0,
 });
@@ -232,7 +232,7 @@ const oastcrown = form({
   palette: fire,
   surface: 'matte',
   pieces: [
-    pc('nest', 'root', 0, ...eggs([-44, -10, 24], -18)),
+    pc('nest', 'root', 0, ...eggs([-74, -40, 12, 50], -16)),
     pc('legsF', 'legBF', 1, ...leg([-18, -96], [-48, -62], [-62, -24], 22, 40)),
     pc('armF', 'armF', 2, ...arm([-6, -160], [-40, -172], [-70, -166], 8)),
     pc(
@@ -257,7 +257,7 @@ const oastcrown = form({
       el('base', 0, -132, 40, 56, 18),
     ),
     pc('legs', 'legBN', 5, ...leg([4, -94], [36, -60], [44, -24], 24, 42)),
-    pc('eggs', 'root', 6, ...eggs([-26, 8], -12)),
+    pc('eggs', 'root', 6, ...eggs([-20, 22], -13)),
     pc('arm', 'armN', 7, ...arm([22, -158], [56, -170], [86, -160], 9)),
     px('embers', 'crest', 8, { surface: 'gel', role: 'feature' }, ...embers(-4, -238, 3, 24)),
     px('casque', 'crest', 9, { surface: 'glossy', role: 'hook' }, ...casque(36, -196, 1.1, 64)),
@@ -270,7 +270,7 @@ const oastcrown = form({
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a tall hollow cowl casque venting smoke and embers over a ring of glowing coal-eggs',
-  k: 0.86,
+  k: 0.84,
 });
 
 /* Oastvolt: crouched to spring, tail stiff and raised, the casque forked and crackling. */
@@ -284,10 +284,10 @@ const voltPieces: ArtPiece[] = [
     pa(
       'base',
       tube([
-        [-46, -110, 19],
-        [-80, -134, 13],
-        [-104, -156, 9],
-        [-118, -170, 6.5],
+        [-46, -108, 21],
+        [-84, -124, 15],
+        [-112, -142, 10],
+        [-128, -152, 7],
       ]),
     ),
   ),
@@ -329,6 +329,7 @@ const oastvolt = form({
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a forked hollow casque crackling with yellow-white sparks on a crouched slate dinosaur',
   k: 0.9,
+  dx: -6,
 });
 
 export default {
