@@ -2,8 +2,8 @@
  * What an agent may see (C13): its own side in full, the foe only as a human could. Built
  * for both sides before either command is collected, so collection order leaks nothing.
  *
- * A minimal builder for the singles core; the full view (scouting knowledge, determinize,
- * previews) belongs to the view track.
+ * A minimal builder for the core; the full view (scouting knowledge, determinize, previews)
+ * belongs to the view track. Sleep turns stay hidden: views show only the status.
  */
 import type {
   BattleData,
@@ -14,19 +14,12 @@ import type {
   StageStat,
 } from '../../../contracts/battle';
 import type { MoveId, TypeId } from '../../../contracts/ids';
+import type { VolatileStatusId } from '../../../contracts/statuses';
+import { conditionsView, currentTerrain, currentWeather } from '../field/state';
+import { WEATHER_TO_FIELD } from '../field/weather';
 import { expertiseAgainst } from './damage';
 import { moveStaminaCost } from './stamina';
-import { activeAt, type BattleState, foeOf, type KindrelState, maxHp, STAGE_STATS } from './state';
-
-/**
- * The own-side view. Its two extra fields (the roster index a switch names, and each
- * equipped move's current stamina cost) are now in the OwnKindrelView contract; this alias
- * stays until the battle effects track tidies it.
- */
-export interface CoreOwnKindrelView extends OwnKindrelView {
-  rosterIndex: number;
-  moveCosts: { moveId: MoveId; cost: number }[];
-}
+import { type BattleState, foeOf, isAble, type KindrelState, maxHp, STAGE_STATS } from './state';
 
 /** An integer per cent, 0 only when the value is 0. */
 function pct(value: number, max: number): number {
@@ -49,7 +42,7 @@ function publicView(ks: KindrelState, opposingTypes: readonly TypeId[]): PublicK
     hpPct: pct(ks.k.hp, maxHp(ks)),
     staminaPct: pct(ks.k.stamina, ks.k.staminaMax),
     status: ks.k.status,
-    volatiles: [],
+    volatiles: (Object.keys(ks.volatiles) as VolatileStatusId[]).sort(),
     stages: nonZeroStages(ks),
     expertiseBonus: expertiseAgainst(ks.k.expertise, opposingTypes),
     windup: false,
@@ -58,7 +51,7 @@ function publicView(ks: KindrelState, opposingTypes: readonly TypeId[]): PublicK
   };
 }
 
-function ownView(ks: KindrelState, opposingTypes: readonly TypeId[], data: BattleData): CoreOwnKindrelView {
+function ownView(ks: KindrelState, opposingTypes: readonly TypeId[], data: BattleData): OwnKindrelView {
   const moveCosts: { moveId: MoveId; cost: number }[] = [];
   for (const em of ks.k.moves) {
     const def = data.moves.get(em.moveId);
@@ -72,23 +65,26 @@ function ownView(ks: KindrelState, opposingTypes: readonly TypeId[], data: Battl
   };
 }
 
+/** The first able Kindrel on a side's field (the "active foe" expertise is shown against). */
+function firstActive(state: BattleState, side: SideId): KindrelState | null {
+  const s = state.sides[side];
+  for (const i of s.active) {
+    const ks = i === null ? undefined : s.roster[i];
+    if (ks && isAble(ks)) return ks;
+  }
+  return null;
+}
+
 export function buildSideView(
   state: BattleState,
   side: SideId,
   data: BattleData,
-  setup: {
-    kind: SideView['kind'];
-    format: SideView['format'];
-    weather: SideView['field']['weather'];
-    terrain: SideView['field']['terrain'];
-  },
+  setup: { kind: SideView['kind']; format: SideView['format'] },
 ): SideView {
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];
-  const foeActive = activeAt(state, foeOf(side), 0);
-  const ownActive = activeAt(state, side, 0);
-  const foeTypes = foeActive?.k.types ?? [];
-  const ownTypes = ownActive?.k.types ?? [];
+  const foeTypes = firstActive(state, foeOf(side))?.k.types ?? [];
+  const ownTypes = firstActive(state, side)?.k.types ?? [];
   return {
     side,
     kind: setup.kind,
@@ -116,10 +112,10 @@ export function buildSideView(
       cp: foe.cp,
     },
     field: {
-      weather: setup.weather,
-      terrain: setup.terrain,
+      weather: WEATHER_TO_FIELD[currentWeather(state.field)],
+      terrain: currentTerrain(state.field),
       turn: state.turn,
-      sideConditions: [{}, {}],
+      sideConditions: [conditionsView(state.field, 0), conditionsView(state.field, 1)],
     },
   };
 }

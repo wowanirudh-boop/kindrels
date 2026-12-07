@@ -99,9 +99,9 @@ describe('setup and command checks', () => {
     const s = setup([kindrel('a')], [kindrel('b')]);
     const data = DATA;
     const opts = { createRng: createTestRng };
-    expect(() => simulateBattle({ ...s, format: 'doubles' }, [rester('a'), rester()], data, opts)).toThrow(
-      BattleSetupError,
-    );
+    // Doubles is supported since T7; triples never is (§17).
+    const triples = { ...s, format: 'triples' as unknown as 'doubles' };
+    expect(() => simulateBattle(triples, [rester('a'), rester()], data, opts)).toThrow(BattleSetupError);
     const caller = {
       ...rester('a'),
       chooseTurn: () => ({

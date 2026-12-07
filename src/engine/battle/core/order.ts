@@ -25,11 +25,18 @@ export function bracketOf(action: BattleAction): number {
   }
 }
 
-/** Speed × stage × paralysis × exhausted (weather, terrain, side conditions and talents: T7). */
-export function effectiveSpeed(ks: KindrelState): number {
+/** What effective Speed reads from a Kindrel's state. */
+export type SpeedInput = Pick<KindrelState, 'k' | 'stages' | 'exhausted'>;
+
+/**
+ * Speed × stage × paralysis × exhausted × `fieldMul` (weather, terrain, Following Wind and
+ * talents, from the effect runtime's `speedMul`).
+ */
+export function effectiveSpeed(ks: SpeedInput, fieldMul = 1): number {
   let s = ks.k.stats.spe * stageMul(ks.stages.spe);
   if (ks.k.status === 'paralysis') s *= PARALYSIS_SPEED_MUL;
   if (ks.exhausted) s *= EXHAUSTED_SPEED_MUL;
+  if (fieldMul !== 1) s *= fieldMul;
   return s;
 }
 
