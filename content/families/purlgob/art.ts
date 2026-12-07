@@ -72,11 +72,27 @@ function fan(fill: 'accent' | 'base', root: XY, a0: number, a1: number, len: num
   return out;
 }
 
-/** The sucker disc of fused belly fins: a cream cup with a rim and a central seam. */
-const disc = (x: number, w: number, h: number) => [
-  el('second', x, -h, w, h),
-  sub(el('accent', x + 2, -h - 1, w * 0.62, Math.max(5, h * 0.5)), 0.45),
-];
+/**
+ * The sucker disc: the fused pelvic fins grown from the belly into a shallow cup that presses on
+ * the stone. Its root hides behind the belly; the rim is scalloped by the fin rays, with ray seams.
+ */
+const disc = (x: number, w: number, top: number) => {
+  let rim = '';
+  for (let i = 0; i < 4; i++) {
+    const a = x - w * 0.78 + (w * 1.56 * (i + 1)) / 4;
+    const m = x - w * 0.78 + (w * 1.56 * (i + 0.5)) / 4;
+    rim += `Q${r(m)} -5 ${r(a)} 0`;
+  }
+  return [
+    pa(
+      'accent',
+      `M${r(x - w * 0.55)} ${top}Q${r(x - w * 1.02)} ${r(top * 0.35)} ${r(x - w * 0.78)} 0${rim}Q${r(x + w * 1.02)} ${r(top * 0.35)} ${r(x + w * 0.55)} ${top}Z`,
+    ),
+    lw(`M${r(x - w * 0.3)} ${top + 4}L${r(x - w * 0.5)} -4`, 0.6),
+    lw(`M${x} ${top + 4}L${x} -4`, 0.6),
+    lw(`M${r(x + w * 0.3)} ${top + 4}L${r(x + w * 0.5)} -4`, 0.6),
+  ];
+};
 
 const purlgob = form({
   id: 'purlgob',
@@ -88,7 +104,7 @@ const purlgob = form({
   surface: 'glossy',
   pieces: [
     pc('fluke', 'tail2', 1, ...fan('base', [-88, -54], 145, 215, 38, 4)),
-    pc('dorsal2', 'tail1', 2, pa('accent', 'M-86 -64Q-80 -92 -48 -98L-36 -88Z'), lw('M-76 -70L-64 -90', 0.6)),
+    pc('dorsal2', 'tail1', 2, pa('base', 'M-86 -64Q-80 -92 -48 -98L-36 -88Z'), lw('M-76 -70L-64 -90', 0.6)),
     px(
       'sail',
       'crest',
@@ -100,7 +116,7 @@ const purlgob = form({
       lw('M-2 -100L4 -136', 0.6),
       mk(ci('extra', -20, -128, 9)),
     ),
-    pc('disc', 'legFN', 3, ...disc(24, 34, 9)),
+    pc('disc', 'legFN', 3, ...disc(26, 30, -28)),
     px(
       'body',
       'body',
@@ -122,8 +138,10 @@ const purlgob = form({
       ci('base', 34, -100, 16),
       ci('base', 58, -102, 16),
       lw('M18 -96Q4 -66 20 -34', 0.8),
-      sub(el('second', 86, -44, 13, 7, -12), 0.45),
-      lw('M94 -50Q84 -44 72 -48', 0.8),
+      sub(ca('second', 92, -54, 66, -42, 7, 5.5), 0.45),
+      lw('M96 -55Q82 -46 62 -44', 0.9),
+      lw('M-82 -56Q-40 -74 12 -70', 0.6),
+      lw('M10 -88Q2 -66 12 -42', 0.6),
     ),
     pc('fin', 'wingN', 5, ...fan('accent', [14, -54], 105, 165, 42, 4)),
   ],
@@ -141,7 +159,7 @@ const purlgob = form({
   center: [-10, -60],
   motion: motion('swim', 'lunge', 0.4, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a rounded rayed sail fin with a coral eyespot on a stout goby sitting on its sucker disc',
+  hook: 'a rounded rayed sail fin with a coral eyespot on a stout goby gripping the stone with its sucker disc',
 });
 
 /** Frilled gill fan: a ruffle of short rayed lobes behind the cheek. */
@@ -174,7 +192,7 @@ const purlgill = form({
         'dorsal2',
         'tail1',
         2,
-        pa('accent', 'M-92 -54Q-88 -84 -56 -94L-44 -84Z'),
+        pa('base', 'M-92 -54Q-88 -84 -56 -94L-44 -84Z'),
         lw('M-82 -60L-72 -84', 0.6),
       ),
       px(
@@ -192,7 +210,7 @@ const purlgill = form({
         lw('M6 -100L10 -166', 0.6),
         mk(ci('extra', -16, -140, 10)),
       ),
-      pc('disc', 'legFN', 3, ...disc(26, 38, 10)),
+      pc('disc', 'legFN', 3, ...disc(28, 34, -28)),
       px(
         'body',
         'body',
@@ -214,8 +232,9 @@ const purlgill = form({
         ci('base', 34, -104, 17),
         ci('base', 60, -106, 17),
         lw('M22 -98Q8 -66 24 -32', 0.8),
-        sub(el('second', 92, -44, 14, 7.5, -12), 0.45),
-        lw('M100 -50Q90 -44 76 -48', 0.8),
+        sub(ca('second', 98, -54, 70, -42, 7.5, 6), 0.45),
+        lw('M102 -55Q88 -46 66 -44', 0.9),
+        lw('M-90 -48Q-44 -70 12 -70', 0.6),
       ),
       px('gill', 'earN', 6, { role: 'feature' }, ...gillFrill(12, -86, 44)),
       pc('fin', 'wingN', 7, ...fan('accent', [16, -50], 100, 160, 46, 5)),
@@ -240,10 +259,10 @@ const purlgill = form({
   hook: 'a tall spined sail with a coral eyespot on a goby climbing head-up, with frilled gill fans',
 });
 
-/** A fleshy lobed fin: a thick fleshy stalk ending in a rayed fringe that grips the stone. */
-const lobe = (sx: number, sy: number, ex: number, ey: number, t: number) => [
-  ca('base', sx, sy, ex, ey, t, t * 0.85),
-  ...fan('accent', [ex, ey], 20, 160, -ey - 2, 4).map((p) => sub(p, 0.45)),
+/** A pectoral fin used as a prop: a short fleshy base and a wide rayed fan planted on the stone. */
+const prop = (x: number, y: number, len: number) => [
+  ...fan('accent', [x, y], 50, 118, len, 4),
+  sub(el('base', x, y + 4, 14, 11, 60), 0.5),
 ];
 
 const T3 = -18;
@@ -262,7 +281,7 @@ const purlspout = form({
         'fluke',
         'tail2',
         1,
-        pa('accent', 'M-84 -74Q-112 -58 -132 -30Q-104 -20 -80 -18Z'),
+        pa('base', 'M-84 -74Q-112 -58 -132 -30Q-104 -20 -80 -18Z'),
         lw('M-96 -40L-124 -32', 0.6),
         lw('M-92 -58L-118 -40', 0.6),
       ),
@@ -311,8 +330,9 @@ const purlspout = form({
         ci('base', 44, -110, 16),
         ci('base', 68, -112, 16),
         lw('M34 -104Q20 -70 36 -30', 0.8),
-        sub(el('second', 100, -46, 15, 8, -12), 0.45),
-        lw('M108 -52Q98 -46 84 -50', 0.8),
+        sub(ca('second', 106, -56, 76, -42, 8, 6.5), 0.45),
+        lw('M110 -57Q96 -47 72 -44', 0.9),
+        lw('M-104 -38Q-50 -66 16 -74', 0.6),
       ),
       px('gill', 'earN', 6, { role: 'feature' }, ...gillFrill(22, -92, 48)),
     ],
@@ -320,9 +340,9 @@ const purlspout = form({
     P3[0],
     P3[1],
   ).concat([
-    pc('lobeF', 'legFF', 0, ...lobe(2, -70, 10, -30, 11)),
-    pc('disc', 'legFN', 0, ...disc(-36, 40, 10)),
-    px('lobe', 'wingN', 7, { role: 'feature' }, ...lobe(28, -68, 44, -30, 13)),
+    pc('lobeF', 'legFF', 0, ...prop(6, -62, 64)),
+    pc('disc', 'legFN', 0, ...disc(-34, 34, -34)),
+    px('lobe', 'wingN', 7, { role: 'feature' }, ...prop(30, -66, 68)),
   ]),
   eyes: {
     style: 'round',
@@ -337,7 +357,7 @@ const purlspout = form({
   dx: 14,
   motion: motion('breathe', 'slam', 0.32, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a tall rayed sail along the whole back of a heavy goby braced on fleshy lobed fins and its disc',
+  hook: 'a tall rayed sail along the whole back of a heavy goby braced on fan-tipped pectoral fins and its sucker disc',
 });
 
 export default {

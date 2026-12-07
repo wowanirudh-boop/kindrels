@@ -48,7 +48,7 @@ function rib(pts: XY[], w: number) {
     const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
     const [bx, by] = pts[Math.min(n - 1, i + 1)] as XY;
     const l = Math.hypot(bx - ax, by - ay) || 1;
-    const h = (w * (1 - (0.3 * i) / (n - 1))) / 2;
+    const h = (w * (1 - (0.15 * i) / (n - 1))) / 2;
     left.push(Math.round(x - ((by - ay) / l) * h), Math.round(y + ((bx - ax) / l) * h));
     right.push(Math.round(x + ((by - ay) / l) * h), Math.round(y - ((bx - ax) / l) * h));
   }

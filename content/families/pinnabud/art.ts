@@ -270,20 +270,43 @@ const pinnaglide = form({
   batch: 'P11',
 });
 
-/** Leaflets along a rachis from `a` to `b`: `n` veined leaf blades, each reaching `dx, dy` out. */
-function leaflets(a: XY, b: XY, n: number, dx: number, dy: number, w: number) {
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n;
-    const x = r1(a[0] + (b[0] - a[0]) * t);
-    const y = r1(a[1] + (b[1] - a[1]) * t);
-    const s = 0.8 + 0.2 * Math.sin(Math.PI * t);
-    const tx = r1(x + dx * s);
-    const ty = r1(y + dy * s);
-    out.push(sub(lf('accent', x, y, tx, ty, w, 0), 0.45));
-    out.push(lw(`M${x} ${y}L${r1(x + (tx - x) * 0.8)} ${r1(y + (ty - y) * 0.8)}`, 0.55));
-  }
-  return out;
+/**
+ * A compound-leaf membrane: the four-paw sail whose upper and lower edges are cut into leaflets,
+ * each a pointed lobe sweeping back with its own vein. Returns the sail and the leaflet veins.
+ */
+function pinnateSail(nf: XY, ff: XY, fh: XY, nh: XY, n: number, depth: number, sag: number) {
+  const P = (x: number, y: number) => `${r1(x)} ${r1(y)}`;
+  const veins: string[] = [];
+  // An edge from a to b, bowed towards the body by `sag` and cut into n lobes pointing `out`.
+  const edge = (a: XY, b: XY, out: 1 | -1) => {
+    let d = '';
+    const at = (t: number): XY => [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t + out * -sag * 4 * t * (1 - t),
+    ];
+    const back = b[0] < a[0] ? 1 : -1;
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n;
+      const t1 = (i + 1) / n;
+      const m = at((t0 + t1) / 2);
+      const e = at(t1);
+      const s = 0.75 + 0.25 * Math.sin(Math.PI * ((t0 + t1) / 2));
+      const tip: XY = [m[0] - depth * 0.55 * s * (back === 1 ? -1 : 1) * -1, m[1] + out * depth * s];
+      // The tip leans towards the tail (-x).
+      tip[0] = m[0] - depth * 0.55 * s;
+      const c1 = at(t0 + (t1 - t0) * 0.15);
+      d += `Q${P(c1[0], c1[1] + out * depth * 0.7)} ${P(tip[0], tip[1])}Q${P(e[0] + 2, e[1] + out * depth * 0.35)} ${P(e[0], e[1])}`;
+      veins.push(`M${P(m[0] + depth * 0.15, m[1] - out * depth * 0.25)}L${P(tip[0] + depth * 0.12, tip[1] - out * depth * 0.18)}`);
+    }
+    return d;
+  };
+  const c: XY = [(nf[0] + fh[0]) / 2, (nf[1] + fh[1]) / 2];
+  const bow = (a: XY, b: XY): string => {
+    const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    return P(m[0] + (c[0] - m[0]) * 0.25, m[1] + (c[1] - m[1]) * 0.25);
+  };
+  const d = `M${P(...nf)}Q${bow(nf, ff)} ${P(...ff)}${edge(ff, fh, -1)}Q${bow(fh, nh)} ${P(...nh)}${edge(nh, nf, 1)}Z`;
+  return [pa('accent', d), ...veins.map((v) => lw(v, 0.6))];
 }
 
 const pinnasail = form({
@@ -299,9 +322,7 @@ const pinnasail = form({
       'wingN',
       1,
       { surface: 'matte', role: 'feature' },
-      sail([112, -92], [88, -210], [-106, -214], [-118, -80], 0.5),
-      ...leaflets([84, -214], [-100, -218], 5, -14, -42, 28),
-      ...leaflets([108, -88], [-112, -78], 5, -14, 44, 28),
+      ...pinnateSail([112, -92], [88, -210], [-106, -214], [-118, -80], 4, 40, 14),
     ),
     pc(
       'legsF',
