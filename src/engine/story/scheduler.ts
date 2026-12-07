@@ -14,32 +14,24 @@
  */
 import type { FlagId, RivalId } from '../../contracts/ids';
 import type { Rng } from '../../contracts/rng';
-import type { ChapterDef, GlobalChapter, RivalSlot } from '../../contracts/story';
+import type {
+  BeatNo,
+  ChapterDef,
+  GlobalChapter,
+  PinnedBeat,
+  RivalSchedule,
+  RivalSlot,
+  ScheduleConstraint,
+  ScheduledBeat,
+} from '../../contracts/story';
 import type { FlagState } from '../../contracts/world';
-import { BEATS, BEATS_PER_RIVAL, type BeatNo, type ScheduleConstraint } from './types';
+import { BEATS, BEATS_PER_RIVAL } from './types';
 
 /** The label of the stream the scheduler forks from the caller's generator. */
 export const SCHEDULER_STREAM = 'story:rivals';
 
-export interface ScheduledBeat {
-  rivalId: RivalId;
-  beat: BeatNo;
-  /** 1-based expedition index among the standard regions. */
-  index: number;
-  slot: RivalSlot;
-}
-
-export interface RivalSchedule {
-  indexCount: number;
-  /** Sorted by index, then slot order, then roster order. */
-  beats: readonly ScheduledBeat[];
-}
-
-export interface PinnedBeat {
-  rivalId: RivalId;
-  beat: BeatNo;
-  index: number;
-}
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export type { PinnedBeat, RivalSchedule, ScheduledBeat } from '../../contracts/story';
 
 export interface ScheduleInput {
   rivals: readonly RivalId[];

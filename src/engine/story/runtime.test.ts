@@ -12,6 +12,7 @@ import {
   type StoryEvent,
   type StoryHost,
   sceneSeenFlag,
+  scheduleFits,
 } from './runtime';
 import { rivalBeatFlag } from './scheduler';
 
@@ -145,6 +146,23 @@ describe('story runtime', () => {
     const run = playthrough(engine, [...data.standardRegions]);
     const rebuilt = StoryEngine.create(data, testRng(12345), run.context.flags);
     expect(rebuilt.schedule).toEqual(engine.schedule);
+  });
+
+  it('keeps the schedule in the story slice and reuses it on a rebuild', () => {
+    const story = newStoryState();
+    const first = StoryEngine.create(data, testRng(4), {}, story);
+    expect(story.rivalSchedule).toEqual(first.schedule);
+    const saved = JSON.parse(JSON.stringify(story));
+    // A different stream would schedule differently; the stored schedule wins.
+    const again = StoryEngine.create(data, testRng(999), {}, saved);
+    expect(again.schedule).toEqual(first.schedule);
+    expect(scheduleFits(first.schedule, data)).toBe(true);
+    expect(scheduleFits({ ...first.schedule, indexCount: 99 }, data)).toBe(false);
+    // An older story slice without a schedule gets one.
+    const old = newStoryState();
+    expect(old.rivalSchedule).toBeUndefined();
+    StoryEngine.create(data, testRng(4), {}, old);
+    expect(old.rivalSchedule).toEqual(first.schedule);
   });
 
   it('reports a stuck region with its objective', () => {

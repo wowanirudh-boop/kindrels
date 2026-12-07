@@ -24,7 +24,8 @@ export interface StoryIssue {
     | 'scene-namespace'
     | 'rival-slots'
     | 'region-gate'
-    | 'constraint';
+    | 'constraint'
+    | 'roaming-scene';
   where: string;
   message: string;
 }
@@ -175,9 +176,16 @@ export function lintStory(data: StoryData): StoryIssue[] {
         });
 
     const isBeat = beatScenes.has(s.id);
-    const region = s.regionId === 'hub' ? null : s.regionId;
+    const roaming = s.regionId === 'roaming';
+    const region = s.regionId === 'hub' || s.regionId === 'roaming' ? null : s.regionId;
     const standard = region !== null && std.includes(region);
-    if (isBeat) {
+    if (roaming && !isBeat)
+      issues.push({
+        rule: 'roaming-scene',
+        where,
+        message: "only rival beat scenes may be 'roaming'; nothing else would ever play it",
+      });
+    if (isBeat || roaming) {
       checkIsolation(reads, 'roaming', where, 'reads');
       checkIsolation(scriptSets, 'roaming', where, 'sets');
     } else if (standard) {

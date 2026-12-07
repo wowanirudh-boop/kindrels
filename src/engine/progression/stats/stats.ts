@@ -10,11 +10,12 @@
  * same raw stats. Expertise, talents and battle stages apply on top, elsewhere.
  */
 import { type BaseStats, STAT_KEYS, type StatKey } from '../../../contracts/form';
+import { LEVEL_CAP } from '../../../contracts/kindrel';
 
 /** The curve constant K in E(L) = K·L / (K + L); the one knob the pacing simulator tunes. */
 export const EFFECTIVE_LEVEL_K = 400;
-/** The level cap (design document §9 v0.11). */
-export const LEVEL_CAP = 1000;
+/** The level cap: the contract's (src/contracts/kindrel.ts); re-exported for existing callers. */
+export { LEVEL_CAP } from '../../../contracts/kindrel';
 /** Added to every non-HP stat. */
 export const STAT_FLOOR = 5;
 /** Added to HP. */
