@@ -1,0 +1,140 @@
+/**
+ * The story runtime in the playable game (track I7): what `src/game/slice/play.ts` calls, kept
+ * here so its own edits stay a few lines. It gives the world every region's story triggers,
+ * registers the story commands (rival slots, chapters, the endgame's openers), plays due hub
+ * chapters and the epilogue on hub entry, and applies the story test hooks.
+ *
+ * Test hooks (`__TEST_HOOKS__` builds only, read from the page's query string):
+ * - `&chapter=<n>`: a generated save at the count where chapter n plays; chapters 1–5 and 9
+ *   play on the first hub entry, an advanced chapter (6–8) on entering its region;
+ * - `&storyRegion=<id>`: start an expedition in that region at the area of its first scene,
+ *   which plays at once (one story scene in any region);
+ * - `&endgame=1`: a save after the epilogue, with the endgame hub open.
+ */
+import { ADVANCED_REGION_IDS, type RegionId } from '../../contracts/ids';
+import type { EventCmd } from '../../contracts/story';
+import type { CommandHandler, ScriptEngine, TriggerDef } from '../../engine/script';
+import { startExpedition } from '../../engine/world/travel';
+import type { SliceGame } from '../slice/game';
+import { registerSliceStory } from '../slice/story';
+import { regionStory } from './data';
+import { advanceStory, advanceToEndgame, countForChapter } from './lateSave';
+import { OPEN_ENDGAME_COMMAND, OPEN_WORLD_ARENA_COMMAND } from './placeholder';
+import { CHAPTER_SEEN_COMMAND, GameStory, HUB_STORY_SOURCE } from './runtime';
+import { gameStoryTriggers, regionStoryTriggers } from './triggers';
+
+/** What the endgame provides to the story (both resolve when the player closes the screen). */
+export interface StoryEndgamePort {
+  /** Opens the global championship (chapter 9). */
+  worldArena(): Promise<void>;
+  /** Opens the endgame hub (after the epilogue). */
+  hub(): Promise<void>;
+}
+
+export interface StoryPlayOptions {
+  endgame?: StoryEndgamePort;
+}
+
+/** The area a region's first scene plays in, with its trigger, or null. */
+export function regionStartArea(regionId: RegionId | string): string | null {
+  const first = regionStory(regionId)?.scenes[0];
+  if (!first) return null;
+  const t = regionStoryTriggers(regionId).find((x) => x.id === `story-${first.id}`);
+  return t && 'areaId' in t ? t.areaId : null;
+}
+
+/** The test hooks this page asks for (test builds only). */
+export interface StoryTestHooks {
+  chapter: number | null;
+  storyRegion: RegionId | null;
+  endgame: boolean;
+}
+
+export function readStoryTestHooks(search: string): StoryTestHooks {
+  const p = new URLSearchParams(search);
+  const n = p.has('chapter') ? Number(p.get('chapter')) : Number.NaN;
+  const region = p.get('storyRegion');
+  return {
+    chapter: Number.isInteger(n) && n >= 0 && n <= 9 ? n : null,
+    storyRegion: region && regionStory(region) ? (region as RegionId) : null,
+    endgame: p.get('endgame') === '1',
+  };
+}
+
+/**
+ * Applies the test hooks to a new game's save; returns the area to start in when a hook moves
+ * the player (its first scene should play at once), else null.
+ */
+export function applyStoryTestHooks(g: SliceGame, h: StoryTestHooks): { areaId: string } | null {
+  if (h.endgame) {
+    advanceToEndgame(g);
+    return null;
+  }
+  const advanced = h.chapter !== null && h.chapter >= 6 && h.chapter <= 8;
+  if (h.chapter !== null) advanceStory(g, { count: countForChapter(h.chapter), finalHub: false });
+  else if (h.storyRegion) advanceStory(g, { count: 0 });
+  const region =
+    h.storyRegion ?? (advanced ? (ADVANCED_REGION_IDS[(h.chapter as number) - 6] as RegionId) : null);
+  if (!region) return null;
+  const areaId = regionStartArea(region);
+  if (!areaId) return null;
+  g.world.set(startExpedition(g.world.get(), region));
+  return { areaId };
+}
+
+/** The story in one running world. */
+export class StoryPlay {
+  readonly story: GameStory;
+  private scripts: ScriptEngine | null = null;
+  private hubRunning = false;
+
+  constructor(
+    readonly g: SliceGame,
+    private readonly o: StoryPlayOptions = {},
+  ) {
+    this.story = new GameStory(g);
+  }
+
+  /** Every region's story triggers (in place of the slice's Tidewater-only list). */
+  triggers(): TriggerDef[] {
+    return gameStoryTriggers();
+  }
+
+  /** Registers the story commands, the slice's included, on the world's interpreter. */
+  register(scripts: ScriptEngine): void {
+    this.scripts = scripts;
+    const rivalSlot: CommandHandler = (c, api) => this.story.rivalSlot(c, api);
+    registerSliceStory(scripts, this.g, { rivalSlot });
+    scripts.registerCommand(CHAPTER_SEEN_COMMAND, (c) => this.story.chapterSeen(c));
+    scripts.registerCommand(OPEN_WORLD_ARENA_COMMAND, async () => {
+      await this.o.endgame?.worldArena();
+    });
+    scripts.registerCommand(OPEN_ENDGAME_COMMAND, async () => {
+      await this.o.endgame?.hub();
+    });
+    this.story.sync();
+  }
+
+  /** On every area change (and on start): sync, then the hub's due story if this is the hub. */
+  onArea(regionId: RegionId | 'hub' | string | undefined): void {
+    this.story.sync();
+    if (regionId === 'hub') this.playHub();
+  }
+
+  /** Plays the hub's due chapters and scenes, once at a time. */
+  playHub(again = true): Promise<void> {
+    const s = this.scripts;
+    if (!s || this.hubRunning) return Promise.resolve();
+    const script: EventCmd[] | null = this.story.hubScript();
+    if (!script) return Promise.resolve();
+    this.hubRunning = true;
+    const done = () => {
+      this.hubRunning = false;
+    };
+    return s.run(script, { region: 'hub', source: HUB_STORY_SOURCE }).then(async () => {
+      done();
+      // The World Arena may have finished the global championship: the epilogue follows at once.
+      if (again && this.story.hubScript()) await this.playHub(false);
+    }, done);
+  }
+}

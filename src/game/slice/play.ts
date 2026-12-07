@@ -17,6 +17,7 @@ import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
 import { BattleView } from '../battle/view';
+import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
@@ -25,14 +26,7 @@ import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import type { AfterBattle, SliceGame } from './game';
 import { createSliceHud, type SliceHud } from './menu';
-import {
-  CHAPTER_0_DONE,
-  CHAPTER_0_SOURCE,
-  chapter0Pending,
-  chapter0Script,
-  registerSliceStory,
-  sliceStoryTriggers,
-} from './story';
+import { CHAPTER_0_DONE, CHAPTER_0_SOURCE, chapter0Pending, chapter0Script } from './story';
 import { HEAL_COMMAND, healerFor, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
@@ -104,7 +98,18 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
+  // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
+  const storyStart = storyTestStart(g);
+  const storyPlay = new StoryPlay(g);
   const cache = new AreaCache(withSlicePlacements(contentAreaSources()));
+  if (storyStart) {
+    const spawn = cache.get(storyStart.areaId)?.spawn;
+    if (spawn)
+      g.world.set({
+        ...g.world.get(),
+        position: { areaId: storyStart.areaId as AreaId, ...spawn, facing: spawn.facing ?? 'down' },
+      });
+  }
   const pos = g.world.get().position;
   const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
   if (!cache.get(start.areaId)) Object.assign(start, { areaId: 'campus', x: 17, y: 16, facing: 'up' });
@@ -210,8 +215,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           ...HUB_TRIGGERS,
           ...TIDEWATER_TRIGGERS,
           ...SLICE_TRIGGERS,
-          // Tidewater's story scenes at their hooks (track T22); the arrival offers the partner (I5).
-          ...sliceStoryTriggers(),
+          // Every region's story scenes at their hooks (I7); an arrival offers the partner (I5).
+          ...storyPlay.triggers(),
         ],
         travelItems,
         hushCharmId: HUSH_CHARM,
@@ -220,13 +225,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         save,
       });
       // Clues and regard go to the story slice; rival slots stay inert (./story).
-      registerSliceStory(s.scripts, g);
+      storyPlay.register(s.scripts);
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         await host.wait(300);
       });
       systems = s;
       playChapter0(s, start.areaId);
+      storyPlay.onArea(cache.get(start.areaId)?.meta.regionId);
+      if (storyStart) s.scripts.enterArea(start.areaId);
       hud = createSliceHud({
         game: g,
         busy: () => s.busy() || inBattle,
@@ -240,6 +247,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onAreaChange: (e) => {
           s.onAreaChange(e);
           playChapter0(s, e.to);
+          storyPlay.onArea(cache.get(e.to)?.meta.regionId);
           s.requestSave();
         },
         onBlocked: (e) => s.onBlocked(e),
@@ -286,4 +294,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   if (!game.scene.getScene(WORLD_SCENE_KEY)) game.scene.add(WORLD_SCENE_KEY, WorldScene, false);
   game.scene.start(WORLD_SCENE_KEY, data);
   return () => game.scene.stop(WORLD_SCENE_KEY);
+}
+
+/** The story test hooks (`&chapter=`, `&storyRegion=`, `&endgame=`; test builds only), once. */
+let storyHooksApplied = false;
+function storyTestStart(g: SliceGame): { areaId: string } | null {
+  if (!__TEST_HOOKS__ || typeof location === 'undefined' || storyHooksApplied) return null;
+  storyHooksApplied = true;
+  return applyStoryTestHooks(g, readStoryTestHooks(location.search));
 }
