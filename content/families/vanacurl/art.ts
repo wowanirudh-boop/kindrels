@@ -177,6 +177,7 @@ const vanacurl = form({
       ...coat([-12, -66, 64, 50], 165, 295, 8, 46, [60, 72, 80, 84, 78, 70, 60, 50], 20),
       el('base', -18, -82, 50, 34, -8),
     ),
+    px('rattle', 'body', 3.5, { surface: 'stone' }, ...rattle(-64, -52, 172, 30, 20)),
     px(
       'legs',
       'legFN',

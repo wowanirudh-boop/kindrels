@@ -338,11 +338,11 @@ const sluicegill = sturgeon(
     plates: false,
     ventral: false,
     tubeMouth: false,
-    barbel: 26,
+    barbel: 18,
     eye: 19,
     k: 0.96,
     dx: 24,
-    dy: -6,
+    dy: -14,
   },
   'long and lean, diving nose-down to the silt, with a second row of bronze rivet scutes along the flank',
 );
