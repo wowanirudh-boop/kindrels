@@ -43,8 +43,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple sludge blob; a pink-and-purple wheel centipede that rolls; a cobra with a hood.',
     'The segments are separate carved plates with legs under each, never a plain tube.',
   ],
-  nameNotes:
-    'Slot sw-leg-04. Gorge (canyon) + -pede (feet). Legendary: no shared family sound needed.',
+  nameNotes: 'Slot sw-leg-04. Gorge (canyon) + -pede (feet). Legendary: no shared family sound needed.',
   alternates: ['Gorgopede', 'Gravepede'],
   lore: 'Tomb doors in the canyons are said to be the old moults of Gorgipede, set up on end.',
 };

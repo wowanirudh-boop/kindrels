@@ -48,7 +48,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal', 'grass'],
-      change: 'alert, neck raised, one foreleg lifted; the fan grows to two tufts; adds short chestnut spike horns',
+      change:
+        'alert, neck raised, one foreleg lifted; the fan grows to two tufts; adds short chestnut spike horns',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {

@@ -1,7 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   earLeaf,
   el,
   form,
@@ -46,7 +45,13 @@ const body = (cx: number, cy: number, rx: number, ry: number, rot: number, dp = 
   );
 
 /** Head on a neck: a white muzzle with a chestnut eye-stripe and a dark nose. */
-function head(neck: [number, number, number, number], c: XY, r: number, rot: number, mz: [number, number, number]) {
+function head(
+  neck: [number, number, number, number],
+  c: XY,
+  r: number,
+  rot: number,
+  mz: [number, number, number],
+) {
   const [x, y] = c;
   return [
     ca('base', neck[0], neck[1], x - r * 0.4, y + r * 0.2, neck[2], neck[3]),
@@ -64,16 +69,42 @@ const gazkin = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([18, -104], [22, -62], [20, -18], 8, 7), ...leg([-50, -104], [-58, -62], [-50, -18], 10, 7)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([18, -104], [22, -62], [20, -18], 8, 7),
+      ...leg([-50, -104], [-58, -62], [-50, -18], 10, 7),
+    ),
     px('fan', 'crest', 2, { role: 'hook' }, ...grass([[[-32, -128], [-38, -176], 4, 42]])),
-    pc('tail', 'tail1', 2, lf('base', -60, -120, -78, -98, 14, -3), sub(lf('second', -70, -108, -80, -94, 11, -2), 0.45)),
-    body(-12, -112, 54, 30, -4, 0.22),
-    pc('legs', 'legFN', 4, ...leg([34, -100], [38, -60], [36, -18], 9, 7.5), ...leg([-34, -100], [-42, -60], [-34, -18], 11, 7.5)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      lf('base', -60, -120, -78, -98, 14, -3),
+      sub(lf('second', -70, -108, -80, -94, 11, -2), 0.45),
+    ),
+    body(-12, -112, 54, 30, -4, 0.14),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([34, -100], [38, -60], [36, -18], 9, 7.5),
+      ...leg([-34, -100], [-42, -60], [-34, -18], 11, 7.5),
+    ),
     px('earF', 'earF', 5, fur, ...earLeaf('base', 'extra', [44, -192], [2, -222], 22, -4)),
     px('head', 'head', 6, fur, ...head([24, -122, 15, 13], [58, -176], 30, 8, [84, -164, 18])),
     px('ear', 'earN', 7, fur, ...earLeaf('base', 'extra', [52, -196], [26, -240], 24, -6)),
   ],
-  eyes: { style: 'gentle', at: [[56, -182], [74, -184]], size: 24, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [56, -182],
+      [74, -184],
+    ],
+    size: 24,
+    iris: 'second',
+  },
   head: [58, -176],
   mouth: [96, -158],
   center: [-12, -112],
@@ -91,7 +122,13 @@ const gazfescue = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([30, -126], [34, -74], [30, -18], 9, 7.5), ...leg([-62, -126], [-74, -76], [-62, -18], 11, 8)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([30, -126], [34, -74], [30, -18], 9, 7.5),
+      ...leg([-62, -126], [-74, -76], [-62, -18], 11, 8),
+    ),
     px(
       'fan',
       'crest',
@@ -102,14 +139,42 @@ const gazfescue = form({
         [[-20, -158], [-24, -212], 5, 50],
       ]),
     ),
-    pc('tail', 'tail1', 2, lf('base', -74, -144, -94, -118, 14, -3), sub(lf('second', -86, -130, -96, -114, 11, -2), 0.45)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      lf('base', -74, -144, -94, -118, 14, -3),
+      sub(lf('second', -86, -130, -96, -114, 11, -2), 0.45),
+    ),
     body(-16, -136, 64, 32, -6),
-    pc('legs', 'legFN', 4, ...leg([46, -124], [70, -100], [64, -64], 9, 8, false), ...leg([-46, -124], [-56, -74], [-46, -18], 12, 8.5)),
-    px('horns', 'earF', 5, { surface: 'glossy', role: 'feature' }, ca('second', 70, -226, 62, -256, 7, 6), lw('M62 -236L72 -238', 0.7), lw('M60 -246L68 -248', 0.7)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([46, -124], [70, -100], [64, -64], 9, 8, false),
+      ...leg([-46, -124], [-56, -74], [-46, -18], 12, 8.5),
+    ),
+    px(
+      'horns',
+      'earF',
+      5,
+      { surface: 'glossy', role: 'feature' },
+      ca('second', 70, -226, 62, -256, 7, 6),
+      lw('M62 -236L72 -238', 0.7),
+      lw('M60 -246L68 -248', 0.7),
+    ),
     px('head', 'head', 6, fur, ...head([36, -150, 18, 12], [80, -210], 26, 16, [102, -196, 15])),
     px('ear', 'earN', 7, fur, ...earLeaf('base', 'extra', [72, -224], [40, -246], 20, -5)),
   ],
-  eyes: { style: 'gentle', at: [[78, -216], [94, -218]], size: 20, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [78, -216],
+      [94, -218],
+    ],
+    size: 20,
+    iris: 'second',
+  },
   head: [80, -210],
   mouth: [112, -190],
   center: [-16, -136],
@@ -144,7 +209,13 @@ const gazveld = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([30, -122], [66, -100], [68, -58], 10, 8.5, false), ...leg([-70, -122], [-80, -74], [-70, -18], 12, 9)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([30, -122], [66, -100], [68, -58], 10, 8.5, false),
+      ...leg([-70, -122], [-80, -74], [-70, -18], 12, 9),
+    ),
     px('hornF', 'earF', 1, { surface: 'glossy' }, ...lyre(86, -214, 0.8)),
     px(
       'mane',
@@ -158,14 +229,34 @@ const gazveld = form({
         [[46, -190], [34, -236], 4, 38],
       ]),
     ),
-    pc('tail', 'tail1', 2, lf('base', -82, -140, -104, -112, 15, -3), sub(lf('second', -96, -126, -106, -108, 12, -2), 0.45)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      lf('base', -82, -140, -104, -112, 15, -3),
+      sub(lf('second', -96, -126, -106, -108, 12, -2), 0.45),
+    ),
     body(-18, -134, 76, 37, -8),
-    pc('legs', 'legFN', 4, ...leg([50, -124], [58, -72], [54, -18], 11, 9), ...leg([-50, -122], [-62, -80], [-100, -44], 13, 9.5)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([50, -124], [58, -72], [54, -18], 11, 9),
+      ...leg([-50, -122], [-62, -80], [-100, -44], 13, 9.5),
+    ),
     px('head', 'head', 6, fur, ...head([44, -150, 22, 14], [92, -206], 26, 20, [114, -192, 15])),
     px('horns', 'earF', 7, { surface: 'glossy', role: 'feature' }, ...lyre(96, -222, 1)),
     px('ear', 'earN', 7, fur, ...earLeaf('base', 'extra', [84, -218], [52, -240], 22, -5)),
   ],
-  eyes: { style: 'gentle', at: [[90, -212], [106, -214]], size: 22, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [90, -212],
+      [106, -214],
+    ],
+    size: 22,
+    iris: 'second',
+  },
   head: [92, -206],
   mouth: [124, -186],
   center: [-18, -134],

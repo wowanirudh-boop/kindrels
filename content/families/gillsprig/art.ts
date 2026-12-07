@@ -8,35 +8,59 @@ type XY = [number, number];
 type P = [number, number, number][];
 const R = (v: number) => Math.round(v);
 
-/** A fern frond: a tapering blade with saw-toothed pinnae angled to the tip, and a midrib. */
-function frond(root: XY, ang: number, len: number, w: number, n: number) {
+/**
+ * A pinnate fern frond: a curved rachis sweeping back and up, rounded oblong leaflets alternating
+ * along both sides, and either a terminal leaflet or a fiddlehead curl at the tip.
+ */
+function frond(root: XY, ang: number, len: number, w: number, k: number, curl: boolean) {
   const a = (ang * Math.PI) / 180;
   const u: XY = [Math.cos(a), Math.sin(a)];
-  const at = (t: number, o: number) =>
-    `${R(root[0] + u[0] * len * t - u[1] * o)} ${R(root[1] + u[1] * len * t + u[0] * o)}`;
-  const hw = (t: number) => w * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 1.25))) * (1 - t * 0.6);
-  const side = (sg: 1 | -1) => {
-    const out: string[] = [];
-    for (let i = 0; i < n; i++) {
-      const t0 = 0.12 + (0.84 * i) / n;
-      const t1 = 0.12 + (0.84 * (i + 1)) / n;
-      out.push(
-        `Q${at(t0 + 0.2 / n, sg * hw(t0) * 1.05)} ${at(t1, sg * hw(t1))}`,
-        `L${at(t1, sg * hw(t1) * 0.35)}`,
-      );
-    }
-    return out;
+  const n: XY = [-u[1], u[0]];
+  const c: XY = [root[0] + u[0] * len * 0.55 + n[0] * len * 0.12, root[1] + u[1] * len * 0.55 + n[1] * len * 0.12];
+  const tip: XY = [root[0] + u[0] * len + n[0] * len * 0.06, root[1] + u[1] * len + n[1] * len * 0.06];
+  const B = (t: number): XY => [
+    (1 - t) ** 2 * root[0] + 2 * (1 - t) * t * c[0] + t * t * tip[0],
+    (1 - t) ** 2 * root[1] + 2 * (1 - t) * t * c[1] + t * t * tip[1],
+  ];
+  const at = (t: number, o: number, f = 0) => {
+    const p = B(t);
+    const q = B(Math.min(1, t + 0.01));
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const tx = (q[0] - p[0]) / l;
+    const ty = (q[1] - p[1]) / l;
+    return `${R(p[0] - ty * o + tx * f)} ${R(p[1] + tx * o + ty * f)}`;
   };
-  const left = side(1);
-  // Walk out along one side, round the tip, and back down the other.
-  const back: string[] = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const t0 = 0.12 + (0.84 * i) / n;
-    const t1 = 0.12 + (0.84 * (i + 1)) / n;
-    back.push(`L${at(t1, -hw(t1))}`, `Q${at(t0 + 0.2 / n, -hw(t0) * 1.05)} ${at(t0, -hw(t0) * 0.35)}`);
+  const end = curl ? 0.8 : 0.9;
+  const m = Math.max(3, Math.floor((len * k) / 13));
+  const dt = (end - 0.08) / m;
+  const hw = (t: number) => w * (1 - 0.5 * t);
+  const lobe = (t0: number, t1: number, sg: number, rev: boolean) => {
+    const o = sg * hw(t0);
+    const f = dt * len * 0.35;
+    return rev
+      ? `L${at(t1, sg * 4)}C${at(t1, o * 1.2, f)} ${at(t0, o * 1.2, f)} ${at(t0, sg * 4)}`
+      : `L${at(t0, sg * 4)}C${at(t0, o * 1.2, f)} ${at(t1, o * 1.2, f)} ${at(t1, sg * 4)}`;
+  };
+  let d = `M${at(0, 5)}`;
+  for (let i = 0; i < m; i++) d += lobe(0.08 + i * dt, 0.08 + (i + 1) * dt, 1, false);
+  const tw = hw(end) * 0.7;
+  d += `L${at(end, 5)}C${at(end, tw, dt * len)} ${at(1, tw * 0.6, 4)} ${at(1, 0, 4)}`;
+  d += `C${at(1, -tw * 0.6, 4)} ${at(end, -tw, dt * len)} ${at(end, -5)}`;
+  for (let i = m - 1; i >= 0; i--) {
+    const t0 = 0.08 + dt * 0.5 + i * dt;
+    d += lobe(t0, Math.min(end, t0 + dt), -1, true);
   }
-  const d = `M${at(0, 4)}L${at(0.12, 4)}${left.join('')}L${at(1, 0)}${back.join('')}L${at(0, -4)}Z`;
-  return [pa('second', d), lw(`M${at(0.05, 0)}L${at(0.92, 0)}`, 0.6)];
+  d += `L${at(0, -5)}Z`;
+  const out = [pa('second', d), lw(`M${at(0.02, 0)}Q${R(c[0])} ${R(c[1])} ${at(end, 0)}`, 0.8)];
+  if (curl) {
+    const r = Math.max(7 / k, w * 0.55);
+    const [x, y] = B(1);
+    out.push(
+      sub(el('second', R(x), R(y), R(r), R(r)), 0.5),
+      lw(`M${R(x + r * 0.55)} ${R(y)}Q${R(x)} ${R(y - r * 0.7)} ${R(x - r * 0.4)} ${R(y)}Q${R(x)} ${R(y + r * 0.35)} ${R(x + 1)} ${R(y)}`, 0.6),
+    );
+  }
+  return out;
 }
 
 /** A splayed salamander leg: haunch, shin, and three long toes fanned on the ground. */
@@ -48,7 +72,7 @@ const leg = (
   dir: 1 | -1 = 1,
   fy = ankle[1] > -24 ? -R(Math.max(12, t * 1.2) / 2) - 3 : ankle[1] + 4,
 ) => [
-  ...limb({ hip, knee, ankle, thigh: t, shin: R(Math.max(7, t * 0.8)), fill: 'base', foot: 'none' }),
+  ...limb({ hip, knee, ankle, thigh: R(Math.max(7, t * 0.62)), shin: R(Math.max(9, t * 0.7)), fill: 'base', foot: 'none' }),
   ...[-1, 0, 1].map((i) =>
     sub(
       lf(
@@ -97,9 +121,9 @@ function newt(c: Newt) {
       px(
         'gills',
         'crest',
-        1,
+        5,
         { surface: 'matte', role: 'hook' },
-        ...c.fronds.flatMap(([x, y, a, l, w]) => frond([x, y], a, l, w, R(l / 9))),
+        ...c.fronds.flatMap(([x, y, a, l, w], i) => frond([x, y], a, l, w, c.k, i === c.fronds.length - 1)),
       ),
       pc('legsF', 'legFF', 1, ...far.flatMap(([h, k, a, t]) => leg(h, k, a, t))),
       px(
@@ -121,7 +145,7 @@ function newt(c: Newt) {
       px(
         'head',
         'head',
-        5,
+        6,
         { surface: 'glossy', belly: { fill: 'extra', depth: 0.2 } },
         el('base', hx, hy, hrx, hry, hrot),
         ln(
@@ -133,7 +157,7 @@ function newt(c: Newt) {
         ),
       ),
     ],
-    eyes: { style: 'bead', at: c.eyes, size: c.eye },
+    eyes: { style: 'round', at: c.eyes, size: c.eye, iris: 'accent', lid: 0.25 },
     head: [hx, hy],
     mouth: [R(hx + hrx * 0.9), R(hy + hry * 0.3)],
     center: [c.body[3]?.[0] ?? 0, c.body[3]?.[1] ?? -40],
@@ -157,9 +181,9 @@ const gillsprig = newt({
   ],
   head: [72, -66, 40, 23, -6],
   fronds: [
-    [40, -58, -186, 56, 12],
-    [42, -72, -162, 62, 13],
-    [48, -84, -138, 54, 12],
+    [40, -50, -184, 56, 9],
+    [42, -68, -170, 64, 9],
+    [50, -84, -150, 54, 9],
   ],
   legs: [
     [[-48, -48], [-72, -38], [-70, -12], 10],
@@ -174,7 +198,7 @@ const gillsprig = newt({
     [74, -80],
     [94, -82],
   ],
-  eye: 20,
+  eye: 19.6,
   k: 0.92,
   hook: 'three fern-frond gills fanning from the back of a wide head',
 });
@@ -192,10 +216,10 @@ const gillfern = newt({
   ],
   head: [76, -96, 42, 24, -14],
   fronds: [
-    [44, -84, -190, 62, 15],
-    [44, -96, -170, 70, 16],
-    [48, -108, -150, 70, 16],
-    [56, -116, -128, 58, 15],
+    [44, -74, -186, 62, 10],
+    [44, -90, -174, 72, 11],
+    [48, -106, -160, 72, 11],
+    [58, -118, -142, 58, 10],
   ],
   legs: [
     [[-54, -62], [-82, -48], [-82, -14], 11],
@@ -210,7 +234,7 @@ const gillfern = newt({
     [78, -110],
     [98, -114],
   ],
-  eye: 23,
+  eye: 22.6,
   k: 0.8,
   hook: 'four longer fern-frond gills; strides with the head raised',
 });
@@ -228,11 +252,11 @@ const gillgrove = newt({
   ],
   head: [100, -94, 50, 29, -6],
   fronds: [
-    [58, -86, -192, 72, 17],
-    [58, -98, -176, 84, 18],
-    [60, -110, -158, 88, 18],
-    [66, -120, -140, 80, 18],
-    [76, -126, -122, 64, 17],
+    [60, -74, -188, 74, 11],
+    [58, -90, -178, 86, 12],
+    [60, -106, -166, 92, 12],
+    [66, -120, -152, 82, 12],
+    [78, -128, -136, 64, 11],
   ],
   legs: [
     [[-70, -60], [-100, -44], [-100, -14], 14],

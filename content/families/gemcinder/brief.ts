@@ -25,10 +25,10 @@ export const brief: FamilyBrief = {
   hook: 'elytra of dark meteorite-iron plates split by glowing ember seams',
   anchors: [
     'a long iron horn with a burning ember tip',
-    'dark iron jointed legs with gold tarsal hooks',
+    'ember jointed legs (iron on the far side) with gold tarsal hooks',
     'a broad ember pronotum with a gold ridge',
   ],
-  eyes: 'bead, two, gold irises on a small armoured head; gold mandibles',
+  eyes: 'bead, two, gold irises on a small ember head; gold mandibles',
   stages: [
     {
       formId: formId('gemcinder'),

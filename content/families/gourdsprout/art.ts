@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'gourdsprout';
 /** Teal water-trunk, frond green, aqua water, date amber. */

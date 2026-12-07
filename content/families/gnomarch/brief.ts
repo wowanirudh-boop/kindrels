@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'massive shoulder hump over a sloping back',
     'gold sun-clock hour lines fanning over the flank',
-    'bone-cream muzzle, belly and hooked claws',
+    'bone-cream muzzle, belly, sabre fangs and hooked claws',
   ],
   eyes: 'stern, two, small and deep-set with gold irises; a heavy brow; a long muzzle with a dark nose',
   stages: [

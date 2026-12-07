@@ -39,7 +39,28 @@ function zig(pts: XY[], w0: number, w1: number, fill: 'second' | 'base' = 'secon
 
 /** A four-point spark at a rod tip. */
 const spark = (x: number, y: number, s: number) =>
-  sub(po('extra', x, y - s, x + s * 0.3, y - s * 0.3, x + s, y, x + s * 0.3, y + s * 0.3, x, y + s, x - s * 0.3, y + s * 0.3, x - s, y, x - s * 0.3, y - s * 0.3), 0.4);
+  sub(
+    po(
+      'extra',
+      x,
+      y - s,
+      x + s * 0.3,
+      y - s * 0.3,
+      x + s,
+      y,
+      x + s * 0.3,
+      y + s * 0.3,
+      x,
+      y + s,
+      x - s * 0.3,
+      y + s * 0.3,
+      x - s,
+      y,
+      x - s * 0.3,
+      y - s * 0.3,
+    ),
+    0.4,
+  );
 
 /** A raptorial foreleg held forward: coxa, a spined femur, a rod tibia forking into two zigzag prongs. */
 function foreleg(o: XY, dx: number, dy: number, sp = true) {
@@ -69,8 +90,26 @@ const galvantis = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg('second', [[-36, -104], [-66, -68], [-86, -6]], 9, { hook: 'second' }),
-      ...jointLeg('second', [[-8, -108], [22, -74], [36, -6]], 9, { hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [-36, -104],
+          [-66, -68],
+          [-86, -6],
+        ],
+        9,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [-8, -108],
+          [22, -74],
+          [36, -6],
+        ],
+        9,
+        { hook: 'second' },
+      ),
     ),
     pc('armF', 'armF', 2, ...foreleg([10, -176], -18, -22, false)),
     px(
@@ -108,8 +147,26 @@ const galvantis = form({
       'legs',
       'legFN',
       5,
-      ...jointLeg('base', [[-26, -104], [-50, -62], [-70, -6]], 10, { hook: 'second', knees: true }),
-      ...jointLeg('base', [[4, -108], [40, -70], [62, -6]], 10, { hook: 'second', knees: true }),
+      ...jointLeg(
+        'base',
+        [
+          [-26, -104],
+          [-50, -62],
+          [-70, -6],
+        ],
+        10,
+        { hook: 'second', knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [4, -108],
+          [40, -70],
+          [62, -6],
+        ],
+        10,
+        { hook: 'second', knees: true },
+      ),
     ),
     px(
       'head',
@@ -119,7 +176,16 @@ const galvantis = form({
       ca('second', 44, -226, 66, -256, 7, 7),
       po('base', 14, -230, 94, -240, 60, -180),
       sub(po('second', 50, -202, 70, -202, 60, -180), 0.45),
-      ...claws('second', [[54, -186], [66, -186]], 12, 90, 0.3),
+      ...claws(
+        'second',
+        [
+          [54, -186],
+          [66, -186],
+        ],
+        12,
+        90,
+        0.3,
+      ),
     ),
     px('armN', 'armN', 7, { role: 'hook' }, ...foreleg([18, -170], 0, 0)),
   ],

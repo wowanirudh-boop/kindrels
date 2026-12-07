@@ -39,49 +39,52 @@ const leg = (hip: XY, heel: XY, ankle: XY, t: number) =>
     haunch: false,
   });
 
-/** The feather skirt over the hips. */
-const skirt = (x: number, y: number, w: number) =>
-  pc('skirt', 'body', 5, tuft('base', [x, y], [x - 8, y + w * 0.55], 4, w));
-
 /**
- * The mirage plume fan: long arching violet plumes rising from the rump, each with a pale-gold
- * shimmer streak along its middle and a wavy heat-haze seam.
+ * A wavy mirage plume: a tapering violet plume streaming from `root` towards angle `ang` (degrees)
+ * in S-curved heat-shimmer waves, crossed by pale-gold shimmer bands.
  */
-const plume = (root: XY, a0: number, a1: number, n: number, len: number, w: number) => {
-  const out = feathers('accent', root, a0, a1, n, len, w, { bend: 12, line: 0.5, shrink: 0.15 });
-  for (let i = 0; i < n; i++) {
-    const t = n === 1 ? 0 : i / (n - 1);
-    const a = ((a0 + (a1 - a0) * t) * Math.PI) / 180;
-    const l = len * (1 - 0.15 * t);
-    const x = (f: number) => Math.round(root[0] + Math.cos(a) * l * f);
-    const y = (f: number) => Math.round(root[1] + Math.sin(a) * l * f);
-    out.push(
-      sub(lf('extra', x(0.45), y(0.45), x(0.88), y(0.88), Math.max(12, Math.round(w * 0.42)), 6), 0.4),
-    );
+const plume = (root: XY, ang: number, len: number, w: number, amp = 10, waves = 1.5) => {
+  const a = (ang * Math.PI) / 180;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  const pts: [number, number, number][] = [];
+  const at = (t: number): XY => {
+    const o = Math.sin(t * waves * 2 * Math.PI) * amp * t;
+    return [Math.round(root[0] + ux * len * t - uy * o), Math.round(root[1] + uy * len * t + ux * o)];
+  };
+  const prof = [0.35, 0.8, 1, 1, 0.85, 0.6, 0.35];
+  const inner: [number, number, number][] = [];
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6;
+    const [x, y] = at(t);
+    pts.push([x, y, Math.round(Math.max(5, w * (prof[i] as number)))]);
+    if (i >= 1 && i <= 5) inner.push([x, y, Math.round(Math.max(5, w * 0.32 * (prof[i] as number)))]);
   }
-  return out;
+  return [pa('accent', tube(pts)), sub(pa('extra', tube(inner)), 0.4)];
 };
 
-/** The head: a round feathered skull, a flat pale-gold beak and a small crest tuft. */
-const head = (x: number, y: number, r: number) => [
-  el('base', x, y, r, r * 0.86),
+/** A feathered thigh over the top of the bare shank. */
+const thigh = (x: number, y: number, rx: number, ry: number) => sub(el('base', x, y, rx, ry, 70), 0.5);
+
+/** Head: a small flat skull, a broad flat pale-gold beak with a gape line. */
+const head = (x: number, y: number, s: number) => [
+  el('base', x, y, 22 * s, 16 * s, -6),
   sub(
-    po(
+    pa(
       'extra',
-      x + r * 0.6,
-      y - r * 0.3,
-      x + r * 1.9,
-      y + r * 0.05,
-      x + r * 1.8,
-      y + r * 0.3,
-      x + r * 0.6,
-      y + r * 0.38,
+      `M${x + 12 * s} ${y - 6 * s}C${x + 30 * s} ${y - 10 * s} ${x + 46 * s} ${y - 6 * s} ${x + 48 * s} ${y + 2 * s}C${x + 44 * s} ${y + 10 * s} ${x + 26 * s} ${y + 12 * s} ${x + 12 * s} ${y + 8 * s}Z`,
     ),
     0.5,
   ),
+  lw(`M${x + 14 * s} ${y + 2 * s}L${x + 46 * s} ${y + 2 * s}`, 0.7),
+];
+
+/** A folded or half-raised wing: a leaf of rose coverts with a feather seam. */
+const wing = (a: XY, b: XY, w: number, bend: number) => [
+  sub(lf('base', a[0], a[1], b[0], b[1], w, bend), 0.5),
   lw(
-    `M${Math.round(x + r * 0.7)} ${Math.round(y + r * 0.1)}L${Math.round(x + r * 1.8)} ${Math.round(y + r * 0.16)}`,
-    0.7,
+    `M${Math.round(a[0] + (b[0] - a[0]) * 0.2)} ${Math.round(a[1] + (b[1] - a[1]) * 0.2)}Q${Math.round((a[0] + b[0]) / 2)} ${Math.round((a[1] + b[1]) / 2 + 6)} ${Math.round(a[0] + (b[0] - a[0]) * 0.8)} ${Math.round(a[1] + (b[1] - a[1]) * 0.8)}`,
+    0.6,
   ),
 ];
 
@@ -93,56 +96,63 @@ const glaredown = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-12, -88], [-24, -54], [-12, -16], 21)),
-    px('plume', 'tail1', 2, { surface: 'glossy', role: 'hook' }, ...plume([-44, -126], 208, 272, 4, 86, 26)),
+    pc('legsF', 'legBF', 1, ...leg([-22, -100], [-34, -60], [-20, -16], 20)),
+    px(
+      'plumes',
+      'tail1',
+      2,
+      { surface: 'glossy', role: 'hook' },
+      ...plume([-54, -132], 170, 92, 15, 12),
+      ...plume([-54, -122], 152, 100, 16, 12),
+      ...plume([-46, -112], 134, 92, 15, 11),
+    ),
+    pc('legs', 'legBN', 3, ...leg([8, -98], [-4, -58], [12, -16], 22)),
     px(
       'body',
       'body',
-      3,
+      4,
       down,
-      el('base', -12, -114, 60, 54, -4),
-      sub(lf('base', 24, -132, -40, -84, 44, -10), 0.5),
-      sub(tuft('base', [-22, -98], [-58, -72], 4, 34), 0.45),
-      lw('M10 -120Q-10 -112 -26 -96', 0.6),
-      sub(tuft('base', [-48, -96], [-70, -86], 3, 30), 0.45),
+      el('base', -10, -124, 70, 48, -4),
+      thigh(4, -100, 30, 17),
+      sub(tuft('base', [-58, -112], [-80, -96], 3, 26), 0.45),
     ),
-    pc('legs', 'legBN', 4, ...leg([12, -86], [0, -52], [14, -16], 20)),
-    skirt(0, -100, 64),
     px(
       'neck',
       'head',
-      6,
+      5,
       down,
       pa(
         'base',
         tube([
-          [26, -134, 22],
-          [42, -162, 17],
-          [48, -186, 15],
+          [34, -138, 14],
+          [52, -160, 10],
+          [48, -184, 9],
+          [56, -204, 9],
         ]),
       ),
-      lw('M38 -150Q46 -156 54 -154', 0.6),
-      ...head(54, -202, 31),
-      sub(tuft('base', [44, -222], [36, -244], 3, 20), 0.45),
+      lw('M44 -150Q50 -156 56 -154', 0.6),
+      ...head(62, -210, 1),
     ),
+    px('wing', 'wingN', 6, down, ...wing([28, -134], [-44, -114], 42, -6)),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [52, -204],
-      [74, -206],
+      [60, -214],
+      [76, -215],
     ],
-    size: 26,
+    size: 22,
     iris: 'accent',
   },
-  head: [54, -200],
-  mouth: [104, -194],
-  center: [-8, -112],
+  head: [62, -210],
+  mouth: [108, -208],
+  center: [-12, -124],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'claws', 'beak'],
-  hook: 'a small spray of violet mirage plumes with pale-gold shimmer streaks',
+  hook: 'wavy violet mirage plumes with pale-gold shimmer bands streaming back from the wings',
   batch: 'P05',
-  k: 0.96,
+  k: 0.9,
+  dx: 14,
 });
 
 const glarestride = form({
@@ -153,56 +163,72 @@ const glarestride = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-12, -132], [-30, -78], [-52, -18], 22)),
-    px('plume', 'tail1', 2, { surface: 'glossy', role: 'hook' }, ...plume([-48, -162], 192, 288, 6, 102, 24)),
+    pc('legsF', 'legBF', 1, ...leg([-26, -126], [-44, -76], [-62, -18], 24)),
+    px(
+      'tailPlume',
+      'tail1',
+      2,
+      { surface: 'glossy' },
+      ...plume([-74, -150], 154, 100, 16, 12),
+      ...plume([-64, -136], 134, 96, 15, 12),
+    ),
+    px('wingF', 'wingF', 2, down, ...wing([0, -168], [-50, -214], 34, 8)),
+    pc('legs', 'legBN', 3, ...leg([12, -124], [36, -74], [54, -18], 26)),
     px(
       'body',
       'body',
-      3,
+      4,
       down,
-      el('base', -14, -156, 60, 42, -6),
-      sub(lf('base', 26, -172, -44, -120, 46, -10), 0.5),
-      sub(tuft('base', [-24, -134], [-64, -104], 4, 38), 0.45),
-      lw('M12 -160Q-10 -152 -28 -134', 0.6),
+      el('base', -12, -152, 74, 48, -6),
+      thigh(14, -126, 32, 19),
+      sub(tuft('base', [-66, -140], [-92, -126], 3, 28), 0.45),
     ),
-    pc('legs', 'legBN', 4, ...leg([14, -130], [32, -78], [52, -18], 24)),
-    skirt(2, -144, 70),
     px(
       'neck',
       'head',
-      6,
+      5,
       down,
       pa(
         'base',
         tube([
-          [30, -172, 18],
-          [52, -198, 13],
-          [60, -226, 12],
+          [40, -170, 15],
+          [62, -194, 10],
+          [58, -220, 9],
+          [68, -242, 9],
         ]),
       ),
-      lw('M46 -190Q54 -196 60 -194', 0.6),
-      lw('M54 -212Q62 -216 68 -214', 0.6),
-      ...head(66, -238, 22),
+      lw('M54 -184Q60 -190 66 -188', 0.6),
+      lw('M58 -214Q64 -218 70 -216', 0.6),
+      ...head(76, -248, 1),
+    ),
+    px(
+      'plumes',
+      'wingN',
+      6,
+      { surface: 'glossy', role: 'hook' },
+      ...plume([-52, -206], 176, 100, 15, 12),
+      ...plume([-48, -198], 158, 104, 16, 12),
+      ...wing([24, -160], [-56, -208], 42, 10),
     ),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [66, -242],
-      [84, -244],
+      [74, -252],
+      [90, -253],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [66, -238],
-  mouth: [106, -234],
-  center: [-10, -156],
+  head: [76, -248],
+  mouth: [122, -246],
+  center: [-14, -152],
   motion: motion('breathe', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'claws', 'beak'],
-  hook: 'a tall arching fan of iridescent violet mirage plumes with pale-gold shimmer streaks',
+  hook: 'half-raised display wings streaming long wavy violet mirage plumes with pale-gold shimmer bands',
   batch: 'P05',
-  k: 0.88,
-  dx: 4,
+  k: 0.84,
+  dx: 10,
 });
 
 export default {

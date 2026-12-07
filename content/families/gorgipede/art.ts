@@ -45,7 +45,8 @@ function plate(i: number) {
   const [ux, uy, nx, ny] = [Math.cos(a), Math.sin(a), Math.sin(a), -Math.cos(a)];
   const cx = Math.round(x + nx * 4);
   const cy = Math.round(y + ny * 4);
-  const L = (t: number, h: number) => `${Math.round(cx + ux * t + nx * h)} ${Math.round(cy + uy * t + ny * h)}`;
+  const L = (t: number, h: number) =>
+    `${Math.round(cx + ux * t + nx * h)} ${Math.round(cy + uy * t + ny * h)}`;
   const len = r * 1.5 + 6;
   return [
     sub(rr('base', cx, cy, len, r * 2 + 6, 7, Math.round((a * 180) / Math.PI)), 0.55),

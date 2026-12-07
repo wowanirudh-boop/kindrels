@@ -18,12 +18,14 @@ export const brief: FamilyBrief = {
     'Electric: its forelegs and pronotum are living lightning rods, and it hunts by striking the ground with the charge they gather.',
   palette: { base: '#F2CB2C', second: '#34466E', accent: '#8CEBFF', extra: '#F4FBFF' },
   typeCueSlot: 'base',
-  shapeCues: { electric: 'zigzag forked spikes on the forelegs, a lightning-rod mast, sharp spark tips, yellow body' },
+  shapeCues: {
+    electric: 'zigzag forked spikes on the forelegs, a lightning-rod mast, sharp spark tips, yellow body',
+  },
   hook: 'raised raptorial forelegs ending in forked zigzag lightning-rod spikes',
   anchors: [
     'a tall lightning-rod mast on the pronotum',
     'glassy cyan wings folded over a banded abdomen',
-    'slate-blue jointed legs and spines',
+    'slate-blue far legs, rods and femur spines',
   ],
   eyes: 'compound, two, large on the corners of a triangular head, cyan irises',
   stages: [
