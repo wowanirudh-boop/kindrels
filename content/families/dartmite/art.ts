@@ -24,18 +24,30 @@ const fur = { surface: 'fur' } as const;
 const steel = { surface: 'metal' } as const;
 type XY = [number, number];
 
-/** A spider leg through hip, knee(s) and foot; near legs get a steel knee cap at the first joint. */
-const leg = (fill: 'base' | 'second', r: number, cap: boolean, ...n: number[]) => {
+/**
+ * A jumping-spider leg through hip, knee, tibia joint and foot (flat x, y pairs): the femur rises to a
+ * high knee, then the leg bends down to a tarsal claw. Near legs get a steel knee cap and a hair tuft.
+ */
+const leg = (fill: 'base' | 'second', r: number, near: boolean, ...n: number[]) => {
   const pts: XY[] = [];
   for (let i = 0; i < n.length; i += 2) pts.push([n[i] as number, n[i + 1] as number]);
-  const out = jointLeg(fill, pts, r);
-  const k = pts[1] as XY;
-  if (cap) out.push(sub(ci('accent', k[0], k[1], r + 2.5), 0.45));
+  const out = jointLeg(fill, pts, r, near ? { hook: 'second' } : {});
+  if (!near) return out;
+  const [h, k, j] = pts as [XY, XY, XY];
+  const m: XY = [Math.round((k[0] + j[0]) / 2), Math.round((k[1] + j[1]) / 2)];
+  if (r >= 9)
+    out.push(
+      sub(
+        tuft(fill, m, [Math.round(m[0] + (j[0] - h[0]) * 0.12), Math.round(m[1] - r * 1.4)], 3, r * 2),
+        0.45,
+      ),
+      sub(ci('accent', k[0], k[1], r + 2.5), 0.45),
+    );
   return out;
 };
 
 /** A round rivet. */
-const rivet = (x: number, y: number) => sub(ci('second', x, y, 6), 0.4);
+const rivet = (x: number, y: number) => sub(ci('second', x, y, 6.5), 0.4);
 
 /** A bevelled steel plate (a closed path) with a seam and rivets. */
 const plate = (d: string, seam: string, ...xy: number[]) => [
@@ -62,18 +74,17 @@ const dartmite = form({
       'legsF',
       'legBF',
       1,
-      ...leg('second', 7, false, 52, -60, 92, -100, 104, -8),
-      ...leg('second', 7, false, 30, -58, 52, -104, 62, -8),
-      ...leg('second', 7, false, 2, -58, -26, -104, -34, -8),
-      ...leg('second', 7, false, -10, -60, -60, -108, -82, -8),
+      ...leg('second', 8, false, 54, -58, 84, -114, 100, -70, 104, -7),
+      ...leg('second', 8, false, 20, -58, 2, -114, -18, -66, -24, -7),
+      ...leg('second', 8, false, -6, -58, -40, -120, -70, -70, -76, -7),
     ),
     px(
       'abdomen',
       'tail1',
       2,
       { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.14, angle: 70 } },
-      el('base', -46, -80, 46, 42, -12),
-      sub(tuft('base', [-86, -80], [-104, -90], 3, 24), 0.45),
+      el('base', -50, -60, 46, 40, -8),
+      sub(tuft('base', [-90, -56], [-108, -50], 3, 22), 0.45),
     ),
     px(
       'body',
@@ -82,10 +93,10 @@ const dartmite = form({
       { ...fur, belly: { fill: 'second', depth: 0.22 } },
       pa(
         'base',
-        'M-8 -64C-12 -104 6 -126 40 -128C74 -130 96 -114 98 -88L98 -64C98 -50 88 -42 74 -42L8 -42C-4 -42 -8 -50 -8 -64Z',
+        'M-8 -70C-12 -112 6 -134 40 -136C74 -138 96 -122 98 -96L98 -66C98 -50 88 -42 74 -42L8 -42C-4 -42 -8 -52 -8 -70Z',
       ),
-      sub(ci('second', 30, -100, 6), 0.4),
-      sub(ci('second', 12, -94, 6), 0.4),
+      sub(ci('second', 30, -108, 6), 0.4),
+      sub(ci('second', 12, -102, 6), 0.4),
     ),
     px(
       'plate',
@@ -93,24 +104,24 @@ const dartmite = form({
       4,
       { ...steel, role: 'hook' },
       ...plate(
-        'M-6 -94C-2 -128 20 -144 48 -144C80 -144 102 -128 104 -102L90 -102C86 -118 72 -128 48 -128C26 -128 12 -116 8 -92Z',
-        'M30 -142L26 -128',
+        'M-6 -102C-2 -136 20 -152 48 -152C80 -152 102 -136 104 -110L90 -110C86 -126 72 -136 48 -136C26 -136 12 -124 8 -100Z',
+        'M30 -150L26 -136',
         6,
-        -110,
+        -118,
         48,
-        -136,
+        -144,
         92,
-        -116,
+        -124,
       ),
     ),
     pc(
       'legs',
       'legBN',
       5,
-      ...leg('base', 8, true, -4, -50, -64, -92, -92, -8),
-      ...leg('base', 8, true, 14, -48, -18, -88, -42, -8),
-      ...leg('base', 8, true, 46, -48, 72, -88, 84, -8),
-      ...leg('base', 9, true, 66, -52, 100, -84, 108, -8),
+      ...leg('base', 9, true, -4, -50, -50, -126, -86, -66, -96, -7),
+      ...leg('base', 8, true, 12, -48, -10, -110, -34, -58, -40, -7),
+      ...leg('base', 8, true, 44, -46, 62, -104, 80, -56, 84, -7),
+      ...leg('base', 11, true, 64, -52, 104, -112, 118, -64, 116, -12),
     ),
     px(
       'face',
@@ -125,8 +136,8 @@ const dartmite = form({
   eyes: {
     style: 'round',
     at: [
-      [62, -86],
-      [86, -84],
+      [60, -92],
+      [84, -90],
     ],
     size: 40,
     iris: 'second',
@@ -138,6 +149,8 @@ const dartmite = form({
   anatomy: ['legs', 'jaws'],
   hook: 'a riveted steel shield forming the top of the boxy head, above two huge front eyes',
   batch: 'p03',
+  k: 0.92,
+  dx: -6,
 });
 
 const dartlunge = form({
@@ -152,29 +165,28 @@ const dartlunge = form({
       'legsF',
       'legBF',
       1,
-      ...leg('second', 7, false, 60, -60, 96, -104, 112, -60),
-      ...leg('second', 7, false, 34, -58, 60, -104, 72, -8),
-      ...leg('second', 7, false, 4, -60, -30, -106, -56, -8),
-      ...leg('second', 7, false, -10, -64, -78, -112, -102, -8),
+      ...leg('second', 9, false, 56, -56, 90, -118, 110, -74, 116, -7),
+      ...leg('second', 9, false, 22, -56, 4, -120, -20, -70, -28, -7),
+      ...leg('second', 9, false, -8, -56, -48, -126, -78, -76, -84, -7),
     ),
     px(
       'abdomen',
       'tail1',
       2,
       { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.13, angle: 50 } },
-      el('base', -48, -100, 54, 38, 26),
-      sub(tuft('base', [-92, -122], [-112, -134], 3, 22), 0.45),
-      lw('M-70 -78Q-56 -66 -40 -70', 0.7),
+      el('base', -56, -62, 56, 40, -7),
+      sub(tuft('base', [-98, -54], [-110, -48], 3, 20), 0.45),
+      lw('M-80 -36Q-64 -28 -48 -30', 0.7),
     ),
     px(
       'aplates',
       'tail1',
-      3,
+      7,
       { ...steel, role: 'feature' },
       ...[
-        [-84, -136, 34],
-        [-56, -122, 30],
-        [-28, -106, 26],
+        [-92, -82, 36],
+        [-62, -98, 4],
+        [-30, -102, -14],
       ].flatMap(([x, y, a]) => [
         sub(el('accent', x as number, y as number, 22, 10, a as number), 0.5),
         rivet((x as number) + 4, (y as number) - 2),
@@ -187,11 +199,11 @@ const dartlunge = form({
       { ...fur, belly: { fill: 'second', depth: 0.22 } },
       pa(
         'base',
-        'M-6 -62C-10 -100 12 -120 46 -120C80 -120 102 -102 104 -76L104 -58C104 -44 94 -36 80 -36L10 -36C-2 -36 -6 -46 -6 -62Z',
+        'M-8 -68C-12 -112 10 -136 46 -138C82 -140 102 -120 104 -92L104 -64C104 -48 94 -38 80 -38L8 -38C-4 -38 -8 -50 -8 -68Z',
       ),
-      sub(ci('second', 36, -94, 6), 0.4),
-      sub(ci('second', 18, -88, 6), 0.4),
-      ln('M-2 -74Q8 -66 22 -66'),
+      sub(ci('second', 36, -112, 6), 0.4),
+      sub(ci('second', 18, -106, 6), 0.4),
+      ln('M-2 -80Q8 -72 22 -72'),
     ),
     px(
       'plate',
@@ -199,42 +211,42 @@ const dartlunge = form({
       5,
       { ...steel, role: 'hook' },
       ...plate(
-        'M-2 -88C2 -122 24 -136 52 -136C84 -136 106 -118 108 -92L94 -92C90 -110 76 -120 52 -120C30 -120 16 -108 12 -86Z',
-        'M34 -134L30 -120',
-        10,
-        -106,
-        54,
-        -128,
+        'M-6 -104C-2 -140 22 -156 50 -156C84 -156 106 -138 108 -110L94 -110C90 -128 76 -140 50 -140C28 -140 14 -128 10 -102Z',
+        'M32 -154L28 -140',
+        8,
+        -122,
+        52,
+        -148,
         96,
-        -108,
+        -126,
       ),
     ),
     pc(
       'legs',
       'legBN',
       6,
-      ...leg('base', 9, true, -4, -52, -68, -94, -94, -8),
-      ...leg('base', 8, true, 16, -48, -14, -92, -36, -8),
-      ...leg('base', 8, true, 50, -46, 80, -90, 94, -8),
-      ...leg('base', 9, true, 72, -52, 104, -94, 112, -58),
+      ...leg('base', 10, true, -6, -50, -54, -134, -86, -72, -92, -7),
+      ...leg('base', 8, true, 12, -46, -16, -114, -44, -62, -54, -7),
+      ...leg('base', 8, true, 46, -44, 68, -110, 90, -62, 96, -7),
+      ...leg('base', 12, true, 66, -50, 92, -140, 114, -128, 122, -104),
     ),
     px(
       'face',
       'head',
-      7,
+      8,
       fur,
-      ca('second', 86, -46, 90, -26, 10, 8),
-      ...claws('second', [[90, -26]], 10, 120, 0.3),
-      ...palp([92, -52], [110, -46], [112, -24], 8),
+      ca('second', 86, -50, 90, -30, 10, 8),
+      ...claws('second', [[90, -30]], 10, 120, 0.3),
+      ...palp([92, -56], [110, -50], [112, -28], 8),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [68, -78],
-      [92, -76],
+      [66, -96],
+      [90, -94],
     ],
-    size: 42,
+    size: 44,
     iris: 'second',
   },
   head: [54, -80],
@@ -244,7 +256,8 @@ const dartlunge = form({
   anatomy: ['legs', 'jaws'],
   hook: 'a riveted steel carapace band; the body coiled to spring, with riveted plates over the abdomen',
   batch: 'p03',
-  k: 0.93,
+  k: 0.86,
+  dx: -6,
 });
 
 /** A chrome foreleg: thick plated segments with ring seams and a hooked claw at the tip. */
@@ -294,18 +307,17 @@ const dartchrome = form({
       'legsF',
       'legBF',
       1,
-      ...leg('second', 8, false, 40, -82, 74, -120, 86, -8),
-      ...leg('second', 8, false, 8, -84, -28, -124, -54, -8),
-      ...leg('second', 8, false, -10, -86, -90, -124, -118, -8),
+      ...leg('second', 9, false, 40, -84, 66, -136, 88, -80, 92, -7),
+      ...leg('second', 9, false, -10, -86, -56, -146, -92, -90, -100, -7),
     ),
     px(
       'abdomen',
       'tail1',
       2,
       { ...fur, marking: { kind: 'bands', fill: 'second', n: 3, size: 0.13, angle: 70 } },
-      el('base', -64, -96, 56, 46, -12),
-      sub(tuft('base', [-114, -84], [-132, -88], 3, 24), 0.45),
-      lw('M-90 -68Q-74 -56 -56 -58', 0.7),
+      el('base', -64, -74, 56, 44, -8),
+      sub(tuft('base', [-112, -66], [-130, -60], 3, 24), 0.45),
+      lw('M-90 -46Q-74 -36 -56 -38', 0.7),
     ),
     px(
       'aplates',
@@ -313,13 +325,10 @@ const dartchrome = form({
       3,
       { ...steel, role: 'feature' },
       ...[
-        [-100, -118, 48],
-        [-70, -138, 10],
-        [-36, -140, -26],
-      ].flatMap(([x, y, a]) => [
-        sub(el('accent', x as number, y as number, 22, 9, a as number), 0.5),
-        rivet(x as number, y as number),
-      ]),
+        [-102, -96, 44],
+        [-72, -114, 8],
+        [-38, -114, -22],
+      ].map(([x, y, a]) => sub(el('accent', x as number, y as number, 22, 10, a as number), 0.5)),
     ),
     px(
       'body',
@@ -330,8 +339,8 @@ const dartchrome = form({
         'base',
         'M-12 -104C-14 -156 8 -186 44 -188C80 -190 100 -166 100 -134L98 -100C96 -84 86 -76 72 -76L6 -76C-6 -76 -12 -88 -12 -104Z',
       ),
-      sub(ci('second', 30, -160, 6), 0.4),
-      sub(ci('second', 10, -150, 6), 0.4),
+      sub(ci('second', 30, -160, 6.5), 0.4),
+      sub(ci('second', 10, -150, 6.5), 0.4),
       ln('M-8 -116Q4 -106 20 -106'),
     ),
     px(
@@ -354,9 +363,9 @@ const dartchrome = form({
       'legs',
       'legBN',
       6,
-      ...leg('base', 10, true, -6, -80, -84, -116, -110, -8),
-      ...leg('base', 9, true, 18, -78, -14, -118, -38, -8),
-      ...leg('base', 9, true, 52, -78, 86, -116, 100, -8),
+      ...leg('base', 10, true, -6, -80, -70, -144, -112, -84, -122, -7),
+      ...leg('base', 9, true, 18, -78, -8, -136, -40, -72, -48, -7),
+      ...leg('base', 9, true, 52, -78, 80, -130, 104, -76, 108, -7),
     ),
     px(
       'face',
@@ -398,7 +407,7 @@ const dartchrome = form({
   anatomy: ['legs', 'jaws', 'claws'],
   hook: 'rears up with its first legs raised as thick chrome forelimbs, ringed and clawed',
   batch: 'p03',
-  k: 0.84,
+  k: 0.82,
   dx: -8,
 });
 

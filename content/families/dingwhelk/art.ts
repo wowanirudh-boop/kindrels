@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'dingwhelk';
 /** Periwinkle body, hammered brass shell, bronze bowl rims, pale striker pad. */
@@ -56,18 +56,28 @@ const ridge = (c: XY, r: number, a0: number, a1: number, w: number): Prim => {
  */
 function shell(c: XY, r: number, spire: [number, number], ridges: [number, number, number][], lip: XY) {
   const [len, seams] = spire;
-  const b = at(c, r * 0.55, 238);
-  const t = at(b, len, 242);
+  const b = at(c, r * 0.42, 238);
+  const t = at(b, len, 236);
   return px(
     'shell',
     'body',
     3,
     { surface: 'metal', role: 'hook' },
-    lf('second', b[0], b[1], t[0], t[1], r * 0.95, 0),
+    pa(
+      'second',
+      (() => {
+        const w = r * 0.74;
+        const p1 = at(b, w, 152);
+        const p2 = at(b, w, 332);
+        const m1 = at(at(b, len * 0.45, 236), w * 0.8, 152);
+        const m2 = at(at(b, len * 0.45, 236), w * 0.8, 332);
+        return `M${p1[0]} ${p1[1]}Q${m1[0]} ${m1[1]} ${t[0]} ${t[1]}Q${m2[0]} ${m2[1]} ${p2[0]} ${p2[1]}Z`;
+      })(),
+    ),
     ...Array.from({ length: seams }, (_, i) => {
       const q = 0.5 + (0.4 * (i + 1)) / (seams + 1);
-      const m = at(b, len * q, 242);
-      const w = r * 0.5 * (1 - q) * 1.6;
+      const m = at(b, len * q, 236);
+      const w = r * 0.74 * (1 - q) * 1.5;
       const a = at(m, w, 152);
       const z = at(m, w, 332);
       return lw(`M${a[0]} ${a[1]}Q${r1(m[0] + 5)} ${r1(m[1] + 4)} ${z[0]} ${z[1]}`, 0.7);
@@ -85,8 +95,8 @@ function shell(c: XY, r: number, spire: [number, number], ridges: [number, numbe
   );
 }
 
-/** The mantle: a soft fold where the body slides out under the lip, and the scalloped skirt seam. */
-const mantle = (x0: number, x1: number, y: number, lip: XY) => {
+/** The mantle edge under the shell: a soft rim of body with a scalloped skirt seam. */
+const mantle = (x0: number, x1: number, y: number) => {
   const n = 6;
   const step = (x1 - x0) / n;
   let d = `M${x0} ${y}`;
@@ -96,7 +106,6 @@ const mantle = (x0: number, x1: number, y: number, lip: XY) => {
     'body',
     4,
     { surface: 'glossy' },
-    sub(el('base', lip[0] + 10, lip[1] + 26, 22, 11, -40), 0.5),
     lw(d, 0.6),
   );
 };
@@ -150,8 +159,8 @@ const dingwhelk = form({
       ],
       [-100, 56],
     ),
-    shell([-22, -92], 54, [60, 0], [], [28, -64]),
-    mantle(-90, 10, -30, [28, -64]),
+    shell([-22, -92], 54, [66, 1], [], [28, -64]),
+    mantle(-90, 10, -30),
     head(90, -90, 30, [
       [80, -152],
       [114, -146],
@@ -194,8 +203,8 @@ const dinbellow = form({
       ],
       [-116, 60],
     ),
-    shell([-30, -100], 62, [86, 1], [[1.0, 190, 300]], [26, -66]),
-    mantle(-106, 4, -32, [26, -66]),
+    shell([-30, -100], 62, [88, 2], [[1.0, 190, 300]], [26, -66]),
+    mantle(-106, 4, -32),
     head(102, -126, 28, [
       [90, -188],
       [124, -180],
@@ -258,14 +267,14 @@ const dingthrum = form({
     shell(
       [-20, -104],
       64,
-      [140, 3],
+      [124, 3],
       [
         [1.0, 185, 300],
         [0.62, 200, 320],
       ],
       [38, -72],
     ),
-    mantle(-90, 16, -38, [38, -72]),
+    mantle(-90, 16, -38),
     head(112, -118, 32, [
       [100, -186],
       [136, -176],
