@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('jaspling'),
   version: 1,
   concept:
-    'A canyon drake whose hide is layered in teal and jasper-red strata like a cut canyon wall; it flares a frilled-lizard neck frill to warn, and grows great banded membrane wings. On the Starwell night battlefields it turns near-black, with crescent horns and a hooked tail.',
+    'A canyon drake whose hide is layered in teal and jasper-red strata like a cut canyon wall; it flares a frilled-lizard neck frill to warn, and grows great banded membrane wings. On the Starwell night battlefields its jasper bands darken to dusk, with crescent horns and a hooked tail.',
   inspiration: [
     'frilled lizard: the umbrella neck frill flared in display',
     'red jasper and banded canyon strata',
@@ -22,12 +22,12 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'breathe idle with the frill twitching; swoop attack (Jaspernight pounces)',
   typeLogic:
-    'Dragon: horns, triangular back plates and deep saturated teal with jasper red. Jaspernight leaves Dragon for Dark: near-black hide, crescent horns and a hooked tail, hunting by night.',
+    'Dragon: horns, triangular back plates and deep saturated teal with jasper red. Jaspernight leaves Dragon for Dark: the teal hide stays but its jasper bands and horns darken to dusk, crescent horns and a hooked tail, hunting by night.',
   palette: { base: '#1F6F73', second: '#C2523A', accent: '#F0C77A', extra: '#F3E3C8' },
   typeCueSlot: 'second',
   shapeCues: {
     dragon: 'triangular jasper back plates, a ribbed neck frill, small horns and membrane wings',
-    dark: 'crescent horns, a hooked scythe tail and folded wings on a near-black body',
+    dark: 'crescent horns, a hooked scythe tail and folded wings, dark jasper bands on the teal body',
   },
   hook: 'a ribbed jasper-red neck frill fanned behind the head',
   anchors: [

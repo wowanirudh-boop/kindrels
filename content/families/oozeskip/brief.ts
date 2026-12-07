@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('oozeskip'),
   version: 2,
   concept:
-    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch sits upright under a crust of yellow crystals venting toxic steam.',
+    'A capybara of the mud wallows with algae-olive fur: a pup that skips through the shallows, an adult that swims half-submerged with only its head held up, and a huge bull that lies in its own mud mound; the sulphur-spring branch squats low and wide under a crust of yellow crystals venting toxic steam.',
   inspiration: [
     'capybaras: blunt boxy muzzle, eyes, ears and nostrils set high on the head, barrel body, webbed feet',
     'capybaras swimming with only the top of the head above water, and bulls with a dark snout scent gland',

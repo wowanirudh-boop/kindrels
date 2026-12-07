@@ -96,7 +96,7 @@ const veil = (
   px(
     'veil',
     'body',
-    1,
+    2.5,
     { surface: 'matte' },
     wispTrail('base', a, b, len, { angle, lobes, curl: 0.8 }),
     hemBand('second', Math.min(a[0], b[0]) - len, Math.max(a[0], b[0]) + len, hem, 120, { n: 4, h: 8 }),
@@ -140,7 +140,7 @@ const hazepod = form({
         { len: 30, turn: -1.6 },
       ),
     ),
-    veil([-16, -100], [54, -96], 76, 98, 3, -46),
+    veil([-14, -88], [52, -86], 84, 96, 3, -30),
     px(
       'mantle',
       'body',
@@ -314,7 +314,7 @@ const hazemantle = form({
         { len: 34, turn: 1 },
       ),
     ),
-    veil([0, -120], [70, -110], 92, 100, 4, -50),
+    veil([2, -112], [84, -104], 112, 104, 4, -36),
     px(
       'cape',
       'tail1',

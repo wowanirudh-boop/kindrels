@@ -33,7 +33,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['terra'],
-      change: 'base: a short body on the sand, a small S-neck, two umber spots',
+      change:
+        'base: a hatchling sidewinding flat across the sand, only its head lifted on a small S-neck; two umber spots; soil-crusted underside',
       anatomy: ['noLegs', 'jaws', 'tail'],
     },
     {
@@ -44,7 +45,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['terra'],
-      change: 'adds the tail loop; three spots',
+      change:
+        'coils its body into a loop on the sand, raises the rattle tail behind and draws the neck back in a striking S; three spots',
       anatomy: ['noLegs', 'jaws', 'tail'],
     },
     {
@@ -55,7 +57,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['terra', 'astra'],
-      change: 'rears tall; the spots become pale stars on a night-blue stripe along the back',
+      change:
+        'winds its body up into a tall tower of three stacked coils and rears from the top; the spots become pale stars on a night-blue stripe along the back',
       anatomy: ['noLegs', 'jaws', 'tail'],
       branchNote: 'Suggested condition for progression: evolves at night.',
     },

@@ -28,8 +28,8 @@ const band = (pts: P[]): P[] => pts.map(([x, y, r]) => [x, y - r * 0.55, Math.ma
 const mo = motion('slither', 'strike', 0.5, 0.04);
 
 /** The cream belly band with scute seams, drawn over the body tube (style v3). */
-function belly(pts: P[], from: number, soil?: [number, number, number, number]): ArtPiece {
-  const b = tubeBelly(pts.slice(from), 0.3, 1);
+function belly(pts: P[], from: number, soil?: [number, number, number, number], share = 0.3): ArtPiece {
+  const b = tubeBelly(pts.slice(from), share, 1);
   const prim = { ...pa('extra', tube(b.band)), noOutline: true };
   return px(
     'belly',
@@ -73,7 +73,7 @@ function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 's
           R(cy - f.ty * h),
           R(cx + f.tx * h),
           R(cy + f.ty * h),
-          R(Math.max(14, r * 0.55)),
+          R(Math.max(15, r * 0.55)),
         ),
         0.4,
       ),
@@ -305,18 +305,20 @@ const starwinder = form({
   cls: 'l',
   palette,
   pieces: [
-    coil('coil3', RINGS[0] as P[], 1, 2),
     px(
       'body',
       'body',
       1.2,
       scales,
+      pa('base', tube(RINGS[0] as P[])),
+      ci('base', -56, -140, 21),
       pa('base', tube(NECK)),
-      mk(pa('accent', tube(band(NECK)))),
+      mk(pa('accent', tube(band(RINGS[0] as P[])) + tube(band(NECK)))),
+      star(RINGS[0] as P[], 1),
       star(NECK, 2),
       ...keels(NECK, 1, 3, 'extra'),
     ),
-    belly(NECK, 0),
+    belly(NECK, 0, undefined, 0.42),
     coil('coil2', RINGS[1] as P[], 1.6, 1),
     coil('coil1', RINGS[2] as P[], 1.8, 3, true),
     px('head', 'head', 3, scales, ...head(124, -284, 44, 29, 14)),

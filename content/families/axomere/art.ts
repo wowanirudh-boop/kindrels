@@ -822,7 +822,7 @@ const axodelve = form({
       ),
       sub(el('second', -8, -102, 18, 10, -10), 0.45),
       // Terra: packed soil strata through the mud mound.
-      ...strata('extra', -80, 50, [-90, -68], 10, 6),
+      ...strata('extra', -80, 50, [-92, -70], 10, 6),
       lw('M-30 -96L-24 -80L-34 -66', 0.8),
       lw('M10 -100L14 -86', 0.7),
       lw('M30 -82L22 -70', 0.7),
