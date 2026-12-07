@@ -76,7 +76,6 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('boughkin', 35, L.flats), // grass
     slot('cirrip', 30, L.flats), // air
     slot('flitglow', 20, L.flats), // light/air
-    slot('clackpip', 20, L.flats), // metal/astra: tidal pools of the flats
   ]),
   hab('glasswater-lagoon', 'coast', 'lagoon and tidal channel', 'water', [
     slot('bullfry', 45, L.lagoon), // water
@@ -167,6 +166,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('tinsbill', 20, L.eveningtide), // light/electric: lamp-lit quays
     slot('bogwhelp', 20, L.eveningtide), // dragon: tidal channels
     slot('lithgaze', 30, L.eveningtide), // rock/psychic: harbour walls
+    slot('clackpip', 20, L.eveningtide), // metal/astra: tidal pools (out of the starter flats: walls a fire starter)
   ]),
   hab('eveningtide-lagoon', 'coast', 'flooded lagoon', 'water', [
     slot('nimbdip', 35, L.tideway), // air/water
