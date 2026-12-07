@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion: 'slither idle (the S-neck sways); strike with the head',
   typeLogic:
     'Terra: it lives in and shapes the sand. Astra arrives at night, when its spots line up with the stars.',
-  palette: { base: '#E6B96E', second: '#A0603A', accent: '#4C59C9', extra: '#FFF1D2' },
+  palette: { base: '#D27A45', second: '#7A3B2A', accent: '#4C59C9', extra: '#FFF1D2' },
   typeCueSlot: 'base',
   shapeCues: {
     terra: 'a long flat-bottomed body resting on the sand',

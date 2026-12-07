@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('raggard'),
-  version: 1,
+  version: 3,
   concept:
     'A lost, weathered pennant from a rope bridge that drifts as a ghost; it grows into a streaming wind banner.',
   inspiration: ['prayer and trail flags left on mountain passes', 'swallow-tailed signal pennants on ships'],
@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
     'one indigo stripe and a white hoist edge',
     'white eyes with indigo pupils',
   ],
-  eyes: 'oval, white with indigo pupils (wide-eyed, a little startled); a small mouth line',
+  eyes: 'wide, white with indigo irises (a little startled); a small mouth line',
   stages: [
     {
       formId: formId('raggard'),

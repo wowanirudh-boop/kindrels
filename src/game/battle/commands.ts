@@ -1,0 +1,612 @@
+/**
+ * The command panel (ui-ux §3.4 "Command flow"): a root menu per active Kindrel (Fight, Switch,
+ * Bag, Capture and Run where the preset allows, and a separate Call button with the CP pips),
+ * the Fight grid (Moves, then Combos), targeting in doubles, the turn summary with Commit, and
+ * replacements after a faint.
+ *
+ * One focus layer covers the whole battle HUD, so the keyboard and the gamepad reach the panel
+ * and the plates through the kit's focus manager; every control is also a plain button for
+ * touch. Cancel (Esc, B, the Back button) steps back one level; in the summary it edits the last
+ * entry. In singles, choosing an action commits it (unless "Confirm before commit" is on); in
+ * doubles the turn is committed from the summary. There is no turn timer.
+ */
+import type {
+  BattleData,
+  BattleResult,
+  ReplacementRequest,
+  SideView,
+  SlotRef,
+  TurnCommand,
+} from '../../contracts/battle';
+import type { KindrelUid, TypeId } from '../../contracts/ids';
+import type { Settings } from '../../contracts/ui';
+import { effectiveness } from '../../engine/battle/types';
+import { pips } from '../ui/kit/display';
+import { h } from '../ui/kit/dom';
+import type { FocusLayer } from '../ui/kit/focus';
+import { domLayer, focusable, focusId } from '../ui/kit/focusDom';
+import type { Kit } from '../ui/kit/kit';
+import { typeChip } from '../ui/types/chip';
+import type { BattleHud } from './hud';
+import { type CommandOption, slotLabel, type TargetChoice } from './options';
+import type { BattleScene } from './scene';
+import { bt } from './strings';
+import type { MenuGroup, TurnBuilder } from './turn';
+
+export type HintSetting = Settings['effectivenessHints'];
+
+export interface PanelDeps {
+  kit: Kit;
+  hud: BattleHud;
+  scene(): BattleScene;
+  data: BattleData;
+  confirmCommit: boolean;
+  hints: HintSetting;
+  /** Type matchups the player has seen this battle ("attack>def1/def2"), for `learned` hints. */
+  learned: ReadonlySet<string>;
+  nameOf(uid: KindrelUid, formId: string): string;
+}
+
+type Mode =
+  | { m: 'idle' }
+  | { m: 'root'; i: number }
+  | { m: 'list'; i: number; group: MenuGroup; from: Mode }
+  | { m: 'calls'; from: Mode }
+  | { m: 'target'; i: number; option: CommandOption; call: boolean; from: Mode }
+  | { m: 'summary' }
+  | { m: 'replace'; picks: number[] }
+  | { m: 'end' };
+
+export type EndChoice = 'again' | 'format';
+
+const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...def].sort().join('/')}`;
+
+export class CommandPanel {
+  private layer: FocusLayer | null = null;
+  private mode: Mode = { m: 'idle' };
+  private builder: TurnBuilder | null = null;
+  private resolveTurn: ((c: TurnCommand) => void) | null = null;
+  private replaceCtx: { view: SideView; req: ReplacementRequest; resolve: (p: number[]) => void } | null =
+    null;
+  private endResolve: ((c: EndChoice) => void) | null = null;
+  /** The command committed last (tests read it). */
+  lastCommand: TurnCommand | null = null;
+
+  constructor(private readonly d: PanelDeps) {}
+
+  /** The current mode's name (tests). */
+  modeName(): string {
+    return this.mode.m;
+  }
+
+  /** Opens the HUD's focus layer. */
+  attach(): void {
+    this.layer ??= domLayer(this.d.kit.focus, this.d.hud.frame, {
+      name: 'battle',
+      onCancel: () => this.back(),
+    });
+  }
+
+  detach(): void {
+    this.layer?.pop();
+    this.layer = null;
+  }
+
+  // ---- entry points ------------------------------------------------------------------------
+
+  askTurn(builder: TurnBuilder): Promise<TurnCommand> {
+    this.builder = builder;
+    return new Promise((resolve) => {
+      this.resolveTurn = resolve;
+      this.go({ m: 'root', i: 0 });
+    });
+  }
+
+  askReplace(view: SideView, req: ReplacementRequest): Promise<number[]> {
+    return new Promise((resolve) => {
+      this.replaceCtx = { view, req, resolve };
+      this.go({ m: 'replace', picks: [] });
+    });
+  }
+
+  idle(): void {
+    this.go({ m: 'idle' });
+  }
+
+  askEnd(result: BattleResult): Promise<EndChoice> {
+    return new Promise((resolve) => {
+      this.endResolve = resolve;
+      this.endResult = result;
+      this.go({ m: 'end' });
+    });
+  }
+  private endResult: BattleResult | null = null;
+
+  /** A plate or sprite tapped (or a plate activated) while targeting. */
+  pickTarget(ref: SlotRef): boolean {
+    const mode = this.mode;
+    if (mode.m !== 'target' || mode.option.targets.kind !== 'one') return false;
+    const choice = mode.option.targets.choices.find(
+      (c) => typeof c.ref !== 'number' && c.ref.side === ref.side && c.ref.slot === ref.slot,
+    );
+    if (!choice) return false;
+    this.chooseTarget(mode, choice);
+    return true;
+  }
+
+  // ---- navigation --------------------------------------------------------------------------
+
+  private go(mode: Mode): void {
+    this.mode = mode;
+    const targets =
+      mode.m === 'target' && mode.option.targets.kind === 'one' ? mode.option.targets.choices : [];
+    const refs = targets.flatMap((c) => (typeof c.ref === 'number' ? [] : [c.ref]));
+    this.d.hud.setTargets(refs);
+    this.d.scene().highlight(refs);
+    this.d.hud.previewCost(0, 0, null);
+    this.render();
+  }
+
+  /** Cancel: one level back. */
+  back(): void {
+    const m = this.mode;
+    switch (m.m) {
+      case 'root':
+        if (m.i > 0) this.go({ m: 'root', i: m.i - 1 });
+        return;
+      case 'list':
+      case 'calls':
+      case 'target':
+        this.go(m.from);
+        return;
+      case 'summary': {
+        const b = this.builder;
+        if (b) this.go({ m: 'root', i: b.size - 1 });
+        return;
+      }
+      case 'replace':
+        if (m.picks.length) this.go({ m: 'replace', picks: m.picks.slice(0, -1) });
+        return;
+      default:
+        return;
+    }
+  }
+
+  private afterEntry(): void {
+    const b = this.builder as TurnBuilder;
+    if (b.size === 1 && !this.d.confirmCommit) {
+      this.commit();
+      return;
+    }
+    const next = b.firstOpen();
+    this.go(next >= 0 && b.size > 1 ? { m: 'root', i: next } : { m: 'summary' });
+  }
+
+  private commit(): void {
+    const b = this.builder;
+    if (!b?.complete()) return;
+    const cmd = b.command();
+    this.lastCommand = cmd;
+    const resolve = this.resolveTurn;
+    this.resolveTurn = null;
+    this.go({ m: 'idle' });
+    resolve?.(cmd);
+  }
+
+  private pickOption(i: number, option: CommandOption, from: Mode): void {
+    if (option.disabledReason) return;
+    const b = this.builder as TurnBuilder;
+    if (option.group === 'call') {
+      if (option.targets.kind === 'one') {
+        const only = option.targets.choices.length === 1 ? option.targets.choices[0] : undefined;
+        if (only) {
+          b.setCall(option, only);
+          this.returnFromCall(from);
+        } else this.go({ m: 'target', i, option, call: true, from: { m: 'calls', from } });
+        return;
+      }
+      b.setCall(option);
+      this.returnFromCall(from);
+      return;
+    }
+    if (option.targets.kind === 'one') {
+      const choices = option.targets.choices;
+      if (choices.length === 1) {
+        b.set(i, option, choices[0]);
+        this.afterEntry();
+      } else this.go({ m: 'target', i, option, call: false, from });
+      return;
+    }
+    b.set(i, option);
+    this.afterEntry();
+  }
+
+  private returnFromCall(from: Mode): void {
+    const b = this.builder as TurnBuilder;
+    // A Withdraw may have cleared the slot being edited.
+    if (from.m === 'root' && b.entry(from.i) === null) this.go(from);
+    else if (from.m === 'summary' && !b.complete()) this.go({ m: 'root', i: b.firstOpen() });
+    else this.go(from);
+  }
+
+  private chooseTarget(mode: Extract<Mode, { m: 'target' }>, choice: TargetChoice): void {
+    const b = this.builder as TurnBuilder;
+    if (mode.call) {
+      b.setCall(mode.option, choice);
+      const from = mode.from.m === 'calls' ? mode.from.from : mode.from;
+      this.returnFromCall(from);
+      return;
+    }
+    b.set(mode.i, mode.option, choice);
+    this.afterEntry();
+  }
+
+  // ---- rendering ---------------------------------------------------------------------------
+
+  private render(): void {
+    const root = this.d.hud.commands;
+    const m = this.mode;
+    let nodes: HTMLElement[] = [];
+    switch (m.m) {
+      case 'idle':
+        nodes = [];
+        break;
+      case 'root':
+        nodes = this.renderRoot(m.i);
+        break;
+      case 'list':
+        nodes = this.renderList(m);
+        break;
+      case 'calls':
+        nodes = this.renderCalls(m);
+        break;
+      case 'target':
+        nodes = this.renderTarget(m);
+        break;
+      case 'summary':
+        nodes = this.renderSummary();
+        break;
+      case 'replace':
+        nodes = this.renderReplace(m);
+        break;
+      case 'end':
+        nodes = this.renderEnd();
+        break;
+    }
+    root.replaceChildren(...nodes);
+    root.dataset.mode = m.m;
+    this.focusFirst(root);
+  }
+
+  private focusFirst(root: HTMLElement): void {
+    const layer = this.layer;
+    if (!layer) return;
+    const els = [...root.querySelectorAll<HTMLElement>('[data-kr-f]')];
+    const first =
+      els.find((e) => e.dataset.initial === '1') ??
+      els.find((e) => e.getAttribute('aria-disabled') !== 'true' && !e.classList.contains('kb-opt--back')) ??
+      els[0];
+    const id = first ? focusId(first) : null;
+    if (id) layer.focus(id, this.d.kit.input.lastDevice() !== 'touch');
+  }
+
+  private btn(
+    label: string,
+    onPress: () => void,
+    o: {
+      reason?: string;
+      cls?: string;
+      meta?: (Node | null)[];
+      chosen?: boolean;
+      id?: string;
+      initial?: boolean;
+      onFocus?: () => void;
+    } = {},
+  ): HTMLButtonElement {
+    const el = h(
+      'button',
+      {
+        type: 'button',
+        class: `kr-btn kb-opt ${o.cls ?? ''} ${o.chosen ? 'kb-opt--chosen' : ''}`,
+        'aria-disabled': o.reason ? 'true' : undefined,
+        'aria-pressed': o.chosen ? 'true' : undefined,
+        dataset: { opt: o.id ?? label, ...(o.initial ? { initial: '1' } : {}) },
+      },
+      h('span', { class: 'kb-opt__label' }, label),
+      o.meta?.some((x) => x) ? h('span', { class: 'kb-opt__meta' }, ...o.meta) : null,
+      o.reason ? h('span', { class: 'kr-reason' }, o.reason) : null,
+    );
+    el.addEventListener('click', () => {
+      if (!o.reason) onPress();
+    });
+    if (o.onFocus) {
+      el.addEventListener('focus', o.onFocus);
+      el.addEventListener('blur', () => this.d.hud.previewCost(0, 0, null));
+    }
+    return focusable(el);
+  }
+
+  private backBtn(): HTMLButtonElement {
+    return this.btn(bt('cmd.back'), () => this.back(), { cls: 'kr-btn--ghost kb-opt--back', id: 'back' });
+  }
+
+  private grid(...nodes: (HTMLElement | null)[]): HTMLElement {
+    return h('div', { class: 'kb-opts' }, ...nodes);
+  }
+
+  /** "▲ Strong" / "▼ Weak" / "✕ No effect" for an attack type against a target's types. */
+  private hint(type: TypeId | undefined, def: readonly TypeId[] | undefined): string | null {
+    if (!type || !def || this.d.hints === 'off') return null;
+    if (this.d.hints === 'learned' && !this.d.learned.has(matchupKey(type, def))) return null;
+    const m = effectiveness(this.d.data.typeChart, type, def);
+    if (m === 0) return bt('hint.none');
+    if (m > 1) return bt('hint.strong');
+    if (m < 1) return bt('hint.weak');
+    return null;
+  }
+
+  private optionMeta(o: CommandOption, foeTypes?: readonly TypeId[]): (Node | null)[] {
+    const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+    const damaging = move ? move.category !== 'status' : o.group === 'combo';
+    const hint = damaging ? this.hint(o.type, foeTypes) : null;
+    return [
+      o.type ? typeChip(o.type) : null,
+      o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
+      o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
+      o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
+      o.interruptible ? h('span', {}, bt('cmd.interruptible')) : null,
+      hint ? h('span', { class: 'kb-opt__hint' }, hint) : null,
+      o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
+    ];
+  }
+
+  /** The foe's types when there is exactly one able foe (for hints before a target is chosen). */
+  private soleFoeTypes(): readonly TypeId[] | undefined {
+    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
+    return foes.length === 1 ? foes[0]?.types : undefined;
+  }
+
+  private renderRoot(i: number): HTMLElement[] {
+    const b = this.builder as TurnBuilder;
+    const me = b.actor(i);
+    const name = me ? this.d.nameOf(me.uid, me.formId) : '';
+    this.d.hud.prompt(
+      b.size > 1
+        ? bt('cmd.summaryEntry', { slot: slotLabel(b.slotOf(i)), action: bt('cmd.prompt', { name }) })
+        : bt('cmd.prompt', { name }),
+    );
+    const self: Mode = { m: 'root', i };
+    const entry = b.entry(i);
+    const switches = b.options(i, 'switch');
+    const switchReason =
+      switches.length === 0 || switches.every((o) => o.disabledReason)
+        ? (switches.find((o) => o.disabledReason === bt('why.bound'))?.disabledReason ?? bt('why.noBench'))
+        : undefined;
+    const items = b.options(i, 'bag');
+    const bagReason =
+      b.ctx.rules.itemPolicy.kind === 'none'
+        ? bt('why.noItems')
+        : items.length === 0 || items.every((o) => o.disabledReason)
+          ? (items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noneLeft'))
+          : undefined;
+    const capture = b.options(i, 'capture');
+    const run = b.runOption();
+    const calls = b.callOptions();
+    const call = b.call();
+    const cp = b.view.own.cp;
+    const kind = entry?.option.group;
+    const nodes: (HTMLElement | null)[] = [
+      this.btn(bt('cmd.fight'), () => this.go({ m: 'list', i, group: 'fight', from: self }), {
+        id: 'fight',
+        chosen: kind === 'move' || kind === 'combo' || kind === 'rest' || kind === 'strain',
+      }),
+      this.btn(bt('cmd.switch'), () => this.go({ m: 'list', i, group: 'switch', from: self }), {
+        id: 'switch',
+        ...(switchReason ? { reason: switchReason } : {}),
+        chosen: kind === 'switch',
+      }),
+      this.btn(bt('cmd.bag'), () => this.go({ m: 'list', i, group: 'bag', from: self }), {
+        id: 'bag',
+        ...(bagReason ? { reason: bagReason } : {}),
+        chosen: kind === 'item',
+      }),
+      capture.length
+        ? this.btn(bt('cmd.capture'), () => this.go({ m: 'list', i, group: 'capture', from: self }), {
+            id: 'capture',
+            ...(capture.every((o) => o.disabledReason) ? { reason: bt('why.noOrbs') } : {}),
+            chosen: kind === 'capture',
+          })
+        : null,
+      run
+        ? this.btn(bt('cmd.run'), () => this.pickOption(i, run, self), { id: 'run', chosen: kind === 'run' })
+        : null,
+      this.btn(bt('cmd.call'), () => this.go({ m: 'calls', from: self }), {
+        id: 'call',
+        cls: 'kb-opt--call',
+        meta: [
+          pips({ kind: 'cp', filled: cp, total: Math.max(cp, b.ctx.rules.cp.max) }),
+          call ? h('span', {}, bt('cmd.callChosen', { call: call.option.label })) : null,
+        ],
+        ...(calls.length === 0 ? { reason: bt('why.noUse') } : {}),
+        chosen: !!call,
+      }),
+      b.size > 1 && i > 0 ? this.backBtn() : null,
+      b.size > 1 && b.complete()
+        ? this.btn(bt('cmd.summary'), () => this.go({ m: 'summary' }), { id: 'summary' })
+        : null,
+    ];
+    return [this.grid(...nodes)];
+  }
+
+  private renderList(m: Extract<Mode, { m: 'list' }>): HTMLElement[] {
+    const b = this.builder as TurnBuilder;
+    const options = b.options(m.i, m.group);
+    const chosen = b.entry(m.i)?.option.id;
+    const foeTypes = this.soleFoeTypes();
+    const slot = b.slotOf(m.i);
+    const make = (o: CommandOption) =>
+      this.btn(o.label, () => this.pickOption(m.i, o, m), {
+        id: o.id,
+        meta: this.optionMeta(o, foeTypes),
+        ...(o.disabledReason ? { reason: o.disabledReason } : {}),
+        chosen: o.id === chosen,
+        ...(o.cost !== undefined ? { onFocus: () => this.d.hud.previewCost(0, slot, o.cost as number) } : {}),
+      });
+    const moves = options.filter((o) => o.group === 'move');
+    const combos = options.filter((o) => o.group === 'combo');
+    const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
+    const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
+    if (combos.length)
+      nodes.push(h('div', { class: 'kb-opt--divider' }, bt('cmd.combos')), ...combos.map(make));
+    nodes.push(...rest.map(make));
+    return [this.grid(...nodes)];
+  }
+
+  private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
+    const b = this.builder as TurnBuilder;
+    const current = b.call();
+    const nodes: (HTMLElement | null)[] = [
+      this.backBtn(),
+      current
+        ? this.btn(
+            bt('cmd.clearCall'),
+            () => {
+              b.clearCall();
+              this.returnFromCall(m.from);
+            },
+            { id: 'nocall' },
+          )
+        : null,
+      ...b.callOptions().map((o) =>
+        this.btn(o.label, () => this.pickOption(0, o, m.from), {
+          id: o.id,
+          meta: this.optionMeta(o),
+          ...(o.disabledReason ? { reason: o.disabledReason } : {}),
+          chosen: current?.option.id === o.id,
+        }),
+      ),
+    ];
+    return [this.grid(...nodes)];
+  }
+
+  private renderTarget(m: Extract<Mode, { m: 'target' }>): HTMLElement[] {
+    const b = this.builder as TurnBuilder;
+    this.d.hud.prompt(bt('cmd.chooseTarget'));
+    const choices = m.option.targets.kind === 'one' ? m.option.targets.choices : [];
+    const move = m.option.moveId ? this.d.data.moves.get(m.option.moveId) : undefined;
+    const damaging = move ? move.category !== 'status' : m.option.group === 'combo';
+    const nodes = [
+      this.backBtn(),
+      ...choices.map((c) => {
+        const ref = typeof c.ref === 'number' ? null : c.ref;
+        const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
+        const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
+        return this.btn(c.label, () => this.chooseTarget(m, c), {
+          id: `target:${c.key}`,
+          meta: [hint ? h('span', { class: 'kb-opt__hint' }, hint) : null],
+        });
+      }),
+    ];
+    return [this.grid(...nodes)];
+  }
+
+  private renderSummary(): HTMLElement[] {
+    const b = this.builder as TurnBuilder;
+    this.d.hud.prompt(bt('cmd.summary'));
+    const nodes: (HTMLElement | null)[] = b.slots.map((_s, i) =>
+      this.btn(b.describe(i), () => this.go({ m: 'root', i }), { id: `entry:${i}` }),
+    );
+    nodes.push(
+      this.btn(b.describeCall(), () => this.go({ m: 'calls', from: { m: 'summary' } }), { id: 'entry:call' }),
+      this.btn(bt('cmd.commit'), () => this.commit(), {
+        id: 'commit',
+        cls: 'kr-btn--primary',
+        initial: true,
+        ...(b.complete() ? {} : { reason: bt('cmd.waiting') }),
+      }),
+    );
+    return [h('div', { class: 'kb-summary' }, ...nodes)];
+  }
+
+  private renderReplace(m: Extract<Mode, { m: 'replace' }>): HTMLElement[] {
+    const ctx = this.replaceCtx;
+    if (!ctx) return [];
+    const slot = ctx.req.slots[m.picks.length] ?? 0;
+    this.d.hud.prompt(
+      bt('cmd.promptReplace', { slot: ctx.req.slots.length > 1 ? slotLabel(slot) : bt('cmd.slotA') }),
+    );
+    const bench = ctx.view.own.bench;
+    const nodes: (HTMLElement | null)[] = [
+      m.picks.length ? this.backBtn() : null,
+      ...bench.map((k) => {
+        const reason =
+          k.kindrel.hp <= 0
+            ? bt('why.fainted')
+            : m.picks.includes(k.rosterIndex)
+              ? bt('why.switching')
+              : undefined;
+        return this.btn(
+          this.d.nameOf(k.uid, k.formId),
+          () => {
+            const picks = [...m.picks, k.rosterIndex];
+            if (picks.length >= ctx.req.slots.length) {
+              this.replaceCtx = null;
+              this.go({ m: 'idle' });
+              ctx.resolve(picks);
+            } else this.go({ m: 'replace', picks });
+          },
+          {
+            id: `bench:${k.rosterIndex}`,
+            meta: [
+              h('span', {}, bt('plate.level', { level: k.level })),
+              h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
+            ],
+            ...(reason ? { reason } : {}),
+          },
+        );
+      }),
+    ];
+    return [this.grid(...nodes)];
+  }
+
+  private renderEnd(): HTMLElement[] {
+    const r = this.endResult;
+    if (!r) return [];
+    const title =
+      r.endReason === 'run'
+        ? bt('end.title.run')
+        : r.endReason === 'capture'
+          ? bt('end.title.capture')
+          : r.winner === 'draw'
+            ? bt('end.title.draw')
+            : r.winner === 0
+              ? bt('end.title.win')
+              : bt('end.title.lose');
+    this.d.hud.prompt(title);
+    const done = (c: EndChoice) => {
+      const resolve = this.endResolve;
+      this.endResolve = null;
+      resolve?.(c);
+    };
+    const other = r.format === 'singles' ? 'doubles' : 'singles';
+    return [
+      this.grid(
+        h(
+          'div',
+          { class: 'kb-end' },
+          h('p', { class: 'kb-end__title' }, title),
+          h('span', {}, bt('end.turns', { count: r.turns })),
+        ),
+        this.btn(bt('end.again'), () => done('again'), {
+          id: 'again',
+          cls: 'kr-btn--primary',
+          initial: true,
+        }),
+        this.btn(bt('end.format', { format: bt(`format.${other}`) }), () => done('format'), { id: 'format' }),
+      ),
+    ];
+  }
+}
+
+/** The key of a matchup in the `learned` set. */
+export { matchupKey };
