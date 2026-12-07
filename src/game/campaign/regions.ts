@@ -24,15 +24,19 @@ import {
 } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
 import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import { extractTrainerData } from './extract';
 
 export type Facing = 'up' | 'down' | 'left' | 'right';
 
-/** Where a trainer stands (T24's `TrainerPlacement`). */
+/**
+ * Where a trainer stands. Regions give a tile, except where T24 names only the area (the Fjord
+ * Isles): then `x`/`y` are absent and the game picks a free tile (`./world.ts`).
+ */
 export interface TrainerPlacement {
   trainerId: string;
   areaId: string;
-  x: number;
-  y: number;
+  x?: number;
+  y?: number;
   facing: Facing;
 }
 
@@ -122,18 +126,6 @@ function isHabitat(x: unknown): x is HabitatDef {
   return isObj(x) && typeof x.id === 'string' && Array.isArray(x.slots) && typeof x.method === 'string';
 }
 
-function isTrainerDef(x: unknown): x is TrainerDef {
-  return isObj(x) && typeof x.id === 'string' && typeof x.role === 'string' && isObj(x.team);
-}
-
-function isHallDef(x: unknown): x is HallDef {
-  return isObj(x) && typeof x.hallMasterId === 'string' && Array.isArray(x.juniorTrainerIds);
-}
-
-function isPlacement(x: unknown): x is TrainerPlacement {
-  return isObj(x) && typeof x.trainerId === 'string' && typeof x.areaId === 'string';
-}
-
 function isTrigger(x: unknown): x is RegionTrigger {
   return isObj(x) && typeof x.id === 'string' && typeof x.on === 'string' && Array.isArray(x.script);
 }
@@ -173,40 +165,54 @@ function buildPack(folder: string): RegionPack | null {
     (t) => t.id,
   );
   const tm = modsFor(trainerMods, folder)[0] ?? {};
-  const trainers = uniqueById(arraysOf(exportsEnding(tm, '_TRAINERS'), isTrainerDef), (t) => t.id as string);
-  const staff = arraysOf(exportsEnding(tm, '_CHAMPIONSHIP_STAFF'), isTrainerDef);
-  const allTrainers = uniqueById([...trainers, ...staff], (t) => t.id as string);
-  const placements = arraysOf(exportsEnding(tm, '_PLACEMENTS'), isPlacement);
-  const halls = arraysOf(exportsEnding(tm, '_HALLS'), isHallDef);
-  const councilIds = (exportsEnding(tm, '_COUNCIL_IDS').find(Array.isArray) ?? []) as TrainerId[];
-  const championId = exportsEnding(tm, '_CHAMPION_ID').find((x) => typeof x === 'string') as
-    | TrainerId
-    | undefined;
-  const entrantNames = (exportsEnding(tm, '_ENTRANT_NAMES').find(Array.isArray) ?? []) as string[];
-  const returning = (exportsEnding(tm, '_RETURNING').find(Array.isArray) ?? []) as ReturningEntrant[];
-  const rosterFamilies = Object.keys(tm)
-    .filter((k) => k.endsWith('RosterFamilies') && typeof tm[k] === 'function')
-    .map((k) => tm[k] as RegionPack['rosterFamilies'])[0];
-  // Hall order is the region's `hallIds` (story order); halls it does not list follow.
-  const order = new Map(def.hallIds.map((id, i) => [id as string, i]));
-  const sortedHalls = [...halls].sort(
-    (a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99) || (a.id < b.id ? -1 : 1),
-  );
+  const t = extractTrainerData(tm, def);
   return {
     id: def.id,
-    def,
+    def: { ...def, hallIds: t.hallOrder },
     habitats,
     triggers,
     ...(catalog ? { catalog } : {}),
-    trainers: allTrainers,
-    placements,
-    halls: sortedHalls,
-    councilIds,
-    ...(championId ? { championId } : {}),
-    entrantNames,
-    returning,
-    ...(rosterFamilies ? { rosterFamilies } : {}),
+    trainers: t.trainers,
+    placements: t.placements,
+    halls: t.halls,
+    councilIds: t.councilIds,
+    ...(t.championId ? { championId: t.championId } : {}),
+    entrantNames: t.entrantNames,
+    returning: t.returning,
+    ...(t.rosterFamilies
+      ? { rosterFamilies: t.rosterFamilies }
+      : catalog
+        ? {
+            rosterFamilies: (db: Pick<ContentDb, 'families' | 'forms'>) => catalogRosterFamilies(catalog, db),
+          }
+        : {}),
   };
+}
+
+/**
+ * The roster families of a region that exports none (the Starwell Desert leaves it to the
+ * game): every non-legendary family whose first stage and every final-stage form are in the
+ * region's catalog and whose final forms share one type set (the rule Canopy's
+ * `canopyRosterFamilies` applies). Sorted by family id.
+ */
+export function catalogRosterFamilies(
+  catalog: RegionCatalog,
+  db: Pick<ContentDb, 'families' | 'forms'>,
+): RosterFamilyLike[] {
+  const inCatalog = new Set<string>([...catalog.exclusive, ...catalog.shared]);
+  const out: RosterFamilyLike[] = [];
+  for (const fam of db.families.values()) {
+    const forms = fam.forms.map((id) => db.forms.get(id)).filter((f) => f !== undefined);
+    const root = db.forms.get(fam.root);
+    if (!root || !inCatalog.has(root.id) || root.legendary) continue;
+    const top = Math.max(...forms.map((f) => f.stage));
+    const finals = forms.filter((f) => f.stage === top);
+    const key = (t: readonly TypeId[]) => [...t].sort().join('/');
+    const first = finals[0];
+    if (!first || !finals.every((f) => inCatalog.has(f.id) && key(f.types) === key(first.types))) continue;
+    out.push({ familyId: fam.id, types: [...first.types] });
+  }
+  return out.sort((a, b) => (a.familyId < b.familyId ? -1 : 1));
 }
 
 let cached: ReadonlyMap<RegionId, RegionPack> | null = null;

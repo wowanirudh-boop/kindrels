@@ -5,8 +5,9 @@
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import type { RegionId } from '../../contracts/ids';
 import type { RegionDef } from '../../contracts/world';
+import { type CompiledArea, compileArea } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
-import { championshipPlacements } from './championship';
+import { championshipPlacements, isAreaSource, registrarTile } from './championship';
 import { regionPacks } from './regions';
 import { campaignPlacements } from './trainers';
 
@@ -14,7 +15,19 @@ type AreaSourceLike = { objects?: readonly unknown[] };
 
 /** The area sources with every placed region trainer added (sources are not changed in place). */
 export function withCampaignPlacements<S extends AreaSourceLike>(sources: Map<string, S>): Map<string, S> {
-  const extra = campaignPlacements();
+  const compiled = new Map<string, CompiledArea | null>();
+  const areaOf = (id: string) => {
+    if (!compiled.has(id)) {
+      const src = sources.get(id) as unknown;
+      compiled.set(id, isAreaSource(src) ? (compileArea(src).area ?? null) : null);
+    }
+    return compiled.get(id) ?? null;
+  };
+  // Trainers placed by area only (the Fjord Isles) stand on a free tile found like the registrar's.
+  const extra = campaignPlacements((areaId, taken) => {
+    const area = areaOf(areaId);
+    return area ? (registrarTile(area, taken) ?? registrarTile(area, taken, true)) : undefined;
+  });
   for (const [area, list] of championshipPlacements(sources, extra))
     extra.set(area, [...(extra.get(area) ?? []), ...list]);
   const out = new Map<string, S>();

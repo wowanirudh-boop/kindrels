@@ -85,6 +85,14 @@ const STEPS = [
 export function registrarTile(
   area: CompiledArea,
   extraObjects: readonly { x: number; y: number }[] = [],
+  /**
+   * Loose: the walk also crosses water (the region's travel items reach it), habitat zones may
+   * cover the tile (encounter tiles never do: `plain`), and only the tile itself must be plain
+   * and clear, with at least three of its four neighbours plain and free, so a path past it
+   * stays open (track I6: trainers placed by area only, in areas with no fully open 3×3 patch,
+   * such as the Fjord Isles' sounds).
+   */
+  loose = false,
 ): { x: number; y: number; facing: NpcObject['facing'] } | undefined {
   const { width: w, height: h, spawn } = area;
   const idx = (x: number, y: number) => y * w + x;
@@ -102,10 +110,19 @@ export function registrarTile(
     !taken.has(idx(x, y)) &&
     !warps.has(idx(x, y)) &&
     !area.gates.some((g) => inRect(g.rect, x, y)) &&
-    !area.habitats.some((z) => inRect(z.rect, x, y));
+    (loose || !area.habitats.some((z) => inRect(z.rect, x, y)));
+  const walkable = (x: number, y: number) =>
+    loose
+      ? x >= 0 && y >= 0 && x < w && y < h && ((area.flags[idx(x, y)] ?? 0) & TILE_FLAGS.SOLID) === 0
+      : plain(x, y);
   const fits = (x: number, y: number) => {
     if (x < 1 || y < 1 || x > w - 2 || y > h - 2) return false;
     if (Math.abs(x - spawn.x) + Math.abs(y - spawn.y) < 2) return false;
+    if (loose) {
+      if (!plain(x, y) || !clear(x, y)) return false;
+      const open = STEPS.filter(([dx, dy]) => plain(x + dx, y + dy) && !taken.has(idx(x + dx, y + dy)));
+      return open.length >= 3;
+    }
     for (let dy = -1; dy <= 1; dy++)
       for (let dx = -1; dx <= 1; dx++) if (!plain(x + dx, y + dy) || !clear(x + dx, y + dy)) return false;
     return true;
@@ -123,7 +140,7 @@ export function registrarTile(
     for (const [sx, sy] of STEPS) {
       const nx = x + sx;
       const ny = y + sy;
-      if (!plain(nx, ny) || seen.has(idx(nx, ny)) || taken.has(idx(nx, ny))) continue;
+      if (!walkable(nx, ny) || seen.has(idx(nx, ny)) || taken.has(idx(nx, ny))) continue;
       seen.add(idx(nx, ny));
       queue.push([nx, ny]);
     }
@@ -131,7 +148,7 @@ export function registrarTile(
   return undefined;
 }
 
-const isAreaSource = (x: unknown): x is AreaSource =>
+export const isAreaSource = (x: unknown): x is AreaSource =>
   typeof x === 'object' && x !== null && Array.isArray((x as AreaSource).ground) && 'legend' in x;
 
 /**

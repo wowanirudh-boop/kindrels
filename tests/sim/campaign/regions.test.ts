@@ -55,8 +55,9 @@ describe('region packs', () => {
     expect(new Set(ids).size).toBe(ids.length);
     const triggers = campaignTrainerTriggers();
     expect(triggers.map((t) => t.target).sort()).toEqual([...ids].sort());
-    const objects = [...campaignPlacements().values()].flat();
-    expect(objects.length).toBe(placed.length);
+    const tiled = placed.filter((t) => t.placement.x !== undefined);
+    expect([...campaignPlacements().values()].flat().length).toBe(tiled.length);
+    // Trainers placed by area only (the Fjord Isles) get a free tile when laid over the areas.
     const laid = withCampaignPlacements(areas);
     for (const t of placed)
       expect(
@@ -89,11 +90,21 @@ describe('region packs', () => {
     }
   });
 
-  it('canopy has its T24 data: six halls, a High Council and a champion', () => {
-    const c = regionPack('canopy' as RegionId);
-    expect(c?.halls.length).toBe(6);
-    expect(c?.councilIds.length).toBeGreaterThan(0);
-    expect(c?.championId).toBeTruthy();
+  it('every region has its T24 data: halls in order, placed trainers, High Council, champion', () => {
+    const db = sliceDb();
+    for (const id of REGION_IDS) {
+      const p = regionPack(id as RegionId);
+      expect(p, id).toBeDefined();
+      if (!p) continue;
+      expect(p.halls.length, `${id} halls`).toBeGreaterThan(0);
+      expect(p.def.hallIds.length, `${id} hall order`).toBe(p.halls.length);
+      expect(p.placements.length, `${id} placements`).toBeGreaterThan(0);
+      expect(p.councilIds.length, `${id} council`).toBeGreaterThan(0);
+      for (const c of p.councilIds) expect(p.trainers.find((t) => t.id === c)?.role).toBe('councillor');
+      expect(p.trainers.find((t) => t.id === p.championId)?.role, `${id} champion`).toBe('champion');
+      expect(p.rosterFamilies?.(db).length ?? 0, `${id} roster families`).toBeGreaterThan(0);
+      expect(p.entrantNames.length, `${id} names`).toBeGreaterThan(0);
+    }
     expect(CONTENT.forms.size).toBeGreaterThan(0);
   });
 });

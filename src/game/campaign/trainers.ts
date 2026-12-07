@@ -104,13 +104,28 @@ export function campaignTrainerTriggers(): CampaignTrigger[] {
 
 export type NpcObject = { kind: 'npc'; id: string; x: number; y: number; facing: TrainerPlacement['facing'] };
 
-/** The NPC objects of every placed region trainer, by area. */
-export function campaignPlacements(): Map<string, NpcObject[]> {
+/** Finds a free tile in an area for a trainer the data placed by area only. */
+export type TileFinder = (
+  areaId: string,
+  taken: readonly { x: number; y: number }[],
+) => { x: number; y: number; facing: NpcObject['facing'] } | undefined;
+
+/**
+ * The NPC objects of every placed region trainer, by area. Trainers placed by area only get a
+ * tile from `tileFor` (skipped without one, or when the area has no free tile).
+ */
+export function campaignPlacements(tileFor?: TileFinder): Map<string, NpcObject[]> {
   const out = new Map<string, NpcObject[]>();
-  for (const { placement: p } of placedTrainers()) {
-    const list = out.get(p.areaId) ?? [];
-    list.push({ kind: 'npc', id: p.trainerId, x: p.x, y: p.y, facing: p.facing });
-    out.set(p.areaId, list);
-  }
+  const placed = placedTrainers();
+  const add = (areaId: string, o: NpcObject) => out.set(areaId, [...(out.get(areaId) ?? []), o]);
+  for (const { placement: p } of placed)
+    if (p.x !== undefined && p.y !== undefined)
+      add(p.areaId, { kind: 'npc', id: p.trainerId, x: p.x, y: p.y, facing: p.facing });
+  if (tileFor)
+    for (const { placement: p } of placed) {
+      if (p.x !== undefined && p.y !== undefined) continue;
+      const tile = tileFor(p.areaId, out.get(p.areaId) ?? []);
+      if (tile) add(p.areaId, { kind: 'npc', id: p.trainerId, ...tile });
+    }
   return out;
 }
