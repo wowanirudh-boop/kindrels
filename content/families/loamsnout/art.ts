@@ -49,30 +49,46 @@ function star(cx: number, cy: number, r: number, n: number, len: number, w = 13)
  * A spade hand: a furred forearm from shoulder to wrist, a pink palm reaching on along `ang`
  * (degrees), a finger seam and `n` ochre claws raking further along `ang`.
  */
-function hand(sh: XY, wr: XY, t: number, pw: number, ph: number, ang: number, n: number, cl: number) {
+function hand(
+  sh: XY,
+  wr: XY,
+  t: number,
+  pw: number,
+  ph: number,
+  ang: number,
+  n: number,
+  cl: number,
+  elbow?: XY,
+) {
   const a = (ang * Math.PI) / 180;
   const ux = Math.cos(a);
   const uy = Math.sin(a);
   const cx = wr[0] + ux * pw * 0.6;
   const cy = wr[1] + uy * pw * 0.6;
-  const out = [
-    ca('base', sh[0], sh[1], wr[0], wr[1], t, t * 0.85),
+  const out = elbow
+    ? [
+        ca('base', sh[0], sh[1], elbow[0], elbow[1], t * 1.15, t),
+        sub(ca('base', elbow[0], elbow[1], wr[0], wr[1], t, t * 0.85), 0.5),
+        sub(tuft('base', elbow, [elbow[0] - t * 1.3, elbow[1] + t * 0.4], 3, t * 1.2), 0.45),
+      ]
+    : [ca('base', sh[0], sh[1], wr[0], wr[1], t, t * 0.85)];
+  out.push(
     sub(el('second', r1(cx), r1(cy), pw, ph, ang), 0.5),
     lw(
       `M${r1(cx - ux * pw * 0.5)} ${r1(cy - uy * pw * 0.5)}L${r1(cx + ux * pw * 0.6)} ${r1(cy + uy * pw * 0.6)}`,
       0.6,
     ),
-  ];
+  );
   const pts: XY[] = [];
   for (let i = 0; i < n; i++) {
-    const off = (i / Math.max(1, n - 1) - 0.5) * ph * 1.3;
+    const off = (i / Math.max(1, n - 1) - 0.5) * ph * (n > 3 ? 1.9 : 1.3);
     pts.push([r1(cx + ux * pw * 0.8 - uy * off), r1(cy + uy * pw * 0.8 + ux * off)]);
   }
-  out.push(...claws('accent', pts, cl, ang, 0.25));
+  out.push(...claws('accent', pts, cl, ang + 15, 0.35));
   return out;
 }
 
-const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) =>
+const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, clawed = true) =>
   limb({
     hip,
     knee,
@@ -84,7 +100,7 @@ const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) =>
     footFill: 'second',
     footLen: 32,
     toes: 3,
-    claws: 'accent',
+    ...(clawed ? { claws: 'accent' as const } : {}),
   });
 
 /** Velvet nap: short soft strokes. */
@@ -187,7 +203,7 @@ const loambore = form({
   pieces: [
     pc('footF', 'legBF', 1, ...hind([-84, -90], [-104, -56], [-124, -16], 17, 14)),
     pc('handF', 'legFF', 1, ...hand([40, -70], [62, -30], 15, 16, 12, 15, 3, 16)),
-    tail([-90, -116], [-104, -156], 13),
+    tail([-90, -116], [-100, -170], 13),
     px(
       'body',
       'body',
@@ -238,7 +254,7 @@ const loambore = form({
   motion: motion('breathe', 'lunge', 0.45, 0.035),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a stretched digger, rump high, spade paws driven into a mound with the nose star above it',
-  k: 0.86,
+  k: 0.85,
   dx: -2,
 });
 
@@ -252,7 +268,7 @@ const loamhulk = form({
   surface: 'fur',
   pieces: [
     pc('handF', 'legFF', 1, ...hand([-26, -140], [-14, -40], 26, 24, 16, 8, 4, 26)),
-    pc('footF', 'legBF', 1, ...hind([-98, -54], [-90, -34], [-104, -16], 17, 14)),
+    pc('footF', 'legBF', 1, ...hind([-98, -54], [-90, -34], [-104, -16], 17, 14, false)),
     tail([-108, -56], [-128, -44], 13),
     px(
       'body',
@@ -266,7 +282,6 @@ const loamhulk = form({
       ...nap([
         [-84, -76],
         [-56, -52],
-        [-50, -104],
       ]),
       ln('M-58 -116Q-46 -80 -36 -44'),
       ln('M-74 -40Q-50 -30 -20 -34'),
@@ -282,15 +297,12 @@ const loamhulk = form({
         [-4, -182, 4, -198, 20, -202, 32, -192, 28, -178, 12, -174],
         [40, -172, 50, -186, 64, -182, 70, -168, 60, -156, 46, -158],
       ],
-      [
-        [-2, -170, 8],
-        [-34, -150, 8],
-      ],
+      [[-2, -170, 8]],
     ),
     pc('foot', 'legBN', 5, ...hind([-76, -56], [-62, -34], [-76, -16], 22, 15)),
-    pc('hand', 'legFN', 5, ...hand([10, -140], [28, -40], 30, 26, 17, 8, 5, 30)),
+    pc('hand', 'legFN', 5, ...hand([10, -140], [30, -40], 28, 26, 17, 8, 4, 32, [-10, -92])),
     head(74, -92, 32, 106, -72),
-    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(112, -68, 13, 9, 19)),
+    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(112, -68, 13, 8, 19)),
   ],
   eyes: {
     style: 'stern',
@@ -308,8 +320,9 @@ const loamhulk = form({
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a full ring of nose rays held low between huge shovel forelimbs, under a ruff of packed earth',
-  k: 0.88,
+  k: 0.83,
   dx: -2,
+  dy: -4,
 });
 
 /** The leached hide: an acid crust with ragged edges and lumpy sulphur blisters set into it. */
@@ -335,8 +348,8 @@ const leachmaul = form({
   surface: 'fur',
   pieces: [
     pc('handF', 'legFF', 1, ...hand([-18, -116], [-8, -40], 24, 22, 15, 8, 4, 24)),
-    pc('footF', 'legBF', 1, ...hind([-100, -60], [-88, -38], [-104, -16], 17, 14)),
-    tail([-108, -74], [-118, -116], 13),
+    pc('footF', 'legBF', 1, ...hind([-100, -60], [-88, -38], [-104, -16], 17, 14, false)),
+    tail([-106, -84], [-108, -148], 13),
     px(
       'body',
       'body',
@@ -354,16 +367,16 @@ const leachmaul = form({
       'M-96 -104C-84 -150 20 -170 62 -124L54 -112Q42 -122 32 -108Q14 -120 0 -104Q-22 -118 -40 -106Q-58 -120 -72 -104Q-86 -114 -96 -104Z',
       [
         [-56, -138, 16, 10, -20],
-        [-20, -152, 20, 12, -8],
+        [-20, -160, 20, 15, -8],
         [20, -146, 14, 10, 18],
         [-34, -124, 10, 7, 10],
       ],
       [[-12, -102]],
     ),
     pc('foot', 'legBN', 5, ...hind([-78, -62], [-62, -38], [-78, -16], 22, 15)),
-    pc('hand', 'legFN', 5, ...hand([16, -118], [30, -40], 28, 24, 16, 8, 5, 28)),
+    pc('hand', 'legFN', 5, ...hand([16, -118], [32, -40], 26, 24, 16, 8, 4, 30, [-2, -82])),
     head(78, -84, 32, 110, -64),
-    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(116, -60, 12, 9, 18)),
+    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(116, -60, 12, 8, 18)),
   ],
   eyes: {
     style: 'sleepy',
@@ -382,7 +395,7 @@ const leachmaul = form({
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'the nose star between heavy shovel forelimbs, the back leached into an acid crust of sulphur blisters',
-  k: 0.88,
+  k: 0.87,
   dx: -2,
 });
 

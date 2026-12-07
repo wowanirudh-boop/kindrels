@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, lf, limb, ln, lw, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'lindhelm';
 /** Deep sea-green hide, a pale belly, steel crest and neck plates, dark teal flippers and fins. */
@@ -76,7 +91,12 @@ const lindhelm = form({
         'base',
         'M-128 -98C-120 -160 -40 -170 2 -146C30 -132 40 -160 46 -196C52 -226 62 -248 78 -262L108 -244C100 -222 102 -192 100 -164C96 -122 86 -92 60 -72C30 -46 -60 -44 -100 -56C-118 -64 -128 -78 -124 -96Z',
       ),
-      mk(pa('second', 'M108 -244C100 -222 102 -192 100 -164C96 -122 86 -92 60 -72L46 -88C62 -116 64 -150 68 -184C70 -212 78 -234 92 -252Z')),
+      mk(
+        pa(
+          'second',
+          'M108 -244C100 -222 102 -192 100 -164C96 -122 86 -92 60 -72L46 -88C62 -116 64 -150 68 -184C70 -212 78 -234 92 -252Z',
+        ),
+      ),
       plate(74, -242),
       plate(60, -220),
       plate(52, -196),
@@ -105,7 +125,10 @@ const lindhelm = form({
       sub(ci('extra', 142, -250, 8.5), 0.4),
       ln('M148 -236Q128 -228 106 -240'),
       // The steel crest grows from the skull: a brow ridge over the eye swept back into a blade.
-      sub(pa('accent', 'M124 -262Q104 -288 78 -280L34 -300Q54 -280 66 -254Q78 -262 90 -262Q106 -270 124 -262Z'), 0.5),
+      sub(
+        pa('accent', 'M124 -262Q104 -288 78 -280L34 -300Q54 -280 66 -254Q78 -262 90 -262Q106 -270 124 -262Z'),
+        0.5,
+      ),
       lw('M100 -276Q74 -280 46 -294', 0.7),
     ),
   ],

@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['dragon', 'metal'],
-      change: 'single form: a heavy body on four flippers, a long low body, a plated neck flowing up from the chest and a crested head',
+      change:
+        'single form: a heavy body on four flippers, a long low body, a plated neck flowing up from the chest and a crested head',
       anatomy: ['legs', 'tail', 'jaws', 'fins', 'horns'],
     },
   ],
