@@ -1,0 +1,278 @@
+/**
+ * NPC team building (trainers-competition draft §3.1 and track TC4). A team is built when its
+ * battle is built and never stored: levels come from the region's band and the trainer's
+ * `relLevel`, the stage from `storyPos`, the kit from the kit tier, and every Kindrel from the
+ * Kindrel pipeline. The result is deterministic for a save seed and trainer.
+ */
+import { bandFor, type LevelBand } from '../../contracts/bands';
+import type { BattleFormat } from '../../contracts/battle';
+import type { ContentDb } from '../../contracts/content';
+import type { FormDef } from '../../contracts/form';
+import {
+  type CallId,
+  type ClassId,
+  type FormId,
+  type ItemId,
+  type MoveId,
+  type RegionId,
+  type TalentId,
+  TYPE_IDS,
+  type TypeId,
+} from '../../contracts/ids';
+import type { Kindrel, LevelMoveset } from '../../contracts/kindrel';
+import type { CreateRng, Rng } from '../../contracts/rng';
+import { TALENT_ALLOWANCE } from '../../contracts/talent';
+import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../contracts/trainer';
+import { matchup, type TypeChart } from '../../contracts/typechart';
+import { createKindrel, formTalentNodes, LOADOUT_MOVE_SLOTS, seedNpcExpertise } from '../progression/kindrel';
+import { makeLevelMoveset } from '../progression/learnsets';
+import { combine32, createRng, fnv1a32 } from '../rng';
+import { mintKindrelUid } from '../save';
+import {
+  aiTierFor,
+  KIT_UNLOCK,
+  KIT0_MOVE_COUNT,
+  kitTierFor,
+  movesetKitTier,
+  NPC_HEAL_ITEMS,
+  type NpcAiTier,
+  type NpcKitTier,
+  npcExpertisePoints,
+  npcMemberLevel,
+  npcStage,
+} from '../scaling';
+import { npcCallIds } from './calls';
+
+/** What team building needs to know about the moment (draft §4 `ScalingCtx`). */
+export interface ScalingCtx {
+  /** Completed regions when the trainer's region was first entered. */
+  k: number;
+  /** The band stored at first entry (REVIEW.md C16); defaults to `bandFor(k)`. */
+  band?: LevelBand;
+  difficulty: Difficulty;
+  saveSeed: number;
+  /** The capture region for a trainer whose `regionId` is `'global'`. */
+  regionId?: RegionId;
+  /** Whole stages added to every member's stage (a faction doctrine, draft D13). */
+  stageBias?: number;
+  /** Per-difficulty level factors in per mille; defaults to `DIFFICULTY_LEVEL_FACTOR`. */
+  levelFactors?: Readonly<Record<Difficulty, number>>;
+}
+
+export type NpcTeamDb = Pick<
+  ContentDb,
+  'families' | 'forms' | 'moves' | 'archetypes' | 'calls' | 'typeChart'
+>;
+
+export interface NpcTeamDeps {
+  db: NpcTeamDb;
+  /** Moves for a form at a level; defaults to T9's `makeLevelMoveset(db)`. */
+  moveset?: LevelMoveset;
+  /** The heal item NPCs carry from kit tier 1; none when omitted. */
+  healItemId?: ItemId;
+  /** Defaults to the engine's sfc32. */
+  createRng?: CreateRng;
+}
+
+export interface NpcTeam {
+  trainerId: TrainerDef['id'];
+  format: BattleFormat;
+  aiTier: NpcAiTier;
+  kitTier: NpcKitTier;
+  /** The mechanical class, from kit tier 2. */
+  classId?: ClassId;
+  callIds: CallId[];
+  items: Partial<Record<ItemId, number>>;
+  /** Expertise points seeded on every member, and the types they were seeded against. */
+  expertisePoints: number;
+  threats: TypeId[];
+  kindrels: Kindrel[];
+}
+
+export class NpcTeamError extends Error {
+  override name = 'NpcTeamError';
+}
+
+/** The seed of a trainer's team stream: the save seed combined with the trainer id. */
+export function teamSeed(saveSeed: number, trainerId: string): number {
+  return combine32(saveSeed >>> 0, fnv1a32(trainerId));
+}
+
+function familyForms(db: NpcTeamDb, m: TeamMemberTemplate): FormDef[] {
+  const fam = db.families.get(m.familyId);
+  if (!fam) throw new NpcTeamError(`unknown family "${m.familyId}"`);
+  return fam.forms.map((id) => {
+    const f = db.forms.get(id);
+    if (!f) throw new NpcTeamError(`family "${fam.id}" lists unknown form "${id}"`);
+    return f;
+  });
+}
+
+/** The form a member fields: its override, else the stage story position picks (branches drawn). */
+export function memberForm(db: NpcTeamDb, m: TeamMemberTemplate, stage: number, rng: Rng): FormDef {
+  if (m.formOverride !== undefined) {
+    const f = db.forms.get(m.formOverride);
+    if (!f) throw new NpcTeamError(`unknown form override "${m.formOverride}"`);
+    return f;
+  }
+  const forms = familyForms(db, m);
+  const best = Math.max(...forms.filter((f) => f.stage <= stage).map((f) => f.stage));
+  const pool = forms.filter((f) => f.stage === best).sort((a, b) => (a.id < b.id ? -1 : 1));
+  return pool.length === 1 ? (pool[0] as FormDef) : rng.pick(pool);
+}
+
+/** Number of stages in a member's family. */
+export function familyStageCount(db: NpcTeamDb, m: TeamMemberTemplate): number {
+  return Math.max(...familyForms(db, m).map((f) => f.stage));
+}
+
+/** Attacking types at least 2× against some member (dual types multiply). */
+export function threatsTo(forms: readonly Pick<FormDef, 'types'>[], chart: TypeChart): TypeId[] {
+  return TYPE_IDS.filter((t) => forms.some((f) => f.types.reduce((x, d) => x * matchup(chart, t, d), 1) > 1));
+}
+
+/**
+ * Authored talents a member owns: one from `KIT_UNLOCK.authoredTalent`, all of them from
+ * `talentsToCap`, within the creature's cap (points = level, one capstone, the tier-4
+ * allowance, exclusive groups, stage gates). Nodes the chosen form does not offer are skipped.
+ */
+export function npcTalents(
+  db: Pick<ContentDb, 'archetypes'>,
+  form: FormDef,
+  level: number,
+  authored: readonly TalentId[],
+  kit: NpcKitTier,
+): TalentId[] {
+  if (kit < KIT_UNLOCK.authoredTalent) return [];
+  const limit = kit >= KIT_UNLOCK.talentsToCap ? Number.POSITIVE_INFINITY : 1;
+  const nodes = formTalentNodes(db, form);
+  const out: TalentId[] = [];
+  const groups = new Set<string>();
+  let budget = level;
+  let tier4 = 0;
+  let capstones = 0;
+  for (const id of authored) {
+    if (out.length >= limit) break;
+    const n = nodes.get(id);
+    if (!n || out.includes(id) || n.cost > budget) continue;
+    if (n.minStage !== undefined && form.stage < n.minStage) continue;
+    if (n.tier === 4 && tier4 >= TALENT_ALLOWANCE.tier4) continue;
+    if (n.tier === 5 && capstones >= TALENT_ALLOWANCE.capstones) continue;
+    if (n.exclusiveGroup !== undefined && groups.has(n.exclusiveGroup)) continue;
+    out.push(id);
+    budget -= n.cost;
+    if (n.tier === 4) tier4++;
+    if (n.tier === 5) capstones++;
+    if (n.exclusiveGroup !== undefined) groups.add(n.exclusiveGroup);
+  }
+  return out;
+}
+
+/** The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0). */
+export function npcMoves(
+  m: TeamMemberTemplate,
+  formId: FormId,
+  level: number,
+  kit: NpcKitTier,
+  moveset: LevelMoveset,
+): MoveId[] {
+  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0)
+    return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
+  const moves = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
+  return moves.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
+}
+
+function equip(k: Kindrel, moves: readonly MoveId[]): Kindrel {
+  const library = [...k.library];
+  for (const id of moves)
+    if (!library.some((l) => l.moveId === id)) library.push({ moveId: id, masteryPts: 0 });
+  const slots: (MoveId | null)[] = [...moves];
+  while (slots.length < LOADOUT_MOVE_SLOTS) slots.push(null);
+  return { ...k, library, loadout: { ...k.loadout, moves: slots } };
+}
+
+/**
+ * Builds a trainer's team for a battle. Throws `NpcTeamError` on bad data, including two
+ * members that resolve to the same form.
+ */
+export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeamDeps): NpcTeam {
+  const { db } = deps;
+  const moveset = deps.moveset ?? makeLevelMoveset(db);
+  const rng = (deps.createRng ?? createRng)(teamSeed(ctx.saveSeed, trainer.id));
+  const band = ctx.band ?? bandFor(ctx.k);
+  const aiTier = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
+  if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
+  if (trainer.team.members.length === 0) throw new NpcTeamError(`trainer "${trainer.id}" has no team`);
+
+  const [p0, p1] = trainer.relLevel;
+  const acePos = rng.int(p0, p1);
+  const uidRng = rng.fork('uid');
+  const classId = kit >= KIT_UNLOCK.classPerks ? trainer.classId : undefined;
+
+  const forms: FormDef[] = [];
+  const usedItems = new Set<ItemId>();
+  const uids = new Set<string>();
+  const built: Kindrel[] = [];
+  for (const [i, m] of trainer.team.members.entries()) {
+    const stage = npcStage(familyStageCount(db, m), trainer.storyPos, trainer.role, ctx.stageBias ?? 0);
+    const form = memberForm(db, m, stage, rng.fork(`member:${i}`));
+    if (forms.some((f) => f.id === form.id))
+      throw new NpcTeamError(`trainer "${trainer.id}" fields form "${form.id}" twice`);
+    forms.push(form);
+    const level = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
+    let heldItem: ItemId | undefined;
+    if (kit >= KIT_UNLOCK.heldItems && m.heldItem !== undefined && !usedItems.has(m.heldItem)) {
+      heldItem = m.heldItem;
+      usedItems.add(heldItem);
+    }
+    const uid = mintKindrelUid(uidRng, uids);
+    uids.add(uid);
+    let k = createKindrel(
+      {
+        uid,
+        formId: form.id,
+        level,
+        capture: {
+          method: 'npc',
+          regionId,
+          gameDay: 0,
+          realTime: 0,
+          level,
+          formId: form.id,
+          originalTrainer: trainer.id,
+          ...(classId !== undefined ? { classId } : {}),
+        },
+        ...(heldItem !== undefined ? { heldItem } : {}),
+      },
+      db,
+    );
+    k = equip(k, npcMoves(m, form.id, level, kit, moveset));
+    k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
+    built.push(k);
+  }
+
+  const threats = threatsTo(forms, db.typeChart);
+  const expertisePoints = npcExpertisePoints(trainer.role, ctx.k);
+  const kindrels =
+    expertisePoints > 0 && threats.length > 0
+      ? built.map((k) => seedNpcExpertise(k, threats, expertisePoints))
+      : built;
+
+  const items: Partial<Record<ItemId, number>> = {};
+  if (kit >= KIT_UNLOCK.healItem && deps.healItemId !== undefined) items[deps.healItemId] = NPC_HEAL_ITEMS;
+
+  return {
+    trainerId: trainer.id,
+    format: trainer.format,
+    aiTier,
+    kitTier: kit,
+    ...(classId !== undefined ? { classId } : {}),
+    callIds: npcCallIds(kit, trainer.format, db.calls),
+    items,
+    expertisePoints,
+    threats,
+    kindrels,
+  };
+}
