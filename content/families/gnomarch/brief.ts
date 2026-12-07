@@ -1,0 +1,50 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('gnomarch'),
+  version: 1,
+  concept:
+    'The night beast of the sun-clock pillars: a colossal humped hyena-bear whose shoulder hump carries a slanted basalt gnomon; its shadow tells the hours.',
+  inspiration: [
+    'the sloping, heavy-shouldered build of hyenas and cave bears',
+    'sundials and obelisk gnomons: a slanted blade and the hour lines its shadow sweeps',
+  ],
+  catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
+  habitats: ['the sun-clock pillars', 'the dune sea at night'],
+  plan: 'heavy',
+  motion: 'slow breathe idle; slam attack (the gnomon falls like a clock hand)',
+  typeLogic:
+    'Dark: it is the living shadow of the sun-clock, night-coloured, and walks only after the sun has set.',
+  palette: { base: '#463A7A', second: '#EADFC4', accent: '#F0B43C', extra: '#221D33' },
+  typeCueSlot: 'base',
+  shapeCues: { dark: 'crescent-hooked claws and mane locks, a hooked gnomon blade, near-black indigo hide' },
+  hook: 'a tall slanted basalt gnomon blade rising from the shoulder hump, edged in gold',
+  anchors: [
+    'massive shoulder hump over a sloping back',
+    'gold sun-clock hour lines fanning over the flank',
+    'bone-cream muzzle, belly and hooked claws',
+  ],
+  eyes: 'stern, two, small and deep-set with gold irises; a heavy brow; a long muzzle with a dark nose',
+  stages: [
+    {
+      formId: formId('gnomarch'),
+      name: 'Gnomarch',
+      stage: 1,
+      cls: 'colossal',
+      scale: 1,
+      types: ['dark'],
+      change: 'single form: legendary',
+      anatomy: ['legs', 'jaws', 'claws', 'tail'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Roster: other heavy-plan beasts; the gnomon blade and hour lines are unique to it.',
+    'Archetypes avoided: a dark wolf with a red mane; a bear with a ring on its chest; a black dog with horns and bone plates.',
+    'The blade grows from the hump as bone, never as a worn object or a saddle.',
+  ],
+  nameNotes:
+    'Slot sw-leg-01. Gnomon (the sundial blade) + -arch (ruler, also the arch of the shadow). Legendary: no shared family sound needed.',
+  alternates: ['Gnomaw', 'Gloamdial'],
+  lore: 'Pilgrims at the sun-clock pillars say the hours never end until Gnomarch lies down.',
+};
