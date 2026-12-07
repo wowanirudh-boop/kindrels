@@ -4,7 +4,6 @@ import {
   ci,
   claws,
   form,
-  jointLeg,
   lf,
   motion,
   pa,
@@ -81,9 +80,15 @@ function legs(n: number, ts: number[], rad: number, reach: number, flip: number,
     const knee: XY = [r(x + d), r(y + s + 10)];
     const ankle: XY = [r(x + d * 1.7), -16];
     const foot: XY = [r(x + d * 2.3), -6];
-    const out = jointLeg('second', [hip, knee, ankle, foot], rad);
-    if (rings) out.push(ci('accent', knee[0], knee[1], rad * 0.85));
-    return n ? out : out;
+    const seg = (a: XY, b: XY, w: number) => ca('second', a[0], a[1], b[0], b[1], w, w * 0.92);
+    const parts = [seg(hip, knee, rad), seg(knee, ankle, rad * 0.92), seg(ankle, foot, rad * 0.86)];
+    if (!rings) return parts.slice(0, n);
+    return [
+      parts[0] as Prim,
+      sub(parts[1] as Prim, 0.45),
+      sub(parts[2] as Prim, 0.45),
+      sub(ci('accent', knee[0], knee[1], rad * 0.85), 0.4),
+    ];
   });
 }
 
@@ -107,7 +112,7 @@ const obsipede = form({
       'legsF',
       'legBF',
       1,
-      ...legs(4, [0.14, 0.36, 0.6, 0.84], 8.1, 9, -1, false),
+      ...legs(3, [0.14, 0.36, 0.6, 0.84], 7, 10, -1, false),
       ...antenna([
         [104, -126],
         [104, -156],
@@ -121,7 +126,7 @@ const obsipede = form({
       'legs',
       'legFN',
       4,
-      ...legs(6, [0.04, 0.2, 0.36, 0.52, 0.68, 0.84], 8.2, 11, 1, true),
+      ...legs(3, [0.04, 0.2, 0.36, 0.52, 0.68, 0.84], 7, 13, 1, true),
       ca('second', -108, -60, -142, -10, 7.5, 6.5),
     ),
     px(

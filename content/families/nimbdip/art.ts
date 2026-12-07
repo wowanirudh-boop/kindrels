@@ -21,6 +21,8 @@ import {
 const family = 'nimbdip';
 /** Turquoise back, rufous-cream belly and cheek, a pale cloud-white throat, a charcoal bill. */
 const sky = { base: '#1FA3B8', second: '#EE9A5C', accent: '#EAF0F2', extra: '#26303C' };
+/** The storm final: the bill and crest slot turns storm slate. */
+const storm = { ...sky, extra: '#4A5767' };
 /** The burrow branch: the pale cloud slot turns river clay. */
 const clay = { base: '#1FA3B8', second: '#E39A5E', accent: '#A8683A', extra: '#26303C' };
 const r = Math.round;
@@ -69,11 +71,16 @@ const foot = (x: number, top: number): Prim[] => [
   ...claws('extra', [[x + 20, -8]], 10, 30, 0.3),
 ];
 
-/** Round head with the house marks: a white throat and a rufous cheek bar. */
+/** Round head with the house marks: a white throat and a rufous ear stripe from the bill base to the nape. */
 const head = (x: number, y: number, h: number): Prim[] => [
   ci('base', x, y, h),
   mk(el('accent', r(x + h * 0.55), r(y + h * 0.72), r(h * 0.6), r(h * 0.34), -8)),
-  mk(el('second', r(x + h * 0.2), r(y + h * 0.32), r(h * 0.62), r(h * 0.22), -6)),
+  mk(
+    pa(
+      'second',
+      `M${r(x + h * 0.95)} ${r(y + h * 0.08)}Q${r(x + h * 0.1)} ${r(y + h * 0.12)} ${r(x - h * 0.9)} ${r(y - h * 0.1)}Q${r(x - h * 0.2)} ${r(y + h * 0.5)} ${r(x + h * 0.95)} ${r(y + h * 0.42)}Z`,
+    ),
+  ),
   lw(
     `M${r(x - h * 0.5)} ${r(y + h * 0.66)}Q${r(x - h * 0.2)} ${r(y + h * 0.9)} ${r(x + h * 0.2)} ${r(y + h * 0.96)}`,
     0.6,
@@ -92,6 +99,23 @@ const crest = (
   tuft(fill, [x, y], [x - len, y - len * 0.45], n, spread),
   sub(tuft(fill, [x + len * 0.3, y - 4], [x - len * 0.35, y - len * 0.5], 3, spread * 0.6), 0.45),
 ];
+
+/**
+ * The storm crest: long storm-slate feathers swept back from the crown in two layers (the lower layer
+ * longer, shaded darker underneath), each upper feather tipped in pale cloud white.
+ */
+function stormCrest(x: number, y: number): Prim[] {
+  const out: Prim[] = [...feathers('extra', [x, y + 12], 168, 192, 3, 96, 26, { shrink: 0.15 })];
+  out.push(...feathers('extra', [x + 8, y], 186, 212, 3, 84, 26, { shrink: 0.2 }));
+  for (let i = 0; i < 3; i++) {
+    const a = ((186 + 13 * i) * Math.PI) / 180;
+    const l = 84 * (1 - 0.1 * i);
+    const c = Math.cos(a);
+    const sn = Math.sin(a);
+    out.push(sub(lf('accent', r(x + 8 + c * l * 0.68), r(y + sn * l * 0.68), r(x + 8 + c * l * 1.04), r(y + sn * l * 1.04), 18, 0), 0.45));
+  }
+  return out;
+}
 
 const nimbdip = form({
   id: 'nimbdip',
@@ -178,7 +202,7 @@ const nimbstorm = form({
   family,
   plan: 'avian',
   cls: 'm',
-  palette: sky,
+  palette: storm,
   surface: 'fur',
   pieces: [
     px(
@@ -198,18 +222,11 @@ const nimbstorm = form({
     px('body', 'body', 2, { belly: { fill: 'second', depth: 0.4 } }, el('base', -14, -112, 58, 70, -18)),
     px('wing', 'wingN', 3, { marking: spots }, ...wing(-10, -148, -76, -56, 42)),
     px(
-      'cloud',
+      'crest',
       'crest',
       4,
-      { surface: 'matte', role: 'feature' },
-      el('extra', -18, -198, 50, 16, 24),
-      ci('accent', -46, -204, 18),
-      ci('accent', -24, -222, 24),
-      ci('accent', 4, -230, 24),
-      sub(ci('accent', 24, -222, 16), 0.45),
-      sub(ci('accent', -8, -214, 18), 0.45),
-      lw('M-60 -190Q-30 -180 0 -198', 0.6),
-    ),
+      { role: 'feature' },
+      ...stormCrest(-2, -208),
     px('head', 'head', 5, {}, ...head(30, -178, 44)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(68, -174, 86, 34, 14)),
   ],
