@@ -1,6 +1,6 @@
 # Creature-Collecting RPG — Living Game Design Document
 
-**Version 0.55 — 7 December 2026 | Review resumed: owner decisions after MVP review | Living source of truth**
+**Version 0.56 — 7 December 2026 | Review resumed: owner decisions after MVP review | Living source of truth**
 
 This is the authoritative working design record for the creature-collecting RPG (working name: Lumari). It is separate from the medieval RTS project. It consolidates the owner's original sixteen ideas and the assistant's design refinements from 6 December 2026. It is not yet an implementation-ready specification.
 
@@ -108,6 +108,12 @@ This is the authoritative working design record for the creature-collecting RPG 
 
 **OWNER DECISION (v0.55):** Every region has an underground layer, with its own wild Kindrels and an excavation activity, as proposed above.
 
+**REQUIREMENT — APPROVED (v0.56): creature art direction (pilot review).** After comparing the first pilot (flat colour with one cel shade) with the MVP's creatures, the owner judged the pilot "cartoonish" and the MVP's look better, and said there were too many repetitive creatures. Approved: (1) code-drawn vector art with the MVP's finish: volume shading, highlights, detailed eyes with coloured irises and catchlights, markings; (2) more body plans, from 14 to about 30 (32 built), with no plan used by more than about 8% of the 360 families; (3) a second pilot of about 20 families, each on a different body plan, before production. The owner will not review the pilots; the assistant reviews them, with a blind review, and the owner will ask for changes if needed. The fixes for the MVP's weaknesses stay in force: no accessories that ignore anatomy, no detail that turns to speckle at icon size, variety by body mass rather than accessories, one size system. Supersedes the v0.53 proposal's flat style.
+
+**REQUIREMENT — APPROVED (v0.56):** Battle facing: one side-view pose per creature, the foe side mirrored. Non-creature art follows the creature style. UI look: paper and ink with an accent colour per region.
+
+**REQUIREMENT — APPROVED (v0.56): legendaries.** 40 of the 800 forms are legendaries, listed in regional catalogs. Story-linked legendaries are fought in the story but captured only in the endgame rare expeditions, so no revisit content is added.
+
 ## 5. Regional Champions League and global competition (R02)
 
 **REQUIREMENT — APPROVED (v0.8):** 64-participant knockout bracket, player + 63 NPCs. Six wins: round of 64, round of 32, round of 16, quarterfinal, semifinal, final. Then four Elite Four battles and a final stage containing the champion and region-dependent rival encounters.
@@ -126,6 +132,10 @@ This is the authoritative working design record for the creature-collecting RPG 
 
 **REQUIREMENT — APPROVED (v0.53):** The top 3 of the 64 entrants are decided by a knockout bracket with a third-place match: the winner, the runner-up and the winner of the third-place match advance to the Elite Four and beyond.
 
+**REQUIREMENT — APPROVED (v0.56): item healing after every trainer battle.** Once any trainer battle ends, the player may heal freely with items from the bag, everywhere, including between the battles of the Elite Four (High Council) stage and of the final stage. This supersedes v0.10's "no between-battle healing" in the endurance stages. Free recovery (without items) is still not given inside an endurance stage, and roster, equipped moves and talents stay locked within it. A loss restarts the current stage only, as in the v0.51 checkpoints.
+
+**REQUIREMENT — APPROVED (v0.56):** The global championship uses a 64-player format (supersedes the 32-invited recommendation).
+
 ## 6. Persistent rivals and NPC careers (R07)
 
 **PROPOSAL:** Rivals are independent travelling trainers, not merely scripted opponents. Example personalities/approaches: prodigy, researcher, perfectionist, underdog, idealist, pragmatist, explorer. Persist their rosters, levels, expertise, specialisation, tournament records and relationships. They develop teams and learn from battles; may compete against each other and player.
@@ -138,11 +148,15 @@ This is the authoritative working design record for the creature-collecting RPG 
 
 **APPROVED (v0.20):** Rival creatures dynamically accumulate expertise across their journeys, including encounters with the player's creatures, under the same expertise rules and caps as player-owned creatures.
 
+**REQUIREMENT — APPROVED (v0.56):** Five persistent rivals, each with a distinct philosophy. Every rival keeps competing for world number one (v0.39), including any rival who clashes with a faction.
+
 ## 7. Story and villain organisations (R08)
 
 **PROPOSAL:** Region-specific stories independent of travel order; global story chapters advance by expedition count and discoveries. Global mystery may concern creature evolution, expertise, origins and manipulation. Not every regional plot requires villains: ecological collapse, migration, ancient creatures, political disputes or community conflicts. Example factions (working names only): Ascendancy (forced evolution to advance civilisation); Liberation Front (abolish ownership/competition); Dominion (political/military control); Continuum (overcome biological limitations); Preservation Order (protect ecosystems from modern development). Factions may conflict and have plausible concerns but questionable methods. Story, lore and faction names OPEN.
 
 **REQUIREMENT — APPROVED (v0.44):** Three-layer narrative: distinct regional stories with local characters and conflicts; regional villain organizations with independent, believable motivations, ideologies and objectives; and an overarching global mystery unfolding across all eight regions, potentially connecting some regional factions. Factions may oppose one another rather than belonging to a single organization. First five regional stories must work in any travel order; final three deliver a sequential narrative culminating in the global conflict. The example faction motivations and names remain illustrative; individual factions, characters, lore and storylines remain open.
+
+**REQUIREMENT — APPROVED (v0.56): story direction.** (a) Global mystery "Starfall": long ago a star-stone fell; life around it carries its trace, and Kindrels descend from it; a faction manipulates that power. Expertise, evolution points and voluntary evolution become lore. (b) Five rivals (section 6). (c) One ending, with flavour from the player's choices: rivals' fates and faction leaders' epilogue lines. (d) Factions (the owner's own option): each standard region has one or two local factions, and one of the two global factions is also active there. Local factions need not be villains. The assistant's reading: the global faction's presence in a standard region is visible but partial; its full reveal stays in the advanced regions.
 
 ## 8. Progression architecture (R03, R04, R13, R16)
 
@@ -234,6 +248,8 @@ This is the authoritative working design record for the creature-collecting RPG 
 
 **REQUIREMENT — APPROVED (v0.32):** Each learned move has individual permanent mastery progression through meaningful combat use and training. Mastery may improve damage, accuracy, effectiveness or stamina efficiency depending on the move, and advanced mastery can unlock specialized variants. Select a variant rather than stacking all variant benefits. Mastery persists through evolution, subject to move compatibility rules. Repeated usage against significantly weaker opponents provides negligible mastery gains. Exact mastery thresholds, benefits and variant catalog remain open. Six standard and two combo slots are illustrative, not approved.
 
+**REQUIREMENT — APPROVED (v0.56):** Equipped slots: 4 moves and 2 combos (supersedes the illustrative 6 + 2). Learned moves stay in the permanent library, so a creature can re-equip ("relearn") any learned move outside battle.
+
 ## 15. Custom combos (R13)
 
 **Owner candidate:** after final evolution and all moves learned, combine moves in one action (e.g. Dash + Body Slam) as individually trained unique technique.
@@ -245,6 +261,8 @@ This is the authoritative working design record for the creature-collecting RPG 
 Examples: Dash+Body Slam = Momentum Slam (more impact, higher stamina, counter exposure); Guard+Counter = Retaliating Fortress (retaliates only if trigger); Frost Bind+Heavy Strike = Glacial Shatter (control then strike, resistance and recovery); Power Charge+Heavy Strike = Power Breaker (interruptible); Armour Break+Rapid Strike = Piercing Barrage (reduced strike effectiveness). Categories: preparation+attack, defence+counter, debuff+attack, defence+healing, control+attack/debuff, elemental reactions, attack+attack, cooperative creature combos. Use compatibility tags, execution order, triggers, stamina, cooldown, recovery, interruption, reduced component power and vulnerabilities; two full-strength moves in one turn would dominate normal attacks. OPEN: resolution timing, allowable combinations, component cost formula, balance, naming/training process, final prerequisites and animations.
 
 **APPROVED (v0.33):** Balance combinations with strategic trade-offs, including stamina expenditure, interruption risk, recovery time and potentially reduced component effectiveness. Exact costs, timing, compatibility and resolution rules remain open; example names and effects are illustrative.
+
+**REQUIREMENT — APPROVED (v0.56): combo resolution.** A combo is one action in which both moves resolve at full power; its stamina cost is the sum of both moves' costs. It takes the same number of turns as its moves (no windup, no recovery turn). Properties carry over to the whole combo: it acts at the higher priority of its two moves (example: a quick strike combined with a heavy elemental move lands both, and the heavy move goes first). A support or status move may combine with an attack, resolving first. **Limits:** any support or status move may pair with any attack; two attacks may pair only if they share a type or a compatibility tag, and at most one of them is a powerful-tier move; both moves need their mastery requirement; the same combo cannot be used two turns in a row. This supersedes v0.33's "reduced component effectiveness" and the windup proposal; the main brakes are stamina, the pairing limits and the repeat rule. Balance is checked by simulation.
 
 ## 16. Combat foundation and stamina
 
@@ -268,6 +286,8 @@ Examples: Dash+Body Slam = Momentum Slam (more impact, higher stamina, counter e
 
 **REQUIREMENT — APPROVED (v0.53): Astra matchups** (the owner's revision of the v0.52 proposal: Light and Air swap places). Attacking: 2× against Light (gravity bends light), Dragon and Ghost; ½× against Metal, Air (meteors burn up in the atmosphere), Dark and Astra. Defending: takes 2× from Dark, Fighting and Metal; takes ½× from Fire, Electric, Ice, Psychic, Light and Air; no immunities. No pair of types is super-effective in both directions (Light deals ½× to Astra). Astra against Light mirrors the genre's steel-like type against its fairy-like type. Side effects: Light gains a third weakness (Poison, Metal, Astra), Dragon has four (Ice, Dragon, Light, Astra), Ghost three (Ghost, Dark, Astra); Air keeps the genre's three weaknesses. Balance is confirmed by campaign simulation once Astra creatures exist.
 
+**REQUIREMENT — APPROVED (v0.56): items in battle.** Unlimited in wild battles; at most 2 per battle in hall and championship battles; using an item takes the creature's action.
+
 ## 17. Party size and battle formats (R10)
 
 **REQUIREMENT:** Party of eight creatures.
@@ -290,11 +310,15 @@ Candidate trainer commands using limited separate Command Points: Analyse (revea
 
 **OWNER DECISION (v0.51), MVP part superseded by v0.54:** Trainer classes and trainer commands confirmed in scope, including for the MVP, where they were previously kept as ideas only under the working names "Trainer Styles" and "Trainer Calls". "Calls" is accepted as the player-facing name for commands unless renamed later.
 
+**REQUIREMENT — APPROVED (v0.56):** The class roster is all six candidates: Tactician, Beastmaster, Combat Specialist, Naturalist, Artificer and Warden.
+
 ## 19. Trainer progression
 
 **PROPOSAL:** Progress through accomplishments instead of repetitive creature XP: gyms (competitive mastery), discovery (research), custom combos (combat), raising/evolving (training), championships (reputation), regional expeditions (rank), hidden habitats (exploration), defeating stronger opponents (tactical). Avoid making every accomplishment a distinct grindable currency. OPEN: trainer rank, class mastery, unlock tree, achievements, thresholds and catch-up for new regional creatures.
 
 **REQUIREMENT — APPROVED (v0.37):** Trainer progression is accomplishment-based, rather than conventional repetitive XP-based leveling. Meaningful achievements across gym victories, creature discovery, custom combinations, training and evolution, championships, regional completion, hidden habitat discovery and challenging battles contribute to trainer abilities, class specializations and trainer rank. Avoid separate grindable currencies for each progression area. Exact rank structure, achievement thresholds, unlocks and class mastery mapping remain open.
+
+**REQUIREMENT — APPROVED (v0.56): economy.** One currency, earned only from trainer, hall and championship wins and from selling finds; no income from wild battles. Defeated trainers stay defeated, so money cannot be farmed. Shops sell capture orbs, healing and held items. Losing a trainer battle (hall and championship included) costs exactly the prize that battle would have paid; money never goes below 0 (the floor is the assistant's assumption).
 
 ## 20. Difficulty and AI (R01)
 
@@ -311,6 +335,8 @@ Candidate trainer commands using limited separate Command Points: Analyse (revea
 **APPROVED (v0.42):** Gym and NPC diversity must be maintained within every region, with fair local access to varied creature types and viable builds. Do not impose a dominant region-wide type or combat philosophy.
 
 **APPROVED (v0.43):** Combat complexity increases through increasingly sophisticated strategies as progression advances, not through region-wide type restrictions. Precise introduction sequence and gates remain open. Standard triples remain excluded under v0.35.
+
+**REQUIREMENT — APPROVED (v0.56):** Halls (gyms) per region: 6 in each standard region; 5, 7 and 5 in the three advanced regions; 47 in total.
 
 ## 22. Capture system (R09)
 
@@ -358,6 +384,8 @@ Confidence in differentiation is high as a design judgment; confidence in balanc
 
 Phase 1 foundation: combat and fair AI, levels/XP, expertise, EP, party of eight, capture, regional eligibility and progression. Phase 2 signature depth: talent trees, learned moves/mastery, combos, stamina, trainer classes, persistent rivals, regional tournament. Phase 3 expansion: cooperative combos, environmental complexity, NPC careers/rankings, ecology, global championship/endgame. Stamina principle approved v0.31 and v0.34; detailed resource rules remain open. Sequencing remains an unapproved historical proposal, not an active work plan. Suggested vertical slice: one representative region segment, small creature roster, a few gym philosophies, expertise/EP/talents and combo prototype, one tournament test; prove pacing and balance before multiplying content. No engine/platform or schedule newly assumed here. Solo developer context informs scope recommendations.
 
+**REQUIREMENT — APPROVED (v0.56):** Hosting (a private web build) is set up at the vertical slice, not before.
+
 ## 26. IP and legal guardrails (preliminary, not legal clearance)
 
 Previous discussion: creature-catching, turn-based battles, generic gym/trainer/evolution concepts can generally be independently implemented, but original expressive assets, code, names, dialogue, world, creatures, sounds, interface and branding are essential. Avoid copying recognisable Pokémon designs, sprites/ROM assets, Poké Ball appearance, move databases, music, fan-game code without licence, or distinctive combined presentation. Maintain asset provenance/licence register, creation records and AI asset rights; review Steam AI-content disclosure requirements at release. Trademark and patent rights are territorial; India development does not guarantee international clearance.
@@ -398,6 +426,8 @@ Working name Lumari was flagged because a previously announced creature game by 
 **Register updates (v0.54):** (2) Regions: line-up approved (five standard, three advanced in order); underground layer proposed. (12) Production: source of truth moved to the `kindrels` repository; MVP frozen; creature design process approved; all creature art by the assistant; major decisions to the owner, minor decisions by the assistant.
 
 **Register updates (v0.55):** (2) Regions: every region spans all six climates; underground layer approved. (12) Production: title "Kindrels: Eight Horizons", pending formal trademark clearance.
+
+**Register updates (v0.56):** (1) Combat: items in battle capped. (7) Moves and combos: 4 + 2 equipped slots; full-power combos with summed cost, higher priority and pairing limits. (8) Trainers: six classes. (10) Competition: five rivals; free item healing after every trainer battle, endurance stages included; 64-player global championship; Starfall story, one ending, one or two local factions plus one global faction per standard region; 47 halls. (12) Production: creature art with the MVP's finish, 32 body plans with an 8% cap, pilot review delegated to the assistant; 40 legendaries; one currency with a loss penalty equal to the prize; hosting at the vertical slice.
 
 **Review status (v0.51):** Review resumed at the owner's request on 7 December 2026 after the MVP review. The v0.48 status below is retained as history.
 
@@ -486,6 +516,19 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-07 | 0.55 | Every region spans six climates (hot, cold, plains, desert, sea or coast, forest); identity comes from culture, history and landmarks (section 4). | Owner requirement |
 | 2026-12-07 | 0.55 | Underground layer with excavation approved for every region (section 4). | Owner decision |
 | 2026-12-07 | 0.55 | Title "Kindrels: Eight Horizons" (section 26); formal clearance pending. | Owner decision |
+| 2026-12-07 | 0.56 | Creature art: MVP finish, about 30 body plans (32 built), 8% plan cap, second pilot; review delegated to the assistant (section 4). | Owner decision |
+| 2026-12-07 | 0.56 | One pose with the foe mirrored; non-creature art follows; paper-and-ink UI with a per-region accent (section 4). | Owner decision |
+| 2026-12-07 | 0.56 | 40 legendaries, captured in endgame rare expeditions (section 4). | Owner decision |
+| 2026-12-07 | 0.56 | Free item healing after every trainer battle, including inside the Elite Four and final stages; a loss restarts the current stage (section 5). | Owner decision |
+| 2026-12-07 | 0.56 | Global championship: 64-player format (section 5). | Owner decision |
+| 2026-12-07 | 0.56 | Five rivals (section 6); Starfall arc, one ending, factions per region (section 7). | Owner decision |
+| 2026-12-07 | 0.56 | 4 + 2 equipped slots; relearning from the library (section 14). | Owner decision |
+| 2026-12-07 | 0.56 | Full-power combos with summed cost, higher priority, pairing limits and no repeat on consecutive turns; supersedes v0.33's reduced component effectiveness (section 15). | Owner decision |
+| 2026-12-07 | 0.56 | Items in battle capped: unlimited wild, 2 per hall or championship battle, uses the action (section 16). | Owner decision |
+| 2026-12-07 | 0.56 | Six trainer classes (section 18). | Owner decision |
+| 2026-12-07 | 0.56 | One currency, no wild income, loss penalty equal to the prize (section 19). | Owner decision |
+| 2026-12-07 | 0.56 | 47 halls: 6 per standard region, 5/7/5 advanced (section 21). | Owner decision |
+| 2026-12-07 | 0.56 | Hosting at the vertical slice (section 25). | Owner decision |
 
 Version 0.50 locks the approved difficulty policy in section 20 and regional progression and story battle eligibility in section 3, and regional level scaling in section 10, and the revisit-content scope decision in sections 10 and 23, plus mandatory one-time championships in sections 3 and 10 (superseding earlier deferral policy), and championship structure, variable rival progression stage checkpoints, and championship recovery/roster rules; level cap, diminishing stat growth and XP gain/distribution principles and equal 15%/15% expertise caps and expertise acquisition principles and dual-type averaging and core-stats-only expertise (excluding HP, speed, accuracy and critical-hit chance) and retention through own evolution and exact-form opponent species expertise without family spillover and zero starting expertise for newly captured creatures and NPC expertise initialization/progression principles and foundational EP and multiple evolution routes and zero starting EP for newly captured creatures and EP consumption with surplus carryover and voluntary evolution with continued EP accumulation, irreversible branching evolutions and four versatile branching family concepts and evolutionary stat trade-offs and learned move retention/compatibility through evolution and foundational creature talent trees and hybrid move acquisition, permanent learned move library, limited equipped moves and compatibility requirements and replacement of PP with strategic shared stamina and individual move mastery and progressive custom move combinations and foundational turn-based combat architecture and battle formats excluding triples and foundational trainer class system and accomplishment-based trainer progression and trainer combat commands with separate Command Points and persistent independent rivals connected through a global university and mentor and foundational capture mechanics and gym differentiation through elemental and strategic specializations and balanced intra-region creature/NPC/gym diversity and multi-biome regional identity with localized mechanics and foundational three-layer narrative structure and endgame including dedicated battle facilities and tournaments and permanent individual lifetime creature records are also approved; creature combat-role taxonomy is rejected in v0.47; noncompetitive revisits and separate regional/lifetime team presets approved in v0.49; 800 distinct creature forms and 200 obtainable per region with approved shared/exclusive distribution in v0.50; existing unresolved proposals and details are indexed in section 27; no new work is commissioned and review is paused at the owner's request. Future updates must record what changed, why, approval status, and impacted sections. Retain superseded decisions rather than silently dropping them.
 
@@ -498,3 +541,5 @@ Version 0.53 records: nineteen types final; Astra matchups approved with the own
 Version 0.54 moves the source of truth to the full game's repository, freezes the MVP, approves the creature design process with all art by the assistant, and approves the region line-up: five standard regions chosen for diversity and three advanced regions in the owner's order (section 4). It proposes an underground layer per region. Pending owner decisions: title, underground layer.
 
 Version 0.55 requires every region to span all six climates, approves the underground layer for every region (section 4), and sets the title "Kindrels: Eight Horizons" (section 26), pending formal trademark clearance.
+
+Version 0.56 records the owner's answers of 7 December 2026, asked one at a time: creature art with the MVP's finish and more body plans (section 4); free item healing after every trainer battle and a 64-player global championship (section 5); five rivals (section 6); the Starfall story with one ending and one or two local factions plus one global faction per region (section 7); 4 + 2 equipped slots (section 14); full-power combos with pairing limits (section 15); capped items in battle (section 16); six classes (section 18); one currency with a loss penalty (section 19); 47 halls (section 21); 40 legendaries (section 4); hosting at the vertical slice (section 25).
