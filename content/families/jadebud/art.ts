@@ -230,7 +230,7 @@ const jadewraith = form({
   head: [68, -182],
   mouth: [84, -150],
   center: [0, -150],
-  motion: motion('float', 'strike', 0.3, 0.04),
+  motion: motion('hover', 'strike', 0.3, 0.04),
   anatomy: ['legs', 'jaws', 'wings', 'floating'],
   hook: 'hovers on bleached lace skeleton-leaf wings whose tips fray into mint wisps',
   k: 0.74,

@@ -4,34 +4,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('jadebud'),
-  version: 1,
+  version: 2,
   concept:
-    'A night-blooming cactus creature: ribbed jade stems studded with areoles whose spines splay into glowing star points; the final opens one moon-white star-shaped bloom.',
+    'A moonlit leaf katydid of the night dunes: a jade nymph that crouches on huge spined jumping legs, grows leaf wings whose veins glow gold, and finally rears up to fan its wings open like a bloom, flashing glowing eyespots; in the salt wind it can dry into a bleached skeleton leaf that hovers.',
   inspiration: [
-    'barrel and saguaro cacti, and night-blooming cereus flowers that open once under the moon',
-    'star charts: areoles as constellations of light points',
-    'bleached cholla skeletons (a hollow wooden lattice) for the ghost branch',
+    'leaf-mimic katydids (leaf-shaped wings with a midrib and veins, long antennae, spined jumping legs, the startle display that flashes eyespots)',
+    'night-blooming flowers that open once under the moon',
+    'skeleton leaves (lace of bare veins) for the ghost branch',
   ],
   catalog: { kind: 'shared', home: 'starwell', tier: 3, regions: ['starwell', 'fjord', 'canopy'] },
-  habitats: ['night dunes', 'observatory slopes', 'dry washes'],
-  plan: 'plant',
-  motion: 'sway idle from the roots; strike with a spiny arm',
+  habitats: ['night dunes with desert shrubs', 'observatory slopes', 'dry washes'],
+  plan: 'insect',
+  motion: 'breathe idle; the nymph pounces, the adult strikes, the final slams down from its rearing display',
   typeLogic:
-    'Grass: a cactus. Light: its areole spines glow as radial star points and it blooms only by moonlight. Jadewraith, the Starwell branch, is what is left when a Jadespine dries out in the salt wind: a hollow lattice skeleton haunted by its own glow (ghost).',
-  palette: { base: '#6FA36A', second: '#3E6A45', accent: '#FFF0B0', extra: '#F2B23A' },
+    'Grass: its wings are true leaves with a midrib and veins, and it hides in shrubs. Light: the veins glow with moon-gold dots and the final flashes glowing eyespots when it fans its wings like a bloom. Jadewraith, the Starwell branch, is a Jadespine dried in the salt wind into a bleached skeleton leaf that hovers on lace wings trailing wisps (ghost).',
+  palette: { base: '#6CB86F', second: '#2F5E45', accent: '#FFF0B0', extra: '#F2B23A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    light: 'areoles drawn as pale gold radial star points; a star-shaped moon-white bloom on the final',
-    grass: 'ribbed cactus stems and arms, root legs with rootlets, a bud',
-    ghost: 'a hollow lattice skeleton whose base frays into tapering wisps; it floats, with no roots',
+    light: 'moon-gold glowing dots along the wing veins; gold-ringed glowing eyespots on the fanned wings of the final',
+    grass: 'leaf-shaped wings with a midrib and side veins, jade green',
+    ghost: 'bleached lace skeleton-leaf wings whose tips fray into mint wisps; it hovers with legs dangling',
   },
-  hook: 'a ribbed jade cactus creature studded with glowing star-point areoles',
+  hook: 'leaf wings with gold-glowing veins on a jade katydid with long antennae and spined jumping legs',
   anchors: [
-    'jade ribbed body with dark rib grooves',
-    'pale gold star-point areoles along the ribs',
-    'a round face high on the front of the top stem',
+    'jade green leaf body and wings with deep green legs and veins',
+    'very long antennae swept back',
+    'big spined jumping hind legs',
   ],
-  eyes: 'round, two, on the front of the top stem; a small mouth line',
+  eyes: 'round on the nymph, keen and then stern on the adults, amber iris; set high on a tall face',
   stages: [
     {
       formId: formId('jadebud'),
@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'grass'],
       change:
-        'base: a round ribbed barrel head on a short stem, two small arm pads, root legs and a closed bud on top',
-      anatomy: ['roots', 'legs'],
+        'base: a wingless nymph crouched low on huge spined jumping legs, long antennae swept back, two glowing wing buds',
+      anatomy: ['legs', 'jaws'],
     },
     {
       formId: formId('jadespine'),
@@ -53,8 +53,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'grass'],
       change:
-        'grows into a tall columnar cactus with two ribbed arms raised like a saguaro; the bud stays closed',
-      anatomy: ['roots', 'legs'],
+        'stands tall on its legs; leaf wings folded like a roof over its back, veins dotted with glowing gold',
+      anatomy: ['legs', 'jaws', 'wings'],
     },
     {
       formId: formId('jadebloom'),
@@ -64,8 +64,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['light', 'grass'],
-      change: 'the bud opens into a big moon-white star-shaped bloom with a gold centre',
-      anatomy: ['roots', 'legs'],
+      change: 'rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots',
+      anatomy: ['legs', 'jaws', 'wings'],
     },
     {
       formId: formId('jadewraith'),
@@ -76,18 +76,18 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'regional branch: a bleached cholla skeleton of jointed hollow lattice segments, pale wispy spines, no bloom; the roots are gone and its base frays into wisps',
-      anatomy: ['floating'],
+        'regional branch: dried into a bleached skeleton leaf; it hovers on spread lace wings whose tips fray into mint wisps, legs dangling',
+      anatomy: ['legs', 'jaws', 'wings', 'floating'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-06): Jadespine levels up in Starwell while holding a Dry Husk (or at night on the salt flats) and dries into Jadewraith.',
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a quadruped with a plant bulb on its back. Jadebud is an upright cactus on root legs; the bud sits on its crown, not on a back.',
-    'Archetypes avoided: a sombrero-and-maracas cactus caricature (no worn items, no props), a cactus-armed dancing figure (the arms are ribbed cactus arms, held up, not dancing).',
-    'Nearest roster forms: Dropod and Stiltsprout (plant plan, root legs) differ by the ribbed cactus mass, the star areoles and colour.',
+    'Not a plant with a face: an insect with six jointed legs, jaws, antennae and leaf-shaped wings.',
+    'Nearest roster forms: the leaf mantises (Folihop, Mortwig, Sereclaw). Jadebud has no raptorial forelegs; it has huge jumping hind legs, very long antennae and a tall katydid face, and its display fans the wings upward.',
+    'Not the old cactus concept; no worn items or props.',
   ],
-  nameNotes: 'Jade + bud; jade + spine; jade + bloom; jade + wraith.',
-  alternates: ['Moonspine', 'Starcactus'],
-  lore: 'Travellers in the Starwell dunes steer by Jadebloom flowers: they open only on clear nights, when the stars are out to steer by.',
+  nameNotes: 'Jade + bud (a young leaf bud); jade + spine (its spined legs); jade + bloom (the wings fan open like a bloom); jade + wraith.',
+  alternates: ['Moonleaf', 'Lanternhop'],
+  lore: 'Travellers in the Starwell dunes steer by Jadebloom: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
 };

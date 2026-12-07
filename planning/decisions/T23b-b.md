@@ -19,3 +19,10 @@ Chosen by comparing the families' battle-size line-ups side by side (preview ren
 ## Shared generated file
 
 - `src/game/art/bake/manifest.generated.ts` is regenerated (`node tools/budget/manifest.mjs`), because a test fails when it is out of date after art changes. It is a generated file, so a merge conflict with another share resolves by running the script again.
+
+## Renames and references
+
+- **Holsnout → Jotquoll** (Jotquoll, Jotprowl, Jothowler; a star-spotted quoll). The Canopy region files referenced the old form ids (`content/regions/canopy/habitats/wild.ts`, `trainers/route.ts`, `trainers/halls.ts`), so the ids were substituted there one for one. This is the minimum change that keeps the build green; slot weights, levels and teams are unchanged.
+- **Loamsnout keeps its name and ids** although the concept changed from a star-nosed mole to a pocket gopher. "Loam + snout" still fits a snout-first digger, and keeping the ids avoids touching Canopy region data.
+- **Kizzcap → Kizzgrub** (Kizzgrub, Kizzbristle; an electric emperor-moth caterpillar, fungus plan → myriapod plan) and **Krilljab → Quilscut** (Quilscut, Quilgrip, Quilclinch; a wrestling king crab). A pistol shrimp was not used because Clackpip (P02) already is one.
+- Brief and art provenance versions were raised to 2 for every redrawn family.

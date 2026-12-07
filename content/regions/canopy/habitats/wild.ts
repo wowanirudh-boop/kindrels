@@ -263,7 +263,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'dig',
     slots: [
       slot('mudlid', 35, L.sinkhole), // terra/bug: burrows
-      slot('holsnout', 30, L.sinkhole), // astra/terra: burrows, silt
+      slot('jotquoll', 30, L.sinkhole), // astra/terra: burrows, silt
       slot('loamsnout', 20, L.sinkhole), // terra: turf banks
       slot('lodestride', 4, L.sinkhole, 'rare'), // metal/astra, single stage: iron-rich scree
     ],
@@ -355,7 +355,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('clodskip', 35, L.tubes), // terra: mud-volcano fields
       slot('oozeskip', 25, L.tubes), // terra/water: sulphur springs near the caldera
-      slot('holsnout', 20, L.tubes), // astra/terra: burrows
+      slot('jotquoll', 20, L.tubes), // astra/terra: burrows
       slot('lodestride', 5, L.tubes, 'rare'), // metal/astra, single stage
     ],
   },
@@ -382,7 +382,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
     'impkin impolith impugil imprime impulsite impshade impyre newtflick newtshade newtwraith ' +
       'onyxcoil onyxwhorl onyxspire hailcub hailbrute hailcrater heedkit heedmeer heedwatch cirrip ' +
       'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
-      'loamhulk holsnout holdigger holdelver oakshoot oakshear oakglaive exojab exohook exopummel ' +
+      'loamhulk jotquoll jotprowl jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
       'logcub logsmolder logblaze nubhowl nubbellow nubthunder oastchick oastrunner oastcrown nimbdip ' +
       'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadespine ' +
       'jadebloom langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +

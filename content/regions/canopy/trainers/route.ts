@@ -418,7 +418,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     story: 680,
     cls: 'beastmaster',
     ai: 'attrition',
-    team: [m('holsnout'), m('mudlid'), m('meltbead')],
+    team: [m('jotquoll'), m('mudlid'), m('meltbead')],
     intro: 'Dr Achterberg needs volunteers. Volunteers need practice.',
     defeat: 'Back to the trowel.',
   }),
