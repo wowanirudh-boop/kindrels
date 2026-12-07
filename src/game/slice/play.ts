@@ -8,8 +8,9 @@ import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
+import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
+import { tidewaterStoryTriggers } from '../../../content/regions/tidewater/story';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
 import type { AreaId, ItemId } from '../../contracts/ids';
@@ -22,11 +23,13 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import type { AfterBattle, SliceGame } from './game';
+import { type AfterBattle, type SliceGame, STARTER_FLAG } from './game';
 import { createSliceHud, type SliceHud } from './menu';
 import { HEAL_COMMAND, healerFor, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
+/** The story runtime's commands, inert in the slice until the runtime is wired in (T22). */
+const STORY_RUNTIME_COMMANDS = ['story.clue', 'story.regard', 'story.rivalSlot'] as const;
 
 export interface PlayOptions {
   /** Battle animation speed: 1 normal, 0 skips waits (browser tests). */
@@ -162,13 +165,21 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         seed: g.save.seed,
         clock: { minuteOfDay: () => 12 * 60, day: () => g.world.get().gameDay, alwaysDay: () => false },
         habitats: TIDEWATER_HABITATS,
-        triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS, ...SLICE_TRIGGERS],
+        triggers: [
+          ...HUB_TRIGGERS,
+          ...TIDEWATER_TRIGGERS,
+          ...SLICE_TRIGGERS,
+          // Tidewater's story scenes at their hooks (track T22); the title screen gives the starter.
+          ...tidewaterStoryTriggers({ starterChosenFlag: STARTER_FLAG }),
+        ],
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
         digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
         save,
       });
+      // Clues, regard and rival slots belong to the story runtime, which is not wired in yet.
+      for (const name of STORY_RUNTIME_COMMANDS) s.scripts.registerCommand(name, () => {});
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         await host.wait(300);
