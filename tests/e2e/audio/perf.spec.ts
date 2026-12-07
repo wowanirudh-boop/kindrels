@@ -72,7 +72,7 @@ test('music playing keeps the overworld inside its frame budget', async ({ page 
   expect(music.playing).toMatch(/^(town|route)-|^campus$/);
   expect(music.p95).toBeLessThan(MAX_CPU_P95_MS);
   // The scheduler runs every 50 ms off the frame loop; each tick must stay far under a frame.
-  expect(s && s.ticks).toBeGreaterThan(20);
+  expect(s?.ticks).toBeGreaterThan(20);
   expect(s && s.busyMs / s.ticks).toBeLessThan(1);
   expect([...silent.errors, ...music.errors]).toEqual([]);
 });
