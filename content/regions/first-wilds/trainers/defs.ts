@@ -1,0 +1,151 @@
+/**
+ * Shared shapes and builders for the First Wilds trainers (track T24). Plain data, not a
+ * registry pack: the region itself is not registered yet (`region.ts`), so a trainer pack
+ * would carry dangling region references. The game lays the placements over the compiled
+ * areas at load time, as the slice does with its own trainers.
+ *
+ * Ids: every trainer id is `first-wilds-<slug>`, so the eight regions' rosters never collide.
+ */
+import type { Direction } from '../../../../src/contracts/area';
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { BattleFormat } from '../../../../src/contracts/battle';
+import type {
+  AreaId,
+  CallId,
+  ClassId,
+  FactionId,
+  FamilyId,
+  FormId,
+  RegionId,
+  RivalId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
+import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+
+export const REGION: RegionId = 'first-wilds';
+
+export const TRAINER_PROVENANCE: Provenance = {
+  method: 'hand-written',
+  author: 'assistant',
+  brief: 'planning/tracks/T24.md',
+  briefVersion: 1,
+  reviewedBatch: 'unreviewed',
+  date: '2026-12-07',
+};
+
+/** Where a trainer stands: a walkable tile of one of the region's areas. */
+export interface TrainerSpot {
+  trainerId: TrainerId;
+  areaId: AreaId;
+  x: number;
+  y: number;
+  facing: Direction;
+}
+
+/** A trainer and the tile it stands on (championship staff stand in the venue's own scenes). */
+export interface PlacedTrainer {
+  def: TrainerDef;
+  spot?: TrainerSpot;
+}
+
+/**
+ * One team member: a family id, or `[family, form]` to pin the form. Pins are used only where
+ * the family branches at the stage story position picks: always where a branch lies outside
+ * this region's catalog, and a few times to pick the branch that suits the team. A pinned form
+ * is always a catalog form of exactly that stage (a validator checks it).
+ */
+export type Member = string | readonly [family: string, form: string];
+
+export interface TrainerRow {
+  /** Slug; the id is `first-wilds-<slug>`. */
+  id: string;
+  name: string;
+  title: string;
+  role: TrainerRole;
+  rel: RelLevel;
+  /** Story position, per mille. */
+  story: number;
+  cls?: string;
+  ai: string;
+  format?: BattleFormat;
+  faction?: string;
+  team: readonly Member[];
+  intro: string;
+  defeat: string;
+  /** `[area, x, y, facing]`. */
+  at?: readonly [string, number, number, Direction];
+}
+
+export const trainerIdOf = (slug: string) => `first-wilds-${slug}` as TrainerId;
+
+function memberOf(m: Member): TeamMemberTemplate {
+  if (typeof m === 'string') return { familyId: m as FamilyId };
+  return { familyId: m[0] as FamilyId, formOverride: m[1] as FormId };
+}
+
+/** Builds a trainer and its spot from one authored row. */
+export function row(r: TrainerRow): PlacedTrainer {
+  const id = trainerIdOf(r.id);
+  const def: TrainerDef = {
+    id,
+    name: r.name,
+    title: r.title,
+    role: r.role,
+    regionId: REGION,
+    relLevel: r.rel,
+    storyPos: r.story,
+    ...(r.cls !== undefined ? { classId: r.cls as ClassId } : {}),
+    aiProfile: r.ai,
+    team: { members: r.team.map(memberOf) },
+    format: r.format ?? 'singles',
+    ...(r.faction !== undefined ? { factionId: r.faction as FactionId } : {}),
+    intro: [r.intro],
+    defeat: [r.defeat],
+  };
+  if (!r.at) return { def };
+  const [areaId, x, y, facing] = r.at;
+  return { def, spot: { trainerId: id, areaId: areaId as AreaId, x, y, facing } };
+}
+
+// ---- Faction battles (trainers-competition draft §3.6; story bible §6.1) ----
+
+/**
+ * The §17 faction battle formats. `single` is an ordinary trainer battle; `endurance` is a
+ * column fought back to back without recovery; `twoOnOne` is doubles against two trainers
+ * with the player alone; `guard` protects an NPC; `coopRival` is doubles beside a rival
+ * against two trainers; `boss` is the faction leader's battle.
+ */
+export const FACTION_BATTLE_KINDS = [
+  'single',
+  'endurance',
+  'twoOnOne',
+  'guard',
+  'coopRival',
+  'boss',
+] as const;
+export type FactionBattleKind = (typeof FACTION_BATTLE_KINDS)[number];
+
+export interface FactionBattleDef {
+  id: string;
+  kind: FactionBattleKind;
+  factionId: FactionId;
+  areaId: AreaId;
+  storyPos: number;
+  /** The trainers fought, in order. */
+  trainerIds: TrainerId[];
+  /** The rival fighting beside the player (`coopRival`). */
+  allyRivalId?: RivalId;
+  note: string;
+}
+
+/**
+ * A faction's battle doctrine, the same shape as the hall engine's `FactionDoctrine` (content
+ * may not import the engine; a test checks the two agree).
+ */
+export interface FactionDoctrineData {
+  stageBias: number;
+  preferredFormats: ('singles' | 'doubles')[];
+  profileBias?: string;
+  signatureCall?: CallId;
+}
