@@ -146,8 +146,8 @@ const smudgelid = form({
   anatomy: ['legs', 'hands', 'jaws'],
   hook: 'huge glowing eyes inside concentric pale face rings',
   batch: 'P13',
-  dx: -4,
-  dy: -4,
+  dx: -6,
+  dy: -6,
 });
 
 /** A soot plume of crown fur streaming up and back like stack smoke. */
@@ -207,7 +207,7 @@ const smoglid = form({
   batch: 'P13',
   k: 0.8,
   dx: -4,
-  dy: -3,
+  dy: -5,
 });
 
 const stacklid = form({
