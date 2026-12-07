@@ -17,6 +17,7 @@ import type {
   TrainerId,
   TypeId,
 } from './ids';
+import type { ItemDef } from './item';
 import type { ComboDef, EffectSpec, EquippedMove, MoveDef, PlayerCombo, Target, TriggerSpec } from './move';
 import type { Rng } from './rng';
 import type { MajorStatusId, VolatileStatusId } from './statuses';
@@ -64,7 +65,8 @@ export interface BattleEnvironment {
 export type BattleObjective =
   | { kind: 'defeatAll' }
   | { kind: 'guardAlly'; side: SideId; slot: SlotIndex }
-  | { kind: 'survive'; turns: number };
+  /** `side` lasts `turns` turns with a Kindrel standing (default side 0). */
+  | { kind: 'survive'; turns: number; side?: SideId };
 
 /** Call Point economy (C14; values are trainers-competition's data). */
 export interface CpRules {
@@ -87,7 +89,10 @@ export interface BattleRules {
   itemPolicy: ItemPolicy;
   cp: CpRules;
   teamPreview: boolean;
-  /** Actions per turn for a single active Kindrel (boss sides may exceed 1). */
+  /**
+   * Actions per turn for a single active Kindrel (boss sides may exceed 1). Applies to side 1
+   * unless a side sets its own `SideSetup.actionsPerTurn`.
+   */
   actionsPerTurn: number;
   objective: BattleObjective;
   /** Stamina carried over from the previous battle of an endurance stage (N2). */
@@ -135,6 +140,21 @@ export interface BattleKindrel {
 /** Who chooses for a slot: the player, an AI tier, or a scripted agent. */
 export type ControllerId = string;
 
+/**
+ * A trainer class as a battle applies it (trainers-competition §3.3): the passive's effect
+ * specs and the changes to its enhanced Calls. The launcher fills it from `TrainerClassDef`.
+ */
+export interface BattleClass {
+  classId: ClassId;
+  /** The battle passive (the class's `effect` modifiers; the others act outside battle). */
+  passive: EffectSpec[];
+  /**
+   * Changes per Call. A change whose kind the Call already has replaces that effect (an
+   * `amount` adds to it instead); other kinds are added; `cpCostSet` sets the Call's cost.
+   */
+  callMods: Partial<Record<CallId, EffectSpec[]>>;
+}
+
 export interface SideSetup {
   trainerId?: TrainerId;
   classId?: ClassId;
@@ -143,6 +163,12 @@ export interface SideSetup {
   controllers: ControllerId[];
   callIds: CallId[];
   items?: Partial<Record<ItemId, number>>;
+  /** The trainer's class in battle (absent: no class effects). */
+  trainerClass?: BattleClass;
+  /** A secondary class: its passive already at half strength, the changes of its one granted Call. */
+  secondaryClass?: BattleClass;
+  /** Actions per turn for this side's single active Kindrel; overrides `BattleRules.actionsPerTurn`. */
+  actionsPerTurn?: number;
 }
 
 export interface BattleSetup {
@@ -161,9 +187,10 @@ export type BattleAction =
   | { kind: 'switch'; slot: SlotIndex; rosterIndex: number }
   | { kind: 'rest'; slot: SlotIndex }
   | { kind: 'strain'; slot: SlotIndex; target?: SlotRef }
-  | { kind: 'item'; itemId: ItemId; target: SlotRef | number }
-  | { kind: 'capture'; orbId: ItemId; target: SlotRef }
-  | { kind: 'run' };
+  /** `slot` (optional) names the slot whose action the item, capture or run uses. */
+  | { kind: 'item'; itemId: ItemId; target: SlotRef | number; slot?: SlotIndex }
+  | { kind: 'capture'; orbId: ItemId; target: SlotRef; slot?: SlotIndex }
+  | { kind: 'run'; slot?: SlotIndex };
 
 /** A side's sealed command for one turn: one action per active slot plus at most one Call. */
 export interface TurnCommand {
@@ -201,6 +228,8 @@ export interface PublicKindrelView {
   windup: boolean;
   revealedMoves: MoveId[];
   revealedTalents: TalentId[];
+  /** In its combo recovery turn: no regeneration and no new combo (public, like the windup). */
+  recovering?: boolean;
 }
 
 /** The viewer's own Kindrel: full information. */
@@ -210,14 +239,20 @@ export interface OwnKindrelView extends PublicKindrelView {
   rosterIndex: number;
   /** Each equipped move's current stamina cost, escalation included. */
   moveCosts: { moveId: MoveId; cost: number }[];
+  /** Each equipped combo's current stamina cost (talents and class included). */
+  comboCosts?: { comboId: ComboId; cost: number }[];
 }
 
 export interface FieldView {
   weather: FieldWeather;
   terrain: TerrainId | null;
   turn: number;
-  /** Side conditions per side, by effect kind, with turns left. */
+  /** Side conditions per side, by effect kind, with turns left (layers for hazards). */
   sideConditions: [Record<string, number>, Record<string, number>];
+  /** Timed side conditions per side, with turns left. */
+  sideConditionTurns?: [Record<string, number>, Record<string, number>];
+  /** Entry hazards per side, with their layers. */
+  hazardLayers?: [Record<string, number>, Record<string, number>];
 }
 
 /** Scouting knowledge from earlier encounters; only what the trainer could have observed. */
@@ -230,15 +265,34 @@ export interface SideView {
   side: SideId;
   kind: BattleKind;
   format: BattleFormat;
-  own: { active: (OwnKindrelView | null)[]; bench: OwnKindrelView[]; cp: number; callIds: CallId[] };
+  own: {
+    active: (OwnKindrelView | null)[];
+    bench: OwnKindrelView[];
+    cp: number;
+    callIds: CallId[];
+    /** What each Call costs this side now (class changes included). */
+    callCosts?: { callId: CallId; cp: number }[];
+    /** Bag counts left. */
+    itemsLeft?: Partial<Record<ItemId, number>>;
+    /** Item uses left under the battle's item policy; null when unlimited. */
+    itemUsesLeft?: number | null;
+    /** Actions per turn for a single active Kindrel. */
+    actionsPerTurn?: number;
+    /** The side's own class in battle, and its secondary class. */
+    trainerClass?: BattleClass;
+    secondaryClass?: BattleClass;
+  };
   foe: {
     active: (PublicKindrelView | null)[];
     revealedBench: PublicKindrelView[];
     rosterSize: number;
     cp: number;
+    actionsPerTurn?: number;
   };
   field: FieldView;
   knowledge?: ScoutKnowledge;
+  /** The battle's rules. */
+  rules?: BattleRules;
 }
 
 /** A battle event; combat owns the kinds, the UI and the art play them. */
@@ -306,6 +360,8 @@ export interface KindrelBattleReport {
   moveUses: MoveUse[];
   comboUses: { comboId: ComboId; count: number }[];
   kos: number;
+  /** The foes it knocked out, in order. */
+  koUids?: KindrelUid[];
   fainted: boolean;
   finalHp: number;
   finalStatus: MajorStatusId | null;
@@ -348,6 +404,8 @@ export interface BattleData {
   combos: ReadonlyMap<ComboId, ComboDef>;
   calls: ReadonlyMap<CallId, CallDef>;
   typeChart: TypeChart;
+  /** Item definitions for bag items and held items (absent: no item can be used). */
+  items?: ReadonlyMap<ItemId, ItemDef>;
 }
 
 /** The synchronous engine entry point. */

@@ -21,6 +21,8 @@ export const VOLATILE_STATUS_IDS = [
   'windup',
   'drawFire',
   'focused',
+  /** Will take the next single-target hit aimed at its ally this turn. */
+  'guardingAlly',
 ] as const;
 export type VolatileStatusId = (typeof VOLATILE_STATUS_IDS)[number];
 

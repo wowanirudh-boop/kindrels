@@ -38,7 +38,7 @@ describe('closed sets frozen at I1', () => {
   it('statuses (C22) map to art looks', () => {
     expect(MAJOR_STATUS_IDS).toEqual(['burn', 'frostbite', 'poison', 'venom', 'paralysis', 'sleep']);
     expect(STATUS_LOOKS.frostbite).toBe('frostbitten');
-    expect(new Set([...MAJOR_STATUS_IDS, ...VOLATILE_STATUS_IDS]).size).toBe(14);
+    expect(new Set([...MAJOR_STATUS_IDS, ...VOLATILE_STATUS_IDS]).size).toBe(15);
   });
 
   it('six climates; missingClimates reports gaps', () => {
