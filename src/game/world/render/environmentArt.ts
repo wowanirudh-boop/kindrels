@@ -88,8 +88,10 @@ interface Resolved {
   /** Ground painter to put beneath (props, masses that do not fill, over-ground specials). */
   under: GroundPainter | undefined;
   tuft: Tuft | undefined;
-  /** The tile-table entry, so joins (fences, walls) match their own kind. */
+  /** The tile-table entry (this area's table only). */
   entry: number;
+  /** The visual tile key, so joins (fences, walls, trees) match their own kind, across seams too. */
+  key: string;
 }
 
 interface GroundInfo {
@@ -194,7 +196,16 @@ export class EnvironmentArt {
       const tuft = enc
         ? (spec.tuft ?? (kind === 'ground' ? defaultTuft(spec.paint as GroundPainter) : 'grass'))
         : undefined;
-      const r: Resolved = { kind, spec, color: tile.color, ground, under: spec.under, tuft, entry };
+      const r: Resolved = {
+        kind,
+        spec,
+        color: tile.color,
+        ground,
+        under: spec.under,
+        tuft,
+        entry,
+        key: tile.key,
+      };
       const idx = this.resolved.length;
       this.resolved.push(r);
       resKey.set(key, idx);
@@ -217,7 +228,7 @@ export class EnvironmentArt {
       if (r.kind !== 'mass' || (r.spec.paint !== 'building' && r.spec.paint !== 'hall-wall')) continue;
       const x = i % area.width;
       const y = Math.floor(i / area.width);
-      if (this.below(x, y, (o) => o.entry === r.entry && o.kind === 'mass') === 0) this.overRes[i] = 0;
+      if (this.below(x, y, (o) => o.key === r.key && o.kind === 'mass') === 0) this.overRes[i] = 0;
     }
     // Props, masses and over-ground specials take the ground of their neighbours.
     for (let i = 0; i < n; i++) if (this.tileGround[i] === -1) this.tileGround[i] = this.groundBeneath(i);
@@ -298,36 +309,111 @@ export class EnvironmentArt {
     return y * this.area.width + x;
   }
 
-  /** The tile at (x, y), clamped to the area (edges continue outward). */
+  // ---- Seams: tiles beyond the edge come from the neighbour area's art ------------------
+
+  /** Every area's art by id, so a painter can read across a seam into its neighbour. */
+  private static readonly byId = new Map<string, EnvironmentArt>();
+  private static readonly listeners = new Set<(id: string) => void>();
+
+  /** Makes this art visible to its seam neighbours and tells views to repaint their seam edges. */
+  static register(art: EnvironmentArt): void {
+    EnvironmentArt.byId.set(art.area.meta.id, art);
+    for (const l of EnvironmentArt.listeners) l(art.area.meta.id);
+  }
+
+  /** Calls `fn` with the id of each area whose art registers from now on; returns an unsubscribe. */
+  static onRegister(fn: (id: string) => void): () => void {
+    EnvironmentArt.listeners.add(fn);
+    return () => EnvironmentArt.listeners.delete(fn);
+  }
+
+  /** The neighbour tile across a seam for (x, y) just outside this area, or null. */
+  private peer(x: number, y: number): { art: EnvironmentArt; x: number; y: number } | null {
+    const a = this.area;
+    let edge: 'left' | 'right' | 'up' | 'down';
+    let along: number;
+    if (x < 0 && y >= 0 && y < a.height) [edge, along] = ['left', y];
+    else if (x >= a.width && y >= 0 && y < a.height) [edge, along] = ['right', y];
+    else if (y < 0 && x >= 0 && x < a.width) [edge, along] = ['up', x];
+    else if (y >= a.height && x >= 0 && x < a.width) [edge, along] = ['down', x];
+    else return null;
+    // Neighbours are placed edge to edge along the whole side, not only over the walkable range,
+    // so any seam on this edge whose neighbour has the tile gives the context; in-range first.
+    const seams = a.seams
+      .filter((sm) => sm.edge === edge)
+      .sort(
+        (p, q) =>
+          Number(along >= q.range[0] && along < q.range[1]) -
+          Number(along >= p.range[0] && along < p.range[1]),
+      );
+    for (const s of seams) {
+      const art = EnvironmentArt.byId.get(s.areaId);
+      if (!art) continue;
+      const nb = art.area;
+      const p =
+        edge === 'left'
+          ? { x: nb.width + x, y: y + s.offset }
+          : edge === 'right'
+            ? { x: x - a.width, y: y + s.offset }
+            : edge === 'up'
+              ? { x: x + s.offset, y: nb.height + y }
+              : { x: x + s.offset, y: y - a.height };
+      if (art.inside(p.x, p.y)) return { art, ...p };
+    }
+    return null;
+  }
+
+  /** True inside the area or across a seam (a tile that is really there). */
+  private known(x: number, y: number): boolean {
+    return this.inside(x, y) || this.peer(x, y) !== null;
+  }
+
+  /** The tile at (x, y): inside, across a seam, or clamped to the area (edges continue outward). */
   private resAt(x: number, y: number): Resolved {
+    if (!this.inside(x, y)) {
+      const p = this.peer(x, y);
+      if (p) return p.art.res(p.art.idx(p.x, p.y));
+    }
     const cx = Math.max(0, Math.min(this.area.width - 1, x));
     const cy = Math.max(0, Math.min(this.area.height - 1, y));
     return this.res(this.idx(cx, cy));
   }
 
   private groundAt(x: number, y: number): number {
+    if (!this.inside(x, y)) {
+      const p = this.peer(x, y);
+      if (p) {
+        const g = p.art.grounds[p.art.tileGround[p.art.idx(p.x, p.y)] ?? 0];
+        if (g) return this.groundId(g.painter, g.variant, g.color);
+      }
+    }
     const cx = Math.max(0, Math.min(this.area.width - 1, x));
     const cy = Math.max(0, Math.min(this.area.height - 1, y));
     return this.tileGround[this.idx(cx, cy)] ?? 0;
   }
 
   private zAt(x: number, y: number): number {
-    if (!this.inside(x, y))
+    if (!this.inside(x, y)) {
+      const p = this.peer(x, y);
+      if (p) return p.art.area.elevation[p.art.idx(p.x, p.y)] ?? 0;
       return this.zAt(
         Math.max(0, Math.min(this.area.width - 1, x)),
         Math.max(0, Math.min(this.area.height - 1, y)),
       );
+    }
     return this.area.elevation[this.idx(x, y)] ?? 0;
   }
 
   private flagsAt(x: number, y: number): number {
-    return this.inside(x, y) ? (this.area.flags[this.idx(x, y)] ?? 0) : 0;
+    if (this.inside(x, y)) return this.area.flags[this.idx(x, y)] ?? 0;
+    const p = this.peer(x, y);
+    return p ? (p.art.area.flags[p.art.idx(p.x, p.y)] ?? 0) : 0;
   }
 
-  /** Same-kind neighbour mask; the area edge counts as joined so masses run off the map. */
+  /** Same-kind neighbour mask; a map edge with no seam counts as joined so masses run off the map. */
   private conn(x: number, y: number, same: (r: Resolved) => boolean): number {
     let m = 0;
-    const test = (nx: number, ny: number) => !this.inside(nx, ny) || same(this.res(this.idx(nx, ny)));
+    const test = (nx: number, ny: number) => !this.known(nx, ny) || same(this.resAt(nx, ny));
     if (test(x, y - 1)) m |= N;
     if (test(x + 1, y)) m |= E;
     if (test(x, y + 1)) m |= S;
@@ -337,8 +423,12 @@ export class EnvironmentArt {
 
   private below(x: number, y: number, same: (r: Resolved) => boolean): number {
     let k = 0;
-    while (k < 3 && this.inside(x, y + k + 1) && same(this.res(this.idx(x, y + k + 1)))) k++;
-    if (k < 3 && !this.inside(x, y + k + 1)) k = 3;
+    while (k < 3) {
+      const ty = y + k + 1;
+      if (!this.known(x, ty)) return 3;
+      if (!same(this.resAt(x, ty))) break;
+      k++;
+    }
     return k;
   }
 
@@ -519,7 +609,7 @@ export class EnvironmentArt {
   }
 
   private massSprite(r: Resolved, rid: number, x: number, y: number): HTMLCanvasElement {
-    const same = (o: Resolved) => o.entry === r.entry && o.kind === 'mass';
+    const same = (o: Resolved) => o.key === r.key && o.kind === 'mass';
     const conn = this.conn(x, y, same);
     const below = Math.min(2, this.below(x, y, same));
     const win = (x * 7 + y * 3) % 5 !== 0 ? 1 : 0;
@@ -548,7 +638,7 @@ export class EnvironmentArt {
       : this.conn(
           x,
           y,
-          (o) => o.entry === r.entry || (painter === 'rope-bridge' && o.spec.paint === 'rope-bridge'),
+          (o) => o.key === r.key || (painter === 'rope-bridge' && o.spec.paint === 'rope-bridge'),
         );
     const zW = this.zAt(x - 1, y);
     const zE = this.zAt(x + 1, y);
@@ -619,29 +709,18 @@ export class EnvironmentArt {
     // 3. Elevation, ledges and cast shadows.
     for (let y = ty0; y < ty0 + h; y++)
       for (let x = tx0; x < tx0 + w; x++) this.paintRelief(ctx, x, y, (x - tx0) * T, (y - ty0) * T);
-    // 4. Bridges, tufts and props in row order (with the rows around, for overhangs).
+    // 4. Bridges, tufts and props in row order (with the rows around, for overhangs). Beyond an
+    // area edge the neighbour across the seam draws its own tufts and props into this chunk.
     for (let y = ty0 - 1; y <= ty0 + h; y++)
       for (let x = tx0 - 1; x <= tx0 + w; x++) {
-        if (!this.inside(x, y)) continue;
-        const i = this.idx(x, y);
-        const rid = this.tileRes[i] ?? 0;
-        const r = this.res(i);
         const px = (x - tx0) * T;
         const py = (y - ty0) * T;
-        if (r.kind === 'special' && r.spec.paint === 'rope-bridge') {
-          if (x >= tx0 && x < tx0 + w && y >= ty0 && y < ty0 + h)
-            ctx.drawImage(this.specialSprite(r, rid, x, y), px, py);
-        }
-        if (r.tuft && r.kind !== 'prop' && r.kind !== 'mass') {
-          ctx.drawImage(this.tuftSprite(r, rid, hash(x, y, 9) % 3), px, py - TUFT_RISE);
-        }
-        if (r.kind === 'prop') {
-          const painter = r.spec.paint as PropPainter;
-          // Region props always get their neighbour mask, so they can draw ends on a row.
-          const joins = JOINED_PROPS.has(painter) || painter === 'regional';
-          const conn = joins ? this.conn(x, y, (o) => o.entry === r.entry) : 0;
-          const v = PLAIN_JOINED.has(painter) ? 0 : hash(x, y, 3) % 3;
-          ctx.drawImage(this.propSprite(r, rid, conn, v), px - PROP_OX, py - PROP_OY);
+        if (this.inside(x, y)) {
+          const inChunk = x >= tx0 && x < tx0 + w && y >= ty0 && y < ty0 + h;
+          this.paintOverlay(ctx, x, y, px, py, inChunk);
+        } else {
+          const p = this.peer(x, y);
+          if (p) p.art.paintOverlay(ctx, p.x, p.y, px, py, false);
         }
       }
     // 5. Darkness on DARK tiles, then the region's light grade.
@@ -655,6 +734,27 @@ export class EnvironmentArt {
     if (g.alpha > 0) {
       ctx.fillStyle = css(g.color, g.alpha);
       ctx.fillRect(0, 0, w * T, h * T);
+    }
+  }
+
+  /** The bridge, tufts or prop of tile (x, y), drawn with its tile at (px, py). */
+  private paintOverlay(ctx: Ctx, x: number, y: number, px: number, py: number, inChunk: boolean): void {
+    const i = this.idx(x, y);
+    const rid = this.tileRes[i] ?? 0;
+    const r = this.res(i);
+    if (r.kind === 'special' && r.spec.paint === 'rope-bridge') {
+      if (inChunk) ctx.drawImage(this.specialSprite(r, rid, x, y), px, py);
+    }
+    if (r.tuft && r.kind !== 'prop' && r.kind !== 'mass') {
+      ctx.drawImage(this.tuftSprite(r, rid, hash(x, y, 9) % 3), px, py - TUFT_RISE);
+    }
+    if (r.kind === 'prop') {
+      const painter = r.spec.paint as PropPainter;
+      // Region props always get their neighbour mask, so they can draw ends on a row.
+      const joins = JOINED_PROPS.has(painter) || painter === 'regional';
+      const conn = joins ? this.conn(x, y, (o) => o.key === r.key) : 0;
+      const v = PLAIN_JOINED.has(painter) ? 0 : hash(x, y, 3) % 3;
+      ctx.drawImage(this.propSprite(r, rid, conn, v), px - PROP_OX, py - PROP_OY);
     }
   }
 
@@ -823,13 +923,13 @@ export class EnvironmentArt {
     // A raised tile over lower ground to the south shows its rock face.
     const zS = this.zAt(x, y + 1);
     const stairsS = (this.flagsAt(x, y + 1) & TILE_FLAGS.STAIRS) !== 0;
-    if (z > zS && r.kind !== 'mass' && !stairsHere && !stairsS && this.inside(x, y + 1)) {
+    if (z > zS && r.kind !== 'mass' && !stairsHere && !stairsS && this.known(x, y + 1)) {
       ctx.drawImage(this.elevationFace(this.tileGround[i] ?? 0), px, py + T - ELEV_FACE);
     }
     // Shadows cast by higher ground or a wall to the north and west (light from the upper left).
     const zN = this.zAt(x, y - 1);
     const nRes = this.resAt(x, y - 1);
-    const northWall = this.inside(x, y - 1) && nRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
+    const northWall = this.known(x, y - 1) && nRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
     if ((zN > z && !stairsHere) || northWall) {
       const grad = ctx.createLinearGradient(0, py, 0, py + 7);
       grad.addColorStop(0, css(INK, 0.38));
@@ -843,11 +943,11 @@ export class EnvironmentArt {
       ctx.fillRect(px, py, 4, T);
     }
     const zE = this.zAt(x + 1, y);
-    if (z > zE && r.kind !== 'mass' && this.inside(x + 1, y)) {
+    if (z > zE && r.kind !== 'mass' && this.known(x + 1, y)) {
       ctx.fillStyle = css(INK, 0.55);
       ctx.fillRect(px + T - 2, py, 2, T);
     }
-    if (zW < z && r.kind !== 'mass' && this.inside(x - 1, y)) {
+    if (zW < z && r.kind !== 'mass' && this.known(x - 1, y)) {
       ctx.fillStyle = 'rgba(255,255,255,0.3)';
       ctx.fillRect(px, py, 1, T);
     }

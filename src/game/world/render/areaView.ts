@@ -19,6 +19,7 @@ export function environmentArtOf(area: CompiledArea): EnvironmentArt {
   if (!art) {
     art = new EnvironmentArt(area);
     ART.set(area, art);
+    EnvironmentArt.register(art);
   }
   if (__TEST_HOOKS__) registerArtHook(area, art);
   return art;
@@ -73,6 +74,8 @@ export class AreaView {
   private readonly objects: (Phaser.GameObjects.Shape | Phaser.GameObjects.Image)[] = [];
   private readonly byId = new Map<string, Phaser.GameObjects.Shape | Phaser.GameObjects.Image>();
   private readonly glints: WaterGlints | null;
+  /** Stops listening for seam neighbours' art (E1b). */
+  private readonly unlistenSeams: () => void;
   private ox = 0;
   private oy = 0;
 
@@ -101,6 +104,11 @@ export class AreaView {
       ? new WaterGlints(scene, area)
       : null;
     ensureSignTexture(scene);
+    // When a seam neighbour's art arrives, repaint the chunks along that edge with it as context.
+    this.unlistenSeams = EnvironmentArt.onRegister((id) => {
+      for (const sm of area.seams)
+        if (sm.areaId === id) for (const l of this.layers) l.invalidateEdge(sm.edge);
+    });
 
     for (const o of area.objects) {
       const cx = o.x * TILE_PX + TILE_PX / 2;
@@ -154,6 +162,7 @@ export class AreaView {
     for (const l of this.layers) l.destroy();
     for (const s of this.objects) s.destroy();
     this.glints?.destroy();
+    this.unlistenSeams();
     this.layers.length = 0;
     this.objects.length = 0;
     this.byId.clear();
