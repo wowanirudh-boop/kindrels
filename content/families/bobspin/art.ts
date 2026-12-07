@@ -150,20 +150,26 @@ const bobspin = form({
   mouth: [110, -60],
   center: [-14, -92],
   dx: -10,
-  dy: 14,
+  dy: 8,
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a glossy domed whirligig with split eyes above and below a ridge, on fringed gold paddles',
 });
 
-/** The whirl: a curling crest of water rising behind the beetle, curled over at the top. */
+/**
+ * The whirl: a wake of water under the beetle and a curling crest rising behind it, curled over
+ * at the top, with two thrown drops.
+ */
 const whirl = () => [
+  el('accent', -10, -9, 112, 9),
   pa(
     'accent',
-    'M-40 -24C-90 -24 -122 -60 -116 -112C-112 -150 -84 -176 -50 -176C-28 -176 -14 -160 -18 -142C-22 -126 -40 -122 -50 -132C-40 -134 -34 -142 -38 -150C-44 -160 -64 -158 -80 -144C-100 -124 -100 -80 -80 -56C-68 -42 -52 -36 -34 -36Z',
+    'M-40 -24C-82 -24 -110 -60 -105 -112C-101 -150 -77 -176 -48 -176C-30 -176 -18 -160 -21 -142C-25 -126 -40 -122 -48 -132C-40 -134 -35 -142 -38 -150C-43 -160 -60 -158 -74 -144C-91 -124 -91 -80 -74 -56C-64 -42 -50 -36 -35 -36Z',
   ),
-  lw('M-96 -116Q-96 -146 -70 -160', 0.6),
-  lw('M-104 -80Q-108 -60 -86 -44', 0.6),
+  sub(ci('accent', -96, -186, 6.5), 0.4),
+  sub(ci('accent', -112, -160, 5.5), 0.4),
+  lw('M-88 -116Q-88 -146 -64 -160', 0.6),
+  lw('M-94 -80Q-98 -60 -78 -44', 0.6),
 ];
 
 const bobwhirl = form({
@@ -249,6 +255,8 @@ const bobwhirl = form({
   head: [92, -76],
   mouth: [114, -54],
   center: [-6, -80],
+  dx: -8,
+  dy: 6,
   motion: motion('bob', 'pounce', 0.5, 0.035),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a streamlined glossy whirligig with split eyes, spinning up a curling whirl of water behind it',
