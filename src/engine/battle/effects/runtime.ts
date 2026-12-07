@@ -48,7 +48,7 @@ import {
   weatherSpeedMul,
 } from '../field/weather';
 import { effectiveness } from '../types/effectiveness';
-import type { BlockCause, EffectEvent } from './events';
+import type { BlockCause, EffectDamageCause, EffectEvent } from './events';
 import { type EffectHost, type FeatureHost, NO_FEATURES } from './host';
 import { type EffectRegistry, type Handler, type HookName, orderHandlers } from './registry';
 import {
@@ -98,6 +98,8 @@ export interface LandedHit {
 export const RESIDUAL_ORDER = {
   weather: 10,
   terrain: 20,
+  /** End-of-turn healing from talents and held items (track T13b). */
+  talentHeal: 25,
   status: 30,
   bound: 31,
   sideTimers: 40,
@@ -173,7 +175,11 @@ export class EffectRuntime implements EffectHost {
     let mul = weatherSpeedMul(currentWeather(f), ks.k.types);
     mul *= terrainSpeedMul(currentTerrain(f), ks.k.types, this.isGrounded(ks));
     if (hasCondition(f, ks.side, 'followingWind')) mul *= FOLLOWING_WIND_SPEED_MUL;
-    for (const { spec, fn } of this.talentHandlers(ks, 'modifySpeed')) mul *= fn(spec, ks);
+    const hs = this.talentHandlers(ks, 'modifySpeed');
+    if (hs.length > 0) {
+      const env = { weather: currentWeather(f), terrain: currentTerrain(f) };
+      for (const { spec, fn } of hs) mul *= fn(spec, ks, env);
+    }
     return mul;
   }
 
@@ -264,15 +270,17 @@ export class EffectRuntime implements EffectHost {
     for (const [id, c] of Object.entries(f.sides[target.side]))
       if (c && SIDE_CONDITIONS[id as SideConditionId].screen === category) screens *= screenMul(this.format);
     let hook = 1;
-    const ctx = { user, target, moveType, category };
+    const t = currentTerrain(f);
+    const ctx = { user, target, moveType, category, weather: w, terrain: t };
     for (const { spec, fn } of this.talentHandlers(user, 'modifyDamage')) hook *= fn(spec, ctx);
+    for (const { spec, fn } of this.talentHandlers(target, 'modifyDamageTaken')) hook *= fn(spec, ctx);
     let attackMul = 1;
     for (const { spec, fn } of this.talentHandlers(user, 'modifyAttackStat')) attackMul *= fn(spec, ctx);
     let defenceMul = weatherDefenceMul(w, target.k.types, category);
     for (const { spec, fn } of this.talentHandlers(target, 'modifyDefenceStat')) defenceMul *= fn(spec, ctx);
     return {
       weather: weatherDamageMul(w, moveType),
-      terrain: terrainDamageMul(currentTerrain(f), moveType, this.isGrounded(user), this.isGrounded(target)),
+      terrain: terrainDamageMul(t, moveType, this.isGrounded(user), this.isGrounded(target)),
       screens,
       hook,
       defenceMul,
@@ -407,14 +415,44 @@ export class EffectRuntime implements EffectHost {
     this.emit({ kind: 'cure', who: this.who(target), status });
   }
 
-  setWeather(weather: BattleWeather): void {
-    this.state.field.weatherOverride = { id: weather, turnsLeft: WEATHER_OVERRIDE_TURNS };
-    this.emit({ kind: 'weather', weather, turns: WEATHER_OVERRIDE_TURNS });
+  /** Turns a weather or terrain set by `by` lasts: the base plus its side's class bonus. */
+  private fieldTurns(base: number, by: KindrelState | undefined): number {
+    return by ? base + (this.features.fieldTurnsAdd?.(by.side) ?? 0) : base;
   }
 
-  setTerrain(terrain: TerrainId): void {
-    this.state.field.terrainOverride = { id: terrain, turnsLeft: TERRAIN_OVERRIDE_TURNS };
-    this.emit({ kind: 'terrain', terrain, turns: TERRAIN_OVERRIDE_TURNS });
+  setWeather(weather: BattleWeather, by?: KindrelState): void {
+    const turns = this.fieldTurns(WEATHER_OVERRIDE_TURNS, by);
+    this.state.field.weatherOverride = { id: weather, turnsLeft: turns };
+    this.emit({ kind: 'weather', weather, turns });
+  }
+
+  setTerrain(terrain: TerrainId, by?: KindrelState): void {
+    const turns = this.fieldTurns(TERRAIN_OVERRIDE_TURNS, by);
+    this.state.field.terrainOverride = { id: terrain, turnsLeft: turns };
+    this.emit({ kind: 'terrain', terrain, turns });
+  }
+
+  clearVolatiles(target: KindrelState, ids: readonly VolatileStatusId[]): void {
+    if (!isAble(target)) return;
+    for (const id of ids) {
+      if (!target.volatiles[id]) continue;
+      delete target.volatiles[id];
+      this.emit({ kind: 'volatileEnd', who: this.who(target), status: id });
+    }
+  }
+
+  /**
+   * After a foe's contact move hits `holder`: the attacker loses the fraction of its max HP
+   * the holder's talents give (track T13b). No draw.
+   */
+  contactDamage(holder: KindrelState, attacker: KindrelState): void {
+    if (!isAble(attacker) || attacker.side === holder.side) return;
+    let total = 0;
+    for (const { spec, fn } of this.talentHandlers(holder, 'contactDamage')) {
+      const [n, d] = fn(spec);
+      total += fractionOf(maxHp(attacker), n, d);
+    }
+    if (total > 0) this.residual(attacker, total, 'contact');
   }
 
   addSideCondition(side: SideId, id: SideConditionId): void {
@@ -481,7 +519,7 @@ export class EffectRuntime implements EffectHost {
       }
   }
 
-  private residual(ks: KindrelState, amount: number, cause: 'weather' | 'shards' | 'caltrops'): void {
+  private residual(ks: KindrelState, amount: number, cause: EffectDamageCause): void {
     if (amount <= 0 || !isAble(ks)) return;
     const lost = Math.min(amount, ks.k.hp);
     ks.k.hp -= lost;
@@ -521,6 +559,20 @@ export class EffectRuntime implements EffectHost {
           ...at,
           order: RESIDUAL_ORDER.terrain,
           value: () => this.heal(ks, fractionOf(maxHp(ks), 1, OVERGROWTH_HEAL_DIVISOR)),
+        });
+      const heals = this.talentHandlers(ks, 'residualHeal');
+      if (heals.length > 0)
+        hs.push({
+          ...at,
+          order: RESIDUAL_ORDER.talentHeal,
+          value: () => {
+            let amount = 0;
+            for (const { spec, fn } of heals) {
+              const [n, d] = fn(spec);
+              amount += fractionOf(maxHp(ks), n, d);
+            }
+            this.heal(ks, amount);
+          },
         });
       hs.push({ ...at, order: RESIDUAL_ORDER.status, value: () => this.statusTick(ks) });
       if (ks.volatiles.bound)

@@ -165,7 +165,7 @@ export const BUILTIN_EFFECT_KINDS: readonly EffectKindDef[] = [
         : 'weather must be a battle weather other than none',
     ),
     apply(ctx, spec) {
-      ctx.host.setWeather(spec.weather as BattleWeather);
+      ctx.host.setWeather(spec.weather as BattleWeather, ctx.user);
     },
   },
   {
@@ -177,7 +177,7 @@ export const BUILTIN_EFFECT_KINDS: readonly EffectKindDef[] = [
       isTerrainId(s.terrain) ? null : 'terrain must be a terrain id',
     ),
     apply(ctx, spec) {
-      ctx.host.setTerrain(spec.terrain as TerrainId);
+      ctx.host.setTerrain(spec.terrain as TerrainId, ctx.user);
     },
   },
   {

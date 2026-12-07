@@ -20,6 +20,10 @@ export interface FeatureHost {
   coordinate(side: SideId, bonus: number): void;
   /** Disrupt: the target's move or combo this turn costs `add` more stamina. */
   surcharge(target: KindrelState, add: number): void;
+  /** Focus with the Combat Specialist's change: the target's moves this turn hit ×mul (track T13b). */
+  powerBoost?(target: KindrelState, mul: number): void;
+  /** Extra turns for weather and terrain this side sets (the Naturalist's passive; track T13b). */
+  fieldTurnsAdd?(side: SideId): number;
 }
 
 export const NO_FEATURES: FeatureHost = Object.freeze({
@@ -44,12 +48,15 @@ export interface EffectHost {
   heal(target: KindrelState, amount: number): void;
   recoil(user: KindrelState, amount: number): void;
   cure(target: KindrelState): void;
-  setWeather(weather: BattleWeather): void;
-  setTerrain(terrain: TerrainId): void;
+  /** `by` is the Kindrel that set it (its side's class may lengthen it). */
+  setWeather(weather: BattleWeather, by?: KindrelState): void;
+  setTerrain(terrain: TerrainId, by?: KindrelState): void;
   addSideCondition(side: SideId, id: SideConditionId): void;
   guardAlly(user: KindrelState): void;
   /** Adds stamina (up to the pool); a negative amount drains it (down to 0). */
   changeStamina(target: KindrelState, amount: number): void;
+  /** Clears these volatiles from the target (each that it has ends with an event). */
+  clearVolatiles(target: KindrelState, ids: readonly VolatileStatusId[]): void;
   /** Brings a fainted, benched Kindrel back with `amount` HP. */
   revive(target: KindrelState, amount: number): void;
 }

@@ -39,9 +39,11 @@ describe('determinism', () => {
 
   it('pins the golden hash of one battle', () => {
     const { events, result } = run(battle(7), agents());
+    // Track T13b added only the CP change events: without them the log is T13's.
+    expect(hashEvents(events.filter((e) => e.kind !== 'cp'))).toBe('5f278c1e');
     expect({ hash: hashEvents(events), turns: result.turns, winner: result.winner }).toMatchInlineSnapshot(`
       {
-        "hash": "5f278c1e",
+        "hash": "a9be72f5",
         "turns": 54,
         "winner": 0,
       }

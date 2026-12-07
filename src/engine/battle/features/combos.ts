@@ -12,10 +12,10 @@ import type { EquippedMove, MoveDef, PlayerCombo } from '../../../contracts/move
 import { comboStaminaCost } from '../core/stamina';
 import type { KindrelState } from '../core/state';
 import type { EffectRegistry } from '../effects/registry';
-import { staminaCostOf, talentMoveSum } from '../effects/talents';
+import { comboCostAfterPassives, type PassiveHolder, staminaCostOf, talentMoveSum } from '../effects/talents';
 import { COMBO_POWER_MUL, COMBO_PRIORITY_PENALTY } from './rules';
 
-type Holder = Pick<KindrelState, 'k' | 'side'>;
+type Holder = PassiveHolder;
 
 /** The combo a Kindrel owns, by id. */
 export function ownedCombo(holder: Holder, comboId: ComboId): PlayerCombo | undefined {
@@ -33,7 +33,10 @@ function equippedOf(holder: Holder, def: MoveDef): EquippedMove {
   return holder.k.moves.find((m) => m.moveId === def.id) ?? { moveId: def.id };
 }
 
-/** The combo's stamina cost: max(50, round(0.8 × (a + b))), or 75 for a signature combo. */
+/**
+ * The combo's stamina cost: max(50, round(0.8 × (a + b))), or 75 for a signature combo, then
+ * the holder's combo-cost passives (the Combat Specialist's ×0.8).
+ */
 export function comboCost(
   registry: EffectRegistry,
   holder: Holder,
@@ -45,7 +48,8 @@ export function comboCost(
   const [a, b] = moves.map((def) =>
     staminaCostOf(registry, { ...holder, guardChain: 0, healUses: 0 }, def, equippedOf(holder, def)),
   ) as [number, number];
-  return comboStaminaCost(a, b, combo.tier === 4);
+  const cost = comboStaminaCost(a, b, combo.tier === 4);
+  return comboCostAfterPassives(registry, holder, cost);
 }
 
 /** The lower of the components' priorities (talents included), minus one. */

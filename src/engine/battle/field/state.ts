@@ -72,3 +72,17 @@ export function conditionsView(f: FieldState, side: SideId): Record<string, numb
     if (c) out[id] = c.turnsLeft === null ? c.layers : c.turnsLeft;
   return out;
 }
+
+/** Timed side conditions with their turns left (track T13b). */
+export function timedConditionsView(f: FieldState, side: SideId): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, c] of Object.entries(f.sides[side])) if (c && c.turnsLeft !== null) out[id] = c.turnsLeft;
+  return out;
+}
+
+/** Entry hazards with their layers (track T13b). */
+export function hazardLayersView(f: FieldState, side: SideId): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, c] of Object.entries(f.sides[side])) if (c && c.turnsLeft === null) out[id] = c.layers;
+  return out;
+}

@@ -10,7 +10,8 @@ const BATTLES = 10_000;
 it('Random vs Random: 10⁴ battles, no exceptions, at most 1% turn-limit draws', () => {
   const s = runMany({
     count: BATTLES,
-    setup: (i) => randomBattle(1_000_000 + i),
+    // Every other battle carries classes, held items and combos (track T13b).
+    setup: (i) => randomBattle(1_000_000 + i, 6, 50, { kit: i % 2 === 1 }),
     agents: () => [randomAgent('a', CONTENT_DATA), randomAgent('b', CONTENT_DATA)],
     data: CONTENT_DATA,
     createRng,

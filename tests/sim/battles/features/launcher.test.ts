@@ -1,17 +1,23 @@
 /** The battle launcher (REVIEW C9, C10; track T13): request → setup for every battle kind. */
 import { describe, expect, it } from 'vitest';
+import { CONTENT } from '../../../../content/index';
 import {
   BATTLE_KINDS,
   type BattleKind,
   type BattleRequest,
   type SideSetup,
 } from '../../../../src/contracts/battle';
-import { formId, type TrainerId } from '../../../../src/contracts/ids';
+import { classId, formId, type TrainerId } from '../../../../src/contracts/ids';
+import type { TrainerClassDef } from '../../../../src/contracts/trainer';
 import type { WildEncounter } from '../../../../src/contracts/world';
 import { simulateBattle } from '../../../../src/engine/battle/core';
+import { DEFAULT_EFFECTS, validateSetupEffects } from '../../../../src/engine/battle/effects';
 import { KIND_RULES, presetIdFor } from '../../../../src/engine/battle/features';
 import { randomAgent } from '../../../../src/engine/battle/view';
+import { secondaryGrant } from '../../../../src/engine/trainers/classes';
 import {
+  battleClassOf,
+  battleDataFrom,
   buildBattleSetup,
   type LaunchDeps,
   LaunchError,
@@ -131,5 +137,66 @@ describe('buildBattleSetup', () => {
     const s = buildBattleSetup(request('trainer'), d);
     (s.sides[0].roster[0] as { hp: number }).hp = 1;
     expect(d.player.roster[0]?.hp).not.toBe(1);
+  });
+});
+
+describe('classes and items (track T13b)', () => {
+  const classes = CONTENT.classes;
+
+  it('fills each side’s battle class from the class catalog, and the player’s secondary class', () => {
+    const grant = secondaryGrant(
+      classId('naturalist'),
+      classes.get(classId('warden')) as TrainerClassDef,
+      cid('brace'),
+      3,
+    );
+    const d = deps({
+      classes,
+      player: { ...deps().player, classId: classId('combat-specialist'), secondary: grant },
+      trainerSide: (id): SideSetup => ({
+        ...deps().trainerSide(id, request('trainer')),
+        classId: classId('beastmaster'),
+      }),
+    });
+    const s = buildBattleSetup(request('trainer'), d);
+    expect(s.sides[0].trainerClass).toEqual({
+      classId: 'combat-specialist',
+      passive: [{ kind: 'comboStaminaMul', mul: 0.8 }],
+      callMods: { focus: [{ kind: 'powerMul', mul: 1.1 }] },
+    });
+    expect(s.sides[0].secondaryClass).toEqual({
+      classId: 'warden',
+      passive: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -3 }],
+      callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
+    });
+    // The Beastmaster's passive acts outside battle.
+    expect(s.sides[1].trainerClass).toEqual({
+      classId: 'beastmaster',
+      passive: [],
+      callMods: { rally: [{ kind: 'restoreStamina', amount: 15 }] },
+    });
+    expect(validateSetupEffects(s, DEFAULT_EFFECTS)).toEqual([]);
+    // Without the catalog no class acts; an unknown class is refused.
+    expect(
+      buildBattleSetup(request('trainer'), { ...d, classes: undefined }).sides[0].trainerClass,
+    ).toBeUndefined();
+    expect(() =>
+      buildBattleSetup(request('trainer'), { ...d, player: { ...d.player, classId: classId('nobody') } }),
+    ).toThrow(LaunchError);
+  });
+
+  it('every class in the catalog becomes a battle class that validates', () => {
+    for (const def of classes.values()) {
+      const c = battleClassOf(def);
+      expect(DEFAULT_EFFECTS.validateAll(c.passive, 'class', def.id), def.id).toEqual([]);
+      for (const mods of Object.values(c.callMods))
+        expect(DEFAULT_EFFECTS.validateAll(mods, 'call', def.id), def.id).toEqual([]);
+    }
+  });
+
+  it('battleDataFrom carries the item catalog', () => {
+    const data = battleDataFrom(CONTENT);
+    expect(data.items).toBe(CONTENT.items);
+    expect(data.moves).toBe(CONTENT.moves);
   });
 });
