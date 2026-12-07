@@ -87,14 +87,37 @@ function tentacle(pts: [number, number, number][], club: [number, number, number
 const H: [number, number] = [70, -150];
 /** The front arm, with a pale sucker row along its inner curl. */
 const ARM: [number, number, number][] = [
-  [86, -130, 14],
-  [92, -94, 12],
-  [86, -58, 10],
-  [70, -36, 8],
-  [52, -34, 7],
-  [42, -46, 6],
+  [86, -130, 16],
+  [92, -96, 11],
+  [84, -62, 8],
+  [68, -42, 6],
+  [50, -40, 5],
+  [44, -54, 5],
+  [54, -60, 5],
 ];
-const suck = tubeBelly(ARM.slice(1), 0.42, 1);
+const suck = tubeBelly(ARM.slice(1, 5), 0.42, 1);
+/** The outer arm, also with suckers, curling back at the tip. */
+const ARM2: [number, number, number][] = [
+  [100, -134, 15],
+  [118, -106, 10],
+  [124, -76, 7],
+  [116, -52, 5],
+  [102, -50, 5],
+  [100, -62, 5],
+];
+const suck2 = tubeBelly(ARM2.slice(1, 4), 0.42, 1);
+/** A W-shaped cuttlefish pupil laid over the gold eye at (x, y). */
+const pupil = (x: number, y: number) =>
+  pa(
+    'extra',
+    tube([
+      [x - 11, y - 2, 5.8],
+      [x - 5, y + 5, 5.8],
+      [x, y + 1, 5.8],
+      [x + 5, y + 5, 5.8],
+      [x + 11, y - 2, 5.8],
+    ]),
+  );
 
 const bathyseer = form({
   id: 'bathyseer',
@@ -127,18 +150,20 @@ const bathyseer = form({
         'base',
         tube([
           [74, -132, 12],
-          [72, -96, 10],
-          [60, -66, 8],
-          [42, -56, 6],
+          [72, -98, 8],
+          [60, -70, 6],
+          [44, -62, 5],
+          [38, -72, 5],
         ]),
       ),
       pa(
         'base',
         tube([
           [94, -134, 12],
-          [112, -104, 10],
-          [118, -72, 8],
-          [108, -52, 6],
+          [110, -106, 8],
+          [114, -78, 6],
+          [106, -62, 5],
+          [96, -66, 5],
         ]),
       ),
     ),
@@ -179,35 +204,25 @@ const bathyseer = form({
       pa('base', tube(ARM)),
       { ...pa('second', tube(suck.band)), noOutline: true },
       ...suck.scutes.map((d) => lw(d, 0.6)),
+      sub(pa('base', tube(ARM2)), 0.5),
+      { ...pa('second', tube(suck2.band)), noOutline: true },
+      ...suck2.scutes.map((d) => lw(d, 0.6)),
       sub(
         pa(
           'base',
           tube([
-            [100, -134, 13],
-            [118, -108, 11],
-            [124, -76, 8],
-            [116, -50, 6],
-            [102, -46, 5],
+            [80, -128, 13],
+            [70, -98, 9],
+            [54, -80, 6],
+            [36, -80, 5],
+            [30, -92, 5],
+            [40, -98, 5],
           ]),
         ),
         0.5,
       ),
-      sub(
-        pa(
-          'base',
-          tube([
-            [80, -128, 12],
-            [70, -96, 10],
-            [52, -76, 8],
-            [32, -76, 6],
-            [24, -90, 5],
-          ]),
-        ),
-        0.5,
-      ),
-      lw('M92 -110Q96 -86 90 -62', 0.6),
-      lw('M114 -110Q122 -90 120 -70', 0.6),
     ),
+    pc('pupils', 'eyes', 9, pupil(64, -155), pupil(96, -157)),
     pc(
       'tentacle',
       'tail1',
@@ -227,10 +242,10 @@ const bathyseer = form({
   eyes: {
     style: 'bar',
     at: [
-      [66, -156],
-      [94, -158],
+      [64, -156],
+      [96, -158],
     ],
-    size: 34,
+    size: 38,
     iris: 'accent',
   },
   head: H,
