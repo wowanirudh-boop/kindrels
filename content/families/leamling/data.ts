@@ -259,7 +259,7 @@ export const FAMILY = defineFamily(
             conditions: [
               {
                 kind: 'weather',
-                weather: 'wind',
+                weather: 'storm',
               },
             ],
           },
