@@ -23,6 +23,13 @@
  *   critBoost     { by, filter? }           modifyCritStage
  *   priorityBoost { by, filter? }           modifyPriority
  *   statBoost     { stat, mul }             modifyAttackStat (atk, spa) or modifyDefenceStat (def, spd)
+ *   speedBoost    { mul }                   modifySpeed: the holder's Speed ×mul (track T13b)
+ *   damageCut     { mul, category? }        modifyDamageTaken: damage the holder takes ×mul
+ *   endTurnHeal   { num, den }              the holder regains num/den of max HP at the end of each turn
+ *   contactDamage { num, den }              a foe whose contact move hits the holder loses num/den of
+ *                                           its own max HP
+ *   fieldBoost    { weather? | terrain?, on, mul }  while that weather or terrain is up, the holder's
+ *                                           damage (on 'damage') or Speed (on 'speed') ×mul
  *   comboReactive {}                        unlocks tier-3 combos (read by progression)
  *   comboSignature {}                       unlocks signature combos (read by progression)
  */
@@ -35,8 +42,10 @@ import {
   STAMINA_TIERS,
 } from '../../../contracts/move';
 import { COMBO_REACTIVE_TALENT_KIND, COMBO_SIGNATURE_TALENT_KIND } from '../../progression/combos/rules';
-import { type Check, checks, intIn, known } from '../effects/checks';
+import { type Check, checks, fraction, intIn, known } from '../effects/checks';
 import type { EffectKindDef } from '../effects/registry';
+import { isTerrainId } from '../field/terrain';
+import { isBattleWeather } from '../field/weather';
 import { CLASS_EFFECT_KINDS } from './classKinds';
 
 /** A talent's move filter; every given field must match. */
@@ -142,7 +151,7 @@ export const CALL_EFFECT_KINDS: readonly EffectKindDef[] = [
     // Disrupt's surcharge (a Call, `{ add }`), or, with a stamina tier, a class passive that
     // changes the holder's cost for moves of that tier (Warden, track T14).
     kind: 'staminaCostAdd',
-    sources: ['call', 'talent'],
+    sources: ['call', 'talent', 'class'],
     order: 63,
     validate: checks(known('add', 'staminaTier'), (s) => {
       if (s.staminaTier === undefined) return intIn('add', 1, 40)(s);
@@ -190,6 +199,11 @@ export const CALL_EFFECT_KINDS: readonly EffectKindDef[] = [
 
 /** The effect kind that makes a Call a Withdraw (its command carries the switch). */
 export const WITHDRAW_KIND = 'waiveSwitchCost';
+
+/** True when a `fieldBoost` spec's weather or terrain is up. */
+function fieldMatches(spec: EffectSpec, weather: unknown, terrain: unknown): boolean {
+  return spec.weather !== undefined ? spec.weather === weather : spec.terrain === terrain;
+}
 
 /** Talent kinds (P5). Their hooks are read by the core, the effect runtime and the views. */
 export const TALENT_EFFECT_KINDS: readonly EffectKindDef[] = [
@@ -267,6 +281,74 @@ export const TALENT_EFFECT_KINDS: readonly EffectKindDef[] = [
         (spec.stat === 'spd' && ctx.category === 'special')
           ? (spec.mul as number)
           : 1,
+    },
+  },
+  {
+    kind: 'speedBoost',
+    sources: ['talent', 'item'],
+    order: 77,
+    validate: checks(known('mul'), numIn('mul', 0.5, 2)),
+    hooks: { modifySpeed: (spec) => spec.mul as number },
+  },
+  {
+    kind: 'damageCut',
+    sources: ['talent', 'item'],
+    order: 78,
+    validate: checks(
+      known('mul', 'category'),
+      (s) =>
+        typeof s.mul === 'number' && s.mul >= 0.5 && s.mul < 1 ? null : 'mul must be a number in [0.5, 1)',
+      (s) =>
+        s.category === undefined || s.category === 'physical' || s.category === 'special'
+          ? null
+          : "category must be 'physical' or 'special'",
+    ),
+    hooks: {
+      modifyDamageTaken: (spec, ctx) =>
+        spec.category === undefined || spec.category === ctx.category ? (spec.mul as number) : 1,
+    },
+  },
+  {
+    kind: 'endTurnHeal',
+    sources: ['talent', 'item'],
+    order: 79,
+    validate: checks(known('num', 'den'), fraction, (s) =>
+      (s.num as number) * 4 <= (s.den as number) ? null : 'at most a quarter of max HP a turn',
+    ),
+    hooks: { residualHeal: (spec) => [spec.num as number, spec.den as number] },
+  },
+  {
+    kind: 'contactDamage',
+    sources: ['talent', 'item'],
+    order: 87,
+    validate: checks(known('num', 'den'), fraction, (s) =>
+      (s.num as number) * 4 <= (s.den as number) ? null : 'at most a quarter of max HP a hit',
+    ),
+    hooks: { contactDamage: (spec) => [spec.num as number, spec.den as number] },
+  },
+  {
+    kind: 'fieldBoost',
+    sources: ['talent', 'item'],
+    order: 88,
+    validate: checks(
+      known('weather', 'terrain', 'on', 'mul'),
+      (s) =>
+        (s.weather === undefined) !== (s.terrain === undefined)
+          ? null
+          : 'give exactly one of weather or terrain',
+      (s) =>
+        s.weather === undefined || (isBattleWeather(s.weather) && s.weather !== 'none')
+          ? null
+          : 'weather must be a battle weather other than none',
+      (s) => (s.terrain === undefined || isTerrainId(s.terrain) ? null : 'terrain must be a terrain id'),
+      (s) => (s.on === 'damage' || s.on === 'speed' ? null : "on must be 'damage' or 'speed'"),
+      numIn('mul', 0, 2),
+    ),
+    hooks: {
+      modifyDamage: (spec, ctx) =>
+        spec.on === 'damage' && fieldMatches(spec, ctx.weather, ctx.terrain) ? (spec.mul as number) : 1,
+      modifySpeed: (spec, _holder, env) =>
+        spec.on === 'speed' && env && fieldMatches(spec, env.weather, env.terrain) ? (spec.mul as number) : 1,
     },
   },
   { kind: COMBO_REACTIVE_TALENT_KIND, sources: ['talent'], order: 90, validate: checks(known()) },

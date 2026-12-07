@@ -35,12 +35,14 @@ import { DEFAULT_EFFECTS } from '../effects/kinds';
 import { type EffectRegistry, validateBattleData, validateSetupEffects } from '../effects/registry';
 import { EffectRuntime, type LandedHit } from '../effects/runtime';
 import {
+  hasPassives,
   staminaCostOf,
   staminaPoolDelta,
   staminaRegenOf,
   talentAccuracyMul,
   talentMoveSum,
 } from '../effects/talents';
+import { classPassive } from '../features/classes';
 import type { BattleFeatureOptions } from '../features/options';
 import { type FeatureEvent, FeatureRuntime, type PlannedTurn } from '../features/runtime';
 import { initField } from '../field/state';
@@ -288,10 +290,18 @@ class CoreBattle {
     );
     const queue = orderQueue(entries, this.streams.order);
     this.features.beginTurn(queue);
+    // A reaction to a windup can end the battle before anyone acts.
+    this.checkEnd();
+    if (state.end !== null) return;
     for (const entry of queue) {
       this.execute(entry);
       this.checkEnd();
       if (state.end !== null) return;
+      // Reactions set off by this action resolve once it is over.
+      if (this.features.flushReactions()) {
+        this.checkEnd();
+        if (state.end !== null) return;
+      }
     }
     this.endOfTurn();
   }
@@ -320,6 +330,8 @@ class CoreBattle {
         this.state.sides[e.side].switches++;
         this.sendIn(e.side, e.slot, a.rosterIndex, 'switch');
         this.facePairs();
+        const incoming = activeAt(this.state, e.side, e.slot);
+        if (incoming && isAble(incoming)) this.features.onSwitchIn(incoming);
         return;
       }
       case 'rest':
@@ -403,6 +415,8 @@ class CoreBattle {
       ks.guardChain = def.tags.includes('guard') ? ks.guardChain + 1 : 0;
       if (def.tags.includes('heal')) ks.healUses++;
     }
+    // Coordinate in doubles: this move may complete a cooperative combo (track T13b).
+    const coop = combo ? 1 : this.features.coopMul(ks, moveId);
     if (!ks.revealedMoves.includes(moveId)) ks.revealedMoves.push(moveId);
 
     const plan = resolveTargets(this.state, ks, def.target, chosen, this.streams.target);
@@ -427,8 +441,9 @@ class CoreBattle {
     } else {
       const hits = this.hitRange(def);
       for (const target of plan.targets) {
+        const base = def.power * (em.powerMul ?? 1) * coop;
         const spec = {
-          power: combo ? def.power * (em.powerMul ?? 1) * combo.powerMul : def.power * (em.powerMul ?? 1),
+          power: combo ? base * combo.powerMul : base,
           type: def.type,
           category: def.category,
           accuracy: def.accuracy === null ? null : def.accuracy + (em.accuracyAdd ?? 0),
@@ -448,6 +463,7 @@ class CoreBattle {
       }
     }
     if (effects.length > 0) this.effects.applyMoveEffects(ks, def, effects, landed, plan.side, noKindrel);
+    if (coop !== 1) this.features.coopDone(ks, landed[0]?.target ?? null);
   }
 
   /** The [min, max] strikes of a multi-hit move, or null. */
@@ -468,7 +484,7 @@ class CoreBattle {
       const fn = this.registry.has(spec.kind) ? this.registry.get(spec.kind).moveHooks?.critStage : undefined;
       if (fn) stage += fn(spec);
     }
-    if (user.k.talents.length > 0) stage += talentMoveSum(this.registry, user, move, 'modifyCritStage');
+    if (hasPassives(user)) stage += talentMoveSum(this.registry, user, move, 'modifyCritStage');
     return Math.max(0, Math.min(CRIT_CHANCE.length - 1, stage));
   }
 
@@ -530,7 +546,7 @@ class CoreBattle {
     const [wn, wd] = this.effects.accuracyFactor();
     // Hit chance = accuracy% × (3+n)/3 for n ≥ 0, × 3/(3−n) below, as an integer fraction.
     let num = Math.max(0, accuracy) * (n >= 0 ? 3 + n : 3) * wn;
-    if (user.k.talents.length > 0) num = Math.floor(num * talentAccuracyMul(this.registry, user, move));
+    if (hasPassives(user)) num = Math.floor(num * talentAccuracyMul(this.registry, user, move));
     const den = 100 * (n >= 0 ? 3 : 3 - n) * wd;
     if (this.streams.hit.chance(Math.min(num, den), den)) return true;
     this.emit({ kind: 'miss', who: this.who(user), target: this.who(target) });
@@ -596,7 +612,10 @@ class CoreBattle {
       crit,
     });
     if (target.k.hp === 0) this.faint(target, user);
-    else this.features.onHit(target, spec.move, crit);
+    else this.features.onHit(target, spec.move, crit, user);
+    // Contact retaliation from the target's talents or held item (track T13b).
+    if (applied > 0 && spec.move?.tags.includes('contact') && hasPassives(target))
+      this.effects.contactDamage(target, user);
     return applied;
   }
 
@@ -609,7 +628,7 @@ class CoreBattle {
         if (!isAble(ks)) continue;
         // A combo's recovery turn gets no regeneration; talents adjust the rest.
         const base = this.features.regenBlocked(ks) ? 0 : regenAmount(this.regenCase(side, ks));
-        const regen = base > 0 && ks.k.talents.length > 0 ? staminaRegenOf(this.registry, ks, base) : base;
+        const regen = base > 0 && hasPassives(ks) ? staminaRegenOf(this.registry, ks, base) : base;
         const amount = Math.min(regen, ks.k.staminaMax - ks.k.stamina);
         if (amount > 0) {
           ks.k.stamina += amount;
@@ -723,7 +742,10 @@ class CoreBattle {
 
   private faint(ks: KindrelState, by: KindrelState | null): void {
     this.emit({ kind: 'faint', who: this.who(ks) });
-    if (by && by.side !== ks.side) by.kos++;
+    if (by && by.side !== ks.side) {
+      by.kos++;
+      by.koUids.push(ks.k.uid);
+    }
     this.features.onFaint(ks);
     ks.stages = zeroStages();
     ks.guardChain = 0;
@@ -836,13 +858,23 @@ class CoreBattle {
   }
 
   private view(side: SideId): SideView {
+    const own = this.setup.sides[side];
+    const allowance = this.features.itemAllowance(side);
     return buildSideView(this.state, side, this.data, {
       kind: this.setup.kind,
       format: this.setup.format,
-      callIds: this.setup.sides[side].callIds,
+      callIds: own.callIds,
       revealed: (uid) => this.features.revealedOf(uid),
       knowledge: this.features.knowledgeOf(side),
       registry: this.registry,
+      callCosts: this.features.callCosts(side),
+      itemsLeft: this.features.itemsLeft(side),
+      itemUsesLeft: allowance === Number.POSITIVE_INFINITY ? null : allowance,
+      actionsPerTurn: [this.features.actionsPerTurn(0), this.features.actionsPerTurn(1)],
+      rules: this.setup.rules,
+      recovering: (ks) => this.features.inRecovery(ks),
+      ...(own.trainerClass ? { trainerClass: own.trainerClass } : {}),
+      ...(own.secondaryClass ? { secondaryClass: own.secondaryClass } : {}),
     });
   }
 
@@ -865,6 +897,7 @@ class CoreBattle {
           moveUses: ks.moveUses,
           comboUses: this.features.comboUsesOf(ks.k.uid),
           kos: ks.kos,
+          koUids: [...ks.koUids],
           fainted: ks.k.hp === 0,
           finalHp: ks.k.hp,
           finalStatus: ks.k.status,
@@ -895,6 +928,7 @@ class CoreBattle {
 
 function initSide(setup: BattleSetup, side: SideId, activePerSide: number): SideState {
   const carry = setup.rules.carryStamina;
+  const classFx = classPassive(setup.sides[side]);
   return {
     side,
     active: Array.from({ length: activePerSide }, () => null),
@@ -921,6 +955,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
         actedTurns: 0,
         turnsActive: 0,
         kos: 0,
+        koUids: [],
         moveUses: [],
         pairs: new Map(),
         volatiles: {},
@@ -929,6 +964,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
         statusTurn: -1,
         venomTurns: 0,
         guardingAlly: false,
+        ...(classFx.length > 0 ? { classFx } : {}),
       };
     }),
   };

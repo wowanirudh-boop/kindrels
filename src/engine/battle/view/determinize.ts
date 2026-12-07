@@ -64,7 +64,9 @@ function state(
   rng: Rng,
 ): KindrelState {
   const volatiles: KindrelState['volatiles'] = {};
-  for (const id of v?.volatiles ?? []) volatiles[id] = { turnsLeft: null, since: -1, by: null };
+  // Guarding an ally is the core's flag, not a timed volatile.
+  for (const id of v?.volatiles ?? [])
+    if (id !== 'guardingAlly') volatiles[id] = { turnsLeft: null, since: -1, by: null };
   return {
     side,
     rosterIndex,
@@ -82,6 +84,7 @@ function state(
     actedTurns: 0,
     turnsActive: 0,
     kos: 0,
+    koUids: [],
     moveUses: [],
     pairs: new Map(),
     volatiles,
@@ -89,7 +92,7 @@ function state(
     sleepByFoe: false,
     statusTurn: -1,
     venomTurns: 0,
-    guardingAlly: false,
+    guardingAlly: v?.volatiles.includes('guardingAlly') ?? false,
   };
 }
 
@@ -158,7 +161,13 @@ export function determinize(
     roster: ownRoster.map((ks) => structuredClone(ks.k)),
     controllers: ['self'],
     callIds: [...view.own.callIds],
+    ...(view.own.trainerClass ? { trainerClass: structuredClone(view.own.trainerClass) } : {}),
+    ...(view.own.secondaryClass ? { secondaryClass: structuredClone(view.own.secondaryClass) } : {}),
+    ...(view.own.itemsLeft ? { items: { ...view.own.itemsLeft } } : {}),
+    ...(view.own.actionsPerTurn !== undefined ? { actionsPerTurn: view.own.actionsPerTurn } : {}),
   };
+  const classFx = [...(view.own.trainerClass?.passive ?? []), ...(view.own.secondaryClass?.passive ?? [])];
+  if (classFx.length > 0) for (const ks of ownRoster) ks.classFx = classFx;
 
   // Foe side: actives first, then the revealed bench, then sampled unseen members.
   const seen: PublicKindrelView[] = [];
@@ -183,7 +192,12 @@ export function determinize(
     foeRoster.push(state(foe, foeRoster.length, k, null, rng));
   }
   sides[foe] = { side: foe, roster: foeRoster, active, switches: 0, cp: view.foe.cp };
-  setups[foe] = { roster: foeRoster.map((ks) => structuredClone(ks.k)), controllers: ['foe'], callIds: [] };
+  setups[foe] = {
+    roster: foeRoster.map((ks) => structuredClone(ks.k)),
+    controllers: ['foe'],
+    callIds: [],
+    ...(view.foe.actionsPerTurn !== undefined ? { actionsPerTurn: view.foe.actionsPerTurn } : {}),
+  };
 
   const field: FieldState = {
     ambientWeather: WEATHER_FROM_FIELD[view.field.weather],
@@ -192,13 +206,23 @@ export function determinize(
     terrainOverride: null,
     sides: [{}, {}],
   };
+  const turns = view.field.sideConditionTurns;
+  const layers = view.field.hazardLayers;
   for (const s of [0, 1] as const)
-    for (const [id, n] of Object.entries(view.field.sideConditions[s])) {
-      const def = SIDE_CONDITIONS[id as SideConditionId];
-      if (!def) continue;
-      field.sides[s][id as SideConditionId] =
-        def.turns === null ? { turnsLeft: null, layers: n } : { turnsLeft: n, layers: 1 };
-    }
+    if (turns && layers) {
+      for (const [id, n] of Object.entries(turns[s]))
+        if (SIDE_CONDITIONS[id as SideConditionId])
+          field.sides[s][id as SideConditionId] = { turnsLeft: n, layers: 1 };
+      for (const [id, n] of Object.entries(layers[s]))
+        if (SIDE_CONDITIONS[id as SideConditionId])
+          field.sides[s][id as SideConditionId] = { turnsLeft: null, layers: n };
+    } else
+      for (const [id, n] of Object.entries(view.field.sideConditions[s])) {
+        const def = SIDE_CONDITIONS[id as SideConditionId];
+        if (!def) continue;
+        field.sides[s][id as SideConditionId] =
+          def.turns === null ? { turnsLeft: null, layers: n } : { turnsLeft: n, layers: 1 };
+      }
 
   const st: BattleState = {
     turn: view.field.turn,
@@ -215,7 +239,7 @@ export function determinize(
       weather: view.field.weather,
       ...(view.field.terrain ? { terrain: view.field.terrain } : {}),
     },
-    rules: rules ?? rulesFor(presetIdFor(view.kind)),
+    rules: rules ?? (view.rules ? structuredClone(view.rules) : rulesFor(presetIdFor(view.kind))),
   };
   return { state: st, setup };
 }

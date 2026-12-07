@@ -303,13 +303,15 @@ describe('determinism in doubles', () => {
 
   it('pins the golden hash of one doubles battle and replays it from the logs', () => {
     const original = fxRun(battle(7), [randomDoubles('a'), randomDoubles('b')]);
+    // Track T13b added only the CP change events: without them the log is T13's.
+    expect(hashEvents(original.events.filter((e) => e.kind !== 'cp'))).toBe('3223fb54');
     expect({
       hash: hashEvents(original.events),
       turns: original.result.turns,
       winner: original.result.winner,
     }).toMatchInlineSnapshot(`
       {
-        "hash": "3223fb54",
+        "hash": "aaf14147",
         "turns": 26,
         "winner": 1,
       }

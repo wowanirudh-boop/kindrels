@@ -6,7 +6,9 @@
  * belongs to the view track. Sleep turns stay hidden: views show only the status.
  */
 import type {
+  BattleClass,
   BattleData,
+  BattleRules,
   OwnKindrelView,
   PublicKindrelView,
   ScoutKnowledge,
@@ -14,12 +16,19 @@ import type {
   SideView,
   StageStat,
 } from '../../../contracts/battle';
-import type { CallId, KindrelUid, MoveId, TypeId } from '../../../contracts/ids';
+import type { CallId, ComboId, ItemId, KindrelUid, MoveId, TypeId } from '../../../contracts/ids';
 import type { VolatileStatusId } from '../../../contracts/statuses';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
 import type { EffectRegistry } from '../effects/registry';
 import { staminaCostOf } from '../effects/talents';
-import { conditionsView, currentTerrain, currentWeather } from '../field/state';
+import { comboCost } from '../features/combos';
+import {
+  conditionsView,
+  currentTerrain,
+  currentWeather,
+  hazardLayersView,
+  timedConditionsView,
+} from '../field/state';
 import { WEATHER_TO_FIELD } from '../field/weather';
 import { expertiseAgainst } from './damage';
 import { type BattleState, foeOf, isAble, type KindrelState, maxHp, STAGE_STATS } from './state';
@@ -44,14 +53,33 @@ export interface ViewExtras {
   knowledge?: ScoutKnowledge;
   /** Prices moves with talents (defaults to the built-in registry). */
   registry?: EffectRegistry;
+  // Track T13b:
+  callCosts?: { callId: CallId; cp: number }[];
+  itemsLeft?: Partial<Record<ItemId, number>>;
+  /** Item uses left under the policy; null when unlimited. */
+  itemUsesLeft?: number | null;
+  /** Actions per turn of each side's single active Kindrel. */
+  actionsPerTurn?: readonly [number, number];
+  rules?: BattleRules;
+  /** Whether a Kindrel is in its combo recovery turn. */
+  recovering?: (ks: KindrelState) => boolean;
+  trainerClass?: BattleClass;
+  secondaryClass?: BattleClass;
+}
+
+function volatilesOf(ks: KindrelState): VolatileStatusId[] {
+  const out = Object.keys(ks.volatiles) as VolatileStatusId[];
+  if (ks.guardingAlly) out.push('guardingAlly');
+  return out.sort();
 }
 
 function publicView(
   ks: KindrelState,
   opposingTypes: readonly TypeId[],
   revealedAll: { moves: boolean; talents: boolean } = { moves: false, talents: false },
+  recovering?: (ks: KindrelState) => boolean,
 ): PublicKindrelView {
-  return {
+  const view: PublicKindrelView = {
     uid: ks.k.uid,
     formId: ks.k.formId,
     level: ks.k.level,
@@ -59,7 +87,7 @@ function publicView(
     hpPct: pct(ks.k.hp, maxHp(ks)),
     staminaPct: pct(ks.k.stamina, ks.k.staminaMax),
     status: ks.k.status,
-    volatiles: (Object.keys(ks.volatiles) as VolatileStatusId[]).sort(),
+    volatiles: volatilesOf(ks),
     stages: nonZeroStages(ks),
     expertiseBonus: expertiseAgainst(ks.k.expertise, opposingTypes),
     windup: ks.volatiles.windup !== undefined,
@@ -71,6 +99,8 @@ function publicView(
       : [...ks.revealedMoves],
     revealedTalents: revealedAll.talents ? ks.k.talents.map((t) => t.id) : [],
   };
+  if (recovering) view.recovering = recovering(ks);
+  return view;
 }
 
 function ownView(
@@ -78,17 +108,24 @@ function ownView(
   opposingTypes: readonly TypeId[],
   data: BattleData,
   registry: EffectRegistry,
+  recovering?: (ks: KindrelState) => boolean,
 ): OwnKindrelView {
   const moveCosts: { moveId: MoveId; cost: number }[] = [];
   for (const em of ks.k.moves) {
     const def = data.moves.get(em.moveId);
     if (def) moveCosts.push({ moveId: em.moveId, cost: staminaCostOf(registry, ks, def, em) });
   }
+  const comboCosts: { comboId: ComboId; cost: number }[] = [];
+  for (const c of ks.k.combos) {
+    const cost = comboCost(registry, ks, c, data);
+    if (cost !== null) comboCosts.push({ comboId: c.comboId, cost });
+  }
   return {
-    ...publicView(ks, opposingTypes),
+    ...publicView(ks, opposingTypes, undefined, recovering),
     kindrel: clonePlain(ks.k),
     rosterIndex: ks.rosterIndex,
     moveCosts,
+    comboCosts,
   };
 }
 
@@ -118,6 +155,7 @@ export function buildSideView(
   setup: { kind: SideView['kind']; format: SideView['format'] } & ViewExtras,
 ): SideView {
   const registry = setup.registry ?? DEFAULT_EFFECTS;
+  const rec = setup.recovering;
   const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? { moves: false, talents: false };
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];
@@ -130,31 +168,41 @@ export function buildSideView(
     own: {
       active: own.active.map((i) => {
         const ks = i === null ? undefined : own.roster[i];
-        return ks ? ownView(ks, foeTypes, data, registry) : null;
+        return ks ? ownView(ks, foeTypes, data, registry, rec) : null;
       }),
       bench: own.roster
         .filter((ks) => !own.active.includes(ks.rosterIndex))
-        .map((ks) => ownView(ks, foeTypes, data, registry)),
+        .map((ks) => ownView(ks, foeTypes, data, registry, rec)),
       cp: own.cp,
       callIds: [...(setup.callIds ?? [])],
+      ...(setup.callCosts ? { callCosts: setup.callCosts.map((c) => ({ ...c })) } : {}),
+      ...(setup.itemsLeft ? { itemsLeft: { ...setup.itemsLeft } } : {}),
+      ...(setup.itemUsesLeft !== undefined ? { itemUsesLeft: setup.itemUsesLeft } : {}),
+      ...(setup.actionsPerTurn ? { actionsPerTurn: setup.actionsPerTurn[side] } : {}),
+      ...(setup.trainerClass ? { trainerClass: clonePlain(setup.trainerClass) } : {}),
+      ...(setup.secondaryClass ? { secondaryClass: clonePlain(setup.secondaryClass) } : {}),
     },
     foe: {
       active: foe.active.map((i) => {
         const ks = i === null ? undefined : foe.roster[i];
-        return ks ? publicView(ks, ownTypes, all(ks)) : null;
+        return ks ? publicView(ks, ownTypes, all(ks), rec) : null;
       }),
       revealedBench: foe.roster
         .filter((ks) => ks.revealed && !foe.active.includes(ks.rosterIndex))
-        .map((ks) => publicView(ks, ownTypes, all(ks))),
+        .map((ks) => publicView(ks, ownTypes, all(ks), rec)),
       rosterSize: foe.roster.length,
       cp: foe.cp,
+      ...(setup.actionsPerTurn ? { actionsPerTurn: setup.actionsPerTurn[foeOf(side)] } : {}),
     },
     field: {
       weather: WEATHER_TO_FIELD[currentWeather(state.field)],
       terrain: currentTerrain(state.field),
       turn: state.turn,
       sideConditions: [conditionsView(state.field, 0), conditionsView(state.field, 1)],
+      sideConditionTurns: [timedConditionsView(state.field, 0), timedConditionsView(state.field, 1)],
+      hazardLayers: [hazardLayersView(state.field, 0), hazardLayersView(state.field, 1)],
     },
     ...(setup.knowledge ? { knowledge: structuredClone(setup.knowledge) } : {}),
+    ...(setup.rules ? { rules: clonePlain(setup.rules) } : {}),
   };
 }

@@ -9,7 +9,8 @@ import type { SideConditionId } from '../field/sideConditions';
 import type { BattleWeather } from '../field/weather';
 
 export type StatusFailReason = 'immune' | 'already' | 'terrain' | 'sleepLimit' | 'talent';
-export type EffectDamageCause = 'weather' | 'shards' | 'caltrops';
+/** `contact`: a talent or held item hurt a foe whose contact move hit its holder (track T13b). */
+export type EffectDamageCause = 'weather' | 'shards' | 'caltrops' | 'contact';
 export type BlockCause = 'guarding' | 'terrain';
 
 export type EffectEvent =

@@ -1,12 +1,11 @@
 /**
  * Effect kinds for trainer-class passives and class changes to Calls (trainers-competition
- * draft §3.3; deferred by track T13, registered by track T14). They register in the one effect
- * registry so class data validates; the battle applies them once a side's setup carries its
- * class (contract proposal in T14's report: `SideSetup` gains the class passive and Call
- * changes). Until then they resolve to nothing.
+ * draft §3.3; registered by track T14, applied in battle by track T13b). A side's setup
+ * carries its class (`SideSetup.trainerClass`, `secondaryClass`); the passive is read like a
+ * talent on every Kindrel of the side, the Call changes when the side makes that Call.
  *
- * Class passives are checked as `talent` effects (`CLASS_PASSIVE_SOURCE`); Call changes as
- * `call` effects.
+ * Class passives are checked as `class` effects in a battle setup and as `talent` effects by
+ * the class catalog (`CLASS_PASSIVE_SOURCE`); Call changes as `call` effects.
  *
  *   withdrawFollowUp { maxStamina }        Tactician: the Kindrel Withdraw brings in may also use a
  *                                          move costing at most maxStamina that turn
@@ -20,6 +19,8 @@
  * Warden's passive uses `staminaCostAdd { staminaTier, add }` and Brace's change uses
  * `damageTakenMul { mul, bothActives }`; Rally's +15 stamina uses `restoreStamina`.
  */
+
+import type { VolatileStatusId } from '../../../contracts/statuses';
 import { type Check, checks, intIn, known } from '../effects/checks';
 import type { EffectKindDef } from '../effects/registry';
 
@@ -35,28 +36,38 @@ const optionalIntIn =
   (s) =>
     s[key] === undefined ? null : intIn(key, lo, hi)(s);
 
+/** The volatiles the Artificer's Recover also clears. */
+export const CURED_VOLATILES: readonly VolatileStatusId[] = Object.freeze(['confused', 'bound', 'provoked']);
+
+/** The class passive kinds read per side rather than per Kindrel. */
+export const WITHDRAW_FOLLOW_UP_KIND = 'withdrawFollowUp';
+export const FIELD_TURNS_ADD_KIND = 'fieldTurnsAdd';
+export const ITEM_USES_ADD_KIND = 'itemUsesAdd';
+export const CP_COST_SET_KIND = 'cpCostSet';
+
 export const CLASS_EFFECT_KINDS: readonly EffectKindDef[] = [
   {
     kind: 'withdrawFollowUp',
-    sources: ['talent'],
+    sources: ['talent', 'class'],
     order: 80,
     validate: checks(known('maxStamina'), intIn('maxStamina', 1, 40)),
   },
   {
     kind: 'comboStaminaMul',
-    sources: ['talent'],
+    sources: ['talent', 'class'],
     order: 81,
     validate: checks(known('mul'), mulIn(0.5, 1)),
+    hooks: { modifyComboCost: (spec, cost) => cost * (spec.mul as number) },
   },
   {
     kind: 'fieldTurnsAdd',
-    sources: ['talent'],
+    sources: ['talent', 'class'],
     order: 82,
     validate: checks(known('turns'), intIn('turns', 1, 3)),
   },
   {
     kind: 'itemUsesAdd',
-    sources: ['talent'],
+    sources: ['talent', 'class'],
     order: 83,
     validate: checks(known('uses'), intIn('uses', 1, 3)),
   },
@@ -71,11 +82,17 @@ export const CLASS_EFFECT_KINDS: readonly EffectKindDef[] = [
     sources: ['call'],
     order: 85,
     validate: checks(known('mul'), mulIn(1, 1.5)),
+    apply(ctx, spec) {
+      if (ctx.target) ctx.host.features.powerBoost?.(ctx.target, spec.mul as number);
+    },
   },
   {
     kind: 'cureVolatiles',
     sources: ['call'],
     order: 86,
     validate: checks(known()),
+    apply(ctx) {
+      if (ctx.target) ctx.host.clearVolatiles(ctx.target, CURED_VOLATILES);
+    },
   },
 ];

@@ -96,7 +96,7 @@ describe('Calls and CP', () => {
     const { events } = fRun(s, [w, resting('w')]);
     const kinds = events.map((e) => e.kind);
     const i = kinds.indexOf('call');
-    expect(kinds.slice(i, i + 3)).toEqual(['call', 'switchOut', 'switchIn']);
+    expect(kinds.slice(i, i + 4)).toEqual(['call', 'cp', 'switchOut', 'switchIn']);
     const acted = events.slice(i).find((e) => e.kind === 'move') as { who: { uid: string } } | undefined;
     expect(acted?.who.uid).toBe('b');
     // The switching cost is waived: the newcomer still regenerates this turn.

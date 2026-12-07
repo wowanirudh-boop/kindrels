@@ -25,6 +25,7 @@ import type { EffectRegistry } from '../effects/registry';
 import { comboCost, comboMoves } from '../features/combos';
 import { WITHDRAW_KIND } from '../features/kinds';
 import { COMBO_POWER_MUL, COMBO_RECOVERY_TURNS } from '../features/rules';
+import { comboModeOf } from '../features/triggers';
 import type { ViewPriors } from './estimate';
 import { expectedDamage } from './forecast';
 
@@ -56,15 +57,18 @@ export function legalCombosFromView(
 ): BattleAction[] {
   const me = view.own.active[slot];
   if (!me || me.kindrel.hp <= 0) return [];
-  if (memory?.recovering(me.uid, view.field.turn)) return [];
+  if (me.recovering ?? memory?.recovering(me.uid, view.field.turn)) return [];
   const holder = { k: me.kindrel, side: view.side };
   const out: BattleAction[] = [];
   const foe: SideId = view.side === 0 ? 1 : 0;
   for (const c of me.kindrel.combos) {
+    if (comboModeOf(c) === 'invalid') continue;
     const moves = comboMoves(data, c);
     if (!moves) continue;
     if (me.volatiles.includes('provoked') && moves.some((m) => m.category === 'status')) continue;
-    const cost = comboCost(registry, holder, c, data);
+    // The view's price includes the side's class; fall back to pricing it here.
+    const cost =
+      me.comboCosts?.find((x) => x.comboId === c.comboId)?.cost ?? comboCost(registry, holder, c, data);
     if (cost === null || cost > me.kindrel.stamina) continue;
     const aimed = moves.some((m) => m.target === 'foe' || m.target === 'anyOther');
     if (view.format === 'doubles' && aimed) {
@@ -83,7 +87,8 @@ export function legalCallsFromView(view: SideView, data: BattleData): NonNullabl
   const foe: SideId = view.side === 0 ? 1 : 0;
   for (const id of view.own.callIds) {
     const def = data.calls.get(id) as CallDef | undefined;
-    if (def?.timing !== 'command' || def.cpCost > view.own.cp || !def.formats.includes(view.format)) continue;
+    const cp = view.own.callCosts?.find((c) => c.callId === id)?.cp ?? def?.cpCost ?? 0;
+    if (def?.timing !== 'command' || cp > view.own.cp || !def.formats.includes(view.format)) continue;
     if (def.effects.some((e) => e.kind === WITHDRAW_KIND)) continue;
     const foeAim = ['foe', 'anyOther', 'allFoes', 'randomFoe', 'foeSide'].includes(def.target);
     const slots = foeAim ? view.foe.active : view.own.active;

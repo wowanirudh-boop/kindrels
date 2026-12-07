@@ -12,6 +12,7 @@ import type {
   StageStat,
 } from '../../../contracts/battle';
 import type { KindrelUid, MoveId } from '../../../contracts/ids';
+import type { EffectSpec } from '../../../contracts/move';
 import type { VolatileStatusId } from '../../../contracts/statuses';
 import type { FieldState } from '../field/state';
 import type { StaminaCounters } from './stamina';
@@ -49,6 +50,8 @@ export interface KindrelState extends StaminaCounters {
   actedTurns: number;
   turnsActive: number;
   kos: number;
+  /** The foes it knocked out, in order (track T13b). */
+  koUids: KindrelUid[];
   moveUses: MoveUse[];
   /** Per foe uid; `faced` is the turn last counted in `turnsFaced`. */
   pairs: Map<KindrelUid, DamagePair & { faced: number }>;
@@ -64,6 +67,8 @@ export interface KindrelState extends StaminaCounters {
   venomTurns: number;
   /** Will take the next single-target hit on its ally this turn. */
   guardingAlly: boolean;
+  /** Its side's class passive (primary and secondary), read like talents (track T13b). */
+  classFx?: readonly EffectSpec[];
 }
 
 export interface SideState {

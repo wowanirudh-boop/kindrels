@@ -8,15 +8,16 @@
  * effective Speed (high first), then side, then slot, then the position of the spec in its
  * list, so the same battle always applies them in the same sequence.
  */
-import type { BattleData, BattleSetup, SideId } from '../../../contracts/battle';
+import type { BattleData, BattleSetup, SideId, TerrainId } from '../../../contracts/battle';
 import type { TypeId } from '../../../contracts/ids';
 import type { EffectSpec, MoveCategory, MoveDef } from '../../../contracts/move';
 import type { MajorStatusId } from '../../../contracts/statuses';
 import type { KindrelState } from '../core/state';
+import type { BattleWeather } from '../field/weather';
 import type { EffectHost } from './host';
 
 /** Where an effect spec may appear. */
-export const EFFECT_SOURCES = ['move', 'talent', 'call', 'combo', 'item', 'environment'] as const;
+export const EFFECT_SOURCES = ['move', 'talent', 'call', 'combo', 'item', 'environment', 'class'] as const;
 export type EffectSource = (typeof EFFECT_SOURCES)[number];
 
 /** What a kind's `apply` sees when a move or Call resolves it. */
@@ -39,6 +40,15 @@ export interface DamageHookContext {
   moveType: TypeId | null;
   /** The hit's category (absent for callers that predate it). */
   category?: Exclude<MoveCategory, 'status'>;
+  /** The weather and terrain now (absent for callers that predate them). */
+  weather?: BattleWeather;
+  terrain?: TerrainId | null;
+}
+
+/** The field a Speed hook sees. */
+export interface FieldEnv {
+  weather: BattleWeather;
+  terrain: TerrainId | null;
 }
 
 /** What a move-level talent hook sees: the holder and the move it uses (null for Strain). */
@@ -56,7 +66,15 @@ export interface PassiveHooks {
   /** Multiplier on the holder's outgoing damage. */
   modifyDamage?(spec: EffectSpec, ctx: DamageHookContext): number;
   /** Multiplier on the holder's Speed. */
-  modifySpeed?(spec: EffectSpec, holder: KindrelState): number;
+  modifySpeed?(spec: EffectSpec, holder: KindrelState, env?: FieldEnv): number;
+  /** Multiplier on damage the holder takes (`ctx.user` is the attacker; track T13b). */
+  modifyDamageTaken?(spec: EffectSpec, ctx: DamageHookContext): number;
+  /** The holder's combo stamina cost, transformed (track T13b). */
+  modifyComboCost?(spec: EffectSpec, cost: number): number;
+  /** Fraction of max HP the holder regains at the end of each turn, as [num, den]. */
+  residualHeal?(spec: EffectSpec): readonly [number, number];
+  /** Fraction of its max HP a foe loses when its contact move hits the holder, as [num, den]. */
+  contactDamage?(spec: EffectSpec): readonly [number, number];
   /** The holder's stamina cost for a move, transformed (track T13). */
   modifyStaminaCost?(spec: EffectSpec, cost: number, ctx: MoveHookContext): number;
   /** The holder's end-of-turn stamina regeneration, transformed. */
@@ -194,13 +212,20 @@ export function validateBattleData(data: BattleData, registry: EffectRegistry): 
   return out;
 }
 
-/** Talents on every roster and the environment's hazards. */
+/** Talents on every roster, each side's class, and the environment's hazards. */
 export function validateSetupEffects(setup: BattleSetup, registry: EffectRegistry): string[] {
   const out: string[] = [];
-  for (const side of setup.sides)
+  for (const side of setup.sides) {
     for (const k of side.roster)
       for (const t of k.talents)
         out.push(...registry.validateAll(t.effects, 'talent', `talent ${t.id} on ${k.uid}`));
+    for (const c of [side.trainerClass, side.secondaryClass]) {
+      if (!c) continue;
+      out.push(...registry.validateAll(c.passive, 'class', `class ${c.classId} passive`));
+      for (const [callId, mods] of Object.entries(c.callMods))
+        out.push(...registry.validateAll(mods, 'call', `class ${c.classId} change to ${callId}`));
+    }
+  }
   out.push(...registry.validateAll(setup.environment.hazards, 'environment', 'environment hazards'));
   return out;
 }

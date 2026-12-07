@@ -11,9 +11,15 @@
  * - side 1 is the wild Kindrel, or the trainers named by the request (two trainers in doubles
  *   share side 1, one per slot);
  * - a two-trainer side interleaves the rosters (first lead, second lead, then the rest of each)
- *   so each trainer's lead takes its own slot.
+ *   so each trainer's lead takes its own slot, and keeps the first trainer's class and Calls.
+ *
+ * Classes (track T13b): a side's `classId` is looked up in `deps.classes` and becomes its
+ * `trainerClass` (the passive's effect modifiers and the Call changes); the player's secondary
+ * class arrives as progression's `SecondaryGrant` (passive already at half strength).
  */
 import type {
+  BattleClass,
+  BattleData,
   BattleKindrel,
   BattleRequest,
   BattleRules,
@@ -21,9 +27,12 @@ import type {
   ControllerId,
   SideSetup,
 } from '../../contracts/battle';
+import type { ContentDb } from '../../contracts/content';
 import type { CallId, ClassId, ItemId, TrainerId } from '../../contracts/ids';
+import type { ClassModifier, TrainerClassDef } from '../../contracts/trainer';
 import type { WildEncounter } from '../../contracts/world';
 import { rulesFor } from '../../engine/battle/features/presets';
+import type { SecondaryGrant } from '../../engine/trainers/classes';
 
 /** The player's controller id (the UI's agent). */
 export const PLAYER_CONTROLLER: ControllerId = 'player';
@@ -36,6 +45,8 @@ export interface PlayerSide {
   callIds: CallId[];
   /** Bag counts the battle may use (healing items and orbs). */
   items?: Partial<Record<ItemId, number>>;
+  /** The secondary class, as progression grants it (`secondaryGrant`). */
+  secondary?: SecondaryGrant;
 }
 
 export interface LaunchDeps {
@@ -48,6 +59,34 @@ export interface LaunchDeps {
   wildSide(encounter: WildEncounter, request: BattleRequest): SideSetup;
   /** Optional rule changes on top of the preset (e.g. a facility's own turn limit). */
   rules?: Partial<BattleRules>;
+  /** The class catalog; a side's `classId` becomes its battle class. Without it no class acts. */
+  classes?: ReadonlyMap<ClassId, TrainerClassDef>;
+}
+
+/** The battle passive of a class: its `effect` modifiers (the others act outside battle). */
+function passiveEffects(mods: readonly ClassModifier[]) {
+  return mods.flatMap((m) => (m.kind === 'effect' ? structuredClone(m.effects) : []));
+}
+
+/** A class as the battle applies it: its passive and its Call changes. */
+export function battleClassOf(def: TrainerClassDef): BattleClass {
+  return { classId: def.id, passive: passiveEffects(def.passive), callMods: structuredClone(def.callMods) };
+}
+
+/** A secondary class as the battle applies it: the half-strength passive and one Call's changes. */
+export function battleClassOfGrant(grant: SecondaryGrant): BattleClass {
+  return {
+    classId: grant.classId,
+    passive: passiveEffects(grant.passive),
+    callMods: grant.callMods.length > 0 ? { [grant.enhancedCall]: structuredClone(grant.callMods) } : {},
+  };
+}
+
+/** The catalog data a battle reads, items included (contract `BattleData`). */
+export function battleDataFrom(
+  db: Pick<ContentDb, 'moves' | 'combos' | 'calls' | 'typeChart' | 'items'>,
+): BattleData {
+  return { moves: db.moves, combos: db.combos, calls: db.calls, typeChart: db.typeChart, items: db.items };
 }
 
 export class LaunchError extends Error {
@@ -75,7 +114,17 @@ function mergeSides(a: SideSetup, b: SideSetup, fallbackB: ControllerId): SideSe
   if (a.trainerId !== undefined) out.trainerId = a.trainerId;
   if (a.classId !== undefined) out.classId = a.classId;
   if (a.items !== undefined) out.items = { ...a.items };
+  if (a.trainerClass !== undefined) out.trainerClass = a.trainerClass;
+  if (a.secondaryClass !== undefined) out.secondaryClass = a.secondaryClass;
   return out;
+}
+
+/** Fills a side's battle class from its `classId` when the side does not carry one. */
+function withClass(side: SideSetup, classes: LaunchDeps['classes'], fail: (m: string) => never): SideSetup {
+  if (side.trainerClass !== undefined || side.classId === undefined || !classes) return side;
+  const def = classes.get(side.classId);
+  if (!def) fail(`unknown class "${side.classId}"`);
+  return { ...side, trainerClass: battleClassOf(def as TrainerClassDef) };
 }
 
 function playerSetup(p: PlayerSide): SideSetup {
@@ -87,6 +136,7 @@ function playerSetup(p: PlayerSide): SideSetup {
   if (p.trainerId !== undefined) out.trainerId = p.trainerId;
   if (p.classId !== undefined) out.classId = p.classId;
   if (p.items !== undefined) out.items = { ...p.items };
+  if (p.secondary !== undefined) out.secondaryClass = battleClassOfGrant(p.secondary);
   return out;
 }
 
@@ -98,10 +148,10 @@ export function buildBattleSetup(request: BattleRequest, deps: LaunchDeps): Batt
   };
   if (deps.player.roster.length === 0) fail('the player has no Kindrels');
 
-  let side0 = playerSetup(deps.player);
+  let side0 = withClass(playerSetup(deps.player), deps.classes, fail);
   if (request.allyTrainerId !== undefined) {
     if (request.format !== 'doubles') fail('a cooperative battle needs the doubles format');
-    const ally = deps.trainerSide(request.allyTrainerId, request);
+    const ally = withClass(deps.trainerSide(request.allyTrainerId, request), deps.classes, fail);
     side0 = mergeSides(side0, ally, `ally:${request.allyTrainerId}`);
   }
 
@@ -116,7 +166,10 @@ export function buildBattleSetup(request: BattleRequest, deps: LaunchDeps): Batt
     if (ids.length === 0) fail('needs at least one trainer');
     if (ids.length > 2 || (ids.length === 2 && request.format !== 'doubles'))
       fail('two trainers on one side need the doubles format, and no more than two');
-    const [first, second] = ids.map((id) => deps.trainerSide(id, request)) as [SideSetup, SideSetup?];
+    const [first, second] = ids.map((id) => withClass(deps.trainerSide(id, request), deps.classes, fail)) as [
+      SideSetup,
+      SideSetup?,
+    ];
     side1 = second ? mergeSides(first, second, `npc:${ids[1]}`) : first;
   }
   if (request.environment.weather === undefined) fail('the environment needs a weather');

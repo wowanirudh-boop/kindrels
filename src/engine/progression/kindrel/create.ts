@@ -16,6 +16,7 @@ import { emptyHistory } from '../history/history';
 import { equippedMoves } from '../library/library';
 import { LOADOUT_SLOTS } from '../library/loadout';
 import { statsAt } from '../stats/stats';
+import { heldItemBattleTalent } from './held';
 
 /** Equipped slots (owner question M1(a), recommended; provisional): one definition, `LOADOUT_SLOTS`. */
 export const LOADOUT_MOVE_SLOTS = LOADOUT_SLOTS.moves;
@@ -101,7 +102,8 @@ export function createKindrel(input: NewKindrel, db: Pick<ContentDb, 'forms'>): 
 /**
  * The battle copy (contract `ToBattleKindrel`): raw stats at the level, expertise as
  * fractions, the usable equipped moves as `equippedMoves` gives them (mastery and variant), the equipped combos
- * whose two moves are usable, and the owned talents as active talents. Moves this form
+ * whose two moves are usable, and the owned talents as active talents, plus the held item's
+ * effects as one more talent (`held-<item id>`). Moves this form
  * cannot use stay in the library but are left out here (v0.27).
  */
 export function toBattleKindrel(k: Kindrel, db: ContentDb): BattleKindrel {
@@ -125,6 +127,9 @@ export function toBattleKindrel(k: Kindrel, db: ContentDb): BattleKindrel {
     const node = nodes.get(id);
     if (node) talents.push({ id, effects: structuredClone(node.effects) });
   }
+  // The held item acts as one more always-on talent (track T13b).
+  const held = heldItemBattleTalent(k.heldItem, db.items);
+  if (held) talents.push(held);
   return {
     uid: k.uid,
     formId: k.formId,
