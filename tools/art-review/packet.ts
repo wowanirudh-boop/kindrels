@@ -1,16 +1,27 @@
-/** The owner review packet for pilot A: one self-contained HTML page (inline SVG only) and PNG sheets. */
+/**
+ * The review packet for pilot A in style v2: one HTML page (inline SVG, plus the two comparison PNGs
+ * beside it) and PNG sheets. v1 cards come from the frozen v1-forms.json snapshot.
+ */
+
+import v1Forms from '../../planning/art-review/pilot-a-v2/v1-forms.json';
 import type { FormArt } from '../../src/contracts/art';
 import {
   deltaE,
   displayHeightPx,
+  familyColour,
+  hueSector,
+  isBrownTan,
   lintFamily,
+  lintPaletteSpread,
+  lintPlanShare,
   iou as overlap,
+  PLAN_FAMILY_CAP,
   SIZE_TABLE,
   silhouetteIoU,
   silhouetteMask,
 } from '../../src/engine/art-render';
 import type { Family } from './collect';
-import { chains, families, PILOT_A, planById } from './collect';
+import { chains, families, PILOT_A, planById, plans } from './collect';
 import { doc, esc, icon, rig } from './pages';
 
 const CSS = `
@@ -96,7 +107,8 @@ function familySection(fam: Family, es: Entry[]): string {
         e.art.size.cls ? ` · ${e.art.plan}` : ''
       } · ${esc(e.change)}</span><br><span class="note">hook: ${esc(e.art.hook)}</span></div>
   <div class="views"><div class="cell">${icon(e.art, 48)}48</div><div class="cell">${icon(e.art, 64)}64</div>
-  <div class="cell">${icon(e.art, 160)}card</div><div class="cell">${rig(e.art)}battle</div></div></div>`,
+  <div class="cell">${icon(e.art, 160)}card</div><div class="cell">${rig(e.art)}battle</div>
+  <div class="cell" style="opacity:.92">${v1Card(e.art.formId)}v1 card</div></div></div>`,
     )
     .join('');
   return `<div class="fam" id="${fam.id}"><h3>${esc(
@@ -111,6 +123,40 @@ function familySection(fam: Family, es: Entry[]): string {
   <div class="note"><b>Stage silhouette overlap:</b> ${ious.join(' · ')}${issues.length ? ` · ${issues.length} family lint errors` : ''}</div>
   <div class="stages">${stages}</div>
   <div class="note"><b>Look-alike watch:</b> ${b.lookAlikeWatch.map(esc).join(' ')}</div></div>`;
+}
+
+const V1 = v1Forms as Record<string, { card: string }>;
+/** The v1 card of a form (frozen snapshot), for the v1-beside-v2 view. */
+const v1Card = (id: string) => V1[id]?.card ?? '<i>no v1</i>';
+
+function yardstickSheet(): string {
+  return `<div class="grid">${plans()
+    .map(
+      (p) =>
+        `<div class="cell" style="width:200px">${icon(p.yardstick, 160)}<b>${esc(p.id)}</b><span>${p.yardstick.size.cls} · ${esc(p.summary)}</span></div>`,
+    )
+    .join('')}</div>`;
+}
+
+function batchTable(): string {
+  const fams = pilot();
+  const cols = fams.map((f) => familyColour(f.arts)).filter((c) => c !== null);
+  const spread = lintPaletteSpread(cols);
+  const share = lintPlanShare(fams.map((f) => ({ family: f.id, plan: f.brief.plan })));
+  const rows = cols
+    .map(
+      (c) =>
+        `<tr><td>${esc(c.family)}</td><td><span style="display:inline-block;width:14px;height:14px;background:${c.colour};vertical-align:middle;border:1px solid #888"></span> ${c.colour}</td><td>${
+          hueSector(c.colour) < 0
+            ? 'neutral'
+            : `${hueSector(c.colour) * 30}–${hueSector(c.colour) * 30 + 30}°`
+        }</td><td>${isBrownTan(c.colour) ? 'brown/tan' : ''}</td></tr>`,
+    )
+    .join('');
+  return `<p class="note">Identity colour = stage-1 base slot. Palette-spread check: ${
+    spread.length ? spread.map((i) => esc(i.msg)).join('; ') : 'passes'
+  }. Plan-share check (cap ${PLAN_FAMILY_CAP} families per plan): ${share.length ? share.map((i) => esc(i.msg)).join('; ') : 'passes'}.</p>
+  <table><tr><th>family</th><th>identity colour</th><th>hue sector</th><th></th></tr>${rows}</table>`;
 }
 
 export interface Neighbour {
@@ -207,9 +253,16 @@ export function packet(): string {
   <div class="grid small">${order
     .map((k, n) => `<div class="cell">${icon((es[k] as Entry).art, 64, { sil: true })}${n + 1}</div>`)
     .join('')}</div>
-  <details><summary>Answer key</summary><ol>${order.map((k) => `<li>${esc((es[k] as Entry).name)}</li>`).join('')}</ol></details>`;
-  const body = `<h1>Pilot A — creature art review</h1>
-  <p class="note">Twelve families, ${es.length} forms, drawn as code vector art and checked against the art lint. Every image on this page is inline SVG; the page loads nothing else. Battle sizes are true size (class display height). Section 1 shows each family at icon, card and battle size; the later sections compare all forms.</p>
+  <details><summary>Answer key</summary><ol>${order.map((k) => `<li>${esc((es[k] as Entry).name)}</li>`).join('')}</ol></details>
+  <h3>Type quiz (64 px, colour)</h3><p class="note">For each number, guess the primary type from shape and colour alone.</p>
+  <div class="grid small">${order
+    .map((k, n) => `<div class="cell">${icon((es[k] as Entry).art, 64)}${n + 1}</div>`)
+    .join('')}</div>
+  <details><summary>Answer key</summary><ol>${order
+    .map((k) => `<li>${esc((es[k] as Entry).name)}: ${esc((es[k] as Entry).types.join('/'))}</li>`)
+    .join('')}</ol></details>`;
+  const body = `<h1>Pilot A in style v2 — creature art review</h1>
+  <p class="note">Twelve families, ${es.length} forms, redrawn in style v2 (volume shading, surfaces, the house eye, markings, a ground shadow) and checked against lint v2. Creature images are inline SVG; sections 8 and 9 show two PNG sheets saved beside this page. Battle sizes are true size (class display height). Section 1 shows each family at 48, 64, card and battle size, with the v1 card last for comparison.</p>
   <nav>${nav}</nav>
   <h2>1. Families</h2>${famHtml}
   <h2>2. Contact sheet (card size)</h2>${contact}
@@ -217,8 +270,12 @@ export function packet(): string {
   <h2>4. Silhouettes</h2>${sil}
   <h2>5. Foe side (mirrored, battle size)</h2>${foe}
   <h2>6. Blind silhouette quiz</h2>${quiz}
-  <h2>7. Look-alike report (roster)</h2>${lookAlikeTable()}`;
-  return doc('Pilot A creature review', body, CSS);
+  <h2>7. Look-alike report (roster)</h2>${lookAlikeTable()}
+  <h2>8. MVP beside v2 at the same pixel sizes</h2><p class="note">Four MVP creatures (top of each pair) beside four v2 creatures, at 48, 64 and 160 px boxes and at 180 px tall (the MVP's median foe height at 1280×720).</p><img src="mvp-compare.png" alt="MVP and v2 comparison" style="max-width:100%">
+  <h2>9. Battle size</h2><p class="note">v2 at the current size table, v2 at the proposed table, and MVP foes at their measured heights (720 px reference).</p><img src="size-compare.png" alt="battle size comparison" style="max-width:100%">
+  <h2>10. Body-plan yardsticks (all ${plans().length})</h2>${yardstickSheet()}
+  <h2>11. Batch checks</h2>${batchTable()}`;
+  return doc('Pilot A v2 creature review', body, CSS);
 }
 
 /** PNG sheets: contact sheet, silhouettes, line-up. */
@@ -248,6 +305,18 @@ export function sheets(): { name: string; html: string }[] {
           .map(
             (e) =>
               `<div class="cell" style="width:84px">${icon(e.art, 64, { sil: true })}${esc(e.name)}</div>`,
+          )
+          .join(''),
+      ),
+    },
+    { name: 'yardsticks', html: doc('yardsticks', yardstickSheet(), CSS) },
+    {
+      name: 'v1-v2',
+      html: grid(
+        es
+          .map(
+            (e) =>
+              `<div class="cell" style="width:340px"><div style="display:flex;gap:6px;align-items:flex-end">${v1Card(e.art.formId)}${icon(e.art, 160)}</div>${label(e)} <span>v1 · v2</span></div>`,
           )
           .join(''),
       ),

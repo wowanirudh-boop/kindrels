@@ -1,11 +1,38 @@
-/** The art lint: caps, palette, thickness, size and silhouette rules (creature-design §3.2, §3.7). */
-import { type FormArt, PALETTE_SLOTS, SIZE_CLASSES } from '../../contracts/art';
+/** The art lint, style v2: caps, palette, thickness, size and silhouette rules (creature-design §3.2, §3.7). */
+import {
+  EYE_STYLES,
+  type FormArt,
+  MARK_KINDS,
+  PALETTE_SLOTS,
+  SIZE_CLASSES,
+  SURFACES,
+} from '../../contracts/art';
 import type { FormId } from '../../contracts/ids';
 import { chroma, hexToLab, hueDeg, hueDistance, isHex } from './colour';
-import { isInteriorLine, primDataError, primParamThickness } from './geometry';
-import { bboxFill, silhouetteIoU, slotShares, thinRegions } from './metrics';
-import { CANVAS, CAPS, LARGEST_DIM, maxAspect, PALETTE_RULES, SCALE_RANGE, SILHOUETTE } from './style';
-import { artBounds } from './svg';
+import { markingShapes, pieceBounds, pieceSurface } from './finish';
+import { isInteriorLine, primBounds, primDataError, primParamThickness } from './geometry';
+import {
+  bboxFill,
+  hookSilhouetteShare,
+  renderStats,
+  silhouetteIoU,
+  slotShares,
+  thinRegions,
+} from './metrics';
+import {
+  BANNED_PIECES,
+  CANVAS,
+  CAPS,
+  LARGEST_DIM,
+  maxAspect,
+  OPEN_PLAN_MIN_FILL,
+  OPEN_PLANS,
+  OUTLINE_PX,
+  PALETTE_RULES,
+  SCALE_RANGE,
+  SILHOUETTE,
+} from './style';
+import { artBounds, formArtToSvg } from './svg';
 
 export interface LintIssue {
   level: 'error' | 'warn';
@@ -21,9 +48,14 @@ export function lintFormArt(art: FormArt): LintIssue[] {
   const out: LintIssue[] = [];
   const prims = art.pieces.flatMap((p) => p.prims);
 
-  // Paint: flat hex colours only, no gradients or patterns anywhere.
+  // Paint: authors give flat hex slots only; the renderer derives every gradient (style v2).
   if (/gradient|url\(|pattern/i.test(JSON.stringify([art.palette, art.pieces])))
-    out.push(err('gradient', 'gradients and paint servers are not allowed'));
+    out.push(
+      err(
+        'authored-paint',
+        'authored gradients and paint servers are not allowed; the renderer derives them',
+      ),
+    );
   const slots = Object.keys(art.palette);
   const unknown = slots.filter((s) => !(PALETTE_SLOTS as readonly string[]).includes(s));
   if (slots.length > CAPS.paletteSlots || unknown.length)
@@ -39,13 +71,89 @@ export function lintFormArt(art: FormArt): LintIssue[] {
   }
 
   // Counts.
-  const nPrims = prims.length + art.eyes.at.length;
-  if (nPrims > CAPS.primitives)
-    out.push(err('primitives', `${nPrims} primitives (eyes included); cap ${CAPS.primitives}`));
+  const nPrims = prims.length;
+  if (nPrims > CAPS.primitives) out.push(err('primitives', `${nPrims} primitives; cap ${CAPS.primitives}`));
   const bones = new Set(art.pieces.map((p) => p.bone));
   if (bones.size > CAPS.bones) out.push(err('bones', `${bones.size} bones; cap ${CAPS.bones}`));
   const marks = prims.filter((p) => p.mark).length;
-  if (marks > CAPS.marks) out.push(err('marks', `${marks} surface marks; cap ${CAPS.marks}`));
+  if (marks > CAPS.marks) out.push(err('marks', `${marks} patch and mask marks; cap ${CAPS.marks}`));
+  const marked = art.pieces.filter((p) => p.marking || p.prims.some((q) => q.mark));
+  if (marked.length > CAPS.markedPieces)
+    out.push(err('marked-pieces', `${marked.length} pieces carry markings; cap ${CAPS.markedPieces}`));
+  for (const piece of art.pieces) {
+    if (piece.marking && piece.prims.some((q) => q.mark))
+      out.push(
+        err(
+          'mark-family',
+          `${piece.id}: one mark family per piece (patches or a ${piece.marking.kind} marking)`,
+        ),
+      );
+    if (piece.surface && !(SURFACES as readonly string[]).includes(piece.surface))
+      out.push(err('surface', `${piece.id}: unknown surface ${piece.surface}`));
+    const m = piece.marking;
+    if (m) {
+      if (!(MARK_KINDS as readonly string[]).includes(m.kind))
+        out.push(err('marking', `${piece.id}: unknown marking ${m.kind}`));
+      else if (!(m.fill in art.palette))
+        out.push(err('fill-slot', `${piece.id}: marking slot ${m.fill} is not in the palette`));
+      else {
+        const small = Math.min(...markingShapes(piece).map((q) => q.minSide));
+        if (small < CAPS.minMarkUnits)
+          out.push(
+            err('marking', `${piece.id}: ${m.kind} ${small.toFixed(1)} units; minimum ${CAPS.minMarkUnits}`),
+          );
+      }
+    }
+    if (piece.belly && !(piece.belly.fill in art.palette))
+      out.push(err('fill-slot', `${piece.id}: belly slot ${piece.belly.fill} is not in the palette`));
+  }
+
+  // Accessories that ignore anatomy (§3.1): worn items, type stickers, blush and whiskers.
+  const furredHead = art.pieces.some((p) => p.bone === 'head' && pieceSurface(art, p) === 'fur');
+  for (const piece of art.pieces) {
+    for (const b of BANNED_PIECES) {
+      if (!b.re.test(piece.id)) continue;
+      if (b.unlessFur && furredHead) continue;
+      out.push(
+        err(
+          b.rule,
+          `${piece.id}: ${b.unlessFur ? `${b.rule} only on furred heads` : `no ${b.rule.replace('-', ' ')}s`}`,
+        ),
+      );
+    }
+    // A lone small mark on a head reads as a sticker (forehead bolts, drops, crescents).
+    if (piece.bone === 'head') {
+      const ms = piece.prims.filter((q) => q.mark);
+      const pb = pieceBounds(piece);
+      const area = (pb.maxX - pb.minX) * (pb.maxY - pb.minY);
+      if (ms.length === 1 && ms[0]) {
+        const mb = primBounds(ms[0]);
+        if ((mb.maxX - mb.minX) * (mb.maxY - mb.minY) < area * 0.06)
+          out.push(err('sticker', `${piece.id}: a single small mark on the head reads as a sticker`));
+      }
+    }
+  }
+
+  // Three-feature rule and the hook in solid black.
+  const hooks = art.pieces.filter((p) => p.role === 'hook');
+  const feats = art.pieces.filter((p) => p.role === 'feature');
+  if (hooks.length + feats.length > CAPS.features)
+    out.push(
+      err(
+        'features',
+        `${hooks.length} hook and ${feats.length} feature pieces; cap ${CAPS.features} (one hook, two features)`,
+      ),
+    );
+  if (hooks.length) {
+    const share = hookSilhouetteShare(art);
+    if (share < CAPS.hookSilhouetteShare)
+      out.push(
+        err(
+          'hook-silhouette',
+          `the hook adds ${(share * 100).toFixed(1)}% of the silhouette; minimum ${CAPS.hookSilhouetteShare * 100}%`,
+        ),
+      );
+  }
   const lines = prims.filter(isInteriorLine).length;
   if (lines > CAPS.interiorLines)
     out.push(err('interior-lines', `${lines} interior lines; cap ${CAPS.interiorLines}`));
@@ -80,11 +188,13 @@ export function lintFormArt(art: FormArt): LintIssue[] {
 
   // Eyes.
   const e = art.eyes;
+  if (!(EYE_STYLES as readonly string[]).includes(e.style))
+    out.push(err('eye-style', `unknown eye style ${e.style}`));
   if (e.size < CAPS.minEyeHeight)
     out.push(err('eye-size', `eye height ${e.size}; minimum ${CAPS.minEyeHeight}`));
   if (e.at.length === 0) out.push(err('eye-count', 'a form needs visible eyes'));
   if (e.at.length > 4) out.push(err('eye-count', 'at most 4 eyes'));
-  if (e.at.length === 1 && e.style !== 'mono' && e.style !== 'visor')
+  if (e.at.length === 1 && e.style !== 'mono' && e.style !== 'visor' && e.style !== 'glow')
     out.push(warn('eye-count', 'one eye is for constructs and ghosts; use mono or visor'));
   if (e.at.length > 2) out.push(warn('eye-count', 'more than two eyes: bug and astra forms only'));
   if (e.iris && !(e.iris in art.palette))
@@ -122,8 +232,14 @@ export function lintFormArt(art: FormArt): LintIssue[] {
 
   // Silhouette.
   const fill = bboxFill(art, 48);
-  if (fill < SILHOUETTE.bboxFill[0] || fill > SILHOUETTE.bboxFill[1])
-    out.push(err('bbox-fill', `48 px bounding-box fill ${(fill * 100).toFixed(0)}%; must be 35–75%`));
+  const minFill = OPEN_PLANS.includes(art.plan) ? OPEN_PLAN_MIN_FILL : SILHOUETTE.bboxFill[0];
+  if (fill < minFill || fill > SILHOUETTE.bboxFill[1])
+    out.push(
+      err(
+        'bbox-fill',
+        `48 px bounding-box fill ${(fill * 100).toFixed(0)}%; must be ${(minFill * 100).toFixed(0)}–75%`,
+      ),
+    );
 
   // Palette rules.
   const { base, second } = art.palette;
@@ -141,6 +257,16 @@ export function lintFormArt(art: FormArt): LintIssue[] {
     if (sh.extra > PALETTE_RULES.extraShareMax + 0.04)
       out.push(warn('shares', `extra covers ${(sh.extra * 100).toFixed(0)}% (target ≤ 8%)`));
   }
+
+  // Rendered caps (card), between pilot A and the MVP medians.
+  const st = renderStats(formArtToSvg(art, 'card', OUTLINE_PX.card));
+  const cap = (n: number, c: number, rule: string, what: string) => {
+    if (n > c) out.push(err(rule, `${n} ${what} at card size; cap ${c}`));
+  };
+  cap(st.shapes, CAPS.renderShapes, 'render-shapes', 'drawn shapes');
+  cap(st.colours, CAPS.renderColours, 'render-colours', 'distinct colours');
+  cap(st.gradients, CAPS.renderGradients, 'render-gradients', 'gradients');
+  cap(st.opacityLayers, CAPS.renderOpacityLayers, 'render-opacity', 'opacity layers');
 
   // Data hygiene.
   const tags = art.anatomy;
