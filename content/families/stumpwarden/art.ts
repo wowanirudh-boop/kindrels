@@ -22,45 +22,58 @@ const family = 'stumpwarden';
 const palette = { base: '#4F7F3E', second: '#6A4A30', accent: '#A9D65C', extra: '#E2A54A' };
 const r = Math.round;
 
+type XY = [number, number];
+
 /**
  * A sawn stump rising from the back: a bark trunk (its foot hidden in the body), the cut face in
- * sap amber with a growth ring, and a sapling of leaves from the heart.
+ * sap amber with a growth ring, and a sapling of two broad leaves from the heart.
  */
-function stump(cx: number, base: number, w: number, h: number, leaves: [number, number, number][]) {
+function stump(cx: number, base: number, w: number, h: number, leaves: [number, number, number, number][]) {
   const top = base - h;
   const ry = r(w * 0.22);
   return [
-    po('second', cx - w / 2, base, cx - w / 2 + 2, top, cx + w / 2 - 2, top, cx + w / 2, base),
-    sub(el('extra', cx, top, w / 2 - 1, ry), 0.5),
+    po('second', cx - w / 2, base, cx - w / 2 + 3, top, cx + w / 2 - 3, top, cx + w / 2, base),
+    sub(el('extra', cx, top, w / 2 - 2, ry), 0.5),
     lw(
       `M${r(cx - w * 0.26)} ${top}Q${r(cx - w * 0.26)} ${r(top - ry * 0.6)} ${cx} ${r(top - ry * 0.6)}Q${r(cx + w * 0.26)} ${r(top - ry * 0.6)} ${r(cx + w * 0.26)} ${top}Q${r(cx + w * 0.26)} ${r(top + ry * 0.6)} ${cx} ${r(top + ry * 0.6)}`,
       0.6,
     ),
-    ...leaves.map(([dx, dy, lw0]) => lf('accent', cx, top - 2, cx + dx, top + dy, lw0, dx > 0 ? 5 : -5)),
+    ...leaves.map(([dx, dy, wd, bend]) => lf('accent', cx, top - 3, cx + dx, top + dy, wd, bend)),
   ];
 }
 
-/** A trunk leg: a mossy thigh over the body, a bark-stocking shin with a burl knee, a root flare and root toes. */
-function trunkLeg(hip: [number, number], knee: [number, number], foot: number, t: number, near: boolean) {
-  const thigh = ca('base', hip[0], hip[1], knee[0], knee[1], t * 1.75, t * 1.05);
+/** A hanging moss strand from a stump rim. */
+const moss = (x: number, y: number, len: number) => sub(lf('base', x, y, x - 3, y + len, 14, 4), 0.45);
+
+/**
+ * A jointed trunk leg: a mossy upper leg over the body, then bark below the knee in two
+ * segments (knee to fetlock or hock, then the cannon to the foot), a root flare and, on the near
+ * side, three splayed root toes and a bark seam.
+ */
+function trunkLeg(hip: XY, knee: XY, joint: XY, foot: number, t: number, near: boolean) {
+  const upper = ca('base', hip[0], hip[1], knee[0], knee[1], t * 1.25, t * 1.02);
   const out = [
-    ca('second', knee[0], knee[1] - 4, foot, -16, t, t * 0.85),
-    near ? sub(thigh, 0.55) : thigh,
-    po('second', foot - t * 1.25, 0, foot - t * 0.7, -26, foot + t * 0.7, -26, foot + t * 1.35, 0),
+    ca('second', knee[0], knee[1], joint[0], joint[1], t * 1.02, t * 0.9),
+    near ? sub(upper, 0.55) : upper,
+    sub(ca('second', joint[0], joint[1], foot, -18, t * 0.92, t * 0.85), 0.45),
+    po('second', foot - t * 1.3, 0, foot - t * 0.75, -26, foot + t * 0.75, -26, foot + t * 1.4, 0),
   ];
   if (near)
     out.push(
-      sub(el('second', knee[0] + 1, knee[1] + 2, t * 0.95, t * 0.8), 0.45),
-      sub(lf('second', foot + 4, -9, foot + t * 2.3, -8, 15, 2), 0.45),
-      sub(lf('second', foot - 4, -9, foot - t * 2, -8, 15, -2), 0.45),
-      lw(`M${foot - 4} ${knee[1] + 18}Q${foot - 7} ${r(knee[1] / 2)} ${foot - 3} -28`, 0.7),
+      sub(lf('second', foot + 6, -10, foot + t * 2.5, -8, 15, 3), 0.45),
+      sub(lf('second', foot - 6, -10, foot - t * 2.2, -8, 15, -3), 0.45),
+      sub(lf('second', foot + 2, -12, foot + t * 1.1, -7, 14, 0), 0.45),
+      lw(
+        `M${knee[0] - 4} ${knee[1] + 14}Q${r((knee[0] + joint[0]) / 2 - 7)} ${r((knee[1] + joint[1]) / 2)} ${joint[0] - 3} ${joint[1] + 18}`,
+        0.7,
+      ),
     );
   return out;
 }
 
 /** Leaves of the mane along the back edge of the neck, each lying back and down. */
-const mane = (pts: [number, number][]) =>
-  pts.map(([x, y]) => sub(lf('accent', x + 6, y + 4, x - 22, y + 8, 17, -5), 0.45));
+const mane = (pts: XY[]) =>
+  pts.map(([x, y]) => sub(lf('accent', x + 6, y + 4, x - 24, y + 10, 18, -5), 0.45));
 
 const stumpwarden = form({
   id: 'stumpwarden',
@@ -73,8 +86,8 @@ const stumpwarden = form({
       'legsF',
       'legFF',
       1,
-      ...trunkLeg([18, -146], [22, -94], 24, 14, false),
-      ...trunkLeg([-92, -146], [-96, -92], -94, 15, false),
+      ...trunkLeg([18, -132], [22, -96], [20, -54], 22, 14, false),
+      ...trunkLeg([-92, -136], [-84, -100], [-108, -58], -98, 15, false),
     ),
     px(
       'tail',
@@ -84,52 +97,54 @@ const stumpwarden = form({
       pa(
         'base',
         tube([
-          [-106, -162, 9],
-          [-120, -134, 7],
-          [-124, -104, 7],
+          [-106, -162, 10],
+          [-122, -134, 8],
+          [-126, -104, 8],
         ]),
       ),
-      sub(lf('accent', -124, -106, -140, -74, 16, -4), 0.45),
-      sub(lf('accent', -124, -106, -112, -72, 16, 4), 0.45),
-      sub(lf('accent', -124, -106, -126, -64, 16, 0), 0.45),
+      sub(lf('accent', -126, -108, -142, -74, 18, -5), 0.45),
     ),
     px(
       'stumps',
       'body',
       3,
       { role: 'hook' },
-      ...stump(-86, -166, 32, 36, [
-        [12, -22, 15],
-        [-10, -18, 14],
+      ...stump(-90, -164, 30, 30, [
+        [16, -22, 16, 6],
+        [-14, -16, 15, -6],
       ]),
-      ...stump(-44, -172, 40, 54, [
-        [18, -30, 16],
-        [-14, -28, 15],
-        [2, -40, 15],
+      ...stump(-48, -172, 42, 64, [
+        [24, -34, 20, 8],
+        [-20, -32, 19, -8],
+        [4, -46, 18, 2],
       ]),
-      ...stump(-6, -180, 30, 32, [
-        [14, -24, 15],
-        [-10, -20, 14],
+      ...stump(-4, -182, 32, 42, [
+        [18, -26, 17, 6],
+        [-14, -22, 16, -6],
       ]),
+      moss(-66, -234, 46),
+      moss(-18, -222, 36),
     ),
     px(
       'body',
       'body',
       4,
-      { surface: 'fur' },
+      {
+        surface: 'fur',
+        marking: { kind: 'stripes', fill: 'second', n: 4, size: 0.14, area: [0, 0.2, 0.38, 1] },
+      },
       pa(
         'base',
         'M-112 -150C-112 -176 -80 -180 -50 -182C-14 -186 14 -204 44 -196C70 -188 76 -150 60 -128C40 -112 -40 -112 -80 -120C-104 -126 -112 -136 -112 -150Z',
       ),
-      lw('M34 -184Q22 -156 30 -128', 0.7),
-      lw('M-60 -170Q-74 -146 -66 -122', 0.7),
+      lw('M-60 -168Q-74 -146 -66 -124', 0.7),
     ),
     pc(
       'legs',
       'legFN',
       5,
-      ...trunkLeg([40, -148], [44, -94], 46, 15, true),
-      ...trunkLeg([-74, -148], [-80, -92], -76, 16, true),
+      ...trunkLeg([40, -130], [46, -96], [42, -54], 46, 15, true),
+      ...trunkLeg([-72, -132], [-62, -100], [-90, -58], -76, 16, true),
     ),
     px(
       'neck',
@@ -139,13 +154,13 @@ const stumpwarden = form({
       pa(
         'base',
         tube([
-          [38, -176, 26],
-          [60, -218, 17],
-          [78, -246, 14],
-          [92, -262, 13],
+          [38, -176, 28],
+          [50, -222, 19],
+          [68, -254, 15],
+          [92, -272, 14],
         ]),
       ),
-      lw('M56 -184Q66 -214 84 -240', 0.6),
+      lw('M60 -190Q60 -226 80 -250', 0.6),
     ),
     px(
       'mane',
@@ -153,54 +168,55 @@ const stumpwarden = form({
       7,
       { role: 'feature', surface: 'glossy' },
       ...mane([
-        [24, -200],
-        [38, -216],
-        [51, -232],
-        [63, -247],
-        [74, -260],
+        [24, -204],
+        [32, -226],
+        [44, -248],
+        [62, -266],
       ]),
     ),
     px(
-      'ossicones',
+      'antlers',
       'crest',
       8,
       { role: 'feature' },
-      ca('second', 98, -280, 92, -306, 8, 7),
-      ca('second', 94, -296, 80, -308, 7, 7),
-      ca('second', 112, -282, 116, -310, 8, 7),
-      ca('second', 115, -298, 130, -310, 7, 7),
+      ca('second', 98, -284, 84, -316, 8, 7),
+      ca('second', 90, -304, 66, -312, 7, 7),
+      ca('second', 114, -286, 118, -318, 8, 7),
+      ca('second', 116, -306, 140, -318, 7, 7),
+      ca('second', 117, -312, 102, -324, 7, 7),
     ),
     px(
       'head',
       'head',
       9,
       { surface: 'fur' },
-      ...earLeaf('base', 'accent', [96, -270], [68, -280], 25, -4),
-      el('base', 112, -266, 30, 18, 22),
-      ...muzzle('second', 132, -252, 14, 12, { rot: 30 }),
+      ...earLeaf('base', 'accent', [98, -278], [70, -290], 26, -4),
+      el('base', 116, -268, 36, 23, 24),
+      ...muzzle('base', 144, -248, 18, 15, { rot: 34 }),
+      sub(el('second', 156, -254, 9, 8), 0.4),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [106, -274],
-      [120, -270],
+      [108, -278],
+      [126, -274],
     ],
-    size: 25,
+    size: 27,
     iris: 'extra',
   },
-  head: [112, -266],
-  mouth: [136, -246],
+  head: [116, -268],
+  mouth: [150, -240],
   center: [-30, -150],
   motion: motion('sway', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'tail', 'jaws', 'horns', 'roots'],
   hook: 'a crown of three sawn stumps on the back, growth rings showing, each sprouting a sapling',
   batch: 'P13',
-  k: 0.75,
-  dx: -8,
+  k: 0.72,
+  dx: -10,
 });
 
 export default {
-  provenance: provenance('content/families/stumpwarden/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/stumpwarden/brief.ts', 'P13', 2),
   arts: [stumpwarden],
 } satisfies FormArtModule;

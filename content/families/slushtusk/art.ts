@@ -1,9 +1,9 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { claws, el, form, lf, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, claws, el, form, lf, ln, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'slushtusk';
-/** Pale ice hide, deep navy waterline, white faceted ice, a warm bristled muzzle. */
-const palette = { base: '#BFE3EE', second: '#213A5C', accent: '#F4FCFF', extra: '#C98A72' };
+/** Pale ice hide, deep navy flippers and waterline, white faceted ice. */
+const palette = { base: '#BFE3EE', second: '#213A5C', accent: '#F4FCFF' };
 const ice = { surface: 'glossy' } as const;
 
 const r1 = (v: number) => Math.round(v);
@@ -22,8 +22,8 @@ function floe(cx: number, cy: number, rx: number, ry: number, rot: number, j: nu
     const x = Math.cos(a) * rx * k;
     const y = Math.sin(a) * ry * k;
     pts.push(r1(cx + x * Math.cos(a0) - y * Math.sin(a0)), r1(cy + x * Math.sin(a0) + y * Math.cos(a0)));
-    const x2 = x * 0.6;
-    const y2 = y * 0.58 - ry * 0.24;
+    const x2 = x * 0.54;
+    const y2 = y * 0.5 - ry * 0.26;
     top.push(r1(cx + x2 * Math.cos(a0) - y2 * Math.sin(a0)), r1(cy + x2 * Math.sin(a0) + y2 * Math.cos(a0)));
   }
   return [po('base', ...pts), sub(po('accent', ...top), 0.4)];
@@ -53,37 +53,47 @@ function tusk(x0: number, y0: number, x1: number, y1: number, w: number) {
   ];
 }
 
-/** A flipper: a broad leaf with digit seams and short nails at its tip. */
-function flipper(x: number, y: number, tx: number, ty: number, w: number, bend: number, nails: boolean) {
+/** A flipper: a broad navy leaf with digit seams, and short ice nails along its front edge. */
+function flipper(x: number, y: number, tx: number, ty: number, w: number, bend: number, nails: number) {
   const out = [
     lf('second', x, y, tx, ty, w, bend),
     lw(
-      `M${r1(x + (tx - x) * 0.3)} ${r1(y + (ty - y) * 0.3)}L${r1(x + (tx - x) * 0.82 - 6)} ${r1(y + (ty - y) * 0.86)}`,
+      `M${r1(x + (tx - x) * 0.25)} ${r1(y + (ty - y) * 0.25 - 3)}L${r1(x + (tx - x) * 0.85)} ${r1(y + (ty - y) * 0.85 - 5)}`,
       0.6,
     ),
     lw(
-      `M${r1(x + (tx - x) * 0.3 + 8)} ${r1(y + (ty - y) * 0.3)}L${r1(x + (tx - x) * 0.82 + 6)} ${r1(y + (ty - y) * 0.82)}`,
+      `M${r1(x + (tx - x) * 0.25)} ${r1(y + (ty - y) * 0.25 + 4)}L${r1(x + (tx - x) * 0.85)} ${r1(y + (ty - y) * 0.85 + 3)}`,
       0.6,
     ),
   ];
-  if (nails)
-    out.push(
-      ...claws(
-        'accent',
-        [
-          [tx - 10, ty - 6],
-          [tx + 2, ty - 8],
-        ],
-        11,
-        10,
-        0.3,
-      ),
-    );
+  if (nails > 0) {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < nails; i++) pts.push([tx - 8 - i * 11, ty - 6 - i * 1.5]);
+    out.push(...claws('accent', pts, 11, 8, 0.3));
+  }
   return out;
 }
 
+/** A fore limb: the thick upper arm in the hide colour, then the planted flipper with nails. */
+function foreLimb(
+  sh: [number, number],
+  wr: [number, number],
+  tip: [number, number],
+  t: number,
+  nails: number,
+) {
+  return [
+    ca('base', sh[0], sh[1], wr[0], wr[1], t, t * 0.8),
+    lw(
+      `M${r1(wr[0] - t * 0.7)} ${r1(wr[1] - t * 0.6)}Q${r1(wr[0])} ${r1(wr[1] - t * 0.1)} ${r1(wr[0] + t * 0.7)} ${r1(wr[1] - t * 0.6)}`,
+      0.6,
+    ),
+    ...flipper(wr[0] - 4, wr[1] + 4, tip[0], tip[1], t * 1.9, 4, nails),
+  ];
+}
+
 const body =
-  'M-126 -14C-116 -46 -84 -86 -40 -110C-6 -130 36 -144 70 -140C100 -136 118 -114 114 -86C110 -62 98 -46 82 -40C62 -32 40 -14 10 -8C-40 -4 -90 -4 -110 -6C-120 -7 -126 -9 -126 -14Z';
+  'M-132 -14C-118 -38 -84 -70 -46 -98C-18 -120 10 -138 42 -140C66 -142 86 -160 104 -168L128 -140C122 -108 112 -80 100 -62C88 -42 64 -34 34 -28C-18 -18 -80 -8 -112 -8C-126 -8 -132 -10 -132 -14Z';
 
 const slushtusk = form({
   id: 'slushtusk',
@@ -93,25 +103,25 @@ const slushtusk = form({
   cls: 'xl',
   palette,
   pieces: [
-    px('flipperF', 'legFF', 1, ice, ...flipper(36, -44, 44, -12, 26, 4, true)),
+    px('flipperF', 'legFF', 1, ice, ...foreLimb([40, -84], [52, -34], [92, -14], 13, 2)),
     px(
       'hindFlippers',
       'tail1',
       1,
       ice,
-      ...flipper(-116, -18, -152, -46, 24, 6, false),
-      ...flipper(-116, -14, -158, -12, 22, -6, false),
+      ...flipper(-126, -16, -160, -42, 24, 6, 0),
+      ...flipper(-126, -14, -162, -20, 22, -6, 0),
     ),
     px(
       'floes',
       'crest',
-      2,
+      3.5,
       { ...ice, role: 'hook' },
-      ...floe(-104, -70, 16, 22, -40, [1, 0.9, 1.1, 1, 0.9, 1.05]),
-      ...floe(-72, -104, 22, 32, -26, [1.1, 1, 0.9, 1.05, 1, 0.9]),
-      ...floe(-32, -138, 26, 42, -12, [1, 1.1, 1, 0.9, 1.05, 1]),
-      ...floe(14, -158, 26, 40, 4, [0.95, 1, 1.1, 1, 0.9, 1.05]),
-      ...floe(52, -160, 18, 26, 20, [1, 1.05, 0.9, 1, 1.1, 0.95]),
+      ...floe(-34, -116, 15, 20, -38, [1, 0.8, 1.15, 1, 0.85, 1.1]),
+      ...floe(64, -150, 13, 17, 40, [0.9, 1.1, 1, 0.8, 1.1, 1]),
+      ...floe(-6, -136, 26, 30, -14, [1.1, 0.9, 1, 1.15, 0.8, 1]),
+      ...floe(40, -150, 17, 24, 24, [1, 1.2, 0.85, 1, 1.1, 0.8]),
+      ...floe(18, -158, 20, 22, 6, [0.85, 1, 1.15, 0.9, 1, 1.1]),
     ),
     px(
       'body',
@@ -119,53 +129,52 @@ const slushtusk = form({
       3,
       { surface: 'glossy', belly: { fill: 'second', depth: 0.1 } },
       pa('base', body),
-      lw('M72 -116Q88 -96 88 -70', 0.7),
-      lw('M54 -118Q68 -100 68 -78', 0.6),
-      lw('M-30 -30Q-14 -22 4 -28', 0.6),
-      lw('M-80 -24Q-66 -18 -52 -22', 0.6),
+      lw('M70 -144Q84 -118 84 -92', 0.8),
+      lw('M86 -150Q100 -122 98 -96', 0.7),
+      lw('M98 -100Q106 -84 100 -66', 0.6),
+      lw('M-76 -22Q-62 -16 -48 -20', 0.6),
     ),
-    px('flipper', 'legFN', 4, ice, ...flipper(62, -66, 84, -12, 34, -8, true)),
-    px('head', 'head', 5, ice, el('base', 112, -126, 32, 28), ln('M92 -148Q104 -156 118 -154')),
+    px('flipper', 'legFN', 4, ice, ...foreLimb([70, -88], [84, -36], [130, -14], 15, 3)),
     px(
-      'muzzle',
-      'jaw',
-      6,
-      { surface: 'fur' },
-      sub(el('extra', 122, -108, 30, 15, -4), 0.5),
-      ln('M128 -122Q126 -110 128 -96'),
-      lw('M106 -112L111 -110', 0.9),
-      lw('M114 -116L119 -114', 0.9),
-      lw('M136 -118L141 -116', 0.9),
-      lw('M110 -102L115 -100', 0.9),
-      lw('M138 -106L143 -104', 0.9),
-      ln('M104 -94Q124 -88 148 -98'),
+      'head',
+      'head',
+      5,
+      ice,
+      el('base', 114, -150, 30, 25),
+      sub(el('base', 134, -132, 24, 16, -6), 0.5),
+      lw('M124 -140L128 -139', 1),
+      lw('M134 -142L138 -141', 1),
+      lw('M130 -132L134 -131', 1),
+      lw('M142 -128L146 -127', 1),
+      lw('M134 -148Q136 -136 134 -118', 0.6),
+      ln('M114 -118Q132 -112 152 -124'),
     ),
     px(
       'tusks',
-      'crest',
+      'jaw',
       7,
       { ...ice, role: 'feature' },
-      ...tusk(114, -98, 110, -14, 9),
-      ...tusk(134, -96, 144, -10, 11),
+      ...tusk(124, -120, 118, -40, 8),
+      ...tusk(142, -118, 152, -36, 10),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [108, -136],
-      [128, -136],
+      [110, -162],
+      [126, -163],
     ],
-    size: 24,
+    size: 25,
     iris: 'second',
   },
-  head: [112, -126],
-  mouth: [128, -96],
+  head: [114, -150],
+  mouth: [134, -120],
   center: [-10, -60],
-  k: 0.77,
+  k: 0.74,
   dx: 6,
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['fins', 'jaws', 'tail', 'horns', 'claws'],
-  hook: 'a pressure ridge of tilted hexagonal pack-ice floes along the back of a colossal walrus',
+  hook: 'a jumble of tilted hexagonal pack-ice floes on the shoulder hump of a colossal walrus',
   batch: 'P13',
 });
 

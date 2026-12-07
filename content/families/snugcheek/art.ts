@@ -47,11 +47,27 @@ const kernels = (pts: [number, number, number][]) =>
   );
 
 /** A taut cheek pouch: the pouch, its seam to the face, two stretch lines and kernels at the lip. */
-const pouch = (cx: number, cy: number, rx: number, ry: number, rot: number, grain: [number, number, number][]) => [
+const pouch = (
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  grain: [number, number, number][],
+) => [
   el('base', cx, cy, rx, ry, rot),
-  lw(`M${r(cx - rx * 0.75)} ${r(cy - ry * 0.5)}Q${r(cx - rx * 0.2)} ${r(cy - ry * 1.02)} ${r(cx + rx * 0.55)} ${r(cy - ry * 0.8)}`, 0.7),
-  lw(`M${r(cx - rx * 0.1)} ${r(cy + ry * 0.2)}Q${r(cx + rx * 0.25)} ${r(cy + ry * 0.05)} ${r(cx + rx * 0.45)} ${r(cy + ry * 0.3)}`, 0.5),
-  lw(`M${r(cx - rx * 0.3)} ${r(cy + ry * 0.55)}Q${r(cx)} ${r(cy + ry * 0.42)} ${r(cx + rx * 0.2)} ${r(cy + ry * 0.62)}`, 0.5),
+  lw(
+    `M${r(cx - rx * 0.75)} ${r(cy - ry * 0.5)}Q${r(cx - rx * 0.2)} ${r(cy - ry * 1.02)} ${r(cx + rx * 0.55)} ${r(cy - ry * 0.8)}`,
+    0.7,
+  ),
+  lw(
+    `M${r(cx - rx * 0.1)} ${r(cy + ry * 0.2)}Q${r(cx + rx * 0.25)} ${r(cy + ry * 0.05)} ${r(cx + rx * 0.45)} ${r(cy + ry * 0.3)}`,
+    0.5,
+  ),
+  lw(
+    `M${r(cx - rx * 0.3)} ${r(cy + ry * 0.55)}Q${r(cx)} ${r(cy + ry * 0.42)} ${r(cx + rx * 0.2)} ${r(cy + ry * 0.62)}`,
+    0.5,
+  ),
   ...kernels(grain),
   tuft('base', [r(cx - rx * 0.5), r(cy + ry * 0.75)], [r(cx - rx * 0.6), r(cy + ry * 1.2)], 3, r(rx * 0.6)),
 ];
@@ -114,7 +130,9 @@ const snugcheek = form({
       3,
       { ...fur, belly: { fill: 'extra', depth: 0.2 } },
       ci('base', 0, -94, 80),
-      mk(pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z')),
+      mk(
+        pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z'),
+      ),
       sub(tuft('base', [-60, -40], [-74, -24], 3, 30), 0.45),
       sub(tuft('base', [-70, -130], [-88, -138], 3, 28), 0.45),
     ),
@@ -181,7 +199,9 @@ const stashcheek = form({
         'base',
         'M-80 -84C-86 -150 -50 -204 4 -204C56 -204 82 -160 78 -96C76 -40 50 -10 0 -10C-50 -10 -76 -36 -80 -84Z',
       ),
-      mk(pa('second', 'M-82 -90C-84 -150 -50 -200 -4 -202C-36 -170 -46 -124 -42 -64C-60 -58 -80 -66 -82 -90Z')),
+      mk(
+        pa('second', 'M-82 -90C-84 -150 -50 -200 -4 -202C-36 -170 -46 -124 -42 -64C-60 -58 -80 -66 -82 -90Z'),
+      ),
       sub(tuft('base', [-74, -150], [-92, -158], 3, 28), 0.45),
     ),
     pc('ear', 'earN', 4, ...ear(24, -206, 20, 22, 20)),
@@ -251,6 +271,6 @@ const stashcheek = form({
 });
 
 export default {
-  provenance: provenance('content/families/snugcheek/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/snugcheek/brief.ts', 'P13', 2),
   arts: [snugcheek, stashcheek],
 } satisfies FormArtModule;

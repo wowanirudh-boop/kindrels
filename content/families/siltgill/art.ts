@@ -94,9 +94,9 @@ function sturgeon(o: Sturgeon, hook: string) {
       hide,
       pa(
         'base',
-        `M${r(tx + 12)} ${r(ty - H * 0.18)}Q${r(tx - H * 0.9)} ${r(ty - H * 0.6)} ${r(tx - H * 1.65)} ${r(ty - H * 1.2)}Q${r(tx - H * 1.2)} ${r(ty - H * 0.2)} ${r(tx - H * 0.6)} ${r(ty + H * 0.06)}Q${r(tx - H * 0.95)} ${r(ty + H * 0.5)} ${r(tx - H * 0.9)} ${r(ty + H * 0.8)}Q${r(tx - H * 0.2)} ${r(ty + H * 0.45)} ${r(tx + 12)} ${r(ty + H * 0.2)}Z`,
+        `M${r(tx + 12)} ${r(ty - H * 0.18)}Q${r(tx - H * 0.9)} ${r(ty - H * 0.6)} ${r(tx - H * 1.65)} ${r(ty - H * 1.5)}Q${r(tx - H * 1.2)} ${r(ty - H * 0.2)} ${r(tx - H * 0.6)} ${r(ty + H * 0.06)}Q${r(tx - H * 0.95)} ${r(ty + H * 0.5)} ${r(tx - H * 0.9)} ${r(ty + H * 0.98)}Q${r(tx - H * 0.2)} ${r(ty + H * 0.45)} ${r(tx + 12)} ${r(ty + H * 0.2)}Z`,
       ),
-      lw(`M${r(tx - H * 0.1)} ${r(ty - H * 0.1)}L${r(tx - H * 1.2)} ${r(ty - H * 0.82)}`, 0.6),
+      lw(`M${r(tx - H * 0.1)} ${r(ty - H * 0.1)}L${r(tx - H * 1.25)} ${r(ty - H * 1.05)}`, 0.6),
       lw(`M${r(tx - H * 0.2)} ${r(ty + H * 0.12)}L${r(tx - H * 0.7)} ${r(ty + H * 0.52)}`, 0.6),
     ),
   );
@@ -148,52 +148,6 @@ function sturgeon(o: Sturgeon, hook: string) {
       'head',
       5,
       hide,
-      ...(o.plates
-        ? [
-            sub(
-              po(
-                'base',
-                r(hx - H * 0.44),
-                r(hy - H * 0.82),
-                r(hx + S * 0.12),
-                r(hy - H * 0.86),
-                r(hx + S * 0.08),
-                r(hy - H * 0.52),
-                r(hx - H * 0.3),
-                r(hy - H * 0.44),
-              ),
-              0.45,
-            ),
-            sub(
-              po(
-                'base',
-                r(hx + S * 0.16),
-                r(hy - H * 0.84),
-                r(hx + S * 0.6),
-                r(hy - H * 0.52),
-                r(hx + S * 0.48),
-                r(hy - H * 0.4),
-                r(hx + S * 0.14),
-                r(hy - H * 0.54),
-              ),
-              0.45,
-            ),
-            sub(
-              po(
-                'base',
-                r(hx - H * 0.36),
-                r(hy - H * 0.3),
-                r(hx + S * 0.02),
-                r(hy - H * 0.2),
-                r(hx + S * 0.04),
-                r(hy + H * 0.2),
-                r(hx - H * 0.3),
-                r(hy + H * 0.3),
-              ),
-              0.45,
-            ),
-          ]
-        : []),
       sub(
         el(
           'second',
@@ -215,13 +169,13 @@ function sturgeon(o: Sturgeon, hook: string) {
       ),
     ),
   );
-  // Two short barbels hang from under the snout, in front of the mouth.
-  const bar = (u: number, lean: number) => {
+  // Four fine barbels hang from under the snout, in front of the mouth.
+  const bar = (u: number, len: number) => {
     const bx = hx + S * u;
-    const by = hy + H * (0.46 - u * 0.36);
-    return lf('extra', r(bx), r(by - 6), r(bx + lean), r(by + 20), 12, 0);
+    const by = hy + H * (0.4 - u * 0.36);
+    return lw(`M${r(bx)} ${r(by)}Q${r(bx - 2)} ${r(by + len * 0.6)} ${r(bx - 7)} ${r(by + len)}`, 1.2);
   };
-  pieces.push(px('barbels', 'jaw', 7, hide, bar(0.3, -10), bar(0.54, -8)));
+  pieces.push(px('barbels', 'jaw', 7, hide, bar(0.3, 22), bar(0.4, 24), bar(0.52, 22), bar(0.62, 18)));
   // Scute rows: keeled shields along the back, rivet diamonds along the flank.
   const sc = [];
   for (let i = 0; i < o.dorsal; i++) {
@@ -236,7 +190,7 @@ function sturgeon(o: Sturgeon, hook: string) {
       sc.push(flankScute(x, y, s0 * (0.75 + 0.35 * Math.sin(Math.PI * t))));
     }
   };
-  if (o.lateral) flank(-0.12, o.dorsal, o.ss * (o.plates ? 0.56 : 0.4));
+  if (o.lateral) flank(-0.12, o.plates ? o.dorsal + 1 : o.dorsal, o.ss * (o.plates ? 0.5 : 0.4));
 
   pieces.push(px('scutes', 'body', 6, { surface: 'metal', role: 'hook' }, ...sc));
   return form({
@@ -249,10 +203,7 @@ function sturgeon(o: Sturgeon, hook: string) {
     pieces,
     eyes: {
       style: 'keen',
-      at: [
-        [r(hx + S * 0.02), r(hy - H * 0.3)],
-        [r(hx + S * 0.3), r(hy - H * 0.26)],
-      ],
+      at: [[r(hx + S * 0.08), r(hy - H * 0.34)]],
       size: o.eye,
       iris: 'accent',
     },
@@ -272,64 +223,64 @@ const siltgill = sturgeon(
   {
     id: 'siltgill',
     cls: 's',
-    x0: -34,
-    x1: 34,
-    yc: -60,
-    h: 40,
+    x0: -56,
+    x1: 30,
+    yc: -52,
+    h: 38,
     tilt: 0,
-    arch: 8,
-    snout: 62,
-    prof: [0.24, 0.5, 0.76, 0.94, 1],
-    dorsal: 4,
+    arch: 6,
+    snout: 60,
+    prof: [0.24, 0.48, 0.72, 0.9, 1, 0.96],
+    dorsal: 5,
     ss: 17,
     lateral: false,
     plates: false,
-    eye: 25,
-    k: 1.06,
+    eye: 19,
+    k: 1,
   },
-  'a stubby young canal sturgeon with a row of bronze keeled scutes along its back',
+  'a young canal sturgeon with a long shovel snout and a row of bronze keeled scutes along its back',
 );
 const sluicegill = sturgeon(
   {
     id: 'sluicegill',
     cls: 'm',
-    x0: -60,
-    x1: 36,
-    yc: -56,
-    h: 34,
-    tilt: 26,
+    x0: -66,
+    x1: 30,
+    yc: -50,
+    h: 31,
+    tilt: 28,
     arch: 6,
-    snout: 76,
-    prof: [0.22, 0.44, 0.66, 0.84, 0.97, 1, 0.96],
-    dorsal: 5,
-    ss: 17,
+    snout: 78,
+    prof: [0.22, 0.42, 0.64, 0.84, 0.96, 1, 0.94],
+    dorsal: 6,
+    ss: 15,
     lateral: true,
     plates: false,
-    eye: 21,
+    eye: 18,
     k: 1,
   },
-  'long and lean, swimming upward, with a second row of bronze rivet scutes along the flank',
+  'long and lean, rising through the water, with a second row of bronze rivet scutes along the flank',
 );
 const sterngill = sturgeon(
   {
     id: 'sterngill',
     cls: 'xl',
-    x0: -58,
-    x1: 44,
-    yc: -66,
-    h: 50,
-    tilt: 24,
-    arch: 6,
-    snout: 70,
-    prof: [0.22, 0.46, 0.74, 0.94, 1, 0.98, 0.86],
-    dorsal: 6,
+    x0: -76,
+    x1: 36,
+    yc: -60,
+    h: 42,
+    tilt: 10,
+    arch: 12,
+    snout: 80,
+    prof: [0.2, 0.42, 0.66, 0.86, 0.98, 1, 0.98, 0.9],
+    dorsal: 7,
     ss: 18,
     lateral: true,
     plates: true,
     eye: 21,
-    k: 0.9,
+    k: 0.88,
   },
-  'a deep-bodied giant canal sturgeon with broad flank plates and a bony plated head',
+  'a deep, long-bodied giant canal sturgeon armoured with rows of broad bony plates',
 );
 
 export default {

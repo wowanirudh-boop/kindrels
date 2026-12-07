@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('snugcheek'),
-  version: 1,
+  version: 2,
   concept:
     'A granary dormouse: a round ball of cream fur with huge taut grain-stuffed cheek pouches, paws pressed to them, and a dense bushy cinnamon tail.',
   inspiration: [
@@ -35,7 +35,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['normal'],
-      change: 'base: a ball of fur with one huge taut cheek pouch, forepaws pressed to it, and a bushy tail raised behind',
+      change:
+        'base: a ball of fur with one huge taut cheek pouch, forepaws pressed to it, and a bushy tail raised behind',
       anatomy: ['legs', 'tail', 'jaws', 'hands'],
     },
     {

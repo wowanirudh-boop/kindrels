@@ -8,7 +8,7 @@ export const brief: FamilyBrief = {
   concept:
     'A geothermal heron that stalks the scalding hot-spring pools; its crest plumes end in flickering flame tips, and it spears prey that the springs have half-cooked.',
   inspiration: [
-    'grey and purple herons: stilt legs, an S-curved neck, a dagger bill and long nape plumes',
+    'grey and purple herons and egrets: stilt legs, an S-curved neck, a dagger bill, long nape plumes and breeding aigrettes',
     'geothermal hot springs and fumaroles: coral and orange mineral terraces, steam',
     'scarlet ibis colouring for the coral plumage',
   ],
@@ -20,8 +20,8 @@ export const brief: FamilyBrief = {
     'Fire: it lives in scalding water and its plumes burn at the tips. The flame tips are teardrop points in gold, on a coral body.',
   palette: { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A', extra: '#3A2C30' },
   typeCueSlot: 'accent',
-  shapeCues: { fire: 'teardrop flame tips on the crest plumes (and on the wing coverts at the final stage)' },
-  hook: 'a crest of coral nape plumes, each ending in a gold teardrop flame tip',
+  shapeCues: { fire: 'teardrop flame tips on the long nape plumes (and on the back aigrettes at the final stage)' },
+  hook: 'long trailing coral nape plumes, each ending in a gold teardrop flame tip',
   anchors: [
     'coral-red plumage with a pale steam-peach throat stripe',
     'long gold dagger bill',
@@ -36,7 +36,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire'],
-      change: 'base: a wading heron with an S-neck held low and a three-plume flame crest',
+      change: 'base: a slim, slanted wading heron with a long S-neck, stilt legs and two flame-tipped nape plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -48,7 +48,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'taller and upright, neck raised, one foot lifted mid-stride; a five-plume crest, and the folded wing coverts end in flame tips',
+        'taller, neck raised, one foot lifted mid-stride; three longer nape plumes, and flame-tipped breeding aigrettes trail from the back over the tail',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

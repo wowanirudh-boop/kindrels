@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('stumpwarden'),
-  version: 1,
+  version: 2,
   concept:
     'The spirit of the clear-cut logging forest: an ancient long-necked browser whose back carries a crown of sawn stumps, each sprouting a sapling.',
   inspiration: [
@@ -24,9 +24,9 @@ export const brief: FamilyBrief = {
   },
   hook: 'a crown of three sawn stumps on the back, growth rings showing, each sprouting a sapling',
   anchors: [
-    'moss-green hide on bark-plated trunk legs with root toes',
+    'moss-green hide with bark fissure stripes on the rump; jointed legs, bark below the knee, on splayed root toes',
     'a leafy mane down the long neck',
-    'branching twig ossicones',
+    'a crown of branching twig antlers on a broad browser head',
   ],
   eyes: 'gentle (calm, heavy lower lid), two, amber iris (the sap colour), set high on a small browser head',
   stages: [

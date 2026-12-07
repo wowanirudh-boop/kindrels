@@ -6,7 +6,6 @@ import {
   el,
   feathers,
   form,
-  lf,
   lw,
   mk,
   motion,
@@ -20,19 +19,31 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'squallow';
-/** Slate-blue storm back, cloud-white breast, sky-cyan rain, rust throat. */
+/** Slate-blue storm back, cloud-white breast and ruff, sky-cyan rain, rust throat. */
 const palette = { base: '#3E5C8A', second: '#F4F1EA', accent: '#86D4F2', extra: '#C2552E' };
-const plume = { surface: 'glossy' } as const;
+const gloss = { surface: 'glossy' } as const;
+const R = (v: number) => Math.round(v);
 
-/** A falling rain drop: round below, pointed towards the streamer above it. */
-const drop = (x: number, y: number, r: number, ax = 0.6) =>
-  sub(
+/** A rain drop trailing from a streamer: round at (x, y), its point aimed `ang` degrees back up the streamer. */
+function drop(x: number, y: number, r: number, ang: number) {
+  const a = (ang * Math.PI) / 180;
+  const dx = Math.cos(a);
+  const dy = Math.sin(a);
+  const l = r * 2.4;
+  const P = (u: number, v: number) => `${R(x + dx * u - dy * v)} ${R(y + dy * u + dx * v)}`;
+  return sub(
     pa(
       'accent',
-      `M${x + r * ax * 1.6} ${y - r * 2.2}C${x + r * 1.1} ${y - r * 0.8} ${x + r} ${y + r} ${x} ${y + r}C${x - r} ${y + r} ${x - r * 1.05} ${y - r * 0.2} ${x + r * ax * 1.6} ${y - r * 2.2}Z`,
+      `M${P(l, 0)}Q${P(l * 0.4, r * 1.1)} ${P(0, r)}Q${P(-r * 1.1, r * 0.9)} ${P(-r, 0)}Q${P(-r * 1.1, -r * 0.9)} ${P(0, -r)}Q${P(l * 0.4, -r * 1.1)} ${P(l, 0)}Z`,
     ),
     0.45,
   );
+}
+
+/** A tail streamer: a long tapering slate quill with a sky-cyan rain streak, ending in a trailing drop. */
+function streamer(pts: [number, number, number][], streak: [number, number, number][], d: [number, number, number]) {
+  return [pa('base', tube(pts)), sub(pa('accent', tube(streak)), 0.4), drop(d[0], d[1], d[2], 0 - 12)];
+}
 
 const squallow = form({
   id: 'squallow',
@@ -41,161 +52,146 @@ const squallow = form({
   cls: 'l',
   palette,
   pieces: [
-    // Far wing: a tall swept crescent raised behind the body.
+    // Far wing: a long scimitar raised up and back.
     px(
       'wingF',
       'wingF',
       0,
-      plume,
-      pa('base', 'M20 -330C10 -420 -30 -480 -100 -520C-80 -450 -80 -390 -60 -310Z'),
-      sub(lf('base', -30, -330, -92, -480, 40, 6), 0.45),
-      sub(lf('base', -50, -400, -112, -528, 32, 6), 0.45),
+      gloss,
+      pa('base', 'M14 -292C-10 -364 -104 -444 -250 -478C-176 -426 -134 -372 -112 -324C-92 -292 -52 -272 -10 -262Z'),
+      ...feathers('base', [-120, -378], 206, 220, 3, 140, 34, { shrink: 0.2 }),
+      sub(pa('base', 'M8 -288C-14 -330 -60 -370 -118 -392C-94 -350 -66 -308 -20 -276Z'), 0.5),
+      lw('M-8 -294Q-90 -392 -232 -468', 0.7),
     ),
-    // Hook: the forked tail, two long rain-sheet streamers ending in falling drops.
+    // Hook: the forked tail, two long rain streamers trailing behind, ending in drops.
     px(
       'tail',
       'tail1',
       1,
       { surface: 'glossy', role: 'hook' },
-      ...feathers('base', [-50, -150], 160, 196, 3, 80, 34),
-      pa(
-        'base',
-        tube([
-          [-56, -160, 26],
-          [-130, -176, 22],
-          [-210, -160, 18],
-          [-270, -120, 14],
-          [-296, -80, 12],
-        ]),
+      ...feathers('base', [-66, -262], 168, 196, 3, 96, 36),
+      ...streamer(
+        [
+          [-60, -276, 24],
+          [-140, -304, 19],
+          [-214, -326, 14],
+          [-266, -334, 11],
+        ],
+        [
+          [-110, -298, 11],
+          [-170, -316, 10],
+          [-236, -330, 10],
+        ],
+        [-292, -334, 22],
       ),
-      pa(
-        'base',
-        tube([
-          [-50, -130, 26],
-          [-100, -96, 22],
-          [-140, -56, 18],
-          [-160, -18, 13],
-        ]),
+      ...streamer(
+        [
+          [-60, -246, 24],
+          [-140, -232, 19],
+          [-214, -228, 14],
+          [-266, -234, 11],
+        ],
+        [
+          [-110, -236, 11],
+          [-170, -230, 10],
+          [-236, -230, 10],
+        ],
+        [-292, -238, 22],
       ),
-      sub(
-        pa(
-          'accent',
-          tube([
-            [-100, -170, 11],
-            [-170, -170, 10],
-            [-240, -140, 10],
-            [-280, -96, 9],
-          ]),
-        ),
-        0.4,
-      ),
-      sub(
-        pa(
-          'accent',
-          tube([
-            [-86, -110, 11],
-            [-122, -74, 10],
-            [-150, -26, 9],
-          ]),
-        ),
-        0.4,
-      ),
-      pa(
-        'base',
-        tube([
-          [-70, -146, 18],
-          [-150, -128, 14],
-          [-210, -94, 12],
-        ]),
-      ),
-      drop(-222, -66, 18, 0.3),
-      drop(-300, -36, 24, 0.2),
-      drop(-176, -24, 22, 0.35),
     ),
     pc(
       'feet',
       'legFN',
       1,
-      ca('base', 14, -130, 24, -90, 14, 12),
-      ca('base', 50, -136, 64, -98, 14, 12),
+      ca('base', 30, -214, 40, -186, 12, 10),
+      ca('base', 56, -216, 66, -190, 12, 10),
       ...claws(
         'second',
         [
-          [24, -88],
-          [64, -96],
+          [40, -184],
+          [66, -188],
         ],
-        22,
-        70,
+        20,
+        60,
         0.3,
       ),
     ),
-    // Upright, deep-chested body with a cloud-white breast.
+    // Streamlined body in a shallow dive, cloud-white below.
     px(
       'body',
       'body',
       2,
-      { surface: 'glossy' },
-      el('base', 4, -232, 88, 128, 26),
-      mk(
-        pa(
-          'second',
-          'M64 -356Q30 -336 46 -304Q10 -292 26 -258Q-10 -246 6 -212Q-28 -198 -12 -166Q-44 -150 -28 -116L140 -116L140 -356Z',
-        ),
-      ),
-      lw('M44 -160Q56 -148 70 -160', 0.6),
-      lw('M70 -204Q82 -192 96 -204', 0.6),
-      lw('M34 -196Q46 -184 60 -196', 0.6),
-      lw('M84 -250Q96 -238 108 -252', 0.6),
+      { surface: 'glossy', belly: { fill: 'second', depth: 0.42 } },
+      el('base', 20, -252, 104, 46, 12),
+      lw('M10 -214Q20 -204 32 -212', 0.6),
+      lw('M44 -208Q54 -198 66 -206', 0.6),
+      lw('M-24 -222Q-14 -212 -2 -220', 0.6),
+    ),
+    // Legendary touch: a storm-cloud ruff billowing round the neck.
+    px(
+      'ruff',
+      'body',
+      3,
+      { surface: 'matte', role: 'feature' },
+      ci('second', 88, -288, 26),
+      ci('second', 104, -258, 28),
+      ci('second', 98, -224, 28),
+      ci('second', 74, -202, 24),
+      sub(ci('second', 80, -248, 22), 0.45),
+      lw('M84 -268Q96 -262 100 -250', 0.6),
     ),
     // Head: slate cap, rust forehead and throat, a short wide beak.
     px(
       'head',
       'head',
-      3,
-      { surface: 'glossy' },
-      ci('base', 92, -350, 66),
-      mk(el('extra', 112, -306, 56, 34, -16)),
-      mk(el('extra', 146, -376, 22, 24, 20)),
-      sub(po('base', 142, -366, 204, -346, 146, -328), 0.5),
-      lw('M152 -346L196 -346', 0.8),
+      4,
+      gloss,
+      ci('base', 146, -238, 52),
+      mk(el('extra', 160, -204, 40, 24, -10)),
+      mk(el('extra', 186, -258, 16, 18, 20)),
+      sub(po('base', 186, -250, 232, -228, 188, -214), 0.5),
+      lw('M194 -230L226 -229', 0.8),
     ),
-    // Near wing: a swept sickle crescent with layered feathers along its trailing edge.
+    // Near wing: banked down and back, a huge scimitar with layered primaries and a rain-streaked trailing edge.
     px(
       'wing',
       'wingN',
-      4,
+      5,
       { surface: 'glossy', role: 'feature' },
-      pa(
-        'base',
-        'M26 -330C-20 -420 -120 -480 -270 -494C-200 -456 -160 -410 -140 -356C-118 -304 -64 -276 -6 -262Z',
+      pa('base', 'M44 -262C14 -190 -100 -108 -262 -66C-182 -116 -134 -166 -104 -208C-74 -242 -34 -262 0 -280Z'),
+      ...feathers('base', [-112, -150], 150, 164, 3, 158, 36, { shrink: 0.18 }),
+      sub(
+        pa(
+          'accent',
+          'M-250 -74C-176 -118 -130 -166 -100 -206C-70 -240 -32 -260 0 -276L12 -258C-22 -242 -56 -218 -84 -186C-114 -148 -168 -104 -250 -74Z',
+        ),
+        0.4,
       ),
-      sub(lf('base', -20, -290, -170, -396, 52, 8), 0.45),
-      sub(lf('base', -80, -330, -232, -452, 44, 8), 0.45),
-      sub(lf('base', -150, -400, -292, -496, 34, 6), 0.45),
-      sub(pa('base', 'M20 -328C-6 -380 -60 -420 -124 -440C-90 -400 -60 -350 -16 -306Z'), 0.5),
-      sub(lf('base', 6, -300, -90, -360, 40, 6), 0.45),
-      lw('M-40 -300Q-60 -330 -70 -370', 0.6),
-      lw('M-6 -316Q-80 -410 -246 -482', 0.7),
+      sub(pa('base', 'M40 -258C20 -214 -24 -176 -74 -150C-60 -190 -36 -228 -2 -262Z'), 0.5),
+      sub(pa('base', 'M20 -236C0 -200 -60 -150 -120 -122C-100 -160 -70 -196 -30 -226Z'), 0.5),
+      lw('M30 -256Q-60 -150 -240 -76', 0.7),
+      lw('M-40 -200Q-110 -140 -200 -98', 0.6),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [106, -362],
-      [134, -364],
+      [154, -246],
+      [180, -248],
     ],
     size: 40,
     iris: 'accent',
   },
-  head: [92, -350],
-  mouth: [196, -346],
-  center: [4, -232],
+  head: [146, -238],
+  mouth: [226, -229],
+  center: [20, -252],
   motion: motion('hover', 'swoop', 0.35, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a forked tail of long rain-sheet streamers ending in falling drops',
-  k: 0.45,
-  dx: 16,
+  hook: 'a forked tail of two long rain streamers trailing behind, ending in drops',
   batch: 'P13',
+  k: 0.5,
+  dx: 14,
+  dy: 30,
 });
 
 export default {

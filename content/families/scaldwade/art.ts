@@ -22,71 +22,68 @@ const family = 'scaldwade';
 const palette = { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A' };
 const plume = { surface: 'fur' } as const;
 const R = (v: number) => Math.round(v);
+type XY = [number, number];
 
-/**
- * A teardrop flame tip: round where it meets the plume at (x, y), pointing `ang` degrees
- * (0 = right, 90 = down) for `len`; a pale hot core as a sub-part.
- */
-function flame(x: number, y: number, ang: number, len: number, w: number, core = true) {
+/** A teardrop flame tip: round where it meets the plume at (x, y), pointing `ang` degrees for `len`. */
+function flame(x: number, y: number, ang: number, len: number, w: number) {
   const a = (ang * Math.PI) / 180;
   const dx = Math.cos(a);
   const dy = Math.sin(a);
-  const td = (l: number, r: number) => {
-    const P = (u: number, v: number) => `${R(x + dx * u - dy * v)} ${R(y + dy * u + dx * v)}`;
-    return `M${P(l, 0)}Q${P(l * 0.3, r * 1.25)} ${P(0, r)}Q${P(-r * 1.1, r * 0.9)} ${P(-r, 0)}Q${P(-r * 1.1, -r * 0.9)} ${P(0, -r)}Q${P(l * 0.3, -r * 1.25)} ${P(l, 0)}Z`;
-  };
-  const out = [sub(pa('accent', td(len, w)), 0.45)];
-  if (core) out.push(sub(pa('second', td(len * 0.5, w * 0.55)), 0.35));
-  return out;
+  const P = (u: number, v: number) => `${R(x + dx * u - dy * v)} ${R(y + dy * u + dx * v)}`;
+  return sub(
+    pa(
+      'accent',
+      `M${P(len, 0)}Q${P(len * 0.3, w * 1.25)} ${P(0, w)}Q${P(-w * 1.1, w * 0.9)} ${P(-w, 0)}Q${P(-w * 1.1, -w * 0.9)} ${P(0, -w)}Q${P(len * 0.3, -w * 1.25)} ${P(len, 0)}Z`,
+    ),
+    0.45,
+  );
 }
 
-/** A crest plume: a long coral leaf plume from (x0, y0) to (x1, y1), ending in a flame tip. */
-function quill(x0: number, y0: number, x1: number, y1: number, w: number, bend: number, flen: number) {
-  const ang = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
-  return [sub(lf('base', x0, y0, x1, y1, w, bend), 0.45), ...flame(x1, y1, ang, flen, w * 0.62, false)];
+/** A long trailing plume along `pts` ([x, y, radius]), ending in a flame tip. */
+function plumeTip(pts: [number, number, number][], flen: number, fw = 8) {
+  const [x, y] = pts[pts.length - 1] as [number, number, number];
+  const [x0, y0] = pts[pts.length - 2] as [number, number, number];
+  const ang = (Math.atan2(y - y0, x - x0) * 180) / Math.PI;
+  return [sub(pa('base', tube(pts)), 0.45), flame(x, y, ang, flen, fw)];
 }
 
-/** A heron leg: shin, backward-bending ankle, a long tarsus and three forward toes and a hind toe. */
-function stilt(
-  hip: [number, number],
-  ankle: [number, number],
-  foot: [number, number],
-  r: number,
-  fill: 'second' = 'second',
-) {
+/**
+ * A heron leg: a short feathered coral thigh, a bare pale shin to the backward-bending ankle,
+ * a long tarsus and three long forward toes with a hind toe.
+ */
+function stilt(hip: XY, ankle: XY, foot: XY, r: number) {
   const [fx, fy] = foot;
+  const k: XY = [R(hip[0] + (ankle[0] - hip[0]) * 0.35), R(hip[1] + (ankle[1] - hip[1]) * 0.35)];
   return [
-    ca(
-      fill,
-      R(hip[0] + (ankle[0] - hip[0]) * 0.4),
-      R(hip[1] + (ankle[1] - hip[1]) * 0.4),
-      ankle[0],
-      ankle[1],
-      r * 0.95,
-      r,
-    ),
-    ca(
-      'base',
-      hip[0],
-      hip[1],
-      R(hip[0] + (ankle[0] - hip[0]) * 0.45),
-      R(hip[1] + (ankle[1] - hip[1]) * 0.45),
-      r * 1.6,
-      r * 1.1,
-    ),
-    ca(fill, ankle[0], ankle[1], fx, fy, r, r * 0.85),
-    sub(ci(fill, ankle[0], ankle[1], r * 1.05), 0.45),
-    lf(fill, fx - 4, fy - 7, fx + 38, fy - 5, 15),
-    sub(lf(fill, fx - 2, fy - 8, fx + 28, fy - 1, 14), 0.45),
-    lf(fill, fx + 2, fy - 7, fx - 22, fy - 6, 14),
+    ca('second', k[0], k[1], ankle[0], ankle[1], r, r),
+    ca('base', hip[0], hip[1], k[0], k[1], r * 1.5, r * 1.05),
+    ca('second', ankle[0], ankle[1], fx, fy, r, r),
+    sub(ci('second', ankle[0], ankle[1], r * 1.25), 0.45),
+    lf('second', fx - 4, fy - 3, fx + 34, fy + 1, r * 2.05),
+    sub(lf('second', fx - 3, fy - 4, fx + 24, fy + 3, r * 2.05), 0.45),
+    lf('second', fx + 2, fy - 3, fx - 20, fy + 1, r * 2.05),
   ];
 }
 
-const neckS = (): [number, number, number][] => [
-  [28, -152, 17],
-  [54, -178, 12],
-  [38, -204, 11],
-  [52, -226, 13],
+/** The S-curved neck with its pale throat stripe. */
+const neck = (pts: [number, number, number][]) => [
+  pa('base', tube(pts)),
+  pa('second', tube(tubeBelly(pts, 0.42).band)),
+];
+
+/** Head and dagger bill. */
+const headBill = (x: number, y: number, len: number) => [
+  el('base', x, y, 15, 12, -8),
+  lf('accent', x + 8, y - 2, x + len, y + 7, 11),
+  lw(`M${x + 12} ${y + 1}L${x + len - 6} ${y + 6}`, 0.7),
+];
+
+const neckLow: [number, number, number][] = [
+  [20, -150, 15],
+  [46, -170, 10.5],
+  [30, -196, 8.5],
+  [42, -218, 8],
+  [54, -224, 10],
 ];
 
 const scaldwade = form({
@@ -96,83 +93,75 @@ const scaldwade = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...stilt([-12, -128], [-18, -70], [-8, -6], 7)),
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-60, -144], 165, 190, 3, 44, 18)),
+    pc('legsF', 'legFF', 1, ...stilt([-22, -118], [-36, -64], [-26, -5], 5.3)),
+    px('tail', 'tail1', 2, plume, ...feathers('base', [-58, -112], 140, 168, 3, 50, 18)),
     px(
       'body',
       'body',
       3,
       { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      el('base', -14, -146, 64, 27, -16),
-      ...feathers('base', [26, -136], 100, 120, 3, 40, 13),
+      el('base', -16, -132, 62, 31, -26),
+      ...feathers('base', [22, -144], 96, 116, 3, 44, 13),
     ),
-    pc('legs', 'legFN', 4, ...stilt([10, -122], [16, -66], [8, -6], 7)),
+    pc('legs', 'legFN', 4, ...stilt([-4, -116], [-16, -62], [-2, -5], 5.3)),
     px(
       'wing',
       'wingN',
       5,
       plume,
-      lf('base', 30, -160, -74, -126, 38, 6),
-      ...feathers('base', [-34, -136], 166, 184, 3, 58, 16),
-      lw('M20 -156Q-10 -146 -46 -140', 0.6),
+      lf('base', 20, -152, -78, -100, 38, 6),
+      ...feathers('base', [-40, -118], 150, 166, 3, 44, 12),
+      lw('M10 -146Q-22 -128 -52 -112', 0.6),
     ),
     px(
       'crest',
       'crest',
       6,
       { surface: 'fur', role: 'hook' },
-      ...quill(46, -236, -34, -248, 15, -5, 24),
-      ...quill(44, -230, -28, -214, 14, 5, 22),
-      ...quill(48, -240, -12, -270, 14, -5, 22),
+      ...plumeTip(
+        [
+          [48, -234, 6],
+          [10, -238, 5.5],
+          [-30, -230, 5.3],
+        ],
+        20,
+      ),
+      ...plumeTip(
+        [
+          [46, -228, 6],
+          [14, -222, 5.5],
+          [-18, -208, 5.3],
+        ],
+        18,
+      ),
     ),
-    px(
-      'head',
-      'head',
-      7,
-      plume,
-      pa('base', tube(neckS())),
-      pa('second', tube(tubeBelly(neckS(), 0.45).band)),
-      ci('base', 58, -230, 20),
-      lf('accent', 70, -232, 136, -220, 14),
-      lw('M74 -228L130 -221', 0.7),
-    ),
+    px('head', 'head', 7, plume, ...neck(neckLow), ...headBill(58, -226, 58)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [56, -236],
-      [69, -237],
+      [56, -230],
+      [66, -231],
     ],
-    size: 22,
+    size: 19,
     iris: 'accent',
   },
-  head: [58, -230],
-  mouth: [130, -222],
-  center: [-12, -146],
+  head: [58, -226],
+  mouth: [118, -220],
+  center: [-18, -130],
   motion: motion('bob', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a crest of coral plumes, each ending in a gold teardrop flame tip',
+  hook: 'two long trailing coral nape plumes, each ending in a gold teardrop flame tip',
   batch: 'P13',
-  k: 0.85,
-  dx: -10,
+  k: 0.98,
 });
 
-/** Wing coverts fanning back from `root`, each ending in a flame tip. */
-function burningCoverts(root: [number, number], a0: number, a1: number, n: number, len: number, w: number) {
-  const out = [...feathers('base', root, a0, a1, n, len, w)];
-  for (let i = 0; i < n; i++) {
-    const a = a0 + ((a1 - a0) * i) / (n - 1);
-    const r = (a * Math.PI) / 180;
-    out.push(...flame(R(root[0] + Math.cos(r) * len), R(root[1] + Math.sin(r) * len), a, 22, 8, false));
-  }
-  return out;
-}
-
-const neckTall = (): [number, number, number][] => [
-  [30, -184, 18],
-  [58, -208, 14],
-  [44, -234, 13],
-  [58, -252, 15],
+const neckTall: [number, number, number][] = [
+  [22, -164, 15],
+  [50, -186, 10.5],
+  [34, -212, 8.5],
+  [44, -234, 8],
+  [58, -240, 10],
 ];
 
 const scaldcrest = form({
@@ -182,66 +171,97 @@ const scaldcrest = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...stilt([-12, -156], [-18, -86], [-8, -6], 8)),
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -164], 150, 176, 3, 52, 20)),
+    pc('legsF', 'legFF', 1, ...stilt([-24, -132], [-42, -74], [-34, -5], 5.6)),
+    px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -124], 138, 164, 3, 50, 18)),
+    px(
+      'aigrettes',
+      'tail1',
+      2,
+      { surface: 'fur', role: 'feature' },
+      ...plumeTip(
+        [
+          [-20, -156, 6],
+          [-62, -146, 5.5],
+          [-100, -122, 5.6],
+        ],
+        18,
+      ),
+      ...plumeTip(
+        [
+          [-14, -150, 6],
+          [-52, -128, 5.5],
+          [-82, -96, 5.6],
+        ],
+        16,
+      ),
+    ),
     px(
       'body',
       'body',
       3,
       { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      el('base', -12, -176, 66, 32, -24),
-      ...feathers('base', [30, -164], 96, 116, 3, 46, 15),
+      el('base', -16, -144, 64, 32, -30),
+      ...feathers('base', [24, -158], 96, 116, 3, 46, 13),
     ),
-    pc('legs', 'legFN', 4, ...stilt([12, -152], [48, -122], [42, -80], 8)),
+    pc('legs', 'legFN', 4, ...stilt([-2, -128], [8, -78], [26, -26], 5.6)),
     px(
       'wing',
       'wingN',
       5,
-      { surface: 'fur', role: 'feature' },
-      lf('base', 32, -194, -70, -150, 42, 6),
-      ...burningCoverts([-30, -166], 150, 176, 3, 60, 17),
-      lw('M22 -190Q-10 -176 -46 -164', 0.6),
+      plume,
+      lf('base', 22, -166, -78, -114, 38, 6),
+      ...feathers('base', [-42, -130], 148, 164, 3, 44, 12),
+      lw('M12 -160Q-22 -140 -52 -124', 0.6),
     ),
     px(
       'crest',
       'crest',
       6,
       { surface: 'fur', role: 'hook' },
-      ...quill(46, -258, -44, -250, 15, 5, 24),
-      ...quill(48, -264, -46, -276, 16, -5, 26),
-      ...quill(50, -268, -36, -294, 15, -5, 24),
-      ...quill(54, -272, -14, -306, 15, -5, 22),
-      ...quill(58, -274, 14, -310, 14, -5, 20),
+      ...plumeTip(
+        [
+          [52, -248, 6],
+          [10, -254, 5.5],
+          [-40, -246, 5.6],
+        ],
+        20,
+      ),
+      ...plumeTip(
+        [
+          [50, -242, 6],
+          [14, -238, 5.5],
+          [-30, -222, 5.6],
+        ],
+        20,
+      ),
+      ...plumeTip(
+        [
+          [48, -236, 6],
+          [20, -222, 5.5],
+          [-10, -198, 5.6],
+        ],
+        18,
+      ),
     ),
-    px(
-      'head',
-      'head',
-      7,
-      plume,
-      pa('base', tube(neckTall())),
-      pa('second', tube(tubeBelly(neckTall(), 0.45).band)),
-      ci('base', 64, -256, 22),
-      lf('accent', 78, -258, 152, -246, 16),
-      lw('M82 -254L146 -247', 0.7),
-    ),
+    px('head', 'head', 7, plume, ...neck(neckTall), ...headBill(62, -242, 72)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [62, -262],
-      [77, -263],
+      [60, -246],
+      [70, -247],
     ],
-    size: 25,
+    size: 20,
     iris: 'accent',
   },
-  head: [64, -256],
-  mouth: [146, -248],
-  center: [-12, -176],
+  head: [62, -242],
+  mouth: [128, -236],
+  center: [-18, -142],
   motion: motion('bob', 'strike', 0.3, 0.02),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a five-plume crest of flame-tipped coral plumes over a raised S-neck',
+  hook: 'three long trailing nape plumes with flame tips, and flame-tipped aigrettes over the tail',
   batch: 'P13',
-  k: 0.73,
+  k: 0.92,
   dx: -8,
 });
 
