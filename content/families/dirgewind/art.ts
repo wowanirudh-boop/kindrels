@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  lf,
   ln,
   lw,
   mk,
@@ -63,14 +64,11 @@ function wing(S: XY, W: XY, tips: XY[], B: XY, c: XY, coverts = true) {
   ];
 }
 
-/** A pale wind-torn feather streamer: two pointed feather strands chained in an S curve. */
-function streamer(o: XY, dx: number, dy: number) {
-  const m: XY = [o[0] + dx * 0.55, o[1] + dy * 0.55];
-  return [
-    pa('accent', `M${P(o)}Q${P([o[0] + dx * 0.3 + 10, o[1] + dy * 0.3 - 10])} ${P(m)}Q${P([o[0] + dx * 0.3 - 4, o[1] + dy * 0.3 + 12])} ${P([o[0] + 2, o[1] + 12])}Z`),
-    sub(pa('accent', `M${P([m[0] + 4, m[1] - 4])}Q${P([m[0] + dx * 0.25 - 10, m[1] + dy * 0.25 + 4])} ${P([o[0] + dx, o[1] + dy])}Q${P([m[0] + dx * 0.2, m[1] + dy * 0.25 + 14])} ${P([m[0] - 2, m[1] + 8])}Z`), 0.45),
-  ];
-}
+/** A pale wind-torn feather streamer: a long curved feather with a shorter ragged one beside it. */
+const streamer = (o: XY, dx: number, dy: number) => [
+  lf('accent', o[0], o[1], o[0] + dx, o[1] + dy, 17, 9),
+  sub(lf('accent', o[0] + 6, o[1] + 4, o[0] + dx * 0.75 + 10, o[1] + dy * 0.75 + 8, 13, -7), 0.45),
+];
 
 const dirgewind = form({
   id: 'dirgewind',
@@ -98,7 +96,7 @@ const dirgewind = form({
         [54, -198],
         false,
       ),
-      ...streamer([48, -186], -62, -4),
+      ...streamer([48, -186], -70, 0),
     ),
     px(
       'tail',
@@ -153,8 +151,9 @@ const dirgewind = form({
         [-40, -118],
         [-74, -170],
       ),
-      ...streamer([-110, -174], -16, 66),
-      ...streamer([-80, -152], -40, 52),
+      ...streamer([-112, -174], -14, 70),
+      ...streamer([-84, -150], -36, 58),
+      ...streamer([-58, -132], -46, 44),
     ),
     px(
       'head',
