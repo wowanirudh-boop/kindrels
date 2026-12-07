@@ -6,11 +6,19 @@
 import { describe, expect, test } from 'vitest';
 import type { FormId, ItemId } from '../../../src/contracts/ids';
 import { prizeFor } from '../../../src/engine/economy/prizes';
+import { regionPack } from '../../../src/game/campaign/regions';
 import { standinCatalog } from '../../../src/game/slice/catalog';
 import { createSliceSaveSystem, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
-import { SLICE_TRAINERS } from '../../../src/game/slice/world';
 import { createMemoryStorage } from '../../../src/platform/storage';
 import { play, throwOrb, wild, wildRequest } from './helpers';
+
+/**
+ * Tidewater's singles route trainers, weakest first (track I6: the region's T24 trainers
+ * replaced the slice's stand-ins Wren and Pell).
+ */
+const TRAINERS = (regionPack('tidewater')?.trainers ?? [])
+  .filter((t) => t.role === 'route' && t.format === 'singles')
+  .sort((a, b) => a.relLevel[0] - b.relLevel[0]);
 
 describe('stand-in catalog', () => {
   test('every habitat stand-in and starter has a form', () => {
@@ -56,7 +64,7 @@ describe('the slice loop', () => {
 
     // A trainer battle; the money moves by exactly the prize.
     game.healAll();
-    const def = SLICE_TRAINERS[0];
+    const def = TRAINERS[0];
     if (!def) throw new Error('no slice trainer');
     const before = game.marks();
     const prize = prizeFor(def, { k: game.k() });
@@ -94,7 +102,7 @@ describe('the slice loop', () => {
     const game = SliceGame.create(system, 3);
     game.chooseStarter(STARTER_FORMS[1] as FormId);
     game.wallet.set({ ...game.wallet.get(), marks: 10 });
-    const def = SLICE_TRAINERS[1];
+    const def = TRAINERS[1];
     if (!def) throw new Error('no slice trainer');
     const p = game.prepare({
       kind: 'trainer',

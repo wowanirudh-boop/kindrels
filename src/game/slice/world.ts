@@ -11,6 +11,7 @@ import type { AreaId, FamilyId, FlagId, RegionId, TrainerId } from '../../contra
 import type { TrainerDef } from '../../contracts/trainer';
 import type { Direction } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
+import { hasRegionTrainers } from '../campaign/regions';
 
 type AreaSourceLike = { objects?: readonly AreaObjectSource[] };
 
@@ -90,7 +91,13 @@ const trainer = (
   defeat: [defeat],
 });
 
-const TRAINER_SPOTS: readonly TrainerSpot[] = [
+/**
+ * The stand-in trainers (Wren, Pell) step aside once Tidewater has its own T24 trainers
+ * (track I6: the region loader places those from content).
+ */
+export const STANDIN_TRAINERS_ACTIVE = !hasRegionTrainers('tidewater');
+
+const STANDIN_SPOTS: readonly TrainerSpot[] = [
   {
     def: trainer(
       'slice-sparring-wren',
@@ -122,6 +129,8 @@ const TRAINER_SPOTS: readonly TrainerSpot[] = [
     facing: 'down',
   },
 ];
+
+const TRAINER_SPOTS: readonly TrainerSpot[] = STANDIN_TRAINERS_ACTIVE ? STANDIN_SPOTS : [];
 
 export const SLICE_TRAINERS: readonly TrainerDef[] = TRAINER_SPOTS.map((t) => t.def);
 
