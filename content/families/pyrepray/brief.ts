@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fire'],
       change:
-        'grows tall; the raptor arms lengthen into scythes tipped with flame petals, and a tall flame-shaped hood rises from the head',
+        'grows tall; the raptor arms half-open into scythes tipped with flame petals, and a tall flame-shaped hood rises from the head',
       anatomy: ['legs', 'claws', 'jaws'],
     },
   ],

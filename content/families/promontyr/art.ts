@@ -161,7 +161,7 @@ const promontyr = form({
   dx: -10,
   motion: motion('breathe', 'swoop', 0.28, 0.025),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a jagged sandstone peak growing out of the spine plates, a ribbon of water falling upwards up its cliff',
+  hook: 'a jagged, overhanging sandstone peak growing out of the spine plates, with a ribbon of water falling upwards up its cliff into rising drops',
 });
 
 export default {

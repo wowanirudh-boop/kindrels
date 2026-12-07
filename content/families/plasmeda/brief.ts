@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     electric: 'zigzag charged tentacles with sharp yellow spark nodes, a sail ribbed with lightning',
   },
-  hook: 'a deep-blue crested sail standing on a ringed gas float',
+  hook: 'a stiff deep-blue sail ribbed with lightning, set along a ringed oval float',
   anchors: [
     'pale cyan mantle and float with deep-blue rings',
     'deep-blue sail with yellow ribs',
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'base: a small mantle under a ringed float with a short curved sail, two beaded arms and three zigzag tentacles',
+        'base: a ringed oval float with a low ribbed sail along its top, a scalloped mantle with eyes beneath, a beaded arm and hanging tentacles with zigzag tips',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['electric'],
-      change: 'grows larger with longer arms and tentacles; the sail rises tall and is ribbed with lightning',
+      change: 'grows larger with more arms; the sail rises tall with five lightning ribs',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
   ],

@@ -245,7 +245,7 @@ const plasmeda = form({
   center: [-6, -104],
   motion: motion('hover', 'strike', 0.35, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a stiff deep-blue sail set diagonally along a ringed oval float',
+  hook: 'a stiff deep-blue sail ribbed with lightning, set along a ringed oval float',
   batch: 'P11',
 });
 

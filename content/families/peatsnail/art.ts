@@ -11,24 +11,78 @@ const grass = (pts: [number, number, number, number][]) =>
   pts.map(([x, y, h, w]) => tuft('accent', [x, y], [x + h * 0.15, y - h], 4, w, false));
 
 /**
- * The torn underside of the clod: a dark band of peat along the flat bottom from x0 to x1 at y,
- * fringed with root tips hanging down (`tips`: x, length, lean).
+ * The peat clod shell: a lumpy rounded mound whose sides bulge and taper into the foot, with a
+ * ragged lumpy underside. `cx` centre, `by` the underside line, `w` width, `h` height.
  */
-function roots(x0: number, x1: number, y: number, band: number, tips: [number, number, number][]) {
-  let d = `M${x0} ${y - band}L${x1} ${y - band}L${x1} ${y}`;
-  for (const [x, len, lean] of [...tips].sort((p, q) => q[0] - p[0])) {
-    d += `L${x + 7} ${y}Q${x + 4 + lean * 0.5} ${r1(y + len * 0.6)} ${x + lean} ${y + len}Q${x - 2 + lean * 0.3} ${r1(y + len * 0.5)} ${x - 7} ${y}`;
+function clod(cx: number, by: number, w: number, h: number, lumps: number) {
+  const L = cx - w / 2;
+  const R = cx + w / 2;
+  const T = by - h;
+  const P = (x: number, y: number) => `${r1(x)} ${r1(y)}`;
+  let d = `M${P(cx - w * 0.36, by)}`;
+  d += `Q${P(L - 6, by - h * 0.12)} ${P(L, by - h * 0.44)}`;
+  d += `Q${P(L + 2, by - h * 0.8)} ${P(cx - w * 0.34, T + h * 0.14)}`;
+  d += `Q${P(cx - w * 0.28, T - 6)} ${P(cx - w * 0.14, T + h * 0.05)}`;
+  d += `Q${P(cx - w * 0.03, T - 8)} ${P(cx + w * 0.09, T + h * 0.03)}`;
+  d += `Q${P(cx + w * 0.24, T)} ${P(cx + w * 0.32, T + h * 0.16)}`;
+  d += `Q${P(R + 4, by - h * 0.74)} ${P(R, by - h * 0.4)}`;
+  d += `Q${P(R - 2, by - h * 0.08)} ${P(cx + w * 0.36, by)}`;
+  const x0 = cx + w * 0.36;
+  const step = (w * 0.72) / lumps;
+  for (let i = 0; i < lumps; i++) {
+    const xa = x0 - step * i;
+    const xb = xa - step;
+    d += `Q${P((xa + xb) / 2 + (i % 2 ? 3 : -3), by + (i % 2 ? 11 : 8))} ${P(xb, by)}`;
   }
-  d += `L${x0} ${y}Z`;
-  return sub(pa('extra', d), 0.45);
+  return pa('base', `${d}Z`);
 }
 
-/** A spiral whorl drawn into the side of the clod: the shell's growth line. */
-const whorl = (cx: number, cy: number, r: number) =>
+/** The dark torn underside: a band clipped to the clod whose upper edge is ragged and lumpy. */
+function underside(cx: number, by: number, w: number, depth: number) {
+  const P = (x: number, y: number) => `${r1(x)} ${r1(y)}`;
+  const L = cx - w / 2;
+  let d = `M${P(L - 8, by - depth)}`;
+  const n = 7;
+  for (let i = 0; i < n; i++) {
+    const xa = L - 8 + ((w + 16) * i) / n;
+    const xb = L - 8 + ((w + 16) * (i + 1)) / n;
+    const dip = i % 3 === 0 ? 7 : i % 3 === 1 ? -5 : 3;
+    d += `Q${P((xa + xb) / 2, by - depth - 9 + dip)} ${P(xb, by - depth + (i % 2 ? 4 : -2))}`;
+  }
+  d += `L${P(cx + w / 2 + 8, by + 16)}L${P(L - 8, by + 16)}Z`;
+  return mk(pa('extra', d));
+}
+
+/** Root threads hanging from the underside: fine wavy strands (`x`, length, sway). */
+const threads = (by: number, pts: [number, number, number][]) =>
   lw(
-    `M${cx} ${cy}Q${r1(cx + r * 0.45)} ${r1(cy - r * 0.05)} ${r1(cx + r * 0.35)} ${r1(cy + r * 0.4)}Q${r1(cx)} ${r1(cy + r * 0.8)} ${r1(cx - r * 0.55)} ${r1(cy + r * 0.3)}Q${r1(cx - r * 0.85)} ${r1(cy - r * 0.45)} ${r1(cx - r * 0.05)} ${r1(cy - r * 0.8)}Q${r1(cx + r * 0.95)} ${r1(cy - r * 0.95)} ${r1(cx + r * 1.05)} ${r1(cy + r * 0.1)}`,
-    0.9,
+    pts
+      .map(
+        ([x, len, sw]) =>
+          `M${x} ${by + 4}Q${x + sw} ${r1(by + len * 0.4)} ${x} ${r1(by + len * 0.65)}T${x + sw * 0.6} ${by + len}`,
+      )
+      .join(''),
+    1.3,
   );
+
+/** A snail coil pressed into the clod: a spiral of `turns` turns, with radial growth lines. */
+function coil(cx: number, cy: number, r: number, turns = 2.2) {
+  const pts: string[] = [];
+  const n = Math.round(turns * 14);
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const a = -Math.PI / 2 + t * turns * 2 * Math.PI;
+    const rr = r * (0.12 + 0.88 * t);
+    pts.push(`${r1(cx + Math.cos(a) * rr)} ${r1(cy + Math.sin(a) * rr * 0.92)}`);
+  }
+  const growth = [0.15, 0.45, 0.75].map((f) => {
+    const a = -Math.PI / 2 + f * 2 * Math.PI;
+    const c = Math.cos(a);
+    const sn = Math.sin(a) * 0.92;
+    return `M${r1(cx + c * r * 0.68)} ${r1(cy + sn * r * 0.68)}L${r1(cx + c * r * 0.97)} ${r1(cy + sn * r * 0.97)}`;
+  });
+  return [sub(el('base', cx, cy, r * 1.06, r * 0.98), 0.5), lw(`M${pts.join('L')}`, 1), lw(growth.join(''), 0.6)];
+}
 
 /** Two eye stalks with bulb tips and two short lower feelers. */
 function stalks(hx: number, hy: number, h: number, t: number, bulb: number) {
@@ -37,6 +91,10 @@ function stalks(hx: number, hy: number, h: number, t: number, bulb: number) {
     ca('second', hx + 6, hy + 2, hx + 18, hy - h + 4, t, t * 0.9),
     sub(ci('second', hx - 14, hy - h - bulb * 0.4, bulb), 0.5),
     sub(ci('second', hx + 18, hy - h + 4 - bulb * 0.4, bulb), 0.5),
+    lw(
+      `M${hx - 12 - t} ${r1(hy - h * 0.4)}l${t * 2} 1M${hx + 9 - t} ${r1(hy - h * 0.38)}l${t * 2} -1M${hx - 13 - t} ${r1(hy - h * 0.7)}l${t * 2} 1`,
+      0.6,
+    ),
   ];
 }
 
@@ -54,9 +112,9 @@ const peatsnail = form({
       1,
       { surface: 'gel', belly: { fill: 'base', depth: 0.14 } },
       pa('second', 'M-128 -3Q-116 -18 -88 -26L56 -40Q74 -42 82 -26L92 -8Q60 0 -90 0Z'),
-      lw('M-70 -10Q-10 -16 60 -12', 0.6),
-      lw('M30 -30L34 -20', 0.55),
-      lw('M50 -32L54 -22', 0.55),
+      sub(el('second', -22, -30, 76, 9), 0.5),
+      lw('M-112 -6Q-10 -14 84 -8', 0.6),
+      lw('M-96 -12L-92 -4M-64 -14L-60 -5M-32 -15L-28 -6M30 -18L34 -8M56 -20L60 -10', 0.55),
     ),
     px(
       'head',
@@ -74,32 +132,38 @@ const peatsnail = form({
       'crest',
       3,
       { surface: 'stone', role: 'hook' },
-      pa(
-        'base',
-        'M-108 -36L64 -36Q76 -70 58 -104Q46 -134 22 -146Q4 -162 -22 -160Q-48 -168 -66 -152Q-98 -136 -104 -96Q-114 -66 -108 -36Z',
-      ),
-      mk(el('extra', -26, -170, 100, 30)),
-      lw('M-108 -62Q-70 -54 -30 -62Q20 -70 62 -60', 0.7),
-      sub(ci('base', -24, -96, 32), 0.5),
-      whorl(-24, -96, 28),
-      sub(el('second', 30, -82, 8, 6.5), 0.45),
-      sub(el('second', -86, -110, 7, 6), 0.45),
-      sub(el('second', 16, -46, 7, 6), 0.45),
-      roots(-106, 62, -30, 12, [
-        [-92, 20, -5],
-        [-70, 13, 3],
-        [-40, 17, -4],
-        [24, 14, 4],
-        [48, 19, 5],
+      clod(-22, -34, 172, 130, 6),
+      underside(-22, -34, 172, 12),
+      ...coil(-26, -96, 40),
+      lw('M-100 -60Q-92 -40 -70 -36', 0.6),
+      sub(el('second', 44, -112, 7, 6), 0.45),
+      sub(el('second', -92, -122, 7.5, 6), 0.45),
+      sub(el('second', 30, -64, 6.5, 6), 0.45),
+      sub(lf('extra', -96, -40, -104, -14, 11, -3), 0.45),
+      sub(lf('extra', 50, -40, 58, -18, 11, 3), 0.45),
+      threads(-34, [
+        [-74, 22, -5],
+        [-44, 16, 4],
+        [-12, 24, -4],
+        [18, 15, 4],
+        [36, 20, -3],
       ]),
+    ),
+    pc(
+      'mantle',
+      'body',
+      4,
+      sub(el('second', 52, -38, 18, 10, -20), 0.5),
+      lw('M42 -34Q52 -30 62 -38', 0.55),
     ),
     pc(
       'grass',
       'crest',
-      4,
+      5,
       ...grass([
-        [-56, -152, 34, 32],
-        [4, -150, 30, 28],
+        [-76, -146, 26, 24],
+        [-36, -162, 38, 30],
+        [26, -150, 22, 22],
       ]),
     ),
   ],
@@ -117,7 +181,7 @@ const peatsnail = form({
   k: 0.92,
   motion: motion('breathe', 'slam', 0.3, 0.02),
   anatomy: ['shell', 'noLegs', 'roots'],
-  hook: 'a flat-bottomed clod of peat for a shell, with grass on top and roots hanging below',
+  hook: 'a lumpy peat-clod shell with a snail coil in its side, grass on top and roots hanging below',
   batch: 'P11',
 });
 
@@ -168,36 +232,29 @@ const peatbarrow = form({
       'crest',
       4,
       { surface: 'stone', role: 'hook' },
-      pa('base', 'M-116 -42L76 -42Q88 -72 70 -100Q48 -128 0 -132Q-56 -138 -92 -118Q-124 -98 -116 -42Z'),
-      mk(el('extra', -14, -140, 110, 20)),
-      lw('M-116 -70Q-60 -62 -20 -70Q30 -78 80 -68', 0.7),
-      sub(ci('base', 10, -90, 30), 0.5),
-      whorl(10, -90, 26),
-      sub(el('second', 52, -96, 8, 6.5), 0.45),
-      sub(el('second', -84, -96, 7, 6), 0.45),
-      sub(el('second', -50, -58, 8, 6), 0.45),
-      roots(-114, 74, -32, 16, [
-        [-100, 24, -6],
-        [-76, 16, 4],
-        [-46, 22, -5],
-        [-14, 14, 3],
-        [30, 18, 4],
-        [58, 24, 6],
+      clod(-18, -40, 206, 112, 7),
+      underside(-18, -40, 206, 14),
+      ...coil(14, -94, 38, 2.4),
+      lw('M-110 -66Q-102 -46 -80 -42', 0.6),
+      sub(el('second', 64, -104, 8, 6.5), 0.45),
+      sub(el('second', -88, -102, 7.5, 6), 0.45),
+      threads(-40, [
+        [-92, 34, -5],
+        [-62, 26, 5],
+        [-30, 36, -4],
+        [0, 24, 4],
+        [30, 32, -5],
+        [58, 26, 4],
       ]),
-      lw(
-        'M-108 -46L-90 -34M-90 -46L-72 -34M-72 -46L-54 -34M-54 -46L-36 -34M-36 -46L-18 -34M-18 -46L0 -34M0 -46L18 -34M18 -46L36 -34M36 -46L54 -34M54 -46L70 -34',
-        0.6,
-      ),
-      lw('M-108 -34L-90 -46M-72 -34L-54 -46M-36 -34L-18 -46M0 -34L18 -46M36 -34L54 -46', 0.6),
     ),
     pc(
       'grass',
       'crest',
       5,
       ...grass([
-        [-86, -122, 30, 28],
-        [18, -132, 32, 30],
-        [60, -112, 26, 24],
+        [-90, -128, 24, 24],
+        [22, -150, 36, 30],
+        [64, -130, 22, 22],
       ]),
     ),
   ],
@@ -216,7 +273,7 @@ const peatbarrow = form({
   dx: -4,
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['shell', 'noLegs', 'roots'],
-  hook: 'a long grassy barrow-mound shell with a sapling on top and a root lattice beneath',
+  hook: 'a long lumpy barrow-mound shell with a small sapling on top and roots hanging beneath',
   batch: 'P11',
 });
 

@@ -10,6 +10,7 @@ import {
   muzzle,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -21,7 +22,6 @@ const family = 'plodavan';
 /** Cream wool, taupe leg bands and pads, a pink nose and inner ears, cloud-white tufts. */
 const palette = { base: '#EADCC8', second: '#8C7563', accent: '#E79A8A', extra: '#FBFAF6' };
 const fur = { surface: 'fur' } as const;
-const bands = { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.12, angle: 90 } } as const;
 
 /** Wool body: a back line from tail to chest, then a scalloped fringe back along the belly. */
 function wool(back: string, x0: number, x1: number, y: number, tufts: number, drop = 20): string {
@@ -34,25 +34,33 @@ function wool(back: string, x0: number, x1: number, y: number, tufts: number, dr
   return `${d}Z`;
 }
 
-/** A cumulus wool tuft: three rounded billows over a flat base, with one billow seam. */
+/** A billowy cumulus wool tuft: four rounded billows over a flat base, with billow seams. */
 const cloud = (x: number, y: number, w: number, h: number) => [
   sub(
     pa(
       'extra',
-      `M${x - w} ${y}Q${x - w - 8} ${y - h * 0.55} ${x - w * 0.55} ${y - h * 0.62}Q${x - w * 0.45} ${y - h * 1.15} ${x + w * 0.05} ${y - h}Q${x + w * 0.55} ${y - h * 1.1} ${x + w * 0.6} ${y - h * 0.55}Q${x + w + 10} ${y - h * 0.45} ${x + w} ${y}Z`,
+      `M${x - w} ${y}Q${x - w - 12} ${y - h * 0.4} ${x - w * 0.7} ${y - h * 0.58}Q${x - w * 0.72} ${y - h * 1.02} ${x - w * 0.2} ${y - h * 0.9}Q${x} ${y - h * 1.28} ${x + w * 0.35} ${y - h * 0.92}Q${x + w * 0.82} ${y - h * 0.95} ${x + w * 0.72} ${y - h * 0.5}Q${x + w + 14} ${y - h * 0.4} ${x + w} ${y}Z`,
     ),
     0.55,
   ),
-  lw(`M${x - w * 0.5} ${y - h * 0.58}Q${x - w * 0.1} ${y - h * 0.4} ${x + w * 0.1} ${y - h * 0.7}`, 0.7),
-  lw(`M${x + w * 0.2} ${y - h * 0.45}Q${x + w * 0.5} ${y - h * 0.3} ${x + w * 0.62} ${y - h * 0.52}`, 0.6),
+  lw(`M${x - w * 0.62} ${y - h * 0.5}Q${x - w * 0.3} ${y - h * 0.36} ${x - w * 0.16} ${y - h * 0.72}`, 0.7),
+  lw(`M${x + w * 0.1} ${y - h * 0.5}Q${x + w * 0.4} ${y - h * 0.32} ${x + w * 0.62} ${y - h * 0.48}`, 0.6),
 ];
 
-/** A stilt leg with a knee and a round taupe pad. */
-const stilt = (hip: [number, number], knee: [number, number], foot: [number, number], r: number) => [
-  ca('base', hip[0], hip[1], knee[0], knee[1], r + 2, r),
-  ca('base', knee[0], knee[1], foot[0], foot[1], r, r - 1),
-  sub(el('second', foot[0] + 4, -8, r + 7, 9), 0.5),
-];
+/**
+ * A stilt leg: a woolly upper leg, a bare taupe shank, wool feathering over the fetlock and a
+ * split (two-toed) hoof.
+ */
+const stilt = (hip: [number, number], knee: [number, number], foot: [number, number], r: number, seam = true) => {
+  const out = [
+    ca('base', hip[0], hip[1], knee[0], knee[1], r + 3, r + 1),
+    ca('second', knee[0], knee[1], foot[0], -26, r, r - 1),
+    sub(po('second', foot[0] - 12, 0, foot[0] - 9, -16, foot[0] + 11, -16, foot[0] + 16, 0), 0.5),
+    sub(tuft('base', [foot[0], -40], [foot[0] + 2, -14], 3, r * 2 + 8), 0.45),
+  ];
+  if (seam) out.push(lw(`M${foot[0] + 3} ${-12}L${foot[0] + 4} ${-1}`, 0.8));
+  return out;
+};
 
 const plodavan = form({
   id: 'plodavan',
@@ -63,94 +71,96 @@ const plodavan = form({
   palette,
   surface: 'fur',
   pieces: [
-    px(
+    pc(
       'legsF',
       'legFF',
       1,
-      bands,
-      ...stilt([10, -124], [16, -64], [12, -14], 10),
-      ...stilt([-100, -122], [-108, -66], [-102, -14], 10),
+      ...stilt([12, -116], [18, -62], [14, -14], 10, false),
+      ...stilt([-100, -114], [-104, -62], [-90, -14], 10, false),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      lf('base', -116, -150, -136, -112, 20, 6),
-      sub(tuft('base', [-128, -128], [-138, -104], 3, 20), 0.45),
+      lf('base', -116, -140, -132, -108, 20, 6),
+      sub(tuft('base', [-130, -122], [-142, -88], 4, 30), 0.45),
     ),
+    // A trailing mist wisp behind the clouds.
+    pc('mist', 'crest', 2, lf('extra', -110, -182, -170, -172, 22, -6), lf('extra', -116, -166, -156, -152, 16, 4)),
     px(
       'body',
       'body',
       3,
       fur,
-      pa('base', wool('C-134 -168 -104 -186 -50 -186C0 -186 34 -176 50 -146L50 -116', -124, 50, -116, 7)),
-      pa(
-        'base',
-        tube([
-          [28, -150, 26],
-          [46, -198, 19],
-          [58, -238, 16],
-          [68, -260, 15],
-        ]),
-      ),
-      sub(tuft('base', [42, -212], [28, -222], 3, 40), 0.45),
-      sub(tuft('base', [50, -152], [68, -134], 4, 40), 0.45),
-      lw('M-100 -152Q-90 -160 -80 -152', 0.7),
-      lw('M-64 -146Q-54 -154 -44 -146', 0.7),
-      lw('M-30 -146Q-20 -154 -10 -146', 0.7),
-      lw('M10 -150Q20 -158 30 -150', 0.7),
-      lw('M50 -192Q58 -196 62 -204', 0.7),
-      lw('M58 -226Q64 -230 66 -238', 0.7),
+      pa('base', wool('C-134 -158 -104 -176 -50 -176C0 -176 34 -166 50 -136L50 -108', -124, 50, -108, 7)),
+      pa('base', tube([[28, -140, 26], [46, -192, 19], [60, -244, 16], [72, -270, 15]])),
+      sub(tuft('base', [44, -214], [30, -224], 3, 40), 0.45),
+      lw('M-104 -142Q-94 -150 -84 -142', 0.7),
+      lw('M-70 -132Q-60 -140 -50 -132', 0.7),
+      lw('M-34 -140Q-24 -148 -14 -140', 0.7),
+      lw('M0 -128Q10 -136 20 -128', 0.7),
+      lw('M-86 -120Q-76 -126 -66 -120', 0.6),
+      lw('M-18 -118Q-8 -124 2 -118', 0.6),
     ),
-    // Three cumulus tufts riding the back.
+    // Three billowy cumulus tufts riding the back.
     px(
       'clouds',
       'crest',
       4,
       { role: 'hook' },
-      ...cloud(-98, -176, 24, 34),
-      ...cloud(-46, -182, 28, 40),
-      ...cloud(4, -174, 22, 32),
+      ...cloud(-94, -166, 30, 46),
+      ...cloud(-40, -172, 34, 54),
+      ...cloud(12, -162, 26, 40),
     ),
+    // The shaggy mane down the front of the neck: a scalloped wool fringe from jaw to chest.
     px(
+      'mane',
+      'body',
+      5,
+      fur,
+      sub(lf('base', 70, -256, 96, -232, 20, -4), 0.45),
+      sub(lf('base', 64, -234, 92, -206, 22, -4), 0.45),
+      sub(lf('base', 58, -210, 88, -180, 24, -4), 0.45),
+      sub(lf('base', 52, -186, 82, -154, 24, -4), 0.45),
+      sub(lf('base', 48, -160, 72, -126, 24, -4), 0.45),
+    ),
+    pc(
       'legs',
       'legFN',
-      5,
-      bands,
-      ...stilt([30, -126], [38, -66], [34, -14], 11),
-      ...stilt([-80, -124], [-90, -68], [-82, -14], 11),
-      lw('M40 -16L41 -2', 0.7),
-      lw('M-76 -16L-75 -2', 0.7),
+      6,
+      ...stilt([32, -118], [48, -64], [56, -14], 11),
+      ...stilt([-78, -116], [-92, -66], [-104, -14], 11),
     ),
     px(
       'head',
       'head',
-      6,
+      7,
       fur,
-      ...earLeaf('base', 'accent', [70, -280], [50, -306], 26, -3),
-      el('base', 88, -268, 30, 20, 16),
-      ...muzzle('base', 110, -254, 17, 13, { nose: 'accent', rot: 26 }),
-      sub(tuft('base', [70, -282], [76, -302], 3, 24), 0.45),
-      ...earLeaf('base', 'accent', [84, -282], [80, -310], 24, 3),
+      ...earLeaf('base', 'accent', [72, -294], [52, -320], 26, -3),
+      el('base', 90, -282, 30, 20, 16),
+      ...muzzle('base', 112, -268, 19, 15, { rot: 26 }),
+      sub(el('accent', 124, -276, 9, 8), 0.4),
+      sub(tuft('base', [72, -296], [78, -316], 3, 24), 0.45),
+      ...earLeaf('base', 'accent', [86, -296], [82, -324], 27, 3),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [88, -272],
-      [102, -270],
+      [90, -286],
+      [104, -284],
     ],
-    size: 24,
+    size: 25,
     lid: 0.2,
   },
-  head: [88, -268],
-  mouth: [118, -248],
-  center: [-36, -150],
-  k: 0.77,
-  dx: 8,
+  head: [90, -282],
+  mouth: [120, -262],
+  center: [-36, -140],
+  k: 0.73,
+  dx: 12,
   motion: motion('sway', 'strike', 0.22, 0.02),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'three flat-based cumulus wool tufts riding the back, under a near-vertical neck with a small soft-eared head',
+  hook: 'three billowy cumulus wool tufts riding the back with a trailing mist wisp, under a tall shaggy-maned neck',
 });
 
 export default {
