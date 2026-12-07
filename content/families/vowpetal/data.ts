@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -143,27 +143,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'talon-dive',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
             moveId: 'mind-spike',
           },
           {
-            level: 158,
-            moveId: 'guard-breaker',
+            level: 127,
+            moveId: 'crag-crash',
           },
           {
-            level: 175,
+            level: 142,
             moveId: 'mindfield-weave',
           },
           {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'skyfall-strike',
+            moveId: 'clear-mind',
           },
           {
             level: 212,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'clear-mind',
+            moveId: 'gale-call',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'gale-call',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 430,
+            moveId: 'telekinetic-slam',
+          },
+          {
             level: 460,
-            moveId: 'mind-tempest',
+            moveId: 'sand-call',
           },
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'breeze-cut',
           'shoulder-bump',
           'dim-thoughts',
-          'snap-jab',
+          'thorn-flick',
           'swoop',
           'hold-fast',
           'thought-lance',
-          'glacier-glide',
+          'rubble-toss',
           'read-intent',
           'kinetic-shove',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
+          'boulder-roll',
           'calm-focus',
           'crushing-hug',
-          'talon-dive',
-          'frost-lance',
           'mind-spike',
-          'guard-breaker',
+          'crag-crash',
           'mindfield-weave',
-          'skyfall-strike',
-          'all-in-rush',
+          'talon-dive',
+          'canopy-beam',
           'clear-mind',
-          'mountain-breaker',
-          'telekinetic-slam',
+          'all-in-rush',
+          'gale-call',
+          'monolith-drop',
+          'skyfall-strike',
           'grand-clamour',
           'zenith-plunge',
-          'glacier-drop',
+          'forest-fury',
           'jetstream-burst',
-          'gale-call',
           'titan-press',
-          'mind-tempest',
+          'telekinetic-slam',
+          'sand-call',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -387,27 +387,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'talon-dive',
-          },
-          {
-            level: 127,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 142,
             moveId: 'mind-spike',
           },
           {
-            level: 158,
-            moveId: 'guard-breaker',
+            level: 127,
+            moveId: 'crag-crash',
           },
           {
-            level: 175,
+            level: 142,
             moveId: 'mindfield-weave',
           },
           {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'skyfall-strike',
+            moveId: 'clear-mind',
           },
           {
             level: 212,
@@ -415,15 +415,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'clear-mind',
+            moveId: 'gale-call',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -443,52 +443,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'gale-call',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 430,
+            moveId: 'telekinetic-slam',
+          },
+          {
             level: 460,
-            moveId: 'mind-tempest',
+            moveId: 'sand-call',
           },
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'pebble-shot',
           'breeze-cut',
           'shoulder-bump',
           'dim-thoughts',
-          'snap-jab',
+          'thorn-flick',
           'swoop',
           'hold-fast',
           'thought-lance',
-          'glacier-glide',
+          'rubble-toss',
           'read-intent',
           'kinetic-shove',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
+          'boulder-roll',
           'calm-focus',
           'crushing-hug',
-          'talon-dive',
-          'frost-lance',
           'mind-spike',
-          'guard-breaker',
+          'crag-crash',
           'mindfield-weave',
-          'skyfall-strike',
-          'all-in-rush',
+          'talon-dive',
+          'canopy-beam',
           'clear-mind',
-          'mountain-breaker',
-          'telekinetic-slam',
+          'all-in-rush',
+          'gale-call',
+          'monolith-drop',
+          'skyfall-strike',
           'grand-clamour',
           'zenith-plunge',
-          'glacier-drop',
+          'forest-fury',
           'jetstream-burst',
-          'gale-call',
           'titan-press',
-          'mind-tempest',
+          'telekinetic-slam',
+          'sand-call',
         ],
         teachable: [
           'bite',

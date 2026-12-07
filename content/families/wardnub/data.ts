@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'burnish',
           },
           {
             level: 18,
-            moveId: 'chime-pulse',
+            moveId: 'gear-grind',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -215,33 +215,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
+          'cinder-flick',
           'burnish',
-          'frost-nip',
-          'chime-pulse',
-          'quick-step',
-          'geode-glint',
           'gear-grind',
-          'glacier-glide',
+          'quick-step',
+          'chime-pulse',
+          'hot-paw',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
+          'flare-lash',
           'alloy-lash',
           'echo-burst',
           'crystal-ray',
-          'guard-breaker',
+          'blaze-rush',
           'crag-crash',
           'magnetic-lance',
-          'frost-armour',
+          'iron-stance',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'second-wind',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'kiln-crash',
           'sand-call',
           'titan-press',
           'landslip-barrage',
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'burnish',
           },
           {
             level: 18,
-            moveId: 'chime-pulse',
+            moveId: 'gear-grind',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -448,33 +448,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
+          'cinder-flick',
           'burnish',
-          'frost-nip',
-          'chime-pulse',
-          'quick-step',
-          'geode-glint',
           'gear-grind',
-          'glacier-glide',
+          'quick-step',
+          'chime-pulse',
+          'hot-paw',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
+          'flare-lash',
           'alloy-lash',
           'echo-burst',
           'crystal-ray',
-          'guard-breaker',
+          'blaze-rush',
           'crag-crash',
           'magnetic-lance',
-          'frost-armour',
+          'iron-stance',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'second-wind',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'kiln-crash',
           'sand-call',
           'titan-press',
           'landslip-barrage',
@@ -557,15 +557,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'burnish',
           },
           {
             level: 18,
-            moveId: 'chime-pulse',
+            moveId: 'gear-grind',
           },
           {
             level: 23,
@@ -573,15 +573,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'flare-lash',
           },
           {
             level: 88,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -681,33 +681,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
+          'cinder-flick',
           'burnish',
-          'frost-nip',
-          'chime-pulse',
-          'quick-step',
-          'geode-glint',
           'gear-grind',
-          'glacier-glide',
+          'quick-step',
+          'chime-pulse',
+          'hot-paw',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
-          'rising-knee',
+          'flare-lash',
           'alloy-lash',
           'echo-burst',
           'crystal-ray',
-          'guard-breaker',
+          'blaze-rush',
           'crag-crash',
           'magnetic-lance',
-          'frost-armour',
+          'iron-stance',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'second-wind',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'kiln-crash',
           'sand-call',
           'titan-press',
           'landslip-barrage',

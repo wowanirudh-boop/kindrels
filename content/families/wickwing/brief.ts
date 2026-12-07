@@ -16,9 +16,9 @@ export const brief: FamilyBrief = {
   habitats: ['First Wilds volcanic badlands', 'the hot updrafts over lava fields'],
   plan: 'drake',
   motion:
-    'both stages crouch level, breathe with wings raised and swoop to attack; Wickblaze breathes slower',
+    'both stages crouch level, breathe with wings raised and swoop to attack; Wickflare breathes slower',
   typeLogic:
-    "Fire: its plumes hold heat like embers and glow at the tips (Wickblaze's tips burn). Air: it glides on four wings, riding the volcanic updrafts.",
+    "Fire: its plumes hold heat like embers and glow at the tips (Wickflare's tips burn). Air: it glides on four wings, riding the volcanic updrafts.",
   palette: { base: '#E0523A', second: '#F6D9B0', accent: '#FFB534', extra: '#3B2A30' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -45,8 +45,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('wickblaze'),
-      name: 'Wickblaze',
+      formId: formId('wickflare'),
+      name: 'Wickflare',
       stage: 2,
       from: formId('wickwing'),
       cls: 'l',

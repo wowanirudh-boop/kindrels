@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'midnight-requiem',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -223,16 +223,16 @@ export const FAMILY = defineFamily(
           'ash-cloud',
           'clod-hurl',
           'quicksand-trap',
-          'gloom-pulse',
           'steady-breath',
+          'leaf-dart',
           'furrow-charge',
           'radiant-mend',
           'echo-burst',
           'bedrock-pulse',
-          'furnace-breath',
+          'canopy-beam',
           'dawn-ray',
           'silver-mist',
-          'umbral-wave',
+          'furnace-breath',
           'radiant-rush',
           'bracing-stance',
           'magma-surge',
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'jagged-ground',
           'grand-clamour',
           'core-eruption',
-          'midnight-requiem',
+          'forest-fury',
           'zenith-radiance',
           'daystar-smite',
           'pyre-burst',
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'leaf-dart',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'midnight-requiem',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -456,16 +456,16 @@ export const FAMILY = defineFamily(
           'ash-cloud',
           'clod-hurl',
           'quicksand-trap',
-          'gloom-pulse',
           'steady-breath',
+          'leaf-dart',
           'furrow-charge',
           'radiant-mend',
           'echo-burst',
           'bedrock-pulse',
-          'furnace-breath',
+          'canopy-beam',
           'dawn-ray',
           'silver-mist',
-          'umbral-wave',
+          'furnace-breath',
           'radiant-rush',
           'bracing-stance',
           'magma-surge',
@@ -473,7 +473,7 @@ export const FAMILY = defineFamily(
           'jagged-ground',
           'grand-clamour',
           'core-eruption',
-          'midnight-requiem',
+          'forest-fury',
           'zenith-radiance',
           'daystar-smite',
           'pyre-burst',
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wakefoal:
     'The dawn horse: a small striped three-toed forest horse that grows into a tall, swift steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
   wakemane:
-    'Grows tall and long-legged. Herds of Wakemane face east at first light; herders say the sun rises because they wait for it.',
+    'Grows tall and long-legged; the mane rises into a tall gold fan with a forelock, and the toes turn shining gold. Herds of Wakemane face east at first light; herders say the sun rises because they wait for it.',
 };

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -163,7 +163,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 212,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'static-nip',
           'stare-down',
           'venom-prick',
           'battle-cry',
           'bile-spit',
           'spark-arc',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'gall-strike',
           'miasma-wave',
           'steady-breath',
-          'inner-force',
+          'undertow',
           'numbing-pulse',
           'rolling-charge',
           'arc-lance',
           'blight-pulse',
-          'bedrock-pulse',
+          'deluge-beam',
           'corroding-claw',
           'echo-burst',
           'storm-call',
-          'jagged-ground',
+          'second-wind',
           'rot-crush',
           'charged-field',
           'mountain-breaker',
           'purge-draught',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'venom-deluge',
           'spirit-cannon',
           'acid-maw',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 1,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -407,7 +407,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 212,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -456,35 +456,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'static-nip',
           'stare-down',
           'venom-prick',
           'battle-cry',
           'bile-spit',
           'spark-arc',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'gall-strike',
           'miasma-wave',
           'steady-breath',
-          'inner-force',
+          'undertow',
           'numbing-pulse',
           'rolling-charge',
           'arc-lance',
           'blight-pulse',
-          'bedrock-pulse',
+          'deluge-beam',
           'corroding-claw',
           'echo-burst',
           'storm-call',
-          'jagged-ground',
+          'second-wind',
           'rot-crush',
           'charged-field',
           'mountain-breaker',
           'purge-draught',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'venom-deluge',
           'spirit-cannon',
           'acid-maw',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 1,
@@ -595,7 +595,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -615,7 +615,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 77,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 212,
@@ -679,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -700,35 +700,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'static-nip',
           'stare-down',
           'venom-prick',
           'battle-cry',
           'bile-spit',
           'spark-arc',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'gall-strike',
           'miasma-wave',
           'steady-breath',
-          'inner-force',
+          'undertow',
           'numbing-pulse',
           'rolling-charge',
           'arc-lance',
           'blight-pulse',
-          'bedrock-pulse',
+          'deluge-beam',
           'corroding-claw',
           'echo-burst',
           'storm-call',
-          'jagged-ground',
+          'second-wind',
           'rot-crush',
           'charged-field',
           'mountain-breaker',
           'purge-draught',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'abyss-geyser',
           'venom-deluge',
           'spirit-cannon',
           'acid-maw',

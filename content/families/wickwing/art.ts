@@ -242,7 +242,7 @@ function drake(o: Drake) {
           `M${r1(hx - hr * 0.2)} ${r1(hy - hr * 0.58)}Q${r1(hx + hr * 0.5)} ${r1(hy - hr * 0.72)} ${r1(sx + hr * 0.4)} ${r1(hy - hr * 0.2)}`,
           0.7,
         ),
-        // Swept head plumes; on Wickblaze a flame crest.
+        // Swept head plumes; on Wickflare a flame crest.
         ...(fl
           ? [
               sub(lf('base', hx - hr * 0.2, hy - hr * 0.5, hx - hr * 2.4, hy - hr * 1.8, 18, -8), 0.45),
@@ -306,8 +306,8 @@ const wickwing = drake({
   hook: 'four ember wings, on its arms and its legs, each feather tipped with a yellow glow',
 });
 
-const wickblaze = drake({
-  id: 'wickblaze',
+const wickflare = drake({
+  id: 'wickflare',
   cls: 'l',
   body: [-10, -96, 58, 34],
   head: [76, -160, 22],
@@ -329,5 +329,5 @@ const wickblaze = drake({
 
 export default {
   provenance: provenance('content/families/wickwing/brief.ts', 'p15', 1),
-  arts: [wickwing, wickblaze],
+  arts: [wickwing, wickflare],
 } satisfies FormArtModule;

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'wickwing',
       root: 'wickwing',
-      forms: ['wickwing', 'wickblaze'],
+      forms: ['wickwing', 'wickflare'],
       homeRegion: 'first-wilds',
       branching: false,
     },
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -103,15 +103,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'whistling-wind',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'searing-brand',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'kindle',
-          'snap-jab',
+          'glimmer',
           'hot-paw',
-          'hold-fast',
-          'whistling-wind',
-          'glacier-glide',
+          'quick-step',
+          'ash-cloud',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'flare-lash',
+          'gleam-lance',
+          'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'guard-breaker',
+          'silver-mist',
           'blaze-rush',
-          'vortex-lance',
-          'iron-stance',
+          'talon-dive',
+          'dawn-ray',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'crystal-ward',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'glacier-drop',
+          'daystar-smite',
           'jetstream-burst',
           'sun-call',
-          'vanguard-smash',
+          'grim-reckoning',
           'zenith-plunge',
         ],
         teachable: [
@@ -259,7 +259,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'wickblaze',
+            to: 'wickflare',
             ep: 160,
             conditions: [],
           },
@@ -267,12 +267,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'wickblaze',
+        id: 'wickflare',
         index: 418,
         familyId: 'wickwing',
         stage: 2,
         final: true,
-        name: 'Wickblaze',
+        name: 'Wickflare',
         types: ['fire', 'air'],
         base: {
           hp: 57,
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -346,15 +346,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'whistling-wind',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'searing-brand',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -398,11 +398,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'kindle',
-          'snap-jab',
+          'glimmer',
           'hot-paw',
-          'hold-fast',
-          'whistling-wind',
-          'glacier-glide',
+          'quick-step',
+          'ash-cloud',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'frost-armour',
-          'flare-lash',
+          'gleam-lance',
+          'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'guard-breaker',
+          'silver-mist',
           'blaze-rush',
-          'vortex-lance',
-          'iron-stance',
+          'talon-dive',
+          'dawn-ray',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'crystal-ward',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'glacier-drop',
+          'daystar-smite',
           'jetstream-burst',
           'sun-call',
-          'vanguard-smash',
+          'grim-reckoning',
           'zenith-plunge',
         ],
         teachable: [
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'wickblaze',
+        formId: 'wickflare',
         habitats: ['First Wilds volcanic badlands', 'the hot updrafts over lava fields'],
         climates: ['arid', 'hot', 'plains'],
         underground: false,
@@ -525,6 +525,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wickwing:
     'A four-winged feathered glider dinosaur of the volcanic badlands: flight feathers on its arms and its legs and a long feathered tail, every ember plume glowing at the tip; it grows into a larger glider whose feather tips burn as flames.',
-  wickblaze:
+  wickflare:
     'The glow at its feather tips turns to real flame, and a swept flame crest rises on its head. Over the lava fields at dusk, rings of glowing dots circle upward: a flock of Wickwings riding the heat.',
 };
