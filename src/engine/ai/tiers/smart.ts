@@ -3,11 +3,21 @@
  * switches, Rest; items when low) against the single most likely foe action. The payoff
  * covers the KO race (Speed and priority order, faint chances), safe setup (setup is worth
  * less when the user is low), statuses, switching to resist and stamina budgeting. Calls are
- * rule-based on top: Withdraw carries a switch, then Recover, Rally and Focus.
+ * rule-based on top: Withdraw carries a switch, then Recover, Rally and Focus. Withdraw, Rally
+ * and Focus are skipped once they would exceed `PAYOFF.CALL_RATE_TARGET` of the turns (T25).
  */
 import type { BattleAction, SlotIndex, TurnCommand, TurnRequest } from '../../../contracts/battle';
 import { WITHDRAW_KIND } from '../../battle/features';
-import { bestIncomingMove, type Call, type Ctx, findCall, ownOptions, payoff, predictFoe } from '../search';
+import {
+  bestIncomingMove,
+  type Call,
+  type Ctx,
+  findCall,
+  ownOptions,
+  PAYOFF,
+  payoff,
+  predictFoe,
+} from '../search';
 import { allowed, perSlot } from './common';
 
 /** Smart heals with an item at or below this HP per cent. */
@@ -60,10 +70,15 @@ interface RuleCall {
 /** The Call rules of tier 2 (one Call per turn, the first rule that fires). */
 export function ruleCall(ctx: Ctx, actions: readonly BattleAction[]): RuleCall | null {
   const p = ctx.profile;
+  // A habit Call is dropped once it would be made on more than the target share of turns.
+  const habit = (kind: string) => {
+    const c = findCall(ctx, kind);
+    return c && ctx.memory.callRateIfUsed(c.id, ctx.view.field.turn) <= PAYOFF.CALL_RATE_TARGET ? c : null;
+  };
   const own = (slot: SlotIndex) => ({ side: ctx.me, slot });
   // Withdraw turns a plain switch into a switch plus an attack.
   const sw = actions.find((a) => a.kind === 'switch');
-  const withdraw = findCall(ctx, WITHDRAW_KIND);
+  const withdraw = habit(WITHDRAW_KIND);
   const slots = actions.flatMap((a) => ('slot' in a ? [a.slot] : []));
   const repeated = new Set(slots).size !== slots.length;
   if (sw && sw.kind === 'switch' && withdraw && !repeated) {
@@ -86,10 +101,10 @@ export function ruleCall(ctx: Ctx, actions: readonly BattleAction[]): RuleCall |
     if (recover && me.status !== null && me.status !== undefined)
       return { call: { callId: recover.id, target: own(a.slot) } };
     if (p.callUse < 0.7) continue;
-    const rally = findCall(ctx, 'restoreStamina');
+    const rally = habit('restoreStamina');
     if (rally && a.kind !== 'rest' && me.kindrel.stamina < SMART_RALLY_BELOW)
       return { call: { callId: rally.id, target: own(a.slot) } };
-    const focus = findCall(ctx, 'skipAccuracy');
+    const focus = habit('skipAccuracy');
     if (focus && a.kind === 'move' && ctx.view.own.cp >= focus.cost + 1) {
       const m = ctx.data.moves.get(a.moveId);
       if (m && m.category !== 'status' && m.accuracy !== null && m.accuracy <= SMART_FOCUS_AT_OR_BELOW)

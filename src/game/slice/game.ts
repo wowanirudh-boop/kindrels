@@ -71,6 +71,10 @@ import {
 import { buildNpcTeam } from '../../engine/trainers';
 import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
+import { hallDef, hallParty } from '../campaign/halls';
+import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
+import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
+import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
@@ -121,6 +125,10 @@ export const SLICE_SLICES = [
   storageSlice,
   ENDGAME_SLICE,
   STORY_SLICE,
+  // Track I6: the regional championships' machine state (T19; additive, old saves load empty).
+  CHAMPIONSHIP_SLICE,
+  // Track I7's rivals (T19's slice; additive, old saves load with no rivals).
+  RIVALS_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
@@ -180,7 +188,7 @@ export class SliceGame {
     readonly system: SaveSystem,
     o: SliceGameOptions = {},
   ) {
-    this.db = o.db ?? sliceDb(SLICE_TRAINERS);
+    this.db = o.db ?? sliceDb([...SLICE_TRAINERS, ...allRegionTrainers()]);
     this.data = battleDataFrom(this.db);
     this.now = o.now ?? (() => 0);
     this.world = system.handle(save, WORLD_SLICE);
@@ -296,13 +304,15 @@ export class SliceGame {
     this.flags.set(f as FlagState);
   }
 
-  private nextBattleSeed(): number {
+  /** The next battle's seed (the battle counter advances; public for I7's endgame battles). */
+  nextBattleSeed(): number {
     const n = Number(this.flags.get()[BATTLE_COUNTER as never] ?? 0) + 1;
     this.setFlag(BATTLE_COUNTER, n);
     return combine32(this.save.seed, n) >>> 0;
   }
 
-  private mintUid(label: string): KindrelUid {
+  /** A fresh Kindrel uid, fixed by the save seed and `label` (public for I7's endgame). */
+  mintUid(label: string): KindrelUid {
     const taken = new Set<string>([...this.party(), ...this.stored()].map((k) => k.uid));
     return mintKindrelUid(createRng(combine32(this.save.seed, fnv1a32(label))).fork('uid'), taken);
   }
@@ -345,8 +355,27 @@ export class SliceGame {
     return out;
   }
 
-  private roster(): BattleKindrel[] {
-    return this.party().map((k) => toBattleKindrel(k, this.db));
+  private roster(request?: BattleRequest): BattleKindrel[] {
+    return this.battleParty(request).map((k) => toBattleKindrel(k, this.db));
+  }
+
+  /**
+   * The Kindrels that battle: the party, or for a hall battle the hall party (track I6: only
+   * Kindrels caught in the hall's region, `../campaign/halls`).
+   */
+  battleParty(request?: BattleRequest): Kindrel[] {
+    const id = request?.trainerIds?.[0];
+    const hall = request?.kind === 'hall' && id ? hallOfTrainer(id) : undefined;
+    const def = hall ? hallDef(hall.id) : undefined;
+    return def ? hallParty(def, this.party()) : this.party();
+  }
+
+  /**
+   * Adds a trainer the content does not hold (a championship's generated entrants, built from
+   * the saved entrant specs; track I6). Replaces one with the same id.
+   */
+  registerTrainer(def: TrainerDef): void {
+    (this.db.trainers as Map<TrainerId, TrainerDef>).set(def.id, def);
   }
 
   trainer(id: TrainerId | string): TrainerDef {
@@ -384,13 +413,18 @@ export class SliceGame {
 
   /** Sets up the battle a world request asks for. */
   prepare(request: BattleRequest): PreparedBattle {
-    if (this.party().every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');
+    if (this.battleParty(request).every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');
     let foe: () => BattleAgent = () =>
       createAiAgent('wild', { tier: 0, data: this.data, forms: this.db.forms });
     let trainerName = '';
     const setup = buildBattleSetup(request, {
       seed: this.nextBattleSeed(),
-      player: { trainerId: PLAYER_ID, roster: this.roster(), callIds: [...PLAYER_CALLS], items: this.bag() },
+      player: {
+        trainerId: PLAYER_ID,
+        roster: this.roster(request),
+        callIds: [...PLAYER_CALLS],
+        items: this.bag(),
+      },
       trainerSide: (id) => {
         const t = this.trainerSide(id);
         foe = t.agent;

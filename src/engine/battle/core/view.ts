@@ -66,6 +66,8 @@ export interface ViewExtras {
   comboLocked?: (ks: KindrelState) => ComboId | undefined;
   /** The action a Kindrel is charging, if any (own side only). */
   charging?: (ks: KindrelState) => BattleAction | undefined;
+  /** True when the side has used up the battle's combo cap: its own view lists no combos. */
+  combosCapped?: boolean;
   trainerClass?: BattleClass;
   secondaryClass?: BattleClass;
 }
@@ -112,7 +114,7 @@ function ownView(
   opposingTypes: readonly TypeId[],
   data: BattleData,
   registry: EffectRegistry,
-  extras: Pick<ViewExtras, 'comboLocked' | 'charging'> = {},
+  extras: Pick<ViewExtras, 'comboLocked' | 'charging' | 'combosCapped'> = {},
 ): OwnKindrelView {
   const moveCosts: { moveId: MoveId; cost: number }[] = [];
   for (const em of ks.k.moves) {
@@ -120,14 +122,15 @@ function ownView(
     if (def) moveCosts.push({ moveId: em.moveId, cost: staminaCostOf(registry, ks, def, em) });
   }
   const comboCosts: { comboId: ComboId; cost: number }[] = [];
-  for (const c of ks.k.combos) {
+  const combos = extras.combosCapped ? [] : ks.k.combos;
+  for (const c of combos) {
     const cost = comboCost(registry, ks, c, data);
     if (cost !== null) comboCosts.push({ comboId: c.comboId, cost });
   }
   const charging = extras.charging?.(ks);
   return {
     ...publicView(ks, opposingTypes, undefined, extras.comboLocked),
-    kindrel: clonePlain(ks.k),
+    kindrel: extras.combosCapped ? { ...clonePlain(ks.k), combos: [] } : clonePlain(ks.k),
     rosterIndex: ks.rosterIndex,
     moveCosts,
     comboCosts,
@@ -162,7 +165,11 @@ export function buildSideView(
 ): SideView {
   const registry = setup.registry ?? DEFAULT_EFFECTS;
   const rec = setup.comboLocked;
-  const ownExtras = { comboLocked: setup.comboLocked, charging: setup.charging };
+  const ownExtras = {
+    comboLocked: setup.comboLocked,
+    charging: setup.charging,
+    combosCapped: setup.combosCapped,
+  };
   const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? { moves: false, talents: false };
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];

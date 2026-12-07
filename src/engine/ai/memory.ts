@@ -16,6 +16,9 @@ export interface AgentItems {
   policy: ItemPolicy;
 }
 
+/** Turns a Call rate is measured over at least (`AgentMemory.callRateIfUsed`). */
+export const CALL_RATE_MIN_TURNS = 5;
+
 export class AgentMemory {
   readonly combos = new ComboMemory();
   private readonly bag: Partial<Record<ItemId, number>>;
@@ -25,6 +28,8 @@ export class AgentMemory {
   readonly foeCalls = new Set<CallId>();
   /** Items the foe has been seen to use (public). */
   readonly foeItems: ItemId[] = [];
+  /** Command Calls this side has made, by id (its own record; reactions not counted). */
+  readonly ownCalls = new Map<CallId, number>();
 
   constructor(readonly items?: AgentItems) {
     this.bag = { ...(items?.bag ?? {}) };
@@ -35,10 +40,23 @@ export class AgentMemory {
     for (const e of events) {
       if (e.kind === 'call' && this.side !== null && e.side !== this.side)
         this.foeCalls.add(e.callId as CallId);
+      if (e.kind === 'call' && this.side !== null && e.side === this.side && e.reaction !== true) {
+        const id = e.callId as CallId;
+        this.ownCalls.set(id, (this.ownCalls.get(id) ?? 0) + 1);
+      }
       if (e.kind === 'item' && this.side !== null && e.side !== this.side)
         this.foeItems.push(e.itemId as ItemId);
       if (e.kind === 'item' && e.side === this.side) this.spend(e.itemId as ItemId);
     }
+  }
+
+  /**
+   * The share of turns in which this side would have made Call `id` if it makes it once more
+   * now (turn `turn`, 1-based); the first `CALL_RATE_MIN_TURNS` turns count as played so an
+   * early Call is not judged on one turn.
+   */
+  callRateIfUsed(id: CallId, turn: number): number {
+    return ((this.ownCalls.get(id) ?? 0) + 1) / Math.max(CALL_RATE_MIN_TURNS, turn);
   }
 
   /** Counts one use of an item. */
