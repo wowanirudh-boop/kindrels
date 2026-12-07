@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('nutgrub'),
-  version: 2,
+  version: 3,
   concept:
     'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
   inspiration: [

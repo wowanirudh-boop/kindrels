@@ -88,6 +88,44 @@ What these numbers mean:
 
 ### 3.2 Style guide
 
+**Style v2 (track T1v).** The owner judged pilot A "cartoonish" next to the MVP and the roster too repetitive. v2 adopts the MVP's *finish* (rendering techniques only, never its species designs) and grows the body plans from 14 to 32. Everything in the v1 text below that v2 does not replace still applies: the shape language and type-cue table, the canvas and minimum sizes, the size classes and proportions, the view, and the evolution rules.
+
+**Rendering (v2):**
+- **Volume shading, derived, never authored.** Each fill is drawn flat in its slot colour, then the same geometry again with an overlay gradient (white at low alpha in the upper back → clear → ink `#0B1020` at low alpha in the lower front). This equals the MVP's light/base/dark stops mixed from one colour. Pieces on far-side bones (`legFF`, `legBF`, `armF`, `wingF`, `earF`) get a darker overlay (+20%).
+- **Surfaces** (`surface` on the form or a piece): `matte`, `fur`, `glossy`, `chitin`, `stone`, `gel`, `metal`. Each sets the overlay strength and its highlight: a soft spot (matte, fur), a streak (glossy, chitin), a top-lit linear ramp (stone), a bright spot (gel) or a band (metal).
+- **Belly** (`belly: { fill, depth }`): a shallow-arched underside patch in a slot colour, clipped to the piece and shaded with it.
+- **Markings as data** (`marking: { kind, fill, n, size, angle, seed, area }`): `stripes` (taper down from the back), `bands` (cross the piece), `spots`, `dapples` and `rings` (sunflower layout, deterministic). Clipped to the piece, shaded with it. One mark family per piece: a piece with a generated marking has no authored patches.
+- **The house eye** in 14 styles: `round`, `oval`, `keen`, `sleepy`, `bead`, `visor`, `mono`, `wide`, `stern`, `gentle`, `slit`, `bar`, `compound`, `glow`. A glossy ball, the iris in the lower half with a lighter glow, a lid band where the style has one (keen, stern, sleepy upper lids; gentle lower lid), a large catchlight (never under 0.75 px radius) and a small second one. Brows exist only as lids or anatomy, never as floating lines.
+- **Outline:** still fixed screen px by the outline-under technique (2 / 2.5 / 3 px for icon / card / rig). Interior lines carry a weight `w` and render at max(1.5 px, 0.6 × outline × w).
+- **Ground shadow:** a soft ellipse under the form on card renders (not in the rig, where it would become an extra layer; the battle scene draws its own).
+- **Icon level of detail (48–64 px):** markings, the iris glow, the eye ring and the second catchlight drop out below 7 px eye height; interior lines shorter than 6 px drop out. Nothing at 48 px is drawn thinner than 1.5 px (tested).
+- **Palette identity:** see the batch checks in §3.7 v2.
+
+**Caps v2 (lint v2).** v1 banned gradients and opacity; v2 measures the rendered card and caps it between pilot A and the MVP (§3.1):
+
+| Per form | Pilot A median | MVP median | v2 cap | Why |
+|---|---|---|---|---|
+| Rendered shapes (card; volume overlays not counted) | 32 | 99 | 72 | room for bellies, markings and highlights; well under the MVP's busyness |
+| Distinct colours (card) | 12 | 35 | 22 | derived shade stops add colours; authored slots stay at 4 |
+| Gradients (card) | 0 | 11 | 12 | one overlay per surface plus the eye and shadow |
+| Opacity layers (card) | 0 | 34 | 8 | highlights only; no glows or blush |
+| Hairlines at 48 px | 0 | 8 | 0 | the MVP's main icon weakness |
+| Authored primitives (eyes no longer counted) | 24 cap | — | 34 | v2 draws the eye itself; claws and toes need prims |
+| Marks (authored patches) | 4 cap | — | 6 | belly and face patches |
+| Marked pieces | — | — | 4 | keeps markings to the main masses |
+| Interior lines | 4 cap | — | 6 | scale seams, wing struts, folds; short ones drop at icon size |
+| Bones | 10 | — | 10 | unchanged |
+| Features | 3 | — | 3 | unchanged: one `role: 'hook'` plus at most two `role: 'feature'` pieces |
+
+Kept from v1: the size system, silhouette fill 35–75% at 48 px (25% floor for the open `wader`, `arachnid` and `mantid` plans), the hook visible in solid black (now measured: the `role: 'hook'` pieces must add ≥ 2% of the 64 px silhouette), stage IoU ≤ 0.85, the three-feature rule and anatomy agreement. Long, low plans (`serpent`, `swimmer`, `saurian`, `myriapod`, `ray`, `pinniped`) may be 2.2× wider than tall.
+
+**Banned accessories (lint v2).** Piece ids naming worn items (bracer, belt, glove, collar, scarf, hat, ribbon, strap, harness and similar), type stickers or badges, and blush or whiskers on heads that are not fur. A lone small mark on a head piece (< 6% of the piece box) is flagged as a sticker.
+
+**Body plans (32).** The 14 v1 plans plus `saurian`, `hopper`, `ungulate`, `heavy`, `longneck`, `theropod`, `climber`, `wader`, `chiropter`, `pinniped`, `ray`, `crustacean`, `arachnid`, `myriapod`, `mantid`, `moth`, `fungus`, `animate`. Each has a grey yardstick in `content/art/plans/<id>.ts` that passes lint v2. No plan may hold more than 8% of the 360 family slots (28 families); see §3.7 v2.
+
+#### Superseded (v1)
+
+
 **Rendering:**
 - Flat fills.
 - One automatic cel shade: the renderer clips the lower 30% of the body and head pieces and fills it with the base colour darkened by 18 L*. Nothing is authored for it.
@@ -293,6 +331,17 @@ A solver assigns regions so that each region gets exactly 140 shared entries. Ev
 - **IDs:** a `FormId` is a stable slug fixed at brief approval. Display names may change, IDs never do (the MVP kept `pyrowyrm` after a rename).
 
 ### 3.7 Review gates (per batch of about 10 families and 25 forms)
+
+**Gates v2 (track T1v).** Gates 0–4 below are unchanged except as follows.
+
+- **Gate 1:** the hook check is automatic (`role: 'hook'` pieces add ≥ 2% of the 64 px silhouette), and the bounding-box floor is 25% for the open plans.
+- **Gate 3:** add the 48 px level-of-detail rule (no stroke or detail under 1.5 px) and the render caps of §3.2 v2.
+- **Gate 5 (batch checks, new, automatic, `src/engine/art-render/batch.ts`):**
+  - **Palette spread.** Each family's identity colour is its stage-1 `base`. Brown/tan (CIELAB L* 30–80, chroma 8–50, hue 40–100°) may be at most 17% of a batch; at most 25% of families (never fewer than 3) in one 30° hue sector; at least min(7, n/2 + 1) sectors used. Pilot A v1 fails all three; v2 passes.
+  - **Plan share.** No plan above 8% of the 360 family slots (`PLAN_FAMILY_CAP` = 28): an error. Once the dex has 50 families, a plan above 8% of the current families warns.
+  - **Same-plan look-alikes.** Stage-1 forms of different families on one plan warn above silhouette IoU 0.80 (pilot A v2: forms against their own plan's yardstick 0.31–0.72; distinct cross-plan pairs up to 0.75; the closest yardstick pair 0.80).
+
+#### Superseded (v1)
 
 0. **Brief review.** Concept look-alike check, catalog and type slots, and name checks. Done before any drawing.
 1. **Silhouette test.**

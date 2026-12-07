@@ -1,8 +1,11 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, ln, mk, motion, pc, po, provenance, rr } from '../../art/plans/kit';
+import { ca, el, form, ln, motion, po, provenance, px } from '../../art/plans/kit';
 
 const family = 'zapsand';
-const palette = { base: '#CFA866', second: '#F4E7C6', accent: '#4FD8F0', extra: '#FFD84A' };
+/** Rose sandstone, pale rose sand, cyan fulgurite glass, yellow spark. */
+const palette = { base: '#B8655E', second: '#F2D2C4', accent: '#4FD8F0', extra: '#FFD84A' };
+const stone = { surface: 'stone' } as const;
+const strata = { ...stone, marking: { kind: 'bands', fill: 'second', n: 2, size: 0.07, angle: 82 } } as const;
 
 /** A zigzag glass tube: a polyline with sharp (mitred) joins, half-width tapering from w0 to w1. */
 function bolt(pts: [number, number][], w0: number, w1: number, fill: 'accent' | 'extra' = 'accent') {
@@ -30,13 +33,15 @@ const zapsand = form({
   id: 'zapsand',
   family,
   plan: 'mineral',
+  surface: 'stone',
   cls: 's',
   palette,
   pieces: [
-    pc(
+    px(
       'glass',
       'crest',
       1,
+      { surface: 'gel', role: 'hook' },
       bolt(
         [
           [-4, -96],
@@ -57,21 +62,27 @@ const zapsand = form({
         12,
       ),
     ),
-    pc('legsF', 'legFF', 1, ca('base', -64, -40, -70, -14, 16, 13), ca('base', 26, -40, 30, -14, 16, 13)),
-    pc(
+    px(
+      'legsF',
+      'legFF',
+      1,
+      stone,
+      ca('base', -64, -40, -70, -14, 16, 13),
+      ca('base', 26, -40, 30, -14, 16, 13),
+    ),
+    px(
       'body',
       'body',
       2,
+      strata,
       po('base', -96, -30, -102, -84, -62, -128, 8, -138, 74, -118, 100, -70, 96, -30),
-      mk(rr('second', 0, -44, 230, 18, 4, -4)),
       ln('M42 -60Q54 -53 66 -61'),
-      ln('M14 -110L42 -103'),
-      ln('M56 -104L84 -112'),
     ),
-    pc(
+    px(
       'legs',
       'legFN',
       3,
+      stone,
       ca('base', -40, -44, -44, -16, 18, 15),
       ca('base', 52, -44, 56, -16, 18, 15),
       el('second', -44, -11, 22, 9),
@@ -79,7 +90,7 @@ const zapsand = form({
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'stern',
     at: [
       [28, -86],
       [66, -88],
@@ -99,13 +110,15 @@ const glasstorm = form({
   id: 'glasstorm',
   family,
   plan: 'mineral',
+  surface: 'stone',
   cls: 'l',
   palette,
   pieces: [
-    pc(
+    px(
       'glass',
       'crest',
       1,
+      { surface: 'gel', role: 'hook' },
       bolt(
         [
           [0, -120],
@@ -137,10 +150,11 @@ const glasstorm = form({
         16,
       ),
     ),
-    pc(
+    px(
       'sparks',
       'crest',
       2,
+      { surface: 'gel', role: 'feature' },
       bolt(
         [
           [108, -244],
@@ -153,21 +167,27 @@ const glasstorm = form({
         'extra',
       ),
     ),
-    pc('legsF', 'legFF', 2, ca('base', -4, -52, -6, -16, 20, 16), ca('base', 30, -120, 76, -100, 16, 13)),
-    pc(
+    px(
+      'legsF',
+      'legFF',
+      2,
+      stone,
+      ca('base', -4, -52, -6, -16, 20, 16),
+      ca('base', 30, -120, 76, -100, 16, 13),
+    ),
+    px(
       'body',
       'body',
       3,
+      strata,
       po('base', -62, -44, -70, -140, -34, -176, 22, -184, 62, -160, 70, -100, 62, -44),
-      mk(rr('second', 0, -60, 150, 18, 4, -4)),
       ln('M14 -96Q28 -88 42 -97'),
-      ln('M-14 -146L14 -138'),
-      ln('M28 -140L54 -148'),
     ),
-    pc(
+    px(
       'legs',
       'legFN',
       4,
+      stone,
       ca('base', -30, -56, -34, -20, 22, 18),
       el('second', -32, -11, 26, 10),
       el('second', 2, -11, 24, 9),
@@ -175,7 +195,7 @@ const glasstorm = form({
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'stern',
     at: [
       [0, -122],
       [38, -124],
