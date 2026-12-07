@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pa, po, provenance, px, rr, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'rheokit';
 /** Olive-verdigris hide, pale khaki belly, porcelain-white knob and cyan-white sparks, copper tips. */
@@ -141,7 +141,7 @@ function paddle(a: XY, b: XY, len: number, w: number) {
   ];
 }
 
-const kitHead = ghHead([62, -162], 1, -26, 54, 0, 7, { bulb: 'accent', collar: 'extra' });
+const kitHead = ghHead([58, -76], 1.05, -40, 46, 0, 7, { bulb: 'accent', collar: 'extra' });
 const rheokit = form({
   id: 'rheokit',
   family,
@@ -151,22 +151,12 @@ const rheokit = form({
   surface: 'glossy',
   pieces: [
     px(
-      'post',
-      'root',
-      0,
-      { surface: 'matte' },
-      rr('second', -6, -56, 76, 112, 8),
-      sub(rr('extra', -6, -82, 80, 14, 4), 0.45),
-      lw('M-30 -60L-30 -8', 0.7),
-      lw('M10 -50L10 -6', 0.7),
-    ),
-    px(
       'legsF',
       'legFF',
       1,
       hide,
-      ...leg([32, -130], [48, -126], [44, -112], 9, [0, 30]),
-      ...leg([-34, -128], [-48, -122], [-40, -112], 9, [170, 140]),
+      ...leg([22, -44], [40, -34], [44, -7], 9, [0, -20]),
+      ...leg([-36, -42], [-56, -32], [-64, -7], 9, [180, 200]),
     ),
     px(
       'tail',
@@ -176,17 +166,17 @@ const rheokit = form({
       pa(
         'base',
         tube([
-          [-34, -122, 15],
-          [-58, -110, 12],
-          [-66, -82, 10],
-          [-62, -50, 9],
-          [-66, -34, 8],
+          [-38, -40, 16],
+          [-68, -32, 13],
+          [-94, -40, 10],
+          [-106, -60, 9],
+          [-102, -80, 8],
         ]),
       ),
-      ...paddle([-62, -50], [-66, -34], 30, 20),
+      ...paddle([-106, -68], [-102, -80], 30, 20),
       ...fins([
-        [-64, -96, 190, 16],
-        [-66, -66, 180, 15],
+        [-74, -44, -100, 15],
+        [-100, -58, -160, 14],
       ]),
     ),
     px(
@@ -197,17 +187,18 @@ const rheokit = form({
       pa(
         'base',
         tube([
-          [-40, -122, 16],
-          [-10, -130, 22],
-          [24, -132, 21],
-          [48, -144, 15],
+          [-42, -38, 17],
+          [-12, -42, 23],
+          [22, -46, 21],
+          [44, -58, 15],
+          [54, -68, 13],
         ]),
       ),
       ...scutes(
         [
-          [-24, -142, -100, 16],
-          [0, -150, -95, 18],
-          [24, -150, -90, 16],
+          [-22, -60, -100, 14],
+          [4, -64, -92, 15],
+          [28, -64, -75, 13],
         ],
         'extra',
       ),
@@ -217,24 +208,24 @@ const rheokit = form({
       'legFN',
       4,
       hide,
-      ...leg([36, -126], [56, -118], [52, -112], 10, [10, 40]),
-      ...leg([-28, -124], [-42, -116], [-30, -112], 10, [20, 50]),
+      ...leg([30, -38], [50, -26], [56, -7], 10, [0, -20]),
+      ...leg([-30, -36], [-50, -24], [-44, -7], 10, [0, -20]),
     ),
     px('jaw', 'jaw', 5, hide, ...kitHead.jaw),
     px('head', 'head', 6, { ...hide, role: 'hook' }, ...kitHead.head),
   ],
   eyes: { style: 'round', at: kitHead.eyes, size: 22, iris: 'extra' },
-  head: [62, -162],
+  head: [58, -76],
   mouth: kitHead.mouth,
-  center: [0, -130],
-  k: 1.05,
-  dx: -22,
+  center: [-6, -44],
+  k: 1,
+  dx: 0,
   motion: motion('breathe', 'lunge', 0.45, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a hatchling basking on a mooring post, head raised on a needle snout with a porcelain nub',
+  hook: 'a hatchling basking belly-down, head raised on a short needle snout with a porcelain nub',
 });
 
-const wyrmHead = ghHead([62, -84], 1, 6, 64, 0, 11, { bulb: 'accent', collar: 'extra' });
+const wyrmHead = ghHead([62, -66], 1, 0, 64, 0, 11, { bulb: 'accent', collar: 'extra' });
 const rheowyrm = form({
   id: 'rheowyrm',
   family,
@@ -243,7 +234,14 @@ const rheowyrm = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('legsF', 'legFF', 1, hide, ...leg([20, -96], [4, -76], [-16, -72], 9, [190, 160])),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      hide,
+      ...leg([24, -56], [46, -46], [52, -8], 11, [0, -20]),
+      ...leg([-48, -54], [-72, -42], [-80, -8], 11, [180, 200]),
+    ),
     px(
       'tail',
       'tail1',
@@ -252,20 +250,18 @@ const rheowyrm = form({
       pa(
         'base',
         tube([
-          [-40, -108, 22],
-          [-66, -140, 18],
-          [-96, -150, 15],
-          [-114, -124, 12],
-          [-110, -94, 10],
-          [-118, -70, 9],
+          [-58, -50, 22],
+          [-92, -56, 17],
+          [-116, -74, 13],
+          [-128, -98, 10],
+          [-126, -118, 9],
         ]),
       ),
-      ...paddle([-112, -84], [-118, -70], 36, 24),
+      ...paddle([-128, -106], [-126, -120], 38, 26),
       ...fins([
-        [-72, -160, -110, 18],
-        [-100, -168, -70, 17],
-        [-128, -122, -170, 16],
-        [-124, -94, -170, 15],
+        [-94, -74, -100, 18],
+        [-118, -90, -125, 17],
+        [-138, -104, -165, 16],
       ]),
     ),
     px(
@@ -276,17 +272,19 @@ const rheowyrm = form({
       pa(
         'base',
         tube([
-          [-48, -112, 19],
-          [-16, -96, 25],
-          [20, -88, 23],
-          [50, -84, 17],
+          [-62, -48, 22],
+          [-26, -54, 29],
+          [12, -56, 28],
+          [44, -60, 20],
+          [58, -64, 15],
         ]),
       ),
       ...scutes(
         [
-          [-28, -122, -110, 16],
-          [4, -114, -95, 18],
-          [36, -106, -85, 15],
+          [-40, -74, -100, 16],
+          [-12, -80, -95, 18],
+          [18, -80, -85, 17],
+          [42, -76, -78, 14],
         ],
         'extra',
       ),
@@ -296,21 +294,21 @@ const rheowyrm = form({
       'legFN',
       4,
       hide,
-      ...leg([24, -80], [8, -60], [-14, -54], 10, [180, 150]),
-      ...leg([-36, -98], [-58, -80], [-82, -82], 10, [190, 160]),
+      ...leg([30, -46], [56, -32], [64, -8], 12, [0, -20]),
+      ...leg([-40, -44], [-64, -30], [-58, -8], 12, [0, -20]),
     ),
     px('jaw', 'jaw', 5, hide, ...wyrmHead.jaw),
     px('head', 'head', 6, { ...hide, role: 'hook' }, ...wyrmHead.head),
   ],
   eyes: { style: 'slit', at: wyrmHead.eyes, size: 25, iris: 'extra' },
-  head: [62, -84],
+  head: [62, -66],
   mouth: wyrmHead.mouth,
-  center: [-20, -96],
+  center: [-20, -56],
   k: 0.76,
   dx: 0,
-  motion: motion('swim', 'lunge', 0.35, 0.03),
+  motion: motion('breathe', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'swimming in an S-curve, needle snout forward with a porcelain insulator knob on the tip',
+  hook: 'sprawled belly-down, the long needle snout held forward with a porcelain insulator knob on the tip',
 });
 
 const stormHead = ghHead([30, -176], 1.1, -78, 66, 36, 15, { bulb: 'accent', collar: 'extra' });

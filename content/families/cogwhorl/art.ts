@@ -182,14 +182,14 @@ const b1 = rotifer({
 const cogwhorl = form({
   id: 'cogwhorl',
   family,
-  k: 0.78,
+  k: 0.84,
   plan: 'plant',
   cls: 'xs',
   palette,
   pieces: b1.pieces,
-  eyes: eyesAt(b1.F, 52, [
-    [8, -130],
-    [48, -132],
+  eyes: eyesAt(b1.F, 50, [
+    [8, -146],
+    [48, -148],
   ]),
   head: b1.F.W(4, -124),
   mouth: b1.F.W(40, -94),

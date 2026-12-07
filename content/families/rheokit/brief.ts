@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
     'estuary channels in storm season',
   ],
   plan: 'saurian',
-  motion: 'breathe idle (Rheowyrm swims); lunge attack (Rheostorm strikes upward, Rheoblaze slams)',
+  motion: 'breathe idle; lunge attack (Rheostorm strikes upward, Rheoblaze slams)',
   typeLogic:
     'Dragon: a long sprawling crocodilian with a ridge of paired keel scutes and a paddle tail crested with short fins; no wings at all. Electric: the porcelain insulator knob with a copper collar on the snout tip, copper scute tips, cyan-white sparks crackling round the knob. The fire branch turns the hide to soot, the scute tips to ember glow and the knob red-hot.',
   palette: { base: '#4F6B58', second: '#D8CC9C', accent: '#E4F8FA', extra: '#C7773F' },
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dragon'],
       change:
-        'base: a small hatchling basking draped over a mooring post, its head raised on a short needle snout tipped with only a porcelain nub, three pairs of copper-tipped scutes and the paddle tail hanging down the post',
+        'base: a small hatchling basking belly-down on a sandbank, its head raised steeply on a short needle snout tipped with only a porcelain nub, three pairs of copper-tipped scutes and the paddle tail curled up behind',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'dragon'],
       change:
-        'swims in an S-curve, side on, the long needle snout held straight forward; the knob swells into a porcelain bulb on a copper collar, the legs fold back and the finned paddle tail arches high',
+        'sprawls long and low, belly down with its legs out to the sides and the long needle snout held straight forward; the knob swells into a porcelain bulb on a copper collar and the finned paddle tail rises in a gentle arc',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
