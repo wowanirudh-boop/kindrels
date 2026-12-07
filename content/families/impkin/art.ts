@@ -17,6 +17,7 @@ import {
   po,
   provenance,
   px,
+  rr,
   sub,
   tube,
   tuft,
@@ -48,6 +49,10 @@ interface Ape {
   onTail?: Prim[];
   onHead?: Prim[];
   onArm?: Prim[];
+  /** The near arm is raised with a fist (drawn in onArm) instead of a planted hand. */
+  raised?: boolean;
+  /** Far arm pose (default: the near arm shifted back). */
+  armF?: [XY, XY, XY];
   /** Branch pieces (the new feature). */
   more?: ArtPiece[];
   motion: MotionProfile;
@@ -70,6 +75,29 @@ const lim = (h: XY, k: XY, a: XY, t: number, haunch: boolean, foot: S = 'base') 
     toes: 3,
     haunch,
   });
+
+/** A long arm: upper arm, elbow, forearm and a hand planted on its knuckles, with finger seams. */
+const armL = (s: XY, e: XY, w: XY, t: number, hand = true): Prim[] => {
+  const h = Math.max(6.5, t * 0.62);
+  const seams = [0.95, 1.35, 1.75].map((f) =>
+    lw(`M${w[0] + t * f} ${-h * 1.85}Q${w[0] + t * f + 2} ${-h} ${w[0] + t * f} -1`, 0.7),
+  );
+  return [
+    ca('base', s[0], s[1], e[0], e[1], t, t * 0.84),
+    sub(ca('base', e[0], e[1], w[0], w[1], t * 0.84, t * 0.72), 0.45),
+    sub(ci('base', e[0], e[1], t * 0.86), 0.45),
+    ...(hand
+      ? [
+          sub(el('base', w[0] + t * 0.6, -h, t * 1.45, h), 0.5),
+          sub(
+            el('second', w[0] - t * 0.35, -h * 0.9, Math.max(5.5, t * 0.42), Math.max(5.5, h * 0.6), 20),
+            0.4,
+          ),
+          ...seams,
+        ]
+      : []),
+  ];
+};
 
 const off = ([x, y]: XY, dx: number, dy: number): XY => [x + dx, y + dy];
 
@@ -110,7 +138,9 @@ function ape(o: Ape) {
       'armF',
       1,
       fur,
-      ...lim(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9, false),
+      ...(o.armF
+        ? armL(o.armF[0], o.armF[1], o.armF[2], o.armT * 0.8)
+        : armL(off(sh, -20, -4), off(elb, -20, -6), off(wr, -22, 0), o.armT * 0.9)),
     ),
     px('legsF', 'legBF', 1, fur, ...lim(off(hp, -16, -2), off(kn, -18, -2), off(an, -18, 0), 15, false)),
     px(
@@ -131,7 +161,7 @@ function ape(o: Ape) {
       ),
     ),
     px('legs', 'legBN', 4, fur, ...lim(hp, kn, an, 17, true, 'second')),
-    px('arm', 'armN', 5, fur, ...lim(sh, elb, wr, o.armT, false, 'second'), ...(o.onArm ?? [])),
+    px('arm', 'armN', 5, fur, ...armL(sh, elb, wr, o.armT, !o.raised), ...(o.onArm ?? [])),
     px(
       'head',
       'head',
@@ -192,8 +222,8 @@ const hunch = {
   head: [62, -150, 36] as [number, number, number],
   arm: [
     [44, -122],
-    [66, -72],
-    [68, -20],
+    [76, -78],
+    [62, -20],
   ] as [XY, XY, XY],
   armT: 12,
   leg: [
@@ -242,8 +272,8 @@ const impolith = ape({
   head: [24, -170, 36],
   arm: [
     [26, -126],
-    [52, -80],
-    [42, -20],
+    [58, -84],
+    [40, -20],
   ],
   armT: 12,
   leg: [
@@ -263,26 +293,29 @@ const impolith = ape({
   more: [
     px('geode', 'tail2', 2, { surface: 'stone', role: 'hook' }, ...geode(-90, -176)),
     px(
-      'brow',
-      'crest',
-      8,
+      'shard',
+      'body',
+      5.5,
       { surface: 'stone', role: 'feature' },
-      sub(po('extra', 10, -184, 26, -194, 50, -194, 64, -184, 54, -178, 32, -184, 14, -176), 0.5),
+      el('extra', -30, -150, 17, 11, -10),
+      sub(po('accent', -42, -152, -48, -178, -38, -184, -34, -154), 0.45),
+      sub(po('accent', -30, -154, -26, -190, -14, -184, -20, -150), 0.45),
     ),
   ],
   motion: motion('breathe', 'strike', 0.3, 0.025),
-  hook: 'sits upright and calm; violet geode crystals grow from its tail tip; a pale stone brow ridge',
+  hook: 'sits upright and calm; violet geode crystals grow from its tail tip, and a small cluster from one shoulder',
   k: 0.98,
   dx: 12,
 });
 
-/** A big fist with a gold knuckle pad. */
-const fist = (x: number, y: number, rx: number) => [
-  sub(el('base', x, y, rx, rx * 0.82), 0.5),
-  sub(el('accent', x + rx * 0.5, y - 3, rx * 0.5, rx * 0.68, -8), 0.45),
-  lw(`M${x + rx * 0.62} ${y - rx * 0.28}L${x + rx * 0.98} ${y - rx * 0.3}`, 0.7),
-  lw(`M${x + rx * 0.62} ${y + rx * 0.1}L${x + rx * 1.0} ${y + rx * 0.08}`, 0.7),
-  lw(`M${x - rx * 0.4} ${y - rx * 0.3}Q${x - rx * 0.1} ${y + rx * 0.1} ${x - rx * 0.3} ${y + rx * 0.5}`, 0.6),
+/** A clenched fist: knuckles forward under a gold pad, finger seams, a thumb across the front. */
+const fist = (x: number, y: number, f: number) => [
+  sub(rr('base', x, y, f * 1.7, f * 1.35, f * 0.4, -12), 0.5),
+  sub(rr('accent', x + f * 0.55, y - f * 0.12, f * 0.55, f * 1.15, f * 0.22, -12), 0.45),
+  lw(`M${x - f * 0.1} ${y - f * 0.42}L${x + f * 0.3} ${y - f * 0.5}`, 0.7),
+  lw(`M${x - f * 0.1} ${y - f * 0.08}L${x + f * 0.3} ${y - f * 0.16}`, 0.7),
+  lw(`M${x - f * 0.1} ${y + f * 0.26}L${x + f * 0.3} ${y + f * 0.18}`, 0.7),
+  sub(ca('base', x - f * 0.5, y + f * 0.5, x + f * 0.2, y + f * 0.36, f * 0.24, f * 0.22), 0.45),
 ];
 
 /** A radiant crest: fur rays fanning behind the head. */
@@ -304,10 +337,16 @@ const impugil = ape({
   head: [44, -168, 34],
   arm: [
     [36, -132],
-    [76, -100],
-    [80, -50],
+    [58, -86],
+    [90, -116],
   ],
-  armT: 18,
+  armT: 15,
+  raised: true,
+  armF: [
+    [18, -136],
+    [44, -88],
+    [40, -20],
+  ],
   leg: [
     [-30, -76],
     [-50, -44],
@@ -322,11 +361,11 @@ const impugil = ape({
   tuft: 'extra',
   cheek: 'extra',
   eyes: { style: 'stern', iris: 'accent' },
-  onArm: [sub(ca('base', 76, -100, 88, -56, 15, 22), 0.5), ...fist(98, -32, 30)],
+  onArm: [sub(ca('base', 58, -86, 92, -116, 17, 22), 0.5), ...fist(106, -126, 30)],
   more: [px('crest', 'crest', 2, { surface: 'glossy', role: 'feature' }, rays(36, -170, 64))],
   motion: motion('breathe', 'strike', 0.45, 0.03),
-  hook: 'huge forearms ending in big fists with gold-lit knuckle pads, and a radiant crest',
-  k: 0.93,
+  hook: 'a huge forearm raised in a clenched fist with a gold-lit knuckle pad, and a radiant crest',
+  k: 0.915,
   dx: 2,
 });
 // The fists are the hook: the near arm carries them.
@@ -344,8 +383,8 @@ const imprime = ape({
   head: [66, -136, 36],
   arm: [
     [46, -114],
-    [76, -70],
-    [82, -20],
+    [84, -74],
+    [74, -20],
   ],
   armT: 12,
   leg: [
@@ -403,8 +442,8 @@ const impulsite = ape({
   head: [72, -136, 34],
   arm: [
     [44, -118],
-    [72, -70],
-    [70, -20],
+    [78, -74],
+    [66, -20],
   ],
   armT: 13,
   leg: [
@@ -528,8 +567,8 @@ const impyre = ape({
   head: [42, -168, 36],
   arm: [
     [34, -126],
-    [58, -76],
-    [56, -20],
+    [66, -80],
+    [52, -20],
   ],
   armT: 12,
   leg: [

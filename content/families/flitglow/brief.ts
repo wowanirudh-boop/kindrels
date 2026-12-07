@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'terrace', tier: 2, regions: ['tidewater', 'terrace'] },
   habitats: ['orchard terraces at dawn', 'mangrove fruit groves of the delta'],
   plan: 'chiropter',
-  motion: 'hover idle with slow wing beats; swoop attack',
+  motion: 'hover idle (Flitglow sways as it hangs) with slow wing beats; swoop attack',
   typeLogic:
     'Light: it flies at first light and its ruff of rays glows like the rising sun. Air: a strong flier on wide wings.',
   palette: { base: '#F2A93B', second: '#5A3A66', accent: '#FFF0A8', extra: '#F7A6B4' },
@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['light', 'air'],
-      change: 'base: a round plum bat pup with a big head, short wings raised and a small ray ruff',
+      change:
+        'base: a plum bat pup that hangs by its feet with its wings wrapped round its body, a small ray ruff round the face peeking out below',
       anatomy: ['wings', 'jaws', 'floating'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['light', 'air'],
-      change: 'longer wings spread in a glide; the ruff rays lengthen into beams',
+      change: 'flies with its wings half open; the ruff tufts lengthen into beams',
       anatomy: ['wings', 'jaws', 'floating'],
     },
     {

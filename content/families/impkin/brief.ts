@@ -75,7 +75,7 @@ export const brief: FamilyBrief = {
       'impolith',
       'Impolith',
       ['psychic', 'rock'],
-      'sits upright and calm; geode crystals grow from the tail tuft and a pale stone brow ridge forms',
+      'sits upright and calm; geode crystals grow from the tail tip, with a small second cluster on one shoulder',
       'Levels up while holding a geode shard (found in the terrace caves).',
     ),
     branch(

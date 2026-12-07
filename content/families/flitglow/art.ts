@@ -11,7 +11,6 @@ import {
   motion,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
@@ -60,28 +59,13 @@ function wing(S: XY, W: XY, T: XY[], B: XY, band = 0.62): Prim[] {
 /** The sun-ray ruff: `n` pointed fur rays round the face, alternating long and short. */
 function ruff(c: XY, r: number, len: number, n: number, a0: number, a1: number): Prim[] {
   const out: Prim[] = [];
-  const step = (a1 - a0) / (n - 1);
+  const vary = [1, 0.6, 0.82, 0.68];
   for (let i = 0; i < n; i++) {
-    const deg = a0 + step * i;
-    const l = r + len * (i % 2 ? 0.6 : 1);
-    const pt = (d: number, rr: number) => {
-      const a = (d * Math.PI) / 180;
-      return [r1(c[0] + Math.cos(a) * rr), r1(c[1] + Math.sin(a) * rr)];
-    };
-    const half = step * (i % 2 ? 0.62 : 0.8);
-    out.push(
-      sub(
-        po(
-          i % 2 ? 'base' : 'accent',
-          ...pt(deg - half, r * 0.8),
-          ...pt(deg - half * 0.25, r + (l - r) * 0.55),
-          ...pt(deg, l),
-          ...pt(deg + half * 0.35, r + (l - r) * 0.5),
-          ...pt(deg + half, r * 0.8),
-        ),
-        0.45,
-      ),
-    );
+    const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
+    const l = r + len * (vary[i % 4] as number);
+    const base: XY = [r1(c[0] + Math.cos(a) * r * 0.72), r1(c[1] + Math.sin(a) * r * 0.72)];
+    const tip: XY = [r1(c[0] + Math.cos(a + 0.12) * l), r1(c[1] + Math.sin(a + 0.12) * l)];
+    out.push(sub(tuft(i % 2 ? 'base' : 'accent', base, tip, 3, r1(Math.max(24, r * 0.7))), 0.45));
   }
   return out;
 }
@@ -215,70 +199,118 @@ const bat = (o: Pose) =>
     dx: o.dx,
   });
 
-const flitglow = bat({
+/** The juvenile hangs from its feet, wings wrapped round its body, its face and ruff peeking out below. */
+const hc: XY = [14, -64];
+const flitglow = form({
   id: 'flitglow',
+  family,
+  plan: 'chiropter',
   cls: 'xs',
-  head: [26, -148],
-  hr: 38,
-  body: [2, -94, 32, 40],
-  near: [
-    [22, -112],
-    [84, -178],
-    [
-      [124, -212],
-      [134, -142],
-      [98, -100],
-    ],
-    [26, -76],
+  palette,
+  surface: 'fur',
+  pieces: [
+    px(
+      'wingF',
+      'wingF',
+      1,
+      { surface: 'matte' },
+      lf('base', -4, -226, -20, -84, 92, 10),
+      lw('M-6 -214Q-34 -160 -26 -100', 0.8),
+    ),
+    pc(
+      'feet',
+      'legBN',
+      2,
+      ca('second', -10, -200, -16, -234, 9, 7.5),
+      ca('second', 12, -200, 16, -234, 9, 7.5),
+      ...claws(
+        'accent',
+        [
+          [-14, -234],
+          [18, -234],
+        ],
+        16,
+        -30,
+        -0.6,
+      ),
+    ),
+    px('body', 'body', 3, fur, el('second', 2, -150, 36, 64)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      { surface: 'matte', role: 'feature' },
+      pa(
+        'base',
+        'M6 -228C56 -216 78 -170 66 -118L56 -94Q40 -84 30 -100Q16 -82 2 -98Q-12 -84 -26 -104C-38 -150 -32 -208 6 -228Z',
+      ),
+      mk(
+        pa(
+          'extra',
+          'M2 -110Q16 -96 30 -112Q42 -98 54 -108L66 -118L56 -94Q40 -84 30 -100Q16 -82 2 -98Q-12 -84 -26 -104L-24 -116Q-10 -102 2 -110Z',
+        ),
+      ),
+      lw('M54 -124Q10 -150 -24 -176', 0.8),
+      lw('M54 -122Q14 -122 -22 -124', 0.8),
+      lw('M54 -120Q30 -110 2 -102', 0.8),
+      ca('second', -16, -214, 56, -124, 10, 7),
+      ...claws('accent', [[58, -124]], 14, 10, 0.4),
+    ),
+    px('ruff', 'crest', 5, { ...fur, role: 'hook' }, ...ruff(hc, 40, 26, 9, 40, 330)),
+    pc('ear', 'earN', 6, ...ears(hc, 40)),
+    px('head', 'head', 7, fur, ...head(hc, 40)),
   ],
-  far: [
-    [-16, -112],
-    [-74, -180],
-    [
-      [-112, -214],
-      [-126, -148],
-      [-92, -102],
+  eyes: {
+    style: 'wide',
+    at: [
+      [hc[0] + 3, hc[1] - 8],
+      [hc[0] + 23, hc[1] - 9],
     ],
-    [-20, -78],
-  ],
-  ruff: [30, 11, 40, 320],
-  feet: [-10, -62],
-  k: 0.88,
+    size: 28,
+    iris: 'base',
+  },
+  head: hc,
+  mouth: [hc[0] + 56, hc[1] + 14],
+  center: [2, -150],
+  motion: motion('hover', 'swoop', 0.5, 0.03),
+  anatomy: ['wings', 'jaws', 'floating'],
+  hook: 'a ruff of sun-ray fur tufts round a fox face, peeking out of wrapped wings as it hangs',
+  batch: 'p04',
+  k: 0.98,
   dx: 0,
-  hook: 'a ruff of sun-ray fur tufts round a fox-faced head',
 });
 
 const flitbeam = bat({
   id: 'flitbeam',
   cls: 's',
   head: [30, -150],
-  hr: 35,
+  hr: 36,
   body: [4, -100, 30, 46],
   near: [
-    [20, -120],
-    [92, -184],
+    [20, -124],
+    [80, -152],
     [
-      [140, -216],
-      [148, -140],
-      [104, -88],
+      [118, -126],
+      [112, -80],
+      [76, -58],
     ],
-    [24, -72],
+    [26, -78],
   ],
   far: [
-    [-14, -122],
-    [-80, -186],
+    [-14, -126],
+    [-70, -156],
     [
-      [-124, -220],
-      [-140, -146],
-      [-100, -92],
+      [-110, -132],
+      [-106, -86],
+      [-70, -60],
     ],
-    [-18, -74],
+    [-18, -80],
   ],
-  ruff: [38, 13, 30, 330],
+  ruff: [34, 11, 30, 330],
   feet: [-8, -58],
-  k: 0.82,
+  k: 0.92,
   dx: 0,
-  hook: 'a ruff of long sun-ray beams round a fox-faced head, on wide gliding wings',
+  hook: 'a ruff of long sun-ray fur tufts round a fox face, wings half open',
 });
 
 const flitcorona = bat({
@@ -307,7 +339,7 @@ const flitcorona = bat({
     ],
     [-18, -72],
   ],
-  ruff: [46, 17, 25, 335],
+  ruff: [44, 14, 25, 335],
   feet: [-8, -58],
   k: 0.75,
   dx: 0,

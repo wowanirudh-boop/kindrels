@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, lw, motion, pa, pc, provenance, px, shingles, sub, tube } from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'inkwisp';
 const batch = 'p04';
@@ -14,7 +14,7 @@ function fin(a: XY, b: XY, w: number, bend: number, rays = 2) {
   const tip: XY = [a[0] + (b[0] - a[0]) * 0.72, a[1] + (b[1] - a[1]) * 0.72];
   out.push(sub(lf('extra', r(tip[0]), r(tip[1]), b[0], b[1], r(w * 0.55), bend * 0.5), 0.4));
   for (let i = 0; i < rays; i++) {
-    const s = rays === 1 ? 0 : (i / (rays - 1) - 0.5) * 0.5;
+    const s = rays === 1 ? 0 : (i / (rays - 1) - 0.5) * 0.22;
     const e: XY = [
       a[0] + (b[0] - a[0]) * 0.6 - (b[1] - a[1]) * s,
       a[1] + (b[1] - a[1]) * 0.6 + (b[0] - a[0]) * s,
@@ -24,6 +24,23 @@ function fin(a: XY, b: XY, w: number, bend: number, rays = 2) {
     );
   }
   return out;
+}
+
+/**
+ * Scale seams: rows of overlapping-scale arcs, each row one interior line from (x0, y0) to
+ * (x1, y1) with `n` arcs of radius `sz`, each arc bowed towards the tail.
+ */
+function scales(rows: [number, number, number, number][], n: number, sz: number) {
+  return rows.map(([x0, y0, x1, y1], j) => {
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const t = (i + (j % 2) * 0.5) / n;
+      const x = r(x0 + (x1 - x0) * t);
+      const y = r(y0 + (y1 - y0) * t);
+      d += `M${x} ${y - sz}Q${r(x - sz * 0.9)} ${y} ${x} ${y + sz}`;
+    }
+    return lw(d, 0.7);
+  });
 }
 
 /** A carp head: skull, a gill cover seam, round lips and two barbels. */
@@ -36,9 +53,11 @@ function carpHead(x: number, y: number, s: number, barbel: number) {
     pa(
       'base',
       tube([
-        [r(x + 36 * s), r(y + 20 * s), 6],
-        [r(x + 22 * s), r(y + 22 * s + barbel * 0.4), 5.5],
-        [r(x + 2 * s - barbel * 0.4), r(y + 20 * s + barbel * 0.7), 5.5],
+        [r(x + 36 * s), r(y + 20 * s), 6.5],
+        [r(x + 30 * s), r(y + 20 * s + barbel * 0.3), 6],
+        [r(x + 14 * s - barbel * 0.2), r(y + 20 * s + barbel * 0.45), 5.5],
+        [r(x - barbel * 0.55), r(y + 20 * s + barbel * 0.5), 5.5],
+        [r(x - barbel * 0.8), r(y + 20 * s + barbel * 0.7), 5.5],
       ]),
     ),
   ];
@@ -111,9 +130,17 @@ const inkwisp = form({
         'base',
         'M100 -126C98 -162 64 -184 22 -184C-10 -184 -34 -166 -44 -140C-42 -118 -30 -100 -8 -94C26 -84 84 -90 100 -126Z',
       ),
-      ...shingles('base', 26, -138, 46, 36, 4, 5, 14),
+      ...scales(
+        [
+          [-14, -162, 60, -164],
+          [-22, -140, 60, -140],
+          [-14, -118, 56, -116],
+        ],
+        5,
+        11,
+      ),
     ),
-    px('head', 'head', 5, {}, ...carpHead(78, -134, 0.9, 30)),
+    px('head', 'head', 5, {}, ...carpHead(78, -134, 0.9, 26)),
     px('fin', 'armN', 6, {}, ...fin([28, -100], [58, -52], 30, 6, 2)),
   ],
   eyes: {
@@ -142,7 +169,7 @@ const inkwraith = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('finF', 'armF', 1, ...fin([58, -150], [78, -104], 28, -6, 1)),
+    pc('finF', 'armF', 1, ...fin([50, -148], [-30, -104], 28, 10, 1)),
     px(
       'mist',
       'tail1',
@@ -151,25 +178,25 @@ const inkwraith = form({
       pa(
         'base',
         tube([
-          [-20, -112, 24],
-          [-56, -104, 18],
-          [-88, -116, 13],
-          [-106, -150, 10],
-          [-96, -184, 8],
-          [-66, -194, 7],
-          [-48, -176, 6],
-          [-58, -160, 5.5],
-          [-72, -166, 5.5],
+          [-44, -110, 18],
+          [-76, -118, 14],
+          [-100, -146, 11],
+          [-98, -182, 9],
+          [-74, -200, 8],
+          [-50, -190, 7],
+          [-46, -166, 6],
+          [-60, -156, 6],
+          [-72, -168, 5.5],
         ]),
       ),
       pa(
         'second',
         tube([
-          [-30, -100, 14],
-          [-70, -84, 10],
-          [-104, -78, 7],
-          [-120, -90, 6],
-          [-112, -104, 5.5],
+          [-36, -100, 13],
+          [-72, -84, 9],
+          [-104, -84, 7],
+          [-118, -100, 6],
+          [-108, -112, 5.5],
         ]),
       ),
     ),
@@ -178,11 +205,8 @@ const inkwraith = form({
       'crest',
       3,
       { role: 'feature' },
-      pa(
-        'accent',
-        'M76 -206C48 -250 0 -246 -34 -216L-20 -210L-36 -198L-20 -196L-26 -184C4 -190 30 -200 56 -200Z',
-      ),
-      lw('M40 -214L14 -222', 0.6),
+      pa('accent', 'M84 -200C64 -244 22 -236 -10 -166L4 -170L-8 -152L8 -156C22 -174 40 -186 62 -192Z'),
+      lw('M50 -212L30 -200', 0.6),
     ),
     px(
       'body',
@@ -192,36 +216,45 @@ const inkwraith = form({
       pa(
         'base',
         tube([
-          [100, -176, 32],
-          [62, -178, 38],
-          [20, -158, 36],
-          [-10, -128, 28],
-          [-24, -112, 22],
+          [100, -170, 30],
+          [64, -172, 34],
+          [30, -152, 32],
+          [0, -122, 27],
+          [-28, -106, 21],
+          [-52, -110, 15],
         ]),
       ),
-      ...shingles('base', 34, -164, 52, 26, 3, 6, 14),
+      ...scales(
+        [
+          [58, -196, 12, -160],
+          [62, -176, 6, -136],
+          [44, -150, 0, -116],
+        ],
+        4,
+        11,
+      ),
     ),
-    px('veil', 'wingN', 5, {}, ...fin([12, -136], [-30, -52], 40, 12, 2)),
-    px('head', 'head', 6, {}, ...carpHead(100, -178, 0.84, 64)),
-    px('fin', 'armN', 7, {}, ...fin([60, -150], [98, -98], 32, 6, 2)),
+    px('veil', 'wingN', 5, {}, ...fin([-6, -102], [-74, -52], 30, 12, 2)),
+    px('head', 'head', 6, {}, ...carpHead(100, -174, 0.84, 56)),
+    px('fin', 'armN', 7, {}, ...fin([56, -140], [-34, -76], 34, 16, 2)),
   ],
   eyes: {
     style: 'glow',
     at: [
-      [100, -190],
-      [120, -192],
+      [100, -186],
+      [120, -188],
     ],
     size: 22,
     iris: 'extra',
   },
-  head: [100, -178],
-  mouth: [132, -166],
-  center: [20, -150],
+  head: [100, -174],
+  mouth: [132, -162],
+  center: [10, -140],
   motion: motion('hover', 'swoop', 0.3, 0.04),
   anatomy: ['floating', 'noLegs', 'fins'],
-  hook: 'a long ghost carp whose tail winds into a big ink-mist spiral',
+  hook: 'a long sinuous ghost carp whose tail winds into a big ink-mist spiral',
   k: 0.88,
-  dx: 2,
+  dx: -4,
 });
 
 export default {

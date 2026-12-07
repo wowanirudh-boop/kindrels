@@ -17,18 +17,18 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'slow breathing idle (the vents puff); swoop attack',
   typeLogic:
-    'Dragon: horns, wings and a heavy reptile frame. Fire: the vents along its back and its mouth glow with embers from the gorge below.',
-  palette: { base: '#B8362C', second: '#F2D24B', accent: '#4A3A52', extra: '#FF8A2A' },
+    'Dragon: horns, wings and a heavy reptile frame. Fire: the vents along its back glow and puff embers from the gorge below.',
+  palette: { base: '#B8362C', second: '#F2D24B', accent: '#5C3A4C', extra: '#FF8A2A' },
   typeCueSlot: 'base',
   shapeCues: {
     dragon: 'back-swept obsidian horns, finger-strut wings and triangular tail plates',
-    fire: 'ember teardrop flames puffing from the vent tips and the mouth',
+    fire: 'ember teardrop flames puffing from the vent tips',
   },
   hook: 'a row of three steaming sulfur-crusted vent cones along the spine',
   anchors: [
     'crimson scaled hide with a sulfur-yellow scute belly',
     'obsidian horns, claws and wing membranes',
-    'heavy jaw with an ember glow',
+    'heavy jaw with a scowling brow',
   ],
   eyes: 'keen with ember irises under a heavy brow; no brows beyond the bony ridge',
   stages: [

@@ -65,10 +65,11 @@ const pores = (sp: P[], from: number, to: number): Prim[] => {
   for (let i = from; i <= to; i++) {
     const r = (sp[i] as P)[2];
     const L = half(sp, i);
-    out.push(sub(ci('accent', ...at(sp, i, L * 0.1, r * 1.02), 6.5), 0.45));
-    out.push(
-      sub(lf('accent', ...at(sp, i, -L * 0.75, r * 0.38), ...at(sp, i, L * 0.75, r * 0.38), 11, 0), 0.4),
-    );
+    out.push(sub(ci('accent', ...at(sp, i, L * 0.1, r * 1.06), 7.5), 0.45));
+    out.push({
+      ...sub(lf('accent', ...at(sp, i, -L * 0.75, r * 0.38), ...at(sp, i, L * 0.75, r * 0.38), 12.5, 0)),
+      noOutline: true,
+    });
   }
   return out;
 };
@@ -110,7 +111,7 @@ const head = (x: number, y: number, r: number) => [
     60,
     0.5,
   ),
-  sub(ca('second', x + r * 0.3, y + r * 0.72, x + r * 0.42, y + r * 1.18, 6, 5.5), 0.45),
+  sub(ca('second', x + r * 0.3, y + r * 0.72, x + r * 0.42, y + r * 1.18, 6.5, 6), 0.45),
   lw(
     `M${r1(x + r * 1.0)} ${r1(y + r * 0.2)}Q${r1(x + r * 0.62)} ${r1(y + r * 0.5)} ${r1(x + r * 0.2)} ${r1(y + r * 0.56)}`,
     0.7,
@@ -162,15 +163,15 @@ const illumite = form({
       { role: 'feature' },
       ...antenna([
         [66, -134],
-        [66, -156],
-        [78, -174],
-        [98, -182],
+        [64, -152],
+        [72, -168],
+        [88, -176],
       ]),
       ...antenna([
         [86, -132],
-        [98, -150],
-        [116, -158],
-        [134, -156],
+        [98, -146],
+        [112, -152],
+        [124, -146],
       ]),
     ),
     px('head', 'head', 6, shell, ...head(78, -108, 30)),
@@ -190,7 +191,7 @@ const illumite = form({
   anatomy: ['legs', 'jaws'],
   hook: 'glowing lantern pores on every indigo tergite plate',
   batch: 'p04',
-  k: 0.92,
+  k: 0.9,
   dx: 2,
 });
 
