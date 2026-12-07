@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('yorelume'),
   version: 1,
   concept:
-    'The Firstborn: the first Kindrel, a vast and gentle long-necked grazer of ivory hide marked with dawn gold, its small head crowned by a halo of pale living antler. It wakes at the first nest in the finale and cannot be forced.',
+    'The Firstborn: the first Kindrel, a vast and gentle long-necked grazer of ivory hide marked with dawn gold, its small head crowned by a halo of pale living antler. It sleeps beneath the first nest, and no force can make it change.',
   inspiration: [
     'long-necked plant-eating dinosaurs: column legs with toe pads, a heavy tail, a small head high above the herd',
     'antlers and the first light of dawn breaking over a horizon',

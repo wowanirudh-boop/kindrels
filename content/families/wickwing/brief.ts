@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'air'],
       change:
-        'new feature: the glow turns to flame (flame-tipped primaries and a swept flame crest); bigger, crouched lower, wings spread wide and high',
+        'the glow at its feather tips turns to real flame, and a swept flame crest rises on its head; bigger, crouched lower, wings spread wide and high',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level 30.',
     },
