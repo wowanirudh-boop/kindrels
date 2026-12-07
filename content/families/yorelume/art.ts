@@ -31,7 +31,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.78,
+    shin: t * 0.8,
     fill: 'base',
     foot: 'paw',
     footFill: 'second',
@@ -41,28 +41,33 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
 
 /**
  * The antler-halo: a beam of pale living antler grows from the back of the skull and curls round a
- * centre `c` into an almost-closed ring; tines ray outward like sunrise, alternately gold and ivory.
+ * centre `c` into an almost-closed ring, a thinner gold inner ring glows inside it, and long tines
+ * ray outward like sunrise, alternately gold and ivory.
  */
 function halo(c: XY, rad: number) {
   const pt = (deg: number, k = 1): XY => {
     const t = (deg * Math.PI) / 180;
     return [r(c[0] + rad * k * Math.cos(t)), r(c[1] - rad * k * Math.sin(t))];
   };
-  const arc = [-62, -20, 25, 70, 115, 160, 205, 236];
-  const out = [pa('extra', tube(arc.map((d, i) => [...pt(d), Math.max(10, 17 - i)] as T3)))];
-  [-6, 30, 64, 98, 132, 166, 200].forEach((d, i) => {
+  const ring = (degs: number[], k: number, w0: number, w1: number): T3[] =>
+    degs.map((d, i) => [...pt(d, k), w0 + ((w1 - w0) * i) / (degs.length - 1)] as T3);
+  const out = [
+    pa('extra', tube(ring([-62, -20, 25, 70, 115, 160, 205, 238], 1, 22, 14))),
+    sub(pa('extra', tube(ring([-30, 20, 70, 120, 170, 215], 0.66, 12, 12))), 0.45),
+  ];
+  [-8, 22, 52, 82, 112, 142, 172, 202, 230].forEach((d, i) => {
     const a = pt(d);
-    const b = pt(d + 3, i % 2 ? 1.48 : 1.64);
-    out.push(sub(lf(i % 2 ? 'extra' : 'accent', a[0], a[1], b[0], b[1], 20, 0), 0.45));
+    const b = pt(d + 2, i % 2 ? 1.5 : 1.78);
+    out.push(sub(lf(i % 2 ? 'extra' : 'accent', a[0], a[1], b[0], b[1], 27, 0), 0.45));
   });
   return out;
 }
 
 const neckPts: T3[] = [
-  [30, -176, 56],
-  [92, -230, 40],
-  [116, -270, 30],
-  [126, -308, 24],
+  [56, -196, 66],
+  [126, -224, 46],
+  [166, -264, 34],
+  [174, -306, 28],
 ];
 const throat = tubeBelly(neckPts, 0.42, 9);
 
@@ -77,8 +82,8 @@ const yorelume = form({
       'legsF',
       'legFF',
       1,
-      ...leg([72, -140], [80, -82], [76, -20], 27),
-      ...leg([-96, -150], [-84, -86], [-94, -20], 30),
+      ...leg([96, -168], [104, -92], [100, -26], 34),
+      ...leg([-56, -180], [-42, -98], [-52, -26], 38),
     ),
     px(
       'tail',
@@ -86,16 +91,16 @@ const yorelume = form({
       2,
       {
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'bands', fill: 'accent', n: 2, size: 0.12, angle: 35, area: [0.1, 0, 0.5, 0.5] },
+        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.1, angle: 35, area: [0.05, 0, 0.55, 0.5] },
       },
       pa(
         'base',
         tube([
-          [-108, -168, 46],
-          [-168, -138, 32],
-          [-208, -88, 19],
-          [-222, -30, 11],
-          [-210, -8, 9],
+          [-120, -204, 56],
+          [-196, -176, 38],
+          [-248, -118, 25],
+          [-276, -48, 16],
+          [-270, -14, 13],
         ]),
       ),
     ),
@@ -106,61 +111,63 @@ const yorelume = form({
       {},
       pa('base', tube(neckPts)),
       mk(pa('second', tube(throat.band))),
-      lw('M66 -250Q84 -238 100 -238', 0.6),
-      lw('M88 -282Q102 -272 114 -274', 0.6),
+      lw('M104 -250Q120 -236 136 -238', 0.6),
+      lw('M134 -284Q150 -272 162 -272', 0.6),
     ),
     px(
       'body',
       'body',
       3,
       {
-        belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.08, angle: 22, area: [0.12, 0, 0.88, 0.55] },
+        belly: { fill: 'second', depth: 0.28 },
+        marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.09, angle: 24, area: [0.08, 0, 0.9, 0.5] },
       },
       pa(
         'base',
-        'M96 -150C100 -196 54 -232 -20 -234C-100 -236 -142 -196 -138 -146C-134 -98 -98 -72 -20 -70C52 -70 92 -100 96 -150Z',
+        'M118 -178C120 -232 54 -270 -28 -270C-112 -270 -156 -226 -152 -178C-148 -132 -104 -110 -20 -110C64 -110 116 -132 118 -178Z',
       ),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([52, -140], [60, -82], [56, -20], 30),
-      ...leg([-74, -150], [-62, -86], [-70, -20], 34),
-      lw('M-20 -80Q20 -76 44 -88', 0.7),
+      ...leg([70, -170], [78, -94], [74, -26], 38),
+      ...leg([-84, -184], [-70, -100], [-80, -26], 44),
+      lw('M50 -214Q66 -196 62 -176', 0.7),
+      lw('M-104 -226Q-84 -210 -88 -188', 0.7),
+      lw('M-20 -122Q20 -118 44 -130', 0.7),
     ),
-    px('halo', 'crest', 5, { role: 'hook' }, ...halo([122, -362], 52)),
+    px('halo', 'crest', 5, { role: 'hook' }, ...halo([150, -390], 72)),
     pc(
       'head',
       'head',
       6,
-      el('base', 146, -320, 38, 25, 16),
-      ...muzzle('base', 174, -300, 20, 15, { rot: 30 }),
-      sub(el('second', 148, -302, 22, 10, 20), 0.45),
-      lw('M126 -338Q142 -346 158 -340', 0.7),
+      el('base', 198, -318, 44, 28, 14),
+      ...muzzle('base', 230, -296, 23, 17, { rot: 30 }),
+      sub(el('second', 200, -298, 26, 12, 20), 0.45),
+      lw('M174 -338Q192 -348 210 -340', 0.7),
     ),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [142, -326],
-      [160, -322],
+      [194, -326],
+      [216, -322],
     ],
-    size: 34,
+    size: 44,
     iris: 'accent',
     lid: 0.3,
   },
-  head: [146, -320],
-  mouth: [188, -288],
-  center: [-20, -150],
+  head: [198, -318],
+  mouth: [246, -284],
+  center: [-20, -190],
   motion: motion('sway', 'strike', 0.25, 0.02),
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
   hook: 'a radiant halo of pale and gold living antler crowning the small head atop a vast curved neck',
   batch: 'p15',
-  k: 0.53,
-  dx: 8,
-  dy: -2,
+  k: 0.42,
+  dx: 2,
+  dy: -1,
 });
 
 export default {

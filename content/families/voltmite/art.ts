@@ -94,32 +94,31 @@ function mill(o: Mill) {
     const s = Math.sin((a * Math.PI) / 180);
     // Local frame: u forward along the body, v down across it.
     const L = (u: number, v: number) => `${r1(cx + u * c - v * s)} ${r1(cy + u * s + v * c)}`;
+    // A flat-topped plate: a rear corner tipped up and back (a serrated back line) and a sharp
+    // side spine (paranotum) sticking out back and down, its underside edged in yellow.
     const plate = (f: 'base' | 'accent', d: number) =>
       sub(
         pa(
           f,
-          `M${L(-rx, -ry * 0.1)}Q${L(-rx * 0.2, -ry * 1.3)} ${L(rx, -ry * 0.25)}L${L(rx * 0.85, ry * 0.45 + d)}Q${L(0, ry * 0.5 + d)} ${L(-rx * 1.45 - d, ry * 1.05 + d)}Q${L(-rx * 1.0, ry * 0.3)} ${L(-rx, -ry * 0.1)}Z`,
+          `M${L(-rx * 1.2, -ry * 1.15)}L${L(rx * 0.8, -ry * 0.92)}Q${L(rx * 1.08, -ry * 0.86)} ${L(rx * 0.92, -ry * 0.55)}L${L(rx * 0.8, ry * 0.42 + d)}L${L(-rx * 1.95 - d, ry * 0.8 + d)}L${L(-rx * 0.95, ry * 0.22)}Z`,
         ),
         0.5,
       );
-    plates.push(plate('accent', 7), plate('base', 0));
-    if (i > 0 && i < 4)
-      plates.push(lw(`M${L(-rx * 0.6, -ry * 0.5)}Q${L(0, -ry * 0.95)} ${L(rx * 0.6, -ry * 0.55)}`, 0.6));
+    plates.push(plate('accent', 6), plate('base', 0));
     if (i === o.n - 1) return;
-    const hip: XY = [r1(cx - ry * 0.5 * s), r1(cy + ry * 0.5 * c)];
+    const hip: XY = [r1(cx - ry * 0.4 * s), r1(cy + ry * 0.4 * c)];
     if (hip[1] > -(o.legH + o.ry + 30)) {
-      const kn: XY = [hip[0] + 12, r1(hip[1] * 0.5 - 4)];
+      // A pair of thin legs under every plate.
       legsN.push(
-        ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3),
-        sub(ca('second', kn[0], kn[1], kn[0] - 4, -5.5, 5.3, 5.3), 0.45),
+        ca('second', hip[0] + 6, hip[1], hip[0] + 20, -5.5, 5.4, 5.3),
+        ca('second', hip[0] - 6, hip[1], hip[0] - 14, -5.5, 5.4, 5.3),
       );
-      if (i % 2 === 0) legsF.push(ca('second', hip[0] - 10, hip[1] - 2, hip[0] - 16, -5.5, 5.3, 5.3));
+      if (i % 2 === 0) legsF.push(ca('second', hip[0], hip[1] - 4, hip[0] + 4, -5.5, 5.3, 5.3));
     } else {
       // Raised front segments hold their legs forward like grasping hooks.
-      const kn: XY = [hip[0] + 16, hip[1] + 14];
       legsN.push(
-        ca('second', hip[0], hip[1], kn[0], kn[1], 5.6, 5.3),
-        sub(ca('second', kn[0], kn[1], kn[0] + 12, kn[1] - 6, 5.3, 5.3), 0.45),
+        ca('second', hip[0], hip[1], hip[0] + 20, hip[1] + 10, 5.4, 5.3),
+        ca('second', hip[0] - 8, hip[1] + 2, hip[0] + 8, hip[1] + 18, 5.4, 5.3),
       );
     }
     if (o.spines && i > 0 && i % 2 === 1) {
@@ -155,10 +154,10 @@ function mill(o: Mill) {
       'body',
       3,
       { marking: { kind: 'spots', fill: 'extra', n: o.n, size: 0.1, seed: 3, area: [0, 0.35, 0.9, 0.6] } },
-      pa('base', tube(pts.map(([px0, py0, g]) => [px0, py0, o.ry * g * 0.6]))),
+      pa('second', tube(pts.map(([px0, py0, g]) => [px0, py0, o.ry * g * 0.6]))),
       ...plates,
     ),
-    pc('legs', 'legFN', 3.5, ...legsN),
+    pc('legs', 'legFN', 2.5, ...legsN),
     px(
       'antennae',
       'crest',
@@ -172,18 +171,18 @@ function mill(o: Mill) {
       'head',
       5,
       { surface: 'glossy' },
-      el('base', hx, hy, hr * 1.05, hr * 0.85, la * 0.5 - 6),
-      // A hard head shield over the crown, and two curved dark mandibles.
-      sub(el('base', hx - hr * 0.25, hy - hr * 0.35, hr * 0.8, hr * 0.48, la * 0.5 - 10), 0.5),
+      el('second', hx, hy, hr * 1.0, hr * 0.8, la * 0.5 - 6),
+      // A hard green head shield over the crown, and two forward mandibles.
+      sub(el('base', hx - hr * 0.3, hy - hr * 0.42, hr * 0.72, hr * 0.36, la * 0.5 - 12), 0.5),
       ...claws(
-        'second',
+        'base',
         [
-          [hx + hr * 0.85, hy + hr * 0.35],
-          [hx + hr * 0.6, hy + hr * 0.62],
+          [hx + hr * 0.8, hy + hr * 0.2],
+          [hx + hr * 0.7, hy + hr * 0.5],
         ],
-        14,
-        30,
-        0.5,
+        16,
+        8,
+        0.45,
       ),
     ),
     ...(o.venom
@@ -217,7 +216,8 @@ function mill(o: Mill) {
     surface: 'chitin',
     pieces,
     eyes: {
-      style: 'bead',
+      style: 'compound',
+      iris: 'accent',
       at: [
         [r1(hx + hr * 0.15), r1(hy - hr * 0.05)],
         [r1(hx + hr * 0.6), r1(hy - hr * 0.12)],
@@ -241,11 +241,12 @@ const voltmite = mill({
   n: 5,
   step: 32,
   rx: 23,
-  ry: 26,
-  legH: 22,
+  ry: 28,
+  legH: 32,
   t0: 0.6,
   rear: 12,
   ant: 0.7,
+  shift: 6,
   hook: 'crackling beaded antennae over a short, flat body of plates edged in acid yellow',
 });
 
@@ -253,14 +254,15 @@ const voltcrawl = mill({
   id: 'voltcrawl',
   cls: 'm',
   n: 7,
-  step: 25,
+  step: 24,
   rx: 19,
   ry: 26,
-  legH: 22,
+  legH: 32,
   t0: 0.45,
   rear: 36,
   ant: 0.8,
   venom: true,
+  shift: 9,
   hook: 'rears its front on grasping legs under crackling antennae, purple venom claws bared',
 });
 
@@ -268,10 +270,10 @@ const voltmorass = mill({
   id: 'voltmorass',
   cls: 'l',
   n: 8,
-  step: 21,
+  step: 20,
   rx: 18,
   ry: 28,
-  legH: 22,
+  legH: 32,
   t0: 0.4,
   rear: 88,
   curl: 75,
