@@ -23,20 +23,35 @@ const palette = { base: '#D0508F', second: '#F8DCE8', accent: '#5E3FAF', extra: 
 const scales = { surface: 'glossy' } as const;
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** A strong hind leg: thigh, shin, a long sole with ivory claws. */
-const hind = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number) =>
-  limb({
+/**
+ * A strong hind leg: a long haunch, a shin back to the ankle and a long sole with toe seams and
+ * ivory claws; `sickle` adds the raised hooked claw of the second toe.
+ */
+const hind = (
+  hip: [number, number],
+  knee: [number, number],
+  ankle: [number, number],
+  t: number,
+  sickle = 0,
+): Prim[] => [
+  ...limb({
     hip,
     knee,
     ankle,
     thigh: t,
-    shin: t * 0.6,
+    shin: t * 0.72,
     fill: 'base',
     foot: 'sole',
-    footLen: t * 2.4,
+    footLen: t * 2.8,
     toes: 3,
     claws: 'extra',
-  });
+  }),
+  ...(sickle ? claws('extra', [[r1(ankle[0] + t * 0.9), r1(-t * 0.75)]], sickle, -40, -0.6) : []),
+];
+
+/** Belly scute seams: short arcs across the belly at the given points. */
+const scutes = (pts: [number, number, number][]) =>
+  pts.map(([x, y, w]) => lw(`M${x} ${y}Q${r1(x - w * 0.5)} ${r1(y + 4)} ${r1(x - w)} ${r1(y + 2)}`, 0.55));
 
 /** A small arm: upper arm, forearm and two ivory claws. */
 const arm = (s: [number, number], e: [number, number], h: [number, number], r: number): Prim[] => [
@@ -90,7 +105,7 @@ const ponderlet = form({
   cls: 's',
   palette,
   pieces: [
-    px('legF', 'legBF', 1, scales, ...hind([-20, -74], [-8, -46], [-22, -16], 20)),
+    px('legF', 'legBF', 1, scales, ...hind([-22, -80], [-2, -50], [-24, -16], 15)),
     px(
       'tail',
       'tail1',
@@ -115,10 +130,14 @@ const ponderlet = form({
       3,
       { ...scales, belly: { fill: 'second', depth: 0.36 } },
       el('base', -2, -88, 46, 44, -14),
-      lw('M30 -78Q20 -72 10 -70', 0.6),
-      lw('M30 -62Q18 -56 6 -56', 0.6),
+      ...scutes([
+        [36, -90, 18],
+        [34, -76, 22],
+        [28, -62, 24],
+        [18, -50, 22],
+      ]),
     ),
-    px('legN', 'legBN', 4, scales, ...hind([-6, -70], [10, -44], [-4, -16], 22)),
+    px('legN', 'legBN', 4, scales, ...hind([-8, -78], [14, -48], [-6, -16], 16)),
     px('crest', 'crest', 4, { ...scales, role: 'hook' }, ...rings(32, -192, 28, 2)),
     px(
       'head',
@@ -163,17 +182,18 @@ const pondrakon = form({
   cls: 'm',
   palette,
   pieces: [
-    px('crest', 'crest', 0, { ...scales, role: 'hook' }, ...rings(36, -230, 46, 3)),
-    px('legF', 'legBF', 1, scales, ...hind([-26, -100], [0, -60], [-22, -16], 22)),
+    px('crest', 'crest', 0, { ...scales, role: 'hook' }, ...rings(62, -240, 48, 3)),
+    px('legF', 'legBF', 1, scales, ...hind([-30, -110], [-4, -62], [-30, -16], 20, 20)),
     px(
       'plates',
       'body',
       1,
       { ...scales, role: 'feature' },
-      plate(-122, -56, -94, -76, -126, -92),
-      plate(-92, -82, -58, -106, -94, -130),
-      plate(-58, -112, -20, -136, -54, -170),
-      plate(-18, -144, 14, -166, -6, -196),
+      plate(-140, -68, -112, -86, -144, -102),
+      plate(-110, -90, -76, -110, -112, -136),
+      plate(-78, -112, -36, -134, -74, -172),
+      plate(-32, -138, 10, -158, -22, -200),
+      plate(14, -158, 42, -184, 18, -214),
     ),
     px(
       'tail',
@@ -183,63 +203,68 @@ const pondrakon = form({
       pa(
         'base',
         tube([
-          [-36, -112, 32],
-          [-76, -86, 24],
-          [-108, -62, 15],
-          [-134, -44, 7],
+          [-34, -118, 34],
+          [-80, -100, 26],
+          [-118, -80, 17],
+          [-148, -62, 8],
         ]),
       ),
-      lw('M-70 -106Q-64 -90 -70 -72', 0.6),
-      lw('M-100 -80Q-96 -68 -100 -54', 0.6),
+      lw('M-80 -124Q-74 -104 -80 -82', 0.6),
+      lw('M-118 -100Q-114 -86 -118 -70', 0.6),
+      lw('M-138 -82Q-136 -72 -138 -62', 0.6),
     ),
-    px('arm', 'armF', 2, scales, ...arm([34, -146], [44, -126], [58, -118], 8)),
+    px('arm', 'armF', 2, scales, ...arm([46, -144], [58, -124], [74, -116], 9)),
     px(
       'body',
       'body',
       3,
-      { ...scales, belly: { fill: 'second', depth: 0.3 } },
-      el('base', -6, -120, 54, 44, -28),
-      ca('base', 18, -140, 50, -202, 24, 16),
-      lw('M30 -120Q18 -112 8 -110', 0.6),
-      lw('M34 -102Q22 -94 10 -94', 0.6),
-      lw('M50 -168Q42 -164 34 -164', 0.6),
+      { ...scales, belly: { fill: 'second', depth: 0.32 } },
+      el('base', -2, -124, 62, 46, -16),
+      ca('base', 34, -146, 78, -210, 26, 17),
+      ...scutes([
+        [50, -124, 18],
+        [44, -108, 22],
+        [32, -94, 24],
+        [18, -84, 22],
+      ]),
+      lw('M80 -186Q70 -182 62 -184', 0.6),
     ),
-    px('legN', 'legBN', 4, scales, ...hind([-10, -96], [16, -58], [-4, -16], 24)),
+    px('legN', 'legBN', 4, scales, ...hind([-14, -106], [16, -60], [-12, -16], 20, 22)),
     px(
       'head',
       'head',
       5,
       scales,
-      horn(52, -238, 34, -266, 9),
-      horn(72, -238, 72, -268, 9),
-      el('base', 64, -216, 32, 26, -8),
-      pa('base', 'M74 -238Q114 -232 128 -212Q126 -200 116 -198L74 -196Z'),
-      sub(pa('second', 'M70 -202L122 -204Q118 -190 100 -188Q80 -188 66 -194Z'), 0.5),
-      ln('M76 -202Q98 -202 124 -208'),
-      ...claws('extra', [[108, -204]], 11, 96, 0.1),
-      lw('M54 -234Q68 -238 80 -230', 0.7),
-      lw('M114 -224Q118 -222 120 -218', 0.7),
+      horn(78, -246, 58, -276, 10),
+      horn(96, -246, 98, -278, 10),
+      el('base', 92, -224, 32, 26, -8),
+      pa('base', 'M100 -246Q142 -240 156 -220Q154 -208 144 -206L100 -204Z'),
+      sub(pa('second', 'M96 -210L150 -212Q146 -198 128 -196Q108 -196 92 -202Z'), 0.5),
+      ln('M102 -210Q126 -210 152 -216'),
+      ...claws('extra', [[136, -212]], 12, 96, 0.1),
+      lw('M80 -242Q94 -246 106 -238', 0.7),
+      lw('M142 -232Q146 -230 148 -226', 0.7),
     ),
-    px('armN', 'armN', 6, scales, ...arm([26, -138], [44, -120], [60, -114], 9)),
+    px('armN', 'armN', 6, scales, ...arm([38, -136], [58, -118], [76, -110], 10)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [64, -222],
-      [82, -224],
+      [92, -230],
+      [110, -232],
     ],
-    size: 23,
+    size: 24,
     iris: 'accent',
   },
-  head: [66, -216],
-  mouth: [126, -206],
-  center: [-6, -120],
+  head: [94, -224],
+  mouth: [154, -214],
+  center: [-2, -124],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
   hook: 'a fan crest of three concentric violet rings behind the head',
   batch: 'P11',
-  k: 0.86,
-  dx: 2,
+  k: 0.77,
+  dx: -2,
 });
 
 export default {

@@ -94,8 +94,10 @@ function frill(
   }
   for (let j = I.length - 1; j >= 0; j--) d += `L${f(I[j] as [number, number])}`;
   const out: Prim[] = [pa(o.fill ?? 'second', `${d}Z`)];
+  const dropAt = o.drops ?? [];
   if (ribs)
     for (let j = 0; j < O.length; j++) {
+      if (dropAt.includes(j)) continue;
       const [x, y, r] = pts[i0 + j] as P;
       const [nx, ny] = normal(pts, i0 + j);
       const o = O[j] as [number, number];
@@ -104,18 +106,14 @@ function frill(
       out.push(lw(`M${r1(sx)} ${r1(sy)}L${r1(sx + (o[0] - sx) * 0.82)} ${r1(sy + (o[1] - sy) * 0.82)}`, 0.6));
     }
   for (const j of o.drops ?? []) {
-    const [x, y] = pts[i0 + j] as P;
-    const p = O[j] as [number, number];
-    const l = Math.hypot(p[0] - x, p[1] - y) || 1;
-    const ux = (p[0] - x) / l;
-    const uy = (p[1] - y) / l;
-    // A venom drop hanging off the rib tip, its point on the tip.
-    const c: [number, number] = [p[0] + ux * 9, p[1] + uy * 9];
+    // A venom drip hanging straight down from the rib tip: a point at the tip, a round bulb below.
+    const [x, y] = O[j] as [number, number];
+    const q = (dx: number, dy: number) => `${r1(x + dx)} ${r1(y + dy)}`;
     out.push(
       sub(
         pa(
           'accent',
-          `M${f(p)}Q${r1(c[0] + uy * 8)} ${r1(c[1] - ux * 8)} ${r1(c[0] + ux * 6)} ${r1(c[1] + uy * 6)}Q${r1(c[0] - uy * 8)} ${r1(c[1] + ux * 8)} ${f(p)}Z`,
+          `M${q(0, 0)}C${q(4, 8)} ${q(9, 13)} ${q(8, 19)}C${q(7, 25)} ${q(-7, 25)} ${q(-8, 19)}C${q(-9, 13)} ${q(-4, 8)} ${q(0, 0)}Z`,
         ),
         0.45,
       ),

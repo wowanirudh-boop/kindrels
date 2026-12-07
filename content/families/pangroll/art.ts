@@ -26,28 +26,47 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 const top = (cx: number, cy: number, rx: number, ry: number, x: number, rim: number) =>
   cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)) - rim;
 
-/** A raised steel band across the dome between x0 and x1, its sides fanning down to the skirt at yb. */
+/**
+ * A slice of the dome between x0 and x1 (a shield or a band): its top follows the dome raised by
+ * `rim`, its sides bow forward like rings round a barrel and meet the skirt at yb.
+ */
+function slice(
+  d0: { cx: number; cy: number; rx: number; ry: number },
+  x0: number,
+  x1: number,
+  yb: number,
+  rim: number,
+  fill: 'base' | 'accent',
+  bow = 5,
+) {
+  const { cx, cy, rx, ry } = d0;
+  const foot = (x: number) => r1(cx + (x - cx) * 0.9);
+  const t0 = top(cx, cy, rx, ry, x0, rim);
+  const t1 = top(cx, cy, rx, ry, x1, rim);
+  let d = `M${foot(x0)} ${yb}Q${r1(x0 + bow)} ${r1((t0 + yb) / 2)} ${r1(x0)} ${r1(t0)}`;
+  for (let i = 1; i <= 6; i++) {
+    const x = x0 + ((x1 - x0) * i) / 6;
+    d += `L${r1(x)} ${r1(top(cx, cy, rx, ry, x, rim))}`;
+  }
+  d += `Q${r1(x1 + bow)} ${r1((t1 + yb) / 2)} ${foot(x1)} ${yb}Q${r1((foot(x0) + foot(x1)) / 2)} ${yb + 5} ${foot(x0)} ${yb}Z`;
+  return sub(pa(fill, d), 0.6);
+}
+
+/** A steel band set in the shell: the slice and a bevel line along its front third. */
 function band(
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
+  d0: { cx: number; cy: number; rx: number; ry: number },
   x0: number,
   x1: number,
   yb: number,
   rim: number,
 ) {
-  const foot = (x: number) => r1(cx + (x - cx) * 0.82);
-  let d = `M${foot(x0)} ${yb}`;
-  for (let i = 0; i <= 4; i++) {
-    const x = x0 + ((x1 - x0) * i) / 4;
-    d += `L${r1(x)} ${r1(top(cx, cy, rx, ry, x, rim))}`;
-  }
-  d += `L${foot(x1)} ${yb}Q${r1((foot(x0) + foot(x1)) / 2)} ${yb + 6} ${foot(x0)} ${yb}Z`;
-  const xm = x0 + (x1 - x0) * 0.6;
+  const xm = x0 + (x1 - x0) * 0.62;
   return [
-    sub(pa('accent', d), 0.6),
-    lw(`M${r1(xm)} ${r1(top(cx, cy, rx, ry, xm, rim - 4))}L${foot(xm)} ${yb - 4}`, 0.6),
+    slice(d0, x0, x1, yb, rim, 'accent'),
+    lw(
+      `M${r1(xm)} ${r1(top(d0.cx, d0.cy, d0.rx, d0.ry, xm, rim - 5))}Q${r1(xm + 5)} ${r1((top(d0.cx, d0.cy, d0.rx, d0.ry, xm, 0) + yb) / 2)} ${r1(d0.cx + (xm - d0.cx) * 0.9)} ${yb - 5}`,
+      0.6,
+    ),
   ];
 }
 
@@ -145,22 +164,31 @@ const pangroll = form({
       'body',
       3,
       shell,
-      el('base', D.cx, D.cy, D.rx, D.ry),
+      el('base', D.cx, D.cy + 6, D.rx, D.ry - 12),
       sub(pa('base', 'M-98 -64Q-104 -30 -92 -24Q-8 -14 82 -24Q92 -34 86 -60Q-6 -42 -98 -64Z'), 0.5),
+      slice(D, -94, -40, -40, 0, 'base', 6),
       lw('M-90 -42Q-82 -36 -72 -40Q-62 -32 -50 -36Q-40 -30 -28 -34', 0.6),
       lw('M30 -32Q40 -28 50 -34Q60 -28 70 -36', 0.6),
-      tiles(-66, -126, -60, -10),
-      tiles(-44, -142, -58, -8),
-      tiles(52, -130, -60, 10),
+      tiles(-70, -126, -60, -8),
+      tiles(-54, -138, -58, -6),
     ),
     px(
       'bands',
       'body',
       4,
       { ...shell, role: 'hook' },
-      ...band(D.cx, D.cy, D.rx, D.ry, -33, -19, -36, 10),
-      ...band(D.cx, D.cy, D.rx, D.ry, -8, 7, -36, 12),
-      ...band(D.cx, D.cy, D.rx, D.ry, 18, 32, -36, 10),
+      ...band(D, -40, -24, -38, 5),
+      ...band(D, -18, -2, -38, 6),
+      ...band(D, 4, 20, -38, 5),
+    ),
+    px(
+      'shieldF',
+      'body',
+      4.5,
+      shell,
+      slice(D, 20, 79, -40, 0, 'base', 6),
+      tiles(40, -142, -58, 6),
+      tiles(58, -128, -60, 8),
     ),
     px(
       'legs',
@@ -186,7 +214,7 @@ const pangroll = form({
   center: [-8, -84],
   motion: motion('bob', 'pounce', 0.5, 0.04),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'three raised bevelled steel bands across the domed shell',
+  hook: 'three bevelled steel bands set across the middle of the domed shell',
   batch: 'P11',
   k: 0.88,
   dx: -8,

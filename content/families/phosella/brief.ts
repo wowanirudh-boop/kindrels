@@ -28,7 +28,8 @@ export const brief: FamilyBrief = {
     'dark wine glossy skin',
     'orange-yellow toxin gland bulbs: a big parotoid gland behind each eye and blotches along the back',
     'broad flat head with a wide mouth line and bulging yellow-ringed eyes',
-    'splayed legs with round-tipped toes, a long tail',
+    'a pale yellow belly band with transverse seams, costal grooves along the flank',
+    'sprawling legs with splayed round-tipped toes, a long tail',
   ],
   eyes: 'round, bulging on top of the head, yellow iris',
   stages: [

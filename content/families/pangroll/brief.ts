@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     metal: 'straight-edged steel bands with bevels, a riveted ring, gunmetal and brass',
   },
-  hook: 'three raised bevelled steel bands across a domed shell (stage 1), fused into one riveted flywheel ring around the body (stage 2)',
+  hook: 'three bevelled steel bands set into the middle of a domed shell between its front and rear shields (stage 1), fused into one riveted flywheel ring around the body (stage 2)',
   anchors: [
     'gunmetal domed shell with tiled front and rear shields',
     'pink-tan face with a long tapering snout and tall upright ears',

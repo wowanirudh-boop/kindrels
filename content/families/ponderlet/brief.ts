@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'dragon'],
       change:
-        'grows tall and long-necked; adds a row of triangular violet back plates, the disc becomes a fan of three concentric rings',
+        'grows into a forward-leaning raptor with a long neck and tail and a raised sickle claw on each foot; adds a row of triangular violet back plates, the disc becomes a fan of three concentric rings',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],
