@@ -113,7 +113,7 @@ export const STARWELL_CATALOG: RegionCatalog = {
     'hauntmite',
     'hauntlamp',
     'hauntcandle',
-    'oastchick',
+    'oasthatch',
     'oastrunner',
     'oastcrown',
     'clackpip',

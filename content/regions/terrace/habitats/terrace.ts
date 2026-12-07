@@ -129,7 +129,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('cobblecalf', 20, L.shingle), // rock
       slot('tarnewtle', 15, L.shingle), // poison, dark
       slot('clackpip', 15, L.shingle), // metal, astra
-      slot('cowlspin', 15, L.shingle, night), // dark
+      slot('cowlwhip', 15, L.shingle, night), // dark
       slot('oakshoot', 12, L.shingle), // grass, metal
       slot('axomere', 10, L.shingle), // psychic
       slot('aurapuff', 5, L.shingle, rare), // light

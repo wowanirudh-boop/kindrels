@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'voidhatch',
       root: 'voidhatch',
-      forms: ['voidhatch', 'voidlidder'],
+      forms: ['voidhatch', 'voidcradle'],
       homeRegion: 'first-wilds',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
           {
-            to: 'voidlidder',
+            to: 'voidcradle',
             ep: 160,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'voidlidder',
+        id: 'voidcradle',
         index: 416,
         familyId: 'voidhatch',
         stage: 2,
         final: true,
-        name: 'Voidlidder',
+        name: 'Voidcradle',
         types: ['terra', 'dark'],
         base: {
           hp: 72,
@@ -503,7 +503,7 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
-        formId: 'voidlidder',
+        formId: 'voidcradle',
         habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
         climates: ['arid'],
         underground: true,
@@ -516,6 +516,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   voidhatch:
     'A wolf spider mother of the red-rock desert burrows: a stout, hairy, rust-umber hunter with two big forward eyes that drags a round pale egg sac behind it from its spinnerets. Grown, it rears at the rim of its burrow with its front legs raised, its back heaped with riding spiderlings.',
-  voidlidder:
+  voidcradle:
     'Grows big and rears at the rim of its burrow, front legs raised and fangs bared. Desert herders step around a pale ball rolling over the red sand at dusk: a Voidhatch is never far behind its egg sac.',
 };

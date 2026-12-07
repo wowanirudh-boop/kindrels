@@ -100,7 +100,7 @@ const night = (): Pick<HabitatSlot, 'periods'> => ({ periods: ['evening', 'night
 export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   // Volcanic badlands (hot).
   habitat('cinderfall-ashscrub', 'hot', 'ash scrub', 'walk', false, L.cinderfall, [
-    ['oastchick', 35],
+    ['oasthatch', 35],
     ['logcub', 30],
     ['tuffcub', 25],
     ['charlug', 20],
@@ -171,7 +171,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wallowmud', 30],
     ['rubbun', 20],
     ['jaspling', 8, 'rare'],
-    ['ammorbit', 4, 'very-rare'],
+    ['crinoplume', 4, 'very-rare'],
   ]),
   habitat('fossil-grit', 'arid', 'bone grit', 'walk', false, L.fossil, [
     ['eonfern', 30],
@@ -242,7 +242,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['jotquoll', 35],
     ['wallowmud', 25],
     ['hailcub', 20, 'uncommon'],
-    ['ammorbit', 4, 'very-rare'],
+    ['crinoplume', 4, 'very-rare'],
   ]),
   habitat('magma-gallery', 'hot', 'lava galleries', 'walk', true, L.magma, [
     ['rakulit', 35],

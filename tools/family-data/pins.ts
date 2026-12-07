@@ -40,7 +40,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  cowlspin: {
+  cowlwhip: {
     concept:
       'A raft-fishing spider of the mangrove pools: a hooded front body, hooked fangs and pale crescent markings on a near-black back.',
     hook: 'a hooded front body: the carapace arches forward over the eyes like a cowl with a pale crescent rim',
@@ -50,9 +50,9 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'the thin crescent of a new moon over dark water',
     ],
     habitats: ['mangrove pools', 'still water under stilt towns'],
-    lore: 'Barge children say a Cowlspin under the pier counts every footstep; by the hundredth it knows you.',
+    lore: 'Barge children say a Cowlwhip under the pier counts every footstep; by the hundredth it knows you.',
     stages: {
-      cowlspin: {
+      cowlwhip: {
         change:
           'base: a small hooded spider standing low on eight arching legs, two pale crescents on its back',
         anatomy: ['legs', 'jaws'],
@@ -308,7 +308,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  sablespin: {
+  sablepinch: {
     concept:
       'A bunker spider with black-iron legs ribbed like rebar and a raised abdomen marked with a silver crescent; it grows a bevelled plated dome.',
     hook: 'a high raised abdomen with a big silver crescent, plated into a bevelled dome at stage 2',
@@ -320,7 +320,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     habitats: ['the old bunkers', 'metro service tunnels'],
     lore: 'Bunker guards learned to read the silver crescent in the dark as a warning, not a moon.',
     stages: {
-      sablespin: {
+      sablepinch: {
         change: 'base: a round-bodied spider with a high rounded abdomen and a silver crescent',
         anatomy: ['legs', 'jaws'],
       },
@@ -397,7 +397,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
           'base: a stout spider, plump ribbed abdomen ending in a round flat sand-clay lid, bulbous jaws with a fang and rake spines, eight thick jointed legs',
         anatomy: ['legs', 'jaws'],
       },
-      voidlidder: {
+      voidcradle: {
         change:
           'grows big and heavy and rears its front up, front legs raised and larger fangs bared; the abdomen is now armoured in overlapping sand-clay stone plates that lead back to a broader lid',
         anatomy: ['legs', 'jaws', 'shell'],
@@ -766,7 +766,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  ammorbit: {
+  crinoplume: {
     concept:
       'A living ammonite out of the fossil cliffs: a knob-keeled spiral shell of night indigo dotted with pale stars, and a soft cream-pink body with a hood, big eyes and a fan of tentacles that swims low over the estuary floor.',
     hook: 'a large spiral shell with a knobbed keel, ribbed whorls and pale star dots, the body peeking from its mouth',
@@ -776,16 +776,16 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'orbit diagrams and star charts: rings circling a centre, dot clusters',
     ],
     habitats: ['tidal estuary pools below the fossil cliffs', 'flooded primordial caverns'],
-    lore: 'Ammorbit shells wash out of the fossil cliffs after storms, and some of them are still alive.',
+    lore: 'Crinoplume shells wash out of the fossil cliffs after storms, and some of them are still alive.',
     stages: {
-      ammorbit: {
+      crinoplume: {
         change:
           'single form: shell up and behind, the hooded head and tentacles reaching forward, swimming low',
         anatomy: ['shell', 'tentacles', 'floating'],
       },
     },
   },
-  wraithcoil: {
+  conewraith: {
     concept:
       'The wanderer of the fossil cliffs: the ghost of an ancient coiled-shell cephalopod, a great ribbed spiral shell in pale spectral lilac with a dusky glow at its heart, a hooded mantle over one glowing eye, and many trailing tentacles that fade into wisps as it drifts above the ground.',
     hook: 'a great ribbed spiral (ammonite) shell with inner whorls and a dusky glow at the navel',
@@ -795,9 +795,9 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'will-o-the-wisp lights drifting over old ground at night',
     ],
     habitats: ['First Wilds fossil cliffs at night', 'primordial caverns (fossil galleries)'],
-    lore: 'Fossil hunters on the cliffs leave the best spirals where they lie: the Wraithcoil comes back at night to look for its shell.',
+    lore: 'Fossil hunters on the cliffs leave the best spirals where they lie: the Conewraith comes back at night to look for its shell.',
     stages: {
-      wraithcoil: {
+      conewraith: {
         change:
           'single legendary form: a ribbed spiral shell with three inner whorls, a dusky hood over a pale head with one glowing eye, five trailing tentacles that fray into glowing wisps (hook: the shell; features: the hood and the tentacles)',
         anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
@@ -1026,7 +1026,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  chandlewisp: {
+  chimarrow: {
     concept:
       'A nodding ghost-pipe mushroom bud of the flooded catacombs that drifts on wisps instead of roots, luring with a bead of marsh-gas flame at its cap tip.',
     hook: 'a nodding hooked cap whose lowest tip holds a floating bead of green marsh-gas flame',
@@ -1037,7 +1037,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     habitats: ['flooded catacombs', 'dark reed mazes at dusk'],
     lore: 'Lantern-barge pilots steer away from green lights low on the water: they are Candlecaps, and they follow.',
     stages: {
-      chandlewisp: {
+      chimarrow: {
         change: 'single form: nodding waxy cap, root-arms, wisp stem, marsh-gas bead',
         anatomy: ['floating', 'hands'],
       },
@@ -1184,7 +1184,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  croakbrawl: {
+  spurbrawl: {
     concept:
       'An upright cane-toad wrestler of the lantern-barge docks: a squat warty olive body on bent webbed legs, huge wedge forearms ending in knuckled fists, a wide jaw, and swollen violet poison glands behind the eyes and on the shoulders that bead with venom when it squares up.',
     hook: 'huge wedge forearms ending in knuckled fists, with swollen violet venom glands behind the eyes',
@@ -1197,9 +1197,9 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'dock pilings and mooring posts',
       'canal locks of the iron capital',
     ],
-    lore: 'Barge hands settle disputes by whose Croakbrawl blinks first; nobody touches the loser’s shoulders for a day.',
+    lore: 'Barge hands settle disputes by whose Spurbrawl blinks first; nobody touches the loser’s shoulders for a day.',
     stages: {
-      croakbrawl: {
+      spurbrawl: {
         change:
           'single stage: a squat upright toad in a wrestler’s stance, one fist forward and one raised in guard',
         anatomy: ['hands', 'legs', 'jaws'],
@@ -1315,7 +1315,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  oastchick: {
+  oasthatch: {
     concept:
       'A flightless cassowary-like bird whose casque is a smouldering kiln coal, growing from a nub on a striped chick to a tall glowing crown.',
     hook: 'the casque: a nub, then a flame-swept ember crest, then a tall glowing kiln-coal crown',
@@ -1334,7 +1334,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     ],
     lore: 'Ruin villagers bank their cooking fires with a coal an Oastcrown has shed from its casque.',
     stages: {
-      oastchick: {
+      oasthatch: {
         change: 'base: a round downy chick with charcoal stripes and a stubby casque nub',
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
       },
@@ -1515,7 +1515,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  muckpad: {
+  muckdrift: {
     concept:
       'A slow river manatee of the flooded forest that lets a giant rimmed water lily grow on its back; the old ones carry a whole floating lily garden with a white-to-pink flower.',
     hook: 'a giant rimmed lily pad growing on its back',
@@ -1531,7 +1531,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     ],
     lore: 'Boat children in the walkway towns lay their wishes on a Muckbloom’s pads; if the flower turns pink by morning the wish is kept.',
     stages: {
-      muckpad: {
+      muckdrift: {
         change: 'base: a young manatee carrying one rimmed lily pad on its back',
         anatomy: ['fins', 'jaws', 'tail'],
       },

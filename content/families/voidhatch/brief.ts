@@ -16,13 +16,13 @@ export const brief: FamilyBrief = {
   habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
   plan: 'arachnid',
   motion:
-    'breathe idle; Voidhatch pounces from a low crouch, Voidlidder lunges down from its rearing pose at the burrow rim',
+    'breathe idle; Voidhatch pounces from a low crouch, Voidcradle lunges down from its rearing pose at the burrow rim',
   typeLogic:
     'Terra: a ground hunter that digs a burrow in the red-rock sand, coloured like rust-stained stone with a sand stripe. Dark: a night hunter that waits in the dark of its burrow, with big dark eyes and amber fangs.',
   palette: { base: '#7E4A30', second: '#DCC08F', accent: '#F0A830', extra: '#2E1E16' },
   typeCueSlot: 'second',
   shapeCues: {
-    terra: 'sand stripe and sand chevrons on rust-umber, a dark burrow mouth under Voidlidder',
+    terra: 'sand stripe and sand chevrons on rust-umber, a dark burrow mouth under Voidcradle',
     dark: 'two big dark forward eyes, a burrow-dark hole, amber fangs glinting',
   },
   hook: 'a stout rust-umber wolf spider dragging a round pale egg sac at its spinnerets',
@@ -45,8 +45,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('voidlidder'),
-      name: 'Voidlidder',
+      formId: formId('voidcradle'),
+      name: 'Voidcradle',
       stage: 2,
       from: formId('voidhatch'),
       cls: 'l',

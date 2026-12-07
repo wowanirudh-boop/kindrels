@@ -583,7 +583,7 @@
           "types": ["poison", "ghost"]
         }
       ],
-      "family": "chandlewisp"
+      "family": "chimarrow"
     },
     {
       "slot": "tw-x1-02",
@@ -2857,7 +2857,7 @@
           "types": ["water", "grass"]
         }
       ],
-      "family": "muckpad"
+      "family": "muckdrift"
     },
     {
       "slot": "ca-x2-03",
@@ -4209,7 +4209,7 @@
           "types": ["metal", "dark"]
         }
       ],
-      "family": "sablespin"
+      "family": "sablepinch"
     },
     {
       "slot": "ic-x2-07",
@@ -4491,7 +4491,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": "wraithcoil"
+      "family": "conewraith"
     },
     {
       "slot": "fw-x3-01",
@@ -5009,7 +5009,7 @@
           "types": ["astra"]
         }
       ],
-      "family": "ammorbit"
+      "family": "crinoplume"
     },
     {
       "slot": "fw-x1-03",
@@ -6083,7 +6083,7 @@
           "regionalBranch": "canopy"
         }
       ],
-      "family": "oastchick"
+      "family": "oasthatch"
     },
     {
       "slot": "sh-3-25",
@@ -7293,7 +7293,7 @@
           "types": ["dark"]
         }
       ],
-      "family": "cowlspin"
+      "family": "cowlwhip"
     },
     {
       "slot": "sh-2-13",
@@ -8840,7 +8840,7 @@
           "types": ["poison", "fighting"]
         }
       ],
-      "family": "croakbrawl"
+      "family": "spurbrawl"
     },
     {
       "slot": "sh-1-16",

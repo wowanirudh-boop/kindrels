@@ -72,7 +72,7 @@ export const CANOPY_COUNCIL: readonly TrainerDef[] = [
     team: [
       m('langlet', { form: 'langrampart' }),
       m('nectwade'),
-      m('muckpad'),
+      m('muckdrift'),
       m('nacrab', { form: 'nacrestone' }),
       m('newtflick'),
       m('ohmbarb', { form: 'ohmgulper' }),
@@ -91,7 +91,7 @@ export const CANOPY_COUNCIL: readonly TrainerDef[] = [
     cls: 'naturalist',
     ai: 'strategist',
     team: [
-      m('oastchick', { form: 'oastcrown' }),
+      m('oasthatch', { form: 'oastcrown' }),
       m('logcub'),
       m('charlug', { form: 'chartusk' }),
       m('meltbead'),

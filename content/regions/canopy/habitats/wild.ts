@@ -168,7 +168,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'water',
     slots: [
       slot('nectwade', 35, L.aqueduct), // water: aqueduct
-      slot('muckpad', 30, L.aqueduct), // water/grass: flooded forest
+      slot('muckdrift', 30, L.aqueduct), // water/grass: flooded forest
       slot('nimbdip', 20, L.aqueduct), // air/water: aqueduct
       slot('ebbpinch', 15, L.aqueduct), // water: stream beds
       slot('nacrab', 12, L.aqueduct, 'uncommon'), // water/rock: aqueduct
@@ -186,7 +186,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('clodskip', 28, L.reef), // terra: mud flats
       slot('tuskpup', 20, L.reef), // rock: breakwaters, river stones
       slot('lunspur', 15, L.reef), // fighting: river stones, piers
-      slot('cowlspin', 12, L.reef, 'uncommon'), // dark: mangrove pools
+      slot('cowlwhip', 12, L.reef, 'uncommon'), // dark: mangrove pools
       slot('lampip', 12, L.reef, 'uncommon', { periods: NIGHT }), // light: harbour lanes at night
       slot('aurapuff', 3, L.reef, 'rare'), // light, single stage: sunny coastal shallows
     ],
@@ -200,7 +200,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'water',
     slots: [
       slot('langlet', 35, L.reef), // water: kelp, rocky floors
-      slot('muckpad', 20, L.reef), // water/grass: mangrove river mouth
+      slot('muckdrift', 20, L.reef), // water/grass: mangrove river mouth
       slot('nimbdip', 18, L.reef), // air/water: mangrove river mouth
       slot('orbwade', 15, L.reef, 'uncommon'), // astra: mangrove river mouth
       slot('tinsbill', 15, L.reef, 'uncommon', { periods: NIGHT }), // light/electric: reed margins at night
@@ -322,7 +322,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('oastchick', 30, L.caldera), // fire: lava tubes, terraces
+      slot('oasthatch', 30, L.caldera), // fire: lava tubes, terraces
       slot('charlug', 20, L.caldera), // normal/fire: charcoal clearings
       slot('hailcub', 18, L.caldera), // rock/astra: crater rims
       slot('outcrag', 15, L.caldera), // fighting/rock: caldera
@@ -339,7 +339,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('meltbead', 30, L.tubes), // bug/fire: lava tubes
-      slot('oastchick', 25, L.tubes), // fire: lava tubes
+      slot('oasthatch', 25, L.tubes), // fire: lava tubes
       slot('noxfuzz', 15, L.tubes), // poison/bug: lava tubes
       slot('outcrag', 15, L.tubes), // fighting/rock: lava tubes
       slot('obsipede', 5, L.tubes, 'rare'), // fire, single stage: lava tubes
@@ -372,7 +372,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
   exclusive: ids(
     'mantlegrip meandrel mournloom murkshroud moonwisp mesmit mesmerhum mesmeray mulchip mulchant ' +
       'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
-      'moxidart moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
+      'moxidart moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckdrift muckbloom ' +
       'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
       'maulbruin maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
       'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
@@ -383,12 +383,12 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'onyxcoil onyxwhorl onyxspire hailcub hailbrawn hailcrater heedkit heedmeer heedwatch cirrip ' +
       'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
       'loamhulk jotquoll jotstalk jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
-      'logcub logsmolder logblaze nubhowl nubbellow nubthunder oastchick oastrunner oastcrown nimbdip ' +
+      'logcub logsmolder logblaze nubhowl nubbellow nubthunder oasthatch oastrunner oastcrown nimbdip ' +
       'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadethorn ' +
       'jadefrond langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
       'jetwisp jetswift jetcyclone riftspin riftweave riftloom thrumbit thrumcoil thrumline oozeskip ' +
       'oozewade oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
-      'tinselstilt fieldbore fieldtusk cowlspin cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
+      'tinselstilt fieldbore fieldtusk cowlwhip cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
       'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
       'rivlantern threnwhelp threndrake lunspur lunbrute nacrab nacrestone outcrag outbastion ' +
       'noctkit noctvolt jaspling jaspermaw tumbhare tumblebuck ohmbarb ohmgulper tuskpup tuskboulder ' +

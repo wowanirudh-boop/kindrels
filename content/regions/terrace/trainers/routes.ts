@@ -151,7 +151,7 @@ const ROWS: readonly RouteRow[] = [
     area: 'saltstair',
     at: [29, 14, 'down'],
     rel: [150, 170],
-    team: ['aurapuff', 'cowlspin'],
+    team: ['aurapuff', 'cowlwhip'],
     aiProfile: 'counterSpecialist',
     classId: 'naturalist',
     intro: 'I study what washes in. You washed in.',

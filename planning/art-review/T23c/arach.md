@@ -39,7 +39,7 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
 | Family | Reading | Stage IoU | Judgment (what is still weak at 48 px) |
 |---|---|---|---|
 | brookskip | raft spider on the water film | 40 | Low and star-spread now, columns gone. The striped head and abdomen look alike at card size, and Brookweaver is a low mound plus the raised drumming legs. |
-| cowlspin | whip scorpion (vinegaroon) | 26 | Distinct whip tail and raised spiny palps. Stage 1 can read as a cat with its tail up, and the hood crescent is small. |
+| cowlwhip | whip scorpion (vinegaroon) | 26 | Distinct whip tail and raised spiny palps. Stage 1 can read as a cat with its tail up, and the hood crescent is small. |
 | dartmite | jumping spider | 41–57 | The big front eyes and boxy head read. Dartmite and Dartlunge differ mainly by tilt and the raised hind knee, and the steel cap is close to a helmet. |
 | gnashnip | sun spider | 37 | Huge forward jaws read; legs fan from one thorax. The lime palp tips can read as antennae, and Gnashfang's crossed jaws read as one big gape. |
 | itchspin | velvet mite, spider-mite branch, questing branch | 52–60 | The red plush mite with no waist is clearly not a spider. Itchweaver's silk tent can read a little like a skirt. |
@@ -49,7 +49,7 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
 | mudlid | trapdoor spider (concept kept) | 33–44 | The lid now reads as a lid at every stage: a drum, then held open, then upright behind. Mudlid is "a mound with a spider on it", and Mudvault's upright lid can read as a shield. |
 | noxfuzz | tarantula (four forms) | 34–61 | The hairy purple tarantula reads, and all four forms share one hue. Noxcinder versus Noxfuzz is the closest pair (61%). Noxdread's hair cloud reads as tufts rather than flying hairs. |
 | riftspin | bolas spider | 42–50 | Crystal knobs and glowing bolas are unique. Riftloom hangs from a bridge (hover idle), and its swinging bolas can still pass for limbs at a glance. |
-| sablespin | pseudoscorpion | 39 | Long pincer arms and no tail; steel-blue, not black. The stage 1 pincers point up like crane arms (an aspect-cap effect) and look a little mechanical. |
+| sablepinch | pseudoscorpion | 39 | Long pincer arms and no tail; steel-blue, not black. The stage 1 pincers point up like crane arms (an aspect-cap effect) and look a little mechanical. |
 | spindot | spiny orb-weaver | 27 | The star plate and the head-down web hub are the strongest change in the cluster. The face now sits in front of the plate. |
 | tenebrit | harvestman | 42 | The tiny plum body is slung high, feet are spread in depth, and Tenebrach is a big body bobbed low. The legs stay at the lint's 10-unit floor, so they cannot go hair-thin, and the stage 1 legs still form a loose column set. |
 | voidhatch | wolf spider mother | 40 | The egg sac, then the spiderlings on its back, carry the identity. The low wide stance replaced the arch. The brown stays near mudlid's, but posture and props differ. |
@@ -60,8 +60,8 @@ Track T23c-arach, 2026-12-07. The source is blind review B1 (§5, gate 4): about
 - **Brown cluster:** brookskip is now olive. Mudlid (warm ochre) and voidhatch (rust umber) stay brown, but their posture and props differ (a stone lid, an egg sac).
 - **Thick legs:** the 10-unit minimum feature thickness (`CAPS.minThickness`) keeps every leg about as thick as the old ones. That limits how thin a harvestman or net-caster leg can look.
 - **Names to review with N1, not renamed here:**
-  - cowlspin: a whip scorpion does not spin; Cowlwhip was suggested.
-  - sablespin: loose fit; Sablepinch was suggested.
-  - voidlidder (N1's new id): "lidder" belongs to the old trapdoor concept; Voidbrood or Voidmother were suggested.
+  - cowlwhip: a whip scorpion does not spin; Cowlwhip was suggested.
+  - sablepinch: loose fit; Sablepinch was suggested.
+  - voidcradle (N1's new id): "lidder" belongs to the old trapdoor concept; Voidbrood or Voidmother were suggested.
   - lycespin: the "lyce" (wolf-spider) root fits a crab spider loosely; Heathcrab was suggested.
 - **B1's blind quizzes were not re-run.** These judgments are the lead's own, made with knowledge of the intent.

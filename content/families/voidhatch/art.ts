@@ -96,7 +96,7 @@ const voidhatch = form({
   hook: 'a low, wide-legged rust-umber wolf spider holding a round pale egg sac up at its spinnerets',
 });
 
-/* Voidlidder: big, rearing at the rim of its burrow, front legs raised, spiderlings on its back. */
+/* Voidcradle: big, rearing at the rim of its burrow, front legs raised, spiderlings on its back. */
 const BROOD: XY[] = [
   [-92, -104],
   [-76, -126],
@@ -110,8 +110,8 @@ const BROOD: XY[] = [
   [-40, -88],
 ];
 
-const voidlidder = form({
-  id: 'voidlidder',
+const voidcradle = form({
+  id: 'voidcradle',
   family,
   plan: 'arachnid',
   cls: 'l',
@@ -249,5 +249,5 @@ const voidlidder = form({
 
 export default {
   provenance: provenance('content/families/voidhatch/brief.ts', 'T23c', 2),
-  arts: [voidhatch, voidlidder],
+  arts: [voidhatch, voidcradle],
 } satisfies FormArtModule;
