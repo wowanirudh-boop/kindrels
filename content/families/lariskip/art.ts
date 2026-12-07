@@ -1,0 +1,366 @@
+import type { FormArtModule } from '../../../src/contracts/art';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  feathers,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  scaleRows,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
+
+type XY = [number, number];
+const family = 'lariskip';
+/** Snow-white body, sky-grey mantle, lemon bill, ink wingtips and legs. */
+const palette = { base: '#F2F5F8', second: '#9DB4C8', accent: '#F2C230', extra: '#2A3242' };
+const burrow = { base: '#F2F5F8', second: '#8A6A4C', accent: '#F2C230', extra: '#5A3F8E' };
+const down = { surface: 'fur' } as const;
+const r1 = (v: number) => Math.round(v);
+
+/** A webbed foot: three toes fanning from the ankle with two toe seams. */
+const foot = (x: number, y: number, w: number, fill: 'extra' | 'accent' = 'extra') => [
+  sub(po(fill, x - 4, y - 8, x + w, y - 3, x + w - 3, y + 5, x - w * 0.3, y + 5), 0.5),
+  lw(`M${x + 2} ${y - 4}L${r1(x + w * 0.6)} ${y + 3}`, 0.7),
+  lw(`M${x + 2} ${y - 5}L${r1(x + w * 0.85)} ${y - 1}`, 0.7),
+];
+
+/** A black leg: shin capsule and webbed foot on the ground. */
+const leg = (hx: number, hy: number, ax: number, w: number, r = 8) => [
+  ca('extra', hx, hy, ax, -8, r, r * 0.8),
+  ...foot(ax - 6, -6, w),
+];
+
+/** A slim gull bill from the face to a hooked tip, with the gape seam and a nostril. */
+const bill = (x: number, y: number, len: number, h: number, down = 4) => [
+  pa(
+    'accent',
+    `M${x} ${y - h}C${x + len * 0.5} ${y - h * 0.9} ${x + len * 0.9} ${y - h * 0.4} ${x + len} ${y + down}C${x + len * 0.8} ${y + h * 0.5} ${x + len * 0.4} ${y + h * 0.8} ${x} ${y + h * 0.7}Z`,
+  ),
+  lw(`M${x + 2} ${y + 1}Q${x + len * 0.5} ${y + 2} ${x + len * 0.92} ${y + down * 0.6}`, 0.8),
+  lw(`M${x + len * 0.25} ${y - h * 0.4}L${x + len * 0.45} ${y - h * 0.35}`, 0.6),
+];
+
+/**
+ * A folded wing from shoulder `s` to tip `t`: ink primaries fan past the tip, grey coverts over
+ * their roots with a feather seam.
+ */
+function folded(s: XY, t: XY, w: number, ink = 'extra' as const) {
+  const a = (Math.atan2(t[1] - s[1], t[0] - s[0]) * 180) / Math.PI;
+  const len = Math.hypot(t[0] - s[0], t[1] - s[1]);
+  const m: XY = [s[0] + (t[0] - s[0]) * 0.5, s[1] + (t[1] - s[1]) * 0.5];
+  return [
+    ...feathers(ink, m, a - 7, a + 5, 3, len * 0.55, w * 0.42),
+    lf('second', s[0], s[1], r1(s[0] + (t[0] - s[0]) * 0.72), r1(s[1] + (t[1] - s[1]) * 0.72), w, -5),
+    sub(lf('second', s[0] + 4, s[1] + 4, r1(m[0]), r1(m[1]), w * 0.66, -4), 0.5),
+  ];
+}
+
+/**
+ * An open crescent wing: a row of grey secondaries hanging from the arm (shoulder `s` to wrist
+ * `wr`), the arm over their roots, and primaries fanning from the wrist between angles a0..a1:
+ * grey feathers over longer ink ones, so only the tips are dipped in ink.
+ */
+function crescent(
+  s: XY,
+  wr: XY,
+  a0: number,
+  a1: number,
+  plen: number,
+  slen: number,
+  trail: number,
+  w: number,
+) {
+  const out = [];
+  out.push(...feathers('extra', wr, a0, a1, 4, plen, w * 0.55, { shrink: 0.25 }));
+  out.push(...feathers('second', wr, a0 + 2, a1 + 2, 4, plen * 0.8, w * 0.55, { shrink: 0.25 }));
+  for (let i = 0; i < 4; i++) {
+    const t = 0.15 + i * 0.24;
+    const x = s[0] + (wr[0] - s[0]) * t;
+    const y = s[1] + (wr[1] - s[1]) * t;
+    const a = ((trail - i * 4) * Math.PI) / 180;
+    out.push(
+      sub(
+        lf('second', r1(x), r1(y), r1(x + Math.cos(a) * slen), r1(y + Math.sin(a) * slen), w * 0.6, 0),
+        0.45,
+      ),
+    );
+  }
+  out.push(lf('second', s[0], s[1], wr[0], wr[1], w, -10));
+  return out;
+}
+
+const lariskip = form({
+  id: 'lariskip',
+  family,
+  plan: 'avian',
+  cls: 'xs',
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...leg(-16, -40, -18, 30)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-62, -84], 172, 198, 3, 40, 18)),
+    px(
+      'body',
+      'body',
+      2,
+      down,
+      pa(
+        'base',
+        'M4 -170C54 -168 82 -128 78 -88C74 -46 40 -22 -2 -22C-50 -22 -84 -52 -84 -94C-84 -138 -48 -172 4 -170Z',
+      ),
+      mk(el('second', -30, -128, 58, 34, -18)),
+      lw('M-40 -46Q-30 -38 -18 -46', 0.6),
+      lw('M-8 -40Q2 -32 14 -40', 0.6),
+      lw('M22 -50Q32 -44 40 -54', 0.6),
+    ),
+    px('tips', 'wingN', 3, { ...down, role: 'hook' }, ...folded([-6, -126], [-120, -128], 42)),
+    pc('legs', 'legFN', 3, ca('extra', 14, -40, 40, -30, 7, 6), ...foot(38, -30, 28)),
+    px(
+      'head',
+      'head',
+      4,
+      down,
+      ci('base', 42, -156, 46),
+      sub(tuft('base', [36, -196], [24, -226], 3, 28), 0.5),
+      sub(tuft('base', [70, -128], [82, -110], 3, 20), 0.5),
+      lw('M12 -118Q30 -110 50 -114', 0.6),
+    ),
+    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(80, -150, 36, 9)),
+  ],
+  eyes: {
+    style: 'gentle',
+    at: [
+      [52, -164],
+      [72, -166],
+    ],
+    size: 26,
+    iris: 'extra',
+  },
+  head: [42, -156],
+  mouth: [112, -146],
+  center: [-4, -96],
+  motion: motion('bob', 'swoop', 0.6, 0.04),
+  anatomy: ['beak', 'wings', 'legs'],
+  hook: 'stubby ink-dipped wingtips crossing past the tail',
+  k: 0.98,
+  dx: 10,
+});
+
+const larigale = form({
+  id: 'larigale',
+  family,
+  plan: 'avian',
+  cls: 'm',
+  palette,
+  pieces: [
+    px(
+      'wingF',
+      'wingF',
+      0,
+      { role: 'hook' },
+      ...crescent([-4, -116], [-44, -182], -168, -128, 82, 46, 176, 34),
+    ),
+    pc('legsF', 'legFF', 1, ...leg(-20, -46, -26, 34, 8.5)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-76, -86], 158, 182, 4, 56, 20, { shrink: 0.2 })),
+    px(
+      'body',
+      'body',
+      2,
+      { belly: { fill: 'base', depth: 0.3 } },
+      pa(
+        'base',
+        'M60 -150C80 -126 78 -84 52 -60C24 -36 -30 -42 -70 -68C-92 -82 -96 -98 -80 -106C-50 -126 0 -146 60 -150Z',
+      ),
+      mk(el('second', -20, -108, 66, 22, -14)),
+    ),
+    px('tips', 'wingN', 3, { role: 'hook' }, ...folded([-2, -104], [-134, -92], 32)),
+    pc('legs', 'legFN', 3, ...leg(14, -48, 16, 36, 8.5)),
+    px(
+      'head',
+      'head',
+      4,
+      down,
+      pa('base', 'M44 -140C40 -176 52 -214 86 -216C114 -218 128 -198 124 -172C120 -152 100 -144 80 -136Z'),
+      lw('M50 -162Q62 -146 86 -144', 0.6),
+      sub(tuft('base', [60, -208], [36, -214], 3, 18), 0.5),
+    ),
+    px('bill', 'jaw', 5, { surface: 'glossy' }, ...bill(118, -190, 46, 9, 6)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [96, -198],
+      [110, -199],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
+  head: [88, -186],
+  mouth: [160, -184],
+  center: [-10, -96],
+  motion: motion('sway', 'swoop', 0.45, 0.03),
+  anatomy: ['beak', 'wings', 'legs'],
+  hook: 'a long crescent wing raised into the gale, its ink-dipped primaries fanned',
+  k: 0.76,
+  dx: -9,
+});
+
+const laristack = form({
+  id: 'laristack',
+  family,
+  plan: 'avian',
+  cls: 'l',
+  palette,
+  pieces: [
+    px(
+      'wingF',
+      'wingF',
+      0,
+      { role: 'hook' },
+      ...crescent([-10, -146], [-60, -218], -160, -124, 96, 50, 186, 38),
+    ),
+    pc('legsF', 'legFF', 1, ...leg(-24, -62, -30, 38, 9)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-80, -100], 155, 180, 5, 46, 22, { shrink: 0.3 })),
+    px(
+      'body',
+      'body',
+      2,
+      { belly: { fill: 'base', depth: 0.3 } },
+      pa(
+        'base',
+        'M76 -186C104 -158 100 -104 66 -80C30 -56 -40 -64 -86 -92C-106 -106 -106 -122 -90 -130C-52 -152 14 -190 76 -186Z',
+      ),
+      mk(el('second', -20, -132, 70, 22, -14)),
+    ),
+    px(
+      'ruff',
+      'body',
+      3,
+      down,
+      ...scaleRows('base', 70, -140, 34, 50, 3, 20, { to: 'down', span: [0.1, 1] }),
+    ),
+    px('wing', 'wingN', 4, { role: 'hook' }, ...crescent([16, -150], [0, -236], -128, -92, 100, 50, 176, 40)),
+    pc('legs', 'legFN', 4, ...leg(16, -64, 18, 40, 9)),
+    px(
+      'head',
+      'head',
+      5,
+      down,
+      pa('base', 'M56 -188C52 -222 70 -254 106 -256C136 -258 150 -236 146 -210C142 -188 120 -180 96 -174Z'),
+      sub(tuft('base', [80, -246], [52, -250], 3, 22), 0.5),
+      lw('M64 -200Q78 -186 104 -186', 0.6),
+    ),
+    px('bill', 'jaw', 6, { surface: 'glossy' }, ...bill(140, -230, 48, 11, 8)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [116, -236],
+      [132, -237],
+    ],
+    size: 26,
+    iris: 'extra',
+  },
+  head: [106, -222],
+  mouth: [186, -222],
+  center: [-6, -120],
+  motion: motion('sway', 'swoop', 0.35, 0.03),
+  anatomy: ['beak', 'wings', 'legs'],
+  hook: 'both crescent wings raised high in a wing-up display, the ink-dipped primaries long and swept',
+  k: 0.7,
+  dx: -10,
+});
+
+const lariburrow = form({
+  id: 'lariburrow',
+  family,
+  plan: 'avian',
+  cls: 'm',
+  palette: burrow,
+  pieces: [
+    pc('tail', 'tail1', 1, ...feathers('base', [-90, -70], 160, 190, 3, 44, 20)),
+    pc('legsF', 'legFF', 1, ca('accent', -40, -40, -46, -10, 8, 7), ...foot(-58, -6, 34, 'accent')),
+    px(
+      'body',
+      'body',
+      2,
+      down,
+      pa(
+        'base',
+        'M60 -150C96 -140 110 -96 104 -50C100 -24 84 -14 60 -14L-88 -14C-112 -14 -118 -40 -104 -64C-84 -110 -10 -160 60 -150Z',
+      ),
+      mk(pa('second', 'M-110 -60C-80 -112 -10 -156 50 -150C30 -120 -10 -96 -112 -50Z')),
+      lw('M-60 -40Q-50 -32 -38 -40', 0.6),
+      lw('M-20 -36Q-10 -28 2 -36', 0.6),
+    ),
+    px('tips', 'wingN', 3, { role: 'hook' }, ...folded([-20, -104], [-140, -120], 38)),
+    pc(
+      'legs',
+      'legFN',
+      3,
+      ca('accent', 30, -38, 34, -12, 9, 8),
+      ...foot(22, -6, 38, 'accent'),
+      ...claws(
+        'second',
+        [
+          [58, -10],
+          [50, -8],
+        ],
+        12,
+        10,
+        0.2,
+      ),
+    ),
+    px(
+      'head',
+      'head',
+      4,
+      down,
+      el('base', 64, -146, 50, 44),
+      mk(pa('second', 'M18 -166C40 -198 90 -200 112 -172C80 -180 46 -176 18 -146Z')),
+      lw('M30 -116Q50 -106 74 -110', 0.6),
+    ),
+    px(
+      'plumes',
+      'crest',
+      5,
+      { role: 'feature' },
+      lf('extra', 58, -160, -14, -170, 18, -6),
+      sub(lf('extra', 56, -152, -16, -148, 16, -2), 0.5),
+      sub(lf('extra', 54, -146, -2, -128, 14, 2), 0.5),
+    ),
+    px('bill', 'jaw', 6, { surface: 'glossy' }, ...bill(106, -136, 42, 12, 8)),
+  ],
+  eyes: {
+    style: 'glow',
+    at: [
+      [64, -152],
+      [92, -154],
+    ],
+    size: 26,
+    iris: 'extra',
+  },
+  head: [64, -146],
+  mouth: [146, -130],
+  center: [-6, -80],
+  motion: motion('breathe', 'lunge', 0.35, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'claws'],
+  hook: 'violet-dipped wingtips cocked up over an umber turf back',
+  k: 0.8,
+});
+
+export default {
+  provenance: provenance('content/families/lariskip/brief.ts', 'P08', 1),
+  arts: [lariskip, larigale, laristack, lariburrow],
+} satisfies FormArtModule;
