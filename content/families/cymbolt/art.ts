@@ -77,7 +77,10 @@ function wing(sh: XY, elb: XY, wr: XY, tips: [XY, XY, XY], root: XY, t: number, 
   out.push(ca('base', sh[0], sh[1], elb[0], elb[1], t * 1.25, t));
   out.push(sub(ca('base', elb[0], elb[1], wr[0], wr[1], t, t * 0.8), 0.5));
   // Finger bones: heavy seams from the wrist out to each tip.
-  for (const p of tips) out.push(lw(`M${wr[0]} ${wr[1]}L${p[0]} ${p[1]}`, 1.4));
+  for (const p of tips)
+    out.push(
+      lw(`M${wr[0]} ${wr[1]}L${r(wr[0] + (p[0] - wr[0]) * 0.9)} ${r(wr[1] + (p[1] - wr[1]) * 0.9)}`, 1.4),
+    );
   if (veins) out.push(...claws('extra', [[wr[0] + 2, wr[1] - 3]], Math.max(11, t * 1.4), -60, 0.3));
   return out;
 }

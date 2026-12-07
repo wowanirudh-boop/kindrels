@@ -88,7 +88,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 60_000); // scales with the catalog: about 0.06 s per form
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

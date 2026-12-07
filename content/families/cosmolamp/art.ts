@@ -16,7 +16,7 @@ import {
   sub,
 } from '../../art/plans/kit';
 
-const family = 'cometfly';
+const family = 'cosmolamp';
 /** Indigo shell, glowing pale-gold lantern, pale star dots, amber constellation and pronotum rim. */
 const palette = { base: '#2E2F72', second: '#F6DE84', accent: '#DCE4FF', extra: '#E3703F' };
 const shell = { surface: 'chitin' } as const;
@@ -40,8 +40,8 @@ const stars: XY[] = [
   [-64, -44],
 ];
 
-const cometfly = form({
-  id: 'cometfly',
+const cosmolamp = form({
+  id: 'cosmolamp',
   family,
   plan: 'insect',
   cls: 's',
@@ -153,6 +153,6 @@ const cometfly = form({
 });
 
 export default {
-  provenance: provenance('content/families/cometfly/brief.ts', 'P02', 1),
-  arts: [cometfly],
+  provenance: provenance('content/families/cosmolamp/brief.ts', 'P02', 1),
+  arts: [cosmolamp],
 } satisfies FormArtModule;

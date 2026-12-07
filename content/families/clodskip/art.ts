@@ -325,8 +325,8 @@ const clodcrater = skipper({
   dx: 2,
 });
 
-const claydrake = skipper({
-  id: 'claydrake',
+const clodwyrm = skipper({
+  id: 'clodwyrm',
   cls: 'l',
   pal: fired,
   head: {
@@ -383,5 +383,5 @@ const claydrake = skipper({
 
 export default {
   provenance: provenance('content/families/clodskip/brief.ts', 'P02', 1),
-  arts: [clodskip, clodfin, clodcrater, claydrake],
+  arts: [clodskip, clodfin, clodcrater, clodwyrm],
 } satisfies FormArtModule;

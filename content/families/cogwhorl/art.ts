@@ -283,8 +283,8 @@ function halo(cx: number, cy: number, r: number): Prim[] {
   return out;
 }
 
-const cogoracle = form({
-  id: 'cogoracle',
+const cogsage = form({
+  id: 'cogsage',
   family,
   plan: 'shelled',
   cls: 'm',
@@ -376,5 +376,5 @@ const cogoracle = form({
 
 export default {
   provenance: provenance('content/families/cogwhorl/brief.ts', 'P02', 1),
-  arts: [cogwhorl, cogchamber, cogoracle],
+  arts: [cogwhorl, cogchamber, cogsage],
 } satisfies FormArtModule;

@@ -49,8 +49,8 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
-      formId: formId('cirrogale'),
-      name: 'Cirrogale',
+      formId: formId('cirrogust'),
+      name: 'Cirrogust',
       stage: 3,
       from: formId('cirrotern'),
       cls: 'l',
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a round blue songbird with cloud wings; a big brown hawk; a pigeon.',
     'The cap stays a cap of feathers, not a hat; the streamers are tail feathers.',
   ],
-  nameNotes: 'Cirrus (wispy cloud) + chirp; cirrus + tern; cirrus + gale. Shared sound: "Cirr-".',
+  nameNotes: 'Cirrus (wispy cloud) + chirp; cirrus + tern; cirrus + gust. Shared sound: "Cirr-".',
   alternates: ['Streamtern', 'Wisptern'],
-  lore: 'When the Cirrogales fly inland in a line, the delta towns tie down their barges.',
+  lore: 'When the Cirrogusts fly inland in a line, the delta towns tie down their barges.',
 };

@@ -40,7 +40,7 @@ function rock(cx: number, cy: number, s: number, rot = 0, n = 5, inner = 0.5) {
   return [
     sub(po('accent', ...pts), inner),
     lw(
-      `M${top[0]} ${top[1]}L${r(cx + s * 0.1)} ${r(cy + s * 0.15)}L${r(cx + s * 0.75)} ${r(cy + s * 0.3)}`,
+      `M${r(top[0] + (cx - top[0]) * 0.25)} ${r(top[1] + (cy - top[1]) * 0.25)}L${r(cx + s * 0.1)} ${r(cy + s * 0.15)}L${r(cx + s * 0.75)} ${r(cy + s * 0.3)}`,
       0.6,
     ),
   ];
@@ -69,7 +69,10 @@ function slab(x: number, y: number, w: number, h: number, lean: number) {
       ),
       0.5,
     ),
-    lw(`M${top[0]} ${top[1]}L${r(x + w * 0.05)} ${r(y - h * 0.3)}L${r(x + w * 0.42)} ${r(y - h * 0.5)}`, 0.6),
+    lw(
+      `M${r(top[0] + (x - top[0]) * 0.12)} ${r(top[1] + (y - top[1]) * 0.12)}L${r(x + w * 0.05)} ${r(y - h * 0.3)}L${r(x + w * 0.42)} ${r(y - h * 0.5)}`,
+      0.6,
+    ),
   ];
 }
 

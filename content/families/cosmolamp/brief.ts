@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('cometfly'),
+  familyId: familyId('cosmolamp'),
   version: 1,
   concept:
     'A mangrove firefly whose lantern holds a little constellation; whole trees of them flash in time like a slow-turning sky.',
@@ -31,8 +31,8 @@ export const brief: FamilyBrief = {
   eyes: 'round, two, large and dark under the pronotum hood; pale irises',
   stages: [
     {
-      formId: formId('cometfly'),
-      name: 'Cometfly',
+      formId: formId('cosmolamp'),
+      name: 'Cosmolamp',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -47,7 +47,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a beetle rolling a ball; a bee with a stinger; a glowing round light bug with a face on the bulb.',
     'The face stays on the head under the hood; the lantern has no face.',
   ],
-  nameNotes: 'Comet + fly (firefly).',
+  nameNotes: 'Cosmos + lamp (the firefly lantern holds a star cluster).',
   alternates: ['Starlantern', 'Glimmerfly'],
-  lore: 'Barge pilots read the night by the Cometflies: when the whole bank flashes at once, the tide has turned.',
+  lore: 'Barge pilots read the night by the Cosmolamps: when the whole bank flashes at once, the tide has turned.',
 };

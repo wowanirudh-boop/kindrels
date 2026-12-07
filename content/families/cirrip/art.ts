@@ -209,8 +209,8 @@ const cirrotern = form({
   dx: -4,
 });
 
-const cirrogale = form({
-  id: 'cirrogale',
+const cirrogust = form({
+  id: 'cirrogust',
   family,
   plan: 'avian',
   cls: 'l',
@@ -299,5 +299,5 @@ const cirrogale = form({
 
 export default {
   provenance: provenance('content/families/cirrip/brief.ts', 'P02', 1),
-  arts: [cirrip, cirrotern, cirrogale],
+  arts: [cirrip, cirrotern, cirrogust],
 } satisfies FormArtModule;

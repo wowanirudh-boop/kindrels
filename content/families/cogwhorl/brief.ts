@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion:
     'bob idle with the tentacle beard swaying; slam attack: it rolls its cog shell forward like a wheel',
   typeLogic:
-    'Metal: the brass cog-teeth on the shell keel and the brass lip of the aperture. Psychic: the concentric ring whorls of the shell with a calm glowing eye-spot at the centre, and the symmetric bead-set halo ring of Cogoracle.',
+    'Metal: the brass cog-teeth on the shell keel and the brass lip of the aperture. Psychic: the concentric ring whorls of the shell with a calm glowing eye-spot at the centre, and the symmetric bead-set halo ring of Cogsage.',
   palette: { base: '#E9AEBF', second: '#7C4A76', accent: '#D9A441', extra: '#FFF1DE' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -55,8 +55,8 @@ export const brief: FamilyBrief = {
       anatomy: ['shell', 'tentacles'],
     },
     {
-      formId: formId('cogoracle'),
-      name: 'Cogoracle',
+      formId: formId('cogsage'),
+      name: 'Cogsage',
       stage: 3,
       from: formId('cogchamber'),
       cls: 'm',
@@ -73,7 +73,7 @@ export const brief: FamilyBrief = {
     'Always an animal: a hood, eyes and tentacles come out of the shell aperture; the face is never painted on the shell.',
   ],
   nameNotes:
-    'Cog + whorl (a coil of the shell); chamber for the shell chambers; oracle for the calm psychic final.',
+    'Cog + whorl (a coil of the shell); chamber for the shell chambers; sage for the calm psychic final.',
   alternates: ['Gearnaut', 'Coglius'],
-  lore: 'Catacomb keepers say a Cogoracle can tell the next flood tide by the turning of its halo.',
+  lore: 'Catacomb keepers say a Cogsage can tell the next flood tide by the turning of its halo.',
 };

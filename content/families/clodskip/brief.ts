@@ -14,7 +14,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'tidewater', tier: 2, regions: ['tidewater', 'canopy'] },
   habitats: ['tidal mud flats', 'mangrove creek banks', 'mud-volcano fields'],
   plan: 'hopper',
-  motion: 'breathe idle with a dorsal-fin flick; pounce attack (Clodcrater and Claydrake slam)',
+  motion: 'breathe idle with a dorsal-fin flick; pounce attack (Clodcrater and Clodwyrm slam)',
   typeLogic:
     'Terra: a fish that lives on the mud. Its colours are ochre and umber, its back is dabbed with dark mud, and the final carries flat-bottomed mud-volcano cones.',
   palette: { base: '#B98A45', second: '#EFDDB8', accent: '#6E4A2C', extra: '#3FA6C4' },
@@ -66,8 +66,8 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'tail', 'jaws'],
     },
     {
-      formId: formId('claydrake'),
-      name: 'Claydrake',
+      formId: formId('clodwyrm'),
+      name: 'Clodwyrm',
       stage: 3,
       from: formId('clodfin'),
       cls: 'l',
@@ -85,7 +85,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a blue mud fish with orange gills; a round brown ground fish with whiskers; a desert ground dragon.',
     "The final's cones are small and flat-bottomed, sitting low on the back, never cannons or a shell.",
   ],
-  nameNotes: 'Clod + skip; clod + fin; clod + crater. Branch: clay + drake. Shared sound: "clod", "clay".',
+  nameNotes: 'Clod + skip; clod + fin; clod + crater. Branch: clod + wyrm. Shared sound: "clod".',
   alternates: ['Mudgoggle', 'Flatskipper'],
   lore: "On the evening flats, a Clodcrater's cones smoke when the tide comes in, and fishers row home.",
 };
