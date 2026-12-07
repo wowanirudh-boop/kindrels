@@ -47,14 +47,31 @@ function tatter(a: XY, b: XY, len: number, lens: number[], sy: 1 | -1, dir: XY =
 }
 
 /**
- * The flat skate disc seen from above and in front: a pointed snout `s`, the far wing tip `f`, the
- * tail root `t` and the near wing tip `n`; leading edges bowed through `bf` and `bn`, trailing
- * edges tattered.
+ * The skate disc seen from above and in front, snout up: a rounded rhombus centred on (cx, cy),
+ * `w` half-wide and `h` tall, its broad rounded wing tips lifted by `lift`; the leading edges run
+ * nearly straight from the pointed snout, the trailing edges fray into wisps (`len`, `lens`).
  */
-const disc = (s: XY, f: XY, t: XY, n: XY, bf: XY, bn: XY, len: number, lf0: number[], ln0: number[]) =>
-  pa(
+function skate(cx: number, cy: number, w: number, h: number, lift: number, len: number, lens: number[]) {
+  const S: XY = [cx, cy - h * 0.55];
+  const T: XY = [cx, cy + h * 0.45];
+  const ty = cy - lift;
+  const N: XY = [cx + w, ty + h * 0.08];
+  const F: XY = [cx - w, ty + h * 0.08];
+  const back = [...lens].reverse();
+  return pa(
     'base',
-    `M${P(s)}Q${P(bf)} ${P(f)}${tatter(f, t, len, lf0, -1)}${tatter(t, n, len, ln0, 1)}Q${P(bn)} ${P(s)}Z`,
+    `M${P(S)}Q${P([cx + w * 0.42, cy - h * 0.34 - lift * 0.3])} ${P([cx + w * 0.86, ty - h * 0.1])}Q${P([cx + w * 1.06, ty - h * 0.06])} ${P(N)}${tatter(N, T, len, lens, 1, [0.3, 0.95])}${tatter(T, F, len, back, 1, [-0.3, 0.95])}Q${P([cx - w * 1.06, ty - h * 0.06])} ${P([cx - w * 0.86, ty - h * 0.1])}Q${P([cx - w * 0.42, cy - h * 0.34 - lift * 0.3])} ${P(S)}Z`,
+  );
+}
+
+/** The raised pale body ridge down the middle of the disc, from behind the snout to the tail root. */
+const ridge = (cx: number, top: number, bot: number, w: number) =>
+  sub(
+    pa(
+      'second',
+      `M${cx} ${top}Q${cx + w} ${r(top + (bot - top) * 0.3)} ${cx + w} ${r((top + bot) / 2)}Q${cx + w * 0.8} ${r(bot - (bot - top) * 0.12)} ${cx} ${bot}Q${cx - w * 0.8} ${r(bot - (bot - top) * 0.12)} ${cx - w} ${r((top + bot) / 2)}Q${cx - w} ${r(top + (bot - top) * 0.3)} ${cx} ${top}Z`,
+    ),
+    0.35,
   );
 
 /** Thorns along a line: small slate triangles leaning back, as sub-parts. */
@@ -78,21 +95,15 @@ function lancet(x: number, y: number, w: number, h: number, sh = -0.3) {
   );
 }
 
-/** The raised body ridge down the middle of the disc, from behind the snout to the tail root. */
-const ridge = (x0: number, x1: number, y: number, h: number) =>
-  sub(
-    pa(
-      'base',
-      `M${x0} ${y}Q${r(x0 + (x1 - x0) * 0.35)} ${y - h * 1.2} ${r(x0 + (x1 - x0) * 0.75)} ${r(y - h * 0.7)}Q${r(x1 - (x1 - x0) * 0.08)} ${r(y - h * 0.3)} ${x1} ${y - 4}Q${r(x0 + (x1 - x0) * 0.7)} ${r(y + h * 0.45)} ${x0} ${y}Z`,
-    ),
-    0.35,
-  );
-
-/** Pelvic fin lobes at the tail root, above and below. */
+/** Pelvic fin lobes at the tail root, one each side, hanging down and out. */
 const pelvic = (x: number, y: number, s: number) => [
-  sub(lf('base', x, y - 6, x - s, y - s * 0.75, s * 0.62, -4), 0.45),
-  sub(lf('base', x, y + 6, x - s, y + s * 0.8, s * 0.62, 4), 0.45),
+  sub(lf('base', x - 6, y, x - s * 0.9, y + s * 0.8, s * 0.55, -5), 0.45),
+  sub(lf('base', x + 6, y, x + s * 0.9, y + s * 0.8, s * 0.55, 5), 0.45),
 ];
+
+/** Two small dorsal fins near the tail tip, as on a skate: low rounded lobes over the tail. */
+const dorsals = (at: XY[], s: number) =>
+  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, s * 0.5, 3), 0.45));
 
 /**
  * A long whip tail through `pts` with a thorn row, its tip fraying into a ghost wisp of three
@@ -122,12 +133,6 @@ const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY], w = 14)
   ];
 };
 
-/** Cephalic fins: two small lobes curling down under the pointed snout. */
-const lobes = (x: number, y: number, s: number) => [
-  lf('base', x - s * 0.5, y + 2, x + s * 0.2, y + s * 0.9, 14, -4),
-  sub(lf('base', x - s * 0.1, y, x + s * 0.75, y + s * 0.7, 14, -4), 0.45),
-];
-
 /** A curling egg-case tendril (a living hatchling still trailing the threads of its purse). */
 const tendril = (pts: [number, number, number][]) => pa('second', tube(pts));
 
@@ -144,18 +149,18 @@ const kirkskate = form({
       'tail2',
       0,
       tendril([
-        [-20, -192, 5.8],
-        [-48, -200, 5.8],
-        [-74, -190, 5.8],
-        [-98, -198, 5.8],
-        [-110, -188, 5.8],
+        [-22, -84, 5.8],
+        [-46, -72, 5.8],
+        [-58, -50, 5.8],
+        [-82, -40, 5.8],
+        [-92, -52, 5.8],
       ]),
       tendril([
-        [4, -56, 5.8],
-        [-24, -46, 5.8],
-        [-50, -58, 5.8],
-        [-76, -50, 5.8],
-        [-88, -60, 5.8],
+        [22, -84, 5.8],
+        [44, -70, 5.8],
+        [52, -48, 5.8],
+        [74, -36, 5.8],
+        [86, -46, 5.8],
       ]),
     ),
     px(
@@ -163,69 +168,68 @@ const kirkskate = form({
       'tail1',
       1,
       {},
-      ...pelvic(-50, -124, 26),
+      ...pelvic(0, -92, 34),
       ...tail(
         [
-          [-48, -124, 12],
-          [-82, -132, 9],
-          [-112, -146, 7.5],
-          [-134, -150, 6.5],
+          [0, -96, 13],
+          [4, -66, 11],
+          [-8, -40, 9],
+          [-34, -26, 8],
         ],
         [
-          [-66, -134],
-          [-88, -142],
-          [-108, -150],
+          [3, -76],
+          [-2, -52],
         ],
         [
-          [-132, -150],
-          [-160, -160],
+          [-34, -26],
+          [-62, -30],
         ],
+        13,
       ),
+      ...dorsals([[-20, -36]], 22),
     ),
     px(
       'disc',
       'body',
       2,
-      { role: 'hook', belly: { fill: 'second', depth: 0.18 } },
-      disc([124, -126], [-22, -196], [-54, -124], [4, -58], [52, -150], [72, -92], 30, [1, 0.6], [0.65, 1]),
-      ridge(-50, 110, -126, 22),
+      { role: 'hook' },
+      skate(0, -146, 112, 116, 6, 26, [0.7, 1, 0.8]),
+      ridge(0, -200, -96, 22),
       ...thorns(
         [
-          [-30, -138],
-          [-10, -142],
-          [10, -144],
+          [0, -158],
+          [0, -138],
+          [0, -118],
         ],
         10,
       ),
-      lw('M20 -150Q0 -170 -12 -186', 0.6),
-      lw('M20 -112Q14 -90 8 -70', 0.6),
-      lw('M90 -146Q96 -154 104 -152', 0.7),
-      hemBand('second', -80, 60, -84, 60, { n: 3, h: 8 }),
+      lw('M-40 -170Q-58 -150 -84 -146', 0.6),
+      lw('M40 -170Q58 -150 84 -146', 0.6),
+      hemBand('second', -140, 140, -128, 80, { n: 5, h: 9 }),
     ),
-    px('lobes', 'head', 3, {}, ...lobes(110, -118, 24)),
   ],
   eyes: hollowEyes({
     style: 'round',
     at: [
-      [54, -142],
-      [78, -142],
+      [-22, -178],
+      [22, -178],
     ],
     size: 30,
-    iris: 'extra',
+    iris: 'accent',
   }),
-  head: [64, -134],
-  mouth: [112, -114],
-  center: [10, -122],
-  k: 0.8,
-  dx: 16,
+  head: [0, -176],
+  mouth: [0, -198],
+  center: [0, -142],
+  k: 0.9,
   motion: motion('hover', 'swoop', 0.45, 0.05),
   anatomy: ['fins', 'tail', 'floating'],
-  hook: 'a pale skate disc with a raised ridge, a pointed snout and soft wisping edges, a thorny whip tail and trailing egg-case tendrils',
+  hook: 'a small pale skate disc seen from above, snout up, with a pale ridge and thorn row down its back, wing edges fraying into wisps, and a thorny tail',
 });
 
 /**
- * Kirkhaunt rears upright like a spire: snout up, wing tips raised high on both sides, its pale
- * underside (nostrils, mouth, gill slits) turned to the viewer; the wisps hang down like a shroud.
+ * Kirkhaunt rears upright like a spire: the same disc grown broad, snout high, its rounded wing
+ * tips lifted, the thorn ridge running down its back, pointed-arch window light standing on the
+ * wings, and the wisps hanging below like a shroud.
  */
 const kirkhaunt = form({
   id: 'kirkhaunt',
@@ -240,26 +244,31 @@ const kirkhaunt = form({
       'tail1',
       1,
       {},
-      sub(lf('base', -6, -104, -46, -76, 22, -5), 0.45),
-      sub(lf('base', 6, -104, 46, -76, 22, 5), 0.45),
+      ...pelvic(0, -108, 44),
       ...tail(
         [
-          [0, -100, 14],
-          [8, -70, 11],
-          [-6, -42, 9],
-          [-36, -30, 7.5],
-          [-58, -40, 6.5],
+          [0, -110, 15],
+          [8, -76, 12],
+          [-6, -46, 10],
+          [-38, -30, 8.5],
+          [-62, -40, 7],
         ],
         [
-          [4, -78],
-          [-2, -52],
-          [-30, -34],
+          [5, -88],
+          [2, -60],
         ],
         [
-          [-56, -40],
-          [-86, -56],
+          [-60, -40],
+          [-90, -56],
         ],
         16,
+      ),
+      ...dorsals(
+        [
+          [-24, -38],
+          [-48, -32],
+        ],
+        24,
       ),
     ),
     px(
@@ -267,46 +276,42 @@ const kirkhaunt = form({
       'body',
       2,
       { role: 'hook' },
-      pa(
-        'base',
-        `M0 -268Q46 -206 132 -244${tatter([132, -244], [0, -100], 44, [0.8, 1, 0.7, 0.9], 1, [0.28, 0.96])}${tatter([0, -100], [-132, -244], 44, [0.9, 0.7, 1, 0.8], 1, [-0.28, 0.96])}Q-46 -206 0 -268Z`,
-      ),
-      sub(pa('second', 'M0 -250Q30 -220 34 -170Q30 -122 0 -108Q-30 -122 -34 -170Q-30 -220 0 -250Z'), 0.35),
-      lancet(-96, -214, 6, 14, 0),
-      lancet(-76, -204, 7, 20, 0),
-      lancet(76, -204, 7, 20, 0),
-      lancet(96, -214, 6, 14, 0),
-      ln('M-14 -190Q0 -182 14 -190'),
-      ...[-162, -150, -138, -126].flatMap((y) => [
-        lw(`M-22 ${y}Q-14 ${y - 3} -8 ${y}`, 0.6),
-        lw(`M22 ${y}Q14 ${y - 3} 8 ${y}`, 0.6),
-      ]),
+      skate(0, -196, 140, 178, 48, 40, [0.8, 1, 0.7, 0.9]),
+      ridge(0, -276, -118, 28),
+      lancet(-96, -214, 7, 16, 0),
+      lancet(-72, -202, 8, 24, 0),
+      lancet(72, -202, 8, 24, 0),
+      lancet(96, -214, 7, 16, 0),
       ...thorns(
         [
-          [-20, -244],
-          [20, -244],
+          [0, -222],
+          [0, -198],
+          [0, -174],
+          [0, -150],
         ],
-        9,
+        11,
       ),
-      hemBand('second', -150, 150, -150, 120, { n: 5, h: 10 }),
+      lw('M-48 -236Q-80 -228 -116 -240', 0.6),
+      lw('M48 -236Q80 -228 116 -240', 0.6),
+      hemBand('second', -170, 170, -168, 140, { n: 6, h: 11 }),
     ),
   ],
   eyes: hollowEyes({
-    style: 'oval',
+    style: 'round',
     at: [
-      [-15, -216],
-      [15, -216],
+      [-26, -252],
+      [26, -252],
     ],
-    size: 27,
+    size: 30,
     iris: 'accent',
   }),
-  head: [0, -214],
-  mouth: [0, -188],
-  center: [0, -172],
-  k: 0.7,
+  head: [0, -250],
+  mouth: [0, -276],
+  center: [0, -196],
+  k: 0.68,
   motion: motion('hover', 'swoop', 0.3, 0.04),
   anatomy: ['fins', 'tail', 'floating'],
-  hook: 'a skate reared upright like a spire, wing tips raised high and wisps hanging like a shroud, its pale underside face and arched window light turned to the viewer',
+  hook: 'the same skate reared upright like a spire, broad rounded wing tips lifted, pointed-arch window light on its wings and wisps hanging below like a shroud',
 });
 
 export default {
