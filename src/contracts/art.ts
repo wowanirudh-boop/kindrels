@@ -28,6 +28,25 @@ export const BODY_PLAN_IDS = [
   'round',
   'shelled',
   'tentacled',
+  // v2 (creature-design §3.2 v2): anatomy that reads differently at 48 px.
+  'saurian',
+  'hopper',
+  'ungulate',
+  'heavy',
+  'longneck',
+  'theropod',
+  'climber',
+  'wader',
+  'chiropter',
+  'pinniped',
+  'ray',
+  'crustacean',
+  'arachnid',
+  'myriapod',
+  'mantid',
+  'moth',
+  'fungus',
+  'animate',
 ] as const;
 export type BodyPlanId = (typeof BODY_PLAN_IDS)[number];
 
@@ -84,6 +103,32 @@ export const ANATOMY_TAGS = [
 ] as const;
 export type AnatomyTag = (typeof ANATOMY_TAGS)[number];
 
+/**
+ * Surface finish of a piece (style v2): the renderer derives volume shading, gloss and highlight
+ * from it and the slot colour. Authors never place gradient stops.
+ */
+export const SURFACES = ['matte', 'fur', 'glossy', 'chitin', 'stone', 'gel', 'metal'] as const;
+export type Surface = (typeof SURFACES)[number];
+
+/** Generated markings (style v2), clipped to their piece. Authored `mark` prims are patches and masks. */
+export const MARK_KINDS = ['stripes', 'bands', 'spots', 'dapples', 'rings'] as const;
+export type MarkKind = (typeof MARK_KINDS)[number];
+
+export interface MarkingSpec {
+  kind: MarkKind;
+  fill: PaletteSlot;
+  /** How many stripes, bands, spots or rings (renderer default per kind). */
+  n?: number;
+  /** Stripe or band width, or spot radius, as a fraction of the piece's smaller side. */
+  size?: number;
+  /** Stripe direction in degrees (0 = vertical stripes across a level body). */
+  angle?: number;
+  /** Varies spot and dapple placement. */
+  seed?: number;
+  /** Covers only this part of the piece's box, as fractions [x0, y0, x1, y1] (default all of it). */
+  area?: [number, number, number, number];
+}
+
 export type PrimKind = 'ellipse' | 'circle' | 'capsule' | 'rrect' | 'poly' | 'leaf' | 'path';
 
 /** One drawing primitive in art units. `d` is numbers for shapes, an SVG path string for 'path'. */
@@ -92,8 +137,10 @@ export interface Prim {
   d: number[] | string;
   fill: PaletteSlot;
   noOutline?: boolean;
-  /** A marking (stripe, spot) drawn inside its parent's outline. */
+  /** A marking (patch, mask) drawn inside its parent's outline. */
   mark?: boolean;
+  /** Interior lines only: weight as a fraction of the default interior line (0.6–1.4). */
+  w?: number;
 }
 
 export interface ArtPiece {
@@ -102,13 +149,46 @@ export interface ArtPiece {
   /** Draw order; higher is nearer the viewer. */
   z: number;
   prims: Prim[];
+  /** Surface finish (style v2); defaults to the form's `surface`. */
+  surface?: Surface;
+  /** Countershading: the lower part of the piece in another slot, clipped to it (style v2). */
+  belly?: { fill: PaletteSlot; depth?: number };
+  /** One generated marking family per piece (style v2). */
+  marking?: MarkingSpec;
+  /** Feature role for the three-feature rule and the hook-in-silhouette check (style v2). */
+  role?: 'hook' | 'feature';
 }
 
+/** Eye styles; v2 adds the house eye's lid shapes and pupil kinds (creature-design §3.2 v2). */
+export const EYE_STYLES = [
+  'round',
+  'oval',
+  'keen',
+  'sleepy',
+  'bead',
+  'visor',
+  'mono',
+  'wide',
+  'stern',
+  'gentle',
+  'slit',
+  'bar',
+  'compound',
+  'glow',
+] as const;
+export type EyeStyle = (typeof EYE_STYLES)[number];
+
 export interface EyeSpec {
-  style: 'round' | 'oval' | 'keen' | 'sleepy' | 'bead' | 'visor' | 'mono';
+  style: EyeStyle;
   at: [number, number][];
   size: number;
   iris?: PaletteSlot;
+  /** Lid closure 0–0.7 over the style's default (style v2). */
+  lid?: number;
+  /** Lid slope: positive lowers the lid towards the front (style v2). */
+  tilt?: number;
+  /** Slot of the lid skin (style v2; default base). */
+  lidFill?: PaletteSlot;
 }
 
 export interface MotionProfile {
@@ -132,6 +212,8 @@ export interface FormArt {
   sockets: Record<SocketId, [number, number]>;
   motion: MotionProfile;
   anatomy: AnatomyTag[];
+  /** Default surface finish of every piece (style v2; default matte). */
+  surface?: Surface;
   /** The one-line design hook from the family brief. */
   hook: string;
   provenance: Provenance;

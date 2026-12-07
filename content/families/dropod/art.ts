@@ -1,7 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, ln, mk, motion, pa, pc, provenance, rr } from '../../art/plans/kit';
+import { ca, el, form, lf, ln, mk, motion, pa, pc, provenance, px } from '../../art/plans/kit';
 
 const family = 'dropod';
+const leafy = { surface: 'glossy' } as const;
 const palette = { base: '#4FA04A', second: '#CDEB8B', accent: '#2A9BC4', extra: '#8A5A3A' };
 
 /** An upside-down teardrop pod: round top at yTop, pointed bottom at yTip. */
@@ -34,14 +35,22 @@ const dropod = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc(
+    px(
       'leaves',
       'crest',
       1,
+      { ...leafy, role: 'feature' },
       lf('second', 2, -176, 36, -234, 32, 10),
       lf('second', -4, -176, -48, -208, 24, -6),
     ),
-    pc('roots', 'legFN', 1, ca('extra', -22, -36, -46, -6, 9, 6), ca('extra', 22, -36, 46, -6, 9, 6)),
+    px(
+      'roots',
+      'legFN',
+      1,
+      { role: 'hook' },
+      ca('extra', -22, -36, -46, -6, 9, 6),
+      ca('extra', 22, -36, 46, -6, 9, 6),
+    ),
     pc(
       'body',
       'body',
@@ -74,38 +83,46 @@ const stiltsprout = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('rootsF', 'legBF', 1, root(4, -110, 30, 30, 14, -10)),
-    pc(
+    px('rootsF', 'legBF', 1, { role: 'hook' }, root(4, -112, 10, 26, 12, 4)),
+    px(
       'leaves',
       'crest',
       1,
+      leafy,
       lf('second', 4, -216, 62, -240, 32, 10),
       lf('second', -4, -216, -58, -236, 26, -8),
     ),
-    pc(
+    px(
       'body',
       'body',
       2,
-      pa('base', pod(-228, -92, 50)),
-      mk(rr('accent', 0, -104, 130, 30, 4)),
-      ln('M10 -138Q19 -131 28 -138'),
+      { belly: { fill: 'accent', depth: 0.16 } },
+      pa('base', pod(-228, -96, 50)),
+      ln('M10 -142Q19 -135 28 -142'),
     ),
-    pc('roots', 'legFN', 3, root(-16, -108, -74, 36, 16, 18), root(22, -108, 78, 36, 16, -22)),
+    px(
+      'roots',
+      'legFN',
+      3,
+      { role: 'hook' },
+      root(-14, -110, -42, 30, 14, 8),
+      root(20, -110, 50, 30, 14, -8),
+    ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [0, -170],
-      [28, -172],
+      [0, -174],
+      [28, -176],
     ],
     size: 26,
   },
-  head: [10, -170],
-  mouth: [20, -136],
+  head: [10, -174],
+  mouth: [20, -140],
   center: [0, -150],
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['roots', 'legs'],
-  hook: 'the pod lifted high on arching stilt roots, wet to the waterline',
+  hook: 'the pod lifted high on three straight stilt roots, wet to the waterline',
 });
 
 const mangrovern = form({
@@ -115,39 +132,57 @@ const mangrovern = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('rootsF', 'legBF', 1, root(-10, -84, -48, 34, 16, 10), root(14, -84, 44, 34, 16, -10)),
-    pc(
+    px(
+      'rootsF',
+      'legBF',
+      1,
+      { role: 'hook' },
+      root(-18, -76, -70, 32, 16, 16),
+      root(20, -76, 76, 32, 16, -16),
+    ),
+    px(
       'canopy',
       'crest',
       1,
-      lf('second', -6, -160, -118, -196, 58, -14),
-      lf('second', 6, -160, 118, -198, 58, 14),
-      lf('second', 0, -166, 4, -240, 60, 0),
+      { ...leafy, role: 'feature' },
+      lf('second', -14, -138, -132, -150, 50, -12),
+      lf('second', 14, -138, 132, -152, 50, 12),
+      lf('second', -6, -150, -66, -214, 50, -8),
+      lf('second', 6, -150, 66, -216, 50, 8),
     ),
-    pc(
+    px(
       'body',
       'body',
       2,
-      el('base', 0, -126, 54, 64),
-      mk(rr('accent', 0, -76, 130, 34, 4)),
-      ln('M14 -104Q24 -96 36 -104'),
+      { belly: { fill: 'accent', depth: 0.26 } },
+      el('base', 0, -112, 76, 52),
+      ln('M18 -98Q28 -91 40 -98'),
     ),
-    pc('roots', 'legFN', 3, root(-26, -86, -100, 44, 20, 30), root(30, -86, 104, 44, 20, -34)),
+    px(
+      'roots',
+      'legFN',
+      3,
+      { role: 'hook' },
+      root(-44, -78, -132, 40, 18, 38),
+      root(2, -66, -18, 26, 12, 6),
+      root(46, -78, 134, 40, 18, -40),
+    ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [4, -138],
-      [34, -140],
+      [-2, -124],
+      [30, -126],
     ],
     size: 24,
   },
-  head: [14, -136],
-  mouth: [26, -102],
-  center: [0, -126],
+  head: [14, -124],
+  mouth: [28, -98],
+  center: [0, -112],
+  k: 0.85,
   motion: motion('sway', 'slam', 0.3, 0.03),
   anatomy: ['roots', 'legs'],
-  hook: 'a walking mangrove: a leafy canopy over a cage of stilt roots',
+  hook: 'a walking mangrove: a broad low trunk under a spreading leaf crown, on a wide fan of arching roots',
 });
 
 export default {

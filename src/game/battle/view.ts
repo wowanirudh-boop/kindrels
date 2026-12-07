@@ -1,0 +1,255 @@
+/**
+ * The battle view: plays one battle from a `BattleSetup` (made by the launcher) against the
+ * foe's agent, with the player choosing through the command panel. It owns the driver, the
+ * display state, the HUD, the field scene, the animator and the panel, and returns the
+ * engine's `BattleResult`.
+ */
+import type Phaser from 'phaser';
+import type {
+  BattleAgent,
+  BattleData,
+  BattleEvent,
+  BattleResult,
+  BattleSetup,
+  SideId,
+} from '../../contracts/battle';
+import type { FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
+import type { Unsubscribe } from '../../contracts/input';
+import type { ItemDef } from '../../contracts/item';
+import type { Viewport } from '../../contracts/ui';
+import type { BattleFeatureOptions } from '../../engine/battle/features';
+import { ComboMemory } from '../../engine/battle/view';
+import { createRng } from '../../engine/rng';
+import { getInput } from '../../platform/input';
+import { getViewport } from '../../platform/viewport';
+import { h } from '../ui/kit/dom';
+import { createKit, type Kit } from '../ui/kit/kit';
+import { toast } from '../ui/kit/overlays';
+import { Animator } from './anim';
+import { CommandPanel, type EndChoice, type HintSetting, matchupKey } from './commands';
+import type { DescribeContext } from './describe';
+import { BattleDriver, type Step } from './driver';
+import { BattleHud } from './hud';
+import { PLAYER_CONTROLLER } from './launcher';
+import { type BattleLayout, battleLayout } from './layout';
+import type { OptionContext } from './options';
+import { BATTLE_SCENE_KEY, BattleScene, type Motion } from './scene';
+import { BattleDisplay, Roster } from './state';
+import { TurnBuilder } from './turn';
+
+export interface BattleViewOptions {
+  setup: BattleSetup;
+  data: BattleData;
+  features: BattleFeatureOptions;
+  /** A fresh foe agent (the driver replays, so it needs a new one each time). */
+  foe: () => BattleAgent;
+  items: ReadonlyMap<ItemId, ItemDef>;
+  nameOfForm(id: FormId): string;
+  trainerName: string;
+  motion: Motion;
+  /** 1 = normal; 0 skips waits (tests). */
+  speed: number;
+  hints: HintSetting;
+  confirmCommit: boolean;
+}
+
+export interface BattleOutcome {
+  result: BattleResult;
+  choice: EndChoice;
+}
+
+export class BattleView {
+  readonly kit: Kit;
+  readonly hud: BattleHud;
+  readonly panel: CommandPanel;
+  readonly display: BattleDisplay;
+  readonly roster: Roster;
+  readonly driver: BattleDriver;
+  scene!: BattleScene;
+  layout!: BattleLayout;
+  private readonly root: HTMLElement;
+  private animator!: Animator;
+  private readonly bag: Partial<Record<ItemId, number>>;
+  private itemsUsed = 0;
+  private readonly comboMemory = new ComboMemory();
+  private readonly learned = new Set<string>();
+  private lastMoveType: TypeId | null = null;
+  private unsubs: Unsubscribe[] = [];
+  /** Every event played, in order. */
+  readonly events: BattleEvent[] = [];
+  result: BattleResult | null = null;
+
+  constructor(
+    private readonly game: Phaser.Game,
+    readonly o: BattleViewOptions,
+  ) {
+    this.root = h('div', { class: 'kb-root' });
+    document.body.append(this.root);
+    this.kit = createKit(this.root, getInput(), getViewport());
+    this.kit.setLook({ motion: o.motion });
+    this.roster = new Roster(o.setup, o.nameOfForm);
+    this.display = new BattleDisplay(this.roster);
+    this.bag = { ...(o.setup.sides[0].items ?? {}) };
+    this.driver = new BattleDriver(o.setup, o.data, {
+      createRng,
+      features: o.features,
+      foe: o.foe,
+      playerId: PLAYER_CONTROLLER,
+    });
+    this.hud = new BattleHud(this.kit, {
+      pickTarget: (ref) => this.panel.pickTarget(ref),
+      moveName: (id) => this.moveName(id),
+    });
+    this.hud.trainerBattle = o.setup.sides[1].trainerId !== undefined;
+    this.panel = new CommandPanel({
+      kit: this.kit,
+      hud: this.hud,
+      scene: () => this.scene,
+      data: o.data,
+      confirmCommit: o.confirmCommit,
+      hints: o.hints,
+      learned: this.learned,
+      nameOf: (uid) => this.roster.name(uid),
+    });
+  }
+
+  private moveName(id: MoveId): string {
+    return this.o.data.moves.get(id)?.name ?? id;
+  }
+
+  private describeContext(): DescribeContext {
+    const { data } = this.o;
+    return {
+      nameOf: (uid: KindrelUid) => this.roster.name(uid),
+      moveName: (id) => this.moveName(id),
+      comboName: (id) => data.combos.get(id as never)?.name ?? this.comboNameOwned(id),
+      callName: (id) => data.calls.get(id as never)?.name ?? id,
+      itemName: (id) => this.o.items.get(id)?.name ?? id,
+      wild: this.o.setup.sides[1].trainerId === undefined,
+      trainerName: this.o.trainerName,
+    };
+  }
+
+  private comboNameOwned(id: string): string {
+    for (const s of this.o.setup.sides)
+      for (const k of s.roster) for (const c of k.combos) if (c.comboId === id) return c.name;
+    return id;
+  }
+
+  /** Starts the field scene and lays everything out. */
+  private async mount(): Promise<void> {
+    const game = this.game;
+    for (const s of game.scene.getScenes(true))
+      if (s.scene.key !== BATTLE_SCENE_KEY) game.scene.stop(s.scene.key);
+    if (!game.scene.getScene(BATTLE_SCENE_KEY)) game.scene.add(BATTLE_SCENE_KEY, BattleScene, false);
+    const scene = game.scene.getScene(BATTLE_SCENE_KEY) as BattleScene;
+    await new Promise<void>((resolve) => {
+      scene.events.once('create', () => resolve());
+      game.scene.start(BATTLE_SCENE_KEY);
+    });
+    this.scene = scene;
+    scene.setMotion(this.o.motion);
+    const lay = (v: Viewport) => {
+      this.layout = battleLayout(v, this.o.setup.format);
+      this.hud.setLayout(this.layout);
+      scene.setLayout(this.layout, v);
+    };
+    lay(this.kit.viewport.get());
+    this.unsubs.push(this.kit.viewport.onChange(lay));
+    this.panel.attach();
+    this.animator = new Animator({
+      scene,
+      hud: this.hud,
+      display: this.display,
+      data: this.o.data,
+      describe: this.describeContext(),
+      held: (a) => this.kit.input.held(a),
+      speed: () => this.o.speed,
+    });
+  }
+
+  /** Bookkeeping the view needs from events: the bag, combo recovery and learned matchups. */
+  private observe(events: readonly BattleEvent[]): void {
+    this.comboMemory.observe(events);
+    for (const e of events) {
+      this.events.push(e);
+      if (e.kind === 'item' && e.side === 0) {
+        const id = e.itemId as ItemId;
+        this.bag[id] = Math.max(0, (this.bag[id] ?? 0) - 1);
+        this.itemsUsed++;
+      } else if (e.kind === 'capture' && e.side === 0) {
+        const id = e.orbId as ItemId;
+        this.bag[id] = Math.max(0, (this.bag[id] ?? 0) - 1);
+      } else if (e.kind === 'move') {
+        this.lastMoveType = this.o.data.moves.get(e.moveId as MoveId)?.type ?? null;
+      } else if (e.kind === 'damage' && this.lastMoveType) {
+        const t = this.roster.get((e.target as { uid: KindrelUid }).uid);
+        if (t) this.learned.add(matchupKey(this.lastMoveType, t.k.types));
+      }
+    }
+  }
+
+  private optionContext(): OptionContext {
+    return {
+      data: this.o.data,
+      rules: this.o.setup.rules,
+      items: this.o.items,
+      bag: this.bag,
+      itemsUsed: this.itemsUsed,
+      comboMemory: this.comboMemory,
+      nameOf: (uid) => this.roster.name(uid),
+    };
+  }
+
+  /** Plays the battle to its end and the player's choice on the end panel. */
+  async run(): Promise<BattleOutcome> {
+    await this.mount();
+    let step: Step = this.driver.start();
+    for (;;) {
+      this.panel.idle();
+      this.observe(step.events);
+      await this.animator.play(step.events);
+      const p = step.prompt;
+      if (p.kind === 'end') {
+        this.result = p.result;
+        const choice = await this.panel.askEnd(p.result);
+        return { result: p.result, choice };
+      }
+      this.display.sync(p.view);
+      this.hud.render(this.display.state);
+      if (p.kind === 'replace') {
+        const picks = await this.panel.askReplace(p.view, p.req);
+        step = this.answer(() => this.driver.answerReplace(picks)) ?? { events: [], prompt: p };
+        continue;
+      }
+      const builder = new TurnBuilder(p.view, p.req, this.optionContext());
+      const cmd = await this.panel.askTurn(builder);
+      const next = this.answer(() => this.driver.answerTurn(cmd));
+      step = next ?? { events: [], prompt: p };
+    }
+  }
+
+  private answer(fn: () => Step): Step | null {
+    try {
+      return fn();
+    } catch (e) {
+      toast(this.kit, String((e as Error).message ?? e), 'warn');
+      return null;
+    }
+  }
+
+  /** The side a uid is on. */
+  sideOf(uid: KindrelUid): SideId | undefined {
+    return this.roster.get(uid)?.side;
+  }
+
+  dispose(): void {
+    for (const u of this.unsubs) u();
+    this.unsubs = [];
+    this.panel.detach();
+    this.hud.destroy();
+    this.kit.dispose();
+    this.root.remove();
+    this.game.scene.stop(BATTLE_SCENE_KEY);
+  }
+}
