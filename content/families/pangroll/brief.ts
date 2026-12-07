@@ -3,33 +3,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('pangroll'),
-  version: 1,
+  version: 2,
   concept:
-    'A three-banded armadillo whose middle bands are bevelled steel rings; it curls into a ball and spins along the gondola cables between islands, and grows a flywheel ring that keeps it upright.',
+    'A plump grouse of the Sky Shelf meadows whose scale-like feathers look like hammered pewter; the chick is a puffed round ball, and the adult male struts upright, inflates two brass throat sacs and fans a spiky steel tail while it drums with its wings.',
   inspiration: [
-    'three-banded armadillo, which rolls into a near-perfect ball',
-    'gondola cable pulleys and a gyroscope flywheel with riveted rim',
+    'ruffed grouse, which drum on a log by beating their wings, and their round downy young',
+    'sage grouse, which strut upright with a spiky fanned tail and two inflated throat sacs in a white ruff',
+    'hammered pewter and brass',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
-  habitats: ['gondola stations and cable pylons', 'meadow island burrows'],
+  habitats: ['meadow islands under the gondola cables', 'drumming logs at the edge of the shelf woods'],
   plan: 'round',
-  motion:
-    'Pangroll bobs on its toes and pounces as a rolling ball; Pangyron bobs and slams with its flywheel',
+  motion: 'bob idle; Pangroll pounces, Pangyron slams (a wing-drum shock)',
   typeLogic:
-    'Metal: the armour bands are forged steel rings with bevelled edges; at stage 2 they fuse into one riveted flywheel ring.',
-  palette: { base: '#6F8A96', second: '#EBD3C2', accent: '#C3D2DA', extra: '#D6A04A' },
-  typeCueSlot: 'accent',
+    'Metal: the plumage is hammered pewter in scalloped rows and the drumming rings like struck metal. Brass marks the bare skin: the eye comb and the throat sacs.',
+  palette: { base: '#7E8A9A', second: '#DCE1E7', accent: '#D6A43C', extra: '#3B4350' },
+  typeCueSlot: 'base',
   shapeCues: {
-    metal: 'straight-edged steel bands with bevels, a riveted ring, gunmetal and brass',
+    metal:
+      'scalloped rows of pewter scale-feathers, straight spiky steel tail feathers, brass bevels on the comb and sacs',
   },
-  hook: 'three bevelled steel bands set into the middle of a domed shell between its front and rear shields (stage 1), fused into one riveted flywheel ring around the body (stage 2)',
+  hook: 'hammered pewter scale-feathers and a brass eye comb; at stage 2 a spiky fanned steel tail and two inflated brass throat sacs',
   anchors: [
-    'gunmetal domed shell with tiled front and rear shields',
-    'pink-tan face with a long tapering snout and tall upright ears',
-    'short legs with long pale digging claws on the forefeet',
-    'a short ringed tail',
+    'pewter plumage in scalloped scale rows with a pale silver breast',
+    'a brass comb arching over each eye',
+    'gunmetal tips on the tail and flight feathers and a short hooked gunmetal beak',
+    'pale feathered legs',
   ],
-  eyes: 'small round eyes with a brass iris, set high on the head behind the snout',
+  eyes: 'round house eyes with gunmetal irises under the brass comb (keen at stage 2)',
   stages: [
     {
       formId: formId('pangroll'),
@@ -38,8 +39,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['metal'],
-      change: 'base: a high-domed armadillo on short clawed legs with three raised steel bands',
-      anatomy: ['legs', 'claws', 'tail'],
+      change:
+        'base: a round puffed grouse chick on short feathered legs, wings folded, a stub tail, a gunmetal neck ruff',
+      anatomy: ['legs', 'beak', 'wings', 'tail'],
     },
     {
       formId: formId('pangyron'),
@@ -50,15 +52,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'the three bands fuse into one tall flywheel ring with brass rivets standing around its middle; the body grows heavier',
-      anatomy: ['legs', 'claws', 'tail'],
+        'stands upright on longer legs: a white breast ruff with two inflated brass throat sacs, the tail fanned into a spiky steel half-wheel and the near wing spread low mid-beat',
+      anatomy: ['legs', 'beak', 'wings', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the pangolin brawler of the iron capital (shingled red scales, standing upright); keep this one on four legs, with smooth tiled shields and straight steel bands, never shingles.',
-    'Archetypes avoided: a ball-rolling armadillo with a spiked shell; a sand shrew with a ridged back; a round steel ball with eyes. It always shows its snout, ears, legs and claws.',
+    'Danger list: a turkey. No bare head, wattle or snood and no rounded tail fan; the tail is spiky pointed steel feathers, the throat shows two round brass sacs in a white ruff, and the head stays feathered with a crest.',
+    'Archetypes avoided: a plain round pigeon; a steel bird of prey with blade wings. This one is a ground bird that struts and drums.',
+    'Roster: other round chick first stages; keep the scalloped pewter rows and the brass comb so it reads as metal at once.',
   ],
-  nameNotes: 'Pangolin-adjacent "pang" + roll; pang + gyro + -on. Both keep the "Pang" anchor.',
-  alternates: ['Pulleydillo', 'Pinwheeler'],
-  lore: 'Gondola keepers grease the cables for Pangroll; a station without one is said to have bad winds.',
+  nameNotes:
+    'Pang (a metal clang) + roll (a drum roll); pang + gyron (the wheeling tail). Names kept from version 1; they now point at the drumming.',
+  alternates: ['Drumpewt', 'Clangrouse'],
+  lore: 'Gondola keepers say a Pangyron drumming on the cable pylons can be heard three islands away, and the cables hum back.',
 };

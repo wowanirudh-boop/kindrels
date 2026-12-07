@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nimbdip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -276,12 +276,12 @@ export const FAMILY = defineFamily(
         name: 'Nimbplunge',
         types: ['air', 'water'],
         base: {
-          hp: 72,
-          atk: 64,
-          def: 55,
-          spa: 57,
-          spd: 65,
-          spe: 102,
+          hp: 70,
+          atk: 63,
+          def: 54,
+          spa: 56,
+          spd: 63,
+          spe: 109,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 50,
@@ -768,12 +768,12 @@ export const FAMILY = defineFamily(
         name: 'Nimbburrow',
         types: ['air', 'terra'],
         base: {
-          hp: 94,
-          atk: 82,
-          def: 72,
-          spa: 70,
-          spd: 76,
-          spe: 121,
+          hp: 93,
+          atk: 88,
+          def: 71,
+          spa: 69,
+          spd: 75,
+          spe: 119,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 65,
@@ -1059,10 +1059,11 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nimbdip:
-    'A turquoise kingfisher with a dagger bill and a shaggy crest that grows into long swept-back storm-grey feathers.',
-  nimbplunge: 'Sleeker, leaning forward to dive.',
+    'A turquoise kingfisher whose stages are its hunting postures: a perched chick, a bill-first plunge, a hovering storm-crested adult with racket streamers, and a crouched bank-digger.',
+  nimbplunge:
+    'Leaves the perch: a bill-first plunge, the body tipped almost vertical, the long bill pointing straight down, both wings folded back past the tail like a dart, the crest flattened back, feet tucked.',
   nimbstorm:
-    'Stands tall; the crest sweeps back in long storm-slate feathers with cloud-white tips and a darker underside (the bill darkens to the same slate); adds two long streamer tail feathers with pale racket tips. When a Nimbstorm hunts the river, fishers pull their boats in: rain follows its crest.',
+    'A large bird hovering over the water: body tilted forward, head looking down the bill, both wings raised high over the back. When a Nimbstorm hunts the river, fishers pull their boats in: rain follows its crest.',
   nimbburrow:
-    'A stocky bank-digger: a heavy deep wedge bill angled down, clay-coloured crest and earthen bands across the back. When a Nimbstorm hunts the river, fishers pull their boats in: rain follows its crest.',
+    'Grounded and crouched low at a burrow mouth: a long stocky body close to the ground, huge heavy feet with long splayed toes and blunt claws, a clay-caked spiky crest, a short thick wedge bill angled down, earthen bands across the back, a short stubby tail. When a Nimbstorm hunts the river, fishers pull their boats in: rain follows its crest.',
 };

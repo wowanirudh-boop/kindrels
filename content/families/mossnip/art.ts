@@ -130,6 +130,7 @@ const arm = (a: XY, b: XY, r: number) => [
 
 const mossnip = form({
   id: 'mossnip',
+  legacyOffset: true,
   family,
   batch: 'P09',
   plan: 'theropod',
@@ -207,6 +208,7 @@ const horn = (a: XY, b: XY, w: number) => {
 
 const mosstalon = form({
   id: 'mosstalon',
+  legacyOffset: true,
   family,
   batch: 'P09',
   plan: 'theropod',

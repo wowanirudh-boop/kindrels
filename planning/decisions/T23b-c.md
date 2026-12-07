@@ -1,0 +1,20 @@
+# T23b share c (batches P09–P12): minor decisions
+
+Track T23b (creature redesign pass), share c = families whose production batch is P09, P10, P11 or P12.
+
+1. **Which repeat to keep.** For each repeated concept the share keeps a family only where it is the best of the concept; otherwise it gets a new real-animal concept in the same slot:
+   - mantis-shrimp boxer: Pugrill (P11) is redesigned (a skeleton shrimp); the P01 boxer is the stronger batch's version.
+   - star-nosed mole: Umbersnout (P12) is redesigned (an echidna).
+   - rolling armadillo: Pangroll (P11) is redesigned (a drumming grouse); the P04 family is the original.
+   - sail-finned mudskipper: Oozeskip (P10) is redesigned (a capybara); the review named it the repeat.
+   - mushroom with a face: Mushrime (P09) and Poxpuff (P11) are both redesigned (a frost leaf-tailed gecko; a spotted skunk); a mushroom family outside this share (not on the weakest list) keeps the concept.
+   - pika: Rockpika (P12) is **kept**: the review reads it as an animal, while the other pika (P03) is on the weakest list as a mound with a face.
+   Rationale: the review's "weakest 20" names these share-c families as the repeats; replacement concepts were checked against every brief in `content/families/` (no existing skunk, echidna, capybara, grouse, skeleton shrimp, tent bat or leaf-tailed gecko).
+2. **Plan changes.** A new concept may change the body plan where the old plan forced the object read (fungus → saurian, quadruped; plant → chiropter; crustacean stays). Plan counts stay far under the cap of 28. Rationale: T23b keeps slot, types, stage count and data shape; the plan is not bound in `plan.json`.
+3. **Names kept where the roots still fit** (Poxpuff: pox + puff of musk; Pangroll: clang + drum roll; Pugrill: pugilist + krill-like crustacean; Umbersnout; Ulucairn). Renames only where a root named the old object (see the redesign record). Rationale: fewer id changes for the integrator; T23b allows keeping ids unless the name changes.
+4. **Not changed:** Mythroll (P09, an armadillo ball) is not in the review's repeats table and is at the bar in its batch record; Pagorime (P11, final stage of a seal line) is a walrus bull but not in the walrus table. Both are flagged for the integrator rather than redesigned.
+5. **Renames.** Family `mushrime` → `mimleaf` (forms Mimleaf, Mimfrost: mimic + leaf tail, mimic + frost; a new first syllable in the region; first named Mimrime, renamed because it was fewer than 3 edits from Imprime), family `mittenbud` → `mittenfold` (stage 1 Mittenfold: it folds into its wings like a mitten; Mittenglow keeps its id), and form `oozegill` → `oozewade` (a mammal has no gills; the family id is unchanged). The canopy wild habitats and trainer teams that named the old ids were updated to the new ids (`content/regions/canopy/`), because a dangling id would break the build. `src/game/art/bake/manifest.generated.ts` was regenerated for the local check only; the integrator regenerates it at merge.
+6. **Anatomy tags follow the new animals** (e.g. Poxpuff `legs, tail, jaws, claws`; Pangroll `legs, beak, wings, tail`; Oozeskip `legs, jaws`; Meltlantern and Mulcharch add `wings`). `npm run family:data` re-derives stats and talent paths from the brief, so some generated values changed; the data shape did not.
+7. **Hover idles for airborne forms.** Nimbplunge, Nimbstorm use the `hover` idle, because lint lets a form leave the ground line only when it hovers.
+8. **Palette changes kept within each family's base hue**, except Mittenfold's base, which moved from mint #C8E0D8 to ice white #D2E6EC (a snow-white bat; the slate membrane had pushed the base share under 50%). The batch palette-spread check passes in `family:data -- --catalog`.
+9. **Props kept small and anatomical.** Pugrill's perch stone is part of its art (the brief's "gripping a stone", and it keeps the 48 px fill above 35%). Oozebarrow has no perched bird, so the form shows only one animal. Mudlatch uses its own stone disc as the burrow lid: a separate lid read as a slab, and lint flags a piece named `collar` as a worn item.

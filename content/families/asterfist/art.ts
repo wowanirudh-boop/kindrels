@@ -1,63 +1,47 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
   el,
   form,
   limb,
   lw,
   motion,
-  pc,
+  pa,
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'asterfist';
-/** Indigo-plum velvet, pale lavender chest and star dots, pink star nose and palms, cream claws. */
-const palette = { base: '#4A3F7A', second: '#C9BEE8', accent: '#F08CB0', extra: '#F2E6CF' };
+/** Dusk-indigo fur, pale lavender forelegs and sash rims, star-gold flecks, a night-black sash. */
+const palette = { base: '#55588E', second: '#DCD6EE', accent: '#F2C94C', extra: '#24213F' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
-const r1 = (v: number) => Math.round(v * 10) / 10;
-
-/** The star nose: a ring of fleshy pink rays round a central disc, facing forward. */
-function star(cx: number, cy: number, rays: number, len: number, w: number) {
-  const out = [];
-  for (let i = 0; i < rays; i++) {
-    const a = ((i + 0.5) / rays) * Math.PI * 2;
-    // The ring is seen a little from the side: squash it horizontally.
-    const ex = cx + Math.cos(a) * len * 0.5;
-    const ey = cy + Math.sin(a) * len;
-    out.push(
-      ca('accent', r1(cx + (ex - cx) * 0.3), r1(cy + (ey - cy) * 0.3), r1(ex), r1(ey), w / 2, w * 0.45),
-    );
-  }
-  out.push(sub(el('accent', cx, cy, r1(len * 0.3), r1(len * 0.46)), 0.5));
-  out.push(lw(`M${r1(cx + 2)} ${r1(cy - len * 0.2)}L${r1(cx + 2)} ${r1(cy - len * 0.05)}`, 0.9));
-  out.push(lw(`M${r1(cx + 2)} ${r1(cy + len * 0.05)}L${r1(cx + 2)} ${r1(cy + len * 0.2)}`, 0.9));
-  return out;
-}
 
 /**
- * A spade hand: a broad furred paddle turned palm-out with a pink palm pad, a wrist seam and
- * five long cream digging claws fanning from the front edge (`a` is the claw direction).
+ * A raised foreleg: a heavy pale arm from the shoulder to the wrist, a night-black wrist band, a
+ * knuckled paw and the great hooked digging claws folded forward like a fist (two long, one short).
  */
-function spade(cx: number, cy: number, rx: number, ry: number, rot: number, a: number) {
-  const rad = (rot * Math.PI) / 180;
-  const along = (t: number, off: number): XY => [
-    r1(cx + Math.cos(rad) * rx * t - Math.sin(rad) * ry * off),
-    r1(cy + Math.sin(rad) * rx * t + Math.cos(rad) * ry * off),
-  ];
-  const offs = [-0.76, -0.38, 0, 0.38, 0.76];
+function foreleg(sh: XY, wr: XY, paw: XY, s: number, back = false): Prim[] {
+  const f = back ? 'base' : 'second';
   return [
-    ...offs.map(
-      (o) => claws('extra', [along(0.8 - Math.abs(o) * 0.25, o)], r1(rx * 0.8), a + o * 40, 0.3)[0] as Prim,
+    ca(f, sh[0], sh[1], wr[0], wr[1], 21 * s, 15 * s),
+    sub(ca('extra', wr[0] - 10 * s, wr[1] + 6 * s, wr[0] + 2 * s, wr[1] - 1 * s, 14 * s, 13 * s), 0.45),
+    sub(el(f, paw[0], paw[1], 19 * s, 16 * s, -30), 0.5),
+    ...claws(
+      'accent',
+      [
+        [paw[0] + 10 * s, paw[1] - 10 * s],
+        [paw[0] + 15 * s, paw[1] - 1 * s],
+        [paw[0] + 13 * s, paw[1] + 9 * s],
+      ],
+      34 * s,
+      -10,
+      0.75,
     ),
-    el('base', cx, cy, rx, ry, rot),
-    sub(el('accent', ...along(0.1, 0.05), r1(rx * 0.62), r1(ry * 0.66), rot), 0.45),
-    lw(`M${along(-0.7, -0.7).join(' ')}Q${along(-0.95, 0).join(' ')} ${along(-0.7, 0.7).join(' ')}`, 0.7),
   ];
 }
 
@@ -69,101 +53,135 @@ const asterfist = form({
   palette,
   surface: 'fur',
   pieces: [
+    px('armF', 'armF', 1, fur, ...foreleg([0, -132], [36, -128], [50, -122], 0.85, true)),
+    // The great flag tail, swept back to the ground as a prop, with a fringe of long hair below.
     px(
-      'armF',
-      'armF',
-      1,
-      fur,
-      ca('base', -20, -140, -52, -146, 18, 16),
-      ...spade(-66, -156, 24, 28, -110, -100),
+      'tail',
+      'tail1',
+      2,
+      {
+        ...fur,
+        role: 'feature',
+        marking: { kind: 'spots', fill: 'accent', n: 6, size: 0.06, seed: 11, area: [0, 0, 0.7, 0.55] },
+      },
+      pa(
+        'base',
+        'M-34 -92C-64 -104 -98 -84 -108 -46C-112 -28 -110 -14 -104 -8L-58 -8C-48 -32 -36 -52 -22 -62Z',
+      ),
+      sub(tuft('base', [-80, -16], [-86, -2], 4, 50), 0.45),
+      lw('M-42 -80Q-78 -82 -98 -38', 0.6),
     ),
-    pc('tail', 'tail1', 2, ca('base', -50, -52, -70, -40, 12, 10)),
-    pc(
+    px(
       'legF',
       'legBN',
       3,
+      fur,
       ...limb({
-        hip: [-28, -70],
-        knee: [-34, -42],
-        ankle: [-36, -18],
-        thigh: 24,
-        shin: 16,
+        hip: [-24, -58],
+        knee: [-32, -34],
+        ankle: [-28, -14],
+        thigh: 22,
+        shin: 15,
         fill: 'base',
-        foot: 'paw',
-        footLen: 48,
-        claws: 'extra',
+        foot: 'sole',
+        footLen: 44,
+        toes: 3,
+        claws: 'second',
       }),
     ),
     px(
       'body',
       'body',
       4,
+      fur,
+      el('base', -6, -98, 44, 66, 16),
+      // The neck runs up into the head as one thick tapering tube.
+      pa(
+        'base',
+        tube([
+          [-4, -130, 34],
+          [16, -158, 26],
+          [30, -176, 22],
+        ]),
+      ),
+      sub(tuft('base', [-36, -138], [-54, -156], 4, 30), 0.45),
+    ),
+    // The star stripe: the black shoulder stripe, rimmed pale, running from the throat back over
+    // the shoulder, flecked with star-gold dots like a band of night sky.
+    px(
+      'stripe',
+      'body',
+      5,
       {
         ...fur,
-        belly: { fill: 'second', depth: 0.4 },
-        marking: { kind: 'spots', fill: 'second', n: 12, size: 0.045, seed: 4, area: [0, 0, 0.6, 0.6] },
+        role: 'feature',
+        marking: { kind: 'spots', fill: 'accent', n: 6, size: 0.13, seed: 5, area: [0.1, 0.15, 0.9, 0.85] },
       },
-      el('base', -6, -104, 60, 72, -8),
+      pa('second', 'M44 -164C18 -162 -22 -150 -50 -124L-42 -96C-14 -124 20 -134 46 -134Z'),
+      sub(pa('extra', 'M42 -158C16 -156 -18 -144 -44 -120L-40 -104C-12 -130 18 -140 44 -140Z'), 0.4),
     ),
-    pc(
+    px(
       'legN',
       'legFN',
-      5,
+      6,
+      fur,
       ...limb({
-        hip: [14, -68],
-        knee: [22, -40],
-        ankle: [20, -18],
-        thigh: 26,
-        shin: 17,
+        hip: [8, -54],
+        knee: [16, -32],
+        ankle: [10, -14],
+        thigh: 24,
+        shin: 16,
         fill: 'base',
-        foot: 'paw',
-        footLen: 52,
-        claws: 'extra',
+        foot: 'sole',
+        footLen: 48,
+        toes: 3,
+        claws: 'second',
       }),
     ),
+    // The head is the narrow tube of the snout, dipping forward, with a small round ear behind.
     px(
       'head',
       'head',
-      6,
-      {
-        ...fur,
-        marking: { kind: 'spots', fill: 'second', n: 5, size: 0.05, seed: 2, area: [0, 0, 0.4, 0.45] },
-      },
-      ci('base', 22, -180, 44),
-      ca('base', 42, -176, 90, -170, 20, 15),
-      sub(el('second', 62, -160, 22, 9, -6), 0.45),
-      sub(tuft('base', [10, -158], [2, -136], 3, 26), 0.5),
-      lw('M60 -160Q72 -157 86 -161', 0.8),
+      7,
+      fur,
+      pa(
+        'base',
+        tube([
+          [28, -176, 22],
+          [50, -186, 17],
+          [76, -184, 13],
+          [102, -174, 10],
+          [124, -160, 8],
+          [134, -152, 7],
+        ]),
+      ),
+      ca('base', 22, -196, 18, -204, 10, 9),
+      sub(el('second', 21, -199, 6.5, 6), 0.4),
+      sub(el('extra', 135, -151, 7, 6.5, 40), 0.45),
+      lw('M96 -168Q114 -160 128 -148', 0.7),
     ),
-    px(
-      'fists',
-      'armN',
-      8,
-      { ...fur, role: 'feature' },
-      ca('base', 18, -124, 56, -104, 22, 18),
-      ...spade(82, -98, 28, 32, -50, -20),
-    ),
-    px('nose', 'head', 9, { role: 'hook', surface: 'gel' }, ...star(100, -170, 11, 32, 12.6)),
+    px('fists', 'armN', 8, { ...fur, role: 'hook' }, ...foreleg([22, -120], [62, -112], [76, -106], 1)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [38, -196],
-      [58, -196],
+      [50, -190],
+      [62, -191],
     ],
-    size: 19,
+    size: 21,
   },
-  head: [26, -180],
-  mouth: [80, -160],
-  center: [-6, -104],
-  motion: motion('bob', 'strike', 0.5, 0.03),
+  head: [44, -184],
+  mouth: [132, -150],
+  center: [-6, -98],
+  motion: motion('sway', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'hands', 'claws', 'tail'],
-  hook: 'a pink 22-ray star nose on a velvet mole stood up to box',
-  k: 0.98,
-  dx: -2,
+  hook: 'a reared giant anteater holding up great hooked foreclaws like folded fists',
+  k: 0.9,
+  dx: -4,
+  dy: -5,
 });
 
 export default {
-  provenance: provenance('content/families/asterfist/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/asterfist/brief.ts', 'p16', 2),
   arts: [asterfist],
 } satisfies FormArtModule;

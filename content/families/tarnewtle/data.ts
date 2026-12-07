@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tarnewtle/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -990,7 +990,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tarslink:
     'Longer, the tail raised in a warning arch, a skin-fold seam along the flank and more warts on its back ridge.',
   tarwarden:
-    'A massive hellbender: loose wrinkled skin folds along the flanks, a broad flat head with a wide mouth and heavy jaws, a higher wart ridge. Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
+    'A massive hellbender pressed flat to the ground on wide-splayed legs: loose wrinkled skin folds along the flanks, a higher wart ridge, and the broad flat head reared up in a wide gape with a heavy lower jaw. Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
   tarthicket:
-    'The same giant newt grown over with a moss mantle. Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
+    'The same giant newt high-walking on straightened legs, tail trailing to the ground, grown over with a moss mantle. Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
 };

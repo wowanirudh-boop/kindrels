@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/pugrill/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 40,
           spe: 33,
         },
-        anatomy: ['claws', 'legs', 'shell', 'tail'],
+        anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['ironfist', 'bruiser', 'predator'],
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
           spd: 55,
           spe: 46,
         },
-        anatomy: ['claws', 'legs', 'shell', 'tail'],
+        anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 50,
         xpYield: 1,
         talentPaths: ['ironfist', 'bruiser', 'predator'],
@@ -505,7 +505,7 @@ export const FAMILY = defineFamily(
           spd: 67,
           spe: 57,
         },
-        anatomy: ['claws', 'legs', 'shell', 'tail'],
+        anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['ironfist', 'bruiser', 'predator'],
@@ -722,7 +722,7 @@ export const FAMILY = defineFamily(
         formId: 'pugrill',
         habitats: [
           'tide pools on the shore beneath the shelf',
-          'rubble reefs where fallen Astra stone meets the sea',
+          'weed-grown stones where fallen Astra stone meets the sea',
         ],
         climates: ['coast'],
         underground: false,
@@ -731,7 +731,7 @@ export const FAMILY = defineFamily(
         formId: 'pugstrike',
         habitats: [
           'tide pools on the shore beneath the shelf',
-          'rubble reefs where fallen Astra stone meets the sea',
+          'weed-grown stones where fallen Astra stone meets the sea',
         ],
         climates: ['coast'],
         underground: false,
@@ -740,7 +740,7 @@ export const FAMILY = defineFamily(
         formId: 'pugmauler',
         habitats: [
           'tide pools on the shore beneath the shelf',
-          'rubble reefs where fallen Astra stone meets the sea',
+          'weed-grown stones where fallen Astra stone meets the sea',
         ],
         climates: ['coast'],
         underground: false,
@@ -752,8 +752,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pugrill:
-    'A mantis shrimp of the shore beneath the Sky Shelf that boxes with two club fists folded under its head; it grows into a heavy armoured brawler.',
-  pugstrike: 'Rears its front up into a boxing guard with bigger clubs raised.',
+    'A skeleton shrimp of the shore beneath the Sky Shelf: a gaunt stick of a crustacean that stands upright on hooked hind legs clamped to a stone and spars with a pair of big hinged jack-knife claws held up in a guard. It grows taller and braced, then armoured and spiked, lunging off its stone with massive claw forearms.',
+  pugstrike: 'Taller, with seven segments and three gill paddles.',
   pugmauler:
-    'A heavy armoured brawler: huge clubs with a spiked heel guard held high, the back plates thickened into a shoulder ridge. Gondola riders hear the shore beneath the Sky Shelf crack like a rifle at low tide: a Pugmauler opening shellfish on the fallen stone.',
+    'Crouches into a forward lunge: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms. Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
 };

@@ -9,7 +9,6 @@ import {
   limb,
   ln,
   lw,
-  mk,
   motion,
   pa,
   pc,
@@ -29,20 +28,59 @@ const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-/** The star nose: a pink tip with `n` fleshy rays fanning forward round it, and two nostrils. */
-function star(cx: number, cy: number, r: number, n: number, len: number, w = 13) {
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const a = ((-140 + (280 * i) / (n - 1)) * Math.PI) / 180;
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    const x0 = r1(cx + c * r * 0.4);
-    const y0 = r1(cy + s * r * 0.4);
-    out.push(sub(lf('second', x0, y0, r1(cx + c * (r + len)), r1(cy + s * (r + len)), w), 0.4));
-  }
-  out.push(sub(ci('second', cx, cy, r), 0.45));
-  out.push(mk(el('extra', cx + 2, cy - 5, 7, 8)), mk(el('extra', cx + 2, cy + 7, 7, 8)));
-  return out;
+/**
+ * A pocket-gopher head: a blunt skull and muzzle, a pink nose, a small round ear, two long ochre
+ * incisors and the cheek pouch (the hook, with the incisors) bulging below the jaw, its mouth packed with clods
+ * (`clod` slot) and inflated by `p`.
+ */
+function gopher(hx: number, hy: number, hr: number, p: number, clod: 'accent' | 'extra', z: number) {
+  const X = (f: number) => r1(hx + hr * f);
+  const Y = (f: number) => r1(hy + hr * f);
+  const R = (f: number, min = 5.5) => r1(Math.max(min, hr * f));
+  const pw = hr * 0.78 * p;
+  const ph = hr * 0.62 * p;
+  const pcx = hx + hr * 0.15;
+  const pcy = hy + hr * 0.55 + ph * 0.45;
+  return [
+    px(
+      'head',
+      'head',
+      z,
+      { surface: 'fur', role: 'hook' },
+      ci('base', X(-0.5), Y(-0.78), R(0.3, 8)),
+      el('base', hx, hy, R(1.05), R(0.88), -6),
+      sub(el('base', X(0.82), Y(0.18), R(0.58), R(0.46), 8), 0.5),
+      sub(el('second', X(1.3), Y(0.02), R(0.19, 7), R(0.16, 7)), 0.4),
+      lw(`M${X(-0.55)} ${Y(-0.1)}Q${X(-0.3)} ${Y(0.2)} ${X(-0.45)} ${Y(0.5)}`, 0.6),
+    ),
+    px(
+      'pouch',
+      'head',
+      z + 1,
+      { surface: 'fur', role: 'hook' },
+      el('base', r1(pcx), r1(pcy), r1(pw), r1(ph), -8),
+      sub(po('accent', X(1.0), Y(0.52), X(1.3), Y(0.5), X(1.27), Y(1.08), X(1.02), Y(1.06)), 0.5),
+      lw(`M${X(1.15)} ${Y(0.56)}L${X(1.15)} ${Y(1.0)}`, 0.6),
+      sub(el('second', r1(pcx + pw * 0.58), r1(pcy - ph * 0.4), R(0.3 * p, 8), R(0.2 * p, 7), -20), 0.45),
+      sub(el(clod, r1(pcx + pw * 0.62), r1(pcy - ph * 0.42), R(0.22 * p, 7), R(0.16 * p, 6), -20), 0.45),
+      sub(
+        po(
+          clod,
+          r1(pcx + pw * 0.3),
+          r1(pcy - ph * 0.6),
+          r1(pcx + pw * 0.5),
+          r1(pcy - ph * 0.95),
+          r1(pcx + pw * 0.78),
+          r1(pcy - ph * 0.6),
+        ),
+        0.45,
+      ),
+      lw(
+        `M${r1(pcx - pw * 0.6)} ${r1(pcy - ph * 0.3)}Q${r1(pcx - pw * 0.1)} ${r1(pcy + ph * 0.5)} ${r1(pcx + pw * 0.6)} ${r1(pcy + ph * 0.2)}`,
+        0.6,
+      ),
+    ),
+  ];
 }
 
 /**
@@ -115,30 +153,8 @@ const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, clawed 
 /** Velvet nap: short soft strokes. */
 const nap = (pts: XY[]) => pts.map(([x, y]) => lw(`M${x - 10} ${y}Q${x} ${y - 7} ${x + 10} ${y + 2}`, 0.6));
 
-/** A head: skull, tapering snout, a velvet cheek ruff and a mouth seam under the snout. */
-const head = (hx: number, hy: number, hr: number, sx: number, sy: number) =>
-  px(
-    'head',
-    'head',
-    6,
-    fur,
-    ci('base', hx, hy, hr),
-    ca('base', hx + hr * 0.5, hy + 2, sx, sy, hr * 0.55, 13),
-    sub(tuft('base', [hx - hr * 0.5, hy + hr * 0.5], [hx - hr * 0.9, hy + hr * 1.1], 3, hr * 0.7), 0.45),
-    ln(
-      `M${r1(hx + hr * 0.4)} ${r1(hy + hr * 0.6)}Q${r1(hx + hr)} ${r1(hy + hr * 0.75)} ${r1(sx - 6)} ${r1(sy + 10)}`,
-    ),
-  );
-
-/** A tail: a tapering velvet rope with a tuft. */
-const tail = (a: XY, b: XY, t: number) =>
-  pc(
-    'tail',
-    'tail1',
-    2,
-    ca('base', a[0], a[1], b[0], b[1], t, 7),
-    sub(tuft('base', b, [b[0] - 12, b[1] - 10], 2, 12), 0.45),
-  );
+/** A tail: a short, near-naked pink tail. */
+const tail = (a: XY, b: XY, t: number) => pc('tail', 'tail1', 2, ca('second', a[0], a[1], b[0], b[1], t, 7));
 
 /** Earth packed in the shoulder fur: velvet locks with ochre clods and dark stones caught in them. */
 const ruff = (locks: [XY, XY, number][], clods: number[][], stones: [number, number, number][]) =>
@@ -177,27 +193,26 @@ const loamsnout = form({
       ln('M18 -118Q28 -90 22 -58'),
     ),
     pc('foot', 'legBN', 4, ...hind([-36, -50], [-8, -40], [-4, -14], 26, 14)),
-    head(26, -146, 48, 76, -134),
-    pc('hand', 'legFN', 7, ...hand([8, -88], [40, -80], 15, 15, 12, -20, 4, 15)),
-    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(84, -130, 12, 8, 17)),
+    ...gopher(30, -146, 44, 1.25, 'accent', 6),
+    pc('hand', 'legFN', 9, ...hand([8, -88], [40, -80], 15, 15, 12, -20, 4, 15)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [38, -164],
-      [60, -160],
+      [43, -159],
+      [63, -158],
     ],
     size: 22,
     iris: 'extra',
     lid: 0.1,
   },
-  head: [30, -148],
-  mouth: [84, -116],
+  head: [30, -146],
+  mouth: [81, -111],
   center: [-18, -72],
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a pink star of nose rays on a big-headed pup sitting up, spade hands held at its chest',
-  k: 0.98,
+  hook: 'bulging loam-stuffed cheek pouches and orange incisors on a big-headed pup sitting up, spade hands at its chest',
+  k: 1.04,
   dx: 6,
 });
 
@@ -232,7 +247,7 @@ const loambore = form({
       ln('M30 -116Q42 -94 36 -70'),
     ),
     pc('foot', 'legBN', 4, ...hind([-64, -92], [-82, -52], [-104, -16], 22, 15)),
-    head(76, -60, 32, 108, -40),
+    ...gopher(80, -62, 30, 1, 'accent', 6),
     pc('hand', 'legFN', 7, ...hand([52, -62], [80, -30], 17, 18, 13, 12, 4, 18)),
     px(
       'mound',
@@ -244,25 +259,24 @@ const loambore = form({
       sub(el('extra', 112, -12, 8, 6, -10), 0.45),
       lw('M88 -12Q102 -20 120 -18', 0.6),
     ),
-    px('star', 'head', 9, { role: 'hook', surface: 'glossy' }, ...star(116, -42, 12, 9, 18)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [84, -72],
-      [102, -68],
+      [89, -72],
+      [104, -71],
     ],
     size: 22,
     iris: 'extra',
     lid: 0.25,
     tilt: 0.2,
   },
-  head: [78, -62],
-  mouth: [118, -30],
+  head: [80, -62],
+  mouth: [114, -38],
   center: [-20, -96],
   motion: motion('breathe', 'lunge', 0.45, 0.035),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a stretched digger, rump high, spade paws driven into a mound with the nose star above it',
+  hook: 'a stretched digger, rump high, spade paws driven into a mound, cheek pouch and incisors just above it',
   k: 0.85,
   dx: -2,
 });
@@ -310,25 +324,24 @@ const loamhulk = form({
     ),
     pc('foot', 'legBN', 5, ...hind([-76, -56], [-62, -34], [-76, -16], 22, 15)),
     pc('hand', 'legFN', 5, ...hand([10, -140], [30, -40], 28, 26, 17, 8, 4, 32, [-10, -92])),
-    head(74, -92, 32, 106, -72),
-    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(112, -68, 13, 8, 19)),
+    ...gopher(78, -92, 34, 1.35, 'accent', 6),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [80, -106],
-      [98, -104],
+      [88, -102],
+      [104, -101],
     ],
     size: 22,
     iris: 'extra',
     lid: 0.2,
   },
-  head: [76, -94],
-  mouth: [110, -56],
+  head: [78, -92],
+  mouth: [117, -65],
   center: [-20, -100],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a full ring of nose rays held low between huge shovel forelimbs, under a ruff of packed earth',
+  hook: 'huge loam-packed cheek pouches and orange incisors held low between shovel forelimbs, under a ruff of packed earth',
   k: 0.83,
   dx: -2,
 });
@@ -355,59 +368,61 @@ const leachmaul = form({
   palette: leach,
   surface: 'fur',
   pieces: [
-    pc('handF', 'legFF', 1, ...hand([-18, -116], [-8, -40], 24, 22, 15, 8, 4, 24)),
-    pc('footF', 'legBF', 1, ...hind([-100, -60], [-88, -38], [-104, -16], 17, 14, false)),
-    tail([-106, -84], [-108, -148], 13),
+    pc('handF', 'legFF', 1, ...hand([30, -100], [66, -34], 22, 22, 15, 8, 4, 24)),
+    pc('footF', 'legBF', 1, ...hind([-96, -60], [-112, -40], [-122, -16], 17, 14, false)),
+    tail([-98, -84], [-112, -170], 12),
     px(
       'body',
       'body',
       3,
       fur,
-      pa('base', 'M-114 -26C-128 -80 -96 -132 -40 -146C10 -158 58 -138 70 -100L56 -36Q0 -24 -114 -26Z'),
+      pa('base', 'M-112 -30C-126 -80 -98 -126 -52 -134C0 -142 50 -122 74 -86L64 -36Q0 -22 -112 -30Z'),
       ...nap([
-        [-84, -86],
-        [-60, -56],
-        [-20, -68],
+        [-86, -60],
+        [-56, -50],
+        [-20, -62],
       ]),
-      ln('M-74 -40Q-40 -30 -6 -36'),
+      ln('M-90 -40Q-50 -30 -10 -36'),
     ),
     crust(
-      'M-96 -104C-84 -150 20 -170 62 -124L54 -112Q42 -122 32 -108Q14 -120 0 -104Q-22 -118 -40 -106Q-58 -120 -72 -104Q-86 -114 -96 -104Z',
+      'M-102 -96C-96 -150 30 -164 68 -100L60 -90Q46 -100 34 -88Q16 -100 0 -86Q-22 -100 -40 -88Q-58 -102 -76 -88Q-92 -98 -102 -96Z',
       [
-        [-56, -138, 16, 10, -20],
-        [-20, -160, 20, 15, -8],
-        [20, -146, 14, 10, 18],
-        [-34, -124, 10, 7, 10],
+        [-80, -126, 11, 11, 0],
+        [-50, -142, 13, 13, 0],
+        [-16, -150, 14, 14, 0],
+        [18, -142, 12, 12, 0],
+        [46, -118, 10, 10, 0],
+        [-32, -116, 9, 8, 0],
+        [6, -116, 9, 8, 0],
       ],
-      [[-12, -102]],
+      [[-20, -88]],
     ),
-    pc('foot', 'legBN', 5, ...hind([-78, -62], [-62, -38], [-78, -16], 22, 15)),
-    pc('hand', 'legFN', 5, ...hand([16, -118], [32, -40], 26, 24, 16, 8, 4, 30, [-2, -82])),
-    head(78, -84, 32, 110, -64),
-    px('star', 'head', 8, { role: 'hook', surface: 'glossy' }, ...star(116, -60, 12, 8, 18)),
+    pc('foot', 'legBN', 5, ...hind([-76, -62], [-94, -40], [-104, -16], 22, 15)),
+    pc('hand', 'legFN', 5, ...hand([44, -96], [86, -32], 24, 24, 16, 8, 4, 28)),
+    ...gopher(94, -80, 32, 1.35, 'extra', 6),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [84, -98],
-      [102, -96],
+      [104, -90],
+      [118, -89],
     ],
-    size: 22,
+    size: 23,
     iris: 'accent',
     lid: 0.3,
     tilt: 0.3,
   },
-  head: [80, -86],
-  mouth: [114, -48],
-  center: [-20, -90],
+  head: [94, -80],
+  mouth: [131, -54],
+  center: [-30, -80],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'the nose star between heavy shovel forelimbs, the back leached into an acid crust of sulphur blisters',
-  k: 0.87,
-  dx: -2,
+  hook: 'a long, low crawler, head thrust out with sulphur-stuffed cheek pouches, its back leached into a ridge of acid blisters',
+  k: 0.86,
+  dx: -4,
 });
 
 export default {
-  provenance: provenance('content/families/loamsnout/brief.ts', batch, 1),
+  provenance: provenance('content/families/loamsnout/brief.ts', batch, 2),
   arts: [loamsnout, loambore, loamhulk, leachmaul],
 } satisfies FormArtModule;

@@ -318,6 +318,7 @@ const hindwing = (a: XY, b: XY, w: number, bend: number) => [
 
 const lampcrown = form({
   id: 'lampcrown',
+  legacyOffset: true,
   family,
   plan: 'insect',
   cls: 'm',

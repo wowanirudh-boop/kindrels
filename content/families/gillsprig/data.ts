@@ -777,7 +777,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gillsprig:
     'A gallery-forest river salamander whose feathery external gills are fern fronds; more fronds each stage, and the final grows a leafy tail fin.',
-  gillfern: 'Longer and higher on its legs, mid-stride with the head raised.',
+  gillfern:
+    'A high walk: body lifted well off the ground on straight legs, head raised and the finned tail curled up over the back.',
   gillgrove:
-    'A big river newt; five long fronds lie back over the shoulders, and the tail fin becomes a broad green leaf. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
+    'A big river newt that rears upright on its hind legs and tail in a threat display, forelegs raised. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
 };

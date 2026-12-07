@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/meltbead/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Meltbead',
         types: ['bug', 'fire'],
         base: {
-          hp: 43,
-          atk: 57,
-          def: 54,
-          spa: 63,
-          spd: 43,
-          spe: 51,
+          hp: 41,
+          atk: 54,
+          def: 66,
+          spa: 60,
+          spd: 41,
+          spe: 49,
         },
         anatomy: ['shell', 'legs'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'flamekeeper', 'arcanist'],
+        talentPaths: ['wildgrowth', 'flamekeeper', 'bulwark'],
         talentExtras: [
           {
             id: 'meltbead-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Meltdome',
         types: ['bug', 'fire'],
         base: {
-          hp: 60,
-          atk: 79,
-          def: 75,
-          spa: 87,
-          spd: 59,
-          spe: 71,
+          hp: 56,
+          atk: 80,
+          def: 90,
+          spa: 82,
+          spd: 56,
+          spe: 67,
         },
         anatomy: ['shell', 'legs'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['wildgrowth', 'flamekeeper', 'arcanist'],
+        talentPaths: ['wildgrowth', 'flamekeeper', 'bulwark'],
         talentExtras: [
           {
             id: 'meltbead-family-grit',
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -498,17 +498,17 @@ export const FAMILY = defineFamily(
         name: 'Meltlantern',
         types: ['bug', 'fire'],
         base: {
-          hp: 72,
-          atk: 95,
-          def: 100,
-          spa: 106,
-          spd: 72,
-          spe: 86,
+          hp: 69,
+          atk: 92,
+          def: 111,
+          spa: 101,
+          spd: 69,
+          spe: 89,
         },
-        anatomy: ['shell', 'legs'],
+        anatomy: ['shell', 'legs', 'wings'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'flamekeeper', 'arcanist'],
+        talentPaths: ['wildgrowth', 'flamekeeper', 'bulwark'],
         talentExtras: [
           {
             id: 'meltbead-family-grit',
@@ -518,7 +518,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -755,8 +755,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   meltbead:
-    'A tortoise beetle whose clear glassy shield has fused into a lantern dome around a living ember; it trundles along the caldera lava tubes lighting the way and grows into a walking glass lantern.',
-  meltdome: 'The dome widens and grows a flat glass flange rim with dark spots.',
+    'A golden tortoise beetle of the caldera lava tubes: a gold domed back inside a clear flat glass rim, its body glowing ember-hot through the shell; it grows from a round bead into a broad skirt clamped to hot stone, then lifts its wing cases and spreads red-hot hindwings to fly.',
+  meltdome:
+    'Clamped down: the shield widens into a broad flat glass skirt pressed to the stone, legs hidden but for the claws, antennae raised.',
   meltlantern:
-    'A tall glass dome holding a three-tongued flame, capped by a vented crown plate. Walkway towns leave a pot of warm ash at the lava-tube mouths; a Meltlantern that stops by lights the path home.',
+    'Take-off: stands tall, lifts its clear-rimmed elytra open and spreads red-hot hindwings. Walkway towns leave a pot of warm ash at the lava-tube mouths; a Meltlantern that stops by lights the path home.',
 };
