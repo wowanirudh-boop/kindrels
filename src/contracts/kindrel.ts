@@ -105,8 +105,11 @@ export function captureRegion(k: Pick<Kindrel, 'capture'>): RegionId {
 /** C4: derives the battle copy (stats, fractions, equipped moves, active talents). */
 export type ToBattleKindrel = (k: Kindrel, db: ContentDb) => BattleKindrel;
 
-/** Renamed at freeze: 6 moves for an NPC form at a level, by kit tier. */
-export type LevelMoveset = (db: ContentDb, formId: FormId, level: number, kitTier: KitTier) => MoveId[];
+/**
+ * Renamed at freeze: 6 moves for an NPC form at a level, by kit tier. The engine binds it to
+ * a `ContentDb` (e.g. `makeLevelMoveset(db)`), so the signature carries no database.
+ */
+export type LevelMoveset = (formId: FormId, level: number, kitTier: KitTier) => MoveId[];
 
 /** Renamed at freeze: fills NPC expertise points against the given types (cap 100). */
 export type SeedNpcExpertise = (k: Kindrel, types: readonly TypeId[], points: number) => Kindrel;

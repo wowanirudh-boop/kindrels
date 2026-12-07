@@ -21,7 +21,7 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 |---|---|
 | Planning | Done: 8 drafts, review, this plan |
 | I0 Scaffold and CI | In review (`claude/I0`) |
-| I1 Contracts | Part 1 (ids, provenance, art) in review; part 2 next |
+| I1 Contracts | Part 1 (ids, provenance, art) merged; part 2 (remaining contracts, registry, name scan) in review (`claude/I1-core`) |
 | Wave 1 (T1–T6) | After I1 |
 
 ## The plan
