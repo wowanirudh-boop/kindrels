@@ -32,6 +32,12 @@ Major decisions only. Each has options and a recommendation; tracks that wait on
 - (a) Class roster (trainers-competition Q4): all six / four / modular perks. **Recommend all six.**
 - (b) Global championship (trainers-competition Q3; needed only by T27): 32 invited, knockout with third place, then a final stage / 64 format / round robin. **Recommend 32 invited.**
 
+**M6. Economy (new; found while planning T14).** The design document has no money or shop design. It says only that progress is accomplishment-based (v0.37) and that currencies should be consolidated (§19 risks). Items are built without prices until this is answered.
+- (a) One currency, earned only from trainer, hall and championship wins and from selling finds; no income from wild battles. Defeated trainers stay defeated, so it cannot be ground. Shops sell orbs, healing and held items.
+- (b) No currency: items come from exploration, rewards, excavation and Artificer crafting, plus a supply desk in each town that restocks basics for free.
+- (c) A currency for convenience and cosmetics only; all gameplay items come as in (b).
+- **Recommend (a):** familiar to players, and it cannot be ground.
+
 ### Minor (resolved by the assistant, for information)
 
 | # | Question | Resolution | Why minor |
