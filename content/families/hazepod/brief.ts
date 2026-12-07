@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#A99CC8', second: '#ECE7F8', accent: '#54468F', extra: '#C7EEE8' },
   typeCueSlot: 'second',
   shapeCues: {
-    ghost: 'arm tips taper into pale curling wisps; it floats with no feet; a frayed shroud-like web on the final',
+    ghost:
+      'arm tips taper into pale curling wisps; it floats with no feet; a frayed shroud-like web on the final',
   },
   hook: 'a lavender octopus whose arm tips fray into pale curling fog wisps',
   anchors: [
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['ghost'],
-      change: 'longer mantle and arms; one long near arm reaches forward and up, curling into a fog-wisp hand',
+      change:
+        'longer mantle and arms; one long near arm reaches forward and up, curling into a fog-wisp hand',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -70,7 +72,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a sheet ghost (the cape is the octopus web, attached between the arms, with arms visible beneath it).',
     'Nearest roster forms: Raggard/Pennantom (pale floating ghosts) differ by plan, colour and the arm mass.',
   ],
-  nameNotes: 'Haze + pod (a small rounded body); haze + reach (the long reaching arm); haze + mantle (octopus mantle and shroud).',
+  nameNotes:
+    'Haze + pod (a small rounded body); haze + reach (the long reaching arm); haze + mantle (octopus mantle and shroud).',
   alternates: ['Mistpus', 'Fogarm'],
   lore: 'Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
 };

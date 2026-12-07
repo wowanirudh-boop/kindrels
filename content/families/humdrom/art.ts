@@ -96,7 +96,7 @@ const humseer = form({
     pc('legs', 'legFN', 5, ...leg([30, -116], [38, -64], [32, -16], 14, 9), ...leg([-44, -118], [-58, -64], [-46, -16], 17, 9)),
     pc('neck', 'head', 6, ca('base', 26, -128, 64, -238, 23, 16), lw('M42 -152Q50 -186 58 -214', 0.6)),
     pc('ear', 'earN', 7, ...ear(80, -252, 1.1)),
-    px('crestH', 'head', 8, { role: 'feature' }, ...lobe(60, -290, 14), ...lobe(76, -302, 17), ...lobe(94, -292, 14)),
+    px('crestH', 'head', 8, { role: 'feature' }, ...lobe(61, -286, 13), ...lobe(76, -294, 16), ...lobe(92, -288, 13)),
     px('head', 'head', 9, {}, ...head(80, -252, 1.1, false)),
   ],
   eyes: {

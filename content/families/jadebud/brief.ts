@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['light', 'grass'],
-      change: 'base: a round ribbed barrel head on a short stem, two small arm pads, root legs and a closed bud on top',
+      change:
+        'base: a round ribbed barrel head on a short stem, two small arm pads, root legs and a closed bud on top',
       anatomy: ['roots', 'legs'],
     },
     {
@@ -51,7 +52,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['light', 'grass'],
-      change: 'grows into a tall columnar cactus with two ribbed arms raised like a saguaro; the bud stays closed',
+      change:
+        'grows into a tall columnar cactus with two ribbed arms raised like a saguaro; the bud stays closed',
       anatomy: ['roots', 'legs'],
     },
     {

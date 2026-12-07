@@ -86,7 +86,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a sheet ghost or floating cloth (it is a furred moth with a head, legs, antennae and a proboscis).',
     'Nearest roster forms: Echolet and Choirwing (small winged chiropters) differ by plan, membranes and colour.',
   ],
-  nameNotes: 'Haunt + mite (small); haunt + lamp; haunt + candle (smoke tails); haunt + umbra (the full shadow of an eclipse).',
+  nameNotes:
+    'Haunt + mite (small); haunt + lamp; haunt + candle (smoke tails); haunt + umbra (the full shadow of an eclipse).',
   alternates: ['Wraithmoth', 'Lampwisp'],
   lore: 'Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
 };

@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lw, mk, motion, pa, po, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lw,
+  mk,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'hauntmite';
 /** Pale cream fur and wings, lavender wisps and antennae, gold eyespots, plum pupils and eyes. */
@@ -21,7 +37,10 @@ function wisp(x: number, y: number, a: number, len: number, turn: number, w = 7,
   const tip = at(len * 0.35, a + turn * 0.2, c2);
   const off = (p: [number, number], k: number) => `${r(p[0] + Math.cos(n) * k)} ${r(p[1] + Math.sin(n) * k)}`;
   return sub(
-    pa(fill, `M${off([x, y], w)}C${off(c1, w * 0.9)} ${off(c2, w * 0.55)} ${off(tip, 0)}C${off(c2, -w * 0.45)} ${off(c1, -w * 0.9)} ${off([x, y], -w)}Z`),
+    pa(
+      fill,
+      `M${off([x, y], w)}C${off(c1, w * 0.9)} ${off(c2, w * 0.55)} ${off(tip, 0)}C${off(c2, -w * 0.45)} ${off(c1, -w * 0.9)} ${off([x, y], -w)}Z`,
+    ),
     0.45,
   );
 }
@@ -37,11 +56,18 @@ function smoke(x: number, y: number, a: number, len: number, amp: number, w: num
   for (let i = 0; i <= 6; i++) {
     const t = i / 6;
     const lat = amp * Math.sin(Math.PI * 2 * t) * Math.min(1, t * 2);
-    pts.push([r(x + Math.cos(a) * len * t + nx * lat), r(y + Math.sin(a) * len * t + ny * lat), Math.round(w * (1 - 0.5 * t) * 10) / 10]);
+    pts.push([
+      r(x + Math.cos(a) * len * t + nx * lat),
+      r(y + Math.sin(a) * len * t + ny * lat),
+      Math.round(w * (1 - 0.5 * t) * 10) / 10,
+    ]);
   }
   const [ex, ey] = pts[6] as [number, number, number];
   const [qx, qy] = pts[5] as [number, number, number];
-  return [pa('second', tube(pts)), wisp(ex, ey, Math.atan2(ey - qy, ex - qx), 30, amp > 0 ? 0.9 : -0.9, w * 0.5 + 0.5)];
+  return [
+    pa('second', tube(pts)),
+    wisp(ex, ey, Math.atan2(ey - qy, ex - qx), 30, amp > 0 ? 0.9 : -0.9, w * 0.5 + 0.5),
+  ];
 }
 
 /** A star of `n` radial points (outer radius ro, inner ri) as a sub-part. */
@@ -84,7 +110,10 @@ const body = (x: number, y: number, rx: number, ry: number, ab: [number, number]
     const cx = x - rx * 0.4 + (ab[0] - (x - rx * 0.4)) * t;
     const cy = y + ry * 0.3 + (ab[1] - (y + ry * 0.3)) * t;
     const w = ar * (1 - t * 0.4);
-    return lw(`M${r(cx - w * 0.6)} ${r(cy - w * 0.8)}Q${r(cx + w * 0.2)} ${r(cy - w * 0.1)} ${r(cx + w * 0.7)} ${r(cy + w * 0.8)}`, 0.6);
+    return lw(
+      `M${r(cx - w * 0.6)} ${r(cy - w * 0.8)}Q${r(cx + w * 0.2)} ${r(cy - w * 0.1)} ${r(cx + w * 0.7)} ${r(cy + w * 0.8)}`,
+      0.6,
+    );
   }),
 ];
 
@@ -108,18 +137,46 @@ function comb(x: number, y: number, tx: number, ty: number, w: number, n = 6): P
 }
 
 /** Head: furred, with a neck ruff, a coiled proboscis and two feathered antennae. */
-const head = (x: number, y: number, hr: number, ant: [number, number], antF: [number, number], aw: number) => [
+const head = (
+  x: number,
+  y: number,
+  hr: number,
+  ant: [number, number],
+  antF: [number, number],
+  aw: number,
+) => [
   ...comb(r(x - hr * 0.2), r(y - hr * 0.8), antF[0], antF[1], aw * 0.8).slice(0, 1),
   sub(tuft('base', [x - hr * 0.5, y + hr * 0.1], [x - hr * 1.0, y + hr * 0.75], 4, hr * 1.3), 0.45),
   ci('base', x, y, hr),
   ...comb(r(x + hr * 0.25), r(y - hr * 0.85), ant[0], ant[1], aw),
-  lw(`M${r(x + hr * 0.7)} ${r(y + hr * 0.6)}Q${r(x + hr * 1.1)} ${r(y + hr * 1.0)} ${r(x + hr * 0.8)} ${r(y + hr * 1.25)}Q${r(x + hr * 0.5)} ${r(y + hr * 1.25)} ${r(x + hr * 0.6)} ${r(y + hr * 1.0)}`, 0.8),
+  lw(
+    `M${r(x + hr * 0.7)} ${r(y + hr * 0.6)}Q${r(x + hr * 1.1)} ${r(y + hr * 1.0)} ${r(x + hr * 0.8)} ${r(y + hr * 1.25)}Q${r(x + hr * 0.5)} ${r(y + hr * 1.25)} ${r(x + hr * 0.6)} ${r(y + hr * 1.0)}`,
+    0.8,
+  ),
 ];
 
 /** Two tucked jointed legs under the thorax. */
 const legs = (x: number, y: number, s: number) => [
-  ...jointLeg('base', [[x + 10 * s, y], [x + 24 * s, y + 16 * s], [x + 20 * s, y + 34 * s]], 7.2, { hook: 'second' }),
-  ...jointLeg('base', [[x - 4 * s, y + 2], [x, y + 22 * s], [x - 8 * s, y + 38 * s]], 7.2, { hook: 'second' }),
+  ...jointLeg(
+    'base',
+    [
+      [x + 10 * s, y],
+      [x + 24 * s, y + 16 * s],
+      [x + 20 * s, y + 34 * s],
+    ],
+    7.2,
+    { hook: 'second' },
+  ),
+  ...jointLeg(
+    'base',
+    [
+      [x - 4 * s, y + 2],
+      [x, y + 22 * s],
+      [x - 8 * s, y + 38 * s],
+    ],
+    7.2,
+    { hook: 'second' },
+  ),
 ];
 
 const hauntmite = form({
@@ -145,7 +202,10 @@ const hauntmite = form({
       'wingN',
       4,
       { role: 'feature' },
-      pa('base', 'M2 -106C-40 -124 -96 -118 -108 -88C-112 -68 -98 -56 -86 -60L-72 -44L-62 -64C-42 -76 -16 -86 2 -96Z'),
+      pa(
+        'base',
+        'M2 -106C-40 -124 -96 -118 -108 -88C-112 -68 -98 -56 -86 -60L-72 -44L-62 -64C-42 -76 -16 -86 2 -96Z',
+      ),
       mk(pa('second', 'M-112 -80C-104 -64 -96 -58 -86 -60L-72 -44L-62 -64C-74 -66 -94 -70 -112 -80Z')),
       wisp(-86, -60, 2.2, 34, 0.7, 6),
       wisp(-72, -46, 1.9, 34, 0.7, 6),
@@ -163,7 +223,15 @@ const hauntmite = form({
     ),
     px('head', 'head', 6, fur, ...head(54, -118, 28, [100, -196], [62, -200], 22)),
   ],
-  eyes: { style: 'compound', at: [[62, -122], [74, -118]], size: 30, iris: 'extra' },
+  eyes: {
+    style: 'compound',
+    at: [
+      [62, -122],
+      [76, -118],
+    ],
+    size: 34,
+    iris: 'extra',
+  },
   head: [52, -118],
   mouth: [72, -104],
   center: [-10, -120],
@@ -202,8 +270,16 @@ const hauntlamp = form({
       'wingN',
       4,
       { role: 'feature' },
-      pa('base', 'M2 -106C-44 -128 -108 -124 -120 -88C-124 -64 -108 -52 -96 -56L-86 -34L-72 -52L-58 -38L-52 -64C-36 -76 -14 -86 2 -96Z'),
-      mk(pa('second', 'M-123 -78C-118 -62 -106 -54 -96 -56L-86 -34L-72 -52L-58 -38L-52 -64C-70 -68 -100 -66 -123 -78Z')),
+      pa(
+        'base',
+        'M2 -106C-44 -128 -108 -124 -120 -88C-124 -64 -108 -52 -96 -56L-86 -34L-72 -52L-58 -38L-52 -64C-36 -76 -14 -86 2 -96Z',
+      ),
+      mk(
+        pa(
+          'second',
+          'M-123 -78C-118 -62 -106 -54 -96 -56L-86 -34L-72 -52L-58 -38L-52 -64C-70 -68 -100 -66 -123 -78Z',
+        ),
+      ),
       wisp(-96, -57, 2.3, 38, 0.7, 6),
       wisp(-86, -36, 2.0, 40, -0.7, 6),
       wisp(-58, -40, 1.7, 38, 0.7, 6),
@@ -221,7 +297,15 @@ const hauntlamp = form({
     ),
     px('head', 'head', 6, fur, ...head(58, -120, 26, [108, -206], [70, -212], 24)),
   ],
-  eyes: { style: 'compound', at: [[66, -124], [78, -120]], size: 28, iris: 'extra' },
+  eyes: {
+    style: 'compound',
+    at: [
+      [66, -124],
+      [79, -120],
+    ],
+    size: 30,
+    iris: 'extra',
+  },
   head: [58, -120],
   mouth: [78, -104],
   center: [-12, -124],
@@ -256,7 +340,10 @@ const hauntcandle = form({
       { role: 'feature' },
       ...smoke(-92, -74, 2.15, 70, 12, 11),
       ...smoke(-62, -76, 1.85, 66, -11, 10.5),
-      pa('base', 'M2 -106C-44 -128 -104 -124 -114 -94C-116 -76 -100 -66 -84 -70L-58 -72C-36 -78 -14 -86 2 -96Z'),
+      pa(
+        'base',
+        'M2 -106C-44 -128 -104 -124 -114 -94C-116 -76 -100 -66 -84 -70L-58 -72C-36 -78 -14 -86 2 -96Z',
+      ),
       mk(pa('second', 'M-117 -84C-110 -70 -98 -68 -84 -70L-58 -72C-76 -86 -100 -92 -117 -96Z')),
       ...veins(0, -102, [-100, -100], [-74, -74]),
     ),
@@ -272,7 +359,15 @@ const hauntcandle = form({
     ),
     px('head', 'head', 6, fur, ...head(58, -120, 26, [112, -214], [72, -222], 26)),
   ],
-  eyes: { style: 'compound', at: [[66, -124], [78, -120]], size: 28, iris: 'extra' },
+  eyes: {
+    style: 'compound',
+    at: [
+      [66, -124],
+      [79, -120],
+    ],
+    size: 30,
+    iris: 'extra',
+  },
   head: [58, -120],
   mouth: [78, -104],
   center: [-12, -128],
@@ -305,8 +400,16 @@ const hauntumbra = form({
       'wingN',
       4,
       { role: 'feature' },
-      pa('base', 'M2 -106C-44 -128 -110 -126 -124 -92Q-108 -88 -112 -70Q-94 -74 -92 -56Q-76 -66 -64 -52C-44 -72 -16 -86 2 -96Z'),
-      mk(pa('second', 'M-126 -86Q-108 -88 -112 -70Q-94 -74 -92 -56Q-76 -66 -64 -52C-70 -70 -100 -84 -126 -96Z')),
+      pa(
+        'base',
+        'M2 -106C-44 -128 -110 -126 -124 -92Q-108 -88 -112 -70Q-94 -74 -92 -56Q-76 -66 -64 -52C-44 -72 -16 -86 2 -96Z',
+      ),
+      mk(
+        pa(
+          'second',
+          'M-126 -86Q-108 -88 -112 -70Q-94 -74 -92 -56Q-76 -66 -64 -52C-70 -70 -100 -84 -126 -96Z',
+        ),
+      ),
       wisp(-64, -53, 1.6, 40, 2, 7, 'base'),
       ...veins(0, -102, [-108, -98], [-84, -66]),
     ),
@@ -315,7 +418,10 @@ const hauntumbra = form({
       'wingN',
       5,
       { role: 'hook' },
-      pa('base', 'M10 -128C-4 -196 -56 -250 -112 -250C-120 -250 -128 -244 -134 -234C-122 -236 -110 -232 -110 -222C-128 -186 -108 -144 -4 -110Z'),
+      pa(
+        'base',
+        'M10 -128C-4 -196 -56 -250 -112 -250C-120 -250 -128 -244 -134 -234C-122 -236 -110 -232 -110 -222C-128 -186 -108 -144 -4 -110Z',
+      ),
       mk(pa('second', 'M-112 -230C-126 -190 -106 -146 -52 -122C-86 -150 -94 -196 -80 -238Z')),
       ...veins(4, -124, [-30, -226], [-94, -150]),
       ...eyespot(-58, -188, 20, 'eclipse'),
@@ -329,7 +435,15 @@ const hauntumbra = form({
       sub(tuft('extra', [40, -104], [26, -84], 4, 30), 0.45),
     ),
   ],
-  eyes: { style: 'compound', at: [[66, -124], [78, -120]], size: 28, iris: 'second' },
+  eyes: {
+    style: 'compound',
+    at: [
+      [66, -124],
+      [78, -120],
+    ],
+    size: 28,
+    iris: 'second',
+  },
   head: [58, -120],
   mouth: [78, -104],
   center: [-12, -124],

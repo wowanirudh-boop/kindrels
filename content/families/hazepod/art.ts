@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, mk, motion, pa, provenance, px, sub, tube, tubeBelly } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lw,
+  mk,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+  tubeBelly,
+} from '../../art/plans/kit';
 
 const family = 'hazepod';
 /** Lavender mantle, pale fog undersides and wisps, violet spots and eyes, a sea-mint fog glow. */
@@ -14,7 +28,15 @@ type P = [number, number, number];
  * A fog wisp from (x, y): it leaves along angle `a` (radians), swings by `turn` radians and back
  * (an S curl) and tapers from half-width `w` to a point `len` away; a pale sub-part.
  */
-function wisp(x: number, y: number, a: number, len: number, turn: number, w = 7, fill: 'second' | 'extra' = 'second') {
+function wisp(
+  x: number,
+  y: number,
+  a: number,
+  len: number,
+  turn: number,
+  w = 7,
+  fill: 'second' | 'extra' = 'second',
+) {
   const at = (d: number, ang: number, ox: number, oy: number): [number, number] => [
     ox + Math.cos(ang) * d,
     oy + Math.sin(ang) * d,
@@ -295,13 +317,7 @@ const hazemantle = form({
       lw('M-8 -96Q-56 -86 -96 -66', 0.6),
       lw('M-14 -86Q-48 -64 -76 -38', 0.6),
     ),
-    px(
-      'head',
-      'head',
-      3,
-      skin,
-      ...head(48, -126, 42, 32, [72, -136], 15, 6),
-    ),
+    px('head', 'head', 3, skin, ...head(48, -126, 42, 32, [72, -136], 15, 6)),
     px(
       'mantle',
       'body',

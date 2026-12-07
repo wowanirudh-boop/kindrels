@@ -65,10 +65,26 @@ const jadebud = form({
   surface: 'glossy',
   pieces: [
     px('armF', 'armF', 1, skin, ...cArm([-24, -90], [-58, -94], [-62, -124], 13)),
-    px('roots', 'body', 1.5, { surface: 'matte' }, ...rootLeg([-14, -56], [-26, -30], -24, 11), ...rootLeg([16, -56], [28, -30], 30, 11)),
+    px(
+      'roots',
+      'body',
+      1.5,
+      { surface: 'matte' },
+      ...rootLeg([-14, -56], [-26, -30], -24, 11),
+      ...rootLeg([16, -56], [28, -30], 30, 11),
+    ),
     px('body', 'body', 2, skin, ca('base', 2, -54, 2, -104, 30, 32), ...ribs(2, -78, 30, 34, 2)),
     px('armN', 'armN', 3, skin, ...cArm([28, -86], [62, -90], [66, -120], 13)),
-    px('head', 'head', 4, skin, ...bud(10, -212, 34), el('base', 12, -160, 66, 56), ...ribs(12, -160, 66, 56, 4), lw('M50 -130Q58 -124 66 -130', 0.8)),
+    px(
+      'head',
+      'head',
+      4,
+      skin,
+      ...bud(10, -212, 34),
+      el('base', 12, -160, 66, 56),
+      ...ribs(12, -160, 66, 56, 4),
+      lw('M50 -130Q58 -124 66 -130', 0.8),
+    ),
     px(
       'spines',
       'head',
@@ -78,7 +94,14 @@ const jadebud = form({
       ...areoles(9, [-22, -168], [-4, -196], [-40, -134], [22, -64]),
     ),
   ],
-  eyes: { style: 'round', at: [[38, -160], [64, -158]], size: 32 },
+  eyes: {
+    style: 'round',
+    at: [
+      [38, -160],
+      [64, -158],
+    ],
+    size: 32,
+  },
   head: [12, -160],
   mouth: [58, -130],
   center: [0, -100],
@@ -95,7 +118,10 @@ const bloom = (x: number, y: number, ro: number): Prim[] => [
   star('accent', x + 2, y + 2, ro * 0.78, ro * 0.34, 6, -Math.PI / 2 + 0.05),
   sub(el('extra', x + 2, y + 2, ro * 0.26, ro * 0.22), 0.45),
   ...[0.05, 1.1, 2.15].map((a) =>
-    lw(`M${r(x + Math.cos(a - Math.PI / 2) * ro * 0.3)} ${r(y + Math.sin(a - Math.PI / 2) * ro * 0.3)}L${r(x + Math.cos(a - Math.PI / 2) * ro * 0.66)} ${r(y + Math.sin(a - Math.PI / 2) * ro * 0.66)}`, 0.55),
+    lw(
+      `M${r(x + Math.cos(a - Math.PI / 2) * ro * 0.3)} ${r(y + Math.sin(a - Math.PI / 2) * ro * 0.3)}L${r(x + Math.cos(a - Math.PI / 2) * ro * 0.66)} ${r(y + Math.sin(a - Math.PI / 2) * ro * 0.66)}`,
+      0.55,
+    ),
   ),
 ];
 
@@ -103,10 +129,26 @@ const bloom = (x: number, y: number, ro: number): Prim[] => [
 function column(t: number, top: Prim[], stars: XY[], crown: Prim[] = []) {
   return [
     px('armF', 'armF', 1, skin, ...cArm([-24, -104], [-66 - t, -108], [-72 - t, -170], 17 + t / 2)),
-    px('roots', 'body', 1.5, { surface: 'matte' }, ...rootLeg([-16, -40], [-28, -20], -26, 12), ...rootLeg([18, -40], [30, -20], 34, 12)),
+    px(
+      'roots',
+      'body',
+      1.5,
+      { surface: 'matte' },
+      ...rootLeg([-16, -40], [-28, -20], -26, 12),
+      ...rootLeg([18, -40], [30, -20], 34, 12),
+    ),
     px('body', 'body', 2, skin, ca('base', 2, -40, 2, -170, 34 + t, 36 + t), ...ribs(2, -105, 34 + t, 70, 3)),
     px('armN', 'armN', 3, skin, ...cArm([28, -118], [72 + t, -120], [80 + t, -186], 18 + t / 2)),
-    px('head', 'head', 4, skin, ...top, el('base', 6, -196, 48 + t, 44), ...ribs(6, -196, 48 + t, 44, 3), lw('M38 -172Q46 -166 54 -172', 0.8)),
+    px(
+      'head',
+      'head',
+      4,
+      skin,
+      ...top,
+      el('base', 6, -196, 48 + t, 44),
+      ...ribs(6, -196, 48 + t, 44, 3),
+      lw('M38 -172Q46 -166 54 -172', 0.8),
+    ),
     px('spines', 'head', 5, { role: 'hook' }, ...areoles(14, ...stars), ...crown),
   ];
 }
@@ -129,7 +171,14 @@ const jadespine = form({
     [-90, -110],
     [96, -126],
   ]),
-  eyes: { style: 'round', at: [[30, -200], [52, -198]], size: 26 },
+  eyes: {
+    style: 'round',
+    at: [
+      [30, -200],
+      [52, -198],
+    ],
+    size: 26,
+  },
   head: [6, -196],
   mouth: [46, -170],
   center: [0, -120],
@@ -152,18 +201,25 @@ const jadebloom = form({
     10,
     [],
     [
-    [-52, -200],
-    [84, -204],
-    [-76, -186],
-    [-38, -130],
-    [-40, -66],
-    [40, -88],
-    [-96, -112],
-    [102, -128],
-  ],
+      [-52, -200],
+      [84, -204],
+      [-76, -186],
+      [-38, -130],
+      [-40, -66],
+      [40, -88],
+      [-96, -112],
+      [102, -128],
+    ],
     bloom(0, -242, 50),
   ),
-  eyes: { style: 'round', at: [[32, -198], [54, -196]], size: 26 },
+  eyes: {
+    style: 'round',
+    at: [
+      [32, -198],
+      [54, -196],
+    ],
+    size: 26,
+  },
   head: [6, -196],
   mouth: [48, -170],
   center: [0, -120],
@@ -184,7 +240,10 @@ function wisp(x: number, y: number, a: number, len: number, turn: number, w = 7,
   const tip = at(len * 0.35, a + turn * 0.2, c2);
   const off = (p: XY, k: number) => `${r(p[0] + Math.cos(n) * k)} ${r(p[1] + Math.sin(n) * k)}`;
   return sub(
-    pa(fill, `M${off([x, y], w)}C${off(c1, w * 0.9)} ${off(c2, w * 0.55)} ${off(tip, 0)}C${off(c2, -w * 0.45)} ${off(c1, -w * 0.9)} ${off([x, y], -w)}Z`),
+    pa(
+      fill,
+      `M${off([x, y], w)}C${off(c1, w * 0.9)} ${off(c2, w * 0.55)} ${off(tip, 0)}C${off(c2, -w * 0.45)} ${off(c1, -w * 0.9)} ${off([x, y], -w)}Z`,
+    ),
     0.45,
   );
 }
@@ -199,12 +258,30 @@ const holes = (a: XY, b: XY, w: number, rows: number, cols = 2): Prim[] => {
   for (let i = 0; i < rows; i++)
     for (let j = 0; j < cols; j++) {
       const t = (i + 0.5) * dl;
-      const s = cols === 1 ? 0 : (-0.45 + (0.9 * j) / (cols - 1)) * w + (i % 2 ? w * 0.22 : -w * 0.22) * (cols > 1 ? 1 : 0);
+      const s =
+        cols === 1
+          ? 0
+          : (-0.45 + (0.9 * j) / (cols - 1)) * w + (i % 2 ? w * 0.22 : -w * 0.22) * (cols > 1 ? 1 : 0);
       const cx = a[0] + ux * t - uy * s;
       const cy = a[1] + uy * t + ux * s;
       const h = dl * 0.36;
       const hw = Math.max(6, w * (cols === 1 ? 0.32 : 0.2));
-      out.push(sub(po('second', r(cx + ux * h), r(cy + uy * h), r(cx - uy * hw), r(cy + ux * hw), r(cx - ux * h), r(cy - uy * h), r(cx + uy * hw), r(cy - ux * hw)), 0.4));
+      out.push(
+        sub(
+          po(
+            'second',
+            r(cx + ux * h),
+            r(cy + uy * h),
+            r(cx - uy * hw),
+            r(cy + ux * hw),
+            r(cx - ux * h),
+            r(cy - uy * h),
+            r(cx + uy * hw),
+            r(cy - ux * hw),
+          ),
+          0.4,
+        ),
+      );
     }
   return out;
 };
@@ -263,13 +340,21 @@ const jadewraith = form({
       'head',
       5,
       { role: 'hook' },
-      wisp(-26, -226, -2.1, 46, -1.1, 6.5),
-      wisp(4, -234, -1.5, 44, 1.1, 6.5),
+      wisp(-22, -230, -2.3, 50, -1.2, 6.5),
+      wisp(2, -234, -1.9, 46, -1.1, 6.5),
       wisp(-44, -194, 3.4, 42, 1.0, 6.5),
       wisp(-30, -108, 3.0, 40, -1.0, 6.5),
     ),
   ],
-  eyes: { style: 'glow', at: [[28, -192], [50, -190]], size: 24, iris: 'extra' },
+  eyes: {
+    style: 'glow',
+    at: [
+      [28, -192],
+      [50, -190],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
   head: [4, -186],
   mouth: [42, -160],
   center: [0, -130],
