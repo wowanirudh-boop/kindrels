@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('knotnymph'),
   version: 1,
   concept:
-    'A pine-island mantis whose abdomen is scaled like a pine cone and whose raptor arms grow as bundles of pine needles in a bark sheath.',
+    'A pine-island mantis whose abdomen is scaled like a pine cone and whose zigzag raptor arms are needle-green with bark-brown spines.',
   inspiration: [
     'praying mantises and their folded raptorial forelegs with spined femurs',
     'pine cones (shingled woody scales) and pine-needle fascicles in their papery sheaths',
@@ -27,8 +27,8 @@ export const brief: FamilyBrief = {
   hook: 'a pine-cone abdomen of shingled bark scales',
   anchors: [
     'pine-green chitin with bark-brown cone abdomen',
-    'pale lichen tufts on the thorax',
-    'triangular head with large lime compound eyes',
+    'pale lichen tufts on the thorax and a bark-brown ridged pronotum',
+    'triangular head with brown mandibles and large lime compound eyes',
   ],
   eyes: 'compound, two, lime; a triangular head with brown mouthparts',
   stages: [
@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass', 'bug'],
-      change: 'longer and lower; the forelegs become raptor arms of pine-needle bundles with bark spines',
+      change:
+        'longer and lower; the forelegs become zigzag raptor arms: a long coxa, a needle-green femur with bark spines and a folded tibia hook',
       anatomy: ['legs', 'claws', 'jaws'],
     },
     {

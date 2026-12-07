@@ -10,6 +10,7 @@ import {
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   shingles,
@@ -62,30 +63,58 @@ function head(x: number, y: number, s: number, ar = 6.5) {
     ),
     sub(el('second', x + 6 * s, y + 24 * s, 9 * s, 7 * s), 0.45),
     lw(`M${P(-14, 10)}Q${P(-2, 18)} ${P(4, 12)}`, 0.6),
-  ];
-}
-
-/** A raptorial foreleg: a coxa, then a femur made of a bundle of needles in a bark sheath, spined. */
-function raptor(sh: XY, el0: XY, tip: XY, n: number, w: number) {
-  const ang = (Math.atan2(tip[1] - el0[1], tip[0] - el0[0]) * 180) / Math.PI;
-  const len = Math.hypot(tip[0] - el0[0], tip[1] - el0[1]);
-  const mx = (el0[0] + tip[0]) / 2;
-  const my = (el0[1] + tip[1]) / 2;
-  return [
-    ca('base', sh[0], sh[1], el0[0], el0[1], w, w * 0.8),
-    ca('base', tip[0], tip[1], el0[0] + (tip[0] - el0[0]) * 0.25 + w * 1.4, el0[1] + 4, w * 0.75, 8),
-    ...feathers('accent', el0, ang - 6, ang + 6, n, len * 1.2, Math.max(13, w), { shrink: 0.1 }),
-    sub(el('second', el0[0], el0[1], w * 0.95, w * 0.8, ang), 0.5),
     ...claws(
       'second',
       [
-        [mx - 2, my + 4],
-        [el0[0] + (tip[0] - el0[0]) * 0.78, el0[1] + (tip[1] - el0[1]) * 0.78],
+        [x + 2 * s, y + 26 * s],
+        [x + 12 * s, y + 24 * s],
       ],
-      w * 1.1,
-      ang + 150,
-      -0.25,
+      Math.max(10, 12 * s),
+      100,
+      0.4,
     ),
+  ];
+}
+
+/** A raptorial foreleg in a zigzag: a long coxa, a needle-green femur with bark spines, a tibia folded back to a hook. */
+function raptor(sh: XY, kn: XY, ft: XY, tip: XY, w: number) {
+  const deg = (p: XY, q: XY) => (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
+  const at = (t: number): XY => [kn[0] + (ft[0] - kn[0]) * t, kn[1] + (ft[1] - kn[1]) * t];
+  const back = deg(ft, kn);
+  const g = (o: number) => {
+    const [x0, y0] = at(0.2);
+    const [x1, y1] = at(0.8);
+    const l = Math.hypot(x1 - x0, y1 - y0);
+    const nx = (-(y1 - y0) / l) * o;
+    const ny = ((x1 - x0) / l) * o;
+    return lw(
+      `M${Math.round(x0 + nx)} ${Math.round(y0 + ny)}L${Math.round(x1 + nx)} ${Math.round(y1 + ny)}`,
+      0.55,
+    );
+  };
+  return [
+    ca('base', sh[0], sh[1], kn[0], kn[1], w * 0.9, w * 0.75),
+    sub(ca('accent', kn[0], kn[1], ft[0], ft[1], w, w * 0.8), 0.5),
+    ...claws('second', [at(0.35), at(0.6), at(0.85)], w * 0.9, back - 60, -0.3),
+    g(0),
+    sub(ca('accent', ft[0], ft[1], tip[0], tip[1], w * 0.72, w * 0.55), 0.5),
+    ...claws('second', [tip], w * 1.3, deg(ft, tip) + 120, 0.4),
+  ];
+}
+
+/** A bark-brown pronotum over the thorax, with a serrated ridge along its back. */
+function pronotum(a: XY, b: XY, r: number) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const nx = (b[1] - a[1]) / l;
+  const ny = -(b[0] - a[0]) / l;
+  const P = (t: number, o: number) =>
+    [Math.round(a[0] + (b[0] - a[0]) * t - nx * o), Math.round(a[1] + (b[1] - a[1]) * t - ny * o)] as const;
+  const teeth: number[] = [];
+  for (let i = 0; i <= 4; i++) teeth.push(...P(0.1 + i * 0.2, i % 2 ? r * 1.3 : r * 0.95));
+  return [
+    po('second', ...P(0.05, -r * 0.2), ...teeth, ...P(0.95, -r * 0.2)),
+    sub(ca('second', a[0], a[1], b[0], b[1], r, r * 0.85), 0.5),
+    lw(`M${P(0.1, r * 0.45).join(' ')}L${P(0.9, r * 0.45).join(' ')}`, 0.7),
   ];
 }
 
@@ -121,7 +150,14 @@ const knotnymph = form({
       ),
     ),
     px('tail', 'tail1', 2, { ...cone, role: 'hook' }, ...abdomen(-58, -80, 50, 34, 3)),
-    pc('body', 'body', 3, ca('base', -6, -68, 10, -110, 18, 14), lichen([-14, -92], [-30, -104], 18)),
+    pc(
+      'body',
+      'body',
+      3,
+      ca('base', -6, -68, 10, -110, 18, 14),
+      ...pronotum([2, -96], [12, -120], 13),
+      lichen([-14, -86], [-30, -98], 18),
+    ),
     pc(
       'legs',
       'legFN',
@@ -209,15 +245,15 @@ const knotprowl = form({
         false,
       ),
     ),
-    pc('armF', 'armF', 1, ...raptor([30, -140], [80, -110], [84, -164], 3, 10)),
+    pc('armF', 'armF', 1, ...raptor([22, -140], [58, -108], [92, -156], [102, -116], 12)),
     px('tail', 'tail1', 2, { ...cone, role: 'hook' }, ...abdomen(-76, -88, 72, 34, 4)),
     pc(
       'body',
       'body',
       3,
       ca('base', -16, -84, 30, -156, 19, 13),
-      lichen([-6, -112], [-24, -126], 20),
-      lichen([14, -138], [0, -154], 16),
+      ...pronotum([8, -122], [34, -164], 15),
+      lichen([-8, -104], [-26, -118], 20),
     ),
     pc(
       'legs',
@@ -240,7 +276,7 @@ const knotprowl = form({
         true,
       ),
     ),
-    px('arm', 'armN', 5, { role: 'feature' }, ...raptor([30, -132], [94, -100], [106, -160], 4, 12)),
+    px('arm', 'armN', 5, { role: 'feature' }, ...raptor([30, -132], [70, -98], [108, -152], [124, -106], 13)),
     pc('head', 'head', 6, ...head(56, -192, 0.95, 7.5)),
   ],
   eyes: {
@@ -257,8 +293,8 @@ const knotprowl = form({
   center: [-20, -100],
   motion: motion('sway', 'strike', 0.4, 0.025),
   anatomy: ['legs', 'claws', 'jaws'],
-  hook: 'a pine-cone abdomen and folded raptor arms made of pine-needle bundles',
-  k: 0.86,
+  hook: 'a pine-cone abdomen and zigzag needle-green raptor arms with bark spines',
+  k: 0.84,
   dx: 8,
 });
 
@@ -291,15 +327,15 @@ const knotscythe = form({
         false,
       ),
     ),
-    pc('armF', 'armF', 1, ...raptor([14, -178], [70, -170], [96, -232], 3, 11)),
+    pc('armF', 'armF', 1, ...raptor([6, -176], [50, -152], [92, -216], [112, -174], 13)),
     px('tail', 'tail1', 2, { ...cone, role: 'hook' }, ...abdomen(-74, -100, 68, 38, 4)),
     pc(
       'body',
       'body',
       3,
       ca('base', -14, -90, 18, -196, 21, 14),
-      lichen([-12, -124], [-30, -136], 22),
-      lichen([0, -158], [-18, -170], 18),
+      ...pronotum([-2, -150], [22, -206], 16),
+      lichen([-14, -118], [-32, -130], 22),
     ),
     pc(
       'legs',
@@ -327,10 +363,16 @@ const knotscythe = form({
       'crest',
       5,
       { role: 'feature' },
-      ...feathers('accent', [24, -238], 185, 300, 7, 74, 15, { shrink: 0.2 }),
+      ...feathers('accent', [24, -238], 190, 295, 5, 74, 16, { shrink: 0.2 }),
       sub(tuft('extra', [8, -232], [-24, -270], 4, 34), 0.45),
     ),
-    px('arm', 'armN', 6, { role: 'feature' }, ...raptor([16, -170], [88, -160], [122, -226], 4, 13)),
+    px(
+      'arm',
+      'armN',
+      6,
+      { role: 'feature' },
+      ...raptor([16, -168], [62, -146], [110, -210], [134, -164], 14),
+    ),
     pc('head', 'head', 7, ...head(34, -222, 0.95, 8)),
   ],
   eyes: {
@@ -347,7 +389,7 @@ const knotscythe = form({
   center: [-20, -110],
   motion: motion('sway', 'strike', 0.35, 0.025),
   anatomy: ['legs', 'claws', 'jaws'],
-  hook: 'a pine-cone abdomen, needle-bundle scythes raised high and a hood of needles and lichen',
+  hook: 'a pine-cone abdomen, spined raptor arms raised high and a hood of needles and lichen',
   k: 0.79,
 });
 
