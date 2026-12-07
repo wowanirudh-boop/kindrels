@@ -24,7 +24,14 @@ export interface SizeClassSpec {
   legOverHeightMax: number | null;
 }
 
-const px = (k: number) => Math.round(64 * 1.25 ** k);
+/**
+ * Display heights, style v3: 88 × 1.2^k px (xs 88, s 106, m 127, l 152, xl 182, colossal 219). The
+ * v2 table (64 × 1.25^k: 64, 80, 100, 125, 156, 195) left the MVP-level finish too small to read;
+ * the MVP drew its median foe at about 175 px.
+ */
+export const SIZE_BASE_PX = 88;
+export const SIZE_STEP = 1.2;
+const px = (k: number) => Math.round(SIZE_BASE_PX * SIZE_STEP ** k);
 
 export const SIZE_TABLE: Record<SizeClass, SizeClassSpec> = {
   xs: {
@@ -95,37 +102,54 @@ export function maxAspect(plan: BodyPlanId): number {
   return LONG_PLANS.includes(plan) ? 2.2 : 1.6;
 }
 
-/** Outline widths in screen px (render parameter, never authored). */
-export const OUTLINE_PX = { icon: 2, card: 2.5, rig: 3 } as const satisfies Record<ArtLod, number>;
-/** Interior lines are this fraction of the outline width. */
-export const INTERIOR_LINE_FACTOR = 0.6;
+/**
+ * Outline widths in screen px (render parameter, never authored). Icons use exactly this width.
+ * Cards and the rig treat it as a cap: their outline is `OUTLINE_SHARE` of the art's drawn height,
+ * never below `OUTLINE_MIN_PX` (style v3; v2 drew a fixed 2.5 px card and 3 px rig outline).
+ */
+export const OUTLINE_PX = { icon: 2, card: 2.2, rig: 3.5 } as const satisfies Record<ArtLod, number>;
+/**
+ * Outline as a share of the art's drawn height (style v3). The MVP's battle outline measured
+ * 1.93% of creature height (median of 228 forms; the 14 forms the owner compared: 2.16%).
+ */
+export const OUTLINE_SHARE = 0.019;
+export const OUTLINE_MIN_PX = 1.5;
+/** Interior lines are this fraction of the outline width (v2: 0.6). */
+export const INTERIOR_LINE_FACTOR = 0.5;
+/** Thinnest interior line in px per level of detail: the 48 px floor stays at icon size. */
+export const INTERIOR_LINE_MIN_PX = { icon: 1.5, card: 1, rig: 1 } as const satisfies Record<ArtLod, number>;
 
 /** Box sizes in px for the composite levels of detail. */
 export const LOD_BOX_PX = { icon: 64, card: 160 } as const;
 export const ICON_SIZES_PX = [48, 64] as const;
 
 /**
- * Lint caps, style v2 (§3.2 v2). v1 banned gradients, opacity and glows outright; v2 measures the
- * rendered card instead and caps it between pilot A and the MVP medians (creature-design §3.1):
+ * Lint caps, style v3 (§3.2 v3). v1 banned gradients, opacity and glows outright; v2 measured the
+ * rendered card and capped it between pilot A and the MVP medians (creature-design §3.1); v3 raises
+ * the authored and shape caps for layered sub-parts (pilot A v3 medians, 30 forms):
  *
- * | per form (card render) | pilot A median | MVP median | v2 cap |
- * |---|---|---|---|
- * | SVG shapes (outline-under copies included, volume overlays not) | 32 | 99 | 72 |
- * | distinct colours | 12 | 35 | 22 |
- * | gradients | 0 | 11 | 12 |
- * | opacity layers (highlights, glows, blush) | 0 | 34 | 8 |
- * | hairlines (< 1.5 px at 48 px) | 0 | 8 | 0 |
+ * | per form (card render) | pilot A v2 median | pilot A v3 median / max | MVP median | v2 cap | v3 cap |
+ * |---|---|---|---|---|---|
+ * | authored primitives | 11 | 25 / 52 | — | 34 | 64 |
+ * | interior lines | 2 | 7 / 19 | — | 6 | 24 |
+ * | patches and masks | 1 | 1 / 5 | — | 6 | 6 |
+ * | SVG shapes (outline-under copies included, volume overlays not) | 37 | 63 / 139 | 99 | 72 | 160 |
+ * | distinct colours | 11 | 11 / 12 | 35 | 22 | 22 |
+ * | gradients | 6 | 6 / 9 | 11 | 12 | 12 |
+ * | opacity layers (highlights, glows, blush) | 3 | 3 / 8 | 34 | 8 | 8 |
+ * | hairlines (< 1.5 px at 48 px) | 0 | 0 | 8 | 0 | 0 |
  */
 export const CAPS = {
   bones: 10,
-  /** Authored primitives; v2 draws eyes itself, so they no longer count (v1: 24 with eyes). */
-  primitives: 34,
+  /** Authored primitives, sub-parts included; eyes are drawn by the renderer (v1: 24 with eyes; v2: 34). */
+  primitives: 64,
   paletteSlots: 4,
   /** Authored patch and mask prims (v1 cap 4, any marks). */
   marks: 6,
   /** Pieces that carry any marking (patches or a generated marking). */
   markedPieces: 4,
-  interiorLines: 6,
+  /** v2: 6. Sub-part seams, toes, feather and fin rays. */
+  interiorLines: 24,
   /** Minimum feature thickness in units (about 2 px at 48 px). */
   minThickness: 10,
   /** Generated stripes, bands and spots: smallest side in units (dropped at icon size anyway). */
@@ -139,7 +163,7 @@ export const CAPS = {
   /** Family art.ts source budget in bytes (v1: 6 KB; v2 adds surface, marking and role data). */
   familySourceBytes: 8 * 1024,
   /** Rendered card caps (table above). */
-  renderShapes: 72,
+  renderShapes: 160,
   renderColours: 22,
   renderGradients: 12,
   renderOpacityLayers: 8,

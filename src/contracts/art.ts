@@ -141,6 +141,12 @@ export interface Prim {
   mark?: boolean;
   /** Interior lines only: weight as a fraction of the default interior line (0.6–1.4). */
   w?: number;
+  /**
+   * A sub-part (style v3: a thigh, toe, claw, tuft, feather or muzzle): drawn over its piece's own
+   * fills with a finer outline of this weight, as a fraction of the outline (0.3–0.8). Where it
+   * reaches past the piece it still carries the full outer outline.
+   */
+  inner?: number;
 }
 
 export interface ArtPiece {
