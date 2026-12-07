@@ -1,0 +1,92 @@
+# Tracks
+
+The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the changes noted below. Each track has its own branch `claude/<id>` and opens one or more pull requests into `main`. Only the integrator merges, one pull request at a time. At most 6 tracks run at once.
+
+## How a track works
+
+1. It starts from a brief (`planning/tracks/<id>.md`): goal, owned paths, the contracts it uses, acceptance tests and model.
+2. It edits only its owned paths. A needed contract change goes to the integrator as a `contract:` pull request; it is never patched locally.
+3. It pushes small commits often, so that no work is lost if a session restarts.
+4. It is done when its acceptance tests pass in CI. The integrator merges it and re-runs everything on `main`. If `main` breaks, it is fixed or the change is reverted before anything else merges.
+5. Gates: a track marked **Gate** waits for an owner decision (`OWNER-QUESTIONS.md`) before it starts or finishes, as stated.
+
+## Changes from REVIEW.md §6
+
+- **I0** has no deployment yet. A Cloudflare project for this repository is an owner action (`OWNER-QUESTIONS.md`). Browser tests join CI with T18.
+- **I1** freezes the art contract (creature-design's `FormArt`) first, so that **T1**, the creature pilot, can start as soon as it lands.
+
+## Status
+
+| Track | State |
+|---|---|
+| Planning | Done: 8 drafts, review, this plan |
+| I0 Scaffold and CI | Next |
+| I1 Contracts | After I0 |
+| Wave 1 (T1–T6) | After I1 |
+
+## The plan
+
+Branch `claude/<id>`; at most 6 concurrent tracks. **Gate** = cannot finish (or start, where stated) without the owner question in §7.
+
+**Wave 0 — integrator, sequential**
+
+| Id | Name | Owned paths | Acceptance |
+|---|---|---|---|
+| I0 | Scaffold and CI (A0) | configs, `.github/`, CODEOWNERS, `wrangler.jsonc` | Trivial PR green ≤ 8 min; planted layer violation and `Math.random` fail; preview URL |
+| I1 | Contracts, registry, name scan (A1 + §1) | `src/contracts`, `content/_lib`, `content/index.ts`, `tests/contracts`, `tools/namescan`, `planning/TRACKS.md` | Every §1 resolution compiles with fixtures; band table and `expertiseFraction` frozen; duplicate id, dangling ref, mutual-2× pair, missing provenance, planted name hash all fail |
+
+**Wave 1** (after I1)
+
+| Id | Name | Owned paths | Depends | Acceptance | Model |
+|---|---|---|---|---|---|
+| T1 | **Creature pilot** (CD-1, 3, 4, 5) | `engine/art-render`, `tools/art-review`, `content/art/plans`, `content/families/<pilot 12>`, `planning/art-review` | I1 | Lint fixtures rejected; SVG snapshot; 14 yardsticks; 12 families pass gates 0–4; owner packet. **Gate M2 at exit; no production before approval** | Opus |
+| T2 | Determinism and save (A2, A3) | `engine/{rng,save}`, `platform/storage`, `tests/sim/campaign` harness, `tests/fixtures/saves` | I1 | A2/A3 tests; 1,500 max-size Kindrels; integer RNG; fork isolation | Opus |
+| T3 | Battle core, type chart (C1, C2) | `engine/battle/{core,types}`, `content/types`, `tests/sim/battles` | I1 | C1/C2 tests; calibration on `E(L)/3` at L1, 5, 10, 100, 500, 1000; stamina carried over in an endurance fixture | Opus |
+| T4 | Progression numbers (CP1, CP2, bands) | `engine/progression/{validators,stats,xp,bands}`, `tools/catalog-report` | I1 | CP1/CP2 tests; band table incl. k = 8; integer `levelAt`; learnset coverage incl. k = 8 | Opus |
+| T5 | UI foundations (UI-1, input, viewport) | `game/ui/{kit,types,strings}`, `platform/{input,viewport}` | I1 | UI-1 tests; held run survives 10 scene restarts; parameterised strings | Opus |
+| T6 | Overworld engine and format (W1, W2) | `engine/world/{format,validate}`, `game/world`, `tools/compile-areas` | I1, T5 | W1/W2 tests; held run across seam, door, gate | Opus |
+
+**Wave 2**
+
+| Id | Name | Owned paths | Depends | Acceptance | Model |
+|---|---|---|---|---|---|
+| T7 | Effects, field, doubles (C3, C4) | `engine/battle/{effects,field,doubles}` | T3 | C3/C4 tests | Opus |
+| T8 | Kindrel life cycle (CP3, CP6, P1, P11) | `engine/progression/{expertise,ep,evolution,kindrel,history,capture,pipeline}` | T4, T3 | CP3/CP6 tests; N8 numbers; capture odds monotonic per §22 factor; hall eligibility | Opus |
+| T9 | Move catalog and learnsets (P3, CP4) | `content/{moves,combos}`, `engine/progression/{library,learnsets,combos}`, `tools/learnset-gen` | T3, T4 | All moves validate; band invariants; combo gates; equip refused under lock. **Gate M1a** (UI stays flexible) | Opus |
+| T10 | Scaling tiers, classes, Calls, teams (TC1 minus bands, TC2, TC4) | `engine/{scaling,trainers}`, `content/{classes,calls,archetypes}` | T4, T8 | TC1/TC2/TC4 tests; Beastmaster per C25. **Gate M5a** (built with six) | Opus |
+| T11 | Art runtime and catalog (A4, CD-2, CD-6) | `game/art/{bake,kindrel}`, `tools/{budget,catalog-solver}`, `content/catalog` | T1, T2 | A4/CD-2 tests on the shared size fixture; solver 200/60/140, 1,120. **Gate M4b** | Opus |
+| T12 | Story logic and bible (S1, S2) | `engine/story`, `content/story/{bible.md,cast}` | I1 | S1 permutations over 120 orders; tone lint. **Gate M3: bible approval; no scene track starts before it** | Opus |
+
+**Wave 3**
+
+| Id | Name | Owned paths | Depends | Acceptance | Model |
+|---|---|---|---|---|---|
+| T13 | Battle features, AI interface, launcher, formats (C5, C6, P5, P6) | `engine/battle/{features,view,sim}`, `game/battle/launcher.ts` | T7, T8 | C5/C6 tests; `forecast`; guard-an-ally win condition; boss `actionsPerTurn`; request→setup for every kind. **Gate M1b, M1c** (defaults behind flags) | Opus |
+| T14 | Talents and items (CP5, P4, P12) | `content/{talents,items}`, `engine/progression/talents` | T8, T13 | CP5 tests; orbs, catalysts, fossils, revival; no unknown effect kind | Opus |
+| T15 | AI tiers (TC3) | `engine/ai` | T13 | TC3 tests with node budgets; cross-machine determinism | Opus |
+| T16 | World systems (W3–W6) | `engine/world/{encounters,traversal,travel}`, `engine/script` | T6, T8 | W3–W6 tests; strict revisits; band stored at entry | Opus |
+| T17 | Battle view (UI-2) | `game/battle` (not launcher) | T5, T11, T13 | UI-2 tests on the shared fixture; foe bars without numbers | Opus |
+| T18 | Platform and e2e harness (A5, A6 rest) | `platform/audio`, `game/{boot,testApi.ts}`, `tests/e2e` | I0, T5 | A5/A6 tests | Sonnet |
+
+**Wave 4 — vertical slice** (§25)
+
+| Id | Name | Owned paths | Depends | Acceptance | Model |
+|---|---|---|---|---|---|
+| T19 | Championship, rivals, halls (TC5–TC8) | `engine/{competition,rivals,halls}` | T10, T13, T15 | TC5–TC8 tests; ≥ 1 rival battle; `council` stage | Opus |
+| T20 | Team, Kindrel, shell screens (UI-3, UI-4) | `game/ui/screens/*` except catalog, map, championship | T8, T14, T17 | UI-3/UI-4 tests; real title | Opus |
+| T21 | Slice world: Tidewater segment | `content/regions/tidewater/world`, `content/hub/world` | T16 | R-pilot tests (two climates, one underground Area, one hall). **Gate M4a for the full region** | Opus |
+| T22 | Slice story: Chapter 0, Tidewater | `content/regions/tidewater/story`, `content/hub/story` | T12, T21 | S4 at counts 0 and 4. **Gate M3** | Opus |
+| T23 | Family batch 1 (starters, Tidewater, pilot-B) | `content/families/<batch 1>` | T1 approved, T9, T11 | All gates and validators. **Gate M2 + pilot approval** | Opus |
+| T24 | Slice trainers and halls | `content/regions/tidewater/trainers` | T19, T23 | Catalog-only forms; stage and kit match tables | Sonnet |
+
+**Wave 5 onward — production lanes** (≤ 6 at once; suggested mix: T25, T26, two family lanes, one region lane, one story lane)
+
+| Id | Name | Depends | Model |
+|---|---|---|---|
+| T25 | Balance simulation (CP7, TC9; N1, N6, N7) | slice | Opus |
+| T26 | Catalog, Map, Championship screens, visual QA (UI-5, UI-6) | T19, T21 | Sonnet |
+| R2–R8 | Region maps, `content/regions/<id>/world` | T21, M4a | Sonnet + Opus review |
+| F2–F8 | Family production by home region | T23 | Opus |
+| S5–S7 | Region stories, advanced regions, rivals | T22, M3 | Sonnet; Opus for S6, S7 |
+| T27 | Endgame: global championship, facilities, legendaries (TC10, P7) | all regions; **Gate M5b, M4b** | Opus |
+
