@@ -66,12 +66,12 @@ const arm = (sx: number, sy: number, ex: number, ey: number, fx: number, r: numb
   ...claws(
     'second',
     [
-      [fx + r * 0.6, -r * 1.0],
-      [fx + r * 0.85, -r * 0.6],
+      [fx + r * 0.7, -r * 1.2],
+      [fx + r * 0.9, -r * 0.8],
     ],
-    r * 1.5,
-    20,
-    0.7,
+    r * 1.3,
+    -10,
+    0.8,
   ),
   sub(tuft('base', [sx - r * 0.5, sy + 30], [sx - r * 1.4, sy + 46], 3, r * 1.2), 0.45),
 ];
@@ -84,13 +84,16 @@ const at = (deg: number, r: number): [number, number] => {
   return [r1(H[0] + Math.sin(t) * r), r1(H[1] - Math.cos(t) * r)];
 };
 const CR: [number, number, number][] = [
-  [-58, 34, 24],
-  [-32, 50, 28],
-  [-4, 64, 32],
-  [24, 48, 28],
-  [48, 32, 22],
+  [-80, 34, 24],
+  [-50, 54, 28],
+  [-18, 62, 30],
+  [16, 40, 24],
 ];
-const tips = CR.map(([d, l]) => at(d, HR + l));
+const tips = CR.map(([d, l]) => {
+  const [x, y] = at(d, HR - 8);
+  const t = ((90 - d * 0.45) * Math.PI) / 180;
+  return [r1(x + Math.cos(t) * (l + 8)), r1(y - Math.sin(t) * (l + 8))] as [number, number];
+});
 /** A glowing loom thread between two crystal tips. */
 const thread = (i: number, j: number) => {
   const [a, b] = [tips[i] as [number, number], tips[j] as [number, number]];
@@ -128,7 +131,6 @@ const mournloom = form({
         foot: 'paw',
         footFill: 'base',
         toes: 2,
-        claws: 'second',
       }),
     ),
     px('armF', 'legFF', 1, {}, ...arm(26, -128, 50, -66, 46, 22)),
@@ -141,7 +143,7 @@ const mournloom = form({
       ci('base', -4, -140, 66),
       sub(tuft('base', [-70, -54], [-78, -22], 5, 66), 0.45),
       sub(tuft('base', [4, -48], [8, -22], 4, 50), 0.45),
-      ...[-74, -45, -18, 10, 36].map((d) => sub(tuft('base', at(d, 58), at(d, 80), 3, 30), 0.45)),
+      ...[-64, -34, 0, 34].map((d) => sub(tuft('base', at(d, 58), at(d, 80), 3, 30), 0.45)),
     ),
     px(
       'crystals',
@@ -150,9 +152,8 @@ const mournloom = form({
       { role: 'hook' },
       thread(0, 2),
       thread(1, 3),
-      thread(2, 4),
-      ...CR.flatMap(([d, l, w]) => shard(at(d, HR - 8), l + 8, w, -d)),
-      spark(tips[2]?.[0] ?? 0, (tips[2]?.[1] ?? 0) - 12, 15),
+      ...CR.flatMap(([d, l, w]) => shard(at(d, HR - 8), l + 8, w, -d * 0.45)),
+      spark(tips[2]?.[0] ?? 0, (tips[2]?.[1] ?? 0) - 10, 15),
     ),
     px(
       'leg',
@@ -209,7 +210,7 @@ const mournloom = form({
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
   hook: 'a ridge of star-gold crystals erupting through the fur of the hunched back, joined tip to tip by glowing loom threads',
   batch: 'P09',
-  k: 0.83,
+  k: 0.8,
   dx: -6,
 });
 
