@@ -56,7 +56,7 @@ const platefist = form({
     pc('head', 'head', 5, ca('second', 34, -182, 100, -170, 20, 9), ci('base', 14, -198, 36), mk(el('second', 40, -184, 30, 28))),
     pc('armN', 'armN', 6, ca('base', 30, -152, 54, -110, 16), rr('base', 72, -88, 92, 84, 28, -8), mk(rr('accent', 110, -92, 24, 110, 4, -8))),
   ],
-  eyes: { style: 'keen', at: [[30, -200], [50, -202]], size: 18 },
+  eyes: { style: 'keen', at: [[30, -200], [50, -202]], size: 19 },
   head: [14, -198],
   mouth: [96, -178],
   center: [0, -122],

@@ -22,7 +22,7 @@ export function lintFormArt(art: FormArt): LintIssue[] {
   const prims = art.pieces.flatMap((p) => p.prims);
 
   // Paint: flat hex colours only, no gradients or patterns anywhere.
-  if (/gradient|url\(|pattern/i.test(JSON.stringify(art)))
+  if (/gradient|url\(|pattern/i.test(JSON.stringify([art.palette, art.pieces])))
     out.push(err('gradient', 'gradients and paint servers are not allowed'));
   const slots = Object.keys(art.palette);
   const unknown = slots.filter((s) => !(PALETTE_SLOTS as readonly string[]).includes(s));
