@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'zenith-plunge',
+            moveId: 'spectre-crash',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
@@ -220,31 +220,31 @@ export const FAMILY = defineFamily(
           'swoop',
           'hold-fast',
           'leaf-dart',
-          'clod-hurl',
+          'sweep-kick',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
-          'furrow-charge',
+          'rising-knee',
           'drowsy-pollen',
           'gale-slice',
           'crushing-hug',
           'talon-dive',
-          'fault-line',
+          'guard-breaker',
           'canopy-beam',
           'timber-fall',
           'iron-stance',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'jagged-ground',
+          'hollowing-gaze',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'core-eruption',
-          'zenith-plunge',
+          'forest-fury',
+          'spectre-crash',
           'wildwood-rite',
-          'tectonic-crush',
-          'grand-clamour',
+          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -362,7 +362,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -378,7 +378,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 77,
@@ -398,7 +398,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -426,7 +426,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 275,
@@ -442,11 +442,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
-            moveId: 'zenith-plunge',
+            moveId: 'spectre-crash',
           },
           {
             level: 400,
@@ -454,11 +454,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
@@ -471,31 +471,31 @@ export const FAMILY = defineFamily(
           'swoop',
           'hold-fast',
           'leaf-dart',
-          'clod-hurl',
+          'sweep-kick',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
-          'furrow-charge',
+          'rising-knee',
           'drowsy-pollen',
           'gale-slice',
           'crushing-hug',
           'talon-dive',
-          'fault-line',
+          'guard-breaker',
           'canopy-beam',
           'timber-fall',
           'iron-stance',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'jagged-ground',
+          'hollowing-gaze',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'core-eruption',
-          'zenith-plunge',
+          'forest-fury',
+          'spectre-crash',
           'wildwood-rite',
-          'tectonic-crush',
-          'grand-clamour',
+          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -570,7 +570,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -582,7 +582,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -598,7 +598,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -606,7 +606,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -618,15 +618,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'bramble-swipe',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'rime-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -642,11 +642,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'talon-dive',
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'timber-fall',
           },
           {
             level: 175,
@@ -662,7 +662,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -670,7 +670,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -686,56 +686,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'spectral-tap',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'eerie-whisper',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'wisp-bolt',
           'fade-out',
-          'glacier-glide',
+          'swoop',
           'quick-step',
-          'inner-force',
+          'leaf-dart',
           'lingering-dread',
           'rolling-charge',
-          'rising-knee',
+          'bramble-swipe',
+          'gale-slice',
           'steady-breath',
-          'rime-dart',
           'wraith-raid',
           'soul-siphon',
           'crushing-hug',
-          'guard-breaker',
-          'permafrost-maul',
+          'talon-dive',
+          'timber-fall',
           'echo-burst',
           'hollowing-gaze',
           'phantom-surge',
-          'mountain-breaker',
+          'skyfall-strike',
           'all-in-rush',
-          'crystal-ward',
+          'gale-call',
           'spectre-crash',
           'wailing-tide',
           'titan-press',
-          'glacier-drop',
+          'ironbark-ram',
+          'zenith-plunge',
           'bracing-stance',
-          'vanguard-smash',
-          'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: [
           'bite',
@@ -781,7 +781,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   folihop:
     'A leaf mantis whose wings are broad green leaves with midribs and veins; it glides between terraces on them and strikes with spined scythe forelegs.',
   foliscythe:
-    'Stands tall. On autumn evenings, Foliscythe drift from terrace to terrace and are mistaken for falling leaves.',
+    'Stands tall; the wing buds open into two broad leaf wings spread wide; scythe forelegs raised. On autumn evenings, Foliscythe drift from terrace to terrace and are mistaken for falling leaves.',
   folighast:
     'A skeleton leaf of a mantis: pale lavender body, the wings only an open net of veins held up in a V, the abdomen thinning into a wisp, hollow glowing eyes. On autumn evenings, Foliscythe drift from terrace to terrace and are mistaken for falling leaves.',
 };

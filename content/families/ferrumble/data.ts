@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'bolide-crash',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'orbit-shift',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'starshard-toss',
           'plate-up',
           'alloy-lash',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'rolling-charge',
           'magnetic-lance',
           'forge-hammer',
-          'bedrock-pulse',
-          'crushing-hug',
-          'frost-lance',
-          'frost-armour',
+          'deluge-beam',
+          'bolide-crash',
+          'echo-burst',
+          'rain-chant',
           'bulwark-plating',
           'piston-drive',
           'all-in-rush',
-          'crystal-ward',
+          'starfall-rite',
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'maelstrom-crush',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'abyss-geyser',
+          'singularity-crush',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil'],

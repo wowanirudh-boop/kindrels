@@ -1,6 +1,6 @@
 // Renders a review page to HTML and PNG.
 // Usage: node tools/art-review/run.mjs <page> <arg> <out-dir>
-//   page: preview <family|yardsticks> | packet | sheets
+//   page: preview <family|yardsticks> | packet | pilot-b | catalog (whole-catalog sheets, one per batch)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';

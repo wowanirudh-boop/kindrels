@@ -10,10 +10,10 @@ import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
-import { tidewaterStoryTriggers } from '../../../content/regions/tidewater/story';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
 import type { AreaId, ItemId } from '../../contracts/ids';
+import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
 import { BattleView } from '../battle/view';
@@ -23,13 +23,19 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, type SliceGame, STARTER_FLAG } from './game';
+import type { AfterBattle, SliceGame } from './game';
 import { createSliceHud, type SliceHud } from './menu';
+import {
+  CHAPTER_0_DONE,
+  CHAPTER_0_SOURCE,
+  chapter0Pending,
+  chapter0Script,
+  registerSliceStory,
+  sliceStoryTriggers,
+} from './story';
 import { HEAL_COMMAND, healerFor, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
-/** The story runtime's commands, inert in the slice until the runtime is wired in (T22). */
-const STORY_RUNTIME_COMMANDS = ['story.clue', 'story.regard', 'story.rivalSlot'] as const;
 
 export interface PlayOptions {
   /** Battle animation speed: 1 normal, 0 skips waits (browser tests). */
@@ -49,6 +55,10 @@ export interface PlayTestApi {
     busy: boolean;
     inBattle: boolean;
     battles: number;
+    /** Chapter 0 has played to its end. */
+    chapter0Done: boolean;
+    /** The story slice: clues, chapters seen, rival regard. */
+    story: StoryState;
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
@@ -58,6 +68,23 @@ declare global {
   interface Window {
     __kindrelsPlay?: PlayTestApi;
   }
+}
+
+/** What the world hears from a battle that did not start: the player stepped away. */
+function blockedResult(req: BattleRequest): BattleResult {
+  const report = { callsUsed: [], cpSpent: 0, switches: 0 };
+  return {
+    kind: req.kind,
+    format: req.format,
+    winner: req.kind === 'wild' ? 0 : 1,
+    endReason: req.kind === 'wild' ? 'run' : 'allFainted',
+    turns: 0,
+    seed: 0,
+    commandLog: [],
+    replacementLog: [],
+    perKindrel: [],
+    perSide: [report, { ...report }],
+  };
 }
 
 /** The world's inventory port over the game's bag. */
@@ -100,6 +127,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     req: BattleRequest,
     host: Parameters<NonNullable<WorldSceneData['systems']>>[0],
   ) => {
+    // Before a partner has chosen the player, no battle starts (a gentle line instead).
+    const blocked = g.battleBlocked();
+    if (blocked) {
+      await uiRef?.say(undefined, [blocked]);
+      return blockedResult(req);
+    }
     const prepared = g.prepare(req);
     inBattle = true;
     // Encounters fire inside the world scene's update; Phaser queues scene changes made there,
@@ -146,6 +179,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   };
   let uiRef: ReturnType<typeof createKitUi> | null = null;
 
+  /** Chapter 0 on the first hub entry of a new game (bible §3); once per session at most. */
+  let chapter0Started = false;
+  const playChapter0 = (s: WorldSystems, areaId: string) => {
+    if (chapter0Started || !chapter0Pending(g) || cache.get(areaId)?.meta.regionId !== 'hub') return;
+    chapter0Started = true;
+    void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE });
+  };
+
   const data: WorldSceneData = {
     cache,
     start,
@@ -169,8 +210,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           ...HUB_TRIGGERS,
           ...TIDEWATER_TRIGGERS,
           ...SLICE_TRIGGERS,
-          // Tidewater's story scenes at their hooks (track T22); the title screen gives the starter.
-          ...tidewaterStoryTriggers({ starterChosenFlag: STARTER_FLAG }),
+          // Tidewater's story scenes at their hooks (track T22); the arrival offers the partner (I5).
+          ...sliceStoryTriggers(),
         ],
         travelItems,
         hushCharmId: HUSH_CHARM,
@@ -178,13 +219,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
         save,
       });
-      // Clues, regard and rival slots belong to the story runtime, which is not wired in yet.
-      for (const name of STORY_RUNTIME_COMMANDS) s.scripts.registerCommand(name, () => {});
+      // Clues and regard go to the story slice; rival slots stay inert (./story).
+      registerSliceStory(s.scripts, g);
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         await host.wait(300);
       });
       systems = s;
+      playChapter0(s, start.areaId);
       hud = createSliceHud({
         game: g,
         busy: () => s.busy() || inBattle,
@@ -197,6 +239,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onStepEnd: (e) => s.onStepEnd(e),
         onAreaChange: (e) => {
           s.onAreaChange(e);
+          playChapter0(s, e.to);
           s.requestSave();
         },
         onBlocked: (e) => s.onBlocked(e),
@@ -232,6 +275,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         busy: systems?.busy() ?? false,
         inBattle,
         battles,
+        chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
+        story: g.story(),
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,

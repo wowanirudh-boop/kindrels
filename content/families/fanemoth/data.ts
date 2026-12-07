@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 100,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'locust-storm',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 460,
@@ -214,35 +214,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'gentle-glow',
-          'frost-nip',
+          'mandible-nip',
           'stare-down',
           'prism-dart',
           'halo-strike',
+          'chitter',
           'inner-force',
-          'rime-dart',
           'hold-fast',
           'radiant-mend',
           'gleam-lance',
           'steady-breath',
           'rising-knee',
-          'frost-armour',
+          'iron-stance',
           'dawn-ray',
           'silver-mist',
           'echo-burst',
-          'frost-lance',
+          'drone-wave',
           'crushing-hug',
           'guard-breaker',
           'lumen-ward',
           'radiant-rush',
-          'cold-snap',
+          'locust-storm',
           'bracing-stance',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'spirit-cannon',
+          'chrysalis-flare',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'spirit-cannon',
+          'second-wind',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'heal', 'powder', 'weather'],

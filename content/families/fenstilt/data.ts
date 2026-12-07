@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -87,35 +87,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'battle-cry',
+            moveId: 'glimmer',
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
-            moveId: 'biting-chill',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
-            moveId: 'quick-step',
-          },
-          {
-            level: 23,
             moveId: 'hold-fast',
           },
           {
-            level: 29,
-            moveId: 'dust-spiral',
+            level: 23,
+            moveId: 'quick-step',
           },
           {
-            level: 35,
+            level: 29,
             moveId: 'inner-force',
           },
           {
+            level: 35,
+            moveId: 'prism-dart',
+          },
+          {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
-            moveId: 'jagged-ground',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'second-wind',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'daystar-smite',
           },
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'shoulder-bump',
+          'glimmer',
           'battle-cry',
-          'frost-nip',
-          'biting-chill',
-          'quick-step',
+          'snap-jab',
           'hold-fast',
-          'dust-spiral',
+          'quick-step',
           'inner-force',
-          'rime-dart',
+          'prism-dart',
+          'whistling-wind',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
+          'gale-slice',
+          'favouring-wind',
           'iron-stance',
           'echo-burst',
           'crushing-hug',
-          'bedrock-pulse',
-          'frost-lance',
-          'fault-line',
-          'quicksand-trap',
+          'dawn-ray',
+          'vortex-lance',
+          'silver-mist',
+          'guard-breaker',
           'bracing-stance',
           'all-in-rush',
-          'cold-snap',
-          'crystal-ward',
-          'jagged-ground',
+          'gale-call',
+          'lumen-ward',
+          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'core-eruption',
+          'jetstream-burst',
           'spirit-cannon',
-          'whiteout',
-          'glacier-drop',
+          'zenith-radiance',
           'second-wind',
+          'daystar-smite',
         ],
         teachable: [
           'beam',
@@ -329,7 +329,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -337,35 +337,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'battle-cry',
+            moveId: 'glimmer',
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
-            moveId: 'biting-chill',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
-            moveId: 'quick-step',
-          },
-          {
-            level: 23,
             moveId: 'hold-fast',
           },
           {
-            level: 29,
-            moveId: 'dust-spiral',
+            level: 23,
+            moveId: 'quick-step',
           },
           {
-            level: 35,
+            level: 29,
             moveId: 'inner-force',
           },
           {
+            level: 35,
+            moveId: 'prism-dart',
+          },
+          {
             level: 42,
-            moveId: 'rime-dart',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -377,11 +377,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -397,19 +397,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -421,15 +421,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'gale-call',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
-            moveId: 'jagged-ground',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -441,7 +441,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -449,52 +449,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'second-wind',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'daystar-smite',
           },
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'shoulder-bump',
+          'glimmer',
           'battle-cry',
-          'frost-nip',
-          'biting-chill',
-          'quick-step',
+          'snap-jab',
           'hold-fast',
-          'dust-spiral',
+          'quick-step',
           'inner-force',
-          'rime-dart',
+          'prism-dart',
+          'whistling-wind',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
+          'gale-slice',
+          'favouring-wind',
           'iron-stance',
           'echo-burst',
           'crushing-hug',
-          'bedrock-pulse',
-          'frost-lance',
-          'fault-line',
-          'quicksand-trap',
+          'dawn-ray',
+          'vortex-lance',
+          'silver-mist',
+          'guard-breaker',
           'bracing-stance',
           'all-in-rush',
-          'cold-snap',
-          'crystal-ward',
-          'jagged-ground',
+          'gale-call',
+          'lumen-ward',
+          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'core-eruption',
+          'jetstream-burst',
           'spirit-cannon',
-          'whiteout',
-          'glacier-drop',
+          'zenith-radiance',
           'second-wind',
+          'daystar-smite',
         ],
         teachable: [
           'beam',
@@ -580,7 +580,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -600,11 +600,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'prism-dart',
           },
           {
             level: 50,
@@ -620,11 +620,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -636,15 +636,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'silver-mist',
           },
           {
             level: 175,
@@ -660,15 +660,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 253,
             moveId: 'bracing-stance',
           },
           {
+            level: 253,
+            moveId: 'lumen-ward',
+          },
+          {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -680,23 +680,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 373,
             moveId: 'spirit-cannon',
           },
           {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'second-wind',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -704,36 +704,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'glimmer',
           'stare-down',
           'whistling-wind',
           'swoop',
           'inner-force',
-          'rime-dart',
           'hold-fast',
+          'prism-dart',
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'gleam-lance',
+          'steady-breath',
           'vortex-lance',
           'talon-dive',
+          'dawn-ray',
           'echo-burst',
-          'frost-lance',
-          'steady-breath',
+          'silver-mist',
           'guard-breaker',
           'gale-call',
           'skyfall-strike',
-          'cold-snap',
           'bracing-stance',
-          'crystal-ward',
+          'lumen-ward',
+          'all-in-rush',
           'jetstream-burst',
           'zenith-plunge',
-          'grand-clamour',
           'spirit-cannon',
-          'whiteout',
-          'titan-press',
+          'grand-clamour',
+          'zenith-radiance',
           'second-wind',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -781,5 +781,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   fenstrider:
     'Stands tall with a long S neck. Farmers plant the first rice where a Fenstrider stands at dawn; where a Fengale flies, a storm comes over the pass.',
   fengale:
-    'Long wings raised mid-stride. Farmers plant the first rice where a Fenstrider stands at dawn; where a Fengale flies, a storm comes over the pass.',
+    'Long wings raised mid-stride; long sky-blue streamer plumes flow back in the wind and the crest is blown back. Farmers plant the first rice where a Fenstrider stands at dawn; where a Fengale flies, a storm comes over the pass.',
 };
