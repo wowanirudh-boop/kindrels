@@ -3,20 +3,28 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('curlguard'),
-  version: 1,
-  concept: 'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
-  inspiration: ['pangolin rolling into an armoured ball', 'foundry plate armour and brass knuckle guards of dock labourers'],
+  version: 2,
+  concept:
+    'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
+  inspiration: [
+    'pangolin rolling into an armoured ball',
+    'foundry plate armour and brass knuckle guards of dock labourers',
+  ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['foundry yards', 'freight docks'],
   plan: 'biped',
   motion: 'Curlguard bobs and slams by rolling; Platefist sways and strikes with a fist',
   typeLogic: 'Fighting for the fists and guard stance; Metal for the forged-plate scales.',
-  palette: { base: '#5B6770', second: '#D8B48A', accent: '#E0A23A' },
+  palette: { base: '#6B86A6', second: '#F0DDBE', accent: '#E4553A', extra: '#F2B33D' },
   typeCueSlot: 'base',
   shapeCues: { fighting: 'big round fists, a guard pose', metal: 'plate seams, brass rings and bands' },
-  hook: 'a curled plated ball at stage 1; huge plated fists at stage 2',
-  anchors: ['steel-blue plate seams across the back', 'tan face with a long pointed snout', 'brass band at the fists'],
-  eyes: 'round at stage 1; keen (lidded) at stage 2 for a determined look, never angry',
+  hook: 'a plated ball with fists raised in guard at stage 1; one huge plated fist at stage 2',
+  anchors: [
+    'steel-blue plate seams',
+    'cream face with a blunt snout and brass nose cap',
+    'red knuckle plates',
+  ],
+  eyes: 'keen (lidded, determined), two, set back on the head; a short mouth line under the snout',
   stages: [
     {
       formId: formId('curlguard'),
@@ -25,7 +33,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting', 'metal'],
-      change: 'base: curled ball, the tail wrapped over the top, two small fists in guard',
+      change: 'base: a plated ball with a big head, the tail curled up the back, two small fists in guard',
       anatomy: ['hands', 'legs', 'tail', 'claws'],
     },
     {
@@ -36,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fighting', 'metal'],
-      change: 'uncurls and stands; the fists grow huge and plated',
+      change:
+        'stands with broad shoulders and a small head; the near fist grows huge, with red knuckle plates',
       anatomy: ['hands', 'legs', 'tail', 'claws'],
     },
   ],

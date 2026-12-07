@@ -3,15 +3,20 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('puffwick'),
-  version: 1,
-  concept: 'A cliff seabird whose oversized beak is striped like a lighthouse and, at the final stage, glows at dusk.',
-  inspiration: ['puffin and its tall, banded breeding-season beak', 'red-and-white striped lighthouse with a lamp room'],
+  version: 2,
+  concept:
+    'A cliff seabird whose oversized beak is striped like a lighthouse and, at the final stage, glows at dusk.',
+  inspiration: [
+    'puffin and its tall, banded breeding-season beak',
+    'red-and-white striped lighthouse with a lamp room',
+  ],
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },
   habitats: ['sea cliffs', 'the lighthouse headland'],
   plan: 'avian',
   motion: 'quick bob; swoop attack',
-  typeLogic: 'Water: a diving seabird. Light arrives when the beak tip becomes a lamp that guides boats home.',
-  palette: { base: '#2B3440', second: '#F2EFE6', accent: '#F2B731', extra: '#D9452B' },
+  typeLogic:
+    'Water: a diving seabird. Light arrives when the beak tip becomes a lamp that guides boats home.',
+  palette: { base: '#2D4C74', second: '#F7F3EA', accent: '#F6B92B', extra: '#E2482F' },
   typeCueSlot: 'accent',
   shapeCues: {
     water: 'a drop-shaped body and a long curved flipper wing',
@@ -19,7 +24,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'an oversized beak striped like a lighthouse',
   anchors: ['dark slate body with a white face and belly', 'red beak bands', 'gold feet'],
-  eyes: 'round and large on the white face; the chick has very big eyes for its size',
+  eyes: 'oval with white sclera and a forward-looking pupil (alert, curious); a bill line between the mandibles',
   stages: [
     {
       formId: formId('puffwick'),
@@ -39,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'light'],
-      change: 'stands tall; the beak turns white with two red bands; adds a star-shaped gold lamp at the beak tip',
+      change:
+        'stands tall with one wing raised like a signal; the beak turns white with two red bands; a gold star lamp grows from the beak tip',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

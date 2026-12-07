@@ -3,21 +3,24 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('shagling'),
-  version: 1,
+  version: 2,
   concept: 'A shaggy pack-yak whose back wool sets into slate ledges, one more terrace each stage.',
-  inspiration: ['high-mountain yak and its long wool fringe', 'stepped dry-stone farming terraces on valley slopes'],
+  inspiration: [
+    'high-mountain yak and its long wool fringe',
+    'stepped dry-stone farming terraces on valley slopes',
+  ],
   catalog: { kind: 'exclusive', home: 'terrace', regions: ['terrace'] },
   habitats: ['terraced valleys', 'the high pass'],
   plan: 'quadruped',
   motion: 'breathe idle with a slow wool sway; lunge attack (Tierback slams)',
   typeLogic:
     'Normal: a plain, sturdy herd animal. Rock arrives when the wool has packed into stone, so the stone ledges carry the Rock cue.',
-  palette: { base: '#8A6A4F', second: '#D9C7A3', accent: '#6F7C85' },
+  palette: { base: '#D9A464', second: '#F6E7C8', accent: '#5D7697', extra: '#5A3E2E' },
   typeCueSlot: 'accent',
   shapeCues: { normal: 'plain rounded wool mass, soft wedges', rock: 'flat-topped angular slate ledges' },
-  hook: 'a stepped back profile that gains one slate terrace per stage',
-  anchors: ['scalloped wool fringe hiding the upper legs', 'cream muzzle on a low, forward head'],
-  eyes: 'round, two, set just above the muzzle; calm and friendly',
+  hook: 'a stepped slate ridge growing out of the wool, one more step each stage',
+  anchors: ['scalloped wool fringe', 'cream muzzle with a smile line', 'dark hooves'],
+  eyes: 'sleepy (heavy-lidded, calm), two, set back from the muzzle; a small smile line under the muzzle',
   stages: [
     {
       formId: formId('shagling'),
@@ -26,7 +29,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal'],
-      change: 'base: woolly calf with one slate ledge on the shoulder hump',
+      change: 'base: a round woolly calf with a big head, stubby legs and a two-step ridge',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -37,7 +40,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal', 'rock'],
-      change: 'adds back-swept cream horns; a second, higher ledge',
+      change: 'longer legs and body; adds back-swept cream horns; three steps',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {
@@ -48,7 +51,7 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['normal', 'rock'],
-      change: 'a third ledge; the back becomes a full staircase',
+      change: 'heavy pillar legs, head carried low; four steps make the whole back a staircase',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],

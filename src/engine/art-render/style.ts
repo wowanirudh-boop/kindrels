@@ -137,8 +137,12 @@ export const SYSTEM_COLOURS = {
   catchlight: '#FFFFFF',
 } as const;
 
-/** Cel shade: the lower fraction of body and head pieces, darkened by this many L*. */
-export const SHADE = { fraction: 0.3, darkenL: 18 } as const;
+/**
+ * Cel shade: each piece (big enough) gets a crescent on its lower, rear side: the piece minus a
+ * copy of itself shifted up and towards the front by these fractions of its size, darkened by
+ * `darkenL` L*. Far-side limbs are drawn wholly in the shade colour.
+ */
+export const SHADE = { darkenL: 16, shiftX: 0.1, shiftY: 0.16, minPieceUnits: 22 } as const;
 /** Outline colour: the base hue at this L*. */
 export const OUTLINE_L = 18;
 

@@ -17,6 +17,9 @@ import {
 } from './geometry';
 import { displayHeightPx, INTERIOR_LINE_FACTOR, LOD_BOX_PX, OUTLINE_L, SHADE, SYSTEM_COLOURS } from './style';
 
+/** Far-side bones (N = near, F = far) are drawn in the shade colour for depth. */
+const FAR_SIDE = /^(?:legFF|legBF|armF|wingF|earF)$/;
+
 export interface SvgOptions {
   /** Square box size in px for icon and card (defaults 64 and 160). */
   boxPx?: number;
@@ -122,17 +125,30 @@ function eyesSvg(e: EyeSpec, colour: (s: PaletteSlot) => string, outline: string
   for (const [x, y] of e.at) {
     switch (e.style) {
       case 'round':
+        parts.push(`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2)}" fill="${ink}"/>`);
+        parts.push(iris(x, y, s / 2));
+        parts.push(catchlight(x, y, 0.19));
+        parts.push(
+          `<circle cx="${n2(x - s * 0.16)}" cy="${n2(y + s * 0.2)}" r="${n2(s * 0.08)}" fill="${SYSTEM_COLOURS.catchlight}"/>`,
+        );
+        break;
       case 'bead':
         parts.push(`<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(s / 2)}" fill="${ink}"/>`);
         parts.push(iris(x, y, s / 2));
-        parts.push(catchlight(x, y, e.style === 'bead' ? 0.13 : 0.17));
+        parts.push(catchlight(x, y, 0.13));
         break;
       case 'oval':
         parts.push(
-          `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(s * 0.37)}" ry="${n2(s / 2)}" fill="${ink}"/>`,
+          `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(s * 0.4)}" ry="${n2(s / 2)}" fill="${SYSTEM_COLOURS.eyeWhite}" stroke="${outline}" stroke-width="${n2(w * INTERIOR_LINE_FACTOR)}"/>`,
         );
-        parts.push(iris(x, y, s * 0.37));
-        parts.push(catchlight(x - s * 0.03, y, 0.15));
+        parts.push(
+          `<ellipse cx="${n2(x + s * 0.1)}" cy="${n2(y + s * 0.05)}" rx="${n2(s * 0.27)}" ry="${n2(s * 0.36)}" fill="${e.iris ? colour(e.iris) : ink}"/>`,
+        );
+        if (e.iris)
+          parts.push(
+            `<circle cx="${n2(x + s * 0.13)}" cy="${n2(y + s * 0.07)}" r="${n2(s * 0.15)}" fill="${ink}"/>`,
+          );
+        parts.push(catchlight(x + s * 0.02, y + s * 0.02, 0.12));
         break;
       case 'keen': {
         const pts = clipHalfPlane(
@@ -148,11 +164,11 @@ function eyesSvg(e: EyeSpec, colour: (s: PaletteSlot) => string, outline: string
       case 'sleepy': {
         const pts = clipHalfPlane(
           ellipsePts(x, y, s * 0.48, s / 2),
-          [x - s, y - s * 0.08],
-          [x + s, y - s * 0.08],
+          [x - s, y - s * 0.3],
+          [x + s, y - s * 0.18],
         );
         parts.push(`<path d="${polyPath(pts)}" fill="${ink}"/>`);
-        parts.push(catchlight(x, y + s * 0.26, 0.11));
+        parts.push(catchlight(x, y + s * 0.1, 0.13));
         break;
       }
       case 'mono':
@@ -241,6 +257,8 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
   const lw = n2(w * INTERIOR_LINE_FACTOR);
 
   for (const { p: piece, i } of order) {
+    const far = FAR_SIDE.test(piece.bone) && !sil && o.shade !== false;
+    const paint = (slot: PaletteSlot) => (far ? shadeColour(slot) : colour(slot));
     const fills = piece.prims.filter((q) => !q.mark && !isInteriorLine(q));
     const marks = piece.prims.filter((q) => q.mark && !isInteriorLine(q));
     const lines = piece.prims.filter((q) => isInteriorLine(q));
@@ -253,7 +271,7 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
           .join('')}</g>`,
       );
     }
-    for (const q of fills) g.push(`<path d="${primPathData(q)}" fill="${colour(q.fill)}"/>`);
+    for (const q of fills) g.push(`<path d="${primPathData(q)}" fill="${paint(q.fill)}"/>`);
     if (!sil) {
       const clipId = `${pre}-c${i}`;
       if (marks.length) {
@@ -261,23 +279,30 @@ export function formArtToSvg(art: FormArt, lod: ArtLod, outlinePx: number, o: Sv
           `<clipPath id="${clipId}">${fills.map((q) => `<path d="${primPathData(q)}"/>`).join('')}</clipPath>`,
         );
         g.push(
-          `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${colour(q.fill)}"/>`).join('')}</g>`,
+          `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${paint(q.fill)}"/>`).join('')}</g>`,
         );
       }
-      if (shadeOn && (piece.bone === 'body' || piece.bone === 'head') && fills.length) {
+      if (shadeOn && !far && fills.length) {
         const pb = emptyBounds();
         for (const q of fills) for (const r of primRings(q)) for (const pt of r) addPt(pb, pt);
-        const top = pb.maxY - (pb.maxY - pb.minY) * SHADE.fraction;
-        const bandId = `${pre}-s${i}`;
-        defs.push(
-          `<clipPath id="${bandId}"><rect x="${n2(pb.minX - 1)}" y="${n2(top)}" width="${n2(pb.maxX - pb.minX + 2)}" height="${n2(pb.maxY - top + 1)}"/></clipPath>`,
-        );
-        const shadeMarks = marks.length
-          ? `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}</g>`
-          : '';
-        g.push(
-          `<g clip-path="url(#${bandId})">${fills.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}${shadeMarks}</g>`,
-        );
+        const bw = pb.maxX - pb.minX;
+        const bh = pb.maxY - pb.minY;
+        if (Math.min(bw, bh) >= SHADE.minPieceUnits) {
+          // Crescent shade: the piece minus a copy of itself moved up and towards the front.
+          const sx = n2(bw * SHADE.shiftX);
+          const sy = n2(-bh * SHADE.shiftY);
+          const maskId = `${pre}-m${i}`;
+          const paths = fills.map((q) => `<path d="${primPathData(q)}"/>`).join('');
+          defs.push(
+            `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="${n2(pb.minX - 2)}" y="${n2(pb.minY - 2)}" width="${n2(bw + 4)}" height="${n2(bh + 4)}"><g fill="#FFFFFF">${paths}</g><g fill="#000000" transform="translate(${sx} ${sy})">${paths}</g></mask>`,
+          );
+          const shadeMarks = marks.length
+            ? `<g clip-path="url(#${clipId})">${marks.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}</g>`
+            : '';
+          g.push(
+            `<g mask="url(#${maskId})">${fills.map((q) => `<path d="${primPathData(q)}" fill="${shadeColour(q.fill)}"/>`).join('')}${shadeMarks}</g>`,
+          );
+        }
       }
       if (lines.length) {
         g.push(

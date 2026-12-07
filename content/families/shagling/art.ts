@@ -1,8 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, motion, pa, pc, po, provenance } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, motion, pa, pc, po, provenance, rr } from '../../art/plans/kit';
 
 const family = 'shagling';
-const palette = { base: '#8A6A4F', second: '#D9C7A3', accent: '#6F7C85' };
+const palette = { base: '#D9A464', second: '#F6E7C8', accent: '#5D7697', extra: '#5A3E2E' };
 const mo = motion('breathe', 'lunge', 0.4, 0.03);
 
 /** Wool body: a back line from tail to shoulder, then a scalloped fringe back along the belly. */
@@ -16,9 +16,19 @@ function wool(back: string, x0: number, x1: number, y: number, tufts: number): s
   return `${d}Z`;
 }
 
-/** A slate ledge: a flat-topped trapezoid. */
-const ledge = (x: number, y: number, w: number) =>
-  po('accent', x - w / 2, y, x + w / 2, y, x + w / 2 - 6, y + 24, x - w / 2 + 6, y + 24);
+/** A slate ridge: a staircase rising towards the head, from x0 in `steps` treads of width w and rise h. */
+function ridge(x0: number, yBase: number, yTop0: number, steps: number, w: number, h: number) {
+  const d: number[] = [x0, yBase];
+  for (let i = 0; i < steps; i++) d.push(x0 + i * w, yTop0 - i * h, x0 + (i + 1) * w, yTop0 - i * h);
+  d.push(x0 + steps * w, yBase);
+  return po('accent', ...d);
+}
+
+/** A leg tapering to a hoof. */
+const leg = (x1: number, y1: number, x2: number, r1: number, r2: number) => [
+  ca('base', x1, y1, x2, -20, r1, r2),
+  rr('extra', x2, -10, r2 * 2 + 6, 20, 7),
+];
 
 const shagling = form({
   id: 'shagling',
@@ -27,23 +37,43 @@ const shagling = form({
   cls: 's',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ca('base', 26, -48, 26, -14, 14), ca('base', -66, -48, -66, -14, 14)),
-    pc('legs', 'legFN', 2, ca('base', 44, -48, 44, -15, 15), ca('base', -46, -48, -46, -15, 15)),
-    pc('tail', 'tail1', 2, lf('base', -104, -104, -122, -64, 22, -4)),
-    pc('body', 'body', 3, pa('base', wool('C-114 -118 -96 -140 -60 -140L-24 -140L-16 -158L52 -158C72 -150 80 -120 80 -56', -110, 80, -56, 7))),
-    pc('ledge', 'crest', 4, ledge(18, -168, 76)),
-    pc('ear', 'earN', 5, lf('base', 52, -116, 22, -96, 20, 4)),
-    pc('head', 'head', 6, ci('base', 76, -98, 44), el('second', 98, -78, 26, 21)),
+    pc('legsF', 'legFF', 1, ...leg(28, -40, 30, 14, 11), ...leg(-60, -40, -60, 14, 11)),
+    pc('ridge', 'crest', 2, ridge(-62, -100, -142, 2, 44, 24)),
+    pc('tail', 'tail1', 2, lf('base', -90, -92, -114, -66, 24, -4)),
+    pc('legs', 'legFN', 3, ...leg(46, -40, 50, 15, 12), ...leg(-42, -40, -46, 15, 12)),
+    pc(
+      'body',
+      'body',
+      4,
+      pa('base', wool('C-104 -86 -84 -122 -36 -124C6 -128 44 -126 62 -92L68 -38', -96, 68, -38, 6)),
+    ),
+    pc('ear', 'earN', 5, lf('base', 40, -136, 8, -120, 24, 6)),
+    pc(
+      'head',
+      'head',
+      6,
+      ci('base', 66, -104, 56),
+      el('second', 100, -82, 30, 24),
+      lf('base', 40, -150, 100, -154, 36, -10),
+      ln('M96 -66Q105 -61 114 -67'),
+    ),
   ],
-  eyes: { style: 'round', at: [[78, -108], [100, -110]], size: 20 },
-  head: [76, -98],
-  mouth: [112, -74],
-  center: [-14, -96],
+  eyes: {
+    style: 'sleepy',
+    at: [
+      [70, -110],
+      [96, -112],
+    ],
+    size: 26,
+  },
+  head: [68, -110],
+  mouth: [110, -76],
+  center: [-14, -86],
   motion: mo,
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'one slate ledge on a woolly back',
-  k: 0.92,
-  dx: 4,
+  hook: 'a small two-step slate ridge growing out of the wool',
+  k: 0.94,
+  dx: -4,
 });
 
 const ledgehorn = form({
@@ -53,21 +83,40 @@ const ledgehorn = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ca('base', 34, -80, 34, -14, 15), ca('base', -70, -80, -70, -14, 15)),
-    pc('legs', 'legFN', 2, ca('base', 54, -80, 54, -16, 16), ca('base', -50, -80, -50, -16, 16)),
-    pc('tail', 'tail1', 2, lf('base', -112, -128, -126, -84, 22, -4)),
-    pc('body', 'body', 3, pa('base', wool('C-118 -150 -104 -158 -88 -158L-30 -158L-22 -182L56 -182C80 -170 88 -130 88 -78', -112, 88, -78, 7))),
-    pc('ledges', 'crest', 4, ledge(-60, -166, 66), ledge(17, -190, 84)),
-    pc('horn', 'earN', 5, pa('second', 'M70 -146C60 -184 90 -206 120 -196C98 -190 86 -172 92 -142Z')),
-    pc('head', 'head', 6, ci('base', 84, -118, 40), el('second', 106, -100, 23, 19)),
+    pc('legsF', 'legFF', 1, ...leg(34, -90, 36, 16, 11), ...leg(-70, -90, -72, 16, 11)),
+    pc('ridge', 'crest', 2, ridge(-98, -124, -156, 3, 44, 24)),
+    pc('tail', 'tail1', 2, lf('base', -104, -126, -126, -94, 24, -4)),
+    pc('legs', 'legFN', 3, ...leg(52, -90, 60, 17, 12), ...leg(-48, -90, -54, 17, 12)),
+    pc(
+      'body',
+      'body',
+      4,
+      pa('base', wool('C-112 -120 -100 -146 -60 -148C-10 -154 40 -160 64 -126L72 -82', -108, 72, -82, 7)),
+    ),
+    pc('horn', 'earN', 5, pa('second', 'M66 -150C56 -190 88 -210 120 -200C96 -192 84 -176 90 -146Z')),
+    pc(
+      'head',
+      'head',
+      6,
+      ci('base', 84, -126, 40),
+      el('second', 110, -108, 24, 20),
+      ln('M106 -95Q113 -91 120 -96'),
+    ),
   ],
-  eyes: { style: 'round', at: [[86, -128], [106, -130]], size: 20 },
-  head: [84, -118],
+  eyes: {
+    style: 'sleepy',
+    at: [
+      [86, -132],
+      [106, -134],
+    ],
+    size: 21,
+  },
+  head: [84, -126],
   mouth: [118, -96],
   center: [-14, -120],
   motion: mo,
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
-  hook: 'two stepped slate ledges and back-swept horns',
+  hook: 'a three-step slate ridge and back-swept horns',
   k: 0.9,
   dx: -2,
 });
@@ -79,28 +128,42 @@ const tierback = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ca('base', 36, -80, 36, -16, 17), ca('base', -78, -80, -78, -16, 17)),
-    pc('legs', 'legFN', 2, ca('base', 58, -80, 58, -18, 18), ca('base', -56, -80, -56, -18, 18)),
-    pc('tail', 'tail1', 2, lf('base', -116, -120, -126, -80, 22, -4)),
+    pc('legsF', 'legFF', 1, ...leg(40, -80, 40, 22, 17), ...leg(-82, -80, -82, 22, 17)),
+    pc('ridge', 'crest', 2, ridge(-116, -110, -140, 4, 44, 30)),
+    pc('tail', 'tail1', 2, lf('base', -112, -118, -128, -84, 24, -4)),
+    pc('legs', 'legFN', 3, ...leg(60, -80, 62, 23, 18), ...leg(-58, -80, -60, 23, 18)),
     pc(
       'body',
       'body',
-      3,
-      pa('base', wool('C-120 -150 -112 -156 -100 -156L-66 -156L-58 -180L-16 -180L-8 -204L44 -204C76 -200 92 -170 92 -78', -116, 92, -78, 8)),
+      4,
+      pa('base', wool('C-124 -116 -110 -136 -84 -138C-34 -146 28 -180 72 -150L90 -66', -118, 90, -66, 8)),
     ),
-    pc('ledges', 'crest', 4, ledge(-86, -164, 58), ledge(-37, -188, 54), ledge(18, -212, 66)),
-    pc('horn', 'earN', 5, pa('second', 'M72 -118C50 -168 90 -204 126 -190C98 -180 84 -158 98 -114Z')),
-    pc('head', 'head', 6, ci('base', 90, -96, 38), el('second', 110, -78, 21, 18)),
+    pc('horn', 'earN', 5, pa('second', 'M80 -118C58 -172 100 -206 130 -186C104 -178 90 -156 100 -112Z')),
+    pc(
+      'head',
+      'head',
+      6,
+      ci('base', 98, -96, 36),
+      el('second', 118, -78, 21, 18),
+      ln('M114 -66Q120 -62 127 -66'),
+    ),
   ],
-  eyes: { style: 'round', at: [[92, -104], [110, -106]], size: 20 },
-  head: [90, -96],
-  mouth: [120, -74],
+  eyes: {
+    style: 'sleepy',
+    at: [
+      [100, -102],
+      [118, -104],
+    ],
+    size: 21,
+  },
+  head: [98, -96],
+  mouth: [124, -66],
   center: [-14, -120],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
-  hook: 'three stepped slate terraces along the back',
-  k: 0.9,
-  dx: -4,
+  hook: 'a four-step slate staircase forms the whole back',
+  k: 0.86,
+  dx: -6,
 });
 
 export default {

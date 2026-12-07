@@ -2,7 +2,11 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import { ci, el, form, ln, mk, motion, pa, pc, provenance } from '../../art/plans/kit';
 
 const family = 'sandsift';
-const palette = { base: '#D8B27A', second: '#8C5A3C', accent: '#4E5BA6', extra: '#F3E9C6' };
+const palette = { base: '#E6B96E', second: '#A0603A', accent: '#4C59C9', extra: '#FFF1D2' };
+
+type P = [number, number, number];
+/** The upper half of a body tube: a stripe along the back (drawn as a mark, clipped to the body). */
+const band = (pts: P[]): P[] => pts.map(([x, y, r]) => [x, y - r * 0.55, Math.max(6, r * 0.4)]);
 const mo = motion('slither', 'strike', 0.5, 0.04);
 
 /** A tube along a smooth (Catmull-Rom) centre line through [x, y, radius] points. */
@@ -16,7 +20,8 @@ function tube(pts: [number, number, number][]): string {
     for (let j = 0; j < 6; j++) {
       const t = j / 6;
       const cr = (a: number, b: number, d: number, e: number) =>
-        0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t);
+        0.5 *
+        (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t);
       c.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1]), p1[2] + (p2[2] - p1[2]) * t]);
     }
   }
@@ -37,6 +42,16 @@ function tube(pts: [number, number, number][]): string {
   return `M${left.join('L')}L${right.reverse().join('L')}Z`;
 }
 
+const SAND: P[] = [
+  [-98, -8, 7],
+  [-66, -16, 15],
+  [-30, -22, 21],
+  [8, -23, 23],
+  [40, -28, 23],
+  [58, -60, 22],
+  [44, -94, 21],
+  [50, -112, 20],
+];
 const sandsift = form({
   id: 'sandsift',
   family,
@@ -48,21 +63,50 @@ const sandsift = form({
       'body',
       'body',
       1,
-      pa('base', tube([[-100, -8, 7], [-66, -16, 15], [-28, -22, 21], [10, -23, 23], [44, -28, 23], [62, -60, 22], [48, -96, 21], [54, -120, 20]])),
-      mk(ci('second', -40, -26, 11)),
-      mk(ci('second', 58, -66, 11)),
+      pa('base', tube(SAND)),
+      mk(ci('second', -40, -30, 11)),
+      mk(ci('second', 54, -70, 11)),
     ),
-    pc('head', 'head', 2, el('base', 80, -130, 42, 28, -8), mk(el('extra', 92, -112, 32, 10, -8))),
+    pc(
+      'head',
+      'head',
+      2,
+      el('base', 76, -128, 50, 38, -6),
+      mk(el('extra', 92, -102, 40, 13, -6)),
+      ln('M98 -112Q108 -106 118 -114'),
+    ),
   ],
-  eyes: { style: 'round', at: [[84, -140], [104, -143]], size: 20 },
-  head: [80, -130],
-  mouth: [118, -118],
+  eyes: {
+    style: 'round',
+    at: [
+      [72, -136],
+      [100, -139],
+    ],
+    size: 28,
+  },
+  head: [76, -128],
+  mouth: [116, -112],
   center: [0, -40],
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck over a short sand body',
+  k: 0.98,
+  dx: -3,
 });
 
+const LOOP: P[] = [
+  [-52, -58, 7],
+  [-76, -78, 10],
+  [-106, -58, 13],
+  [-104, -22, 16],
+  [-70, -17, 18],
+  [-26, -21, 21],
+  [16, -22, 22],
+  [50, -30, 22],
+  [72, -72, 21],
+  [54, -112, 20],
+  [60, -142, 19],
+];
 const duneloop = form({
   id: 'duneloop',
   family,
@@ -74,27 +118,52 @@ const duneloop = form({
       'body',
       'body',
       1,
-      pa(
-        'base',
-        tube([[-52, -58, 7], [-76, -76, 10], [-106, -56, 13], [-104, -22, 16], [-70, -17, 18], [-26, -21, 21], [16, -22, 22], [50, -28, 22], [70, -66, 21], [52, -106, 20], [58, -138, 19]]),
-      ),
+      pa('base', tube(LOOP)),
       mk(ci('second', -104, -40, 11)),
-      mk(ci('second', -10, -26, 11)),
-      mk(ci('second', 64, -76, 11)),
+      mk(ci('second', -12, -28, 11)),
+      mk(ci('second', 66, -80, 11)),
     ),
-    pc('head', 'head', 2, el('base', 84, -150, 42, 28, -8), mk(el('extra', 96, -132, 32, 10, -8))),
+    pc(
+      'head',
+      'head',
+      2,
+      el('base', 86, -156, 42, 30, -8),
+      mk(el('extra', 98, -136, 34, 11, -8)),
+      ln('M104 -142Q112 -137 121 -143'),
+    ),
   ],
-  eyes: { style: 'round', at: [[88, -160], [108, -163]], size: 20 },
-  head: [84, -150],
-  mouth: [122, -138],
+  eyes: {
+    style: 'round',
+    at: [
+      [84, -164],
+      [106, -167],
+    ],
+    size: 23,
+  },
+  head: [86, -156],
+  mouth: [120, -142],
   center: [-10, -50],
   motion: mo,
   anatomy: ['noLegs', 'jaws', 'tail'],
   hook: 'a raised S-curve neck and a tail curled into a loop',
-  k: 0.94,
+  k: 0.92,
   dx: -2,
 });
 
+const STAR: P[] = [
+  [-40, -73, 8],
+  [-60, -99, 11],
+  [-100, -91, 15],
+  [-108, -47, 19],
+  [-80, -24, 21],
+  [-36, -26, 23],
+  [8, -29, 24],
+  [40, -49, 24],
+  [50, -99, 23],
+  [28, -143, 22],
+  [36, -187, 20],
+  [62, -207, 19],
+];
 const starwinder = form({
   id: 'starwinder',
   family,
@@ -102,37 +171,42 @@ const starwinder = form({
   cls: 'l',
   palette,
   pieces: [
-    pc(
-      'body',
-      'body',
-      1,
-      pa(
-        'base',
-        tube([[-44, -86, 8], [-70, -108, 11], [-108, -88, 15], [-110, -38, 19], [-80, -21, 21], [-34, -23, 23], [12, -24, 24], [48, -32, 24], [72, -78, 23], [54, -126, 21], [60, -162, 20]]),
-      ),
-      mk(el('accent', -84, -72, 44, 52)),
-    ),
+    pc('body', 'body', 1, pa('base', tube(STAR)), mk(pa('accent', tube(band(STAR))))),
     pc(
       'stars',
       'crest',
       2,
-      ci('extra', -66, -108, 7),
-      ci('extra', -104, -86, 7),
-      ci('extra', -106, -42, 7),
-      ci('extra', -70, -22, 7),
-      ln('M-66 -108L-104 -86L-106 -42L-70 -22'),
+      { ...ci('extra', -100, -64, 8), noOutline: true },
+      { ...ci('extra', -50, -36, 8), noOutline: true },
+      { ...ci('extra', 14, -42, 8), noOutline: true },
+      { ...ci('extra', 36, -112, 8), noOutline: true },
     ),
-    pc('head', 'head', 3, el('base', 84, -176, 44, 30, -8), mk(el('extra', 96, -157, 34, 11, -8))),
+    pc(
+      'head',
+      'head',
+      3,
+      el('base', 88, -212, 44, 30, -8),
+      mk(el('accent', 80, -228, 34, 14, -8)),
+      ln('M108 -196Q116 -191 125 -197'),
+    ),
   ],
-  eyes: { style: 'keen', at: [[88, -186], [108, -189]], size: 20.5 },
-  head: [84, -176],
-  mouth: [124, -162],
+  eyes: {
+    style: 'round',
+    at: [
+      [86, -216],
+      [108, -219],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [88, -212],
+  mouth: [124, -198],
   center: [-10, -60],
   motion: motion('slither', 'strike', 0.4, 0.03),
   anatomy: ['noLegs', 'jaws', 'tail'],
-  hook: 'a tail coil turned night-blue with linked pale stars',
+  hook: 'rears tall; a night-blue stripe with pale stars runs down its back',
   k: 0.9,
-  dx: 0,
+  dx: 2,
 });
 
 export default {
