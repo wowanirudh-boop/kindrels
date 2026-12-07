@@ -1,5 +1,6 @@
 /**
- * The playable slice (track I4): the default entry's title, a new game, a real wild battle
+ * The playable slice (tracks I4, I5): the default entry's title, a new game, chapter 0 on the
+ * campus with no Kindrel, the first-partner offer on arrival in Tidewater, a real wild battle
  * from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -16,9 +17,9 @@ async function open(page: Page, query: string): Promise<string[]> {
   return errors;
 }
 
-async function newGame(page: Page, starter: string): Promise<void> {
+/** Starts a new game from the title (no starter pick there: chapter 0 comes first). */
+async function newGame(page: Page): Promise<void> {
   await page.locator('[data-title="new"]').click();
-  await page.locator(`[data-starter="${starter}"]`).click();
   await page.waitForFunction(
     () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
     null,
@@ -28,6 +29,66 @@ async function newGame(page: Page, starter: string): Promise<void> {
 }
 
 const play = (page: Page) => page.evaluate(() => window.__kindrelsPlay?.state());
+const world = (page: Page) => page.evaluate(() => window.__kindrelsWorld?.state());
+
+/**
+ * Advances dialogue with Enter (a choice takes its first, focused option) until `done` holds
+ * and nothing runs; `onChoice` may answer a choice itself (it returns true when it did).
+ */
+async function talkUntil(
+  page: Page,
+  done: () => Promise<boolean>,
+  onChoice: () => Promise<boolean> = async () => false,
+): Promise<void> {
+  for (let i = 0; i < 200; i++) {
+    if ((await done()) && !(await play(page))?.busy) return;
+    if ((await page.locator('.kr-textbox__choices button').count()) && (await onChoice())) continue;
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(120);
+  }
+  throw new Error('the dialogue did not end');
+}
+
+/** Holds a key until `done` holds (or `steps` presses pass). */
+async function walk(page: Page, key: string, done: () => Promise<boolean>, steps = 80): Promise<void> {
+  for (let i = 0; i < steps && !(await done()); i++) {
+    await page.keyboard.down(key);
+    await page.waitForTimeout(250);
+    await page.keyboard.up(key);
+  }
+  expect(await done()).toBe(true);
+}
+
+/**
+ * New game → chapter 0 (no Kindrel) → the east gate → the Tidewater arrival offers the three
+ * starters → `starter` joins as the only partner. Starts beside the booked east gate.
+ */
+async function chapter0ToPartner(page: Page, starter: string): Promise<void> {
+  await newGame(page);
+  expect((await play(page))?.party).toEqual([]);
+  await talkUntil(page, async () => !!(await play(page))?.chapter0Done);
+  const s = await play(page);
+  expect(s?.party).toEqual([]);
+  expect(s?.story.chaptersSeen).toEqual([0]);
+  // Through the east gate into Stiltmoor.
+  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
+  // The arrival: Wren Alder, then the offer in the dialogue box.
+  let offered = false;
+  await talkUntil(
+    page,
+    async () => ((await play(page))?.party.length ?? 0) > 0,
+    async () => {
+      const option = page.locator('.kr-textbox__choices button', { hasText: new RegExp(`^${starter}`, 'i') });
+      if (!(await option.count())) return false;
+      offered = true;
+      await option.click();
+      return true;
+    },
+  );
+  expect(offered).toBe(true);
+  // The rest of the arrival scene.
+  await talkUntil(page, async () => true);
+}
 
 /** Walks back and forth across the flats' saltgrass until a battle starts. */
 async function walkToBattle(page: Page): Promise<void> {
@@ -74,16 +135,40 @@ async function battle(page: Page): Promise<void> {
   await expect.poll(async () => (await play(page))?.busy, SLOW).toBe(false);
 }
 
-test('new game → a real wild battle in the flats → a catch', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'a long walk; the phone layouts are checked by the save spec');
-  test.setTimeout(180_000);
-  // Seed 1: with the real pilot family data (track D0) the seed-3 starter loses its first
-  // flats battle and wakes in campus, where no wild battle can start.
-  const errors = await open(page, '&seed=1&start=glasswater-flats,29,16&items=field-orb:30');
-  await newGame(page, 'brimbub');
+test('new game → chapter 0 → Tidewater → the first partner', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, '&seed=1&start=campus,33,11&book=1');
+  await chapter0ToPartner(page, 'dropod');
+  const s = await play(page);
+  expect(s?.party.map((k) => k.formId)).toEqual(['dropod']);
+  expect(s?.party[0]?.level).toBe(5);
+  await info.attach(`partner-${info.project.name}.png`, {
+    body: await page.screenshot(),
+    contentType: 'image/png',
+  });
+  expect(errors).toEqual([]);
+});
+
+test('new game → chapter 0 → partner → a real wild battle in the flats → a catch', async ({ page }, info) => {
+  test.skip(
+    info.project.name !== 'desktop',
+    'a long walk; the phone layouts are checked above and by the save spec',
+  );
+  test.setTimeout(240_000);
+  const errors = await open(page, '&seed=1&start=campus,33,11&book=1&items=field-orb:30');
+  await chapter0ToPartner(page, 'brimbub');
   expect((await play(page))?.party).toHaveLength(1);
+  // East along the boardwalk into Glasswater Flats, then up into the saltgrass.
+  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'glasswater-flats');
+  await walk(page, 'ArrowRight', async () => Number((await world(page))?.x ?? 0) >= 33, 60);
+  await walk(
+    page,
+    'ArrowUp',
+    async () => Number((await world(page))?.y ?? 99) <= 19 || !!(await play(page))?.inBattle,
+    10,
+  );
   for (let n = 0; n < 8 && (await play(page))?.party.length === 1; n++) {
-    await walkToBattle(page);
+    if (!(await play(page))?.inBattle) await walkToBattle(page);
     await page.locator('.kb-commands').waitFor(SLOW);
     if (n === 0)
       await info.attach('wild-battle.png', { body: await page.screenshot(), contentType: 'image/png' });
@@ -97,9 +182,9 @@ test('new game → a real wild battle in the flats → a catch', async ({ page }
 });
 
 test('save, reload and continue keep the same state', async ({ page }, info) => {
-  const errors = await open(page, '&seed=5&start=campus,16,16');
+  const errors = await open(page, '&seed=5&start=campus,16,16&partner=puffwick');
   await expect(page.locator('[data-title="continue"]')).toBeHidden();
-  await newGame(page, 'puffwick');
+  await newGame(page);
   // Walk a few steps so the position differs from the start, then save from the menu.
   await page.keyboard.down('ArrowDown');
   await page.waitForTimeout(300);
