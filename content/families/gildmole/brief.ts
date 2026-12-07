@@ -24,7 +24,11 @@ export const brief: FamilyBrief = {
     normal: 'plain round furred mass, soft wedges',
   },
   hook: 'stout forelimbs with huge curved digging claws, under a pink leathery nose shield',
-  anchors: ['round gold-furred body with fur tufts', 'pink leathery nose shield', 'small squinting eyes in the fur'],
+  anchors: [
+    'round gold-furred body with fur tufts',
+    'pink leathery nose shield',
+    'small squinting eyes in the fur',
+  ],
   eyes: 'sleepy (squinting slits under the fur), two, small and set just above the nose shield',
   stages: [
     {
@@ -54,8 +58,7 @@ export const brief: FamilyBrief = {
     'Roster: round fur forms (Echolet); keep the claws and nose shield as the read, no ears.',
     'Archetypes avoided: a brown mole that pokes its head out of a hole; a pink-nosed sand mole with three heads; a clawed ground mole with a drill nose.',
   ],
-  nameNotes:
-    'Slot sw-x2-03. Gild (gold fur) + mole; gild + burrow. Shared morpheme: "gild".',
+  nameNotes: 'Slot sw-x2-03. Gild (gold fur) + mole; gild + burrow. Shared morpheme: "gild".',
   alternates: ['Gildpaw', 'Goldig'],
   lore: 'Prospectors follow a Gildburrow’s ripples in the dunes, because it always digs towards buried star-glass.',
 };
