@@ -5,7 +5,9 @@
  *
  * Parameters: `format=singles|doubles`, `kind=trainer|wild`, `seed=<n>`,
  * `motion=full|reduced|minimal`, `speed=<n>` (0 skips waits), `hints=always|learned|off`,
- * `confirm=1` (confirm before commit in singles), `stamina=<n>` (the player's lead starts with n stamina). With `?test=1`, `window.__battle` exposes
+ * `confirm=1` (confirm before commit in singles), `stamina=<n>` (the player's lead starts with n stamina),
+ * `trainers=<id>[,<id>]` (the opposing trainers; two in doubles), `ally=<id>` (a partner in
+ * doubles), `name=<text>` (the foe trainer's display name). With `?test=1`, `window.__battle` exposes
  * state and geometry to the browser checks.
  */
 import type Phaser from 'phaser';
@@ -23,6 +25,7 @@ import {
   nameOfForm,
 } from './fixtures';
 import { MAX_BADGES } from './hud';
+import type { PortraitState } from './portraitArt';
 import type { Motion } from './scene';
 import { BattleView } from './view';
 
@@ -56,6 +59,8 @@ export interface BattleTestApi {
   geometry(): unknown;
   /** Puts these forms in the stage boxes (idle off) and resolves the geometry once drawn. */
   stage(foe: string[], player: string[]): Promise<unknown>;
+  /** The intro's trainer busts: who, rank, whether shown and where (CSS px). */
+  portraits(): PortraitState[];
   /** Gives the first foe plate `n` badges; returns what the plate shows. */
   badges(n: number): { shown: number; more: string | null; inside: boolean };
 }
@@ -76,13 +81,23 @@ export async function startBattleFixture(game: Phaser.Game, params: URLSearchPar
   const hints = pick<HintSetting>(params.get('hints'), ['always', 'learned', 'off'], 'learned');
   const confirmCommit = params.get('confirm') === '1';
   const leadStamina = params.has('stamina') ? Math.max(0, Number(params.get('stamina')) || 0) : undefined;
+  const trainerIds = (params.get('trainers') ?? '').split(',').filter(Boolean);
+  const allyId = params.get('ally') ?? undefined;
+  const trainerName = params.get('name') ?? FIXTURE_TRAINER_NAME;
   let current: BattleView | null = null;
 
   if (testApiEnabled(location.search)) installApi(() => current);
 
   for (;;) {
     const { setup } = fixtureBattle(
-      { format, kind, seed, ...(leadStamina !== undefined ? { leadStamina } : {}) },
+      {
+        format,
+        kind,
+        seed,
+        ...(leadStamina !== undefined ? { leadStamina } : {}),
+        ...(trainerIds.length > 0 ? { trainerIds } : {}),
+        ...(allyId ? { allyId } : {}),
+      },
       DATA,
     );
     const view = new BattleView(game, {
@@ -92,7 +107,7 @@ export async function startBattleFixture(game: Phaser.Game, params: URLSearchPar
       foe: () => greedyAgent('npc', DATA),
       items: FIXTURE_ITEM_MAP,
       nameOfForm: (id: FormId) => nameOfForm(id),
-      trainerName: FIXTURE_TRAINER_NAME,
+      trainerName,
       motion,
       speed,
       hints,
@@ -116,6 +131,7 @@ function installApi(get: () => BattleView | null): void {
     eventsPlayed: () => get()?.events.length ?? 0,
     logLines: () => get()?.hud.logLines() ?? [],
     effects: () => get()?.scene?.effects ?? 0,
+    portraits: () => get()?.portraits?.state() ?? [],
     geometry: () => {
       const v = get();
       if (!v?.scene) return null;

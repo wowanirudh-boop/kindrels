@@ -17,6 +17,10 @@
  * region's hub spawn (`../campaign/testStart`). `&spot=grass` or `&spot=trainer` starts on an
  * encounter-grass tile or facing a placed trainer instead; `window.__kindrelsTestStart` tells
  * the browser checks which spots the region has.
+ *
+ * Before a new game starts, the player picks a look (./lookPicker; kept in the world slice).
+ * Test builds take `&look=<n>` (that preset, no picker) and skip the picker with the default
+ * preset when any test start parameter (`TEST_START_PARAMS`) is present.
  */
 import type Phaser from 'phaser';
 import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
@@ -34,8 +38,22 @@ import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from
 import { startPlay } from '../slice/play';
 import { CHAPTER_0_DONE } from '../slice/story';
 import { button, confirmDialog, createKit, h, toast } from '../ui/kit';
+import { playerLook } from '../world/render/actors/resolve';
+import { pickPlayerLook } from './lookPicker';
 
 export const BOOT_SCENE_KEY = 'boot';
+
+/** Test-build parameters that set up a new game's start; with any of them, no look picker. */
+export const TEST_START_PARAMS = [
+  'start',
+  'book',
+  'items',
+  'partner',
+  'region',
+  'storyRegion',
+  'chapter',
+  'endgame',
+] as const;
 
 function openStorage(): { storage: SaveStorage; persistent: boolean } {
   try {
@@ -82,6 +100,8 @@ export function mountTitle(
       });
       if (!ok) return;
     }
+    const look = await chooseLook();
+    if (look === null) return;
     const seed = (num('seed') ?? Date.now()) >>> 0;
     const region = test ? params.get('region') : null;
     const g = region
@@ -116,8 +136,21 @@ export function mountTitle(
       f[CHAPTER_0_DONE] = true;
       g.chooseStarter(partner);
     }
+    g.setPlayerLook(look);
     await g.saveTo();
     play(g);
+  };
+
+  /**
+   * The look for a new game: the player picks it, or null when they back out. Test builds take
+   * `&look=<n>` (that preset, no picker), and skip the picker with the default whenever a test
+   * start parameter is present, so the browser checks that start elsewhere are not stopped.
+   */
+  const chooseLook = async (): Promise<string | null> => {
+    const fixed = num('look');
+    const skip = test && TEST_START_PARAMS.some((k) => params.has(k));
+    const index = fixed !== null ? fixed : skip ? 0 : await pickPlayerLook(kit);
+    return index === null ? null : playerLook(index).id;
   };
 
   /** `&region=<id>&k=<n>[&spot=…]`: a new game inside a region (test builds only). */

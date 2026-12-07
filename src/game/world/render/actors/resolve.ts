@@ -16,6 +16,7 @@ import {
   HEALER_LOOK,
   PLAYER_LOOKS,
   REGION_FOLK,
+  REGION_MASTER_MARKS,
   SHOPKEEPER_LOOK,
   TITLE_ARCHETYPES,
 } from '../../../../../content/art/characters/looks';
@@ -83,6 +84,14 @@ export function isPerson(npcId: string): boolean {
 
 export function playerLook(index = 0): CharacterLook {
   return PLAYER_LOOKS[index] ?? (PLAYER_LOOKS[0] as CharacterLook);
+}
+
+/** The index of a player preset by id (the save keeps the id); 0, the default, when unknown. */
+export function playerLookIndex(id: string | undefined): number {
+  return Math.max(
+    0,
+    PLAYER_LOOKS.findIndex((l) => l.id === id),
+  );
 }
 
 const pick = <T>(list: readonly T[], h: number, salt: number): T =>
@@ -176,8 +185,13 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
       const theme = tr.hallType && tr.hallType !== 'normal' ? undefined : hallThemeLook(tr.hallTheme ?? '');
       const t = theme ?? HALL_TYPE_LOOKS[tr.hallType ?? 'normal'] ?? HALL_TYPE_LOOKS.normal;
       if (t) {
-        // The region's first cloth colour trims the master's outfit: same type, different region.
-        const regional: LookTemplate = { ...t, palette: { ...t.palette, trim: cloth[0] ?? t.palette.trim } };
+        // The region marks its masters: its headwear and prop, and its first cloth colour as trim.
+        const mark = REGION_MASTER_MARKS[region];
+        const regional: LookTemplate = {
+          ...t,
+          ...(mark ?? {}),
+          palette: { ...t.palette, trim: cloth[0] ?? t.palette.trim },
+        };
         return { ...realise(npcId, regional, { hair: true }), rank: 'master' };
       }
     }

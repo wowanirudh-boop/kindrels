@@ -7,9 +7,13 @@ import type { CharacterLook } from '../../../../../content/art/characters/types'
 import type { Facing } from './paint';
 import { BAKE_SCALE, ensureSheet, FOOT_ORIGIN_Y, frameName, type Motion, POSES } from './sheet';
 
-/** Motion sheets: the player's, and an NPC's (standing only until NPCs walk). */
+/**
+ * Motion sheets: the player's, and an NPC's: standing only, widened with the walk cycle
+ * (`addMotions`) the first time a script walks it.
+ */
 export const PLAYER_MOTIONS: readonly Motion[] = ['idle', 'walk', 'run'];
 export const NPC_MOTIONS: readonly Motion[] = ['idle'];
+export const NPC_WALK_MOTIONS: readonly Motion[] = ['idle', 'walk'];
 
 export class ActorSprite {
   readonly image: Phaser.GameObjects.Image;
@@ -24,7 +28,7 @@ export class ActorSprite {
   constructor(
     private readonly scene: Phaser.Scene,
     look: CharacterLook | null,
-    private readonly motions: readonly Motion[] = NPC_MOTIONS,
+    private motions: readonly Motion[] = NPC_MOTIONS,
   ) {
     this.image = scene.add
       .image(0, 0, '__DEFAULT')
@@ -47,6 +51,18 @@ export class ActorSprite {
       this.image.setTexture(key, frameName(this.facing, this.motion, this.index));
       if (first) this.image.setVisible(this.wantVisible);
     }
+    return this;
+  }
+
+  /**
+   * Widens the sheet to `motions` (an NPC that starts walking): rebakes `look` with them, or
+   * leaves the bake to a later `setLook` when `look` is null. A no-op when it has them all.
+   */
+  addMotions(motions: readonly Motion[], look: CharacterLook | null): this {
+    if (motions.every((m) => this.motions.includes(m))) return this;
+    const all: readonly Motion[] = ['idle', 'walk', 'run'];
+    this.motions = all.filter((m) => this.motions.includes(m) || motions.includes(m));
+    if (look) this.setLook(look);
     return this;
   }
 

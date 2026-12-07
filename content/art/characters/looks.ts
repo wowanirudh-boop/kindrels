@@ -11,25 +11,34 @@ import type { CharacterLook, LookTemplate } from './types';
 
 // ---- the player ------------------------------------------------------------------------------
 
-/** Selectable player presets; the first is the default (no new-game choice exists yet). */
+/**
+ * The player presets, chosen at new game (src/game/boot/lookPicker.ts); the save keeps the id
+ * (world slice v3), and the first is the default for saves from before the choice. Four youths
+ * with different skin tones, hair, headwear and outfit cuts, kept clear of the five rivals in
+ * `cast.ts`. Decided (planning/decisions/C1.md §14): no preset pairs a cap with a jacket, so
+ * none recalls a famous protagonist's signature outfit.
+ */
 export const PLAYER_LOOKS: readonly CharacterLook[] = [
+  // Field explorer: tousled hair, goggles up on the forehead, an ochre field vest over a leaf-green
+  // shirt, khaki shorts.
   {
     id: 'player-a',
     body: 'youth',
     hair: 'tousled',
-    outfit: 'track-top',
-    headwear: 'cap',
-    accessory: 'backpack',
+    outfit: 'explorer-vest',
+    headwear: 'goggles',
+    accessory: 'satchel',
     palette: {
       skin: 0xeec3a0,
       hair: 0x3b2a20,
-      main: 0x2a9d8f,
-      second: 0x3a4a5e,
-      accent: 0xe76f2f,
+      main: 0x3f8f5f,
+      second: 0x6b5a44,
+      accent: 0xd99a3a,
       trim: 0xf2efe6,
-      shoes: 0x33343c,
+      shoes: 0x4a3426,
     },
   },
+  // Coastal walker: high ponytail, bare head, an orange zip top, navy trousers.
   {
     id: 'player-b',
     body: 'youth',
@@ -47,12 +56,13 @@ export const PLAYER_LOOKS: readonly CharacterLook[] = [
       shoes: 0x2b2b33,
     },
   },
+  // Hill rambler: auburn bob, a plum hooded parka with a yellow zip, boots and a backpack.
   {
     id: 'player-c',
     body: 'youth',
     hair: 'bob',
-    outfit: 'track-top',
-    headwear: 'beanie',
+    outfit: 'parka',
+    headwear: 'none',
     accessory: 'backpack',
     palette: {
       skin: 0xdca37c,
@@ -62,6 +72,24 @@ export const PLAYER_LOOKS: readonly CharacterLook[] = [
       accent: 0xf0c04a,
       trim: 0xf2efe6,
       shoes: 0x2f2f36,
+    },
+  },
+  // Workshop tinkerer: a topknot, denim overalls with a coral bib, a tool belt.
+  {
+    id: 'player-d',
+    body: 'youth',
+    hair: 'topknot',
+    outfit: 'overalls',
+    headwear: 'none',
+    accessory: 'tool-belt',
+    palette: {
+      skin: 0x6b4630,
+      hair: 0x17110e,
+      main: 0x3f6fa8,
+      second: 0x2e3a4a,
+      accent: 0xd8604c,
+      trim: 0xd8c9a8,
+      shoes: 0x3a2a22,
     },
   },
 ];
@@ -1047,3 +1075,27 @@ export const HALL_THEME_LOOKS: readonly { words: readonly string[]; look: LookTe
     },
   },
 ];
+
+/**
+ * Each region's mark on its hall masters: a headwear and a carried prop that replace the type
+ * template's, so two masters of the same type in different regions differ in silhouette, not
+ * only in trim. Type still sets the outfit and colours; the rank cape is shared by all.
+ */
+export const REGION_MASTER_MARKS: Readonly<Record<string, Pick<LookTemplate, 'headwear' | 'accessory'>>> = {
+  // Delta fishers: a wide straw hat and a net over the shoulder.
+  tidewater: { headwear: 'straw-hat', accessory: 'net' },
+  // Rope-bridge mountain folk: a headband and a rope coil.
+  terrace: { headwear: 'headband', accessory: 'rope-coil' },
+  // Observatory scholars: a head wrap and a book of star charts.
+  starwell: { headwear: 'headwrap', accessory: 'book' },
+  // Sailors and keepers: a sou'wester and a lantern.
+  fjord: { headwear: 'sou-wester', accessory: 'lantern' },
+  // Ruin explorers: a pith hat and a satchel.
+  canopy: { headwear: 'pith-hat', accessory: 'satchel' },
+  // Lab staff: goggles and a tool belt.
+  'sky-shelf': { headwear: 'goggles', accessory: 'tool-belt' },
+  // Officers of the city: a peaked cap and a badge.
+  'iron-capital': { headwear: 'peaked-cap', accessory: 'badge' },
+  // Elders: a circlet and a staff.
+  'first-wilds': { headwear: 'circlet', accessory: 'staff' },
+};

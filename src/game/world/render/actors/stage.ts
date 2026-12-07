@@ -11,11 +11,14 @@ import type Phaser from 'phaser';
 import type { CharacterLook } from '../../../../../content/art/characters/types';
 import type { AreaId } from '../../../../contracts/ids';
 import type { CompiledArea, Direction } from '../../../../engine/world/format';
+import type { NpcPose } from '../../sim/npcWalk';
 import { actorDepth } from '../areaView';
 import { hashStr } from '../paint/util';
 import { TILE_PX } from '../tileset';
-import { ActorSprite } from './ActorSprite';
+import { ActorSprite, NPC_WALK_MOTIONS } from './ActorSprite';
+import { ensurePropTexture, propKindOf } from './props';
 import { isPerson, lookFor, type TrainerInfo } from './resolve';
+import { BAKE_SCALE, FOOT_ORIGIN_Y } from './sheet';
 
 /** Main-thread time per frame spent baking the sheets of areas not yet entered (ms). */
 const BAKE_BUDGET_MS = 3;
@@ -56,10 +59,27 @@ interface Npc {
   phase: number;
   /** The look still to bake (deferred areas). */
   pending: CharacterLook | null;
+  /** The look last resolved (rebaked with the walk cycle when it first walks). */
+  look: CharacterLook;
+  /** Its drawn position in tiles (mid-step while walking). */
+  px: number;
+  py: number;
+  /** Mid-step, and the distance walked in tiles (the walk cycle). */
+  walking: boolean;
+  dist: number;
+}
+
+/** A prop standing where an interaction point is authored as an NPC (track C1b). */
+interface Prop {
+  image: Phaser.GameObjects.Image;
+  x: number;
+  y: number;
+  z: number;
 }
 
 class AreaActors {
   readonly npcs = new Map<string, Npc>();
+  private readonly props: Prop[] = [];
   /** NaN until first placed. */
   private ox = Number.NaN;
   private oy = Number.NaN;
@@ -69,7 +89,18 @@ class AreaActors {
     readonly area: CompiledArea,
   ) {
     for (const o of area.objects) {
-      if (o.kind !== 'npc' || !isPerson(o.id)) continue;
+      if (o.kind !== 'npc') continue;
+      if (!isPerson(o.id)) {
+        const kind = propKindOf(o.id);
+        if (kind) {
+          const image = scene.add
+            .image(0, 0, ensurePropTexture(scene, kind))
+            .setOrigin(0.5, FOOT_ORIGIN_Y)
+            .setScale(1 / BAKE_SCALE);
+          this.props.push({ image, x: o.x, y: o.y, z: area.elevation[o.y * area.width + o.x] ?? 0 });
+        }
+        continue;
+      }
       const look = npcLook(o.id, area.meta.regionId);
       if (!look) continue;
       const facing = o.facing ?? 'down';
@@ -85,6 +116,11 @@ class AreaActors {
         facing,
         phase: hashStr(o.id) % BREATH_MS,
         pending: look,
+        look,
+        px: o.x,
+        py: o.y,
+        walking: false,
+        dist: 0,
       });
     }
   }
@@ -92,11 +128,33 @@ class AreaActors {
   setOrigin(ox: number, oy: number): void {
     this.ox = ox;
     this.oy = oy;
-    for (const n of this.npcs.values()) {
-      const px = (n.x + ox) * TILE_PX + TILE_PX / 2;
-      const footY = (n.y + oy) * TILE_PX + TILE_PX;
-      n.sprite.place(px, footY - 3, actorDepth(footY, n.z));
+    for (const n of this.npcs.values()) this.placeNpc(n);
+    for (const p of this.props) {
+      const footY = (p.y + oy) * TILE_PX + TILE_PX;
+      p.image.setPosition((p.x + ox) * TILE_PX + TILE_PX / 2, footY - 3).setDepth(actorDepth(footY, p.z));
     }
+  }
+
+  private placeNpc(n: Npc): void {
+    const px = (n.px + this.ox) * TILE_PX + TILE_PX / 2;
+    const footY = (n.py + this.oy) * TILE_PX + TILE_PX;
+    n.sprite.place(px, footY - 3, actorDepth(footY, n.z));
+  }
+
+  /** Moves and turns an NPC a script walks (see `NpcWalks`); its sheet gains the walk cycle. */
+  pose(id: string, p: NpcPose): void {
+    const n = this.npcs.get(id);
+    if (!n) return;
+    if (p.walking && !n.walking) n.sprite.addMotions(NPC_WALK_MOTIONS, n.pending ? null : n.look);
+    n.x = p.x;
+    n.y = p.y;
+    n.z = p.z;
+    n.px = p.px;
+    n.py = p.py;
+    n.facing = p.facing;
+    n.walking = p.walking;
+    n.dist = p.dist;
+    if (!Number.isNaN(this.ox)) this.placeNpc(n);
   }
 
   get origin() {
@@ -120,18 +178,23 @@ class AreaActors {
       const look = npcLook(n.id, this.area.meta.regionId);
       if (!look) continue;
       n.pending = look;
+      n.look = look;
     }
   }
 
   update(timeMs: number, turned: ReadonlyMap<string, Direction>): void {
     for (const n of this.npcs.values()) {
       const f = turned.get(n.id) ?? n.facing;
-      n.sprite.show(f, 'idle', Math.floor((timeMs + n.phase) / BREATH_MS) % 2);
+      // Two walk frames per tile, as the player's.
+      if (n.walking) n.sprite.show(f, 'walk', Math.floor(n.dist * 2 + 0.5));
+      else n.sprite.show(f, 'idle', Math.floor((timeMs + n.phase) / BREATH_MS) % 2);
     }
   }
 
   destroy(): void {
     for (const n of this.npcs.values()) n.sprite.destroy();
+    for (const p of this.props) p.image.destroy();
+    this.props.length = 0;
     this.npcs.clear();
   }
 }
@@ -141,6 +204,14 @@ const OPPOSITE: Record<Direction, Direction> = { up: 'down', down: 'up', left: '
 /** All NPC actors on screen. The scene calls `sync` after its views change and `update` each frame. */
 export class ActorStage {
   private readonly areas = new Map<AreaId, AreaActors>();
+  /**
+   * Test builds only (`&actors=0`): draw no NPCs or props, for measuring their frame cost against
+   * the same scene without them.
+   */
+  private readonly off =
+    __TEST_HOOKS__ &&
+    typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('actors') === '0';
   /** NPCs turned to face the player: id → facing, and when the turn may end. */
   private readonly turned = new Map<string, Direction>();
   private turnUntil = 0;
@@ -154,6 +225,7 @@ export class ActorStage {
 
   /** Matches the scene's area views: same areas at the same origins. */
   sync(views: ReadonlyMap<AreaId, { area: CompiledArea; origin: { x: number; y: number } }>): void {
+    if (this.off) return;
     for (const [id, a] of this.areas)
       if (views.get(id)?.area !== a.area) {
         a.destroy();
@@ -203,6 +275,11 @@ export class ActorStage {
 
   get turning(): boolean {
     return this.turned.size > 0;
+  }
+
+  /** Poses an NPC a script walks or turns (`NpcWalks`); ignored when its area is not on screen. */
+  poseNpc(areaId: AreaId, id: string, pose: NpcPose): void {
+    this.areas.get(areaId)?.pose(id, pose);
   }
 
   /** The facing an NPC is shown with (for tests). */
