@@ -3,8 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('brimbub'),
-  version: 1,
-  concept: 'A living bubble of hot sulphur spring water: three bubbles at first, a boiling dome when grown.',
+  version: 2,
+  concept:
+    'A living bubble of hot sulphur spring water: three bubbles at first, a boiling body crowned with fire when grown.',
   inspiration: ['bubbling sulphur hot springs with yellow crusts', 'a pot boiling over on a stove'],
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['crater pools', 'underground springs (if the underground layer is approved)'],
@@ -18,7 +19,7 @@ export const brief: FamilyBrief = {
     fire: 'teardrop flame tips on the crown',
     poison: 'round bubbles, violet fume bubbles and violet irises',
   },
-  hook: 'a cluster of three bubbles that becomes a boiling dome',
+  hook: 'a cluster of three bubbles that becomes a boiling body with a crown of fire',
   anchors: [
     'sulphur-yellow body with a pale belly',
     'orange-red flame tips',
@@ -45,8 +46,9 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire', 'poison'],
-      change: 'grows into a wide flat-bottomed dome; the three bubbles rise to its crown between two flames',
-      anatomy: ['noLegs'],
+      change:
+        'grows into a tall egg-shaped body with the face high up, stubby arms and an open violet mouth; one three-tongued flame crowns the head',
+      anatomy: ['noLegs', 'hands'],
     },
   ],
   lookAlikeWatch: [

@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('kiteray'),
-  version: 1,
+  version: 2,
   concept:
     'A sky manta-dragon: a kite-shaped hatchling, a winged drake, and a giant glider that rides the island updrafts.',
   inspiration: [
@@ -16,16 +16,20 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'Kiteray and Vaultmanta hover; Raydrake breathes; all swoop to attack',
   typeLogic:
-    'Dragon: horned, winged, saturated violet with orange horns. Air: it flies on updrafts like a kite.',
-  palette: { base: '#6A4FA8', second: '#F2E4C8', accent: '#F28A2E' },
+    'Dragon: horned and winged, in deep teal with an ivory horn and coral fins. Air: it flies on updrafts like a kite, and the wings stay a diamond outline.',
+  palette: { base: '#23767A', second: '#F2EAD6', accent: '#F2735C' },
   typeCueSlot: 'base',
   shapeCues: {
-    dragon: 'swept horns and triangular diamond plates in deep violet',
+    dragon: 'a curved snout horn and diamond wing plates',
     air: 'a diamond wing outline and a kite tail',
   },
-  hook: 'a diamond wing outline with swept horns',
-  anchors: ['deep violet body with a cream underside', 'orange swept horns', 'a diamond tail tip'],
-  eyes: 'keen with orange irises (bold, confident); a small mouth line',
+  hook: 'a diamond wing outline with an ivory snout horn',
+  anchors: [
+    'deep teal body with an ivory underside',
+    'one ivory horn curving up from the snout',
+    'a whip tail with a coral fin',
+  ],
+  eyes: 'oval with coral irises; a wide manta mouth line',
   stages: [
     {
       formId: formId('kiteray'),
@@ -34,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a diamond kite body with a big head, stub feet and a kite tail',
+      change: 'base: a rounded diamond body with a big head, a small snout horn, stub feet and a whip tail',
       anatomy: ['wings', 'tail', 'jaws', 'horns', 'floating'],
     },
     {
@@ -45,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dragon', 'air'],
-      change: 'lands on four legs with a long neck; the diamond splits into two raised wings',
+      change:
+        'stands on two strong hind legs and reaches forward with a low neck; the diamond becomes two wings held level and swept back; the horn grows',
       anatomy: ['wings', 'tail', 'jaws', 'horns', 'legs', 'claws'],
     },
     {
@@ -62,7 +67,8 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a manta with a remora. There is no second fish and no blue; the palette is violet, cream and orange.',
+    'Danger list: a manta with a remora. There is no second fish and no blue; the palette is deep teal, ivory and coral.',
+    'Avoid a purple dragon with swept-back orange horns standing on four legs: teal body, one forward snout horn, a two-legged reaching stance.',
     'Archetypes avoided: a blue sea dragon with fins; an orange flying lizard with a flame tail; a bat-winged drake.',
   ],
   nameNotes: 'Kite + ray; ray + drake; vault (leap and arch) + manta. Shared "ray/manta" sound.',
