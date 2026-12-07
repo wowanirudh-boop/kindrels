@@ -22,16 +22,35 @@ function spade(hip: XY, wrist: XY, ang: number, len: number, w: number, thick: n
   for (let i = 0; i < 4; i++) {
     const v = w * (-0.375 + 0.25 * i);
     const t = w * 0.13;
-    teeth.push(sub(po('accent', ...at(len - 4, v - t), ...at(len + w * 0.36, v * 1.12), ...at(len - 4, v + t)), 0.45));
+    teeth.push(
+      sub(po('accent', ...at(len - 4, v - t), ...at(len + w * 0.36, v * 1.12), ...at(len - 4, v + t)), 0.45),
+    );
   }
   return [
     ca('base', ...(hip as XY), ...(wrist as XY), thick, R(thick * 0.85)),
     ...teeth,
     sub(
-      po('accent', ...at(0, -w * 0.26), ...at(len * 0.72, -w * 0.52), ...at(len, -w * 0.46), ...at(len, w * 0.46), ...at(len * 0.72, w * 0.52), ...at(0, w * 0.26)),
+      po(
+        'accent',
+        ...at(0, -w * 0.26),
+        ...at(len * 0.72, -w * 0.52),
+        ...at(len, -w * 0.46),
+        ...at(len, w * 0.46),
+        ...at(len * 0.72, w * 0.52),
+        ...at(0, w * 0.26),
+      ),
       0.55,
     ),
-    sub(po('second', ...at(len * 0.72, -w * 0.5), ...at(len, -w * 0.44), ...at(len, w * 0.44), ...at(len * 0.72, w * 0.5)), 0.45),
+    sub(
+      po(
+        'second',
+        ...at(len * 0.72, -w * 0.5),
+        ...at(len, -w * 0.44),
+        ...at(len, w * 0.44),
+        ...at(len * 0.72, w * 0.5),
+      ),
+      0.45,
+    ),
     lw(`M${at(len * 0.12, 0).join(' ')}L${at(len * 0.6, 0).join(' ')}`, 0.55),
   ];
 }
@@ -61,9 +80,27 @@ const head = (x: number, y: number, r: number, tilt: number): Prim[] => {
   const fx = Math.cos(t);
   const fy = Math.sin(t);
   return [
-    ca('accent', R(x + r * 0.4), R(y - r * 0.7), R(x + r * 0.9 + r * 0.3 * fx), R(y - r * 1.4 + r * 0.3 * fy), 7, 7),
+    ca(
+      'accent',
+      R(x + r * 0.4),
+      R(y - r * 0.7),
+      R(x + r * 0.9 + r * 0.3 * fx),
+      R(y - r * 1.4 + r * 0.3 * fy),
+      7,
+      7,
+    ),
     el('base', x, y, R(r * 1.05), r, tilt),
-    sub(el('second', R(x + r * 0.78 * fx + r * 0.1), R(y + r * 0.5 + r * 0.6 * fy), R(r * 0.42), R(r * 0.3), tilt + 20), 0.5),
+    sub(
+      el(
+        'second',
+        R(x + r * 0.78 * fx + r * 0.1),
+        R(y + r * 0.5 + r * 0.6 * fy),
+        R(r * 0.42),
+        R(r * 0.3),
+        tilt + 20,
+      ),
+      0.5,
+    ),
   ];
 };
 
@@ -82,8 +119,24 @@ const drumspade = form({
       'legFF',
       2,
       {},
-      ...jointLeg('base', [[-14, -40], [-24, -24], [-14, -6]], 6),
-      ...jointLeg('base', [[-50, -40], [-76, -36], [-72, -6]], 6.5),
+      ...jointLeg(
+        'base',
+        [
+          [-14, -40],
+          [-24, -24],
+          [-14, -6],
+        ],
+        6,
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-50, -40],
+          [-76, -36],
+          [-72, -6],
+        ],
+        6.5,
+      ),
     ),
     px(
       'seedlings',
@@ -108,8 +161,26 @@ const drumspade = form({
       'legFN',
       6,
       {},
-      ...jointLeg('base', [[-4, -36], [-12, -20], [0, -6]], 7, { knees: true }),
-      ...jointLeg('base', [[-36, -36], [-64, -26], [-56, -6]], 7.5, { knees: true }),
+      ...jointLeg(
+        'base',
+        [
+          [-4, -36],
+          [-12, -20],
+          [0, -6],
+        ],
+        7,
+        { knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-36, -36],
+          [-64, -26],
+          [-56, -6],
+        ],
+        7.5,
+        { knees: true },
+      ),
     ),
     px('head', 'head', 7, {}, ...head(58, -68, 30, 14)),
     px(
@@ -162,8 +233,24 @@ const drumsward = form({
       'legFF',
       3,
       {},
-      ...jointLeg('base', [[-2, -74], [-8, -40], [8, -6]], 8),
-      ...jointLeg('base', [[-60, -46], [-96, -48], [-92, -6]], 8.5),
+      ...jointLeg(
+        'base',
+        [
+          [-2, -74],
+          [-8, -40],
+          [8, -6],
+        ],
+        8,
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-60, -46],
+          [-96, -48],
+          [-92, -6],
+        ],
+        8.5,
+      ),
     ),
     px(
       'cerci',
@@ -205,8 +292,26 @@ const drumsward = form({
       'legFN',
       9,
       {},
-      ...jointLeg('base', [[10, -78], [6, -42], [24, -6]], 8.5, { knees: true }),
-      ...jointLeg('base', [[-46, -44], [-86, -40], [-72, -6]], 9, { knees: true }),
+      ...jointLeg(
+        'base',
+        [
+          [10, -78],
+          [6, -42],
+          [24, -6],
+        ],
+        8.5,
+        { knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-46, -44],
+          [-86, -40],
+          [-72, -6],
+        ],
+        9,
+        { knees: true },
+      ),
     ),
     px('head', 'head', 10, {}, ...head(70, -154, 36, -10)),
     px(

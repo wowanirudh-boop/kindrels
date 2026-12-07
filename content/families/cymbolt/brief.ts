@@ -26,7 +26,8 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     dragon: 'short swept-back horns and wings on a scaled four-legged reptile',
-    electric: 'a round brass frill disc with hammered rings and spines, and forked zigzag lightning in the rib-wing webs',
+    electric:
+      'a round brass frill disc with hammered rings and spines, and forked zigzag lightning in the rib-wing webs',
   },
   hook: 'a round brass cymbal frill around the neck: half raised as a collar on the hatchling, flung open as a full disc on the adult',
   anchors: [

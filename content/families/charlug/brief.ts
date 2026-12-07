@@ -28,7 +28,8 @@ export const brief: FamilyBrief = {
   },
   habitats: ['charcoal clearings at forest edges', 'kiln yards of stilt towns', 'burnt stubble fields'],
   plan: 'ungulate',
-  motion: 'breathe idle with a slow ember flicker in the bristle tips; lunge attack (Chartusk and Croptusk slam)',
+  motion:
+    'breathe idle with a slow ember flicker in the bristle tips; lunge attack (Chartusk and Croptusk slam)',
   typeLogic:
     'Normal: a plain, round-bodied farm and forest hog. Fire: no flames, only heat: the tips of its stiff dark bristles glow like coals and, on the adult, the tusk tips are ember-lit; the rest of the animal is sooty grey.',
   palette: { base: '#5E595D', second: '#D6AFA4', accent: '#F07A2A', extra: '#F7D98A' },
@@ -53,7 +54,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal', 'fire'],
-      change: 'base: a round piglet standing square, with a big head, stubby legs and a short tuft of ember-tipped bristles on the nape',
+      change:
+        'base: a round piglet standing square, with a big head, stubby legs and a short tuft of ember-tipped bristles on the nape',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {

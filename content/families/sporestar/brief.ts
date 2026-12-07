@@ -1,75 +1,70 @@
-import { familyId, formId } from "../../../src/contracts/ids";
-import type { FamilyBrief } from "../../art/plans/types";
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId("sporestar"),
+  familyId: familyId('sporestar'),
   version: 3,
   concept:
     "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
   inspiration: [
-    "the starred agama (rough-tailed agama), a lizard of walls and terraces named for its pale star-shaped spots; it basks flat on warm ground, has a spiny rough tail, and males do push-up head-bob displays with a flushed throat",
-    "earthstar fungi and moss cushions on the forest floor that puff spore clouds when stepped on: the pale stars and the moss fringe",
+    'the starred agama (rough-tailed agama), a lizard of walls and terraces named for its pale star-shaped spots; it basks flat on warm ground, has a spiny rough tail, and males do push-up head-bob displays with a flushed throat',
+    'earthstar fungi and moss cushions on the forest floor that puff spore clouds when stepped on: the pale stars and the moss fringe',
   ],
-  catalog: { kind: "exclusive", home: "first-wilds", regions: ["first-wilds"] },
-  habitats: [
-    "warm banks in the old forest",
-    "mossy banks and walls under the first trees",
-  ],
-  plan: "saurian",
-  motion: "breathe idle, basking; lunge attack after a head-bob",
+  catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
+  habitats: ['warm banks in the old forest', 'mossy banks and walls under the first trees'],
+  plan: 'saurian',
+  motion: 'breathe idle, basking; lunge attack after a head-bob',
   typeLogic:
-    "Terra: a warm earth-coloured lizard that lives flat against warm ground. Grass: moss and lichen grow along its spine and tail base, and it hides in mossy banks.",
+    'Terra: a warm earth-coloured lizard that lives flat against warm ground. Grass: moss and lichen grow along its spine and tail base, and it hides in mossy banks.',
   palette: {
-    base: "#A0703C",
-    second: "#FBF1DC",
-    accent: "#6E9B3A",
-    extra: "#56688F",
+    base: '#A0703C',
+    second: '#FBF1DC',
+    accent: '#6E9B3A',
+    extra: '#56688F',
   },
-  typeCueSlot: "accent",
+  typeCueSlot: 'accent',
   shapeCues: {
-    terra:
-      "a low, flat-bellied ochre body pressed to the ground like a mound of earth",
-    grass: "moss-green leafy tufts fringing the spine and the tail base",
+    terra: 'a low, flat-bellied ochre body pressed to the ground like a mound of earth',
+    grass: 'moss-green leafy tufts fringing the spine and the tail base',
   },
-  hook: "pale star spots across an ochre back, fringed with moss along the spine",
+  hook: 'pale star spots across an ochre back, fringed with moss along the spine',
   anchors: [
-    "warm ochre hide with a cream belly",
-    "pale cream star-shaped spots on the back",
-    "moss fringe along the spine",
-    "rough spiny tail",
+    'warm ochre hide with a cream belly',
+    'pale cream star-shaped spots on the back',
+    'moss fringe along the spine',
+    'rough spiny tail',
   ],
-  eyes: "keen, two, on a flat triangular agama head",
+  eyes: 'keen, two, on a flat triangular agama head',
   stages: [
     {
-      formId: formId("sporestar"),
-      name: "Sporestar",
+      formId: formId('sporestar'),
+      name: 'Sporestar',
       stage: 1,
-      cls: "xs",
+      cls: 'xs',
       scale: 1,
-      types: ["terra", "grass"],
-      change:
-        "base: a small harvestman, body slung low between eight arched legs, two moss tufts",
-      anatomy: ["legs"],
+      types: ['terra', 'grass'],
+      change: 'base: a small harvestman, body slung low between eight arched legs, two moss tufts',
+      anatomy: ['legs'],
     },
     {
-      formId: formId("sporegrove"),
-      name: "Sporegrove",
+      formId: formId('sporegrove'),
+      name: 'Sporegrove',
       stage: 2,
-      from: formId("sporestar"),
-      cls: "s",
+      from: formId('sporestar'),
+      cls: 's',
       scale: 1,
-      types: ["terra", "grass"],
+      types: ['terra', 'grass'],
       change:
-        "raised high on longer stilt legs mid-stride, the long feeler legs lifted forward; the moss on its back grows thick",
-      anatomy: ["legs"],
+        'raised high on longer stilt legs mid-stride, the long feeler legs lifted forward; the moss on its back grows thick',
+      anatomy: ['legs'],
     },
   ],
   lookAlikeWatch: [
-    "Danger list: a quadruped with a plant bulb on its back. The grass here is a low moss fringe along the spine, never a bulb or flower.",
-    "Roster: Lithgaze (mauve sea lizard with carved rune plates) - Sporestar is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and the other monitor lizards, Cymbolt (teal frilled lizard): different hue, pattern and crest.",
+    'Danger list: a quadruped with a plant bulb on its back. The grass here is a low moss fringe along the spine, never a bulb or flower.',
+    'Roster: Lithgaze (mauve sea lizard with carved rune plates) - Sporestar is ochre with star spots and a moss fringe, no carved plates. Brimbub (gold newt with a flame crest), Mantlegrip and the other monitor lizards, Cymbolt (teal frilled lizard): different hue, pattern and crest.',
   ],
   nameNotes:
     'Spore + star: the starred agama\'s star spots, an echo of earthstars on its mossy forest floor; spore + grove for the moss crest. "Spore" now only echoes the moss.',
-  alternates: ["Puffstar", "Earthstride"],
-  lore: "Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.",
+  alternates: ['Puffstar', 'Earthstride'],
+  lore: 'Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.',
 };

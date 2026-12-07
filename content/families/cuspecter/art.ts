@@ -12,7 +12,14 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
  * A steel blade segment from a to b, `w` wide, with serrated teeth along one edge (side +1 or -1
  * of the a→b direction) and a bevel seam along its length.
  */
-function blade(a: XY, b: XY, w: number, teeth: number, side: 1 | -1, fill: 'accent' | 'second' = 'accent'): Prim[] {
+function blade(
+  a: XY,
+  b: XY,
+  w: number,
+  teeth: number,
+  side: 1 | -1,
+  fill: 'accent' | 'second' = 'accent',
+): Prim[] {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const l = Math.hypot(dx, dy);
@@ -57,8 +64,26 @@ const cuspecter = form({
       'legBF',
       1,
       {},
-      ...jointLeg('second', [[-6, -98], [-44, -130], [-80, -6]], 7.6, { knees: true, hook: 'second' }),
-      ...jointLeg('second', [[8, -100], [44, -126], [70, -6]], 7.6, { knees: true, hook: 'second' }),
+      ...jointLeg(
+        'second',
+        [
+          [-6, -98],
+          [-44, -130],
+          [-80, -6],
+        ],
+        7.6,
+        { knees: true, hook: 'second' },
+      ),
+      ...jointLeg(
+        'second',
+        [
+          [8, -100],
+          [44, -126],
+          [70, -6],
+        ],
+        7.6,
+        { knees: true, hook: 'second' },
+      ),
     ),
     px('armF', 'armF', 2, { surface: 'metal' }, ...raptor([8, -170], 'second', 18)),
     px(
@@ -95,8 +120,26 @@ const cuspecter = form({
       'legFN',
       5,
       {},
-      ...jointLeg('base', [[-14, -96], [-58, -128], [-100, -6]], 7.8, { knees: true, hook: 'base' }),
-      ...jointLeg('base', [[2, -98], [32, -124], [50, -6]], 7.8, { knees: true, hook: 'base' }),
+      ...jointLeg(
+        'base',
+        [
+          [-14, -96],
+          [-58, -128],
+          [-100, -6],
+        ],
+        7.8,
+        { knees: true, hook: 'base' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [2, -98],
+          [32, -124],
+          [50, -6],
+        ],
+        7.8,
+        { knees: true, hook: 'base' },
+      ),
     ),
     px(
       'body',

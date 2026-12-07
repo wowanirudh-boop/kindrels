@@ -1,27 +1,14 @@
-import type { FormArtModule, Prim } from "../../../src/contracts/art";
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-} from "../../art/plans/kit";
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, ci, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = "brimbub";
-const batch = "T23d";
+const family = 'brimbub';
+const batch = 'T23d';
 /** Sulphur-gold skin, cream belly and glands, flame-red crest, violet fume bubbles and irises. */
 const palette = {
-  base: "#EDB82E",
-  second: "#FFF6D6",
-  accent: "#E2552B",
-  extra: "#8E4FB0",
+  base: '#EDB82E',
+  second: '#FFF6D6',
+  accent: '#E2552B',
+  extra: '#8E4FB0',
 };
 type XY = [number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
@@ -30,16 +17,9 @@ const r = (v: number) => Math.round(v * 10) / 10;
  * A sprawling newt leg: upper limb from `hip` out to the elbow or knee, forearm down to the foot,
  * and splayed round-tipped toes fanning forward (`dir` 1) or back (-1).
  */
-function leg(
-  hip: XY,
-  knee: XY,
-  foot: XY,
-  t: number,
-  dir: 1 | -1,
-  tr = 5.5,
-): Prim[] {
+function leg(hip: XY, knee: XY, foot: XY, t: number, dir: 1 | -1, tr = 5.5): Prim[] {
   const [fx, fy] = foot;
-  const fill = "base";
+  const fill = 'base';
   const toe = (dx: number, dy: number) =>
     sub(ca(fill, fx, fy, r(fx + (dx * tr) / 5.5), r(fy + dy), tr, tr), 0.45);
   return [
@@ -73,44 +53,35 @@ function crest(pts: [number, number, number][], lean: number): string {
 
 /** A violet sulphur bubble with a pale glint. */
 const bubble = (x: number, y: number, rad: number): Prim[] => [
-  ci("extra", x, y, rad),
-  sub(
-    ci(
-      "second",
-      r(x - rad * 0.35),
-      r(y - rad * 0.35),
-      r(Math.max(7, rad * 0.32)),
-    ),
-    0.4,
-  ),
+  ci('extra', x, y, rad),
+  sub(ci('second', r(x - rad * 0.35), r(y - rad * 0.35), r(Math.max(7, rad * 0.32))), 0.4),
 ];
 
 /** A glossy cream skin gland (warty newt skin). */
-const gland = (x: number, y: number, rx: number, ry = rx * 0.8) =>
-  sub(el("second", x, y, rx, r(ry)), 0.4);
+const gland = (x: number, y: number, rx: number, ry = rx * 0.8) => sub(el('second', x, y, rx, r(ry)), 0.4);
 
 const brimbub = form({
-  id: "brimbub",
+  id: 'brimbub',
   family,
-  plan: "saurian",
-  cls: "xs",
-  surface: "glossy",
+  plan: 'saurian',
+  cls: 'xs',
+  surface: 'glossy',
   palette,
   pieces: [
     pc(
-      "legsF",
-      "legFF",
+      'legsF',
+      'legFF',
       1,
       ...leg([34, -42], [52, -34], [58, -9], 10, 1, 6),
       ...leg([-40, -42], [-62, -34], [-58, -9], 11, -1, 6),
     ),
     px(
-      "crest",
-      "crest",
+      'crest',
+      'crest',
       2,
-      { role: "hook" },
+      { role: 'hook' },
       pa(
-        "accent",
+        'accent',
         crest(
           [
             [40, -70, 26],
@@ -125,7 +96,7 @@ const brimbub = form({
       ),
       sub(
         pa(
-          "second",
+          'second',
           crest(
             [
               [14, -70, 22],
@@ -139,11 +110,11 @@ const brimbub = form({
       ),
     ),
     pc(
-      "tail",
-      "tail1",
+      'tail',
+      'tail1',
       2,
       pa(
-        "base",
+        'base',
         tube([
           [-48, -40, 20],
           [-86, -34, 15],
@@ -153,84 +124,84 @@ const brimbub = form({
       ),
     ),
     px(
-      "body",
-      "body",
+      'body',
+      'body',
       3,
-      { belly: { fill: "second", depth: 0.32 } },
-      el("base", -6, -44, 62, 28, -3),
+      { belly: { fill: 'second', depth: 0.32 } },
+      el('base', -6, -44, 62, 28, -3),
       gland(-30, -56, 8),
       gland(-4, -60, 7.5),
       gland(-52, -48, 7.5),
     ),
     pc(
-      "legs",
-      "legFN",
+      'legs',
+      'legFN',
       4,
       ...leg([26, -36], [44, -26], [48, -9], 11, 1, 6),
       ...leg([-36, -34], [-54, -24], [-48, -9], 12, -1, 6),
     ),
     px(
-      "head",
-      "head",
+      'head',
+      'head',
       5,
       {},
-      ca("base", 36, -50, 58, -60, 22, 20),
-      el("base", 76, -66, 36, 26, -8),
+      ca('base', 36, -50, 58, -60, 22, 20),
+      el('base', 76, -66, 36, 26, -8),
       gland(56, -78, 12, 8),
-      lw("M108 -58Q92 -50 72 -54", 0.8),
+      lw('M108 -58Q92 -50 72 -54', 0.8),
     ),
     px(
-      "fumes",
-      "crest",
+      'fumes',
+      'crest',
       6,
-      { role: "feature" },
+      { role: 'feature' },
       ...bubble(-26, -104, 13),
       ...bubble(-56, -94, 9),
       ...bubble(2, -98, 8),
     ),
   ],
   eyes: {
-    style: "round",
+    style: 'round',
     at: [
       [84, -78],
       [100, -80],
     ],
     size: 20,
-    iris: "extra",
+    iris: 'extra',
   },
   head: [76, -66],
   mouth: [106, -58],
   center: [-6, -44],
   k: 0.9,
   dx: 14,
-  motion: motion("breathe", "lunge", 0.5, 0.03),
-  anatomy: ["legs", "tail"],
-  hook: "a sulphur-gold newt with a flame-edged breeding crest along its back and violet bubbles rising off it",
+  motion: motion('breathe', 'lunge', 0.5, 0.03),
+  anatomy: ['legs', 'tail'],
+  hook: 'a sulphur-gold newt with a flame-edged breeding crest along its back and violet bubbles rising off it',
   batch,
 });
 
 const brimboil = form({
-  id: "brimboil",
+  id: 'brimboil',
   family,
-  plan: "saurian",
-  cls: "m",
-  surface: "glossy",
+  plan: 'saurian',
+  cls: 'm',
+  surface: 'glossy',
   palette,
   pieces: [
     pc(
-      "legsF",
-      "legFF",
+      'legsF',
+      'legFF',
       1,
       ...leg([60, -88], [86, -58], [98, -10], 13, 1, 7),
       ...leg([-44, -50], [-74, -40], [-70, -10], 14, -1, 7),
     ),
     px(
-      "crest",
-      "crest",
+      'crest',
+      'crest',
       2,
-      { role: "hook" },
+      { role: 'hook' },
       pa(
-        "accent",
+        'accent',
         crest(
           [
             [64, -128, 40],
@@ -244,7 +215,7 @@ const brimboil = form({
       ),
       sub(
         pa(
-          "second",
+          'second',
           crest(
             [
               [32, -106, 30],
@@ -258,11 +229,11 @@ const brimboil = form({
       ),
     ),
     pc(
-      "tail",
-      "tail1",
+      'tail',
+      'tail1',
       2,
       pa(
-        "base",
+        'base',
         tube([
           [-46, -54, 24],
           [-92, -30, 18],
@@ -273,37 +244,37 @@ const brimboil = form({
       ),
     ),
     px(
-      "body",
-      "body",
+      'body',
+      'body',
       3,
-      { belly: { fill: "second", depth: 0.34 } },
-      el("base", 8, -78, 72, 32, -20),
+      { belly: { fill: 'second', depth: 0.34 } },
+      el('base', 8, -78, 72, 32, -20),
       gland(-20, -76, 9),
       gland(10, -92, 9),
       gland(-44, -60, 9),
     ),
     pc(
-      "legs",
-      "legFN",
+      'legs',
+      'legFN',
       4,
       ...leg([48, -92], [62, -56], [70, -10], 14, 1, 7),
       ...leg([-34, -44], [-60, -30], [-52, -10], 15, -1, 7),
     ),
     px(
-      "head",
-      "head",
+      'head',
+      'head',
       5,
       {},
-      ca("base", 54, -102, 80, -118, 26, 24),
-      el("base", 108, -128, 42, 28, -6),
+      ca('base', 54, -102, 80, -118, 26, 24),
+      el('base', 108, -128, 42, 28, -6),
       gland(86, -146, 13, 9),
-      lw("M148 -122Q130 -110 104 -112", 0.9),
+      lw('M148 -122Q130 -110 104 -112', 0.9),
     ),
     px(
-      "fumes",
-      "crest",
+      'fumes',
+      'crest',
       1,
-      { role: "feature" },
+      { role: 'feature' },
       ...bubble(-50, -116, 16),
       ...bubble(-84, -92, 12),
       ...bubble(20, -164, 12),
@@ -311,26 +282,26 @@ const brimboil = form({
     ),
   ],
   eyes: {
-    style: "keen",
+    style: 'keen',
     at: [
       [118, -142],
       [138, -144],
     ],
     size: 25,
-    iris: "extra",
+    iris: 'extra',
   },
   head: [108, -128],
   mouth: [146, -122],
   center: [8, -78],
   k: 0.74,
   dx: 2,
-  motion: motion("breathe", "lunge", 0.45, 0.035),
-  anatomy: ["legs", "tail"],
-  hook: "reared up on straight forelegs, its flame crest blazing along the whole back and violet bubbles boiling off it",
+  motion: motion('breathe', 'lunge', 0.45, 0.035),
+  anatomy: ['legs', 'tail'],
+  hook: 'reared up on straight forelegs, its flame crest blazing along the whole back and violet bubbles boiling off it',
   batch,
 });
 
 export default {
-  provenance: provenance("content/families/brimbub/brief.ts", "T23d", 4),
+  provenance: provenance('content/families/brimbub/brief.ts', 'T23d', 4),
   arts: [brimbub, brimboil],
 } satisfies FormArtModule;

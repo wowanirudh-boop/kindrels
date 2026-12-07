@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['metal', 'ghost'],
-      change: 'single form: an upright ghost mantis with steel blade forelegs in the praying pose and an abdomen fading into wisps',
+      change:
+        'single form: an upright ghost mantis with steel blade forelegs in the praying pose and an abdomen fading into wisps',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
   ],
