@@ -20,7 +20,7 @@ import {
 
 const family = 'micaflit';
 /** Pale sky-slate fur, silver mica, amber eyes and bronze glints, granite grey. */
-const palette = { base: '#9BB3C4', second: '#EEF2EC', accent: '#D6A85E', extra: '#4E5A68' };
+const palette = { base: '#9BB3C4', second: '#EEF2EC', accent: '#D6A85E', extra: '#647688' };
 const mo = motion('hover', 'swoop', 0.5, 0.04);
 const fur = { surface: 'fur' } as const;
 const r = Math.round;
@@ -35,7 +35,7 @@ const granite = (seed: number) =>
  * `sag` in scallops. Mica flakes (angular silver sheets with a fine seam) sit along the scalloped
  * edges, `per` to a scallop, tilted with the edge.
  */
-function membrane(pts: XY[], from: number, to: number, sag: number, per: number, size: number): Prim[] {
+function membrane(pts: XY[], from: number, to: number, sag: number, per: number, size: number, fill: 'base' | 'extra' = 'base'): Prim[] {
   const [cx, cy] = [0, -112];
   let d = `M${pts[0]?.[0]} ${pts[0]?.[1]}`;
   const fl: Prim[] = [];
@@ -58,7 +58,7 @@ function membrane(pts: XY[], from: number, to: number, sag: number, per: number,
       }
     } else d += `L${x} ${y}`;
   }
-  return [pa('base', `${d}Z`), ...fl];
+  return [pa(fill, `${d}Z`), ...fl];
 }
 
 /** One mica flake: a rhombus sheet centred on (x, y), tilted by `a` degrees. */
@@ -68,9 +68,10 @@ function flake(x: number, y: number, s: number, a: number): Prim {
   return sub(pa('second', `M${u(-s, s * 0.1)}L${u(-s * 0.2, -s * 0.5)}L${u(s, -s * 0.15)}L${u(s * 0.15, s * 0.55)}Z`), 0.45);
 }
 
-/** A limb along a membrane edge: a furred bone from joint to joint, small dark claws at the end. */
+/** A limb along a membrane edge: a furred bone, a pale palm and small dark claws at the end. */
 const reach = (a: XY, b: XY, t: number, clawAng: number): Prim[] => [
   ca('base', a[0], a[1], b[0], b[1], t, t * 0.7),
+  sub(el('second', b[0], b[1], t, t * 0.8), 0.45),
   ...claws('extra', [b, [b[0] - 4, b[1] + 4]], 10, clawAng, 0.4),
 ];
 
@@ -110,9 +111,10 @@ const micaflit = form({
         ],
         1,
         3,
-        26,
+        30,
         2,
-        15,
+        13,
+        'extra',
       ),
       ...reach([30, -130], [62, -214], 8, -80),
       ...reach([-40, -120], [-76, -198], 8, -120),
@@ -132,9 +134,9 @@ const micaflit = form({
         ],
         1,
         3,
-        26,
+        30,
         2,
-        16,
+        14,
       ),
       ...reach([34, -110], [104, -34], 9, 60),
       ...reach([-36, -104], [-52, -22], 9, 100),
@@ -156,7 +158,7 @@ const micaflit = form({
       [66, -142],
       [89, -142],
     ],
-    size: 28,
+    size: 32,
     iris: 'accent',
   },
   head: [66, -136],

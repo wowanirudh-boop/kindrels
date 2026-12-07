@@ -147,7 +147,79 @@ const mossnip = form({
   hook: 'a small raptor with a curled fiddlehead fern crest, fern fronds on its tail and a sickle claw',
 });
 
+/** A fern frond swept back as a horn from `a` to `b`: a tapering blade with a rachis and two leaflets. */
+const fernHorn = (a: XY, b: XY, w: number) => {
+  const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  return [
+    lf('accent', a[0], a[1], b[0], b[1], w, 8),
+    sub(lf('accent', R(m[0]), R(m[1]), R(m[0] - 6), R(m[1] - 22), 11, 2), 0.45),
+    lw(`M${a[0]} ${a[1]}Q${R(m[0] + 2)} ${R(m[1] - 6)} ${R(b[0] + (a[0] - b[0]) * 0.12)} ${R(b[1] + (a[1] - b[1]) * 0.12)}`, 0.6),
+  ];
+};
+
+const mosstalon = form({
+  id: 'mosstalon',
+  family,
+  batch: 'P09',
+  plan: 'theropod',
+  cls: 'l',
+  palette,
+  pieces: [
+    px('legsF', 'legBF', 1, {}, ...leg([-30, -112], [0, -72], [-18, -22], 24)),
+    px(
+      'tail',
+      'tail1',
+      2,
+      { role: 'feature' },
+      lf('accent', -112, -98, -168, -80, 30, -6),
+      lw('M-112 -98Q-140 -92 -160 -82', 0.6),
+      lw('M-132 -92L-146 -102', 0.6),
+      lw('M-142 -88L-152 -76', 0.6),
+      pa(
+        'base',
+        tube([
+          [-40, -124, 34],
+          [-82, -112, 22],
+          [-116, -98, 11],
+        ]),
+      ),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.32 } },
+      el('base', -8, -122, 70, 48, -12),
+      sub(tuft('accent', [-40, -154], [-50, -178], 4, 44), 0.45),
+      sub(tuft('accent', [-2, -164], [-6, -190], 4, 42), 0.45),
+      sub(tuft('accent', [34, -168], [26, -198], 4, 40), 0.45),
+    ),
+    px('legs', 'legBN', 4, {}, ...leg([-16, -114], [22, -74], [4, -22], 27)),
+    px('arm', 'armN', 5, {}, ...arm([46, -126], [76, -98], 9)),
+    px('horns', 'head', 6, {}, ...fernHorn([86, -200], [30, -238], 18), ...fernHorn([100, -198], [56, -246], 17)),
+    px('crest', 'head', 7, { role: 'hook' }, ...fiddle(64, -196, 30)),
+    px('head', 'head', 8, {}, ...head(92, -178, 42, [40, -140])),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [88, -190],
+      [112, -191],
+    ],
+    size: 25,
+    iris: 'extra',
+  },
+  head: [92, -178],
+  mouth: [152, -168],
+  center: [-8, -122],
+  k: 0.72,
+  dx: 2,
+  motion: motion('breathe', 'lunge', 0.4, 0.03),
+  anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
+  hook: 'the fiddlehead crest, now between two swept-back fern horns, with a moss mane and a leaf-blade tail',
+});
+
 export default {
   provenance: provenance('content/families/mossnip/brief.ts', 'P09', 1),
-  arts: [mossnip],
+  arts: [mossnip, mosstalon],
 } satisfies FormArtModule;
