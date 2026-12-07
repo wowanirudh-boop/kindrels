@@ -1,6 +1,6 @@
 # Balance simulation report (track T25)
 
-The full generated tables are in [`results.md`](results.md) (from `node tools/balance/run.mjs full`, about 30 minutes, seed 20261207; 0 battles threw). This report gives the findings, the changes made, and the proposals that need the owner. Confidence labels: **high** = the effect is far outside the 95% interval and has an identified cause; **medium** = outside the interval but the cause or the setup is partly assumed; **low** = within or near the noise.
+The full generated tables are in [`results.md`](results.md) (from `node tools/balance/run.mjs full` on the catalog as merged with main at 3533f3e, about 30 minutes, seed 20261207; 0 battles threw). This report gives the findings, the changes made, and the proposals that need the owner. Confidence labels: **high** = the effect is far outside the 95% interval and has an identified cause; **medium** = outside the interval but the cause or the setup is partly assumed; **low** = within or near the noise.
 
 ## What was built
 
@@ -25,9 +25,9 @@ The full generated tables are in [`results.md`](results.md) (from `node tools/ba
 
 | Tier (singles) | Withdraw before | Withdraw after | Highest other Call after | All Calls after |
 |---|---:|---:|---:|---:|
-| 2 | 19% (10 battles) | 11.0% | Rally 5.3% | 16.9% |
-| 3 | 39% (10 battles) | 19.9% | Brace 15.6% | 35.7% |
-| 4 | ≈40% (T15) | 22.0% (40 battles, ±≈4) | Brace 15.4% | 44.0% |
+| 2 | 19% (10 battles) | 11.2% | Rally 5.2% | 17.0% |
+| 3 | 39% (10 battles) | 19.8% | Brace 15.7% | 35.7% |
+| 4 | ≈40% (T15) | 21.8% (40 battles, ±≈4) | Brace 15.2% | 44.0% |
 
 - "Before" is the unmodified AI on the same catalog teams (prototype run) and T15's figure.
 - After the change, no Call is above about 20% of AI turns; tier 4 is at 22%, inside sampling noise.
@@ -40,20 +40,20 @@ Mirror teams, every Kindrel with two catalog combos (the most combo-heavy loadou
 
 | Arm | Tier 2 | Tier 3 |
 |---|---:|---:|
-| Combos on vs off | 84% ± 7 | 87% ± 9 |
-| Reactive vs the same combos in sequence | 27% ± 8 | 25% ± 11 |
-| Reactive vs no combos | 63% ± 9 | 68% ± 12 |
-| Cap 2: combos on vs off | 60% ± 9 | 48% ± 13 |
-| Cap 2: capped vs uncapped mirror | 53% ± 9 | 47% ± 13 |
+| Combos on vs off | 84% ± 7 | 82% ± 10 |
+| Reactive vs the same combos in sequence | 25% ± 8 | 27% ± 11 |
+| Reactive vs no combos | 60% ± 9 | 70% ± 12 |
+| Cap 2: combos on vs off | 61% ± 9 | 48% ± 13 |
+| Cap 2: capped vs uncapped mirror | 55% ± 9 | 45% ± 13 |
 
-- **Combos vs combos.** With the owner's rules a combo-heavy team wins 84–87% against the same team without combos. That is far above T13c's 65% bar, and it confirms T13c's finding with real catalog teams.
-- **Reactive combos.** They are still weak against sequential use (25–27%). They fire on 71–72% of armings, so the cost is the wasted action, not the trigger.
-- **The cap.** Two combos per side per battle brings combos-on down to 48–60%, inside the bar. The switch stays off: turning it on is the owner's call (P2).
+- **Combos vs combos.** With the owner's rules a combo-heavy team wins 82–84% against the same team without combos. That is far above T13c's 65% bar, and it confirms T13c's finding with real catalog teams.
+- **Reactive combos.** They are still weak against sequential use (25–27%). They fire on 72% of armings, so the cost is the wasted action, not the trigger.
+- **The cap.** Two combos per side per battle brings combos-on down to 48–61%, inside the bar. The switch stays off: turning it on is the owner's call (P2).
 
 ### 3. Cooperative combos and Coordinate (high: practically never happens)
 
 - The AI now values Coordinate by its real worth: the second hit's extra 15–20% of the smaller hit, in per cent of the foe's HP. That is almost always below its 3-CP cost (12 payoff points at the default profile), so the AI calls it on 0% of turns. This is the correct choice under the current numbers, not a bug.
-- I forced Coordinate whenever both partners hit one foe, and gave partners only their two recipe halves so the recipes could happen at all. The result: 0.10–0.28 cooperative combos per battle, and no win-rate effect the intervals can see (52–57% ± 10–13; the unforced controls show 43–59% from noise alone).
+- I forced Coordinate whenever both partners hit one foe, and gave partners only their two recipe halves so the recipes could happen at all. The result: 0.08–0.29 cooperative combos per battle, and no win-rate effect the intervals can see (42–56% ± 10–13; the unforced controls show 47–56% from noise alone).
 - **Structural reasons:**
   - 38 of the 60 catalog recipes start with a status move, so "both partners hit the same foe" can never complete them.
   - The recipes are early basic moves (for example venom-prick, stardust-flick), which a Kindrel drops for stronger moves well before k = 4.
@@ -64,8 +64,8 @@ Mirror teams, every Kindrel with two catalog combos (the most combo-heavy loadou
 
 Duels: 9,600 one-on-one battles at equal level, tier 2, k = 3; 12 started per form.
 
-- **Rock is the outlier.** It wins 36% ± 2 in duels and 42% ± 3 in six-on-six team battles. Dragon is next (43% / 46%). Light is highest (59% / 55%). Every other type is within 47–56%.
-- **Role trees.** Medic 57% and arcanist 56% lead; bulwark 44% and bruiser 47% trail. These are base-stat profiles: role trees give no talents at the duel kit tier.
+- **Rock is the outlier.** It wins 37% ± 2 in duels and 42% ± 3 in six-on-six team battles. Dragon is next (43% / 46%). Light is highest (59% / 55%). Every other type is within 47–56%.
+- **Role trees.** Medic 57% and arcanist 56% lead; bulwark 43% and bruiser 47% trail. These are base-stat profiles: role trees give no talents at the duel kit tier.
 - **Stage.** Middle-stage forms win 76% inside the unevolved pool, and single-stage finals 44% inside the evolved pool. Both follow from their stat bands (middle forms have higher totals than stage-1 forms). No change is suggested.
 - **Stat bands.** 0 forms are outside the stat-total bands.
 
@@ -78,17 +78,17 @@ Duels: 9,600 one-on-one battles at equal level, tier 2, k = 3; 12 started per fo
   - humseer: 6%;
   - digboulder, vanaguard and outbastion: about 21% each.
 - The cause is the moveset, not the numbers. For example, fossiclast (atk 93, spa 62) and marblenip (atk 68, spa 43) are given crystal-ray, a **special** rock attack, as their only rock attack.
-- The new static check counts **135 of 800 forms (17%)** whose own-type attacks at the level they are met all use their weaker attacking stat. The worst types are dark 29%, rock 26% and ghost 24%.
+- The new static check counts **133 of 800 forms (17%)** whose own-type attacks at the level they are met all use their weaker attacking stat. The worst types are dark 29%, rock 26%, ghost 24% and dragon 23%.
 - The cause is in `levelMovesetFor`: it ranks attacks by power × own-type bonus × accuracy and ignores whether a move uses the form's stronger stat. Crystal-ray (special 90) therefore beats crag-crash (physical 85).
 - Proposal P1 fixes this at the source. No numbers were tuned, because tuning stats would hide the cause.
 - Other learnset checks (no attack, no own-type attack, one attacking type, late first attack): 0 forms.
 
 ### 6. Moves (medium)
 
-- **Status moves.** Ten status moves are carried by 120–1,200 Kindrels each but never used by the AI in 1,200 team battles: bracing-stance, charged-field, mindfield-weave, lumen-ward, dark-scheme, hoard-guard, wildwood-rite, plate-up, starfall-rite and hollowing-gaze. NPC movesets spend a slot on them. The cause is either that the AI does not value field, ward or setup effects, or that the moves are weak; the harness cannot tell which. The next step is P4.
-- **Highest win contribution** (win rate when used): soul-siphon 70% ± 12, fin-blade 65% ± 12, phantom-surge 61% ± 4, tidal-mend 60% ± 6.
-- **Lowest:** skyrend-dive 34% ± 9, purge-draught 38% ± 12.
-- Only phantom-surge and tidal-mend are outside the noise with large samples. Neither is clearly overtuned, because healing correlates with winning anyway. No change is made.
+- **Status moves.** At least ten status moves are carried by 120–1,200 Kindrels each but never used by the AI in 1,200 team battles: bracing-stance, charged-field, mindfield-weave, dark-scheme, hoard-guard, wildwood-rite, favouring-wind, plate-up, starfall-rite and hollowing-gaze. NPC movesets spend a slot on them. The cause is either that the AI does not value field, ward or setup effects, or that the moves are weak; the harness cannot tell which. The next step is P4.
+- **Highest win contribution** (win rate when used): soul-siphon 64% ± 13, phantom-surge 62% ± 5, fin-blade 61% ± 12, tidal-mend 55% ± 6.
+- **Lowest:** skyrend-dive 35% ± 9, purge-draught 38% ± 12.
+- Only phantom-surge is clearly outside the noise with a large sample, and 62% is not clearly overtuned for a 100-power attack. No change is made.
 
 ### 7. Difficulty curve against TC9 (medium: the player is simulated by an AI tier)
 
@@ -101,24 +101,24 @@ The player's play is an AI tier: casual = 1, strategist = 2, expert = 3.
 
 | Normal | Weakest hall per region | Bracket (6 wins in a row) | High Council (4) | Final (champion and rival) |
 |---|---|---|---|---|
-| Strategist (tier 2) | 17–75% | 0% at every k | 0–14% | 0–22% |
-| Expert (tier 3) | 50–83% | 0–2% at every k | 0–56% | 0–76% |
+| Strategist (tier 2) | 17–75% | 0% at every k | 0–13% | 0–21% |
+| Expert (tier 3) | 50–83% | 0–3% at every k | 0–53% | 0–76% |
 
 Against the TC9 targets:
 - **Halls within 2 tries:** strategist meets it in 3 of 8 regions, expert in 8 of 8.
-- **Championship stages within 3 tries:** strategist meets it in 0 of 24, expert in 7 of 24.
+- **Championship stages within 3 tries:** strategist meets it in 0 of 24, expert in 8 of 24.
 - **Casual persona on Casual:** clears 5 of 32 stages.
 - **Casual persona on Master:** clears no region. This target is met.
 
-**What drives the bracket.** Rounds 5–6 (S entrants: eight Kindrels, kit 5 + k, expertise 12%) are the hardest battles of the whole championship. At k = 5 the expert player wins 8–17% against S entrants, but 58–92% against the High Council and the champion. At k = 0 it wins 0% from round 4 on, even at a 1–2 level deficit. So the curve inverts: entrants are harder than the High Council. The likely causes are entrant team size (7–8) and kit, against the player's kit 2 + k. See P6.
+**What drives the bracket.** Rounds 5–6 (S entrants: eight Kindrels, kit 5 + k, expertise 12%) are the hardest battles of the whole championship. At k = 5 the expert player wins 17% against each S entrant, but 67–83% against the High Council and the champion. At k = 0 it wins 0% from round 4 on, even at a 1–2 level deficit. So the curve inverts: entrants are harder than the High Council. The likely causes are entrant team size (7–8) and kit, against the player's kit 2 + k. See P6.
 
 This is a strong signal but depends on two assumptions (the player's kit, and the AI standing in for a human). Rerun once T24's trainers and CP7's pacing exist.
 
 ### 8. Economy (medium; follows from §7)
 
 - T28's curve plans 2 hall-master losses, 1 councillor and 1 rival per region.
-- With the strategist-on-Normal win rates, expected loss penalties exceed income at k = 0–4. The balance ends at 0 in every region, and the kit is unaffordable.
-- With the expert curve, penalties are about 9× plan at k = 0–1 and 1.7–4× plan from k = 2. The kit is affordable only from k = 3, where the balance first ends above 0 (see `results.md` §8).
+- With the strategist-on-Normal win rates, expected loss penalties exceed or nearly equal income in every region. The balance ends at 0 in every region, and the kit is unaffordable.
+- With the expert curve, penalties are about 9× plan at k = 0–1 and 1.6–4× plan from k = 2. The kit is affordable only from k = 3, where the balance first ends above 0 (see `results.md` §8).
 - Prices themselves look sound. The kit is 48–90% of the planned income, and T28's targets hold with the planned losses.
 - The risk is the loss assumption, which depends on the difficulty fix (P6). No price change is proposed.
 
@@ -129,13 +129,13 @@ This is a strong signal but depends on two assumptions (the player's kit, and th
 3. **Engine.** Per-battle combo cap switch (`comboCap`), off by default.
 4. **Data.** None. No stat or move number met "clear and minor": the outliers trace to the moveset picker (P1).
 
-The existing suites still pass with the AI change (ladder, tiers, combo-balance fast slice, fairness): `npm run check` reports 158 files and 1,959 tests passing, and `npm run build` is clean.
+The existing suites still pass with the AI change (ladder, tiers, combo-balance fast slice, fairness). After merging main, `npm run check` reports 200 files and 2,720 tests passing (plus 1 expected fail), and `npm run build` is clean.
 
 ## Proposals for the owner (rule or scope changes, not applied)
 
-- **P1 — moveset picker uses the stronger attacking stat** (high confidence, technical; owner of `src/engine/progression/learnsets`). Rank attacks by power × own-type bonus × accuracy × (the user's matching attack ÷ its higher attack). This affects 135 forms and is the main cause of rock's 36%. Rerun this harness after it lands; then judge whether rock still needs numbers.
-- **P2 — combo strength.** Combos-on wins 84–87% with combo-heavy teams. Options:
-  - (a) turn on `comboCap` = 2 for trainer battles, which measured 48–60% on vs off;
+- **P1 — moveset picker uses the stronger attacking stat** (high confidence, technical; owner of `src/engine/progression/learnsets`). Rank attacks by power × own-type bonus × accuracy × (the user's matching attack ÷ its higher attack). This affects 133 forms and is the main cause of rock's 37%. Rerun this harness after it lands; then judge whether rock still needs numbers.
+- **P2 — combo strength.** Combos-on wins 82–84% with combo-heavy teams. Options:
+  - (a) turn on `comboCap` = 2 for trainer battles, which measured 48–61% on vs off;
   - (b) price combos above the sum of their components;
   - (c) keep the rules as judged in playtest (the current owner decision).
   The cap is ready either way.

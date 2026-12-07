@@ -8,7 +8,7 @@ Scale `full`, seed 20261207. Battles that threw: 0.
 
 Duels: 9600 one-on-one battles, 12 started by each form (it also defends in others'), AI tier 2 both sides, band k = 3 middle (both Kindrels the same level). Unevolved forms meet unevolved forms, evolved meet evolved, legendaries meet legendaries.
 
-Team battles: 1200 six-on-six battles of random evolved catalog forms, AI tier 2, band k = 4 (entrant B position 900), mean 24.2 turns, 0 turn-limit endings.
+Team battles: 1200 six-on-six battles of random evolved catalog forms, AI tier 2, band k = 4 (entrant B position 900), mean 24.0 turns, 0 turn-limit endings.
 
 ## 1. Type, role and stage balance (duels)
 
@@ -17,33 +17,33 @@ A form with two types counts for both. ± is the 95% interval in points.
 | Type | Win rate | Games | Team-battle win rate |
 | --- | ---: | ---: | ---: |
 | light | 59% ± 3 | 1317 | 55% ± 3 |
-| astra | 56% ± 3 | 1085 | 52% ± 3 |
-| electric | 56% ± 2 | 1624 | 52% ± 3 |
-| psychic | 56% ± 3 | 1439 | 53% ± 3 |
+| astra | 56% ± 3 | 1085 | 53% ± 3 |
+| electric | 56% ± 2 | 1624 | 51% ± 3 |
+| psychic | 56% ± 3 | 1439 | 54% ± 3 |
+| water | 54% ± 2 | 2342 | 51% ± 3 |
 | ghost | 54% ± 3 | 1204 | 59% ± 3 |
-| water | 54% ± 2 | 2342 | 53% ± 3 |
-| poison | 53% ± 3 | 1407 | 49% ± 3 |
-| normal | 53% ± 2 | 2196 | 51% ± 3 |
-| grass | 52% ± 2 | 2246 | 49% ± 2 |
+| normal | 53% ± 2 | 2196 | 52% ± 3 |
+| poison | 52% ± 3 | 1407 | 49% ± 3 |
+| grass | 52% ± 2 | 2246 | 50% ± 2 |
 | dark | 50% ± 3 | 1247 | 52% ± 3 |
 | terra | 50% ± 2 | 1706 | 49% ± 3 |
-| metal | 49% ± 3 | 1359 | 47% ± 3 |
+| air | 49% ± 2 | 1591 | 55% ± 3 |
+| metal | 49% ± 3 | 1359 | 46% ± 3 |
 | fighting | 49% ± 3 | 1339 | 49% ± 3 |
-| air | 49% ± 2 | 1591 | 54% ± 3 |
 | bug | 48% ± 2 | 2028 | 48% ± 3 |
 | ice | 47% ± 3 | 1306 | 47% ± 3 |
-| fire | 47% ± 2 | 1737 | 49% ± 3 |
+| fire | 47% ± 2 | 1737 | 50% ± 3 |
 | dragon | 43% ± 3 | 951 | 46% ± 3 |
-| rock | 36% ± 2 | 1569 | 42% ± 3 |
+| rock | 37% ± 2 | 1569 | 42% ± 3 |
 
 | Role tree | Win rate | Games | Forms |
 | --- | ---: | ---: | ---: |
 | medic | 57% ± 4 | 714 | 31 |
-| arcanist | 56% ± 1 | 4262 | 175 |
-| marathoner | 52% ± 2 | 2017 | 82 |
-| tempo | 51% ± 2 | 2301 | 96 |
-| bruiser | 47% ± 1 | 6695 | 282 |
-| bulwark | 44% ± 2 | 3211 | 134 |
+| arcanist | 56% ± 1 | 4234 | 174 |
+| marathoner | 53% ± 2 | 1993 | 81 |
+| tempo | 51% ± 2 | 2300 | 96 |
+| bruiser | 47% ± 1 | 6723 | 283 |
+| bulwark | 43% ± 2 | 3236 | 135 |
 
 | Stage | Win rate (within its pool) | Games |
 | --- | ---: | ---: |
@@ -62,18 +62,18 @@ Stat bands: 0 catalog forms outside the stat-total bands. The tables rank forms 
 | nebulmoth | single astra/ghost | 519 | 77% | 94% | 52% | 31 |
 | pebbastral | final astra/light | 497 | 28% | 82% | 42% | 17 |
 | quallveil | legendary poison | 620 | 40% | 86% | 47% | 21 |
-| stumpwarden | legendary grass | 623 | 43% | 86% | 48% | 21 |
 | guardkit | stage1 electric/normal | 343 | 38% | 79% | 43% | 24 |
 | poxspire | final poison | 523 | 38% | 89% | 53% | 18 |
 | wynclipse | final light/dark | 497 | 28% | 78% | 42% | 27 |
 | tenebrit | stage1 dark/poison | 341 | 35% | 77% | 42% | 22 |
 | aurapuff | single light | 497 | 52% | 77% | 42% | 26 |
 | bloomote | stage1 psychic | 336 | 27% | 74% | 40% | 19 |
-| bullarcher | final water | 526 | 43% | 87% | 55% | 23 |
-| brazflit | stage1 bug/fire | 293 | 22% | 57% | 24% | 23 |
+| stumpwarden | legendary grass | 623 | 43% | 81% | 48% | 21 |
 | hauntumbra | final psychic/dark | 530 | 50% | 89% | 56% | 35 |
+| brazflit | stage1 bug/fire | 293 | 22% | 57% | 24% | 23 |
 | hauntcandle | final ghost/light | 530 | 50% | 88% | 56% | 25 |
 | gelivolt | final electric/ice | 521 | 68% | 84% | 53% | 25 |
+| kizzcap | stage1 grass/electric | 349 | 48% | 76% | 45% | 21 |
 
 | Weakest for their total | Stage, types | Base total | Band position | Win rate | Predicted | Games |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -84,12 +84,12 @@ Stat bands: 0 catalog forms outside the stat-total bands. The tables rank forms 
 | slushtusk | legendary ice/water | 629 | 49% | 14% | 51% | 28 |
 | humdrom | stage1 psychic | 345 | 42% | 9% | 44% | 23 |
 | marblenip | stage1 rock | 338 | 30% | 8% | 41% | 24 |
+| sunsabre | final fighting/light | 527 | 78% | 22% | 55% | 18 |
 | mudvault | final terra/bug | 541 | 68% | 29% | 61% | 21 |
 | squallow | legendary air/water | 642 | 62% | 26% | 57% | 23 |
 | digboulder | final rock/terra | 519 | 65% | 21% | 52% | 19 |
 | vanaguard | final metal/rock | 517 | 62% | 21% | 51% | 24 |
 | tizzhawk | final air/bug | 498 | 30% | 13% | 43% | 23 |
-| sheafwyrm | legendary dragon/grass | 603 | 23% | 10% | 39% | 30 |
 | outbastion | final fighting/rock | 515 | 58% | 21% | 50% | 24 |
 | dolmenhide | legendary rock | 651 | 71% | 32% | 61% | 25 |
 
@@ -99,23 +99,23 @@ Moves carried by at least 20 Kindrels (93 moves). "Win rate when used" is the sh
 
 | Most used per carrier | Type, category, power | Carried | Uses | Uses per carrier | Win rate when used |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| fin-blade | water physical 85 | 78 | 169 | 2.17 | 65% ± 12 |
-| wraith-raid | ghost physical 85 | 253 | 430 | 1.70 | 52% ± 7 |
-| tidal-mend | water status 0 | 444 | 740 | 1.67 | 60% ± 6 |
-| piston-drive | metal physical 100 | 77 | 128 | 1.66 | 56% ± 13 |
-| riptide-rush | water physical 100 | 100 | 161 | 1.61 | 45% ± 11 |
-| mind-spike | psychic special 90 | 1142 | 1776 | 1.56 | 54% ± 4 |
-| guard-breaker | fighting physical 80 | 839 | 1293 | 1.54 | 47% ± 4 |
-| blight-pulse | poison special 90 | 1038 | 1594 | 1.54 | 50% ± 4 |
-| tremor-stomp | terra physical 100 | 36 | 55 | 1.53 | 37% ± 17 |
-| husk-breaker | bug physical 85 | 146 | 215 | 1.47 | 43% ± 10 |
+| fin-blade | water physical 85 | 78 | 168 | 2.15 | 61% ± 12 |
+| riptide-rush | water physical 100 | 100 | 167 | 1.67 | 44% ± 11 |
+| piston-drive | metal physical 100 | 77 | 126 | 1.64 | 47% ± 14 |
+| tremor-stomp | terra physical 100 | 36 | 58 | 1.61 | 40% ± 18 |
+| wraith-raid | ghost physical 85 | 253 | 406 | 1.60 | 51% ± 7 |
+| guard-breaker | fighting physical 80 | 839 | 1335 | 1.59 | 47% ± 4 |
+| husk-breaker | bug physical 85 | 146 | 231 | 1.58 | 47% ± 10 |
+| tidal-mend | water status 0 | 444 | 695 | 1.57 | 55% ± 6 |
+| blight-pulse | poison special 90 | 1038 | 1604 | 1.55 | 51% ± 4 |
+| mind-spike | psychic special 90 | 1142 | 1759 | 1.54 | 55% ± 4 |
 
 | Least used per carrier | Type, category, power | Carried | Uses | Uses per carrier | Win rate when used |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | wildwood-rite | grass status 0 | 408 | 0 | 0.00 | 0% ± 100 |
+| favouring-wind | air status 0 | 231 | 0 | 0.00 | 0% ± 100 |
 | bracing-stance | normal status 0 | 1208 | 0 | 0.00 | 0% ± 100 |
 | mindfield-weave | psychic status 0 | 591 | 0 | 0.00 | 0% ± 100 |
-| lumen-ward | light status 0 | 552 | 0 | 0.00 | 0% ± 100 |
 | dark-scheme | dark status 0 | 565 | 0 | 0.00 | 0% ± 100 |
 | charged-field | electric status 0 | 666 | 0 | 0.00 | 0% ± 100 |
 | hoard-guard | dragon status 0 | 466 | 0 | 0.00 | 0% ± 100 |
@@ -125,29 +125,29 @@ Moves carried by at least 20 Kindrels (93 moves). "Win rate when used" is the sh
 
 | Highest win contribution | Type, category, power | Carried | Uses | Uses per carrier | Win rate when used |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| soul-siphon | ghost special 80 | 118 | 159 | 1.35 | 70% ± 12 |
-| fin-blade | water physical 85 | 78 | 169 | 2.17 | 65% ± 12 |
-| phantom-surge | ghost special 100 | 743 | 902 | 1.21 | 61% ± 4 |
-| tidal-mend | water status 0 | 444 | 740 | 1.67 | 60% ± 6 |
-| steady-breath | normal status 0 | 665 | 408 | 0.61 | 58% ± 7 |
-| clear-mind | psychic status 0 | 606 | 176 | 0.29 | 57% ± 10 |
-| piston-drive | metal physical 100 | 77 | 128 | 1.66 | 56% ± 13 |
-| dawn-ray | light special 90 | 1851 | 1628 | 0.88 | 56% ± 4 |
-| pulsar-burst | astra special 100 | 365 | 491 | 1.35 | 55% ± 6 |
-| mind-spike | psychic special 90 | 1142 | 1776 | 1.56 | 54% ± 4 |
+| soul-siphon | ghost special 80 | 118 | 151 | 1.28 | 64% ± 13 |
+| phantom-surge | ghost special 100 | 743 | 909 | 1.22 | 62% ± 5 |
+| clear-mind | psychic status 0 | 606 | 169 | 0.28 | 61% ± 11 |
+| fin-blade | water physical 85 | 78 | 168 | 2.15 | 61% ± 12 |
+| steady-breath | normal status 0 | 665 | 395 | 0.59 | 58% ± 7 |
+| pulsar-burst | astra special 100 | 365 | 487 | 1.33 | 57% ± 6 |
+| blaze-rush | fire physical 85 | 302 | 291 | 0.96 | 56% ± 8 |
+| dawn-ray | light special 90 | 1851 | 1589 | 0.86 | 56% ± 4 |
+| bedrock-pulse | terra special 90 | 2031 | 1582 | 0.78 | 55% ± 3 |
+| umbral-wave | dark special 90 | 1079 | 1341 | 1.24 | 55% ± 4 |
 
 | Lowest win contribution | Type, category, power | Carried | Uses | Uses per carrier | Win rate when used |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| skyrend-dive | dragon physical 100 | 149 | 191 | 1.28 | 34% ± 9 |
-| tremor-stomp | terra physical 100 | 36 | 55 | 1.53 | 37% ± 17 |
-| purge-draught | poison status 0 | 531 | 148 | 0.28 | 38% ± 12 |
-| ambush-maul | dark physical 85 | 123 | 108 | 0.88 | 40% ± 13 |
-| crag-crash | rock physical 85 | 199 | 129 | 0.65 | 43% ± 10 |
-| husk-breaker | bug physical 85 | 146 | 215 | 1.47 | 43% ± 10 |
-| bolide-crash | astra physical 85 | 198 | 78 | 0.39 | 45% ± 14 |
-| riptide-rush | water physical 100 | 100 | 161 | 1.61 | 45% ± 11 |
-| radiant-rush | light physical 100 | 202 | 163 | 0.81 | 45% ± 10 |
-| crystal-ray | rock special 90 | 2157 | 1938 | 0.90 | 46% ± 3 |
+| skyrend-dive | dragon physical 100 | 149 | 183 | 1.23 | 35% ± 9 |
+| purge-draught | poison status 0 | 531 | 151 | 0.28 | 38% ± 12 |
+| ambush-maul | dark physical 85 | 123 | 114 | 0.93 | 38% ± 12 |
+| tremor-stomp | terra physical 100 | 36 | 58 | 1.61 | 40% ± 18 |
+| crag-crash | rock physical 85 | 199 | 141 | 0.71 | 44% ± 10 |
+| riptide-rush | water physical 100 | 100 | 167 | 1.67 | 44% ± 11 |
+| bolide-crash | astra physical 85 | 198 | 79 | 0.40 | 45% ± 14 |
+| radiant-rush | light physical 100 | 202 | 160 | 0.79 | 45% ± 10 |
+| magnetic-lance | metal special 85 | 1076 | 1107 | 1.03 | 45% ± 4 |
+| crystal-ray | rock special 90 | 2157 | 1907 | 0.88 | 46% ± 3 |
 
 ## 4. Learnset coverage
 
@@ -157,20 +157,20 @@ Moves carried by at least 20 Kindrels (93 moves). "Win rate when used" is the sh
 | noStab | 0 | – |
 | oneAttackType | 0 | – |
 | lateFirstAttack | 0 | – |
-| offStatStab | 135 | algiloth (physical (atk 110, spa 82): frost-lance); axowraith (special (atk 91, spa 113): wraith-raid); bathyseer (special (atk 102, spa 157): telekinetic-slam); bitternight (physical (atk 86, spa 64): umbral-wave, gale-slice); bladewing (physical (atk 83, spa 63): magnetic-lance, gale-slice); bogdragoon (physical (atk 123, spa 77): ancestral-blast) |
+| offStatStab | 133 | algiloth (physical (atk 110, spa 82): frost-lance); axowraith (special (atk 91, spa 113): wraith-raid); bathyseer (special (atk 102, spa 157): telekinetic-slam); bitternight (physical (atk 86, spa 64): umbral-wave, gale-slice); bladewing (physical (atk 83, spa 63): magnetic-lance, gale-slice); bogdragoon (physical (atk 123, spa 77): ancestral-blast) |
 
 ## 5. Trainer Calls
 
 Mirror teams (the same six evolved forms on both sides), band k = 4, every Call of the format on both sides. Share = uses per side-turn. Target: no Call above about 20% of AI turns.
 
-| Format, tier | Battles | analyse | brace | focus | rally | recover | withdraw | All Calls |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| singles 1 | 200 | 0.0% | 0.0% | 0.0% | 3.5% | 0.0% | 0.0% | 3.5% |
-| singles 2 | 200 | 0.0% | 0.0% | 0.0% | 5.3% | 0.7% | 11.0% | 16.9% |
-| singles 3 | 120 | 0.0% | 15.6% | 0.0% | 0.0% | 0.2% | 19.9% | 35.7% |
-| singles 4 | 40 | 4.4% | 15.4% | 0.0% | 2.0% | 0.2% | 22.0% | 44.0% |
-| doubles 2 | 60 | 0.0% | 0.0% | 0.0% | 8.3% | 1.1% | 8.4% | 17.8% |
-| doubles 3 | 40 | 0.0% | 14.5% | 0.2% | 0.0% | 0.4% | 14.6% | 29.7% |
+| Format, tier | Battles | analyse | brace | disrupt | focus | rally | recover | withdraw | All Calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| singles 1 | 200 | 0.0% | 0.0% | 0.0% | 0.0% | 3.4% | 0.0% | 0.0% | 3.4% |
+| singles 2 | 200 | 0.0% | 0.0% | 0.0% | 0.0% | 5.2% | 0.6% | 11.2% | 17.0% |
+| singles 3 | 120 | 0.0% | 15.7% | 0.0% | 0.0% | 0.0% | 0.2% | 19.8% | 35.7% |
+| singles 4 | 40 | 4.7% | 15.2% | 0.1% | 0.1% | 2.0% | 0.2% | 21.8% | 44.0% |
+| doubles 2 | 60 | 0.0% | 0.0% | 0.0% | 0.0% | 8.4% | 0.8% | 8.2% | 17.5% |
+| doubles 3 | 40 | 0.0% | 14.3% | 0.0% | 0.1% | 0.0% | 0.4% | 14.7% | 29.6% |
 
 ## 6. Combos
 
@@ -178,27 +178,27 @@ Mirror teams where every Kindrel carries two catalog combos whose four moves are
 
 | Arm | Tier | Battles | Tested side wins | Combos per side-turn (tested, other) | Reactive fired per arming |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| combosOnVsOff | 2 | 120 | 84% ± 7 | 0.180, 0.000 | – |
-| reactiveVsSequential | 2 | 120 | 27% ± 8 | 0.140, 0.182 | 72% |
-| reactiveVsOff | 2 | 120 | 63% ± 9 | 0.134, 0.000 | 60% |
-| cappedVsUncapped | 2 | 120 | 53% ± 9 | 0.037, 0.037 | – |
-| cappedOnVsOff | 2 | 120 | 60% ± 9 | 0.034, 0.000 | – |
-| combosOnVsOff | 3 | 60 | 87% ± 9 | 0.216, 0.000 | – |
-| reactiveVsSequential | 3 | 60 | 25% ± 11 | 0.174, 0.231 | 71% |
-| reactiveVsOff | 3 | 60 | 68% ± 12 | 0.198, 0.000 | 74% |
-| cappedVsUncapped | 3 | 60 | 47% ± 13 | 0.044, 0.044 | – |
+| combosOnVsOff | 2 | 120 | 84% ± 7 | 0.181, 0.000 | – |
+| reactiveVsSequential | 2 | 120 | 25% ± 8 | 0.144, 0.187 | 72% |
+| reactiveVsOff | 2 | 120 | 60% ± 9 | 0.136, 0.000 | 61% |
+| cappedVsUncapped | 2 | 120 | 55% ± 9 | 0.037, 0.037 | – |
+| cappedOnVsOff | 2 | 120 | 61% ± 9 | 0.034, 0.000 | – |
+| combosOnVsOff | 3 | 60 | 82% ± 10 | 0.222, 0.000 | – |
+| reactiveVsSequential | 3 | 60 | 27% ± 11 | 0.179, 0.229 | 72% |
+| reactiveVsOff | 3 | 60 | 70% ± 12 | 0.202, 0.000 | 73% |
+| cappedVsUncapped | 3 | 60 | 45% ± 13 | 0.044, 0.044 | – |
 | cappedOnVsOff | 3 | 60 | 48% ± 13 | 0.046, 0.000 | – |
 
 Cooperative combos (doubles): partners split two catalog recipes; the tested side may call Coordinate, the other may not. "Forced" adds Coordinate whenever both partners attack one foe and the side has the CP (a measuring device, not an AI).
 
 | Tier | Forced | Recipes | Battles | Tested side wins | Coordinate per side-turn | Cooperative combos per battle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2 | no | all | 100 | 59% ± 10 | 0.0% | 0.00 |
-| 2 | yes | all | 100 | 56% ± 10 | 6.6% | 0.17 |
-| 2 | yes | attack pairs | 100 | 52% ± 10 | 11.6% | 0.28 |
-| 3 | no | all | 60 | 43% ± 13 | 0.0% | 0.00 |
-| 3 | yes | all | 60 | 42% ± 12 | 3.3% | 0.10 |
-| 3 | yes | attack pairs | 60 | 57% ± 13 | 5.3% | 0.15 |
+| 2 | no | all | 100 | 56% ± 10 | 0.0% | 0.00 |
+| 2 | yes | all | 100 | 56% ± 10 | 6.8% | 0.13 |
+| 2 | yes | attack pairs | 100 | 51% ± 10 | 11.6% | 0.29 |
+| 3 | no | all | 60 | 47% ± 13 | 0.0% | 0.00 |
+| 3 | yes | all | 60 | 42% ± 12 | 3.6% | 0.08 |
+| 3 | yes | attack pairs | 60 | 54% ± 13 | 5.2% | 0.17 |
 
 ## 7. Difficulty curve
 
@@ -208,24 +208,24 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 0 | 58% | 0% | 0% | 0% | 0 |
 | 1 | 75% | 0% | 0% | 0% | 0 |
-| 2 | 58% | 0% | 0% | 1% | 0 |
-| 3 | 42% | 0% | 1% | 1% | 0 |
-| 4 | 42% | 0% | 2% | 8% | 0 |
+| 2 | 58% | 0% | 0% | 4% | 0 |
+| 3 | 33% | 0% | 0% | 1% | 0 |
+| 4 | 42% | 0% | 2% | 10% | 0 |
 | 5 | 33% | 0% | 3% | 21% | 0 |
-| 6 | 42% | 0% | 3% | 21% | 0 |
-| 7 | 17% | 0% | 14% | 22% | 0 |
+| 6 | 25% | 0% | 1% | 17% | 0 |
+| 7 | 17% | 0% | 13% | 15% | 0 |
 
 | k | Battle | Foe AI tier | Levels (player, foe ace) | Player wins |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | hall 1 | 2 | 13, 13 | 67% ± 27 |
 | 0 | hall 2 | 2 | 17, 17 | 58% ± 28 |
-| 0 | hall 3 | 2 | 21, 21 | 58% ± 28 |
+| 0 | hall 3 | 2 | 21, 21 | 67% ± 27 |
 | 0 | hall 4 | 2 | 26, 26 | 100% ± 0 |
-| 0 | hall 5 | 2 | 30, 30 | 67% ± 27 |
+| 0 | hall 5 | 2 | 30, 30 | 75% ± 25 |
 | 0 | hall 6 | 2 | 34, 34 | 92% ± 16 |
 | 0 | round 1 (D) | 1 | 36, 32 | 100% ± 0 |
 | 0 | round 2 (C) | 2 | 36, 34 | 83% ± 21 |
-| 0 | round 3 (B) | 2 | 36, 35 | 83% ± 21 |
+| 0 | round 3 (B) | 2 | 36, 35 | 67% ± 27 |
 | 0 | round 4 (A) | 3 | 36, 37 | 0% ± 0 |
 | 0 | round 5 (S) | 3 | 36, 38 | 0% ± 0 |
 | 0 | round 6 (S) | 3 | 36, 38 | 0% ± 0 |
@@ -248,8 +248,8 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 1 | round 5 (S) | 3 | 71, 73 | 0% ± 0 |
 | 1 | round 6 (S) | 3 | 71, 73 | 0% ± 0 |
 | 1 | council 1 | 3 | 71, 73 | 0% ± 0 |
-| 1 | council 2 | 3 | 71, 74 | 0% ± 0 |
-| 1 | council 3 | 3 | 71, 74 | 0% ± 0 |
+| 1 | council 2 | 3 | 71, 74 | 8% ± 16 |
+| 1 | council 3 | 3 | 71, 74 | 8% ± 16 |
 | 1 | council 4 | 3 | 71, 75 | 0% ± 0 |
 | 1 | champion | 3 | 71, 75 | 0% ± 0 |
 | 1 | rival | 3 | 71, 75 | 0% ± 0 |
@@ -258,35 +258,35 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 2 | hall 3 | 2 | 91, 91 | 100% ± 0 |
 | 2 | hall 4 | 2 | 97, 97 | 100% ± 0 |
 | 2 | hall 5 | 2 | 102, 102 | 58% ± 28 |
-| 2 | hall 6 | 2 | 108, 108 | 83% ± 21 |
+| 2 | hall 6 | 2 | 108, 108 | 92% ± 16 |
 | 2 | round 1 (D) | 1 | 110, 105 | 100% ± 0 |
 | 2 | round 2 (C) | 2 | 110, 107 | 92% ± 16 |
-| 2 | round 3 (B) | 2 | 110, 109 | 75% ± 25 |
+| 2 | round 3 (B) | 2 | 110, 109 | 58% ± 28 |
 | 2 | round 4 (A) | 3 | 110, 111 | 17% ± 21 |
 | 2 | round 5 (S) | 3 | 110, 113 | 0% ± 0 |
 | 2 | round 6 (S) | 3 | 110, 113 | 0% ± 0 |
-| 2 | council 1 | 3 | 110, 113 | 8% ± 16 |
-| 2 | council 2 | 3 | 110, 114 | 8% ± 16 |
-| 2 | council 3 | 3 | 110, 114 | 8% ± 16 |
+| 2 | council 1 | 3 | 110, 113 | 17% ± 21 |
+| 2 | council 2 | 3 | 110, 114 | 0% ± 0 |
+| 2 | council 3 | 3 | 110, 114 | 17% ± 21 |
 | 2 | council 4 | 3 | 110, 115 | 17% ± 21 |
 | 2 | champion | 3 | 110, 115 | 17% ± 21 |
-| 2 | rival | 3 | 110, 115 | 8% ± 16 |
+| 2 | rival | 3 | 110, 115 | 25% ± 25 |
 | 3 | hall 1 | 3 | 118, 118 | 92% ± 16 |
 | 3 | hall 2 | 3 | 125, 125 | 67% ± 27 |
 | 3 | hall 3 | 3 | 131, 131 | 83% ± 21 |
 | 3 | hall 4 | 3 | 138, 138 | 100% ± 0 |
-| 3 | hall 5 | 3 | 144, 144 | 42% ± 28 |
-| 3 | hall 6 | 3 | 151, 151 | 67% ± 27 |
+| 3 | hall 5 | 3 | 144, 144 | 33% ± 27 |
+| 3 | hall 6 | 3 | 151, 151 | 75% ± 25 |
 | 3 | round 1 (D) | 2 | 154, 148 | 100% ± 0 |
-| 3 | round 2 (C) | 3 | 154, 150 | 50% ± 28 |
+| 3 | round 2 (C) | 3 | 154, 150 | 58% ± 28 |
 | 3 | round 3 (B) | 3 | 154, 153 | 8% ± 16 |
-| 3 | round 4 (A) | 4 | 154, 155 | 17% ± 21 |
+| 3 | round 4 (A) | 4 | 154, 155 | 8% ± 16 |
 | 3 | round 5 (S) | 4 | 154, 157 | 8% ± 16 |
 | 3 | round 6 (S) | 4 | 154, 157 | 17% ± 21 |
-| 3 | council 1 | 4 | 154, 158 | 25% ± 25 |
-| 3 | council 2 | 4 | 154, 158 | 33% ± 27 |
+| 3 | council 1 | 4 | 154, 158 | 8% ± 16 |
+| 3 | council 2 | 4 | 154, 158 | 42% ± 28 |
 | 3 | council 3 | 4 | 154, 159 | 33% ± 27 |
-| 3 | council 4 | 4 | 154, 159 | 33% ± 27 |
+| 3 | council 4 | 4 | 154, 159 | 25% ± 25 |
 | 3 | champion | 4 | 154, 160 | 8% ± 16 |
 | 3 | rival | 4 | 154, 160 | 17% ± 21 |
 | 4 | hall 1 | 3 | 165, 165 | 100% ± 0 |
@@ -298,68 +298,68 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 4 | round 1 (D) | 2 | 204, 197 | 100% ± 0 |
 | 4 | round 2 (C) | 3 | 204, 200 | 75% ± 25 |
 | 4 | round 3 (B) | 3 | 204, 202 | 50% ± 28 |
-| 4 | round 4 (A) | 4 | 204, 205 | 33% ± 27 |
+| 4 | round 4 (A) | 4 | 204, 205 | 42% ± 28 |
 | 4 | round 5 (S) | 4 | 204, 207 | 0% ± 0 |
 | 4 | round 6 (S) | 4 | 204, 207 | 0% ± 0 |
 | 4 | council 1 | 4 | 204, 207 | 67% ± 27 |
 | 4 | council 2 | 4 | 204, 208 | 42% ± 28 |
-| 4 | council 3 | 4 | 204, 209 | 33% ± 27 |
-| 4 | council 4 | 4 | 204, 209 | 25% ± 25 |
+| 4 | council 3 | 4 | 204, 209 | 42% ± 28 |
+| 4 | council 4 | 4 | 204, 209 | 17% ± 21 |
 | 4 | champion | 4 | 204, 210 | 25% ± 25 |
-| 4 | rival | 4 | 204, 210 | 33% ± 27 |
+| 4 | rival | 4 | 204, 210 | 42% ± 28 |
 | 5 | hall 1 | 3 | 216, 216 | 92% ± 16 |
 | 5 | hall 2 | 3 | 226, 226 | 58% ± 28 |
 | 5 | hall 3 | 3 | 235, 235 | 33% ± 27 |
-| 5 | hall 4 | 3 | 245, 245 | 50% ± 28 |
-| 5 | hall 5 | 3 | 255, 255 | 83% ± 21 |
+| 5 | hall 4 | 3 | 245, 245 | 42% ± 28 |
+| 5 | hall 5 | 3 | 255, 255 | 92% ± 16 |
 | 5 | round 1 (D) | 2 | 258, 251 | 100% ± 0 |
 | 5 | round 2 (C) | 3 | 258, 254 | 83% ± 21 |
 | 5 | round 3 (B) | 3 | 258, 257 | 42% ± 28 |
 | 5 | round 4 (A) | 4 | 258, 259 | 33% ± 27 |
 | 5 | round 5 (S) | 4 | 258, 262 | 0% ± 0 |
 | 5 | round 6 (S) | 4 | 258, 262 | 0% ± 0 |
-| 5 | council 1 | 4 | 258, 262 | 42% ± 28 |
+| 5 | council 1 | 4 | 258, 262 | 50% ± 28 |
 | 5 | council 2 | 4 | 258, 263 | 42% ± 28 |
 | 5 | council 3 | 4 | 258, 264 | 25% ± 25 |
-| 5 | council 4 | 4 | 258, 264 | 67% ± 27 |
+| 5 | council 4 | 4 | 258, 264 | 58% ± 28 |
 | 5 | champion | 4 | 258, 265 | 50% ± 28 |
 | 5 | rival | 4 | 258, 265 | 42% ± 28 |
 | 6 | hall 1 | 4 | 273, 273 | 100% ± 0 |
 | 6 | hall 2 | 4 | 279, 279 | 100% ± 0 |
-| 6 | hall 3 | 4 | 286, 286 | 58% ± 28 |
-| 6 | hall 4 | 4 | 293, 293 | 42% ± 28 |
-| 6 | hall 5 | 4 | 300, 300 | 75% ± 25 |
-| 6 | hall 6 | 4 | 307, 307 | 67% ± 27 |
-| 6 | hall 7 | 4 | 314, 314 | 75% ± 25 |
+| 6 | hall 3 | 4 | 286, 286 | 50% ± 28 |
+| 6 | hall 4 | 4 | 293, 293 | 25% ± 25 |
+| 6 | hall 5 | 4 | 300, 300 | 83% ± 21 |
+| 6 | hall 6 | 4 | 307, 307 | 75% ± 25 |
+| 6 | hall 7 | 4 | 314, 314 | 58% ± 28 |
 | 6 | round 1 (D) | 3 | 318, 310 | 58% ± 28 |
 | 6 | round 2 (C) | 4 | 318, 313 | 58% ± 28 |
-| 6 | round 3 (B) | 4 | 318, 316 | 33% ± 27 |
-| 6 | round 4 (A) | 4 | 318, 319 | 8% ± 16 |
+| 6 | round 3 (B) | 4 | 318, 316 | 42% ± 28 |
+| 6 | round 4 (A) | 4 | 318, 319 | 17% ± 21 |
 | 6 | round 5 (S) | 4 | 318, 321 | 0% ± 0 |
 | 6 | round 6 (S) | 4 | 318, 321 | 0% ± 0 |
-| 6 | council 1 | 4 | 318, 322 | 25% ± 25 |
-| 6 | council 2 | 4 | 318, 323 | 42% ± 28 |
-| 6 | council 3 | 4 | 318, 324 | 42% ± 28 |
-| 6 | council 4 | 4 | 318, 324 | 58% ± 28 |
-| 6 | champion | 4 | 318, 325 | 42% ± 28 |
+| 6 | council 1 | 4 | 318, 322 | 33% ± 27 |
+| 6 | council 2 | 4 | 318, 323 | 25% ± 25 |
+| 6 | council 3 | 4 | 318, 324 | 33% ± 27 |
+| 6 | council 4 | 4 | 318, 324 | 50% ± 28 |
+| 6 | champion | 4 | 318, 325 | 33% ± 27 |
 | 6 | rival | 4 | 318, 325 | 50% ± 28 |
 | 7 | hall 1 | 4 | 334, 334 | 100% ± 0 |
 | 7 | hall 2 | 4 | 345, 345 | 92% ± 16 |
 | 7 | hall 3 | 4 | 356, 356 | 17% ± 21 |
-| 7 | hall 4 | 4 | 367, 367 | 67% ± 27 |
+| 7 | hall 4 | 4 | 367, 367 | 42% ± 28 |
 | 7 | hall 5 | 4 | 378, 378 | 67% ± 27 |
-| 7 | round 1 (D) | 3 | 382, 374 | 83% ± 21 |
-| 7 | round 2 (C) | 4 | 382, 377 | 92% ± 16 |
-| 7 | round 3 (B) | 4 | 382, 380 | 25% ± 25 |
+| 7 | round 1 (D) | 3 | 382, 374 | 75% ± 25 |
+| 7 | round 2 (C) | 4 | 382, 377 | 83% ± 21 |
+| 7 | round 3 (B) | 4 | 382, 380 | 33% ± 27 |
 | 7 | round 4 (A) | 4 | 382, 384 | 42% ± 28 |
 | 7 | round 5 (S) | 4 | 382, 386 | 25% ± 25 |
 | 7 | round 6 (S) | 4 | 382, 386 | 0% ± 0 |
-| 7 | council 1 | 4 | 382, 387 | 67% ± 27 |
-| 7 | council 2 | 4 | 382, 388 | 83% ± 21 |
-| 7 | council 3 | 4 | 382, 388 | 42% ± 28 |
+| 7 | council 1 | 4 | 382, 387 | 58% ± 28 |
+| 7 | council 2 | 4 | 382, 388 | 75% ± 25 |
+| 7 | council 3 | 4 | 382, 388 | 50% ± 28 |
 | 7 | council 4 | 4 | 382, 389 | 58% ± 28 |
-| 7 | champion | 4 | 382, 390 | 67% ± 27 |
-| 7 | rival | 4 | 382, 390 | 33% ± 27 |
+| 7 | champion | 4 | 382, 390 | 58% ± 28 |
+| 7 | rival | 4 | 382, 390 | 25% ± 25 |
 
 ### expert player (AI tier 3) on normal, 12 runs per battle
 
@@ -367,12 +367,12 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 0 | 50% | 0% | 0% | 0% | 0 |
 | 1 | 83% | 0% | 0% | 0% | 0 |
-| 2 | 83% | 2% | 5% | 17% | 0 |
-| 3 | 75% | 1% | 15% | 38% | 0 |
-| 4 | 75% | 0% | 12% | 44% | 0 |
-| 5 | 75% | 1% | 30% | 69% | 0 |
-| 6 | 50% | 1% | 40% | 76% | 0 |
-| 7 | 58% | 1% | 56% | 50% | 0 |
+| 2 | 83% | 3% | 3% | 15% | 0 |
+| 3 | 83% | 1% | 12% | 35% | 0 |
+| 4 | 75% | 0% | 16% | 56% | 0 |
+| 5 | 75% | 1% | 35% | 76% | 0 |
+| 6 | 50% | 0% | 53% | 69% | 0 |
+| 7 | 58% | 1% | 50% | 61% | 0 |
 
 | k | Battle | Foe AI tier | Levels (player, foe ace) | Player wins |
 | --- | ---: | ---: | ---: | ---: |
@@ -384,7 +384,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 0 | hall 6 | 2 | 34, 34 | 92% ± 16 |
 | 0 | round 1 (D) | 1 | 36, 32 | 100% ± 0 |
 | 0 | round 2 (C) | 2 | 36, 34 | 100% ± 0 |
-| 0 | round 3 (B) | 2 | 36, 35 | 75% ± 25 |
+| 0 | round 3 (B) | 2 | 36, 35 | 83% ± 21 |
 | 0 | round 4 (A) | 3 | 36, 37 | 0% ± 0 |
 | 0 | round 5 (S) | 3 | 36, 38 | 0% ± 0 |
 | 0 | round 6 (S) | 3 | 36, 38 | 0% ± 0 |
@@ -401,12 +401,12 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 1 | hall 5 | 2 | 63, 63 | 83% ± 21 |
 | 1 | hall 6 | 2 | 68, 68 | 100% ± 0 |
 | 1 | round 1 (D) | 1 | 71, 66 | 100% ± 0 |
-| 1 | round 2 (C) | 2 | 71, 68 | 92% ± 16 |
+| 1 | round 2 (C) | 2 | 71, 68 | 83% ± 21 |
 | 1 | round 3 (B) | 2 | 71, 70 | 33% ± 27 |
 | 1 | round 4 (A) | 3 | 71, 71 | 0% ± 0 |
 | 1 | round 5 (S) | 3 | 71, 73 | 0% ± 0 |
 | 1 | round 6 (S) | 3 | 71, 73 | 0% ± 0 |
-| 1 | council 1 | 3 | 71, 73 | 8% ± 16 |
+| 1 | council 1 | 3 | 71, 73 | 17% ± 21 |
 | 1 | council 2 | 3 | 71, 74 | 0% ± 0 |
 | 1 | council 3 | 3 | 71, 74 | 0% ± 0 |
 | 1 | council 4 | 3 | 71, 75 | 0% ± 0 |
@@ -421,67 +421,67 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 2 | round 1 (D) | 1 | 110, 105 | 100% ± 0 |
 | 2 | round 2 (C) | 2 | 110, 107 | 100% ± 0 |
 | 2 | round 3 (B) | 2 | 110, 109 | 100% ± 0 |
-| 2 | round 4 (A) | 3 | 110, 111 | 67% ± 27 |
-| 2 | round 5 (S) | 3 | 110, 113 | 17% ± 21 |
+| 2 | round 4 (A) | 3 | 110, 111 | 75% ± 25 |
+| 2 | round 5 (S) | 3 | 110, 113 | 25% ± 25 |
 | 2 | round 6 (S) | 3 | 110, 113 | 17% ± 21 |
 | 2 | council 1 | 3 | 110, 113 | 50% ± 28 |
 | 2 | council 2 | 3 | 110, 114 | 42% ± 28 |
-| 2 | council 3 | 3 | 110, 114 | 58% ± 28 |
-| 2 | council 4 | 3 | 110, 115 | 42% ± 28 |
+| 2 | council 3 | 3 | 110, 114 | 50% ± 28 |
+| 2 | council 4 | 3 | 110, 115 | 33% ± 27 |
 | 2 | champion | 3 | 110, 115 | 25% ± 25 |
-| 2 | rival | 3 | 110, 115 | 67% ± 27 |
+| 2 | rival | 3 | 110, 115 | 58% ± 28 |
 | 3 | hall 1 | 3 | 118, 118 | 100% ± 0 |
-| 3 | hall 2 | 3 | 125, 125 | 75% ± 25 |
+| 3 | hall 2 | 3 | 125, 125 | 83% ± 21 |
 | 3 | hall 3 | 3 | 131, 131 | 100% ± 0 |
 | 3 | hall 4 | 3 | 138, 138 | 100% ± 0 |
 | 3 | hall 5 | 3 | 144, 144 | 83% ± 21 |
 | 3 | hall 6 | 3 | 151, 151 | 100% ± 0 |
 | 3 | round 1 (D) | 2 | 154, 148 | 100% ± 0 |
 | 3 | round 2 (C) | 3 | 154, 150 | 100% ± 0 |
-| 3 | round 3 (B) | 3 | 154, 153 | 67% ± 27 |
+| 3 | round 3 (B) | 3 | 154, 153 | 75% ± 25 |
 | 3 | round 4 (A) | 4 | 154, 155 | 67% ± 27 |
 | 3 | round 5 (S) | 4 | 154, 157 | 17% ± 21 |
-| 3 | round 6 (S) | 4 | 154, 157 | 8% ± 16 |
-| 3 | council 1 | 4 | 154, 158 | 58% ± 28 |
+| 3 | round 6 (S) | 4 | 154, 157 | 17% ± 21 |
+| 3 | council 1 | 4 | 154, 158 | 42% ± 28 |
 | 3 | council 2 | 4 | 154, 158 | 67% ± 27 |
 | 3 | council 3 | 4 | 154, 159 | 75% ± 25 |
-| 3 | council 4 | 4 | 154, 159 | 50% ± 28 |
-| 3 | champion | 4 | 154, 160 | 75% ± 25 |
-| 3 | rival | 4 | 154, 160 | 50% ± 28 |
+| 3 | council 4 | 4 | 154, 159 | 58% ± 28 |
+| 3 | champion | 4 | 154, 160 | 83% ± 21 |
+| 3 | rival | 4 | 154, 160 | 42% ± 28 |
 | 4 | hall 1 | 3 | 165, 165 | 100% ± 0 |
 | 4 | hall 2 | 3 | 172, 172 | 92% ± 16 |
 | 4 | hall 3 | 3 | 179, 179 | 92% ± 16 |
 | 4 | hall 4 | 3 | 186, 186 | 100% ± 0 |
 | 4 | hall 5 | 3 | 193, 193 | 75% ± 25 |
-| 4 | hall 6 | 3 | 200, 200 | 92% ± 16 |
+| 4 | hall 6 | 3 | 200, 200 | 100% ± 0 |
 | 4 | round 1 (D) | 2 | 204, 197 | 100% ± 0 |
 | 4 | round 2 (C) | 3 | 204, 200 | 100% ± 0 |
-| 4 | round 3 (B) | 3 | 204, 202 | 75% ± 25 |
-| 4 | round 4 (A) | 4 | 204, 205 | 42% ± 28 |
+| 4 | round 3 (B) | 3 | 204, 202 | 83% ± 21 |
+| 4 | round 4 (A) | 4 | 204, 205 | 50% ± 28 |
 | 4 | round 5 (S) | 4 | 204, 207 | 0% ± 0 |
 | 4 | round 6 (S) | 4 | 204, 207 | 8% ± 16 |
-| 4 | council 1 | 4 | 204, 207 | 50% ± 28 |
+| 4 | council 1 | 4 | 204, 207 | 58% ± 28 |
 | 4 | council 2 | 4 | 204, 208 | 67% ± 27 |
-| 4 | council 3 | 4 | 204, 209 | 42% ± 28 |
+| 4 | council 3 | 4 | 204, 209 | 50% ± 28 |
 | 4 | council 4 | 4 | 204, 209 | 83% ± 21 |
-| 4 | champion | 4 | 204, 210 | 58% ± 28 |
-| 4 | rival | 4 | 204, 210 | 75% ± 25 |
+| 4 | champion | 4 | 204, 210 | 67% ± 27 |
+| 4 | rival | 4 | 204, 210 | 83% ± 21 |
 | 5 | hall 1 | 3 | 216, 216 | 100% ± 0 |
 | 5 | hall 2 | 3 | 226, 226 | 92% ± 16 |
 | 5 | hall 3 | 3 | 235, 235 | 75% ± 25 |
 | 5 | hall 4 | 3 | 245, 245 | 92% ± 16 |
-| 5 | hall 5 | 3 | 255, 255 | 100% ± 0 |
+| 5 | hall 5 | 3 | 255, 255 | 92% ± 16 |
 | 5 | round 1 (D) | 2 | 258, 251 | 100% ± 0 |
 | 5 | round 2 (C) | 3 | 258, 254 | 92% ± 16 |
-| 5 | round 3 (B) | 3 | 258, 257 | 92% ± 16 |
+| 5 | round 3 (B) | 3 | 258, 257 | 83% ± 21 |
 | 5 | round 4 (A) | 4 | 258, 259 | 67% ± 27 |
 | 5 | round 5 (S) | 4 | 258, 262 | 17% ± 21 |
-| 5 | round 6 (S) | 4 | 258, 262 | 8% ± 16 |
+| 5 | round 6 (S) | 4 | 258, 262 | 17% ± 21 |
 | 5 | council 1 | 4 | 258, 262 | 83% ± 21 |
-| 5 | council 2 | 4 | 258, 263 | 92% ± 16 |
-| 5 | council 3 | 4 | 258, 264 | 58% ± 28 |
-| 5 | council 4 | 4 | 258, 264 | 67% ± 27 |
-| 5 | champion | 4 | 258, 265 | 75% ± 25 |
+| 5 | council 2 | 4 | 258, 263 | 83% ± 21 |
+| 5 | council 3 | 4 | 258, 264 | 67% ± 27 |
+| 5 | council 4 | 4 | 258, 264 | 75% ± 25 |
+| 5 | champion | 4 | 258, 265 | 83% ± 21 |
 | 5 | rival | 4 | 258, 265 | 92% ± 16 |
 | 6 | hall 1 | 4 | 273, 273 | 92% ± 16 |
 | 6 | hall 2 | 4 | 279, 279 | 100% ± 0 |
@@ -489,35 +489,35 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 6 | hall 4 | 4 | 293, 293 | 50% ± 28 |
 | 6 | hall 5 | 4 | 300, 300 | 92% ± 16 |
 | 6 | hall 6 | 4 | 307, 307 | 92% ± 16 |
-| 6 | hall 7 | 4 | 314, 314 | 92% ± 16 |
-| 6 | round 1 (D) | 3 | 318, 310 | 100% ± 0 |
-| 6 | round 2 (C) | 4 | 318, 313 | 75% ± 25 |
-| 6 | round 3 (B) | 4 | 318, 316 | 50% ± 28 |
-| 6 | round 4 (A) | 4 | 318, 319 | 50% ± 28 |
+| 6 | hall 7 | 4 | 314, 314 | 83% ± 21 |
+| 6 | round 1 (D) | 3 | 318, 310 | 92% ± 16 |
+| 6 | round 2 (C) | 4 | 318, 313 | 67% ± 27 |
+| 6 | round 3 (B) | 4 | 318, 316 | 25% ± 25 |
+| 6 | round 4 (A) | 4 | 318, 319 | 42% ± 28 |
 | 6 | round 5 (S) | 4 | 318, 321 | 17% ± 21 |
 | 6 | round 6 (S) | 4 | 318, 321 | 42% ± 28 |
-| 6 | council 1 | 4 | 318, 322 | 75% ± 25 |
+| 6 | council 1 | 4 | 318, 322 | 83% ± 21 |
 | 6 | council 2 | 4 | 318, 323 | 92% ± 16 |
-| 6 | council 3 | 4 | 318, 324 | 88% ± 19 |
-| 6 | council 4 | 4 | 318, 324 | 67% ± 27 |
+| 6 | council 3 | 4 | 318, 324 | 92% ± 16 |
+| 6 | council 4 | 4 | 318, 324 | 75% ± 25 |
 | 6 | champion | 4 | 318, 325 | 83% ± 21 |
-| 6 | rival | 4 | 318, 325 | 92% ± 16 |
+| 6 | rival | 4 | 318, 325 | 83% ± 21 |
 | 7 | hall 1 | 4 | 334, 334 | 100% ± 0 |
-| 7 | hall 2 | 4 | 345, 345 | 75% ± 25 |
+| 7 | hall 2 | 4 | 345, 345 | 67% ± 27 |
 | 7 | hall 3 | 4 | 356, 356 | 58% ± 28 |
 | 7 | hall 4 | 4 | 367, 367 | 92% ± 16 |
 | 7 | hall 5 | 4 | 378, 378 | 92% ± 16 |
 | 7 | round 1 (D) | 3 | 382, 374 | 100% ± 0 |
 | 7 | round 2 (C) | 4 | 382, 377 | 92% ± 16 |
-| 7 | round 3 (B) | 4 | 382, 380 | 67% ± 27 |
-| 7 | round 4 (A) | 4 | 382, 384 | 67% ± 27 |
-| 7 | round 5 (S) | 4 | 382, 386 | 33% ± 27 |
+| 7 | round 3 (B) | 4 | 382, 380 | 58% ± 28 |
+| 7 | round 4 (A) | 4 | 382, 384 | 50% ± 28 |
+| 7 | round 5 (S) | 4 | 382, 386 | 42% ± 28 |
 | 7 | round 6 (S) | 4 | 382, 386 | 8% ± 16 |
 | 7 | council 1 | 4 | 382, 387 | 92% ± 16 |
 | 7 | council 2 | 4 | 382, 388 | 83% ± 21 |
 | 7 | council 3 | 4 | 382, 388 | 83% ± 21 |
-| 7 | council 4 | 4 | 382, 389 | 88% ± 19 |
-| 7 | champion | 4 | 382, 390 | 75% ± 25 |
+| 7 | council 4 | 4 | 382, 389 | 79% ± 23 |
+| 7 | champion | 4 | 382, 390 | 92% ± 16 |
 | 7 | rival | 4 | 382, 390 | 67% ± 27 |
 
 ### casual player (AI tier 1) on casual, 8 runs per battle
@@ -525,13 +525,13 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | k | Halls: weakest hall | Bracket: 6 in a row | Council: 4 in a row | Final: champion and rival | Errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 0 | 63% | 0% | 0% | 0% | 0 |
-| 1 | 75% | 0% | 0% | 0% | 0 |
+| 1 | 75% | 0% | 0% | 2% | 0 |
 | 2 | 63% | 0% | 0% | 0% | 0 |
 | 3 | 50% | 0% | 0% | 0% | 0 |
 | 4 | 38% | 0% | 0% | 0% | 0 |
 | 5 | 13% | 0% | 0% | 0% | 0 |
-| 6 | 0% | 0% | 0% | 0% | 0 |
-| 7 | 13% | 0% | 0% | 0% | 0 |
+| 6 | 13% | 0% | 0% | 0% | 0 |
+| 7 | 0% | 0% | 0% | 0% | 0 |
 
 | k | Battle | Foe AI tier | Levels (player, foe ace) | Player wins |
 | --- | ---: | ---: | ---: | ---: |
@@ -570,7 +570,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 1 | council 3 | 2 | 71, 74 | 13% ± 23 |
 | 1 | council 4 | 2 | 71, 75 | 0% ± 0 |
 | 1 | champion | 2 | 71, 75 | 13% ± 23 |
-| 1 | rival | 2 | 71, 75 | 0% ± 0 |
+| 1 | rival | 2 | 71, 75 | 13% ± 23 |
 | 2 | hall 1 | 1 | 80, 80 | 100% ± 0 |
 | 2 | hall 2 | 1 | 86, 86 | 88% ± 23 |
 | 2 | hall 3 | 1 | 91, 91 | 100% ± 0 |
@@ -582,12 +582,12 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 2 | round 3 (B) | 1 | 110, 109 | 88% ± 23 |
 | 2 | round 4 (A) | 2 | 110, 111 | 0% ± 0 |
 | 2 | round 5 (S) | 2 | 110, 113 | 0% ± 0 |
-| 2 | round 6 (S) | 2 | 110, 113 | 0% ± 0 |
+| 2 | round 6 (S) | 2 | 110, 113 | 13% ± 23 |
 | 2 | council 1 | 2 | 110, 113 | 25% ± 30 |
 | 2 | council 2 | 2 | 110, 114 | 13% ± 23 |
 | 2 | council 3 | 2 | 110, 114 | 0% ± 0 |
 | 2 | council 4 | 2 | 110, 115 | 13% ± 23 |
-| 2 | champion | 2 | 110, 115 | 0% ± 0 |
+| 2 | champion | 2 | 110, 115 | 13% ± 23 |
 | 2 | rival | 2 | 110, 115 | 0% ± 0 |
 | 3 | hall 1 | 2 | 118, 118 | 100% ± 0 |
 | 3 | hall 2 | 2 | 125, 125 | 63% ± 34 |
@@ -612,9 +612,9 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 4 | hall 3 | 2 | 179, 179 | 75% ± 30 |
 | 4 | hall 4 | 2 | 186, 186 | 100% ± 0 |
 | 4 | hall 5 | 2 | 193, 193 | 38% ± 34 |
-| 4 | hall 6 | 2 | 200, 200 | 75% ± 30 |
+| 4 | hall 6 | 2 | 200, 200 | 88% ± 23 |
 | 4 | round 1 (D) | 1 | 204, 197 | 100% ± 0 |
-| 4 | round 2 (C) | 2 | 204, 200 | 63% ± 34 |
+| 4 | round 2 (C) | 2 | 204, 200 | 75% ± 30 |
 | 4 | round 3 (B) | 2 | 204, 202 | 38% ± 34 |
 | 4 | round 4 (A) | 3 | 204, 205 | 0% ± 0 |
 | 4 | round 5 (S) | 3 | 204, 207 | 0% ± 0 |
@@ -629,28 +629,28 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 5 | hall 2 | 2 | 226, 226 | 50% ± 35 |
 | 5 | hall 3 | 2 | 235, 235 | 25% ± 30 |
 | 5 | hall 4 | 2 | 245, 245 | 13% ± 23 |
-| 5 | hall 5 | 2 | 255, 255 | 100% ± 0 |
+| 5 | hall 5 | 2 | 255, 255 | 88% ± 23 |
 | 5 | round 1 (D) | 1 | 258, 251 | 100% ± 0 |
 | 5 | round 2 (C) | 2 | 258, 254 | 50% ± 35 |
 | 5 | round 3 (B) | 2 | 258, 257 | 0% ± 0 |
 | 5 | round 4 (A) | 3 | 258, 259 | 0% ± 0 |
 | 5 | round 5 (S) | 3 | 258, 262 | 0% ± 0 |
 | 5 | round 6 (S) | 3 | 258, 262 | 0% ± 0 |
-| 5 | council 1 | 3 | 258, 262 | 13% ± 23 |
+| 5 | council 1 | 3 | 258, 262 | 0% ± 0 |
 | 5 | council 2 | 3 | 258, 263 | 13% ± 23 |
 | 5 | council 3 | 3 | 258, 264 | 0% ± 0 |
-| 5 | council 4 | 3 | 258, 264 | 13% ± 23 |
+| 5 | council 4 | 3 | 258, 264 | 0% ± 0 |
 | 5 | champion | 3 | 258, 265 | 13% ± 23 |
 | 5 | rival | 3 | 258, 265 | 0% ± 0 |
 | 6 | hall 1 | 3 | 273, 273 | 88% ± 23 |
 | 6 | hall 2 | 3 | 279, 279 | 100% ± 0 |
-| 6 | hall 3 | 3 | 286, 286 | 38% ± 34 |
+| 6 | hall 3 | 3 | 286, 286 | 50% ± 35 |
 | 6 | hall 4 | 3 | 293, 293 | 13% ± 23 |
-| 6 | hall 5 | 3 | 300, 300 | 38% ± 34 |
+| 6 | hall 5 | 3 | 300, 300 | 25% ± 30 |
 | 6 | hall 6 | 3 | 307, 307 | 13% ± 23 |
-| 6 | hall 7 | 3 | 314, 314 | 0% ± 0 |
-| 6 | round 1 (D) | 2 | 318, 310 | 75% ± 30 |
-| 6 | round 2 (C) | 3 | 318, 313 | 0% ± 0 |
+| 6 | hall 7 | 3 | 314, 314 | 13% ± 23 |
+| 6 | round 1 (D) | 2 | 318, 310 | 63% ± 34 |
+| 6 | round 2 (C) | 3 | 318, 313 | 13% ± 23 |
 | 6 | round 3 (B) | 3 | 318, 316 | 0% ± 0 |
 | 6 | round 4 (A) | 4 | 318, 319 | 0% ± 0 |
 | 6 | round 5 (S) | 4 | 318, 321 | 0% ± 0 |
@@ -664,10 +664,10 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 7 | hall 1 | 3 | 334, 334 | 63% ± 34 |
 | 7 | hall 2 | 3 | 345, 345 | 25% ± 30 |
 | 7 | hall 3 | 3 | 356, 356 | 13% ± 23 |
-| 7 | hall 4 | 3 | 367, 367 | 13% ± 23 |
+| 7 | hall 4 | 3 | 367, 367 | 0% ± 0 |
 | 7 | hall 5 | 3 | 378, 378 | 25% ± 30 |
-| 7 | round 1 (D) | 2 | 382, 374 | 63% ± 34 |
-| 7 | round 2 (C) | 3 | 382, 377 | 13% ± 23 |
+| 7 | round 1 (D) | 2 | 382, 374 | 50% ± 35 |
+| 7 | round 2 (C) | 3 | 382, 377 | 38% ± 34 |
 | 7 | round 3 (B) | 3 | 382, 380 | 0% ± 0 |
 | 7 | round 4 (A) | 4 | 382, 384 | 0% ± 0 |
 | 7 | round 5 (S) | 4 | 382, 386 | 0% ± 0 |
@@ -719,7 +719,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 1 | hall 5 | 4 | 63, 63 | 0% ± 0 |
 | 1 | hall 6 | 4 | 68, 68 | 17% ± 30 |
 | 1 | round 1 (D) | 3 | 71, 66 | 17% ± 30 |
-| 1 | round 2 (C) | 4 | 71, 68 | 33% ± 38 |
+| 1 | round 2 (C) | 4 | 71, 68 | 17% ± 30 |
 | 1 | round 3 (B) | 4 | 71, 70 | 0% ± 0 |
 | 1 | round 4 (A) | 4 | 71, 71 | 0% ± 0 |
 | 1 | round 5 (S) | 4 | 71, 73 | 0% ± 0 |
@@ -745,7 +745,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 2 | council 1 | 4 | 110, 113 | 0% ± 0 |
 | 2 | council 2 | 4 | 110, 114 | 17% ± 30 |
 | 2 | council 3 | 4 | 110, 114 | 0% ± 0 |
-| 2 | council 4 | 4 | 110, 115 | 17% ± 30 |
+| 2 | council 4 | 4 | 110, 115 | 0% ± 0 |
 | 2 | champion | 4 | 110, 115 | 0% ± 0 |
 | 2 | rival | 4 | 110, 115 | 0% ± 0 |
 | 3 | hall 1 | 4 | 118, 118 | 100% ± 0 |
@@ -772,7 +772,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 4 | hall 4 | 4 | 186, 186 | 83% ± 30 |
 | 4 | hall 5 | 4 | 193, 193 | 50% ± 40 |
 | 4 | hall 6 | 4 | 200, 200 | 67% ± 38 |
-| 4 | round 1 (D) | 4 | 204, 197 | 50% ± 40 |
+| 4 | round 1 (D) | 4 | 204, 197 | 33% ± 38 |
 | 4 | round 2 (C) | 4 | 204, 200 | 33% ± 38 |
 | 4 | round 3 (B) | 4 | 204, 202 | 17% ± 30 |
 | 4 | round 4 (A) | 4 | 204, 205 | 0% ± 0 |
@@ -788,8 +788,8 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 5 | hall 2 | 4 | 226, 226 | 50% ± 40 |
 | 5 | hall 3 | 4 | 235, 235 | 17% ± 30 |
 | 5 | hall 4 | 4 | 245, 245 | 0% ± 0 |
-| 5 | hall 5 | 4 | 255, 255 | 17% ± 30 |
-| 5 | round 1 (D) | 4 | 258, 251 | 33% ± 38 |
+| 5 | hall 5 | 4 | 255, 255 | 0% ± 0 |
+| 5 | round 1 (D) | 4 | 258, 251 | 17% ± 30 |
 | 5 | round 2 (C) | 4 | 258, 254 | 0% ± 0 |
 | 5 | round 3 (B) | 4 | 258, 257 | 0% ± 0 |
 | 5 | round 4 (A) | 4 | 258, 259 | 0% ± 0 |
@@ -809,12 +809,12 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 6 | hall 6 | 4 | 307, 307 | 0% ± 0 |
 | 6 | hall 7 | 4 | 314, 314 | 17% ± 30 |
 | 6 | round 1 (D) | 4 | 318, 310 | 17% ± 30 |
-| 6 | round 2 (C) | 4 | 318, 313 | 17% ± 30 |
+| 6 | round 2 (C) | 4 | 318, 313 | 0% ± 0 |
 | 6 | round 3 (B) | 4 | 318, 316 | 0% ± 0 |
 | 6 | round 4 (A) | 4 | 318, 319 | 0% ± 0 |
 | 6 | round 5 (S) | 4 | 318, 321 | 0% ± 0 |
 | 6 | round 6 (S) | 4 | 318, 321 | 0% ± 0 |
-| 6 | council 1 | 4 | 318, 322 | 17% ± 30 |
+| 6 | council 1 | 4 | 318, 322 | 0% ± 0 |
 | 6 | council 2 | 4 | 318, 323 | 0% ± 0 |
 | 6 | council 3 | 4 | 318, 324 | 0% ± 0 |
 | 6 | council 4 | 4 | 318, 324 | 0% ± 0 |
@@ -822,7 +822,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 | 6 | rival | 4 | 318, 325 | 0% ± 0 |
 | 7 | hall 1 | 4 | 334, 334 | 83% ± 30 |
 | 7 | hall 2 | 4 | 345, 345 | 50% ± 40 |
-| 7 | hall 3 | 4 | 356, 356 | 17% ± 30 |
+| 7 | hall 3 | 4 | 356, 356 | 33% ± 38 |
 | 7 | hall 4 | 4 | 367, 367 | 0% ± 0 |
 | 7 | hall 5 | 4 | 378, 378 | 33% ± 38 |
 | 7 | round 1 (D) | 4 | 382, 374 | 17% ± 30 |
@@ -840,7 +840,7 @@ Cooperative combos (doubles): partners split two catalog recipes; the tested sid
 
 ### Against the TC9 targets (as the report reads them)
 - Normal, strategist: halls within 2 expected tries in 3 of 8 regions (the weakest hall decides); championship stages within 3 expected tries in 0 of 24.
-- Normal, expert: halls within 2 expected tries in 8 of 8 regions (the weakest hall decides); championship stages within 3 expected tries in 7 of 24.
+- Normal, expert: halls within 2 expected tries in 8 of 8 regions (the weakest hall decides); championship stages within 3 expected tries in 8 of 24.
 - Casual persona on Casual: 5 of 32 stages cleared within 5 tries with at least even odds.
 - Casual persona on Master: 0 of 8 regions cleared (every stage within 5 tries at even odds); the target is none.
 
@@ -852,24 +852,24 @@ T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 riva
 
 | k | Income | Planned penalties | Simulated penalties | Kit cost | Kit share of net | Balance at end |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 33760 | 5600 | 51203 | 8650 | – | 0 |
+| 0 | 33760 | 5600 | 50896 | 8650 | – | 0 |
 | 1 | 49640 | 8400 | 75770 | 16000 | – | 0 |
-| 2 | 68660 | 11760 | 103759 | 28650 | – | 0 |
-| 3 | 90820 | 15680 | 126641 | 37500 | – | 0 |
-| 4 | 116500 | 20160 | 117934 | 44600 | – | 0 |
-| 5 | 138621 | 25200 | 119458 | 60900 | 318% | 0 |
-| 6 | 186081 | 30800 | 155399 | 80000 | 261% | 0 |
-| 7 | 202211 | 36960 | 151949 | 89800 | 179% | 0 |
+| 2 | 68660 | 11760 | 99685 | 28650 | – | 0 |
+| 3 | 90820 | 15680 | 132481 | 37500 | – | 0 |
+| 4 | 116500 | 20160 | 114046 | 44600 | 1817% | 0 |
+| 5 | 138621 | 25200 | 120026 | 60900 | 328% | 0 |
+| 6 | 186081 | 30800 | 186434 | 80000 | – | 0 |
+| 7 | 202211 | 36960 | 173357 | 89800 | 311% | 0 |
 
 ### expert player on normal
 
 | k | Income | Planned penalties | Simulated penalties | Kit cost | Kit share of net | Balance at end |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 33760 | 5600 | 50294 | 8650 | – | 0 |
-| 1 | 49640 | 8400 | 74275 | 16000 | – | 0 |
-| 2 | 68660 | 11760 | 47179 | 28650 | 133% | 0 |
-| 3 | 90820 | 15680 | 38212 | 37500 | 71% | 15108 |
-| 4 | 116500 | 20160 | 52788 | 44600 | 70% | 34220 |
-| 5 | 138621 | 25200 | 46746 | 60900 | 66% | 65195 |
-| 6 | 186081 | 30800 | 52206 | 80000 | 60% | 119070 |
-| 7 | 202211 | 36960 | 63507 | 89800 | 65% | 167974 |
+| 0 | 33760 | 5600 | 50227 | 8650 | – | 0 |
+| 1 | 49640 | 8400 | 74340 | 16000 | – | 0 |
+| 2 | 68660 | 11760 | 48421 | 28650 | 142% | 0 |
+| 3 | 90820 | 15680 | 39995 | 37500 | 74% | 13325 |
+| 4 | 116500 | 20160 | 45055 | 44600 | 62% | 40170 |
+| 5 | 138621 | 25200 | 44215 | 60900 | 65% | 73676 |
+| 6 | 186081 | 30800 | 59140 | 80000 | 63% | 120617 |
+| 7 | 202211 | 36960 | 60498 | 89800 | 63% | 172530 |
