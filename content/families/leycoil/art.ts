@@ -1,5 +1,6 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ci,
   claws,
   el,
   form,
@@ -8,7 +9,6 @@ import {
   motion,
   pa,
   pc,
-  po,
   provenance,
   px,
   sub,
@@ -16,7 +16,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'leycoil';
-/** Bright copper plates, verdigris legs, cyan sparks, brass coil windings. */
+/** Bright copper plates, verdigris legs, glowing cyan coil windings and joint nodes, brass claws. */
 const palette = { base: '#EC7A2C', second: '#2F8A7C', accent: '#72F0FF', extra: '#F6D58C' };
 type XY = [number, number];
 type P3 = [number, number, number];
@@ -42,15 +42,16 @@ const plates = spine.map(([x, y, w], i) => {
 /** Walking legs: hip under the body, knee out to the side, a clawed foot on the ground. */
 const legs = (pts: XY[][]) => pts.flatMap((p) => jointLeg('second', p, 6.5, { hook: 'second' }));
 
-/** A zigzag spark between the legs: a chunky lightning bolt. */
-const BOLT = [-0.4, -1.5, 0.8, -1.5, 0.3, -0.35, 0.95, -0.35, -0.5, 1.5, -0.05, 0.1, -0.85, 0.1];
-const spark = (x: number, y: number, s: number) =>
-  sub(po('accent', ...BOLT.map((v, i) => Math.round((i % 2 ? y : x) + v * s))), 0.4);
+/** Glowing charge nodes at the joints between back plates. */
+const nodes = spine.slice(1, -1).map(([x, y, w], i) => {
+  const prev = spine[i] as P3;
+  return sub(ci('accent', Math.round((x + prev[0]) / 2), Math.round((y + prev[1]) / 2 - w * 0.95), 7), 0.4);
+});
 
 /** A coil antenna: a verdigris stalk with brass windings across it. */
 const antenna = (pts: P3[], coils: [number, number, number][]) => [
   pa('second', tube(pts)),
-  ...coils.map(([x, y, a]) => sub(el('extra', x, y, 5, 10, a), 0.4)),
+  ...coils.map(([x, y, a]) => sub(el('accent', x, y, 5, 10, a), 0.4)),
 ];
 
 const leycoil = form({
@@ -147,15 +148,7 @@ const leycoil = form({
         ],
       ]),
     ),
-    px(
-      'sparks',
-      'legBN',
-      4,
-      { surface: 'glossy', role: 'feature' },
-      spark(-86, -20, 14),
-      spark(-48, -20, 14),
-      spark(-4, -22, 14),
-    ),
+    px('nodes', 'legBN', 4, { surface: 'glossy', role: 'feature' }, ...nodes),
     px(
       'antennae',
       'crest',

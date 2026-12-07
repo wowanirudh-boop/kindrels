@@ -21,30 +21,29 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'lashrill';
-/** Vivid teal body, cream belly, coral clubs, gold fan. */
+/** Vivid teal body, cream belly, coral club segments, gold fan. */
 const palette = { base: '#1FA88C', second: '#F2E4BE', accent: '#E8553E', extra: '#F4C443' };
-/** Lashtide: the clubs turn sea blue. */
+/** Lashtide: the raptorial segments turn sea blue. */
 const tidePal = { ...palette, accent: '#2F78D4' };
 type XY = [number, number];
 type T = [number, number, number];
 const shell = { surface: 'chitin' } as const;
+const r1 = (v: number) => Math.round(v);
 
 /** The segmented tail: a teal tube with a cream belly band and a seam across every segment. */
 function abdomen(pts: T[]): Prim[] {
   const { band, scutes } = tubeBelly([...pts].reverse(), 0.38, 1);
   const out: Prim[] = [pa('base', tube(pts)), sub(pa('second', tube(band)), 0.4)];
   for (let i = 1; i < pts.length - 1; i++) {
-    const a = pts[i - 1] as T;
-    const b = pts[i + 1] as T;
+    const [ax, ay] = pts[i - 1] as T;
+    const [bx, by] = pts[i + 1] as T;
     const [x, y, r] = pts[i] as T;
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = (-(b[1] - a[1]) / l) * r;
-    const ny = ((b[0] - a[0]) / l) * r;
-    const tx = ((b[0] - a[0]) / l) * r * 0.25;
-    const ty = ((b[1] - a[1]) / l) * r * 0.25;
+    const l = Math.hypot(bx - ax, by - ay) || 1;
+    const nx = (-(by - ay) / l) * r;
+    const ny = ((bx - ax) / l) * r;
     out.push(
       lw(
-        `M${Math.round(x - nx)} ${Math.round(y - ny)}Q${Math.round(x + tx)} ${Math.round(y + ty)} ${Math.round(x + nx * 0.4)} ${Math.round(y + ny * 0.4)}`,
+        `M${r1(x - nx)} ${r1(y - ny)}Q${r1(x + (bx - ax) / 8)} ${r1(y)} ${r1(x + nx * 0.4)} ${r1(y + ny * 0.4)}`,
         0.7,
       ),
     );
@@ -52,65 +51,91 @@ function abdomen(pts: T[]): Prim[] {
   return out.concat(scutes.slice(0, 2).map((s) => lw(s, 0.6)));
 }
 
-/** A banded tail fan: gold blades with coral tips, and a cream telson in the middle. */
+/** A banded tail fan: gold blades with coral tips and a cream telson. */
 function fan(root: XY, a0: number, a1: number, len: number, w: number, n = 4): Prim[] {
-  const tips: XY[] = [];
+  const rad = (a: number) => (a * Math.PI) / 180;
+  const tips: Prim[] = [];
   for (let i = 0; i < n; i++) {
-    const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
-    tips.push([root[0] + Math.cos(a) * len * 0.82, root[1] + Math.sin(a) * len * 0.82]);
-  }
-  const mid = ((a0 + a1) / 2) * (Math.PI / 180);
-  return [
-    ...feathers('extra', root, a0, a1, n, len, w, { line: 0.45 }),
-    ...tips.map(([x, y]) => sub(el('accent', x, y, w * 0.34, w * 0.3), 0.4)),
-    sub(
-      lf(
-        'second',
-        root[0],
-        root[1],
-        root[0] + Math.cos(mid) * len * 0.7,
-        root[1] + Math.sin(mid) * len * 0.7,
-        w * 0.8,
+    const a = rad(a0 + ((a1 - a0) * i) / (n - 1));
+    tips.push(
+      sub(
+        el(
+          'accent',
+          root[0] + Math.cos(a) * len * 0.82,
+          root[1] + Math.sin(a) * len * 0.82,
+          w * 0.34,
+          w * 0.3,
+        ),
+        0.4,
       ),
-      0.45,
-    ),
-  ];
+    );
+  }
+  const m = rad((a0 + a1) / 2);
+  const tel = lf(
+    'second',
+    root[0],
+    root[1],
+    root[0] + Math.cos(m) * len * 0.7,
+    root[1] + Math.sin(m) * len * 0.7,
+    w * 0.8,
+  );
+  return [...feathers('extra', root, a0, a1, n, len, w, { line: 0.45 }), ...tips, sub(tel, 0.45)];
 }
 
-/** Head: a rounded carapace with a rostrum, two eye stalks, an antenna with a gold scale. */
-function head(x: number, y: number, s: number, eyes: [XY, XY], ant: XY): Prim[] {
+/** Head: carapace, two eye stalks, one antenna behind, and one rostrum plate between the stalks. */
+function head(x: number, y: number, s: number, e: number[], ant: XY): Prim[] {
+  const [ax = 0, ay = 0, bx = 0, by = 0] = e;
   return [
-    ca('base', x - 8 * s, y - 10 * s, eyes[0][0], eyes[0][1] + 6, 8, 7),
-    ca('base', x + 8 * s, y - 10 * s, eyes[1][0], eyes[1][1] + 6, 8, 7),
-    ca('base', x + 14 * s, y, ant[0], ant[1], 6, 5.5),
-    sub(lf('extra', x + 16 * s, y + 2 * s, ant[0] - 4, ant[1] + 14 * s, 15 * s, 3), 0.45),
+    ca('base', x + 2 * s, y - 8 * s, ant[0], ant[1], 6, 5.5),
+    ca('base', x - 8 * s, y - 10 * s, ax, ay + 6, 8, 7),
+    ca('base', x + 8 * s, y - 10 * s, bx, by + 6, 8, 7),
     el('base', x, y, 26 * s, 19 * s, -8),
-    sub(lf('base', x + 14 * s, y - 4 * s, x + 36 * s, y - 2 * s, 12 * s, 2), 0.45),
-    lw(`M${x - 20 * s} ${y - 2 * s}Q${x - 6 * s} ${y - 14 * s} ${x + 12 * s} ${y - 12 * s}`, 0.6),
+    sub(
+      po('base', x - 7 * s, y - 14 * s, x + 2 * s, y - 30 * s, x + 12 * s, y - 15 * s, x + 4 * s, y - 8 * s),
+      0.5,
+    ),
+    lw(`M${x + 2 * s} ${y - 26 * s}L${x + 3 * s} ${y - 11 * s}`, 0.6),
     ln(`M${x + 6 * s} ${y + 11 * s}Q${x + 14 * s} ${y + 8 * s} ${x + 22 * s} ${y + 9 * s}`),
   ];
 }
 
-/** A folded smasher arm: the merus down and forward, a big club fist at the fold with knuckle seams, the dactyl hooked back over it. */
-function clubArm(sh: XY, elbow: XY, r: number, club: number): Prim[] {
-  const [x, y] = elbow;
+/**
+ * A folded raptorial limb: the teal merus from shoulder S to the fold F, then the coral propodus
+ * folded back along it, ending at F in a heavy heel-shaped dactyl club with ridge seams.
+ * `side` picks which flank of the merus the propodus lies on.
+ */
+function raptor(S: XY, F: XY, r: number, c: number, side: 1 | -1 = 1): Prim[] {
+  const L = Math.hypot(S[0] - F[0], S[1] - F[1]);
+  const u: XY = [(S[0] - F[0]) / L, (S[1] - F[1]) / L];
+  const p: XY = [-u[1] * side, u[0] * side];
+  const at = (a: number, b: number) => `${r1(F[0] + u[0] * a + p[0] * b)} ${r1(F[1] + u[1] * a + p[1] * b)}`;
+  const P = (a: number, b: number): XY => [r1(F[0] + u[0] * a + p[0] * b), r1(F[1] + u[1] * a + p[1] * b)];
+  const [q0, q1] = [P(c * 0.6, c * 0.45), P(L * 0.85, r * 1.2)];
   return [
-    ca('base', sh[0], sh[1], x, y, r, r * 0.9),
-    ...claws('second', [[x - club * 0.2, y - club * 0.7]], club * 0.9, -150, -0.45),
-    sub(el('accent', x + 2, y, club, club * 0.88, 20), 0.5),
-    lw(
-      `M${x - club * 0.1} ${y - club * 0.75}Q${x + club * 0.55} ${y - club * 0.2} ${x + club * 0.35} ${y + club * 0.7}`,
-      0.7,
+    ca('base', S[0], S[1], F[0], F[1], r, r * 0.9),
+    sub(ca('accent', q0[0], q0[1], q1[0], q1[1], r * 0.8, r * 0.6), 0.45),
+    sub(
+      pa(
+        'accent',
+        `M${at(c * 1.2, c * 0.95)}L${at(c * 0.1, c * 1.05)}Q${at(-c * 0.85, c * 0.9)} ${at(-c * 0.8, 0)}Q${at(-c * 0.6, -c * 0.62)} ${at(0, -c * 0.55)}L${at(c * 1.1, -c * 0.1)}Z`,
+      ),
+      0.5,
     ),
-    lw(
-      `M${x - club * 0.55} ${y - club * 0.4}Q${x - club * 0.05} ${y} ${x - club * 0.2} ${y + club * 0.7}`,
-      0.6,
-    ),
+    lw(`M${at(-c * 0.35, c * 0.85)}Q${at(-c * 0.55, c * 0.2)} ${at(-c * 0.3, -c * 0.45)}`, 0.7),
+    lw(`M${at(c * 0.15, c * 0.95)}Q${at(-c * 0.05, c * 0.3)} ${at(c * 0.2, -c * 0.4)}`, 0.7),
   ];
 }
 
-const legs = (fill: 'second', list: XY[][], r: number, hook = false) =>
-  list.flatMap((p) => jointLeg(fill, p, r, hook ? { hook: 'second' } : {}));
+/** Walking legs, each given as a flat list of hip, knee and foot coordinates. */
+const legs = (list: number[][], r: number, hook = false) =>
+  list.flatMap((q) =>
+    jointLeg(
+      'second',
+      [0, 2, 4].map((i) => [q[i], q[i + 1]] as XY),
+      r,
+      hook ? { hook: 'second' } : {},
+    ),
+  );
 
 const lashrill = form({
   id: 'lashrill',
@@ -127,23 +152,14 @@ const lashrill = form({
       'legBF',
       1,
       ...legs(
-        'second',
         [
-          [
-            [4, -56],
-            [18, -34],
-            [12, -7],
-          ],
-          [
-            [-22, -44],
-            [-12, -26],
-            [-20, -7],
-          ],
+          [4, -56, 18, -34, 12, -7],
+          [-22, -44, -12, -26, -20, -7],
         ],
         6,
       ),
     ),
-    pc('armF', 'armF', 2, ...clubArm([30, -112], [62, -112], 10, 16)),
+    pc('armF', 'armF', 2, ...raptor([30, -114], [62, -112], 10, 15)),
     px(
       'body',
       'body',
@@ -165,40 +181,16 @@ const lashrill = form({
       'legBN',
       4,
       ...legs(
-        'second',
         [
-          [
-            [18, -60],
-            [36, -34],
-            [34, -7],
-          ],
-          [
-            [-6, -50],
-            [8, -28],
-            [2, -7],
-          ],
+          [18, -60, 36, -34, 34, -7],
+          [-6, -50, 8, -28, 2, -7],
         ],
         6.5,
         true,
       ),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      shell,
-      ...head(
-        40,
-        -130,
-        1.2,
-        [
-          [30, -164],
-          [58, -162],
-        ],
-        [96, -156],
-      ),
-    ),
-    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...clubArm([36, -104], [70, -88], 11, 20)),
+    px('head', 'head', 5, shell, ...head(40, -130, 1.2, [30, -164, 58, -162], [4, -176])),
+    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...raptor([34, -106], [70, -84], 11, 20)),
   ],
   eyes: {
     style: 'round',
@@ -214,14 +206,15 @@ const lashrill = form({
   center: [-14, -70],
   motion: motion('sway', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'coral club fists folded under the chin in a guard',
+  hook: 'coral raptorial arms folded under the chin, each ending in a heavy heel-shaped club',
 });
 
-/** A trapezoid shoulder shield with rim seam. */
-const shield = (x: number, y: number) => [
-  sub(po('base', x - 28, y + 28, x - 22, y - 26, x + 22, y - 32, x + 30, y + 22), 0.5),
-  lw(`M${x - 20} ${y - 14}L${x + 20} ${y - 20}`, 0.7),
-  lw(`M${x - 22} ${y + 4}L${x + 24} ${y - 2}`, 0.7),
+/** A broad carapace with a trapezoid shield plate and its rim seams. */
+const carapace = (x: number, y: number) => [
+  el('base', x, y, 46, 36, -8),
+  sub(po('base', x - 40, y + 6, x - 30, y - 30, x + 26, y - 38, x + 42, y - 4), 0.5),
+  lw(`M${x - 28} ${y - 14}L${x + 30} ${y - 22}`, 0.7),
+  lw(`M${x - 2} ${y - 34}L${x + 2} ${y - 2}`, 0.6),
 ];
 
 const lashbrawl = form({
@@ -233,105 +226,72 @@ const lashbrawl = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('fan', 'tail2', 1, shell, ...fan([-64, -26], 172, 240, 54, 26, 5)),
+    px('fan', 'tail2', 1, shell, ...fan([-96, -28], 168, 232, 42, 24, 5)),
     pc(
       'legsF',
       'legBF',
       1,
       ...legs(
-        'second',
         [
-          [
-            [0, -66],
-            [20, -40],
-            [14, -7],
-          ],
-          [
-            [-18, -58],
-            [-8, -32],
-            [-16, -7],
-          ],
+          [34, -74, 66, -46, 82, -7],
+          [-18, -62, -46, -38, -60, -7],
         ],
-        6.5,
+        7.5,
       ),
     ),
-    pc('armF', 'armF', 2, ...clubArm([24, -150], [90, -178], 13, 21)),
+    pc('armF', 'armF', 2, ...raptor([28, -128], [-34, -172], 13, 21, -1)),
     px(
       'body',
       'body',
       3,
       shell,
       ...abdomen([
-        [4, -84, 30],
-        [-20, -58, 27],
-        [-40, -36, 22],
-        [-56, -24, 17],
-        [-64, -22, 12],
+        [4, -82, 32],
+        [-32, -66, 30],
+        [-62, -48, 25],
+        [-86, -34, 18],
+        [-98, -28, 13],
       ]),
-      ca('base', 4, -88, 10, -158, 31, 27),
-      ...shield(14, -128),
+      ...carapace(18, -100),
     ),
     pc(
       'legs',
       'legBN',
       4,
       ...legs(
-        'second',
         [
-          [
-            [16, -70],
-            [38, -40],
-            [36, -7],
-          ],
-          [
-            [-4, -62],
-            [14, -34],
-            [6, -7],
-          ],
+          [40, -70, 74, -40, 94, -7],
+          [-8, -58, -32, -32, -40, -7],
         ],
-        7,
+        8,
         true,
       ),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      shell,
-      ...head(
-        28,
-        -176,
-        1.3,
-        [
-          [16, -212],
-          [46, -210],
-        ],
-        [88, -204],
-      ),
-    ),
-    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...clubArm([30, -138], [74, -146], 14, 26)),
+    px('head', 'head', 5, shell, ...head(62, -142, 1.25, [52, -178, 78, -176], [30, -192])),
+    px('club', 'armN', 6, { ...shell, role: 'hook' }, ...raptor([38, -114], [-4, -180], 14, 26, -1)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [16, -214],
-      [46, -212],
+      [52, -180],
+      [78, -178],
     ],
     size: 30,
     iris: 'extra',
   },
-  head: [28, -178],
-  mouth: [54, -164],
-  center: [-10, -110],
-  motion: motion('sway', 'slam', 0.45, 0.025),
+  head: [62, -144],
+  mouth: [86, -130],
+  center: [-8, -90],
+  motion: motion('breathe', 'slam', 0.4, 0.025),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'swollen coral club fists raised in a boxer guard',
+  hook: 'both coral heel-clubs cocked back high over a broad shielded carapace',
+  k: 0.94,
+  dx: 6,
 });
 
 /** A slim barbed spear arm: merus forward, the blue dactyl lance pointing ahead with barbs. */
 function spearArm(sh: XY, elbow: XY, tip: XY, r: number): Prim[] {
-  const dx = tip[0] - elbow[0];
-  const dy = tip[1] - elbow[1];
+  const [dx, dy] = [tip[0] - elbow[0], tip[1] - elbow[1]];
   const barbs: XY[] = [0.35, 0.6, 0.85].map((t) => [elbow[0] + dx * t, elbow[1] + dy * t - 4]);
   return [
     ca('base', sh[0], sh[1], elbow[0], elbow[1], r, r * 0.9),
@@ -355,18 +315,9 @@ const lashtide = form({
       'legBF',
       1,
       ...legs(
-        'second',
         [
-          [
-            [32, -66],
-            [46, -38],
-            [40, -7],
-          ],
-          [
-            [4, -62],
-            [14, -36],
-            [6, -7],
-          ],
+          [32, -66, 46, -38, 40, -7],
+          [4, -62, 14, -36, 6, -7],
         ],
         7,
       ),
@@ -402,39 +353,15 @@ const lashtide = form({
       'legBN',
       4,
       ...legs(
-        'second',
         [
-          [
-            [46, -72],
-            [62, -40],
-            [60, -7],
-          ],
-          [
-            [18, -64],
-            [30, -36],
-            [24, -7],
-          ],
+          [46, -72, 62, -40, 60, -7],
+          [18, -64, 30, -36, 24, -7],
         ],
         7,
         true,
       ),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      shell,
-      ...head(
-        74,
-        -116,
-        1.1,
-        [
-          [64, -148],
-          [90, -144],
-        ],
-        [114, -150],
-      ),
-    ),
+    px('head', 'head', 5, shell, ...head(74, -116, 1.1, [64, -148, 90, -144], [40, -160])),
     px('spear', 'armN', 6, { ...shell, role: 'hook' }, ...spearArm([70, -98], [94, -76], [132, -58], 10)),
   ],
   eyes: {
