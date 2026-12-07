@@ -75,7 +75,7 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
         const a = area(id);
         const npcs = a.objects.filter((o) => o.kind === 'npc');
         const here = triggers.filter((t) => t.areaId === id);
-        const town = here.filter(isTown);
+        const town = here.filter(isTown) as unknown as TownTrigger[];
         const reached =
           floodFill(
             { areaId: a.meta.id, x: a.spawn.x, y: a.spawn.y },
