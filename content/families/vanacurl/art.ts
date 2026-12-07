@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'vanacurl';
-/** Gunmetal quills banded in rust-ore, dark umber fur and face, a pale steel crest. */
-const palette = { base: '#6E7A8C', second: '#4A3F38', accent: '#C0652F', extra: '#E2E6EC' };
+/** Dark gunmetal fur and quills, pale steel quill tips and crest, rust-ore tips and incisors, umber nose and claws. */
+const palette = { base: '#5C6676', second: '#DDE2E8', accent: '#C0652F', extra: '#3A332E' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -26,7 +26,8 @@ const rad = (d: number) => (d * Math.PI) / 180;
 /**
  * The quill coat: quills rooted along an arc of the body ellipse (cx, cy, rx, ry) between angles
  * r0 and r1 (degrees, 180 = rump, 270 = top), each swept back by `sweep` degrees from the outward
- * normal, `w` wide and `len` long (cycled). Rear quills are drawn first so the coat layers forward.
+ * normal, `w` wide and `len` long (cycled). Each quill is a dark shaft with a pale steel tip (every
+ * third tip rust-ore), drawn rear first as sub-parts so the coat layers forward with fine seams.
  */
 const coat = (
   e: [number, number, number, number],
@@ -45,7 +46,12 @@ const coat = (
     const by = cy + Math.sin(t) * ry * 0.7;
     const a = t - rad(sweep);
     const l = len[i % len.length] ?? 60;
-    out.push(lf('base', r1(bx), r1(by), r1(bx + Math.cos(a) * l), r1(by + Math.sin(a) * l), w, 0));
+    const ex = bx + Math.cos(a) * l;
+    const ey = by + Math.sin(a) * l;
+    const mx = bx + Math.cos(a) * l * 0.58;
+    const my = by + Math.sin(a) * l * 0.58;
+    out.push(sub(lf('base', r1(bx), r1(by), r1(ex), r1(ey), w, 0), 0.45));
+    out.push(sub(lf(i % 3 === 1 ? 'accent' : 'second', r1(mx), r1(my), r1(ex), r1(ey), w * 0.62, 0), 0.4));
   }
   return out;
 };
@@ -54,7 +60,7 @@ const coat = (
 const crest = (c: XY, a0: number, a1: number, len: number[], w: number): Prim[] =>
   len.map((l, i) => {
     const a = rad(a0 + ((a1 - a0) * i) / Math.max(1, len.length - 1));
-    return sub(lf('extra', c[0], c[1], r1(c[0] + Math.cos(a) * l), r1(c[1] + Math.sin(a) * l), w, -2), 0.45);
+    return sub(lf('second', c[0], c[1], r1(c[0] + Math.cos(a) * l), r1(c[1] + Math.sin(a) * l), w, -2), 0.45);
   });
 
 /**
@@ -79,11 +85,11 @@ const head = (x: number, y: number, s: number): Prim[] => {
       r1(ty + tl - 4),
     ),
     pa(
-      'second',
+      'base',
       `M${r1(x - s * 0.9)} ${r1(y + s * 0.3)}C${r1(x - s * 0.9)} ${r1(y - s * 0.7)} ${r1(x + s * 0.2)} ${r1(y - s * 0.95)} ${r1(x + s * 0.8)} ${r1(y - s * 0.45)}C${r1(x + s * 1.2)} ${r1(y - s * 0.15)} ${r1(x + s * 1.4)} ${r1(y + s * 0.2)} ${r1(x + s * 1.3)} ${r1(y + s * 0.45)}C${r1(x + s * 1.15)} ${r1(y + s * 0.7)} ${r1(x + s * 0.4)} ${r1(y + s * 0.8)} ${r1(x - s * 0.2)} ${r1(y + s * 0.75)}C${r1(x - s * 0.7)} ${r1(y + s * 0.7)} ${r1(x - s * 0.9)} ${r1(y + s * 0.55)} ${r1(x - s * 0.9)} ${r1(y + s * 0.3)}Z`,
     ),
-    ...muzzle('second', r1(x + s * 0.95), r1(y + s * 0.22), r1(s * 0.42), r1(s * 0.34), {
-      nose: 'base',
+    ...muzzle('base', r1(x + s * 0.95), r1(y + s * 0.22), r1(s * 0.42), r1(s * 0.34), {
+      nose: 'extra',
       rot: -14,
     }),
     lw(
@@ -104,13 +110,13 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot: number): Prim[] => {
       ankle,
       thigh: t,
       shin: t * 0.72,
-      fill: 'second',
+      fill: 'base',
       foot: 'paw',
       toes: 3,
       footLen: foot,
     }),
     ...claws(
-      'extra',
+      'second',
       [
         [front - 3, -h * 0.75],
         [front - foot * 0.2, -h * 0.7],
@@ -131,7 +137,7 @@ const rattle = (x: number, y: number, a: number, l: number, w: number): Prim[] =
   return [
     sub(
       po(
-        'extra',
+        'second',
         ...P(0, -w * 0.35),
         ...P(l * 0.75, -w * 0.55),
         ...P(l, -w * 0.15),
@@ -145,8 +151,7 @@ const rattle = (x: number, y: number, a: number, l: number, w: number): Prim[] =
   ];
 };
 
-const quillOpts = (n: number, seed: number) =>
-  ({ surface: 'metal', marking: { kind: 'bands', fill: 'accent', n, size: 0.1, seed } }) as const;
+const quillOpts = { surface: 'metal' } as const;
 
 /** The porcupette: a round, low quill ball on stubby legs, a short pale crest on the crown. */
 const vanacurl = form({
@@ -167,12 +172,12 @@ const vanacurl = form({
       ...leg([-48, -40], [-50, -24], [-52, -14], 14, 28),
       ...leg([24, -40], [26, -24], [24, -14], 14, 28),
     ),
-    px('body', 'body', 2, {}, el('second', -12, -66, 64, 50, -4)),
+    px('body', 'body', 2, {}, el('base', -12, -66, 64, 50, -4)),
     px(
       'quills',
       'body',
       3,
-      { ...quillOpts(3, 2), role: 'feature' },
+      { ...quillOpts, role: 'feature' },
       ...coat([-12, -66, 64, 50], 160, 300, 10, 48, [58, 70, 74, 80, 76, 72, 66, 60, 52, 44], 20),
       el('base', -18, -82, 50, 34, -8),
     ),
@@ -232,12 +237,12 @@ const vanaguard = form({
       ...leg([30, -62], [36, -40], [32, -16], 18, 34),
     ),
     pc('rattle', 'body', 1.5, ...rattle(-78, -84, 200, 36, 22), ...rattle(-76, -68, 172, 38, 22)),
-    px('body', 'body', 2, {}, el('second', -12, -92, 66, 46, -6)),
+    px('body', 'body', 2, {}, el('base', -12, -92, 66, 46, -6)),
     px(
       'quills',
       'body',
       3,
-      { ...quillOpts(4, 4), role: 'feature' },
+      { ...quillOpts, role: 'feature' },
       ...coat(
         [-12, -96, 66, 48],
         170,
