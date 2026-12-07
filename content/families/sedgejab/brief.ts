@@ -4,31 +4,34 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sedgejab'),
-  version: 1,
+  version: 2,
   concept:
-    'A fast, quick-footed boxing hare of the farm plains: long sedge-blade leaf ears, huge hind feet and round seed-head knuckles; it grows from a crouching leveret into a heavy, straw-ruffed brawler.',
+    'A ruff, the sparring sandpiper of wet meadows: a downy sedge-green chick grows into a leaping, wing-raised juvenile and then a lekking male whose huge collar of sedge-blade feathers flares round his head like a harvest stook as he jabs with his bill.',
   inspiration: [
-    'brown hares rearing up to box in spring fields',
-    'sedge and grass blades, seed heads and the straw stooks stacked at harvest',
+    'ruff males sparring at the lek: leaping, wings raised, bills jabbing, the ruff and ear tufts fanned',
+    'sedge and grass blades, and the straw stooks stacked in canal-side hay meadows',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
-  habitats: ['farm plains (hay meadows and field margins)', 'farm plains (stubble fields at harvest)'],
-  plan: 'hopper',
-  motion: 'breathe idle with a bouncing guard; pounce attack (Scythejab and Stookjab lunge with a jab)',
+  habitats: [
+    'farm plains (wet hay meadows along the canals)',
+    'farm plains (flooded field margins by the old settling beds)',
+  ],
+  plan: 'wader',
+  motion: 'bob idle; strike attack (a bill jab; Stookjab lunges with its ruff fanned)',
   typeLogic:
-    'Grass: a field hare grown from the meadow, with leaf-blade ears and seed-head knuckles. Fighting: hares really box; its big fists and huge feet carry the fighting cue.',
+    'Grass: a meadow bird whose back plumage, ear tufts and ruff grow as sedge blades with midribs. Fighting: ruff males really spar at the lek, leaping with raised wings and jabbing with their bills.',
   palette: { base: '#9BBE5A', second: '#F2E8C8', accent: '#C4532F', extra: '#6E4E2E' },
   typeCueSlot: 'base',
   shapeCues: {
-    grass: 'leaf ovals: long sedge-blade ears with a midrib, leaf scythe blades along the forearms',
+    grass: 'leaf ovals: sedge-blade feathers with a midrib on the back, ear tufts and the fanned ruff',
   },
-  hook: 'long sedge-blade leaf ears, swept higher and sharper at every stage',
+  hook: 'a collar of sedge-blade feathers round the neck, from a few downy blades to a huge fanned ruff',
   anchors: [
-    'round rust-red seed-head fists with knuckle seams',
-    'huge long hind feet in a crouch',
-    'cream belly, muzzle and scut',
+    'orange-red legs and a rust bare face patch',
+    'a short straight dark bill used for jabbing',
+    'cream breast and a scalloped sedge-green back',
   ],
-  eyes: 'keen (alert, a level upper lid), two, set high and wide on the head; dark nose on a cream muzzle',
+  eyes: 'keen (alert, a level upper lid), two, set on the side of a small round head; a dark bill',
   stages: [
     {
       formId: formId('sedgejab'),
@@ -37,8 +40,9 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'fighting'],
-      change: 'base: a crouching leveret with tall leaf ears and two round fists held up in a guard',
-      anatomy: ['legs', 'jaws', 'hands', 'tail'],
+      change:
+        'base: a round downy chick crouched low on big orange feet, three sedge-blade down tufts on its crown',
+      anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {
       formId: formId('scythejab'),
@@ -49,8 +53,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'fighting'],
       change:
-        'stands up tall on its hind feet to box; adds curved scythe-like leaf blades along the outer forearms',
-      anatomy: ['legs', 'jaws', 'hands', 'tail'],
+        'long-legged and upright, leaping to spar: both wings raised high over the back like scythes, a first short collar of sedge blades',
+      anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {
       formId: formId('stookjab'),
@@ -61,16 +65,16 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'fighting'],
       change:
-        'heavy hunched shoulders under a ruff of straw-bundle fur; the fists grow enormous and the ears sweep flat back',
-      anatomy: ['legs', 'jaws', 'hands', 'tail'],
+        'a heavy lekking male hunched forward, bill down: a huge fanned stook-like ruff round the head, two tall ear tufts, wings drooped and tail cocked',
+      anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other hoppers and long-eared mammals; keep the leaf-blade ears and the seed-head fists together.',
-    'Archetypes avoided: a boxing marsupial wearing gloves (these fists are bare seed-head paws, no gloves or wraps); a rabbit with fluffy wrist cuffs; a kicking bunny with a fire nose.',
+    'Roster: other waders and cranes (Fenstilt and the long-legged herons); keep the short jabbing bill, orange legs and the sedge-blade ruff together.',
+    'Archetypes avoided: a fighting bird with a leek or stalk weapon; a crested fighting rooster. Its weapon is only its bill and its raised wings, no held objects.',
   ],
   nameNotes:
-    'Sedge (the grass) + jab; scythe + jab; stook (a stack of sheaves) + jab. The shared "-jab" names the boxer.',
-  alternates: ['Sedgebox', 'Harejab'],
-  lore: 'Farmers leave one stook standing at harvest, so the Stookjab has somewhere to spar.',
+    'Sedge (the grass) + jab; scythe + jab (scythe-curved raised wings); stook (a stack of sheaves, like the fanned ruff) + jab. The shared "-jab" names the bill-jabbing sparrer.',
+  alternates: ['Sedgeruff', 'Lekjab'],
+  lore: 'Each spring the canal meadows fill with Stookjab leks, and lock keepers swear no two ruffs are ever the same colour.',
 };

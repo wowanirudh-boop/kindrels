@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('hauntmite'),
-  version: 1,
+  version: 2,
   concept:
     'A pale ghost moth drawn to the observatory lamps: its wings carry big glowing eyespots and their trailing edges fray into wisps of night air.',
   inspiration: [
@@ -41,7 +41,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ghost', 'light'],
-      change: 'base: a round furred moth with stubby wings, one gold eyespot each and short wisp tails',
+      change:
+        'base: a round furred moth resting in the air with its wings folded back over its body like a low roof, one gold eyespot each and short wisp tails',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -52,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['ghost', 'light'],
-      change: 'the eyespot grows a ring of radial star points and glows like a lamp; the wings broaden',
+      change:
+        'it rears upright and raises both forewings in a tall V; the eyespots grow a ring of radial star points and glow like lamps',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -63,7 +65,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ghost', 'light'],
-      change: 'the hindwings stretch into two long twisting tails like candle smoke',
+      change:
+        'a long-winged glider: the forewings sweep straight back and the hindwings stretch into two long twisting tails trailing like candle smoke',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -75,7 +78,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'dark'],
       change:
-        'regional branch: near-black wings with hooked crescent tips; the lamp eyespot becomes an eclipse (a violet ring and a dark crescent over a gold disc)',
+        'regional branch: near-black wings wrapped down round the body like a cloak, with hooked crescent tips at the hem; the lamp eyespot becomes an eclipse (a violet ring and a dark crescent over a gold disc)',
       anatomy: ['wings', 'floating', 'legs'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-05): Hauntlamp levels up in Starwell during an eclipse or new-moon night instead of near a lamp.',

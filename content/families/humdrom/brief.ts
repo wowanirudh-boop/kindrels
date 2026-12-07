@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('humdrom'),
   version: 1,
   concept:
-    'A dreaming camel-giraffid of the dunes whose hump is a pale orb ringed with violet circles, where it keeps its dreams; it grows into a tall seer with a double orb hump and a crowned head, or, in Starwell, into a horned, plated dragon-beast.',
+    'A dreaming camel-giraffid of the dunes whose hump is a pale orb ringed with violet circles, where it keeps its dreams; it grows into a tall seer with a double orb hump and a crowned head, or, in Starwell, into a low-crouching horned drake with a plated back and a raised spade tail.',
   inspiration: [
     'dromedary camel: the hump, knobbed knees, two-toed feet, a calm half-closed gaze',
     'okapi and giraffe: ossicones, a long neck, long legs',
@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     psychic: 'a round orb hump with concentric violet rings, a symmetric round-lobed crest',
-    dragon: 'two swept horns and triangular violet plates along the neck and the hump',
+    dragon: 'two swept horns, triangular violet plates along the neck, hump and tail, and a spade tail tip',
   },
   hook: 'a pale orb hump ringed with concentric violet circles',
   anchors: [
@@ -67,7 +67,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'the neck arches forward like a drake; two long swept horns and a row of triangular plates along the neck and over the orb hump',
+        'it drops into a low drake crouch: legs splayed and bent, the thick neck thrust forward level with the back, two long swept horns, triangular plates along the neck and over the orb hump, and a thick tail raised in an S-curve ending in a spade',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-03): Humdrom levelled up while holding a dragon scale on the Starwell canyon rims.',

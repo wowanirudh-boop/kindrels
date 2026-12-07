@@ -207,6 +207,7 @@ const charlug = form({
 
 const charsnout = form({
   id: 'charsnout',
+  legacyOffset: true,
   family,
   plan: 'ungulate',
   cls: 'm',
@@ -295,6 +296,7 @@ interface BoarHead {
 function boar(id: 'chartusk' | 'croptusk', crest: Prim[], mud: boolean, hook: string, h: BoarHead) {
   return form({
     id,
+    legacyOffset: true,
     family,
     plan: 'ungulate',
     cls: 'l',

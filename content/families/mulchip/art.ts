@@ -1,4 +1,4 @@
-import type { FormArtModule, SizeClass } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -6,8 +6,10 @@ import {
   el,
   form,
   jointLeg,
+  lf,
   lw,
   motion,
+  pa,
   pc,
   po,
   provenance,
@@ -23,10 +25,10 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v);
 
 /**
- * The cut leaf: a toothed half-moon whose straight cut edge runs from the mandibles (b) back to
- * p, bulging upward by `lift`, with a midrib and side veins.
+ * The cut leaf: a toothed half-moon whose straight cut edge runs from b to p, bulging to the
+ * left of b→p by `lift`, with a midrib and side veins.
  */
-function leaf(b: XY, p: XY, lift: number) {
+function leaf(b: XY, p: XY, lift: number): Prim[] {
   const m: XY = [(b[0] + p[0]) / 2, (b[1] + p[1]) / 2];
   const r = Math.hypot(p[0] - b[0], p[1] - b[1]) / 2;
   const u: XY = [(p[0] - b[0]) / (2 * r), (p[1] - b[1]) / (2 * r)];
@@ -54,223 +56,428 @@ function leaf(b: XY, p: XY, lift: number) {
   ];
 }
 
-/** An elbowed antenna: a long scape, then the funiculus bending forward to a club. */
-const antenna = (a: XY, e: XY, t: XY, r: number) => [
+/** An elbowed antenna: a long scape, then the funiculus bending to a club. */
+const antenna = (a: XY, e: XY, t: XY, r: number): Prim[] => [
   ca('base', a[0], a[1], e[0], e[1], r, r * 0.9),
   sub(ca('base', e[0], e[1], t[0], t[1], r * 0.85, r * 1.1), 0.45),
 ];
 
-/** Three legs on one side: each a femur and tibia with a tarsal hook. */
-const legs = (fill: 'base' | 'extra', hips: XY[], knees: XY[], feet: XY[], r: number, hook = true) =>
+/** Legs on one side: each a femur and tibia, optionally with a tarsal hook. */
+const legs = (hips: XY[], knees: XY[], feet: XY[], r: number, hook = true): Prim[] =>
   hips.flatMap((h, i) =>
-    jointLeg(fill, [h, knees[i] as XY, feet[i] as XY], r, hook ? { hook: 'extra' } : {}),
+    jointLeg('base', [h, knees[i] as XY, feet[i] as XY], r, hook ? { hook: 'extra' } : {}),
   );
 
-interface Ant {
-  id: string;
-  cls: SizeClass;
-  head: [number, number, number];
-  gaster: [number, number, number, number];
-  leaf: [XY, XY, number];
-  spines?: boolean;
-  fungus?: boolean;
-  k?: number;
-  dx?: number;
-}
+/** The pinched waist: two petiole nodes between the thorax and the gaster. */
+const waist = (a: XY, b: XY, r: number): Prim[] => [
+  sub(ci('base', a[0], a[1], r), 0.5),
+  sub(ci('base', b[0], b[1], r), 0.5),
+];
 
-function ant(o: Ant) {
-  const [hx, hy, hr] = o.head;
-  const [gx, gy, grx, gry] = o.gaster;
-  const mx = hx + hr * 0.9;
-  const my = hy + hr * 0.55;
-  return form({
-    batch: 'P09',
-    id: o.id,
-    family,
-    plan: 'insect',
-    surface: 'chitin',
-    cls: o.cls,
-    palette,
-    pieces: [
-      px('leaf', 'crest', 0, { surface: 'matte', role: 'hook' }, ...leaf(...o.leaf)),
-      pc(
-        'legsF',
-        'legFF',
-        1,
-        ...legs(
-          'base',
-          [
-            [-12, -58],
-            [0, -60],
-            [12, -62],
-          ],
-          [
-            [-40, -64],
-            [-14, -70],
-            [34, -70],
-          ],
-          [
-            [-52, -6],
-            [-6, -6],
-            [44, -6],
-          ],
-          7,
-          false,
-        ),
+/* --------------------------------------------- Mulchip: a little worker with its leaf held high */
+
+const mulchip = form({
+  batch: 'P09',
+  id: 'mulchip',
+  family,
+  plan: 'insect',
+  surface: 'chitin',
+  cls: 'xs',
+  palette,
+  pieces: [
+    px('leaf', 'crest', 0, { surface: 'matte', role: 'hook' }, ...leaf([78, -80], [-52, -146], 1.35)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs(
+        [
+          [-12, -58],
+          [0, -60],
+          [12, -62],
+        ],
+        [
+          [-40, -64],
+          [-14, -70],
+          [34, -70],
+        ],
+        [
+          [-52, -6],
+          [-6, -6],
+          [44, -6],
+        ],
+        7,
+        false,
       ),
-      px(
-        'gaster',
-        'tail1',
-        2,
-        { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.12, angle: 20 } },
-        el('base', gx, gy, grx, gry, -14),
-        ...(o.fungus
-          ? [
-              tuft('accent', [gx + grx * 0.2, gy - gry * 0.8], [gx + grx * 0.25, gy - gry * 1.4], 3, 30),
-              sub(ci('accent', gx - grx * 0.05, gy - gry * 0.95, 17), 0.5),
-              sub(ci('accent', gx - grx * 0.45, gy - gry * 0.82, 15), 0.5),
-              sub(ci('accent', gx - grx * 0.78, gy - gry * 0.45, 12), 0.5),
-              lw(`M${r1(gx - grx * 0.12)} ${r1(gy - gry * 0.98)}l8 -4`, 0.6),
-            ]
-          : []),
+    ),
+    px(
+      'gaster',
+      'tail1',
+      2,
+      { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.12, angle: 20 } },
+      el('base', -66, -64, 40, 32, -14),
+    ),
+    pc(
+      'body',
+      'body',
+      3,
+      ...waist([-29, -62], [-15, -66], 9),
+      ca('base', -10, -62, 16, -70, 15, 13),
+      sub(el('base', 18, -74, 14, 12), 0.5),
+    ),
+    pc(
+      'head',
+      'head',
+      4,
+      ...antenna([62, -112], [55, -147], [97, -137], 6.5),
+      el('base', 52, -86, 34, 32),
+      lw('M46 -116Q50 -96 42 -74', 0.6),
+      sub(el('base', 75, -70, 13, 10), 0.5),
+      ...claws(
+        'extra',
+        [
+          [80, -76],
+          [76, -64],
+        ],
+        16,
+        -30,
+        0.5,
       ),
-      pc(
-        'body',
-        'body',
-        3,
-        sub(ci('base', gx + grx * 0.92, gy + 2, 9), 0.5),
-        sub(ci('base', gx + grx * 0.92 + 14, gy - 2, 9), 0.5),
-        ca('base', -10, -62, 16, -70, 15, 13),
-        sub(el('base', 18, -74, 14, 12), 0.5),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...legs(
+        [
+          [-14, -56],
+          [-2, -56],
+          [10, -58],
+        ],
+        [
+          [-44, -58],
+          [-16, -64],
+          [40, -62],
+        ],
+        [
+          [-66, -6],
+          [-20, -6],
+          [56, -6],
+        ],
+        8,
       ),
-      pc(
-        'head',
-        'head',
-        4,
-        ...antenna(
-          [hx + hr * 0.3, hy - hr * 0.8],
-          [hx + hr * 0.1, hy - hr * 1.9],
-          [hx + hr * 1.4, hy - hr * 1.6],
-          6.5,
-        ),
-        ...(o.spines
-          ? [
-              sub(
-                po(
-                  'base',
-                  hx - hr * 0.7,
-                  hy - hr * 0.5,
-                  hx - hr * 1.5,
-                  hy - hr * 1.25,
-                  hx - hr * 0.3,
-                  hy - hr * 0.9,
-                ),
-                0.5,
-              ),
-              sub(
-                po(
-                  'base',
-                  hx - hr * 0.3,
-                  hy - hr * 0.85,
-                  hx - hr * 0.9,
-                  hy - hr * 1.6,
-                  hx + hr * 0.1,
-                  hy - hr * 1.0,
-                ),
-                0.5,
-              ),
-            ]
-          : []),
-        el('base', hx, hy, hr * 1.05, hr),
-        lw(
-          `M${r1(hx - hr * 0.2)} ${r1(hy - hr * 0.95)}Q${r1(hx - hr * 0.05)} ${r1(hy - hr * 0.3)} ${r1(hx - hr * 0.3)} ${r1(hy + hr * 0.4)}`,
-          0.6,
-        ),
-        sub(el('base', mx - 6, my - 2, hr * 0.42, hr * 0.3), 0.5),
-        ...claws(
-          'extra',
-          [
-            [mx, my - 6],
-            [mx - 4, my + 6],
-          ],
-          Math.max(12, hr * 0.5),
-          -30,
+    ),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [60, -94],
+      [71, -95],
+    ],
+    size: 21,
+  },
+  head: [52, -86],
+  mouth: [84, -70],
+  center: [-36, -64],
+  motion: motion('bob', 'pounce', 0.55, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a toothed cut leaf held upright over the back like a sail',
+});
+
+/* ---------------------------------------- Mulchant: a rearing soldier with a giant heart-shaped head */
+
+const mulchant = form({
+  batch: 'P09',
+  id: 'mulchant',
+  family,
+  plan: 'insect',
+  surface: 'chitin',
+  cls: 's',
+  palette,
+  pieces: [
+    pc('antF', 'head', 0, ...antenna([44, -192], [36, -220], [70, -230], 6)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs(
+        [
+          [-30, -66],
+          [-14, -76],
+          [10, -102],
+        ],
+        [
+          [-60, -70],
+          [-30, -96],
+          [44, -110],
+        ],
+        [
+          [-70, -9],
+          [-24, -9],
+          [56, -84],
+        ],
+        8,
+      ),
+    ),
+    px(
+      'gaster',
+      'tail1',
+      2,
+      { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.12, angle: 30 } },
+      el('base', -58, -44, 36, 30, 18),
+    ),
+    pc(
+      'body',
+      'body',
+      3,
+      ...waist([-34, -60], [-24, -70], 10),
+      ca('base', -14, -78, 22, -116, 18, 16),
+      sub(el('base', 4, -98, 16, 13, -50), 0.5),
+      ...[
+        [-8, -94, -26, -118],
+        [10, -112, -2, -138],
+      ].map(([a, b, c, d]) =>
+        sub(
+          po(
+            'base',
+            a as number,
+            b as number,
+            c as number,
+            d as number,
+            (a as number) + 12,
+            (b as number) - 4,
+          ),
           0.5,
         ),
       ),
-      pc(
-        'legs',
-        'legFN',
-        5,
-        ...legs(
-          'base',
-          [
-            [-14, -56],
-            [-2, -56],
-            [10, -58],
-          ],
-          [
-            [-44, -58],
-            [-16, -64],
-            [40, -62],
-          ],
-          [
-            [-66, -6],
-            [-20, -6],
-            [56, -6],
-          ],
-          8,
+    ),
+    px(
+      'head',
+      'head',
+      4,
+      { role: 'hook' },
+      pa(
+        'base',
+        'M10 -150C0 -200 34 -226 58 -204C72 -228 116 -220 118 -182C122 -146 110 -116 86 -108C58 -98 18 -110 10 -150Z',
+      ),
+      lw('M58 -204Q64 -182 56 -160', 0.8),
+      lw('M28 -128Q52 -116 80 -120', 0.6),
+      ...[
+        [18, -190, 0, -210],
+        [40, -208, 30, -230],
+      ].map(([a, b, c, d]) =>
+        sub(
+          po(
+            'base',
+            a as number,
+            b as number,
+            c as number,
+            d as number,
+            (a as number) + 12,
+            (b as number) + 2,
+          ),
+          0.5,
         ),
       ),
+      sub(el('base', 104, -124, 16, 12, -20), 0.5),
+    ),
+    pc(
+      'jaws',
+      'jaw',
+      5,
+      pa(
+        'extra',
+        'M104 -142C112 -160 130 -168 140 -156C142 -150 138 -142 132 -140C130 -150 120 -152 112 -132Z',
+      ),
+      pa(
+        'extra',
+        'M106 -112C112 -96 130 -92 138 -102C140 -108 136 -114 130 -114C128 -106 118 -106 112 -122Z',
+      ),
+      sub(po('extra', 118, -150, 124, -146, 124, -156), 0.4),
+      sub(po('extra', 118, -108, 124, -112, 123, -102), 0.4),
+    ),
+    pc('ant', 'head', 6, ...antenna([70, -196], [72, -222], [104, -228], 6.5)),
+    pc(
+      'legs',
+      'legFN',
+      7,
+      ...legs(
+        [
+          [-34, -62],
+          [-16, -72],
+          [14, -96],
+        ],
+        [
+          [-70, -62],
+          [-36, -90],
+          [54, -100],
+        ],
+        [
+          [-84, -9],
+          [-40, -9],
+          [74, -76],
+        ],
+        9,
+      ),
+    ),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [80, -164],
+      [96, -165],
     ],
-    eyes: {
-      style: 'bead',
-      at: [
-        [r1(hx + hr * 0.25), r1(hy - hr * 0.25)],
-        [r1(hx + hr * 0.6), r1(hy - hr * 0.28)],
-      ],
-      size: Math.max(21, hr * 0.5),
-    },
-    head: [hx, hy],
-    mouth: [mx + 10, my],
-    center: [gx + 30, gy],
-    motion: motion(o.fungus ? 'breathe' : 'bob', o.fungus ? 'slam' : 'pounce', 0.55, 0.03),
-    anatomy: ['legs', 'jaws'],
-    hook: o.fungus
-      ? 'the largest cut leaf held up over a fungus-garden gaster'
-      : 'a toothed cut leaf held upright over the back like a sail',
-    k: o.k ?? 1,
-    dx: o.dx ?? 0,
-  });
-}
+    size: 24,
+  },
+  head: [64, -160],
+  mouth: [124, -132],
+  center: [-30, -80],
+  dx: -14,
+  motion: motion('bob', 'pounce', 0.5, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a huge heart-shaped head with wide-open shearing mandibles, reared up with forelegs raised',
+});
+
+/* ------------------------------------- Mulcharch: the winged matriarch with a fungus-garden gaster */
+
+const mulcharch = form({
+  batch: 'P09',
+  id: 'mulcharch',
+  family,
+  plan: 'insect',
+  surface: 'chitin',
+  cls: 'm',
+  palette,
+  pieces: [
+    px(
+      'wingF',
+      'wingF',
+      0,
+      { surface: 'gel' },
+      lf('accent', 14, -104, -20, -192, 17, 0.15),
+      lw('M10 -116Q-4 -160 -18 -186', 0.6),
+    ),
+    pc('antF', 'head', 0, ...antenna([80, -98], [92, -132], [116, -128], 6)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...legs(
+        [
+          [-2, -70],
+          [16, -72],
+          [36, -74],
+        ],
+        [
+          [-34, -88],
+          [10, -96],
+          [64, -92],
+        ],
+        [
+          [-60, -6],
+          [6, -6],
+          [80, -6],
+        ],
+        7,
+      ),
+    ),
+    px(
+      'gaster',
+      'tail1',
+      2,
+      { marking: { kind: 'bands', fill: 'extra', n: 4, size: 0.1, angle: 15 } },
+      el('base', -52, -76, 54, 44, -8),
+    ),
+    px(
+      'garden',
+      'tail1',
+      3,
+      { surface: 'matte', role: 'hook' },
+      ...leaf([-6, -108], [-112, -92], 0.42),
+      pa(
+        'accent',
+        'M-84 -112C-90 -130 -76 -142 -64 -136C-58 -150 -38 -146 -38 -132C-28 -128 -30 -114 -40 -112Q-62 -108 -84 -112Z',
+      ),
+      tuft('accent', [-58, -138], [-60, -154], 3, 24),
+      lw('M-70 -122Q-64 -128 -56 -124', 0.6),
+    ),
+    pc(
+      'body',
+      'body',
+      4,
+      ...waist([-6, -78], [8, -82], 10),
+      ca('base', 20, -84, 64, -88, 20, 16),
+      sub(el('base', 34, -98, 18, 12), 0.5),
+    ),
+    pc(
+      'head',
+      'head',
+      5,
+      el('base', 88, -82, 26, 24, 10),
+      lw('M86 -104Q92 -88 84 -66', 0.6),
+      sub(el('base', 106, -66, 11, 8, 20), 0.5),
+      ...claws(
+        'extra',
+        [
+          [110, -70],
+          [106, -60],
+        ],
+        14,
+        -10,
+        0.5,
+      ),
+    ),
+    pc('ant', 'head', 6, ...antenna([92, -100], [102, -136], [120, -128], 6.5)),
+    px(
+      'wingN',
+      'wingN',
+      7,
+      { surface: 'gel' },
+      lf('accent', 20, -98, -52, -192, 19, -0.1),
+      lw('M14 -108Q-18 -150 -46 -182', 0.6),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      8,
+      ...legs(
+        [
+          [0, -66],
+          [18, -68],
+          [40, -70],
+        ],
+        [
+          [-40, -80],
+          [4, -86],
+          [70, -84],
+        ],
+        [
+          [-70, -6],
+          [-4, -6],
+          [88, -6],
+        ],
+        8,
+      ),
+    ),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [92, -88],
+      [103, -87],
+    ],
+    size: 20,
+  },
+  head: [88, -82],
+  mouth: [114, -62],
+  center: [-30, -84],
+  dx: -4,
+  motion: motion('breathe', 'slam', 0.45, 0.03),
+  anatomy: ['legs', 'jaws', 'wings'],
+  hook: 'a winged matriarch whose swollen gaster carries a fungus garden on a bed of cut leaf',
+});
 
 export default {
-  provenance: provenance('content/families/mulchip/brief.ts', 'P09', 1),
-  arts: [
-    ant({
-      id: 'mulchip',
-      cls: 'xs',
-      head: [52, -86, 32],
-      gaster: [-66, -64, 40, 32],
-      leaf: [[78, -80], [-52, -146], 1.35],
-    }),
-    ant({
-      id: 'mulchant',
-      cls: 's',
-      head: [58, -94, 44],
-      gaster: [-70, -62, 40, 32],
-      leaf: [[88, -96], [-60, -168], 1.3],
-      spines: true,
-      k: 0.94,
-    }),
-    ant({
-      id: 'mulcharch',
-      cls: 'm',
-      head: [62, -90, 36],
-      gaster: [-62, -78, 56, 46],
-      leaf: [[90, -88], [-76, -178], 1.4],
-      fungus: true,
-      k: 0.9,
-    }),
-  ],
+  provenance: provenance('content/families/mulchip/brief.ts', 'P09', 2),
+  arts: [mulchip, mulchant, mulcharch],
 } satisfies FormArtModule;

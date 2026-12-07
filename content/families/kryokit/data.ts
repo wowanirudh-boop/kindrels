@@ -745,7 +745,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kryokit:
     'A stocky glacier wolverine that digs through blue ice with long ice claws; the old ones grow a ridge of ice shards.',
   kryoprowl:
-    'A pale ice stripe runs along its flank under a slate saddle, and frost crusts its guard hairs as it stalks the glacier, long, low and arched.',
+    'A pale ice stripe runs along its flank under a slate saddle, and frost crusts its guard hairs as it stalks the glacier on all fours, long, low and arched with the head carried below the back.',
   kryofang:
-    'Big and heavy-shouldered, head carried low. Ice-field guides follow Kryofang trails: where it digs, the crevasse beneath is sound.',
+    'Rears up on its hind legs to tower over a rival, tail braced on the ground, huge forepaws raised with ice claws splayed. Ice-field guides follow Kryofang trails: where it digs, the crevasse beneath is sound.',
 };

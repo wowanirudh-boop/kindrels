@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/logcub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   logcub:
     'A hearth bear of the fjord pine woods: its shoulder fur glows like banked embers, its pelt grows in ridges like bark, and its paws leave warm prints in the snow.',
-  logsmolder: 'A long-legged walking bear with a high shoulder hump and a smouldering mane.',
+  logsmolder:
+    'A long, low bear in mid-stride with its head carried low, a high shoulder hump and a smouldering mane.',
   logblaze:
-    'Rears up on its hind legs with clawed forepaws raised. Woodcutters leave a Logcub the first log of winter; in return their hearths never go out.',
+    'Rears into a forward lunge on one hind leg, the other striding back, clawed forepaws reaching. Woodcutters leave a Logcub the first log of winter; in return their hearths never go out.',
 };

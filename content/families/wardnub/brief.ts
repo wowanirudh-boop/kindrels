@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('wardnub'),
-  version: 1,
+  version: 2,
   concept:
     'An armoured badlands lizard whose scutes are iron ore: a stubby studded hatchling with a knob tail grows into a broad iron-plated tank swinging a spiked mace tail.',
   inspiration: [
@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock', 'metal'],
-      change: 'base: a stubby sprawling lizard with three studded ore scutes and a round club tail',
+      change:
+        'base: a chubby sprawling hatchling with a big raised head, three ore scutes and a round club resting on the ground at the end of its tail',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -50,7 +51,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['rock', 'metal'],
-      change: 'the scutes multiply into two rows of ore plates and conical side spikes grow along the flank',
+      change:
+        'long and low in mid-stride with the head lowered to charge and the club held straight out on a level tail; the scutes multiply into two rows of ore plates and conical side spikes grow along the flank',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level.',
     },
@@ -62,7 +64,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['rock', 'metal'],
-      change: 'the back broadens into a high plated dome and the club grows ore spikes into a mace',
+      change:
+        'the back rises into a high plated dome on straight pillar legs, great steel shoulder spikes thrust forward, the head is held low, and the arched tail swings the club, now a spiked mace, up over the back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level.',
     },

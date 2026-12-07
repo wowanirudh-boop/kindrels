@@ -1574,7 +1574,7 @@
           "types": ["electric", "normal"]
         }
       ],
-      "family": "guardkit"
+      "family": "grizzpark"
     },
     {
       "slot": "sw-x2-02",
@@ -1620,7 +1620,7 @@
           "types": ["terra", "normal"]
         }
       ],
-      "family": "gleamole"
+      "family": "gritfluff"
     },
     {
       "slot": "sw-x2-04",
@@ -2091,7 +2091,7 @@
           "types": ["water", "fighting"]
         }
       ],
-      "family": "krilljab"
+      "family": "kipscut"
     },
     {
       "slot": "fj-x3-05",
@@ -2227,7 +2227,7 @@
           "types": ["grass", "electric"]
         }
       ],
-      "family": "kizzcap"
+      "family": "kizzgrub"
     },
     {
       "slot": "fj-x2-03",
@@ -3041,7 +3041,7 @@
           "types": ["ice"]
         }
       ],
-      "family": "mushrime"
+      "family": "mimleaf"
     },
     {
       "slot": "ca-x2-11",
@@ -3064,7 +3064,7 @@
           "types": ["ice", "light"]
         }
       ],
-      "family": "mittenbud"
+      "family": "mittenfold"
     },
     {
       "slot": "ca-x2-12",
@@ -4117,7 +4117,7 @@
           "types": ["fighting", "electric"]
         }
       ],
-      "family": "shockprawn"
+      "family": "shockfin"
     },
     {
       "slot": "ic-x2-03",
@@ -4411,7 +4411,7 @@
           "types": ["grass", "astra"]
         }
       ],
-      "family": "twinkcap"
+      "family": "twinkgeck"
     },
     {
       "slot": "fw-leg-01",
@@ -5041,7 +5041,7 @@
           "types": ["ice", "normal"]
         }
       ],
-      "family": "zastrusk"
+      "family": "zastrino"
     },
     {
       "slot": "sh-m-01",
@@ -5683,7 +5683,7 @@
           "types": ["astra", "terra"]
         }
       ],
-      "family": "holsnout"
+      "family": "jotquoll"
     },
     {
       "slot": "sh-3-13",
@@ -6333,7 +6333,7 @@
           "types": ["ice", "terra"]
         }
       ],
-      "family": "jutpup"
+      "family": "jamkit"
     },
     {
       "slot": "sh-3-32",
@@ -7866,7 +7866,7 @@
           "regionalBranch": "fjord"
         }
       ],
-      "family": "lashrill"
+      "family": "lunspur"
     },
     {
       "slot": "sh-2-34",
@@ -8136,7 +8136,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": "hobcap"
+      "family": "jinxnip"
     },
     {
       "slot": "sh-2-44",
@@ -8671,7 +8671,7 @@
           "types": ["poison", "electric"]
         }
       ],
-      "family": "zoltspore"
+      "family": "zoltpillar"
     },
     {
       "slot": "sh-1-06",

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sedgejab/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Sedgejab',
         types: ['grass', 'fighting'],
         base: {
-          hp: 58,
-          atk: 67,
-          def: 50,
-          spa: 37,
-          spd: 48,
+          hp: 66,
+          atk: 56,
+          def: 41,
+          spa: 42,
+          spd: 55,
           spe: 47,
         },
-        anatomy: ['legs', 'jaws', 'hands', 'tail'],
+        anatomy: ['beak', 'wings', 'legs', 'tail'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'ironfist', 'bruiser'],
+        talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
         talentExtras: [
           {
             id: 'sedgejab-family-grit',
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'grapple-throw',
-          },
-          {
-            level: 127,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 142,
             moveId: 'guard-breaker',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'anvil-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,41 +212,52 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'burnish',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'spray-shot',
+          'breeze-cut',
           'battle-cry',
           'sweep-kick',
           'quick-step',
           'inner-force',
-          'current-ram',
+          'clod-hurl',
           'leaf-dart',
           'rising-knee',
           'steady-breath',
-          'alloy-lash',
+          'furrow-charge',
           'drowsy-pollen',
           'iron-stance',
           'crushing-hug',
-          'grapple-throw',
-          'deluge-beam',
           'guard-breaker',
+          'bedrock-pulse',
           'timber-fall',
-          'magnetic-lance',
+          'canopy-beam',
+          'fault-line',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'bulwark-plating',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'abyss-geyser',
+          'core-eruption',
           'vanguard-smash',
           'wildwood-rite',
-          'anvil-drop',
+          'tectonic-crush',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [
           {
             to: 'scythejab',
@@ -265,17 +276,17 @@ export const FAMILY = defineFamily(
         name: 'Scythejab',
         types: ['grass', 'fighting'],
         base: {
-          hp: 83,
-          atk: 91,
-          def: 63,
-          spa: 53,
-          spd: 70,
-          spe: 67,
+          hp: 92,
+          atk: 78,
+          def: 57,
+          spa: 59,
+          spd: 77,
+          spe: 64,
         },
-        anatomy: ['legs', 'jaws', 'hands', 'tail'],
+        anatomy: ['beak', 'wings', 'legs', 'tail'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['wildgrowth', 'ironfist', 'bruiser'],
+        talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
         talentExtras: [
           {
             id: 'sedgejab-family-grit',
@@ -312,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -360,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -376,23 +387,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'grapple-throw',
-          },
-          {
-            level: 127,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 142,
             moveId: 'guard-breaker',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -408,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -424,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -436,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'anvil-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,41 +456,52 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'burnish',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'spray-shot',
+          'breeze-cut',
           'battle-cry',
           'sweep-kick',
           'quick-step',
           'inner-force',
-          'current-ram',
+          'clod-hurl',
           'leaf-dart',
           'rising-knee',
           'steady-breath',
-          'alloy-lash',
+          'furrow-charge',
           'drowsy-pollen',
           'iron-stance',
           'crushing-hug',
-          'grapple-throw',
-          'deluge-beam',
           'guard-breaker',
+          'bedrock-pulse',
           'timber-fall',
-          'magnetic-lance',
+          'canopy-beam',
+          'fault-line',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'bulwark-plating',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'abyss-geyser',
+          'core-eruption',
           'vanguard-smash',
           'wildwood-rite',
-          'anvil-drop',
+          'tectonic-crush',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [
           {
             to: 'stookjab',
@@ -498,17 +520,17 @@ export const FAMILY = defineFamily(
         name: 'Stookjab',
         types: ['grass', 'fighting'],
         base: {
-          hp: 101,
-          atk: 117,
-          def: 77,
-          spa: 65,
-          spd: 85,
-          spe: 82,
+          hp: 113,
+          atk: 97,
+          def: 70,
+          spa: 72,
+          spd: 95,
+          spe: 80,
         },
-        anatomy: ['legs', 'jaws', 'hands', 'tail'],
+        anatomy: ['beak', 'wings', 'legs', 'tail'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'ironfist', 'bruiser'],
+        talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
         talentExtras: [
           {
             id: 'sedgejab-family-grit',
@@ -545,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -577,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -593,7 +615,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -609,23 +631,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'grapple-throw',
-          },
-          {
-            level: 127,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 142,
             moveId: 'guard-breaker',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -641,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -657,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -669,7 +691,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'anvil-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -678,41 +700,52 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'burnish',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'spray-shot',
+          'breeze-cut',
           'battle-cry',
           'sweep-kick',
           'quick-step',
           'inner-force',
-          'current-ram',
+          'clod-hurl',
           'leaf-dart',
           'rising-knee',
           'steady-breath',
-          'alloy-lash',
+          'furrow-charge',
           'drowsy-pollen',
           'iron-stance',
           'crushing-hug',
-          'grapple-throw',
-          'deluge-beam',
           'guard-breaker',
+          'bedrock-pulse',
           'timber-fall',
-          'magnetic-lance',
+          'canopy-beam',
+          'fault-line',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'bulwark-plating',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'abyss-geyser',
+          'core-eruption',
           'vanguard-smash',
           'wildwood-rite',
-          'anvil-drop',
+          'tectonic-crush',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -720,19 +753,28 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'sedgejab',
-        habitats: ['farm plains (hay meadows and field margins)', 'farm plains (stubble fields at harvest)'],
+        habitats: [
+          'farm plains (wet hay meadows along the canals)',
+          'farm plains (flooded field margins by the old settling beds)',
+        ],
         climates: ['plains'],
         underground: false,
       },
       {
         formId: 'scythejab',
-        habitats: ['farm plains (hay meadows and field margins)', 'farm plains (stubble fields at harvest)'],
+        habitats: [
+          'farm plains (wet hay meadows along the canals)',
+          'farm plains (flooded field margins by the old settling beds)',
+        ],
         climates: ['plains'],
         underground: false,
       },
       {
         formId: 'stookjab',
-        habitats: ['farm plains (hay meadows and field margins)', 'farm plains (stubble fields at harvest)'],
+        habitats: [
+          'farm plains (wet hay meadows along the canals)',
+          'farm plains (flooded field margins by the old settling beds)',
+        ],
         climates: ['plains'],
         underground: false,
       },
@@ -743,8 +785,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sedgejab:
-    'A fast, quick-footed boxing hare of the farm plains: long sedge-blade leaf ears, huge hind feet and round seed-head knuckles; it grows from a crouching leveret into a heavy, straw-ruffed brawler.',
-  scythejab: 'Stands up tall on its hind feet to box.',
+    'A ruff, the sparring sandpiper of wet meadows: a downy sedge-green chick grows into a leaping, wing-raised juvenile and then a lekking male whose huge collar of sedge-blade feathers flares round his head like a harvest stook as he jabs with his bill.',
+  scythejab:
+    'Long-legged and upright, leaping to spar: both wings raised high over the back like scythes, a first short collar of sedge blades.',
   stookjab:
-    'Heavy hunched shoulders under a ruff of straw-bundle fur. Farmers leave one stook standing at harvest, so the Stookjab has somewhere to spar.',
+    'A heavy lekking male hunched forward, bill down: a huge fanned stook-like ruff round the head, two tall ear tufts, wings drooped and tail cocked. Each spring the canal meadows fill with Stookjab leks, and lock keepers swear no two ruffs are ever the same colour.',
 };

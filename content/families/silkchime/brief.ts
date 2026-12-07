@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('silkchime'),
-  version: 1,
+  version: 2,
   concept:
     'A clock-tower moth whose wing eyespots are drawn like dial faces; it hypnotises with slow, even wingbeats and grows pendulum tails that swing in time.',
   inspiration: [
@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   ],
   plan: 'moth',
   motion:
-    'a slow, metronome-even hover; swoops in to attack; Swaychime and Solemnchime swing their tails like pendulums',
+    'a slow, metronome-even hover (Silkchime bobs where it rests); swoops in to attack; Swaychime and Solemnchime swing their tails like pendulums',
   typeLogic:
     'Psychic: eyespots hypnotise predators. Drawn as concentric dial circles in a symmetric pattern, with a steady, rhythmic beat that lulls a foe.',
   palette: { base: '#8A6BC8', second: '#F3E6C8', accent: '#E8B53A', extra: '#4A3570' },
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic'],
       change:
-        'base: a plump furred moth with rounded wings, one dial eyespot per forewing and big feathery antennae',
+        'base: a plump furred moth at rest on six short legs, its wings folded back over the body like a roof, one dial eyespot on the folded forewing and big feathery comb antennae swept back',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic'],
       change:
-        'longer, raised wings; the hindwings grow long swinging pendulum tails, each ending in a round gold bob',
+        'takes to the air and hovers upright: the forewings rise high over the back, and the hindwings draw out into two long moon-moth tails that hang and swing below, each ending in a gold lens bob',
       anatomy: ['wings', 'floating', 'legs', 'tail'],
     },
     {
@@ -64,7 +64,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic'],
       change:
-        'broad spread wings with two big dial eyespots (fore and hind wing) and a thick cream fur ruff at the neck',
+        'glides level with all four wings spread wide and flat: big dial eyespots on fore and hind wing, a thick cream fur ruff at the neck, and the pendulum tails swung back behind it in an arc',
       anatomy: ['wings', 'floating', 'legs', 'tail'],
     },
   ],

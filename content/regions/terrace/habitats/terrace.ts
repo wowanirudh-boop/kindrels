@@ -214,7 +214,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('holsnout', 30, L.dunes), // astra, terra
+      slot('jotquoll', 30, L.dunes), // astra, terra
       slot('lycespin', 20, L.dunes), // bug
       slot('tuffcub', 15, L.dunes), // rock
       slot('hauntmite', 15, L.dunes, night), // ghost, light
@@ -284,7 +284,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('impkin', 30, L.cellars), // normal
       slot('elmsprig', 25, L.cellars), // grass
-      slot('hobcap', 25, L.cellars), // ghost
+      slot('jinxnip', 25, L.cellars), // ghost
       slot('lampip', 15, L.cellars), // light
       slot('asterfist', 5, L.cellars, rare), // fighting, astra
     ],

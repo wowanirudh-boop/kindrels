@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/hailcub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A ratel-like digger that eats fallen meteorites: its pale back mantle sets into pitted iron-stone plates flecked with star dots.',
   hailbrute: 'A low brawler stance, head lowered and forepaws splayed.',
   hailcrater:
-    'A towering shoulder hump of plates scarred with ringed impact craters. Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
+    'Stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters. Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
 };

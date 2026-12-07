@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('exojab'),
-  version: 1,
+  version: 2,
   concept:
     'A boxing mantis: its raptorial forelegs end in heavy padded clubs that it throws like punches; the line grows from a curled-tail nymph into an upright, heavy-shouldered fighter.',
   inspiration: [
@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['bug', 'fighting'],
-      change: 'base: a nymph with a big head, its abdomen curled up over its back, small clubs raised',
+      change:
+        'base: a squat nymph crouched on short legs, with an oversized head, its abdomen curled up over its back and small clubs tucked under the chin',
       anatomy: ['legs', 'claws', 'jaws'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fighting'],
       change:
-        'the abdomen straightens behind it; adds folded tawny veined wings; bigger clubs in a hooking guard',
+        'a low forward lunge: the thorax leans in, the abdomen straightens level behind under folded tawny veined wings, and the near club jabs straight out while the far club stays cocked',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
     {
@@ -61,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'fighting'],
-      change: 'stands upright; adds broad trapezoid shoulder plates; huge clubs',
+      change:
+        'rears bolt upright on thick braced legs with the abdomen hung down behind; adds broad trapezoid shoulder plates; huge clubs in a high-and-low guard',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
     {
@@ -72,7 +74,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['air'],
-      change: 'the folded wings open into long pale kite wings; the body grows slim and light, clubs smaller',
+      change:
+        'airborne: the folded wings open into long pale kite wings spread wide, the slim body tilts up and the legs trail below; clubs smaller',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
       branchNote:
         'Regional branch, First Wilds only: Exohook levels up in the windy ancient grassland of First Wilds.',

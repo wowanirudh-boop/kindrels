@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   geypup:
     'A geyser seal of the hot springs where the lava fields meet the fog coast: blowhole vents along its back puff steam, one more vent and a taller plume each stage.',
-  geyspout: 'A longer body and a high chest raised on the fore flippers.',
+  geyspout:
+    'Sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up.',
   geyserbull:
-    'A massive bull; adds an inflated proboscis over the snout that vents a tall geyser plume; four vents in all. Fog-coast fishers read the weather from Geyserbull plumes: a straight column means a calm sea.',
+    'A massive bull that rears its front half high off a long heavy rear on the ground, chest shield folded. Fog-coast fishers read the weather from Geyserbull plumes: a straight column means a calm sea.',
 };

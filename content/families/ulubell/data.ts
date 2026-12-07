@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/ulubell/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -502,12 +502,12 @@ export const FAMILY = defineFamily(
         name: 'Ulucairn',
         types: ['terra', 'ghost'],
         base: {
-          hp: 79,
-          atk: 78,
-          def: 86,
-          spa: 129,
-          spd: 86,
-          spe: 56,
+          hp: 80,
+          atk: 80,
+          def: 78,
+          spa: 131,
+          spd: 88,
+          spe: 57,
         },
         anatomy: ['tentacles', 'noLegs', 'roots'],
         captureResistance: 65,
@@ -763,5 +763,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ulushroud:
     'Leans forward into a drift; the bell grows tall and its rim lobes lengthen into a hanging shroud veil; the tentacles stream far behind in long wisps. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
   ulucairn:
-    'Settles on a rubble cairn: the bell sinks half into a flat-bottomed mound of stacked stones, flat stone plates grow on its crown and the tentacles root into the ground. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
+    'Turns upside down and settles on the soil: the bell flattens into a wide pad on the ground with its rim lobes pressed out like gripping feet. In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
 };

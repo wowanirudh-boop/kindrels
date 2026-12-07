@@ -125,6 +125,7 @@ const head = (x: number, y: number, s: number) => {
 
 const moxling = form({
   id: 'moxling',
+  legacyOffset: true,
   family,
   batch: 'P09',
   plan: 'drake',
@@ -198,6 +199,7 @@ const moxling = form({
 
 const moxiglide = form({
   id: 'moxiglide',
+  legacyOffset: true,
   family,
   batch: 'P09',
   plan: 'drake',
@@ -307,6 +309,7 @@ const crown = (x: number, y: number, s: number) => [
 
 const moxidrake = form({
   id: 'moxidrake',
+  legacyOffset: true,
   family,
   batch: 'P09',
   plan: 'drake',

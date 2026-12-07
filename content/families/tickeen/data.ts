@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tickeen/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -33,13 +33,13 @@ export const FAMILY = defineFamily(
         types: ['psychic', 'normal'],
         base: {
           hp: 61,
-          atk: 63,
+          atk: 53,
           def: 50,
           spa: 72,
-          spd: 48,
-          spe: 48,
+          spd: 47,
+          spe: 59,
         },
-        anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['mindweaver', 'ironfist', 'arcanist'],
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'breeze-cut',
+            moveId: 'stardust-flick',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'spark-arc',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'spark-arc',
           },
           {
             level: 67,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'whistling-wind',
+            moveId: 'iron-stance',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'arc-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'vortex-lance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
@@ -183,7 +183,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 322,
@@ -214,31 +214,31 @@ export const FAMILY = defineFamily(
           'mind-prod',
           'battle-cry',
           'shoulder-bump',
-          'breeze-cut',
+          'stardust-flick',
           'dim-thoughts',
           'stare-down',
           'thought-lance',
-          'inner-force',
+          'gravity-tug',
           'quick-step',
-          'spark-arc',
+          'inner-force',
           'hold-fast',
           'kinetic-shove',
-          'gale-slice',
+          'spark-arc',
           'calm-focus',
           'rolling-charge',
-          'whistling-wind',
+          'iron-stance',
           'echo-burst',
           'mind-spike',
-          'storm-call',
-          'crushing-hug',
           'arc-lance',
+          'crushing-hug',
+          'nebula-ray',
           'mindfield-weave',
           'bracing-stance',
-          'vortex-lance',
+          'pulsar-burst',
           'all-in-rush',
           'clear-mind',
           'telekinetic-slam',
-          'jetstream-burst',
+          'nova-collapse',
           'grand-clamour',
           'mind-tempest',
           'spirit-cannon',
@@ -246,7 +246,19 @@ export const FAMILY = defineFamily(
           'tempest-arc',
           'titan-press',
         ],
-        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'interrupt', 'sound', 'terrain'],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [
           {
             to: 'ticksentry',
@@ -265,14 +277,14 @@ export const FAMILY = defineFamily(
         name: 'Ticksentry',
         types: ['psychic', 'normal'],
         base: {
-          hp: 90,
-          atk: 92,
-          def: 74,
-          spa: 106,
+          hp: 89,
+          atk: 78,
+          def: 73,
+          spa: 105,
           spd: 70,
-          spe: 70,
+          spe: 87,
         },
-        anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['mindweaver', 'ironfist', 'arcanist'],
@@ -320,7 +332,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'breeze-cut',
+            moveId: 'stardust-flick',
           },
           {
             level: 9,
@@ -336,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 29,
@@ -344,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'spark-arc',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -356,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'spark-arc',
           },
           {
             level: 67,
@@ -368,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'whistling-wind',
+            moveId: 'iron-stance',
           },
           {
             level: 100,
@@ -380,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -388,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'arc-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -400,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'vortex-lance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
@@ -416,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 322,
@@ -447,31 +459,31 @@ export const FAMILY = defineFamily(
           'mind-prod',
           'battle-cry',
           'shoulder-bump',
-          'breeze-cut',
+          'stardust-flick',
           'dim-thoughts',
           'stare-down',
           'thought-lance',
-          'inner-force',
+          'gravity-tug',
           'quick-step',
-          'spark-arc',
+          'inner-force',
           'hold-fast',
           'kinetic-shove',
-          'gale-slice',
+          'spark-arc',
           'calm-focus',
           'rolling-charge',
-          'whistling-wind',
+          'iron-stance',
           'echo-burst',
           'mind-spike',
-          'storm-call',
-          'crushing-hug',
           'arc-lance',
+          'crushing-hug',
+          'nebula-ray',
           'mindfield-weave',
           'bracing-stance',
-          'vortex-lance',
+          'pulsar-burst',
           'all-in-rush',
           'clear-mind',
           'telekinetic-slam',
-          'jetstream-burst',
+          'nova-collapse',
           'grand-clamour',
           'mind-tempest',
           'spirit-cannon',
@@ -479,7 +491,19 @@ export const FAMILY = defineFamily(
           'tempest-arc',
           'titan-press',
         ],
-        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'interrupt', 'sound', 'terrain'],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'sound',
+          'terrain',
+          'weather',
+        ],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -487,13 +511,13 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'tickeen',
-        habitats: ['chimney tops and clock towers', 'canopy lookout branches'],
+        habitats: ['clock towers and chimney tops', 'canopy lookout branches'],
         climates: ['forest'],
         underground: false,
       },
       {
         formId: 'ticksentry',
-        habitats: ['chimney tops and clock towers', 'canopy lookout branches'],
+        habitats: ['clock towers and chimney tops', 'canopy lookout branches'],
         climates: ['forest'],
         underground: false,
       },
@@ -504,7 +528,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tickeen:
-    'An upright meerkat sentinel that feels danger a few ticks before it comes; it props itself on its ringed tail and never blinks on watch.',
+    'A clock-tower magpie that seems to know what comes next: it sees itself in a mirror, counts the hours by the bells and chatters an alarm a few ticks before danger arrives; its long wedge tail shimmers violet.',
   ticksentry:
-    'Tall and lean on tiptoe, alert, one forepaw raised. A Ticksentry on a clock tower turns to face a storm a full minute before the first gust.',
+    'A tall, lean adult standing upright on long legs with a long beak. A Ticksentry on the clock tower starts its alarm chatter a full minute before the first gust of a storm.',
 };
