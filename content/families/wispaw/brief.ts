@@ -1,0 +1,67 @@
+// Catalog slot: fw-x2-05
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('wispaw'),
+  version: 1,
+  concept:
+    'A ghost lemur of the giant-tree forest: a big-eyed early primate on long climbing arms whose ringed, curling tail frays into mist; it grows tall and spectral, with long clawed hands and a lantern glow in its tail rings.',
+  inspiration: [
+    'early primates and ring-tailed lemurs (the Roman "lemures" were restless spirits)',
+    'paper lanterns carried through a night forest',
+    'morning mist curling off a forest floor',
+  ],
+  catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
+  habitats: ['First Wilds giant-tree forest canopy', 'mossy roots of the origin tree at dusk'],
+  plan: 'climber',
+  motion: 'sway idle on its long arms; Wispaw pounces, Wispectre swoops down from a branch',
+  typeLogic:
+    'Ghost: a creature named for the spirits of the dead, pale as mist, its tail fading into vapour and, when grown, glowing like a lantern carried at night.',
+  palette: { base: '#A8B8D8', second: '#EEF0F8', accent: '#6C5A9E', extra: '#3E3C5C' },
+  typeCueSlot: 'base',
+  shapeCues: {
+    ghost: 'pale misty blue fur, a tail that frays into pale mist, dusk-violet rings and huge night eyes',
+  },
+  hook: 'a long tail with dusk-violet rings curled into a big spiral, its fur fraying into pale mist off the curl',
+  anchors: [
+    'pale ghost-blue fur with a mist-white cheek ruff and muzzle',
+    'huge round night eyes with violet irises',
+    'long arms that reach the ground, a crouching hind leg',
+  ],
+  eyes: 'large and round with violet irises (night sight); Wispectre narrows them to keen eyes',
+  stages: [
+    {
+      formId: formId('wispaw'),
+      name: 'Wispaw',
+      stage: 1,
+      cls: 's',
+      scale: 1,
+      types: ['ghost'],
+      change:
+        'base: a big-headed lemur crouched on long arms, tufted ears, a pointed muzzle with a dark nose, a ringed spiral tail whose fur frays into mist',
+      anatomy: ['legs', 'tail', 'hands', 'jaws'],
+    },
+    {
+      formId: formId('wispectre'),
+      name: 'Wispectre',
+      stage: 2,
+      from: formId('wispaw'),
+      cls: 'l',
+      scale: 1,
+      types: ['ghost'],
+      change:
+        'stands tall on its hind legs with longer arms and pale hooked claws; one ring at the top of the tail spiral glows lantern gold',
+      anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
+      branchNote: 'Suggested condition: level up at night in the giant-tree forest.',
+    },
+  ],
+  lookAlikeWatch: [
+    'Nearest roster forms: other climbers (long arms, curling tail); keep the ringed spiral tail and its mist as the read.',
+    'Archetypes avoided: a purple ghost blob with a wide grin and floating hands; a pink psychic cat-monkey with a long thin tail; a monkey with a hand on the end of its tail.',
+    'No floating disembodied parts: the arms, legs and tail are all attached and jointed.',
+  ],
+  nameNotes: 'Wisp + paw; wisp + spectre. Both share the Wisp- prefix; no other family uses it.',
+  alternates: ['Mistlemur', 'Hazepaw', 'Lanternlemur'],
+  lore: 'Travellers lost in the giant-tree forest follow a small swinging light; it is a Wispectre, and it leads them home if they are quiet.',
+};
