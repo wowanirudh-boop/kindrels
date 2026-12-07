@@ -44,22 +44,29 @@ export function seamCrossing(
   if (!seam) return null;
   const next = lookup(seam.areaId);
   if (!next) return null;
-  let shift: { dx: number; dy: number };
-  switch (dir) {
-    case 'right':
-      shift = { dx: -area.width, dy: seam.offset };
-      break;
-    case 'left':
-      shift = { dx: next.width, dy: seam.offset };
-      break;
-    case 'down':
-      shift = { dx: seam.offset, dy: -area.height };
-      break;
-    case 'up':
-      shift = { dx: seam.offset, dy: next.height };
-      break;
-  }
+  const shift = seamShift(area, seam, next);
   return { seam, area: next, x: x + shift.dx, y: y + shift.dy, shift };
+}
+
+/**
+ * The offset from `area`'s frame to the neighbour's frame across `seam`: a tile at (x, y) on
+ * this side is (x + dx, y + dy) over there. The neighbour's origin in this frame is (−dx, −dy).
+ */
+export function seamShift(
+  area: Pick<CompiledArea, 'width' | 'height'>,
+  seam: Pick<CompiledSeam, 'edge' | 'offset'>,
+  next: Pick<CompiledArea, 'width' | 'height'>,
+): { dx: number; dy: number } {
+  switch (seam.edge) {
+    case 'right':
+      return { dx: -area.width, dy: seam.offset };
+    case 'left':
+      return { dx: next.width, dy: seam.offset };
+    case 'down':
+      return { dx: seam.offset, dy: -area.height };
+    case 'up':
+      return { dx: seam.offset, dy: next.height };
+  }
 }
 
 export interface Arrival {

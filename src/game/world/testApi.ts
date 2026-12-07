@@ -1,0 +1,40 @@
+/**
+ * A read-only window hook for the browser tests (tests/e2e/world): the player's state, the
+ * step and transition logs, and recent frame times. Installed only by the world scene.
+ */
+import type { AreaChangeEvent, StepStartEvent } from './sim/worldSim';
+
+export interface WorldTestApi {
+  state(): Record<string, unknown>;
+  steps(): readonly StepStartEvent[];
+  changes(): readonly AreaChangeEvent[];
+  /** Frame times (ms) of the most recent frames. */
+  frameMs(): readonly number[];
+  /** Main-thread work per frame (ms): update and render calls, without the GPU's share. */
+  cpuMs(): readonly number[];
+}
+
+interface WorldSceneLike {
+  state(): Record<string, unknown>;
+  readonly steps: StepStartEvent[];
+  readonly changes: AreaChangeEvent[];
+  readonly frameMs: number[];
+  readonly cpuMs: number[];
+}
+
+declare global {
+  interface Window {
+    __kindrelsWorld?: WorldTestApi;
+  }
+}
+
+export function installWorldTestApi(scene: WorldSceneLike): void {
+  if (typeof window === 'undefined') return;
+  window.__kindrelsWorld = {
+    state: () => scene.state(),
+    steps: () => [...scene.steps],
+    changes: () => [...scene.changes],
+    frameMs: () => [...scene.frameMs],
+    cpuMs: () => [...scene.cpuMs],
+  };
+}

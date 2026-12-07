@@ -11,3 +11,8 @@ export const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
   scene: [BootScene],
 });
+
+// Engine fixtures for the overworld browser tests (track T6): `?scene=world-fixture`.
+const params = new URLSearchParams(window.location.search);
+if (params.get('scene') === 'world-fixture')
+  void import('../world/fixtureEntry').then((m) => m.startWorldFixture(game, params));

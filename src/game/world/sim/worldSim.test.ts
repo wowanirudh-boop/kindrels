@@ -1,0 +1,212 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { AreaId, FlagId } from '../../../contracts/ids';
+import type { Capability, FlagState } from '../../../contracts/world';
+import type { AreaSource } from '../../../engine/world/format';
+import { fixtureAreaSources } from '../areas';
+import { AreaCache } from './areaCache';
+import { followCamera } from './camera';
+import {
+  type AreaChangeEvent,
+  type Intent,
+  type StepStartEvent,
+  WorldSim,
+  type WorldSimOptions,
+} from './worldSim';
+
+let sources: Map<string, AreaSource>;
+beforeAll(async () => {
+  sources = await fixtureAreaSources();
+});
+
+const FRAME = 1000 / 60;
+
+function sim(start: WorldSimOptions['start'], extra: Partial<WorldSimOptions> = {}) {
+  const cache = new AreaCache(sources);
+  const steps: StepStartEvent[] = [];
+  const changes: AreaChangeEvent[] = [];
+  const blocked: string[] = [];
+  const s = new WorldSim({
+    lookup: cache.lookup,
+    start,
+    ...extra,
+    listeners: {
+      stepStart: (e) => steps.push(e),
+      areaChange: (e) => changes.push(e),
+      blocked: (e) => blocked.push(e.reason),
+    },
+  });
+  return { s, steps, changes, blocked };
+}
+
+const hold =
+  (dir: Intent['dir'], run = false) =>
+  (): Intent => ({ dir, run });
+
+function runFor(s: WorldSim, ms: number, intent: () => Intent, frame = FRAME) {
+  for (let t = 0; t < ms; t += frame) s.update(frame, intent);
+}
+
+describe('held run across a seam, a door and a gate', () => {
+  it('keeps run speed and never pauses between steps', () => {
+    const { s, steps, changes } = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7, facing: 'right' });
+    runFor(s, 15_000, hold('right', true));
+
+    expect(changes.map((c) => [c.via, c.to])).toEqual([
+      ['seam', 'fx-lane'],
+      ['warp', 'fx-gatehouse'],
+      ['gate', 'fx-hub-yard'],
+    ]);
+    expect(s.area.meta.id).toBe('fx-hub-yard');
+    expect([s.x, s.y]).toEqual([22, 6]);
+    expect(s.moving).toBe(false);
+
+    expect(steps.length).toBeGreaterThan(70);
+    expect(new Set(steps.map((e) => e.mode))).toEqual(new Set(['run']));
+    expect(new Set(steps.map((e) => e.durationMs))).toEqual(new Set([125]));
+    // Each step starts exactly when the previous one ends, across every transition.
+    for (let i = 1; i < steps.length; i++) {
+      const prev = steps[i - 1] as StepStartEvent;
+      expect((steps[i] as StepStartEvent).atMs - prev.atMs).toBeCloseTo(prev.durationMs, 6);
+    }
+  });
+
+  it('is independent of the frame rate', () => {
+    const a = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    const b = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    runFor(a.s, 4000, hold('right', true), 1000 / 60);
+    runFor(b.s, 4000, hold('right', true), 1000 / 23);
+    const starts = (x: typeof a) => x.steps.slice(0, 25).map((e) => Math.round(e.atMs * 1000) / 1000);
+    expect(starts(a)).toEqual(starts(b));
+  });
+
+  it('carries the seam mid-step: the step that crosses starts outside the new area', () => {
+    const { s, steps, changes } = sim({ areaId: 'fx-meadow' as AreaId, x: 29, y: 7, facing: 'right' });
+    s.update(1, hold('right', true));
+    expect(changes[0]).toMatchObject({ via: 'seam', to: 'fx-lane', shift: { dx: -30, dy: 2 } });
+    expect(steps[0]).toMatchObject({ areaId: 'fx-lane', from: { x: -1, y: 9 }, to: { x: 0, y: 9 } });
+    expect(s.position().x).toBeCloseTo(-1 + 1 / 125, 6);
+  });
+});
+
+describe('movement rules in the fixtures', () => {
+  it('walks at 4 tiles per second without Run', () => {
+    const { s, steps } = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    runFor(s, 1000, hold('right'));
+    expect(steps.every((e) => e.mode === 'walk' && e.durationMs === 250)).toBe(true);
+    expect(s.x).toBe(6);
+  });
+
+  it('climbs stairs onto the bridge deck and back down', () => {
+    const { s, steps } = sim({ areaId: 'fx-meadow' as AreaId, x: 12, y: 7 });
+    runFor(s, 2000, hold('right', true));
+    expect(steps.slice(0, 7).map((e) => e.kind)).toEqual([
+      'walk',
+      'stairs',
+      'walk',
+      'walk',
+      'walk',
+      'walk',
+      'stairs',
+    ]);
+  });
+
+  it('cannot reach the bridge deck from the water below', () => {
+    const caps = new Set<Capability>(['water']);
+    const { s, blocked } = sim({ areaId: 'fx-meadow' as AreaId, x: 16, y: 8 }, { caps: () => caps });
+    s.update(FRAME, hold('up'));
+    expect(blocked).toEqual(['solid']);
+    expect(s.y).toBe(8);
+  });
+
+  it('hops the ledge row only downwards', () => {
+    const down = sim({ areaId: 'fx-meadow' as AreaId, x: 3, y: 9 });
+    runFor(down.s, 600, hold('down'));
+    expect(down.steps[0]).toMatchObject({ kind: 'ledge', to: { x: 3, y: 11 }, durationMs: 500 });
+    const up = sim({ areaId: 'fx-meadow' as AreaId, x: 3, y: 11 });
+    up.s.update(FRAME, hold('up'));
+    expect(up.blocked).toEqual(['ledge']);
+  });
+
+  it('walks on planks even when Run is held', () => {
+    const { s, steps } = sim({ areaId: 'fx-gatehouse' as AreaId, x: 3, y: 7 });
+    runFor(s, 600, hold('right', true));
+    expect(steps[0]?.mode).toBe('walk');
+  });
+
+  it('blocks people and signs', () => {
+    const { s, blocked } = sim({ areaId: 'fx-meadow' as AreaId, x: 12, y: 7 });
+    s.update(FRAME, hold('up'));
+    expect(blocked).toEqual(['occupied']);
+  });
+
+  it('keeps a flag-locked gate closed until the flag is set', () => {
+    const flags: FlagState = {};
+    const sources2 = new Map(sources);
+    const gh = sources.get('fx-gatehouse') as AreaSource;
+    sources2.set('fx-gatehouse', {
+      ...gh,
+      gates: gh.gates?.map((g) => ({ ...g, opensWhen: 'fx-gate-open' })),
+    });
+    const cache = new AreaCache(sources2);
+    const blocked: string[] = [];
+    const s = new WorldSim({
+      lookup: cache.lookup,
+      start: { areaId: 'fx-gatehouse' as AreaId, x: 14, y: 4 },
+      flags: () => flags,
+      listeners: { blocked: (e) => blocked.push(e.reason) },
+    });
+    s.update(FRAME, hold('right'));
+    expect(blocked).toEqual(['gate-closed']);
+    flags['fx-gate-open' as FlagId] = true;
+    runFor(s, 300, hold('right'));
+    expect(s.area.meta.id).toBe('fx-hub-yard');
+  });
+
+  it('banks no idle time', () => {
+    const { s, steps } = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    s.update(5000, hold(null));
+    s.update(FRAME, hold('right'));
+    expect(steps).toHaveLength(1);
+    expect(s.moving).toBe(true);
+  });
+});
+
+describe('area cache', () => {
+  it('compiles on demand and preloads neighbours', () => {
+    const cache = new AreaCache(sources);
+    expect(cache.isCompiled('fx-lane')).toBe(false);
+    cache.preloadNeighbours('fx-meadow');
+    expect(cache.isCompiled('fx-lane')).toBe(true);
+    expect(cache.get('fx-nowhere')).toBeUndefined();
+  });
+});
+
+describe('camera', () => {
+  const view = { w: 480, h: 270 };
+  const dead = { w: 64, h: 32 };
+  const bounds = { x0: 0, y0: 0, x1: 3200, y1: 3200 };
+
+  it('holds still while the target moves inside the deadzone', () => {
+    expect(followCamera({ x: 1000, y: 1000 }, { x: 1020, y: 1010 }, view, dead, bounds)).toEqual({
+      x: 1000,
+      y: 1000,
+    });
+  });
+
+  it('follows once the target leaves the deadzone', () => {
+    expect(followCamera({ x: 1000, y: 1000 }, { x: 1100, y: 900 }, view, dead, bounds)).toEqual({
+      x: 1068,
+      y: 916,
+    });
+  });
+
+  it('clamps to the area and centres small areas', () => {
+    expect(followCamera({ x: 0, y: 0 }, { x: 10, y: 10 }, view, dead, bounds)).toEqual({ x: 240, y: 135 });
+    expect(
+      followCamera({ x: 0, y: 0 }, { x: 10, y: 10 }, view, dead, { x0: 0, y0: 0, x1: 320, y1: 3200 }),
+    ).toEqual({
+      x: 160,
+      y: 135,
+    });
+  });
+});

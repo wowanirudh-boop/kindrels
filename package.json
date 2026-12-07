@@ -13,7 +13,9 @@
     "layers": "depcruise src content tests tools --config .dependency-cruiser.cjs",
     "purity": "node tools/purity/check.mjs",
     "namescan": "node tools/namescan/check.mjs",
-    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test",
+    "areas": "node tools/compile-areas/cli.mjs",
+    "e2e:world": "node tests/e2e/world/world.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",
