@@ -39,7 +39,7 @@ const plume = (pts: P3[]): Prim => pa('second', tube(pts));
 
 /** A stilt leg: feathered tibia, bare tarsus, three splayed toes and a hind toe. */
 const leg = (hip: XY, ankle: XY, foot: XY, r: number, toe: number, w: number): Prim[] => [
-  ...jointLeg('base', [hip, ankle, foot], r, { knees: true }),
+  ...jointLeg('base', [hip, ankle, foot], r),
   sub(lf('base', foot[0], foot[1] + 2, foot[0] + toe, -w * 0.4, w), 0.45),
   sub(lf('base', foot[0], foot[1] + 2, foot[0] - toe * 0.6, -w * 0.4, w), 0.45),
 ];
@@ -85,13 +85,13 @@ const tinsbill = form({
       2,
       { role: 'hook', surface: 'glossy' },
       plume([
-        [36, -204, 7.5],
-        [50, -240, 6.5],
-        [86, -256, 6],
-        [118, -240, 6],
-        [128, -218, 6],
+        [36, -204, 7],
+        [50, -238, 6.5],
+        [84, -252, 6.5],
+        [114, -238, 6.5],
+        [124, -218, 6.5],
       ]),
-      ...lure(130, -200, 28),
+      ...lure(126, -196, 34),
     ),
     pc('tail', 'tail1', 2, ...feathers('second', [-58, -100], 150, 175, 3, 46, 18, { line: 0.45 })),
     px(
@@ -100,7 +100,7 @@ const tinsbill = form({
       3,
       { belly: { fill: 'second', depth: 0.26 } },
       el('base', -6, -110, 64, 46, -16),
-      mk(el('extra', -24, -146, 60, 22, -16)),
+      mk(el('extra', -24, -148, 58, 17, -16)),
     ),
     pc('legs', 'legFN', 4, ...leg([-8, -80], [-22, -44], [-6, -10], 7.5, 32, 12)),
     pc('wing', 'wingN', 5, ...wing(20, -124, 82, 22, 172, 196)),
@@ -135,7 +135,7 @@ function ca2(x1: number, y1: number, x2: number, y2: number, r: number): Prim {
   );
 }
 
-const SK = 0.56;
+const SK = 0.55;
 const tinselstilt = form({
   id: 'tinselstilt',
   family,
@@ -143,49 +143,49 @@ const tinselstilt = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([18, -150], [36, -86], [30, -14], 11, 46, 22)),
+    pc('legsF', 'legFF', 1, ...leg([10, -150], [30, -86], [22, -14], 11, 46, 22)),
     px(
       'plume',
       'crest',
       2,
       { role: 'hook', surface: 'glossy' },
       plume([
-        [56, -346, 10],
-        [50, -372, 9.5],
-        [56, -388, 9.5],
+        [112, -266, 10],
+        [102, -298, 9.5],
+        [110, -318, 9.5],
       ]),
       plume([
-        [66, -350, 10.5],
-        [84, -392, 10],
-        [124, -412, 10],
-        [154, -392, 9.5],
-        [160, -366, 9.5],
+        [122, -268, 10.5],
+        [140, -306, 10],
+        [180, -320, 10],
+        [206, -296, 9.5],
+        [212, -270, 9.5],
       ]),
-      ...lure(162, -342, 32),
-      ...lure(60, -396, 23),
+      ...lure(214, -246, 36),
+      ...lure(114, -326, 24),
     ),
     px(
       'aigrettes',
       'tail1',
       2,
       { surface: 'glossy', role: 'feature' },
-      sub(lf('second', -30, -210, -186, -116, 34, -12), 0.45),
-      sub(lf('second', -36, -202, -172, -74, 32, -8), 0.45),
-      sub(lf('second', -40, -192, -146, -44, 30, -4), 0.45),
-      lw('M-64 -192Q-110 -170 -164 -124', 0.6),
-      lw('M-66 -180Q-104 -146 -146 -94', 0.6),
+      sub(lf('second', -40, -210, -196, -116, 34, -12), 0.45),
+      sub(lf('second', -46, -202, -182, -74, 32, -8), 0.45),
+      sub(lf('second', -50, -192, -156, -44, 30, -4), 0.45),
+      lw('M-74 -192Q-120 -170 -174 -124', 0.6),
+      lw('M-76 -180Q-114 -146 -156 -94', 0.6),
     ),
-    pc('tail', 'tail1', 2, ...feathers('second', [-80, -170], 150, 170, 3, 54, 20)),
+    pc('tail', 'tail1', 2, ...feathers('second', [-90, -170], 150, 170, 3, 54, 20)),
     px(
       'body',
       'body',
       3,
       { belly: { fill: 'second', depth: 0.26 } },
-      el('base', -20, -184, 86, 52, -14),
-      mk(el('extra', -40, -220, 74, 24, -14)),
+      el('base', -26, -186, 86, 50, -10),
+      mk(el('extra', -46, -220, 74, 22, -10)),
     ),
-    pc('legs', 'legFN', 4, ...leg([-12, -152], [-34, -86], [-12, -14], 11, 48, 22)),
-    pc('wing', 'wingN', 5, ...wing(16, -202, 116, 30, 168, 194)),
+    pc('legs', 'legFN', 4, ...leg([-20, -150], [-42, -86], [-20, -14], 11, 48, 22)),
+    pc('wing', 'wingN', 5, ...wing(10, -202, 116, 30, 170, 194)),
     px(
       'head',
       'head',
@@ -194,32 +194,32 @@ const tinselstilt = form({
       pa(
         'base',
         tube([
-          [28, -206, 24],
-          [60, -246, 17],
-          [48, -284, 16],
-          [64, -312, 18],
+          [24, -212, 24],
+          [52, -252, 17],
+          [84, -268, 15],
+          [112, -250, 18],
         ]),
       ),
-      ...head(78, -322, 30, 84, 19, 12),
+      ...head(126, -240, 30, 80, 19, 34),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [80, -330],
-      [94, -328],
+      [128, -248],
+      [142, -246],
     ],
     size: 33,
     iris: 'accent',
   },
-  head: [78, -322],
-  mouth: [140, -308],
-  center: [-20, -184],
+  head: [126, -240],
+  mouth: [170, -220],
+  center: [-26, -186],
   motion: motion('bob', 'strike', 0.3, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'two star lures on arching crest plumes over a stretched S-neck',
+  hook: 'two star lures on arching crest plumes, one dangling before the stabbing bill',
   k: SK,
-  dx: -2,
+  dx: -6,
 });
 
 export default {

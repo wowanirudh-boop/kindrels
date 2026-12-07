@@ -27,28 +27,33 @@ type XY = [number, number];
 type P3 = [number, number, number];
 const r = Math.round;
 
-/** A splayed newt leg: upper limb out to a raised elbow, forearm down, a palm with three fat toes. */
-function leg(hip: XY, elbow: XY, wrist: XY, t: number, near: boolean, dir: 1 | -1): Prim[] {
-  const px0 = wrist[0] + dir * t * 0.5;
-  const py0 = -t * 0.75;
-  const tips: XY[] = [
-    [px0 + dir * t * 2.1, -8.5],
-    [px0 + dir * t * 1.5, -7],
-    [px0 + dir * t * 0.4, -7],
+/**
+ * A splayed newt leg: a slim upper limb out to a raised elbow, the forearm angled down, a small
+ * palm and four separate splayed digits lying on the ground (claws on the near side).
+ */
+function leg(hip: XY, elbow: XY, wrist: XY, t: number, near: boolean, dir: 1 | -1, tr: number): Prim[] {
+  const m = (v: number) => Math.max(tr + 0.4, v);
+  const px0 = wrist[0] + dir * t * 0.3;
+  const py0 = -tr - 2;
+  const digits: XY[] = [
+    [px0 + dir * t * 2.3, -tr - 0.5],
+    [px0 + dir * t * 1.5, -tr - 0.5],
+    [px0 + dir * t * 0.7, -tr - 0.5],
+    [px0 - dir * t * 1.1, -tr - 1],
   ];
   const out: Prim[] = [
-    ca('base', hip[0], hip[1], elbow[0], elbow[1], t, t * 0.85),
-    sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], t * 0.85, t * 0.72), 0.5),
-    ...tips.map(([x, y]) => sub(ca('base', r(px0), r(py0), r(x), r(y), 6.5, 6), 0.45)),
-    sub(el('base', r(px0), r(py0 - 1), r(t * 1.05), r(Math.max(6.5, t * 0.62))), 0.5),
+    ca('base', hip[0], hip[1], elbow[0], elbow[1], m(t * 0.92), m(t * 0.74)),
+    sub(ca('base', elbow[0], elbow[1], wrist[0], wrist[1], m(t * 0.72), m(t * 0.6)), 0.5),
+    ...digits.map(([x, y]) => sub(ca('base', r(px0), r(py0), r(x), r(y), tr, tr), 0.45)),
+    sub(el('base', r(px0), r(py0), r(t * 0.85), r(tr + 1)), 0.5),
   ];
   if (near)
     out.push(
       ...claws(
         'extra',
-        tips.slice(0, 2).map(([x, y]) => [x + dir * 4, y - 2] as XY),
-        10,
-        dir === 1 ? 20 : 160,
+        digits.slice(0, 2).map(([x, y]) => [x + dir * (tr - 1), y] as XY),
+        9,
+        dir === 1 ? 15 : 165,
         dir === 1 ? 0.3 : -0.3,
       ),
     );
@@ -74,6 +79,8 @@ interface Newt {
   crest: (top: (x: number) => number, bx: number, R: number) => ArtPiece;
   extra?: (hx: number, hy: number, H: number) => ArtPiece[];
   jaw?: boolean;
+  /** A broad flat hellbender head with a wide mouth. */
+  wide?: boolean;
   moss?: boolean;
   hook?: string;
   k: number;
@@ -86,7 +93,8 @@ function newt(o: Newt) {
   const top = (x: number) => by - Y * 0.92 * Math.sqrt(Math.max(0, 1 - ((x - bx) / (R * 1.1)) ** 2));
   const hx = bx + R + H * 0.55;
   const hy = by - Y * o.neck;
-  const t = Math.max(8.5, Y * 0.3);
+  const t = Math.max(10, Y * 0.32);
+  const tr = Math.round((5.6 / o.k) * 10) / 10;
   const lime = o.moss ? 'accent' : 'second';
   const trunk: P3[] = [
     [hx - H * 0.5, hy + H * 0.12, H * 0.42],
@@ -104,19 +112,29 @@ function newt(o: Newt) {
   const up = (i: number) => `${r((tail[i] as P3)[0])} ${r((tail[i] as P3)[1] - (tail[i] as P3)[2] * 0.45)}`;
   const fin = `M${up(1)}Q${up(2)} ${up(3)}`;
   const legs = (near: boolean) => {
-    const s = near ? 0 : R * 0.16;
+    const s = near ? 0 : R * 0.18;
     const tt = near ? t : t * 0.9;
-    const fx = bx + R * 0.5 + s;
+    const fx = bx + R * 0.48 + s;
     const hx2 = bx - R * 0.55 + s;
+    const lift = near ? 0 : 3;
     return [
-      ...leg([fx, by + Y * 0.35], [fx + Y * 0.6, by + Y * 0.45], [fx + Y * 0.7, -tt], tt, near, 1),
       ...leg(
-        [hx2, by + Y * 0.35],
-        [hx2 - Y * 0.65, by + Y * 0.42],
-        [hx2 - Y * 0.55, -tt],
+        [fx, by + Y * 0.3],
+        [fx + Y * 0.85, by + Y * 0.2 - lift],
+        [fx + Y * 0.55, -tr - 4],
+        tt,
+        near,
+        1,
+        tr,
+      ),
+      ...leg(
+        [hx2, by + Y * 0.3],
+        [hx2 - Y * 0.9, by + Y * 0.15 - lift],
+        [hx2 - Y * 0.55, -tr - 4],
         tt * 1.05,
         near,
         -1,
+        tr,
       ),
     ];
   };
@@ -131,6 +149,18 @@ function newt(o: Newt) {
             ),
           ]
         : [];
+  /** Loose wrinkled skin along the lower flank: a frill with a scalloped hem and wrinkle lines. */
+  const scallops = (y0: number, depth: number, n: number, x0: number, x1: number) => {
+    let d = `M${r(x0)} ${r(y0)}`;
+    for (let i = 1; i <= n; i++) {
+      const x = x0 + ((x1 - x0) * i) / n;
+      d += `Q${r(x - (x1 - x0) / n / 2)} ${r(y0 + depth)} ${r(x)} ${r(y0)}`;
+    }
+    return d;
+  };
+  const fx0 = bx - R * 0.72;
+  const fx1 = bx + R * 0.62;
+  const hem = by + Y * 0.78;
   const flapPiece: ArtPiece[] =
     o.folds === 2
       ? [
@@ -138,15 +168,17 @@ function newt(o: Newt) {
             'folds',
             'body',
             5.5,
-            { belly: { fill: lime, depth: 0.2 } },
+            {},
             pa(
               'base',
-              `M${r(bx - R * 0.7)} ${r(by + Y * 0.05)}Q${r(bx)} ${r(by - Y * 0.12)} ${r(bx + R * 0.58)} ${r(by + Y * 0.05)}Q${r(bx + R * 0.5)} ${r(by + Y * 1.05)} ${r(bx + R * 0.28)} ${r(by + Y * 0.82)}Q${r(bx + R * 0.06)} ${r(by + Y * 1.12)} ${r(bx - R * 0.14)} ${r(by + Y * 0.84)}Q${r(bx - R * 0.36)} ${r(by + Y * 1.12)} ${r(bx - R * 0.54)} ${r(by + Y * 0.82)}Q${r(bx - R * 0.74)} ${r(by + Y * 0.95)} ${r(bx - R * 0.7)} ${r(by + Y * 0.05)}Z`,
+              `M${r(fx0)} ${r(by + Y * 0.25)}Q${r(bx)} ${r(by + Y * 0.12)} ${r(fx1)} ${r(by + Y * 0.25)}L${r(fx1)} ${r(hem)}${scallops(hem, Y * 0.32, 6, fx1, fx0).slice(`M${r(fx1)} ${r(hem)}`.length)}Z`,
             ),
-            ...[0.28, -0.14, -0.54].map((f) =>
+            lw(scallops(by + Y * 0.36, Y * 0.2, 7, fx0 + 6, fx1 - 6), 0.6),
+            lw(scallops(by + Y * 0.56, Y * 0.22, 6, fx0 + 4, fx1 - 4), 0.6),
+            ...[0.25, -0.05, -0.35].map((f) =>
               lw(
-                `M${r(bx + R * (f - 0.05))} ${r(by + Y * 0.3)}Q${r(bx + R * f)} ${r(by + Y * 0.55)} ${r(bx + R * f)} ${r(by + Y * 0.8)}`,
-                0.6,
+                `M${r(bx + R * f)} ${r(by + Y * 0.66)}Q${r(bx + R * f + 3)} ${r(by + Y * 0.8)} ${r(bx + R * f)} ${r(hem + Y * 0.2)}`,
+                0.5,
               ),
             ),
           ),
@@ -167,8 +199,10 @@ function newt(o: Newt) {
       'head',
       6,
       { belly: { fill: lime, depth: 0.22 } },
-      el('base', hx, hy, H, H * 0.46, -4),
-      ...(o.jaw ? [sub(el('base', r(hx), r(hy + H * 0.26), r(H * 0.86), r(H * 0.27), -4), 0.5)] : []),
+      el('base', hx, hy, o.wide ? H * 1.12 : H, o.wide ? H * 0.4 : H * 0.46, o.wide ? -2 : -4),
+      ...(o.jaw
+        ? [sub(el('base', r(hx + H * 0.05), r(hy + H * 0.24), r(H * 1.0), r(H * 0.2), -2), 0.5)]
+        : []),
       sub(
         el(
           o.moss ? 'accent' : 'second',
@@ -181,7 +215,9 @@ function newt(o: Newt) {
         0.5,
       ),
       ln(
-        `M${r(hx + H * 0.96)} ${r(hy + H * 0.06)}Q${r(hx + H * 0.6)} ${r(hy + H * 0.3)} ${r(hx + H * 0.05)} ${r(hy + H * 0.26)}`,
+        o.wide
+          ? `M${r(hx + H * 1.1)} ${r(hy + H * 0.08)}Q${r(hx + H * 0.5)} ${r(hy + H * 0.26)} ${r(hx - H * 0.7)} ${r(hy + H * 0.16)}`
+          : `M${r(hx + H * 0.96)} ${r(hy + H * 0.06)}Q${r(hx + H * 0.6)} ${r(hy + H * 0.3)} ${r(hx + H * 0.05)} ${r(hy + H * 0.26)}`,
       ),
       lw(`M${r(hx + H * 0.82)} ${r(hy - H * 0.24)}l3 1`, 0.6),
       lw(
@@ -216,26 +252,43 @@ function newt(o: Newt) {
     batch: 'P14',
     motion: motion('breathe', 'lunge', 0.35, 0.025),
     anatomy: ['legs', 'tail', 'jaws', 'claws'],
-    hook: o.hook ?? 'lime poison-gland bulbs along the back',
+    hook:
+      o.hook ?? 'a low dorsal ridge studded with lime poison warts, and a lime parotoid gland behind the eye',
   });
 }
 
-/** Gland bulbs on the back line: n bulbs from x0 to x1, radius r0 → r1, with toxic cores when `core`. */
+/**
+ * The hook: a low dorsal ridge along the back line from x0 to x1 (height h), studded with paired
+ * lime warts in two staggered rows of varying size (cores in toxic green when `core`).
+ */
+const SIZES = [1, 0.75, 0.9, 0.7, 1.05, 0.8, 0.95];
 const glands =
-  (n: number, x0: number, x1: number, r0: number, r1: number, core = false) =>
+  (n: number, x0: number, x1: number, h: number, w: number, core = false) =>
   (top: (x: number) => number): ArtPiece => {
-    const prims: Prim[] = [];
-    for (let i = 0; i < n; i++) {
-      const f = n === 1 ? 0 : i / (n - 1);
-      const x = r(x0 + (x1 - x0) * f);
-      const rr = r(r0 + (r1 - r0) * f);
-      prims.push(sub(ci('second', x, r(top(x) + rr * 0.2), rr), 0.5));
-      if (core)
-        prims.push(
-          sub(ci('accent', r(x + rr * 0.15), r(top(x) - rr * 0.05), r(Math.max(6.5, rr * 0.42))), 0.4),
-        );
+    const step = (x1 - x0) / n;
+    let d = `M${r(x0 - step * 0.4)} ${r(top(x0 - step * 0.4) + 6)}`;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + step * i;
+      d += `Q${r(x - step / 2)} ${r(top(x) - h * 1.25)} ${r(x)} ${r(top(x) - h * 0.55)}`;
     }
-    return px('glands', 'crest', 4, { surface: 'gel', role: 'hook' }, ...prims);
+    d += `L${r(x1 + step * 0.3)} ${r(top(x1) + 6)}Z`;
+    const prims: Prim[] = [sub(pa('base', d), 0.5)];
+    for (let i = 0; i < n; i++) {
+      const x = x0 + step * (i + 0.5);
+      const s = SIZES[i % SIZES.length] as number;
+      prims.push(
+        sub(el('second', r(x), r(top(x) - h * 0.75), r(w * s), r(Math.max(6.6, w * 0.8 * s)), -8), 0.45),
+      );
+      if (i % 2 === 0)
+        prims.push(
+          sub(
+            el('second', r(x + step * 0.5), r(top(x + step * 0.5) + h * 0.45), r(w * 0.8 * s), 6.6, -8),
+            0.45,
+          ),
+        );
+      if (core && i % 2 === 1) prims.push(sub(ci('accent', r(x + 1), r(top(x) - h * 0.85), 6), 0.4));
+    }
+    return px('glands', 'crest', 4, { surface: 'glossy', role: 'hook' }, ...prims);
   };
 
 const tarnewt = newt({
@@ -251,7 +304,7 @@ const tarnewt = newt({
   neck: 1.5,
   curl: 0.9,
   folds: 0,
-  crest: glands(5, -44, 18, 8, 9),
+  crest: glands(5, -48, 20, 9, 7.5),
   k: 1.1,
 });
 
@@ -268,7 +321,7 @@ const tarslink = newt({
   neck: 2.2,
   curl: 2.4,
   folds: 1,
-  crest: glands(7, -56, 36, 8, 11),
+  crest: glands(7, -58, 34, 10, 8),
   k: 0.95,
 });
 

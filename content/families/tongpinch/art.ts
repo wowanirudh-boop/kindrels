@@ -39,8 +39,8 @@ function tong(o: XY, s: number, deg: number): Prim[] {
   const f = T(o, s, deg);
   return [
     pa('base', path(f, 'M-6 -15Q14 -24 32 -13L32 13Q14 24 -6 15Z')),
-    sub(pa('base', path(f, 'M26 -14Q64 -26 98 -9L94 0Q62 -12 28 -1Z')), 0.5),
-    sub(pa('base', path(f, 'M26 14Q64 26 98 9L94 0Q62 12 28 1Z')), 0.5),
+    sub(pa('base', path(f, 'M26 -17Q64 -29 100 -12L96 2Q62 -10 28 -1Z')), 0.5),
+    sub(pa('base', path(f, 'M26 17Q64 29 100 12L96 -2Q62 10 28 1Z')), 0.5),
     sub(lf('accent', ...f(76, -12), ...f(100, -5), 13), 0.4),
     sub(lf('accent', ...f(76, 12), ...f(100, 5), 13), 0.4),
     sub(ci('second', ...f(26, 0), 8), 0.4),
@@ -91,9 +91,9 @@ const side = (dir: 1 | -1, s: number) => {
   const X = (x: number) => dir * x * s;
   const Y = (y: number) => y * s;
   return [
-    ...leg([X(48), Y(-80)], [X(100), Y(-104)], [X(116), -6]),
-    ...leg([X(42), Y(-70)], [X(84), Y(-86)], [X(90), -6]),
-    ...leg([X(30), Y(-62)], [X(58), Y(-68)], [X(58), -6], 7),
+    ...leg([X(48), Y(-80)], [X(92), Y(-116)], [X(122), -6], 9),
+    ...leg([X(42), Y(-70)], [X(76), Y(-100)], [X(100), -6]),
+    ...leg([X(30), Y(-62)], [X(54), Y(-84)], [X(72), -6]),
   ];
 };
 
