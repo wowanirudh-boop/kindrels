@@ -1,0 +1,398 @@
+/**
+ * Wild tables of the Canopy Ruins (world-regions draft §3.3–3.4; track T24), bound to the real
+ * creature catalog (`content/catalog/plan.json`, PR #82). They replace the pilot stand-ins slot
+ * for slot: the habitat ids, climates, methods and level positions are the region world's (R5).
+ *
+ * Rules (checked in `tests/sim/regions/canopy/`):
+ * - every slot is a form of the Canopy catalog (`CANOPY_CATALOG`) whose `obtain` says `wild`;
+ *   evolved forms are reached by evolution, so none spawns wild;
+ * - every wild-obtained form of the catalog spawns in at least one habitat;
+ * - placement follows each family brief's habitats (forest floor, ruins, aqueduct, caves…);
+ * - single-stage forms (strong, no evolution) are rare, two-stage roots uncommon or common.
+ *
+ * Levels: `relLevel` positions are per mille of the region's band (§3.3), rising along the
+ * intended route: the first forest route at [40, 100] up to the lava tubes at [560, 640].
+ */
+import type { RelLevel } from '../../../../src/contracts/bands';
+import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
+import type {
+  FieldWeather,
+  HabitatDef,
+  HabitatSlot,
+  Period,
+  Rarity,
+  RegionCatalog,
+} from '../../../../src/contracts/world';
+
+/** Level placement per habitat (per mille of the band). */
+export const CANOPY_LEVELS = {
+  fernroot: [40, 100],
+  savanna: [60, 120],
+  lianaway: [100, 170],
+  aqueduct: [170, 240],
+  reef: [240, 310],
+  riverCaves: [290, 360],
+  scrubreach: [330, 400],
+  sinkhole: [380, 450],
+  snowfield: [440, 500],
+  summit: [480, 540],
+  caldera: [540, 600],
+  tubes: [560, 640],
+} as const satisfies Record<string, RelLevel>;
+
+export const CANOPY_WILD_PROVENANCE: Provenance = {
+  method: 'hand-written',
+  author: 'assistant',
+  brief: 'planning/tracks/T24.md (wild tables bound to content/catalog/plan.json and the family briefs)',
+  briefVersion: 1,
+  reviewedBatch: 'unreviewed',
+  date: '2026-12-07',
+};
+
+const NIGHT: Period[] = ['evening', 'night'];
+const DUSK: Period[] = ['evening'];
+const WIND: FieldWeather[] = ['wind'];
+const WET: FieldWeather[] = ['rain', 'fog'];
+const FOG: FieldWeather[] = ['fog'];
+const STORM: FieldWeather[] = ['storm', 'rain'];
+
+const slot = (
+  formId: string,
+  weight: number,
+  relLevel: RelLevel,
+  rarity: Rarity = 'common',
+  extra: Partial<Pick<HabitatSlot, 'periods' | 'weather'>> = {},
+): HabitatSlot => ({ formId: formId as FormId, weight, relLevel, rarity, ...extra });
+
+const region: RegionId = 'canopy';
+const L = CANOPY_LEVELS;
+const id = (s: string) => s as HabitatId;
+
+export const CANOPY_HABITATS: readonly HabitatDef[] = [
+  {
+    id: id('fernroot-undergrowth'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'fern undergrowth',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('mulchip', 35, L.fernroot), // bug: forest floor trails
+      slot('nookfern', 30, L.fernroot), // grass: understorey
+      slot('nubhowl', 25, L.fernroot), // normal: canopy
+      slot('mortwig', 15, L.fernroot, 'common', { periods: NIGHT }), // dark/bug: leaf litter
+      slot('oakshoot', 12, L.fernroot, 'uncommon'), // grass/metal: canopy floor
+      slot('exojab', 10, L.fernroot, 'uncommon'), // bug/fighting: vine walls
+      slot('asterfist', 3, L.fernroot, 'rare'), // fighting/astra, single stage: soft forest floor
+    ],
+  },
+  {
+    id: id('savanna-grass'),
+    regionId: region,
+    climate: 'plains',
+    biome: 'savanna grassland',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('moxling', 30, L.savanna), // normal/dragon: forest-edge savanna
+      slot('mindstomp', 22, L.savanna), // fighting/psychic: savanna at the forest edge
+      slot('loamsnout', 22, L.savanna), // terra: grassy mounds
+      slot('fieldbore', 18, L.savanna), // terra: field banks
+      slot('maulpaw', 14, L.savanna, 'uncommon'), // fighting/light: savanna edge
+      slot('heedkit', 14, L.savanna, 'uncommon', { periods: NIGHT }), // normal/astra: open ground under night skies
+      slot('charlug', 12, L.savanna, 'uncommon'), // normal/fire: burnt stubble
+      slot('undertusk', 3, L.savanna, 'rare'), // terra/fighting, single stage: forest edges
+    ],
+  },
+  {
+    id: id('lianaway-ruins'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'vine-hung ruins',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('onyxcoil', 30, L.lianaway), // rock: overgrown ruins
+      slot('marblenip', 25, L.lianaway), // rock: collapsed pyramid steps
+      slot('mythroll', 20, L.lianaway), // psychic/rock: step-pyramid ruins
+      slot('outcrag', 15, L.lianaway, 'uncommon'), // fighting/rock: pyramid terraces
+      slot('maltap', 15, L.lianaway, 'common', { periods: NIGHT }), // dark: ruins at night
+      slot('threnwhelp', 8, L.lianaway, 'uncommon', { periods: DUSK }), // dragon/ghost: ruined forts at dusk
+      slot('oxsickle', 4, L.lianaway, 'rare'), // bug/metal, single stage
+      slot('nightgape', 3, L.lianaway, 'rare', { periods: NIGHT }), // normal, single stage
+    ],
+  },
+  {
+    id: id('lianaway-grove'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'fruiting grove',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('mesmit', 30, L.lianaway), // electric/psychic: flowering walkways, orchid terraces
+      slot('noxfuzz', 25, L.lianaway), // poison/bug: bromeliad silk retreats
+      slot('mossnip', 20, L.lianaway), // grass/dragon: forest floor
+      slot('folihop', 15, L.lianaway, 'uncommon', { weather: WIND }), // air/grass: windy days
+      slot('tickeen', 12, L.lianaway, 'uncommon'), // psychic/normal: lookout branches
+      slot('nettlepuff', 10, L.lianaway, 'uncommon'), // air/poison: canopy updrafts
+      slot('lyngdrone', 4, L.lianaway, 'rare'), // bug, single stage: flower glades
+      slot('fifecada', 4, L.lianaway, 'rare'), // bug, single stage: treetops
+    ],
+  },
+  {
+    id: id('aqueduct-undergrowth'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'aqueduct undergrowth',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('mizzlet', 30, L.aqueduct, 'common', { weather: WET }), // water/air: rain-soaked aqueduct
+      slot('noctkit', 20, L.aqueduct, 'common', { periods: NIGHT }), // electric/dark: aqueduct at night
+      slot('oozeskip', 20, L.aqueduct), // terra/water: aqueduct puddles
+      slot('tumbhare', 15, L.aqueduct), // normal: canopy hollows
+      slot('riftspin', 12, L.aqueduct, 'uncommon'), // electric/rock: ruined towers
+      slot('thrumbit', 12, L.aqueduct, 'uncommon'), // bug/electric: old cuttings
+      slot('jetwisp', 12, L.aqueduct, 'uncommon', { weather: WIND }), // air: treetop air
+      slot('oldbrowse', 3, L.aqueduct, 'rare'), // normal/dragon, single stage: high walls
+    ],
+  },
+  {
+    id: id('aqueduct-channel'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'river below the aqueduct',
+    underground: false,
+    method: 'water',
+    slots: [
+      slot('nectwade', 35, L.aqueduct), // water: aqueduct
+      slot('muckpad', 30, L.aqueduct), // water/grass: flooded forest
+      slot('nimbdip', 20, L.aqueduct), // air/water: aqueduct
+      slot('ebbpinch', 15, L.aqueduct), // water: stream beds
+      slot('nacrab', 12, L.aqueduct, 'uncommon'), // water/rock: aqueduct
+    ],
+  },
+  {
+    id: id('reef-strand'),
+    regionId: region,
+    climate: 'coast',
+    biome: 'reef beach',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('cirrip', 30, L.reef), // air: tidal flats
+      slot('clodskip', 28, L.reef), // terra: mud flats
+      slot('tuskpup', 20, L.reef), // rock: breakwaters, river stones
+      slot('lashrill', 15, L.reef), // fighting: river stones, piers
+      slot('cowlspin', 12, L.reef, 'uncommon'), // dark: mangrove pools
+      slot('lampip', 12, L.reef, 'uncommon', { periods: NIGHT }), // light: harbour lanes at night
+      slot('aurapuff', 3, L.reef, 'rare'), // light, single stage: sunny coastal shallows
+    ],
+  },
+  {
+    id: id('reef-water'),
+    regionId: region,
+    climate: 'coast',
+    biome: 'reef shallows',
+    underground: false,
+    method: 'water',
+    slots: [
+      slot('langlet', 35, L.reef), // water: kelp, rocky floors
+      slot('muckpad', 20, L.reef), // water/grass: mangrove river mouth
+      slot('nimbdip', 18, L.reef), // air/water: mangrove river mouth
+      slot('orbwade', 15, L.reef, 'uncommon'), // astra: mangrove river mouth
+      slot('tinsbill', 15, L.reef, 'uncommon', { periods: NIGHT }), // light/electric: reed margins at night
+      slot('eeriefoal', 10, L.reef, 'uncommon', { weather: FOG }), // ghost: foggy estuary
+    ],
+  },
+  {
+    id: id('river-caves-pool'),
+    regionId: region,
+    climate: 'coast',
+    biome: 'cave pool',
+    underground: true,
+    method: 'water',
+    slots: [
+      slot('newtflick', 30, L.riverCaves), // water/ghost: river caves
+      slot('ohmbarb', 25, L.riverCaves), // normal/electric: river caves
+      slot('nacrab', 20, L.riverCaves), // water/rock: river caves
+      slot('tanglewisp', 12, L.riverCaves, 'uncommon'), // electric/ghost: sea caves
+      slot('irnscute', 4, L.riverCaves, 'rare'), // metal/dark, single stage: flooded sinkholes
+    ],
+  },
+  {
+    id: id('river-caves-gallery'),
+    regionId: region,
+    climate: 'coast',
+    biome: 'river cave gallery',
+    underground: true,
+    method: 'walk',
+    slots: [
+      slot('mazemite', 30, L.riverCaves), // bug: river caves, dark corridors
+      slot('mortwig', 20, L.riverCaves), // dark/bug: river caves
+      slot('chasmole', 20, L.riverCaves), // psychic/dark: flooded catacomb walls
+      slot('illumite', 15, L.riverCaves, 'uncommon'), // light: ruin crypts
+      slot('icequill', 10, L.riverCaves, 'uncommon'), // poison/ice: cold pools
+      slot('nivisnout', 4, L.riverCaves, 'rare'), // bug/ice, single stage: cool river caves
+    ],
+  },
+  {
+    id: id('sinkhole-galleries'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'sinkhole rubble galleries',
+    underground: true,
+    method: 'walk',
+    slots: [
+      slot('mudlid', 30, L.sinkhole), // terra/bug: sinkhole earth banks
+      slot('meltbead', 20, L.sinkhole), // bug/fire: warm sinkhole edges
+      slot('micaflit', 20, L.sinkhole), // air/rock: sinkhole rim
+      slot('newtflick', 15, L.sinkhole), // water/ghost: sinkholes
+      slot('obsipede', 4, L.sinkhole, 'rare'), // fire, single stage: sinkholes
+      slot('nebulmoth', 3, L.sinkhole, 'rare', { periods: NIGHT }), // astra/ghost, single stage: sinkhole mouths at night
+    ],
+  },
+  {
+    id: id('sinkhole-dig'),
+    regionId: region,
+    climate: 'forest',
+    biome: 'sinkhole dig chamber',
+    underground: true,
+    method: 'dig',
+    slots: [
+      slot('mudlid', 35, L.sinkhole), // terra/bug: burrows
+      slot('holsnout', 30, L.sinkhole), // astra/terra: burrows, silt
+      slot('loamsnout', 20, L.sinkhole), // terra: turf banks
+      slot('lodestride', 4, L.sinkhole, 'rare'), // metal/astra, single stage: iron-rich scree
+    ],
+  },
+  {
+    id: id('scrubreach-thorns'),
+    regionId: region,
+    climate: 'arid',
+    biome: 'thornscrub',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('heedkit', 30, L.scrubreach), // normal/astra: open scrub
+      slot('hailcub', 25, L.scrubreach), // rock/astra: desert flats
+      slot('jetwisp', 20, L.scrubreach, 'common', { weather: WIND }), // air: dust devils
+      slot('jadebud', 20, L.scrubreach, 'common', { periods: NIGHT }), // light/grass: dry washes at night
+      slot('jaspling', 12, L.scrubreach, 'uncommon'), // dragon: canyon ledges
+      slot('charlug', 12, L.scrubreach, 'uncommon'), // normal/fire: burnt clearings
+    ],
+  },
+  {
+    id: id('frostcap-snowfield'),
+    regionId: region,
+    climate: 'cold',
+    biome: 'lower snowfield',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('impkin', 30, L.snowfield), // normal: high slopes
+      slot('logcub', 25, L.snowfield), // fire/normal: pine woods
+      slot('icequill', 20, L.snowfield), // poison/ice: meltwater streams
+      slot('lampip', 15, L.snowfield, 'common', { periods: DUSK }), // light: birch woods at dusk
+      slot('lockantler', 4, L.snowfield, 'rare'), // metal, single stage: mountain passes
+    ],
+  },
+  {
+    id: id('frostcap-summit'),
+    regionId: region,
+    climate: 'cold',
+    biome: 'summit plateau',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('mittenbud', 30, L.summit), // ice/light: misty summit meadows
+      slot('mushrime', 25, L.summit), // ice: frost-capped summit
+      slot('rushpip', 20, L.summit), // air: open sky
+      slot('rheokit', 12, L.summit, 'uncommon', { weather: STORM }), // electric/dragon: storm ledges
+      slot('rivglim', 12, L.summit, 'uncommon', { weather: FOG }), // metal/light: damp ledges
+    ],
+  },
+  {
+    id: id('caldera-ash'),
+    regionId: region,
+    climate: 'hot',
+    biome: 'ash fields',
+    underground: false,
+    method: 'walk',
+    slots: [
+      slot('oastchick', 30, L.caldera), // fire: lava tubes, terraces
+      slot('charlug', 20, L.caldera), // normal/fire: charcoal clearings
+      slot('hailcub', 18, L.caldera), // rock/astra: crater rims
+      slot('outcrag', 15, L.caldera), // fighting/rock: caldera
+      slot('onyxcoil', 12, L.caldera, 'uncommon'), // rock: boulder fields
+      slot('obsipede', 4, L.caldera, 'rare'), // fire, single stage: lava tubes
+    ],
+  },
+  {
+    id: id('lava-tubes-gallery'),
+    regionId: region,
+    climate: 'hot',
+    biome: 'lava tube rubble gallery',
+    underground: true,
+    method: 'walk',
+    slots: [
+      slot('meltbead', 30, L.tubes), // bug/fire: lava tubes
+      slot('oastchick', 25, L.tubes), // fire: lava tubes
+      slot('noxfuzz', 15, L.tubes), // poison/bug: lava tubes
+      slot('outcrag', 15, L.tubes), // fighting/rock: lava tubes
+      slot('obsipede', 5, L.tubes, 'rare'), // fire, single stage: lava tubes
+    ],
+  },
+  {
+    id: id('lava-tubes-dig'),
+    regionId: region,
+    climate: 'hot',
+    biome: 'lava tube dig chamber',
+    underground: true,
+    method: 'dig',
+    slots: [
+      slot('clodskip', 35, L.tubes), // terra: mud-volcano fields
+      slot('oozeskip', 25, L.tubes), // terra/water: sulphur springs near the caldera
+      slot('holsnout', 20, L.tubes), // astra/terra: burrows
+      slot('lodestride', 5, L.tubes, 'rare'), // metal/astra, single stage
+    ],
+  },
+];
+
+const ids = (s: string) => s.split(' ') as FormId[];
+
+/**
+ * The Canopy catalog in real form ids: `content/catalog/plan.json`'s `canopy` entry with every
+ * slot resolved to its bound family's form (a test checks it against the plan).
+ */
+export const CANOPY_CATALOG: RegionCatalog = {
+  regionId: region,
+  exclusive: ids(
+    'mantlegrip meandrel mournloom murkshroud moonwisp mesmit mesmerhum mesmeray mulchip mulchant ' +
+      'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
+      'moxling moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
+      'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
+      'maulpaw maulshine mindstomp mindquill mushrime mushfrost mittenbud mittenglow nectwade ' +
+      'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
+      'nacrebrawl ohmspine',
+  ),
+  shared: ids(
+    'impkin impolith impugil imprime impulsite impshade impyre newtflick newtshade newtwraith ' +
+      'onyxcoil onyxwhorl onyxspire hailcub hailbrute hailcrater heedkit heedmeer heedwatch cirrip ' +
+      'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
+      'loamhulk holsnout holdigger holdelver oakshoot oakshear oakglaive exojab exohook exopummel ' +
+      'logcub logsmolder logblaze nubhowl nubbellow nubthunder oastchick oastrunner oastcrown nimbdip ' +
+      'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadespine ' +
+      'jadebloom langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
+      'jetwisp jetswift jetcyclone riftspin riftweave riftloom thrumbit thrumcoil thrumline oozeskip ' +
+      'oozegill oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
+      'tinselstilt fieldbore fieldtusk cowlspin cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
+      'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
+      'rivlantern threnwhelp threndrake lashrill lashbrawl nacrab nacrestone outcrag outbastion ' +
+      'noctkit noctvolt jaspling jaspermaw tumbhare tumblebuck ohmbarb ohmgulper tuskpup tuskboulder ' +
+      'chasmole chasmseer tickeen ticksentry lockantler undertusk nivisnout aurapuff lyngdrone ' +
+      'irnscute lodestride oldbrowse asterfist fifecada',
+  ),
+};
