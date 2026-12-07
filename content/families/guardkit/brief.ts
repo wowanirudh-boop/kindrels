@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'normal'],
       change:
-        'a tall lean sentinel; the crest grows from crown to shoulders; the dark eye rings become a lightning-bolt mask',
+        'a tall lean sentinel up on tiptoe, tail planted as a tripod, one forepaw raised to shade its eyes; dark back bands and belly-fur seams; the crest grows from crown to shoulders with static spark ticks; the dark eye rings become a lightning-bolt mask',
       anatomy: ['legs', 'hands', 'tail', 'claws'],
     },
   ],

@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'glintnip';
 /** Steel blue-silver shell, navy legs and underside, aqua joints and claw tips, white salt crust. */
