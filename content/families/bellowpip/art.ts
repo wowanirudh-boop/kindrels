@@ -56,7 +56,7 @@ function bill(root: XY, tip: XY, h: number, sag: number, folds: number, round = 
       ),
       0.5,
     ),
-    sub(ci('extra', tx + 2, ty + 1, 6), 0.4),
+    sub(ci('extra', tx + 2, ty + 1, 7), 0.4),
     lw(
       `M${rx + 6} ${r(ry - h * 0.45)}C${r(ax + 12)} ${r(ay - h * 0.55)} ${r(bx)} ${r(by - h * 0.4)} ${tx - 6} ${ty - 3}`,
       0.6,
@@ -116,7 +116,7 @@ const bellowpip = form({
       mk(el('second', 40, -120, 28, 32)),
       tuft('base', [8, -166], [-6, -192], 3, 34),
     ),
-    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([58, -130], [116, -158], 12, 22, 2)),
+    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([58, -130], [116, -158], 15, 22, 2)),
   ],
   eyes: {
     style: 'gentle',
@@ -134,8 +134,9 @@ const bellowpip = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a stubby orange bill with a small throat pouch, tipped up to beg',
   batch: 'P01',
-  k: 0.95,
-  dx: 4,
+  k: 0.916,
+  dx: 1.5,
+  dy: 0,
 });
 
 /** Stage 2: a gangly juvenile striding forward, neck thrust out level, wings lifted to balance. */
@@ -167,14 +168,14 @@ const bellowbeak = form({
       'body',
       2,
       { ...down, belly: { fill: 'second', depth: 0.32 } },
-      el('base', -32, -116, 66, 40, 6),
+      el('base', -32, -114, 68, 48, 6),
       pa(
         'base',
         tube([
-          [10, -128, 17],
-          [44, -132, 13],
-          [72, -150, 12],
-          [100, -158, 13],
+          [10, -128, 18],
+          [40, -136, 15],
+          [62, -152, 14],
+          [84, -160, 15],
         ]),
       ),
       sub(tuft('second', [18, -112], [40, -92], 3, 22), 0.45),
@@ -193,29 +194,30 @@ const bellowbeak = form({
       'head',
       4,
       down,
-      el('second', 106, -160, 30, 25, -6),
-      sub(tuft('base', [92, -178], [64, -188], 3, 18), 0.45),
+      el('second', 94, -162, 31, 26, -6),
+      sub(tuft('base', [80, -180], [54, -190], 3, 18), 0.45),
     ),
-    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([128, -158], [206, -142], 12, 34, 3)),
+    px('bill', 'jaw', 5, { surface: 'glossy', role: 'hook' }, ...bill([116, -160], [186, -142], 14, 34, 3)),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [108, -166],
-      [124, -168],
+      [96, -168],
+      [113, -170],
     ],
-    size: 19,
+    size: 26,
     iris: 'extra',
   },
-  head: [106, -160],
-  mouth: [200, -136],
+  head: [94, -162],
+  mouth: [180, -136],
   center: [-32, -116],
   motion: motion('bob', 'swoop', 0.45, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a long orange bill with a hanging pouch thrust out on a gangly neck',
   batch: 'P01',
-  k: 0.86,
-  dx: -24,
+  k: 0.73,
+  dx: -26,
+  dy: 1,
 });
 
 /** Stage 3: a great pelican drawn up tall, chest out, wings half spread, the pouch billowed as it booms. */
@@ -290,7 +292,7 @@ const bellowmaw = form({
       [32, -274],
       [50, -276],
     ],
-    size: 21,
+    size: 26,
     iris: 'extra',
   },
   head: [30, -268],
@@ -300,8 +302,9 @@ const bellowmaw = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'a huge billowing orange throat pouch slung under a long bill',
   batch: 'P01',
-  k: 0.8,
-  dx: 0,
+  k: 0.731,
+  dx: 12,
+  dy: 1.5,
 });
 
 export default {

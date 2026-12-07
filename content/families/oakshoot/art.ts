@@ -137,13 +137,13 @@ const proboscis = (x: number, y: number, len: number, rad: number, curl = false)
         ],
   );
 
-/** Turns a prim about `c` by `deg` (absolute paths only, as this file draws them). */
-function turn(p: Prim, c: XY, deg: number): Prim {
+/** Turns a prim about `c` by `deg`, then shifts it by `sh` (absolute paths only, as this file draws them). */
+function turn(p: Prim, c: XY, deg: number, sh: XY = [0, 0]): Prim {
   const a = (deg * Math.PI) / 180;
   const [co, si] = [Math.cos(a), Math.sin(a)];
   const R2 = (x: number, y: number): [number, number] => [
-    Math.round((c[0] + (x - c[0]) * co - (y - c[1]) * si) * 10) / 10,
-    Math.round((c[1] + (x - c[0]) * si + (y - c[1]) * co) * 10) / 10,
+    Math.round((c[0] + sh[0] + (x - c[0]) * co - (y - c[1]) * si) * 10) / 10,
+    Math.round((c[1] + sh[1] + (x - c[0]) * si + (y - c[1]) * co) * 10) / 10,
   ];
   if (typeof p.d === 'string') {
     const nums: number[] = [];
@@ -197,8 +197,11 @@ interface TapirSpec {
   hook: string;
   k: number;
   dx: number;
-  /** Pose: the body, head, fronds and tail turn about a pivot by `deg` (legs are drawn in place). */
-  rot?: [number, number, number];
+  /**
+   * Pose: the body, head, fronds and tail turn about a pivot (x, y) by `deg`, then shift by
+   * (sx, sy); the legs are drawn in place.
+   */
+  rot?: [number, number, number, number?, number?];
   /** A prehensile trunk curled up at the tip (final stage). */
   curl?: boolean;
   /** Bark furrows on the legs (final stage). */
@@ -208,11 +211,12 @@ interface TapirSpec {
 function tapir(s: TapirSpec) {
   const [hx, hy] = s.head;
   const [sx, sy, sl, sr] = s.snout;
-  const [px0, py0, deg] = s.rot ?? [0, 0, 0];
-  const T = (p: Prim) => (deg ? turn(p, [px0, py0], deg) : p);
+  const [px0, py0, deg, shx, shy] = s.rot ?? [0, 0, 0];
+  const sh: XY = [shx ?? 0, shy ?? 0];
+  const T = (p: Prim) => (s.rot ? turn(p, [px0, py0], deg, sh) : p);
   const TP = (q: XY): XY => {
-    if (!deg) return q;
-    const d = turn(ci('base', q[0], q[1], 1), [px0, py0], deg).d as number[];
+    if (!s.rot) return q;
+    const d = turn(ci('base', q[0], q[1], 1), [px0, py0], deg, sh).d as number[];
     return [r(d[0] as number), r(d[1] as number)];
   };
   const nose: XY = s.curl ? [r(sx + sl * 0.72), r(sy - sl * 0.2)] : [r(sx + sl * 0.9), r(sy + sl * 0.64)];
@@ -306,12 +310,12 @@ const oakshoot = tapir({
   snout: [100, -84, 32, 12],
   ear: [[56, -116], [48, -144], 22],
   legsN: [
-    [[40, -70], [46, -40], [46, -18], 15],
-    [[-56, -84], [-60, -42], [-56, -18], 20],
+    [[28, -72], [36, -42], [36, -18], 15],
+    [[-44, -44], [-6, -30], [-20, -18], 20],
   ],
   legsF: [
-    [[24, -70], [28, -40], [28, -18], 13],
-    [[-72, -84], [-78, -42], [-72, -18], 16],
+    [[14, -72], [18, -42], [16, -18], 13],
+    [[-58, -46], [-24, -32], [-38, -18], 16],
   ],
   fronds: [
     [[-14, -120], [-74, -172], 28, -6],
@@ -326,7 +330,9 @@ const oakshoot = tapir({
   ],
   eye: 21,
   hook: 'a single sprig of three steel-edged leaflets on the back of a striped calf',
-  k: 0.96,
+  /** Sits back on its haunches like a puppy, head up. */
+  rot: [-56, -44, -26, 0, 26],
+  k: 1.1,
   dx: -10,
 });
 
@@ -338,16 +344,16 @@ const oakshear = tapir({
     'M38 -138C6 -142 -24 -146 -52 -150C-96 -154 -114 -122 -110 -98Q-90 -114 -64 -118Q-24 -112 10 -120Q28 -124 38 -138Z',
   coat: 'faded',
   center: [-18, -104],
-  head: [86, -92, 40, 32, 32],
-  snout: [110, -78, 38, 12.5],
-  ear: [[70, -116], [60, -144], 22],
+  head: [92, -70, 40, 32, 42],
+  snout: [114, -52, 38, 12.5],
+  ear: [[74, -98], [62, -128], 22],
   legsN: [
-    [[48, -84], [70, -56], [80, -32], 16],
-    [[-66, -98], [-70, -50], [-64, -18], 21],
+    [[46, -84], [70, -52], [82, -18], 16],
+    [[-66, -98], [-84, -54], [-104, -18], 21],
   ],
   legsF: [
-    [[30, -84], [32, -46], [30, -18], 14],
-    [[-84, -98], [-92, -50], [-86, -18], 17],
+    [[30, -84], [22, -46], [6, -18], 14],
+    [[-84, -98], [-70, -52], [-58, -18], 17],
   ],
   fronds: [
     [[22, -134], [36, -188], 24, 6],
@@ -362,8 +368,8 @@ const oakshear = tapir({
   ],
   tail: [-104, -114, -116, -102, 7.5, 6.5],
   eyes: [
-    [90, -102],
-    [108, -98],
+    [94, -80],
+    [110, -72],
   ],
   eye: 21,
   folds: ['M-48 -88Q-14 -80 22 -88', 'M-30 -84L-22 -100', 'M-6 -82L2 -96'],
@@ -384,12 +390,12 @@ const oakglaive = tapir({
   ear: [[70, -118], [60, -142], 25],
   folds: ['M40 -120Q30 -96 36 -72', 'M-60 -92Q-20 -82 20 -92', 'M-40 -88L-30 -106', 'M-12 -84L-4 -102'],
   legsN: [
-    [[52, -80], [56, -44], [56, -18], 18],
-    [[-72, -100], [-78, -50], [-72, -18], 24],
+    [[26, -146], [64, -128], [72, -96], 18],
+    [[-62, -84], [-40, -48], [-52, -18], 24],
   ],
   legsF: [
-    [[32, -80], [34, -44], [34, -18], 15],
-    [[-94, -100], [-100, -50], [-94, -18], 19],
+    [[10, -150], [50, -150], [66, -122], 15],
+    [[-86, -86], [-74, -48], [-88, -18], 19],
   ],
   fronds: [
     [[30, -140], [52, -194], 24, 6],
@@ -411,8 +417,12 @@ const oakglaive = tapir({
   ],
   eye: 24,
   hook: 'a great crest of seven steel-edged blade fronds over a heavy, low-headed tapir',
-  k: 0.77,
-  dx: -6,
+  /** Rears up on its hind legs, trunk curled, to slam down with its whole weight. */
+  rot: [-90, -70, -32],
+  curl: true,
+  bark: true,
+  k: 0.8,
+  dx: 20,
 });
 
 export default {

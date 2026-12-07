@@ -194,7 +194,7 @@ const solmoris = form({
       'crest',
       1,
       { role: 'hook', surface: 'matte' },
-      rayFrill('accent', [80, -156], 50, 96, 130, 350, 7),
+      rayFrill('accent', [80, -156], 50, 90, 130, 350, 7),
       ruff('accent', 80, -156, 46, 92, 7, 90, 330),
       ...locks('accent', 80, -156, 28, 34, 7, 90, 330),
       ...locks('extra', 80, -156, 34, 24, 5, 120, 300).map((q) => sub(q, 0.4)),

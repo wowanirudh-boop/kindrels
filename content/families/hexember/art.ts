@@ -761,7 +761,7 @@ const hexvolt = form({
         ],
         7,
       ),
-      ...spadeClaws('base', [66, -10], 26, { n: 3, angle: -4, spread: 30 }),
+      ...spadeClaws('base', [64, -10], 30, { n: 3, angle: -4, spread: 30 }),
     ),
     px(
       'body',

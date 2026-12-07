@@ -156,7 +156,13 @@ const outbastion = form({
   surface: 'fur',
   pieces: [
     pc('legsF', 'legBF', 1, ...hind([-70, -92], [-50, -52], [-70, -18], 24)),
-    pc('armF', 'legFF', 1, ...arm([10, -150], [28, -84], [34, -36], 22, 0, 1), ...knuckles([34, -36], 20, 1.2)),
+    pc(
+      'armF',
+      'legFF',
+      1,
+      ...arm([10, -150], [28, -84], [34, -36], 22, 0, 1),
+      ...knuckles([34, -36], 20, 1.2),
+    ),
     px(
       'body',
       'body',
