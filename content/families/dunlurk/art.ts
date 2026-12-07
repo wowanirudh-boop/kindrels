@@ -92,7 +92,7 @@ const dunlurk = form({
       'tail',
       'tail1',
       2,
-      skin,
+      { ...skin, marking: { kind: 'bands', fill: 'accent', n: 4, size: 0.2, area: [0, 0, 0.9, 1] } },
       pa(
         'base',
         tube([
