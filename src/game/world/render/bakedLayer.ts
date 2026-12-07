@@ -7,7 +7,7 @@
  */
 import type Phaser from 'phaser';
 import type { CompiledArea } from '../../../engine/world/format';
-import { NEAREST_FILTER, TILE_PX, TILESET_COLUMNS } from './tileset';
+import { NEAREST_FILTER, TILE_PX } from './tileset';
 
 /** Chunk side in tiles. */
 export const CHUNK_TILES = 16;
@@ -27,8 +27,13 @@ interface Chunk {
   dy: number;
 }
 
-/** The tileset frame at tile index i, or −1 for none. */
-export type FrameAt = (i: number) => number;
+/** What a layer draws: which tiles hold art, and how to paint a block of tiles. */
+export interface LayerPainter {
+  /** True when tile index i has art on this layer. */
+  has(i: number): boolean;
+  /** Paints tiles [tx0, tx0 + w) × [ty0, ty0 + h) with tile (tx0, ty0) at (0, 0). */
+  paint(ctx: CanvasRenderingContext2D, tx0: number, ty0: number, w: number, h: number): void;
+}
 
 export class BakedLayer {
   private readonly chunks = new Map<string, Chunk>();
@@ -40,8 +45,7 @@ export class BakedLayer {
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly area: CompiledArea,
-    private readonly tilesetKey: string,
-    private readonly frameAt: FrameAt,
+    private readonly painter: LayerPainter,
     private readonly depth: number,
     private readonly name: string,
   ) {}
@@ -126,7 +130,7 @@ export class BakedLayer {
     let by1 = -1;
     for (let y = 0; y < ch; y++)
       for (let x = 0; x < cw; x++)
-        if (this.frameAt((cy * CHUNK_TILES + y) * a.width + cx * CHUNK_TILES + x) >= 0) {
+        if (this.painter.has((cy * CHUNK_TILES + y) * a.width + cx * CHUNK_TILES + x)) {
           bx0 = Math.min(bx0, x);
           by0 = Math.min(by0, y);
           bx1 = Math.max(bx1, x);
@@ -139,17 +143,8 @@ export class BakedLayer {
     const h = by1 - by0 + 1;
     if (this.scene.textures.exists(key)) this.scene.textures.remove(key);
     const tex = this.scene.textures.createCanvas(key, w * TILE_PX, h * TILE_PX);
-    const source = this.scene.textures.get(this.tilesetKey).getSourceImage() as CanvasImageSource;
     if (!tex) throw new Error(`cannot create texture ${key}`);
-    const ctx = tex.getContext();
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        const f = this.frameAt((ty0 + y) * a.width + tx0 + x);
-        if (f < 0) continue;
-        const sx = (f % TILESET_COLUMNS) * TILE_PX;
-        const sy = Math.floor(f / TILESET_COLUMNS) * TILE_PX;
-        ctx.drawImage(source, sx, sy, TILE_PX, TILE_PX, x * TILE_PX, y * TILE_PX, TILE_PX, TILE_PX);
-      }
+    this.painter.paint(tex.getContext(), tx0, ty0, w, h);
     tex.refresh();
     tex.setFilter(NEAREST_FILTER);
     const image = this.scene.add
