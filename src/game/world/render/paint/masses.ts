@@ -41,7 +41,7 @@ function edgeLines(ctx: Ctx, conn: number, c: number, top: number, bottom: numbe
 
 function cliffColors(a: MassArgs): { top: number; face: number } {
   let base = mix(a.color, a.style.stone, 0.45);
-  if (a.variant === 'canyon') base = mix(a.color, 0xb4643e, 0.35);
+  if (a.variant === 'canyon') base = mix(mix(a.color, a.style.stone, 0.3), 0xb4643e, 0.3);
   if (a.variant === 'ice') base = mix(a.color, 0x9ad0f0, 0.4);
   if (a.variant === 'cave' || a.variant === 'ore') {
     // Cave rock: a dark mass whose lit faces show where the passages run.

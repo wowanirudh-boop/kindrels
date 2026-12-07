@@ -455,7 +455,9 @@ const boulder: PropFn = (ctx, a) => {
     ctx.stroke();
   }
   // Moss on top in green regions.
-  if (a.style.building === 'carved' || a.style.building === 'primal' || a.style.building === 'stilt') {
+  const mossy =
+    a.style.building === 'carved' || a.style.building === 'primal' || a.style.building === 'stilt';
+  if (mossy && a.variant !== 'red' && a.variant !== 'lava') {
     ctx.fillStyle = css(0x5a8a3a, 0.85);
     ctx.beginPath();
     ctx.ellipse(14, 7, 6, 2.2, -0.15, 0, Math.PI * 2);

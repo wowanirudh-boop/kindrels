@@ -708,11 +708,16 @@ const water: GroundFn = (ctx, c0, rng, v) => {
 const lava: GroundFn = (ctx, c, rng) => {
   fill(ctx, mix(c, 0xff6a1a, 0.3));
   // Bright channels between dark crust plates.
-  const glow = ctx.createRadialGradient(16, 16, 2, 16, 16, 22);
-  glow.addColorStop(0, 'rgba(255,230,120,0.7)');
-  glow.addColorStop(1, 'rgba(255,120,20,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, T, T);
+  // Glow at a hashed spot, wrapped, so pools have no tile grid.
+  const gx = rng.range(0, T);
+  const gy = rng.range(0, T);
+  wrapped(ctx, () => {
+    const glow = ctx.createRadialGradient(gx, gy, 2, gx, gy, 18);
+    glow.addColorStop(0, 'rgba(255,230,120,0.55)');
+    glow.addColorStop(1, 'rgba(255,120,20,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(gx - 18, gy - 18, 36, 36);
+  });
   for (let i = 0; i < 3; i++) {
     const x = rng.range(0, T);
     const y = rng.range(0, T);
