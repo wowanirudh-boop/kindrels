@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting', 'electric'],
-      change: 'base: a woolly leveret crouched low like a loaf on its long hind feet, ears laid back along its back, fist-paws tucked under the chin',
+      change:
+        'base: a woolly leveret crouched low like a loaf on its long hind feet, ears laid back along its back, fist-paws tucked under the chin',
       anatomy: ['legs', 'jaws', 'hands'],
     },
     {

@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Grovescarab (insect plan, standing beetle with raised wings) and Bindlebug (rolling woodlouse); Bobspin is low and domed on paddles with stacked eyes, never rolls and never raises its wings.',
+    'Roster: Grovescarab (insect plan, standing beetle with raised wings) and Ferrumble (rolling armadillo); Bobspin is low and domed on paddles with stacked eyes, never rolls and never raises its wings.',
     'Danger list: a dung beetle rolling a mud ball. Nothing is rolled: the round shape is the beetle itself, and the final carries water, not a ball.',
     'Archetypes avoided: a round ball with a face; a ladybird with spots; a turtle shell on legs.',
   ],

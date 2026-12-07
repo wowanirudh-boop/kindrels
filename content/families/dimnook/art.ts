@@ -61,7 +61,7 @@ const dimnook = form({
   surface: 'fur',
   pieces: [
     pc('armF', 'armF', 1, ...shag([-12, -150], [-42, -114], [-46, -62], 19, 30, false, 'extra')),
-    pc('legsF', 'legBN', 2, ...shag([-14, -84], [-20, -50], [-26, -14], 22, 48, true, 'extra')),
+    pc('legsF', 'legBN', 2, ...shag([-14, -84], [-20, -50], [-26, -14], 22, 48, true)),
     px(
       'body',
       'body',
