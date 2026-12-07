@@ -1006,7 +1006,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twigjab:
-    "A brawling twig mantis, a lichen olive-grey stick mottled with pale lichen, whose folded grasping forelegs swell at the knuckle into heavy knotted-wood clubs with rust strike faces, bound with rust wraps and held up in a boxer's guard under a scarred brow. Grown, it rears with its spined clubs raised overhead and flashes a rust hindwing. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a two-filament siphon.",
+    "A brawling twig mantis, a lichen olive-grey stick mottled with pale lichen, whose folded grasping forelegs swell at the knuckle into long knotted-wood clubs with rust strike faces, bound with rust wraps and held up in a boxer's guard under a scarred brow. Grown, it rears with its spined clubs raised overhead and flashes a rust hindwing. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a two-filament siphon.",
   twigbrawl:
     'Longer and stretched out like a twig; it rears its fore-body steeply with bigger knotted clubs up in a guard.',
   twigmaul:

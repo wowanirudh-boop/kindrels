@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('twigjab'),
   version: 3,
   concept:
-    "A brawling twig mantis, a lichen olive-grey stick mottled with pale lichen, whose folded grasping forelegs swell at the knuckle into heavy knotted-wood clubs with rust strike faces, bound with rust wraps and held up in a boxer's guard under a scarred brow. Grown, it rears with its spined clubs raised overhead and flashes a rust hindwing. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a two-filament siphon.",
+    "A brawling twig mantis, a lichen olive-grey stick mottled with pale lichen, whose folded grasping forelegs swell at the knuckle into long knotted-wood clubs with rust strike faces, bound with rust wraps and held up in a boxer's guard under a scarred brow. Grown, it rears with its spined clubs raised overhead and flashes a rust hindwing. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a two-filament siphon.",
   inspiration: [
     'stick and twig mantises (a long body in bark and lichen colours, short or hidden wings) and their startle display, a bright hindwing flashed open',
     'lichen-mottled bark and knotted wood',
@@ -34,14 +34,14 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'a segmented twig abdomen, long jointed legs with high knees and tarsal hooks, big compound eyes',
     fighting:
-      'two heavy dark knotted-wood club fists with rust strike faces raised in a guard, rust wraps on the forearms, a scarred brow',
+      'two heavy knotted-wood club knuckles with rust strike faces held in a guard, rust wraps on the forearms, a scarred brow',
     water: 'flat leaf-shaped body, paddle-shaped legs and a long curved breathing snorkel',
   },
-  hook: "folded twig forelegs whose knuckle swells into a dark knotted-wood club with a rust strike face, raised in a boxer's guard",
+  hook: "folded twig forelegs whose knuckle swells into a long knotted-wood club with a rust strike face, held in a boxer's guard",
   anchors: [
     'a lichen olive-grey twig body with a pale lichen belly and mottling, thicker in the thorax',
     'a wedge-shaped head with big rust compound eyes, a lichen face plate and a scarred brow',
-    'folded raptorial forelegs with rust wraps, the knuckles swollen into dark knotted-wood clubs with rust strike faces',
+    'folded raptorial forelegs with rust wraps, the knuckles swollen into long knotted-wood clubs with rust strike faces',
   ],
   eyes: 'compound eyes with rust irises under a heavy scarred brow; a lichen face plate with small dark mandibles',
   stages: [
@@ -89,13 +89,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'a canal water-scorpion form: a flat muddy olive oval body, a paddle-shaped hind leg, a segmented two-filament breathing siphon; the forelegs stay raptorial with small clubs and teal strike faces',
+        'a canal water-scorpion form: a flat muddy olive oval body, a paddle-shaped hind leg, a segmented two-filament breathing siphon; the forelegs stay raptorial with small clubs folded in front of the chest',
       anatomy: ['legs', 'claws', 'jaws', 'tail'],
       branchNote: 'Iron Capital only (regional branch): evolves while living in the canal water.',
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Mortwig (a red-brown dead-leaf mantis with purple eyes, upright, leaf wings spread behind) is the 48 px risk: Twigjab stays lichen olive-grey, long and low behind, with dark club fists and rust eyes. Knotnymph and Bowreed are greener and carry leaves or reeds.',
+    'Nearest roster forms: Mortwig (a red-brown dead-leaf mantis with purple eyes, upright, leaf wings spread behind) is the 48 px risk: Twigjab stays lichen olive-grey, long and low behind, with long olive club knuckles and rust eyes. Knotnymph and Bowreed are greener and carry leaves or reeds.',
     'Archetypes avoided: an upright green mantis with blade forearms and leaf-like wings; a crustacean with boxing claws. Here the body is held long and level behind a reared fore-body, the wings are pads or a rust flash, and the folded foreleg ends in a knotted-wood club, never blades or pincers.',
     'Catalog neighbours: Exojab and Rusefist (boxing mantises with clubs) are upright and rust-orange or crimson; Twigjab is olive-grey and long-bodied.',
   ],
