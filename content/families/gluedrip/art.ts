@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'gluedrip';
 /** Crimson body, leaf-green legs and wings, a violet venom drip, amber resin globs. */
@@ -21,7 +36,10 @@ const glueLeg = (pts: XY[], r: number, g: number) => {
 const head = (neck: XY, c: XY, tip: XY, r: number) => [
   ca('base', neck[0], neck[1], c[0], c[1], r * 0.7, r),
   sub(
-    pa('second', `M${c[0]} ${c[1] + r * 0.5}Q${tip[0] + r * 0.2} ${c[1] + r * 0.2} ${tip[0]} ${tip[1]}L${tip[0] - r * 0.7} ${tip[1] - r * 0.3}Q${tip[0] - r * 0.4} ${c[1] + r * 0.9} ${c[0] - r * 0.3} ${c[1] + r * 0.9}Z`),
+    pa(
+      'second',
+      `M${c[0]} ${c[1] + r * 0.5}Q${tip[0] + r * 0.2} ${c[1] + r * 0.2} ${tip[0]} ${tip[1]}L${tip[0] - r * 0.7} ${tip[1] - r * 0.3}Q${tip[0] - r * 0.4} ${c[1] + r * 0.9} ${c[0] - r * 0.3} ${c[1] + r * 0.9}Z`,
+    ),
     0.5,
   ),
   sub(lf('accent', tip[0] - 2, tip[1] + 2, tip[0] - 1, tip[1] + r * 1.3, r * 0.75, 0), 0.45),
@@ -39,9 +57,35 @@ const gluedrip = form({
       'legsF',
       'legFF',
       1,
-      ...jointLeg('base', [[0, -60], [26, -98], [52, -8]], 8, { hook: 'second' }),
-      ...jointLeg('base', [[-40, -62], [-68, -100], [-104, -8]], 8, { hook: 'second' }),
-      ...glueLeg([[40, -84], [74, -128], [112, -130]], 8, 15),
+      ...jointLeg(
+        'base',
+        [
+          [0, -60],
+          [26, -98],
+          [52, -8],
+        ],
+        8,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-40, -62],
+          [-68, -100],
+          [-104, -8],
+        ],
+        8,
+        { hook: 'second' },
+      ),
+      ...glueLeg(
+        [
+          [40, -84],
+          [74, -128],
+          [112, -130],
+        ],
+        8,
+        15,
+      ),
     ),
     px(
       'abdomen',
@@ -63,12 +107,57 @@ const gluedrip = form({
       'legsN',
       'legFN',
       4,
-      ...jointLeg('base', [[14, -66], [44, -106], [76, -8]], 8, { hook: 'second', knees: true }),
-      ...jointLeg('base', [[-30, -60], [-54, -108], [-80, -8]], 8, { hook: 'second', knees: true }),
+      ...jointLeg(
+        'base',
+        [
+          [14, -66],
+          [44, -106],
+          [76, -8],
+        ],
+        8,
+        { hook: 'second', knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-30, -60],
+          [-54, -108],
+          [-80, -8],
+        ],
+        8,
+        { hook: 'second', knees: true },
+      ),
     ),
     px('head', 'head', 5, chitin, ...head([40, -104], [76, -114], [114, -82], 23)),
-    pc('antenna', 'earN', 2, ...jointLeg('second', [[78, -128], [92, -172], [124, -196]], 7.5)),
-    px('foreleg', 'legFN', 7, { role: 'hook' }, ...glueLeg([[46, -76], [90, -96], [132, -66]], 8, 18)),
+    pc(
+      'antenna',
+      'earN',
+      2,
+      ...jointLeg(
+        'second',
+        [
+          [78, -128],
+          [92, -172],
+          [124, -196],
+        ],
+        7.5,
+      ),
+    ),
+    px(
+      'foreleg',
+      'legFN',
+      7,
+      { role: 'hook' },
+      ...glueLeg(
+        [
+          [46, -76],
+          [90, -96],
+          [132, -66],
+        ],
+        8,
+        18,
+      ),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -109,9 +198,35 @@ const gluelance = form({
       'legsF',
       'legFF',
       1,
-      ...jointLeg('base', [[-10, -100], [10, -124], [36, -8]], 9, { hook: 'second' }),
-      ...jointLeg('base', [[-60, -82], [-86, -112], [-124, -8]], 9, { hook: 'second' }),
-      ...glueLeg([[24, -168], [20, -226], [64, -268]], 9, 16),
+      ...jointLeg(
+        'base',
+        [
+          [-10, -100],
+          [10, -124],
+          [36, -8],
+        ],
+        9,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-60, -82],
+          [-86, -112],
+          [-124, -8],
+        ],
+        9,
+        { hook: 'second' },
+      ),
+      ...glueLeg(
+        [
+          [24, -168],
+          [20, -226],
+          [64, -268],
+        ],
+        9,
+        16,
+      ),
     ),
     px('wingF', 'body', 2, chitin, lf('second', -2, -150, -150, -132, 44, 10)),
     px(
@@ -135,13 +250,58 @@ const gluelance = form({
       'legsN',
       'legFN',
       5,
-      ...jointLeg('base', [[0, -98], [32, -126], [64, -8]], 9, { hook: 'second', knees: true }),
-      ...jointLeg('base', [[-40, -84], [-60, -124], [-92, -8]], 9, { hook: 'second', knees: true }),
+      ...jointLeg(
+        'base',
+        [
+          [0, -98],
+          [32, -126],
+          [64, -8],
+        ],
+        9,
+        { hook: 'second', knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-40, -84],
+          [-60, -124],
+          [-92, -8],
+        ],
+        9,
+        { hook: 'second', knees: true },
+      ),
     ),
     px('thorax', 'body', 6, chitin, ...shield(22, -150)),
     px('head', 'head', 7, chitin, ...head([40, -180], [66, -214], [104, -176], 24)),
-    pc('antenna', 'earN', 2, ...jointLeg('second', [[62, -228], [60, -276], [24, -300]], 8.5)),
-    px('foreleg', 'legFN', 9, { role: 'hook' }, ...glueLeg([[40, -160], [92, -196], [118, -252]], 9, 19)),
+    pc(
+      'antenna',
+      'earN',
+      2,
+      ...jointLeg(
+        'second',
+        [
+          [62, -228],
+          [60, -276],
+          [24, -300],
+        ],
+        8.5,
+      ),
+    ),
+    px(
+      'foreleg',
+      'legFN',
+      9,
+      { role: 'hook' },
+      ...glueLeg(
+        [
+          [40, -160],
+          [92, -196],
+          [118, -252],
+        ],
+        9,
+        19,
+      ),
+    ),
   ],
   eyes: {
     style: 'round',

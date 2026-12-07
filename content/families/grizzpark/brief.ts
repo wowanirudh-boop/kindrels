@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric', 'normal'],
-      change: 'base: a squirrel sitting up on its haunches, paws at the chest, the bushy tail arched up behind like a furled parasol',
+      change:
+        'base: a squirrel sitting up on its haunches, paws at the chest, the bushy tail arched up behind like a furled parasol',
       anatomy: ['legs', 'hands', 'tail', 'claws'],
     },
     {
