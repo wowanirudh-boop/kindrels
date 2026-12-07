@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/pugrill/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -752,8 +752,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pugrill:
-    'A skeleton shrimp of the shore beneath the Sky Shelf: a stick of a crustacean that stands upright on short hooked hind legs clutching a small stone and spars with a pair of big hinged jack-knife claws held up in a guard. Young, it is squat and hunched; it grows tall and upright, then armoured and spiked, lunging off its stone with massive claw forearms.',
-  pugstrike: 'Tall and upright, with six segments and three gill paddles.',
+    'A skeleton shrimp of the shore beneath the Sky Shelf: a thin stick of beaded segments that perches upright, its short hooked hind legs gripping a hydroid stalk, and spars with a pair of big hinged jack-knife claws held up in a guard. Young, it is squat and hunched; it grows tall and upright, then armoured and spiked, lunging off its stalk with massive claw forearms.',
+  pugstrike: 'Tall and upright on its stalk, with five long beaded segments and three gill paddles.',
   pugmauler:
-    'Lunges forward off its stone: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms. Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
+    'Lunges forward off its stalk: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms. Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
 };

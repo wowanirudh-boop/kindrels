@@ -487,13 +487,13 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'sporestar',
-        habitats: ['warm banks in the old forest', 'mossy banks and walls under the first trees'],
+        habitats: ['old forest floor', 'mossy banks under the first trees'],
         climates: ['forest'],
         underground: false,
       },
       {
         formId: 'sporegrove',
-        habitats: ['warm banks in the old forest', 'mossy banks and walls under the first trees'],
+        habitats: ['old forest floor', 'mossy banks under the first trees'],
         climates: ['forest'],
         underground: false,
       },

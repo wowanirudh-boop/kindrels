@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'tall and upright, with six segments and three gill paddles; both claws go up, one high behind the head and one forward, in a full guard',
+        'tall and upright on its stalk, with five long beaded segments and three gill paddles; both claws go up, one high behind the head and one forward, in a full guard',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {

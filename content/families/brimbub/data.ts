@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 57,
           spe: 45,
         },
-        anatomy: ['legs', 'tail'],
+        anatomy: ['noLegs'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['flamekeeper', 'venomist', 'siphoner'],
@@ -149,7 +149,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'hot-paw',
           },
           {
             level: 100,
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'flare-lash',
+          'hot-paw',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -260,7 +260,7 @@ export const FAMILY = defineFamily(
           'kiln-crash',
           'sun-call',
         ],
-        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
+        teachable: ['beam', 'drain', 'guard', 'hazard', 'powder', 'weather'],
         evolutions: [
           {
             to: 'brimboil',
@@ -286,7 +286,7 @@ export const FAMILY = defineFamily(
           spd: 83,
           spe: 66,
         },
-        anatomy: ['legs', 'tail'],
+        anatomy: ['noLegs', 'hands'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['flamekeeper', 'venomist', 'siphoner'],
@@ -396,7 +396,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'hot-paw',
           },
           {
             level: 100,
@@ -487,7 +487,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'flare-lash',
+          'hot-paw',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -507,7 +507,7 @@ export const FAMILY = defineFamily(
           'kiln-crash',
           'sun-call',
         ],
-        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
+        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
