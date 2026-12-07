@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, lf, limb, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  motion,
+  type PieceOpts,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'woblobe';
 const batch = 'art2-d';
@@ -13,12 +28,11 @@ type XY = [number, number];
 const r = (v: number) => Math.round(v);
 
 /** Hide with dark mottling and a narrow sand throat line. */
-const hide = (seed: number, n: number) =>
-  ({
-    ...skin,
-    belly: { fill: 'second', depth: 0.2 },
-    marking: { kind: 'dapples', fill: 'extra', n, size: 0.09, seed, area: [0.08, 0, 0.85, 0.5] },
-  }) as const;
+const hide = (seed: number, n: number): PieceOpts => ({
+  ...skin,
+  belly: { fill: 'second', depth: 0.2 },
+  marking: { kind: 'dapples', fill: 'extra', n, size: 0.09, seed, area: [0.08, 0, 0.85, 0.5] },
+});
 
 /**
  * The three-lobed tail (the family hook): a fleshy stalk ending in three broad, rounded blue
