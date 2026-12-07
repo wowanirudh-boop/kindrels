@@ -198,6 +198,7 @@ const peatsnail = form({
 
 const peatbarrow = form({
   id: 'peatbarrow',
+  legacyOffset: true,
   family,
   plan: 'shelled',
   cls: 'l',
@@ -287,7 +288,7 @@ const peatbarrow = form({
   mouth: [128, -136],
   center: [-50, -80],
   k: 0.78,
-  dx: 6,
+  dx: 0,
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['shell', 'noLegs', 'roots'],
   hook: 'a long low barrow-mound shell with soil strata and a small sapling on top, roots hanging beneath, and the front of the foot reared up tall',

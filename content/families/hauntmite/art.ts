@@ -115,16 +115,17 @@ const abWisp = (
   len: number,
   lobes: number,
   hem: [number, number, number],
+  bend = 0,
 ): Prim[] => {
   const ang = Math.atan2(ab[1] - root[1], ab[0] - root[0]);
-  const nx = -Math.sin(ang) * ar * 0.9;
-  const ny = Math.cos(ang) * ar * 0.9;
+  const nx = -Math.sin(ang) * ar * 1.5;
+  const ny = Math.cos(ang) * ar * 1.5;
   const back: [number, number] = [ab[0] - Math.cos(ang) * ar * 0.8, ab[1] - Math.sin(ang) * ar * 0.8];
   return [
     wispTrail('second', [r(back[0] + nx), r(back[1] + ny)], [r(back[0] - nx), r(back[1] - ny)], len, {
-      angle: (ang * 180) / Math.PI,
+      angle: (ang * 180) / Math.PI + bend,
       lobes,
-      curl: 0.7,
+      curl: 0.8,
     }),
     hemBand('base', hem[0], hem[1], hem[2], 80, { n: 3, h: 7 }),
   ];
@@ -237,7 +238,7 @@ const hauntmite = form({
       wisp(-94, -110, 2.6, 30, 0.8, 6),
     ),
     px('legs', 'legFN', 2, {}, ...legs(14, -94, 1)),
-    px('trail', 'tail1', 2, {}, ...abWisp([4, -104], [-40, -80], 20, 64, 3, [-140, -40, -66])),
+    px('trail', 'tail1', 2, {}, ...abWisp([4, -104], [-40, -80], 20, 66, 3, [-140, -40, -64], 10)),
     px('body', 'body', 3, fur, ...body(16, -112, 30, 26, [-40, -80], 20)),
     px(
       'hind',
@@ -302,7 +303,7 @@ const hauntlamp = form({
       wisp(-46, -66, 1.7, 32, 0.8, 5.5),
     ),
     px('legs', 'legFN', 3, {}, ...legs(14, -96, 1.1)),
-    px('trail', 'tail1', 3, {}, ...abWisp([-1, -109], [-18, -54], 22, 72, 3, [-80, 20, -20])),
+    px('trail', 'tail1', 3, {}, ...abWisp([-1, -109], [-18, -54], 22, 70, 3, [-80, 20, -24], 20)),
     px('body', 'body', 4, fur, ...body(10, -118, 28, 30, [-18, -54], 22)),
     px(
       'fore',
@@ -354,7 +355,7 @@ const hauntcandle = form({
       mk(pa('second', 'M-108 -128C-84 -118 -60 -122 -40 -130C-64 -136 -90 -136 -108 -128Z')),
     ),
     px('legs', 'legFN', 3, {}, ...legs(22, -142, 0.9)),
-    px('trail', 'tail1', 3, {}, ...abWisp([12, -151], [-60, -150], 20, 84, 4, [-170, -80, -150])),
+    px('trail', 'tail1', 3, {}, ...abWisp([12, -151], [-60, -150], 20, 80, 3, [-170, -60, -110], -50)),
     px('body', 'body', 4, fur, ...body(24, -158, 30, 24, [-60, -150], 20)),
     px(
       'fore',

@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'psychic'],
       change:
-        'base: a long-legged raptor with black trousers, an orange face, a hooked beak, one leg raised to stamp and a short crest of five glyph-tipped quills',
+        'base: a big-headed, upright juvenile raptor with black trousers, wrapped orange shanks, an orange face, a hooked beak, one leg cocked to stamp and a short crest of five glyph-tipped quills',
       anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
     },
     {
@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['fighting', 'psychic'],
-      change: 'taller, and the quill crest opens into a full fan of long glyph-tipped quills',
+      change:
+        'taller; pitches forward over a raised stamping kick with its wings mantled, and the quill crest opens into a full fan of long glyph-tipped quills',
       anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
     },
   ],
