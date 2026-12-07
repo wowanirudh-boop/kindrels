@@ -1,7 +1,7 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot sh-3-45 (forms: sh-3-45-a = frostbur, sh-3-45-b = frostmantle, sh-3-45-c = frostbruin), batch P04.
+// Catalog slot sh-3-45 (forms: sh-3-45-a = frostbur, sh-3-45-b = frostshawl, sh-3-45-c = frostbruin), batch P04.
 export const brief: FamilyBrief = {
   familyId: familyId('frostbur'),
   version: 1,
@@ -43,8 +43,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
-      formId: formId('frostmantle'),
-      name: 'Frostmantle',
+      formId: formId('frostshawl'),
+      name: 'Frostshawl',
       stage: 2,
       from: formId('frostbur'),
       cls: 'm',
@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
       formId: formId('frostbruin'),
       name: 'Frostbruin',
       stage: 3,
-      from: formId('frostmantle'),
+      from: formId('frostshawl'),
       cls: 'l',
       scale: 1,
       types: ['grass', 'ice'],
@@ -67,12 +67,12 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (stepped stone ridge, yak); this line has no ridge or horns, only hanging lichen and crystals.',
+    'Roster: Slateling line (stepped stone ridge, yak); this line has no ridge or horns, only hanging lichen and crystals.',
     'Archetypes avoided: a white polar bear with an icy beard; a cub with a crescent on its chest; a bear with a tree on its back.',
     'The green comes from fur and lichen, the ice only from crystals and frost tips, so it is never a snow-white bear.',
   ],
   nameNotes:
     'Frost + bur (a burr, a small rough ball; a cub); frost + mantle; frost + bruin (an old word for a bear).',
   alternates: ['Lichenbear', 'Rimeursa'],
-  lore: 'Travellers lost in the cloud forest follow the tinkling of a Frostmantle’s frozen tassels down to the terraces.',
+  lore: 'Travellers lost in the cloud forest follow the tinkling of a Frostshawl’s frozen tassels down to the terraces.',
 };

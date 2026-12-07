@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (woolly yak with slate steps); Fellstride has no ridge, a tall thin neck and bare slender legs.',
+    'Roster: Slateling line (woolly yak with slate steps); Fellstride has no ridge, a tall thin neck and bare slender legs.',
     'Archetypes avoided: a fluffy white llama with a cotton-candy fleece and a smug face; a giraffe with patches.',
     'The fleece is a skirt on the chest and body only; the legs stay bare and charcoal.',
   ],

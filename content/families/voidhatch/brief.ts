@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
   plan: 'arachnid',
   motion:
-    'breathe idle, crouched over its burrow; Voidhatch pounces out of the hole, Voidwarden slams down with its forelegs',
+    'breathe idle, crouched over its burrow; Voidhatch pounces out of the hole, Voidlidder slams down with its forelegs',
   typeLogic:
     'Terra: a burrower that digs with the rake on its jaws and carries a lid of soil and stone as part of its body. Dark: an ambush hunter that waits unseen in the dark of its hole, plum-black with amber night eyes.',
   palette: { base: '#6A3848', second: '#C8A27A', accent: '#F0A830', extra: '#2E1A22' },
@@ -32,7 +32,7 @@ export const brief: FamilyBrief = {
     'bulbous jaws with a black fang and pale rake spines',
     'amber eyes on a raised eye mound',
   ],
-  eyes: 'two amber bead eyes on a raised mound; Voidwarden narrows them under a heavy brow',
+  eyes: 'two amber bead eyes on a raised mound; Voidlidder narrows them under a heavy brow',
   stages: [
     {
       formId: formId('voidhatch'),
@@ -46,8 +46,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('voidwarden'),
-      name: 'Voidwarden',
+      formId: formId('voidlidder'),
+      name: 'Voidlidder',
       stage: 2,
       from: formId('voidhatch'),
       cls: 'l',

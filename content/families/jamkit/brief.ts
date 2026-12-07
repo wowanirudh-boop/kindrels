@@ -78,7 +78,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Concept repeats avoided: not a walrus or seal (Kragtusk, Lazepup, Geypup); not the wolverine (Kryokit) or the musk ox (Quarrox).',
+    'Concept repeats avoided: not a walrus or seal (Kragtitan, Lazepup, Gusherpup); not the wolverine (Kryokit) or the musk ox (Quarrox).',
     'Archetypes avoided: a buck-toothed cartoon beaver with a hard hat or tools; no worn items, the lodge is mud and sticks it builds.',
     'Not a turtle: the lodge is a ragged mound with sticks poking out, on a furry body standing on four legs.',
   ],

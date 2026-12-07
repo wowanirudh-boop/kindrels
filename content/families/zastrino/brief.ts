@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrino is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtusk (the catalog walrus) shares only the ice-age mood.',
+    'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrino is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtitan (the catalog walrus) shares only the ice-age mood.',
     'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrino stands on four legs, has no tusks, no drill and no armour plates.',
   ],
   nameNotes:

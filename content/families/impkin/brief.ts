@@ -20,7 +20,7 @@ const branch = (
   branchNote: note,
 });
 
-// Catalog slot sh-m-01 (forms: sh-m-01-a = impkin, sh-m-01-b = impolith, sh-m-01-c = impugil, sh-m-01-d = imprime, sh-m-01-e = impulsite, sh-m-01-f = impshade, sh-m-01-g = impyre), batch P04.
+// Catalog slot sh-m-01 (forms: sh-m-01-a = impkin, sh-m-01-b = impolith, sh-m-01-c = impugil, sh-m-01-d = imprime, sh-m-01-e = impulsite, sh-m-01-f = impshade, sh-m-01-g = impcinder), batch P04.
 export const brief: FamilyBrief = {
   familyId: familyId('impkin'),
   version: 2,
@@ -107,8 +107,8 @@ export const brief: FamilyBrief = {
       'Levels up in fog, when it can raid unseen.',
     ),
     branch(
-      'impyre',
-      'Impyre',
+      'impcinder',
+      'Impcinder',
       ['fire'],
       'leaps up and forward from one foot, arms reaching; an ember flame mane streams back from its crown and shoulders; ember cheek fur',
       'Levels up in a hot place (hot climate), such as the hot springs.',

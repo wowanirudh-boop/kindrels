@@ -12,15 +12,15 @@ Regenerate everything with `node tools/art-review/run.mjs packet x planning/art-
 
 | # | Family (stages) | Classes | Types | Plan | Hook |
 |---|---|---|---|---|---|
-| 1 | Shagling → Ledgehorn → Tierback | s, m, l | normal → normal/rock ×2 | quadruped | a slate ridge that grows out of the coat in terraces; rearing, then head-low with ram horns |
+| 1 | Slateling → Ledgehorn → Tierback | s, m, l | normal → normal/rock ×2 | quadruped | a slate ridge that grows out of the coat in terraces; rearing, then head-low with ram horns |
 | 2 | Curlguard → Platefist | s, m | fighting/metal | biped | steel fists with red knuckle plates, two held in a boxing guard |
 | 3 | Puffwick → Beaconbill | xs, m | water → water/light | avian | a striped bill that becomes a lamp with a star inside |
-| 4 | Sandsift → Duneloop → Starwinder | s, m, l | terra → terra → terra/astra | serpent | dune-coloured coils; the last gains a starry indigo band |
+| 4 | Sandsift → Duneloop → Starcoil | s, m, l | terra → terra → terra/astra | serpent | dune-coloured coils; the last gains a starry indigo band |
 | 5 | Narwee → Spirewhal | s, xl | water/ice | swimmer | a grooved ice tusk that becomes a faceted spire |
 | 6 | Nutgrub → Seedroller → Grovescarab | xs, s, m | bug → bug/grass ×2 | insect | a seed carried on the back that opens into leaf wing cases; a flowering horn |
 | 7 | Brimbub → Brimboil | xs, m | fire/poison | blob | a flame curl, then a crown of fire, with violet fumes |
 | 8 | Raggard → Pennantom | s, m | ghost → ghost/air | floater | a rag-flag body; then a swallow-tailed banner with sky streamers |
-| 9 | Dropod → Stiltsprout → Mangrovern | xs, m, l | grass → grass/water ×2 | plant | a teardrop seed pod that stands up on arching roots |
+| 9 | Dripseed → Stiltsprout → Mangrovern | xs, m, l | grass → grass/water ×2 | plant | a teardrop seed pod that stands up on arching roots |
 | 10 | Zapsand → Glasstorm | s, l | rock/electric | mineral | a sandstone creature on stubby legs with fulgurite glass branches |
 | 11 | Kiteray → Raydrake → Vaultmanta | s, l, xl | dragon → dragon/air ×2 | drake | a diamond wing outline with an ivory snout horn (teal, ivory, coral) |
 | 12 | Echolet → Choirwing \| Hushfang | xs, m \| m | normal → psychic \| dark | round | huge ears with cream inner ears, kept on every branch |
@@ -35,7 +35,7 @@ Stage-to-stage silhouette overlap (target about 50–60% after the integrator no
 
 | Family | Pairs |
 |---|---|
-| Shagling | 59% · 66% · 56% (was 67% · 73% · 69%) |
+| Slateling | 59% · 66% · 56% (was 67% · 73% · 69%) |
 | Curlguard | 52% |
 | Puffwick | 53% |
 | Sandsift | 60% · 43% · 37% |
@@ -43,14 +43,14 @@ Stage-to-stage silhouette overlap (target about 50–60% after the integrator no
 | Nutgrub | 44% · 41% · 55% |
 | Brimbub | 73% |
 | Raggard | 61% |
-| Dropod | 52% · 47% · 43% |
+| Dripseed | 52% · 47% · 43% |
 | Zapsand | 49% |
 | Kiteray | 59% · 47% · 39% |
 | Echolet | 59% · 54% · 40% (base–psychic, base–dark, psychic–dark) |
 
 **Gate 2 (line-up).** The rig is sized by class display height, so every height is exactly on its class target; stage classes never shrink along any chain (lint `stage-size`, checked per branch for Echolet). The largest pilot form is xl (156 px), inside the battle box. See `lineup.png` and packet §3.
 
-**Gate 3 (type readability).** Every brief declares a shape cue for each stage's primary type (tested in `tools/art-review/art.test.ts`). The blind 64 px type-guess session was **not run**. Documented colour exceptions: Starwinder accent 37% (the indigo star band is the astra cue), Glasstorm accent 25% (the cyan branches are the electric cue), Grovescarab accent 35% (the leaf wing cases).
+**Gate 3 (type readability).** Every brief declares a shape cue for each stage's primary type (tested in `tools/art-review/art.test.ts`). The blind 64 px type-guess session was **not run**. Documented colour exceptions: Starcoil accent 37% (the indigo star band is the astra cue), Glasstorm accent 25% (the cyan branches are the electric cue), Grovescarab accent 35% (the leaf wing cases).
 
 **Gate 4 (look-alike).** Roster: packet §7 lists the three nearest forms from other families with base ΔE; there are no flags. Franchise: each brief's look-alike watch lists the danger-list features it avoids; a blind franchise session was **not run**.
 
@@ -68,7 +68,7 @@ Stage-to-stage silhouette overlap (target about 50–60% after the integrator no
 - **Stiltsprout / Mangrovern**: the roots now read as roots, but the two stages share the same three-root stance; the woody colour pushes the extra slot to 33–41% (warning).
 - **Grovescarab**: the flower on the horn is small at 48 px.
 - **Echolet**: the round body with big round ears is still close to a generic mouse.
-- Palette share warnings (not lint errors): Starwinder accent 37%, Grovescarab accent 35%, Nutgrub, Pennantom, Dropod, Stiltsprout and Mangrovern extra above 8%, Mangrovern base below 50%.
+- Palette share warnings (not lint errors): Starcoil accent 37%, Grovescarab accent 35%, Nutgrub, Pennantom, Dripseed, Stiltsprout and Mangrovern extra above 8%, Mangrovern base below 50%.
 
 ## Revision 2
 
@@ -81,5 +81,5 @@ After the owner/integrator review of the first contact sheet. Every revised form
 - **Curlguard**: a brow line slanting down to the snout over the keen eyes, for a more determined look.
 - **Stiltsprout / Mangrovern**: new root shape. The roots are thick where they leave the body and taper to a foot on the ground, in woody brown. There are fewer of them and they are chunkier (three per form, two near and one or two far), and they splay to different points on the ground.
 - **Brimboil**: a tall egg-shaped body with the face high up, stubby arms, an open violet mouth and a violet spot. One three-tongued flame with a pale core crowns the head (no side flames). Brief v2.
-- **Shagling line**: stronger posture changes. Ledgehorn rears up with a raised neck and one forehoof lifted as if climbing a ledge. Tierback carries its head low behind thick curled ram horns. Consecutive overlap is now 59% and 56% (was 67% and 69%). Brief v3.
+- **Slateling line**: stronger posture changes. Ledgehorn rears up with a raised neck and one forehoof lifted as if climbing a ledge. Tierback carries its head low behind thick curled ram horns. Consecutive overlap is now 59% and 56% (was 67% and 69%). Brief v3.
 - **Hushfang**: the fangs are now two short triangles that hang from a mouth line at the lip, not long leaves below the jaw.

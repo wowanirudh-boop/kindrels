@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Dropod/Stiltsprout (plant plan, green); kept apart by the flat forked fronds, bladders and holdfast instead of leaves, a pod and stilt roots. The body is a stem, never a pod with a face.',
+    'Roster: Dripseed/Stiltsprout (plant plan, green); kept apart by the flat forked fronds, bladders and holdfast instead of leaves, a pod and stilt roots. The body is a stem, never a pod with a face.',
     'Archetypes avoided: a seaweed-haired sea monster; a walking kelp blob; a grass bulb on legs.',
   ],
   nameNotes:

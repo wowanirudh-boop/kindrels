@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (a woolly yak with stone steps, round and heavy); this line is slender and light with a green grass fan, never wool or stone.',
+    'Roster: Slateling line (a woolly yak with stone steps, round and heavy); this line is slender and light with a green grass fan, never wool or stone.',
     'Archetypes avoided: a deer with flowers that change by season; a fire-maned galloping horse; a grassy-backed goat. No flowers, no flame mane.',
   ],
   nameNotes:
