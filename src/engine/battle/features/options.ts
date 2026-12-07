@@ -33,4 +33,10 @@ export interface BattleFeatureOptions {
   capture?: CaptureResolver;
   /** Scouting knowledge per side, from earlier encounters (trainers-competition's). */
   knowledge?: readonly [ScoutKnowledge | undefined, ScoutKnowledge | undefined];
+  /**
+   * The per-battle combo cap (T25 switch, off by default): the most combos each side may
+   * resolve in one battle. Undefined means no cap. Once a side reaches it, its combos are
+   * illegal and its own view shows its Kindrels without combos, so agents stop offering them.
+   */
+  comboCap?: number;
 }

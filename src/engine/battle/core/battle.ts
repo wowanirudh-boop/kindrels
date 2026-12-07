@@ -873,6 +873,7 @@ class CoreBattle {
       rules: this.setup.rules,
       comboLocked: (ks) => this.features.comboLocked(ks),
       charging: (ks) => this.features.chargingAction(ks),
+      combosCapped: this.features.combosCapped(side),
       ...(own.trainerClass ? { trainerClass: own.trainerClass } : {}),
       ...(own.secondaryClass ? { secondaryClass: own.secondaryClass } : {}),
     });

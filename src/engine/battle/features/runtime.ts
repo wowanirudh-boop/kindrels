@@ -168,6 +168,8 @@ export class FeatureRuntime implements FeatureHost {
   /** Each Kindrel's last combo and the turn it resolved (the repeat rule). */
   private readonly lastCombo = new Map<KindrelUid, { comboId: ComboId; turn: number }>();
   private readonly comboUses = new Map<KindrelUid, Map<ComboId, number>>();
+  /** Combos each side has resolved this battle (for `BattleFeatureOptions.comboCap`). */
+  private readonly combosResolved: [number, number] = [0, 0];
   private readonly revealedMoves = new Set<KindrelUid>();
   private readonly revealedTalents = new Set<KindrelUid>();
   private readonly surcharges = new Map<KindrelUid, number>();
@@ -201,6 +203,9 @@ export class FeatureRuntime implements FeatureHost {
     this.rngRun = root.fork('run');
     this.items = [{ ...(port.setup.sides[0].items ?? {}) }, { ...(port.setup.sides[1].items ?? {}) }];
     this.passive = [classPassive(port.setup.sides[0]), classPassive(port.setup.sides[1])];
+    const cap = options.comboCap;
+    if (cap !== undefined && (!Number.isInteger(cap) || cap < 0))
+      throw new RangeError(`the combo cap must be a whole number, got ${cap}`);
   }
 
   private get state(): BattleState {
@@ -461,6 +466,7 @@ export class FeatureRuntime implements FeatureHost {
    * allowed pair, not the combo it used last turn, affordable, not provoked into a status move.
    */
   comboLegal(ks: KindrelState, comboId: ComboId, target: SlotRef | undefined): boolean {
+    if (this.combosCapped(ks.side) && this.chargeOf(ks)?.action.kind !== 'combo') return false;
     const combo = ownedCombo(ks, comboId);
     if (!combo || comboModeOf(combo) === 'invalid') return false;
     const moves = comboMoves(this.port.data, combo);
@@ -479,6 +485,12 @@ export class FeatureRuntime implements FeatureHost {
       if (!legal.some((r) => r.side === target.side && r.slot === target.slot)) return false;
     }
     return true;
+  }
+
+  /** True when the side has resolved as many combos as `comboCap` allows (never without a cap). */
+  combosCapped(side: SideId): boolean {
+    const cap = this.options.comboCap;
+    return cap !== undefined && this.combosResolved[side] >= cap;
   }
 
   /** The combo this Kindrel may not use this turn under the repeat rule (public), if any. */
@@ -935,6 +947,7 @@ export class FeatureRuntime implements FeatureHost {
     this.port.acted(ks);
     this.port.pay(ks, cost);
     ks.guardChain = 0;
+    this.combosResolved[ks.side]++;
     const uses = this.comboUses.get(ks.k.uid) ?? new Map<ComboId, number>();
     uses.set(comboId, (uses.get(comboId) ?? 0) + 1);
     this.comboUses.set(ks.k.uid, uses);
