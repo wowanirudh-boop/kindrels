@@ -14,14 +14,12 @@ import { getViewport, safeSize } from '../../platform/viewport';
 import { AreaView, actorDepth } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
-import { type Bounds, DEADZONE_TILES, followCamera } from './sim/camera';
+import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
 import { installWorldTestApi } from './testApi';
 
 export const WORLD_SCENE_KEY = 'world';
 
-/** The logical view (world-regions draft §3.1), scaled by a whole number to fit the window. */
-export const LOGICAL_VIEW = { w: 480, h: 270 } as const;
 /** The door and gate fade (world-regions draft §3.1). */
 export const TRANSITION_FADE_MS = 150;
 
@@ -40,11 +38,6 @@ export interface WorldSceneData {
 }
 
 const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
-
-/** The whole-number zoom that fits the logical view in a window of w × h CSS pixels. */
-export function worldZoom(w: number, h: number): number {
-  return Math.max(1, Math.floor(Math.min(w / LOGICAL_VIEW.w, h / LOGICAL_VIEW.h)));
-}
 
 export class WorldScene extends Phaser.Scene {
   private areas!: AreaCache;

@@ -37,3 +37,11 @@ export function followCamera(
     y: axis(prev.y, target.y, dead.h, view.h, bounds.y0, bounds.y1),
   };
 }
+
+/** The logical view (world-regions draft §3.1), scaled by a whole number to fit the window. */
+export const LOGICAL_VIEW = { w: 480, h: 270 } as const;
+
+/** The whole-number zoom that fits the logical view in a window of w × h CSS pixels (at least 1). */
+export function worldZoom(w: number, h: number): number {
+  return Math.max(1, Math.floor(Math.min(w / LOGICAL_VIEW.w, h / LOGICAL_VIEW.h)));
+}

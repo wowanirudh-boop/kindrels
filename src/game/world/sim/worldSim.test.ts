@@ -4,7 +4,7 @@ import type { Capability, FlagState } from '../../../contracts/world';
 import type { AreaSource } from '../../../engine/world/format';
 import { fixtureAreaSources } from '../areas';
 import { AreaCache } from './areaCache';
-import { followCamera } from './camera';
+import { followCamera, worldZoom } from './camera';
 import {
   type AreaChangeEvent,
   type Intent,
@@ -208,5 +208,13 @@ describe('camera', () => {
       x: 160,
       y: 135,
     });
+  });
+
+  it('zooms by whole numbers to fit the 480 × 270 logical view', () => {
+    expect(worldZoom(960, 540)).toBe(2);
+    expect(worldZoom(1280, 720)).toBe(2);
+    expect(worldZoom(1920, 1080)).toBe(4);
+    expect(worldZoom(844, 390)).toBe(1);
+    expect(worldZoom(300, 200)).toBe(1);
   });
 });
