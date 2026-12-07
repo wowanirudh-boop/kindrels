@@ -1,13 +1,16 @@
-import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
+import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
   claws,
+  el,
   form,
+  glowRim,
   jointLeg,
   lf,
   lw,
   motion,
+  pa,
   pc,
   po,
   provenance,
@@ -16,7 +19,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'vigilpod';
-/** Deep indigo-blue shell, star-white dots and underside, violet glow, pale gold bright stars. */
+const batch = 'art2-d';
+/** Deep indigo-blue shell, star-white rim, dots and underside, violet eyes and glow, pale gold star. */
 const palette = {
   base: '#4A4FA0',
   second: '#ECEAFB',
@@ -24,239 +28,279 @@ const palette = {
   extra: '#FFE29A',
 };
 type XY = [number, number];
-type P3 = [number, number, number];
-const r1 = (v: number) => Math.round(v * 10) / 10;
+const r = (v: number) => Math.round(v);
 
 /**
- * The crab is built in its own dorsal frame (x forward, y towards the viewer, z up) and seen from
- * above and behind its near side: turned `yaw` degrees (head away, tail towards the viewer),
- * lateral axis foreshortened by `sq`. `pitch` lifts the front about the tail (z grows with x).
+ * The crab is drawn front three-quarter from above, facing right: a broad horseshoe shell (a
+ * star-white brim round an indigo crown, so the outline reads by value at 48 px), the hinged
+ * spined tail plate behind it and the tail spike swung low along the sand. `c` is the shell
+ * centre, `w`/`h` its half width and height, `tilt` lifts the front (degrees).
  */
-interface View {
-  yaw: number;
-  sq: number;
-  pitch: number;
-  s: number;
-  ox: number;
-  oy: number;
-}
-function view(v: View) {
-  const a = (v.yaw * Math.PI) / 180;
-  const P = (x: number, y: number, z = 0): XY => {
-    const zz = z + Math.max(0, x + 100) * v.pitch;
-    const X = x * Math.cos(a) - y * Math.sin(a);
-    const Y = (x * Math.sin(a) + y * Math.cos(a)) * v.sq - zz;
-    return [r1(v.ox + X * v.s), r1(v.oy + Y * v.s)];
-  };
-  const poly = (f: PaletteSlot, pts: P3[]) => po(f, ...pts.flatMap((p) => P(...p)));
-  const line = (pts: P3[], w: number) => {
-    const q = pts.map((p) => P(...p));
-    return lw(`M${q.map((p) => `${p[0]} ${p[1]}`).join('L')}`, w);
-  };
-  return { P, poly, line };
+interface Shell {
+  c: XY;
+  w: number;
+  h: number;
 }
 
-/** Points round an ellipse in the dorsal plane at height z (from angle a0 to a1, degrees). */
-const ring = (cx: number, rx: number, ry: number, z: number, a0 = 0, a1 = 360, n = 24): P3[] =>
-  Array.from({ length: n }, (_, i) => {
-    const t = ((a0 + ((a1 - a0) * i) / (a1 - a0 === 360 ? n : n - 1)) * Math.PI) / 180;
-    return [r1(cx + Math.cos(t) * rx), r1(Math.sin(t) * ry), z] as P3;
-  });
+/** The horseshoe brim: a round front, a straight hinge at the back with a swept-back corner spine. */
+const brim = ({ c, w, h }: Shell): Prim =>
+  pa(
+    'second',
+    `M${r(c[0] - w * 0.72)} ${r(c[1] - h * 0.62)}Q${r(c[0] - w * 0.3)} ${r(c[1] - h)} ${r(c[0] + w * 0.12)} ${r(c[1] - h)}Q${r(c[0] + w)} ${r(c[1] - h * 0.96)} ${r(c[0] + w)} ${c[1]}Q${r(c[0] + w)} ${r(c[1] + h * 0.96)} ${r(c[0] + w * 0.12)} ${r(c[1] + h)}Q${r(c[0] - w * 0.3)} ${r(c[1] + h)} ${r(c[0] - w * 0.72)} ${r(c[1] + h * 0.62)}L${r(c[0] - w * 1.14)} ${r(c[1] + h * 0.98)}L${r(c[0] - w * 0.84)} ${r(c[1] + h * 0.3)}L${r(c[0] - w * 0.84)} ${r(c[1] - h * 0.3)}L${r(c[0] - w * 1.12)} ${r(c[1] - h * 0.92)}Z`,
+  );
 
-interface Opts {
-  id: 'vigilpod' | 'vigilstar';
-  cls: 's' | 'l';
-  v: View;
-  star?: boolean;
-  /** Walking legs under the near rim: hip x positions. */
-  legs: number[];
-  hook: string;
+/** The indigo crown inside the brim, a little up and back, so the brim shows widest at the front. */
+const crown = ({ c, w, h }: Shell): Prim =>
+  el('base', r(c[0] - w * 0.04), r(c[1] - h * 0.13), r(w * 0.9), r(h * 0.84));
+
+/** Ridges on the crown: the median ridge and the two lateral ridges that carry the eyes. */
+const ridges = ({ c, w, h }: Shell): Prim[] => [
+  lw(
+    `M${r(c[0] - w * 0.8)} ${r(c[1] - h * 0.08)}Q${r(c[0] - w * 0.3)} ${r(c[1] - h * 0.16)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.2)}`,
+    1,
+  ),
+  lw(
+    `M${r(c[0] - w * 0.6)} ${r(c[1] - h * 0.62)}Q${r(c[0] - w * 0.1)} ${r(c[1] - h * 0.74)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.66)}`,
+    0.7,
+  ),
+  lw(
+    `M${r(c[0] - w * 0.6)} ${r(c[1] + h * 0.44)}Q${r(c[0] - w * 0.1)} ${r(c[1] + h * 0.56)} ${r(c[0] + w * 0.2)} ${r(c[1] + h * 0.5)}`,
+    0.7,
+  ),
+];
+
+/** The hinged tail plate: a tapering hexagon behind the shell, with a few broad edge spines. */
+const plate = (a: XY, len: number, wd: number, spine: number): Prim[] => {
+  const [x, y] = a;
+  const out: Prim[] = [];
+  for (const t of [0.35, 0.7]) {
+    const sx = r(x - len * t);
+    const half = wd * (1 - t * 0.4);
+    out.push(sub(lf('base', sx, r(y - half), r(sx - spine * 0.6), r(y - half - spine), 13, -2), 0.45));
+    out.push(sub(lf('base', sx, r(y + half), r(sx - spine * 0.6), r(y + half + spine), 13, 2), 0.45));
+  }
+  out.push(
+    po(
+      'base',
+      x,
+      r(y - wd),
+      r(x - len * 0.8),
+      r(y - wd * 0.62),
+      r(x - len),
+      y,
+      r(x - len * 0.8),
+      r(y + wd * 0.62),
+      x,
+      r(y + wd),
+    ),
+    lw(`M${r(x - 4)} ${y}L${r(x - len * 0.86)} ${y}`, 0.7),
+  );
+  return out;
+};
+
+/** A walking leg peeking from under the brim: hip, a raised knee and a foot with a small pincer. */
+const leg = (hip: XY, knee: XY, foot: XY, rad: number, pincer: boolean): Prim[] => [
+  ...jointLeg('base', [hip, knee, foot], rad),
+  ...(pincer
+    ? claws(
+        'second',
+        [
+          [foot[0] + 2, foot[1] - 6],
+          [foot[0] + 8, foot[1] - 4],
+        ],
+        11,
+        20,
+        0.4,
+      )
+    : []),
+];
+
+/**
+ * Rig frame fix: a small cap behind the top of each eye, used where an eye nears the top of the
+ * form (the frame counts an eye as `size / 2` while its outline reaches a little further).
+ */
+function eyeCap(a: FormArt): FormArt {
+  const h = a.eyes.size / 2;
+  const caps = a.eyes.at.map(([x, y]) => ci('base', x, y - h + 1, 6));
+  const i = Math.max(
+    0,
+    a.pieces.findIndex((p) => p.id === 'shell'),
+  );
+  return { ...a, pieces: a.pieces.map((p, j) => (j === i ? { ...p, prims: [...p.prims, ...caps] } : p)) };
 }
 
-function crab(o: Opts) {
-  const { P, poly, line } = view(o.v);
-  // The horseshoe prosoma: a round front, two swept-back corner spines and a straight hinge.
-  const shell: P3[] = [
-    ...ring(0, 66, 66, 6, -122, 122, 15),
-    [-60, 62, 4],
-    [-36, 42, 8],
-    [-36, -42, 8],
-    [-60, -62, 4],
-  ];
-  // The raised dome inside the rim.
-  const dome = ring(4, 50, 46, 24, 0, 360, 20);
-  // The hinged opisthosoma: a tapering hexagonal plate with movable spines on its edges.
-  const abd: P3[] = [
-    [-34, 40, 10],
-    [-84, 30, 8],
-    [-98, 0, 8],
-    [-84, -30, 8],
-    [-34, -40, 10],
-  ];
-  const edgeSpines = [-50, -64, -78].flatMap((x) => {
-    const w = 40 - ((x + 34) / -50) * 10;
-    const a = P(x, w, 8);
-    const b = P(x - 8, w + 16, 4);
-    const c = P(x, -w, 8);
-    const d = P(x - 8, -w - 16, 4);
-    return [sub(lf('base', ...a, ...b, 10), 0.45), sub(lf('base', ...c, ...d, 10), 0.45)];
-  });
-  const t0 = P(-96, 0, 8);
-  const t1 = P(-172, 0, 0);
-  const legs = o.legs.flatMap((x, i) => {
-    const hip = P(x, 44, 4);
-    const knee = P(x - 4, 64, 8);
-    const foot = P(x - 2, 68, -4);
-    return [
-      ...jointLeg('base', [hip, knee, foot], 6),
-      ...(i === 0 ? claws('second', [foot, [foot[0] + 6, foot[1]]], 10, 60, 0.4) : []),
-    ];
-  });
-  const starPts: XY[] = [P(10, 10, 32), P(-14, -6, 30), P(-22, 22, 28), P(-40, 6, 26)];
-  const [sx, sy] = P(30, -18, 30);
-  const pieces = [
+/** Vigilpod: crouched low on the sand, legs tucked under the brim, the tail spike swung low. */
+const s1: Shell = { c: [22, -66], w: 80, h: 60 };
+const vigilpod = form({
+  id: 'vigilpod',
+  family,
+  plan: 'crustacean',
+  cls: 's',
+  palette,
+  surface: 'chitin',
+  batch,
+  pieces: [
     px(
       'telson',
       'tail1',
       1,
       { surface: 'glossy', role: 'hook' },
-      ca('base', ...t0, ...t1, 9, 5),
-      lw(`M${r1(t0[0] - 12)} ${r1(t0[1] + 1)}L${r1(t1[0] + 16)} ${r1(t1[1])}`, 0.6),
-      ...(o.star ? [sub(ca('extra', ...P(-150, 0, 4), ...t1, 5, 5), 0.4)] : []),
+      ca('base', -62, -54, -90, -8, 9, 6),
+      lw('M-66 -46L-86 -14', 0.6),
     ),
-    px(
-      'abdomen',
-      'body',
-      2,
-      {},
-      poly('base', abd),
-      line(
-        [
-          [-40, 30, 12],
-          [-80, 22, 10],
-          [-92, 0, 10],
-        ],
-        0.6,
-      ),
-      ...edgeSpines,
+    px('abdomen', 'body', 2, { surface: 'glossy' }, ...plate([-40, -66], 44, 28, 15)),
+    pc(
+      'legs',
+      'legBN',
+      3,
+      ...leg([30, -22], [42, -14], [48, -5], 6, true),
+      ...leg([62, -24], [76, -16], [82, -5], 6, true),
+      ...leg([-4, -20], [6, -12], [12, -5], 6, false),
     ),
-    pc('legs', 'legBN', 3, ...legs),
-    // The pale underside showing as a thin rim below the shell edge.
-    pc('rim', 'body', 4, poly('second', shell)),
     px(
       'shell',
       'body',
-      5,
-      { surface: 'glossy', role: 'hook' },
-      poly(
-        'base',
-        shell.map(([x, y, z]) => [r1(x * 0.98), r1(y * 0.98), z + 4] as P3),
-      ),
-      line(
-        [
-          [-34, 38, 12],
-          [-34, -38, 12],
-        ],
-        0.6,
-      ),
-    ),
-    px(
-      'dome',
-      'body',
-      6,
+      4,
       {
         surface: 'glossy',
-        marking: {
-          kind: 'spots',
-          fill: 'second',
-          n: o.star ? 10 : 7,
-          size: 0.07,
-          seed: 7,
-          area: [0.08, 0.1, 0.9, 0.85],
-        },
+        role: 'hook',
+        marking: { kind: 'spots', fill: 'second', n: 5, size: 0.075, seed: 7, area: [0.1, 0.05, 0.6, 0.62] },
       },
-      poly('base', dome),
-      line(
-        [
-          [50, 0, 26],
-          [-40, 0, 26],
-        ],
-        0.8,
-      ),
-      line(
-        [
-          [34, 26, 24],
-          [0, 36, 26],
-          [-34, 26, 24],
-        ],
-        0.6,
-      ),
-      line(
-        [
-          [34, -26, 24],
-          [0, -36, 26],
-          [-34, -26, 24],
-        ],
-        0.6,
-      ),
-      ...(o.star
-        ? [
-            lw(`M${starPts.map((p) => `${p[0]} ${p[1]}`).join('L')}`, 0.7),
-            ...starPts.map((p, i) => sub(ci(i === 1 ? 'extra' : 'second', ...p, i === 1 ? 7 : 5.5), 0.4)),
-            sub(po('accent', sx - 9, sy, sx, sy - 14, sx + 9, sy, sx, sy + 14), 0.4),
-          ]
-        : []),
+      brim(s1),
+      crown(s1),
+      ...ridges(s1),
     ),
-  ];
-  const eyeN = P(4, 36, 28);
-  const eyeF = P(4, -36, 28);
-  return form({
-    id: o.id,
-    family,
-    plan: 'crustacean',
-    cls: o.cls,
-    palette,
-    surface: 'chitin',
-    pieces,
-    eyes: {
-      style: 'compound',
-      at: [eyeN, eyeF].map(([x, y]) => [x, y + 4] as XY),
-      size: r1(20 * o.v.s),
-      iris: 'accent',
-    },
-    head: P(30, 0, 24),
-    mouth: P(50, 30, 0),
-    center: P(0, 0, 20),
-    motion: motion('breathe', 'strike', o.star ? 0.35 : 0.5, 0.03),
-    anatomy: ['claws', 'legs', 'shell', 'tail'],
-    hook: o.hook,
-    batch: 'T23d',
-  });
-}
-
-/** Vigilpod: crawling level over the sand, the tail spine lying low behind it. */
-const vigilpod = crab({
-  id: 'vigilpod',
-  cls: 's',
-  v: { yaw: -34, sq: 0.8, pitch: 0, s: 1, ox: 38, oy: -82 },
-  legs: [30, 6, -18],
-  hook: 'a smooth star-dotted horseshoe dome with a spined hinged tail plate and a long tail spike lying low behind',
+  ],
+  eyes: {
+    style: 'round',
+    at: [
+      [56, -84],
+      [80, -78],
+    ],
+    size: 26,
+    iris: 'accent',
+  },
+  head: [48, -76],
+  mouth: [80, -30],
+  center: [10, -62],
+  k: 1.04,
+  dx: 2,
+  motion: motion('breathe', 'strike', 0.5, 0.03),
+  anatomy: ['claws', 'legs', 'shell', 'tail'],
+  hook: 'a smooth star-dotted horseshoe dome with a star-white brim, a spined hinged tail plate and a long tail spike lying low behind',
 });
 
 /**
- * Vigilstar: levers its front up off the sand on its planted tail spike to face the night sky,
- * showing its walking legs; the star dots on its dome join into a constellation.
+ * Vigilstar: risen level on four walking legs, a bigger shell with a violet glow on its crown,
+ * the star dots joined into a constellation with a gold bright star, longer spines on the tail
+ * plate and the tail spike planted, its tip glowing gold like a comet.
  */
-const vigilstar = crab({
+/** A four-pointed star marking of radius `R` (pinched, so it never reads as an eye). */
+const star = (f: 'extra' | 'second', [x, y]: XY, R: number): Prim => {
+  const q = R * 0.34;
+  return po(
+    f,
+    x,
+    y - R,
+    x + q,
+    y - q,
+    x + R,
+    y,
+    x + q,
+    y + q,
+    x,
+    y + R,
+    x - q,
+    y + q,
+    x - R,
+    y,
+    x - q,
+    y - q,
+  );
+};
+
+const s2: Shell = { c: [22, -122], w: 92, h: 66 };
+const stars: XY[] = [
+  [-48, -132],
+  [-22, -150],
+  [4, -138],
+  [-26, -116],
+];
+const vigilstar = form({
   id: 'vigilstar',
+  family,
+  plan: 'crustacean',
   cls: 'l',
-  v: { yaw: -14, sq: 0.66, pitch: 0.7, s: 0.92, ox: 40, oy: -30 },
-  star: true,
-  legs: [40, 20, 0, -20],
-  hook: 'a horseshoe crab levered up on its tail spike, its dome a lit constellation facing the sky',
+  palette,
+  surface: 'chitin',
+  batch,
+  pieces: [
+    pc(
+      'legsF',
+      'legFF',
+      0,
+      ...leg([4, -80], [4, -50], [12, -7], 8, false),
+      ...leg([62, -84], [72, -52], [82, -7], 8, true),
+    ),
+    px(
+      'telson',
+      'tail1',
+      1,
+      { surface: 'glossy', role: 'hook' },
+      ca('base', -96, -96, -140, -8, 10, 6),
+      sub(ca('extra', -128, -30, -140, -8, 7, 6), 0.4),
+      lw('M-100 -88L-126 -34', 0.6),
+    ),
+    px('abdomen', 'body', 2, { surface: 'glossy' }, ...plate([-56, -110], 56, 32, 26)),
+    pc(
+      'legs',
+      'legBN',
+      3,
+      ...leg([-18, -74], [-20, -40], [-12, -7], 8, false),
+      ...leg([20, -72], [30, -40], [36, -7], 8, true),
+      ...leg([54, -72], [70, -40], [74, -7], 8, true),
+      ...leg([88, -78], [110, -46], [114, -7], 8, true),
+    ),
+    px(
+      'shell',
+      'body',
+      4,
+      { surface: 'glossy', role: 'hook' },
+      brim(s2),
+      crown(s2),
+      glowRim('accent', 16, -129, 74, 52, 12),
+      ...ridges(s2),
+    ),
+    px(
+      'stars',
+      'crest',
+      5,
+      { role: 'feature' },
+      lw(`M${stars.map((p) => `${p[0]} ${p[1]}`).join('L')}`, 1.1),
+      ...stars.map((p, i) => sub(star(i === 1 ? 'extra' : 'second', p, i === 1 ? 14 : 10), 0.4)),
+      sub(po('accent', 20, -114, 28, -128, 36, -114, 28, -100), 0.4),
+    ),
+  ],
+  eyes: {
+    style: 'round',
+    at: [
+      [62, -142],
+      [90, -136],
+    ],
+    size: 31,
+    iris: 'accent',
+  },
+  head: [58, -130],
+  mouth: [92, -78],
+  center: [12, -118],
+  k: 0.86,
+  dx: 8,
+  motion: motion('breathe', 'strike', 0.35, 0.03),
+  anatomy: ['claws', 'legs', 'shell', 'tail'],
+  hook: 'a horseshoe crab risen tall on its walking legs, its dome a lit constellation, the tail spike planted with a comet-gold tip',
 });
 
 export default {
-  provenance: provenance('content/families/vigilpod/brief.ts', 'T23d', 2),
-  arts: [vigilpod, vigilstar],
+  provenance: provenance('content/families/vigilpod/brief.ts', batch, 2),
+  arts: [vigilpod, eyeCap(vigilstar)].map((a) => a),
 } satisfies FormArtModule;

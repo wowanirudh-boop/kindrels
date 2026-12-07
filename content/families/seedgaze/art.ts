@@ -18,7 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'seedgaze';
-const batch = 'P13';
+const batch = 'art2-d';
 /** Golden breast, leaf-green feathers, a plum seed-disc face, umber beak and talons. */
 const palette = { base: '#5E9A3A', second: '#E9B42C', accent: '#6E3466', extra: '#7A4E2C' };
 type XY = [number, number];
@@ -47,8 +47,8 @@ function heart(x: number, y: number, d: number) {
 function face(c: XY, d: number, z: number) {
   const [x, y] = c;
   const tips = [];
-  for (let i = 0; i < 9; i++) {
-    const a = ((-205 + 230 * (i / 8)) * Math.PI) / 180;
+  for (let i = 0; i < 7; i++) {
+    const a = ((-200 + 220 * (i / 6)) * Math.PI) / 180;
     const k = Math.abs(Math.cos(a)) * 0.08 + 1;
     tips.push(
       sub(
@@ -58,7 +58,7 @@ function face(c: XY, d: number, z: number) {
           r(y + Math.sin(a) * d * 0.85),
           r(x + Math.cos(a) * d * 1.3 * k),
           r(y + Math.sin(a) * d * 1.18),
-          r(Math.max(15, d * 0.4)),
+          r(Math.max(16, d * 0.5)),
           0,
         ),
         0.45,
@@ -67,17 +67,7 @@ function face(c: XY, d: number, z: number) {
   }
   return [
     px('ruff', 'head', z, { role: 'hook' }, ...tips, pa('second', heart(x, y + 2, d * 1.18))),
-    px(
-      'disc',
-      'head',
-      z + 1,
-      {
-        surface: 'fur',
-        marking: { kind: 'spots', fill: 'second', n: 5, size: 0.08, seed: 3, area: [0.2, 0.6, 0.8, 0.95] },
-      },
-      pa('accent', heart(x, y, d)),
-      sub(lf('base', x, r(y - d * 0.55), x, r(y + d * 0.15), r(Math.max(15, d * 0.38)), 0), 0.45),
-    ),
+    px('disc', 'head', z + 1, { surface: 'fur' }, pa('accent', heart(x, y, d))),
     pc(
       'beak',
       'head',
@@ -152,25 +142,30 @@ const seedgaze = form({
       sub(tuft('base', [-12, -204], [-22, -220], 3, 40), 0.45),
       sub(tuft('base', [-52, -164], [-72, -156], 3, 30), 0.45),
     ),
-    ...face([40, -148], 38, 6),
+    ...face([30, -150], 42, 6),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [23, -156],
-      [57, -156],
+      [11, -158],
+      [49, -158],
     ],
-    size: 25,
+    size: 32,
     iris: 'second',
   },
-  head: [30, -150],
-  mouth: [40, -132],
+  head: [24, -150],
+  mouth: [30, -132],
   center: [0, -84],
   motion: motion('bob', 'strike', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
   hook: 'an owl face: a plum heart-shaped facial disc edged by a ruff of short gold petal-feathers',
 });
 
+/**
+ * Swivelgaze: a big eagle-owl in a forward-leaning hunting crouch on long feathered legs, both
+ * wings mantled high over its back in a green V, two tall leaf ear tufts, and its smaller head
+ * swivelled to look back over its shoulder.
+ */
 const swivelgaze = form({
   id: 'swivelgaze',
   family,
@@ -184,65 +179,65 @@ const swivelgaze = form({
       'wingF',
       1,
       { surface: 'glossy' },
-      ...feathers('base', [24, -134], 236, 286, 4, 96, 28, { shrink: 0.3, bend: 4 }),
+      ...feathers('base', [40, -140], 262, 300, 4, 124, 30, { shrink: 0.3, bend: 4 }),
     ),
-    pc('tail', 'tail1', 2, ...feathers('base', [-70, -100], 182, 206, 3, 70, 26, { shrink: 0.2 })),
-    pc('legs', 'legFN', 3, ...foot(-14, -50, 18, 19), ...foot(30, -50, 18, 19)),
+    pc('tail', 'tail1', 2, ...feathers('base', [-60, -76], 150, 176, 3, 76, 26, { shrink: 0.2 })),
+    pc('legs', 'legFN', 3, ...foot(8, -70, 18, 20), ...foot(44, -70, 18, 20)),
     px(
       'body',
       'body',
       4,
       breast,
-      el('second', 0, -98, 86, 52, -14),
-      sub(tuft('second', [20, -54], [18, -38], 4, 60), 0.45),
+      el('second', 8, -110, 78, 52, -26),
+      sub(tuft('second', [40, -64], [36, -48], 4, 56), 0.45),
     ),
     px(
       'wing',
       'wingN',
       5,
       { surface: 'glossy', role: 'feature' },
-      ...feathers('base', [-12, -128], 196, 256, 5, 118, 30, { shrink: 0.3, bend: -4 }),
-      sub(el('base', -14, -114, 50, 26, -14), 0.5),
-      lw('M-20 -126Q-60 -150 -92 -178', 0.6),
+      ...feathers('base', [-10, -126], 206, 262, 5, 140, 32, { shrink: 0.32, bend: -4 }),
+      sub(el('base', -8, -116, 52, 26, -24), 0.5),
+      lw('M-18 -122Q-50 -150 -76 -186', 0.6),
     ),
     px(
       'ears',
       'crest',
       6,
       { surface: 'glossy', role: 'hook' },
-      lf('base', 60, -208, 48, -266, 24, -6),
-      lf('base', 116, -206, 134, -258, 24, 6),
-      lw('M60 -212Q52 -236 50 -256', 0.6),
-      lw('M116 -210Q126 -232 131 -250', 0.6),
+      lf('base', 86, -196, 72, -258, 26, -6),
+      lf('base', 128, -192, 148, -250, 26, 6),
+      lw('M85 -200Q76 -226 74 -248', 0.6),
+      lw('M128 -196Q138 -220 144 -242', 0.6),
     ),
     px(
       'head',
       'head',
       7,
       { surface: 'fur' },
-      el('base', 92, -166, 64, 54, 8),
-      sub(tuft('base', [146, -172], [168, -160], 3, 32), 0.45),
-      sub(tuft('base', [92, -118], [104, -104], 4, 52), 0.45),
+      el('base', 108, -160, 52, 46, 8),
+      sub(tuft('base', [150, -164], [170, -152], 3, 30), 0.45),
+      sub(tuft('base', [108, -118], [118, -104], 4, 44), 0.45),
     ),
-    ...face([60, -160], 40, 8),
+    ...face([90, -156], 38, 8),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [42, -168],
-      [78, -168],
+      [73, -164],
+      [107, -164],
     ],
-    size: 27,
+    size: 32,
     iris: 'second',
   },
-  head: [74, -162],
-  mouth: [60, -144],
-  center: [0, -100],
+  head: [96, -158],
+  mouth: [84, -140],
+  center: [6, -104],
   motion: motion('bob', 'swoop', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
   hook: 'a bigger owl face, plum heart disc edged with gold petal-feathers, turned back over the shoulder under two tall leaf ear tufts',
-  k: 0.72,
-  dx: -10,
+  k: 0.74,
+  dx: -16,
 });
 
 const prov = provenance('content/families/seedgaze/brief.ts', batch, 2);

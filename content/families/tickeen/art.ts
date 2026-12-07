@@ -22,6 +22,7 @@ const family = 'tickeen';
 /** Blue-black plumage, white belly and shoulder patches, violet sheen, teal-green tail sheen. */
 const palette = { base: '#2E2B45', second: '#F4F2F6', accent: '#9A6AD0', extra: '#3FA39A' };
 const plume = { surface: 'fur' } as const;
+const batch = 'art2-d';
 type XY = [number, number];
 
 /** The wedge tail (the hook): graduated black feathers, each with a violet sheen vane and a teal tip. */
@@ -29,8 +30,8 @@ const sheen: PieceOpts = { surface: 'glossy', role: 'hook' };
 
 /** A perching foot: three forward toes and a hind toe, dark, with small claws. */
 const foot = (x: number, y: number, s: number) => [
-  ca('base', x - s * 0.4, y, x + s, y + 1, 7, 6.5),
-  sub(ca('base', x, y - 1, x + s * 0.8, y - 5, 6.5, 6.5), 0.45),
+  ca('base', x - s * 0.4, y, x + s, y + 1, 7, 7),
+  sub(ca('base', x, y - 1, x + s * 0.8, y - 5, 7, 7), 0.45),
 ];
 
 /** A folded wing: covert leaf, layered primaries with violet sheen, a round white shoulder patch. */
@@ -53,6 +54,9 @@ const wing = (root: XY, tip: XY, w: number) => {
     mk(el('second', root[0] - 2, root[1] + w * 0.15, w * 0.62, w * 0.42, a)),
   ];
 };
+
+/** Bare teal skin round each eye (as on the blue-skinned magpies), so the dark eyes read on black. */
+const rings = (at: XY[], rr: number) => at.map(([x, y]) => mk(el('extra', x, y + 1, rr * 0.86, rr)));
 
 const tickeen = form({
   id: 'tickeen',
@@ -96,9 +100,16 @@ const tickeen = form({
       'head',
       5,
       { surface: 'fur' },
-      ci('base', 44, -160, 50),
-      sub(tuft('base', [22, -200], [14, -228], 3, 30), 0.45),
-      lw('M80 -152Q72 -142 60 -140', 0.7),
+      ci('base', 42, -162, 56),
+      sub(tuft('base', [18, -208], [10, -234], 3, 32), 0.45),
+      ...rings(
+        [
+          [50, -172],
+          [76, -174],
+        ],
+        19,
+      ),
+      lw('M84 -150Q74 -140 62 -138', 0.7),
     ),
     px(
       'beak',
@@ -112,10 +123,10 @@ const tickeen = form({
   eyes: {
     style: 'round',
     at: [
-      [50, -170],
-      [74, -172],
+      [50, -172],
+      [76, -174],
     ],
-    size: 28,
+    size: 30,
     iris: 'accent',
   },
   head: [44, -160],
@@ -124,10 +135,16 @@ const tickeen = form({
   motion: motion('bob', 'swoop', 0.55, 0.04),
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
   hook: 'a stubby wedge tail with violet sheen bands and teal tips on a round blue-black fledgling',
+  batch,
   k: 0.92,
   dx: 4,
 });
 
+/**
+ * Ticksentry: a tall, lean adult in its alarm display, upright on long legs. The long wedge tail
+ * is cocked up and fanned behind it, longer than the body; the near wing is flicked half open to
+ * flash its white primaries; a smaller head on a longer neck carries a long beak.
+ */
 const ticksentry = form({
   id: 'ticksentry',
   family,
@@ -140,70 +157,86 @@ const ticksentry = form({
       'feet',
       'legFN',
       1,
-      ca('base', 8, -76, 2, -10, 8, 7),
-      ca('base', 32, -76, 34, -10, 8, 7),
-      ...foot(2, -7, 28),
-      ...foot(34, -7, 28),
+      ca('base', 6, -96, 0, -10, 8, 7),
+      ca('base', 34, -96, 36, -10, 8, 7),
+      ...foot(0, -7, 28),
+      ...foot(36, -7, 28),
     ),
     px(
       'tail',
       'tail1',
       2,
       sheen,
-      lf('base', -22, -104, -128, -176, 34, 0),
-      ...feathers('base', [-22, -104], 206, 220, 4, 150, 26, { shrink: 0.32 }),
-      ...feathers('accent', [-40, -116], 208, 218, 3, 110, 13, { shrink: 0.3 }),
-      sub(lf('extra', -132, -174, -152, -190, 18, 0), 0.45),
+      ...feathers('base', [-14, -128], 200, 236, 5, 160, 30, { shrink: 0.3 }),
+      ...feathers('accent', [-34, -138], 204, 230, 3, 110, 14, { shrink: 0.25 }),
+      sub(lf('extra', -156, -180, -178, -189, 18, 0), 0.45),
+      sub(lf('extra', -74, -216, -84, -236, 18, 0), 0.45),
     ),
     px(
       'body',
       'body',
       3,
       plume,
-      el('base', 20, -132, 54, 76, -18),
-      mk(el('second', 44, -100, 34, 50, -18)),
-      sub(tuft('base', [-10, -74], [-22, -56], 3, 26), 0.45),
+      el('base', 20, -146, 52, 72, -14),
+      mk(el('second', 42, -114, 30, 46, -14)),
+      sub(tuft('base', [0, -92], [-8, -76], 3, 24), 0.45),
     ),
     px(
       'wing',
       'wingN',
       4,
       { surface: 'fur', role: 'feature' },
-      lf('base', 26, -176, -54, -88, 46, -8),
-      ...feathers('accent', [-8, -128], 128, 140, 3, 76, 24, { shrink: 0.1 }),
-      sub(lf('second', -4, -122, -50, -84, 16, -4), 0.45),
-      mk(el('second', 20, -164, 32, 18, -48)),
+      lf('base', 30, -184, -40, -118, 44, -8),
+      ...feathers('second', [-10, -140], 142, 186, 4, 92, 24, { shrink: 0.2 }),
+      ...feathers('base', [-10, -140], 150, 178, 3, 62, 18, { shrink: 0.1 }),
+      mk(el('second', 22, -170, 28, 16, -42)),
     ),
-    px('head', 'head', 5, plume, ci('base', 52, -210, 36), lw('M82 -202Q74 -192 62 -192', 0.7)),
+    px(
+      'head',
+      'head',
+      5,
+      plume,
+      ca('base', 40, -192, 54, -218, 20, 18),
+      ci('base', 58, -226, 32),
+      ...rings(
+        [
+          [62, -234],
+          [80, -236],
+        ],
+        15,
+      ),
+      lw('M88 -218Q80 -208 68 -208', 0.7),
+    ),
     px(
       'beak',
       'jaw',
       6,
       { surface: 'glossy' },
-      pa('base', 'M80 -228C102 -226 124 -216 136 -206C120 -200 100 -196 82 -196Z'),
-      lw('M86 -210Q110 -208 132 -206', 0.7),
+      pa('base', 'M84 -244C106 -242 130 -232 144 -222C126 -216 104 -212 86 -212Z'),
+      lw('M90 -226Q114 -224 140 -222', 0.7),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [56, -218],
-      [76, -220],
+      [62, -234],
+      [80, -236],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   },
-  head: [52, -210],
-  mouth: [132, -206],
-  center: [20, -132],
+  head: [58, -226],
+  mouth: [140, -222],
+  center: [22, -146],
   motion: motion('bob', 'swoop', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
-  hook: 'a long graduated wedge tail cocked up behind it, with violet sheen bands and teal tips',
-  k: 0.81,
-  dx: 8,
+  hook: 'a long graduated wedge tail cocked up and fanned behind it, with violet sheen bands and teal tips',
+  batch,
+  k: 0.74,
+  dx: 18,
 });
 
 export default {
-  provenance: provenance('content/families/tickeen/brief.ts', 'P14', 2),
+  provenance: provenance('content/families/tickeen/brief.ts', batch, 2),
   arts: [tickeen, ticksentry],
 } satisfies FormArtModule;

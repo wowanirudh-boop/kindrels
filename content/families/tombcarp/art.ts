@@ -48,15 +48,19 @@ const veil = (a: XY, b: XY, tips: XY[], cut = 0.25, pale?: [number, number, numb
   return out;
 };
 
+/** A drooping barbel from the lip corner: a thick tapering whisker curling down. */
+const barbel = (x: number, y: number, dx: number, dy: number, w: number) =>
+  sub(lf('accent', x, y, x + dx, y + dy, w, dx > 0 ? 8 : -8), 0.5);
+
 const tombcarp = form({
   id: 'tombcarp',
   family: 'tombcarp',
   plan: 'swimmer',
   cls: 'm',
-  batch: 'P14',
-  k: 0.66,
-  dx: 36,
-  dy: -4,
+  batch: 'art2-d',
+  k: 0.72,
+  dx: 18,
+  dy: 2,
   palette: { base: '#B9C3E6', second: '#F4F1FA', accent: '#6B4FA0', extra: '#3C3F6E' },
   pieces: [
     pc(
@@ -64,12 +68,11 @@ const tombcarp = form({
       'wingF',
       1,
       ...veil(
-        [6, -100],
-        [24, -96],
+        [2, -98],
+        [20, -94],
         [
-          [-50, -84],
-          [-48, -64],
-          [-24, -62],
+          [-40, -66],
+          [-12, -56],
         ],
         0.3,
       ),
@@ -79,36 +82,30 @@ const tombcarp = form({
       'tail2',
       1,
       { role: 'hook' },
-      ...veil(
-        [-80, -138],
-        [-80, -106],
-        [
-          [-140, -178],
-          [-190, -164],
-          [-222, -124],
-          [-214, -76],
-          [-180, -40],
-          [-136, -30],
-        ],
-        0.24,
-        [-196, -110, 44, 90],
+      // Ghost cue: the veil tail frays into three broad lobes curling like smoke, tips fading pale.
+      pa(
+        'base',
+        'M-78 -156Q-106 -200 -150 -206Q-176 -206 -178 -190Q-160 -196 -150 -184Q-136 -166 -140 -150Q-170 -146 -192 -130Q-196 -112 -178 -112Q-160 -116 -142 -104Q-140 -80 -156 -60Q-168 -48 -186 -54Q-160 -64 -164 -74Q-116 -60 -78 -90Z',
       ),
+      mk(el('second', -170, -128, 34, 84)),
+      lw('M-80 -140Q-110 -164 -140 -182', 0.8),
+      lw('M-80 -124Q-120 -126 -160 -130', 0.8),
+      lw('M-80 -106Q-110 -92 -138 -72', 0.8),
     ),
     pc(
       'dorsal',
       'crest',
       2,
       ...veil(
-        [44, -160],
-        [-44, -146],
+        [40, -160],
+        [-46, -146],
         [
-          [6, -210],
-          [-36, -214],
-          [-80, -196],
-          [-100, -164],
+          [8, -212],
+          [-30, -214],
+          [-64, -192],
         ],
         0.3,
-        [-50, -206, 60, 24],
+        [-50, -206, 40, 22],
       ),
     ),
     px(
@@ -116,57 +113,51 @@ const tombcarp = form({
       'body',
       3,
       { surface: 'glossy', belly: { fill: 'second', depth: 0.3 } },
-      // Ghost cue: the rear belly frays into broad trailing wisps, and the wisps fade to a pale hem.
-      wispTrail('base', [-96, -118], [4, -84], 118, { angle: 102, lobes: 3, curl: 0.8 }),
+      wispTrail('base', [-80, -112], [6, -84], 70, { angle: 120, lobes: 2, curl: 0.6 }),
       pa(
         'base',
-        'M110 -122C110 -158 74 -172 20 -170C-30 -168 -66 -142 -92 -122C-66 -102 -30 -76 20 -76C74 -76 110 -88 110 -122Z',
+        'M108 -120C108 -156 74 -172 20 -172C-30 -170 -66 -146 -90 -122C-66 -98 -30 -78 20 -78C74 -78 108 -88 108 -120Z',
       ),
-      ...shingles('base', -10, -126, 60, 38, 3, 4, 34),
-      hemBand('second', -190, 30, -46, 70, { n: 3, h: 8 }),
-      lw('M70 -160Q56 -124 70 -88', 0.9),
-      lw('M-86 -122L-60 -122', 0.6),
+      ...shingles('base', -6, -124, 56, 30, 2, 3, 34),
+      // The dark hood: crown, eye mask and nape in the darkest slot, tapering back along the spine,
+      // so the head reads at 48 px against the pale body.
+      mk(
+        pa(
+          'extra',
+          'M124 -128Q116 -172 62 -178Q4 -178 -44 -164Q-4 -156 34 -146Q52 -128 72 -122Q100 -118 124 -128Z',
+        ),
+      ),
+      lw('M60 -164Q48 -130 60 -92', 1.2),
+      hemBand('second', -100, 40, -96, 40, { n: 3, h: 7 }),
     ),
     pc(
       'mouth',
       'head',
-      4,
-      sub(lf('base', 104, -104, 128, -54, 16, 12), 0.45),
-      sub(lf('base', 96, -102, 92, -58, 16, -10), 0.45),
-      sub(pa('base', 'M94 -130Q122 -134 128 -118Q130 -102 112 -98Q98 -98 94 -110Z'), 0.5),
-      lw('M128 -114Q118 -110 106 -114', 1),
+      5,
+      barbel(106, -106, 16, 46, 16),
+      barbel(96, -104, -8, 42, 15),
+      sub(pa('base', 'M100 -132Q126 -136 132 -120Q134 -104 116 -100Q102 -100 100 -112Z'), 0.5),
+      lw('M132 -116Q122 -112 110 -116', 1),
     ),
     px(
       'lantern',
       'head',
-      5,
+      6,
       { surface: 'gel', role: 'feature' },
-      el('second', 70, -96, 18, 14),
-      sub(lf('accent', 70, -84, 72, -110, 16, 2), 0.4),
+      el('second', 76, -92, 30, 12, -6),
+      lw('M54 -90Q76 -84 100 -96', 0.7),
     ),
     pc(
       'fin',
       'wingN',
-      6,
+      7,
       ...veil(
-        [14, -104],
-        [32, -98],
+        [16, -104],
+        [36, -98],
         [
-          [-44, -82],
-          [-40, -60],
-          [-14, -58],
-          [4, -66],
-        ],
-        0.3,
-      ),
-      ...veil(
-        [-34, -88],
-        [-16, -84],
-        [
-          [-112, -70],
-          [-112, -44],
-          [-86, -46],
-          [-62, -58],
+          [-40, -78],
+          [-30, -52],
+          [0, -56],
         ],
         0.3,
       ),
@@ -175,21 +166,21 @@ const tombcarp = form({
   eyes: hollowEyes({
     style: 'glow',
     at: [
-      [78, -136],
-      [96, -138],
+      [80, -144],
+      [100, -146],
     ],
-    size: 28,
+    size: 32,
     iris: 'accent',
   }),
-  head: [80, -128],
-  mouth: [112, -112],
-  center: [0, -122],
+  head: [84, -130],
+  mouth: [118, -114],
+  center: [0, -124],
   motion: motion('swim', 'lunge', 0.3, 0.04),
   anatomy: ['fins', 'tail', 'noLegs', 'floating'],
-  hook: 'a huge tattered veil tail with fin rays, trailing behind a floating ghost carp',
+  hook: 'a huge tattered veil tail fraying into wisps, trailing behind a floating dark-hooded ghost carp',
 });
 
 export default {
-  provenance: provenance('content/families/tombcarp/brief.ts', 'P14', 1),
+  provenance: provenance('content/families/tombcarp/brief.ts', 'art2-d', 1),
   arts: [tombcarp],
 } satisfies FormArtModule;

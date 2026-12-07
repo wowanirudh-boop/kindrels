@@ -18,8 +18,12 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'scaldwade';
-/** Coral plumage, pale steam-peach throat and legs, gold flame tips and bill. */
-const palette = { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A' };
+/**
+ * Orange-coral head, neck and body, a pale steam-peach throat stripe and belly, gold flame tips and
+ * bill, and a grey heron's ash-grey wings, tail and legs that set it apart from all-red birds.
+ */
+const palette = { base: '#F0803C', second: '#8592AA', accent: '#FFD447', extra: '#F8DCC8' };
+const batch = 'art2-d';
 const plume = { surface: 'fur' } as const;
 const R = (v: number) => Math.round(v);
 type XY = [number, number];
@@ -48,7 +52,7 @@ function plumeTip(pts: [number, number, number][], flen: number, fw = 8) {
 }
 
 /**
- * A heron leg: a short feathered coral thigh, a bare pale shin to the backward-bending ankle,
+ * A heron leg: a short feathered coral thigh, a bare ash-grey shin to the backward-bending ankle,
  * a long tarsus and long toes. `toe` is the toe direction in degrees (0 = flat forward on the
  * ground; a lifted foot lets its toes hang, about 60–80).
  */
@@ -74,7 +78,7 @@ function stilt(hip: XY, ankle: XY, foot: XY, r: number, toe = 0) {
 /** The neck with its pale throat stripe. */
 const neck = (pts: [number, number, number][]) => [
   pa('base', tube(pts)),
-  pa('second', tube(tubeBelly(pts, 0.42).band)),
+  pa('extra', tube(tubeBelly(pts, 0.42).band)),
 ];
 
 /** Head and dagger bill, the bill pointing `tilt` units down at its tip. */
@@ -96,12 +100,12 @@ const scaldwade = form({
   cls: 'm',
   palette,
   pieces: [
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-46, -104], 112, 136, 3, 44, 18)),
+    px('tail', 'tail1', 2, plume, ...feathers('second', [-46, -104], 112, 136, 3, 44, 18)),
     px(
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.34 } },
+      { surface: 'fur', belly: { fill: 'extra', depth: 0.22 } },
       el('base', -6, -140, 46, 58, 22),
       ...feathers('base', [28, -170], 70, 104, 3, 42, 14, { shrink: 0.2 }),
     ),
@@ -111,8 +115,8 @@ const scaldwade = form({
       'wingN',
       5,
       plume,
-      lf('base', 20, -178, -44, -94, 40, -8),
-      ...feathers('base', [-26, -112], 104, 124, 3, 40, 13),
+      lf('second', 20, -178, -44, -94, 40, -8),
+      ...feathers('second', [-26, -112], 104, 124, 3, 40, 13),
       lw('M10 -166Q-12 -134 -30 -108', 0.6),
     ),
     px(
@@ -122,19 +126,24 @@ const scaldwade = form({
       { surface: 'fur', role: 'hook' },
       ...plumeTip(
         [
-          [34, -214, 6],
-          [0, -222, 5.5],
-          [-34, -214, 5.3],
+          [34, -214, 6.5],
+          [4, -220, 6],
+          [-30, -204, 5.6],
+          [-58, -172, 5.4],
+          [-70, -140, 5.2],
         ],
-        20,
+        22,
+        9,
       ),
       ...plumeTip(
         [
-          [32, -208, 6],
-          [4, -206, 5.5],
-          [-22, -194, 5.3],
+          [30, -206, 6.5],
+          [6, -200, 6],
+          [-20, -180, 5.6],
+          [-38, -150, 5.2],
         ],
-        18,
+        20,
+        8,
       ),
     ),
     px(
@@ -165,7 +174,7 @@ const scaldwade = form({
   motion: motion('bob', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'two flame-tipped coral nape plumes trailing down the back of a hunched one-legged heron',
-  batch: 'P13',
+  batch,
   k: 1.03,
   dx: -14,
   dy: -2,
@@ -184,7 +193,7 @@ const scaldcrest = form({
   palette,
   pieces: [
     pc('legsF', 'legFF', 1, ...stilt([-10, -122], [-26, -70], [-14, -5], 6)),
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -128], 160, 186, 3, 46, 18)),
+    px('tail', 'tail1', 2, plume, ...feathers('second', [-62, -128], 160, 186, 3, 46, 18)),
     px(
       'aigrettes',
       'tail1',
@@ -211,7 +220,7 @@ const scaldcrest = form({
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.32 } },
+      { surface: 'fur', belly: { fill: 'extra', depth: 0.12 } },
       el('base', -12, -140, 64, 30, -10),
       ...feathers('base', [36, -150], 70, 96, 3, 40, 13, { shrink: 0.2 }),
     ),
@@ -222,8 +231,8 @@ const scaldcrest = form({
       5,
       plume,
       ca('base', 12, -154, -34, -198, 14, 11),
-      ...feathers('base', [-34, -198], 188, 232, 5, 66, 16, { shrink: 0.3, bend: 2 }),
-      ...feathers('base', [-8, -174], 170, 196, 3, 56, 15, { shrink: 0.15 }),
+      ...feathers('second', [-34, -198], 188, 232, 5, 66, 16, { shrink: 0.3, bend: 2 }),
+      ...feathers('second', [-8, -174], 170, 196, 3, 56, 15, { shrink: 0.15 }),
       lw('M8 -158Q-14 -180 -32 -196', 0.6),
     ),
     px(
@@ -233,27 +242,21 @@ const scaldcrest = form({
       { surface: 'fur', role: 'hook' },
       ...plumeTip(
         [
-          [76, -252, 6],
-          [66, -264, 5.5],
-          [46, -270, 5.6],
+          [76, -252, 6.5],
+          [60, -260, 6],
+          [42, -258, 5.6],
         ],
-        18,
+        20,
+        9,
       ),
       ...plumeTip(
         [
-          [74, -248, 6],
-          [56, -256, 5.5],
-          [30, -254, 5.6],
+          [72, -246, 6.5],
+          [56, -248, 6],
+          [42, -240, 5.6],
         ],
         18,
-      ),
-      ...plumeTip(
-        [
-          [72, -244, 6],
-          [50, -248, 5.5],
-          [24, -240, 5.6],
-        ],
-        16,
+        8,
       ),
     ),
     px(
@@ -286,13 +289,13 @@ const scaldcrest = form({
   motion: motion('bob', 'strike', 0.3, 0.02),
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'three flame-tipped nape plumes, a raised fanned wing and flame-tipped aigrettes over the tail',
-  batch: 'P13',
+  batch,
   k: 0.85,
   dx: -10,
   dy: -2,
 });
 
 export default {
-  provenance: provenance('content/families/scaldwade/brief.ts', 'P13', 2),
+  provenance: provenance('content/families/scaldwade/brief.ts', batch, 2),
   arts: [scaldwade, scaldcrest],
 } satisfies FormArtModule;

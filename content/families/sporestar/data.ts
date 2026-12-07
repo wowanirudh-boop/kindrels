@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sporestar/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sporestar:
     "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
   sporegrove:
-    'Raised high on longer stilt legs mid-stride, the long feeler legs lifted forward. Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.',
+    'Rears up on straight forelegs in a push-up display, head tipped up and a deep blue throat fan flared. Children in the First Wilds tap a Sporestar for luck; it bobs its head at them and stalks off offended.',
 };

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tektibun/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -762,9 +762,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tektibun:
-    'A hedgehog that fell with a meteorite: its quills grow in pitted indigo crust plates split by glowing molten seams, and a comet crest of molten quills streams off its brow. In the Iron Capital foundries it can cool into hammered meteoric iron.',
+    'A long-eared desert hedgehog of the meteorite fields: sand-coloured with a dark mask, its short flat pale-tipped quills set with shards of black tektite glass that still hold an ember glow underneath. In the Iron Capital foundries the quills can set into a smooth dome of sheened meteoric metal with forged tektite studs.',
   tektiflare:
-    'Uncurls and charges low on four legs. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
+    'Uncurls and stands tall on long legs with the head raised on an alert neck. Foundry workers say a Tektibun that wanders into the quench trough comes out with iron quills, and only its eyes still glow.',
   tektiforge:
-    'Iron Capital regional branch: cools into forged meteoric iron and braces in a defensive bristle, head tucked and every quill raised into a spiked star. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
+    'Iron Capital regional branch: braces rump-high with its head lowered and ears flat back. Foundry workers say a Tektibun that wanders into the quench trough comes out with iron quills, and only its eyes still glow.',
 };

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sheenink/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sheenink:
     "A harbour cuttlefish that hovers under the capital's piers and pulses rings of colour across its mantle until whatever watches it forgets to move; it grows from a tiny ringed hatchling into Sigilink, a hunter whose rings form a three-eyed sigil and whose clubbed tentacles strike from among its short arms.",
-  swashink: 'A longer mantle tipped steeply up as it rises.',
+  swashink: 'A longer mantle tipped steeply up as it rises on a wider fin skirt.',
   sigilink:
-    'The long mantle held high and level, the head lowered to hunt. Dock workers who stare too long at a Sigilink under the pier lose a whole tide and never remember it.',
+    'The long mantle held high and level on a broad, deeply waved fin skirt, the head lowered to hunt with two horn-like skin papillae raised over the eyes. Dock workers who stare too long at a Sigilink under the pier lose a whole tide and never remember it.',
 };

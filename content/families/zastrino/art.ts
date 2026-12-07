@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zastrino';
@@ -29,9 +29,19 @@ const fringe = (pts: [number, number, number][]) =>
     sub(tuft('second', [x - 6, y + l * 0.62], [x - 9, y + l * 0.95], 3, l * 0.42), 0.35),
   ]);
 
-/** Soft russet locks lying flat over the hump, swept back towards the tail (x, y, length). */
-const shag = (pts: [number, number, number][]) =>
-  pts.map(([x, y, l]) => sub(tuft('base', [x, y + 12], [x - l, y - l * 0.32], 4, l * 0.7), 0.4));
+/**
+ * The mane: long russet locks rising off the shoulder hump and swept back towards the tail
+ * (x, y, length), each tipped white with hoar frost, so the hump carries a frosted crest.
+ */
+const mane = (pts: [number, number, number][]): Prim[] =>
+  pts.flatMap(([x, y, l]) => {
+    const tx = x - l * 0.9;
+    const ty = y - l * 0.5;
+    return [
+      sub(lf('base', x, y + 8, tx, ty, l * 0.44, -5), 0.4),
+      sub(lf('second', x - l * 0.4, y - l * 0.2, tx, ty, l * 0.32, -3), 0.35),
+    ];
+  });
 
 const zastrino = form({
   id: 'zastrino',
@@ -77,17 +87,15 @@ const zastrino = form({
       3.5,
       { surface: 'fur', role: 'feature' },
       ...fringe([
-        [-84, -60, 20],
-        [-58, -54, 26],
-        [-30, -52, 30],
-        [0, -52, 30],
+        [-76, -58, 24],
+        [-40, -52, 30],
+        [-4, -52, 30],
         [28, -54, 26],
       ]),
-      ...shag([
-        [-30, -150, 34],
-        [2, -162, 38],
-        [38, -178, 44],
-        [70, -166, 34],
+      ...mane([
+        [-20, -150, 44],
+        [20, -166, 52],
+        [60, -176, 50],
       ]),
     ),
     px(
@@ -130,8 +138,9 @@ const zastrino = form({
       lw('M138 -110L158 -104', 0.5),
       lw('M148 -130L168 -124', 0.5),
       lw('M160 -150L176 -146', 0.5),
-      pa('accent', 'M106 -118C108 -132 114 -146 124 -154C124 -140 122 -126 120 -112Z'),
-      lw('M112 -120L122 -148', 0.5),
+      pa('accent', 'M100 -122C102 -146 112 -172 132 -190C132 -164 128 -138 122 -114Z'),
+      lw('M108 -124C112 -146 118 -164 128 -182', 0.5),
+      lw('M110 -146L124 -142', 0.5),
     ),
   ],
   eyes: {
@@ -148,12 +157,13 @@ const zastrino = form({
   center: [-14, -104],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'jaws', 'horns', 'tail'],
-  hook: 'a long, flat, forward-swept horn of faceted glacier ice above a low shaggy rhinoceros head',
+  hook: 'two horns of faceted glacier ice, a long forward-swept one and a tall one behind it, under a frost-tipped wool mane on the hump',
   k: 0.74,
   dx: -26,
+  batch: 'art2-d',
 });
 
 export default {
-  provenance: provenance('content/families/zastrino/brief.ts', 'p16', 3),
+  provenance: provenance('content/families/zastrino/brief.ts', 'art2-d', 4),
   arts: [zastrino],
 } satisfies FormArtModule;

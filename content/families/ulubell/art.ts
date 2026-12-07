@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  hemBand,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'ulubell';
 /** Lavender bell, frost-white rim and oral arms, rose psychic rings, deep violet inner seams. */
@@ -35,8 +50,13 @@ function bell(
   n: number,
   depth: number,
   frost: 'second' | 'extra' | null = 'second',
+  flare = false,
+  inner: 'extra' | null = 'extra',
 ): Prim[] {
-  let d = `M${P(t, -w, 0)}C${P(t, -w * 1.04, -h * 0.72)} ${P(t, -w * 0.62, -h)} ${P(t, 0, -h)}C${P(t, w * 0.62, -h)} ${P(t, w * 1.04, -h * 0.72)} ${P(t, w, 0)}`;
+  // A dome, or (flare) a true bell: a narrow round crown over sides that flare out to the rim.
+  let d = flare
+    ? `M${P(t, -w, 0)}C${P(t, -w * 0.7, -h * 0.1)} ${P(t, -w * 0.6, -h * 0.42)} ${P(t, -w * 0.6, -h * 0.66)}C${P(t, -w * 0.6, -h * 1.04)} ${P(t, w * 0.6, -h * 1.04)} ${P(t, w * 0.6, -h * 0.66)}C${P(t, w * 0.6, -h * 0.42)} ${P(t, w * 0.7, -h * 0.1)} ${P(t, w, 0)}`
+    : `M${P(t, -w, 0)}C${P(t, -w * 1.04, -h * 0.72)} ${P(t, -w * 0.62, -h)} ${P(t, 0, -h)}C${P(t, w * 0.62, -h)} ${P(t, w * 1.04, -h * 0.72)} ${P(t, w, 0)}`;
   const seams: Prim[] = [];
   for (let i = 0; i < n; i++) {
     const x0 = w - (2 * w * i) / n;
@@ -67,7 +87,19 @@ function bell(
       ),
     );
   const out: Prim[] = [pa('base', `${d}Z`)];
-  if (frost)
+  if (frost && flare)
+    // The flared bell shows a frost-white crown and, through the open rim, its deep violet
+    // inner bell: a dark band just above the lobes, so the bell reads by value at 48 px.
+    out.push(
+      mk(
+        pa(
+          frost,
+          `M${P(t, -w * 0.62, -h * 0.6)}C${P(t, -w * 0.6, -h * 1.02)} ${P(t, w * 0.6, -h * 1.02)} ${P(t, w * 0.62, -h * 0.6)}Q${P(t, 0, -h * 0.72)} ${P(t, -w * 0.62, -h * 0.6)}Z`,
+        ),
+      ),
+    );
+  if (frost && flare && inner) out.push(mk(el(inner, ...t(0, -h * 0.04), R(w * 0.84), R(h * 0.11))));
+  else if (frost)
     out.push(
       mk(
         pa(
@@ -137,8 +169,10 @@ function ruffle(t: T, pts: [number, number][], r0: number): Prim[] {
   return out;
 }
 
-const tB = frame(0, -124, 7);
+const tB = frame(8, -130, 16);
 const bellEyes: XY[] = [tB(-50, 0), tB(50, 2)];
+/** The tentacles and oral arms stream further back than the bell leans, as it drifts forward. */
+const tT = frame(8, -130, 32);
 const ulubell = form({
   id: 'ulubell',
   family,
@@ -151,7 +185,7 @@ const ulubell = form({
       'tail1',
       1,
       gel,
-      ...wisp(tB, [
+      ...wisp(tT, [
         [-74, -4, 7],
         [-86, 34, 6],
         [-70, 70, 5.5],
@@ -159,14 +193,14 @@ const ulubell = form({
         [-108, 90, 5],
         [-104, 74, 5],
       ]),
-      ...wisp(tB, [
+      ...wisp(tT, [
         [-44, -4, 7],
         [-54, 40, 6],
         [-38, 76, 5.5],
         [-52, 106, 5],
         [-72, 104, 5],
       ]),
-      ...wisp(tB, [
+      ...wisp(tT, [
         [-12, -4, 7],
         [-8, 50, 6],
         [6, 84, 5.5],
@@ -178,7 +212,7 @@ const ulubell = form({
       'armF',
       1,
       ...ruffle(
-        tB,
+        tT,
         [
           [-16, -20],
           [-26, 24],
@@ -188,13 +222,13 @@ const ulubell = form({
         15,
       ),
     ),
-    px('bell', 'body', 4, gel, ...bell(tB, 84, 104, 8, 10), ...eyeRings(bellEyes, 13)),
+    px('bell', 'body', 4, gel, ...bell(tB, 82, 112, 8, 10, 'second', true), ...eyeRings(bellEyes, 13)),
     pc(
       'oralN',
       'armN',
       2,
       ...ruffle(
-        tB,
+        tT,
         [
           [18, -20],
           [12, 26],
@@ -209,7 +243,7 @@ const ulubell = form({
       'tail2',
       2,
       { ...gel, role: 'hook' },
-      ...wisp(tB, [
+      ...wisp(tT, [
         [40, -14, 7],
         [56, 36, 6],
         [42, 74, 5.5],
@@ -217,7 +251,7 @@ const ulubell = form({
         [78, 98, 5],
         [80, 80, 5],
       ]),
-      ...wisp(tB, [
+      ...wisp(tT, [
         [66, -16, 7],
         [96, 28, 6],
         [90, 60, 5.5],
@@ -231,6 +265,8 @@ const ulubell = form({
   mouth: tB(0, 20),
   center: tB(0, -50),
   k: 0.96,
+  dx: 12,
+  dy: -3,
   motion: motion('hover', 'strike', 0.35, 0.05),
   anatomy: ['tentacles', 'noLegs', 'floating'],
   hook: 'a frosted bell with rose eye-rings, trailing tentacles that curl into wisps',
@@ -323,58 +359,16 @@ const stone = { surface: 'stone' } as const;
 /** A pebble or soil grain caught in a frond (sub-part). */
 const pebble = (x: number, y: number, r: number) => sub(ci('extra', x, y, r), 0.45);
 
-/**
- * A raised oral arm (frond): a wavy lavender stem tapering up through world points, frost-white
- * frill lobes on alternate sides, and a tip that curls over into a ghostly wisp.
+/*
+ * Ulucairn: the jelly has come down onto the island soil. Its bell still stands, but it has
+ * grown a crust of soil strata and set stones, and its tentacles spread over the ground like roots
+ * that grip the soil, each tip still curling into a wisp; the frilled oral arms hang to the
+ * ground with pebbles caught in them.
  */
-function frond(pts: [number, number][], r0: number): Prim[] {
-  const n = pts.length;
-  const tp = pts.map(([x, y], i) => [x, y, R(r0 * (1 - (0.5 * i) / (n - 1)))] as [number, number, number]);
-  const [ex, ey, er] = tp[n - 1] as [number, number, number];
-  const out: Prim[] = [pa('base', tube(tp)), ci('base', ex, ey, er)];
-  for (let i = 1; i < n - 1; i++) {
-    const [x, y, r] = tp[i] as [number, number, number];
-    const s = i % 2 ? 1 : -1;
-    out.push(sub(lf('second', x, y, R(x + s * (r + 14)), R(y - 8), R(r + 5), s * 4), 0.45));
-  }
-  return out;
-}
-
-/**
- * The settled bell: an upside-down jelly lying flat on the soil like a pad, its exumbrella face
- * down. The upper (subumbrella) face shows as a pale ellipse with four rose ring organs and radial
- * canals; the rim lobes are pressed out over the ground like small feet that grip the soil.
- */
-function pad(w: number, h: number, feet: number): Prim[] {
-  const out: Prim[] = [
-    pa(
-      'base',
-      `M${-w} -10C${-w} ${-h * 0.9} ${-w * 0.5} ${-h * 1.2} 0 ${-h * 1.2}C${w * 0.5} ${-h * 1.2} ${w} ${-h * 0.9} ${w} -10Q${w * 0.6} 0 0 0Q${-w * 0.6} 0 ${-w} -10Z`,
-    ),
-    mk(el('second', 0, -h * 0.82, w * 0.78, h * 0.36)),
-  ];
-  for (const [x, y, r] of [
-    [-w * 0.3, -h * 0.84, -18],
-    [w * 0.3, -h * 0.84, 18],
-  ] as [number, number, number][])
-    out.push(mk(el('accent', R(x), R(y), 10, 6.5, r)));
-  for (const x of [-0.7, -0.35, 0.35, 0.7])
-    out.push(
-      lw(`M${R(x * w * 0.5)} ${R(-h * 0.5)}Q${R(x * w * 0.9)} ${R(-h * 0.3)} ${R(x * w * 1.02)} -8`, 0.5),
-    );
-  for (let i = 0; i < feet; i++) {
-    const t = -1 + (2 * i) / (feet - 1);
-    const x = t * w * 0.98;
-    out.push(sub(el('base', R(x + t * 10), -9, 17, 8, R(t * 14)), 0.5));
-    out.push(lw(`M${R(x + t * 10 - 6)} -10L${R(x + t * 10 + 6)} -3`, 0.5));
-  }
-  return out;
-}
-
-const cairnEyes: XY[] = [
-  [-62, -24],
-  [62, -24],
-];
+const tC = frame(0, -46, 0);
+const cairnEyes: XY[] = [tC(-60, 2), tC(60, 2)];
+/** A rooting tentacle over the ground through world points [x, y, radius], tip curled up. */
+const root = (pts: [number, number, number][]) => wisp(I, pts);
 const ulucairn = form({
   id: 'ulucairn',
   family,
@@ -387,90 +381,99 @@ const ulucairn = form({
       'tail1',
       0,
       stone,
-      pa('extra', 'M-120 0C-110 -12 -66 -16 0 -16C66 -16 110 -12 120 0Z'),
-      sub(el('extra', -98, -9, 12, 7, -10), 0.5),
-      sub(el('extra', 100, -9, 11, 7, 12), 0.5),
+      pa('extra', 'M-122 0C-108 -10 -66 -13 0 -13C66 -13 108 -10 122 0Z'),
+      sub(el('extra', -100, -10, 13, 8, -10), 0.5),
+      sub(el('extra', 104, -10, 12, 8, 12), 0.5),
     ),
     px(
-      'frondsF',
+      'rootsF',
       'armF',
       1,
       gel,
-      ...frond(
-        [
-          [-30, -50],
-          [-62, -82],
-          [-80, -112],
-          [-106, -130],
-          [-118, -112],
-        ],
-        14,
-      ),
-      ...frond(
-        [
-          [6, -54],
-          [18, -100],
-          [8, -140],
-          [22, -178],
-          [42, -184],
-        ],
-        14,
-      ),
-      ...frond(
-        [
-          [32, -50],
-          [64, -86],
-          [76, -124],
-          [102, -142],
-          [114, -124],
-        ],
-        14,
-      ),
-      pebble(-80, -112, 7),
-      pebble(76, -124, 7),
+      ...root([
+        [-40, -40, 9],
+        [-78, -26, 8],
+        [-104, -12, 7],
+        [-124, -18, 6],
+        [-120, -34, 6],
+      ]),
+      ...root([
+        [40, -40, 9],
+        [80, -26, 8],
+        [106, -12, 7],
+        [124, -20, 6],
+        [118, -36, 6],
+      ]),
     ),
-    px('pad', 'body', 3, gel, ...pad(100, 52, 6), ...eyeRings(cairnEyes, 13)),
     px(
-      'frondsN',
+      'bell',
+      'body',
+      3,
+      gel,
+      ...bell(tC, 92, 128, 8, 10, null, true, null),
+      // Terra: a crust of soil caked round the flared skirt of the bell, with set stones in it.
+      hemBand('extra', -96, 96, -70, 30, { n: 6, h: 9, jag: true }),
+      sub(el('extra', -40, -66, 14, 10, -14), 0.45),
+      sub(el('extra', 30, -68, 12, 9, 10), 0.45),
+      ...eyeRings(cairnEyes, 13),
+    ),
+    px(
+      'roots',
+      'armN',
+      4,
+      gel,
+      ...root([
+        [-60, -36, 9],
+        [-70, -14, 8],
+        [-92, -6, 7],
+        [-106, -14, 6],
+      ]),
+      ...root([
+        [60, -36, 9],
+        [72, -14, 8],
+        [94, -6, 7],
+        [108, -14, 6],
+      ]),
+    ),
+    px(
+      'oral',
       'armN',
       5,
       { ...gel, role: 'hook' },
-      ...frond(
+      ...ruffle(
+        I,
         [
-          [-14, -52],
-          [-36, -94],
-          [-40, -136],
-          [-64, -160],
-          [-82, -148],
+          [-14, -44],
+          [-24, -28],
+          [-18, -12],
         ],
-        15,
+        14,
       ),
-      ...frond(
+      ...ruffle(
+        I,
         [
-          [18, -52],
-          [36, -94],
-          [32, -134],
-          [52, -164],
-          [70, -158],
+          [16, -44],
+          [26, -28],
+          [20, -12],
         ],
-        15,
+        14,
       ),
-      pebble(-38, -122, 7.5),
-      pebble(34, -120, 7),
-      pebble(10, -150, 6),
+      pebble(-30, -20, 8),
+      pebble(32, -22, 7.5),
+      pebble(2, -14, 7),
     ),
   ],
   eyes: { style: 'bead', at: cairnEyes, size: 21 },
-  head: [14, -40],
-  mouth: [4, -64],
-  center: [0, -60],
+  head: tC(0, -70),
+  mouth: [0, -30],
+  center: tC(0, -60),
   motion: motion('sway', 'slam', 0.3, 0.02),
   anatomy: ['tentacles', 'noLegs', 'roots'],
-  k: 0.88,
-  hook: 'an upside-down jelly settled flat on the soil like a pad, its frilled oral arms raised as ghostly fronds with pebbles caught in them',
+  k: 0.9,
+  hook: 'a stone-crusted jelly bell standing on the soil, its tentacles spread over the ground like roots that curl into wisps',
 });
 
 export default {
-  provenance: provenance('content/families/ulubell/brief.ts', 'T23d', 3),
+  provenance: provenance('content/families/ulubell/brief.ts', 'art2-d', 4),
   arts: [ulubell, ulushroud, ulucairn],
 } satisfies FormArtModule;

@@ -1,16 +1,28 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { form, lf, lw, motion, type PieceOpts, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  type PieceOpts,
+  pa,
+  po,
+  provenance,
+  px,
+  scarBrow,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'shockbarb';
 /** Deep cobalt scales, iridescent violet fins, electric cyan-white zigzag rims, an inky navy gill beard. */
 const palette = { base: '#1F4AA8', second: '#8A5CD8', accent: '#C8F7FF', extra: '#141634' };
 const scales = { surface: 'glossy' } as const;
-const fin: PieceOpts = {
-  marking: { kind: 'dapples', fill: 'base', n: 6, size: 0.07, seed: 9, area: [0.05, 0.05, 0.95, 0.95] },
-};
-const smallFin: PieceOpts = {
-  marking: { kind: 'dapples', fill: 'base', n: 3, size: 0.12, seed: 4, area: [0.1, 0.1, 0.9, 0.9] },
-};
+const fin: PieceOpts = {};
+const smallFin: PieceOpts = {};
+const batch = 'art2-d';
 
 const r = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
@@ -87,26 +99,54 @@ function fan(
 }
 
 /**
- * The fighting head: an upturned, jutting lower jaw (the underbite), a gill-cover seam and the
- * mouth line, round a snout at (x, y), scaled by `s`.
+ * The fighting head round a snout at (x, y), scaled by `s`: a big upturned lower jaw in pale
+ * cyan-white thrust past the snout (the brawler's underbite), the mouth line, the gill-cover seam
+ * and a heavy scarred brow over the eye at `eye`.
  */
-const face = (x: number, y: number, s: number): Prim[] => [
+const face = (x: number, y: number, s: number, eye: XY): Prim[] => [
   sub(
     pa(
-      'base',
-      `M${r(x - 30 * s)} ${r(y + 14 * s)}C${r(x - 10 * s)} ${r(y + 22 * s)} ${r(x + 8 * s)} ${r(y + 12 * s)} ${r(x + 12 * s)} ${r(y - 6 * s)}C${r(x)} ${r(y - 2 * s)} ${r(x - 16 * s)} ${r(y + 2 * s)} ${r(x - 30 * s)} ${r(y + 14 * s)}Z`,
+      'accent',
+      `M${r(x - 34 * s)} ${r(y + 16 * s)}C${r(x - 12 * s)} ${r(y + 28 * s)} ${r(x + 10 * s)} ${r(y + 16 * s)} ${r(x + 16 * s)} ${r(y - 8 * s)}C${r(x + 2 * s)} ${r(y - 2 * s)} ${r(x - 16 * s)} ${r(y + 2 * s)} ${r(x - 34 * s)} ${r(y + 16 * s)}Z`,
     ),
-    0.55,
+    0.6,
   ),
-  lw(
-    `M${r(x + 10 * s)} ${r(y - 6 * s)}Q${r(x - 4 * s)} ${r(y - 2 * s)} ${r(x - 18 * s)} ${r(y + 4 * s)}`,
-    0.8,
-  ),
+  lw(`M${r(x + 14 * s)} ${r(y - 7 * s)}Q${r(x - 4 * s)} ${r(y - 1 * s)} ${r(x - 20 * s)} ${r(y + 5 * s)}`, 1),
   lw(
     `M${r(x - 38 * s)} ${r(y - 36 * s)}C${r(x - 50 * s)} ${r(y - 14 * s)} ${r(x - 50 * s)} ${r(y + 8 * s)} ${r(x - 38 * s)} ${r(y + 26 * s)}`,
     0.9,
   ),
+  ...scarBrow('base', eye, 15 * s),
 ];
+
+/** The pale face: cheek and throat lightened to cyan-white, so the face reads against the beard. */
+const paleFace = (x: number, y: number, s: number): Prim =>
+  mk(el('accent', r(x - 14 * s), r(y + 14 * s), r(30 * s), r(17 * s), -12));
+
+/**
+ * A pectoral fin cocked like a fist: a broad violet lobe from `root` to `tip`, braced by three
+ * thick dark spines that end in knuckle knobs at its rim.
+ */
+const fist = (root: XY, tip: XY, w: number): Prim[] => {
+  const dx = tip[0] - root[0];
+  const dy = tip[1] - root[1];
+  const l = Math.hypot(dx, dy) || 1;
+  const nx = -dy / l;
+  const ny = dx / l;
+  const out: Prim[] = [lf('second', root[0], root[1], tip[0], tip[1], w, 2)];
+  for (const t of [-0.28, 0, 0.28]) {
+    const ex = tip[0] - (dx / l) * w * 0.16 + nx * w * t;
+    const ey = tip[1] - (dy / l) * w * 0.16 + ny * w * t;
+    out.push(sub(ca('base', r(root[0] + dx * 0.3), r(root[1] + dy * 0.3), r(ex), r(ey), 6, 7), 0.45));
+  }
+  return out;
+};
+
+/** An arc-white lightning stripe (the electric lateral line): a zigzag band through `pts`. */
+const bolt = (pts: XY[], w: number): Prim => {
+  const { inner: _inner, ...band } = zig(pts, w);
+  return mk(band);
+};
 
 /*
  * Shockbarb: a short-finned fighter, level and compact, fins half raised, the gill beard just
@@ -136,25 +176,21 @@ const shockbarb = form({
       'body',
       'body',
       3,
-      {
-        ...scales,
-        marking: { kind: 'dapples', fill: 'accent', n: 7, size: 0.065, seed: 3, area: [0.1, 0.15, 0.8, 0.6] },
-      },
+      scales,
       pa(
         'base',
         'M-70 -62C-60 -96 -10 -110 40 -106C74 -102 96 -88 98 -72C98 -54 74 -40 40 -38C-10 -36 -56 -38 -70 -62Z',
       ),
+      paleFace(92, -76, 1),
     ),
-    px('head', 'head', 4, scales, ...face(92, -76, 1)),
+    px('head', 'head', 4, scales, ...face(92, -76, 1, [90, -92])),
     px(
       'pectoral',
       'wingN',
       5,
       {},
-      lf('second', 30, -72, 4, -52, 22, -4),
-      lw('M26 -68L10 -56', 0.55),
-      // A short, broad ventral fin swept back under the chest.
-      lf('second', 44, -44, 22, -22, 16, 3),
+      // The paired fin under the chest cocked forward like a fist.
+      ...fist([20, -46], [34, -16], 26),
     ),
     // The gill beard: a dark frilled membrane flaring from under the gill cover, past the throat.
     px(
@@ -172,10 +208,11 @@ const shockbarb = form({
   eyes: {
     style: 'keen',
     at: [
-      [76, -88],
-      [88, -90],
+      [76, -90],
+      [90, -92],
     ],
-    size: 22,
+    size: 24,
+    iris: 'second',
   },
   head: [74, -78],
   mouth: [102, -82],
@@ -185,7 +222,7 @@ const shockbarb = form({
   hook: 'a dark gill beard rimmed with a cyan-white zigzag, flared under the jutting jaw',
   k: 0.92,
   dx: 8,
-  batch: 'P13',
+  batch,
 });
 
 /*
@@ -218,16 +255,26 @@ const shockveil = form({
       'body',
       'body',
       3,
-      {
-        ...scales,
-        marking: { kind: 'dapples', fill: 'accent', n: 8, size: 0.065, seed: 5, area: [0.1, 0.15, 0.8, 0.6] },
-      },
+      scales,
       pa(
         'base',
         'M-62 -96C-52 -128 -6 -138 38 -130C70 -124 88 -110 90 -94C88 -76 66 -64 34 -64C-8 -62 -50 -70 -62 -96Z',
       ),
+      paleFace(88, -98, 1.1),
+      // Electric: an arc-white lightning stripe crackles along the lateral line.
+      bolt(
+        [
+          [-58, -100],
+          [-34, -114],
+          [-16, -96],
+          [6, -114],
+          [24, -96],
+          [44, -110],
+        ],
+        14,
+      ),
     ),
-    px('head', 'head', 4, scales, ...face(88, -98, 1.1)),
+    px('head', 'head', 4, scales, ...face(88, -98, 1.1, [88, -114])),
     // The gill beard, fully flared: a dark frilled ruff that frames the head from nape to throat.
     px(
       'beard',
@@ -245,20 +292,20 @@ const shockveil = form({
       'wingN',
       6,
       {},
-      lf('second', 18, -94, -14, -72, 26, -4),
-      lw('M12 -90L-6 -76', 0.55),
-      // Broad violet ventral fins swept back along the belly, not hanging.
-      lf('second', 40, -68, 6, -36, 20, 4),
+      // A violet ventral fin swept back along the belly, and the near one thrown forward like an
+      // uppercut fist.
       sub(lf('second', 30, -68, -8, -44, 16, 4), 0.45),
+      ...fist([22, -70], [40, -34], 32),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [72, -110],
-      [86, -112],
+      [72, -112],
+      [88, -114],
     ],
-    size: 24,
+    size: 26,
+    iris: 'second',
   },
   head: [70, -100],
   mouth: [100, -104],
@@ -269,10 +316,10 @@ const shockveil = form({
   k: 0.86,
   dx: 10,
   dy: -8,
-  batch: 'P13',
+  batch,
 });
 
 export default {
-  provenance: provenance('content/families/shockbarb/brief.ts', 'P13', 3),
+  provenance: provenance('content/families/shockbarb/brief.ts', batch, 4),
   arts: [shockbarb, shockveil],
 } satisfies FormArtModule;

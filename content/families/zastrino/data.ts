@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zastrino/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zastrino:
-    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump crested with frost-tipped locks, a low heavy head, a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze, and a tall second ice horn behind it.',
 };

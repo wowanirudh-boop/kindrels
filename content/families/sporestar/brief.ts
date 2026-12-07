@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sporestar'),
-  version: 3,
+  version: 4,
   concept:
     "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
   inspiration: [
@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['terra', 'grass'],
-      change: 'base: a small harvestman, body slung low between eight arched legs, two moss tufts',
+      change:
+        'base: a small, big-headed agama basking flat with its belly on the ground and its spiny tail curled up, a short moss fringe on its back, a pale soil band along the flank and pale digging claws',
       anatomy: ['legs'],
     },
     {
@@ -55,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'raised high on longer stilt legs mid-stride, the long feeler legs lifted forward; the moss on its back grows thick',
+        'rears up on straight forelegs in a push-up display, head tipped up and a deep blue throat fan flared; a tall moss crest with pale spore pods stands along neck and spine, the tail streams straight back, and the forefeet kick up dust',
       anatomy: ['legs'],
     },
   ],

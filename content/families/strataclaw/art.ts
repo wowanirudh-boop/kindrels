@@ -1,19 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  claws,
+  dustKick,
   el,
   form,
-  hemBand,
   lf,
   limb,
   lw,
   mk,
   motion,
   pa,
+  pc,
   po,
   provenance,
   px,
+  spadeClaws,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -26,15 +27,16 @@ const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 
-/** The back line from rump to shoulder hump to neck; the strata follow it. */
+/** The back line from rump over the shoulder hump to the neck; the rock crust follows it. */
 const BACK: XY[] = [
-  [-114, -62],
-  [-102, -112],
-  [-74, -150],
-  [-36, -176],
-  [6, -186],
-  [44, -176],
-  [70, -148],
+  [-118, -80],
+  [-100, -110],
+  [-70, -136],
+  [-34, -152],
+  [6, -154],
+  [40, -146],
+  [66, -128],
+  [80, -108],
 ];
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -49,18 +51,52 @@ function inset(pts: XY[], i: number, d: number): XY {
   return [r1(x - ((b[1] - a[1]) / len) * d), r1(y + ((b[0] - a[0]) / len) * d)];
 }
 
-/** A band of hide between two depths below the back line, from point i0 to i1. */
-function band(fill: S, d0: number, d1: number, i0 = 0, i1 = BACK.length - 1): Prim {
+/**
+ * A band of hide between two depths below the back line, from point i0 to i1. With `jag`, the
+ * lower edge breaks into teeth that bite `jag` units deeper between points, as rock giving way
+ * to fur.
+ */
+function band(fill: S, d0: number, d1: number, i0 = 0, i1 = BACK.length - 1, jag = 0): Prim {
   const top: number[] = [];
   const bot: number[] = [];
   for (let i = i0; i <= i1; i++) {
     top.push(...inset(BACK, i, d0));
+    if (jag && i > i0) {
+      const a = inset(BACK, i - 1, d1 + jag);
+      const b = inset(BACK, i, d1 + jag);
+      bot.unshift(r1((a[0] + b[0]) / 2), r1((a[1] + b[1]) / 2));
+    }
     const [x, y] = inset(BACK, i, d1);
     bot.unshift(x, y);
   }
   return po(fill, ...top, ...bot);
 }
 
+/** Stepped rock blocks standing along the spine: a low ridge of strata, (x, y, w, h) each. */
+const ridge = (blocks: [number, number, number, number][]): Prim[] =>
+  blocks.map(([x, y, w, h]) =>
+    sub(
+      po(
+        'second',
+        x - w / 2,
+        y + 6,
+        r1(x - w * 0.42),
+        y - h,
+        r1(x + w * 0.3),
+        r1(y - h - 4),
+        x + w / 2,
+        y + 6,
+      ),
+      0.5,
+    ),
+  );
+
+/**
+ * The mother of the mines: a colossal rust-red badger-mole planted low and wide, one huge forepaw
+ * thrust forward on bevelled steel spade claws, hind feet kicking ochre dust. Her own back hide
+ * hardens into a crust of ochre and slate strata with a stepped rock ridge and copper ore along
+ * the spine; the furred body, haunches and long star-tipped snout stay in full view below it.
+ */
 const strataclaw = form({
   id: 'strataclaw',
   family,
@@ -68,33 +104,35 @@ const strataclaw = form({
   cls: 'colossal',
   palette,
   surface: 'fur',
+  batch: 'art2-d',
   pieces: [
+    pc('dust', 'root', 0, ...dustKick('second', [-110, -3], 20, -1, 2)),
     px(
       'legsF',
       'legFF',
       1,
       fur,
       ...limb({
-        hip: [-86, -70],
-        knee: [-92, -40],
-        ankle: [-90, -16],
-        thigh: 20,
-        shin: 15,
+        hip: [-92, -66],
+        knee: [-100, -38],
+        ankle: [-98, -16],
+        thigh: 22,
+        shin: 16,
         fill: 'base',
         claws: 'accent',
       }),
       ...limb({
-        hip: [40, -110],
-        knee: [62, -64],
-        ankle: [74, -18],
-        thigh: 22,
+        hip: [40, -100],
+        knee: [58, -60],
+        ankle: [66, -16],
+        thigh: 24,
         shin: 18,
         fill: 'base',
         footLen: 40,
-        toes: 0,
+        claws: 'accent',
       }),
     ),
-    px('tail', 'tail1', 2, fur, sub(tuft('base', [-108, -62], [-130, -80], 3, 20), 0.5)),
+    px('tail', 'tail1', 2, fur, sub(tuft('base', [-116, -58], [-138, -72], 3, 22), 0.5)),
     px(
       'body',
       'body',
@@ -102,64 +140,37 @@ const strataclaw = form({
       fur,
       pa(
         'base',
-        'M-120 -14C-128 -40 -120 -60 -114 -62C-112 -116 -80 -156 -36 -178C6 -196 50 -186 72 -148C90 -122 92 -80 88 -30Q0 -6 -120 -14Z',
+        'M-124 -16C-132 -50 -120 -88 -98 -112C-72 -140 -30 -158 6 -156C40 -154 66 -138 80 -112C92 -88 96 -60 92 -30Q0 -8 -124 -16Z',
       ),
-      // Terra cue: the belly is caked in ochre soil, a jagged crust in place of a soft belly line.
-      hemBand('second', -130, 96, -46, 40, { n: 8, h: 14, jag: true }),
-      lw('M-90 -46Q-82 -40 -74 -46', 0.7),
+      lw('M-60 -96Q-50 -86 -40 -96', 0.7),
+      lw('M10 -100Q20 -90 30 -100', 0.7),
     ),
     px(
       'strata',
       'body',
       4,
       { surface: 'stone', role: 'hook' },
-      // Hide breaking into rock: bands follow the back, the top one rising into a cliff over the shoulders.
-      band('second', -3, 58, 0, 6),
-      po('second', -36, -178, -24, -198, -6, -200, 2, -222, 22, -220, 30, -200, 48, -192, 50, -176, 6, -184),
-      sub(band('accent', 18, 32, 0, 6), 0.45),
-      sub(band('base', 44, 58, 0, 5), 0.45),
-      sub(
-        po(
-          'accent',
-          -28,
-          -184,
-          -20,
-          -196,
-          -2,
-          -198,
-          6,
-          -216,
-          20,
-          -214,
-          26,
-          -198,
-          44,
-          -190,
-          30,
-          -186,
-          6,
-          -192,
-          -12,
-          -186,
-        ),
-        0.45,
-      ),
-      sub(
-        po('extra', -60, -158, -46, -156, -54, -138, -36, -122, -46, -102, -60, -104, -52, -120, -68, -136),
-        0.4,
-      ),
-      sub(po('extra', 20, -180, 30, -178, 24, -160, 38, -146, 32, -132, 22, -134, 26, -146, 12, -160), 0.4),
-      lw('M-98 -72L-74 -112L-36 -140', 0.6),
+      // The back hide hardening into rock: an ochre crust with a slate seam and a stepped ridge.
+      band('second', -4, 26, 0, BACK.length - 1, 18),
+      ...ridge([
+        [-74, -136, 34, 16],
+        [-36, -152, 38, 24],
+        [4, -154, 36, 18],
+        [40, -146, 30, 12],
+      ]),
+      sub(band('accent', 6, 20, 1, 6), 0.45),
+      sub(po('extra', -16, -150, -6, -150, -10, -132, 2, -120, -8, -118, -18, -132), 0.4),
+      sub(po('extra', 44, -140, 54, -136, 46, -122, 56, -112, 46, -112, 36, -124), 0.4),
     ),
     px(
       'ore',
       'body',
       5,
       { surface: 'metal', role: 'feature' },
-      po('extra', 6, -220, -6, -246, 4, -254, 18, -222),
-      po('extra', 16, -222, 24, -252, 36, -246, 28, -218),
-      po('extra', -2, -214, -20, -232, -10, -238, 8, -216),
-      lw('M10 -248L12 -224', 0.6),
+      // A cluster of copper ore crystals breaking out of the ridge: one tall, two short.
+      po('extra', -30, -166, -42, -186, -32, -192, -20, -168),
+      po('extra', -10, -170, -12, -210, 2, -214, 6, -170),
+      po('extra', 14, -168, 26, -190, 34, -184, 24, -164),
     ),
     px(
       'legs',
@@ -167,76 +178,65 @@ const strataclaw = form({
       6,
       fur,
       ...limb({
-        hip: [-64, -76],
-        knee: [-74, -40],
-        ankle: [-66, -16],
-        thigh: 24,
-        shin: 17,
+        hip: [-70, -70],
+        knee: [-82, -38],
+        ankle: [-72, -16],
+        thigh: 26,
+        shin: 18,
         fill: 'base',
         toes: 3,
         claws: 'accent',
       }),
       ...limb({
-        hip: [56, -124],
-        knee: [84, -74],
-        ankle: [100, -22],
-        thigh: 32,
-        shin: 25,
+        hip: [58, -104],
+        knee: [92, -66],
+        ankle: [108, -28],
+        thigh: 30,
+        shin: 22,
         fill: 'base',
-        footLen: 52,
-        toes: 3,
+        foot: 'none',
       }),
+      sub(el('base', 116, -24, 22, 16, 10), 0.5),
     ),
     px(
       'claws',
       'legFN',
       9,
       { surface: 'metal', role: 'feature' },
-      ...claws(
-        'accent',
-        [
-          [112, -48],
-          [120, -35],
-          [122, -22],
-        ],
-        48,
-        6,
-        0.3,
-      ),
-      lw('M118 -48Q140 -46 156 -36M126 -35Q148 -32 164 -22', 0.6),
+      ...spadeClaws('accent', [128, -40], 54, { n: 3, angle: 26, spread: 26 }),
     ),
     px(
       'head',
       'head',
       8,
       fur,
-      el('base', 94, -100, 30, 26, -14),
-      ca('base', 108, -94, 146, -72, 15, 8),
-      mk(lf('second', 146, -74, 74, -120, 15, -3)),
-      sub(el('extra', 148, -68, 9, 8), 0.4),
-      sub(el('base', 76, -120, 9, 8), 0.5),
-      lw('M144 -62Q130 -60 114 -70', 0.7),
+      el('base', 100, -98, 32, 28, -10),
+      ca('base', 112, -94, 156, -70, 16, 10),
+      mk(lf('second', 154, -72, 84, -118, 15, -3)),
+      sub(el('extra', 160, -68, 10, 9), 0.4),
+      sub(el('base', 82, -120, 10, 9), 0.5),
+      lw('M154 -60Q138 -58 120 -70', 0.7),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [102, -104],
-      [114, -98],
+      [104, -106],
+      [117, -101],
     ],
-    size: 23,
+    size: 25,
   },
-  head: [96, -100],
-  mouth: [136, -64],
-  center: [-14, -90],
+  head: [100, -98],
+  mouth: [146, -64],
+  center: [-14, -86],
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
-  hook: 'its own back hide breaking into a cliff of banded ochre and slate strata with copper ore seams, highest over the shoulder hump',
-  k: 0.79,
-  dx: -14,
+  hook: 'a colossal rust-red badger-mole whose back hide hardens into an ochre and slate rock crust with a stepped ridge and copper ore, one forepaw thrust out on steel spade claws',
+  k: 0.72,
+  dx: -10,
 });
 
 export default {
-  provenance: provenance('content/families/strataclaw/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/strataclaw/brief.ts', 'art2-d', 1),
   arts: [strataclaw],
 } satisfies FormArtModule;

@@ -4,7 +4,6 @@ import {
   ci,
   el,
   form,
-  jointLeg,
   lf,
   lw,
   motion,
@@ -13,6 +12,7 @@ import {
   provenance,
   px,
   sub,
+  transformPath,
   wraps,
 } from '../../art/plans/kit';
 
@@ -43,14 +43,15 @@ const path = (f: (x: number, y: number) => XY, d: string) => {
   });
 };
 
-/** A thick claw arm: a merus and a carpus, bound in boxer's wraps. */
+/** A thick claw arm: a merus and a carpus, the wrist bound in boxer's wraps. */
 function arm(sh: XY, el1: XY, wr: XY, r: number, merus = true): Prim[] {
   return [
     ca('base', ...sh, ...el1, r, r * 0.95),
     sub(ca('base', ...el1, ...wr, r * 0.95, r * 0.85), 0.5),
+    sub(ci('base', ...el1, r * 1.05), 0.45),
     // Fighting cue: cream tape bound round the merus and the wrist, as a boxer's wraps.
     ...(merus ? wraps('second', sh, el1, r, { n: 1, from: 0.55, to: 0.55, band: 14 }) : []),
-    ...wraps('second', el1, wr, r * 0.9, { n: 1, from: 0.55, to: 0.55, band: 14 }),
+    ...wraps('second', el1, wr, r * 0.9, { n: 2, from: 0.35, to: 0.8, band: 13 }),
   ];
 }
 
@@ -61,8 +62,8 @@ function tong(o: XY, s: number, deg: number): Prim[] {
     pa('base', path(f, 'M-8 -20Q14 -30 36 -16L36 16Q14 30 -8 20Z')),
     sub(pa('base', path(f, 'M28 -18Q66 -32 102 -12L96 2Q62 -10 30 -1Z')), 0.5),
     sub(pa('base', path(f, 'M28 18Q66 32 102 12L96 -2Q62 10 30 1Z')), 0.5),
-    sub(lf('accent', ...f(78, -14), ...f(104, -5), 14), 0.4),
-    sub(lf('accent', ...f(78, 14), ...f(104, 5), 14), 0.4),
+    sub(lf('accent', ...f(76, -14), ...f(104, -5), 17), 0.4),
+    sub(lf('accent', ...f(76, 14), ...f(104, 5), 17), 0.4),
     sub(ci('second', ...f(30, 0), 8), 0.4),
     lw(path(f, 'M2 -8Q14 -12 22 -6'), 0.6),
   ];
@@ -130,28 +131,75 @@ function body(w: number, h: number, spikes: boolean): Prim[] {
   return out;
 }
 
-/** A walking leg: femur up to a high knee, tibia down and out, a pointed dark dactyl. */
-const leg = (hip: XY, knee: XY, ankle: XY, tip: XY, r: number) => [
-  ...jointLeg('base', [hip, knee, ankle], r, { knees: true }),
-  sub(lf('extra', ...ankle, ...tip, Math.max(12, r * 1.3), 0), 0.45),
+/** Moves a prim `dy` units down (negative: up). */
+function shift(q: Prim, dy: number): Prim {
+  if (typeof q.d === 'string') return { ...q, d: transformPath(q.d, 1, 0, dy) };
+  const d = [...q.d];
+  if (q.k === 'poly') for (let i = 1; i < d.length; i += 2) d[i] = (d[i] as number) + dy;
+  else if (q.k === 'capsule' || q.k === 'leaf') {
+    d[1] = (d[1] as number) + dy;
+    d[3] = (d[3] as number) + dy;
+  } else d[1] = (d[1] as number) + dy;
+  return { ...q, d };
+}
+
+/**
+ * A walking leg (front view): a femur out to a knee, a tibia down to a pointed dark tip. Two
+ * clean segments, no knee knobs, so the leg row stays readable at icon size.
+ */
+const leg = (hip: XY, knee: XY, tip: XY, r: number): Prim[] => [
+  ca('base', ...hip, ...knee, r, r * 0.9),
+  sub(
+    ca('base', ...knee, r1((knee[0] + tip[0] * 2) / 3), r1((knee[1] + tip[1] * 2) / 3), r * 0.9, r * 0.75),
+    0.45,
+  ),
+  sub(lf('extra', r1((knee[0] + tip[0] * 2) / 3), r1((knee[1] + tip[1] * 2) / 3), ...tip, r * 1.5, 0), 0.45),
 ];
 
-/** Three walking legs fanned on one side (dir 1 right, -1 left), spread by `s`. */
-const side = (dir: 1 | -1, s: number, r: number) => {
-  const X = (x: number) => dir * x * s;
-  return [
-    ...leg([X(44), -92], [X(88), -126], [X(112), -66], [X(122), -2], r),
-    ...leg([X(46), -80], [X(80), -104], [X(96), -52], [X(98), -2], r * 0.94),
-    ...leg([X(40), -68], [X(66), -82], [X(74), -40], [X(70), -2], r * 0.88),
-  ];
-};
+/** Three walking legs fanned on one side (dir 1 right, -1 left): hips, knees and tips as [x, y]. */
+const side = (dir: 1 | -1, legs: [XY, XY, XY][], r: number) =>
+  legs.flatMap(([h, k, t], i) =>
+    leg([dir * h[0], h[1]], [dir * k[0], k[1]], [dir * t[0], t[1]], r * (1 - 0.06 * i)),
+  );
 
 /** Eye stalks. */
 const stalks = (x: number, y0: number, y1: number) => [
-  ca('base', -x, y0, -x - 4, y1, 7, 6),
-  ca('base', x, y0, x + 4, y1, 7, 6),
+  ca('base', -x, y0, -x - 4, y1, 8.5, 8),
+  ca('base', x, y0, x + 4, y1, 8.5, 8),
 ];
 
+/** Stage 1 legs: short and bent, knees high, tips splayed wide (a crouch). */
+const LEGS1: [XY, XY, XY][] = [
+  [
+    [44, -42],
+    [82, -58],
+    [100, -2],
+  ],
+  [
+    [46, -32],
+    [70, -36],
+    [76, -2],
+  ],
+];
+
+/** Stage 2 legs: long, straddled wide and high, with a clear gap between the pair. */
+const LEGS2: [XY, XY, XY][] = [
+  [
+    [60, -100],
+    [122, -136],
+    [142, -2],
+  ],
+  [
+    [62, -84],
+    [96, -90],
+    [88, -2],
+  ],
+];
+
+/**
+ * Stage 1: a small round juvenile crouched low on short bent legs, both claws raised close in a
+ * boxer's guard before its face: the hammer fist up in front, the small tong tucked beside it.
+ */
 const tongpinch = form({
   id: 'tongpinch',
   family,
@@ -159,11 +207,74 @@ const tongpinch = form({
   cls: 's',
   palette,
   surface: 'chitin',
-  batch: 'P14',
+  batch: 'art2-d',
   pieces: [
-    px('legsF', 'legBF', 1, {}, ...side(-1, 0.9, 8.5)),
-    px('legs', 'legBN', 1, {}, ...side(1, 0.9, 8.5)),
-    px('head', 'head', 2, {}, ...stalks(12, -112, -140)),
+    px('legsF', 'legBF', 1, {}, ...side(-1, LEGS1, 8.5)),
+    px('legs', 'legBN', 1, {}, ...side(1, LEGS1, 8.5)),
+    px('head', 'head', 2, {}, ...stalks(13, -66, -96)),
+    px(
+      'body',
+      'body',
+      3,
+      {
+        belly: { fill: 'second', depth: 0.3 },
+        marking: {
+          kind: 'dapples',
+          fill: 'second',
+          n: 5,
+          size: 0.08,
+          seed: 3,
+          area: [0.15, 0.05, 0.85, 0.5],
+        },
+      },
+      ...body(62, 42, false).map((q) => shift(q, 26)),
+    ),
+    px(
+      'tong',
+      'armF',
+      4,
+      { role: 'hook' },
+      ...arm([-42, -56], [-84, -66], [-78, -100], 12, false),
+      ...tong([-76, -104], 0.62, -82),
+    ),
+    px(
+      'hammer',
+      'armN',
+      5,
+      { role: 'feature' },
+      ...arm([42, -54], [88, -64], [80, -100], 14),
+      ...hammer([76, -104], 0.8, -100),
+    ),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [-17, -106],
+      [17, -106],
+    ],
+    size: 22,
+  },
+  head: [0, -96],
+  mouth: [0, -36],
+  center: [0, -56],
+  motion: motion('breathe', 'strike', 0.5, 0.03),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: "a small round crab crouched low in a boxer's guard: a red-faced hammer fist and a red-tipped tong pincer raised before its face",
+  k: 1.02,
+});
+
+const tongcrusher = form({
+  id: 'tongcrusher',
+  family,
+  plan: 'crustacean',
+  cls: 'l',
+  palette,
+  surface: 'chitin',
+  batch: 'art2-d',
+  pieces: [
+    px('legsF', 'legBF', 1, {}, ...side(-1, LEGS2, 12.5)),
+    px('legs', 'legBN', 1, {}, ...side(1, LEGS2, 12.5)),
+    px('head', 'head', 2, {}, ...stalks(15, -150, -176)),
     px(
       'body',
       'body',
@@ -174,112 +285,52 @@ const tongpinch = form({
           kind: 'dapples',
           fill: 'second',
           n: 6,
-          size: 0.07,
-          seed: 3,
-          area: [0.15, 0.05, 0.85, 0.5],
-        },
-      },
-      ...body(58, 44, false),
-    ),
-    px(
-      'tong',
-      'armF',
-      4,
-      { role: 'hook' },
-      ...arm([-36, -84], [-62, -104], [-60, -128], 11, false),
-      ...tong([-58, -132], 0.62, -62),
-    ),
-    px(
-      'hammer',
-      'armN',
-      5,
-      { role: 'feature' },
-      ...arm([36, -82], [70, -100], [72, -128], 14),
-      ...hammer([70, -134], 0.92, -104),
-    ),
-  ],
-  eyes: {
-    style: 'bead',
-    at: [
-      [-17, -144],
-      [17, -144],
-    ],
-    size: 21,
-  },
-  head: [0, -128],
-  mouth: [0, -62],
-  center: [0, -84],
-  motion: motion('breathe', 'strike', 0.5, 0.03),
-  anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a small round crab with a red-tipped tong pincer and a much bigger blunt hammer claw',
-  k: 0.9,
-});
-
-const tongcrusher = form({
-  id: 'tongcrusher',
-  family,
-  plan: 'crustacean',
-  cls: 'l',
-  palette,
-  surface: 'chitin',
-  batch: 'P14',
-  pieces: [
-    px('legsF', 'legBF', 1, {}, ...side(-1, 1, 10)),
-    px('legs', 'legBN', 1, {}, ...side(1, 1, 10)),
-    px('head', 'head', 2, {}, ...stalks(14, -120, -150)),
-    px(
-      'body',
-      'body',
-      3,
-      {
-        belly: { fill: 'second', depth: 0.3 },
-        marking: {
-          kind: 'dapples',
-          fill: 'second',
-          n: 8,
-          size: 0.06,
+          size: 0.08,
           seed: 5,
-          area: [0.12, 0.05, 0.88, 0.5],
+          area: [0.12, 0.05, 0.88, 0.45],
         },
       },
-      ...body(80, 52, true),
+      ...body(84, 56, true).map((q) => shift(q, -30)),
+      // A raised anvil ridge across the shell: a dark flat-topped boss, the grown shell's mark.
+      sub(pa('extra', 'M-44 -150Q-40 -170 -22 -172L22 -172Q40 -170 44 -150Q0 -140 -44 -150Z'), 0.45),
+      lw('M-30 -160L30 -160', 0.6),
     ),
     px(
       'tong',
       'armF',
       4,
       { role: 'hook' },
-      ...arm([-50, -84], [-92, -94], [-102, -120], 14, false),
-      ...tong([-102, -124], 0.85, -122),
+      ...arm([-60, -118], [-104, -128], [-124, -100], 15, false),
+      ...tong([-128, -98], 0.85, 172),
     ),
     px(
       'hammer',
       'armN',
       5,
       { role: 'feature' },
-      ...arm([46, -90], [86, -146], [62, -196], 17),
-      ...hammer([54, -200], 1.1, -172),
+      ...arm([56, -124], [98, -172], [70, -214], 17),
+      ...hammer([62, -218], 1.05, -166),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [-19, -154],
-      [19, -154],
+      [-19, -184],
+      [19, -184],
     ],
-    size: 23,
+    size: 30,
   },
-  head: [0, -138],
-  mouth: [0, -62],
-  center: [0, -90],
+  head: [0, -168],
+  mouth: [0, -92],
+  center: [0, -120],
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a wide spiked shell, a huge hammer claw raised over its head and a long tong pincer cocked to the side',
-  k: 0.84,
-  dx: 12,
+  hook: 'risen tall on long straddled legs: a wide spiked shell with an anvil ridge, a huge hammer claw swung over its head and a long tong cocked out to the side',
+  k: 0.64,
+  dx: 14,
 });
 
 export default {
-  provenance: provenance('content/families/tongpinch/brief.ts', 'P14', 1),
+  provenance: provenance('content/families/tongpinch/brief.ts', 'art2-d', 1),
   arts: [tongpinch, tongcrusher],
 } satisfies FormArtModule;

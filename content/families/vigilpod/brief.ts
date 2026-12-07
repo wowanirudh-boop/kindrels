@@ -4,9 +4,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('vigilpod'),
-  version: 2,
+  version: 3,
   concept:
-    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows it levers its front up on its tail spike to face the sky, the dots join into a glowing constellation and the spike tip glows like a comet.',
+    'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows it rises tall on its walking legs with its shell level, the dots join into a glowing constellation, a violet glow lights the crown and the planted spike tip glows like a comet.',
   inspiration: [
     'horseshoe crabs (the domed horseshoe shell, hinged abdomen with side spines, long tail spine, compound eyes)',
     'star charts and constellation lines',
@@ -31,12 +31,12 @@ export const brief: FamilyBrief = {
   },
   hook: 'a smooth domed horseshoe shell dotted like a star map, with a spined hinged tail plate and a long tail spike lying low behind',
   anchors: [
-    'deep indigo-blue domed shell with a star-white rim',
+    'deep indigo-blue domed crown inside a broad star-white brim (the outline reads by value)',
     'star-white star-map dots',
-    'violet compound eyes',
+    'two large violet eyes at the front of the dome',
     'the hinged spined abdomen and the long tail spine lying low behind',
   ],
-  eyes: 'compound eyes with violet irises, set high on the front of the dome',
+  eyes: 'round, with violet irises, set side by side at the front of the dome (the median eyes of a horseshoe crab)',
   stages: [
     {
       formId: formId('vigilpod'),
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'astra'],
       change:
-        'base: a low horseshoe dome seen from above with a few star dots and two compound eyes, jointed legs with small pincers peeking under the rim, a hinged spined tail plate and a long tail spike lying low on the sand',
+        'base: crouched low on the sand, a horseshoe dome seen front three-quarter from above with a star-white brim, a few star dots and two big eyes, jointed legs with small pincers peeking under the brim, a hinged spined tail plate and the tail spike swung low on the sand',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {
@@ -58,7 +58,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'astra'],
       change:
-        'levers its front up off the sand on its planted tail spike to face the night sky, showing its walking legs; the star dots on its dome join into a constellation with a violet star and a gold bright star, and the spike tip glows pale gold like a comet',
+        'rises tall and level on its walking legs (four near, two far), a bigger shell with a violet glow along its crown; the star dots join into a constellation of four-pointed stars with a gold bright star and a violet star, the tail plate grows longer spines and the planted spike tip glows pale gold like a comet',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
       branchNote: 'Suggested condition: level up at night under a clear sky.',
     },

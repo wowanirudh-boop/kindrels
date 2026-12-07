@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/shockbarb/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -514,5 +514,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shockbarb:
     'A fighting fish of the Iron Capital foundry channels: a deep cobalt betta with iridescent violet fins that flares an inky gill beard rimmed with electric cyan-white zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
   shockveil:
-    'Full display: the tail opens into a half-moon fan that blooms from cobalt to violet, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and broad ventral fins sweep back along the belly. Foundry hands keep a Shockbarb in a jar on the windowsill: when it flares and crackles blue-white, a stranger is coming up the stairs.',
+    'Full display: the tail opens into a half-moon fan that blooms from cobalt to violet, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane, the fist fin is thrown forward like an uppercut and an arc-white lightning stripe crackles along the flank (the new electric feature). Foundry hands keep a Shockbarb in a jar on the windowsill: when it flares and crackles blue-white, a stranger is coming up the stairs.',
 };
