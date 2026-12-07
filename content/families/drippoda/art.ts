@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'drippoda';
-/** Glacier-teal plates, ink-blue underside and legs, frost-white rims and icicles, acid-green venom. */
-const palette = { base: '#2F8C86', second: '#1C2B36', accent: '#D4F1F8', extra: '#B9E04A' };
+/** Deep jade plates, ink underside and legs, frost-white rims and icicles, acid-yellow venom. */
+const palette = { base: '#1F7F5C', second: '#1A2A30', accent: '#D4F1F8', extra: '#DDE63C' };
 type Seg = [number, number, number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -34,7 +34,7 @@ function frame(s: Seg[], i: number) {
 
 /**
  * The underside tube and the tergite plates, each with a frost-white rim showing behind it;
- * with `bands`, every second plate carries a broad acid-green warning band.
+ * with `bands`, every second plate carries a broad acid-yellow warning band.
  */
 function plates(s: Seg[], bands = false): Prim[] {
   const out: Prim[] = [pa('second', tube(s.map(([x, y, rx]) => [x, y + 5, rx * 0.55])))];
@@ -212,7 +212,7 @@ const drippoda = form({
   center: [-20, -40],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a short row of stubby icicle spines on frost-rimmed glacier-teal plates',
+  hook: 'a short row of stubby icicle spines on frost-rimmed deep jade plates',
   batch: 'p03',
   dx: 4,
   dy: -2,
@@ -260,7 +260,7 @@ const driprime = form({
   center: [-30, -46],
   motion: motion('slither', 'strike', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'long icicle spines on frost-rimmed glacier-teal plates, the head raised',
+  hook: 'long icicle spines on frost-rimmed deep jade plates, the head raised',
   batch: 'p03',
   k: 0.9,
   dx: 12,
@@ -269,7 +269,7 @@ const driprime = form({
 /**
  * Stage 3: a long, low lash of seven plates hugging the ground in a shallow wave, the tail plates
  * lifted with long cerci, the head raised to strike; the longest spines, icicle antennae
- * reaching forward, and acid-green warning bands on alternate plates.
+ * reaching forward, and acid-yellow warning bands on alternate plates.
  */
 const drimelash = form({
   id: 'drimelash',
@@ -318,7 +318,7 @@ const drimelash = form({
   center: [-30, -52],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a long, low lash of frost-rimmed plates with the longest icicle spines, the head lifted on icicle whips, acid-green bands',
+  hook: 'a long, low lash of frost-rimmed plates with the longest icicle spines, the head lifted on icicle whips, acid-yellow bands',
   batch: 'p03',
   k: 0.73,
   dx: 4,

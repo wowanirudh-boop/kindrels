@@ -93,7 +93,10 @@ function shield(c: XY, R: number, gx: number, rim: number): Prim[] {
     pa('base', d),
     sub(el('second', x + R * 0.55, y - R * 0.15, R * 0.5, R * 0.4, -28), 0.5),
     lw(`M${P([x - R * 0.95, rim - 10])}Q${P([x + R * 0.1, rim - 2])} ${P([x + R * 0.95, rim - 12])}`, 0.8),
-    lw(`M${P([x + R * 0.3, y - R * 0.86])}Q${P([x + R * 0.05, y - R * 0.3])} ${P([x + R * 0.3, y + R * 0.2])}`, 0.6),
+    lw(
+      `M${P([x + R * 0.3, y - R * 0.86])}Q${P([x + R * 0.05, y - R * 0.3])} ${P([x + R * 0.3, y + R * 0.2])}`,
+      0.6,
+    ),
     lw(`M${P([x + R * 0.62, rim - 14])}Q${P([x + R * 0.82, rim - 8])} ${P([x + R * 1.02, rim - 14])}`, 1.2),
   ];
 }
@@ -145,7 +148,8 @@ function chela(sh: XY, wr: XY, a: number, len: number, gape: number): Prim[] {
 }
 
 /** Short jointed walking legs from under the plates, hooked dark tips. */
-const legs = (list: XY[][], rad: number) => list.flatMap((p) => jointLeg('second', p, rad, { hook: 'extra' }));
+const legs = (list: XY[][], rad: number) =>
+  list.flatMap((p) => jointLeg('second', p, rad, { hook: 'extra' }));
 
 /* Stage 1: a small round-backed trilobite, a high head shield with a bulging umber brow, big eyes up on stalks, short genal spines, small claws held low. */
 const T1: Tri = { x0: -90, x1: 14, top: -112, rim: -38, n: 5, spine: 4, tail: 14 };
@@ -204,7 +208,13 @@ const fossipinch = form({
         7,
       ),
     ),
-    px('head', 'head', 5, { surface: 'stone', role: 'feature', belly: { fill: 'second', depth: 0.14 } }, ...shield([46, -86], 46, -54, -38)),
+    px(
+      'head',
+      'head',
+      5,
+      { surface: 'stone', role: 'feature', belly: { fill: 'second', depth: 0.14 } },
+      ...shield([46, -86], 46, -54, -38),
+    ),
     pc('eyes', 'head', 6, ...stalk([34, -116], [26, -142], 6.5), ...stalk([62, -112], [64, -138], 7)),
     px('claw', 'armN', 7, { role: 'hook' }, ...chela([72, -42], [88, -44], -30, 26, 30)),
   ],

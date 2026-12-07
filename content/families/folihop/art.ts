@@ -244,26 +244,8 @@ function adult(o: Adult) {
         'legsF',
         'legBF',
         1,
-        ...walk(
-          'second',
-          [
-            [-16, -94],
-            [-48, -64],
-            ft(-62, -6),
-          ],
-          7,
-          false,
-        ),
-        ...walk(
-          'second',
-          [
-            [2, -96],
-            [26, -60],
-            ft(34, -6),
-          ],
-          7,
-          false,
-        ),
+        ...walk('second', [[-16, -94], [-48, -64], ft(-62, -6)], 7, false),
+        ...walk('second', [[2, -96], [26, -60], ft(34, -6)], 7, false),
       ),
       px('wingF', 'wingF', 2, { surface: g ? 'gel' : 'glossy', role: 'hook' }, ...wF),
       pc('armF', 'armF', 2, ...scythe([20, -160], [70, -186], [58, -146], [72, -140], 0.9)),
@@ -296,26 +278,8 @@ function adult(o: Adult) {
         'legs',
         'legFN',
         6,
-        ...walk(
-          'base',
-          [
-            [-10, -92],
-            [-36, -56],
-            ft(-46, -6),
-          ],
-          7,
-          false,
-        ),
-        ...walk(
-          'base',
-          [
-            [10, -96],
-            [40, -62],
-            ft(58, -6),
-          ],
-          7,
-          false,
-        ),
+        ...walk('base', [[-10, -92], [-36, -56], ft(-46, -6)], 7, false),
+        ...walk('base', [[10, -96], [40, -62], ft(58, -6)], 7, false),
         // Leaf armour: a leaf flange grown along each near thigh, as on a flower mantis.
         sub(lf(g ? 'second' : 'base', -12, -90, -40, -54, 13, -5), 0.5),
         sub(lf(g ? 'second' : 'base', 12, -92, 44, -58, 13, 5), 0.5),

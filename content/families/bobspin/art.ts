@@ -82,7 +82,10 @@ function oar(v: V, root: XY, tip: XY, w: number): Prim[] {
   const f: XY = [r1(b[0] + (b[0] - m[0]) * 0.32), r1(b[1] + (b[1] - m[1]) * 0.32)];
   return [
     sub(ca('second', ...a, ...m, 7, 6), 0.45),
-    sub(tuft('second', [r1(b[0] - (b[0] - m[0]) * 0.2), r1(b[1] - (b[1] - m[1]) * 0.2)], f, 4, r1(w * 1.3)), 0.4),
+    sub(
+      tuft('second', [r1(b[0] - (b[0] - m[0]) * 0.2), r1(b[1] - (b[1] - m[1]) * 0.2)], f, 4, r1(w * 1.3)),
+      0.4,
+    ),
     sub(lf('second', ...m, ...b, w, 0), 0.5),
     lw(`M${r1((m[0] + b[0]) / 2)} ${r1((m[1] + b[1]) / 2)}L${b[0]} ${b[1]}`, 0.6),
   ];

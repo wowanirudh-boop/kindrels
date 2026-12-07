@@ -171,7 +171,6 @@ const cuspecter = form({
       // The dark opening of the hood around the face.
       mk(el('second', 40, -204, 54, 44, -6)),
       lw('M-4 -258Q-30 -224 -50 -150', 0.7),
-      lw('M-4 -236Q-16 -190 -28 -134', 0.6),
     ),
     px(
       'head',

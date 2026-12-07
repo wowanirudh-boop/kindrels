@@ -50,18 +50,20 @@ function leg(pts: [XY, XY, XY, XY], near: boolean, fringe = false): Prim[] {
  * The spider's body: an oval abdomen behind on a narrow waist, and a distinct round head-thorax in
  * front carrying the big eyes, with the cream stripe running along the side of both.
  */
-function body(o: {
-  head: XY;
-  hr: number;
-  abd: [number, number, number, number, number];
-  spots?: XY[];
-}): { abdomen: Prim[]; head: Prim[]; stripe: Prim[] } {
+function body(o: { head: XY; hr: number; abd: [number, number, number, number, number]; spots?: XY[] }): {
+  abdomen: Prim[];
+  head: Prim[];
+  stripe: Prim[];
+} {
   const [hx, hy] = o.head;
   const [ax, ay, arx, ary, rot] = o.abd;
   return {
     abdomen: [
       el('base', ax, ay, arx, ary, rot),
-      lw(`M${r1(ax + arx * 0.4)} ${r1(ay - ary * 0.7)}Q${r1(ax)} ${r1(ay - ary * 0.55)} ${r1(ax - arx * 0.5)} ${r1(ay - ary * 0.65)}`, 0.55),
+      lw(
+        `M${r1(ax + arx * 0.4)} ${r1(ay - ary * 0.7)}Q${r1(ax)} ${r1(ay - ary * 0.55)} ${r1(ax - arx * 0.5)} ${r1(ay - ary * 0.65)}`,
+        0.55,
+      ),
       ...(o.spots ?? []).map(([x, y]) => sub(ci('second', x, y, 5.5), 0.4)),
     ],
     head: [
@@ -72,8 +74,30 @@ function body(o: {
       ...fangs('extra', 'second', r1(hx + o.hr * 0.55), r1(hy + o.hr * 0.72), 0.8, 14),
     ],
     stripe: [
-      sub(lf('second', r1(ax - arx * 0.85), r1(ay + ary * 0.05), r1(ax + arx * 0.8), r1(ay + ary * 0.12), 13, 4), 0.45),
-      sub(lf('second', r1(hx - o.hr * 0.86), r1(hy + o.hr * 0.5), r1(hx + o.hr * 0.3), r1(hy + o.hr * 0.66), 10, 3), 0.45),
+      sub(
+        lf(
+          'second',
+          r1(ax - arx * 0.85),
+          r1(ay + ary * 0.05),
+          r1(ax + arx * 0.8),
+          r1(ay + ary * 0.12),
+          13,
+          4,
+        ),
+        0.45,
+      ),
+      sub(
+        lf(
+          'second',
+          r1(hx - o.hr * 0.86),
+          r1(hy + o.hr * 0.5),
+          r1(hx + o.hr * 0.3),
+          r1(hy + o.hr * 0.66),
+          10,
+          3,
+        ),
+        0.45,
+      ),
     ],
   };
 }
@@ -93,10 +117,42 @@ const brookskip = form({
       'legsF',
       'legBF',
       1,
-      ...leg([[34, -80], [62, -136], [84, -100], [92, -46]], false),
-      ...leg([[16, -80], [30, -144], [44, -104], [48, -48]], false),
-      ...leg([[-12, -82], [-30, -142], [-46, -104], [-50, -48]], false),
-      ...leg([[-26, -84], [-58, -134], [-82, -100], [-90, -46]], false),
+      ...leg(
+        [
+          [34, -80],
+          [62, -136],
+          [84, -100],
+          [92, -46],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [16, -80],
+          [30, -144],
+          [44, -104],
+          [48, -48],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [-12, -82],
+          [-30, -142],
+          [-46, -104],
+          [-50, -48],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [-26, -84],
+          [-58, -134],
+          [-82, -100],
+          [-90, -46],
+        ],
+        false,
+      ),
     ),
     px('abdomen', 'tail1', 2, { surface: 'fur' }, ...b1.abdomen),
     pc(
@@ -107,10 +163,42 @@ const brookskip = form({
       dimple(50, -5.5, 12),
       dimple(-56, -5.5, 12),
       dimple(-106, -5.5, 14),
-      ...leg([[34, -74], [66, -146], [88, -80], [100, -12]], true),
-      ...leg([[12, -70], [28, -150], [42, -76], [48, -12]], true),
-      ...leg([[-16, -72], [-34, -150], [-50, -76], [-54, -12]], true),
-      ...leg([[-32, -76], [-66, -144], [-90, -80], [-102, -12]], true),
+      ...leg(
+        [
+          [34, -74],
+          [66, -146],
+          [88, -80],
+          [100, -12],
+        ],
+        true,
+      ),
+      ...leg(
+        [
+          [12, -70],
+          [28, -150],
+          [42, -76],
+          [48, -12],
+        ],
+        true,
+      ),
+      ...leg(
+        [
+          [-16, -72],
+          [-34, -150],
+          [-50, -76],
+          [-54, -12],
+        ],
+        true,
+      ),
+      ...leg(
+        [
+          [-32, -76],
+          [-66, -144],
+          [-90, -80],
+          [-102, -12],
+        ],
+        true,
+      ),
     ),
     px('body', 'body', 4, { role: 'hook' }, ...b1.head),
     px('stripe', 'body', 5, {}, ...b1.stripe),
@@ -156,19 +244,75 @@ const brookweaver = form({
       'legsF',
       'legBF',
       1,
-      ...leg([[48, -58], [68, -144], [88, -166], [98, -148]], false),
-      ...leg([[10, -58], [30, -98], [56, -70], [66, -34]], false),
-      ...leg([[-6, -58], [-26, -100], [-52, -72], [-62, -34]], false),
-      ...leg([[-28, -60], [-64, -104], [-90, -74], [-96, -34]], false),
+      ...leg(
+        [
+          [48, -58],
+          [68, -144],
+          [88, -166],
+          [98, -148],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [10, -58],
+          [30, -98],
+          [56, -70],
+          [66, -34],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [-6, -58],
+          [-26, -100],
+          [-52, -72],
+          [-62, -34],
+        ],
+        false,
+      ),
+      ...leg(
+        [
+          [-28, -60],
+          [-64, -104],
+          [-90, -74],
+          [-96, -34],
+        ],
+        false,
+      ),
     ),
     px('abdomen', 'tail1', 2, { surface: 'fur' }, ...b2.abdomen),
     pc(
       'legsN',
       'legBN',
       3,
-      ...leg([[22, -50], [50, -84], [80, -50], [92, -14]], true),
-      ...leg([[-8, -48], [-34, -80], [-68, -48], [-80, -14]], true),
-      ...leg([[-26, -52], [-72, -88], [-94, -50], [-100, -14]], true),
+      ...leg(
+        [
+          [22, -50],
+          [50, -84],
+          [80, -50],
+          [92, -14],
+        ],
+        true,
+      ),
+      ...leg(
+        [
+          [-8, -48],
+          [-34, -80],
+          [-68, -48],
+          [-80, -14],
+        ],
+        true,
+      ),
+      ...leg(
+        [
+          [-26, -52],
+          [-72, -88],
+          [-94, -50],
+          [-100, -14],
+        ],
+        true,
+      ),
     ),
     px('body', 'body', 4, {}, ...b2.head),
     px('stripe', 'body', 5, {}, ...b2.stripe),
@@ -178,7 +322,15 @@ const brookweaver = form({
       6,
       { role: 'hook' },
       // The front pair raised high and bent forward, ready to drum the water.
-      ...leg([[56, -50], [82, -146], [100, -174], [108, -150]], true),
+      ...leg(
+        [
+          [56, -50],
+          [82, -146],
+          [100, -174],
+          [108, -150],
+        ],
+        true,
+      ),
     ),
   ],
   eyes: {

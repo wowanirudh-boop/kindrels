@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('drippoda'),
   version: 1,
   concept:
-    'An ice-cave centipede: glacier-teal back plates rimmed with frost, a venom-dripping pair of fangs, and an icicle spine on every segment that grows longer each stage.',
+    'An ice-cave centipede: deep jade back plates rimmed with frost, a venom-dripping pair of fangs, and an icicle spine on every segment that grows longer each stage.',
   inspiration: [
     'giant cave centipedes (tergite plates, forcipules, many jointed legs, tail cerci)',
     'icicles and hoar frost on the walls of glacier caves',
@@ -15,19 +15,19 @@ export const brief: FamilyBrief = {
   plan: 'myriapod',
   motion: 'slither idle (a ripple runs down the legs); strike attack (fangs first)',
   typeLogic:
-    'Poison: venom forcipules that drip acid-green drops. Ice: it lives in ice caves, and frost and icicles grow on its plates.',
-  palette: { base: '#2F8C86', second: '#1C2B36', accent: '#D4F1F8', extra: '#B9E04A' },
+    'Poison: venom forcipules that drip acid-yellow drops. Ice: it lives in ice caves, and frost and icicles grow on its plates.',
+  palette: { base: '#1F7F5C', second: '#1A2A30', accent: '#D4F1F8', extra: '#DDE63C' },
   typeCueSlot: 'base',
   shapeCues: {
     poison:
-      'curved fangs with round acid-green venom drops hanging from them, and acid-green warning bands on the final',
+      'curved fangs with round acid-yellow venom drops hanging from them, and acid-yellow warning bands on the final',
     ice: 'frost-white plate rims and sharp faceted icicle spines',
   },
-  hook: 'a row of icicle spines along the frost-rimmed glacier-teal back plates, longer each stage',
+  hook: 'a row of icicle spines along the frost-rimmed deep jade back plates, longer each stage',
   anchors: [
-    'glacier-teal tergite plates with frost-white rear rims',
-    'ink-blue jointed legs in a few clear pairs (one pair on every second plate), and two tail cerci',
-    'curved fangs dripping acid-green venom',
+    'deep jade tergite plates with frost-white rear rims',
+    'ink-dark jointed legs in a few clear pairs (one pair on every second plate), and two tail cerci',
+    'curved fangs dripping acid-yellow venom',
   ],
   eyes: 'bead (small, dark, glossy), two, on the sides of a flat head; no mouth line, the fangs speak',
   stages: [
@@ -62,14 +62,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'ice'],
       change:
-        'a long, low lash of a body hugging the ground, the tail plates lifted with long cerci and the head raised to strike, longest spines; adds a pair of icicle antennae and acid-green warning bands on alternate plates',
+        'a long, low lash of a body hugging the ground, the tail plates lifted with long cerci and the head raised to strike, longest spines; adds a pair of icicle antennae and acid-yellow warning bands on alternate plates',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
     'Roster: other segmented forms (grubs, serpents); the icicle spines and frost rims identify this line.',
     'Archetypes avoided: a purple or magenta poison centipede (a wheel that rolls, or a tall rearing final with horn antennae); a rock-plated serpent; a frost moth larva.',
-    'Never purple; the final stays low and long, never reared upright; legs in a few clear pairs, never a fringe.',
+    'Never purple, and never blue or teal like the other ice and metal centipedes on the roster; the final stays low and long, never reared upright; legs in a few clear pairs, never a fringe.',
     'The body always shows separate plates and leg pairs, never a smooth tube.',
   ],
   nameNotes:
