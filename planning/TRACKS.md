@@ -31,11 +31,14 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | T7 Effects, field, doubles | Done (PR #19) |
 | T8 Kindrel life cycle | Done (PR #17) |
 | T9 Moves and learnsets | Done (PR #20); Gate M1a as a named constant |
-| T11 Art runtime and catalog | Running (`claude/T11`); Gate M4b as a named constant |
+| T11 Art runtime and catalog | Done (PR #25); Gate M4b as a named constant |
 | T12 Story | Part a done (PR #13); part b (bible) waits for M3 |
 | T10 Scaling, classes, Calls, teams | Done (PR #24); Gate M5a: six classes as data |
-| T13 Battle features, AI interface, launcher | Running (`claude/T13`); Gates M1b, M1c: recommended defaults behind named switches |
+| T13 Battle features, AI interface, launcher | Done (PR #27); Gates M1b, M1c: recommended defaults behind named switches |
+| T14 Talents and items | Running (`claude/T14`); no prices until M6 |
+| T15 AI tiers | Running (`claude/T15`) |
 | T16 World systems | Running (`claude/T16`) |
+| T17 Battle view | Running (`claude/T17`) |
 | T18 Browser harness | Done (PR #22): e2e CI job at three viewports |
 
 ## The plan
@@ -103,4 +106,10 @@ Branch `claude/<id>`; at most 6 concurrent tracks. **Gate** = cannot finish (or 
 | F2–F8 | Family production by home region | T23 | Opus |
 | S5–S7 | Region stories, advanced regions, rivals | T22, M3 | Sonnet; Opus for S6, S7 |
 | T27 | Endgame: global championship, facilities, legendaries (TC10, P7) | all regions; **Gate M5b, M4b** | Opus |
+
+### Follow-ups not yet assigned
+- Combos: apply `ComboDef.effects`; conditional and reactive triggers (tier 3 plays as a plain sequence); cooperative combos through Coordinate (only the fallback bonus exists).
+- Contract batch: T10 (`KitTier` 0–9, ledger types and slice, `masteryRules`, `ScalingCtx`/`NpcTeam`, `class` effect source, team archetypes), T11 (`FormArtManifestEntry.scale`), T13 (guarding-ally volatile, side-condition fields, `items` in `BattleData`, per-side `actionsPerTurn`, action slots, rules and costs in `SideView`, CP events), T8 (`koUids`), and the earlier T1, T2, T4 and T12 items.
+- Art runtime: the app boot does not import it yet; fading sprites show overlapping layers; about 56 KB of yardstick art and briefs load at boot.
+- Release builds: strip the `?test=1` hook.
 
