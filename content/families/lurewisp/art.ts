@@ -117,8 +117,8 @@ const lurewisp = form({
   hook: 'a crown of five red sundew hairs, each tipped with a glowing mint dew bead',
 });
 
-const luremire = form({
-  id: 'luremire',
+const lurebog = form({
+  id: 'lurebog',
   family,
   plan: 'plant',
   cls: 's',
@@ -303,5 +303,5 @@ const lurewraith = form({
 
 export default {
   provenance: provenance('content/families/lurewisp/brief.ts', 'P08', 1),
-  arts: [lurewisp, luremire, lurewraith],
+  arts: [lurewisp, lurebog, lurewraith],
 } satisfies FormArtModule;

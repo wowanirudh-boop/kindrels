@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'forge-hammer',
+          },
+          {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -215,24 +215,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'venom-prick',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'burnish',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
+          'current-ram',
           'gear-grind',
           'plate-up',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'breaker-slam',
           'venom-dose',
           'crushing-hug',
-          'corroding-claw',
-          'bedrock-pulse',
-          'forge-hammer',
           'blight-pulse',
-          'fault-line',
+          'corroding-claw',
+          'deluge-beam',
+          'forge-hammer',
+          'frost-armour',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
@@ -240,8 +240,8 @@ export const FAMILY = defineFamily(
           'rot-crush',
           'grand-clamour',
           'acid-maw',
+          'abyss-geyser',
           'anvil-drop',
-          'core-eruption',
           'purge-draught',
           'titan-press',
           'coilgun-blast',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 158,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'forge-hammer',
+          },
+          {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -448,24 +448,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'venom-prick',
           'stare-down',
-          'mud-fling',
+          'spray-shot',
           'burnish',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
+          'current-ram',
           'gear-grind',
           'plate-up',
           'rolling-charge',
           'miasma-wave',
-          'frost-armour',
+          'breaker-slam',
           'venom-dose',
           'crushing-hug',
-          'corroding-claw',
-          'bedrock-pulse',
-          'forge-hammer',
           'blight-pulse',
-          'fault-line',
+          'corroding-claw',
+          'deluge-beam',
+          'forge-hammer',
+          'frost-armour',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
@@ -473,8 +473,8 @@ export const FAMILY = defineFamily(
           'rot-crush',
           'grand-clamour',
           'acid-maw',
+          'abyss-geyser',
           'anvil-drop',
-          'core-eruption',
           'purge-draught',
           'titan-press',
           'coilgun-blast',

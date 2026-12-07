@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'whiteout',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -214,24 +214,24 @@ export const FAMILY = defineFamily(
           'frost-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'biting-chill',
           'stare-down',
           'swoop',
           'whistling-wind',
           'glacier-glide',
           'quick-step',
-          'sweep-kick',
+          'rubble-toss',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'boulder-roll',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
+          'crag-crash',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
+          'crystal-ray',
+          'frost-armour',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
@@ -241,8 +241,8 @@ export const FAMILY = defineFamily(
           'jetstream-burst',
           'glacier-drop',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'whiteout',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: [

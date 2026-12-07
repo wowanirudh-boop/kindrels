@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'regal-poise',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'forge-hammer',
           },
           {
+            level: 142,
+            moveId: 'frost-lance',
+          },
+          {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -214,28 +214,28 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'scale-swipe',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'glacier-glide',
           'tail-sweep',
           'plate-up',
           'rolling-charge',
-          'regal-poise',
-          'furrow-charge',
+          'gale-slice',
           'alloy-lash',
-          'echo-burst',
+          'regal-poise',
+          'crushing-hug',
           'ancestral-blast',
-          'fault-line',
           'forge-hammer',
-          'magnetic-lance',
-          'frost-armour',
+          'frost-lance',
+          'horncrest-charge',
+          'favouring-wind',
           'bulwark-plating',
           'all-in-rush',
           'hoard-guard',
-          'tremor-stomp',
+          'skyfall-strike',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',

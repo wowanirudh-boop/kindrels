@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'permafrost-maul',
           },
           {
             level: 175,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
           'glacier-glide',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'deluge-beam',
           'echo-burst',
-          'fault-line',
           'frost-lance',
+          'permafrost-maul',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
           'crystal-ward',
           'bracing-stance',
-          'tremor-stomp',
+          'riptide-rush',
           'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
           'glacier-drop',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'tidal-mend',
+          'maelstrom-crush',
         ],
         teachable: ['charge', 'contact', 'guard'],
         evolutions: [
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -350,7 +350,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -374,7 +374,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -386,7 +386,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 127,
@@ -394,11 +394,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'permafrost-maul',
           },
           {
             level: 175,
@@ -422,7 +422,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -446,11 +446,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
@@ -458,36 +458,36 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'battle-cry',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'sweep-kick',
           'inner-force',
-          'clod-hurl',
+          'current-ram',
           'quick-step',
           'glacier-glide',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'furrow-charge',
+          'breaker-slam',
           'rolling-charge',
           'guard-breaker',
-          'bedrock-pulse',
+          'deluge-beam',
           'echo-burst',
-          'fault-line',
           'frost-lance',
+          'permafrost-maul',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
           'crystal-ward',
           'bracing-stance',
-          'tremor-stomp',
+          'riptide-rush',
           'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
           'glacier-drop',
           'titan-press',
-          'jagged-ground',
-          'tectonic-crush',
+          'tidal-mend',
+          'maelstrom-crush',
         ],
         teachable: ['charge', 'contact', 'guard'],
         evolutions: [],

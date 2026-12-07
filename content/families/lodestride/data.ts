@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 77,
             moveId: 'alloy-lash',
           },
           {
+            level: 77,
+            moveId: 'searing-brand',
+          },
+          {
             level: 88,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -154,15 +154,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'bolide-crash',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
+            moveId: 'pulsar-burst',
           },
           {
             level: 212,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'pulsar-burst',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'magma-surge',
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
-            moveId: 'starfall-rite',
+            moveId: 'anvil-drop',
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'sand-call',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'biting-chill',
+          'granite-set',
           'rivet-tap',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'burnish',
           'chime-pulse',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'geode-glint',
           'gear-grind',
           'plate-up',
           'steady-breath',
-          'rime-dart',
           'alloy-lash',
-          'star-alignment',
+          'searing-brand',
+          'ecliptic-swing',
           'echo-burst',
           'magnetic-lance',
-          'bedrock-pulse',
+          'crystal-ray',
           'nebula-ray',
+          'furnace-breath',
           'bolide-crash',
-          'frost-lance',
-          'bulwark-plating',
-          'bracing-stance',
           'pulsar-burst',
-          'cold-snap',
-          'piston-drive',
+          'bracing-stance',
+          'bulwark-plating',
+          'magma-surge',
+          'starfall-rite',
           'grand-clamour',
           'coilgun-blast',
-          'anvil-drop',
-          'core-eruption',
-          'starfall-rite',
-          'whiteout',
           'nova-collapse',
+          'pyre-burst',
+          'anvil-drop',
+          'titan-press',
+          'sand-call',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],

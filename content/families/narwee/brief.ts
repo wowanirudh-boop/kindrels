@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('narwee'),
-  version: 2,
+  version: 3,
   concept: 'A tusked whale whose spiral tusk freezes into a tall ice spire as it grows.',
   inspiration: ['narwhal and its spiral tusk', 'church spires and faceted ice towers on a frozen fjord'],
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },

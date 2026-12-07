@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'kinetic-shove',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'nebula-ray',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
@@ -158,11 +158,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'mindfield-weave',
           },
           {
             level: 193,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 212,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'monolith-drop',
+            moveId: 'sand-call',
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'biting-chill',
           'thorn-flick',
           'stare-down',
-          'stardust-flick',
+          'mind-prod',
           'granite-set',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'starshard-toss',
+          'glacier-glide',
           'leaf-dart',
           'boulder-roll',
           'steady-breath',
-          'ecliptic-swing',
+          'kinetic-shove',
           'drowsy-pollen',
           'shard-scatter',
           'crushing-hug',
           'crag-crash',
-          'nebula-ray',
+          'frost-lance',
           'timber-fall',
           'canopy-beam',
-          'bolide-crash',
-          'sand-call',
-          'all-in-rush',
+          'mindfield-weave',
           'monolith-drop',
-          'second-wind',
+          'all-in-rush',
+          'sand-call',
+          'telekinetic-slam',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'forest-fury',
-          'singularity-crush',
+          'glacier-drop',
           'wildwood-rite',
-          'vanguard-smash',
           'landslip-barrage',
+          'grand-clamour',
         ],
         teachable: [
           'bite',

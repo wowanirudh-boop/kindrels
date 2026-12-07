@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -103,23 +103,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'whistling-wind',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'read-intent',
           },
           {
+            level: 35,
+            moveId: 'chitter',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
             level: 50,
-            moveId: 'gale-slice',
+            moveId: 'calm-focus',
           },
           {
             level: 58,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'calm-focus',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'searing-brand',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'locust-storm',
           },
           {
             level: 253,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'pyre-burst',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'kindle',
           'mind-prod',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'cinder-flick',
           'thought-lance',
-          'whistling-wind',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'read-intent',
-          'gale-slice',
-          'rolling-charge',
+          'chitter',
+          'whistling-wind',
           'calm-focus',
-          'rime-dart',
+          'rolling-charge',
+          'gale-slice',
+          'searing-brand',
           'kinetic-shove',
           'echo-burst',
           'mind-spike',
-          'frost-lance',
+          'drone-wave',
           'mindfield-weave',
           'vortex-lance',
-          'guard-breaker',
+          'blaze-rush',
           'clear-mind',
           'bracing-stance',
-          'cold-snap',
+          'locust-storm',
           'skyfall-strike',
           'gale-call',
           'grand-clamour',
           'jetstream-burst',
+          'chrysalis-flare',
           'mind-tempest',
-          'spirit-cannon',
           'zenith-plunge',
-          'whiteout',
+          'pyre-burst',
           'neural-tide',
         ],
         teachable: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -346,23 +346,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'whistling-wind',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'read-intent',
           },
           {
+            level: 35,
+            moveId: 'chitter',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
             level: 50,
-            moveId: 'gale-slice',
+            moveId: 'calm-focus',
           },
           {
             level: 58,
@@ -370,11 +370,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'calm-focus',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'searing-brand',
           },
           {
             level: 88,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 142,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
@@ -414,7 +414,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'locust-storm',
           },
           {
             level: 253,
@@ -434,11 +434,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'pyre-burst',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'kindle',
           'mind-prod',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'cinder-flick',
           'thought-lance',
-          'whistling-wind',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
           'read-intent',
-          'gale-slice',
-          'rolling-charge',
+          'chitter',
+          'whistling-wind',
           'calm-focus',
-          'rime-dart',
+          'rolling-charge',
+          'gale-slice',
+          'searing-brand',
           'kinetic-shove',
           'echo-burst',
           'mind-spike',
-          'frost-lance',
+          'drone-wave',
           'mindfield-weave',
           'vortex-lance',
-          'guard-breaker',
+          'blaze-rush',
           'clear-mind',
           'bracing-stance',
-          'cold-snap',
+          'locust-storm',
           'skyfall-strike',
           'gale-call',
           'grand-clamour',
           'jetstream-burst',
+          'chrysalis-flare',
           'mind-tempest',
-          'spirit-cannon',
           'zenith-plunge',
-          'whiteout',
+          'pyre-burst',
           'neural-tide',
         ],
         teachable: [
