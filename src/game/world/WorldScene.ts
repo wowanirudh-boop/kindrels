@@ -16,6 +16,8 @@ import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
+import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
+import type { WorldHost } from './systems/WorldSystems';
 import { installWorldTestApi } from './testApi';
 
 export const WORLD_SCENE_KEY = 'world';
@@ -35,6 +37,19 @@ export interface WorldSceneData {
   start: { areaId: AreaId; x: number; y: number; facing?: Direction };
   caps?: () => ReadonlySet<Capability>;
   flags?: () => FlagState;
+  /** Encounters, interaction, travel and scripts (track T16); none when absent. */
+  systems?: WorldSystemsFactory;
+}
+
+/**
+ * The world-systems fixture (`?systems=<seed>` with `?scene=world-fixture`), loaded on demand
+ * so it stays out of the main chunk. Only when the caller passes no systems of its own.
+ */
+function fixtureSystemsFromUrl(): WorldSystemsFactory | undefined {
+  if (typeof location === 'undefined') return undefined;
+  const params = new URLSearchParams(location.search);
+  if (params.get('scene') !== 'world-fixture' || !params.has('systems')) return undefined;
+  return (host) => import('./systems/fixture').then((m) => m.createFixtureSystems(host, params));
 }
 
 const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
@@ -49,6 +64,8 @@ export class WorldScene extends Phaser.Scene {
   private camCentre = { x: 0, y: 0 };
   private lastDir: Direction | null = null;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
+  /** The world systems (T16), once attached. */
+  private systems: WorldSystemsHook | null = null;
   readonly steps: StepStartEvent[] = [];
   readonly changes: AreaChangeEvent[] = [];
   readonly frameMs: number[] = [];
@@ -63,21 +80,34 @@ export class WorldScene extends Phaser.Scene {
     this.areas = data.cache;
     this.input0 = getInput();
     // Presses and contexts go through a scope that is undone when the scene shuts down.
-    createInputScope(this.input0, this.events).pushContext('overworld');
+    const scope = createInputScope(this.input0, this.events);
+    scope.pushContext('overworld');
+    scope.onPress('confirm', () => this.systems?.interact());
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
       start: data.start,
       ...(data.caps ? { caps: data.caps } : {}),
       ...(data.flags ? { flags: data.flags } : {}),
+      // With systems attached, the travel system decides gates (the expedition lock).
+      gateOpen: (g) =>
+        this.systems
+          ? this.systems.gateOpen(g, this.sim.area)
+          : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
       listeners: {
         stepStart: (e) => {
           this.steps.push(e);
           if (this.steps.length > 4000) this.steps.splice(0, 1000);
         },
-        areaChange: (e) => this.onAreaChange(e),
+        stepEnd: (e) => this.systems?.onStepEnd(e),
+        areaChange: (e) => {
+          this.onAreaChange(e);
+          this.systems?.onAreaChange(e);
+        },
+        blocked: (e) => this.systems?.onBlocked(e),
       },
     });
+    this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
     this.areas.preloadNeighbours(data.start.areaId);
 
     this.player = this.add.rectangle(0, 0, 22, 26, 0xf4efe6).setStrokeStyle(2, 0x10141c);
@@ -111,6 +141,39 @@ export class WorldScene extends Phaser.Scene {
     });
     this.snapCamera();
     installWorldTestApi(this);
+  }
+
+  private attachSystems(factory: WorldSystemsFactory | undefined): void {
+    if (!factory) return;
+    const cam = () => this.cameras.main;
+    const host: WorldHost = {
+      lookup: this.areas.lookup,
+      area: () => this.sim.area,
+      player: () => ({ x: this.sim.x, y: this.sim.y, facing: this.sim.facing }),
+      place: (areaId, x, y, facing) => this.sim.place(areaId, x, y, facing),
+      wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
+      fade: (to, ms) =>
+        new Promise((resolve) => {
+          if (ms <= 0) return resolve();
+          const done =
+            to === 'out'
+              ? Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE
+              : Phaser.Cameras.Scene2D.Events.FADE_IN_COMPLETE;
+          cam().once(done, () => resolve());
+          if (to === 'out') cam().fadeOut(ms, 0, 0, 0);
+          else cam().fadeIn(ms, 0, 0, 0);
+        }),
+    };
+    let disposed = false;
+    this.events.once('shutdown', () => {
+      disposed = true;
+      this.systems?.dispose();
+      this.systems = null;
+    });
+    void Promise.resolve(factory(host)).then((hook) => {
+      if (disposed) hook.dispose();
+      else this.systems = hook;
+    });
   }
 
   /** Current state for tests and debugging. */
@@ -189,6 +252,11 @@ export class WorldScene extends Phaser.Scene {
   private intent(): Intent {
     const input = this.input0;
     const run = input.held('run');
+    // No movement while a battle, a dialogue, a ride or a script runs.
+    if (this.systems?.busy()) {
+      this.lastDir = null;
+      return { dir: null, run };
+    }
     if (this.lastDir && input.held(this.lastDir)) return { dir: this.lastDir, run };
     let dir = DIRS.find((d) => input.held(d)) ?? null;
     if (!dir) {
