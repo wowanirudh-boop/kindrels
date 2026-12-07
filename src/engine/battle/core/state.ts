@@ -12,9 +12,21 @@ import type {
   StageStat,
 } from '../../../contracts/battle';
 import type { KindrelUid, MoveId } from '../../../contracts/ids';
+import type { VolatileStatusId } from '../../../contracts/statuses';
+import type { FieldState } from '../field/state';
 import type { StaminaCounters } from './stamina';
 
 export const STAGE_STATS: readonly StageStat[] = ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion'];
+
+/** A volatile status on a Kindrel; cleared when it leaves the field. */
+export interface VolatileState {
+  /** Turns left, ticked at end of turn; null lasts until the end of this turn. */
+  turnsLeft: number | null;
+  /** The turn it was applied (it does not tick on that turn). */
+  since: number;
+  /** The Kindrel that applied it (bound ends when that Kindrel leaves the field). */
+  by: KindrelUid | null;
+}
 
 export interface KindrelState extends StaminaCounters {
   side: SideId;
@@ -40,6 +52,18 @@ export interface KindrelState extends StaminaCounters {
   moveUses: MoveUse[];
   /** Per foe uid; `faced` is the turn last counted in `turnsFaced`. */
   pairs: Map<KindrelUid, DamagePair & { faced: number }>;
+  /** Volatile statuses (track T7). */
+  volatiles: Partial<Record<VolatileStatusId, VolatileState>>;
+  /** Sleep turns left while asleep (hidden from views). */
+  sleepTurns: number;
+  /** Put to sleep by the other side in this battle (the one-sleep limit, D5). */
+  sleepByFoe: boolean;
+  /** The turn the current major status was applied (sleep does not tick on it). */
+  statusTurn: number;
+  /** End-of-turn count for venom; resets when it leaves the field. */
+  venomTurns: number;
+  /** Will take the next single-target hit on its ally this turn. */
+  guardingAlly: boolean;
 }
 
 export interface SideState {
@@ -54,6 +78,7 @@ export interface SideState {
 export interface BattleState {
   turn: number;
   sides: [SideState, SideState];
+  field: FieldState;
   end: { winner: SideId | 'draw'; reason: EndReason } | null;
 }
 
@@ -81,4 +106,31 @@ export function isActive(state: BattleState, ks: KindrelState): boolean {
 
 export function foeOf(side: SideId): SideId {
   return side === 0 ? 1 : 0;
+}
+
+/** The slot a Kindrel is in; 0 when it is not on the field. */
+export function slotOf(state: BattleState, ks: KindrelState): SlotIndex {
+  const i = state.sides[ks.side].active.indexOf(ks.rosterIndex);
+  return Math.max(i, 0) as SlotIndex;
+}
+
+/** Able Kindrels on the field, side 0 first, then by slot. */
+export function activeKindrels(state: BattleState): KindrelState[] {
+  const out: KindrelState[] = [];
+  for (const side of [0, 1] as const)
+    state.sides[side].active.forEach((_, slot) => {
+      const ks = activeAt(state, side, slot as SlotIndex);
+      if (ks && isAble(ks)) out.push(ks);
+    });
+  return out;
+}
+
+/** The able Kindrel in the other slot of the same side, if any. */
+export function allyOf(state: BattleState, ks: KindrelState): KindrelState | null {
+  const side = state.sides[ks.side];
+  for (let slot = 0; slot < side.active.length; slot++) {
+    const other = activeAt(state, ks.side, slot as SlotIndex);
+    if (other && other !== ks && isAble(other)) return other;
+  }
+  return null;
 }

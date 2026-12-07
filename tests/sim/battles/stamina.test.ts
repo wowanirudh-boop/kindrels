@@ -1,8 +1,7 @@
 /** Stamina (combat draft §3.2; REVIEW C7). */
 import { describe, expect, it } from 'vitest';
-import type { BattleAction, SideView } from '../../../src/contracts/battle';
+import type { BattleAction, OwnKindrelView, SideView } from '../../../src/contracts/battle';
 import {
-  type CoreOwnKindrelView,
   comboStaminaCost,
   IllegalCommandError,
   legalActionsFromView,
@@ -13,7 +12,7 @@ import { agent, type FixtureMove, kindrel, mid, ofKind, rester, run, setup } fro
 /** A foe that can take hundreds of hits and only rests. */
 const tank = () => kindrel('tank', { stats: { hp: 100000, def: 5000 } });
 
-const myStamina = (v: SideView) => (v.own.active[0] as CoreOwnKindrelView).kindrel.stamina;
+const myStamina = (v: SideView) => (v.own.active[0] as OwnKindrelView).kindrel.stamina;
 const canUse = (v: SideView, m: FixtureMove) =>
   legalActionsFromView(v).some((a) => a.kind === 'move' && a.moveId === mid(m));
 
@@ -160,7 +159,7 @@ describe('regeneration and exhaustion', () => {
     const seen: number[] = [];
     const a = agent('a', (view) => {
       turn++;
-      const all = [...view.own.active, ...view.own.bench] as CoreOwnKindrelView[];
+      const all = [...view.own.active, ...view.own.bench] as OwnKindrelView[];
       seen.push(all.find((k) => k?.uid === 'one')?.kindrel.stamina as number);
       if (turn === 1) return { kind: 'move', slot: 0, moveId: mid('blast') };
       if (turn === 2) return { kind: 'switch', slot: 0, rosterIndex: 1 };

@@ -1,5 +1,9 @@
-/** The singles battle core (track T3). Other areas import from here. */
+/** The battle core (tracks T3, T7): singles and doubles. Other areas import from here. */
+
+/** The stat curve is progression's (track T4); re-exported for battle callers and tests. */
+export { effectiveLevel, hpAt, statAt, statsAt } from '../../progression/stats';
 export {
+  ACTIVE_PER_SIDE,
   BattleSetupError,
   makeRunBattle,
   type SimulateOptions,
@@ -24,8 +28,9 @@ export {
   legalActions,
   legalActionsFromView,
   replacementOptions,
+  type ViewLegalOptions,
 } from './legal';
-export { BRACKET, effectiveSpeed } from './order';
+export { BRACKET, effectiveSpeed, type SpeedInput } from './order';
 export {
   comboStaminaCost,
   moveStaminaCost,
@@ -34,5 +39,3 @@ export {
   type StaminaCounters,
   tierCost,
 } from './stamina';
-export { effectiveLevel, hpAt, statAt, statsAt } from './stats';
-export type { CoreOwnKindrelView } from './view';
