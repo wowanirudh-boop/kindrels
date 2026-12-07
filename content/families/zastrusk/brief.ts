@@ -3,29 +3,32 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zastrusk'),
-  version: 1,
+  version: 2,
   concept:
-    'A primeval walrus of the First Wilds glacier: long faceted tusks of glacier ice, a broad whiskerless snout crusted with hexagonal frost, and heavy blubber folds.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy slate coat over a high shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
   inspiration: [
-    'walrus: tusks, broad muzzle pad, blubber folds, hauling out on fore flippers',
-    'glacier ice and avalanche debris (the name)',
-    'ice-age megafauna',
+    'woolly rhinoceros: long flattened front horn, small second horn, high shoulder hump, shaggy coat, short pillar legs and three-toed feet',
+    'zastrugi, the wind-carved ridges of snow (the name and the swept horn)',
+    'glacier ice cleaved into flat facets',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
-  habitats: ['primeval glacier shore', 'ice floes off the fossil cliffs'],
-  plan: 'pinniped',
-  motion: 'breathe idle with a slow heave of the blubber; slam attack (drives its tusks down)',
+  habitats: ['primeval glacier shore', 'windswept snow steppe below the fossil cliffs'],
+  plan: 'heavy',
+  motion: 'breathe idle with a slow heave of the wool; slam attack (it swings the ice horn down)',
   typeLogic:
-    'Ice: tusks of glacier ice and hexagonal frost on the snout (facets, pale cyan). Normal: a plain, heavy walrus body in slate grey (plain rounds).',
+    'Ice: its two horns are faceted glacier ice and its wool fringe is rimed with frost (facets, pale cyan, white). Normal: a plain, heavy grazing animal in a slate wool coat (plain rounds).',
   palette: { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    ice: 'two long faceted ice tusks and hexagonal frost platelets on the snout',
-    normal: 'a plain, rounded slate body with soft blubber folds',
+    ice: 'a long flat faceted horn of glacier ice and a short second ice horn, with facet seams',
+    normal: 'a plain, rounded slate wool body on short pillar legs',
   },
-  hook: 'two long faceted tusks of glacier ice',
-  anchors: ['a broad pale snout pad crusted with hexagonal frost', 'blubber folds across the neck and chest'],
-  eyes: 'small sleepy eyes with heavy slate lids, two',
+  hook: 'a long, flat, forward-swept horn of faceted glacier ice',
+  anchors: [
+    'a high shaggy shoulder hump',
+    'a frost-white wool fringe hanging from the belly and the jaw',
+  ],
+  eyes: 'small sleepy eyes with heavy slate lids, two, set low behind the horns',
   stages: [
     {
       formId: formId('zastrusk'),
@@ -34,15 +37,17 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ice', 'normal'],
-      change: 'single form: a hauled-out walrus raised on its fore flippers, ice tusks to the ground',
-      anatomy: ['fins', 'jaws', 'tail'],
+      change:
+        'single form: a woolly rhinoceros standing square on four pillar legs, head low, the ice horn swept forward and up',
+      anatomy: ['legs', 'jaws', 'horns', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Narwee and Spirewhal (whales with an ice horn); Zastrusk lies on flippers and has paired downward tusks.',
-    'Archetypes avoided: a white sea lion with a horn; a round seal that balances a ball; an upright round blue walrus with a white fur moustache and mane (Zastrusk is whiskerless, slate grey, lies low and its tusks are faceted ice).',
+    'Roster: Dolmenhide (heavy stone bull with a short pale horn) — Zastrusk is shaggy wool, not fitted stone, with a long flat ice horn on the nose and a second small horn; Kragtusk (the catalog walrus) shares only the ice-age mood.',
+    'Archetypes avoided: a rock-armoured drill-horned rhino standing on its hind legs; a mammoth with tusks; a blue ice bull. Zastrusk stands on four legs, has no tusks, no drill and no armour plates.',
   ],
-  nameNotes: 'Zastrugi (wind-carved snow ridges) + tusk. Single form.',
-  alternates: ['Avalusk', 'Glaciusk'],
-  lore: 'An old Zastrusk can split a floe with one heave of its tusks; the glacier herders build their winter camps on the pieces.',
+  nameNotes:
+    'Zastrugi (wind-carved snow ridges) + rhino. The current name ends in "tusk", which no longer fits; proposed rename Zastrino (not applied: ids are stable until the integrator renames).',
+  alternates: ['Zastrino', 'Axerhine'],
+  lore: 'Glacier herders follow a Zastrusk across the snow steppe: where its horn has swept, the grass is bare to graze.',
 };

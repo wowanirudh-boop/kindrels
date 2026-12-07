@@ -3,32 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('twinkcap'),
-  version: 1,
+  version: 2,
   concept:
-    'A rooftop mushroom creature that grows in chimney soot; its indigo cap is freckled with spore pores that glint like stars, and it walks on root-toed feet.',
+    'A mossy leaf-tailed gecko of the Iron Capital rooftops: night-indigo skin flecked with gold star specks, ragged moss fringes along its jaw and flanks, and a broad flat leaf of a tail; it clings to mossy slates with round toe pads and watches the night sky with huge slit eyes.',
   inspiration: [
-    'ink-cap and parasol mushrooms: gills under the cap, a ring (annulus) on the stem, mycelium threads',
-    'a night sky over smoky rooftops, its stars seen through the soot',
+    'mossy leaf-tailed geckos: skin fringes that break up the outline, a flat leaf-shaped tail, adhesive toe pads and large lidless eyes',
+    'house geckos that hunt moths round city lamps and chimney pots at night',
+    'a night sky seen over smoky rooftops, its stars glinting through the soot',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
-  habitats: ['soot-filled gutters and chimney pots', 'mossy roof slates'],
-  plan: 'fungus',
-  motion: 'sway idle with the cap rocking; slam attack (a cap-first bow that shakes out spores)',
+  habitats: ['mossy roof slates and chimney pots', 'ivy-grown walls and gutters'],
+  plan: 'saurian',
+  motion: 'breathe idle with the leaf tail swaying; lunge attack (a snapping dart from the wall)',
   typeLogic:
-    'Grass: a fungus that roots in soot, with moss sprouts on its cap and rootlet toes. Astra: its cap is a night sky of star-pores, and the stem ring circles it like an orbit.',
-  palette: { base: '#3F3F8F', second: '#E8E4F4', accent: '#F6D25A', extra: '#7EA85A' },
+    'Grass: its skin grows living moss and lichen in ragged fringes, and its tail is a flat leaf. Astra: a night hunter whose indigo skin is flecked with gold stars and whose huge eyes drink starlight.',
+  palette: { base: '#3F3F8F', second: '#D8E2C8', accent: '#F6D25A', extra: '#7EA85A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'moss sprouts on the cap, mycelium arms and rootlet toes',
-    astra: 'a star-speckled dark cap (dot clusters) and the ring round the stem',
+    grass: 'a leaf-shaped tail with a midrib and veins, moss fringes along jaw, flanks and back',
+    astra: 'gold four-point star flecks (dot clusters) on dark indigo skin, huge night eyes',
   },
-  hook: 'a broad indigo cap freckled with gold star-pores, with a frilled gill rim',
+  hook: 'a broad leaf-shaped tail held curled up behind it, rimmed in moss and flecked with gold stars',
   anchors: [
-    'pale lavender stem with a frilled ring',
-    'branching mycelium arms ending in rootlet fingers',
-    'root-toed feet',
+    'ragged moss fringes along the jaw and flanks',
+    'splayed toes ending in round pale toe pads',
+    'a broad flat gecko head with a huge gold slit eye',
   ],
-  eyes: 'round, two, on the stem under the ring; gold irises; a small mouth line below',
+  eyes: 'slit, huge, gold irises; a wide flat head with a long mouth seam',
   stages: [
     {
       formId: formId('twinkcap'),
@@ -38,16 +39,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'astra'],
       change:
-        'single form: a stout walking mushroom with a star-freckled cap, mycelium arms and rootlet feet',
-      anatomy: ['legs', 'hands', 'roots'],
+        'single form: a sprawling gecko with a curled-up leaf tail, moss fringes and star-flecked indigo skin',
+      anatomy: ['legs', 'tail', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other fungus-plan forms; the indigo star cap and the stem ring are its read.',
-    'Archetypes avoided: a red-capped spotted toadstool sprite; a crab carrying mushrooms on its back; a mushroom ball that mimics an item.',
-    'The cap is indigo with gold specks, never red with white spots.',
+    'Roster: other saurian forms (newts, skinks, monitors); the curled leaf tail, moss fringes and toe pads are its read.',
+    'Archetypes avoided: a green gecko starter with a leaf-blade tail (indigo skin, a curled-up flat leaf tail, moss fringes, no leaves on the head); a chameleon with a curled tail (no casque, no turret eyes).',
+    'The stars are flecks in the skin, never stickers.',
   ],
-  nameNotes: 'Twinkle + cap. Single form.',
-  alternates: ['Twinkspore', 'Tinkcap'],
-  lore: 'On a clear night a whole roof of Twinkcaps looks like a second sky fallen onto the slates.',
+  nameNotes:
+    'Twinkle + cap (legacy id from the mushroom concept). Proposed rename for the gecko concept: Twinkgeck (twinkle + gecko).',
+  alternates: ['Twinkgeck', 'Tessmoss'],
+  lore: 'On a clear night the moss on a Twinkcap’s back glitters with dew, and it lies so still on the slates that it passes for a patch of starry moss.',
 };

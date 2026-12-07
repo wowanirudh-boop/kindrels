@@ -47,45 +47,52 @@ function plumeTip(pts: [number, number, number][], flen: number, fw = 8) {
   return [sub(pa('base', tube(pts)), 0.45), flame(x, y, ang, flen, fw)];
 }
 
+
 /**
  * A heron leg: a short feathered coral thigh, a bare pale shin to the backward-bending ankle,
- * a long tarsus and three long forward toes with a hind toe.
+ * a long tarsus and long toes. `toe` is the toe direction in degrees (0 = flat forward on the
+ * ground; a lifted foot lets its toes hang, about 60–80).
  */
-function stilt(hip: XY, ankle: XY, foot: XY, r: number) {
+function stilt(hip: XY, ankle: XY, foot: XY, r: number, toe = 0) {
   const [fx, fy] = foot;
   const k: XY = [R(hip[0] + (ankle[0] - hip[0]) * 0.35), R(hip[1] + (ankle[1] - hip[1]) * 0.35)];
+  const a = (toe * Math.PI) / 180;
+  const T = (len: number, da = 0): XY => [
+    R(fx + Math.cos(a + da) * len),
+    R(fy + Math.sin(a + da) * len),
+  ];
+  const front = T(34);
+  const mid = T(26, toe ? 0.25 : 0.04);
+  const hind = T(-20);
   return [
     ca('second', k[0], k[1], ankle[0], ankle[1], r, r),
     ca('base', hip[0], hip[1], k[0], k[1], r * 1.5, r * 1.05),
     ca('second', ankle[0], ankle[1], fx, fy, r, r),
     sub(ci('second', ankle[0], ankle[1], r * 1.25), 0.45),
-    lf('second', fx - 4, fy - 3, fx + 34, fy + 1, r * 2.05),
-    sub(lf('second', fx - 3, fy - 4, fx + 24, fy + 3, r * 2.05), 0.45),
-    lf('second', fx + 2, fy - 3, fx - 20, fy + 1, r * 2.05),
+    lf('second', fx, fy - (toe ? 0 : 3), front[0], front[1] + (toe ? 0 : 1), r * 2.05),
+    sub(lf('second', fx, fy - (toe ? 0 : 4), mid[0], mid[1] + (toe ? 0 : 3), r * 2.05), 0.45),
+    lf('second', fx, fy - (toe ? 0 : 3), hind[0], hind[1] + (toe ? 0 : 1), r * 2.05),
   ];
 }
 
-/** The S-curved neck with its pale throat stripe. */
+/** The neck with its pale throat stripe. */
 const neck = (pts: [number, number, number][]) => [
   pa('base', tube(pts)),
   pa('second', tube(tubeBelly(pts, 0.42).band)),
 ];
 
-/** Head and dagger bill. */
-const headBill = (x: number, y: number, len: number) => [
+/** Head and dagger bill, the bill pointing `tilt` units down at its tip. */
+const headBill = (x: number, y: number, len: number, tilt = 7) => [
   el('base', x, y, 15, 12, -8),
-  lf('accent', x + 8, y - 2, x + len, y + 7, 11),
-  lw(`M${x + 12} ${y + 1}L${x + len - 6} ${y + 6}`, 0.7),
+  lf('accent', x + 8, y - 2, x + len, y + tilt, 12),
+  lw(`M${x + 12} ${y + 1}L${x + len - 6} ${y + tilt - 1}`, 0.7),
 ];
 
-const neckLow: [number, number, number][] = [
-  [20, -150, 15],
-  [46, -170, 10.5],
-  [30, -196, 8.5],
-  [42, -218, 8],
-  [54, -224, 10],
-];
-
+/**
+ * Scaldwade: a young heron at rest in a hot pool, hunched on one stilt leg with the other drawn
+ * up under its belly, the neck sunk into its shoulders so the head sits on the chest. A compact,
+ * upright, egg-shaped bird; two flame-tipped nape plumes trail down its back.
+ */
 const scaldwade = form({
   id: 'scaldwade',
   family,
@@ -93,25 +100,24 @@ const scaldwade = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...stilt([-22, -118], [-36, -64], [-26, -5], 5.3)),
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-58, -112], 140, 168, 3, 50, 18)),
+    px('tail', 'tail1', 2, plume, ...feathers('base', [-46, -104], 112, 136, 3, 44, 18)),
     px(
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      el('base', -16, -132, 62, 31, -26),
-      ...feathers('base', [22, -144], 96, 116, 3, 44, 13),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.34 } },
+      el('base', -6, -140, 46, 58, 22),
+      ...feathers('base', [28, -170], 70, 104, 3, 42, 14, { shrink: 0.2 }),
     ),
-    pc('legs', 'legFN', 4, ...stilt([-4, -116], [-16, -62], [-2, -5], 5.3)),
+    pc('legs', 'legFN', 4, ...stilt([-2, -100], [-12, -56], [-2, -5], 5.8)),
     px(
       'wing',
       'wingN',
       5,
       plume,
-      lf('base', 20, -152, -78, -100, 38, 6),
-      ...feathers('base', [-40, -118], 150, 166, 3, 44, 12),
-      lw('M10 -146Q-22 -128 -52 -112', 0.6),
+      lf('base', 20, -178, -44, -94, 40, -8),
+      ...feathers('base', [-26, -112], 104, 124, 3, 40, 13),
+      lw('M10 -166Q-12 -134 -30 -108', 0.6),
     ),
     px(
       'crest',
@@ -120,50 +126,59 @@ const scaldwade = form({
       { surface: 'fur', role: 'hook' },
       ...plumeTip(
         [
-          [48, -234, 6],
-          [10, -238, 5.5],
-          [-30, -230, 5.3],
+          [34, -214, 6],
+          [0, -222, 5.5],
+          [-34, -214, 5.3],
         ],
         20,
       ),
       ...plumeTip(
         [
-          [46, -228, 6],
-          [14, -222, 5.5],
-          [-18, -208, 5.3],
+          [32, -208, 6],
+          [4, -206, 5.5],
+          [-22, -194, 5.3],
         ],
         18,
       ),
     ),
-    px('head', 'head', 7, plume, ...neck(neckLow), ...headBill(58, -226, 58)),
+    px(
+      'head',
+      'head',
+      7,
+      plume,
+      ...neck([
+        [22, -172, 20],
+        [34, -190, 16],
+        [42, -204, 13],
+      ]),
+      ...headBill(46, -206, 62, 16),
+    ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [56, -230],
-      [66, -231],
+      [44, -210],
+      [54, -211],
     ],
     size: 19,
     iris: 'accent',
   },
-  head: [58, -226],
-  mouth: [118, -220],
-  center: [-18, -130],
+  head: [46, -206],
+  mouth: [106, -192],
+  center: [-6, -140],
   motion: motion('bob', 'strike', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'two long trailing coral nape plumes, each ending in a gold teardrop flame tip',
+  hook: 'two flame-tipped coral nape plumes trailing down the back of a hunched one-legged heron',
   batch: 'P13',
-  k: 0.98,
+  k: 1.05,
+  dx: -14,
 });
 
-const neckTall: [number, number, number][] = [
-  [22, -164, 15],
-  [50, -186, 10.5],
-  [34, -212, 8.5],
-  [44, -234, 8],
-  [58, -240, 10],
-];
-
+/**
+ * Scaldcrest: the hunt display. The body levels out, the neck stretches up in a full S, one foot
+ * is lifted mid-stride and the near wing is raised and fanned like a fire screen over the back,
+ * its primaries spread; flame-tipped aigrettes stream back over the tail.
+ */
 const scaldcrest = form({
   id: 'scaldcrest',
   family,
@@ -171,8 +186,8 @@ const scaldcrest = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...stilt([-24, -132], [-42, -74], [-34, -5], 5.6)),
-    px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -124], 138, 164, 3, 50, 18)),
+    pc('legsF', 'legFF', 1, ...stilt([-10, -122], [-26, -70], [-14, -5], 5.8)),
+    px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -128], 160, 186, 3, 46, 18)),
     px(
       'aigrettes',
       'tail1',
@@ -180,17 +195,17 @@ const scaldcrest = form({
       { surface: 'fur', role: 'feature' },
       ...plumeTip(
         [
-          [-20, -156, 6],
+          [-24, -150, 6],
           [-62, -146, 5.5],
-          [-100, -122, 5.6],
+          [-96, -130, 5.6],
         ],
         18,
       ),
       ...plumeTip(
         [
-          [-14, -150, 6],
-          [-52, -128, 5.5],
-          [-82, -96, 5.6],
+          [-20, -142, 6],
+          [-56, -122, 5.5],
+          [-84, -96, 5.6],
         ],
         16,
       ),
@@ -199,19 +214,20 @@ const scaldcrest = form({
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'second', depth: 0.3 } },
-      el('base', -16, -144, 64, 32, -30),
-      ...feathers('base', [24, -158], 96, 116, 3, 46, 13),
+      { surface: 'fur', belly: { fill: 'second', depth: 0.32 } },
+      el('base', -12, -140, 64, 30, -10),
+      ...feathers('base', [36, -150], 70, 96, 3, 40, 13, { shrink: 0.2 }),
     ),
-    pc('legs', 'legFN', 4, ...stilt([-2, -128], [8, -78], [26, -26], 5.6)),
+    pc('legs', 'legFN', 4, ...stilt([12, -122], [40, -98], [50, -58], 5.8, 78)),
     px(
       'wing',
       'wingN',
       5,
       plume,
-      lf('base', 22, -166, -78, -114, 38, 6),
-      ...feathers('base', [-42, -130], 148, 164, 3, 44, 12),
-      lw('M12 -160Q-22 -140 -52 -124', 0.6),
+      ca('base', 14, -156, -22, -206, 14, 11),
+      ...feathers('base', [-22, -206], 192, 236, 5, 70, 16, { shrink: 0.3, bend: 2 }),
+      ...feathers('base', [-2, -178], 174, 200, 3, 58, 15, { shrink: 0.15 }),
+      lw('M10 -160Q-10 -184 -22 -204', 0.6),
     ),
     px(
       'crest',
@@ -220,52 +236,65 @@ const scaldcrest = form({
       { surface: 'fur', role: 'hook' },
       ...plumeTip(
         [
-          [52, -248, 6],
-          [10, -254, 5.5],
-          [-40, -246, 5.6],
+          [74, -248, 6],
+          [36, -254, 5.5],
+          [-2, -244, 5.6],
         ],
         20,
       ),
       ...plumeTip(
         [
-          [50, -242, 6],
-          [14, -238, 5.5],
-          [-30, -222, 5.6],
+          [72, -242, 6],
+          [40, -236, 5.5],
+          [10, -218, 5.6],
         ],
         20,
       ),
       ...plumeTip(
         [
-          [48, -236, 6],
-          [20, -222, 5.5],
-          [-10, -198, 5.6],
+          [70, -236, 6],
+          [48, -220, 5.5],
+          [30, -196, 5.6],
         ],
         18,
       ),
     ),
-    px('head', 'head', 7, plume, ...neck(neckTall), ...headBill(62, -242, 72)),
+    px(
+      'head',
+      'head',
+      7,
+      plume,
+      ...neck([
+        [32, -150, 15],
+        [64, -174, 10.5],
+        [54, -206, 8.5],
+        [68, -234, 8],
+        [82, -242, 10],
+      ]),
+      ...headBill(84, -242, 62, 4),
+    ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [60, -246],
-      [70, -247],
+      [82, -246],
+      [92, -247],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [62, -242],
-  mouth: [128, -236],
-  center: [-18, -142],
+  head: [84, -242],
+  mouth: [150, -238],
+  center: [-12, -140],
   motion: motion('bob', 'strike', 0.3, 0.02),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'three long trailing nape plumes with flame tips, and flame-tipped aigrettes over the tail',
+  hook: 'three flame-tipped nape plumes, a raised fanned wing and flame-tipped aigrettes over the tail',
   batch: 'P13',
-  k: 0.92,
-  dx: -8,
+  k: 0.9,
+  dx: -12,
 });
 
 export default {
-  provenance: provenance('content/families/scaldwade/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/scaldwade/brief.ts', 'P13', 2),
   arts: [scaldwade, scaldcrest],
 } satisfies FormArtModule;

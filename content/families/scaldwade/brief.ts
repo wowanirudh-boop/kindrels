@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('scaldwade'),
-  version: 1,
+  version: 2,
   concept:
     'A geothermal heron that stalks the scalding hot-spring pools; its crest plumes end in flickering flame tips, and it spears prey that the springs have half-cooked.',
   inspiration: [

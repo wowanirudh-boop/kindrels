@@ -1,176 +1,139 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import type { FormArtModule } from '../../../src/contracts/art';
+import { ca, el, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zastrusk';
-/** Slate blue-grey hide, pale frost snout and belly, glacier-ice tusks, dark slate lids and nails. */
+/** Slate wool, pale frost-rimed fringe and snout, glacier-ice horns, dark slate hide and feet. */
 const palette = { base: '#7D8FA0', second: '#DCE6EE', accent: '#9FE8F6', extra: '#3C4A5A' };
-const R = Math.round;
+const fur = { surface: 'fur' } as const;
+type XY = [number, number];
 
-/** A thick faceted ice tusk curving slightly forward from the gum (x, y) to the tip, with facet seams and rings. */
-function tusk(x: number, y: number, tx: number, ty: number, w: number, bow = 10): Prim[] {
-  const my = R((y + ty) / 2);
-  const mx = R((x + tx) / 2 + bow);
-  const h = w / 2;
-  return [
-    pa('accent', `M${x - h} ${y}Q${mx - h} ${my} ${tx} ${ty}Q${mx + h + 2} ${my} ${x + h} ${y}Z`),
-    lw(`M${x + 2} ${y + 6}Q${mx + 2} ${my} ${tx - 1} ${ty - 12}`, 0.7),
-    lw(`M${x - h + 1} ${y + 22}L${x + h} ${y + 18}`, 0.6),
-    lw(`M${R(mx - h * 0.8)} ${my}L${R(mx + h * 0.8)} ${my - 4}`, 0.6),
-    lw(
-      `M${R((mx + tx) / 2 - h * 0.5)} ${R((my + ty) / 2)}L${R((mx + tx) / 2 + h * 0.5)} ${R((my + ty) / 2 - 3)}`,
-      0.6,
-    ),
-  ];
-}
+/** A short pillar leg on a broad three-toed foot with dark nails. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.72,
+    fill: 'base',
+    foot: 'paw',
+    footFill: 'extra',
+    toes: 3,
+    footLen: t * 2,
+  });
 
-/** A hexagonal frost platelet on the snout. */
-const frost = (x: number, y: number, r: number) => {
-  const p: number[] = [];
-  for (let i = 0; i < 6; i++)
-    p.push(R(x + r * Math.cos((i * Math.PI) / 3 + 0.5)), R(y + r * Math.sin((i * Math.PI) / 3 + 0.5)));
-  return sub(po('accent', ...p), 0.4);
-};
-
-/** A splayed hind flipper with two digit seams. */
-const hind = (x: number, y: number, tx: number, ty: number, w: number, bend: number): Prim[] => [
-  lf('base', x, y, tx, ty, w, bend),
-  lw(
-    `M${R(x + (tx - x) * 0.3)} ${R(y + (ty - y) * 0.3 - 4)}L${R(tx + (x - tx) * 0.12)} ${R(ty + (y - ty) * 0.12 - 5)}`,
-    0.6,
-  ),
-  lw(
-    `M${R(x + (tx - x) * 0.3)} ${R(y + (ty - y) * 0.3 + 4)}L${R(tx + (x - tx) * 0.12)} ${R(ty + (y - ty) * 0.12 + 5)}`,
-    0.6,
-  ),
-];
-
-/** A jointed fore flipper: upper arm, elbow, forearm, a broad flipper hand on the ground with seams and claws. */
-function fore(
-  sh: [number, number],
-  el0: [number, number],
-  wr: [number, number],
-  tip: number,
-  r: number,
-  nails: boolean,
-): Prim[] {
-  const out: Prim[] = [
-    ca('base', sh[0], sh[1], el0[0], el0[1], r, r * 0.85),
-    sub(ca('base', el0[0], el0[1], wr[0], wr[1], r * 0.85, r * 0.7), 0.5),
-    sub(ci('base', el0[0], el0[1], R(r * 0.8)), 0.45),
-    sub(
-      pa(
-        'base',
-        `M${wr[0] - r * 0.7} ${wr[1]}Q${wr[0] - r} -4 ${wr[0] - 6} -2L${tip} -2Q${tip + 6} -14 ${tip - 10} -18Q${wr[0] + r} ${wr[1] - 4} ${wr[0] + r * 0.7} ${wr[1] - 6}Z`,
-      ),
-      0.5,
-    ),
-    lw(`M${wr[0] + 4} -12L${tip - 14} -8`, 0.6),
-    lw(`M${wr[0]} -6L${tip - 24} -4`, 0.6),
-  ];
-  if (nails)
-    out.push(
-      ...claws(
-        'extra',
-        [
-          [tip - 8, -15],
-          [tip - 20, -13],
-          [tip - 32, -12],
-        ],
-        11,
-        10,
-        0.2,
-      ),
-    );
-  return out;
-}
+/** A frost-rimed wool fringe hanging from a line (x, y) points: each lock a soft tuft. */
+const fringe = (pts: [number, number, number][], fill: 'base' | 'second' = 'second') =>
+  pts.map(([x, y, l]) => sub(tuft(fill, [x, y - 6], [x - 4, y + l], 3, l * 0.9), 0.45));
 
 const zastrusk = form({
   id: 'zastrusk',
   family,
-  batch: 'p16',
-  plan: 'pinniped',
+  plan: 'heavy',
   cls: 'l',
   palette,
-  surface: 'glossy',
+  surface: 'fur',
   pieces: [
-    pc('flipperF', 'legFF', 1, ...fore([22, -96], [30, -56], [34, -26], 76, 16, false)),
-    pc('tail', 'tail1', 2, ...hind(-108, -22, -150, -50, 22, 6), ...hind(-104, -16, -152, -4, 22, -6)),
-    pc('tuskF', 'jaw', 3, ...tusk(124, -112, 126, -14, 18, 8)),
+    px('legsF', 'legFF', 1, fur, ...leg([36, -80], [40, -44], [40, -16], 20), ...leg([-80, -84], [-86, -46], [-82, -16], 21)),
+    px(
+      'tail',
+      'tail1',
+      2,
+      fur,
+      ca('base', -110, -112, -126, -84, 7, 5),
+      sub(tuft('extra', [-125, -88], [-130, -62], 3, 14), 0.45),
+    ),
     px(
       'body',
       'body',
-      4,
-      {
-        belly: { fill: 'second', depth: 0.26 },
-        marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.06, seed: 4, area: [0.1, 0, 0.6, 0.35] },
-      },
+      3,
+      { surface: 'fur', belly: { fill: 'second', depth: 0.16 } },
       pa(
         'base',
-        'M-128 -18C-122 -70 -72 -126 -8 -142C24 -150 48 -164 70 -170L96 -108C80 -78 62 -56 36 -40C0 -12 -70 -4 -128 -18Z',
+        'M-118 -96C-120 -130 -92 -152 -50 -156C-14 -160 14 -182 44 -180C70 -178 86 -152 90 -120L86 -66C60 -52 20 -50 -20 -52C-60 -52 -96 -56 -112 -66C-118 -74 -118 -86 -118 -96Z',
       ),
-      lw('M44 -150Q30 -120 44 -92', 0.9),
-      lw('M58 -156Q44 -124 58 -98', 0.9),
-      lw('M28 -136Q14 -104 26 -74', 0.8),
-      lw('M-40 -110Q-56 -70 -46 -16', 0.7),
-      lw('M-84 -80Q-96 -50 -88 -14', 0.7),
+      lw('M-60 -140Q-50 -110 -56 -80', 0.6),
+      lw('M10 -160Q22 -128 16 -96', 0.6),
+      lw('M-96 -120Q-86 -100 -90 -78', 0.5),
     ),
-    pc('flipper', 'legFN', 5, ...fore([48, -100], [60, -54], [62, -24], 116, 18, true)),
+    px(
+      'wool',
+      'body',
+      3.5,
+      { surface: 'fur', role: 'feature' },
+      ...fringe([
+        [-96, -62, 22],
+        [-70, -56, 26],
+        [-42, -54, 28],
+        [-12, -54, 28],
+        [16, -56, 26],
+      ]),
+      sub(tuft('base', [-20, -170], [10, -196], 4, 50), 0.45),
+      sub(tuft('base', [30, -178], [52, -200], 4, 44), 0.45),
+    ),
+    px('legs', 'legFN', 4, fur, ...leg([54, -78], [60, -42], [58, -16], 22), ...leg([-62, -82], [-68, -44], [-62, -16], 23)),
     px(
       'head',
       'head',
-      6,
-      {},
-      el('base', 90, -150, 50, 44, -6),
-      sub(el('base', 88, -178, 36, 13, -8), 0.5),
-      sub(el('second', 114, -144, 30, 20, -4), 0.5),
-      sub(el('second', 104, -122, 27, 23, 0), 0.5),
-      sub(el('second', 128, -124, 22, 20, 0), 0.5),
-      frost(98, -126, 7),
-      frost(112, -118, 6.5),
-      frost(126, -128, 6.5),
-      frost(118, -144, 6.5),
-      lw('M124 -154Q132 -152 134 -146', 0.9),
-      lw('M110 -156Q116 -156 118 -150', 0.8),
-      lw('M64 -128Q72 -118 84 -120', 0.7),
+      5,
+      fur,
+      pa(
+        'base',
+        'M60 -150C82 -150 104 -126 122 -104C134 -90 150 -82 156 -70C160 -58 152 -44 138 -42C118 -40 100 -46 86 -54C70 -64 58 -84 56 -110Z',
+      ),
+      ...fringe(
+        [
+          [72, -64, 30],
+          [92, -50, 24],
+        ],
+        'second',
+      ),
+      sub(el('second', 144, -60, 16, 14, -20), 0.5),
+      lw('M128 -48Q140 -44 154 -54', 0.8),
+      lw('M146 -72Q150 -70 152 -66', 0.7),
+      lw('M88 -126Q98 -110 96 -92', 0.5),
     ),
-    px('tusk', 'jaw', 7, { role: 'hook' }, ...tusk(106, -110, 112, -6, 24, 12)),
+    px(
+      'ear',
+      'earN',
+      6,
+      fur,
+      lf('base', 70, -142, 62, -176, 16, -3),
+      sub(lf('second', 69, -148, 63, -170, 8, -3), 0.4),
+    ),
+    px(
+      'horns',
+      'crest',
+      7,
+      { surface: 'glossy', role: 'hook' },
+      pa('accent', 'M126 -96C130 -120 146 -152 178 -178C170 -150 160 -120 150 -88Z'),
+      lw('M134 -98L170 -168', 0.6),
+      lw('M140 -118L152 -116', 0.5),
+      lw('M146 -136L158 -134', 0.5),
+      pa('accent', 'M106 -118C108 -132 114 -146 124 -154C124 -140 122 -126 120 -112Z'),
+      lw('M112 -120L122 -148', 0.5),
+    ),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [80, -164],
-      [100, -166],
+      [102, -112],
+      [114, -114],
     ],
-    size: 23,
+    size: 19,
     lidFill: 'extra',
   },
-  head: [90, -150],
-  mouth: [116, -112],
-  center: [-10, -80],
+  head: [100, -96],
+  mouth: [148, -50],
+  center: [-14, -104],
   motion: motion('breathe', 'slam', 0.3, 0.03),
-  anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'two thick faceted tusks of glacier ice reaching to the ground',
-  k: 0.79,
-  dx: 2,
-  dy: -4,
+  anatomy: ['legs', 'jaws', 'horns', 'tail'],
+  hook: 'a long, flat, forward-swept horn of faceted glacier ice above a low shaggy rhinoceros head',
+  k: 0.8,
+  dx: -6,
 });
 
 export default {
-  provenance: provenance('content/families/zastrusk/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/zastrusk/brief.ts', 'p16', 2),
   arts: [zastrusk],
 } satisfies FormArtModule;
