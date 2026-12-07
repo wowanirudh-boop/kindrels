@@ -1,17 +1,17 @@
 # I6 report: whole game (regions, travel, halls, championships)
 
-Branch `claude/I6`, merged with `main` at 3533f3e (#104). Minor decisions are in
+Branch `claude/I6`, merged with `main` at 3ecb6d1 (I7 and the creature renames). Minor decisions are in
 `planning/decisions/I6.md` (18 entries).
 
 ## Results (local, this branch)
 
 | Check | Result |
 |---|---|
-| `npm run check` (typecheck, lint, layers, purity, namescan, vitest) | pass: 201 files, 2727 tests passed, 1 expected fail, 14 skipped |
+| `npm run check` (typecheck, lint, layers, purity, namescan, vitest) | pass: 205 files, 2744 tests passed, 1 expected fail, 14 skipped |
 | `npm run build` | pass |
 | `npm run build:e2e` | pass |
 | `tests/e2e/campaign` (desktop) | 18/18 passed, none skipped: a wild battle and a trainer battle in each of the 8 regions, plus the two k-clamp checks. The phone projects skip this file by design (long walks). |
-| `tests/e2e/{slice,story,world}`, `saves.spec.ts`, `smoke.spec.ts` (all projects) | all passed, except `world.spec.ts` › "runs a loop at 60 fps" (desktop): 46–56 fps against a 58 floor. It fails on `main` in this container too (52.9 fps), so it is the machine, not this branch. |
+| `tests/e2e/{endgame,slice,story,world}`, `saves.spec.ts`, `smoke.spec.ts` (all projects) | all passed, except `world.spec.ts` › "runs a loop at 60 fps" (desktop): 46–56 fps against a 58 floor. It fails on `main` in this container too (52.9 fps), so it is the machine, not this branch. |
 
 ## Done (goal by goal)
 
@@ -64,6 +64,8 @@ setup, so the sim checks wiring, not balance.
   like route trainers.
 
 ## Shared files touched
+
+- **After merging I7:** `play.ts` keeps I7's story runtime and endgame port next to the campaign inputs. `RIVALS_SLICE` joins the game's slices (with `CHAMPIONSHIP_SLICE`), and `nextBattleSeed` and `mintUid` are public, as I7 asked. I7's `&chapter=`, `&storyRegion=` and `&endgame=1` hooks are untouched; their e2e passes.
 
 - **`src/game/slice/play.ts`:** a call into `campaign/play.ts` (`campaignWorldInputs`,
   `registerCampaign`), plus `campaignWake` and `campaignAreaEntered`, each kept in its own
