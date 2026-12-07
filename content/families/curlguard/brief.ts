@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('curlguard'),
-  version: 2,
+  version: 3,
   concept:
     'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
   inspiration: [
@@ -18,13 +18,13 @@ export const brief: FamilyBrief = {
   palette: { base: '#6B86A6', second: '#F0DDBE', accent: '#E4553A', extra: '#F2B33D' },
   typeCueSlot: 'base',
   shapeCues: { fighting: 'big round fists, a guard pose', metal: 'plate seams, brass rings and bands' },
-  hook: 'a plated ball with fists raised in guard at stage 1; one huge plated fist at stage 2',
+  hook: 'a plated ball with fists raised in guard at stage 1; two big plated fists held in a boxing guard at stage 2',
   anchors: [
     'steel-blue plate seams',
     'cream face with a blunt snout and brass nose cap',
     'red knuckle plates',
   ],
-  eyes: 'keen (lidded, determined), two, set back on the head; a short mouth line under the snout',
+  eyes: 'keen (lidded) with a brow line slanting down to the snout for a determined look; a short mouth line under the snout',
   stages: [
     {
       formId: formId('curlguard'),
@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'metal'],
       change:
-        'stands with broad shoulders and a small head; the near fist grows huge, with red knuckle plates',
+        'stands upright on two legs with a plated barrel chest; both fists grow big, with red knuckle plates, held in a boxing guard (rear fist high by the snout, lead fist forward)',
       anatomy: ['hands', 'legs', 'tail', 'claws'],
     },
   ],

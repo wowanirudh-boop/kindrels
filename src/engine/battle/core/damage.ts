@@ -13,6 +13,7 @@
  */
 import type { TypeId } from '../../../contracts/ids';
 import type { MoveCategory } from '../../../contracts/move';
+import { effectiveLevel } from '../../progression/stats';
 import {
   CRIT_MUL,
   DAMAGE_BASE_ADD,
@@ -23,7 +24,6 @@ import {
   STAB_MUL,
   STAGE_LIMIT,
 } from './constants';
-import { effectiveLevel } from './stats';
 
 /** The level term of the damage formula. */
 export function levelFactor(level: number): number {

@@ -1,14 +1,23 @@
 /**
- * Browser entry for the save benchmark (run by chromium.mjs). It times the 1,500-Kindrel
+ * Browser entry for the save benchmark (run by tests/e2e/saves.spec.ts). It times the 1,500-Kindrel
  * round trip: engine only (encode, checksum, parse, validate) and through IndexedDB.
  */
+
+import {
+  readStoredKindrel,
+  writeStoredKindrel,
+} from '../../../../src/engine/progression/kindrel/storageSlice';
 import { createRng } from '../../../../src/engine/rng';
 import { createSaveSystem, type SaveStorage } from '../../../../src/engine/save';
 import { BLOBS_STORE, createIndexedDbStorage, createMemoryStorage } from '../../../../src/platform/storage';
-import { collectionSlice } from '../collectionSlice';
-import { MAX_STORED_KINDRELS, maxCollection } from '../maxKindrel';
+import { collectionSlice, verboseCollectionSlice } from '../collectionSlice';
+import { MAX_STORED_KINDRELS, maxCollection, maxKindrels } from '../maxKindrel';
+
+/** 'compact': the real `storage` slice (encoded records); 'verbose': the version-1 stand-in. */
+export type BenchFormat = 'compact' | 'verbose';
 
 export interface BenchResult {
+  format: BenchFormat;
   kindrels: number;
   chars: number;
   bytes: number;
@@ -19,14 +28,25 @@ export interface BenchResult {
   /** IndexedDB alone: one rotate (write with backup) and one read of the same text. */
   idbRotateMs: number[];
   idbGetMs: number[];
+  /** Compact only: decoding every record to a Kindrel, and encoding them back. */
+  decodeMs: number[];
+  encodeMs: number[];
 }
 
-async function time(storage: SaveStorage, runs: number, count: number): Promise<number[]> {
-  const saves = createSaveSystem({ storage, slices: [collectionSlice], gameVersion: 'bench' });
+async function time(
+  storage: SaveStorage,
+  runs: number,
+  count: number,
+  format: BenchFormat,
+): Promise<number[]> {
+  const rng = createRng(1500).fork('fixture');
+  const saves =
+    format === 'compact'
+      ? createSaveSystem({ storage, slices: [collectionSlice], gameVersion: 'bench' })
+      : createSaveSystem({ storage, slices: [verboseCollectionSlice], gameVersion: 'bench' });
   const game = saves.newGame(1);
-  saves
-    .handle(game, collectionSlice)
-    .set({ kindrels: maxCollection(createRng(1500).fork('fixture'), count) });
+  if (format === 'compact') saves.handle(game, collectionSlice).set({ kindrels: maxCollection(rng, count) });
+  else saves.handle(game, verboseCollectionSlice).set({ kindrels: maxKindrels(rng, count) });
   const out: number[] = [];
   for (let i = 0; i < runs; i++) {
     const t0 = performance.now();
@@ -38,12 +58,16 @@ async function time(storage: SaveStorage, runs: number, count: number): Promise<
   return out;
 }
 
-export async function runBench(runs = 5, count = MAX_STORED_KINDRELS): Promise<BenchResult> {
+export async function runBench(
+  runs = 5,
+  count = MAX_STORED_KINDRELS,
+  format: BenchFormat = 'compact',
+): Promise<BenchResult> {
   const memory = createMemoryStorage();
-  const memoryMs = await time(memory, runs, count);
+  const memoryMs = await time(memory, runs, count, format);
   const text = (await memory.get('slot:0')) ?? '';
   const idb = await createIndexedDbStorage('kindrels-bench');
-  const indexedDbMs = await time(idb, runs, count);
+  const indexedDbMs = await time(idb, runs, count, format);
   const idbRotateMs: number[] = [];
   const idbGetMs: number[] = [];
   for (let i = 0; i < runs; i++) {
@@ -56,7 +80,21 @@ export async function runBench(runs = 5, count = MAX_STORED_KINDRELS): Promise<B
   }
   await idb.delete('raw');
   await idb.delete('raw.backup');
+  const decodeMs: number[] = [];
+  const encodeMs: number[] = [];
+  if (format === 'compact') {
+    const records = maxCollection(createRng(1500).fork('fixture'), count);
+    for (let i = 0; i < runs; i++) {
+      let t0 = performance.now();
+      const ks = records.map(readStoredKindrel);
+      decodeMs.push(performance.now() - t0);
+      t0 = performance.now();
+      ks.map(writeStoredKindrel);
+      encodeMs.push(performance.now() - t0);
+    }
+  }
   return {
+    format,
     kindrels: count,
     chars: text.length,
     bytes: new TextEncoder().encode(text).length,
@@ -64,6 +102,8 @@ export async function runBench(runs = 5, count = MAX_STORED_KINDRELS): Promise<B
     indexedDbMs,
     idbRotateMs,
     idbGetMs,
+    decodeMs,
+    encodeMs,
   };
 }
 

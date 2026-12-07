@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('shagling'),
-  version: 2,
+  version: 3,
   concept: 'A shaggy pack-yak whose back wool sets into slate ledges, one more terrace each stage.',
   inspiration: [
     'high-mountain yak and its long wool fringe',
@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal', 'rock'],
-      change: 'longer legs and body; adds back-swept cream horns; three steps',
+      change:
+        'long legs and a raised neck; rears up with one forehoof lifted as if climbing a ledge; adds back-swept cream horns; three steps',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {
@@ -51,7 +52,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['normal', 'rock'],
-      change: 'heavy pillar legs, head carried low; four steps make the whole back a staircase',
+      change:
+        'heavy pillar legs; the head drops low behind thick curled ram horns; four steps make the whole back a staircase',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],

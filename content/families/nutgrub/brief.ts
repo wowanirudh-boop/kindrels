@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('nutgrub'),
-  version: 1,
+  version: 2,
   concept:
     'A beetle line that carries one seed through its life; the seed sprouts on its back and becomes a sapling.',
   inspiration: [
@@ -14,15 +14,16 @@ export const brief: FamilyBrief = {
   habitats: ['sinkholes', 'forest floor under the ruins'],
   plan: 'insect',
   motion: 'bob idle; pounce attack (Grovescarab slams)',
-  typeLogic: 'Bug: a grub and then a beetle. Grass: the seed it carries sprouts and roots into its shell.',
+  typeLogic:
+    'Bug: a grub and then a long-legged beetle. Grass: the seed it carries sprouts, and finally opens into leaf wing cases and a flowering horn.',
   palette: { base: '#3F9A5C', second: '#F3DDA8', accent: '#B4E04E', extra: '#A86A3A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    bug: 'banded segments, a domed shell, six thin jointed legs',
-    grass: 'leaf ovals and a sprouting sapling',
+    bug: 'banded segments, an oval beetle body raised on six jointed legs, wing cases',
+    grass: 'leaf-shaped wing cases with veins, a sprouting seed and a flower',
   },
-  hook: 'one seed, hugged, then carried on the back, then grown into a sapling',
-  anchors: ['green shell or segments with cream bands', 'brown seed with a lime sprout', 'glossy bead eyes'],
+  hook: 'one seed, hugged, then carried on the back, then opened into leaf wing cases',
+  anchors: ['green body with a cream belly band', 'brown seed with a lime sprout', 'glossy bead eyes'],
   eyes: 'bead (large, glossy, dark), two; a small smile line on the grub',
   stages: [
     {
@@ -54,16 +55,17 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'grass'],
-      change: 'the seed splits and a sapling with a round leafy crown grows from it; a short front horn',
-      anatomy: ['legs', 'jaws', 'horns'],
+      change:
+        'the seed opens into two leaf-shaped wing cases held up from the back; a woody horn grows from the head and ends in a flower',
+      anatomy: ['legs', 'jaws', 'horns', 'wings'],
     },
   ],
   lookAlikeWatch: [
     'Danger list: a dung beetle rolling a mud ball. The seed is never rolled on the ground; it is hugged, then carried on top, and it is plainly a seed with leaves.',
     'No psychic cues (no sun disc, no glowing orb); the shell is green, not gold.',
-    'Archetypes avoided: a mushroom-backed crab; a turtle with a tree on its shell (no shell plates, six legs, beetle head).',
+    'Archetypes avoided: a mushroom-backed crab; a turtle or quadruped with a tree or bulb on its back (no dome reaching the ground, no tree: the body is raised on six legs and the plant parts are wing cases and a flower).',
   ],
   nameNotes: 'Nut + grub; seed + roller (it rolls the seed between its legs when it sits); grove + scarab.',
   alternates: ['Seedgrub', 'Saplingbeetle'],
-  lore: 'Where a Grovescarab finally settles to sleep, a grove grows.',
+  lore: 'Where a Grovescarab sheds its leaf wing cases in autumn, a grove grows.',
 };
