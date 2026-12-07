@@ -81,7 +81,11 @@ function coil(cx: number, cy: number, r: number, turns = 2.2) {
     const sn = Math.sin(a) * 0.92;
     return `M${r1(cx + c * r * 0.68)} ${r1(cy + sn * r * 0.68)}L${r1(cx + c * r * 0.97)} ${r1(cy + sn * r * 0.97)}`;
   });
-  return [sub(el('base', cx, cy, r * 1.06, r * 0.98), 0.5), lw(`M${pts.join('L')}`, 1), lw(growth.join(''), 0.6)];
+  return [
+    sub(el('base', cx, cy, r * 1.06, r * 0.98), 0.5),
+    lw(`M${pts.join('L')}`, 1),
+    lw(growth.join(''), 0.6),
+  ];
 }
 
 /** Two eye stalks with bulb tips and two short lower feelers. */
@@ -148,13 +152,6 @@ const peatsnail = form({
         [18, 15, 4],
         [36, 20, -3],
       ]),
-    ),
-    pc(
-      'mantle',
-      'body',
-      4,
-      sub(el('second', 52, -38, 18, 10, -20), 0.5),
-      lw('M42 -34Q52 -30 62 -38', 0.55),
     ),
     pc(
       'grass',

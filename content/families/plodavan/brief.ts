@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('plodavan'),
   version: 1,
   concept:
-    'The wanderer legendary: a gentle giant grazer that walks the sea floor beneath the Sky Shelf with its head among the islands, cream-woolled, on banded stilt legs, carrying three cumulus wool tufts on its back that islanders mistake for weather.',
+    'The wanderer legendary: a gentle giant grazer that walks the sea floor beneath the Sky Shelf with its head among the islands, cream-woolled and shaggy-maned, on long stilt legs, carrying three cumulus wool tufts on its back that islanders mistake for weather.',
   inspiration: [
     'giraffes and long-necked browsers (stilt legs, a near-vertical neck, a small head)',
     'llama and alpaca wool and soft ears',
@@ -22,10 +22,11 @@ export const brief: FamilyBrief = {
   shapeCues: {
     normal: 'plain round wool masses and soft wedges in warm cream, three soft cumulus puffs on the back',
   },
-  hook: 'three flat-based cumulus wool tufts riding the back, under a near-vertical neck with a small soft-eared head',
+  hook: 'three billowy flat-based cumulus wool tufts riding the back with a trailing mist wisp, under a tall neck with a long shaggy front mane',
   anchors: [
     'cream wool with a scalloped fringe',
-    'taupe-banded stilt legs on round pads',
+    'long stilt legs: woolly upper legs, bare taupe shanks, wool feathering over split hooves',
+    'a long shaggy wool mane down the front of the neck and a tufted tail',
     'small llama-like head with long soft ears and a pink nose',
   ],
   eyes: 'gentle and heavy-lidded, small, on the side of the head',
@@ -38,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change:
-        'single form: a woolly long-necked grazer on banded stilt legs, with three cumulus wool tufts along its back',
+        'single form: a woolly long-necked grazer in a slow stride on stilt legs with feathered split hooves, a shaggy front mane, and three billowy cumulus tufts trailing mist along its back',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],
