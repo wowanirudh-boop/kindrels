@@ -102,6 +102,15 @@ export class GameAudio {
     if (s && e) e.music.play(s);
   }
 
+  schedulerStats(): { ticks: number; busyMs: number; maxMs: number } | null {
+    return this.engine ? { ...this.engine.music.stats } : null;
+  }
+
+  /** The track the engine is playing, if it runs. */
+  get playing(): string | null {
+    return this.engine?.music.current ?? null;
+  }
+
   /** The theme that is wanted now (tests). */
   get theme(): string | null {
     return this.wanted;
@@ -216,7 +225,14 @@ let shared: GameAudio | null = null;
 /** The page's audio facade (idle in Node and where Web Audio is missing). */
 export function gameAudio(): GameAudio {
   if (!shared) {
-    shared = new GameAudio(typeof window === 'undefined' ? null : getAudio());
+    // Browser checks run silent (no engine, no scheduling) so audio cannot skew other specs'
+    // timing; a spec that wants sound passes `&audio=1`. Themes are still chosen and logged.
+    const silent =
+      __TEST_HOOKS__ &&
+      typeof navigator !== 'undefined' &&
+      navigator.webdriver === true &&
+      !new URLSearchParams(location.search).has('audio');
+    shared = new GameAudio(typeof window === 'undefined' || silent ? null : getAudio());
     if (__TEST_HOOKS__ && typeof window !== 'undefined') installAudioTestApi(shared);
   }
   return shared;
@@ -225,6 +241,10 @@ export function gameAudio(): GameAudio {
 /** What the browser checks read (`__TEST_HOOKS__` builds only). */
 export interface AudioTestApi {
   theme(): string | null;
+  /** The track the engine is actually playing (null when silent or locked). */
+  playing(): string | null;
+  /** The music scheduler's main-thread cost so far. */
+  schedulerStats(): { ticks: number; busyMs: number; maxMs: number } | null;
   log(): string[];
   lowHp(): boolean;
   levels(): MixLevels;
@@ -241,6 +261,8 @@ declare global {
 function installAudioTestApi(a: GameAudio): void {
   window.__kindrelsAudio = {
     theme: () => a.theme,
+    playing: () => a.playing,
+    schedulerStats: () => a.schedulerStats(),
     log: () => [...a.log],
     lowHp: () => a.lowHpActive,
     levels: () => a.getLevels(),

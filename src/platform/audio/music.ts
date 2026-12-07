@@ -53,6 +53,8 @@ export interface PlayOptions {
 export class MusicPlayer {
   private tracks: Track[] = [];
   private timer: unknown = null;
+  /** Scheduler cost: ticks run and their total main-thread time, ms (profiling and tests). */
+  readonly stats = { ticks: 0, busyMs: 0, maxMs: 0 };
 
   constructor(
     private readonly ctx: BaseAudioContext,
@@ -136,6 +138,17 @@ export class MusicPlayer {
 
   /** Schedules what is due; drops finished tracks. Public for tests. */
   tick(): void {
+    const t0 = typeof performance === 'undefined' ? 0 : performance.now();
+    this.schedule();
+    if (t0) {
+      const ms = performance.now() - t0;
+      this.stats.ticks++;
+      this.stats.busyMs += ms;
+      this.stats.maxMs = Math.max(this.stats.maxMs, ms);
+    }
+  }
+
+  private schedule(): void {
     const now = this.ctx.currentTime;
     const until = now + LOOKAHEAD_S;
     for (const t of this.tracks) {
