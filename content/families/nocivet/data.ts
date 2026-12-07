@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Nocivet',
         types: ['dark'],
         base: {
-          hp: 45,
-          atk: 66,
-          def: 60,
-          spa: 43,
-          spd: 43,
-          spe: 53,
+          hp: 47,
+          atk: 70,
+          def: 47,
+          spa: 45,
+          spd: 46,
+          spe: 55,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 30,
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dim-thoughts',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crag-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 127,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -179,23 +179,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'clear-mind',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 298,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 322,
             moveId: 'midnight-requiem',
           },
           {
+            level: 322,
+            moveId: 'grim-reckoning',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'sand-call',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'sly-nip',
-          'dim-thoughts',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
           'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'geode-glint',
+          'inner-force',
           'quick-step',
-          'rubble-toss',
+          'sweep-kick',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'calm-focus',
+          'kinetic-shove',
           'umbral-wave',
-          'crag-crash',
-          'mindfield-weave',
           'crushing-hug',
-          'crystal-ray',
+          'mindfield-weave',
           'echo-burst',
+          'guard-breaker',
+          'steady-breath',
           'eclipse-rend',
           'dark-scheme',
-          'monolith-drop',
+          'mountain-breaker',
           'all-in-rush',
-          'clear-mind',
-          'grim-reckoning',
+          'telekinetic-slam',
           'midnight-requiem',
-          'titan-press',
-          'landslip-barrage',
+          'grim-reckoning',
+          'grand-clamour',
+          'vanguard-smash',
           'bracing-stance',
           'mind-tempest',
-          'sand-call',
+          'titan-press',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Shadivet',
         types: ['dark'],
         base: {
-          hp: 62,
-          atk: 92,
-          def: 83,
-          spa: 60,
-          spd: 60,
-          spe: 73,
+          hp: 65,
+          atk: 97,
+          def: 65,
+          spa: 63,
+          spd: 63,
+          spe: 77,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 50,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dim-thoughts',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crag-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 127,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -412,23 +412,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'clear-mind',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 298,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 322,
             moveId: 'midnight-requiem',
           },
           {
+            level: 322,
+            moveId: 'grim-reckoning',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'sand-call',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'sly-nip',
-          'dim-thoughts',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
           'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'geode-glint',
+          'inner-force',
           'quick-step',
-          'rubble-toss',
+          'sweep-kick',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'calm-focus',
+          'kinetic-shove',
           'umbral-wave',
-          'crag-crash',
-          'mindfield-weave',
           'crushing-hug',
-          'crystal-ray',
+          'mindfield-weave',
           'echo-burst',
+          'guard-breaker',
+          'steady-breath',
           'eclipse-rend',
           'dark-scheme',
-          'monolith-drop',
+          'mountain-breaker',
           'all-in-rush',
-          'clear-mind',
-          'grim-reckoning',
+          'telekinetic-slam',
           'midnight-requiem',
-          'titan-press',
-          'landslip-barrage',
+          'grim-reckoning',
+          'grand-clamour',
+          'vanguard-smash',
           'bracing-stance',
           'mind-tempest',
-          'sand-call',
+          'titan-press',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -498,12 +498,12 @@ export const FAMILY = defineFamily(
         name: 'Umbrivet',
         types: ['dark', 'psychic'],
         base: {
-          hp: 75,
-          atk: 111,
-          def: 101,
-          spa: 82,
-          spd: 73,
-          spe: 88,
+          hp: 79,
+          atk: 117,
+          def: 78,
+          spa: 86,
+          spd: 77,
+          spe: 93,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 65,
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -577,11 +577,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crag-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
-            moveId: 'midnight-requiem',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -673,44 +673,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'sly-nip',
-          'granite-set',
+          'battle-cry',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'pebble-shot',
+          'snap-jab',
           'cheap-shot',
           'hold-fast',
           'thought-lance',
-          'rubble-toss',
           'shade-swipe',
+          'starshard-toss',
           'calm-focus',
           'rolling-charge',
           'gloom-pulse',
-          'boulder-roll',
+          'ecliptic-swing',
           'goad',
           'crushing-hug',
           'mind-spike',
           'bolide-crash',
           'mindfield-weave',
           'umbral-wave',
-          'crag-crash',
+          'guard-breaker',
           'clear-mind',
           'all-in-rush',
           'dark-scheme',
-          'monolith-drop',
+          'mountain-breaker',
           'eclipse-rend',
           'grand-clamour',
           'grim-reckoning',
-          'landslip-barrage',
           'midnight-requiem',
+          'singularity-crush',
           'bracing-stance',
           'mind-tempest',
-          'singularity-crush',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],
@@ -743,7 +743,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nocivet:
-    'A smoky slate night-canopy genet whose pale flank spots wax into silver-white crescent moons; at the last stage it sits up like a watcher on a branch and its silver-banded tail coils into a full moon.',
+    'A smoke-grey night-canopy genet whose pale flank spots wax into silver-white crescent moons; at the last stage it sits up like a watcher on a branch and its silver-banded tail coils into a full moon.',
   shadivet: 'Long, low stalking body with a pointed snout.',
   umbrivet:
     'Sits up on its haunches with the head high and a pale throat ruff. Canopy folk count the crescents on a Shadivet to tell its age, one per moon it has hunted under.',

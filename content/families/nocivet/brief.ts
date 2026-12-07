@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('nocivet'),
   version: 2,
   concept:
-    'A smoky slate night-canopy genet whose pale flank spots wax into silver-white crescent moons; at the last stage it sits up like a watcher on a branch and its silver-banded tail coils into a full moon.',
+    'A smoke-grey night-canopy genet whose pale flank spots wax into silver-white crescent moons; at the last stage it sits up like a watcher on a branch and its silver-banded tail coils into a full moon.',
   inspiration: [
     'genets and civets: long low body, pointed snout, tall ears, long banded tail',
     'moon phases: a spot, a crescent, a full circle',
@@ -21,12 +21,13 @@ export const brief: FamilyBrief = {
   palette: { base: '#5D586C', second: '#C4BED0', accent: '#EEF1F8', extra: '#A47CC8' },
   typeCueSlot: 'accent',
   shapeCues: {
-    dark: 'silver-white crescent-moon flank marks on smoky slate fur and a tail that hooks up over the back',
-    psychic: 'the tail coiled into a full circle round a pale moon disc with a lilac crescent; glowing lilac eyes',
+    dark: 'silver-white crescent-moon flank marks on smoke-grey fur and a tail that hooks up over the back',
+    psychic:
+      'the tail coiled into a full circle round a pale moon disc with a lilac crescent; glowing lilac eyes',
   },
   hook: 'a long silver-banded tail that rises in a hook and finally coils round a full moon behind a sitting genet',
   anchors: [
-    'smoky slate fur with lavender-grey underparts, lip and spots',
+    'smoke-grey fur with lavender-grey underparts, lip and spots',
     'tall rounded ears with pale insides',
     'spots that become silver-white crescents; a silver-banded tail',
   ],
@@ -69,7 +70,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Roster: other dark quadrupeds and the upright masked genet thief; keep the banded tail and the sitting moon-coil pose as the hook, never a flame or a scythe.',
-    'Archetypes avoided: a sleek black cat or fox standing tall with glowing yellow or gold rings on its ears, legs and tail (here the coat is smoky slate, the markings silver-white crescents, no rings on ears or legs, and the final form sits); a red-tufted dark fox; a black panther with a jewel.',
+    'Archetypes avoided: a sleek black cat or fox standing tall with glowing yellow or gold rings on its ears, legs and tail (here the coat is smoke-grey, the markings silver-white crescents, no rings on ears or legs, and the final form sits); a red-tufted dark fox; a black panther with a jewel.',
     'No forehead marks and no gold or yellow on the coat: the moon motif lives on the flanks, the haunch and the tail only.',
   ],
   nameNotes: 'Nocturnal + civet; shadow + civet; gloaming + civet. Shared "-ivet" ending.',

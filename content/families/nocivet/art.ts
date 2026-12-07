@@ -18,7 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'nocivet';
-/** Smoky slate fur, lavender-grey underparts and spots, silver-white moons and bands, lilac eyes. */
+/** Smoke-grey fur, lavender-grey underparts and spots, silver-white moons and bands, lilac eyes. */
 const palette = { base: '#5D586C', second: '#C4BED0', accent: '#EEF1F8', extra: '#A47CC8' };
 const fur = { surface: 'fur' } as const;
 type T = [number, number, number];

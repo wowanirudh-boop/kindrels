@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/shockbarb/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shockbarb:
-    'A fighting fish of the Iron Capital foundry channels: a red betta that flares a dark gill beard and fins rimmed with yellow zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
+    'A fighting fish of the Iron Capital foundry channels: a deep cobalt betta with iridescent violet fins that flares an inky gill beard rimmed with electric cyan-white zigzags that crackle when it squares up; grown, it spreads a half-moon tail, a sail dorsal and a beard that frames its head like a mane.',
   shockveil:
-    'Full display: the tail opens into a half-moon fan, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and long ventral streamers hang below. Foundry hands keep a Shockbarb in a jar on the windowsill: when it flares and crackles, a stranger is coming up the stairs.',
+    'Full display: the tail opens into a half-moon fan that blooms from cobalt to violet, a tall sail dorsal and a long anal fin spread the outline into a D, the beard flares round the head like a mane and broad ventral fins sweep back along the belly. Foundry hands keep a Shockbarb in a jar on the windowsill: when it flares and crackles blue-white, a stranger is coming up the stairs.',
 };

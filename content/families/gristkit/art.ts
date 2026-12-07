@@ -50,7 +50,7 @@ function spine(pts: Pt[], n: number): { x: number; y: number; r: number; nx: num
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     const tx = (b[0] - a[0]) / l;
     const ty = (b[1] - a[1]) / l;
-    return { x, y, r, nx: -ty, ny: tx, tx, ty };
+    return { x, y, r, nx: ty, ny: -tx, tx, ty };
   });
 }
 
@@ -66,7 +66,7 @@ function comb(pts: Pt[], locks: number, rake: number) {
     const w = q.r * (side === 1 ? 1 : 0.75) * k;
     return [q.x + side * q.nx * w + q.tx * lean * q.r, q.y + side * q.ny * w + q.ty * lean * q.r];
   };
-  const edge = (side: 1 | -1) => s.map((_, i) => (i % 2 === 0 && i > 0 ? at(i, side, 1.12, rake) : at(i, side, 0.62, 0)));
+  const edge = (side: 1 | -1) => s.map((_, i) => (i % 2 === 0 && i > 0 ? at(i, side, 1.3, rake) : at(i, side, 0.6, 0)));
   const end = s[s.length - 1] as (typeof s)[number];
   const tip: XY = [end.x + end.tx * end.r * 1.1, end.y + end.ty * end.r * 1.1];
   const blade = `M${[...edge(1), tip, ...edge(-1).reverse()].map((p) => P(...p)).join('L')}Z`;
@@ -74,9 +74,9 @@ function comb(pts: Pt[], locks: number, rake: number) {
   let tips = '';
   const ends: { p: XY; a: number }[] = [];
   for (let i = 2; i < s.length; i += 2) {
-    const a = at(i - 1, 1, 0.86, 0.2);
-    const b = at(i, 1, 1.12, rake);
-    const c = at(Math.min(s.length - 1, i + 1), 1, 0.86, -0.2);
+    const a = at(i - 1, 1, 0.96, 0.55);
+    const b = at(i, 1, 1.3, rake);
+    const c = at(Math.min(s.length - 1, i + 1), 1, 0.96, 0.15);
     tips += `M${P(...a)}L${P(...b)}L${P(...c)}Z`;
     const q = s[i] as (typeof s)[number];
     ends.push({ p: b, a: (Math.atan2(q.ny + q.ty * rake * 0.6, q.nx + q.tx * rake * 0.6) * 180) / Math.PI });
@@ -106,10 +106,10 @@ const spark = (x: number, y: number, a: number, len = 22): Prim => {
 
 /** The parasol tail: a flat combed blade, a dark shaft along its middle, pale hair tips, sparks on some locks. */
 const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
-  const c = comb(pts, locks, 0.6);
+  const c = comb(pts, locks, 1.0);
   return [
     pa('base', c.blade),
-    mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(5, r * 0.22)])))),
+    mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
     mk(pa('extra', c.tips)),
     ...sparkAt.map((i) => {
       const e = c.ends[i] as (typeof c.ends)[number];
@@ -158,8 +158,8 @@ const gristkit = form({
           [36, -164, 30],
           [62, -136, 16],
         ],
-        6,
-        [0, 2, 4],
+        8,
+        [1, 4, 7],
       ),
     ),
     pc('legF', 'legBN', 1, ...hind([-44, -50], [-22, -24], [-50, -10], 20, 12, 40)),
@@ -168,10 +168,9 @@ const gristkit = form({
       'body',
       'body',
       2,
-      { belly: { fill: 'extra', depth: 0.12 } },
+      fur,
       el('base', -4, -56, 64, 34, 6),
-      mk(pa('second', 'M-72 -60Q-40 -100 10 -96Q50 -92 70 -64L60 -60Q30 -74 -2 -74Q-40 -72 -66 -48Z')),
-      mk(pa('extra', 'M-62 -46Q-10 -74 58 -58L56 -50Q-8 -64 -60 -38Z')),
+      mk(pa('extra', 'M-62 -50Q-10 -78 58 -62L56 -50Q-8 -66 -60 -38Z')),
     ),
     pc('leg', 'legFN', 3, ...hind([-32, -46], [-8, -22], [-36, -10], 20, 12, 44)),
     pc('arm', 'armN', 4, ...foreleg([56, -48], [60, -24], [64, -8], 11)),
@@ -194,6 +193,7 @@ const gristkit = form({
   hook: 'a broad, flat, sparse-haired tail arched over its back as a sunshade, small sparks at the hair tips',
   k: 0.9,
   dx: 2,
+  dy: -1.5,
 });
 
 /* ------------------------------------------------ stage 2: Gristshade, an upright sentinel */
@@ -222,8 +222,8 @@ const gristshade = form({
           [76, -206, 30],
           [96, -170, 16],
         ],
-        7,
-        [0, 2, 4, 6],
+        9,
+        [1, 4, 6, 8],
       ),
     ),
     pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 17, 12, 44)),
@@ -232,7 +232,7 @@ const gristshade = form({
       'body',
       'body',
       3,
-      { belly: { fill: 'extra', depth: 0.14 } },
+      fur,
       el('base', 0, -112, 32, 68, 4),
       mk(pa('second', 'M-30 -150Q-36 -110 -26 -60L-14 -56Q-22 -104 -18 -150Z')),
       mk(pa('extra', 'M-22 -160Q-14 -112 -2 -70L-12 -66Q-26 -110 -32 -152Z')),
@@ -263,7 +263,7 @@ const gristshade = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'stands bolt upright as a sentinel under its broad flat tail, fanned right over its head as a sparking sunshade',
-  k: 0.88,
+  k: 0.84,
   dx: -6,
 });
 

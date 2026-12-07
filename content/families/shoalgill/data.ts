@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/shoalgill/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -743,9 +743,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shoalgill:
-    "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a giant armoured with rows of broad bony plates like a barge hull.",
+    "A canal sturgeon that noses through the silt under the capital's lock gates; the bony scutes along its back and flanks stand in rows like the rivets of the canal walls, and each stage grows longer and more armoured until Sterngill, a long, low giant with a pointed rostrum, dangling barbels, a small toothless mouth tucked underneath and rows of broad bony plates like a barge hull.",
   sluicegill:
-    'Grows long and lean and dives nose-down to the silt: a long shovel snout trailing long barbels, the tail lobe high behind, the pectoral fins swept back like glider wings, and a second row of rivet scutes along the flank.',
+    'Grows long and lean and dives nose-down to the silt: a long shovel snout trailing long barbels ahead of a small toothless mouth, the tail lobe high behind, the pectoral fins swept back like glider wings, and a second row of rivet scutes along the flank.',
   sterngill:
-    'A hump-backed giant rising nose-up like a barge bow: the flank row broadens into bony plates, a belly row appears, the back scutes grow tall, broad keel-like pectoral fins spread down and the tube mouth hangs pushed out to feed. Lock keepers count the scutes of the Shoalgill they pass; a Sterngill with a full row is older than the canal.',
+    'A long, low giant cruising level over the silt like a barge: the rostrum grows long and pointed with dangling barbels, the small toothless mouth pushes its soft lips out underneath, the flank row broadens into bony plates, a belly row appears, the back scutes grow tall and broad keel-like pectoral fins spread down. Lock keepers count the scutes of the Shoalgill they pass; a Sterngill with a full row is older than the canal.',
 };

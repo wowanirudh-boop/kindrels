@@ -201,14 +201,28 @@ function sturgeon(o: Sturgeon, hook: string) {
       `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
     ),
     // A small, toothless mouth set well back under the head, behind the barbels.
-    sub(el('second', ...hp(S * 0.04, H * 0.66).map(r), r(Math.max(7, H * 0.18)), r(Math.max(5.5, H * 0.1)), o.pitch), 0.45),
+    sub(
+      el(
+        'second',
+        ...hp(S * 0.04, H * 0.66).map(r),
+        r(Math.max(7, H * 0.18)),
+        r(Math.max(5.5, H * 0.1)),
+        o.pitch,
+      ),
+      0.45,
+    ),
     lw(`M${Q(-H * 0.12, -H * 0.62)}Q${Q(H * 0.15, 0)} ${Q(-H * 0.14, H * 0.64)}`, 0.8),
     lw(`M${Q(S * 0.3, -H * 0.5)}Q${Q(S * 0.7, -H * 0.26)} ${Q(S * 0.94, -H * 0.04)}`, 0.6),
   ];
   if (o.tubeMouth) {
     // Adults push the soft, toothless lips out a little: a pale lip line under the small mouth.
     const [m2x, m2y] = hp(S * 0.04, H * 0.8);
-    face.push(lw(`M${r(m2x - H * 0.16)} ${r(m2y - 2)}Q${r(m2x)} ${r(m2y + H * 0.1)} ${r(m2x + H * 0.16)} ${r(m2y - 2)}`, 0.7));
+    face.push(
+      lw(
+        `M${r(m2x - H * 0.16)} ${r(m2y - 2)}Q${r(m2x)} ${r(m2y + H * 0.1)} ${r(m2x + H * 0.16)} ${r(m2y - 2)}`,
+        0.7,
+      ),
+    );
   }
   pieces.push(px('face', 'head', 5, { ...hide, belly: { fill: 'second', depth: 0.22 } }, ...face));
 
