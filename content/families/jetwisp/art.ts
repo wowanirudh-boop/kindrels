@@ -71,12 +71,15 @@ interface Swift {
   tail: [XY, XY, XY, number];
   tilt: number;
   streamers?: ArtPiece;
+  /** Where the dangling feet sit (default: under the belly). */
+  feet?: XY;
 }
 
 function swift(o: Swift): ArtPiece[] {
   const [bx, by, brx, bry] = o.b;
   const [hx, hy, hr] = o.h;
   const [tr, t1, t2, tw] = o.tail;
+  const [fx, fy] = o.feet ?? [r(bx + brx * 0.2), r(by + bry * 0.9)];
   return [
     scythe('wingF', 'body', 1, ...o.wingF),
     px(
@@ -104,8 +107,8 @@ function swift(o: Swift): ArtPiece[] {
       'feet',
       'legFN',
       3,
-      sub(el('extra', r(bx + brx * 0.2), r(by + bry * 0.9), 12, 8), 0.5),
-      ...claws('extra', [[r(bx + brx * 0.2 + 8), r(by + bry * 0.9 + 2)]], 11, 60, 0.4),
+      sub(el('extra', fx, fy, 12, 8), 0.5),
+      ...claws('extra', [[fx + 8, fy + 2]], 11, 60, 0.4),
     ),
     px(
       'body',
@@ -153,13 +156,15 @@ function swift(o: Swift): ArtPiece[] {
   ];
 }
 
+/** The fledgling flutters upwards: body tipped steeply up, wings raised in a V, feet dangling. */
 const W1: Swift = {
-  b: [-8, -100, 64, 42],
-  h: [54, -126, 40],
-  wingF: [[0, -128], [-70, -210], 40, 14],
-  wingN: [[-6, -112], [-118, -176], 48, 18],
-  tail: [[-62, -92], [-124, -92], [-118, -62], 22],
-  tilt: -12,
+  b: [-6, -112, 58, 40],
+  h: [38, -172, 40],
+  wingF: [[6, -146], [58, -262], 36, -14],
+  wingN: [[-12, -132], [-74, -256], 44, 16],
+  tail: [[-40, -76], [-86, -34], [-52, -22], 20],
+  tilt: -52,
+  feet: [6, -76],
 };
 const jetwisp = form({
   id: 'jetwisp',
@@ -171,19 +176,19 @@ const jetwisp = form({
   eyes: {
     style: 'wide',
     at: [
-      [62, -136],
-      [82, -138],
+      [46, -182],
+      [66, -184],
     ],
     size: 22,
   },
-  head: [54, -126],
-  mouth: [100, -122],
-  center: [-8, -100],
+  head: [38, -172],
+  mouth: [84, -168],
+  center: [-6, -120],
   k: 1.0,
   dx: 4,
   motion: motion('hover', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'short swept crescent wings on a chubby swift chick',
+  hook: 'short crescent wings raised in a V as the chubby chick flutters upwards',
 });
 
 const W2: Swift = {
@@ -241,7 +246,7 @@ function streamers(): ArtPiece {
     'tail1',
     2.5,
     { surface: 'glossy', role: 'feature' },
-    pa('accent', tube(curl([-60, -96], [-96, -38], 34, 1.1, 8.5))),
+    pa('second', tube(curl([-60, -96], [-96, -38], 34, 1.1, 8.5))),
     sub(pa('base', tube(curl([-64, -108], [-130, -96], 40, 1.15, 9))), 0.5),
   );
 }

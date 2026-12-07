@@ -1,6 +1,8 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
+  claws,
   el,
   form,
   lf,
@@ -83,6 +85,36 @@ const foot = (fill: 'second' | 'base', hip: [number, number], t: number) =>
     footLen: t * 2.4,
   });
 
+/** The hedgehog face: an ear, a round cream head and a pointed snout with a dark nose. */
+const face = (hx: number, hy: number, hr: number, sx: number, sy: number): ArtPiece[] => [
+  pc(
+    'ear',
+    'earN',
+    5,
+    el('second', r(hx - hr * 0.35), r(hy - hr * 0.78), r(hr * 0.3), r(hr * 0.34), -20),
+    mk(el('extra', r(hx - hr * 0.3), r(hy - hr * 0.74), r(Math.max(7.5, hr * 0.16)), r(hr * 0.2), -20)),
+  ),
+  px(
+    'head',
+    'head',
+    6,
+    { surface: 'fur' },
+    ci('second', hx, hy, hr),
+    pa(
+      'second',
+      `M${r(hx + hr * 0.2)} ${r(hy - hr * 0.62)}Q${r(sx - hr * 0.5)} ${r(sy - hr * 0.5)} ${sx} ${sy}Q${r(sx - hr * 0.3)} ${r(sy + hr * 0.62)} ${r(hx + hr * 0.1)} ${r(hy + hr * 0.82)}Z`,
+    ),
+    sub(ci('extra', sx - 2, sy, Math.max(9, hr * 0.2)), 0.45),
+    ln(
+      `M${r(sx - hr * 0.3)} ${r(sy + hr * 0.3)}Q${r(sx - hr * 0.6)} ${r(sy + hr * 0.45)} ${r(sx - hr * 0.85)} ${r(sy + hr * 0.3)}`,
+    ),
+    lw(
+      `M${r(hx - hr * 0.6)} ${r(hy - hr * 0.5)}Q${r(hx - hr * 0.75)} ${r(hy)} ${r(hx - hr * 0.5)} ${r(hy + hr * 0.6)}`,
+      0.6,
+    ),
+  ),
+];
+
 interface Hog {
   /** Coat centre and radii. */
   c: [number, number, number, number];
@@ -158,32 +190,7 @@ function hog(o: Hog): ArtPiece[] {
       ),
     ),
     ...o.extras,
-    pc(
-      'ear',
-      'earN',
-      5,
-      el('second', r(hx - hr * 0.35), r(hy - hr * 0.78), r(hr * 0.3), r(hr * 0.34), -20),
-      mk(el('extra', r(hx - hr * 0.3), r(hy - hr * 0.74), r(Math.max(7.5, hr * 0.16)), r(hr * 0.2), -20)),
-    ),
-    px(
-      'head',
-      'head',
-      6,
-      { surface: 'fur' },
-      ci('second', hx, hy, hr),
-      pa(
-        'second',
-        `M${r(hx + hr * 0.2)} ${r(hy - hr * 0.62)}Q${r(sx - hr * 0.5)} ${r(sy - hr * 0.5)} ${sx} ${sy}Q${r(sx - hr * 0.3)} ${r(sy + hr * 0.62)} ${r(hx + hr * 0.1)} ${r(hy + hr * 0.82)}Z`,
-      ),
-      sub(ci('extra', sx - 2, sy, Math.max(9, hr * 0.2)), 0.45),
-      ln(
-        `M${r(sx - hr * 0.3)} ${r(sy + hr * 0.3)}Q${r(sx - hr * 0.6)} ${r(sy + hr * 0.45)} ${r(sx - hr * 0.85)} ${r(sy + hr * 0.3)}`,
-      ),
-      lw(
-        `M${r(hx - hr * 0.6)} ${r(hy - hr * 0.5)}Q${r(hx - hr * 0.75)} ${r(hy)} ${r(hx - hr * 0.5)} ${r(hy + hr * 0.6)}`,
-        0.6,
-      ),
-    ),
+    ...face(hx, hy, hr, sx, sy),
   ];
 }
 
@@ -254,31 +261,11 @@ function curl(x: number, y: number, R: number, a0: number, dir: 1 | -1): Prim {
   return sub(pa('base', tube(pts)), 0.5);
 }
 
-const H2: Hog = {
-  c: [-20, -132, 106, 106],
-  tips: [12, 36, 12],
-  h: [76, -80, 40],
-  snout: [144, -64],
-  feet: 15,
-  extras: [
-    px(
-      'burrs',
-      'body',
-      4.5,
-      { surface: 'matte', role: 'feature' },
-      ...burr(-60, -170, 15),
-      ...burr(6, -196, 13),
-      ...burr(-96, -112, 13),
-      ...burr(-14, -130, 12),
-    ),
-  ],
-  curls: [curl(-150, -150, 26, 0, -1), curl(-86, -250, 24, 90, 1), curl(40, -232, 20, 150, 1)],
-  sprouts: [
-    [-48, -240, -26, -262, 18],
-    [-130, -176, -160, -186, 16],
-    [44, -218, 66, -236, 15],
-  ],
-};
+/** Hurlbramble rears up on its hind feet: a tall bramble cape on its back, raised clawed arms and a bramble whip tail. */
+const arm = (z: number, id: string, bone: 'armN' | 'armF', x: number, y: number, x2: number, y2: number, t: number) =>
+  pc(id, bone, z, ca('second', x, y, x2, y2, t, t * 0.75), ...claws('extra', [[x2 + 4, y2 - 6], [x2 + 8, y2 + 4]], 14, -10));
+
+const C2: [number, number, number, number] = [-20, -150, 80, 112];
 const hurlbramble = form({
   id: 'hurlbramble',
   family,
@@ -286,23 +273,62 @@ const hurlbramble = form({
   surface: 'fur',
   cls: 'm',
   palette,
-  pieces: hog(H2),
+  pieces: [
+    px(
+      'tail',
+      'tail1',
+      0,
+      { surface: 'matte', role: 'feature' },
+      pa('base', tube([[-50, -56, 13], [-100, -26, 11], [-150, -26, 9], [-180, -56, 8], [-168, -88, 7], [-144, -80, 6]])),
+      ...burr(-118, -30, 14),
+      ...sprout(-176, -80, -200, -104, 16),
+    ),
+    arm(1, 'armF', 'armF', 20, -186, 84, -214, 13),
+    pc('footF', 'legBF', 1, ...foot('base', [-16, -48], 16).slice(0, 3)),
+    px(
+      'coat',
+      'body',
+      2,
+      { surface: 'matte', role: 'hook' },
+      pa('base', coat(...C2, -46, -252, 14, 40, 12)),
+      sub(pa('base', coat(-12, -138, 62, 90, -56, -236, 11, 30, 12)), 0.5),
+      curl(-74, -258, 24, 90, 1),
+      curl(-116, -150, 26, 0, -1),
+      ...stems(...C2, [-200, -160, -120]),
+      ...burr(-66, -196, 15),
+      ...burr(-30, -248, 13),
+      ...burr(-80, -116, 13),
+      ...sprout(-10, -276, 14, -300, 18),
+      ...sprout(-120, -206, -150, -218, 16),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { surface: 'fur' },
+      el('second', 18, -126, 50, 92, 12),
+      lw('M2 -170Q14 -150 6 -96', 0.6),
+    ),
+    pc('foot', 'legBN', 4, ...foot('second', [8, -44], 17)),
+    ...face(58, -232, 44, 134, -218),
+    arm(7, 'arm', 'armN', 34, -162, 100, -180, 15),
+  ],
   eyes: {
     style: 'round',
     at: [
-      [88, -94],
-      [111, -96],
+      [72, -247],
+      [96, -249],
     ],
     size: 25,
   },
-  head: [72, -84],
-  mouth: [126, -56],
-  center: [-10, -120],
-  k: 0.73,
+  head: [58, -232],
+  mouth: [118, -206],
+  center: [-10, -140],
+  k: 0.55,
   dx: 6,
   motion: motion('bob', 'pounce', 0.45, 0.035),
   anatomy: ['legs', 'claws'],
-  hook: 'a big bramble ball of long curling stems with seed burrs, on a hedgehog with a long snout',
+  hook: 'a hedgehog reared up on its hind feet under a tall bramble cape of curling stems and seed burrs',
 });
 
 export default {

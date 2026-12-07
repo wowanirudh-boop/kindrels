@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { form, lf, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'kirkskate';
 /** Pale lilac-grey, a moon-pale underside, stained-glass gold light, slate thorns and tendrils. */
@@ -10,18 +10,21 @@ const P = (p: XY) => `${r(p[0])} ${r(p[1])}`;
 
 /**
  * A frayed trailing edge from `a` to `b`: soft wisps of uneven length (`lens`, fractions of `len`)
- * trailing back towards -x, each curling outward at its tip (`sy` -1 up, 1 down).
+ * trailing along `dir` (default back towards -x), each curling to one side at its tip (`sy`).
  */
-function tatter(a: XY, b: XY, len: number, lens: number[], sy: 1 | -1) {
+function tatter(a: XY, b: XY, len: number, lens: number[], sy: 1 | -1, dir: XY = [-1, 0]) {
   const n = lens.length;
+  const [ux, uy] = dir;
+  const [vx, vy] = [uy, -ux];
+  const at = (p: XY, u: number, v: number): XY => [p[0] + ux * u + vx * v, p[1] + uy * u + vy * v];
   let d = '';
   for (let i = 0; i < n; i++) {
     const e0: XY = [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n];
     const e1: XY = [a[0] + ((b[0] - a[0]) * (i + 1)) / n, a[1] + ((b[1] - a[1]) * (i + 1)) / n];
     const l = len * (lens[i] ?? 1);
-    const tip: XY = [e0[0] - l, e0[1] + sy * l * 0.42];
-    d += `C${P([e0[0] - l * 0.45, e0[1] - sy * l * 0.05])} ${P([tip[0] + l * 0.05, tip[1] - sy * l * 0.32])} ${P(tip)}`;
-    d += `C${P([tip[0] + l * 0.3, tip[1] + sy * l * 0.02])} ${P([e1[0] - l * 0.4, e1[1] + sy * l * 0.15])} ${P(e1)}`;
+    const tip = at(e0, l, sy * l * 0.42);
+    d += `C${P(at(e0, l * 0.45, -sy * l * 0.05))} ${P(at(tip, -l * 0.05, -sy * l * 0.32))} ${P(tip)}`;
+    d += `C${P(at(tip, -l * 0.3, sy * l * 0.02))} ${P(at(e1, l * 0.4, sy * l * 0.15))} ${P(e1)}`;
   }
   return d;
 }
@@ -182,6 +185,10 @@ const kirkskate = form({
   hook: 'a pale skate disc with a raised ridge, a pointed snout and soft wisping edges, a thorny whip tail and trailing egg-case tendrils',
 });
 
+/**
+ * Kirkhaunt rears upright like a spire: snout up, wing tips raised high on both sides, its pale
+ * underside (nostrils, mouth, gill slits) turned to the viewer; the wisps hang down like a shroud.
+ */
 const kirkhaunt = form({
   id: 'kirkhaunt',
   family,
@@ -195,22 +202,24 @@ const kirkhaunt = form({
       'tail1',
       1,
       {},
-      ...pelvic(-62, -128, 32),
+      sub(lf('base', -6, -104, -46, -76, 22, -5), 0.45),
+      sub(lf('base', 6, -104, 46, -76, 22, 5), 0.45),
       ...tail(
         [
-          [-60, -128, 14],
-          [-100, -136, 11],
-          [-134, -152, 8.5],
-          [-160, -158, 7],
+          [0, -100, 14],
+          [8, -70, 11],
+          [-6, -42, 9],
+          [-36, -30, 7.5],
+          [-58, -40, 6.5],
         ],
         [
-          [-80, -140],
-          [-102, -148],
-          [-124, -160],
+          [4, -78],
+          [-2, -52],
+          [-30, -34],
         ],
         [
-          [-158, -158],
-          [-190, -168],
+          [-56, -40],
+          [-86, -56],
         ],
       ),
     ),
@@ -218,56 +227,46 @@ const kirkhaunt = form({
       'disc',
       'body',
       2,
-      { role: 'hook', belly: { fill: 'second', depth: 0.16 } },
-      disc(
-        [132, -130],
-        [-30, -244],
-        [-66, -128],
-        [10, -42],
-        [56, -172],
-        [82, -82],
-        50,
-        [1, 0.65, 0.85, 0.5],
-        [0.55, 0.8, 0.6, 1],
+      { role: 'hook' },
+      pa(
+        'base',
+        `M0 -268Q46 -206 132 -244${tatter([132, -244], [0, -100], 44, [0.8, 1, 0.7, 0.9], 1, [0.28, 0.96])}${tatter([0, -100], [-132, -244], 44, [0.9, 0.7, 1, 0.8], 1, [-0.28, 0.96])}Q-46 -206 0 -268Z`,
       ),
-      ridge(-62, 118, -130, 26),
-      lancet(-6, -176, 7, 22),
-      lancet(12, -182, 7, 26),
-      lancet(8, -64, 8, 24),
-      lancet(28, -70, 8, 30),
-      lancet(48, -76, 8, 24),
+      sub(pa('second', 'M0 -250Q30 -220 34 -170Q30 -122 0 -108Q-30 -122 -34 -170Q-30 -220 0 -250Z'), 0.35),
+      lancet(-96, -214, 6, 14, 0),
+      lancet(-76, -204, 7, 20, 0),
+      lancet(76, -204, 7, 20, 0),
+      lancet(96, -214, 6, 14, 0),
+      ln('M-14 -190Q0 -182 14 -190'),
+      ...[-162, -150, -138, -126].flatMap((y) => [
+        lw(`M-22 ${y}Q-14 ${y - 3} -8 ${y}`, 0.6),
+        lw(`M22 ${y}Q14 ${y - 3} 8 ${y}`, 0.6),
+      ]),
       ...thorns(
         [
-          [-40, -144],
-          [-18, -148],
-          [4, -150],
+          [-20, -244],
+          [20, -244],
         ],
-        10,
+        9,
       ),
-      lw('M30 -156Q2 -194 -20 -228', 0.6),
-      lw('M-10 -150Q-36 -170 -54 -186', 0.6),
-      lw('M60 -114Q40 -84 20 -56', 0.6),
-      lw('M100 -150Q106 -158 114 -156', 0.7),
     ),
-    px('lobes', 'head', 3, {}, ...lobes(118, -122, 24)),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [62, -146],
-      [84, -146],
+      [-15, -216],
+      [15, -216],
     ],
-    size: 26,
+    size: 24,
     iris: 'accent',
   },
-  head: [72, -138],
-  mouth: [120, -118],
-  center: [10, -128],
-  k: 0.73,
-  dx: 20,
+  head: [0, -214],
+  mouth: [0, -188],
+  center: [0, -172],
+  k: 0.7,
   motion: motion('hover', 'swoop', 0.3, 0.04),
   anatomy: ['fins', 'tail', 'floating'],
-  hook: 'a vast skate disc with soft wisping wing edges, pale pointed-arch window light lying on its wings, and a long thorny whip tail',
+  hook: 'a skate reared upright like a spire, wing tips raised high and wisps hanging like a shroud, its pale underside face and arched window light turned to the viewer',
 });
 
 export default {
