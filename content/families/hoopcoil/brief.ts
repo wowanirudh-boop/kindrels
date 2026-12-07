@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('hoopcoil'),
   version: 2,
   concept:
-    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
+    'A flat-backed desert millipede of glossy black-brown rings whose broad square keels each carry a cream warning spot: a short juvenile with taupe keels that lies flat on the sand grows into a long, heavy marcher with rust keels that rears its front third, or, under the Starwell night sky, into a millipede whose keels glow pale gold as it lies in a low U, tail curled up and a radiant gold frill behind its head.',
   inspiration: [
     'flat-backed millipedes: broad keels (side plates) on every ring, two pairs of legs per ring, pale warning spots on a dark back',
     'bioluminescent desert millipedes that glow along their keels at night',
@@ -17,12 +17,12 @@ export const brief: FamilyBrief = {
   plan: 'myriapod',
   motion: 'slither idle with rippling legs; strike attack; Hoopflare arches and pulses its glow',
   typeLogic:
-    'Bug: ringed segments with flat keels, many paired legs, short elbowed antennae and cream warning spots. Hoopflare leaves Bug for Light: its keels glow pale gold in a lattice along a night-blue body.',
-  palette: { base: '#2B2522', second: '#D98A3A', accent: '#F1E4C0', extra: '#7A4E36' },
+    'Bug: ringed segments with flat keels, many paired legs, short elbowed antennae and cream warning spots. Hoopflare leaves Bug for Light: its keels glow pale gold in a lattice and a radiant gold frill fans behind its head.',
+  palette: { base: '#3A2F2A', second: '#D98A3A', accent: '#F1E4C0', extra: '#9A5A34' },
   typeCueSlot: 'second',
   shapeCues: {
     bug: 'a row of flat square keels on glossy rings, many short amber legs, short elbowed antennae',
-    light: 'a lattice of pale gold glowing keels and a glowing back line on a night-blue body',
+    light: 'a lattice of pale gold glowing keels and a radiant gold ray frill behind the head',
   },
   hook: 'broad flat square keels on every ring, each with a pale spot',
   anchors: [
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 0.9,
       types: ['bug'],
       change:
-        'base: a short, plump juvenile of few rings in dusky taupe, square keels each with a cream spot, lying flat on the sand with its head down nosing the ground and its antennae angled forward and down',
+        'base: a short juvenile of few glossy black-brown rings, dusky taupe square keels each with a cream spot, lying flat on the sand with its head held low and its antennae raised',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'stretches into a long, heavy armoured marcher with broad flat keels on every ring, the front third raised high',
+        'stretches into a long, heavy armoured marcher; the keels darken to rust on every ring, the front third raised high',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -64,7 +64,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'night-blue rings whose keels glow pale gold in a lattice; it marches in a high open arch, the middle of the body lifted off the ground',
+        'the same black-brown rings, but the keels glow pale gold in a lattice; it lies in a low U with the tail curled up behind and the head raised, a radiant gold frill fanned behind its head',
       anatomy: ['legs', 'jaws'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-01): Hoopcoil levelled up at night within sight of the Starwell observatory lamps.',

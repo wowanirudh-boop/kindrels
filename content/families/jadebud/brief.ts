@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
     light: 'a moon-gold glowing midrib and side veins on every leaf wing',
     grass: 'leaf-shaped wings with a midrib, side veins and a stalk; pale jade legs',
     ghost:
-      'bleached lace skeleton-leaf wings of bare veins whose tips fray into mint wisps; it hovers level with legs dangling',
+      'bleached rose lace skeleton-leaf wings of bare veins spread in a V, their tips fraying into mint wisps; glowing eyes; it hovers level with legs dangling',
   },
   hook: 'rose-pink leaf wings with glowing gold veins on a level katydid with long antennae and pale jade legs',
   anchors: [
@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'grass'],
       change:
-        'walks level on long legs; rose leaf wings with glowing gold veins folded flat along its back, and a curved sabre ovipositor (its thorn) at the tail',
+        'stands tall, its level body lifted high on long legs with the hind knees cocked above its back; rose leaf wings with glowing gold veins folded long past the tail, and a curved sabre ovipositor (its thorn)',
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
@@ -79,7 +79,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'regional branch: dried into a bleached skeleton leaf; it hovers level on lifted lace wings of bare veins whose tips fray into mint wisps, legs dangling',
+        'regional branch: dried into a bleached rose skeleton leaf; it hovers level with its lace wings of bare veins spread in a V, their tips fraying into mint wisps, hind knees cocked and legs dangling',
       anatomy: ['legs', 'jaws', 'wings', 'floating'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-06): Jadethorn levels up in Starwell while holding a Dry Husk (or at night on the salt flats) and dries into Jadewraith.',

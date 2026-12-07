@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('gnawchick'),
   version: 2,
   concept:
-    'A desert vulture with a bare rose head and a ruff collar that turns toxic violet; the adult mantles over carrion with huge layered wings half-open.',
+    'A verdigris-teal desert carrion bird with a bare rose head crowned by fleshy caruncles tipped with violet toxin bulbs, and a toxic-violet ruff; the adult thrusts its neck forward and throws both great wings up in a threat display.',
   inspiration: [
     'lappet-faced and king vultures: bare wattled heads, a feather ruff at the base of the neck, a heavy hooked beak',
     'poisonous desert flowers and toxin droplets on a foxglove bell',
@@ -15,16 +15,17 @@ export const brief: FamilyBrief = {
   plan: 'avian',
   motion: 'slow bob with the ruff puffing; swoop attack',
   typeLogic:
-    'Normal: a plain scavenger bird with soft round shapes. Poison: it digests what kills others; the toxin shows as a violet ruff and violet-tipped caruncles on the bare head.',
-  palette: { base: '#5E4A5C', second: '#E8939C', accent: '#9B4FD8', extra: '#EFE3C8' },
+    'Normal: a plain scavenger bird with soft round shapes. Poison: it digests what kills others; the toxin shows as a violet ruff, violet bulb-tipped caruncles on the crown and a wattle that drips violet.',
+  palette: { base: '#2F5F5C', second: '#E8939C', accent: '#9B4FD8', extra: '#EFE3C8' },
   typeCueSlot: 'accent',
   shapeCues: {
     normal: 'a plain round, downy body and a round bare head',
-    poison: 'violet bulb-tipped wattle and caruncles like toxin drips; a toxic-violet feather ruff',
+    poison:
+      'a crown of violet bulb-tipped caruncles and a wattle ending in a violet bulb and drip; a toxic-violet feather ruff',
   },
-  hook: 'a ruff of layered downy toxic-violet feather tufts with a bone-cream inner edge ringing the base of the bare neck, small at stage 1, great at stage 2',
+  hook: 'a crown of rose caruncles tipped with violet toxin bulbs (three on the chick, four taller ones on the adult) over a toxic-violet ruff at the base of the bare neck',
   anchors: [
-    'dusky charcoal-mauve plumage',
+    'deep verdigris-teal plumage',
     'bare rose-pink head, neck, wattle and legs',
     'hooked bone-cream beak and talons; bone-cream wing bars and secondaries',
   ],
@@ -37,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['normal', 'poison'],
-      change: 'base: a downy round chick with a big bare head, a tuft of down, a small ruff and stubby wings',
+      change:
+        'base: a downy round chick sitting upright, with a big bare head crowned by three violet-bulbed caruncles, a short dripping wattle, a small ruff and stubby wings',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
     },
     {
@@ -49,12 +51,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'poison'],
       change:
-        'a large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great layered feather collar; the neck lengthens',
+        'a large striding bird with its neck thrust forward low; both great wings thrown up in a threat display; four taller caruncles on the crown, a long dripping wattle and a bigger ruff',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Puffwick line (round seabird); this line is dusky with a bare pink head and a violet ruff, never a banded beak.',
+    'Roster: Puffwick line (round seabird); this line is verdigris-teal with a bare pink head, a violet-bulbed caruncle crown and a violet ruff, never a banded beak.',
     'Archetypes avoided: a vulture wearing a bone skull or bone armour; a purple sludge blob; a bird of prey with a fluffy cloud body. Nothing is worn: the ruff is its own feathers.',
   ],
   nameNotes:

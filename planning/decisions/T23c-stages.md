@@ -55,3 +55,37 @@ Each line: decision, then rationale.
 - **`scarBrow` changed once more, before any merge to main.** Its scar line started above the brow. Interior lines do not count toward the art bounds but do count toward rig layers, so the line spilled out of the rig frame (bakery test). It now runs inside the brow. This changes only this track's forms.
 - **threnwhelp's wing ribs end at 82% of the finger length** (was 92%), for the same reason.
 - **Bake identity.** Comparing art JSON, rig SVG and 48 px icon SVG against main 68d48bf, all 641 forms in families this track did not touch are byte-identical.
+
+## Art pass 2 (B1 round three), group B: 28 families
+
+The integrator assigned 28 families that failed B1 round three (`claude/B1c` 45b32e5, `planning/art-review/blind/after-t23c/pass-fail.tsv` and B1.md §12.3). The branch was fast-forwarded to main 3d5f9c0, which already contained this track's first pass.
+
+### Final-form lint now checks the body plan
+
+- **Rule.** A line is flagged when any one of these holds:
+  - the final's base hue drifts (ΔE ≥ 19, unchanged);
+  - a later stage keeps under 35% of stage 1's limb area (`limbKeep`; stage 1 must show at least 5% limbs);
+  - a later stage's limb-bone count changes by 3 or more (`limbDelta`).
+
+  Limb area is the share of the 64 px silhouette that only leg, arm and wing pieces cover.
+- **Posture class is reported, not flagged.** Posture class is taken from the art bounds: upright, level or long. Rearing finals change it by design, and the stage lint rewards exactly that. On the calibration data it added false flags and no hits.
+- **Calibration** on main 3d5f9c0 against B1 round three's 16 stage-break lines, out of 211 judged multi-form families:
+  - **Rule as shipped:** precision 0.53 (10 of 19 judged flags), recall 0.62 (10 of 16).
+  - **The integrator's six named lines** (ignitad, folihop, oozeskip, jadebud, oasthatch, rheokit): 6 of 6 caught.
+  - **Bar families:** 0 flagged.
+  - **For comparison:** the hue rule alone reaches precision 0.69 and recall 0.56, and misses oozeskip. oozeskip's legs shrink from 11% to 4% of its silhouette as it turns into a mound.
+- **Misses.** charlug, eonfern, fossipinch, humdrom, lomskitter and riftspin keep their limb area and hue but change species or read (for example a vehicle frame). Silhouette statistics cannot see that.
+- **Extra flags.** axomere, impkin, kuprapede, meltbead, narwee, nocivet, noxfuzz, quarrox and ulubell are typed branches or limbless-to-limbed changes that B1 did not call breaks. The lint stays a warning.
+
+### Art decisions in pass 2
+
+- **Ownership.** Only the 28 assigned families were edited. The bake hashes against main 3d5f9c0 show 70 changed forms, all in those 28 families, and none elsewhere. No kit change was needed.
+- **Stats untouched.** The 18 families whose briefs changed here and were not yet pinned are added to `tools/family-data/pins.ts`, with the brief fields as on main 3d5f9c0. The other 10 were already pinned. Counted over types, base, learnset, movePlan, teachable, talentPaths, talentExtras, evolutions, anatomy and habitats, the diff against main is 0 for the whole catalog. Every form's anatomy tags, plan and size class are unchanged, and every form keeps its eyes.
+- **Palette changes.** These were made where B1's reason needed a distinct value or a move away from a resemblance. Each stays within its own line, with final base ΔE under 19.
+  - **To move away from a franchise resemblance** (medium notes): jaspling (teal to plum-grey), kavespin (green to ink-indigo), hurlbur (green mat to straw-gold tumbleweed), gnawchick (mauve to verdigris teal), gristkit (sand to rust-cinnamon) and kizzgrub (near-black second colour to heather plum).
+  - **To break a 48 px look-alike:** gusherpup (slate teal to basalt red), lomskitter (dark slate back) and ignitad (the whole line to ember rose, away from the two other axolotl lines).
+  - **On the requested fix:** gnashnip, to red-brown as B1's fix asked.
+- **ignilorn is a Ghost form that keeps the line's rose palette.** B1's fix and the integrator's priority asked for the final to keep pink, while the standing rule says Ghost palettes stay as they are. The line break was the listed failure, so the line's palette won. The Ghost cue is carried by shape: glow eyes, a faded band and a smoke veil. Flagged to the integrator.
+- **hurlbur's final no longer stands upright.** It bounds on all fours under a tumbleweed coat, to leave the upright spiny-hedgehog resemblance. Limb count and plan are unchanged.
+- **hauntumbra stays the one dark form in hauntmite's line.** It is now the same cream moth body with dark crescent forewings, base ΔE 8.7. Its slot-share lint warnings come from the dark wings.
+- **Second iterations** were requested after review for hailcub (stages 1 and 2 shared a stance), lomskitter (still a cirrip look-alike) and gnashnip (stage 2 still the same silhouette). All three now pass on those reasons.

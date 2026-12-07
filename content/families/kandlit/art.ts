@@ -8,10 +8,8 @@ import {
   jointLeg,
   lf,
   lw,
-  mk,
   motion,
   pc,
-  po,
   provenance,
   px,
   rayFrill,
@@ -24,67 +22,73 @@ const palette = { base: '#2F3A4A', second: '#E07A93', accent: '#F6C744', extra: 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
 
-/** A radial star of light: `n` points between radius r and r * 0.55. */
-function star(x: number, y: number, r: number, n = 8): Prim {
-  const pts: number[] = [];
-  for (let i = 0; i < n * 2; i++) {
-    const a = (i * Math.PI) / n - Math.PI / 2;
-    const rr = i % 2 ? r * 0.55 : r;
-    pts.push(r1(x + Math.cos(a) * rr), r1(y + Math.sin(a) * rr));
-  }
-  return po('extra', ...pts);
-}
-
-/** The lantern tail: gold abdomen segments, overlapping back to a pale glowing tip. */
-const lantern = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => {
+/**
+ * The lantern tail, the hook: gold abdomen rings overlapping back to a big pale glowing bulb,
+ * fanned behind by a sunburst of broad, blunt gold rays (Light).
+ */
+const lantern = (x: number, y: number, rx: number, ry: number, rot: number, glow: number): Prim[] => {
   const t = (rot * Math.PI) / 180;
   const at = (u: number) => [r1(x + Math.cos(t) * rx * u), r1(y + Math.sin(t) * rx * u)] as const;
-  const [x1, y1] = at(0.3);
-  const [x2, y2] = at(-0.25);
-  const [x3, y3] = at(-0.7);
+  const [x1, y1] = at(0.35);
+  const [x2, y2] = at(-0.15);
+  const [x3, y3] = at(-0.62);
   return [
-    el('accent', x1, y1, r1(rx * 0.6), ry, rot),
-    sub(el('accent', x2, y2, r1(rx * 0.5), r1(ry * 0.92), rot), 0.45),
-    sub(el('extra', x3, y3, r1(rx * 0.42), r1(ry * 0.78), rot), 0.45),
+    rayFrill('accent', [x3, y3], ry * 1.05, glow, 95, 265, 5),
+    el('accent', x1, y1, r1(rx * 0.55), ry, rot),
+    sub(el('accent', x2, y2, r1(rx * 0.5), r1(ry * 0.96), rot), 0.45),
+    sub(el('extra', x3, y3, r1(rx * 0.5), r1(ry * 0.9), rot), 0.45),
     lw(
-      `M${r1(x3 + 2)} ${r1(y3 - ry * 0.4)}Q${r1(x3 - rx * 0.12)} ${y3} ${r1(x3 + 2)} ${r1(y3 + ry * 0.4)}`,
+      `M${r1(x3 - rx * 0.1)} ${r1(y3 - ry * 0.5)}Q${r1(x3 - rx * 0.32)} ${r1(y3)} ${r1(x3 - rx * 0.1)} ${r1(y3 + ry * 0.5)}`,
       0.6,
     ),
   ];
 };
 
-/** Light: a gold ray frill of skin fanned out behind the pronotum shield, as a candle's glow. */
-const frill = (x: number, y: number, r0: number, r1x: number, a0: number, a1: number) =>
-  rayFrill('accent', [x, y], r0, r1x, a0, a1, 5);
-
-/** The pronotum: a rose shield over the head with a dark centre spot. */
+/** The pronotum: a rose shield behind the head, its upper edge lit. */
 const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
   el('second', x, y, rx, ry, rot),
   // Light: the shield's upper edge catches the light.
-  glowRim('extra', x, y, rx, ry, 6.5, 205 + rot, 330 + rot),
-  mk(el('accent', r1(x + rx * 0.1), r1(y + ry * 0.75), r1(rx * 0.95), r1(ry * 0.32), rot)),
-  lw(
-    `M${r1(x - rx * 0.7)} ${r1(y - ry * 0.2)}Q${x} ${r1(y - ry * 0.75)} ${r1(x + rx * 0.7)} ${r1(y - ry * 0.5)}`,
-    0.6,
-  ),
+  glowRim('extra', x, y, rx, ry, 7, 200 + rot, 335 + rot),
 ];
 
-/** Ribbed elytra: a long wing case with two rib seams. */
+/** Ribbed elytra: a long wing case with a lit upper edge and two rib seams. */
 const elytron = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => [
   el('base', x, y, rx, ry, rot),
-  mk(el('extra', r1(x - rx * 0.05), r1(y + ry * 0.95), r1(rx * 0.98), r1(ry * 0.3), rot)),
+  glowRim('second', x, y, rx, ry, 8, 205 + rot, 320 + rot),
   lw(
-    `M${r1(x + rx * 0.85)} ${r1(y - ry * 0.55)}Q${x} ${r1(y - ry * 0.75)} ${r1(x - rx * 0.9)} ${r1(y - ry * 0.05)}`,
+    `M${r1(x + rx * 0.85)} ${r1(y - ry * 0.3)}Q${x} ${r1(y - ry * 0.5)} ${r1(x - rx * 0.9)} ${r1(y + ry * 0.1)}`,
     0.7,
   ),
   lw(
-    `M${r1(x + rx * 0.8)} ${r1(y - ry * 0.05)}Q${x} ${r1(y - ry * 0.2)} ${r1(x - rx * 0.8)} ${r1(y + ry * 0.45)}`,
+    `M${r1(x + rx * 0.8)} ${r1(y + ry * 0.2)}Q${x} ${r1(y + ry * 0.05)} ${r1(x - rx * 0.8)} ${r1(y + ry * 0.55)}`,
     0.7,
   ),
 ];
 
-const legs = (sets: XY[][], r: number, hook: boolean) =>
-  sets.flatMap((p) => jointLeg('second', p, r, hook ? { hook: 'base' } : {}));
+/** The big round head under the shield: a charcoal dome with short pink jaws. */
+const headPrims = (x: number, y: number, r: number): Prim[] => [
+  ci('base', x, y, r),
+  ...claws(
+    'second',
+    [
+      [x + r * 0.7, y + r * 0.62],
+      [x + r * 0.55, y + r * 0.78],
+    ],
+    14,
+    70,
+    0.5,
+  ),
+];
+
+/** Dark jointed legs; the near set ends in small pink hooks. */
+const legs = (sets: XY[][], r: number, hook: boolean): Prim[] =>
+  sets.flatMap((p) => [...jointLeg('base', p, r, hook ? { hook: 'second' } : {})]);
+
+/** A long jointed antenna ending in a small lit tip. */
+const antenna = (p: XY[], r: number): Prim[] => [
+  ...jointLeg('base', p, r),
+  sub(ci('accent', ...(p[p.length - 1] as XY), 6), 0.4),
+];
 
 const kandlit = form({
   id: 'kandlit',
@@ -102,22 +106,17 @@ const kandlit = form({
       ...legs(
         [
           [
-            [30, -56],
-            [50, -46],
-            [54, -4],
+            [24, -44],
+            [44, -34],
+            [50, -6],
           ],
           [
-            [-2, -54],
-            [10, -40],
-            [4, -4],
-          ],
-          [
-            [-32, -56],
-            [-50, -42],
-            [-56, -4],
+            [-34, -44],
+            [-52, -32],
+            [-58, -6],
           ],
         ],
-        5,
+        7,
         false,
       ),
     ),
@@ -125,43 +124,19 @@ const kandlit = form({
       'antF',
       'earF',
       2,
-      ...jointLeg(
-        'base',
+      ...antenna(
         [
-          [68, -92],
-          [80, -128],
-          [100, -148],
+          [62, -96],
+          [72, -132],
+          [92, -162],
         ],
-        5,
+        6.8,
       ),
     ),
-    px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-12, -76, 58, 27, -6)),
-    px(
-      'lamp',
-      'tail1',
-      4,
-      { surface: 'gel', role: 'hook' },
-      star(-86, -62, 28),
-      ...lantern(-66, -58, 30, 21, 18),
-    ),
-    pc(
-      'head',
-      'head',
-      5,
-      ci('base', 74, -62, 27),
-      ...claws(
-        'second',
-        [
-          [94, -48],
-          [90, -42],
-        ],
-        12,
-        80,
-        0.5,
-      ),
-    ),
-    px('frill', 'crest', 5, { surface: 'gel' }, frill(50, -88, 22, 50, 175, 285)),
-    px('shield', 'crest', 6, { surface: 'glossy' }, ...shield(52, -90, 32, 24, -16)),
+    px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-10, -62, 60, 30, -4)),
+    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-66, -56, 40, 24, 14, 46)),
+    px('head', 'head', 5, { surface: 'chitin' }, ...headPrims(84, -58, 38)),
+    px('shield', 'crest', 6, { surface: 'glossy' }, ...shield(42, -86, 34, 23, -14)),
     pc(
       'legs',
       'legFN',
@@ -169,22 +144,22 @@ const kandlit = form({
       ...legs(
         [
           [
-            [44, -54],
-            [64, -42],
-            [68, -4],
+            [40, -42],
+            [62, -30],
+            [66, -6],
           ],
           [
-            [10, -52],
-            [26, -38],
-            [20, -4],
+            [4, -40],
+            [22, -26],
+            [16, -6],
           ],
           [
-            [-22, -54],
-            [-40, -40],
-            [-46, -4],
+            [-26, -42],
+            [-44, -28],
+            [-50, -6],
           ],
         ],
-        5.5,
+        7,
         true,
       ),
     ),
@@ -192,14 +167,13 @@ const kandlit = form({
       'ant',
       'earN',
       8,
-      ...jointLeg(
-        'base',
+      ...antenna(
         [
-          [80, -86],
-          [96, -120],
-          [118, -134],
+          [74, -92],
+          [90, -130],
+          [116, -156],
         ],
-        5,
+        6.8,
       ),
     ),
   ],
@@ -207,22 +181,24 @@ const kandlit = form({
     style: 'wide',
     iris: 'accent',
     at: [
-      [74, -62],
-      [92, -62],
+      [86, -62],
+      [108, -60],
     ],
-    size: 25,
+    size: 34,
   },
-  head: [74, -62],
-  mouth: [94, -44],
-  center: [-14, -70],
+  head: [86, -58],
+  mouth: [110, -32],
+  center: [-10, -62],
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a gold ringed lantern tail haloed by a pale star of light',
+  hook: 'a big pale-gold lantern tail glowing in a rayed halo of lamp-light',
+  k: 0.9,
+  dx: 2,
 });
 
-/** A flight wing: a pale membrane with two veins. */
+/** A flight wing: a gold-lit membrane with two veins. */
 const wing = (x: number, y: number, tx: number, ty: number, w: number): Prim[] => [
-  sub(lf('extra', x, y, tx, ty, w, 6), 0.45),
+  sub(lf('accent', x, y, tx, ty, w, 6), 0.45),
   lw(
     `M${x} ${y}Q${r1((x + tx) / 2 + 8)} ${r1((y + ty) / 2 + 6)} ${r1(x + (tx - x) * 0.9)} ${r1(y + (ty - y) * 0.9)}`,
     0.6,
@@ -238,8 +214,14 @@ const kandlewing = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('wingsF', 'wingF', 0, ...wing(-6, -100, -100, -198, 50), ...wing(-10, -96, -116, -136, 44)),
-    px('elytronF', 'wingF', 1, { surface: 'chitin' }, ...elytron(-34, -136, 48, 19, 52)),
+    px('wingsF', 'wingF', 0, { surface: 'gel' }, ...wing(-8, -104, -92, -192, 34)),
+    px(
+      'elytronF',
+      'wingF',
+      1,
+      { surface: 'chitin' },
+      ...elytron(-30, -134, 46, 19, 50).filter((p) => !p.mark),
+    ),
     pc(
       'legsF',
       'legFF',
@@ -247,76 +229,54 @@ const kandlewing = form({
       ...legs(
         [
           [
-            [34, -60],
-            [56, -64],
-            [60, -4],
+            [30, -58],
+            [52, -64],
+            [58, -6],
           ],
           [
-            [0, -60],
-            [16, -66],
-            [12, -4],
-          ],
-          [
-            [-32, -60],
-            [-52, -64],
-            [-58, -4],
+            [-30, -56],
+            [-50, -62],
+            [-56, -6],
           ],
         ],
-        5.5,
+        8,
         false,
       ),
     ),
-    px(
-      'lamp',
-      'tail1',
-      4,
-      { surface: 'gel', role: 'hook' },
-      star(-88, -70, 31, 10),
-      ...lantern(-64, -62, 40, 28, 18),
-    ),
+    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 48, 29, 16, 52)),
     pc(
       'antF',
       'earF',
       2,
-      ...jointLeg(
-        'base',
+      ...antenna(
         [
-          [72, -104],
-          [88, -140],
-          [108, -156],
+          [66, -108],
+          [76, -144],
+          [96, -164],
         ],
-        5.5,
+        7.4,
       ),
     ),
     px(
       'abdomen',
       'body',
       3,
-      { surface: 'chitin', belly: { fill: 'second', depth: 0.25 } },
-      el('base', -2, -76, 54, 26, -6),
-      lw('M-20 -100Q-26 -76 -20 -52', 0.7),
-      lw('M10 -102Q4 -78 10 -54', 0.7),
+      { surface: 'chitin' },
+      el('base', -4, -74, 56, 28, -6),
+      glowRim('second', -4, -74, 56, 28, 9, 200, 320),
+      lw('M-20 -98Q-26 -74 -20 -50', 0.7),
+      lw('M10 -100Q4 -76 10 -52', 0.7),
     ),
-    pc('wings', 'wingN', 4, ...wing(4, -98, -62, -208, 52)),
-    px('elytron', 'wingN', 5, { surface: 'chitin', role: 'feature' }, ...elytron(-14, -140, 50, 20, 60)),
-    pc(
-      'head',
-      'head',
-      6,
-      ci('base', 78, -66, 28),
-      ...claws(
-        'second',
-        [
-          [98, -54],
-          [94, -48],
-        ],
-        13,
-        80,
-        0.5,
-      ),
+    px('wings', 'wingN', 4, { surface: 'gel' }, ...wing(2, -100, -54, -202, 38)),
+    px(
+      'elytron',
+      'wingN',
+      5,
+      { surface: 'chitin', role: 'feature' },
+      ...elytron(-12, -138, 50, 21, 60).filter((p) => !p.mark),
     ),
-    px('frill', 'crest', 6, { surface: 'gel' }, frill(54, -92, 24, 58, 180, 290)),
-    px('shield', 'crest', 7, { surface: 'glossy' }, ...shield(56, -94, 34, 27, -18)),
+    px('head', 'head', 6, { surface: 'chitin' }, ...headPrims(86, -66, 40)),
+    px('shield', 'crest', 7, { surface: 'glossy' }, ...shield(44, -96, 36, 25, -16)),
     pc(
       'legs',
       'legFN',
@@ -324,22 +284,22 @@ const kandlewing = form({
       ...legs(
         [
           [
-            [48, -58],
-            [70, -62],
-            [76, -4],
+            [44, -56],
+            [68, -62],
+            [74, -6],
           ],
           [
-            [12, -58],
-            [32, -64],
-            [28, -4],
+            [8, -54],
+            [30, -62],
+            [26, -6],
           ],
           [
-            [-20, -60],
-            [-40, -66],
-            [-46, -4],
+            [-22, -56],
+            [-44, -62],
+            [-50, -6],
           ],
         ],
-        6,
+        8.5,
         true,
       ),
     ),
@@ -347,14 +307,13 @@ const kandlewing = form({
       'ant',
       'earN',
       9,
-      ...jointLeg(
-        'base',
+      ...antenna(
         [
-          [86, -94],
-          [100, -130],
-          [116, -146],
+          [80, -102],
+          [96, -138],
+          [118, -152],
         ],
-        5.5,
+        7.4,
       ),
     ),
   ],
@@ -362,18 +321,19 @@ const kandlewing = form({
     style: 'wide',
     iris: 'accent',
     at: [
-      [78, -66],
-      [96, -66],
+      [88, -70],
+      [110, -68],
     ],
-    size: 25,
+    size: 35,
   },
-  head: [78, -66],
-  mouth: [98, -50],
+  head: [88, -66],
+  mouth: [112, -38],
   center: [-10, -80],
-  dx: 3,
+  k: 0.84,
+  dx: 4,
   motion: motion('bob', 'swoop', 0.5, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a larger gold lantern with a ten-point star, under lifted wing cases and fanned flight wings',
+  hook: 'a larger pale-gold lantern in a wide rayed halo, under lifted wing cases and fanned gold-lit flight wings',
 });
 
 export default {

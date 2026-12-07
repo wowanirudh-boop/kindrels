@@ -530,5 +530,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kandlit:
     'A heath firefly beetle under a rose-pink shield whose ringed tail is a lantern; it grows into a flier that lights the moor at dusk.',
   kandlewing:
-    'The wing cases lift and the pale flight wings fan open behind them. On midsummer nights the heath above Beaconholm is lit by Kandlewings guiding the late boats in.',
+    'The wing cases lift and the gold-lit flight wings fan open behind them. On midsummer nights the heath above Beaconholm is lit by Kandlewings guiding the late boats in.',
 };

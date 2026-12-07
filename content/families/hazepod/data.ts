@@ -745,7 +745,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hazepod:
     'A fog-coast ghost octopus that drifts inland on the sea mist and haunts the desert tombs; its arm tips thin out into curls of fog.',
   hazereach:
-    'Posture changes to a jet pose: the long mantle sweeps up and back on a diagonal, the arms stream forward below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand.',
+    'Posture changes to a jet pose: the long spotted mantle sweeps up and back on a diagonal, the arms stream apart below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand.',
   hazemantle:
     'It settles into a hooded drift, the mantle swept forward over the eyes. Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
 };

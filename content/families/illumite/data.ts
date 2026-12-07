@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   illumite:
     'A cave glow-millipede of monastery cellars: a dark indigo segmented body with a pair of glowing lantern pores on every segment; it grows into a long millipede that rears up under a halo of glowing feelers.',
   illumipede:
-    'Longer; its front third rears up high, and a fan of glowing feelers and palps rings the head like a halo. Monks never light the lowest cellar: an Illumipede lives there, and its halo shows the way.',
+    'Longer; its front third rears straight up under a sun-burst halo of glowing palps, and its tail curls up over its back to hold a big lantern ringed in rays. Monks never light the lowest cellar: an Illumipede lives there, and its halo shows the way.',
 };

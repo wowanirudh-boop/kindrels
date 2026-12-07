@@ -23,11 +23,11 @@ export const brief: FamilyBrief = {
   shapeCues: { ghost: 'wing edges fraying into tapering wisps, no feet, pale lilac-grey' },
   hook: 'a pale skate disc with a pointed snout whose wing edges fray into wisps, and a thorny whip tail',
   anchors: [
-    'pointed snout with small cephalic fins curling below it, a raised body ridge, pelvic lobes at the tail root',
-    'a row of slate thorns along the back and the long whip tail, which ends in a forked wisp',
-    'lilac-grey disc with a moon-pale underside',
+    'a broad rounded disc with a pointed snout, a raised pale body ridge down the back, pelvic lobes at the tail root',
+    'a row of slate thorns down the ridge and a thick thorny tail with small dorsal fins, which ends in a forked wisp',
+    'lilac-grey disc whose trailing edges fade to a moon-pale tattered hem',
   ],
-  eyes: "round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate; on Kirkhaunt they sit where a skate's nostrils mark its pale underside",
+  eyes: 'round, hollow and glowing church-candle gold, set high on the disc behind the snout like a skate',
   stages: [
     {
       formId: formId('kirkskate'),
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a small hatchling skate with big eyes, short fraying wings and two curling egg-case tendrils still trailing behind it',
+        'base: a small hatchling skate seen from above in three-quarter view, gliding flat with the snout leading up and to the right, big gold eyes, the thorn ridge down its back and short fraying wings',
       anatomy: ['fins', 'tail', 'floating'],
     },
     {
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'the tendrils are shed and it rears upright like a spire: snout up, wing tips raised high, tattered wisps hanging like a shroud; it turns its pale underside (nostril eyes, mouth, gill slits) to the viewer, with pointed-arch patches of window light standing on the wings; its eyes glow church-candle gold',
+        'it rears upright like a spire, its back to the viewer: snout up, broad rounded wing tips lifted, tattered wisps hanging like a shroud; pointed-arch patches of window light stand on the wings, and the tail grows a second dorsal fin',
       anatomy: ['fins', 'tail', 'floating'],
     },
   ],

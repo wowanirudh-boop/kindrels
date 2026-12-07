@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kavespin:
-    'A sea-cave spider whose glossy round abdomen carries pale tide lines; it hunts the cave floor with long forelegs reaching ahead, and grown, it hangs head-down from a dripping silk line under the cave roof, legs folded round it like a cage.',
+    'A sea-cave spider whose glossy ink-indigo abdomen is drawn out into a point like a drip of cave limestone, its tip pale above a wavy tide mark; it hunts the cave floor with long forelegs reaching ahead, and grown, it hangs head-down from a dripping silk line under the cave roof, legs curled round it like a cage and a silk-wrapped catch in its fangs.',
   kavelurk:
-    'Hangs head-down from a dripping silk line under a dripstone, abdomen up, legs folded down round its body like a cage. Fishers rowing into sea caves look for its pale tide lines first; where a Kavelurk hangs, the tide never reaches.',
+    'Hangs head-down from a dripping silk line under a dripstone, seen face-on: the abdomen grows long and points up to the line, the legs spread wide and curl in below like a cage, and the front legs and bone fangs clutch a pale silk-wrapped catch (posture change, new feature). Fishers rowing into sea caves look for its pale tide cap first; where a Kavelurk hangs, the tide never reaches.',
 };

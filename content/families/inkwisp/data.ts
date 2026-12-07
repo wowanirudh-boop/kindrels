@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   inkwisp:
     'The ghost of a carp painted in ink wash, swimming through mountain mist: a real fish head and hand-like fins, its rear body dissolving into curling ink mist instead of a tail.',
   inkwraith:
-    'A long arched ghost carp with long barbels and flowing veil fins. On misty mornings the terrace ponds look empty; the carp have gone swimming in the fog.',
+    'A long arched ghost carp with long barbels and flowing fins. On misty mornings the terrace ponds look empty; the carp have gone swimming in the fog.',
 };

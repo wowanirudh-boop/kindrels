@@ -20,8 +20,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'gristkit';
-/** Sandy-cinnamon fur, a dark cinnamon back and tail core, small electric-yellow sparks, white stripe and hair tips. */
-const palette = { base: '#C98F5A', second: '#8E5634', accent: '#FFD43A', extra: '#FFF8EC' };
+/** Rust-cinnamon fur, a deep umber back and tail core, electric-yellow sparks and bolt, cream stripe and hair tips. */
+const palette = { base: '#BE7840', second: '#5A3626', accent: '#FFD43A', extra: '#FFF8EC' };
 type XY = [number, number];
 type Pt = [number, number, number];
 const fur = { surface: 'fur' } as const;
@@ -123,12 +123,26 @@ const spark = (x: number, y: number, a: number, len = 24): Prim => {
   );
 };
 
+/** A zigzag lightning bolt marking down the middle of the tail, kinking side to side between spine points. */
+const boltLine = (pts: Pt[]): Prim => {
+  const sp = spine(pts, 8);
+  const left: string[] = [];
+  const right: string[] = [];
+  sp.forEach((q, i) => {
+    const kink = (i % 2 ? 1 : -1) * q.r * 0.28;
+    const w = Math.max(7.5, q.r * 0.2);
+    left.push(`${r1(q.x + q.nx * (kink + w))} ${r1(q.y + q.ny * (kink + w))}`);
+    right.push(`${r1(q.x + q.nx * (kink - w))} ${r1(q.y + q.ny * (kink - w))}`);
+  });
+  return pa('accent', `M${left.join('L')}L${right.reverse().join('L')}Z`);
+};
+
 /** The parasol tail: a flat combed blade, a dark shaft along its middle, pale hair tips, sparks on some locks. */
-const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
+const parasol = (pts: Pt[], locks: number, sparkAt: number[], bolt = false): Prim[] => {
   const c = comb(pts, locks, 0.9);
   return [
     pa('base', c.blade),
-    mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
+    bolt ? mk(boltLine(pts)) : mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
     mk(pa('extra', c.tips)),
     ...sparkAt.map((i) => {
       const e = c.ends[i] as (typeof c.ends)[number];
@@ -138,9 +152,17 @@ const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
 };
 
 /** Head: skull, white eye ring, a blunt muzzle with a dark nose, a small rounded ear. */
-const head = (c: XY, r: number, mz: [number, number, number, number, number], ring: XY, rot = 0) => [
+const head = (
+  c: XY,
+  r: number,
+  mz: [number, number, number, number, number],
+  ring: XY,
+  rot = 0,
+  pouch?: [number, number, number, number],
+) => [
   ci('base', c[0], c[1], r),
   mk(el('extra', ring[0], ring[1], r * 0.4, r * 0.32, rot)),
+  ...(pouch ? [sub(el('base', pouch[0], pouch[1], pouch[2], pouch[3], -15), 0.5)] : []),
   ...muzzle('base', mz[0], mz[1], mz[2], mz[3], { nose: 'second', rot: mz[4] }),
 ];
 
@@ -191,6 +213,7 @@ const gristkit = form({
         ],
         8,
         [1, 4, 7],
+        true,
       ),
     ),
     pc('legF', 'legBN', 1, ...hind([-44, -50], [-22, -24], [-50, -10], 20, 12, 40)),
@@ -246,63 +269,69 @@ const gristshade = form({
       { ...fur, role: 'hook' },
       ...parasol(
         [
-          [-22, -58, 10],
-          [-56, -100, 24],
-          [-66, -162, 36],
-          [-32, -214, 42],
-          [28, -228, 40],
-          [76, -206, 30],
-          [96, -170, 16],
+          [-26, -48, 10],
+          [-56, -92, 24],
+          [-74, -146, 34],
+          [-76, -202, 38],
+          [-62, -248, 32],
+          [-42, -278, 18],
         ],
-        9,
-        [1, 4, 6, 8],
+        8,
+        [0, 2, 4, 5, 6],
+        true,
       ),
     ),
-    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 22, 14, 44)),
+    pc('legF', 'legBN', 1, ...hind([-18, -64], [-8, -36], [-22, -12], 24, 15, 46)),
     pc(
       'armF',
       'armF',
       2,
-      ca('base', 6, -158, 24, -138, 9, 8),
-      ...claws('second', [[26, -134]], 11, 100, 0.2),
+      ca('base', 8, -150, 32, -128, 10, 9),
+      ...claws('second', [[34, -122]], 12, 95, 0.25),
     ),
     px(
       'body',
       'body',
       3,
       fur,
-      el('base', 0, -112, 32, 68, 4),
-      mk(pa('second', 'M-40 -190L-14 -190Q-24 -140 -18 -60L-40 -60Z')),
-      mk(pa('extra', 'M-22 -160Q-14 -112 -2 -70L-12 -66Q-26 -110 -32 -152Z')),
+      el('base', 0, -108, 44, 66, 6),
+      mk(pa('second', 'M-48 -176L-26 -176Q-14 -130 4 -62L-48 -50Z')),
+      mk(pa('extra', 'M-28 -168Q-26 -116 -10 -62L-24 -58Q-42 -112 -40 -160Z')),
     ),
-    pc('leg', 'legFN', 4, ...hind([8, -66], [26, -40], [10, -12], 21, 14, 48)),
+    pc('leg', 'legFN', 4, ...hind([8, -64], [30, -38], [12, -12], 24, 15, 50)),
     pc(
       'arm',
       'armN',
       5,
-      ca('base', 18, -160, 36, -136, 10, 9),
-      sub(ca('base', 36, -136, 44, -146, 9, 8), 0.45),
-      ...claws('second', [[46, -142]], 11, 100, 0.2),
+      ca('base', 20, -150, 44, -130, 11, 10),
+      sub(el('base', 46, -126, 12, 10, 30), 0.5),
+      ...claws('second', [[48, -120]], 12, 95, 0.25),
     ),
-    px('head', 'head', 6, fur, ...head([14, -194], 30, [42, -186, 20, 15, 4], [22, -204], -4)),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -236], 24, -4)),
+    px(
+      'head',
+      'head',
+      7,
+      fur,
+      ...head([20, -196], 32, [50, -188, 21, 20, 4], [28, -206], -4, [18, -178, 24, 19]),
+    ),
+    pc('ear', 'earN', 8, ...earLeaf('base', 'second', [0, -218], [-6, -242], 25, -4)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [20, -204],
-      [34, -205],
+      [26, -208],
+      [40, -209],
     ],
-    size: 24,
+    size: 25,
   },
-  head: [14, -194],
-  mouth: [56, -180],
-  center: [0, -112],
+  head: [20, -196],
+  mouth: [62, -182],
+  center: [0, -108],
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
-  hook: 'stands bolt upright as a sentinel under its broad flat tail, fanned right over its head as a sparking sunshade',
-  k: 0.78,
-  dx: -6,
+  hook: 'stands bolt upright as a sentinel, its broad flat tail raised straight up behind it as a tall crackling banner with a lightning bolt down its middle',
+  k: 0.74,
+  dx: 4,
 });
 
 export default {

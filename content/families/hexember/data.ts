@@ -1732,7 +1732,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hexember:
     'An ember larva of the lava fields: a flat, segmented ambusher with sickle jaws and a back of cracked coal plates that glow from within. It can pupate six ways, and every adult keeps the glowing ember spots of its coal plates.',
   hexhorn:
-    'A heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows. Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
+    'A heavy domed beetle; the coal plates become coal-dark wing cases with ember spots and a crown of three short ember-cracked horns grows on its orange shield. Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
   hexglow:
     'A firefly; the rear segments become a gold lantern with radial star points. Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
   hexlace:

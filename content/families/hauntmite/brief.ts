@@ -78,7 +78,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'dark'],
       change:
-        'regional branch: near-black wings wrapped down round the body like a cloak, with hooked crescent tips at the hem; the lamp eyespot becomes an eclipse (a violet ring and a dark crescent over a gold disc)',
+        'regional branch: the same pale furred moth recoloured for an eclipse: its forewings turn near-black and spread wide in a symmetric crescent with hooked crescent tips and violet hems, over lavender wisp hindwings; the lamp eyespot becomes an eclipse (a violet ring and a dark crescent over a gold disc)',
       anatomy: ['wings', 'floating', 'legs'],
       branchNote:
         'Regional branch (Starwell only, slot sw-rb-05): Hauntlamp levels up in Starwell during an eclipse or new-moon night instead of near a lamp.',

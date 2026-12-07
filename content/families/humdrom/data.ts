@@ -751,5 +751,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   humseer:
     'A tall upright neck, a double ringed orb hump and a symmetric three-lobed crest on the head. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
   humspire:
-    'It drops into a low drake crouch: legs splayed and bent, the thick neck thrust forward level with the back, two long swept horns, triangular plates along the neck and over the orb hump, and a thick tail raised in an S-curve ending in a spade. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
+    'It stands braced in a drake stance on splayed, bent legs. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
 };

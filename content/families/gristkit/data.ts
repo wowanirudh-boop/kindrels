@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gristkit:
-    'A sandy-cinnamon desert ground squirrel that shades itself under its own broad, flat, sparse-haired tail held up like a sunshade; dry static gathers at the hair tips as small sparks. The young forages low on all fours with the tail arched over its back; the adult stands bolt upright on watch with the tail fanned flat over its head.',
+    'A rust-cinnamon desert ground squirrel that shades itself under its own broad, flat, sparse-haired tail held up like a sunshade; dry static gathers at the hair tips as small sparks and runs down the tail as a lightning-bolt marking. The young forages low on all fours with the tail arched over its back; the adult stands bolt upright on watch, puffed cheek pouches full, with the tail raised straight up behind it like a crackling banner.',
   gristshade:
-    'Rises bolt upright on its hind legs as a sentinel, forepaws tucked at the chest. Herders say a Gristshade on watch makes your hair stand up from across the dune, and that its tail hums before a dust storm.',
+    'Rises bolt upright on its hind legs as a sentinel, forepaws tucked at the chest and cheek pouches puffed. Herders say a Gristshade on watch makes your hair stand up from across the dune, and that its tail hums before a dust storm.',
 };

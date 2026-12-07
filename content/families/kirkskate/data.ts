@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kirkskate:
     'The ghost of a skate that haunts the drowned church: a pale translucent disc with a pointed snout, a thorny whip tail and wing edges that fray into wisps.',
   kirkhaunt:
-    'The tendrils are shed and it rears upright like a spire: snout up, wing tips raised high, tattered wisps hanging like a shroud. When the tide is low the drowned church fills with light, and something pale glides between the pews.',
+    'It rears upright like a spire, its back to the viewer: snout up, broad rounded wing tips lifted, tattered wisps hanging like a shroud. When the tide is low the drowned church fills with light, and something pale glides between the pews.',
 };

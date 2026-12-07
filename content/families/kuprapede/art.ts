@@ -6,6 +6,7 @@ import {
   form,
   jointLeg,
   lw,
+  mk,
   motion,
   pa,
   pc,
@@ -102,8 +103,19 @@ function legs(pts: P[], near: boolean, shift: number, skip: number[] = []): Prim
   return out;
 }
 
+/** Legs on the reared front half, splayed forward and down, as it rears to strike. */
+const reach = (pts: P[], at: number[], len: number): Prim[] =>
+  at.map((i) => {
+    const [x, y, r] = pts[i] as P;
+    const f = frame(pts, i);
+    const hx = x + f.nx * r * 0.5;
+    const hy = y + f.ny * r * 0.5;
+    const a = Math.atan2(f.ny + 0.9, f.nx + 0.2);
+    return ca('accent', r1(hx), r1(hy), r1(hx + Math.cos(a) * len), r1(hy + Math.sin(a) * len), 5.6, 5);
+  });
+
 /** The head: a dark capsule head behind a verdigris collar, mandibles and two jointed antennae. */
-function head(x: number, y: number, s: number, tilt: number): Prim[] {
+function head(x: number, y: number, s: number, tilt: number, ant: [number, number] = [1, 1]): Prim[] {
   const a = (tilt * Math.PI) / 180;
   const fx = Math.cos(a);
   const fy = Math.sin(a);
@@ -112,8 +124,8 @@ function head(x: number, y: number, s: number, tilt: number): Prim[] {
       'extra',
       [
         [r1(x + 8 * s), r1(y - 16 * s)],
-        [r1(x + 20 * s), r1(y - 42 * s)],
-        [r1(x + 44 * s), r1(y - 56 * s)],
+        [r1(x + 20 * s * ant[0]), r1(y - 42 * s * ant[1])],
+        [r1(x + 44 * s * ant[0]), r1(y - 56 * s * ant[1])],
       ],
       5.4,
     ),
@@ -141,6 +153,45 @@ const body1: P[] = [
   [-8, -38, 26],
   [20, -44, 26],
   [44, -58, 24],
+];
+
+/** Terra cue: the heap of loose spoil its rear end is still half sunk in, with a dark soil band. */
+const dirt = (x: number, w: number, h: number): Prim[] => [
+  pa(
+    'extra',
+    `M${x - w / 2} 0Q${x - w * 0.5} ${-h * 0.62} ${x - w * 0.28} ${-h * 0.66}Q${x - w * 0.2} ${-h * 1.05} ${x + w * 0.04} ${-h}Q${x + w * 0.22} ${-h * 1.02} ${x + w * 0.28} ${-h * 0.6}Q${x + w * 0.5} ${-h * 0.5} ${x + w / 2} 0Z`,
+  ),
+  mk(
+    pa(
+      'accent',
+      `M${x - w / 2} ${-h * 0.5}Q${x - w * 0.15} ${-h * 0.72} ${x + w * 0.1} ${-h * 0.52}Q${x + w * 0.3} ${-h * 0.38} ${x + w / 2} ${-h * 0.5}L${x + w / 2} ${-h * 0.18}Q${x + w * 0.2} ${-h * 0.08} ${x} ${-h * 0.26}Q${x - w * 0.25} ${-h * 0.4} ${x - w / 2} ${-h * 0.2}Z`,
+    ),
+  ),
+];
+
+/**
+ * Kuprocoil's head shield: a broad hammered-copper shovel plate over the brow, lipped in verdigris
+ * and banded with soil, that it ploughs through ore ground with.
+ */
+function shield(x: number, y: number): Prim[] {
+  return [
+    pa(
+      'base',
+      `M${x - 36} ${y - 14}Q${x - 30} ${y - 50} ${x + 8} ${y - 56}Q${x + 42} ${y - 60} ${x + 54} ${y - 38}L${x + 56} ${y - 14}L${x + 44} ${y - 24}L${x + 36} ${y - 12}L${x + 28} ${y - 26}Q${x + 10} ${y - 28} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Z`,
+    ),
+    mk(
+      pa(
+        'second',
+        `M${x + 54} ${y - 38}L${x + 55} ${y - 26}Q${x + 30} ${y - 34} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Q${x - 26} ${y - 30} ${x - 2} ${y - 37}Q${x + 30} ${y - 46} ${x + 54} ${y - 38}Z`,
+      ),
+    ),
+  ];
+}
+
+/** Tail forceps: a pair of hooked umber pincers on the last ring. */
+const forceps = (x: number, y: number, len: number): Prim[] => [
+  ...claws('extra', [[x, y - 7]], len, -30, 0.7),
+  ...claws('extra', [[x, y + 7]], len, 30, -0.7),
 ];
 
 const kuprapede = form({
@@ -171,6 +222,7 @@ const kuprapede = form({
     px('soil', 'body', 3, { surface: 'stone' }, crust(body1, 0, 5, 0.72)),
     pc('legs', 'legFN', 4, ...legs(body1, true, 0, [0])),
     px('head', 'head', 5, { surface: 'chitin' }, ...head(70, -86, 1, -24)),
+    px('dirt', 'root', 6, { surface: 'stone' }, ...dirt(-88, 56, 42)),
   ],
   eyes: {
     style: 'bead',
@@ -225,7 +277,6 @@ const ore = (pts: [number, number, number][]) =>
       ),
       0.5,
     ),
-    lw(`M${x - r * 0.5} ${y - r * 0.8}L${x} ${y}L${x + r * 0.4} ${y + r}`, 0.6),
   ]);
 
 const kuprocoil = form({
@@ -238,6 +289,7 @@ const kuprocoil = form({
   surface: 'chitin',
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(body2, false, -8, [0, 1, 2, 3, 5, 7, 8, 9, 10, 11])),
+    pc('forceps', 'tail2', 2, ...forceps(-60, -74, 30)),
     pc(
       'antF',
       'earF',
@@ -245,9 +297,9 @@ const kuprocoil = form({
       ...jointLeg(
         'extra',
         [
-          [58, -190],
-          [64, -216],
-          [88, -230],
+          [56, -190],
+          [64, -220],
+          [88, -228],
         ],
         5.4,
       ),
@@ -263,10 +315,18 @@ const kuprocoil = form({
         [8, -166, 18],
       ]),
     ),
-    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2), ...ridges(body2, 3)),
+    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2)),
     px('soil', 'body', 3, { surface: 'stone' }, crust(body2, 3, 8, 0.72)),
-    pc('legs', 'legFN', 4, ...legs(body2, true, 0, [0, 1, 2, 10, 11])),
-    px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...legs(body2, true, 0, [0, 1, 2, 4, 8, 9, 10, 11]),
+      ...reach(body2, [7, 8, 9, 10], 34),
+    ),
+    px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10, [1.12, 1.04])),
+    px('shield', 'head', 6, { surface: 'metal', role: 'feature' }, ...shield(64, -172)),
+    px('dirt', 'root', 6, { surface: 'stone' }, ...dirt(-86, 60, 40)),
   ],
   eyes: {
     style: 'bead',

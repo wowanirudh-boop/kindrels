@@ -7,6 +7,7 @@ import {
   lf,
   ln,
   lw,
+  mk,
   motion,
   muzzle,
   pa,
@@ -19,16 +20,35 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'gusherpup';
-/** Slate-teal hide, a cream belly, ember-orange vent rims, white steam. */
-const palette = { base: '#4E7C8A', second: '#F0E4CC', accent: '#EC7434', extra: '#F7FAFB' };
+/** Hot basalt-red hide with ember seams, a pale sea-aqua belly, ember-orange vent cones, white steam. */
+const palette = { base: '#7E3A30', second: '#A9DCE0', accent: '#F28A2E', extra: '#F7FAFB' };
 const hide = { surface: 'glossy', belly: { fill: 'second', depth: 0.32 } } as const;
+
+/**
+ * A glowing ember mark in the hide: a two-tongued flame `h` tall and `w` wide rising from (x, y),
+ * leaning back. Clipped to the body.
+ */
+const seam = (x: number, y: number, h: number, w: number) => {
+  const R = Math.round;
+  const P = (u: number, v: number) => `${R(x + u * w - v * h * 0.18)} ${R(y - v * h)}`;
+  return mk(
+    pa(
+      'accent',
+      `M${P(-0.5, 0)}Q${P(-0.6, 0.5)} ${P(-0.15, 0.62)}Q${P(-0.35, 0.85)} ${P(-0.1, 1)}Q${P(0.05, 0.75)} ${P(0.18, 0.6)}Q${P(0.3, 0.8)} ${P(0.38, 0.78)}Q${P(0.65, 0.4)} ${P(0.5, 0)}Z`,
+    ),
+  );
+};
+
 type P = [number, number, number][];
 
 /** A blowhole vent: an ember cone on the back with a mouth seam. */
-const vent = (x: number, y: number, r: number) => [
-  po('accent', x - r, y + 4, x - r * 0.55, y - r, x + r * 0.55, y - r, x + r, y + 4),
-  lw(`M${x - r * 0.5} ${y - r * 0.9}Q${x} ${y - r * 0.55} ${x + r * 0.5} ${y - r * 0.9}`, 0.7),
-];
+const vent = (x: number, y: number, r0: number) => {
+  const r = r0 * 1.4;
+  return [
+    po('accent', x - r, y + 6, x - r * 0.45, y - r * 0.9, x + r * 0.45, y - r * 0.9, x + r, y + 6),
+    lw(`M${x - r * 0.4} ${y - r * 0.8}Q${x} ${y - r * 0.5} ${x + r * 0.4} ${y - r * 0.8}`, 0.7),
+  ];
+};
 
 /** A steam plume: a billowing cloud on a narrow stem rising from a vent mouth, leaning back. */
 const steam = (x: number, y: number, h: number, w: number, m = 7) => {
@@ -46,6 +66,8 @@ const steam = (x: number, y: number, h: number, w: number, m = 7) => {
     pa('extra', d),
     sub(ci('extra', R(cx - w * 0.15), R(cy + w * 0.15), Math.max(m, R(w * 0.5))), 0.45),
     lw(`M${R(cx + w * 0.1)} ${R(cy + w * 0.7)}Q${R(x)} ${R(y - h * 0.3)} ${x} ${R(y - 4)}`, 0.6),
+    // A flame licking up from the vent mouth into the plume.
+    sub(lf('accent', x, y + 4, R(x - h * 0.08), R(y - h * 0.55), Math.max(17, w * 0.95), 4), 0.45),
   ];
 };
 
@@ -101,7 +123,16 @@ const gusherpup = form({
   pieces: [
     pc('flipperF', 'legFF', 1, ...flipper(14, -30, 40, -4, 16, false)),
     pc('tail', 'tail1', 2, ...hind(-98, -16, 0.8)),
-    px('body', 'body', 3, hide, pa('base', tube(pupBody))),
+    px(
+      'body',
+      'body',
+      3,
+      hide,
+      pa('base', tube(pupBody)),
+      seam(-60, -30, 36, 20),
+      seam(-22, -34, 44, 22),
+      seam(16, -36, 40, 20),
+    ),
     px(
       'vents',
       'crest',
@@ -165,7 +196,16 @@ const gushspout = form({
       lw('M-66 -22L-100 -36', 0.6),
       lw('M-66 -12L-100 -12', 0.6),
     ),
-    px('body', 'body', 3, hide, pa('base', tube(spoutBody)), ...folds([[26, -150, 12]])),
+    px(
+      'body',
+      'body',
+      3,
+      hide,
+      pa('base', tube(spoutBody)),
+      ...folds([[26, -150, 12]]),
+      seam(-12, -96, 46, 24),
+      seam(4, -146, 40, 22),
+    ),
     px(
       'vents',
       'crest',
@@ -231,6 +271,9 @@ const geyserbull = form({
       3,
       hide,
       pa('base', tube(bullBody)),
+      seam(-124, -62, 46, 28),
+      seam(-72, -92, 56, 32),
+      seam(-16, -130, 56, 32),
       ...folds([
         [62, -150, 16],
         [58, -128, 18],

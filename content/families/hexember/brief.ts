@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
   },
   hook: 'black coal plates (or coal-dark wing cases) dotted with glowing ember spots',
   anchors: [
-    'ember-orange body',
-    'a row of round ember spots on the back, kept on every adult (ember yellow; coal-dark on the frosted Hexfrost, drake teal on Hexdrake)',
+    'ember-orange body and a round orange head crowned with a coal hexagon brow plate holding an ember dot (every form)',
+    'a row of three coal-ringed ember spots along the back, kept on every adult (ember yellow; ice-blue on the frosted Hexfrost, drake teal on Hexdrake)',
     'sickle-curved jaws and dark compound eyes',
   ],
   eyes: 'compound (dark, glossy), two; the larva has bead eyes',
@@ -67,7 +67,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'a heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows',
+        'a heavy domed beetle; the coal plates become coal-dark wing cases with ember spots and a crown of three short ember-cracked horns grows on its orange shield',
       anatomy: ['legs', 'jaws', 'horns'],
       branchNote: 'Branch 1 of 6. Suggested condition: grows while knowing a horn or ram move.',
     },
@@ -134,7 +134,7 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Nutgrub (pilot): a round green grub hugging a seed. Hexember is flat, orange and coal-plated, with sickle jaws and no seed.',
-    'Grovescarab (pilot): an oval green beetle on long legs with leaf wing cases. Hexhorn is a heavy low dome with a tall curved horn; Hexfrost is a flat digger.',
+    'Grovescarab (pilot): an oval green beetle on long legs with leaf wing cases. Hexhorn is a heavy coal-dark dome with a crown of three short horns; Hexfrost is a flat digger.',
     'Hexhorn, Hexglow, Hexlace, Hexfrost, Hexvolt and Hexdrake must stay distinct from each other: dome and horn; lantern burst; tall lace wings; flat spade digger; long zigzag click beetle with long antennae; long abdomen with two pairs of swept wings.',
     'Archetypes avoided: no flame tail or flaming mane; the fire is in the coal cracks, not on the body. Not a dung beetle rolling a ball.',
   ],

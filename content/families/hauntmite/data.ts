@@ -1001,5 +1001,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hauntcandle:
     'A long-winged glider: the forewings sweep straight back and the hindwings stretch into two long twisting tails trailing like candle smoke. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
   hauntumbra:
-    'Regional branch: near-black wings wrapped down round the body like a cloak, with hooked crescent tips at the hem. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
+    'Regional branch: the same pale furred moth recoloured for an eclipse: its forewings turn near-black and spread wide in a symmetric crescent with hooked crescent tips and violet hems, over lavender wisp hindwings. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
 };

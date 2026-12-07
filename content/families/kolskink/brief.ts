@@ -19,7 +19,10 @@ export const brief: FamilyBrief = {
     'Terra: it basks on black sand and its scales are cooled lava rock; ochre belly and flat-topped basalt columns carry the cue.',
   palette: { base: '#4A4A55', second: '#C98A48', accent: '#F0702C', extra: '#7D7B8E' },
   typeCueSlot: 'second',
-  shapeCues: { terra: 'flat-topped hexagonal basalt scales and columns over an ochre belly' },
+  shapeCues: {
+    terra:
+      'flat-topped hexagonal basalt scales and columns over an ochre belly, an ochre soil band along the flank, broad ochre digging claws and kicked-up dust',
+  },
   hook: 'hexagonal basalt scales in rows along the back',
   anchors: [
     'long flat monitor head with an ochre jaw and ember slit eyes',
@@ -35,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['terra'],
-      change: 'base: a low, smooth monitor with two rows of pale hex scales along the back',
+      change:
+        'base: a low, sprawling monitor with its head held low, a row of pale hex scales and three short basalt column stubs along the back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -58,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['terra'],
-      change: 'massive and deep-bodied; adds a fanned crown of basalt columns around the neck',
+      change:
+        'massive and deep-bodied; it rears its chest up on braced, straight forelegs with the head held high, and adds a fanned crown of basalt columns around the neck',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],

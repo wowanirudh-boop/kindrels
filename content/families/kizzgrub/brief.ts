@@ -19,21 +19,22 @@ export const brief: FamilyBrief = {
     'Grass: a leaf-green heather-eating caterpillar with gripping prolegs. Electric: the bristle tufts on its warts build static and crackle electric yellow, flaring larger once it rears.',
   palette: {
     base: '#58B83E',
-    second: '#25282E',
+    second: '#4B3160',
     accent: '#FFDC3C',
     extra: '#E86A9C',
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'a leaf-green segmented caterpillar body with stubby gripping prolegs',
+    grass:
+      'a leaf-green segmented caterpillar body with stubby gripping prolegs and a ruff of leaf-shaped lobes at the neck',
     electric:
-      'electric-yellow bristle tufts crackling from the wart on every ring, flaring larger when it rears',
+      'an electric-yellow lightning-bolt bristle from the wart on every ring, and a bolt-shaped tail horn that grows huge when it rears',
   },
-  hook: 'a leaf-green caterpillar ringed in near-black, each ring crowned with a pink wart whose bristles crackle electric yellow',
+  hook: 'a leaf-green caterpillar ringed in heather-plum, each ring crowned with a pink wart that throws an electric-yellow lightning bolt',
   anchors: [
     'a green caterpillar head capsule with a head seam, short antenna stubs, a dark mouth and mandibles',
-    'near-black segment rings, each with a pink bristle wart',
-    'stubby dark-soled green prolegs and near-black true legs',
+    'heather-plum segment rings, each with a pink bristle wart',
+    'stubby dark-soled green prolegs and heather-plum true legs',
   ],
   eyes: 'small bead eyes on Kizzgrub, keen on Kizzbristle; dark iris; on the side of the head capsule',
   stages: [
@@ -44,7 +45,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['grass', 'electric'],
-      change: 'base: a low crawling caterpillar, head up, a row of spark-tuft warts along its back',
+      change:
+        'base: a low crawling caterpillar, head up, a row of lightning-bolt warts along its back, a small leaf ruff and a stub of a bolt horn on the tail',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -56,7 +58,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'electric'],
       change:
-        'rears its front half upright like a sphinx on gripping prolegs, head tucked down and true legs held up in front; every wart flares a bigger sparking bristle tuft',
+        'rears its front half upright like a sphinx on gripping prolegs, head tucked down under a big leaf ruff and true legs held up in front; every wart flares a bigger bolt and the tail horn grows into a huge lightning bolt',
       anatomy: ['legs', 'jaws'],
     },
   ],

@@ -65,6 +65,14 @@ function head(x: number, y: number, s: number, knobs = true) {
   return out;
 }
 
+/** A folded leg (a camel couched on the ground): knee forward on the ground, the hoof tucked back. */
+const fold = (hip: XY, knee: XY, ankle: XY, t: number, shin: number, back: 1 | -1 = -1) => [
+  ...limb({ hip, knee, ankle, thigh: t, shin, fill: 'base', foot: 'none' }),
+  sub(ci('base', knee[0], knee[1], shin * 1.15), 0.45),
+  sub(el('extra', ankle[0] + back * 8, ankle[1] + 1, 11, 7.5), 0.5),
+];
+
+/** Humdrom: a calf couched on the sand like a resting camel, legs folded, big head up on a short neck. */
 const humdrom = form({
   id: 'humdrom',
   family,
@@ -77,46 +85,46 @@ const humdrom = form({
       'legsF',
       'legFF',
       1,
-      ...leg([12, -84], [16, -46], [12, -16], 11, 7.5),
-      ...leg([-62, -86], [-72, -46], [-64, -16], 14, 7.5),
+      ...fold([40, -50], [70, -16], [36, -10], 11, 7.5),
+      ...fold([-40, -52], [-14, -16], [-54, -10], 13, 7.5),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      ca('base', -64, -104, -80, -80, 6, 5.5),
-      sub(tuft('extra', [-80, -84], [-86, -60], 3, 14), 0.45),
+      ca('base', -70, -66, -88, -44, 6, 5.5),
+      sub(tuft('extra', [-88, -48], [-94, -24], 3, 14), 0.45),
     ),
-    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-20, -118, 34)),
-    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -16, -92, 54, 30, -3)),
+    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-14, -80, 36)),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -10, -48, 64, 32, -2)),
     pc(
       'legs',
       'legFN',
       5,
-      ...leg([28, -82], [34, -44], [30, -16], 12, 8),
-      ...leg([-44, -84], [-56, -44], [-46, -16], 15, 8),
+      ...fold([30, -46], [58, -14], [22, -10], 12, 8),
+      ...fold([-50, -48], [-24, -14], [-66, -10], 14, 8),
     ),
-    pc('neck', 'head', 6, ca('base', 22, -96, 50, -150, 20, 15)),
-    pc('ear', 'earN', 7, ...ear(62, -166, 1)),
-    px('head', 'head', 8, {}, ...head(62, -166, 1)),
+    pc('neck', 'head', 6, ca('base', 32, -58, 56, -112, 21, 16)),
+    pc('ear', 'earN', 7, ...ear(66, -126, 1)),
+    px('head', 'head', 8, {}, ...head(66, -126, 1)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [62, -172],
-      [76, -170],
+      [66, -132],
+      [80, -130],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [62, -166],
-  mouth: [92, -150],
-  center: [-16, -92],
+  head: [66, -126],
+  mouth: [96, -110],
+  center: [-10, -48],
   motion: motion('sway', 'strike', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'a pale orb hump ringed with a violet circle on a long-legged calf',
+  hook: 'a pale orb hump ringed with violet circles on a calf couched on the sand, its long legs folded under it',
   k: 1.1,
-  dx: 2,
+  dx: -6,
 });
 
 /** A round crest lobe: a violet disc with a cream core (a small ring). */
@@ -202,7 +210,7 @@ const spirePal = { base: '#C47E96', second: '#F3E2D4', accent: '#5B3C8F', extra:
 const plates = (pts: [number, number, number, number][]) =>
   pts.map(([x, y, h, a]) => sub(po('accent', x - h * 0.5, y + 4, x + h * 0.5, y + 4, x + a, y - h), 0.45));
 
-/** Humspire drops into a low drake's crouch: neck thrust forward, a spined back and a raised spade tail. */
+/** Humspire stands braced and low on splayed legs, the long neck arched up and forward, horned. */
 const humspire = form({
   id: 'humspire',
   family,
@@ -239,18 +247,7 @@ const humspire = form({
         [-148, -192, 16, -12],
       ]),
     ),
-    px(
-      'hump',
-      'crest',
-      3,
-      { role: 'hook', surface: 'glossy' },
-      ...plates([
-        [-58, -150, 24, -10],
-        [-30, -166, 30, -8],
-        [0, -160, 26, -6],
-      ]),
-      ...orb(-26, -128, 36, 1),
-    ),
+    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-36, -138, 48, 2)),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.35 } }, el('base', -16, -106, 68, 44, 6)),
     pc(
       'legs',
@@ -265,41 +262,43 @@ const humspire = form({
       6,
       { role: 'feature' },
       ...plates([
-        [54, -136, 22, -10],
-        [88, -148, 20, -10],
+        [24, -160, 22, -12],
+        [44, -196, 20, -12],
+        [66, -228, 18, -10],
       ]),
-      ca('base', 30, -108, 76, -130, 28, 22),
-      ca('base', 76, -130, 112, -142, 22, 18),
+      ca('base', 30, -110, 66, -184, 30, 24),
+      ca('base', 66, -184, 96, -232, 24, 19),
+      lw('M52 -132Q66 -170 86 -214', 0.6),
     ),
-    pc('ear', 'earN', 7, ...ear(126, -146, 1.25)),
+    pc('ear', 'earN', 7, ...ear(112, -248, 1.25)),
     px(
       'head',
       'head',
       8,
       {},
-      lf('accent', 112, -162, 66, -206, 15, -6),
-      lf('accent', 124, -166, 92, -222, 16, -6),
-      ...head(126, -146, 1.25, false).filter((p) => p.fill !== 'extra'),
-      sub(el('extra', 168, -142, 10, 8), 0.4),
+      lf('accent', 98, -264, 52, -308, 17, -6),
+      lf('accent', 110, -268, 78, -324, 18, -6),
+      ...head(112, -248, 1.25, false).filter((p) => p.fill !== 'extra'),
+      sub(el('extra', 154, -244, 10, 8), 0.4),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [127, -155],
-      [147, -153],
+      [113, -257],
+      [133, -255],
     ],
-    size: 27,
+    size: 28,
     iris: 'accent',
   },
-  head: [126, -146],
-  mouth: [164, -122],
+  head: [112, -248],
+  mouth: [150, -224],
   center: [-16, -102],
   motion: motion('sway', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
-  hook: 'a ringed orb hump under triangular dragon plates, on a low drake crouch with a forward-thrust neck and a raised spade tail',
-  k: 0.7,
-  dx: -8,
+  hook: 'a ringed orb hump on a braced, splay-legged drake stance, its long plated neck arched up and forward under two swept horns, a raised spade tail',
+  k: 0.66,
+  dx: -2,
 });
 
 export default {

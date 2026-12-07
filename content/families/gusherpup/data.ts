@@ -743,7 +743,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gusherpup:
-    'A geyser seal of the hot springs where the lava fields meet the fog coast: blowhole vents along its back puff steam, one more vent and a taller plume each stage.',
+    'A geyser seal of the hot springs where the lava fields meet the fog coast: its hide runs basalt-red and hot, with ember flame marks along the back, and ember-orange vent cones on its back puff flame-licked steam, one more vent and a taller plume each stage.',
   gushspout:
     'Sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up.',
   geyserbull:
