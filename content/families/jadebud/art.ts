@@ -245,7 +245,7 @@ const jadethorn = form({
       ),
       ...hind([-30, -76], [-66, -120], [-100, -6], 26, 8, 'second'),
     ),
-    px('body', 'body', 2, shell, ...body(4, -80, 64, 28, 'base'), sabre(-56, -76, 62, 'extra')),
+    px('body', 'body', 2, shell, ...body(4, -80, 64, 28, 'base'), sabre(-54, -62, 64, 'extra')),
     px('wings', 'wingN', 3, { ...leafy, role: 'hook' }, ...wing([52, -104], [-118, -92], 52, 6, 4)),
     px(
       'legs',
@@ -301,18 +301,18 @@ const jadeleaf = form({
       antenna(
         [
           [70, -128],
-          [82, -196],
-          [106, -236],
-          [128, -234],
+          [92, -190],
+          [116, -222],
+          [134, -222],
         ],
         5.5,
       ),
       antenna(
         [
           [80, -124],
-          [102, -178],
-          [126, -204],
-          [138, -194],
+          [110, -166],
+          [128, -184],
+          [138, -174],
         ],
         5.5,
       ),
@@ -333,7 +333,7 @@ const jadeleaf = form({
       ),
       ...hind([-30, -78], [-74, -118], [-104, -6], 28, 8.5, 'second'),
     ),
-    px('body', 'body', 2, shell, ...body(0, -82, 64, 30, 'base'), sabre(-58, -78, 54, 'extra')),
+    px('body', 'body', 2, shell, ...body(0, -82, 64, 30, 'base'), sabre(-56, -64, 56, 'extra')),
     px(
       'wings',
       'wingN',

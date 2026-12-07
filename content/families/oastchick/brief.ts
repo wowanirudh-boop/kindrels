@@ -27,15 +27,15 @@ export const brief: FamilyBrief = {
     'old-growth forest (first-wilds)',
   ],
   plan: 'theropod',
-  motion:
-    'bobbing hatchling, then a breathing stance; pounce, a sprint lunge, then slam (Oastvolt strikes)',
+  motion: 'bobbing hatchling, then a breathing stance; pounce, a sprint lunge, then slam (Oastvolt strikes)',
   typeLogic:
     'Fire: the crest and sail store heat like banked kiln coals and glow brighter as the lizard grows. The storm branch keeps the lizard but its sail turns jagged and crackles with charge, so it becomes Electric.',
   palette: { base: '#3F302C', second: '#C8693E', accent: '#FF5A1F', extra: '#FFC23D' },
   typeCueSlot: 'accent',
   shapeCues: {
     fire: 'a hooked cowl crest and a scalloped sail, each a dark crust rim around an ember-red glow with a coal-yellow core',
-    electric: 'a forked, jagged crest and a zigzag-edged sail glowing electric yellow with a white-hot core, on slate',
+    electric:
+      'a forked, jagged crest and a zigzag-edged sail glowing electric yellow with a white-hot core, on slate',
   },
   hook: 'the glowing crest: a coal nub, then a hooked cowl crest, then a great cowl crest over a high coal-glowing sail',
   anchors: [
@@ -52,7 +52,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire'],
-      change: 'base: a hatchling lizard on all fours with its head raised and tail curled, a small glowing crest nub on the back of its head',
+      change:
+        'base: a hatchling lizard on all fours with its head raised and tail curled, a small glowing crest nub on the back of its head',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -100,7 +101,7 @@ export const brief: FamilyBrief = {
     'The glow stays inside the crest and sail; no flames on the body, tail or limbs.',
   ],
   nameNotes:
-    'Catalog slot sh-3-24; form slots sh-3-24-a (Oastchick), sh-3-24-b (Oastrunner), sh-3-24-c (Oastcrown), branch ca-rb-02 (Oastvolt). Oast (a kiln for drying hops) + chick; runner; crown (the crest); volt. "Chick" no longer fits a lizard hatchling: proposed renames for the base form are Oastling or Oastkin (owner decision; ids unchanged).',
-  alternates: ['Oastling', 'Oastkin'],
+    'Catalog slot sh-3-24; form slots sh-3-24-a (Oastchick), sh-3-24-b (Oastrunner), sh-3-24-c (Oastcrown), branch ca-rb-02 (Oastvolt). Oast (a kiln for drying hops) + chick; runner; crown (the crest); volt. "Chick" no longer fits a lizard hatchling: proposed renames for the base form are Oasthatch or Oastkin (owner decision; ids unchanged).',
+  alternates: ['Oasthatch', 'Oastkin'],
   lore: 'Kiln villagers bank their fires with clay a sleeping Oastcrown has warmed under its sail.',
 };

@@ -1,21 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  lf,
-  limb,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  rr,
-  sub,
-} from '../../art/plans/kit';
+import { ci, el, form, lf, limb, lw, motion, pa, pc, provenance, px, rr, sub } from '../../art/plans/kit';
 
 const family = 'elmsprig';
 /** Brown-grey fur tinged with moss, bark-brown rump shield and paws, elm-leaf green, fungus cream. */
@@ -67,7 +51,10 @@ const head = (x: number, y: number, s: number, rot = 0): Prim[] => [
   rr('base', x, y, 74 * s, 60 * s, 24 * s, rot),
   sub(el('extra', r1(x + 18 * s), r1(y + 20 * s), 20 * s, 9 * s, rot), 0.45),
   sub(rr('second', r1(x + 34 * s), r1(y + 2 * s), 18 * s, 24 * s, 8 * s, rot), 0.45),
-  lw(`M${r1(x + 34 * s)} ${r1(y + 18 * s)}Q${r1(x + 24 * s)} ${r1(y + 24 * s)} ${r1(x + 12 * s)} ${r1(y + 20 * s)}`, 0.8),
+  lw(
+    `M${r1(x + 34 * s)} ${r1(y + 18 * s)}Q${r1(x + 24 * s)} ${r1(y + 24 * s)} ${r1(x + 12 * s)} ${r1(y + 20 * s)}`,
+    0.8,
+  ),
 ];
 
 /** An open elliptical arc from angle a0 to a1 (degrees, 0 = right, 90 = down) as cubic segments. */
@@ -109,7 +96,10 @@ const bracket = (x: number, y: number, w: number, dir: 1 | -1 = 1): Prim[] => {
   return [
     shelf(x - dir * 2, r1(y - w * 0.62), w * 0.7),
     shelf(x, y, w),
-    lw(`M${r1(x + dir * 4)} ${r1(y + w * 0.08)}Q${r1(x + dir * w * 0.6)} ${r1(y - w * 0.1)} ${r1(x + dir * w * 1.0)} ${r1(y + w * 0.04)}`, 0.6),
+    lw(
+      `M${r1(x + dir * 4)} ${r1(y + w * 0.08)}Q${r1(x + dir * w * 0.6)} ${r1(y - w * 0.1)} ${r1(x + dir * w * 1.0)} ${r1(y + w * 0.04)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -211,13 +201,7 @@ const elmbarrow = form({
       ...leg([40, -54], [54, -32], [62, -14], 16),
       ...leg([-50, -58], [-40, -32], [-32, -14], 17),
     ),
-    px(
-      'body',
-      'body',
-      2,
-      { ...fur, belly: { fill: 'extra', depth: 0.2 } },
-      el('base', -4, -72, 70, 50, -4),
-    ),
+    px('body', 'body', 2, { ...fur, belly: { fill: 'extra', depth: 0.2 } }, el('base', -4, -72, 70, 50, -4)),
     px(
       'shield',
       'tail1',

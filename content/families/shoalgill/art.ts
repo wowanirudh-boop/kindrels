@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim, SizeClass } from '../../../src/contracts/art';
-import { ca, el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'shoalgill';
 /** Canal teal hide, a pale silt-green belly that blends into it, bronze scutes. */
@@ -361,8 +361,8 @@ const sterngill = sturgeon(
     barbel: 22,
     eye: 21,
     k: 0.9,
-    dx: 14,
-    dy: -8,
+    dx: 12,
+    dy: -26,
   },
   'a long, low giant canal sturgeon with a long pointed rostrum, dangling barbels and rows of broad bony plates',
 );

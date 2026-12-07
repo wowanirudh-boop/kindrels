@@ -1,5 +1,20 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, claws, el, form, limb, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'oastchick';
 /** Soot-dark kiln-brick hide, fired-clay terracotta belly, ember-red glow, a hot coal-yellow core. */
@@ -76,10 +91,7 @@ function sail(f: XY, b: XY, h: number, n: number, jag = false): Prim[] {
   const ny = -dx / len;
   // The normal must point away from the body (upwards on a level back).
   const sgn = ny < 0 || (ny === 0 && nx < 0) ? 1 : -1;
-  const at = (t: number, u: number): XY => [
-    f[0] + dx * t + sgn * nx * u,
-    f[1] + dy * t + sgn * ny * u,
-  ];
+  const at = (t: number, u: number): XY => [f[0] + dx * t + sgn * nx * u, f[1] + dy * t + sgn * ny * u];
   const lift = (t: number) => Math.sin(Math.PI * (0.08 + 0.84 * t)) ** 0.7;
   const shape = (k: number, t0: number, t1: number): string => {
     let d = `M${P(at(t0, -8))}`;
@@ -120,10 +132,7 @@ function crest(x: number, y: number, s: number, l: number, fork = false): Prim[]
     ? `M${P(f)}L${P([tip[0] + l * 0.25, tip[1] + l * 0.05])}L${P([tip[0] + 2, tip[1] + l * 0.42])}L${P(tip)}L${P(hook)}L${P([b[0] - l * 0.12, b[1] - l * 0.3])}L${P(b)}Z`
     : `M${P(f)}C${P([f[0] - 2, f[1] - l * 0.6])} ${P([tip[0] + l * 0.3, tip[1] - l * 0.05])} ${P(tip)}Q${P([tip[0] - l * 0.1, tip[1] - l * 0.06])} ${P(hook)}Q${P([b[0] - l * 0.2, b[1] - l * 0.4])} ${P(b)}Z`;
   const c: XY = [(f[0] + b[0]) / 2 - l * 0.12, f[1] - l * 0.4];
-  return [
-    pa('base', outer),
-    mk(el('accent', r1(c[0]), r1(c[1]), r1(10 * s + l * 0.16), r1(l * 0.5), 30)),
-  ];
+  return [pa('base', outer), mk(el('accent', r1(c[0]), r1(c[1]), r1(10 * s + l * 0.16), r1(l * 0.5), 30))];
 }
 
 /* Oastchick: a hatchling on all fours, head raised, a crest nub glowing like a fresh coal. */
@@ -164,7 +173,15 @@ const oastchick = form({
     px('crest', 'crest', 6, { role: 'hook' }, ...crest(66, -112, 1, 22)),
     px('head', 'head', 7, {}, ...head([36, -74], 66, -112, 1.05, -12)),
   ],
-  eyes: { style: 'round', at: [[64, -122], [82, -128]], size: 21, iris: 'accent' },
+  eyes: {
+    style: 'round',
+    at: [
+      [64, -122],
+      [82, -128],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
   head: [66, -112],
   mouth: [106, -116],
   center: [-4, -62],
@@ -207,7 +224,15 @@ const oastrunner = form({
     px('crest', 'crest', 7, { surface: 'gel', role: 'hook' }, ...crest(84, -138, 1, 34)),
     px('head', 'head', 8, {}, ...head([40, -116], 84, -138, 1, 4)),
   ],
-  eyes: { style: 'keen', at: [[82, -147], [100, -149]], size: 21, iris: 'accent' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [82, -147],
+      [100, -149],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
   head: [84, -138],
   mouth: [126, -128],
   center: [-6, -106],
@@ -250,7 +275,15 @@ const oastcrown = form({
     px('crest', 'crest', 7, { surface: 'gel', role: 'hook' }, ...crest(54, -204, 1.1, 54)),
     px('head', 'head', 8, {}, ...head([12, -176], 54, -204, 1.1, 2)),
   ],
-  eyes: { style: 'keen', at: [[52, -214], [72, -216]], size: 23, iris: 'accent' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [52, -214],
+      [72, -216],
+    ],
+    size: 23,
+    iris: 'accent',
+  },
   head: [54, -204],
   mouth: [100, -192],
   center: [-2, -134],
@@ -297,7 +330,15 @@ const oastvolt = form({
   palette: volt,
   surface: 'matte',
   pieces: voltPieces,
-  eyes: { style: 'stern', at: [[90, -143], [108, -142]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [90, -143],
+      [108, -142],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [92, -134],
   mouth: [134, -118],
   center: [-6, -104],

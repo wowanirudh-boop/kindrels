@@ -56,37 +56,32 @@ function spine(pts: Pt[], n: number): { x: number; y: number; r: number; nx: num
 
 /**
  * The flat parasol tail seen edge-on: a broad flat blade whose two edges are combed into sparse,
- * separate hair locks raking towards the tip. `from`/`to` (0–1 of the half-width) bound the band,
- * so the same comb gives the whole blade (0–1) or only its pale hair tips (0.72–1).
+ * separate hair locks raking towards the tip.
  */
-function comb(pts: Pt[], locks: number, from: number, to: number, rake: number): string {
+function comb(pts: Pt[], locks: number, rake: number) {
   const s = spine(pts, locks * 2);
   const P = (x: number, y: number) => `${r1(x)} ${r1(y)}`;
-  const edge = (side: 1 | -1) =>
-    s.map((q, i) => {
-      const tip = i % 2 === 0 && i > 0;
-      const k = tip ? to : from + (to - from) * 0.45;
-      const w = q.r * (side === 1 ? 1 : 0.8) * k;
-      const lean = tip ? rake * q.r : 0;
-      return P(q.x + side * q.nx * w + q.tx * lean, q.y + side * q.ny * w + q.ty * lean);
-    });
-  const end = s[s.length - 1] as (typeof s)[number];
-  const tipP = P(end.x + end.tx * end.r * 0.9, end.y + end.ty * end.r * 0.9);
-  if (from <= 0) {
-    const a = edge(1);
-    const b = edge(-1).reverse();
-    return `M${a.join('L')}L${tipP}L${b.join('L')}Z`;
-  }
-  // Only the outer band of each edge: two separate strips.
-  const strip = (side: 1 | -1) => {
-    const o = edge(side);
-    const inner = s.map((q) => {
-      const w = q.r * (side === 1 ? 1 : 0.8) * from;
-      return P(q.x + side * q.nx * w, q.y + side * q.ny * w);
-    });
-    return `M${o.join('L')}L${inner.reverse().join('L')}Z`;
+  const at = (i: number, side: 1 | -1, k: number, lean: number): XY => {
+    const q = s[i] as (typeof s)[number];
+    const w = q.r * (side === 1 ? 1 : 0.75) * k;
+    return [q.x + side * q.nx * w + q.tx * lean * q.r, q.y + side * q.ny * w + q.ty * lean * q.r];
   };
-  return `${strip(1)}${strip(-1)}`;
+  const edge = (side: 1 | -1) => s.map((_, i) => (i % 2 === 0 && i > 0 ? at(i, side, 1.12, rake) : at(i, side, 0.62, 0)));
+  const end = s[s.length - 1] as (typeof s)[number];
+  const tip: XY = [end.x + end.tx * end.r * 1.1, end.y + end.ty * end.r * 1.1];
+  const blade = `M${[...edge(1), tip, ...edge(-1).reverse()].map((p) => P(...p)).join('L')}Z`;
+  // Pale hair tips: a small triangle at each lock's end, on the outer (upper) edge.
+  let tips = '';
+  const ends: { p: XY; a: number }[] = [];
+  for (let i = 2; i < s.length; i += 2) {
+    const a = at(i - 1, 1, 0.86, 0.2);
+    const b = at(i, 1, 1.12, rake);
+    const c = at(Math.min(s.length - 1, i + 1), 1, 0.86, -0.2);
+    tips += `M${P(...a)}L${P(...b)}L${P(...c)}Z`;
+    const q = s[i] as (typeof s)[number];
+    ends.push({ p: b, a: (Math.atan2(q.ny + q.ty * rake * 0.6, q.nx + q.tx * rake * 0.6) * 180) / Math.PI });
+  }
+  return { blade, tips, ends };
 }
 
 /** A small static spark: a yellow bolt at a hair tip, pointing along `a` degrees. */
@@ -97,32 +92,31 @@ const spark = (x: number, y: number, a: number, len = 22): Prim => {
   return sub(
     po(
       'accent',
-      ...L(0, -6),
+      ...L(-2, -6),
       ...L(len * 0.55, -1),
-      ...L(len * 0.45, -7),
+      ...L(len * 0.45, -8),
       ...L(len, 1),
-      ...L(len * 0.45, 7),
+      ...L(len * 0.45, 8),
       ...L(len * 0.55, 1),
-      ...L(0, 6),
+      ...L(-2, 6),
     ),
     0.4,
   );
 };
 
-/** The parasol tail: a flat combed blade, a dark cinnamon core along its shaft, pale hair tips and sparks. */
-const parasol = (pts: Pt[], locks: number, sparks: [number, number, number][]): Prim[] => [
-  pa('base', comb(pts, locks, 0, 1, 0.55)),
-  mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.34)])))),
-  mk(pa('extra', comb(pts, locks, 0.72, 1.02, 0.55))),
-  lw(
-    `M${pts
-      .slice(1, -1)
-      .map(([x, y]) => `${x} ${y}`)
-      .join('L')}`,
-    0.6,
-  ),
-  ...sparks.map(([x, y, a]) => spark(x, y, a)),
-];
+/** The parasol tail: a flat combed blade, a dark shaft along its middle, pale hair tips, sparks on some locks. */
+const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
+  const c = comb(pts, locks, 0.6);
+  return [
+    pa('base', c.blade),
+    mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(5, r * 0.22)])))),
+    mk(pa('extra', c.tips)),
+    ...sparkAt.map((i) => {
+      const e = c.ends[i] as (typeof c.ends)[number];
+      return spark(e.p[0], e.p[1], e.a);
+    }),
+  ];
+};
 
 /** Head: skull, white eye ring, a blunt muzzle with a dark nose, a small rounded ear. */
 const head = (c: XY, r: number, mz: [number, number, number, number, number], ring: XY, rot = 0) => [
@@ -157,23 +151,18 @@ const gristkit = form({
       { ...fur, role: 'hook' },
       ...parasol(
         [
-          [-62, -66, 10],
-          [-96, -104, 20],
-          [-98, -156, 28],
-          [-66, -194, 31],
-          [-12, -204, 30],
-          [36, -184, 24],
-          [58, -156, 14],
+          [-60, -60, 10],
+          [-82, -104, 22],
+          [-66, -152, 32],
+          [-16, -176, 36],
+          [36, -164, 30],
+          [62, -136, 16],
         ],
-        7,
-        [
-          [-132, -150, 190],
-          [-38, -238, 260],
-          [62, -206, -40],
-        ],
+        6,
+        [0, 2, 4],
       ),
     ),
-    pc('legF', 'legBN', 1, ...hind([-44, -50], [-22, -24], [-50, -10], 18, 11, 40)),
+    pc('legF', 'legBN', 1, ...hind([-44, -50], [-22, -24], [-50, -10], 20, 12, 40)),
     pc('armF', 'armF', 1, ...foreleg([40, -44], [42, -22], [46, -8], 10)),
     px(
       'body',
@@ -181,13 +170,13 @@ const gristkit = form({
       2,
       { belly: { fill: 'extra', depth: 0.12 } },
       el('base', -4, -56, 64, 34, 6),
-      mk(pa('second', 'M-66 -62Q-40 -96 10 -92Q46 -86 60 -64L52 -60Q30 -76 -2 -78Q-40 -78 -62 -52Z')),
-      mk(pa('extra', 'M-58 -50Q-10 -70 50 -50L48 -42Q-8 -58 -56 -40Z')),
+      mk(pa('second', 'M-72 -60Q-40 -100 10 -96Q50 -92 70 -64L60 -60Q30 -74 -2 -74Q-40 -72 -66 -48Z')),
+      mk(pa('extra', 'M-62 -46Q-10 -74 58 -58L56 -50Q-8 -64 -60 -38Z')),
     ),
     pc('leg', 'legFN', 3, ...hind([-32, -46], [-8, -22], [-36, -10], 20, 12, 44)),
     pc('arm', 'armN', 4, ...foreleg([56, -48], [60, -24], [64, -8], 11)),
     px('head', 'head', 6, fur, ...head([78, -50], 30, [104, -38, 18, 14, 18], [84, -60], 10)),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [64, -74], [58, -92], 18, -4)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [64, -74], [58, -94], 21, -4)),
   ],
   eyes: {
     style: 'round',
@@ -225,21 +214,16 @@ const gristshade = form({
       { ...fur, role: 'hook' },
       ...parasol(
         [
-          [-24, -60, 10],
-          [-62, -100, 22],
-          [-80, -164, 34],
-          [-56, -224, 40],
-          [4, -250, 40],
-          [64, -236, 34],
-          [98, -200, 20],
+          [-22, -58, 10],
+          [-56, -100, 24],
+          [-66, -162, 36],
+          [-32, -214, 42],
+          [28, -228, 40],
+          [76, -206, 30],
+          [96, -170, 16],
         ],
-        8,
-        [
-          [-124, -176, 190],
-          [-70, -268, 235],
-          [40, -292, 285],
-          [118, -224, -20],
-        ],
+        7,
+        [0, 2, 4, 6],
       ),
     ),
     pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 17, 12, 44)),
@@ -263,7 +247,7 @@ const gristshade = form({
       ...claws('second', [[46, -142]], 11, 100, 0.2),
     ),
     px('head', 'head', 6, fur, ...head([14, -194], 30, [42, -186, 20, 15, 4], [22, -204], -4)),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -232], 20, -4)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -234], 21, -4)),
   ],
   eyes: {
     style: 'keen',

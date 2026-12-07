@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/elmsprig/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Elmsprig',
         types: ['grass'],
         base: {
-          hp: 45,
-          atk: 58,
-          def: 56,
-          spa: 42,
-          spd: 54,
-          spe: 42,
+          hp: 58,
+          atk: 54,
+          def: 57,
+          spa: 41,
+          spd: 52,
+          spe: 35,
         },
         anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'elmsprig-family-grit',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Elmbarrow',
         types: ['grass'],
         base: {
-          hp: 62,
-          atk: 86,
-          def: 78,
-          spa: 58,
-          spd: 75,
-          spe: 58,
+          hp: 81,
+          atk: 76,
+          def: 80,
+          spa: 57,
+          spd: 74,
+          spe: 49,
         },
         anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 50,
         xpYield: 1,
-        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'elmsprig-family-grit',
@@ -498,17 +498,17 @@ export const FAMILY = defineFamily(
         name: 'Elmbastion',
         types: ['grass'],
         base: {
-          hp: 87,
-          atk: 101,
-          def: 96,
-          spa: 72,
-          spd: 93,
-          spe: 68,
+          hp: 101,
+          atk: 93,
+          def: 98,
+          spa: 70,
+          spd: 95,
+          spe: 60,
         },
         anatomy: ['legs', 'jaws', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentPaths: ['wildgrowth', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'elmsprig-family-grit',
@@ -743,8 +743,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   elmsprig:
-    'A moss-furred wombat burrower whose back is a saddle of living turf: a sapling roots there, then a young elm, then a whole vase-crowned elm over a bark-plated rump.',
-  elmbarrow: 'A long, low digger with broad clawed forepaws and a flatter face.',
+    'A moss-tinged wombat burrower whose rump is a round bark shield: it backs into its burrow and plugs the entrance with it, as a real wombat does. Growth rings mark the shield, bracket fungus shelves and moss grow on its rim, and elm-leaf tufts fringe the cheeks and ears.',
+  elmbarrow: 'A low, plodding walker with the head up.',
   elmbastion:
-    'A massive hulk with deep shoulders, thick columnar legs and its heavy head held low, carrying a whole vase-crowned elm. Old Elmbastions sleep so long in one place that travellers mistake them for a copse on a bank.',
+    'A massive, sturdy wombat braced side-on with its rump turned out: the shield is now huge, ringed like an old stump, with fungus shelves and a moss cap. Travellers who find a mossy stump blocking a bank burrow learn to walk on: the stump is an Elmbastion, and it is watching them over its shoulder.',
 };

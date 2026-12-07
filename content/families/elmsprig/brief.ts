@@ -19,8 +19,7 @@ export const brief: FamilyBrief = {
   },
   habitats: ['ancient grassland burrows', 'giant-tree forest edges', 'hedge banks between fields'],
   plan: 'quadruped',
-  motion:
-    'breathe idle; lunge attack (Elmbastion braces and slams its rump shield into the foe)',
+  motion: 'breathe idle; lunge attack (Elmbastion braces and slams its rump shield into the foe)',
   typeLogic:
     'Grass throughout: elm-leaf tufts grow from its cheeks and ears, moss grows in its fur and on its shield, and fungus shelves root in the bark. It stays a single type because the line is about the shield growing old like a stump, not about changing element.',
   palette: { base: '#76765A', second: '#5A3B28', accent: '#7DB547', extra: '#E8D4A6' },
