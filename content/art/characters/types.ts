@@ -107,9 +107,15 @@ export interface CharacterLook {
   headwear: HeadwearId;
   accessory: AccessoryId;
   palette: CharacterPalette;
+  /**
+   * A rank marker shared across regions so leaders outrank trainers at a glance: `master` (hall
+   * masters) wears a long cape in the accent colour with shoulder pieces; `council` (the High
+   * Council and champions) wears it in the second colour, full length, trimmed.
+   */
+  rank?: 'master' | 'council';
 }
 
 /** A look before its skin and hair colours are chosen (varied per NPC by the resolver). */
-export type LookTemplate = Omit<CharacterLook, 'id' | 'palette'> & {
+export type LookTemplate = Omit<CharacterLook, 'id' | 'palette' | 'rank'> & {
   palette: Omit<CharacterPalette, 'skin' | 'hair'> & { skin?: number; hair?: number };
 };

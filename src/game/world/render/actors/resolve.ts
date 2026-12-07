@@ -178,7 +178,7 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
       if (t) {
         // The region's first cloth colour trims the master's outfit: same type, different region.
         const regional: LookTemplate = { ...t, palette: { ...t.palette, trim: cloth[0] ?? t.palette.trim } };
-        return realise(npcId, regional, { hair: true });
+        return { ...realise(npcId, regional, { hair: true }), rank: 'master' };
       }
     }
     const faction = tr.factionId ? FACTION_LOOKS[tr.factionId] : undefined;
@@ -191,7 +191,7 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
         ...COUNCIL_LOOK,
         palette: { ...COUNCIL_LOOK.palette, accent: cloth[0] ?? 0xe6dcc0 },
       };
-      return realise(npcId, t, { body: true, hair: true });
+      return { ...realise(npcId, t, { body: true, hair: true }), rank: 'council' };
     }
     const byTitle = archetypeFor(tr.title);
     if (byTitle) return realise(npcId, byTitle, { body: true, hair: true, cloth });
@@ -214,6 +214,7 @@ export function lookKey(look: CharacterLook): string {
     look.outfit,
     look.headwear,
     look.accessory,
+    look.rank ?? '',
     ...[p.skin, p.hair, p.main, p.second, p.accent, p.trim, p.shoes].map((c) => c.toString(16)),
   ].join('.');
 }

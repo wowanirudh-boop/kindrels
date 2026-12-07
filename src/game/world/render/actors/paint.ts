@@ -352,7 +352,8 @@ function paintFrontBack(ctx: Ctx, f: Frame, view: 'down' | 'up'): void {
   const sy = b.shoulderY + f.uy - pose.breath;
 
   // Behind the figure: cape (front view: its edges show), backpack straps come later.
-  if (look.accessory === 'cape' && !back) {
+  if (look.rank) paintRankCape(ctx, f, view, 'behind');
+  if (look.accessory === 'cape' && !look.rank && !back) {
     piece(ctx, darken(p.accent, 0.1), (c) =>
       poly(c, [
         cx - b.shoulder,
@@ -386,7 +387,8 @@ function paintFrontBack(ctx: Ctx, f: Frame, view: 'down' | 'up'): void {
     paintArmFront(ctx, f, cx, side, swing);
   }
 
-  if (look.accessory === 'cape' && back) {
+  if (look.rank) paintRankCape(ctx, f, view, 'over');
+  if (look.accessory === 'cape' && !look.rank && back) {
     piece(ctx, p.accent, (c) =>
       poly(c, [
         cx - b.shoulder + 0.5,
@@ -406,9 +408,9 @@ function paintFrontBack(ctx: Ctx, f: Frame, view: 'down' | 'up'): void {
   // Head.
   const hy = b.headCy + f.uy;
   paintHair(ctx, f, cx, hy, view, 'behind');
-  piece(ctx, p.skin, (c) => [ell(c, cx, hy + 5.6, 2.2, 2), ell(c, cx, hy, b.headRx, b.headRy)], {
-    shade: 0.8,
-  });
+  // The neck as its own piece, so its line does not cross the chin.
+  piece(ctx, darken(p.skin, 0.12), (c) => ell(c, cx, hy + 5.6, 2.2, 2), { shade: 0.5 });
+  piece(ctx, p.skin, (c) => ell(c, cx, hy, b.headRx, b.headRy), { shade: 0.8 });
   if (!back) {
     // Ears.
     piece(
@@ -473,26 +475,29 @@ function paintArmFront(ctx: Ctx, f: Frame, cx: number, side: -1 | 1, swing: numb
 
 function paintFace(ctx: Ctx, f: Frame, cx: number, hy: number): void {
   const elder = f.look.body === 'elder';
+  // Eyes snap to the world-pixel grid (1 × 2 px), so the 2× bake downsamples to solid dark
+  // pixels at zoom 1 instead of a grey smudge.
+  const ey = Math.round(hy + 0.4);
   for (const s of [-1, 1]) {
-    const ex = cx + s * 2.7;
-    const ey = hy + 1.2;
+    const ex = Math.round(cx + s * 2.7 - 0.5);
     if (elder) {
-      line(ctx, [ex - 0.9, ey + 0.2, ex + 0.9, ey + 0.2], INK, 0.95, 0.9);
+      line(ctx, [ex - 0.3, ey + 0.5, ex + 1.3, ey + 0.5], INK, 0.95, 1);
       continue;
     }
-    ctx.beginPath();
-    ell(ctx, ex, ey, 0.85, 1.25);
-    ctx.fillStyle = css(INK);
-    ctx.fill();
-    ctx.beginPath();
-    ell(ctx, ex + 0.25, ey - 0.45, 0.32, 0.32);
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.fill();
+    eye(ctx, ex, ey);
   }
   line(ctx, [cx - 0.8, hy + 3.7, cx + 0.8, hy + 3.7], darken(f.look.palette.skin, 0.45), 0.8, f.fine);
 }
 
 /** Hair in front and back views. Drawn inside the head outline (clipped) plus style extras. */
+/** A grid-aligned eye: 1 × 2 world px of ink with a small catchlight at the top. */
+function eye(ctx: Ctx, x: number, y: number): void {
+  ctx.fillStyle = css(INK);
+  ctx.fillRect(x, y - 0.5, 1, 2.5);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fillRect(x + 0.5, y - 0.2, 0.5, 0.5);
+}
+
 function paintHair(
   ctx: Ctx,
   f: Frame,
@@ -946,6 +951,89 @@ function paintAccessoryBody(ctx: Ctx, f: Frame, cx: number, view: 'down' | 'up')
   }
 }
 
+/**
+ * The rank cape of hall masters and the council: long, flared past the body outline, with a
+ * trimmed hem and shoulder pieces, so a leader reads at a glance in every region.
+ */
+function paintRankCape(ctx: Ctx, f: Frame, view: 'down' | 'up' | 'left', phase: 'behind' | 'over'): void {
+  const { look, body: b } = f;
+  const p = look.palette;
+  const fill = look.rank === 'council' ? p.second : p.accent;
+  const edge = p.trim;
+  const cx = CX + f.ux;
+  const sy = b.shoulderY + f.uy - f.pose.breath;
+  const hem = b.footY - (look.rank === 'council' ? 2 : 3.5);
+  const flare = look.rank === 'council' ? 5.5 : 4.5;
+  if (view === 'left') {
+    if (phase !== 'behind') return;
+    const half = b.shoulder * 0.62;
+    const sway = f.pose.reach * Math.abs(f.pose.stride) * 1.2;
+    piece(ctx, darken(fill, 0.06), (c) =>
+      poly(c, [
+        cx - 1,
+        sy - 0.5,
+        cx + half + 1.5,
+        sy + 0.5,
+        cx + half + flare + 1 + sway,
+        hem,
+        cx - 1.5,
+        hem,
+      ]),
+    );
+    piece(
+      ctx,
+      edge,
+      (c) =>
+        poly(c, [
+          cx - 1.5,
+          hem - 1.4,
+          cx + half + flare + 0.8 + sway,
+          hem - 1.4,
+          cx + half + flare + 1 + sway,
+          hem,
+          cx - 1.5,
+          hem,
+        ]),
+      {
+        shade: 0.3,
+      },
+    );
+    return;
+  }
+  const shape = (c: Ctx, inset: number) =>
+    poly(c, [
+      cx - b.shoulder - 0.5 + inset,
+      sy - 0.5,
+      cx + b.shoulder + 0.5 - inset,
+      sy - 0.5,
+      cx + b.shoulder + flare - inset,
+      hem,
+      cx - b.shoulder - flare + inset,
+      hem,
+    ]);
+  if (view === 'down' && phase === 'behind') {
+    piece(ctx, darken(fill, 0.12), (c) => shape(c, 0));
+    piece(ctx, edge, (c) => rr(c, cx - b.shoulder - flare, hem - 1.4, (b.shoulder + flare) * 2, 1.4, 0.4), {
+      shade: 0.3,
+    });
+  }
+  if (view === 'up' && phase === 'over') {
+    piece(ctx, fill, (c) => shape(c, 0));
+    for (const s of [-1, 1])
+      line(ctx, [cx + s * 2, sy + 3, cx + s * 3.4, hem - 2], darken(fill, 0.35), 0.5, f.fine);
+    piece(ctx, edge, (c) => rr(c, cx - b.shoulder - flare, hem - 1.6, (b.shoulder + flare) * 2, 1.6, 0.4), {
+      shade: 0.3,
+    });
+  }
+  if (phase === 'over') {
+    // Shoulder pieces over the arms, in the cape colour, with a trim clasp in front.
+    for (const s of [-1, 1]) piece(ctx, fill, (c) => ell(c, cx + s * (b.shoulder - 0.6), sy + 1.2, 3, 2.1));
+    if (view === 'down')
+      for (const s of [-1, 1])
+        piece(ctx, edge, (c) => ell(c, cx + s * 3.2, sy + 0.8, 0.9, 0.9), { shade: 0 });
+  }
+}
+
 /** A coiled rope worn over one shoulder: two inked loops. */
 function paintCoil(ctx: Ctx, f: Frame, x: number, y: number): void {
   const col = f.look.palette.accent;
@@ -986,19 +1074,13 @@ function paintLantern(ctx: Ctx, f: Frame, x: number, y: number): void {
 // ---- profile (facing left) -------------------------------------------------------------------
 
 function paintProfileFace(ctx: Ctx, f: Frame, cx: number, hy: number): void {
-  const ex = cx - f.body.headRx + 2.6;
+  const ex = Math.round(cx - f.body.headRx + 2.1);
+  const ey = Math.round(hy + 0.4);
   if (f.look.body === 'elder') {
-    line(ctx, [ex - 0.8, hy + 1.4, ex + 0.6, hy + 1.4], INK, 0.95, 0.9);
+    line(ctx, [ex - 0.3, ey + 0.5, ex + 1.3, ey + 0.5], INK, 0.95, 1);
     return;
   }
-  ctx.beginPath();
-  ell(ctx, ex, hy + 1.2, 0.75, 1.25);
-  ctx.fillStyle = css(INK);
-  ctx.fill();
-  ctx.beginPath();
-  ell(ctx, ex - 0.2, hy + 0.75, 0.3, 0.3);
-  ctx.fillStyle = 'rgba(255,255,255,0.95)';
-  ctx.fill();
+  eye(ctx, ex, ey);
 }
 
 function paintProfile(ctx: Ctx, f: Frame): void {
@@ -1010,7 +1092,8 @@ function paintProfile(ctx: Ctx, f: Frame): void {
   const hy0 = hemY(f) + f.uy * 0.4;
   const half = b.shoulder * 0.62;
 
-  if (look.accessory === 'cape' || look.accessory === 'backpack') {
+  if (look.rank) paintRankCape(ctx, f, 'left', 'behind');
+  if ((look.accessory === 'cape' && !look.rank) || look.accessory === 'backpack') {
     piece(ctx, look.accessory === 'cape' ? darken(p.accent, 0.05) : p.accent, (c) =>
       look.accessory === 'cape'
         ? poly(c, [
@@ -1112,14 +1195,11 @@ function paintProfile(ctx: Ctx, f: Frame): void {
 
   // Head: skull, a small nose bump at the front, the ear.
   const hy = b.headCy + f.uy;
+  piece(ctx, darken(p.skin, 0.12), (c) => ell(c, cx + 0.4, hy + 5.6, 2, 2), { shade: 0.5 });
   piece(
     ctx,
     p.skin,
-    (c) => [
-      ell(c, cx + 0.4, hy + 5.6, 2, 2),
-      ell(c, cx, hy, b.headRx - 0.3, b.headRy),
-      ell(c, cx - b.headRx + 0.6, hy + 2.2, 1.3, 1.1),
-    ],
+    (c) => [ell(c, cx, hy, b.headRx - 0.3, b.headRy), ell(c, cx - b.headRx + 0.6, hy + 2.2, 1.3, 1.1)],
     { shade: 0.8 },
   );
   if (look.accessory === 'scarf')

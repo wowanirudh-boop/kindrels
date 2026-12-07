@@ -12,6 +12,7 @@ only legible on the 2× sheets.
 | `looks-player-service-classes-townsfolk-{1x,2x}.png` | The 3 player presets, healer, shopkeeper, council, the 6 classes, then 4 authored townsfolk and 4 hash-varied townsfolk for each of the 8 regions and the hub. Each look is shown in 4 facings (down, left, right, up). |
 | `looks-archetypes-cast-factions-{1x,2x}.png` | About 25 title archetypes, the 21 cast members, and the 13 factions (rank and file, then officer). |
 | `looks-halls-{1x,2x}.png` | The 19 type templates and all 47 hall masters as the resolver dresses them from T24 data. |
+| `faces-1x.png`, `faces-1x-enlarged-6x.png` | The player and three NPCs (Fjord harbourmaster, Starwell sand trader, Tidewater boatwright) at zoom 1, as the camera shows the 2× bake. The second file enlarges that 6× with nearest-neighbour, to check that the eyes survive as two dark pixels. |
 | `player-motion-{1x,2x}.png` | Every frame of the default player, one row per facing: 2 idle, 4 walk, 4 run. |
 | `world-*-{1x,2x}.png` | In-game shots at zoom 1 (480 × 270) and zoom 2 (960 × 540): the Tidewater Stiltmoor hall (water master, hall trainers), Terrace ice caves (Continuum members), Sky Shelf lattice works (Ascendancy), Starwell oasis (a keeper), and Stiltmoor town (the boatwright). |
 
@@ -38,13 +39,17 @@ The 2× look sheets are quantised to 256 colours to stay under 1 MB; the world s
 - **The walk cycle reads.** It is driven by distance, so it does not skate.
 
 **Weaknesses (honest)**
-- **Same-type hall masters across regions are near-twins.** The four fire masters, for
-  example, differ only in trim colour, hair and skin. That meets the brief's minimum (distinct
-  by type and philosophy), but a player who meets two fire masters will see the same costume.
-  The fix is a per-region accessory or headwear for the master, about 47 small data entries.
-- **Faces are minimal.** Two eye dots, a catchlight and a mouth line: charming at 1×, but at
-  2× they look plain next to the creatures' detailed eyes. No expressions, and no emote frames
-  yet.
+- **Leaders outrank trainers.** Every hall master wears the same long rank cape (type colour,
+  regional trim). The council and champions wear it full length in a deep colour with gold, so a
+  leader stands out from the hall's trainers at a glance.
+- **Same-type hall masters across regions are still near-twins under the cape.** The four fire
+  masters, for example, differ only in trim colour, hair and skin. That meets the brief's
+  minimum (distinct by type and philosophy), but a player who meets two fire masters sees the
+  same costume. The fix is a per-region accessory or headwear for the master, about 47 small
+  data entries.
+- **Faces are minimal.** Two grid-aligned eyes and a mouth line. At zoom 1 the eyes stay two
+  dark pixels on light and mid skin tones; on the darkest tones they are low-contrast (see
+  `faces-1x-enlarged-6x.png`). There are no expressions or emote frames yet.
 - **Profiles are narrow.** The side view is about 9 px wide at 1×. Characters with a
   backpack or cape read well; plain ones can look thin.
 - **The Stiltmoor boatwright stands on a market-stall row.** In the town shot the figure

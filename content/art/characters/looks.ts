@@ -146,39 +146,53 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   },
   // Monastery and rope-bridge folk: ochre and saffron robes, harnesses and rope coils.
   terrace: {
-    cloth: [0xd08a3a, 0xa8452e, 0x8a7a5a, 0xc9a24a, 0x6a7a8a],
+    // Ochre, maroon, slate, moss and indigo: robes are not all one colour.
+    cloth: [0xc98a3a, 0x7a2e34, 0x5a6a7a, 0x6a7a4a, 0x3e4a6a],
     folk: [
+      // A monastery monk in a maroon robe with an ochre sash.
       {
         body: 'adult',
         hair: 'bald',
         outfit: 'monk-robe',
         headwear: 'none',
         accessory: 'none',
-        palette: pal(0xd08a3a, 0x8a5a3a, 0xa8452e, 0x6b4a2e, 0x4a3a2c),
+        palette: pal(0x7a2e34, 0x5a3a2e, 0xd08a3a, 0x6b4a2e, 0x4a3a2c),
       },
+      // A bridge-keeper in a slate harness with a rope coil.
       {
         body: 'adult',
         hair: 'braids',
         outfit: 'bridge-harness',
         headwear: 'beanie',
         accessory: 'rope-coil',
-        palette: pal(0x8a7a5a, 0x5a4a3a, 0xc9a24a, 0x7a3a2a, 0x3a2e28),
+        palette: pal(0x5a6a7a, 0x4a4038, 0xc9a24a, 0x7a3a2a, 0x3a2e28),
       },
+      // A terrace farmer: work tunic, straw hat, tools.
+      {
+        body: 'stout',
+        hair: 'crop',
+        outfit: 'overalls',
+        headwear: 'straw-hat',
+        accessory: 'tool-belt',
+        palette: pal(0xe6dcc0, 0x6a7a4a, 0xd8b870, 0x6b4a2e, 0x4a3a2c),
+      },
+      // An elder of the monastery: ochre robe, staff.
       {
         body: 'elder',
         hair: 'topknot',
         outfit: 'monk-robe',
         headwear: 'none',
         accessory: 'staff',
-        palette: pal(0xa8452e, 0x7a5a3a, 0xd8b04a, 0x6b4a2e, 0x4a3a2c),
+        palette: pal(0xc98a3a, 0x7a5a3a, 0x7a2e34, 0x6b4a2e, 0x4a3a2c),
       },
+      // A mountain herder in a padded jacket and headband.
       {
-        body: 'stout',
-        hair: 'crop',
-        outfit: 'bridge-harness',
+        body: 'adult',
+        hair: 'long',
+        outfit: 'vest',
         headwear: 'headband',
         accessory: 'backpack',
-        palette: pal(0x6a7a8a, 0x4a4038, 0xd08a3a, 0x7a3a2a, 0x3a2e28),
+        palette: pal(0x3e4a6a, 0x4a4038, 0xc98a3a, 0x7a3a2a, 0x3a2e28),
       },
     ],
   },
