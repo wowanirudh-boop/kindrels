@@ -6,6 +6,8 @@
  * (`FamilyData.habitats`): the briefs put most of the city's Kindrels (foundries, rooftops,
  * sewers, bunkers) in the plains climate, so the two city undergrounds, the metro tunnel and the
  * bunker barracks, are plains habitats, while the metro dig chamber stays on the geothermal heat.
+ * An underground habitat spawns only forms whose brief lives underground; the city's surface
+ * Kindrels (chimneys, foundry yards, towers) spawn on the plains meadow.
  * Single-stage forms of 470+ base total and the region's late arrivals are rare or very rare.
  * The five legendary forms are not wild: they come from story or event encounters.
  *
@@ -143,6 +145,16 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('tapermoth', 3, L.harvestLane, 'rare', { periods: ['night'] }),
     slot('tombcarp', 3, L.harvestLane, 'rare', { periods: ['night'] }),
     slot('ridgetusk', 2, L.harvestLane, 'very-rare'),
+    // City Kindrels of the plains that live above ground (foundries, rooftops, towers).
+    slot('smudgelid', 20, L.harvestLane),
+    slot('sootflit', 20, L.harvestLane),
+    slot('tenebrit', 15, L.harvestLane),
+    slot('scrapmutt', 15, L.harvestLane),
+    slot('slinkpaw', 15, L.harvestLane),
+    slot('ulubell', 10, L.harvestLane),
+    slot('threnwhelp', 6, L.harvestLane, 'rare'),
+    slot('turrivet', 3, L.harvestLane, 'very-rare'),
+    slot('trellshade', 3, L.harvestLane, 'very-rare'),
   ]),
   // Arid: the quarry desert.
   habitat('quarry-scrub', 'arid', 'quarry scrub', 'walk', false, [
@@ -200,50 +212,32 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   ]),
   // Underground.
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
-    slot('tuffcub', 25, L.mines),
     slot('jotquoll', 25, L.mines),
-    slot('rubbun', 15, L.mines),
     slot('speckshell', 15, L.mines),
-    slot('jaspling', 10, L.mines),
-    slot('conduray', 3, L.mines, 'rare'),
   ]),
   habitat('mines-dig', 'arid', 'mine dig chamber', 'dig', true, [
     slot('jotquoll', 30, L.mines),
-    slot('rubbun', 25, L.mines),
-    slot('tuffcub', 20, L.mines),
     slot('speckshell', 10, L.mines),
-    slot('thrasaur', 2, L.mines, 'very-rare'),
   ]),
   habitat('metro-tunnel', 'plains', 'metro tunnel', 'walk', true, [
+    // Sumpcrawl's brief places it in sewers and flooded metro sumps, words the generated
+    // underground flag does not read yet; it stays here until the brief wording is fixed.
     slot('sumpcrawl', 25, L.metro),
-    slot('smudgelid', 20, L.metro),
-    slot('sootflit', 20, L.metro),
-    slot('tenebrit', 15, L.metro),
-    slot('scrapmutt', 15, L.metro),
+    slot('illumite', 15, L.metro),
     slot('sablepinch', 10, L.metro),
     slot('jotquoll', 10, L.metro),
-    slot('turrivet', 3, L.metro, 'very-rare'),
   ]),
   habitat('metro-dig', 'hot', 'metro dig chamber', 'dig', true, [
     slot('speckshell', 35, L.metro),
-    slot('tektibun', 25, L.metro),
     slot('impkin', 20, L.metro),
-    slot('lycespin', 15, L.metro),
-    slot('lodestride', 3, L.metro, 'very-rare'),
   ]),
   habitat('bunker-halls', 'plains', 'bunker barracks', 'walk', true, [
+    // Silkchime's brief has it shelter by day in the bunker ventilation shafts (as above).
     slot('silkchime', 25, L.bunker),
     slot('sablepinch', 20, L.bunker),
-    slot('slinkpaw', 15, L.bunker),
     slot('illumite', 15, L.bunker),
-    slot('ulubell', 10, L.bunker),
-    slot('threnwhelp', 6, L.bunker, 'rare'),
-    slot('trellshade', 3, L.bunker, 'very-rare'),
   ]),
   habitat('bunker-dig', 'cold', 'bunker vault', 'dig', true, [
-    slot('tuskpup', 35, L.bunker),
-    slot('lithgaze', 30, L.bunker),
-    slot('jamkit', 20, L.bunker),
     slot('nivisnout', 8, L.bunker, 'rare'),
     slot('asterfist', 3, L.bunker, 'very-rare'),
   ]),
