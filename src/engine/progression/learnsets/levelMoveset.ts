@@ -9,8 +9,8 @@
  * form's matching attacking stat ÷ its higher attacking stat, so a physical form prefers a
  * physical own-type attack to a slightly stronger special one. Ties keep the later-learned move.
  *
- * The status slot (T25b, balance proposal P4) takes the status move the AI is likeliest to use
- * (`npcStatusUse`), and none that the AI never uses: that slot goes to another attack instead.
+ * The status slot (T25b, balance proposal P4) skips status moves the AI never uses
+ * (`npcStatusUse` 0): it takes the latest-learned usable one, or goes to another attack.
  */
 import type { ContentDb } from '../../../contracts/content';
 import type { FormDef } from '../../../contracts/form';
@@ -99,12 +99,9 @@ export function levelMovesetFor(
     .map((m, i) => ({ m, v: attackRankValue(form, m), i }))
     .sort((a, b) => b.v - a.v || b.i - a.i)
     .map((x) => x.m);
-  // Likeliest to be used first; later-learned first among equals. Unused ones only fill gaps.
-  const statuses = known
-    .filter((m) => m.category === 'status')
-    .map((m, i) => ({ m, u: npcStatusUse(form, m), i }))
-    .sort((a, b) => b.u - a.u || b.i - a.i);
-  const usable = statuses.filter((x) => x.u > 0).map((x) => x.m);
+  // Later-learned first, as before; one the AI never uses only fills a slot nothing else can.
+  const statuses = known.filter((m) => m.category === 'status').reverse();
+  const usable = statuses.filter((m) => npcStatusUse(form, m) > 0);
 
   const out: MoveDef[] = [];
   const room = slots.moves;
@@ -112,7 +109,7 @@ export function levelMovesetFor(
   for (const m of attacks) if (out.length < attackRoom && !out.some((o) => o.type === m.type)) out.push(m);
   for (const m of usable.slice(0, NPC_MAX_STATUS_MOVES)) if (out.length < room) out.push(m);
   for (const m of attacks) if (out.length < room && !out.includes(m)) out.push(m);
-  for (const { m } of statuses) if (out.length < room && !out.includes(m)) out.push(m);
+  for (const m of statuses) if (out.length < room && !out.includes(m)) out.push(m);
 
   if (kitTier >= NPC_EXTRA_MIN_KIT_TIER) {
     const extra = (form.npcExtras ?? [])

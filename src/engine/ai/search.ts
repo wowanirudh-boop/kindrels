@@ -377,6 +377,41 @@ export function lastingWorth(ctx: Ctx, v: SideView, after: SideView, user: Fight
   return PAYOFF.SETUP_HORIZON * (offence + defence + flip);
 }
 
+/**
+ * `lastingWorth` memoised per view: the search scores the same status move from the same view
+ * many times in one decision (once per predicted foe command). Views are never mutated, so a
+ * weak map keyed by the view object is safe; the cached value depends only on the view, the
+ * move, the slots and the agent's beliefs.
+ */
+const LASTING_CACHE = new WeakMap<SideView, WeakMap<Beliefs, Map<string, number>>>();
+
+function cachedLastingWorth(
+  ctx: Ctx,
+  v: SideView,
+  after: SideView,
+  user: Fighter,
+  target: Fighter,
+  m: MoveDef,
+): number {
+  let byBeliefs = LASTING_CACHE.get(v);
+  if (!byBeliefs) {
+    byBeliefs = new WeakMap();
+    LASTING_CACHE.set(v, byBeliefs);
+  }
+  let map = byBeliefs.get(ctx.beliefs);
+  if (!map) {
+    map = new Map();
+    byBeliefs.set(ctx.beliefs, map);
+  }
+  const key = `${m.id}|${user.ref.side}:${user.ref.slot}|${target.ref.side}:${target.ref.slot}`;
+  let w = map.get(key);
+  if (w === undefined) {
+    w = lastingWorth(ctx, v, after, user, target);
+    map.set(key, w);
+  }
+  return w;
+}
+
 /** The value of a move's non-damage effects, from `user` (own) on `target`. */
 function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | null, m: MoveDef): number {
   const p = ctx.profile;
@@ -384,7 +419,7 @@ function effectValue(ctx: Ctx, v: SideView, user: Fighter, target: Fighter | nul
   const foeThreat = target ? 1 - target.hp / Math.max(1, target.maxHp) : 0;
   const safety = Math.max(0, Math.min(1, user.hp / Math.max(1, user.maxHp) - 0.25));
   const after = target ? lastingView(ctx, v, user, m) : null;
-  if (after && target) total += lastingWorth(ctx, v, after, user, target) * p.setup * safety;
+  if (after && target) total += cachedLastingWorth(ctx, v, after, user, target, m) * p.setup * safety;
   for (const e of m.effects) {
     const chance = ((e.chance as number | undefined) ?? 100) / 100;
     const self = e.self === true || m.target === 'self' || m.target === 'selfOrAlly' || m.target === 'ally';

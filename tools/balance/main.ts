@@ -7,7 +7,14 @@ import { CONTENT } from '../../content/index';
 import type { FormId } from '../../src/contracts/ids';
 import type { AiTier, Difficulty } from '../../src/contracts/trainer';
 import { PAYOFF } from '../../src/engine/ai';
-import { type CurveRun, difficultyCurve, type Persona, stageSummaries, withinTries } from './difficulty';
+import {
+  type CurveRun,
+  difficultyCurve,
+  type OpponentSource,
+  type Persona,
+  stageSummaries,
+  withinTries,
+} from './difficulty';
 import { economyCurve } from './economy';
 import {
   byRole,
@@ -38,7 +45,7 @@ export interface Scale {
   doublesCalls: Partial<Record<AiTier, number>>;
   combos: Partial<Record<AiTier, number>>;
   coop: Partial<Record<AiTier, number>>;
-  curves: { persona: Persona; difficulty: Difficulty; runs: number }[];
+  curves: { persona: Persona; difficulty: Difficulty; runs: number; opponents?: OpponentSource }[];
   ks: number[];
 }
 
@@ -68,6 +75,9 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
       { persona: 'expert', difficulty: 'normal', runs: 12 },
       { persona: 'casual', difficulty: 'casual', runs: 8 },
       { persona: 'casual', difficulty: 'master', runs: 6 },
+      // T25's generated opponents with the current AI and movesets: separates the effect of
+      // the authored region data from that of the moveset and AI changes (T25b).
+      { persona: 'expert', difficulty: 'normal', runs: 12, opponents: 'generated' },
     ],
     ks: [0, 1, 2, 3, 4, 5, 6, 7],
   },
@@ -116,13 +126,16 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
     coordinateArm(t, n, seed, true, true),
   ]);
   const curves = scale.curves.map((c) => {
-    log(`curve ${c.persona} on ${c.difficulty}`);
+    log(
+      `curve ${c.persona} on ${c.difficulty}${c.opponents === 'generated' ? ' (generated opponents)' : ''}`,
+    );
     return difficultyCurve({
       ks: scale.ks,
       persona: c.persona,
       difficulty: c.difficulty,
       runs: c.runs,
       seed,
+      ...(c.opponents ? { opponents: c.opponents } : {}),
     });
   });
   const errors =
@@ -438,10 +451,13 @@ export function renderReport(run: BalanceRun): string {
   );
 
   s.push('## 7. Difficulty curve');
+  s.push(
+    "Opponents are the regions' authored trainers (T24) unless a heading says generated: each hall master in hall order, the real championship draw (63 entrants: generated from the region's and earlier regions' families plus the 12 returning named trainers; the player's six opponents as the championship machine gives them, with the entrant tiers met in brackets), the authored High Council and champion. No rival is authored yet, so the rival is generated at the champion's position. The player fields eight, built as a story trainer at the hall's position or at 900 in the championship.",
+  );
   for (const c of run.curves) {
     const o = c.options;
     s.push(
-      `### ${o.persona} player (AI tier ${({ expert: 3, strategist: 2, casual: 1 } as const)[o.persona]}) on ${o.difficulty}, ${o.runs} runs per battle`,
+      `### ${o.persona} player (AI tier ${({ expert: 3, strategist: 2, casual: 1 } as const)[o.persona]}) on ${o.difficulty}, ${o.runs} runs per battle${o.opponents === 'generated' ? ', generated opponents (T25 stand-ins)' : ''}`,
     );
     const sums = stageSummaries(c);
     s.push(
@@ -470,7 +486,18 @@ export function renderReport(run: BalanceRun): string {
     s.push(
       table(
         ['k', 'Battle', 'Foe AI tier', 'Levels (player, foe ace)', 'Player wins'],
-        c.rows.map((r) => [r.k, r.label, r.aiTier, `${r.levels[0]}, ${r.levels[1]}`, rateCell(r.result)]),
+        c.rows.map((r) => [
+          r.k,
+          r.tiers
+            ? `${r.label} [${Object.entries(r.tiers)
+                .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+                .map(([t, n]) => `${t}×${n}`)
+                .join(' ')}]`
+            : r.label,
+          r.aiTier,
+          `${r.levels[0]}, ${r.levels[1]}`,
+          rateCell(r.result),
+        ]),
       ),
     );
   }
@@ -480,7 +507,9 @@ export function renderReport(run: BalanceRun): string {
   s.push(
     "T28's region curve with its planned losses (2 hall masters, 1 councillor, 1 rival per region) replaced by the losses of a Normal curve above: a battle won with chance p costs 1/p − 1 losses (p floored at 20%), each paying that battle's prize. Income = field + halls + finds + championship prizes. Kit share is of income net of the simulated penalties (– when they exceed income).",
   );
-  for (const normal of run.curves.filter((c) => c.options.difficulty === 'normal')) {
+  for (const normal of run.curves.filter(
+    (c) => c.options.difficulty === 'normal' && c.options.opponents !== 'generated',
+  )) {
     const eco = economyCurve(normal);
     s.push(`### ${normal.options.persona} player on normal`);
     s.push(
@@ -512,7 +541,9 @@ export function renderReport(run: BalanceRun): string {
 function curveVerdicts(curves: CurveRun[]): string {
   const lines: string[] = ['### Against the TC9 targets (as the report reads them)'];
   const find = (p: Persona, d: Difficulty) =>
-    curves.find((c) => c.options.persona === p && c.options.difficulty === d);
+    curves.find(
+      (c) => c.options.persona === p && c.options.difficulty === d && c.options.opponents !== 'generated',
+    );
   for (const p of ['strategist', 'expert'] as const) {
     const n = find(p, 'normal');
     if (!n) continue;

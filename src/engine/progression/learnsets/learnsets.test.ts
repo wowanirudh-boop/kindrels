@@ -291,9 +291,10 @@ describe('NPC status slot prefers a move the AI uses (balance P4)', () => {
     expect(set).not.toContain(guardUp.id);
   });
 
-  it('takes the likeliest-used status move, even one learned earlier', () => {
-    const set = setOf(form(['rock']), [mend, terrainMove]);
-    expect(set).toContain(mend.id);
+  it('keeps the latest-learned usable status move, skipping a later one the AI never uses', () => {
+    const set = setOf(form(['rock']), [mend, atkUp, terrainMove]);
+    expect(set).toContain(atkUp.id);
+    expect(set).not.toContain(mend.id);
     expect(set).not.toContain(terrainMove.id);
     expect(set.filter((id) => id.startsWith('fx-a-'))).toHaveLength(3);
   });
