@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, form, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, form, hemBand, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'halnip';
 /** Coral-rose carapace, dark rose legs, white salt cubes, teal brine. */
@@ -9,31 +9,24 @@ type XY = [number, number];
 type F = 'base' | 'second';
 const r = Math.round;
 
-/** A salt cube seen corner-on: a hexagon with the three cube-face seams. */
-const cube = (x: number, y: number, s: number) => {
-  const h = s * 0.87;
+/**
+ * A salt crystal grown out of the carapace: a thick angular column from its root at (x, y) along
+ * `ang` (degrees; -90 is straight up), `len` long and `w` wide, with a faceted point and a seam
+ * down the lit face. The root sits under the carapace rim, so the crystal grows out of the shell.
+ */
+const crystal = (x: number, y: number, len: number, w: number, ang: number) => {
+  const t = (ang * Math.PI) / 180;
+  const u: XY = [Math.cos(t), Math.sin(t)];
+  const v: XY = [-u[1], u[0]];
+  const P = (f: number, g: number): number[] => [r(x + u[0] * f + v[0] * g), r(y + u[1] * f + v[1] * g)];
   return [
-    sub(
-      po(
-        'accent',
-        x,
-        y - s,
-        r(x + h),
-        r(y - s / 2),
-        r(x + h),
-        r(y + s / 2),
-        x,
-        y + s,
-        r(x - h),
-        r(y + s / 2),
-        r(x - h),
-        r(y - s / 2),
-      ),
-      0.5,
-    ),
-    lw(`M${r(x - h)} ${r(y - s / 2)}L${x} ${y}L${r(x + h)} ${r(y - s / 2)}M${x} ${y}L${x} ${r(y + s)}`, 0.6),
+    po('accent', ...P(0, -w / 2), ...P(len * 0.68, -w / 2), ...P(len, -w * 0.08), ...P(len * 0.74, w / 2), ...P(0, w / 2)),
+    lw(`M${P(len * 0.96, -w * 0.06).join(' ')}L${P(len * 0.66, w * 0.06).join(' ')}L${P(len * 0.12, w * 0.06).join(' ')}`, 0.6),
   ];
 };
+
+/** A small crystal stud on a claw: a stubby faceted point. */
+const stud = (x: number, y: number, s: number, ang: number) => crystal(x, y, s * 1.6, s, ang);
 
 /** Walking legs: a thick merus out to a raised knee, the carpus down to the ankle, a pointed dactyl. */
 const legs = (fill: F, l: [XY, XY, XY, XY][], rad: number) =>
@@ -72,11 +65,11 @@ function chela(fill: F, sh: XY, elb: XY, palm: XY, s: number, rot: number, studs
     lw(`M${P(0.95, 0.12)}L${P(1.2, 0.08)}M${P(1.3, 0.12)}L${P(1.5, 0.12)}`, 0.6),
   ];
   if (studs) {
-    const c1 = Q(-0.2, -0.2);
-    out.push(...cube(c1[0], c1[1], s * 0.3));
+    const c1 = Q(-0.3, -0.45);
+    out.push(...stud(c1[0], c1[1], s * 0.34, rot - 100));
     if (studs > 1) {
-      const c2 = Q(0.3, 0.25);
-      out.push(...cube(c2[0], c2[1], s * 0.24));
+      const c2 = Q(0.2, -0.5);
+      out.push(...stud(c2[0], c2[1], s * 0.3, rot - 70));
     }
   } else out.push(lw(`M${P(-0.1, -0.5)}Q${P(0.05, 0)} ${P(-0.1, 0.55)}`, 0.6));
   return out;
@@ -113,6 +106,8 @@ const carapace = (w: number, h: number, salt: ArtPiece, crust: ArtPiece[] = [], 
       lw(`M${r(-w * 0.36)} ${y(1.3)}Q${r(-w * 0.12)} ${y(0.8)} ${r(-w * 0.34)} ${y(0.3)}`, 0.8),
       lw(`M${r(w * 0.38)} ${y(1.32)}Q${r(w * 0.18)} ${y(0.8)} ${r(w * 0.4)} ${y(0.3)}`, 0.8),
       lw(`M${r(w * 0.6)} ${y(1.2)}Q${r(w * 0.95)} ${y(0.95)} ${r(w * 1.04)} ${y(0.62)}`, 0.7),
+      // Water: the wet brine tide line along the lower carapace.
+      hemBand('extra', -w * 1.05, w * 1.12, y(0.3), h, { n: 5, h: 9 }),
     ),
     ...crust,
   ];
@@ -134,42 +129,38 @@ const halnip = form({
         'second',
         [
           [
-            [-20, -66],
-            [-52, -104],
-            [-64, -54],
-            [-68, -6],
+            [-20, -50],
+            [-62, -82],
+            [-84, -46],
+            [-94, -6],
           ],
           [
-            [-30, -72],
-            [-76, -106],
-            [-90, -58],
-            [-96, -12],
-          ],
-          [
-            [-38, -82],
-            [-96, -98],
-            [-110, -56],
-            [-108, -26],
+            [-36, -56],
+            [-84, -80],
+            [-104, -40],
+            [-110, -8],
           ],
         ],
-        8,
+        11,
       ),
     ),
-    px('clawF', 'armF', 2, shell, ...chela('second', [46, -80], [66, -62], [84, -64], 24, -14)),
+    px('clawF', 'armF', 2, shell, ...chela('second', [44, -60], [62, -70], [78, -86], 22, -40)),
     ...carapace(
-      70,
-      56,
+      74,
+      50,
       px(
         'salt',
         'body',
-        4.5,
+        3.5,
         { surface: 'stone', role: 'hook' },
-        ...cube(-22, -128, 22),
-        ...cube(12, -136, 17),
-        ...cube(-50, -116, 16),
+        ...crystal(-48, -94, 44, 22, -124),
+        ...crystal(-24, -100, 62, 26, -96),
+        ...crystal(4, -102, 42, 20, -68),
       ),
+      [],
+      32,
     ),
-    pc('head', 'head', 5, ...stalks(36, -112, 1), ...mouth(58, -76, 1)),
+    pc('head', 'head', 5, ...stalks(36, -92, 1), ...mouth(58, -60, 1)),
     pc(
       'legs',
       'legBN',
@@ -178,60 +169,55 @@ const halnip = form({
         'base',
         [
           [
-            [-30, -58],
-            [-60, -84],
-            [-74, -40],
-            [-82, 0],
+            [-36, -44],
+            [-78, -70],
+            [-98, -30],
+            [-104, 0],
           ],
           [
-            [-2, -54],
-            [-20, -88],
-            [-30, -42],
-            [-34, 0],
-          ],
-          [
-            [26, -56],
-            [32, -90],
-            [44, -44],
-            [54, 0],
+            [-4, -40],
+            [-36, -72],
+            [-52, -30],
+            [-58, 0],
           ],
         ],
-        8,
+        12.5,
       ),
     ),
-    px('claw', 'armN', 7, shell, ...chela('base', [56, -80], [88, -78], [100, -110], 30, -60)),
+    px('claw', 'armN', 7, shell, ...chela('base', [52, -50], [76, -36], [92, -46], 26, -16)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [30, -142],
-      [64, -140],
+      [30, -122],
+      [64, -120],
     ],
-    size: 23,
+    size: 24,
     iris: 'extra',
   },
-  head: [46, -120],
-  mouth: [70, -70],
-  center: [0, -88],
-  k: 0.82,
-  dx: -2,
+  head: [46, -100],
+  mouth: [70, -54],
+  center: [0, -70],
+  k: 0.92,
+  dx: 2,
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a cluster of white salt cubes growing on a coral-rose crab carapace',
+  hook: 'three thick white salt crystals growing out of a low, wide coral-rose crab carapace',
 });
 
-/** A spire of stacked salt cubes grown out of the crust, highest at the centre-rear; `b` lifts it. */
+/** A crown of tall salt crystals grown out of the carapace, highest at the centre-rear; `b` lifts it. */
 const spire = (b: number) => [
-  ...cube(-24, -202 - b, 22),
-  ...cube(-40, -168 - b, 26),
-  ...cube(4, -166 - b, 21),
-  ...cube(-56, -134 - b, 19),
-  ...cube(-16, -138 - b, 24),
+  ...crystal(-70, -130 - b, 52, 24, -140),
+  ...crystal(-50, -138 - b, 78, 30, -112),
+  ...crystal(-20, -142 - b, 96, 34, -92),
+  ...crystal(10, -140 - b, 62, 26, -68),
+  ...crystal(30, -132 - b, 40, 20, -46),
 ];
 
 /**
- * Halkeep: the fort stands up. Long arched legs lift the carapace high off the sand, the far claw
- * guards forward and the huge near claw is raised overhead in a threat display.
+ * Halkeep: the fort stands up. Long arched legs lift the carapace high off the sand, a crown of
+ * tall crystals grows from it, the far claw guards forward and the huge near claw is raised
+ * overhead in a threat display.
  */
 const halkeep = form({
   id: 'halkeep',
@@ -249,29 +235,23 @@ const halkeep = form({
         'second',
         [
           [
-            [-44, -122],
-            [-84, -176],
-            [-104, -96],
-            [-112, -6],
+            [-40, -122],
+            [-92, -186],
+            [-120, -96],
+            [-130, -6],
           ],
           [
-            [-54, -130],
-            [-110, -170],
-            [-136, -96],
-            [-146, -14],
-          ],
-          [
-            [-62, -140],
-            [-128, -158],
-            [-158, -96],
-            [-166, -30],
+            [-60, -134],
+            [-130, -172],
+            [-166, -92],
+            [-174, -14],
           ],
         ],
-        10,
+        14,
       ),
     ),
     px('clawF', 'armF', 2, shell, ...chela('second', [50, -140], [84, -126], [114, -132], 36, -12, 1)),
-    ...carapace(78, 62, px('salt', 'body', 4.5, { surface: 'stone', role: 'hook' }, ...spire(54)), [], 98),
+    ...carapace(78, 62, px('salt', 'body', 3.5, { surface: 'stone', role: 'hook' }, ...spire(44)), [], 98),
     pc('head', 'head', 5, ...stalks(36, -178, 1.2), ...mouth(66, -134, 1.05)),
     pc(
       'legs',
@@ -281,25 +261,19 @@ const halkeep = form({
         'base',
         [
           [
-            [-30, -112],
-            [-72, -158],
-            [-92, -80],
-            [-100, 0],
+            [-34, -112],
+            [-84, -170],
+            [-108, -80],
+            [-118, 0],
           ],
           [
-            [-2, -106],
-            [-24, -162],
-            [-40, -80],
-            [-46, 0],
-          ],
-          [
-            [28, -108],
-            [40, -164],
-            [64, -84],
-            [76, 0],
+            [8, -106],
+            [-10, -170],
+            [-26, -80],
+            [-30, 0],
           ],
         ],
-        11,
+        15,
       ),
     ),
     px(
@@ -323,10 +297,10 @@ const halkeep = form({
   mouth: [78, -128],
   center: [0, -148],
   k: 0.64,
-  dx: 2,
+  dx: 8,
   motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a tall spire of stacked salt cubes grown on a high-standing carapace like a small fort, with a salt-studded claw raised overhead',
+  hook: 'a crown of tall salt crystals grown out of a high-standing carapace like a small fort, with a crystal-studded claw raised overhead',
 });
 
 export default {

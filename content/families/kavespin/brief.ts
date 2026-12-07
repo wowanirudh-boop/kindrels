@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('kavespin'),
   version: 2,
   concept:
-    'A sea-cave spider whose glossy round abdomen carries pale tide lines; it hunts the cave floor with long forelegs reaching ahead, and grown, it hangs head-down from a dripping silk line under the cave roof, legs folded round it like a cage.',
+    'A sea-cave spider whose glossy ink-indigo abdomen is drawn out into a point like a drip of cave limestone, its tip pale above a wavy tide mark; it hunts the cave floor with long forelegs reaching ahead, and grown, it hangs head-down from a dripping silk line under the cave roof, legs curled round it like a cage and a silk-wrapped catch in its fangs.',
   inspiration: [
     'cave spiders (orb-weavers of cave mouths): a glossy round abdomen, long front legs, and a habit of hanging from a single line in the dark',
     'tide marks on sea-cave walls, dripstone and the drip of a cave at low water',
@@ -16,19 +16,19 @@ export const brief: FamilyBrief = {
   plan: 'arachnid',
   motion: 'slow breathe (Kavelurk hovers, swaying on its line); pounce attack',
   typeLogic:
-    'Dark: a hunter of lightless sea caves, dark slate-green with bone fangs, hanging head-down in the dark; the line and the folded leg cage carry the shape cue.',
-  palette: { base: '#2B4A48', second: '#CDE6DB', accent: '#9479B4', extra: '#E9DDC2' },
+    'Dark: a hunter of lightless sea caves, ink-indigo with amber eyes and bone fangs, hanging head-down in the dark; the line and the curled leg cage carry the shape cue.',
+  palette: { base: '#36345A', second: '#D9D2BE', accent: '#E8B84A', extra: '#F2E9D2' },
   typeCueSlot: 'base',
   shapeCues: {
-    dark: 'dark slate-green chitin, bone fangs, and (Kavelurk) a head-down hang from a silk line with legs folded like a cage',
+    dark: 'ink-indigo chitin, amber eyes, bone fangs, and (Kavelurk) a head-down hang from a silk line with legs curled like a cage',
   },
-  hook: 'a glossy round sea-green abdomen ringed by pale wavy tide lines, long forelegs reaching ahead',
+  hook: 'a glossy dripstone-pointed abdomen with a pale limestone tide cap, long forelegs reaching ahead',
   anchors: [
-    'glossy round abdomen with pale wavy tide lines',
-    'eight bent legs with sea-foam bands, the front pair longest',
-    'bone-tipped fangs and violet eyes',
+    'glossy ink-indigo abdomen drawn to a dripstone point, pale limestone above a wavy tide mark',
+    'eight bent legs with pale limestone bands, the front pair longest',
+    'bone-tipped fangs and big amber eyes at the front of the head',
   ],
-  eyes: 'two, round (stern on Kavelurk), muted violet iris; a small violet simple eye on the head of Kavespin',
+  eyes: 'two, big and round at the front of the head, amber iris (lidded on Kavelurk)',
   stages: [
     {
       formId: formId('kavespin'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark'],
       change:
-        'base: standing on the cave floor, a big glossy tide-lined abdomen raised behind a low head, long front legs reaching forward',
+        'base: crouched on the cave floor, side-on, a glossy dripstone abdomen tilted up behind a low head with big amber eyes, long front legs reaching forward',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -50,15 +50,15 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark'],
       change:
-        'hangs head-down from a dripping silk line under a dripstone, abdomen up, legs folded down round its body like a cage; seen face-on (posture change)',
+        'hangs head-down from a dripping silk line under a dripstone, seen face-on: the abdomen grows long and points up to the line, the legs spread wide and curl in below like a cage, and the front legs and bone fangs clutch a pale silk-wrapped catch (posture change, new feature)',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the other arachnids; this is the only slate sea-green one, the only one with a glossy round tide-lined abdomen, and the only one that hangs from a single line.',
-    'Archetypes avoided: a green spider with a face pattern on its back; a red-and-yellow striped long-legged spider. No face pattern, no stripes: wavy tide lines only.',
+    'Roster: the other arachnids; this is the only ink-indigo one, the only one with a pointed dripstone abdomen, and the only one that hangs from a single line.',
+    'Archetypes avoided: a green striped spider; a green spider with a face pattern on its back; a red-and-yellow striped long-legged spider. Not green, no face pattern, no stripes: one pale tide cap and one tide line on a pointed abdomen.',
   ],
   nameNotes: 'Kave (cave) + spin, lurk. Shared root: Kave-.',
   alternates: ['Tidespinner', 'Grottoweb'],
-  lore: 'Fishers rowing into sea caves look for its pale tide lines first; where a Kavelurk hangs, the tide never reaches.',
+  lore: 'Fishers rowing into sea caves look for its pale tide cap first; where a Kavelurk hangs, the tide never reaches.',
 };
