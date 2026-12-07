@@ -29,6 +29,38 @@ Open the game's page with no parameters. The title offers **New game** and **Con
    (localStorage); clearing site data deletes them. A save from before chapter 0 existed (one
    with a starter already) loads straight into the world and skips chapter 0 and the offer.
 
+## Regions
+
+All eight regions are in the game: the five standard regions (Tidewater Delta, the Terraces,
+Starwell, the Fjord, the Canopy) and, once all five are complete, the three advanced ones in
+order (Sky Shelf, Iron Capital, First Wilds).
+
+- **Travel**: the travel desk on the campus lists every region you can book now, with the
+  level band it would get on first entry. Booking starts an expedition and opens that
+  region's campus gate. While an expedition is under way you cannot book another or leave the
+  region for good (the expedition lock); completed regions can be revisited when no
+  expedition is under way. Entering a region's hub town makes it your respawn point.
+- **Halls**: hall masters battle in the region's story order, and only with the Kindrels you
+  caught (or were given) in that region. A win gives the hall's crest. Hall trainers battle
+  like route trainers.
+- **Championship**: once every hall of a region is won, the registrar at the region's venue
+  signs you in (bracket, endurance stages, the High Council and the champion). Winning it
+  completes the region and raises the band of the next one.
+- **Test start (test builds only)**: open the game with
+  `?test=1&region=<id>&k=<n>` and press **New game** to start inside a region: chapter 0 and
+  the partner offer are skipped, k regions count as complete, the expedition is under way,
+  you stand at the region's hub town with three Kindrels caught there at the middle of the
+  band for k, plus the usual starting bag. Region ids: `tidewater`, `terrace`, `starwell`,
+  `fjord`, `canopy`, `sky-shelf`, `iron-capital`, `first-wilds`. k is clamped so the region
+  can be booked: 0 to 4 for a standard region, exactly 5, 6 or 7 for Sky Shelf, Iron Capital
+  and First Wilds. Add `&spot=grass` to start in encounter grass, or `&spot=trainer` to start
+  facing a placed trainer. `&seed=<n>` fixes the party and the battles.
+- **Placeholder**: every region's creatures are the pilot stand-ins (Iron Capital's wild
+  tables name forms the catalog does not hold yet, so it has no wild encounters); only the
+  Canopy has its own trainers, halls and championship staff so far, and other regions'
+  trainers appear as their data lands (Tidewater keeps the slice's two stand-in trainers
+  until then). Regions place no healers of their own yet.
+
 ## Controls
 
 | Action | Keyboard | Gamepad | Touch |
