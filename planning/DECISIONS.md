@@ -6,7 +6,7 @@ Minor decisions taken by the assistant, each with its rationale. Major decisions
 |---|---|---|
 | 2026-12-07 | Working terms in code, data and planning documents: "hall" for each region's challenge buildings, "hall master" for their leaders, and "High Council" for the four-member stage after the 64-entrant bracket (design document sections 5 and 19). | The repository rules forbid franchise league terms outside `design/GDD.md`. These are working names; final names come with the writing pass. |
 | 2026-12-07 | Adopted the resolutions in `REVIEW.md` §1 (contracts C1–C26 and the renames below the table), §2 (ownership O1–O12 and orphans P1–P14), §3 (numbers N1–N13) and §4 (fixes D1–D7, D9–D14), and the minor resolutions m1–m13 in §7. D8 goes to the owner with the story bible (M3). | The reviewer checked them against the design document and rechecked the arithmetic; none changes scope, core rules, art or story direction. |
-| 2026-12-07 | Damage level term `E(L)/3`, not `/6`: a typical neutral hit takes 26–31% of an equal-level foe's HP at every level from 1 to 1000. | With the agreed stat curve, `/6` gave 13–16% per hit, about 7 hits to faint instead of the intended 3–4 (REVIEW N1). |
+| 2026-12-07 | Damage level term `E(L)/3`, not `/6`: a typical neutral hit takes 25.7–30.7% of an equal-level foe's HP from level 10 to 1000, and 22.7–27.3% at levels 1–5, where whole-number HP (12–22) leaves no value inside 26–31%; 4 hits to faint at levels 1, 100, 500 and 1000 (measured by T3, below). | With the agreed stat curve, `/6` gave 13–16% per hit, about 7 hits to faint instead of the intended 3–4 (REVIEW N1). |
 | 2026-12-07 | Level bands are a table equal to design document §10, plus 380–460 for the global championship (k = 8); levels use integer per-mille positions. | The formula in the trainers draft put band minimums 5 levels too high; integers avoid rounding drift (REVIEW N4). |
 | 2026-12-07 | Learnset table gains levels 430 and 460. | The global championship band needs at least 2 new moves, per §10 v0.51 (REVIEW N5). |
 | 2026-12-07 | Stamina carries over between High Council and final-stage battles. | §5 v0.10 forbids recovery between those battles; bench regeneration keeps it fair (REVIEW N2). |
@@ -32,3 +32,49 @@ Minor decisions taken by the assistant, each with its rationale. Major decisions
 | 2026-12-07 | `AreaId` stays a flat kebab id, not `<region>/<area>`. | Changes to `ids.ts` had to be additive while T1 was building on it (I1). |
 | 2026-12-07 | The name scan checks each line as written and with camelCase split, hashes joined phrases too, scans `design/` (except `GDD.md`) and `.github`, and prints only hash prefixes. Phrases split across a line break are not caught. | Catches identifiers as well as prose without ever printing a franchise term (I1). |
 | 2026-12-07 | The settings slice gains `alwaysDay`. | Accessibility option from the UI draft (I1). |
+| 2026-12-07 | Bindings are physical key names (e.g. ShiftLeft); gamepad bindings `pad:<n>` with standard button numbers. | Layout-independent WASD. (T5) |
+| 2026-12-07 | Remapping is per device: remapping keyboard keys keeps gamepad buttons, and vice versa. | Users usually remap one device. (T5) |
+| 2026-12-07 | Escape = Cancel and Menu; gamepad B = Cancel and Run; contexts decide which one a screen hears. Page up/down on gamepad triggers. | Draft left these open. (T5) |
+| 2026-12-07 | onPress belongs to the context on top when called; popping a context drops its subscriptions; all presses from one key go to the context on top at key-down. | Escape closing a menu does not reopen it from the overworld. (T5) |
+| 2026-12-07 | Mouse counts as the keyboard device; pen as touch. | Contract has no mouse value. (T5) |
+| 2026-12-07 | The touch Run toggle clears on blur or a hidden page. | Same rule as all held state. (T5) |
+| 2026-12-07 | getInput() takes no bindings; bindings change only through setBindings. | Asking for the service never releases held keys. (T5) |
+| 2026-12-07 | Tuning constants: gamepad dead zone 0.25, touch 0.12; stick direction on above 0.5, off below 0.35; touch stick radius 56 design px. | Named constants, retunable. (T5) |
+| 2026-12-07 | Viewport uses window inner size, not the visual viewport. | The on-screen keyboard does not change the layout. (T5) |
+| 2026-12-07 | cssW/cssH are the full window; k and layout come from the area inside safe-area insets. | Matches ui-ux §3.3. (T5) |
+| 2026-12-07 | Input test host lives beside the tests in src/platform/input/testHost.ts; only tests import it. | tests/ not in T5's paths. (T5) |
+| 2026-12-07 | XP: above level 400, need(L) is rounded half up once per level, so XP is always an integer; total to level 1000 = 5,239,398 (draft ≈5,239,400). | Integer XP everywhere. (T4) |
+| 2026-12-07 | xpReward uses exact integer (BigInt) arithmetic; M(r) is quantised once to millionths; yield, trainer factor and share have at most three decimals. | Same result on every machine. (T4) |
+| 2026-12-07 | At the level cap extra XP is dropped and xpInLevel stays 0. | Simple, visible cap. (T4) |
+| 2026-12-07 | A form's stat-band kind comes from the longest line through it (its stage plus the most stages below). | Short branches of branching families use two-stage bands. (T4) |
+| 2026-12-07 | Obtainability check takes RegionSources { direct, items?, habitats? }; an omitted list counts as met, until gift, excavation and item-location contracts exist. | Keeps the validator usable before those contracts. (T4) |
+| 2026-12-07 | Weather, technique, talent, expertise, climate and underground evolution conditions count as met in every region (REGION_FREE_CONDITIONS). | Every region has all six climates and an underground layer. (T4) |
+| 2026-12-07 | The catalog report treats gift, excavation, starter and legendary forms as placed in every region that catalogs them, and catalysts as available everywhere (PLACED_OBTAIN_METHODS). | Report-only assumption until placement data exists. (T4) |
+| 2026-12-07 | Learnset levels must be between 1 and 460 (MAX_LEARN_LEVEL). | Last schedule slot. (T4) |
+| 2026-12-07 | The evolution graph also requires child stage = parent stage + 1, `final` exactly when a form has no edges, a parent for every non-root form, and consistent family form lists. | Catches data errors early. (T4) |
+| 2026-12-07 | LEARN_LEVELS has 34 slots (draft 32 + 430 and 460): 10/5/5/5/3/3/4/3/3 per band. | REVIEW N5. (T4) |
+| 2026-12-07 | sfc32 discards its first 12 outputs (SFC32_WARMUP); `int` rejects ranges wider than 2^32; `chance` always makes exactly one draw. | A change in odds never shifts later rolls. (T2) |
+| 2026-12-07 | A fork depends only on the parent's identity and the label, not its position; labels must be unique per parent. | Adding draws in one system never moves another's rolls. (T2) |
+| 2026-12-07 | Checksum: FNV-1a 32-bit over UTF-16 code units, covering the slices only (per the contract). | Detects corruption, not tampering; header fields are not covered. (T2) |
+| 2026-12-07 | A known slice saved at a newer version than the build reads is kept untouched; the session runs on init() for it. | Never overwrite newer data. (T2) |
+| 2026-12-07 | Load falls back to the backup on parse, format, checksum, migration or validation failure; a newer envelope schema is refused. | Safe recovery. (T2) |
+| 2026-12-07 | Import stores the checked text verbatim; the slot's previous save becomes the backup. | Import is undoable once. (T2) |
+| 2026-12-07 | Storage keys `slot:N`, `slot:N.backup`; IndexedDB database `kindrels` with stores `refs` and `blobs`; localStorage prefix `kindrels:`. | Backup by re-pointing, not copying. (T2) |
+| 2026-12-07 | Kindrel uids: `k` + 14 base-36 characters from two 32-bit draws; a taken uid is redrawn. | Unique and deterministic. (T2) |
+| 2026-12-07 | Maximum-size fixture caps: library 30, talents 40, combos 8, ready 8, notable entries 64 × 24 chars, evolutions 3. | Worst case for the save test. (T2) |
+| 2026-12-07 | Harness: 5 hall attempts max; 200 steps per run; 10,000 ticks per step; win rates per mille. | Bounded runs. (T2) |
+| 2026-12-07 | Save speed: 1,500 maximum-size Kindrels round-trip in ~190 ms (19.7 MB), not the 100 ms target; 100 ms holds to ~800. Merged as is; the compact storage encoding planned in creatures-progression §3.11 (short keys) goes to the Kindrel life-cycle track T8, then re-measure. Working cap 1,500 stored Kindrels per save. | The target was a planning number; the planned compact format addresses it (REVIEW N12 estimated ~5.1 KB per Kindrel vs 13.1 KB now). (T2) |
+| 2026-12-07 | Base critical-hit chance 1 in 24, stages 1/8, 1/2, 1/1; a critical hit ignores the attacker's stat drops and the defender's boosts. | Genre-familiar, simple. (T3) |
+| 2026-12-07 | Accuracy stages use (3+n)/3, applied as an integer chance. | Integer RNG. (T3) |
+| 2026-12-07 | Strain never misses and is typeless (hits Ghost); recoil ⌊maxHP/8⌋ (min 1), even with no target. | The fallback must always be usable. (T3) |
+| 2026-12-07 | The guard chain resets on any other action, switching out and fainting; heal-use counts last the whole battle. | Prevents guard and heal stalling. (T3) |
+| 2026-12-07 | A Kindrel that switched out this turn still gets the benched +5 stamina. | Simple rule. (T3) |
+| 2026-12-07 | A battle ends right after the action that leaves a side with no able Kindrel; a double wipe is a draw. | Clear end condition. (T3) |
+| 2026-12-07 | With carryStamina false, stamina resets to the pool at battle start; carried-over 0 starts Exhausted. | N2. (T3) |
+| 2026-12-07 | Illegal commands throw IllegalCommandError; bad setups throw BattleSetupError; no silent fallback. | Bugs surface in tests. (T3) |
+| 2026-12-07 | Replacements are sent in by side order; the lead is the first able roster member (team preview later). | Placeholder until T13. (T3) |
+| 2026-12-07 | In views, HP and stamina per cent are floored but shown as at least 1 while above 0. | A Kindrel never looks fainted while standing. (T3) |
+| 2026-12-07 | Events are public; the view track filters what an agent observes. | Damage events carry exact HP. (T3) |
+| 2026-12-07 | Calibration (80-power same-type neutral hit, base 80, equal levels): L1 25.0%, L5 22.7–27.3%, L10 25.7–28.6%, L100 25.7–30.7%, L500 and L1000 26.1–30.7%; 4 hits to faint at L1, 100, 500, 1000. Accepted: below 26% only at L1–5, where HP is 12–22 and whole-number damage cannot land inside the band (REVIEW N1 already noted 3 of 12 at L1–3). Corrects the earlier "26–31% at every level" wording. | Integer granularity; no gameplay effect. (T3) |
+| 2026-12-07 | Chart: 136 non-neutral entries (57 at 2×, 71 at ½×, 8 at 0×); 8 immunities; no mutual 2× pair; Astra exactly per §16 v0.53 (integrator re-checked). | (T3) |
+| 2026-12-07 | `OwnKindrelView` gains `rosterIndex` and `moveCosts`; `BattleResult` gains `replacementLog`. | Agents can name switches and see affordability; a battle replays exactly from its logs (T3 requests; integrator contract change). |

@@ -14,6 +14,7 @@ import type {
   BattleResult,
   BattleSetup,
   KindrelBattleReport,
+  ReplacementLogEntry,
   RunBattle,
   SideId,
   SideView,
@@ -94,6 +95,7 @@ class CoreBattle {
   private readonly state: BattleState;
   private readonly events: CoreEvent[] = [];
   private readonly commandLog: [TurnCommand, TurnCommand][] = [];
+  private readonly replacementLog: ReplacementLogEntry[] = [];
   private readonly streams: { order: Rng; hit: Rng; crit: Rng; roll: Rng };
   private readonly aiRng: [Rng, Rng];
   private readonly collectOrder: readonly [SideId, SideId];
@@ -382,7 +384,11 @@ class CoreBattle {
         throw new IllegalCommandError(`side ${s}: illegal replacement ${JSON.stringify(chosen)}`);
       picks[s] = idx;
     }
-    for (const s of needing) this.sendIn(s, 0, picks[s] as number, 'replacement');
+    for (const s of needing) {
+      const rosterIndex = picks[s] as number;
+      this.replacementLog.push({ turn: state.turn, side: s, slot: 0, rosterIndex });
+      this.sendIn(s, 0, rosterIndex, 'replacement');
+    }
   }
 
   // ---- helpers ------------------------------------------------------------------------
@@ -548,6 +554,7 @@ class CoreBattle {
       turns: state.turn,
       seed: this.setup.seed,
       commandLog: this.commandLog,
+      replacementLog: this.replacementLog,
       perKindrel,
       perSide: [
         { callsUsed: [], cpSpent: 0, switches: state.sides[0].switches },

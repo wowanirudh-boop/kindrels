@@ -13,7 +13,8 @@
     "layers": "depcruise src content tests tools --config .dependency-cruiser.cjs",
     "purity": "node tools/purity/check.mjs",
     "namescan": "node tools/namescan/check.mjs",
-    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test",
+    "catalog-report": "node tools/catalog-report/run.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",
