@@ -116,8 +116,8 @@ const hexes = (xs: number[], y: number, r: number, fill: 'extra' | 'base' = 'ext
  */
 const legCrust = (y: number, h: number) => hemBand('second', -140, 140, y, 40, { jag: true, n: 22, h });
 
-/** Terra: two ochre soil strata across the flank, above the ochre belly. */
-const flank = (x0: number, x1: number, y: number, t: number) => strata('second', x0, x1, [y, y + t * 2.2], t, 3);
+/** Terra: an ochre soil stratum across the flank, above the ochre belly. */
+const flank = (x0: number, x1: number, y: number, t: number) => strata('second', x0, x1, [y], t, 3);
 
 const tail = (pts: [number, number, number][]) =>
   px(
@@ -148,8 +148,8 @@ const kolskink = form({
     tail([
       [-44, -40, 19],
       [-74, -26, 13],
-      [-94, -14, 8],
-      [-106, -10, 4],
+      [-90, -16, 8],
+      [-100, -10, 4],
     ]),
     px(
       'body',
@@ -157,16 +157,16 @@ const kolskink = form({
       3,
       { ...stone, belly: { fill: 'second', depth: 0.3 } },
       ca('base', -44, -40, 30, -42, 22, 20),
-      ...flank(-70, 50, -46, 5),
+      ...flank(-70, 50, -48, 12),
     ),
     px(
       'hexes',
       'crest',
       4,
       { ...stone, role: 'hook' },
-      ...column(-30, -60, 12, 8),
-      ...column(-10, -62, 16, 8),
-      ...column(10, -61, 11, 8),
+      ...column(-28, -62, 24, 9),
+      ...column(-8, -64, 34, 9),
+      ...column(12, -63, 22, 9),
       ...hexes([-50, -34, -18, -2, 14, 28], -63, 9),
     ),
     px(
@@ -177,7 +177,7 @@ const kolskink = form({
       ...leg([34, -36], [56, -28], [60, -10], 11),
       ...leg([-34, -36], [-56, -28], [-52, -10], 11),
       legCrust(-16, 9),
-      ...spadeClaws('second', [76, -8], 14, { n: 3, angle: 20 }),
+      ...spadeClaws('second', [72, -12], 26, { n: 2, angle: -2 }),
       ...dustKick('second', [-70, -2], 10, -1, 2),
     ),
     px(
@@ -185,22 +185,22 @@ const kolskink = form({
       'head',
       6,
       { ...stone, belly: { fill: 'second', depth: 0.28 } },
-      ca('base', 26, -48, 54, -80, 15, 12),
-      ...head(66, -90, 1),
+      ca('base', 24, -46, 62, -64, 15, 13),
+      ...head(80, -70, 1),
     ),
   ],
   eyes: {
     style: 'keen',
     lidFill: 'base',
     at: [
-      [60, -93],
-      [75, -94],
+      [74, -73],
+      [89, -74],
     ],
     size: 18,
     iris: 'accent',
   },
-  head: [66, -90],
-  mouth: [112, -84],
+  head: [80, -70],
+  mouth: [124, -64],
   center: [-6, -44],
   motion: motion('breathe', 'lunge', 0.35, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
@@ -236,7 +236,7 @@ const kolcrag = form({
       3,
       { ...stone, belly: { fill: 'second', depth: 0.3 } },
       ca('base', -48, -54, 36, -58, 26, 24),
-      ...flank(-80, 60, -58, 6),
+      ...flank(-80, 60, -62, 13),
     ),
     px(
       'basalt',
@@ -257,7 +257,7 @@ const kolcrag = form({
       ...leg([40, -48], [64, -36], [68, -12], 13),
       ...leg([-40, -48], [-64, -36], [-58, -12], 13),
       legCrust(-20, 10),
-      ...spadeClaws('second', [86, -10], 17, { n: 3, angle: 20 }),
+      ...spadeClaws('second', [82, -14], 27, { n: 3, angle: -2 }),
       ...dustKick('second', [-84, -2], 13, -1, 3),
     ),
     px(
@@ -317,7 +317,7 @@ const kolossaur = form({
       3,
       { ...stone, belly: { fill: 'second', depth: 0.32 } },
       ca('base', -50, -68, 30, -100, 40, 38),
-      ...flank(-90, 70, -86, 7),
+      ...flank(-90, 70, -92, 14),
     ),
     px(
       'basalt',
@@ -329,10 +329,8 @@ const kolossaur = form({
       ...column(-9, -122, 54, 12, -92),
       ...column(14, -130, 38, 11, -88),
       ...[
-        [-64, -100],
-        [-42, -110],
-        [-20, -118],
-        [2, -127],
+        [-46, -108],
+        [-2, -126],
       ].map(([x, y]) => hex(x as number, y as number, 12)),
     ),
     px(
@@ -353,8 +351,8 @@ const kolossaur = form({
       ...leg([34, -92], [54, -54], [62, -14], 20),
       ...leg([-44, -60], [-72, -44], [-64, -14], 20),
       legCrust(-26, 12),
-      ...spadeClaws('second', [84, -12], 22, { n: 3, angle: 20 }),
-      ...dustKick('second', [-94, -2], 16, -1, 3),
+      ...spadeClaws('second', [80, -16], 30, { n: 3, angle: -2 }),
+      ...dustKick('second', [-96, -2], 16, -1, 2),
     ),
     px(
       'head',
@@ -369,9 +367,9 @@ const kolossaur = form({
     style: 'stern',
     at: [
       [75, -153],
-      [92, -154],
+      [93, -154],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
   },
   head: [86, -150],
@@ -380,7 +378,7 @@ const kolossaur = form({
   motion: motion('breathe', 'slam', 0.28, 0.02),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'basalt hex scales and spine columns, now crowned by a fan of columns around the neck',
-  k: 0.88,
+  k: 0.86,
   dx: -2,
 });
 

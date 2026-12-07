@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'astra'],
       change:
-        'base: a big-headed cub standing square on short clawed legs, head up and alert, a stub tail up and a pale mantle from crown to rump topped with three small plates',
+        'base: a round, big-headed cub sitting up on its haunches on short clawed legs, a stub tail on the ground and a pale mantle from crown to rump topped with three small plates',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {

@@ -94,6 +94,24 @@ const sickles = (fill: PaletteSlot, x: number, y: number, len: number, a = -20) 
     0.45,
   );
 
+/**
+ * The shared family head, on every form: a round ember-orange head (base) crowned at the back by
+ * a coal hexagon plate with a glowing ember dot in its middle, over coal sickle jaws.
+ */
+const hexHead = (coal: PaletteSlot, glow: PaletteSlot, x: number, y: number, s = 1, rot = 10) => [
+  el('base', x, y, Math.round(26 * s), Math.round(22 * s), rot),
+  sub(hex(coal, Math.round(x - 12 * s), Math.round(y - 20 * s), Math.round(15 * s), 0), 0.45),
+  sub(ci(glow, Math.round(x - 12 * s), Math.round(y - 20 * s), Math.round(7 * s)), 0.4),
+  ...sickles(coal, Math.round(x + 20 * s), Math.round(y + 16 * s), Math.round(16 * s), 30),
+];
+
+/**
+ * The shared spot pattern, on every form: a row of three round coal rings, each with a glowing
+ * ember core, laid along the back (clipped to its piece).
+ */
+const trio = (coal: PaletteSlot, glow: PaletteSlot, pts: XY[], r: number) =>
+  pts.flatMap(([x, y]) => [mk(ci(coal, x, y, r)), mk(ci(glow, x, y, Math.round(r * 0.56)))]);
+
 /* ---------------------------------------------------------------- Hexember (larva) */
 
 const hexember = form({
@@ -148,12 +166,22 @@ const hexember = form({
       'coal',
       'body',
       3,
-      { surface: 'stone', role: 'hook', marking: ember('accent', 5, 3, [0, 0, 1, 1]) },
+      { surface: 'stone', role: 'hook' },
       po('second', -110, -56, -98, -84, -72, -88, -58, -70, -78, -54),
       po('second', -66, -86, -54, -110, -26, -108, -18, -88, -42, -76),
       po('second', -24, -92, -10, -110, 14, -100, 14, -84, -4, -78),
       ln('M-40 -110L-38 -94L-46 -82'),
       ln('M2 -106L0 -94L8 -86'),
+      ...trio(
+        'second',
+        'accent',
+        [
+          [-82, -70],
+          [-38, -92],
+          [-2, -94],
+        ],
+        14,
+      ),
     ),
     px(
       'head',
@@ -162,7 +190,8 @@ const hexember = form({
       {},
       ...sickles('second', 80, -104, 48, -68),
       el('base', 52, -78, 36, 30, -32),
-      sub(po('second', 24, -94, 40, -114, 66, -114, 60, -100, 34, -86), 0.45),
+      sub(hex('second', 34, -104, 16, 0), 0.45),
+      sub(ci('accent', 34, -104, 7), 0.4),
       lw('M80 -66Q88 -72 88 -84', 0.7),
     ),
     pc(
@@ -252,9 +281,19 @@ const hexhorn = form({
       'shell',
       'body',
       2,
-      { marking: ember('accent', 4, 5, [0.1, 0.05, 0.8, 0.55]) },
-      el('base', -24, -88, 90, 62, -4),
+      {},
+      el('second', -24, -88, 90, 62, -4),
       ln('M48 -136Q-20 -148 -110 -84'),
+      ...trio(
+        'second',
+        'accent',
+        [
+          [-78, -100],
+          [-36, -116],
+          [8, -116],
+        ],
+        15,
+      ),
       lw('M-106 -62Q-30 -40 50 -50', 0.7),
     ),
     px(
@@ -262,35 +301,38 @@ const hexhorn = form({
       'body',
       3,
       {},
-      el('second', 64, -94, 40, 46, -14),
-      pa('second', 'M60 -136C90 -152 118 -154 140 -146L134 -134C112 -136 96 -130 84 -116Z'),
-      mk(lf('accent', 44, -124, 58, -104, 14, 4)),
-      mk(lf('accent', 70, -122, 84, -98, 14, -4)),
-      lw('M80 -80L92 -70', 0.7),
-    ),
-    px(
-      'horn',
-      'head',
-      4,
-      { role: 'hook' },
+      el('base', 64, -94, 40, 46, -14),
+      // A crown of three short ember-cracked horns fanning up and forward (not one tall curved horn).
       pa(
         'base',
         tube([
-          [118, -60, 19],
-          [140, -88, 16],
-          [152, -124, 13],
-          [160, -162, 10],
-          [174, -192, 7],
+          [52, -126, 13],
+          [54, -158, 10],
+          [48, -184, 7],
         ]),
       ),
-      el('second', 110, -52, 26, 22, 10),
-      ...sickles('second', 130, -34, 20, 30),
-      mk(lf('accent', 132, -84, 146, -106, 13, 3)),
-      mk(lf('accent', 150, -122, 158, -144, 13, -2)),
-      lw('M136 -100L150 -94', 0.7),
-      lw('M146 -128L160 -126', 0.7),
-      lw('M152 -160L166 -164', 0.7),
+      pa(
+        'base',
+        tube([
+          [72, -124, 16],
+          [92, -160, 12],
+          [108, -186, 7],
+        ]),
+      ),
+      pa(
+        'base',
+        tube([
+          [90, -112, 13],
+          [122, -130, 10],
+          [144, -136, 7],
+        ]),
+      ),
+      lw('M52 -142L60 -152L52 -164', 0.7),
+      lw('M86 -150L98 -158L96 -172', 0.7),
+      lw('M110 -124L122 -132L132 -128', 0.7),
+      lw('M80 -80L92 -70', 0.7),
     ),
+    px('horn', 'head', 4, { role: 'hook' }, ...hexHead('second', 'accent', 110, -52, 1.05)),
     pc(
       'legs',
       'legFN',
@@ -335,7 +377,7 @@ const hexhorn = form({
   dx: -24,
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws', 'horns'],
-  hook: 'a curved ember-cracked horn over a heavy domed beetle',
+  hook: 'a crown of three short ember horns over a coal-dark domed beetle',
 });
 
 /* ---------------------------------------------------------------- Hexglow (light) */
@@ -398,9 +440,19 @@ const hexglow = form({
       'body',
       'body',
       4,
-      { marking: ember('accent', 3, 7, [0.15, 0.0, 0.85, 0.55]) },
+      {},
       el('base', -4, -96, 66, 28, -14),
       ln('M58 -112Q0 -118 -62 -82'),
+      ...trio(
+        'second',
+        'accent',
+        [
+          [-38, -94],
+          [-6, -102],
+          [26, -110],
+        ],
+        12,
+      ),
       lw('M-60 -76Q-4 -70 54 -80', 0.6),
     ),
     px(
@@ -410,9 +462,8 @@ const hexglow = form({
       {},
       ca('second', 100, -90, 128, -108, 7, 6),
       ca('second', 94, -98, 118, -128, 7, 6),
-      el('second', 92, -78, 22, 20, 10),
       sub(el('base', 70, -100, 28, 20, -16), 0.5),
-      ...sickles('second', 110, -62, 14, 30),
+      ...hexHead('second', 'accent', 94, -78, 0.92),
     ),
     pc(
       'legs',
@@ -507,7 +558,7 @@ const hexlace = form({
       'wingsF',
       'body',
       1,
-      { marking: ember('accent', 3, 11, [0.3, 0, 1, 1]) },
+      {},
       ...laceWing(28, -88, -96, -196, 40, -10),
       ...laceWing(20, -84, -118, -146, 36, -6),
     ),
@@ -525,12 +576,22 @@ const hexlace = form({
           [-104, -40, 10],
         ]),
       ),
+      ...trio(
+        'extra',
+        'accent',
+        [
+          [4, -68],
+          [-30, -64],
+          [-62, -56],
+        ],
+        11,
+      ),
     ),
     px(
       'wings',
       'body',
       3,
-      { role: 'hook', marking: ember('accent', 4, 13, [0.3, 0, 1, 1]) },
+      { role: 'hook' },
       ...laceWing(34, -90, -50, -206, 46, -12),
       ...laceWing(30, -86, -132, -168, 42, -8),
     ),
@@ -543,7 +604,7 @@ const hexlace = form({
       ca('base', 84, -84, 98, -130, 7, 6),
       ci('base', 100, -134, 10),
     ),
-    px('head', 'head', 5, {}, el('base', 86, -70, 24, 21, 10), ...sickles('extra', 104, -58, 14, 30)),
+    px('head', 'head', 5, {}, ...hexHead('extra', 'accent', 86, -70, 0.92)),
     pc(
       'legs',
       'legFN',
@@ -659,10 +720,20 @@ const hexfrost = form({
       'pronotum',
       'body',
       3,
-      { marking: ember('extra', 3, 17, [0.2, 0.1, 0.9, 0.6]) },
+      {},
       el('base', 52, -78, 34, 42, -8),
+      ...trio(
+        'extra',
+        'accent',
+        [
+          [40, -102],
+          [50, -78],
+          [58, -54],
+        ],
+        11,
+      ),
     ),
-    px('head', 'head', 4, {}, el('base', 90, -52, 28, 24, 18), ...sickles('extra', 114, -34, 16, 30)),
+    px('head', 'head', 4, {}, ...hexHead('extra', 'accent', 92, -52, 1, 18)),
     px(
       'spade',
       'legFN',
@@ -767,7 +838,7 @@ const hexvolt = form({
       'body',
       'body',
       2,
-      { marking: ember('accent', 3, 19, [0.1, 0.0, 0.7, 0.45]) },
+      {},
       pa('base', 'M-122 -46C-120 -84 -60 -108 10 -110L40 -106L40 -48C-20 -36 -90 -28 -122 -46Z'),
       // Terra: a soil crust caked on the underside, its top edge broken into clods.
       sub(
@@ -794,6 +865,16 @@ const hexvolt = form({
         0.5,
       ),
       ln('M30 -98Q-40 -84 -118 -50'),
+      ...trio(
+        'second',
+        'accent',
+        [
+          [-72, -84],
+          [-38, -92],
+          [-4, -98],
+        ],
+        11,
+      ),
     ),
     px(
       'pronotum',
@@ -803,7 +884,7 @@ const hexvolt = form({
       po('base', 28, -100, 70, -118, 100, -110, 106, -84, 78, -66, 30, -52, 18, -70),
       lw('M42 -94L90 -100', 0.7),
     ),
-    px('head', 'head', 4, {}, el('second', 110, -94, 24, 22, -20), ...sickles('second', 130, -78, 16, 10)),
+    px('head', 'head', 4, {}, ...hexHead('second', 'accent', 110, -94, 0.95, -20)),
     px(
       'antennae',
       'earN',
@@ -937,7 +1018,7 @@ const hexdrake = form({
       'abdomen',
       'body',
       3,
-      { marking: ember('accent', 4, 23, [0.0, 0.0, 0.7, 0.6]) },
+      {},
       pa(
         'base',
         tube([
@@ -954,6 +1035,16 @@ const hexdrake = form({
       lw('M-20 -96L-26 -60', 0.6),
       lw('M-60 -88L-66 -64', 0.6),
       lw('M-96 -74L-102 -52', 0.6),
+      ...trio(
+        'extra',
+        'accent',
+        [
+          [-2, -80],
+          [-36, -74],
+          [-70, -64],
+        ],
+        10,
+      ),
     ),
     px(
       'wings',
@@ -985,8 +1076,7 @@ const hexdrake = form({
           [76, -164, 5],
         ]),
       ),
-      ci('base', 94, -96, 26),
-      ...sickles('extra', 116, -80, 14, 30),
+      ...hexHead('extra', 'accent', 94, -96, 1.02, 0),
     ),
   ],
   eyes: {

@@ -103,6 +103,17 @@ function legs(pts: P[], near: boolean, shift: number, skip: number[] = []): Prim
   return out;
 }
 
+/** Legs on the reared front half, splayed forward and down, as it rears to strike. */
+const reach = (pts: P[], at: number[], len: number): Prim[] =>
+  at.map((i) => {
+    const [x, y, r] = pts[i] as P;
+    const f = frame(pts, i);
+    const hx = x + f.nx * r * 0.5;
+    const hy = y + f.ny * r * 0.5;
+    const a = Math.atan2(f.ny + 0.9, f.nx + 0.2);
+    return ca('accent', r1(hx), r1(hy), r1(hx + Math.cos(a) * len), r1(hy + Math.sin(a) * len), 5.6, 4.6);
+  });
+
 /** The head: a dark capsule head behind a verdigris collar, mandibles and two jointed antennae. */
 function head(x: number, y: number, s: number, tilt: number, ant: [number, number] = [1, 1]): Prim[] {
   const a = (tilt * Math.PI) / 180;
@@ -307,7 +318,13 @@ const kuprocoil = form({
     ),
     px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2)),
     px('soil', 'body', 3, { surface: 'stone' }, crust(body2, 3, 8, 0.72)),
-    pc('legs', 'legFN', 4, ...legs(body2, true, 0, [0, 1, 2, 8, 9, 10, 11])),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...legs(body2, true, 0, [0, 1, 2, 8, 9, 10, 11]),
+      ...reach(body2, [7, 8, 9, 10], 34),
+    ),
     px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10, [1.12, 1.04])),
     px('shield', 'head', 6, { surface: 'metal', role: 'feature' }, ...shield(64, -172)),
     px('dirt', 'root', 6, { surface: 'stone' }, ...dirt(-86, 60, 40)),

@@ -12,7 +12,7 @@ import {
   pc,
   provenance,
   px,
-  rayMarks,
+  rayFrill,
   sub,
 } from '../../art/plans/kit';
 
@@ -23,26 +23,21 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
 
 /**
- * Light: the lamp-light halo behind the lantern, a pale disc with broad gold rays painted across
- * it, like the glow round a lamp.
+ * The lantern tail, the hook: gold abdomen rings overlapping back to a big pale glowing bulb,
+ * fanned behind by a sunburst of broad, blunt gold rays (Light).
  */
-const halo = (x: number, y: number, r: number): Prim[] => [
-  ci('extra', x, y, r),
-  ...rayMarks('accent', [x, y], r * 0.5, r * 1.05, 110, 250, 5, r * 0.36),
-];
-
-/** The lantern tail: gold abdomen segments, overlapping back to a big pale glowing bulb. */
-const lantern = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => {
+const lantern = (x: number, y: number, rx: number, ry: number, rot: number, glow: number): Prim[] => {
   const t = (rot * Math.PI) / 180;
   const at = (u: number) => [r1(x + Math.cos(t) * rx * u), r1(y + Math.sin(t) * rx * u)] as const;
   const [x1, y1] = at(0.35);
   const [x2, y2] = at(-0.15);
   const [x3, y3] = at(-0.62);
   return [
+    rayFrill('accent', [x3, y3], ry * 1.05, glow, 95, 265, 5),
     el('accent', x1, y1, r1(rx * 0.55), ry, rot),
     sub(el('accent', x2, y2, r1(rx * 0.5), r1(ry * 0.96), rot), 0.45),
     sub(el('extra', x3, y3, r1(rx * 0.5), r1(ry * 0.9), rot), 0.45),
-    glowRim('accent', x3, y3, r1(rx * 0.5), r1(ry * 0.9), 6, 120, 240),
+    lw(`M${r1(x3 - rx * 0.1)} ${r1(y3 - ry * 0.5)}Q${r1(x3 - rx * 0.32)} ${r1(y3)} ${r1(x3 - rx * 0.1)} ${r1(y3 + ry * 0.5)}`, 0.6),
   ];
 };
 
@@ -139,9 +134,8 @@ const kandlit = form({
         5.5,
       ),
     ),
-    px('halo', 'tail1', 2.5, { surface: 'gel' }, ...halo(-84, -62, 40)),
-    px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-10, -62, 60, 30, -4)),
-    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-66, -56, 40, 24, 14)),
+        px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-10, -62, 60, 30, -4)),
+    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-66, -56, 40, 24, 14, 46)),
     px('head', 'head', 5, { surface: 'chitin' }, ...headPrims(78, -56, 34)),
     px('shield', 'crest', 6, { surface: 'glossy' }, ...shield(48, -84, 36, 24, -14)),
     pc(
@@ -199,6 +193,7 @@ const kandlit = form({
   motion: motion('bob', 'pounce', 0.6, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a big pale-gold lantern tail glowing in a rayed halo of lamp-light',
+  dx: 6,
 });
 
 /** A flight wing: a gold-lit membrane with two veins. */
@@ -220,7 +215,7 @@ const kandlewing = form({
   surface: 'chitin',
   pieces: [
     px('wingsF', 'wingF', 0, { surface: 'gel' }, ...wing(-8, -104, -96, -196, 40)),
-    px('elytronF', 'wingF', 1, { surface: 'chitin' }, ...elytron(-30, -134, 46, 19, 50)),
+    px('elytronF', 'wingF', 1, { surface: 'chitin' }, ...elytron(-30, -134, 46, 19, 50).filter((p) => !p.mark)),
     pc(
       'legsF',
       'legFF',
@@ -242,8 +237,7 @@ const kandlewing = form({
         false,
       ),
     ),
-    px('halo', 'tail1', 2.5, { surface: 'gel' }, ...halo(-86, -70, 50)),
-    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 50, 30, 16)),
+        px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 50, 30, 16, 58)),
     pc(
       'antF',
       'earF',
@@ -323,7 +317,8 @@ const kandlewing = form({
   head: [82, -66],
   mouth: [104, -42],
   center: [-10, -80],
-  dx: 3,
+  k: 0.9,
+  dx: 6,
   motion: motion('bob', 'swoop', 0.5, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
   hook: 'a larger pale-gold lantern in a wide rayed halo, under lifted wing cases and fanned gold-lit flight wings',

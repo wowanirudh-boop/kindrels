@@ -111,7 +111,7 @@ const stub = (x: number, y: number, tx: number, ty: number, w: number) => [
   sub(ci('second', tx, ty, w * 0.62), 0.45),
 ];
 
-/** The cub stands square on short legs, big head up and alert, a pale mantle from crown to rump. */
+/** The cub sits up on its haunches: a round body, short legs, a big head and a pale mantle down its back. */
 const hailcub = form({
   id: 'hailcub',
   family,
@@ -124,17 +124,17 @@ const hailcub = form({
       'legsF',
       'legFF',
       1,
-      ...leg([22, -62], [30, -38], [32, -16], 14, 12),
-      ...leg([-66, -66], [-74, -40], [-68, -16], 16, 13),
+      ...leg([10, -92], [14, -54], [16, -16], 13, 11),
+      ...leg([-50, -58], [-14, -40], [-20, -16], 18, 12),
     ),
-    pc('tail', 'body', 2, ...stub(-74, -92, -96, -118, 11)),
+    pc('tail', 'body', 2, ...stub(-66, -34, -92, -24, 12)),
     px(
       'body',
       'body',
       3,
       { ...fur, marking: flecks },
-      el('base', -20, -80, 64, 44, -4),
-      ci('base', 18, -88, 36),
+      el('base', -14, -82, 52, 62, -8),
+      ci('base', -30, -48, 44),
     ),
     px(
       'mantle',
@@ -142,11 +142,11 @@ const hailcub = form({
       4,
       { surface: 'stone', role: 'hook' },
       ...mantle(
-        'M-86 -76C-92 -112 -62 -128 -20 -126C12 -126 32 -124 46 -138L58 -120C36 -106 4 -104 -28 -102C-56 -100 -74 -90 -78 -66Z',
+        'M-80 -34C-90 -80 -76 -124 -42 -150C-22 -166 -2 -180 16 -190L30 -170C10 -160 -14 -146 -30 -128C-50 -104 -56 -70 -54 -32Z',
         [
-          [-64, -114, 16, 22],
-          [-36, -124, 20, 24],
-          [-8, -124, 16, 22],
+          [-72, -92, 14, 20],
+          [-58, -126, 16, 22],
+          [-36, -152, 14, 20],
         ],
       ),
     ),
@@ -154,28 +154,28 @@ const hailcub = form({
       'legs',
       'legFN',
       5,
-      ...leg([34, -60], [44, -36], [48, -16], 16, 14),
-      ...leg([-50, -68], [-58, -38], [-50, -16], 19, 15),
+      ...leg([-36, -54], [6, -36], [2, -16], 21, 14),
+      ...leg([24, -96], [30, -56], [34, -16], 14, 12),
     ),
-    px('head', 'head', 6, fur, ...face(58, -106, 40, 90, -88, 23, 17, -4)),
+    px('head', 'head', 6, fur, ...face(30, -146, 47, 66, -124, 25, 19, -4)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [66, -118],
-      [84, -118],
+      [38, -158],
+      [58, -158],
     ],
-    size: 23,
+    size: 24,
     iris: 'accent',
   },
-  head: [58, -106],
-  mouth: [100, -76],
-  center: [-20, -80],
+  head: [30, -146],
+  mouth: [76, -114],
+  center: [-14, -82],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
   anatomy: ['legs', 'jaws', 'claws'],
-  hook: 'a pale mantle from crown to rump topped with three small iron-stone plates on a big-headed slate cub',
-  k: 1,
-  dx: 0,
+  hook: 'a pale mantle from crown to rump topped with three small iron-stone plates on a round slate cub sitting on its haunches',
+  k: 1.06,
+  dx: 6,
 });
 
 /** Hailbrawn lunges: shoulders hunched into a plated hump, long snout low, hind legs driving back. */
