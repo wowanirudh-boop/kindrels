@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { el, feathers, form, lf, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bullfry';
 /** Silver-blue body, a pale belly, gold fins and irises, navy back bars. */
@@ -55,25 +55,13 @@ function tailFan(x: number, y: number, len: number, h: number): Prim[] {
 }
 
 /**
- * A pectoral fin rooted in the flank: a fleshy base lobe over the body, then a gold fan sweeping
- * back from it with a scalloped trailing edge and rays.
+ * A pectoral fin rooted under the gill cover: a narrow fleshy base and a fan of overlapping rayed
+ * lobes sweeping back past the gill seam, each lobe with a seam where it overlaps the next.
  */
-function pectoral(x: number, y: number, len: number, spread: number): Prim[] {
-  const t = x - len;
+function pectoral(x: number, y: number, len: number, w: number): Prim[] {
   return [
-    pa(
-      'accent',
-      `M${x} ${y - 7}Q${x - len * 0.4} ${y - spread * 0.6} ${t} ${y - spread * 0.42}Q${t - 6} ${y - spread * 0.12} ${t + 3} ${y}Q${t - 3} ${y + spread * 0.25} ${t + len * 0.18} ${y + spread * 0.45}Q${x - len * 0.45} ${y + spread * 0.42} ${x} ${y + 7}Z`,
-    ),
-    ...rays(
-      [x - 10, y],
-      [
-        [t + 4, y - spread * 0.36],
-        [t + 4, y],
-        [t + len * 0.22, y + spread * 0.38],
-      ],
-      0.5,
-    ),
+    lf('accent', x, y, x - len * 0.9, y + 6, w * 0.9, 2),
+    ...feathers('accent', [x, y], 196, 160, 4, len, w * 0.7, { shrink: 0.18, line: 0.4 }),
   ];
 }
 
@@ -137,7 +125,7 @@ const bullfry = form({
       lw('M18 -114Q2 -80 20 -44', 0.9),
       lw('M30 -108Q20 -88 28 -64', 0.6),
     ),
-    px('fin', 'wingN', 3.6, { role: 'feature' }, ...pectoral(22, -64, 72, 48)),
+    px('fin', 'wingN', 3.6, { role: 'feature' }, ...pectoral(24, -66, 58, 26)),
   ],
   eyes: {
     style: 'wide',
@@ -223,7 +211,7 @@ const bullspout = form({
       lw('M26 -104Q12 -76 34 -44', 0.9),
       lw('M38 -98Q28 -80 36 -60', 0.6),
     ),
-    px('fin', 'wingN', 3.6, {}, ...pectoral(34, -68, 72, 40)),
+    px('fin', 'wingN', 3.6, {}, ...pectoral(36, -70, 56, 24)),
   ],
   eyes: {
     style: 'wide',
@@ -324,7 +312,7 @@ const bullarcher = form({
       lw('M6 -142Q-8 -104 14 -66', 0.9),
       lw('M20 -132Q8 -108 18 -84', 0.6),
     ),
-    px('fin', 'wingN', 3.6, {}, ...pectoral(22, -84, 80, 52)),
+    px('fin', 'wingN', 3.6, {}, ...pectoral(26, -86, 64, 28)),
   ],
   eyes: {
     style: 'keen',

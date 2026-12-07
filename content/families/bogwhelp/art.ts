@@ -18,7 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'bogwhelp';
-/** Wine scales, cream belly and jaw, teal sail and frill, gold tongue and eyes. */
+/** Wine scales, cream belly and jaw, teal plate ridge and frill, gold tongue and eyes. */
 const palette = { base: '#8E3446', second: '#EBD5BC', accent: '#2E9C93', extra: '#F2C14E' };
 type XY = [number, number];
 type T3 = [number, number, number];

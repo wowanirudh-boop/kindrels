@@ -106,19 +106,6 @@ const ARM2: [number, number, number][] = [
   [100, -62, 5],
 ];
 const suck2 = tubeBelly(ARM2.slice(1, 4), 0.42, 1);
-/** A W-shaped cuttlefish pupil laid over the gold eye at (x, y). */
-const pupil = (x: number, y: number) =>
-  pa(
-    'extra',
-    tube([
-      [x - 10, y - 3, 5.2],
-      [x - 5, y + 2, 5.2],
-      [x, y - 1, 5.2],
-      [x + 5, y + 2, 5.2],
-      [x + 10, y - 3, 5.2],
-    ]),
-  );
-
 const bathyseer = form({
   id: 'bathyseer',
   family,
@@ -222,25 +209,9 @@ const bathyseer = form({
         0.5,
       ),
     ),
-    pc('pupils', 'eyes', 9, { ...pupil(64, -152), noOutline: true }, { ...pupil(96, -154), noOutline: true }),
-    pc(
-      'tentacle',
-      'tail1',
-      8,
-      ...tentacle(
-        [
-          [92, -126, 7],
-          [96, -76, 6],
-          [80, -26, 6],
-          [44, -10, 5],
-          [6, -14, 5],
-        ],
-        [10, -14, -26, -24],
-      ),
-    ),
   ],
   eyes: {
-    style: 'bar',
+    style: 'round',
     at: [
       [64, -156],
       [96, -158],

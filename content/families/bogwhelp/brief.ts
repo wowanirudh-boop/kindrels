@@ -5,10 +5,10 @@ export const brief: FamilyBrief = {
   familyId: familyId('bogwhelp'),
   version: 1,
   concept:
-    'A mangrove monitor-lizard drake: a long-snouted lizard with a flicking forked tongue, a long muscular swimming tail and a sail of fin-rays along its back; the final grows a heavy jaw and a neck frill.',
+    'A mangrove monitor-lizard drake: a long-snouted lizard with a flicking forked tongue, a very long whip tail and a ridge of keeled teal osteoderm plates from neck to tail; the final grows a heavier head and a ribbed neck frill.',
   inspiration: [
     'mangrove and water monitors: long necks, forked yellow tongues, sprawling clawed legs, keeled swimming tails',
-    'ancient sail-backed reptiles with a membrane stretched over long spines',
+    'crocodilian osteoderms: bony keeled plates set in rows along the back',
     'the frilled lizard that flares a ribbed collar when threatened',
   ],
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
@@ -16,14 +16,14 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'a slow sprawling breathe with tongue flicks; lunges with the jaws',
   typeLogic:
-    'Dragon: an old, deep-coloured reptile line with a fin-rayed sail; its frill and sail are the triangular plates and spines of the dragon cue.',
+    'Dragon: an old, deep-coloured reptile line; its keeled plate ridge and ribbed frill are the triangular plates of the dragon cue.',
   palette: { base: '#8E3446', second: '#EBD5BC', accent: '#2E9C93', extra: '#F2C14E' },
   typeCueSlot: 'base',
   shapeCues: {
     dragon:
-      'a sail of tall triangular fin-ray spines and, at the final, a ribbed frill; deep saturated wine scales',
+      'a ridge of triangular keeled plates and, at the final, a ribbed frill; deep saturated wine scales',
   },
-  hook: 'a teal sail of fin-rays along the back',
+  hook: 'a ridge of keeled teal osteoderm plates running from neck to tail',
   anchors: [
     'deep wine scales with a cream belly and jaw',
     'a long snout with a yellow forked tongue',
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a sprawling monitor with its head raised, a five-ray sail and a long low tail',
+      change: 'base: a low sprawling monitor, belly near the ground, elbows and knees bent out, head raised on a long neck and a whip tail',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -50,13 +50,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon'],
       change:
-        'stands high on its legs with a heavy, deep jaw; a ribbed teal frill flares around the neck and the sail grows tall',
+        'a heavier, deeper head and thicker jointed legs; a ribbed teal frill flares around the neck',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Brewdash (a sprinting sail-backed basilisk lizard, teal-green with an orange sail) shares a sail; Bogwhelp is wine-red, low and sprawling on four legs, with a teal sail and no head crest.',
-    'Roster: Raydrake and Platefist are the nearest heavy reptiles in the dex; neither has a sail or a forked tongue.',
+    'Roster: Brewdash (a sprinting sail-backed basilisk lizard, teal-green with an orange sail) has a back sail; Bogwhelp has no sail at all, only a low ridge of keeled plates, and is wine-red, low and sprawling on four legs.',
+    'Roster: Raydrake and Platefist are the nearest heavy reptiles in the dex; neither has a plate ridge or a forked tongue.',
     'Archetypes avoided: a winged orange fire lizard; a blue sea serpent; a frilled dinosaur with a parasol. Bogwhelp has no wings, no flame and a ribbed collar, not a plated shield.',
   ],
   nameNotes:
