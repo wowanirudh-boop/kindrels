@@ -1,6 +1,6 @@
 # T23b redesign pass — share d (P13, P14, P15, P16)
 
-Track T23b, share d, 2026-12-07, `method: code-vector`, style v3. Problems fixed: weakest-20 entries and concept repeats in this share (new real-animal concepts) and the worst flat evolution lines (new silhouette and posture per stage). Drawn by sub-agents on separate families. The share lead looked at every after-preview and sent Twinkcap, Slushtusk, Seedgaze and Tuskpup back for another round. Minor decisions are in [`planning/decisions/T23b-d.md`](../../decisions/T23b-d.md).
+Track T23b, share d, 2026-12-07, `method: code-vector`, style v3. Problems fixed: weakest-20 entries and concept repeats in this share (new real-animal concepts) and the worst flat evolution lines (new silhouette and posture per stage). Drawn by sub-agents on separate families. The share lead looked at every after-preview and sent Twinkcap, Slushtusk, Seedgaze and Tuskpup back; Sedgejab was redesigned after the integrator named Dukehop the boxing-hare keeper for another round. Minor decisions are in [`planning/decisions/T23b-d.md`](../../decisions/T23b-d.md).
 
 Sheets: [`d/<family>.png`](d/) has the before line-up (commit b60c783) above the after line-up, rendered with `node tools/art-review/run.mjs preview <family>` and cropped to the line-up band. Renamed families change both name and id (ids are the kebab-case of names), done with `npm run family:rename`, which also rewrote `content/catalog/plan.json` and region references; other ids are unchanged. The generated art manifest (`src/game/art/bake/manifest.generated.ts`) was regenerated.
 
@@ -9,6 +9,7 @@ Sheets: [`d/<family>.png`](d/) has the before line-up (commit b60c783) above the
 | Batch | Family (old id → new id) | Before → after | Plan | Names | Remaining weakness |
 |---|---|---|---|---|---|
 | P13 | slushtusk (legendary) | Walrus under pack ice → ice-age giant beaver: steel-teal coat, ice-chisel incisors, crown of ice shards, hex-ice paddle tail ([png](d/slushtusk.png)) | pinniped → quadruped | Slushtusk kept | One visible eye (lint warning, accepted); incisors still slightly buck-toothed at battle size |
+| P13 | sedgejab | Boxing hare (repeat of the keeper Dukehop) → ruff, the sparring sandpiper: downy chick with a sedge cowlick → upright leaping sparrer with a scythe-raised wing → hunched male with a huge fanned sedge-blade ruff ([png](d/sedgejab.png)) | hopper → wader | kept | Stookjab's ruff is a near-symmetric rosette; the chick's 48 px silhouette is a little rabbit-like; accent 20% on Stookjab (warning) |
 | P13 | shockprawn → shockfin | Fifth mantis-shrimp boxer → betta fighting fish: flared zigzag-rimmed gill beard, half-moon tail and sail fins at stage 2 ([png](d/shockfin.png)) | crustacean → swimmer | Shockprawn → **Shockfin**, Smashprawn → **Shockveil** | Faces small next to the fins |
 | P13 | seedgaze | Sunflower head with a face → sunflower owl: owl head with a heart-shaped plum facial disc and a gold petal-feather ruff; Swivelgaze a forward-leaning crouch with raised leaf wings ([png](d/seedgaze.png)) | plant → avian | kept | The "look back" is only suggested; wings read a little like leaf bunches |
 | P14 | twinkcap → twinkgeck | Mushroom with a face → mossy leaf-tailed gecko, star-flecked indigo skin, curled leaf tail ([png](d/twinkgeck.png)) | fungus → saurian | Twinkcap → **Twinkgeck** | Moss fringes read slightly as rags |
@@ -39,6 +40,5 @@ Weak spots left: Tarwarden's boxy head and flat mouth slab; Eonsprint's stride r
 
 ## Not done in this share
 
-- Concept repeat kept on purpose: Sedgejab (boxing hare) is kept as the better of the pair; Dukehop (P03) is another share's family.
 - Flat or mild lines not reworked within the timebox: Sumpcrawl (comb legs), Speckshell, Sloethorn, Slinkpaw, Sablespin, Snugcheek, Sunpray, Torchkin, Tinsbill, Tenebrit, Threnwhelp, Tumbhare, Tuffcub, Velkit, Wobfin, Whirnymph, Wakefoal, Vigilpod, Whambud, Wynmote, Voidhatch, Wickwing, Wetwader, Vowpetal, Wallowmud, Arcfledge, Elmsprig, Zincoil, Ebbpinch, Zestink, Eeriefoal, Zodiweb, Aerofuzz, Xylonip, Eiderpuff, Zirbud.
 - The blind silhouette, type and franchise quizzes (§3.7) and the per-name web and trademark searches (§3.6) were not run.

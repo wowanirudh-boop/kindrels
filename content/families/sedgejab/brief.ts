@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'fighting'],
-      change: 'base: a round downy chick crouched low on big orange feet, three sedge-blade down tufts on its crown',
+      change:
+        'base: a round downy chick crouched low on big orange feet, three sedge-blade down tufts on its crown',
       anatomy: ['beak', 'wings', 'legs', 'tail'],
     },
     {

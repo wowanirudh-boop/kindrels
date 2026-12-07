@@ -27,9 +27,9 @@ const KEEP = [
 ];
 
 const capital = (id) => id.charAt(0).toUpperCase() + id.slice(1);
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whole-word match: not inside a longer id, word or hyphenated id. */
-const wordRe = (w) => new RegExp(`(?<![A-Za-z0-9_-])${escape(w)}(?![A-Za-z0-9_-])`, 'g');
+const wordRe = (w) => new RegExp(`(?<![A-Za-z0-9_-])${escapeRe(w)}(?![A-Za-z0-9_-])`, 'g');
 
 /** Rewrites one text; returns the new text and the number of replacements. */
 export function renameInText(text, oldId, newId) {

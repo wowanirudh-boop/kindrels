@@ -48,8 +48,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a green gecko starter with a leaf-blade tail (indigo skin, a curled-up flat leaf tail, moss fringes, no leaves on the head); a chameleon with a curled tail (no casque, no turret eyes).',
     'The stars are flecks in the skin, never stickers.',
   ],
-  nameNotes:
-    'Twinkle + gecko. Renamed from the mushroom-era name when version 2 made it a gecko.',
+  nameNotes: 'Twinkle + gecko. Renamed from the mushroom-era name when version 2 made it a gecko.',
   alternates: ['Tessmoss'],
   lore: 'On a clear night the moss on a Twinkgeck’s back glitters with dew, and it lies so still on the slates that it passes for a patch of starry moss.',
 };
