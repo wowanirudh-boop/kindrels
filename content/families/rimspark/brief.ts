@@ -25,7 +25,12 @@ export const brief: FamilyBrief = {
     rock: 'an angular faceted stone carapace and blocky magnetite claws',
   },
   hook: 'two blocky magnetite claws raised high, a yellow spark between the pincer tips',
-  anchors: ['slate-blue domed carapace ringed with short stone spikes', 'charcoal magnetite block claws', 'big eyes on stalks over pale mouthparts', 'pale slate jointed legs'],
+  anchors: [
+    'slate-blue domed carapace ringed with short stone spikes',
+    'charcoal magnetite block claws',
+    'big eyes on stalks over pale mouthparts',
+    'pale slate jointed legs',
+  ],
   eyes: 'bead eyes on stalks with yellow irises; small mouthparts under the carapace rim',
   stages: [
     {

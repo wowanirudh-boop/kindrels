@@ -96,7 +96,16 @@ function pronotum(cx: number, cy: number, s: number, rot: number) {
 const head = (x: number, y: number, r: number, jaw: number) => [
   ci('base', x, y, r),
   lw(`M${x - r * 0.2} ${y - r * 0.9}Q${x + r * 0.3} ${y - r * 0.2} ${x - r * 0.1} ${y + r * 0.8}`, 0.6),
-  ...claws('second', [[x + r * 0.78, y + r * 0.42], [x + r * 0.62, y + r * 0.66]], r * 0.62, jaw, 0.45),
+  ...claws(
+    'second',
+    [
+      [x + r * 0.78, y + r * 0.42],
+      [x + r * 0.62, y + r * 0.66],
+    ],
+    r * 0.62,
+    jaw,
+    0.45,
+  ),
 ];
 
 /** A thin saw-toothed antenna swept back: short segments with a small barb at each joint. */
@@ -112,7 +121,18 @@ function antenna(pts: XY[], r: number) {
       const [ux, uy] = [(bx - ax) / l, (by - ay) / l];
       const [nx, ny] = [-uy, ux];
       out.push(
-        sub(po('second', rd(ax + nx * r * 0.5 - ux * 6), rd(ay + ny * r * 0.5 - uy * 6), rd(ax + nx * r * 2.1 + ux * 9), rd(ay + ny * r * 2.1 + uy * 9), rd(ax + ux * 10), rd(ay + uy * 10)), 0.45),
+        sub(
+          po(
+            'second',
+            rd(ax + nx * r * 0.5 - ux * 6),
+            rd(ay + ny * r * 0.5 - uy * 6),
+            rd(ax + nx * r * 2.1 + ux * 9),
+            rd(ay + ny * r * 2.1 + uy * 9),
+            rd(ax + ux * 10),
+            rd(ay + uy * 10),
+          ),
+          0.45,
+        ),
       );
     }
   }
@@ -165,7 +185,17 @@ const revclick = form({
       'antenna',
       'earN',
       5,
-      ...antenna([[108, -114], [100, -132], [84, -146], [62, -154], [40, -154], [18, -148]], 6),
+      ...antenna(
+        [
+          [108, -114],
+          [100, -132],
+          [84, -146],
+          [62, -154],
+          [40, -154],
+          [18, -148],
+        ],
+        6,
+      ),
     ),
     px('head', 'head', 4, glossy, ...head(100, -92, 27, 40)),
     px('shield', 'head', 3, { ...glossy, role: 'hook' }, ...pronotum(58, -106, 68, -34), spark(24, -110, 16)),
@@ -273,37 +303,40 @@ const revcoil = form({
       2,
       ...antenna(
         [
-          [132, -198],
-          [120, -224],
-          [98, -242],
-          [72, -248],
+          [132, -194],
+          [118, -212],
+          [96, -220],
+          [72, -218],
+          [52, -210],
         ],
-        7,
+        6.8,
       ),
-      spark(58, -250, 16),
+      spark(30, -216, 15),
     ),
     px('wings', 'body', 3, shell, ...elytra(-26, -92, 168, 50, -20)),
     px('hinge', 'body', 4, { surface: 'metal', role: 'feature' }, ...coil([44, -136], [68, -154], 4, 24)),
-    px('head', 'head', 5, glossy, ...head(142, -168, 28, 60)),
+    px('head', 'head', 7, glossy, ...head(142, -168, 28, 60)),
     pc(
       'antenna',
       'earN',
-      6,
+      8,
       ...antenna(
         [
-          [150, -194],
-          [164, -218],
-          [178, -228],
-          [194, -230],
+          [148, -190],
+          [140, -210],
+          [120, -224],
+          [94, -228],
+          [68, -222],
+          [46, -210],
         ],
-        8.5,
+        6.8,
       ),
     ),
-    px('shield', 'head', 7, { ...glossy, role: 'hook' }, ...pronotum(102, -176, 70, -42)),
+    px('shield', 'head', 6, { ...glossy, role: 'hook' }, ...pronotum(102, -176, 70, -42)),
     pc(
       'legs',
       'legFN',
-      8,
+      9,
       ...leg(
         [
           [66, -128],
