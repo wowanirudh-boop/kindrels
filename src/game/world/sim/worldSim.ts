@@ -28,6 +28,7 @@ import {
   warpAt,
 } from '../../../engine/world/format';
 import { blockingObjects } from '../../../engine/world/validate';
+import { afterBlockedStep, SCRIPTED_RETRY_MS } from './npcWalk';
 
 /** What the player wants at a step boundary. */
 export interface Intent {
@@ -93,6 +94,15 @@ interface Step {
   tiles: number;
 }
 
+/** A walk a script gives the player (`moveActor { actor: 'player' }`), in place of input. */
+interface ScriptedWalk {
+  path: readonly Direction[];
+  i: number;
+  tries: number;
+  waitMs: number;
+  done: () => void;
+}
+
 /** Safety bound on steps started in one update (a long frame at skate speed). */
 const MAX_STEPS_PER_UPDATE = 16;
 const NO_CAPS: ReadonlySet<Capability> = new Set();
@@ -107,7 +117,15 @@ export class WorldSim {
   mode: MoveMode = 'walk';
   private step: Step | null = null;
   private clockMs = 0;
+  /**
+   * Tiles taken by NPCs and signs, per area (from `blockingObjects`, built on first use). A
+   * walking NPC moves its entry (`claimTile` / `releaseTile`); `retainBlockers` drops an area,
+   * which brings it back to its authored state.
+   */
+  private readonly blockerSets = new Map<AreaId, { area: CompiledArea; tiles: Set<number> }>();
   private blockers: Set<number>;
+  private scripted: ScriptedWalk | null = null;
+  private lastBlock: StepBlock | 'gate-closed' = 'solid';
   private readonly opts: WorldSimOptions;
 
   constructor(opts: WorldSimOptions) {
@@ -119,7 +137,65 @@ export class WorldSim {
     this.y = opts.start.y;
     this.z = elevationAt(area, this.x, this.y);
     this.facing = opts.start.facing ?? 'down';
-    this.blockers = blockingObjects(area);
+    this.blockers = this.blockersOf(area);
+  }
+
+  private blockersOf(area: CompiledArea): Set<number> {
+    const e = this.blockerSets.get(area.meta.id);
+    if (e && e.area === area) return e.tiles;
+    const tiles = blockingObjects(area);
+    this.blockerSets.set(area.meta.id, { area, tiles });
+    return tiles;
+  }
+
+  /** Whether an NPC or a sign takes the tile (x, y) of `area`. */
+  blockedAt(area: CompiledArea, x: number, y: number): boolean {
+    return this.blockersOf(area).has(y * area.width + x);
+  }
+
+  /** A walking NPC takes the tile (x, y) of `area`: the player may not step there. */
+  claimTile(area: CompiledArea, x: number, y: number): void {
+    this.blockersOf(area).add(y * area.width + x);
+  }
+
+  /** A walking NPC has left the tile (x, y) of `area`. */
+  releaseTile(area: CompiledArea, x: number, y: number): void {
+    this.blockersOf(area).delete(y * area.width + x);
+  }
+
+  /** Forgets the blockers of areas not kept (they are rebuilt from the authored objects). */
+  retainBlockers(keep: (id: AreaId) => boolean): void {
+    for (const id of this.blockerSets.keys())
+      if (!keep(id) && id !== this.area.meta.id) this.blockerSets.delete(id);
+  }
+
+  /** Whether the player stands on, or is stepping onto or off, the tile (x, y) of `areaId`. */
+  occupies(areaId: AreaId, x: number, y: number): boolean {
+    if (this.area.meta.id !== areaId) return false;
+    if (x === this.x && y === this.y) return true;
+    const s = this.step;
+    return s !== null && ((s.toX === x && s.toY === y) || (s.fromX === x && s.fromY === y));
+  }
+
+  /** Turns the player (a script's `face`); ignored mid-step. */
+  turn(dir: Direction): void {
+    if (!this.step) this.facing = dir;
+  }
+
+  /**
+   * Walks the player along `path` in place of input (a script's `moveActor`), at walk speed.
+   * A step blocked by another actor is retried a few times, then skipped, like an NPC's; any
+   * other blocked step is skipped at once. `done` is called when the path is over (or the
+   * walk is replaced or cut short by `place`).
+   */
+  walkPath(path: readonly Direction[], done: () => void): void {
+    const before = this.scripted;
+    this.scripted = { path, i: 0, tries: 0, waitMs: 0, done };
+    before?.done();
+  }
+
+  get scriptedWalk(): boolean {
+    return this.scripted !== null;
   }
 
   get timeMs(): number {
@@ -159,6 +235,34 @@ export class WorldSim {
         continue;
       }
       if (started >= MAX_STEPS_PER_UPDATE) break;
+      const sc = this.scripted;
+      if (sc) {
+        if (sc.waitMs > 0) {
+          const w = Math.min(sc.waitMs, remaining);
+          sc.waitMs -= w;
+          remaining -= w;
+          this.clockMs += w;
+          if (sc.waitMs > 0) break;
+        }
+        const dir = sc.path[sc.i];
+        if (dir === undefined) {
+          this.scripted = null;
+          sc.done();
+          continue;
+        }
+        if (this.startStep(dir, false)) {
+          sc.i++;
+          sc.tries = 0;
+          started++;
+        } else if (afterBlockedStep(this.lastBlock, sc.tries) === 'retry') {
+          sc.tries++;
+          sc.waitMs = SCRIPTED_RETRY_MS;
+        } else {
+          sc.i++;
+          sc.tries = 0;
+        }
+        continue;
+      }
       const want = intent();
       if (!want.dir || !this.startStep(want.dir, want.run)) break;
       started++;
@@ -178,13 +282,16 @@ export class WorldSim {
     this.z = elevationAt(area, x, y);
     if (facing) this.facing = facing;
     this.step = null;
+    const sc = this.scripted;
+    this.scripted = null;
+    sc?.done();
     if (from !== areaId)
       this.opts.listeners?.areaChange?.({ from, to: areaId, via: 'warp', atMs: this.clockMs });
   }
 
   private setArea(area: CompiledArea): void {
     this.area = area;
-    this.blockers = blockingObjects(area);
+    this.blockers = this.blockersOf(area);
   }
 
   private caps(): ReadonlySet<Capability> {
@@ -209,18 +316,20 @@ export class WorldSim {
       fx = crossing.x;
       fy = crossing.y;
     }
-    const blockers = area === this.area ? this.blockers : blockingObjects(area);
+    const blockers = area === this.area ? this.blockers : this.blockersOf(area);
     const r = tryStep(area, fx, fy, this.z, dir, {
       caps,
       occupied: (ox, oy) => blockers.has(oy * area.width + ox),
     });
     const listeners = this.opts.listeners;
     if (!r.ok) {
+      this.lastBlock = r.reason;
       listeners?.blocked?.({ dir, reason: r.reason });
       return false;
     }
     const gate = gateAt(area, r.x, r.y);
     if (gate && !this.isGateOpen(gate)) {
+      this.lastBlock = 'gate-closed';
       listeners?.blocked?.({ dir, reason: 'gate-closed', gate });
       return false;
     }

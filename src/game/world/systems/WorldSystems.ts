@@ -85,7 +85,25 @@ export interface WorldHost {
   wait(ms: number): Promise<void>;
   /** Stops drawing a ground object once it is taken. */
   hideObject(areaId: AreaId, objectId: string): void;
+  /**
+   * Walks the NPC `id` of the current area along `path`, one tile per step at walk speed;
+   * resolves when it is done (blocked steps are retried briefly, then skipped).
+   */
+  moveNpc(id: string, path: readonly Direction[]): Promise<void>;
+  /** Turns the NPC `id` of the current area. */
+  faceNpc(id: string, dir: Direction): void;
+  /** The NPC standing at (x, y) of the current area now (a moved NPC is found at its new tile). */
+  npcAt(x: number, y: number): string | undefined;
+  /** Where the NPC `id` of the current area stands now, and its own facing. */
+  npcPlace(id: string): { x: number; y: number; facing: Direction } | undefined;
+  /** Walks the player along `path` at walk speed, in place of input; resolves when done. */
+  walkPlayer(path: readonly Direction[]): Promise<void>;
+  /** Turns the player. */
+  facePlayer(dir: Direction): void;
 }
+
+/** The actor id scripts use for the player (`moveActor { actor: 'player' }`). */
+export const PLAYER_ACTOR = 'player';
 
 /** The player's items (the `inventory` slice is creatures-progression's). */
 export interface WorldInventory {
@@ -173,6 +191,8 @@ export class WorldSystems {
   private readonly digRng: Rng;
   private readonly flags: FlagState;
   private busyCount = 0;
+  /** Scripted player walks under way: their steps count, but roll nothing and run no triggers. */
+  private scriptedWalks = 0;
   private closedGateShown: string | null = null;
 
   constructor(opts: WorldSystemsOptions) {
@@ -297,6 +317,7 @@ export class WorldSystems {
     this.closedGateShown = null;
     this.updateWorld((w) => addSteps(w, e.distance));
     this.o.events?.step?.({ areaId: e.areaId, distance: e.distance });
+    if (this.scriptedWalks > 0) return;
     const area = this.o.host.area();
     if (area.meta.id !== e.areaId) return; // a warp moved the player on; the next area's turn
     const item = area.objects.find((o) => o.kind === 'item' && o.x === e.x && o.y === e.y);
@@ -310,10 +331,8 @@ export class WorldSystems {
       return;
     }
     this.scripts.enterTile(area.meta.id, e.x, e.y);
-    this.scripts.sight(area, { x: e.x, y: e.y }, (id) => {
-      const o = area.objects.find((x) => x.kind === 'npc' && x.id === id);
-      return o?.kind === 'npc' ? { x: o.x, y: o.y, facing: o.facing ?? 'down' } : undefined;
-    });
+    // Where each NPC stands now: one a script walked is seen from its new tile.
+    this.scripts.sight(area, { x: e.x, y: e.y }, (id) => this.o.host.npcPlace(id));
   }
 
   /** Entering an area: records the visit, tells the region, runs area triggers. */
@@ -365,7 +384,12 @@ export class WorldSystems {
     const { dx, dy } = DIR_DELTA[p.facing];
     const fx = p.x + dx;
     const fy = p.y + dy;
-    const ahead = area.objects.find((o) => o.x === fx && o.y === fy);
+    // NPCs by where they stand now (a script may have walked one); other objects where authored.
+    const npcId = this.o.host.npcAt(fx, fy);
+    const ahead =
+      npcId !== undefined
+        ? area.objects.find((o) => o.kind === 'npc' && o.id === npcId)
+        : area.objects.find((o) => o.x === fx && o.y === fy && o.kind !== 'npc');
     const under = area.objects.find((o) => o.x === p.x && o.y === p.y && o.kind === 'dig');
     const obj = ahead ?? under;
     if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) return;
@@ -562,10 +586,10 @@ export class WorldSystems {
       },
       give: (id, n) => this.o.inventory.add(id as ItemId, n),
       take: (id, n) => this.o.inventory.remove(id as ItemId, n),
-      // Actors other than the player are drawn by T6's area view as still shapes; moving and
-      // emoting them waits for the actor renderer. They take their time so scripts pace right.
-      moveActor: (_a, path) => host.wait(path.length * 250),
-      face: () => undefined,
+      // Actors walk and turn (track C1); `emote` has no art yet and only takes its time.
+      moveActor: (actor, path) =>
+        actor === PLAYER_ACTOR ? this.walkPlayer(path) : host.moveNpc(actor, path),
+      face: (actor, dir) => (actor === PLAYER_ACTOR ? host.facePlayer(dir) : host.faceNpc(actor, dir)),
       camera: (c) => host.wait(c.ms),
       fade: (to, ms) => host.fade(to, ms),
       wait: (ms) => host.wait(ms),
@@ -582,6 +606,15 @@ export class WorldSystems {
       shop: () => ui.say(undefined, ['The shop opens with the shop screens.']),
       cutscene: () => host.wait(0),
     };
+  }
+
+  private async walkPlayer(path: readonly Direction[]): Promise<void> {
+    this.scriptedWalks++;
+    try {
+      await this.o.host.walkPlayer(path);
+    } finally {
+      this.scriptedWalks--;
+    }
   }
 
   dispose(): void {

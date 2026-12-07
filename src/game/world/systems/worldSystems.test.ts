@@ -8,6 +8,7 @@ import { championshipFlag, initialWorldState, startExpedition } from '../../../e
 import { DIG_REFILL_STEPS } from '../../../engine/world/traversal';
 import { fixtureAreaSources } from '../areas';
 import { AreaCache } from '../sim/areaCache';
+import { NpcWalks } from '../sim/npcWalk';
 import { type Intent, WorldSim } from '../sim/worldSim';
 import {
   FIXTURE_ENCOUNTER_SEED,
@@ -83,6 +84,12 @@ function setup(
   const events: { kind: keyof WorldEvents; e: unknown }[] = [];
   const saves: number[] = [];
   const hidden: string[] = [];
+  const walks = new NpcWalks({
+    lookup: cache.lookup,
+    occupied: (area, x, y) => sim.blockedAt(area, x, y) || sim.occupies(area.meta.id, x, y),
+    claim: (area, x, y) => sim.claimTile(area, x, y),
+    release: (area, x, y) => sim.releaseTile(area, x, y),
+  });
   systems = new WorldSystems({
     host: {
       lookup: cache.lookup,
@@ -92,6 +99,12 @@ function setup(
       fade: async () => undefined,
       wait: async () => undefined,
       hideObject: (areaId, objectId) => void hidden.push(`${areaId}/${objectId}`),
+      moveNpc: (id, path) => walks.move(sim.area.meta.id, id, path) ?? Promise.resolve(),
+      faceNpc: (id, dir) => void walks.face(sim.area.meta.id, id, dir),
+      npcAt: (x, y) => walks.at(sim.area.meta.id, x, y),
+      npcPlace: (id) => walks.place(sim.area.meta.id, id),
+      walkPlayer: (path) => new Promise((resolve) => sim.walkPath(path, resolve)),
+      facePlayer: (dir) => sim.turn(dir),
     },
     ui: r.ui,
     launcher: launcher.start,
@@ -117,10 +130,12 @@ function setup(
   const sys = systems;
   /** Holds a direction (the scene gives no movement while the systems are busy). */
   const walk = (dir: Intent['dir'], ms: number) => {
-    for (let t = 0; t < ms; t += FRAME)
+    for (let t = 0; t < ms; t += FRAME) {
       sim.update(FRAME, () => (sys.busy() ? { dir: null, run: false } : { dir, run: false }));
+      walks.update(FRAME);
+    }
   };
-  return { sim, sys, walk, launcher, world, flags, inventory, events, saves, cache, hidden, ...r };
+  return { sim, sys, walk, walks, launcher, world, flags, inventory, events, saves, cache, hidden, ...r };
 }
 
 describe('wild encounters in the scene', () => {
@@ -382,5 +397,63 @@ describe('scripts in the scene', () => {
     expect(t.world.value.position).toEqual({ areaId: 'fx-lane', x: 10, y: 5, facing: 'up' });
     expect(t.sys.requestSave()).toBe('now');
     expect(t.saves).toHaveLength(2);
+  });
+});
+
+describe('walking actors (track C1)', () => {
+  /** Ticks the sim and the walks, letting the script engine run between slices. */
+  async function play(t: ReturnType<typeof setup>, ms: number) {
+    for (let at = 0; at < ms; at += 100) {
+      t.walk(null, 100);
+      await settle();
+    }
+  }
+
+  it('moveActor walks the NPC; the player cannot walk into it and talks to it there', async () => {
+    const t = setup({ areaId: 'fx-lane', x: 14, y: 6, facing: 'left' });
+    const run = t.sys.scripts.run(
+      [{ cmd: 'moveActor', actor: 'lane-walker', path: ['right', 'right', 'down'] }],
+      { region: 'tidewater' },
+    );
+    await play(t, 1000);
+    expect(await run).toBe('done');
+    expect(t.walks.place('fx-lane' as AreaId, 'lane-walker')).toEqual({ x: 12, y: 5, facing: 'down' });
+    // From (12, 6): walking up is blocked by the walker, who answers there.
+    t.sim.place('fx-lane' as AreaId, 12, 6, 'down');
+    t.walk('up', 400);
+    expect([t.sim.x, t.sim.y, t.sim.facing]).toEqual([12, 6, 'up']);
+    t.sys.interact();
+    await t.sys.scripts.idle();
+    expect(t.said).toContain('The gondola by the trees runs all day.');
+    // Its authored tile is free.
+    t.sim.place('fx-lane' as AreaId, 10, 5, 'up');
+    t.walk('up', 300);
+    expect([t.sim.x, t.sim.y]).toEqual([10, 4]);
+  });
+
+  it('face turns the NPC and the player; moveActor walks the player', async () => {
+    const t = setup({ areaId: 'fx-lane', x: 14, y: 8, facing: 'left' });
+    const run = t.sys.scripts.run(
+      [
+        { cmd: 'face', actor: 'lane-walker', dir: 'left' },
+        { cmd: 'moveActor', actor: 'player', path: ['up', 'up', 'right'] },
+        { cmd: 'face', actor: 'player', dir: 'down' },
+      ],
+      { region: 'tidewater' },
+    );
+    await play(t, 1200);
+    expect(await run).toBe('done');
+    expect(t.walks.place('fx-lane' as AreaId, 'lane-walker')?.facing).toBe('left');
+    expect([t.sim.x, t.sim.y, t.sim.facing]).toEqual([15, 6, 'down']);
+    expect(t.sys.stepsWalked()).toBe(3);
+  });
+
+  it('an unknown actor only takes its time', async () => {
+    const t = setup({ areaId: 'fx-lane', x: 14, y: 8, facing: 'left' });
+    const run = t.sys.scripts.run([{ cmd: 'moveActor', actor: 'nobody', path: ['up'] }], {
+      region: 'tidewater',
+    });
+    await play(t, 100);
+    expect(await run).toBe('done');
   });
 });

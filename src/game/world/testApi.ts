@@ -14,6 +14,8 @@ export interface WorldTestApi {
   cpuMs(): readonly number[];
   /** The facing an NPC is drawn with (track C1), or undefined when it is not on screen. */
   npcFacing(id: string): string | undefined;
+  /** Where an NPC of the current area stands now (track C1). */
+  npcPosition(id: string): { x: number; y: number } | undefined;
 }
 
 interface WorldSceneLike {
@@ -23,6 +25,7 @@ interface WorldSceneLike {
   readonly frameMs: number[];
   readonly cpuMs: number[];
   npcFacing(id: string): string | undefined;
+  npcPosition(id: string): { x: number; y: number } | undefined;
 }
 
 declare global {
@@ -40,5 +43,6 @@ export function installWorldTestApi(scene: WorldSceneLike): void {
     frameMs: () => [...scene.frameMs],
     cpuMs: () => [...scene.cpuMs],
     npcFacing: (id) => scene.npcFacing(id),
+    npcPosition: (id) => scene.npcPosition(id),
   };
 }
