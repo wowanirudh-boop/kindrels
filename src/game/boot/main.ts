@@ -30,3 +30,7 @@ if (new URLSearchParams(location.search).get('scene') === 'gallery')
 const params = new URLSearchParams(window.location.search);
 if (params.get('scene') === 'world-fixture')
   void import('../world/fixtureEntry').then((m) => m.startWorldFixture(game, params));
+
+// The playable Tidewater slice from the university hub (track T21): `?scene=slice`.
+if (params.get('scene') === 'slice')
+  void import('../world/sliceEntry').then((m) => m.startSlice(game, params));
