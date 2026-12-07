@@ -1,19 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  form,
-  lf,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  rr,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ca, ci, claws, form, lf, motion, pa, pc, provenance, px, rr, sub, tube } from '../../art/plans/kit';
 
 const family = 'obsipede';
 /** Red basalt plates, charcoal legs and underside, molten orange seams, pale yellow embers. */
@@ -81,7 +67,7 @@ function legs(n: number, ts: number[], rad: number, reach: number, flip: number,
     const ankle: XY = [r(x + d * 1.7), -16];
     const foot: XY = [r(x + d * 2.3), -6];
     const seg = (a: XY, b: XY, w: number) => ca('second', a[0], a[1], b[0], b[1], w, w * 0.92);
-    const parts = [seg(hip, knee, rad), seg(knee, ankle, rad * 0.92), seg(ankle, foot, rad * 0.86)];
+    const parts = [seg(hip, knee, rad), seg(knee, ankle, rad * 0.92), seg(ankle, foot, rad * 0.92)];
     if (!rings) return parts.slice(0, n);
     return [
       parts[0] as Prim,
@@ -113,12 +99,15 @@ const obsipede = form({
       'legBF',
       1,
       ...legs(3, [0.14, 0.36, 0.6, 0.84], 7, 10, -1, false),
-      ...antenna([
-        [104, -126],
-        [104, -156],
-        [80, -180],
-        [42, -190],
-      ], false),
+      ...antenna(
+        [
+          [102, -128],
+          [92, -158],
+          [62, -178],
+          [26, -182],
+        ],
+        false,
+      ),
     ),
     px('core', 'body', 2, { surface: 'gel', role: 'hook' }, pa('accent', tube(spine)), ...flames(5)),
     px('plates', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.22 } }, ...plates(7)),
@@ -135,13 +124,22 @@ const obsipede = form({
       5,
       { surface: 'stone' },
       ca('base', 52, -100, 64, -114, 18, 16),
-      pa('accent', 'M50 -130C70 -144 108 -140 120 -120C124 -110 118 -98 106 -96L62 -98C48 -102 42 -120 50 -130Z'),
-      sub(pa('base', 'M54 -124C72 -136 104 -132 114 -118C116 -110 112 -104 104 -103L64 -104C54 -106 50 -118 54 -124Z'), 0.5),
+      pa(
+        'accent',
+        'M50 -130C70 -144 108 -140 120 -120C124 -110 118 -98 106 -96L62 -98C48 -102 42 -120 50 -130Z',
+      ),
+      sub(
+        pa(
+          'base',
+          'M54 -124C72 -136 104 -132 114 -118C116 -110 112 -104 104 -103L64 -104C54 -106 50 -118 54 -124Z',
+        ),
+        0.5,
+      ),
       ...antenna([
-        [94, -128],
-        [86, -158],
-        [56, -176],
-        [18, -178],
+        [92, -130],
+        [76, -156],
+        [44, -168],
+        [8, -164],
       ]),
       ...claws('extra', [[104, -100]], 24, 60, 0.8),
       ...claws('extra', [[94, -96]], 20, 30, 0.9),

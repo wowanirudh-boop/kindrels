@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('nacrab'),
   version: 1,
   concept:
-    'A river crab whose carapace is a rounded, water-worn river stone with a mother-of-pearl rim and barnacle-like stone nubs; it grows a massive boulder claw, or, in the ruin-arena pools, two equal padded fists.',
+    'A river crab whose carapace is a rounded, water-worn river stone with a mother-of-pearl rim and barnacle-like stone nubs; it grows a massive boulder claw, or, in the ruin-arena pools, two equal closed fighting chelae.',
   inspiration: [
     'freshwater river crabs sheltering under smooth stones',
     'polished river pebbles and the nacre inside river mussels',
@@ -28,12 +28,13 @@ export const brief: FamilyBrief = {
   motion:
     'breathe idle with a sideways claw sway; strike attack (Nacrestone slams the boulder claw; Nacrebrawl jabs)',
   typeLogic:
-    'Water/Rock: river-blue stone carapace (water cue in the base) with tan barnacle nubs and stone surfaces (rock cue: angular nubs, a boulder claw). Fighting branch: two equal rounded fists in a guard with red wrap-like bands (fighting cue: big fists, red bands).',
+    'Water/Rock: river-blue stone carapace (water cue in the base) with tan barnacle nubs and stone surfaces (rock cue: angular nubs, a boulder claw). Fighting branch: two equal closed chelae held in a guard like fists, each with a mottled red palm band (fighting cue: big fists, red).',
   palette: { base: '#4E79B0', second: '#EAE3F0', accent: '#C9A87E', extra: '#D4573F' },
   typeCueSlot: 'base',
   shapeCues: {
     water: 'a smooth rounded river-stone carapace with a pearly rim, long curved walking legs',
-    fighting: 'two equal oversized rounded fists held up in a guard, banded like wraps',
+    fighting:
+      'two equal oversized closed chelae held up in a guard like fists, red-banded palms, knobbly tubercles',
   },
   hook: 'the river-stone carapace with a mother-of-pearl rim',
   anchors: [
@@ -73,7 +74,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'stands high on braced legs and holds two equal padded fist-claws up in a guard; the fists carry red wrap-like bands (anatomy, not gear)',
+        'stands high on braced legs and holds two equal closed chelae up in a guard (fixed and movable fingers shut on a notched seam), with a mottled red band grown into each palm and tan tubercles on the knuckle ridge',
       anatomy: ['claws', 'legs', 'shell'],
       branchNote:
         'Regional branch (catalog slot ca-rb-06): reached only in Canopy Ruins when Nacrab levels up after winning bouts in the ruin-arena pools.',

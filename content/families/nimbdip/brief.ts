@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('nimbdip'),
   version: 1,
   concept:
-    'A turquoise kingfisher with a dagger bill and a shaggy crest that becomes a billowing storm cloud as it grows.',
+    'A turquoise kingfisher with a dagger bill and a shaggy crest that grows into long swept-back storm-grey feathers.',
   inspiration: [
     'river kingfishers: dagger bill, shaggy crest, spotted wing coverts, rufous belly, plunge-diving',
     'cumulonimbus storm clouds building over a river gorge',
@@ -27,17 +27,17 @@ export const brief: FamilyBrief = {
   plan: 'avian',
   motion: 'quick bob; swoop attack (Nimbburrow slams its bill down)',
   typeLogic:
-    'Air/water: a bird that plunges from the air into rivers. The final gathers a storm cloud on its crest. The burrow branch digs its nest into a river bank, so its plumage takes on earth and it becomes Air/Terra.',
+    'Air/water: a bird that plunges from the air into rivers. The final crest turns storm grey with cloud-white tips. The burrow branch digs its nest into a river bank, so its plumage takes on earth and it becomes Air/Terra.',
   palette: { base: '#1FA3B8', second: '#EE9A5C', accent: '#EAF0F2', extra: '#26303C' },
   typeCueSlot: 'base',
   shapeCues: {
-    air: 'a swept dagger bill and raked crest; swept crescent wing and streamer tail; a cloud of round puffs',
+    air: 'a swept dagger bill and raked crest; swept crescent wing and streamer tail; a long swept-back storm-grey crest with cloud-white tips',
     terra: 'a flat-bottomed heavy body with clay bands, a heavy wedge bill',
   },
   hook: 'the long charcoal dagger bill with the shaggy crest behind it',
   anchors: [
     'turquoise back with white-spotted wing coverts',
-    'rufous-cream belly and rufous cheek bar',
+    'rufous-cream belly and a rufous ear stripe from the bill base under the eye to the nape',
     'white throat under the bill',
   ],
   eyes: 'round (stage 1), keen later, stern on the burrow branch; dark irises; a gape seam along the bill',
@@ -72,7 +72,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'water'],
       change:
-        'stands tall; the crest billows into a dark storm cloud with pale tops; adds two long streamer tail feathers with dark tips',
+        'stands tall; the crest sweeps back in long storm-slate feathers with cloud-white tips and a darker underside (the bill darkens to the same slate); adds two long streamer tail feathers with pale racket tips',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -93,7 +93,7 @@ export const brief: FamilyBrief = {
   lookAlikeWatch: [
     'Roster: other birds (Puffwick line uses a banded bill; the Orbwade ibis uses a curved gold bill); Nimbdip keeps a straight charcoal dagger bill and turquoise back.',
     'Archetypes avoided: a pelican-billed water bird; a fluffy cloud-winged songbird; a bird with an electric crest.',
-    'The storm crest is anatomy (feather puffs shaped like a cloud), never a floating cloud or a hat.',
+    'The storm crest is anatomy (long swept-back crest feathers), never a floating cloud, wig or hat.',
   ],
   nameNotes:
     'Catalog slot sh-3-28; form slots sh-3-28-a (Nimbdip), sh-3-28-b (Nimbplunge), sh-3-28-c (Nimbstorm), branch ca-rb-03 (Nimbburrow). Nimb (nimbus cloud) + dip; plunge; storm; burrow.',

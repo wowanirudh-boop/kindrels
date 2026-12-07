@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('obsipede'),
   version: 1,
   concept:
-    'A lava-tube centipede whose segments are cooled red basalt plates over a molten core that glows through every seam and flickers up between the plates; its head rears up with ember forcipules and wavering heat-shimmer antennae.',
+    'A lava-tube centipede whose segments are cooled red basalt plates over a molten core that glows through every seam and flickers up between the plates; its head-shield glows at the rim, with ember forcipules and long pale segmented antennae.',
   inspiration: [
     'giant tropical centipedes: rearing head, venom forcipules, many short legs and long trailing hind legs',
     'cooling lava crust: dark plates split by glowing orange cracks in caldera lava tubes',
@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'red basalt plates with charcoal legs and underside',
     'orange-yellow glow at every seam',
-    'ember-tipped forcipules and wavy glowing antennae',
+    'a glowing-rimmed head-shield, pale ember forcipules and pale segmented antennae',
   ],
   eyes: 'bead, small and dark, set on the sides of the raised head plate',
   stages: [
@@ -35,7 +35,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'single form: a long S-curved centipede of seven basalt plates over a glowing core, the head reared with ember forcipules, many jointed charcoal legs and two trailing hind legs',
+        'single form: a long centipede of seven basalt plates over a glowing core, a raised flat basalt head-shield with a glowing rim, pincer forcipules, long segmented backward-curving antennae, ten jointed charcoal legs with glowing knee rings and a trailing hind leg',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

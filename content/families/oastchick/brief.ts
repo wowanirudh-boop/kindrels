@@ -37,8 +37,9 @@ export const brief: FamilyBrief = {
   },
   hook: 'the casque: a nub, then a flame-swept ember crest, then a tall glowing kiln-coal crown',
   anchors: [
-    'ember-orange plumage drooping in hair-like plumes',
-    'charcoal dagger beak and scaly charcoal legs',
+    'ember-orange hair-like plume locks in layers, with charcoal tips hanging below as a shaggy fringe',
+    'a long bare-skin neck in the accent colour with a plume collar (from stage 2)',
+    'charcoal dagger beak; feathered drumsticks with a knee fringe over jointed scaly charcoal shanks',
     'gold claws on three-toed feet',
   ],
   eyes: 'round (chick) then keen with gold irises; a long gape seam along the beak',

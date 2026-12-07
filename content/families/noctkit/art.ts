@@ -1,11 +1,11 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
   claws,
   earLeaf,
   el,
   form,
-  limb,
   lw,
   mk,
   motion,
@@ -29,21 +29,37 @@ const coat = {
   belly: { fill: 'second', depth: 0.22 },
 } as const;
 
-/** A dot as a closed cubic circle (path data). */
-const dot = (x: number, y: number, r: number) => {
-  const c = r * 0.552;
-  return `M${x + r} ${y}C${x + r} ${y + c} ${x + c} ${y + r} ${x} ${y + r}C${x - c} ${y + r} ${x - r} ${y + c} ${x - r} ${y}C${x - r} ${y - c} ${x - c} ${y - r} ${x} ${y - r}C${x + c} ${y - r} ${x + r} ${y - c} ${x + r} ${y}Z`;
+const P = (x: number, y: number) => `${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}`;
+
+/** A circular arc as one cubic (span ≤ 90°), from the current point; angles in radians. */
+const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+  const t = (4 / 3) * Math.tan((a1 - a0) / 4);
+  const [c0, s0, c1, s1] = [Math.cos(a0), Math.sin(a0), Math.cos(a1), Math.sin(a1)];
+  return `C${P(cx + r * (c0 - t * s0), cy + r * (s0 + t * c0))} ${P(cx + r * (c1 + t * s1), cy + r * (s1 - t * c1))} ${P(cx + r * c1, cy + r * s1)}`;
 };
 
-/** Jaguar rosettes: broken rings of glowing dots around an open centre, as one clipped mark. */
-function rosettes(at: [number, number, number][], dr: number) {
-  let d = '';
-  for (const [x, y, r] of at)
-    for (let i = 0; i < 4; i++) {
-      const a = ((i * 90 + 20 + x * 2) * Math.PI) / 180;
-      d += dot(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r), dr);
+/** A closed disc path (centre of a rosette). */
+const disc = (x: number, y: number, r: number) =>
+  `M${P(x + r, y)}${arc(x, y, r, 0, Math.PI / 2)}${arc(x, y, r, Math.PI / 2, Math.PI)}${arc(x, y, r, Math.PI, 1.5 * Math.PI)}${arc(x, y, r, 1.5 * Math.PI, 2 * Math.PI)}Z`;
+
+/**
+ * Jaguar rosettes: each a broken ring of three short yellow arcs around a dusky open centre.
+ * All arcs form one clipped mark and all centres another (two marks in all).
+ */
+function rosettes(at: [number, number, number][], w: number) {
+  let ring = '';
+  let core = '';
+  for (const [x, y, r] of at) {
+    const turn = ((x * 7 + y * 3) % 60) * (Math.PI / 180);
+    for (let i = 0; i < 3; i++) {
+      const a0 = turn + (i * 2 * Math.PI) / 3;
+      const a1 = a0 + (88 * Math.PI) / 180;
+      const ri = r - w;
+      ring += `M${P(x + r * Math.cos(a0), y + r * Math.sin(a0))}${arc(x, y, r, a0, a1)}L${P(x + ri * Math.cos(a1), y + ri * Math.sin(a1))}${arc(x, y, ri, a1, a0)}Z`;
     }
-  return mk(pa('accent', d));
+    core += disc(x, y, Math.max(5, r - w - 1.5));
+  }
+  return [mk(pa('second', core)), mk(pa('accent', ring))];
 }
 
 /** A ringed tail: a smooth tube with glowing rings (marks) across it at the given points. */
@@ -53,14 +69,28 @@ function tail(pts: [number, number, number][], at: number[]) {
     const a = pts[i - 1] as [number, number, number];
     const b = pts[Math.min(pts.length - 1, i + 1)] as [number, number, number];
     const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
-    return mk(el('accent', x, y, 6, r + 3, ang));
+    return mk(el('accent', x, y, 6.5, r + 3, ang));
   });
   return [pa('base', tube(pts)), ...rings];
 }
 
-/** A cat leg: haunch, shin and a round paw with toe seams. */
-const paw = (hip: XY, knee: XY, ankle: XY, t: number, s: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'base', foot: 'paw', footLen: s * 2.9, toes: 3 });
+/**
+ * A cat leg: a haunch sub-part, a tapering shin to the wrist or hock, a sloped pastern (or
+ * metatarsus) down to a round paw with two toe seams. `fx` is the paw centre, `pr` its height half.
+ */
+function leg(hip: XY, knee: XY, hock: XY, fx: number, thigh: number, shin: number, pr: number) {
+  const len = Math.hypot(knee[0] - hip[0], knee[1] - hip[1]);
+  const ang = (Math.atan2(knee[1] - hip[1], knee[0] - hip[0]) * 180) / Math.PI;
+  const front = fx + pr * 1.3;
+  return [
+    ca('base', knee[0], knee[1], hock[0], hock[1], shin, shin * 0.8),
+    sub(el('base', (hip[0] + knee[0]) / 2, (hip[1] + knee[1]) / 2, len / 2 + thigh * 0.45, thigh, ang), 0.55),
+    sub(ca('base', hock[0], hock[1], fx - pr * 0.3, -pr, shin * 0.8, shin * 0.75), 0.45),
+    sub(el('base', fx, -pr, pr * 1.3, pr), 0.5),
+    lw(`M${P(front - pr * 0.55, -pr * 1.85)}Q${P(front - pr * 0.4, -pr)} ${P(front - pr * 0.55, -1)}`, 0.7),
+    lw(`M${P(front - pr * 1.05, -pr * 1.95)}Q${P(front - pr * 0.9, -pr)} ${P(front - pr * 1.05, -1)}`, 0.7),
+  ];
+}
 
 /** The head: skull, cheek ruffs swept back, muzzle with nose, ears with dusky inner ears. */
 function head(x: number, y: number, r: number, ear: number) {
@@ -99,8 +129,8 @@ const noctkit = form({
       'legsF',
       'legFF',
       1,
-      ...paw([26, -66], [30, -40], [28, -14], 13, 10),
-      ...paw([-50, -70], [-38, -40], [-50, -14], 18, 10),
+      ...leg([26, -70], [24, -42], [30, -22], 38, 12, 8, 12),
+      ...leg([-50, -74], [-40, -48], [-54, -28], -44, 17, 8, 12),
     ),
     px(
       'tail',
@@ -127,13 +157,16 @@ const noctkit = form({
         'base',
         'M-74 -80C-78 -114 -40 -128 2 -124C40 -122 60 -104 58 -80C56 -56 30 -46 0 -46C-42 -46 -72 -54 -74 -80Z',
       ),
-      rosettes(
+      ...rosettes(
         [
-          [-50, -100, 14],
-          [-8, -104, 14],
-          [26, -88, 12],
+          [-54, -96, 13],
+          [-24, -110, 13],
+          [8, -108, 13],
+          [36, -94, 12],
+          [-24, -80, 12],
+          [6, -80, 12],
         ],
-        5.6,
+        6.5,
       ),
       lw('M-56 -100Q-62 -84 -54 -66', 0.6),
     ),
@@ -141,8 +174,8 @@ const noctkit = form({
       'legs',
       'legFN',
       4,
-      ...paw([42, -66], [46, -40], [46, -14], 14, 11),
-      ...paw([-34, -70], [-22, -40], [-34, -14], 19, 11),
+      ...leg([42, -70], [40, -42], [46, -22], 56, 13, 8, 13),
+      ...leg([-32, -74], [-20, -48], [-36, -28], -26, 18, 8, 13),
     ),
     px('head', 'head', 6, { surface: 'fur' }, ...head(72, -120, 44, 40)),
   ],
@@ -177,8 +210,8 @@ const noctvolt = form({
       'legsF',
       'legFF',
       1,
-      ...paw([40, -98], [50, -54], [44, -14], 14, 10),
-      ...paw([-64, -104], [-46, -58], [-68, -14], 20, 10),
+      ...leg([36, -98], [28, -58], [40, -26], 50, 14, 8.6, 11),
+      ...leg([-74, -102], [-54, -68], [-86, -40], -72, 20, 8.6, 11),
     ),
     px(
       'tail',
@@ -187,13 +220,14 @@ const noctvolt = form({
       { surface: 'fur' },
       ...tail(
         [
-          [-80, -120, 12],
-          [-106, -132, 11],
-          [-118, -158, 10],
-          [-108, -184, 10],
-          [-88, -186, 10],
+          [-88, -112, 11],
+          [-114, -110, 10],
+          [-128, -134, 10],
+          [-124, -162, 9.5],
+          [-106, -178, 9.5],
+          [-90, -174, 9.5],
         ],
-        [1, 2, 3],
+        [2, 4],
       ),
     ),
     px(
@@ -201,13 +235,13 @@ const noctvolt = form({
       'crest',
       2,
       { surface: 'fur', role: 'feature' },
-      sub(tuft('second', [36, -136], [30, -172], 5, 58, false), 0.5),
-      sub(tuft('base', [40, -130], [38, -162], 4, 44, false), 0.5),
+      sub(tuft('second', [52, -118], [50, -152], 5, 54, false), 0.5),
+      sub(tuft('base', [56, -114], [58, -142], 4, 40, false), 0.5),
       ...claws(
         'extra',
         [
-          [16, -162],
-          [44, -170],
+          [36, -142],
+          [62, -150],
         ],
         12,
         -100,
@@ -221,49 +255,52 @@ const noctvolt = form({
       coat,
       pa(
         'base',
-        'M-88 -114C-86 -138 -52 -142 -12 -136C28 -132 56 -142 74 -122C88 -102 76 -80 50 -76C22 -74 -2 -86 -30 -86C-62 -86 -88 -88 -88 -114Z',
+        'M-98 -106C-96 -128 -62 -140 -20 -138C20 -136 54 -126 72 -110C86 -96 76 -74 50 -72C20 -70 -4 -80 -34 -80C-66 -80 -98 -84 -98 -106Z',
       ),
-      rosettes(
+      ...rosettes(
         [
-          [-66, -116, 14],
-          [-24, -118, 14],
-          [14, -110, 14],
-          [-2, -84, 12],
-          [44, -116, 11],
+          [-80, -108, 12],
+          [-54, -122, 13],
+          [-22, -124, 13],
+          [10, -120, 13],
+          [40, -108, 12],
+          [-40, -96, 12],
+          [-8, -98, 12],
+          [24, -92, 11],
+          [-68, -88, 10],
         ],
-        6.1,
+        6.5,
       ),
-      lw('M-66 -128Q-76 -110 -66 -92', 0.6),
-      lw('M36 -126Q48 -108 42 -84', 0.6),
+      lw('M-74 -124Q-84 -104 -74 -86', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...paw([58, -98], [70, -54], [64, -14], 15, 11),
-      ...paw([-46, -104], [-24, -58], [-48, -14], 21, 11),
+      ...leg([56, -98], [50, -56], [66, -26], 76, 15, 8.6, 12),
+      ...leg([-54, -102], [-30, -66], [-62, -38], -48, 21, 8.6, 12),
     ),
-    px('head', 'head', 6, { surface: 'fur' }, ...head(98, -124, 33, 30)),
+    px('head', 'head', 6, { surface: 'fur' }, ...head(106, -100, 31, 32)),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [104, -132],
-      [124, -133],
+      [112, -108],
+      [130, -109],
     ],
-    size: 22,
+    size: 23,
     iris: 'accent',
-    lid: 0.25,
+    lid: 0.3,
   },
-  head: [98, -124],
-  mouth: [124, -108],
-  center: [-8, -110],
+  head: [106, -100],
+  mouth: [132, -86],
+  center: [-10, -106],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
   hook: 'crackling rosette rings along the flank and a long ringed tail',
   batch: 'P10',
-  k: 0.9,
-  dx: 2,
+  k: 0.8,
+  dx: -4,
 });
 
 export default {

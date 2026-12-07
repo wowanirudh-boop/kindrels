@@ -83,7 +83,9 @@ function plumage(cx: number, cy: number, rx: number, ry: number, n: number, len:
   }
   for (let i = 0; i < n; i++) {
     const x = cx + rx * (0.4 - (1.25 * i) / (n - 1));
-    out.push(sub(lock('base', r(x + 3), r(edge(cx, cy, rx, ry, x) - 16), len * 0.62, (rx * 1.5) / (n - 1)), 0.5));
+    out.push(
+      sub(lock('base', r(x + 3), r(edge(cx, cy, rx, ry, x) - 16), len * 0.62, (rx * 1.5) / (n - 1)), 0.5),
+    );
   }
   return out;
 }
@@ -105,7 +107,9 @@ function neck(nb: XY, hx: number, hy: number, h: number, fill: 'base' | 'accent'
       const [x, y] = m(f);
       out.push(lw(`M${x - 8} ${y - 6}q6 6 14 3`, 0.6));
     }
-  out.push(sub(tuft('base', [nb[0] - 2, nb[1] + h * 0.1], [nb[0] - h * 0.4, nb[1] + h * 0.75], 3, h * 0.95), 0.5));
+  out.push(
+    sub(tuft('base', [nb[0] - 2, nb[1] + h * 0.1], [nb[0] - h * 0.4, nb[1] + h * 0.75], 3, h * 0.95), 0.5),
+  );
   return out;
 }
 

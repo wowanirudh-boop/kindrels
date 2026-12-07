@@ -112,7 +112,20 @@ function stormCrest(x: number, y: number): Prim[] {
     const l = 84 * (1 - 0.1 * i);
     const c = Math.cos(a);
     const sn = Math.sin(a);
-    out.push(sub(lf('accent', r(x + 8 + c * l * 0.68), r(y + sn * l * 0.68), r(x + 8 + c * l * 1.04), r(y + sn * l * 1.04), 18, 0), 0.45));
+    out.push(
+      sub(
+        lf(
+          'accent',
+          r(x + 8 + c * l * 0.68),
+          r(y + sn * l * 0.68),
+          r(x + 8 + c * l * 1.04),
+          r(y + sn * l * 1.04),
+          18,
+          0,
+        ),
+        0.45,
+      ),
+    );
   }
   return out;
 }
@@ -221,12 +234,7 @@ const nimbstorm = form({
     pc('feet', 'legFN', 1, ...foot(-20, -46), ...foot(6, -46)),
     px('body', 'body', 2, { belly: { fill: 'second', depth: 0.4 } }, el('base', -14, -112, 58, 70, -18)),
     px('wing', 'wingN', 3, { marking: spots }, ...wing(-10, -148, -76, -56, 42)),
-    px(
-      'crest',
-      'crest',
-      4,
-      { role: 'feature' },
-      ...stormCrest(-2, -208),
+    px('crest', 'crest', 4, { role: 'feature' }, ...stormCrest(-2, -208)),
     px('head', 'head', 5, {}, ...head(30, -178, 44)),
     px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(68, -174, 86, 34, 14)),
   ],

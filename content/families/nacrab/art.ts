@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pc, po, provenance, px, rr, sub } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'nacrab';
 /** River-stone blue, nacre pearl rim, tan barnacle nubs, red claw tips and bands. */
@@ -198,13 +198,49 @@ const nacrestone = form({
   dx: -10,
 });
 
-/** A padded fist: a closed boxy claw with a tan knuckle pad and a tucked dactyl. */
-const fist = (x: number, y: number, r: number) => [
-  rr('base', x, y, r * 2, r * 1.7, r * 0.6, -18),
-  sub(el('accent', x + r * 0.55, y - r * 0.05, r * 0.42, r * 0.66, -18), 0.5),
-  sub(lf('base', x - r * 0.7, y + r * 0.55, x + r * 0.75, y + r * 0.35, r * 0.5, -3), 0.5),
-  lw(`M${x - r * 0.6} ${y - r * 0.5}Q${x - r * 0.1} ${y - r * 0.75} ${x + r * 0.35} ${y - r * 0.6}`, 0.7),
-];
+/**
+ * A closed brawling chela at (x, y), fingers pointing along angle `a`: a rounded palm with a
+ * mottled red band grown into the shell, tan tubercles on the knuckle ridge, and the fixed and
+ * movable fingers shut together on a notched seam with pointed tips.
+ */
+function chela(x: number, y: number, r: number, a: number) {
+  const t = (a * Math.PI) / 180;
+  const u: XY = [Math.cos(t), Math.sin(t)];
+  const at = (f: number, g: number): XY => [x + (u[0] * f - u[1] * g) * r, y + (u[1] * f + u[0] * g) * r];
+  const S = (q: XY) => `${Math.round(q[0])} ${Math.round(q[1])}`;
+  const band = [
+    [-0.5, -0.62],
+    [-0.36, -0.42],
+    [-0.5, -0.2],
+    [-0.38, 0.05],
+    [-0.52, 0.3],
+    [-0.4, 0.62],
+    [0.02, 0.66],
+    [-0.08, 0.38],
+    [0.06, 0.12],
+    [-0.06, -0.14],
+    [0.06, -0.4],
+    [-0.04, -0.66],
+  ] as const;
+  const L = (b: XY, e: XY, w: number, f: 'base' | 'accent' = 'base') =>
+    sub(lf(f, b[0], b[1], e[0], e[1], Math.max(12, w * r), 0), 0.5);
+  return [
+    el('base', x, y, r * 1.05, r * 0.8, a),
+    mk(pa('extra', `M${band.map(([f, g]) => S(at(f, g))).join('L')}Z`)),
+    L(at(0.5, 0.34), at(1.9, 0.06), 0.56),
+    L(at(0.42, -0.4), at(1.84, -0.08), 0.52),
+    L(at(1.45, 0.14), at(1.92, 0.05), 0.3, 'accent'),
+    L(at(1.4, -0.16), at(1.86, -0.07), 0.3, 'accent'),
+    ...[-0.3, 0.06, 0.42].map((f) => {
+      const [cx, cy] = at(f, -0.62);
+      return sub(ci('accent', cx, cy, Math.max(6, r * 0.17)), 0.45);
+    }),
+    lw(
+      `M${S(at(0.7, -0.02))}L${S(at(1.05, -0.02))}L${S(at(1.15, 0.08))}L${S(at(1.25, -0.04))}L${S(at(1.7, -0.02))}`,
+      0.7,
+    ),
+  ];
+}
 
 const nacrebrawl = form({
   id: 'nacrebrawl',
@@ -225,9 +261,9 @@ const nacrebrawl = form({
       'fistF',
       'armF',
       2,
-      { marking: { kind: 'bands', fill: 'extra', n: 2, size: 0.12, angle: 72 } },
+      { surface: 'chitin' },
       ca('base', 40, -118, 66, -158, 9, 8),
-      ...fist(82, -188, 30),
+      ...chela(66, -186, 31, -66),
     ),
     pc('stalks', 'head', 2, ...stalks([8, -150], [26, -148], 30)),
     px(
@@ -253,10 +289,10 @@ const nacrebrawl = form({
       'fist',
       'armN',
       5,
-      { marking: { kind: 'bands', fill: 'extra', n: 2, size: 0.12, angle: 72 } },
+      { surface: 'chitin' },
       ca('base', 48, -96, 70, -130, 10, 9),
       sub(ci('base', 70, -130, 12), 0.45),
-      ...fist(110, -150, 34),
+      ...chela(110, -134, 35, -54),
     ),
   ],
   eyes: {
@@ -272,9 +308,9 @@ const nacrebrawl = form({
   center: [-6, -112],
   motion: motion('bob', 'lunge', 0.6, 0.035),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'the river-stone carapace, now high on braced legs behind two equal banded fists',
+  hook: 'the river-stone carapace, now high on braced legs behind two equal closed red-banded chelae',
   batch: 'P10',
-  k: 0.92,
+  k: 0.88,
   dx: -10,
 });
 
