@@ -54,14 +54,14 @@
 
 | k | T25b | T25c |
 |---|---|---|
-| 0 | 2 / 0 / 0 | 8 / 0 / 0 |
+| 0 | 2 / 0 / 0 | 9 / 0 / 0 |
 | 1 | 0 / 0 / 0 | 0 / 0 / 0 |
-| 2 | 11 / 0 / 0 | 12 / 0 / **43** |
+| 2 | 11 / 0 / 0 | 12 / 0 / **44** |
 | 3 | 15 / 16 / 2 | 13 / 16 / **39** |
 | 4 | 22 / 5 / 0 | 22 / 5 / 21 |
 | 5 | 26 / 24 / 0 | 31 / 24 / **45** |
 | 6 | 24 / 3 / 7 | 26 / 3 / **35** |
-| 7 | 41 / 44 / 13 | **61 / 44 / 62** |
+| 7 | 41 / 44 / 13 | **60 / 44 / 63** |
 
 Bold marks a stage cleared within 3 tries (one-try chance of at least 33%).
 
@@ -93,7 +93,7 @@ Bold marks a stage cleared within 3 tries (one-try chance of at least 33%).
 
 ## Why the championship target is not met (the stop)
 
-**The champion is no longer the wall.** The final stage went from 0–13% to 21–62% for the expert player at k ≥ 2.
+**The champion is no longer the wall.** The final stage went from 0–13% to 21–63% for the expert player at k ≥ 2.
 
 **The stages are chains with no healing in between.** The council is one endurance stage of four battles with no healing or reconfiguration between them, and the final stage likewise (GDD v0.10, approved). The bracket is six rounds with a top-three exit. So clearing within three tries (a one-try chance of at least 33%) needs per-battle win rates of about:
 - **76% against every councillor** (0.76⁴ ≈ 0.33);
