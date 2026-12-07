@@ -14,6 +14,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const BUDGET_MS = 100;
 // Collection sizes to time: the 1,500 target, then smaller collections for the budget curve.
 const COUNTS = (process.argv[2] ?? '1500,1000,750,500').split(',').map(Number);
+// Formats: 'compact' (the real storage slice) and 'verbose' (the version-1 stand-in, for comparison).
+const FORMATS = (process.argv[3] ?? 'compact,verbose').split(',');
 const outDir = mkdtempSync(join(tmpdir(), 'kindrels-save-bench-'));
 try {
   await build({
@@ -42,16 +44,22 @@ try {
     const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
     const line = (label, xs) =>
       `${label} ${median(xs).toFixed(1)} ms (runs: ${xs.map((x) => x.toFixed(0)).join(', ')})`;
-    for (const count of COUNTS) {
-      const r = await page.evaluate(async (n) => (await import('/bench.js')).runBench(5, n), count);
-      const ok = median(r.memoryMs) <= BUDGET_MS ? 'met' : 'NOT met';
-      console.log(
-        `\n${r.kindrels} maximum-size Kindrels: ${(r.bytes / 1e6).toFixed(2)} MB (${r.chars} chars)`,
-      );
-      console.log(`  ${line('engine round trip', r.memoryMs)}; ${BUDGET_MS} ms budget ${ok}`);
-      console.log(`  ${line('round trip through IndexedDB', r.indexedDbMs)}`);
-      console.log(`  ${line('IndexedDB rotate alone', r.idbRotateMs)}; ${line('get alone', r.idbGetMs)}`);
-    }
+    for (const format of FORMATS)
+      for (const count of COUNTS) {
+        const r = await page.evaluate(
+          async ([n, f]) => (await import('/bench.js')).runBench(5, n, f),
+          [count, format],
+        );
+        const ok = median(r.memoryMs) <= BUDGET_MS ? 'met' : 'NOT met';
+        console.log(
+          `\n${r.kindrels} maximum-size Kindrels, ${r.format}: ${(r.bytes / 1e6).toFixed(2)} MB (${r.chars} chars)`,
+        );
+        console.log(`  ${line('engine round trip', r.memoryMs)}; ${BUDGET_MS} ms budget ${ok}`);
+        console.log(`  ${line('round trip through IndexedDB', r.indexedDbMs)}`);
+        console.log(`  ${line('IndexedDB rotate alone', r.idbRotateMs)}; ${line('get alone', r.idbGetMs)}`);
+        if (r.decodeMs.length)
+          console.log(`  ${line('decode all to Kindrels', r.decodeMs)}; ${line('encode all', r.encodeMs)}`);
+      }
   } finally {
     await browser.close();
   }
