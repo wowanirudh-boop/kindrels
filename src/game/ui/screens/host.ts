@@ -19,6 +19,7 @@ import {
   textBox,
   toast,
 } from '../kit';
+import { hideCoveredCanvases } from './cover';
 import { kindrelName, type ShellModel } from './model';
 import { st } from './strings';
 
@@ -56,6 +57,8 @@ interface Entry {
   layer: FocusLayer | null;
   wrap: HTMLElement;
   resolve: (v: unknown) => void;
+  /** Shows the game canvas again that this screen hid while it covered it (see `cover.ts`). */
+  uncover: (() => void) | null;
 }
 
 export class ScreenHost implements UiService {
@@ -105,8 +108,18 @@ export class ScreenHost implements UiService {
       if (below) {
         below.wrap.hidden = true;
         below.wrap.setAttribute('inert', '');
+        // A hidden screen covers nothing: the new screen decides for itself (see `render`).
+        this.uncover(below);
       }
-      const entry: Entry = { id, ctx: undefined as never, view: null, layer: null, wrap, resolve };
+      const entry: Entry = {
+        id,
+        ctx: undefined as never,
+        view: null,
+        layer: null,
+        wrap,
+        resolve,
+        uncover: null,
+      };
       entry.ctx = {
         kit: this.kit,
         model: this.model,
@@ -149,6 +162,7 @@ export class ScreenHost implements UiService {
     // Close anything above it first.
     while (this.stack.length - 1 > i) this.pop();
     this.stack.pop();
+    this.uncover(e);
     e.view?.dispose?.();
     e.layer?.pop();
     e.wrap.remove();
@@ -160,6 +174,11 @@ export class ScreenHost implements UiService {
     }
     e.resolve(result);
     if (!this.stack.length) this.onEmpty?.();
+  }
+
+  private uncover(e: Entry): void {
+    e.uncover?.();
+    e.uncover = null;
   }
 
   private redrawTop(): void {
@@ -184,6 +203,11 @@ export class ScreenHost implements UiService {
     const view = factory(e.ctx);
     e.view = view;
     e.wrap.replaceChildren(view.el);
+    // Hide the game canvas while this opaque screen covers it; the new hold is taken before the
+    // old one is let go, so a redraw never shows the canvas for a frame.
+    const was = e.uncover;
+    e.uncover = e.wrap.hidden ? null : hideCoveredCanvases(view.el);
+    was?.();
     e.wrap.scrollTop = pageScroll;
     view.el.querySelectorAll<HTMLElement>('[data-scroll]').forEach((s, i) => {
       s.scrollTop = scrolls[i] ?? 0;
