@@ -3,7 +3,7 @@
  * that should look different here than the shared table says (`../materials.ts`). Owned by
  * the region's art pass; the shared painters live in `src/game/world/render/paint/`.
  */
-import type { MaterialSpec } from '../materials';
+import { type MaterialSpec, m } from '../materials';
 import type { RegionArtStyle } from '../types';
 
 export const STYLE: RegionArtStyle = {
@@ -19,4 +19,7 @@ export const STYLE: RegionArtStyle = {
 };
 
 /** Tile key → material, used before the shared table for areas of this region. */
-export const OVERRIDES: Readonly<Record<string, MaterialSpec>> = {};
+export const OVERRIDES: Readonly<Record<string, MaterialSpec>> = {
+  // The university's main hall is a building (facade and roof), not a boundary wall.
+  'university-wall': m('building'),
+};

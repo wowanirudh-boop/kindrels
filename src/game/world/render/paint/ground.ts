@@ -437,7 +437,7 @@ const moss: GroundFn = (ctx, c, rng, v) => {
 
 const paving: GroundFn = (ctx, c0, rng, v) => {
   const c = v === 'astra' ? mix(c0, 0xf4f0ff, 0.2) : c0;
-  const joint = darken(c, 0.28);
+  const joint = darken(c, v === 'plaza' || v === 'sun' ? 0.14 : 0.28);
   fill(ctx, joint);
   if (v === 'cobble' || v === 'road' || v === 'ruin') {
     // Rounded cobbles in loose rows.
@@ -545,17 +545,18 @@ const planks: GroundFn = (ctx, c, rng, v) => {
   const n = 4;
   const h = T / n;
   for (let i = 0; i < n; i++) {
-    const tone = mix(c, rng.next() < 0.5 ? 0xffffff : INK, rng.range(0, 0.1));
+    const tone = mix(c, rng.next() < 0.5 ? 0xffffff : INK, rng.range(0, 0.05));
     const y = i * h;
     ctx.fillStyle = css(tone);
     ctx.fillRect(0, y, T, h - 1);
     ctx.fillStyle = css(lighten(tone, 0.16));
     ctx.fillRect(0, y, T, 1);
     // Grain.
-    ctx.fillStyle = css(darken(tone, 0.12), 0.8);
+    ctx.fillStyle = css(darken(tone, 0.08), 0.6);
     ctx.fillRect(Math.floor(rng.range(0, 16)), y + 3, Math.floor(rng.range(6, 14)), 1);
     // A butt joint, staggered by row.
-    const j = (i * 11 + (v === 'deck' ? 5 : 0)) % T;
+    const j = Math.floor(rng.range(2, T - 2));
+    if (rng.next() < 0.4) continue;
     ctx.fillStyle = css(gap);
     ctx.fillRect(j, y, 1, h - 1);
     ctx.fillStyle = css(darken(tone, 0.4));

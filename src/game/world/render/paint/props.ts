@@ -798,7 +798,7 @@ const pool: PropFn = (ctx, a) => {
   ctx.moveTo(il + 3, 14);
   ctx.quadraticCurveTo(16, 11, ir - 4, 15);
   ctx.stroke();
-  if (a.variant === 'fountain') {
+  if (a.variant === 'fountain' && (conn === 0 || conn === (N | E | S | W))) {
     ctx.beginPath();
     ctx.rect(13, 2, 6, 16);
     inked(ctx, css(rim), 1.6);
