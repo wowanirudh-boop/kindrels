@@ -6,7 +6,7 @@
  */
 import type { MassPainter, RegionArtStyle, SpecialPainter } from '../../../../../content/art/environment';
 import { E, N, S, W } from './props';
-import { type Ctx, css, darken, glint, INK, lighten, mix, type Rng, T } from './util';
+import { type Ctx, css, darken, glint, INK, inked, lighten, mix, type Rng, T, volume } from './util';
 
 export interface MassArgs {
   color: number;
@@ -361,8 +361,23 @@ function facade(ctx: Ctx, a: MassArgs): void {
     }
   }
   if (st === 'monastery') {
+    // Whitewash between timber posts, bound with rope bands under a red beam.
     ctx.fillStyle = css(a.style.trim);
     ctx.fillRect(0, 0, T, 3);
+    const post = 0x6a4a32;
+    for (const x of a.conn & W ? [] : [0]) {
+      ctx.fillStyle = css(post);
+      ctx.fillRect(x, 0, 4, T);
+    }
+    if (!(a.conn & E)) {
+      ctx.fillStyle = css(post);
+      ctx.fillRect(T - 4, 0, 4, T);
+    }
+    ctx.fillStyle = css(0xc8b07a);
+    for (const y of [8, 22]) {
+      if (!(a.conn & W)) ctx.fillRect(0, y, 4, 2);
+      if (!(a.conn & E)) ctx.fillRect(T - 4, y, 4, 2);
+    }
   }
   // Plinth and shading.
   const grad = ctx.createLinearGradient(0, 0, 0, T);
@@ -531,6 +546,194 @@ export function paintRoof(
     ctx.fillRect(T - 4, 0, 2, T);
     ctx.fillStyle = css(INK, 0.85);
     ctx.fillRect(T - 2, 0, 2, T);
+  }
+  roofCharacter(ctx, c, style, rng, conn);
+}
+
+/**
+ * What makes each region's roofs its own: a feature on some ridge tiles (domes, finials,
+ * chimneys, vents, crossed poles) and a profile along the eave (turf fringe, upturned corners,
+ * a parapet, drooping leaves, laced hide). Everything stays inside the tile.
+ */
+function roofCharacter(ctx: Ctx, c: number, style: RegionArtStyle, rng: Rng, conn: number): void {
+  const ridge = !(conn & N);
+  const eave = !(conn & S);
+  const inner = (conn & (E | W)) === (E | W);
+  const feature = ridge && inner && rng.next() < 0.4;
+  switch (style.building) {
+    case 'stilt':
+      // Lean-to thatch: rope bindings across the slope, a smoke hole on the ridge.
+      ctx.fillStyle = css(darken(c, 0.35), 0.8);
+      for (const y of [9, 19]) ctx.fillRect(0, y, T, 1);
+      if (feature) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(12, 3, 8, 5);
+        ctx.fillStyle = 'rgba(220,220,220,0.5)';
+        ctx.beginPath();
+        ctx.arc(16, 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    case 'monastery':
+      // Upturned eave corners and a gilded finial.
+      if (eave && !(conn & W)) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.beginPath();
+        ctx.moveTo(0, T - 2);
+        ctx.quadraticCurveTo(0, T - 10, 6, T - 12);
+        ctx.lineTo(4, T - 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      if (eave && !(conn & E)) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.beginPath();
+        ctx.moveTo(T, T - 2);
+        ctx.quadraticCurveTo(T, T - 10, T - 6, T - 12);
+        ctx.lineTo(T - 4, T - 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      if (feature) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(14, 0, 4, 9);
+        ctx.fillStyle = css(style.accent);
+        ctx.beginPath();
+        ctx.arc(16, 3, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillRect(15, 1, 1, 1);
+      }
+      break;
+    case 'adobe':
+      // A flat roof behind a stepped parapet; a small dome on some.
+      if (ridge) {
+        ctx.fillStyle = css(lighten(c, 0.15));
+        for (let x = 0; x < T; x += 8) ctx.fillRect(x, 0, 5, 3);
+      }
+      if (feature) {
+        ctx.beginPath();
+        ctx.arc(16, 20, 9, Math.PI, 0);
+        ctx.closePath();
+        inked(ctx, css(lighten(style.wallColor, 0.15)), 1.6);
+        ctx.beginPath();
+        ctx.arc(16, 20, 9, Math.PI, 0);
+        ctx.closePath();
+        volume(ctx, 7, 11, 18, 9, 1.1);
+        ctx.fillStyle = css(style.trim);
+        ctx.fillRect(15, 8, 2, 4);
+      }
+      break;
+    case 'timber':
+      // Turf roof: grass hanging over the eave, a stone chimney.
+      if (eave) {
+        ctx.fillStyle = css(mix(c, 0x7aa04a, 0.5));
+        for (let x = 0; x < T; x += 3) ctx.fillRect(x, T - 4, 2, 3 + ((x * 7) % 3));
+      }
+      if (feature) {
+        ctx.beginPath();
+        ctx.rect(20, 2, 7, 12);
+        inked(ctx, css(style.stone), 1.6);
+        ctx.fillStyle = 'rgba(200,200,205,0.45)';
+        ctx.beginPath();
+        ctx.arc(23, 0, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    case 'carved':
+      // Leaf thatch with drooping tips and a carved horn finial.
+      if (eave) {
+        ctx.fillStyle = css(darken(c, 0.15));
+        for (let x = 2; x < T; x += 6) {
+          ctx.beginPath();
+          ctx.moveTo(x - 3, T - 4);
+          ctx.lineTo(x + 3, T - 4);
+          ctx.lineTo(x, T + 1);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      if (feature) {
+        ctx.strokeStyle = css(INK, 0.85);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(10, 10);
+        ctx.quadraticCurveTo(16, -2, 22, 10);
+        ctx.stroke();
+        ctx.strokeStyle = css(style.accent);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      break;
+    case 'lab':
+      // Panel roof with a gold edge; a dish or a mast on some.
+      if (eave) {
+        ctx.fillStyle = css(style.trim);
+        ctx.fillRect(0, T - 7, T, 1);
+      }
+      if (feature) {
+        ctx.beginPath();
+        ctx.ellipse(16, 12, 8, 4, -0.3, 0, Math.PI * 2);
+        inked(ctx, css(0xe8ecf4), 1.5);
+        ctx.fillStyle = css(style.accent);
+        ctx.fillRect(15, 10, 2, 2);
+      }
+      break;
+    case 'brick':
+      // Iron roof with a gutter and a chimney pot.
+      if (eave) {
+        ctx.fillStyle = css(0x3a3e44);
+        ctx.fillRect(0, T - 8, T, 2);
+      }
+      if (feature) {
+        ctx.beginPath();
+        ctx.rect(18, 0, 8, 13);
+        inked(ctx, css(0x8a4a3a), 1.6);
+        ctx.fillStyle = css(INK, 0.9);
+        ctx.fillRect(19, 0, 6, 2);
+        ctx.fillStyle = 'rgba(90,90,96,0.5)';
+        ctx.beginPath();
+        ctx.arc(22, -1, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    case 'primal':
+      // Hide stretched over crossed poles, laced along the eave.
+      if (eave) {
+        ctx.fillStyle = css(darken(c, 0.45));
+        for (let x = 2; x < T; x += 5) ctx.fillRect(x, T - 7, 1, 3);
+      }
+      if (feature) {
+        ctx.strokeStyle = css(INK, 0.85);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(8, 14);
+        ctx.lineTo(18, 0);
+        ctx.moveTo(24, 14);
+        ctx.lineTo(14, 0);
+        ctx.stroke();
+        ctx.strokeStyle = css(0xe8dcc0);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      break;
+    case 'campus':
+      // Slate with a small dormer window on some.
+      if (feature) {
+        ctx.beginPath();
+        ctx.moveTo(9, 22);
+        ctx.lineTo(9, 13);
+        ctx.lineTo(16, 7);
+        ctx.lineTo(23, 13);
+        ctx.lineTo(23, 22);
+        ctx.closePath();
+        inked(ctx, css(style.wallColor), 1.6);
+        ctx.fillStyle = css(0x3a5a7a);
+        ctx.fillRect(13, 14, 6, 6);
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.fillRect(14, 15, 1, 2);
+      }
+      break;
   }
 }
 

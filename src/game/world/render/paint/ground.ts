@@ -114,7 +114,7 @@ const grass: GroundFn = (ctx, c0, rng, v) => {
 const dirt: GroundFn = (ctx, c0, rng, v) => {
   const c = v === 'red' ? warm(c0, 0.1) : c0;
   fill(ctx, c);
-  mottle(ctx, c, rng, 6, 0.07, 9);
+  mottle(ctx, c, rng, 4, 0.045, 13);
   if (v === 'road') {
     ctx.fillStyle = css(darken(c, 0.1), 0.6);
     ctx.fillRect(0, 9, T, 2);
@@ -138,7 +138,7 @@ const dirt: GroundFn = (ctx, c0, rng, v) => {
 const mud: GroundFn = (ctx, c, rng, v) => {
   const base = v === 'peat' ? darken(c, 0.1) : c;
   fill(ctx, base);
-  mottle(ctx, base, rng, 7, 0.1, 8);
+  mottle(ctx, base, rng, 3, 0.045, 14);
   // Wet sheen: small light streaks, as on a tidal flat.
   for (let i = 0; i < 4; i++) {
     const x = rng.range(2, T - 10);
@@ -168,14 +168,15 @@ const mud: GroundFn = (ctx, c, rng, v) => {
 const sand: GroundFn = (ctx, c0, rng, v) => {
   const c = v === 'black' ? mix(c0, 0x2a2830, 0.15) : c0;
   fill(ctx, c);
-  mottle(ctx, c, rng, 5, 0.06, 9);
+  // Large soft patches at low contrast; detail stays sparse (a ripple, a pebble, a shell).
+  mottle(ctx, c, rng, 3, 0.035, 15);
   if (v === 'ripples' || v === 'red' || v === undefined || v === 'beach') {
     const rows = v === 'ripples' ? 4 : 2;
     const phase = rng.range(0, Math.PI * 2);
     for (let i = 0; i < rows; i++) {
       const y0 = (i + 0.5) * (T / rows);
       wrapped(ctx, () => {
-        ctx.strokeStyle = css(darken(c, 0.12), 0.7);
+        ctx.strokeStyle = css(darken(c, 0.1), 0.45);
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let x = 0; x <= T; x += 2) {
@@ -184,7 +185,7 @@ const sand: GroundFn = (ctx, c0, rng, v) => {
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        ctx.strokeStyle = css(lighten(c, 0.2), 0.7);
+        ctx.strokeStyle = css(lighten(c, 0.18), 0.45);
         ctx.beginPath();
         for (let x = 0; x <= T; x += 2) {
           const y = y0 - 1 + Math.sin((x / T) * Math.PI * 2 + phase + i) * 2;
@@ -206,7 +207,8 @@ const sand: GroundFn = (ctx, c0, rng, v) => {
       ctx.fill();
     }
   }
-  specks(ctx, rng, 16, [css(darken(c, 0.15)), css(lighten(c, 0.25))]);
+  specks(ctx, rng, 5, [css(darken(c, 0.12)), css(lighten(c, 0.2))]);
+  if (rng.next() < 0.35) pebbles(ctx, mix(c, 0x9a9488, 0.35), rng, 1, 1.5);
 };
 
 const snow: GroundFn = (ctx, c, rng, v) => {
@@ -540,7 +542,7 @@ const tiles: GroundFn = (ctx, c0, rng, v) => {
 };
 
 const planks: GroundFn = (ctx, c, rng, v) => {
-  const gap = darken(c, 0.5);
+  const gap = darken(c, 0.32);
   fill(ctx, gap);
   const n = 4;
   const h = T / n;
@@ -549,7 +551,7 @@ const planks: GroundFn = (ctx, c, rng, v) => {
     const y = i * h;
     ctx.fillStyle = css(tone);
     ctx.fillRect(0, y, T, h - 1);
-    ctx.fillStyle = css(lighten(tone, 0.16));
+    ctx.fillStyle = css(lighten(tone, 0.08));
     ctx.fillRect(0, y, T, 1);
     // Grain.
     ctx.fillStyle = css(darken(tone, 0.08), 0.6);

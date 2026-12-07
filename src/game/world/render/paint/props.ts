@@ -745,28 +745,109 @@ const flags: PropFn = (ctx) => {
   }
 };
 
+/** Ink along the open sides of a box only, so joined tiles read as one piece. */
+function openEdges(ctx: Ctx, conn: number, x0: number, y0: number, x1: number, y1: number): void {
+  ctx.fillStyle = css(INK, 0.9);
+  ctx.fillRect(x0, y0 - 1, x1 - x0, 2);
+  ctx.fillRect(x0, y1 - 1, x1 - x0, 2);
+  if (!(conn & W)) ctx.fillRect(x0 - 1, y0, 2, y1 - y0);
+  if (!(conn & E)) ctx.fillRect(x1 - 1, y0, 2, y1 - y0);
+}
+
+/** A market stall (or an indoor desk): counter, goods on top, a striped awning in the region accent. */
 const counter: PropFn = (ctx, a) => {
   const wood = mix(a.color, 0x8a6040, 0.2);
-  const { conn } = a;
+  const { conn, rng } = a;
   const x0 = conn & W ? 0 : 2;
   const x1 = conn & E ? 32 : 30;
+  const desk = a.variant === 'desk';
   groundShadow(ctx, 16, 29, 18, 3, 0.3);
-  // Front face.
-  ctx.beginPath();
-  ctx.rect(x0, 12, x1 - x0, 17);
-  inked(ctx, css(darken(wood, 0.12)), 2);
-  ctx.fillStyle = css(darken(wood, 0.3));
-  for (let x = x0 + 4; x < x1; x += 8) ctx.fillRect(x, 15, 1, 12);
-  // Top.
-  ctx.beginPath();
-  ctx.rect(x0, 5, x1 - x0, 8);
-  inked(ctx, css(lighten(wood, 0.15)), 2);
+  // Front face: boards, darker toward the ground.
+  ctx.fillStyle = css(darken(wood, 0.12));
+  ctx.fillRect(x0, 12, x1 - x0, 17);
+  ctx.fillStyle = css(darken(wood, 0.28));
+  for (let x = x0 + 5; x < x1; x += 9) ctx.fillRect(x, 14, 1, 13);
+  const grad = ctx.createLinearGradient(0, 12, 0, 29);
+  grad.addColorStop(0, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, css(INK, 0.3));
+  ctx.fillStyle = grad;
+  ctx.fillRect(x0, 12, x1 - x0, 17);
+  openEdges(ctx, conn, x0, 12, x1, 29);
+  // Counter top.
+  ctx.fillStyle = css(lighten(wood, 0.15));
+  ctx.fillRect(x0, 5, x1 - x0, 8);
   ctx.fillStyle = 'rgba(255,255,255,0.3)';
-  ctx.fillRect(x0 + 1, 6, x1 - x0 - 2, 1);
-  if (a.variant === 'desk') {
+  ctx.fillRect(x0, 6, x1 - x0, 1);
+  openEdges(ctx, conn, x0, 5, x1, 13);
+  if (desk) {
     ctx.fillStyle = css(0xf4f0e4);
     ctx.fillRect(10, 6, 7, 5);
+    return;
   }
+  // Goods: baskets of produce, fish, pots (deterministic per tile variant).
+  const goods = [0xe0503a, 0xf0c040, 0x7ab04a, 0x8ab0d0, 0xd08a4a];
+  for (let i = 0; i < 3; i++) {
+    const gx = 5 + i * 9 + rng.range(-1, 1);
+    const kind = rng.int(3);
+    ctx.fillStyle = css(INK, 0.85);
+    if (kind === 0) {
+      // A basket heaped with fruit.
+      ctx.fillRect(gx - 4, 5, 9, 5);
+      ctx.fillStyle = css(0xb08a50);
+      ctx.fillRect(gx - 3, 6, 7, 3);
+      const col = goods[rng.int(goods.length)] ?? 0xe0503a;
+      for (let k = 0; k < 3; k++) {
+        ctx.fillStyle = css(col);
+        ctx.beginPath();
+        ctx.arc(gx - 2 + k * 2.2, 5, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (kind === 1) {
+      // A clay pot.
+      ctx.beginPath();
+      ctx.ellipse(gx, 6, 3.4, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = css(0xb8643a);
+      ctx.beginPath();
+      ctx.ellipse(gx, 6, 2.5, 3.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillRect(Math.round(gx - 1), 4, 1, 2);
+    } else {
+      // A crate.
+      ctx.fillRect(gx - 4, 3, 8, 7);
+      ctx.fillStyle = css(0xa07a4a);
+      ctx.fillRect(gx - 3, 4, 6, 5);
+      ctx.fillStyle = css(0x6a4a2a);
+      ctx.fillRect(gx - 3, 6, 6, 1);
+    }
+  }
+  // Awning above, overhanging the tile behind: stripes in the accent and white, scalloped hem.
+  const top = -14;
+  const hem = -3;
+  for (let x = x0; x < x1; x += 4) {
+    ctx.fillStyle = css(Math.floor(x / 4) % 2 ? 0xf2ede2 : a.style.accent);
+    ctx.fillRect(x, top, Math.min(4, x1 - x), hem - top);
+  }
+  for (let x = x0; x < x1; x += 4) {
+    ctx.fillStyle = css(Math.floor(x / 4) % 2 ? 0xf2ede2 : a.style.accent);
+    ctx.beginPath();
+    ctx.arc(x + 2, hem, 2, 0, Math.PI);
+    ctx.fill();
+  }
+  const shade = ctx.createLinearGradient(0, top, 0, hem);
+  shade.addColorStop(0, 'rgba(255,255,255,0.25)');
+  shade.addColorStop(1, css(INK, 0.2));
+  ctx.fillStyle = shade;
+  ctx.fillRect(x0, top, x1 - x0, hem - top);
+  ctx.fillStyle = css(INK, 0.85);
+  ctx.fillRect(x0, top - 1, x1 - x0, 2);
+  if (!(conn & W)) ctx.fillRect(x0 - 1, top, 2, hem - top + 2);
+  if (!(conn & E)) ctx.fillRect(x1 - 1, top, 2, hem - top + 2);
+  // Poles at the ends of the stall.
+  ctx.fillStyle = css(0x5a3e28);
+  if (!(conn & W)) ctx.fillRect(x0, hem, 2, 9);
+  if (!(conn & E)) ctx.fillRect(x1 - 2, hem, 2, 9);
 };
 
 const pool: PropFn = (ctx, a) => {

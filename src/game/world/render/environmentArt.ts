@@ -417,6 +417,31 @@ export class EnvironmentArt {
     });
   }
 
+  /** Posts under a deck edge to the north, standing in the water, and the deck's shadow. */
+  private pilingSprite(g: number): HTMLCanvasElement {
+    return this.sprite(`pl:${g}`, T, T, (ctx) => {
+      const info = this.grounds[g] as GroundInfo;
+      const grad = ctx.createLinearGradient(0, 0, 0, 10);
+      grad.addColorStop(0, css(INK, 0.55));
+      grad.addColorStop(1, css(INK, 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, T, 10);
+      for (const x of [4, 18]) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(x - 1, 0, 6, 12);
+        ctx.fillStyle = css(0x5a3e28);
+        ctx.fillRect(x, 0, 4, 11);
+        ctx.fillStyle = css(0x7a5a3a);
+        ctx.fillRect(x, 0, 1, 11);
+        // Reflection and a ring of foam where the post meets the water.
+        ctx.fillStyle = css(darken(info.color, 0.3), 0.6);
+        ctx.fillRect(x, 12, 4, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillRect(x - 2, 11, 8, 1);
+      }
+    });
+  }
+
   private undersideSprite(g: number): HTMLCanvasElement {
     return this.sprite(`u:${g}`, T, T, (ctx) => {
       const info = this.grounds[g] as GroundInfo;
@@ -681,6 +706,15 @@ export class EnvironmentArt {
         } else if (land && me.painter !== 'void') {
           const hard = nr.kind === 'mass' || HARD_GROUND.has(o.painter);
           ctx.drawImage(this.shoreSprite(g, d, hard), px, py);
+          // Decks and stilt houses stand on posts: show them under the edge, with its shadow.
+          const onPosts = o.painter === 'planks' || (nr.kind === 'mass' && nr.spec.paint === 'building');
+          if (onPosts && me.painter === 'water') {
+            if (d === 0) ctx.drawImage(this.pilingSprite(g), px, py);
+            else if (d === 1 || d === 3) {
+              ctx.fillStyle = css(INK, 0.22);
+              ctx.fillRect(d === 3 ? px : px + T - 3, py, 3, T);
+            }
+          }
         }
       }
     for (const [dx, dy, d] of dirs) {
@@ -712,11 +746,13 @@ export class EnvironmentArt {
     if (other(0, 1)) {
       const below = this.grounds[this.groundAt(x, y + 1)] as GroundInfo;
       if (me.painter === 'planks' && LIQUID_GROUND.has(below.painter)) {
+        // The deck's fascia board: a lit top edge, a dark face, an ink line where it meets the water.
         ctx.fillStyle = dark;
-        ctx.fillRect(px, py + T - 4, T, 4);
-        ctx.fillStyle = css(0x4a3220);
-        ctx.fillRect(px + 3, py + T - 4, 3, 4);
-        ctx.fillRect(px + T - 6, py + T - 4, 3, 4);
+        ctx.fillRect(px, py + T - 5, T, 5);
+        ctx.fillStyle = css(lighten(me.color, 0.1));
+        ctx.fillRect(px, py + T - 5, T, 1);
+        ctx.fillStyle = css(INK, 0.8);
+        ctx.fillRect(px, py + T - 1, T, 1);
       } else {
         ctx.fillStyle = dark;
         ctx.fillRect(px, py + T - 2, T, 2);
