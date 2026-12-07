@@ -569,8 +569,8 @@ const twigwader = form({
       'tail2',
       0.5,
       { surface: 'glossy' },
-      ...siphon(-44, -56, -88, -116),
-      ...siphon(-40, -50, -98, -102),
+      ...siphon(-44, -56, -84, -128),
+      ...siphon(-40, -50, -96, -114),
     ),
     px('armF', 'armF', 1, chitin, ...arm([50, -82], [66, -64], [82, -116], 8, 18, { face: -20 })),
     pc(
@@ -629,7 +629,7 @@ const twigwader = form({
       'armN',
       5,
       { ...chitin, role: 'hook' },
-      ...arm([56, -86], [76, -60], [94, -112], 9, 20, { wrap: true, face: -20 }),
+      ...arm([56, -86], [78, -62], [92, -124], 9, 20, { wrap: true, face: -20 }),
     ),
   ],
   eyes: {
