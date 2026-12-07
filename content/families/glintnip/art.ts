@@ -159,7 +159,7 @@ const glintnip = crab({
   leg: 8,
   clawF: [[40, -50], [60, -42], [72, -56], 0.7, -52, 0.5],
   clawN: [[46, -40], [64, -28], [80, -38], 0.8, -46, 0.5],
-  crest: [[-46, -78], -152, -110, 3, 74, 24],
+  crest: [[-46, -78], -150, -108, 3, 80, 24],
   eye: 20,
   k: 1,
   hook: 'a small crest of three curved mirror-steel plates at the rear of the shell',
