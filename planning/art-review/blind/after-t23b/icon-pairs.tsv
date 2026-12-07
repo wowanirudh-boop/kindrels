@@ -1,0 +1,138 @@
+famA	famB	severity	why
+cowlspin	kavespin	high	near-identical dark purple-black humped spider blobs, same pose and palette; only a faint lilac stripe on kavespin
+cowlspin	zodiweb	high	same blackish-purple spider body and leg mass; zodiweb's round body and ring glyph unreadable at 48px
+kavespin	zodiweb	high	dark purple spider blobs, same proportions and palette
+spindot	kavespin	high	navy-black spider with tiny dots reads as the same dark spider blob
+spindot	cowlspin	high	same dark spider mass, the blue tint is too slight to separate them in a menu
+spindot	zodiweb	medium	both dark spiders with small markings; spindot is bluer
+sablespin	cowlspin	medium	same black spider mass; the red accents on sablespin give a second-look cue
+sablespin	kavespin	medium	same as above, red marks separate them
+tenebrit	voidhatch	high	maroon-brown long-legged spider blobs of the same size and colour; voidhatch's tan rear is minor
+tenebrit	lycespin	medium	both dark magenta-maroon spiders; lycespin's web wheel separates them
+voidhatch	lycespin	medium	maroon spider bodies
+itchspin	noxfuzz	high	bright purple fuzzy spiders with yellow or green fringe, same stance; only noxfuzz's black-orange form differs
+tenebrit	sereclaw	medium	maroon spindly arthropods
+gluedrip	sereclaw	high	crimson-maroon ants in the same pose and scale
+cablefry	shoalgill	high	teal fish with ochre fin spikes, the same horizontal pose
+bullfry	cablefry	medium	blue-teal fish with yellow marks; bullfry is bluer and has a big face
+bullfry	shoalgill	medium	teal fish shapes
+dockpinch	nacrab	high	navy-blue crabs with orange spots, same squat pose
+dockpinch	marblenip	high	navy-blue crab blobs
+nacrab	marblenip	high	blue crabs, same palette
+dockpinch	rimspark	medium	navy crab with small accents
+fossipinch	pebclaw	high	grey stone crab-like rock blobs, identical palette
+gillsprig	axomere	high	pink-salmon axolotls with gill frills
+gillsprig	ignitad	medium	pink axolotl with a frill crest; ignitad is hotter magenta
+axomere	ignitad	medium	pink axolotls
+geypup	blarecalf	high	dark-teal seals with a cream belly, same lying pose
+geypup	lazepup	medium	seal shapes; lazepup is grey
+kizzgrub	voltmite	high	lime-green caterpillars with yellow spikes
+kizzgrub	zoltpillar	high	yellow-green spiky caterpillar
+voltmite	zoltpillar	high	lime caterpillars with yellow spikes
+tarnewtle	twinkgeck	medium	dark purple-navy salamanders with bright spots; twinkgeck is bluer, with yellow spots
+cirrip	lomskitter	high	white-grey gulls with yellow beaks
+cirrip	eiderpuff	medium	pale blue and white birds
+cirrip	quiddle	medium	white water birds
+dingwhelk	rivglim	high	tan-gold spiral shell on a blue-slate snail body
+peatsnail	dingwhelk	medium	snail with a brown shell
+peatsnail	furlin	medium	snail with greenery
+peatsnail	onyxcoil	medium	snail silhouette, grey vs brown
+bloomote	ulubell	high	lilac-pink jellyfish with hanging tentacles
+bloomote	qualiveil	medium	purple jelly
+bloomote	hazepod	medium	pastel purple tentacled
+hazepod	wraithcoil	high	lilac cephalopods with pale tentacles
+hazepod	ulubell	medium	lilac tentacled
+charlug	boilcalf	high	dark-grey heavy quadrupeds with orange accents
+charlug	tuffcub	medium	spiky-backed quadruped, grey
+bristlepig	cobblecalf	medium	grey-pink stout quadrupeds
+bristlepig	thumpot	medium	pinkish stout quadrupeds
+dimnook	maltap	high	dark navy-purple apes with pale patches
+dimnook	maulpaw	medium	dark bulky ape or bear
+dukehop	rusefist	high	red rabbit-like boxers
+dukehop	logcub	medium	red-brown upright mammals
+logcub	vastmaul	high	red-brown bears
+logcub	curlguard	medium	red-brown bulky
+dunlurk	jagscale	medium	grey low lizards
+dunlurk	kolskink	medium	dark grey skinks
+dunlurk	wardnub	medium	grey lizard
+eonfern	dauntfang	high	green bipedal dinosaurs
+eonfern	sloethorn	medium	green dino-lizard
+eonfern	crestwyrm	medium	teal-green upright reptile
+exojab	pyrepray	high	red-orange mantids in fighting poses
+exojab	mulchip	medium	red-orange insectoid
+exojab	bilgewig	medium	reddish-brown lanky arthropods
+hailcub	outcrag	high	grey hunched apes with rocky backs
+hauntmite	wynmote	high	cream moths with dark eyes
+hauntmite	tapermoth	medium	cream moth
+hurlbur	prickstat	high	yellow-green spiky hedgehogs
+umbersnout	prickstat	medium	spiky brown hedgehog
+umbersnout	tuffcub	medium	spiky brown low quadrupeds
+impkin	rungkin	high	grey monkeys with curled tails
+impkin	micaflit	medium	grey primate
+jadebud	hopleaf	high	green grasshoppers
+jadebud	twigjab	high	green mantis or grasshopper
+twigjab	bowreed	medium	green mantid
+jaspling	leamling	high	teal winged little dragons
+jaspling	kvalfin	high	teal finned dragon-quadruped
+leamling	kvalfin	high	teal dragon pups
+jetwisp	rushpip	high	blue swallows in flight
+jetwisp	twillow	medium	blue bird forms
+jotquoll	noctkit	medium	dark purple spotted cats
+jotquoll	nocivet	medium	purple spotted quadruped
+kipscut	tongpinch	medium	teal raised-arm crab-ape
+kirkskate	kiteray	medium	ray shapes, lilac vs teal
+kryokit	jamkit	medium	blue-grey bear or beaver
+kryokit	denrime	medium	pale blue quadruped
+loamsnout	chasmole	high	dark purple moles
+loamsnout	lithgaze	medium	purple-grey low quadruped
+mantlegrip	sparkflue	high	black lizards with orange glow
+mossnip	moxling	high	green lizards; the frill on moxling only shows in later forms
+mossnip	mizzlet	medium	green frog-lizard
+mudlid	mortwig	high	brown wooden twig quadrupeds
+mudlid	drumspade	medium	brown log-wood creature
+nimbdip	zingfish	high	teal-blue kingfishers with orange
+nimbdip	mesmit	medium	green-teal small birds with long beaks
+oastchick	gritfluff	medium	orange-gold chubby birds
+grizzpark	yorelume	high	cream bodies with yellow mane
+grizzpark	lumoris	medium	cream-yellow
+gulpuff	bubomire	medium	yellow-green frog
+gulpuff	kettoad	medium	toad shapes
+oozeskip	wallowmud	high	olive-green frog-toads
+poxpuff	pendusk	high	near-black skunk and bear shapes with pale marks
+poxpuff	noctkit	medium	dark spotted
+quarrox	undertusk	high	brown shaggy bovids
+scaldwade	roastork	high	red long-legged wading birds
+scaldwade	glaredown	medium	pink long-legged bird
+humdrom	glaredown	medium	pink long-necked
+humdrom	smudgelid	medium	pink quadruped
+zastrino	dolmenhide	high	grey rhinos
+zastrino	scrapmutt	medium	grey quadruped
+sedgejab	seedgaze	medium	green bird-plant
+silkchime	nebulmoth	medium	purple moths
+silkchime	lullmoth	medium	purple moth
+tickeen	puffwick	medium	navy and white bird-orca
+lunspur	puffwick	medium	black-white bird
+tuskpup	delfkid	medium	grey-brown goat with horns
+delfkid	kalfrost	medium	brown horned quadruped
+dawnsprig	archfledge	medium	white wading bird with a crest
+dawnsprig	rimestilt	medium	pale heron
+meandrel	ohmbarb	medium	pink fish-serpent
+mimleaf	cindrime	medium	pale teal lizard
+mittenfold	gravebat	medium	pale bats
+muckpad	lichenback	medium	teal-green turtle with growth
+dipotter	leerpine	medium	blue rodent-mustelid
+slushtusk	geypup	medium	navy seal
+conduray	whirnymph	medium	yellow elongated flier with blue accents
+yewcurl	oakshoot	medium	green quadruped with leaves
+vanacurl	scrapmutt	medium	grey spiky canine
+veerpip	dreylift	medium	orange gliding
+asterfist	gnomarch	medium	purple with yellow
+clodskip	rakuilt	medium	orange salamander
+pugrill	rusefist	medium	red fighter
+shockfin	ignitad	medium	red-pink fins
+lampip	kandlit	medium	yellow-black striped
+# illegible at 48px: cowlspin, kavespin, zodiweb, spindot (spider shapes read as dark blobs)
+# illegible at 48px: tenebrit, voidhatch (maroon leg tangle)
+# illegible at 48px: brookskip (dark spiky mound), dartmite (green tangle), fossipinch, pebclaw (grey rock heaps)
+# illegible at 48px: jinxnip, palipede, tombcarp (pale grey crystal or bone clutter)
+# illegible at 48px: nivisnout, riftspin (dark teal crystal tangle), mournloom (dark blob)

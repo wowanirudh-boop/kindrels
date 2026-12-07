@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'forgling',
       root: 'forgling',
-      forms: ['forgling', 'forgestrut', 'forgemaul'],
+      forms: ['forgling', 'forgestrut', 'forgewyrm'],
       homeRegion: 'iron-capital',
       branching: false,
     },
@@ -482,7 +482,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound'],
         evolutions: [
           {
-            to: 'forgemaul',
+            to: 'forgewyrm',
             ep: 450,
             conditions: [],
           },
@@ -490,12 +490,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'forgemaul',
+        id: 'forgewyrm',
         index: 839,
         familyId: 'forgling',
         stage: 3,
         final: true,
-        name: 'Forgemaul',
+        name: 'Forgewyrm',
         types: ['metal', 'dragon'],
         base: {
           hp: 79,
@@ -731,7 +731,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'forgemaul',
+        formId: 'forgewyrm',
         habitats: ['slag-heap thickets', 'abandoned foundry yards'],
         climates: ['forest'],
         underground: false,
@@ -745,6 +745,6 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   forgling:
     'A cassowary of the iron capital whose casque is forged brass: it grows by beating the crest against anvils and slag heaps. The final stage turns half-wyrm, with a plated tail and a swept anvil-horn casque.',
   forgestrut: 'Stands tall: long cobalt neck, red wattles, shaggy plumage, a tall casque.',
-  forgemaul:
+  forgewyrm:
     'Levels its neck in a charge; a plated wyrm tail and an anvil-horn casque; brass shin plates. Smiths leave their cracked hammers by the slag heaps; by spring a Forgestrut has rung them flat against its casque.',
 };

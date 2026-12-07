@@ -56,7 +56,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Ledgehorn (shagling line, a woolly goat with curled horns and a slate ridge); kept apart by branching antlers, a long neck mane, a smooth coat and splayed hooves.',
+    'Roster: Ledgehorn (slateling line, a woolly goat with curled horns and a slate ridge); kept apart by branching antlers, a long neck mane, a smooth coat and splayed hooves.',
     'Archetypes avoided: a deer with seasonal flower antlers; a deer with a glowing antler orb; a moose (no palmate shovel crown, no bell).',
   ],
   nameNotes: 'Kalf (calf) + frost; Kal + rime + stag. Shared root "Kal".',

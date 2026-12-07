@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line are woolly pack-yaks with slate ledges; Lockantler is sleek, long-legged and its hook is the antlers.',
+    'Roster: Slateling line are woolly pack-yaks with slate ledges; Lockantler is sleek, long-legged and its hook is the antlers.',
     'Archetypes avoided: a reindeer with a glowing nose; a deer with crystal or tree antlers; a stag with a flaming mane.',
     'No riding gear or harness: the plates are its own scales.',
   ],

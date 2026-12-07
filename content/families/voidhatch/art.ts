@@ -234,8 +234,8 @@ const voidhatch = form({
   hook: 'a stout plum trapdoor spider whose plump abdomen ends in a round, flat sand-clay lid of soil and stone',
 });
 
-const voidwarden = form({
-  id: 'voidwarden',
+const voidlidder = form({
+  id: 'voidlidder',
   family,
   plan: 'arachnid',
   cls: 'l',
@@ -322,5 +322,5 @@ const voidwarden = form({
 
 export default {
   provenance: provenance('content/families/voidhatch/brief.ts', 'p15', 1),
-  arts: [voidhatch, voidwarden],
+  arts: [voidhatch, voidlidder],
 } satisfies FormArtModule;

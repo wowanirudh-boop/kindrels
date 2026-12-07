@@ -77,7 +77,7 @@ const MVP_PEERS = [
   'shadivet',
   'rimeheron',
   'sereblade',
-  'prickstat',
+  'prongstat',
   'thumpjaw',
   'nocivet',
   'fernokap',

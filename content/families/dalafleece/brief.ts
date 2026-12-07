@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (another woolly herd animal): Dalafleece has no ledges, no horns, a tall upright neck and fawn legs.',
+    'Roster: Slateling line (another woolly herd animal): Dalafleece has no ledges, no horns, a tall upright neck and fawn legs.',
     'Archetypes avoided: a pink-cheeked sheep with an electric puff; a fluffy cloud bird; a cotton-wool alpaca with a hairdo.',
     'No saddle, blanket, tassels or bells: everything on her is her own fleece.',
   ],

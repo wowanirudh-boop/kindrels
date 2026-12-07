@@ -1,4 +1,4 @@
-// Catalog slot: sh-3-04; forms: hailcub=sh-3-04-a, hailbrute=sh-3-04-b, hailcrater=sh-3-04-c
+// Catalog slot: sh-3-04; forms: hailcub=sh-3-04-a, hailbrawn=sh-3-04-b, hailcrater=sh-3-04-c
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -49,8 +49,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
-      formId: formId('hailbrute'),
-      name: 'Hailbrute',
+      formId: formId('hailbrawn'),
+      name: 'Hailbrawn',
       stage: 2,
       from: formId('hailcub'),
       cls: 'm',
@@ -64,7 +64,7 @@ export const brief: FamilyBrief = {
       formId: formId('hailcrater'),
       name: 'Hailcrater',
       stage: 3,
-      from: formId('hailbrute'),
+      from: formId('hailbrawn'),
       cls: 'l',
       scale: 1,
       types: ['rock', 'astra'],

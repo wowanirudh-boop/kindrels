@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'voidhatch',
       root: 'voidhatch',
-      forms: ['voidhatch', 'voidwarden'],
+      forms: ['voidhatch', 'voidlidder'],
       homeRegion: 'first-wilds',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
           {
-            to: 'voidwarden',
+            to: 'voidlidder',
             ep: 160,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'voidwarden',
+        id: 'voidlidder',
         index: 416,
         familyId: 'voidhatch',
         stage: 2,
         final: true,
-        name: 'Voidwarden',
+        name: 'Voidlidder',
         types: ['terra', 'dark'],
         base: {
           hp: 72,
@@ -503,7 +503,7 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
-        formId: 'voidwarden',
+        formId: 'voidlidder',
         habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
         climates: ['arid'],
         underground: true,
@@ -516,6 +516,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   voidhatch:
     'An ancient trapdoor spider of the red-rock desert burrows: a stout plum spider with a digging rake on its jaws whose abdomen ends in a hard, ribbed lid of packed soil and stone that plugs its burrow; grown, its whole abdomen is plated in stone.',
-  voidwarden:
+  voidlidder:
     'Grows big and heavy and rears its front up, front legs raised and larger fangs bared. Desert children tell a lucky stone from a Voidhatch by tapping it: the stone stays still, the Voidhatch backs down into the dark.',
 };

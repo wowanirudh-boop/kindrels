@@ -156,7 +156,7 @@ const SPECS: readonly RouteSpec[] = [
     story: 220,
     ai: 'comboSpecialist',
     format: 'doubles',
-    team: ['nettlepuff', 'undertusk'],
+    team: ['nettlepuff', 'ridgetusk'],
     intro: 'We pick from both sides of the tree. Faster that way.',
     defeat: 'Faster is not better. Got it.',
   },

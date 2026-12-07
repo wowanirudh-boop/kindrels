@@ -71,7 +71,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (stepped slate ridge on a woolly back); keep these plates as shards growing from the hide along the spine, never a staircase or a stack, and the body furred and masked, not woolly.',
+    'Roster: Slateling line (stepped slate ridge on a woolly back); keep these plates as shards growing from the hide along the spine, never a staircase or a stack, and the body furred and masked, not woolly.',
     'Archetypes avoided: a rock-armoured ground beast with a horn; a plain brown bear cub; a mole with drill claws.',
   ],
   nameNotes: 'Tuff (volcanic stone) + cub; dig + -er; grizzle (grizzled fur, grizzly). Shared sound: "Tuff".',

@@ -546,7 +546,7 @@ describe('batch checks', () => {
   const V1 = {
     brimbub: '#EDB82E',
     curlguard: '#6B86A6',
-    dropod: '#4FA04A',
+    dripseed: '#4FA04A',
     echolet: '#8C7A6A',
     kiteray: '#23767A',
     narwee: '#4F8FBF',
@@ -554,7 +554,7 @@ describe('batch checks', () => {
     puffwick: '#2D4C74',
     raggard: '#C7BCEA',
     sandsift: '#E6B96E',
-    shagling: '#D9A464',
+    slateling: '#D9A464',
     zapsand: '#CFA866',
   };
   const batch = (m: Record<string, string>) =>
@@ -581,7 +581,7 @@ describe('batch checks', () => {
       curlguard: '#A8473C',
       echolet: '#8A7484',
       sandsift: '#D27A45',
-      shagling: '#E8DBC0',
+      slateling: '#E8DBC0',
       zapsand: '#B8655E',
     };
     expect(lintPaletteSpread(batch(v2))).toEqual([]);
