@@ -58,7 +58,8 @@ function snout(x: number, y: number, s: number, tilt = 0): Prim[] {
  */
 function stylet(x: number, y: number, len: number, deg: number): Prim {
   const t = (deg * Math.PI) / 180;
-  const P = (u: number, v: number) => `${r1(x + u * Math.cos(t) - v * Math.sin(t))} ${r1(y + u * Math.sin(t) + v * Math.cos(t))}`;
+  const P = (u: number, v: number) =>
+    `${r1(x + u * Math.cos(t) - v * Math.sin(t))} ${r1(y + u * Math.sin(t) + v * Math.cos(t))}`;
   const L = len;
   return pa(
     'second',
