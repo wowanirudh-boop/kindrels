@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
     metal: 'straight-edged brass cog-teeth around the keel, a brass aperture lip',
     psychic: 'concentric whorl rings with a glowing circle at the centre; a symmetric halo ring on the final',
   },
-  hook: 'a coiled rose shell ringed with brass cog-teeth',
+  hook: 'a coiled rose shell whose brass keel nubs grow into a ring of cog-teeth',
   anchors: [
     'plum leathery hood over the head',
     'a beard of short curling tentacles',
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'base: a round shell with five cog-teeth on the keel, a big-eyed head and a short tentacle beard',
+        'base: a small plain-edged shell with only three brass nubs; the big-eyed head and the tentacle beard are larger than the shell',
       anatomy: ['shell', 'tentacles'],
     },
     {
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'the shell grows a full row of cog-teeth; the head is smaller against the shell and the tentacle beard lengthens and curls',
+        'the shell outgrows the head and gains a full row of brass cog-teeth, with wavy ammonite suture lines across the whorl; the hood spreads wider',
       anatomy: ['shell', 'tentacles'],
     },
     {

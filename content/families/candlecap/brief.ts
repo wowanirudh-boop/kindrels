@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('candlecap'),
   version: 1,
   concept:
-    'A nodding ghost-pipe mushroom of the flooded catacombs that drifts on wisps instead of roots, luring with a bead of marsh-gas flame at its cap tip.',
+    'A nodding ghost-pipe mushroom bud of the flooded catacombs that drifts on wisps instead of roots, luring with a bead of marsh-gas flame at its cap tip.',
   inspiration: [
     'ghost pipe, the pale waxy plant whose flower nods like a shepherd crook',
     'will-o-the-wisp marsh gas glowing over still water',
@@ -15,11 +15,11 @@ export const brief: FamilyBrief = {
   plan: 'fungus',
   motion: 'slow sway as it drifts; slams the cap down',
   typeLogic:
-    'Poison: acid-green spore bulbs hang from the gills and drip. Ghost: no feet, the stem frays into tapering wisps and the body is pale and waxy.',
+    'Poison: acid-green spore bulbs line the frilled gill rim. Ghost: no feet, the stem frays into tapering wisps and the body is pale and waxy.',
   palette: { base: '#EAE6F2', second: '#9F8FC6', accent: '#9EDB42', extra: '#4E3E66' },
   typeCueSlot: 'accent',
   shapeCues: {
-    poison: 'acid-green spore bulbs and drips under the gill rim, a marsh-gas bead',
+    poison: 'acid-green spore bulbs along the frilled gill rim, a marsh-gas flame',
     ghost: 'the stem tapers into three curling wisps; no feet',
   },
   hook: 'a nodding hooked cap whose lowest tip holds a floating bead of green marsh-gas flame',

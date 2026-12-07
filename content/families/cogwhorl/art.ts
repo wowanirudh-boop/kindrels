@@ -77,8 +77,8 @@ const sutures = (cx: number, cy: number, r: number, angles: number[]): Prim[] =>
     const P = (k: number, w: number) =>
       `${r1(cx + Math.cos(t) * r * k - Math.sin(t) * w)} ${r1(cy + Math.sin(t) * r * k + Math.cos(t) * w)}`;
     return lw(
-      `M${P(0.7, 0)}Q${P(0.76, 6)} ${P(0.8, 0)}Q${P(0.86, -6)} ${P(0.9, 0)}Q${P(0.94, 5)} ${P(0.98, 0)}`,
-      0.6,
+      `M${P(0.66, 0)}Q${P(0.72, 9)} ${P(0.78, 0)}Q${P(0.84, -9)} ${P(0.9, 0)}Q${P(0.95, 8)} ${P(0.99, 0)}`,
+      0.85,
     );
   });
 

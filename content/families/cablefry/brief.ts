@@ -28,10 +28,11 @@ export const brief: FamilyBrief = {
   palette: { base: '#3E7C84', second: '#DCEDE4', accent: '#FFD640', extra: '#26465A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'zigzag barbels ending in sharp sparks; zigzag yellow lightning bands across the body',
+    electric:
+      'barbel tips crackling into zigzags and sharp sparks; zigzag yellow lightning bands across the body',
     rock: 'angular stone plates in rows along the flank and head (Cablecrag)',
   },
-  hook: 'long zigzag barbels that end in yellow sparks',
+  hook: 'short, straight tapering barbels whose tips crackle into a yellow zigzag and spark',
   anchors: [
     'broad, flat catfish head with a wide mouth and small eyes set high',
     'yellow zigzag lightning bands on a slate-teal body',
@@ -46,7 +47,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['electric'],
-      change: 'base: a round-headed fry with one zigzag band and two short spark barbels',
+      change:
+        'base: a stubby, tadpole-like fry with an oversized round head, a short body, one zigzag band and two short straight spark barbels',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -58,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'a long body with three lightning bands; the barbels grow long with a second zigzag; adds a spined pectoral fin',
+        'a longer body with three lightning bands, a lateral line, a spined pectoral fin and an adipose fin; four barbels (two chin barbels added)',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -69,7 +71,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['electric'],
-      change: 'a heavy, wide-mouthed catfish whose long barbels branch into forked sparks',
+      change:
+        'a heavy catfish with a massive, blunt, flat head, a huge wide mouth line, small eyes set far forward, a long tapering tail with a long anal fin; the long barbel forks into twin sparks',
       anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
     },
     {

@@ -27,24 +27,53 @@ const sleek = { surface: 'glossy' } as const;
 /** A webbed foot: a fan of three toes from the ankle, with two toe seams. */
 const foot = (x: number, y: number, w: number): Prim[] => [
   sub(po('extra', x - 4, y - 9, x + w, y - 4, x + w - 3, y + 5, x - w * 0.35, y + 5), 0.5),
-  lw(`M${x + 2} ${y - 5}L${x + w * 0.62} ${y + 3}`, 0.7),
+  lw(`M${x + 2} ${y - 5}L${x + w * 0.62} ${y + 3}`, 0.6),
+  lw(`M${x + 2} ${y - 6}L${x + w * 0.88} ${y - 2}`, 0.6),
 ];
 
 /** A sharp tern bill from the face at (x, y) to the tip, with a gape seam. */
 const bill = (x: number, y: number, len: number, h: number, droop = 4): Prim[] => [
   po('extra', x, y - h / 2, x + len, y + droop, x, y + h / 2),
-  lw(`M${x + 2} ${y + 1}L${x + len - 6} ${y + droop}`, 0.7),
+  sub(po('extra', x, y + 1, x + len * 0.86, y + droop + 1, x, y + h / 2), 0.4),
+  lw(`M${x + 3} ${y - h * 0.22}L${x + 10} ${y - h * 0.18}`, 0.6),
 ];
 
 /** The forked tail: two streamers from the rump, `a` and `b` their tips. */
-const streamers = (root: [number, number], a: [number, number], b: [number, number], w: number) => [
-  lf('second', root[0], root[1], a[0], a[1], w, 4),
-  sub(lf('second', root[0] + 2, root[1] + 4, b[0], b[1], w * 0.9, -4), 0.45),
-  lw(
-    `M${root[0]} ${root[1]}L${Math.round(root[0] + (a[0] - root[0]) * 0.7)} ${Math.round(root[1] + (a[1] - root[1]) * 0.7)}`,
-    0.6,
-  ),
-];
+const seam = (r: [number, number], t: [number, number], f = 0.8) =>
+  lw(`M${r[0]} ${r[1]}L${Math.round(r[0] + (t[0] - r[0]) * f)} ${Math.round(r[1] + (t[1] - r[1]) * f)}`, 0.5);
+const streamers = (root: [number, number], a: [number, number], b: [number, number], w: number) => {
+  const r2: [number, number] = [root[0] + 2, root[1] + 4];
+  const ang = (Math.atan2(a[1] + b[1] - 2 * root[1], a[0] + b[0] - 2 * root[0]) * 180) / Math.PI;
+  return [
+    lf('second', root[0], root[1], a[0], a[1], w, 4),
+    sub(lf('second', r2[0], r2[1], b[0], b[1], w * 0.9, -4), 0.45),
+    seam(root, a),
+    seam(r2, b),
+    ...feathers('base', [root[0] + 10, root[1]], ang - 14, ang + 14, 3, w * 1.7, w * 0.9),
+  ];
+};
+
+/**
+ * A folded wing from the shoulder towards `tip`: a sky covert panel, a row of white-edged
+ * scapulars, and primaries fanning past it to a dark tip, with feather rays.
+ */
+function foldedWing(sh: [number, number], tip: [number, number], w: number): Prim[] {
+  const a = (Math.atan2(tip[1] - sh[1], tip[0] - sh[0]) * 180) / Math.PI;
+  const len = Math.hypot(tip[0] - sh[0], tip[1] - sh[1]);
+  const at = (f: number): [number, number] => [
+    Math.round(sh[0] + (tip[0] - sh[0]) * f),
+    Math.round(sh[1] + (tip[1] - sh[1]) * f),
+  ];
+  const m = at(0.45);
+  return [
+    ...feathers('second', m, a - 4, a + 6, 4, len * 0.56, w * 0.42, { shrink: 0.2 }),
+    lf('second', sh[0], sh[1], ...at(0.62), w, 6),
+    sub(lf('second', sh[0] - 2, sh[1] + 4, ...at(0.42), w * 0.66, 4), 0.45),
+    mk(lf('accent', ...at(0.78), tip[0], tip[1], w * 0.6, 0)),
+    lw(`M${at(0.5)[0]} ${at(0.5)[1] - 2}L${at(0.9)[0]} ${at(0.9)[1]}`, 0.5),
+    lw(`M${at(0.5)[0]} ${at(0.5)[1] + 6}L${at(0.82)[0]} ${at(0.82)[1] + 6}`, 0.5),
+  ];
+}
 
 const cirrip = form({
   id: 'cirrip',
@@ -89,8 +118,9 @@ const cirrip = form({
       'wingN',
       3,
       down,
-      lf('second', -4, -116, -62, -64, 38, -6),
-      ...feathers('second', [-34, -86], 120, 150, 3, 40, 18),
+      ...feathers('second', [-34, -86], 118, 152, 4, 42, 18),
+      lf('second', -4, -116, -56, -72, 38, -6),
+      sub(lf('second', -6, -112, -36, -84, 24, -4), 0.45),
       lw('M-10 -110Q-30 -96 -44 -76', 0.6),
     ),
     px('beak', 'jaw', 4, sleek, ...bill(70, -114, 30, 18)),
@@ -157,17 +187,7 @@ const cirrotern = form({
       mk(pa('accent', 'M30 -136C30 -176 84 -182 104 -150C90 -152 70 -152 56 -150C44 -146 36 -140 30 -136Z')),
       ...bill(98, -132, 40, 18, 6),
     ),
-    px(
-      'wing',
-      'wingN',
-      4,
-      sleek,
-      lf('second', 32, -102, -114, -92, 44, 8),
-      sub(lf('second', -30, -86, -114, -92, 24, 4), 0.45),
-      mk(lf('accent', -70, -90, -114, -92, 20, 3)),
-      lw('M20 -100Q-30 -94 -86 -88', 0.6),
-      lw('M10 -88Q-20 -84 -40 -82', 0.6),
-    ),
+    px('wing', 'wingN', 4, sleek, ...foldedWing([32, -102], [-116, -90], 44)),
   ],
   eyes: {
     style: 'keen',
@@ -201,8 +221,13 @@ const cirrogale = form({
       'wingF',
       1,
       sleek,
-      pa('base', 'M48 -128C62 -172 86 -212 116 -240C108 -204 96 -170 80 -150L16 -128Z'),
-      mk(lf('accent', 92, -200, 120, -244, 30, 0)),
+      pa(
+        'base',
+        'M46 -126C54 -160 64 -186 76 -198C88 -214 102 -230 118 -244C106 -224 98 -206 92 -190C82 -170 64 -150 16 -128Z',
+      ),
+      sub(lf('base', 76, -196, 112, -238, 14, -2), 0.4),
+      sub(lf('second', 46, -132, 74, -194, 22, -4), 0.45),
+      mk(lf('accent', 98, -222, 120, -248, 22, 0)),
     ),
     px(
       'tail',
@@ -237,15 +262,19 @@ const cirrogale = form({
       sleek,
       pa(
         'base',
-        'M34 -122C26 -190 -40 -232 -126 -242C-96 -216 -82 -172 -56 -152C-46 -142 -42 -130 -40 -116Z',
+        'M34 -122C30 -160 12 -188 -14 -202C-50 -222 -90 -236 -128 -244C-104 -228 -86 -206 -74 -186C-62 -166 -50 -146 -42 -116Z',
       ),
-      mk(lf('accent', -66, -212, -132, -244, 40, -4)),
-      sub(lf('base', -44, -138, -78, -136, 16, 2), 0.45),
-      sub(lf('base', -58, -160, -94, -162, 16, 2), 0.45),
-      sub(lf('base', -74, -184, -108, -192, 15, 2), 0.45),
-      lw('M18 -140Q-4 -186 -60 -218', 0.7),
-      lw('M2 -126Q-10 -160 -40 -184', 0.6),
-      lw('M-16 -122Q-26 -146 -44 -164', 0.6),
+      sub(lf('base', -18, -200, -118, -238, 18, 4), 0.4),
+      sub(lf('base', -20, -196, -104, -222, 18, 4), 0.4),
+      sub(lf('base', -20, -192, -90, -204, 18, 4), 0.4),
+      sub(lf('base', -18, -186, -76, -186, 18, 4), 0.4),
+      sub(lf('base', -4, -170, -66, -166, 18, 2), 0.4),
+      sub(lf('base', 6, -150, -56, -144, 18, 2), 0.4),
+      sub(lf('base', 14, -132, -48, -124, 18, 2), 0.4),
+      sub(lf('second', 30, -128, -16, -196, 32, 8), 0.45),
+      mk(lf('accent', -84, -224, -132, -246, 34, 0)),
+      lw('M-22 -200L-112 -236', 0.5),
+      lw('M16 -138Q4 -172 -12 -190', 0.5),
     ),
   ],
   eyes: {

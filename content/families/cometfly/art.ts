@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'cometfly';
 /** Indigo shell, glowing pale-gold lantern, pale star dots, amber constellation and pronotum rim. */
@@ -8,8 +23,7 @@ const shell = { surface: 'chitin' } as const;
 
 type XY = [number, number];
 
-const legs = (sets: XY[][], r: number): Prim[] =>
-  sets.flatMap((pts) => jointLeg('base', pts, r));
+const legs = (sets: XY[][], r: number): Prim[] => sets.flatMap((pts) => jointLeg('base', pts, r));
 
 /** A short clubbed antenna from the head to a rounded club. */
 const antenna = (x0: number, y0: number, x1: number, y1: number): Prim[] => [

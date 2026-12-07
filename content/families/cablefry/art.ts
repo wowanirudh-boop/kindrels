@@ -1,5 +1,5 @@
 import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
-import { ca, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'cablefry';
 /** Slate teal, pale belly, electric yellow, deep slate fins. */
