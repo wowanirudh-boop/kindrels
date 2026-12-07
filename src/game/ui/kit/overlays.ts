@@ -1,0 +1,306 @@
+/**
+ * Overlays (ui-ux draft §3.9): Dialog, ConfirmDialog, InfoSheet, Tooltip, Toast, and the
+ * dialogue TextBox. A dialog is a focus layer: it takes the input until it closes, and the
+ * content behind it is inert.
+ */
+import type { DialogueLine } from '../../../contracts/ui';
+import { t } from '../strings';
+import { button, holdButton, iconButton } from './controls';
+import { h, uid } from './dom';
+import { domLayer, focusable, focusId } from './focusDom';
+import { ICONS } from './icons';
+import { type Kit, toastRegion } from './kit';
+import { motionMs } from './tokens';
+
+export interface DialogAction {
+  label: string;
+  variant?: 'primary' | 'secondary' | 'danger';
+  onPress: () => void;
+  disabledReason?: string | null;
+}
+
+export interface DialogOptions {
+  title: string;
+  body: Node | string;
+  /** Buttons along the bottom; built with `button`. */
+  actions?: DialogAction[];
+  /** Extra controls (for example a HoldButton) after the actions. */
+  extra?: HTMLElement[];
+  /** Cancel (Esc, B, the scrim, the close button). Omit to make the dialog uncancellable. */
+  onCancel?: () => void;
+  kind?: 'dialog' | 'sheet';
+  /** The control to focus first. */
+  initial?: HTMLElement;
+}
+
+export interface DialogHandle {
+  el: HTMLElement;
+  close(): void;
+}
+
+/** Makes everything in the kit root except `keep` and the toasts inert; returns the undo. */
+function inertOthers(kit: Kit, keep: HTMLElement): () => void {
+  const changed: Element[] = [];
+  const candidates = [...kit.root.children, ...kit.overlay.children];
+  for (const el of candidates) {
+    if (el === kit.overlay || el === keep || el.classList.contains('kr-toasts')) continue;
+    if (!el.hasAttribute('inert')) {
+      el.setAttribute('inert', '');
+      changed.push(el);
+    }
+  }
+  return () => {
+    for (const el of changed) el.removeAttribute('inert');
+  };
+}
+
+export function openDialog(kit: Kit, o: DialogOptions): DialogHandle {
+  const titleId = uid('kr-title');
+  const kind = o.kind ?? 'dialog';
+  const actions = (o.actions ?? []).map((a) =>
+    button({
+      label: a.label,
+      variant: a.variant ?? 'secondary',
+      onPress: a.onPress,
+      disabledReason: a.disabledReason,
+    }),
+  );
+  const closeBtn = o.onCancel
+    ? iconButton({ icon: ICONS.close, label: t('kit.close'), onPress: o.onCancel })
+    : null;
+  const panel = h(
+    'div',
+    { class: `kr-${kind}`, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId },
+    h(
+      'div',
+      { class: 'kr-dialog__head' },
+      h('h2', { class: 'kr-dialog__title', id: titleId }, o.title),
+      closeBtn,
+    ),
+    h('div', { class: 'kr-dialog__body' }, o.body),
+    actions.length || o.extra?.length
+      ? h('div', { class: 'kr-dialog__actions' }, ...actions, ...(o.extra ?? []))
+      : null,
+  );
+  const wrap = h(
+    'div',
+    { class: `kr-scrim kr-scrim--${kind}` },
+    h('div', { class: 'kr-scrim__shade', onclick: () => o.onCancel?.() }),
+    panel,
+  );
+  kit.overlay.append(wrap);
+  const undoInert = inertOthers(kit, wrap);
+  const layer = domLayer(kit.focus, panel, {
+    name: kind,
+    onCancel: o.onCancel,
+    initialEl: o.initial ?? actions[0] ?? undefined,
+  });
+  let open = true;
+  return {
+    el: panel,
+    close: () => {
+      if (!open) return;
+      open = false;
+      layer.pop();
+      undoInert();
+      wrap.remove();
+    },
+  };
+}
+
+export interface ConfirmOptions {
+  title: string;
+  body: string;
+  /** Require a hold (with its tap alternative) for destructive choices. */
+  hold?: boolean;
+  confirmLabel?: string;
+  cancelLabel?: string;
+}
+
+export function confirmDialog(kit: Kit, o: ConfirmOptions): Promise<boolean> {
+  return new Promise((resolve) => {
+    let d: DialogHandle | null = null;
+    const done = (v: boolean) => {
+      d?.close();
+      resolve(v);
+    };
+    const confirmLabel = o.confirmLabel ?? t('kit.confirm');
+    const cancelLabel = o.cancelLabel ?? t('kit.cancel');
+    const holder = o.hold ? holdButton(kit, { label: confirmLabel, onConfirm: () => done(true) }) : null;
+    const actions: DialogAction[] = [{ label: cancelLabel, onPress: () => done(false) }];
+    if (!o.hold) actions.push({ label: confirmLabel, variant: 'primary', onPress: () => done(true) });
+    d = openDialog(kit, {
+      title: o.title,
+      body: h('p', {}, o.body),
+      actions,
+      extra: holder ? [holder] : [],
+      onCancel: () => done(false),
+    });
+  });
+}
+
+/** A details sheet: from the bottom in portrait, from the side otherwise. */
+export function infoSheet(kit: Kit, o: { title: string; body: Node | string }): Promise<void> {
+  return new Promise((resolve) => {
+    const d = openDialog(kit, {
+      title: o.title,
+      body: o.body,
+      kind: 'sheet',
+      onCancel: () => {
+        d.close();
+        resolve();
+      },
+    });
+  });
+}
+
+/** Shows `text` beside `anchor` while it has focus or a hovering pointer. */
+export function tooltip(kit: Kit, anchor: HTMLElement, text: string): HTMLElement {
+  const id = uid('kr-tip');
+  const tip = h('div', { class: 'kr-tooltip', role: 'tooltip', id, hidden: true }, text);
+  anchor.setAttribute('aria-describedby', id);
+  kit.overlay.append(tip);
+  const show = () => {
+    if (!anchor.isConnected) {
+      tip.remove();
+      return;
+    }
+    tip.hidden = false;
+    const r = anchor.getBoundingClientRect();
+    const root = kit.overlay.getBoundingClientRect();
+    tip.style.left = `${r.left - root.left + r.width / 2}px`;
+    tip.style.top = `${r.top - root.top}px`;
+  };
+  const hide = () => {
+    tip.hidden = true;
+  };
+  anchor.addEventListener('focus', show);
+  anchor.addEventListener('blur', hide);
+  anchor.addEventListener('pointerenter', show);
+  anchor.addEventListener('pointerleave', hide);
+  return tip;
+}
+
+/** How long a toast stays (ms). Toasts are information only, never a timed input. */
+export const TOAST_MS = 2500;
+
+export function toast(kit: Kit, text: string, kind: 'info' | 'success' | 'warn' = 'info'): HTMLElement {
+  const el = h('div', { class: `kr-toast kr-toast--${kind}` }, text);
+  toastRegion(kit).append(el);
+  const win = kit.root.ownerDocument.defaultView as Window;
+  win.setTimeout(() => {
+    el.classList.add('kr-toast--out');
+    win.setTimeout(() => el.remove(), motionMs(200, kit.look().motion));
+  }, TOAST_MS);
+  return el;
+}
+
+/** Characters per second for text speeds 0–2; speed 3 is instant. */
+export const TEXT_CPS = [30, 60, 120] as const;
+
+export interface TextBoxOptions {
+  lines: DialogueLine[];
+  /** Settings.textSpeed. */
+  speed?: 0 | 1 | 2 | 3;
+}
+
+/**
+ * The dialogue box. Confirm (or a tap) finishes the line being typed, then advances; a line
+ * with choices waits for one. Never auto-advances. Resolves with the chosen index, or null.
+ */
+export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
+  const speed = o.speed ?? 1;
+  const speaker = h('div', { class: 'kr-textbox__speaker' });
+  const text = h('p', { class: 'kr-textbox__text' });
+  const live = h('div', { class: 'kr-sr', 'aria-live': 'polite' });
+  const choices = h('div', { class: 'kr-textbox__choices' });
+  const more = h('span', { class: 'kr-textbox__more', 'aria-hidden': 'true' }, '▼');
+  const box = h('div', { class: 'kr-textbox' }, speaker, text, more, choices, live);
+  const advance = focusable(
+    h('button', { type: 'button', class: 'kr-textbox__advance', 'aria-label': t('kit.next') }),
+    {
+      activate: () => next(),
+    },
+  );
+  advance.addEventListener('click', () => next());
+  box.prepend(advance);
+  kit.overlay.append(box);
+  const win = kit.root.ownerDocument.defaultView as Window;
+  let resolveFn: (v: number | null) => void = () => undefined;
+  const layer = domLayer(kit.focus, box, { name: 'dialogue', onCancel: () => next() });
+  let i = -1;
+  let shown = 0;
+  let full = '';
+  let timer = 0;
+  const typing = () => shown < full.length;
+  const finishLine = () => {
+    win.clearInterval(timer);
+    shown = full.length;
+    text.textContent = full;
+    more.hidden = !!o.lines[i]?.choices?.length;
+    showChoices();
+  };
+  const showChoices = () => {
+    const line = o.lines[i];
+    if (!line?.choices?.length) return;
+    choices.replaceChildren(
+      ...line.choices.map((c, ci) =>
+        button({
+          label: c,
+          onPress: () => {
+            close();
+            resolveFn(ci);
+          },
+        }),
+      ),
+    );
+    const first = choices.firstElementChild && focusId(choices.firstElementChild);
+    if (first) layer.focus(first, kit.input.lastDevice() !== 'touch');
+  };
+  const close = () => {
+    win.clearInterval(timer);
+    layer.pop();
+    box.remove();
+  };
+  const next = () => {
+    if (typing()) {
+      finishLine();
+      return;
+    }
+    if (o.lines[i]?.choices?.length) return;
+    i++;
+    const line = o.lines[i];
+    if (!line) {
+      close();
+      resolveFn(null);
+      return;
+    }
+    speaker.textContent = line.speaker ?? '';
+    speaker.hidden = !line.speaker;
+    choices.replaceChildren();
+    more.hidden = true;
+    full = line.text;
+    live.textContent = line.speaker
+      ? t('kit.spokenLine', { speaker: line.speaker, text: line.text })
+      : line.text;
+    shown = 0;
+    text.textContent = '';
+    if (speed === 3) {
+      finishLine();
+      return;
+    }
+    const cps = TEXT_CPS[speed];
+    timer = win.setInterval(
+      () => {
+        shown = Math.min(full.length, shown + 1);
+        text.textContent = full.slice(0, shown);
+        if (!typing()) finishLine();
+      },
+      Math.round(1000 / cps),
+    );
+  };
+  return new Promise((resolve) => {
+    resolveFn = resolve;
+    next();
+  });
+}

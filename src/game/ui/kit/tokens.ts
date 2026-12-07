@@ -1,0 +1,89 @@
+/**
+ * Design tokens (ui-ux draft §3.9): space, radius, colour, type, motion and z layers.
+ * Sizes are in design pixels (dp); CSS turns them into CSS px through `--kr-dp` (= k).
+ * The theme is the warm "paper and ink" look.
+ */
+import type { Settings } from '../../../contracts/ui';
+
+/** The 4 dp spacing scale. */
+export const SPACE = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 } as const;
+export const RADIUS = { s: 4, m: 8, l: 14, pill: 999 } as const;
+
+export const COLOR = {
+  ink: '#2B2620',
+  inkSoft: '#5E554A',
+  paper: '#F4EFE6',
+  paperDeep: '#E4DACA',
+  card: '#FFFBF4',
+  line: '#8A7E6E',
+  accent: '#A4441F',
+  accentInk: '#FFFBF4',
+  danger: '#A3261C',
+  focus: '#F0B429',
+  focusEdge: '#1B1712',
+  scrim: '#1B1712',
+  hpGood: '#3C8F45',
+  hpMid: '#D4961C',
+  hpLow: '#C23B2A',
+  stamina: '#2D86AE',
+  xp: '#6450C4',
+  ep: '#B9711A',
+  expertise: '#2A776A',
+  /** Text on dark chips and the dark text candidate on light ones. */
+  light: '#FFFBF4',
+  dark: '#1B1712',
+} as const;
+export type ColorToken = keyof typeof COLOR;
+
+/** The text scale at 100 %, in dp (ui-ux §3.7). */
+export const TYPE_SCALE = { xs: 12, s: 14, m: 16, l: 20, xl: 26, xxl: 34 } as const;
+/** No text is smaller than this, in CSS px, at the default text size. */
+export const MIN_TEXT_CSS = 13;
+/** The smallest touch target, in CSS px. */
+export const TOUCH_MIN_CSS = 44;
+
+export const MOTION_MS = { fast: 120, base: 200, slow: 320 } as const;
+/** Reduced motion keeps only fades of at most this long; minimal has no tweens. */
+export const REDUCED_MAX_MS = 150;
+
+export const Z = {
+  base: 0,
+  hud: 10,
+  touch: 20,
+  screen: 30,
+  sheet: 40,
+  dialog: 50,
+  toast: 60,
+  tooltip: 70,
+} as const;
+
+export type KitLook = Pick<Settings, 'textScale' | 'highContrast' | 'motion'>;
+export const DEFAULT_LOOK: KitLook = { textScale: 1, highContrast: false, motion: 'full' };
+
+export function motionMs(base: number, motion: Settings['motion']): number {
+  if (motion === 'minimal') return 0;
+  return motion === 'reduced' ? Math.min(base, REDUCED_MAX_MS) : base;
+}
+
+const kebab = (s: string): string => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+/** CSS custom properties for a root element, from the viewport scale and the player's look. */
+export function tokenVars(k: number, look: KitLook = DEFAULT_LOOK): Record<string, string> {
+  const vars: Record<string, string> = {
+    '--kr-dp': `${k}px`,
+    '--kr-text': String(look.textScale),
+    '--kr-border': look.highContrast ? '3' : '1.5',
+    '--kr-alpha': look.highContrast ? '1' : '0.72',
+  };
+  for (const [name, hex] of Object.entries(COLOR)) vars[`--kr-${kebab(name)}`] = hex;
+  for (const [name, ms] of Object.entries(MOTION_MS))
+    vars[`--kr-dur-${name}`] = `${motionMs(ms, look.motion)}ms`;
+  for (const [name, z] of Object.entries(Z)) vars[`--kr-z-${name}`] = String(z);
+  return vars;
+}
+
+export function applyTokens(el: HTMLElement, k: number, look: KitLook = DEFAULT_LOOK): void {
+  for (const [name, v] of Object.entries(tokenVars(k, look))) el.style.setProperty(name, v);
+  el.dataset.krMotion = look.motion;
+  el.dataset.krContrast = look.highContrast ? 'high' : 'normal';
+}
