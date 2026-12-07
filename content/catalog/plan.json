@@ -141,7 +141,7 @@
           "types": ["normal", "bug"]
         }
       ],
-      "family": "bindlebug"
+      "family": "bilgewig"
     },
     {
       "slot": "tw-x3-03",
@@ -1059,7 +1059,7 @@
           "types": ["rock", "terra"]
         }
       ],
-      "family": "digbun"
+      "family": "dunlurk"
     },
     {
       "slot": "te-x2-07",
@@ -1151,7 +1151,7 @@
           "types": ["terra", "grass"]
         }
       ],
-      "family": "dormorel"
+      "family": "drumspade"
     },
     {
       "slot": "te-x2-11",

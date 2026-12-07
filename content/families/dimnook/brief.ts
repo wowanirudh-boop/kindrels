@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dimnook'),
-  version: 1,
+  version: 2,
   concept:
     'A shaggy cellar ape of the monastery vaults: small, sly and pale-faced, it grows into a hulking hunched night guardian cloaked in its own long fur.',
   inspiration: [
@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dark', 'normal'],
-      change: 'base: a small crouching shaggy ape with long arms, big feet and a swept-back shaggy hood',
+      change:
+        'base: a small shaggy ape standing upright on its big flat feet, long arms hanging to its knees, a swept-back shaggy hood',
       anatomy: ['legs', 'hands', 'jaws'],
     },
     {
@@ -49,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'normal'],
       change:
-        'hulking and hunched, knuckle-walking on big fists; the shaggy hood grows into a long mantle that sweeps to the ground',
+        'hulking and horizontal, knuckle-walking on huge fists with its shoulders high and its head low between them; the shaggy hood grows into a long mantle of locks that sweeps back over the shoulders',
       anatomy: ['legs', 'hands', 'jaws'],
     },
   ],
