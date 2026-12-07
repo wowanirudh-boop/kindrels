@@ -12,7 +12,7 @@
  *
  * The bible lists the ice hall at Upriver Mill and the doubles hall at Delta Crown; the world
  * (M4a) puts the doubles hall at Upriver Mill and the ice hall at Headwater Pass. The buildings
- * win; the characters moved with their themes (logged in planning/DECISIONS.md).
+ * win; the characters moved with their themes (logged in planning/decisions/T24-tidewater.md).
  *
  * Levels and stages come from the engine (band position and story position, design document
  * §10): the first hall's master fields first-stage Kindrels at any k; their threat at k = 7 is
