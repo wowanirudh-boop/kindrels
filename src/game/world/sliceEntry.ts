@@ -12,6 +12,9 @@ import type Phaser from 'phaser';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
+import { TERRACE_HABITATS } from '../../../content/regions/terrace/habitats/terrace';
+import { TERRACE_REGION } from '../../../content/regions/terrace/region';
+import { TERRACE_TRIGGERS } from '../../../content/regions/terrace/world/scripts';
 import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
@@ -81,7 +84,7 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
     inventory.add(HUSH_CHARM, 1);
     (inventory.active() as Set<ItemId>).add(HUSH_CHARM);
   }
-  const travelItems = TIDEWATER_REGION.travelItems;
+  const travelItems = [...TIDEWATER_REGION.travelItems, ...TERRACE_REGION.travelItems];
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
 
   if (typeof window !== 'undefined')
@@ -108,8 +111,8 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
         rng: createRng(seed),
         seed,
         clock: { minuteOfDay: () => hour * 60, day: () => day, alwaysDay: () => false },
-        habitats: TIDEWATER_HABITATS,
-        triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS],
+        habitats: [...TIDEWATER_HABITATS, ...TERRACE_HABITATS],
+        triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS, ...TERRACE_TRIGGERS],
         travelItems,
         hushCharmId: HUSH_CHARM,
         digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
