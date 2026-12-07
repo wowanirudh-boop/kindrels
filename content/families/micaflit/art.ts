@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -24,8 +24,14 @@ const r = Math.round;
 type XY = [number, number];
 
 /** Granite flecks clipped to a piece. */
-const granite = (seed: number) =>
-  ({ kind: 'spots', fill: 'extra', n: 5, size: 0.06, seed, area: [0.1, 0.1, 0.8, 0.6] }) as const;
+const granite = (seed: number): MarkingSpec => ({
+  kind: 'spots',
+  fill: 'extra',
+  n: 5,
+  size: 0.06,
+  seed,
+  area: [0.1, 0.1, 0.8, 0.6],
+});
 
 /**
  * A membrane through `pts` (closed); the edges from index `from` to `to` sag towards (cx, cy) by
