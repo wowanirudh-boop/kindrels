@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, earLeaf, el, form, lf, limb, ln, mk, motion, muzzle, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, earLeaf, el, form, lf, limb, ln, lw, mk, motion, muzzle, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'humdrom';
 type XY = [number, number];
@@ -14,17 +14,17 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, shin: number) => [
 ];
 
 /** The orb hump: a cream sphere with a violet ring band and a cream core (concentric circles). */
-const orb = (x: number, y: number, rr: number, rings = 2) => {
+const orb = (x: number, y: number, rr: number, rings = 2, core = true) => {
   const out = [ci('base', x, y, rr), mk(ci('second', x + rr * 0.06, y - rr * 0.04, rr * 0.84))];
   for (let i = 0; i < rings; i++) {
     const o = rr * (0.64 - i * 0.3);
-    out.push(mk(ci('accent', x + rr * 0.06, y - rr * 0.04, o)), ...(o > 14 ? [mk(ci('second', x + rr * 0.06, y - rr * 0.04, o - 6))] : []));
+    out.push(mk(ci('accent', x + rr * 0.06, y - rr * 0.04, o)), ...(o > 14 && core ? [mk(ci('second', x + rr * 0.06, y - rr * 0.04, o - 6))] : []));
   }
   return out;
 };
 
 /** A camel-giraffid head: two ossicone knobs, skull and a cream muzzle with nostril and smile. */
-const ear = (x: number, y: number, s: number) => earLeaf('base', 'second', [x - 18 * s, y - 8 * s], [x - 48 * s, y - 16 * s], 18 * s, 2);
+const ear = (x: number, y: number, s: number) => earLeaf('base', 'second', [x - 18 * s, y - 8 * s], [x - 48 * s, y - 16 * s], 22 * s, 2);
 
 function head(x: number, y: number, s: number, knobs = true) {
   const out = [
@@ -78,7 +78,121 @@ const humdrom = form({
   dx: 2,
 });
 
+/** A round crest lobe: a violet disc with a cream core (a small ring). */
+const lobe = (x: number, y: number, rr: number) => [ci('accent', x, y, rr), sub(ci('second', x, y, rr * 0.5), 0.4)];
+
+const humseer = form({
+  id: 'humseer',
+  family,
+  plan: 'longneck',
+  cls: 'l',
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...leg([18, -118], [22, -64], [18, -16], 13, 8.5), ...leg([-62, -120], [-74, -64], [-64, -16], 16, 8.5)),
+    pc('tail', 'tail1', 2, ca('base', -68, -140, -86, -112, 7.5, 7), sub(tuft('extra', [-86, -116], [-92, -88], 3, 16), 0.45)),
+    px('hump', 'crest', 3, { role: 'hook', surface: 'glossy' }, ...orb(-46, -150, 28, 1, false), ...orb(0, -156, 30, 1)),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -18, -126, 60, 32, -3)),
+    pc('legs', 'legFN', 5, ...leg([30, -116], [38, -64], [32, -16], 14, 9), ...leg([-44, -118], [-58, -64], [-46, -16], 17, 9)),
+    pc('neck', 'head', 6, ca('base', 26, -128, 60, -222, 22, 15), lw('M40 -150Q48 -180 56 -204', 0.6)),
+    pc('ear', 'earN', 7, ...ear(74, -236, 1.05)),
+    px('crestH', 'head', 8, { role: 'feature' }, ...lobe(56, -270, 13), ...lobe(70, -282, 15), ...lobe(86, -272, 13)),
+    px('head', 'head', 9, {}, ...head(74, -236, 1.05, false)),
+  ],
+  eyes: {
+    style: 'sleepy',
+    at: [
+      [74, -242],
+      [88, -240],
+    ],
+    size: 23,
+    iris: 'accent',
+  },
+  head: [74, -236],
+  mouth: [104, -218],
+  center: [-18, -126],
+  motion: motion('sway', 'strike', 0.25, 0.025),
+  anatomy: ['legs', 'tail', 'jaws'],
+  hook: 'a double orb hump ringed in violet under a tall upright neck and a three-lobed crest',
+  k: 0.8,
+  dx: 4,
+});
+
+/** Deeper rose, cream, dragon violet, dark hooves. */
+const spirePal = { base: '#C47E96', second: '#F3E2D4', accent: '#5B3C8F', extra: '#4E3442' };
+
+/** Triangular plates along a line of [x, y, h, lean] points, as sub-parts. */
+const plates = (pts: [number, number, number, number][]) =>
+  pts.map(([x, y, h, a]) => sub(po('accent', x - h * 0.5, y + 4, x + h * 0.5, y + 4, x + a, y - h), 0.45));
+
+const humspire = form({
+  id: 'humspire',
+  family,
+  plan: 'longneck',
+  cls: 'l',
+  palette: spirePal,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...leg([18, -110], [24, -60], [18, -16], 14, 9), ...leg([-64, -112], [-78, -60], [-66, -16], 17, 9)),
+    pc('tail', 'tail1', 2, ca('base', -72, -126, -102, -96, 8, 6.5), sub(lf('extra', -96, -102, -124, -80, 18, 4), 0.45)),
+    px(
+      'hump',
+      'crest',
+      3,
+      { role: 'hook', surface: 'glossy' },
+      ...plates([
+        [-50, -168, 22, -8],
+        [-28, -184, 26, -6],
+        [-2, -180, 24, -4],
+      ]),
+      ...orb(-24, -142, 38, 1),
+    ),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.3 } }, el('base', -20, -118, 64, 34, -3)),
+    pc('legs', 'legFN', 5, ...leg([32, -108], [44, -60], [36, -16], 15, 9.5), ...leg([-46, -110], [-62, -60], [-48, -16], 18, 9.5)),
+    px(
+      'neck',
+      'head',
+      6,
+      { role: 'feature' },
+      ...plates([
+        [36, -150, 18, -6],
+        [50, -170, 18, -6],
+        [66, -186, 16, -6],
+      ]),
+      ca('base', 26, -120, 50, -160, 24, 19),
+      ca('base', 50, -160, 82, -184, 19, 16),
+    ),
+    pc('ear', 'earN', 7, ...ear(98, -190, 1.05)),
+    px(
+      'head',
+      'head',
+      8,
+      {},
+      lf('accent', 84, -204, 30, -230, 14, -6),
+      lf('accent', 94, -208, 48, -246, 15, -6),
+      ...head(98, -190, 1.05, false),
+    ),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [98, -196],
+      [113, -194],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [98, -190],
+  mouth: [128, -172],
+  center: [-20, -118],
+  motion: motion('sway', 'slam', 0.3, 0.025),
+  anatomy: ['legs', 'tail', 'jaws', 'horns'],
+  hook: 'a ringed orb hump crowned by triangular dragon plates, the plated neck arched forward under swept horns',
+  k: 0.88,
+  dx: -8,
+});
+
 export default {
   provenance: provenance('content/families/humdrom/brief.ts', 'P06', 1),
-  arts: [humdrom],
+  arts: [humdrom, humseer, humspire],
 } satisfies FormArtModule;

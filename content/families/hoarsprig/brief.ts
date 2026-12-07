@@ -12,7 +12,11 @@ export const brief: FamilyBrief = {
     'hoarfrost feathers and hexagonal ice crystals that grow on cold nights',
   ],
   catalog: { kind: 'shared', home: 'starwell', tier: 3, regions: ['starwell', 'terrace', 'fjord'] },
-  habitats: ['Starwell snow line on the observatory range', 'Terrace frosted ledges', 'Fjord Isles cold scrub'],
+  habitats: [
+    'Starwell snow line on the observatory range',
+    'Terrace frosted ledges',
+    'Fjord Isles cold scrub',
+  ],
   plan: 'mantid',
   motion: 'sway idle; strike attack with the raptorial forelegs',
   typeLogic:
@@ -23,7 +27,11 @@ export const brief: FamilyBrief = {
     ice: 'hexagonal ice crystals along the forelegs, feathery frost edges on the wing cases, faceted crystal scythes on the final',
   },
   hook: 'raptorial forelegs edged with a row of hexagonal ice crystals',
-  anchors: ['pale ice-cyan body with frost-blue bands and legs', 'hex crystal row on the forelegs', 'big compound eyes on a triangular head'],
+  anchors: [
+    'pale ice-cyan body with frost-blue bands and legs',
+    'hex crystal row on the forelegs',
+    'big compound eyes on a triangular head',
+  ],
   eyes: 'compound, two, at the corners of the triangular head',
   stages: [
     {
@@ -33,7 +41,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ice'],
-      change: 'base: a mantis nymph with its banded abdomen curled up, small frost wing pads and crystal-edged folded forelegs',
+      change:
+        'base: a mantis nymph with its banded abdomen curled up, small frost wing pads and crystal-edged folded forelegs',
       anatomy: ['legs', 'claws', 'jaws'],
     },
     {
@@ -44,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ice'],
-      change: 'a tall adult whose forelegs end in long faceted crystal scythes; long frost-feather wing cases cover the abdomen',
+      change:
+        'a tall adult whose forelegs end in long faceted crystal scythes; long frost-feather wing cases cover the abdomen',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
     },
   ],

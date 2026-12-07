@@ -1,5 +1,21 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
-import { ci, claws, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'jetwisp';
 /** Sky-blue back, white throat and belly, navy primaries and tail fork, sand-gold bill and feet. */
@@ -12,7 +28,16 @@ type XY = [number, number];
  * A scythe wing from the shoulder `s` to the tip `t`: a crescent whose leading edge bows out
  * (by `bow`) and whose trailing edge curves in; navy primaries fan along the outer half.
  */
-function scythe(id: string, bone: 'wingN' | 'body', z: number, s: XY, t: XY, w: number, bow: number, hook = false): ArtPiece {
+function scythe(
+  id: string,
+  bone: 'wingN' | 'body',
+  z: number,
+  s: XY,
+  t: XY,
+  w: number,
+  bow: number,
+  hook = false,
+): ArtPiece {
   const dx = t[0] - s[0];
   const dy = t[1] - s[1];
   const len = Math.hypot(dx, dy);
@@ -24,7 +49,10 @@ function scythe(id: string, bone: 'wingN' | 'body', z: number, s: XY, t: XY, w: 
     bone,
     z,
     { ...down, ...(hook ? { role: 'hook' as const } : {}) },
-    pa('base', `M${at(0, -w / 2)}Q${at(0.45, -bow - w * 0.55)} ${at(1, 0)}Q${at(0.6, -bow * 0.55)} ${at(0, w / 2)}Q${at(-0.14, 0)} ${at(0, -w / 2)}Z`),
+    pa(
+      'base',
+      `M${at(0, -w / 2)}Q${at(0.45, -bow - w * 0.55)} ${at(1, 0)}Q${at(0.6, -bow * 0.55)} ${at(0, w / 2)}Q${at(-0.14, 0)} ${at(0, -w / 2)}Z`,
+    ),
     mk(pa('accent', `M${at(0.58, -bow - w)}L${at(1.1, -w)}L${at(1.1, w)}L${at(0.58, w)}Z`)),
     lw(`M${at(0.5, -bow * 0.9 - w * 0.25)}L${at(0.56, -bow * 0.6 + w * 0.05)}`, 0.7),
     lw(`M${at(0.66, -bow * 0.85 - w * 0.15)}L${at(0.72, -bow * 0.5 + w * 0.02)}`, 0.7),
@@ -58,7 +86,18 @@ function swift(o: Swift): ArtPiece[] {
       down,
       sub(lf('base', tr[0], tr[1], t1[0], t1[1], tw, 4), 0.5),
       sub(lf('accent', tr[0], tr[1], t2[0], t2[1], tw, -4), 0.5),
-      sub(lf('accent', r(tr[0] - 6), r(tr[1] + 2), r((t1[0] * 3 + tr[0]) / 4), r((t1[1] * 3 + tr[1]) / 4), tw * 0.8, 2), 0.5),
+      sub(
+        lf(
+          'accent',
+          r(tr[0] - 6),
+          r(tr[1] + 2),
+          r((t1[0] * 3 + tr[0]) / 4),
+          r((t1[1] * 3 + tr[1]) / 4),
+          tw * 0.8,
+          2,
+        ),
+        0.5,
+      ),
     ),
     ...(o.streamers ? [o.streamers] : []),
     pc(
@@ -74,7 +113,10 @@ function swift(o: Swift): ArtPiece[] {
       4,
       { ...down, belly: { fill: 'second', depth: 0.42 } },
       el('base', bx, by, brx, bry, o.tilt),
-      lw(`M${r(bx - brx * 0.6)} ${r(by + bry * 0.1)}Q${r(bx)} ${r(by + bry * 0.45)} ${r(bx + brx * 0.6)} ${r(by + bry * 0.05)}`, 0.6),
+      lw(
+        `M${r(bx - brx * 0.6)} ${r(by + bry * 0.1)}Q${r(bx)} ${r(by + bry * 0.45)} ${r(bx + brx * 0.6)} ${r(by + bry * 0.05)}`,
+        0.6,
+      ),
     ),
     px(
       'head',
@@ -83,14 +125,28 @@ function swift(o: Swift): ArtPiece[] {
       down,
       ci('base', hx, hy, hr),
       mk(el('second', r(hx + hr * 0.35), r(hy + hr * 0.55), r(hr * 0.75), r(hr * 0.5), -10)),
-      lw(`M${r(hx - hr * 0.2)} ${r(hy - hr * 0.6)}Q${r(hx + hr * 0.4)} ${r(hy - hr * 0.75)} ${r(hx + hr * 0.8)} ${r(hy - hr * 0.4)}`, 0.6),
+      lw(
+        `M${r(hx - hr * 0.2)} ${r(hy - hr * 0.6)}Q${r(hx + hr * 0.4)} ${r(hy - hr * 0.75)} ${r(hx + hr * 0.8)} ${r(hy - hr * 0.4)}`,
+        0.6,
+      ),
     ),
     px(
       'beak',
       'head',
       6,
       { surface: 'glossy' },
-      sub(po('extra', r(hx + hr * 0.82), r(hy - hr * 0.12), r(hx + hr * 1.42), r(hy + hr * 0.12), r(hx + hr * 0.86), r(hy + hr * 0.34)), 0.5),
+      sub(
+        po(
+          'extra',
+          r(hx + hr * 0.82),
+          r(hy - hr * 0.12),
+          r(hx + hr * 1.42),
+          r(hy + hr * 0.12),
+          r(hx + hr * 0.86),
+          r(hy + hr * 0.34),
+        ),
+        0.5,
+      ),
       lw(`M${r(hx + hr * 0.86)} ${r(hy + hr * 0.12)}L${r(hx + hr * 1.36)} ${r(hy + hr * 0.12)}`, 0.6),
     ),
     scythe('wing', 'wingN', 7, ...o.wingN, true),
@@ -112,7 +168,14 @@ const jetwisp = form({
   cls: 's',
   palette,
   pieces: swift(W1),
-  eyes: { style: 'wide', at: [[62, -136], [82, -138]], size: 22 },
+  eyes: {
+    style: 'wide',
+    at: [
+      [62, -136],
+      [82, -138],
+    ],
+    size: 22,
+  },
   head: [54, -126],
   mouth: [100, -122],
   center: [-8, -100],
@@ -138,7 +201,14 @@ const jetswift = form({
   cls: 'm',
   palette,
   pieces: swift(W2),
-  eyes: { style: 'keen', at: [[74, -126], [93, -128]], size: 21 },
+  eyes: {
+    style: 'keen',
+    at: [
+      [74, -126],
+      [93, -128],
+    ],
+    size: 21,
+  },
   head: [66, -118],
   mouth: [110, -114],
   center: [-4, -96],
@@ -158,7 +228,11 @@ function streamers(): ArtPiece {
       const t = i / n;
       const a = -Math.PI / 2 - t * turns * Math.PI * 2;
       const rr = R * (1 - t * 0.55);
-      pts.push([r(c[0] + Math.cos(a) * rr), r(c[1] + Math.sin(a) * rr * 0.9), Math.max(6.4, w0 * (1 - t * 0.4))]);
+      pts.push([
+        r(c[0] + Math.cos(a) * rr),
+        r(c[1] + Math.sin(a) * rr * 0.9),
+        Math.max(6.4, w0 * (1 - t * 0.4)),
+      ]);
     }
     return pts;
   };
@@ -188,7 +262,14 @@ const jetcyclone = form({
   cls: 'l',
   palette,
   pieces: swift(W3),
-  eyes: { style: 'keen', at: [[88, -158], [110, -160]], size: 24 },
+  eyes: {
+    style: 'keen',
+    at: [
+      [88, -158],
+      [110, -160],
+    ],
+    size: 24,
+  },
   head: [80, -150],
   mouth: [126, -146],
   center: [6, -126],

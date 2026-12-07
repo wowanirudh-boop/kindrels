@@ -18,7 +18,12 @@ export const brief: FamilyBrief = {
     tier: 4,
     regions: ['starwell', 'tidewater', 'fjord', 'iron-capital'],
   },
-  habitats: ['Starwell cold-night tidal mud by the salt coast', 'Tidewater mud flats', 'Fjord Isles ice shelves', 'Iron Capital harbour mud'],
+  habitats: [
+    'Starwell cold-night tidal mud by the salt coast',
+    'Tidewater mud flats',
+    'Fjord Isles ice shelves',
+    'Iron Capital harbour mud',
+  ],
   plan: 'pinniped',
   motion: 'breathe idle, heavy and slow; slam attack (it heaves its chest and tusks down)',
   typeLogic:
@@ -30,7 +35,11 @@ export const brief: FamilyBrief = {
     terra: 'a flat-bottomed mound body resting on the ground, caked in brown mud',
   },
   hook: 'clear ice tusks that grow longer each stage',
-  anchors: ['icy blue-grey hide with a brown mud-caked underside', 'cream bristled whisker pad', 'small wide eyes high on the head'],
+  anchors: [
+    'icy blue-grey hide with a brown mud-caked underside',
+    'cream bristled whisker pad',
+    'small wide eyes high on the head',
+  ],
   eyes: 'wide, two, small and high on the head behind the whisker pad',
   stages: [
     {
@@ -51,7 +60,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['ice', 'terra'],
-      change: 'a long heavy body; the tusks grow to the ground and the mud cake climbs up its flanks in dried plates',
+      change:
+        'a long heavy body; the tusks grow to the ground and the mud cake climbs up its flanks in dried plates',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {

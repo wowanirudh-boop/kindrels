@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock', 'water'],
-      change: 'base: a small wide crab with a cluster of three salt cubes on its carapace and one raised claw',
+      change:
+        'base: a small wide crab with a cluster of three salt cubes on its carapace and one raised claw',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {

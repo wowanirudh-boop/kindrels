@@ -22,18 +22,45 @@ interface Walrus {
 
 /** A tusk: a faceted tapering ice blade with a facet seam. */
 const tusk = (x: number, y: number, len: number, w: number, lean: number) => [
-  sub(po('accent', x - w / 2, y, x + w / 2, y, r(x + lean + w * 0.18), y + len, r(x + lean - w * 0.15), r(y + len - w * 0.5)), 0.5),
+  sub(
+    po(
+      'accent',
+      x - w / 2,
+      y,
+      x + w / 2,
+      y,
+      r(x + lean + w * 0.18),
+      y + len,
+      r(x + lean - w * 0.15),
+      r(y + len - w * 0.5),
+    ),
+    0.5,
+  ),
   lw(`M${x} ${y + 4}L${r(x + lean)} ${r(y + len - w * 0.4)}`, 0.6),
 ];
 
 /** A flipper: a leaf with digit seams. */
-const flipper = (fill: 'base' | 'second', x1: number, y1: number, x2: number, y2: number, w: number, bend: number) => {
+const flipper = (
+  fill: 'base' | 'second',
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  w: number,
+  bend: number,
+) => {
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
   return [
     lf(fill, x1, y1, x2, y2, w, bend),
-    lw(`M${r(mx - w * 0.1)} ${r(my - w * 0.2)}L${r(x2 - (x2 - x1) * 0.12 - w * 0.12)} ${r(y2 - (y2 - y1) * 0.12)}`, 0.6),
-    lw(`M${r(mx + w * 0.1)} ${r(my + w * 0.05)}L${r(x2 - (x2 - x1) * 0.1 + w * 0.12)} ${r(y2 - (y2 - y1) * 0.1)}`, 0.6),
+    lw(
+      `M${r(mx - w * 0.1)} ${r(my - w * 0.2)}L${r(x2 - (x2 - x1) * 0.12 - w * 0.12)} ${r(y2 - (y2 - y1) * 0.12)}`,
+      0.6,
+    ),
+    lw(
+      `M${r(mx + w * 0.1)} ${r(my + w * 0.05)}L${r(x2 - (x2 - x1) * 0.1 + w * 0.12)} ${r(y2 - (y2 - y1) * 0.1)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -53,14 +80,23 @@ function walrus(o: Walrus): ArtPiece[] {
   const ty = r(hy + hr * 0.7);
   return [
     pc('flipperF', 'legFF', 1, ...flipper('second', hx - 54, -40, hx - 78, -7, 26, 4).slice(0, 1)),
-    pc('tail', 'tail1', 2, ...flipper('base', -L + 8, -18, -L - 34, -40, 24, 4), ...flipper('base', -L + 8, -16, -L - 30, -7, 22, -4).slice(0, 2)),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ...flipper('base', -L + 8, -18, -L - 34, -40, 24, 4),
+      ...flipper('base', -L + 8, -16, -L - 30, -7, 22, -4).slice(0, 2),
+    ),
     px(
       'body',
       'body',
       3,
       { belly: { fill: 'second', depth: o.mud ? 0.26 : 0.22 } },
       pa('base', body),
-      lw(`M${r(hx - hr * 0.9)} ${r(hy + hr * 0.2)}Q${r(hx - hr * 1.3)} ${r(hy + hr * 1.1)} ${r(hx - hr * 0.8)} -${r(H * 0.32)}`, 0.7),
+      lw(
+        `M${r(hx - hr * 0.9)} ${r(hy + hr * 0.2)}Q${r(hx - hr * 1.3)} ${r(hy + hr * 1.1)} ${r(hx - hr * 0.8)} -${r(H * 0.32)}`,
+        0.7,
+      ),
       lw(`M${r(-L * 0.45)} -${r(H * 0.8)}Q${r(-L * 0.55)} -${r(H * 0.5)} ${r(-L * 0.4)} -${r(H * 0.3)}`, 0.6),
       ...(o.mud ? cracks(-L, hx, H) : []),
     ),
@@ -80,13 +116,21 @@ function walrus(o: Walrus): ArtPiece[] {
       6,
       {},
       ci('base', hx, hy, hr),
-      sub(el('extra', r(hx + hr * 0.42), r(hy + hr * 0.38), r(hr * 0.55), r(hr * 0.46), -8), 0.5),
-      sub(el('extra', r(hx + hr * 0.82), r(hy + hr * 0.32), r(hr * 0.5), r(hr * 0.44), 6), 0.5),
+      sub(el('extra', r(hx + hr * 0.42), r(hy + hr * 0.38), r(hr * 0.5), r(hr * 0.42), -8), 0.5),
+      sub(el('extra', r(hx + hr * 0.82), r(hy + hr * 0.32), r(hr * 0.46), r(hr * 0.4), 6), 0.5),
       ...[0.3, 0.5].map((v) =>
-        lw(`M${r(hx + hr * 0.35)} ${r(hy + hr * v)}Q${r(hx + hr * 0.75)} ${r(hy + hr * (v + 0.1))} ${r(hx + hr * 1.2)} ${r(hy + hr * (v - 0.05))}`, 0.6),
+        lw(
+          `M${r(hx + hr * 0.35)} ${r(hy + hr * v)}Q${r(hx + hr * 0.75)} ${r(hy + hr * (v + 0.1))} ${r(hx + hr * 1.2)} ${r(hy + hr * (v - 0.05))}`,
+          0.6,
+        ),
       ),
-      lw(`M${r(hx + hr * 0.95)} ${r(hy - hr * 0.02)}Q${r(hx + hr * 1.1)} ${r(hy + hr * 0.05)} ${r(hx + hr * 1.18)} ${r(hy + hr * 0.12)}`, 0.8),
-      ln(`M${r(hx + hr * 0.15)} ${r(hy + hr * 0.78)}Q${r(hx + hr * 0.5)} ${r(hy + hr * 0.9)} ${r(hx + hr * 0.95)} ${r(hy + hr * 0.7)}`),
+      lw(
+        `M${r(hx + hr * 0.95)} ${r(hy - hr * 0.02)}Q${r(hx + hr * 1.1)} ${r(hy + hr * 0.05)} ${r(hx + hr * 1.18)} ${r(hy + hr * 0.12)}`,
+        0.8,
+      ),
+      ln(
+        `M${r(hx + hr * 0.15)} ${r(hy + hr * 0.78)}Q${r(hx + hr * 0.5)} ${r(hy + hr * 0.9)} ${r(hx + hr * 0.95)} ${r(hy + hr * 0.7)}`,
+      ),
     ),
   ];
 }
@@ -99,7 +143,10 @@ function floe(cells: [number, number, number][]): ArtPiece {
       const a = (Math.PI / 3) * i + Math.PI / 6;
       pts.push(r(x + Math.cos(a) * s), r(y + Math.sin(a) * s * 0.62));
     }
-    return [sub(po('accent', ...pts), 0.5), lw(`M${r(x - s * 0.5)} ${r(y - s * 0.12)}L${r(x + s * 0.3)} ${r(y - s * 0.25)}`, 0.6)];
+    return [
+      sub(po('accent', ...pts), 0.5),
+      lw(`M${r(x - s * 0.5)} ${r(y - s * 0.12)}L${r(x + s * 0.3)} ${r(y - s * 0.25)}`, 0.6),
+    ];
   });
   return px('floe', 'body', 3.5, { surface: 'glossy', role: 'feature' }, ...prims);
 }

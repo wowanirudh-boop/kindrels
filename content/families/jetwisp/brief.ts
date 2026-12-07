@@ -17,7 +17,12 @@ export const brief: FamilyBrief = {
     tier: 4,
     regions: ['starwell', 'canopy', 'sky-shelf', 'iron-capital'],
   },
-  habitats: ['Starwell dune thermals and dust devils', 'Canopy Ruins treetop air', 'Sky Shelf cliffs', 'Iron Capital chimney updrafts'],
+  habitats: [
+    'Starwell dune thermals and dust devils',
+    'Canopy Ruins treetop air',
+    'Sky Shelf cliffs',
+    'Iron Capital chimney updrafts',
+  ],
   plan: 'avian',
   motion: 'hover idle (it never lands for long); swoop attack',
   typeLogic:
@@ -28,7 +33,11 @@ export const brief: FamilyBrief = {
     air: 'swept crescent wings like scythes, a forked tail, spiralling streamers on the final',
   },
   hook: 'scythe-shaped swept crescent wings with navy primaries',
-  anchors: ['sky-blue back with a white throat and belly', 'navy wing tips and tail fork', 'sand-gold bill and tiny feet'],
+  anchors: [
+    'sky-blue back with a white throat and belly',
+    'navy wing tips and tail fork',
+    'sand-gold bill and tiny feet',
+  ],
   eyes: 'wide on the chick, keen on the adults; two, set just behind the short bill',
   stages: [
     {

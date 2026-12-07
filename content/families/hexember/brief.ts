@@ -42,7 +42,7 @@ export const brief: FamilyBrief = {
   hook: 'black coal plates (or coal-dark wing cases) dotted with glowing ember spots',
   anchors: [
     'ember-orange body',
-    'a row of round glowing ember spots on the back, kept on every adult',
+    'a row of round ember spots on the back, kept on every adult (ember yellow; coal-dark on the frosted Hexrime, drake teal on Hexdrake)',
     'sickle-curved jaws and dark compound eyes',
   ],
   eyes: 'compound (dark, glossy), two; the larva has bead eyes',

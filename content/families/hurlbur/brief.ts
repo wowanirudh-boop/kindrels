@@ -21,10 +21,15 @@ export const brief: FamilyBrief = {
   palette: { base: '#A7B04A', second: '#EFE3C2', accent: '#5E9A34', extra: '#6A4630' },
   typeCueSlot: 'accent',
   shapeCues: {
-    grass: 'a coat of springy stems with small leaf sprouts on their tips; bramble stems and seed burrs on the final',
+    grass:
+      'a coat of springy stems with small leaf sprouts on their tips; bramble stems and seed burrs on the final',
   },
   hook: 'a domed coat of springy green-gold stems standing up like hedgehog spines',
-  anchors: ['yellow-green stem coat', 'cream face, snout and belly with a dark brown nose', 'small leaf sprouts on the stem tips'],
+  anchors: [
+    'yellow-green stem coat',
+    'cream face, snout and belly with a dark brown nose',
+    'small leaf sprouts on the stem tips',
+  ],
   eyes: 'round, two, bright and dark, just behind the snout',
   stages: [
     {
@@ -34,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['grass'],
-      change: 'base: a small hedgehog whose spines are short springy stems with two leaf sprouts; a pointed cream snout and clawed feet',
+      change:
+        'base: a small hedgehog whose spines are short springy stems with two leaf sprouts; a pointed cream snout and clawed feet',
       anatomy: ['legs', 'claws'],
     },
     {
@@ -45,7 +51,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass'],
-      change: 'the coat grows into a big tall bramble ball of long curling stems studded with hooked brown seed burrs',
+      change:
+        'the coat grows into a big tall bramble ball of long curling stems studded with hooked brown seed burrs',
       anatomy: ['legs', 'claws'],
     },
   ],
