@@ -27,7 +27,7 @@ Checks: `tests/sim/regions/first-wilds/`.
 ## Open points
 
 - `region.ts` should list `FIRST_WILDS_HALL_IDS` in `hallIds` (the world track's file).
-- The story outline's dragon elder (Fossil Cliffs) has no hall building; see DECISIONS.md.
+- The story outline's dragon elder (Fossil Cliffs) has no hall building; see `planning/decisions/T24-first-wilds.md`.
 - The faction battle kinds (guard, endurance, two-on-one, co-op) are data here; no engine runs
   them as one encounter yet. `FactionDoctrineData` mirrors the hall engine's `FactionDoctrine`,
   which content cannot import: a contract type would remove the copy.
