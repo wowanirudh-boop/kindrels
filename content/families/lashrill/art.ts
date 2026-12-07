@@ -189,14 +189,14 @@ const lashrill = form({
         true,
       ),
     ),
-    px('head', 'head', 5, shell, ...head(40, -130, 1.2, [30, -164, 58, -162], [4, -176])),
+    px('head', 'head', 5, shell, ...head(40, -130, 1.2, [30, -160, 58, -158], [4, -176])),
     px('club', 'armN', 6, { ...shell, role: 'hook' }, ...raptor([34, -106], [70, -84], 11, 20)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [30, -166],
-      [58, -164],
+      [30, -162],
+      [58, -160],
     ],
     size: 28,
     iris: 'extra',

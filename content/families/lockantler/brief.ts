@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('lancelk'),
+  familyId: familyId('lockantler'),
   version: 1,
   concept:
     'An iron-grey elk of the fjord birchwoods whose antlers grow as straight steel lances and whose shoulders are shingled with riveted plates.',
@@ -34,8 +34,8 @@ export const brief: FamilyBrief = {
   eyes: 'stern, set high under the antler bases',
   stages: [
     {
-      formId: formId('lancelk'),
-      name: 'Lancelk',
+      formId: formId('lockantler'),
+      name: 'Lockantler',
       stage: 1,
       cls: 'l',
       scale: 1,
@@ -46,11 +46,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line are woolly pack-yaks with slate ledges; Lancelk is sleek, long-legged and its hook is the antlers.',
+    'Roster: Shagling line are woolly pack-yaks with slate ledges; Lockantler is sleek, long-legged and its hook is the antlers.',
     'Archetypes avoided: a reindeer with a glowing nose; a deer with crystal or tree antlers; a stag with a flaming mane.',
     'No riding gear or harness: the plates are its own scales.',
   ],
-  nameNotes: 'Lance + elk.',
+  nameNotes: 'Lock (riveted, locked plates) + antler; the antlers grow as lances.',
   alternates: ['Tinestag', 'Ironmoose'],
-  lore: 'Smiths in the fjord forges keep shed Lancelk tines; no hammer has ever bent one.',
+  lore: 'Smiths in the fjord forges keep shed Lockantler tines; no hammer has ever bent one.',
 };

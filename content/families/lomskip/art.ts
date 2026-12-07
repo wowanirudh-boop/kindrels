@@ -21,7 +21,7 @@ import {
 } from '../../art/plans/kit';
 
 type XY = [number, number];
-const family = 'lariskip';
+const family = 'lomskip';
 /** Snow-white body, sky-grey mantle, lemon bill, ink wingtips and legs. */
 const palette = { base: '#F2F5F8', second: '#9DB4C8', accent: '#F2C230', extra: '#2A3242' };
 const burrow = { base: '#F2F5F8', second: '#8A6A4C', accent: '#F2C230', extra: '#5A3F8E' };
@@ -101,8 +101,8 @@ function crescent(
   return out;
 }
 
-const lariskip = form({
-  id: 'lariskip',
+const lomskip = form({
+  id: 'lomskip',
   family,
   plan: 'avian',
   cls: 'xs',
@@ -158,8 +158,8 @@ const lariskip = form({
   dx: 10,
 });
 
-const larigale = form({
-  id: 'larigale',
+const lomgale = form({
+  id: 'lomgale',
   family,
   plan: 'avian',
   cls: 'm',
@@ -217,8 +217,8 @@ const larigale = form({
   dx: -9,
 });
 
-const laristack = form({
-  id: 'laristack',
+const lomstack = form({
+  id: 'lomstack',
   family,
   plan: 'avian',
   cls: 'l',
@@ -283,8 +283,8 @@ const laristack = form({
   dx: -10,
 });
 
-const lariburrow = form({
-  id: 'lariburrow',
+const lomburrow = form({
+  id: 'lomburrow',
   family,
   plan: 'avian',
   cls: 'm',
@@ -362,6 +362,6 @@ const lariburrow = form({
 });
 
 export default {
-  provenance: provenance('content/families/lariskip/brief.ts', 'P08', 1),
-  arts: [lariskip, larigale, laristack, lariburrow],
+  provenance: provenance('content/families/lomskip/brief.ts', 'P08', 1),
+  arts: [lomskip, lomgale, lomstack, lomburrow],
 } satisfies FormArtModule;

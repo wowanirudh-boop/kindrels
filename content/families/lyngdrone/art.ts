@@ -18,7 +18,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'lingdrone';
+const family = 'lyngdrone';
 /** Amber fur, pale glassy wings, dark bands and legs, heather-pink pollen. */
 const palette = { base: '#E8932C', second: '#F8F7F0', accent: '#3A2A24', extra: '#CF6AA8' };
 const fur = { surface: 'fur' } as const;
@@ -64,8 +64,8 @@ const hindLeg = (pts: XY[], rad: number) => {
   ];
 };
 
-const lingdrone = form({
-  id: 'lingdrone',
+const lyngdrone = form({
+  id: 'lyngdrone',
   family,
   plan: 'floater',
   cls: 's',
@@ -194,6 +194,6 @@ const lingdrone = form({
 });
 
 export default {
-  provenance: provenance('content/families/lingdrone/brief.ts', 'P08', 1),
-  arts: [lingdrone],
+  provenance: provenance('content/families/lyngdrone/brief.ts', 'P08', 1),
+  arts: [lyngdrone],
 } satisfies FormArtModule;

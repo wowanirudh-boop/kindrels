@@ -19,7 +19,7 @@ import {
 } from '../../art/plans/kit';
 
 type XY = [number, number];
-const family = 'lancelk';
+const family = 'lockantler';
 /** Iron-grey coat, slate mane and legs, bright steel tines and plates, brass rivets. */
 const palette = { base: '#7E8EA3', second: '#3C4554', accent: '#D3DCE6', extra: '#C2953E' };
 const fur = { surface: 'fur' } as const;
@@ -82,8 +82,8 @@ function antler(root: XY, top: XY, tines: [number, number, number, number][], w:
   ];
 }
 
-const lancelk = form({
-  id: 'lancelk',
+const lockantler = form({
+  id: 'lockantler',
   family,
   plan: 'ungulate',
   cls: 'l',
@@ -198,6 +198,6 @@ const lancelk = form({
 });
 
 export default {
-  provenance: provenance('content/families/lancelk/brief.ts', 'P08', 1),
-  arts: [lancelk],
+  provenance: provenance('content/families/lockantler/brief.ts', 'P08', 1),
+  arts: [lockantler],
 } satisfies FormArtModule;

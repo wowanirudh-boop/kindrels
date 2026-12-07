@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('lingdrone'),
+  familyId: familyId('lyngdrone'),
   version: 1,
   concept:
     'A round, furry moorland bumblebee that hovers over the heather (ling) with its hind legs loaded with heather-pink pollen baskets.',
@@ -27,8 +27,8 @@ export const brief: FamilyBrief = {
   eyes: 'large, round and glossy, set in a cream face',
   stages: [
     {
-      formId: formId('lingdrone'),
-      name: 'Lingdrone',
+      formId: formId('lyngdrone'),
+      name: 'Lyngdrone',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -39,11 +39,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Lampbeam (winged firefly) and Grovescarab (walking beetle); Lingdrone hovers, is round and furry, and has no glowing parts.',
+    'Roster: Lampbeam (winged firefly) and Grovescarab (walking beetle); Lyngdrone hovers, is round and furry, and has no glowing parts.',
     'Archetypes avoided: a bee with drill arms and a huge stinger; a hive-shaped queen with a honeycomb skirt; a tiny fluffy pollen bee with a yellow ruff.',
     'The baskets are pink pollen lumps on the legs, never carried pots.',
   ],
-  nameNotes: 'Ling (heather) + drone (a male bee, and the humming sound).',
+  nameNotes: 'Lyng (old spelling of ling, heather) + drone (a male bee, and the humming sound).',
   alternates: ['Heatherhum', 'Lingbuzz'],
-  lore: 'Moor folk read the weather by Lingdrones: if they fly low with full baskets, rain comes by evening.',
+  lore: 'Moor folk read the weather by Lyngdrones: if they fly low with full baskets, rain comes by evening.',
 };

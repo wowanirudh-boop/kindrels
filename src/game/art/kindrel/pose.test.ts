@@ -88,7 +88,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 120_000); // scales with the catalog: every form x 11 clips x 5 times x 7 looks
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

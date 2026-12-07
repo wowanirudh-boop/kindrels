@@ -1,9 +1,9 @@
-// Catalog slot: sh-3-27 (branch fj-rb-03: Lariburrow)
+// Catalog slot: sh-3-27 (branch fj-rb-03: Lomburrow)
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('lariskip'),
+  familyId: familyId('lomskip'),
   version: 1,
   concept:
     'A cliff gull of the sea stacks: a downy chick that skips along the ledges grows into a gale-riding gull, or, where the puffin turf is deep, into a burrow seer.',
@@ -13,17 +13,17 @@ export const brief: FamilyBrief = {
     'the layered strata of weathered sea stacks',
   ],
   catalog: { kind: 'shared', home: 'fjord', tier: 3, regions: ['tidewater', 'starwell', 'fjord'] },
-  habitats: ['sea-stack ledges', 'skerry colonies', 'turf-topped islands (Lariburrow)'],
+  habitats: ['sea-stack ledges', 'skerry colonies', 'turf-topped islands (Lomburrow)'],
   plan: 'avian',
   motion:
-    'Lariskip bobs and skips; Larigale and Laristack sway on the wind and swoop; Lariburrow breathes low and lunges',
+    'Lomskip bobs and skips; Lomgale and Lomstack sway on the wind and swoop; Lomburrow breathes low and lunges',
   typeLogic:
     'Air/Normal: a plain white gull whose air cue is in the swept crescent wings. The fjord branch trades the wind for the turf: a squat, flat-bottomed ground gull (terra) with circled seer eyes (psychic).',
   palette: {
     base: '#F2F5F8',
     second: '#9DB4C8',
     accent: '#F2C230',
-    extra: 'branch: #2A3242 (line), #5A3F8E (Lariburrow)',
+    extra: 'branch: #2A3242 (line), #5A3F8E (Lomburrow)',
   },
   typeCueSlot: 'second',
   shapeCues: {
@@ -38,11 +38,11 @@ export const brief: FamilyBrief = {
     'a slim lemon-yellow bill',
     'short legs on webbed feet (ink on the wind line)',
   ],
-  eyes: 'dark round eyes, gentle on the chick and keen on the adults; Lariburrow has violet seer eyes',
+  eyes: 'dark round eyes, gentle on the chick and keen on the adults; Lomburrow has violet seer eyes',
   stages: [
     {
-      formId: formId('lariskip'),
-      name: 'Lariskip',
+      formId: formId('lomskip'),
+      name: 'Lomskip',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -52,10 +52,10 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
-      formId: formId('larigale'),
-      name: 'Larigale',
+      formId: formId('lomgale'),
+      name: 'Lomgale',
       stage: 2,
-      from: formId('lariskip'),
+      from: formId('lomskip'),
       cls: 'm',
       scale: 1,
       types: ['air', 'normal'],
@@ -63,10 +63,10 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
-      formId: formId('laristack'),
-      name: 'Laristack',
+      formId: formId('lomstack'),
+      name: 'Lomstack',
       stage: 3,
-      from: formId('larigale'),
+      from: formId('lomgale'),
       cls: 'l',
       scale: 1,
       types: ['air', 'normal'],
@@ -75,10 +75,10 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
-      formId: formId('lariburrow'),
-      name: 'Lariburrow',
+      formId: formId('lomburrow'),
+      name: 'Lomburrow',
       stage: 3,
-      from: formId('larigale'),
+      from: formId('lomgale'),
       cls: 'm',
       scale: 1,
       types: ['terra', 'psychic'],
@@ -86,15 +86,16 @@ export const brief: FamilyBrief = {
         'settles low into a flat-bottomed ground gull with an umber back and digging claws; violet circles ring its seer eyes',
       anatomy: ['beak', 'wings', 'legs', 'claws'],
       branchNote:
-        'Fjord only: a Larigale that rests in a turf burrow on the puffin isles at night grows into Lariburrow.',
+        'Fjord only: a Lomgale that rests in a turf burrow on the puffin isles at night grows into Lomburrow.',
     },
   ],
   lookAlikeWatch: [
-    'Roster: Puffwick and Beaconbill are round seabirds with a huge banded bill; Lariskip keeps a slim plain bill and the long ink wingtips as its hook.',
+    'Roster: Puffwick and Beaconbill are round seabirds with a huge banded bill; Lomskip keeps a slim plain bill and the long ink wingtips as its hook.',
     'Archetypes avoided: a white seagull with a blue mailbag; a pelican; a tropical seabird with a huge throat pouch.',
-    'Lariburrow must not read as an owl: it keeps a gull bill, a flat head and webbed feet with claws.',
+    'Lomburrow must not read as an owl: it keeps a gull bill, a flat head and webbed feet with claws.',
   ],
-  nameNotes: 'Larus (gull) + skip; + gale; + stack (sea stack); + burrow.',
+  nameNotes:
+    'Lom (Scandinavian name for the loon, a sea bird) + skip; + gale; + stack (sea stack); + burrow.',
   alternates: ['Stackwing', 'Kittiskip'],
-  lore: 'Fishers read the weather from the stacks: when the Laristacks bank low, a storm is a day out.',
+  lore: 'Fishers read the weather from the stacks: when the Lomstacks bank low, a storm is a day out.',
 };

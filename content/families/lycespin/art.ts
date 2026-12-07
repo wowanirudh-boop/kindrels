@@ -18,7 +18,7 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'lacespin';
+const family = 'lycespin';
 /** Heather magenta, dark plum legs, cream lace, dew aqua. */
 const palette = { base: '#B04A86', second: '#4E2147', accent: '#F6E7D8', extra: '#8FD6E8' };
 type XY = [number, number];
@@ -104,8 +104,8 @@ function head(x: number, y: number, rx: number, ry: number): Prim[] {
   ];
 }
 
-const lacespin = form({
-  id: 'lacespin',
+const lycespin = form({
+  id: 'lycespin',
   family,
   batch: 'P08',
   plan: 'arachnid',
@@ -274,8 +274,8 @@ function web(cx: number, cy: number, r: number, n = 6): string {
   return d;
 }
 
-const laceweaver = form({
-  id: 'laceweaver',
+const lyceweaver = form({
+  id: 'lyceweaver',
   family,
   batch: 'P08',
   plan: 'arachnid',
@@ -334,10 +334,10 @@ const laceweaver = form({
       2,
       { surface: 'glossy' },
       el('base', -48, -150, 62, 54, -32),
-      lw('M-94 -110Q-110 -136 -104 -168', 0.6),
-      lw('M-104 -126Q-110 -152 -96 -182', 0.6),
+      lw('M-90 -112Q-102 -136 -98 -166', 0.6),
+      lw('M-98 -128Q-102 -152 -92 -180', 0.6),
       ...lace(-92, -118, -10, -194, 48),
-      sub(el('second', -96, -106, 10, 8, -50), 0.45),
+      sub(el('second', -90, -110, 10, 8, -50), 0.45),
     ),
     pc(
       'legs',
@@ -423,6 +423,6 @@ const laceweaver = form({
 });
 
 export default {
-  provenance: provenance('content/families/lacespin/brief.ts', 'P08', 1),
-  arts: [lacespin, laceweaver],
+  provenance: provenance('content/families/lycespin/brief.ts', 'P08', 1),
+  arts: [lycespin, lyceweaver],
 } satisfies FormArtModule;
