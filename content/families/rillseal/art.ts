@@ -11,11 +11,20 @@ const rd = (v: number) => Math.round(v * 10) / 10;
  * A seal flipper lying flat: a paddle from the heel (x0, y0) to the toe edge (x1, y1), narrow at
  * the heel and broad at the end, the end scalloped into `n` digits with a seam running to each notch.
  */
-function paddle(x0: number, y0: number, x1: number, y1: number, w: number, n = 3, fill: 'base' | 'second' = 'base') {
+function paddle(
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  w: number,
+  n = 3,
+  fill: 'base' | 'second' = 'base',
+) {
   const L = Math.hypot(x1 - x0, y1 - y0);
   const ux = (x1 - x0) / L;
   const uy = (y1 - y0) / L;
-  const Q = (a: number, b: number) => `${rd(x0 + ux * a * L - uy * b * w)} ${rd(y0 + uy * a * L + ux * b * w)}`;
+  const Q = (a: number, b: number) =>
+    `${rd(x0 + ux * a * L - uy * b * w)} ${rd(y0 + uy * a * L + ux * b * w)}`;
   let d = `M${Q(0, -0.26)}C${Q(0.4, -0.3)} ${Q(0.7, -0.52)} ${Q(0.9, -0.5)}`;
   for (let i = 0; i < n; i++) {
     const b0 = -0.5 + i / n;
@@ -47,13 +56,7 @@ const rillseal = form({
   surface: 'fur',
   pieces: [
     pc('flipperF', 'legFF', 1, ca('base', 20, -76, 34, -26, 13, 11), ...paddle(30, -14, 78, -12, 24, 3)),
-    pc(
-      'tail',
-      'tail1',
-      2,
-      ...paddle(-92, -18, -124, -34, 26, 3),
-      ...paddle(-88, -14, -126, -14, 28, 4),
-    ),
+    pc('tail', 'tail1', 2, ...paddle(-92, -20, -118, -48, 26, 3), ...paddle(-88, -14, -126, -14, 28, 4)),
     px(
       'crest',
       'body',
@@ -134,7 +137,7 @@ const rillseal = form({
   center: [-22, -48],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'long fore flippers trailing soft, wave-shaped water ribbons',
+  hook: 'long fore flippers whose digits run out into a pale ribbon curling like a breaking wave',
   k: 0.9,
   dx: -4,
   dy: 0,

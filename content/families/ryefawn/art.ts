@@ -121,6 +121,18 @@ const ryefawn = form({
   dx: -2,
 });
 
+/** Grain ears along the back edge of a neck from (x0, y0) to (x1, y1), at the given fractions. */
+const mane = (x0: number, y0: number, x1: number, y1: number, at: number[]) => {
+  const L = Math.hypot(x1 - x0, y1 - y0);
+  const dx = (x1 - x0) / L;
+  const dy = (y1 - y0) / L;
+  return at.flatMap((t) => {
+    const px = x0 + (x1 - x0) * t + dy * 16;
+    const py = y0 + (y1 - y0) * t - dx * 16;
+    return grain(r(px), r(py), r(px + dy * 40 - dx * 16), r(py - dx * 40 - dy * 16), 22, -4);
+  });
+};
+
 const ryeloft = form({
   id: 'ryeloft',
   family,
@@ -133,15 +145,15 @@ const ryeloft = form({
       'legsF',
       'legFF',
       1,
-      ...leg([40, -144], [44, -82], [42, -18], 15, 11),
-      ...leg([-60, -144], [-74, -84], [-62, -18], 19, 11),
+      ...leg([24, -150], [28, -84], [26, -18], 16, 10.5),
+      ...leg([-62, -146], [-76, -86], [-66, -18], 19, 10.5),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      lf('base', -86, -168, -110, -126, 16, -4),
-      sub(tuft('accent', [-104, -136], [-116, -106], 3, 20), 0.45),
+      lf('base', -76, -162, -100, -98, 18, -6),
+      sub(tuft('accent', [-98, -112], [-100, -62], 4, 30), 0.45),
     ),
     px(
       'body',
@@ -150,64 +162,63 @@ const ryeloft = form({
       {
         ...fur,
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'dapples', fill: 'extra', n: 4, size: 0.11, seed: 5, area: [0.05, 0, 0.75, 0.55] },
+        marking: { kind: 'dapples', fill: 'extra', n: 4, size: 0.12, seed: 5, area: [0.05, 0, 0.75, 0.55] },
       },
-      el('base', -10, -160, 82, 46, -12),
+      el('base', -14, -156, 74, 44, -14),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([54, -146], [62, -84], [60, -18], 16, 12),
-      ...leg([-42, -146], [-56, -86], [-42, -18], 21, 12),
+      ...leg([38, -154], [44, -86], [44, -18], 17, 11),
+      ...leg([-46, -150], [-60, -88], [-48, -18], 21, 11),
     ),
     px(
       'mane',
       'crest',
       5,
       { surface: 'glossy', role: 'hook' },
-      lf('extra', 30, -198, -6, -214, 16, 6),
-      ...grain(32, -196, -2, -232, 18, -4),
-      ...grain(40, -224, 6, -262, 18, -4),
-      ...grain(48, -252, 16, -290, 18, -4),
+      ...mane(26, -166, 82, -270, [0.08, 0.3, 0.52, 0.74, 0.94]),
     ),
-    px('neck', 'head', 6, fur, ca('base', 46, -170, 70, -276, 26, 17), ln('M60 -186Q72 -230 78 -262')),
+    px('neck', 'head', 6, fur, ca('base', 30, -166, 84, -270, 28, 17), ln('M46 -176Q70 -220 86 -256')),
     px(
       'horns',
       'earN',
       6,
       { role: 'feature' },
-      ca('base', 86, -298, 84, -314, 7, 7),
-      sub(tuft('extra', [84, -310], [84, -324], 3, 20), 0.45),
+      ca('base', 98, -296, 100, -318, 7.5, 7.5),
+      ca('base', 112, -294, 120, -314, 7.5, 7.5),
+      sub(tuft('extra', [99, -312], [96, -336], 3, 22), 0.45),
+      sub(tuft('extra', [119, -308], [126, -330], 3, 22), 0.45),
     ),
-    pc('earF', 'earN', 6, ...earLeaf('base', 'second', [74, -292], [32, -306], 26, -6)),
+    pc('earF', 'earN', 6, ...earLeaf('base', 'second', [92, -290], [52, -300], 26, -6)),
     px(
       'head',
       'head',
       7,
       fur,
-      el('base', 94, -282, 38, 25, 18),
-      ...muzzle('second', 120, -266, 22, 21, { nose: 'extra', rot: 26 }),
-      ...earLeaf('base', 'second', [80, -298], [48, -330], 30, 6),
-      ...grain(62, -282, 32, -316, 18, -4),
+      el('base', 108, -280, 36, 23, 14),
+      ...muzzle('second', 134, -266, 19, 15, { rot: 22 }),
+      sub(el('extra', 147, -273, 10, 7.5), 0.4),
+      ...earLeaf('base', 'second', [92, -296], [64, -326], 30, 6),
     ),
   ],
   eyes: {
     style: 'oval',
     at: [
-      [96, -290],
-      [112, -287],
+      [110, -288],
+      [126, -285],
     ],
     size: 26,
   },
-  head: [94, -282],
-  mouth: [130, -258],
-  center: [-10, -160],
+  head: [108, -280],
+  mouth: [144, -258],
+  center: [-18, -152],
   motion: motion('sway', 'strike', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'horns'],
   hook: 'a full mane of golden grain ears running up a long neck',
-  k: 0.72,
-  dx: -6,
+  k: 0.71,
+  dx: -12,
 });
 
 export default {

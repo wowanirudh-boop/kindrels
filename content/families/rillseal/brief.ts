@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('rillseal'),
   version: 1,
   concept:
-    'A teal fur seal that hauls itself up the gravity waterfall; its long fore flippers trail ribbon fringes that catch the falling water.',
+    'A teal fur seal that hauls itself up the gravity waterfall; its long fore flippers run out into soft ribbon fins that curl like breaking water.',
   inspiration: [
     'fur seals hauling out on rocks, chest raised on long fore flippers',
     'ribbon streamers and rills of water running down a cliff face',
@@ -18,8 +18,8 @@ export const brief: FamilyBrief = {
   typeLogic: 'Water: a seal of the falling water; fins, drops and long ribbon curves.',
   palette: { base: '#4FA3B0', second: '#E6F3EF', accent: '#1F5C78', extra: '#A6E4EA' },
   typeCueSlot: 'base',
-  shapeCues: { water: 'fins, droplet spots and long ribbon curves trailing from the flippers' },
-  hook: 'long fore flippers trailing a fringe of pale water ribbons',
+  shapeCues: { water: 'a wave-curl ribbon fin, a ray-finned crest, droplet spots and long flipper curves' },
+  hook: 'long fore flippers whose digits run out into a pale ribbon fin curling like a breaking wave',
   anchors: [
     'a ray-finned crest down the back of the neck',
     'deep blue droplet spots',
@@ -34,14 +34,15 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'single form: chest raised high on one planted flipper, head turned up the waterfall',
+      change:
+        'single form: chest raised on planted fore flippers, hind flippers fanned flat on the ground, head turned up the waterfall',
       anatomy: ['fins', 'jaws', 'tail'],
     },
   ],
   lookAlikeWatch: [
     'Roster: Narwee and Spirewhal are the other sea mammals; Rillseal has fur, a neck crest and ribbon flippers, and no tusk.',
     'Archetypes avoided: a white seal with a horn; a sea lion balancing a ball; a mermaid-tailed seal.',
-    'The ribbons grow from the flipper edge as fringed skin, never worn.',
+    'The ribbon is flipper skin growing from the digits, never worn; it curls like water, not ice.',
   ],
   nameNotes: 'Rill (a small stream running down) + seal.',
   alternates: ['Rillfin', 'Cascaseal'],

@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'grows tall on long jointed legs with a deep body and a long neck; the grain mane runs the whole neck; adds leaf-tufted horn nubs',
+        'grows giraffe-tall on long slim legs, the neck reaching high to browse; five grain ears run the whole neck; adds leaf-tufted horns',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],

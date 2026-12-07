@@ -38,7 +38,10 @@ function limbG(sh: XY, elb: XY, wr: XY, t: number, hand: 'ground' | 'hang' | 'no
   const ang = (Math.atan2(elb[1] - sh[1], elb[0] - sh[0]) * 180) / Math.PI;
   const out = [
     ca('second', elb[0], elb[1], wr[0], wr[1], t * 0.74, t * 0.6),
-    sub(el('base', rd((sh[0] + elb[0]) / 2), rd((sh[1] + elb[1]) / 2), rd(len / 2 + t * 0.45), t, rd(ang)), 0.55),
+    sub(
+      el('base', rd((sh[0] + elb[0]) / 2), rd((sh[1] + elb[1]) / 2), rd(len / 2 + t * 0.45), t, rd(ang)),
+      0.55,
+    ),
     sub(tuft('base', [elb[0], elb[1] - t * 0.3], [elb[0] - t * 0.15, elb[1] + t * 0.85], 3, t * 1.4), 0.5),
   ];
   if (hand === 'ground') {
@@ -53,7 +56,15 @@ function limbG(sh: XY, elb: XY, wr: XY, t: number, hand: 'ground' | 'hang' | 'no
     for (let i = 0; i < fingers; i++)
       out.push(
         sub(
-          ca('second', wr[0], rd(wr[1] + t * 0.8), rd(wr[0] + (i - 1) * t * 0.4), rd(wr[1] + t * 1.8), 6, 5.5),
+          ca(
+            'second',
+            wr[0],
+            rd(wr[1] + t * 0.8),
+            rd(wr[0] + (i - 1) * t * 0.4),
+            rd(wr[1] + t * 1.8),
+            6,
+            5.5,
+          ),
           0.45,
         ),
       );
@@ -107,7 +118,9 @@ function cableTail(pts: P3[], from = 0.45) {
     if (bands < 5 && r >= 8 && (i - start) % 2 === 0) {
       bands++;
       const w = Math.max(r * 1.6, 18);
-      out.push(mk(pa('second', `M${P(-s, -r * 1.6)}L${P(-s, -r * 1.6 + w)}L${P(s, r * 1.0 + w)}L${P(s, r * 1.0)}Z`)));
+      out.push(
+        mk(pa('second', `M${P(-s, -r * 1.6)}L${P(-s, -r * 1.6 + w)}L${P(s, r * 1.0 + w)}L${P(s, r * 1.0)}Z`)),
+      );
     } else out.push(lw(`M${P(-r * 0.9, -r * 0.7)}L${P(r * 0.9, r * 0.5)}`, 0.6));
   }
   const [tx, ty, tr] = pts[pts.length - 1] as P3;
@@ -122,7 +135,9 @@ const apeHead = (cx: number, cy: number, r: number, brow = false) => [
   sub(tuft('base', [cx - r * 0.45, cy + r * 0.2], [cx - r * 1.15, cy + r * 0.5], 3, r * 0.7), 0.5),
   sub(tuft('base', [cx - r * 0.2, cy - r * 0.8], [cx - r * 0.95, cy - r * 1.05], 3, r * 0.6), 0.5),
   sub(el('accent', cx + r * 0.3, cy + r * 0.08, r * 0.68, r * 0.74), 0.55),
-  ...(brow ? [sub(lf('base', cx - r * 0.2, cy - r * 0.42, cx + r * 0.95, cy - r * 0.36, r * 0.34, -4), 0.5)] : []),
+  ...(brow
+    ? [sub(lf('base', cx - r * 0.2, cy - r * 0.42, cx + r * 0.95, cy - r * 0.36, r * 0.34, -4), 0.5)]
+    : []),
   ...muzzle('accent', cx + r * 0.58, cy + r * 0.42, r * 0.32, r * 0.25, { rot: -8 }),
   sub(el('second', cx + r * 0.8, cy + r * 0.28, 7, 5.5), 0.4),
 ];
@@ -289,7 +304,10 @@ const rungwarden = form({
       'body',
       3,
       fur,
-      pa('base', 'M-86 -96C-92 -132 -62 -170 -12 -186C30 -198 68 -180 72 -150C74 -118 52 -96 22 -86C-10 -76 -54 -62 -86 -96Z'),
+      pa(
+        'base',
+        'M-86 -96C-92 -132 -62 -170 -12 -186C30 -198 68 -180 72 -150C74 -118 52 -96 22 -86C-10 -76 -54 -62 -86 -96Z',
+      ),
       mk(pa('accent', 'M-44 -84C-20 -96 10 -104 40 -100C30 -86 8 -80 -16 -76C-30 -74 -40 -76 -44 -84Z')),
       ...coat([
         [-56, -130, 12],

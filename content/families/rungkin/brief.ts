@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   hook: 'a long prehensile tail twisted like braided cable that curls into a hook',
   anchors: [
     'a pale face disc ringed by grey fur',
-    'very long arms ending in dark hooked hands',
+    'very long arms in charcoal-plum gloves of fur, with long-fingered hands and matching feet',
     'dove grey-lavender fur with a cream chest',
   ],
   eyes: 'round with dark irises (gentle, curious); a small dark nose and a short smile',
