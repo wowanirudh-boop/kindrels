@@ -308,7 +308,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('mittenfold', 30, L.summit), // ice/light: misty summit meadows
-      slot('mimrime', 25, L.summit), // ice: frost-capped summit
+      slot('mimleaf', 25, L.summit), // ice: frost-capped summit
       slot('rushpip', 20, L.summit), // air: open sky
       slot('rheokit', 12, L.summit, 'uncommon', { weather: STORM }), // electric/dragon: storm ledges
       slot('rivglim', 12, L.summit, 'uncommon', { weather: FOG }), // metal/light: damp ledges
@@ -374,7 +374,7 @@ export const CANOPY_CATALOG: RegionCatalog = {
       'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
       'moxling moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
       'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
-      'maulpaw maulshine mindstomp mindquill mimrime mimfrost mittenfold mittenglow nectwade ' +
+      'maulpaw maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
       'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
       'nacrebrawl ohmspine',
   ),

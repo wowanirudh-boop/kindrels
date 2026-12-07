@@ -154,6 +154,7 @@ const tucked = (x: number, y: number): Prim[] => [
   ...claws('extra', [[x - 18, y + 8]], 8, 150, 0.3),
 ];
 
+/** Stage 1 perches leaning forward to watch the water: bill held level, tail cocked up behind. */
 const nimbdip = form({
   id: 'nimbdip',
   family,
@@ -162,31 +163,32 @@ const nimbdip = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-34, -52], 112, 132, 3, 40, 18)),
-    pc('feet', 'legFN', 1, ...foot(-14, -24), ...foot(10, -24)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.45 } }, el('base', -4, -70, 44, 52, -14)),
-    px('wing', 'wingN', 3, { marking: spots }, ...wing(-2, -98, -40, -36, 30)),
-    px('crest', 'crest', 4, { role: 'feature' }, ...crest(4, -172, 28, 30, 3)),
-    px('head', 'head', 5, {}, ...head(18, -134, 50)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(58, -132, 50, 26, 6)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-46, -84], 228, 256, 3, 56, 20, { shrink: 0.1 })),
+    pc('feet', 'legFN', 1, ...foot(-16, -26), ...foot(10, -26)),
+    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.45 } }, el('base', -6, -64, 56, 40, 14)),
+    px('wing', 'wingN', 3, { marking: { ...spots, size: 0.11 } }, ...wing(4, -88, -54, -70, 30)),
+    px('crest', 'crest', 4, { role: 'feature' }, ...crest(30, -142, 30, 30, 3)),
+    px('head', 'head', 5, {}, ...head(44, -104, 46)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(82, -104, 64, 26, 0)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [18, -142],
-      [44, -144],
+      [46, -112],
+      [70, -114],
     ],
-    size: 28,
+    size: 30,
     iris: 'extra',
   },
-  head: [18, -134],
-  mouth: [106, -126],
-  center: [-4, -70],
+  head: [44, -104],
+  mouth: [146, -104],
+  center: [-6, -64],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a short dagger bill and a tuft of crest on a round perched chick',
+  hook: 'a dagger bill held level on a forward-leaning perched chick with its tail cocked up',
   batch: 'P10',
-  k: 1.12,
+  k: 0.94,
+  dx: -14,
 });
 
 /** Stage 2 plunges bill-first: the body tilts 58 degrees down, wings folded back past the tail, feet tucked. */

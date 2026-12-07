@@ -13,7 +13,7 @@ export const brief: FamilyBrief = {
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['meadow islands under the gondola cables', 'drumming logs at the edge of the shelf woods'],
-  plan: 'avian',
+  plan: 'round',
   motion: 'bob idle; Pangroll pounces, Pangyron slams (a wing-drum shock)',
   typeLogic:
     'Metal: the plumage is hammered pewter in scalloped rows and the drumming rings like struck metal. Brass marks the bare skin: the eye comb and the throat sacs.',

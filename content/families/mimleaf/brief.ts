@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('mimrime'),
+  familyId: familyId('mimleaf'),
   version: 2,
   concept:
     'A frost leaf-tailed gecko of the cold cloud-forest summit: a flat, mottled lizard with a leaf-shaped tail, huge lidless eyes and splayed toe pads, whose frilled skin fringe along jaw, flanks and limbs is rimed into icicles so it vanishes against frosted bark.',
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'huge, lidless, coral iris with a vertical slit pupil, under a brow of small frost spikes',
   stages: [
     {
-      formId: formId('mimrime'),
-      name: 'Mimrime',
+      formId: formId('mimleaf'),
+      name: 'Mimleaf',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
       formId: formId('mimfrost'),
       name: 'Mimfrost',
       stage: 2,
-      from: formId('mimrime'),
+      from: formId('mimleaf'),
       cls: 'm',
       scale: 1,
       types: ['ice'],
@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a frilled lizard with a round neck frill (the fringe here is a row of icicle points along the jaw and flanks, not a ruff); an ice dragon (no wings, no horns); a chameleon (no curled prehensile tail, no turret eyes).',
   ],
   nameNotes:
-    'Mim(ic, for its bark camouflage) + rime (frost); mim + frost. Renamed from Mushrime/Mushfrost when the concept changed from a mushroom to a gecko.',
+    'Mim(ic, for its bark camouflage) + leaf (its leaf-shaped tail); mim + frost. Renamed from Mushrime/Mushfrost when the concept changed from a mushroom to a gecko (Mimrime was dropped: too close to Imprime).',
   alternates: ['Rimeleaf', 'Frostfringe'],
-  lore: 'Summit guides swear the frosted bark on the ruin trees blinks at them; a Mimrime has been there all night.',
+  lore: 'Summit guides swear the frosted bark on the ruin trees blinks at them; a Mimleaf has been there all night.',
 };

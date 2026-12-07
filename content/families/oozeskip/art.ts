@@ -38,7 +38,7 @@ function head(t: T, morrillo = false): { skull: Prim[]; ear: Prim[]; eyes: XY[];
     lw(`M${P(t, 78, 8)}Q${P(t, 64, 16)} ${P(t, 44, 14)}`, 0.8),
     // Nose pad high on the blunt front, with a nostril slit.
     sub(el('extra', ...t(72, -24), R(11 * k), R(7.5 * k), g + 20), 0.45),
-    lw(`M${P(t, 68, -26)}l${R(6 * k)} ${R(3 * k)}`, 0.7),
+    lw(`M${P(t, 66, -24)}L${P(t, 72, -20)}`, 0.7),
   ];
   if (morrillo) skull.push(sub(el('extra', ...t(36, -38), R(18 * k), R(8 * k), g), 0.5));
   const ear: Prim[] = [
@@ -82,7 +82,7 @@ const arm = (sh: XY, elb: XY, paw: XY, t: number, ang = 0) => [
   ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.8),
   sub(ca('base', elb[0], elb[1], paw[0], paw[1], t * 0.8, t * 0.65), 0.5),
   sub(el('base', paw[0], paw[1], t * 1.05, t * 0.72, ang), 0.5),
-  lw(`M${paw[0] + t * 0.3} ${paw[1] - t * 0.5}l${R(t * 0.4)} ${R(t * 0.5)}`, 0.6),
+  lw(`M${R(paw[0] + t * 0.3)} ${R(paw[1] - t * 0.5)}L${R(paw[0] + t * 0.7)} ${R(paw[1])}`, 0.6),
 ];
 
 /** A water drop (leaf pointing up-out from `a` to `b`). */
@@ -244,7 +244,7 @@ const oozebarrow = form({
         'base',
         'M-118 -40C-128 -100 -100 -140 -64 -156C-40 -204 14 -216 44 -184C70 -156 86 -122 84 -86C84 -60 64 -40 36 -34C-20 -26 -86 -26 -118 -40Z',
       ),
-      lw('M-38 -186l-6 -10M-18 -198l-2 -12M2 -202l4 -12M24 -192l8 -10', 0.7),
+      lw('M-36 -170L-41 -178M-18 -180L-20 -189M2 -183L5 -192M22 -174L28 -182', 0.7),
       sub(el('base', -84, -70, 40, 32, -20), 0.55),
       ...seams([
         [-100, -100, 11],

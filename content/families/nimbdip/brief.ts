@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air', 'water'],
       change:
-        'base: a small upright perched chick, big round head, short dagger bill, a small crest tuft, short tail pointing down',
+        'base: a small perched chick leaning forward to watch the water, big round head, the dagger bill held level, a small crest tuft, the short tail cocked up behind',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {

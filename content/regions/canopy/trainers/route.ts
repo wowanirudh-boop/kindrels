@@ -446,7 +446,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     story: 770,
     cls: 'naturalist',
     ai: 'strategist',
-    team: [m('mimrime'), m('mittenfold'), m('lampip')],
+    team: [m('mimleaf'), m('mittenfold'), m('lampip')],
     intro: 'Thirty winters on this summit. You are my first visitor this year.',
     defeat: 'Come back next winter.',
   }),

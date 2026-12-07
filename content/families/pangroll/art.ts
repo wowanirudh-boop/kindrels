@@ -61,7 +61,7 @@ function tips(root: XY, a0: number, a1: number, n: number, len: number, w: numbe
 const pangroll = form({
   id: 'pangroll',
   family,
-  plan: 'avian',
+  plan: 'round',
   cls: 's',
   palette,
   surface: 'metal',
@@ -126,7 +126,7 @@ const pangroll = form({
 const pangyron = form({
   id: 'pangyron',
   family,
-  plan: 'avian',
+  plan: 'round',
   cls: 'm',
   palette,
   surface: 'metal',

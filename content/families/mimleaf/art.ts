@@ -17,7 +17,7 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'mimrime';
+const family = 'mimleaf';
 /** Frost-cyan skin, rime white (belly, fringes, icicles), coral mouth, deep slate-blue mottling. */
 const palette = { base: '#7FD3E8', second: '#EEF8FB', accent: '#E8607A', extra: '#2E5E9E' };
 type XY = [number, number];
@@ -101,10 +101,10 @@ function leafTail(a: XY, b: XY, w: number, bend: number): Prim[] {
   ];
 }
 
-/* ---------------------------------------------------------------- stage 1: Mimrime (xs) */
+/* ---------------------------------------------------------------- stage 1: Mimleaf (xs) */
 
-const mimrime = form({
-  id: 'mimrime',
+const mimleaf = form({
+  id: 'mimleaf',
   family,
   batch: 'P09',
   plan: 'saurian',
@@ -408,6 +408,6 @@ const mimfrost = form({
 });
 
 export default {
-  provenance: provenance('content/families/mimrime/brief.ts', 'P09', 2),
-  arts: [mimrime, mimfrost],
+  provenance: provenance('content/families/mimleaf/brief.ts', 'P09', 2),
+  arts: [mimleaf, mimfrost],
 } satisfies FormArtModule;
