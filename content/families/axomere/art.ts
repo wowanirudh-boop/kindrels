@@ -645,7 +645,7 @@ const axoglow = form({
       { ...skin, belly: { fill: 'extra', depth: 0.3 } },
       el('base', -4, -98, 56, 25, -14),
       // Light: a gold lit rim along the back.
-      glowRim('second', -4, -98, 56, 25, 8, 190, 330),
+      glowRim('second', -4, -98, 56, 25, 7, 200, 325),
     ),
     px(
       'legs',
@@ -670,7 +670,7 @@ const axoglow = form({
       skin,
       ...head(66, -132, 36, 27, -10),
       // Light: the crown of the head catches the halo's light.
-      glowRim('extra', 66, -132, 36, 27, 8, 200, 320),
+      glowRim('extra', 66, -132, 36, 27, 7, 205, 315),
     ),
   ],
   eyes: {
