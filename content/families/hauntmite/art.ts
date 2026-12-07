@@ -90,7 +90,7 @@ function eyespot(x: number, y: number, rr: number, kind: 'dot' | 'lamp' | 'eclip
     return [
       sub(ci('second', x, y, rr * 1.3), 0.45),
       sub(ci('accent', x, y, rr), 0.4),
-      sub(ci('base', x + rr * 0.32, y - rr * 0.18, rr * 0.86), 0.4),
+      sub(ci('extra', x + rr * 0.32, y - rr * 0.18, rr * 0.86), 0.4),
     ];
   return [
     ...(kind === 'lamp' ? [star('accent', x, y, rr * 1.75, rr * 1.05, 8, 0.2)] : []),
@@ -381,13 +381,19 @@ const hauntcandle = form({
   hook: 'long lamp-eyed forewings swept back like a glider over two hindwing tails that hang down like candle smoke',
 });
 
-/** Branch: the dark wings wrap down round the body like a cloak, hooked crescent tips at the hem. */
+/** Branch palette: dimmed cream fur, violet wisps and rings, gold disc, near-black plum wings. */
+const umbraPal = { base: '#DCCB98', second: '#8C6FD8', accent: '#F4C64A', extra: '#2B2338' };
+
+/**
+ * Branch: the same moth, recoloured for the eclipse: near-black forewings spread wide in a
+ * symmetric crescent with hooked crescent tips, violet-hemmed, over lavender wisp hindwings.
+ */
 const hauntumbra = form({
   id: 'hauntumbra',
   family,
   plan: 'moth',
   cls: 'l',
-  palette: { base: '#3C3527', second: '#7F66C9', accent: '#F4DA86', extra: '#F1E4B0' },
+  palette: umbraPal,
   pieces: [
     px(
       'wingF',
@@ -395,54 +401,49 @@ const hauntumbra = form({
       1,
       {},
       pa(
-        'base',
-        'M30 -160C84 -160 116 -104 108 -36C106 -24 98 -16 86 -14C88 -24 84 -32 74 -32C62 -76 46 -116 26 -138Z',
+        'extra',
+        'M22 -150C52 -196 86 -236 120 -254C134 -260 144 -248 136 -234C128 -240 118 -240 110 -232C112 -194 92 -156 34 -132Z',
       ),
-      mk(pa('second', 'M108 -36C106 -24 98 -16 86 -14C88 -24 84 -32 74 -32C82 -48 96 -52 108 -46Z')),
+      mk(pa('second', 'M108 -232C108 -196 88 -160 30 -136L46 -112C96 -146 118 -186 128 -230Z')),
     ),
-    px('legs', 'legFN', 2, {}, ...legs(14, -70, 1)),
-    px('body', 'body', 3, fur, ...body(14, -150, 28, 26, [0, -80], 20)),
     px(
       'hind',
       'wingN',
-      4,
+      2,
       { role: 'feature' },
-      pa('base', 'M-60 -60Q-76 -40 -66 -16Q-50 -28 -40 -10Q-30 -26 -16 -14Q-12 -40 -20 -60Z'),
-      mk(pa('second', 'M-66 -16Q-50 -28 -40 -10Q-30 -26 -16 -14Q-16 -26 -20 -34Q-44 -36 -66 -30Z')),
-      wisp(-40, -12, 1.6, 30, 1.6, 6, 'base'),
+      pa('extra', 'M-2 -118C-50 -124 -94 -104 -96 -66C-78 -50 -36 -70 -4 -96Z'),
+      mk(pa('second', 'M-96 -66C-78 -52 -58 -60 -42 -72C-62 -76 -82 -74 -96 -66Z')),
+      wisp(-92, -66, 2.3, 40, 0.8, 6.5),
+      wisp(-66, -60, 1.9, 36, -0.8, 6),
+      wisp(-40, -72, 1.6, 30, 0.8, 5.5),
     ),
+    px('legs', 'legFN', 3, {}, ...legs(14, -110, 1.05)),
+    px('body', 'body', 4, fur, ...body(12, -134, 28, 30, [-10, -72], 21)),
     px(
       'fore',
       'wingN',
       5,
       { role: 'hook' },
       pa(
-        'base',
-        'M10 -170C-50 -176 -100 -120 -96 -42C-94 -26 -82 -14 -66 -10C-72 -20 -70 -30 -58 -34C-36 -70 -10 -120 18 -146Z',
+        'extra',
+        'M8 -148C-24 -190 -64 -240 -108 -262C-124 -270 -136 -256 -128 -242C-120 -248 -108 -248 -100 -240C-112 -200 -112 -152 -86 -118C-52 -114 -16 -126 4 -134Z',
       ),
-      mk(pa('second', 'M-96 -42C-94 -26 -82 -14 -66 -10C-72 -20 -70 -30 -58 -34C-70 -52 -86 -56 -96 -52Z')),
-      ...veins(8, -164, [-80, -60], [-40, -60]),
-      ...eyespot(-48, -110, 21, 'eclipse'),
+      mk(pa('second', 'M-100 -240C-112 -200 -112 -152 -86 -118L-58 -118C-84 -154 -86 -200 -82 -232Z')),
+      ...veins(6, -144, [-98, -232], [-80, -128]),
+      ...eyespot(-50, -184, 22, 'eclipse'),
     ),
-    px(
-      'head',
-      'head',
-      6,
-      fur,
-      ...head(30, -180, 26, [80, -250], [44, -256], 24),
-      sub(tuft('extra', [12, -164], [-4, -146], 4, 30), 0.45),
-    ),
+    px('head', 'head', 6, fur, ...head(36, -166, 26, [84, -232], [56, -242], 24)),
   ],
-  eyes: eyesAt(30, -180, 28, 'second'),
-  head: [30, -180],
-  mouth: [48, -162],
-  center: [6, -110],
-  k: 0.9,
+  eyes: eyesAt(36, -166, 28, 'second'),
+  head: [36, -166],
+  mouth: [54, -148],
+  center: [4, -140],
+  k: 0.88,
   dx: 0,
-  dy: -12,
+  dy: 0,
   motion: mo,
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'near-black wings wrapped round its body like a cloak, hook-tipped at the hem, with an eclipse eyespot: a violet ring and a dark disc over gold',
+  hook: 'the pale furred moth recoloured for an eclipse: near-black forewings spread in a crescent with hooked tips, an eclipse eyespot (a violet ring and a dark disc over gold) and lavender wisp hindwings',
 });
 
 export default {

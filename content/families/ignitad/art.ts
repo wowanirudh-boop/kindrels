@@ -21,8 +21,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'ignitad';
-/** Magenta-pink skin, cream belly, flame-orange gills, a violet eye-spot. */
-const palette = { base: '#D9548A', second: '#FBE3D4', accent: '#FF7A2F', extra: '#7B4FC9' };
+/** Ember-rose skin, warm cream belly, flame-orange gills, a violet eye-spot. */
+const palette = { base: '#E2475E', second: '#FFE6C4', accent: '#FF7A2F', extra: '#7B4FC9' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 type E = [number, number, number, number, number];
@@ -47,46 +47,55 @@ const fronds = (f: [number, number, number, number, number, number][], fill?: S,
   f.flatMap(([a, b, c, d, w, bend]) => frond([a, b], [c, d], w, bend, fill, core));
 
 /**
- * A sprawling newt leg: the upper limb angles out to a bent elbow (or knee), the forearm reaches
- * to a hand planted wide on the ground (gy), fingers spread flat. `dir` 1 points the hand forward.
+ * A newt limb: one smooth tapering tube from the shoulder (or hip) through the elbow (or knee) to
+ * the wrist, then a flat palm with `n` splayed fingers resting on the line `gy`. `dir` 1 points
+ * the hand forward. `up` turns the hand upright (raised hands): fingers fan upwards instead.
  */
 function leg(
   s: XY,
   e: XY,
   w: XY,
   r: number,
-  o: { dir?: 1 | -1; gy?: number; n?: number; fr?: number } = {},
+  o: { dir?: 1 | -1; gy?: number; n?: number; fr?: number; up?: boolean } = {},
 ): Prim[] {
   const dir = o.dir ?? 1;
   const gy = o.gy ?? 0;
   const n = o.n ?? 4;
   const fr = o.fr ?? 5.5;
-  const hx = w[0] + dir * 5;
   const out: Prim[] = [
-    ca('base', s[0], s[1], e[0], e[1], r, r * 0.85),
-    sub(ca('base', e[0], e[1], w[0], w[1], r * 0.8, r * 0.7), 0.5),
-    sub(ci('base', e[0], e[1], r * 0.9), 0.45),
-    sub(el('base', hx, gy - 7, r * 1.1, 7), 0.5),
+    pa(
+      'base',
+      tube([
+        [s[0], s[1], r],
+        [e[0], e[1], r * 0.82],
+        [w[0], w[1], r * 0.62],
+      ]),
+    ),
   ];
+  if (o.up) {
+    for (let i = 0; i < n; i++) {
+      const a = ((-90 + dir * (-35 + (i * 70) / Math.max(1, n - 1))) * Math.PI) / 180;
+      const len = 12 + r * 0.6;
+      out.push(
+        sub(ca('base', w[0], w[1], Math.round(w[0] + Math.cos(a) * len), Math.round(w[1] + Math.sin(a) * len), fr, fr * 0.9), 0.4),
+      );
+    }
+    out.push(sub(el('base', w[0], w[1] - 2, r * 0.8, r * 0.75), 0.45));
+    return out;
+  }
+  const hx = w[0] + dir * 5;
   for (let i = 0; i < n; i++) {
     const a = ((-70 + (i * 140) / Math.max(1, n - 1)) * Math.PI) / 180;
     const len = 13 + r * 0.5;
     const fy = gy - fr - 0.5;
     out.push(
       sub(
-        ca(
-          'base',
-          hx,
-          fy,
-          Math.round(hx + dir * Math.cos(a) * len),
-          Math.round(fy - Math.abs(Math.sin(a)) * 5),
-          fr,
-          fr,
-        ),
+        ca('base', hx, fy, Math.round(hx + dir * Math.cos(a) * len), Math.round(fy - Math.abs(Math.sin(a)) * 5), fr, fr),
         0.4,
       ),
     );
   }
+  out.push(sub(el('base', hx, gy - 7, r * 1.05, 7), 0.45));
   return out;
 }
 
@@ -173,8 +182,9 @@ function newt(n: Newt) {
       { belly: { fill: 'second', depth: 0.3 } },
       ...(n.neck ? [ca('base', ...(n.neck as [number, number, number, number, number, number]))] : []),
       el('base', hx, hy, hrx, hry, hrot),
-      mk(el('extra', n.spot[0], n.spot[1], 13, 8, hrot)),
-      mk(el(n.core, n.spot[0] + 1, n.spot[1], 7, 7, hrot)),
+      mk(el('extra', n.spot[0], n.spot[1], 16, 11, hrot)),
+      mk(el(n.core, n.spot[0] + 1, n.spot[1], 9.5, 7, hrot)),
+      mk(el('extra', n.spot[0] + 1, n.spot[1], 4, 4, hrot)),
       ln(n.mouth),
     ),
     px('gills', 'earN', 6, { role: 'hook' }, ...n.gillsN),

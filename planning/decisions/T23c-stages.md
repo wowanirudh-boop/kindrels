@@ -55,3 +55,24 @@ Each line: decision, then rationale.
 - **`scarBrow` changed once more, before any merge to main.** Its scar line started above the brow. Interior lines do not count toward the art bounds but do count toward rig layers, so the line spilled out of the rig frame (bakery test). It now runs inside the brow. This changes only this track's forms.
 - **threnwhelp's wing ribs end at 82% of the finger length** (was 92%), for the same reason.
 - **Bake identity.** Comparing art JSON, rig SVG and 48 px icon SVG against main 68d48bf, all 641 forms in families this track did not touch are byte-identical.
+
+## Art pass 2 (B1 round three), group B: 28 families
+
+The integrator assigned 28 families that failed B1 round three (`claude/B1c` 45b32e5, `planning/art-review/blind/after-t23c/pass-fail.tsv` and B1.md §12.3). The branch was fast-forwarded to main 3d5f9c0, which already contained this track's first pass.
+
+### Final-form lint now checks the body plan
+
+- **Rule.** A line is flagged when any one of these holds:
+  - the final's base hue drifts (ΔE ≥ 19, unchanged);
+  - a later stage keeps under 35% of stage 1's limb area (`limbKeep`; stage 1 must show at least 5% limbs);
+  - a later stage's limb-bone count changes by 3 or more (`limbDelta`).
+
+  Limb area is the share of the 64 px silhouette that only leg, arm and wing pieces cover.
+- **Posture class is reported, not flagged.** Posture class is taken from the art bounds: upright, level or long. Rearing finals change it by design, and the stage lint rewards exactly that. On the calibration data it added false flags and no hits.
+- **Calibration** on main 3d5f9c0 against B1 round three's 16 stage-break lines, out of 211 judged multi-form families:
+  - **Rule as shipped:** precision 0.53 (10 of 19 judged flags), recall 0.62 (10 of 16).
+  - **The integrator's six named lines** (ignitad, folihop, oozeskip, jadebud, oasthatch, rheokit): 6 of 6 caught.
+  - **Bar families:** 0 flagged.
+  - **For comparison:** the hue rule alone reaches precision 0.69 and recall 0.56, and misses oozeskip. oozeskip's legs shrink from 11% to 4% of its silhouette as it turns into a mound.
+- **Misses.** charlug, eonfern, fossipinch, humdrom, lomskitter and riftspin keep their limb area and hue but change species or read (for example a vehicle frame). Silhouette statistics cannot see that.
+- **Extra flags.** axomere, impkin, kuprapede, meltbead, narwee, nocivet, noxfuzz, quarrox and ulubell are typed branches or limbless-to-limbed changes that B1 did not call breaks. The lint stays a warning.

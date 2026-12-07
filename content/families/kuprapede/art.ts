@@ -12,6 +12,7 @@ import {
   po,
   provenance,
   px,
+  dustKick,
   sub,
 } from '../../art/plans/kit';
 
@@ -143,6 +144,35 @@ const body1: P[] = [
   [44, -58, 24],
 ];
 
+/** Terra cue: two broad puffs of spoil kicked up under the raised head, as it digs. */
+const dirt = (x: number, r: number): Prim[] => dustKick('extra', [x, 0], r, 1, 2);
+
+/**
+ * Kuprocoil's head shield: a broad hammered-copper shovel plate over the brow, lipped in verdigris
+ * and banded with soil, that it ploughs through ore ground with.
+ */
+function shield(x: number, y: number): Prim[] {
+  return [
+    pa(
+      'base',
+      `M${x - 36} ${y - 14}Q${x - 30} ${y - 50} ${x + 10} ${y - 56}Q${x + 52} ${y - 60} ${x + 70} ${y - 34}L${x + 66} ${y - 20}Q${x + 30} ${y - 30} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Z`,
+    ),
+    sub(
+      pa(
+        'second',
+        `M${x + 70} ${y - 34}L${x + 66} ${y - 20}Q${x + 30} ${y - 30} ${x - 4} ${y - 22}Q${x - 22} ${y - 18} ${x - 36} ${y - 14}Q${x - 26} ${y - 30} ${x - 2} ${y - 35}Q${x + 34} ${y - 44} ${x + 70} ${y - 34}Z`,
+      ),
+      0.45,
+    ),
+  ];
+}
+
+/** Tail forceps: a pair of hooked umber pincers on the last ring. */
+const forceps = (x: number, y: number, len: number): Prim[] => [
+  ...claws('accent', [[x, y - 5]], len, -18, 0.55),
+  ...claws('accent', [[x, y + 5]], len, 18, -0.55),
+];
+
 const kuprapede = form({
   id: 'kuprapede',
   family,
@@ -171,6 +201,7 @@ const kuprapede = form({
     px('soil', 'body', 3, { surface: 'stone' }, crust(body1, 0, 5, 0.72)),
     pc('legs', 'legFN', 4, ...legs(body1, true, 0, [0])),
     px('head', 'head', 5, { surface: 'chitin' }, ...head(70, -86, 1, -24)),
+    px('dirt', 'root', 6, { surface: 'stone' }, ...dirt(84, 13)),
   ],
   eyes: {
     style: 'bead',
@@ -238,6 +269,7 @@ const kuprocoil = form({
   surface: 'chitin',
   pieces: [
     pc('legsF', 'legBF', 1, ...legs(body2, false, -8, [0, 1, 2, 3, 5, 7, 8, 9, 10, 11])),
+    pc('forceps', 'tail2', 2, ...forceps(-60, -74, 24)),
     pc(
       'antF',
       'earF',
@@ -263,10 +295,12 @@ const kuprocoil = form({
         [8, -166, 18],
       ]),
     ),
-    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2), ...ridges(body2, 3)),
+    px('body', 'body', 3, { surface: 'metal', role: 'hook' }, ...rings(body2), ...ridges(body2, 4)),
     px('soil', 'body', 3, { surface: 'stone' }, crust(body2, 3, 8, 0.72)),
     pc('legs', 'legFN', 4, ...legs(body2, true, 0, [0, 1, 2, 10, 11])),
     px('head', 'head', 5, { surface: 'chitin' }, ...head(64, -172, 1.05, -10)),
+    px('shield', 'head', 6, { surface: 'metal', role: 'feature' }, ...shield(64, -172)),
+    px('dirt', 'root', 6, { surface: 'stone' }, ...dirt(84, 15)),
   ],
   eyes: {
     style: 'bead',
