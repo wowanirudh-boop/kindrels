@@ -88,6 +88,10 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   let touch: TouchControls | null = null;
   if (isTouch()) {
+    // The touch controls bring their own Menu button (top right): keep only the wallet, top left.
+    menuBtn.style.display = 'none';
+    bar0.style.right = '';
+    bar0.style.left = 'calc(var(--kr-safe-left, 0px) + 8px)';
     touch = touchControls(kit);
     root.append(touch.el);
   }

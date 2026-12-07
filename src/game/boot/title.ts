@@ -4,7 +4,8 @@
  *
  * Saves live in one slot in the browser's localStorage (src/platform/storage), in the save
  * envelope (src/engine/save). Test-hook builds also read `&seed=<n>`, `&speed=<n>` and
- * `&start=<area>,<x>,<y>` (a new game starts there; a Tidewater start books the expedition).
+ * `&start=<area>,<x>,<y>` (a new game starts there; a Tidewater start books the expedition)
+ * and `&items=<id>:<n>,…` (the new game's bag counts for those items).
  */
 import type Phaser from 'phaser';
 import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
@@ -116,6 +117,15 @@ export function mountTitle(
       }
       g.world.set(w);
     }
+    const extra = test ? params.get('items') : null;
+    if (extra) {
+      const items = { ...g.items() } as Record<string, number>;
+      for (const part of extra.split(',')) {
+        const [id, n] = part.split(':');
+        if (id) items[id] = Number(n ?? 1) || 1;
+      }
+      g.setItems(items);
+    }
     g.chooseStarter(await pickStarter(kit, g));
     await g.saveTo();
     play(g);
@@ -155,10 +165,15 @@ export function mountTitle(
   );
   root.append(panel);
   // Continue only when a save exists.
-  contBtn.hidden = true;
+  // (`hidden` alone loses to the button's display rule.)
+  const showCont = (on: boolean) => {
+    contBtn.hidden = !on;
+    contBtn.style.display = on ? '' : 'none';
+  };
+  showCont(false);
   void system.load(SLICE_SAVE_SLOT).then((r) => {
-    contBtn.hidden = r.status !== 'ok';
-    (contBtn.hidden ? newBtn : contBtn).focus();
+    showCont(r.status === 'ok');
+    (r.status === 'ok' ? contBtn : newBtn).focus();
   });
 
   function dispose() {
