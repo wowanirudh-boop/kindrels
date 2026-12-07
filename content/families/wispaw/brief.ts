@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds giant-tree forest canopy', 'mossy roots of the origin tree at dusk'],
   plan: 'climber',
-  motion: 'sway idle on its long arms; Wispaw pounces, Wispectre swoops down from a branch',
+  motion: 'sway idle on its long arms; Wispaw pounces, Wispector swoops down from a branch',
   typeLogic:
     'Ghost: a creature named for the spirits of the dead, pale as mist, its tail fading into vapour and, when grown, glowing like a lantern carried at night.',
   palette: { base: '#A8B8D8', second: '#EEF0F8', accent: '#6C5A9E', extra: '#3E3C5C' },
@@ -29,7 +29,7 @@ export const brief: FamilyBrief = {
     'huge round night eyes with violet irises',
     'long arms that reach the ground, a crouching hind leg',
   ],
-  eyes: 'large and round with violet irises (night sight); Wispectre narrows them to keen eyes',
+  eyes: 'large and round with violet irises (night sight); Wispector narrows them to keen eyes',
   stages: [
     {
       formId: formId('wispaw'),
@@ -43,8 +43,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
     {
-      formId: formId('wispectre'),
-      name: 'Wispectre',
+      formId: formId('wispector'),
+      name: 'Wispector',
       stage: 2,
       from: formId('wispaw'),
       cls: 'l',
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple ghost blob with a wide grin and floating hands; a pink psychic cat-monkey with a long thin tail; a monkey with a hand on the end of its tail.',
     'No floating disembodied parts: the arms, legs and tail are all attached and jointed.',
   ],
-  nameNotes: 'Wisp + paw; wisp + spectre. Both share the Wisp- prefix; no other family uses it.',
+  nameNotes: 'Wisp + paw; wisp + spectre + -or. Both share the Wisp- prefix; no other family uses it.',
   alternates: ['Mistlemur', 'Hazepaw', 'Lanternlemur'],
-  lore: 'Travellers lost in the giant-tree forest follow a small swinging light; it is a Wispectre, and it leads them home if they are quiet.',
+  lore: 'Travellers lost in the giant-tree forest follow a small swinging light; it is a Wispector, and it leads them home if they are quiet.',
 };

@@ -213,8 +213,8 @@ const vanaroll = iso({
   hook: 'a ball of overlapping gunmetal plates edged in rust-ore, a little face and antennae peeking out under the front',
 });
 
-const vanabastion = iso({
-  id: 'vanabastion',
+const vanbastion = iso({
+  id: 'vanbastion',
   cls: 'm',
   c: [-12, -80, 96, 66],
   apex: [-8, -24],
@@ -233,5 +233,5 @@ const vanabastion = iso({
 
 export default {
   provenance: provenance('content/families/vanaroll/brief.ts', 'p15', 1),
-  arts: [vanaroll, vanabastion],
+  arts: [vanaroll, vanbastion],
 } satisfies FormArtModule;

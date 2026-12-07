@@ -13,8 +13,8 @@ import {
   provenance,
   px,
   sub,
-  tuft,
   tube,
+  tuft,
 } from '../../art/plans/kit';
 
 const family = 'wetstilt';

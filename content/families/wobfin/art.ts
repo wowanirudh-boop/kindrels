@@ -16,7 +16,7 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'wadefin';
+const family = 'wobfin';
 /** Sea-teal skin, cream belly and fin webs, amber fin rays and eyes, deep teal spots. */
 const palette = { base: '#4C9A8E', second: '#F2E6C8', accent: '#F0B048', extra: '#2E5E58' };
 const skin = { surface: 'glossy' } as const;
@@ -52,8 +52,8 @@ const lobeFin = (s: XY, e: XY, r: number, fanLen: number, dir: 1 | -1 = 1) => [
 const mouth = (x0: number, y0: number, x1: number, y1: number) =>
   lw(`M${x0} ${y0}Q${(x0 + x1) / 2} ${y1 + 6} ${x1} ${y1}`, 0.9);
 
-const wadefin = form({
-  id: 'wadefin',
+const wobfin = form({
+  id: 'wobfin',
   family,
   plan: 'pinniped',
   cls: 's',
@@ -138,8 +138,8 @@ const stub = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
     dir,
   });
 
-const wadestep = form({
-  id: 'wadestep',
+const wobstride = form({
+  id: 'wobstride',
   family,
   plan: 'pinniped',
   cls: 'm',
@@ -228,8 +228,8 @@ const teeth = (x0: number, x1: number, y: number, n: number) =>
     return sub(po('second', x - 6, y - 2, x + 6, y - 2, x, y + 11), 0.4);
   });
 
-const wademaw = form({
-  id: 'wademaw',
+const wobmaw = form({
+  id: 'wobmaw',
   family,
   plan: 'pinniped',
   cls: 'l',
@@ -320,6 +320,6 @@ const wademaw = form({
 });
 
 export default {
-  provenance: provenance('content/families/wadefin/brief.ts', 'p15', 1),
-  arts: [wadefin, wadestep, wademaw],
+  provenance: provenance('content/families/wobfin/brief.ts', 'p15', 1),
+  arts: [wobfin, wobstride, wobmaw],
 } satisfies FormArtModule;

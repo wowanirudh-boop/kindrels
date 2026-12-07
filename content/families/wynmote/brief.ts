@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('wanemote'),
+  familyId: familyId('wynmote'),
   version: 1,
   concept:
     'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, the sun spot becomes an eclipse ringed by a gold corona.',
@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds primeval glacier, on clear nights', 'ice caves at the glacier edge'],
   plan: 'moth',
-  motion: 'hover idle with slow wing beats; swoops; Waneclipse beats slower and heavier',
+  motion: 'hover idle with slow wing beats; swoops; Wynclipse beats slower and heavier',
   typeLogic:
     'Light: the pale day half of its wings and the gold sun that shines on them. Dark: the night half, deep blue-black with a crescent moon, and the eclipse that darkens the sun when it grows.',
   palette: { base: '#F0E6C8', second: '#262C4A', accent: '#E0B040', extra: '#B8C0E4' },
@@ -33,8 +33,8 @@ export const brief: FamilyBrief = {
   eyes: 'large dark compound eyes with a soft highlight',
   stages: [
     {
-      formId: formId('wanemote'),
-      name: 'Wanemote',
+      formId: formId('wynmote'),
+      name: 'Wynmote',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -44,10 +44,10 @@ export const brief: FamilyBrief = {
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
-      formId: formId('waneclipse'),
-      name: 'Waneclipse',
+      formId: formId('wynclipse'),
+      name: 'Wynclipse',
       stage: 2,
-      from: formId('wanemote'),
+      from: formId('wynmote'),
       cls: 'l',
       scale: 1,
       types: ['light', 'dark'],
@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a purple poison moth with big compound eyes and fuzzy body scales; a fluffy white ice moth with frosted wings; a vivid patterned butterfly with regional wing patterns.',
     'The sun and moon are wing eye-spots, never stickers or a face on the wings.',
   ],
-  nameNotes: 'Wane (the waning moon) + mote; wane + eclipse. Both share the Wane- prefix.',
+  nameNotes: 'Wyn (an old letter-name, a soft night sound) + mote; wyn + eclipse. Both share the Wyn- prefix.',
   alternates: ['Duskmoth', 'Halfmoon', 'Eclipsette'],
-  lore: 'On the glacier they say a Waneclipse folding its wings is what makes the short night fall.',
+  lore: 'On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
 };

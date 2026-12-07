@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('whamlet'),
+  familyId: familyId('whamling'),
   version: 1,
   concept:
     'A dome-headed dinosaur of the ancient grassland that settles every argument by head-butting: a small biped with a thick bony dome that grows into a charging bruiser with a spiked, ringed dome.',
@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds ancient grassland', 'First Wilds fossil cliffs (foot of the cliffs)'],
   plan: 'theropod',
-  motion: 'Whamlet breathes in a bouncy stance and lunges head first; Whamdome breathes low and slams',
+  motion: 'Whamling breathes in a bouncy stance and lunges head first; Whamdome breathes low and slams',
   typeLogic:
     'Fighting: it fights with its whole body behind one blow. The shape cue is a big trapezoid stance on strong feet and a battering dome; the colour cue is the warm burnt-orange hide.',
   palette: { base: '#D2603A', second: '#F2E2C0', accent: '#7E2E22' },
@@ -33,8 +33,8 @@ export const brief: FamilyBrief = {
   eyes: 'stern, with dark rust irises, set just under the dome rim',
   stages: [
     {
-      formId: formId('whamlet'),
-      name: 'Whamlet',
+      formId: formId('whamling'),
+      name: 'Whamling',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -47,7 +47,7 @@ export const brief: FamilyBrief = {
       formId: formId('whamdome'),
       name: 'Whamdome',
       stage: 2,
-      from: formId('whamlet'),
+      from: formId('whamling'),
       cls: 'l',
       scale: 1,
       types: ['fighting'],
@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
     'Not a horned ram: the dome is smooth and rounded with knobs and spikes on its rim, never curled horns.',
     'Archetypes avoided: a round pink head-banger with a helmet; a grey rhino-headed biped with a drill horn.',
   ],
-  nameNotes: 'Wham + -let; wham + dome. Shared "Wham" prefix.',
+  nameNotes: 'Wham + -ling; wham + dome. Shared "Wham" prefix.',
   alternates: ['Thudlet', 'Domebash'],
   lore: 'Whamdomes butt heads on the grassland at dawn; the sound carries to the fossil cliffs, where the old rings in their domes are read like tree rings.',
 };

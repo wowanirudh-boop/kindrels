@@ -15,7 +15,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'wanemote';
+const family = 'wynmote';
 const palette = { base: '#F0E6C8', second: '#262C4A', accent: '#E0B040', extra: '#B8C0E4' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
@@ -106,8 +106,8 @@ function moth(m: Moth): ArtPiece[] {
   ];
 }
 
-const wanemote = form({
-  id: 'wanemote',
+const wynmote = form({
+  id: 'wynmote',
   family,
   plan: 'moth',
   cls: 's',
@@ -171,8 +171,8 @@ const wanemote = form({
   hook: 'a furry moon-white moth whose wings are half day and half night: a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon',
 });
 
-const waneclipse = form({
-  id: 'waneclipse',
+const wynclipse = form({
+  id: 'wynclipse',
   family,
   plan: 'moth',
   cls: 'l',
@@ -237,6 +237,6 @@ const waneclipse = form({
 });
 
 export default {
-  provenance: provenance('content/families/wanemote/brief.ts', 'p15', 1),
-  arts: [wanemote, waneclipse],
+  provenance: provenance('content/families/wynmote/brief.ts', 'p15', 1),
+  arts: [wynmote, wynclipse],
 } satisfies FormArtModule;

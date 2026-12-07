@@ -9,11 +9,7 @@ type XY = [number, number];
 
 /** A walking leg (femur, tibia, tarsus) with a broad petal lobe on its femur (the family hook). */
 const petalLeg = (hip: XY, knee: XY, foot: XY, lobe: number, bend: number) => [
-  ...jointLeg(
-    'base',
-    [hip, knee, [foot[0], -16], [foot[0] + (foot[0] > knee[0] ? 16 : -16), -6]],
-    7.5,
-  ),
+  ...jointLeg('base', [hip, knee, [foot[0], -16], [foot[0] + (foot[0] > knee[0] ? 16 : -16), -6]], 7.5),
   sub(lf('base', hip[0], hip[1] + 4, knee[0], knee[1] + 4, lobe, bend), 0.5),
 ];
 

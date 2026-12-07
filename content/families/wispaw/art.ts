@@ -166,8 +166,8 @@ const wispaw = form({
   hook: 'a big-eyed ghost lemur crouched on long arms, its violet-ringed tail curled into a spiral that frays into mist',
 });
 
-const wispectre = form({
-  id: 'wispectre',
+const wispector = form({
+  id: 'wispector',
   family,
   plan: 'climber',
   cls: 'l',
@@ -296,5 +296,5 @@ const wispectre = form({
 
 export default {
   provenance: provenance('content/families/wispaw/brief.ts', 'p15', 1),
-  arts: [wispaw, wispectre],
+  arts: [wispaw, wispector],
 } satisfies FormArtModule;

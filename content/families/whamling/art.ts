@@ -1,7 +1,21 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, limb, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
-const family = 'whamlet';
+const family = 'whamling';
 /** Burnt orange hide, cream bone dome and belly, dark rust back stripes and claws. */
 const palette = { base: '#D2603A', second: '#F2E2C0', accent: '#7E2E22' };
 const hide = { surface: 'matte' } as const;
@@ -44,8 +58,8 @@ const arm = (s: XY, e: XY, t: number) => [
   ),
 ];
 
-const whamlet = form({
-  id: 'whamlet',
+const whamling = form({
+  id: 'whamling',
   family,
   plan: 'theropod',
   cls: 's',
@@ -226,6 +240,6 @@ const whamdome = form({
 });
 
 export default {
-  provenance: provenance('content/families/whamlet/brief.ts', 'p15', 1),
-  arts: [whamlet, whamdome],
+  provenance: provenance('content/families/whamling/brief.ts', 'p15', 1),
+  arts: [whamling, whamdome],
 } satisfies FormArtModule;

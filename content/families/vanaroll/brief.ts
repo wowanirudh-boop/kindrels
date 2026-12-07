@@ -15,9 +15,9 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds fossil cliffs', 'the scree slopes below the cliffs'],
   plan: 'round',
-  motion: 'Vanaroll bobs and pounces (rolls into foes); Vanabastion breathes and slams',
+  motion: 'Vanaroll bobs and pounces (rolls into foes); Vanbastion breathes and slams',
   typeLogic:
-    'Metal: it eats iron ore out of the cliff rock and grows gunmetal plates, rusting at the edges. Rock: its plates bond with cliff stone, and Vanabastion grows rock spikes on them.',
+    'Metal: it eats iron ore out of the cliff rock and grows gunmetal plates, rusting at the edges. Rock: its plates bond with cliff stone, and Vanbastion grows rock spikes on them.',
   palette: { base: '#7A8698', second: '#D4DAE2', accent: '#C0652F', extra: '#8C7A62' },
   typeCueSlot: 'base',
   shapeCues: {
@@ -44,8 +44,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'shell'],
     },
     {
-      formId: formId('vanabastion'),
-      name: 'Vanabastion',
+      formId: formId('vanbastion'),
+      name: 'Vanbastion',
       stage: 2,
       from: formId('vanaroll'),
       cls: 'm',
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
     'Not a boulder or a ball with a face: plate seams, many jointed legs, antennae and tail prongs stay visible.',
     'Archetypes avoided: a rock boulder with arms; a steel-armoured bug that rolls into a spiky wheel; a spiked iron shell creature with a single eye.',
   ],
-  nameNotes: 'Vana (vanadium, an iron alloy metal) + roll; vana + bastion. Shared Vana- prefix.',
+  nameNotes: 'Vana (vanadium, an iron alloy metal) + roll; Van + bastion (shortened to three syllables). Shared Van- prefix.',
   alternates: ['Ironroll', 'Platepill'],
   lore: 'Climbers on the fossil cliffs check every round stone before they grab it; some of them have legs.',
 };

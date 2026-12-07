@@ -30,7 +30,8 @@ export const brief: FamilyBrief = {
     'four glacier-ice spires, the tallest with a cyan core',
     'a blunt deep-slate head under a plated stone cap',
     'a spiked stone club tail',
-    'thick column legs with blunt ice-white nails',
+    'a fringe of icicles hanging from the shell rim',
+    'thick column legs with padded, toed feet',
   ],
   eyes: 'stern, small, ice-cyan irises, under the head cap',
   stages: [
@@ -42,7 +43,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'rock'],
       change:
-        'legendary single form: domed hex-plated shell with ice spires (hook), plated head cap, spiked club tail and column legs (legendary: four features allowed)',
+        'legendary single form: domed hex-plated shell with ice spires (hook), plated head cap and spiked club tail (features), plus a fringe of icicles under the shell rim as the legendary extra detail',
       anatomy: ['shell', 'legs', 'tail'],
     },
   ],

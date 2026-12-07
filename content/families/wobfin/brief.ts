@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('wadefin'),
+  familyId: familyId('wobfin'),
   version: 1,
   concept:
     'The first fish to walk, in three steps: a lobe-finned fish that props itself up on two fleshy fins at the tide line, a fish-amphibian whose fins have turned into stubby toed legs, and a big flat-headed amphibian with a wide maw that still swims with its fin tail.',
@@ -33,8 +33,8 @@ export const brief: FamilyBrief = {
   eyes: 'round with amber irises, high on the head (stern at stage 3)',
   stages: [
     {
-      formId: formId('wadefin'),
-      name: 'Wadefin',
+      formId: formId('wobfin'),
+      name: 'Wobfin',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -44,10 +44,10 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
-      formId: formId('wadestep'),
-      name: 'Wadestep',
+      formId: formId('wobstride'),
+      name: 'Wobstride',
       stage: 2,
-      from: formId('wadefin'),
+      from: formId('wobfin'),
       cls: 'm',
       scale: 1,
       types: ['water', 'normal'],
@@ -57,10 +57,10 @@ export const brief: FamilyBrief = {
       branchNote: 'Suggested condition: level 18.',
     },
     {
-      formId: formId('wademaw'),
-      name: 'Wademaw',
+      formId: formId('wobmaw'),
+      name: 'Wobmaw',
       stage: 3,
-      from: formId('wadestep'),
+      from: formId('wobstride'),
       cls: 'l',
       scale: 1,
       types: ['water', 'normal'],
@@ -75,7 +75,8 @@ export const brief: FamilyBrief = {
     'Not a pink smiling salamander with feathery gills: no external gills, a long fish body and fringed back fins.',
     'Archetypes avoided: a giant blue sea serpent-fish; a sad brown flat fish lying on the sea floor.',
   ],
-  nameNotes: 'Wade + fin; wade + step; wade + maw. Shared "Wade" prefix: the walk out of the water.',
-  alternates: ['Mudlobe', 'Tidewalker'],
-  lore: 'Fossil-cliff scholars say every walking Kindrel owes its first step to a Wadefin hauling itself up the estuary mud.',
+  nameNotes:
+    'Wob (the wobbling first steps) + fin; wob + stride; wob + maw. Shared "Wob" prefix: the walk out of the water.',
+  alternates: ['Mudlobe', 'Tidewalker', 'Wadefin'],
+  lore: 'Fossil-cliff scholars say every walking Kindrel owes its first step to a Wobfin hauling itself up the estuary mud.',
 };

@@ -13,6 +13,7 @@ import {
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -93,16 +94,18 @@ function vane(
   return out;
 }
 
-interface Glider {
+interface Drake {
   id: string;
   cls: 's' | 'l';
+  /** Body centre and half size (level, crouched). */
   body: [number, number, number, number];
+  /** Head centre and skull radius. */
   head: [number, number, number];
   hip: XY;
   knee: XY;
   ankle: XY;
-  /** Wing span unit. */
-  wl: number;
+  /** Wing: [primary count, primary length], wrist offset from the shoulder, secondaries' tip offset from the wrist. */
+  wing: [XY, XY, XY];
   tail: XY;
   flame?: boolean;
   k: number;
@@ -111,24 +114,32 @@ interface Glider {
   hook: string;
 }
 
-function glider(o: Glider) {
+function drake(o: Drake) {
   const [bx, by, brx, bry] = o.body;
   const [hx, hy, hr] = o.head;
-  const L = o.wl;
   const fl = !!o.flame;
-  const sh: XY = [r1(bx + brx * 0.45), r1(by - bry * 0.55)];
-  const wing = (s: XY, f: number, tips: boolean) =>
-    vane(
-      s,
-      add(s, -0.02 * L * f, -0.8 * L * f),
-      add(s, -0.72 * L * f, -1.0 * L * f),
-      add(s, -0.46 * L * f, -0.04 * L),
-      4,
-      13,
-      fl,
-      tips,
-      tips,
-    );
+  const sh: XY = [r1(bx + brx * 0.3), r1(by - bry * 0.7)];
+  const [wo, to, eo] = o.wing;
+  const [pn, pl] = wo;
+  const wr = add(sh, to[0], to[1]);
+  /** A raised wing: an inner vane of secondaries from shoulder to wrist and primaries fanning up and back from the wrist. */
+  const wing = (s0: XY, f: number, tips: boolean): Prim[] => {
+    const w = add(s0, to[0] * f, to[1] * f);
+    const out: Prim[] = [];
+    for (let i = 0; i < pn; i++) {
+      const a = ((176 + (58 * i) / (pn - 1)) * Math.PI) / 180;
+      const len = pl * f * (1 - 0.28 * Math.abs(i / (pn - 1) - 0.35));
+      const e: XY = [r1(w[0] + Math.cos(a) * len), r1(w[1] + Math.sin(a) * len)];
+      out.push(sub(lf('base', w[0], w[1], e[0], e[1], 17, 3), 0.45));
+      if (tips) {
+        const m: XY = [r1(w[0] + Math.cos(a) * len * (fl ? 0.62 : 0.72)), r1(w[1] + Math.sin(a) * len * (fl ? 0.62 : 0.72))];
+        const e2: XY = fl ? [r1(e[0] + Math.cos(a) * 14), r1(e[1] + Math.sin(a) * 14)] : e;
+        out.push(sub(lf('accent', m[0], m[1], e2[0], e2[1], 14, fl ? 6 : 1), 0.4));
+      }
+    }
+    out.push(...vane(s0, w, add(w, eo[0] * f, eo[1] * f), add(s0, -30 * f, 8), 3, 12, fl, tips, false));
+    return out;
+  };
   const leg = (dx: number) =>
     limb({
       hip: add(o.hip, dx, 0),
@@ -139,12 +150,18 @@ function glider(o: Glider) {
       fill: 'base',
       foot: 'sole',
       footFill: 'extra',
-      footLen: 30,
+      footLen: 32,
       claws: 'extra',
     });
   const shin: XY = [r1((o.knee[0] + o.ankle[0]) / 2), r1((o.knee[1] + o.ankle[1]) / 2)];
   const [tx, ty] = o.tail;
-  const wr = add(sh, -0.02 * L, -0.8 * L);
+  // Snout: long and narrow, upper jaw over a soot lower jaw, three small teeth.
+  const sx = hx + hr * 0.7;
+  const teeth = [0.35, 0.6, 0.85].map((f) => {
+    const x = r1(sx + hr * 1.5 * f);
+    const y = r1(hy + hr * 0.5 - f * 3);
+    return sub(lf('second', x, y - 2, x - 2, y + 10, 12.5, 0), 0.35);
+  });
   return form({
     id: o.id,
     family,
@@ -154,66 +171,61 @@ function glider(o: Glider) {
     palette,
     surface: 'fur',
     pieces: [
-      pc('wingF', 'wingF', 1, ...wing(add(sh, -14, -6), 0.84, false)),
-      pc('legF', 'legBF', 1, ...leg(-14)),
+      pc('wingF', 'wingF', 1, ...wing(add(sh, -18, -10), 0.82, false)),
+      pc('legF', 'legBF', 1, ...leg(-16)),
       px(
         'tail',
         'tail1',
         2,
         { role: 'feature' },
-        ...vane(
-          [tx + 34, ty - 2],
-          [tx + 6, ty - 18],
-          [tx - 34, ty + 4],
-          [tx + 8, ty + 20],
-          3,
-          12,
-          false,
-          true,
-          false,
-        ),
-        ca('base', bx - brx * 0.6, by - 2, tx + 4, ty, bry * 0.55, 10),
-        lw(`M${r1(bx - brx * 0.8)} ${r1(by - bry * 0.45)}L${tx + 10} ${ty - 4}`, 0.6),
+        ...vane([tx + 40, ty - 2], [tx + 8, ty - 22], [tx - 30, ty + 2], [tx + 8, ty + 22], 3, 12, fl, true, false),
+        ca('base', bx - brx * 0.7, by - 2, tx + 10, ty, bry * 0.6, 10),
+        lw(`M${r1(bx - brx * 0.9)} ${r1(by - bry * 0.45)}L${tx + 16} ${ty - 4}`, 0.6),
       ),
       px(
         'legwing',
         'legBN',
         3,
         { role: 'feature' },
-        ...vane(
-          add(shin, 2, 10),
-          add(shin, 4, -18),
-          add(shin, -0.58 * L, -4),
-          add(shin, -10, 26),
-          3,
-          12,
-          fl,
-          true,
-          false,
-        ),
+        ...vane(add(shin, 4, 8), add(shin, 2, -20), add(shin, -50, -10), add(shin, -12, 22), 3, 12, fl, true, false),
       ),
       px(
         'body',
         'body',
         4,
         { belly: { fill: 'second', depth: 0.34 } },
-        el('base', bx, by, brx, bry, -8),
-        ca('base', sh[0] - 4, sh[1] + 8, hx - hr * 0.4, hy + hr * 0.4, bry * 0.62, hr * 0.62),
+        el('base', bx, by, brx, bry, -4),
+        pa(
+          'base',
+          tube([
+            [sh[0] - 6, sh[1] + 10, bry * 0.7],
+            [sh[0] + 16, sh[1] - 12, bry * 0.5],
+            [hx - hr * 0.4, hy + hr * 0.3, hr * 0.55],
+          ]),
+        ),
       ),
       pc('leg', 'legBN', 5, ...leg(0)),
       px(
         'head',
         'head',
         6,
-        { belly: { fill: 'second', depth: 0.3 } },
-        el('base', hx, hy, hr, hr * 0.86),
-        sub(el('base', hx + hr * 1.05, hy + hr * 0.26, hr * 0.9, hr * 0.44, 8), 0.45),
-        sub(el('extra', hx + hr * 1.62, hy + hr * 0.02, 6.5, 6), 0.4),
-        lw(
-          `M${r1(hx + hr * 1.8)} ${r1(hy + hr * 0.42)}Q${r1(hx + hr)} ${r1(hy + hr * 0.66)} ${r1(hx + hr * 0.3)} ${r1(hy + hr * 0.42)}`,
-          0.8,
-        ),
-        sub(tuft('base', [hx - hr * 0.5, hy - hr * 0.5], [hx - hr * 1.7, hy - hr * 1.0], 3, hr * 0.9), 0.45),
+        { belly: { fill: 'second', depth: 0.28 } },
+        el('base', hx, hy, hr, hr * 0.8, 6),
+        // Narrow reptilian snout, lower jaw and a nostril.
+        sub(el('base', sx + hr * 0.6, hy + hr * 0.16, hr * 1.05, hr * 0.38, 6), 0.45),
+        sub(el('extra', sx + hr * 0.45, hy + hr * 0.5, hr * 0.85, 6.5, 8), 0.45),
+        ...teeth,
+        sub(el('extra', sx + hr * 1.45, hy + hr * 0.02, 6.5, 6.2), 0.4),
+        lw(`M${r1(hx - hr * 0.2)} ${r1(hy - hr * 0.58)}Q${r1(hx + hr * 0.5)} ${r1(hy - hr * 0.72)} ${r1(sx + hr * 0.4)} ${r1(hy - hr * 0.2)}`, 0.7),
+        // Swept head plumes; on Wickblaze a flame crest.
+        ...(fl
+          ? [
+              sub(lf('base', hx - hr * 0.2, hy - hr * 0.5, hx - hr * 2.4, hy - hr * 1.8, 18, -8), 0.45),
+              sub(lf('base', hx, hy - hr * 0.6, hx - hr * 1.6, hy - hr * 2.4, 16, -6), 0.45),
+              sub(lf('accent', hx - hr * 1.5, hy - hr * 1.25, hx - hr * 2.6, hy - hr * 1.95, 14, -4), 0.4),
+              sub(lf('accent', hx - hr * 0.9, hy - hr * 1.6, hx - hr * 1.75, hy - hr * 2.6, 14, -4), 0.4),
+            ]
+          : [sub(tuft('base', [hx - hr * 0.5, hy - hr * 0.5], [hx - hr * 1.7, hy - hr * 0.9], 3, hr * 0.8), 0.45)]),
       ),
       px(
         'wing',
@@ -221,21 +233,21 @@ function glider(o: Glider) {
         7,
         { role: 'hook' },
         ...wing(sh, 1, true),
-        sub(lf('base', sh[0] + 2, sh[1] + 4, r1(wr[0] - L * 0.16), r1(wr[1] + L * 0.22), 28, 4), 0.45),
-        ...claws('extra', [add(wr, 4, 2)], 13, -30, 0.3),
+        ...claws('extra', [add(wr, 6, 2)], 14, -10, 0.3),
       ),
     ],
     eyes: {
       style: 'keen',
       at: [
-        [r1(hx + hr * 0.12), r1(hy - hr * 0.18)],
-        [r1(hx + hr * 0.62), r1(hy - hr * 0.22)],
+        [r1(hx - hr * 0.05), r1(hy - hr * 0.15)],
+        [r1(hx + hr * 0.5), r1(hy - hr * 0.2)],
       ],
       size: o.eye,
       iris: 'accent',
+      tilt: 0.25,
     },
     head: [hx, hy],
-    mouth: [r1(hx + hr * 1.8), r1(hy + hr * 0.4)],
+    mouth: [r1(sx + hr * 1.6), r1(hy + hr * 0.4)],
     center: [bx, by],
     k: o.k,
     dx: o.dx ?? 0,
@@ -245,37 +257,45 @@ function glider(o: Glider) {
   });
 }
 
-const wickwing = glider({
+const wickwing = drake({
   id: 'wickwing',
   cls: 's',
-  body: [-6, -100, 44, 26],
-  head: [64, -158, 26],
-  hip: [-16, -92],
-  knee: [4, -60],
-  ankle: [-10, -16],
-  wl: 84,
-  tail: [-84, -84],
-  k: 0.96,
-  dx: 10,
-  eye: 22,
-  hook: 'four ember-red wings, on its arms and its legs, each feather tipped with a yellow glow',
+  body: [-14, -84, 46, 26],
+  head: [66, -132, 20],
+  hip: [-32, -82],
+  knee: [-6, -50],
+  ankle: [-30, -16],
+  wing: [
+    [3, 56],
+    [-34, -54],
+    [-30, 26],
+  ],
+  tail: [-96, -96],
+  k: 0.94,
+  dx: 2,
+  eye: 21,
+  hook: 'four ember wings, on its arms and its legs, each feather tipped with a yellow glow',
 });
 
-const wickblaze = glider({
+const wickblaze = drake({
   id: 'wickblaze',
   cls: 'l',
-  body: [-8, -114, 54, 33],
-  head: [76, -186, 28],
-  hip: [-18, -104],
-  knee: [6, -66],
-  ankle: [-10, -16],
-  wl: 108,
-  tail: [-96, -94],
+  body: [-10, -92, 54, 30],
+  head: [76, -160, 22],
+  hip: [-30, -90],
+  knee: [-2, -54],
+  ankle: [-28, -16],
+  wing: [
+    [4, 86],
+    [-42, -78],
+    [-36, 34],
+  ],
+  tail: [-106, -108],
   flame: true,
-  k: 0.86,
-  dx: 10,
+  k: 0.84,
+  dx: 6,
   eye: 22,
-  hook: 'a four-winged ember raptor whose arm and leg flight feathers end in licking flames',
+  hook: 'a crouching four-winged ember raptor, wings spread high, every flight feather ending in a flame',
 });
 
 export default {
