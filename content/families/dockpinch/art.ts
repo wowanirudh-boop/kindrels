@@ -127,7 +127,7 @@ const dockpinch = form({
         7.5,
       ),
     ),
-    pc('eyes', 'head', 2, ...stalks([6, -116], [28, -116], 34)),
+    pc('eyes', 'head', 2, ...stalks([6, -116], [28, -116], 47)),
     px(
       'body',
       'body',
@@ -236,7 +236,7 @@ const dockrivet = form({
         8,
       ),
     ),
-    pc('eyes', 'head', 2, ...stalks([2, -150], [24, -150], 30)),
+    pc('eyes', 'head', 2, ...stalks([2, -150], [24, -150], 44)),
     px(
       'body',
       'body',

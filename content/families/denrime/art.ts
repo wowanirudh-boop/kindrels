@@ -33,7 +33,7 @@ function crystal(x: number, y: number, w: number, h: number, tilt: number) {
   const P = (u: number, o: number) => [r1(x + ux * u + nx * o), r1(y + uy * u + ny * o)];
   const pts = [...P(0, -w / 2), ...P(h * 0.72, -w / 2), ...P(h, 0), ...P(h * 0.72, w / 2), ...P(0, w / 2)];
   const [fx, fy] = P(h * 0.72, w * 0.12) as [number, number];
-  const [tx, ty] = P(h, 0) as [number, number];
+  const [tx, ty] = P(h * 0.9, w * 0.02) as [number, number];
   const [bx, by] = P(4, w * 0.12) as [number, number];
   return [po('accent', ...pts), lw(`M${tx} ${ty}L${fx} ${fy}L${bx} ${by}`, 0.7)];
 }

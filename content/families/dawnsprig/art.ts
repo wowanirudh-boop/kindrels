@@ -151,8 +151,8 @@ const dawnsprig = form({
 const ear = (a: XY, b: XY, w: number, bend: number, tip: XY) => [
   ...blade(a, b, w, bend),
   sub(lf('accent', b[0] + (a[0] < b[0] ? -4 : 4), b[1], tip[0], tip[1], 16, 3), 0.45),
-  lw(`M${rd((b[0] * 2 + tip[0]) / 3 - 5)} ${rd((b[1] * 2 + tip[1]) / 3)}l8 2`, 0.55),
-  lw(`M${rd((b[0] + tip[0] * 2) / 3 - 4)} ${rd((b[1] + tip[1] * 2) / 3)}l7 2`, 0.55),
+  lw(`M${rd((b[0] * 2 + tip[0]) / 3 - 2)} ${rd((b[1] * 2 + tip[1]) / 3)}l6 2`, 0.55),
+  lw(`M${rd((b[0] + tip[0] * 2) / 3 - 1)} ${rd((b[1] + tip[1] * 2) / 3)}l5 2`, 0.55),
 ];
 
 const dawnstilt = form({

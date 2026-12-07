@@ -60,7 +60,7 @@ function horn(b: XY, c: XY, t: XY, w: number, rings: number) {
     const u = (k / (rings + 1)) * 0.85;
     const p = P(u);
     const n = N(u);
-    const h = hw(u) - 0.5;
+    const h = hw(u) * 0.45;
     out.push(
       lw(`M${r1(p[0] + n[0] * h)} ${r1(p[1] + n[1] * h)}L${r1(p[0] - n[0] * h)} ${r1(p[1] - n[1] * h)}`, 0.8),
     );
