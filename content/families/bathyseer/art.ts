@@ -111,11 +111,11 @@ const pupil = (x: number, y: number) =>
   pa(
     'extra',
     tube([
-      [x - 11, y - 2, 5.8],
-      [x - 5, y + 5, 5.8],
-      [x, y + 1, 5.8],
-      [x + 5, y + 5, 5.8],
-      [x + 11, y - 2, 5.8],
+      [x - 10, y - 3, 5.2],
+      [x - 5, y + 2, 5.2],
+      [x, y - 1, 5.2],
+      [x + 5, y + 2, 5.2],
+      [x + 10, y - 3, 5.2],
     ]),
   );
 
@@ -222,7 +222,7 @@ const bathyseer = form({
         0.5,
       ),
     ),
-    pc('pupils', 'eyes', 9, pupil(64, -155), pupil(96, -157)),
+    pc('pupils', 'eyes', 9, { ...pupil(64, -152), noOutline: true }, { ...pupil(96, -154), noOutline: true }),
     pc(
       'tentacle',
       'tail1',
@@ -245,7 +245,7 @@ const bathyseer = form({
       [64, -156],
       [96, -158],
     ],
-    size: 38,
+    size: 40,
     iris: 'accent',
   },
   head: H,
