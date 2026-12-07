@@ -23,7 +23,8 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | I0 Scaffold and CI | Done (PR #3): checks on every pull request; no deployment yet (owner action) |
 | I1 Contracts | Done (PRs #4, #6): all contracts, content registry, name scan in CI |
 | T1 Creature pilot | Pilot A and revision 2 merged (PRs #14, #18). Gate M2 (a) decided: the owner chose the MVP's finish over pilot A; restyle in T1v |
-| T1v Creature style v2 | Running (`claude/T1v`): MVP finish, about 30 body plans with an 8% cap, pilot A redrawn |
+| T1v Creature style v2 | Done (PRs #37, #38): 32 body plans, 8% cap, pilot A redrawn; integrator review: not yet at the MVP's richness |
+| T1w Creature style revision 2 | Running (`claude/T1w`): thinner lines, layered anatomy, toy-like families redesigned, size table 88 × 1.2^k |
 | T2 Determinism and save | Done (PR #10); save speed follow-up in T8 |
 | T3 Battle core, type chart | Done (PR #11) |
 | T4 Progression numbers | Done (PR #9) |
@@ -33,17 +34,22 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | T8 Kindrel life cycle | Done (PR #17) |
 | T9 Moves and learnsets | Done (PR #20); Gate M1a as a named constant |
 | T11 Art runtime and catalog | Done (PR #25); Gate M4b as a named constant |
-| T12 Story | Part a done (PR #13); part b (bible) waits for M3 |
+| T12 Story | Part a done (PR #13); part b is T12b |
 | T10 Scaling, classes, Calls, teams | Done (PR #24); Gate M5a: six classes as data |
 | T13 Battle features, AI interface, launcher | Done (PR #27); Gates M1b, M1c: recommended defaults behind named switches |
 | T14 Talents and items | Done (PR #30); no prices until M6 |
-| T15 AI tiers | Running (`claude/T15`) |
+| T15 AI tiers | Done (PRs #36, #38) |
 | T16 World systems | Done (PR #29) |
-| T17 Battle view | Running (`claude/T17`) |
+| T17 Battle view | Done (PRs #32, #38) |
 | T18 Browser harness | Done (PR #22): e2e CI job at three viewports |
-| T13b Battle integration | Running (`claude/T13b`): class passives, Calls and held items reach battle |
-| T21 Slice world: Tidewater | Running (`claude/T21`) |
-| I2 Contract batch (non-battle) | Running (`claude/I2`) |
+| T13b Battle integration | Done (PR #35) |
+| T13c Battle rules (owner M1a, M1b) | Running (`claude/T13c`): full-power combos with summed cost, 4 + 2 slots |
+| T21 Slice world: Tidewater | Done (PRs #31, #38): `?scene=slice` |
+| I2 Contract batch (non-battle) | Done (PR #33) |
+| T19 Championships, rivals, halls | Running (`claude/T19`) |
+| T20 Team, Kindrel, shell screens | Running (`claude/T20`) |
+| T12b Story bible and cast | Running (`claude/T12b`): Gate M3 answered |
+| T28 Economy | Running (`claude/T28`): Gate M6 answered |
 
 ## The plan
 
@@ -98,8 +104,9 @@ Branch `claude/<id>`; at most 6 concurrent tracks. **Gate** = cannot finish (or 
 | T21 | Slice world: Tidewater segment | `content/regions/tidewater/world`, `content/hub/world` | T16 | R-pilot tests (two climates, one underground Area, one hall). **Gate M4a for the full region** | Opus |
 | T22 | Slice story: Chapter 0, Tidewater | `content/regions/tidewater/story`, `content/hub/story` | T12, T21 | S4 at counts 0 and 4. **Gate M3** | Opus |
 | T1v | Creature style v2: MVP finish, about 30 body plans, 8% plan cap, pilot A redrawn | `engine/art-render`, `tools/art-review`, `content/art`, `content/families/<pilot 12>`, `planning/art-review`, `contracts/art.ts` (plans, bones, eyes, render fields) | T1, T11 | Lint v2 fixtures; a yardstick per plan; plan-cap validator; 12 families pass gates 0–4 under v2; level-of-detail test at 48 px | Opus |
-| T23a | Pilot B: about 20 new families, each on a different body plan | `content/families/<pilot B>` | T1v | All gates; integrator review plus a blind review (the owner delegated the review) | Opus |
+| T23a | Pilot B: about 20 new families, each on a different body plan | `content/families/<pilot B>` | T1w | All gates; integrator review plus a blind review (the owner delegated the review) | Opus |
 | T23 | Family batch 1 (starters, Tidewater) | `content/families/<batch 1>` | T23a, T9, T11 | All gates and validators | Opus |
+| T28 | Economy: one currency, prizes, prices, loss penalty (owner M6) | `engine/economy`, `content/economy`, prices in `content/items`, `game/economy` | T10, T14 | Owner rules tested; income simulation | Opus |
 | T24 | Slice trainers and halls | `content/regions/tidewater/trainers` | T19, T23 | Catalog-only forms; stage and kit match tables | Sonnet |
 
 **Wave 5 onward — production lanes** (≤ 6 at once; suggested mix: T25, T26, two family lanes, one region lane, one story lane)

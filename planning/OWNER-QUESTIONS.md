@@ -2,6 +2,25 @@
 
 Major decisions only. Each has options and a recommendation; tracks that wait on an answer are marked **Gate** in `TRACKS.md`. Minor questions were resolved by the assistant and are logged in `DECISIONS.md`.
 
+## Owner answers, 2026-12-07 (asked one at a time)
+
+These answers override `design/GDD.md` wherever they differ (notably GDD v0.33's "reduced component effectiveness" for combos).
+
+- **M1a Equipped moves:** 4 moves + 2 combo slots. Learned moves stay in the permanent library, so an unequipped move can always be re-equipped ("relearned") outside battle.
+- **M1b Combos:** a combo is one action in which both moves resolve at **full power** and the stamina cost is the **sum** of both. It takes the same number of turns as its moves (no windup). Properties carry over to the whole combo: the combo uses the higher priority of its two moves (a quick move makes the big hit go first). Support or status move plus attack is allowed. **Limits (owner chose the moderate set):**
+  - any support or status move may pair with any attack;
+  - two attacks may pair only if they share a type or a compatibility tag, and at most one may be a "powerful" tier move;
+  - both moves need the mastery requirement first;
+  - the same combo cannot be used two turns in a row.
+- **M1c Items in battle:** capped (as recommended): unlimited in wild battles, at most 2 per hall or championship battle, and using one takes the action.
+- **M1d Championship final stage:** between final-stage battles, the player may heal with items without limit. Losing any final-stage battle means repeating **the whole final stage**.
+- **M2a** see M2 above. **M2b** one pose, foe mirrored (default). **M2c UI look:** paper and ink with a per-region accent. **M2d** non-creature art follows the creature style.
+- **M3 Story:** (a) Starfall; (b) 5 rivals; (c) one ending with flavour; (d) owner's own option: **each standard region has 1–2 local factions, and one of the two global factions is active there too**. That is the integrator's reading of "1-2 location factions + one of the global factions". Local factions need not be villains.
+- **M4 Counts:** (a) 6 halls per standard region, 5/7/5 in the advanced ones (47 halls); (b) 40 legendaries, met in the story where linked but captured only in endgame rare expeditions.
+- **M5 Competition:** (a) all six classes; (b) the global championship uses a **64-player format**.
+- **M6 Economy:** (a) one currency, earned only from trainer, hall and championship wins and from selling finds; none from wild battles; it cannot be farmed. **Losing a trainer battle (hall and championship included) costs exactly the prize that battle would have paid.** If the player holds less, money drops to 0 and never goes negative; that floor is the integrator's assumption.
+- **Hosting:** set up Cloudflare later, at the vertical slice.
+
 ## From the planning review
 
 ### Major
