@@ -68,7 +68,6 @@ function root(x: number, y: number, len: number, sway: number, w = 15) {
   return sub(po('second', ...L, ...tip, ...R), 0.45);
 }
 
-
 const rootbarrow = form({
   id: 'rootbarrow',
   family,

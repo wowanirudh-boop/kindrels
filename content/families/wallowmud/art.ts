@@ -82,7 +82,7 @@ function head(x: number, y: number, w: number, h: number) {
  * the lower body, and a band of pale dried clay across the flank.
  */
 const caked = (cx: number, cy: number, rx: number, ry: number, clay: number) => [
-  hemBand('accent', cx - rx, cx + rx, cy + ry * 0.2, ry, { n: 7, h: ry * 0.3, jag: true }),
+  hemBand('accent', cx - rx, cx + rx * 0.7, cy + ry * 0.46, ry, { n: 6, h: ry * 0.32, jag: true }),
   ...strata('second', cx - rx, cx + rx * 0.5, [clay], Math.max(11, ry * 0.2), 5),
 ];
 
@@ -168,7 +168,14 @@ const wallowmud = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...hindLeg([-30, -60], [6, -40], [-26, -14], 34, 22).slice(0, 3)),
     pc('armF', 'legFF', 2, ...arm([46, -52], [60, -14], 10)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.38 } }, el('base', -14, -66, 78, 46, -12), ...caked(-14, -66, 78, 46, -84)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.38 } },
+      el('base', -14, -66, 78, 46, -12),
+      ...caked(-14, -66, 78, 46, -84),
+    ),
     px('warts', 'body', 3, { role: 'hook' }, ...warts(-14, -66, 78, 46, [156, 136, 116, 96, 78], 11)),
     pc('legs', 'legBN', 4, ...hindLeg([-46, -58], [-4, -30], [-50, -12], 30, 26)),
     pc('arm', 'legFN', 5, ...arm([60, -58], [76, -14], 12)),
@@ -205,7 +212,14 @@ const wallowquake = form({
   pieces: [
     pc('legsF', 'legBF', 1, ...hindLeg([-30, -74], [10, -48], [-24, -16], 44, 26).slice(0, 3)),
     pc('armF', 'legFF', 2, ...arm([54, -84], [66, -16], 13)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.34 } }, el('base', -12, -86, 86, 60, -20), ...caked(-12, -86, 86, 60, -104)),
+    px(
+      'body',
+      'body',
+      3,
+      { belly: { fill: 'second', depth: 0.34 } },
+      el('base', -12, -86, 86, 60, -20),
+      ...caked(-12, -86, 86, 60, -104),
+    ),
     px(
       'plates',
       'body',
