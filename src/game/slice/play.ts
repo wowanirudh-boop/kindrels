@@ -12,6 +12,8 @@ import type { AreaId, ItemId } from '../../contracts/ids';
 import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
+import { gameAudio } from '../audio';
+import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
 import { campaignAreaEntered, campaignWake, campaignWorldInputs, registerCampaign } from '../campaign/play';
 import { createEndgamePort } from '../endgame/play';
@@ -182,6 +184,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       inBattle = false;
     }
     const after = g.afterBattle(prepared, result);
+    afterBattleAudio(after);
     last = after;
     battles++;
     const ui = uiRef;
@@ -243,6 +246,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       registerCampaign({ game: g, systems: s, host, ui });
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
+        gameAudio().heal();
         await host.wait(300);
       });
       systems = s;

@@ -22,6 +22,7 @@ import { ComboMemory } from '../../engine/battle/view';
 import { createRng } from '../../engine/rng';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
+import { gameAudio } from '../audio';
 import { h } from '../ui/kit/dom';
 import { createKit, type Kit } from '../ui/kit/kit';
 import { toast } from '../ui/kit/overlays';
@@ -207,6 +208,7 @@ export class BattleView {
   /** Plays the battle to its end and the player's choice on the end panel. */
   async run(): Promise<BattleOutcome> {
     await this.mount();
+    gameAudio().battleStart(this.o.setup.kind);
     let step: Step = this.driver.start();
     for (;;) {
       this.panel.idle();
@@ -215,6 +217,7 @@ export class BattleView {
       const p = step.prompt;
       if (p.kind === 'end') {
         this.result = p.result;
+        gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }
@@ -247,6 +250,7 @@ export class BattleView {
   }
 
   dispose(): void {
+    gameAudio().battleLeave();
     for (const u of this.unsubs) u();
     this.unsubs = [];
     this.panel.detach();

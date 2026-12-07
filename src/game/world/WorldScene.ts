@@ -11,6 +11,7 @@ import type { Capability, FlagState } from '../../contracts/world';
 import { type CompiledArea, type Direction, seamShift } from '../../engine/world/format';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
+import { worldAudio } from '../audio/hooks';
 import { AreaView, actorDepth } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
@@ -100,17 +101,23 @@ export class WorldScene extends Phaser.Scene {
       listeners: {
         stepStart: (e) => {
           this.steps.push(e);
+          worldAudio.step(e);
           if (this.steps.length > 4000) this.steps.splice(0, 1000);
         },
         stepEnd: (e) => this.systems?.onStepEnd(e),
         areaChange: (e) => {
           this.onAreaChange(e);
+          worldAudio.area(this.sim.area.meta, e.via);
           this.systems?.onAreaChange(e);
         },
-        blocked: (e) => this.systems?.onBlocked(e),
+        blocked: (e) => {
+          worldAudio.blocked(e);
+          this.systems?.onBlocked(e);
+        },
       },
     });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
+    worldAudio.area(this.sim.area.meta);
     this.areas.preloadNeighbours(data.start.areaId);
 
     this.player = this.add.rectangle(0, 0, 22, 26, 0xf4efe6).setStrokeStyle(2, 0x10141c);

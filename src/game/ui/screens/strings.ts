@@ -350,6 +350,7 @@ export const SCREENS_EN = {
   'options.flashes': 'Flashes',
   'options.music': 'Music',
   'options.sfx': 'Sound effects',
+  'options.mute': 'Mute all sound',
   'options.percent': '{n}%',
   'options.touchLayout': 'Touch movement',
   'options.stick': 'Stick',
