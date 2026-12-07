@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Zenibound',
         types: ['astra'],
         base: {
-          hp: 91,
-          atk: 110,
-          def: 65,
-          spa: 102,
-          spd: 67,
-          spe: 50,
+          hp: 67,
+          atk: 107,
+          def: 64,
+          spa: 99,
+          spd: 65,
+          spe: 83,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 55,
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zenibound:
-    'A night jerboa of the red-rock desert with towering ears and star-dotted violet fur; its very long tail ends in a hoop of fur that circles a pale star like an orbit.',
+    'A fast, darting night jerboa of the red-rock desert with tall ears and star-dotted violet fur; its very long tail ends in a hoop of fur that circles a pale star like an orbit.',
 };

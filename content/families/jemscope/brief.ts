@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('jemscope'),
   version: 1,
   concept:
-    'A stargazing tarsier of the observatory range: huge round eyes, long padded fingers, constellation dots in its indigo fur, and a long tail whose curl rings a pale moon orb.',
+    'A quick, stargazing tarsier of the observatory range: great round eyes, long padded fingers, constellation dots in its indigo fur, and a long tail whose curl rings a pale moon orb.',
   inspiration: [
     'tarsier and slow loris: enormous forward eyes, long fingers with round pads, crouched clinging pose',
     'an observatory telescope sighting the moon, and star-chart constellations',

@@ -780,7 +780,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   whirnymph:
     'A giant ancient dragonfly of the grasslands: a water nymph with a hinged shooting jaw, a darting dragonfly on two pairs of glassy wings, and a huge griffinfly whose ringed tail ends in a live spark.',
-  whirdart: 'The wing buds open into two pairs of glassy zigzag-veined wings (the one new feature).',
+  whirdart:
+    'The wing buds open into two pairs of glassy zigzag-veined wings and it leaves the water to hunt on the wing.',
   whirbolt:
-    'Grows huge; the wings spread wide with denser zigzag veins and the long tail curls up to a cyan spark at its tip (the one new feature). On summer evenings Whirbolts skim the ancient grass and the tips of the stems crackle after them.',
+    'Grows huge, its long tail curling up to a live cyan spark at the tip. On summer evenings Whirbolts skim the ancient grass and the tips of the stems crackle after them.',
 };

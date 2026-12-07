@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('bullfry'),
   version: 1,
   concept:
-    'A delta archerfish that knocks insects off the reeds with a jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw and a spiny dorsal crest.',
+    'A darting delta archerfish that knocks insects off the reeds with a beam-straight jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw and a spiny dorsal crest.',
   inspiration: [
     'archerfish spitting water jets at insects on overhanging leaves',
     'harbour signal cannons and bamboo water pistols at the Lantern Market',

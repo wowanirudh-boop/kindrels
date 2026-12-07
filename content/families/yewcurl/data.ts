@@ -745,7 +745,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   yewcurl:
     'A tree-fern sprite of the giant-tree forest: a little fern creature on root feet with a fiddlehead rolled over its top, which unrolls into an arching frond and frond arms, and finally grows into a walking tree-fern with a shaggy trunk and a crown of fronds.',
   yewfrond:
-    'Grows taller; the fiddlehead unrolls into an arching frond (its tip still curled) beside a new crozier, and the arms open into pinnate frond arms.',
+    'Grows tall as its fiddlehead unrolls into an arching frond and its little arms open into fronds.',
   yewtower:
     'Becomes a tree-fern: a tall shaggy brown trunk of old frond bases on three root feet, a crown of arching fronds and a new fiddlehead curling up from its centre. Yewtowers stand so still among the giant trees that travellers shelter under them, and wake to find they have been walked a mile.',
 };

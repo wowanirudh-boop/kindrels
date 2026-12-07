@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water', 'fighting'],
-      change: 'stands higher with bigger clubs; the shell gains cream stripes',
+      change:
+        'its knuckle clubs grow heavy enough to crack mussel shells, and cream stripes mark its shell; it stands higher',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {

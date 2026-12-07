@@ -744,8 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hazepod:
     'A fog-coast ghost octopus that drifts inland on the sea mist and haunts the desert tombs; its arm tips thin out into curls of fog.',
-  hazereach:
-    'Longer mantle and arms; one long near arm reaches forward and up, curling into a fog-wisp hand.',
+  hazereach: 'One long near arm reaches forward and up, curling into a fog-wisp hand.',
   hazemantle:
     'The web between the back arms grows into a long frayed cape trailing behind like a draped shroud, and a hood-like mantle brow shades the eyes. Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
 };

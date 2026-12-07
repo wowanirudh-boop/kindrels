@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'bug'],
       change:
-        'longer and lower; the forelegs become zigzag raptor arms: a long coxa, a needle-green femur with bark spines and a folded tibia hook',
+        'its forelegs become zigzag raptor arms of needle-green with bark-brown spines and a folded hook, held ready to strike; it is longer and lower',
       anatomy: ['legs', 'claws', 'jaws'],
     },
     {

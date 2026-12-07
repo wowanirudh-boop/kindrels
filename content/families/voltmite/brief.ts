@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'new feature: purple venom claws; it grows to seven plates and raises its front on grasping legs',
+        'its jaws sprout purple venom claws, and it grows to seven plates and raises its front on grasping legs',
       anatomy: ['legs', 'jaws'],
       branchNote: 'Suggested condition: level 18.',
     },
@@ -68,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'new feature: yellow spark spines with purple roots on alternate plates; long and deep-plated, the front reared upright in an S with the head bent forward and big forked antennae',
+        'yellow spark spines rise from every other plate and the front rears up to strike; long and deep-plated, the front reared upright in an S with the head bent forward and big forked antennae',
       anatomy: ['legs', 'jaws'],
       branchNote: 'Suggested condition: level 38.',
     },

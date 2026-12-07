@@ -987,7 +987,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tarnewtle:
     'A canal-sludge newt of the Iron Capital: warty plum skin with an oily sheen, lime poison glands along its back and behind its eyes. It grows into a huge loose-skinned hellbender; in the Canal Ward gardens, where plants clean the water, it grows over with moss and ferns instead.',
-  tarslink: 'Longer, the tail raised in a warning arch.',
+  tarslink:
+    'Longer, the tail raised in a warning arch, a skin-fold seam along the flank and more warts on its back ridge.',
   tarwarden:
     'A massive hellbender: loose wrinkled skin folds along the flanks, a broad flat head with a wide mouth and heavy jaws, a higher wart ridge. Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
   tarthicket:

@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   halnip:
     'A salt-lake crab whose carapace grows salt-crystal crusts; the final carries a crusted salt-tower carapace like a small fort, its claws studded with salt cubes.',
   halkeep:
-    'The salt crust builds up into a tall crenellated tower on the carapace. Caravans read the age of a salt lake by the height of its Halkeep towers.',
+    'The salt crust builds up into a tall spire of stacked salt cubes on the carapace, like a small fort. Caravans read the age of a salt lake by the height of its Halkeep towers.',
 };

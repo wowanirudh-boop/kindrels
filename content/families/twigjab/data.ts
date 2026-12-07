@@ -1007,7 +1007,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twigjab:
     'A brawling leaf-green mantis whose grasping forelegs end in heavy hammer-heel clubs, held up in a boxer’s guard. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
-  twigbrawl: 'Taller and longer, bigger clubs.',
+  twigbrawl:
+    'Taller and longer, with bigger clubs; it half-raises its new wings in a threat display before it strikes.',
   twigmaul:
     'A heavy armoured thorax of shingled plates and huge clubs. Canal workers hear a Twigjab before they see it: a sharp crack in the reeds, and a snail shell split clean in two.',
   twigwader:
