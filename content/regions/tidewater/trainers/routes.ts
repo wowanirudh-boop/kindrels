@@ -73,7 +73,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     rel: [170, 200],
     story: 150,
     ai: 'adaptive',
-    team: ['bowreed', 'bindlebug', 'cablefry'],
+    team: ['bowreed', 'bilgewig', 'cablefry'],
     intro: 'The paddies feed the whole delta. They also toughen my Kindrels.',
     defeat: 'A poor harvest for me today.',
     at: ['ricegrass-floodplain', 20, 15, 'down'],
