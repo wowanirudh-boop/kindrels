@@ -4,6 +4,7 @@
  * The theme is the warm "paper and ink" look.
  */
 import type { Settings } from '../../../contracts/ui';
+import { inkOn } from './color';
 
 /** The 4 dp spacing scale. */
 export const SPACE = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 } as const;
@@ -87,3 +88,60 @@ export function applyTokens(el: HTMLElement, k: number, look: KitLook = DEFAULT_
   el.dataset.krMotion = look.motion;
   el.dataset.krContrast = look.highContrast ? 'high' : 'normal';
 }
+
+// ---- Region accents (owner answer M2c, 2026-12-07: paper and ink with a per-region accent) ----
+
+/** An accent and the ink drawn on it (chosen for at least 4.5:1 contrast). */
+export interface AccentColours {
+  accent: string;
+  accentInk: string;
+}
+
+/** The hub (the university) and anywhere outside a region use a neutral accent. */
+export const HUB_REGION = 'hub';
+
+/** The neutral accent: warm ink on paper. */
+export const HUB_ACCENT: AccentColours = Object.freeze({ accent: '#4A4238', accentInk: '#FFFBF4' });
+
+/**
+ * The accent per region id, as data. These are UI defaults; region content may replace one with
+ * `setRegionAccent` (a region's own palette wins). Unknown ids fall back to the hub accent.
+ */
+const REGION_ACCENT_DEFAULTS: Readonly<Record<string, AccentColours>> = {
+  tidewater: { accent: '#1D6A72', accentInk: '#FFFBF4' },
+  terrace: { accent: '#8A5212', accentInk: '#FFFBF4' },
+  starwell: { accent: '#3E3A8C', accentInk: '#FFFBF4' },
+  fjord: { accent: '#2B5C86', accentInk: '#FFFBF4' },
+  canopy: { accent: '#2E6A33', accentInk: '#FFFBF4' },
+  'sky-shelf': { accent: '#8E3664', accentInk: '#FFFBF4' },
+  'iron-capital': { accent: '#A4441F', accentInk: '#FFFBF4' },
+  'first-wilds': { accent: '#5F6B12', accentInk: '#FFFBF4' },
+};
+
+const regionAccents = new Map<string, AccentColours>(Object.entries(REGION_ACCENT_DEFAULTS));
+
+/** The accent of a region id (the hub's for the hub, null or an unknown id). */
+export function regionAccent(regionId: string | null | undefined): AccentColours {
+  return (regionId ? regionAccents.get(regionId) : undefined) ?? HUB_ACCENT;
+}
+
+/** Lets region content set its accent; the ink is chosen for contrast unless given. */
+export function setRegionAccent(regionId: string, accent: string, accentInk?: string): void {
+  const ink = accentInk ?? inkOn(accent, COLOR.dark, COLOR.light);
+  regionAccents.set(regionId, Object.freeze({ accent, accentInk: ink }));
+}
+
+/** Every region id with an accent, for tests and the gallery. */
+export const regionAccentIds = (): string[] => [...regionAccents.keys()];
+
+/** Applies a region's accent to a kit root (or any element below one): `--kr-accent` and its ink. */
+export function applyRegionAccent(el: HTMLElement, regionId: string | null | undefined): AccentColours {
+  const a = regionAccent(regionId);
+  el.style.setProperty('--kr-accent', a.accent);
+  el.style.setProperty('--kr-accent-ink', a.accentInk);
+  el.dataset.krRegion = regionId && regionAccents.has(regionId) ? regionId : HUB_REGION;
+  return a;
+}
+
+/** The height of the portrait touch band (the touch controls' bottom row), in dp. */
+export const TOUCH_BAND_DP = 196;

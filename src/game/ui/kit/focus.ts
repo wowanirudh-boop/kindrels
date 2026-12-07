@@ -157,8 +157,10 @@ export class FocusManager {
   /** A pointer was used: hide the ring until the next keyboard or gamepad move. */
   pointerUsed(): void {
     this.ring = false;
+    // Only hide the ring: re-focusing here would scroll the old focus into view under the
+    // pointer, moving the control the player is pressing before the click lands.
     const s = this.top();
-    if (s) this.current(s)?.focus(false);
+    if (s) this.current(s)?.blur();
   }
 
   /** The top layer, or undefined. */
