@@ -154,8 +154,8 @@ const dunlurk = form({
     style: 'keen',
     lidFill: 'base',
     at: [
-      [70, -94],
-      [85, -96],
+      [70, -90],
+      [85, -92],
     ],
     size: 20,
     iris: 'accent',
