@@ -104,6 +104,7 @@ const leg = (
 
 const umbersnout = form({
   id: 'umbersnout',
+  legacyOffset: true,
   family,
   plan: 'quadruped',
   batch: 'P12',

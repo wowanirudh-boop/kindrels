@@ -63,6 +63,7 @@ const fan = () => [
 
 const meandrel = form({
   id: 'meandrel',
+  legacyOffset: true,
   family,
   plan: 'swimmer',
   cls: 'xl',

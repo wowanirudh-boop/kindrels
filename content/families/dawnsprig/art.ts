@@ -157,6 +157,7 @@ const ear = (a: XY, b: XY, w: number, bend: number, tip: XY) => [
 
 const dawnstilt = form({
   id: 'dawnstilt',
+  legacyOffset: true,
   family,
   plan: 'wader',
   cls: 'm',
