@@ -13,6 +13,7 @@ Major decisions only. Each has options and a recommendation; tracks that wait on
 - (d) Retrying a lost final-stage battle (trainers-competition Q1; v0.10 vs v0.51): that battle only, with full recovery / that battle, depleted (soft-lock risk) / recovery between all battles. **Recommend the first.**
 
 **M2. Art direction, decided at the pilot review.**
+- **Answered 2026-12-07 (a):** the owner judged pilot A "cartoonish" and the MVP's creatures better, and said there are too many repetitive ones. Approved: the MVP's finish (gradient shading, highlights, detailed eyes, markings); body plans from 14 to about 30, none above about 8% of families; a second pilot of about 20 families on different plans. The owner will not review the pilots ("if any changes are needed I'll let you know"); the integrator reviews, with a blind review. (b) and (d) proceed on the recommended defaults; (c), the UI look, is still open.
 - (a) Rendering (creature-design Q1): flat + automatic cel shade / flat / two-stop gradients. **Recommend flat + cel shade.**
 - (b) Battle facing (creature-design Q3 + ui-ux Q4, which disagree on which side is mirrored): one side-view pose, foe mirrored / drawn back views / back views for the player only. **Recommend one pose**, authored facing right, foe mirrored.
 - (c) UI look (ui-ux Q3): paper and ink / dark glass / paper and ink with per-region accent. **Recommend per-region accent.**
