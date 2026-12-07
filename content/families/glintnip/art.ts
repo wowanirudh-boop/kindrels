@@ -49,10 +49,35 @@ function chela(fill: S, sh: XY, elb: XY, p: XY, s: number, ang: number, side: 1 
 /** A mirror plate standing on the carapace: a bevelled steel slab with a salt glint band. */
 const plate = (x: number, y: number, w: number, h: number, lean = 0) => [
   sub(
-    po('base', x - w / 2, y, x - w / 2 + lean, y - h + 6, x + lean, y - h, x + w / 2 + lean, y - h + 6, x + w / 2, y),
+    po(
+      'base',
+      x - w / 2,
+      y,
+      x - w / 2 + lean,
+      y - h + 6,
+      x + lean,
+      y - h,
+      x + w / 2 + lean,
+      y - h + 6,
+      x + w / 2,
+      y,
+    ),
     0.5,
   ),
-  sub(po('extra', R(x - w * 0.22), R(y - h * 0.3), R(x - w * 0.22 + lean), R(y - h * 0.82), R(x + 3 + lean), R(y - h * 0.92), R(x + 3), R(y - h * 0.4)), 0.35),
+  sub(
+    po(
+      'extra',
+      R(x - w * 0.22),
+      R(y - h * 0.3),
+      R(x - w * 0.22 + lean),
+      R(y - h * 0.82),
+      R(x + 3 + lean),
+      R(y - h * 0.92),
+      R(x + 3),
+      R(y - h * 0.4),
+    ),
+    0.35,
+  ),
   lw(`M${R(x + lean * 0.5)} ${y - 4}L${R(x + lean)} ${y - h + 4}`, 0.6),
 ];
 
@@ -65,8 +90,14 @@ const stalks = (a: XY, b: XY, y: number) => [
 /** The carapace: a wide oval with the H-shaped groove of a crab shell and small mouthparts. */
 const carapace = (cx: number, cy: number, rx: number, ry: number) => [
   el('base', cx, cy, rx, ry),
-  lw(`M${R(cx - rx * 0.6)} ${R(cy - ry * 0.2)}Q${R(cx - rx * 0.25)} ${R(cy + ry * 0.05)} ${R(cx - rx * 0.1)} ${R(cy - ry * 0.45)}`, 0.7),
-  lw(`M${R(cx + rx * 0.6)} ${R(cy - ry * 0.2)}Q${R(cx + rx * 0.25)} ${R(cy + ry * 0.05)} ${R(cx + rx * 0.1)} ${R(cy - ry * 0.45)}`, 0.7),
+  lw(
+    `M${R(cx - rx * 0.6)} ${R(cy - ry * 0.2)}Q${R(cx - rx * 0.25)} ${R(cy + ry * 0.05)} ${R(cx - rx * 0.1)} ${R(cy - ry * 0.45)}`,
+    0.7,
+  ),
+  lw(
+    `M${R(cx + rx * 0.6)} ${R(cy - ry * 0.2)}Q${R(cx + rx * 0.25)} ${R(cy + ry * 0.05)} ${R(cx + rx * 0.1)} ${R(cy - ry * 0.45)}`,
+    0.7,
+  ),
   lw(`M${R(cx - rx * 0.15)} ${R(cy + ry * 0.05)}L${R(cx + rx * 0.15)} ${R(cy + ry * 0.05)}`, 0.7),
   ln(`M${R(cx - 8)} ${R(cy + ry * 0.72)}L${R(cx)} ${R(cy + ry * 0.82)}L${R(cx + 8)} ${R(cy + ry * 0.72)}`),
 ];
@@ -109,13 +140,28 @@ function crab(c: Crab) {
     surface: 'chitin',
     pieces: [
       pc('legsF', 'legBF', 1, ...legs('base', -1, cy, rx, ry, c.leg)),
-      pc('clawF', 'armF', 2, ...chela('base', [R(-rx * 0.9), cy], [R(fp[0] * 1.02), R(cy - ry * 0.3)], fp, fs, fa, -1)),
-      px('plates', 'crest', 3, { surface: 'metal', role: 'hook' }, ...c.plates.flatMap((p) => plate(...p)),
+      pc(
+        'clawF',
+        'armF',
+        2,
+        ...chela('base', [R(-rx * 0.9), cy], [R(fp[0] * 1.02), R(cy - ry * 0.3)], fp, fs, fa, -1),
+      ),
+      px(
+        'plates',
+        'crest',
+        3,
+        { surface: 'metal', role: 'hook' },
+        ...c.plates.flatMap((p) => plate(...p)),
         ...(c.plates.length > 4 ? wall(-74, 74, top + 14) : []),
       ),
       px('body', 'body', 4, shell, ...carapace(0, cy, rx, ry)),
       pc('legs', 'legBN', 5, ...legs('base', 1, cy, rx, ry, c.leg + 1)),
-      pc('claw', 'armN', 6, ...chela('base', [R(rx * 0.9), cy + 4], [R(np[0] * 1.02), R(cy - ry * 0.2)], np, ns, na, 1)),
+      pc(
+        'claw',
+        'armN',
+        6,
+        ...chela('base', [R(rx * 0.9), cy + 4], [R(np[0] * 1.02), R(cy - ry * 0.2)], np, ns, na, 1),
+      ),
       pc('head', 'head', 7, ...stalks([ex[0], top - 22], [ex[1], top - 20], R(cy - ry * 0.4))),
     ],
     eyes: {

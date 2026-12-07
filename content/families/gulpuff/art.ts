@@ -25,7 +25,10 @@ const fume = (x: number, y: number, h: number, w: number) => {
   let d = `M${x - 3} ${y}Q${R(x - w * 0.5)} ${R(y - h * 0.3)} ${P(150, w)}`;
   for (let t = 150; t < 390; t += 48) d += `Q${P(t + 24, w * 1.32)} ${P(t + 48, w)}`;
   d += `Q${R(x + w * 0.45)} ${R(y - h * 0.3)} ${x + 3} ${y}Z`;
-  return [pa('accent', d), lw(`M${R(cx + w * 0.1)} ${R(cy + w * 0.6)}Q${x} ${R(y - h * 0.3)} ${x} ${y - 4}`, 0.6)];
+  return [
+    pa('accent', d),
+    lw(`M${R(cx + w * 0.1)} ${R(cy + w * 0.6)}Q${x} ${R(y - h * 0.3)} ${x} ${y - 4}`, 0.6),
+  ];
 };
 
 /** Webbed digits: splayed toes from a root, each with a round pad at the tip. */
@@ -37,7 +40,15 @@ const toes = (fill: 'base' | 'second', root: XY, tips: XY[], w: number) =>
 
 /** A folded hind leg: thigh, a shin tucked back under it, a long foot and toes. */
 const hindLeg = (fill: 'base' | 'second', hx: number, hy: number, s: number) => [
-  ca(fill, R(hx + 20 * s), R(hy + 22 * s), R(hx - 26 * s), Math.min(R(hy + 30 * s), -R(9 * s) - 2), R(11 * s), R(9 * s)),
+  ca(
+    fill,
+    R(hx + 20 * s),
+    R(hy + 22 * s),
+    R(hx - 26 * s),
+    Math.min(R(hy + 30 * s), -R(9 * s) - 2),
+    R(11 * s),
+    R(9 * s),
+  ),
   sub(el(fill, hx, hy, R(40 * s), R(26 * s), -24), 0.55),
   sub(lf(fill, R(hx - 26 * s), -R(7 * s), R(hx + 34 * s), -R(7 * s), R(13 * s), 0), 0.5),
   ...toes(

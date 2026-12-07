@@ -86,6 +86,18 @@ function wing(root: XY, tip: XY, w: number, prim: [number, number, number, numbe
   ];
 }
 
+/** A half-open wing: secondaries hanging from the arm, finger primaries fanning from the wrist, coverts on top. */
+function spread(sh: XY, wr: XY, w: number, fing: [number, number, number, number], sec: [number, number, number, number]) {
+  const mid: XY = [Math.round((sh[0] + wr[0]) / 2), Math.round((sh[1] + wr[1]) / 2)];
+  return [
+    ...feathers('base', mid, sec[0], sec[1], sec[2], sec[3], 24, { shrink: 0.1 }),
+    ...feathers('base', wr, fing[0], fing[1], fing[2], fing[3], 18, { shrink: 0.2, bend: 3 }),
+    lf('base', sh[0], sh[1], wr[0], wr[1], w, -10),
+    sub(lf('extra', sh[0] - 6, sh[1] + 8, wr[0] + 10, wr[1] + 14, w * 0.34, -6), 0.45),
+    lw(`M${sh[0] - 4} ${sh[1] - 8}Q${mid[0]} ${mid[1] - 16} ${wr[0] + 8} ${wr[1] - 2}`, 0.7),
+  ];
+}
+
 const gizzchick = form({
   id: 'gizzchick',
   family,
@@ -134,7 +146,7 @@ const gizzcondor = form({
   cls: 'l',
   palette,
   pieces: [
-    px('wingF', 'wingF', 0, down, ...wing([-4, -150], [-40, -222], 44, [-40, 20, 4, 66])),
+    px('wingF', 'wingF', 0, down, ...spread([-4, -150], [-20, -206], 38, [240, 280, 3, 54], [150, 170, 2, 40])),
     pc('tail', 'tail1', 1, ...feathers('base', [-60, -80], 150, 176, 4, 58, 22, { shrink: 0.15 })),
     pc(
       'legs',
@@ -145,9 +157,9 @@ const gizzcondor = form({
       sub(tuft('base', [-28, -84], [-30, -46], 3, 30), 0.45),
       sub(tuft('base', [6, -84], [8, -46], 3, 30), 0.45),
     ),
-    px('body', 'body', 3, down, el('base', -14, -108, 58, 50, -30)),
-    px('wing', 'wingN', 4, down, ...wing([2, -140], [-80, -196], 56, [-50, 30, 5, 80])),
-    px('ruff', 'crest', 5, { ...down, role: 'hook' }, ...ruff([34, -150], 42, 26, 5, [[4, -112], [28, -106], [52, -110]], [-16, -206])),
+    px('body', 'body', 3, down, el('base', -18, -104, 64, 46, -14)),
+    px('wing', 'wingN', 4, down, ...spread([2, -132], [-84, -186], 54, [192, 244, 5, 70], [116, 146, 4, 64])),
+    px('ruff', 'crest', 5, { ...down, role: 'hook' }, ...ruff([40, -146], 36, 24, 5, [[16, -112], [38, -106], [60, -112]], [14, -194])),
     px(
       'head',
       'head',
@@ -155,9 +167,9 @@ const gizzcondor = form({
       { surface: 'matte' },
       ...head(
         [
-          [38, -158, 15],
-          [58, -176, 13],
-          [72, -182, 14],
+          [44, -156, 13],
+          [60, -174, 11],
+          [72, -182, 12],
         ],
         [80, -186],
         26,

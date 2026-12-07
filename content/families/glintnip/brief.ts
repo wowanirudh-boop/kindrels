@@ -59,7 +59,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['water', 'metal'],
-      change: 'a fortress crab: the plates join into a crenellated mirror rampart; both claws are great shears',
+      change:
+        'a fortress crab: the plates join into a crenellated mirror rampart; both claws are great shears',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

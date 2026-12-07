@@ -12,14 +12,18 @@ const R = (v: number) => Math.round(v);
 function frond(root: XY, ang: number, len: number, w: number, n: number) {
   const a = (ang * Math.PI) / 180;
   const u: XY = [Math.cos(a), Math.sin(a)];
-  const at = (t: number, o: number) => `${R(root[0] + u[0] * len * t - u[1] * o)} ${R(root[1] + u[1] * len * t + u[0] * o)}`;
+  const at = (t: number, o: number) =>
+    `${R(root[0] + u[0] * len * t - u[1] * o)} ${R(root[1] + u[1] * len * t + u[0] * o)}`;
   const hw = (t: number) => w * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 1.25))) * (1 - t * 0.6);
   const side = (sg: 1 | -1) => {
     const out: string[] = [];
     for (let i = 0; i < n; i++) {
       const t0 = 0.12 + (0.84 * i) / n;
       const t1 = 0.12 + (0.84 * (i + 1)) / n;
-      out.push(`Q${at(t0 + 0.2 / n, sg * hw(t0) * 1.05)} ${at(t1, sg * hw(t1))}`, `L${at(t1, sg * hw(t1) * 0.35)}`);
+      out.push(
+        `Q${at(t0 + 0.2 / n, sg * hw(t0) * 1.05)} ${at(t1, sg * hw(t1))}`,
+        `L${at(t1, sg * hw(t1) * 0.35)}`,
+      );
     }
     return out;
   };
@@ -36,10 +40,28 @@ function frond(root: XY, ang: number, len: number, w: number, n: number) {
 }
 
 /** A splayed salamander leg: haunch, shin, and three long toes fanned on the ground. */
-const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1, fy = ankle[1] > -24 ? -R(Math.max(12, t * 1.2) / 2) - 3 : ankle[1] + 4) => [
+const leg = (
+  hip: XY,
+  knee: XY,
+  ankle: XY,
+  t: number,
+  dir: 1 | -1 = 1,
+  fy = ankle[1] > -24 ? -R(Math.max(12, t * 1.2) / 2) - 3 : ankle[1] + 4,
+) => [
   ...limb({ hip, knee, ankle, thigh: t, shin: R(Math.max(7, t * 0.8)), fill: 'base', foot: 'none' }),
   ...[-1, 0, 1].map((i) =>
-    sub(lf('base', ankle[0], fy, R(ankle[0] + dir * (18 + 5 * (1 - Math.abs(i))) * (t / 10)), fy + i * (fy < -20 ? 5 : 2), R(Math.max(12, t * 1.2)), i * 2), 0.45),
+    sub(
+      lf(
+        'base',
+        ankle[0],
+        fy,
+        R(ankle[0] + dir * (18 + 5 * (1 - Math.abs(i))) * (t / 10)),
+        fy + i * (fy < -20 ? 5 : 2),
+        R(Math.max(12, t * 1.2)),
+        i * 2,
+      ),
+      0.45,
+    ),
   ),
 ];
 
@@ -88,7 +110,13 @@ function newt(c: Newt) {
         pa(c.leafy ? 'second' : 'accent', c.fin),
         ...c.veins.map((v) => lw(v, 0.6)),
       ),
-      px('body', 'body', 3, { surface: 'glossy', belly: { fill: 'extra', depth: 0.18 } }, pa('base', tube(c.body))),
+      px(
+        'body',
+        'body',
+        3,
+        { surface: 'glossy', belly: { fill: 'extra', depth: 0.18 } },
+        pa('base', tube(c.body)),
+      ),
       pc('legs', 'legFN', 4, ...near.flatMap(([h, k, a, t]) => leg(h, k, a, t))),
       px(
         'head',
@@ -96,8 +124,13 @@ function newt(c: Newt) {
         5,
         { surface: 'glossy', belly: { fill: 'extra', depth: 0.2 } },
         el('base', hx, hy, hrx, hry, hrot),
-        ln(`M${R(hx + hrx * 0.92)} ${R(hy + hry * 0.25)}Q${R(hx + hrx * 0.3)} ${R(hy + hry * 0.5)} ${R(hx - hrx * 0.2)} ${R(hy + hry * 0.4)}`),
-        lw(`M${R(hx - hrx * 0.6)} ${R(hy + hry * 0.1)}Q${R(hx - hrx * 0.7)} ${R(hy + hry * 0.6)} ${R(hx - hrx * 0.5)} ${R(hy + hry * 0.85)}`, 0.6),
+        ln(
+          `M${R(hx + hrx * 0.92)} ${R(hy + hry * 0.25)}Q${R(hx + hrx * 0.3)} ${R(hy + hry * 0.5)} ${R(hx - hrx * 0.2)} ${R(hy + hry * 0.4)}`,
+        ),
+        lw(
+          `M${R(hx - hrx * 0.6)} ${R(hy + hry * 0.1)}Q${R(hx - hrx * 0.7)} ${R(hy + hry * 0.6)} ${R(hx - hrx * 0.5)} ${R(hy + hry * 0.85)}`,
+          0.6,
+        ),
       ),
     ],
     eyes: { style: 'bead', at: c.eyes, size: c.eye },

@@ -59,7 +59,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['fire', 'poison'],
-      change: 'a hulking low toad; adds a caldera cone on the back, its crimson rim ringed with smoking vents',
+      change:
+        'a hulking low toad; adds a caldera cone on the back, its crimson rim ringed with smoking vents',
       anatomy: ['legs', 'jaws'],
     },
   ],

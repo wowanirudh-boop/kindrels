@@ -52,7 +52,10 @@ const steam = (x: number, y: number, h: number, w: number) => {
 /** A flipper: a leaf with two digit seams and small claws at the tip. */
 const flipper = (x: number, y: number, tx: number, ty: number, w: number, nails = true) => [
   lf('base', x, y, tx, ty, w, 6),
-  lw(`M${x + (tx - x) * 0.3} ${y + (ty - y) * 0.3}Q${x + (tx - x) * 0.6 + 4} ${y + (ty - y) * 0.6} ${tx - 6} ${ty - 3}`, 0.6),
+  lw(
+    `M${x + (tx - x) * 0.3} ${y + (ty - y) * 0.3}Q${x + (tx - x) * 0.6 + 4} ${y + (ty - y) * 0.6} ${tx - 6} ${ty - 3}`,
+    0.6,
+  ),
   ...(nails
     ? claws(
         'second',
@@ -265,7 +268,10 @@ const geyserbull = form({
       'jaw',
       7,
       { surface: 'glossy', role: 'feature' },
-      pa('base', 'M96 -172C116 -196 152 -188 154 -150C156 -122 148 -104 134 -106C124 -108 126 -124 128 -138C130 -152 116 -158 100 -150Z'),
+      pa(
+        'base',
+        'M96 -172C116 -196 152 -188 154 -150C156 -122 148 -104 134 -106C124 -108 126 -124 128 -138C130 -152 116 -158 100 -150Z',
+      ),
       lw('M118 -186Q126 -176 120 -164', 0.7),
       lw('M136 -180Q144 -168 138 -156', 0.7),
       lw('M150 -140Q142 -134 138 -126', 0.7),
