@@ -101,8 +101,9 @@ export function openDialog(kit: Kit, o: DialogOptions): DialogHandle {
     close: () => {
       if (!open) return;
       open = false;
-      layer.pop();
+      // Un-inert first, so the layer below can take focus back.
       undoInert();
+      layer.pop();
       wrap.remove();
     },
   };

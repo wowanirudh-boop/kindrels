@@ -9,7 +9,7 @@ export const KIT_CSS = `
   --kr-fs-xs:${fs(12)};--kr-fs-s:${fs(14)};--kr-fs-m:${fs(16)};--kr-fs-l:${fs(20)};--kr-fs-xl:${fs(26)};--kr-fs-xxl:${fs(34)};
   --kr-hit:${hit};--kr-line-w:calc(var(--kr-dp) * var(--kr-border));-webkit-tap-highlight-color:transparent}
 .kr-root *,.kr-root *::before,.kr-root *::after{box-sizing:border-box}
-.kr-root button{font:inherit;color:inherit}
+:where(.kr-root) button{font:inherit;color:inherit}
 .kr-root h1,.kr-root h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
 .kr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kr-icon{width:1.25em;height:1.25em;flex:none}
@@ -150,8 +150,9 @@ export const KIT_CSS = `
 .kr-input{flex:1;min-height:var(--kr-hit);font:inherit;padding:0 ${dp(12)};border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(8)};background:var(--kr-card);color:var(--kr-ink)}
 .kr-input__count{font-size:var(--kr-fs-xs);color:var(--kr-ink-soft)}
 .kr-osk{display:flex;flex-direction:column;gap:${dp(4)}}
+.kr-osk__keys{display:grid;gap:${dp(4)};grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
 .kr-osk__row{display:flex;gap:${dp(4)}}
-.kr-osk__key{flex:1;min-height:var(--kr-hit);min-width:44px;border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(6)};background:var(--kr-card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.kr-osk__key{flex:1;padding:0;min-height:var(--kr-hit);min-width:44px;border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(6)};background:var(--kr-card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .kr-osk__key--wide{flex:2}.kr-osk__key--space{flex:4}
 
 /* Touch controls */

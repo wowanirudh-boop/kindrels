@@ -84,7 +84,10 @@ export class WindowInput implements InputService {
     this.listen(host.win, 'keydown', (e) => this.onKeyDown(e as KeyboardEvent));
     this.listen(host.win, 'keyup', (e) => this.onKeyUp(e as KeyboardEvent));
     this.listen(host.win, 'pointerdown', (e) => this.onPointerDown(e as PointerEvent));
-    this.listen(host.win, 'blur', () => this.releaseAll());
+    // Capture-phase listeners on the window also see every element's blur: only the window's own counts.
+    this.listen(host.win, 'blur', (e) => {
+      if (e.target === host.win) this.releaseAll();
+    });
     this.listen(host.win, 'pagehide', () => this.releaseAll());
     this.listen(host.win, 'gamepaddisconnected', (e) => this.onPadGone(e as GamepadEvent));
     this.listen(host.doc, 'visibilitychange', () => {

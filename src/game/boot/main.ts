@@ -11,3 +11,7 @@ export const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
   scene: [BootScene],
 });
+
+// The UI kit gallery, for review and screenshots: ?scene=gallery (track T5).
+if (new URLSearchParams(location.search).get('scene') === 'gallery')
+  void import('../ui/kit/gallery/gallery').then((m) => m.mountGallery(document.body));

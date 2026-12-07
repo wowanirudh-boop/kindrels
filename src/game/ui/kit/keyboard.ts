@@ -10,7 +10,7 @@ import { ICONS } from './icons';
 import type { Kit } from './kit';
 import { openDialog } from './overlays';
 
-/** On-screen keyboard rows. Letters follow the Latin alphabet, not a physical layout. */
+/** On-screen keyboard keys in reading order (alphabetical, not a physical layout). */
 export const OSK_ROWS: readonly string[] = ['ABCDEFGHIJ', 'KLMNOPQRST', "UVWXYZ-'.!", '0123456789'];
 
 export interface EditTextOptions {
@@ -56,16 +56,17 @@ export function editText(kit: Kit, o: EditTextOptions): Promise<string | null> {
       return focusable(k);
     };
     const letterKeys: HTMLButtonElement[] = [];
-    const rows = OSK_ROWS.map((row) =>
-      h(
-        'div',
-        { class: 'kr-osk__row' },
-        ...[...row].map((ch) => {
+    // One grid that wraps to the dialog's width, so keys stay ≥ 44 px on a phone.
+    const keys = h(
+      'div',
+      { class: 'kr-osk__keys' },
+      ...OSK_ROWS.join('')
+        .split('')
+        .map((ch) => {
           const k = keyFor(ch, () => insert(lower ? ch.toLowerCase() : ch));
           if (/[A-Z]/.test(ch)) letterKeys.push(k);
           return k;
         }),
-      ),
     );
     const shift = keyFor(
       t('kit.shift'),
@@ -93,7 +94,7 @@ export function editText(kit: Kit, o: EditTextOptions): Promise<string | null> {
         ICONS.backspace,
       ),
     );
-    const osk = showOsk ? h('div', { class: 'kr-osk' }, ...rows, special) : null;
+    const osk = showOsk ? h('div', { class: 'kr-osk' }, keys, special) : null;
     const finish = (v: string | null) => {
       d.close();
       resolve(v);
@@ -115,7 +116,7 @@ export function editText(kit: Kit, o: EditTextOptions): Promise<string | null> {
         { label: t('kit.done'), variant: 'primary', onPress: () => finish(box.value.trim()) },
       ],
       onCancel: () => finish(null),
-      initial: showOsk ? (rows[0]?.firstElementChild as HTMLElement) : box,
+      initial: showOsk ? (keys.firstElementChild as HTMLElement) : box,
     });
   });
 }
