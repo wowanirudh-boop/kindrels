@@ -23,8 +23,8 @@ export const brief: FamilyBrief = {
   shapeCues: { ghost: 'wing edges fraying into tapering wisps, no feet, pale lilac-grey' },
   hook: 'a pale skate disc with a pointed snout whose wing edges fray into wisps, and a thorny whip tail',
   anchors: [
-    'pointed snout with small cephalic fins curling below it',
-    'a row of slate thorns along the back and the whip tail, with a small tail finlet',
+    'pointed snout with small cephalic fins curling below it, a raised body ridge, pelvic lobes at the tail root',
+    'a row of slate thorns along the back and the long whip tail, which ends in a forked wisp',
     'lilac-grey disc with a moon-pale underside',
   ],
   eyes: 'round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate',
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'the tendrils are shed and the wings grow wide with tattered edges; adds pale gold lancet-window spots along the wings, as stained-glass light falling on it',
+        'the tendrils are shed and the wings grow wide with tattered edges; adds pale pointed-arch patches of window light lying on the wings, as light from the drowned church falling on it; its eyes glow church-candle gold',
       anatomy: ['fins', 'tail', 'floating'],
     },
   ],

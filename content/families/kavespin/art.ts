@@ -7,25 +7,30 @@ const palette = { base: '#3A2A44', second: '#D6E2DA', accent: '#9C64B4', extra: 
 const gloss = { surface: 'glossy' } as const;
 type XY = [number, number];
 
-/** A jointed spider leg through `pts` (coxa to tip); near legs get pale bands at each joint. */
-function leg(pts: XY[], r: number, bands: boolean): Prim[] {
+/**
+ * A jointed spider leg through `pts`: coxa out from the cephalothorax, femur up to a high knee,
+ * tibia and metatarsus down and outward, and a splayed tarsus. The radius tapers from r0 to r1;
+ * near legs get pale bands at the knee and the metatarsal joint.
+ */
+function leg(pts: XY[], r0: number, r1: number, bands: boolean): Prim[] {
   const out: Prim[] = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
+  const n = pts.length - 1;
+  const r = (t: number) => Math.round((r0 + (r1 - r0) * t) * 10) / 10;
+  for (let i = 0; i < n; i++) {
     const [a, b] = [pts[i] as XY, pts[i + 1] as XY];
-    const r0 = Math.max(5.8, r * (1 - 0.12 * i));
-    const seg = ca('base', a[0], a[1], b[0], b[1], r0, Math.max(5.8, r0 * 0.88));
+    const seg = ca('base', a[0], a[1], b[0], b[1], r(i / n), r((i + 1) / n));
     out.push(i === 0 ? seg : sub(seg, 0.45));
   }
   if (bands)
-    for (let i = 1; i + 1 < pts.length; i++) {
+    for (const i of [n - 3, n - 2]) {
       const k = pts[i] as XY;
-      out.push(sub(ci('second', k[0], k[1], Math.max(5.5, r * (1.05 - 0.12 * (i - 1)))), 0.4));
+      out.push(sub(ci('second', k[0], k[1], r(i / n) + 0.8), 0.4));
     }
   return out;
 }
 
-/** Four legs of one side: two reaching forward, two back, all arching high over the body. */
-const side = (legs: XY[][], r: number, bands: boolean) => legs.flatMap((p) => leg(p, r, bands));
+/** Four legs of one side, fanned: the front pair reaching forward, the back pair backward. */
+const side = (legs: XY[][], r0: number, r1: number, bands: boolean) => legs.flatMap((p) => leg(p, r0, r1, bands));
 
 /** The glossy abdomen with two wavy pale tide lines across it. */
 const abdomen = (cx: number, cy: number, rx: number, ry: number, rot: number): Prim[] => {
@@ -71,32 +76,7 @@ const kavespin = form({
       'legsF',
       'legBF',
       1,
-      ...side(
-        [
-          [
-            [34, -70],
-            [64, -124],
-            [96, -6],
-          ],
-          [
-            [22, -70],
-            [36, -140],
-            [58, -6],
-          ],
-          [
-            [6, -70],
-            [-20, -136],
-            [-22, -6],
-          ],
-          [
-            [-2, -72],
-            [-48, -162],
-            [-80, -6],
-          ],
-        ],
-        5.8,
-        false,
-      ),
+      ...side([[[36, -70], [70, -140], [96, -80], [110, -20], [120, -6]], [[26, -70], [38, -152], [64, -88], [72, -22], [80, -6]], [[12, -70], [-8, -156], [-30, -90], [-36, -22], [-46, -6]], [[4, -72], [-46, -164], [-80, -96], [-90, -22], [-102, -6]]], 7.4, 5.9, false),
     ),
     px('body', 'body', 2, { ...gloss, role: 'hook' }, ...abdomen(-46, -92, 52, 42, -22)),
     px(
@@ -104,36 +84,7 @@ const kavespin = form({
       'legBN',
       3,
       { surface: 'chitin' },
-      ...side(
-        [
-          [
-            [44, -60],
-            [86, -110],
-            [110, -76],
-            [124, -6],
-          ],
-          [
-            [30, -56],
-            [58, -128],
-            [80, -76],
-            [88, -6],
-          ],
-          [
-            [14, -56],
-            [-18, -128],
-            [-42, -76],
-            [-52, -6],
-          ],
-          [
-            [4, -60],
-            [-58, -158],
-            [-96, -84],
-            [-112, -6],
-          ],
-        ],
-        6.4,
-        true,
-      ),
+      ...side([[[44, -62], [60, -72], [92, -156], [118, -84], [128, -20], [140, -6]], [[34, -58], [44, -72], [60, -170], [86, -90], [94, -22], [104, -6]], [[18, -58], [8, -74], [-26, -168], [-50, -92], [-58, -22], [-70, -6]], [[8, -62], [-6, -76], [-72, -176], [-104, -96], [-114, -22], [-128, -6]]], 8.2, 5.9, true),
     ),
     px(
       'head',
@@ -161,7 +112,7 @@ const kavespin = form({
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'a glossy plum-black abdomen crossed by pale wavy tide lines',
-  k: 0.95,
+  k: 0.86,
 });
 
 const kavelurk = form({
@@ -176,32 +127,7 @@ const kavelurk = form({
       'legsF',
       'legBF',
       1,
-      ...side(
-        [
-          [
-            [40, -94],
-            [76, -158],
-            [104, -6],
-          ],
-          [
-            [26, -94],
-            [42, -176],
-            [64, -6],
-          ],
-          [
-            [10, -94],
-            [-22, -172],
-            [-26, -6],
-          ],
-          [
-            [0, -96],
-            [-56, -184],
-            [-88, -6],
-          ],
-        ],
-        6.4,
-        false,
-      ),
+      ...side([[[40, -96], [76, -176], [104, -104], [118, -24], [128, -6]], [[28, -96], [40, -192], [70, -112], [78, -24], [88, -6]], [[12, -96], [-10, -196], [-34, -114], [-40, -24], [-52, -6]], [[2, -98], [-52, -204], [-88, -120], [-98, -24], [-112, -6]]], 8, 6.3, false),
     ),
     pc(
       'silk',
@@ -217,36 +143,7 @@ const kavelurk = form({
       'legBN',
       4,
       { surface: 'chitin' },
-      ...side(
-        [
-          [
-            [48, -84],
-            [94, -140],
-            [118, -90],
-            [130, -6],
-          ],
-          [
-            [34, -80],
-            [64, -160],
-            [88, -90],
-            [94, -6],
-          ],
-          [
-            [16, -80],
-            [-20, -160],
-            [-46, -90],
-            [-56, -6],
-          ],
-          [
-            [6, -84],
-            [-68, -178],
-            [-106, -96],
-            [-120, -6],
-          ],
-        ],
-        7.2,
-        true,
-      ),
+      ...side([[[48, -86], [64, -98], [100, -196], [128, -110], [138, -26], [150, -6]], [[38, -82], [48, -98], [64, -212], [92, -116], [100, -26], [112, -6]], [[20, -82], [10, -100], [-28, -210], [-56, -120], [-64, -26], [-78, -6]], [[8, -86], [-8, -102], [-80, -218], [-114, -122], [-124, -26], [-138, -6]]], 8.8, 6.3, true),
     ),
     px(
       'head',
@@ -290,8 +187,8 @@ const kavelurk = form({
   motion: motion('breathe', 'pounce', 0.4, 0.02),
   anatomy: ['legs', 'jaws'],
   hook: 'the tide-lined glossy abdomen, now under a hooded crest, hung on dripping silk lines',
-  k: 0.9,
-  dx: -2,
+  k: 0.8,
+  dx: -4,
 });
 
 export default {

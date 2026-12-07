@@ -55,16 +55,25 @@ const glow = (d: string): Prim => ({ ...pa('extra', d), noOutline: true });
  * the midrib at the fractions `blad`.
  */
 function frond(pts: XY[], w0: number, w1: number, blad: number[] = [], bs = 10, inner = true) {
-  const hw = (t: number) => (w0 + (w1 - w0) * t) * (1 + 0.14 * Math.sin(t * Math.PI * 5)) * Math.min(1, 0.55 + t * 3);
+  const hw = (t: number) =>
+    (w0 + (w1 - w0) * t) * (1 + 0.14 * Math.sin(t * Math.PI * 5)) * Math.min(1, 0.55 + t * 3);
   const c = line(pts);
   const end = c[c.length - 1] as (typeof c)[number];
   const lobe = (da: number) => {
     const a = Math.atan2(end.d[1], end.d[0]) + (da * Math.PI) / 180;
     const l = w1 * 2.4;
-    return lf('base', r(end.p[0] - end.d[0] * w1), r(end.p[1] - end.d[1] * w1), r(end.p[0] + Math.cos(a) * l), r(end.p[1] + Math.sin(a) * l), w1 * 1.3, da > 0 ? -3 : 3);
+    return lf(
+      'base',
+      r(end.p[0] - end.d[0] * w1),
+      r(end.p[1] - end.d[1] * w1),
+      r(end.p[0] + Math.cos(a) * l),
+      r(end.p[1] + Math.sin(a) * l),
+      w1 * 1.3,
+      da > 0 ? -3 : 3,
+    );
   };
   const out: Prim[] = [pa('base', ribbon(pts, hw)), lobe(24), lobe(-24)];
-  if (inner) out.push(glow(ribbon(pts, (t) => Math.max(5, hw(t) * 0.5))));
+  if (inner) out.push(glow(ribbon(pts, (t) => Math.max(5, hw(t) * 0.42))));
   out.push(lw(`M${pts.map(([x, y]) => `${x} ${y}`).join('L')}`, 0.6));
   for (const f of blad) {
     const s = c[Math.round(f * (c.length - 1))] as (typeof c)[number];
@@ -72,7 +81,10 @@ function frond(pts: XY[], w0: number, w1: number, blad: number[] = [], bs = 10, 
     const ang = r((Math.atan2(s.d[1], s.d[0]) * 180) / Math.PI);
     for (const sg of [1, -1])
       out.push(
-        sub(el('second', r(s.p[0] - s.d[1] * off * sg), r(s.p[1] + s.d[0] * off * sg), bs, r(bs * 0.78), ang), 0.45),
+        sub(
+          el('second', r(s.p[0] - s.d[1] * off * sg), r(s.p[1] + s.d[0] * off * sg), bs, r(bs * 0.78), ang),
+          0.45,
+        ),
       );
   }
   return out;
@@ -87,7 +99,9 @@ function body(pts: XY[], stem: number, blade: number, swell: number) {
     if (t < swell - 0.25) return stem;
     const u = Math.min(1, (t - (swell - 0.25)) / 0.25);
     const top = t > swell ? 1 - ((t - swell) / (1 - swell)) * 0.65 : 1;
-    return (stem + (blade - stem) * Math.sin((u * Math.PI) / 2)) * top * (1 + 0.05 * Math.sin(t * Math.PI * 9));
+    return (
+      (stem + (blade - stem) * Math.sin((u * Math.PI) / 2)) * top * (1 + 0.05 * Math.sin(t * Math.PI * 9))
+    );
   };
   const c = line(pts);
   const mid = c.filter((q) => q.t < swell - 0.18).map((q) => `${r(q.p[0])} ${r(q.p[1])}`);
@@ -152,8 +166,8 @@ const quobwrack = form({
       ...frond(
         [
           [16, -186],
-          [2, -210],
-          [-22, -222],
+          [0, -204],
+          [-26, -210],
         ],
         15,
         12,
@@ -172,7 +186,7 @@ const quobwrack = form({
         8,
       ),
     ),
-    px('holdfast', 'root', 3, {}, ...holdfast(0, 26, [-42, -20, 18, 40])),
+    px('holdfast', 'root', 3, {}, ...holdfast(0, 26, [-48, -22, 20, 46])),
     px(
       'body',
       'body',

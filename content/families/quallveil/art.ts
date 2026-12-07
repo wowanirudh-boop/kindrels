@@ -33,7 +33,8 @@ function curtain(x0: number, x1: number, y: number, hem: number, n: number): str
 }
 
 /** A trailing tentacle: a long tapering curve that sweeps back as the bell drifts forward. */
-const path = (x: number, y: number, len: number, back: number, r: number): [number, number, number][] => [
+type P = [number, number, number];
+const path = (x: number, y: number, len: number, back: number, r: number): [P, P, P, P] => [
   [x, y, r],
   [x - back * 0.08, y + len * 0.34, r * 0.94],
   [x - back * 0.42, y + len * 0.7, r * 0.86],
@@ -41,14 +42,14 @@ const path = (x: number, y: number, len: number, back: number, r: number): [numb
 ];
 const tent = (fill: 'base' | 'second', x: number, y: number, len: number, back: number, r: number) => {
   const p = path(x, y, len, back, r);
-  const [ex, ey, er] = p[3] as [number, number, number];
+  const [ex, ey, er] = p[3];
   return [pa(fill, tube(p)), ci(fill, ex, ey, er)];
 };
 /** Stinging beads: a battery of knobs along a tentacle. */
 const beads = (x: number, y: number, len: number, back: number) => {
-  const p = path(x, y, len, back, 0);
+  const [, p1, p2, p3] = path(x, y, len, back, 0);
   const at = (t: number) => {
-    const [a, b] = t < 0.7 ? [p[1], p[2]] : [p[2], p[3]];
+    const [a, b] = t < 0.7 ? [p1, p2] : [p2, p3];
     const u = t < 0.7 ? (t - 0.34) / 0.36 : (t - 0.7) / 0.3;
     return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u] as const;
   };
@@ -84,13 +85,7 @@ const quallveil = form({
       ...tent('base', 24, -160, 150, 112, 9),
       ...tent('base', 62, -160, 120, 100, 9),
     ),
-    px(
-      'inner',
-      'body',
-      2,
-      { surface: 'matte' },
-      el('base', -6, -158, 92, 22),
-    ),
+    px('inner', 'body', 2, { surface: 'matte' }, el('base', -6, -158, 92, 22)),
     px(
       'veil',
       'tail1',

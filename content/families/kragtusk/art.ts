@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'kragtusk';
 /** Dusky rose-umber hide, ivory tusks, dark knuckle pads, slate barnacles. */
@@ -32,7 +47,13 @@ const tusk = (x: number, y: number, len: number, r: number) =>
 
 /** A barnacle: a slate cone with a dark crater. */
 const barnacle = (x: number, y: number, r: number) =>
-  sub(pa('extra', `M${x - r} ${y + r * 0.6}Q${x - r * 0.8} ${y - r * 0.5} ${x - r * 0.38} ${y - r * 0.7}L${x - r * 0.1} ${y - r * 0.3}L${x + r * 0.15} ${y - r * 0.75}L${x + r * 0.42} ${y - r * 0.68}Q${x + r * 0.85} ${y - r * 0.4} ${x + r} ${y + r * 0.6}Z`), 0.45);
+  sub(
+    pa(
+      'extra',
+      `M${x - r} ${y + r * 0.6}Q${x - r * 0.8} ${y - r * 0.5} ${x - r * 0.38} ${y - r * 0.7}L${x - r * 0.1} ${y - r * 0.3}L${x + r * 0.15} ${y - r * 0.75}L${x + r * 0.42} ${y - r * 0.68}Q${x + r * 0.85} ${y - r * 0.4} ${x + r} ${y + r * 0.6}Z`,
+    ),
+    0.45,
+  );
 
 const kragtusk = form({
   id: 'kragtusk',
@@ -41,13 +62,7 @@ const kragtusk = form({
   cls: 'colossal',
   palette,
   pieces: [
-    pc(
-      'flipperF',
-      'legFF',
-      1,
-      ca('base', 66, -112, 96, -36, 15, 13),
-      ...fist(102, -18, 16, 0),
-    ),
+    pc('flipperF', 'legFF', 1, ca('base', 66, -112, 96, -36, 15, 13), ...fist(102, -18, 16, 0)),
     pc(
       'tail',
       'tail1',

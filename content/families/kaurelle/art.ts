@@ -1,5 +1,20 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'kaurelle';
 /** Indigo wings and fur, a cream ruff and antennae, aurora green and violet curtains. */

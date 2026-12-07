@@ -23,9 +23,9 @@ export const brief: FamilyBrief = {
   shapeCues: { grass: 'forked green frond blades with midribs, a stem and a rooting holdfast' },
   hook: 'forked kelp-frond arms carrying paired olive-gold air bladders',
   anchors: [
-    'an umber holdfast of curled gripping haptera',
-    'a flat green stipe stem with a midrib',
-    'a frond-blade head with forked frond tips on top',
+    'an umber holdfast of claw-like gripping haptera',
+    'a slim swaying stipe that broadens into a frond blade around the face',
+    'two-tone fronds: sea-grass green rims with a light translucent inside',
   ],
   eyes: 'round at stage 1, keen at stage 2, set on the broad upper blade; a short mouth line',
   stages: [

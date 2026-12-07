@@ -19,7 +19,9 @@ export const brief: FamilyBrief = {
     'Light: the light of the Beaconholm lighthouse lives in its plumes; when it leaves, the lighthouse goes dark (the Dark Beacon chapter).',
   palette: { base: '#F1E3B0', second: '#56688A', accent: '#FFC23A', extra: '#2E3A56' },
   typeCueSlot: 'accent',
-  shapeCues: { light: 'gold rays radiating between fanned crest plumes like star points, ringed like a lens' },
+  shapeCues: {
+    light: 'gold rays radiating between fanned crest plumes like star points, ringed like a lens',
+  },
   hook: 'a crest of long plumes fanned like a lighthouse lens, with gold light rays between them',
   anchors: [
     'ivory-gold plumage with a cloak of layered wing feathers',

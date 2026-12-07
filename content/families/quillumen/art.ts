@@ -1,12 +1,36 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, feathers, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  feathers,
+  form,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'quillumen';
 /** Ivory-gold plumage, slate legs, bill and flight feathers, gold light in the crest, a navy bill tip. */
 const palette = { base: '#F1E3B0', second: '#56688A', accent: '#FFC23A', extra: '#2E3A56' };
 
 /** A stilt leg: a shank with ring scales below a backward ankle, and three long front toes and a hind toe. */
-const leg = (hip: [number, number], ank: [number, number], foot: [number, number], rings: boolean, up = 0, d = 1) => {
+const leg = (
+  hip: [number, number],
+  ank: [number, number],
+  foot: [number, number],
+  rings: boolean,
+  up = 0,
+  d = 1,
+) => {
   const [fx, fy] = foot;
   const out = [
     ca('second', hip[0], hip[1], ank[0], ank[1], 8.5, 7),
@@ -39,9 +63,9 @@ const quillumen = form({
       'crest',
       3,
       { surface: 'glossy', role: 'hook' },
-      pa('accent', 'M54 -254L-60 -190Q-94 -264 -28 -330Z'),
-      ...feathers('accent', [54, -254], 146, 222, 5, 132, 17, { line: 0.4 }),
-      ...feathers('base', [54, -254], 138, 234, 6, 98, 24, { line: 0.45 }),
+      pa('accent', 'M54 -254L-56 -192Q-90 -262 -24 -320Z'),
+      ...feathers('accent', [54, -254], 146, 220, 5, 118, 17, { line: 0.4 }),
+      ...feathers('base', [54, -254], 138, 232, 6, 94, 24, { line: 0.45 }),
       lw('M16 -226Q10 -264 30 -284', 0.7),
       lw('M-12 -220Q-20 -274 6 -310', 0.7),
     ),

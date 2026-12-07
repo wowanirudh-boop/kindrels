@@ -6,7 +6,8 @@ const family = 'kystglim';
 const palette = { base: '#1F5E7A', second: '#CFE3E0', accent: '#FFE27A', extra: '#7FC9D6' };
 
 /** A row of light organs along the flank. */
-const lights = (pts: [number, number, number][]) => pts.map(([x, y, r]) => ({ ...ci('accent', x, y, r), noOutline: true }));
+const lights = (pts: [number, number, number][]) =>
+  pts.map(([x, y, r]) => ({ ...ci('accent', x, y, r), noOutline: true }));
 
 const kystglim = form({
   id: 'kystglim',
@@ -29,7 +30,7 @@ const kystglim = form({
       'body',
       'body',
       3,
-      { surface: 'glossy', belly: { fill: 'second', depth: 0.32 } },
+      { surface: 'glossy', belly: { fill: 'second', depth: 0.27 } },
       pa(
         'base',
         tube([
@@ -43,9 +44,8 @@ const kystglim = form({
           [126, -84, 19],
         ]),
       ),
+      el('base', 118, -86, 22, 20, 8),
       po('base', -30, -106, -4, -130, 6, -108),
-      sub(ci('base', 116, -102, 7), 0.45),
-      sub(ci('base', 128, -96, 7), 0.45),
       lw('M124 -84Q90 -68 54 -74', 0.9),
       lw('M110 -66Q80 -50 44 -48', 0.6),
       lw('M100 -54Q70 -38 34 -36', 0.6),
