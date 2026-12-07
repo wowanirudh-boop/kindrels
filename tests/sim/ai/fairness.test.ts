@@ -127,3 +127,20 @@ describe.each(TIERS)('tier %i', (tier) => {
     expect(firsts[2]).toEqual(firsts[0]);
   });
 });
+
+describe('doubles', () => {
+  it.each([2, 3, 4] as AiTier[])(
+    'tier %i plays the same doubles battle whichever side is asked first',
+    (tier) => {
+      const go = (order: [0 | 1, 0 | 1]) =>
+        simulateBattle(
+          mirrorSetup(304, { size: 4, format: 'doubles' }),
+          [tierAgent(tier, 'a', 7), tierAgent(3, 'b', 8)],
+          DATA,
+          { createRng, collectOrder: order, features: { items: ITEM_DEFS } },
+        );
+      expect(hashEvents(go([1, 0]).events)).toBe(hashEvents(go([0, 1]).events));
+    },
+    60_000,
+  );
+});
