@@ -1,12 +1,11 @@
 /**
- * Tier 1, Basic: the best expected damage, type-aware (combos count both components at ×0.7);
+ * Tier 1, Basic: the best expected damage, type-aware (combos count both components at full power);
  * switches only when every attack it has would do nothing to the foe (immunity); Rally at
  * low stamina; Rest when no attack is affordable.
  */
 import type { BattleAction, SlotIndex, SlotRef, TurnCommand, TurnRequest } from '../../../contracts/battle';
 import type { ComboId } from '../../../contracts/ids';
 import { legalActionsFromView } from '../../battle/core';
-import { COMBO_POWER_MUL } from '../../battle/features';
 import { effectiveness } from '../../battle/types';
 import { expectedDamage, legalCombosFromView } from '../../battle/view';
 import { type Ctx, findCall } from '../search';
@@ -34,13 +33,7 @@ function damageOf(ctx: Ctx, a: BattleAction): number {
   }
   const c = ctx.view.own.active[a.slot]?.kindrel.combos.find((x) => x.comboId === (a.comboId as ComboId));
   if (!c) return 0;
-  return (
-    0.85 *
-    c.components.reduce(
-      (s, m) => s + expectedDamage(ctx.view, user, m, target, ctx.data, pri, COMBO_POWER_MUL),
-      0,
-    )
-  );
+  return c.components.reduce((s, m) => s + expectedDamage(ctx.view, user, m, target, ctx.data, pri), 0);
 }
 
 /** True when no affordable attack of `slot` can touch any foe (all immune). */

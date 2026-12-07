@@ -23,8 +23,14 @@ import type { ItemDef } from '../../contracts/item';
 import type { Target } from '../../contracts/move';
 import { legalActionsFromView } from '../../engine/battle/core';
 import { DEFAULT_EFFECTS } from '../../engine/battle/effects';
-import { BATTLE_ITEM_KINDS, comboCost, comboMoves, WITHDRAW_KIND } from '../../engine/battle/features';
-import { type ComboMemory, legalCombosFromView } from '../../engine/battle/view';
+import {
+  BATTLE_ITEM_KINDS,
+  comboCost,
+  comboMoves,
+  comboPriority,
+  WITHDRAW_KIND,
+} from '../../engine/battle/features';
+import { type ComboMemory, legalCombosFromView, lockedComboOf } from '../../engine/battle/view';
 import { bt } from './strings';
 
 export type OptionGroup =
@@ -58,7 +64,8 @@ export interface CommandOption {
   cost?: number;
   cpCost?: number;
   count?: number;
-  interruptible?: boolean;
+  /** A combo's priority (the higher of its moves') or a move's, shown when not 0. */
+  priority?: number;
   /** A short second line (a description or a hint). */
   info?: string;
   disabledReason?: string;
@@ -170,12 +177,20 @@ export function fightOptions(
   const me = view.own.active[slot];
   if (!me || me.kindrel.hp <= 0) return [];
   const legal = legalActionsFromView(view, { slot, data: ctx.data });
+  // A charging Kindrel releases its charge this turn; everything else is disabled.
+  const charging = me.charging;
+  const isCharged = (a: BattleAction) =>
+    charging !== undefined &&
+    ((a.kind === 'move' && charging.kind === 'move' && a.moveId === charging.moveId) ||
+      (a.kind === 'combo' && charging.kind === 'combo' && a.comboId === charging.comboId));
   const out: CommandOption[] = [];
   for (const { moveId, cost } of me.moveCosts) {
     const def = ctx.data.moves.get(moveId);
     if (!def) continue;
     let reason: string | undefined;
-    if (cost > me.kindrel.stamina) reason = bt('why.stamina', { cost });
+    if (charging && !isCharged({ kind: 'move', slot, moveId })) reason = bt('why.charging');
+    else if (charging) reason = undefined;
+    else if (cost > me.kindrel.stamina) reason = bt('why.stamina', { cost });
     else if (def.category === 'status' && me.volatiles.includes('provoked')) reason = bt('why.provoked');
     else if (!legal.some((a) => a.kind === 'move' && a.moveId === moveId)) reason = bt('why.noUse');
     const targets = targetRule(view, me, def.target, ctx);
@@ -186,6 +201,7 @@ export function fightOptions(
       type: def.type,
       cost,
       moveId,
+      ...(def.priority !== 0 ? { priority: def.priority } : {}),
       ...(def.description ? { info: def.description } : {}),
       ...(reason ? { disabledReason: reason } : {}),
       targets,
@@ -196,17 +212,25 @@ export function fightOptions(
     });
   }
   const combosLegal = legalCombosFromView(view, slot, ctx.data, ctx.comboMemory);
+  const locked = lockedComboOf(view, slot, ctx.comboMemory);
   const holder = { k: me.kindrel, side: view.side };
   for (const c of me.kindrel.combos) {
     const moves = comboMoves(ctx.data, c);
     if (!moves) continue;
-    const cost = comboCost(DEFAULT_EFFECTS, holder, c, ctx.data);
+    // The view's price (both moves summed, class included); else priced here.
+    const cost =
+      me.comboCosts?.find((x) => x.comboId === c.comboId)?.cost ??
+      comboCost(DEFAULT_EFFECTS, holder, c, ctx.data);
+    const priority = comboPriority(DEFAULT_EFFECTS, holder, c, ctx.data);
+    const released = isCharged({ kind: 'combo', slot, comboId: c.comboId });
     let reason: string | undefined;
-    if (ctx.comboMemory.recovering(me.uid, view.field.turn)) reason = bt('why.recovering');
+    if (charging) reason = released ? undefined : bt('why.charging');
+    else if (locked === c.comboId) reason = bt('why.repeat');
     else if (cost !== null && cost > me.kindrel.stamina) reason = bt('why.stamina', { cost });
     else if (taken.combo) reason = bt('why.oneCombo');
     else if (!combosLegal.some((a) => a.kind === 'combo' && a.comboId === c.comboId))
       reason = bt('why.noUse');
+    if (released) reason = undefined;
     const aimed = moves.find((m) => m.target === 'foe' || m.target === 'anyOther');
     const targets: TargetRule =
       view.format === 'doubles' && aimed ? { kind: 'one', choices: foeChoices(view, ctx) } : { kind: 'none' };
@@ -217,7 +241,7 @@ export function fightOptions(
       type: moves[0].type,
       ...(cost !== null ? { cost } : {}),
       comboId: c.comboId,
-      interruptible: true,
+      ...(priority !== 0 ? { priority } : {}),
       ...(reason ? { disabledReason: reason } : {}),
       targets,
       build: (t, s) => {
@@ -245,6 +269,7 @@ export function fightOptions(
     group: 'rest',
     label: bt('cmd.rest'),
     info: bt('cmd.restInfo'),
+    ...(charging ? { disabledReason: bt('why.charging') } : {}),
     targets: { kind: 'none' },
     build: (_t, s) => ({ kind: 'rest', slot: s }),
   });
@@ -265,6 +290,7 @@ export function switchOptions(
     if (b.kindrel.hp <= 0) reason = bt('why.fainted');
     else if (taken.switches.includes(b.rosterIndex)) reason = bt('why.switching');
     else if (bound) reason = bt('why.bound');
+    else if (me?.charging) reason = bt('why.charging');
     return {
       id: `switch:${b.rosterIndex}`,
       group: 'switch' as const,

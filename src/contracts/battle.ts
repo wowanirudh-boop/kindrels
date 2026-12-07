@@ -225,11 +225,12 @@ export interface PublicKindrelView {
   stages: Partial<Record<StageStat, number>>;
   /** The expertise bonus this Kindrel has against the viewer's active foe, as a fraction. */
   expertiseBonus: number;
+  /** Charging a charge move, or a combo with one: it resolves next turn (public). */
   windup: boolean;
   revealedMoves: MoveId[];
   revealedTalents: TalentId[];
-  /** In its combo recovery turn: no regeneration and no new combo (public, like the windup). */
-  recovering?: boolean;
+  /** The combo it used last turn, which it cannot use this turn (owner answer M1b; public). */
+  comboLocked?: ComboId;
 }
 
 /** The viewer's own Kindrel: full information. */
@@ -239,8 +240,10 @@ export interface OwnKindrelView extends PublicKindrelView {
   rosterIndex: number;
   /** Each equipped move's current stamina cost, escalation included. */
   moveCosts: { moveId: MoveId; cost: number }[];
-  /** Each equipped combo's current stamina cost (talents and class included). */
+  /** Each equipped combo's current stamina cost: both moves summed (talents and class included). */
   comboCosts?: { comboId: ComboId; cost: number }[];
+  /** The action it is charging: this turn its command is replaced by it (its only legal action). */
+  charging?: BattleAction;
 }
 
 export interface FieldView {

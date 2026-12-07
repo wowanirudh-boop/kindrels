@@ -1,9 +1,11 @@
 /**
  * Predefined basic combos (combo tier 1; creatures-progression draft §3.8, about 60 recipes).
  * A Kindrel unlocks a recipe when both components are in its library at mastery rank 1 or
- * more. Components run in the listed order; both are learn tier I–III, and every pair is a
- * compatible role pair (design document §15). Cost and power come from combat's numbers
- * (REVIEW N3), so recipes carry no overrides.
+ * more. Both components are learn tier I–III and every pair follows the owner's pairing
+ * limits (M1b, 2026-12-07): a support move with an attack, or two attacks sharing a type or a
+ * combo tag with at most one powerful move. The support move resolves first, two attacks in
+ * the listed order. Both resolve at full power and the cost is the sum, so recipes carry no
+ * overrides.
  */
 
 import type { ComboDef } from '../../src/contracts/move';
@@ -12,7 +14,7 @@ import { defineContent, type Raw } from '../_lib';
 const PROVENANCE = {
   method: 'hand-written',
   author: 'assistant',
-  brief: 'planning/creatures-progression.md §3.8; design/GDD.md §15; REVIEW.md N3',
+  brief: 'planning/creatures-progression.md §3.8; design/GDD.md §15; OWNER-QUESTIONS.md M1b',
   briefVersion: 1,
   reviewedBatch: 'unreviewed',
   date: '2026-12-07',
@@ -29,7 +31,7 @@ export const BASIC_COMBOS = defineContent('combo', PROVENANCE, [
   // Normal
   c('staredown-shove', 'Staredown Shove', 'stare-down', 'shoulder-bump'),
   c('running-start', 'Running Start', 'quick-step', 'rolling-charge'),
-  c('catch-breath', 'Catch Breath', 'hold-fast', 'steady-breath'),
+  c('second-wind', 'Second Wind', 'steady-breath', 'shoulder-bump'),
   // Fire
   c('stoked-cinders', 'Stoked Cinders', 'kindle', 'cinder-flick'),
   c('blind-scorch', 'Blind Scorch', 'ash-cloud', 'hot-paw'),
@@ -103,7 +105,8 @@ export const BASIC_COMBOS = defineContent('combo', PROVENANCE, [
   c('aligned-pull', 'Aligned Pull', 'star-alignment', 'gravity-tug'),
   c('slingshot-swing', 'Slingshot Swing', 'gravity-tug', 'ecliptic-swing'),
   // Across types
-  c('sleetfall', 'Sleetfall', 'rain-chant', 'snow-song'),
-  c('live-spray', 'Live Spray', 'spark-arc', 'spray-shot'),
-  c('fanned-embers', 'Fanned Embers', 'cinder-flick', 'breeze-cut'),
+  // Support first, then an attack of another type (owner answer M1b allows any such pair).
+  c('sleetfall', 'Sleetfall', 'rain-chant', 'rime-dart'),
+  c('live-spray', 'Live Spray', 'static-hum', 'spray-shot'),
+  c('fanned-embers', 'Fanned Embers', 'favouring-wind', 'cinder-flick'),
 ]);

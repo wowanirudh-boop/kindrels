@@ -42,7 +42,7 @@ import { isBattleWeather } from '../field/weather';
 import { chance, checks, fraction, intIn, known, self } from './checks';
 import { type EffectContext, type EffectKindDef, EffectRegistry } from './registry';
 
-/** Volatiles a move may set; windup and focused belong to combos and Calls. */
+/** Volatiles a move may set; windup (charging) and focused belong to charge moves and Calls. */
 export const MOVE_VOLATILES = ['confused', 'flinch', 'bound', 'provoked', 'drawFire', 'guarding'] as const;
 
 const isSelf = (s: EffectSpec) => s.self === true;

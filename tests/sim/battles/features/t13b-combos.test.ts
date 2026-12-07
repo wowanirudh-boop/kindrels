@@ -1,9 +1,15 @@
 /**
- * Track T13b goal 3: combo effects, tier-3 conditional and reactive combos, and cooperative
- * combos through Coordinate.
+ * Track T13b goal 3, re-tuned by T13c for full-power combos: combo effects, tier-3
+ * conditional and reactive combos (cheaper, not stronger), and cooperative combos through
+ * Coordinate.
  */
 import { describe, expect, it } from 'vitest';
 import type { TurnCommand } from '../../../../src/contracts/battle';
+import {
+  CONDITIONAL_COMBO_COST_MUL,
+  COOP_COMBO_POWER_MUL,
+  REACTIVE_COMBO_COST_MUL,
+} from '../../../../src/engine/battle/features';
 import { ofKind } from '../helpers/fixtures';
 import { fm, fSetup, k, rest, resting, script, use, useCombo } from './helpers';
 import { byUid, pc, RECIPE, total, tRun } from './t13b';
@@ -35,17 +41,20 @@ describe('conditional combos (tier 3)', () => {
     return {
       met: ofKind(events, 'comboCondition')[0]?.met,
       dmg: total(events, 'damage', 'amount', byUid('a')),
+      cost: total(events, 'stamina', 'cost', byUid('a')),
     };
   };
 
-  it('resolve stronger when their condition holds', () => {
+  it('cost less when their condition holds, and hit the same', () => {
     const low = run(20);
     const full = run(1000);
     expect(low.met).toBe(true);
     expect(full.met).toBe(false);
-    // ×0.85 per component instead of ×0.7.
-    expect(low.dmg / full.dmg).toBeGreaterThan(1.15);
-    expect(low.dmg / full.dmg).toBeLessThan(1.27);
+    // tap (10) + hammer (25), discounted when the condition holds.
+    expect(full.cost).toBe(35);
+    expect(low.cost).toBe(Math.round(35 * CONDITIONAL_COMBO_COST_MUL));
+    expect(low.dmg / full.dmg).toBeGreaterThan(0.85);
+    expect(low.dmg / full.dmg).toBeLessThan(1.18);
   });
 
   it('a combo with an unknown trigger is never legal', () => {
@@ -74,8 +83,8 @@ describe('reactive combos (tier 3)', () => {
       .slice(fired)
       .filter((e) => e.kind === 'damage' && (e.target as { uid: string }).uid === 'x');
     expect(after).toHaveLength(2);
-    expect(ofKind(events, 'windup')).toEqual([]);
-    expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(50);
+    expect(ofKind(events, 'charge')).toEqual([]);
+    expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(Math.round(35 * REACTIVE_COMBO_COST_MUL));
   });
 
   it('cost nothing when the trigger never comes', () => {
@@ -86,17 +95,17 @@ describe('reactive combos (tier 3)', () => {
     expect(total(events, 'stamina', 'cost', byUid('a'))).toBe(0);
   });
 
-  it('answer a foe’s windup before the foe acts', () => {
-    const mine = reactive('foeWindup');
-    const theirs = pc('tap', 'hammer');
+  it('answer a foe that begins charging, before its charge resolves', () => {
+    const mine = reactive('foeCharge');
     const s = fSetup(
-      [k('a', { moves: ['tap', 'hammer'], combos: [mine] })],
-      [k('x', { moves: ['tap', 'hammer'], combos: [theirs], stats: { hp: 100_000 } })],
+      [k('a', { moves: ['tap', 'hammer'], combos: [mine], stats: { spe: 10 } })],
+      [k('x', { moves: ['heave'], stats: { hp: 100_000, spe: 500 } })],
+      { rules: { turnLimit: 2 } },
     );
-    const { events } = tRun(s, [script('a', [useCombo(mine)]), script('x', [useCombo(theirs)])]);
+    const { events } = tRun(s, [script('a', [useCombo(mine)]), script('x', [use('heave')])]);
     const kinds = events.map((e) => `${e.kind}:${(e.who as { uid?: string } | undefined)?.uid ?? ''}`);
-    expect(kinds.indexOf('windup:x')).toBeLessThan(kinds.indexOf('combo:a'));
-    expect(kinds.indexOf('combo:a')).toBeLessThan(kinds.indexOf('combo:x'));
+    expect(kinds.indexOf('charge:x')).toBeLessThan(kinds.indexOf('combo:a'));
+    expect(kinds.indexOf('combo:a')).toBeLessThan(kinds.indexOf('move:x'));
   });
 
   it('allyHit fires when the ally is hit; a reaction never sets off another', () => {
@@ -164,7 +173,7 @@ describe('cooperative combos (Coordinate, doubles)', () => {
     };
   };
 
-  it('two allies’ moves that form a known combo resolve it: the second hits ×1.3 and the recipe applies', () => {
+  it('two allies’ moves that form a known combo resolve it: the second hits ×1.1 and the recipe applies', () => {
     const coop = run('hammer');
     const fallback = run('pound');
     expect(coop.coop).toEqual([
@@ -173,8 +182,9 @@ describe('cooperative combos (Coordinate, doubles)', () => {
     expect(coop.burned).toBe(true);
     expect(fallback.coop).toEqual([]);
     expect(fallback.burned).toBe(false);
-    // ×1.3 instead of the +15% fallback.
-    expect(coop.second / fallback.second).toBeGreaterThan(1.08);
-    expect(coop.second / fallback.second).toBeLessThan(1.18);
+    // ×COOP_COMBO_POWER_MUL instead of the +15% fallback.
+    const want = COOP_COMBO_POWER_MUL / 1.15;
+    expect(coop.second / fallback.second).toBeGreaterThan(want - 0.05);
+    expect(coop.second / fallback.second).toBeLessThan(want + 0.05);
   });
 });

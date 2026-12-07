@@ -30,11 +30,11 @@ describe('createKindrel', () => {
     expect(k.hp).toBe(statsAt(formOf(db, F.seed).base, 300).hp);
   });
 
-  it('knows its learnset up to its level and equips the latest six', () => {
+  it('knows its learnset up to its level and equips up to the move slot count', () => {
     expect(seed(4).library.map((l) => l.moveId)).toEqual([M.tackle, M.leaf]);
     const k = seed(12);
     expect(k.library.map((l) => l.moveId)).toEqual([M.tackle, M.leaf, M.bite, M.vine]);
-    expect(k.loadout.moves).toEqual([M.tackle, M.leaf, M.bite, M.vine, null, null]);
+    expect(k.loadout.moves).toEqual([M.tackle, M.leaf, M.bite, M.vine]);
     expect(k.loadout.moves).toHaveLength(LOADOUT_MOVE_SLOTS);
     expect(k.loadout.combos).toHaveLength(LOADOUT_COMBO_SLOTS);
   });
