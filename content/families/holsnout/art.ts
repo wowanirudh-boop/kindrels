@@ -1,5 +1,20 @@
 import type { FormArtModule, MarkingSpec } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, limb, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'holsnout';
 /** Dusky violet velvet, pink nose rays and spade paws, ochre claws and star-stones, pale star flecks. */
@@ -20,18 +35,43 @@ const flecks = (n: number, seed: number): MarkingSpec => ({
 });
 
 /**
- * The star nose: `n` blunt pink rays fanning from a nose pad at (x, y) along `dir` degrees,
- * spreading ±`spread` degrees, each `len` long with radius `r`; the pad shows a nostril seam.
+ * The snout and star nose: a velvet cone from the skull to (bx, by), a bare pink snout tube on to
+ * the tip (sx, sy), and `n` fleshy pink rays fanning from the tip ±`spread` degrees round the snout
+ * line, each `len` long with radius `r` (the hook).
  */
-function star(x: number, y: number, dir: number, n: number, spread: number, len: number, r: number) {
+function snout(bx: number, by: number, sx: number, sy: number, w: number) {
+  return [
+    sub(ca('second', bx, by, sx, sy, w, w * 0.82), 0.5),
+    lw(`M${r1(bx + (sx - bx) * 0.3)} ${r1(by + (sy - by) * 0.3 - w * 0.6)}l2 ${r1(w * 1.2)}`, 0.6),
+  ];
+}
+function star(
+  bx: number,
+  by: number,
+  sx: number,
+  sy: number,
+  n: number,
+  spread: number,
+  len: number,
+  r: number,
+) {
+  const dir = (Math.atan2(sy - by, sx - bx) * 180) / Math.PI;
+  const hub = r * 1.9;
   const out = [];
   for (let i = 0; i < n; i++) {
     const a = rad(dir - spread + (2 * spread * i) / (n - 1));
-    const l = len * (0.8 + 0.2 * Math.sin((Math.PI * i) / (n - 1)));
-    out.push(sub(ca('second', x, y, r1(x + Math.cos(a) * l), r1(y + Math.sin(a) * l), r * 1.15, r), 0.45));
+    const l = hub + len * (0.7 + 0.3 * Math.sin((Math.PI * i) / (n - 1)));
+    const x0 = sx + Math.cos(a) * hub * 0.6;
+    const y0 = sy + Math.sin(a) * hub * 0.6;
+    out.push(
+      sub(
+        ca('second', r1(x0), r1(y0), r1(sx + Math.cos(a) * l), r1(sy + Math.sin(a) * l), r, r * 1.05),
+        0.45,
+      ),
+    );
   }
-  out.push(sub(ci('second', x, y, r * 1.35), 0.5));
-  out.push(lw(`M${r1(x - r * 0.5)} ${r1(y - r * 0.6)}L${r1(x + r * 0.2)} ${r1(y + r * 0.6)}`, 0.8));
+  out.push(sub(ci('second', sx, sy, hub), 0.5));
+  out.push(lw(`M${r1(sx - hub * 0.3)} ${r1(sy - hub * 0.35)}l${r1(hub * 0.2)} ${r1(hub * 0.5)}`, 0.8));
   return out;
 }
 
@@ -69,25 +109,21 @@ const hind = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) =>
     claws: 'accent',
   });
 
-/** The head: a round velvet skull tapering into a long snout to (sx, sy) with a bare pink tip, and a jaw seam. */
-const head = (x: number, y: number, r: number, sx: number, sy: number, sr: number) => [
+/** The head: a round velvet skull tapering into a cone that ends at the snout base (bx, by), with a jaw seam. */
+const head = (x: number, y: number, r: number, bx: number, by: number) => [
   ci('base', x, y, r),
-  ca('base', x + r * 0.3, y - r * 0.1, sx, sy, r * 0.66, sr),
-  sub(ca('second', r1(sx - (sx - x) * 0.22), r1(sy - (sy - y) * 0.22), sx, sy, sr * 0.92, sr * 0.9), 0.5),
+  ca('base', x, y, bx, by, r * 0.8, r * 0.42),
   lw(
-    `M${r1(x + r * 0.1)} ${r1(y + r * 0.75)}Q${r1((x + sx) / 2 + r * 0.2)} ${r1((y + sy) / 2 + sr * 1.8)} ${r1(sx - sr * 0.6)} ${r1(sy + sr * 0.8)}`,
+    `M${r1(x - r * 0.1)} ${r1(y + r * 0.8)}Q${r1((x + bx) / 2)} ${r1((y + by) / 2 + r * 0.7)} ${r1(bx - 4)} ${r1(by + r * 0.3)}`,
     0.8,
   ),
 ];
 
-/** Velvet seams: the shoulder and the rump fold. */
-const seams = (sh: XY, rump: XY, h: number) => [
-  lw(`M${sh[0]} ${sh[1] - h}Q${sh[0] - h * 0.35} ${sh[1]} ${sh[0]} ${sh[1] + h}`, 0.7),
-  lw(
-    `M${rump[0]} ${rump[1] - h * 0.8}Q${rump[0] + h * 0.35} ${rump[1]} ${rump[0]} ${rump[1] + h * 0.8}`,
-    0.7,
-  ),
-];
+/** Velvet fur seams (shoulder, flank, rump) as short curved folds at [x, y, half-length]. */
+const seams = (pts: [number, number, number][]) =>
+  pts.map(([x, y, h]) => lw(`M${x} ${y - h}Q${r1(x - h * 0.35)} ${y} ${x} ${y + h}`, 0.7));
+/** The pale belly line along the underside. */
+const belly = { fill: 'extra', depth: 0.12 } as const;
 
 const holsnout = form({
   id: 'holsnout',
@@ -97,38 +133,43 @@ const holsnout = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legFF', 'legFF', 1, ...hind([34, -50], [40, -30], [40, -14], 12, 10)),
-    pc('legBF', 'legBF', 1, ...hind([-56, -50], [-64, -30], [-60, -14], 12, 10)),
-    pc('tail', 'tail1', 2, ca('base', -66, -58, -94, -46, 12, 8)),
+    pc('legBF', 'legBF', 1, ...hind([-56, -44], [-66, -28], [-62, -14], 12, 10)),
+    pc('legFF', 'legFF', 1, ...spade(30, -16, 18, 13, -6, 12)),
+    pc('tail', 'tail1', 2, ca('base', -78, -56, -100, -50, 10, 7)),
     px(
       'body',
       'body',
       3,
-      { ...fur, marking: flecks(5, 2) },
-      el('base', -8, -66, 70, 56),
-      ...seams([28, -70], [-50, -60], 26),
+      { ...fur, belly, marking: flecks(5, 2) },
+      el('base', -42, -58, 46, 46),
+      el('base', 4, -66, 60, 52, -8),
+      ...seams([
+        [36, -78, 22],
+        [-6, -60, 18],
+        [-46, -66, 20],
+      ]),
     ),
-    pc('legBN', 'legBN', 4, ...hind([-36, -64], [-46, -34], [-42, -14], 17, 13)),
-    px('head', 'head', 5, fur, ...head(54, -98, 36, 100, -132, 13)),
-    px('nose', 'head', 6, { role: 'hook' }, ...star(108, -140, -45, 7, 140, 22, 6)),
-    pc('legFN', 'legFN', 7, ca('base', 30, -70, 48, -34, 16, 13), ...spade(60, -22, 22, 18, -14, 15)),
+    pc('legBN', 'legBN', 4, ...hind([-48, -60], [-62, -32], [-54, -14], 18, 12)),
+    px('head', 'head', 5, fur, ...head(52, -104, 38, 80, -130), ...snout(80, -130, 98, -146, 11)),
+    px('nose', 'head', 6, { role: 'hook' }, ...star(80, -130, 98, -146, 7, 95, 16, 6)),
+    pc('legFN', 'legFN', 7, ca('base', 40, -66, 50, -32, 15, 12), ...spade(60, -20, 18, 14, -6, 12)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [66, -112],
-      [80, -118],
+      [60, -116],
+      [74, -122],
     ],
     size: 19,
   },
-  head: [54, -98],
-  mouth: [100, -122],
-  center: [-8, -66],
+  head: [52, -104],
+  mouth: [94, -138],
+  center: [-10, -64],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a small seven-ray pink star nose on a sniffing snout',
-  k: 0.98,
-  dx: -14,
+  hook: 'a small seven-ray pink star nose at the tip of an upturned snout',
+  k: 1.0,
+  dx: -10,
 });
 
 const holburrow = form({
@@ -139,46 +180,58 @@ const holburrow = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legFF', 'legFF', 1, ...hind([38, -56], [44, -32], [44, -14], 13, 11)),
-    pc('legBF', 'legBF', 1, ...hind([-70, -56], [-78, -32], [-74, -14], 13, 11)),
-    pc('tail', 'tail1', 2, ca('base', -84, -66, -112, -54, 13, 9)),
+    pc('legBF', 'legBF', 1, ...hind([-80, -70], [-92, -36], [-86, -14], 13, 11)),
+    pc('legFF', 'legFF', 1, ca('base', 30, -60, 40, -26, 12, 10), ...spade(48, -18, 20, 14, 0, 13)),
+    pc('tail', 'tail1', 2, ca('base', -96, -118, -108, -138, 10, 7)),
+    px(
+      'mound',
+      'body',
+      2,
+      { surface: 'stone' },
+      pa('accent', 'M92 0C96 -16 108 -24 122 -24C136 -24 146 -14 150 0Z'),
+      lw('M108 -10Q120 -16 132 -10', 0.6),
+    ),
     px(
       'body',
       'body',
       3,
-      { ...fur, marking: flecks(7, 5) },
-      el('base', -14, -74, 82, 60, -6),
-      ...seams([34, -84], [-62, -66], 30),
+      { ...fur, belly, marking: flecks(7, 5) },
+      el('base', -60, -100, 50, 54, 10),
+      el('base', -6, -74, 72, 50, 22),
+      ...seams([
+        [32, -64, 24],
+        [-18, -84, 26],
+        [-70, -98, 24],
+      ]),
     ),
-    pc('legBN', 'legBN', 4, ...hind([-50, -70], [-60, -36], [-56, -14], 20, 14)),
-    px('head', 'head', 5, fur, ...head(66, -112, 36, 112, -144, 13)),
-    px('nose', 'head', 6, { role: 'hook' }, ...star(122, -152, -38, 9, 145, 27, 6.5)),
-    pc('legFN', 'legFN', 7, ca('base', 38, -78, 50, -34, 17, 14), ...spade(62, -22, 24, 18, -12, 16)),
+    pc('legBN', 'legBN', 4, ...hind([-68, -86], [-78, -42], [-66, -14], 20, 14)),
+    px('head', 'head', 5, fur, ...head(58, -56, 32, 84, -44), ...snout(84, -44, 104, -38, 10)),
+    px('nose', 'head', 6, { role: 'hook' }, ...star(84, -44, 104, -38, 9, 100, 20, 6.3)),
     px(
       'digPaw',
       'legFN',
-      8,
+      7,
       { ...fur, role: 'feature' },
-      ca('base', 54, -92, 92, -66, 15, 13),
-      ...spade(104, -58, 24, 18, -24, 22),
+      ca('base', 30, -96, 50, -136, 15, 13),
+      ...spade(58, -150, 22, 16, -50, 18),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [80, -126],
-      [96, -132],
+      [62, -66],
+      [76, -62],
     ],
     size: 21,
   },
-  head: [66, -112],
-  mouth: [114, -134],
-  center: [-14, -74],
+  head: [58, -52],
+  mouth: [98, -34],
+  center: [-20, -80],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a nine-ray pink star nose on a long digging body, one spade paw raised to dig',
+  hook: 'a nine-ray pink star nose pushed into a mound of dug earth, one spade paw raised to dig',
   k: 0.86,
-  dx: -14,
+  dx: -10,
 });
 
 /** A point on an orbit ellipse (centre, radii, tilt in degrees) at angle t degrees. */
@@ -218,7 +271,7 @@ const stone = ([x, y]: XY, r: number) => [
   ),
   lw(`M${r1(x - r * 0.6)} ${r1(y - r * 0.85)}L${r1(x)} ${r1(y)}L${r1(x + r * 0.7)} ${r1(y + r * 0.8)}`, 0.6),
 ];
-const O: XY = [-28, -142];
+const O: XY = [-24, -160];
 
 const holdelver = form({
   id: 'holdelver',
@@ -233,51 +286,57 @@ const holdelver = form({
       'tail1',
       1,
       { surface: 'stone', role: 'feature' },
-      orbit(O, 106, 40, -8, 180, 360),
-      ...stone(orb(O, 106, 40, -8, 215), 18),
-      ...stone(orb(O, 106, 40, -8, 280), 16),
+      orbit(O, 112, 40, -8, 180, 360),
+      ...stone(orb(O, 112, 40, -8, 215), 18),
+      ...stone(orb(O, 112, 40, -8, 285), 16),
     ),
-    pc('legFF', 'legFF', 2, ...hind([40, -62], [48, -34], [48, -16], 16, 13)),
-    pc('legBF', 'legBF', 2, ...hind([-80, -62], [-90, -34], [-86, -16], 16, 13)),
-    pc('tail', 'tail1', 2, ca('base', -96, -80, -126, -62, 15, 10)),
+    pc('legBF', 'legBF', 2, ...hind([-86, -70], [-96, -38], [-92, -16], 16, 13)),
+    pc('legFF', 'legFF', 2, ca('base', 50, -80, 58, -32, 15, 12), ...spade(68, -18, 24, 16, 6, 16)),
+    pc('tail', 'tail1', 2, ca('base', -108, -80, -130, -64, 13, 9)),
     px(
       'body',
       'body',
       3,
-      { ...fur, marking: flecks(8, 7) },
-      el('base', -20, -84, 94, 68, -4),
-      ...seams([40, -96], [-70, -76], 34),
+      { ...fur, belly, marking: flecks(8, 7) },
+      el('base', -62, -84, 58, 70),
+      el('base', -10, -104, 76, 78, 14),
+      ...seams([
+        [46, -84, 30],
+        [-10, -100, 34],
+        [-70, -88, 30],
+      ]),
     ),
-    pc('legBN', 'legBN', 4, ...hind([-58, -80], [-70, -40], [-66, -16], 23, 17)),
-    px('head', 'head', 5, fur, ...head(74, -112, 38, 120, -128, 14)),
-    px('nose', 'head', 6, { role: 'hook' }, ...star(132, -134, -14, 11, 150, 32, 7.2)),
-    pc('legFN', 'legFN', 7, ca('base', 42, -88, 60, -36, 20, 16), ...spade(74, -24, 28, 21, -10, 18)),
+    pc('legBN', 'legBN', 4, ...hind([-70, -84], [-82, -42], [-72, -16], 24, 17)),
+    px('head', 'head', 5, fur, ...head(84, -70, 36, 116, -64), ...snout(116, -64, 136, -60, 12)),
+    px('nose', 'head', 6, { role: 'hook' }, ...star(116, -64, 136, -60, 11, 110, 24, 6.8)),
+    pc('legFN', 'legFN', 7, ca('base', 56, -84, 74, -36, 20, 16), ...spade(84, -22, 28, 20, -6, 18)),
     px(
       'orbitFront',
       'body',
       8,
       { surface: 'stone', role: 'feature' },
-      orbit(O, 106, 40, -8, 0, 180),
-      ...stone(orb(O, 106, 40, -8, 150), 17),
-      ...stone(orb(O, 106, 40, -8, 70), 15),
+      orbit(O, 112, 40, -8, 0, 180),
+      ...stone(orb(O, 112, 40, -8, 140), 17),
+      ...stone(orb(O, 112, 40, -8, 60), 15),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [90, -124],
-      [106, -128],
+      [92, -82],
+      [108, -82],
     ],
     size: 24,
   },
-  head: [74, -112],
-  mouth: [122, -120],
-  center: [-20, -84],
+  head: [84, -70],
+  mouth: [130, -56],
+  center: [-20, -96],
   motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'an eleven-ray pink star nose, with ochre star-stones orbiting round its body',
-  k: 0.76,
-  dx: -12,
+  hook: 'an eleven-ray pink star nose on a long snout, with ochre star-stones orbiting its hunched back',
+  k: 0.75,
+  dx: -8,
+  dy: -1.5,
 });
 
 export default {

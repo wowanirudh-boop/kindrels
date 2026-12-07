@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { el, form, lf, limb, ln, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { el, form, lf, limb, ln, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'hourshell';
@@ -37,7 +37,25 @@ function rim(x0: number, x1: number, y: number, n: number, h: number) {
 /** An hour marker: a small four-point star scute (radial star points). */
 function star(x: number, y: number, r: number) {
   const q = r * 0.42;
-  return po('accent', x, y - r, x + q, y - q, x + r, y, x + q, y + q, x, y + r, x - q, y + q, x - r, y, x - q, y - q);
+  return po(
+    'accent',
+    x,
+    y - r,
+    x + q,
+    y - q,
+    x + r,
+    y,
+    x + q,
+    y + q,
+    x,
+    y + r,
+    x - q,
+    y + q,
+    x - r,
+    y,
+    x - q,
+    y - q,
+  );
 }
 
 const hourshell = form({
@@ -49,14 +67,15 @@ const hourshell = form({
   batch: 'P06',
   palette,
   pieces: [
-    px('legsF', 'legFF', 1, skin, ...leg([44, -50], [52, -32], [50, -14], 15), ...leg([-62, -50], [-74, -32], [-70, -14], 15)),
     px(
-      'tail',
-      'tail1',
+      'legsF',
+      'legFF',
       1,
       skin,
-      lf('second', -96, -46, -132, -30, 22, 6),
+      ...leg([44, -50], [52, -32], [50, -14], 15),
+      ...leg([-62, -50], [-74, -32], [-70, -14], 15),
     ),
+    px('tail', 'tail1', 1, skin, lf('second', -96, -46, -132, -30, 22, 6)),
     px(
       'head',
       'head',
@@ -69,7 +88,14 @@ const hourshell = form({
       lw('M72 -72L86 -60', 0.6),
       lw('M80 -86L94 -74', 0.6),
     ),
-    px('legs', 'legFN', 3, skin, ...leg([66, -46], [76, -28], [74, -14], 17), ...leg([-44, -46], [-54, -28], [-50, -14], 17)),
+    px(
+      'legs',
+      'legFN',
+      3,
+      skin,
+      ...leg([66, -46], [76, -28], [74, -14], 17),
+      ...leg([-44, -46], [-54, -28], [-50, -14], 17),
+    ),
     px(
       'gnomon',
       'body',

@@ -56,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'astra'],
       change:
-        'a longer, lower body; the plates grow into a raised ridge of five; forepaws grow huge digging claws',
+        'a low brawler stance, head lowered and forepaws splayed; the plates grow into a raised ridge of five; huge digging claws',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {

@@ -40,7 +40,7 @@ const arm = (a: XY, b: XY, rr: number, fingers: number): Prim[] => [
   ca('base', a[0], a[1], b[0], b[1], rr, rr * 0.8),
   sub(ci('base', b[0], b[1], rr * 1.05), 0.5),
   ...Array.from({ length: fingers }, (_, i) =>
-    sub(ci('second', b[0] + Math.sign(b[0] - a[0]) * (rr * 0.6 - i * 6), b[1] + rr * 0.75, 5.5), 0.45),
+    sub(ci('second', b[0] + Math.sign(b[0] - a[0]) * (rr * 0.6 - i * 6), b[1] + rr * 0.75, 6.5), 0.45),
   ),
 ];
 
@@ -59,7 +59,7 @@ const hobcap = form({
       2,
       {},
       ...arm([-26, -86], [-52, -64], 11, 2),
-      pa('base', 'M-34 -16C-48 -56 -46 -130 -16 -168L34 -172C56 -120 56 -56 42 -16C24 -4 -18 -4 -34 -16Z'),
+      pa('base', 'M-34 -16C-48 -56 -46 -124 -16 -160L34 -164C56 -116 56 -56 42 -16C24 -4 -18 -4 -34 -16Z'),
       lw('M-22 -36Q-28 -66 -20 -96', 0.6),
       lw('M-6 -24Q-10 -46 -6 -66', 0.55),
       lw('M18 -80Q28 -76 34 -82', 0.8),
@@ -70,28 +70,91 @@ const hobcap = form({
       'crest',
       3,
       { role: 'hook', surface: 'glossy' },
-      wisp(-90, -184, 2.6, 52, -1.0, 7, 'base'),
-      wisp(-98, -154, 2.1, 58, 1.0, 7),
-      wisp(-78, -158, 1.8, 50, -0.9, 7, 'base'),
-      wisp(-56, -162, 1.6, 40, 0.9, 6),
-      pa('base', 'M100 -178C96 -206 60 -234 10 -234C-40 -234 -84 -200 -100 -150C-70 -150 -40 -158 -10 -164C30 -170 70 -176 100 -178Z'),
-      sub(pa('second', 'M-100 -150C-70 -150 -40 -158 -10 -164C30 -170 70 -176 100 -178C76 -190 40 -192 6 -188C-30 -182 -70 -166 -100 -150Z'), 0.45),
-      ...gills([10, -150], [-70, -164], [-40, -174], [-8, -180], [26, -184], [60, -184]),
-      lw('M-30 -226Q14 -212 72 -218', 0.6),
+      wisp(-104, -184, 2.6, 50, -1.0, 8, 'base'),
+      wisp(-114, -148, 2.1, 52, 1.0, 8),
+      wisp(-92, -152, 1.8, 54, -0.9, 7, 'base'),
+      wisp(-66, -158, 1.6, 42, 0.9, 6.5),
+      pa('base', 'M116 -172C112 -212 68 -246 8 -246C-52 -246 -100 -204 -116 -144C-82 -144 -46 -154 -10 -162C36 -168 80 -170 116 -172Z'),
+      sub(pa('second', 'M-116 -144C-82 -144 -46 -154 -10 -162C36 -168 80 -170 116 -172C88 -186 46 -190 6 -186C-36 -180 -82 -162 -116 -144Z'), 0.45),
+      ...gills([10, -150], [-80, -160], [-46, -172], [-8, -180], [32, -184], [72, -182]),
+      lw('M-34 -236Q16 -222 84 -228', 0.6),
     ),
   ],
-  eyes: { style: 'round', at: [[14, -106], [38, -104]], size: 28 },
+  eyes: { style: 'round', at: [[16, -110], [42, -108]], size: 34 },
   head: [20, -100],
   mouth: [28, -82],
   center: [0, -90],
-  k: 0.92,
-  dx: 10,
+  k: 0.87,
+  dx: 12,
   motion: mo,
   anatomy: ['legs', 'hands'],
   hook: 'a lopsided funnel cap whose back rim frays into tapering lavender wisps',
 });
 
+/** A small glowing cap on a short stalk (the Hobglimmer cluster), tipped by `tilt`, one wisp. */
+function mini(x: number, y: number, w: number, tilt: number): Prim[] {
+  const cx = x + tilt * 0.3;
+  const cy = y - w * 0.9;
+  const L = `${r(cx - w)} ${r(cy + tilt * 0.3)}`;
+  const R = `${r(cx + w)} ${r(cy - tilt * 0.3)}`;
+  return [
+    ca('base', x, y, cx, cy, 7, 6),
+    pa('base', `M${L}C${r(cx - w)} ${r(cy - w * 1.15)} ${r(cx + w)} ${r(cy - w * 1.15)} ${R}Q${r(cx)} ${r(cy + w * 0.3)} ${L}Z`),
+    sub(pa('second', `M${L}Q${r(cx)} ${r(cy + w * 0.3)} ${R}Q${r(cx)} ${r(cy - w * 0.12)} ${L}Z`), 0.4),
+    wisp(r(cx - w), r(cy + tilt * 0.3), 2.3, w * 1.1, 0.9, 7),
+  ];
+}
+
+const hobglimmer = form({
+  id: 'hobglimmer',
+  family,
+  plan: 'fungus',
+  cls: 'm',
+  palette,
+  pieces: [
+    px('feet', 'legFN', 1, {}, ...foot(-28, 30), ...foot(34, 32)),
+    px(
+      'stem',
+      'body',
+      2,
+      {},
+      ...arm([-28, -136], [-72, -84], 13, 2),
+      pa('base', 'M-40 -16C-58 -70 -50 -150 -22 -200L36 -204C62 -150 64 -70 48 -16C28 -2 -22 -2 -40 -16Z'),
+      lw('M-24 -36Q-32 -80 -24 -130', 0.6),
+      lw('M-8 -26Q-14 -56 -10 -84', 0.55),
+      lw('M6 -150Q2 -176 8 -190', 0.55),
+      lw('M22 -112Q32 -108 38 -114', 0.8),
+      ...arm([40, -136], [92, -88], 13, 3),
+    ),
+    px('cluster', 'body', 2.5, { role: 'feature', surface: 'glossy' }, ...mini(-40, -118, 30, 10), ...mini(-46, -74, 24, 8)),
+    px(
+      'cap',
+      'crest',
+      3,
+      { role: 'hook', surface: 'glossy', marking: { kind: 'spots', fill: 'extra', n: 5, size: 0.06, seed: 5, area: [0.25, 0, 1, 0.7] } },
+      wisp(-104, -214, 2.6, 46, -1.0, 8, 'base'),
+      wisp(-118, -170, 2.2, 52, 1.0, 8),
+      wisp(-104, -166, 1.9, 54, -1.0, 8, 'base'),
+      wisp(-84, -172, 1.7, 50, 0.9, 7.5),
+      wisp(-62, -178, 1.6, 40, -0.9, 7, 'base'),
+      pa('base', 'M120 -196C118 -236 70 -254 6 -252C-56 -250 -104 -224 -120 -160C-86 -162 -48 -172 -12 -180C36 -188 84 -192 120 -196Z'),
+      sub(pa('second', 'M-120 -160C-86 -162 -48 -172 -12 -180C36 -188 84 -192 120 -196C92 -208 48 -210 6 -206C-38 -200 -86 -180 -120 -160Z'), 0.45),
+      ...gills([10, -170], [-84, -176], [-50, -188], [-12, -198], [28, -202], [70, -202]),
+      lw('M-40 -244Q14 -232 90 -238', 0.6),
+    ),
+  ],
+  eyes: { style: 'round', at: [[18, -144], [42, -142]], size: 28 },
+  head: [24, -136],
+  mouth: [32, -116],
+  center: [0, -110],
+  k: 0.83,
+  dx: 10,
+  motion: mo,
+  anatomy: ['legs', 'hands'],
+  hook: 'a tall ghost fungus under a broad wisp-fringed cap, with a cluster of small glowing caps on its back',
+});
+
 export default {
   provenance: provenance('content/families/hobcap/brief.ts', 'P06', 1),
-  arts: [hobcap],
+  arts: [hobcap, hobglimmer],
 } satisfies FormArtModule;

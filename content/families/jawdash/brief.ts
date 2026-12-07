@@ -22,7 +22,11 @@ export const brief: FamilyBrief = {
     bug: 'dark bands across a segmented abdomen, eight jointed legs and two jointed feelers, toothed pincer jaws',
   },
   hook: 'huge two-part pincer jaws thrust forward, red-brown at the tips',
-  anchors: ['sand-ochre body with dark abdomen bands', 'pale hair tufts on the feelers', 'two eyes on a raised tubercle'],
+  anchors: [
+    'sand-ochre body with dark abdomen bands',
+    'pale hair tufts on the feelers',
+    'two eyes on a raised tubercle',
+  ],
   eyes: 'bead, two, glossy, set close together on a raised tubercle at the front of the head',
   stages: [
     {

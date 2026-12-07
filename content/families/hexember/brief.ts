@@ -21,9 +21,12 @@ export const brief: FamilyBrief = {
     'Fire: the larva lives in hot cinders and its coal plates glow. Each adult keeps an orange body (the cooled ember) and takes its type from what it became: a horned beetle (bug); a firefly whose lantern shines (light); a lacewing with veined lace wings (bug); a frost-plated burrowing beetle of the cold desert nights (ice, terra); a click beetle that gathers sand static (terra, electric); a horned, plated dragonfly (dragon, air).',
   palette: {
     base: '#EE7A2B',
-    second: 'branch: #3B2A2E coal (larva, Hexhorn, Hexglow, Hexvolt), #F6E3C0 lace (Hexlace), #CFEFF6 frost (Hexrime), #D8EEF8 wing (Hexdrake)',
-    accent: 'branch: #FFD24A ember (larva, Hexhorn, Hexlace), #FFC93A lantern gold (Hexglow), #7FCBE4 ice (Hexrime), #FFE23A spark (Hexvolt), #1E6C78 drake teal (Hexdrake)',
-    extra: 'branch: #FFF4B8 star white (Hexglow), #3B2A2E coal (Hexlace, Hexrime, Hexdrake), #FFD24A ember (Hexvolt)',
+    second:
+      'branch: #3B2A2E coal (larva, Hexhorn, Hexglow, Hexvolt), #F6E3C0 lace (Hexlace), #CFEFF6 frost (Hexrime), #D8EEF8 wing (Hexdrake)',
+    accent:
+      'branch: #FFD24A ember (larva, Hexhorn, Hexlace), #FFC93A lantern gold (Hexglow), #7FCBE4 ice (Hexrime), #FFE23A spark (Hexvolt), #1E6C78 drake teal (Hexdrake)',
+    extra:
+      'branch: #FFF4B8 star white (Hexglow), #3B2A2E coal (Hexlace, Hexrime, Hexdrake), #FFD24A ember (Hexvolt)',
   },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -51,7 +54,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['fire'],
-      change: 'base: a flat segmented larva with sickle jaws, six stubby legs and coal plates with ember spots',
+      change:
+        'base: a flat segmented larva with sickle jaws, six stubby legs and coal plates with ember spots',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -62,7 +66,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['bug'],
-      change: 'a heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows',
+      change:
+        'a heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows',
       anatomy: ['legs', 'jaws', 'horns'],
       branchNote: 'Branch 1 of 6. Suggested condition: grows while knowing a horn or ram move.',
     },
@@ -133,7 +138,8 @@ export const brief: FamilyBrief = {
     'Hexhorn, Hexglow, Hexlace, Hexrime, Hexvolt and Hexdrake must stay distinct from each other: dome and horn; lantern burst; tall lace wings; flat spade digger; long zigzag click beetle with long antennae; long abdomen with two pairs of swept wings.',
     'Archetypes avoided: no flame tail or flaming mane; the fire is in the coal cracks, not on the body. Not a dung beetle rolling a ball.',
   ],
-  nameNotes: 'Hex (six ways) + ember; each adult name is hex + what it became (horn, glow, lace, rime, volt, drake).',
+  nameNotes:
+    'Hex (six ways) + ember; each adult name is hex + what it became (horn, glow, lace, rime, volt, drake).',
   alternates: ['Cindergrub', 'Coalmite'],
   lore: 'Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
 };

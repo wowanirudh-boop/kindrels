@@ -130,13 +130,7 @@ const hexember = form({
         7,
       ),
     ),
-    px(
-      'cerci',
-      'body',
-      1,
-      { role: 'feature' },
-      tuft('accent', [-84, -66], [-96, -154], 3, 38),
-    ),
+    px('cerci', 'body', 1, { role: 'feature' }, tuft('accent', [-84, -66], [-96, -154], 3, 38)),
     px(
       'body',
       'body',
@@ -492,7 +486,7 @@ const hexlace = form({
       'legFF',
       1,
       ...legs(
-        'extra',
+        'base',
         [
           [
             [56, -56],
@@ -548,20 +542,13 @@ const hexlace = form({
       ca('base', 84, -84, 98, -130, 7, 6),
       ci('base', 100, -134, 10),
     ),
-    px(
-      'head',
-      'head',
-      5,
-      {},
-      el('base', 86, -70, 24, 21, 10),
-      ...sickles('extra', 104, -58, 14, 30),
-    ),
+    px('head', 'head', 5, {}, el('base', 86, -70, 24, 21, 10), ...sickles('extra', 104, -58, 14, 30)),
     pc(
       'legs',
       'legFN',
       6,
       ...legs(
-        'extra',
+        'base',
         [
           [
             [62, -58],
@@ -644,7 +631,10 @@ const hexrime = form({
       'body',
       2,
       {},
-      pa('base', 'M-100 -24C-112 -110 -64 -162 -4 -162C44 -162 68 -124 70 -76L72 -18C20 -10 -60 -8 -100 -24Z'),
+      pa(
+        'base',
+        'M-100 -24C-112 -110 -64 -162 -4 -162C44 -162 68 -124 70 -76L72 -18C20 -10 -60 -8 -100 -24Z',
+      ),
       ln('M-100 -40Q-20 -24 68 -36'),
     ),
     px(
@@ -818,14 +808,7 @@ const hexvolt = form({
       po('base', 28, -100, 70, -118, 100, -110, 106, -84, 78, -66, 30, -52, 18, -70),
       lw('M42 -94L90 -100', 0.7),
     ),
-    px(
-      'head',
-      'head',
-      4,
-      {},
-      el('second', 110, -94, 24, 22, -20),
-      ...sickles('second', 130, -78, 16, 10),
-    ),
+    px('head', 'head', 4, {}, el('second', 110, -94, 24, 22, -20), ...sickles('second', 130, -78, 16, 10)),
     px(
       'antennae',
       'earN',
@@ -909,7 +892,10 @@ const hexvolt = form({
 
 const drakeWing = (x: number, y: number, tx: number, ty: number, w: number, bend: number) => [
   lf('second', x, y, tx, ty, w, bend),
-  lw(`M${x} ${y}Q${(x + tx) / 2 + bend} ${(y + ty) / 2 - 4} ${tx + (x - tx) * 0.1} ${ty + (y - ty) * 0.1}`, 0.6),
+  lw(
+    `M${x} ${y}Q${(x + tx) / 2 + bend} ${(y + ty) / 2 - 4} ${tx + (x - tx) * 0.1} ${ty + (y - ty) * 0.1}`,
+    0.6,
+  ),
 ];
 
 const hexdrake = form({

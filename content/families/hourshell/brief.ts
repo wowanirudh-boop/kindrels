@@ -21,10 +21,15 @@ export const brief: FamilyBrief = {
   palette: { base: '#E2B33C', second: '#7E5532', accent: '#FFF2C2', extra: '#5A3A22' },
   typeCueSlot: 'accent',
   shapeCues: {
-    light: 'pale radial star points around the shell rim, hour seams radiating from the spine, a glowing spine edge',
+    light:
+      'pale radial star points around the shell rim, hour seams radiating from the spine, a glowing spine edge',
   },
   hook: 'a tall slanted gnomon spine rising from a gold sundial dome',
-  anchors: ['gold domed shell with radiating hour seams', 'pale pointed rim scutes', 'umber scaly skin and a hooked beak'],
+  anchors: [
+    'gold domed shell with radiating hour seams',
+    'pale pointed rim scutes',
+    'umber scaly skin and a hooked beak',
+  ],
   eyes: 'gentle, two, with a calm low lid; set in the front third of the head',
   stages: [
     {

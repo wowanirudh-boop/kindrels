@@ -53,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['astra', 'terra'],
-      change: 'base: a round pup sniffing upward, a small seven-ray star nose and broad spade paws',
+      change:
+        'base: a round-headed pup sniffing upward, a small seven-ray star nose at the snout tip, spade paws tucked',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -64,7 +65,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['astra', 'terra'],
-      change: 'a longer digging body; nine rays; one spade forepaw raised mid-dig with long ochre claws',
+      change:
+        'a longer body with a high rump; nine rays; nose down into a small mound of dug earth, one spade forepaw raised mid-dig',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -76,7 +78,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'terra'],
       change:
-        'a badger-sized burrower with eleven long rays and a ring of orbiting ochre star-stones over its back',
+        'a heavy, hunched badger-sized burrower with a high back, eleven long rays and a ring of orbiting ochre star-stones',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],
