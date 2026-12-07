@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
   habitats: ['tidal flats', 'the tidal lighthouse rocks', 'the sunken customs house'],
   plan: 'shelled',
-  motion: 'slow breathe idle while the eye stalks sway and the lamp pulses; slam attack (the shell rocks down)',
+  motion:
+    'slow breathe idle while the eye stalks sway and the lamp pulses; slam attack (the shell rocks down)',
   typeLogic:
     'Light: the shell tip is a living lamp that pulses with radial star points. Rock: the spire is mineral, stacked in angular whorls that grow stony knobs.',
   palette: { base: '#F2D36B', second: '#6F8FA8', accent: '#FFFCEB', extra: '#7D6E8E' },

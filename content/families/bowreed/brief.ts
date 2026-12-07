@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['bug'],
-      change: 'base: a nymph with its abdomen curled up over its back and small blade forearms held in prayer',
+      change:
+        'base: a nymph with its abdomen curled up over its back and small blade forearms held in prayer',
       anatomy: ['legs', 'claws', 'jaws'],
     },
     {

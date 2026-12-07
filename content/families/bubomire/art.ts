@@ -1,20 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ci,
-  el,
-  form,
-  limb,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { ci, el, form, limb, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bubomire';
 /** Acid olive hide, cream belly and sac, violet poison steam, dark volcanic mud. */
@@ -39,8 +24,25 @@ const cone = (x: number, y: number, s: number) => [
   sub(el('accent', x, y - s * 0.72, Math.max(6, s * 0.4), 6), 0.4),
 ];
 
-/** A wisp of steam: a tapering S-curved tube rising from a gland crater. */
-const wisp = (pts: [number, number, number][]) => pa('accent', tube(pts));
+/**
+ * A parotoid gland raised into a little mud volcano at (x, y) (its crater top), venting a soft
+ * cloud of violet vapour that billows up and leans back: one continuous outline, wide at the top.
+ */
+const vent = (x: number, y: number, k: number) => {
+  const P = (dx: number, dy: number) => `${Math.round(x + dx * k)} ${Math.round(y + dy * k)}`;
+  return [
+    pa(
+      'accent',
+      `M${P(-6, 2)}C${P(-26, -2)} ${P(-40, -16)} ${P(-34, -32)}C${P(-58, -38)} ${P(-60, -70)} ${P(-34, -74)}C${P(-30, -100)} ${P(2, -102)} ${P(8, -80)}C${P(30, -84)} ${P(36, -56)} ${P(18, -46)}C${P(26, -30)} ${P(16, -14)} ${P(6, -12)}L${P(6, 2)}Z`,
+    ),
+    lw(`M${P(-22, -40)}Q${P(-10, -50)} ${P(-16, -62)}`, 0.7),
+    sub(
+      po('extra', x - 22 * k, y + 22 * k, x - 9 * k, y - 2 * k, x + 9 * k, y - 2 * k, x + 22 * k, y + 22 * k),
+      0.5,
+    ),
+    sub(el('accent', x, y, Math.max(8, 10 * k), Math.max(6, 6 * k)), 0.4),
+  ];
+};
 
 const bubomire = form({
   id: 'bubomire',
@@ -88,33 +90,11 @@ const bubomire = form({
     px(
       'steam',
       'crest',
-      2,
-      { surface: 'matte', role: 'hook' },
-      wisp([
-        [18, -128, 10],
-        [8, -152, 10],
-        [22, -176, 9],
-        [10, -202, 8],
-        [-8, -212, 6],
-      ]),
-      sub(
-        wisp([
-          [10, -128, 8],
-          [-8, -146, 8],
-          [-2, -168, 7],
-          [-18, -184, 5],
-        ]),
-        0.45,
-      ),
-      wisp([
-        [-30, -112, 9],
-        [-44, -134, 9],
-        [-36, -154, 7],
-        [-52, -170, 6],
-      ]),
-      sub(ci('accent', 34, -196, 8), 0.45),
-      sub(ci('accent', -62, -150, 7), 0.45),
-      sub(ci('accent', 28, -150, 6), 0.45),
+      6,
+      { surface: 'gel', role: 'hook' },
+      ...vent(-22, -122, 0.72),
+      ...vent(18, -140, 1),
+      sub(ci('accent', -46, -196, 7), 0.45),
     ),
     px(
       'body',
@@ -150,8 +130,6 @@ const bubomire = form({
       5,
       { belly: { fill: 'second', depth: 0.3 } },
       el('base', 62, -98, 60, 38, -4),
-      sub(el('base', 22, -118, 28, 17, -24), 0.5),
-      sub(el('accent', 16, -130, 9, 6, -24), 0.4),
       sub(ci('base', 58, -132, 20), 0.5),
       sub(ci('base', 88, -132, 18), 0.5),
       ln('M28 -86Q72 -72 118 -90'),
@@ -161,7 +139,7 @@ const bubomire = form({
     px(
       'sac',
       'jaw',
-      6,
+      7,
       { surface: 'glossy', role: 'feature' },
       el('second', 84, -60, 30, 22),
       lw('M68 -66Q84 -56 102 -64', 0.6),
@@ -170,7 +148,7 @@ const bubomire = form({
     pc(
       'arm',
       'legFN',
-      7,
+      8,
       ...limb({
         hip: [56, -60],
         knee: [62, -36],

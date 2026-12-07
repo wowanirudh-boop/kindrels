@@ -47,7 +47,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting'],
-      change: 'rears its front up with fists cocked; grows violet antennal scales that flick like a fighter\'s hands',
+      change:
+        "rears its front up with fists cocked; grows violet antennal scales that flick like a fighter's hands",
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
     {
@@ -58,7 +59,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fighting'],
-      change: 'stands upright on its tail fan in a boxer stance, one fist jabbing; a spiked shoulder shield grows over its carapace',
+      change:
+        'stands upright on its tail fan in a boxer stance, one fist jabbing; a spiked shoulder shield grows over its carapace',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
     },
   ],

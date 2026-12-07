@@ -1,5 +1,22 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, ln, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'bristlepig';
 /** Mauve-grey hide, dark bristles and trotters, ivory tusks, pink snout disc. */
@@ -51,8 +68,20 @@ const bristlepig = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([26, -58], [30, -34], [28, -16], 15, 11), ...leg([-74, -62], [-82, -36], [-76, -16], 17, 11)),
-    pc('tail', 'tail1', 2, ca('base', -88, -96, -108, -110, 7, 6), sub(tuft('second', [-106, -108], [-120, -116], 3, 14), 0.45)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([26, -58], [30, -34], [28, -16], 15, 11),
+      ...leg([-74, -62], [-82, -36], [-76, -16], 17, 11),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -88, -96, -108, -110, 7, 6),
+      sub(tuft('second', [-106, -108], [-120, -116], 3, 14), 0.45),
+    ),
     px('crest', 'crest', 2, fur, crest(-84, -110, 46, -130, 7, 22, 26)),
     px(
       'body',
@@ -65,7 +94,13 @@ const bristlepig = form({
       el('base', -18, -84, 76, 46, -4),
       ci('base', 26, -94, 40),
     ),
-    pc('legs', 'legFN', 4, ...leg([44, -58], [48, -34], [46, -16], 16, 12), ...leg([-54, -64], [-62, -36], [-56, -16], 19, 12)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([44, -58], [48, -34], [46, -16], 16, 12),
+      ...leg([-54, -64], [-62, -36], [-56, -16], 19, 12),
+    ),
     pc('earF', 'earF', 5, lf('base', 66, -118, 64, -146, 18, 3)),
     px(
       'head',
@@ -80,7 +115,13 @@ const bristlepig = form({
       lw('M88 -108Q96 -98 104 -94', 0.6),
     ),
     px('tusks', 'jaw', 7, { surface: 'glossy', role: 'hook' }, tusk(110, -90, 62, 30, 17)),
-    pc('ear', 'earN', 8, lf('base', 58, -116, 44, -144, 20, -2), mk(lf('extra', 56, -120, 46, -138, 12.5, -2))),
+    pc(
+      'ear',
+      'earN',
+      8,
+      lf('base', 58, -116, 44, -144, 20, -2),
+      mk(lf('extra', 56, -120, 46, -138, 12.5, -2)),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -109,8 +150,20 @@ const bristletusk = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([26, -70], [30, -40], [28, -16], 19, 14), ...leg([-80, -74], [-90, -42], [-82, -16], 21, 14)),
-    pc('tail', 'tail1', 2, ca('base', -100, -116, -118, -132, 7, 6), sub(tuft('second', [-116, -130], [-128, -144], 3, 16), 0.45)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([26, -70], [30, -40], [28, -16], 19, 14),
+      ...leg([-80, -74], [-90, -42], [-82, -16], 21, 14),
+    ),
+    pc(
+      'tail',
+      'tail1',
+      2,
+      ca('base', -100, -116, -118, -132, 7, 6),
+      sub(tuft('second', [-116, -130], [-128, -144], 3, 16), 0.45),
+    ),
     px('crest', 'crest', 2, fur, crest(-98, -118, 60, -150, 9, 40, 44)),
     px(
       'body',
@@ -122,7 +175,13 @@ const bristletusk = form({
       lw('M-70 -76Q-62 -100 -74 -122', 0.7),
       lw('M10 -76Q22 -90 18 -112', 0.7),
     ),
-    pc('legs', 'legFN', 4, ...leg([48, -70], [54, -40], [50, -16], 20, 15), ...leg([-58, -76], [-68, -42], [-60, -16], 23, 15)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([48, -70], [54, -40], [50, -16], 20, 15),
+      ...leg([-58, -76], [-68, -42], [-60, -16], 23, 15),
+    ),
     pc('earF', 'earF', 5, lf('base', 70, -126, 70, -154, 18, 3)),
     px(
       'head',
@@ -145,7 +204,13 @@ const bristletusk = form({
       tusk(112, -56, 48, 22, 15),
       lw('M110 -150Q116 -144 122 -146', 0.6),
     ),
-    pc('ear', 'earN', 8, lf('base', 62, -124, 46, -152, 20, -2), mk(lf('extra', 60, -128, 48, -146, 12.5, -2))),
+    pc(
+      'ear',
+      'earN',
+      8,
+      lf('base', 62, -124, 46, -152, 20, -2),
+      mk(lf('extra', 60, -128, 48, -146, 12.5, -2)),
+    ),
   ],
   eyes: {
     style: 'stern',

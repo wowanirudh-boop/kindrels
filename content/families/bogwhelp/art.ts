@@ -4,7 +4,6 @@ import {
   el,
   form,
   limb,
-  ln,
   lw,
   motion,
   pa,
@@ -87,7 +86,10 @@ const head = (cx: number, cy: number, s: number, jaw: number) => [
     ),
     0.5,
   ),
-  lw(`M${r(cx - 8 * s)} ${r(cy + 10 * s)}Q${r(cx + 20 * s)} ${r(cy + 13 * s)} ${r(cx + 48 * s)} ${r(cy + 11 * s)}`, 1),
+  lw(
+    `M${r(cx - 8 * s)} ${r(cy + 10 * s)}Q${r(cx + 20 * s)} ${r(cy + 13 * s)} ${r(cx + 48 * s)} ${r(cy + 11 * s)}`,
+    1,
+  ),
 ];
 
 const bogwhelp = form({
@@ -105,13 +107,23 @@ const bogwhelp = form({
       ...leg([30, -62], [52, -44], [46, -14], 13),
       ...leg([-50, -62], [-28, -44], [-34, -14], 14),
     ),
-    px('sail', 'crest', 2, { surface: 'gel', role: 'hook' }, ...sail([-48, -76], [36, -78], [
-      [-42, -116],
-      [-24, -138],
-      [-4, -150],
-      [14, -140],
-      [30, -112],
-    ])),
+    px(
+      'sail',
+      'crest',
+      2,
+      { surface: 'gel', role: 'hook' },
+      ...sail(
+        [-48, -76],
+        [36, -78],
+        [
+          [-42, -122],
+          [-24, -148],
+          [-4, -162],
+          [14, -150],
+          [30, -116],
+        ],
+      ),
+    ),
     pc(
       'tail',
       'tail1',
@@ -128,9 +140,19 @@ const bogwhelp = form({
       'body',
       'body',
       4,
-      { belly: { fill: 'second', depth: 0.32 }, marking: { kind: 'spots', fill: 'second', n: 6, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] } },
+      {
+        belly: { fill: 'second', depth: 0.32 },
+        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] },
+      },
       el('base', -10, -66, 58, 28, -4),
-      pa('base', tube([[30, -70, 20], [46, -94, 17], [56, -120, 15]])),
+      pa(
+        'base',
+        tube([
+          [30, -70, 20],
+          [46, -94, 17],
+          [56, -120, 15],
+        ]),
+      ),
       lw('M40 -80Q50 -86 54 -78', 0.6),
       lw('M48 -98Q58 -104 62 -96', 0.6),
     ),
@@ -157,7 +179,7 @@ const bogwhelp = form({
   center: [-10, -66],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a small teal sail of five fin-rays along a low monitor back',
+  hook: 'a teal sail of five fin-rays along a monitor back',
   batch: 'P01',
   k: 0.92,
   dx: 6,
@@ -179,14 +201,24 @@ const bogdragoon = form({
       ...leg([30, -84], [44, -50], [40, -14], 17),
       ...leg([-60, -84], [-44, -50], [-52, -14], 18),
     ),
-    px('sail', 'crest', 2, { surface: 'gel', role: 'hook' }, ...sail([-72, -100], [28, -116], [
-      [-70, -140],
-      [-52, -170],
-      [-30, -190],
-      [-8, -196],
-      [12, -178],
-      [26, -150],
-    ])),
+    px(
+      'sail',
+      'crest',
+      2,
+      { surface: 'gel', role: 'hook' },
+      ...sail(
+        [-72, -100],
+        [28, -116],
+        [
+          [-70, -140],
+          [-52, -170],
+          [-30, -190],
+          [-8, -196],
+          [12, -178],
+          [26, -150],
+        ],
+      ),
+    ),
     pc(
       'tail',
       'tail1',
@@ -203,9 +235,19 @@ const bogdragoon = form({
       'body',
       'body',
       4,
-      { belly: { fill: 'second', depth: 0.32 }, marking: { kind: 'spots', fill: 'second', n: 7, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] } },
+      {
+        belly: { fill: 'second', depth: 0.32 },
+        marking: { kind: 'spots', fill: 'second', n: 7, size: 0.06, seed: 3, area: [0.1, 0, 0.9, 0.5] },
+      },
       el('base', -18, -94, 64, 38, -8),
-      pa('base', tube([[28, -108, 28], [48, -132, 22], [58, -150, 20]])),
+      pa(
+        'base',
+        tube([
+          [28, -108, 28],
+          [48, -132, 22],
+          [58, -150, 20],
+        ]),
+      ),
     ),
     px(
       'frill',
@@ -249,8 +291,6 @@ const bogdragoon = form({
   k: 0.86,
   dx: -4,
 });
-
-void ln;
 
 export default {
   provenance: provenance('content/families/bogwhelp/brief.ts', 'P01', 1),

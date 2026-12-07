@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'air'],
-      change: 'base: a small round-bodied fruit bat with a fox face, wings raised in an upstroke, three ember finger bones each',
+      change:
+        'base: a small round-bodied fruit bat with a fox face, wings raised in an upstroke, three ember finger bones each',
       anatomy: ['wings', 'jaws', 'floating', 'claws'],
     },
     {

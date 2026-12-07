@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#8E3446', second: '#EBD5BC', accent: '#2E9C93', extra: '#F2C14E' },
   typeCueSlot: 'base',
   shapeCues: {
-    dragon: 'a sail of tall triangular fin-ray spines and, at the final, a ribbed frill; deep saturated wine scales',
+    dragon:
+      'a sail of tall triangular fin-ray spines and, at the final, a ribbed frill; deep saturated wine scales',
   },
   hook: 'a teal sail of fin-rays along the back',
   anchors: [
@@ -37,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['dragon'],
-      change: 'base: a low sprawling monitor with a small five-ray sail and a curled tail',
+      change: 'base: a sprawling monitor with its head raised, a five-ray sail and a long low tail',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -58,7 +59,8 @@ export const brief: FamilyBrief = {
     'Roster: Raydrake and Platefist are the nearest heavy reptiles in the dex; neither has a sail or a forked tongue.',
     'Archetypes avoided: a winged orange fire lizard; a blue sea serpent; a frilled dinosaur with a parasol. Bogwhelp has no wings, no flame and a ribbed collar, not a plated shield.',
   ],
-  nameNotes: 'Bog + whelp (a young dragon); bog + dragoon (an old word for a heavy soldier that echoes dragon).',
+  nameNotes:
+    'Bog + whelp (a young dragon); bog + dragoon (an old word for a heavy soldier that echoes dragon).',
   alternates: ['Mirewhelp', 'Bogmonitor'],
   lore: 'Bogdragoons bask on the roof of the sunken customs house at low tide; the stilt towns count them as harbour guards.',
 };

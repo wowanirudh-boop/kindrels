@@ -91,7 +91,10 @@ function scytheArm(sh: XY, elbow: XY, knee: XY, tip: XY, w: number, curve: numbe
       ),
       0.5,
     ),
-    lw(`M${P(knee[0] - ox * b * 0.4, knee[1] - oy * b * 0.4)}Q${P(mx + ox * (curve - 1.5 * t), my + oy * (curve - 1.5 * t))} ${P(tip[0] - ux * 8, tip[1] - uy * 8)}`, 0.6),
+    lw(
+      `M${P(knee[0] - ox * b * 0.4, knee[1] - oy * b * 0.4)}Q${P(mx + ox * (curve - 1.5 * t), my + oy * (curve - 1.5 * t))} ${P(tip[0] - ux * 8, tip[1] - uy * 8)}`,
+      0.6,
+    ),
     sub(el('base', knee[0], knee[1], 9, 9), 0.45),
   ];
 }

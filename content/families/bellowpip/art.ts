@@ -57,11 +57,16 @@ function bill(root: XY, tip: XY, h: number, sag: number, folds: number, round = 
       0.5,
     ),
     sub(ci('extra', tx + 2, ty + 1, 6), 0.4),
-    lw(`M${rx + 6} ${r(ry - h * 0.45)}C${r(ax + 12)} ${r(ay - h * 0.55)} ${r(bx)} ${r(by - h * 0.4)} ${tx - 6} ${ty - 3}`, 0.6),
+    lw(
+      `M${rx + 6} ${r(ry - h * 0.45)}C${r(ax + 12)} ${r(ay - h * 0.55)} ${r(bx)} ${r(by - h * 0.4)} ${tx - 6} ${ty - 3}`,
+      0.6,
+    ),
   ];
   for (let i = 1; i <= folds; i++) {
     const [fx, fy] = L(0.15 + (0.6 * i) / (folds + 1));
-    out.push(lw(`M${r(fx)} ${r(fy + 6)}Q${r(fx - 7)} ${r(fy + sag * 0.5)} ${r(fx - 3)} ${r(fy + sag * 0.85)}`, 0.6));
+    out.push(
+      lw(`M${r(fx)} ${r(fy + 6)}Q${r(fx - 7)} ${r(fy + sag * 0.5)} ${r(fx - 3)} ${r(fy + sag * 0.85)}`, 0.6),
+    );
   }
   return out;
 }
@@ -168,7 +173,15 @@ const bellowbeak = form({
       2,
       { ...down, belly: { fill: 'second', depth: 0.3 } },
       el('base', -40, -108, 76, 60, -8),
-      pa('base', tube([[-4, -126, 18], [18, -158, 13], [16, -192, 13], [28, -206, 14]])),
+      pa(
+        'base',
+        tube([
+          [-4, -126, 18],
+          [18, -158, 13],
+          [16, -192, 13],
+          [28, -206, 14],
+        ]),
+      ),
       sub(tuft('second', [16, -112], [30, -84], 3, 24), 0.45),
     ),
     px('wing', 'wingN', 3, { ...down, role: 'feature' }, ...wing(-14, -124, -112, -94, 40, true)),
@@ -219,20 +232,22 @@ const bellowmaw = form({
       ...foot(-22, -6, 44),
     ),
     pc('tail', 'tail1', 1, ...feathers('base', [-100, -104], 160, 200, 3, 34, 22)),
-    px(
-      'crest',
-      'crest',
-      2,
-      { ...down, role: 'feature' },
-      tuft('second', [6, -214], [-40, -228], 4, 30),
-    ),
+    px('crest', 'crest', 2, { ...down, role: 'feature' }, tuft('second', [6, -214], [-40, -228], 4, 30)),
     px(
       'body',
       'body',
       3,
       { ...down, belly: { fill: 'second', depth: 0.3 } },
       el('base', -44, -104, 76, 58, -6),
-      pa('base', tube([[0, -126, 26], [18, -160, 20], [12, -196, 18], [22, -214, 19]])),
+      pa(
+        'base',
+        tube([
+          [0, -126, 26],
+          [18, -160, 20],
+          [12, -196, 18],
+          [22, -214, 19],
+        ]),
+      ),
       sub(tuft('second', [24, -132], [44, -104], 3, 26), 0.45),
     ),
     px('wing', 'wingN', 4, down, ...wing(-14, -128, -122, -82, 52, true)),

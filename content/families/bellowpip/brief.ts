@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal'],
-      change: 'a gangly juvenile on long legs with a long S-neck; its folded wings grow slate flight feathers',
+      change:
+        'a gangly juvenile on long legs with a long S-neck; its folded wings grow slate flight feathers',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {

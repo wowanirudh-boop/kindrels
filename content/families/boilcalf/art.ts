@@ -1,16 +1,34 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, ln, lw, mk, motion, muzzle, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import type { PieceOpts } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  ln,
+  lw,
+  mk,
+  motion,
+  muzzle,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'boilcalf';
 /** Slate-violet hide, clay mud, ember orange, ash-grey horn. */
 const palette = { base: '#4A4250', second: '#B88A7C', accent: '#FF8A2A', extra: '#9A8C9C' };
 const fur = { surface: 'fur' } as const;
-const horny = (n: number, size = 0.22) =>
-  ({
-    surface: 'glossy',
-    role: 'hook',
-    marking: { kind: 'bands', fill: 'accent', n, size, angle: 70, area: [0.15, 0, 1, 1] },
-  }) as const;
+const horny = (n: number, size = 0.22): PieceOpts => ({
+  surface: 'glossy',
+  role: 'hook',
+  marking: { kind: 'bands', fill: 'accent', n, size, angle: 70, area: [0.15, 0, 1, 1] },
+});
 
 type XY = [number, number];
 /** A leg with a hoof and a clay-mud sock caked over the lower shin. */
@@ -33,7 +51,13 @@ const boilcalf = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('hornF', 'earF', 0, horny(1, 0.3), pa('extra', 'M78 -174C92 -178 100 -192 96 -210C108 -196 108 -174 88 -162Z')),
+    px(
+      'hornF',
+      'earF',
+      0,
+      horny(1, 0.3),
+      pa('extra', 'M78 -174C92 -178 100 -192 96 -210C108 -196 108 -174 88 -162Z'),
+    ),
     pc(
       'legsF',
       'legFF',
@@ -146,7 +170,13 @@ const boilhorn = form({
       'body',
       4,
       { surface: 'stone', role: 'feature' },
-      sub(pa('second', 'M-96 -132C-88 -164 -48 -176 -8 -166L-12 -148L-22 -154L-28 -136L-40 -148L-50 -128L-60 -144L-74 -130L-84 -138Z'), 0.55),
+      sub(
+        pa(
+          'second',
+          'M-96 -132C-88 -164 -48 -176 -8 -166L-12 -148L-22 -154L-28 -136L-40 -148L-50 -128L-60 -144L-74 -130L-84 -138Z',
+        ),
+        0.55,
+      ),
       mk(pa('accent', 'M-64 -162L-46 -148L-54 -144L-44 -130L-66 -144L-72 -154Z')),
       lw('M-26 -170L-22 -156L-14 -154', 0.6),
       lw('M-86 -150L-74 -146', 0.6),
@@ -174,9 +204,11 @@ const boilhorn = form({
       'crest',
       8,
       horny(3),
-      pa('extra', 'M88 -146C50 -140 6 -148 -6 -184C-10 -198 -6 -208 4 -218C12 -198 16 -182 32 -172C52 -162 72 -166 92 -168Z'),
+      pa(
+        'extra',
+        'M88 -146C50 -140 6 -148 -6 -184C-10 -198 -6 -208 4 -218C12 -198 16 -182 32 -172C52 -162 72 -166 92 -168Z',
+      ),
       sub(el('extra', 86, -156, 14, 12), 0.5),
-      
     ),
   ],
   eyes: {

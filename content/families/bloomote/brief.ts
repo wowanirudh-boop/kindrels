@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['psychic'],
-      change: 'base: a broad saucer bell with two short frilled oral arms and a short fringe of tentacle stubs',
+      change:
+        'base: a broad saucer bell with two short frilled oral arms and a short fringe of tentacle stubs',
       anatomy: ['floating', 'noLegs', 'tentacles'],
     },
     {

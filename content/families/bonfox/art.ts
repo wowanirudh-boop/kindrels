@@ -1,5 +1,21 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, ln, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  ln,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'bonfox';
 /** Rust fur, cream cheeks, ember-gold finger bones, charcoal-plum membranes. */
@@ -31,14 +47,15 @@ function wing(
   };
   const first = tips[0] as XY;
   let d = `M${P(s)}L${P(e)}L${P(w)}L${P(first)}`;
-  for (let i = 1; i < tips.length; i++) d += `Q${P(pull(tips[i - 1] as XY, tips[i] as XY, 0.3))} ${P(tips[i] as XY)}`;
+  for (let i = 1; i < tips.length; i++)
+    d += `Q${P(pull(tips[i - 1] as XY, tips[i] as XY, 0.3))} ${P(tips[i] as XY)}`;
   const last = tips[tips.length - 1] as XY;
   d += `Q${P(pull(last, back, 0.25))} ${P(back)}Z`;
   return [
     pa('extra', d),
-    ...tips.map((t) => sub(ca(glow ? 'accent' : 'base', w[0], w[1], t[0], t[1], finger, finger), 0.45)),
-    ca('base', s[0], s[1], e[0], e[1], arm, arm * 0.85),
-    sub(ca('base', e[0], e[1], w[0], w[1], arm * 0.85, arm * 0.7), 0.45),
+    ...tips.map((t) => sub(ca(glow ? 'accent' : 'extra', w[0], w[1], t[0], t[1], finger, finger), 0.45)),
+    ca(glow ? 'base' : 'extra', s[0], s[1], e[0], e[1], arm, arm * 0.85),
+    sub(ca(glow ? 'base' : 'extra', e[0], e[1], w[0], w[1], arm * 0.85, Math.max(5.3, arm * 0.7)), 0.45),
     ...claws('second', [w], 13, thumb, 0.3),
   ];
 }
@@ -67,7 +84,7 @@ const bonfox = form({
           [-62, -196],
         ],
         [-10, -130],
-        7.6,
+        6.4,
         5.3,
         40,
         false,
@@ -111,7 +128,13 @@ const bonfox = form({
       ln('M98 -96Q90 -92 80 -94'),
       sub(tuft('base', [36, -104], [24, -94], 3, 20), 0.45),
     ),
-    pc('ear', 'earN', 5, lf('base', 62, -140, 72, -182, 24, -2), mk(lf('second', 63, -146, 71, -176, 13, -2))),
+    pc(
+      'ear',
+      'earN',
+      5,
+      lf('base', 62, -140, 72, -182, 24, -2),
+      mk(lf('second', 63, -146, 71, -176, 13, -2)),
+    ),
     px(
       'wing',
       'wingN',
@@ -127,7 +150,7 @@ const bonfox = form({
           [-114, -154],
         ],
         [-42, -108],
-        7.5,
+        6.6,
         5.3,
         30,
       ),
@@ -174,7 +197,7 @@ const bonflare = form({
           [-80, -198],
         ],
         [-20, -140],
-        7.6,
+        6.4,
         5.3,
         40,
         false,
@@ -226,7 +249,13 @@ const bonflare = form({
       sub(el('extra', 108, -116, 7, 6.5), 0.4),
       ln('M104 -108Q94 -104 84 -106'),
     ),
-    pc('ear', 'earN', 6, lf('base', 64, -154, 72, -194, 24, -2), mk(lf('second', 65, -160, 71, -188, 13, -2))),
+    pc(
+      'ear',
+      'earN',
+      6,
+      lf('base', 64, -154, 72, -194, 24, -2),
+      mk(lf('second', 65, -160, 71, -188, 13, -2)),
+    ),
     px(
       'wing',
       'wingN',
@@ -242,7 +271,7 @@ const bonflare = form({
           [-96, -100],
         ],
         [-52, -108],
-        7.6,
+        6.8,
         5.4,
         150,
       ),

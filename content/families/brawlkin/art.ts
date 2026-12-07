@@ -49,7 +49,10 @@ const fan = (root: XY, a: number, len: number) => {
     lf('extra', root[0], root[1], u1[0], u1[1], len * 0.55, 0),
     lf('extra', root[0], root[1], u2[0], u2[1], len * 0.55, 0),
     sub(lf('base', root[0], root[1], t[0], t[1], len * 0.5, 0), 0.5),
-    lw(`M${root[0]} ${root[1]}L${Math.round((root[0] + t[0] * 3) / 4)} ${Math.round((root[1] + t[1] * 3) / 4)}`, 0.6),
+    lw(
+      `M${root[0]} ${root[1]}L${Math.round((root[0] + t[0] * 3) / 4)} ${Math.round((root[1] + t[1] * 3) / 4)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -67,12 +70,21 @@ const fist = (sh: XY, wr: XY, c: XY, s: number, fill: 'base' | 'second' = 'base'
   return [
     ca(fill, sh[0], sh[1], wr[0], wr[1], r(s * 0.42), r(s * 0.45)),
     sub(ca('accent', wr[0], wr[1], c[0], c[1], r(s * 0.42), r(s * 0.62)), 0.5),
-    sub(el('accent', r(c[0] + Math.cos(a) * s * 0.25), r(c[1] + Math.sin(a) * s * 0.25), s, r(s * 0.8), r(ang)), 0.5),
+    sub(
+      el('accent', r(c[0] + Math.cos(a) * s * 0.25), r(c[1] + Math.sin(a) * s * 0.25), s, r(s * 0.8), r(ang)),
+      0.5,
+    ),
     lw(
       `M${r(c[0] + ox * s * 0.7)} ${r(c[1] + oy * s * 0.7)}Q${r(c[0] + Math.cos(a) * s * 0.3)} ${r(c[1] + Math.sin(a) * s * 0.3)} ${r(c[0] - ox * s * 0.65)} ${r(c[1] - oy * s * 0.65)}`,
       0.6,
     ),
-    ...claws('second', [[r(c[0] + ox * s * 0.55), r(c[1] + oy * s * 0.55)]], r(s * 1.1), ang + 180, ang > 90 || ang < -90 ? 0.3 : -0.3),
+    ...claws(
+      'second',
+      [[r(c[0] + ox * s * 0.55), r(c[1] + oy * s * 0.55)]],
+      r(s * 1.1),
+      ang + 180,
+      ang > 90 || ang < -90 ? 0.3 : -0.3,
+    ),
   ];
 };
 
@@ -270,13 +282,7 @@ const brawlprawn = form({
         ],
       ),
     ),
-    px(
-      'scales',
-      'earN',
-      6,
-      { role: 'feature' },
-      ...scales([56, -156], [92, -194], [100, -170], [114, -214]),
-    ),
+    px('scales', 'earN', 6, { role: 'feature' }, ...scales([56, -156], [92, -194], [100, -170], [114, -214])),
     pc(
       'head',
       'head',
@@ -336,11 +342,33 @@ const brawlhammer = form({
       'crest',
       2,
       { surface: 'chitin', role: 'feature' },
-      po('base', -34, -126, -50, -150, -36, -154, -44, -178, -24, -176, -24, -202, -4, -186, 4, -206, 16, -182, 10, -150),
+      po(
+        'base',
+        -34,
+        -126,
+        -50,
+        -150,
+        -36,
+        -154,
+        -44,
+        -178,
+        -24,
+        -176,
+        -24,
+        -202,
+        -4,
+        -186,
+        4,
+        -206,
+        16,
+        -182,
+        10,
+        -150,
+      ),
       lw('M-36 -154L-18 -150', 0.6),
       lw('M-24 -176L-6 -164', 0.6),
     ),
-        px(
+    px(
       'tail',
       'tail1',
       4,

@@ -78,7 +78,7 @@ function lantern(cx: number, cy: number, rx: number, ry: number, rot: number, ri
 }
 
 /** A thin jointed leg: femur and tibia with a seam at the knee. */
-const leg = ([a, b, c]: XY[]) => [
+const leg = ([a, b, c]: [XY, XY, XY]) => [
   ca('extra', a[0], a[1], b[0], b[1], 6, 5.6),
   sub(ca('extra', b[0], b[1], c[0], c[1], 5.6, 5.5), 0.45),
 ];

@@ -61,5 +61,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Bristle (crest) + pig; bristle + tusk. Shared morpheme "bristle".',
   alternates: ['Curltusk', 'Isleboar'],
-  lore: 'A Bristletusk\'s tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.',
+  lore: "A Bristletusk's tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.",
 };
