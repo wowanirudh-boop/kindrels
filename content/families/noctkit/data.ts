@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Noctkit',
         types: ['electric', 'dark'],
         base: {
-          hp: 48,
-          atk: 67,
-          def: 50,
-          spa: 75,
-          spd: 50,
-          spe: 73,
+          hp: 47,
+          atk: 76,
+          def: 48,
+          spa: 73,
+          spd: 48,
+          spe: 71,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['stormcaller', 'duskstalker', 'arcanist'],
+        talentPaths: ['stormcaller', 'duskstalker', 'bruiser'],
         talentExtras: [
           {
             id: 'noctkit-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -75,15 +75,15 @@ export const FAMILY = defineFamily(
         learnset: [
           {
             level: 1,
-            moveId: 'sneer',
-          },
-          {
-            level: 1,
-            moveId: 'spray-shot',
-          },
-          {
-            level: 1,
             moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
           },
           {
             level: 5,
@@ -91,55 +91,55 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 18,
-            moveId: 'spark-arc',
-          },
-          {
-            level: 23,
-            moveId: 'inner-force',
-          },
-          {
-            level: 29,
             moveId: 'cheap-shot',
           },
           {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'spark-arc',
+          },
+          {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'undertow',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 58,
             moveId: 'goad',
           },
           {
-            level: 67,
+            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
             level: 77,
-            moveId: 'numbing-pulse',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'numbing-pulse',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'grapple-throw',
           },
           {
             level: 142,
-            moveId: 'umbral-wave',
-          },
-          {
-            level: 158,
             moveId: 'storm-call',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -187,7 +187,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'midnight-requiem',
+            moveId: 'grim-reckoning',
           },
           {
             level: 347,
@@ -195,58 +195,58 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tempest-arc',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'bracing-stance',
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'dark-scheme',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
-          'sneer',
-          'spray-shot',
           'sly-nip',
-          'stare-down',
-          'static-nip',
           'battle-cry',
-          'spark-arc',
-          'inner-force',
+          'static-nip',
+          'stare-down',
+          'spray-shot',
+          'sneer',
           'cheap-shot',
-          'hold-fast',
-          'undertow',
-          'gloom-pulse',
+          'quick-step',
+          'spark-arc',
+          'current-ram',
+          'jolt-dash',
           'goad',
           'rolling-charge',
+          'gloom-pulse',
+          'breaker-slam',
           'numbing-pulse',
-          'coil-lash',
-          'echo-burst',
+          'crushing-hug',
           'arc-lance',
-          'deluge-beam',
-          'umbral-wave',
-          'storm-call',
           'grapple-throw',
+          'storm-call',
+          'umbral-wave',
+          'guard-breaker',
           'charged-field',
-          'bracing-stance',
-          'eclipse-rend',
-          'second-wind',
-          'surge-ram',
-          'grand-clamour',
-          'midnight-requiem',
-          'abyss-geyser',
-          'tempest-arc',
-          'spirit-cannon',
-          'grim-reckoning',
+          'all-in-rush',
           'dark-scheme',
+          'mountain-breaker',
+          'eclipse-rend',
+          'grand-clamour',
+          'grim-reckoning',
+          'abyss-geyser',
+          'overload-crash',
+          'bracing-stance',
+          'midnight-requiem',
+          'maelstrom-crush',
         ],
-        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
           {
             to: 'noctvolt',
@@ -265,17 +265,17 @@ export const FAMILY = defineFamily(
         name: 'Noctvolt',
         types: ['electric', 'dark'],
         base: {
-          hp: 68,
-          atk: 95,
-          def: 80,
-          spa: 106,
-          spd: 70,
-          spe: 104,
+          hp: 67,
+          atk: 110,
+          def: 70,
+          spa: 105,
+          spd: 69,
+          spe: 102,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['stormcaller', 'duskstalker', 'arcanist'],
+        talentPaths: ['stormcaller', 'duskstalker', 'bruiser'],
         talentExtras: [
           {
             id: 'noctkit-family-grit',
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'atk',
                 mul: 1.04,
               },
             ],
@@ -308,15 +308,15 @@ export const FAMILY = defineFamily(
         learnset: [
           {
             level: 1,
-            moveId: 'sneer',
-          },
-          {
-            level: 1,
-            moveId: 'spray-shot',
-          },
-          {
-            level: 1,
             moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
           },
           {
             level: 5,
@@ -324,55 +324,55 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 18,
-            moveId: 'spark-arc',
-          },
-          {
-            level: 23,
-            moveId: 'inner-force',
-          },
-          {
-            level: 29,
             moveId: 'cheap-shot',
           },
           {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'spark-arc',
+          },
+          {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'undertow',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 58,
             moveId: 'goad',
           },
           {
-            level: 67,
+            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
             level: 77,
-            moveId: 'numbing-pulse',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'coil-lash',
+            moveId: 'numbing-pulse',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'grapple-throw',
           },
           {
             level: 142,
-            moveId: 'umbral-wave',
-          },
-          {
-            level: 158,
             moveId: 'storm-call',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'grapple-throw',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -400,19 +400,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'midnight-requiem',
+            moveId: 'grim-reckoning',
           },
           {
             level: 347,
@@ -428,58 +428,58 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tempest-arc',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'bracing-stance',
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'dark-scheme',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
-          'sneer',
-          'spray-shot',
           'sly-nip',
-          'stare-down',
-          'static-nip',
           'battle-cry',
-          'spark-arc',
-          'inner-force',
+          'static-nip',
+          'stare-down',
+          'spray-shot',
+          'sneer',
           'cheap-shot',
-          'hold-fast',
-          'undertow',
-          'gloom-pulse',
+          'quick-step',
+          'spark-arc',
+          'current-ram',
+          'jolt-dash',
           'goad',
           'rolling-charge',
+          'gloom-pulse',
+          'breaker-slam',
           'numbing-pulse',
-          'coil-lash',
-          'echo-burst',
+          'crushing-hug',
           'arc-lance',
-          'deluge-beam',
-          'umbral-wave',
-          'storm-call',
           'grapple-throw',
+          'storm-call',
+          'umbral-wave',
+          'guard-breaker',
           'charged-field',
-          'bracing-stance',
-          'eclipse-rend',
-          'second-wind',
-          'surge-ram',
-          'grand-clamour',
-          'midnight-requiem',
-          'abyss-geyser',
-          'tempest-arc',
-          'spirit-cannon',
-          'grim-reckoning',
+          'all-in-rush',
           'dark-scheme',
+          'mountain-breaker',
+          'eclipse-rend',
+          'grand-clamour',
+          'grim-reckoning',
+          'abyss-geyser',
+          'overload-crash',
+          'bracing-stance',
+          'midnight-requiem',
+          'maelstrom-crush',
         ],
-        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
       },

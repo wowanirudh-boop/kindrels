@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Xylonip',
         types: ['bug'],
         base: {
-          hp: 51,
-          atk: 77,
-          def: 52,
-          spa: 53,
+          hp: 50,
+          atk: 64,
+          def: 68,
+          spa: 52,
           spd: 52,
-          spe: 62,
+          spe: 61,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentPaths: ['wildgrowth', 'bulwark', 'charger'],
         talentExtras: [
           {
             id: 'xylonip-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -275,17 +275,17 @@ export const FAMILY = defineFamily(
         name: 'Xylostag',
         types: ['bug'],
         base: {
-          hp: 74,
-          atk: 112,
-          def: 76,
-          spa: 77,
-          spd: 77,
-          spe: 91,
+          hp: 73,
+          atk: 93,
+          def: 99,
+          spa: 76,
+          spd: 76,
+          spe: 90,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentPaths: ['wildgrowth', 'bulwark', 'charger'],
         talentExtras: [
           {
             id: 'xylonip-family-grit',
@@ -295,7 +295,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -502,12 +502,12 @@ export const FAMILY = defineFamily(
         name: 'Xylodrake',
         types: ['fighting', 'dragon'],
         base: {
-          hp: 71,
-          atk: 124,
-          def: 81,
+          hp: 70,
+          atk: 113,
+          def: 95,
           spa: 76,
-          spd: 73,
-          spe: 82,
+          spd: 72,
+          spe: 81,
         },
         anatomy: ['legs', 'jaws', 'horns'],
         captureResistance: 65,
@@ -522,7 +522,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
