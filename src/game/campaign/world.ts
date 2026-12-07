@@ -6,6 +6,7 @@ import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import type { RegionId } from '../../contracts/ids';
 import type { RegionDef } from '../../contracts/world';
 import type { DigTable } from '../../engine/world/traversal';
+import { championshipPlacements } from './championship';
 import { regionPacks } from './regions';
 import { campaignPlacements } from './trainers';
 
@@ -14,6 +15,7 @@ type AreaSourceLike = { objects?: readonly unknown[] };
 /** The area sources with every placed region trainer added (sources are not changed in place). */
 export function withCampaignPlacements<S extends AreaSourceLike>(sources: Map<string, S>): Map<string, S> {
   const extra = campaignPlacements();
+  for (const [area, list] of championshipPlacements()) extra.set(area, [...(extra.get(area) ?? []), ...list]);
   const out = new Map<string, S>();
   for (const [id, src] of sources) {
     const add = extra.get(id);

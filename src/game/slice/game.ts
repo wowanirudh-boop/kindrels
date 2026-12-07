@@ -73,6 +73,7 @@ import { initialWorldState, isTrainerDefeated, regionBand } from '../../engine/w
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
 import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
+import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
@@ -123,6 +124,8 @@ export const SLICE_SLICES = [
   storageSlice,
   ENDGAME_SLICE,
   STORY_SLICE,
+  // Track I6: the regional championships' machine state (T19; additive, old saves load empty).
+  CHAMPIONSHIP_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
@@ -360,6 +363,14 @@ export class SliceGame {
     const hall = request?.kind === 'hall' && id ? hallOfTrainer(id) : undefined;
     const def = hall ? hallDef(hall.id) : undefined;
     return def ? hallParty(def, this.party()) : this.party();
+  }
+
+  /**
+   * Adds a trainer the content does not hold (a championship's generated entrants, built from
+   * the saved entrant specs; track I6). Replaces one with the same id.
+   */
+  registerTrainer(def: TrainerDef): void {
+    (this.db.trainers as Map<TrainerId, TrainerDef>).set(def.id, def);
   }
 
   trainer(id: TrainerId | string): TrainerDef {

@@ -15,6 +15,8 @@ import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
 import type { WorldUi } from '../world/systems/ui';
 import type { WorldHost, WorldSystems } from '../world/systems/WorldSystems';
+import { championshipTriggers, registerChampionship } from './championship';
+import { deskTriggers, registerDesk } from './desk';
 import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, regionPack } from './regions';
 import { campaignTrainerTriggers, HALL_COMMAND, speakerOf } from './trainers';
@@ -34,18 +36,6 @@ export interface CampaignWorldInputs {
   digTable(regionId: RegionId | string | undefined): DigTable;
 }
 
-/** Hooks other campaign parts add (the travel desk and the championship register here). */
-export interface CampaignHookSet {
-  /** Replaces hub triggers by id (the travel desk). */
-  hubTriggerOverrides: (() => AnyTrigger[])[];
-  /** Extra triggers (e.g. the championship registrar). */
-  triggers: (() => AnyTrigger[])[];
-  /** Extra command registrations. */
-  register: ((d: CampaignDeps) => void)[];
-}
-
-export const CAMPAIGN_HOOKS: CampaignHookSet = { hubTriggerOverrides: [], triggers: [], register: [] };
-
 export function campaignWorldInputs(): CampaignWorldInputs {
   return {
     habitats: allHabitats(),
@@ -53,10 +43,10 @@ export function campaignWorldInputs(): CampaignWorldInputs {
     triggers: [
       ...allRegionTriggers(),
       ...campaignTrainerTriggers(),
-      ...CAMPAIGN_HOOKS.triggers.flatMap((f) => f()),
+      ...championshipTriggers(),
     ] as unknown as TriggerDef[],
     hubTriggers: (hub) => {
-      const over = CAMPAIGN_HOOKS.hubTriggerOverrides.flatMap((f) => f());
+      const over = deskTriggers();
       const ids = new Set(over.map((t) => t.id));
       return [...hub.filter((t) => !ids.has(t.id)), ...over] as unknown as TriggerDef[];
     },
@@ -117,5 +107,6 @@ export function registerHallCommand(d: CampaignDeps): void {
 /** Registers every campaign command on a fresh world systems instance. */
 export function registerCampaign(d: CampaignDeps): void {
   registerHallCommand(d);
-  for (const r of CAMPAIGN_HOOKS.register) r(d);
+  registerDesk(d);
+  registerChampionship(d);
 }
