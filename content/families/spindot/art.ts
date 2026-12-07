@@ -1,4 +1,4 @@
-import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   claws,

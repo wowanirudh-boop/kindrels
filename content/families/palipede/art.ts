@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 type S3 = [number, number, number];
 const family = 'palipede';

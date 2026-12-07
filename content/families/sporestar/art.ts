@@ -1,22 +1,47 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 type P = [number, number];
 const family = 'sporestar';
 const palette = { base: '#B98A4E', second: '#EFDDBC', accent: '#6E9B3A', extra: '#5E3D26' };
 const rd = (v: number) => Math.round(v);
 
+/** A tapering arched blade from base a to tip t, `w` wide at the base, bulging by `k` towards +n. */
+const blade = (f: 'base' | 'second', a: P, t: P, w: number, k: number, end = 1): Prim => {
+  const tt: P = [a[0] + (t[0] - a[0]) * end, a[1] + (t[1] - a[1]) * end];
+  const l = Math.hypot(t[0] - a[0], t[1] - a[1]);
+  const o = t[0] < a[0] ? -1 : 1;
+  const [nx, ny] = [(o * (t[1] - a[1])) / l, (-o * (t[0] - a[0])) / l];
+  const mx = (a[0] + tt[0]) / 2;
+  const my = (a[1] + tt[1]) / 2;
+  const h = w / 2;
+  const tip = end < 1 ? `L${rd(tt[0] - nx * h * 0.5)} ${rd(tt[1] - ny * h * 0.5)}` : '';
+  return pa(
+    f,
+    `M${rd(a[0] + nx * h)} ${rd(a[1] + ny * h)}Q${rd(mx + nx * (h + k))} ${rd(my + ny * (h + k))} ${rd(tt[0])} ${rd(tt[1])}${tip}Q${rd(mx + nx * (k * 0.5 - h * 0.6))} ${rd(my + ny * (k * 0.5 - h * 0.6))} ${rd(a[0] - nx * h)} ${rd(a[1] - ny * h)}Z`,
+  );
+};
+
 /**
- * One split ray (a leg): an ochre outer layer with the pale inner layer showing along its top,
- * and a crack seam. Rays bend down from the collar and stand on their tips.
+ * One split ray (a leg): a thick ochre blade arching from the cup to a point on the ground, its
+ * pale inner layer cracked into plates along the upper half.
  */
-const ray = (a: P, t: P, w: number, bend: number, inner = true): Prim[] => {
-  const out: Prim[] = [lf('base', a[0], a[1], t[0], t[1], w, bend)];
+const ray = (a: P, t: P, w: number, k: number, inner = true): Prim[] => {
+  const out: Prim[] = [blade('base', a, t, w, k)];
   if (inner) {
-    const m: P = [a[0] + (t[0] - a[0]) * 0.1, a[1] + (t[1] - a[1]) * 0.1 - w * 0.18];
-    out.push(sub(lf('second', m[0], m[1], t[0], t[1] - 2, w * 0.58, bend * 0.9), 0.4));
-    const c: P = [a[0] + (t[0] - a[0]) * 0.55, a[1] + (t[1] - a[1]) * 0.55];
-    out.push(lw(`M${rd(c[0] - bend * 0.3)} ${rd(c[1] - w * 0.1)}L${rd(c[0] + (t[0] - a[0]) * 0.14)} ${rd(c[1] + (t[1] - a[1]) * 0.14)}`, 0.6));
+    out.push(sub(blade('second', a, t, w * 0.62, k + w * 0.12, 0.7), 0.4));
+    for (const f of [0.34, 0.52]) {
+      const c: P = [a[0] + (t[0] - a[0]) * f, a[1] + (t[1] - a[1]) * f];
+      const l = Math.hypot(t[0] - a[0], t[1] - a[1]);
+      const o = t[0] < a[0] ? -1 : 1;
+      const [nx, ny] = [(o * (t[1] - a[1])) / l, (-o * (t[0] - a[0])) / l];
+      out.push(
+        lw(
+          `M${rd(c[0] + nx * (k * 0.4 - w * 0.06))} ${rd(c[1] + ny * (k * 0.4 - w * 0.06))}l${rd(nx * w * 0.22)} ${rd(ny * w * 0.22)}`,
+          0.55,
+        ),
+      );
+    }
   }
   return out;
 };
@@ -24,23 +49,25 @@ const ray = (a: P, t: P, w: number, bend: number, inner = true): Prim[] => {
 const rays = (d: number[], inner: boolean): Prim[] => {
   const out: Prim[] = [];
   for (let i = 0; i < d.length; i += 6)
-    out.push(...ray([d[i], d[i + 1]] as P, [d[i + 2], d[i + 3]] as P, d[i + 4] as number, d[i + 5] as number, inner));
+    out.push(
+      ...ray([d[i], d[i + 1]] as P, [d[i + 2], d[i + 3]] as P, d[i + 4] as number, d[i + 5] as number, inner),
+    );
   return out;
 };
 
 /** The spore sac: a papery puffball with a pleated collar line, a beaked pore with a fringed mouth. */
 const sac = (x: number, y: number, rx: number, ry: number): Prim[] => [
   el('base', x, y, rx, ry),
-  sub(el('second', x + rx * 0.3, y + ry * 0.42, rx * 0.5, ry * 0.36, -10), 0.4),
-  lw(`M${rd(x - rx * 0.92)} ${rd(y + ry * 0.3)}Q${rd(x)} ${rd(y + ry * 0.7)} ${rd(x + rx * 0.9)} ${rd(y + ry * 0.36)}`, 0.6),
-  lw(`M${rd(x - rx * 0.55)} ${rd(y - ry * 0.6)}Q${rd(x - rx * 0.2)} ${rd(y - ry * 0.95)} ${rd(x + rx * 0.1)} ${rd(y - ry * 0.98)}`, 0.5),
+  lw(
+    `M${rd(x - rx * 0.55)} ${rd(y - ry * 0.6)}Q${rd(x - rx * 0.2)} ${rd(y - ry * 0.95)} ${rd(x + rx * 0.1)} ${rd(y - ry * 0.98)}`,
+    0.5,
+  ),
 ];
 
-/** The pore: a beaked cone with a fringed mouth puffing a cloud of spores. */
-const pore = (x: number, y: number, s: number, puff: number[]): Prim[] => [
-  po('base', x - 16 * s, y + 6 * s, x - 2 * s, y - 26 * s, x + 4 * s, y - 26 * s, x + 18 * s, y + 6 * s),
-  sub(tuft('extra', [x + 1 * s, y - 20 * s], [x + 1 * s, y - 34 * s], 3, 16 * s), 0.4),
-  ...puff.flatMap((_, i) => (i % 3 ? [] : [sub(ci('second', puff[i] as number, puff[i + 1] as number, puff[i + 2] as number), 0.45)])),
+/** The pore: a pointed beak ringed by a darker zone, with a pale fringed mouth (it puffs spores in motion). */
+const pore = (x: number, y: number, s: number): Prim[] => [
+  lf('base', x, y + 10 * s, x + 2 * s, y - 24 * s, 30 * s, 2),
+  sub(tuft('second', [x + 1 * s, y - 16 * s], [x + 2 * s, y - 30 * s], 4, 18 * s), 0.4),
 ];
 
 const sporestar = form({
@@ -50,22 +77,39 @@ const sporestar = form({
   cls: 'xs',
   palette,
   pieces: [
-    pc('raysF', 'legBF', 1, ...rays([16, -88, 58, -6, 26, -12, -16, -88, -56, -6, 26, 12, 0, -90, -12, -6, 24, 6], false)),
-    px('collar', 'root', 2, {}, el('base', 0, -86, 62, 18), lw('M-50 -80Q0 -70 52 -80', 0.6)),
+    pc('raysF', 'legBF', 1, ...rays([18, -104, 64, -1, 34, 18, -18, -104, -60, -1, 34, 18], false)),
+    px('cup', 'root', 2, {}, el('base', 0, -104, 56, 16), lw('M-46 -98Q0 -88 46 -98', 0.6)),
     px(
       'sac',
       'body',
       3,
-      { surface: 'matte', marking: { kind: 'dapples', fill: 'second', n: 5, size: 0.1, seed: 3, area: [0, 0, 1, 0.6] } },
-      ...sac(0, -124, 52, 44),
+      {
+        surface: 'matte',
+        marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.09, seed: 3, area: [0, 0, 1, 0.6] },
+      },
+      ...sac(0, -138, 50, 42),
     ),
-    px('pore', 'crest', 4, { role: 'feature' }, ...pore(4, -164, 1, [10, -204, 11, 26, -212, 9, -2, -216, 8])),
-    px('rays', 'legFN', 5, { role: 'hook' }, ...rays([34, -84, 98, -4, 32, -16, -34, -84, -96, -4, 32, 16, 8, -78, 30, -4, 30, -6], true)),
+    px('pore', 'crest', 4, { role: 'feature' }, ...pore(4, -176, 1)),
+    px(
+      'rays',
+      'legFN',
+      5,
+      { role: 'hook' },
+      ...rays([36, -100, 98, -1, 46, 34, -36, -100, -96, -1, 46, 34, 4, -96, 12, -1, 54, 4], true),
+    ),
   ],
-  eyes: { style: 'round', at: [[20, -126], [40, -124]], size: 22, iris: 'extra' },
-  head: [24, -122],
-  mouth: [36, -106],
-  center: [0, -110],
+  eyes: {
+    style: 'round',
+    at: [
+      [22, -142],
+      [42, -140],
+    ],
+    size: 22,
+    iris: 'extra',
+  },
+  head: [24, -140],
+  mouth: [36, -122],
+  center: [0, -120],
   motion: motion('bob', 'slam', 0.45, 0.03),
   anatomy: ['legs'],
   hook: 'a puffball sac standing on split star rays, its beaked pore puffing spores',
@@ -85,42 +129,60 @@ const loamstar = form({
   cls: 's',
   palette,
   pieces: [
+    px('lumps', 'tail1', 0, { role: 'feature' }, ...lump(-6, 40, 24)),
     pc(
       'raysF',
       'legBF',
       1,
-      ...rays([22, -104, 74, -8, 26, -12, -22, -104, -72, -8, 26, 12, -4, -106, -26, -8, 24, 6, 44, -102, 118, -36, 24, -14], false),
+      ...rays([24, -114, 84, -1, 34, 20, -6, -116, -22, -1, 32, 8, -30, -114, -98, -36, 34, 22], false),
     ),
     px(
-      'collar',
+      'cup',
       'root',
       2,
       {},
-      el('base', 0, -102, 70, 20),
-      sub(tuft('accent', [-46, -112], [-56, -132], 4, 34), 0.4),
-      sub(tuft('accent', [8, -118], [6, -140], 4, 36), 0.4),
-      sub(tuft('accent', [54, -112], [64, -130], 3, 28), 0.4),
+      el('base', 4, -112, 62, 18, -6),
+      sub(tuft('accent', [-42, -118], [-58, -144], 4, 40), 0.4),
+      sub(tuft('accent', [10, -128], [8, -150], 4, 36), 0.4),
+      sub(tuft('accent', [54, -122], [70, -144], 4, 36), 0.4),
     ),
     px(
       'sac',
       'body',
       3,
-      { surface: 'matte', marking: { kind: 'dapples', fill: 'second', n: 7, size: 0.09, seed: 5, area: [0, 0, 1, 0.6] } },
-      ...sac(0, -144, 56, 48),
+      {
+        surface: 'matte',
+
+        marking: { kind: 'dapples', fill: 'second', n: 8, size: 0.08, seed: 5, area: [0, 0, 1, 0.6] },
+      },
+      ...sac(8, -150, 54, 46),
     ),
-    px('pore', 'crest', 4, { role: 'feature' }, ...pore(4, -188, 1.2, [12, -236, 12, 30, -246, 10, -6, -246, 9])),
+    px('pore', 'crest', 4, { role: 'feature' }, ...pore(14, -194, 1.2)),
     px(
       'rays',
       'legFN',
       5,
       { role: 'hook' },
-      ...rays([36, -100, 104, -10, 32, -16, -36, -100, -104, -10, 32, 16, 10, -94, 58, -40, 30, -10, -12, -94, -26, -10, 28, 4], true),
+      ...rays(
+        [
+          40, -108, 116, -42, 44, 30, 16, -104, 52, -1, 50, 6, -18, -106, -52, -1, 48, 8, -42, -110, -112, -1,
+          46, 34,
+        ],
+        true,
+      ),
     ),
-    px('lumps', 'tail1', 6, { role: 'feature' }, ...lump(104, 22, 18), ...lump(-104, 22, 18), ...lump(-26, 18, 14)),
   ],
-  eyes: { style: 'round', at: [[22, -146], [44, -144]], size: 23, iris: 'extra' },
-  head: [26, -142],
-  mouth: [40, -124],
+  eyes: {
+    style: 'round',
+    at: [
+      [32, -154],
+      [54, -152],
+    ],
+    size: 23,
+    iris: 'extra',
+  },
+  head: [34, -152],
+  mouth: [46, -134],
   center: [0, -130],
   motion: motion('bob', 'slam', 0.4, 0.03),
   anatomy: ['legs'],
