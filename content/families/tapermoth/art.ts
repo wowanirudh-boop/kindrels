@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pa,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, ci, el, form, jointLeg, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'tapermoth';
 /** Ivory fur and wings, candle-white plumes and glow, lamp-gold flames, smoke-grey rings and legs. */

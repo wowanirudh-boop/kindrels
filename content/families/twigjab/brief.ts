@@ -32,14 +32,14 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     bug: 'segmented banded abdomen, jointed legs with tarsal hooks, big compound eyes, antennae',
-    fighting: 'two big red club fists held up in a boxer’s guard',
+    fighting: 'two heavy hammer clubs with rust strike faces held up in a boxer’s guard',
     water: 'flat leaf-shaped body, paddle-shaped legs and a long curved breathing snorkel',
   },
-  hook: 'red knobbed club fists on the raptorial forelegs, held up in a guard',
+  hook: 'raptorial forelegs whose last segment swells into a green hammer club with a rust strike face and a hooked spine, held up in a guard',
   anchors: [
     'leaf-green body with cream bands and a cream face',
     'triangular mantis head with big compound eyes and antennae',
-    'raptorial forelegs ending in red knobs',
+    'raptorial forelegs ending in swollen hammer clubs with rust strike faces',
   ],
   eyes: 'compound eyes with red irises; a cream face with small mandibles',
   stages: [
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fighting'],
       change:
-        'base: a small upright mantis nymph with a big head, short abdomen and two small red clubs up in a guard',
+        'base: a wingless upright nymph with a big head, a short upturned abdomen, wing buds and two small hammer clubs up in a guard',
       anatomy: ['legs', 'claws', 'jaws', 'hands'],
     },
     {
@@ -62,7 +62,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'fighting'],
-      change: 'taller and longer, bigger clubs; adds leaf-veined wing covers over the abdomen',
+      change:
+        'taller and longer, bigger clubs; adds wings, held half-raised in a threat display (cream hind wing fanned behind leaf-green covers)',
       anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
     },
     {
@@ -85,14 +86,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'a canal water-scorpion form: a flat leaf-shaped body, paddle-shaped middle and hind legs, a long breathing snorkel tail; the forelegs stay raptorial with small red knobs',
+        'a canal water-scorpion form: a flat leaf-shaped body, paddle-shaped middle and hind legs, a short segmented two-filament breathing siphon; the forelegs stay raptorial with small hammer clubs',
       anatomy: ['legs', 'claws', 'jaws', 'tail'],
       branchNote: 'Iron Capital only (regional branch): evolves while living in the canal water.',
     },
   ],
   lookAlikeWatch: [
     'Nearest roster forms: other mantid-plan families (check stage-1 overlap); Glasstorm (upright, long arms) is not an insect.',
-    'Archetypes avoided: a green mantis with scythe blades for arms; a crustacean with boxing claws; a stick insect. Here the forelegs end in round club knobs, never blades or pincers, and there are no boxing gloves.',
+    'Archetypes avoided: a green mantis with scythe blades for arms; a crustacean with boxing claws; a stick insect. Here the last foreleg segment is a swollen green hammer heel with a rust strike face and a spine, never blades, pincers or glove-like balls.',
   ],
   nameNotes: 'Twig + jab; twig + brawl; twig + maul; twig + wader. All share the Twig- prefix.',
   alternates: ['Twigpunch', 'Knucklemantis', 'Twigsnorkel'],
