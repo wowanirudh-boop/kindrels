@@ -20,10 +20,10 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'forgling';
-/** Near-black hair plumage, cobalt neck skin, a forged brass casque and dagger claw, red wattles. */
-const palette = { base: '#2A2D3A', second: '#3E95D8', accent: '#D2A54A', extra: '#D63B3B' };
+/** Charcoal hair plumage, cobalt neck skin, a forged brass casque and dagger claw, red wattles. */
+const palette = { base: '#474B5C', second: '#3E95D8', accent: '#D2A54A', extra: '#D63B3B' };
 /** The chick has pale steel stripes instead of the blue neck skin. */
-const chick = { base: '#2A2D3A', second: '#C3C9D4', accent: '#D2A54A', extra: '#3E95D8' };
+const chick = { base: '#474B5C', second: '#C3C9D4', accent: '#D2A54A', extra: '#3E95D8' };
 const hair = { surface: 'fur' } as const;
 const metal = { surface: 'metal' } as const;
 type XY = [number, number];
@@ -93,9 +93,30 @@ const wattles = (x: number, y: number, l: number): Prim[] => [
 /** Hair-like plumage: a fringe of drooping locks, and hair strokes across the body. */
 const shag = (x: number, y: number, tx: number, ty: number, n: number, w: number) =>
   sub(tuft('base', [x, y], [tx, ty], n, w), 0.45);
-/** Bare wing quills fanning back from the flank. */
+/** The wing quill cluster: bare shafts splaying back from the flank, past the plumage. */
 const quills = (x: number, y: number, l: number) =>
-  [0, 1, 2].map((i) => sub(lf('base', x, y + i * 6, x - l + i * 8, y + 10 + i * 14, 13, 2), 0.45));
+  [0, 1, 2, 3].map((i) => sub(lf('base', x, y + i * 5, x - l - i * 4, y + 4 + i * 16, 12, 3), 0.5));
+/**
+ * Layered hair-feather mantle over the back and rump: an outer row of drooping tufts on the back
+ * line (serrating the silhouette) and an inner row lower down, each tuft hanging back and down.
+ */
+function mantle(cx: number, cy: number, rx: number, ry: number, rot: number, n: number) {
+  const out: Prim[] = [];
+  const t0 = (rot * Math.PI) / 180;
+  for (const [k, f, a0, a1, m] of [
+    [0, 1, -150, -40, n],
+    [1, 0.62, -160, -60, n - 1],
+  ] as const) {
+    for (let i = 0; i < m; i++) {
+      const a = ((a0 + ((a1 - a0) * i) / (m - 1)) * Math.PI) / 180;
+      const [ex, ey] = [rx * f * Math.cos(a), ry * f * Math.sin(a)];
+      const x = cx + ex * Math.cos(t0) - ey * Math.sin(t0);
+      const y = cy + ex * Math.sin(t0) + ey * Math.cos(t0);
+      out.push(shag(r(x + 10), r(y - 2), r(x - 22), r(y + 16 + k * 6), 3, k ? 30 : 34));
+    }
+  }
+  return out;
+}
 const hairs = (pts: number[]) => {
   const out: Prim[] = [];
   for (let i = 0; i + 1 < pts.length; i += 2) {
@@ -185,10 +206,15 @@ const forgestrut = form({
       shag(-90, -122, -124, -104, 3, 34),
       shag(-20, -82, -24, -60, 3, 36),
       shag(24, -136, 36, -118, 3, 30),
-      shag(-6, -168, -30, -172, 3, 30),
-      shag(-50, -160, -78, -150, 3, 30),
-      ...quills(-30, -122, 52),
-      ...hairs([-40, -150, -8, -144, -60, -128, -28, -120, 4, -124]),
+      ...hairs([-60, -128, -28, -120, 4, -124]),
+    ),
+    px(
+      'mantle',
+      'body',
+      3,
+      { surface: 'glossy' },
+      ...mantle(-30, -120, 78, 50, -12, 4),
+      ...quills(-28, -116, 58),
     ),
     pc('legs', 'legBN', 4, ...leg([-10, -96], [-26, -56], [-6, -14], 23), ...scutes(-12, -50, 3, 8)),
     px('casque', 'crest', 5, { ...metal, role: 'hook' }, ...casque(58, -212, 1, 66, -12)),
@@ -274,10 +300,15 @@ const forgemaul = form({
       shag(-60, -98, -74, -60, 4, 48),
       shag(-6, -80, -10, -58, 3, 38),
       shag(36, -138, 50, -122, 3, 30),
-      shag(0, -170, -26, -176, 3, 32),
-      shag(-50, -166, -80, -158, 3, 32),
-      ...quills(-26, -124, 56),
-      ...hairs([-46, -150, -10, -152, 20, -140, -60, -126, -24, -124]),
+      ...hairs([-60, -126, -24, -124]),
+    ),
+    px(
+      'mantle',
+      'body',
+      3,
+      { surface: 'glossy' },
+      ...mantle(-24, -122, 74, 50, -4, 5),
+      ...quills(-22, -118, 62),
     ),
     pc('legs', 'legBN', 4, ...leg([-6, -98], [-24, -58], [-4, -14], 25), ...scutes(-14, -48, 3, 9)),
     px(

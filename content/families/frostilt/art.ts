@@ -26,28 +26,28 @@ type XY = [number, number];
 const r = Math.round;
 
 /**
- * A frost plume: a long curved feather whose tip grows into an elongated hexagonal ice crystal
- * (a six-sided prism seen side on), aligned with the feather.
+ * A frost plume: a tapered leaf feather with a midrib whose outer third has frozen into faceted
+ * ice: the tip keeps the feather's outline but its curved edges are cut into straight facets.
  */
-function plume(x: number, y: number, tx: number, ty: number, w: number, bend: number, f: number): Prim[] {
+function plume(x: number, y: number, tx: number, ty: number, w: number, bend: number): Prim[] {
   const l = Math.hypot(tx - x, ty - y);
-  const [ux, uy] = [(tx - x) / l, (ty - y) / l];
-  const P = (u: number, v: number) => [r(tx + ux * u - uy * v), r(ty + uy * u + ux * v)];
+  const [nx, ny] = [-(ty - y) / l, (tx - x) / l];
+  /** A point at t along the feather, `side` 1/-1 on an edge, 0 on the midrib. */
+  const E = (t: number, side: number) => {
+    const k = 2 * t * (1 - t) * (side * w + bend) * (side ? 1 : 1);
+    return [
+      r(x + (tx - x) * t + nx * (side ? k : 2 * t * (1 - t) * bend)),
+      r(y + (ty - y) * t + ny * (side ? k : 2 * t * (1 - t) * bend)),
+    ];
+  };
   return [
-    sub(lf('base', x, y, tx - ux * f * 0.4, ty - uy * f * 0.4, w, bend), 0.45),
-    sub(
-      po(
-        'accent',
-        ...P(-f, 0),
-        ...P(-f * 0.55, f * 0.5),
-        ...P(f * 0.55, f * 0.5),
-        ...P(f, 0),
-        ...P(f * 0.55, -f * 0.5),
-        ...P(-f * 0.55, -f * 0.5),
-      ),
-      0.45,
+    sub(lf('base', x, y, tx, ty, w, bend), 0.45),
+    sub(po('accent', ...E(0.58, 1), ...E(0.8, 1), ...E(1, 0), ...E(0.8, -1), ...E(0.58, -1)), 0.45),
+    lw(
+      `M${E(0.06, 0).join(' ')}Q${r((x + tx) / 2 + nx * bend)} ${r((y + ty) / 2 + ny * bend)} ${E(0.95, 0).join(' ')}`,
+      0.6,
     ),
-    lw(`M${P(-f * 0.55, 0).join(' ')}L${P(f * 0.55, 0).join(' ')}`, 0.6),
+    lw(`M${E(0.58, 0).join(' ')}L${E(0.8, 1).join(' ')}`, 0.5),
   ];
 }
 
@@ -139,8 +139,8 @@ const frostilt = form({
       'crest',
       7,
       { ...down, role: 'hook' },
-      ...plume(40, -206, -8, -226, 13, -6, 14),
-      ...plume(36, -200, -4, -194, 13, 6, 12),
+      ...plume(40, -206, -10, -228, 18, -6),
+      ...plume(36, -200, -6, -192, 16, 6),
     ),
   ],
   eyes: {
@@ -176,9 +176,9 @@ const frostheron = form({
       'tail1',
       2,
       { ...down, role: 'feature' },
-      ...plume(-6, -172, -112, -184, 18, 22, 15),
-      ...plume(-14, -166, -122, -140, 18, 18, 15),
-      ...plume(-22, -158, -110, -100, 16, 12, 13),
+      ...plume(-6, -172, -114, -186, 24, 22),
+      ...plume(-14, -166, -124, -140, 24, 18),
+      ...plume(-22, -158, -112, -100, 22, 12),
     ),
     pc('tail', 'tail1', 2, ...feathers('second', [-62, -132], 168, 152, 3, 40, 18)),
     px(
@@ -212,8 +212,8 @@ const frostheron = form({
       'crest',
       7,
       { ...down, role: 'hook' },
-      ...plume(50, -242, 2, -256, 13, -6, 15),
-      ...plume(46, -236, -2, -224, 13, 6, 13),
+      ...plume(50, -242, 0, -258, 18, -6),
+      ...plume(46, -236, -4, -222, 16, 6),
     ),
   ],
   eyes: {

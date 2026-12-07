@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   motion: 'Forgling bobs and pounces; Forgestrut and Forgemaul breathe slowly and lunge casque-first',
   typeLogic:
     'Metal: the brass casque with straight bevelled edges and bevel seams, brass dagger claws, and on Forgemaul brass shin plating. Dragon arrives on Forgemaul: a scaled tail with brass ridge plates and a back-swept horn on the casque.',
-  palette: { base: '#2A2D3A', second: '#3E95D8', accent: '#D2A54A', extra: '#D63B3B' },
+  palette: { base: '#474B5C', second: '#3E95D8', accent: '#D2A54A', extra: '#D63B3B' },
   typeCueSlot: 'accent',
   shapeCues: {
     metal: 'straight-edged bevelled casque, faceted with a seam; brass dagger claws and shin plates',
@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   },
   hook: 'a forged brass casque with straight bevelled edges, larger each stage',
   anchors: [
-    'near-black hair-like plumage hanging in shaggy locks',
+    'charcoal hair-like plumage in layered shaggy locks over the back and rump, with a cluster of bare wing quills',
     'three-toed legs with a long brass dagger claw on the inner toe',
     'cobalt-blue neck skin and two red wattles (from stage 2)',
   ],
