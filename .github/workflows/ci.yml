@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run layers
       - run: npm run purity
+      - run: npm run namescan
       - run: npm test
 
   build:

@@ -88,3 +88,31 @@ export function isTypeId(s: string): s is TypeId {
 export function isRegionId(s: string): s is RegionId {
   return (REGION_IDS as readonly string[]).includes(s);
 }
+
+// Added in I1 part 2 (additive only).
+export type HabitatId = Brand<'HabitatId'>;
+export type VariantId = Brand<'VariantId'>;
+export type CrestId = Brand<'CrestId'>;
+export type SceneId = Brand<'SceneId'>;
+export type QuestId = Brand<'QuestId'>;
+/** Script and story flags (the `flags` save slice). */
+export type FlagId = Brand<'FlagId'>;
+/** Rivals and factions are open sets until the story bible is approved (owner question M3). */
+export type RivalId = Brand<'RivalId'>;
+export type FactionId = Brand<'FactionId'>;
+export type ClueId = Brand<'ClueId'>;
+export type SpeakerId = Brand<'SpeakerId'>;
+/** A named set of battle rules (`BattleRules`), chosen by a `BattleRequest`. */
+export type RulesPresetId = Brand<'RulesPresetId'>;
+
+export const habitatId = idMaker<'HabitatId'>('habitat');
+export const variantId = idMaker<'VariantId'>('variant');
+export const crestId = idMaker<'CrestId'>('crest');
+export const sceneId = idMaker<'SceneId'>('scene');
+export const questId = idMaker<'QuestId'>('quest');
+export const flagId = idMaker<'FlagId'>('flag');
+export const rivalId = idMaker<'RivalId'>('rival');
+export const factionId = idMaker<'FactionId'>('faction');
+export const clueId = idMaker<'ClueId'>('clue');
+export const speakerId = idMaker<'SpeakerId'>('speaker');
+export const rulesPresetId = idMaker<'RulesPresetId'>('rules preset');

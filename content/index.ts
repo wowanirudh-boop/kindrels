@@ -1,2 +1,37 @@
-/** Content registry. Track I1 replaces this placeholder with the auto-registering registry. */
-export const CONTENT_PACKS: readonly string[] = [];
+/**
+ * The content registry. Every content module under content/ registers itself: a new file
+ * needs no edit here. Data modules load eagerly in sorted path order; family art
+ * (`**\/art.ts`) loads lazily per family, so no art is in the initial chunk.
+ *
+ * `import.meta.glob` works under Vite and Vitest. The engine never imports this file; the
+ * game passes `CONTENT` in, and tests build their own database from fixtures.
+ */
+import type { FormArtModule } from '../src/contracts/art';
+import type { ArtModuleLoaders, ContentDb, ContentIssue } from '../src/contracts/content';
+import { artModuleOf, buildContentDb } from './_lib';
+
+const dataModules = import.meta.glob(
+  ['./**/*.ts', '!./index.ts', '!./_lib/**', '!./**/*.test.ts', '!./**/art.ts'],
+  { eager: true },
+);
+
+const build = buildContentDb(dataModules);
+
+export const CONTENT: ContentDb = build.db;
+/** Problems found while building `CONTENT`; a contract test requires none. */
+export const CONTENT_ISSUES: readonly ContentIssue[] = build.issues;
+
+const artLoaders = import.meta.glob('./**/art.ts');
+
+export const ART_MODULE_LOADERS: ArtModuleLoaders = Object.freeze(
+  Object.fromEntries(
+    Object.entries(artLoaders).map(([path, load]) => [
+      path,
+      async (): Promise<FormArtModule> => {
+        const mod = artModuleOf(await load());
+        if (!mod) throw new Error(`${path} exports no art module`);
+        return mod;
+      },
+    ]),
+  ),
+);

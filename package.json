@@ -12,7 +12,8 @@
     "lint": "biome check .",
     "layers": "depcruise src content tests tools --config .dependency-cruiser.cjs",
     "purity": "node tools/purity/check.mjs",
-    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run test"
+    "namescan": "node tools/namescan/check.mjs",
+    "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",
