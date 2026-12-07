@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { TurnCommand } from '../../../../src/contracts/battle';
+import type { ComboDef } from '../../../../src/contracts/move';
 import {
   CONDITIONAL_COMBO_COST_MUL,
   COOP_COMBO_POWER_MUL,
@@ -12,7 +13,7 @@ import {
 } from '../../../../src/engine/battle/features';
 import { ofKind } from '../helpers/fixtures';
 import { fm, fSetup, k, rest, resting, script, use, useCombo } from './helpers';
-import { byUid, pc, RECIPE, total, tRun } from './t13b';
+import { byUid, pc, RECIPE, T_DATA, total, tRun } from './t13b';
 
 const wall = (uid = 'w') => k(uid, { stats: { hp: 100_000 } });
 
@@ -186,5 +187,107 @@ describe('cooperative combos (Coordinate, doubles)', () => {
     const want = COOP_COMBO_POWER_MUL / 1.15;
     expect(coop.second / fallback.second).toBeGreaterThan(want - 0.05);
     expect(coop.second / fallback.second).toBeLessThan(want + 0.05);
+  });
+});
+
+describe('cooperative combos made reachable (owner decision, GDD v0.59)', () => {
+  const STATUS_RECIPE: ComboDef = {
+    id: 'rouse-hammer' as never,
+    name: 'Rouse Hammer',
+    components: [fm('rouse'), fm('hammer')],
+    resolution: 'sequential',
+  };
+  const data = { ...T_DATA, combos: new Map([...T_DATA.combos, [STATUS_RECIPE.id, STATUS_RECIPE]]) };
+  const at = { side: 1 as const, slot: 0 as const };
+  const coordinate = { callId: 'coordinate' as never };
+  const setup = (fastMoves: string[], slowMoves: string[], cp = 2) =>
+    fSetup(
+      [
+        k('a', { moves: fastMoves as never, stats: { spe: 500 } }),
+        k('b', { moves: slowMoves as never, stats: { spe: 10 } }),
+      ],
+      [wall('x'), wall('y')],
+      {
+        format: 'doubles',
+        calls: [['coordinate' as never], []],
+        rules: {
+          turnLimit: 1,
+          cp: { start: cp, max: 5, regenEveryTurns: 2, onFaint: 1, maxCallsPerTurn: 1 },
+        },
+      },
+    );
+  const foeRests = script('x', [{ actions: [rest(0), rest(1)] }]);
+
+  it('Coordinate costs 2 CP', () => {
+    expect(T_DATA.calls.get('coordinate' as never)?.cpCost).toBe(2);
+    const s = setup(['hammer'], ['tap'], 2);
+    const cmd: TurnCommand = {
+      actions: [
+        { kind: 'move', slot: 0, moveId: fm('hammer'), target: at },
+        { kind: 'move', slot: 1, moveId: fm('tap'), target: at },
+      ],
+      call: coordinate,
+    };
+    expect(() => tRun(s, [script('a', [cmd]), foeRests], data)).not.toThrow();
+  });
+
+  it('a recipe matches in either order: the second component may resolve first', () => {
+    // The faster ally uses the recipe's second move (hammer), the slower its first (tap).
+    const s = setup(['hammer'], ['tap']);
+    const cmd: TurnCommand = {
+      actions: [
+        { kind: 'move', slot: 0, moveId: fm('hammer'), target: at },
+        { kind: 'move', slot: 1, moveId: fm('tap'), target: at },
+      ],
+      call: coordinate,
+    };
+    const { events } = tRun(s, [script('a', [cmd]), foeRests], data);
+    expect(ofKind(events, 'coopCombo')).toEqual([
+      expect.objectContaining({ comboId: RECIPE.id, first: expect.objectContaining({ uid: 'a' }) }),
+    ]);
+    expect(ofKind(events, 'status').some((e) => e.status === 'burn')).toBe(true);
+  });
+
+  const supportCmd = (second: 'hammer' | 'pound', call = true): TurnCommand => ({
+    actions: [
+      { kind: 'move', slot: 0, moveId: fm('rouse'), target: { side: 0, slot: 1 } },
+      { kind: 'move', slot: 1, moveId: fm(second), target: at },
+    ],
+    ...(call ? { call: coordinate } : {}),
+  });
+
+  it('a status-first recipe counts when its self-target support move is aimed at the ally', () => {
+    const s = setup(['rouse'], ['hammer']);
+    const { events } = tRun(s, [script('a', [supportCmd('hammer')]), foeRests], data);
+    // The Attack raise lands on the ally, not the user, and the ally's hit completes the recipe.
+    expect(ofKind(events, 'stages')).toEqual([
+      expect.objectContaining({ who: expect.objectContaining({ uid: 'b' }), stat: 'atk', by: 2 }),
+    ]);
+    expect(ofKind(events, 'coopCombo')).toEqual([expect.objectContaining({ comboId: STATUS_RECIPE.id })]);
+  });
+
+  it('the support stays on its user when used plainly, and still completes the recipe', () => {
+    const s = setup(['rouse'], ['hammer']);
+    const cmd: TurnCommand = {
+      actions: [
+        { kind: 'move', slot: 0, moveId: fm('rouse') },
+        { kind: 'move', slot: 1, moveId: fm('hammer'), target: at },
+      ],
+      call: coordinate,
+    };
+    const { events } = tRun(s, [script('a', [cmd]), foeRests], data);
+    expect(ofKind(events, 'stages')).toEqual([
+      expect.objectContaining({ who: expect.objectContaining({ uid: 'a' }) }),
+    ]);
+    expect(ofKind(events, 'coopCombo')).toHaveLength(1);
+  });
+
+  it('aiming a self move at the ally needs Coordinate and a recipe with the ally’s move', () => {
+    expect(() =>
+      tRun(setup(['rouse'], ['hammer']), [script('a', [supportCmd('hammer', false)]), foeRests], data),
+    ).toThrow(/illegal action/);
+    expect(() =>
+      tRun(setup(['rouse'], ['pound']), [script('a', [supportCmd('pound')]), foeRests], data),
+    ).toThrow(/illegal action/);
   });
 });

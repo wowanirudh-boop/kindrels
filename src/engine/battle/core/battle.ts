@@ -418,12 +418,17 @@ class CoreBattle {
     const coop = combo ? 1 : this.features.coopMul(ks, moveId);
     if (!ks.revealedMoves.includes(moveId)) ks.revealedMoves.push(moveId);
 
-    const plan = resolveTargets(this.state, ks, def.target, chosen, this.streams.target);
+    // A self move aimed at the ally was allowed by Coordinate (cooperative combo, GDD v0.59).
+    const shape = def.target === 'self' && !combo && chosen?.side === ks.side ? 'selfOrAlly' : def.target;
+    const plan = resolveTargets(this.state, ks, shape, chosen, this.streams.target);
     if (!combo)
       this.recordUse(ks, moveId, plan.targets.find((t) => t.side !== ks.side) ?? this.firstFoe(ks.side));
     this.redirected(ks, plan.redirect);
     const variant = em.variantId === undefined ? undefined : def.variants.find((v) => v.id === em.variantId);
-    const effects: EffectSpec[] = [...def.effects, ...(variant?.effects ?? [])];
+    const allyAimed = shape !== def.target && plan.targets[0] !== undefined && plan.targets[0] !== ks;
+    const effects: EffectSpec[] = [...def.effects, ...(variant?.effects ?? [])].map((e) =>
+      allyAimed && e.self === true ? { ...e, self: false } : e,
+    );
     const noKindrel = FIELD_TARGETS.includes(def.target);
     if (plan.targets.length === 0 && !noKindrel) {
       this.emit({ kind: 'noTarget', who });

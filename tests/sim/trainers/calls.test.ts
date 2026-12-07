@@ -12,7 +12,7 @@ const CP: Record<string, number> = {
   focus: 2,
   rally: 2,
   withdraw: 1,
-  coordinate: 3,
+  coordinate: 2, // owner decision, GDD v0.59 (draft §3.4 had 3)
   brace: 2,
   disrupt: 2,
   recover: 2,

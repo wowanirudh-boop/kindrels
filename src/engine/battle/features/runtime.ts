@@ -353,7 +353,11 @@ export class FeatureRuntime implements FeatureHost {
         case 'switch': {
           if (actor === incoming && action.kind === 'switch') bad();
           const legal = legalActionsOf(state, actor, port.data, slot, port.registry);
-          if (!legal.some((l) => sameAction(l, action)) || !checkTarget(state, actor, action, port.data))
+          if (
+            !legal.some((l) => sameAction(l, action)) ||
+            (!checkTarget(state, actor, action, port.data) &&
+              !this.coopAimLegal(side, call, actor, action, assigned))
+          )
             bad();
           if (action.kind === 'switch') switches.push(action.rosterIndex);
           break;
@@ -1023,13 +1027,38 @@ export class FeatureRuntime implements FeatureHost {
     this.comboEffects(ks, this.port.data.combos.get(comboId), t);
   }
 
-  /** A known combo made of `a` then `b`: a catalog recipe, else one either ally owns. */
+  /**
+   * A known combo made of `a` and `b` in either order (owner decision, GDD v0.59): a catalog
+   * recipe, else one either ally owns. The order they resolve in no longer matters.
+   */
   private coopComboOf(x: KindrelState, a: MoveId, y: KindrelState, b: MoveId): ComboId | null {
-    for (const c of this.port.data.combos.values())
-      if (c.components[0] === a && c.components[1] === b) return c.id;
-    for (const owner of [x, y])
-      for (const c of owner.k.combos) if (c.components[0] === a && c.components[1] === b) return c.comboId;
+    const pair = (c: readonly MoveId[]) => (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a);
+    for (const c of this.port.data.combos.values()) if (pair(c.components)) return c.id;
+    for (const owner of [x, y]) for (const c of owner.k.combos) if (pair(c.components)) return c.comboId;
     return null;
+  }
+
+  /**
+   * Coordinate (GDD v0.59): a self-target status move may name the ally as its target when it
+   * and the ally's move this turn make a cooperative combo (either order). Its effects then go
+   * to the ally (the core reads a `self` move with an own-side target as `selfOrAlly`).
+   */
+  private coopAimLegal(
+    side: SideId,
+    call: PlannedTurn['call'],
+    actor: KindrelState,
+    action: BattleAction,
+    assigned: readonly { action: BattleAction; slot: SlotIndex }[],
+  ): boolean {
+    if (!call?.def.effects.some((e) => e.kind === 'coordinate')) return false;
+    if (action.kind !== 'move' || action.target === undefined || action.target.side !== side) return false;
+    const def = this.port.data.moves.get(action.moveId);
+    if (def?.category !== 'status' || def.target !== 'self') return false;
+    const ally = activeAt(this.state, side, action.target.slot);
+    if (!ally || !isAble(ally) || ally === actor) return false;
+    const partner = assigned.find((x) => x.slot === action.target?.slot && x.action.kind === 'move')?.action;
+    if (partner?.kind !== 'move') return false;
+    return this.coopComboOf(actor, action.moveId, ally, partner.moveId) !== null;
   }
 
   runItem(user: KindrelState, itemId: ItemId, target: SlotRef | number): void {

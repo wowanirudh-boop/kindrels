@@ -593,40 +593,80 @@ function callExtras(ctx: Ctx, effects: readonly EffectSpec[], own: TurnCommand, 
   return bonus;
 }
 
+type MoveAction = Extract<BattleAction, { kind: 'move' }>;
+
+/** True when moves `a` and `b` make a catalog recipe or an owned combo, in either order (GDD v0.59). */
+export function isCoopRecipe(ctx: Ctx, a: string, b: string): boolean {
+  const pair = (c: readonly string[]) => (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a);
+  for (const c of ctx.data.combos.values()) if (pair(c.components)) return true;
+  for (const o of ctx.view.own.active)
+    for (const c of o?.kindrel.combos ?? []) if (pair(c.components)) return true;
+  return false;
+}
+
+/** The two allies' moves this command, if both slots use a move. */
+function allyMoves(own: TurnCommand): [MoveAction, MoveAction] | null {
+  const moves = own.actions.filter((a): a is MoveAction => a.kind === 'move');
+  if (moves.length !== 2 || moves[0]?.slot === moves[1]?.slot) return null;
+  return [moves[0] as MoveAction, moves[1] as MoveAction];
+}
+
 /**
- * Coordinate's worth for a command (T25): when both allies hit the same foe, the second hit is
- * worth ×`COOP_COMBO_POWER_MUL` if the pair is a catalog recipe (either order: the runtime
- * matches the order they resolve in) and ×`fallbackMul` otherwise, so the extra is that share
- * of the smaller expected hit, in per cent of the foe's HP. The forecast cannot see it.
+ * The command with Coordinate for a cooperative combo (GDD v0.59), or null when its two moves
+ * make no recipe: a self-target support component is aimed at the ally, so its effect helps
+ * the partner whose hit completes the recipe.
+ */
+export function coopCommand(ctx: Ctx, cmd: TurnCommand, callId: CallId): TurnCommand | null {
+  const pair = allyMoves(cmd);
+  if (!pair || !isCoopRecipe(ctx, pair[0].moveId, pair[1].moveId)) return null;
+  const actions = cmd.actions.map((a) => {
+    if (a.kind !== 'move') return a;
+    const m = ctx.data.moves.get(a.moveId);
+    const ally = pair[0] === a ? pair[1] : pair[0];
+    return m?.category === 'status' && m.target === 'self'
+      ? { ...a, target: { side: ctx.me, slot: ally.slot } }
+      : a;
+  });
+  return { ...cmd, actions, call: { callId } };
+}
+
+/**
+ * Coordinate's worth for a command (T25; GDD v0.59). A cooperative combo (the allies' moves
+ * make a recipe in either order, a support move first included) adds ×(`COOP_COMBO_POWER_MUL`
+ * − 1) of the attack component's expected hit (the smaller one when both attack). Otherwise,
+ * when both allies hit the same foe, the second hit gets ×`fallbackMul`. In per cent of the
+ * foe's HP, times aggression; the forecast cannot see it.
  */
 function coordinateWorth(ctx: Ctx, own: TurnCommand, e: EffectSpec): number {
-  const hits = own.actions.filter(
-    (a): a is Extract<BattleAction, { kind: 'move' }> => a.kind === 'move' && a.target?.side === ctx.foe,
-  );
-  const [x, y] = hits;
-  if (!x || !y || hits.length !== 2 || x.target?.slot !== y.target?.slot) return 0;
-  const target = x.target as SlotRef;
-  const foe = fighterAt(ctx.view, target, ctx.beliefs.priors);
-  if (!foe || foe.maxHp <= 0) return 0;
-  const dmg = (a: typeof x) =>
-    (expectedDamage(
-      ctx.view,
-      { side: ctx.me, slot: a.slot },
-      a.moveId,
-      target,
-      ctx.data,
-      ctx.beliefs.priors,
-    ) *
-      100) /
-    foe.maxHp;
-  const second = Math.min(dmg(x), dmg(y));
-  const recipe = [...ctx.data.combos.values()].some(
-    (c) =>
-      (c.components[0] === x.moveId && c.components[1] === y.moveId) ||
-      (c.components[0] === y.moveId && c.components[1] === x.moveId),
-  );
-  const mul = recipe ? COOP_COMBO_POWER_MUL : ((e as { fallbackMul?: number }).fallbackMul ?? 1);
-  return second * (mul - 1) * ctx.profile.aggression;
+  const pair = allyMoves(own);
+  if (!pair) return 0;
+  const hitPct = (a: MoveAction): number | null => {
+    const m = ctx.data.moves.get(a.moveId);
+    if (!m || m.category === 'status') return null;
+    const target = a.target && a.target.side === ctx.foe ? a.target : firstFoe(ctx.view, ctx.foe);
+    const foe = target ? fighterAt(ctx.view, target, ctx.beliefs.priors) : null;
+    if (!target || !foe || foe.maxHp <= 0) return null;
+    return (
+      (expectedDamage(
+        ctx.view,
+        { side: ctx.me, slot: a.slot },
+        a.moveId,
+        target,
+        ctx.data,
+        ctx.beliefs.priors,
+      ) *
+        100) /
+      foe.maxHp
+    );
+  };
+  const hits = pair.map(hitPct).filter((h): h is number => h !== null);
+  if (hits.length === 0) return 0;
+  if (isCoopRecipe(ctx, pair[0].moveId, pair[1].moveId))
+    return Math.min(...hits) * (COOP_COMBO_POWER_MUL - 1) * ctx.profile.aggression;
+  const [x, y] = pair;
+  if (hits.length !== 2 || x.target?.side !== ctx.foe || x.target?.slot !== y.target?.slot) return 0;
+  const mul = (e as { fallbackMul?: number }).fallbackMul ?? 1;
+  return Math.min(...hits) * (mul - 1) * ctx.profile.aggression;
 }
 
 /**
@@ -652,6 +692,12 @@ export function callVariants(ctx: Ctx, cmd: TurnCommand): TurnCommand[] {
     if (def?.timing !== 'command' || def.cpCost > ctx.view.own.cp || !def.formats.includes(ctx.view.format))
       continue;
     if (def.effects.some((e) => e.kind === WITHDRAW_KIND)) continue;
+    if (def.effects.some((e) => e.kind === 'coordinate')) {
+      const coop = coopCommand(ctx, cmd, id);
+      if (coop) out.push(coop);
+      else out.push({ ...cmd, call: { callId: id } });
+      continue;
+    }
     if (ownTargets.includes(def.target)) {
       if (acting.length === 0) continue;
       const need = (s: SlotIndex): number => {
