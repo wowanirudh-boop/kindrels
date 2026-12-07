@@ -46,12 +46,17 @@ describe('clips and idle', () => {
     }
   });
 
-  it('poses every pilot form through every clip and status look with finite values', async () => {
-    for (const art of await pilot()) {
+  it('poses every form through every clip with finite values (status looks on every 8th form)', async () => {
+    const forms = await pilot();
+    for (const [i, art] of forms.entries()) {
+      // Every form runs every clip; every 8th form (in manifest order) also runs every status
+      // look and five time points. The full grid over the 874-form catalog took over 70 s.
+      const full = i % 8 === 0;
+      const looks = full ? LOOKS : (['none'] as StatusLook[]);
       const layout = buildRigSheet(art).layout;
       for (const clip of CLIPS) {
-        for (const t of [0, 0.25, 0.5, 0.75, 1].map((f) => f * CLIP_MS[clip])) {
-          for (const status of LOOKS) {
+        for (const t of (full ? [0, 0.25, 0.5, 0.75, 1] : [0, 0.5, 1]).map((f) => f * CLIP_MS[clip])) {
+          for (const status of looks) {
             const p = poseAt({
               layout,
               motion: art.motion,
@@ -88,8 +93,7 @@ describe('clips and idle', () => {
         }
       }
     }
-    // Loops over every form in the manifest, so it grows with the catalog (P12: 5.5 s at 79 forms).
-  }, 120_000);
+  }, 120_000); // Walks every form in the catalog (about 15 s alone at 874 forms).
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

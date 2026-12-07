@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 253,
             moveId: 'bracing-stance',
           },
           {
+            level: 253,
+            moveId: 'second-wind',
+          },
+          {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -191,23 +191,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'whistling-wind',
           'swoop',
           'inner-force',
-          'rime-dart',
           'hold-fast',
+          'undertow',
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'vortex-lance',
           'talon-dive',
+          'deluge-beam',
           'echo-burst',
-          'frost-lance',
-          'steady-breath',
           'guard-breaker',
+          'iron-stance',
           'gale-call',
           'skyfall-strike',
-          'cold-snap',
           'bracing-stance',
-          'crystal-ward',
+          'second-wind',
+          'all-in-rush',
           'jetstream-burst',
           'zenith-plunge',
+          'abyss-geyser',
           'grand-clamour',
           'spirit-cannon',
-          'whiteout',
+          'tidal-mend',
           'titan-press',
-          'second-wind',
         ],
         teachable: [
           'beam',
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -355,11 +355,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -415,15 +415,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 253,
             moveId: 'bracing-stance',
           },
           {
+            level: 253,
+            moveId: 'second-wind',
+          },
+          {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -435,23 +435,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -459,36 +459,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'whistling-wind',
           'swoop',
           'inner-force',
-          'rime-dart',
           'hold-fast',
+          'undertow',
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'vortex-lance',
           'talon-dive',
+          'deluge-beam',
           'echo-burst',
-          'frost-lance',
-          'steady-breath',
           'guard-breaker',
+          'iron-stance',
           'gale-call',
           'skyfall-strike',
-          'cold-snap',
           'bracing-stance',
-          'crystal-ward',
+          'second-wind',
+          'all-in-rush',
           'jetstream-burst',
           'zenith-plunge',
+          'abyss-geyser',
           'grand-clamour',
           'spirit-cannon',
-          'whiteout',
+          'tidal-mend',
           'titan-press',
-          'second-wind',
         ],
         teachable: [
           'beam',
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -609,11 +609,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -629,11 +629,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -645,19 +645,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -669,15 +669,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 253,
             moveId: 'bracing-stance',
           },
           {
+            level: 253,
+            moveId: 'second-wind',
+          },
+          {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -689,23 +689,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -713,36 +713,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'buffeting-wind',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
           'whistling-wind',
           'swoop',
           'inner-force',
-          'rime-dart',
           'hold-fast',
+          'undertow',
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'vortex-lance',
           'talon-dive',
+          'deluge-beam',
           'echo-burst',
-          'frost-lance',
-          'steady-breath',
           'guard-breaker',
+          'iron-stance',
           'gale-call',
           'skyfall-strike',
-          'cold-snap',
           'bracing-stance',
-          'crystal-ward',
+          'second-wind',
+          'all-in-rush',
           'jetstream-burst',
           'zenith-plunge',
+          'abyss-geyser',
           'grand-clamour',
           'spirit-cannon',
-          'whiteout',
+          'tidal-mend',
           'titan-press',
-          'second-wind',
         ],
         teachable: [
           'beam',
@@ -827,7 +827,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -847,31 +847,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
-          },
-          {
-            level: 42,
             moveId: 'hold-fast',
           },
           {
-            level: 50,
-            moveId: 'rain-chant',
+            level: 42,
+            moveId: 'whistling-wind',
           },
           {
-            level: 58,
+            level: 50,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -883,19 +883,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -907,11 +907,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -927,7 +927,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -935,11 +935,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'second-wind',
           },
           {
             level: 460,
@@ -951,35 +951,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'tide-pull',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'undertow',
           'current-ram',
           'inner-force',
-          'rime-dart',
           'hold-fast',
-          'rain-chant',
+          'whistling-wind',
           'breaker-slam',
+          'rain-chant',
+          'gale-slice',
+          'rolling-charge',
           'steady-breath',
-          'rising-knee',
-          'frost-armour',
           'deluge-beam',
           'fin-blade',
+          'vortex-lance',
           'echo-burst',
-          'frost-lance',
-          'crushing-hug',
-          'iron-stance',
+          'guard-breaker',
+          'favouring-wind',
           'tidal-mend',
           'riptide-rush',
-          'cold-snap',
           'bracing-stance',
+          'gale-call',
           'all-in-rush',
           'abyss-geyser',
           'maelstrom-crush',
-          'spirit-cannon',
+          'jetstream-burst',
           'grand-clamour',
-          'whiteout',
-          'crystal-ward',
+          'spirit-cannon',
+          'second-wind',
           'titan-press',
         ],
         teachable: [

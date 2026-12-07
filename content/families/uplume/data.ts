@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -90,11 +90,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'buffeting-wind',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -134,19 +134,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'swarm-signal',
           },
           {
             level: 100,
-            moveId: 'drone-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'vortex-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -154,27 +154,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
+            moveId: 'dark-scheme',
           },
           {
             level: 212,
-            moveId: 'gale-call',
-          },
-          {
-            level: 232,
             moveId: 'locust-storm',
           },
           {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'mandible-nip',
           'stare-down',
+          'spray-shot',
           'buffeting-wind',
-          'frost-nip',
           'chitter',
           'whistling-wind',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'undertow',
           'swarm-darts',
           'gale-slice',
           'steady-breath',
-          'rime-dart',
+          'gloom-pulse',
           'favouring-wind',
-          'rolling-charge',
-          'drone-wave',
-          'vortex-lance',
-          'frost-lance',
-          'husk-breaker',
+          'swarm-signal',
           'echo-burst',
-          'talon-dive',
-          'cold-snap',
-          'gale-call',
+          'drone-wave',
+          'deluge-beam',
+          'husk-breaker',
+          'vortex-lance',
+          'crushing-hug',
+          'dark-scheme',
           'locust-storm',
-          'crystal-ward',
+          'gale-call',
+          'eclipse-rend',
           'thread-trap',
           'grand-clamour',
           'chrysalis-flare',
+          'abyss-geyser',
           'jetstream-burst',
-          'spirit-cannon',
           'hive-onslaught',
-          'whiteout',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [

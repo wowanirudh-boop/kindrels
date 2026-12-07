@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'swarm-darts',
+            moveId: 'chitter',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 77,
             moveId: 'swarm-signal',
           },
           {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'husk-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'burnish',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'pebble-shot',
           'silk-snare',
-          'swarm-darts',
-          'quick-step',
           'chitter',
-          'clod-hurl',
+          'quick-step',
           'leaf-dart',
+          'gear-grind',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
-          'furrow-charge',
           'swarm-signal',
-          'rising-knee',
-          'husk-breaker',
-          'canopy-beam',
+          'boulder-roll',
+          'sap-sip',
           'crushing-hug',
+          'canopy-beam',
+          'crag-crash',
           'drone-wave',
-          'timber-fall',
-          'iron-stance',
+          'husk-breaker',
+          'plate-up',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'mountain-breaker',
+          'monolith-drop',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
+          'anvil-drop',
           'chrysalis-flare',
-          'tectonic-crush',
           'ironbark-ram',
           'bracing-stance',
           'forest-fury',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -343,7 +343,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'swarm-darts',
+            moveId: 'chitter',
           },
           {
             level: 23,
@@ -351,15 +351,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -371,19 +371,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 77,
             moveId: 'swarm-signal',
           },
           {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'sap-sip',
           },
           {
             level: 100,
-            moveId: 'husk-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -399,11 +399,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
@@ -456,36 +456,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'burnish',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'pebble-shot',
           'silk-snare',
-          'swarm-darts',
-          'quick-step',
           'chitter',
-          'clod-hurl',
+          'quick-step',
           'leaf-dart',
+          'gear-grind',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
-          'furrow-charge',
           'swarm-signal',
-          'rising-knee',
-          'husk-breaker',
-          'canopy-beam',
+          'boulder-roll',
+          'sap-sip',
           'crushing-hug',
+          'canopy-beam',
+          'crag-crash',
           'drone-wave',
-          'timber-fall',
-          'iron-stance',
+          'husk-breaker',
+          'plate-up',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'mountain-breaker',
+          'monolith-drop',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
+          'anvil-drop',
           'chrysalis-flare',
-          'tectonic-crush',
           'ironbark-ram',
           'bracing-stance',
           'forest-fury',

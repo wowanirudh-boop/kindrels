@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'dust-spiral',
           },
           {
             level: 50,
@@ -122,15 +122,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'buffeting-wind',
           'mud-fling',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'breeze-cut',
           'clod-hurl',
-          'hold-fast',
-          'dust-spiral',
-          'cheap-shot',
+          'quick-step',
           'sweep-kick',
+          'current-ram',
+          'dust-spiral',
           'iron-stance',
-          'rolling-charge',
-          'gloom-pulse',
+          'steady-breath',
           'furrow-charge',
+          'breaker-slam',
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
           'fault-line',
-          'frost-lance',
+          'deluge-beam',
           'guard-breaker',
-          'frost-armour',
+          'favouring-wind',
           'jagged-ground',
           'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'gale-call',
           'tremor-stomp',
           'grand-clamour',
           'tectonic-crush',
-          'core-eruption',
-          'glacier-drop',
+          'abyss-geyser',
+          'vanguard-smash',
           'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'core-eruption',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'terrain'],
         evolutions: [],

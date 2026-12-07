@@ -317,8 +317,8 @@ function frill(x: number, y: number, R0: number, R1: number, n: number) {
   return out;
 }
 
-const ruckbloom = form({
-  id: 'ruckbloom',
+const ruckpetal = form({
+  id: 'ruckpetal',
   family,
   plan: 'theropod',
   cls: 'm',
@@ -414,5 +414,5 @@ const ruckbloom = form({
 
 export default {
   provenance: provenance('content/families/ruckspur/brief.ts', 'P12', 1),
-  arts: [ruckspur, ruckblaze, ruckbloom],
+  arts: [ruckspur, ruckblaze, ruckpetal],
 } satisfies FormArtModule;

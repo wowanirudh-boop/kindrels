@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'rheokit',
       root: 'rheokit',
-      forms: ['rheokit', 'rheodrake', 'rheostorm', 'rheoblaze'],
+      forms: ['rheokit', 'rheowyrm', 'rheostorm', 'rheoblaze'],
       homeRegion: 'sky-shelf',
       branching: true,
     },
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -191,65 +191,65 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'cataclysm-breath',
+          },
+          {
             level: 460,
-            moveId: 'tempest-arc',
+            moveId: 'kiln-crash',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'kindle',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'clod-hurl',
+          'current-ram',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'furrow-charge',
+          'breaker-slam',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'mountain-breaker',
+          'riptide-rush',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'cataclysm-breath',
-          'tectonic-crush',
+          'abyss-geyser',
           'tyrant-crush',
           'bracing-stance',
-          'tempest-arc',
+          'cataclysm-breath',
+          'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
-            to: 'rheodrake',
+            to: 'rheowyrm',
             ep: 100,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'rheodrake',
+        id: 'rheowyrm',
         index: 607,
         familyId: 'rheokit',
         stage: 2,
         final: false,
-        name: 'Rheodrake',
+        name: 'Rheowyrm',
         types: ['electric', 'dragon'],
         base: {
           hp: 55,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'cataclysm-breath',
+          },
+          {
             level: 460,
-            moveId: 'tempest-arc',
+            moveId: 'kiln-crash',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'kindle',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'clod-hurl',
+          'current-ram',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'furrow-charge',
+          'breaker-slam',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'mountain-breaker',
+          'riptide-rush',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'cataclysm-breath',
-          'tectonic-crush',
+          'abyss-geyser',
           'tyrant-crush',
           'bracing-stance',
-          'tempest-arc',
+          'cataclysm-breath',
+          'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -587,7 +587,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -607,7 +607,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -623,7 +623,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -667,60 +667,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
             moveId: 'tyrant-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'cataclysm-breath',
+          },
+          {
             level: 460,
-            moveId: 'tempest-arc',
+            moveId: 'kiln-crash',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'kindle',
           'static-nip',
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'clod-hurl',
+          'current-ram',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'furrow-charge',
+          'breaker-slam',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'bedrock-pulse',
+          'deluge-beam',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'mountain-breaker',
+          'riptide-rush',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'cataclysm-breath',
-          'tectonic-crush',
+          'abyss-geyser',
           'tyrant-crush',
           'bracing-stance',
-          'tempest-arc',
+          'cataclysm-breath',
+          'kiln-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [],
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'scale-swipe',
           },
           {
             level: 1,
@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'elder-gaze',
           },
           {
             level: 13,
@@ -810,7 +810,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'jolt-dash',
           },
           {
             level: 35,
@@ -818,7 +818,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'scaleflare',
           },
           {
             level: 50,
@@ -834,7 +834,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'coil-lash',
           },
           {
             level: 88,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'ancestral-blast',
           },
           {
             level: 142,
@@ -858,31 +858,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'storm-call',
           },
           {
             level: 193,
-            moveId: 'sun-call',
-          },
-          {
-            level: 212,
             moveId: 'magma-surge',
           },
           {
+            level: 212,
+            moveId: 'sun-call',
+          },
+          {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'skyrend-dive',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -894,7 +894,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'overload-crash',
           },
           {
             level: 373,
@@ -902,11 +902,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'second-wind',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tyrant-crush',
           },
           {
             level: 460,
@@ -915,38 +915,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'frost-nip',
+          'scale-swipe',
           'cinder-flick',
           'shoulder-bump',
-          'battle-cry',
+          'elder-gaze',
           'stare-down',
           'hot-paw',
           'ash-cloud',
-          'glacier-glide',
+          'jolt-dash',
           'quick-step',
-          'inner-force',
+          'scaleflare',
           'flare-lash',
           'searing-brand',
           'rolling-charge',
-          'rising-knee',
+          'coil-lash',
           'steady-breath',
           'furnace-breath',
           'blaze-rush',
-          'frost-lance',
+          'ancestral-blast',
           'crushing-hug',
-          'guard-breaker',
-          'echo-burst',
-          'sun-call',
+          'horncrest-charge',
+          'storm-call',
           'magma-surge',
-          'mountain-breaker',
-          'crystal-ward',
+          'sun-call',
           'all-in-rush',
+          'skyrend-dive',
+          'bracing-stance',
           'kiln-crash',
           'pyre-burst',
-          'glacier-drop',
+          'overload-crash',
           'titan-press',
-          'second-wind',
-          'vanguard-smash',
+          'cataclysm-breath',
+          'tyrant-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
@@ -966,7 +966,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'rheodrake',
+        formId: 'rheowyrm',
         habitats: [
           'storm ledges above the gondola masts',
           'thundercloud islands',
@@ -1003,7 +1003,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rheokit:
     'A storm drake that grows copper lightning-rod horns and a tail ringed like a stack of capacitors; it calls lightning down onto the gondola masts and stores it in its tail. A forge-hearted branch keeps the heat instead of the charge.',
-  rheodrake: 'Stands on all fours with the neck reaching forward and the wings half raised.',
+  rheowyrm: 'Stands on all fours with the neck reaching forward and the wings half raised.',
   rheostorm:
     'Rears up on its hind legs with wings spread high. Gondola masts on the stormy side of Sky Shelf are capped with copper balls, so that the Rheostorms perch there instead of on the cabins.',
   rheoblaze:

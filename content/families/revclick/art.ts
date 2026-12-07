@@ -260,8 +260,8 @@ function coil(a: XY, b: XY, n: number, r: number) {
   return out;
 }
 
-const revcoil = form({
-  id: 'revcoil',
+const revspool = form({
+  id: 'revspool',
   family,
   plan: 'insect',
   surface: 'chitin',
@@ -384,5 +384,5 @@ const revcoil = form({
 
 export default {
   provenance: provenance('content/families/revclick/brief.ts', 'P12', 1),
-  arts: [revclick, revcoil],
+  arts: [revclick, revspool],
 } satisfies FormArtModule;

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'revclick',
       root: 'revclick',
-      forms: ['revclick', 'revcoil'],
+      forms: ['revclick', 'revspool'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
@@ -260,7 +260,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'revcoil',
+            to: 'revspool',
             ep: 160,
             conditions: [],
           },
@@ -268,12 +268,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'revcoil',
+        id: 'revspool',
         index: 758,
         familyId: 'revclick',
         stage: 2,
         final: true,
-        name: 'Revcoil',
+        name: 'Revspool',
         types: ['electric', 'bug'],
         base: {
           hp: 73,
@@ -514,7 +514,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'revcoil',
+        formId: 'revspool',
         habitats: ['sunlit gondola masts', 'dune grass', 'driftwood on storm beaches'],
         climates: ['arid', 'coast'],
         underground: false,
@@ -527,6 +527,6 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   revclick:
     'A click beetle that flips itself into the air by snapping the hinge behind its head; every snap throws a spark. It grows a coiled-spring hinge and long arcing antennae.',
-  revcoil:
-    'Rears up on its hind legs. On the gondola masts, a sudden rain of clicks and sparks means a flock of Revclicks has woken.',
+  revspool:
+    'Rears up on its hind legs; the hinge shows a coiled spring, and long arcing antennae carry a spark between their tips. On the gondola masts, a sudden rain of clicks and sparks means a flock of Revclicks has woken.',
 };

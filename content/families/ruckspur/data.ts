@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'ruckspur',
       root: 'ruckspur',
-      forms: ['ruckspur', 'ruckblaze', 'ruckbloom'],
+      forms: ['ruckspur', 'ruckblaze', 'ruckpetal'],
       homeRegion: 'sky-shelf',
       branching: true,
     },
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -103,11 +103,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 460,
@@ -212,14 +212,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'glimmer',
           'hot-paw',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
+          'ash-cloud',
           'clod-hurl',
           'sweep-kick',
           'iron-stance',
@@ -229,21 +229,21 @@ export const FAMILY = defineFamily(
           'flare-lash',
           'echo-burst',
           'furnace-breath',
-          'fault-line',
+          'silver-mist',
           'blaze-rush',
-          'bedrock-pulse',
           'guard-breaker',
+          'bedrock-pulse',
           'second-wind',
-          'bracing-stance',
+          'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'jagged-ground',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'core-eruption',
           'vanguard-smash',
           'sun-call',
-          'glacier-drop',
+          'daystar-smite',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
@@ -254,7 +254,7 @@ export const FAMILY = defineFamily(
             conditions: [],
           },
           {
-            to: 'ruckbloom',
+            to: 'ruckpetal',
             ep: 160,
             conditions: [
               {
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 18,
@@ -346,11 +346,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -398,11 +398,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -410,7 +410,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 460,
@@ -455,14 +455,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
-          'frost-nip',
+          'glimmer',
           'hot-paw',
-          'hold-fast',
-          'inner-force',
+          'quick-step',
+          'ash-cloud',
           'clod-hurl',
           'sweep-kick',
           'iron-stance',
@@ -472,21 +472,21 @@ export const FAMILY = defineFamily(
           'flare-lash',
           'echo-burst',
           'furnace-breath',
-          'fault-line',
+          'silver-mist',
           'blaze-rush',
-          'bedrock-pulse',
           'guard-breaker',
+          'bedrock-pulse',
           'second-wind',
-          'bracing-stance',
+          'all-in-rush',
           'mountain-breaker',
-          'crystal-ward',
+          'jagged-ground',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'core-eruption',
           'vanguard-smash',
           'sun-call',
-          'glacier-drop',
+          'daystar-smite',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
@@ -494,12 +494,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'ruckbloom',
+        id: 'ruckpetal',
         index: 706,
         familyId: 'ruckspur',
         stage: 2,
         final: true,
-        name: 'Ruckbloom',
+        name: 'Ruckpetal',
         types: ['light', 'grass'],
         base: {
           hp: 61,
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -617,7 +617,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ambush-maul',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -673,7 +673,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -682,15 +682,15 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'kindle',
+          'battle-cry',
           'glimmer',
           'shoulder-bump',
           'gentle-glow',
-          'sly-nip',
+          'snap-jab',
           'halo-strike',
           'hold-fast',
           'leaf-dart',
-          'cheap-shot',
+          'hot-paw',
           'prism-dart',
           'bramble-swipe',
           'steady-breath',
@@ -699,21 +699,21 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'canopy-beam',
-          'ambush-maul',
+          'blaze-rush',
           'silver-mist',
           'timber-fall',
           'furnace-breath',
           'lumen-ward',
           'all-in-rush',
           'radiant-rush',
-          'dark-scheme',
+          'second-wind',
           'verdant-siphon',
           'titan-press',
           'daystar-smite',
           'forest-fury',
-          'grim-reckoning',
-          'wildwood-rite',
           'kiln-crash',
+          'wildwood-rite',
+          'vanguard-smash',
           'ironbark-ram',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -735,7 +735,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'ruckbloom',
+        formId: 'ruckpetal',
         habitats: ['sun-baked island tops', 'warm rock shelves by the hot springs'],
         climates: ['hot'],
         underground: false,
@@ -749,7 +749,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   ruckspur:
     'A small scaled dinosaur that fights with its feet: kiln-hot spurs on its shins and a fast, high kick. One line hardens its shins into ember plates; the other grows a sunflower frill and turns to the sun.',
   ruckblaze:
-    'Grows lean and long-tailed. A Ruckspur scratches a ring in the sun-baked earth before every fight, and never kicks outside it.',
-  ruckbloom:
-    'Stands tall and calm. A Ruckspur scratches a ring in the sun-baked earth before every fight, and never kicks outside it.',
+    'Grows lean and long-tailed; ember plates cover its shins and the tail ends in flame-tip scales; drawn mid-kick with the near knee high. A Ruckspur scratches a ring in the sun-baked earth before every fight, and never kicks outside it.',
+  ruckpetal:
+    'Stands tall and calm; a sunflower frill of petals opens around its neck, and the spurs become leaf blades. A Ruckspur scratches a ring in the sun-baked earth before every fight, and never kicks outside it.',
 };
