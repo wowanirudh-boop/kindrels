@@ -12,7 +12,7 @@ import type Phaser from 'phaser';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
+import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
 import type { AreaId, ItemId } from '../../contracts/ids';
