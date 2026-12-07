@@ -35,7 +35,7 @@ export const AREA = defineArea({
     '#................_.......T.........#',
     '#....T..........._.............T...#',
     '#................_.................#',
-    '####################################',
+    '################AgA#################',
   ],
   overhead: [
     '                                    ',
@@ -63,8 +63,17 @@ export const AREA = defineArea({
   ],
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
+    { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'rootfall', warpId: 'hub-gate' }, exit: 'up' },
   ],
   gates: [
+    {
+      id: 'canopy-gate',
+      x: 17,
+      y: 21,
+      to: { areaId: 'rootfall', warpId: 'hub-gate' },
+      leadsTo: 'canopy',
+      closedText: 'The south gate opens once the travel desk has booked a journey to the Canopy Ruins.',
+    },
     {
       id: 'tidewater-gate',
       x: 35,
@@ -78,6 +87,7 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: the Tidewater Delta.' },
+    { kind: 'sign', id: 'canopy-gate-sign', x: 15, y: 20, text: 'South gate: the Canopy Ruins.' },
   ],
   spawn: { x: 17, y: 16, facing: 'up' },
 });
