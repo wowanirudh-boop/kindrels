@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  glowRim,
   jointLeg,
   lf,
   lw,
@@ -14,6 +15,7 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -66,6 +68,14 @@ function lantern(x: number, y: number, rx: number, ry: number, ang: number, segs
   }
   return out;
 }
+
+/**
+ * Light: a lemon ray frill of skin fanned behind the head (centre `c`, head radius `r`), larger
+ * each stage, and a lit crown rim on the head.
+ */
+const frill = (c: XY, r: number, len: number, a0 = 110, a1 = 265, n = 5) =>
+  px('frill', 'head', 5, { surface: 'gel' }, rayFrill('accent', [c[0] - r * 0.15, c[1]], r * 0.85, r + len, a0, a1, n));
+const rim = (c: XY, r: number) => glowRim('accent', c[0], c[1], r, r, Math.max(8, r * 0.28), 200, 320);
 
 /** A row of insect legs: hip, knee and foot for each, with tarsal hooks on the near side. */
 const legs = (fill: 'second', rows: XY[][], r: number, hook: boolean) =>
@@ -176,6 +186,7 @@ const lampip = form({
         true,
       ),
     ),
+    frill([80, -126], 32, 30),
     pc(
       'head',
       'head',
@@ -183,6 +194,7 @@ const lampip = form({
       ...antenna([86, -150], [104, -184], 7, 2),
       ...antenna([70, -154], [70, -190], 7, 2),
       ci('base', 80, -126, 32),
+      rim([80, -126], 32),
       ...claws(
         'second',
         [
@@ -274,6 +286,7 @@ const lampbeam = form({
         true,
       ),
     ),
+    frill([82, -100], 30, 40, 100, 200, 5),
     pc(
       'head',
       'head',
@@ -281,6 +294,7 @@ const lampbeam = form({
       ...antenna([90, -120], [112, -186], 7, 4),
       ...antenna([76, -126], [80, -192], 7, 4),
       ci('base', 82, -100, 30),
+      rim([82, -100], 30),
       ...claws('second', P(106, -84, 100, -76), 13, 40, 0.5),
     ),
     px(
@@ -367,12 +381,14 @@ const lampcrown = form({
       star('accent', 40, -196, 58, 5, 0.45, -90),
       sub(star('base', 40, -196, 36, 5, 0.5, -90), 0.45),
     ),
+    frill([86, -156], 32, 46, 95, 200, 5),
     pc(
       'head',
       'head',
       8,
       ...antenna([96, -182], [124, -226], 7.5, 3),
       ci('base', 86, -156, 32),
+      rim([86, -156], 32),
       ...claws('second', P(112, -138, 106, -130), 14, 40, 0.5),
     ),
     px(

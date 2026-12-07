@@ -7,7 +7,6 @@ import {
   jointLeg,
   lf,
   lw,
-  mk,
   motion,
   pa,
   po,
@@ -46,10 +45,6 @@ const path = (f: (x: number, y: number) => XY, d: string) => {
 
 /** A thick claw arm: a merus and a carpus, bound in boxer's wraps. */
 function arm(sh: XY, el1: XY, wr: XY, r: number, merus = true): Prim[] {
-  const m: XY = [r1((sh[0] + el1[0]) / 2), r1((sh[1] + el1[1]) / 2)];
-  const a = Math.atan2(el1[1] - sh[1], el1[0] - sh[0]);
-  const nx = -Math.sin(a) * r;
-  const ny = Math.cos(a) * r;
   return [
     ca('base', ...sh, ...el1, r, r * 0.95),
     sub(ca('base', ...el1, ...wr, r * 0.95, r * 0.85), 0.5),
@@ -100,7 +95,7 @@ function body(w: number, h: number, spikes: boolean): Prim[] {
   const top = -78 - h;
   for (const d of [-1, 1]) {
     // Margin teeth from the eye notch down the front-side rim.
-    const n = 3;
+    const n = spikes ? 2 : 3;
     for (let i = 0; i < n; i++) {
       const t = (i + 0.6) / (n + 0.4);
       const x = d * w * (0.42 + 0.58 * t);
@@ -131,9 +126,6 @@ function body(w: number, h: number, spikes: boolean): Prim[] {
     lw(`M-16 ${top + h * 0.5}Q0 ${top + h * 0.56} 16 ${top + h * 0.5}`, 0.6),
     lw(`M${-w * 0.86} -70Q0 -58 ${w * 0.86} -70`, 0.7),
     sub(el('second', 0, -62, 15, 10), 0.45),
-    // Fighting cue: an old battle scar slashed across the shell, with a stitch nick.
-    lw(`M${r1(-w * 0.56)} ${r1(top + h * 0.24)}L${r1(-w * 0.14)} ${r1(top + h * 0.92)}`, 1.4),
-    lw(`M${r1(-w * 0.42)} ${r1(top + h * 0.38)}l-12 8`, 1.2),
   );
   return out;
 }
