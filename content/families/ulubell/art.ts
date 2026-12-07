@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, strata, sub, tube } from '../../art/plans/kit';
+import {
+  ci,
+  el,
+  form,
+  hemBand,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'ulubell';
 /** Lavender bell, frost-white rim and oral arms, rose psychic rings, deep violet inner seams. */
@@ -36,6 +51,7 @@ function bell(
   depth: number,
   frost: 'second' | 'extra' | null = 'second',
   flare = false,
+  inner: 'extra' | null = 'extra',
 ): Prim[] {
   // A dome, or (flare) a true bell: a narrow round crown over sides that flare out to the rim.
   let d = flare
@@ -75,9 +91,14 @@ function bell(
     // The flared bell shows a frost-white crown and, through the open rim, its deep violet
     // inner bell: a dark band just above the lobes, so the bell reads by value at 48 px.
     out.push(
-      mk(pa(frost, `M${P(t, -w * 0.62, -h * 0.6)}C${P(t, -w * 0.6, -h * 1.02)} ${P(t, w * 0.6, -h * 1.02)} ${P(t, w * 0.62, -h * 0.6)}Q${P(t, 0, -h * 0.72)} ${P(t, -w * 0.62, -h * 0.6)}Z`)),
-      mk(el('extra', ...t(0, -h * 0.05), R(w * 0.86), R(h * 0.15))),
+      mk(
+        pa(
+          frost,
+          `M${P(t, -w * 0.62, -h * 0.6)}C${P(t, -w * 0.6, -h * 1.02)} ${P(t, w * 0.6, -h * 1.02)} ${P(t, w * 0.62, -h * 0.6)}Q${P(t, 0, -h * 0.72)} ${P(t, -w * 0.62, -h * 0.6)}Z`,
+        ),
+      ),
     );
+  if (frost && flare && inner) out.push(mk(el(inner, ...t(0, -h * 0.04), R(w * 0.84), R(h * 0.11))));
   else if (frost)
     out.push(
       mk(
@@ -244,6 +265,8 @@ const ulubell = form({
   mouth: tB(0, 20),
   center: tB(0, -50),
   k: 0.96,
+  dx: 12,
+  dy: -3,
   motion: motion('hover', 'strike', 0.35, 0.05),
   anatomy: ['tentacles', 'noLegs', 'floating'],
   hook: 'a frosted bell with rose eye-rings, trailing tentacles that curl into wisps',
@@ -358,7 +381,7 @@ const ulucairn = form({
       'tail1',
       0,
       stone,
-      pa('extra', 'M-126 0C-112 -14 -66 -20 0 -20C66 -20 112 -14 126 0Z'),
+      pa('extra', 'M-122 0C-108 -10 -66 -13 0 -13C66 -13 108 -10 122 0Z'),
       sub(el('extra', -100, -10, 13, 8, -10), 0.5),
       sub(el('extra', 104, -10, 12, 8, 12), 0.5),
     ),
@@ -387,11 +410,11 @@ const ulucairn = form({
       'body',
       3,
       gel,
-      ...bell(tC, 92, 128, 8, 10, 'second', true),
-      // Terra: soil strata crusted round the flared skirt of the bell, and set stones in the crown.
-      ...strata('extra', -96, 96, [-78, -104], 11, 4),
-      sub(el('extra', -24, -156, 15, 10, -16), 0.45),
-      sub(el('extra', 18, -162, 13, 9, 12), 0.45),
+      ...bell(tC, 92, 128, 8, 10, null, true, null),
+      // Terra: a crust of soil caked round the flared skirt of the bell, with set stones in it.
+      hemBand('extra', -96, 96, -70, 30, { n: 6, h: 9, jag: true }),
+      sub(el('extra', -40, -66, 14, 10, -14), 0.45),
+      sub(el('extra', 30, -68, 12, 9, 10), 0.45),
       ...eyeRings(cairnEyes, 13),
     ),
     px(
@@ -446,7 +469,7 @@ const ulucairn = form({
   center: tC(0, -60),
   motion: motion('sway', 'slam', 0.3, 0.02),
   anatomy: ['tentacles', 'noLegs', 'roots'],
-  k: 0.92,
+  k: 0.9,
   hook: 'a stone-crusted jelly bell standing on the soil, its tentacles spread over the ground like roots that curl into wisps',
 });
 

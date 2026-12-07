@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, lf, lw, mk, motion, type PieceOpts, pa, po, provenance, px, scarBrow, sub } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  type PieceOpts,
+  pa,
+  po,
+  provenance,
+  px,
+  scarBrow,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'shockbarb';
 /** Deep cobalt scales, iridescent violet fins, electric cyan-white zigzag rims, an inky navy gill beard. */

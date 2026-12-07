@@ -72,12 +72,12 @@ function jagged(c: XY, rx: number, ry: number, n: number, rot: number, dip = 0.7
 function sLeg(pts: XY[], r: number, near: boolean): Prim[] {
   const f = near ? 'base' : 'extra';
   const [h, k, a, t] = pts as [XY, XY, XY, XY];
-  const R = (v: number) => rd(Math.max(5.2, v));
+  const R = (v: number) => rd(Math.max(5.6, v));
   const bend = t[0] >= a[0] ? -0.18 : 0.18;
   const out: Prim[] = [
     ca(f, h[0], h[1], k[0], k[1], R(r * 1.05), R(r * 0.9)),
     sub(ca(f, k[0], k[1], a[0], a[1], R(r * 0.86), R(r * 0.7)), 0.45),
-    sub(lf(f, a[0], a[1], t[0], t[1], R(Math.max(11, r * 1.6)), bend), 0.45),
+    sub(lf(f, a[0], a[1], t[0], t[1], R(Math.max(12, r * 1.6)), bend), 0.45),
   ];
   if (near) {
     const p = (u: number): XY => [rd(k[0] + (a[0] - k[0]) * u), rd(k[1] + (a[1] - k[1]) * u)];
@@ -91,7 +91,7 @@ const legs = (set: XY[][], r: number, near: boolean): Prim[] => set.flatMap((p) 
 
 /** A short pedipalp in front of the fangs. */
 const palps = (x: number, y: number, s: number): Prim[] => [
-  sub(ca('base', x, y, rd(x + 12 * s), rd(y + 18 * s), rd(6.5 * s), 5.2), 0.5),
+  sub(ca('base', x, y, rd(x + 12 * s), rd(y + 18 * s), rd(6.5 * s), 5.6), 0.5),
 ];
 
 /* Riftspin: a spiderling hunched low, a big head-thorax and three small quartz points on a round abdomen. */
@@ -221,7 +221,7 @@ const riftspin = form({
   hook: 'a hunched slate spiderling with three pale quartz points on its round abdomen',
 });
 
-/* Riftweave: high on long arched legs, a bigger quartz crown on its abdomen and a cyan seam of charge. */
+/* Riftweave: stalks with its abdomen tipped up under a bigger crown, the front legs reaching out ahead. */
 const riftweave = form({
   id: 'riftweave',
   family,
@@ -230,7 +230,8 @@ const riftweave = form({
   surface: 'chitin',
   palette,
   batch,
-  dx: -8,
+  k: 0.94,
+  dx: -2,
   pieces: [
     pc(
       'legsF',
@@ -239,28 +240,28 @@ const riftweave = form({
       ...legs(
         [
           [
-            [50, -100],
-            [80, -166],
-            [96, -112],
-            [112, -8],
+            [48, -90],
+            [76, -140],
+            [102, -136],
+            [116, -114],
           ],
           [
-            [38, -98],
-            [50, -174],
-            [62, -104],
-            [76, -8],
+            [38, -86],
+            [54, -158],
+            [76, -92],
+            [84, -6],
           ],
           [
-            [16, -96],
-            [-22, -170],
-            [-44, -104],
-            [-62, -8],
+            [16, -84],
+            [-14, -156],
+            [-38, -90],
+            [-54, -6],
           ],
           [
-            [8, -98],
-            [-30, -176],
-            [-66, -126],
-            [-88, -12],
+            [8, -88],
+            [-30, -160],
+            [-66, -104],
+            [-80, -8],
           ],
         ],
         6,
@@ -272,19 +273,19 @@ const riftweave = form({
       'tail1',
       2,
       { role: 'hook', surface: 'stone' },
-      ...crystal(-20, -136, 42, 20, -54),
-      ...crystal(-38, -146, 58, 22, -80),
-      ...crystal(-60, -148, 66, 24, -104),
-      ...crystal(-82, -136, 50, 20, -130),
-      el('base', -48, -108, 54, 44, -18),
+      ...crystal(-36, -150, 44, 20, -62),
+      ...crystal(-54, -160, 60, 22, -90),
+      ...crystal(-76, -158, 64, 24, -116),
+      ...crystal(-90, -138, 38, 18, -146),
+      el('base', -48, -118, 50, 42, -34),
       crackle(
         [
-          [-94, -90],
-          [-78, -106],
-          [-62, -90],
-          [-42, -108],
-          [-24, -94],
-          [-6, -112],
+          [-92, -110],
+          [-76, -122],
+          [-64, -104],
+          [-44, -120],
+          [-28, -102],
+          [-10, -112],
         ],
         6,
       ),
@@ -293,9 +294,9 @@ const riftweave = form({
       'body',
       'body',
       3,
-      ...carapace('base', 30, -100, 32, 23, -10),
-      ...palps(54, -92, 0.95),
-      ...fangs('base', 'accent', 60, -84, 0.9, 20),
+      ...carapace('base', 30, -84, 32, 23, 4),
+      ...palps(54, -76, 0.95),
+      ...fangs('base', 'accent', 60, -68, 0.9, 20),
     ),
     pc(
       'legsN',
@@ -304,28 +305,39 @@ const riftweave = form({
       ...legs(
         [
           [
-            [54, -94],
-            [86, -158],
-            [106, -100],
-            [122, 0],
+            [44, -78],
+            [64, -150],
+            [88, -80],
+            [98, 0],
           ],
           [
-            [44, -90],
-            [60, -166],
-            [76, -90],
-            [92, 0],
+            [20, -76],
+            [-8, -150],
+            [-32, -78],
+            [-48, 0],
           ],
           [
-            [20, -88],
-            [-10, -166],
-            [-30, -92],
-            [-50, 0],
+            [10, -80],
+            [-34, -152],
+            [-74, -90],
+            [-90, 0],
           ],
+        ],
+        7.6,
+        true,
+      ),
+    ),
+    pc(
+      'legsR',
+      'legFN',
+      5,
+      ...legs(
+        [
           [
-            [10, -92],
-            [-36, -170],
-            [-70, -100],
-            [-96, 0],
+            [54, -82],
+            [84, -126],
+            [112, -118],
+            [126, -94],
           ],
         ],
         7.6,
@@ -336,18 +348,18 @@ const riftweave = form({
   eyes: {
     style: 'round',
     at: [
-      [44, -112],
-      [58, -108],
+      [44, -96],
+      [58, -92],
     ],
     size: 20,
     iris: 'accent',
   },
-  head: [50, -106],
-  mouth: [62, -64],
-  center: [-14, -104],
+  head: [50, -90],
+  mouth: [62, -48],
+  center: [-14, -96],
   motion: motion('breathe', 'pounce', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'stands high on long arched legs, a four-point quartz crown on its abdomen and a cyan seam of charge',
+  hook: 'stalks with its abdomen tipped up under a four-point quartz crown, a cyan seam of charge across it',
 });
 
 /* Riftloom: rears with its front legs raised; the abdomen is a split geode with a glowing cyan core. */
@@ -397,12 +409,12 @@ const riftloom = form({
         false,
       ),
     ),
+    pc('abdomen', 'tail1', 2, el('base', -48, -96, 60, 54, -8)),
     px(
-      'abdomen',
+      'geode',
       'tail1',
-      2,
+      2.5,
       { role: 'hook', surface: 'stone' },
-      el('base', -48, -96, 60, 54, -8),
       // The split: the abdomen cracked open along the top, a dark broken rim round a glowing
       // cyan core, and the quartz crown bursting out of it.
       sub(po('extra', ...jagged(G, 50, 30, 9, -14, 0.8)), 0.5),
@@ -445,18 +457,6 @@ const riftloom = form({
       ...legs(
         [
           [
-            [42, -140],
-            [62, -204],
-            [100, -226],
-            [116, -200],
-          ],
-          [
-            [52, -110],
-            [90, -150],
-            [116, -138],
-            [124, -108],
-          ],
-          [
             [22, -98],
             [10, -156],
             [-4, -86],
@@ -467,6 +467,29 @@ const riftloom = form({
             [-12, -138],
             [-36, -66],
             [-60, 0],
+          ],
+        ],
+        8,
+        true,
+      ),
+    ),
+    pc(
+      'legsR',
+      'legFN',
+      5,
+      ...legs(
+        [
+          [
+            [42, -140],
+            [62, -204],
+            [100, -226],
+            [116, -200],
+          ],
+          [
+            [52, -110],
+            [90, -150],
+            [116, -138],
+            [124, -108],
           ],
         ],
         8,

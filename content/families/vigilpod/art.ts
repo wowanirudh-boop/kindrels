@@ -55,9 +55,18 @@ const crown = ({ c, w, h }: Shell): Prim =>
 
 /** Ridges on the crown: the median ridge and the two lateral ridges that carry the eyes. */
 const ridges = ({ c, w, h }: Shell): Prim[] => [
-  lw(`M${r(c[0] - w * 0.8)} ${r(c[1] - h * 0.08)}Q${r(c[0] - w * 0.3)} ${r(c[1] - h * 0.16)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.2)}`, 1),
-  lw(`M${r(c[0] - w * 0.6)} ${r(c[1] - h * 0.62)}Q${r(c[0] - w * 0.1)} ${r(c[1] - h * 0.74)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.66)}`, 0.7),
-  lw(`M${r(c[0] - w * 0.6)} ${r(c[1] + h * 0.44)}Q${r(c[0] - w * 0.1)} ${r(c[1] + h * 0.56)} ${r(c[0] + w * 0.2)} ${r(c[1] + h * 0.5)}`, 0.7),
+  lw(
+    `M${r(c[0] - w * 0.8)} ${r(c[1] - h * 0.08)}Q${r(c[0] - w * 0.3)} ${r(c[1] - h * 0.16)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.2)}`,
+    1,
+  ),
+  lw(
+    `M${r(c[0] - w * 0.6)} ${r(c[1] - h * 0.62)}Q${r(c[0] - w * 0.1)} ${r(c[1] - h * 0.74)} ${r(c[0] + w * 0.2)} ${r(c[1] - h * 0.66)}`,
+    0.7,
+  ),
+  lw(
+    `M${r(c[0] - w * 0.6)} ${r(c[1] + h * 0.44)}Q${r(c[0] - w * 0.1)} ${r(c[1] + h * 0.56)} ${r(c[0] + w * 0.2)} ${r(c[1] + h * 0.5)}`,
+    0.7,
+  ),
 ];
 
 /** The hinged tail plate: a tapering hexagon behind the shell, with a few broad edge spines. */
@@ -92,7 +101,18 @@ const plate = (a: XY, len: number, wd: number, spine: number): Prim[] => {
 /** A walking leg peeking from under the brim: hip, a raised knee and a foot with a small pincer. */
 const leg = (hip: XY, knee: XY, foot: XY, rad: number, pincer: boolean): Prim[] => [
   ...jointLeg('base', [hip, knee, foot], rad),
-  ...(pincer ? claws('second', [[foot[0] + 2, foot[1] - 6], [foot[0] + 8, foot[1] - 4]], 11, 20, 0.4) : []),
+  ...(pincer
+    ? claws(
+        'second',
+        [
+          [foot[0] + 2, foot[1] - 6],
+          [foot[0] + 8, foot[1] - 4],
+        ],
+        11,
+        20,
+        0.4,
+      )
+    : []),
 ];
 
 /**
@@ -178,7 +198,25 @@ const vigilpod = form({
 /** A four-pointed star marking of radius `R` (pinched, so it never reads as an eye). */
 const star = (f: 'extra' | 'second', [x, y]: XY, R: number): Prim => {
   const q = R * 0.34;
-  return po(f, x, y - R, x + q, y - q, x + R, y, x + q, y + q, x, y + R, x - q, y + q, x - R, y, x - q, y - q);
+  return po(
+    f,
+    x,
+    y - R,
+    x + q,
+    y - q,
+    x + R,
+    y,
+    x + q,
+    y + q,
+    x,
+    y + R,
+    x - q,
+    y + q,
+    x - R,
+    y,
+    x - q,
+    y - q,
+  );
 };
 
 const s2: Shell = { c: [22, -122], w: 92, h: 66 };

@@ -193,8 +193,24 @@ function cuttle(o: Cuttle, hook: string) {
       skin,
       ...(o.papillae
         ? [
-            lf('base', r(hx - o.hr * 0.05), r(hy - o.hr * 0.6), r(hx + o.hr * 0.3), r(hy - o.hr * 1.85), r(o.hr * 0.36), 8),
-            lf('base', r(hx + o.hr * 0.45), r(hy - o.hr * 0.55), r(hx + o.hr * 1.0), r(hy - o.hr * 1.55), r(o.hr * 0.34), 8),
+            lf(
+              'base',
+              r(hx - o.hr * 0.05),
+              r(hy - o.hr * 0.6),
+              r(hx + o.hr * 0.3),
+              r(hy - o.hr * 1.85),
+              r(o.hr * 0.36),
+              8,
+            ),
+            lf(
+              'base',
+              r(hx + o.hr * 0.45),
+              r(hy - o.hr * 0.55),
+              r(hx + o.hr * 1.0),
+              r(hy - o.hr * 1.55),
+              r(o.hr * 0.34),
+              8,
+            ),
           ]
         : []),
       el('base', r(hx), r(hy), r(o.hr), r(o.hr * 1.04)),

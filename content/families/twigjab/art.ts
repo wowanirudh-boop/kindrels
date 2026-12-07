@@ -25,7 +25,7 @@ const palette = { base: '#7E8462', second: '#D6DDB5', accent: '#CC4F2A', extra: 
 type XY = [number, number];
 type T = [number, number, number][];
 const chitin = { surface: 'chitin' } as const;
-const lichen = (seed: number) => ({ kind: 'dapples', fill: 'second', n: 5, size: 0.55, seed }) as const;
+const lichen = (seed: number) => ({ kind: 'dapples', fill: 'second', n: 3, size: 0.6, seed }) as const;
 const rd = (v: number) => Math.round(v * 10) / 10;
 const R = (v: number) => rd(Math.max(5.6, v));
 
@@ -71,7 +71,7 @@ function arm(
       ...claws(
         'extra',
         pts,
-        rd(t * 1.3),
+        rd(t * 1.8),
         rd((Math.atan2(fy - uy * 0.8, fx - ux * 0.8) * 180) / Math.PI),
         0.15,
       ),
@@ -240,7 +240,7 @@ function mantis(o: Mantis) {
       'abdomen',
       'tail1',
       1.5,
-      { ...chitin, marking: lichen(o.seed), belly: { fill: 'second', depth: 0.3 } },
+      { ...chitin, marking: lichen(o.seed), belly: { fill: 'second', depth: 0.2 } },
       pa('base', tube(o.abd)),
       ...seams(o.abd, [0.25, 0.5, 0.75]),
     ),
@@ -248,7 +248,7 @@ function mantis(o: Mantis) {
       'thorax',
       'body',
       3,
-      { ...chitin, belly: { fill: 'second', depth: 0.3 } },
+      { ...chitin, belly: { fill: 'second', depth: 0.22 } },
       pa('base', tube(o.th)),
       ...(o.knots ?? []),
     ),
@@ -506,17 +506,17 @@ const twigmaul = mantis({
     face: 60,
   },
   E: 24,
-  wings: flash([-14, -66], [-82, -150], 46),
+  wings: flash([-12, -66], [-84, -160], 54),
   knots: [
     ...claws(
       'extra',
       [
-        [-2, -70],
-        [16, -76],
-        [30, -88],
+        [-4, -66],
+        [14, -72],
+        [28, -84],
       ],
-      18,
-      -110,
+      24,
+      -105,
       0.15,
     ),
   ],
@@ -623,7 +623,7 @@ const twigwader = form({
         { hook: 'extra', knees: true },
       ),
     ),
-    px('head', 'head', 4, chitin, ...head(70, -94, 20), ...brow([78, -105], 20)),
+    px('head', 'head', 4, chitin, ...head(70, -94, 20)),
     px(
       'grabber',
       'armN',

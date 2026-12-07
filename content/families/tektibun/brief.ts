@@ -5,10 +5,10 @@ export const brief: FamilyBrief = {
   familyId: familyId('tektibun'),
   version: 3,
   concept:
-    'A long-eared desert hedgehog of the meteorite fields: sand-coloured with a dark mask, its short flat quills studded with beads of black tektite glass that still hold an ember glow inside. In the Iron Capital foundries the quills can set into pale meteoric iron with forged tektite studs.',
+    'A long-eared desert hedgehog of the meteorite fields: sand-coloured with a dark mask, its short flat pale-tipped quills set with shards of black tektite glass that still hold an ember glow underneath. In the Iron Capital foundries the quills can set into a smooth dome of sheened meteoric metal with forged tektite studs.',
   inspiration: [
     'long-eared desert hedgehogs: big upright ears, a dark face mask, a low dome of short quills over a sandy body',
-    'tektites: black glass beads formed by meteorite impacts, with a violet sheen',
+    'tektites: black glass drops and shards formed by meteorite impacts, with a violet sheen',
     'embers banked inside glass',
     'cut meteoric iron with its crosshatched etch pattern',
   ],
@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
   plan: 'round',
   motion: 'bobs and pounces; Tektiforge bobs heavily and slams',
   typeLogic:
-    'Astra: black tektite glass beads, born of a meteorite impact, set in the quill dome. Fire: an ember-red glow banked inside the lower beads, never flames on the back. The Iron Capital branch cools into Metal: the quills set as a raised pale-iron dome with a metal sheen and a lattice of diamond tektite studs on the same sand body, and the ember stays only in the eyes.',
+    'Astra: teardrop shards of black tektite glass, born of a meteorite impact, set into the quill dome. Fire: a thin ember-red sheen under the lower shards, never flames on the back. The Iron Capital branch cools into Metal: the quills set as a smooth ridged dome of sheened meteoric metal with a few diamond tektite studs on the same sand body, and the ember stays only in the eyes.',
   palette: {
     base: '#D2A766',
     second: '#F1E4C6',
@@ -36,16 +36,17 @@ export const brief: FamilyBrief = {
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    astra: 'round beads of near-black tektite glass with a violet sheen studding the quill dome',
-    fire: 'ember-red glow inside the lower glass beads and ember eyes on Tektiforge',
-    metal: 'a raised pale-iron quill dome with a metal sheen and a lattice of diamond tektite studs',
+    astra: 'teardrop shards of near-black tektite glass with a violet sheen set into the quill dome',
+    fire: 'a thin ember-red sheen under the lower glass shards and ember eyes on Tektiforge',
+    metal:
+      'a smooth ridged quill dome of sheened meteoric metal with forged plate seams and diamond tektite studs',
   },
-  hook: 'big upright desert ears and a dark face mask over a flat cream quill dome studded with black tektite glass',
+  hook: 'big upright desert ears and a dark eye mask over a flat pale-tipped quill dome set with black tektite shards',
   anchors: [
-    'big upright sand ears with dark inner ears',
-    'sand hedgehog face with a dark mask over the eyes and snout bridge, and a dark nose',
-    'a low cream dome of short flat quills studded with black tektite beads, the low ones glowing ember red',
-    'sand legs with dark-clawed paws and a short tail',
+    'big upright sand ears with pale inner ears',
+    'sand hedgehog face with a dark mask around the eyes and a dark nose',
+    'a low sand dome of short flat cream-tipped quills set with a few black tektite shards, the low ones ember-lit underneath',
+    'sand legs with pale-clawed paws and a short tail',
   ],
   eyes: 'round eyes inside the dark mask; keen on Tektiflare; Tektiforge has stern eyes with an ember iris',
   stages: [
@@ -57,7 +58,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'fire'],
       change:
-        'base: a big-eared hoglet half-curled under its cream quill dome, masked face tucked low, a few tektite beads glowing ember at the rim',
+        'base: a big-eared hoglet half-curled under its quill dome, masked face tucked low, two tektite shards set in the quills, one ember-lit underneath',
       anatomy: ['legs', 'claws', 'tail'],
     },
     {
@@ -69,7 +70,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'fire'],
       change:
-        'uncurls and stands tall on long legs with the head raised on an alert neck; the dome spreads wider with more glowing tektite beads',
+        'uncurls and stands tall on long legs with the head raised on an alert neck; the dome spreads wider with more tektite shards',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Suggested condition: level up while it is night.',
     },
@@ -82,15 +83,15 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'Iron Capital regional branch: braces rump-high with its head lowered and ears flat back; the quills rise into a pale-iron dome set with diamond tektite studs, face and legs in full view',
+        'Iron Capital regional branch: braces rump-high with its head lowered and ears flat back; the quills set into a smooth ridged dome of sheened meteoric metal with diamond tektite studs, face and legs in full view',
       anatomy: ['legs', 'claws', 'tail'],
       branchNote: 'Iron Capital regional branch: level up in the Iron Capital (foundry quench).',
     },
   ],
   lookAlikeWatch: [
     'Must not read as a rock with a face: a hedgehog face, legs and quills at every stage.',
-    'Archetype avoided: a dark-backed, cream-faced fire hedgehog with flames erupting from its back, and a curled spiky ball. Tektibun is light sand with a dark mask and big ears; the fire is a glow inside glass beads, with no flames on the back, head or tail, and every stage shows its face and legs.',
-    'Roster hedgehogs: Prongstat (lemon spark quills, rears up), Hurlbur (green stem quills, rears up), Pebblume (stone geode back), Vanacurl (gunmetal porcupine), Umbersnout (brown echidna). Tektibun is the light sand one with big ears, a dark mask and black glass beads.',
+    'Archetype avoided: a dark-backed, cream-faced fire hedgehog with flames erupting from its back, and a curled spiky ball. Tektibun is light sand with a dark mask and big ears; the fire is a sheen under glass shards, with no flames on the back, head or tail, and every stage shows its face and legs.',
+    'Roster hedgehogs: Prongstat (lemon spark quills, rears up), Hurlbur (green stem quills, rears up), Pebblume (stone geode back), Vanacurl (gunmetal porcupine), Umbersnout (brown echidna). Tektibun is the light sand one with big ears, a dark mask and black glass shards.',
   ],
   nameNotes: 'Tektite + bun (small round); tekti- + flare; tekti- + forge (the Iron Capital foundry branch).',
   alternates: ['Tektipip', 'Tektimane', 'Tektisteel'],

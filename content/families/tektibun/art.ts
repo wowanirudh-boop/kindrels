@@ -19,7 +19,7 @@ import {
 
 const family = 'tektibun';
 const batch = 'art2-d';
-/** Warm desert-sand fur, pale cream quill dome, ember-red glow, near-black violet tektite glass. */
+/** Warm desert-sand fur and quills, cream quill tips and belly, ember-red sheen, near-black violet tektite glass. */
 const palette = {
   base: '#D2A766',
   second: '#F1E4C6',
@@ -44,6 +44,7 @@ function dome(
   len: number,
   sweep: number,
   under: XY,
+  tips = 12,
 ): Prim[] {
   const P = (a: number, l = 0): string => {
     const t = (a * Math.PI) / 180;
@@ -56,7 +57,11 @@ function dome(
     pts.push(P(a0 + step * (i + 1)));
   }
   const U = `${r(under[0])} ${r(under[1])}`;
-  return [pa('second', `M${pts.join('L')}Q${U} ${P(a0)}Z`)];
+  // Pale quill tips: a cream band along the upper rim of the dome (clipped to it).
+  const band: string[] = [];
+  for (let i = 0; i <= 8; i++) band.push(P(a0 + ((a1 - a0) * i) / 8, len));
+  for (let i = 8; i >= 0; i--) band.push(P(a0 + ((a1 - a0) * i) / 8, -tips));
+  return [pa('base', `M${pts.join('L')}Q${U} ${P(a0)}Z`), mk(pa('second', `M${band.join('L')}Z`))];
 }
 
 /** Quill grain: short swept strokes in rows across the dome (they merge away at icon size). */
@@ -64,15 +69,17 @@ const grain = (pts: XY[], l: number): Prim[] =>
   pts.map(([x, y]) => lw(`M${x} ${y}Q${r(x - l * 0.5)} ${r(y - 3)} ${r(x - l)} ${r(y + 2)}`, 0.6));
 
 /**
- * Tektite beads set in the quills: glassy near-black studs; the low ones (`hot`) hold an ember
- * glow in their lower half, the fire banked inside the glass.
+ * Tektite shards set into the quill dome: glassy near-black teardrops lying with the quills
+ * (root x, y, length, angle in degrees); the `hot` ones show a thin ember sheen along their
+ * underside, the fire banked inside the glass.
  */
-function beads(at: [number, number, number, boolean][]): Prim[] {
+function shards(at: [number, number, number, number, boolean][]): Prim[] {
   const out: Prim[] = [];
-  for (const [x, y, s, hot] of at) {
-    // A hot bead glows from below: an ember halo seeps out under its lower rim.
-    if (hot) out.push(sub(el('accent', x, r(y + s * 0.5), r(s * 1.24), r(s * 0.94), -12), 0.3));
-    out.push(sub(el('extra', x, y, s, r(s * 0.86), -12), 0.5));
+  for (const [x, y, l, a, hot] of at) {
+    const t = (a * Math.PI) / 180;
+    const tip: XY = [r(x + Math.cos(t) * l), r(y - Math.sin(t) * l)];
+    if (hot) out.push(sub(lf('accent', r(x - 2), r(y + 6), r(tip[0] + 4), r(tip[1] + 6), 12, 0), 0.3));
+    out.push(sub(lf('extra', x, y, tip[0], tip[1], 13, 0), 0.5));
   }
   return out;
 }
@@ -92,7 +99,7 @@ function head(c: XY, s: number, tip: XY): Prim[] {
     mk(
       pa(
         'extra',
-        `M${r(x - s * 0.35)} ${r(y - s * 0.62)}Q${r(x + s * 0.4)} ${r(y - s * 0.85)} ${r(x + s * 0.75)} ${r(y - s * 0.45)}Q${r(tip[0] - s * 0.55)} ${r(tip[1] - s * 0.2)} ${r(tip[0] - s * 0.38)} ${r(tip[1] - s * 0.02)}Q${r(x + s * 0.7)} ${r(y + s * 0.12)} ${r(x + s * 0.2)} ${r(y + s * 0.1)}Q${r(x - s * 0.3)} ${r(y + s * 0.02)} ${r(x - s * 0.35)} ${r(y - s * 0.62)}Z`,
+        `M${r(x - s * 0.35)} ${r(y - s * 0.62)}Q${r(x + s * 0.4)} ${r(y - s * 0.85)} ${r(x + s * 0.75)} ${r(y - s * 0.45)}Q${r(x + s * 0.8)} ${r(y - s * 0.38)} ${r(x + s * 0.8)} ${r(y - s * 0.2)}Q${r(x + s * 0.6)} ${r(y - s * 0.02)} ${r(x + s * 0.2)} ${r(y + s * 0.1)}Q${r(x - s * 0.3)} ${r(y + s * 0.02)} ${r(x - s * 0.35)} ${r(y - s * 0.62)}Z`,
       ),
     ),
     sub(ci('extra', r(tip[0] - 2), tip[1], r(Math.max(7, s * 0.17))), 0.4),
@@ -103,14 +110,14 @@ function head(c: XY, s: number, tip: XY): Prim[] {
   ];
 }
 
-/** The big upright desert ears, sand outside with a dark inner ear (near ear in front). */
+/** The big upright desert ears, sand outside with a pale inner ear (near ear in front). */
 function ears(a: XY, len: number, w: number, lean: number): Prim[] {
   const one = (o: XY, t: XY, ww: number): Prim[] => {
     const m: XY = [r(o[0] + (t[0] - o[0]) * 0.2), r(o[1] + (t[1] - o[1]) * 0.2)];
     const e: XY = [r(t[0] - (t[0] - o[0]) * 0.1), r(t[1] - (t[1] - o[1]) * 0.1)];
     return [
       lf('base', o[0], o[1], t[0], t[1], ww, -2),
-      mk(lf('extra', m[0], m[1], e[0], e[1], r(ww * 0.42), -2)),
+      mk(lf('second', m[0], m[1], e[0], e[1], r(ww * 0.4), -2)),
     ];
   };
   // The far ear peeks out behind and a little lower; the near ear stands in front of it.
@@ -133,7 +140,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
     foot: 'paw',
     footFill: 'base',
     toes: 3,
-    claws: 'extra',
+    claws: 'second',
     footLen: r(t * 2.2),
     dir,
   });
@@ -171,16 +178,13 @@ const tektibun = form({
       ),
     ),
     px(
-      'beads',
+      'shards',
       'body',
       4,
       { surface: 'glossy' },
-      ...beads([
-        [-34, -80, 10, false],
-        [-4, -90, 10, false],
-        [-50, -50, 10, true],
-        [-18, -58, 10, true],
-        [16, -72, 9, false],
+      ...shards([
+        [-10, -84, 24, 165, false],
+        [-22, -58, 24, 172, true],
       ]),
     ),
     px('earsN', 'earN', 5, { role: 'hook' }, ...ears([44, -64], 50, 34, -4)),
@@ -209,11 +213,11 @@ const tektibun = form({
   dy: -2,
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'big upright desert ears over a dark-masked face, on a hoglet with a flat cream quill dome studded with black tektite glass',
+  hook: 'big upright desert ears over a dark-masked face, on a hoglet with a flat pale-tipped quill dome set with black tektite shards',
   batch,
 });
 
-/** The scout: up on long legs mid-trot, ears tall, a wider dome of beads banked with embers. */
+/** The scout: up on long legs mid-trot, ears tall, a wider dome set with more tektite shards. */
 const tektiflare = form({
   id: 'tektiflare',
   family,
@@ -255,18 +259,15 @@ const tektiflare = form({
       ),
     ),
     px(
-      'beads',
+      'shards',
       'body',
       4,
       { surface: 'glossy' },
-      ...beads([
-        [-50, -116, 11, false],
-        [-10, -124, 12, false],
-        [30, -114, 11, false],
-        [-80, -90, 11, true],
-        [-40, -86, 12, true],
-        [2, -88, 12, true],
-        [42, -90, 11, true],
+      ...shards([
+        [-8, -116, 28, 170, false],
+        [-50, -104, 28, 172, false],
+        [-34, -80, 28, 176, true],
+        [18, -90, 26, 166, true],
       ]),
     ),
     px('earsN', 'earN', 5, { role: 'hook' }, ...ears([88, -156], 64, 40, -14)),
@@ -294,7 +295,7 @@ const tektiflare = form({
   dx: -16,
   motion: motion('bob', 'pounce', 0.5, 0.04),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'tall desert ears and a dark mask, trotting on long legs under a wide quill dome of black tektite beads banked with ember glow',
+  hook: 'tall desert ears and a dark mask, standing tall on long legs under a wide quill dome set with black tektite shards, ember-lit underneath',
   batch,
 });
 
@@ -306,7 +307,7 @@ const studs = (at: XY[], s: number): Prim[] =>
 
 /**
  * The iron branch: braced low and wide on stout legs, head lowered, the quills forged into a
- * raised pale-iron dome set with a lattice of diamond tektite studs, ember seam at the rim.
+ * smooth ridged dome of sheened meteoric metal with forged seams and a few diamond tektite studs.
  */
 const tektiforge = form({
   id: 'tektiforge',
@@ -336,7 +337,10 @@ const tektiforge = form({
       'body',
       3,
       { surface: 'metal', role: 'hook' },
-      ...dome([-24, -108], 84, 70, -4, 200, 12, 34, 2, [-10, -66]),
+      ...dome([-24, -108], 84, 70, -4, 200, 18, 10, 4, [-10, -66], 14),
+      // Forged plate seams: three ridges arching over the dome.
+      lw('M-96 -96Q-40 -170 52 -116', 0.8),
+      lw('M-90 -78Q-34 -140 58 -96', 0.8),
     ),
     px(
       'studs',
@@ -345,15 +349,12 @@ const tektiforge = form({
       { surface: 'metal' },
       ...studs(
         [
-          [-58, -160],
-          [-18, -170],
-          [22, -154],
-          [-84, -124],
-          [-42, -130],
-          [0, -130],
-          [40, -110],
+          [-50, -150],
+          [-6, -152],
+          [-62, -110],
+          [-14, -116],
         ],
-        15,
+        11,
       ),
     ),
     px('earsN', 'earN', 5, { role: 'feature' }, ...ears([82, -86], 54, 40, -42)),
@@ -382,7 +383,7 @@ const tektiforge = form({
   dx: -10,
   motion: motion('bob', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'long desert ears swept back over a dark mask, braced low under a raised pale-iron quill dome set with diamond tektite studs',
+  hook: 'long desert ears swept back over a dark mask, braced low under a smooth ridged quill dome of sheened meteoric metal set with diamond tektite studs',
   batch,
 });
 

@@ -762,7 +762,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tektibun:
-    'A long-eared desert hedgehog of the meteorite fields: sand-coloured with a dark mask, its short flat quills studded with beads of black tektite glass that still hold an ember glow inside. In the Iron Capital foundries the quills can set into pale meteoric iron with forged tektite studs.',
+    'A long-eared desert hedgehog of the meteorite fields: sand-coloured with a dark mask, its short flat pale-tipped quills set with shards of black tektite glass that still hold an ember glow underneath. In the Iron Capital foundries the quills can set into a smooth dome of sheened meteoric metal with forged tektite studs.',
   tektiflare:
     'Uncurls and stands tall on long legs with the head raised on an alert neck. Foundry workers say a Tektibun that wanders into the quench trough comes out with iron quills, and only its eyes still glow.',
   tektiforge:

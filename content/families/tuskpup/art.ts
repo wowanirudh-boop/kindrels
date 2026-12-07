@@ -1,18 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  earLeaf,
-  el,
-  form,
-  lf,
-  limb,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import { earLeaf, el, form, lf, limb, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'tuskpup';
 /** Granite-grey coat, cream belly and muzzle, gold lichen spots, dark nose, hooves and inner ears. */

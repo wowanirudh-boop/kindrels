@@ -39,10 +39,7 @@ const lobeFin = (s: XY, e: XY, rad: number, len: number, ang: number): Prim[] =>
   return [
     lf('accent', e[0], e[1], r(e[0] + Math.cos(t) * len), r(e[1] + Math.sin(t) * len), r(len * 0.62), 3),
     ca('base', s[0], s[1], e[0], e[1], rad, r(rad * 0.75)),
-    lw(
-      `M${e[0]} ${e[1]}L${r(e[0] + Math.cos(t) * len * 0.7)} ${r(e[1] + Math.sin(t) * len * 0.7)}`,
-      0.6,
-    ),
+    lw(`M${e[0]} ${e[1]}L${r(e[0] + Math.cos(t) * len * 0.7)} ${r(e[1] + Math.sin(t) * len * 0.7)}`, 0.6),
   ];
 };
 

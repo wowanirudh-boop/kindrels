@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('riftspin'),
   version: 3,
   concept:
-    'A slate stone spider of the floating islands whose abdomen grows pale quartz points charged with cyan current. The spiderling crouches with a big head and three small points; it rises on long arched legs under a bigger crown, and grown it rears on its back legs, front legs raised, its abdomen cracked open like a geode round a glowing cyan core.',
+    'A slate stone spider of the floating islands whose abdomen grows pale quartz points charged with cyan current. The spiderling crouches with a big head and three small points; it stalks on long arched legs with its abdomen tipped up under a bigger crown, and grown it rears on its back legs, front legs raised, its abdomen cracked open like a geode round a glowing cyan core.',
   inspiration: [
     'heavy-bodied ground spiders: a stout head-thorax, jointed banded legs and a threat pose that rears up on the back legs with the front legs raised',
     'quartz geodes and crystal points',
@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#66788F', second: '#E4EDF7', accent: '#3FE6F2', extra: '#3A4558' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'a cyan crackle seam across the abdomen, cyan eyes and fang tips; a glowing cyan geode core on Riftloom',
+    electric:
+      'a cyan crackle seam across the abdomen, cyan eyes and fang tips; a glowing cyan geode core on Riftloom',
     rock: 'a slate abdomen crowned by pale hexagonal quartz points; a split geode on Riftloom',
   },
   hook: 'a slate abdomen crowned by pale quartz points (a split geode with a glowing cyan core on Riftloom)',
@@ -52,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'stands high on long arched legs, its head smaller against a bigger abdomen crowned by four large quartz points, a cyan crackle seam across it',
+        'stalks on long arched legs, one front leg reaching out ahead, its abdomen tipped up under a bigger crown of four large quartz points with a cyan crackle seam across it',
       anatomy: ['legs', 'jaws'],
     },
     {
