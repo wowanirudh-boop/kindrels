@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       stage: 1,
       cls: 's',
       scale: 1,
-      types: ['rock'],
+      types: ['rock', 'terra'],
       change: 'base: a round pika crouched over its big digging forepaws, pebbles packed in its back fur',
       anatomy: ['legs', 'claws', 'jaws'],
     },

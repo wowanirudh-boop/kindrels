@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   plan: 'quadruped',
   motion: 'Dashember breathes and pounces; Dashbrawler breathes in its rearing guard and lunges',
   typeLogic:
-    'Fire: it sleeps curled on warm vent rocks and its tail rings hold the heat as glowing embers, flaring at the tip. Fighting: red pandas rear up on their hind legs with claws raised to look bigger; this line turns that bluff into real boxing.',
+    'Fire: it sleeps curled on warm vent rocks and its tail rings hold the heat as glowing embers, flaring at the tip. Fighting: red pandas rear up on their hind legs with claws raised to look bigger; even the cub squares up on broad dark fists, and Dashbrawler turns that bluff into real boxing.',
   palette: { base: '#D9572B', second: '#3A2320', accent: '#FFB23C', extra: '#F7EEDF' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       stage: 1,
       cls: 's',
       scale: 1,
-      types: ['fire'],
+      types: ['fire', 'fighting'],
       change: 'base: a small red panda on all fours with its ember-ringed tail curled high over its back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
