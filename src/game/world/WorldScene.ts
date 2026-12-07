@@ -19,6 +19,7 @@ import { AreaView, actorDepth } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
+import { NpcWalks } from './sim/npcWalk';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
 import { pickupFlag } from './systems/pickupFlag';
@@ -68,6 +69,8 @@ export class WorldScene extends Phaser.Scene {
   private player!: ActorSprite;
   /** Every NPC on screen (track C1). */
   private actors!: ActorStage;
+  /** NPCs walked or turned by scripts (session state, while their area is on screen). */
+  private walks!: NpcWalks;
   /** Distance walked in tiles, for the walk cycle; and when the player last moved. */
   private stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
   private camCentre = { x: 0, y: 0 };
@@ -122,6 +125,13 @@ export class WorldScene extends Phaser.Scene {
         },
       },
     });
+    this.walks = new NpcWalks({
+      lookup: this.areas.lookup,
+      occupied: (area, x, y) => this.sim.blockedAt(area, x, y) || this.sim.occupies(area.meta.id, x, y),
+      claim: (area, x, y) => this.sim.claimTile(area, x, y),
+      release: (area, x, y) => this.sim.releaseTile(area, x, y),
+      pose: (areaId, id, pose) => this.actors?.poseNpc(areaId, id, pose),
+    });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
     worldAudio.area(this.sim.area.meta);
     this.areas.preloadNeighbours(data.start.areaId);
@@ -169,6 +179,15 @@ export class WorldScene extends Phaser.Scene {
       player: () => ({ x: this.sim.x, y: this.sim.y, facing: this.sim.facing }),
       place: (areaId, x, y, facing) => this.sim.place(areaId, x, y, facing),
       hideObject: (areaId, objectId) => this.views.get(areaId)?.hideObject(objectId),
+      // An id with no NPC in the area only takes the walk's time, so scripts pace right.
+      moveNpc: (id, path) =>
+        this.walks.move(this.sim.area.meta.id, id, path) ??
+        new Promise((resolve) => void this.time.delayedCall(path.length * 250, resolve)),
+      faceNpc: (id, dir) => void this.walks.face(this.sim.area.meta.id, id, dir),
+      npcAt: (x, y) => this.walks.at(this.sim.area.meta.id, x, y),
+      npcPlace: (id) => this.walks.place(this.sim.area.meta.id, id),
+      walkPlayer: (path) => new Promise((resolve) => this.sim.walkPath(path, resolve)),
+      facePlayer: (dir) => this.sim.turn(dir),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
         new Promise((resolve) => {
@@ -217,6 +236,12 @@ export class WorldScene extends Phaser.Scene {
     return this.actors.facingOf(id);
   }
 
+  /** Where an NPC of the current area stands now (tests). */
+  npcPosition(id: string): { x: number; y: number } | undefined {
+    const p = this.walks.place(this.sim.area.meta.id, id);
+    return p ? { x: p.x, y: p.y } : undefined;
+  }
+
   update(_time: number, delta: number): void {
     if (this.warm) {
       this.stepWarmUp();
@@ -226,6 +251,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.frameMs.length > 1200) this.frameMs.splice(0, 600);
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
+    this.walks.update(Math.min(delta, 250));
     this.drawPlayer();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
@@ -334,6 +360,11 @@ export class WorldScene extends Phaser.Scene {
       view.setOrigin(at.x, at.y);
     }
     this.actors.sync(this.views);
+    // Walked NPCs go back to their authored tiles with an area that leaves the screen.
+    const onScreen = (id: AreaId) => this.views.has(id);
+    this.walks.retain(onScreen);
+    this.sim.retainBlockers(onScreen);
+    this.walks.repose();
   }
 
   /** Confirm: an NPC in front turns to face the player, then the systems handle the interaction. */

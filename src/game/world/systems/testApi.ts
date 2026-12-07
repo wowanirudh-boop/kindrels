@@ -4,11 +4,14 @@
  * only by the fixture systems (`?scene=world-fixture&systems=<seed>`).
  */
 import type { BattleRequest } from '../../../contracts/battle';
+import type { EventCmd } from '../../../contracts/story';
 import type { WorldSystems, WorldSystemsSnapshot } from './WorldSystems';
 
 export interface WorldSystemsTestApi {
   battleRequests(): readonly BattleRequest[];
   snapshot(): WorldSystemsSnapshot;
+  /** Runs a script through the systems' script engine (track C1: walking NPCs). */
+  runScript(cmds: readonly EventCmd[]): Promise<string>;
 }
 
 declare global {
@@ -22,5 +25,6 @@ export function installWorldSystemsTestApi(systems: WorldSystems, requests: read
   window.__kindrelsWorldSystems = {
     battleRequests: () => structuredClone([...requests]),
     snapshot: () => systems.snapshot(),
+    runScript: (cmds) => systems.scripts.run(cmds, { region: 'hub', source: 'test' }),
   };
 }

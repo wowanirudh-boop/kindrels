@@ -11,10 +11,11 @@ import type Phaser from 'phaser';
 import type { CharacterLook } from '../../../../../content/art/characters/types';
 import type { AreaId } from '../../../../contracts/ids';
 import type { CompiledArea, Direction } from '../../../../engine/world/format';
+import type { NpcPose } from '../../sim/npcWalk';
 import { actorDepth } from '../areaView';
 import { hashStr } from '../paint/util';
 import { TILE_PX } from '../tileset';
-import { ActorSprite } from './ActorSprite';
+import { ActorSprite, NPC_WALK_MOTIONS } from './ActorSprite';
 import { ensurePropTexture, propKindOf } from './props';
 import { isPerson, lookFor, type TrainerInfo } from './resolve';
 import { BAKE_SCALE, FOOT_ORIGIN_Y } from './sheet';
@@ -58,6 +59,14 @@ interface Npc {
   phase: number;
   /** The look still to bake (deferred areas). */
   pending: CharacterLook | null;
+  /** The look last resolved (rebaked with the walk cycle when it first walks). */
+  look: CharacterLook;
+  /** Its drawn position in tiles (mid-step while walking). */
+  px: number;
+  py: number;
+  /** Mid-step, and the distance walked in tiles (the walk cycle). */
+  walking: boolean;
+  dist: number;
 }
 
 /** A prop standing where an interaction point is authored as an NPC (track C1b). */
@@ -107,6 +116,11 @@ class AreaActors {
         facing,
         phase: hashStr(o.id) % BREATH_MS,
         pending: look,
+        look,
+        px: o.x,
+        py: o.y,
+        walking: false,
+        dist: 0,
       });
     }
   }
@@ -114,15 +128,33 @@ class AreaActors {
   setOrigin(ox: number, oy: number): void {
     this.ox = ox;
     this.oy = oy;
-    for (const n of this.npcs.values()) {
-      const px = (n.x + ox) * TILE_PX + TILE_PX / 2;
-      const footY = (n.y + oy) * TILE_PX + TILE_PX;
-      n.sprite.place(px, footY - 3, actorDepth(footY, n.z));
-    }
+    for (const n of this.npcs.values()) this.placeNpc(n);
     for (const p of this.props) {
       const footY = (p.y + oy) * TILE_PX + TILE_PX;
       p.image.setPosition((p.x + ox) * TILE_PX + TILE_PX / 2, footY - 3).setDepth(actorDepth(footY, p.z));
     }
+  }
+
+  private placeNpc(n: Npc): void {
+    const px = (n.px + this.ox) * TILE_PX + TILE_PX / 2;
+    const footY = (n.py + this.oy) * TILE_PX + TILE_PX;
+    n.sprite.place(px, footY - 3, actorDepth(footY, n.z));
+  }
+
+  /** Moves and turns an NPC a script walks (see `NpcWalks`); its sheet gains the walk cycle. */
+  pose(id: string, p: NpcPose): void {
+    const n = this.npcs.get(id);
+    if (!n) return;
+    if (p.walking && !n.walking) n.sprite.addMotions(NPC_WALK_MOTIONS, n.pending ? null : n.look);
+    n.x = p.x;
+    n.y = p.y;
+    n.z = p.z;
+    n.px = p.px;
+    n.py = p.py;
+    n.facing = p.facing;
+    n.walking = p.walking;
+    n.dist = p.dist;
+    if (!Number.isNaN(this.ox)) this.placeNpc(n);
   }
 
   get origin() {
@@ -146,13 +178,16 @@ class AreaActors {
       const look = npcLook(n.id, this.area.meta.regionId);
       if (!look) continue;
       n.pending = look;
+      n.look = look;
     }
   }
 
   update(timeMs: number, turned: ReadonlyMap<string, Direction>): void {
     for (const n of this.npcs.values()) {
       const f = turned.get(n.id) ?? n.facing;
-      n.sprite.show(f, 'idle', Math.floor((timeMs + n.phase) / BREATH_MS) % 2);
+      // Two walk frames per tile, as the player's.
+      if (n.walking) n.sprite.show(f, 'walk', Math.floor(n.dist * 2 + 0.5));
+      else n.sprite.show(f, 'idle', Math.floor((timeMs + n.phase) / BREATH_MS) % 2);
     }
   }
 
@@ -231,6 +266,11 @@ export class ActorStage {
 
   get turning(): boolean {
     return this.turned.size > 0;
+  }
+
+  /** Poses an NPC a script walks or turns (`NpcWalks`); ignored when its area is not on screen. */
+  poseNpc(areaId: AreaId, id: string, pose: NpcPose): void {
+    this.areas.get(areaId)?.pose(id, pose);
   }
 
   /** The facing an NPC is shown with (for tests). */
