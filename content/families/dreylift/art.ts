@@ -64,12 +64,35 @@ const head = (x: number, y: number, r: number, rot: number) => [
 /** A flat rudder tail: a wide furred blade with fringe tufts and a midline. */
 const tail = (a: XY, b: XY, w: number, bend: number) => [
   lf('base', a[0], a[1], b[0], b[1], w, bend),
-  sub(tuft('base', [a[0] + (b[0] - a[0]) * 0.7, a[1] + (b[1] - a[1]) * 0.7], [b[0] + (b[0] - a[0]) * 0.12, b[1] + (b[1] - a[1]) * 0.12], 3, w * 0.6), 0.45),
-  lw(`M${a[0]} ${a[1]}Q${rd((a[0] + b[0]) / 2 + bend * 0.5)} ${rd((a[1] + b[1]) / 2)} ${rd(a[0] + (b[0] - a[0]) * 0.75)} ${rd(a[1] + (b[1] - a[1]) * 0.75)}`, 0.6),
+  sub(
+    tuft(
+      'base',
+      [a[0] + (b[0] - a[0]) * 0.7, a[1] + (b[1] - a[1]) * 0.7],
+      [b[0] + (b[0] - a[0]) * 0.12, b[1] + (b[1] - a[1]) * 0.12],
+      3,
+      w * 0.6,
+    ),
+    0.45,
+  ),
+  lw(
+    `M${a[0]} ${a[1]}Q${rd((a[0] + b[0]) / 2 + bend * 0.5)} ${rd((a[1] + b[1]) / 2)} ${rd(a[0] + (b[0] - a[0]) * 0.75)} ${rd(a[1] + (b[1] - a[1]) * 0.75)}`,
+    0.6,
+  ),
 ];
 
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1, ground?: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.62, fill: 'base', foot: 'paw', claws: 'extra', dir, ground });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.62,
+    fill: 'base',
+    foot: 'paw',
+    claws: 'extra',
+    dir,
+    ground,
+  });
 
 const dreylift = form({
   id: 'dreylift',
@@ -93,13 +116,7 @@ const dreylift = form({
     ),
     pc('earF', 'earF', 2, ...ear(-2, -192, 12, 17, -18, false)),
     pc('legsF', 'legBF', 2, ...leg([-14, -62], [-30, -40], [-28, -14], 13, -1)),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.4 } },
-      el('base', 2, -98, 36, 52, 8),
-    ),
+    px('body', 'body', 3, { ...fur, belly: { fill: 'second', depth: 0.4 } }, el('base', 2, -98, 36, 52, 8)),
     pc('legs', 'legBN', 4, ...leg([16, -62], [34, -40], [30, -14], 15)),
     px(
       'wing',

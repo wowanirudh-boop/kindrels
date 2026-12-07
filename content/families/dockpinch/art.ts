@@ -41,7 +41,10 @@ function walk(pts: XY[], r: number, fill: 'base' | 'extra' = 'extra') {
 const paddle = (hip: XY, knee: XY, tip: XY, r: number) => [
   ...jointLeg('extra', [hip, knee], r),
   sub(lf('extra', knee[0], knee[1], tip[0], tip[1], r * 3, 4), 0.45),
-  lw(`M${knee[0]} ${knee[1]}L${Math.round((knee[0] + tip[0] * 2) / 3)} ${Math.round((knee[1] + tip[1] * 2) / 3)}`, 0.6),
+  lw(
+    `M${knee[0]} ${knee[1]}L${Math.round((knee[0] + tip[0] * 2) / 3)} ${Math.round((knee[1] + tip[1] * 2) / 3)}`,
+    0.6,
+  ),
 ];
 
 /**
@@ -63,8 +66,14 @@ function crusher(sh: XY, wr: XY, c: XY, s: number) {
     sub(lf('extra', x + s * 1.15, y + s * 0.18, x + s * 1.62, y + s * 0.1, s * 0.42, 2), 0.4),
     lf('base', x + s * 0.4, y - s * 0.4, x + s * 1.55, y - s * 0.46, s * 0.56, -10),
     sub(lf('extra', x + s * 1.1, y - s * 0.5, x + s * 1.56, y - s * 0.46, s * 0.42, -2), 0.4),
-    lw(`M${Math.round(x + s * 0.8)} ${Math.round(y - s * 0.22)}l${Math.round(s * 0.12)} ${Math.round(s * 0.14)}`, 0.7),
-    lw(`M${Math.round(x + s * 1.05)} ${Math.round(y - s * 0.24)}l${Math.round(s * 0.12)} ${Math.round(s * 0.14)}`, 0.7),
+    lw(
+      `M${Math.round(x + s * 0.8)} ${Math.round(y - s * 0.22)}l${Math.round(s * 0.12)} ${Math.round(s * 0.14)}`,
+      0.7,
+    ),
+    lw(
+      `M${Math.round(x + s * 1.05)} ${Math.round(y - s * 0.24)}l${Math.round(s * 0.12)} ${Math.round(s * 0.14)}`,
+      0.7,
+    ),
   ];
 }
 
@@ -101,8 +110,22 @@ const dockpinch = form({
       'legsF',
       'legBF',
       1,
-      ...walk([[-46, -78], [-90, -96], [-108, -8]], 7.5),
-      ...walk([[20, -76], [60, -92], [74, -8]], 7.5),
+      ...walk(
+        [
+          [-46, -78],
+          [-90, -96],
+          [-108, -8],
+        ],
+        7.5,
+      ),
+      ...walk(
+        [
+          [20, -76],
+          [60, -92],
+          [74, -8],
+        ],
+        7.5,
+      ),
     ),
     pc('eyes', 'head', 2, ...stalks([6, -116], [28, -116], 34)),
     px(
@@ -126,11 +149,38 @@ const dockpinch = form({
       'legBN',
       5,
       ...paddle([-50, -62], [-90, -74], [-122, -50], 7.5),
-      ...walk([[-30, -58], [-64, -72], [-78, -7]], 8),
-      ...walk([[-8, -56], [-30, -70], [-38, -7]], 8),
-      ...walk([[14, -56], [36, -70], [46, -7]], 8),
+      ...walk(
+        [
+          [-30, -58],
+          [-64, -72],
+          [-78, -7],
+        ],
+        8,
+      ),
+      ...walk(
+        [
+          [-8, -56],
+          [-30, -70],
+          [-38, -7],
+        ],
+        8,
+      ),
+      ...walk(
+        [
+          [14, -56],
+          [36, -70],
+          [46, -7],
+        ],
+        8,
+      ),
     ),
-    px('claw', 'armN', 6, { surface: 'metal', role: 'hook' }, ...crusher([34, -68], [50, -84], [70, -104], 36)),
+    px(
+      'claw',
+      'armN',
+      6,
+      { surface: 'metal', role: 'hook' },
+      ...crusher([34, -68], [50, -84], [70, -104], 36),
+    ),
   ],
   eyes: {
     style: 'bead',
@@ -169,8 +219,22 @@ const dockrivet = form({
       'legsF',
       'legBF',
       1,
-      ...walk([[-52, -86], [-96, -104], [-112, -8]], 8),
-      ...walk([[24, -84], [64, -100], [78, -8]], 8),
+      ...walk(
+        [
+          [-52, -86],
+          [-96, -104],
+          [-112, -8],
+        ],
+        8,
+      ),
+      ...walk(
+        [
+          [24, -84],
+          [64, -100],
+          [78, -8],
+        ],
+        8,
+      ),
     ),
     pc('eyes', 'head', 2, ...stalks([2, -150], [24, -150], 30)),
     px(
@@ -203,11 +267,38 @@ const dockrivet = form({
       'legBN',
       5,
       ...paddle([-56, -64], [-96, -76], [-128, -52], 8),
-      ...walk([[-34, -60], [-70, -74], [-84, -7]], 8.5),
-      ...walk([[-10, -58], [-32, -72], [-42, -7]], 8.5),
-      ...walk([[12, -58], [36, -72], [46, -7]], 8.5),
+      ...walk(
+        [
+          [-34, -60],
+          [-70, -74],
+          [-84, -7],
+        ],
+        8.5,
+      ),
+      ...walk(
+        [
+          [-10, -58],
+          [-32, -72],
+          [-42, -7],
+        ],
+        8.5,
+      ),
+      ...walk(
+        [
+          [12, -58],
+          [36, -72],
+          [46, -7],
+        ],
+        8.5,
+      ),
     ),
-    px('claw', 'armN', 6, { surface: 'metal', role: 'hook' }, ...crusher([34, -72], [50, -92], [70, -116], 42)),
+    px(
+      'claw',
+      'armN',
+      6,
+      { surface: 'metal', role: 'hook' },
+      ...crusher([34, -72], [50, -92], [70, -116], 42),
+    ),
   ],
   eyes: {
     style: 'bead',

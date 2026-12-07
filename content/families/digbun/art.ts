@@ -5,7 +5,7 @@ import {
   claws,
   el,
   form,
-  lf,
+  limb,
   lw,
   mk,
   motion,
@@ -61,12 +61,20 @@ const forepaw = (sx: number, sy: number, px0: number, py: number, t: number) => 
   ),
 ];
 
-/** The hind foot: a long cream sole with toe seams. */
-const hindFoot = (x: number, w: number) => [
-  sub(el('second', x, -10, w, 10), 0.5),
-  lw(`M${rd(x + w * 0.55)} -18L${rd(x + w * 0.62)} -2`, 0.7),
-  lw(`M${rd(x + w * 0.2)} -19L${rd(x + w * 0.26)} -1`, 0.7),
-];
+/** A crouched hind leg: a big haunch over the body and a long cream sole with toe seams. */
+const hind = (x: number, t: number) =>
+  limb({
+    hip: [x, -50],
+    knee: [x + t * 0.9, -30],
+    ankle: [x - t * 0.2, -12],
+    thigh: t,
+    shin: t * 0.5,
+    fill: 'base',
+    foot: 'sole',
+    footFill: 'second',
+    footLen: t * 2.4,
+    toes: 3,
+  });
 
 const digbun = form({
   id: 'digbun',
@@ -90,7 +98,7 @@ const digbun = form({
       pebble(-48, -116, 10, 0),
       sub(tuft('base', [-92, -40], [-112, -30], 3, 26), 0.45),
     ),
-    pc('feet', 'legBN', 3, ...hindFoot(-50, 24)),
+    pc('feet', 'legBN', 3, ...hind(-56, 26)),
     px(
       'head',
       'head',
@@ -101,7 +109,7 @@ const digbun = form({
       sub(tuft('base', [30, -92], [24, -70], 3, 24), 0.45),
     ),
     pc('ear', 'earN', 5, ...ear(24, -184, 24)),
-    px('paw', 'armN', 6, { ...fur, role: 'hook' }, ...forepaw(56, -82, 80, -30, 16)),
+    px('paw', 'armN', 6, { ...fur, role: 'hook' }, ...forepaw(52, -76, 74, -30, 17)),
   ],
   eyes: {
     style: 'round',
@@ -129,10 +137,10 @@ const plate = (x: number, y: number, r: number, a: number) => [
 
 /** A mouthful of hay: a sheaf of dry grass drooping from both sides of the jaw, with strands. */
 const hay = (x: number, y: number) => [
-  tuft('accent', [x - 4, y - 4], [x + 44, y + 30], 5, 30),
-  sub(tuft('accent', [x - 6, y - 2], [x - 26, y + 30], 3, 20), 0.45),
-  lw(`M${x + 4} ${y}Q${x + 22} ${y + 6} ${x + 34} ${y + 20}`, 0.6),
-  lw(`M${x} ${y + 4}Q${x + 12} ${y + 14} ${x + 18} ${y + 26}`, 0.6),
+  tuft('accent', [x - 4, y - 4], [x + 46, y + 12], 4, 34),
+  sub(tuft('accent', [x - 6, y - 2], [x - 24, y + 22], 3, 18), 0.45),
+  lw(`M${x + 4} ${y}Q${x + 22} ${y + 2} ${x + 36} ${y + 8}`, 0.6),
+  lw(`M${x} ${y + 4}Q${x + 14} ${y + 10} ${x + 26} ${y + 16}`, 0.6),
 ];
 
 const digboulder = form({
@@ -165,7 +173,7 @@ const digboulder = form({
       pebble(-64, -94, 12, 15),
       pebble(-30, -114, 11, 40),
     ),
-    pc('feet', 'legBN', 4, ...hindFoot(-62, 26)),
+    pc('feet', 'legBN', 4, ...hind(-70, 30)),
     px(
       'head',
       'head',
@@ -177,7 +185,7 @@ const digboulder = form({
     ),
     pc('ear', 'earN', 6, ...ear(54, -134, 21)),
     px('paw', 'armN', 7, { ...fur, role: 'hook' }, ...forepaw(70, -56, 92, -30, 18)),
-    px('hay', 'jaw', 8, { role: 'feature' }, ...hay(94, -60)),
+    px('hay', 'jaw', 8, { role: 'feature' }, ...hay(96, -66)),
   ],
   eyes: {
     style: 'sleepy',

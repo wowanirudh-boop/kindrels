@@ -46,7 +46,18 @@ const locks = (pts: [number, number, number][]) =>
 
 /** A slender camelid leg on a padded two-toed foot with dark nails. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: 13, fill: 'second', foot: 'sole', footLen: 32, toes: 2, claws: 'extra' });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: 13,
+    fill: 'second',
+    foot: 'sole',
+    footLen: 32,
+    toes: 2,
+    claws: 'extra',
+  });
 
 const dalafleece = form({
   id: 'dalafleece',
@@ -56,15 +67,30 @@ const dalafleece = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([40, -102], [44, -58], [40, -14], 13), ...leg([-64, -102], [-74, -58], [-62, -14], 15)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([40, -102], [44, -58], [40, -14], 13),
+      ...leg([-64, -102], [-74, -58], [-62, -14], 15),
+    ),
     pc('tail', 'tail1', 2, sub(tuft('base', [-84, -136], [-108, -106], 3, 22), 0.45)),
-    pc('legs', 'legFN', 3, ...leg([58, -98], [64, -56], [62, -14], 14), ...leg([-46, -98], [-58, -56], [-44, -14], 16)),
+    pc(
+      'legs',
+      'legFN',
+      3,
+      ...leg([58, -98], [64, -56], [62, -14], 14),
+      ...leg([-46, -98], [-58, -56], [-44, -14], 16),
+    ),
     px(
       'body',
       'body',
       4,
       fur,
-      pa('base', fleece('C80 -136 56 -164 12 -166C-40 -168 -100 -158 -98 -114', [-94, -104], [74, -104], 7, 34)),
+      pa(
+        'base',
+        fleece('C80 -136 56 -164 12 -166C-40 -168 -100 -158 -98 -114', [-94, -104], [74, -104], 7, 34),
+      ),
       ...locks([
         [-60, -136, 24],
         [-28, -142, 26],

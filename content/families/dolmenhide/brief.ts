@@ -18,7 +18,9 @@ export const brief: FamilyBrief = {
     'Rock: its hide is a fitted wall of many-sided stone blocks, its brow a single lintel stone; moss grows in the joints as on any old wall.',
   palette: { base: '#8C8798', second: '#E2DACA', accent: '#7FAA4E', extra: '#3C3742' },
   typeCueSlot: 'base',
-  shapeCues: { rock: 'many-sided fitted stone blocks with tight seams, an angular stepped ridge, a lintel brow' },
+  shapeCues: {
+    rock: 'many-sided fitted stone blocks with tight seams, an angular stepped ridge, a lintel brow',
+  },
   hook: 'a hide of tight-fitted many-sided stone blocks rising into a stepped shoulder hump',
   anchors: [
     'a towering shoulder hump sloping to the rump',

@@ -1,20 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  el,
-  form,
-  limb,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, form, limb, ln, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'dolmenhide';
 /** Lilac-grey stone, pale lime stockings and horns, moss in the joints, dark hooves and nose. */
@@ -57,7 +42,10 @@ const PROUD = [4, 10, 2, 12, 6, 9];
 function block(a: XY[], b: XY[], i: number, up: number) {
   const [p, q, s, t] = [a[i], a[i + 1], b[i + 1], b[i]] as [XY, XY, XY, XY];
   const m: XY = [(p[0] + q[0]) / 2 + 3, (p[1] + q[1]) / 2 - up];
-  return sub(po('base', p[0], p[1] - up * 0.4, m[0], m[1], q[0], q[1] - up * 0.4, s[0], s[1], t[0], t[1]), 0.55);
+  return sub(
+    po('base', p[0], p[1] - up * 0.4, m[0], m[1], q[0], q[1] - up * 0.4, s[0], s[1], t[0], t[1]),
+    0.55,
+  );
 }
 
 /** A staggered lower block: its top edge runs along MID across one upper joint. */
@@ -78,7 +66,8 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) => [
 ];
 
 /** A moss tuft hanging from a joint. */
-const moss = (x: number, y: number, s: number) => sub(tuft('accent', [x, y - 4], [x - 2, y + s], 3, s * 1.3), 0.4);
+const moss = (x: number, y: number, s: number) =>
+  sub(tuft('accent', [x, y - 4], [x - 2, y + s], 3, s * 1.3), 0.4);
 
 const outline = [...TOP, [76, -62], [30, -48], [-40, -46], [-106, -52]]
   .map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`)
@@ -92,7 +81,14 @@ const dolmenhide = form({
   palette,
   surface: 'stone',
   pieces: [
-    px('legsF', 'legFF', 1, stone, ...leg([40, -84], [46, -46], [44, -14], 24), ...leg([-84, -84], [-92, -46], [-86, -14], 25)),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      stone,
+      ...leg([40, -84], [46, -46], [44, -14], 24),
+      ...leg([-84, -84], [-92, -46], [-86, -14], 25),
+    ),
     px(
       'tail',
       'tail1',
@@ -114,7 +110,14 @@ const dolmenhide = form({
       moss(-78, -110, 14),
       moss(52, -122, 14),
     ),
-    px('legs', 'legFN', 4, stone, ...leg([56, -80], [62, -44], [60, -14], 26), ...leg([-66, -82], [-74, -44], [-66, -14], 27)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      stone,
+      ...leg([56, -80], [62, -44], [60, -14], 26),
+      ...leg([-66, -82], [-74, -44], [-66, -14], 27),
+    ),
     px(
       'horn',
       'earN',
@@ -131,7 +134,10 @@ const dolmenhide = form({
       stone,
       pa('base', 'M64 -104L100 -118L124 -100L132 -64L122 -34L92 -30L70 -50Z'),
       sub(po('base', 70, -112, 104, -124, 128, -100, 102, -92, 72, -96), 0.55),
-      sub(pa('second', 'M100 -62C116 -68 132 -62 134 -48C134 -36 124 -30 110 -30C98 -30 92 -40 94 -50Z'), 0.5),
+      sub(
+        pa('second', 'M100 -62C116 -68 132 -62 134 -48C134 -36 124 -30 110 -30C98 -30 92 -40 94 -50Z'),
+        0.5,
+      ),
       lw('M120 -54Q126 -56 128 -50', 0.7),
       ln('M100 -38Q112 -34 126 -38'),
       lw('M76 -86L84 -60', 0.6),

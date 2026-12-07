@@ -58,11 +58,19 @@ function fern(x0: number, y0: number, x1: number, y1: number, w: number, n: numb
     const cx = x0 + ux * len * t;
     const cy = y0 + uy * len * t;
     const lead = len * 0.06;
-    L.push(r(cx - uy * hw + ux * lead), r(cy + ux * hw + uy * lead), r(cx - uy * hw * 0.35), r(cy + ux * hw * 0.35));
+    L.push(
+      r(cx - uy * hw + ux * lead),
+      r(cy + ux * hw + uy * lead),
+      r(cx - uy * hw * 0.35),
+      r(cy + ux * hw * 0.35),
+    );
     R.unshift(r(cx + uy * hw * 0.35), r(cy - ux * hw * 0.35));
     R.unshift(r(cx + uy * hw + ux * lead), r(cy - ux * hw + uy * lead));
   }
-  return [sub(po('base', x0, y0, ...L, x1, y1, ...R), 0.45), lw(`M${x0} ${y0}L${r(x0 + (x1 - x0) * 0.85)} ${r(y0 + (y1 - y0) * 0.85)}`, 0.6)];
+  return [
+    sub(po('base', x0, y0, ...L, x1, y1, ...R), 0.45),
+    lw(`M${x0} ${y0}L${r(x0 + (x1 - x0) * 0.85)} ${r(y0 + (y1 - y0) * 0.85)}`, 0.6),
+  ];
 }
 
 /** A rhododendron blossom: five rounded petals and a pale throat. */
@@ -87,7 +95,18 @@ const leaf = (x: number, y: number, tx: number, ty: number, w: number, rib = tru
 ];
 
 const limbArm = (hip: XY, knee: XY, ankle: XY, t: number, s: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'second', foot: 'paw', footFill: 'extra', toes: 3, footLen: s * 3 });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: s,
+    fill: 'second',
+    foot: 'paw',
+    footFill: 'extra',
+    toes: 3,
+    footLen: s * 3,
+  });
 
 const vine: [number, number, number][] = [
   [-60, -104, 9],
@@ -109,7 +128,22 @@ const dewmantle = form({
   surface: 'fur',
   pieces: [
     pc('armF', 'armF', 1, ...limbArm([30, -164], [54, -100], [50, -22], 18, 13)),
-    pc('legsF', 'legBF', 1, ...limb({ hip: [-64, -94], knee: [-26, -64], ankle: [-58, -14], thigh: 22, shin: 13, fill: 'second', foot: 'sole', footFill: 'extra', footLen: 40 })),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...limb({
+        hip: [-64, -94],
+        knee: [-26, -64],
+        ankle: [-58, -14],
+        thigh: 22,
+        shin: 13,
+        fill: 'second',
+        foot: 'sole',
+        footFill: 'extra',
+        footLen: 40,
+      }),
+    ),
     px(
       'tail',
       'tail1',
@@ -125,7 +159,22 @@ const dewmantle = form({
       ...bloom(-66, -168, 10),
     ),
     px('body', 'body', 3, fur, el('base', -12, -126, 64, 50, -38), mk(el('second', 46, -132, 22, 34, -30))),
-    pc('legs', 'legBN', 4, ...limb({ hip: [-40, -90], knee: [2, -58], ankle: [-30, -14], thigh: 27, shin: 14, fill: 'second', foot: 'sole', footFill: 'extra', footLen: 46 })),
+    pc(
+      'legs',
+      'legBN',
+      4,
+      ...limb({
+        hip: [-40, -90],
+        knee: [2, -58],
+        ankle: [-30, -14],
+        thigh: 27,
+        shin: 14,
+        fill: 'second',
+        foot: 'sole',
+        footFill: 'extra',
+        footLen: 46,
+      }),
+    ),
     px(
       'mantle',
       'body',
@@ -138,7 +187,15 @@ const dewmantle = form({
       lw('M-20 -160Q-22 -136 -18 -116', 0.6),
       lw('M16 -176Q18 -156 20 -140', 0.6),
     ),
-    px('blooms', 'crest', 7, { surface: 'matte', role: 'feature' }, ...bloom(30, -178, 17), ...bloom(4, -192, 15), ...bloom(56, -144, 15)),
+    px(
+      'blooms',
+      'crest',
+      7,
+      { surface: 'matte', role: 'feature' },
+      ...bloom(30, -178, 17),
+      ...bloom(4, -192, 15),
+      ...bloom(56, -144, 15),
+    ),
     pc(
       'arm',
       'armN',

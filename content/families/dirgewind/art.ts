@@ -14,9 +14,9 @@ import {
   pa,
   pc,
   provenance,
-  tube,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -51,14 +51,25 @@ function wing(S: XY, T: XY, B: XY, n: number, streamers: [number, number][]) {
     const by = T[1] - ey * t;
     const f = 26 * (1 - t * 0.6);
     d += `L${r(bx + nx * f - (ex / len) * 8)} ${r(by + ny * f - (ey / len) * 8)}L${r(bx)} ${r(by)}`;
-    if (i <= 3) lines.push(lw(`M${r(bx - nx * 12)} ${r(by - ny * 12)}L${r(bx + nx * f * 0.8)} ${r(by + ny * f * 0.8)}`, 0.6));
+    if (i <= 3)
+      lines.push(
+        lw(`M${r(bx - nx * 12)} ${r(by - ny * 12)}L${r(bx + nx * f * 0.8)} ${r(by + ny * f * 0.8)}`, 0.6),
+      );
   }
   d += `L${B[0]} ${B[1]}Z`;
   const m: XY = [S[0] + (T[0] - S[0]) * 0.5, S[1] + (T[1] - S[1]) * 0.5];
   return [
     pa('second', d),
     sub(lf('second', S[0], S[1], m[0] + nx * 6, m[1] + ny * 6, 30, -6), 0.5),
-    ...feathers('second', [S[0] - 4, S[1] + 4], 160 + (T[1] < -240 ? 40 : 0), 200 + (T[1] < -240 ? 40 : 0), 3, 40, 14),
+    ...feathers(
+      'second',
+      [S[0] - 4, S[1] + 4],
+      160 + (T[1] < -240 ? 40 : 0),
+      200 + (T[1] < -240 ? 40 : 0),
+      3,
+      40,
+      14,
+    ),
     ...lines,
     ...streamers.map(([dx, dy], i) => {
       const x = T[0] - ex * 0.1 * i;
@@ -83,7 +94,16 @@ const dirgewind = form({
   cls: 'xl',
   palette,
   pieces: [
-    px('wingF', 'wingN', 1, plume, ...wing([10, -150], [-24, -266], [-24, -128], 4, [[-50, 8], [-44, 34]])),
+    px(
+      'wingF',
+      'wingN',
+      1,
+      plume,
+      ...wing([10, -150], [-24, -266], [-24, -128], 4, [
+        [-50, 8],
+        [-44, 34],
+      ]),
+    ),
     px('tail', 'tail1', 2, plume, ...feathers('second', [-14, -86], 136, 152, 4, 116, 18, { shrink: 0.12 })),
     pc(
       'legs',
@@ -91,7 +111,16 @@ const dirgewind = form({
       3,
       ca('second', 10, -40, 12, -7, 7, 6),
       ca('second', 34, -40, 38, -7, 7, 6),
-      ...claws('second', [[14, -10], [40, -10]], 18, 10, 0.3),
+      ...claws(
+        'second',
+        [
+          [14, -10],
+          [40, -10],
+        ],
+        18,
+        10,
+        0.3,
+      ),
       sub(el('base', 8, -52, 16, 22, 10), 0.5),
       sub(el('base', 32, -54, 16, 22, 10), 0.5),
     ),
@@ -107,7 +136,17 @@ const dirgewind = form({
       lw('M10 -120Q18 -114 26 -120', 0.6),
       lw('M24 -80Q32 -74 40 -80', 0.6),
     ),
-    px('wing', 'wingN', 5, { ...plume, role: 'hook' }, ...wing([8, -144], [-124, -212], [-44, -104], 5, [[-48, 10], [-46, 36], [-30, 58]])),
+    px(
+      'wing',
+      'wingN',
+      5,
+      { ...plume, role: 'hook' },
+      ...wing([8, -144], [-124, -212], [-44, -104], 5, [
+        [-48, 10],
+        [-46, 36],
+        [-30, 58],
+      ]),
+    ),
     px(
       'head',
       'head',

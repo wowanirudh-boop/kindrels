@@ -67,98 +67,11 @@ const head = (x: number, y: number, r: number, rot = 0) => [
   ci('base', x, y, r),
   mk(el('extra', x + r * 0.18, y + r * 0.5, r * 0.5, r * 0.32, rot)),
   ...muzzle('extra', x + r * 0.78, y + r * 0.38, r * 0.46, r * 0.34, { nose: 'second', rot: rot - 6 }),
-  lw(`M${rd(x + r * 0.3)} ${rd(y + r * 0.02)}Q${rd(x + r * 0.22)} ${rd(y + r * 0.4)} ${rd(x + r * 0.42)} ${rd(y + r * 0.62)}`, 0.7),
-  sub(tuft('base', [x - r * 0.7, y + r * 0.35], [x - r * 1.05, y + r * 0.7], 3, r * 0.6), 0.45),
-];
-
-const ears = (a: [number, number], b: [number, number], c: [number, number], d: [number, number], w: number) => [
-  ...earLeaf('extra', 'second', a, b, w),
-  ...earLeaf('extra', 'second', c, d, w),
-];
-
-const dashember = form({
-  id: 'dashember',
-  family,
-  plan: 'quadruped',
-  cls: 's',
-  palette,
-  surface: 'fur',
-  pieces: [
-    pc('legsF', 'legFF', 1, ...leg([30, -58], [36, -34], [32, -14], 12), ...leg([-52, -58], [-62, -34], [-54, -14], 14)),
-    px(
-      'tail',
-      'tail1',
-      2,
-      { ...fur, role: 'hook' },
-      ...tail(
-        [
-          [-56, -80, 14],
-          [-84, -90, 20],
-          [-104, -112, 24],
-          [-112, -140, 25],
-          [-104, -168, 23],
-          [-88, -186, 19],
-        ],
-        [-88, -184, -66, -228, 30],
-      ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.32 } },
-      el('base', -12, -70, 62, 34, -4),
-      sub(tuft('base', [36, -46], [30, -26], 3, 24), 0.45),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      4,
-      ...leg([46, -56], [52, -32], [48, -12], 14),
-      ...leg([-34, -60], [-48, -34], [-40, -12], 18),
-    ),
-    pc('earF', 'earF', 5, ...earLeaf('extra', 'second', [44, -130], [30, -160], 24, 4)),
-    px('head', 'head', 6, fur, ...head(62, -106, 36)),
-    pc('ear', 'earN', 7, ...earLeaf('extra', 'second', [72, -136], [84, -166], 24, -4)),
-  ],
-  eyes: {
-    style: 'round',
-    at: [
-      [70, -114],
-      [90, -116],
-    ],
-    size: 22,
-  },
-  head: [62, -106],
-  mouth: [100, -88],
-  center: [-12, -70],
-  motion: motion('breathe', 'pounce', 0.5, 0.035),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a bushy tail ringed with glowing embers, curled high with a flame tip',
-  k: 0.92,
-  dx: 12,
-  dy: -1.5,
-  batch: 'p03',
-});
-
-/** A raised forearm ending in a broad dark paw with claws pointing up. */
-const guard = (s: [number, number], e: [number, number], w: [number, number], t: number) => [
-  ca('base', s[0], s[1], e[0], e[1], t, t * 0.9),
-  sub(ca('second', e[0], e[1], w[0], w[1], t * 0.9, t * 0.85), 0.5),
-  sub(el('second', w[0] + 2, w[1] - 6, t * 1.25, t * 1.1), 0.5),
-  lw(`M${w[0] - 4} ${w[1] - 14}L${w[0] - 2} ${w[1] - 2}`, 0.7),
-  lw(`M${w[0] + 6} ${w[1] - 15}L${w[0] + 6} ${w[1] - 3}`, 0.7),
-  ...claws(
-    'extra',
-    [
-      [w[0] - 8, w[1] - 14],
-      [w[0] + 2, w[1] - 18],
-      [w[0] + 12, w[1] - 14],
-    ],
-    12,
-    -80,
-    0.3,
+  lw(
+    `M${rd(x + r * 0.3)} ${rd(y + r * 0.02)}Q${rd(x + r * 0.22)} ${rd(y + r * 0.4)} ${rd(x + r * 0.42)} ${rd(y + r * 0.62)}`,
+    0.7,
   ),
+  sub(tuft('base', [x - r * 0.7, y + r * 0.35], [x - r * 1.05, y + r * 0.7], 3, r * 0.6), 0.45),
 ];
 
 const dashbrawler = form({

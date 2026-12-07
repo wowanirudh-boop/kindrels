@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire', 'fighting'],
-      change: 'rears up on its hind legs into a boxing guard, both clawed forepaws raised; the tail flares behind',
+      change:
+        'rears up on its hind legs into a boxing guard, both clawed forepaws raised; the tail flares behind',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
     },
   ],

@@ -49,7 +49,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['air'],
-      change: 'a large glider in full flight, four limbs spread; the wider membrane is edged in pale cloud-white fur',
+      change:
+        'a large glider in full flight, four limbs spread; the wider membrane is edged in pale cloud-white fur',
       anatomy: ['wings', 'jaws', 'tail', 'claws', 'floating'],
     },
   ],

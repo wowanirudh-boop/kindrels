@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'water'],
-      change: 'base: a young crane with a short neck, a two-leaf seedling crest and three seedling tail plumes',
+      change:
+        'base: a young crane with a short neck, a two-leaf seedling crest and three seedling tail plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {

@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ci,
-  el,
-  form,
-  limb,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tuft,
-} from '../../art/plans/kit';
+import { ci, el, form, limb, ln, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'dimnook';
 /** Indigo-charcoal shag, a pale lavender mask and palms, lamp-gold eyes, deep shadow. */
@@ -22,12 +8,49 @@ const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 
 /** A shaggy limb: haunch, shin and a pale flat sole (foot) or palm (hand) with toe seams. */
-const shag = (hip: XY, knee: XY, ankle: XY, t: number, len: number, haunch = true, fill: 'base' | 'extra' = 'base') =>
-  limb({ hip, knee, ankle, thigh: t * 0.8, shin: t * 0.62, fill, foot: 'sole', footFill: 'second', footLen: len, toes: 3, haunch });
+const shag = (
+  hip: XY,
+  knee: XY,
+  ankle: XY,
+  t: number,
+  len: number,
+  haunch = true,
+  fill: 'base' | 'extra' = 'base',
+) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t * 0.8,
+    shin: t * 0.62,
+    fill,
+    foot: 'sole',
+    footFill: 'second',
+    footLen: len,
+    toes: 3,
+    haunch,
+  });
 
 /** A fringe of shag hanging from a limb or the body. */
 const fringe = (x: number, y: number, tx: number, ty: number, n: number, w: number) =>
   sub(tuft('base', [x, y], [tx, ty], n, w), 0.45);
+
+/** A shag mantle: an outer edge of swept-back pointed locks along `edge`, ragged at the hem. */
+function mantle(edge: XY[], c: XY, inner: string) {
+  const R = Math.round;
+  let d = `M${edge[0]?.[0]} ${edge[0]?.[1]}`;
+  for (let i = 1; i < edge.length; i++) {
+    const [ax, ay] = edge[i - 1] as XY;
+    const [bx, by] = edge[i] as XY;
+    const mx = (ax + bx) / 2;
+    const my = (ay + by) / 2;
+    const l = Math.hypot(mx - c[0], my - c[1]);
+    const ox = ((mx - c[0]) / l) * 14 + (bx - ax) * 0.25;
+    const oy = ((my - c[1]) / l) * 14 + (by - ay) * 0.25;
+    d += `Q${R(mx)} ${R(my)} ${R(mx + ox)} ${R(my + oy)}L${bx} ${by}`;
+  }
+  return `${d}${inner}Z`;
+}
 
 /** A knuckled fist resting on the ground: a pale-backed fist with knuckle seams. */
 const fist = (x: number, w: number, h: number) => [
@@ -81,14 +104,7 @@ const dimnook = form({
       ...shag([26, -132], [54, -86], [64, -26], 19, 36, false),
       fringe(50, -96, 42, -66, 3, 22),
     ),
-    px(
-      'head',
-      'head',
-      7,
-      fur,
-      ci('base', 40, -162, 36),
-      ...face(56, -154, 1),
-    ),
+    px('head', 'head', 7, fur, ci('base', 40, -162, 36), ...face(56, -154, 1)),
   ],
   eyes: {
     style: 'keen',
@@ -119,14 +135,36 @@ const dimvault = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('armF', 'armF', 1, ...shag([10, -172], [22, -112], [40, -36], 26, 30, false, 'extra'), ...fist(42, 46, 34)),
+    pc(
+      'armF',
+      'armF',
+      1,
+      ...shag([10, -172], [22, -112], [40, -36], 26, 30, false, 'extra'),
+      ...fist(42, 46, 34),
+    ),
     pc('legsF', 'legBN', 2, ...shag([-54, -80], [-30, -52], [-50, -14], 26, 54, true, 'extra')),
     px(
       'mantle',
       'crest',
       3,
       { surface: 'fur', role: 'hook' },
-      pa('extra', 'M66 -186C20 -236 -72 -214 -100 -150C-116 -112 -122 -60 -118 -4L-104 -26L-96 -2L-84 -24L-74 -4L-64 -30L-56 -12L-56 -64C-50 -120 -10 -168 40 -168Z'),
+      pa(
+        'extra',
+        mantle(
+          [
+            [66, -186],
+            [30, -208],
+            [-14, -210],
+            [-56, -194],
+            [-88, -160],
+            [-106, -114],
+            [-114, -60],
+            [-112, -4],
+          ],
+          [-10, -110],
+          'L-100 -24L-92 -2L-80 -24L-70 -4L-60 -30L-56 -12L-56 -64C-50 -120 -10 -168 40 -168',
+        ),
+      ),
       lw('M-60 -184Q-90 -130 -98 -40', 0.6),
       lw('M-24 -200Q-56 -150 -74 -76', 0.6),
       lw('M14 -204Q-18 -170 -36 -120', 0.6),
@@ -136,7 +174,10 @@ const dimvault = form({
       'body',
       4,
       fur,
-      pa('base', 'M62 -146C74 -190 22 -212 -22 -196C-62 -180 -78 -132 -70 -92C-62 -62 -22 -56 10 -64C42 -76 56 -110 62 -146Z'),
+      pa(
+        'base',
+        'M62 -146C74 -190 22 -212 -22 -196C-62 -180 -78 -132 -70 -92C-62 -62 -22 -56 10 -64C42 -76 56 -110 62 -146Z',
+      ),
       fringe(-30, -76, -38, -48, 4, 40),
       fringe(24, -84, 20, -58, 3, 30),
       lw('M30 -160Q44 -132 34 -104', 0.6),
@@ -166,7 +207,7 @@ const dimvault = form({
       [80, -150],
       [96, -152],
     ],
-    size: 19,
+    size: 20,
     iris: 'accent',
     lidFill: 'base',
     lid: 0.2,
@@ -178,8 +219,8 @@ const dimvault = form({
   anatomy: ['legs', 'hands', 'jaws'],
   hook: 'the shaggy hood grown into a long mantle sweeping from the brow to the ground',
   batch: 'p03',
-  k: 0.95,
-  dx: -4,
+  k: 0.93,
+  dx: -2,
 });
 
 export default {
