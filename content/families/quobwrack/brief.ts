@@ -57,7 +57,8 @@ export const brief: FamilyBrief = {
     'Roster: Dropod/Stiltsprout (plant plan, green); kept apart by the flat forked fronds, bladders and holdfast instead of leaves, a pod and stilt roots. The body is a stem, never a pod with a face.',
     'Archetypes avoided: a seaweed-haired sea monster; a walking kelp blob; a grass bulb on legs.',
   ],
-  nameNotes: 'Quob (a quaking bog or marsh, dialect) + wrack; Quob + tangle (an old coastal name for kelp). Shared root "Quob".',
+  nameNotes:
+    'Quob (a quaking bog or marsh, dialect) + wrack; Quob + tangle (an old coastal name for kelp). Shared root "Quob".',
   alternates: ['Wrackling', 'Bladdertang'],
   lore: 'After a storm, harbour children count the Quobtangles washed up on the slip, then watch them walk back into the sea.',
 };

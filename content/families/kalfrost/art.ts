@@ -1,8 +1,8 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
-  el,
   earLeaf,
+  el,
   form,
   lf,
   limb,
@@ -37,13 +37,31 @@ const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, t = 13, 
 
 /** A rime crystal: a small hexagon of ice. */
 const rime = (x: number, y: number, s: number) =>
-  sub(po('extra', x - s, y, x - s / 2, y - s * 0.87, x + s / 2, y - s * 0.87, x + s, y, x + s / 2, y + s * 0.87, x - s / 2, y + s * 0.87), 0.45);
+  sub(
+    po(
+      'extra',
+      x - s,
+      y,
+      x - s / 2,
+      y - s * 0.87,
+      x + s / 2,
+      y - s * 0.87,
+      x + s,
+      y,
+      x + s / 2,
+      y + s * 0.87,
+      x - s / 2,
+      y + s * 0.87,
+    ),
+    0.45,
+  );
 
 /** An icicle hanging from (x, y). */
 const icicle = (x: number, y: number, l: number) => sub(po('extra', x - 8, y, x + 8, y, x + 1, y + l), 0.45);
 
 /** A lichen tuft draping from a point towards `tip`. */
-const lichen = (base: XY, tip: XY, n: number, spread: number) => sub(tuft('accent', base, tip, n, spread), 0.45);
+const lichen = (base: XY, tip: XY, n: number, spread: number) =>
+  sub(tuft('accent', base, tip, n, spread), 0.45);
 
 /** Head: a grey-brown skull, a pale furred muzzle with a dark nose, an ear. */
 const head = (x: number, y: number, rx: number, ry: number, rot: number, m: number, ew = 20) => [
@@ -60,7 +78,14 @@ const kalfrost = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('legsF', 'legFF', 1, fur, ...leg([20, -84], [26, -52], [22, -18], 10, 7, 12), ...leg([-58, -84], [-66, -52], [-58, -18], 12, 7, 12)),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      fur,
+      ...leg([20, -84], [26, -52], [22, -18], 10, 7, 12),
+      ...leg([-58, -84], [-66, -52], [-58, -18], 12, 7, 12),
+    ),
     px('tail', 'tail1', 2, fur, sub(tuft('base', [-70, -108], [-90, -92], 3, 18), 0.45)),
     px(
       'body',
@@ -70,7 +95,14 @@ const kalfrost = form({
       el('base', -16, -100, 60, 32, -4),
       lw('M-50 -116Q-30 -126 -6 -124', 0.6),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([34, -80], [40, -50], [36, -18], 11, 7, 12), ...leg([-44, -82], [-52, -50], [-44, -18], 13, 7, 12)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...leg([34, -80], [40, -50], [36, -18], 11, 7, 12),
+      ...leg([-44, -82], [-52, -50], [-44, -18], 13, 7, 12),
+    ),
     px(
       'neck',
       'body',
@@ -92,7 +124,15 @@ const kalfrost = form({
     ),
     px('head', 'head', 7, fur, ...head(70, -156, 34, 28, 14, 20)),
   ],
-  eyes: { style: 'gentle', at: [[66, -164], [88, -160]], size: 24, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [66, -164],
+      [88, -160],
+    ],
+    size: 24,
+    iris: 'second',
+  },
   head: [70, -156],
   mouth: [100, -130],
   center: [-16, -100],
@@ -118,13 +158,26 @@ const kalrimstag = form({
       'earF',
       0,
       {},
-      beam([[84, -164, 6.5], [46, -184, 6], [8, -196, 6], [-24, -212, 6], [-40, -232, 6]]),
+      beam([
+        [84, -164, 6.5],
+        [46, -184, 6],
+        [8, -196, 6],
+        [-24, -212, 6],
+        [-40, -232, 6],
+      ]),
       tine([34, -188], [32, -226], 6),
       tine([-2, -200], [-8, -234], 6),
       lichen([20, -192], [16, -168], 3, 20),
       icicle(-22, -210, 20),
     ),
-    px('legsF', 'legFF', 1, fur, ...leg([40, -84], [48, -50], [40, -26], 12, 8, 13), ...leg([-66, -84], [-78, -50], [-66, -26], 15, 8, 13)),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      fur,
+      ...leg([40, -84], [48, -50], [40, -26], 12, 8, 13),
+      ...leg([-66, -84], [-78, -50], [-66, -26], 15, 8, 13),
+    ),
     px('tail', 'tail1', 2, fur, sub(tuft('base', [-84, -108], [-102, -88], 3, 20), 0.45)),
     px(
       'body',
@@ -135,7 +188,14 @@ const kalrimstag = form({
       lw('M-60 -118Q-30 -130 10 -128', 0.6),
       lw('M-78 -104Q-84 -90 -76 -76', 0.6),
     ),
-    px('legs', 'legFN', 4, fur, ...leg([54, -82], [62, -50], [54, -26], 13, 8.5, 13), ...leg([-50, -84], [-62, -50], [-50, -26], 16, 8.5, 13)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      ...leg([54, -82], [62, -50], [54, -26], 13, 8.5, 13),
+      ...leg([-50, -84], [-62, -50], [-50, -26], 16, 8.5, 13),
+    ),
     px(
       'neck',
       'body',
@@ -150,7 +210,13 @@ const kalrimstag = form({
       'crest',
       7,
       { role: 'hook' },
-      beam([[90, -166, 7], [66, -190, 6.5], [36, -206, 6.5], [8, -220, 6], [-6, -236, 6]]),
+      beam([
+        [90, -166, 7],
+        [66, -190, 6.5],
+        [36, -206, 6.5],
+        [8, -220, 6],
+        [-6, -236, 6],
+      ]),
       sub(lf('second', 90, -176, 124, -190, 18, -4), 0.45),
       tine([70, -186], [96, -222], 6),
       tine([44, -204], [56, -236], 6),
@@ -163,7 +229,15 @@ const kalrimstag = form({
       rime(58, -232, 8),
     ),
   ],
-  eyes: { style: 'gentle', at: [[92, -156], [112, -152]], size: 22, iris: 'second' },
+  eyes: {
+    style: 'gentle',
+    at: [
+      [92, -156],
+      [112, -152],
+    ],
+    size: 22,
+    iris: 'second',
+  },
   head: [94, -150],
   mouth: [120, -130],
   center: [-14, -100],

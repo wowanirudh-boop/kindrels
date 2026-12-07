@@ -67,7 +67,7 @@ function rim(d: Dome, n: number, h: number): Prim[] {
 const heather = (x: number, y: number, s: number) =>
   sub(tuft('accent', [x, y], [x + 2, y - 22 * s], 4, 26 * s), 0.45);
 const cotton = (x: number, y: number, h: number): Prim[] => [
-  ca('second', x, y, x + 2, y - h, 5.6, 5.6),
+  ca('second', x, y, x + 2, y - h, 6.4, 6.4),
   sub(tuft('extra', [x + 2, y - h + 4], [x + 4, y - h - 18], 3, 18), 0.4),
 ];
 
@@ -123,7 +123,7 @@ const legsPiece = {
   marking: { kind: 'spots', fill: 'base', n: 5, size: 0.12, seed: 4 },
 } as const;
 
-const d1: Dome = { cx: -10, yb: -40, a: 92, b: 82 };
+const d1: Dome = { cx: -14, yb: -40, a: 82, b: 68 };
 
 const quagback = form({
   id: 'quagback',
@@ -140,8 +140,8 @@ const quagback = form({
       ...farLeg([40, -42], [44, -26], [44, -14], 13, 11),
       ...farLeg([-60, -42], [-64, -26], [-62, -14], 13, 11),
     ),
-    pc('tail', 'tail1', 2, po('second', -90, -40, -112, -18, -84, -24)),
-    px('head', 'head', 2, { surface: 'matte' }, ...head(92, -66, 1.1, 56, -48)),
+    pc('tail', 'tail1', 2, po('second', -82, -40, -100, -18, -76, -24)),
+    px('head', 'head', 2, { surface: 'matte' }, ...head(84, -66, 1.2, 50, -46)),
     px(
       'legs',
       'legFN',
@@ -165,25 +165,25 @@ const quagback = form({
       'crest',
       5,
       { surface: 'fur' },
-      heather(-40, -114, 0.95),
-      heather(14, -118, 0.8),
-      heather(56, -92, 0.7),
-      ...cotton(-14, -118, 20),
-      ...cotton(-74, -86, 14),
+      heather(-42, -98, 0.95),
+      heather(12, -102, 0.8),
+      heather(50, -82, 0.7),
+      ...cotton(-16, -102, 28),
+      ...cotton(-72, -76, 18),
     ),
   ],
   eyes: {
-    style: 'stern',
+    style: 'bead',
     at: [
-      [92, -68],
-      [108, -69],
+      [86, -70],
+      [100, -71],
     ],
     size: 19,
     iris: 'base',
     lidFill: 'second',
   },
-  head: [92, -66],
-  mouth: [126, -56],
+  head: [84, -66],
+  mouth: [122, -54],
   center: [-10, -72],
   dx: -4,
   motion: motion('breathe', 'slam', 0.3, 0.02),
@@ -198,7 +198,7 @@ const stone = (x: number, y: number, w: number, h: number, rot: number): Prim[] 
 ];
 
 /** Low lichen-spotted rim stones: rounded grey boulders bedded along the barrow's foot. */
-const low = (x: number, y: number, rx: number, ry: number, rot: number) => sub(el('second', x, y, rx, ry, rot), 0.5);
+const low = (x: number, y: number, rx: number, ry: number, rot: number) => el('second', x, y, rx, ry, rot);
 
 /** Turf over the barrow's edge: a heather fringe hanging in pointed tufts over the rim. */
 function turf(x0: number, x1: number, y: number, n: number): Prim {
@@ -208,10 +208,10 @@ function turf(x0: number, x1: number, y: number, n: number): Prim {
     const x = x0 + i * st;
     dd += `Q${r1(x + st * 0.8)} ${y + 4} ${r1(x + st * 0.5)} ${y + 12}Q${r1(x + st * 0.25)} ${y + 2} ${r1(x)} ${y + 6}`;
   }
-  return sub(pa('accent', `${dd}Z`), 0.45);
+  return sub(pa('base', `${dd}Z`), 0.45);
 }
 
-const d2: Dome = { cx: -6, yb: -46, a: 102, b: 122 };
+const d2: Dome = { cx: -6, yb: -46, a: 94, b: 142 };
 
 const quagbarrow = form({
   id: 'quagbarrow',
@@ -234,11 +234,11 @@ const quagbarrow = form({
       'crest',
       2,
       { surface: 'stone', role: 'feature' },
-      ...stone(-42, -178, 30, 58, -8),
-      ...stone(-2, -192, 34, 68, 2),
-      ...stone(40, -172, 28, 50, 10),
+      ...stone(-38, -192, 30, 62, -8),
+      ...stone(0, -214, 34, 76, 2),
+      ...stone(38, -186, 28, 54, 10),
     ),
-    px('head', 'head', 3, { surface: 'matte' }, ...head(104, -70, 1.2, 66, -52)),
+    px('head', 'head', 3, { surface: 'matte' }, ...head(102, -76, 1.4, 62, -52)),
     px(
       'legs',
       'legFN',
@@ -266,34 +266,38 @@ const quagbarrow = form({
       'legBN',
       6,
       { surface: 'stone', marking: { kind: 'spots', fill: 'extra', n: 6, size: 0.18, seed: 3 } },
-      low(-92, -14, 18, 13, -10),
-      low(-8, -12, 16, 11, 0),
-      low(94, -14, 16, 12, 12),
+      low(-86, -70, 15, 12, -14),
+      low(-34, -64, 14, 11, 0),
+      low(22, -64, 14, 11, 6),
+      low(74, -70, 14, 12, 14),
     ),
     px(
       'tufts',
       'crest',
       7,
       { surface: 'fur' },
-      heather(-70, -134, 0.9),
-      heather(64, -126, 0.8),
-      ...cotton(-30, -162, 16),
+      heather(-66, -146, 0.9),
+      heather(60, -140, 0.8),
+      heather(-50, -68, 0.7),
+      heather(50, -66, 0.7),
+      ...cotton(-26, -180, 16),
     ),
   ],
   eyes: {
-    style: 'stern',
+    style: 'bead',
     at: [
-      [104, -72],
-      [122, -73],
+      [104, -82],
+      [121, -83],
     ],
-    size: 22,
+    size: 24,
     iris: 'base',
     lidFill: 'second',
   },
-  head: [104, -70],
-  mouth: [146, -58],
+  head: [102, -76],
+  mouth: [148, -62],
   center: [-10, -100],
-  k: 0.88,
+  k: 0.8,
+  dx: -4,
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['shell', 'legs', 'claws', 'beak', 'tail'],
   hook: 'a turfed barrow with earth strata on a peat-block rim, crowned with standing stones',

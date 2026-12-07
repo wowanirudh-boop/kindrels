@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   plan: 'ungulate',
   motion: 'breathe idle with a slow mane sway; lunge attack with the antlers',
   typeLogic:
-    'Ice: a winter animal with a frosted coat, rime crystals and icicles on its antlers. Grass: lichen and frost-moss grow on the velvet antlers, the reindeer\'s own winter food.',
+    "Ice: a winter animal with a frosted coat, rime crystals and icicles on its antlers. Grass: lichen and frost-moss grow on the velvet antlers, the reindeer's own winter food.",
   palette: { base: '#D8D2C4', second: '#7C6A56', accent: '#8FAE48', extra: '#BCE2EE' },
   typeCueSlot: 'extra',
   shapeCues: {
@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ice', 'grass'],
-      change: 'base: a big-headed calf on long legs with two velvet nub antlers tufted with lichen and a rime crystal',
+      change:
+        'base: a big-headed calf on long legs with two velvet nub antlers tufted with lichen and a rime crystal',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
     {

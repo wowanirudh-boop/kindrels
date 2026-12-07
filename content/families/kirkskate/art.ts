@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { form, lf, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'kirkskate';
 /** Pale lilac-grey, a moon-pale underside, stained-glass gold light, slate thorns and tendrils. */
@@ -38,7 +38,9 @@ const disc = (s: XY, f: XY, t: XY, n: XY, bf: XY, bn: XY, len: number, lf0: numb
 
 /** Thorns along a line: small slate triangles leaning back, as sub-parts. */
 const thorns = (pts: XY[], s: number) =>
-  pts.map(([x, y]) => sub(po('extra', x - s * 0.6, y + 2, x - s * 0.5, y - s * 1.1, x + s * 0.55, y + 2), 0.4));
+  pts.map(([x, y]) =>
+    sub(po('extra', x - s * 0.6, y + 2, x - s * 0.5, y - s * 1.1, x + s * 0.55, y + 2), 0.4),
+  );
 
 /** A pointed lancet window of light (a mark): a tall pointed arch standing on (x, y). */
 const lancet = (x: number, y: number, w: number, h: number) =>
@@ -69,17 +71,43 @@ const kirkskate = form({
       'tendrils',
       'tail1',
       0,
-      tendril([[-20, -196, 5.8], [-48, -204, 5.8], [-74, -194, 5.8], [-98, -202, 5.8], [-110, -192, 5.8]]),
-      tendril([[0, -38, 5.8], [-28, -30, 5.8], [-54, -42, 5.8], [-80, -34, 5.8], [-92, -44, 5.8]]),
+      tendril([
+        [-20, -196, 5.8],
+        [-48, -204, 5.8],
+        [-74, -194, 5.8],
+        [-98, -202, 5.8],
+        [-110, -192, 5.8],
+      ]),
+      tendril([
+        [0, -38, 5.8],
+        [-28, -30, 5.8],
+        [-54, -42, 5.8],
+        [-80, -34, 5.8],
+        [-92, -44, 5.8],
+      ]),
     ),
     px(
       'tail',
       'tail1',
       1,
       {},
-      pa('base', tube([[-46, -120, 13], [-80, -120, 10], [-106, -130, 7], [-122, -148, 5.6]])),
+      pa(
+        'base',
+        tube([
+          [-46, -120, 13],
+          [-80, -120, 10],
+          [-106, -130, 7],
+          [-122, -148, 5.6],
+        ]),
+      ),
       sub(lf('base', -96, -126, -114, -146, 12, -2), 0.45),
-      ...thorns([[-64, -130], [-82, -130]], 10),
+      ...thorns(
+        [
+          [-64, -130],
+          [-82, -130],
+        ],
+        10,
+      ),
     ),
     px(
       'disc',
@@ -87,7 +115,14 @@ const kirkskate = form({
       2,
       { role: 'hook', belly: { fill: 'second', depth: 0.16 } },
       disc([124, -124], [-24, -198], [-56, -122], [0, -36], [50, -150], [66, -86], 36, [1, 0.55], [0.6, 1]),
-      ...thorns([[-30, -132], [-12, -136], [6, -138]], 10),
+      ...thorns(
+        [
+          [-30, -132],
+          [-12, -136],
+          [6, -138],
+        ],
+        10,
+      ),
       lw('M20 -144Q0 -168 -14 -186', 0.6),
       lw('M20 -112Q14 -80 6 -48', 0.6),
       lw('M-6 -110Q-20 -92 -34 -80', 0.6),
@@ -95,7 +130,15 @@ const kirkskate = form({
     ),
     px('lobes', 'head', 3, {}, ...lobes(110, -116, 24)),
   ],
-  eyes: { style: 'round', at: [[54, -138], [78, -138]], size: 30, iris: 'extra' },
+  eyes: {
+    style: 'round',
+    at: [
+      [54, -138],
+      [78, -138],
+    ],
+    size: 30,
+    iris: 'extra',
+  },
   head: [64, -130],
   mouth: [112, -112],
   center: [10, -120],
@@ -118,22 +161,54 @@ const kirkwraith = form({
       'tail1',
       1,
       {},
-      pa('base', tube([[-62, -124, 15], [-96, -120, 11], [-122, -102, 7], [-130, -74, 5.5]])),
+      pa(
+        'base',
+        tube([
+          [-62, -124, 15],
+          [-96, -120, 11],
+          [-122, -102, 7],
+          [-130, -74, 5.5],
+        ]),
+      ),
       sub(lf('base', -118, -106, -132, -82, 12, 3), 0.45),
-      ...thorns([[-80, -136], [-98, -132], [-114, -122]], 10),
+      ...thorns(
+        [
+          [-80, -136],
+          [-98, -132],
+          [-114, -122],
+        ],
+        10,
+      ),
     ),
     px(
       'disc',
       'body',
       2,
       { role: 'hook', belly: { fill: 'second', depth: 0.14 } },
-      disc([132, -128], [-34, -242], [-70, -124], [6, -16], [56, -170], [74, -76], 56, [1, 0.6, 0.85, 0.45], [0.5, 0.8, 0.55, 1]),
+      disc(
+        [132, -128],
+        [-34, -242],
+        [-70, -124],
+        [6, -16],
+        [56, -170],
+        [74, -76],
+        56,
+        [1, 0.6, 0.85, 0.45],
+        [0.5, 0.8, 0.55, 1],
+      ),
       lancet(-16, -172, 7, 26),
       lancet(2, -176, 7, 30),
       lancet(4, -58, 7, 26),
       lancet(22, -62, 7, 34),
       lancet(40, -66, 7, 26),
-      ...thorns([[-44, -136], [-24, -140], [-4, -142]], 10),
+      ...thorns(
+        [
+          [-44, -136],
+          [-24, -140],
+          [-4, -142],
+        ],
+        10,
+      ),
       lw('M30 -150Q0 -190 -22 -226', 0.6),
       lw('M-10 -146Q-36 -168 -56 -184', 0.6),
       lw('M60 -112Q40 -70 14 -28', 0.6),
@@ -142,7 +217,15 @@ const kirkwraith = form({
     ),
     px('lobes', 'head', 3, {}, ...lobes(118, -120, 24)),
   ],
-  eyes: { style: 'oval', at: [[62, -140], [84, -140]], size: 24, iris: 'extra' },
+  eyes: {
+    style: 'oval',
+    at: [
+      [62, -140],
+      [84, -140],
+    ],
+    size: 24,
+    iris: 'extra',
+  },
   head: [72, -134],
   mouth: [120, -116],
   center: [10, -126],
