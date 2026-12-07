@@ -1003,7 +1003,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rheokit:
     'A river-current dragon modelled on the gharial: a long, low, sprawling crocodilian with a needle-thin snout lined with fine interlocking teeth. On the snout tip grows a bulbous knob, a glazed copper-and-porcelain insulator bulb that gathers lightning from storm clouds over the river. Paired copper-tipped keel scutes run down its back, and its flat paddle tail carries a crest of short fins. A forge-hearted branch lies by the foundry outflows, soot-black, its scute rows glowing like embers.',
-  rheowyrm: 'Swims in an S-curve, side on, the long needle snout held straight forward.',
+  rheowyrm:
+    'Sprawls long and low, belly down with its legs out to the sides and the long needle snout held straight forward.',
   rheostorm:
     'Rears its front half high out of the river, braced on its hind legs and the curled paddle tail, jaws open to the sky. Ferry crews on the storm rivers below Sky Shelf leave the copper caps on their mooring posts, because a Rheokit basking there draws the lightning down into the water instead of onto the boats.',
   rheoblaze:
