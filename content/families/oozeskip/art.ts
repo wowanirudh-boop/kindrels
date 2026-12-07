@@ -1,365 +1,395 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  form,
-  lf,
-  lw,
-  mk,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, el, form, lf, limb, lw, mk, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'oozeskip';
 type XY = [number, number];
-type P3 = [number, number, number];
-type S = 'base' | 'second' | 'accent' | 'extra';
-/** Olive skin, pale mud cream, blue sail spots (water), an orange sail rim. */
-const palette = { base: '#8FA05A', second: '#E6D6A8', accent: '#3B8FE0', extra: '#E86A3C' };
-/** Sulphur branch: lichen olive-grey, pale mineral, sulphur crystals, poison violet. */
+type T = (x: number, y: number) => XY;
+/** Algae-olive coarse fur, pale wallow mud, blue water, dark nose leather and hooves. */
+const palette = { base: '#8FA05A', second: '#E6D6A8', accent: '#3B8FE0', extra: '#5E4A34' };
+/** Sulphur branch: lichen olive-grey fur, pale mineral, sulphur crystals, poison violet steam. */
 const crustPal = { base: '#7B8560', second: '#D8D0B4', accent: '#E6D33A', extra: '#8C5AA8' };
-const r = Math.round;
+const R = Math.round;
+const fur = { surface: 'fur' } as const;
+
+/** Local frame at (ox, oy), rotated `deg` (clockwise on screen) and scaled `s`. */
+const frame =
+  (ox: number, oy: number, deg: number, s: number): T =>
+  (x, y) => {
+    const a = (deg * Math.PI) / 180;
+    return [R(ox + s * (x * Math.cos(a) - y * Math.sin(a))), R(oy + s * (x * Math.sin(a) + y * Math.cos(a)))];
+  };
+const P = (t: T, x: number, y: number) => t(x, y).join(' ');
 
 /**
- * The sail dorsal fin from the rear base `a` up to the top `t` and down to the front base `b`: a rim
- * in `rim`, the membrane inset over it, fin rays and spots.
+ * The capybara head in a local frame (facing right, about 100 units long): a blunt, deep, boxy
+ * muzzle; a nose pad high at the front; the eye and small round ear set high on the top line, so
+ * they stay above water. `morrillo` adds the bull's dark scent gland on top of the snout.
  */
-function sail(a: XY, t: XY, b: XY, rim: S, spot: S, spots: XY[]): Prim[] {
-  const d = (dy: number) =>
-    `M${a[0]} ${a[1]}C${r(a[0] - 8)} ${r(t[1] + 30 + dy)} ${r(t[0] - 24)} ${r(t[1] + dy)} ${t[0]} ${t[1] + dy}C${r(t[0] + 30)} ${r(t[1] + dy)} ${r(b[0] + 4)} ${r(b[1] - 30)} ${b[0]} ${b[1]}Z`;
-  const rays: Prim[] = [0.25, 0.5, 0.75].map((f) => {
-    const x = r(a[0] + (b[0] - a[0]) * f);
-    const y = r(a[1] + (b[1] - a[1]) * f);
-    return lw(`M${x} ${y}L${r(x + (t[0] - x) * 0.85 + 6 * (f - 0.5))} ${r(y + (t[1] + 10 - y) * 0.85)}`, 0.6);
+function head(t: T, morrillo = false): { skull: Prim[]; ear: Prim[]; eyes: XY[]; mouth: XY } {
+  const k = scaleOf(t);
+  const g = angOf(t);
+  const skull: Prim[] = [
+    pa(
+      'base',
+      `M${P(t, -40, -28)}C${P(t, -20, -42)} ${P(t, 40, -40)} ${P(t, 64, -32)}C${P(t, 78, -27)} ${P(t, 82, -14)} ${P(t, 80, 2)}C${P(t, 78, 18)} ${P(t, 66, 26)} ${P(t, 48, 26)}C${P(t, 18, 28)} ${P(t, -20, 26)} ${P(t, -36, 14)}C${P(t, -50, 2)} ${P(t, -50, -18)} ${P(t, -40, -28)}Z`,
+    ),
+    // Deep cheek and the long jaw line.
+    lw(`M${P(t, -16, -16)}Q${P(t, -26, 8)} ${P(t, -8, 22)}`, 0.6),
+    lw(`M${P(t, 78, 8)}Q${P(t, 64, 16)} ${P(t, 44, 14)}`, 0.8),
+    // Nose pad high on the blunt front, with a nostril slit.
+    sub(el('extra', ...t(72, -24), R(11 * k), R(7.5 * k), g + 20), 0.45),
+    lw(`M${P(t, 68, -26)}l${R(6 * k)} ${R(3 * k)}`, 0.7),
+  ];
+  if (morrillo) skull.push(sub(el('extra', ...t(36, -38), R(18 * k), R(8 * k), g), 0.5));
+  const ear: Prim[] = [
+    sub(el('base', ...t(-30, -38), R(12 * k), R(14 * k), g), 0.5),
+    mk(el('extra', ...t(-29, -40), R(8 * k), R(9.5 * k), g)),
+  ];
+  return { skull, ear, eyes: [t(2, -28), t(16, -31)], mouth: t(70, 12) };
+}
+const scaleOf = (t: T) => {
+  const [a, b] = t(0, 0);
+  const [c, d] = t(100, 0);
+  return Math.hypot(c - a, d - b) / 100;
+};
+const angOf = (t: T) => {
+  const [a, b] = t(0, 0);
+  const [c, d] = t(100, 0);
+  return R((Math.atan2(d - b, c - a) * 180) / Math.PI);
+};
+
+/** Coarse fur seams: short hooked strokes. */
+const seams = (pts: [number, number, number][]) =>
+  pts.map(([x, y, r]) => lw(`M${x - r} ${y - r * 0.4}Q${x} ${y + r * 0.5} ${x + r} ${y}`, 0.6));
+
+/** A stocky leg with a webbed, blunt-nailed foot. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number, foot: 'paw' | 'sole' = 'paw', len = 2.4) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.55,
+    fill: 'base',
+    foot,
+    footLen: t * 0.55 * len,
+    toes: 3,
+    claws: 'extra',
   });
-  return [pa(rim, d(0)), mk(pa('base', d(9))), ...rays, ...spots.map(([x, y]) => mk(ci(spot, x, y, 6)))];
-}
 
-/** A fan of fin rays from `c` between angles a0 and a1 (degrees, 0 = right, 90 = down), scalloped. */
-function fan(fill: S, c: XY, R: number, a0: number, a1: number, n: number): Prim[] {
-  const pts: number[] = [c[0], c[1]];
-  const rays: Prim[] = [];
-  for (let i = 0; i <= 2 * n; i++) {
-    const a = ((a0 + ((a1 - a0) * i) / (2 * n)) * Math.PI) / 180;
-    const rr = i % 2 ? R * 0.84 : R;
-    pts.push(r(c[0] + Math.cos(a) * rr), r(c[1] + Math.sin(a) * rr));
-    if (i % 2 === 0 && i > 0 && i < 2 * n)
-      rays.push(
-        lw(
-          `M${r(c[0] + Math.cos(a) * R * 0.3)} ${r(c[1] + Math.sin(a) * R * 0.3)}L${r(c[0] + Math.cos(a) * R * 0.86)} ${r(c[1] + Math.sin(a) * R * 0.86)}`,
-          0.55,
-        ),
-      );
-  }
-  return [po(fill, ...pts), ...rays];
-}
-
-interface Fish {
-  id: string;
-  cls: 'xs' | 's' | 'm';
-  pal: typeof palette;
-  body: P3[];
-  head: [number, number, number, number, number];
-  bulbs: [XY, XY, number];
-  eyes: { style: 'round' | 'stern'; size: number };
-  mouth: [number, number, number];
-  gill: string;
-  sail: [XY, XY, XY, S, S, XY[]];
-  shards?: Prim[];
-  pect: [XY, XY, number, number, number];
-  pectF: [XY, XY, number, number, number];
-  caudal: [XY, number, number, number];
-  dorsal: [XY, XY, number];
-  extra?: ReturnType<typeof px>[];
-  surface: 'glossy' | 'stone';
-  hook: string;
-  attack: 'pounce' | 'slam';
-  k: number;
-  dx?: number;
-}
-
-/** A pectoral fin: a short fleshy lobe and a rayed fan propped on the ground. */
-const pectFin = ([s, c, R, a0, a1]: [XY, XY, number, number, number]) => [
-  ca('base', s[0], s[1], c[0], c[1], R * 0.42, R * 0.36),
-  ...fan('base', c, R, a0, a1, 3).map((p, i) => (i === 0 ? sub(p, 0.5) : p)),
+/** A folded or paddling foreleg: upper arm, forearm and a round webbed paw at `paw`. */
+const arm = (sh: XY, elb: XY, paw: XY, t: number, ang = 0) => [
+  ca('base', sh[0], sh[1], elb[0], elb[1], t, t * 0.8),
+  sub(ca('base', elb[0], elb[1], paw[0], paw[1], t * 0.8, t * 0.65), 0.5),
+  sub(el('base', paw[0], paw[1], t * 1.05, t * 0.72, ang), 0.5),
+  lw(`M${paw[0] + t * 0.3} ${paw[1] - t * 0.5}l${R(t * 0.4)} ${R(t * 0.5)}`, 0.6),
 ];
 
-function fish(o: Fish) {
-  const [hx, hy, hrx, hry, hrot] = o.head;
-  const [b1, b2, br] = o.bulbs;
-  const [mx, my, ml] = o.mouth;
-  const [cc, cR, ca0, ca1] = o.caudal;
-  const crust = o.pal === crustPal;
-  return form({
-    id: o.id,
-    family,
-    batch: 'P10',
-    plan: 'pinniped',
-    cls: o.cls,
-    palette: o.pal,
-    surface: o.surface,
-    pieces: [
-      pc('pectF', 'legFF', 1, ...pectFin(o.pectF)),
-      pc(
-        'tail',
-        'tail1',
-        1,
-        ...fan('base', cc, cR, ca0, ca1, 3),
-        sub(lf('base', o.dorsal[0][0], o.dorsal[0][1], o.dorsal[1][0], o.dorsal[1][1], o.dorsal[2], -3), 0.5),
-      ),
-      px('sail', 'body', 2, { role: 'hook' }, ...sail(...o.sail), ...(o.shards ?? [])),
-      px(
-        'body',
-        'body',
-        3,
-        {
-          surface: o.surface,
-          belly: { fill: 'second', depth: 0.26 },
-          marking: {
-            kind: 'spots',
-            fill: crust ? 'extra' : 'accent',
-            n: 6,
-            size: 0.05,
-            seed: 4,
-            area: [0.1, 0.05, 0.7, 0.45],
-          },
-        },
-        pa('base', tube(o.body)),
-        el('base', hx, hy, hrx, hry, hrot),
-      ),
-      ...(o.extra ?? []),
-      px(
-        'head',
-        'head',
-        5,
-        { surface: o.surface },
-        sub(ci('base', b1[0], b1[1], br), 0.5),
-        sub(ci('base', b2[0], b2[1], br), 0.5),
-        lw(o.gill, 0.8),
-        lw(`M${mx} ${my}Q${r(mx - ml * 0.45)} ${r(my + ml * 0.16)} ${r(mx - ml)} ${r(my + ml * 0.1)}`, 0.9),
-        lw(
-          `M${r(mx - ml * 0.94)} ${r(my - ml * 0.06)}Q${r(mx - ml * 1.08)} ${r(my + ml * 0.1)} ${r(mx - ml * 0.94)} ${r(my + ml * 0.24)}`,
-          0.6,
-        ),
-      ),
-      pc('pect', 'legFN', 6, ...pectFin(o.pect), sub(el('base', o.body[2]?.[0] ?? 0, -9, 15, 8, -10), 0.5)),
-    ],
-    eyes: { style: o.eyes.style, at: [b1, b2], size: o.eyes.size, iris: 'accent' },
-    head: [hx, hy],
-    mouth: [mx, my],
-    center: [o.body[2]?.[0] ?? 0, o.body[2]?.[1] ?? -40],
-    motion: motion(o.cls === 'm' ? 'breathe' : 'bob', o.attack, 0.5, 0.035),
-    anatomy: ['fins', 'jaws', 'tail'],
-    hook: o.hook,
-    k: o.k,
-    dx: o.dx ?? 0,
-  });
-}
+/** A water drop (leaf pointing up-out from `a` to `b`). */
+const drop = (a: XY, b: XY, w: number) => sub(lf('accent', a[0], a[1], b[0], b[1], w, 0), 0.4);
 
-const oozeskip = fish({
+/* ---------------------------------------------------------------------------------------------
+ * Oozeskip: a pup skipping through the shallows, nose up, front feet tucked mid-hop.
+ * ------------------------------------------------------------------------------------------- */
+const tS = frame(60, -122, -14, 0.86);
+const hS = head(tS);
+const oozeskip = form({
   id: 'oozeskip',
+  family,
+  plan: 'quadruped',
+  batch: 'P10',
   cls: 'xs',
-  pal: palette,
-  body: [
-    [-104, -18, 6],
-    [-72, -24, 14],
-    [-34, -34, 24],
-    [4, -42, 30],
-    [40, -46, 32],
-  ],
-  head: [70, -46, 44, 30, -4],
-  bulbs: [[56, -78], [78, -80], 15],
-  eyes: { style: 'round', size: 24 },
-  mouth: [112, -38, 40],
-  gill: 'M40 -70Q52 -48 40 -18',
-  sail: [
-    [-62, -44],
-    [-34, -130],
-    [14, -72],
-    'extra',
-    'accent',
-    [
-      [-40, -96],
-      [-20, -80],
-    ],
-  ],
-  pect: [[46, -26], [64, -31], 30, 0, 110],
-  pectF: [[26, -30], [42, -28], 24, 10, 110],
-  caudal: [[-100, -20], 36, 145, 225],
-  dorsal: [[-56, -38], [-92, -20], 12],
-  surface: 'glossy',
-  hook: 'a spotted sail fin over a chubby mudskipper, bulging eyes on top of the head',
-  attack: 'pounce',
-  k: 0.95,
-  dx: 10,
-});
-
-const oozegill = fish({
-  id: 'oozegill',
-  cls: 's',
-  pal: palette,
-  body: [
-    [-108, -16, 6],
-    [-76, -22, 14],
-    [-38, -34, 24],
-    [0, -48, 30],
-    [32, -62, 32],
-  ],
-  head: [64, -72, 44, 30, -18],
-  bulbs: [[50, -102], [72, -110], 14],
-  eyes: { style: 'round', size: 22 },
-  mouth: [104, -72, 38],
-  gill: 'M34 -96Q48 -72 34 -46',
-  sail: [
-    [-66, -40],
-    [-42, -168],
-    [4, -84],
-    'extra',
-    'accent',
-    [
-      [-48, -128],
-      [-32, -110],
-      [-16, -94],
-    ],
-  ],
-  pect: [[52, -42], [70, -30], 30, 0, 110],
-  pectF: [[24, -50], [46, -28], 24, 10, 110],
-  caudal: [[-106, -20], 34, 145, 225],
-  dorsal: [[-64, -38], [-102, -22], 12],
-  extra: [
-    px(
-      'gills',
-      'head',
-      4,
-      { role: 'feature' },
-      sub(tuft('accent', [32, -90], [4, -104], 3, 28), 0.5),
-      sub(tuft('accent', [30, -64], [2, -56], 3, 26), 0.5),
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([-72, -66], [-62, -38], [-84, -12], 22),
+      ...arm([14, -86], [34, -60], [50, -70], 12, -30),
     ),
-  ],
-  surface: 'glossy',
-  hook: 'a tall spotted sail fin, the head reared on pectoral fins, blue gill frills',
-  attack: 'pounce',
-  k: 0.96,
-  dx: 14,
-});
-
-const oozebarrow = fish({
-  id: 'oozebarrow',
-  cls: 'm',
-  pal: palette,
-  body: [
-    [-108, -26, 8],
-    [-76, -34, 20],
-    [-34, -48, 34],
-    [10, -58, 40],
-    [46, -62, 42],
-  ],
-  head: [78, -62, 48, 38, -4],
-  bulbs: [[64, -98], [90, -100], 16],
-  eyes: { style: 'round', size: 22 },
-  mouth: [124, -54, 56],
-  gill: 'M44 -94Q60 -66 46 -28',
-  sail: [
-    [-86, -50],
-    [-50, -212],
-    [20, -100],
-    'extra',
-    'accent',
-    [
-      [-58, -168],
-      [-42, -140],
-      [-24, -118],
-      [-72, -118],
-    ],
-  ],
-  pect: [[56, -34], [80, -30], 30, 0, 110],
-  pectF: [[34, -40], [54, -28], 24, 10, 110],
-  caudal: [[-104, -28], 34, 145, 220],
-  dorsal: [[-82, -48], [-106, -30], 14],
-  extra: [
+    pc('ear', 'earN', 2, ...hS.ear),
     px(
-      'mud',
       'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.3 } },
+      el('base', -16, -80, 70, 48, -22),
+      ...seams([
+        [-58, -78, 9],
+        [-28, -104, 10],
+        [4, -112, 9],
+        [-30, -70, 10],
+      ]),
+    ),
+    pc(
+      'legs',
+      'legFN',
       4,
-      {
-        surface: 'matte',
-        role: 'feature',
-        marking: { kind: 'dapples', fill: 'base', n: 4, size: 0.18, seed: 2 },
-      },
-      pa(
-        'second',
-        'M-116 0Q-110 -22 -90 -18Q-78 -34 -58 -22Q-42 -36 -20 -24Q0 -36 20 -22Q40 -30 52 -14Q76 -22 90 -8Q102 -10 106 0Z',
-      ),
+      ...leg([-50, -62], [-34, -38], [-54, -12], 25),
+      ...arm([28, -82], [52, -60], [70, -72], 13, -30),
+    ),
+    px('head', 'head', 5, fur, ...hS.skull),
+    px(
+      'splash',
+      'root',
+      6,
+      { surface: 'glossy', role: 'hook' },
+      pa('accent', 'M-116 0C-110 -12 -70 -14 -30 -12C4 -10 20 -6 24 0Z'),
+      drop([-96, -14], [-118, -42], 14),
+      drop([-82, -16], [-92, -50], 13),
+      drop([-104, -10], [-128, -22], 13),
+      lw('M-90 -5Q-60 -9 -26 -5', 0.6),
     ),
   ],
-  surface: 'glossy',
-  hook: 'a huge spotted sail over a heavy wide-mouthed fish-beast wallowing in a mud mound',
-  attack: 'slam',
-  k: 0.9,
-  dx: 4,
-});
-
-/** A sulphur crystal cluster: angular shards rising from a base point. */
-const shards = (x: number, y: number, h: number, lean = 0) => [
-  sub(po('accent', x - 8, y, x - 10 + lean, y - h * 0.7, x + lean, y - h, x + 8, y), 0.45),
-  sub(po('accent', x + 2, y, x + 10 + lean, y - h * 0.6, x + 14, y), 0.45),
-];
-
-const oozecrust = fish({
-  id: 'oozecrust',
-  cls: 'm',
-  pal: crustPal,
-  body: [
-    [-104, -16, 7],
-    [-72, -24, 16],
-    [-32, -36, 26],
-    [6, -46, 32],
-    [42, -52, 34],
-  ],
-  head: [72, -54, 46, 32, -6],
-  bulbs: [[58, -86], [82, -88], 15],
-  eyes: { style: 'stern', size: 22 },
-  mouth: [116, -48, 42],
-  gill: 'M42 -80Q56 -56 42 -22',
-  sail: [
-    [-82, -36],
-    [-48, -140],
-    [14, -78],
-    'second',
-    'extra',
-    [
-      [-52, -104],
-      [-32, -94],
-      [-12, -84],
-    ],
-  ],
-  shards: [
-    ...shards(-76, -104, 36, -12),
-    ...shards(-54, -132, 56, -2),
-    ...shards(-28, -132, 48, 8),
-    ...shards(-4, -108, 34, 12),
-    ...shards(-92, -34, 24, -8),
-  ],
-  pect: [[50, -28], [68, -30], 28, 0, 110],
-  pectF: [[30, -34], [46, -28], 22, 10, 110],
-  caudal: [[-100, -20], 34, 145, 222],
-  dorsal: [[-78, -32], [-98, -20], 12],
-  surface: 'stone',
-  hook: 'a sail fin crusted with sulphur crystals and violet poison spots, eyes bulging on top',
-  attack: 'slam',
-  k: 0.94,
+  eyes: { style: 'round', at: hS.eyes, size: 20 },
+  head: [58, -124],
+  mouth: hS.mouth,
+  center: [-16, -80],
+  motion: motion('bob', 'pounce', 0.5, 0.035),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a round algae-olive water pup skipping nose-up through a splash, a big blunt boxy muzzle',
+  k: 0.92,
   dx: 2,
 });
 
+/* ---------------------------------------------------------------------------------------------
+ * Oozewade: swimming half-submerged, long and level; only the top line of head, eyes, ears and
+ * nose rides above a ripple ring, the legs paddle below.
+ * ------------------------------------------------------------------------------------------- */
+const tW = frame(54, -98, -24, 0.95);
+const hW = head(tW);
+const oozewade = form({
+  id: 'oozewade',
+  family,
+  plan: 'quadruped',
+  batch: 'P10',
+  cls: 's',
+  palette,
+  surface: 'fur',
+  pieces: [
+    px(
+      'ringB',
+      'root',
+      0,
+      { surface: 'glossy' },
+      pa('accent', 'M-104 -4C-90 -30 100 -32 120 -6C100 -8 -84 -8 -104 -4Z'),
+    ),
+    // A hind foot kicking up through the surface behind it.
+    pc('legsF', 'legFF', 1, ...arm([-76, -4], [-90, -24], [-98, -42], 13, -60)),
+    pc('ear', 'earN', 2, ...hW.ear),
+    px(
+      'body',
+      'body',
+      3,
+      fur,
+      pa('base', 'M-92 0C-96 -36 -62 -62 -16 -64C30 -66 62 -54 72 -30L74 0Z'),
+      ca('base', 34, -40, 52, -84, 30, 28),
+      ...seams([
+        [-64, -34, 10],
+        [-32, -48, 10],
+        [2, -50, 10],
+        [-30, -20, 10],
+        [10, -24, 10],
+      ]),
+    ),
+    // A front paw breaking the surface in a paddle stroke.
+    pc('legs', 'legFN', 4, ...arm([70, -2], [84, -12], [98, -10], 12, 10)),
+    px('head', 'head', 5, fur, ...hW.skull),
+    px(
+      'ring',
+      'root',
+      6,
+      { surface: 'glossy', role: 'hook' },
+      pa('accent', 'M-106 -4C-90 30 100 30 122 -4C100 8 -84 8 -106 -4Z'),
+      sub(lf('accent', 110, -6, 128, -26, 14, 3), 0.4),
+      sub(lf('accent', -94, -6, -112, -24, 13, -3), 0.4),
+    ),
+  ],
+  eyes: { style: 'round', at: hW.eyes, size: 22 },
+  head: tW(0, 0),
+  mouth: hW.mouth,
+  center: [-14, -44],
+  motion: motion('swim', 'pounce', 0.4, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'swims half-submerged in a ripple ring, nose held high: only the top line of back, eyes, ears and nose above the water',
+  k: 0.94,
+  dx: -4,
+  dy: -20,
+});
+
+/* ---------------------------------------------------------------------------------------------
+ * Oozebarrow: the wallow bull, lying in its mud mound, a high fur hump where wading birds perch.
+ * ------------------------------------------------------------------------------------------- */
+const tB = frame(92, -84, 12, 1.0);
+const hB = head(tB, true);
+const oozebarrow = form({
+  id: 'oozebarrow',
+  family,
+  plan: 'quadruped',
+  batch: 'P10',
+  cls: 'm',
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...arm([24, -60], [52, -48], [76, -46], 15, 0)),
+    pc('ear', 'earN', 2, ...hB.ear),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.2 } },
+      pa(
+        'base',
+        'M-118 -40C-128 -100 -100 -140 -64 -156C-40 -204 14 -216 44 -184C70 -156 86 -122 84 -86C84 -60 64 -40 36 -34C-20 -26 -86 -26 -118 -40Z',
+      ),
+      lw('M-38 -186l-6 -10M-18 -198l-2 -12M2 -202l4 -12M24 -192l8 -10', 0.7),
+      sub(el('base', -84, -70, 40, 32, -20), 0.55),
+      ...seams([
+        [-100, -100, 11],
+        [-64, -122, 12],
+        [-20, -164, 12],
+        [20, -156, 11],
+        [-60, -140, 11],
+        [50, -112, 11],
+        [-30, -96, 12],
+        [10, -92, 11],
+      ]),
+    ),
+    px('head', 'head', 4, fur, ...hB.skull),
+    pc('legs', 'legFN', 5, ...arm([44, -64], [78, -40], [110, -30], 17, 0)),
+    px(
+      'mound',
+      'root',
+      6,
+      { surface: 'stone', role: 'hook' },
+      pa(
+        'second',
+        'M-130 0C-126 -34 -100 -48 -60 -46C-20 -44 10 -36 40 -30C80 -24 112 -26 124 -14C130 -8 132 -2 132 0Z',
+      ),
+      sub(el('second', -104, -32, 20, 12, -10), 0.5),
+      sub(el('second', 96, -16, 18, 10, 6), 0.5),
+      sub(el('accent', 30, -8, 34, 7, 0), 0.45),
+      lw('M-110 -18Q-60 -28 -10 -20', 0.6),
+      lw('M60 -12Q100 -18 130 -8', 0.6),
+    ),
+  ],
+  eyes: { style: 'stern', at: hB.eyes, size: 25 },
+  head: tB(0, 0),
+  mouth: hB.mouth,
+  center: [-20, -96],
+  motion: motion('breathe', 'slam', 0.35, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a huge bull lying low in its mud mound, a high coarse-haired hump, a dark scent gland on its snout',
+  k: 0.72,
+  dx: -2,
+});
+
+/* ---------------------------------------------------------------------------------------------
+ * Oozecrust: sitting upright on its haunches in a sulphur spring, a yellow crystal crust on its
+ * back venting violet toxic steam.
+ * ------------------------------------------------------------------------------------------- */
+/** Sulphur crystals along the back, each a sharp prism (`accent`) with a facet line. */
+function crystals(spots: [number, number, number, number][]): Prim[] {
+  const out: Prim[] = [];
+  for (const [x, y, len, deg] of spots) {
+    const a = (deg * Math.PI) / 180;
+    const ux = Math.cos(a);
+    const uy = Math.sin(a);
+    const w = len * 0.32;
+    out.push(
+      sub(
+        po(
+          'accent',
+          R(x - uy * w),
+          R(y + ux * w),
+          R(x + ux * len * 0.7 - uy * w * 0.8),
+          R(y + uy * len * 0.7 + ux * w * 0.8),
+          R(x + ux * len),
+          R(y + uy * len),
+          R(x + ux * len * 0.7 + uy * w * 0.8),
+          R(y + uy * len * 0.7 - ux * w * 0.8),
+          R(x + uy * w),
+          R(y - ux * w),
+        ),
+        0.5,
+      ),
+    );
+    out.push(lw(`M${R(x)} ${R(y)}L${R(x + ux * len * 0.85)} ${R(y + uy * len * 0.85)}`, 0.5));
+  }
+  return out;
+}
+/** A rising curl of toxic steam: a tapering S-shaped wisp from (x, y) upward. */
+const wisp = (x: number, y: number, h: number, sw: number) =>
+  sub(
+    pa(
+      'extra',
+      `M${x - 7} ${y}C${x - 7 - sw} ${R(y - h * 0.3)} ${x - 6 + sw} ${R(y - h * 0.6)} ${x + 2} ${y - h}C${x + 8 + sw * 0.4} ${R(y - h * 0.62)} ${x + 8 - sw} ${R(y - h * 0.32)} ${x + 7} ${y}Z`,
+    ),
+    0.45,
+  );
+const tC = frame(58, -172, -6, 0.9);
+const hC = head(tC);
+const oozecrust = form({
+  id: 'oozecrust',
+  family,
+  plan: 'quadruped',
+  batch: 'P10',
+  cls: 'm',
+  palette: crustPal,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...leg([26, -112], [22, -60], [26, -12], 18, 'paw', 2.2)),
+    pc('steam', 'tail1', 2, wisp(-74, -160, 64, 16), wisp(-96, -128, 60, -14), wisp(-58, -184, 44, 12)),
+    pc('ear', 'earN', 3, ...hC.ear),
+    px(
+      'body',
+      'body',
+      4,
+      { ...fur, belly: { fill: 'second', depth: 0.24 } },
+      el('base', -10, -104, 84, 54, -62),
+      ...seams([
+        [-24, -84, 10],
+        [4, -120, 10],
+        [-6, -60, 10],
+      ]),
+    ),
+    px(
+      'crust',
+      'body',
+      5,
+      { surface: 'stone', role: 'hook' },
+      ...crystals([
+        [-56, -48, 34, -170],
+        [-62, -76, 40, -150],
+        [-56, -108, 44, -135],
+        [-40, -140, 40, -120],
+        [-20, -164, 34, -110],
+      ]),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      6,
+      ...leg([-44, -70], [-14, -34], [-38, -12], 34, 'sole', 2.6),
+      ...leg([44, -116], [42, -62], [50, -12], 19, 'paw', 2.2),
+    ),
+    px('head', 'head', 7, fur, ...hC.skull),
+  ],
+  eyes: { style: 'stern', at: hC.eyes, size: 21, iris: 'accent' },
+  head: tC(0, 0),
+  mouth: hC.mouth,
+  center: [-10, -104],
+  motion: motion('breathe', 'slam', 0.35, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'sits upright like a dog, a crust of yellow sulphur crystals down its back venting violet steam',
+  k: 0.92,
+  dx: 2,
+  dy: -2,
+});
+
 export default {
-  provenance: provenance('content/families/oozeskip/brief.ts', 'P10', 1),
-  arts: [oozeskip, oozegill, oozebarrow, oozecrust],
+  provenance: provenance('content/families/oozeskip/brief.ts', 'P10', 2),
+  arts: [oozeskip, oozewade, oozebarrow, oozecrust],
 } satisfies FormArtModule;
