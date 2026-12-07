@@ -1,5 +1,19 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, claws, el, form, jointLeg, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  claws,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'pyrepray';
 /** Flame-orange chitin, pale apricot bands, ember-yellow glow, crimson blossom petals. */
@@ -253,9 +267,15 @@ const pyrescythe = form({
       'crest',
       5,
       { role: 'feature' },
-      pa('base', 'M4 -168C-6 -190 6 -212 22 -240C26 -218 34 -208 42 -204C42 -214 48 -222 58 -228C66 -206 64 -186 58 -172Z'),
+      pa(
+        'base',
+        'M4 -168C-6 -190 6 -212 22 -240C26 -218 34 -208 42 -204C42 -214 48 -222 58 -228C66 -206 64 -186 58 -172Z',
+      ),
       sub(
-        pa('accent', 'M14 -174C10 -190 16 -204 24 -220C28 -204 34 -196 41 -192C42 -200 46 -206 52 -210C56 -196 54 -184 48 -174Z'),
+        pa(
+          'accent',
+          'M14 -174C10 -190 16 -204 24 -220C28 -204 34 -196 41 -192C42 -200 46 -206 52 -210C56 -196 54 -184 48 -174Z',
+        ),
         0.4,
       ),
     ),

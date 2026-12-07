@@ -201,8 +201,8 @@ const pinnaglide = form({
       'wingN',
       1,
       { surface: 'matte', role: 'feature' },
-      sail([108, -66], [82, -200], [-100, -204], [-112, -60], 0.62),
-      lw('M30 -160Q60 -176 76 -194', 0.8),
+      sail([108, -66], [84, -186], [-100, -204], [-112, -60], 0.62),
+      
       lw('M-40 -162Q-70 -180 -94 -198', 0.8),
       lw('M40 -100Q74 -86 100 -70', 0.8),
       lw('M-44 -98Q-80 -82 -106 -64', 0.8),
@@ -215,8 +215,6 @@ const pinnaglide = form({
       'legsF',
       'legFF',
       2,
-      ca('base', 34, -140, 76, -186, 10, 8),
-      sub(el('second', 80, -192, 11, 10, 0), 0.5),
       ca('base', -48, -140, -90, -190, 10, 8),
       sub(el('second', -96, -196, 12, 9, -30), 0.5),
     ),
@@ -295,7 +293,7 @@ function pinnateSail(nf: XY, ff: XY, fh: XY, nh: XY, n: number, depth: number, s
       // The tip leans towards the tail (-x).
       tip[0] = m[0] - depth * 0.55 * s;
       const c1 = at(t0 + (t1 - t0) * 0.15);
-      d += `Q${P(c1[0], c1[1] + out * depth * 0.7)} ${P(tip[0], tip[1])}Q${P(e[0] + 2, e[1] + out * depth * 0.35)} ${P(e[0], e[1])}`;
+      d += `Q${P(c1[0] + depth * 0.1, c1[1] + out * depth * 0.95)} ${P(tip[0], tip[1])}Q${P(e[0] + depth * 0.2, e[1] + out * depth * 0.75)} ${P(e[0], e[1])}`;
       veins.push(`M${P(m[0] + depth * 0.15, m[1] - out * depth * 0.25)}L${P(tip[0] + depth * 0.12, tip[1] - out * depth * 0.18)}`);
     }
     return d;
@@ -322,14 +320,12 @@ const pinnasail = form({
       'wingN',
       1,
       { surface: 'matte', role: 'feature' },
-      ...pinnateSail([112, -92], [88, -210], [-106, -214], [-118, -80], 4, 40, 14),
+      ...pinnateSail([112, -92], [92, -196], [-106, -214], [-118, -80], 4, 36, 14),
     ),
     pc(
       'legsF',
       'legFF',
       2,
-      ca('base', 40, -158, 82, -204, 11, 9),
-      sub(el('second', 88, -210, 12, 11, 0), 0.5),
       ca('base', -52, -150, -98, -208, 11, 9),
       sub(el('second', -106, -214, 13, 10, -30), 0.5),
     ),

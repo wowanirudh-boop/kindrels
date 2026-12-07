@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'purlgob';
 /** Teal body, cream belly and disc, pale aqua fins, coral spots and eyespot. */
@@ -85,7 +85,7 @@ const disc = (x: number, w: number, top: number) => {
   }
   return [
     pa(
-      'accent',
+      'second',
       `M${r(x - w * 0.55)} ${top}Q${r(x - w * 1.02)} ${r(top * 0.35)} ${r(x - w * 0.78)} 0${rim}Q${r(x + w * 1.02)} ${r(top * 0.35)} ${r(x + w * 0.55)} ${top}Z`,
     ),
     lw(`M${r(x - w * 0.3)} ${top + 4}L${r(x - w * 0.5)} -4`, 0.6),
@@ -138,8 +138,8 @@ const purlgob = form({
       ci('base', 34, -100, 16),
       ci('base', 58, -102, 16),
       lw('M18 -96Q4 -66 20 -34', 0.8),
-      sub(ca('second', 92, -54, 66, -42, 7, 5.5), 0.45),
-      lw('M96 -55Q82 -46 62 -44', 0.9),
+      sub(el('second', 72, -38, 17, 8, -14), 0.45),
+      lw('M92 -52Q80 -44 58 -46', 0.9),
       lw('M-82 -56Q-40 -74 12 -70', 0.6),
       lw('M10 -88Q2 -66 12 -42', 0.6),
     ),
@@ -188,13 +188,7 @@ const purlgill = form({
   pieces: tilt(
     [
       pc('fluke', 'tail2', 1, ...fan('base', [-96, -46], 145, 215, 32, 5)),
-      pc(
-        'dorsal2',
-        'tail1',
-        2,
-        pa('base', 'M-92 -54Q-88 -84 -56 -94L-44 -84Z'),
-        lw('M-82 -60L-72 -84', 0.6),
-      ),
+      pc('dorsal2', 'tail1', 2, pa('base', 'M-92 -54Q-88 -84 -56 -94L-44 -84Z'), lw('M-82 -60L-72 -84', 0.6)),
       px(
         'sail',
         'crest',
@@ -232,8 +226,8 @@ const purlgill = form({
         ci('base', 34, -104, 17),
         ci('base', 60, -106, 17),
         lw('M22 -98Q8 -66 24 -32', 0.8),
-        sub(ca('second', 98, -54, 70, -42, 7.5, 6), 0.45),
-        lw('M102 -55Q88 -46 66 -44', 0.9),
+        sub(el('second', 78, -38, 18, 8.5, -14), 0.45),
+        lw('M98 -52Q86 -44 62 -46', 0.9),
         lw('M-90 -48Q-44 -70 12 -70', 0.6),
       ),
       px('gill', 'earN', 6, { role: 'feature' }, ...gillFrill(12, -86, 44)),
@@ -260,10 +254,7 @@ const purlgill = form({
 });
 
 /** A pectoral fin used as a prop: a short fleshy base and a wide rayed fan planted on the stone. */
-const prop = (x: number, y: number, len: number) => [
-  ...fan('accent', [x, y], 50, 118, len, 4),
-  sub(el('base', x, y + 4, 14, 11, 60), 0.5),
-];
+const prop = (x: number, y: number, len: number) => [...fan('accent', [x, y], 50, 118, len, 4)];
 
 const T3 = -18;
 const P3: XY = [-110, -20];
@@ -330,8 +321,8 @@ const purlspout = form({
         ci('base', 44, -110, 16),
         ci('base', 68, -112, 16),
         lw('M34 -104Q20 -70 36 -30', 0.8),
-        sub(ca('second', 106, -56, 76, -42, 8, 6.5), 0.45),
-        lw('M110 -57Q96 -47 72 -44', 0.9),
+        sub(el('second', 86, -38, 19, 9, -14), 0.45),
+        lw('M106 -54Q94 -45 68 -46', 0.9),
         lw('M-104 -38Q-50 -66 16 -74', 0.6),
       ),
       px('gill', 'earN', 6, { role: 'feature' }, ...gillFrill(22, -92, 48)),
@@ -340,9 +331,9 @@ const purlspout = form({
     P3[0],
     P3[1],
   ).concat([
-    pc('lobeF', 'legFF', 0, ...prop(6, -62, 64)),
+    pc('lobeF', 'legFF', 0, ...prop(6, -62, 59)),
     pc('disc', 'legFN', 0, ...disc(-34, 34, -34)),
-    px('lobe', 'wingN', 7, { role: 'feature' }, ...prop(30, -66, 68)),
+    px('lobe', 'wingN', 7, { role: 'feature' }, ...prop(30, -66, 63)),
   ]),
   eyes: {
     style: 'round',

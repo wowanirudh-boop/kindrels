@@ -23,20 +23,41 @@ const family = 'pagofin';
 const palette = { base: '#BFE0EE', second: '#46688A', accent: '#EAF8FF', extra: '#25364C' };
 const r = (v: number) => Math.round(v * 10) / 10;
 
-/** A hexagonal frost facet with a seam from its centre to three corners (the 3D ice crystal). */
-function hex(cx: number, cy: number, s: number, rot = 0, seams = true) {
+/**
+ * A frost plate: a flat hexagon lying on the back contour (squashed across the back, turned to the
+ * back's slope `ang`), with two facet seams. Plates overlap front over back into a crust.
+ */
+function plate(x: number, y: number, s: number, ang: number, seams = true, lift = 6) {
+  const a = (ang * Math.PI) / 180;
+  const cx = r(x + Math.sin(a) * lift);
+  const cy = r(y - Math.cos(a) * lift);
+  const T = (u: number, v: number) => [
+    r(cx + u * Math.cos(a) - v * Math.sin(a)),
+    r(cy + u * Math.sin(a) + v * Math.cos(a)),
+  ];
   const pts: number[] = [];
   for (let i = 0; i < 6; i++) {
-    const a = ((60 * i + 30 + rot) * Math.PI) / 180;
-    pts.push(r(cx + Math.cos(a) * s), r(cy + Math.sin(a) * s));
+    const t = (60 * i * Math.PI) / 180;
+    pts.push(...T(Math.cos(t) * s, Math.sin(t) * s * 0.5));
   }
-  const out = [sub(po('accent', ...pts), 0.45)];
+  const out = [sub(po('accent', ...pts), 0.4)];
   if (seams) {
-    const a = ((90 + rot) * Math.PI) / 180;
-    out.push(lw(`M${cx} ${cy}L${r(cx + Math.cos(a) * s)} ${r(cy + Math.sin(a) * s)}`, 0.5));
+    const [x0, y0] = T(-s * 0.5, -s * 0.43);
+    const [x1, y1] = T(0, 0);
+    const [x2, y2] = T(s * 0.5, -s * 0.43);
+    out.push(lw(`M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}`, 0.5));
   }
   return out;
 }
+
+/** A short faceted ice spike rising from the nape (the frosted mane), with a ridge seam. */
+const spike = (x: number, y: number, h: number, lean: number) => [
+  sub(
+    po('accent', x - 7, y, x + 7, y, x + 4 + lean, y - h * 0.75, x + lean, y - h, x - 4 + lean, y - h * 0.8),
+    0.45,
+  ),
+  lw(`M${x + 1} ${y - 3}L${r(x + lean)} ${r(y - h * 0.9)}`, 0.5),
+];
 
 /** A flipper: a long leaf with digit seams and small dark nails at its tip. */
 function flipper(x1: number, y1: number, x2: number, y2: number, w: number, bend: number, nails = true) {
@@ -99,7 +120,7 @@ const pagofin = form({
       'body',
       'body',
       3,
-      { surface: 'fur', belly: { fill: 'accent', depth: 0.25 } },
+      { surface: 'fur', belly: { fill: 'accent', depth: 0.14 } },
       pa(
         'base',
         tube([
@@ -113,6 +134,8 @@ const pagofin = form({
       sub(tuft('base', [-70, -72], [-96, -84], 3, 26), 0.45),
       sub(tuft('base', [-30, -96], [-44, -118], 3, 30), 0.45),
       sub(tuft('base', [30, -48], [52, -36], 3, 24), 0.45),
+      sub(tuft('base', [-84, -36], [-104, -50], 3, 22), 0.45),
+      sub(tuft('base', [10, -86], [-6, -100], 3, 22), 0.45),
       lw('M-60 -40Q-50 -30 -36 -30', 0.6),
     ),
     px(
@@ -120,9 +143,9 @@ const pagofin = form({
       'crest',
       4,
       { role: 'hook' },
-      ...hex(-34, -98, 13, -8),
-      ...hex(-6, -110, 17, 0),
-      ...hex(22, -124, 14, 10),
+      ...plate(-50, -86, 16, -30),
+      ...plate(-24, -100, 18, -24),
+      ...plate(2, -112, 16, -32, false),
     ),
     pc('flipper', 'legFN', 5, ...flipper(30, -52, 76, -10, 26, 6)),
     px(
@@ -150,7 +173,7 @@ const pagofin = form({
   dy: 2,
   motion: motion('breathe', 'slam', 0.4, 0.04),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'a small cluster of white hexagonal frost facets on the shoulders of a fluffy seal pup',
+  hook: 'a small crust of flat hexagonal frost plates on the shoulders of a fluffy seal pup',
 });
 
 /** The harp saddle: a slate crescent band along the back. */
@@ -184,6 +207,8 @@ const pagofloe = form({
       ),
       lw('M30 -96Q40 -84 52 -82', 0.7),
       lw('M24 -76Q36 -66 50 -66', 0.7),
+      lw('M-80 -26Q-40 -20 4 -30', 0.6),
+      lw('M-40 -42Q-34 -56 -40 -66', 0.6),
       saddle('M-96 -34Q-60 -84 -10 -92Q26 -100 34 -126Q50 -112 36 -88Q10 -56 -40 -58Q-72 -50 -96 -34Z'),
     ),
     px(
@@ -191,10 +216,11 @@ const pagofloe = form({
       'crest',
       4,
       { role: 'hook' },
-      ...hex(-66, -68, 14, 0),
-      ...hex(-40, -86, 16, 8),
-      ...hex(-10, -98, 17, -6),
-      ...hex(18, -116, 15, 6, false),
+      ...plate(-84, -48, 15, -24, true, 7),
+      ...plate(-60, -64, 17, -28, true, 7),
+      ...plate(-34, -80, 18, -30, true, 7),
+      ...plate(-8, -94, 18, -36, true, 7),
+      ...plate(14, -110, 16, -48, false, 7),
     ),
     pc('flipper', 'legFN', 5, ...flipper(42, -58, 92, -10, 26, 6)),
     pc('head', 'head', 6, ci('base', 64, -142, 32), ...snout(94, -130, 18)),
@@ -215,7 +241,7 @@ const pagofloe = form({
   dx: 6,
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'white hexagonal frost facets set in a slate harp-shaped saddle along a sleek seal',
+  hook: 'a crust of flat hexagonal frost plates along a slate harp-shaped saddle on a sleek seal',
 });
 
 /** A faceted ice tusk: a long tapering hexagonal prism with a ridge seam and a growth ring. */
@@ -274,11 +300,13 @@ const pagorime = form({
       'crest',
       4,
       { role: 'hook' },
-      ...hex(-62, -78, 15, 0),
-      ...hex(-34, -98, 17, 8),
-      ...hex(-4, -110, 17, -6),
-      sub(tuft('accent', [20, -132], [-6, -160], 4, 40), 0.45),
-      sub(tuft('accent', [44, -148], [30, -178], 4, 36), 0.45),
+      ...plate(-82, -62, 14, -28),
+      ...plate(-58, -80, 16, -30),
+      ...plate(-32, -98, 17, -30),
+      ...plate(-6, -112, 17, -36, false),
+      ...spike(10, -124, 30, -8),
+      ...spike(24, -138, 34, -6),
+      ...spike(38, -152, 30, -4),
     ),
     pc('flipper', 'legFN', 5, ...flipper(40, -60, 94, -10, 30, 6)),
     pc(
@@ -307,7 +335,7 @@ const pagorime = form({
   dx: 4,
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['fins', 'jaws', 'tail', 'horns'],
-  hook: 'faceted ice tusks, a frosted mane and white hexagonal facets on a heavy walrus-like bull',
+  hook: 'faceted ice tusks, a mane of short ice spikes and a frost-plate crust on a heavy walrus-like bull',
 });
 
 export default {

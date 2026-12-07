@@ -139,14 +139,7 @@ const pallidew = form({
       sub(el('extra', 71, -214, 8, 6), 0.45),
       ln('M42 -184Q50 -178 48 -166'),
     ),
-    px(
-      'bill',
-      'jaw',
-      7,
-      horn,
-      pa('second', 'M68 -222L116 -211L68 -206Z'),
-      lw('M74 -213L108 -211', 0.7),
-    ),
+    px('bill', 'jaw', 7, horn, pa('second', 'M68 -222L116 -211L68 -206Z'), lw('M74 -213L108 -211', 0.7)),
   ],
   eyes: {
     style: 'keen',
@@ -225,14 +218,7 @@ const pallimorn = form({
       sub(el('extra', 75, -228, 9, 7), 0.45),
       ln('M46 -200Q54 -192 50 -180'),
     ),
-    px(
-      'bill',
-      'jaw',
-      8,
-      horn,
-      pa('second', 'M70 -236L146 -220L70 -220Z'),
-      lw('M78 -228L136 -222', 0.7),
-    ),
+    px('bill', 'jaw', 8, horn, pa('second', 'M70 -236L146 -220L70 -220Z'), lw('M78 -228L136 -222', 0.7)),
   ],
   eyes: {
     style: 'keen',

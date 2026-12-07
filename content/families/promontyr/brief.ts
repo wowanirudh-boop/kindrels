@@ -51,5 +51,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Promontory + -tyr (lord). Pronounced PROM-on-teer.',
   alternates: ['Pinnacrest', 'Pierheadra', 'Pelagrag'],
-  lore: 'Islanders say the Sky Shelf broke from Promontyr\'s back; when it sleeps on the sea, its crag is taken for one more island, and the water above it falls upward into the clouds.',
+  lore: "Islanders say the Sky Shelf broke from Promontyr's back; when it sleeps on the sea, its crag is taken for one more island, and the water above it falls upward into the clouds.",
 };

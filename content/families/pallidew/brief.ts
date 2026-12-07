@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['light', 'normal'],
-      change: 'base: a young heron on stilt legs with an S-neck, a short bill and a small fan of gold back plumes',
+      change:
+        'base: a young heron on stilt legs with an S-neck, a short bill and a small fan of gold back plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -58,7 +59,8 @@ export const brief: FamilyBrief = {
     'Roster: other long-legged birds; the gold ray fan on the back is the identifier, and no other wader carries plumes as rays.',
     'Archetypes avoided: a peacock-like display tail (the fan grows from the back, not the tail); a crane with a red crown; a flamingo standing on one leg.',
   ],
-  nameNotes: 'Pallid (pale) + dew (the dawn meadows); pallid + morn (morning). Linked by the shared "Palli-" stem.',
+  nameNotes:
+    'Pallid (pale) + dew (the dawn meadows); pallid + morn (morning). Linked by the shared "Palli-" stem.',
   alternates: ['Pearlwade', 'Plumedawn'],
   lore: 'Meadow islanders wake when the Pallidews light up; a flock of fans on the cloud meadow means a clear day.',
 };

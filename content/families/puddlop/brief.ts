@@ -23,10 +23,10 @@ export const brief: FamilyBrief = {
     water: 'a plump drop-shaped body beaded with water drops, long curved webbed feet',
     terra: 'a flat-bottomed mound of ochre mud on the back, cracked into plates',
   },
-  hook: 'an ochre cap of dried mud sealed over its back',
+  hook: 'an ochre cap of dried mud sealed over its head, eyes bulging through',
   anchors: [
     'slate-blue skin with a pale cream belly and throat',
-    'ochre mud on the back with crack lines',
+    'an ochre mud cap with crack lines on the head',
     'high bulging eyes with ochre irises',
     'webbed feet with round toe pads',
   ],
@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['water', 'terra'],
-      change: 'base: a plump crouched frog with a domed ochre mud cap on its back and water drops on its skin',
+      change:
+        'base: a plump crouched frog with a domed ochre mud cap over its head, eyes bulging through, and water drops on its skin',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'terra'],
       change:
-        'grows into a heavy bullfrog with a very wide mouth; the mud cap spreads into dried plates cracked like a riverbed over the whole back',
+        'grows into a heavy bullfrog with a very wide mouth; the mud spreads from the cap into dried plates cracked like a riverbed over the whole back',
       anatomy: ['legs', 'jaws'],
     },
   ],

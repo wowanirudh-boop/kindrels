@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
     bug: 'a banded segmented abdomen and paired jointed legs',
     fire: 'teardrop petal lobes and flame tips glowing yellow at the edges, a flame-shaped hood',
   },
-  hook: 'folded raptor arms with crimson petal lobes and coal-glowing yellow edges',
+  hook: 'folded raptor arms with a crimson blossom shield and coal-glowing yellow edges',
   anchors: [
     'flame-orange body with a pale banded abdomen',
     'crimson petal lobes on the legs and arms',

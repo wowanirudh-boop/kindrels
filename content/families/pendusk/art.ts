@@ -254,7 +254,13 @@ const penduloth = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('armF', 'armF', 1, ...arm([30, -136], [60, -84], [62, -14], 13, 'base', { n: 2, claw: 24 })),
+    pc(
+      'armF',
+      'armF',
+      1,
+      ...arm([30, -136], [58, -86], [56, -14], 13, 'base', { n: 2, claw: 30 }),
+      sub(tuft('base', [50, -96], [36, -70], 3, 22), 0.45),
+    ),
     pc('legsF', 'legBF', 1, ...leg([-40, -86], [-50, -48], [-36, -12], 18, 11)),
     px(
       'tail',
@@ -313,8 +319,9 @@ const penduloth = form({
       'armN',
       7,
       { role: 'feature' },
-      ...arm([40, -124], [74, -80], [76, -14], 15, 'base', { n: 3, claw: 28 }),
-      sub(tuft('base', [66, -92], [54, -68], 3, 26), 0.45),
+      ...arm([40, -124], [72, -82], [70, -14], 15, 'base', { n: 3, claw: 34 }),
+      sub(tuft('base', [66, -94], [50, -66], 3, 28), 0.45),
+      sub(tuft('base', [74, -56], [60, -32], 3, 24), 0.45),
     ),
   ],
   eyes: {

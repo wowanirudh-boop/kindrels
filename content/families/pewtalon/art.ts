@@ -48,18 +48,18 @@ function blade(x0: number, y0: number, x1: number, y1: number, w: number, part =
   const ny = ux * (w / 2);
   const cut = w * 1.1;
   const shape = po(
-        'base',
-        r(x0 + nx),
-        r(y0 + ny),
-        r(x1 - ux * cut + nx),
-        r(y1 - uy * cut + ny),
-        r(x1),
-        r(y1),
-        r(x1 - nx),
-        r(y1 - ny),
-        r(x0 - nx),
-        r(y0 - ny),
-      );
+    'base',
+    r(x0 + nx),
+    r(y0 + ny),
+    r(x1 - ux * cut + nx),
+    r(y1 - uy * cut + ny),
+    r(x1),
+    r(y1),
+    r(x1 - nx),
+    r(y1 - ny),
+    r(x0 - nx),
+    r(y0 - ny),
+  );
   return [
     part ? sub(shape, 0.5) : shape,
     lw(`M${r(x0 + nx * 0.1)} ${r(y0 + ny * 0.1)}L${r(x1 - ux * cut * 0.7)} ${r(y1 - uy * cut * 0.7)}`, 0.6),

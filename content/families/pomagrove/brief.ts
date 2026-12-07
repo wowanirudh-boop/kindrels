@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['the orchard islands', 'meadow islands in spring'],
   plan: 'heavy',
-  motion: 'slow breathing with the boughs swaying; slam attack, rearing onto its hind legs and bringing the claws down',
+  motion:
+    'slow breathing with the boughs swaying; slam attack, rearing onto its hind legs and bringing the claws down',
   typeLogic:
     'Grass: its mane is living fruit boughs with leaves and blossom, and its fur is moss. Terra: it digs the orchard soil, and clods of sun-dried clay have set on its back as plates.',
   palette: { base: '#5E8C3A', second: '#8E5F38', accent: '#F28CA8', extra: '#EFE3C2' },
@@ -50,5 +51,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Pomum (fruit) + grove. Pronounced POM-a-grove.',
   alternates: ['Pomandrel', 'Plowsloth', 'Pippinmaw'],
-  lore: 'Orchard islanders leave the first fruit of the year at the edge of the grove; where Pomagrove has slept, the next spring\'s trees come up in a ring.',
+  lore: "Orchard islanders leave the first fruit of the year at the edge of the grove; where Pomagrove has slept, the next spring's trees come up in a ring.",
 };

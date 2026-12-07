@@ -12,7 +12,7 @@ export const brief: FamilyBrief = {
     'pewter and brass fittings of the wind lifts',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
-  habitats: ['gondola pylons between islands', 'the Ascendancy\'s forced-evolution labs'],
+  habitats: ['gondola pylons between islands', "the Ascendancy's forced-evolution labs"],
   plan: 'avian',
   motion: 'upright bob with the raised wing flexing; swoop attack, talons first',
   typeLogic:
@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Pallidew (a pale wader with radiant plumes) and Prismoth (a ring over the head) - Pewtalon\'s ring stands behind the head as a pulley wheel, and it is steel-grey, upright and hook-beaked.',
+    "Nearest roster forms: Pallidew (a pale wader with radiant plumes) and Prismoth (a ring over the head) - Pewtalon's ring stands behind the head as a pulley wheel, and it is steel-grey, upright and hook-beaked.",
     'Archetypes avoided: a red-and-steel armoured bird with razor wings on a lean body; a bald-headed eagle in patriotic colours.',
   ],
   nameNotes: 'Pewter + talon. Pronounced PEW-tal-on.',

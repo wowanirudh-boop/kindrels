@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['electric'],
-      change: 'base: a small mantle under a ringed float with a short curved sail, two beaded arms and three zigzag tentacles',
+      change:
+        'base: a small mantle under a ringed float with a short curved sail, two beaded arms and three zigzag tentacles',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
