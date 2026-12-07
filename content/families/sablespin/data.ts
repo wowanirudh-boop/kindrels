@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sablespin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -39,7 +39,7 @@ export const FAMILY = defineFamily(
           spd: 44,
           spe: 49,
         },
-        anatomy: ['legs', 'jaws'],
+        anatomy: ['legs', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'duskstalker', 'bulwark'],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'frost-armour',
           },
           {
             level: 88,
@@ -143,11 +143,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'magnetic-lance',
+            moveId: 'ambush-maul',
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'biting-chill',
           'sly-nip',
           'stare-down',
           'mud-fling',
@@ -225,14 +225,14 @@ export const FAMILY = defineFamily(
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'ecliptic-swing',
+          'frost-armour',
           'plate-up',
           'crushing-hug',
-          'magnetic-lance',
-          'bolide-crash',
+          'ambush-maul',
+          'bedrock-pulse',
           'forge-hammer',
-          'umbral-wave',
-          'quicksand-trap',
+          'magnetic-lance',
+          'fault-line',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
@@ -241,12 +241,12 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'singularity-crush',
+          'glacier-drop',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt'],
         evolutions: [
           {
             to: 'sabletrap',
@@ -266,13 +266,13 @@ export const FAMILY = defineFamily(
         types: ['metal', 'dark'],
         base: {
           hp: 69,
-          atk: 105,
-          def: 119,
-          spa: 64,
-          spd: 64,
-          spe: 72,
+          atk: 100,
+          def: 121,
+          spa: 65,
+          spd: 65,
+          spe: 73,
         },
-        anatomy: ['legs', 'jaws'],
+        anatomy: ['legs', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'duskstalker', 'bulwark'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'frost-armour',
           },
           {
             level: 88,
@@ -376,11 +376,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'magnetic-lance',
+            moveId: 'ambush-maul',
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'biting-chill',
           'sly-nip',
           'stare-down',
           'mud-fling',
@@ -458,14 +458,14 @@ export const FAMILY = defineFamily(
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'ecliptic-swing',
+          'frost-armour',
           'plate-up',
           'crushing-hug',
-          'magnetic-lance',
-          'bolide-crash',
+          'ambush-maul',
+          'bedrock-pulse',
           'forge-hammer',
-          'umbral-wave',
-          'quicksand-trap',
+          'magnetic-lance',
+          'fault-line',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
@@ -474,12 +474,12 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'singularity-crush',
+          'glacier-drop',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sablespin:
-    'A bunker spider with black-iron legs ribbed like rebar and a raised abdomen marked with a silver crescent; it grows a bevelled plated dome.',
+    'A bunker pseudoscorpion: a flat gunmetal teardrop body with no tail, eight short legs and two very long pincer arms held out in front; grown, it plates its rim with riveted shell and raises both pincers wide in a guard.',
   sabletrap:
-    'The abdomen hardens into a bevelled plated dome with a bigger crescent. Bunker guards learned to read the silver crescent in the dark as a warning, not a moon.',
+    'Big and plated: riveted rim plates scallop the body edge, and both pincers are raised high and opened wide in a guard (posture change). Bunker guards learned that two crimson points in the dark mean a Sabletrap with its pincers open; they walk the long way round.',
 };

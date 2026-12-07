@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/cowlspin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Cowlspin',
         types: ['dark'],
         base: {
-          hp: 47,
-          atk: 87,
-          def: 64,
-          spa: 47,
-          spd: 47,
-          spe: 57,
+          hp: 49,
+          atk: 77,
+          def: 66,
+          spa: 49,
+          spd: 49,
+          spe: 59,
         },
-        anatomy: ['legs', 'jaws'],
+        anatomy: ['legs', 'claws', 'tail'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['duskstalker', 'bruiser', 'predator'],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -139,27 +139,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'umbral-wave',
+            moveId: 'ambush-maul',
           },
           {
             level: 113,
-            moveId: 'bolide-crash',
+            moveId: 'umbral-wave',
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 142,
             moveId: 'deluge-beam',
           },
           {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'rain-chant',
+            moveId: 'favouring-wind',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -191,19 +191,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'titan-press',
-          },
-          {
-            level: 373,
             moveId: 'maelstrom-crush',
           },
           {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -212,14 +212,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'orbit-shift',
+          'buffeting-wind',
           'shoulder-bump',
           'sneer',
-          'spray-shot',
+          'breeze-cut',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
+          'undertow',
           'quick-step',
           'current-ram',
           'goad',
@@ -227,26 +227,26 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'breaker-slam',
           'steady-breath',
+          'ambush-maul',
           'umbral-wave',
-          'bolide-crash',
-          'crushing-hug',
           'deluge-beam',
-          'rain-chant',
-          'echo-burst',
+          'crushing-hug',
+          'favouring-wind',
+          'vortex-lance',
           'eclipse-rend',
           'dark-scheme',
-          'riptide-rush',
           'all-in-rush',
-          'starfall-rite',
+          'riptide-rush',
+          'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'titan-press',
           'maelstrom-crush',
-          'bracing-stance',
-          'singularity-crush',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'interrupt'],
         evolutions: [
           {
             to: 'cowlfang',
@@ -265,14 +265,14 @@ export const FAMILY = defineFamily(
         name: 'Cowlfang',
         types: ['dark'],
         base: {
-          hp: 69,
-          atk: 126,
-          def: 93,
-          spa: 69,
-          spd: 69,
-          spe: 83,
+          hp: 72,
+          atk: 112,
+          def: 96,
+          spa: 72,
+          spd: 71,
+          spe: 86,
         },
-        anatomy: ['legs', 'jaws'],
+        anatomy: ['legs', 'claws', 'tail'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['duskstalker', 'bruiser', 'predator'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -372,27 +372,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'umbral-wave',
+            moveId: 'ambush-maul',
           },
           {
             level: 113,
-            moveId: 'bolide-crash',
+            moveId: 'umbral-wave',
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 142,
             moveId: 'deluge-beam',
           },
           {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'rain-chant',
+            moveId: 'favouring-wind',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -424,19 +424,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'titan-press',
-          },
-          {
-            level: 373,
             moveId: 'maelstrom-crush',
           },
           {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -445,14 +445,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'orbit-shift',
+          'buffeting-wind',
           'shoulder-bump',
           'sneer',
-          'spray-shot',
+          'breeze-cut',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
+          'undertow',
           'quick-step',
           'current-ram',
           'goad',
@@ -460,26 +460,26 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'breaker-slam',
           'steady-breath',
+          'ambush-maul',
           'umbral-wave',
-          'bolide-crash',
-          'crushing-hug',
           'deluge-beam',
-          'rain-chant',
-          'echo-burst',
+          'crushing-hug',
+          'favouring-wind',
+          'vortex-lance',
           'eclipse-rend',
           'dark-scheme',
-          'riptide-rush',
           'all-in-rush',
-          'starfall-rite',
+          'riptide-rush',
+          'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'titan-press',
           'maelstrom-crush',
-          'bracing-stance',
-          'singularity-crush',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
           'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'interrupt'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cowlspin:
-    'A raft-fishing spider of the mangrove pools: a hooded front body, hooked fangs and pale crescent markings on a near-black back.',
+    'A whip scorpion of the mangrove pools: a low, flat, segmented body under a hood-like carapace with a pale crescent, big spiny palps raised before the face, long feeler legs and a thin whip tail.',
   cowlfang:
-    'Rears up on its back legs with the front legs raised. Barge children say a Cowlspin under the pier counts every footstep; by the hundredth it knows you.',
+    'Rears up on its hind legs in the spray-threat pose: palps flung up and open wide, a front leg lifted, the whip arched high behind (posture change). Barge children say a Cowlspin under the pier counts every footstep with its feelers; by the hundredth it knows you, and the air smells of vinegar.',
 };
