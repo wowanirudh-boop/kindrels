@@ -20,8 +20,18 @@ const crystal = (x: number, y: number, len: number, w: number, ang: number) => {
   const v: XY = [-u[1], u[0]];
   const P = (f: number, g: number): number[] => [r(x + u[0] * f + v[0] * g), r(y + u[1] * f + v[1] * g)];
   return [
-    po('accent', ...P(0, -w / 2), ...P(len * 0.68, -w / 2), ...P(len, -w * 0.08), ...P(len * 0.74, w / 2), ...P(0, w / 2)),
-    lw(`M${P(len * 0.96, -w * 0.06).join(' ')}L${P(len * 0.66, w * 0.06).join(' ')}L${P(len * 0.12, w * 0.06).join(' ')}`, 0.6),
+    po(
+      'accent',
+      ...P(0, -w / 2),
+      ...P(len * 0.68, -w / 2),
+      ...P(len, -w * 0.08),
+      ...P(len * 0.74, w / 2),
+      ...P(0, w / 2),
+    ),
+    lw(
+      `M${P(len * 0.96, -w * 0.06).join(' ')}L${P(len * 0.66, w * 0.06).join(' ')}L${P(len * 0.12, w * 0.06).join(' ')}`,
+      0.6,
+    ),
   ];
 };
 

@@ -17,7 +17,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'kirkskate';
-/** Pale lilac-grey, a moon-pale underside and tendrils, stained-glass gold light, slate thorns. */
+/** Pale lilac-grey, a moon-pale ridge and hem, church-candle gold eyes and light, slate thorns. */
 const palette = { base: '#B9B2D0', second: '#ECE8F4', accent: '#F0C46A', extra: '#5E5682' };
 type XY = [number, number];
 const r = (v: number) => Math.round(v);
@@ -49,8 +49,17 @@ function tatter(a: XY, b: XY, len: number, lens: number[], sy: 1 | -1, dir: XY =
  * `w` half-wide and `h` tall, its broad rounded wing tips lifted by `lift`; the leading edges run
  * nearly straight from the pointed snout, the trailing edges fray into wisps (`len`, `lens`).
  */
-function skate(cx: number, cy: number, w: number, h: number, lift: number, len: number, lens: number[]) {
-  const S: XY = [cx, cy - h * 0.55];
+function skate(
+  cx: number,
+  cy: number,
+  w: number,
+  h: number,
+  lift: number,
+  len: number,
+  lens: number[],
+  snout = 0.55,
+) {
+  const S: XY = [cx, cy - h * snout];
   const T: XY = [cx, cy + h * 0.45];
   const ty = cy - lift;
   const N: XY = [cx + w, ty + h * 0.08];
@@ -101,7 +110,9 @@ const pelvic = (x: number, y: number, s: number) => [
 
 /** Two small dorsal fins near the tail tip, as on a skate: low rounded lobes over the tail. */
 const dorsals = (at: XY[], s: number) =>
-  at.map(([x, y]) => sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, Math.max(15, s * 0.62), 3), 0.45));
+  at.map(([x, y]) =>
+    sub(lf('base', x - s * 0.6, y + s * 0.3, x + s * 0.5, y - s * 0.75, Math.max(15, s * 0.62), 3), 0.45),
+  );
 
 /**
  * A long whip tail through `pts` with a thorn row, its tip fraying into a ghost wisp of three
@@ -148,23 +159,13 @@ function tilt(pieces: ArtPiece[], cx: number, cy: number, fy: number, deg: numbe
   };
   const pairs = (d: number[]) => d.flatMap((v, i) => (i % 2 ? [] : f(v, d[i + 1] ?? 0)));
   const prim = (p: Prim): Prim => {
-    if (typeof p.d === 'string') {
-      let i = 0;
-      let x = 0;
+    if (typeof p.d === 'string')
       return {
         ...p,
-        d: p.d
-          .replace(/-?\d+(?:\.\d+)?/g, (m) => {
-            if (i++ % 2 === 0) {
-              x = Number(m);
-              return '\u0000';
-            }
-            const [X, Y] = f(x, Number(m));
-            return `${X} ${Y}`;
-          })
-          .replace(/\u0000\s*/g, ''),
+        d: p.d.replace(/(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)/g, (_m, x: string, y: string) =>
+          f(Number(x), Number(y)).join(' '),
+        ),
       };
-    }
     const d = p.d;
     if (p.k === 'circle') return { ...p, d: [...f(d[0] ?? 0, d[1] ?? 0), d[2] ?? 0] };
     if (p.k === 'ellipse')
@@ -215,9 +216,9 @@ const kirkskate = form({
           ],
           [
             [-34, -26],
-            [-62, -30],
+            [-60, -34],
           ],
-          13,
+          17,
         ),
         ...dorsals([[-20, -36]], 22),
       ),
@@ -311,7 +312,7 @@ const kirkhaunt = form({
       'body',
       2,
       { role: 'hook' },
-      skate(0, -196, 140, 178, 86, 40, [0.8, 1, 0.7, 0.9]),
+      skate(0, -190, 136, 172, 58, 40, [0.8, 1, 0.7, 0.9], 0.72),
       ridge(0, -276, -118, 28),
       lancet(-96, -214, 7, 16, 0),
       lancet(-72, -202, 8, 24, 0),

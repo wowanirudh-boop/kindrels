@@ -119,7 +119,11 @@ function wisp(bx: number, by: number, h: number, lean = 0): Prim[] {
   const P = (x: number, y: number) => `${R(bx + (x + (lean * -y) / 92) * k)} ${R(by + y * k)}`;
   const body = `M${P(20, 0)}C${P(28, -24)} ${P(4, -36)} ${P(12, -56)}C${P(16, -72)} ${P(6, -88)} ${P(-16, -94)}C${P(-6, -82)} ${P(-6, -72)} ${P(-14, -64)}C${P(-22, -58)} ${P(-24, -50)} ${P(-18, -40)}C${P(-32, -44)} ${P(-40, -54)} ${P(-46, -64)}C${P(-48, -44)} ${P(-36, -30)} ${P(-24, -18)}C${P(-30, -10)} ${P(-24, -2)} ${P(-20, 0)}Z`;
   const core = `M${P(10, 4)}C${P(14, -16)} ${P(0, -26)} ${P(2, -44)}C${P(-8, -36)} ${P(-14, -24)} ${P(-12, -12)}C${P(-16, -4)} ${P(-12, 2)} ${P(-10, 4)}Z`;
-  return [pa('base', body), sub(pa('accent', core), 0.4), lw(`M${P(4, -10)}Q${P(-2, -40)} ${P(-10, -62)}`, 0.5)];
+  return [
+    pa('base', body),
+    sub(pa('accent', core), 0.4),
+    lw(`M${P(4, -10)}Q${P(-2, -40)} ${P(-10, -62)}`, 0.5),
+  ];
 }
 
 const jinxnip = form({
@@ -137,7 +141,7 @@ const jinxnip = form({
       ...leg([-50, -62], [-86, -126], [-104, -2], 9.5),
       ...leg([34, -64], [66, -130], [80, -2], 9.5),
     ),
-        pc('clawF', 'armF', 2, ...cheliped([60, -52], [84, -46], [98, -58], 0.75, -26, 0.7)),
+    pc('clawF', 'armF', 2, ...cheliped([60, -52], [84, -46], [98, -58], 0.75, -26, 0.7)),
     px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-2, -60, 1, -2, false)),
     px('veil', 'tail1', 2.5, { role: 'feature', surface: 'gel' }, ...wisp(-18, -104, 74, -12)),
     pc(
@@ -187,8 +191,8 @@ const jinxstilt = form({
       ...leg([-54, -96], [-96, -180], [-118, -2], 11),
       ...leg([40, -104], [84, -186], [106, -2], 11),
     ),
-        pc('clawF', 'armF', 2, ...cheliped([40, -118], [44, -168], [62, -206], 1.05, -80, 1)),
-        px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-8, -100, 1.1, -12, true)),
+    pc('clawF', 'armF', 2, ...cheliped([40, -118], [44, -168], [62, -206], 1.05, -80, 1)),
+    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-8, -100, 1.1, -12, true)),
     px('veil', 'tail1', 3.5, { role: 'feature', surface: 'gel' }, ...wisp(-34, -146, 118, -22)),
     pc(
       'legs',

@@ -37,7 +37,10 @@ const lantern = (x: number, y: number, rx: number, ry: number, rot: number, glow
     el('accent', x1, y1, r1(rx * 0.55), ry, rot),
     sub(el('accent', x2, y2, r1(rx * 0.5), r1(ry * 0.96), rot), 0.45),
     sub(el('extra', x3, y3, r1(rx * 0.5), r1(ry * 0.9), rot), 0.45),
-    lw(`M${r1(x3 - rx * 0.1)} ${r1(y3 - ry * 0.5)}Q${r1(x3 - rx * 0.32)} ${r1(y3)} ${r1(x3 - rx * 0.1)} ${r1(y3 + ry * 0.5)}`, 0.6),
+    lw(
+      `M${r1(x3 - rx * 0.1)} ${r1(y3 - ry * 0.5)}Q${r1(x3 - rx * 0.32)} ${r1(y3)} ${r1(x3 - rx * 0.1)} ${r1(y3 + ry * 0.5)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -79,9 +82,7 @@ const headPrims = (x: number, y: number, r: number): Prim[] => [
 
 /** Dark jointed legs; the near set ends in small pink hooks. */
 const legs = (sets: XY[][], r: number, hook: boolean): Prim[] =>
-  sets.flatMap((p) => [
-    ...jointLeg('base', p, r, hook ? { hook: 'second' } : {}),
-  ]);
+  sets.flatMap((p) => [...jointLeg('base', p, r, hook ? { hook: 'second' } : {})]);
 
 /** A long jointed antenna ending in a small lit tip. */
 const antenna = (p: XY[], r: number): Prim[] => [
@@ -132,7 +133,7 @@ const kandlit = form({
         6.8,
       ),
     ),
-        px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-10, -62, 60, 30, -4)),
+    px('elytra', 'body', 3, { surface: 'chitin' }, ...elytron(-10, -62, 60, 30, -4)),
     px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-66, -56, 40, 24, 14, 46)),
     px('head', 'head', 5, { surface: 'chitin' }, ...headPrims(84, -58, 38)),
     px('shield', 'crest', 6, { surface: 'glossy' }, ...shield(42, -86, 34, 23, -14)),
@@ -214,7 +215,13 @@ const kandlewing = form({
   surface: 'chitin',
   pieces: [
     px('wingsF', 'wingF', 0, { surface: 'gel' }, ...wing(-8, -104, -92, -192, 34)),
-    px('elytronF', 'wingF', 1, { surface: 'chitin' }, ...elytron(-30, -134, 46, 19, 50).filter((p) => !p.mark)),
+    px(
+      'elytronF',
+      'wingF',
+      1,
+      { surface: 'chitin' },
+      ...elytron(-30, -134, 46, 19, 50).filter((p) => !p.mark),
+    ),
     pc(
       'legsF',
       'legFF',
@@ -236,7 +243,7 @@ const kandlewing = form({
         false,
       ),
     ),
-        px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 48, 29, 16, 52)),
+    px('lamp', 'tail1', 4, { surface: 'gel', role: 'hook' }, ...lantern(-64, -64, 48, 29, 16, 52)),
     pc(
       'antF',
       'earF',
@@ -261,7 +268,13 @@ const kandlewing = form({
       lw('M10 -100Q4 -76 10 -52', 0.7),
     ),
     px('wings', 'wingN', 4, { surface: 'gel' }, ...wing(2, -100, -54, -202, 38)),
-    px('elytron', 'wingN', 5, { surface: 'chitin', role: 'feature' }, ...elytron(-12, -138, 50, 21, 60).filter((p) => !p.mark)),
+    px(
+      'elytron',
+      'wingN',
+      5,
+      { surface: 'chitin', role: 'feature' },
+      ...elytron(-12, -138, 50, 21, 60).filter((p) => !p.mark),
+    ),
     px('head', 'head', 6, { surface: 'chitin' }, ...headPrims(86, -66, 40)),
     px('shield', 'crest', 7, { surface: 'glossy' }, ...shield(44, -96, 36, 25, -16)),
     pc(
