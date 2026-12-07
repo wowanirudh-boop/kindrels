@@ -48,8 +48,14 @@ const crystalRow = (a: XY, b: XY, n: number, s: number, off: number) => {
 /** A triangular mantis head (wide brow, pointed chin) with navy mouthparts and a face seam. */
 const head = (x: number, y: number, s: number) => [
   po('base', r(x - 26 * s), r(y - 14 * s), r(x + 30 * s), r(y - 20 * s), r(x + 12 * s), r(y + 22 * s)),
-  sub(po('extra', r(x + 2 * s), r(y + 6 * s), r(x + 20 * s), r(y + 3 * s), r(x + 13 * s), r(y + 24 * s)), 0.45),
-  lw(`M${r(x - 12 * s)} ${r(y - 4 * s)}Q${r(x + 2 * s)} ${r(y + 2 * s)} ${r(x + 20 * s)} ${r(y - 6 * s)}`, 0.6),
+  sub(
+    po('extra', r(x + 2 * s), r(y + 6 * s), r(x + 20 * s), r(y + 3 * s), r(x + 13 * s), r(y + 24 * s)),
+    0.45,
+  ),
+  lw(
+    `M${r(x - 12 * s)} ${r(y - 4 * s)}Q${r(x + 2 * s)} ${r(y + 2 * s)} ${r(x + 20 * s)} ${r(y - 6 * s)}`,
+    0.6,
+  ),
 ];
 
 /** The slanted thorax: a thick mesothorax and a long thin prothorax rising to the neck. */
@@ -61,9 +67,7 @@ const thorax = (base: XY, neck: XY, w: number) => [
 
 /** Four short walking legs, knees just above the body, splayed low. */
 const walkers = (fill: 'base' | 'second', legs: [XY, XY, XY][], rad: number) =>
-  legs.flatMap((l) =>
-    jointLeg(fill, l, rad, { knees: true, hook: fill === 'base' ? 'second' : undefined }),
-  );
+  legs.flatMap((l) => jointLeg(fill, l, rad, { knees: true, hook: fill === 'base' ? 'second' : undefined }));
 
 const hoarsprig = form({
   id: 'hoarsprig',
@@ -224,8 +228,8 @@ const hoarscythe = form({
       ),
     ),
     px(
-      "tail",
-      "tail1",
+      'tail',
+      'tail1',
       2,
       { marking: { kind: 'bands', fill: 'second', n: 5, size: 0.14, angle: 84 } },
       pa(
@@ -273,11 +277,11 @@ const hoarscythe = form({
       ),
     ),
     px(
-      "arm",
-      "armN",
+      'arm',
+      'armN',
       6,
-      { role: "hook" },
-      ca("base", 46, -160, 66, -126, 12, 12),
+      { role: 'hook' },
+      ca('base', 46, -160, 66, -126, 12, 12),
       sub(ca('base', 66, -126, 112, -190, 16, 12), 0.45),
       ...crystalRow([66, -126], [112, -190], 3, 10, 15),
       ...scythe([114, -192], 92, 24),

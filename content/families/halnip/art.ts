@@ -274,11 +274,7 @@ const halkeep = form({
       ),
     ),
     px('clawF', 'armF', 2, shell, ...chela('second', [48, -86], [70, -66], [96, -72], 28, -14, 1)),
-    ...carapace(
-      78,
-      62,
-      px('salt', 'body', 4.5, { surface: 'stone', role: 'hook' }, ...spire()),
-    ),
+    ...carapace(78, 62, px('salt', 'body', 4.5, { surface: 'stone', role: 'hook' }, ...spire())),
     pc('head', 'head', 5, ...stalks(36, -124, 1.2), ...mouth(66, -80, 1.05)),
     pc(
       'legs',

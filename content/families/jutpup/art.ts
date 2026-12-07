@@ -1,5 +1,20 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
-import { ci, claws, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ci,
+  claws,
+  el,
+  form,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'jutpup';
 /** Icy blue-grey hide, brown tidal mud, clear ice tusks, a cream whisker pad. */
@@ -17,6 +32,8 @@ interface Walrus {
   /** Tusk length below the whisker pad. */
   T: number;
   mud?: boolean;
+  /** Dried mud cakes clumped on the back and flank. */
+  cakes?: boolean;
   floe?: ArtPiece;
   /** Head tipped up by this many degrees. */
   tilt?: number;
@@ -78,14 +95,16 @@ const cracks = (x0: number, hx: number, H: number) => {
 };
 
 /** A point on a cubic Bézier. */
-const bez = (p: number[][], t: number): [number, number] => {
+type XY = [number, number];
+const bez = ([a, b, c, d]: [XY, XY, XY, XY], t: number): XY => {
   const u = 1 - t;
-  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-  return [0, 1].map((k) => w.reduce((acc, c, i) => acc + c * (p[i] as number[])[k]!, 0)) as [number, number];
+  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t] as const;
+  const at = (k: 0 | 1) => w[0] * a[k] + w[1] * b[k] + w[2] * c[k] + w[3] * d[k];
+  return [at(0), at(1)];
 };
 
 /** The back line from the tail to the shoulder (the first curve of the body path). */
-const backCurve = (L: number, H: number, hx: number) => [
+const backCurve = (L: number, H: number, hx: number): [XY, XY, XY, XY] => [
   [-L, -18],
   [r(-L * 0.75), -r(H * 0.72)],
   [r(-L * 0.3), -H],
@@ -99,12 +118,12 @@ function mudCakes(o: Walrus): ArtPiece {
     const [x, y] = bez(bc, t);
     const s = 18 - i * 2;
     return [
-      sub(el('second', r(x), r(y + s * 1.1), s * 1.5, s, -10 + i * 10), 0.5),
-      lw(`M${r(x - s * 0.8)} ${r(y + s * 1.1)}L${r(x)} ${r(y + s * 0.8)}L${r(x + s * 0.5)} ${r(y + s * 1.4)}`, 0.6),
+      sub(el('second', r(x), r(y + s * 1.0), s * 1.7, s * 0.75, -14 + i * 12), 0.5),
+      lw(`M${r(x - s * 0.8)} ${r(y + s)}L${r(x)} ${r(y + s * 0.8)}L${r(x + s * 0.6)} ${r(y + s * 1.2)}`, 0.6),
     ];
   });
   const [fx, fy] = bez(bc, 0.6);
-  prims.push(sub(el('second', r(fx + 10), r(fy + o.H * 0.42), 26, 16, 6), 0.5));
+  prims.push(sub(el('second', r(fx + 10), r(fy + o.H * 0.45), 28, 12, 6), 0.5));
   return px('mud', 'body', 3.2, { surface: 'matte' }, ...prims);
 }
 
@@ -118,7 +137,7 @@ function walrus(o: Walrus): ArtPiece[] {
   ];
   const P = (u: number, v: number) => F(u, v).join(' ');
   const bc = backCurve(L, H, hx);
-  const body = `M${bc[0]!.join(' ')}C${bc[1]!.join(' ')} ${bc[2]!.join(' ')} ${bc[3]!.join(' ')}C${r(hx * 0.7)} -${H} ${hx - 10} ${r(hy - hr * 0.4)} ${hx} ${hy}L${r(hx + hr * 0.05)} -44C${r(hx + hr * 0.1)} -14 ${hx - 14} -2 ${hx - 40} -2L${r(-L * 0.6)} -2C${r(-L * 0.88)} -2 ${-L} -8 ${-L} -18Z`;
+  const body = `M${bc[0].join(' ')}C${bc[1].join(' ')} ${bc[2].join(' ')} ${bc[3].join(' ')}C${r(hx * 0.7)} -${H} ${r(hx - hr * 1.1)} ${r(hy + hr * 0.1)} ${hx} ${hy}L${r(hx + hr * 0.05)} -44C${r(hx + hr * 0.1)} -14 ${hx - 14} -2 ${hx - 40} -2L${r(-L * 0.6)} -2C${r(-L * 0.88)} -2 ${-L} -8 ${-L} -18Z`;
   const [tx, ty] = F(0.7, 0.7);
   const lean = T * Math.sin(tilt) * 0.9;
   const sh = o.shoulder ?? [hx - 56, -66];
@@ -138,7 +157,7 @@ function walrus(o: Walrus): ArtPiece[] {
       3,
       {
         belly: { fill: 'second', depth: o.mud ? 0.24 : 0.22 },
-        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.05, seed: 7, area: [0.15, 0.08, 0.7, 0.5] },
+        marking: { kind: 'spots', fill: 'extra', n: 7, size: 0.035, seed: 7, area: [0.15, 0.08, 0.7, 0.5] },
       },
       pa('base', body),
       ...[0, 1, 2].map((i) =>
@@ -150,7 +169,7 @@ function walrus(o: Walrus): ArtPiece[] {
       lw(`M${r(-L * 0.45)} -${r(H * 0.8)}Q${r(-L * 0.55)} -${r(H * 0.5)} ${r(-L * 0.4)} -${r(H * 0.3)}`, 0.6),
       ...(o.mud ? cracks(-L, hx, H) : []),
     ),
-    ...(o.mud ? [mudCakes(o)] : []),
+    ...(o.cakes ? [mudCakes(o)] : []),
     ...(o.floe ? [o.floe] : []),
     pc(
       'flipper',
@@ -174,8 +193,8 @@ function walrus(o: Walrus): ArtPiece[] {
       'head',
       7,
       { surface: 'glossy', role: 'hook' },
-      ...tusk(tx - 18, ty - 6, T * 0.9, Math.max(13, T * 0.2), lean - T * 0.08),
-      ...tusk(tx + 6, ty, T, Math.max(14, T * 0.22), lean - T * 0.04),
+      ...tusk(tx - 18, ty - 6, T * 0.9, Math.max(16, T * 0.22), lean - T * 0.08),
+      ...tusk(tx + 6, ty, T, Math.max(17, T * 0.24), lean - T * 0.04),
     ),
     px(
       'head',
@@ -202,10 +221,7 @@ function floe(L: number, H: number, hx: number, ts: number[], s: number): ArtPie
       const a = (Math.PI / 3) * i + Math.PI / 6;
       pts.push(r(x + Math.cos(a) * z), r(y + Math.sin(a) * z * 0.62));
     }
-    return [
-      sub(po('accent', ...pts), 0.5),
-      lw(`M${r(x - z * 0.5)} ${r(y - z * 0.12)}L${r(x + z * 0.3)} ${r(y - z * 0.25)}`, 0.6),
-    ];
+    return [sub(po('accent', ...pts), 0.5)];
   };
   const prims = [
     ...ts.flatMap((t) => {
@@ -252,13 +268,14 @@ const jutpup = form({
 
 const P2: Walrus = {
   hx: 72,
-  hy: -176,
-  hr: 42,
+  hy: -166,
+  hr: 44,
   L: 128,
   H: 104,
   T: 66,
   mud: true,
-  tilt: 16,
+  cakes: true,
+  tilt: 14,
   shoulder: [40, -96],
 };
 const jutmire = form({

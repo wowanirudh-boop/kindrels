@@ -83,7 +83,7 @@ const hopleaf = form({
   batch: 'P06',
   palette,
   pieces: [
-    pc('legBF', 'legBF', 1, ...hindLeg('base', [24, -70], [-78, -146], [16, -12], 22)),
+    pc('legBF', 'legBF', 1, ...hindLeg('base', [24, -70], [-84, -122], [16, -12], 22)),
     pc(
       'legsF',
       'legFF',
@@ -99,7 +99,7 @@ const hopleaf = form({
         { hook: 'extra', knees: true },
       ),
     ),
-    px('wingF', 'body', 3, { role: 'feature' }, ...leafWing('accent', [40, -106], [-130, -116], 40, -10)),
+    px('wingF', 'body', 3, { role: 'hook' }, ...leafWing('accent', [40, -108], [-124, -152], 40, -10)),
     px(
       'body',
       'body',
@@ -118,7 +118,7 @@ const hopleaf = form({
       lw('M-54 -84L-50 -42', 0.6),
       lw('M-84 -70L-80 -36', 0.6),
     ),
-    px('wing', 'body', 5, { role: 'hook' }, ...leafWing('base', [44, -98], [-136, -96], 44, -14)),
+    px('wing', 'body', 5, { role: 'feature' }, ...leafWing('base', [44, -100], [-134, -126], 44, -14)),
     pc(
       'legs',
       'legFN',
@@ -149,7 +149,8 @@ const hopleaf = form({
       'head',
       7,
       {},
-      ca('base', 90, -128, 116, -172, 7, 6),
+      ca('base', 90, -128, 112, -164, 7, 6),
+      sub(ca('base', 112, -164, 136, -196, 7, 6), 0.45),
       el('base', 46, -92, 30, 26, -10),
       ln('M24 -110Q46 -116 64 -108'),
       el('base', 82, -94, 30, 42, 18),
@@ -164,7 +165,7 @@ const hopleaf = form({
         0.3,
       ),
     ),
-    pc('legBN', 'legBN', 8, ...hindLeg('base', [14, -62], [-92, -138], [2, -12], 25)),
+    pc('legBN', 'legBN', 8, ...hindLeg('base', [14, -62], [-98, -114], [2, -12], 25)),
   ],
   eyes: {
     style: 'compound',
@@ -178,7 +179,7 @@ const hopleaf = form({
   head: [84, -94],
   mouth: [100, -62],
   center: [-10, -76],
-  k: 0.88,
+  k: 0.84,
   dx: 2,
   motion: motion('breathe', 'pounce', 0.5, 0.035),
   anatomy: ['legs', 'jaws', 'wings'],
