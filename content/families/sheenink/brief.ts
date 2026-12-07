@@ -8,7 +8,7 @@ export const brief: FamilyBrief = {
   concept:
     "A harbour cuttlefish that hovers under the capital's piers and pulses rings of colour across its mantle until whatever watches it forgets to move; it grows from a tiny ringed hatchling into Sigilink, a hunter whose rings form a three-eyed sigil and whose clubbed tentacles strike from among its short arms.",
   inspiration: [
-    'cuttlefish: hovering on an undulating fin skirt, arms held in a cone, two clubbed hunting tentacles, and colour waves pulsed through their skin in bands',
+    'cuttlefish: hovering on an undulating fin skirt, short arms, two clubbed hunting tentacles, and colour waves pulsed through their skin in bands',
     'eyespots and hypnotic concentric rings',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
@@ -25,7 +25,11 @@ export const brief: FamilyBrief = {
     water: 'an oval mantle hovering on a wavy fin skirt, a fan of short soft arms and long curved tentacles',
   },
   hook: 'hypnotic chromatophore bands pulsing round the mantle about one focal eye-ring',
-  anchors: ['the pale wavy fin skirt', 'a fan of short arms with pale sucker undersides', 'wide eyes with violet irises'],
+  anchors: [
+    'the pale wavy fin skirt',
+    'a fan of short arms with pale sucker undersides',
+    'wide eyes with violet irises',
+  ],
   eyes: 'slit, with violet irises (the house eye has no W-shaped pupil; slit is the nearest), on a round head above the arms; no brows',
   stages: [
     {
