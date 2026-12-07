@@ -24,10 +24,10 @@ export const brief: FamilyBrief = {
   },
   hook: 'huge dark spade forelegs, flat shovels widening to a pale worn edge with four blunt digging teeth each, held out in front of a velvet body',
   anchors: [
-    'soil-brown velvet body with a domed pronotum shield over the thorax',
+    'soil-brown velvet body with a dark-brown domed pronotum shield over the thorax, which sets the head apart',
     'oversized dark spade forelegs: flat shovels widening to a pale worn edge with blunt teeth',
-    'big round head with short antennae and pale mouthparts in front of the shield',
-    'green rice shoots: a seedling tuft on the nymph, a turf on the adult shield',
+    'big round soil-brown head with short antennae and pale mouthparts, held clear in front of the dark shield',
+    'green rice shoots: two seedlings on the nymph, a clean tuft of three on the adult shield',
   ],
   eyes: 'round dark eyes, two, high on the big head; Drumsward has stern eyes',
   stages: [
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'base: a squat wingless nymph crouched low and digging, both oversized spades scooping the ground in front, a tuft of rice seedlings caught on its back',
+        'base: a squat wingless nymph crouched low and digging, two huge spades thrust out in front, scooping the ground, two rice seedlings caught on its back',
       anatomy: ['legs', 'claws'],
     },
     {

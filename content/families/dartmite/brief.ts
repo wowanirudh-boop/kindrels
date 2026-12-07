@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'metal'],
       change:
-        'a spring-loaded crouch: the head tilted down and forward, the abdomen raised, hind legs folded with the knees high above the back; adds riveted steel plates over the abdomen',
+        'a spring-loaded crouch: the head tilted down and forward, the abdomen raised, hind legs folded with the knees high above the back, the big first legs thrust forward; adds riveted steel plates over the abdomen and a dark fur crest over the eyes',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -65,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'metal'],
       change:
-        'a big armoured jumper rearing up, head tilted back, its first legs raised high as chrome-plated, ringed and clawed forelimbs (the jumping-spider display)',
+        'a big armoured jumper rearing up, head tilted back, its first legs raised high as chrome-plated, ringed and clawed forelimbs (the jumping-spider display); the fur crest stands tall and the eyes grow larger',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

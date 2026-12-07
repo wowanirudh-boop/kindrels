@@ -1,5 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import type { Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   claws,
   el,

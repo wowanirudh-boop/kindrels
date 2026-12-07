@@ -44,10 +44,10 @@ function spade(hip: XY, wrist: XY, ang: number, len: number, w: number, thick: n
     sub(
       po(
         'second',
-        ...at(len * 0.72, -w * 0.5),
-        ...at(len, -w * 0.44),
-        ...at(len, w * 0.44),
-        ...at(len * 0.72, w * 0.5),
+        ...at(len * 0.6, -w * 0.51),
+        ...at(len, -w * 0.46),
+        ...at(len, w * 0.46),
+        ...at(len * 0.6, w * 0.51),
       ),
       0.45,
     ),
@@ -62,19 +62,25 @@ const shoot = (b: XY, t: XY, w: number, bend: number) => lf('extra', b[0], b[1],
 const segs = (xs: number[], y0: number, y1: number, lean = 0) =>
   xs.map((x) => lw(`M${x + 3} ${y0}Q${x - 6} ${(y0 + y1) / 2} ${x + 2 + lean} ${y1}`, 0.6));
 
-/** The big domed pronotum shield: a velvet dome with a rim seam and a midline ridge. */
+/**
+ * The big domed pronotum shield: a dark velvet dome with a rim seam and a midline ridge; being darker
+ * than the head and body, it sets the head apart at 48 px.
+ */
 const shield = (x: number, y: number, rx: number, ry: number, rot: number): Prim[] => {
   const a = (rot * Math.PI) / 180;
   const p = (u: number, v: number) =>
     `${R(x + Math.cos(a) * u - Math.sin(a) * v)} ${R(y + Math.sin(a) * u + Math.cos(a) * v)}`;
   return [
-    el('base', x, y, rx, ry, rot),
+    el('accent', x, y, rx, ry, rot),
     lw(`M${p(-rx * 0.86, ry * 0.36)}Q${p(0, ry * 0.86)} ${p(rx * 0.86, ry * 0.36)}`, 0.7),
     lw(`M${p(-rx * 0.6, -ry * 0.55)}Q${p(0, -ry * 0.78)} ${p(rx * 0.6, -ry * 0.55)}`, 0.5),
   ];
 };
 
-/** The head: a big round velvet head with pale mouthparts and short thick antennae. */
+/**
+ * The head: a big round velvet head held clear in front of the shield (a dark seam and the
+ * shield's dark rim set it apart at 48 px), small pale mouthparts and short thick antennae.
+ */
 const head = (x: number, y: number, r: number, tilt: number): Prim[] => {
   const t = (tilt * Math.PI) / 180;
   const fx = Math.cos(t);
@@ -93,18 +99,22 @@ const head = (x: number, y: number, r: number, tilt: number): Prim[] => {
     sub(
       el(
         'second',
-        R(x + r * 0.78 * fx + r * 0.1),
-        R(y + r * 0.5 + r * 0.6 * fy),
-        R(r * 0.42),
-        R(r * 0.3),
-        tilt + 20,
+        R(x + r * 0.78 * fx + r * 0.08),
+        R(y + r * 0.56 + r * 0.6 * fy),
+        R(r * 0.4),
+        R(r * 0.28),
+        tilt + 24,
       ),
       0.5,
     ),
   ];
 };
 
-/* Stage 1: a squat nymph crouched low and digging, both spades scooping the ground in front. */
+/*
+ * Stage 1: a squat nymph crouched low and digging, two huge dark spades thrust out in front with
+ * their pale toothed edges forward, its round head lifted clear of the dark shield, and a clean
+ * pair of rice seedlings on its back.
+ */
 const drumspade = form({
   id: 'drumspade',
   family,
@@ -113,7 +123,7 @@ const drumspade = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('spadeF', 'armF', 1, { surface: 'chitin' }, ...spade([26, -54], [52, -58], 14, 38, 40, 12)),
+    px('spadeF', 'armF', 1, { surface: 'chitin' }, ...spade([24, -54], [52, -58], -6, 44, 54, 13)),
     px(
       'legsF',
       'legFF',
@@ -122,20 +132,20 @@ const drumspade = form({
       ...jointLeg(
         'base',
         [
-          [-14, -40],
-          [-24, -24],
-          [-14, -6],
+          [-16, -38],
+          [-26, -22],
+          [-16, -6],
         ],
-        6,
+        6.5,
       ),
       ...jointLeg(
         'base',
         [
-          [-50, -40],
-          [-76, -36],
-          [-72, -6],
+          [-56, -38],
+          [-82, -34],
+          [-78, -6],
         ],
-        6.5,
+        7,
       ),
     ),
     px(
@@ -143,19 +153,18 @@ const drumspade = form({
       'crest',
       3,
       { role: 'feature' },
-      shoot([-40, -72], [-74, -132], 13, -7),
-      shoot([-34, -74], [-36, -152], 13, 3),
-      shoot([-28, -72], [2, -134], 12, 7),
+      shoot([-34, -70], [-60, -138], 16, -6),
+      shoot([-22, -72], [-12, -150], 16, 4),
     ),
     px(
       'abdomen',
       'body',
       4,
       { belly: { fill: 'second', depth: 0.22 } },
-      el('base', -42, -44, 46, 34, -4),
-      ...segs([-72, -56, -40, -24], -74, -16),
+      el('base', -46, -42, 48, 32, -4),
+      ...segs([-76, -60, -44], -70, -16),
     ),
-    px('shield', 'body', 5, { surface: 'glossy' }, ...shield(8, -64, 42, 38, -8)),
+    px('shield', 'body', 5, { surface: 'glossy' }, ...shield(4, -58, 40, 34, -8)),
     px(
       'legs',
       'legFN',
@@ -164,49 +173,49 @@ const drumspade = form({
       ...jointLeg(
         'base',
         [
-          [-4, -36],
-          [-12, -20],
-          [0, -6],
+          [-6, -34],
+          [-14, -20],
+          [-2, -6],
         ],
-        7,
+        7.5,
         { knees: true },
       ),
       ...jointLeg(
         'base',
         [
-          [-36, -36],
-          [-64, -26],
-          [-56, -6],
+          [-40, -34],
+          [-68, -24],
+          [-60, -6],
         ],
-        7.5,
+        8,
         { knees: true },
       ),
     ),
-    px('head', 'head', 7, {}, ...head(58, -68, 30, 14)),
+    px('head', 'head', 7, {}, ...head(52, -84, 32, 10)),
     px(
       'spade',
       'armN',
       8,
       { surface: 'chitin', role: 'hook' },
-      ...spade([30, -44], [58, -46], 26, 42, 48, 14),
+      ...spade([28, -44], [58, -42], 2, 54, 70, 16),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [52, -80],
-      [72, -76],
+      [46, -96],
+      [68, -93],
     ],
-    size: 24,
+    size: 27,
     iris: 'accent',
   },
-  head: [58, -68],
-  mouth: [82, -52],
+  head: [52, -84],
+  mouth: [80, -66],
   center: [-14, -50],
-  dx: -6,
+  dx: -10,
   motion: motion('bob', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'claws'],
-  hook: 'big toothed spade forelegs scooping the ground in front of a round head and a domed velvet shield',
+  hook: 'two huge dark toothed spades thrust out in front of a round head and a dark domed velvet shield',
 });
 
 /* Stage 2: the adult rears up at its burrow mouth and sings, wings raised in a V, spades lifted. */
@@ -218,7 +227,7 @@ const drumsward = form({
   palette,
   surface: 'fur',
   pieces: [
-    px('spadeF', 'armF', 1, { surface: 'chitin' }, ...spade([30, -110], [58, -120], -36, 40, 44, 13)),
+    px('spadeF', 'armF', 1, { surface: 'chitin' }, ...spade([30, -112], [58, -126], -48, 46, 56, 14)),
     px(
       'wings',
       'wingF',
@@ -282,9 +291,9 @@ const drumsward = form({
       'crest',
       7,
       { role: 'feature' },
-      shoot([4, -146], [-22, -196], 13, -6),
-      shoot([14, -150], [16, -206], 13, 2),
-      shoot([24, -148], [48, -194], 13, 6),
+      shoot([2, -144], [-26, -196], 15, -6),
+      shoot([14, -150], [14, -210], 15, 2),
+      shoot([26, -146], [50, -192], 15, 6),
     ),
     px('shield', 'body', 8, { surface: 'glossy' }, ...shield(22, -110, 46, 40, -34)),
     px(
@@ -319,7 +328,7 @@ const drumsward = form({
       'armN',
       11,
       { surface: 'chitin', role: 'hook' },
-      ...spade([40, -94], [74, -94], -14, 44, 54, 15),
+      ...spade([40, -96], [74, -100], -22, 52, 68, 16),
     ),
   ],
   eyes: {
@@ -334,7 +343,7 @@ const drumsward = form({
   head: [70, -154],
   mouth: [98, -140],
   center: [-20, -80],
-  k: 0.8,
+  k: 0.78,
   dx: 0,
   motion: motion('bob', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'claws', 'wings', 'tail'],
