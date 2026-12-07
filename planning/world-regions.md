@@ -203,11 +203,11 @@ type FieldWeather = 'clear'|'rain'|'storm'|'fog'|'snow'|'sandstorm'|'heat'|'wind
 interface RegionDef { id: RegionId; tier: 'standard'|'advanced'; order?: 1|2|3; name: string;
   signature: Climate;                       // landscape that defines identity
   climateMap: Record<Climate, AreaId[]>;    // must be non-empty for all six (validator)
-  hubArea: AreaId; venueArea: AreaId; halls: GymSlot[];
+  hubArea: AreaId; venueArea: AreaId; halls: HallSlot[];
   travelItems: { capability: Capability; itemId: string }[]; }
 interface AreaMeta { id: AreaId; kind: AreaKind; climate?: Climate;   // required for outdoor kinds
   climateZones?: { rect: [number, number, number, number]; climate: Climate }[] }
-interface GymSlot { id: string; area: AreaId; relLevel: number; trainerId: string; crestId: string }
+interface HallSlot { id: string; area: AreaId; relLevel: number; trainerId: string; crestId: string }
 interface HabitatSlot { form: string; weight: number; relLevel: [number, number];
   periods?: Period[]; weather?: FieldWeather[]; rarity: 'common'|'uncommon'|'rare'|'very-rare' }
 interface HabitatDef { id: string; region: RegionId; climate: Climate; biome: string;

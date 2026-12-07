@@ -338,7 +338,7 @@ interface History {
   - signature combo creation.
 - Mastered moves are derived from the library, not duplicated.
 - History never feeds evolution or stats (v0.46).
-- **Hall eligibility:** `isGymEligible(k, region) = k.capture.region === region`.
+- **Hall eligibility:** `isHallEligible(k, region) = k.capture.region === region`.
 - **Starters:** the capture region is set when the player first enters an expedition region (see Q2).
 
 ### 3.11 Save representation
@@ -383,7 +383,7 @@ function eligibleEdges(k: KindrelSave, ctx: EvoCtx): EvolutionEdge[];
 function evolve(k: KindrelSave, edge: EvolutionEdge, inv: Inventory): EvolveResult;
 function allocateTalent(k, node): Result; function respec(k, lock: StageLock | null): Result;
 function equip(k, loadout, lock: StageLock | null): Result; function createCombo(k, a, b, name, trigger?): Result;
-function isGymEligible(k: KindrelSave, r: RegionId): boolean;
+function isHallEligible(k: KindrelSave, r: RegionId): boolean;
 function migrateKindrel(raw: unknown): KindrelSave;
 ```
 

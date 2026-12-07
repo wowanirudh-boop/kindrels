@@ -71,7 +71,7 @@ Each turn runs through five phases:
    7. faint check.
    - Fainted Slots are refilled through a `ReplacementRequest`. Both Sides choose at the same time, with the same sealing as in phase 2.
 
-**Effective Speed** = Speed stat × stage multiplier × paralysis ×0.5 × Exhausted ×0.75 × weather or terrain multiplier × side condition (Tailwind ×2) × talent hooks.
+**Effective Speed** = Speed stat × stage multiplier × paralysis ×0.5 × Exhausted ×0.75 × weather or terrain multiplier × side condition (Following Wind ×2) × talent hooks.
 
 Expertise never touches Speed.
 
@@ -248,7 +248,7 @@ Astra has no immunities in either direction.
 
 Confidence is low for Fog, Gale and Starfall; the simulator decides them.
 
-**Terrain** affects grounded Kindrels only, meaning not Air-type and without a `levitate` hook. It comes from an ambient Area tag or from a move (5 turns).
+**Terrain** affects grounded Kindrels only, meaning not Air-type and without a `airborne` hook. It comes from an ambient Area tag or from a move (5 turns).
 - Overgrowth: grass ×1.3; heals 1/16 per turn.
 - Charged: electric ×1.3; no new sleep.
 - Mist: dragon moves against grounded targets ×0.5; no new major status.
@@ -257,7 +257,7 @@ Confidence is low for Fog, Gale and Starfall; the simulator decides them.
 
 **Side conditions** are data-driven. The initial catalogue:
 - Barrier and Ward (5 turns);
-- Tailwind (4 turns);
+- Following Wind (4 turns);
 - Shards hazard: on entry, 1/8 max HP × Rock effectiveness;
 - Caltrops: 1–3 layers; grounded only.
 

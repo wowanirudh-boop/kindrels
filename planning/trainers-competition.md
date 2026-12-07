@@ -73,7 +73,7 @@ Band ownership is unsettled. world-regions lists `regionBand` under creatures-pr
 
 ```
 stageFor(family of n stages, s, role) = clamp(1 + floor((s + roleStageBonus) · n), 1, n)
-roleStageBonus: route/story 0, hall master 0.10, faction admin 0.15, entrant 0.25, elite/champion/rival 0.35
+roleStageBonus: route/story 0, hall master 0.10, faction admin 0.15, entrant 0.25, councillor/champion/rival 0.35
 ```
 
 Worked: a 3-stage family at s = 0.2 gives stage 1 on a route and stage 1 for a hall master. At s = 0.5 a hall master fields stage 2. Championship entrants at s = 0.9 field stage 3. A 2-stage family on a route at s = 0.5 gives stage 2.
@@ -171,7 +171,7 @@ A class changes how a player plays, never their stats.
 - **Class switching.** Allowed outside battle. It follows the talent rule in championships: changeable between knockout rounds and after the High Council, locked inside endurance stages.
 - **Class mastery.** Ranks 1–5 come from class-relevant accomplishments in the shared accomplishment ledger (§19). Examples: Tactician, winning a hall after 10 or more Withdraws; Naturalist, discovering hidden habitats. Mastery is kept when switching.
 - **Trainer rank.** Rank comes from the same ledger, weighted towards halls, championships, discoveries and wins over stronger opponents. There are no separate currencies.
-- **NPCs.** NPC classes are mechanical from kitTier 2. The cosmetic title (Hiker, Scholar) is a separate field.
+- **NPCs.** NPC classes are mechanical from kitTier 2. The cosmetic title (Trailwalker, Scholar) is a separate field.
 
 ### 3.4 Calls and CP [tuning]
 
@@ -201,7 +201,7 @@ Calls complement Kindrels and do not replace them (v0.38). No Call deals damage 
 - **Eligibility:** `kindrel.captureRegion === hall.region` (approved, per individual). It survives evolution.
 - **Gifts:** gift Kindrels record the region where they were given. The starter is given on arrival in the first region, so it is eligible there only.
 - **Party:** hall battles use an eligible-only party built at the hall door from the eight-Kindrel party plus storage. Ineligible Kindrels are greyed out with the reason shown.
-- **GymDef:** region, `relLevel`, story position, elemental identity, philosophy, format (singles or doubles), leader team size (4–8), junior trainers, crest and the concept the hall teaches (§21).
+- **HallDef:** region, `relLevel`, story position, elemental identity, philosophy, format (singles or doubles), leader team size (4–8), junior trainers, crest and the concept the hall teaches (§21).
 - **Leader:** levels, stage and kit come from §3.1. The authored team template uses only Forms in the region's catalog.
 - **Hall count** is a world-regions question (their Q2). This design takes `halls.length` from data.
 
@@ -228,7 +228,7 @@ Faction battles use the §17 formats:
 
 ### 3.7 Regional championship [firm structure]
 
-**States:** `registration → bracket → eliteFour → finalStage → complete`.
+**States:** `registration → bracket → council → finalStage → complete`.
 
 **Bracket:**
 - 64 slots, five knockout rounds to the semifinals, then a final and a third-place match.
@@ -314,8 +314,8 @@ See Q3.
 
 ```ts
 // ---- provided by trainers-competition
-type Role = 'route'|'story'|'gymLeader'|'factionGrunt'|'factionAdmin'|'factionLeader'
-          |'entrantD'|'entrantC'|'entrantB'|'entrantA'|'entrantS'|'elite'|'champion'|'rival';
+type Role = 'route'|'story'|'hallMaster'|'factionGrunt'|'factionAdmin'|'factionLeader'
+          |'entrantD'|'entrantC'|'entrantB'|'entrantA'|'entrantS'|'councillor'|'champion'|'rival';
 type Difficulty = 'casual'|'normal'|'hard'|'master';
 type AiTier = 0|1|2|3|4;
 interface RegionBand { lo: number; hi: number }
@@ -346,9 +346,9 @@ function chooseAction(view: BattleView, slot: Slot, tier: AiTier, profile: AiPro
   memory?: PlayerTendencies, rng?: () => number): TurnCommand;   // move/switch/item + optional Call
 function chooseReplacement(view: BattleView, side: Side, tier: AiTier, profile: AiProfile): number;
 
-function isGymEligible(k: KindrelInstance, hall: GymDef): boolean;
-interface ChampionshipState { region: RegionId; stage: 'registration'|'bracket'|'eliteFour'|'finalStage'|'complete';
-  attempt: number; entrants: EntrantSpec[]; bracket: BracketState; eliteIndex: number;
+function isHallEligible(k: KindrelInstance, hall: HallDef): boolean;
+interface ChampionshipState { region: RegionId; stage: 'registration'|'bracket'|'council'|'finalStage'|'complete';
+  attempt: number; entrants: EntrantSpec[]; bracket: BracketState; councilIndex: number;
   finalOrder: FinalBattle[]; finalIndex: number; lockedLoadout?: LoadoutSnapshot }
 function championship(region: RegionId): ChampionshipMachine;  // next(), report(result), canReconfigure()
 function onChampionshipComplete(cb: (r: RegionId) => void): void;
@@ -382,7 +382,7 @@ function regionCatalog(r: RegionId): ReadonlySet<FormId>;
 src/scaling/        band.ts, stage.ts, sophistication.ts
 src/ai/             view-guess.ts, tiers/{wild,basic,smart,expert,master}.ts, profiles.ts, adapt.ts, worker.ts
 src/trainers/       classes.ts, calls.ts (catalog + CP rules, no resolution), rank.ts, buildTeam.ts
-src/halls/           eligibility.ts, gymBattle.ts
+src/halls/           eligibility.ts, hallBattle.ts
 src/competition/    championship.ts (state machine), bracket.ts, seeding.ts, ratingSim.ts,
                     rosterGen.ts, finalStage.ts, global.ts
 src/rivals/         career.ts, rivalState.ts
