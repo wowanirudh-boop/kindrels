@@ -94,7 +94,7 @@ const croakbrawl = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('armF', 'armF', 1, { role: 'feature' }, ...arm([-6, -154], [36, -140], [58, -176], 15, 30)),
+    pc('armF', 'armF', 1, ...arm([-6, -154], [36, -140], [58, -176], 15, 30)),
     pc('legF', 'legBN', 2, ...leg([-32, -66], [-70, -44], [-56, -16], 24, -1)),
     px(
       'body',
@@ -114,6 +114,7 @@ const croakbrawl = form({
       {},
       el('base', 30, -178, 60, 36, -4),
       mk(el('second', 40, -148, 60, 22, -2)),
+      ...gland(4, -180, 28, 12, 10, null),
       lw('M-22 -172Q20 -160 88 -170', 1.1),
       lw('M80 -192L84 -190', 0.7),
     ),
@@ -121,11 +122,10 @@ const croakbrawl = form({
       'glands',
       'body',
       6,
-      { surface: 'gel', role: 'hook' },
-      ...gland(-8, -188, 26, 16, -26, [-20, -170]),
-      ...gland(-60, -150, 32, 19, -58, [-72, -116]),
+      { surface: 'gel', role: 'feature' },
+      ...gland(-56, -150, 24, 14, -58, [-66, -126]),
     ),
-    px('armN', 'armN', 7, { role: 'feature' }, ...arm([20, -132], [50, -90], [86, -104], 17, 36)),
+    px('armN', 'armN', 7, { role: 'hook' }, ...arm([20, -132], [50, -90], [86, -104], 17, 36)),
   ],
   eyes: {
     style: 'stern',
@@ -141,7 +141,7 @@ const croakbrawl = form({
   center: [-8, -110],
   motion: motion('sway', 'strike', 0.45, 0.03),
   anatomy: ['hands', 'legs', 'jaws'],
-  hook: 'a squat warty toad wrestler with violet venom glands on the head and shoulder, fists up',
+  hook: 'a squat warty toad wrestler with huge wedge forearms and knuckled fists, violet venom glands behind the eyes',
   k: 0.92,
   dx: 2,
 });

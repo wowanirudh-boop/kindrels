@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('cymbolt'),
   version: 1,
   concept:
-    'A storm drake that roosts on the tidal lighthouse: royal-blue scales, swept horns and triangular back plates, and bat-boned wing membranes veined with forked yellow lightning; the adult grows an anvil-topped thunderhead crest.',
+    'A storm drake that roosts on the tidal lighthouse: royal-blue scales, swept horns and triangular back plates, and bat-boned wing membranes veined with forked yellow lightning; the adult rears up under wide-spread wings with long swept horns and a lightning-webbed cheek frill.',
   inspiration: [
     'flying lizards (gliding dragons) and the finger-boned wings of bats',
     'anvil-shaped thunderheads and forked lightning over a flat delta',
@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   plan: 'drake',
   motion: 'breathe idle with the wings half-lifted and a slow tail sway; swoop attack',
   typeLogic:
-    'Dragon: horns and triangular back plates on a deep royal-blue body. Electric: forked zigzag veins of yellow light run through the wing membranes and, on the adult, through the thunderhead crest.',
+    'Dragon: horns and triangular back plates on a deep royal-blue body. Electric: forked zigzag veins of yellow light run through the wing membranes and, on the adult, through the webbed cheek frill.',
   palette: { base: '#2F45A8', second: '#D9DFF6', accent: '#FFD23A', extra: '#8F98D6' },
   typeCueSlot: 'base',
   shapeCues: {
@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dragon', 'electric'],
       change:
-        'a long-necked drake rearing on its hind legs with wide wings; adds an anvil-topped thunderhead crest down the back of the head (new feature)',
+        'a long-necked drake rearing on its hind legs with wide wings; neck raised and wings spread high and wide over a longer tail; adds a short webbed storm frill behind the cheeks, below longer swept horns (new feature)',
       anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],

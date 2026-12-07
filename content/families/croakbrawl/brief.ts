@@ -26,9 +26,9 @@ export const brief: FamilyBrief = {
     poison: 'swollen round gland bulbs with hanging venom drips',
     fighting: 'trapezoid forearms widening to big knuckled fists, wide planted feet',
   },
-  hook: 'swollen violet poison glands behind the eyes and on the shoulders, beading with venom drips',
+  hook: 'huge wedge forearms ending in knuckled fists, with swollen violet venom glands behind the eyes',
   anchors: [
-    'huge wedge forearms with knuckled fists',
+    'swollen violet parotoid glands behind the eyes and smaller ones on the shoulders, beading with drips',
     'warty moss-olive hide with a cream belly and chin',
     'a very wide jaw under bony brow ridges',
   ],

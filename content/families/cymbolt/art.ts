@@ -115,16 +115,18 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, near = true) =>
   });
 
 /**
- * The thunderhead crest: from behind the horns it billows down the nape in three rounded swells
- * and spreads into a flat, swept-back anvil top, with a forked bolt inside.
+ * A short storm frill fanning back from the cheek at (x, y): three swept spines of size `s` joined
+ * by lavender webbing, with spine seams and a forked bolt in the web.
  */
-const crest = (x: number, y: number, s: number) => [
+const frill = (x: number, y: number, s: number) => [
   pa(
-    'extra',
-    `M${x} ${y}L${r(x - s * 0.2)} ${r(y - s * 0.5)}L${r(x - s * 1.6)} ${r(y - s * 0.62)}Q${r(x - s * 1.5)} ${r(y - s * 0.3)} ${r(x - s * 1.1)} ${r(y - s * 0.22)}Q${r(x - s * 1.2)} ${r(y + s * 0.12)} ${r(x - s * 0.86)} ${r(y + s * 0.24)}Q${r(x - s * 0.94)} ${r(y + s * 0.62)} ${r(x - s * 0.5)} ${r(y + s * 0.7)}Z`,
+    'second',
+    `M${x} ${r(y - s * 0.3)}L${r(x - s * 1.1)} ${r(y - s * 0.62)}Q${r(x - s * 0.8)} ${r(y - s * 0.3)} ${r(x - s * 1.2)} ${r(y - s * 0.02)}Q${r(x - s * 0.8)} ${r(y + s * 0.12)} ${r(x - s * 1.0)} ${r(y + s * 0.5)}L${x} ${r(y + s * 0.34)}Z`,
   ),
-  mk(bolt([x - s * 0.3, y - s * 0.4], [x - s * 0.76, y + s * 0.5], 2, s * 0.1, s * 0.4)),
-  lw(`M${r(x - s * 0.3)} ${r(y - s * 0.44)}L${r(x - s * 1.4)} ${r(y - s * 0.52)}`, 0.6),
+  lw(`M${x} ${r(y - s * 0.2)}L${r(x - s * 1.0)} ${r(y - s * 0.56)}`, 0.8),
+  lw(`M${x} ${r(y + s * 0.05)}L${r(x - s * 1.1)} ${r(y - s * 0.02)}`, 0.8),
+  lw(`M${x} ${r(y + s * 0.28)}L${r(x - s * 0.92)} ${r(y + s * 0.46)}`, 0.8),
+  mk(bolt([x - s * 0.2, y - s * 0.12], [x - s * 0.95, y - s * 0.3], 2, s * 0.08, s * 0.3)),
 ];
 
 const cymbolt = form({
@@ -268,16 +270,16 @@ const cymbastorm = form({
       'wingF',
       1,
       ...wing(
-        [0, -148],
-        [-30, -206],
-        [0, -270],
+        [6, -150],
+        [-4, -216],
+        [10, -296],
         [
-          [-50, -306],
-          [-110, -292],
-          [-130, -230],
+          [-34, -340],
+          [-96, -330],
+          [-128, -262],
         ],
-        [-50, -130],
-        9,
+        [-48, -134],
+        10.5,
         false,
       ),
     ),
@@ -286,7 +288,7 @@ const cymbastorm = form({
       'legFF',
       2,
       ...leg([-44, -76], [-22, -44], [-36, -18], 20, false),
-      ...leg([30, -140], [50, -116], [76, -130], 17, false),
+      ...leg([30, -140], [50, -116], [76, -130], 19, false),
     ),
     px(
       'tail',
@@ -297,15 +299,16 @@ const cymbastorm = form({
         'base',
         tube([
           [-40, -70, 28],
-          [-90, -40, 19],
-          [-140, -24, 12],
-          [-176, -34, 7],
+          [-100, -38, 19],
+          [-160, -22, 12],
+          [-210, -32, 7],
         ]),
       ),
-      sub(po('base', -186, -26, -196, -62, -164, -44), 0.5),
+      sub(po('base', -220, -24, -232, -62, -198, -44), 0.5),
       ...plates([
-        [-92, -58, 20],
-        [-130, -40, 16],
+        [-100, -54, 20],
+        [-144, -34, 17],
+        [-182, -30, 13],
       ]),
     ),
     px(
@@ -318,36 +321,37 @@ const cymbastorm = form({
         'base',
         tube([
           [14, -130, 32],
-          [36, -172, 23],
-          [54, -208, 19],
+          [40, -182, 23],
+          [62, -236, 19],
         ]),
       ),
       ...plates([
         [-56, -120, 22],
-        [-28, -152, 24],
-        [6, -186, 20],
+        [-26, -154, 24],
+        [12, -194, 20],
       ]),
-      lw('M28 -112Q40 -104 52 -112', 0.6),
-      lw('M40 -140Q50 -134 60 -142', 0.6),
+      lw('M30 -116Q42 -108 54 -116', 0.6),
+      lw('M44 -150Q54 -144 64 -152', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       5,
       ...leg([-28, -78], [-2, -44], [-16, -16], 24),
-      ...leg([40, -136], [64, -108], [90, -122], 17),
+      ...leg([40, -136], [64, -108], [90, -122], 19),
     ),
-    px('crest', 'head', 6, { role: 'feature' }, ...crest(70, -244, 64)),
+    px('frill', 'head', 6, { role: 'feature' }, ...frill(66, -246, 50)),
     px(
       'head',
       'head',
       7,
       {},
-      sub(horn(76, -242, 50, 20, 22), 0.5),
-      el('base', 82, -220, 34, 26, -10),
-      el('base', 112, -210, 28, 17, -8),
-      lw('M88 -200Q110 -196 138 -206', 0.8),
-      lw('M132 -220L138 -218', 0.7),
+      horn(66, -268, 72, 26, 20),
+      sub(horn(80, -276, 58, 32, 34), 0.5),
+      el('base', 88, -254, 40, 29, -12),
+      el('base', 124, -240, 32, 19, -10),
+      lw('M94 -230Q120 -224 152 -236', 0.8),
+      lw('M146 -254L152 -252', 0.7),
     ),
     px(
       'wing',
@@ -355,16 +359,16 @@ const cymbastorm = form({
       8,
       { role: 'hook' },
       ...wing(
-        [-20, -136],
-        [-70, -186],
-        [-50, -250],
+        [-12, -138],
+        [-50, -200],
+        [-72, -282],
         [
-          [-120, -286],
-          [-176, -228],
-          [-176, -150],
+          [-140, -318],
+          [-210, -250],
+          [-204, -160],
         ],
-        [-92, -104],
-        10,
+        [-94, -104],
+        10.5,
         true,
       ),
     ),
@@ -372,20 +376,20 @@ const cymbastorm = form({
   eyes: {
     style: 'keen',
     at: [
-      [88, -226],
-      [106, -228],
+      [96, -264],
+      [116, -266],
     ],
-    size: 28,
+    size: 33,
     iris: 'accent',
   },
-  head: [84, -220],
-  mouth: [136, -204],
+  head: [90, -254],
+  mouth: [152, -234],
   center: [-6, -110],
   motion: motion('breathe', 'swoop', 0.3, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a rearing royal-blue drake under wide bat-boned wings forked with yellow lightning, an anvil thunderhead crest down its nape',
-  k: 0.7,
-  dx: 20,
+  hook: 'a rearing royal-blue drake with neck raised under wide-spread bat-boned wings forked with yellow lightning',
+  k: 0.61,
+  dx: 28,
   dy: -1,
 });
 
