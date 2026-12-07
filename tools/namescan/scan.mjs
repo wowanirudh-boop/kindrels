@@ -47,6 +47,17 @@ function* phrases(toks) {
     for (let n = 1; n <= MAX_PHRASE && i + n <= toks.length; n++) yield toks.slice(i, i + n).join(' ');
 }
 
+/** Phrase → hash, shared across files: the repository repeats most phrases many times. */
+const hashCache = new Map();
+function cachedSha256(p) {
+  let h = hashCache.get(p);
+  if (h === undefined) {
+    h = sha256(p);
+    hashCache.set(p, h);
+  }
+  return h;
+}
+
 /** Findings in one text: { line, hash } per denylisted phrase (each line reported once per hash). */
 export function scanText(text, denylist) {
   const found = [];
@@ -54,7 +65,7 @@ export function scanText(text, denylist) {
     const hits = new Set();
     for (const toks of [tokens(line), camelTokens(line)])
       for (const p of phrases(toks)) {
-        const h = sha256(p);
+        const h = cachedSha256(p);
         if (denylist.has(h)) hits.add(h);
       }
     for (const h of hits) found.push({ line: i + 1, hash: h });
