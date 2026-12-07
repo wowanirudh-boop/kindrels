@@ -66,17 +66,38 @@ function comb(pts: Pt[], locks: number, rake: number) {
     const w = q.r * (side === 1 ? 1 : 0.75) * k;
     return [q.x + side * q.nx * w + q.tx * lean * q.r, q.y + side * q.ny * w + q.ty * lean * q.r];
   };
-  const edge = (side: 1 | -1) => s.map((_, i) => (i % 2 === 0 && i > 0 ? at(i, side, 1.3, rake) : at(i, side, 0.6, 0)));
+  const T = 1.2;
+  // Each lock swells out from a notch, curves to a soft point raked towards the tip, and returns.
+  const edge = (side: 1 | -1) => {
+    const out: string[] = [];
+    for (let i = 0; i + 2 < s.length; i += 2) {
+      const tipP = at(i + 2, side, T, rake);
+      out.push(`Q${P(...at(i + 1, side, 1.0, rake * 0.2))} ${P(...tipP)}`);
+      out.push(`Q${P(...at(i + 2, side, 0.8, 0.1))} ${P(...at(Math.min(s.length - 1, i + 3), side, 0.62, 0))}`);
+    }
+    return out;
+  };
   const end = s[s.length - 1] as (typeof s)[number];
   const tip: XY = [end.x + end.tx * end.r * 1.1, end.y + end.ty * end.r * 1.1];
-  const blade = `M${[...edge(1), tip, ...edge(-1).reverse()].map((p) => P(...p)).join('L')}Z`;
+  const back = (side: 1 | -1) => {
+    // The same lock outline traced from the tip back to the root.
+    const out: string[] = [];
+    for (let i = s.length - 1; i - 2 >= 0; i -= 2) {
+      const j = i - 1;
+      out.push(`L${P(...at(Math.min(s.length - 1, j + 2), side, 0.62, 0))}`);
+      out.push(`Q${P(...at(j + 1, side, 0.8, 0.1))} ${P(...at(j + 1, side, T, rake))}`);
+      out.push(`Q${P(...at(j, side, 1.0, rake * 0.2))} ${P(...at(Math.max(0, j - 1), side, 0.62, 0))}`);
+    }
+    return out;
+  };
+  const blade = `M${P(...at(0, 1, 0.62, 0))}${edge(1).join('')}L${P(...tip)}${back(-1).join('')}Z`;
   // Pale hair tips: a small triangle at each lock's end, on the outer (upper) edge.
   let tips = '';
   const ends: { p: XY; a: number }[] = [];
   for (let i = 2; i < s.length; i += 2) {
-    const a = at(i - 1, 1, 0.96, 0.55);
-    const b = at(i, 1, 1.3, rake);
-    const c = at(Math.min(s.length - 1, i + 1), 1, 0.96, 0.15);
+    const a = at(i - 1, 1, 0.98, 0.7);
+    const b = at(i, 1, T, rake);
+    const c = at(i, 1, 0.86, 0.15);
     tips += `M${P(...a)}L${P(...b)}L${P(...c)}Z`;
     const q = s[i] as (typeof s)[number];
     ends.push({ p: b, a: (Math.atan2(q.ny + q.ty * rake * 0.6, q.nx + q.tx * rake * 0.6) * 180) / Math.PI });
@@ -106,7 +127,7 @@ const spark = (x: number, y: number, a: number, len = 22): Prim => {
 
 /** The parasol tail: a flat combed blade, a dark shaft along its middle, pale hair tips, sparks on some locks. */
 const parasol = (pts: Pt[], locks: number, sparkAt: number[]): Prim[] => {
-  const c = comb(pts, locks, 1.0);
+  const c = comb(pts, locks, 0.9);
   return [
     pa('base', c.blade),
     mk(pa('second', tube(pts.map(([x, y, r]) => [x, y, Math.max(6, r * 0.22)])))),
@@ -226,7 +247,7 @@ const gristshade = form({
         [1, 4, 6, 8],
       ),
     ),
-    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 17, 12, 44)),
+    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 19, 12, 44)),
     pc('armF', 'armF', 2, ca('base', 6, -158, 24, -138, 9, 8), ...claws('second', [[26, -134]], 11, 100, 0.2)),
     px(
       'body',
@@ -247,7 +268,7 @@ const gristshade = form({
       ...claws('second', [[46, -142]], 11, 100, 0.2),
     ),
     px('head', 'head', 6, fur, ...head([14, -194], 30, [42, -186, 20, 15, 4], [22, -204], -4)),
-    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -234], 21, -4)),
+    pc('ear', 'earN', 7, ...earLeaf('base', 'second', [-6, -214], [-12, -236], 23, -4)),
   ],
   eyes: {
     style: 'keen',
@@ -263,7 +284,7 @@ const gristshade = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'stands bolt upright as a sentinel under its broad flat tail, fanned right over its head as a sparking sunshade',
-  k: 0.84,
+  k: 0.8,
   dx: -6,
 });
 
