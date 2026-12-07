@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kettoad:
     'A hot-spring toad of Steamholt whose warty back carries glowing vent pores; they grow into a ridge of steaming basalt chimneys, and the oldest toads hold magma in their throats.',
-  kettlurk: 'Bigger; the two pores grow into a ridge of four steam chimneys.',
+  kettlurk:
+    'Its two vent pores grow into a ridge of four basalt chimneys that puff steam whenever it is angry.',
   kettlemaw:
     'A vast-mouthed head over a glowing magma throat sac. Bathers at Steamholt know a spring is safe while a Kettoad sits in it; it leaves before the water boils.',
 };

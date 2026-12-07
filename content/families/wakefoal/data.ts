@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Wakefoal',
         types: ['light', 'terra'],
         base: {
-          hp: 53,
-          atk: 59,
-          def: 61,
-          spa: 71,
-          spd: 54,
-          spe: 45,
+          hp: 50,
+          atk: 56,
+          def: 58,
+          spa: 67,
+          spd: 51,
+          spe: 61,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 30,
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Wakemane',
         types: ['light', 'terra'],
         base: {
-          hp: 77,
-          atk: 87,
-          def: 89,
-          spa: 104,
-          spd: 80,
-          spe: 66,
+          hp: 73,
+          atk: 82,
+          def: 85,
+          spa: 99,
+          spd: 75,
+          spe: 89,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 65,
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wakefoal:
-    'The dawn horse: a small striped three-toed forest horse that grows into a tall steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
+    'The dawn horse: a small striped three-toed forest horse that grows into a tall, swift steppe horse whose standing mane glows like sunrise and whose toes shine gold.',
   wakemane:
     'Grows tall and long-legged; the mane rises into a tall gold fan with a forelock, and the toes turn shining gold. Herds of Wakemane face east at first light; herders say the sun rises because they wait for it.',
 };

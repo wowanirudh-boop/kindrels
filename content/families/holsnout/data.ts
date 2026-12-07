@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   holsnout:
     'A star-nosed mole that tunnels for fallen star-stones: a radial ring of pink nose tentacles that grows each stage, huge spade forepaws, velvet violet fur flecked with pale stars.',
-  holdigger: 'A longer body with a high rump.',
+  holdigger: 'Nose down into a small mound of dug earth with nine rays.',
   holdelver:
     'A heavy, hunched badger-sized burrower with a high back, eleven long rays and a ring of orbiting ochre star-stones. A Holdelver can smell a fallen star through ten feet of sand.',
 };

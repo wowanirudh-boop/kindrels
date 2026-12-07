@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Leerpine',
         types: ['normal', 'dark'],
         base: {
-          hp: 77,
-          atk: 72,
-          def: 49,
-          spa: 45,
-          spd: 45,
-          spe: 44,
+          hp: 73,
+          atk: 69,
+          def: 46,
+          spa: 43,
+          spd: 43,
+          spe: 58,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
         captureResistance: 30,
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Leersable',
         types: ['normal', 'dark'],
         base: {
-          hp: 113,
-          atk: 112,
-          def: 71,
-          spa: 66,
-          spd: 66,
-          spe: 64,
+          hp: 107,
+          atk: 107,
+          def: 68,
+          spa: 62,
+          spd: 63,
+          spe: 85,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
         captureResistance: 65,
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   leerpine:
-    'A pine-marten thief of the pine islands: an inky climber with a bandit mask, a cream bib and a plumed tail it hides its loot under.',
+    'A quick, darting pine-marten thief of the pine islands: an inky climber with a bandit mask, a cream bib and a plumed tail it hides its loot under.',
   leersable:
     'A long sleek body reared up on tiptoe in a sneaking pose, forepaws raised. Fishers leave one bright button on the jetty; a Leerpine that takes it leaves the nets alone.',
 };

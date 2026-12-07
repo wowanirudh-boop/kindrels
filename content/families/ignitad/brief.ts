@@ -80,7 +80,7 @@ export const brief: FamilyBrief = {
         'the drowned glacier-lake form: a pale translucent body that hovers; the fronds become long trailing watery veils, hollow glow eyes, and the hind legs and tail fade into frayed veil wisps',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins', 'floating'],
       branchNote:
-        'Terrace Highlands only: Ignisage levels up while swimming in the glacier lake above the hot springs at night.',
+        'Terrace Highlands only: Ignisage levels up in the glacier lake water (climate cold; the glacier-water habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [

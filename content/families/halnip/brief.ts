@@ -10,7 +10,7 @@ export const brief: FamilyBrief = {
   inspiration: [
     'shore and brine crabs of salt lakes (wide carapace, raised chelae, eyes on stalks)',
     'salt-pan crystal crusts and cubic halite growths',
-    'crenellated desert watchtowers',
+    'salt-crust towers on dry salt lakes',
   ],
   catalog: { kind: 'exclusive', home: 'starwell', regions: ['starwell'] },
   habitats: ['Starwell salt flats and brine pools', 'crusted shores of the salt lake'],
@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
     rock: 'angular salt cubes (hexagon outlines with cube-face seams) crusting the carapace and claws',
     water: 'teal brine at the eye-stalk tips and leg joints; a smooth wet carapace with curved grooves',
   },
-  hook: 'a crust of white salt cubes growing on the carapace, which rises into a crenellated salt tower',
+  hook: 'a crust of white salt cubes growing on the carapace, which rises into a spire of stacked salt cubes',
   anchors: [
     'pale coral-rose carapace with darker rose legs',
     'white salt-cube crystals',
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'water'],
       change:
-        'the salt crust builds up into a tall crenellated tower on the carapace; the heavy claws are studded with salt cubes',
+        'the salt crust builds up into a tall spire of stacked salt cubes on the carapace, like a small fort; the heavy claws are studded with salt cubes',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'astra'],
       change:
-        'new feature: the tail spine streams a pale gold comet glow; the dome grows high and its dots join into a constellation with a violet star',
+        'its tail spine streams a pale gold comet glow and the star dots on its dome join into a constellation; the dome grows high and its dots join into a constellation with a violet star',
       anatomy: ['claws', 'legs', 'shell', 'tail'],
       branchNote: 'Suggested condition: level up at night under a clear sky.',
     },

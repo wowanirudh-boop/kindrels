@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('velkit'),
   version: 1,
   concept:
-    'A sabre-toothed night stalker of the primordial caverns: a low, lean striped hunter whose fangs grow every stage until they hang as true sabres.',
+    'A sabre-toothed night stalker of the primordial caverns: a low, lean striped hunter whose fangs keep growing until they hang as true sabres.',
   inspiration: [
     'sabre-toothed cats (the long upper canines and deep chest)',
     'the striped marsupial wolf (stripes across the rump only, a stiff thick-based tail, a long low body)',
@@ -53,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['dark'],
-      change: 'grows long and lean with its head held low; the fangs now reach past the chin',
+      change:
+        'grows long and lean, stalking with its head held low and fangs that now reach past the chin; the fangs now reach past the chin',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level 22.',
     },
@@ -65,7 +66,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['dark'],
-      change: 'new feature: a deep, humped chest and shoulders; the fangs become true sabres',
+      change:
+        'a deep, humped chest and shoulders build up behind fangs that have become true sabres; the fangs become true sabres',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote: 'Suggested condition: level 40.',
     },

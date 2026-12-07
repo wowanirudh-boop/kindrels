@@ -77,7 +77,7 @@ export const brief: FamilyBrief = {
         'the coil sets into a banded, riveted steel spring with a copper inner edge; the foot turns dark grey',
       anatomy: ['shell', 'noLegs', 'tentacles'],
       branchNote:
-        'Terrace Highlands only: Furlshell levels up while resting on the old water-mill gears of the terrace village.',
+        'Terrace Highlands only: Furlshell levels up on the shingle under the broken aqueduct (climate coast; the aqueduct-shingle habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [

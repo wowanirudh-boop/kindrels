@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   torchkin:
     'A long-necked forge beast whose neck vents furnace heat like a chimney; an ember mane runs down the neck and grows taller each stage.',
-  torchlope: 'Long legs and a long neck mid-stride.',
+  torchlope:
+    'Taller on long jointed legs; its ember mane climbs higher up the neck and a glowing vent seam opens down its throat.',
   torchstack:
     'A much taller, upright chimney neck and a heavier chest. Foundry crews keep a Torchstack in the yard; on cold mornings the whole street warms its hands at its neck.',
 };

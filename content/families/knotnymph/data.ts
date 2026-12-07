@@ -778,7 +778,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   knotnymph:
     'A pine-island mantis whose abdomen is scaled like a pine cone and whose zigzag raptor arms are needle-green with bark-brown spines.',
   knotprowl:
-    'Longer and lower; the forelegs become zigzag raptor arms: a long coxa, a needle-green femur with bark spines and a folded tibia hook.',
+    'Its forelegs become zigzag raptor arms of needle-green with bark-brown spines and a folded hook, held ready to strike.',
   knotscythe:
     'Stands tall with the scythes raised. On the pine islands a Knotscythe stands so still that crossbills try to pry seeds from its back.',
 };

@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   vanacurl:
     'An iron pill bug of the fossil cliffs: a round ball of overlapping metal plates with small legs, antennae and a face under the front plate; it grows into a big walking armoured isopod with rock spikes on its plates.',
   vanaguard:
-    'New feature: rock spikes on every other plate. Climbers on the fossil cliffs check every round stone before they grab it; some of them have legs.',
+    'It unrolls into a long walking isopod with rock spikes on every other plate. Climbers on the fossil cliffs check every round stone before they grab it; some of them have legs.',
 };

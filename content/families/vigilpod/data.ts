@@ -512,5 +512,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   vigilpod:
     'A living-fossil horseshoe crab that reads the stars: its smooth domed shell is dotted like a star map, and when it grows the dots join into a glowing constellation and its tail spine streams like a comet.',
   vigilstar:
-    'New feature: the tail spine streams a pale gold comet glow. On the night before a great storm, every Vigilpod on the estuary turns its tail spine the same way.',
+    'Its tail spine streams a pale gold comet glow and the star dots on its dome join into a constellation. On the night before a great storm, every Vigilpod on the estuary turns its tail spine the same way.',
 };

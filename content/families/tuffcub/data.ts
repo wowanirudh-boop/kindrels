@@ -756,7 +756,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tuffcub:
     'A quarry badger-bear that digs through soft volcanic tuff; the tuff it packs into its fur sets and grows out of the hide as strata plates along its spine, larger and more numerous each stage.',
-  tuffdigger: 'Long and low in a digging stance, head down.',
+  tuffdigger:
+    'Long and low in a digging stance, head down and claws thrust forward; taller strata plates crowd its spine.',
   tuffgrizzle:
     'A massive high-shouldered bear. Quarry crews leave cut-offs at the pit mouth; a Tuffgrizzle that takes them lets the crew work in peace.',
 };

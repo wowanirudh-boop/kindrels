@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kryokit:
     'A stocky glacier wolverine that digs through blue ice with long ice claws; the old ones grow a ridge of ice shards.',
-  kryoprowl: 'Long, low and arched with frost-crusted guard hairs.',
+  kryoprowl:
+    'A pale ice stripe runs along its flank under a slate saddle, and frost crusts its guard hairs as it stalks the glacier, long, low and arched.',
   kryofang:
     'Big and heavy-shouldered, head carried low. Ice-field guides follow Kryofang trails: where it digs, the crevasse beneath is sound.',
 };

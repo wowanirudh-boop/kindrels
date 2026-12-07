@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['rock', 'air'],
-      change: 'takes to the air with wings raised in a beat; the crest gains a third plate',
+      change:
+        'takes to the air on broad membrane wings as its crest gains a third slate plate; the crest gains a third plate',
       anatomy: ['wings', 'jaws', 'floating', 'claws'],
       branchNote: 'Suggested condition: level.',
     },

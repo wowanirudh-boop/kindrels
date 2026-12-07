@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'the wing buds open into two pairs of glassy zigzag-veined wings (the one new feature); the abdomen stretches long and thin; it hovers',
+        'the wing buds open into two pairs of glassy zigzag-veined wings and it leaves the water to hunt on the wing; the abdomen stretches long and thin; it hovers',
       anatomy: ['legs', 'jaws', 'tail', 'wings', 'floating'],
       branchNote: 'Suggested condition: level 20.',
     },
@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric'],
       change:
-        'grows huge; the wings spread wide with denser zigzag veins and the long tail curls up to a cyan spark at its tip (the one new feature)',
+        'grows huge, its long tail curling up to a live cyan spark at the tip; the wings spread wide with denser zigzag veins',
       anatomy: ['legs', 'jaws', 'tail', 'wings', 'floating'],
       branchNote: 'Suggested condition: level 40.',
     },

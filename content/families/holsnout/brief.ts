@@ -66,7 +66,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra', 'terra'],
       change:
-        'a longer body with a high rump; nine rays; nose down into a small mound of dug earth, one spade forepaw raised mid-dig',
+        'nose down into a small mound of dug earth with nine rays; a longer body with a high rump; one spade forepaw raised mid-dig',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

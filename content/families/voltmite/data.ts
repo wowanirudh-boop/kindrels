@@ -777,7 +777,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   voltmite:
     'A giant primordial swamp millipede: a flat, many-legged body of overlapping plates whose side lobes are edged in acid yellow; its antennae crackle with static, and it grows into a swamp giant with spark spines down its back.',
-  voltcrawl: 'New feature: purple venom claws.',
+  voltcrawl:
+    'Its jaws sprout purple venom claws, and it grows to seven plates and raises its front on grasping legs.',
   voltmorass:
-    'New feature: yellow spark spines with purple roots on alternate plates. Swamp walkers say the marsh lights are only Voltmites flicking their antennae; nobody has ever proved them wrong.',
+    'Yellow spark spines rise from every other plate and the front rears up to strike. Swamp walkers say the marsh lights are only Voltmites flicking their antennae; nobody has ever proved them wrong.',
 };

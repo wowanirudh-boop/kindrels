@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   kelpcalf:
     'A kelp-forest sea otter whose fur grows living kelp: a sprig on the pup, a cascading mane on the guardian of the forest.',
-  kelpaddle: 'Rises into a semi-upright four-limbed crouch.',
+  kelpaddle:
+    'Its tail grows into a long, thick rudder and it rises into a semi-upright crouch, ready to dive.',
   kelpwarden:
     'Stands tall and upright with a broad chest and clawed forearms. Fishers say a kelp forest with a Kelpwarden never breaks loose in a storm: it ties the fronds down itself.',
 };
