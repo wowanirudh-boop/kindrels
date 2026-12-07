@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zoltpillar/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -279,5 +279,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zoltpillar:
-    'A stinging flannel-moth caterpillar: a long coat of acid-green hair swept into a crest and a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips crackle with yellow sparks.',
+    'A stinging flannel-moth caterpillar: a silky teardrop of amber-gold hair with a dark crest swept back into a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips glow electric yellow and crackle with sparks.',
 };

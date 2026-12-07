@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('pugrill'),
-  version: 2,
+  version: 4,
   concept:
-    'A skeleton shrimp of the shore beneath the Sky Shelf: a gaunt stick of a crustacean that stands upright on hooked hind legs clamped to a stone and spars with a pair of big hinged jack-knife claws held up in a guard. It grows taller and braced, then armoured and spiked, lunging off its stone with massive claw forearms.',
+    'A skeleton shrimp of the shore beneath the Sky Shelf: a thin stick of beaded segments that perches upright, its short hooked hind legs gripping a hydroid stalk, and spars with a pair of big hinged jack-knife claws held up in a guard. Young, it is squat and hunched; it grows tall and upright, then armoured and spiked, lunging off its stalk with massive claw forearms.',
   inspiration: [
     'skeleton shrimp (caprellid amphipods): a thin segmented body standing upright on hooked hind legs, big grasping claws on the second segment, gill paddles on the middle segments, two pairs of antennae',
     'skeleton shrimp males that fight with their enlarged claws',
@@ -20,7 +20,12 @@ export const brief: FamilyBrief = {
   motion: 'sway idle with the claws twitching in guard; strike attack (a claw jab); Pugmauler slams',
   typeLogic:
     'Fighting: it spars with its claws held up like a boxer, guard then jab then lunge. Brick red and tan, with trapezoid plates and spines on the armoured final form.',
-  palette: { base: '#C8453A', second: '#F2D0A4', accent: '#2FA39B', extra: '#6E2236' },
+  palette: {
+    base: '#C8453A',
+    second: '#F2D0A4',
+    accent: '#2FA39B',
+    extra: '#6E2236',
+  },
   typeCueSlot: 'base',
   shapeCues: {
     fighting:
@@ -31,7 +36,7 @@ export const brief: FamilyBrief = {
     'a thin brick-red body of stacked segments standing upright, with teal gill paddles on the middle segments',
     'big hinged claws (a broad red palm with a tan hooked finger folded against maroon spines) held up in a guard',
     'two pairs of antennae: a long red upper pair and a shorter tan lower pair',
-    'hooked hind legs clamped to a sandy stone',
+    'short hooked hind legs clustered at the base of the body, gripping a thin tan hydroid stalk that runs diagonally across the ground',
   ],
   eyes: 'round house eyes set low on the side of the small head, maroon iris; keen at stage 2, stern at stage 3',
   stages: [
@@ -43,7 +48,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'base: a small skeleton shrimp standing upright on three hooked hind legs on a stone, five body segments, one big claw raised in front of its face',
+        'base: a squat young skeleton shrimp perched hunched on a hydroid stalk, four beaded segments curled forward, both claws tucked up in front of its face and two long antennae sweeping up',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -55,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'taller, with seven segments and three gill paddles; the hind legs brace wide across a broad stone and both claws go up, one high behind the head and one forward, in a full guard',
+        'tall and upright on its stalk, with five long beaded segments and three gill paddles; both claws go up, one high behind the head and one forward, in a full guard',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -67,7 +72,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'crouches into a forward lunge: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms',
+        'lunges forward off its stalk: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/nettlepuff/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -536,7 +536,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   nettlepuff:
-    'A drifting air man-of-war: a pale-blue gas float with a swept sail crest and a gentle face, trailing magenta stinging tentacles knotted with nematocyst beads.',
+    'A drifting air man-of-war: a pale-blue gas float with a crimped sail crest, a knot of magenta feeding polyps beneath it and trailing magenta stinging tentacles knotted with nematocyst beads. It has no face: it is a colony, not one head.',
   nettlesail:
-    'The sail grows into a tall ruffled, pleated crest and the tentacles into a long curtain that reaches the ground. Canopy children count the Nettlepuffs drifting over the ruins: many means a dry, windy week ahead.',
+    'The float lengthens and tilts nose-up, the sail grows into a tall crimped crest, and the tentacles grow into a long curtain streaming far behind as it drifts on the wind. Canopy children count the Nettlepuffs drifting over the ruins: many means a dry, windy week ahead.',
 };

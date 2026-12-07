@@ -1,65 +1,74 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'conduray';
-/** Electric gold hide, a pale underside, cyan organ glow and sparks, bronze marbling. */
-const palette = { base: '#E2B23A', second: '#FFF2CF', accent: '#3FD3EC', extra: '#8A5A1E' };
+/** Electric gold hide, a pale underside, cyan organ glow and edge spots, bronze tail fins. */
+const palette = {
+  base: '#E2B23A',
+  second: '#FFF2CF',
+  accent: '#3FD3EC',
+  extra: '#8A5A1E',
+};
 type XY = [number, number];
+const r = Math.round;
 
-/** A kidney-shaped electric organ (`w` × `h`, notch towards the midline): a pale glowing plate with a cyan zigzag core. */
-function organ(x: number, y: number, w: number, h: number, rot = 0): Prim[] {
-  const c = Math.cos((rot * Math.PI) / 180);
-  const s = Math.sin((rot * Math.PI) / 180);
-  const Q = (u: number, v: number): XY => [Math.round(x + u * c - v * s), Math.round(y + u * s + v * c)];
-  const P = (u: number, v: number) => Q(u, v).join(' ');
-  const a = w / 2;
+/*
+ * Gliding, seen from 3/4 above and a little from the front-side. Body frame: u runs to the nose,
+ * v across the wings (near wing +), z up. The pectoral disc is broader than long (half-length
+ * LU, half-span 1), thin, and its outer edges lift in a glide wave.
+ */
+const S = 106;
+const C: XY = [0, -100];
+const F: XY = [0.52, 0.42];
+const L: XY = [0.9, -0.24];
+const LU = 0.6;
+const lift = (v: number) => 0.1 * Math.abs(v) ** 3;
+const pr = (u: number, v: number, z = lift(v), dy = 0): XY => [
+  r(C[0] + S * (u * F[0] + v * L[0])),
+  r(C[1] + S * (u * F[1] + v * L[1] - z) + dy),
+];
+const P = (u: number, v: number, z?: number) => pr(u, v, z).join(' ');
+
+/** A point on the wing margin at angle a (0 = nose, 90 = near wing tip), scaled by k. */
+const edge = (a: number, k = 1): [number, number] => {
+  const t = (a * Math.PI) / 180;
+  const back = Math.cos(t) < 0 ? 0.82 : 1;
+  return [Math.cos(t) * LU * back * k, Math.sin(t) * k];
+};
+const outline = (dy = 0) => {
+  const pts: string[] = [];
+  for (let a = 0; a < 360; a += 6) {
+    const [u, v] = edge(a);
+    pts.push(pr(u, v, undefined, dy).join(' '));
+  }
+  return `M${pts.join('L')}Z`;
+};
+
+/** A row of small glowing electric spots inside the wing margin, between angles a0 and a1. */
+const spots = (a0: number, a1: number, n: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const [u, v] = edge(a0 + ((a1 - a0) * i) / (n - 1), 0.82);
+    return sub(ci('accent', ...pr(u, v), 5.5), 0.4);
+  });
+
+/** A subtle kidney organ beside the head (s = -1 far, 1 near): a pale glow with zigzag cell lines. */
+function organ(s: number): Prim[] {
+  const K = (du: number, dv: number) => P(0.12 + du, s * (0.24 + dv));
   return [
     mk(
       pa(
         'second',
-        `M${P(-a, 0)}C${P(-a, -h * 1.1)} ${P(a, -h * 1.1)} ${P(a, 0)}C${P(a, h * 0.9)} ${P(a * 0.3, h * 0.9)} ${P(0, h * 0.35)}C${P(-a * 0.3, h * 0.9)} ${P(-a, h * 0.9)} ${P(-a, 0)}Z`,
+        `M${K(-0.26, 0)}C${K(-0.26, 0.16)} ${K(0.26, 0.16)} ${K(0.26, 0)}C${K(0.26, -0.1)} ${K(0.1, -0.12)} ${K(0, -0.05)}C${K(-0.1, -0.12)} ${K(-0.26, -0.1)} ${K(-0.26, 0)}Z`,
       ),
     ),
-    mk(
-      spark(
-        [
-          Q(-a * 0.72, -h * 0.05),
-          Q(-a * 0.42, -h * 0.55),
-          Q(-a * 0.14, h * 0.05),
-          Q(a * 0.14, -h * 0.55),
-          Q(a * 0.42, h * 0.05),
-          Q(a * 0.7, -h * 0.45),
-        ],
-        14,
-        14,
-      ),
-    ),
+    lw(`M${K(-0.18, 0.02)}L${K(-0.09, 0.09)}L${K(0, 0.01)}L${K(0.09, 0.09)}L${K(0.18, 0.02)}`, 0.45),
   ];
 }
 
-/** A zigzag spark: a polyline with mitred joins, half-width tapering from w0 to w1. */
-function spark(pts: XY[], w0: number, w1: number): Prim {
-  const left: number[] = [];
-  const right: XY[] = [];
-  const n = pts.length;
-  for (let i = 0; i < n; i++) {
-    const [x, y] = pts[i] as XY;
-    const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
-    const [bx, by] = pts[Math.min(n - 1, i + 1)] as XY;
-    const l = Math.hypot(bx - ax, by - ay) || 1;
-    const w = (w0 + ((w1 - w0) * i) / (n - 1)) / 2;
-    const nx = (-(by - ay) / l) * w;
-    const ny = ((bx - ax) / l) * w;
-    left.push(Math.round(x + nx), Math.round(y + ny));
-    right.unshift([Math.round(x - nx), Math.round(y - ny)]);
-  }
-  return po('accent', ...left, ...right.flat());
-}
-
-const DISC =
-  'M84 -116C84 -140 60 -156 20 -158C-20 -160 -50 -150 -62 -128Q-70 -112 -62 -96C-52 -70 -20 -52 10 -50Q30 -44 50 -54C76 -66 86 -92 84 -116Z';
-const RIM =
-  'M84 -108C84 -132 60 -148 20 -150C-20 -152 -50 -142 -62 -120Q-70 -104 -62 -88C-52 -62 -20 -44 10 -42Q30 -36 50 -46C76 -58 86 -84 84 -108Z';
+/** The tail: tapering straight back and up the frame from the disc, finned. */
+const T = (u: number, z = 0) => pr(u, 0, z);
+const pelvic = (s: number) =>
+  `M${P(-0.42, s * 0.12)}C${P(-0.62, s * 0.3)} ${P(-0.78, s * 0.3)} ${P(-0.76, s * 0.14)}C${P(-0.74, s * 0.06)} ${P(-0.6, s * 0.04)} ${P(-0.5, s * 0.04)}Z`;
 
 const conduray = form({
   id: 'conduray',
@@ -71,120 +80,57 @@ const conduray = form({
   batch: 'P02',
   pieces: [
     pc(
-      'wingF',
-      'wingF',
-      1,
-      el('base', -60, -140, 28, 17, -24),
-      lw('M-48 -138L-76 -150', 0.55),
-      lw('M-50 -132L-80 -140', 0.55),
-    ),
-    pc(
       'tail',
       'tail1',
-      2,
+      1,
       pa(
         'base',
         tube([
-          [-44, -112, 20],
-          [-86, -124, 16],
-          [-120, -144, 13],
-          [-140, -162, 10],
+          [...T(-0.45), 15],
+          [...T(-0.85), 11],
+          [...T(-1.2), 8],
+          [...T(-1.45), 6.5],
         ]),
       ),
-      sub(lf('base', -80, -136, -90, -170, 21, 6), 0.45),
-      lw('M-82 -140L-88 -164', 0.55),
-      sub(lf('base', -110, -154, -114, -186, 18, 5), 0.45),
-      lw('M-112 -158L-114 -180', 0.55),
-      pa('second', 'M-132 -176Q-150 -214 -180 -196Q-188 -164 -150 -150Z'),
-      lw('M-144 -168L-166 -196', 0.55),
-      lw('M-148 -162L-176 -178', 0.55),
+      sub(lf('base', ...T(-0.92, 0.02), ...T(-1.04, 0.18), 12, 3), 0.45),
+      sub(lf('base', ...T(-1.16, 0.02), ...T(-1.26, 0.15), 10, 2), 0.45),
+      sub(lf('base', ...T(-1.4, 0), ...T(-1.64, 0.1), 15, 3), 0.45),
+      sub(lf('base', ...T(-1.4, 0), ...T(-1.62, -0.08), 12, -3), 0.45),
     ),
-    pc('rim', 'body', 3, pa('second', RIM)),
+    pc('pelvicF', 'wingF', 2, pa('base', pelvic(-1))),
+    pc('rim', 'body', 3, pa('second', outline(9))),
     px(
-      'body',
+      'wings',
       'body',
       4,
-      { surface: 'glossy' },
-      pa('base', DISC),
-      ...organ(-8, -134, 56, 16, -10),
-      ...organ(-4, -82, 66, 20, 188),
-      mk(el('extra', -48, -120, 7, 6)),
-      mk(el('extra', 58, -84, 7, 6)),
-      lw('M-58 -112Q0 -114 40 -118', 0.55),
-      lw('M-50 -74Q-40 -66 -28 -62', 0.55),
-      lw('M-44 -148Q-34 -152 -24 -154', 0.55),
-      lw('M-26 -132L-20 -126', 0.5),
-      lw('M6 -136L12 -130', 0.5),
-      lw('M-30 -84L-24 -78', 0.5),
-      lw('M10 -82L16 -76', 0.5),
-      lw('M68 -70Q76 -74 80 -84', 0.8),
+      { surface: 'matte', role: 'hook' },
+      pa('base', outline()),
+      ...organ(-1),
+      ...organ(1),
+      ...spots(-150, -40, 5),
+      ...spots(40, 150, 5),
+      lw(`M${P(-0.5, 0, 0)}Q${P(0, 0, 0.03)} ${P(0.36, 0, 0)}`, 0.45),
+      lw(`M${P(0.1, -0.5)}Q${P(-0.1, -0.6)} ${P(-0.3, -0.55)}`, 0.45),
+      lw(`M${P(0.1, 0.5)}Q${P(-0.1, 0.6)} ${P(-0.3, 0.55)}`, 0.45),
     ),
-    pc(
-      'wing',
-      'wingN',
-      5,
-      el('base', -60, -84, 30, 18, 16),
-      sub(el('second', -66, -78, 20, 9, 16), 0.45),
-      lw('M-46 -90L-80 -82', 0.55),
-      lw('M-48 -84L-78 -72', 0.55),
-    ),
-    px(
-      'organs',
-      'crest',
-      6,
-      { surface: 'gel', role: 'hook' },
-      spark(
-        [
-          [28, -156],
-          [36, -176],
-          [48, -170],
-          [58, -192],
-        ],
-        14,
-        10,
-      ),
-      spark(
-        [
-          [40, -54],
-          [50, -36],
-          [62, -44],
-          [76, -24],
-        ],
-        14,
-        10,
-      ),
-    ),
-    px(
-      'head',
-      'head',
-      7,
-      { surface: 'glossy' },
-      ci('base', 40, -130, 15),
-      sub(ci('base', 56, -112, 16), 0.5),
-      sub(lf('extra', 8, -128, 26, -146, 12, 0), 0.4),
-      sub(lf('extra', 24, -104, 38, -124, 12, 0), 0.4),
-    ),
+    pc('pelvicN', 'wingN', 5, pa('base', pelvic(1))),
   ],
   eyes: {
     style: 'round',
-    at: [
-      [41, -134],
-      [57, -116],
-    ],
-    size: 24,
-    iris: 'accent',
+    at: [pr(0.34, -0.08), pr(0.34, 0.08)],
+    size: 18,
+    iris: 'extra',
   },
-  head: [58, -118],
-  mouth: [84, -112],
-  center: [10, -110],
+  head: pr(0.34, 0),
+  mouth: pr(0.6, 0),
+  center: C,
+  k: 1.06,
   motion: motion('swim', 'swoop', 0.45, 0.04),
   anatomy: ['fins', 'tail', 'floating'],
-  hook: 'twin kidney organs glowing through a round golden disc, each with a cyan zigzag core, sparks leaping off both rims',
-  k: 0.86,
-  dx: 36,
+  hook: 'wide flat golden wings in a glide, a row of glowing electric spots along each wing edge, two kidney organs glowing faintly beside the head',
 });
 
 export default {
-  provenance: provenance('content/families/conduray/brief.ts', 'P02', 2),
+  provenance: provenance('content/families/conduray/brief.ts', 'T23d', 4),
   arts: [conduray],
 } satisfies FormArtModule;

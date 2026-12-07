@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('drumspade'),
-  version: 2,
+  version: 3,
   concept:
     'A mole cricket of the terrace paddies: a soil-brown velvet digger with huge spade-shaped forelegs that tunnels through paddy banks and sings from its burrow; the adult carries a living turf of rice shoots on its domed shield.',
   inspiration: [
@@ -22,14 +22,14 @@ export const brief: FamilyBrief = {
     terra: 'huge toothed spade forelegs, soil-brown velvet, a digging stance',
     grass: 'rice seedlings on the nymph; a turf of rice shoots on the adult shield',
   },
-  hook: 'huge dark spade forelegs with four blunt digging teeth each, held out in front of a velvet body',
+  hook: 'huge dark spade forelegs, flat shovels widening to a pale worn edge with four blunt digging teeth each, held out in front of a velvet body',
   anchors: [
     'soil-brown velvet body with a domed pronotum shield over the thorax',
-    'oversized dark spade forelegs with blunt teeth on the leading edge',
-    'small round head with short antennae tucked under the shield',
+    'oversized dark spade forelegs: flat shovels widening to a pale worn edge with blunt teeth',
+    'big round head with short antennae and pale mouthparts in front of the shield',
     'green rice shoots: a seedling tuft on the nymph, a turf on the adult shield',
   ],
-  eyes: 'small round dark eyes, two, on the front of the head; Drumsward has stern eyes under the shield rim',
+  eyes: 'round dark eyes, two, high on the big head; Drumsward has stern eyes',
   stages: [
     {
       formId: formId('drumspade'),
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'base: a squat wingless nymph, short round body, both oversized spades planted in front, a tuft of rice seedlings caught on its back',
+        'base: a squat wingless nymph crouched low and digging, both oversized spades scooping the ground in front, a tuft of rice seedlings caught on its back',
       anatomy: ['legs', 'claws'],
     },
     {
@@ -51,12 +51,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['terra', 'grass'],
       change:
-        'long adult: the front rears up with both spades raised in a digging stance, a domed shield grows a turf of rice shoots, folded wings trail behind like a tail between two long cerci',
+        'long adult: rears up at its burrow mouth to sing, both spades lifted, short wings raised in a V over its back, a domed shield grows a turf of rice shoots, two long cerci behind',
       anatomy: ['legs', 'claws', 'wings', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Fifecada (a teal singing cicada) and Clodskip; keep the brown velvet, the spades and the low digging posture as the read, never wide glassy wings.',
+    'Roster: Fifecada (a teal singing cicada) and Clodskip; keep the brown velvet, the spades and the domed shield as the read; its raised wings are short, opaque and tan, never wide glassy wings. Loamsnout (a gopher) is the other paddy-bank digger: Drumspade has six jointed legs, antennae and cerci, no fur face or incisors.',
     'Archetypes avoided: a dung beetle rolling a mud ball; a mole with big paws; a beetle with a garden on its back.',
     'Six jointed legs, antennae, cerci and a segmented abdomen keep it an insect; the shoots grow from soil on its back, never from its face.',
   ],

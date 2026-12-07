@@ -1,304 +1,228 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  claws,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  po,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import { ca, ci, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'fossipinch';
-const batch = 'p04';
-/** Grey-green granite, pale limestone, lichen ochre, dark joints and claw tips. */
-const palette = { base: '#8A8F7A', second: '#D9D3C0', accent: '#C9A24A', extra: '#4A4E44' };
-const r = Math.round;
-type XY = [number, number];
+/** Pale limestone dome, umber claws, ochre fossil and knobs, dark umber tips and seams. */
+const palette = {
+  base: '#CDB58C',
+  second: '#7A5A3A',
+  accent: '#C8922A',
+  extra: '#3E2E22',
+};
 const stone = { surface: 'stone' } as const;
+type XY = [number, number];
+const r = Math.round;
 
-/** An ammonite: a pale shell disc, its spiral suture and a few radial ribs. */
-function ammonite(cx: number, cy: number, R: number, ribs = 4, inset = false): Prim[] {
+/** An ammonite set in the stone: an ochre disc, its spiral suture and a few ribs. */
+function ammonite(cx: number, cy: number, R: number, ribs = 5): Prim[] {
   const pts: string[] = [];
   for (let i = 0; i <= 22; i++) {
     const t = i / 22;
     const a = -Math.PI / 2 + t * Math.PI * 4;
-    const rr = R * 0.84 * (1 - 0.78 * t);
+    const rr = R * 0.84 * (1 - 0.8 * t);
     pts.push(`${r(cx + Math.cos(a) * rr)} ${r(cy + Math.sin(a) * rr)}`);
   }
-  const out: Prim[] = [
-    inset ? sub(ci('second', cx, cy, R), 0.5) : ci('second', cx, cy, R),
-    lw(`M${pts.join('L')}`, 1),
-  ];
+  const out: Prim[] = [sub(ci('accent', cx, cy, R), 0.55), lw(`M${pts.join('L')}`, 1)];
   for (let i = 0; i < ribs; i++) {
-    const a = Math.PI * (0.15 + (1.7 * i) / ribs);
-    const c = Math.cos(a);
-    const s = Math.sin(a);
+    const a = Math.PI * (0.1 + (1.8 * i) / ribs);
+    const [c, s] = [Math.cos(a), Math.sin(a)];
     out.push(
-      lw(`M${r(cx + c * R * 0.5)} ${r(cy + s * R * 0.5)}L${r(cx + c * R * 0.9)} ${r(cy + s * R * 0.9)}`, 0.6),
+      lw(
+        `M${r(cx + c * R * 0.55)} ${r(cy + s * R * 0.55)}L${r(cx + c * R * 0.92)} ${r(cy + s * R * 0.92)}`,
+        0.6,
+      ),
     );
   }
   return out;
 }
 
-/**
- * A chela held up: arm from the shoulder, a swollen palm with knuckle seams, a fixed finger and a
- * movable finger with a clear gap between them, dark tips. Local frame: fingers point along +x,
- * the movable finger on -y; `rot` turns it, `s` scales it.
- */
-function claw(sh: XY, wr: XY, s: number, rot: number): Prim[] {
-  const a = (rot * Math.PI) / 180;
-  const T = (x: number, y: number): XY => [
-    r(wr[0] + (x * Math.cos(a) - y * Math.sin(a)) * s),
-    r(wr[1] + (x * Math.sin(a) + y * Math.cos(a)) * s),
-  ];
-  const seam = (x: number) => {
-    const [p, q] = [T(x, -16), T(x + 4, 16)];
-    return lw(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`, 0.7);
-  };
+/** The domed limestone carapace: a high rounded front with a scalloped rim and strata seams. */
+function dome(w: number, top: number, bot: number, crest = 0, round = 0): Prim[] {
+  const mid = (top + bot) / 2;
+  const sy = r(top + 10 + round * (bot - top));
+  const sx = r(w * (0.35 - round * 0.3));
+  let d = `M${-w} ${bot}C${-w - 4} ${sy} ${-w * 0.8} ${top} ${-sx} ${top}`;
+  // Stage 2: the crown rises into a fossil crest around the big ammonite.
+  if (crest) d += `L-34 ${top}Q-30 ${top - crest} 0 ${top - crest}Q30 ${top - crest} 34 ${top}`;
+  d += `L${sx} ${top}C${w * 0.8} ${top} ${w + 4} ${sy} ${w} ${bot}Z`;
   return [
-    ca('base', sh[0], sh[1], ...T(-14, 0), r(9 * s + 2), r(9 * s + 2)),
-    lf('base', ...T(20, 10), ...T(60, 2), r(17 * s), r(-6 * s)),
-    el('base', ...T(8, 0), r(28 * s), r(23 * s), rot),
-    sub(lf('base', ...T(20, -14), ...T(58, -6), r(16 * s), r(6 * s)), 0.45),
-    seam(-2),
-    seam(12),
-    ...claws('extra', [T(52, 4), T(50, -8)], r(Math.max(11, 12 * s)), rot, 0),
+    pa('base', d),
+    lw(
+      `M${r(-w * (0.9 - round * 0.12))} ${r(mid)}Q0 ${r(mid - 18)} ${r(w * (0.9 - round * 0.12))} ${r(mid)}`,
+      0.6,
+    ),
+    lw(
+      `M${r(-w * (0.7 - round * 0.3))} ${r(top + 18)}Q0 ${r(top + 6)} ${r(w * (0.7 - round * 0.3))} ${r(top + 18)}`,
+      0.5,
+    ),
   ];
 }
 
-/** A rock outcrop on the carapace holding the ammonite. */
-const outcrop = (...pts: number[]) => po('base', ...pts);
-
-/** A crab leg: coxa hidden under the carapace, a high knee, then down and out to a dark tip. */
-const leg = (pts: XY[], w: number) => jointLeg('base', pts, w, { hook: 'extra' });
-
-/** A wide, low carapace with a rounded front and marginal teeth along the front edge. */
-function carapace(w: number, h: number, y: number, teeth: number): Prim[] {
-  const top = y - h;
-  let d = `M${-w} ${y - h * 0.3}Q${-w * 0.9} ${top} ${-w * 0.3} ${top}L${r(w * 0.3)} ${top}`;
-  for (let i = 0; i < teeth; i++) {
-    const t0 = 0.3 + (0.7 * i) / teeth;
-    const t1 = 0.3 + (0.7 * (i + 1)) / teeth;
-    const ya = (t: number) => r(top + h * 0.7 * t * t);
-    const tm = (t0 + t1) / 2;
-    d += `L${r(w * tm + 6)} ${ya(tm) - 12}L${r(w * t1)} ${ya(t1)}`;
+/**
+ * A box-crab chela folded flat against the face (side `s` = -1 left, 1 right): a broad umber
+ * palm whose upper edge is a crest of teeth, ochre knobs on its face, a dark finger curled under.
+ */
+function shield(s: number, z: number, y0: number): Prim[] {
+  const X = (x: number) => r(s * x * z);
+  const Y = (y: number) => r(y0 + y * z);
+  const crest: number[] = [];
+  const n = 5;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const x = 74 - 70 * t;
+    const y = -72 - 46 * Math.sin((Math.PI / 2) * t);
+    crest.push(X(x), Y(y));
+    if (i < n) crest.push(X(x - 7), Y(y - 12 + 4 * t));
   }
-  d += `Q${w} ${y} ${r(w * 0.6)} ${y + 6}L${r(-w * 0.6)} ${y + 6}Q${-w} ${y} ${-w} ${y - h * 0.3}Z`;
-  return [pa('base', d)];
+  return [
+    po('second', X(4), Y(0), X(58), Y(2), X(80), Y(-36), ...crest, X(2), Y(-110)),
+    lw(`M${X(14)} ${Y(-20)}Q${X(54)} ${Y(-40)} ${X(64)} ${Y(-72)}`, 0.6),
+    sub(ci('accent', X(30), Y(-62), 7 * z), 0.4),
+    sub(ci('accent', X(52), Y(-48), 6 * z), 0.4),
+    sub(ci('accent', X(24), Y(-88), 6 * z), 0.4),
+    sub(lf('extra', X(8), Y(-18), X(36), Y(6), 13 * z, s * 4), 0.45),
+  ];
 }
 
-interface Crab {
-  id: string;
-  cls: 's' | 'm';
-  w: number;
-  h: number;
-  y: number;
-  teeth: number;
-  extras: Prim[];
-  fossil: Prim[];
-  /** Walking legs (hip, knee, foot): far side splays back, near side splays forward. */
-  legsF: XY[][];
-  legsN: XY[][];
-  /** Claws: wrist point, scale and rotation (fingers point along the rotation). */
-  clawN: [XY, number, number];
-  clawF: [XY, number, number];
-  /** Face centre x (the crab faces right). */
-  fx: number;
-  k: number;
-  dx?: number;
-  hook: string;
-  eyes: 'bead' | 'stern';
-  stalk: number;
+/**
+ * A box-crab chela opened out in threat (side `s`): the arm out from under the dome, the crested
+ * palm turned up, fixed and hinged fingers gaping with dark tips.
+ */
+function opened(s: number, sh: XY, p: XY, z: number, a: number): Prim[] {
+  const t = (a * Math.PI) / 180;
+  const [c, n] = [Math.cos(t), Math.sin(t)];
+  const L = (u: number, v: number): XY => [r(p[0] + s * (c * u - n * v) * z), r(p[1] + (n * u + c * v) * z)];
+  const crest: number[] = [];
+  for (let i = 0; i <= 4; i++)
+    crest.push(...L(-0.9 + 0.45 * i, -0.62), ...(i < 4 ? L(-0.68 + 0.45 * i, -0.92) : []));
+  return [
+    ca('second', sh[0], sh[1], ...L(-0.8, 0.1), r(10 * Math.max(1, z / 30)), 10),
+    lf('second', ...L(0.5, 0.25), ...L(1.9, 0.55), Math.max(12, r(0.42 * z)), 6 * s),
+    sub(lf('extra', ...L(1.3, 0.48), ...L(1.95, 0.58), Math.max(10, r(0.3 * z)), 4 * s), 0.45),
+    lf('second', ...L(0.5, -0.35), ...L(1.85, -0.95), Math.max(12, r(0.4 * z)), -6 * s),
+    sub(lf('extra', ...L(1.25, -0.72), ...L(1.9, -0.96), Math.max(10, r(0.28 * z)), -4 * s), 0.45),
+    po('second', ...L(-1, 0.55), ...crest, ...L(0.9, -0.45), ...L(1, 0.4), ...L(0.2, 0.7)),
+    sub(ci('accent', ...L(-0.2, 0.05), Math.max(6, r(0.16 * z))), 0.4),
+    sub(ci('accent', ...L(0.4, -0.15), Math.max(6, r(0.13 * z))), 0.4),
+  ];
 }
 
-function crab(o: Crab) {
-  const y = o.y;
-  const FX = o.fx;
-  const legT = 9;
-  const big = o.clawN[1] > o.clawF[1] * 1.4;
-  return form({
-    id: o.id,
-    family,
-    batch,
-    plan: 'crustacean',
-    cls: o.cls,
-    palette,
-    surface: 'chitin',
-    pieces: [
-      pc('legsF', 'legBF', 1, ...o.legsF.flatMap((l) => leg(l, legT))),
-      pc('legs', 'legBN', 2, ...o.legsN.flatMap((l) => leg(l, legT))),
-      px('fossil', 'crest', 3, { surface: 'stone', role: 'hook' }, ...o.fossil),
-      px('clawF', 'armF', 3.5, stone, ...claw([FX - 4, y - 14], o.clawF[0], o.clawF[1], o.clawF[2])),
-      px(
-        'shell',
-        'body',
-        4,
-        {
-          surface: 'stone',
-          belly: { fill: 'second', depth: 0.3 },
-          marking: { kind: 'spots', fill: 'accent', n: 4, size: 0.07, seed: 7, area: [0.5, 0.05, 1, 0.5] },
-        },
-        ...carapace(o.w, o.h, y, o.teeth),
-        lw(`M${r(-o.w * 0.8)} ${y - o.h * 0.35}Q0 ${y - o.h * 0.5} ${r(o.w * 0.8)} ${y - o.h * 0.4}`, 0.8),
-        ...o.extras,
-      ),
-      pc(
-        'head',
-        'head',
-        5,
-        ca('base', FX - 12, y - o.h + 8, FX - 16, y - o.h - o.stalk, 7, 6.5),
-        ca('base', FX + 12, y - o.h + 8, FX + 16, y - o.h - o.stalk, 7, 6.5),
-        sub(po('second', FX - 10, y - 4, FX + 12, y - 4, FX + 6, y + 6, FX - 4, y + 6), 0.45),
-      ),
-      px(
-        'claw',
-        'armN',
-        7,
-        { surface: 'stone', ...(big ? { role: 'feature' as const } : {}) },
-        ...claw([FX + 30, y - 12], o.clawN[0], o.clawN[1], o.clawN[2]),
-      ),
-    ],
-    eyes: {
-      style: o.eyes,
-      at: [
-        [FX - 16, y - o.h - o.stalk - 6],
-        [FX + 16, y - o.h - o.stalk - 6],
-      ],
-      size: 22,
-    },
-    head: [FX, y - o.h - 6],
-    mouth: [FX, y],
-    center: [0, y - o.h / 2],
-    motion: motion('breathe', o.cls === 's' ? 'strike' : 'slam', 0.45, 0.03),
-    anatomy: ['claws', 'legs', 'shell'],
-    hook: o.hook,
-    k: o.k,
-    dx: o.dx,
-  });
-}
+/** Short walking legs splayed out from under the dome, dark tips. */
+const legs = (list: XY[][], rad: number) =>
+  list.flatMap((p) => jointLeg('base', p, rad, { knees: true, hook: 'extra' }));
+const mirror = (list: XY[][]): XY[][] => list.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
-/** A carapace that splays its legs outward: a knee raised to the shell rim, then out and down. */
-const fan = (side: 1 | -1, y: number, hips: number[], knees: XY[], feet: number[]): XY[][] =>
-  hips.map((hx, i) => [
-    [hx * side, y - 6],
-    [(knees[i] as XY)[0] * side, (knees[i] as XY)[1]],
-    [(feet[i] as number) * side, -7],
-  ]);
+const F1: XY[][] = [
+  [
+    [-66, -48],
+    [-96, -66],
+    [-104, -6],
+  ],
+  [
+    [-60, -36],
+    [-90, -42],
+    [-92, -6],
+  ],
+];
 
-const fossipinch = crab({
+/* Stage 1: a box crab, a tall limestone dome with both crested claws folded up over the face as a shield. */
+const fossipinch = form({
   id: 'fossipinch',
+  family,
+  plan: 'crustacean',
   cls: 's',
-  w: 66,
-  h: 40,
-  y: -40,
-  teeth: 3,
-  fx: 14,
-  stalk: 38,
-  fossil: [outcrop(-70, -64, -68, -122, -46, -158, -14, -146, -6, -70), ...ammonite(-40, -112, 28)],
-  extras: [lw('M-56 -54L-46 -44', 0.6)],
-  legsF: fan(
-    -1,
-    -40,
-    [40, 26, 10],
-    [
-      [84, -76],
-      [62, -70],
-      [36, -62],
+  palette,
+  surface: 'chitin',
+  pieces: [
+    pc('legsF', 'legBF', 1, ...legs(F1, 7)),
+    pc('legs', 'legBN', 1, ...legs(mirror(F1), 7.5)),
+    px(
+      'body',
+      'body',
+      2,
+      { ...stone, belly: { fill: 'second', depth: 0.12 } },
+      ...dome(92, -176, -30, 0, 1),
+      ...ammonite(-42, -126, 18),
+    ),
+    pc(
+      'eyes',
+      'head',
+      3,
+      ca('second', -14, -112, -18, -142, 6, 5.5),
+      ca('second', 14, -112, 18, -142, 6, 5.5),
+    ),
+    pc('clawF', 'armF', 4, ...shield(-1, 0.84, -18)),
+    px('claw', 'armN', 5, { role: 'hook' }, ...shield(1, 0.88, -18)),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [-18, -148],
+      [18, -148],
     ],
-    [108, 84, 52],
-  ),
-  legsN: fan(
-    1,
-    -40,
-    [44, 28],
-    [
-      [86, -72],
-      [60, -64],
-    ],
-    [104, 74],
-  ),
-  clawN: [[70, -60], 0.84, -24],
-  clawF: [[52, -104], 0.7, -52],
-  k: 0.92,
-  hook: 'a low crab with legs splayed wide and an ammonite fossil set in a stone outcrop on its carapace',
-  eyes: 'bead',
+    size: 20,
+  },
+  head: [0, -126],
+  mouth: [0, -60],
+  center: [0, -90],
+  motion: motion('breathe', 'strike', 0.45, 0.03),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'a domed limestone box crab with an ammonite in its shell and two crested claws folded over its face like a shield',
 });
 
-/** A broken stone spire rising from the carapace. */
-const spire = (x: number, y: number, w: number, h: number, lean: number) =>
-  po(
-    'base',
-    x - w,
-    y,
-    x - w * 0.6 + lean * 0.5,
-    y - h * 0.7,
-    x + lean,
-    y - h,
-    x + w * 0.5 + lean * 0.6,
-    y - h * 0.8,
-    x + w,
-    y,
-  );
+const F2: XY[][] = [
+  [
+    [-72, -50],
+    [-98, -74],
+    [-104, -6],
+  ],
+  [
+    [-64, -38],
+    [-92, -46],
+    [-94, -6],
+  ],
+];
 
-const fossiclast = crab({
+/* Stage 2: the claws open out from the shield in threat; the crown rises into limestone blocks around a large ammonite. */
+const fossiclast = form({
   id: 'fossiclast',
+  family,
+  plan: 'crustacean',
   cls: 'm',
-  w: 74,
-  h: 56,
-  y: -54,
-  teeth: 4,
-  fx: 10,
-  stalk: 22,
-  fossil: [
-    spire(-58, -96, 18, 96, -14),
-    spire(-30, -100, 16, 74, 6),
-    spire(-4, -102, 12, 50, 10),
-    outcrop(-76, -90, -74, -124, -52, -146, -22, -138, -14, -94),
-    ...ammonite(-46, -118, 26),
+  palette,
+  surface: 'chitin',
+  pieces: [
+    pc('legsF', 'legBF', 1, ...legs(F2, 7.5)),
+    pc('legs', 'legBN', 1, ...legs(mirror(F2), 8)),
+    px(
+      'body',
+      'body',
+      2,
+      { ...stone, role: 'feature', belly: { fill: 'second', depth: 0.14 } },
+      ...dome(86, -124, -30, 40),
+      ...ammonite(0, -130, 30, 6),
+    ),
+    pc('eyes', 'head', 3, ca('second', -22, -70, -34, -92, 6, 5.5), ca('second', 22, -70, 34, -92, 6, 5.5)),
+    pc('clawF', 'armF', 4, ...opened(-1, [-50, -64], [-74, -126], 26, -74)),
+    px('claw', 'armN', 5, { role: 'hook' }, ...opened(1, [50, -64], [78, -130], 28, -74)),
   ],
-  extras: [
-    ...ammonite(48, -80, 13, 2, true),
-    ...ammonite(-52, -74, 12, 2, true),
-    lw('M2 -106L12 -88L4 -66', 0.7),
-  ],
-  legsF: fan(
-    -1,
-    -54,
-    [50, 34, 16],
-    [
-      [84, -88],
-      [62, -80],
-      [40, -72],
+  eyes: {
+    style: 'stern',
+    at: [
+      [-36, -96],
+      [36, -96],
     ],
-    [122, 98, 66],
-  ),
-  legsN: fan(
-    1,
-    -54,
-    [48, 30],
-    [
-      [84, -84],
-      [58, -76],
-    ],
-    [118, 88],
-  ),
-  clawN: [[90, -134], 1.2, -68],
-  clawF: [[48, -128], 0.78, -96],
-  k: 0.86,
-  hook: 'a tall broken boulder carapace with stone spires and fossil spirals, one huge crushing claw raised high',
-  eyes: 'stern',
+    size: 21,
+  },
+  head: [0, -90],
+  mouth: [0, -50],
+  center: [0, -86],
+  motion: motion('breathe', 'strike', 0.4, 0.03),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'two crested box-crab claws flung open in threat beside a limestone dome with a large ammonite and a blocky crown',
 });
 
 export default {
-  provenance: provenance('content/families/fossipinch/brief.ts', 'p04', 2),
+  provenance: provenance('content/families/fossipinch/brief.ts', 'T23d', 3),
   arts: [fossipinch, fossiclast],
 } satisfies FormArtModule;

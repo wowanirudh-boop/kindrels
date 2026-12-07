@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/bobspin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -528,7 +528,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bobspin:
-    'A whirligig beetle of the delta ponds: a glossy domed swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs; grown, it whips up a curling whirl of water behind it.',
+    'A whirligig beetle of the delta ponds: a glossy oval swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs inside its own ripple rings; grown, it rears out of the water in a splash to snatch prey, a silver air bubble held under its wing cases.',
   bobwhirl:
-    'A longer, lower streamlined dome with wider paddles. Children in the stilt towns count Bobspin circles on the cistern water to tell how long until the tide turns.',
+    'Rears nose-up out of a splash to snatch prey, forelegs flung forward, paddles thrashing behind, a silver air bubble under the tips of its wing cases. Children in the stilt towns count Bobspin circles on the cistern water to tell how long until the tide turns.',
 };

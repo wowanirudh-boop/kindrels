@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/brimbub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 3,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -532,7 +532,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brimbub:
-    'A living bubble of hot sulphur spring water: three bubbles at first, a boiling body crowned with fire when grown.',
+    'A sulphur-gold newt of the crater hot springs: warty glossy skin, a flame-red breeding crest along its back and violet sulphur bubbles boiling off it. Grown, it rears up on its forelegs with the crest blazing.',
   brimboil:
-    'Grows into a tall egg-shaped body with the face high up, stubby arms and an open violet mouth. Travellers boil eggs in the crater pools; a Brimboil decides whose eggs are done.',
+    'Grows into a big newt reared up on straight forelegs, the crest blazing tall along the whole back and more bubbles boiling off it. Travellers boil eggs in the crater pools; a Brimboil decides whose eggs are done.',
 };

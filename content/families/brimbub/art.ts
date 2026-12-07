@@ -1,164 +1,307 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, ln, lw, mk, motion, pa, provenance, px, sub } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ca, ci, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'brimbub';
-const gel = { surface: 'gel' } as const;
-const palette = { base: '#EDB82E', second: '#FFF6D6', accent: '#E2552B', extra: '#8E4FB0' };
+const batch = 'T23d';
+/** Sulphur-gold skin, cream belly and glands, flame-red crest, violet fume bubbles and irises. */
+const palette = {
+  base: '#EDB82E',
+  second: '#FFF6D6',
+  accent: '#E2552B',
+  extra: '#8E4FB0',
+};
+type XY = [number, number];
+const r = (v: number) => Math.round(v * 10) / 10;
 
-/** A teardrop flame with its tip at (x, y), height h, leaning by `lean`. */
-const flamePath = (x: number, y: number, h: number, lean: number) =>
-  `M${x - h * 0.28} ${y + h}C${x - h * 0.4} ${y + h * 0.5} ${x - lean * 0.2} ${y + h * 0.3} ${x} ${y}C${x + lean + h * 0.3} ${y + h * 0.4} ${x + h * 0.4} ${y + h * 0.7} ${x + h * 0.28} ${y + h}Z`;
-/** A flame with a pale inner core as a sub-part. */
-const flame = (x: number, y: number, h: number, lean: number) => [
-  pa('accent', flamePath(x, y, h, lean)),
-  sub(pa('second', flamePath(x + h * 0.02, y + h * 0.42, h * 0.55, lean * 0.5)), 0.4),
+/**
+ * A sprawling newt leg: upper limb from `hip` out to the elbow or knee, forearm down to the foot,
+ * and splayed round-tipped toes fanning forward (`dir` 1) or back (-1).
+ */
+function leg(hip: XY, knee: XY, foot: XY, t: number, dir: 1 | -1, tr = 5.5): Prim[] {
+  const [fx, fy] = foot;
+  const fill = 'base';
+  const toe = (dx: number, dy: number) =>
+    sub(ca(fill, fx, fy, r(fx + (dx * tr) / 5.5), r(fy + dy), tr, tr), 0.45);
+  return [
+    ca(fill, hip[0], hip[1], knee[0], knee[1], t, r(t * 0.85)),
+    ca(fill, knee[0], knee[1], fx, fy, r(t * 0.85), r(t * 0.7)),
+    toe(dir * 16, 0),
+    toe(dir * 11, 3),
+    toe(dir * -4, 3),
+  ];
+}
+
+/**
+ * The breeding crest: a skin fin along the back whose free edge rises into teardrop flame tips.
+ * `pts` are [x, y, h] along the back line; the fin's root runs 12 units under it.
+ */
+function crest(pts: [number, number, number][], lean: number): string {
+  const P = (x: number, y: number) => `${r(x)} ${r(y)}`;
+  const [x0, y0] = pts[0] as [number, number, number];
+  let d = `M${P(x0, y0 + 12)}L${P(x0, y0)}`;
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y, h] = pts[i] as [number, number, number];
+    const n = pts[i + 1];
+    d += `Q${P(x + lean * 0.2 + 4, y - h * 0.5)} ${P(x - lean, y - h)}`;
+    d += n
+      ? `Q${P(x - 6, y - h * 0.35)} ${P((x + n[0]) / 2, (y + n[1]) / 2 - 4)}`
+      : `Q${P(x - 10, y - h * 0.3)} ${P(x - 14, y)}`;
+  }
+  const [xl, yl] = pts[pts.length - 1] as [number, number, number];
+  return `${d}L${P(xl - 14, yl + 12)}Z`;
+}
+
+/** A violet sulphur bubble with a pale glint. */
+const bubble = (x: number, y: number, rad: number): Prim[] => [
+  ci('extra', x, y, rad),
+  sub(ci('second', r(x - rad * 0.35), r(y - rad * 0.35), r(Math.max(7, rad * 0.32))), 0.4),
 ];
 
-/** A floating bubble inside the gel: a pale ring with a glint. */
-const bubble = (x: number, y: number, r: number) => sub(ci('second', x, y, r), 0.4);
+/** A glossy cream skin gland (warty newt skin). */
+const gland = (x: number, y: number, rx: number, ry = rx * 0.8) => sub(el('second', x, y, rx, r(ry)), 0.4);
 
 const brimbub = form({
   id: 'brimbub',
   family,
-  plan: 'blob',
-  surface: 'gel',
+  plan: 'saurian',
   cls: 'xs',
+  surface: 'glossy',
   palette,
   pieces: [
-    px(
-      'fumes',
-      'crest',
+    pc(
+      'legsF',
+      'legFF',
       1,
-      gel,
-      ci('extra', -84, -150, 14),
-      ci('extra', -104, -116, 10),
-      ci('extra', -70, -190, 11),
-      bubble(-86, -154, 6),
+      ...leg([34, -42], [52, -34], [58, -9], 10, 1, 6),
+      ...leg([-40, -42], [-62, -34], [-58, -9], 11, -1, 6),
     ),
-    px('flame', 'crest', 1, { ...gel, role: 'feature' }, ...flame(4, -230, 66, 10)),
     px(
-      'bubbleB',
+      'crest',
+      'crest',
+      2,
+      { role: 'hook' },
+      pa(
+        'accent',
+        crest(
+          [
+            [40, -70, 26],
+            [14, -76, 36],
+            [-14, -76, 40],
+            [-42, -70, 36],
+            [-70, -58, 28],
+            [-98, -50, 20],
+          ],
+          10,
+        ),
+      ),
+      sub(
+        pa(
+          'second',
+          crest(
+            [
+              [14, -70, 22],
+              [-14, -70, 26],
+              [-42, -64, 22],
+            ],
+            6,
+          ),
+        ),
+        0.4,
+      ),
+    ),
+    pc(
+      'tail',
       'tail1',
       2,
-      { ...gel, role: 'hook' },
-      ci('base', -52, -50, 50),
-      bubble(-64, -64, 12),
-      bubble(-40, -34, 7),
+      pa(
+        'base',
+        tube([
+          [-48, -40, 20],
+          [-86, -34, 15],
+          [-118, -38, 11],
+          [-138, -56, 7],
+        ]),
+      ),
     ),
-    px('bubbleF', 'legFN', 2, { ...gel, role: 'hook' }, ci('base', 56, -40, 40), bubble(66, -52, 9)),
     px(
       'body',
       'body',
       3,
-      gel,
-      ci('base', 2, -92, 82),
-      mk(el('second', 18, -50, 56, 34)),
-      bubble(-50, -128, 9),
-      bubble(-60, -100, 6),
-      ca('base', 64, -76, 84, -64, 13, 11),
-      ln('M24 -72Q37 -60 50 -72'),
-      lw('M62 -72Q70 -68 74 -62', 0.6),
+      { belly: { fill: 'second', depth: 0.32 } },
+      el('base', -6, -44, 62, 28, -3),
+      gland(-30, -56, 8),
+      gland(-4, -60, 7.5),
+      gland(-52, -48, 7.5),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([26, -36], [44, -26], [48, -9], 11, 1, 6),
+      ...leg([-36, -34], [-54, -24], [-48, -9], 12, -1, 6),
+    ),
+    px(
+      'head',
+      'head',
+      5,
+      {},
+      ca('base', 36, -50, 58, -60, 22, 20),
+      el('base', 76, -66, 36, 26, -8),
+      gland(56, -78, 12, 8),
+      lw('M108 -58Q92 -50 72 -54', 0.8),
+    ),
+    px(
+      'fumes',
+      'crest',
+      6,
+      { role: 'feature' },
+      ...bubble(-26, -104, 13),
+      ...bubble(-56, -94, 9),
+      ...bubble(2, -98, 8),
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'round',
     at: [
-      [10, -106],
-      [46, -108],
+      [84, -78],
+      [100, -80],
     ],
-    size: 36,
+    size: 20,
     iris: 'extra',
   },
-  head: [10, -100],
-  mouth: [38, -66],
-  center: [0, -80],
-  motion: motion('pulse', 'slam', 0.6, 0.05),
-  anatomy: ['noLegs'],
-  hook: 'a cluster of three sulphur bubbles with a flame curl on top',
+  head: [76, -66],
+  mouth: [106, -58],
+  center: [-6, -44],
+  k: 0.9,
+  dx: 14,
+  motion: motion('breathe', 'lunge', 0.5, 0.03),
+  anatomy: ['legs', 'tail'],
+  hook: 'a sulphur-gold newt with a flame-edged breeding crest along its back and violet bubbles rising off it',
+  batch,
 });
-
-/** A stubby gel arm with three finger nubs. */
-const arm = (x1: number, y1: number, x2: number, y2: number, d: 1 | -1) => [
-  ca('base', x1, y1, x2, y2, 17, 14),
-  sub(ci('base', x2 + d * 10, y2 - 10, 8), 0.45),
-  sub(ci('base', x2 + d * 14, y2 + 2, 8), 0.45),
-  sub(ci('base', x2 + d * 8, y2 + 12, 7.5), 0.45),
-];
 
 const brimboil = form({
   id: 'brimboil',
   family,
-  plan: 'blob',
-  surface: 'gel',
+  plan: 'saurian',
   cls: 'm',
+  surface: 'glossy',
   palette,
   pieces: [
-    px(
-      'fumes',
-      'crest',
+    pc(
+      'legsF',
+      'legFF',
       1,
-      gel,
-      ci('extra', -92, -196, 13),
-      ci('extra', 96, -186, 11),
-      ci('extra', -110, -160, 9),
-      bubble(98, -190, 6),
+      ...leg([60, -88], [86, -58], [98, -10], 13, 1, 7),
+      ...leg([-44, -50], [-74, -40], [-70, -10], 14, -1, 7),
     ),
     px(
-      'flames',
       'crest',
-      1,
-      { ...gel, role: 'hook' },
+      'crest',
+      2,
+      { role: 'hook' },
       pa(
         'accent',
-        'M-66 -132Q-82 -184 -46 -214Q-40 -182 -18 -176Q-18 -224 8 -252Q28 -214 24 -180Q40 -190 54 -218Q80 -178 66 -132Z',
+        crest(
+          [
+            [64, -128, 40],
+            [34, -116, 54],
+            [2, -98, 60],
+            [-30, -80, 54],
+            [-62, -62, 42],
+          ],
+          14,
+        ),
       ),
-      sub(pa('accent', 'M-56 -140Q-66 -170 -44 -192Q-36 -166 -22 -160Z'), 0.45),
-      sub(pa('accent', 'M56 -140Q66 -170 52 -196Q38 -170 30 -160Z'), 0.45),
-      sub(pa('second', 'M-22 -150Q-24 -186 6 -222Q30 -186 24 -150Z'), 0.45),
+      sub(
+        pa(
+          'second',
+          crest(
+            [
+              [32, -106, 30],
+              [0, -88, 34],
+              [-30, -70, 30],
+            ],
+            9,
+          ),
+        ),
+        0.4,
+      ),
     ),
-    px('arms', 'legFN', 2, gel, ...arm(-78, -78, -112, -56, -1), ...arm(78, -84, 112, -66, 1)),
-    px(
-      'bubbles',
+    pc(
+      'tail',
       'tail1',
       2,
-      { ...gel, role: 'feature' },
-      ci('base', -84, -24, 24),
-      ci('base', 88, -20, 20),
-      bubble(-90, -30, 7),
+      pa(
+        'base',
+        tube([
+          [-46, -54, 24],
+          [-92, -30, 18],
+          [-136, -30, 13],
+          [-160, -56, 9],
+          [-150, -88, 7],
+        ]),
+      ),
     ),
     px(
       'body',
       'body',
       3,
-      gel,
-      pa('base', 'M-92 0C-108 -70 -76 -168 0 -168C76 -168 108 -70 92 0Z'),
-      mk(el('second', 14, -40, 64, 42)),
-      mk(pa('extra', 'M12 -100Q34 -96 58 -102Q54 -74 34 -74Q16 -74 12 -100Z')),
-      bubble(-56, -120, 10),
-      bubble(-66, -90, 6),
-      bubble(-40, -60, 7),
-      lw('M18 -100Q36 -108 54 -104', 0.8),
+      { belly: { fill: 'second', depth: 0.34 } },
+      el('base', 8, -78, 72, 32, -20),
+      gland(-20, -76, 9),
+      gland(10, -92, 9),
+      gland(-44, -60, 9),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([48, -92], [62, -56], [70, -10], 14, 1, 7),
+      ...leg([-34, -44], [-60, -30], [-52, -10], 15, -1, 7),
+    ),
+    px(
+      'head',
+      'head',
+      5,
+      {},
+      ca('base', 54, -102, 80, -118, 26, 24),
+      el('base', 108, -128, 42, 28, -6),
+      gland(86, -146, 13, 9),
+      lw('M148 -122Q130 -110 104 -112', 0.9),
+    ),
+    px(
+      'fumes',
+      'crest',
+      1,
+      { role: 'feature' },
+      ...bubble(-50, -116, 16),
+      ...bubble(-84, -92, 12),
+      ...bubble(20, -164, 12),
+      ...bubble(-14, -158, 10),
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'keen',
     at: [
-      [10, -126],
-      [54, -128],
+      [118, -142],
+      [138, -144],
     ],
-    size: 34,
+    size: 25,
     iris: 'extra',
   },
-  head: [30, -120],
-  mouth: [34, -92],
-  center: [0, -84],
-  k: 0.89,
-  motion: motion('pulse', 'slam', 0.4, 0.04),
-  anatomy: ['noLegs', 'hands'],
-  hook: 'a boiling sulphur body with a crown of fire, a violet steaming mouth and stubby arms',
+  head: [108, -128],
+  mouth: [146, -122],
+  center: [8, -78],
+  k: 0.74,
+  dx: 2,
+  motion: motion('breathe', 'lunge', 0.45, 0.035),
+  anatomy: ['legs', 'tail'],
+  hook: 'reared up on straight forelegs, its flame crest blazing along the whole back and violet bubbles boiling off it',
+  batch,
 });
 
 export default {
-  provenance: provenance('content/families/brimbub/brief.ts', 'pilot-a-v3', 3),
+  provenance: provenance('content/families/brimbub/brief.ts', 'T23d', 4),
   arts: [brimbub, brimboil],
 } satisfies FormArtModule;

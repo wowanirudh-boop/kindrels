@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('mazemite'),
-  version: 1,
+  version: 2,
   concept:
     'A velvet worm that shoots sticky slime nets from glands beside its head; the grown form drapes itself in lace-like threads and carries a maze pattern like the ruin floors it hunts in.',
   inspiration: [
@@ -22,10 +22,10 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'many short soft legs with tiny claws, two ringed antennae, a ringed body and a sticky net of threads',
   },
-  hook: 'the slime-net spray: two amber gland papillae beside the head, each firing a fan of shrinking sticky droplets forward and down, joined by one wavy thread into a loose net',
+  hook: 'the slime-net spray: two amber gland papillae beside the head, each squirting a wavy pale glue thread forward and down; the grown form fans three threads into a net',
   anchors: [
-    'velvet maroon ringed body with amber tubercles',
-    'stubby cone legs with dark claw tips',
+    'a long, soft, tapered velvet-maroon body with fine ring creases and amber tubercles',
+    'many stubby cone legs (lobopods), the far ones dark plum',
     'ringed antennae and a round soft head',
     'pale slime threads',
   ],
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug'],
-      change: 'base: a plump velvet worm spraying two slime-net jets',
+      change: 'base: a long, low velvet worm on stubby cone legs, squirting two wavy slime threads forward',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug'],
       change:
-        'longer, with a gold maze pattern along the back; a pale slime thread trails from the glands along the flank in loose lace-like sags with drips',
+        'larger, rearing its front third to hunt and fanning three slime threads into a net; a gold maze pattern on the back and a pale lace shawl of dried slime draped over its shoulders, hanging in scallops',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],

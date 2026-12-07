@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'sparkflue';
-/** Charcoal hide, ash-grey belly and claws, ember orange glow, flame yellow. */
-const palette = { base: '#3A3640', second: '#B9B1AA', accent: '#F07A2A', extra: '#FFD24A' };
+/** Pale ash-grey hide, cream belly and claws, ember orange glow, flame yellow. */
+const palette = { base: '#8E8995', second: '#EDE3D3', accent: '#F07A2A', extra: '#FFD24A' };
 const r = Math.round;
 type XY = [number, number];
 type T = [number, number, number];
@@ -329,47 +329,46 @@ const scorchflue = form({
   batch: 'P13',
 });
 
-/* Smeltflue: heavy and hump-shouldered, head lowered to charge, legs bowed wide, the coals flared
- * into a crest of flame scutes and the thick tail raised in a curl behind. */
+/* Smeltflue: chest reared up on straight forelegs, the long neck raised and the head held high,
+ * the throat pouch blown up into a huge glowing bellows; the coals flared into flame scutes. */
 const s3 = lizard({
   body: [
-    [-62, -50, 24],
-    [-32, -62, 32],
-    [2, -66, 33],
-    [28, -60, 27],
+    [-64, -44, 20],
+    [-34, -56, 25],
+    [-4, -68, 26],
+    [20, -84, 22],
   ],
   neck: [
-    [28, -60, 25],
-    [48, -58, 22],
-    [62, -56, 20],
+    [18, -86, 18],
+    [34, -120, 15],
+    [44, -150, 14],
   ],
   tail: [
-    [-66, -52, 22],
-    [-94, -38, 17],
-    [-116, -24, 12],
-    [-130, -22, 8],
-    [-138, -32, 7],
+    [-64, -44, 20],
+    [-92, -28, 15],
+    [-118, -18, 11],
+    [-140, -20, 8],
+    [-152, -36, 7],
   ],
-  head: [58, -60, 84, 40, 8],
-  dewlap: [[106, -46], [48, -40], 30, 4],
-  far: [sprawl([34, -56], [62, -66], [72, -12], 15), sprawl([-56, -52], [-44, -82], [-70, -12], 16, -1)],
-  near: [sprawl([20, -48], [48, -58], [58, -10], 17), sprawl([-44, -46], [-30, -76], [-56, -10], 18, -1)],
+  head: [42, -160, 72, 32, -6],
+  dewlap: [[94, -152], [28, -112], 50, 3],
+  far: [sprawl([30, -86], [42, -50], [50, -10], 13), sprawl([-56, -50], [-44, -78], [-68, -10], 14, -1)],
+  near: [sprawl([14, -76], [24, -44], [30, -8], 15), sprawl([-44, -44], [-28, -74], [-52, -8], 16, -1)],
   coals: [
-    [-56, -78, 15],
-    [-32, -91, 17],
-    [-6, -95, 17],
-    [18, -88, 15],
+    [-56, -62, 13],
+    [-32, -72, 15],
+    [-8, -82, 15],
+    [12, -98, 13],
   ],
   seams: [],
   crest: [
-    flame('accent', [-60, -76], [-76, -110], 20, -4),
-    flame('accent', [-36, -90], [-46, -138], 26, -5),
-    flame('accent', [-8, -94], [-12, -150], 28, -5),
-    flame('accent', [18, -86], [22, -128], 22, -4),
-    sub(flame('extra', [-10, -104], [-12, -138], 15, -3), 0.4),
-    sub(flame('extra', [-36, -100], [-44, -128], 13, -3), 0.4),
+    flame('accent', [-44, -66], [-58, -104], 20, -4),
+    flame('accent', [-18, -76], [-30, -124], 24, -5),
+    flame('accent', [6, -90], [-2, -128], 20, -4),
+    sub(flame('extra', [-20, -86], [-28, -114], 14, -3), 0.4),
+    sub(flame('extra', [-44, -74], [-54, -98], 12.5, -3), 0.4),
   ],
-  center: [-14, -62],
+  center: [-14, -64],
 });
 
 const smeltflue = form({
@@ -381,16 +380,16 @@ const smeltflue = form({
   surface: 'matte',
   ...s3,
   eyes: { ...s3.eyes, style: 'stern', size: 23 },
-  k: 0.83,
-  dx: -6,
-  dy: -2,
+  k: 0.85,
+  dx: 12,
+  dy: -3,
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a huge pleated dewlap glowing between its folds under a lowered head; a crest of flame scutes along the humped back',
+  hook: 'a huge blown-up pleated throat pouch glowing between its folds under a head held high; a crest of flame scutes along the back',
   batch: 'P13',
 });
 
 export default {
-  provenance: provenance('content/families/sparkflue/brief.ts', 'P13', 2),
+  provenance: provenance('content/families/sparkflue/brief.ts', 'T23d', 3),
   arts: [sparkflue, scorchflue, smeltflue],
 } satisfies FormArtModule;

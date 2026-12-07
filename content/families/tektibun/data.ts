@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tektibun/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -762,9 +762,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tektibun:
-    'A small fallen-meteorite creature: a round pitted body under crust plates, glowing molten seams and a comet-tail flame. In the Iron Capital foundries it can cool into hammered meteoric iron.',
+    'A hedgehog that fell with a meteorite: its quills grow in pitted indigo crust plates split by glowing molten seams, and a comet crest of molten quills streams off its brow. In the Iron Capital foundries it can cool into hammered meteoric iron.',
   tektiflare:
-    'Stands upright on strong hind legs. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
+    'Uncurls and charges low on four legs. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
   tektiforge:
-    'Iron Capital regional branch: cools into hammered meteoric iron with a crosshatched etch and a heavy brow plate. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
+    'Iron Capital regional branch: cools into forged meteoric iron and braces in a defensive bristle, head tucked and every quill raised into a spiked star. Foundry workers say a Tektibun that rolls into the quench trough comes out as iron and never burns again.',
 };

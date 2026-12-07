@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('voltmite'),
-  version: 1,
+  version: 2,
   concept:
     'A giant primordial swamp millipede: a flat, many-legged body of overlapping plates whose side lobes are edged in acid yellow; its antennae crackle with static, and it grows into a swamp giant with spark spines down its back.',
   inspiration: [
@@ -19,21 +19,26 @@ export const brief: FamilyBrief = {
     'all stages slither on rippling legs and strike; Voltcrawl and Voltmorass rear their front before the strike',
   typeLogic:
     'Electric: static builds as it drags its plates through swamp litter and crackles from the antennae (and later the spark spines). Poison: swamp millipedes ooze toxins; its venom claws and purple pores carry it.',
-  palette: { base: '#9CC23C', second: '#33402A', accent: '#FFE23A', extra: '#8E3FA8' },
+  palette: {
+    base: '#56616E',
+    second: '#1F2329',
+    accent: '#FFE23A',
+    extra: '#9A48B8',
+  },
   typeCueSlot: 'accent',
   shapeCues: {
     electric:
-      'electric-yellow plate edges and forked yellow sparks at the antenna tips (later yellow spark spines)',
-    poison: 'toxic purple pores along the plates and purple venom claws',
+      'electric-yellow rims on the side lobes of every plate and forked yellow sparks at the antenna tips (later yellow spark spines)',
+    poison: 'purple venom claws under the head',
   },
   hook: 'crackling beaded antennae tipped with forked sparks, over a flat body of plates edged in acid yellow',
   anchors: [
-    'acid-green flat-topped plates with sharp yellow-edged side spines and dark seams between them',
-    'dark olive jointed legs, many pairs',
-    'purple pores along the flank',
+    'wide, flat slate-grey plates, each with a side lobe sweeping down and back, rimmed in electric yellow',
+    'a fringe of thin near-black legs, one or more under every plate',
+    'a small slate head with dark mouthparts',
     'beaded antennae with forked yellow spark tips',
   ],
-  eyes: 'small dark bead eyes on the side of a rounded head plate',
+  eyes: 'small bead eyes with yellow irises on the side of the rounded head',
   stages: [
     {
       formId: formId('voltmite'),
@@ -43,7 +48,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'base: a short, low millipede of five flat-topped plates with sharp side spines, thin legs paired under each plate, a hard dark head with forward mandibles and crackling antennae',
+        'base: a short young millipede arched like a bridge, six wide plates with yellow-rimmed side lobes, thin legs under each plate, a hard head bent low with mandibles and crackling antennae',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -55,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'poison'],
       change:
-        'its jaws sprout purple venom claws, and it grows to seven plates and raises its front on grasping legs',
+        'grows long and flat, eleven wide plates on a fringe of thin legs, head and antennae raised, and its jaws sprout purple venom claws',
       anatomy: ['legs', 'jaws'],
       branchNote: 'Suggested condition: level 18.',
     },
@@ -74,7 +79,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Not a plain tube serpent with legs: the body is built from separate overlapping plates with side lobes.',
+    'Not a plain tube serpent with legs: the body is built from separate overlapping plates with side lobes. Roster: the only dark slate myriapod; Zoltpillar (gold hair teardrop), Kizzgrub (green ringed caterpillar), Sumpcrawl (acid-green centipede) and Palipede (pale millipede) differ in colour and outline.',
     'Archetypes avoided: a round-segmented purple centipede with horns and a wheel-like rolling form; a magenta centipede with a yellow ring pattern; a caterpillar with eye spots.',
   ],
   nameNotes: 'Volt + mite; + crawl; + morass (swamp). All share the Volt- prefix.',

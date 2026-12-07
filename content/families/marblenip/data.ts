@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/marblenip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   marblenip:
-    'A blue land crab of the ruin palms with one oversized crushing claw of marbled stone; it grows into a mossy crab whose crusher is a carved stone block.',
+    'A high-domed blue land crab of the ruin palms that stands tall on its leg tips, with one oversized crushing claw of cream marbled stone; it grows into a heavier mossy crab whose crusher is carved like a stone block.',
   marbleclaw:
-    'The crusher claw becomes a carved, stone-plated block with step-glyph seams. Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open.',
+    'Heavier and set lower; the crusher grows into a carved stone block with step-glyph seams held forward; the dome grows a stepped, mossy stone ridge. Palm climbers hear a Marblenip before they see it: a crack, and another nut drops open for the ants.',
 };

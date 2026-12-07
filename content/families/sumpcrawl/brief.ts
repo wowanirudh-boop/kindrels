@@ -4,9 +4,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('sumpcrawl'),
-  version: 1,
+  version: 2,
   concept:
-    'A sewer centipede in acid green with armoured segments, violet toxic gland bulbs on every other segment and a fringe of jointed legs; it grows into a rearing giant with dripping glands and a wide fanged head.',
+    'A sewer centipede in acid green with a dark warning stripe on every armoured segment, violet toxic gland bulbs on every other segment and arched jointed legs that splay fore and aft; it grows into a giant that rears its front third with its venom claws spread.',
   inspiration: [
     'giant centipedes and their venom claws (forcipules) under a raised head',
     'the bulbous glands of toxic millipedes and sea slugs',
@@ -23,7 +23,7 @@ export const brief: FamilyBrief = {
   shapeCues: { poison: 'round gland bulbs on alternate segments with hanging drips' },
   hook: 'a row of violet gland bulbs standing on alternate armoured segments of the back',
   anchors: [
-    'acid yellow-green segments with dark tergite seams over a fringe of jointed legs (far side darker) and trailing tail legs',
+    'acid yellow-green segments, each with a dark warning stripe, over arched jointed legs that splay fore and aft (far side darker) and long trailing tail legs',
     'flat wedge head plate with long segmented antennae',
     'hooked violet venom claws under the head',
   ],
@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison'],
       change:
-        'base: a centipede of six armoured segments on jointed legs, a gland bulb on every other segment, one drip',
+        'base: a long low centipede of six striped armoured segments on arched splayed legs, a gland bulb on every other segment, one drip',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison'],
       change:
-        'a huge centipede rearing its front half; the glands swell and drip; a wide head with long fanged venom claws',
+        'a huge centipede rearing its front third with the front legs held out to grab; the glands swell and drip; a raised armoured head plate over long venom claws spread open',
       anatomy: ['legs', 'jaws'],
     },
   ],

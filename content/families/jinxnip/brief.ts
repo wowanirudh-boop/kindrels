@@ -4,12 +4,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('jinxnip'),
-  version: 2,
+  version: 4,
   concept:
-    'A pale ghost crab of the moonlit tomb beaches: a square bone-white shell on tiptoe legs, tall black eye stalks, and cyan wisps that trail from its shell when it runs; the adult stalks on stilt legs with horned eyes and a veil of wisps.',
+    'A pale spider crab of the moonlit tomb beaches: a pear-shaped bone-lilac shell with a forked rostrum, four thick segmented legs with the knees high above the shell, dusk-violet eye stalks with hollow pale eyes, and a pale veil of algae that hangs from the rear of its shell and frays into wisps; the adult rears up on wide-spread stilt legs with both long claws raised high.',
   inspiration: [
-    'ghost crabs (pale square shells, tall eye stalks with horn-like stylets, running on tiptoe and vanishing on the sand)',
-    'shed crab husks left whole on the beach, like an empty ghost of the crab',
+    'spider and decorator crabs (pear-shaped shells, a forked rostrum, long arching legs, algae worn on the shell and legs as camouflage)',
+    'shed crab husks left whole on the beach and the sand at night, like an empty ghost of the crab',
     'will-o-the-wisp lights over the shore at night',
   ],
   catalog: { kind: 'shared', home: 'starwell', tier: 3, regions: ['starwell', 'terrace', 'fjord'] },
@@ -20,21 +20,23 @@ export const brief: FamilyBrief = {
     'dead-wood hollows above the strand',
   ],
   plan: 'crustacean',
-  motion: 'breathe idle on tiptoe; strike with the claws, the adult slams down its great claw',
+  motion:
+    'breathe idle on arched legs; strike with the claws, the adult rears and slams both raised claws down',
   typeLogic:
-    'Ghost: a crab named for how it vanishes; its shell is pale as a shed husk and it trails tapering cyan wisps from the back of the shell, a veil of them on the adult.',
-  palette: { base: '#DCD8EC', second: '#6E6488', accent: '#8FE8DA', extra: '#F6F4FB' },
+    'Ghost: a crab named for how it vanishes; its shell is pale as a shed husk, its eyes are hollow and pale, and the algae it wears hangs from the rear of its shell as a tattered pale veil that frays into wisps, longer on the adult.',
+  palette: { base: '#D9D2E8', second: '#62587E', accent: '#A6D9CF', extra: '#F6F3FA' },
   typeCueSlot: 'accent',
   shapeCues: {
-    ghost: 'tapering cyan wisps trail from the back of a bone-pale shell; on the adult a veil of three',
+    ghost:
+      'a tattered pale veil that frays into tapering wisps hangs from the rear of a bone-pale shell; hollow pale eyes',
   },
-  hook: 'tall black eye stalks on a pale square shell that trails cyan wisps',
+  hook: 'a pale pear-shaped spider-crab shell on four thick arching legs, knees high above it',
   anchors: [
-    'bone-pale lilac square shell with a dusk-violet underside and mouth frame',
-    'tall eye stalks with big dark eyes (horned on the adult)',
-    'tiptoe walking legs with violet knee bands',
+    'bone-pale lilac pear-shaped shell with bone-white tubercles, a forked rostrum and a dusk-violet underside',
+    'short dusk-violet eye stalks at the front of the shell with hollow pale eyes; slender claws with violet fingers',
+    'thick segmented legs (femur, tibia, slim violet tarsus) with violet joint rings, and a pale wisp veil at the rear',
   ],
-  eyes: 'round, two, on top of tall eye stalks; cyan iris',
+  eyes: 'hollow, two, on short violet eye stalks behind the rostrum; pale sea-green core',
   stages: [
     {
       formId: formId('jinxnip'),
@@ -44,7 +46,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'base: a low, wide pale crab on splayed tiptoe legs, two small claws, tall eye stalks and two wisps',
+        'base: a low pale spider crab on four arching legs splayed sideways, two slender claws held forward, a short wisp veil',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -56,13 +58,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'rises high on long stilt legs with knees above the shell; horn stylets on the eyes, one great claw raised over its head, and a veil of three wisps',
+        'rears up on wide-spread stilt legs with the knees higher, the shell tilted back and both long claws raised high over its head; a longer wisp veil',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],
   lookAlikeWatch: [
     'Not an object with a face: a crab with jointed legs, claws and eye stalks; no face on the shell.',
-    'Nearest roster forms: the crustacean-plan crabs (Glintnip, Pebclaw, Halnip). Jinxnip is the only pale ghost crab: tall eye stalks, a square shell, wisps instead of a crest.',
+    'Nearest roster forms: the crustacean-plan crabs (Glintnip, Pebclaw, Halnip, Fossipinch, Marblenip, Dockpinch, Nacrab). Jinxnip is the only spider crab: a pear-shaped shell slung between high-kneed arching legs, pale lilac, with a wisp veil at the rear.',
+    'Not a harvestman or a robot: few thick segmented legs with visible joints, a solid shell, a crab face at the rostrum, no fins (the veil hangs down and frays, it never stands out like a fin).',
     'Archetypes avoided: a sheet ghost, a hermit crab in a skull.',
   ],
   nameNotes: 'Jinx (a haunting; the ghost type) + nip; jinx + stilt (its stilt legs). Shared root: Jinx-.',

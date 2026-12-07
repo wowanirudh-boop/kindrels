@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/jinxnip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 4,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -514,7 +514,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jinxnip:
-    'A pale ghost crab of the moonlit tomb beaches: a square bone-white shell on tiptoe legs, tall black eye stalks, and cyan wisps that trail from its shell when it runs; the adult stalks on stilt legs with horned eyes and a veil of wisps.',
+    'A pale spider crab of the moonlit tomb beaches: a pear-shaped bone-lilac shell with a forked rostrum, four thick segmented legs with the knees high above the shell, dusk-violet eye stalks with hollow pale eyes, and a pale veil of algae that hangs from the rear of its shell and frays into wisps; the adult rears up on wide-spread stilt legs with both long claws raised high.',
   jinxstilt:
-    'Rises high on long stilt legs with knees above the shell. Beachcombers who follow a Jinxstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
+    'Rears up on wide-spread stilt legs with the knees higher, the shell tilted back and both long claws raised high over its head. Beachcombers who follow a Jinxstilt along the tide line at night find only a row of tiptoe prints that ends in the middle of the sand.',
 };

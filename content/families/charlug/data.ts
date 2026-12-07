@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/charlug/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -998,9 +998,9 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   charlug:
     'A charcoal-burner hog: a sooty grey pig whose spine bristles glow like embers, growing into a tusked boar with a smouldering mane.',
-  charsnout: 'Longer legs and a long rooting snout.',
+  charsnout: 'A lanky young boar on longer legs, head down rooting with a long snout.',
   chartusk:
-    'A heavy boar with a high shoulder hump and the head carried low. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
+    'A heavy boar charging head-down, legs at full stretch and tail straight up, with a high shoulder hump under a mane of ember-tipped bristles. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
   croptusk:
-    'The same heavy boar build with tusks, but the ember bristles have sprouted into green rice blades and drooping grain heads, and its legs are caked in paddy mud. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
+    'The same heavy sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
 };

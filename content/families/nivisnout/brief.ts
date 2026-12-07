@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('nivisnout'),
-  version: 1,
+  version: 2,
   concept:
     'A frost weevil that drills its long curved snout into cold sap; the frost it drinks crusts its domed wing cases with hexagonal rime crystals and icicles.',
   inspiration: [
@@ -28,7 +28,12 @@ export const brief: FamilyBrief = {
   motion: 'bob idle with a slow snout nod; strike attack (it jabs with the snout tip)',
   typeLogic:
     'Bug: a six-legged weevil with segmented legs, a hard wing case and a drilling snout. Ice: the rime crystals and icicles that crust its shell, and its pale ice-cyan colour.',
-  palette: { base: '#BFE8F0', second: '#6E87AE', accent: '#F4FCFF', extra: '#7A6CC8' },
+  palette: {
+    base: '#BFE8F0',
+    second: '#6E87AE',
+    accent: '#F4FCFF',
+    extra: '#7A6CC8',
+  },
   typeCueSlot: 'accent',
   shapeCues: {
     bug: 'six jointed legs with knee caps, tarsal pads and claws; a segmented weevil body with elbowed antennae',
@@ -50,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'ice'],
       change:
-        'single (showcase form): a domed weevil on six jointed legs, a long snout curving down and forward to violet mandibles near the ground, elbowed antennae with violet clubs springing from mid-snout, four hexagonal rime crystals and three icicles',
+        'single (showcase form): a low domed weevil on six short splayed legs (club-shaped femurs, jointed tibiae, padded tarsi), a long thin snout curving down and forward to violet mandibles near the ground, an elbowed antenna with a violet club springing from mid-snout, three hexagonal rime crystals and two icicles',
       anatomy: ['legs', 'jaws', 'shell'],
     },
   ],

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/quobwrack/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   quobwrack:
-    'A living bladderwrack: a holdfast that grips the rock like feet, a stipe stem for a body, forked fronds with paired air bladders for arms and crown.',
+    'A living bladderwrack: a holdfast that grips the rock, a slim stipe and flat forked fronds with paired air bladders; grown, it rises tall like a kelp, lifted by one big float. A seaweed, with no face.',
   quobtangle:
-    'Grows tall in a thick tangle of fronds draping round the stipe. After a storm, harbour children count the Quobtangles washed up on the slip, then watch them walk back into the sea.',
+    'Grows tall like a kelp: a long S-swaying stipe lifted by one big gold air float, long forked blades streaming one way from it, a bladder pair at the blade bases and a young frond at the holdfast. After a storm, harbour children count the Quobtangles washed up on the slip, then watch them walk back into the sea.',
 };
