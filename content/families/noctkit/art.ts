@@ -3,9 +3,11 @@ import {
   ci,
   claws,
   earLeaf,
+  el,
   form,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pa,
@@ -26,10 +28,20 @@ const rosettes = (n: number, seed: number) =>
     surface: 'fur',
     role: 'hook',
     belly: { fill: 'second', depth: 0.22 },
-    marking: { kind: 'rings', fill: 'accent', n, size: 0.16, seed, area: [0, 0, 1, 0.78] },
+    marking: { kind: 'rings', fill: 'accent', n, size: 0.22, seed, area: [0, 0, 1, 0.78] },
   }) as const;
-const ringed = (n: number) =>
-  ({ surface: 'fur', marking: { kind: 'bands', fill: 'accent', n, size: 0.09, angle: 0 } }) as const;
+
+/** A ringed tail: a smooth tube with glowing rings (marks) across it at the given points. */
+function tail(pts: [number, number, number][], at: number[]) {
+  const rings = at.map((i) => {
+    const [x, y, r] = pts[i] as [number, number, number];
+    const a = pts[i - 1] as [number, number, number];
+    const b = pts[Math.min(pts.length - 1, i + 1)] as [number, number, number];
+    const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    return mk(el('accent', x, y, 6, r + 3, ang));
+  });
+  return [pa('base', tube(pts)), ...rings];
+}
 
 /** A cat leg: haunch, shin and a round paw with toe seams. */
 const paw = (hip: XY, knee: XY, ankle: XY, t: number, s: number) =>
@@ -59,16 +71,16 @@ const noctkit = form({
       'tail',
       'tail1',
       2,
-      ringed(3),
-      pa(
-        'base',
-        tube([
-          [-62, -86, 11],
-          [-94, -102, 10],
-          [-106, -136, 10],
+      { surface: 'fur' },
+      ...tail(
+        [
+          [-62, -86, 12],
+          [-94, -102, 11],
+          [-106, -136, 11],
           [-92, -164, 10],
-          [-70, -164, 9],
-        ]),
+          [-70, -164, 10],
+        ],
+        [2, 3],
       ),
     ),
     px(
@@ -98,6 +110,7 @@ const noctkit = form({
   anatomy: ['legs', 'tail', 'jaws'],
   hook: 'glowing electric-yellow rosettes on the dark coat',
   batch: 'P10',
+  k: 0.97,
 });
 
 const noctvolt = form({
@@ -108,21 +121,27 @@ const noctvolt = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...paw([40, -84], [52, -46], [44, -14], 14, 10), ...paw([-62, -92], [-44, -50], [-66, -14], 20, 10)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...paw([40, -98], [50, -54], [44, -14], 14, 10),
+      ...paw([-64, -104], [-46, -58], [-68, -14], 20, 10),
+    ),
     px(
       'tail',
       'tail1',
       2,
-      ringed(5),
-      pa(
-        'base',
-        tube([
-          [-84, -104, 11],
-          [-112, -96, 10],
-          [-126, -70, 9],
-          [-120, -44, 9],
-          [-104, -40, 9],
-        ]),
+      { surface: 'fur' },
+      ...tail(
+        [
+          [-80, -120, 12],
+          [-106, -132, 11],
+          [-118, -158, 10],
+          [-108, -184, 10],
+          [-88, -186, 10],
+        ],
+        [1, 2, 3],
       ),
     ),
     px(
@@ -130,46 +149,59 @@ const noctvolt = form({
       'crest',
       2,
       { surface: 'fur', role: 'feature' },
-      sub(tuft('second', [30, -124], [22, -160], 5, 60, false), 0.5),
-      sub(tuft('base', [34, -118], [30, -150], 4, 46, false), 0.5),
-      ...claws('extra', [[8, -150], [36, -158]], 12, -100, 0.1),
+      sub(tuft('second', [36, -136], [30, -172], 5, 58, false), 0.5),
+      sub(tuft('base', [40, -130], [38, -162], 4, 44, false), 0.5),
+      ...claws(
+        'extra',
+        [
+          [16, -162],
+          [44, -170],
+        ],
+        12,
+        -100,
+        0.1,
+      ),
     ),
     px(
       'body',
       'body',
       3,
-      rosettes(8, 9),
-      pa('base', 'M-98 -100C-96 -124 -56 -130 -10 -126C36 -124 72 -124 78 -100C82 -76 58 -62 20 -62C-30 -62 -70 -60 -88 -70C-96 -78 -98 -88 -98 -100Z'),
-      lw('M-76 -116Q-84 -96 -76 -78', 0.6),
-      lw('M40 -112Q50 -96 46 -76', 0.6),
+      rosettes(6, 9),
+      pa(
+        'base',
+        'M-88 -114C-86 -138 -52 -142 -12 -136C28 -132 56 -142 74 -122C88 -102 76 -80 50 -76C22 -74 -2 -86 -30 -86C-62 -86 -88 -88 -88 -114Z',
+      ),
+      lw('M-66 -128Q-76 -110 -66 -92', 0.6),
+      lw('M36 -126Q48 -108 42 -84', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...paw([58, -84], [70, -46], [64, -14], 15, 11),
-      ...paw([-44, -92], [-24, -50], [-46, -14], 21, 11),
-      ...claws('second', [[78, -10], [72, -8]], 11, 60, 0.3),
+      ...paw([58, -98], [70, -54], [64, -14], 15, 11),
+      ...paw([-46, -104], [-24, -58], [-48, -14], 21, 11),
     ),
-    px('head', 'head', 6, { surface: 'fur' }, ...head(102, -112, 34, 30)),
+    px('head', 'head', 6, { surface: 'fur' }, ...head(98, -124, 33, 30)),
   ],
   eyes: {
     style: 'slit',
     at: [
-      [108, -120],
-      [128, -121],
+      [104, -132],
+      [124, -133],
     ],
-    size: 21,
+    size: 22,
     iris: 'accent',
     lid: 0.25,
   },
-  head: [102, -112],
-  mouth: [128, -96],
-  center: [-10, -96],
+  head: [98, -124],
+  mouth: [124, -108],
+  center: [-8, -110],
   motion: motion('breathe', 'pounce', 0.4, 0.03),
-  anatomy: ['legs', 'tail', 'jaws', 'claws'],
+  anatomy: ['legs', 'tail', 'jaws'],
   hook: 'crackling rosette rings along the flank and a long ringed tail',
   batch: 'P10',
+  k: 0.9,
+  dx: 2,
 });
 
 export default {

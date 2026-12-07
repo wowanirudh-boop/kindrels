@@ -21,7 +21,7 @@ const family = 'ohmbarb';
 type P = [number, number, number][];
 /** Shell pink with a cream belly, spark yellow and plum fin edges. */
 const palette = { base: '#E2A9B4', second: '#F8EADF', accent: '#F5CF2E', extra: '#7B4C78' };
-/** The cistern branch trades the sparks for venom: purple spines and acid-green drips. */
+/** The cistern branch trades the glowing bulbs for venom: purple spines and acid-green drips. */
 const venom = { base: '#E2A9B4', second: '#F8EADF', accent: '#9A4CC8', extra: '#B5D93A' };
 
 /**
@@ -30,7 +30,10 @@ const venom = { base: '#E2A9B4', second: '#F8EADF', accent: '#9A4CC8', extra: '#
  */
 const barbel = (pts: P, bulb = 0) => {
   const t = pts[pts.length - 1] as [number, number, number];
-  return [pa('base', tube(pts)), ...(bulb ? [sub(el('accent', t[0], t[1] + bulb * 0.5, bulb * 0.8, bulb), 0.45)] : [])];
+  return [
+    pa('base', tube(pts)),
+    ...(bulb ? [sub(el('accent', t[0], t[1] + bulb * 0.5, bulb * 0.8, bulb), 0.45)] : []),
+  ];
 };
 
 /** Short chin barbels hanging straight down from the lower lip. */

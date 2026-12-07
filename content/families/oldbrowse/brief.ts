@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'dragon'],
       change:
-        'single (showcase form): a small sauropod with four pillar legs and cream nails, a banded body and tail, six rounded dorsal plates, a long neck and a horned, frilled head',
+        'single (showcase form): a small sauropod with four pillar legs and cream nails, a banded body and tail, rounded dorsal plates running from the back up the neck base, a long S-curved neck growing from the shoulders and a horned, frilled head',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
     },
   ],

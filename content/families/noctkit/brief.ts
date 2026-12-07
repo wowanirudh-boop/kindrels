@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
       types: ['electric', 'dark'],
       change:
         'a long low prowling jaguar with rosette rings all along the flank and a long ringed tail; adds a static-charged ruff of spiky fur along the nape',
-      anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      anatomy: ['legs', 'tail', 'jaws'],
     },
   ],
   lookAlikeWatch: [

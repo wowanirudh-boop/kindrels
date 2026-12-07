@@ -96,7 +96,9 @@ const nivisnout = form({
       'shell',
       'body',
       3,
-      { marking: { kind: 'spots', fill: 'accent', n: 8, size: 0.05, seed: 4, area: [0.12, 0.2, 0.85, 0.75] } },
+      {
+        marking: { kind: 'spots', fill: 'accent', n: 8, size: 0.05, seed: 4, area: [0.12, 0.2, 0.85, 0.75] },
+      },
       el('base', -34, -92, 74, 50, -5),
       ln('M34 -104Q-24 -156 -106 -108'),
       lw('M30 -88Q-30 -130 -104 -88', 0.6),

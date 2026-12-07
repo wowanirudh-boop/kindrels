@@ -1,20 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  el,
-  form,
-  lf,
-  limb,
-  ln,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { el, form, lf, limb, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 type XY = [number, number];
 const family = 'oldbrowse';

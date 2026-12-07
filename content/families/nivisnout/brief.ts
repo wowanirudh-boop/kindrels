@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
   motion: 'bob idle with a slow snout nod; strike attack (it jabs with the snout tip)',
   typeLogic:
     'Bug: a six-legged weevil with segmented legs, a hard wing case and a drilling snout. Ice: the rime crystals and icicles that crust its shell, and its pale ice-cyan colour.',
-  palette: { base: '#BFE8F0', second: '#35507A', accent: '#F4FCFF', extra: '#8E86D6' },
+  palette: { base: '#BFE8F0', second: '#6E87AE', accent: '#F4FCFF', extra: '#7A6CC8' },
   typeCueSlot: 'accent',
   shapeCues: {
     bug: 'six jointed legs with knee caps, tarsal pads and claws; a segmented weevil body with elbowed antennae',
@@ -37,10 +37,10 @@ export const brief: FamilyBrief = {
   hook: 'the long curved snout together with the hexagonal rime crystals crusting the domed wing case',
   anchors: [
     'pale ice-cyan domed wing cases with striae seams and rime granules',
-    'deep frost-navy head, snout, thorax and legs',
-    'violet compound eyes and violet mandible tips',
+    'pale ice-cyan head and long down-curved snout; frost blue-grey jointed legs and antennae',
+    'violet compound eyes, violet antenna clubs and violet mandible tips',
   ],
-  eyes: 'compound, violet, set at the base of the snout; no brows',
+  eyes: 'compound, violet, set on the small head at the base of the snout; no brows',
   stages: [
     {
       formId: formId('nivisnout'),
@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'ice'],
       change:
-        'single (showcase form): a domed weevil on six jointed legs, a long curved snout with violet mandible tips, elbowed clubbed antennae, four hexagonal rime crystals and three icicles',
+        'single (showcase form): a domed weevil on six jointed legs, a long snout curving down and forward to violet mandibles near the ground, elbowed antennae with violet clubs springing from mid-snout, four hexagonal rime crystals and three icicles',
       anatomy: ['legs', 'jaws', 'shell'],
     },
   ],
