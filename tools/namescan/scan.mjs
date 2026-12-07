@@ -20,6 +20,17 @@ export function sha256(s) {
   return createHash('sha256').update(s, 'utf8').digest('hex');
 }
 
+/** Phrase hashes, memoised: code repeats the same short phrases (coordinates, helper names) thousands of times. */
+const HASHED = new Map();
+function phraseHash(p) {
+  let h = HASHED.get(p);
+  if (h === undefined) {
+    h = sha256(p);
+    HASHED.set(p, h);
+  }
+  return h;
+}
+
 /** Lower-case alphanumeric tokens of a string. */
 export function tokens(text) {
   return text
@@ -54,7 +65,7 @@ export function scanText(text, denylist) {
     const hits = new Set();
     for (const toks of [tokens(line), camelTokens(line)])
       for (const p of phrases(toks)) {
-        const h = sha256(p);
+        const h = phraseHash(p);
         if (denylist.has(h)) hits.add(h);
       }
     for (const h of hits) found.push({ line: i + 1, hash: h });
