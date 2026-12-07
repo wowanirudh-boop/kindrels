@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, po, provenance, px, scaleRows, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  scaleRows,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'zirbud';
 /** Deep pine green, bark brown, ice-crystal cyan, frost-pale face. */
@@ -10,14 +26,18 @@ type XY = [number, number];
 /** A hexagonal ice crystal centred at (x, y), with a facet seam. */
 const crystal = (x: number, y: number, r: number): Prim[] => {
   const p: number[] = [];
-  for (let i = 0; i < 6; i++) p.push(R(x + r * Math.cos((i * Math.PI) / 3)), R(y + r * 1.15 * Math.sin((i * Math.PI) / 3)));
+  for (let i = 0; i < 6; i++)
+    p.push(R(x + r * Math.cos((i * Math.PI) / 3)), R(y + r * 1.15 * Math.sin((i * Math.PI) / 3)));
   return [sub(po('accent', ...p), 0.45)];
 };
 
 /** A needle bundle from `root` pointing `deg` (0 right, -90 up): two needle leaves and a crystal tip. */
 function bundle(root: XY, deg: number, len: number, w = 14): Prim[] {
   const a = (deg * Math.PI) / 180;
-  const at = (d: number, l: number): XY => [R(root[0] + Math.cos(a + d) * l), R(root[1] + Math.sin(a + d) * l)];
+  const at = (d: number, l: number): XY => [
+    R(root[0] + Math.cos(a + d) * l),
+    R(root[1] + Math.sin(a + d) * l),
+  ];
   const t = at(0, len);
   const t2 = at(0.22, len * 0.8);
   return [
@@ -27,8 +47,8 @@ function bundle(root: XY, deg: number, len: number, w = 14): Prim[] {
   ];
 }
 
-/** A needle shelf: a domed top and a serrated lower edge whose `n` tips each hang a crystal. */
-function tier(cx: number, y: number, hw: number, h: number, n: number, drop: number): Prim[] {
+/** A needle shelf: a domed top and a serrated lower edge whose `n` tips hang crystals (only the two outer tips when `ends`). */
+function tier(cx: number, y: number, hw: number, h: number, n: number, drop: number, ends = false): Prim[] {
   let d = `M${cx - hw} ${y}C${cx - hw * 0.7} ${y - h * 1.6} ${cx + hw * 0.7} ${y - h * 1.6} ${cx + hw} ${y}`;
   const tips: XY[] = [];
   for (let i = n - 1; i >= 0; i--) {
@@ -37,7 +57,11 @@ function tier(cx: number, y: number, hw: number, h: number, n: number, drop: num
     tips.push([R(x), y + drop]);
     d += `L${R(x)} ${y + drop}L${R(nx)} ${i === 0 ? y : y - h * 0.15}`;
   }
-  return [pa('base', `${d}Z`), lw(`M${cx - hw * 0.6} ${y - h * 0.5}Q${cx} ${y - h * 0.9} ${cx + hw * 0.6} ${y - h * 0.5}`, 0.6), ...tips.flatMap(([x, yy]) => crystal(x, yy + 5, 7.5))];
+  return [
+    pa('base', `${d}Z`),
+    lw(`M${cx - hw * 0.6} ${y - h * 0.5}Q${cx} ${y - h * 0.9} ${cx + hw * 0.6} ${y - h * 0.5}`, 0.6),
+    ...tips.filter((_, i) => !ends || i === 0 || i === n - 1).flatMap(([x, yy]) => crystal(x, yy + 5, 7.5)),
+  ];
 }
 
 /** A root foot: three rootlet toes splayed on the ground. */
@@ -93,7 +117,14 @@ const zirbud = form({
       mk(el('extra', 30, -126, 26, 20, -6)),
       lw('M40 -112Q48 -108 54 -114', 0.8),
     ),
-    pc('arm', 'armN', 5, ca('second', 30, -84, 58, -70, 7, 6), ...bundle([56, -72], -10, 32, 13), ...bundle([56, -72], 30, 28, 13)),
+    pc(
+      'arm',
+      'armN',
+      5,
+      ca('second', 30, -84, 58, -70, 7, 6),
+      ...bundle([56, -72], -10, 32, 13),
+      ...bundle([56, -72], 30, 28, 13),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -121,7 +152,14 @@ const zirconifer = form({
   palette,
   pieces: [
     pc('legF', 'legFF', 1, ca('second', -20, -64, -40, -14, 16, 13), ...rootlets(-42, -1)),
-    pc('armF', 'armF', 1, ca('second', -30, -118, -76, -98, 10, 8), ...bundle([-74, -98], 160, 34), ...bundle([-74, -98], 120, 30)),
+    pc(
+      'armF',
+      'armF',
+      1,
+      ca('second', -30, -118, -76, -98, 10, 8),
+      ...bundle([-74, -98], 160, 34),
+      ...bundle([-74, -98], 120, 30),
+    ),
     px(
       'trunk',
       'body',
@@ -133,7 +171,15 @@ const zirconifer = form({
       lw('M32 -56Q38 -96 30 -128', 0.7),
       lw('M0 -104Q12 -98 24 -104', 0.9),
     ),
-    px('canopy', 'crest', 3, { role: 'hook' }, ...tier(0, -164, 112, 22, 6, 24), ...tier(4, -200, 84, 20, 5, 22), ...tier(8, -232, 54, 18, 3, 18)),
+    px(
+      'canopy',
+      'crest',
+      3,
+      { role: 'hook' },
+      ...tier(0, -164, 112, 22, 6, 24),
+      ...tier(4, -200, 84, 20, 5, 22, true),
+      ...tier(8, -232, 54, 18, 3, 18, true),
+    ),
     pc(
       'legs',
       'legFN',

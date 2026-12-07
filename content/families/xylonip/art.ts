@@ -1,6 +1,7 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ci,
+  claws,
   el,
   form,
   jointLeg,
@@ -97,15 +98,15 @@ const xylonip = form({
       2,
       ...antler(
         [
-          [70, -92],
-          [94, -104],
-          [108, -124],
-          [102, -144],
+          [68, -102],
+          [84, -122],
+          [92, -142],
+          [84, -158],
         ],
         [
           [
-            [94, -106],
-            [112, -98],
+            [86, -126],
+            [104, -134],
           ],
         ],
         7,
@@ -130,19 +131,15 @@ const xylonip = form({
       { surface: 'glossy', role: 'hook' },
       ...antler(
         [
-          [80, -76],
-          [106, -84],
-          [120, -106],
-          [114, -128],
+          [76, -74],
+          [98, -70],
+          [114, -82],
+          [114, -104],
         ],
         [
           [
-            [104, -86],
-            [122, -76],
-          ],
-          [
-            [120, -110],
-            [102, -116],
+            [98, -70],
+            [110, -56],
           ],
         ],
         8,
@@ -398,7 +395,17 @@ const xylodrake = form({
       pa('extra', 'M8 -192Q-30 -196 -56 -218Q-14 -220 20 -206Z'),
       sub(pa('extra', 'M18 -204Q-4 -220 -30 -230Q10 -228 32 -212Z'), 0.45),
     ),
-    px('head', 'head', 6, shell, el('base', 30, -186, 34, 28, -10), lw('M44 -168Q54 -164 60 -170', 0.7)),
+    px(
+      'head',
+      'head',
+      6,
+      shell,
+      el('base', 30, -188, 36, 28, -12),
+      sub(el('base', 64, -190, 22, 15, -14), 0.5),
+      sub(lf('base', 14, -206, 60, -206, 14, -3), 0.5),
+      lw('M70 -196Q80 -196 84 -188', 0.7),
+      lw('M40 -170Q52 -166 60 -172', 0.7),
+    ),
     px(
       'jaws',
       'crest',
@@ -406,38 +413,34 @@ const xylodrake = form({
       { surface: 'glossy', role: 'hook' },
       ...antler(
         [
-          [50, -196],
-          [82, -214],
-          [108, -210],
-          [120, -192],
+          [58, -204],
+          [86, -222],
+          [110, -228],
         ],
         [
           [
-            [80, -214],
-            [82, -230],
-          ],
-          [
-            [98, -210],
-            [100, -194],
+            [84, -222],
+            [82, -232],
           ],
         ],
         9,
       ),
+      ...claws('accent', [[118, -230]], 14, 100, 0.3),
       ...antler(
         [
-          [52, -176],
-          [84, -168],
-          [106, -172],
-          [116, -186],
+          [58, -176],
+          [86, -164],
+          [110, -164],
         ],
         [
           [
-            [90, -170],
-            [92, -186],
+            [84, -166],
+            [84, -150],
           ],
         ],
         8,
       ),
+      ...claws('accent', [[118, -166]], 14, -100, -0.3),
     ),
     pc(
       'arm',
@@ -470,7 +473,7 @@ const xylodrake = form({
   center: [-20, -110],
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'horns', 'hands'],
-  hook: 'the antler mandibles now close like a dragon jaw with a fanged tine',
+  hook: 'the antler mandibles now open like fanged dragon jaws either side of a horned snout',
   dx: -4,
 });
 

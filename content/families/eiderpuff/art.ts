@@ -1,5 +1,22 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, feathers, form, lf, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  feathers,
+  form,
+  lf,
+  ln,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'eiderpuff';
 /** Pale blue-grey eiderdown, slate cap and wings, icicle cyan, golden bill and feet. */
@@ -14,7 +31,17 @@ function icicle([x, y]: XY, len: number, w: number, deg: number): Prim[] {
   const [c, s] = [Math.cos(a), Math.sin(a)];
   const P = (u: number, v: number) => [R(x + c * u - s * v), R(y + s * u + c * v)];
   return [
-    sub(po('accent', ...P(0, -w / 2), ...P(len * 0.35, -w * 0.62), ...P(len, 0), ...P(len * 0.35, w * 0.62), ...P(0, w / 2)), 0.45),
+    sub(
+      po(
+        'accent',
+        ...P(0, -w / 2),
+        ...P(len * 0.35, -w * 0.62),
+        ...P(len, 0),
+        ...P(len * 0.35, w * 0.62),
+        ...P(0, w / 2),
+      ),
+      0.45,
+    ),
     lw(`M${P(len * 0.1, 0).join(' ')}L${P(len * 0.8, w * 0.08).join(' ')}`, 0.6),
   ];
 }
@@ -27,7 +54,10 @@ const foot = (x: number, y: number, w: number) => [
 
 /** The eider wedge bill: a long slope from the forehead to the tip, with a nostril and gape line. */
 const bill = (x: number, y: number, len: number, h: number, lobe: number) => [
-  pa('extra', `M${x} ${y - lobe}C${x + len * 0.4} ${y - h * 0.9} ${x + len * 0.8} ${y - h * 0.4} ${x + len} ${y + h * 0.2}Q${x + len * 0.6} ${y + h * 0.6} ${x} ${y + h * 0.4}Z`),
+  pa(
+    'extra',
+    `M${x} ${y - lobe}C${x + len * 0.4} ${y - h * 0.9} ${x + len * 0.8} ${y - h * 0.4} ${x + len} ${y + h * 0.2}Q${x + len * 0.6} ${y + h * 0.6} ${x} ${y + h * 0.4}Z`,
+  ),
   ln(`M${x + 4} ${y + h * 0.12}Q${R(x + len * 0.55)} ${y + h * 0.2} ${x + len - 4} ${y + h * 0.18}`),
   sub(el('second', R(x + len * 0.42), R(y - h * 0.32), 6.5, 5.5, 20), 0.4),
 ];
@@ -148,7 +178,10 @@ const eiderglide = form({
       'wingN',
       5,
       { role: 'hook', ...down },
-      pa('second', 'M24 -112C4 -150 -40 -196 -118 -226C-100 -204 -72 -178 -60 -150C-40 -130 -10 -110 24 -96Z'),
+      pa(
+        'second',
+        'M24 -112C4 -150 -40 -196 -118 -226C-100 -204 -72 -178 -60 -150C-40 -130 -10 -110 24 -96Z',
+      ),
       ...feathers('second', [-60, -180], 195, 215, 3, 66, 18, { line: 0.45, shrink: 0.15 }),
       sub(lf('base', 14, -112, -52, -158, 18, 6), 0.45),
       ...icicle([-58, -150], 32, 14, 120),

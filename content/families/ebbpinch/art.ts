@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, feathers, form, jointLeg, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  feathers,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'ebbpinch';
 /** River teal shell, sand-cream underside and cutting edge, coral fan and claw tips, deep teal bands. */
@@ -29,13 +45,20 @@ function tail(pts: T): Prim[] {
     const l = Math.hypot(bx - ax, by - ay);
     const nx = (-(by - ay) / l) * r;
     const ny = ((bx - ax) / l) * r;
-    out.push(lw(`M${Math.round(x + nx)} ${Math.round(y + ny)}L${Math.round(x - nx)} ${Math.round(y - ny)}`, 0.9));
+    out.push(
+      lw(`M${Math.round(x + nx)} ${Math.round(y + ny)}L${Math.round(x - nx)} ${Math.round(y - ny)}`, 0.9),
+    );
   }
   return out;
 }
 
 /** An open pincer: palm, fixed finger and movable finger, coral tips. */
-function pincer(palm: [number, number, number, number, number], f1: [XY, XY], f2: [XY, XY], w: number): Prim[] {
+function pincer(
+  palm: [number, number, number, number, number],
+  f1: [XY, XY],
+  f2: [XY, XY],
+  w: number,
+): Prim[] {
   const tip = ([a, b]: [XY, XY]) => {
     const t: XY = [a[0] + (b[0] - a[0]) * 0.55, a[1] + (b[1] - a[1]) * 0.55];
     return sub(lf('accent', t[0], t[1], b[0], b[1], Math.max(12, w * 0.85)), 0.45);
@@ -68,18 +91,55 @@ const ebbpinch = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg('base', [[-14, -48], [-34, -34], [-44, -7]], 7),
+      ...jointLeg(
+        'base',
+        [
+          [-14, -48],
+          [-34, -34],
+          [-44, -7],
+        ],
+        7,
+      ),
     ),
     pc(
       'clawF',
       'armF',
       1,
       ca('base', 42, -70, 70, -94, 9, 8),
-      ...pincer([78, -108, 17, 12, -60], [[82, -118], [88, -146]], [[74, -116], [64, -140]], 13),
+      ...pincer(
+        [78, -108, 17, 12, -60],
+        [
+          [82, -118],
+          [88, -146],
+        ],
+        [
+          [74, -116],
+          [64, -140],
+        ],
+        13,
+      ),
     ),
-    pc('antennae', 'crest', 2, lf('base', 70, -100, 20, -196, 13, -26), lf('base', 58, -100, -24, -164, 12, -20)),
+    pc(
+      'antennae',
+      'crest',
+      2,
+      lf('base', 70, -100, 20, -196, 13, -26),
+      lf('base', 58, -100, -24, -164, 12, -20),
+    ),
     px('fan', 'tail1', 2, { role: 'hook', surface: 'glossy' }, ...fan([-72, -142], -175, -55, 5, 56, 17)),
-    px('tail', 'tail1', 3, { ...shell, belly: { fill: 'second', depth: 0.35 } }, ...tail([[-12, -62, 26], [-40, -80, 23], [-60, -104, 20], [-70, -128, 16], [-72, -142, 12]])),
+    px(
+      'tail',
+      'tail1',
+      3,
+      { ...shell, belly: { fill: 'second', depth: 0.35 } },
+      ...tail([
+        [-12, -62, 26],
+        [-40, -80, 23],
+        [-60, -104, 20],
+        [-70, -128, 16],
+        [-72, -142, 12],
+      ]),
+    ),
     px(
       'body',
       'body',
@@ -93,9 +153,36 @@ const ebbpinch = form({
       'legs',
       'legBN',
       5,
-      ...jointLeg('base', [[-4, -42], [-22, -26], [-28, -7]], 7.5, { hook: 'extra' }),
-      ...jointLeg('base', [[20, -38], [14, -22], [12, -7]], 7.5, { hook: 'extra' }),
-      ...jointLeg('base', [[40, -40], [50, -24], [52, -7]], 7.5, { hook: 'extra' }),
+      ...jointLeg(
+        'base',
+        [
+          [-4, -42],
+          [-22, -26],
+          [-28, -7],
+        ],
+        7.5,
+        { hook: 'extra' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [20, -38],
+          [14, -22],
+          [12, -7],
+        ],
+        7.5,
+        { hook: 'extra' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [40, -40],
+          [50, -24],
+          [52, -7],
+        ],
+        7.5,
+        { hook: 'extra' },
+      ),
     ),
     px(
       'head',
@@ -113,7 +200,18 @@ const ebbpinch = form({
       7,
       ca('base', 54, -56, 86, -48, 10, 9),
       sub(ca('base', 86, -48, 102, -72, 9, 8), 0.5),
-      ...pincer([112, -88, 22, 15, -55], [[122, -104], [128, -140]], [[112, -106], [98, -134]], 14),
+      ...pincer(
+        [112, -88, 22, 15, -55],
+        [
+          [122, -104],
+          [128, -140],
+        ],
+        [
+          [112, -106],
+          [98, -134],
+        ],
+        14,
+      ),
     ),
   ],
   eyes: {
@@ -147,19 +245,64 @@ const ebbcleaver = form({
       'legsF',
       'legBF',
       1,
-      ...jointLeg('base', [[-34, -74], [-62, -50], [-76, -7]], 7.5),
-      ...jointLeg('base', [[24, -74], [44, -44], [58, -7]], 7.5),
+      ...jointLeg(
+        'base',
+        [
+          [-34, -74],
+          [-62, -50],
+          [-76, -7],
+        ],
+        7.5,
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [24, -74],
+          [44, -44],
+          [58, -7],
+        ],
+        7.5,
+      ),
     ),
     pc(
       'clawF',
       'armF',
       1,
       ca('base', 46, -100, 78, -112, 9, 8),
-      ...pincer([90, -122, 18, 12, -40], [[98, -132], [118, -154]], [[90, -134], [88, -160]], 13),
+      ...pincer(
+        [90, -122, 18, 12, -40],
+        [
+          [98, -132],
+          [118, -154],
+        ],
+        [
+          [90, -134],
+          [88, -160],
+        ],
+        13,
+      ),
     ),
-    pc('antennae', 'crest', 2, lf('base', 56, -138, -40, -204, 13, -24), lf('base', 46, -140, -64, -170, 12, -18)),
+    pc(
+      'antennae',
+      'crest',
+      2,
+      lf('base', 56, -138, -40, -204, 13, -24),
+      lf('base', 46, -140, -64, -170, 12, -18),
+    ),
     px('fan', 'tail1', 2, { role: 'hook', surface: 'glossy' }, ...fan([-86, -80], 118, 242, 5, 50, 17)),
-    px('tail', 'tail1', 3, { ...shell, belly: { fill: 'second', depth: 0.35 } }, ...tail([[-10, -88, 28], [-38, -86, 24], [-62, -83, 20], [-80, -81, 15], [-88, -80, 12]])),
+    px(
+      'tail',
+      'tail1',
+      3,
+      { ...shell, belly: { fill: 'second', depth: 0.35 } },
+      ...tail([
+        [-10, -88, 28],
+        [-38, -86, 24],
+        [-62, -83, 20],
+        [-80, -81, 15],
+        [-88, -80, 12],
+      ]),
+    ),
     px(
       'body',
       'body',
@@ -173,9 +316,36 @@ const ebbcleaver = form({
       'legs',
       'legBN',
       5,
-      ...jointLeg('base', [[-18, -70], [-44, -44], [-54, -7]], 8, { hook: 'extra' }),
-      ...jointLeg('base', [[8, -66], [-2, -36], [-6, -7]], 8, { hook: 'extra' }),
-      ...jointLeg('base', [[34, -70], [52, -40], [64, -7]], 8, { hook: 'extra' }),
+      ...jointLeg(
+        'base',
+        [
+          [-18, -70],
+          [-44, -44],
+          [-54, -7],
+        ],
+        8,
+        { hook: 'extra' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [8, -66],
+          [-2, -36],
+          [-6, -7],
+        ],
+        8,
+        { hook: 'extra' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [34, -70],
+          [52, -40],
+          [64, -7],
+        ],
+        8,
+        { hook: 'extra' },
+      ),
     ),
     px(
       'head',
@@ -195,7 +365,10 @@ const ebbcleaver = form({
       ca('base', 54, -84, 90, -70, 11, 10),
       sub(ca('base', 90, -70, 104, -98, 10, 9), 0.5),
       pa('base', 'M86 -104C68 -146 74 -192 100 -214L134 -222Q140 -198 130 -178L128 -110Z'),
-      sub(pa('second', 'M118 -218L134 -222Q140 -198 130 -178L128 -110L118 -112L120 -178Q126 -198 118 -218Z'), 0.5),
+      sub(
+        pa('second', 'M118 -218L134 -222Q140 -198 130 -178L128 -110L118 -112L120 -178Q126 -198 118 -218Z'),
+        0.5,
+      ),
       lw('M92 -122Q86 -160 104 -200', 0.8),
       lw('M98 -190L110 -196', 0.6),
       sub(lf('base', 104, -112, 136, -120, 14, -3), 0.45),

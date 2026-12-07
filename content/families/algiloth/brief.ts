@@ -33,7 +33,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ice'],
-      change: 'single form: a huge shaggy ground sloth on all fours, hunched back with glacier plates, icicle fringe, hooked claws',
+      change:
+        'single form: a huge shaggy ground sloth on all fours, hunched back with glacier plates, icicle fringe, hooked claws',
       anatomy: ['legs', 'jaws', 'claws', 'tail'],
     },
   ],

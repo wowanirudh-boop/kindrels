@@ -5,7 +5,6 @@ import {
   claws,
   el,
   form,
-  jointLeg,
   lw,
   mk,
   motion,
@@ -26,18 +25,28 @@ const star = { base: '#3A2B4A', second: '#8C6FA6', accent: '#EDE6FF' };
 const storm = { base: '#3A2B4A', second: '#8C6FA6', accent: '#F2D53C', extra: '#EDE6FF' };
 
 /** A long jointed spider leg: hip, raised knee, ankle and foot, with mauve knee bands. */
-const leg = (pts: XY[], r: number) => [
-  ...jointLeg('base', pts, r),
-  ...pts.slice(1, 2).map(([x, y]) => sub(ci('second', x, y, Math.max(6.5, r * 1.25)), 0.45)),
-  ...(pts.length > 3
-    ? (() => {
-        const [kx, ky] = pts[1] as XY;
-        const [ax, ay] = pts[2] as XY;
-        const at = (t: number) => [r1(kx + (ax - kx) * t), r1(ky + (ay - ky) * t)] as const;
-        return [sub(ca('second', ...at(0.42), ...at(0.66), r, r), 0.45)];
-      })()
-    : []),
-];
+const leg = (pts: XY[], r: number) => {
+  const n = pts.length - 1;
+  const rad = (i: number) => r1(Math.max(5, r * (1.45 - (0.5 * i) / n)));
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = pts[i] as XY;
+    const [bx, by] = pts[i + 1] as XY;
+    const seg = ca('base', ax, ay, bx, by, rad(i), i === n - 1 ? 5 : rad(i + 1));
+    out.push(i === 0 ? seg : sub(seg, 0.45));
+  }
+  const [kx, ky] = pts[1] as XY;
+  out.push(sub(ci('second', kx, ky, Math.max(6.5, r * 1.3)), 0.45));
+  if (n > 2) {
+    const [ax, ay] = pts[2] as XY;
+    const at = (t: number) => [r1(kx + (ax - kx) * t), r1(ky + (ay - ky) * t)] as const;
+    out.push(sub(ca('second', ...at(0.42), ...at(0.66), rad(1), rad(1)), 0.45));
+    const [fx, fy] = pts[n] as XY;
+    const [px0] = pts[n - 1] as XY;
+    out.push(...claws('second', [[fx, fy]], 11, fx >= px0 ? 10 : 170, fx >= px0 ? 0.3 : -0.3));
+  }
+  return out;
+};
 
 /** Crescent hook marks (dark type cue) on the abdomen. */
 const crescent = (fill: 'accent' | 'extra', x: number, y: number, s: number, rot: number) => {
@@ -122,7 +131,7 @@ const zodiweb = form({
           [50, -70],
           [86, -134],
           [100, -66],
-          [118, -6],
+          [110, -6],
         ],
         5.5,
       ),
@@ -149,7 +158,7 @@ const zodiweb = form({
           [10, -62],
           [-52, -96],
           [-90, -50],
-          [-104, -6],
+          [-98, -6],
         ],
         5.5,
       ),
@@ -259,8 +268,8 @@ const zodispinner = form({
         [
           [38, -92],
           [84, -150],
-          [112, -80],
-          [120, -6],
+          [100, -80],
+          [108, -6],
         ],
         5.5,
       ),
@@ -278,7 +287,7 @@ const zodispinner = form({
           [8, -86],
           [-56, -124],
           [-94, -60],
-          [-108, -6],
+          [-100, -6],
         ],
         5.5,
       ),
@@ -388,8 +397,8 @@ const zodivolt = form({
         [
           [52, -66],
           [88, -134],
-          [100, -64],
-          [112, -6],
+          [94, -64],
+          [104, -6],
         ],
         5.5,
       ),

@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, feathers, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  feathers,
+  form,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'eeriefoal';
 /** Fog lavender, dusk violet fins and mane, ghost-teal eyes and wisp cores, pale mist snout. */
@@ -8,11 +23,31 @@ type XY = [number, number];
 type T = [number, number, number][];
 
 /** A tapering wisp from a root to a point, with a teal core streak. */
-const wisp = (a: XY, b: XY, w: number, bend: number, core = true, fill: 'base' | 'second' = 'base'): Prim[] => {
+const wisp = (
+  a: XY,
+  b: XY,
+  w: number,
+  bend: number,
+  core = true,
+  fill: 'base' | 'second' = 'base',
+): Prim[] => {
   const out: Prim[] = [lf(fill, a[0], a[1], b[0], b[1], w, bend)];
   if (core) {
     const m: XY = [a[0] + (b[0] - a[0]) * 0.3, a[1] + (b[1] - a[1]) * 0.3];
-    out.push(sub(lf('accent', m[0], m[1], b[0] - (b[0] - a[0]) * 0.08, b[1] - (b[1] - a[1]) * 0.08, Math.max(11.5, w * 0.4), bend * 0.5), 0.4));
+    out.push(
+      sub(
+        lf(
+          'accent',
+          m[0],
+          m[1],
+          b[0] - (b[0] - a[0]) * 0.08,
+          b[1] - (b[1] - a[1]) * 0.08,
+          Math.max(11.5, w * 0.4),
+          bend * 0.5,
+        ),
+        0.4,
+      ),
+    );
   }
   return out;
 };
@@ -27,7 +62,9 @@ function tail(pts: T, rings: number[], wisps: [XY, XY, number, number][]): Prim[
     const l = Math.hypot(bx - ax, by - ay);
     const nx = (-(by - ay) / l) * r * 0.9;
     const ny = ((bx - ax) / l) * r * 0.9;
-    out.push(lw(`M${Math.round(x + nx)} ${Math.round(y + ny)}L${Math.round(x - nx)} ${Math.round(y - ny)}`, 0.7));
+    out.push(
+      lw(`M${Math.round(x + nx)} ${Math.round(y + ny)}L${Math.round(x - nx)} ${Math.round(y - ny)}`, 0.7),
+    );
   }
   return out;
 }
@@ -42,7 +79,18 @@ const rings = (x: number, y0: number, n: number, gap: number, w: number) =>
 /** A fin ear: a violet leaf with a pale inner fold. */
 const finEar = (a: XY, b: XY, w: number, bend = 0) => [
   lf('second', a[0], a[1], b[0], b[1], w, bend),
-  sub(lf('base', a[0] + (b[0] - a[0]) * 0.2, a[1] + (b[1] - a[1]) * 0.2, b[0] - (b[0] - a[0]) * 0.15, b[1] - (b[1] - a[1]) * 0.15, Math.max(11.5, w * 0.5), bend), 0.4),
+  sub(
+    lf(
+      'base',
+      a[0] + (b[0] - a[0]) * 0.2,
+      a[1] + (b[1] - a[1]) * 0.2,
+      b[0] - (b[0] - a[0]) * 0.15,
+      b[1] - (b[1] - a[1]) * 0.15,
+      Math.max(11.5, w * 0.5),
+      bend,
+    ),
+    0.4,
+  ),
 ];
 
 const eeriefoal = form({
@@ -54,14 +102,27 @@ const eeriefoal = form({
   palette,
   pieces: [
     pc('earF', 'earF', 1, ...finEar([-14, -196], [-30, -236], 18, -4)),
-    px('fan', 'tail2', 2, { surface: 'gel' }, ...feathers('second', [-34, -112], 160, 240, 4, 44, 16, { line: 0.4 })),
+    px(
+      'fan',
+      'tail2',
+      2,
+      { surface: 'gel' },
+      ...feathers('second', [-34, -112], 160, 240, 4, 44, 16, { line: 0.4 }),
+    ),
     px(
       'tail',
       'tail1',
       2,
       { role: 'hook' },
       ...tail(
-        [[-6, -78, 24], [-26, -52, 18], [-26, -26, 14], [-6, -16, 11], [10, -26, 9], [4, -40, 7]],
+        [
+          [-6, -78, 24],
+          [-26, -52, 18],
+          [-26, -26, 14],
+          [-6, -16, 11],
+          [10, -26, 9],
+          [4, -40, 7],
+        ],
         [1, 2, 3],
         [
           [[-30, -44], [-96, -56], 16, -8],
@@ -120,14 +181,27 @@ const eeriesteed = form({
   palette,
   pieces: [
     pc('earF', 'earF', 1, ...finEar([32, -212], [22, -246], 16, -4)),
-    px('fan', 'tail2', 2, { surface: 'gel' }, ...feathers('second', [-26, -110], 170, 250, 4, 54, 18, { line: 0.4 })),
+    px(
+      'fan',
+      'tail2',
+      2,
+      { surface: 'gel' },
+      ...feathers('second', [-26, -110], 170, 250, 4, 54, 18, { line: 0.4 }),
+    ),
     px(
       'tail',
       'tail1',
       2,
       { role: 'hook' },
       ...tail(
-        [[4, -64, 22], [-14, -40, 17], [-20, -20, 13], [-4, -8, 10], [12, -18, 8], [8, -32, 7]],
+        [
+          [4, -64, 22],
+          [-14, -40, 17],
+          [-20, -20, 13],
+          [-4, -8, 10],
+          [12, -18, 8],
+          [8, -32, 7],
+        ],
         [1, 2, 3],
         [
           [[-16, -34], [-96, -48], 16, -10],
@@ -141,7 +215,17 @@ const eeriesteed = form({
       'body',
       3,
       { belly: { fill: 'extra', depth: 0.22 } },
-      pa('base', tube([[44, -190, 18], [20, -168, 20], [6, -138, 26], [8, -104, 34], [12, -74, 28], [4, -60, 22]])),
+      pa(
+        'base',
+        tube([
+          [44, -190, 18],
+          [20, -168, 20],
+          [6, -138, 26],
+          [8, -104, 34],
+          [12, -74, 28],
+          [4, -60, 22],
+        ]),
+      ),
       ...rings(26, -130, 5, 14, 20),
       ...feathers('second', [18, -150], 100, 140, 2, 34, 14, { line: 0.45 }),
     ),
