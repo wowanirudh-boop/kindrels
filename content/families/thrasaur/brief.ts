@@ -26,7 +26,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     dragon: 'gold back-swept horns, a fan frill of pointed spines and a ridge of triangular back plates',
   },
-  hook: 'a horned frill crest: a fan of dark spined membrane behind the head with two gold back-swept horns',
+  hook: 'a horned frill crest: a crimson-rimmed spined fan with a dark core behind the head, and two gold back-swept horns',
   anchors: [
     'deep crimson scales with a cream throat and belly',
     'jointed hind legs with a raised gold sickle claw',

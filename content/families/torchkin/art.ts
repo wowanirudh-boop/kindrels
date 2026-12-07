@@ -59,6 +59,19 @@ const neck = (pts: P3[], glow = false): Prim[] => {
   return out;
 };
 
+/** Fur flicks across the coat: short arcs over an ellipse body (cx, cy, rx, ry). */
+const coat = (cx: number, cy: number, rx: number, ry: number): Prim[] =>
+  [
+    [-0.55, -0.35],
+    [-0.15, -0.5],
+    [0.25, -0.4],
+    [-0.35, 0.05],
+  ].map(([u = 0, v = 0]) => {
+    const x = r1(cx + u * rx);
+    const y = r1(cy + v * ry);
+    return lw(`M${x - 9} ${y}Q${x} ${r1(y - 7)} ${x + 9} ${y + 2}`, 0.6);
+  });
+
 /** A camelid head: far ear, skull, near ear, a cream muzzle with a soot nose (`t` thickens for scale). */
 const ear = (b: [number, number], e: [number, number], w: number, bend: number): Prim[] => [
   lf('base', b[0], b[1], e[0], e[1], w, bend),
@@ -116,6 +129,7 @@ const torchkin = form({
       3,
       { ...fur, belly: { fill: 'second', depth: 0.32 } },
       el('base', -12, -92, 58, 36, -4),
+      ...coat(-12, -92, 58, 36),
       sub(tuft('second', [34, -96], [40, -64], 3, 26), 0.45),
     ),
     pc(
@@ -192,6 +206,7 @@ const torchlope = form({
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
       el('base', -14, -150, 72, 38, -6),
+      ...coat(-14, -150, 72, 38),
       sub(tuft('second', [44, -156], [56, -112], 3, 34), 0.45),
     ),
     pc(
@@ -275,6 +290,7 @@ const torchstack = form({
       3,
       { ...fur, belly: { fill: 'second', depth: 0.3 } },
       el('base', -16, -150, 82, 46, -4),
+      ...coat(-16, -150, 82, 46),
       sub(tuft('second', [52, -160], [64, -108], 4, 44), 0.45),
     ),
     pc(

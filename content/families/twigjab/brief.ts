@@ -18,7 +18,12 @@ export const brief: FamilyBrief = {
     tier: 4,
     regions: ['starwell', 'fjord', 'iron-capital', 'first-wilds'],
   },
-  habitats: ['Iron Capital rooftop gardens and canal reeds', 'First Wilds tall grass', 'Fjord Isles heath', 'Starwell oasis scrub'],
+  habitats: [
+    'Iron Capital rooftop gardens and canal reeds',
+    'First Wilds tall grass',
+    'Fjord Isles heath',
+    'Starwell oasis scrub',
+  ],
   plan: 'mantid',
   motion: 'sway idle (bobbing on its guard); strike attack',
   typeLogic:
@@ -45,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug', 'fighting'],
-      change: 'base: a small upright mantis nymph with a big head, short abdomen and two small red clubs up in a guard',
+      change:
+        'base: a small upright mantis nymph with a big head, short abdomen and two small red clubs up in a guard',
       anatomy: ['legs', 'claws', 'jaws', 'hands'],
     },
     {

@@ -1,15 +1,14 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
-  ca,
   ci,
   claws,
   el,
   form,
   limb,
-  lw,
   mk,
   motion,
   muzzle,
+  type PieceOpts,
   pa,
   pc,
   provenance,
@@ -30,8 +29,10 @@ function tail(pts: P[]) {
   const t = pts[pts.length - 1] as P;
   return [pa('base', tube(pts)), sub(ci('extra', t[0], t[1], t[2] + 1), 0.45)];
 }
-const rings = (n: number, x1: number) =>
-  ({ role: 'hook', marking: { kind: 'bands', fill: 'accent', n, size: 0.17, area: [0, 0, x1, 1] } }) as const;
+const rings = (n: number, x1: number): PieceOpts => ({
+  role: 'hook',
+  marking: { kind: 'bands', fill: 'accent', n, size: 0.17, area: [0, 0, x1, 1] },
+});
 
 /** A forearm held up at the chest, ending in a paw with dark claws hanging down. */
 const fore = (hip: [number, number], knee: [number, number], ankle: [number, number], s: number) => [

@@ -145,8 +145,8 @@ const thrasaur = form({
       6,
       { surface: 'matte', role: 'hook' },
       ...frill([70, -174], 84, -206, -78, 5),
-      lf('accent', 90, -190, 60, -248, 17, -8),
-      lf('accent', 78, -186, 28, -222, 15, -6),
+      sub(lf('accent', 92, -186, 62, -250, 18, -8), 0.5),
+      sub(lf('accent', 80, -182, 24, -222, 16, -6), 0.5),
     ),
     px(
       'head',
@@ -176,7 +176,7 @@ const thrasaur = form({
   center: [-6, -120],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns', 'fins'],
-  hook: 'a horned frill crest: a fan of dark spined membrane behind the head with two gold back-swept horns',
+  hook: 'a horned frill crest: a crimson-rimmed spined fan with a dark core behind the head, and two gold back-swept horns',
   k: 0.82,
   dx: 6,
 });

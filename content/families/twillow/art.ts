@@ -1,4 +1,4 @@
-import type { FormArtModule, PaletteSlot as S } from '../../../src/contracts/art';
+import type { EyeStyle, FormArtModule, PaletteSlot as S } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -25,11 +25,25 @@ import {
 
 const family = 'twillow';
 /** Slate-blue swift, cream throat, sooty coverts; the accent is the branch's type colour. */
-const pal = (base: string, accent: string) => ({ base, second: '#EFE6D2', accent, extra: '#2C3A4E' });
+const pal = (base: string, accent: string, second = '#EFE6D2') => ({
+  base,
+  second,
+  accent,
+  extra: '#2C3A4E',
+});
 const r = Math.round;
 const D = Math.PI / 180;
 type XY = [number, number];
 const fur = { surface: 'fur' } as const;
+const eye = (style: EyeStyle, x1: number, y1: number, x2: number, y2: number, size: number, iris?: S) => ({
+  style,
+  at: [
+    [x1, y1],
+    [x2, y2],
+  ] as XY[],
+  size,
+  ...(iris ? { iris } : {}),
+});
 const bird = (o: Omit<FormSpec, 'family' | 'plan'>) => form({ ...o, family, plan: 'avian', batch: 'P14' });
 
 /** A scythe wing: a long blade to the tip, n primaries fanning off its trailing edge, sooty coverts. */
@@ -98,18 +112,17 @@ const twillow = bird({
       sub(tuft('base', [-40, -112], [-62, -132], 3, 30), 0.45),
       lw('M30 -40Q40 -30 52 -34', 0.6),
     ),
-    px('wing', 'wingN', 4, fur, ...wing(2, -102, -92, -74, 28, 3, 16)),
+    px(
+      'wing',
+      'wingN',
+      4,
+      fur,
+      ...wing(2, -102, -92, -74, 28, 3, 16),
+      mk(lf('accent', 4, -112, -82, -86, 16, -6)),
+    ),
     px('head', 'head', 5, fur, ...head(54, -124, 42), sub(tuft('base', [42, -160], [30, -192], 3, 30), 0.45)),
   ],
-  eyes: {
-    style: 'round',
-    at: [
-      [50, -132],
-      [76, -134],
-    ],
-    size: 30,
-    iris: 'accent',
-  },
+  eyes: eye('round', 50, -132, 76, -134, 30, 'accent'),
   head: [54, -124],
   mouth: [110, -120],
   center: [-4, -80],
@@ -120,7 +133,7 @@ const twillow = bird({
 
 /** An icicle streamer: a long pale blade with a faceted tip and a seam. */
 const icicle = (x: number, y: number, tx: number, ty: number, w: number) => [
-  lf('accent', x, y, tx, ty, w, 4),
+  lf('accent', x, y, tx, ty, w, 16),
   sub(
     po(
       'accent',
@@ -147,19 +160,19 @@ const icicle = (x: number, y: number, tx: number, ty: number, w: number) => [
 
 const tundrillow = bird({
   id: 'tundrillow',
-  dx: 42,
+  dx: 44,
   dy: -3,
   cls: 'm',
-  palette: pal('#7590B0', '#BFE8F6'),
+  palette: pal('#A8C0DA', '#BFE8F6', '#F8F6F0'),
   pieces: [
     px(
       'tail',
       'tail1',
       1,
       { surface: 'glossy', role: 'hook' },
-      ...icicle(-24, -66, -150, -14, 18),
-      ...icicle(-24, -66, -108, -12, 15),
-      ...fork(-24, -66, 150, 56, 10, 18),
+      ...icicle(-36, -84, -148, -76, 17),
+      ...icicle(-36, -84, -136, -44, 15),
+      ...fork(-36, -84, 168, 60, 12, 18),
     ),
     pc(
       'feet',
@@ -175,12 +188,12 @@ const tundrillow = bird({
       'body',
       3,
       { belly: { fill: 'second', depth: 0.3 } },
-      el('base', 2, -112, 46, 72, -20),
+      el('base', 2, -112, 50, 74, -18),
       lw('M-20 -150Q-6 -140 8 -150', 0.6),
       lw('M-28 -128Q-12 -118 4 -128', 0.6),
       lw('M30 -126Q40 -112 40 -96', 0.6),
     ),
-    px('wing', 'wingN', 4, {}, ...wing(-4, -150, -110, -38, 26, 3, -14, 'accent')),
+    px('wing', 'wingN', 4, {}, ...wing(-4, -150, -96, -62, 26, 3, -14, 'second')),
     px(
       'head',
       'head',
@@ -190,15 +203,7 @@ const tundrillow = bird({
       sub(tuft('second', [8, -210], [-22, -222], 3, 20), 0.45),
     ),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [30, -196],
-      [50, -198],
-    ],
-    size: 22,
-    iris: 'accent',
-  },
+  eyes: eye('keen', 30, -196, 50, -198, 22, 'accent'),
   head: [32, -190],
   mouth: [76, -186],
   center: [0, -112],
@@ -225,24 +230,16 @@ const trancillow = bird({
   dx: 19,
   dy: 30,
   cls: 'm',
-  palette: pal('#4F6A8A', '#B07AD8'),
+  palette: pal('#56648E', '#B07AD8'),
   pieces: [
-    pc('wingF', 'wingF', 1, ...wing(-8, -132, -92, -240, 26, 3, 14)),
+    pc('wingF', 'wingF', 1, ...wing(-8, -132, -92, -240, 26, 3, 14), mk(el('accent', -86, -228, 26, 30))),
     pc('tail', 'tail1', 2, ...fork(-58, -100, 160, 74, 14, 18)),
     px('body', 'body', 3, { belly: { fill: 'second', depth: 0.3 } }, el('base', -10, -112, 58, 40, -14)),
-    pc('wing', 'wingN', 4, ...wing(8, -128, -64, -252, 28, 4, 16)),
+    pc('wing', 'wingN', 4, ...wing(8, -128, -64, -252, 28, 4, 16), mk(el('accent', -58, -238, 28, 34))),
     pc('head', 'head', 5, ...head(46, -150, 32)),
     px('crest', 'crest', 6, { role: 'hook' }, ...fan(40, -178, 5, 70)),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [44, -156],
-      [64, -158],
-    ],
-    size: 22,
-    iris: 'accent',
-  },
+  eyes: eye('keen', 44, -156, 64, -158, 22, 'accent'),
   head: [46, -150],
   mouth: [90, -146],
   center: [-10, -112],
@@ -316,15 +313,7 @@ const twyrmillow = bird({
     ),
     pc('head', 'head', 7, ...head(84, -214, 28)),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [84, -220],
-      [102, -222],
-    ],
-    size: 24,
-    iris: 'accent',
-  },
+  eyes: eye('keen', 84, -220, 102, -222, 24, 'accent'),
   head: [84, -214],
   mouth: [122, -210],
   center: [-30, -120],
@@ -361,15 +350,7 @@ const typhillow = bird({
     ),
     pc('head', 'head', 5, ...head(78, -124, 34)),
   ],
-  eyes: {
-    style: 'keen',
-    at: [
-      [78, -132],
-      [100, -134],
-    ],
-    size: 26,
-    iris: 'accent',
-  },
+  eyes: eye('keen', 78, -132, 100, -134, 26, 'accent'),
   head: [78, -124],
   mouth: [124, -120],
   center: [-4, -118],
@@ -378,55 +359,52 @@ const typhillow = bird({
   hook: 'huge scythe wings spread in a storm crescent, sky-blue on the leading edge',
 });
 
-/** Angular stone plates shingled down the wing from (x, y) along (vx, vy), tip rows first. */
+/** Stone-plate coverts along the wing from (x, y) along (vx, vy): pointed plates, tip rows first. */
 const plates = (x: number, y: number, vx: number, vy: number, q: number) => {
   const l = Math.hypot(vx, vy);
+  const [ux, uy, nx, ny] = [vx / l, vy / l, vy / l, -vx / l];
   const out = [];
-  for (const t of [0.62, 0.46, 0.3, 0.14])
-    for (const o of [-1.1, 0, 1.1]) {
-      const px0 = x + vx * t + (vy / l) * o * q;
-      const py0 = y + vy * t - (vx / l) * o * q;
-      out.push(
-        sub(
-          po(
-            'accent',
-            ...[0, -1, 1, -0.4, 0.8, 0.9, -0.6, 1, -1, 0].map((v, i) => r((i % 2 ? py0 : px0) + v * q)),
-          ),
-          0.45,
-        ),
+  for (const t of [0.72, 0.58, 0.44, 0.3, 0.16])
+    for (const o of [-0.7, 0.7]) {
+      const cx = x + vx * t + nx * o * q;
+      const cy = y + vy * t + ny * o * q;
+      const P = [-1, -0.75, 0.5, -0.85, 1.3, 0, 0.5, 0.85, -1, 0.75].map((v, i, a) =>
+        i % 2
+          ? r(cy + uy * (a[i - 1] as number) * q + ny * v * q)
+          : r(cx + ux * v * q + nx * (a[i + 1] as number) * q),
       );
+      out.push(sub(po('accent', ...P), 0.45));
     }
   return out;
 };
+
+const stout = (x: number, n: boolean) =>
+  pc(
+    n ? 'leg' : 'legF',
+    n ? 'legFN' : 'legFF',
+    n ? 4 : 2,
+    ...limb({
+      hip: [x, -64],
+      knee: [x + 6, -36],
+      ankle: [x + 2, -12],
+      thigh: 18,
+      shin: 11,
+      fill: 'base',
+      foot: 'paw',
+      footFill: 'extra',
+      claws: 'second',
+    }),
+  );
 
 const torrillow = bird({
   id: 'torrillow',
   dy: -2,
   cls: 'm',
-  palette: pal('#5C6880', '#B08A5A'),
+  palette: pal('#6C6E78', '#B08A5A'),
   pieces: [
-    pc('tail', 'tail1', 1, ...fork(-30, -56, 126, 62, 14, 22)),
-    ...[
-      [-10, 0],
-      [24, 1],
-    ].map(([x, z]) =>
-      pc(
-        z ? 'leg' : 'legF',
-        z ? 'legFN' : 'legFF',
-        2 + (z as number) * 2,
-        ...limb({
-          hip: [x as number, -64],
-          knee: [(x as number) + 6, -36],
-          ankle: [(x as number) + 2, -12],
-          thigh: 18,
-          shin: 11,
-          fill: 'base',
-          foot: 'paw',
-          footFill: 'extra',
-          claws: 'second',
-        }),
-      ),
-    ),
+    pc('tail', 'tail1', 1, ...fork(-46, -84, 164, 84, 16, 22)),
+    stout(-10, false),
+    stout(24, true),
     px(
       'body',
       'body',
@@ -440,19 +418,18 @@ const torrillow = bird({
       'wingN',
       5,
       { surface: 'stone', role: 'hook' },
-      ...wing(-8, -164, -92, -44, 40, 3, -14),
-      ...plates(-8, -164, -84, 120, 13),
+      ...wing(-8, -164, -80, -58, 40, 3, -14),
+      ...plates(-8, -164, -72, 106, 11),
     ),
-    pc('head', 'head', 6, ...head(32, -190, 34)),
+    pc(
+      'head',
+      'head',
+      6,
+      ...head(32, -190, 34),
+      sub(po('accent', 14, -203, 38, -213, 64, -206, 62, -198, 38, -203, 16, -196), 0.45),
+    ),
   ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [30, -196],
-      [52, -198],
-    ],
-    size: 22,
-  },
+  eyes: eye('stern', 30, -196, 52, -198, 22),
   head: [32, -190],
   mouth: [80, -186],
   center: [0, -112],
@@ -471,7 +448,7 @@ const shank = (x: number, k: number, hook: boolean) =>
       hip: [x, -100],
       knee: [x + k, -58],
       ankle: [x + 2, -16],
-      thigh: 14,
+      thigh: 18,
       shin: 8,
       fill: 'base',
       foot: 'paw',
@@ -496,7 +473,7 @@ const taupillow = bird({
   k: 0.93,
   dy: -1,
   cls: 'm',
-  palette: pal('#3E5472', '#2A2233'),
+  palette: pal('#363844', '#2A2233'),
   pieces: [
     pc('tail', 'tail1', 1, ...fork(-24, -108, 128, 50, 12, 16)),
     shank(-12, -10, false),
@@ -504,8 +481,12 @@ const taupillow = bird({
       'body',
       'body',
       3,
-      { marking: { kind: 'spots', fill: 'second', n: 6, size: 0.07, seed: 3, area: [0.4, 0.3, 1, 0.9] } },
-      el('base', 0, -142, 42, 54, -6),
+      {
+        ...fur,
+        marking: { kind: 'spots', fill: 'second', n: 7, size: 0.07, seed: 3, area: [0.45, 0.3, 1, 0.9] },
+      },
+      el('base', 4, -140, 54, 60, -4),
+      sub(tuft('base', [36, -96], [44, -78], 3, 40), 0.45),
     ),
     shank(10, 10, true),
     pc('wing', 'wingN', 5, ...wing(2, -170, -54, -92, 22, 3, -12)),
@@ -514,21 +495,14 @@ const taupillow = bird({
       'head',
       6,
       {},
-      ...head(18, -212, 32),
-      mk(pa('accent', 'M-12 -224Q20 -240 54 -222Q46 -202 24 -206Q4 -204 -12 -224Z')),
+      ...head(18, -208, 38),
+      mk(el('second', 30, -208, 32, 30)),
+      mk(pa('accent', 'M-4 -222Q26 -238 60 -220Q52 -200 30 -204Q10 -200 -4 -222Z')),
     ),
   ],
-  eyes: {
-    style: 'stern',
-    at: [
-      [16, -220],
-      [38, -222],
-    ],
-    size: 22,
-    iris: 'second',
-  },
-  head: [18, -212],
-  mouth: [62, -208],
+  eyes: eye('stern', 20, -216, 44, -218, 24, 'second'),
+  head: [18, -208],
+  mouth: [72, -204],
   center: [0, -140],
   motion: motion('bob', 'lunge', 0.45, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
