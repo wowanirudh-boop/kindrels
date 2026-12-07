@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brookskip:
     'A raft spider that stands on the still water of the reed channels, feeling for prey through the water film with its long splayed legs; grown, it spreads flat on a ring of ripples and drums the water with its raised forelegs to call fish and fry into reach.',
   brookweaver:
-    'A long low body; the six walking legs spread flat on a wide ring of ripples, and the front leg pair is raised and bent forward to drum the water (posture change). Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+    'A long low body with a row of cream spots on the abdomen. Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
 };

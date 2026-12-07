@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cloakit:
     'A fog heron of the reed mazes whose legs fade into mist below the knee and whose back plumes grow into a cloak, longer each stage.',
-  cloakwade: 'Grows a long S-neck and a dagger bill (egret build).',
+  cloakwade: 'Grows a long S-neck that rises out of the hood with a dagger bill angled to strike.',
   cloakwraith:
-    'Stands tall and upright; adds two long crown plumes; the cloak hangs to the water and trails into long wisps. Reed cutters say that when the fog lifts all at once, a Cloakwraith has just taken flight.',
+    'Raises both wings with the plume cloak spanned between them like a cape, a peaked hood and a trailing streamer. Reed cutters say that when the fog lifts all at once, a Cloakwraith has just taken flight.',
 };

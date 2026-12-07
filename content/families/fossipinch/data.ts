@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   fossipinch:
-    'A box crab whose high domed carapace is fossil-bearing limestone with an ammonite set in it; it folds its two broad crested claws flat over its face like a shield, and the adult flings them open to threaten.',
+    'A living trilobite of pale fossil limestone, seen from above: a crescent head shield with long genal spines sweeping back, a raised umber axial ridge between two flatter side lobes, many thin segments and a tapering tail shield, big eyes up on stalks and two small claws in front; the adult rears up on its hind legs and raises its claws to threaten.',
   fossiclast:
-    'The claws open out from the shield and rise in a threat pose, fingers gaping. Quarry workers split stones on the terrace and sometimes find a Fossipinch still asleep inside.',
+    'Grows longer and broader with eight segments and longer genal spines. Quarry workers split stones on the terrace and sometimes find a Fossipinch still asleep inside.',
 };

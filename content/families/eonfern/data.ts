@@ -1039,7 +1039,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   eonsprint:
     'A level sprinter in full stride: body and stiff frond tail make one horizontal line, the near leg reaches forward while the far leg pushes off, the neck thrusts the head forward and the frond arms sweep back.',
   eonterran:
-    'A front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    'A front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward like a charging bull, a fern frond sweeping back from each forearm, the legs are short wide-set columns and the thick tail drags on the ground. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
   eoncomet:
-    'The fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    'The fiddlehead stays curled on the crown and trails a long comet streak swept back from it, echoed by a streak plume on the tail. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
 };

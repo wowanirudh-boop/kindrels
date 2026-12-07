@@ -528,7 +528,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bobspin:
-    'A whirligig beetle of the delta ponds: a glossy oval swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs inside its own ripple rings; grown, it rears out of the water in a splash to snatch prey, a silver air bubble held under its wing cases.',
+    'A whirligig beetle of the delta ponds: a glossy oval swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs inside its own ripple rings; grown, its wing cases swell into a high glossy dome and its paddles into long fringed oars, a silver air bubble held under its wing cases.',
   bobwhirl:
-    'Rears nose-up out of a splash to snatch prey, forelegs flung forward, paddles thrashing behind, a silver air bubble under the tips of its wing cases. Children in the stilt towns count Bobspin circles on the cistern water to tell how long until the tide turns.',
+    'Still on the water, it lifts its front out of the ripple, head and forelegs raised to snatch prey. Children in the stilt towns count Bobspin circles on the cistern water to tell how long until the tide turns.',
 };
