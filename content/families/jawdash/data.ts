@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/jawdash/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Jawdash',
         types: ['bug'],
         base: {
-          hp: 93,
-          atk: 111,
-          def: 75,
-          spa: 82,
-          spd: 65,
-          spe: 95,
+          hp: 76,
+          atk: 117,
+          def: 82,
+          spa: 89,
+          spd: 71,
+          spe: 86,
         },
-        anatomy: ['legs', 'jaws', 'claws'],
+        anatomy: ['legs', 'claws', 'tail', 'stinger'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['wildgrowth', 'bruiser', 'predator'],
@@ -122,11 +122,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'stinger-thrust',
           },
           {
             level: 67,
-            moveId: 'quicksand-trap',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -170,35 +170,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
-          },
-          {
-            level: 253,
             moveId: 'all-in-rush',
           },
           {
-            level: 275,
+            level: 253,
             moveId: 'tremor-stomp',
           },
           {
-            level: 298,
-            moveId: 'chrysalis-flare',
+            level: 275,
+            moveId: 'bracing-stance',
           },
           {
-            level: 322,
+            level: 298,
             moveId: 'hive-onslaught',
           },
           {
-            level: 347,
-            moveId: 'grand-clamour',
+            level: 322,
+            moveId: 'chrysalis-flare',
           },
           {
-            level: 373,
+            level: 347,
             moveId: 'singularity-crush',
           },
           {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'jagged-ground',
           },
           {
             level: 430,
@@ -206,7 +206,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -222,30 +222,30 @@ export const FAMILY = defineFamily(
           'quick-step',
           'starshard-toss',
           'swarm-signal',
-          'rolling-charge',
-          'quicksand-trap',
-          'ecliptic-swing',
+          'stinger-thrust',
           'steady-breath',
+          'ecliptic-swing',
+          'rolling-charge',
           'drone-wave',
           'husk-breaker',
-          'echo-burst',
+          'bedrock-pulse',
           'bolide-crash',
-          'fault-line',
-          'crushing-hug',
+          'echo-burst',
+          'quicksand-trap',
           'thread-trap',
           'locust-storm',
-          'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'chrysalis-flare',
-          'hive-onslaught',
-          'grand-clamour',
-          'singularity-crush',
           'bracing-stance',
-          'tectonic-crush',
+          'hive-onslaught',
+          'chrysalis-flare',
+          'singularity-crush',
           'titan-press',
+          'jagged-ground',
+          'tectonic-crush',
+          'grand-clamour',
         ],
-        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],
         obtain: ['wild'],
       },
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jawdash:
-    'A sun-spider of the Starwell dunes that sprints across the sand at noon: a huge two-part jaw of toothed pincers, long hairy feelers held forward like arms, and a banded abdomen.',
+    'A sand scorpion of the Starwell dunes that dashes across the sand at noon: big red-tipped pincers held forward like jaws, a banded body on low splayed legs and a segmented tail curled high over its back.',
 };

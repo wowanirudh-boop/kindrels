@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/spindot/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Spindot',
         types: ['astra', 'bug'],
         base: {
-          hp: 51,
-          atk: 61,
-          def: 52,
-          spa: 81,
-          spd: 55,
-          spe: 56,
+          hp: 49,
+          atk: 58,
+          def: 66,
+          spa: 78,
+          spd: 52,
+          spe: 53,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'magnetic-lance',
           },
           {
             level: 142,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'chime-pulse',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'bedrock-pulse',
+          'magnetic-lance',
           'nebula-ray',
           'bolide-crash',
           'vortex-lance',
@@ -237,14 +237,14 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'skyfall-strike',
+          'piston-drive',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
-          'thread-trap',
-          'jetstream-burst',
+          'anvil-drop',
           'nova-collapse',
+          'thread-trap',
+          'coilgun-blast',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -276,12 +276,12 @@ export const FAMILY = defineFamily(
         name: 'Spinorbit',
         types: ['astra', 'bug'],
         base: {
-          hp: 74,
-          atk: 88,
-          def: 76,
-          spa: 118,
-          spd: 79,
-          spe: 81,
+          hp: 71,
+          atk: 84,
+          def: 96,
+          spa: 113,
+          spd: 75,
+          spe: 77,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 42,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'magnetic-lance',
           },
           {
             level: 142,
@@ -423,7 +423,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -447,11 +447,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -464,7 +464,7 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'chime-pulse',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
@@ -473,7 +473,7 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'bedrock-pulse',
+          'magnetic-lance',
           'nebula-ray',
           'bolide-crash',
           'vortex-lance',
@@ -481,14 +481,14 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'skyfall-strike',
+          'piston-drive',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
-          'thread-trap',
-          'jetstream-burst',
+          'anvil-drop',
           'nova-collapse',
+          'thread-trap',
+          'coilgun-blast',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -526,7 +526,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   spindot:
-    'An orb-weaver spider of the night sky whose abdomen carries a pale constellation; it grows to spin a silk orbit ring around itself.',
+    'A spiny orb-weaver of the night sky: its hard abdomen is a pale star-shaped plate with six violet spines and an indigo constellation of dots; grown, it hangs head-down at the hub of its orb web, beaded with gold dew stars.',
   spinorbit:
-    'A silk orbit ring with star beads circles the abdomen. Old sky-charts of the Starwell were copied from the backs of Spindots asleep in their webs.',
+    'Hangs head-down at the hub of an orb web with gold dew stars, legs spread on the spokes. Old sky-charts of the Starwell were copied from the backs of Spindots asleep in their webs.',
 };

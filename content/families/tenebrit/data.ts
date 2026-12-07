@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tenebrit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'favouring-wind',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'miasma-wave',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -143,47 +143,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 158,
-            moveId: 'venom-dose',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'dark-scheme',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'eclipse-rend',
           },
           {
-            level: 253,
-            moveId: 'gale-call',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'midnight-requiem',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -220,31 +220,31 @@ export const FAMILY = defineFamily(
           'cheap-shot',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
+          'current-ram',
           'gall-strike',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'favouring-wind',
-          'miasma-wave',
-          'crushing-hug',
-          'corroding-claw',
-          'fault-line',
-          'blight-pulse',
+          'breaker-slam',
           'venom-dose',
-          'furrow-charge',
-          'dark-scheme',
-          'all-in-rush',
+          'crushing-hug',
+          'blight-pulse',
+          'corroding-claw',
+          'deluge-beam',
+          'umbral-wave',
+          'favouring-wind',
           'eclipse-rend',
-          'gale-call',
+          'bracing-stance',
           'rot-crush',
-          'grand-clamour',
+          'riptide-rush',
+          'dark-scheme',
+          'titan-press',
           'acid-maw',
-          'core-eruption',
+          'abyss-geyser',
           'grim-reckoning',
           'purge-draught',
-          'titan-press',
-          'midnight-requiem',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Tenebrach',
         types: ['dark', 'poison'],
         base: {
-          hp: 66,
-          atk: 124,
-          def: 78,
-          spa: 70,
-          spd: 79,
-          spe: 84,
+          hp: 67,
+          atk: 118,
+          def: 79,
+          spa: 71,
+          spd: 80,
+          spe: 86,
         },
         anatomy: ['legs', 'jaws', 'stinger'],
         captureResistance: 65,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'favouring-wind',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'miasma-wave',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
@@ -376,47 +376,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'blight-pulse',
           },
           {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 158,
-            moveId: 'venom-dose',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'furrow-charge',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'dark-scheme',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'eclipse-rend',
           },
           {
-            level: 253,
-            moveId: 'gale-call',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -436,11 +436,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'midnight-requiem',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -453,31 +453,31 @@ export const FAMILY = defineFamily(
           'cheap-shot',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
+          'current-ram',
           'gall-strike',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'favouring-wind',
-          'miasma-wave',
-          'crushing-hug',
-          'corroding-claw',
-          'fault-line',
-          'blight-pulse',
+          'breaker-slam',
           'venom-dose',
-          'furrow-charge',
-          'dark-scheme',
-          'all-in-rush',
+          'crushing-hug',
+          'blight-pulse',
+          'corroding-claw',
+          'deluge-beam',
+          'umbral-wave',
+          'favouring-wind',
           'eclipse-rend',
-          'gale-call',
+          'bracing-stance',
           'rot-crush',
-          'grand-clamour',
+          'riptide-rush',
+          'dark-scheme',
+          'titan-press',
           'acid-maw',
-          'core-eruption',
+          'abyss-geyser',
           'grim-reckoning',
           'purge-draught',
-          'titan-press',
-          'midnight-requiem',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [],
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tenebrit:
-    'A soot spider of the smokestacks: a velvety plum-black spider with a fuzzy raised abdomen marked with magenta poison chevrons, spinning sooty silk among the chimneys.',
+    'A soot harvestman of the smokestacks: a small plum pill body with magenta poison chevrons, slung high between eight very long bent legs that splay out over the chimney pots; grown, it bobs low between its knees and waves its long second legs as feelers.',
   tenebrach:
-    'A bigger abdomen held higher; rears up its forelegs in a threat pose over larger fangs. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
+    'A bigger body bobbed low between its knees. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
 };
