@@ -491,8 +491,8 @@ export const FAMILY = defineFamily(
             ep: 450,
             conditions: [
               {
-                kind: 'weather',
-                weather: 'rain',
+                kind: 'habitat',
+                climate: 'hot',
               },
             ],
           },

@@ -10,8 +10,9 @@
  * Plain data, not a registry pack: a pack would need the travel items' definitions, which
  * belong to the items track. The game and the tests read this module directly.
  */
-import type { AreaId, HallId, ItemId } from '../../../src/contracts/ids';
+import type { AreaId, ItemId } from '../../../src/contracts/ids';
 import type { RegionDef } from '../../../src/contracts/world';
+import { TERRACE_HALL_IDS } from './trainers/halls';
 
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
@@ -42,7 +43,7 @@ export const TERRACE_AREAS = [
   'saltstair-hall',
 ] as const;
 
-/** The six hall buildings, with their themes (the hall definitions are track T24's). */
+/** The six hall buildings, with their themes (the hall definitions: `./trainers/halls.ts`). */
 export const TERRACE_HALL_BUILDINGS = [
   { area: 'stepvale-hall', theme: 'endurance' },
   { area: 'mistcloister-hall', theme: 'fighting/psychic' },
@@ -73,8 +74,8 @@ export const TERRACE_REGION: RegionDef = {
   },
   hubArea: area('stepvale'),
   venueArea: area('mirrormere-court'),
-  /** The hall definitions (trainers, master) are track T24's; R2 builds the six buildings. */
-  hallIds: [] as HallId[],
+  /** The six halls in story order (track T24, `./trainers/halls.ts`); R2 built the buildings. */
+  hallIds: [...TERRACE_HALL_IDS],
   travelItems: [
     { capability: 'climb', itemId: item('grapple-line') },
     { capability: 'water', itemId: item('reed-skiff') },

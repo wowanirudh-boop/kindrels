@@ -13,7 +13,7 @@ export interface FormOverride {
   catalogText?: string;
 }
 
-const climate = (c: 'cold' | 'plains' | 'forest' | 'coast' | 'arid'): EvoCondition[] => [
+const climate = (c: 'cold' | 'plains' | 'forest' | 'coast' | 'arid' | 'hot'): EvoCondition[] => [
   { kind: 'habitat', climate: c },
 ];
 const underground: EvoCondition[] = [{ kind: 'habitat', underground: true }];
@@ -39,6 +39,16 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
   },
   taupillow: { conditions: underground },
   tanglemurk: { conditions: underground },
+  // P08: regional branch conditions from the briefs.
+  leamstorm: { conditions: [{ kind: 'weather', weather: 'storm' }] },
+  leachmaul: { conditions: climate('hot') },
+  lomhollow: { conditions: climate('plains') },
+  // P11: a colossal headland dragon should not be fast and frail (30 from speed to HP).
+  promontyr: { base: { hp: 103, atk: 140, def: 131, spa: 90, spd: 81, spe: 70 } },
+  // P12: the fighting brawler is physical (atk and spa swapped).
+  ursabrawl: { base: { hp: 95, atk: 115, def: 69, spa: 94, spd: 82, spe: 67 } },
+  // P16: First Wilds storms, as the brief says.
+  zodivolt: { conditions: [{ kind: 'weather', weather: 'storm' }] },
   tarslink: {
     catalogText:
       'Longer, the tail raised in a warning arch, a skin-fold seam along the flank and more warts on its back ridge.',

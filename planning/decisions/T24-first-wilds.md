@@ -1,0 +1,13 @@
+# Decisions: T24 first-wilds
+
+Minor decisions of track T24 for First Wilds (same columns as `planning/DECISIONS.md`).
+
+| Date | Decision | Rationale |
+|---|---|---|
+| 2026-12-07 | First Wilds trainers, halls and faction battles are plain data in `content/regions/first-wilds/trainers/`, not registry packs; `FIRST_WILDS_REGION_WITH_HALLS` lists the five hall ids until `region.ts` takes them. | Regions are not registered yet, so a trainer or hall pack would raise dangling region refs in `CONTENT_ISSUES`. Same pattern as the region's habitats. (T24 first-wilds) |
+| 2026-12-07 | First Wilds hall elements follow the built hall buildings and their signs (fire, terra, ice, water, grass), not the story outline's list (rock at Stonecircle, water at Mirror Lake, dragon at the Fossil Cliffs, grass at the Origin Tree). The outline's philosophies are folded in where they agree. | No hall building stands at the Fossil Cliffs or the Origin Tree, and the signs are already in game. The story track may want to move its dragon elder; flagged in the PR. (T24 first-wilds) |
+| 2026-12-07 | First Wilds story positions follow the walk (halls at 150–750, faction battles at 160–850, championship 900), although story bible §6.1 puts the halls after the finale. | The first hall stands at the region gate, and the hall master's stage bonus already makes the later halls field final forms. (T24 first-wilds) |
+| 2026-12-07 | Hall trainers (juniors) battle with role `route` in their hall's format. A member pins its form (`formOverride`) only where its family branches at the stage story position picks, always to the catalog form of exactly that stage. | The contract has no junior role. Without a pin, team building draws a branch at random, and 15 First Wilds families have a branch outside the region's catalog. (T24 first-wilds) |
+| 2026-12-07 | The Dominion doctrine keeps stage bias 0 (doubles first, profile strategist, signature Call Coordinate). | trainers-competition §3.6 makes the Ascendancy's forced evolution the only exception to the story-position stage rule. (T24 first-wilds) |
+| 2026-12-07 | First Wilds wild tables hold only forms whose `obtain` lists `wild` (82 forms, 118 slots); evolved forms come by evolution and the five legendaries by their own events. The R8 export names `STAND_IN_PROVENANCE` and `FIRST_WILDS_STAND_IN_CATALOG` stay as aliases. | Respects each form's `obtain`; the world test that imports the old names is outside this track's paths. (T24 first-wilds) |
+| 2026-12-07 | First Wilds NPC teams author no movesets, talents or held items; the engine's provider fills them by kit tier. | Keeps teams valid as learnsets change; authored kits can follow once the balance pass sets targets. (T24 first-wilds) |

@@ -1,0 +1,336 @@
+/**
+ * The Map screen (track T26; ui-ux §3.5, UI-5): a region's areas as a schematic built from
+ * region data (towns, routes, halls, landmarks, underground areas and the championship venue),
+ * lines between areas that connect, the player's position, visited and unvisited areas, and the
+ * link to the University hub. A world view lists the eight regions; advanced regions that are not
+ * open yet read "After the five expeditions". Selecting an area shows its facts. Fast travel is
+ * not offered: the world systems do not support it yet.
+ *
+ * Unvisited areas show their kind only ("Unexplored route"), as unseen Catalog entries hide
+ * their names. Opened from the pause menu, or with `?scene=shell&screen=map` on a fixture
+ * (`&region=<id>`, `&area=<id>`, `&visited=all|none`, `&open=all`).
+ */
+import type { RegionId } from '../../../../contracts/ids';
+import type { RegionDef } from '../../../../contracts/world';
+import { button, h, focusable as kitFocusable, openDialog, screen } from '../../kit';
+import { regionName, tr } from '../catalog/strings';
+import { ensureT26Styles } from '../catalog/styles';
+import type { ScreenCtx, ScreenFactory, ScreenView } from '../host';
+import { facts, subhead } from '../widgets';
+import {
+  HUB_NODE,
+  type MapNode,
+  type MapWorld,
+  type RegionLayout,
+  regionAccess,
+  regionLayout,
+  visitedCount,
+} from './model';
+import { type MapArea, orderedRegions, worldData } from './regions';
+
+export type { MapWorld } from './model';
+
+export interface MapParams {
+  world?: MapWorld;
+  regionId?: RegionId;
+  query?: Record<string, string>;
+}
+
+export interface MapDeps {
+  /** The player's live position and progress; null when not in the world. */
+  world?: () => MapWorld | null;
+}
+
+interface MapState {
+  world?: MapWorld;
+  mode?: 'region' | 'world';
+  regionId?: RegionId;
+}
+
+/** A fixture world: the region's first half visited (by layout order), the player at its town. */
+export function mapFixture(q: Record<string, string>): { world: MapWorld; regionId: RegionId } {
+  const data = worldData();
+  const regions = orderedRegions(data.regions);
+  const region = (data.regions.get(q.region as RegionId) ?? regions[0]) as RegionDef | undefined;
+  const regionId = (region?.id ?? 'tidewater') as RegionId;
+  const layout = region ? regionLayout(region, data.areas) : null;
+  const areaIds = layout?.nodes.flatMap((n) => (n.area ? [n.id] : [])) ?? [];
+  const visited =
+    q.visited === 'all'
+      ? areaIds
+      : q.visited === 'none'
+        ? []
+        : areaIds.slice(0, Math.ceil(areaIds.length / 2));
+  const here = q.area && data.areas.has(q.area) ? q.area : (region?.hubArea ?? null);
+  const status: MapWorld['regionStatus'] = {};
+  for (const r of regions)
+    status[r.id] =
+      r.id === regionId ? 'active' : q.open === 'all' || r.tier === 'standard' ? 'available' : 'locked';
+  return {
+    regionId,
+    world: { areaId: here, visited: here ? [...new Set([...visited, here])] : visited, regionStatus: status },
+  };
+}
+
+function kindLabel(area: MapArea | null): string {
+  return area ? tr(`map.kind.${area.kind}`) : tr('map.kind.hub');
+}
+
+export function mapScreen(deps: MapDeps = {}): ScreenFactory {
+  return (ctx: ScreenCtx): ScreenView => {
+    ensureT26Styles(ctx.kit.root.ownerDocument);
+    const s = ctx.state as MapState;
+    const p = (ctx.params ?? {}) as MapParams;
+    const data = worldData();
+    if (!s.world) {
+      if (p.world) s.world = p.world;
+      else if (p.query?.screen === 'map') {
+        const fx = mapFixture(p.query);
+        s.world = fx.world;
+        s.regionId = fx.regionId;
+      } else s.world = deps.world?.() ?? { areaId: null, visited: [] };
+    }
+    const world = s.world;
+    if (!s.regionId) {
+      const here = world.areaId ? data.areas.get(world.areaId) : undefined;
+      const fromArea = here && here.regionId !== 'hub' ? (here.regionId as RegionId) : undefined;
+      s.regionId = p.regionId ?? fromArea ?? orderedRegions(data.regions)[0]?.id;
+      // From the hub, or anywhere outside a region, the Map opens on the world view.
+      s.mode ??= fromArea || p.regionId ? 'region' : 'world';
+    }
+    s.mode ??= 'region';
+    const region = s.regionId ? data.regions.get(s.regionId) : undefined;
+    if (s.mode === 'world' || !region) return worldView(ctx, s, world);
+    return regionView(ctx, s, world, region);
+  };
+}
+
+function worldView(ctx: ScreenCtx, s: MapState, world: MapWorld): ScreenView {
+  const data = worldData();
+  const cards = orderedRegions(data.regions).map((r) => {
+    const access = regionAccess(r.id, world);
+    const reason = access.open ? null : access.reason === 'five' ? tr('map.locked') : tr('map.lockedOrder');
+    const status = access.open ? tr(`map.status.${access.status}`) : tr('map.status.locked');
+    const b = h(
+      'button',
+      {
+        type: 'button',
+        class: 'kr-map-region',
+        'aria-disabled': reason ? 'true' : undefined,
+        'aria-label': tr('map.regionCard', { region: regionName(r.id), status: reason ?? status }),
+        dataset: { key: `region-${r.id}`, region: r.id, open: access.open ? '1' : '0' },
+        onclick: () => {
+          if (reason) return;
+          s.regionId = r.id;
+          s.mode = 'region';
+          ctx.redraw();
+        },
+      },
+      h('span', { class: 'kr-map-region__name' }, regionName(r.id)),
+      h('span', { class: 'kr-map-region__status' }, reason ?? status),
+    );
+    return b;
+  });
+  const el = screen({
+    title: tr('map.title'),
+    onBack: () => ctx.close(),
+    body: [
+      subhead(tr('map.worldTitle')),
+      h('div', { class: 'kr-map-regions', dataset: { view: 'world' } }, ...cards),
+    ],
+  });
+  el.classList.add('kr-map');
+  el.dataset.view = 'world';
+  markFocusable(cards);
+  const current = cards.find((c) => c.dataset.region === s.regionId && c.dataset.open === '1') ?? cards[0];
+  return { el, ...(current ? { initial: current } : {}) };
+}
+
+/** Plain buttons become kit focus stops (the kit's `button` has its own label markup). */
+function markFocusable(els: HTMLElement[]): void {
+  for (const e of els) kitFocusable(e);
+}
+
+function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: RegionDef): ScreenView {
+  const data = worldData();
+  const layout = regionLayout(region, data.areas);
+  const visited = new Set(world.visited);
+  const portrait = ctx.kit.root.dataset.krLayout === 'portrait';
+  const nodeEls = new Map<string, HTMLElement>();
+
+  const nodeButton = (n: MapNode): HTMLElement => {
+    const a = n.area;
+    const isHub = !a;
+    const been = isHub || visited.has(n.id);
+    const here = !!a && world.areaId === n.id;
+    const name = isHub ? tr('map.hubLink') : been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
+    const state = here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited');
+    const el = h(
+      'button',
+      {
+        type: 'button',
+        class: 'kr-map-node',
+        'aria-label': tr('map.areaLabel', { name, kind: kindLabel(a), state }),
+        style: portrait
+          ? { 'grid-row': String(n.col + 1), 'grid-column': String(n.row + 1) }
+          : { 'grid-column': String(n.col + 1), 'grid-row': String(n.row + 1) },
+        dataset: {
+          key: `area-${n.id}`,
+          area: n.id,
+          kind: a?.kind ?? 'hub',
+          visited: been ? '1' : '0',
+          here: here ? '1' : '0',
+        },
+        onclick: () => areaSheet(ctx, n, layout, world),
+      },
+      h('span', { class: 'kr-map-node__name' }, name),
+      h('span', { class: 'kr-map-node__kind' }, kindLabel(a)),
+      here ? h('span', { class: 'kr-map-here' }, tr('map.you')) : null,
+    );
+    nodeEls.set(n.id, el);
+    return el;
+  };
+  const nodes = layout.nodes.map(nodeButton);
+  markFocusable(nodes);
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const doc = ctx.kit.root.ownerDocument;
+  const svg = doc.createElementNS(svgNs, 'svg');
+  svg.setAttribute('class', 'kr-map-lines');
+  svg.setAttribute('aria-hidden', 'true');
+  const grid = h(
+    'div',
+    {
+      class: 'kr-map-grid',
+      dataset: { cols: String(layout.cols), rows: String(layout.rows), edges: String(layout.edges.length) },
+    },
+    ...nodes,
+  );
+  grid.prepend(svg);
+  const scroller = h('div', { class: 'kr-map-scroll', dataset: { region: region.id, scroll: '1' } }, grid);
+
+  const drawLines = () => {
+    svg.setAttribute('width', String(grid.scrollWidth));
+    svg.setAttribute('height', String(grid.scrollHeight));
+    const lines = layout.edges.flatMap(([a, b]) => {
+      const ea = nodeEls.get(a);
+      const eb = nodeEls.get(b);
+      if (!ea || !eb) return [];
+      const l = doc.createElementNS(svgNs, 'line');
+      l.setAttribute('x1', String(ea.offsetLeft + ea.offsetWidth / 2));
+      l.setAttribute('y1', String(ea.offsetTop + ea.offsetHeight / 2));
+      l.setAttribute('x2', String(eb.offsetLeft + eb.offsetWidth / 2));
+      l.setAttribute('y2', String(eb.offsetTop + eb.offsetHeight / 2));
+      const known = (a === HUB_NODE || visited.has(a)) && (b === HUB_NODE || visited.has(b));
+      l.setAttribute('data-known', known ? '1' : '0');
+      return [l];
+    });
+    svg.replaceChildren(...lines);
+  };
+
+  const counts = visitedCount(layout, world);
+  const regionsBtn = button({
+    label: tr('map.world'),
+    variant: 'secondary',
+    onPress: () => {
+      s.mode = 'world';
+      ctx.redraw();
+    },
+  });
+  regionsBtn.dataset.key = 'regions';
+  const body: Node[] = [
+    h(
+      'div',
+      { class: 'kr-map-bar' },
+      h('p', { class: 'kr-map-bar__name' }, regionName(region.id)),
+      regionsBtn,
+    ),
+    h(
+      'p',
+      {
+        class: 'kr-muted kr-map-counts',
+        dataset: { visited: String(counts.visited), total: String(counts.total) },
+      },
+      tr('map.counts', counts),
+    ),
+    layout.nodes.length > 1 ? scroller : h('p', { class: 'kr-note' }, tr('map.noData')),
+    h('p', { class: 'kr-muted kr-map-legend' }, tr('map.legend')),
+  ];
+  const el = screen({ title: tr('map.title'), onBack: () => ctx.close(), body });
+  el.classList.add('kr-map');
+  el.dataset.view = 'region';
+
+  const win = doc.defaultView;
+  const ro = win?.ResizeObserver ? new win.ResizeObserver(() => drawLines()) : null;
+  ro?.observe(grid);
+  let raf = 0;
+  if (win)
+    raf = win.requestAnimationFrame(() => {
+      drawLines();
+      // Centre the player's area (or the hub link) in the scroller.
+      const focus = (world.areaId && nodeEls.get(world.areaId)) || nodeEls.get(HUB_NODE);
+      if (focus) {
+        scroller.scrollLeft = Math.max(0, focus.offsetLeft - (scroller.clientWidth - focus.offsetWidth) / 2);
+        scroller.scrollTop = Math.max(0, focus.offsetTop - (scroller.clientHeight - focus.offsetHeight) / 2);
+      }
+    });
+  const initial = (world.areaId && nodeEls.get(world.areaId)) || nodeEls.get(HUB_NODE);
+  return {
+    el,
+    ...(initial ? { initial } : {}),
+    dispose: () => {
+      ro?.disconnect();
+      if (raf && win) win.cancelAnimationFrame(raf);
+    },
+  };
+}
+
+function areaSheet(ctx: ScreenCtx, n: MapNode, layout: RegionLayout, world: MapWorld): void {
+  const data = worldData();
+  const a = n.area;
+  const visited = new Set(world.visited);
+  if (!a) {
+    const d = openDialog(ctx.kit, {
+      title: tr('map.hubLink'),
+      body: h('div', {}, h('p', {}, tr('map.hubNote')), h('p', { class: 'kr-muted' }, tr('map.fastTravel'))),
+      actions: [{ label: tr('cat.close'), onPress: () => d.close() }],
+      onCancel: () => d.close(),
+    });
+    return;
+  }
+  const been = visited.has(a.id);
+  const title = been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
+  const here = world.areaId === a.id;
+  const known = new Set(world.habitats ?? []);
+  const habitatList = a.habitats
+    .map((id) => data.habitats.get(id))
+    .filter((x): x is NonNullable<typeof x> => !!x && (been || known.has(x.id)));
+  const links = layout.edges
+    .flatMap(([x, y]) => (x === a.id ? [y] : y === a.id ? [x] : []))
+    .map((id) =>
+      id === HUB_NODE ? tr('map.hubLink') : visited.has(id) ? (data.areas.get(id)?.name ?? id) : null,
+    )
+    .filter((x): x is string => !!x);
+  const body = h(
+    'div',
+    { class: 'kr-map-sheet', dataset: { area: a.id } },
+    facts([
+      [tr('map.kind'), kindLabel(a)],
+      ...(a.climate && been ? [[tr('map.climate'), tr(`climate.${a.climate}`)] as const] : []),
+      [tr('map.state'), here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited')],
+      ...(links.length ? [[tr('map.links'), links.join(', ')] as const] : []),
+    ]),
+    subhead(tr('map.habitats')),
+    !been && !habitatList.length
+      ? h('p', { class: 'kr-muted' }, tr('map.habitatsHidden'))
+      : habitatList.length
+        ? h('ul', {}, ...habitatList.map((x) => h('li', {}, `${x.biome} · ${tr(`method.${x.method}`)}`)))
+        : h('p', { class: 'kr-muted' }, tr('map.habitatsNone')),
+    h('p', { class: 'kr-muted' }, tr('map.fastTravel')),
+  );
+  const d = openDialog(ctx.kit, {
+    title,
+    body,
+    actions: [{ label: tr('cat.close'), onPress: () => d.close() }],
+    onCancel: () => d.close(),
+  });
+}
