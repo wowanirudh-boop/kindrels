@@ -13,7 +13,7 @@ export const brief: FamilyBrief = {
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['tidal estuary pools below the fossil cliffs', 'flooded primordial caverns'],
-  plan: 'plant',
+  plan: 'tentacled',
   motion:
     'swim idle, the feathery arms rising and falling in alternate strokes as it bobs off the ground; strike attack (it lashes the foe with its arms)',
   typeLogic:

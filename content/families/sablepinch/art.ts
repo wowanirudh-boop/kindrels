@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
-import { ca, ci, claws, el, form, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablepinch';
 /** Gunmetal blue-grey shell, pale steel fingers and joints, crimson finger tips, dark plate seams. */
