@@ -516,7 +516,7 @@ export const FAMILY = defineFamily(
             conditions: [
               {
                 kind: 'habitat',
-                climate: 'arid',
+                climate: 'plains',
               },
             ],
           },
