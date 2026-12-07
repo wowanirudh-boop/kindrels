@@ -87,8 +87,8 @@ function pronotum(cx: number, cy: number, s: number, rot: number) {
       'base',
       `M${S(F(-0.74, -0.4))}L${S(F(-0.46, -0.5))}Q${S(F(0, -0.76))} ${S(F(0.46, -0.42))}Q${S(F(0.62, 0))} ${S(F(0.44, 0.42))}L${S(F(-0.5, 0.48))}Q${S(F(-0.6, 0))} ${S(F(-0.52, -0.3))}Z`,
     ),
-    ...spot(-0.06, -0.06, 0.24),
-    ...spot(0.34, -0.3, 0.17),
+    ...spot(-0.12, -0.04, 0.2),
+    ...spot(0.26, -0.26, 0.16),
   ];
 }
 
@@ -96,10 +96,10 @@ function pronotum(cx: number, cy: number, s: number, rot: number) {
 const head = (x: number, y: number, r: number, jaw: number) => [
   ci('base', x, y, r),
   lw(`M${x - r * 0.2} ${y - r * 0.9}Q${x + r * 0.3} ${y - r * 0.2} ${x - r * 0.1} ${y + r * 0.8}`, 0.6),
-  ...claws('second', [[x + r * 0.7, y + r * 0.5]], r * 0.7, jaw, 0.4),
+  ...claws('second', [[x + r * 0.78, y + r * 0.42], [x + r * 0.62, y + r * 0.66]], r * 0.62, jaw, 0.45),
 ];
 
-/** A saw-toothed antenna: jointed segments along the points, a small tooth at each joint. */
+/** A thin saw-toothed antenna swept back: short segments with a small barb at each joint. */
 function antenna(pts: XY[], r: number) {
   const out = [];
   for (let i = 0; i + 1 < pts.length; i++) {
@@ -110,19 +110,9 @@ function antenna(pts: XY[], r: number) {
     if (i > 0) {
       const l = Math.hypot(bx - ax, by - ay);
       const [ux, uy] = [(bx - ax) / l, (by - ay) / l];
+      const [nx, ny] = [-uy, ux];
       out.push(
-        sub(
-          po(
-            'second',
-            rd(ax - ux * 7),
-            rd(ay - uy * 7),
-            rd(ax + uy * r * 2.6),
-            rd(ay - ux * r * 2.6),
-            rd(ax + ux * 9),
-            rd(ay + uy * 9),
-          ),
-          0.45,
-        ),
+        sub(po('second', rd(ax + nx * r * 0.5 - ux * 6), rd(ay + ny * r * 0.5 - uy * 6), rd(ax + nx * r * 2.1 + ux * 9), rd(ay + ny * r * 2.1 + uy * 9), rd(ax + ux * 10), rd(ay + uy * 10)), 0.45),
       );
     }
   }
@@ -174,19 +164,11 @@ const revclick = form({
     pc(
       'antenna',
       'earN',
-      3,
-      ...antenna(
-        [
-          [104, -116],
-          [110, -138],
-          [124, -154],
-          [142, -164],
-        ],
-        6.5,
-      ),
+      5,
+      ...antenna([[108, -114], [100, -132], [84, -146], [62, -154], [40, -154], [18, -148]], 6),
     ),
     px('head', 'head', 4, glossy, ...head(100, -92, 27, 40)),
-    px('shield', 'head', 5, { ...glossy, role: 'hook' }, ...pronotum(58, -106, 68, -34), spark(24, -110, 16)),
+    px('shield', 'head', 3, { ...glossy, role: 'hook' }, ...pronotum(58, -106, 68, -34), spark(24, -110, 16)),
     pc(
       'legs',
       'legFN',
