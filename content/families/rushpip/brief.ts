@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('rushet'),
+  familyId: familyId('rushpip'),
   version: 1,
   concept:
     'A sky-blue swift that nests under the gondola cars and lives on the wind; its scythe wings grow longer each stage until it can sleep aloft.',
@@ -19,9 +19,9 @@ export const brief: FamilyBrief = {
   },
   habitats: ['nests under gondola cars and cable pylons', 'open sky between islands'],
   plan: 'avian',
-  motion: 'Rushet bobs on its perch; the later stages hover and swoop',
+  motion: 'Rushpip bobs on its perch; the later stages hover and swoop',
   typeLogic:
-    'Air: a bird that almost never lands; every stage is built around long scythe wings and a forked tail. The branch Rushfall turns Water when it learns to dive through the gravity waterfall: its tail becomes a finned paddle.',
+    'Air: a bird that almost never lands; every stage is built around long scythe wings and a forked tail. The branch Rushdiver turns Water when it learns to dive through the gravity waterfall: its tail becomes a finned paddle.',
   palette: { base: '#6BA8DC', second: '#F2EEE2', accent: '#2E4170', extra: '#E3B341' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -37,8 +37,8 @@ export const brief: FamilyBrief = {
   eyes: 'round, dark and alert, set high at the front of a flat-crowned head',
   stages: [
     {
-      formId: formId('rushet'),
-      name: 'Rushet',
+      formId: formId('rushpip'),
+      name: 'Rushpip',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       formId: formId('rushwing'),
       name: 'Rushwing',
       stage: 2,
-      from: formId('rushet'),
+      from: formId('rushpip'),
       cls: 'm',
       scale: 1,
       types: ['air'],
@@ -72,8 +72,8 @@ export const brief: FamilyBrief = {
       anatomy: ['beak', 'wings', 'legs', 'floating'],
     },
     {
-      formId: formId('rushfall'),
-      name: 'Rushfall',
+      formId: formId('rushdiver'),
+      name: 'Rushdiver',
       stage: 3,
       from: formId('rushwing'),
       cls: 'l',
@@ -87,12 +87,12 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Beaconbill (avian, navy and white): Rushet stays sky blue with a tiny bill; no banded beak.',
+    'Roster: Beaconbill (avian, navy and white): Rushpip stays sky blue with a tiny bill; no banded beak.',
     'Archetypes avoided: a small blue swallow with a red face (no red anywhere); a storm bird with lightning feathers.',
-    'Rushfall must stay a bird: wings and bill kept, only the tail becomes finned.',
+    'Rushdiver must stay a bird: wings and bill kept, only the tail becomes finned.',
   ],
   nameNotes:
-    'Rush (a rushing gust) + -et; rush + wing; rush + gale; rush + fall (waterfall). Shared morpheme "rush".',
+    'Rush (a rushing gust) + -pip (a small one); rush + wing; rush + gale; rush + diver (it dives the waterfall). Shared morpheme "rush".',
   alternates: ['Rushkit', 'Rushdart', 'Rushplunge'],
-  lore: 'Gondola crews say a cable is safe while Rushets nest under the car; they leave a day before a cable fails.',
+  lore: 'Gondola crews say a cable is safe while Rushpips nest under the car; they leave a day before a cable fails.',
 };

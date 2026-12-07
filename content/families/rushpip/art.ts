@@ -18,10 +18,10 @@ import {
   sub,
 } from '../../art/plans/kit';
 
-const family = 'rushet';
+const family = 'rushpip';
 /** Sky blue, cream throat, navy primaries, gold bill and feet. */
 const palette = { base: '#6BA8DC', second: '#F2EEE2', accent: '#2E4170', extra: '#E3B341' };
-/** Rushfall: a deeper water blue, foam white, deep navy, aqua fins. */
+/** Rushdiver: a deeper water blue, foam white, deep navy, aqua fins. */
 const fallPal = { base: '#3F8DCF', second: '#EAF5F7', accent: '#1F3F6E', extra: '#7ED6E0' };
 const down = { surface: 'fur' } as const;
 type XY = [number, number];
@@ -92,8 +92,8 @@ const bill = (x: number, y: number, s: number, fill: PaletteSlot = 'extra') => [
   lw(`M${x + s * 1.1} ${y + 2}L${x - s * 0.9} ${y + s * 0.3}`, 0.8),
 ];
 
-const rushet = form({
-  id: 'rushet',
+const rushpip = form({
+  id: 'rushpip',
   family,
   plan: 'avian',
   cls: 's',
@@ -140,7 +140,7 @@ const rushet = form({
   hook: 'long folded scythe wings crossing far past a short forked tail',
 });
 
-/** Rushwing and Rushfall share the slim flying body; k and dx place it per stage. */
+/** Rushwing and Rushdiver share the slim flying body; k and dx place it per stage. */
 const rushwing = form({
   id: 'rushwing',
   family,
@@ -257,8 +257,8 @@ const finTail = (R: XY) => [
   lw(`M${R[0] - 22} ${R[1] - 14}L${R[0] - 58} ${R[1] - 30}`, 0.6),
 ];
 
-const rushfall = form({
-  id: 'rushfall',
+const rushdiver = form({
+  id: 'rushdiver',
   family,
   plan: 'avian',
   cls: 'l',
@@ -313,6 +313,6 @@ const rushfall = form({
 });
 
 export default {
-  provenance: provenance('content/families/rushet/brief.ts', 'P12', 1),
-  arts: [rushet, rushwing, rushgale, rushfall],
+  provenance: provenance('content/families/rushpip/brief.ts', 'P12', 1),
+  arts: [rushpip, rushwing, rushgale, rushdiver],
 } satisfies FormArtModule;

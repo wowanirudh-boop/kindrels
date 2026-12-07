@@ -25,7 +25,7 @@ export const brief: FamilyBrief = {
   ],
   plan: 'hopper',
   motion:
-    'Rubbun and Rubbound bob and pounce in long bounds; Rubblejack breathes upright and slams a stamping foot',
+    'Rubbun and Rubspring bob and pounce in long bounds; Rubblejack breathes upright and slams a stamping foot',
   typeLogic:
     'Terra: a ground-pounder that lives on dust and gravel; flat-bottomed stone slabs grow over its feet, one more each stage, and it fights by stamping the earth.',
   palette: { base: '#C9A26E', second: '#F3E4C8', accent: '#6C625A', extra: '#E49C8A' },
@@ -54,8 +54,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
-      formId: formId('rubbound'),
-      name: 'Rubbound',
+      formId: formId('rubspring'),
+      name: 'Rubspring',
       stage: 2,
       from: formId('rubbun'),
       cls: 'm',
@@ -68,7 +68,7 @@ export const brief: FamilyBrief = {
       formId: formId('rubblejack'),
       name: 'Rubblejack',
       stage: 3,
-      from: formId('rubbound'),
+      from: formId('rubspring'),
       cls: 'l',
       scale: 1,
       types: ['terra'],
@@ -82,7 +82,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a boxing kangaroo; a fighting rabbit with wrapped fists or a belt; a rabbit with a pouch.',
     'The forelegs stay small and open-pawed at every stage; the power is in the feet, never in fists.',
   ],
-  nameNotes: 'Rubble + bun; rubble + bound (a leap); rubble + jack (a jackrabbit). Shared root: "rub".',
+  nameNotes: 'Rubble + bun; rub + spring (a leap); rubble + jack (a jackrabbit). Shared root: "rub".',
   alternates: ['Rubblehop', 'Rubstamp'],
   lore: 'Rim-walkers say a Rubblejack stamping at dusk is mending the island edge, not breaking it.',
 };

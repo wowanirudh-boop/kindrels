@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('umbermole'),
+  familyId: familyId('umbersnout'),
   version: 1,
   concept:
     'A star-nosed mole that packs the loose soil on the undersides of the floating islands; it grows into a broad digger whose shoulders carry a mantle of packed earth fringed with hanging rootlets.',
@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   habitats: ['the root-hung undersides of Sky Shelf islands', 'soft meadow-island soil'],
   plan: 'quadruped',
   motion:
-    'Umbermole breathes low and lunges nose-first; Umberdelve rears on its haunches and slams its shovel paws down',
+    'Umbersnout breathes low and lunges nose-first; Umberdelve rears on its haunches and slams its shovel paws down',
   typeLogic:
     'Terra: a digger that lives in and carries packed soil; the flat-bottomed clod and mantle of earth on its back carry the Terra cue.',
   palette: { base: '#8A6A4A', second: '#E8D2AE', accent: '#E8848E', extra: '#584330' },
@@ -32,8 +32,8 @@ export const brief: FamilyBrief = {
   eyes: 'bead (small, dark, mole-like), two, just behind the long snout',
   stages: [
     {
-      formId: formId('umbermole'),
-      name: 'Umbermole',
+      formId: formId('umbersnout'),
+      name: 'Umbersnout',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -45,7 +45,7 @@ export const brief: FamilyBrief = {
       formId: formId('umberdelve'),
       name: 'Umberdelve',
       stage: 2,
-      from: formId('umbermole'),
+      from: formId('umbersnout'),
       cls: 'm',
       scale: 1,
       types: ['terra'],
@@ -59,7 +59,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a mole with a drill nose or steel claws; a sunglasses-wearing mole; a ground-type hedgehog.',
     'The claws stay pale and fleshy-tipped, never metal; the soil is carried as packed earth, never armour.',
   ],
-  nameNotes: 'Umber (earth pigment) + mole; umber + delve (to dig). Shared root: "umber".',
-  alternates: ['Umbersnout', 'Umbertunnel'],
+  nameNotes: 'Umber (earth pigment) + snout (its star nose); umber + delve (to dig). Shared root: "umber".',
+  alternates: ['Umbertalp', 'Umbertunnel'],
   lore: 'The islands stay afloat, they say, because Umberdelves keep stitching their roots back into the soil from below.',
 };

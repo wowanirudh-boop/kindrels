@@ -172,8 +172,8 @@ const rubbun = form({
   hook: 'a long tail ending in a slate-and-cream banner tuft; stone toe caps on its long feet',
 });
 
-const rubbound = form({
-  id: 'rubbound',
+const rubspring = form({
+  id: 'rubspring',
   family,
   plan: 'hopper',
   batch: 'P12',
@@ -315,5 +315,5 @@ const rubblejack = form({
 
 export default {
   provenance: provenance('content/families/rubbun/brief.ts', 'P12', 1),
-  arts: [rubbun, rubbound, rubblejack],
+  arts: [rubbun, rubspring, rubblejack],
 } satisfies FormArtModule;

@@ -87,7 +87,7 @@ function lizardHead(cx: number, cy: number, s: number, rot: number) {
       lw(`M${P(64, 6)}Q${P(34, 12)} ${P(0, 6)}`, 0.8),
       lw(`M${P(52, -6)}Q${P(56, -9)} ${P(59, -5)}`, 0.6),
     ],
-    eyes: [Q(16, -11), Q(32, -12)] as XY[],
+    eyes: [Q(16, -8), Q(32, -9)] as XY[],
     mouth: Q(60, 6),
     head: Q(4, -4),
   };
@@ -278,8 +278,8 @@ const rakumaw = form({
           [-66, -12, 7],
         ]),
       ),
-      lw('M-102 -88L-120 -66', 0.6),
-      lw('M-106 -38L-126 -36', 0.6),
+      lw('M-100 -86L-114 -68', 0.6),
+      lw('M-104 -38L-116 -37', 0.6),
     ),
     px(
       'body',

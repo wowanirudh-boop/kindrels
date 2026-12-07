@@ -1,6 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
-  ci,
   el,
   form,
   limb,
@@ -9,11 +8,11 @@ import {
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   rr,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -22,6 +21,7 @@ const family = 'rootbarrow';
 const palette = { base: '#6F8F4E', second: '#8A6644', accent: '#C9DE6E', extra: '#E6D2A6' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
+const rd = (v: number) => Math.round(v * 10) / 10;
 
 /** A short pillar leg: haunch, shin, a broad paw with toe seams and curved cream claws. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
@@ -38,26 +38,36 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
     footLen: t * 1.9,
   });
 
-/** A dangling root: a pale strand tapering to a curled tip. */
-const root = (x: number, y: number, len: number, sway: number) =>
-  sub(
-    pa(
-      'extra',
-      tube([
-        [x, y - 4, 8.5],
-        [x + sway * 0.15, y + len * 0.45, 7.2],
-        [x + sway * 0.6, y + len * 0.85, 6.4],
-        [x + sway * 1.3, y + len, 6],
-      ]),
-    ),
-    0.45,
-  );
+/**
+ * A dangling root in soil brown: a kinked strand tapering from `w` at the mound to a curled
+ * point, swaying `sway` units sideways over `len`.
+ */
+function root(x: number, y: number, len: number, sway: number, w = 15) {
+  const pts: [number, number, number][] = [
+    [x, y - 6, w],
+    [x + sway * 0.4, y + len * 0.35, w * 0.9],
+    [x - sway * 0.1, y + len * 0.68, w * 0.8],
+    [x + sway * 0.4, y + len * 0.9, w * 0.72],
+  ];
+  const tip: XY = [x + sway * 1.2, y + len];
+  const L: number[] = [];
+  const R: number[] = [];
+  pts.forEach(([px0, py0, pw], i) => {
+    const a = pts[Math.max(0, i - 1)] as [number, number, number];
+    const b = (pts[i + 1] ?? [...tip, 0]) as [number, number, number];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = (-(b[1] - a[1]) / l) * (pw / 2);
+    const ny = ((b[0] - a[0]) / l) * (pw / 2);
+    L.push(rd(px0 + nx), rd(py0 + ny));
+    R.unshift(rd(py0 - ny));
+    R.unshift(rd(px0 - nx));
+  });
+  return sub(po('second', ...L, ...tip, ...R), 0.45);
+}
 
-/** A root with a side rootlet. */
-const roots = (x: number, y: number, len: number, sway: number) => [
-  root(x, y, len, sway),
-  root(x + sway * 0.3, y + len * 0.4, len * 0.45, -sway * 1.4),
-];
+/** Root hairs on the mound above a root: a small fork of fibres. */
+const hairs = (x: number, y: number) =>
+  lw(`M${x - 12} ${y - 16}L${x} ${y - 6}L${x + 10} ${y - 18}M${x} ${y - 6}L${x + 2} ${y - 20}`, 0.6);
 
 const rootbarrow = form({
   id: 'rootbarrow',
@@ -101,14 +111,16 @@ const rootbarrow = form({
       ),
       lw('M-92 -150Q-70 -158 -40 -156', 0.7),
       lw('M-22 -160Q8 -164 40 -158', 0.7),
-      sub(ci('extra', 22, -154, 6.5), 0.4),
       sub(tuft('accent', [-74, -182], [-82, -212], 4, 32), 0.45),
       sub(tuft('accent', [-22, -186], [-20, -222], 5, 42), 0.45),
       sub(tuft('accent', [28, -184], [38, -208], 3, 24), 0.45),
-      ...roots(-96, -128, 64, -12),
-      root(-46, -136, 52, 12),
-      root(-14, -138, 36, -8),
-      root(44, -136, 44, 10),
+      root(-96, -124, 62, -12),
+      root(-48, -132, 52, 12),
+      root(-6, -130, 40, -10),
+      root(40, -124, 46, 12),
+      hairs(-96, -124),
+      hairs(-48, -132),
+      hairs(40, -124),
     ),
     pc(
       'legs',

@@ -11,17 +11,19 @@ import {
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'umbermole';
-/** Umber fur, pale root-cream paws and rootlets, a pink star nose, dark packed soil. */
+const family = 'umbersnout';
+/** Umber fur, pale cream paws, a pink star nose, dark packed soil and roots. */
 const palette = { base: '#8A6A4A', second: '#E8D2AE', accent: '#E8848E', extra: '#584330' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
+const rd = (v: number) => Math.round(v * 10) / 10;
 
 /** The star nose: a fan of fleshy pink rays around a nose disc. */
 function star(cx: number, cy: number, r: number, n: number) {
@@ -35,41 +37,60 @@ function star(cx: number, cy: number, r: number, n: number) {
 }
 
 /**
- * A mound of packed soil sitting flat on the back from `l` to `r`: a domed, clod-lumpy top `h`
- * high and a lumpy underside, a strata seam, and pale rootlets (long roots and fringes) hanging
- * from the underside.
+ * A clean mound of packed soil sitting on the back from `l` to `r`, domed `h` high with a
+ * gently lumped underside and a strata seam. A few kinked roots (x, y, length, sway) taper down
+ * from its lower edge, with fine root hairs drawn on the soil above each; `w` is the root width.
  */
-function soil(l: XY, r: XY, h: number, lumps: number, roots: [number, number, number][], fringe: XY[]) {
+function soil(l: XY, r: XY, h: number, roots: [number, number, number, number][], w: number) {
   const at = (t: number): XY => [
-    l[0] + (r[0] - l[0]) * t,
-    l[1] + (r[1] - l[1]) * t - h * Math.sin(Math.PI * t) ** 0.45,
+    rd(l[0] + (r[0] - l[0]) * t),
+    rd(l[1] + (r[1] - l[1]) * t - h * Math.sin(Math.PI * t) ** 0.5),
   ];
-  let d = `M${l[0]} ${l[1]}`;
-  for (let i = 1; i <= lumps; i++) {
-    const p = at(i / lumps);
-    const m = at((i - 0.5) / lumps);
-    d += `Q${m[0].toFixed(1)} ${(m[1] - 9).toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-  }
-  for (let i = 1; i <= lumps; i++) {
-    const x0 = r[0] + (l[0] - r[0]) * ((i - 1) / lumps);
-    const y0 = r[1] + (l[1] - r[1]) * ((i - 1) / lumps);
-    const x1 = r[0] + (l[0] - r[0]) * (i / lumps);
-    const y1 = r[1] + (l[1] - r[1]) * (i / lumps);
-    d += `Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + 14} ${x1} ${y1}`;
+  const m = at(0.5);
+  let d = `M${l[0]} ${l[1]}Q${at(0.12).join(' ')} ${at(0.25).join(' ')}Q${m[0]} ${m[1] - 6} ${at(0.75).join(' ')}Q${at(0.88).join(' ')} ${r[0]} ${r[1]}`;
+  for (let i = 1; i <= 3; i++) {
+    const a = 1 - (i - 1) / 3;
+    const b = 1 - i / 3;
+    const x0 = l[0] + (r[0] - l[0]) * a;
+    const y0 = l[1] + (r[1] - l[1]) * a;
+    const x1 = l[0] + (r[0] - l[0]) * b;
+    const y1 = l[1] + (r[1] - l[1]) * b;
+    d += `Q${rd((x0 + x1) / 2)} ${rd((y0 + y1) / 2 + 12)} ${rd(x1)} ${rd(y1)}`;
   }
   const out = [pa('extra', `${d}Z`)];
-  const s0 = at(0.18);
-  const s1 = at(0.82);
+  const s0 = at(0.2);
+  const s1 = at(0.8);
   out.push(
     lw(
-      `M${s0[0].toFixed(1)} ${(s0[1] + h * 0.3).toFixed(1)}Q${at(0.5)[0].toFixed(1)} ${(at(0.5)[1] + h * 0.2).toFixed(1)} ${s1[0].toFixed(1)} ${(s1[1] + h * 0.3).toFixed(1)}`,
+      `M${s0[0]} ${rd(s0[1] + h * 0.35)}Q${m[0]} ${rd(m[1] + h * 0.25)} ${s1[0]} ${rd(s1[1] + h * 0.35)}`,
       0.7,
     ),
   );
-  const strand = (x: number, y: number, len: number, sway: number) =>
-    sub(lf('second', x, y - 6, x + sway, y + len, 14, sway * 0.6), 0.45);
-  for (const [i, [x, y, len]] of roots.entries()) out.push(strand(x, y, len + 22, i % 2 ? 12 : -12));
-  for (const [x, y] of fringe) out.push(strand(x, y, 40, 8));
+  for (const [j, [x, y, len, sway]] of roots.entries()) {
+    const pts: [number, number, number][] = [
+      [x, y - 6, w],
+      [x + sway * 0.4, y + len * 0.35, w * 0.9],
+      [x - sway * 0.1, y + len * 0.68, w * 0.8],
+      [x + sway * 0.4, y + len * 0.9, w * 0.72],
+    ];
+    const tip: XY = [x + sway * 1.2, y + len];
+    const L: number[] = [];
+    const R: number[] = [];
+    pts.forEach(([px0, py0, pw], i) => {
+      const a = pts[Math.max(0, i - 1)] as [number, number, number];
+      const b = (pts[i + 1] ?? [...tip, 0]) as [number, number, number];
+      const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = (-(b[1] - a[1]) / n) * (pw / 2);
+      const ny = ((b[0] - a[0]) / n) * (pw / 2);
+      L.push(rd(px0 + nx), rd(py0 + ny));
+      R.unshift(rd(px0 - nx), rd(py0 - ny));
+    });
+    out.push(sub(po('extra', ...L, ...tip, ...R), 0.45));
+    if (j < roots.length - 1)
+      out.push(
+        lw(`M${x - 12} ${y - 12}L${x} ${y - 4}L${x + 10} ${y - 14}M${x} ${y - 4}L${x + 1} ${y - 16}`, 0.6),
+      );
+  }
   return out;
 }
 
@@ -114,8 +135,8 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number, len = 2.6) =>
 const seams = (pts: [number, number, number][]) =>
   pts.map(([x, y, r]) => lw(`M${x - r} ${y}Q${x} ${y + r * 0.7} ${x + r} ${y}`, 0.6));
 
-const umbermole = form({
-  id: 'umbermole',
+const umbersnout = form({
+  id: 'umbersnout',
   family,
   plan: 'quadruped',
   batch: 'P12',
@@ -163,12 +184,12 @@ const umbermole = form({
         [-80, -100],
         [14, -110],
         34,
-        4,
         [
-          [-78, -100, 42],
-          [20, -110, 30],
+          [-72, -100, 44, -10],
+          [-30, -102, 36, 10],
+          [8, -106, 30, 10],
         ],
-        [[-30, -104]],
+        13,
       ),
     ),
     pc(
@@ -276,19 +297,14 @@ const umberdelve = form({
       ...soil(
         [-96, -122],
         [40, -192],
-        40,
-        5,
+        44,
         [
-          [-90, -126, 52],
-          [-56, -144, 46],
-          [-20, -162, 40],
-          [30, -186, 30],
+          [-86, -126, 58, -12],
+          [-44, -148, 48, 12],
+          [-2, -168, 40, -10],
+          [32, -186, 34, 12],
         ],
-        [
-          [-74, -134],
-          [-38, -152],
-          [4, -172],
-        ],
+        16,
       ),
     ),
   ],
@@ -312,6 +328,6 @@ const umberdelve = form({
 });
 
 export default {
-  provenance: provenance('content/families/umbermole/brief.ts', 'P12', 1),
-  arts: [umbermole, umberdelve],
+  provenance: provenance('content/families/umbersnout/brief.ts', 'P12', 1),
+  arts: [umbersnout, umberdelve],
 } satisfies FormArtModule;

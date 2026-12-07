@@ -88,7 +88,8 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+    // Loops over every form in the manifest, so it grows with the catalog (P12: 5.5 s at 79 forms).
+  }, 120_000);
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

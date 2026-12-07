@@ -100,7 +100,7 @@ const ryefawn = form({
       el('base', 80, -198, 34, 24, 22),
       ...muzzle('second', 104, -180, 17, 13, { nose: 'extra', rot: 30 }),
       ...earLeaf('base', 'second', [68, -216], [40, -256], 28, 6),
-      ...grain(50, -194, 22, -240, 17, -4),
+      ...grain(50, -194, 28, -232, 17, -4),
     ),
   ],
   eyes: {
