@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { comboId, moveId, talentId, variantId } from '../../../contracts/ids';
 import type { Kindrel } from '../../../contracts/kindrel';
+import type { LibraryEntry, MoveDef } from '../../../contracts/move';
 import { STAMINA_POOL } from '../../battle/core/constants';
+import { MASTERY_RANK_POINTS, toEquippedMove } from '../library/mastery';
 import { statsAt } from '../stats/stats';
 import {
   createKindrel,
@@ -54,7 +56,10 @@ describe('toBattleKindrel (C4)', () => {
       expertise: { fire: 100, water: 0, air: 50 },
       talents: [T.bruiser1, talentId('fx-not-offered')],
       library: base.library.map((l) =>
-        l.moveId === M.leaf ? { ...l, variantId: variantId('fx-leaf-keen') } : l,
+        // Variants apply from mastery rank 3 (T9's `toEquippedMove`).
+        l.moveId === M.leaf
+          ? { ...l, variantId: variantId('fx-leaf-keen'), masteryPts: MASTERY_RANK_POINTS[2] }
+          : l,
       ),
       combos: [
         {
@@ -85,10 +90,13 @@ describe('toBattleKindrel (C4)', () => {
     expect(b.stamina).toBe(STAMINA_POOL);
     expect(b.expertise).toEqual({ fire: 0.3, air: 0.15 });
     // Gust needs wings: kept in the loadout, left out of the battle copy.
+    const leaf = k.library.find((l) => l.moveId === M.leaf);
     expect(b.moves).toEqual([
       { moveId: M.tackle },
-      { moveId: M.leaf, variantId: 'fx-leaf-keen', powerMul: 1.1 },
+      toEquippedMove(leaf as LibraryEntry, db.moves.get(M.leaf) as MoveDef),
     ]);
+    expect(b.moves[1]?.variantId).toBe('fx-leaf-keen');
+    expect(b.moves[1]?.powerMul).toBeGreaterThanOrEqual(1.1);
     expect(b.combos.map((c) => c.comboId)).toEqual(['fx-pair']);
     expect(b.talents).toEqual([{ id: T.bruiser1, effects: [{ kind: 'fx-boost', by: 1 }] }]);
   });

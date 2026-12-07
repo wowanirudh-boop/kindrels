@@ -18,10 +18,12 @@ import type {
 import type { MoveId } from '../../../contracts/ids';
 import type { Target } from '../../../contracts/move';
 import { legalTargets } from '../doubles/targeting';
-import { moveStaminaCost } from './stamina';
+import { DEFAULT_EFFECTS } from '../effects/kinds';
+import type { EffectRegistry } from '../effects/registry';
+import { staminaCostOf } from '../effects/talents';
 import { activeAt, type BattleState, isAble, type KindrelState, type SideState } from './state';
 
-/** Action kinds the core resolves; the rest arrive with later tracks (T13). */
+/** Action kinds the core resolves itself; Calls, combos, items, capture and run are T13's features. */
 export const CORE_ACTION_KINDS = ['move', 'switch', 'rest', 'strain'] as const;
 
 export class IllegalCommandError extends Error {
@@ -35,11 +37,11 @@ function switchTargets(side: SideState): number[] {
 }
 
 /** Moves the Kindrel can use now: affordable, and not status moves while provoked. */
-function usableMoves(ks: KindrelState, data: BattleData): MoveId[] {
+function usableMoves(ks: KindrelState, data: BattleData, registry: EffectRegistry): MoveId[] {
   const out: MoveId[] = [];
   for (const em of ks.k.moves) {
     const def = data.moves.get(em.moveId);
-    if (!def || moveStaminaCost(def, em, ks) > ks.k.stamina) continue;
+    if (!def || staminaCostOf(registry, ks, def, em) > ks.k.stamina) continue;
     if (ks.volatiles.provoked && def.category === 'status') continue;
     out.push(em.moveId);
   }
@@ -52,14 +54,30 @@ export function legalActions(
   side: SideId,
   data: BattleData,
   slot: SlotIndex = 0,
+  registry: EffectRegistry = DEFAULT_EFFECTS,
 ): BattleAction[] {
   const ks = activeAt(state, side, slot);
   if (!ks || !isAble(ks)) return [];
-  const out: BattleAction[] = usableMoves(ks, data).map((moveId) => ({ kind: 'move', slot, moveId }));
+  return legalActionsOf(state, ks, data, slot, registry);
+}
+
+/** The same list for a given Kindrel in a slot (Withdraw asks for the incoming one). */
+export function legalActionsOf(
+  state: BattleState,
+  ks: KindrelState,
+  data: BattleData,
+  slot: SlotIndex,
+  registry: EffectRegistry = DEFAULT_EFFECTS,
+): BattleAction[] {
+  const out: BattleAction[] = usableMoves(ks, data, registry).map((moveId) => ({
+    kind: 'move',
+    slot,
+    moveId,
+  }));
   if (out.length === 0) out.push({ kind: 'strain', slot });
   out.push({ kind: 'rest', slot });
   if (!ks.volatiles.bound)
-    for (const rosterIndex of switchTargets(state.sides[side]))
+    for (const rosterIndex of switchTargets(state.sides[ks.side]))
       out.push({ kind: 'switch', slot, rosterIndex });
   return out;
 }
@@ -115,14 +133,19 @@ export function replacementOptions(view: SideView): number[] {
   return view.own.bench.filter((b) => b.kindrel.hp > 0).map((b) => b.rosterIndex);
 }
 
-function sameAction(a: BattleAction, b: BattleAction): boolean {
+export function sameAction(a: BattleAction, b: BattleAction): boolean {
   if (a.kind !== b.kind) return false;
   if (a.kind === 'move' && b.kind === 'move') return a.moveId === b.moveId;
   if (a.kind === 'switch' && b.kind === 'switch') return a.rosterIndex === b.rosterIndex;
   return true;
 }
 
-function checkTarget(state: BattleState, ks: KindrelState, action: BattleAction, data: BattleData): boolean {
+export function checkTarget(
+  state: BattleState,
+  ks: KindrelState,
+  action: BattleAction,
+  data: BattleData,
+): boolean {
   if (action.kind !== 'move' && action.kind !== 'strain') return true;
   const target = action.target;
   if (target === undefined) return true;

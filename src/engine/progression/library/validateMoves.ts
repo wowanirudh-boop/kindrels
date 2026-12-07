@@ -17,7 +17,7 @@ import {
   TARGETS,
 } from '../../../contracts/move';
 import { MIN_STAMINA_COST_MUL } from '../../battle/core/constants';
-import { effectSpecProblems, HAZARD_SIDE_CONDITIONS } from './effectKinds';
+import { effectSpecProblems, isHazardSpec } from './effectKinds';
 
 export const MOVE_ISSUE_CODES = [
   'move-schema',
@@ -116,10 +116,7 @@ export function moveIssues(m: MoveDef): MoveIssue[] {
   agree('recoil', hasKind(m.effects, 'recoil'));
   agree('weather', hasKind(m.effects, 'weather'));
   agree('terrain', hasKind(m.effects, 'terrain'));
-  agree(
-    'hazard',
-    m.effects.some((e) => e.kind === 'sideCondition' && HAZARD_SIDE_CONDITIONS.includes(e.id as string)),
-  );
+  agree('hazard', m.effects.some(isHazardSpec));
   // Priority attacks carry the tag; guard moves go first without it.
   if (tagged('priority') ? m.priority <= 0 : m.priority > 0 && m.category !== 'status')
     rule(`the "priority" tag and the move's priority disagree`);

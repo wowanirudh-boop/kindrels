@@ -16,6 +16,13 @@
  *   airborne      {}                                talent: the holder is not grounded
  *   statusImmunity { status }                       talent: the holder cannot get this status
  *   typeBoost     { type, mul }                     talent: the holder's moves of this type ×mul
+ *   multiHit      { min, max }                      the move strikes min..max times (2..5)
+ *   critStage     { by }                            the move's crit stage +by (1..2)
+ *   restoreStamina { amount, self? }                the target (or user) regains stamina (5..50)
+ *   staminaDrain  { amount, chance? }               the target loses stamina (5..50)
+ *   revive        { num, den }                      item: a fainted Kindrel returns with num/den HP
+ *
+ * Calls and talents add their kinds from `../features/kinds` (track T13); the registry is one.
  */
 
 import type { StageStat, TerrainId } from '../../../contracts/battle';
@@ -23,42 +30,17 @@ import { TYPE_IDS, type TypeId } from '../../../contracts/ids';
 import type { EffectSpec } from '../../../contracts/move';
 import { isMajorStatusId, type MajorStatusId, type VolatileStatusId } from '../../../contracts/statuses';
 import { STAGE_STATS } from '../core/state';
+import { FEATURE_EFFECT_KINDS } from '../features/kinds';
 import type { SideConditionId } from '../field/sideConditions';
 import { isSideConditionId } from '../field/sideConditions';
 import { isTerrainId } from '../field/terrain';
 import type { BattleWeather } from '../field/weather';
 import { isBattleWeather } from '../field/weather';
+import { chance, checks, fraction, intIn, known, self } from './checks';
 import { type EffectContext, type EffectKindDef, EffectRegistry } from './registry';
 
 /** Volatiles a move may set; windup and focused belong to combos and Calls. */
 export const MOVE_VOLATILES = ['confused', 'flinch', 'bound', 'provoked', 'drawFire', 'guarding'] as const;
-
-type Check = (spec: EffectSpec) => string | null;
-
-function checks(...fns: Check[]): (spec: EffectSpec) => string[] {
-  return (spec) => fns.map((f) => f(spec)).filter((m): m is string => m !== null);
-}
-
-const known =
-  (...keys: string[]): Check =>
-  (spec) => {
-    const extra = Object.keys(spec).filter((k) => k !== 'kind' && !keys.includes(k));
-    return extra.length ? `unknown parameter(s) ${extra.join(', ')}` : null;
-  };
-const chance: Check = (s) =>
-  s.chance === undefined ||
-  (Number.isInteger(s.chance) && (s.chance as number) >= 1 && (s.chance as number) <= 100)
-    ? null
-    : 'chance must be an integer per cent in 1..100';
-const self: Check = (s) =>
-  s.self === undefined || typeof s.self === 'boolean' ? null : 'self must be a boolean';
-const fraction: Check = (s) =>
-  Number.isInteger(s.num) &&
-  Number.isInteger(s.den) &&
-  (s.num as number) > 0 &&
-  (s.den as number) >= (s.num as number)
-    ? null
-    : 'num and den must be integers with 0 < num <= den';
 
 const isSelf = (s: EffectSpec) => s.self === true;
 const pct = (s: EffectSpec) => (s.chance as number | undefined) ?? 100;
@@ -254,10 +236,66 @@ export const BUILTIN_EFFECT_KINDS: readonly EffectKindDef[] = [
   },
 ];
 
-/** A fresh registry with the built-in kinds; add more with `register`. */
+/** Kinds the move catalog needs beyond the T7 set (track T13 unified the two lists). */
+export const CATALOG_EFFECT_KINDS: readonly EffectKindDef[] = [
+  {
+    kind: 'multiHit',
+    sources: ['move'],
+    order: 0,
+    validate: checks(known('min', 'max'), intIn('min', 2, 5), intIn('max', 2, 5), (s) =>
+      (s.min as number) > (s.max as number) ? 'min must not exceed max' : null,
+    ),
+    moveHooks: { hits: (spec) => [spec.min as number, spec.max as number] },
+  },
+  {
+    kind: 'critStage',
+    sources: ['move'],
+    order: 0,
+    validate: checks(known('by'), intIn('by', 1, 2)),
+    moveHooks: { critStage: (spec) => spec.by as number },
+  },
+  {
+    kind: 'restoreStamina',
+    sources: ['move', 'call', 'combo', 'item'],
+    order: 24,
+    validate: checks(known('amount', 'self'), intIn('amount', 5, 50), self),
+    apply(ctx, spec) {
+      const who = subject(ctx, spec) ?? ctx.user;
+      ctx.host.changeStamina(who, spec.amount as number);
+    },
+  },
+  {
+    kind: 'staminaDrain',
+    sources: ['move', 'combo'],
+    order: 25,
+    validate: checks(known('amount', 'chance'), intIn('amount', 5, 50), chance),
+    apply(ctx, spec) {
+      if (!ctx.target || ctx.target === ctx.user || !ctx.host.roll(pct(spec))) return;
+      ctx.host.changeStamina(ctx.target, -(spec.amount as number));
+    },
+  },
+  {
+    kind: 'revive',
+    sources: ['item'],
+    order: 19,
+    validate: checks(known('num', 'den'), fraction),
+    apply(ctx, spec) {
+      const who = ctx.target;
+      if (!who) return;
+      ctx.host.revive(
+        who,
+        Math.max(1, Math.floor((who.k.stats.hp * (spec.num as number)) / (spec.den as number))),
+      );
+    },
+  },
+];
+
+/** A fresh registry with every kind (built-in, catalog, Calls and talents); add more with `register`. */
 export function createEffectRegistry(): EffectRegistry {
   const r = new EffectRegistry();
   for (const def of BUILTIN_EFFECT_KINDS) r.register(def);
+  for (const def of CATALOG_EFFECT_KINDS) r.register(def);
+  for (const def of FEATURE_EFFECT_KINDS) r.register(def);
   return r;
 }
 

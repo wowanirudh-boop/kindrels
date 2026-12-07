@@ -52,9 +52,13 @@ describe('move validation', () => {
 
   it('rejects unknown effect kinds and bad parameters', () => {
     expect(effectSpecProblems({ kind: 'teleport' })).toEqual(['unknown effect kind "teleport"']);
-    expect(effectSpecProblems({ kind: 'status', status: 'burn', chance: 10 })).toEqual([]);
-    expect(effectSpecProblems({ kind: 'status', status: 'frozen' })).toHaveLength(1);
+    expect(effectSpecProblems({ kind: 'inflict', status: 'burn', chance: 10 })).toEqual([]);
+    expect(effectSpecProblems({ kind: 'inflict', status: 'frozen' })).toHaveLength(1);
     expect(effectSpecProblems({ kind: 'stages', stat: 'atk', by: 0 })).toHaveLength(1);
+    // A talent-only kind is not allowed on a move.
+    expect(effectSpecProblems({ kind: 'airborne' })).toEqual([
+      'effect kind "airborne" is not allowed on a move',
+    ]);
     expect(codes({ effects: [{ kind: 'teleport' }] })).toContain('move-effect');
   });
 

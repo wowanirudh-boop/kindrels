@@ -35,4 +35,6 @@ export type EffectEvent =
   | { kind: 'sideConditionEnd'; side: SideId; condition: SideConditionId }
   | { kind: 'blocked'; who: Who; target: Who; cause: BlockCause }
   | { kind: 'redirect'; who: Who; from: Who; to: Who; cause: 'drawFire' | 'guardAlly' }
-  | { kind: 'guardAlly'; who: Who };
+  | { kind: 'guardAlly'; who: Who }
+  | { kind: 'staminaChange'; who: Who; amount: number; stamina: number }
+  | { kind: 'revive'; who: Who; hp: number };
