@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
-import { ca, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablespin';
 /** Gunmetal blue-grey shell, pale steel fingers and joints, crimson finger tips, dark plate seams. */
@@ -26,7 +26,7 @@ function pincer(sh: XY, elb: XY, wr: XY, deg: number, s: number, gape: number, s
     sub(ca('second', f1[1][0], f1[1][1], f1[2][0], f1[2][1], 5.6, 5.2), 0.4),
     ca('second', f2[0][0], f2[0][1], f2[1][0], f2[1][1], 6, 5.6),
     sub(ca('second', f2[1][0], f2[1][1], f2[2][0], f2[2][1], 5.6, 5.2), 0.4),
-    el('base', hand[0], hand[1], 24 * s, 14 * s, deg),
+    el('base', hand[0], hand[1], 25 * s, 15 * s, deg),
     ...claws('accent', [f1[2]], 10, deg + 70, 0.3),
     ...claws('accent', [f2[2]], 10, deg - 70, -0.3),
   ];
@@ -68,12 +68,12 @@ const sablespin = form({
       ...aLeg('base', [[-6, -34], [-14, -60], [-22, -18]], 5.6),
       ...aLeg('base', [[-26, -36], [-46, -58], [-60, -18]], 5.6),
     ),
-    pc('clawF', 'armF', 2, ...pincer([30, -44], [44, -88], [66, -108], -32, 1, 4, false)),
+    pc('clawF', 'armF', 2, ...pincer([30, -44], [38, -84], [56, -104], -32, 0.95, 4, false)),
     px(
       'abdomen',
       'tail1',
       3,
-      { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.12, angle: 90 } },
+      { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.15, angle: 90 } },
       ...body(-20, -38, 48, 23, 2),
     ),
     pc(
@@ -92,7 +92,7 @@ const sablespin = form({
       ...aLeg('base', [[12, -24], [20, -50], [24, -5]], 6.4, { band: 'second' }),
       ...aLeg('base', [[28, -26], [46, -50], [60, -5]], 6.4, { band: 'second' }),
     ),
-    px('claw', 'armN', 6, { role: 'hook' }, ...pincer([36, -34], [60, -72], [84, -84], -20, 1.1, 4, true)),
+    px('claw', 'armN', 6, { role: 'hook' }, ...pincer([36, -34], [52, -68], [70, -80], -20, 1.05, 4, true)),
   ],
   eyes: {
     style: 'bead',
@@ -105,13 +105,89 @@ const sablespin = form({
   head: [32, -50],
   mouth: [50, -38],
   center: [-10, -50],
-  dx: -22,
+  dx: -14,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
+  anatomy: ['legs', 'claws'],
+  hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
+});
+
+/**
+ * Riveted rim plates: overlapping rounded plates along the top rim of the abdomen (scalloping the
+ * silhouette), each later plate a sub-part, with steel rivets on four of them.
+ */
+function rimPlates(ax: number, ay: number, rx: number, ry: number): Prim[] {
+  const us = [-0.82, -0.5, -0.16, 0.18, 0.5];
+  const pts = us.map((u): [number, number] => [r(ax + u * rx), r(ay - ry * Math.sqrt(1 - u * u) * 0.86)]);
+  return [
+    ...pts.map(([x, y], i) => sub(el('base', x, y, 17, 13, -10 + i * 6), 0.45)),
+    ...pts.slice(1).map(([x, y]) => mk(ci('second', x, y - 2, 5))),
+  ];
+}
+
+/** Sabletrap: big and plated, both pincers flung up high and opened wide in a guard. */
+const sabletrap = form({
+  id: 'sabletrap',
+  family,
+  plan: 'arachnid',
+  cls: 'l',
+  surface: 'metal',
+  batch: 'T23c',
+  palette,
+  pieces: [
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...aLeg('base', [[30, -42], [56, -70], [74, -18]], 6),
+      ...aLeg('base', [[12, -40], [22, -72], [34, -18]], 6),
+      ...aLeg('base', [[-12, -40], [-22, -70], [-30, -18]], 6),
+      ...aLeg('base', [[-38, -42], [-62, -66], [-78, -18]], 6),
+    ),
+    pc('clawF', 'armF', 2, ...pincer([30, -58], [4, -100], [4, -134], -115, 1, 13, false)),
+    px(
+      'abdomen',
+      'tail1',
+      3,
+      {},
+      ...body(-30, -46, 58, 28, 3),
+      ...rimPlates(-30, -46, 58, 28),
+    ),
+    pc(
+      'head',
+      'body',
+      4,
+      el('base', 30, -52, 28, 20, -10),
+      sub(el('second', 44, -60, 12, 8, -10), 0.45),
+    ),
+    pc(
+      'legsN',
+      'legBN',
+      5,
+      ...aLeg('base', [[-36, -30], [-66, -52], [-92, -5]], 7.2, { band: 'second' }),
+      ...aLeg('base', [[-12, -28], [-30, -58], [-44, -5]], 7.2, { band: 'second' }),
+      ...aLeg('base', [[10, -28], [20, -58], [24, -5]], 7.2, { band: 'second' }),
+      ...aLeg('base', [[30, -32], [54, -58], [72, -5]], 7.2, { band: 'second' }),
+    ),
+    px('claw', 'armN', 6, { role: 'hook' }, ...pincer([42, -44], [74, -84], [82, -118], -55, 1.1, 13, true)),
+  ],
+  eyes: {
+    style: 'bead',
+    at: [
+      [30, -66],
+      [43, -64],
+    ],
+    size: 20,
+  },
+  head: [36, -60],
+  mouth: [56, -46],
+  center: [-10, -70],
+  dx: -15,
+  motion: motion('breathe', 'slam', 0.45, 0.03),
   anatomy: ['legs', 'claws'],
   hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 
 export default {
   provenance: provenance('content/families/sablespin/brief.ts', 'T23c', 2),
-  arts: [sablespin],
+  arts: [sablespin, sabletrap],
 } satisfies FormArtModule;

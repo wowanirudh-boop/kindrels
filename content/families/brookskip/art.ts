@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
 import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
@@ -25,7 +25,7 @@ function ellPath(cx: number, cy: number, rx: number, ry: number, rev = false): s
 
 /** A flat ripple ring on the water film around a foot: an outer ellipse with a hole cut in it. */
 const ring = (x: number, y: number, rx: number, ry: number, t = 5.2) =>
-  pa('accent', `${ellPath(x, y, rx, ry)}${ellPath(x, y, rx - t * 5, ry - t * 2.4, true)}`);
+  pa('accent', `${ellPath(x, y, rx, ry)}${ellPath(x, y, rx - t * 3.6, ry - t * 2.2, true)}`);
 
 /** A small solid dimple under a foot. */
 const dimple = (x: number, y: number, rx: number) => sub(el('accent', x, y, rx, 5.2), 0.45);
@@ -38,6 +38,38 @@ const fLeg = (pts: XY[], r = 5.4) => aLeg('base', pts, r);
 const stripe = (x0: number, y0: number, x1: number, y1: number, w: number, bend: number) =>
   mk(lf('second', x0, y0, x1, y1, w, bend));
 
+/**
+ * Raft-spider legs spread like a star on the water: each leg leaves the body at angle `deg`
+ * (0 = forward, 90 = towards the viewer) and lands on the foot ellipse (cx, cy, rx, ry), so near
+ * feet sit low and far feet high. The knee rises only `lift` above the hip or foot (whichever is
+ * higher) and the shin runs diagonally out to the foot. Near legs (band set) get a cream band and
+ * a dark pad; a dimple marks each near foot on the water film.
+ */
+function star(
+  body: XY,
+  foot: [number, number, number, number],
+  degs: number[],
+  lift: number,
+  near: boolean,
+  dimples = near,
+): Prim[] {
+  const [cx, cy, rx, ry] = foot;
+  return degs.flatMap((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const f: XY = [Math.round(cx + rx * Math.cos(a)), Math.round(cy + ry * Math.sin(a))];
+    const h: XY = [Math.round(body[0] + 22 * Math.cos(a)), Math.round(body[1] + 10 + 6 * Math.sin(a))];
+    const k: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.36), Math.round(Math.min(h[1], f[1]) - lift)];
+    const n: XY = [Math.round(h[0] + (f[0] - h[0]) * 0.74), Math.round(k[1] + (f[1] - k[1]) * 0.5)];
+    const leg = near
+      ? aLeg('base', [h, k, n, f], 6.2, { band: 'second', claw: 'extra' })
+      : aLeg('base', [h, k, n, f], 5.4);
+    return dimples ? [dimple(f[0], f[1], 11), ...leg] : leg;
+  });
+}
+
+const B1: XY = [0, -62];
+const F1: [number, number, number, number] = [0, -46, 100, 44];
+
 const brookskip = form({
   id: 'brookskip',
   family,
@@ -46,111 +78,45 @@ const brookskip = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px(
-      'dimples',
-      'root',
-      0,
-      { surface: 'gel', role: 'feature' },
-      dimple(-76, -16, 11),
-      dimple(-34, -18, 12),
-      dimple(48, -18, 12),
-      dimple(86, -16, 11),
-    ),
-    pc(
-      'legsF',
-      'legBF',
-      1,
-      ...fLeg([
-        [44, -56],
-        [66, -112],
-        [80, -60],
-        [86, -18],
-      ]),
-      ...fLeg([
-        [32, -48],
-        [46, -104],
-        [52, -60],
-        [48, -18],
-      ]),
-      ...fLeg([
-        [10, -48],
-        [-16, -100],
-        [-30, -58],
-        [-34, -20],
-      ]),
-      ...fLeg([
-        [0, -56],
-        [-36, -112],
-        [-62, -60],
-        [-76, -18],
-      ]),
-    ),
+    pc('legsF', 'legBF', 1, ...star(B1, F1, [-24, -66, -114, -156], 40, false)),
     px(
       'abdomen',
       'tail1',
       2,
       { surface: 'fur' },
-      el('base', -36, -62, 44, 34, 6),
-      stripe(-78, -54, 4, -40, 20, 5),
-      lw('M-20 -90Q-36 -82 -54 -88', 0.55),
+      el('base', -38, -78, 44, 34, -14),
+      lw('M-22 -104Q-38 -98 -54 -102', 0.55),
     ),
-    pc(
-      'body',
-      'body',
-      3,
-      ...carapace('base', 32, -60, 38, 31, -4),
-      stripe(0, -44, 64, -42, 17, 4),
-      ...fangs('extra', 'second', 58, -40, 0.9, 18),
-    ),
+    pc('body', 'body', 3, ...carapace('base', 30, -66, 32, 25, -4), ...fangs('extra', 'second', 54, -48, 0.85, 16)),
+    pc('legsN', 'legBN', 4, ...star(B1, F1, [154, 116, 64, 26], 48, true)),
     px(
-      'legsN',
-      'legBN',
-      4,
+      'stripe',
+      'body',
+      5,
       { role: 'hook' },
-      ...nLeg([
-        [-4, -50],
-        [-46, -126],
-        [-72, -60],
-        [-86, -5],
-      ]),
-      ...nLeg([
-        [8, -40],
-        [-16, -92],
-        [-34, -48],
-        [-44, -5],
-      ]),
-      ...nLeg([
-        [36, -38],
-        [58, -92],
-        [70, -48],
-        [76, -5],
-      ]),
-      ...nLeg([
-        [50, -50],
-        [80, -126],
-        [92, -60],
-        [98, -5],
-      ]),
-      dimple(-84, -5, 11),
-      dimple(97, -5, 11),
+      stripe(-80, -62, -2, -68, 15, 6),
+      stripe(4, -56, 60, -54, 12, 4),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [44, -72],
-      [62, -70],
+      [42, -74],
+      [59, -72],
     ],
-    size: 26,
+    size: 24,
   },
-  head: [40, -60],
-  mouth: [60, -24],
-  center: [0, -54],
-  dx: -4,
+  head: [40, -68],
+  mouth: [56, -28],
+  center: [0, -62],
+  dy: 2,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs splayed wide on water dimples',
+  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs spread like a star on water dimples',
 });
+
+const B2: XY = [-4, -56];
+const F2: [number, number, number, number] = [-6, -30, 102, 30];
 
 const brookweaver = form({
   id: 'brookweaver',
@@ -160,104 +126,70 @@ const brookweaver = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px(
-      'ripples',
-      'root',
-      0,
-      { surface: 'gel', role: 'feature' },
-      ring(-2, -20, 100, 20, 5),
-      lw('M-60 -24Q0 -32 60 -24', 0.55),
-    ),
+    px('ripples', 'root', 0, { surface: 'gel', role: 'feature' }, ring(-4, -26, 106, 24, 5.2)),
     pc(
       'legsF',
       'legBF',
       1,
-      ...fLeg([
-        [44, -52],
-        [60, -126],
-        [82, -146],
-        [96, -128],
-      ]),
-      ...fLeg([
-        [30, -46],
-        [44, -96],
-        [58, -46],
-        [60, -22],
-      ]),
-      ...fLeg([
-        [6, -46],
-        [-22, -94],
-        [-44, -46],
-        [-52, -22],
-      ]),
-      ...fLeg([
-        [-6, -48],
-        [-60, -100],
-        [-96, -50],
-        [-104, -22],
-      ]),
+      ...star(B2, F2, [-60, -118, -158], 40, false),
+      ...aLeg(
+        'base',
+        [
+          [40, -60],
+          [58, -126],
+          [82, -146],
+          [96, -128],
+        ],
+        5.4,
+      ),
     ),
     px(
       'abdomen',
       'tail1',
       2,
       { surface: 'fur' },
-      el('base', -44, -50, 56, 28, 4),
-      stripe(-96, -42, 4, -34, 13, 4),
-      lw('M-28 -74Q-44 -66 -60 -72', 0.55),
-      lw('M-56 -74Q-70 -66 -86 -70', 0.55),
+      el('base', -48, -66, 56, 28, -6),
+      lw('M-30 -88Q-46 -82 -62 -86', 0.55),
+      lw('M-60 -88Q-74 -82 -90 -84', 0.55),
+    ),
+    pc('body', 'body', 3, ...carapace('base', 26, -58, 30, 22, -4), ...fangs('extra', 'second', 48, -44, 0.8, 16)),
+    pc('legsN', 'legBN', 4, ...star(B2, F2, [160, 120, 64], 42, true, false)),
+    px(
+      'stripe',
+      'body',
+      5,
+      { role: 'hook' },
+      stripe(-100, -58, 0, -56, 14, 5),
+      stripe(2, -50, 52, -48, 11, 3),
     ),
     pc(
-      'body',
-      'body',
-      3,
-      ...carapace('base', 30, -48, 30, 22, -4),
-      stripe(6, -36, 58, -36, 11, 3),
-      ...fangs('extra', 'second', 52, -34, 0.8, 16),
-    ),
-    px(
-      'legsN',
-      'legBN',
-      4,
-      { role: 'hook' },
-      ...nLeg([
-        [-6, -38],
-        [-56, -100],
-        [-90, -46],
-        [-102, -5],
-      ]),
-      ...nLeg([
-        [6, -34],
-        [-26, -94],
-        [-60, -40],
-        [-66, -5],
-      ]),
-      ...nLeg([
-        [34, -32],
-        [60, -92],
-        [80, -40],
-        [84, -5],
-      ]),
-      ...nLeg([
-        [48, -42],
-        [70, -124],
-        [96, -140],
-        [108, -116],
-      ]),
+      'drum',
+      'legFN',
+      6,
+      ...aLeg(
+        'base',
+        [
+          [44, -52],
+          [70, -124],
+          [98, -140],
+          [110, -116],
+        ],
+        6.2,
+        { band: 'second', claw: 'extra' },
+      ),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [38, -58],
-      [54, -56],
+      [34, -68],
+      [50, -66],
     ],
     size: 20,
   },
-  head: [36, -54],
-  mouth: [54, -20],
-  center: [-6, -52],
-  dx: -2,
+  head: [32, -62],
+  mouth: [50, -26],
+  center: [-6, -58],
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'a long cream-striped raft spider spread flat on a ring of ripples, front legs raised to drum the water',

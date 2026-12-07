@@ -163,7 +163,7 @@ function net(tl: XY, tr: XY, br: XY, bl: XY): Prim[] {
     );
   };
   const s = (a: XY, b: XY) => sub(ca('second', a[0], a[1], b[0], b[1], 5.2, 5.2), 0.4);
-  const t = [0.36, 0.64];
+  const t = [0.36, 0.64] as const;
   return [
     edge(tl, tr),
     edge(tr, br),
@@ -268,6 +268,7 @@ const zodispin = form({
   head: [0, -110],
   mouth: [0, -92],
   center: [0, -130],
+  dy: 3,
   motion: motion('sway', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'hangs head-down, two huge eyes staring out over a square silk net held in its front four legs',

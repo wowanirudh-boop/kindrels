@@ -421,7 +421,7 @@ const riftloom = form({
   head: [42, -146],
   mouth: [56, -114],
   center: [0, -150],
-  motion: motion('sway', 'slam', 0.4, 0.02),
+  motion: motion('hover', 'slam', 0.4, 0.02),
   anatomy: ['legs', 'jaws'],
   hook: 'a split geode abdomen bristling with large quartz crystals, hung under a silk bridge and swinging two glowing bolas',
 });

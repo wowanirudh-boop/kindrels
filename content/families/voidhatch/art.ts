@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ci, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ci, el, form, lw, motion, pa, pc, provenance, px } from '../../art/plans/kit';
 
 const family = 'voidhatch';
 /** Dusty rust-umber body, sand bands, egg sac and spiderlings, amber fangs, burrow-dark extra. */
