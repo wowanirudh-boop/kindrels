@@ -34,6 +34,8 @@ import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
 import type { OptionContext } from './options';
+import { portraitTrainers } from './portrait';
+import { TrainerPortraits } from './portraitArt';
 import { BATTLE_SCENE_KEY, BattleScene, type Motion } from './scene';
 import { BattleDisplay, Roster } from './state';
 import { TurnBuilder } from './turn';
@@ -70,6 +72,8 @@ export class BattleView {
   readonly driver: BattleDriver;
   scene!: BattleScene;
   layout!: BattleLayout;
+  /** The trainer busts of the intro (none in a wild battle). */
+  portraits: TrainerPortraits | null = null;
   private readonly root: HTMLElement;
   private animator!: Animator;
   private readonly bag: Partial<Record<ItemId, number>>;
@@ -153,10 +157,17 @@ export class BattleView {
     });
     this.scene = scene;
     scene.setMotion(this.o.motion);
+    const trainers = portraitTrainers(this.o.setup);
+    const portraits =
+      trainers.length > 0
+        ? new TrainerPortraits({ scene, motion: this.o.motion, speed: () => this.o.speed }, trainers)
+        : null;
+    this.portraits = portraits;
     const lay = (v: Viewport) => {
       this.layout = battleLayout(v, this.o.setup.format);
       this.hud.setLayout(this.layout);
       scene.setLayout(this.layout, v);
+      portraits?.setLayout(this.layout, v);
     };
     lay(this.kit.viewport.get());
     this.unsubs.push(this.kit.viewport.onChange(lay));
@@ -169,7 +180,10 @@ export class BattleView {
       describe: this.describeContext(),
       held: (a) => this.kit.input.held(a),
       speed: () => this.o.speed,
+      ...(portraits ? { portraits } : {}),
     });
+    // The busts' looks come from the trainer data, loaded on demand; the intro waits for them.
+    await portraits?.ready;
   }
 
   /** Bookkeeping the view needs from events: the bag, combo recovery and learned matchups. */
@@ -216,6 +230,7 @@ export class BattleView {
       await this.animator.play(step.events);
       const p = step.prompt;
       if (p.kind === 'end') {
+        this.portraits?.clear();
         this.result = p.result;
         gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
         const choice = await this.panel.askEnd(p.result);
@@ -253,6 +268,7 @@ export class BattleView {
     gameAudio().battleLeave();
     for (const u of this.unsubs) u();
     this.unsubs = [];
+    this.portraits?.clear();
     this.panel.detach();
     this.hud.destroy();
     this.kit.dispose();
