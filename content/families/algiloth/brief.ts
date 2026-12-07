@@ -13,16 +13,17 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds primeval glacier', 'the cold edge of the ancient grassland'],
   plan: 'heavy',
-  motion: 'a slow, rocking breathe idle; it rears and slams its hooked claws down to attack',
+  motion:
+    'a slow, rocking breathe idle sitting back on its tail; it rears and slams its hooked claws down to attack',
   typeLogic:
     'Ice: it lives on the primeval glacier and its fur freezes solid, so ice plates (hexagon facets) and icicles carry the cue in glacier cyan on a frost-white coat.',
   palette: { base: '#CFE3EC', second: '#5C6F80', accent: '#5CC8E6', extra: '#2F3B4A' },
   typeCueSlot: 'accent',
   shapeCues: { ice: 'hexagonal glacier plates on the back and pointed icicles hanging from the fur fringe' },
-  hook: 'a row of four hexagonal cyan glacier plates rising from the back',
+  hook: 'a row of four hexagonal cyan glacier plates along the spine',
   anchors: [
     'frost-white shaggy fur ending in a fringe of stiff pointed locks',
-    'long dark hooked claws on knuckle-walking forelegs; a slate face with a long muzzle',
+    'three huge dark hooked claws on long shaggy arms; a small head on a forward neck with a short blunt snout and a slate mask band around the eyes',
   ],
   eyes: 'sleepy, two, small and calm, set in the slate face mask',
   stages: [
@@ -34,13 +35,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice'],
       change:
-        'single form: a huge shaggy ground sloth on all fours, hunched back with glacier plates, icicle fringe, hooked claws',
+        'single form: a huge pear-shaped ground sloth sitting back on wide hips and a tripod tail, one arm raised hooking with three huge claws, one resting knuckle-down; glacier plates along the spine, icicle fringe on belly and forearm',
       anatomy: ['legs', 'jaws', 'claws', 'tail'],
     },
   ],
   lookAlikeWatch: [
     'Roster: Tierback (stepped back on a woolly quadruped) and the heavy-plan yardstick; the plates here are separate hexagons of ice, never a staircase.',
-    'Archetypes avoided: a white yeti ape; a mammoth with tusks; a polar bear. No tusks, no upright ape stance; the long muzzle, knuckle walk and hooked claws read as a sloth.',
+    'Archetypes avoided: a white yeti ape; a mammoth with tusks; a polar bear. No tusks and no ape face; the pear body sat on a tail prop, the small blunt head and the long hooked claws read as a ground sloth.',
   ],
   nameNotes: 'Alg- (algid, icy cold) + -iloth from sloth. Single form.',
   alternates: ['Frostloth', 'Glaciloth'],

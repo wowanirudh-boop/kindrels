@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   habitats: ['giant-tree forest', 'village eaves and barns', 'tidal estuary mangroves'],
   plan: 'climber',
   motion: 'slow sway idle, the raised arm swinging a little; pounce attack (a slow, heavy swipe)',
-  typeLogic: 'Normal: a plain, gentle mammal of villages and trees, built from soft rounds in warm neutral colours.',
+  typeLogic:
+    'Normal: a plain, gentle mammal of villages and trees, built from soft rounds in warm neutral colours.',
   palette: { base: '#B89A74', second: '#F1E4C8', accent: '#4A3A30', extra: '#8C9B62' },
   typeCueSlot: 'base',
   shapeCues: { normal: 'plain soft rounds: a round head, round ears, a shaggy round body' },
@@ -39,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['normal'],
-      change: 'single form: hunched on short legs, one arm to the ground, the other raised with its hooked claws',
+      change:
+        'single form: hunched on short legs, one arm to the ground, the other raised with its hooked claws',
       anatomy: ['legs', 'hands', 'jaws', 'claws'],
     },
   ],

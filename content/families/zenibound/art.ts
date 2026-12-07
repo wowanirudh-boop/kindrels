@@ -8,11 +8,11 @@ import {
   lf,
   lw,
   mk,
-  po,
   motion,
   muzzle,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -27,7 +27,16 @@ const fur = { surface: 'fur' } as const;
 const rd = (v: number) => Math.round(v * 10) / 10;
 
 /** Half of a tilted elliptical hoop of width `w`, from angle a0 to a1 (degrees), as one closed band. */
-function band(cx: number, cy: number, rx: number, ry: number, rot: number, w: number, a0: number, a1: number): string {
+function band(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  w: number,
+  a0: number,
+  a1: number,
+): string {
   const r = (rot * Math.PI) / 180;
   const P = (x: number, y: number) =>
     `${rd(cx + x * Math.cos(r) - y * Math.sin(r))} ${rd(cy + x * Math.sin(r) + y * Math.cos(r))}`;
@@ -52,9 +61,33 @@ const orbit = (cx: number, cy: number, rx: number, ry: number, rot: number): Pri
     const y = ry * 0.92 * Math.sin(t);
     const bx = cx + x * Math.cos(r) - y * Math.sin(r);
     const by = cy + x * Math.sin(r) + y * Math.cos(r);
-    return sub(tuft('second', [rd(bx), rd(by)], [rd(bx + (bx - cx) * 0.5), rd(by + (by - cy) * 0.7)], 3, 20), 0.4);
+    return sub(
+      tuft('second', [rd(bx), rd(by)], [rd(bx + (bx - cx) * 0.5), rd(by + (by - cy) * 0.7)], 3, 20),
+      0.4,
+    );
   }),
-  sub(po('accent', cx, cy - 12, cx + 3, cy - 3, cx + 12, cy, cx + 3, cy + 3, cx, cy + 12, cx - 3, cy + 3, cx - 12, cy, cx - 3, cy - 3), 0.4),
+  sub(
+    po(
+      'accent',
+      cx,
+      cy - 12,
+      cx + 3,
+      cy - 3,
+      cx + 12,
+      cy,
+      cx + 3,
+      cy + 3,
+      cx,
+      cy + 12,
+      cx - 3,
+      cy + 3,
+      cx - 12,
+      cy,
+      cx - 3,
+      cy - 3,
+    ),
+    0.4,
+  ),
 ];
 
 const zenibound = form({
@@ -141,7 +174,13 @@ const zenibound = form({
       ...muzzle('second', 72, -110, 13, 10, { nose: 'extra' }),
       sub(tuft('base', [12, -110], [-2, -96], 3, 22), 0.45),
     ),
-    px('ear', 'earN', 7, { ...fur, role: 'feature' }, ...earLeaf('base', 'second', [26, -142], [0, -226], 50, -8)),
+    px(
+      'ear',
+      'earN',
+      7,
+      { ...fur, role: 'feature' },
+      ...earLeaf('base', 'second', [26, -142], [0, -226], 50, -8),
+    ),
   ],
   eyes: {
     style: 'round',

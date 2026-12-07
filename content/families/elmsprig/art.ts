@@ -6,9 +6,9 @@ import {
   el,
   form,
   lf,
-  mk,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pa,
@@ -45,7 +45,10 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, haunch = true) =>
 /** An elm leaf with a midrib. */
 const leaf = (x1: number, y1: number, x2: number, y2: number, w: number, bend = 0) => [
   sub(lf('accent', x1, y1, x2, y2, w, bend), 0.45),
-  lw(`M${x1} ${y1}Q${(x1 + x2) / 2 + bend} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.8} ${y1 + (y2 - y1) * 0.8}`, 0.6),
+  lw(
+    `M${x1} ${y1}Q${(x1 + x2) / 2 + bend} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.8} ${y1 + (y2 - y1) * 0.8}`,
+    0.6,
+  ),
 ];
 
 /** The turf saddle: a scalloped sod mound over the back with grass tufts. */
@@ -59,7 +62,10 @@ const turf = (x0: number, x1: number, y: number, top: number, n: number) => {
 /** A fern frond sweeping back from the brow: a leaf with a rib and two leaflet notches. */
 const frond = (x1: number, y1: number, x2: number, y2: number, w: number) => [
   sub(lf('accent', x1, y1, x2, y2, w, -4), 0.45),
-  lw(`M${x1} ${y1}Q${(x1 + x2) / 2 - 3} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.85} ${y1 + (y2 - y1) * 0.85}`, 0.6),
+  lw(
+    `M${x1} ${y1}Q${(x1 + x2) / 2 - 3} ${(y1 + y2) / 2} ${x1 + (x2 - x1) * 0.85} ${y1 + (y2 - y1) * 0.85}`,
+    0.6,
+  ),
 ];
 
 /** A leaf clump of the crown: a lobed mass with a leaf seam. */
@@ -84,7 +90,13 @@ const elmsprig = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([36, -50], [40, -30], [38, -14], 14), ...leg([-56, -50], [-62, -30], [-58, -14], 14)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([36, -50], [40, -30], [38, -14], 14),
+      ...leg([-56, -50], [-62, -30], [-58, -14], 14),
+    ),
     px(
       'sapling',
       'body',
@@ -106,7 +118,13 @@ const elmsprig = form({
       turf(-66, 44, -112, -142, 5),
       sub(tuft('accent', [-18, -134], [-22, -152], 4, 30), 0.4),
     ),
-    pc('legs', 'legFN', 4, ...leg([54, -58], [58, -34], [56, -14], 16), ...leg([-44, -60], [-52, -34], [-46, -14], 17)),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([54, -58], [58, -34], [56, -14], 16),
+      ...leg([-44, -60], [-52, -34], [-46, -14], 17),
+    ),
     pc('ear', 'earN', 5, ...earLeaf('base', 'second', [60, -112], [52, -140], 24, -3)),
     px('head', 'head', 6, fur, ...head(80, -80, 42), lw('M58 -112Q66 -118 76 -116', 0.6)),
   ],
@@ -137,7 +155,13 @@ const elmbarrow = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([40, -62], [46, -36], [44, -14], 17), ...leg([-62, -62], [-70, -36], [-64, -14], 18)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([40, -62], [46, -36], [44, -14], 17),
+      ...leg([-62, -62], [-70, -36], [-64, -14], 18),
+    ),
     px(
       'tree',
       'body',
@@ -162,10 +186,23 @@ const elmbarrow = form({
       turf(-80, 50, -130, -162, 6),
       sub(tuft('accent', [8, -150], [12, -168], 3, 24), 0.4),
     ),
-    pc('legs', 'legFN', 5, ...leg([60, -70], [66, -40], [64, -14], 19), ...leg([-50, -72], [-60, -40], [-52, -14], 20)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([60, -70], [66, -40], [64, -14], 19),
+      ...leg([-50, -72], [-60, -40], [-52, -14], 20),
+    ),
     pc('ear', 'earN', 6, ...earLeaf('base', 'second', [72, -136], [62, -162], 24, -3)),
     px('head', 'head', 7, fur, ...head(94, -106, 40)),
-    px('fern', 'head', 5, { role: 'feature' }, ...frond(80, -128, 24, -156, 22), ...frond(88, -136, 40, -184, 20)),
+    px(
+      'fern',
+      'head',
+      5,
+      { role: 'feature' },
+      ...frond(80, -128, 24, -156, 22),
+      ...frond(88, -136, 40, -184, 20),
+    ),
   ],
   eyes: {
     style: 'gentle',
@@ -194,7 +231,13 @@ const elmbastion = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...leg([44, -60], [50, -34], [48, -14], 21), ...leg([-72, -60], [-80, -34], [-74, -14], 22)),
+    pc(
+      'legsF',
+      'legFF',
+      1,
+      ...leg([44, -60], [50, -34], [48, -14], 21),
+      ...leg([-72, -60], [-80, -34], [-74, -14], 22),
+    ),
     px(
       'elm',
       'body',
@@ -231,10 +274,23 @@ const elmbastion = form({
       lw('M-126 -112Q-130 -88 -126 -62', 0.7),
       lw('M-108 -100L-114 -90', 0.6),
     ),
-    pc('legs', 'legFN', 6, ...leg([66, -66], [72, -38], [70, -14], 23), ...leg([-54, -66], [-64, -38], [-56, -14], 24)),
+    pc(
+      'legs',
+      'legFN',
+      6,
+      ...leg([66, -66], [72, -38], [70, -14], 23),
+      ...leg([-54, -66], [-64, -38], [-56, -14], 24),
+    ),
     pc('ear', 'earN', 7, ...earLeaf('base', 'second', [84, -122], [76, -146], 22, -3)),
     px('head', 'head', 8, fur, ...head(104, -88, 36), lw('M84 -116Q92 -122 102 -120', 0.6)),
-    px('fern', 'head', 6, { role: 'feature' }, ...frond(94, -106, 40, -130, 20), ...frond(100, -114, 56, -160, 18)),
+    px(
+      'fern',
+      'head',
+      6,
+      { role: 'feature' },
+      ...frond(94, -106, 40, -130, 20),
+      ...frond(100, -114, 56, -160, 18),
+    ),
   ],
   eyes: {
     style: 'sleepy',

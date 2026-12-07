@@ -6,26 +6,16 @@ const family = 'ammonova';
 const palette = { base: '#36317A', second: '#F2C9C2', accent: '#F3E2A0', extra: '#5C7FB8' };
 const rd = (v: number) => Math.round(v * 10) / 10;
 
-/** A spiral line from the umbilicus outwards: `turns` turns, radius r0 → r1. */
-function spiralLine(cx: number, cy: number, r0: number, r1: number, a0: number, turns: number): string {
-  const n = Math.round(turns * 16);
-  let d = '';
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const a = ((a0 + turns * 360 * t) * Math.PI) / 180;
-    const r = r0 + (r1 - r0) * t;
-    d += `${i ? 'L' : 'M'}${rd(cx + Math.cos(a) * r)} ${rd(cy + Math.sin(a) * r)}`;
-  }
-  return d;
-}
-
 /** Ribs across the outer whorl: short radial seams between radii r0 and r1. */
 const ribs = (cx: number, cy: number, r0: number, r1: number, angles: number[]): Prim[] =>
   angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
     const c = Math.cos(a);
     const s = Math.sin(a);
-    return lw(`M${rd(cx + c * r0)} ${rd(cy + s * r0)}Q${rd(cx + c * (r0 + r1) * 0.5 + s * 6)} ${rd(cy + s * (r0 + r1) * 0.5 - c * 6)} ${rd(cx + c * r1)} ${rd(cy + s * r1)}`, 0.7);
+    return lw(
+      `M${rd(cx + c * r0)} ${rd(cy + s * r0)}Q${rd(cx + c * (r0 + r1) * 0.5 + s * 6)} ${rd(cy + s * (r0 + r1) * 0.5 - c * 6)} ${rd(cx + c * r1)} ${rd(cy + s * r1)}`,
+      0.7,
+    );
   });
 
 /** The shell rim: a circle whose ribs swell into a scalloped keel (`n` scallops, `h` high). */
@@ -41,18 +31,6 @@ function scallopRim(cx: number, cy: number, r: number, n: number, h: number): Pr
     }
   }
   return pa('base', `${d}Z`);
-}
-
-/** Half of a ring of width `w` around (cx, cy), from angle a0 to a1 (degrees), as one closed band. */
-function band(cx: number, cy: number, r: number, w: number, a0: number, a1: number): string {
-  const o: string[] = [];
-  const i: string[] = [];
-  for (let k = 0; k <= 12; k++) {
-    const a = ((a0 + ((a1 - a0) * k) / 12) * Math.PI) / 180;
-    o.push(`${rd(cx + Math.cos(a) * r)} ${rd(cy + Math.sin(a) * r)}`);
-    i.unshift(`${rd(cx + Math.cos(a) * (r - w))} ${rd(cy + Math.sin(a) * (r - w))}`);
-  }
-  return `M${o.join('L')}L${i.join('L')}Z`;
 }
 
 /** A tentacle: a tapering tube ending in a small curl. */
@@ -92,7 +70,14 @@ const ammonova = form({
       2,
       {
         role: 'hook',
-        marking: { kind: 'spots', fill: 'accent', n: 14, size: 0.04, seed: 4, area: [0.02, 0.02, 0.98, 0.98] },
+        marking: {
+          kind: 'spots',
+          fill: 'accent',
+          n: 14,
+          size: 0.04,
+          seed: 4,
+          area: [0.02, 0.02, 0.98, 0.98],
+        },
       },
       scallopRim(-36, -118, 82, 18, 5),
       ...ribs(-42, -114, 60, 84, [140, 165, 190, 215, 240, 265, 290, 315, 340, 5, 30]),

@@ -22,14 +22,6 @@ const family = 'eavehang';
 const palette = { base: '#B89A74', second: '#F1E4C8', accent: '#4A3A30', extra: '#8C9B62' };
 const fur = { surface: 'fur' } as const;
 
-/** A long arm: upper arm and forearm capsules with a shaggy fringe hanging under them. */
-const arm = (sh: [number, number], el0: [number, number], wr: [number, number], r: number, fringe: number) => [
-  ca('base', sh[0], sh[1], el0[0], el0[1], r, r * 0.85),
-  sub(ca('base', el0[0], el0[1], wr[0], wr[1], r * 0.85, r * 0.75), 0.45),
-  sub(tuft('base', [(sh[0] + el0[0]) / 2, (sh[1] + el0[1]) / 2], [(sh[0] + el0[0]) / 2 - fringe, (sh[1] + el0[1]) / 2 + fringe * 0.6], 3, r * 2.2), 0.45),
-  sub(tuft('base', [(el0[0] + wr[0]) / 2, (el0[1] + wr[1]) / 2], [(el0[0] + wr[0]) / 2 - fringe * 0.9, (el0[1] + wr[1]) / 2 + fringe * 0.5], 3, r * 2), 0.45),
-];
-
 const eavehang = form({
   id: 'eavehang',
   family,
@@ -63,7 +55,18 @@ const eavehang = form({
       'legsF',
       'legBF',
       1,
-      ...limb({ hip: [-50, -66], knee: [-56, -36], ankle: [-50, -14], thigh: 18, shin: 12, fill: 'base', foot: 'paw', footFill: 'second', claws: 'accent', toes: 3 }),
+      ...limb({
+        hip: [-50, -66],
+        knee: [-56, -36],
+        ankle: [-50, -14],
+        thigh: 18,
+        shin: 12,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'second',
+        claws: 'accent',
+        toes: 3,
+      }),
     ),
     px(
       'body',
@@ -79,7 +82,18 @@ const eavehang = form({
       'legs',
       'legBN',
       3,
-      ...limb({ hip: [-26, -62], knee: [-28, -32], ankle: [-20, -14], thigh: 20, shin: 13, fill: 'base', foot: 'paw', footFill: 'second', claws: 'accent', toes: 3 }),
+      ...limb({
+        hip: [-26, -62],
+        knee: [-28, -32],
+        ankle: [-20, -14],
+        thigh: 20,
+        shin: 13,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'second',
+        claws: 'accent',
+        toes: 3,
+      }),
     ),
     px(
       'arm',

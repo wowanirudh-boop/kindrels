@@ -18,7 +18,8 @@ export const brief: FamilyBrief = {
   },
   habitats: ['primordial caverns', 'fossil cliffs', 'damp leaf litter under the giant trees'],
   plan: 'myriapod',
-  motion: 'bob idle with the head antennae swaying (Zincrawl and Zincarmada slither); strike attack (Zincarmada slams)',
+  motion:
+    'bob idle with the head antennae swaying (Zincrawl and Zincarmada slither); strike attack (Zincarmada slams)',
   typeLogic:
     'Bug: a many-legged, segmented millipede. Metal: its rings are mineral-hard zinc plates it builds from the ores it eats in the caverns, with brass rivets and bevels.',
   palette: { base: '#5E8C8F', second: '#D6E0DA', accent: '#D4A742', extra: '#2C3E44' },
@@ -42,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['bug', 'metal'],
-      change: 'base: rolled into a full wheel on the ground, only the head and a few legs lifted out of the coil',
+      change:
+        'base: rolled into a full wheel on the ground, only the head and a few legs lifted out of the coil',
       anatomy: ['legs', 'jaws'],
     },
     {

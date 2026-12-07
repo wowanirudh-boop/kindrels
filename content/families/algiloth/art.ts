@@ -1,16 +1,14 @@
-import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   claws,
   el,
   form,
   lf,
-  limb,
   lw,
   motion,
   muzzle,
   pa,
-  pc,
   po,
   provenance,
   px,
@@ -25,29 +23,6 @@ const R = (v: number) => Math.round(v);
 /** Frosted ice-white fur, slate skin, glacier-cyan ice plates, deep slate claws. */
 const palette = { base: '#CFE3EC', second: '#5C6F80', accent: '#5CC8E6', extra: '#2F3B4A' };
 const fur = { surface: 'fur' } as const;
-
-/**
- * A shaggy mass: the back line (an SVG path tail from (x0, y)), then a fringe of pointed,
- * frost-stiffened locks back along the underside, each lock `drop` long.
- */
-function shag(
-  back: string,
-  x0: number,
-  x1: number,
-  y: number,
-  locks: number,
-  drop: number,
-  fill: PaletteSlot = 'base',
-) {
-  const step = (x1 - x0) / locks;
-  let d = `M${x0} ${y}${back}`;
-  for (let i = locks - 1; i >= 0; i--) {
-    const x = x0 + i * step;
-    const dd = drop * (0.75 + 0.25 * Math.sin((i / locks) * Math.PI));
-    d += `Q${R(x + step * 0.8)} ${R(y + dd * 0.5)} ${R(x + step * 0.45)} ${R(y + dd)}Q${R(x + step * 0.3)} ${R(y + dd * 0.4)} ${R(x)} ${R(y)}`;
-  }
-  return pa(fill, `${d}Z`);
-}
 
 /** A hexagonal glacier plate with a facet seam, as a sub-part. */
 const plate = (cx: number, cy: number, r: number, tilt = 0): Prim[] => {
@@ -66,64 +41,27 @@ const plate = (cx: number, cy: number, r: number, tilt = 0): Prim[] => {
 const icicle = (x: number, y: number, len: number, w = 12) =>
   sub(po('accent', R(x - w / 2), y, R(x + w / 2), y, R(x + 1), y + len), 0.45);
 
-/** A thick plantigrade hind leg with a long sole and blunt claws. */
-const hindLeg = (hip: XY, knee: XY, ankle: XY, t: number) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.72,
-    fill: 'second',
-    foot: 'sole',
-    footFill: 'second',
-    footLen: t * 2.6,
-    toes: 3,
-    claws: 'extra',
-  });
-
 /**
- * A foreleg walked on the knuckles: a shaggy upper arm, a thick forearm, a knuckle pad on the
- * ground and three long hooked claws curled back under the hand.
+ * Three huge, slim hooked claws from a hand at (x, y): each a tapering curve `len` long pointing
+ * `angle` degrees and bending by `hook` (a fraction of its length), roots `spread` apart.
  */
-const foreLeg = (sh: XY, el0: XY, wr: XY, t: number, near: boolean): Prim[] => [
-  ca('base', sh[0], sh[1], el0[0], el0[1], t, t * 0.9),
-  sub(ca('second', el0[0], el0[1], wr[0], wr[1], t * 0.9, t * 0.8), 0.5),
-  sub(el('second', wr[0] + 4, -12, t * 0.95, 12), 0.5),
-  ...(near
-    ? [sub(tuft('base', [el0[0] - 2, el0[1] - 6], [el0[0] - 6, el0[1] + 26], 3, t * 1.6, false), 0.45)]
-    : []),
-  ...claws(
-    'extra',
-    [
-      [wr[0] + t * 0.9, -14],
-      [wr[0] + t * 0.5, -8],
-      [wr[0] + t * 0.05, -6],
-    ],
-    near ? 30 : 24,
-    176,
-    0.35,
-  ),
-];
-
-/** The near foreleg lifted mid-step: shaggy arm, thick forearm, and three long claws hooked down. */
-const liftLeg = (sh: XY, el0: XY, wr: XY, t: number): Prim[] => [
-  ca('base', sh[0], sh[1], el0[0], el0[1], t, t * 0.9),
-  sub(ca('second', el0[0], el0[1], wr[0], wr[1], t * 0.85, t * 0.7), 0.5),
-  sub(tuft('base', [el0[0] - 10, el0[1] - 18], [el0[0] - 6, el0[1] + 18], 3, t * 1.8, false), 0.45),
-  sub(el('second', wr[0] + 6, wr[1] + 4, t * 0.85, t * 0.62, 20), 0.5),
-  ...claws(
-    'extra',
-    [
-      [wr[0] + 12, wr[1] + 8],
-      [wr[0] + 2, wr[1] + 13],
-      [wr[0] - 8, wr[1] + 13],
-    ],
-    38,
-    78,
-    0.45,
-  ),
-];
+const hooks = (x: number, y: number, angle: number, len: number, hook: number, spread: XY): Prim[] =>
+  [0, 1, 2].map((k) => {
+    const bx = x + spread[0] * k;
+    const by = y + spread[1] * k;
+    const a = (angle * Math.PI) / 180;
+    const [ux, uy, nx, ny] = [Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a)];
+    const l = len * (1 - 0.12 * k);
+    const P = (u: number, v: number) => `${R(bx + ux * u + nx * v)} ${R(by + uy * u + ny * v)}`;
+    const w = 7;
+    return sub(
+      pa(
+        'extra',
+        `M${P(0, -w)}Q${P(l * 0.7, -w + l * hook * 0.2)} ${P(l, l * hook)}Q${P(l * 0.55, w + l * hook * 0.35)} ${P(0, w)}Z`,
+      ),
+      0.4,
+    );
+  });
 
 const algiloth = form({
   id: 'algiloth',
@@ -133,8 +71,18 @@ const algiloth = form({
   palette,
   surface: 'fur',
   pieces: [
-    pc('legsF', 'legFF', 1, ...foreLeg([30, -120], [50, -76], [52, -28], 17, false)),
-    pc('legBF', 'legBF', 1, ...hindLeg([-74, -100], [-66, -60], [-72, -16], 20)),
+    // Far arm resting knuckle-down: shaggy upper arm, slate forearm, knuckle pad, claws curled back.
+    px(
+      'armF',
+      'armF',
+      1,
+      fur,
+      ca('base', 30, -158, 58, -104, 19, 17),
+      sub(ca('second', 58, -104, 70, -30, 16, 14), 0.5),
+      sub(el('second', 76, -14, 20, 13), 0.5),
+      ...hooks(86, -22, 30, 26, 0.4, [-10, 2]),
+    ),
+    // A thick tail propped on the ground behind like a tripod leg.
     px(
       'tail',
       'tail1',
@@ -143,75 +91,118 @@ const algiloth = form({
       pa(
         'base',
         tube([
-          [-80, -112, 30],
-          [-108, -70, 24],
-          [-120, -30, 17],
-          [-104, -12, 12],
+          [-52, -70, 30],
+          [-82, -40, 24],
+          [-102, -16, 18],
+          [-114, -12, 12],
         ]),
       ),
-      sub(tuft('base', [-112, -70], [-128, -62], 3, 26, false), 0.45),
+      sub(tuft('base', [-80, -58], [-100, -74], 4, 34, false), 0.45),
     ),
-    px('legBN', 'legBN', 2, fur, ...hindLeg([-54, -96], [-38, -58], [-46, -16], 24)),
+    // Pear-shaped body sitting back on wide hips, slimmer upper chest leaning forward.
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'second', depth: 0.1 } },
-      shag('Q-104 -150 -76 -178Q-40 -204 4 -186Q40 -168 56 -138Q72 -118 68 -96', -94, 68, -84, 7, 34),
-      lw('M-74 -142Q-62 -128 -70 -112', 0.7),
-      lw('M-28 -152Q-16 -136 -24 -120', 0.7),
-      lw('M14 -144Q26 -130 18 -114', 0.7),
+      { ...fur, belly: { fill: 'second', depth: 0.08 } },
+      pa(
+        'base',
+        'M10 -214Q44 -206 46 -168Q50 -130 60 -96Q70 -52 44 -30Q-6 -14 -56 -26Q-96 -42 -94 -92Q-90 -142 -54 -174Q-24 -206 10 -214Z',
+      ),
+      sub(tuft('base', [-88, -80], [-112, -90], 4, 40, false), 0.45),
+      sub(tuft('base', [-60, -168], [-84, -170], 3, 30, false), 0.45),
+      lw('M-40 -130Q-30 -112 -38 -96', 0.7),
+      lw('M0 -170Q10 -154 2 -138', 0.7),
+      lw('M28 -112Q38 -96 30 -80', 0.7),
     ),
-    px(
-      'fringe',
-      'body',
-      4,
-      { role: 'feature', surface: 'gel' },
-      icicle(-74, -60, 22),
-      icicle(-26, -56, 26),
-      icicle(20, -58, 22),
-    ),
+    // Glacier plates along the spine (hook).
     px(
       'plates',
       'crest',
-      4,
+      2,
       { role: 'hook', surface: 'gel' },
-      ...plate(-78, -176, 19, 18),
-      ...plate(-42, -198, 23, 6),
-      ...plate(-2, -190, 21, -10),
-      ...plate(30, -166, 17, -24),
+      ...plate(-92, -112, 20, 30),
+      ...plate(-76, -150, 22, 18),
+      ...plate(-48, -186, 22, 8),
+      ...plate(-12, -212, 19, -4),
     ),
+    // Big haunch and a flat hind foot with blunt claws.
+    px(
+      'legs',
+      'legFN',
+      4,
+      fur,
+      sub(el('base', -14, -58, 50, 38, -8), 0.55),
+      sub(tuft('base', [-36, -26], [-44, -4], 4, 44, false), 0.45),
+      sub(el('second', 22, -12, 34, 12), 0.5),
+      lw('M42 -22L44 -4', 0.7),
+      lw('M30 -23L31 -3', 0.7),
+      ...claws(
+        'extra',
+        [
+          [54, -14],
+          [46, -10],
+        ],
+        14,
+        10,
+        0.3,
+      ),
+    ),
+    // Icicle fringe along the belly line.
+    px(
+      'fringe',
+      'body',
+      5,
+      { role: 'feature', surface: 'gel' },
+      icicle(50, -92, 22),
+      icicle(40, -66, 20, 11),
+      icicle(28, -46, 16, 11),
+    ),
+    // Small head on a forward neck: short blunt snout, slate mask band round the eyes.
     px(
       'head',
       'head',
       6,
       fur,
-      el('base', 84, -134, 34, 28, 10),
-      sub(tuft('base', [62, -150], [44, -172], 3, 30, false), 0.45),
-      sub(el('second', 114, -120, 28, 17, 28), 0.5),
-      ...muzzle('second', 128, -106, 13, 11, { nose: 'extra', rot: 34 }),
-      sub(lf('second', 70, -142, 112, -130, 13, 2), 0.45),
-      sub(el('second', 66, -156, 10, 8, -30), 0.45),
+      ca('base', 26, -190, 56, -196, 22, 20),
+      el('base', 66, -200, 28, 23, 6),
+      sub(tuft('base', [44, -214], [30, -232], 3, 24, false), 0.45),
+      sub(lf('second', 46, -208, 92, -200, 12, 2), 0.45),
+      ...muzzle('second', 88, -186, 14, 12, { nose: 'extra', rot: 16 }),
+      sub(el('second', 46, -218, 8, 7, -30), 0.45),
     ),
-    px('legs', 'legFN', 7, { ...fur, role: 'feature' }, ...liftLeg([48, -104], [76, -66], [108, -58], 20)),
+    // Near arm raised, hooking: shaggy upper arm with a frost fringe, slate forearm, three huge claws.
+    px(
+      'armN',
+      'armN',
+      7,
+      { ...fur, role: 'feature' },
+      ca('base', 22, -162, 66, -130, 22, 19),
+      sub(tuft('base', [40, -134], [36, -104], 4, 36, false), 0.45),
+      sub(ca('second', 66, -130, 96, -150, 17, 14), 0.5),
+      sub(el('second', 100, -150, 15, 13, -30), 0.5),
+      icicle(64, -112, 18, 11),
+      ...hooks(110, -152, 60, 44, 0.45, [-12, 6]),
+    ),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [90, -138],
-      [104, -134],
+      [66, -206],
+      [80, -204],
     ],
-    size: 22,
+    size: 20,
     lid: 0.15,
   },
-  head: [88, -130],
-  mouth: [128, -100],
-  center: [-14, -120],
-  k: 0.84,
-  dx: 2,
+  head: [66, -200],
+  mouth: [94, -180],
+  center: [-20, -110],
+  k: 0.94,
+  dx: -6,
+  dy: -2,
   motion: motion('breathe', 'slam', 0.28, 0.02),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
-  hook: 'a row of hexagonal glacier plates set in the frosted fur of a huge ground sloth',
+  hook: 'a row of hexagonal glacier plates along the spine of a huge frosted ground sloth sitting back on its tail',
 });
 
 export default {

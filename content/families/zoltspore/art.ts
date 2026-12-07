@@ -1,28 +1,31 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lf, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'zoltspore';
-/** Acid yellow-green flesh and warts, a violet cap, electric cyan sparks, dark plum gills. */
-const palette = { base: '#B5C93A', second: '#7A3FA0', accent: '#7CEFF5', extra: '#3E2450' };
+/** Acid yellow-green flesh and warts, a violet cap, electric yellow sparks, dark plum gills. */
+const palette = { base: '#B5C93A', second: '#7A3FA0', accent: '#FFE53B', extra: '#3E2450' };
 const rd = (v: number) => Math.round(v * 10) / 10;
 
-/** The spark fringe: a zigzag of sharp sparks hanging from the gill rim between x0 and x1. */
-function sparks(x0: number, x1: number, y: (x: number) => number, n: number, drop: number): Prim {
-  const top: number[] = [];
-  const zig: number[] = [];
-  const step = (x1 - x0) / n;
-  for (let i = 0; i <= n; i++) {
-    const x = x0 + i * step;
-    top.unshift(rd(x), rd(y(x) - 6));
-    if (i < n) {
-      const xm = x + step * 0.55;
-      const d = drop * (i % 2 ? 0.7 : 1);
-      zig.push(rd(x), rd(y(x) + 4), rd(xm - 4), rd(y(xm) + d * 0.55), rd(xm + 3), rd(y(xm) + d * 0.45), rd(xm), rd(y(xm) + d));
-    }
+/** A spark: a zigzag bolt with mitred corners, half-width tapering from w0 to w1. */
+function bolt(pts: [number, number][], w0: number, w1: number): Prim {
+  const left: number[] = [];
+  const right: number[] = [];
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pts[i] as [number, number];
+    const [ax, ay] = pts[Math.max(0, i - 1)] as [number, number];
+    const [bx, by] = pts[Math.min(n - 1, i + 1)] as [number, number];
+    const l = Math.hypot(bx - ax, by - ay) || 1;
+    const w = (w0 + ((w1 - w0) * i) / (n - 1)) / 2;
+    left.push(rd(x - ((by - ay) / l) * w), rd(y + ((bx - ax) / l) * w));
+    right.unshift(rd(y - ((bx - ax) / l) * w));
+    right.unshift(rd(x + ((by - ay) / l) * w));
   }
-  zig.push(rd(x1), rd(y(x1) + 4));
-  return po('accent', ...zig, ...top);
+  return po('accent', ...left, ...right);
 }
+
+/** Mirror a bolt's points about x = 0. */
+const mx = (pts: [number, number][]): [number, number][] => pts.map(([x, y]) => [-x, y]);
 
 /** A wart: an acid bulb standing on the cap. */
 const wart = (x: number, y: number, r: number) => sub(ci('base', x, y, r), 0.45);
@@ -34,8 +37,6 @@ const foot = (x: number, dir: 1 | -1): Prim[] => [
   el('base', x, -12, 24, 13),
   lw(`M${x + dir * 8} -18L${x + dir * 12} -6`, 0.6),
 ];
-
-const rim = (x: number) => -146 + 16 * (1 - (x / 98) ** 2);
 
 const zoltspore = form({
   id: 'zoltspore',
@@ -51,27 +52,34 @@ const zoltspore = form({
       'body',
       2,
       { surface: 'matte' },
-      pa('base', 'M-34 -144Q-38 -104 -50 -66Q-64 -24 -40 -12L42 -12Q64 -24 52 -66Q40 -104 34 -144Z'),
-      lw('M-22 -66Q-28 -40 -24 -20', 0.6),
-      lw('M26 -62Q32 -40 28 -20', 0.6),
+      pa('base', 'M-38 -144Q-44 -104 -58 -66Q-72 -22 -44 -12L46 -12Q72 -22 60 -66Q46 -104 38 -144Z'),
+      sub(
+        pa(
+          'base',
+          'M-66 -40Q-58 -54 -46 -44Q-36 -56 -24 -46Q-12 -58 0 -48Q12 -58 24 -46Q36 -56 48 -44Q60 -54 68 -40Q72 -18 46 -12L-44 -12Q-70 -18 -66 -40Z',
+        ),
+        0.5,
+      ),
+      lw('M-22 -110Q-28 -90 -26 -70', 0.6),
+      lw('M26 -110Q30 -90 28 -70', 0.6),
       lw('M-6 -66Q4 -60 14 -66', 0.8),
-      ca('base', -44, -76, -72, -54, 10, 8),
+      ca('base', -52, -76, -80, -52, 10, 8),
       ...claws(
         'base',
         [
-          [-74, -50],
-          [-68, -46],
+          [-82, -48],
+          [-76, -44],
         ],
         12,
         120,
         -0.3,
       ),
-      ca('base', 46, -76, 74, -52, 10, 8),
+      ca('base', 54, -76, 82, -50, 10, 8),
       ...claws(
         'base',
         [
-          [76, -48],
-          [70, -44],
+          [84, -46],
+          [78, -42],
         ],
         12,
         60,
@@ -83,21 +91,66 @@ const zoltspore = form({
       'crest',
       3,
       { surface: 'glossy' },
-      wart(-62, -206, 12),
-      wart(-8, -232, 14),
-      wart(48, -216, 11),
-      pa('second', 'M-104 -146Q-102 -230 0 -232Q102 -230 104 -146Q0 -126 -104 -146Z'),
-      sub(ci('base', -30, -196, 11), 0.45),
-      sub(ci('base', 24, -186, 9), 0.45),
-      sub(ci('base', 70, -170, 8), 0.45),
-      sub(ci('base', -78, -166, 8), 0.45),
-      sub(pa('extra', 'M-98 -146Q0 -126 98 -146Q88 -126 0 -114Q-88 -126 -98 -146Z'), 0.5),
-      lw('M-60 -132L-54 -122', 0.6),
-      lw('M-20 -126L-18 -116', 0.6),
-      lw('M20 -126L18 -116', 0.6),
-      lw('M60 -132L54 -122', 0.6),
+      wart(-54, -200, 12),
+      wart(-6, -220, 13),
+      wart(44, -206, 11),
+      pa('second', 'M-92 -146Q-90 -218 0 -220Q90 -218 92 -146Q0 -128 -92 -146Z'),
+      sub(ci('base', -26, -188, 10), 0.45),
+      sub(ci('base', 22, -180, 9), 0.45),
+      sub(ci('base', 62, -166, 8), 0.45),
+      sub(ci('base', -68, -164, 8), 0.45),
+      sub(pa('extra', 'M-86 -146Q0 -128 86 -146Q78 -128 0 -118Q-78 -128 -86 -146Z'), 0.5),
+      lw('M-54 -134L-48 -124', 0.6),
+      lw('M-18 -128L-16 -120', 0.6),
+      lw('M18 -128L16 -120', 0.6),
+      lw('M54 -134L48 -124', 0.6),
     ),
-    px('gills', 'crest', 4, { surface: 'gel', role: 'hook' }, sparks(-92, 92, rim, 8, 26)),
+    px(
+      'sparks',
+      'crest',
+      4,
+      { surface: 'gel', role: 'hook' },
+      bolt(
+        [
+          [84, -144],
+          [104, -130],
+          [96, -120],
+          [120, -100],
+        ],
+        14,
+        10,
+      ),
+      bolt(
+        mx([
+          [84, -144],
+          [104, -130],
+          [96, -120],
+          [120, -100],
+        ]),
+        14,
+        10,
+      ),
+      bolt(
+        [
+          [58, -134],
+          [64, -116],
+          [56, -110],
+          [66, -90],
+        ],
+        13,
+        10,
+      ),
+      bolt(
+        mx([
+          [58, -134],
+          [64, -116],
+          [56, -110],
+          [66, -90],
+        ]),
+        13,
+        10,
+      ),
+    ),
   ],
   eyes: {
     style: 'stern',
@@ -113,8 +166,9 @@ const zoltspore = form({
   center: [0, -80],
   motion: motion('sway', 'slam', 0.45, 0.03),
   anatomy: ['legs', 'roots', 'hands'],
-  hook: 'a fringe of cyan sparks crackling from the gills under its violet cap',
-  k: 1,
+  hook: 'zigzag yellow sparks crackling from the gills under its violet cap',
+  k: 0.95,
+  dy: -2,
 });
 
 export default {

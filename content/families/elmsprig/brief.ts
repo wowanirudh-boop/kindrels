@@ -19,9 +19,9 @@ export const brief: FamilyBrief = {
   },
   habitats: ['ancient grassland burrows', 'giant-tree forest edges', 'hedge banks between fields'],
   plan: 'quadruped',
-  motion: 'breathe idle with the tree swaying slowly; lunge attack (Elmbastion slams with its rump)',
+  motion: 'breathe idle with the tree swaying slowly; lunge attack (Elmbastion slams with its bark rump)',
   typeLogic:
-    'Grass throughout: the turf, the roots and the tree are part of its body, and it digs to plant seeds. It stays a single type because the line is about growing, not changing element.',
+    'Grass throughout: the turf, the fern fronds and the tree are part of its body, and it digs to plant seeds. It stays a single type because the line is about growing, not changing element.',
   palette: { base: '#6E9A3E', second: '#5C3F2A', accent: '#B5D85A', extra: '#EADCB4' },
   typeCueSlot: 'base',
   shapeCues: { grass: 'leaf ovals and leafy sprouts; a sapling, then a lobed elm crown, on a turf saddle' },
@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass'],
-      change: 'base: a round, low wombat with a small bark rump patch and a three-leaf sapling on its turf saddle',
+      change:
+        'base: a round, low wombat with a small bark rump patch and a three-leaf sapling on its turf saddle',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -51,8 +52,9 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['grass'],
-      change: 'longer and heavier; the sapling becomes a forked young elm, and adds bark roots draping down its flanks',
-      anatomy: ['legs', 'jaws', 'claws', 'roots'],
+      change:
+        'longer and heavier; the sapling becomes a forked young elm, and adds a mane of two fern fronds sweeping back from its brow',
+      anatomy: ['legs', 'jaws', 'claws'],
     },
     {
       formId: formId('elmbastion'),
@@ -63,8 +65,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'a massive low digger carrying a whole vase-crowned elm; adds the bastion: its rump grows into a plated bark shield that plugs burrows',
-      anatomy: ['legs', 'jaws', 'claws', 'roots'],
+        'a massive low digger carrying a whole vase-crowned elm; adds the bastion: its rump grows into a furrowed bark shield that plugs burrows',
+      anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
   lookAlikeWatch: [
@@ -72,7 +74,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a quadruped with a plant bulb on its back (no bulb or flower: a tree with a trunk grows from a turf saddle); a big tortoise carrying a tree (furred mammal, no shell, the tree leans off a turf bank, the rump is bark).',
     'The face stays a wombat (broad square muzzle, big nose, small ears), never a frog or reptile.',
   ],
-  nameNotes: 'Elm + sprig; elm + barrow (a burrow mound); elm + bastion (the rump that holds the burrow). Shared root: "elm".',
+  nameNotes:
+    'Elm + sprig; elm + barrow (a burrow mound); elm + bastion (the rump that holds the burrow). Shared root: "elm".',
   alternates: ['Turfwomb', 'Elmdelve'],
   lore: 'Old Elmbastions sleep so long in one place that travellers mistake them for a copse on a bank.',
 };

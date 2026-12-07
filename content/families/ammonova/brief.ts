@@ -35,7 +35,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['astra'],
-      change: 'single form: shell up and behind, the hooded head and tentacles reaching forward, swimming low',
+      change:
+        'single form: shell up and behind, the hooded head and tentacles reaching forward, swimming low',
       anatomy: ['shell', 'tentacles', 'floating'],
     },
   ],

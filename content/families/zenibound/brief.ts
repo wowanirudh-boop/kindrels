@@ -18,7 +18,9 @@ export const brief: FamilyBrief = {
     'Astra: it is active only under the stars and leaps as if weightless; its fur carries constellation dots and its tail tuft is an orbit ring around a pale star.',
   palette: { base: '#5B4B9A', second: '#E9E1F4', accent: '#F4E39A', extra: '#2E2552' },
   typeCueSlot: 'accent',
-  shapeCues: { astra: 'an orbit ring at the tail tip, dot clusters on indigo fur, a pale star at the orbit centre' },
+  shapeCues: {
+    astra: 'an orbit ring at the tail tip, dot clusters on indigo fur, a pale star at the orbit centre',
+  },
   hook: 'a very long tail curving up behind it, ending in a tilted hoop of pale fur around a gold star',
   anchors: [
     'two towering ears with lavender linings',
@@ -34,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['astra'],
-      change: 'single form: crouched on long hind feet, tiny clawed hands, ears high, the orbit tail raised behind',
+      change:
+        'single form: crouched on long hind feet, tiny clawed hands, ears high, the orbit tail raised behind',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],
