@@ -29,7 +29,11 @@ export const brief: FamilyBrief = {
     water: 'a teardrop diving body and a finned paddle tail with fin rays',
   },
   hook: 'long scythe-crescent wings with navy primaries that reach far past the tail',
-  anchors: ['sky-blue back with a cream throat and chest', 'small gold bill with a wide gape line', 'forked tail'],
+  anchors: [
+    'sky-blue back with a cream throat and chest',
+    'small gold bill with a wide gape line',
+    'forked tail',
+  ],
   eyes: 'round, dark and alert, set high at the front of a flat-crowned head',
   stages: [
     {
@@ -39,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['air'],
-      change: 'base: a round fledgling perched on tiny gold feet, its long scythe wings folded and crossing past a short forked tail',
+      change:
+        'base: a round fledgling perched on tiny gold feet, its long scythe wings folded and crossing past a short forked tail',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -50,7 +55,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['air'],
-      change: 'takes to the air: a slim torpedo body, one scythe wing up and one down mid-beat, a long forked tail',
+      change:
+        'takes to the air: a slim torpedo body, one scythe wing up and one down mid-beat, a long forked tail',
       anatomy: ['beak', 'wings', 'legs', 'floating'],
     },
     {
@@ -61,7 +67,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['air'],
-      change: 'climbs steeply with both huge scythe wings raised in a crescent V; adds swept-back gale crest plumes; streamer tail',
+      change:
+        'climbs steeply with both huge scythe wings raised in a crescent V; adds swept-back gale crest plumes; streamer tail',
       anatomy: ['beak', 'wings', 'legs', 'floating'],
     },
     {
@@ -72,9 +79,11 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['water'],
-      change: 'a deeper water-blue diver: folds its scythe wings back like a dart and plunges head first; the forked tail becomes a finned paddle',
+      change:
+        'a deeper water-blue diver: folds its scythe wings back like a dart and plunges head first; the forked tail becomes a finned paddle',
       anatomy: ['beak', 'wings', 'legs', 'fins', 'floating'],
-      branchNote: 'Suggested condition: evolves from Rushwing when it levels up while flying through the gravity waterfall on Sky Shelf.',
+      branchNote:
+        'Suggested condition: evolves from Rushwing when it levels up while flying through the gravity waterfall on Sky Shelf.',
     },
   ],
   lookAlikeWatch: [
@@ -82,7 +91,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a small blue swallow with a red face (no red anywhere); a storm bird with lightning feathers.',
     'Rushfall must stay a bird: wings and bill kept, only the tail becomes finned.',
   ],
-  nameNotes: 'Rush (a rushing gust) + -et; rush + wing; rush + gale; rush + fall (waterfall). Shared morpheme "rush".',
+  nameNotes:
+    'Rush (a rushing gust) + -et; rush + wing; rush + gale; rush + fall (waterfall). Shared morpheme "rush".',
   alternates: ['Rushkit', 'Rushdart', 'Rushplunge'],
   lore: 'Gondola crews say a cable is safe while Rushets nest under the car; they leave a day before a cable fails.',
 };

@@ -93,7 +93,8 @@ export const brief: FamilyBrief = {
     'The horns are straight copper rods with ball tips, not antlers and not swept-back spikes.',
     'Archetypes avoided: a purple sea dragon; a lightning wolf; a dragon carrying a battery.',
   ],
-  nameNotes: 'Rheo (flow, as in rheostat) + kit; rheo + drake; rheo + storm; rheo + blaze. Shared "rheo" root.',
+  nameNotes:
+    'Rheo (flow, as in rheostat) + kit; rheo + drake; rheo + storm; rheo + blaze. Shared "rheo" root.',
   alternates: ['Rheoling', 'Rheowyrm'],
   lore: 'Gondola masts on the stormy side of Sky Shelf are capped with copper balls, so that the Rheostorms perch there instead of on the cabins.',
 };

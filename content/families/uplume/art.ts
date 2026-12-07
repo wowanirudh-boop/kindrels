@@ -3,9 +3,9 @@ import {
   ca,
   ci,
   el,
+  feathers,
   form,
   jointLeg,
-  lf,
   lw,
   mk,
   motion,
@@ -22,20 +22,20 @@ const family = 'uplume';
 const palette = { base: '#DCE8F2', second: '#6F87B5', accent: '#F0A85A', extra: '#34436E' };
 const fur = { surface: 'fur' } as const;
 
-/** A feathery comb antenna: an amber blade with a central rachis line. */
-const antenna = (x: number, y: number, tx: number, ty: number, bend: number) => {
-  const mx = (x + tx) / 2 + bend * 0.5;
-  const my = (y + ty) / 2;
-  return [
-    lf('accent', x, y, tx, ty, 18, bend),
-    lw(`M${x} ${y}Q${mx} ${my} ${tx} ${ty}`, 0.6),
-    lw(`M${mx - 8} ${my + 6}L${mx + 8} ${my - 4}`, 0.6),
-    lw(`M${(mx + tx) / 2 - 7} ${(my + ty) / 2 + 5}L${(mx + tx) / 2 + 7} ${(my + ty) / 2 - 3}`, 0.6),
-  ];
-};
+/** A plumed antenna: a fan of three slim amber barbs from the base, like a small feather. */
+const antenna = (x: number, y: number, a: number, len: number) => [
+  ...feathers('accent', [x, y], a - 14, a + 14, 3, len, 12, { line: 0.45 }),
+  lw(
+    `M${x} ${y}L${Math.round(x + Math.cos((a * Math.PI) / 180) * len * 0.9)} ${Math.round(y + Math.sin((a * Math.PI) / 180) * len * 0.9)}`,
+    0.6,
+  ),
+];
 
 /** An eyespot: an amber ring with a navy pupil. */
-const eyespot = (x: number, y: number, rr: number) => [mk(ci('accent', x, y, rr)), mk(ci('extra', x, y, Math.max(5.5, rr * 0.45)))];
+const eyespot = (x: number, y: number, rr: number) => [
+  mk(ci('accent', x, y, rr)),
+  mk(ci('extra', x, y, Math.max(5.5, rr * 0.45))),
+];
 
 const uplume = form({
   id: 'uplume',
@@ -51,7 +51,10 @@ const uplume = form({
       pa('base', 'M14 -136C24 -196 52 -232 100 -238C106 -196 80 -150 30 -122Z'),
       sub(pa('second', 'M84 -236C100 -238 106 -222 102 -204C88 -206 80 -220 84 -236Z'), 0.5),
       lw('M22 -140Q52 -188 92 -228', 0.6),
-      pa('base', 'M6 -112C10 -96 -2 -84 -10 -76C-24 -54 -40 -30 -62 -8C-52 -40 -46 -64 -40 -86C-30 -102 -12 -110 6 -112Z'),
+      pa(
+        'base',
+        'M6 -112C10 -96 -2 -84 -10 -76C-24 -54 -40 -30 -62 -8C-52 -40 -46 -64 -40 -86C-30 -102 -12 -110 6 -112Z',
+      ),
     ),
     pc(
       'legs',
@@ -106,7 +109,10 @@ const uplume = form({
       'wingN',
       5,
       {},
-      pa('base', 'M6 -138C-34 -200 -76 -240 -120 -236C-126 -190 -114 -150 -80 -132C-50 -124 -20 -124 4 -126Z'),
+      pa(
+        'base',
+        'M6 -138C-34 -200 -76 -240 -120 -236C-126 -190 -114 -150 -80 -132C-50 -124 -20 -124 4 -126Z',
+      ),
       mk(pa('second', 'M-120 -236C-126 -190 -114 -150 -80 -132L-84 -150C-104 -170 -108 -200 -102 -234Z')),
       ...eyespot(-70, -190, 15),
       lw('M2 -132L-110 -226', 0.6),
@@ -118,8 +124,8 @@ const uplume = form({
       'head',
       6,
       fur,
-      ...antenna(42, -168, 84, -226, -14),
-      ...antenna(30, -170, 40, -238, -12),
+      ...antenna(46, -166, -40, 64),
+      ...antenna(30, -170, -100, 64),
       ci('base', 40, -150, 24),
       sub(tuft('base', [22, -150], [4, -142], 3, 26), 0.45),
     ),

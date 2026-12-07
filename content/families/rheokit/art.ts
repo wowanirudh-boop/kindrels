@@ -1,5 +1,21 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, limb, lw, motion, muzzle, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  limb,
+  lw,
+  motion,
+  muzzle,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'rheokit';
 /** Indigo hide, pale lavender belly and wings, yellow spark, copper rods and rings. */
@@ -11,10 +27,32 @@ type T = [number, number, number];
 const rd = (v: number) => Math.round(v * 10) / 10;
 const hide = { surface: 'glossy' } as const;
 const belly = { ...hide, belly: { fill: 'second', depth: 0.3 } } as const;
+const kitBelly = { ...hide, belly: { fill: 'second', depth: 0.45 } } as const;
 
 /** A four-point spark. */
 const spark = (x: number, y: number, r: number) =>
-  sub(po('accent', x, y - r, x + r * 0.3, y - r * 0.3, x + r, y, x + r * 0.3, y + r * 0.3, x, y + r, x - r * 0.3, y + r * 0.3, x - r, y, x - r * 0.3, y - r * 0.3), 0.4);
+  sub(
+    po(
+      'accent',
+      x,
+      y - r,
+      x + r * 0.3,
+      y - r * 0.3,
+      x + r,
+      y,
+      x + r * 0.3,
+      y + r * 0.3,
+      x,
+      y + r,
+      x - r * 0.3,
+      y + r * 0.3,
+      x - r,
+      y,
+      x - r * 0.3,
+      y - r * 0.3,
+    ),
+    0.4,
+  );
 
 /** A lightning-rod horn: a copper rod from (x, y) at `ang` degrees, a collar and a ball tip. */
 function rod(x: number, y: number, len: number, ang: number, r = 7.5, tip: 'extra' | 'accent' = 'extra') {
@@ -23,7 +61,7 @@ function rod(x: number, y: number, len: number, ang: number, r = 7.5, tip: 'extr
   const [cx, cy] = [rd(x + Math.cos(a) * len * 0.35), rd(y + Math.sin(a) * len * 0.35)];
   return [
     ca('extra', x, y, tx, ty, r + 1.5, r),
-    sub(el('extra', cx, cy, r + 4, 7.5, ang + 90), 0.45),
+    sub(el('extra', cx, cy, r + 2.5, 7.5, ang + 90), 0.45),
     sub(ci(tip, tx, ty, rd(r * 1.55)), 0.45),
   ];
 }
@@ -49,7 +87,10 @@ function wing(sh: XY, wr: XY, tips: XY[], back: XY, w = 9) {
   for (let i = 1; i < all.length; i++) {
     const a = all[i - 1] as XY;
     const b = all[i] as XY;
-    const m: XY = [rd((a[0] + b[0]) / 2 + (wr[0] - (a[0] + b[0]) / 2) * 0.22), rd((a[1] + b[1]) / 2 + (wr[1] - (a[1] + b[1]) / 2) * 0.22)];
+    const m: XY = [
+      rd((a[0] + b[0]) / 2 + (wr[0] - (a[0] + b[0]) / 2) * 0.22),
+      rd((a[1] + b[1]) / 2 + (wr[1] - (a[1] + b[1]) / 2) * 0.22),
+    ];
     d += `Q${P(m)} ${P(b)}`;
   }
   return [
@@ -64,12 +105,27 @@ function wing(sh: XY, wr: XY, tips: XY[], back: XY, w = 9) {
 const dhead = (x: number, y: number, s: number, rot: number) => [
   el('base', x, y, 30 * s, 24 * s, rot),
   ...muzzle('base', rd(x + 30 * s), rd(y + 7 * s), rd(26 * s), rd(15 * s), { rot }),
-  lw(`M${rd(x - 2 * s)} ${rd(y - 16 * s)}Q${rd(x + 12 * s)} ${rd(y - 22 * s)} ${rd(x + 26 * s)} ${rd(y - 14 * s)}`, 0.7),
+  lw(
+    `M${rd(x - 2 * s)} ${rd(y - 16 * s)}Q${rd(x + 12 * s)} ${rd(y - 22 * s)} ${rd(x + 26 * s)} ${rd(y - 14 * s)}`,
+    0.7,
+  ),
 ];
 
 /** A clawed leg. */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1 = 1) =>
-  limb({ hip, knee, ankle, thigh: t, shin: t * 0.7, fill: 'base', foot: 'paw', toes: 3, claws: 'extra', footLen: t * 2.2, dir });
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.7,
+    fill: 'base',
+    foot: 'paw',
+    toes: 3,
+    claws: 'extra',
+    footLen: t * 2.2,
+    dir,
+  });
 
 const rheokit = form({
   id: 'rheokit',
@@ -79,21 +135,81 @@ const rheokit = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('wingF', 'wingF', 1, hide, ...wing([-6, -118], [-34, -156], [[-74, -160], [-66, -132]], [-30, -112], 7.5)),
-    px('tail', 'tail1', 2, { ...hide, role: 'hook' }, ...tail([[-50, -30, 15], [-88, -18, 12], [-118, -32, 9], [-124, -64, 7]], [2]), spark(-124, -80, 14)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      hide,
+      ...wing(
+        [-6, -118],
+        [-34, -156],
+        [
+          [-74, -160],
+          [-66, -132],
+        ],
+        [-30, -112],
+        7.5,
+      ),
+    ),
+    px(
+      'tail',
+      'tail1',
+      2,
+      { ...hide, role: 'hook' },
+      ...tail(
+        [
+          [-50, -30, 15],
+          [-88, -18, 12],
+          [-118, -32, 9],
+          [-124, -64, 7],
+        ],
+        [2],
+      ),
+      spark(-124, -80, 14),
+    ),
     px('legsF', 'legFF', 2, hide, ...leg([10, -80], [14, -48], [12, -16], 11)),
     px(
       'body',
       'body',
       3,
-      belly,
+      kitBelly,
       pa('base', 'M-64 -18Q-84 -70 -44 -112Q-12 -134 22 -120Q54 -100 48 -60Q42 -18 0 -12Z'),
       lw('M-6 -116Q8 -100 6 -84', 0.6),
     ),
-    px('legBN', 'legBN', 4, hide, el('base', -34, -46, 34, 28, -20), ...leg([-34, -40], [-20, -26], [-6, -16], 12)),
+    px(
+      'legBN',
+      'legBN',
+      4,
+      hide,
+      el('base', -34, -46, 34, 28, -20),
+      ...leg([-34, -40], [-20, -26], [-6, -16], 12),
+    ),
     px('legs', 'legFN', 5, hide, ...leg([30, -80], [38, -48], [36, -16], 12)),
-    px('head', 'head', 6, hide, ...rod(26, -178, 26, -112), ...rod(50, -182, 24, -80), ...dhead(40, -146, 1.35, -6)),
-    px('wing', 'wingN', 7, hide, ...wing([-18, -106], [-50, -140], [[-92, -136], [-84, -104]], [-44, -92], 8)),
+    px(
+      'head',
+      'head',
+      6,
+      hide,
+      ...rod(26, -178, 26, -112),
+      ...rod(50, -182, 24, -80),
+      ...dhead(40, -146, 1.35, -6),
+    ),
+    px(
+      'wing',
+      'wingN',
+      7,
+      hide,
+      ...wing(
+        [-18, -106],
+        [-50, -140],
+        [
+          [-92, -136],
+          [-84, -104],
+        ],
+        [-44, -92],
+        8,
+      ),
+    ),
   ],
   eyes: {
     style: 'round',
@@ -123,14 +239,44 @@ const rheodrake = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('wingF', 'wingF', 1, hide, ...wing([-4, -126], [-26, -196], [[-92, -214], [-104, -170], [-90, -132]], [-50, -118])),
-    px('legsF', 'legFF', 1, hide, ...leg([22, -84], [34, -50], [30, -16], 16), ...leg([-62, -84], [-48, -50], [-66, -16], 16)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      hide,
+      ...wing(
+        [-4, -126],
+        [-26, -196],
+        [
+          [-92, -214],
+          [-104, -170],
+          [-90, -132],
+        ],
+        [-50, -118],
+      ),
+    ),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      hide,
+      ...leg([22, -84], [34, -50], [30, -16], 16),
+      ...leg([-62, -84], [-48, -50], [-66, -16], 16),
+    ),
     px(
       'tail',
       'tail1',
       2,
       { ...hide, role: 'hook' },
-      ...tail([[-84, -86, 17], [-118, -72, 13], [-140, -90, 10], [-142, -122, 7]], [1, 2]),
+      ...tail(
+        [
+          [-84, -86, 17],
+          [-118, -72, 13],
+          [-140, -90, 10],
+          [-142, -122, 7],
+        ],
+        [1, 2],
+      ),
       spark(-142, -138, 15),
     ),
     px(
@@ -138,13 +284,46 @@ const rheodrake = form({
       'body',
       3,
       belly,
-      pa('base', 'M-96 -84Q-76 -128 -14 -126Q30 -126 50 -144Q62 -162 74 -182L104 -170Q96 -142 80 -114Q70 -80 32 -64Q-30 -52 -84 -62Z'),
+      pa(
+        'base',
+        'M-96 -84Q-76 -128 -14 -126Q30 -126 50 -144Q62 -162 74 -182L104 -170Q96 -142 80 -114Q70 -80 32 -64Q-30 -52 -84 -62Z',
+      ),
       lw('M54 -150Q64 -140 76 -138', 0.6),
       lw('M60 -132Q70 -122 82 -122', 0.6),
     ),
-    px('legs', 'legFN', 4, hide, ...leg([40, -80], [52, -46], [50, -16], 16), ...leg([-54, -80], [-36, -46], [-54, -16], 16)),
-    px('head', 'head', 5, hide, ...rod(84, -196, 38, -118), ...rod(104, -198, 32, -88), ...dhead(98, -176, 1, -12)),
-    px('wing', 'wingN', 6, hide, ...wing([-2, -116], [-44, -170], [[-110, -168], [-112, -124], [-88, -96]], [-46, -100])),
+    px(
+      'legs',
+      'legFN',
+      4,
+      hide,
+      ...leg([40, -80], [52, -46], [50, -16], 16),
+      ...leg([-54, -80], [-36, -46], [-54, -16], 16),
+    ),
+    px(
+      'head',
+      'head',
+      5,
+      hide,
+      ...rod(84, -196, 38, -118),
+      ...rod(104, -198, 32, -88),
+      ...dhead(98, -176, 1, -12),
+    ),
+    px(
+      'wing',
+      'wingN',
+      6,
+      hide,
+      ...wing(
+        [-2, -116],
+        [-44, -170],
+        [
+          [-110, -168],
+          [-112, -124],
+          [-88, -96],
+        ],
+        [-46, -100],
+      ),
+    ),
   ],
   eyes: {
     style: 'keen',
@@ -173,14 +352,47 @@ const rheostorm = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('wingF', 'wingF', 1, hide, ...wing([-6, -150], [-10, -236], [[-62, -268], [-104, -236], [-112, -192]], [-50, -150], 10)),
-    px('legsF', 'legFF', 1, hide, ...leg([-50, -80], [-24, -50], [-48, -16], 16), ca('base', 30, -154, 56, -132, 10, 9), ca('base', 56, -132, 70, -150, 9, 8)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      hide,
+      ...wing(
+        [-6, -150],
+        [-10, -236],
+        [
+          [-62, -268],
+          [-104, -236],
+          [-112, -192],
+        ],
+        [-50, -150],
+        10,
+      ),
+    ),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      hide,
+      ...leg([-50, -80], [-24, -50], [-48, -16], 16),
+      ca('base', 30, -154, 56, -132, 10, 9),
+      ca('base', 56, -132, 70, -150, 9, 8),
+    ),
     px(
       'tail',
       'tail1',
       2,
       { ...hide, role: 'hook' },
-      ...tail([[-60, -66, 20], [-98, -30, 15], [-136, -18, 12], [-160, -34, 9], [-164, -60, 7]], [1, 2, 3]),
+      ...tail(
+        [
+          [-60, -66, 20],
+          [-98, -30, 15],
+          [-136, -18, 12],
+          [-160, -34, 9],
+          [-164, -60, 7],
+        ],
+        [1, 2, 3],
+      ),
       spark(-164, -78, 16),
     ),
     px(
@@ -188,7 +400,10 @@ const rheostorm = form({
       'body',
       3,
       belly,
-      pa('base', 'M-80 -52Q-90 -112 -38 -150Q-6 -172 24 -190Q38 -212 48 -232L80 -226Q72 -196 60 -170Q48 -130 20 -96Q-10 -56 -50 -40Z'),
+      pa(
+        'base',
+        'M-80 -52Q-90 -112 -38 -150Q-6 -172 24 -190Q38 -212 48 -232L80 -226Q72 -196 60 -170Q48 -130 20 -96Q-10 -56 -50 -40Z',
+      ),
       lw('M30 -186Q42 -178 56 -180', 0.6),
       lw('M18 -160Q32 -150 46 -152', 0.6),
       lw('M2 -132Q16 -122 30 -124', 0.6),
@@ -203,8 +418,33 @@ const rheostorm = form({
       sub(ca('base', 66, -112, 84, -134, 10, 9), 0.45),
       sub(el('extra', 90, -140, 10, 8, -50), 0.45),
     ),
-    px('head', 'head', 5, hide, ...rod(58, -250, 46, -112), ...rod(78, -252, 40, -82), spark(40, -298, 15), ...dhead(74, -228, 1, -16)),
-    px('wing', 'wingN', 6, hide, ...wing([-4, -140], [-60, -222], [[-132, -232], [-150, -180], [-138, -128]], [-70, -122], 11)),
+    px(
+      'head',
+      'head',
+      5,
+      hide,
+      ...rod(58, -250, 46, -112),
+      ...rod(78, -252, 40, -82),
+      spark(40, -298, 15),
+      ...dhead(74, -228, 1, -16),
+    ),
+    px(
+      'wing',
+      'wingN',
+      6,
+      hide,
+      ...wing(
+        [-4, -140],
+        [-60, -222],
+        [
+          [-132, -232],
+          [-150, -180],
+          [-138, -128],
+        ],
+        [-70, -122],
+        11,
+      ),
+    ),
   ],
   eyes: {
     style: 'keen',
@@ -233,14 +473,45 @@ const rheoblaze = form({
   palette: blaze,
   surface: 'glossy',
   pieces: [
-    px('wingF', 'wingF', 1, hide, ...wing([-10, -118], [-2, -196], [[-36, -228], [-70, -206], [-74, -150]], [-44, -118], 10)),
-    px('legsF', 'legFF', 1, hide, ...leg([40, -70], [64, -44], [58, -16], 16), ...leg([-62, -76], [-46, -46], [-66, -16], 16)),
+    px(
+      'wingF',
+      'wingF',
+      1,
+      hide,
+      ...wing(
+        [-10, -118],
+        [-2, -196],
+        [
+          [-36, -228],
+          [-70, -206],
+          [-74, -150],
+        ],
+        [-44, -118],
+        10,
+      ),
+    ),
+    px(
+      'legsF',
+      'legFF',
+      1,
+      hide,
+      ...leg([40, -70], [64, -44], [58, -16], 16),
+      ...leg([-62, -76], [-46, -46], [-66, -16], 16),
+    ),
     px(
       'tail',
       'tail1',
       2,
       { ...hide, role: 'hook' },
-      ...tail([[-86, -86, 18], [-118, -112, 14], [-130, -150, 11], [-118, -182, 8]], [1, 2]),
+      ...tail(
+        [
+          [-86, -86, 18],
+          [-118, -112, 14],
+          [-130, -150, 11],
+          [-118, -182, 8],
+        ],
+        [1, 2],
+      ),
       spark(-110, -196, 16),
     ),
     px(
@@ -248,11 +519,21 @@ const rheoblaze = form({
       'body',
       3,
       belly,
-      pa('base', 'M-100 -84Q-80 -122 -16 -118Q40 -114 72 -104Q100 -98 118 -96L122 -66Q96 -66 74 -64Q40 -48 -20 -46Q-74 -48 -100 -84Z'),
+      pa(
+        'base',
+        'M-100 -84Q-80 -122 -16 -118Q40 -114 72 -104Q100 -98 118 -96L122 -66Q96 -66 74 -64Q40 -48 -20 -46Q-74 -48 -100 -84Z',
+      ),
       lw('M84 -98Q90 -86 86 -70', 0.6),
       lw('M66 -102Q72 -88 68 -68', 0.6),
     ),
-    px('legs', 'legFN', 4, hide, ...leg([56, -66], [84, -40], [80, -16], 16), ...leg([-52, -70], [-30, -42], [-50, -16], 17)),
+    px(
+      'legs',
+      'legFN',
+      4,
+      hide,
+      ...leg([56, -66], [84, -40], [80, -16], 16),
+      ...leg([-52, -70], [-30, -42], [-50, -16], 17),
+    ),
     px(
       'head',
       'head',
@@ -263,7 +544,23 @@ const rheoblaze = form({
       sub(el('extra', 116, -104, 11, 8, -60), 0.45),
       ...dhead(130, -86, 1, 6),
     ),
-    px('wing', 'wingN', 6, hide, ...wing([-6, -106], [-24, -186], [[-66, -216], [-104, -190], [-108, -130]], [-60, -104], 11)),
+    px(
+      'wing',
+      'wingN',
+      6,
+      hide,
+      ...wing(
+        [-6, -106],
+        [-24, -186],
+        [
+          [-66, -216],
+          [-104, -190],
+          [-108, -130],
+        ],
+        [-60, -104],
+        11,
+      ),
+    ),
   ],
   eyes: {
     style: 'keen',

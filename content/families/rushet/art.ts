@@ -60,7 +60,10 @@ function scythe(R: XY, T: XY, w: number, b: number, fill: PaletteSlot = 'base', 
   const prim = (t0: number, t1: number, o: number, s: number) => {
     const [x0, y0] = pt(t0, 0);
     const [x1, y1] = pt(t1, -h(t1) * o);
-    return sub(lf(tip, x0, y0, x1, y1, Math.max(12, r(h((t0 + t1) / 2) * 2 * s)), r(-b * 0.5 * (t1 - t0))), 0.45);
+    return sub(
+      lf(tip, x0, y0, x1, y1, Math.max(12, r(h((t0 + t1) / 2) * 2 * s)), r(-b * 0.5 * (t1 - t0))),
+      0.45,
+    );
   };
   return [
     pa(fill, edge(0, 0.97)),
@@ -115,6 +118,7 @@ const rushet = form({
       down,
       el('base', 50, -118, 44, 38, -6),
       mk(el('second', 74, -98, 22, 16, -10)),
+      mk(lf('accent', 58, -124, 18, -130, 12, -2)),
       lw('M22 -146Q46 -156 74 -148', 0.7),
       ...bill(90, -116, 16),
     ),
@@ -163,6 +167,7 @@ const rushwing = form({
       down,
       el('base', 86, -136, 40, 32, -8),
       mk(el('second', 104, -118, 18, 12, -10)),
+      mk(lf('accent', 90, -138, 54, -146, 12, -2)),
       lw('M60 -154Q84 -164 106 -156', 0.7),
       ...bill(116, -132, 14),
     ),
@@ -219,6 +224,7 @@ const rushgale = form({
       down,
       el('base', 66, -170, 36, 30, -30),
       mk(el('second', 84, -148, 18, 14, -30)),
+      mk(lf('accent', 72, -178, 38, -190, 11, -2)),
       lw('M46 -196Q72 -206 92 -190', 0.7),
       ...bill(98, -176, 15),
     ),
@@ -265,7 +271,10 @@ const rushfall = form({
       'body',
       3,
       down,
-      pa('base', 'M-74 -182C-50 -204 0 -186 44 -140C76 -106 84 -70 62 -58C36 -44 -2 -82 -40 -120C-66 -146 -84 -168 -74 -182Z'),
+      pa(
+        'base',
+        'M-74 -182C-50 -204 0 -186 44 -140C76 -106 84 -70 62 -58C36 -44 -2 -82 -40 -120C-66 -146 -84 -168 -74 -182Z',
+      ),
       mk(el('second', 26, -92, 20, 44, -44)),
       lw('M-34 -160Q-8 -134 14 -114', 0.7),
     ),
@@ -277,6 +286,7 @@ const rushfall = form({
       down,
       el('base', 72, -64, 42, 36, 46),
       mk(el('second', 66, -38, 20, 20, 46)),
+      mk(lf('accent', 70, -72, 44, -98, 13, 2)),
       lw('M38 -88Q66 -110 98 -88', 0.7),
       po('accent', 90, -50, 124, -14, 76, -30),
       lw('M114 -22L86 -48', 0.8),
