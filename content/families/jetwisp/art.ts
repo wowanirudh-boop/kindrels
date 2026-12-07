@@ -158,13 +158,13 @@ function swift(o: Swift): ArtPiece[] {
 
 /** The fledgling flutters upwards: body tipped steeply up, wings raised in a V, feet dangling. */
 const W1: Swift = {
-  b: [-6, -112, 58, 40],
-  h: [38, -172, 40],
-  wingF: [[6, -146], [58, -262], 36, -14],
-  wingN: [[-12, -132], [-74, -256], 44, 16],
-  tail: [[-40, -76], [-86, -34], [-52, -22], 20],
+  b: [-6, -100, 58, 40],
+  h: [38, -160, 40],
+  wingF: [[4, -132], [18, -240], 34, -12],
+  wingN: [[-12, -120], [-84, -232], 44, 16],
+  tail: [[-40, -64], [-86, -24], [-52, -12], 20],
   tilt: -52,
-  feet: [6, -76],
+  feet: [6, -64],
 };
 const jetwisp = form({
   id: 'jetwisp',
@@ -176,14 +176,14 @@ const jetwisp = form({
   eyes: {
     style: 'wide',
     at: [
-      [46, -182],
-      [66, -184],
+      [46, -170],
+      [66, -172],
     ],
     size: 22,
   },
-  head: [38, -172],
-  mouth: [84, -168],
-  center: [-6, -120],
+  head: [38, -160],
+  mouth: [84, -156],
+  center: [-6, -108],
   k: 1.0,
   dx: 4,
   motion: motion('hover', 'swoop', 0.6, 0.04),
@@ -254,8 +254,8 @@ function streamers(): ArtPiece {
 const W3: Swift = {
   b: [6, -126, 76, 36],
   h: [80, -150, 36],
-  wingF: [[8, -150], [-56, -240], 42, 20],
-  wingN: [[4, -132], [-150, -228], 56, 28],
+  wingF: [[8, -150], [-112, -214], 40, 16],
+  wingN: [[4, -132], [-172, -176], 56, 22],
   tail: [[-62, -112], [-140, -132], [-120, -88], 20],
   tilt: -14,
   streamers: streamers(),
@@ -287,6 +287,6 @@ const jetcyclone = form({
 });
 
 export default {
-  provenance: provenance('content/families/jetwisp/brief.ts', 'P06', 1),
+  provenance: provenance('content/families/jetwisp/brief.ts', 'P06', 2),
   arts: [jetwisp, jetswift, jetcyclone],
 } satisfies FormArtModule;

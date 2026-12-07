@@ -34,7 +34,7 @@ const fume = (x: number, y: number, h: number, w: number) => {
 /** Webbed digits: splayed toes from a root, each with a round pad at the tip. */
 const toes = (fill: 'base' | 'second', root: XY, tips: XY[], w: number) =>
   tips.flatMap(([x, y]) => [
-    sub(lf(fill, root[0], root[1], x, y, Math.max(10, w), 0), 0.45),
+    sub(lf(fill, root[0], root[1], x, y, Math.max(12, w), 0), 0.45),
     sub(ci(fill, x, y, R(Math.max(5.5, w * 0.45))), 0.4),
   ]);
 
@@ -183,6 +183,23 @@ const gulvapor = form({
   k: 1,
 });
 
+/** A hind leg kicked straight back in a sprawl: thigh, shin, a long foot and toes. */
+const sprawlLeg = (x: number, y: number, s: number) => [
+  ca('base', x, y, R(x - 36 * s), R(y + 20 * s), R(16 * s), R(13 * s)),
+  ca('base', R(x - 36 * s), R(y + 20 * s), R(x - 62 * s), -12, R(11 * s), R(9 * s)),
+  sub(el('base', R(x + 4 * s), R(y - 4 * s), R(30 * s), R(20 * s), -20), 0.55),
+  sub(lf('base', R(x - 50 * s), -9, R(x - 84 * s), -9, Math.max(12, R(13 * s)), 0), 0.5),
+  ...toes(
+    'base',
+    [R(x - 78 * s), -9],
+    [
+      [R(x - 92 * s), -14],
+      [R(x - 90 * s), -6],
+    ],
+    R(9 * s),
+  ),
+];
+
 const gulcrater = form({
   id: 'gulcrater',
   family,
@@ -192,47 +209,54 @@ const gulcrater = form({
   batch: 'P05',
   surface: 'glossy',
   pieces: [
-    pc('legsF', 'legBF', 1, ...hindLeg('base', -50, -52, 1.2)),
-    pc('armF', 'legFF', 2, ...arm('base', 46, -70, 58, -14, 14)),
+    pc('legsF', 'legBF', 1, ...sprawlLeg(-50, -44, 0.8)),
+    pc('armF', 'legFF', 2, ...arm('base', 40, -40, 60, -14, 10)),
     px(
       'body',
       'body',
       3,
-      { ...skin, marking: { kind: 'spots', fill: 'second', n: 10, size: 0.07, seed: 5 } },
-      pa(
-        'base',
-        'M-108 -64C-112 -100 -92 -120 -72 -124L-50 -150Q-44 -162 -30 -164L4 -164Q18 -162 24 -150L38 -128C64 -122 88 -98 84 -70C82 -38 52 -20 -14 -20C-72 -20 -104 -34 -108 -64Z',
-      ),
-      lw('M-60 -128Q-52 -138 -46 -134', 0.7),
-      lw('M26 -132Q32 -126 40 -126', 0.7),
+      { ...skin, marking: { kind: 'spots', fill: 'second', n: 8, size: 0.07, seed: 5 } },
+      el('base', -6, -46, 86, 32, -3),
     ),
     px(
       'vents',
       'crest',
       4,
       { surface: 'stone', role: 'hook' },
-      el('second', -13, -164, 30, 11),
-      sub(el('extra', -13, -165, 20, 7), 0.5),
-      ...wart(-60, -138, 11),
-      ...wart(32, -134, 10),
-      ...wart(-88, -110, 10),
-      ...fume(-13, -168, 50, 17),
-      ...fume(-60, -149, 28, 10),
-      ...fume(32, -144, 26, 10),
+      pa('second', 'M-66 -66C-54 -96 -46 -132 -34 -160L20 -160C30 -132 38 -96 50 -68Z'),
+      lw('M-44 -84Q-36 -112 -28 -150', 0.7),
+      lw('M30 -86Q22 -116 12 -150', 0.7),
+      lw('M-12 -72L-10 -110', 0.6),
+      sub(po('base', -52, -84, -42, -104, -28, -94, -34, -76), 0.5),
+      sub(po('base', 22, -100, 34, -86, 26, -74, 14, -84), 0.5),
+      el('second', -7, -160, 32, 11),
+      sub(el('extra', -7, -161, 22, 7), 0.5),
+      ...wart(-80, -62, 10),
+      ...wart(40, -74, 9),
+      ...fume(-7, -164, 48, 17),
+      ...fume(-80, -72, 26, 10),
     ),
-    pc('legs', 'legBN', 5, ...hindLeg('base', -64, -48, 1.35)),
-    pc('arm', 'legFN', 6, ...arm('base', 62, -76, 82, -16, 16)),
-    px('sac', 'jaw', 7, { surface: 'gel', role: 'feature' }, el('accent', 92, -84, 30, 22, -6)),
-    px('head', 'head', 8, skin, ...head(88, -108, 1.15, -4)),
+    pc('legs', 'legBN', 5, ...sprawlLeg(-44, -38, 0.86)),
+    pc('arm', 'legFN', 6, ...arm('base', 56, -42, 84, -14, 12)),
+    px('sac', 'jaw', 7, { surface: 'gel', role: 'feature' }, el('accent', 94, -40, 24, 14, -6)),
+    px(
+      'head',
+      'head',
+      8,
+      skin,
+      ...head(90, -60, 0.85, -4),
+      sub(el('base', 58, -72, 16, 9, -10), 0.5),
+    ),
   ],
-  eyes: { ...eyes(88, -108, 1.15), style: 'stern' as const },
-  head: [88, -108],
-  mouth: [146, -100],
-  center: [-14, -82],
+  eyes: { ...eyes(90, -60, 0.85), style: 'stern' as const, size: 21 },
+  head: [90, -60],
+  mouth: [132, -54],
+  center: [-6, -46],
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'jaws'],
-  hook: 'the back rises into a low volcanic mound with a crimson-lipped crater and ember pool at its summit, wart vents smoking on its flanks',
-  k: 0.86,
+  hook: 'a flat sprawling toad carrying a tall basalt crater cone on its back, an ember pool at the rim and violet fumes rising; wart vents smoke on its flanks',
+  k: 0.9,
+  dx: 2,
 });
 
 export default {

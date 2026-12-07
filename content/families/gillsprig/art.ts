@@ -117,6 +117,9 @@ interface Newt {
   eye: number;
   k: number;
   hook: string;
+  /** Belly depth on the body (default 0.18) and horizontal shift. */
+  belly?: number;
+  dx?: number;
 }
 
 function newt(c: Newt) {
@@ -152,7 +155,7 @@ function newt(c: Newt) {
         'body',
         'body',
         3,
-        { surface: 'glossy', belly: { fill: 'extra', depth: 0.18 } },
+        { surface: 'glossy', belly: { fill: 'extra', depth: c.belly ?? 0.18 } },
         pa('base', tube(c.body)),
       ),
       pc('legs', 'legFN', 4, ...near.flatMap(([h, k, a, t]) => leg(h, k, a, t))),
@@ -179,6 +182,7 @@ function newt(c: Newt) {
     anatomy: ['legs', 'tail', 'jaws', 'fins'],
     hook: c.hook,
     k: c.k,
+    ...(c.dx ? { dx: c.dx } : {}),
   });
 }
 
@@ -257,37 +261,40 @@ const gillgrove = newt({
   id: 'gillgrove',
   cls: 'l',
   body: [
-    [-140, -54, 8],
-    [-106, -56, 16],
-    [-62, -60, 30],
-    [-14, -64, 40],
-    [30, -70, 40],
-    [62, -82, 32],
+    [-176, -14, 8],
+    [-136, -16, 16],
+    [-92, -26, 26],
+    [-48, -50, 44],
+    [-24, -98, 48],
+    [-6, -146, 40],
+    [10, -184, 32],
   ],
-  head: [100, -94, 50, 29, -6],
+  head: [40, -210, 50, 29, -24],
   fronds: [
-    [60, -74, -188, 74, 11],
-    [58, -90, -178, 86, 12],
-    [60, -106, -166, 92, 12],
-    [66, -120, -152, 82, 12],
-    [78, -128, -136, 64, 11],
+    [6, -188, -200, 84, 14],
+    [4, -204, -176, 96, 15],
+    [8, -218, -152, 100, 15],
+    [16, -230, -128, 92, 14],
+    [28, -238, -104, 76, 13],
   ],
   legs: [
-    [[-70, -60], [-100, -44], [-100, -14], 14],
-    [[40, -66], [66, -50], [70, -14], 14],
-    [[-56, -54], [-90, -36], [-84, -12], 15],
-    [[50, -60], [82, -42], [86, -12], 15],
+    [[-8, -150], [26, -136], [50, -156], 15],
+    [[-60, -46], [-90, -34], [-96, -14], 15],
+    [[-2, -136], [34, -118], [64, -132], 14],
+    [[-44, -40], [-14, -28], [0, -12], 16],
   ],
-  fin: 'M-30 -88C-90 -124 -152 -100 -172 -58C-146 -28 -94 -26 -54 -36Z',
-  veins: ['M-40 -62Q-100 -66 -164 -58', 'M-80 -64L-96 -96', 'M-118 -62L-136 -88', 'M-100 -62L-114 -38'],
+  fin: 'M-70 -40C-120 -86 -190 -70 -214 -18C-180 -2 -120 -2 -84 -14Z',
+  veins: ['M-80 -26Q-140 -34 -206 -20', 'M-112 -36L-130 -66', 'M-150 -30L-170 -56', 'M-140 -26L-156 -10'],
   leafy: true,
   eyes: [
-    [100, -114],
-    [124, -118],
+    [30, -230],
+    [54, -238],
   ],
-  eye: 25,
+  eye: 27,
   k: 0.72,
-  hook: 'five long pinnate fern-frond gills lying back and a broad leaf-shaped tail fin',
+  belly: 0.04,
+  dx: 36,
+  hook: 'rears up on its hind legs and leafy tail in a threat display, five long fern-frond gills flared round the head like a crown',
 });
 
 export default {

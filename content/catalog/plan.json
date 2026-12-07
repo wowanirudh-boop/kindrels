@@ -1574,7 +1574,7 @@
           "types": ["electric", "normal"]
         }
       ],
-      "family": "guardkit"
+      "family": "grizzpark"
     },
     {
       "slot": "sw-x2-02",
@@ -1620,7 +1620,7 @@
           "types": ["terra", "normal"]
         }
       ],
-      "family": "gleamole"
+      "family": "gritfluff"
     },
     {
       "slot": "sw-x2-04",
@@ -2091,7 +2091,7 @@
           "types": ["water", "fighting"]
         }
       ],
-      "family": "krilljab"
+      "family": "quilscut"
     },
     {
       "slot": "fj-x3-05",
@@ -2227,7 +2227,7 @@
           "types": ["grass", "electric"]
         }
       ],
-      "family": "kizzcap"
+      "family": "kizzgrub"
     },
     {
       "slot": "fj-x2-03",
@@ -6333,7 +6333,7 @@
           "types": ["ice", "terra"]
         }
       ],
-      "family": "jutpup"
+      "family": "jamkit"
     },
     {
       "slot": "sh-3-32",
@@ -8136,7 +8136,7 @@
           "types": ["ghost"]
         }
       ],
-      "family": "hobcap"
+      "family": "husknip"
     },
     {
       "slot": "sh-2-44",

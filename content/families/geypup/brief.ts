@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'water'],
-      change: 'base: a plump pup with a big round head and two small steaming vents',
+      change: 'base: a plump pup lying flat on its belly, round head resting low and forward, two small steaming vents',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
@@ -48,7 +48,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire', 'water'],
-      change: 'a longer body and a high chest raised on the fore flippers; three vents with taller plumes',
+      change: 'sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up; three vents climb its back',
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'water'],
       change:
-        'a massive bull; adds an inflated proboscis over the snout that vents a tall geyser plume; four vents in all',
+        'a massive bull that rears its front half high off a long heavy rear on the ground, chest shield folded; adds an inflated proboscis drooping over the open mouth that vents a tall geyser plume; four vents in all',
       anatomy: ['fins', 'jaws', 'tail'],
     },
   ],

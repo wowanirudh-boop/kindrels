@@ -3,7 +3,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('kizzcap'),
+  familyId: familyId('kizzgrub'),
   version: 1,
   concept:
     'A walking heath-moor morel that builds static in its gills; grown tall, its pitted cap cracks with lightning and crowns itself in sparks.',

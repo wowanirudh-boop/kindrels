@@ -779,5 +779,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A gallery-forest river salamander whose feathery external gills are fern fronds; more fronds each stage, and the final grows a leafy tail fin.',
   gillfern: 'Longer and higher on its legs, mid-stride with the head raised.',
   gillgrove:
-    'A big river newt; five long fronds lie back over the shoulders, and the tail fin becomes a broad green leaf. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
+    'A big river newt that rears upright on its hind legs and tail in a threat display, forelegs raised. Where Gillgrove rest, the river shade grows ferns that were not there the season before.',
 };

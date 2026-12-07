@@ -92,7 +92,7 @@ const face = (hx: number, hy: number, hr: number, sx: number, sy: number): ArtPi
     'earN',
     5,
     el('second', r(hx - hr * 0.35), r(hy - hr * 0.78), r(hr * 0.3), r(hr * 0.34), -20),
-    mk(el('extra', r(hx - hr * 0.3), r(hy - hr * 0.74), r(Math.max(7.5, hr * 0.16)), r(hr * 0.2), -20)),
+    mk(el('extra', r(hx - hr * 0.3), r(hy - hr * 0.74), r(Math.max(8.5, hr * 0.16)), r(hr * 0.2), -20)),
   ),
   px(
     'head',
@@ -256,14 +256,37 @@ function curl(x: number, y: number, R: number, a0: number, dir: 1 | -1): Prim {
     const t = i / 12;
     const a = rad(a0) + dir * t * Math.PI * 1.6;
     const rr = R * (1 - t * 0.5);
-    pts.push([r(x + Math.cos(a) * rr), r(y + Math.sin(a) * rr), 6.8 - t * 0.2]);
+    pts.push([r(x + Math.cos(a) * rr), r(y + Math.sin(a) * rr), 9 - t * 1.5]);
   }
   return sub(pa('base', tube(pts)), 0.5);
 }
 
 /** Hurlbramble rears up on its hind feet: a tall bramble cape on its back, raised clawed arms and a bramble whip tail. */
-const arm = (z: number, id: string, bone: 'armN' | 'armF', x: number, y: number, x2: number, y2: number, t: number) =>
-  pc(id, bone, z, ca('second', x, y, x2, y2, t, t * 0.75), ...claws('extra', [[x2 + 4, y2 - 6], [x2 + 8, y2 + 4]], 14, -10));
+const arm = (
+  z: number,
+  id: string,
+  bone: 'armN' | 'armF',
+  x: number,
+  y: number,
+  x2: number,
+  y2: number,
+  t: number,
+) =>
+  pc(
+    id,
+    bone,
+    z,
+    ca('second', x, y, x2, y2, t, t * 0.75),
+    ...claws(
+      'extra',
+      [
+        [x2 + 4, y2 - 6],
+        [x2 + 8, y2 + 4],
+      ],
+      14,
+      -10,
+    ),
+  );
 
 const C2: [number, number, number, number] = [-20, -150, 80, 112];
 const hurlbramble = form({
@@ -279,12 +302,22 @@ const hurlbramble = form({
       'tail1',
       0,
       { surface: 'matte', role: 'feature' },
-      pa('base', tube([[-50, -56, 13], [-100, -26, 11], [-150, -26, 9], [-180, -56, 8], [-168, -88, 7], [-144, -80, 6]])),
+      pa(
+        'base',
+        tube([
+          [-50, -56, 13],
+          [-100, -26, 11],
+          [-150, -26, 9],
+          [-180, -56, 8],
+          [-168, -88, 7],
+          [-144, -80, 6],
+        ]),
+      ),
       ...burr(-118, -30, 14),
-      ...sprout(-176, -80, -200, -104, 16),
+      ...sprout(-176, -80, -200, -104, 18),
     ),
     arm(1, 'armF', 'armF', 20, -186, 84, -214, 13),
-    pc('footF', 'legBF', 1, ...foot('base', [-16, -48], 16).slice(0, 3)),
+    pc('footF', 'legBF', 1, ...foot('base', [-16, -48], 17.5).slice(0, 3)),
     px(
       'coat',
       'body',
@@ -299,7 +332,7 @@ const hurlbramble = form({
       ...burr(-30, -248, 13),
       ...burr(-80, -116, 13),
       ...sprout(-10, -276, 14, -300, 18),
-      ...sprout(-120, -206, -150, -218, 16),
+      ...sprout(-120, -206, -150, -218, 18),
     ),
     px(
       'body',
@@ -317,14 +350,14 @@ const hurlbramble = form({
     style: 'round',
     at: [
       [72, -247],
-      [96, -249],
+      [98, -249],
     ],
-    size: 25,
+    size: 30,
   },
   head: [58, -232],
   mouth: [118, -206],
   center: [-10, -140],
-  k: 0.55,
+  k: 0.62,
   dx: 6,
   motion: motion('bob', 'pounce', 0.45, 0.035),
   anatomy: ['legs', 'claws'],

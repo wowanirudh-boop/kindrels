@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
     'a row of slate thorns along the back and the long whip tail, which ends in a forked wisp',
     'lilac-grey disc with a moon-pale underside',
   ],
-  eyes: 'round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate',
+  eyes: 'round with slate irises at stage 1, oval at stage 2, set high on the disc like a skate; on Kirkhaunt they sit where a skate\'s nostrils mark its pale underside',
   stages: [
     {
       formId: formId('kirkskate'),
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'the tendrils are shed and the wings grow wide with tattered edges; adds pale pointed-arch patches of window light lying on the wings, as light from the drowned church falling on it; its eyes glow church-candle gold',
+        'the tendrils are shed and it rears upright like a spire: snout up, wing tips raised high, tattered wisps hanging like a shroud; it turns its pale underside (nostril eyes, mouth, gill slits) to the viewer, with pointed-arch patches of window light standing on the wings; its eyes glow church-candle gold',
       anatomy: ['fins', 'tail', 'floating'],
     },
   ],

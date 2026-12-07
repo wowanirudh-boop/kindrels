@@ -60,14 +60,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'grass'],
       change:
-        'a big river newt; five long fronds lie back over the shoulders, and the tail fin becomes a broad green leaf',
+        'a big river newt that rears upright on its hind legs and tail in a threat display, forelegs raised; five long fronds flare round the head like a crown, and the tail fin becomes a broad green leaf',
       anatomy: ['legs', 'tail', 'jaws', 'fins'],
     },
   ],
   lookAlikeWatch: [
     'Roster: Zapsand (sprawling lizard); keep the soft wide head, frond gills and finned tail, never stone plates.',
     'Archetypes avoided: a pink smiling salamander mascot; a blue mudfish with orange cheek fins; a leaf-crowned grass lizard.',
-    'The fronds are gills on the head, not a crest or a plant growing on the back; the mouth is a straight line, not a grin.',
+    'Gillgrove rears up in a threat display, a salamander posture, never a biped walker. The fronds are gills on the head, not a crest or a plant growing on the back; the mouth is a straight line, not a grin.',
   ],
   nameNotes:
     'Slot sw-x3-04. Gill + sprig (a young shoot); gill + fern; gill + grove. Shared sound: the "gill" root.',

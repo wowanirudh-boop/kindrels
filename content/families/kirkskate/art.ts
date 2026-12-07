@@ -2,7 +2,7 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import { form, lf, ln, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'kirkskate';
-/** Pale lilac-grey, a moon-pale underside, stained-glass gold light, slate thorns and tendrils. */
+/** Pale lilac-grey, a moon-pale underside and tendrils, stained-glass gold light, slate thorns. */
 const palette = { base: '#B9B2D0', second: '#ECE8F4', accent: '#F0C46A', extra: '#5E5682' };
 type XY = [number, number];
 const r = (v: number) => Math.round(v);
@@ -78,10 +78,10 @@ const pelvic = (x: number, y: number, s: number) => [
 ];
 
 /** A long whip tail through `pts` with a thorn row and a wispy tip. */
-const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY]) => [
+const tail = (pts: [number, number, number][], th: XY[], wisp: [XY, XY], w = 14) => [
   pa('base', tube(pts)),
-  lf('base', wisp[0][0], wisp[0][1], wisp[1][0], wisp[1][1], 14, 6),
-  sub(lf('base', wisp[0][0], wisp[0][1], r(wisp[1][0] + 6), r(wisp[1][1] + 16), 14, -5), 0.45),
+  lf('base', wisp[0][0], wisp[0][1], wisp[1][0], wisp[1][1], w, 6),
+  sub(lf('base', wisp[0][0], wisp[0][1], r(wisp[1][0] + 6), r(wisp[1][1] + 16), w, -5), 0.45),
   ...thorns(th, 10),
 ];
 
@@ -92,7 +92,7 @@ const lobes = (x: number, y: number, s: number) => [
 ];
 
 /** A curling egg-case tendril (a living hatchling still trailing the threads of its purse). */
-const tendril = (pts: [number, number, number][]) => pa('extra', tube(pts));
+const tendril = (pts: [number, number, number][]) => pa('second', tube(pts));
 
 const kirkskate = form({
   id: 'kirkskate',
@@ -221,6 +221,7 @@ const kirkhaunt = form({
           [-56, -40],
           [-86, -56],
         ],
+        16,
       ),
     ),
     px(
@@ -257,7 +258,7 @@ const kirkhaunt = form({
       [-15, -216],
       [15, -216],
     ],
-    size: 24,
+    size: 27,
     iris: 'accent',
   },
   head: [0, -214],
