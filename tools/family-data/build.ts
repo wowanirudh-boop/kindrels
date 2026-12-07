@@ -22,7 +22,7 @@ import type {
   StatKey,
 } from '../../src/contracts/form';
 import { STAT_KEYS } from '../../src/contracts/form';
-import type { ArchetypeId, FormId, RegionId, TypeId } from '../../src/contracts/ids';
+import { type ArchetypeId, type FormId, type RegionId, TYPE_IDS, type TypeId } from '../../src/contracts/ids';
 import type { MoveDef, MoveTag } from '../../src/contracts/move';
 import type { TalentNodeDef } from '../../src/contracts/talent';
 import type { TypeChart } from '../../src/contracts/typechart';
@@ -56,6 +56,8 @@ export interface FamilySlot {
   home: RegionId;
   regions: RegionId[];
   forms: SlotForm[];
+  /** The family bound to the slot (set by the creatures integrator), or null while open. */
+  family?: string | null;
 }
 export interface CatalogPlan {
   families: FamilySlot[];
@@ -69,8 +71,9 @@ export function slotIndexes(plan: CatalogPlan): Map<string, number> {
 }
 
 /**
- * The pilot A families have no catalog slot yet (the creatures integrator maps them). Their
- * forms get provisional field indexes from this block, in pilot order, until then.
+ * The pilot families (A and B) hold no catalog slot: every one of the 360 slots is filled by a
+ * production family, and no pilot matched a free slot (planning/art-review/catalog/REVIEW.md).
+ * They stay in the content as extras, with field indexes after the 800 slots, in this order.
  */
 export const PILOT_FAMILIES = [
   'brimbub',
@@ -85,8 +88,29 @@ export const PILOT_FAMILIES = [
   'sandsift',
   'shagling',
   'zapsand',
+  // pilot B
+  'blarecalf',
+  'prickstat',
+  'fernokap',
+  'forgling',
+  'rimestilt',
+  'glacinip',
+  'whirrmoth',
+  'lofthop',
+  'lumoris',
+  'nocivet',
+  'palipede',
+  'pebclaw',
+  'sepiro',
+  'sereclaw',
+  'spindot',
+  'sporestar',
+  'thornash',
+  'thumpot',
+  'whorlip',
+  'zingfish',
 ] as const;
-export const PILOT_INDEX_START = 771;
+export const PILOT_INDEX_START = 801;
 
 /** Brief stage → slot form, matched by stage, parent and types (order of the types ignored). */
 export function matchSlot(brief: FamilyBrief, slot: FamilySlot): Map<FormId, SlotForm> | null {
@@ -438,7 +462,9 @@ const sentence = (s: string) => {
 /** One-to-two sentences per form, from the brief: the concept for the root, the change otherwise. */
 export function catalogText(brief: FamilyBrief, s: StageBrief): string {
   const isFinal = !brief.stages.some((o) => o.from === s.formId);
-  const first = s.stage === 1 ? sentence(brief.concept) : sentence(s.change.split(';')[0] ?? s.change);
+  // The change's first clause, or the whole change when that clause alone is a bare "Bigger.".
+  const clause = (s.change.split(';')[0] ?? s.change).trim();
+  const first = s.stage === 1 ? sentence(brief.concept) : sentence(clause.length >= 30 ? clause : s.change);
   const second = isFinal && brief.stages.length > 1 ? sentence(brief.lore) : '';
   return [first, second].filter(Boolean).join(' ');
 }
@@ -448,22 +474,105 @@ export function catalogText(brief: FamilyBrief, s: StageBrief): string {
 /** The most coverage types tried when the default count cannot fill the schedule. */
 export const MAX_COVERAGE_TYPES = 8;
 
+/** Words in a brief that tie a family to a coverage type (concept, inspiration, habitats, lore). */
+export const TYPE_WORDS: Readonly<Record<TypeId, RegExp>> = {
+  normal: /$^/,
+  fire: /\b(fire|flame|ember|ash|lava|magma|kiln|forge|smoulder|smolder|spark|scorch|burn|hot|heat|volcan|cinder|blaze)/i,
+  water:
+    /\b(water|river|sea|ocean|tide|lake|pond|marsh|swamp|wave|rain|kelp|reef|brine|stream|delta|spring)/i,
+  grass:
+    /\b(leaf|leaves|moss|grass|fern|flower|bloom|petal|vine|root|seed|sprout|bud|sapling|tree|bark|reed|lichen)/i,
+  electric: /\b(electric|lightning|storm|static|charge|thunder|volt|spark|current|magnet)/i,
+  ice: /\b(ice|icy|frost|snow|glacier|cold|rime|hail|frozen|winter|sleet|fjord|floe)/i,
+  poison: /\b(poison|venom|toxic|toxin|sting|stinger|spore|ooze|sludge|bile|nettle|rot)/i,
+  bug: /\b(beetle|insect|bug|larva|grub|moth|mantis|ant|silk|chitin|hive|swarm|weevil|cricket)/i,
+  fighting: /\b(fight|fighter|brawl|box|boxer|wrestl|punch|kick|strik|club|fist|martial|duel|spar)/i,
+  psychic: /\b(psychic|mind|dream|trance|hypno|thought|oracle|seer|eye-?spot|telepath|omen)/i,
+  dark: /\b(dark|night|shadow|dusk|gloom|moonless|ambush|thief|sly|cunning|nocturnal)/i,
+  ghost: /\b(ghost|spirit|haunt|wisp|phantom|grave|tomb|shroud|lost soul|wraith|spectral)/i,
+  dragon: /\b(dragon|drake|wyrm|wyvern|serpent king|ancient scale)/i,
+  terra: /\b(earth|mud|soil|burrow|dig|dune|sand|clay|loam|tunnel|peat|cave|ground)/i,
+  rock: /\b(rock|stone|boulder|pebble|crag|cliff|slate|granite|basalt|mineral|crystal|cairn)/i,
+  air: /\b(air|wind|gale|sky|cloud|breeze|glid|soar|flight|flying|wing|feather|kite|gust)/i,
+  metal: /\b(metal|iron|steel|copper|bronze|tin|chrome|rivet|blade|armou?r|plate|foundry|alloy)/i,
+  light: /\b(light|glow|shine|lantern|beacon|sun|dawn|radian|lumin|bright|halo|gleam)/i,
+  astra: /\b(star|astral|comet|meteor|cosmic|constellation|orbit|moon|nebula|celestial|void)/i,
+};
+
+/** Coverage pairs that read as contradictions for a creature of the first type. */
+const COVERAGE_CLASH: Partial<Record<TypeId, readonly TypeId[]>> = {
+  fire: ['ice', 'water'],
+  ice: ['fire'],
+  water: ['fire'],
+  light: ['dark'],
+  dark: ['light'],
+};
+
+/**
+ * Coverage types for a form: type-chart reach, plus a strong pull towards types its brief's
+ * words name, the line's other types, no contradictions (a fire creature learns no ice), and a
+ * per-family tie-break so equal choices spread across the catalog instead of always the same two.
+ */
+export function briefCoverageTypes(
+  own: readonly TypeId[],
+  chart: TypeChart,
+  n: number,
+  text: string,
+  lineTypes: readonly TypeId[],
+  key: string,
+): TypeId[] {
+  const hitsHard = (t: TypeId) => new Set(TYPE_IDS.filter((d) => chart?.[t]?.[d] === 2));
+  const covered = new Set<TypeId>();
+  for (const t of own) for (const d of hitsHard(t)) covered.add(d);
+  const banned = new Set(own.flatMap((t) => COVERAGE_CLASH[t] ?? []));
+  const affinity = (t: TypeId) =>
+    (TYPE_WORDS[t].test(text) ? 3 : 0) + (lineTypes.includes(t) && !own.includes(t) ? 4 : 0);
+  const candidates = TYPE_IDS.filter((t) => !own.includes(t) && t !== 'normal' && !banned.has(t));
+  const out: TypeId[] = [];
+  while (out.length < n) {
+    let best: TypeId | null = null;
+    let bestScore = -1;
+    for (const t of candidates) {
+      if (out.includes(t)) continue;
+      const gain = [...hitsHard(t)].filter((d) => !covered.has(d)).length;
+      const score = gain + affinity(t) + 1.5 * unit(`${key}:${t}`);
+      if (score > bestScore) {
+        best = t;
+        bestScore = score;
+      }
+    }
+    if (best === null) break;
+    out.push(best);
+    for (const d of hitsHard(best)) covered.add(d);
+  }
+  return out;
+}
+
 /**
  * The engine's plan for a form; when the catalog cannot fill the schedule from the default
- * coverage types, more coverage types are added (best first) until it can.
+ * coverage types, more coverage types are added (best first) until it can. With `brief`, the
+ * coverage types come from `briefCoverageTypes`; without it (pilot A, whose learnsets the slice
+ * tests pin), from the engine's chart-only choice.
  */
 export function learnPlan(
   form: Parameters<typeof generatePlan>[0],
   moves: readonly MoveDef[],
   chart: TypeChart,
   notes: string[],
+  brief?: FamilyBrief,
 ): ReturnType<typeof generatePlan> {
   const own = [...form.types] as TypeId[];
   const first = DEFAULT_COVERAGE_TYPES + (own.includes('normal') ? 1 : 0);
+  const text = brief ? [brief.concept, ...brief.inspiration, ...brief.habitats, brief.lore].join(' ') : '';
+  const lineTypes = brief ? [...new Set(brief.stages.flatMap((s) => s.types))] : [];
+  const coverage = (n: number) =>
+    brief
+      ? briefCoverageTypes(own, chart, n, text, lineTypes, brief.familyId as string)
+      : chooseCoverageTypes(own, chart, n);
   let last: Error | null = null;
   for (let n = first; n <= MAX_COVERAGE_TYPES; n++) {
     try {
-      const plan = generatePlan(form, moves, { chart, coverage: chooseCoverageTypes(own, chart, n) });
+      const plan = generatePlan(form, moves, { chart, coverage: coverage(n) });
       if (n > first) notes.push(`${form.id}: learnset needed ${n} coverage types (catalog gap)`);
       return plan;
     } catch (e) {
@@ -565,7 +674,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
     const talentExtras = pilot ? (pilot.talentExtras as unknown as TalentNodeDef[]) : extras;
 
     const sketch = { id: s.formId, types: s.types, anatomy: s.anatomy, base };
-    const plan = learnPlan(sketch, moves, input.chart, notes);
+    const plan = learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : brief);
 
     const obtain: ObtainMethod[] = legendary ? ['legendary'] : s.stage === 1 ? ['wild'] : ['evolution'];
     const index = input.indexes.get(slotForms?.get(s.formId)?.slot ?? (s.formId as string));

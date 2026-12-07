@@ -22,7 +22,7 @@ try {
   const m = await server.ssrLoadModule('/tools/catalog-solver/main.ts');
   if (cmd === 'solve') {
     const file = resolve(root, m.PLAN_PATH);
-    writeFileSync(file, m.solvedPlanJson());
+    writeFileSync(file, m.solvedPlanJson(m.loadPlan(root)));
     execFileSync('npx', ['biome', 'format', '--write', file], { cwd: root, stdio: 'ignore' });
     console.log(`wrote ${m.PLAN_PATH}`);
   }
