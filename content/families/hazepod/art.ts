@@ -4,6 +4,8 @@ import {
   ci,
   el,
   form,
+  hemBand,
+  hollowEyes,
   lw,
   mk,
   motion,
@@ -13,6 +15,7 @@ import {
   sub,
   tube,
   tubeBelly,
+  wispTrail,
 } from '../../art/plans/kit';
 
 const family = 'hazepod';
@@ -78,6 +81,27 @@ function arm(
   return out;
 }
 
+/**
+ * Ghost cue: the web under the head hangs as a lavender veil that trails off into broad wisp
+ * lobes with a pale faded hem (`hem` is the hem's top y).
+ */
+const veil = (
+  a: [number, number],
+  b: [number, number],
+  len: number,
+  angle: number,
+  lobes: number,
+  hem: number,
+) =>
+  px(
+    'veil',
+    'body',
+    1,
+    { surface: 'matte' },
+    wispTrail('base', a, b, len, { angle, lobes, curl: 0.8 }),
+    hemBand('second', Math.min(a[0], b[0]) - len, Math.max(a[0], b[0]) + len, hem, 120, { n: 4, h: 8 }),
+  );
+
 /** The head: eye bulges over the eyes and a siphon tube on the side. */
 const head = (x: number, y: number, rx: number, ry: number, e: [number, number], er: number, sy: number) => [
   el('base', x, y, rx, ry),
@@ -116,6 +140,7 @@ const hazepod = form({
         { len: 30, turn: -1.6 },
       ),
     ),
+    veil([-16, -100], [54, -96], 76, 98, 3, -46),
     px(
       'mantle',
       'body',
@@ -150,15 +175,15 @@ const hazepod = form({
       ),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'bar',
     at: [
       [36, -120],
       [58, -116],
     ],
     size: 32,
-    iris: 'accent',
-  },
+    iris: 'second',
+  }),
   head: [20, -112],
   mouth: [40, -88],
   center: [12, -130],
@@ -201,6 +226,7 @@ const hazereach = form({
         { len: 32, turn: -1.3 },
       ),
     ),
+    veil([-6, -126], [30, -84], 96, 160, 3, -70),
     px(
       'mantle',
       'body',
@@ -246,15 +272,15 @@ const hazereach = form({
       ),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'bar',
     at: [
       [54, -126],
       [74, -122],
     ],
     size: 26,
-    iris: 'accent',
-  },
+    iris: 'second',
+  }),
   head: [34, -114],
   mouth: [58, -94],
   center: [-10, -130],
@@ -288,6 +314,7 @@ const hazemantle = form({
         { len: 34, turn: 1 },
       ),
     ),
+    veil([0, -120], [70, -110], 92, 100, 4, -50),
     px(
       'cape',
       'tail1',
@@ -345,16 +372,16 @@ const hazemantle = form({
       ),
     ),
   ],
-  eyes: {
+  eyes: hollowEyes({
     style: 'bar',
     at: [
       [72, -136],
       [92, -132],
     ],
     size: 24,
-    iris: 'accent',
+    iris: 'second',
     lid: 0.25,
-  },
+  }),
   head: [52, -138],
   mouth: [70, -118],
   center: [-14, -160],

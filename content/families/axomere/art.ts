@@ -809,7 +809,7 @@ const axodelve = form({
       { ...skin, belly: { fill: 'second', depth: 0.25 } },
       el('base', -8, -40, 70, 26, 0),
       // Terra: a dark soil crust caked along the belly.
-      hemBand('extra', -80, 64, -30, 20, { n: 5, h: 8, jag: true }),
+      hemBand('extra', -80, 64, -26, 16, { n: 5, h: 8, jag: true }),
     ),
     px(
       'mound',
@@ -822,7 +822,7 @@ const axodelve = form({
       ),
       sub(el('second', -8, -102, 18, 10, -10), 0.45),
       // Terra: packed soil strata through the mud mound.
-      ...strata('extra', -80, 50, [-80], 13, 4),
+      ...strata('extra', -80, 50, [-90, -68], 10, 6),
       lw('M-30 -96L-24 -80L-34 -66', 0.8),
       lw('M10 -100L14 -86', 0.7),
       lw('M30 -82L22 -70', 0.7),
