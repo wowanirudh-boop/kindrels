@@ -14,6 +14,9 @@ import { trainerDefeatedFlag } from '../../engine/world/travel';
 
 type AreaSourceLike = { objects?: readonly AreaObjectSource[] };
 
+/** Set once the first partner is chosen (the Tidewater arrival's offer). */
+export const STARTER_FLAG = 'slice-starter-chosen';
+
 /** The script command a healer runs (registered by the slice on the script engine). */
 export const HEAL_COMMAND = 'slice.heal';
 
@@ -153,15 +156,22 @@ function trainerTrigger(t: TrainerSpot): SliceTrigger {
         beaten,
         [say(speaker, 'You beat me fair. Heal up with items from your bag if you need to.')],
         [
-          say(speaker, t.def.intro.join(' ')),
-          {
-            cmd: 'battle',
-            trainer: t.def.id,
-            kind: 'trainer',
-            format: 'singles',
-            win: [say(speaker, t.def.defeat.join(' '))],
-            lose: [say(speaker, 'Better luck next time.')],
-          },
+          // No battle before a partner has chosen the player (story bible §3).
+          ifCmd(
+            STARTER_FLAG,
+            [
+              say(speaker, t.def.intro.join(' ')),
+              {
+                cmd: 'battle',
+                trainer: t.def.id,
+                kind: 'trainer',
+                format: 'singles',
+                win: [say(speaker, t.def.defeat.join(' '))],
+                lose: [say(speaker, 'Better luck next time.')],
+              },
+            ],
+            [say(speaker, 'No partner yet? Come back once a Kindrel has chosen you, and we can spar.')],
+          ),
         ],
       ),
     ],
