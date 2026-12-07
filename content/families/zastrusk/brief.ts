@@ -24,10 +24,7 @@ export const brief: FamilyBrief = {
     normal: 'a plain, rounded slate wool body on short pillar legs',
   },
   hook: 'a long, flat, forward-swept horn of faceted glacier ice',
-  anchors: [
-    'a high shaggy shoulder hump',
-    'a frost-white wool fringe hanging from the belly and the jaw',
-  ],
+  anchors: ['a high shaggy shoulder hump', 'a frost-white wool fringe hanging from the belly and the jaw'],
   eyes: 'small sleepy eyes with heavy slate lids, two, set low behind the horns',
   stages: [
     {

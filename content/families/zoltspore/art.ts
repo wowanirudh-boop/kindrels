@@ -2,35 +2,36 @@ import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
   el,
   form,
   lf,
-  limb,
+  ln,
   lw,
   motion,
   pa,
-  pc,
   po,
   provenance,
   px,
   sub,
+  tube,
+  tuft,
 } from '../../art/plans/kit';
 
 const family = 'zoltspore';
-/** Acid yellow-green flesh and warts, a violet cap, electric yellow sparks, dark plum gills. */
+/** Acid yellow-green fur, violet body and venom spines, electric yellow sparks, dark plum head and legs. */
 const palette = { base: '#B5C93A', second: '#7A3FA0', accent: '#FFE53B', extra: '#3E2450' };
 const rd = (v: number) => Math.round(v * 10) / 10;
+type XY = [number, number];
 
 /** A spark: a zigzag bolt with mitred corners, half-width tapering from w0 to w1. */
-function bolt(pts: [number, number][], w0: number, w1: number): Prim {
+function bolt(pts: XY[], w0: number, w1: number): Prim {
   const left: number[] = [];
   const right: number[] = [];
   const n = pts.length;
   for (let i = 0; i < n; i++) {
-    const [x, y] = pts[i] as [number, number];
-    const [ax, ay] = pts[Math.max(0, i - 1)] as [number, number];
-    const [bx, by] = pts[Math.min(n - 1, i + 1)] as [number, number];
+    const [x, y] = pts[i] as XY;
+    const [ax, ay] = pts[Math.max(0, i - 1)] as XY;
+    const [bx, by] = pts[Math.min(n - 1, i + 1)] as XY;
     const l = Math.hypot(bx - ax, by - ay) || 1;
     const w = (w0 + ((w1 - w0) * i) / (n - 1)) / 2;
     left.push(rd(x - ((by - ay) / l) * w), rd(y + ((bx - ax) / l) * w));
@@ -40,123 +41,118 @@ function bolt(pts: [number, number][], w0: number, w1: number): Prim {
   return po('accent', ...left, ...right);
 }
 
-/** A wart: an acid bulb standing on the cap. */
-const wart = (x: number, y: number, r: number) => sub(ci('base', x, y, r), 0.45);
-
-/** The gill frill: a dark scalloped ring of gills around the face, under the cap rim. */
-function frill(cx: number, cy: number, rx: number, ry: number, n: number): Prim {
-  let d = '';
-  for (let i = 0; i <= n; i++) {
-    const a = Math.PI * (1 - i / n) - 0.15 * (1 - (2 * i) / n);
-    const p = `${rd(cx + Math.cos(a) * rx)} ${rd(cy + Math.sin(a) * ry * 1.1 + 10)}`;
-    if (i === 0) d = `M${p}`;
-    else {
-      const m = Math.PI * (1 - (i - 0.5) / n);
-      d += `Q${rd(cx + Math.cos(m) * (rx + 14))} ${rd(cy + Math.sin(m) * (ry + 14) * 1.1 + 10)} ${p}`;
-    }
-  }
-  return pa('extra', `${d}L${cx + rx} ${cy - 30}L${cx - rx} ${cy - 30}Z`);
-}
-
-/** A jointed arm: upper arm, forearm and a three-fingered hand (`dir` 1 reaches right). */
-const arm = (sh: [number, number], elb: [number, number], wr: [number, number], dir: 1 | -1) => [
-  ca('base', sh[0], sh[1], elb[0], elb[1], 11, 9.5),
-  sub(ca('base', elb[0], elb[1], wr[0], wr[1], 9.5, 8.5), 0.45),
-  sub(ci('base', wr[0], wr[1], 10), 0.45),
-  ...claws(
-    'base',
-    [
-      [wr[0] + dir * 6, wr[1] - 4],
-      [wr[0] + dir * 7, wr[1] + 3],
-      [wr[0] + dir * 3, wr[1] + 9],
-    ],
-    13,
-    dir === 1 ? 30 : 150,
-    dir * 0.35,
-  ),
+/** A stubby proleg with a dark sole, gripping the ground. */
+const proleg = (x: number, fill: 'second' | 'extra'): Prim[] => [
+  ca(fill, x, -22, x - 2, -7, 8, 7),
+  sub(el('extra', x - 2, -5, 10, 5), 0.45),
 ];
 
-/** A leg with a broad foot, toe seams and two rootlet toes reaching into the ground. */
-const leg = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number) => [
-  ...limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.75,
-    fill: 'base',
-    foot: 'sole',
-    toes: 3,
-    footLen: t * 3,
-  }),
-  sub(lf('base', ankle[0] + t * 1.2, -6, ankle[0] + t * 2.6, -2, 11, 2), 0.4),
+/** A jointed true leg under the head: two segments and a hooked tip. */
+const trueLeg = (x: number, y: number): Prim[] => [
+  ca('extra', x, y, x + 6, y + 12, 6, 5.5),
+  sub(ca('extra', x + 6, y + 12, x + 12, y + 20, 5.5, 5), 0.45),
+];
+
+/** The underbody: a violet segmented tube with seams between the rings. */
+const bodyPts: [number, number, number][] = [
+  [-100, -22, 14],
+  [-62, -25, 18],
+  [-24, -28, 20],
+  [12, -36, 20],
+  [40, -52, 18],
+  [56, -66, 16],
+];
+
+/** A venom spine: a violet point with a bulb at its base, poking out through the coat. */
+const spine = (x: number, y: number, tx: number, ty: number): Prim[] => [
+  sub(lf('second', x, y, tx, ty, 13, 0), 0.45),
+  sub(ci('second', x, y, 6), 0.45),
 ];
 
 const zoltspore = form({
   id: 'zoltspore',
   family,
   batch: 'p16',
-  plan: 'fungus',
+  plan: 'myriapod',
   cls: 's',
   palette,
   pieces: [
-    px('armF', 'armF', 1, { surface: 'matte' }, ...arm([-28, -84], [-56, -66], [-68, -42], -1)),
-    pc('legsF', 'legFF', 1, ...leg([-26, -44], [-34, -26], [-30, -14], 15)),
     px(
-      'tail',
-      'tail1',
+      'legsF',
+      'legBF',
       1,
       { surface: 'matte' },
-      lf('base', -40, -50, -76, -30, 20, 6),
-      lw('M-50 -44L-62 -38', 0.6),
+      ...proleg(-74, 'extra'),
+      ...proleg(-40, 'extra'),
+      ...proleg(-6, 'extra'),
+      ...trueLeg(54, -52),
     ),
     px(
       'body',
       'body',
       2,
-      { surface: 'matte' },
-      el('base', -4, -66, 46, 46),
-      sub(el('base', 6, -56, 30, 30), 0.45),
-      lw('M-8 -46Q6 -38 22 -46', 0.6),
-      lw('M-4 -112Q-12 -92 -8 -76', 0.6),
+      { surface: 'glossy' },
+      pa('second', tube(bodyPts)),
+      lw('M-80 -38L-80 -10', 0.6),
+      lw('M-44 -42L-44 -10', 0.6),
+      lw('M-6 -46L-6 -12', 0.6),
+      lw('M26 -58L32 -26', 0.6),
     ),
-    pc('legs', 'legFN', 3, ...leg([12, -42], [18, -24], [16, -14], 17)),
     px(
-      'frill',
-      'head',
+      'legs',
+      'legFN',
+      3,
+      { surface: 'matte' },
+      ...proleg(-60, 'second'),
+      ...proleg(-26, 'second'),
+      ...proleg(8, 'second'),
+    ),
+    px(
+      'coat',
+      'body',
       4,
-      { surface: 'matte', role: 'feature' },
-      frill(20, -124, 58, 46, 11),
-      lw('M-24 -112L-32 -116', 0.6),
-      lw('M20 -80L20 -88', 0.6),
-      lw('M62 -104L70 -108', 0.6),
+      { surface: 'fur' },
+      pa(
+        'base',
+        'M-110 -24C-116 -58 -84 -84 -44 -88C-6 -92 24 -100 46 -108C62 -112 72 -104 70 -90C66 -80 56 -72 46 -62C30 -48 -40 -36 -110 -24Z',
+      ),
+      sub(tuft('base', [-86, -34], [-98, -14], 3, 26), 0.45),
+      sub(tuft('base', [-50, -36], [-58, -16], 3, 26), 0.45),
+      sub(tuft('base', [-14, -40], [-20, -20], 3, 26), 0.45),
+      sub(tuft('base', [22, -50], [12, -30], 3, 22), 0.45),
+      lw('M-84 -66Q-66 -60 -56 -46', 0.6),
+      lw('M-40 -76Q-20 -68 -12 -52', 0.6),
+      lw('M4 -84Q24 -78 30 -62', 0.6),
     ),
     px(
-      'head',
-      'head',
+      'spines',
+      'body',
       5,
-      { surface: 'matte' },
-      el('base', 22, -122, 44, 36),
-      sub(el('base', 52, -110, 18, 13), 0.45),
-      lw('M34 -100Q48 -94 62 -102', 0.8),
+      { surface: 'glossy', role: 'feature' },
+      ...spine(-70, -80, -104, -102),
+      ...spine(-28, -86, -62, -112),
+      ...spine(12, -94, -20, -122),
     ),
+    px('tailTuft', 'tail1', 1, { surface: 'fur' }, tuft('base', [-98, -40], [-120, -80], 4, 34)),
     px(
-      'cap',
-      'crest',
+      'head',
+      'head',
       6,
       { surface: 'glossy' },
-      wart(-50, -206, 12),
-      wart(0, -226, 13),
-      wart(50, -208, 11),
-      pa('second', 'M-78 -150Q-80 -218 8 -222Q90 -216 92 -150Q60 -140 8 -144Q-40 -140 -78 -150Z'),
-      sub(ci('base', -22, -192, 10), 0.45),
-      sub(ci('base', 28, -186, 9), 0.45),
-      sub(ci('base', 70, -170, 8), 0.45),
-      sub(ci('base', -60, -168, 8), 0.45),
-      lw('M-60 -148L-56 -156', 0.6),
-      lw('M80 -148L76 -156', 0.6),
+      ...trueLeg(60, -62),
+      el('extra', 80, -78, 24, 22, 20),
+      sub(el('extra', 96, -62, 11, 9, 30), 0.45),
+      ln('M90 -54L104 -60'),
     ),
-    px('arm', 'armN', 7, { surface: 'matte' }, ...arm([28, -76], [54, -58], [72, -38], 1)),
+    px(
+      'crest',
+      'crest',
+      7,
+      { surface: 'fur' },
+      tuft('base', [30, -104], [2, -146], 3, 28),
+      tuft('base', [-8, -92], [-40, -140], 3, 32),
+      tuft('base', [-48, -86], [-82, -128], 3, 30),
+    ),
     px(
       'sparks',
       'crest',
@@ -164,40 +160,30 @@ const zoltspore = form({
       { surface: 'gel', role: 'hook' },
       bolt(
         [
-          [88, -150],
-          [108, -136],
-          [98, -126],
-          [122, -106],
-        ],
-        14,
-        10,
-      ),
-      bolt(
-        [
-          [-76, -150],
-          [-96, -136],
-          [-86, -126],
-          [-110, -106],
-        ],
-        14,
-        10,
-      ),
-      bolt(
-        [
-          [70, -144],
-          [78, -124],
-          [70, -118],
-          [80, -98],
+          [4, -142],
+          [-2, -160],
+          [8, -164],
+          [0, -184],
         ],
         13,
         10,
       ),
       bolt(
         [
-          [-56, -144],
-          [-64, -124],
-          [-56, -118],
-          [-66, -98],
+          [-38, -136],
+          [-46, -156],
+          [-36, -160],
+          [-46, -182],
+        ],
+        14,
+        10,
+      ),
+      bolt(
+        [
+          [-80, -124],
+          [-90, -140],
+          [-82, -146],
+          [-94, -164],
         ],
         13,
         10,
@@ -205,25 +191,24 @@ const zoltspore = form({
     ),
   ],
   eyes: {
-    style: 'stern',
+    style: 'bead',
     at: [
-      [22, -128],
-      [48, -128],
+      [80, -86],
+      [96, -80],
     ],
-    size: 22,
+    size: 18,
     iris: 'second',
   },
-  head: [22, -122],
-  mouth: [52, -100],
-  center: [-4, -66],
-  motion: motion('sway', 'slam', 0.45, 0.03),
-  anatomy: ['legs', 'roots', 'hands', 'jaws', 'tail'],
-  hook: 'zigzag yellow sparks crackling from the gill frill under its violet cap',
-  k: 0.95,
-  dy: -2,
+  head: [80, -78],
+  mouth: [98, -58],
+  center: [-14, -50],
+  motion: motion('slither', 'strike', 0.55, 0.025),
+  anatomy: ['legs', 'jaws'],
+  hook: 'a swept crest of acid-green hair whose tips crackle into yellow zigzag sparks',
+  dx: 8,
 });
 
 export default {
-  provenance: provenance('content/families/zoltspore/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/zoltspore/brief.ts', 'p16', 2),
   arts: [zoltspore],
 } satisfies FormArtModule;

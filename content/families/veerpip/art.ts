@@ -116,6 +116,42 @@ function crest(a: XY, b: XY, tip: XY, n: number) {
   return out;
 }
 
+/**
+ * A folded wing on a walking pterosaur: the arm is the front leg (shoulder, elbow, wrist on the
+ * ground with small hand claws), and the long wing finger folds back up from the wrist to a tip
+ * above the back, with the furled membrane a narrow sail between finger and body.
+ */
+function folded(s: XY, e: XY, w: XY, tip: XY, back: XY, arm: number, near = true) {
+  const mid = lerp(w, tip, 0.45);
+  const out = [
+    ...(near
+      ? [pa('second', `M${P(w)}Q${P([mid[0] - 6, mid[1] + 4])} ${P(tip)}Q${P(lerp(tip, back, 0.5))} ${P(back)}Z`)]
+      : []),
+    sub(
+      pa(
+        'base',
+        tube([
+          [...w, arm * 0.62],
+          [...mid, arm * 0.5],
+          [...tip, 6.5],
+        ]),
+      ),
+      0.45,
+    ),
+    ca('base', s[0], s[1], e[0], e[1], arm, arm * 0.85),
+    ca('base', e[0], e[1], w[0], w[1], arm * 0.85, arm * 0.72),
+  ];
+  if (near) {
+    out.push(lw(`M${P(lerp(w, tip, 0.2))}Q${P(lerp(mid, back, 0.35))} ${P(lerp(tip, back, 0.4))}`, 0.6));
+    out.push(...claws('extra', [[w[0] + 4, w[1] + 2], [w[0] + 10, w[1] + 4]], 12, 10, 0.3));
+  }
+  return out;
+}
+
+/**
+ * Veerpip: a chick walking on all fours, as pterosaurs did on the ground: the wings fold into
+ * front legs with the long finger furled up over the back, the body low and level, the neck up.
+ */
 const veerpip = form({
   id: 'veerpip',
   family,
@@ -129,38 +165,38 @@ const veerpip = form({
       'legBF',
       1,
       ...limb({
-        hip: [-36, -56],
-        knee: [-52, -34],
-        ankle: [-44, -12],
+        hip: [-44, -60],
+        knee: [-58, -34],
+        ankle: [-50, -12],
         thigh: 13,
         shin: 8,
         fill: 'base',
         foot: 'sole',
-        footLen: 30,
+        footLen: 28,
       }),
     ),
-    px('wingF', 'wingF', 1, fur, ...wing([-4, -88], [-34, -124], [-106, -132], [-56, -70], 0.12, 10, false)),
+    px('wingF', 'wingF', 1, fur, ...folded([4, -76], [12, -48], [8, -14], [-58, -104], [-40, -58], 9, false)),
     px(
       'body',
       'body',
       2,
-      { ...fur, belly: { fill: 'second', depth: 0.38 } },
-      el('base', -16, -66, 44, 38, -16),
-      sub(tuft('base', [-54, -78], [-78, -82], 3, 24), 0.45),
+      { ...fur, belly: { fill: 'second', depth: 0.4 } },
+      el('base', -14, -62, 42, 30, -10),
+      sub(tuft('base', [-48, -70], [-72, -72], 3, 22), 0.45),
     ),
     pc(
       'legs',
       'legBN',
       3,
       ...limb({
-        hip: [-26, -50],
-        knee: [-36, -28],
-        ankle: [-26, -12],
+        hip: [-30, -54],
+        knee: [-20, -30],
+        ankle: [-34, -12],
         thigh: 14,
         shin: 9,
         fill: 'base',
         foot: 'sole',
-        footLen: 32,
+        footLen: 30,
         claws: 'extra',
       }),
     ),
@@ -169,39 +205,43 @@ const veerpip = form({
       'wingN',
       4,
       { ...fur, role: 'feature' },
-      ...wing([12, -90], [-10, -132], [-88, -148], [-34, -60], 0.12, 11),
+      ...folded([16, -72], [30, -46], [26, -14], [-40, -112], [-26, -50], 10),
     ),
-    pc('neck', 'head', 5, ca('base', 10, -84, 36, -116, 19, 15)),
+    pc('neck', 'head', 5, ca('base', 16, -76, 40, -106, 18, 14)),
     px(
       'crest',
       'crest',
       5,
       { surface: 'stone', role: 'hook' },
-      ...crest([12, -112], [46, -150], [-58, -176], 2),
+      ...crest([20, -102], [54, -138], [-26, -156], 2),
     ),
-    px('head', 'head', 6, fur, ...head(44, -126, 1, 76)),
+    px('head', 'head', 6, fur, ...head(52, -116, 0.95, 72)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [38, -132],
-      [56, -134],
+      [46, -122],
+      [64, -124],
     ],
     size: 23,
     iris: 'accent',
   },
-  head: [44, -126],
-  mouth: [96, -120],
-  center: [-16, -66],
+  head: [52, -116],
+  mouth: [100, -110],
+  center: [-14, -62],
   motion: motion('bob', 'swoop', 0.55, 0.04),
   anatomy: ['legs', 'wings', 'jaws', 'claws'],
-  hook: 'a stubby two-slab slate crest on the skull of a fuzzy terracotta pterosaur chick',
+  hook: 'a stubby two-slab slate crest on the skull of a fuzzy terracotta pterosaur chick walking on its folded wings',
   batch: 'p15',
-  k: 1,
-  dx: -2,
+  k: 1.12,
+  dx: -24,
   dy: -2,
 });
 
+/**
+ * Veercrag: hanging in an updraft on the upstroke. The body is upright, the legs dangle with
+ * their claws open, and both wings are raised high behind it in a deep V.
+ */
 const veercrag = form({
   id: 'veercrag',
   family,
@@ -215,16 +255,40 @@ const veercrag = form({
       'wingF',
       1,
       fur,
-      ...wing([-18, -112], [-30, -172], [-112, -222], [-70, -96], 0.26, 11, false, 0.1),
+      ...wing([-2, -150], [-14, -212], [-78, -246], [-40, -104], 0.1, 11, false, 0.08),
+    ),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...limb({
+        hip: [-20, -92],
+        knee: [-30, -74],
+        ankle: [-30, -54],
+        thigh: 11,
+        shin: 8,
+        fill: 'base',
+        foot: 'none',
+        haunch: false,
+      }),
+      ...claws('extra', [[-30, -50]], 14, 100, 0.3),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { ...fur, belly: { fill: 'second', depth: 0.4 } },
+      el('base', -8, -126, 38, 52, 14),
+      sub(tuft('base', [-30, -96], [-44, -80], 3, 20), 0.45),
     ),
     pc(
       'legs',
       'legBN',
-      2,
+      3,
       ...limb({
-        hip: [-46, -96],
-        knee: [-70, -80],
-        ankle: [-90, -70],
+        hip: [-6, -88],
+        knee: [-12, -68],
+        ankle: [-6, -50],
         thigh: 12,
         shin: 8,
         fill: 'base',
@@ -234,60 +298,56 @@ const veercrag = form({
       ...claws(
         'extra',
         [
-          [-94, -68],
-          [-90, -62],
+          [-6, -46],
+          [0, -48],
         ],
         14,
-        150,
-        -0.3,
+        80,
+        0.3,
       ),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      { ...fur, belly: { fill: 'second', depth: 0.38 } },
-      el('base', -12, -108, 46, 30, -22),
-      sub(tuft('base', [-52, -98], [-74, -92], 3, 22), 0.45),
     ),
     px(
       'wing',
       'wingN',
       4,
       { ...fur, role: 'feature' },
-      ...wing([4, -118], [8, -182], [-70, -240], [-44, -92], 0.28, 12, true, 0.1),
+      ...wing([6, -150], [-30, -198], [-108, -204], [-44, -92], 0.08, 12, true, 0.08),
     ),
-    pc('neck', 'head', 5, ca('base', 14, -122, 42, -144, 19, 15)),
+    pc('neck', 'head', 5, ca('base', 14, -160, 38, -178, 18, 14)),
     px(
       'crest',
       'crest',
       5,
       { surface: 'stone', role: 'hook' },
-      ...crest([22, -138], [56, -180], [-64, -212], 3),
+      ...crest([22, -174], [56, -210], [-36, -236], 3),
     ),
-    px('head', 'head', 6, fur, ...head(54, -152, 1.04, 82)),
+    px('head', 'head', 6, fur, ...head(52, -186, 1.06, 72)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [48, -158],
-      [66, -160],
+      [46, -192],
+      [64, -194],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [54, -152],
-  mouth: [106, -146],
-  center: [-12, -108],
+  head: [52, -186],
+  mouth: [104, -180],
+  center: [-6, -128],
   motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'jaws', 'floating', 'claws'],
-  hook: 'a three-slab slate crest sweeping back from the skull, wings raised in a beat',
+  hook: 'a three-slab slate crest sweeping back from the skull of an upright pterosaur, both wings raised high in a beat',
   batch: 'p15',
   k: 0.92,
-  dx: -2,
-  dy: 4,
+  dx: 2,
 });
 
+/**
+ * Veerspire: a banking glider. The body is level and long, the legs trail straight back, the
+ * far wing rises behind and the near wing sweeps low, so the span reads as a wide arrowhead;
+ * the crest stands up as a tall spire of slate.
+ */
 const veerspire = form({
   id: 'veerspire',
   family,
@@ -301,16 +361,16 @@ const veerspire = form({
       'wingF',
       1,
       fur,
-      ...wing([-14, -122], [-34, -184], [-122, -214], [-72, -102], 0.26, 12, false, 0.1),
+      ...wing([-10, -116], [-30, -162], [-120, -182], [-70, -104], 0.1, 12, false, 0.08),
     ),
     pc(
       'legs',
       'legBN',
       2,
       ...limb({
-        hip: [-50, -100],
-        knee: [-76, -86],
-        ankle: [-98, -80],
+        hip: [-46, -98],
+        knee: [-72, -92],
+        ankle: [-98, -96],
         thigh: 14,
         shin: 10,
         fill: 'base',
@@ -320,11 +380,11 @@ const veerspire = form({
       ...claws(
         'extra',
         [
-          [-102, -78],
-          [-98, -72],
+          [-102, -94],
+          [-98, -88],
         ],
         15,
-        160,
+        170,
         -0.3,
       ),
     ),
@@ -333,47 +393,47 @@ const veerspire = form({
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.38 } },
-      el('base', -14, -112, 58, 40, -14),
-      sub(tuft('base', [-58, -106], [-84, -102], 3, 26), 0.45),
+      el('base', -4, -100, 62, 38, -4),
+      sub(tuft('base', [-52, -110], [-80, -114], 3, 24), 0.45),
     ),
     px(
       'wing',
       'wingN',
       4,
       { ...fur, role: 'feature' },
-      ...wing([6, -114], [-30, -146], [-130, -140], [-62, -96], 0.24, 11, true, 0.1),
+      ...wing([8, -98], [-10, -62], [-116, -52], [-70, -96], 0.1, 12, true, -0.08),
     ),
-    pc('neck', 'head', 5, ca('base', 14, -122, 50, -150, 22, 17)),
+    pc('neck', 'head', 5, ca('base', 36, -110, 66, -124, 24, 19)),
     px(
       'crest',
       'crest',
       5,
       { surface: 'stone', role: 'hook' },
-      ...crest([28, -142], [66, -188], [-50, -262], 4),
+      ...crest([50, -134], [84, -150], [22, -234], 4),
     ),
-    px('head', 'head', 6, fur, ...head(62, -158, 1.08, 84)),
+    px('head', 'head', 6, fur, ...head(78, -128, 1.2, 66)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [58, -162],
-      [76, -164],
+      [74, -134],
+      [92, -136],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
-  head: [62, -158],
-  mouth: [118, -150],
-  center: [-14, -112],
+  head: [78, -130],
+  mouth: [130, -122],
+  center: [-6, -102],
   motion: motion('hover', 'swoop', 0.4, 0.035),
   anatomy: ['wings', 'jaws', 'floating', 'claws'],
-  hook: 'a tall spire crest of stacked slate slabs towering over a gliding pterosaur',
+  hook: 'a tall spire crest of stacked slate slabs standing up from a banking pterosaur glider',
   batch: 'p15',
-  k: 0.82,
-  dx: -2,
+  k: 0.8,
+  dx: -14,
 });
 
 export default {
-  provenance: provenance('content/families/veerpip/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/veerpip/brief.ts', 'p15', 2),
   arts: [veerpip, veercrag, veerspire],
 } satisfies FormArtModule;

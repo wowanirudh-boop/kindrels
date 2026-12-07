@@ -92,6 +92,35 @@ const dorsalScute = (x: number, y: number, s: number, lean: number) => [
 const flankScute = (x: number, y: number, s: number, tall = 0.62) =>
   sub(po('accent', r(x - s), r(y), r(x), r(y - s * tall), r(x + s), r(y), r(x), r(y + s * tall)), 0.45);
 
+/**
+ * A rayed fin: a stiff leading edge from the root to the tip, a concave trailing edge back to a
+ * second root point `w` along the body, with two ray lines.
+ */
+function fin(root: XY, tip: XY, w: number, back: 1 | -1 = -1): Prim[] {
+  const R2: XY = [root[0] + back * w, root[1] - 2];
+  const mid: XY = [(tip[0] + R2[0]) / 2, (tip[1] + R2[1]) / 2];
+  const lead: XY = [(root[0] + tip[0]) / 2, (root[1] + tip[1]) / 2];
+  const nx = tip[1] - root[1];
+  const ny = -(tip[0] - root[0]);
+  const nl = Math.hypot(nx, ny) || 1;
+  const bulge = -back * 0.12;
+  const c: XY = [lead[0] + (nx / nl) * w * bulge * 4, lead[1] + (ny / nl) * w * bulge * 4];
+  const cv: XY = [mid[0] + (root[0] - mid[0]) * 0.2, mid[1] + (root[1] - mid[1]) * 0.2];
+  const ray = (t: number) =>
+    lw(
+      `M${r(root[0] + (R2[0] - root[0]) * t)} ${r(root[1] + (R2[1] - root[1]) * t)}L${r(tip[0] + (R2[0] - tip[0]) * (t + 0.1))} ${r(tip[1] + (R2[1] - tip[1]) * (t + 0.1))}`,
+      0.55,
+    );
+  return [
+    pa(
+      'base',
+      `M${r(root[0])} ${r(root[1])}Q${r(c[0])} ${r(c[1])} ${r(tip[0])} ${r(tip[1])}Q${r(cv[0])} ${r(cv[1])} ${r(R2[0])} ${r(R2[1])}Z`,
+    ),
+    ray(0.3),
+    ray(0.62),
+  ];
+}
+
 function sturgeon(o: Sturgeon, hook: string) {
   const pts = spine(o);
   const [tx, ty] = [(pts[0] as P)[0], (pts[0] as P)[1]];
@@ -137,7 +166,7 @@ function sturgeon(o: Sturgeon, hook: string) {
   };
   if (o.farPec) {
     const [px1, py1] = pecTip(o.pec[0] * 0.8, o.pec[1] + 12, 14);
-    pieces.push(px('finF', 'wingN', 0, hide, lf('base', r(fx + 14), r(fy), r(px1), r(py1), r(o.pec[2] * 0.8), -4)));
+    pieces.push(px('finF', 'wingN', 0, hide, ...fin([fx + 14, fy], [px1, py1], o.pec[2] * 0.8)));
   }
 
   // Dorsal, anal and pelvic fins set far back, as in sturgeons.
@@ -164,41 +193,39 @@ function sturgeon(o: Sturgeon, hook: string) {
       2,
       { ...hide, belly: { fill: 'second', depth: 0.26 } },
       pa('base', tube(pts)),
-      pa(
-        'base',
-        `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
-      ),
     ),
   );
 
   // Near pectoral fin with rays, under the gill cover.
   const [p1x, p1y] = pecTip(o.pec[0], o.pec[1]);
-  const [m1x, m1y] = [(fx + p1x) / 2, (fy + p1y) / 2];
   pieces.push(
     px(
       'fin',
       'wingN',
       4,
       hide,
-      lf('base', r(fx), r(fy), r(p1x), r(p1y), r(o.pec[2]), 6),
-      lw(`M${r(fx - 2)} ${r(fy + 3)}L${r(p1x + (fx - p1x) * 0.2)} ${r(p1y + (fy - p1y) * 0.2)}`, 0.6),
-      lw(`M${r(m1x)} ${r(m1y)}L${r(m1x - (p1x - fx) * 0.12 + 6)} ${r(m1y + 8)}`, 0.6),
+      ...fin([fx, fy], [p1x, p1y], o.pec[2]),
     ),
   );
 
   // Head details: mouth pad, gill-cover seam, snout ridge, optional tube mouth.
   const face: Prim[] = [
+    pa(
+        'base',
+        `M${Q(-H * 0.55, -H * 0.86)}C${Q(S * 0.1, -H * 0.86)} ${Q(S * 0.55, -H * 0.5)} ${Q(S, -H * 0.12)}Q${Q(S + 5, H * 0.02)} ${Q(S * 0.9, H * 0.1)}C${Q(S * 0.6, H * 0.2)} ${Q(S * 0.25, H * 0.42)} ${Q(-H * 0.1, H * 0.84)}L${Q(-H * 0.55, H * 0.86)}Q${Q(-H * 0.95, 0)} ${Q(-H * 0.55, -H * 0.86)}Z`,
+      ),
     sub(el('second', ...hp(S * 0.06, H * 0.62).map(r), r(Math.max(10, S * 0.15)), r(Math.max(6, H * 0.12)), r(o.pitch - 20)), 0.45),
     lw(`M${Q(-H * 0.12, -H * 0.62)}Q${Q(H * 0.15, 0)} ${Q(-H * 0.14, H * 0.64)}`, 0.8),
     lw(`M${Q(S * 0.3, -H * 0.5)}Q${Q(S * 0.7, -H * 0.26)} ${Q(S * 0.94, -H * 0.04)}`, 0.6),
   ];
   if (o.tubeMouth) {
     const [m0x, m0y] = hp(S * 0.2, H * 0.5);
-    const [m2x, m2y] = hp(S * 0.12, H * 0.98);
-    face.push(sub(ca('second', r(m0x), r(m0y), r(m2x), r(m2y), r(H * 0.2), r(H * 0.24)), 0.45));
+    const [m2x, m2y] = hp(S * 0.14, H * 0.86);
+    face.push(sub(ca('base', r(m0x), r(m0y), r(m2x), r(m2y), r(H * 0.16), r(H * 0.19)), 0.45));
+    face.push(sub(el('second', r(m2x), r(m2y + H * 0.06), r(H * 0.22), r(H * 0.14)), 0.45));
     face.push(lw(`M${r(m2x - H * 0.18)} ${r(m2y + 2)}Q${r(m2x)} ${r(m2y + H * 0.12)} ${r(m2x + H * 0.18)} ${r(m2y)}`, 0.7));
   }
-  pieces.push(px('face', 'head', 5, hide, ...face));
+  pieces.push(px('face', 'head', 5, { ...hide, belly: { fill: 'second', depth: 0.22 } }, ...face));
 
   // Four fine barbels hang from under the snout, in front of the mouth.
   const bar = (u: number, len: number) => {
@@ -222,8 +249,8 @@ function sturgeon(o: Sturgeon, hook: string) {
       sc.push(flankScute(x, y, s0 * (0.75 + 0.35 * Math.sin(Math.PI * t)), tall));
     }
   };
-  if (o.lateral) flank(-0.12, o.plates ? o.dorsal : o.dorsal, o.ss * (o.plates ? 0.6 : 0.36), o.plates ? 0.78 : 0.62);
-  if (o.ventral) flank(0.55, o.dorsal - 1, o.ss * 0.3);
+  if (o.lateral) flank(-0.12, o.plates ? o.dorsal : o.dorsal, o.ss * (o.plates ? 0.46 : 0.36), o.plates ? 0.78 : 0.62);
+  if (o.ventral) flank(0.55, o.dorsal - 1, o.ss * 0.26);
 
   pieces.push(px('scutes', 'body', 6, { surface: 'metal', role: 'hook' }, ...sc));
   return form({
@@ -278,7 +305,7 @@ const shoalgill = sturgeon(
     tubeMouth: false,
     barbel: 16,
     eye: 21,
-    k: 1.3,
+    k: 1.33,
     dx: 6,
     dy: -4,
   },
@@ -290,17 +317,17 @@ const sluicegill = sturgeon(
   {
     id: 'sluicegill',
     cls: 'm',
-    x0: -70,
-    x1: 18,
-    yc: -42,
-    h: 28,
-    tilt: 62,
+    x0: -74,
+    x1: 22,
+    yc: -46,
+    h: 39,
+    tilt: 20,
     arch: 2,
     snout: 76,
-    pitch: 24,
+    pitch: 20,
     prof: [0.22, 0.42, 0.64, 0.84, 0.96, 1, 0.94],
-    lobe: 2.1,
-    pec: [1.7, 20, 22],
+    lobe: 1.7,
+    pec: [1.9, 18, 32],
     farPec: false,
     dorsal: 6,
     ss: 14,
@@ -309,9 +336,9 @@ const sluicegill = sturgeon(
     ventral: false,
     tubeMouth: false,
     barbel: 26,
-    eye: 18,
-    k: 1,
-    dx: 8,
+    eye: 19,
+    k: 0.96,
+    dx: 24,
     dy: -6,
   },
   'long and lean, diving nose-down to the silt, with a second row of bronze rivet scutes along the flank',
@@ -322,28 +349,28 @@ const sterngill = sturgeon(
   {
     id: 'sterngill',
     cls: 'xl',
-    x0: -70,
-    x1: 40,
-    yc: -86,
-    h: 46,
-    tilt: -26,
-    arch: 22,
-    snout: 64,
+    x0: -90,
+    x1: 36,
+    yc: -76,
+    h: 43,
+    tilt: -14,
+    arch: 24,
+    snout: 70,
     pitch: -14,
-    prof: [0.22, 0.48, 0.78, 0.96, 1, 1, 0.96, 0.9],
+    prof: [0.22, 0.46, 0.74, 0.92, 1, 1, 0.97, 0.9],
     lobe: 1.6,
-    pec: [1.5, 78, 30],
+    pec: [1.45, 40, 32],
     farPec: true,
     dorsal: 6,
-    ss: 22,
+    ss: 20,
     lateral: true,
     plates: true,
     ventral: true,
     tubeMouth: true,
     barbel: 18,
     eye: 22,
-    k: 0.92,
-    dx: 6,
+    k: 0.9,
+    dx: 24,
     dy: -2,
   },
   'a deep, hump-backed giant canal sturgeon armoured with rows of broad bony plates, rising nose-up',

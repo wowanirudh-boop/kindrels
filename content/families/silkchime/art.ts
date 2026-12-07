@@ -1,61 +1,76 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ci,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { ci, el, form, jointLeg, lw, motion, pa, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'silkchime';
 /** Violet wings and fur, cream fur and dial faces, gold dial rims, deep plum dial hands. */
 const palette = { base: '#8A6BC8', second: '#F3E6C8', accent: '#E8B53A', extra: '#4A3570' };
 const fur = { surface: 'fur' } as const;
 const r = (v: number) => Math.round(v);
+type XY = [number, number];
+const P = (x: number, y: number) => `${r(x)} ${r(y)}`;
 
 /** A clock-dial eyespot: a gold rim, a cream face, a plum hub and two hands. */
-const dial = (x: number, y: number, rad: number, a = -60, b = 200) => {
+const dial = (x: number, y: number, rad: number, a = -60, b = 200): Prim[] => {
   const h = (deg: number, l: number) =>
     `M${r(x)} ${r(y)}L${r(x + Math.cos((deg * Math.PI) / 180) * rad * l)} ${r(y + Math.sin((deg * Math.PI) / 180) * rad * l)}`;
   return [
     sub(ci('accent', x, y, rad), 0.45),
-    sub(ci('second', x, y, rad * 0.74), 0.4),
-    sub(ci('extra', x, y, Math.max(7, rad * 0.24)), 0.35),
-    lw(h(a, 0.62), 0.9),
-    lw(h(b, 0.46), 0.9),
+    sub(ci('second', x, y, rad * 0.72), 0.4),
+    sub(ci('extra', x, y, Math.max(7, rad * 0.22)), 0.35),
+    lw(h(a, 0.6), 0.9),
+    lw(h(b, 0.44), 0.9),
   ];
 };
 
-/** A feathery antenna: a slim cream plume with a shaft and comb barbs across it. */
-const antenna = (bx: number, by: number, tx: number, ty: number, w: number, bend = 4) => {
-  const L = Math.hypot(tx - bx, ty - by);
-  const nx = (-(ty - by) / L) * w * 0.42;
-  const ny = ((tx - bx) / L) * w * 0.42;
-  const barb = (t: number) => {
-    const x = bx + (tx - bx) * t;
-    const y = by + (ty - by) * t;
-    return lw(`M${r(x - nx)} ${r(y - ny)}L${r(x + nx)} ${r(y + ny)}`, 0.55);
-  };
+/**
+ * A feathery (bipectinate) moth antenna: a cream comb from base b to tip t with `n` barbs on each
+ * side, widest a third of the way up, and a shaft line down its middle.
+ */
+function antenna(b: XY, t: XY, w: number, n = 5): Prim[] {
+  const L = Math.hypot(t[0] - b[0], t[1] - b[1]);
+  const ux = (t[0] - b[0]) / L;
+  const uy = (t[1] - b[1]) / L;
+  const nx = -uy;
+  const ny = ux;
+  const at = (s: number, o: number): XY => [b[0] + ux * L * s + nx * o, b[1] + uy * L * s + ny * o];
+  const half = (s: number) => w * 0.5 * Math.sin(Math.PI * Math.min(1, 0.15 + s * 0.95)) + 2;
+  let d = `M${P(...at(0, 3))}`;
+  for (let i = 0; i < n; i++) {
+    const s0 = (i + 0.55) / (n + 0.4);
+    const s1 = (i + 1) / (n + 0.4);
+    d += `L${P(...at(s0 + 0.05, half(s0)))}L${P(...at(s1, 2.5))}`;
+  }
+  d += `L${P(...at(1, 0))}`;
+  for (let i = n - 1; i >= 0; i--) {
+    const s0 = (i + 0.55) / (n + 0.4);
+    const s1 = i / (n + 0.4);
+    d += `L${P(...at(s0 + 0.05, -half(s0)))}L${P(...at(s1 + 0.04, -2.5))}`;
+  }
+  d += `L${P(...at(0, -3))}Z`;
+  return [pa('second', d), lw(`M${P(...at(0.02, 0))}L${P(...at(0.9, 0))}`, 0.6)];
+}
+
+/** A pendulum tail: a slim streamer from the hindwing ending in a gold lens bob with a cream face. */
+const pendulum = (pts: [number, number, number][], bob: number): Prim[] => {
+  const [x, y] = pts[pts.length - 1] as [number, number, number];
   return [
-    lf('second', bx, by, tx, ty, w, bend),
-    lw(
-      `M${bx} ${by}Q${r((bx + tx) / 2 + bend)} ${r((by + ty) / 2)} ${r(bx + (tx - bx) * 0.82)} ${r(by + (ty - by) * 0.82)}`,
-      0.6,
-    ),
-    barb(0.45),
-    barb(0.68),
+    pa('base', tube(pts)),
+    sub(el('accent', x, y + bob * 0.8, bob * 0.78, bob), 0.45),
+    sub(ci('second', x, y + bob * 0.8, Math.max(7, bob * 0.44)), 0.4),
   ];
 };
 
+/** The furred head: a round violet head with a cream fluff over the brow and a short coiled proboscis. */
+const headParts = (x: number, y: number, rad: number): Prim[] => [
+  ci('base', x, y, rad),
+  sub(tuft('second', [x - rad * 0.3, y - rad * 0.72], [x + rad * 0.5, y - rad * 1.05], 3, rad * 0.9), 0.4),
+  lw(
+    `M${P(x + rad * 0.55, y + rad * 0.7)}Q${P(x + rad * 0.95, y + rad * 1.05)} ${P(x + rad * 0.62, y + rad * 1.2)}Q${P(x + rad * 0.4, y + rad * 1.1)} ${P(x + rad * 0.6, y + rad * 0.98)}`,
+    0.9,
+  ),
+];
+
+/* Silkchime: at rest on six short legs, the wings folded back over the body like a roof. */
 const silkchime = form({
   id: 'silkchime',
   family,
@@ -63,97 +78,100 @@ const silkchime = form({
   cls: 'xs',
   palette,
   pieces: [
+    // The far forewing's edge shows above the near one.
+    px('wingF', 'wingF', 1, fur, pa('base', 'M30 -106Q-40 -134 -136 -62Q-128 -50 -112 -56Q-40 -98 24 -88Z')),
     px(
-      'wingF',
-      'wingF',
-      1,
-      fur,
-      pa('base', 'M26 -118Q34 -200 96 -214Q116 -158 40 -104Z'),
-      lw('M32 -122Q52 -170 90 -200', 0.6),
-    ),
-    pc(
-      'legs',
-      'legFN',
+      'legsF',
+      'legFF',
       2,
+      {},
       ...jointLeg(
         'extra',
         [
-          [20, -46],
-          [36, -26],
-          [40, -6],
+          [44, -54],
+          [62, -34],
+          [70, -4],
         ],
-        6,
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [4, -40],
-          [10, -20],
-          [6, -4],
-        ],
-        6,
+        7,
       ),
     ),
     px(
       'body',
       'body',
       3,
-      fur,
-      el('base', 10, -78, 38, 50),
-      sub(tuft('second', [20, -106], [30, -56], 4, 34), 0.45),
-      lw('M-20 -70Q-4 -62 12 -66', 0.6),
-      lw('M-20 -50Q-6 -42 8 -46', 0.6),
+      { ...fur, belly: { fill: 'second', depth: 0.25 } },
+      el('base', -26, -42, 52, 30, -6),
+      el('base', 30, -66, 34, 34),
+      lw('M-34 -70Q-26 -42 -34 -16', 0.6),
+      lw('M-58 -62Q-50 -40 -58 -20', 0.6),
+    ),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...jointLeg(
+        'extra',
+        [
+          [30, -44],
+          [44, -24],
+          [42, -4],
+        ],
+        7,
+      ),
+      ...jointLeg(
+        'extra',
+        [
+          [10, -40],
+          [4, -22],
+          [12, -4],
+        ],
+        7,
+      ),
     ),
     px(
       'wing',
       'wingN',
-      4,
+      5,
       { surface: 'fur', role: 'hook' },
-      pa('base', 'M-2 -92Q-70 -104 -100 -58Q-90 -14 -40 -22Q-10 -40 -2 -80Z'),
-      pa('base', 'M0 -112Q-34 -222 -114 -216Q-152 -160 -96 -108Q-50 -90 0 -100Z'),
-      ...dial(-68, -158, 34),
-      lw('M-70 -196Q-110 -198 -116 -160Q-114 -132 -94 -120', 0.6),
-      lw('M-6 -96L-70 -62', 0.6),
+      pa('base', 'M42 -98Q-20 -126 -132 -44Q-118 -30 -104 -36Q-94 -24 -80 -32Q-68 -20 -54 -30Q-40 -20 -28 -32Q-10 -28 12 -50Q34 -64 42 -98Z'),
+      ...dial(-48, -64, 26, -70, 160),
+      lw('M30 -84Q-30 -96 -100 -52', 0.6),
+      
     ),
+    px('ruff', 'body', 6, { surface: 'fur', role: 'feature' }, tuft('second', [52, -88], [56, -42], 4, 40)),
     px(
       'head',
       'head',
-      5,
+      7,
       fur,
-      ...antenna(54, -150, 100, -210, 19, 8),
-      ...antenna(36, -154, 30, -218, 18, -6),
-      ci('base', 42, -126, 32),
+      ...antenna([72, -104], [12, -168], 30, 5),
+      ...antenna([86, -104], [56, -178], 28, 5),
+      ...headParts(80, -82, 27),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [42, -130],
-      [60, -130],
+      [82, -84],
+      [100, -84],
     ],
-    size: 24,
+    size: 22,
     iris: 'accent',
   },
-  head: [42, -126],
-  mouth: [64, -112],
-  center: [0, -100],
+  head: [80, -82],
+  mouth: [100, -66],
+  center: [0, -60],
   motion: motion('hover', 'swoop', 0.7, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'clock-dial eyespots on the forewings: a gold rim, a cream face and two plum hands',
+  hook: 'a clock-dial eyespot on the folded forewing: a gold rim, a cream face and two plum hands',
   batch: 'P13',
-  dx: 6,
+  k: 0.92,
+  dx: 12,
+  dy: -2,
 });
 
-/** A pendulum tail: a slim streamer from the hindwing ending in a gold lens bob with a cream face. */
-const pendulum = (pts: [number, number, number][], bob: number) => {
-  const [x, y] = pts[pts.length - 1] as [number, number, number];
-  return [
-    pa('base', tube(pts)),
-    sub(el('accent', x, y + bob * 0.9, bob * 0.72, bob), 0.45),
-    sub(ci('second', x, y + bob * 0.9, Math.max(7, bob * 0.42)), 0.4),
-  ];
-};
-
+/* Swaychime: hovering upright, wings raised high over the back, two pendulum tails hanging straight down. */
 const swaychime = form({
   id: 'swaychime',
   family,
@@ -166,8 +184,8 @@ const swaychime = form({
       'wingF',
       1,
       fur,
-      pa('base', 'M30 -160Q38 -246 104 -258Q124 -196 44 -144Z'),
-      lw('M36 -160Q60 -214 98 -244', 0.6),
+      pa('base', 'M30 -150Q40 -236 96 -252Q118 -196 40 -136Z'),
+      lw('M34 -152Q56 -206 90 -238', 0.6),
     ),
     px(
       'tails',
@@ -176,98 +194,106 @@ const swaychime = form({
       { surface: 'fur', role: 'feature' },
       ...pendulum(
         [
-          [-62, -100, 10],
-          [-86, -80, 8],
-          [-100, -56, 7],
+          [-50, -104, 9],
+          [-70, -84, 7],
+          [-84, -64, 6],
         ],
-        14,
+        13,
       ),
       ...pendulum(
         [
-          [-96, -106, 11],
-          [-122, -88, 8],
-          [-136, -62, 7],
-          [-134, -42, 7],
+          [-72, -102, 10],
+          [-98, -84, 8],
+          [-116, -60, 7],
+          [-122, -40, 6],
         ],
-        17,
+        15,
       ),
     ),
-    pc(
-      'legs',
-      'legFN',
+    px(
+      'hindwing',
+      'wingN',
       2,
-      ...jointLeg(
-        'extra',
-        [
-          [28, -104],
-          [42, -94],
-          [52, -88],
-        ],
-        8,
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [10, -96],
-          [18, -84],
-          [14, -74],
-        ],
-        8,
-      ),
+      fur,
+      pa('base', 'M6 -132Q-60 -146 -90 -110Q-78 -92 -56 -100Q-20 -106 4 -116Z'),
+      lw('M0 -122L-66 -108', 0.6),
     ),
     px(
       'body',
       'body',
       3,
-      fur,
-      el('base', 14, -134, 30, 52, 10),
-      sub(tuft('second', [28, -172], [36, -124], 4, 30), 0.45),
-      lw('M-12 -124Q2 -116 18 -120', 0.6),
-      lw('M-8 -104Q4 -96 14 -100', 0.6),
+      { ...fur, belly: { fill: 'second', depth: 0.25 } },
+      el('base', 4, -112, 20, 44, 18),
+      el('base', 22, -150, 26, 26),
+      lw('M-12 -110Q2 -102 18 -108', 0.6),
+      lw('M-16 -88Q-4 -80 10 -86', 0.6),
+    ),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...jointLeg(
+        'extra',
+        [
+          [36, -138],
+          [50, -126],
+          [58, -118],
+        ],
+        7,
+      ),
+      ...jointLeg(
+        'extra',
+        [
+          [24, -128],
+          [28, -110],
+          [24, -98],
+        ],
+        7,
+      ),
     ),
     px(
       'wing',
       'wingN',
-      4,
+      5,
       { surface: 'fur', role: 'hook' },
-      pa('base', 'M2 -136Q-60 -146 -100 -118Q-112 -86 -88 -86Q-40 -92 0 -118Z'),
-      pa('base', 'M4 -158Q-26 -258 -104 -256Q-142 -200 -88 -148Q-46 -128 2 -138Z'),
-      ...dial(-62, -200, 34, -80, 150),
-      lw('M-62 -234Q-102 -236 -108 -200Q-108 -170 -88 -158', 0.6),
-      lw('M-4 -132L-86 -104', 0.6),
-      lw('M-4 -150L-92 -160', 0.6),
+      pa('base', 'M10 -168Q-10 -252 -76 -262Q-108 -216 -70 -168Q-36 -146 6 -150Z'),
+      ...dial(-48, -212, 30, -80, 150),
+      lw('M-52 -246Q-86 -246 -88 -212Q-86 -186 -70 -176', 0.6),
+      lw('M2 -160L-60 -170', 0.6),
     ),
     px(
       'head',
       'head',
-      5,
+      7,
       fur,
-      ...antenna(60, -206, 104, -262, 19, 8),
-      ...antenna(40, -210, 32, -268, 18, -6),
-      ci('base', 46, -184, 30),
+      ...antenna([52, -188], [24, -258], 30, 5),
+      ...antenna([66, -186], [96, -250], 28, 5),
+      ...headParts(60, -168, 24),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [46, -188],
-      [64, -188],
+      [62, -170],
+      [79, -170],
     ],
-    size: 23,
+    size: 21,
     iris: 'accent',
   },
-  head: [46, -184],
-  mouth: [70, -170],
-  center: [8, -140],
+  head: [60, -168],
+  mouth: [80, -152],
+  center: [0, -130],
   motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'floating', 'legs', 'tail'],
-  hook: 'clock-dial eyespots on raised forewings, over two long swinging pendulum tails',
+  hook: 'clock-dial eyespots on forewings raised high over the back, over two long pendulum tails hanging straight down',
   batch: 'P13',
-  k: 0.88,
-  dx: 8,
-  dy: 8,
+  k: 0.9,
+  dx: 16,
+  dy: 2,
 });
 
+/* Solemnchime: wings spread wide and flat, two dial eyespots per side, a thick ruff, tails swung back in an arc. */
 const solemnchime = form({
   id: 'solemnchime',
   family,
@@ -280,8 +306,8 @@ const solemnchime = form({
       'wingF',
       1,
       fur,
-      pa('base', 'M40 -156Q64 -240 136 -230Q150 -160 56 -134Z'),
-      lw('M48 -152Q84 -200 126 -222', 0.6),
+      pa('base', 'M50 -140Q78 -214 140 -222Q150 -170 62 -118Z'),
+      lw('M56 -140Q90 -190 134 -210', 0.6),
     ),
     px(
       'tails',
@@ -290,105 +316,113 @@ const solemnchime = form({
       { surface: 'fur', role: 'feature' },
       ...pendulum(
         [
-          [-66, -56, 11],
-          [-86, -38, 8],
-          [-94, -18, 7],
+          [-100, -78, 11],
+          [-130, -84, 9],
+          [-154, -76, 7],
+          [-166, -58, 6],
         ],
-        14,
+        15,
       ),
       ...pendulum(
         [
-          [-116, -70, 12],
-          [-136, -50, 9],
-          [-142, -26, 7],
-          [-138, -10, 7],
+          [-84, -60, 10],
+          [-104, -48, 8],
+          [-114, -30, 6],
         ],
-        17,
+        13,
       ),
     ),
-    pc(
-      'legs',
-      'legFN',
+    px(
+      'hindwing',
+      'wingN',
       2,
-      ...jointLeg(
-        'extra',
-        [
-          [38, -80],
-          [54, -70],
-          [64, -62],
-        ],
-        8,
-      ),
-      ...jointLeg(
-        'extra',
-        [
-          [20, -72],
-          [28, -60],
-          [24, -50],
-        ],
-        8,
-      ),
+      fur,
+      pa('base', 'M8 -104Q-70 -128 -116 -92Q-128 -56 -92 -48Q-40 -50 4 -84Z'),
+      ...dial(-70, -80, 22, -40, 230),
     ),
     px(
       'body',
       'body',
       3,
-      fur,
-      el('base', 22, -116, 42, 58, 8),
-      lw('M-14 -106Q2 -96 22 -100', 0.6),
-      lw('M-10 -82Q4 -72 20 -76', 0.6),
+      { ...fur, belly: { fill: 'second', depth: 0.25 } },
+      el('base', 6, -98, 26, 50, 30),
+      el('base', 30, -132, 34, 34),
+      lw('M-20 -94Q-6 -84 10 -90', 0.6),
+      lw('M-22 -70Q-10 -62 4 -68', 0.6),
+    ),
+    px(
+      'legs',
+      'legFN',
+      4,
+      {},
+      ...jointLeg(
+        'extra',
+        [
+          [46, -112],
+          [62, -98],
+          [72, -88],
+        ],
+        8,
+      ),
+      ...jointLeg(
+        'extra',
+        [
+          [30, -104],
+          [36, -86],
+          [32, -74],
+        ],
+        8,
+      ),
     ),
     px(
       'wing',
       'wingN',
-      4,
+      5,
       { surface: 'fur', role: 'hook' },
-      pa('base', 'M4 -124Q-84 -138 -128 -96Q-132 -50 -80 -46Q-24 -58 2 -108Z'),
-      pa('base', 'M8 -152Q-34 -246 -136 -232Q-162 -170 -104 -138Q-54 -122 6 -132Z'),
-      ...dial(-74, -184, 38, -80, 150),
-      lw('M-80 -218Q-124 -220 -130 -180Q-130 -156 -106 -148', 0.6),
-      ...dial(-76, -92, 28, -40, 230),
+      pa('base', 'M20 -150Q-20 -236 -126 -226Q-160 -170 -110 -132Q-50 -112 14 -128Z'),
+      ...dial(-72, -180, 36, -80, 150),
+      lw('M-80 -214Q-122 -214 -130 -178Q-128 -152 -108 -142', 0.6),
     ),
     px(
       'ruff',
       'body',
-      5,
+      6,
       { surface: 'fur', role: 'feature' },
-      tuft('second', [30, -162], [4, -114], 5, 62),
-      tuft('second', [46, -152], [66, -110], 4, 50),
+      tuft('second', [44, -158], [20, -100], 5, 60),
+      tuft('second', [58, -150], [80, -108], 4, 44),
     ),
     px(
       'head',
       'head',
-      6,
+      7,
       fur,
-      ...antenna(70, -198, 114, -248, 20, 8),
-      ...antenna(48, -204, 38, -254, 18, -6),
-      ci('base', 56, -176, 32),
+      ...antenna([60, -188], [14, -246], 38, 5),
+      ...antenna([76, -186], [92, -252], 36, 5),
+      ...headParts(70, -166, 28),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [56, -180],
-      [76, -180],
+      [72, -168],
+      [92, -168],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   },
-  head: [56, -176],
-  mouth: [82, -162],
-  center: [12, -126],
+  head: [70, -166],
+  mouth: [94, -148],
+  center: [0, -120],
   motion: motion('hover', 'swoop', 0.4, 0.03),
   anatomy: ['wings', 'floating', 'legs', 'tail'],
-  hook: 'broad wings with three big clock-dial eyespots, pendulum tails and a cream ruff',
+  hook: 'broad wings spread flat with big clock-dial eyespots, pendulum tails swung back and a cream ruff',
   batch: 'P13',
-  k: 0.83,
-  dx: -2,
-  dy: -20,
+  k: 0.75,
+  dx: 12,
+  dy: -14,
 });
 
 export default {
-  provenance: provenance('content/families/silkchime/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/silkchime/brief.ts', 'P13', 2),
   arts: [silkchime, swaychime, solemnchime],
 } satisfies FormArtModule;

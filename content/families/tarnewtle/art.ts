@@ -80,31 +80,43 @@ interface Newt {
   folds: 0 | 1 | 2;
   crest: (top: (x: number) => number, bx: number, R: number) => ArtPiece;
   extra?: (hx: number, hy: number, H: number) => ArtPiece[];
+  /** A gaping lower jaw hinged under the head, with a lime mouth lining (a threat gape). */
   jaw?: boolean;
   /** A broad flat hellbender head with a wide mouth. */
   wide?: boolean;
   moss?: boolean;
   hook?: string;
   k: number;
+  /** Posture: the front of the trunk propped up by this many units (the hips stay put). */
+  lift?: number;
+  /** Elbow splay of the forelegs, in body depths (default 0.85; low = straight, propped legs). */
+  splay?: number;
+  /** A custom tail centre line from the hip to the tip (default: a low tail curling at the tip). */
+  tailPts?: (bx: number, by: number, R: number, Y: number, T: number) => P3[];
+  /** Horizontal shift of the head forward (or back) from its default place. */
+  reach?: number;
 }
 
 function newt(o: Newt) {
   const { R, Y, c, T, H } = o;
   const bx = -10;
   const by = -(c + Y);
-  const top = (x: number) => by - Y * 0.92 * Math.sqrt(Math.max(0, 1 - ((x - bx) / (R * 1.1)) ** 2));
-  const hx = bx + R + H * 0.55;
-  const hy = by - Y * o.neck;
+  const lift = o.lift ?? 0;
+  const liftAt = (x: number) => lift * Math.min(1, Math.max(0, (x - (bx - R * 0.3)) / (R * 1.1)));
+  const top = (x: number) =>
+    by - liftAt(x) - Y * 0.92 * Math.sqrt(Math.max(0, 1 - ((x - bx) / (R * 1.1)) ** 2));
+  const hx = bx + R + H * 0.55 + (o.reach ?? 0);
+  const hy = by - Y * o.neck - lift;
   const t = Math.max(9, Y * 0.28);
   const tr = Math.round((5.6 / o.k) * 10) / 10;
   const lime = o.moss ? 'accent' : 'second';
   const trunk: P3[] = [
     [hx - H * 0.5, hy + H * 0.12, H * 0.42],
-    [bx + R * 0.62, by - Y * 0.1, Y * 0.92],
-    [bx, by, Y],
+    [bx + R * 0.62, by - Y * 0.1 - liftAt(bx + R * 0.62), Y * 0.92],
+    [bx, by - liftAt(bx), Y],
     [bx - R * 0.65, by + Y * 0.06, Y * 0.86],
   ];
-  const tail: P3[] = [
+  const tail: P3[] = o.tailPts?.(bx, by, R, Y, T) ?? [
     [bx - R * 0.6, by + Y * 0.06, Y * 0.8],
     [bx - R - T * 0.2, by + Y * 0.2, Y * 0.64],
     [bx - R - T * 0.5, by + Y * 0.1, Y * 0.5],
@@ -118,11 +130,13 @@ function newt(o: Newt) {
     const tt = near ? t : t * 0.9;
     const fx = bx + R * 0.48 + s;
     const hx2 = bx - R * 0.55 + s;
-    const lift = near ? 0 : 3;
+    const up = near ? 0 : 3;
+    const fl = liftAt(fx);
+    const sp = o.splay ?? 0.85;
     return [
       ...leg(
-        [fx, by + Y * 0.3],
-        [fx + Y * 0.85, by + Y * 0.2 - lift],
+        [fx, by + Y * 0.3 - fl],
+        [fx + Y * sp, by + Y * 0.2 - up - fl * 0.5],
         [fx + Y * 0.55, -tr - 4],
         tt,
         near,
@@ -131,7 +145,7 @@ function newt(o: Newt) {
       ),
       ...leg(
         [hx2, by + Y * 0.3],
-        [hx2 - Y * 0.9, by + Y * 0.15 - lift],
+        [hx2 - Y * 0.9, by + Y * 0.15 - up],
         [hx2 - Y * 0.55, -tr - 4],
         tt * 1.05,
         near,
@@ -179,7 +193,7 @@ function newt(o: Newt) {
             5.5,
             {},
             ...[0.36, 0.12, -0.12, -0.36].map((f, i) =>
-              el('base', r(bx + R * f), r(hem - (i % 2) * 4), r(R * 0.17), r(Y * 0.2), i % 2 ? 6 : -6),
+              el('base', r(bx + R * f), r(hem - (i % 2) * 4), r(R * 0.17), r(Math.max(6.5, Y * 0.2)), i % 2 ? 6 : -6),
             ),
             ...[0.36, 0.12, -0.12, -0.36].map((f) =>
               lw(
@@ -247,6 +261,27 @@ function newt(o: Newt) {
       ),
       lw(`M${r(hx + W * 0.92)} ${r(hy - H * 0.12)}L${r(hx + W * 0.84)} ${r(hy - H * 0.1)}`, 0.6),
     ),
+    ...(o.jaw
+      ? [
+          px(
+            'jaw',
+            'jaw',
+            5.8,
+            { belly: { fill: lime, depth: 0.3 } },
+            pa(
+              'base',
+              `M${r(hx - W * 0.6)} ${r(hy + H * 0.1)}Q${r(hx + W * 0.3)} ${r(hy + H * 0.34)} ${r(hx + W * 1.0)} ${r(hy + H * 0.6)}Q${r(hx + W * 1.08)} ${r(hy + H * 0.8)} ${r(hx + W * 0.8)} ${r(hy + H * 0.82)}Q${r(hx)} ${r(hy + H * 0.8)} ${r(hx - W * 0.6)} ${r(hy + H * 0.44)}Z`,
+            ),
+            sub(
+              pa(
+                'second',
+                `M${r(hx - W * 0.3)} ${r(hy + H * 0.26)}Q${r(hx + W * 0.4)} ${r(hy + H * 0.36)} ${r(hx + W * 0.92)} ${r(hy + H * 0.58)}Q${r(hx + W * 0.4)} ${r(hy + H * 0.56)} ${r(hx - W * 0.3)} ${r(hy + H * 0.42)}Z`,
+              ),
+              0.45,
+            ),
+          ),
+        ]
+      : []),
     ...(o.extra?.(hx, hy, H) ?? []),
   ];
   return form({
@@ -267,7 +302,7 @@ function newt(o: Newt) {
     mouth: [r(hx + H * 0.9), r(hy + H * 0.1)],
     center: [bx, by],
     k: o.k,
-    dx: r((-o.k * (bx - R - T * 0.96 + hx + H)) / 2),
+    dx: r((-o.k * (Math.min(...tail.map(([x, , w]) => x - w)) + hx + H * 1.15)) / 2),
     batch: 'P14',
     motion: motion('breathe', 'lunge', 0.35, 0.025),
     anatomy: ['legs', 'tail', 'jaws', 'claws'],
@@ -308,54 +343,77 @@ const glands =
     return px('glands', 'crest', 4, { surface: 'glossy', role: 'hook' }, ...prims);
   };
 
+/** Tarnewtle: a small eft propped up on straight forelegs, head held high, the tail tip curled. */
 const tarnewtle = newt({
   id: 'tarnewtle',
   cls: 's',
-  R: 42,
+  R: 40,
   Y: 24,
   c: 14,
-  T: 52,
-  H: 36,
-  E: 25,
+  T: 54,
+  H: 38,
+  E: 27,
   eye: 'round',
-  neck: 1.5,
-  curl: 0.9,
+  neck: 1.2,
+  curl: 1.6,
   folds: 0,
-  crest: glands(5, -48, 20, 9, 7),
+  lift: 26,
+  splay: 0.3,
+  crest: glands(4, -44, 12, 9, 7),
   k: 1.1,
 });
 
+/** Tarslink: long and slinking, head low to the ground, the tail raised in a high warning arch. */
 const tarslink = newt({
   id: 'tarslink',
   cls: 'm',
-  R: 54,
-  Y: 22,
-  c: 12,
-  T: 58,
+  R: 58,
+  Y: 21,
+  c: 10,
+  T: 66,
   H: 30,
   E: 22,
   eye: 'round',
-  neck: 2.2,
-  curl: 2.4,
+  neck: 0.3,
+  curl: 0,
   folds: 1,
-  crest: glands(7, -58, 34, 10, 7),
-  k: 0.95,
+  reach: 4,
+  tailPts: (bx, by, R, Y) => [
+    [bx - R * 0.6, by + Y * 0.06, Y * 0.8],
+    [bx - R - 8, by - Y * 0.7, Y * 0.68],
+    [bx - R - 16, by - Y * 2.4, Y * 0.56],
+    [bx - R - 2, by - Y * 3.8, Y * 0.42],
+    [bx - R + 24, by - Y * 4.5, Y * 0.26],
+    [bx - R + 44, by - Y * 4.3, 1.5],
+  ],
+  crest: glands(7, -60, 36, 10, 7),
+  hook: 'a dorsal ridge of lime poison warts from neck to tail, under a tail raised in a warning arch',
+  k: 1.08,
 });
 
+/** Tarwarden: a huge flat hellbender pressed to the ground, legs splayed wide, a long paddle tail. */
 const tarwarden = newt({
   id: 'tarwarden',
   cls: 'l',
-  R: 60,
-  Y: 32,
-  c: 10,
-  T: 50,
-  H: 44,
+  R: 52,
+  Y: 30,
+  c: 5,
+  T: 44,
+  H: 50,
   E: 22,
-  eye: 'round',
-  neck: 1.6,
-  curl: 1.4,
+  eye: 'stern',
+  neck: 1.5,
+  curl: 0,
   folds: 2,
-  crest: glands(6, -58, 34, 13, 8),
+  splay: 1.25,
+  tailPts: (bx, by, R, Y, T) => [
+    [bx - R * 0.6, by + Y * 0.1, Y * 0.86],
+    [bx - R - T * 0.25, by + Y * 0.22, Y * 0.84],
+    [bx - R - T * 0.6, by + Y * 0.22, Y * 0.72],
+    [bx - R - T * 0.9, by + Y * 0.1, Y * 0.44],
+    [bx - R - T * 1.05, by - Y * 0.05, 1.5],
+  ],
+  crest: glands(5, -50, 26, 12, 8),
   k: 0.95,
   jaw: true,
   wide: true,
@@ -381,19 +439,29 @@ const fronds = (top: (x: number) => number, bx: number, R: number): ArtPiece => 
   return px('fronds', 'crest', 4, { surface: 'matte', role: 'hook' }, ...prims);
 };
 
+/** Tarthicket: the giant newt high-walking on straightened legs under its moss mantle, tail trailing. */
 const tarthicket = newt({
   id: 'tarthicket',
   cls: 'l',
-  R: 66,
-  Y: 32,
-  c: 10,
-  T: 52,
+  R: 60,
+  Y: 30,
+  c: 30,
+  T: 56,
   H: 40,
   E: 22,
   eye: 'gentle',
-  neck: 1.5,
-  curl: 1.6,
+  neck: 1.1,
+  curl: 0,
   folds: 0,
+  lift: 10,
+  splay: 0.45,
+  tailPts: (bx, by, R, Y, T) => [
+    [bx - R * 0.6, by + Y * 0.06, Y * 0.8],
+    [bx - R - T * 0.2, by + Y * 0.5, Y * 0.62],
+    [bx - R - T * 0.45, by + Y * 1.2, Y * 0.48],
+    [bx - R - T * 0.72, by + Y * 1.65, Y * 0.32],
+    [bx - R - T * 0.98, by + Y * 1.8, 1.5],
+  ],
   crest: fronds,
   moss: true,
   hook: 'a moss mantle with a crest of fern fronds along the back',
@@ -415,6 +483,6 @@ const tarthicket = newt({
 });
 
 export default {
-  provenance: provenance('content/families/tarnewtle/brief.ts', 'P14', 1),
+  provenance: provenance('content/families/tarnewtle/brief.ts', 'P14', 2),
   arts: [tarnewtle, tarslink, tarwarden, tarthicket],
 } satisfies FormArtModule;

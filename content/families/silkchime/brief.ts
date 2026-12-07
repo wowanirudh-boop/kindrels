@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('silkchime'),
-  version: 1,
+  version: 2,
   concept:
     'A clock-tower moth whose wing eyespots are drawn like dial faces; it hypnotises with slow, even wingbeats and grows pendulum tails that swing in time.',
   inspiration: [

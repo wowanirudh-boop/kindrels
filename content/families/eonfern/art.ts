@@ -126,6 +126,10 @@ function skull(cx: number, cy: number, s: number, fill: S = 'base', nose: S = 'b
   ];
 }
 
+/**
+ * Eonfern: a hatchling squatting upright on folded legs, the body a tall pear, the tail resting on
+ * the ground behind and a big head on a short neck: a chick that has not yet learned to run.
+ */
 const eonfern = form({
   id: 'eonfern',
   family,
@@ -133,7 +137,7 @@ const eonfern = form({
   cls: 's',
   palette,
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-16, -58], [-28, -36], [-32, -14], 18, 2.4)),
+    pc('legsF', 'legBF', 1, ...leg([-14, -50], [10, -40], [-6, -14], 18, 2.2)),
     pc(
       'tail',
       'tail1',
@@ -141,55 +145,60 @@ const eonfern = form({
       pa(
         'base',
         tube([
-          [-30, -74, 30],
-          [-56, -78, 19],
-          [-72, -74, 12],
+          [-30, -36, 24],
+          [-62, -18, 15],
+          [-86, -14, 10],
         ]),
       ),
-      ...frond('accent', [-66, -76], 150, 215, 4, 32, 15),
+      ...frond('accent', [-82, -16], 160, 205, 3, 28, 14),
     ),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.4 } }, el('base', -6, -70, 46, 40, -10)),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.4 } }, el('base', -6, -74, 40, 52, 14)),
     px(
       'plates',
       'crest',
       4,
       { role: 'feature', surface: 'stone' },
       ...plates('second', [
-        [-34, -94, 28, 20],
-        [-6, -104, 30, 22],
+        [-40, -98, 24, 18],
+        [-22, -120, 26, 20],
       ]),
     ),
-    pc('legs', 'legBN', 5, ...leg([4, -58], [18, -36], [10, -14], 20, 2.4)),
+    pc('legs', 'legBN', 5, ...leg([6, -46], [34, -36], [16, -14], 22, 2.2)),
     pc(
       'arm',
       'armN',
       6,
-      ...frond('accent', [28, -76], 115, 165, 3, 30, 14),
-      ca('base', 26, -82, 44, -62, 9, 7),
-      sub(el('extra', 48, -58, 9, 8), 0.4),
+      ...frond('accent', [30, -86], 130, 175, 3, 26, 13),
+      ca('base', 24, -90, 40, -72, 9, 7),
+      sub(el('extra', 44, -68, 9, 8), 0.4),
     ),
-    px('crest', 'head', 7, { role: 'hook' }, ...crozier([46, -172], [22, -200], 17, 7)),
-    pc('head', 'head', 8, ca('base', 16, -88, 34, -118, 24, 20), ...skull(50, -138, 1.5)),
+    px('crest', 'head', 7, { role: 'hook' }, ...crozier([24, -184], [4, -210], 17, 7)),
+    pc('head', 'head', 8, ca('base', -2, -112, 16, -140, 24, 21), ...skull(32, -152, 1.55)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [52, -154],
-      [80, -156],
+      [34, -170],
+      [64, -172],
     ],
-    size: 28,
+    size: 29,
     iris: 'second',
   },
-  head: [54, -140],
-  mouth: [124, -122],
-  center: [-6, -70],
+  head: [34, -152],
+  mouth: [116, -136],
+  center: [-6, -74],
   motion: motion('bob', 'lunge', 0.6, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a curled fiddlehead fern crest on the crown',
-  k: 0.95,
-  dx: -18,
+  hook: 'a curled fiddlehead fern crest on the crown of a squatting chick',
+  k: 1,
+  dx: -14,
 });
 
+/**
+ * Eonsprint: a level sprinter in full stride. Body and stiff tail make one horizontal line, the
+ * near leg reaches forward while the far leg pushes off behind, the neck thrusts the head
+ * forward and the frond arms sweep back.
+ */
 const eonsprint = form({
   id: 'eonsprint',
   family,
@@ -197,7 +206,23 @@ const eonsprint = form({
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-24, -104], [-50, -66], [-76, -30], 24, 2.3)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...limb({
+        hip: [-22, -102],
+        knee: [-12, -64],
+        ankle: [-50, -30],
+        thigh: 24,
+        shin: 14,
+        fill: 'base',
+        foot: 'paw',
+        footLen: 36,
+        toes: 3,
+        claws: 'extra',
+      }),
+    ),
     pc(
       'tail',
       'tail1',
@@ -205,57 +230,79 @@ const eonsprint = form({
       pa(
         'base',
         tube([
-          [-44, -122, 30],
-          [-88, -110, 20],
-          [-120, -86, 12],
+          [-50, -116, 32],
+          [-92, -120, 20],
+          [-120, -124, 11],
         ]),
       ),
-      ...frond('accent', [-114, -90], 150, 225, 5, 44, 17),
+      ...frond('accent', [-116, -124], 165, 205, 4, 38, 17),
     ),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.36 } }, el('base', -10, -120, 62, 48, -14)),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.38 } }, el('base', -8, -112, 60, 40, -6)),
     px(
       'plates',
       'crest',
       4,
       { role: 'feature', surface: 'stone' },
       ...plates('second', [
-        [-54, -138, 28, 20],
-        [-24, -150, 32, 24],
-        [8, -160, 30, 22],
+        [-44, -140, 28, 20],
+        [-14, -148, 32, 24],
+        [18, -146, 28, 20],
       ]),
     ),
-    pc('legs', 'legBN', 5, ...leg([-4, -104], [20, -66], [8, -20], 26, 2.3)),
+    pc(
+      'legs',
+      'legBN',
+      5,
+      ...limb({
+        hip: [2, -100],
+        knee: [44, -84],
+        ankle: [58, -48],
+        thigh: 26,
+        shin: 15,
+        fill: 'base',
+        foot: 'paw',
+        footLen: 38,
+        toes: 3,
+        claws: 'extra',
+        ground: -26,
+      }),
+    ),
+    pc('neck', 'head', 6, ca('base', 32, -122, 76, -140, 24, 17)),
     pc(
       'arm',
       'armN',
-      6,
-      ...frond('accent', [44, -116], 105, 170, 4, 40, 15),
-      ca('base', 40, -120, 60, -98, 9, 7),
-      sub(el('extra', 64, -94, 9, 8), 0.4),
+      7,
+      ...frond('accent', [44, -112], 160, 205, 4, 38, 15),
+      ca('base', 44, -116, 62, -100, 9, 7),
+      sub(el('extra', 66, -96, 9, 8), 0.4),
     ),
-    pc('neck', 'head', 7, ca('base', 26, -138, 70, -172, 26, 18)),
-    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([84, -196], [56, -222], 16, 7)),
-    pc('head', 'head', 9, ...skull(88, -182, 1.0)),
+    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([92, -164], [70, -190], 16, 7)),
+    pc('head', 'head', 9, ...skull(98, -150, 1.0)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [88, -190],
-      [106, -192],
+      [98, -158],
+      [116, -160],
     ],
     size: 24,
     iris: 'second',
   },
-  head: [90, -182],
-  mouth: [136, -168],
-  center: [-10, -122],
+  head: [100, -150],
+  mouth: [146, -136],
+  center: [-8, -114],
   motion: motion('bob', 'lunge', 0.5, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a tall fiddlehead fern crest on a lean sprinter; three mudstone plates on the back',
-  k: 0.78,
-  dx: 2,
+  hook: 'a fiddlehead fern crest on a level sprinter in full stride; three mudstone plates on the back',
+  k: 0.8,
+  dx: -4,
 });
 
+/**
+ * Eonterran: a front-heavy stomper. The back arches into a high hump of four plates, the head
+ * hangs low and forward under a ruff of fronds like a charging bull, the legs are short columns
+ * set wide and the heavy tail drags on the ground.
+ */
 const eonterran = form({
   id: 'eonterran',
   family,
@@ -263,7 +310,7 @@ const eonterran = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg([-44, -104], [-48, -62], [-50, -26], 40, 1.9)),
+    pc('legsF', 'legBF', 1, ...leg([-50, -96], [-56, -60], [-60, -26], 40, 1.9)),
     pc(
       'tail',
       'tail1',
@@ -271,50 +318,50 @@ const eonterran = form({
       pa(
         'base',
         tube([
-          [-60, -124, 46],
-          [-104, -90, 30],
-          [-132, -46, 17],
+          [-70, -118, 44],
+          [-110, -64, 28],
+          [-130, -18, 15],
         ]),
       ),
-      ...frond('accent', [-128, -52], 150, 215, 4, 36, 18),
+      ...frond('accent', [-128, -20], 165, 200, 3, 30, 16),
     ),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.36 } }, el('base', -10, -128, 78, 64, -10)),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.34 } }, el('base', -8, -122, 82, 62, 8)),
     px(
       'plates',
       'crest',
       4,
       { role: 'feature', surface: 'stone' },
       ...plates('second', [
-        [-72, -150, 40, 30],
-        [-36, -176, 48, 38],
-        [8, -188, 52, 42],
-        [50, -180, 40, 32],
+        [-64, -158, 40, 30],
+        [-28, -180, 48, 38],
+        [14, -184, 52, 42],
+        [54, -164, 40, 32],
       ]),
     ),
-    pc('legs', 'legBN', 5, ...leg([8, -104], [14, -62], [12, -26], 44, 1.9)),
-    pc('neck', 'body', 5, ca('base', 40, -148, 84, -150, 36, 30)),
-    px('mane', 'head', 6, { role: 'feature' }, ...frond('accent', [66, -160], 170, 290, 6, 66, 26)),
-    pc('arm', 'armN', 7, ca('base', 62, -118, 84, -94, 13, 11), sub(el('extra', 88, -88, 11, 10), 0.4)),
-    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([92, -180], [70, -214], 19, 8)),
-    pc('head', 'head', 9, sub(ca('base', 84, -120, 150, -118, 17, 12), 0.5), ...skull(98, -152, 1.5)),
+    pc('legs', 'legBN', 5, ...leg([24, -92], [32, -58], [34, -26], 46, 1.9)),
+    pc('neck', 'body', 5, ca('base', 54, -126, 100, -104, 38, 30)),
+    px('mane', 'head', 6, { role: 'feature' }, ...frond('accent', [86, -118], 195, 268, 5, 54, 24)),
+    pc('arm', 'armN', 7, ca('base', 84, -84, 100, -62, 13, 11), sub(el('extra', 104, -56, 11, 10), 0.4)),
+    px('crest', 'crest', 8, { role: 'hook' }, ...crozier([124, -126], [112, -168], 22, 9)),
+    pc('head', 'head', 9, sub(ca('base', 106, -72, 170, -74, 16, 11), 0.5), ...skull(120, -98, 1.45)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [96, -170],
-      [124, -172],
+      [122, -114],
+      [148, -116],
     ],
     size: 28,
     iris: 'second',
   },
-  head: [100, -152],
-  mouth: [176, -136],
-  center: [-10, -128],
+  head: [122, -98],
+  mouth: [196, -84],
+  center: [-8, -122],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a heavy fern-maned stomper with a fiddlehead crest and a row of four mudstone plates',
-  k: 0.69,
-  dx: -10,
+  hook: 'a hump-backed stomper with its head held low under a fern ruff, a fiddlehead crest and four mudstone plates',
+  k: 0.66,
+  dx: -16,
 });
 
 /** The comet streak: a long swept plume from the crown, indigo with pale star dots. */
@@ -404,6 +451,6 @@ const eoncomet = form({
 });
 
 export default {
-  provenance: provenance('content/families/eonfern/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/eonfern/brief.ts', 'p16', 2),
   arts: [eonfern, eonsprint, eonterran, eoncomet],
 } satisfies FormArtModule;

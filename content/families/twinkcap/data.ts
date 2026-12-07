@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/twinkcap/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Twinkcap',
         types: ['grass', 'astra'],
         base: {
-          hp: 94,
-          atk: 81,
-          def: 84,
-          spa: 110,
-          spd: 100,
-          spe: 49,
+          hp: 93,
+          atk: 86,
+          def: 99,
+          spa: 98,
+          spd: 89,
+          spe: 53,
         },
-        anatomy: ['legs', 'hands', 'roots'],
+        anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 55,
         xpYield: 1.25,
-        talentPaths: ['wildgrowth', 'mindweaver', 'arcanist'],
+        talentPaths: ['wildgrowth', 'mindweaver', 'bulwark'],
         talentExtras: [
           {
             id: 'twinkcap-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'spa',
+                stat: 'def',
                 mul: 1.04,
               },
             ],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'geode-glint',
           },
           {
             level: 77,
@@ -154,19 +154,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
+            moveId: 'starfall-rite',
           },
           {
             level: 212,
-            moveId: 'sand-call',
+            moveId: 'pulsar-burst',
           },
           {
             level: 232,
@@ -174,11 +174,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'sand-call',
           },
           {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -186,74 +186,75 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 347,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 373,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 400,
             moveId: 'ironbark-ram',
           },
           {
+            level: 347,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 373,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 400,
+            moveId: 'singularity-crush',
+          },
+          {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'wildwood-rite',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'granite-set',
           'thorn-flick',
           'stare-down',
           'orbit-shift',
-          'pebble-shot',
+          'mandible-nip',
           'gravity-tug',
           'leaf-dart',
-          'geode-glint',
+          'chitter',
           'hold-fast',
           'sap-sip',
           'ecliptic-swing',
           'steady-breath',
-          'inner-force',
+          'geode-glint',
           'drowsy-pollen',
           'rolling-charge',
           'canopy-beam',
           'nebula-ray',
           'crystal-ray',
           'bolide-crash',
+          'drone-wave',
           'echo-burst',
-          'timber-fall',
-          'pulsar-burst',
-          'sand-call',
-          'verdant-siphon',
-          'second-wind',
           'starfall-rite',
-          'grand-clamour',
-          'forest-fury',
-          'nova-collapse',
-          'spirit-cannon',
-          'ironbark-ram',
-          'titan-press',
+          'pulsar-burst',
+          'verdant-siphon',
+          'sand-call',
           'wildwood-rite',
+          'grand-clamour',
+          'ironbark-ram',
+          'chrysalis-flare',
+          'forest-fury',
+          'singularity-crush',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',
+          'bite',
           'charge',
           'contact',
           'drain',
           'guard',
-          'hazard',
           'heal',
           'powder',
+          'sound',
           'terrain',
           'weather',
         ],
@@ -264,7 +265,7 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'twinkcap',
-        habitats: ['soot-filled gutters and chimney pots', 'mossy roof slates'],
+        habitats: ['mossy roof slates and chimney pots', 'ivy-grown walls and gutters'],
         climates: ['plains'],
         underground: false,
       },
@@ -275,5 +276,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twinkcap:
-    'A rooftop mushroom creature that grows in chimney soot; its indigo cap is freckled with spore pores that glint like stars, and it walks on root-toed feet.',
+    'A mossy leaf-tailed gecko of the Iron Capital rooftops: night-indigo skin flecked with gold star specks, ragged moss fringes along its jaw and flanks, and a broad flat leaf of a tail; it clings to mossy slates with round toe pads and watches the night sky with huge slit eyes.',
 };

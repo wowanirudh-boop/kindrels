@@ -1,384 +1,290 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule } from '../../../src/contracts/art';
+import type { PieceOpts } from '../../art/plans/kit';
 import {
   ca,
+  ci,
   el,
   form,
   lf,
-  ln,
+  limb,
   lw,
   motion,
-  pa,
   pc,
+  po,
   provenance,
   px,
-  scaleRows,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'yewcurl';
-const palette = { base: '#5E9E4A', second: '#7A5232', accent: '#B8D878', extra: '#C0703A' };
-const leafy = { surface: 'glossy' } as const;
-type P = [number, number, number];
+const batch = 'P15';
+/** Moss-green hide, umber beak and feet, pale new-leaf green, ivory tusks. */
+const palette = { base: '#5E9E4A', second: '#6E4A2C', accent: '#B8D878', extra: '#EADFB8' };
 type XY = [number, number];
-const r = Math.round;
 
-/** A fiddlehead: a rachis tube rolled into a crozier, its back fuzzed with rusty scale hairs. */
-const crozier = (pts: P[], fill: 'base' | 'accent', hair?: [XY, XY, number]): Prim[] => [
-  pa(fill, tube(pts)),
-  ...(hair ? [sub(tuft('extra', hair[0], hair[1], 3, hair[2]), 0.45)] : []),
-];
+const hide: PieceOpts = {
+  surface: 'matte',
+  belly: { fill: 'accent', depth: 0.16 },
+};
+
+const leg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number, foot: 'paw' | 'sole' = 'paw') =>
+  limb({ hip, knee, ankle, thigh, shin, fill: 'base', foot, footFill: 'second', toes: 3, claws: 'second' });
 
 /**
- * A pinnate frond: a rachis tube through `pts` with paired leaflets (pinnae) at the inner points,
- * angled towards the tip and shrinking along it; `skip` drops leaflets on one side (0 none, 1 or -1).
+ * A tongue leaf (the deep-time seed-fern leaf the line grows on its back): a pale blade with a
+ * midrib, rooted at `a`, tip at `b`.
  */
-function frond(pts: P[], len: number, w: number, skip: 0 | 1 | -1 = 0): Prim[] {
-  const out: Prim[] = [pa('base', tube(pts))];
-  const n = pts.length;
-  for (let i = 1; i < n - 1; i++) {
-    const a = pts[i - 1] as P;
-    const b = pts[i + 1] as P;
-    const p = pts[i] as P;
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const ux = (b[0] - a[0]) / l;
-    const uy = (b[1] - a[1]) / l;
-    const s = len * (1 - (0.45 * (i - 1)) / Math.max(1, n - 2));
-    for (const side of [1, -1] as const) {
-      if (side === skip) continue;
-      const tx = p[0] + (-uy * side + ux * 0.55) * s;
-      const ty = p[1] + (ux * side + uy * 0.55) * s;
-      out.push(sub(lf('base', p[0], p[1], r(tx), r(ty), w, side * 3), 0.45));
-    }
-  }
-  return out;
+const tongue = (a: XY, b: XY, w: number, bend = 0) => [
+  sub(lf('accent', a[0], a[1], b[0], b[1], w, bend), 0.5),
+  lw(
+    `M${a[0]} ${a[1]}Q${(a[0] + b[0]) / 2 + bend} ${(a[1] + b[1]) / 2} ${Math.round(a[0] + (b[0] - a[0]) * 0.85)} ${Math.round(a[1] + (b[1] - a[1]) * 0.85)}`,
+    0.6,
+  ),
+];
+
+/** A clump of tongue leaves fanning from one root between angles a0 and a1 (degrees, -90 = up). */
+const clump = (root: XY, a0: number, a1: number, lens: number[], w: number) =>
+  lens.flatMap((len, i) => {
+    const t = lens.length === 1 ? 0.5 : i / (lens.length - 1);
+    const a = ((a0 + (a1 - a0) * t) * Math.PI) / 180;
+    const tip: XY = [Math.round(root[0] + Math.cos(a) * len), Math.round(root[1] + Math.sin(a) * len)];
+    return tongue(root, tip, w, Math.round((t - 0.5) * 8));
+  });
+
+/**
+ * The beaked head: a deep rounded skull, a short snout ending in a hooked umber horn beak, an
+ * ivory tusk growing down from the upper jaw behind the beak, and a cheek flange.
+ */
+function head(c: XY, rx: number, ry: number, tusk: number, z: number) {
+  const [x, y] = c;
+  const sx = x + rx * 0.7;
+  const sy = y + ry * 0.12;
+  const bx = sx + rx * 0.32;
+  const R = Math.round;
+  return [
+    px(
+      'head',
+      'head',
+      z,
+      { surface: 'matte' },
+      el('base', x, y, rx, ry, -6),
+      el('base', R(sx), R(sy), R(rx * 0.45), R(ry * 0.6), 8),
+      sub(el('base', R(x - rx * 0.25), R(y + ry * 0.55), R(rx * 0.5), R(ry * 0.38), 12), 0.5),
+      lw(
+        `M${R(sx)} ${R(sy + ry * 0.4)}Q${R(x)} ${R(y + ry * 0.62)} ${R(x - rx * 0.5)} ${R(y + ry * 0.3)}`,
+        0.8,
+      ),
+    ),
+    pc(
+      'beak',
+      'jaw',
+      z + 1,
+      sub(
+        po(
+          'second',
+          R(bx - rx * 0.2),
+          R(sy - ry * 0.5),
+          R(bx + rx * 0.16),
+          R(sy - ry * 0.3),
+          R(bx + rx * 0.3),
+          R(sy + ry * 0.15),
+          R(bx + rx * 0.14),
+          R(sy + ry * 0.85),
+          R(bx - rx * 0.02),
+          R(sy + ry * 0.48),
+          R(bx - rx * 0.18),
+          R(sy + ry * 0.4),
+        ),
+        0.55,
+      ),
+    ),
+    px(
+      'tusk',
+      'jaw',
+      z + 2,
+      { surface: 'glossy', role: 'feature' },
+      sub(
+        ca(
+          'extra',
+          R(sx - rx * 0.12),
+          R(sy + ry * 0.3),
+          R(sx - rx * 0.04),
+          R(sy + ry * 0.3 + tusk),
+          Math.max(7, R(tusk * 0.26)),
+          Math.max(7, R(tusk * 0.16)),
+        ),
+        0.55,
+      ),
+    ),
+  ];
 }
-
-/** Rootlet toes splayed on the ground at x. */
-const rootlets = (x: number, s: number): Prim[] => [
-  sub(lf('second', x, -11, x + s, -6, 13, 2), 0.45),
-  sub(lf('second', x, -11, x - s * 0.8, -6, 13, -2), 0.45),
-];
-
-/** A jointed root leg: thigh, a shin with a fine seam at the knee, rootlet toes. */
-const rootLeg = (hip: XY, knee: XY, foot: number, t: number): Prim[] => [
-  ca('second', hip[0], hip[1], knee[0], knee[1], t, t * 0.85),
-  sub(ca('second', knee[0], knee[1], foot, -10, t * 0.85, t * 0.65), 0.45),
-  ...rootlets(foot, t * 2.1),
-];
 
 const yewcurl = form({
   id: 'yewcurl',
   family,
-  plan: 'plant',
+  batch,
+  plan: 'heavy',
   cls: 'xs',
   palette,
   pieces: [
-    pc('legsF', 'legBF', 1, ...rootLeg([-20, -40], [-30, -24], -30, 11)),
     pc(
-      'armF',
-      'armF',
+      'legsF',
+      'legFF',
       1,
-      pa(
-        'base',
-        tube([
-          [-30, -84, 8],
-          [-54, -76, 7],
-          [-62, -90, 6],
-          [-54, -100, 5],
-        ]),
-      ),
+      ...leg([12, -40], [20, -24], [22, -12], 14, 11),
+      ...leg([-70, -44], [-78, -24], [-74, -12], 15, 11),
     ),
+    pc('tail', 'tail1', 2, ca('base', -88, -62, -108, -54, 11, 7)),
+    px('leaves', 'crest', 3, { role: 'hook' }, ...clump([-30, -118], -128, -62, [56, 50], 28)),
     px(
       'body',
       'body',
-      2,
-      { ...leafy, belly: { fill: 'accent', depth: 0.3 } },
-      el('base', 2, -84, 44, 54),
-      lw('M-30 -118Q-40 -84 -28 -50', 0.6),
-      ln('M28 -70Q38 -62 48 -70'),
-    ),
-    pc('legs', 'legFN', 3, ...rootLeg([14, -38], [24, -22], 22, 12)),
-    px(
-      'arm',
-      'armN',
       4,
-      leafy,
-      pa(
-        'base',
-        tube([
-          [30, -78, 9],
-          [56, -66, 8],
-          [68, -80, 7],
-          [60, -94, 6],
-          [50, -88, 5],
-        ]),
-      ),
+      hide,
+      el('base', -26, -74, 72, 56, -4),
+      sub(tuft('accent', [-46, -124], [-50, -142], 5, 74), 0.45),
     ),
-    px(
-      'coil',
-      'crest',
-      1,
-      { ...leafy, role: 'hook' },
-      ...crozier(
-        [
-          [-10, -110, 18],
-          [-24, -150, 18],
-          [-6, -188, 17],
-          [36, -196, 16],
-          [66, -170, 14],
-          [60, -136, 12],
-          [34, -128, 11],
-          [22, -150, 10],
-          [38, -164, 8],
-        ],
-        'base',
-        [[-32, -158], [-56, -168], 30],
-      ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([26, -42], [36, -24], [36, -12], 15, 12),
+      ...leg([-56, -44], [-62, -24], [-56, -12], 16, 12),
     ),
+    ...head([50, -80], 50, 44, 18, 6),
   ],
   eyes: {
     style: 'round',
     at: [
-      [14, -96],
-      [40, -98],
+      [50, -96],
+      [74, -96],
     ],
-    size: 28,
+    size: 22,
   },
-  head: [20, -96],
-  mouth: [38, -68],
-  center: [0, -84],
-  k: 1.08,
-  dx: 4,
-  motion: motion('sway', 'strike', 0.5, 0.04),
-  anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a curled fiddlehead rolled over the top of a little fern sprite, fuzzed with rusty scale hairs',
+  head: [50, -80],
+  mouth: [104, -64],
+  center: [-26, -74],
+  motion: motion('breathe', 'pounce', 0.4, 0.035),
+  anatomy: ['legs', 'jaws', 'claws'],
+  hook: 'a moss-backed burrower with two pale tongue leaves sprouting from its back',
 });
 
 const yewfrond = form({
   id: 'yewfrond',
   family,
-  plan: 'plant',
+  batch,
+  plan: 'heavy',
   cls: 'm',
   palette,
   pieces: [
-    pc('legsF', 'legBF', 1, ...rootLeg([-18, -60], [-34, -32], -36, 11)),
-    px(
-      'armF',
-      'armF',
+    pc(
+      'legsF',
+      'legFF',
       1,
-      leafy,
-      ...frond(
-        [
-          [-24, -112, 7],
-          [-50, -116, 6],
-          [-76, -108, 6],
-          [-98, -90, 5],
-          [-112, -68, 5],
-        ],
-        32,
-        15,
-        1,
-      ),
+      ...leg([44, -66], [66, -46], [60, -14], 17, 13),
+      ...leg([-70, -66], [-46, -44], [-52, -14], 19, 13),
     ),
+    pc('tail', 'tail1', 2, ca('base', -104, -84, -124, -72, 12, 7)),
     px(
-      'body',
-      'body',
-      2,
-      { ...leafy, belly: { fill: 'second', depth: 0.28 } },
-      el('base', 0, -112, 40, 66),
-      lw('M-28 -150Q-38 -112 -26 -64', 0.6),
-      ln('M24 -100Q34 -92 44 -100'),
-    ),
-    pc('legs', 'legFN', 3, ...rootLeg([14, -58], [30, -30], 28, 12)),
-    px(
-      'coil',
+      'leaves',
       'crest',
-      1,
-      { ...leafy, role: 'hook' },
-      ...frond(
-        [
-          [-10, -170, 14],
-          [-24, -200, 13],
-          [-48, -224, 12],
-          [-78, -230, 12],
-          [-102, -218, 11],
-        ],
-        32,
-        15,
-      ),
-      ...crozier(
-        [
-          [-100, -220, 11],
-          [-118, -196, 10],
-          [-104, -174, 9],
-          [-88, -186, 8],
-        ],
-        'base',
-      ),
-      ...crozier(
-        [
-          [12, -166, 13],
-          [30, -200, 12],
-          [56, -204, 11],
-          [64, -182, 10],
-          [50, -170, 8],
-        ],
-        'accent',
-        [[18, -196], [4, -216], 24],
-      ),
+      3,
+      { role: 'hook' },
+      ...clump([-74, -112], -150, -96, [52, 66, 58], 28),
+      ...clump([4, -120], -112, -60, [64, 54], 28),
     ),
     px(
-      'arm',
-      'armN',
-      5,
-      { ...leafy, role: 'feature' },
-      ...frond(
-        [
-          [24, -112, 8],
-          [50, -114, 7],
-          [78, -104, 6],
-          [100, -84, 6],
-          [114, -60, 5],
-        ],
-        34,
-        15,
-        -1,
-      ),
+      'body',
+      'body',
+      4,
+      hide,
+      el('base', -26, -84, 86, 44, -2),
+      sub(tuft('accent', [-74, -118], [-78, -132], 4, 60), 0.45),
+      sub(tuft('accent', [4, -124], [6, -138], 3, 44), 0.45),
     ),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...leg([54, -70], [78, -48], [74, -14], 18, 14),
+      ...leg([-60, -70], [-32, -46], [-38, -14], 20, 14),
+    ),
+    ...head([92, -112], 44, 36, 28, 6),
   ],
   eyes: {
-    style: 'round',
+    style: 'keen',
     at: [
-      [10, -126],
-      [34, -128],
+      [92, -126],
+      [114, -126],
     ],
-    size: 26,
+    size: 24,
   },
-  head: [16, -126],
-  mouth: [34, -96],
-  center: [0, -112],
-  k: 0.93,
-  motion: motion('sway', 'strike', 0.4, 0.035),
-  anatomy: ['roots', 'legs', 'hands'],
-  hook: 'a young fern walking on roots: its fiddlehead has unrolled into an arching frond with a curl still at the tip, and pinnate frond arms',
+  head: [92, -112],
+  mouth: [140, -96],
+  center: [-30, -84],
+  motion: motion('breathe', 'lunge', 0.35, 0.03),
+  anatomy: ['legs', 'jaws', 'claws'],
+  hook: 'a low sprawling grazer with two clumps of pale tongue leaves growing from its back',
+  k: 0.8,
 });
 
 const yewtower = form({
   id: 'yewtower',
   family,
-  plan: 'plant',
+  batch,
+  plan: 'heavy',
   cls: 'l',
   palette,
   pieces: [
     pc(
-      'rootsF',
-      'legBF',
+      'legsF',
+      'legFF',
       1,
-      ...rootLeg([-20, -56], [-50, -32], -62, 13),
-      ...rootLeg([20, -56], [46, -30], 56, 12),
+      ...leg([30, -120], [32, -64], [32, -16], 16, 18, 'sole'),
+      ...leg([-74, -120], [-80, -64], [-76, -16], 17, 18, 'sole'),
     ),
+    pc('tail', 'tail1', 2, ca('base', -116, -150, -138, -128, 13, 8)),
+    px('grove', 'crest', 3, { role: 'hook' }, ...clump([-30, -196], -160, -30, [60, 74, 84, 80, 68, 54], 30)),
     px(
-      'crownF',
-      'armF',
-      1,
-      leafy,
-      ...frond(
-        [
-          [-6, -196, 9],
-          [-24, -226, 8],
-          [-52, -246, 8],
-          [-84, -246, 7],
-        ],
-        30,
-        15,
-      ),
-    ),
-    px(
-      'trunk',
       'body',
-      2,
-      { surface: 'fur' },
-      ca('second', 0, -52, 0, -156, 34, 30),
-      ...scaleRows('second', 0, -104, 32, 50, 4, 22, { to: 'down', rim: 4 }),
-    ),
-    pc('roots', 'legFN', 3, ...rootLeg([0, -54], [8, -28], 2, 14)),
-    px(
-      'crown',
-      'crest',
+      'body',
       4,
-      { ...leafy, role: 'feature' },
-      ...frond(
-        [
-          [-24, -184, 10],
-          [-52, -206, 9],
-          [-84, -208, 8],
-          [-110, -192, 7],
-          [-124, -164, 6],
-        ],
-        40,
-        18,
-        1,
-      ),
-      ...frond(
-        [
-          [24, -184, 10],
-          [52, -206, 9],
-          [84, -208, 8],
-          [110, -192, 7],
-          [124, -164, 6],
-        ],
-        40,
-        18,
-        -1,
-      ),
+      hide,
+      el('base', -26, -150, 98, 58, -6),
+      ci('base', 22, -168, 50),
+      sub(tuft('accent', [-30, -202], [-34, -216], 6, 110), 0.45),
     ),
-    px(
-      'head',
-      'head',
+    pc(
+      'legs',
+      'legFN',
       5,
-      { ...leafy, belly: { fill: 'accent', depth: 0.3 } },
-      el('base', 2, -168, 46, 36),
-      ln('M18 -150Q28 -144 38 -150'),
+      ...leg([46, -124], [48, -66], [48, -16], 17, 20, 'sole'),
+      ...leg([-58, -124], [-64, -66], [-58, -16], 18, 20, 'sole'),
     ),
-    px(
-      'coil',
-      'tail1',
-      3,
-      { ...leafy, role: 'hook' },
-      ...crozier(
-        [
-          [10, -196, 13],
-          [20, -226, 12],
-          [44, -246, 11],
-          [70, -238, 10],
-          [72, -214, 9],
-          [56, -208, 7],
-        ],
-        'accent',
-        [[12, -222], [-4, -238], 22],
-      ),
-    ),
+    ...head([96, -176], 46, 38, 40, 6),
   ],
   eyes: {
-    style: 'round',
+    style: 'stern',
     at: [
-      [0, -174],
-      [24, -176],
+      [96, -190],
+      [118, -190],
     ],
-    size: 25,
+    size: 24,
   },
-  head: [2, -168],
-  mouth: [28, -148],
-  center: [0, -120],
-  k: 0.88,
-  motion: motion('sway', 'slam', 0.3, 0.03),
-  anatomy: ['roots', 'legs'],
-  hook: 'a walking tree-fern: a shaggy brown trunk on root feet under a crown of arching fronds, a new fiddlehead curling up from the centre',
+  head: [96, -176],
+  mouth: [146, -158],
+  center: [-26, -150],
+  motion: motion('breathe', 'slam', 0.3, 0.025),
+  anatomy: ['legs', 'jaws', 'claws'],
+  hook: 'a pillar-legged giant carrying a tall fan of tongue leaves on its shoulders',
+  k: 0.78,
+  dx: -8,
 });
 
+const prov = provenance('content/families/yewcurl/brief.ts', batch, 2);
+
 export default {
-  provenance: provenance('content/families/yewcurl/brief.ts', 'p15', 1),
-  arts: [yewcurl, yewfrond, yewtower],
+  provenance: prov,
+  arts: [yewcurl, yewfrond, yewtower].map((a) => ({ ...a, provenance: prov })),
 } satisfies FormArtModule;

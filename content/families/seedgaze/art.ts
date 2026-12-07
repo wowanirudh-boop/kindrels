@@ -1,26 +1,50 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import type { PieceOpts } from '../../art/plans/kit';
-import { ci, claws, el, feathers, form, lf, lw, motion, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
+import {
+  ci,
+  claws,
+  el,
+  feathers,
+  form,
+  lf,
+  lw,
+  motion,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tuft,
+} from '../../art/plans/kit';
 
 const family = 'seedgaze';
 const batch = 'P13';
 /** Golden breast, leaf-green feathers, a plum seed-disc face, umber beak and talons. */
-const palette = { base: '#E9B42C', second: '#5E9A3A', accent: '#6E3466', extra: '#7A4E2C' };
+const palette = { base: '#5E9A3A', second: '#E9B42C', accent: '#6E3466', extra: '#7A4E2C' };
 type XY = [number, number];
 const r = (v: number) => Math.round(v);
 
 const breast: PieceOpts = {
   surface: 'fur',
-  marking: { kind: 'stripes', fill: 'extra', n: 5, size: 0.05, angle: 90, area: [0.35, 0.3, 1, 0.95] },
+  marking: { kind: 'spots', fill: 'extra', n: 12, size: 0.045, seed: 5, area: [0.4, 0.3, 1, 0.9] },
 };
 
 /** A ring of `n` gold petal feathers round (cx, cy) from radius r0 to r1, `w` wide. */
-function petals(cx: number, cy: number, r0: number, r1: number, n: number, w: number, a0: number, inner = false) {
+function petals(
+  cx: number,
+  cy: number,
+  r0: number,
+  r1: number,
+  n: number,
+  w: number,
+  a0: number,
+  inner = false,
+) {
   const out = [];
   for (let i = 0; i < n; i++) {
     const a = ((a0 + (360 * i) / n) * Math.PI) / 180;
     const p = lf(
-      'base',
+      'second',
       r(cx + Math.cos(a) * r0),
       r(cy + Math.sin(a) * r0),
       r(cx + Math.cos(a) * r1),
@@ -33,53 +57,73 @@ function petals(cx: number, cy: number, r0: number, r1: number, n: number, w: nu
   return out;
 }
 
-/** The sunflower face (hook): a gold petal ruff round a plum seed disc. */
-function face(c: XY, disc: number, ruff: number, n: number) {
+/** The sunflower face (hook): a gold petal-feather rim round a plum seed disc. */
+function face(c: XY, disc: number, ruff: number, n: number, z: number) {
   return [
     px(
       'ruff',
       'head',
-      6,
+      z,
       { role: 'hook' },
-      ...petals(c[0], c[1], disc * 0.7, ruff, n, disc * 0.62, 6),
-      ...petals(c[0], c[1], disc * 0.7, ruff * 0.86, n, disc * 0.5, 6 + 180 / n, true),
+      ...petals(c[0], c[1], disc * 0.78, ruff, n, disc * 0.55, 8, true),
     ),
     px(
       'disc',
       'head',
-      7,
+      z + 1,
       {
         surface: 'fur',
-        marking: { kind: 'spots', fill: 'base', n: 14, size: 0.07, seed: 3, area: [0.05, 0.05, 0.95, 0.95] },
+        marking: {
+          kind: 'spots',
+          fill: 'second',
+          n: 12,
+          size: 0.08,
+          seed: 3,
+          area: [0.05, 0.05, 0.95, 0.95],
+        },
       },
-      el('accent', c[0], c[1], disc, disc * 0.92),
-      lw(
-        `M${r(c[0])} ${r(c[1] + disc * 0.6)}Q${r(c[0] - disc * 0.6)} ${r(c[1] + disc * 0.6)} ${r(c[0] - disc * 0.62)} ${r(c[1])}`,
-        0.6,
-      ),
+      el('accent', c[0], c[1], disc, disc * 0.94),
     ),
   ];
 }
 
 /** A small hooked beak between the eyes. */
-const beak = (x: number, y: number, s: number) =>
+const beak = (x: number, y: number, s: number, z: number) =>
   pc(
     'beak',
     'head',
-    8,
-    sub(po('extra', x - s * 0.5, y - s * 0.6, x + s * 0.5, y - s * 0.6, x + s * 0.15, y + s * 0.9, x - s * 0.1, y + s * 0.5), 0.5),
+    z,
+    sub(
+      po(
+        'extra',
+        x - s * 0.45,
+        y - s * 0.5,
+        x + s * 0.45,
+        y - s * 0.5,
+        x + s * 0.12,
+        y + s,
+        x - s * 0.08,
+        y + s * 0.55,
+      ),
+      0.5,
+    ),
   );
 
-/** A feathered leg with umber talons. */
+/** A feathered gold leg with three umber talons gripping forward. */
 const foot = (x: number, top: number, w: number, len: number) => [
-  ca2(x, top, w),
-  ...claws('extra', [
-    [x - 2, -6],
-    [x + w * 0.5, -5],
-    [x + w, -6],
-  ], len, 60, 0.3),
+  sub(el('second', x, (top - 8) / 2, w, (-top - 8) / 2 + 2), 0.5),
+  ...claws(
+    'extra',
+    [
+      [x - w * 0.3, -8],
+      [x + w * 0.3, -8],
+      [x + w * 0.9, -9],
+    ],
+    len,
+    6,
+    0.35,
+  ),
 ];
-const ca2 = (x: number, top: number, w: number) => sub(el('base', x + w * 0.4, top / 2, w, -top / 2 + 2), 0.5);
 
 const seedgaze = form({
   id: 'seedgaze',
@@ -89,51 +133,52 @@ const seedgaze = form({
   cls: 's',
   palette,
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('second', [-46, -40], 150, 175, 3, 50, 22, { shrink: 0.15 })),
-    pc('legs', 'legFN', 2, ...foot(-18, -34, 14, 14), ...foot(20, -34, 14, 14)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-40, -40], 140, 168, 3, 50, 22, { shrink: 0.15 })),
+    pc('legs', 'legFN', 2, ...foot(-14, -30, 15, 15), ...foot(22, -30, 15, 15)),
     px(
       'body',
       'body',
       3,
       breast,
-      el('base', 0, -78, 58, 68),
-      sub(tuft('base', [-10, -16], [-12, 0], 4, 60), 0.45),
+      el('second', 2, -78, 56, 62),
+      sub(tuft('second', [-4, -30], [-6, -14], 4, 56), 0.45),
     ),
     px(
       'wing',
       'wingN',
       4,
       { surface: 'glossy', role: 'feature' },
-      lf('second', 2, -122, -52, -30, 52, -10),
-      ...feathers('second', [-18, -86], 110, 128, 3, 66, 20, { shrink: 0.2 }),
-      lw('M-6 -116Q-26 -84 -40 -48', 0.6),
+      lf('base', 4, -112, -46, -30, 50, -10),
+      ...feathers('base', [-18, -76], 112, 132, 3, 58, 20, { shrink: 0.2 }),
+      lw('M-2 -108Q-22 -80 -34 -46', 0.6),
     ),
     px(
       'head',
       'head',
       5,
       { surface: 'fur' },
-      el('second', 12, -150, 60, 52),
-      sub(tuft('second', [-30, -170], [-58, -160], 3, 34), 0.45),
+      el('base', 12, -150, 62, 52),
+      sub(tuft('base', [-8, -196], [-22, -214], 3, 34), 0.45),
+      sub(tuft('base', [-40, -162], [-62, -152], 3, 30), 0.45),
     ),
-    ...face([28, -150], 38, 64, 13),
-    beak(28, -140, 14),
+    ...face([40, -146], 30, 50, 12, 6),
+    beak(40, -136, 13, 8),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [14, -158],
-      [44, -158],
+      [26, -152],
+      [54, -152],
     ],
-    size: 26,
-    iris: 'base',
+    size: 22,
+    iris: 'second',
   },
-  head: [24, -152],
-  mouth: [28, -134],
+  head: [28, -148],
+  mouth: [40, -126],
   center: [0, -84],
   motion: motion('bob', 'strike', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'a sunflower face: a gold petal-feather ruff round a plum facial disc speckled with seeds',
+  hook: 'a sunflower face: a gold petal-feather rim round a plum facial disc speckled with seeds',
 });
 
 const swivelgaze = form({
@@ -149,64 +194,64 @@ const swivelgaze = form({
       'wingF',
       1,
       { surface: 'glossy' },
-      ...feathers('second', [-30, -150], 196, 236, 5, 104, 30, { shrink: 0.3, bend: -4 }),
+      ...feathers('base', [-26, -176], 196, 246, 5, 104, 30, { shrink: 0.3, bend: -4 }),
     ),
-    pc('tail', 'tail1', 2, ...feathers('second', [-40, -54], 130, 160, 4, 80, 26, { shrink: 0.2 })),
-    pc('legs', 'legFN', 3, ...foot(-20, -46, 17, 18), ...foot(22, -46, 17, 18)),
+    pc('tail', 'tail1', 2, ...feathers('base', [-36, -70], 128, 158, 4, 78, 26, { shrink: 0.2 })),
+    pc('legs', 'legFN', 3, ...foot(-18, -44, 18, 19), ...foot(26, -44, 18, 19)),
     px(
       'body',
       'body',
       4,
       breast,
-      el('base', -2, -110, 56, 84, 4),
-      sub(tuft('base', [-12, -40], [-14, -22], 4, 64), 0.45),
+      el('second', 2, -122, 54, 88, 4),
+      sub(tuft('second', [0, -48], [-2, -30], 4, 64), 0.45),
     ),
     px(
       'wing',
       'wingN',
       5,
       { surface: 'glossy', role: 'feature' },
-      ...feathers('second', [14, -150], -4, 62, 6, 118, 32, { shrink: 0.35, bend: 4 }),
-      sub(el('second', 16, -146, 34, 24, 20), 0.5),
-      lw('M18 -150Q60 -150 96 -140', 0.6),
+      ...feathers('base', [22, -160], 4, 72, 5, 104, 30, { shrink: 0.35, bend: 4 }),
+      sub(el('base', 20, -160, 32, 22, 24), 0.5),
+      lw('M24 -164Q62 -164 96 -156', 0.6),
     ),
     px(
       'ears',
       'crest',
       6,
       { surface: 'glossy' },
-      lf('second', -8, -222, -30, -282, 24, -6),
-      lf('second', 34, -226, 46, -284, 24, 6),
-      lw('M-9 -226Q-22 -250 -27 -272', 0.6),
-      lw('M34 -230Q42 -254 44 -276', 0.6),
+      lf('base', -12, -246, -36, -306, 24, -6),
+      lf('base', 34, -252, 44, -310, 24, 6),
+      lw('M-13 -250Q-26 -274 -33 -296', 0.6),
+      lw('M34 -256Q40 -278 43 -300', 0.6),
     ),
     px(
       'head',
       'head',
       7,
       { surface: 'fur' },
-      el('second', 12, -200, 54, 46),
-      sub(tuft('second', [-26, -214], [-52, -200], 3, 30), 0.45),
+      el('base', 14, -214, 60, 50),
+      sub(tuft('base', [-36, -226], [-62, -212], 3, 30), 0.45),
     ),
-    ...face([22, -198], 40, 74, 15).map((p) => ({ ...p, z: p.z + 1 })),
-    { ...beak(22, -186, 15), z: 10 },
+    ...face([40, -208], 34, 58, 14, 8),
+    beak(40, -196, 15, 10),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [6, -206],
-      [38, -206],
+      [24, -216],
+      [56, -216],
     ],
     size: 26,
-    iris: 'base',
+    iris: 'second',
   },
-  head: [18, -200],
-  mouth: [22, -180],
-  center: [0, -120],
+  head: [30, -210],
+  mouth: [40, -184],
+  center: [0, -130],
   motion: motion('bob', 'swoop', 0.35, 0.025),
   anatomy: ['beak', 'wings', 'legs', 'claws'],
-  hook: 'a sunflower face, wider and ringed twice with gold petal feathers, under two tall leaf ear tufts',
-  k: 0.82,
+  hook: 'a bigger sunflower face, a wide gold petal-feather rim round a plum seed disc, under two tall leaf ear tufts',
+  k: 0.72,
 });
 
 const prov = provenance('content/families/seedgaze/brief.ts', batch, 2);

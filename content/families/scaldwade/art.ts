@@ -187,7 +187,7 @@ const scaldcrest = form({
   cls: 'l',
   palette,
   pieces: [
-    pc('legsF', 'legFF', 1, ...stilt([-10, -122], [-26, -70], [-14, -5], 5.8)),
+    pc('legsF', 'legFF', 1, ...stilt([-10, -122], [-26, -70], [-14, -5], 6)),
     px('tail', 'tail1', 2, plume, ...feathers('base', [-62, -128], 160, 186, 3, 46, 18)),
     px(
       'aigrettes',
@@ -219,7 +219,7 @@ const scaldcrest = form({
       el('base', -12, -140, 64, 30, -10),
       ...feathers('base', [36, -150], 70, 96, 3, 40, 13, { shrink: 0.2 }),
     ),
-    pc('legs', 'legFN', 4, ...stilt([12, -122], [40, -98], [50, -58], 5.8, 78)),
+    pc('legs', 'legFN', 4, ...stilt([12, -122], [40, -98], [50, -58], 6, 78)),
     px(
       'wing',
       'wingN',
@@ -238,16 +238,16 @@ const scaldcrest = form({
       ...plumeTip(
         [
           [76, -252, 6],
-          [64, -270, 5.5],
-          [40, -280, 5.6],
+          [66, -264, 5.5],
+          [46, -270, 5.6],
         ],
         18,
       ),
       ...plumeTip(
         [
           [74, -248, 6],
-          [56, -260, 5.5],
-          [28, -262, 5.6],
+          [56, -256, 5.5],
+          [30, -254, 5.6],
         ],
         18,
       ),
@@ -281,7 +281,7 @@ const scaldcrest = form({
       [82, -246],
       [92, -247],
     ],
-    size: 20,
+    size: 22,
     iris: 'accent',
   },
   head: [84, -242],
@@ -291,7 +291,7 @@ const scaldcrest = form({
   anatomy: ['beak', 'wings', 'legs'],
   hook: 'three flame-tipped nape plumes, a raised fanned wing and flame-tipped aigrettes over the tail',
   batch: 'P13',
-  k: 0.88,
+  k: 0.85,
   dx: -10,
   dy: -2,
 });

@@ -354,7 +354,7 @@ const exohook = form({
   dy: -2,
 });
 
-/** Exopummel: reared bolt upright on braced legs, abdomen hung down behind, both clubs high by the head. */
+/** Exopummel: reared bolt upright on braced legs, abdomen hung down behind, one club high and one low. */
 const exopummel = form({
   id: 'exopummel',
   family,
@@ -401,7 +401,7 @@ const exopummel = form({
       ]),
     ),
     px('wings', 'wingF', 3, { role: 'feature' }, ...folded(-14, -140, -84, -54, 30, 12)),
-    pc('armF', 'armF', 4, ...raptor([-6, -176], [-34, -150], [-40, -196], 11, 26)),
+    pc('armF', 'armF', 4, ...raptor([2, -170], [40, -126], [76, -138], 11, 26)),
     pc(
       'body',
       'body',
@@ -464,7 +464,7 @@ const exopummel = form({
   center: [-14, -130],
   motion: motion('bob', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'claws', 'jaws', 'wings'],
-  hook: 'huge padded clubs raised high on both sides of the head, under broad trapezoid shoulder plates',
+  hook: 'huge padded clubs in a high-and-low guard under broad trapezoid shoulder plates',
   k: 0.92,
   dx: 2,
   dy: -4,
@@ -587,6 +587,6 @@ const exogust = form({
 });
 
 export default {
-  provenance: provenance('content/families/exojab/brief.ts', 'p16', 1),
+  provenance: provenance('content/families/exojab/brief.ts', 'p16', 2),
   arts: [exojab, exohook, exopummel, exogust],
 } satisfies FormArtModule;

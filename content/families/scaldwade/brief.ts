@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['the geothermal field’s hot-spring terraces', 'warm outflow channels of the foundry canals'],
   plan: 'wader',
-  motion: 'a slow wading bob; a lightning spear strike with the bill',
+  motion: 'Scaldwade dozes and bobs on one leg; Scaldcrest wades with a slow bob; both strike with the bill like a thrown spear',
   typeLogic:
     'Fire: it lives in scalding water and its plumes burn at the tips. The flame tips are teardrop points in gold, on a coral body.',
   palette: { base: '#E8664A', second: '#F8DCC8', accent: '#FFB43A', extra: '#3A2C30' },
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'base: a slim, slanted wading heron with a long S-neck, stilt legs and two flame-tipped nape plumes',
+        'base: a young heron hunched at rest on one stilt leg, the other drawn up under its belly and the neck sunk into its shoulders (a compact upright egg shape), with two flame-tipped nape plumes trailing down its back',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'taller, neck raised, one foot lifted mid-stride; three longer nape plumes, and flame-tipped breeding aigrettes trail from the back over the tail',
+        'the hunt display: the body levels out, the neck stretches up in a full S, one foot is lifted mid-stride and the near wing is raised and fanned over the back; three nape plumes stand up as a crest, and flame-tipped breeding aigrettes trail from the back over the tail',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

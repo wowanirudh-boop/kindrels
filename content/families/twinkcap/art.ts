@@ -46,7 +46,7 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, dir: 1 | -1, fill: 'base' 
     [ax - dir * 9, -7],
   ];
   for (const [tx, ty] of spread) {
-    toes.push(sub(ca(fill, ax, ay + 2, tx, ty, 6, 5), 0.45));
+    toes.push(sub(ca(fill, ax, ay + 2, tx, ty, 6, 5.5), 0.45));
     toes.push(sub(ci('second', tx, ty, 6), 0.45));
   }
   return [...limb({ hip, knee, ankle, thigh: t, shin: t * 0.72, fill, foot: 'none', dir }), ...toes];
@@ -72,7 +72,7 @@ const twinkcap = form({
       'tail1',
       2,
       { surface: 'matte', role: 'hook' },
-      lf('extra', -50, -54, -112, -134, 62, -10),
+      lf('extra', -54, -58, -112, -134, 58, -10),
       pa(
         'base',
         tube([
@@ -105,7 +105,6 @@ const twinkcap = form({
       { surface: 'matte', role: 'feature' },
       tuft('extra', [-30, -24], [-34, -10], 3, 26),
       tuft('extra', [2, -24], [0, -10], 3, 24),
-      sub(tuft('extra', [-14, -64], [-18, -78], 3, 16), 0.45),
     ),
     px(
       'legs',
@@ -152,6 +151,7 @@ const twinkcap = form({
   motion: motion('breathe', 'lunge', 0.35, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
   hook: 'a broad leaf-shaped tail held curled up behind it, rimmed in moss and flecked with gold stars',
+  k: 0.95,
   batch: 'P14',
 });
 

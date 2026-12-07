@@ -3,33 +3,38 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zoltspore'),
-  version: 1,
+  version: 2,
   concept:
-    'A toxic toadstool imp whose gills crackle with static: a squat acid-green body with a belly, jointed arms with three-fingered hands and rootlet-toed feet, a head framed by a dark gill frill under a violet warty cap, and yellow sparks crackling from the cap rim.',
+    'A stinging flannel-moth caterpillar: a long coat of acid-green hair swept into a crest and a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips crackle with yellow sparks.',
   inspiration: [
-    'fly agaric and other warty-capped toadstools with a bulbous stalk base',
-    'static sparks and the crackle of a charged dust cloud when spores burst',
+    'flannel-moth (puss) caterpillars: a plush coat of long hair over hidden venomous spines, a swept crest and a tail tuft, stubby prolegs below',
+    'static electricity in dry fur and wool: hair standing on end and sparks that snap at a touch',
   ],
   catalog: { kind: 'shared', home: 'first-wilds', tier: 2, regions: ['iron-capital', 'first-wilds'] },
-  habitats: ['primordial caverns', 'damp giant-tree forest floor', 'cellars and drains of the iron capital'],
-  plan: 'fungus',
+  habitats: [
+    'primordial caverns',
+    'damp giant-tree forest floor',
+    'park hedges and cellar walls of the iron capital',
+  ],
+  plan: 'myriapod',
   motion:
-    'sway idle with the spark fringe flickering; slam attack (it stamps and bursts a charged spore cloud)',
+    'slither idle with the crest hair rippling; strike attack (it rears and snaps its charged crest down onto the foe)',
   typeLogic:
-    'Poison: a toxic toadstool in acid green and violet, its warts swollen poison bulbs. Electric: its dry spores build static under the cap, so the gill fringe crackles with sparks.',
+    'Poison: the soft coat hides violet venom spines, as real flannel-moth caterpillars do. Electric: its dry hair builds static as it crawls, so the crest stands on end and its tips crackle with sparks.',
   palette: { base: '#B5C93A', second: '#7A3FA0', accent: '#FFE53B', extra: '#3E2450' },
   typeCueSlot: 'second',
   shapeCues: {
-    poison: 'swollen acid bulbs (warts) on a violet cap, a bulbous stalk',
-    electric: 'zigzag sparks with sharp corners crackling out from under the cap',
+    poison:
+      'violet venom spines (bulb-tipped points) poking through the coat; acid green and violet warning colours',
+    electric: 'zigzag sparks with sharp corners crackling from the crest tips; hair standing on end',
   },
-  hook: 'zigzag yellow sparks crackling out from the dark gills under the cap rim, two at each side',
+  hook: 'a swept crest of acid-green hair whose tips crackle into yellow zigzag sparks',
   anchors: [
-    'a broad violet cap with acid-green warts, worn over the head like a hood',
-    'a dark plum gill frill ringing the face under the cap rim',
-    'a squat acid-green body on jointed limbs, with rootlet toes',
+    'a plush acid-green hair coat with a trailing tail tuft',
+    'a violet segmented underbody on stubby dark-soled prolegs',
+    'a small glossy plum head capsule with three pairs of true legs',
   ],
-  eyes: 'stern, two, violet irises, on a real head under the cap rim, framed by the gill frill; a short snout and a mouth seam',
+  eyes: 'bead, two, on the plum head capsule peeking out under the front of the coat; violet irises; a short mandible seam',
   stages: [
     {
       formId: formId('zoltspore'),
@@ -39,16 +44,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'electric'],
       change:
-        'single form: a squat imp standing on rootlet-toed feet, arms out, a stubby tail, sparks crackling under its cap',
-      anatomy: ['legs', 'roots', 'hands', 'jaws', 'tail'],
+        'single form: a long-haired caterpillar crawling on prolegs, its swept crest standing up and crackling with sparks',
+      anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: the fungus plan yardstick and any later toadstools: Zoltspore keeps the spark fringe and the warts standing proud of the cap.',
-    'Not an object with a face: the face is on a head with a snout, framed by the frill, above a body with arms, legs and a tail. Archetypes avoided: a red-and-white spotted mushroom ball that puffs sleep spores (violet and acid green, a stalk body with arms and root feet); a crab carrying mushrooms on its back (no shell, the cap is its own head).',
-    'The warts are bulbs growing from the cap, never stickers or spots painted on.',
+    'Roster: myriapod forms (millipedes, centipedes) and the woolly aphid line; the swept hair crest and spark tips are its read, with no armour plates or antennae.',
+    'Archetypes avoided: a sludge blob (it has a segmented body, prolegs and a head capsule); a fuzzy bug with a stinger on its head (the coat is swept back, no horn).',
+    'The venom spines grow through the hair, never as painted spots.',
   ],
-  nameNotes: 'Jolt (z sound) + spore. Single form.',
-  alternates: ['Voltcap', 'Zapspore'],
-  lore: 'Lanterns flicker when a Zoltspore walks under them, and the cellar door handles bite.',
+  nameNotes:
+    'Jolt (z sound) + spore (legacy id from the toadstool concept). Proposed rename for the caterpillar concept: Zoltpillar (jolt + caterpillar).',
+  alternates: ['Zoltpillar', 'Zapfleece'],
+  lore: 'Lanterns flicker when one crawls past, and anyone who strokes its soft coat learns twice over why they should not have.',
 };

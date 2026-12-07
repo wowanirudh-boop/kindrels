@@ -1,230 +1,211 @@
 import type { FormArtModule } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
-  claws,
   el,
+  feathers,
   form,
   lf,
-  limb,
+  lw,
   mk,
   motion,
-  muzzle,
   type PieceOpts,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
 const family = 'tickeen';
-/** Pale sand fur, cream front, violet rings and irises, dark umber eye patches, ears and claws. */
-const palette = { base: '#E9C9A0', second: '#FFFCF7', accent: '#9A6AD0', extra: '#5A4A3E' };
-const fur = { surface: 'fur' } as const;
-type P = [number, number, number];
+/** Blue-black plumage, white belly and shoulder patches, violet sheen, teal-green tail sheen. */
+const palette = { base: '#2E2B45', second: '#F4F2F6', accent: '#9A6AD0', extra: '#3FA39A' };
+const plume = { surface: 'fur' } as const;
+type XY = [number, number];
 
-/** The ringed tail: a tapering tube with a dark tip (its violet rings are a bands marking). */
-function tail(pts: P[]) {
-  const t = pts[pts.length - 1] as P;
-  return [pa('base', tube(pts)), sub(ci('extra', t[0], t[1], t[2] + 1), 0.45)];
-}
-const rings = (n: number, x1: number): PieceOpts => ({
+/** The wedge tail: graduated feathers with violet sheen bands and teal tips (the hook). */
+const sheen = (n: number): PieceOpts => ({
+  surface: 'glossy',
   role: 'hook',
-  marking: { kind: 'bands', fill: 'accent', n, size: 0.17, area: [0, 0, x1, 1] },
+  marking: { kind: 'bands', fill: 'accent', n, size: n < 3 ? 0.26 : 0.16, area: [0.15, 0, 0.85, 1] },
 });
 
-/** A forearm held up at the chest, ending in a paw with dark claws hanging down. */
-const fore = (hip: [number, number], knee: [number, number], ankle: [number, number], s: number) => [
-  ...limb({ hip, knee, ankle, thigh: s + 2, shin: s, fill: 'base', foot: 'none' }),
-  sub(el('base', ankle[0] + 4, ankle[1] + 3, s + 3, s), 0.45),
-  ...claws(
-    'extra',
-    [
-      [ankle[0] + 8, ankle[1] + 6],
-      [ankle[0], ankle[1] + 7],
-    ],
-    11,
-    85,
-    0.2,
-  ),
+/** A perching foot: three forward toes and a hind toe, dark, with small claws. */
+const foot = (x: number, y: number, s: number) => [
+  ca('base', x - s * 0.4, y, x + s, y + 1, 6.5, 6),
+  sub(ca('base', x, y - 1, x + s * 0.8, y - 5, 6, 6), 0.45),
 ];
 
-/** A crouched or straight hind leg on a clawed paw. */
-const hind = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number, s: number) =>
-  limb({ hip, knee, ankle, thigh: t, shin: s, fill: 'base', foot: 'paw', footLen: 34, claws: 'extra' });
-
-/** Head: round skull, cheek fluff, a pointed cream snout, a dark eye patch round each eye. */
-const head = (x: number, y: number, r: number) => [
-  ci('base', x, y, r),
-  mk(el('extra', x + r * 0.3, y - r * 0.16, r * 0.4, r * 0.44, -14)),
-  mk(el('extra', x + r * 0.86, y - r * 0.18, r * 0.34, r * 0.42, -14)),
-  sub(tuft('base', [x - r * 0.3, y + r * 0.6], [x - r * 0.6, y + r * 1.0], 3, r * 0.8), 0.45),
-  ...muzzle('second', x + r * 1.0, y + r * 0.3, r * 0.56, r * 0.34, { nose: 'extra', rot: 8 }),
-];
-
-/** A small round dark ear set low on the side of the head. */
-const ear = (x: number, y: number, r: number) => [
-  el('extra', x, y, r, r * 1.1),
-  mk(el('base', x + 2, y + 2, r * 0.55, r * 0.6)),
-];
+/** A folded wing: covert leaf, layered primaries with violet sheen, a round white shoulder patch. */
+const wing = (root: XY, tip: XY, w: number) => {
+  const a = (Math.atan2(tip[1] - root[1], tip[0] - root[0]) * 180) / Math.PI;
+  const len = Math.hypot(tip[0] - root[0], tip[1] - root[1]);
+  const mx = root[0] + (tip[0] - root[0]) * 0.42;
+  const my = root[1] + (tip[1] - root[1]) * 0.42;
+  return [
+    lf('base', root[0], root[1], root[0] + (tip[0] - root[0]) * 0.78, root[1] + (tip[1] - root[1]) * 0.78, w, -6),
+    ...feathers('accent', [mx, my], a - 8, a + 8, 3, len * 0.62, w * 0.46),
+    mk(el('second', root[0] - 2, root[1] + w * 0.15, w * 0.62, w * 0.42, a)),
+  ];
+};
 
 const tickeen = form({
   id: 'tickeen',
   family,
-  plan: 'biped',
+  plan: 'avian',
   cls: 's',
   palette,
-  surface: 'fur',
+  surface: 'glossy',
   pieces: [
+    pc(
+      'feet',
+      'legFN',
+      1,
+      ca('base', -16, -44, -18, -10, 8, 7),
+      ca('base', 14, -44, 16, -10, 8, 7),
+      ...foot(-18, -6, 26),
+      ...foot(16, -6, 26),
+    ),
     px(
       'tail',
       'tail1',
-      1,
-      rings(3, 0.78),
-      ...tail([
-        [-30, -40, 15],
-        [-60, -20, 13],
-        [-92, -16, 11],
-        [-116, -28, 10],
-      ]),
+      2,
+      sheen(2),
+      lf('base', -64, -94, -124, -76, 30, 0),
+      ...feathers('base', [-70, -96], 152, 176, 3, 66, 22),
+      sub(lf('extra', -112, -78, -136, -70, 14, 0), 0.45),
     ),
-    pc('legsF', 'legBN', 2, ...hind([-20, -44], [8, -30], [-2, -14], 20, 12)),
-    pc('armF', 'armF', 2, ...fore([12, -112], [24, -94], [32, -84], 9)),
     px(
       'body',
       'body',
       3,
-      fur,
-      pa(
-        'base',
-        'M-50 -40C-62 -90 -36 -134 4 -136C44 -136 58 -100 52 -64C48 -32 28 -18 0 -18C-26 -18 -44 -24 -50 -40Z',
-      ),
-      mk(pa('second', 'M14 -130C42 -124 52 -96 48 -66C44 -38 30 -24 6 -22C20 -56 20 -100 14 -130Z')),
-      sub(el('base', -22, -46, 34, 26, -10), 0.55),
+      plume,
+      el('base', -8, -96, 74, 66, -6),
+      mk(el('second', 24, -58, 50, 34, -14)),
+      sub(tuft('base', [-60, -40], [-76, -24], 3, 26), 0.45),
     ),
-    pc('legs', 'legFN', 4, ...hind([-6, -42], [24, -28], [18, -14], 22, 13)),
-    pc('arm', 'armN', 5, ...fore([26, -114], [42, -96], [50, -86], 10)),
-    pc('ear', 'earN', 6, ...ear(-6, -170, 15)),
-    px('head', 'head', 7, fur, ...head(18, -164, 44)),
+    px('wing', 'wingN', 4, plume, ...wing([-4, -126], [-96, -70], 44)),
+    px(
+      'head',
+      'head',
+      5,
+      { surface: 'fur' },
+      ci('base', 44, -160, 50),
+      sub(tuft('base', [22, -200], [14, -228], 3, 30), 0.45),
+      lw('M80 -152Q72 -142 60 -140', 0.7),
+    ),
+    px(
+      'beak',
+      'jaw',
+      6,
+      { surface: 'glossy' },
+      pa('base', 'M84 -178C102 -176 118 -166 124 -156C110 -150 96 -148 84 -146Z'),
+      lw('M88 -160Q104 -158 120 -156', 0.7),
+    ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [30, -174],
-      [56, -174],
+      [50, -170],
+      [74, -172],
     ],
     size: 28,
     iris: 'accent',
   },
-  head: [18, -164],
-  mouth: [62, -146],
-  center: [0, -80],
-  motion: motion('sway', 'strike', 0.5, 0.03),
-  anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
-  hook: 'a short violet-ringed tail laid on the ground behind it as a prop',
-  k: 1.06,
-  dx: 34,
-  dy: -2,
-  batch: 'P14',
+  head: [44, -160],
+  mouth: [120, -156],
+  center: [-8, -100],
+  motion: motion('bob', 'swoop', 0.55, 0.04),
+  anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+  hook: 'a stubby wedge tail with violet sheen bands and teal tips on a round blue-black fledgling',
+  k: 0.92,
+  dx: 4,
 });
 
 const ticksentry = form({
   id: 'ticksentry',
   family,
-  plan: 'biped',
+  plan: 'avian',
   cls: 'm',
   palette,
   surface: 'fur',
   pieces: [
+    pc(
+      'feet',
+      'legFN',
+      1,
+      ca('base', 8, -76, 2, -10, 8, 7),
+      ca('base', 32, -76, 34, -10, 8, 7),
+      ...foot(2, -6, 28),
+      ...foot(34, -6, 28),
+    ),
     px(
       'tail',
       'tail1',
-      1,
-      rings(4, 0.8),
-      ...tail([
-        [-14, -96, 16],
-        [-40, -60, 14],
-        [-62, -26, 12],
-        [-86, -18, 11],
-        [-104, -36, 10],
-      ]),
+      2,
+      sheen(4),
+      lf('base', -22, -104, -128, -176, 34, 0),
+      ...feathers('base', [-22, -104], 206, 220, 4, 150, 26, { shrink: 0.32 }),
+      sub(lf('extra', -132, -174, -152, -190, 18, 0), 0.45),
     ),
-    pc('legsF', 'legBN', 2, ...hind([-12, -100], [2, -58], [-8, -22], 20, 12)),
-    pc('armF', 'armF', 2, ...fore([12, -186], [24, -166], [34, -156], 9)),
     px(
       'body',
       'body',
       3,
-      fur,
-      pa(
-        'base',
-        'M-36 -80C-50 -140 -26 -214 12 -228C46 -230 54 -190 48 -146C44 -96 28 -60 0 -58C-18 -58 -30 -68 -36 -80Z',
-      ),
-      mk(pa('second', 'M18 -222C42 -214 50 -180 44 -142C40 -98 24 -68 4 -64C16 -110 18 -186 18 -222Z')),
-    ),
-    pc('legs', 'legFN', 4, ...hind([4, -98], [18, -56], [14, -22], 22, 13)),
-    pc(
-      'arm',
-      'armN',
-      5,
-      ...limb({
-        hip: [24, -190],
-        knee: [50, -198],
-        ankle: [74, -208],
-        thigh: 11,
-        shin: 9.5,
-        fill: 'base',
-        foot: 'none',
-      }),
-      sub(el('base', 80, -210, 13, 11, -10), 0.45),
-      ...claws(
-        'extra',
-        [
-          [90, -212],
-          [88, -204],
-        ],
-        11,
-        10,
-        0.3,
-      ),
+      plume,
+      el('base', 20, -132, 54, 76, -18),
+      mk(el('second', 44, -100, 34, 50, -18)),
+      sub(tuft('base', [-10, -74], [-22, -56], 3, 26), 0.45),
     ),
     px(
-      'tufts',
-      'earN',
-      6,
-      { role: 'feature' },
-      lf('base', -4, -256, -14, -292, 18, -4),
-      sub(lf('accent', -10, -276, -14, -292, 14, -2), 0.45),
-      sub(lf('base', 6, -258, 10, -288, 15, 3), 0.45),
-      sub(lf('accent', 8, -274, 10, -288, 13, 2), 0.45),
+      'wing',
+      'wingN',
+      4,
+      { surface: 'fur', role: 'feature' },
+      lf('base', 26, -176, -54, -88, 46, -8),
+      ...feathers('accent', [-8, -128], 128, 140, 3, 76, 24, { shrink: 0.1 }),
+      sub(lf('second', -4, -122, -50, -84, 16, -4), 0.45),
+      mk(el('second', 20, -164, 32, 18, -48)),
     ),
-    pc('ear', 'earN', 7, ...ear(-2, -246, 14)),
-    px('head', 'head', 8, fur, ...head(20, -244, 34)),
+    px(
+      'head',
+      'head',
+      5,
+      plume,
+      ci('base', 52, -210, 36),
+      lw('M82 -202Q74 -192 62 -192', 0.7),
+    ),
+    px(
+      'beak',
+      'jaw',
+      6,
+      { surface: 'glossy' },
+      pa('base', 'M80 -228C102 -226 124 -216 136 -206C120 -200 100 -196 82 -196Z'),
+      lw('M86 -210Q110 -208 132 -206', 0.7),
+    ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [30, -250],
-      [52, -250],
+      [56, -218],
+      [76, -220],
     ],
     size: 24,
     iris: 'accent',
   },
-  head: [20, -244],
-  mouth: [60, -230],
-  center: [6, -150],
-  motion: motion('sway', 'strike', 0.4, 0.03),
-  anatomy: ['legs', 'hands', 'claws', 'jaws', 'tail'],
-  hook: 'a long violet-ringed tail planted as a prop behind its tall tiptoe stance',
-  k: 0.8,
-  dx: 26,
-  dy: -2,
-  batch: 'P14',
+  head: [52, -210],
+  mouth: [132, -206],
+  center: [20, -132],
+  motion: motion('bob', 'swoop', 0.4, 0.03),
+  anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+  hook: 'a long graduated wedge tail cocked up behind it, with violet sheen bands and teal tips',
+  k: 0.82,
+  dx: 8,
 });
 
 export default {
-  provenance: provenance('content/families/tickeen/brief.ts', 'P14', 1),
+  provenance: provenance('content/families/tickeen/brief.ts', 'P14', 2),
   arts: [tickeen, ticksentry],
 } satisfies FormArtModule;

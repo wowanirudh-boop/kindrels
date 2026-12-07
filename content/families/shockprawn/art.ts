@@ -1,30 +1,22 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import {
-  ca,
-  el,
-  form,
-  jointLeg,
-  lf,
-  lw,
-  motion,
-  pa,
-  po,
-  provenance,
-  px,
-  sub,
-  tube,
-} from '../../art/plans/kit';
+import { form, lf, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'shockprawn';
-/** Vivid orange armour, teal legs, scales and fan, electric yellow ridges, cream undersides. */
-const palette = { base: '#E07A3A', second: '#2E8C8A', accent: '#FFE14A', extra: '#FBEBD0' };
-const shell = { surface: 'chitin' } as const;
+/** Fighting-red scales, electric-cyan fins, yellow zigzag fin rims, a dark plum gill beard. */
+const palette = { base: '#B8323F', second: '#3FC4E0', accent: '#FFE14A', extra: '#3A1830' };
+const scales = { surface: 'glossy' } as const;
+const fin = {
+  marking: { kind: 'dapples', fill: 'second', n: 6, size: 0.08, seed: 9, area: [0.05, 0.05, 0.95, 0.95] },
+} as const;
+const smallFin = {
+  marking: { kind: 'dapples', fill: 'second', n: 3, size: 0.16, seed: 4, area: [0.1, 0.1, 0.9, 0.9] },
+} as const;
 
 const r = (v: number) => Math.round(v * 10) / 10;
 type XY = [number, number];
 
 /** A zigzag ridge: a thin polygon band with sharp mitred turns, as a sub-part over its piece. */
-function zig(pts: XY[], w: number, fill: 'accent' | 'second' = 'accent'): Prim {
+function zig(pts: XY[], w: number): Prim {
   const L: number[] = [];
   const R: number[] = [];
   for (let i = 0; i < pts.length; i++) {
@@ -38,405 +30,238 @@ function zig(pts: XY[], w: number, fill: 'accent' | 'second' = 'accent'): Prim {
     R.unshift(r(y - ny));
     R.unshift(r(x - nx));
   }
-  return sub(po(fill, ...L, ...R), 0.4);
+  return sub(po('accent', ...L, ...R), 0.4);
 }
 
-/** A four-point spark at the striking face of a club. */
-const spark = (x: number, y: number, s: number): Prim =>
-  sub(
-    po(
-      'accent',
-      x,
-      y - s,
-      x + s * 0.28,
-      y - s * 0.28,
-      x + s,
-      y,
-      x + s * 0.28,
-      y + s * 0.28,
-      x,
-      y + s,
-      x - s * 0.28,
-      y + s * 0.28,
-      x - s,
-      y,
-      x - s * 0.28,
-      y - s * 0.28,
-    ),
-    0.4,
-  );
-
-/**
- * A raptorial club arm folded under the head: the upper arm from the shoulder to the elbow, the
- * heavy rounded club (the fist) at the elbow with a zigzag ridge and a spark on its striking face.
- */
-function club(sh: XY, elb: XY, rad: number, armR: number, sparkS: number): Prim[] {
-  const [ex, ey] = elb;
-  const R = rad;
-  return [
-    ca('base', sh[0], sh[1], ex - R * 0.4, ey - R * 0.1, armR, armR * 0.9),
-    // The club: a heavy rounded fist with its striking heel forward.
-    el('base', r(ex), r(ey), r(R * 1.1), r(R * 0.92), -14),
-    // The folded dactyl curls round the front and underside like the fingers of a fist.
-    sub(
-      pa(
-        'second',
-        `M${r(ex - R * 0.7)} ${r(ey + R * 0.66)}Q${r(ex + R * 0.6)} ${r(ey + R * 1.05)} ${r(ex + R * 1.0)} ${r(ey + R * 0.12)}Q${r(ex + R * 1.08)} ${r(ey - R * 0.3)} ${r(ex + R * 0.86)} ${r(ey - R * 0.56)}Q${r(ex + R * 0.5)} ${r(ey + R * 0.42)} ${r(ex - R * 0.7)} ${r(ey + R * 0.66)}Z`,
-      ),
-      0.45,
-    ),
-    lw(`M${r(ex + R * 0.5)} ${r(ey + R * 0.42)}L${r(ex + R * 0.78)} ${r(ey + R * 0.64)}`, 0.7),
-    lw(`M${r(ex + R * 0.74)} ${r(ey + R * 0.02)}L${r(ex + R * 1.02)} ${r(ey + R * 0.12)}`, 0.7),
-    zig(
-      [
-        [ex - R * 0.8, ey - R * 0.1],
-        [ex - R * 0.45, ey - R * 0.52],
-        [ex - R * 0.1, ey - R * 0.12],
-        [ex + R * 0.25, ey - R * 0.6],
-      ],
-      Math.max(14, R * 0.4),
-    ),
-    ...(sparkS > 0 ? [spark(r(ex + R * 1.45), r(ey - R * 0.55), sparkS)] : []),
-  ];
+/** A zigzag along an arc round `c` (radius `rad`, degrees a0 to a1), `n` teeth of depth `d`. */
+function zigArc(c: XY, rad: number, a0: number, a1: number, n: number, d: number, w: number): Prim {
+  const pts: XY[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
+    const rr = rad + (i % 2 ? d / 2 : -d / 2);
+    pts.push([c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr]);
+  }
+  return zig(pts, w);
 }
 
-/** An antennal scale: a flat teal paddle with a zigzag yellow edge ridge. */
-function scale(base: XY, tip: XY, w: number): Prim[] {
-  const [bx, by] = base;
-  const [tx, ty] = tip;
-  const at = (t: number, s: number): XY => {
-    const dx = tx - bx;
-    const dy = ty - by;
-    const l = Math.hypot(dx, dy) || 1;
-    return [bx + dx * t + (-dy / l) * s, by + dy * t + (dx / l) * s];
-  };
-  return [
-    lf('second', bx, by, tx, ty, w, 4),
-    zig([at(0.25, -w * 0.12), at(0.45, w * 0.14), at(0.62, -w * 0.12), at(0.8, w * 0.1)], 12.5),
-  ];
-}
-
-/** A segmented abdomen: a tube along `pts` with a seam across each segment joint. */
-function abdomen(pts: [number, number, number][], seams: number[]): Prim[] {
-  const out: Prim[] = [pa('base', tube(pts))];
-  for (const i of seams) {
-    const a = pts[i - 1] as [number, number, number];
-    const b = pts[i] as [number, number, number];
-    const c = pts[i + 1] as [number, number, number];
-    const dx = c[0] - a[0];
-    const dy = c[1] - a[1];
-    const l = Math.hypot(dx, dy) || 1;
-    const nx = -dy / l;
-    const ny = dx / l;
+/** Ray seams fanning from `c` between angles a0 and a1 (degrees), from radius r0 to r1. */
+function rays(c: XY, a0: number, a1: number, n: number, r0: number, r1: number): Prim[] {
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((a0 + ((a1 - a0) * (i + 0.5)) / n) * Math.PI) / 180;
     out.push(
       lw(
-        `M${r(b[0] + nx * b[2] * 0.95)} ${r(b[1] + ny * b[2] * 0.95)}Q${r(b[0] - dx * 0.08)} ${r(b[1] - dy * 0.08)} ${r(b[0] - nx * b[2] * 0.95)} ${r(b[1] - ny * b[2] * 0.95)}`,
-        0.8,
+        `M${r(c[0] + Math.cos(a) * r0)} ${r(c[1] + Math.sin(a) * r0)}L${r(c[0] + Math.cos(a) * r1)} ${r(c[1] + Math.sin(a) * r1)}`,
+        0.55,
       ),
     );
   }
   return out;
 }
 
-/** A tail fan: a central telson and two uropods on each side, with a spine line on each. */
-function fan(x: number, y: number, s: number, ang: number): Prim[] {
-  const out: Prim[] = [];
-  for (const [da, len, f] of [
-    [-38, 1, 'second'],
-    [38, 1, 'second'],
-    [-14, 1.1, 'second'],
-    [14, 1.05, 'second'],
-    [0, 0.9, 'base'],
-  ] as [number, number, 'second' | 'base'][]) {
-    const a = ((ang + da) * Math.PI) / 180;
-    out.push(
-      sub(lf(f, x, y, r(x + Math.cos(a) * s * len), r(y + Math.sin(a) * s * len), r(s * 0.42), 0), 0.45),
-    );
-  }
-  return out;
+/**
+ * A fin fan: a sector round `c` from angle a0 to a1 (degrees) with radius `rad`, its rim waved in
+ * `n` soft scallops; filled red (its cyan sheen is the piece's marking).
+ */
+function fan(c: XY, rad: number, a0: number, a1: number, n: number): Prim[] {
+  const P = (a: number, rr: number) =>
+    `${r(c[0] + Math.cos((a * Math.PI) / 180) * rr)} ${r(c[1] + Math.sin((a * Math.PI) / 180) * rr)}`;
+  const rim = (rr: number) => {
+    let d = `L${P(a0, rr)}`;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + ((a1 - a0) * (i + 1)) / n;
+      const m = a0 + ((a1 - a0) * (i + 0.5)) / n;
+      d += `Q${P(m, rr * 1.07)} ${P(a, rr)}`;
+    }
+    return d;
+  };
+  return [pa('base', `M${c[0]} ${c[1]}${rim(rad)}Z`)];
 }
 
+/**
+ * The fighting head: an upturned, jutting lower jaw (the underbite), a gill-cover seam and the
+ * mouth line, round a snout at (x, y), scaled by `s`.
+ */
+const face = (x: number, y: number, s: number): Prim[] => [
+  sub(
+    pa(
+      'base',
+      `M${r(x - 30 * s)} ${r(y + 14 * s)}C${r(x - 10 * s)} ${r(y + 22 * s)} ${r(x + 8 * s)} ${r(y + 12 * s)} ${r(x + 12 * s)} ${r(y - 6 * s)}C${r(x)} ${r(y - 2 * s)} ${r(x - 16 * s)} ${r(y + 2 * s)} ${r(x - 30 * s)} ${r(y + 14 * s)}Z`,
+    ),
+    0.55,
+  ),
+  lw(
+    `M${r(x + 10 * s)} ${r(y - 6 * s)}Q${r(x - 4 * s)} ${r(y - 2 * s)} ${r(x - 18 * s)} ${r(y + 4 * s)}`,
+    0.8,
+  ),
+  lw(
+    `M${r(x - 38 * s)} ${r(y - 36 * s)}C${r(x - 50 * s)} ${r(y - 14 * s)} ${r(x - 50 * s)} ${r(y + 8 * s)} ${r(x - 38 * s)} ${r(y + 26 * s)}`,
+    0.9,
+  ),
+];
+
+/*
+ * Shockfin: a short-finned fighter, level and compact, fins half raised, the gill beard just
+ * flaring under the jaw.
+ */
 const shockprawn = form({
   id: 'shockprawn',
   family,
-  plan: 'crustacean',
-  surface: 'chitin',
+  plan: 'swimmer',
   cls: 's',
   palette,
+  surface: 'glossy',
   pieces: [
+    // A short round tail fan with a zigzag rim.
     px(
-      'legsF',
-      'legBF',
+      'tail',
+      'tail2',
       1,
-      shell,
-      ...jointLeg(
-        'second',
-        [
-          [-6, -66],
-          [10, -42],
-          [-4, -14],
-        ],
-        7.5,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [20, -82],
-          [38, -52],
-          [26, -14],
-        ],
-        7.5,
-        { hook: 'second' },
-      ),
+      { ...fin, role: 'feature' },
+      ...fan([-62, -70], 64, 142, 218, 4),
+      ...rays([-62, -70], 146, 214, 5, 14, 50),
+      zigArc([-62, -70], 60, 150, 210, 5, 14, 12),
     ),
-    px('clawF', 'armF', 2, shell, ...club([50, -116], [66, -86], 22, 8, 0)),
-    px('tail', 'tail1', 2, shell, ...fan(-94, -24, 46, 196)),
+    px('anal', 'tail1', 1.5, smallFin, ...fan([-6, -48], 40, 96, 152, 3)),
+    px('dorsal', 'crest', 2, smallFin, ...fan([-18, -102], 42, 196, 252, 3)),
     px(
       'body',
       'body',
       3,
-      { ...shell, belly: { fill: 'extra', depth: 0.16 } },
-      ...abdomen(
-        [
-          [-94, -22, 12],
-          [-72, -28, 18],
-          [-48, -40, 23],
-          [-24, -58, 27],
-          [-2, -78, 29],
-          [18, -96, 28],
-        ],
-        [1, 2, 3, 4],
-      ),
-      sub(pa('base', 'M-4 -104C6 -136 40 -156 68 -152L80 -128C64 -108 34 -92 8 -84Z'), 0.6),
-      lw('M8 -116Q34 -144 66 -146', 0.6),
-      sub(lf('second', -44, -24, -54, -4, 12, 0), 0.4),
-      sub(lf('second', -20, -38, -28, -14, 12, 0), 0.4),
-    ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      shell,
-      ...jointLeg(
-        'second',
-        [
-          [6, -72],
-          [24, -46],
-          [10, -14],
-        ],
-        7.5,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [32, -86],
-          [52, -56],
-          [42, -14],
-        ],
-        7.5,
-        { hook: 'second' },
+      {
+        ...scales,
+        marking: { kind: 'dapples', fill: 'second', n: 7, size: 0.07, seed: 3, area: [0.1, 0.15, 0.8, 0.6] },
+      },
+      pa(
+        'base',
+        'M-70 -62C-60 -96 -10 -110 40 -106C74 -102 96 -88 98 -72C98 -54 74 -40 40 -38C-10 -36 -56 -38 -70 -62Z',
       ),
     ),
+    px('head', 'head', 4, scales, ...face(92, -76, 1)),
     px(
-      'head',
-      'head',
+      'pectoral',
+      'wingN',
       5,
-      { ...shell, role: 'feature' },
-      ca('base', 66, -146, 62, -164, 7, 6),
-      ca('base', 80, -144, 86, -162, 7, 6),
-      ca('second', 96, -146, 116, -194, 7, 6.5),
-      ...scale([82, -134], [128, -164], 18),
-      el('base', 76, -134, 18, 14, -10),
+      {},
+      lf('second', 30, -72, 4, -52, 22, -4),
+      lw('M26 -68L10 -56', 0.55),
+      // A pair of long ventral fins hang under the chest.
+      lf('base', 46, -42, 36, -4, 12, 3),
     ),
-    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...club([62, -118], [84, -82], 30, 11, 16)),
+    // The gill beard: a dark frilled membrane flaring from under the gill cover, past the throat.
+    px(
+      'beard',
+      'head',
+      6,
+      { role: 'hook' },
+      pa(
+        'extra',
+        'M66 -106C48 -106 38 -92 38 -76C38 -60 44 -46 60 -36C68 -36 74 -40 78 -46C68 -54 62 -64 62 -76C62 -88 66 -98 74 -102Z',
+      ),
+      zigArc([64, -74], 28, 112, 238, 6, 9, 12),
+    ),
   ],
   eyes: {
-    style: 'compound',
+    style: 'keen',
     at: [
-      [60, -172],
-      [90, -168],
+      [76, -88],
+      [88, -90],
     ],
-    size: 30,
-    iris: 'second',
+    size: 22,
   },
-  head: [74, -136],
-  mouth: [94, -120],
-  center: [0, -80],
-  k: 0.83,
-  dx: -4,
-  motion: motion('breathe', 'strike', 0.5, 0.03),
-  anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'folded raptorial club fists with yellow zigzag ridges that spark on impact',
+  head: [74, -78],
+  mouth: [102, -82],
+  center: [-10, -72],
+  motion: motion('swim', 'lunge', 0.45, 0.03),
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  hook: 'a dark gill beard rimmed with a yellow zigzag, flared under the jutting jaw',
+  k: 0.92,
+  dx: 8,
   batch: 'P13',
 });
 
-const smashprawn = form({
+/*
+ * Shockveil: the full fighter in display: a half-moon tail fan, a tall sail dorsal and a long
+ * anal fin spread into a D, the gill beard flared round the head like a mane, the jaw thrust out.
+ */
+const shockveil = form({
   id: 'smashprawn',
   family,
-  plan: 'crustacean',
-  surface: 'chitin',
+  plan: 'swimmer',
   cls: 'm',
   palette,
+  surface: 'glossy',
   pieces: [
     px(
-      'legsF',
-      'legBF',
+      'tail',
+      'tail2',
       1,
-      shell,
-      ...jointLeg(
-        'second',
-        [
-          [-14, -70],
-          [4, -44],
-          [-10, -14],
-        ],
-        8.5,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [10, -90],
-          [32, -60],
-          [20, -14],
-        ],
-        8.5,
-        { hook: 'second' },
-      ),
+      { ...fin, role: 'feature' },
+      ...fan([-50, -100], 96, 106, 254, 7),
+      ...rays([-50, -100], 110, 250, 9, 20, 80),
+      zigArc([-50, -100], 92, 112, 248, 9, 16, 12),
     ),
-    px('clawF', 'armF', 2, shell, ...club([26, -138], [48, -98], 30, 11, 0)),
-    px('tail', 'tail1', 2, shell, ...fan(-84, -24, 54, 194)),
-    px(
-      'spines',
-      'crest',
-      3.2,
-      { ...shell, role: 'feature' },
-      po(
-        'base',
-        -72,
-        -37,
-        -87,
-        -59,
-        -55,
-        -55,
-        -70,
-        -80,
-        -38,
-        -80,
-        -55,
-        -107,
-        -26,
-        -109,
-        -44,
-        -135,
-        -16,
-        -136,
-        -10,
-        -131,
-        -20,
-        -104,
-        -32,
-        -75,
-        -49,
-        -50,
-        -66,
-        -32,
-      ),
-      zig(
-        [
-          [-77, -41],
-          [-73, -54],
-          [-46, -68],
-          [-41, -102],
-          [-21, -122],
-          [-20, -140],
-        ],
-        13.5,
-      ),
-    ),
+    px('anal', 'tail1', 1.5, smallFin, ...fan([10, -64], 70, 92, 140, 4)),
+    px('dorsal', 'crest', 2, smallFin, ...fan([14, -126], 70, 216, 268, 4)),
     px(
       'body',
       'body',
       3,
-      { ...shell, belly: { fill: 'extra', depth: 0.16 } },
-      ...abdomen(
-        [
-          [-84, -22, 14],
-          [-62, -28, 22],
-          [-40, -42, 28],
-          [-20, -64, 32],
-          [-6, -92, 34],
-          [2, -120, 32],
-        ],
-        [1, 2, 3, 4],
-      ),
-      sub(pa('base', 'M-26 -126C-16 -164 18 -186 46 -180L60 -152C46 -130 14 -110 -12 -98Z'), 0.6),
-      lw('M-14 -134Q14 -170 44 -174', 0.6),
-      sub(lf('second', -36, -26, -46, -6, 13, 0), 0.4),
-      sub(lf('second', -14, -40, -22, -16, 13, 0), 0.4),
-    ),
-    px(
-      'legs',
-      'legBN',
-      4,
-      shell,
-      ...jointLeg(
-        'second',
-        [
-          [0, -80],
-          [24, -50],
-          [8, -14],
-        ],
-        8.5,
-        { hook: 'second' },
-      ),
-      ...jointLeg(
-        'second',
-        [
-          [22, -96],
-          [48, -64],
-          [36, -14],
-        ],
-        8.5,
-        { hook: 'second' },
+      {
+        ...scales,
+        marking: { kind: 'dapples', fill: 'second', n: 8, size: 0.07, seed: 5, area: [0.1, 0.15, 0.8, 0.6] },
+      },
+      pa(
+        'base',
+        'M-62 -96C-52 -128 -6 -138 38 -130C70 -124 88 -110 90 -94C88 -76 66 -64 34 -64C-8 -62 -50 -70 -62 -96Z',
       ),
     ),
+    px('head', 'head', 4, scales, ...face(88, -98, 1.1)),
+    // The gill beard, fully flared: a dark frilled ruff that frames the head from nape to throat.
     px(
-      'head',
+      'beard',
       'head',
       5,
-      { ...shell, role: 'feature' },
-      ca('base', 48, -176, 44, -196, 8, 7.5),
-      ca('base', 62, -174, 68, -194, 8, 7.5),
-      ca('second', 80, -172, 102, -228, 7.5, 7),
-      ...scale([64, -164], [118, -198], 22),
-      el('base', 58, -164, 22, 17, -12),
+      { role: 'hook' },
+      pa(
+        'extra',
+        'M62 -136C40 -138 26 -118 28 -98C30 -76 38 -56 58 -44C66 -42 74 -46 78 -54C66 -62 60 -76 60 -94C60 -112 64 -124 72 -130Z',
+      ),
+      zigArc([62, -94], 38, 106, 240, 9, 9, 12),
     ),
-    px('claw', 'armN', 6, { ...shell, role: 'hook' }, ...club([42, -142], [80, -104], 40, 14, 20)),
+    px(
+      'pectoral',
+      'wingN',
+      6,
+      {},
+      lf('second', 18, -94, -14, -72, 26, -4),
+      lw('M12 -90L-6 -76', 0.55),
+      // The long ventral streamers trail under the chest.
+      lf('base', 40, -66, 24, -6, 13, 4),
+      sub(lf('base', 30, -66, 6, -12, 12, 4), 0.45),
+    ),
   ],
   eyes: {
-    style: 'compound',
+    style: 'stern',
     at: [
-      [42, -204],
-      [70, -200],
+      [72, -110],
+      [86, -112],
     ],
-    size: 32,
-    iris: 'second',
+    size: 24,
   },
-  head: [58, -166],
-  mouth: [78, -150],
-  center: [-10, -90],
-  k: 0.79,
-  dx: -2,
-  motion: motion('breathe', 'strike', 0.4, 0.03),
-  anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'huge raised club fists with yellow zigzag ridges that spark on impact',
+  head: [70, -100],
+  mouth: [100, -104],
+  center: [-10, -96],
+  motion: motion('swim', 'lunge', 0.35, 0.03),
+  anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+  hook: 'a dark gill beard flared round the head like a mane, rimmed with a yellow zigzag',
+  k: 0.86,
+  dx: 10,
+  dy: -8,
   batch: 'P13',
 });
 
 export default {
-  provenance: provenance('content/families/shockprawn/brief.ts', 'P13', 1),
-  arts: [shockprawn, smashprawn],
+  provenance: provenance('content/families/shockprawn/brief.ts', 'P13', 2),
+  arts: [shockprawn, shockveil],
 } satisfies FormArtModule;

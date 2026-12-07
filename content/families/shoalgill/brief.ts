@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'base: a young sturgeon with a long snout, fine barbels and one row of keeled scutes along the back',
+        'base: a stubby, round-bellied fry level in the water, with a short up-tipped snout, paddle-like pectoral fins held out, fine barbels and one row of keeled scutes along the back',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -50,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['water'],
-      change: 'grows long and lean; a second row of rivet scutes runs along the flank',
+      change:
+        'grows long and lean and dives nose-down to the silt: a long shovel snout trailing long barbels, the tail lobe high behind, the pectoral fins swept back like glider wings, and a second row of rivet scutes along the flank',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
     {
@@ -62,7 +63,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water'],
       change:
-        'a deeper, longer giant; its flank row broadens into a line of bony plates and its back scutes grow tall',
+        'a hump-backed giant rising nose-up like a barge bow: the flank row broadens into bony plates, a belly row appears, the back scutes grow tall, broad keel-like pectoral fins spread down and the tube mouth hangs pushed out to feed',
       anatomy: ['fins', 'tail', 'noLegs'],
     },
   ],

@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('eonfern'),
-  version: 1,
+  version: 2,
   concept:
     'A dawn-age feathered runner dinosaur whose feathers are fern fronds and whose back carries mudstone plates from the fossil cliffs; it grows from a crested chick into a heavy fern-maned stomper.',
   inspiration: [

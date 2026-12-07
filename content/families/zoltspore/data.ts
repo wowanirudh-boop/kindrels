@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zoltspore/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Zoltspore',
         types: ['poison', 'electric'],
         base: {
-          hp: 93,
-          atk: 85,
-          def: 82,
-          spa: 101,
-          spd: 84,
-          spe: 65,
+          hp: 77,
+          atk: 84,
+          def: 81,
+          spa: 99,
+          spd: 83,
+          spe: 86,
         },
-        anatomy: ['legs', 'roots', 'hands', 'jaws', 'tail'],
+        anatomy: ['legs', 'jaws'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['venomist', 'stormcaller', 'arcanist'],
@@ -130,19 +130,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'coil-lash',
-          },
-          {
-            level: 88,
             moveId: 'numbing-pulse',
           },
           {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'blight-pulse',
           },
           {
             level: 127,
@@ -150,27 +150,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blight-pulse',
+            moveId: 'corroding-claw',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'storm-call',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'jagged-ground',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'rot-crush',
           },
           {
             level: 232,
-            moveId: 'purge-draught',
+            moveId: 'charged-field',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 298,
@@ -206,7 +206,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -224,26 +224,26 @@ export const FAMILY = defineFamily(
           'miasma-wave',
           'steady-breath',
           'inner-force',
-          'coil-lash',
           'numbing-pulse',
-          'echo-burst',
+          'rolling-charge',
           'arc-lance',
-          'bedrock-pulse',
           'blight-pulse',
+          'bedrock-pulse',
+          'corroding-claw',
+          'echo-burst',
           'storm-call',
-          'fault-line',
-          'charged-field',
-          'all-in-rush',
-          'purge-draught',
-          'mountain-breaker',
+          'jagged-ground',
           'rot-crush',
+          'charged-field',
+          'mountain-breaker',
+          'purge-draught',
           'grand-clamour',
           'tempest-arc',
           'core-eruption',
           'venom-deluge',
           'spirit-cannon',
           'acid-maw',
-          'bracing-stance',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -267,7 +267,7 @@ export const FAMILY = defineFamily(
         habitats: [
           'primordial caverns',
           'damp giant-tree forest floor',
-          'cellars and drains of the iron capital',
+          'park hedges and cellar walls of the iron capital',
         ],
         climates: ['forest'],
         underground: true,
@@ -279,5 +279,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zoltspore:
-    'A toxic toadstool imp whose gills crackle with static: a squat acid-green body with a belly, jointed arms with three-fingered hands and rootlet-toed feet, a head framed by a dark gill frill under a violet warty cap, and yellow sparks crackling from the cap rim.',
+    'A stinging flannel-moth caterpillar: a long coat of acid-green hair swept into a crest and a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips crackle with yellow sparks.',
 };

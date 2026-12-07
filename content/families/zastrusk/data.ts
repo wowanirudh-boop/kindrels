@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/zastrusk/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Zastrusk',
         types: ['ice', 'normal'],
         base: {
-          hp: 97,
-          atk: 101,
-          def: 71,
-          spa: 89,
-          spd: 75,
-          spe: 66,
+          hp: 91,
+          atk: 108,
+          def: 89,
+          spa: 84,
+          spd: 71,
+          spe: 56,
         },
-        anatomy: ['fins', 'jaws', 'tail'],
+        anatomy: ['legs', 'jaws', 'horns', 'tail'],
         captureResistance: 55,
         xpYield: 1.25,
         talentPaths: ['tidecaller', 'ironfist', 'bruiser'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'rubble-toss',
           },
           {
             level: 29,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -122,27 +122,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'boulder-roll',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'snow-song',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'snow-song',
+          },
+          {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 127,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'frost-lance',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'timber-fall',
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'steady-breath',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'landslip-barrage',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
@@ -211,41 +211,41 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
-          'mud-fling',
+          'breeze-cut',
           'biting-chill',
           'stare-down',
           'glacier-glide',
-          'clod-hurl',
+          'rubble-toss',
           'rime-dart',
           'quick-step',
-          'rubble-toss',
+          'swoop',
           'frost-armour',
-          'boulder-roll',
-          'snow-song',
+          'gale-slice',
           'rolling-charge',
-          'furrow-charge',
-          'echo-burst',
-          'frost-lance',
-          'crag-crash',
+          'snow-song',
+          'boulder-roll',
           'crushing-hug',
+          'echo-burst',
+          'crag-crash',
+          'frost-lance',
+          'timber-fall',
           'steady-breath',
-          'bedrock-pulse',
           'bracing-stance',
           'all-in-rush',
-          'jagged-ground',
+          'gale-call',
           'cold-snap',
           'monolith-drop',
           'glacier-drop',
           'titan-press',
-          'core-eruption',
+          'forest-fury',
           'crystal-ward',
-          'landslip-barrage',
+          'ironbark-ram',
           'grand-clamour',
           'whiteout',
         ],
-        teachable: ['bite', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'sound', 'weather'],
         evolutions: [],
         obtain: ['wild'],
       },
@@ -253,8 +253,8 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'zastrusk',
-        habitats: ['primeval glacier shore', 'ice floes off the fossil cliffs'],
-        climates: ['cold', 'coast'],
+        habitats: ['primeval glacier shore', 'windswept snow steppe below the fossil cliffs'],
+        climates: ['cold', 'coast', 'plains'],
         underground: false,
       },
     ],
@@ -264,5 +264,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zastrusk:
-    'A primeval walrus of the First Wilds glacier: long faceted tusks of glacier ice, a broad whiskerless snout crusted with hexagonal frost, and heavy blubber folds.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy slate coat over a high shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
 };

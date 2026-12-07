@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/slushtusk/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Slushtusk',
         types: ['ice', 'water'],
         base: {
-          hp: 120,
-          atk: 148,
-          def: 81,
-          spa: 105,
-          spd: 98,
-          spe: 77,
+          hp: 128,
+          atk: 119,
+          def: 86,
+          spa: 111,
+          spd: 104,
+          spe: 81,
         },
-        anatomy: ['fins', 'jaws', 'tail', 'horns', 'claws'],
+        anatomy: ['legs', 'jaws', 'tail', 'claws', 'fins'],
         captureResistance: 90,
         xpYield: 1.5,
-        talentPaths: ['tidecaller', 'bruiser', 'predator'],
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'slushtusk-family-grit',
@@ -245,7 +245,7 @@ export const FAMILY = defineFamily(
           'vanguard-smash',
           'maelstrom-crush',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'sound', 'weather'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
         evolutions: [],
         obtain: ['legendary'],
         legendary: true,
@@ -265,5 +265,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   slushtusk:
-    "The port's icebreaker: a colossal walrus whose shoulder hump carries a heap of pack-ice floes and whose long tusks are faceted ice; when the harbour freezes it hauls out on the breakwater and the floes on its shoulders grind the channel open.",
+    "The port's icebreaker: a colossal ice-age beaver with frost-pale fur, chisel incisors of faceted ice and a broad paddle tail tiled with hexagonal ice scales; when the harbour freezes it gnaws the winter channel open and slaps the pack ice to pieces with its tail.",
 };
