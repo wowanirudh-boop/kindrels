@@ -17,6 +17,7 @@ import {
   sub,
   tube,
   tubeBelly,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'brawlkin';
@@ -79,6 +80,8 @@ const fist = (sh: XY, wr: XY, c: XY, s: number, fill: 'base' | 'second' = 'base'
   const hinge = L(-0.35, 0.62);
   return [
     ca(fill, sh[0], sh[1], wr[0], wr[1], r(s * 0.42), r(s * 0.45)),
+    // Fighting cue: the arm bound in two broad violet wraps up to the wrist, like a taped fist.
+    ...wraps('extra', sh, wr, s * 0.45, { n: 2, from: 0.4, to: 0.88, band: Math.max(10, s * 0.55) }),
     sub(ca(fill, wr[0], wr[1], ...L(-0.5, 0), r(s * 0.44), r(s * 0.56)), 0.5),
     sub(
       po(

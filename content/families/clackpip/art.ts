@@ -13,8 +13,10 @@ import {
   po,
   provenance,
   px,
+  scarBrow,
   sub,
   tube,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'clackpip';
@@ -637,6 +639,7 @@ const clackfist = form({
       2,
       { role: 'hook' },
       ca('base', 26, -104, 50, -140, 12, 11),
+      ...wraps('second', [26, -104], [50, -140], 12, { n: 2, from: 0.35, to: 0.8, band: 11 }),
       ...fist(66, -160, 34, 26, -40),
     ),
     pc(
@@ -718,13 +721,17 @@ const clackfist = form({
         [38, -160, 5.5],
         [62, -168, 5],
       ]),
+      // Fighting cue: a heavy scarred brow over the near eye, over the antennule roots.
+      ...scarBrow('extra', [28, -118], 15),
     ),
     px(
       'fist',
       'armN',
       8,
       { role: 'hook' },
+      // Fighting cue: forearms bound in pale wraps behind the raised fists.
       ca('base', 12, -90, 50, -102, 13, 12),
+      ...wraps('second', [12, -90], [50, -102], 13, { n: 2, from: 0.35, to: 0.8, band: 11 }),
       ...fist(80, -106, 35, 28, -8),
     ),
   ],

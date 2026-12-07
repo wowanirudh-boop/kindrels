@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison', 'ice'],
-      change: 'base: a short low centipede of six plates with stubby icicle spines',
+      change:
+        'base: a short low centipede of six plates with stubby icicle spines, its big head lowered to the ground',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -48,7 +49,7 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['poison', 'ice'],
-      change: 'seven plates in a wave, the head raised; the icicle spines grow long',
+      change: 'seven plates in a deep wave, the head raised; the icicle spines grow long',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -59,7 +60,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['poison', 'ice'],
-      change: 'a long lash of a body rearing up in an S, longest spines; adds a pair of long icicle antennae',
+      change:
+        'a long lash of a body rearing up in an S, its raised legs reaching forward, longest spines; adds a pair of long icicle antennae and acid-green warning bands on alternate plates',
       anatomy: ['legs', 'jaws'],
     },
   ],

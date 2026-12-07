@@ -50,7 +50,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fire'],
       change:
-        'broad hindwings open below the forewings with their own coal eye-spots; the lantern abdomen lengthens',
+        'it glides level with both wing pairs swept back: broad hindwings open below the forewings with their own coal eye-spots, and the longer lantern abdomen trails behind',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -61,7 +61,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['bug', 'fire'],
-      change: 'the hindwings grow long flame-tipped tails; the lantern abdomen swells with ember cells',
+      change:
+        'it hovers upright with the forewings raised in a wide V; the hindwings grow long flame-tipped tails hanging down, and the lantern abdomen swells with ember cells and hangs below',
       anatomy: ['wings', 'floating', 'legs'],
     },
   ],

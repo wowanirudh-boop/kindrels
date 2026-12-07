@@ -12,7 +12,9 @@ import {
   po,
   provenance,
   px,
+  scarBrow,
   sub,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'sunpray';
@@ -61,14 +63,18 @@ function praying(fill: S, sh: XY, cox: XY, knee: XY, hook: XY, t: number, sp = t
     ca(fill, sh[0], sh[1], cox[0], cox[1], t * 0.8, t * 0.75),
     sub(ca(fill, cox[0], cox[1], knee[0], knee[1], t, t * 0.75), 0.45),
     ...(sp ? spines(cox, knee, 3, 6, 70) : []),
+    // Fighting cue: the striking femur bound in two red wraps.
+    ...(sp ? wraps('extra', cox, knee, t, { n: 2, from: 0.3, to: 0.72, band: 12 }) : []),
     sub(ca(fill, knee[0], knee[1], hook[0], hook[1], t * 0.68, t * 0.55), 0.45),
   ];
 }
 
 /** A triangular mantid head: eye corners wide at the top, narrowing to the mouthparts. */
-const head = (x: number, y: number, w: number, h: number): Prim[] => [
+const head = (x: number, y: number, w: number, h: number, eye: XY, br = 15): Prim[] => [
   po('base', x - w / 2, y - 4, x - w * 0.1, y - h * 0.32, x + w / 2, y - 6, x + w * 0.06, y + h * 0.62),
   sub(po('second', x - 6, y + h * 0.3, x + 10, y + h * 0.3, x + w * 0.06, y + h * 0.62), 0.45),
+  // Fighting cue: a heavy scarred brow ridge frowning over the near eye.
+  ...scarBrow('second', eye, br),
 ];
 
 const legs = (k: number, fill: S, a: XY, b: XY): Prim[] => [
@@ -112,7 +118,7 @@ const sunpray = form({
       lw('M10 -110Q18 -112 22 -118', 0.6),
     ),
     pc('legs', 'legFN', 6, ...legs(1, 'base', [-8, -80], [8, -84])),
-    px('head', 'head', 7, {}, ...head(42, -180, 62, 50)),
+    px('head', 'head', 7, {}, ...head(42, -180, 62, 50, [62, -180])),
     px(
       'arm',
       'armN',
@@ -156,6 +162,7 @@ const sunsabre = form({
       2,
       {},
       ca('second', 12, -170, -6, -196, 10, 9),
+      ...wraps('extra', [12, -170], [-6, -196], 10, { n: 1, from: 0.5, to: 0.5, band: 13 }),
       sub(ca('second', -6, -196, -40, -228, 8, 6.5), 0.45),
       ...spines([-6, -196], [-40, -228], 2, -4, 120),
       sub(star('accent', -44, -232, 17, 7, 4, -90), 0.4),
@@ -208,7 +215,7 @@ const sunsabre = form({
         8,
       ),
     ),
-    px('head', 'head', 7, {}, ...head(40, -196, 64, 50)),
+    px('head', 'head', 7, {}, ...head(40, -196, 64, 50, [61, -194], 17)),
     px(
       'arm',
       'armN',
@@ -217,7 +224,8 @@ const sunsabre = form({
       ca('base', 26, -160, 38, -138, 10, 9),
       sub(ca('base', 38, -138, 76, -150, 12, 10), 0.45),
       ...spines([38, -138], [76, -150], 3, 0, 80),
-      sub(po('extra', 62, -164, 82, -160, 84, -136, 64, -138), 0.45),
+      // Fighting cue: the sabre femur bound in red wraps.
+      ...wraps('extra', [38, -138], [76, -150], 12, { n: 2, from: 0.3, to: 0.8, band: 13 }),
       sub(ca('base', 76, -150, 132, -170, 9, 6.5), 0.45),
       sub(star('accent', 136, -171, 22, 8, 4, -90), 0.4),
       lw('M84 -152L124 -166', 0.55),

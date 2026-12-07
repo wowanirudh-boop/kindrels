@@ -41,7 +41,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'base: a slate wading bird on coral stilts, an S neck, a long straight spear bill and a small fan of white plumes',
+        'base: a hunched young slate wading bird on short coral stilts, the S neck folded down into its shoulders, a long straight spear bill and a small fan of white plumes',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'grows tall; the bill lengthens into a lance and the plume fan rises higher; shaggy throat plumes appear: layered pointed white feathers hanging from the neck (the one new feature)',
+        'grows tall and strikes a lunge: the body tips forward, the neck shoots out level, one leg lifts and the wing half rises; the bill lengthens into a lance and the plume fan rises higher; shaggy throat plumes appear: layered pointed white feathers hanging from the neck (the one new feature)',
       anatomy: ['beak', 'wings', 'legs'],
       branchNote: 'Suggested condition: level up while standing in shallow water.',
     },

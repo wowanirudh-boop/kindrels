@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['grass', 'dragon'],
-      change: 'base: a small fern-crested raptor with moss on its back, tail fronds and a sickle claw',
+      change:
+        'base: a big-headed fern-crested hatchling sitting up on folded legs, moss on its back, its frond-tipped tail curled on the ground and a sickle claw',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'dragon'],
       change:
-        'a larger dragon raptor: the moss grows into a mane, two cream horns, notched like fern stalks, sweep back and the tail fronds fuse into a leaf blade',
+        'a larger dragon raptor in a level sprint, head thrust forward and tail held straight out: the moss grows into a mane, two cream horns, notched like fern stalks, sweep back and the tail fronds fuse into a leaf blade',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],

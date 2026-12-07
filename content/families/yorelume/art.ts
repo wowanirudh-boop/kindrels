@@ -2,6 +2,7 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   el,
   form,
+  glowRim,
   lf,
   limb,
   lw,
@@ -12,6 +13,7 @@ import {
   pc,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
   tubeBelly,
@@ -52,6 +54,8 @@ function halo(c: XY, rad: number) {
   const ring = (degs: number[], k: number, w0: number, w1: number): T3[] =>
     degs.map((d, i) => [...pt(d, k), w0 + ((w1 - w0) * i) / (degs.length - 1)] as T3);
   const out = [
+    rayFrill('accent', c, rad * 1.05, rad * 1.7, -60, 240, 10),
+    sub(el('extra', c[0], c[1], rad * 0.8, rad * 0.8), 0.4),
     pa('extra', tube(ring([-62, -20, 25, 70, 115, 160, 205, 238], 1, 22, 14))),
     sub(pa('extra', tube(ring([-30, 20, 70, 120, 170, 215], 0.66, 12, 12))), 0.45),
   ];
@@ -143,6 +147,7 @@ const yorelume = form({
       'head',
       6,
       el('base', 198, -318, 44, 28, 14),
+      glowRim('extra', 198, -318, 44, 28, 9, 200, 330),
       ...muzzle('base', 230, -296, 23, 17, { rot: 30 }),
       sub(el('second', 200, -298, 26, 12, 20), 0.45),
       lw('M174 -338Q192 -348 210 -340', 0.7),

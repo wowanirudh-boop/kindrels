@@ -2,10 +2,10 @@ import type { FormArtModule } from '../../../src/contracts/art';
 import {
   ca,
   ci,
-  claws,
   el,
   feathers,
   form,
+  hemBand,
   lf,
   lw,
   mk,
@@ -16,6 +16,7 @@ import {
   provenance,
   px,
   scaleRows,
+  spadeClaws,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -299,6 +300,7 @@ const lomhollow = form({
       sub(el('second', -28, -70, 15, 24, 10), 0.5),
       ca('accent', -28, -56, -34, -12, 9, 8),
       ...foot(-46, -6, 38, 'accent'),
+      hemBand('second', -80, 20, -22, 40, { jag: true, n: 5, h: 8 }),
     ),
     px(
       'body',
@@ -309,6 +311,8 @@ const lomhollow = form({
         'base',
         'M44 -164C80 -150 84 -96 60 -70C34 -46 -40 -48 -76 -78C-98 -96 -96 -126 -70 -144C-34 -168 14 -176 44 -164Z',
       ),
+      // Terra cue: turf-burrow soil caked up the belly in jagged teeth.
+      hemBand('second', -100, 90, -76, 40, { jag: true, n: 6, h: 14 }),
       lw('M-30 -62Q-20 -54 -8 -62', 0.6),
       lw('M10 -60Q20 -52 32 -60', 0.6),
     ),
@@ -329,7 +333,8 @@ const lomhollow = form({
       sub(el('second', 24, -70, 16, 26, -8), 0.5),
       ca('accent', 26, -54, 30, -12, 10, 9),
       ...foot(18, -6, 42, 'accent'),
-      ...claws('second', P(58, -10, 50, -8), 12, 10, 0.2),
+      hemBand('second', 0, 80, -22, 40, { jag: true, n: 5, h: 8 }),
+      ...spadeClaws('second', [54, -10], 31, { n: 2, angle: 4, spread: 16 }),
     ),
     px(
       'head',

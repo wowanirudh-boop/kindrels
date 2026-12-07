@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ice', 'rock'],
-      change: 'base: a stubby hyrax with a rock slab and three ice crystals on its back',
+      change:
+        'base: a stubby hyrax pup lying low with its chin on its paws, a rock slab and three ice crystals on its back',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'rock'],
       change:
-        'bigger and heavier with a taller crystal crown; adds a cascade of icicles hanging down its back and sides like a frozen waterfall',
+        'bigger and up on long braced forelegs like a sentinel, head raised on a longer snout; the crystals fan into a wide crown and a frozen cascade hangs over the rump',
       anatomy: ['legs', 'jaws'],
     },
   ],

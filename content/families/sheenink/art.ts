@@ -93,7 +93,7 @@ function armFan(o: Cuttle, near: boolean): Prim[] {
     if (near) {
       const [ax, ay] = at(0.32, 5);
       const [bx, by] = at(0.9, curl * 0.5 + 4);
-      out.push(sub(lf('second', r(ax), r(ay), r(bx), r(by), 12, 0), 0.35));
+      out.push(sub(lf('second', r(ax), r(ay), r(bx), r(by), 13, 0), 0.35));
     }
   }
   return out;
@@ -143,7 +143,7 @@ function cuttle(o: Cuttle, hook: string) {
                 r(end[1] + 2),
                 r(end[0] + (dx / l) * 24),
                 r(end[1] + (dy / l) * 24 + 2),
-                12,
+                13,
                 3,
               ),
               0.4,
@@ -209,87 +209,95 @@ function cuttle(o: Cuttle, hook: string) {
   });
 }
 
+/** Stage 1: a round juvenile hovering low on hanging arms, big head, one small focal ring set back. */
 const sheenink = cuttle(
   {
     id: 'sheenink',
     cls: 'xs',
-    m: [-36, -100],
-    rx: 68,
-    ry: 56,
-    rot: -6,
-    h: [40, -94],
-    hr: 34,
-    reach: 68,
-    droop: 52,
-    rings: [[-38, -100, 22, 2]],
+    m: [-30, -96],
+    rx: 58,
+    ry: 46,
+    rot: 8,
+    h: [36, -84],
+    hr: 38,
+    reach: 54,
+    droop: 82,
+    rings: [[-40, -98, 15, 1]],
     waves: 6,
-    eye: 30,
-    k: 1,
+    eye: 34,
+    k: 1.16,
+    dx: 7,
     dy: 6,
   },
   'a little rose cuttlefish whose mantle pulses with oval chromatophore bands around one hypnotic ring',
 );
 
+/** Stage 2: a longer mantle tipped steeply up as it rises, arms trailing down under the head. */
 const swashink = cuttle(
   {
     id: 'swashink',
     cls: 's',
-    m: [-34, -104],
-    rx: 64,
-    ry: 60,
-    rot: -24,
-    h: [44, -130],
+    m: [-20, -116],
+    rx: 76,
+    ry: 46,
+    rot: -52,
+    h: [46, -184],
     hr: 32,
-    reach: 70,
-    droop: 58,
+    reach: 92,
+    droop: 100,
     rings: [
-      [-34, -104, 22, 2],
-      [-78, -85, 11, 1],
+      [-18, -116, 20, 2],
+      [-50, -72, 11, 1],
     ],
     waves: 8,
     eye: 26,
-    k: 1,
-    dy: 20,
+    k: 1.1,
+    dx: -10,
+    dy: 34,
   },
   'longer and rising, with a second ring pulsing near the tail of its banded mantle',
 );
 
+/**
+ * Stage 3: a long streamlined mantle held high and level, the head lowered to hunt, arms fanned
+ * forward, one clubbed tentacle raised and one lashing out ahead.
+ */
 const sigilink = cuttle(
   {
     id: 'sigilink',
     cls: 'm',
-    m: [-50, -112],
-    rx: 70,
-    ry: 58,
-    rot: -10,
-    h: [34, -124],
-    hr: 34,
-    reach: 68,
-    droop: 52,
+    m: [-44, -150],
+    rx: 84,
+    ry: 54,
+    rot: 8,
+    h: [36, -118],
+    hr: 38,
+    reach: 78,
+    droop: 66,
     rings: [
-      [-50, -112, 22, 2],
-      [-100, -103, 11, 1],
-      [-2, -121, 11, 1],
+      [-44, -150, 22, 2],
+      [-96, -158, 11, 1],
+      [6, -140, 11, 1],
     ],
     tentacles: [
       [
-        [52, -108, 6],
-        [84, -100, 5.5],
-        [102, -126, 5.5],
-        [94, -160, 5.5],
+        [54, -122, 7.5],
+        [84, -150, 7],
+        [96, -180, 7],
+        [86, -206, 7],
       ],
       [
-        [46, -98, 6],
-        [58, -56, 5.5],
-        [80, -22, 5.5],
-        [104, -16, 5.5],
-        [118, -34, 5.5],
+        [56, -98, 7.5],
+        [94, -90, 7],
+        [120, -68, 7],
+        [130, -44, 7],
       ],
     ],
     waves: 10,
-    eye: 26,
-    k: 0.86,
-    dy: 2,
+    eye: 30,
+    k: 0.8,
+    dx: -1,
+    dy: 12,
   },
   'two long clubbed hunting tentacles and a ring-sigil of three hypnotic eye-rings on the mantle',
 );

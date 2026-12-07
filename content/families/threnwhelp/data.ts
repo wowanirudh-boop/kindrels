@@ -516,5 +516,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   threnwhelp:
     'A mourning ghost dragon of old battlefields: a pale-ribbed lavender drake with tattered veil wings and a tail that thins into smoke, keeping watch with lantern eyes where the fallen lie.',
   threndrake:
-    'Rears up on a long S-curved neck with great raised veil wings. On the old battlefields people leave a lamp lit on the night of remembrance; by morning a Threnwhelp has curled up beside it.',
+    'Rears up on its hind legs with the forelegs clawing the air, a long S-curved neck and great veil wings spread wide. On the old battlefields people leave a lamp lit on the night of remembrance; by morning a Threnwhelp has curled up beside it.',
 };

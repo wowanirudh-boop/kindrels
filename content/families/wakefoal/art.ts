@@ -7,12 +7,14 @@ import {
   lf,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pc,
   po,
   provenance,
   px,
+  rayFrill,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -24,16 +26,54 @@ const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 type Toe = 'accent' | 'extra';
 
-/** A slim jointed leg ending in three toes: a broad middle hooflet and two small side toes. */
+/**
+ * A slim jointed leg ending in three toes: a broad middle hooflet and two small side toes. The toes
+ * sit just under the ankle, so a raised leg carries its foot with it.
+ */
 const leg = (hip: XY, knee: XY, ankle: XY, t: number, toe: Toe, haunch = true) => {
   const x = ankle[0];
+  const y = ankle[1] + 12;
   return [
     ...limb({ hip, knee, ankle, thigh: t * 0.7, shin: t * 0.62, fill: 'base', foot: 'none', haunch }),
-    sub(ci(toe, x - 6, -6, 6.5), 0.45),
-    sub(ci(toe, x + 10, -6, 6.5), 0.45),
-    sub(el(toe, x + 3, -8, t * 0.62 + 2, 8), 0.5),
+    sub(ci(toe, x - 6, y, 6.5), 0.45),
+    sub(ci(toe, x + 10, y, 6.5), 0.45),
+    sub(el(toe, x + 3, y - 2, t * 0.62 + 2, 8), 0.5),
   ];
 };
+
+/**
+ * Light: a glow rim along the lit edge of a tilted ellipse body (cx, cy, rx, ry, rot), `thick`
+ * units deep between angles a0 and a1 of the body's own frame; a marking clipped to the body.
+ */
+function rim(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  rot: number,
+  thick: number,
+  a0: number,
+  a1: number,
+) {
+  const t = (rot * Math.PI) / 180;
+  const at = (a: number, rxx: number, ryy: number, dy = 0) => {
+    const u = rxx * Math.cos((a * Math.PI) / 180);
+    const v = ryy * Math.sin((a * Math.PI) / 180) + dy;
+    return [
+      Math.round(cx + u * Math.cos(t) - v * Math.sin(t)),
+      Math.round(cy + u * Math.sin(t) + v * Math.cos(t)),
+    ];
+  };
+  const pts: number[] = [];
+  for (let i = 0; i <= 8; i++) pts.push(...at(a0 + ((a1 - a0) * i) / 8, rx * 1.08, ry * 1.08));
+  for (let i = 8; i >= 0; i--)
+    pts.push(...at(a0 + ((a1 - a0) * i) / 8, rx - thick * 0.6, ry - thick, thick * 0.35));
+  return mk(po('accent', ...pts));
+}
+
+/** Rust-rose calf stripes over the haunch, drawn as markings so the glow rim can share the piece. */
+const stripes = (at: XY[], run: XY, w: number) =>
+  at.map(([x, y]) => mk(lf('extra', x, y, x + run[0], y + run[1], w, 0)));
 
 /**
  * The standing mane: one brush along the neck crest from poll to withers, its top edge cut into
@@ -86,6 +126,7 @@ const head = (poll: XY, nose: XY, w: number) => [
   ),
 ];
 
+/** Stage 1: a wobbly, big-headed foal on splayed legs, head held high, the first gold glow along its back. */
 const wakefoal = form({
   id: 'wakefoal',
   family,
@@ -98,10 +139,10 @@ const wakefoal = form({
       'legsF',
       'legFF',
       1,
-      ...leg([36, -84], [40, -46], [38, -18], 13, 'extra'),
-      ...leg([-56, -88], [-68, -50], [-58, -18], 15, 'extra'),
+      ...leg([20, -98], [26, -58], [22, -18], 13, 'extra'),
+      ...leg([-50, -100], [-64, -60], [-74, -18], 15, 'extra'),
     ),
-    pc('tail', 'tail1', 2, sub(tuft('base', [-82, -100], [-110, -76], 3, 22), 0.5)),
+    pc('tail', 'tail1', 2, sub(tuft('base', [-60, -114], [-84, -96], 3, 20), 0.5)),
     px(
       'body',
       'body',
@@ -109,44 +150,53 @@ const wakefoal = form({
       {
         ...fur,
         belly: { fill: 'second', depth: 0.34 },
-        marking: { kind: 'stripes', fill: 'extra', n: 4, size: 0.1, angle: 8, area: [0.08, 0, 0.62, 0.7] },
       },
-      el('base', -12, -94, 70, 36, -6),
+      el('base', -8, -106, 58, 34, -4),
+      ...stripes(
+        [
+          [-54, -146],
+          [-38, -146],
+          [-22, -146],
+        ],
+        [-4, 50],
+        12,
+      ),
+      rim(-8, -106, 58, 34, -4, 11, 225, 320),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([52, -84], [58, -46], [56, -18], 14, 'extra'),
-      ...leg([-40, -88], [-52, -50], [-42, -18], 16, 'extra'),
+      ...leg([32, -96], [44, -58], [52, -18], 14, 'extra'),
+      ...leg([-36, -100], [-46, -60], [-56, -18], 16, 'extra'),
     ),
-    pc('neck', 'body', 5, ca('base', 40, -100, 62, -138, 24, 18)),
-    px('mane', 'crest', 5, { role: 'hook' }, ...mane([66, -160], [34, -116], 3, 24)),
-    pc('earF', 'earF', 5, lf('base', 66, -166, 58, -196, 16, 3)),
-    px('head', 'head', 6, fur, ...head([72, -152], [106, -122], 21)),
-    pc('ear', 'earN', 7, lf('base', 78, -168, 80, -200, 16, -3), lf('second', 78, -172, 80, -194, 10, -2)),
+    pc('neck', 'body', 5, ca('base', 26, -114, 42, -152, 22, 17)),
+    px('mane', 'crest', 5, { role: 'hook' }, ...mane([48, -178], [24, -124], 3, 24)),
+    pc('earF', 'earF', 5, lf('base', 46, -182, 36, -212, 16, 3)),
+    px('head', 'head', 6, fur, ...head([54, -170], [84, -146], 24)),
+    pc('ear', 'earN', 7, lf('base', 58, -186, 60, -218, 16, -3), lf('second', 58, -190, 60, -212, 10, -2)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [78, -150],
-      [94, -146],
+      [60, -168],
+      [76, -164],
     ],
-    size: 22,
+    size: 25,
     iris: 'extra',
   },
-  head: [86, -142],
-  mouth: [116, -112],
-  center: [-12, -94],
+  head: [66, -162],
+  mouth: [96, -136],
+  center: [-8, -106],
   motion: motion('breathe', 'lunge', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
   hook: 'a small striped dawn-rose foal with a short standing gold mane and three-toed feet',
   batch: 'p15',
-  k: 1.02,
+  k: 1.04,
   dx: 2,
-  dy: -1,
 });
 
+/** Stage 2: rears on its hind legs, forelegs striking, the gold mane flared into a sunburst of rays. */
 const wakemane = form({
   id: 'wakemane',
   family,
@@ -159,15 +209,15 @@ const wakemane = form({
       'legsF',
       'legFF',
       1,
-      ...leg([40, -116], [46, -60], [42, -18], 15, 'accent'),
-      ...leg([-70, -120], [-84, -64], [-70, -18], 17, 'accent'),
+      ...leg([26, -166], [62, -194], [94, -184], 15, 'accent'),
+      ...leg([-64, -88], [-46, -52], [-72, -18], 17, 'accent'),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      sub(tuft('base', [-92, -124], [-118, -84], 3, 26), 0.5),
-      sub(tuft('extra', [-108, -98], [-124, -58], 3, 22), 0.45),
+      sub(tuft('base', [-74, -84], [-112, -48], 3, 26), 0.5),
+      sub(tuft('extra', [-88, -66], [-118, -26], 3, 22), 0.45),
     ),
     px(
       'body',
@@ -176,42 +226,52 @@ const wakemane = form({
       {
         ...fur,
         belly: { fill: 'second', depth: 0.3 },
-        marking: { kind: 'stripes', fill: 'extra', n: 3, size: 0.09, angle: 8, area: [0.05, 0, 0.42, 0.6] },
       },
-      el('base', -14, -128, 84, 40, -4),
+      el('base', -12, -124, 84, 44, -40),
+      ...stripes(
+        [
+          [-74, -134],
+          [-55, -150],
+          [-36, -166],
+        ],
+        [30, 40],
+        13,
+      ),
+      rim(-12, -124, 84, 44, -40, 11, 215, 290),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([56, -116], [64, -60], [60, -18], 16, 'accent'),
-      ...leg([-52, -120], [-68, -64], [-54, -18], 18, 'accent'),
+      ...leg([40, -158], [84, -168], [92, -132], 16, 'accent'),
+      ...leg([-48, -88], [-26, -52], [-44, -18], 18, 'accent'),
     ),
-    pc('neck', 'body', 5, ca('base', 44, -134, 76, -184, 30, 20)),
-    px('mane', 'crest', 5, { role: 'hook' }, ...mane([84, -212], [32, -146], 5, 44)),
-    pc('earF', 'earF', 5, lf('base', 82, -214, 72, -244, 16, 3)),
-    px('head', 'head', 6, fur, ...head([86, -200], [122, -166], 22)),
-    pc('ear', 'earN', 7, lf('base', 92, -216, 96, -250, 17, -3), lf('second', 92, -220, 95, -244, 12, -2)),
-    px('forelock', 'head', 7, { role: 'feature' }, sub(tuft('accent', [96, -214], [118, -224], 3, 18), 0.45)),
+    px('sun', 'crest', 4, { role: 'feature' }, rayFrill('second', [50, -210], 22, 74, 160, 290, 6)),
+    pc('neck', 'body', 5, ca('base', 34, -170, 64, -222, 30, 20)),
+    px('mane', 'crest', 5, { role: 'hook' }, ...mane([76, -252], [30, -176], 5, 38)),
+    pc('earF', 'earF', 5, lf('base', 76, -254, 64, -282, 16, 3)),
+    px('head', 'head', 6, fur, ...head([80, -240], [112, -206], 22)),
+    pc('ear', 'earN', 7, lf('base', 86, -256, 92, -288, 17, -3), lf('second', 86, -260, 91, -282, 13, -2)),
+    px('forelock', 'head', 7, { role: 'feature' }, sub(tuft('accent', [90, -254], [112, -264], 3, 18), 0.45)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [92, -196],
-      [108, -192],
+      [86, -236],
+      [102, -232],
     ],
-    size: 21,
+    size: 23,
     iris: 'extra',
   },
-  head: [100, -188],
-  mouth: [132, -156],
-  center: [-14, -128],
+  head: [94, -228],
+  mouth: [122, -196],
+  center: [-12, -124],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
   hook: 'a tall standing sunrise-gold mane on a dawn-rose steppe horse with glowing gold toes',
   batch: 'p15',
-  k: 0.89,
-  dx: -2,
+  k: 0.8,
+  dx: -4,
 });
 
 export default {

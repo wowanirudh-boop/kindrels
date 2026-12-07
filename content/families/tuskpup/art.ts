@@ -18,13 +18,13 @@ import {
 const family = 'tuskpup';
 /** Granite-grey coat, cream belly and muzzle, gold lichen spots, dark nose, hooves and inner ears. */
 const granite = { base: '#8F8579', second: '#E8E1D6', accent: '#D9A441', extra: '#4A4440' };
-/** Frost-blue coat, snow belly and frosted tusks, ice-blue shards, slate nose and inner ears. */
-const floe = { base: '#A9C6DA', second: '#F3F8FB', accent: '#3E86C4', extra: '#3B4E5E' };
+/** The same granite coat, frosted: snow-white belly and frost patches, ice-blue icicle tusks and shards, slate nose and inner ears. */
+const floe = { base: '#8F8579', second: '#EEF4F7', accent: '#86BDE0', extra: '#3B4650' };
 type XY = [number, number];
 const r = (v: number) => Math.round(v * 10) / 10;
 
 /** A curved fang-tusk from the upper jaw, sweeping down and back (the water deer's canine). */
-const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'base'): Prim =>
+const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'base' | 'accent'): Prim =>
   pa(
     fill,
     `M${r(x - w / 2)} ${y}L${r(x + w / 2)} ${y}Q${r(x + w * 0.4)} ${r(y + len * 0.7)} ${r(x - len * 0.28)} ${r(y + len)}Q${r(x - w * 0.6)} ${r(y + len * 0.55)} ${r(x - w / 2)} ${y}Z`,
@@ -34,11 +34,18 @@ const tusk = (x: number, y: number, len: number, w: number, fill: 'second' | 'ba
  * The water deer head: a wedge skull with a long cream muzzle and dark nose, two big rounded
  * ears, and the fang-tusks hanging from the upper jaw (far tusk first).
  */
-const head = (h: XY, s: number, tl: number, tf: 'second' | 'base', ear = true): Prim[] => {
+const head = (
+  h: XY,
+  s: number,
+  tl: number,
+  tf: 'second' | 'base' | 'accent',
+  ear = true,
+  tw0 = 10,
+): Prim[] => {
   const [x, y] = h;
   const tx = x + s * 0.95;
   const ty = y + s * 0.42;
-  const tw = Math.max(10, s * 0.32);
+  const tw = Math.max(tw0, s * 0.32);
   return [
     tusk(r(tx + tw * 0.6), r(ty - 2), tl * 0.92, tw, tf),
     ...(ear
@@ -82,7 +89,12 @@ const leg = (hip: XY, knee: XY, ankle: XY, t: number, ground?: number): Prim[] =
   });
 
 /** The body: barrel and neck, countershaded, with gold lichen spots (fawn spots on the kit). */
-const body = (b: [number, number, number, number, number], neck: [XY, XY, number], spots: number) =>
+const body = (
+  b: [number, number, number, number, number],
+  neck: [XY, XY, number],
+  spots: number,
+  spotFill: 'accent' | 'second' = 'accent',
+) =>
   px(
     'body',
     'body',
@@ -93,7 +105,7 @@ const body = (b: [number, number, number, number, number], neck: [XY, XY, number
         ? {
             marking: {
               kind: 'spots',
-              fill: 'accent',
+              fill: spotFill,
               n: spots,
               size: 0.09,
               seed: 3,
@@ -105,30 +117,6 @@ const body = (b: [number, number, number, number, number], neck: [XY, XY, number
     el('base', ...b),
     lf('base', neck[0][0], neck[0][1], neck[1][0], neck[1][1], neck[2], 6),
   );
-
-/** A granite plate on the shoulder (rock cue), as a sub-part with a facet seam. */
-const plate = (x: number, y: number, w: number, h: number): Prim[] => [
-  sub(
-    po(
-      'second',
-      x - w,
-      y + h * 0.4,
-      x - w * 0.6,
-      y - h * 0.6,
-      x + w * 0.3,
-      y - h,
-      x + w,
-      y - h * 0.2,
-      x + w * 0.7,
-      y + h * 0.5,
-    ),
-    0.5,
-  ),
-  lw(
-    `M${r(x - w * 0.6)} ${r(y - h * 0.6)}L${r(x + w * 0.1)} ${r(y + h * 0.1)}L${r(x + w)} ${r(y - h * 0.2)}`,
-    0.7,
-  ),
-];
 
 /** An angular ice shard frozen onto the back. */
 const shard = (x: number, y: number, h: number, lean: number, fill: 'second' | 'accent' = 'second'): Prim =>
@@ -181,7 +169,7 @@ const tuskpup = form({
   hook: 'short stone fang-tusks under a long cream muzzle and huge round ears, on a spotted granite fawn',
 });
 
-/** The buck: sturdy, braced with its fore hooves up on a rock ledge, long curved tusks, granite shoulder plates. */
+/** The buck: sturdy, braced with its fore hooves up on a rock ledge, long curved stone tusks. */
 const tuskboulder = form({
   ...common,
   id: 'tuskboulder',
@@ -206,7 +194,6 @@ const tuskboulder = form({
     ),
     pc('tail', 'tail1', 2, lf('base', -82, -132, -100, -114, 18, -4)),
     body([-22, -116, 66, 40, -10], [[22, -128], [56, -184], 40], 4),
-    px('plates', 'body', 4, { role: 'feature' }, ...plate(6, -146, 22, 22), ...plate(30, -166, 18, 18)),
     px(
       'legs',
       'legFN',
@@ -230,60 +217,63 @@ const tuskboulder = form({
   center: [-22, -116],
   motion: motion('breathe', 'slam', 0.35, 0.025),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'long curved stone fang-tusks on a sturdy granite buck braced on a ledge, plated at the shoulders',
+  hook: 'long curved stone fang-tusks on a sturdy granite buck braced on a granite ledge',
 });
 
-/** The ice branch: swimming low with only the back, neck and head clear, frosted tusks, ice on the back. */
+/**
+ * The ice branch: the same granite deer, frosted over and braced low to charge on the ice: fore
+ * legs splayed forward, head dropped level with the back, long icicle tusks, ice shards along the spine.
+ */
 const tuskfloe = form({
   ...common,
   id: 'tuskfloe',
   cls: 'l',
-  k: 0.94,
-  dx: 2,
+  k: 0.88,
+  dx: -8,
   palette: floe,
   pieces: [
     pc(
       'legsF',
       'legFF',
       1,
-      ...leg([-50, -44], [-80, -30], [-104, -22], 12, -12),
-      ...leg([20, -40], [44, -24], [60, -26], 11, -14),
+      ...leg([26, -104], [42, -62], [58, -16], 17),
+      ...leg([-72, -104], [-90, -62], [-106, -16], 19),
     ),
+    pc('tail', 'tail1', 2, lf('base', -88, -128, -110, -116, 18, -4)),
     pc(
       'ice',
       'body',
       2,
-      shard(-66, -70, 30, -6),
-      shard(-46, -76, 46, -4, 'accent'),
-      shard(-24, -78, 36, 0),
-      shard(-2, -76, 48, 4, 'accent'),
+      shard(-62, -134, 40, -8, 'accent'),
+      shard(-30, -144, 58, -4, 'second'),
+      shard(2, -142, 46, 2, 'accent'),
     ),
-    body([-30, -50, 74, 32, -4], [[24, -58], [62, -110], 36], 0),
+    body([-22, -114, 80, 46, 4], [[30, -124], [80, -142], 42], 4, 'second'),
     px(
       'legs',
       'legFN',
       4,
       {},
-      ...leg([30, -40], [54, -28], [76, -30], 12, -18),
-      ...leg([-62, -40], [-92, -22], [-114, -16], 13, -6),
+      ...leg([40, -102], [60, -62], [80, -16], 18),
+      ...leg([-58, -104], [-70, -62], [-88, -16], 21),
     ),
-    px('head', 'head', 6, { role: 'hook' }, ...head([76, -118], 26, 42, 'second')),
+    px('head', 'head', 6, { role: 'hook' }, ...head([96, -140], 28, 58, 'accent', true, 13)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [76, -125],
-      [92, -126],
+      [96, -147],
+      [112, -148],
     ],
-    size: 20,
+    size: 21,
     iris: 'accent',
   },
-  head: [76, -118],
-  mouth: [110, -104],
-  center: [-30, -50],
-  motion: motion('swim', 'lunge', 0.35, 0.03),
+  head: [96, -140],
+  mouth: [132, -126],
+  center: [-22, -108],
+  motion: motion('breathe', 'lunge', 0.35, 0.03),
   anatomy: ['legs', 'tail', 'jaws'],
-  hook: 'long frosted fang-tusks on a swimming blue-white deer with ice shards on its back',
+  hook: 'long icicle fang-tusks on a frosted granite deer braced low on the ice, ice shards along its spine',
 });
 
 export default {

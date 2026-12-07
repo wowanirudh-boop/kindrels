@@ -17,7 +17,9 @@ import {
   provenance,
   px,
   scaleRows,
+  scarBrow,
   sub,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'curlguard';
@@ -34,6 +36,8 @@ const forearm = (sx: number, sy: number, ex: number, ey: number, r: number) => [
   ca('base', sx, sy, ex, ey, r, r * 0.88),
   lw(scallop(sx + (ex - sx) * 0.25, sy + (ey - sy) * 0.25, r), 0.7),
   lw(scallop(sx + (ex - sx) * 0.6, sy + (ey - sy) * 0.6, r), 0.7),
+  // Fighting cue: the wrist bound in two broad cream wraps behind the paw.
+  ...wraps('second', [sx, sy], [ex, ey], r, { n: 2, from: 0.5, to: 0.9, band: Math.max(10, r * 0.6) }),
   sub(el('second', ex + r * 0.3, ey + r * 0.2, r * 0.75, r * 0.62), 0.5),
   ...claws(
     'accent',
@@ -101,6 +105,8 @@ const curlguard = form({
       ...scaleRows('base', 36, -164, 40, 22, 2, 18, { span: [0.1, 0.7] }),
       ...muzzle('second', 104, -106, 26, 15, { nose: 'extra', rot: 8 }),
       lf('base', 30, -168, 6, -150, 22, 4),
+      // Fighting cue: a heavy scarred steel-grey brow over the near eye.
+      ...scarBrow('accent', [82, -136], 16),
     ),
     px('fists', 'armN', 4, { ...plates, role: 'hook' }, ...forearm(28, -88, 64, -78, 20)),
   ],
@@ -203,6 +209,7 @@ const platefist = form({
       ...scaleRows('base', -2, -222, 30, 18, 2, 16, { span: [0.05, 0.7] }),
       ...muzzle('second', 56, -190, 20, 11, { nose: 'extra', rot: 4 }),
       lf('base', -12, -230, -30, -216, 20, 4),
+      ...scarBrow('accent', [31, -205], 15),
     ),
     px(
       'armN',

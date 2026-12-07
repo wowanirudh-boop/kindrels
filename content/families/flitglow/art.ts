@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  glowRim,
   lf,
   lw,
   mk,
@@ -13,6 +14,7 @@ import {
   pc,
   provenance,
   px,
+  rayFrill,
   sub,
   tuft,
 } from '../../art/plans/kit';
@@ -58,7 +60,10 @@ function wing(S: XY, W: XY, T: XY[], B: XY, band = 0.62): Prim[] {
 
 /** The sun-ray ruff: `n` pointed fur rays round the face, alternating long and short. */
 function ruff(c: XY, r: number, len: number, n: number, a0: number, a1: number): Prim[] {
-  const out: Prim[] = [];
+  // Light: a solid white-gold ray frill of skin under the fur tufts, so the corona reads as sunlight.
+  const out: Prim[] = [
+    rayFrill('accent', c, r * 0.95, r + len * 0.8, a0 - 4, a1 + 4, Math.max(5, Math.round(n * 0.6))),
+  ];
   const vary = [1, 0.6, 0.82, 0.68];
   for (let i = 0; i < n; i++) {
     const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
@@ -73,6 +78,8 @@ function ruff(c: XY, r: number, len: number, n: number, a0: number, a1: number):
 /** A fox-faced bat head: plum skull, small round ears, a pointed muzzle with a pink nose. */
 const head = (c: XY, r: number) => [
   ci('second', c[0], c[1], r),
+  // Light: the plum skull's crown catches the light.
+  glowRim('accent', c[0], c[1], r, r, Math.max(8, r * 0.2), 205, 325),
   sub(
     lf(
       'second',
@@ -102,15 +109,24 @@ const head = (c: XY, r: number) => [
   ),
 ];
 const ears = (c: XY, r: number) => [
-  el('second', r1(c[0] - r * 0.28), r1(c[1] - r * 0.92), r1(r * 0.26), r1(r * 0.34), -12),
+  lf(
+    'second',
+    r1(c[0] - r * 0.1),
+    r1(c[1] - r * 0.6),
+    r1(c[0] - r * 0.55),
+    r1(c[1] - r * 1.75),
+    r1(r * 0.6),
+    -3,
+  ),
   mk(
-    el(
+    lf(
       'extra',
-      r1(c[0] - r * 0.25),
-      r1(c[1] - r * 0.9),
-      r1(Math.max(7, r * 0.14)),
-      r1(Math.max(8, r * 0.2)),
-      -12,
+      r1(c[0] - r * 0.18),
+      r1(c[1] - r * 0.72),
+      r1(c[0] - r * 0.46),
+      r1(c[1] - r * 1.55),
+      r1(Math.max(14, r * 0.36)),
+      -2,
     ),
   ),
 ];

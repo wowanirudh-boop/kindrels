@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/clodskip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -991,5 +991,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   clodcrater:
     "A heavy, broad-headed adult; two small mud-volcano cones grow on its back behind the dorsal fin. On the evening flats, a Clodcrater's cones smoke when the tide comes in, and fishers row home.",
   clodwyrm:
-    "Rears up with its tail flicked high. On the evening flats, a Clodcrater's cones smoke when the tide comes in, and fishers row home.",
+    "Drops into a long, low forward lunge, head down and jaws first. On the evening flats, a Clodcrater's cones smoke when the tide comes in, and fishers row home.",
 };

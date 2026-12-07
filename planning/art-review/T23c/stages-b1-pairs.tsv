@@ -1,0 +1,483 @@
+family	from	to	hIoU	pose	turn	parts	aspect	tone	score	flag
+shagling	shagling	ledgehorn	0.495	0.072	8.2	0.125	0.354	0.000	0.128	
+shagling	ledgehorn	tierback	0.534	0.102	7.2	0.125	0.136	0.000	0.130	
+curlguard	curlguard	platefist	0.495	0.177	15.3	0.667	0.303	0.000	-0.446	
+puffwick	puffwick	beaconbill	0.563	0.123	15.1	0.286	0.073	0.000	0.033	
+sandsift	sandsift	duneloop	0.684	0.053	7.7	0.000	0.083	0.000	0.503	flat
+sandsift	duneloop	starwinder	0.501	0.072	21.3	0.000	0.238	0.000	0.226	flat
+narwee	narwee	spirewhal	0.478	0.193	7.6	0.333	0.363	0.000	-0.357	
+nutgrub	nutgrub	seedroller	0.516	0.189	31.1	0.778	0.199	0.000	-0.491	
+nutgrub	seedroller	grovescarab	0.704	0.032	0.7	0.500	0.152	0.000	0.320	
+brimbub	brimbub	brimboil	0.765	0.148	32.7	0.750	0.152	0.000	-0.093	
+raggard	raggard	pennantom	0.688	0.085	17.5	0.143	0.090	0.000	0.339	flat
+dropod	dropod	stiltsprout	0.393	0.249	44.0	0.727	0.315	0.000	-0.797	
+dropod	stiltsprout	mangrovern	0.291	0.169	44.3	0.500	0.803	0.000	-0.665	
+zapsand	zapsand	glasstorm	0.636	0.049	21.1	0.000	0.140	0.000	0.454	flat
+kiteray	kiteray	raydrake	0.551	0.178	50.2	0.500	0.111	0.000	-0.261	
+kiteray	raydrake	vaultmanta	0.628	0.124	19.2	0.444	0.166	0.000	-0.008	
+echolet	echolet	choirwing	0.523	0.103	11.3	0.444	0.105	0.228	-0.033	
+echolet	echolet	hushfang	0.501	0.261	65.0	0.500	0.399	0.224	-0.633	
+nocivet	nocivet	shadivet	0.472	0.121	7.3	0.000	0.073	0.000	0.091	
+nocivet	shadivet	umbrivet	0.455	0.160	9.9	0.125	0.072	0.000	-0.106	
+lofthop	lofthop	driftloft	0.533	0.193	15.8	0.200	0.130	0.000	-0.178	
+thumpot	thumpot	thumpjaw	0.517	0.159	28.4	0.143	0.338	0.000	-0.115	
+fernokap	fernokap	fernspire	0.604	0.068	25.1	0.000	0.098	0.000	0.376	flat
+lumoris	lumoris	solmoris	0.381	0.244	42.7	0.250	0.482	0.000	-0.597	
+glacinip	glacinip	glaciclaw	0.675	0.064	6.3	0.125	0.163	0.000	0.380	flat
+glacinip	glaciclaw	glaciwyrm	0.750	0.043	14.0	0.000	0.066	0.000	0.603	flat
+thornash	thornash	kilnthorn	0.466	0.144	7.2	0.250	0.321	0.000	-0.172	
+forgling	forgling	forgestrut	0.775	0.048	20.6	0.286	0.147	0.139	0.452	flat
+forgling	forgestrut	forgemaul	0.556	0.076	14.8	0.125	0.349	0.000	0.179	flat
+rimestilt	rimestilt	rimeheron	0.605	0.062	10.2	0.125	0.015	0.000	0.352	flat
+zingfish	zingfish	zingspear	0.424	0.314	62.4	0.250	0.056	0.000	-0.658	
+prickstat	prickstat	prickstorm	0.651	0.118	43.2	0.727	0.147	0.000	-0.102	
+whorlip	whorlip	venowhorl	0.731	0.135	10.7	0.167	0.055	0.000	0.228	
+sepiro	sepiro	sepiomind	0.549	0.105	6.6	0.000	0.060	0.000	0.218	
+blarecalf	blarecalf	blarehorn	0.617	0.070	24.4	0.167	0.311	0.000	0.246	
+pebclaw	pebclaw	pebtor	0.637	0.042	2.2	0.143	0.069	0.000	0.422	flat
+spindot	spindot	spinorbit	0.670	0.072	13.4	0.286	0.100	0.000	0.285	flat
+palipede	palipede	shroudipede	0.601	0.075	4.8	0.000	0.187	0.000	0.330	
+palipede	shroudipede	phantipede	0.479	0.113	25.5	0.000	0.226	0.000	0.084	
+sereclaw	sereclaw	sereblade	0.514	0.116	10.0	0.333	0.011	0.000	-0.004	
+whirrmoth	whirrmoth	tempestmoth	0.658	0.099	11.5	0.000	0.192	0.000	0.314	flat
+sporestar	sporestar	sporegrove	0.692	0.035	5.4	0.167	0.014	0.000	0.500	flat
+aerofuzz	aerofuzz	aerosilk	0.467	0.101	31.5	0.300	0.236	0.000	-0.045	
+aerofuzz	aerofuzz	aerolumen	0.633	0.108	45.0	0.300	0.085	0.321	0.137	
+arcfledge	arcfledge	arcstilt	0.468	0.087	21.7	0.250	0.157	0.000	0.043	
+axomere	axomere	axotarn	0.532	0.132	12.2	0.125	0.183	0.164	0.027	
+axomere	axomere	axobrawl	0.441	0.204	28.6	0.222	0.339	0.243	-0.366	
+axomere	axomere	axofen	0.452	0.190	15.6	0.125	0.183	0.402	-0.225	
+axomere	axomere	axoglow	0.628	0.084	8.9	0.000	0.196	0.241	0.328	
+axomere	axomere	axowraith	0.514	0.163	23.1	0.143	0.023	0.294	-0.051	
+axomere	axomere	axodelve	0.476	0.243	17.8	0.125	0.146	0.363	-0.353	
+beamwhelk	beamwhelk	beamspire	0.531	0.099	27.3	0.111	0.261	0.000	0.111	
+bellowpip	bellowpip	bellowbeak	0.622	0.092	47.1	0.000	0.099	0.000	0.321	flat
+bellowpip	bellowbeak	bellowmaw	0.641	0.056	18.9	0.143	0.015	0.000	0.399	flat
+bindlebug	bindlebug	bindleback	0.762	0.161	1.6	0.200	0.047	0.000	0.168	
+bindlebug	bindleback	bindlehulk	0.623	0.063	1.7	0.000	0.328	0.000	0.352	
+bitternook	bitternook	bitternight	0.650	0.056	6.1	0.111	0.295	0.000	0.353	flat
+bladedart	bladedart	bladewing	0.595	0.170	6.4	0.111	0.116	0.000	-0.000	
+bloomote	bloomote	bloomjelly	0.600	0.085	4.9	0.000	0.097	0.000	0.319	flat
+bobspin	bobspin	bobwhirl	0.511	0.157	2.0	0.143	0.229	0.000	-0.088	
+bogwhelp	bogwhelp	bogdragoon	0.573	0.085	3.6	0.143	0.160	0.000	0.206	
+boilcalf	boilcalf	boilhorn	0.619	0.066	7.1	0.111	0.129	0.000	0.332	flat
+bonfox	bonfox	bonflare	0.682	0.114	11.1	0.222	0.106	0.000	0.203	
+boughkin	boughkin	boughnose	0.632	0.112	24.9	0.000	0.008	0.000	0.293	flat
+boughkin	boughnose	boughsage	0.683	0.072	27.1	0.111	0.048	0.000	0.399	flat
+bowreed	bowreed	bowscythe	0.559	0.059	18.8	0.125	0.293	0.000	0.246	
+bowreed	bowscythe	bowreaper	0.513	0.083	23.0	0.111	0.003	0.000	0.208	
+brawlkin	brawlkin	brawlprawn	0.590	0.095	26.6	0.125	0.220	0.000	0.189	
+brawlkin	brawlprawn	brawlhammer	0.374	0.190	37.6	0.111	0.260	0.000	-0.317	
+brazflit	brazflit	brazmoth	0.614	0.060	17.4	0.143	0.010	0.000	0.358	flat
+brazflit	brazmoth	brazlantern	0.740	0.066	6.5	0.000	0.021	0.000	0.538	flat
+brewdash	brewdash	brewstrider	0.664	0.021	5.0	0.111	0.142	0.000	0.509	flat
+bristlepig	bristlepig	bristletusk	0.685	0.081	5.2	0.000	0.195	0.000	0.392	flat
+brookskip	brookskip	brookweaver	0.732	0.057	2.5	0.125	0.052	0.000	0.486	flat
+bullfry	bullfry	bullspout	0.601	0.115	48.4	0.143	0.220	0.000	0.129	
+bullfry	bullspout	bullarcher	0.445	0.201	19.6	0.000	0.581	0.000	-0.304	
+cablefry	cablefry	cablebarb	0.710	0.125	13.0	0.375	0.038	0.000	0.137	flat
+cablefry	cablebarb	cablemaw	0.760	0.078	5.6	0.000	0.106	0.000	0.500	flat
+cablefry	cablebarb	cablecrag	0.677	0.032	6.9	0.444	0.102	0.080	0.332	flat
+charlug	charlug	charsnout	0.566	0.150	6.4	0.000	0.002	0.000	0.116	
+charlug	charsnout	chartusk	0.516	0.153	15.3	0.111	0.110	0.000	-0.027	
+charlug	charsnout	croptusk	0.416	0.207	19.1	0.111	0.203	0.357	-0.311	
+chasmole	chasmole	chasmseer	0.505	0.168	48.2	0.600	0.386	0.000	-0.397	
+chasmole	chasmole	chasmspade	0.710	0.049	15.2	0.125	0.008	0.390	0.499	
+chillcurl	chillcurl	chillipede	0.155	0.255	60.2	0.000	0.330	0.000	-0.692	
+cirrip	cirrip	cirrotern	0.542	0.089	46.0	0.333	0.305	0.000	0.032	
+cirrip	cirrotern	cirrogust	0.409	0.153	30.4	0.333	0.221	0.000	-0.272	
+clackpip	clackpip	clackstar	0.601	0.059	7.7	0.000	0.138	0.000	0.389	
+clackpip	clackstar	clacknova	0.453	0.110	18.3	0.000	0.065	0.000	0.108	
+clackpip	clackstar	clackfist	0.520	0.082	22.1	0.364	0.098	0.211	0.068	
+cloakit	cloakit	cloakwade	0.635	0.070	12.5	0.000	0.157	0.000	0.384	flat
+cloakit	cloakwade	cloakwraith	0.548	0.067	27.2	0.111	0.176	0.000	0.247	flat
+clodskip	clodskip	clodfin	0.820	0.035	4.7	0.125	0.032	0.000	0.644	flat
+clodskip	clodfin	clodcrater	0.718	0.051	5.8	0.222	0.011	0.000	0.451	flat
+clodskip	clodfin	clodwyrm	0.577	0.090	14.0	0.222	0.046	0.295	0.184	flat
+cobblecalf	cobblecalf	cobblehulk	0.657	0.121	22.5	0.000	0.087	0.000	0.273	flat
+cobblecalf	cobblecalf	cobblebloom	0.740	0.079	9.1	0.000	0.174	0.335	0.458	flat
+cogwhorl	cogwhorl	cogchamber	0.672	0.172	6.1	0.333	0.129	0.000	-0.042	
+cogwhorl	cogchamber	cogsage	0.701	0.045	2.9	0.167	0.094	0.000	0.457	
+coronip	coronip	coronarch	0.533	0.096	36.2	0.250	0.152	0.000	0.081	
+cowlspin	cowlspin	cowlfang	0.488	0.049	24.1	0.000	0.263	0.000	0.275	flat
+cragpup	cragpup	cragmantle	0.743	0.090	12.1	0.286	0.134	0.000	0.296	flat
+crysflit	crysflit	crystatic	0.635	0.120	13.2	0.000	0.006	0.000	0.272	
+cymbolt	cymbolt	cymbastorm	0.536	0.114	32.6	0.125	0.102	0.000	0.106	
+dartmite	dartmite	dartlunge	0.811	0.050	5.3	0.143	0.008	0.000	0.587	
+dartmite	dartlunge	dartchrome	0.489	0.135	12.3	0.222	0.277	0.000	-0.095	
+dashember	dashember	dashbrawler	0.396	0.188	49.2	0.222	0.086	0.000	-0.301	
+dauntfang	dauntfang	dauntcrest	0.546	0.085	1.4	0.222	0.186	0.000	0.134	
+dawnsprig	dawnsprig	dawnstilt	0.607	0.047	8.3	0.000	0.043	0.000	0.456	flat
+dazfume	dazfume	dazscorch	0.764	0.025	3.9	0.100	0.029	0.000	0.631	flat
+delfkid	delfkid	delfbuck	0.770	0.022	4.6	0.000	0.056	0.000	0.690	flat
+delfkid	delfbuck	delfcrag	0.702	0.036	12.5	0.111	0.006	0.000	0.537	flat
+denrime	denrime	dendricle	0.778	0.047	3.2	0.222	0.021	0.000	0.519	flat
+digbun	digbun	digboulder	0.742	0.055	17.4	0.286	0.223	0.000	0.379	flat
+dimnook	dimnook	dimvault	0.581	0.139	16.0	0.250	0.302	0.000	-0.037	
+dingwhelk	dingwhelk	dinbellow	0.818	0.020	1.7	0.000	0.102	0.000	0.733	flat
+dingwhelk	dinbellow	dingthrum	0.723	0.040	15.0	0.200	0.044	0.000	0.490	flat
+dipotter	dipotter	diptarn	0.642	0.125	6.9	0.000	0.161	0.000	0.227	flat
+dipotter	diptarn	dipmoraine	0.839	0.032	1.0	0.143	0.084	0.000	0.651	flat
+dockpinch	dockpinch	dockrivet	0.650	0.045	1.1	0.000	0.110	0.000	0.487	flat
+dormorel	dormorel	dorburrow	0.688	0.069	13.4	0.143	0.136	0.000	0.377	flat
+draftkite	draftkite	draftwyrm	0.769	0.027	4.9	0.091	0.009	0.000	0.641	flat
+dreylift	dreylift	dreysail	0.550	0.128	17.1	0.500	0.040	0.000	-0.094	
+drippoda	drippoda	driprime	0.549	0.076	2.3	0.000	0.181	0.000	0.275	flat
+drippoda	driprime	drimelash	0.609	0.035	11.8	0.000	0.075	0.000	0.485	flat
+dukehop	dukehop	dukejab	0.543	0.123	33.1	0.100	0.315	0.000	0.045	
+dukehop	dukejab	dukevolt	0.699	0.070	19.4	0.091	0.056	0.000	0.431	
+dynaflit	dynaflit	dynamoth	0.737	0.067	6.0	0.000	0.016	0.000	0.533	flat
+dynaflit	dynamoth	dynastorm	0.638	0.075	4.9	0.000	0.047	0.000	0.402	flat
+ebbpinch	ebbpinch	ebbcleaver	0.422	0.155	26.3	0.200	0.067	0.000	-0.160	
+eeriefoal	eeriefoal	eeriesteed	0.545	0.077	3.2	0.167	0.033	0.000	0.222	
+eiderpuff	eiderpuff	eiderglide	0.633	0.171	19.3	0.000	0.060	0.000	0.105	
+elmsprig	elmsprig	elmbarrow	0.538	0.109	32.7	0.429	0.165	0.000	-0.044	
+elmsprig	elmbarrow	elmbastion	0.597	0.099	31.5	0.375	0.287	0.000	0.040	
+eonfern	eonfern	eonsprint	0.445	0.172	8.0	0.111	0.169	0.000	-0.170	
+eonfern	eonsprint	eonterran	0.507	0.071	20.4	0.100	0.160	0.000	0.202	
+eonfern	eonsprint	eoncomet	0.549	0.051	12.9	0.200	0.086	0.563	0.275	
+exojab	exojab	exohook	0.494	0.107	23.4	0.125	0.057	0.108	0.097	
+exojab	exohook	exopummel	0.560	0.083	13.1	0.111	0.133	0.108	0.223	
+exojab	exohook	exogust	0.431	0.081	10.5	0.300	0.185	0.267	-0.008	
+fenstilt	fenstilt	fenstrider	0.575	0.039	15.2	0.125	0.019	0.000	0.391	
+fenstilt	fenstilt	fengale	0.345	0.170	21.8	0.222	0.007	0.265	-0.277	
+fieldbore	fieldbore	fieldtusk	0.727	0.057	3.1	0.000	0.074	0.000	0.538	flat
+firnfinch	firnfinch	firnhawk	0.482	0.135	47.3	0.444	0.223	0.000	-0.202	
+firnfinch	firnhawk	firnlammer	0.445	0.155	27.2	0.125	0.387	0.000	-0.179	
+firnfinch	firnhawk	firnseer	0.526	0.161	32.0	0.333	0.050	0.259	-0.137	
+flitglow	flitglow	flitbeam	0.449	0.342	38.7	0.000	0.640	0.000	-0.738	
+flitglow	flitbeam	flitsolar	0.635	0.089	31.6	0.000	0.124	0.000	0.336	
+fodderpip	fodderpip	fodderbuck	0.482	0.135	46.3	0.200	0.651	0.000	-0.187	
+folihop	folihop	foliscythe	0.454	0.151	26.7	0.400	0.132	0.000	-0.233	
+folihop	folihop	folighast	0.421	0.141	24.8	0.400	0.111	0.619	-0.230	
+fossipinch	fossipinch	fossiclast	0.677	0.050	5.6	0.000	0.115	0.000	0.500	flat
+frostbur	frostbur	frostmantle	0.606	0.187	6.9	0.250	0.133	0.000	-0.114	
+frostbur	frostmantle	frostbruin	0.696	0.063	2.9	0.250	0.188	0.000	0.336	
+furlin	furlin	furlshell	0.797	0.088	4.3	0.167	0.020	0.000	0.445	
+furlin	furlshell	furlfrond	0.561	0.168	7.8	0.375	0.242	0.000	-0.190	
+furlin	furlshell	furlspring	0.781	0.091	2.5	0.167	0.010	0.390	0.421	
+gaitling	gaitling	gaitstride	0.347	0.146	19.9	0.143	0.348	0.000	-0.251	
+gaitling	gaitstride	gaitstomp	0.425	0.128	25.7	0.000	0.095	0.000	0.017	
+galafin	galafin	galacomet	0.650	0.145	7.8	0.375	0.168	0.000	-0.015	
+gazkin	gazkin	gazfescue	0.483	0.058	11.7	0.222	0.071	0.000	0.181	
+gazkin	gazfescue	gazveldra	0.517	0.063	9.4	0.300	0.039	0.000	0.168	
+gelmoth	gelmoth	gelivolt	0.768	0.062	8.0	0.000	0.077	0.000	0.563	flat
+geypup	geypup	geyspout	0.742	0.098	8.5	0.000	0.127	0.000	0.415	
+geypup	geyspout	geyserbull	0.577	0.160	13.6	0.143	0.161	0.000	-0.014	
+gillsprig	gillsprig	gillfern	0.597	0.053	3.1	0.000	0.220	0.000	0.382	flat
+gillsprig	gillfern	gillgrove	0.624	0.048	3.2	0.000	0.068	0.000	0.462	flat
+gizzchick	gizzchick	gizzcondor	0.557	0.090	41.3	0.143	0.135	0.000	0.181	
+glaredown	glaredown	glarestride	0.569	0.066	5.1	0.375	0.058	0.000	0.168	
+gleamole	gleamole	gleamburrow	0.669	0.142	13.7	0.000	0.243	0.000	0.182	
+glimbush	glimbush	glimseer	0.471	0.151	21.9	0.182	0.037	0.000	-0.082	
+glintnip	glintnip	glintclaw	0.277	0.227	14.0	0.000	0.546	0.000	-0.539	
+glintnip	glintclaw	glintkeep	0.307	0.178	10.0	0.000	0.356	0.000	-0.317	
+gloamray	gloamray	gloamtide	0.639	0.077	4.6	0.000	0.330	0.000	0.326	flat
+gluedrip	gluedrip	gluemire	0.543	0.148	10.8	0.375	0.206	0.000	-0.141	
+gnashnip	gnashnip	gnashfang	0.438	0.118	14.9	0.143	0.264	0.000	-0.054	
+gourdsprout	gourdsprout	gourdpalm	0.569	0.044	13.9	0.143	0.121	0.000	0.336	
+gourdsprout	gourdpalm	gourdwell	0.502	0.048	48.3	0.333	0.136	0.000	0.158	
+gravebat	gravebat	gravewing	0.667	0.045	32.0	0.000	0.000	0.000	0.533	flat
+guardkit	guardkit	guardvolt	0.610	0.070	11.9	0.000	0.206	0.000	0.349	flat
+gulpuff	gulpuff	gulvapor	0.556	0.116	23.8	0.000	0.443	0.000	0.096	
+gulpuff	gulvapor	gulcrater	0.485	0.148	31.1	0.000	0.398	0.000	-0.057	
+hailcub	hailcub	hailbrute	0.614	0.091	8.7	0.429	0.011	0.000	0.123	flat
+hailcub	hailbrute	hailcrater	0.755	0.047	16.2	0.143	0.129	0.000	0.509	flat
+halnip	halnip	halkeep	0.635	0.088	20.7	0.000	0.044	0.000	0.359	flat
+hauntmite	hauntmite	hauntlamp	0.777	0.027	1.9	0.000	0.047	0.000	0.683	flat
+hauntmite	hauntlamp	hauntcandle	0.769	0.055	3.2	0.000	0.063	0.000	0.588	flat
+hauntmite	hauntlamp	hauntumbra	0.604	0.068	5.4	0.000	0.129	0.470	0.367	flat
+hazepod	hazepod	hazereach	0.766	0.036	13.8	0.200	0.020	0.000	0.554	flat
+hazepod	hazereach	hazemantle	0.555	0.124	27.0	0.333	0.042	0.000	0.005	flat
+heedkit	heedkit	heedmeer	0.640	0.062	4.4	0.000	0.191	0.000	0.406	flat
+heedkit	heedmeer	heedwatch	0.619	0.114	50.1	0.000	0.051	0.000	0.265	flat
+hexember	hexember	hexhorn	0.655	0.133	18.3	0.778	0.001	0.026	-0.133	
+hexember	hexember	hexglow	0.478	0.205	17.7	0.500	0.020	0.049	-0.393	
+hexember	hexember	hexlace	0.393	0.263	19.0	0.700	0.239	0.284	-0.805	
+hexember	hexember	hexfrost	0.567	0.209	21.0	0.667	0.023	0.596	-0.397	
+hexember	hexember	hexvolt	0.525	0.145	28.0	0.500	0.086	0.080	-0.183	
+hexember	hexember	hexdrake	0.509	0.179	17.9	0.800	0.034	0.624	-0.437	
+hoarsprig	hoarsprig	hoarscythe	0.599	0.111	15.1	0.000	0.113	0.000	0.237	
+hobcap	hobcap	hobglimmer	0.718	0.055	2.3	0.250	0.015	0.000	0.423	flat
+holsnout	holsnout	holdigger	0.497	0.220	41.9	0.300	0.098	0.000	-0.337	
+holsnout	holdigger	holdelver	0.686	0.097	35.6	0.417	0.011	0.000	0.185	
+hoopcoil	hoopcoil	hoopmarch	0.537	0.143	14.8	0.200	0.095	0.000	-0.015	
+hoopcoil	hoopcoil	hoopflare	0.317	0.230	20.7	0.200	0.414	0.278	-0.575	
+humdrom	humdrom	humseer	0.636	0.030	13.8	0.111	0.182	0.000	0.445	flat
+humdrom	humdrom	humspire	0.728	0.046	10.0	0.000	0.179	0.093	0.547	flat
+hurlbur	hurlbur	hurlbramble	0.774	0.058	14.3	0.143	0.079	0.000	0.510	flat
+icequill	icequill	icenettle	0.600	0.102	20.5	0.200	0.046	0.000	0.182	
+ignitad	ignitad	ignisage	0.687	0.048	18.8	0.125	0.093	0.000	0.458	flat
+ignitad	ignisage	ignaugur	0.703	0.098	10.0	0.000	0.013	0.000	0.407	flat
+ignitad	ignisage	ignilorn	0.630	0.117	25.4	0.000	0.206	0.649	0.227	flat
+illumite	illumite	illumipede	0.607	0.073	8.0	0.286	0.173	0.000	0.202	
+impkin	impkin	impolith	0.485	0.144	37.3	0.200	0.303	0.270	-0.123	
+impkin	impkin	impugil	0.521	0.121	21.3	0.111	0.025	0.241	0.096	
+impkin	impkin	imprime	0.548	0.106	7.4	0.000	0.199	0.288	0.181	
+impkin	impkin	impulsite	0.680	0.069	16.1	0.111	0.001	0.214	0.417	
+impkin	impkin	impshade	0.401	0.164	11.7	0.111	0.156	0.378	-0.185	
+impkin	impkin	impyre	0.481	0.106	8.2	0.111	0.250	0.270	0.044	
+inkwisp	inkwisp	inkwraith	0.461	0.106	38.2	0.143	0.048	0.000	0.059	
+itchspin	itchspin	itchweaver	0.473	0.103	18.3	0.167	0.302	0.000	0.005	
+itchspin	itchspin	itchpounce	0.581	0.107	13.2	0.167	0.008	0.000	0.176	
+jadebud	jadebud	jadespine	0.723	0.077	25.9	0.000	0.209	0.000	0.440	flat
+jadebud	jadespine	jadebloom	0.814	0.015	7.5	0.000	0.009	0.000	0.766	flat
+jadebud	jadespine	jadewraith	0.658	0.041	8.2	0.429	0.042	0.325	0.310	flat
+jagscale	jagscale	jagbastion	0.597	0.090	12.2	0.167	0.105	0.000	0.217	
+jagscale	jagscale	jagsurge	0.536	0.119	17.5	0.167	0.092	0.212	0.073	
+jaspling	jaspling	jaspermaw	0.730	0.065	12.5	0.000	0.201	0.000	0.484	
+jaspling	jaspling	jaspernight	0.461	0.137	20.1	0.083	0.047	0.280	-0.002	
+jetwisp	jetwisp	jetswift	0.684	0.083	3.5	0.000	0.041	0.000	0.426	
+jetwisp	jetswift	jetcyclone	0.331	0.205	22.9	0.125	0.141	0.000	-0.382	
+jutpup	jutpup	jutmire	0.640	0.142	3.4	0.143	0.086	0.000	0.120	
+jutpup	jutmire	jutfloe	0.601	0.113	10.3	0.250	0.110	0.000	0.108	
+kalfrost	kalfrost	kalrimstag	0.580	0.039	11.0	0.125	0.090	0.000	0.378	flat
+kandlit	kandlit	kandlewing	0.447	0.125	2.5	0.462	0.299	0.000	-0.235	
+kavespin	kavespin	kavelurk	0.589	0.012	1.6	0.333	0.155	0.000	0.348	flat
+kelpcalf	kelpcalf	kelpaddle	0.602	0.159	23.6	0.500	0.158	0.000	-0.163	
+kelpcalf	kelpaddle	kelpwarden	0.506	0.166	46.8	0.444	0.250	0.000	-0.277	
+kerafrill	kerafrill	keraplume	0.642	0.064	9.1	0.143	0.258	0.000	0.314	flat
+kettoad	kettoad	kettlurk	0.575	0.094	15.7	0.000	0.342	0.000	0.208	
+kettoad	kettlurk	kettlemaw	0.659	0.105	10.8	0.222	0.203	0.000	0.182	
+kirkskate	kirkskate	kirkhaunt	0.570	0.090	27.9	0.250	0.170	0.000	0.134	
+kizzcap	kizzcap	kizzmorel	0.725	0.050	26.3	0.250	0.152	0.000	0.413	flat
+knotnymph	knotnymph	knotprowl	0.511	0.090	8.2	0.143	0.259	0.000	0.105	
+knotnymph	knotprowl	knotscythe	0.481	0.062	6.2	0.125	0.100	0.000	0.209	
+kolskink	kolskink	kolcrag	0.705	0.066	1.9	0.286	0.096	0.000	0.340	
+kolskink	kolcrag	kolossaur	0.588	0.082	4.7	0.143	0.292	0.000	0.196	
+krilljab	krilljab	krillbrawl	0.723	0.039	6.6	0.000	0.076	0.000	0.588	flat
+krilljab	krillbrawl	krillmaul	0.718	0.061	6.3	0.091	0.104	0.000	0.463	flat
+kryokit	kryokit	kryoprowl	0.670	0.092	1.1	0.000	0.036	0.000	0.386	flat
+kryokit	kryoprowl	kryofang	0.740	0.047	0.4	0.143	0.046	0.000	0.518	flat
+kuprapede	kuprapede	kuprocoil	0.380	0.139	23.2	0.167	0.432	0.000	-0.227	
+kvalfin	kvalfin	kvaldrake	0.555	0.067	18.4	0.111	0.199	0.000	0.248	
+lampip	lampip	lampbeam	0.476	0.136	18.8	0.375	0.019	0.000	-0.126	
+lampip	lampbeam	lampcrown	0.500	0.093	33.7	0.538	0.263	0.000	-0.114	
+langlet	langlet	langclaw	0.442	0.122	24.0	0.125	0.014	0.000	0.011	
+langlet	langclaw	langrampart	0.329	0.209	44.1	0.000	0.493	0.000	-0.421	
+langlet	langclaw	langrime	0.425	0.149	17.9	0.111	0.054	0.000	-0.092	
+lashrill	lashrill	lashbrawl	0.558	0.109	21.4	0.000	0.013	0.000	0.229	
+lashrill	lashrill	lashtide	0.429	0.168	29.9	0.250	0.168	0.358	-0.242	
+lazepup	lazepup	lazehaul	0.570	0.121	15.6	0.167	0.332	0.000	0.040	
+lazepup	lazehaul	lazeberg	0.471	0.138	13.9	0.143	0.307	0.000	-0.092	
+leadwart	leadwart	leadbellow	0.569	0.119	18.9	0.125	0.398	0.000	0.051	
+leamling	leamling	leamdrake	0.516	0.063	27.7	0.111	0.341	0.000	0.188	
+leamling	leamling	leamstorm	0.445	0.133	12.5	0.111	0.032	0.000	-0.017	
+leerpine	leerpine	leersable	0.465	0.199	24.4	0.000	0.026	0.000	-0.137	
+lithgaze	lithgaze	lithrune	0.491	0.105	13.7	0.000	0.325	0.000	0.093	
+lithgaze	lithgaze	lithmurk	0.643	0.122	7.4	0.286	0.015	0.613	0.131	
+loamsnout	loamsnout	loambore	0.274	0.299	39.0	0.222	0.302	0.000	-0.809	
+loamsnout	loambore	loamhulk	0.464	0.174	46.2	0.200	0.113	0.000	-0.187	
+loamsnout	loambore	leachmaul	0.519	0.199	30.0	0.200	0.015	0.183	-0.181	
+logcub	logcub	logsmolder	0.758	0.081	3.7	0.125	0.109	0.000	0.425	
+logcub	logsmolder	logblaze	0.518	0.120	47.0	0.273	0.231	0.000	-0.037	
+lomskitter	lomskitter	lomgale	0.511	0.093	23.0	0.125	0.210	0.000	0.116	
+lomskitter	lomgale	lomstack	0.568	0.105	18.9	0.300	0.221	0.000	0.047	
+lomskitter	lomgale	lomhollow	0.494	0.138	16.5	0.222	0.172	0.148	-0.074	
+lullmoth	lullmoth	lulliris	0.553	0.097	16.7	0.125	0.036	0.000	0.191	
+lurewisp	lurewisp	lurebog	0.457	0.105	8.4	0.250	0.067	0.000	-0.001	
+lurewisp	lurebog	lurewraith	0.457	0.089	27.8	0.818	0.159	0.000	-0.258	
+lycespin	lycespin	lyceweaver	0.432	0.087	6.8	0.333	0.319	0.000	-0.076	
+maltap	maltap	malgloom	0.744	0.039	17.7	0.100	0.069	0.000	0.559	flat
+marblenip	marblenip	marbleclaw	0.649	0.058	4.6	0.000	0.036	0.000	0.465	flat
+maulpaw	maulpaw	maulshine	0.667	0.107	20.3	0.250	0.430	0.000	0.113	
+mazemite	mazemite	mazeweaver	0.665	0.064	4.3	0.143	0.182	0.000	0.355	flat
+meltbead	meltbead	meltdome	0.720	0.053	51.4	0.000	0.197	0.000	0.513	flat
+meltbead	meltdome	meltlantern	0.543	0.072	61.2	0.125	0.381	0.000	0.170	flat
+mesmit	mesmit	mesmerhum	0.623	0.098	10.0	0.111	0.070	0.000	0.257	flat
+mesmit	mesmerhum	mesmeray	0.631	0.082	8.6	0.100	0.136	0.000	0.300	flat
+micaflit	micaflit	micaglide	0.454	0.045	3.4	0.167	0.260	0.000	0.170	
+mindstomp	mindstomp	mindquill	0.671	0.029	1.2	0.000	0.088	0.000	0.562	flat
+mittenbud	mittenbud	mittenglow	0.525	0.043	52.8	0.500	0.421	0.000	0.041	
+mizzlet	mizzlet	mizzlehop	0.506	0.203	44.2	0.125	0.330	0.000	-0.249	
+mizzlet	mizzlehop	mizzlesail	0.368	0.248	51.8	0.000	0.100	0.000	-0.400	
+mortwig	mortwig	mortleaf	0.575	0.070	13.8	0.250	0.025	0.000	0.233	
+mortwig	mortleaf	mortcloak	0.518	0.075	26.4	0.222	0.041	0.000	0.170	
+mossnip	mossnip	mosstalon	0.754	0.044	14.1	0.125	0.031	0.000	0.553	flat
+moxling	moxling	moxiglide	0.442	0.142	15.0	0.250	0.289	0.000	-0.182	
+moxling	moxiglide	moxidrake	0.605	0.051	10.1	0.111	0.165	0.000	0.355	
+muckpad	muckpad	muckbloom	0.418	0.202	1.5	0.333	0.543	0.000	-0.490	
+mudlid	mudlid	mudlatch	0.742	0.061	0.3	0.000	0.088	0.000	0.537	flat
+mudlid	mudlatch	mudvault	0.695	0.083	0.7	0.000	0.091	0.000	0.423	flat
+mulchip	mulchip	mulchant	0.783	0.052	2.9	0.000	0.007	0.000	0.624	flat
+mulchip	mulchant	mulcharch	0.763	0.055	5.6	0.000	0.085	0.000	0.576	flat
+mushrime	mushrime	mushfrost	0.482	0.098	0.5	0.000	0.158	0.000	0.150	
+mythroll	mythroll	mythseer	0.659	0.059	14.1	0.444	0.052	0.000	0.247	
+nacrab	nacrab	nacrestone	0.644	0.129	14.5	0.375	0.080	0.000	0.049	
+nacrab	nacrab	nacrebrawl	0.500	0.110	4.6	0.500	0.334	0.000	-0.164	
+nectwade	nectwade	nectopond	0.650	0.071	26.4	0.125	0.161	0.000	0.333	flat
+nettlepuff	nettlepuff	nettlesail	0.621	0.074	8.1	0.000	0.010	0.000	0.398	flat
+newtflick	newtflick	newtshade	0.634	0.090	15.2	0.111	0.116	0.000	0.278	flat
+newtflick	newtshade	newtwraith	0.646	0.075	9.5	0.100	0.073	0.000	0.351	flat
+nimbdip	nimbdip	nimbplunge	0.710	0.115	43.4	0.000	0.130	0.000	0.331	flat
+nimbdip	nimbplunge	nimbstorm	0.678	0.113	63.0	0.125	0.078	0.000	0.256	flat
+nimbdip	nimbplunge	nimbburrow	0.642	0.080	26.4	0.000	0.073	0.226	0.382	flat
+noctkit	noctkit	noctvolt	0.465	0.149	3.3	0.167	0.203	0.000	-0.116	
+nookfern	nookfern	nookhart	0.520	0.059	7.5	0.000	0.244	0.000	0.283	flat
+noxfuzz	noxfuzz	noxbristle	0.575	0.092	21.3	0.000	0.043	0.000	0.289	flat
+noxfuzz	noxbristle	noxdread	0.675	0.044	4.4	0.167	0.048	0.000	0.447	flat
+noxfuzz	noxbristle	noxcinder	0.572	0.103	12.9	0.000	0.019	0.651	0.257	flat
+nubhowl	nubhowl	nubbellow	0.496	0.203	31.1	0.000	0.263	0.000	-0.178	
+nubhowl	nubbellow	nubthunder	0.505	0.187	35.9	0.111	0.227	0.000	-0.169	
+oakshoot	oakshoot	oakshear	0.710	0.067	10.8	0.125	0.051	0.000	0.435	flat
+oakshoot	oakshear	oakglaive	0.762	0.032	5.8	0.000	0.012	0.000	0.663	flat
+oastchick	oastchick	oastrunner	0.586	0.040	9.3	0.125	0.022	0.000	0.398	flat
+oastchick	oastrunner	oastcrown	0.700	0.032	7.8	0.111	0.045	0.000	0.537	flat
+oastchick	oastrunner	oastvolt	0.594	0.045	12.8	0.111	0.046	0.320	0.392	flat
+ohmbarb	ohmbarb	ohmgulper	0.752	0.040	6.6	0.125	0.054	0.000	0.556	flat
+ohmbarb	ohmbarb	ohmspine	0.571	0.083	4.1	0.250	0.233	0.482	0.137	flat
+onyxcoil	onyxcoil	onyxwhorl	0.558	0.082	17.9	0.167	0.276	0.000	0.159	flat
+onyxcoil	onyxwhorl	onyxspire	0.642	0.025	1.0	0.143	0.283	0.000	0.426	flat
+oozeskip	oozeskip	oozegill	0.665	0.068	7.6	0.143	0.261	0.000	0.325	flat
+oozeskip	oozegill	oozebarrow	0.713	0.093	31.6	0.250	0.169	0.000	0.268	flat
+oozeskip	oozegill	oozecrust	0.665	0.094	13.9	0.143	0.092	0.514	0.290	flat
+orbwade	orbwade	orbcrescent	0.361	0.116	9.3	0.273	0.035	0.000	-0.132	
+outcrag	outcrag	outbastion	0.720	0.108	11.0	0.125	0.048	0.000	0.323	flat
+pagofin	pagofin	pagofloe	0.725	0.081	11.6	0.000	0.042	0.000	0.472	flat
+pagofin	pagofloe	pagorime	0.734	0.063	5.6	0.143	0.031	0.000	0.464	flat
+pallidew	pallidew	pallimorn	0.497	0.079	5.2	0.111	0.031	0.000	0.196	
+pangroll	pangroll	pangyron	0.502	0.109	57.8	0.400	0.288	0.000	-0.098	
+peachflit	peachflit	peachgale	0.521	0.087	11.0	0.250	0.097	0.000	0.111	
+peatsnail	peatsnail	peatbarrow	0.754	0.065	4.6	0.200	0.090	0.000	0.437	flat
+pebblume	pebblume	pebbastral	0.705	0.083	0.8	0.500	0.156	0.000	0.169	
+pendusk	pendusk	pendangle	0.473	0.132	28.1	0.000	0.234	0.000	0.020	
+pendusk	pendangle	penduloth	0.385	0.193	39.0	0.000	0.241	0.000	-0.253	
+phosella	phosella	phosmander	0.699	0.072	4.5	0.286	0.144	0.000	0.304	flat
+pinnabud	pinnabud	pinnaglide	0.359	0.232	41.1	0.333	0.689	0.000	-0.676	
+pinnabud	pinnaglide	pinnasail	0.718	0.042	2.3	0.000	0.026	0.000	0.586	
+plasmeda	plasmeda	plasmasail	0.752	0.090	2.5	0.143	0.002	0.000	0.410	flat
+plushid	plushid	plushdrift	0.557	0.072	3.6	0.125	0.211	0.000	0.224	
+plushid	plushdrift	plushfleece	0.496	0.111	5.3	0.333	0.113	0.000	-0.033	
+ponderlet	ponderlet	pondrakon	0.642	0.081	14.7	0.111	0.033	0.000	0.335	flat
+poxpuff	poxpuff	poxbellow	0.836	0.024	4.6	0.000	0.094	0.000	0.739	flat
+poxpuff	poxbellow	poxspire	0.637	0.059	50.5	0.625	0.087	0.000	0.125	flat
+prowlasp	prowlasp	prowlglider	0.328	0.236	22.3	0.000	0.342	0.000	-0.467	
+puddlop	puddlop	puddlemaw	0.799	0.049	14.3	0.125	0.177	0.000	0.546	flat
+pugrill	pugrill	pugstrike	0.570	0.101	23.3	0.000	0.225	0.000	0.210	flat
+pugrill	pugstrike	pugmauler	0.643	0.055	1.7	0.000	0.144	0.000	0.443	flat
+purlgob	purlgob	purlgill	0.702	0.104	18.2	0.143	0.145	0.000	0.284	
+purlgob	purlgill	purlfount	0.748	0.122	14.0	0.444	0.153	0.000	0.123	
+pyrepray	pyrepray	pyrescythe	0.655	0.043	16.5	0.143	0.026	0.000	0.448	flat
+quagback	quagback	quagbarrow	0.508	0.119	10.2	0.250	0.363	0.000	-0.065	
+quarrox	quarrox	quarrolith	0.732	0.058	3.7	0.167	0.243	0.000	0.414	flat
+quiddle	quiddle	quidwaddle	0.518	0.141	7.9	0.000	0.383	0.000	-0.001	
+quiddle	quidwaddle	quidstorm	0.618	0.113	11.5	0.444	0.248	0.000	-0.006	
+quobwrack	quobwrack	quobtangle	0.516	0.050	2.2	0.500	0.075	0.000	0.096	
+rakulit	rakulit	rakuskink	0.479	0.115	18.9	0.000	0.057	0.000	0.120	
+rakulit	rakuskink	rakumaw	0.404	0.141	19.3	0.000	0.456	0.000	-0.133	
+revclick	revclick	revspool	0.515	0.100	15.4	0.250	0.210	0.000	0.037	
+rheokit	rheokit	rheowyrm	0.488	0.134	22.2	0.125	0.103	0.000	-0.002	
+rheokit	rheowyrm	rheostorm	0.438	0.106	25.3	0.125	0.263	0.000	-0.009	
+rheokit	rheowyrm	rheoblaze	0.504	0.123	22.1	0.000	0.085	0.448	0.114	
+riftspin	riftspin	riftweave	0.517	0.115	15.1	0.000	0.178	0.000	0.126	
+riftspin	riftweave	riftloom	0.535	0.097	6.0	0.200	0.043	0.000	0.134	
+rivglim	rivglim	rivlantern	0.498	0.113	13.4	0.000	0.315	0.000	0.079	
+rivglim	rivglim	rivscry	0.627	0.096	39.6	0.500	0.104	0.333	0.064	
+rubbun	rubbun	rubspring	0.489	0.166	35.5	0.000	0.366	0.000	-0.101	
+rubbun	rubspring	rubblejack	0.500	0.150	52.1	0.000	0.332	0.000	-0.034	
+ruckspur	ruckspur	ruckblaze	0.604	0.096	19.0	0.000	0.108	0.000	0.289	
+ruckspur	ruckspur	ruckpetal	0.508	0.104	12.0	0.143	0.306	0.000	0.049	
+rungkin	rungkin	rungswing	0.361	0.232	38.4	0.000	0.368	0.000	-0.428	
+rungkin	rungswing	rungwarden	0.398	0.201	45.0	0.000	0.210	0.000	-0.256	
+rusefist	rusefist	rusecomet	0.575	0.060	19.2	0.125	0.185	0.000	0.287	flat
+rushpip	rushpip	rushwing	0.438	0.124	12.9	0.000	0.207	0.000	0.016	
+rushpip	rushwing	rushgale	0.390	0.144	55.3	0.143	0.180	0.000	-0.158	
+rushpip	rushwing	rushdiver	0.358	0.180	35.7	0.143	0.120	0.086	-0.284	
+ryefawn	ryefawn	ryeloft	0.574	0.046	11.2	0.111	0.128	0.000	0.348	flat
+sablespin	sablespin	sabletrap	0.453	0.100	10.1	0.400	0.266	0.000	-0.113	
+scaldwade	scaldwade	scaldcrest	0.639	0.036	3.7	0.125	0.050	0.000	0.456	flat
+scrapmutt	scrapmutt	stampmutt	0.664	0.084	6.4	0.111	0.041	0.000	0.346	
+scrapmutt	stampmutt	sentrymutt	0.511	0.058	7.0	0.200	0.256	0.000	0.175	
+sedgejab	sedgejab	scythejab	0.575	0.118	16.7	0.000	0.169	0.000	0.179	
+sedgejab	scythejab	stookjab	0.446	0.137	25.8	0.000	0.394	0.000	-0.063	
+seedgaze	seedgaze	swivelgaze	0.665	0.078	52.3	0.111	0.139	0.000	0.341	flat
+sheenink	sheenink	swirlink	0.732	0.102	16.4	0.000	0.014	0.000	0.422	flat
+sheenink	swirlink	sigilink	0.639	0.058	12.3	0.200	0.033	0.000	0.359	flat
+shoalgill	shoalgill	sluicegill	0.610	0.124	8.5	0.000	0.012	0.000	0.236	flat
+shoalgill	sluicegill	sterngill	0.636	0.082	4.4	0.000	0.043	0.000	0.378	flat
+shockprawn	shockprawn	smashprawn	0.656	0.095	8.8	0.125	0.134	0.000	0.275	flat
+silkchime	silkchime	swaychime	0.552	0.088	5.0	0.167	0.063	0.000	0.188	flat
+silkchime	swaychime	solemnchime	0.756	0.051	5.7	0.143	0.058	0.000	0.516	flat
+slinkpaw	slinkpaw	slinkshade	0.557	0.074	13.0	0.100	0.043	0.000	0.273	
+sloethorn	sloethorn	shrikethorn	0.520	0.124	18.1	0.000	0.255	0.000	0.084	
+smudgelid	smudgelid	smoglid	0.511	0.095	35.5	0.143	0.259	0.000	0.089	
+smudgelid	smoglid	stacklid	0.679	0.085	24.6	0.125	0.043	0.000	0.351	
+snugcheek	snugcheek	stashcheek	0.663	0.175	48.9	0.100	0.094	0.000	0.064	
+sootflit	sootflit	sootwraith	0.541	0.107	33.1	0.000	0.171	0.000	0.177	
+sparkflue	sparkflue	scorchflue	0.682	0.119	3.9	0.125	0.008	0.000	0.259	
+sparkflue	scorchflue	smeltflue	0.574	0.073	7.4	0.111	0.095	0.000	0.277	
+speckshell	speckshell	sphereback	0.722	0.078	7.1	0.286	0.193	0.000	0.296	flat
+sumpcrawl	sumpcrawl	sumpmaw	0.366	0.133	11.9	0.143	0.324	0.000	-0.184	
+sunpray	sunpray	sunsabre	0.397	0.164	22.8	0.000	0.271	0.000	-0.164	
+tanglewisp	tanglewisp	tanglevolt	0.497	0.087	32.9	0.333	0.633	0.000	-0.088	
+tanglewisp	tanglewisp	tanglemurk	0.437	0.090	39.5	0.200	0.689	0.281	-0.105	
+tarnewtle	tarnewtle	tarslink	0.736	0.097	3.8	0.000	0.053	0.000	0.432	flat
+tarnewtle	tarslink	tarwarden	0.769	0.145	2.1	0.143	0.030	0.000	0.255	flat
+tarnewtle	tarslink	tarthicket	0.676	0.088	2.8	0.375	0.064	0.165	0.208	flat
+tektibun	tektibun	tektiflare	0.683	0.072	42.8	0.750	0.095	0.000	0.067	
+tektibun	tektibun	tektiforge	0.748	0.077	38.4	0.333	0.006	0.106	0.349	
+tenebrit	tenebrit	tenebrach	0.497	0.157	26.1	0.200	0.362	0.000	-0.165	
+threnwhelp	threnwhelp	threndrake	0.600	0.073	16.7	0.000	0.111	0.000	0.352	flat
+thrumbit	thrumbit	thrumcoil	0.548	0.058	19.6	0.000	0.025	0.000	0.367	
+thrumbit	thrumcoil	thrumline	0.468	0.140	25.5	0.167	0.091	0.000	-0.058	
+tickeen	tickeen	ticksentry	0.563	0.124	20.5	0.111	0.337	0.000	0.051	
+tinsbill	tinsbill	tinselstilt	0.422	0.090	11.3	0.125	0.359	0.000	-0.001	
+tizzfly	tizzfly	tizzhawk	0.379	0.182	6.4	0.000	0.212	0.000	-0.220	
+tizzfly	tizzfly	tizzwire	0.502	0.240	15.6	0.000	0.009	0.000	-0.220	
+tongpinch	tongpinch	tongcrusher	0.545	0.086	16.5	0.000	0.091	0.000	0.265	
+torchkin	torchkin	torchlope	0.578	0.059	10.6	0.000	0.137	0.000	0.367	flat
+torchkin	torchlope	torchstack	0.606	0.059	18.5	0.000	0.242	0.000	0.370	flat
+tuffcub	tuffcub	tuffdigger	0.553	0.092	5.5	0.143	0.084	0.000	0.185	
+tuffcub	tuffdigger	tuffgrizzle	0.553	0.106	26.8	0.250	0.262	0.000	0.044	
+tumbhare	tumbhare	tumblebuck	0.401	0.144	41.7	0.111	0.560	0.000	-0.228	
+tuskpup	tuskpup	tuskboulder	0.755	0.042	13.0	0.167	0.159	0.000	0.505	flat
+tuskpup	tuskpup	tuskfloe	0.570	0.096	11.3	0.167	0.266	0.469	0.132	flat
+twigjab	twigjab	twigbrawl	0.366	0.088	10.7	0.125	0.303	0.000	-0.035	
+twigjab	twigbrawl	twigmaul	0.487	0.074	11.6	0.000	0.111	0.000	0.239	
+twigjab	twigbrawl	twigwader	0.300	0.201	29.5	0.727	0.356	0.087	-0.754	
+twillow	twillow	tundrillow	0.505	0.161	42.1	0.000	0.275	0.191	-0.048	
+twillow	twillow	trancillow	0.490	0.183	40.5	0.429	0.198	0.220	-0.323	
+twillow	twillow	twyrmillow	0.499	0.107	37.0	0.556	0.175	0.255	-0.143	
+twillow	twillow	typhillow	0.371	0.116	34.3	0.333	0.235	0.000	-0.201	
+twillow	twillow	terrillow	0.547	0.123	58.0	0.429	0.430	0.254	-0.144	
+twillow	twillow	taupillow	0.355	0.218	54.0	0.429	0.925	0.313	-0.745	
+ulubell	ulubell	ulushroud	0.608	0.141	39.1	0.167	0.170	0.000	0.058	
+ulubell	ulubell	ulucairn	0.637	0.177	37.3	0.900	0.283	0.153	-0.414	
+umbersnout	umbersnout	umberdelve	0.652	0.108	42.5	0.286	0.004	0.000	0.183	
+urslow	urslow	ursorbit	0.514	0.134	32.9	0.000	0.065	0.000	0.097	
+urslow	urslow	ursabrawl	0.509	0.225	17.2	0.000	0.223	0.000	-0.222	
+usnipede	usnipede	usnigrove	0.603	0.059	5.4	0.333	0.063	0.000	0.245	
+vanacurl	vanacurl	vanaguard	0.735	0.080	4.9	0.143	0.227	0.000	0.365	flat
+veerpip	veerpip	veercrag	0.507	0.120	25.9	0.125	0.041	0.000	0.076	
+veerpip	veercrag	veerspire	0.555	0.094	19.3	0.000	0.069	0.000	0.255	
+velkit	velkit	velshade	0.405	0.197	11.9	0.000	0.134	0.000	-0.221	
+velkit	velshade	velsabre	0.697	0.072	7.6	0.000	0.041	0.000	0.469	
+vigilpod	vigilpod	vigilstar	0.569	0.067	2.3	0.000	0.282	0.000	0.298	flat
+voidhatch	voidhatch	voidwarden	0.511	0.121	15.9	0.000	0.075	0.000	0.130	
+voltmite	voltmite	voltcrawl	0.538	0.120	4.3	0.167	0.228	0.000	0.039	
+voltmite	voltcrawl	voltmorass	0.601	0.111	8.8	0.143	0.216	0.000	0.141	
+vowpetal	vowpetal	vowzephyr	0.477	0.070	1.1	0.333	0.073	0.000	0.080	
+wakefoal	wakefoal	wakemane	0.739	0.043	1.9	0.100	0.078	0.000	0.541	flat
+wallowmud	wallowmud	wallowquake	0.701	0.062	3.5	0.333	0.233	0.000	0.289	flat
+wardnub	wardnub	wardplate	0.743	0.059	0.5	0.167	0.009	0.000	0.481	
+wardnub	wardplate	wardmace	0.514	0.133	2.0	0.000	0.222	0.000	0.060	
+wetwader	wetwader	wetlancer	0.599	0.053	7.4	0.125	0.112	0.000	0.351	flat
+whambud	whambud	whamdome	0.638	0.092	21.0	0.111	0.044	0.000	0.295	flat
+whirnymph	whirnymph	whirdart	0.495	0.096	23.5	0.500	0.129	0.000	-0.076	
+whirnymph	whirdart	whirbolt	0.508	0.105	30.0	0.125	0.073	0.000	0.113	
+wickwing	wickwing	wickflare	0.551	0.072	4.0	0.000	0.197	0.000	0.285	flat
+wispaw	wispaw	wispector	0.397	0.145	24.5	0.000	0.174	0.000	-0.080	
+wobfin	wobfin	wobstride	0.645	0.112	13.9	0.600	0.043	0.000	-0.001	
+wobfin	wobstride	wobmaw	0.801	0.056	2.6	0.125	0.088	0.000	0.548	
+wynmote	wynmote	wynclipse	0.637	0.083	8.4	0.000	0.043	0.000	0.379	flat
+xylonip	xylonip	xylostag	0.503	0.090	3.9	0.000	0.267	0.000	0.166	
+xylonip	xylonip	xylodrake	0.338	0.170	36.7	0.750	0.411	0.030	-0.649	
+yewcurl	yewcurl	yewfrond	0.461	0.093	15.8	0.000	0.320	0.000	0.102	
+yewcurl	yewfrond	yewtower	0.432	0.138	17.6	0.917	0.009	0.000	-0.442	
+zestink	zestink	zestoxin	0.473	0.085	39.6	0.143	0.326	0.000	0.064	
+zestink	zestink	zestplate	0.622	0.110	9.4	0.143	0.104	0.059	0.196	
+zincoil	zincoil	zincrawl	0.438	0.215	20.5	0.429	0.322	0.000	-0.501	
+zincoil	zincrawl	zincrampart	0.487	0.107	12.3	0.000	0.330	0.000	0.082	
+zirbud	zirbud	zircopine	0.491	0.107	24.4	0.667	0.300	0.000	-0.238	
+zodiweb	zodiweb	zodispin	0.457	0.086	34.6	0.200	0.342	0.000	0.014	
+zodiweb	zodiweb	zodivolt	0.687	0.099	6.7	0.200	0.035	0.288	0.281	

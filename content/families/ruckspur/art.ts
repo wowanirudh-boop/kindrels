@@ -5,6 +5,7 @@ import {
   claws,
   el,
   form,
+  glowRim,
   lf,
   limb,
   lw,
@@ -14,6 +15,7 @@ import {
   po,
   provenance,
   px,
+  rayFrill,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -293,11 +295,14 @@ const ruckblaze = form({
   hook: 'a lean kick-fighter caught mid-kick, knee high, its shins plated with glowing ember scales and flame-tip scales on the tail',
 });
 
-/** A sunflower frill: radiating petals around a green disk. */
-function frill(x: number, y: number, R0: number, R1: number, n: number) {
-  const out = [];
+/**
+ * A sun-petal frill rooted behind the head and neck: a gold radiant ray fan, with broad petals
+ * between angles a0 and a1 (degrees) laid over it, and a pale inner fan at the root.
+ */
+function frill(x: number, y: number, R0: number, R1: number, n: number, a0: number, a1: number) {
+  const out = [rayFrill('accent', [x, y], R0 * 1.55, R1 * 1.08, a0 - 10, a1 + 10, n - 2)];
   for (let i = 0; i < n; i++) {
-    const a = ((360 / n) * i * Math.PI) / 180;
+    const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180;
     out.push(
       sub(
         lf(
@@ -306,14 +311,14 @@ function frill(x: number, y: number, R0: number, R1: number, n: number) {
           r(y + Math.sin(a) * R0),
           r(x + Math.cos(a) * R1),
           r(y + Math.sin(a) * R1),
-          20,
+          22,
           0,
         ),
         0.45,
       ),
     );
   }
-  out.push(ci('extra', x, y, R0 + 4));
+  out.push(sub(rayFrill('second', [x, y], R0 * 0.6, R0 * 1.5, a0, a1, n - 2), 0.4));
   return out;
 }
 
@@ -363,6 +368,7 @@ const ruckpetal = form({
         [-30, -148, -46, -160],
       ]),
       el('base', -8, -110, 48, 38, -52),
+      glowRim('accent', -8, -110, 48, 38, 10, 190, 300),
       chest(18, -110, 24, 36, -40),
     ),
     px(
@@ -373,7 +379,7 @@ const ruckpetal = form({
       ...leg([4, -90], [30, -60], [20, -16], 23, 'second'),
       sub(lf('extra', 24, -42, -4, -54, 15, 3), 0.45),
     ),
-    px('frill', 'head', 5, { surface: 'glossy', role: 'hook' }, ...frill(34, -168, 26, 64, 12)),
+    px('frill', 'head', 5, { surface: 'glossy', role: 'hook' }, ...frill(28, -164, 26, 72, 8, 135, 330)),
     px(
       'arm',
       'armN',

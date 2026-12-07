@@ -37,7 +37,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'base: a small round snail with a big head; a coiled brass shell with one flared bowl-rim lip and a short spire',
+        'base: a small round snail hunched under a big upright shell, its big head resting low at the front; one flared bowl-rim lip and a short spire',
       anatomy: ['shell', 'noLegs'],
     },
     {
@@ -48,7 +48,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['metal'],
-      change: 'longer foot and a raised neck; a second flared bowl-rim ridge grows along the whorl',
+      change:
+        'stretched out in a long glide: a longer foot, the shell laid back and the neck lifted high; a second flared bowl-rim ridge grows along the whorl',
       anatomy: ['shell', 'noLegs'],
     },
     {
@@ -60,7 +61,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal'],
       change:
-        'large, with a taller stepped spire and two rim ridges; the rear of the foot lifts into a padded striker club',
+        'large and reared tall up a column of foot, the taller stepped spire pointing skyward with two rim ridges; the rear of the foot cocks a padded striker club',
       anatomy: ['shell', 'noLegs', 'tail'],
     },
   ],

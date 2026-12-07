@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'water'],
       change:
-        'base: a small wide crab with a cluster of three salt cubes on its carapace and one raised claw',
+        'base: a small wide crab crouched low, a cluster of three salt cubes on its carapace and one claw held up in guard',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'water'],
       change:
-        'the salt crust builds up into a tall spire of stacked salt cubes on the carapace, like a small fort; the heavy claws are studded with salt cubes',
+        'stands up high on long arched legs; the salt crust builds into a tall spire of stacked salt cubes, like a small fort, and the huge salt-studded claw is raised overhead',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

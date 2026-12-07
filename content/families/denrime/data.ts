@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   denrime:
     'A rock hyrax of the frozen waterfall: frost-pale fur, padded feet, and a cluster of ice crystals growing from a grey rock slab on its back.',
   dendricle:
-    'Bigger and heavier with a taller crystal crown. When the waterfall freezes, Denrimes sleep in heaps under it and wake with new crystals.',
+    'Bigger and up on long braced forelegs like a sentinel, head raised on a longer snout. When the waterfall freezes, Denrimes sleep in heaps under it and wake with new crystals.',
 };

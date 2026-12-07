@@ -15,8 +15,10 @@ import {
   pc,
   provenance,
   px,
+  scarBrow,
   sub,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'maulbruin';
@@ -27,7 +29,7 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A forearm from the elbow to a paw with long curved ivory climbing claws pointing along `ang`. */
-const forearm = (e: XY, p: XY, r: number, ang: number) => {
+const forearm = (e: XY, p: XY, r: number, ang: number, bound = 2) => {
   const a = (ang * Math.PI) / 180;
   const c = Math.cos(a);
   const s = Math.sin(a);
@@ -37,6 +39,8 @@ const forearm = (e: XY, p: XY, r: number, ang: number) => {
   ];
   return [
     ca('base', e[0], e[1], p[0], p[1], r, r * 0.9),
+    // Fighting cue: the forearm bound in broad ivory wraps up to the paw.
+    ...wraps('extra', e, p, r, { n: bound, from: 0.35, to: 0.75, band: Math.max(12, r * 0.62) }),
     sub(el('base', p[0] + c * r * 0.3, p[1] + s * r * 0.3, r * 1.05, r * 0.85, ang), 0.5),
     lw(`M${tip(0.9, -0.4)[0]} ${tip(0.9, -0.4)[1]}L${tip(0.3, -0.3)[0]} ${tip(0.3, -0.3)[1]}`, 0.7),
     ...claws('extra', [tip(0.95, -0.55), tip(1.1, 0), tip(0.95, 0.55)], r * 1.05, ang + 20, 0.4),
@@ -156,14 +160,15 @@ const maulbruin = form({
       }),
     ),
     px('chest', 'body', 4, { ...fur, role: 'hook' }, ...chest(20, -112, 42, 40, 34, 13, 7, 14)),
-    px('head', 'head', 5, fur, ...head(18, -176, 40)),
+    px('head', 'head', 5, fur, ...head(18, -176, 40), ...scarBrow('second', [44, -188], 14)),
     px(
       'arm',
       'armN',
       6,
       fur,
-      ca('base', 42, -100, 54, -78, 15, 14),
-      ...forearm([54, -78], [64, -54], 14, 60),
+      // Guard: the near paw raised to the chin, elbow tucked low.
+      ca('base', 40, -104, 62, -86, 15, 14),
+      ...forearm([62, -86], [80, -118], 14, -55),
     ),
   ],
   eyes: {
@@ -198,8 +203,8 @@ const maulshine = form({
       1,
       ...limb({
         hip: [-26, -78],
-        knee: [-36, -44],
-        ankle: [-40, -16],
+        knee: [-46, -46],
+        ankle: [-56, -16],
         thigh: 26,
         shin: 18,
         fill: 'base',
@@ -214,14 +219,14 @@ const maulshine = form({
       1,
       fur,
       ca('base', -40, -160, -66, -126, 22, 20),
-      ...forearm([-66, -126], [-58, -192], 20, -85),
+      ...forearm([-66, -126], [-58, -192], 20, -85, 1),
     ),
     px(
       'body',
       'body',
       2,
       fur,
-      el('base', -12, -122, 54, 80, -4),
+      el('base', -6, -122, 54, 80, 10),
       lw('M-46 -164Q-58 -124 -44 -82', 0.7),
       sub(tuft('base', [-40, -186], [-64, -170], 4, 30), 0.4),
     ),
@@ -231,8 +236,8 @@ const maulshine = form({
       3,
       ...limb({
         hip: [18, -76],
-        knee: [26, -44],
-        ankle: [30, -16],
+        knee: [36, -46],
+        ankle: [42, -16],
         thigh: 28,
         shin: 19,
         fill: 'base',
@@ -241,28 +246,37 @@ const maulshine = form({
         claws: 'extra',
       }),
     ),
-    px('sunburst', 'body', 4, { ...fur, role: 'hook' }, ...chest(12, -146, 58, 58, 52, 19, 13, 26, true)),
-    px('head', 'head', 5, fur, ...head(10, -214, 36), ln('M-10 -238Q4 -246 20 -242')),
+    px('sunburst', 'body', 4, { ...fur, role: 'hook' }, ...chest(20, -144, 58, 58, 52, 19, 13, 26, true)),
+    px(
+      'head',
+      'head',
+      5,
+      fur,
+      ...head(26, -204, 36),
+      ln('M6 -228Q20 -236 36 -232'),
+      ...scarBrow('second', [50, -216], 16),
+    ),
     px(
       'arm',
       'armN',
       6,
       fur,
-      ca('base', 44, -118, 80, -104, 24, 22),
-      ...forearm([80, -104], [104, -150], 22, -62),
+      // Guard: a long jab held out level with the chin, bound to the elbow.
+      ca('base', 44, -118, 84, -100, 24, 22),
+      ...forearm([84, -100], [100, -158], 22, -66),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [14, -226],
-      [34, -226],
+      [30, -216],
+      [50, -216],
     ],
     size: 21,
     iris: 'accent',
   },
-  head: [10, -214],
-  mouth: [48, -200],
+  head: [26, -204],
+  mouth: [64, -190],
   center: [-4, -124],
   motion: motion('sway', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'claws'],

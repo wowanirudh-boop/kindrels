@@ -105,12 +105,12 @@ const legs = (hips: XY[], drop: number, lr = 5.5) =>
   );
 
 /** The banded yellow abdomen, curving down and back from the thorax. */
-const abdomen = (a: XY, b: XY, r0: number, r1: number) =>
+const abdomen = (a: XY, b: XY, r0: number, r1: number, size = 0.1) =>
   px(
     'abdomen',
     'body',
     3,
-    { surface: 'fur', marking: { kind: 'bands', fill: 'second', n: 3, size: 0.1, angle: -40 } },
+    { surface: 'fur', marking: { kind: 'bands', fill: 'second', n: 3, size, angle: -40 } },
     ca('base', a[0], a[1], b[0], b[1], r0, r1),
     sub(
       tuft('base', [b[0] + r1 * 0.3, b[1] - r1 * 0.3], [b[0] - r1 * 1.2, b[1] + r1 * 1.2], 3, r1 * 1.6),
@@ -130,87 +130,43 @@ const thorax = (x: number, y: number, rx: number, ry: number) =>
     sub(tuft('second', [x - rx * 0.4, y + ry * 0.2], [x - rx * 1.1, y + ry * 0.5], 3, ry * 0.9), 0.45),
   );
 
-const dynamoth = form({
-  id: 'dynamoth',
-  family,
-  plan: 'moth',
-  cls: 'm',
-  palette,
-  surface: 'matte',
-  pieces: [
-    px(
-      'wingF',
-      'wingF',
-      1,
-      {},
-      pa('base', 'M18 -128Q14 -200 58 -238Q94 -208 68 -156Q48 -124 26 -112Z'),
-      zig([30, -208], [66, -172], 3, 7, 14),
-      lw('M22 -124Q34 -180 56 -226', 0.6),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      2,
-      ...legs(
-        [
-          [22, -104],
-          [10, -100],
-          [0, -98],
-        ],
-        46,
-      ),
-    ),
-    px(
-      'hindwing',
-      'wingN',
-      3,
-      {},
-      pa('base', 'M-2 -112Q-70 -138 -110 -112Q-118 -70 -80 -54Q-40 -68 -4 -102Z'),
-      ...eyespot(-74, -96, 15),
-      lw('M-4 -108Q-50 -104 -96 -76', 0.6),
-    ),
-    abdomen([-2, -108], [-48, -64], 21, 14),
-    px(
-      'wing',
-      'wingN',
-      5,
-      { role: 'hook' },
-      pa('base', 'M4 -124Q-28 -208 -90 -240Q-126 -232 -128 -192Q-120 -146 -2 -114Z'),
-      zig([-60, -224], [-86, -142], 4, 9, 16),
-      mk(pa('second', 'M-90 -240Q-126 -232 -128 -192Q-125 -170 -116 -158Q-112 -190 -84 -226Z')),
-      lw('M0 -122Q-50 -172 -96 -228', 0.6),
-      lw('M-2 -118Q-60 -148 -122 -172', 0.6),
-    ),
-    thorax(14, -120, 24, 22),
-    px(
-      'head',
-      'head',
-      7,
-      { surface: 'fur' },
-      ...antenna([46, -160], [74, -214], 22, 12),
-      ...antenna([34, -162], [22, -216], 20, 11),
-      ci('second', 42, -140, 24),
-      sub(tuft('extra', [36, -122], [52, -106], 3, 26), 0.45),
-    ),
-  ],
-  eyes: {
-    style: 'compound',
-    at: [
-      [48, -146],
-      [61, -141],
-    ],
-    size: 22,
-    iris: 'accent',
-  },
-  head: [42, -140],
-  mouth: [60, -126],
-  center: [-20, -130],
-  motion: motion('hover', 'swoop', 0.7, 0.04),
-  anatomy: ['wings', 'floating', 'legs'],
-  hook: 'broad yellow wings with a zigzag storm band and storm-eye spots',
-  batch: 'p03',
-  dx: 4,
-});
+/**
+ * A wing blade through root `a`, tip `b` and the trailing corner `c`, each edge bowed outward
+ * from the wing's centre by its own factor (leading a→b, outer b→c, trailing c→a).
+ */
+function blade(a: XY, b: XY, c: XY, k: [number, number, number] = [0.22, 0.3, 0.12]): string {
+  const g: XY = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
+  const q = (p: XY, t: XY, f: number) => {
+    const m: XY = [(p[0] + t[0]) / 2, (p[1] + t[1]) / 2];
+    return `${r(m[0] + (m[0] - g[0]) * f)} ${r(m[1] + (m[1] - g[1]) * f)}`;
+  };
+  return `M${a[0]} ${a[1]}Q${q(a, b, k[0])} ${b[0]} ${b[1]}Q${q(b, c, k[1])} ${c[0]} ${c[1]}Q${q(c, a, k[2])} ${a[0]} ${a[1]}Z`;
+}
+
+const lerp = (p: XY, q: XY, t: number): XY => [r(p[0] + (q[0] - p[0]) * t), r(p[1] + (q[1] - p[1]) * t)];
+
+/**
+ * A forewing: the yellow blade, a slate storm band zigzagging across it from the leading edge to
+ * the trailing edge, a dark slate tip margin, and two veins from the root.
+ */
+function forewing(
+  a: XY,
+  b: XY,
+  c: XY,
+  band: number,
+  w: number,
+  k?: [number, number, number],
+  tip = 0.2,
+): Prim[] {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [
+    pa('base', blade(a, b, c, k)),
+    zig(lerp(a, b, band), lerp(c, b, band - 0.1), 3, w * 0.5, w),
+    mk(ci('second', b[0], b[1], r(L * tip))),
+    lw(`M${a[0]} ${a[1]}L${lerp(a, b, 0.72).join(' ')}`, 0.6),
+    lw(`M${a[0]} ${a[1]}L${lerp(a, lerp(b, c, 0.5), 0.7).join(' ')}`, 0.6),
+  ];
+}
 
 const dynaflit = form({
   id: 'dynaflit',
@@ -225,8 +181,7 @@ const dynaflit = form({
       'wingF',
       1,
       {},
-      pa('base', 'M16 -118Q8 -178 46 -204Q78 -184 62 -140Q44 -112 24 -104Z'),
-      lw('M20 -114Q30 -160 44 -194', 0.6),
+      ...forewing([14, -124], [14, -224], [-16, -140], 0.5, 14, [0.3, 0.4, 0.15], 0.14),
     ),
     pc(
       'legs',
@@ -234,11 +189,11 @@ const dynaflit = form({
       2,
       ...legs(
         [
-          [22, -88],
-          [10, -84],
-          [0, -82],
+          [22, -84],
+          [10, -80],
+          [0, -78],
         ],
-        38,
+        34,
       ),
     ),
     px(
@@ -246,51 +201,124 @@ const dynaflit = form({
       'wingN',
       3,
       {},
-      pa('base', 'M-2 -100Q-56 -120 -88 -98Q-94 -62 -64 -50Q-32 -62 -4 -90Z'),
-      lw('M-4 -96Q-40 -92 -70 -70', 0.6),
+      pa('base', blade([-4, -112], [-68, -112], [-48, -64], [0.25, 0.4, 0.2])),
+      lw('M-4 -110L-44 -94', 0.6),
     ),
-    abdomen([-2, -96], [-38, -62], 25, 17),
+    abdomen([-4, -98], [-30, -58], 28, 18),
     px(
       'wing',
       'wingN',
       5,
       { role: 'hook' },
-      pa('base', 'M4 -112Q-24 -178 -72 -206Q-106 -198 -106 -162Q-100 -128 -2 -102Z'),
-      zig([-46, -192], [-72, -124], 3, 8, 16),
-      lw('M0 -110Q-36 -150 -74 -196', 0.6),
-      lw('M-2 -106Q-50 -126 -100 -146', 0.6),
+      ...forewing([0, -122], [-38, -232], [-84, -140], 0.5, 17, [0.3, 0.4, 0.15], 0.14),
     ),
-    thorax(14, -108, 26, 24),
+    thorax(10, -104, 28, 26),
     px(
       'head',
       'head',
       7,
       { surface: 'fur' },
-      ...antenna([54, -150], [86, -206], 24, 13),
-      ...antenna([40, -154], [26, -210], 22, 12),
-      ci('second', 46, -128, 30),
-      sub(tuft('extra', [38, -106], [58, -90], 3, 30), 0.45),
+      ...antenna([52, -146], [90, -200], 24, 13),
+      ...antenna([40, -150], [56, -212], 22, 12),
+      ci('second', 40, -118, 32),
+      sub(tuft('extra', [32, -94], [52, -78], 3, 30), 0.45),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [54, -134],
-      [70, -128],
+      [48, -124],
+      [65, -118],
     ],
     size: 26,
     iris: 'accent',
   },
-  head: [46, -128],
-  mouth: [66, -112],
-  center: [-14, -116],
+  head: [40, -118],
+  mouth: [62, -100],
+  center: [-6, -110],
   motion: motion('hover', 'swoop', 0.8, 0.045),
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'small rounded yellow wings with one zigzag storm band',
+  hook: 'a chubby fuzzy moth with small rounded yellow wings held closed over its back, one zigzag storm band',
   batch: 'p03',
-  k: 1.1,
+  k: 1.08,
+  dx: -2,
+  dy: 6,
+});
+
+const dynamoth = form({
+  id: 'dynamoth',
+  family,
+  plan: 'moth',
+  cls: 'm',
+  palette,
+  surface: 'matte',
+  pieces: [
+    px(
+      'wingF',
+      'wingF',
+      1,
+      {},
+      ...forewing([14, -146], [-96, -214], [-40, -142], 0.48, 14, [0.24, 0.32, 0.14]),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      2,
+      ...legs(
+        [
+          [30, -112],
+          [18, -108],
+          [6, -106],
+        ],
+        34,
+      ),
+    ),
+    px(
+      'hindwing',
+      'wingN',
+      3,
+      {},
+      pa('base', blade([-6, -122], [-80, -72], [-14, -88], [0.3, 0.45, 0.25])),
+      ...eyespot(-44, -96, 14),
+      lw('M-6 -120L-56 -88', 0.6),
+    ),
+    abdomen([2, -126], [-70, -120], 24, 14, 0.16),
+    px(
+      'wing',
+      'wingN',
+      5,
+      { role: 'hook' },
+      ...forewing([20, -132], [-120, -94], [-36, -164], 0.5, 16, [0.22, 0.32, 0.12]),
+    ),
+    thorax(22, -130, 26, 22),
+    px(
+      'head',
+      'head',
+      7,
+      { surface: 'fur' },
+      ...antenna([62, -158], [104, -194], 18, 12),
+      ...antenna([52, -162], [80, -210], 16, 11),
+      ci('second', 54, -138, 24),
+      sub(tuft('extra', [48, -120], [62, -106], 3, 20), 0.45),
+    ),
+  ],
+  eyes: {
+    style: 'compound',
+    at: [
+      [60, -144],
+      [73, -139],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
+  head: [54, -138],
+  mouth: [72, -124],
+  center: [-20, -128],
+  motion: motion('hover', 'swoop', 0.7, 0.04),
+  anatomy: ['wings', 'floating', 'legs'],
+  hook: 'a sleek hawkmoth gliding with its pointed storm-banded forewings swept back, storm-eye spots on every wing',
+  batch: 'p03',
   dx: 4,
-  dy: 10,
 });
 
 const dynastorm = form({
@@ -306,9 +334,9 @@ const dynastorm = form({
       'wingF',
       1,
       {},
-      pa('base', 'M18 -132Q16 -214 68 -252Q108 -220 80 -164Q54 -128 26 -116Z'),
-      zig([32, -216], [74, -176], 3, 8, 15),
-      lw('M22 -128Q36 -190 64 -240', 0.6),
+      pa('base', 'M14 -142Q60 -150 92 -134Q86 -96 96 -60Q104 -40 112 -30Q90 -36 76 -58Q56 -88 30 -104Z'),
+      ...forewing([20, -168], [116, -228], [98, -146], 0.48, 15, [0.2, 0.3, 0.15]),
+      spark(122, -234, 12),
     ),
     pc(
       'legs',
@@ -316,12 +344,12 @@ const dynastorm = form({
       2,
       ...legs(
         [
-          [22, -106],
-          [10, -102],
-          [0, -100],
+          [20, -132],
+          [12, -126],
+          [4, -122],
         ],
-        50,
-        7,
+        38,
+        8,
       ),
     ),
     px(
@@ -331,57 +359,53 @@ const dynastorm = form({
       {},
       pa(
         'base',
-        'M-2 -114Q-84 -146 -128 -116Q-136 -82 -108 -64Q-122 -34 -140 -4Q-112 -12 -88 -50Q-46 -66 -4 -104Z',
+        'M-4 -142Q-60 -150 -98 -128Q-100 -92 -96 -62Q-104 -40 -118 -18Q-92 -26 -78 -54Q-54 -86 -20 -104Z',
       ),
-      ...eyespot(-84, -98, 16),
-      lw('M-4 -110Q-60 -106 -104 -74', 0.6),
-      lw('M-90 -58Q-108 -34 -128 -12', 0.6),
+      ...eyespot(-64, -114, 16),
+      lw('M-6 -136Q-50 -122 -84 -96', 0.6),
+      lw('M-82 -62Q-96 -40 -112 -24', 0.6),
+      spark(-120, -14, 12),
     ),
-    abdomen([-2, -110], [-52, -60], 22, 14),
+    abdomen([0, -138], [-20, -84], 22, 13, 0.15),
     px(
       'wing',
       'wingN',
       5,
       { role: 'hook' },
-      pa('base', 'M4 -126Q-30 -216 -102 -252Q-142 -244 -144 -200Q-138 -150 -2 -116Z'),
-      zig([-66, -236], [-98, -146], 4, 10, 17),
-      mk(pa('second', 'M-102 -252Q-142 -244 -144 -200Q-141 -176 -132 -162Q-128 -200 -96 -238Z')),
-      lw('M0 -124Q-56 -180 -108 -240', 0.6),
-      lw('M-2 -120Q-66 -154 -138 -180', 0.6),
-      spark(-150, -232, 14),
-      spark(-122, -24, 12),
+      ...forewing([0, -160], [-120, -232], [-102, -138], 0.5, 18, [0.2, 0.3, 0.15]),
+      spark(-126, -238, 13),
     ),
-    thorax(14, -122, 26, 24),
+    thorax(10, -152, 26, 28),
     px(
       'head',
       'head',
       7,
       { surface: 'fur' },
-      ...antenna([48, -164], [80, -222], 24, 13),
-      ...antenna([36, -166], [26, -226], 22, 12),
-      ci('second', 44, -142, 25),
-      sub(tuft('extra', [38, -124], [54, -108], 3, 28), 0.45),
+      ...antenna([42, -200], [80, -236], 22, 12),
+      ...antenna([30, -204], [24, -246], 20, 11),
+      ci('second', 32, -180, 24),
+      sub(tuft('extra', [26, -160], [42, -146], 3, 26), 0.45),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [50, -148],
-      [64, -143],
+      [38, -186],
+      [51, -181],
     ],
     size: 22,
     iris: 'accent',
   },
-  head: [44, -142],
-  mouth: [62, -128],
-  center: [-24, -130],
+  head: [32, -180],
+  mouth: [50, -166],
+  center: [-4, -140],
   motion: motion('hover', 'swoop', 0.6, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'wide storm-banded wings whose hindwings sweep into long swallow tails, crackling with sparks',
+  hook: 'wings thrown wide open in a storm-banded X, the hindwings sweeping into long swallow tails, crackling with sparks',
   batch: 'p03',
-  k: 0.9,
-  dx: 22,
-  dy: -4,
+  k: 0.86,
+  dx: 2,
+  dy: -2,
 });
 
 export default {
