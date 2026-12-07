@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  el,
-  feathers,
-  form,
-  lf,
-  lw,
-  mk,
-  motion,
-  pc,
-  provenance,
-  px,
-  sub,
-} from '../../art/plans/kit';
+import { ca, ci, el, feathers, form, lf, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bitternook';
 /** Slate cap and back, white face and belly, red eyes and legs, dusk-plum plumes. */
@@ -45,8 +31,14 @@ const wing = (sx: number, sy: number, tx: number, ty: number, w: number) => {
   return [
     ...feathers('extra', [mx, my], a - 8, a + 6, 3, len * 0.66, w * 0.42),
     lf('base', sx, sy, r1(sx + (tx - sx) * 0.82), r1(sy + (ty - sy) * 0.82), w, 6),
-    sub(lf('base', sx - 4, sy + 6, r1(sx + (tx - sx) * 0.45), r1(sy + (ty - sy) * 0.45 + 6), w * 0.7, 4), 0.5),
-    lw(`M${r1(sx - 10)} ${r1(sy + 14)}Q${r1(mx + 8)} ${r1(my + 4)} ${r1(sx + (tx - sx) * 0.6)} ${r1(sy + (ty - sy) * 0.6 + 12)}`, 0.6),
+    sub(
+      lf('base', sx - 4, sy + 6, r1(sx + (tx - sx) * 0.45), r1(sy + (ty - sy) * 0.45 + 6), w * 0.7, 4),
+      0.5,
+    ),
+    lw(
+      `M${r1(sx - 10)} ${r1(sy + 14)}Q${r1(mx + 8)} ${r1(my + 4)} ${r1(sx + (tx - sx) * 0.6)} ${r1(sy + (ty - sy) * 0.6 + 12)}`,
+      0.6,
+    ),
   ];
 };
 
@@ -84,7 +76,19 @@ const bitternook = form({
     ),
     pc('legs', 'legFN', 4, ...leg([8, -66], [16, -38], [10, -8])),
     px('wing', 'wingN', 5, { surface: 'fur' }, ...wing(36, -126, -88, -92, 46)),
-    px('plumes', 'crest', 6, { role: 'hook' }, ...plumes([34, -164], [[-46, -152], [-30, -126]])),
+    px(
+      'plumes',
+      'crest',
+      6,
+      { role: 'hook' },
+      ...plumes(
+        [34, -164],
+        [
+          [-46, -152],
+          [-30, -126],
+        ],
+      ),
+    ),
     px('head', 'head', 7, { surface: 'fur' }, ...head(56, -140, 34)),
     pc('bill', 'jaw', 8, ...bill(82, -138, 46, 19)),
   ],
@@ -137,7 +141,14 @@ const bitternight = form({
       'crest',
       7,
       { role: 'hook' },
-      ...plumes([34, -212], [[-58, -202], [-48, -176], [-30, -150]]),
+      ...plumes(
+        [34, -212],
+        [
+          [-58, -202],
+          [-48, -176],
+          [-30, -150],
+        ],
+      ),
     ),
     px(
       'head',

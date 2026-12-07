@@ -42,7 +42,13 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number, fl: number, dir: 1 | -1 =
     ground: -2,
   }),
   sub(
-    tuft('base', [r1(ankle[0] + dir * fl * 0.42), -12], [r1(ankle[0] + dir * fl * 0.46), -3], 3, r1(fl * 0.55)),
+    tuft(
+      'base',
+      [r1(ankle[0] + dir * fl * 0.42), -12],
+      [r1(ankle[0] + dir * fl * 0.46), -3],
+      3,
+      r1(fl * 0.55),
+    ),
     0.4,
   ),
 ];
@@ -94,7 +100,10 @@ const head = (x: number, y: number, s: number) => [
   el('base', x, y, 32 * s, 23 * s, -4),
   sub(el('base', x + 26 * s, y + 8 * s, 21 * s, 14 * s, -4), 0.5),
   mk(el('second', x - 4 * s, y + 16 * s, 26 * s, 10 * s, -8)),
-  lw(`M${r1(x + 44 * s)} ${r1(y + 8 * s)}Q${r1(x + 24 * s)} ${r1(y + 16 * s)} ${r1(x + 2 * s)} ${r1(y + 12 * s)}`, 0.8),
+  lw(
+    `M${r1(x + 44 * s)} ${r1(y + 8 * s)}Q${r1(x + 24 * s)} ${r1(y + 16 * s)} ${r1(x + 2 * s)} ${r1(y + 12 * s)}`,
+    0.8,
+  ),
   sub(ci('extra', r1(x + 40 * s), r1(y - 2 * s), 5), 0.3),
   sub(ci('base', r1(x - 18 * s), r1(y - 2 * s), r1(7 * s)), 0.45),
 ];

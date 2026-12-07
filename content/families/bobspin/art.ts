@@ -6,7 +6,6 @@ import {
   el,
   form,
   jointLeg,
-  lf,
   lw,
   motion,
   pa,
@@ -43,7 +42,9 @@ const paddle = (root: XY, tip: XY, w: number, hairs = true) => {
   if (hairs) {
     // Hairs hang from the lower edge of the paddle.
     const h = at(0.7);
-    out.push(sub(tuft('second', [h[0], r1(h[1] + w * 0.25)], [h[0], r1(h[1] + w * 0.25 + 12)], 4, r1(l * 0.5)), 0.4));
+    out.push(
+      sub(tuft('second', [h[0], r1(h[1] + w * 0.25)], [h[0], r1(h[1] + w * 0.25 + 12)], 4, r1(l * 0.5)), 0.4),
+    );
   }
   return out;
 };
@@ -65,7 +66,10 @@ const mandibles = (x: number, y: number, s: number) =>
   );
 
 /** A short clubbed antenna. */
-const antenna = (a: XY, b: XY) => [ca('extra', a[0], a[1], b[0], b[1], 5, 5), sub(el('extra', b[0], b[1], 8, 6, -40), 0.4)];
+const antenna = (a: XY, b: XY) => [
+  ca('extra', a[0], a[1], b[0], b[1], 5, 5),
+  sub(el('extra', b[0], b[1], 8, 6, -40), 0.4),
+];
 
 const bobspin = form({
   id: 'bobspin',
@@ -100,20 +104,8 @@ const bobspin = form({
       lw('M30 -126Q-26 -136 -86 -96', 0.6),
       lw('M22 -104Q-28 -112 -74 -80', 0.6),
     ),
-    pc(
-      'pronotum',
-      'body',
-      3,
-      sub(el('base', 50, -98, 30, 44, 12), 0.55),
-      lw('M40 -136Q54 -120 54 -94', 0.6),
-    ),
-    pc(
-      'paddles',
-      'legBN',
-      4,
-      ...paddle([-30, -38], [-106, -36], 30),
-      ...paddle([16, -34], [-30, -14], 26),
-    ),
+    pc('pronotum', 'body', 3, sub(el('base', 50, -98, 30, 44, 12), 0.55), lw('M40 -136Q54 -120 54 -94', 0.6)),
+    pc('paddles', 'legBN', 4, ...paddle([-30, -38], [-106, -36], 30), ...paddle([16, -34], [-30, -14], 26)),
     px(
       'head',
       'head',
@@ -206,20 +198,8 @@ const bobwhirl = form({
       lw('M38 -108Q-16 -118 -84 -84', 0.6),
       lw('M30 -90Q-18 -98 -74 -70', 0.6),
     ),
-    pc(
-      'pronotum',
-      'body',
-      3,
-      sub(el('base', 58, -86, 28, 38, 12), 0.55),
-      lw('M50 -120Q62 -106 62 -84', 0.6),
-    ),
-    pc(
-      'paddles',
-      'legBN',
-      4,
-      ...paddle([-20, -34], [-104, -30], 34),
-      ...paddle([24, -30], [-26, -12], 28),
-    ),
+    pc('pronotum', 'body', 3, sub(el('base', 58, -86, 28, 38, 12), 0.55), lw('M50 -120Q62 -106 62 -84', 0.6)),
+    pc('paddles', 'legBN', 4, ...paddle([-20, -34], [-104, -30], 34), ...paddle([24, -30], [-26, -12], 28)),
     px(
       'head',
       'head',

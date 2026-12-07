@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Bellowpip (rosy pelican) and Brontegale (storm frigatebird) are the batch\'s other birds; Bitternook is hunched and slate with white plumes, no pouch and no huge wings.',
+    "Roster: Bellowpip (rosy pelican) and Brontegale (storm frigatebird) are the batch's other birds; Bitternook is hunched and slate with white plumes, no pouch and no huge wings.",
     'Archetypes avoided: a crow or raven with a witch-hat crest; a hooded owl-like dark bird; a crane with a red crown.',
   ],
   nameNotes: 'Bittern (a reed heron) + nook (where it hides); bittern + night.',

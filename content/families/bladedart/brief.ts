@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'second',
   shapeCues: {
     air: 'four swept wings spread in a V, hovering with the legs tucked',
-    metal: 'straight-edged steel blade wings with a bevel groove and a brass spot, banded like forged segments',
+    metal:
+      'straight-edged steel blade wings with a bevel groove and a brass spot, banded like forged segments',
   },
   hook: 'four steel blade wings with a fuller groove and a brass wing spot',
   anchors: [

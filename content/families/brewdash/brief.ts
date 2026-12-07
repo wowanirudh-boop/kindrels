@@ -37,7 +37,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fire', 'water'],
-      change: 'base: a young crested lizard in mid-sprint with a low flame-tipped sail and a single crest lobe',
+      change:
+        'base: a young crested lizard in mid-sprint with a low flame-tipped sail and a single crest lobe',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {

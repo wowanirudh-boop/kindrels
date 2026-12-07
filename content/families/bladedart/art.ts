@@ -105,7 +105,10 @@ const legs = (x: number, y: number, s: number) => [
 /** The face plate under the compound eyes, with a mouth line. */
 const face = (x: number, y: number, s: number) => [
   sub(el('second', x, y, 20 * s, 12 * s, -32), 0.5),
-  lw(`M${r1(x - 4 * s)} ${r1(y + 8 * s)}Q${r1(x + 6 * s)} ${r1(y + 6 * s)} ${r1(x + 14 * s)} ${r1(y - 4 * s)}`, 0.7),
+  lw(
+    `M${r1(x - 4 * s)} ${r1(y + 8 * s)}Q${r1(x + 6 * s)} ${r1(y + 6 * s)} ${r1(x + 14 * s)} ${r1(y - 4 * s)}`,
+    0.7,
+  ),
 ];
 
 const bladedart = form({
