@@ -15,6 +15,7 @@ import { ROLL_MAX, ROLL_MIN, STAGE_LIMIT } from '../core/constants';
 import { computeDamage } from '../core/damage';
 import type { CoreEvent, Who } from '../core/events';
 import { effectiveSpeed } from '../core/order';
+import { recoversFromExhaustion } from '../core/stamina';
 import { activeKindrels, type BattleState, isAble, type KindrelState, maxHp, slotOf } from '../core/state';
 import {
   caltropsDamage,
@@ -48,14 +49,8 @@ import {
 } from '../field/weather';
 import { effectiveness } from '../types/effectiveness';
 import type { BlockCause, EffectEvent } from './events';
-import type { EffectHost } from './host';
-import {
-  type EffectRegistry,
-  type Handler,
-  type HookName,
-  orderHandlers,
-  type PassiveHooks,
-} from './registry';
+import { type EffectHost, type FeatureHost, NO_FEATURES } from './host';
+import { type EffectRegistry, type Handler, type HookName, orderHandlers } from './registry';
 import {
   BOUND_DIVISOR,
   CONFUSION_HIT,
@@ -68,12 +63,15 @@ import {
   VENOM_DIVISOR,
   volatileTurns,
 } from './statuses';
+import { talentHandlers } from './talents';
 
 /** What the runtime needs from the core. */
 export interface CorePort {
   readonly state: BattleState;
   readonly data: BattleData;
   readonly format: BattleFormat;
+  /** Battle features for Call effect kinds (track T13); absent means none. */
+  readonly features?: FeatureHost;
   emit(e: CoreEvent | EffectEvent): void;
   faint(ks: KindrelState, by: KindrelState | null): void;
 }
@@ -84,8 +82,10 @@ export interface HitMods {
   terrain: number;
   screens: number;
   hook: number;
-  /** Multiplier on the defender's defence stat (sandstorm, snow). */
+  /** Multiplier on the defender's defence stat (sandstorm, snow, talents). */
   defenceMul: number;
+  /** Multiplier on the attacker's attacking stat (talents). */
+  attackMul: number;
 }
 
 /** A target a move landed on, and the damage it took. */
@@ -118,6 +118,10 @@ export class EffectRuntime implements EffectHost {
     return this.port.format;
   }
 
+  get features(): FeatureHost {
+    return this.port.features ?? NO_FEATURES;
+  }
+
   private who(ks: KindrelState): Who {
     return { side: ks.side, slot: slotOf(this.state, ks), uid: ks.k.uid };
   }
@@ -128,6 +132,10 @@ export class EffectRuntime implements EffectHost {
 
   roll(pct: number): boolean {
     return pct >= 100 || this.rng.chance(Math.max(0, pct), 100);
+  }
+
+  int(lo: number, hi: number): number {
+    return lo >= hi ? lo : this.rng.int(lo, hi);
   }
 
   // ---- battle start -------------------------------------------------------------------
@@ -147,24 +155,8 @@ export class EffectRuntime implements EffectHost {
   // ---- passive hooks ------------------------------------------------------------------
 
   /** One Kindrel's talent handlers for a hook, in handler order. */
-  private talentHandlers<K extends HookName>(ks: KindrelState, hook: K) {
-    const hs: Handler<{ spec: EffectSpec; fn: NonNullable<PassiveHooks[K]> }>[] = [];
-    let seq = 0;
-    for (const t of ks.k.talents)
-      for (const spec of t.effects) {
-        const fn = this.registry.has(spec.kind) ? this.registry.get(spec.kind).hooks?.[hook] : undefined;
-        if (fn)
-          hs.push({
-            order: this.registry.get(spec.kind).order,
-            speed: 0,
-            side: ks.side,
-            slot: 0,
-            seq: seq,
-            value: { spec, fn: fn as NonNullable<PassiveHooks[K]> },
-          });
-        seq++;
-      }
-    return orderHandlers(hs).map((h) => h.value);
+  talentHandlers<K extends HookName>(ks: KindrelState, hook: K) {
+    return talentHandlers(this.registry, ks, hook);
   }
 
   isAirborne(ks: KindrelState): boolean {
@@ -272,14 +264,19 @@ export class EffectRuntime implements EffectHost {
     for (const [id, c] of Object.entries(f.sides[target.side]))
       if (c && SIDE_CONDITIONS[id as SideConditionId].screen === category) screens *= screenMul(this.format);
     let hook = 1;
-    for (const { spec, fn } of this.talentHandlers(user, 'modifyDamage'))
-      hook *= fn(spec, { user, target, moveType });
+    const ctx = { user, target, moveType, category };
+    for (const { spec, fn } of this.talentHandlers(user, 'modifyDamage')) hook *= fn(spec, ctx);
+    let attackMul = 1;
+    for (const { spec, fn } of this.talentHandlers(user, 'modifyAttackStat')) attackMul *= fn(spec, ctx);
+    let defenceMul = weatherDefenceMul(w, target.k.types, category);
+    for (const { spec, fn } of this.talentHandlers(target, 'modifyDefenceStat')) defenceMul *= fn(spec, ctx);
     return {
       weather: weatherDamageMul(w, moveType),
       terrain: terrainDamageMul(currentTerrain(f), moveType, this.isGrounded(user), this.isGrounded(target)),
       screens,
       hook,
-      defenceMul: weatherDefenceMul(w, target.k.types, category),
+      defenceMul,
+      attackMul,
     };
   }
 
@@ -431,6 +428,32 @@ export class EffectRuntime implements EffectHost {
     if (!isAble(user)) return;
     user.guardingAlly = true;
     this.emit({ kind: 'guardAlly', who: this.who(user) });
+  }
+
+  changeStamina(target: KindrelState, amount: number): void {
+    if (!isAble(target)) return;
+    const k = target.k;
+    const next = Math.max(0, Math.min(k.staminaMax, k.stamina + amount));
+    const delta = next - k.stamina;
+    if (delta === 0) return;
+    k.stamina = next;
+    this.emit({ kind: 'staminaChange', who: this.who(target), amount: delta, stamina: next });
+    if (next === 0 && !target.exhausted) {
+      target.exhausted = true;
+      this.emit({ kind: 'exhausted', who: this.who(target) });
+    } else if (target.exhausted && recoversFromExhaustion(next)) {
+      target.exhausted = false;
+      this.emit({ kind: 'recovered', who: this.who(target) });
+    }
+  }
+
+  revive(target: KindrelState, amount: number): void {
+    if (isAble(target)) return;
+    target.k.hp = Math.max(1, Math.min(maxHp(target), amount));
+    target.k.status = null;
+    target.sleepTurns = 0;
+    target.sleepByFoe = false;
+    this.emit({ kind: 'revive', who: this.who(target), hp: target.k.hp });
   }
 
   // ---- entering and leaving -----------------------------------------------------------

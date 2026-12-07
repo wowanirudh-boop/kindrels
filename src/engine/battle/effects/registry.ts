@@ -10,7 +10,7 @@
  */
 import type { BattleData, BattleSetup, SideId } from '../../../contracts/battle';
 import type { TypeId } from '../../../contracts/ids';
-import type { EffectSpec, MoveDef } from '../../../contracts/move';
+import type { EffectSpec, MoveCategory, MoveDef } from '../../../contracts/move';
 import type { MajorStatusId } from '../../../contracts/statuses';
 import type { KindrelState } from '../core/state';
 import type { EffectHost } from './host';
@@ -37,6 +37,14 @@ export interface DamageHookContext {
   user: KindrelState;
   target: KindrelState;
   moveType: TypeId | null;
+  /** The hit's category (absent for callers that predate it). */
+  category?: Exclude<MoveCategory, 'status'>;
+}
+
+/** What a move-level talent hook sees: the holder and the move it uses (null for Strain). */
+export interface MoveHookContext {
+  holder: KindrelState;
+  move: MoveDef | null;
 }
 
 /** Passive hooks a talent's effects can subscribe to. Each takes its own spec first. */
@@ -49,6 +57,30 @@ export interface PassiveHooks {
   modifyDamage?(spec: EffectSpec, ctx: DamageHookContext): number;
   /** Multiplier on the holder's Speed. */
   modifySpeed?(spec: EffectSpec, holder: KindrelState): number;
+  /** The holder's stamina cost for a move, transformed (track T13). */
+  modifyStaminaCost?(spec: EffectSpec, cost: number, ctx: MoveHookContext): number;
+  /** The holder's end-of-turn stamina regeneration, transformed. */
+  modifyStaminaRegen?(spec: EffectSpec, regen: number, holder: KindrelState): number;
+  /** Multiplier on the hit chance of the holder's moves. */
+  modifyAccuracy?(spec: EffectSpec, ctx: MoveHookContext): number;
+  /** Crit stages added to the holder's moves. */
+  modifyCritStage?(spec: EffectSpec, ctx: MoveHookContext): number;
+  /** Priority added to the holder's moves. */
+  modifyPriority?(spec: EffectSpec, ctx: MoveHookContext): number;
+  /** Multiplier on the holder's attacking stat when it hits. */
+  modifyAttackStat?(spec: EffectSpec, ctx: DamageHookContext): number;
+  /** Multiplier on the holder's defending stat when it is hit (`ctx.user` is the attacker). */
+  modifyDefenceStat?(spec: EffectSpec, ctx: DamageHookContext): number;
+  /** Change to the holder's stamina pool at battle start (summed, clamped to ±20). */
+  staminaPool?(spec: EffectSpec): number;
+}
+
+/** Hooks a kind has on the move whose effect list holds it (read when the move strikes). */
+export interface MoveHooks {
+  /** Crit stages the move adds. */
+  critStage?(spec: EffectSpec): number;
+  /** The move strikes a number of times in [min, max] (rolled once per target). */
+  hits?(spec: EffectSpec): readonly [number, number];
 }
 export type HookName = keyof PassiveHooks;
 
@@ -64,6 +96,7 @@ export interface EffectKindDef {
   /** Applies once per use (after all targets) rather than once per target hit. */
   readonly once?: boolean;
   readonly hooks?: PassiveHooks;
+  readonly moveHooks?: MoveHooks;
 }
 
 /** One subscribed handler, with the keys that order it. */
@@ -130,13 +163,17 @@ export class EffectRegistry {
     return [...this.defs.keys()].sort();
   }
 
+  /** Problems with one spec used from `source`, without a location prefix. */
+  problems(spec: EffectSpec, source: EffectSource): string[] {
+    const def = this.defs.get(spec.kind);
+    if (!def) return [`unknown effect kind "${spec.kind}"`];
+    if (!def.sources.includes(source)) return [`effect kind "${spec.kind}" is not allowed on a ${source}`];
+    return def.validate(spec).map((m) => `${spec.kind}: ${m}`);
+  }
+
   /** Problems with one spec used from `source`; `where` prefixes each message. */
   validate(spec: EffectSpec, source: EffectSource, where: string): string[] {
-    const def = this.defs.get(spec.kind);
-    if (!def) return [`${where}: unknown effect kind "${spec.kind}"`];
-    if (!def.sources.includes(source))
-      return [`${where}: effect kind "${spec.kind}" is not allowed on a ${source}`];
-    return def.validate(spec).map((m) => `${where}: ${spec.kind}: ${m}`);
+    return this.problems(spec, source).map((m) => `${where}: ${m}`);
   }
 
   validateAll(specs: readonly EffectSpec[] | undefined, source: EffectSource, where: string): string[] {
