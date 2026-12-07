@@ -1,19 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import {
-  ca,
-  ci,
-  form,
-  lf,
-  lw,
-  motion,
-  pa,
-  pc,
-  provenance,
-  px,
-  sub,
-  tube,
-  tuft,
-} from '../../art/plans/kit';
+import { ca, ci, form, lf, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'candlecap';
 /** Ghost-white wax, lavender gills, acid-green marsh gas and spores, plum gill shadow. */
