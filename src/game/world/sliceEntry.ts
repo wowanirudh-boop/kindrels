@@ -12,6 +12,9 @@ import type Phaser from 'phaser';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
+import { CANOPY_HABITATS } from '../../../content/regions/canopy/habitats/stand-ins';
+import { CANOPY_REGION } from '../../../content/regions/canopy/region';
+import { CANOPY_TRIGGERS } from '../../../content/regions/canopy/world/scripts';
 import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/slice';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
@@ -70,10 +73,12 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
   const day = int('day', 0);
   const flags = memoryHandle<FlagState>({});
   let world0 = initialWorldState(start);
+  // A start inside a region's area books that region's expedition first.
+  const canopy = area.meta.regionId === CANOPY_REGION.id;
   if (area.meta.regionId === TIDEWATER_REGION.id) {
     world0 = startExpedition(world0, TIDEWATER_REGION.id);
     flags.value[TIDEWATER_BOOKED_FLAG as never] = true;
-  }
+  } else if (canopy) world0 = startExpedition(world0, CANOPY_REGION.id);
   const world = memoryHandle<WorldState>(world0);
   const inventory = memoryInventory((params.get('items') ?? '').split(',').filter(Boolean));
   const quiet = params.get('quiet') === '1';
@@ -81,7 +86,8 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
     inventory.add(HUSH_CHARM, 1);
     (inventory.active() as Set<ItemId>).add(HUSH_CHARM);
   }
-  const travelItems = TIDEWATER_REGION.travelItems;
+  const region = canopy ? CANOPY_REGION : TIDEWATER_REGION;
+  const travelItems = region.travelItems;
   const caps = () => capabilitiesFrom((id) => inventory.count(id) > 0, travelItems);
 
   if (typeof window !== 'undefined')
@@ -108,11 +114,11 @@ export async function startSlice(game: Phaser.Game, params: URLSearchParams): Pr
         rng: createRng(seed),
         seed,
         clock: { minuteOfDay: () => hour * 60, day: () => day, alwaysDay: () => false },
-        habitats: TIDEWATER_HABITATS,
-        triggers: [...HUB_TRIGGERS, ...TIDEWATER_TRIGGERS],
+        habitats: canopy ? CANOPY_HABITATS : TIDEWATER_HABITATS,
+        triggers: [...HUB_TRIGGERS, ...(canopy ? CANOPY_TRIGGERS : TIDEWATER_TRIGGERS)],
         travelItems,
         hushCharmId: HUSH_CHARM,
-        digTable: () => REGION_EXCAVATION[TIDEWATER_REGION.id] as DigTable,
+        digTable: () => REGION_EXCAVATION[region.id] as DigTable,
       });
       installWorldSystemsTestApi(systems, launcher.requests);
       return systems;
