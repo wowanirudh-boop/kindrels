@@ -105,19 +105,26 @@ interface Crab {
   teeth: number;
   extras: Prim[];
   fossil: Prim[];
-  big: number;
-  small: number;
+  /** Walking legs (hip, knee, foot): far side splays back, near side splays forward. */
+  legsF: XY[][];
+  legsN: XY[][];
+  /** Claws: wrist point, scale and rotation (fingers point along the rotation). */
+  clawN: [XY, number, number];
+  clawF: [XY, number, number];
+  /** Face centre x (the crab faces right). */
+  fx: number;
   k: number;
+  dx?: number;
   hook: string;
   eyes: 'bead' | 'stern';
+  stalk: number;
 }
-
-/** Face centre: the crab faces right, so the face and chelae sit right of the carapace middle. */
-const FX = 30;
 
 function crab(o: Crab) {
   const y = o.y;
+  const FX = o.fx;
   const legT = 9;
+  const big = o.clawN[1] > o.clawF[1] * 1.4;
   return form({
     id: o.id,
     family,
@@ -127,62 +134,10 @@ function crab(o: Crab) {
     palette,
     surface: 'chitin',
     pieces: [
-      pc(
-        'legsF',
-        'legBF',
-        1,
-        ...leg(
-          [
-            [-o.w * 0.7, y - 10],
-            [-o.w - 14, y - o.h - 22],
-            [-o.w - 34, y - 6],
-            [-o.w - 30, -7],
-          ],
-          legT,
-        ),
-        ...leg(
-          [
-            [-o.w * 0.5, y - 4],
-            [-o.w + 4, y - o.h - 38],
-            [-o.w - 14, y + 8],
-            [-o.w - 8, -7],
-          ],
-          legT,
-        ),
-        ...leg(
-          [
-            [-o.w * 0.3, y],
-            [-o.w * 0.6, y - o.h - 44],
-            [-o.w * 0.78, y + 14],
-            [-o.w * 0.72, -7],
-          ],
-          legT,
-        ),
-      ),
-      pc(
-        'legs',
-        'legBN',
-        2,
-        ...leg(
-          [
-            [o.w * 0.5, y - 4],
-            [o.w + 6, y - o.h - 32],
-            [o.w + 26, y + 6],
-            [o.w + 22, -7],
-          ],
-          legT,
-        ),
-        ...leg(
-          [
-            [o.w * 0.3, y],
-            [o.w * 0.66, y - o.h - 42],
-            [o.w * 0.86, y + 14],
-            [o.w * 0.8, -7],
-          ],
-          legT,
-        ),
-      ),
+      pc('legsF', 'legBF', 1, ...o.legsF.flatMap((l) => leg(l, legT))),
+      pc('legs', 'legBN', 2, ...o.legsN.flatMap((l) => leg(l, legT))),
       px('fossil', 'crest', 3, { surface: 'stone', role: 'hook' }, ...o.fossil),
+      px('clawF', 'armF', 3.5, stone, ...claw([FX - 4, y - 14], o.clawF[0], o.clawF[1], o.clawF[2])),
       px(
         'shell',
         'body',
@@ -200,29 +155,23 @@ function crab(o: Crab) {
         'head',
         'head',
         5,
-        ca('base', FX - 10, y - o.h + 8, FX - 14, y - o.h - 22, 7, 6.5),
-        ca('base', FX + 12, y - o.h + 8, FX + 16, y - o.h - 22, 7, 6.5),
+        ca('base', FX - 12, y - o.h + 8, FX - 16, y - o.h - o.stalk, 7, 6.5),
+        ca('base', FX + 12, y - o.h + 8, FX + 16, y - o.h - o.stalk, 7, 6.5),
         sub(po('second', FX - 10, y - 4, FX + 12, y - 4, FX + 6, y + 6, FX - 4, y + 6), 0.45),
       ),
-      px('clawF', 'armF', 6, stone, ...claw([FX - 26, y - 12], [FX - 50, y - o.h - 18], o.small, -72)),
       px(
         'claw',
         'armN',
         7,
-        { surface: 'stone', ...(o.big > o.small * 1.4 ? { role: 'feature' as const } : {}) },
-        ...claw(
-          [FX + 30, y - 12],
-          [FX + 62 + (o.big - 1) * 40, y - o.h - 14 + (o.big - 1) * 30],
-          o.big,
-          -108,
-        ),
+        { surface: 'stone', ...(big ? { role: 'feature' as const } : {}) },
+        ...claw([FX + 30, y - 12], o.clawN[0], o.clawN[1], o.clawN[2]),
       ),
     ],
     eyes: {
       style: o.eyes,
       at: [
-        [FX - 14, y - o.h - 28],
-        [FX + 16, y - o.h - 28],
+        [FX - 16, y - o.h - o.stalk - 6],
+        [FX + 16, y - o.h - o.stalk - 6],
       ],
       size: 22,
     },
@@ -233,46 +182,123 @@ function crab(o: Crab) {
     anatomy: ['claws', 'legs', 'shell'],
     hook: o.hook,
     k: o.k,
+    dx: o.dx,
   });
 }
+
+/** A carapace that splays its legs outward: a knee raised to the shell rim, then out and down. */
+const fan = (side: 1 | -1, y: number, hips: number[], knees: XY[], feet: number[]): XY[][] =>
+  hips.map((hx, i) => [
+    [hx * side, y - 6],
+    [(knees[i] as XY)[0] * side, (knees[i] as XY)[1]],
+    [(feet[i] as number) * side, -7],
+  ]);
 
 const fossipinch = crab({
   id: 'fossipinch',
   cls: 's',
-  w: 84,
-  h: 44,
+  w: 66,
+  h: 40,
   y: -40,
   teeth: 3,
-  fossil: [outcrop(-86, -70, -84, -112, -60, -140, -26, -134, -18, -74), ...ammonite(-56, -106, 30)],
-  extras: [lw('M-70 -58L-58 -46', 0.6)],
-  big: 0.86,
-  small: 0.8,
+  fx: 14,
+  stalk: 34,
+  fossil: [outcrop(-70, -64, -68, -118, -46, -150, -14, -140, -6, -70), ...ammonite(-40, -108, 28)],
+  extras: [lw('M-56 -54L-46 -44', 0.6)],
+  legsF: fan(
+    -1,
+    -40,
+    [40, 26, 10],
+    [
+      [84, -76],
+      [62, -70],
+      [36, -62],
+    ],
+    [108, 84, 52],
+  ),
+  legsN: fan(
+    1,
+    -40,
+    [44, 28],
+    [
+      [86, -72],
+      [60, -64],
+    ],
+    [104, 74],
+  ),
+  clawN: [[70, -60], 0.84, -24],
+  clawF: [[52, -104], 0.7, -52],
   k: 0.92,
-  hook: 'a wide, low crab with an ammonite fossil set in a stone outcrop on its carapace',
+  hook: 'a low crab with legs splayed wide and an ammonite fossil set in a stone outcrop on its carapace',
   eyes: 'bead',
 });
+
+/** A broken stone spire rising from the carapace. */
+const spire = (x: number, y: number, w: number, h: number, lean: number) =>
+  po(
+    'base',
+    x - w,
+    y,
+    x - w * 0.6 + lean * 0.5,
+    y - h * 0.7,
+    x + lean,
+    y - h,
+    x + w * 0.5 + lean * 0.6,
+    y - h * 0.8,
+    x + w,
+    y,
+  );
 
 const fossiclast = crab({
   id: 'fossiclast',
   cls: 'm',
-  w: 90,
-  h: 60,
-  y: -44,
+  w: 74,
+  h: 56,
+  y: -54,
   teeth: 4,
-  fossil: [outcrop(-88, -86, -86, -128, -62, -154, -28, -148, -20, -90), ...ammonite(-58, -120, 30)],
-  extras: [
-    ...ammonite(70, -70, 13, 2, true),
-    ...ammonite(-62, -62, 12, 2, true),
-    lw('M8 -104L18 -84L10 -60', 0.7),
+  fx: 10,
+  stalk: 22,
+  fossil: [
+    spire(-58, -96, 18, 96, -14),
+    spire(-30, -100, 16, 74, 6),
+    spire(-4, -102, 12, 50, 10),
+    outcrop(-76, -90, -74, -124, -52, -146, -22, -138, -14, -94),
+    ...ammonite(-46, -118, 26),
   ],
-  big: 1.3,
-  small: 0.8,
-  k: 0.84,
-  hook: 'a broken boulder carapace with three ammonite spirals and one huge crushing claw',
+  extras: [
+    ...ammonite(48, -80, 13, 2, true),
+    ...ammonite(-52, -74, 12, 2, true),
+    lw('M2 -106L12 -88L4 -66', 0.7),
+  ],
+  legsF: fan(
+    -1,
+    -54,
+    [50, 34, 16],
+    [
+      [92, -108],
+      [74, -100],
+      [46, -88],
+    ],
+    [112, 92, 62],
+  ),
+  legsN: fan(
+    1,
+    -54,
+    [50, 30],
+    [
+      [92, -100],
+      [66, -92],
+    ],
+    [110, 80],
+  ),
+  clawN: [[64, -150], 1.25, -82],
+  clawF: [[40, -132], 0.78, -100],
+  k: 0.86,
+  hook: 'a tall broken boulder carapace with stone spires and fossil spirals, one huge crushing claw raised high',
   eyes: 'stern',
 });
 
 export default {
-  provenance: provenance('content/families/fossipinch/brief.ts', 'p04', 1),
+  provenance: provenance('content/families/fossipinch/brief.ts', 'p04', 2),
   arts: [fossipinch, fossiclast],
 } satisfies FormArtModule;

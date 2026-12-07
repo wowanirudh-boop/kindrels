@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('dukehop'),
-  version: 1,
+  version: 2,
   concept:
     'A boxing mountain hare with woolly red-brown fur that crackles with static and big charcoal fist-paws; it spars on the terrace walls.',
   inspiration: [
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting', 'electric'],
-      change: 'base: a woolly leveret sitting on its long hind feet with its fist-paws up',
+      change: 'base: a woolly leveret crouched low like a loaf on its long hind feet, ears laid back along its back, fist-paws tucked under the chin',
       anatomy: ['legs', 'jaws', 'hands'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'electric'],
       change:
-        'rises onto its hind legs in a boxing stance, one fist jabbing forward; adds a woolly ruff on the chest',
+        'rises upright onto its hind legs in a sparring stance, feet apart and ears straight up, one fist jabbing straight out; adds a woolly ruff on the chest',
       anatomy: ['legs', 'jaws', 'hands'],
     },
     {
@@ -64,7 +64,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'electric'],
       change:
-        'a burly hare-boxer with heavy shoulders; adds a fur crest, and its ear tips and crest throw yellow zigzag sparks',
+        'a burly hare-boxer caught in a leaping kick: leaning back on one leg, the other foot driving forward, long ears streaming back; adds heavy shoulders and a fur crest, and its ear tips and crest throw yellow zigzag sparks',
       anatomy: ['legs', 'jaws', 'hands'],
     },
   ],

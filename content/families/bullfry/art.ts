@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import { el, feathers, form, lf, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bullfry';
@@ -145,6 +145,58 @@ const bullfry = form({
   hook: 'a jutting upturned spout jaw under a huge eye',
 });
 
+/**
+ * Tilts a stage drawn level: every prim, piece marking and socket turns by `deg` degrees about
+ * `pivot` (negative lifts the snout). Paths here use only absolute M, L, Q, C and Z commands.
+ */
+function tilt(deg: number, pivot: XY) {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  const P = ([x, y]: XY): XY => {
+    const dx = x - pivot[0];
+    const dy = y - pivot[1];
+    return [r1(pivot[0] + dx * c - dy * s), r1(pivot[1] + dx * s + dy * c)];
+  };
+  const prim = (p: Prim): Prim => {
+    if (typeof p.d === 'string') {
+      const nums = p.d.match(/-?(?:\d+\.?\d*|\.\d+)/g) ?? [];
+      let i = 0;
+      let x = 0;
+      const d = p.d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, () => {
+        const k = i++;
+        if (k % 2 === 0) {
+          x = Number(nums[k]);
+          const [nx] = P([x, Number(nums[k + 1])]);
+          return String(nx);
+        }
+        return String(P([x, Number(nums[k])])[1]);
+      });
+      return { ...p, d };
+    }
+    const d = [...p.d];
+    const pts = p.k === 'poly' ? d.length / 2 : p.k === 'capsule' || p.k === 'leaf' ? 2 : 1;
+    for (let i = 0; i < pts; i++) {
+      const [nx, ny] = P([d[2 * i] as number, d[2 * i + 1] as number]);
+      d[2 * i] = nx;
+      d[2 * i + 1] = ny;
+    }
+    if (p.k === 'ellipse') d[4] = ((d[4] as number | undefined) ?? 0) + deg;
+    return { ...p, d };
+  };
+  return {
+    P,
+    piece: (pc0: ArtPiece): ArtPiece => ({
+      ...pc0,
+      prims: pc0.prims.map(prim),
+      ...(pc0.marking ? { marking: { ...pc0.marking, angle: (pc0.marking.angle ?? 0) + deg } } : {}),
+    }),
+  };
+}
+
+/** Bullspout is drawn level, then tilted snout-up into its aiming pose. */
+const aim = tilt(-24, [0, -74]);
+
 const bullspout = form({
   id: 'bullspout',
   family,
@@ -154,20 +206,20 @@ const bullspout = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFan(-84, -74, 31, 38)),
+    pc('tail', 'tail2', 1, ...tailFan(-86, -74, 40, 40)),
     px(
       'dorsal',
       'crest',
       2,
       { role: 'feature' },
-      pa('base', 'M-20 -104L-40 -134L-64 -126L-84 -84L-54 -92Z'),
-      sub(lf('extra', -42, -130, -62, -124, 10, 0), 0.4),
+      pa('base', 'M-18 -104L-44 -140L-70 -134L-92 -84L-56 -94Z'),
+      sub(lf('extra', -44, -134, -66, -128, 12, 0), 0.4),
       ...rays(
         [-38, -100],
         [
-          [-40, -128],
-          [-60, -122],
-          [-76, -94],
+          [-44, -132],
+          [-64, -126],
+          [-82, -92],
         ],
       ),
     ),
@@ -175,65 +227,72 @@ const bullspout = form({
       'anal',
       'tail1',
       2,
-      pa('base', 'M-20 -44L-42 -16L-64 -22L-84 -64L-54 -56Z'),
-      sub(lf('extra', -44, -20, -62, -26, 10, 0), 0.4),
+      pa('base', 'M-18 -44L-44 -10L-70 -16L-92 -64L-56 -54Z'),
+      sub(lf('extra', -46, -16, -66, -22, 12, 0), 0.4),
       ...rays(
         [-38, -48],
         [
-          [-42, -20],
-          [-62, -26],
+          [-44, -16],
+          [-64, -22],
         ],
       ),
     ),
-    pelvic(10, -42, 14),
+    pelvic(8, -42, 14),
     px(
       'body',
       'body',
       3,
-      { belly: { fill: 'second', depth: 0.4 }, marking: bars(4, [0.1, 0, 0.74, 0.66]) },
+      { belly: { fill: 'second', depth: 0.42 }, marking: bars(4, [0.08, 0, 0.72, 0.62]) },
       pa(
         'base',
-        'M84 -92C64 -108 30 -112 -20 -108C-60 -104 -82 -90 -92 -74C-82 -58 -60 -44 -20 -40C30 -38 64 -50 84 -66Z',
+        'M84 -94C64 -108 30 -112 -20 -106C-60 -102 -84 -90 -96 -74C-84 -60 -60 -46 -20 -42C30 -38 64 -50 84 -64Z',
       ),
       ...scales(
         [
-          [-60, 20, -96],
-          [-66, 20, -80],
-          [-56, 14, -64],
+          [-62, 20, -94],
+          [-68, 20, -78],
+          [-58, 14, -62],
         ],
         6,
         7,
       ),
-      lw('M-76 -76Q-30 -70 24 -76', 0.6),
+      lw('M-80 -74Q-30 -70 24 -76', 0.6),
+    ),
+    pc('mouth', 'head', 3.4, pa('extra', 'M44 -72L126 -104L144 -84L126 -70Z')),
+    px(
+      'jaw',
+      'head',
+      3.6,
+      { surface: 'glossy' },
+      pa('second', 'M30 -44C62 -42 106 -50 134 -66L146 -86L128 -74C102 -72 74 -72 46 -72Z'),
+      lw('M48 -54Q90 -56 126 -70', 0.55),
     ),
     px(
       'head',
       'head',
       4,
-      { role: 'hook', belly: { fill: 'second', depth: 0.32 } },
-      pa('base', 'M18 -108C58 -114 98 -102 114 -86L98 -78C82 -62 58 -48 32 -42C14 -60 10 -90 18 -108Z'),
-      sub(pa('second', 'M30 -38C66 -40 104 -58 124 -98L112 -102L96 -88C80 -76 56 -66 32 -62Z'), 0.5),
-      lw('M26 -104Q12 -76 34 -44', 0.9),
-      lw('M38 -98Q28 -80 36 -60', 0.6),
+      { role: 'hook', belly: { fill: 'second', depth: 0.3 } },
+      pa('base', 'M18 -108C56 -120 100 -116 128 -106L122 -98C100 -92 72 -82 46 -72L36 -44C16 -62 10 -90 18 -108Z'),
+      lw('M26 -104Q12 -76 34 -46', 0.9),
+      lw('M38 -98Q28 -80 38 -62', 0.6),
     ),
-    px('fin', 'wingN', 3.6, {}, ...pectoral(36, -70, 56, 24)),
-  ],
+    px('fin', 'wingN', 3.7, {}, ...pectoral(34, -70, 56, 24)),
+  ].map(aim.piece),
   eyes: {
-    style: 'wide',
-    at: [
-      [70, -90],
-      [86, -92],
-    ],
+    style: 'keen',
+    at: [aim.P([66, -94]), aim.P([84, -96])],
     size: 22,
     iris: 'accent',
   },
-  head: [62, -80],
-  mouth: [118, -94],
-  center: [-6, -74],
-  dy: 6,
+  head: aim.P([62, -84]),
+  mouth: aim.P([128, -84]),
+  center: aim.P([-6, -74]),
+  k: 0.9,
+  dx: 4,
+  dy: -12,
   motion: motion('swim', 'lunge', 0.45, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a long upturned spout jaw on a sleek, flat-backed archer body',
+  hook: 'a gaping upturned spout jaw on a sleek archer body tilted up to aim',
 });
 
 const bullarcher = form({
@@ -245,82 +304,102 @@ const bullarcher = form({
   palette,
   surface: 'glossy',
   pieces: [
-    pc('tail', 'tail2', 1, ...tailFan(-86, -84, 32, 50)),
+    pc('tail', 'tail2', 1, ...tailFan(-90, -86, 40, 46)),
     px(
       'dorsal',
       'crest',
       2,
       { role: 'feature' },
-      pa('base', 'M14 -140L10 -210L-6 -146L-20 -218L-34 -142L-48 -208L-58 -134L-74 -186L-88 -110L-40 -122Z'),
-      sub(lf2(10, -206), 0.4),
-      sub(lf2(-20, -214), 0.4),
-      sub(lf2(-48, -204), 0.4),
+      pa(
+        'base',
+        'M2 -150L-6 -196L-20 -152L-30 -194L-40 -148L-56 -184L-62 -142L-76 -170L-80 -134C-110 -150 -140 -140 -172 -168C-166 -140 -136 -120 -100 -112L-60 -120Z',
+      ),
+      sub(lf2(-6, -192), 0.4),
+      sub(lf2(-30, -190), 0.4),
+      sub(lf2(-56, -180), 0.4),
       ...rays(
-        [-30, -128],
+        [-80, -128],
         [
-          [8, -196],
-          [-18, -204],
-          [-46, -194],
-          [-70, -178],
+          [-120, -146],
+          [-150, -160],
+        ],
+        0.5,
+      ),
+      ...rays(
+        [-30, -140],
+        [
+          [-8, -186],
+          [-30, -184],
+          [-54, -174],
+          [-74, -162],
+        ],
+        0.5,
+      ),
+    ),
+    px(
+      'anal',
+      'tail1',
+      2,
+      { role: 'feature' },
+      pa('base', 'M-20 -30C-60 -26 -120 -34 -166 -2C-148 -32 -122 -44 -98 -62L-60 -54Z'),
+      ...rays(
+        [-50, -40],
+        [
+          [-110, -16],
+          [-148, -8],
         ],
         0.5,
       ),
     ),
     pc(
-      'anal',
-      'tail1',
-      2,
-      pa('base', 'M-24 -34L-46 -8L-68 -14L-90 -64L-54 -50Z'),
-      ...rays(
-        [-42, -38],
-        [
-          [-46, -12],
-          [-66, -18],
-        ],
-      ),
+      'pelvic',
+      'wingN',
+      2.5,
+      lf('accent', 14, -30, -12, 22, 13, 4),
+      lw('M10 -24Q2 -2 -8 14', 0.5),
     ),
-    pelvic(0, -30, 16),
     px(
       'body',
       'body',
       3,
-      { belly: { fill: 'second', depth: 0.36 }, marking: bars(5, [0.08, 0, 0.74, 0.64]) },
+      { belly: { fill: 'second', depth: 0.34 }, marking: bars(5, [0.08, 0, 0.74, 0.62]) },
       pa(
         'base',
-        'M60 -128C40 -152 0 -154 -32 -142C-70 -128 -88 -108 -94 -86C-86 -60 -62 -28 -20 -24C24 -20 56 -40 70 -70Z',
+        'M64 -126C36 -158 -14 -162 -48 -142C-80 -124 -94 -104 -98 -86C-90 -60 -62 -28 -20 -24C24 -20 56 -40 70 -72Z',
       ),
       ...scales(
         [
-          [-62, 14, -122],
-          [-72, 14, -102],
-          [-70, 14, -82],
-          [-58, 6, -62],
+          [-62, 14, -128],
+          [-74, 14, -108],
+          [-76, 14, -88],
+          [-64, 6, -68],
+          [-48, 0, -48],
         ],
         6,
         8,
       ),
-      lw('M-82 -86Q-34 -80 20 -92', 0.6),
+      lw('M-84 -88Q-34 -82 20 -94', 0.6),
     ),
     px(
       'head',
       'head',
       4,
       { role: 'hook', belly: { fill: 'second', depth: 0.25 } },
-      pa('base', 'M-2 -146C36 -162 78 -142 102 -112L90 -102C76 -86 52 -70 24 -60C2 -84 -6 -120 -2 -146Z'),
+      pa('base', 'M-4 -156C34 -168 80 -140 104 -110L92 -100C78 -84 52 -68 24 -58C2 -84 -10 -122 -4 -156Z'),
       sub(
         pa(
           'second',
-          'M12 -72C10 -46 28 -28 58 -32C88 -38 108 -72 120 -122L110 -124L90 -104C74 -88 46 -78 12 -72Z',
+          'M12 -70C10 -40 30 -20 62 -26C92 -34 112 -70 122 -120L112 -122L92 -102C76 -86 46 -76 12 -70Z',
         ),
         0.5,
       ),
-      lw('M22 -60Q60 -58 96 -92', 0.7),
-      lw('M26 -48Q66 -46 104 -84', 0.7),
-      lw('M38 -36Q74 -38 108 -70', 0.7),
-      lw('M6 -142Q-8 -104 14 -66', 0.9),
-      lw('M20 -132Q8 -108 18 -84', 0.6),
+      lw('M22 -58Q60 -56 98 -90', 0.7),
+      lw('M26 -46Q66 -44 106 -82', 0.7),
+      lw('M38 -34Q74 -36 110 -68', 0.7),
+      lw('M4 -150Q-10 -106 14 -64', 0.9),
+      lw('M18 -138Q6 -110 18 -84', 0.6),
     ),
-    px('fin', 'wingN', 3.6, {}, ...pectoral(26, -86, 64, 28)),
+    px('fin', 'wingN', 3.6, {}, ...pectoral(26, -84, 70, 30)),
   ],
   eyes: {
     style: 'keen',
@@ -328,16 +407,18 @@ const bullarcher = form({
       [58, -120],
       [76, -122],
     ],
-    size: 22,
+    size: 24,
     iris: 'accent',
   },
   head: [54, -104],
-  mouth: [116, -120],
-  center: [-10, -84],
-  dy: 4,
+  mouth: [118, -118],
+  center: [-10, -86],
+  k: 0.78,
+  dx: 12,
+  dy: -18,
   motion: motion('swim', 'lunge', 0.4, 0.03),
   anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-  hook: 'a long jutting spout jaw over a ribbed throat pouch, behind a humped nape',
+  hook: 'a long jutting spout jaw over a ribbed throat pouch, behind a humped, spined nape',
 });
 
 /** A gold spine tip. */
@@ -346,6 +427,6 @@ function lf2(x: number, y: number): Prim {
 }
 
 export default {
-  provenance: provenance('content/families/bullfry/brief.ts', 'P01', 1),
+  provenance: provenance('content/families/bullfry/brief.ts', 'P01', 2),
   arts: [bullfry, bullspout, bullarcher],
 } satisfies FormArtModule;

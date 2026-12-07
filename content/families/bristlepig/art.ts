@@ -15,6 +15,7 @@ import {
   provenance,
   px,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -59,6 +60,55 @@ function tusk(x: number, y: number, h: number, back: number, w: number) {
   );
 }
 
+/**
+ * A swept-back bristle mane: spikes along a quadratic spine (p0, ctrl, p2), tallest at `peak`
+ * (0..1 along the spine), each tip leaning back by `lean` of its height.
+ */
+function mane(p0: XY, c: XY, p2: XY, n: number, h: number, peak: number, lean: number) {
+  const at = (t: number): XY => [
+    (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p2[0],
+    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p2[1],
+  ];
+  const tan = (t: number): XY => {
+    const dx = 2 * (1 - t) * (c[0] - p0[0]) + 2 * t * (p2[0] - c[0]);
+    const dy = 2 * (1 - t) * (c[1] - p0[1]) + 2 * t * (p2[1] - c[1]);
+    const l = Math.hypot(dx, dy) || 1;
+    return [dx / l, dy / l];
+  };
+  // Height profile: rises to the peak, then falls away.
+  const prof = (t: number) => (t < peak ? Math.sin((Math.PI / 2) * (t / peak)) : Math.cos((Math.PI / 2) * ((t - peak) / (1 - peak))) * 0.8 + 0.2);
+  const off = (t: number, up: number, back: number) => {
+    const [x, y] = at(t);
+    const [tx, ty] = tan(t);
+    // The spine runs from front to back, so the outward normal is (ty, -tx) rotated to point up.
+    const nx = ty;
+    const ny = -tx;
+    const s = ny < 0 ? 1 : -1;
+    return `${r(x + nx * up * s + tx * back)} ${r(y + ny * up * s + ty * back)}`;
+  };
+  let d = `M${off(0, -8, 0)}`;
+  for (let i = 0; i < n; i++) {
+    const t0 = i / n;
+    const t1 = (i + 1) / n;
+    const tm = t0 + (t1 - t0) * 0.45;
+    const hh = h * (0.25 + 0.75 * prof(tm));
+    d += `L${off(tm, hh, hh * lean)}L${off(t1, hh * 0.22, 0)}`;
+  }
+  d += `L${off(1, -8, 0)}Z`;
+  return pa('second', d);
+}
+
+/** Pale piglet stripes running along the back (clipped to the body). */
+const stripes = (rows: [number, number, number, number][]) =>
+  rows.map(([x0, x1, y, arch]) =>
+    mk(
+      pa(
+        'accent',
+        `M${x0} ${y}Q${r((x0 + x1) / 2)} ${y - arch} ${x1} ${y - 4}L${x1} ${y + 8}Q${r((x0 + x1) / 2)} ${y - arch + 24} ${x0} ${y + 12}Z`,
+      ),
+    ),
+  );
+
 const bristlepig = form({
   id: 'bristlepig',
   family,
@@ -72,73 +122,70 @@ const bristlepig = form({
       'legsF',
       'legFF',
       1,
-      ...leg([26, -58], [30, -34], [28, -16], 15, 11),
-      ...leg([-74, -62], [-82, -36], [-76, -16], 17, 11),
+      ...leg([20, -40], [24, -24], [22, -10], 12, 10),
+      ...leg([-56, -42], [-60, -24], [-56, -10], 14, 10),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      ca('base', -88, -96, -108, -110, 7, 6),
-      sub(tuft('second', [-106, -108], [-120, -116], 3, 14), 0.45),
+      pa('base', tube([[-62, -90, 5], [-78, -100, 4], [-86, -88, 3.5], [-78, -80, 3], [-72, -88, 2.5]])),
     ),
-    px('crest', 'crest', 2, fur, crest(-84, -110, 46, -130, 7, 22, 26)),
+    px('crest', 'crest', 2, fur, crest(-50, -112, 26, -118, 6, 12, 12)),
     px(
       'body',
       'body',
       3,
-      {
-        ...fur,
-        belly: { fill: 'extra', depth: 0.2 },
-      },
-      el('base', -18, -84, 76, 46, -4),
-      ci('base', 26, -94, 40),
+      { ...fur, belly: { fill: 'extra', depth: 0.22 } },
+      el('base', -8, -70, 62, 52),
+      ...stripes([
+        [-64, 34, -100, 40],
+        [-72, 44, -74, 32],
+      ]),
+      lw('M30 -60Q40 -42 36 -28', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([44, -58], [48, -34], [46, -16], 16, 12),
-      ...leg([-54, -64], [-62, -36], [-56, -16], 19, 12),
+      ...leg([38, -40], [42, -24], [40, -10], 13, 10),
+      ...leg([-38, -44], [-44, -24], [-38, -10], 15, 10),
     ),
-    pc('earF', 'earF', 5, lf('base', 66, -118, 64, -146, 18, 3)),
+    pc('earF', 'earF', 5, lf('base', 62, -126, 78, -150, 16, 4)),
     px(
       'head',
       'head',
       6,
       fur,
-      el('base', 70, -100, 32, 30, 18),
-      ca('base', 86, -90, 124, -74, 18, 14),
-      sub(el('extra', 127, -73, 8, 15, 20), 0.5),
-      lw('M128 -80L128 -70', 0.6),
-      ln('M106 -64Q114 -60 120 -64'),
-      lw('M88 -108Q96 -98 104 -94', 0.6),
+      ci('base', 54, -100, 34),
+      ca('base', 78, -102, 106, -114, 17, 13),
+      sub(el('extra', 109, -116, 7, 14, -22), 0.5),
+      lw('M110 -122L108 -112', 0.6),
+      ln('M84 -86Q94 -86 100 -94'),
     ),
-    px('tusks', 'jaw', 7, { surface: 'glossy', role: 'hook' }, tusk(110, -90, 62, 30, 17)),
+    px('tusks', 'jaw', 7, { surface: 'glossy', role: 'hook' }, tusk(94, -118, 42, 20, 12)),
     pc(
       'ear',
       'earN',
       8,
-      lf('base', 58, -116, 44, -144, 20, -2),
-      mk(lf('extra', 56, -120, 46, -138, 12.5, -2)),
+      lf('base', 46, -124, 40, -158, 22, 6),
+      mk(lf('extra', 46, -128, 42, -152, 13, 5)),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [76, -110],
-      [92, -108],
+      [56, -104],
+      [74, -106],
     ],
-    size: 21,
+    size: 22,
   },
-  head: [82, -100],
-  mouth: [116, -62],
-  center: [-14, -84],
-  motion: motion('breathe', 'slam', 0.45, 0.03),
+  head: [60, -102],
+  mouth: [96, -92],
+  center: [-8, -70],
+  motion: motion('breathe', 'slam', 0.5, 0.035),
   anatomy: ['legs', 'jaws', 'tail'],
-  hook: 'two small ivory tusk curls breaking up through a piglet snout',
-  k: 0.88,
-  dx: -6,
+  hook: 'two small ivory tusk curls breaking up through a raised piglet snout',
 });
 
 const bristletusk = form({
@@ -154,84 +201,88 @@ const bristletusk = form({
       'legsF',
       'legFF',
       1,
-      ...leg([26, -70], [30, -40], [28, -16], 19, 14),
-      ...leg([-80, -74], [-90, -42], [-82, -16], 21, 14),
+      ...leg([40, -86], [28, -48], [10, -18], 20, 13),
+      ...leg([-58, -96], [-46, -54], [-56, -18], 22, 13),
     ),
     pc(
       'tail',
       'tail1',
       2,
-      ca('base', -100, -116, -118, -132, 7, 6),
-      sub(tuft('second', [-116, -130], [-128, -144], 3, 16), 0.45),
+      ca('base', -104, -110, -114, -150, 8, 7),
+      sub(tuft('second', [-114, -148], [-116, -172], 3, 14), 0.45),
     ),
-    px('crest', 'crest', 2, fur, crest(-98, -118, 60, -150, 9, 40, 44)),
+    px('crest', 'crest', 2, fur, mane([104, -110], [36, -180], [-86, -132], 11, 62, 0.3, 0.5)),
     px(
       'body',
       'body',
       3,
-      { ...fur, belly: { fill: 'extra', depth: 0.16 } },
-      el('base', -20, -98, 86, 56, -6),
-      ci('base', 30, -114, 52),
-      lw('M-70 -76Q-62 -100 -74 -122', 0.7),
-      lw('M10 -76Q22 -90 18 -112', 0.7),
+      { ...fur, belly: { fill: 'extra', depth: 0.14 } },
+      pa(
+        'base',
+        'M100 -96C92 -142 50 -160 10 -154C-40 -148 -88 -136 -110 -116C-128 -96 -120 -66 -92 -60C-50 -52 20 -50 62 -56C90 -62 104 -76 100 -96Z',
+      ),
+      lw('M44 -150Q30 -110 42 -64', 0.8),
+      lw('M-16 -142Q-4 -110 -14 -78', 0.6),
+      lw('M-2 -140Q8 -112 0 -84', 0.6),
     ),
     pc(
       'legs',
       'legFN',
       4,
-      ...leg([48, -70], [54, -40], [50, -16], 20, 15),
-      ...leg([-58, -76], [-68, -42], [-60, -16], 23, 15),
+      ...leg([66, -84], [92, -50], [104, -18], 21, 14),
+      ...leg([-80, -100], [-98, -58], [-124, -22], 24, 14),
     ),
-    pc('earF', 'earF', 5, lf('base', 70, -126, 70, -154, 18, 3)),
+    pc('earF', 'earF', 5, lf('base', 110, -108, 80, -130, 15, -3)),
     px(
       'head',
       'head',
       6,
       fur,
-      el('base', 80, -104, 36, 34, 22),
-      ca('base', 96, -92, 128, -62, 21, 16),
-      sub(el('extra', 130, -58, 9, 17, 30), 0.5),
-      lw('M132 -66L130 -56', 0.6),
-      ln('M108 -52Q116 -48 122 -52'),
-      lw('M96 -114Q104 -102 110 -94', 0.6),
+      el('base', 120, -84, 40, 34, 30),
+      ca('base', 136, -70, 166, -34, 22, 16),
+      sub(el('extra', 169, -30, 9, 18, -38), 0.5),
+      lw('M164 -38L174 -24', 0.6),
+      ln('M140 -40Q146 -32 156 -28'),
+      lw('M102 -108Q120 -100 130 -88', 0.6),
+      lw('M92 -62Q100 -84 96 -104', 0.6),
     ),
     px(
       'tusks',
       'jaw',
       7,
       { surface: 'glossy', role: 'hook' },
-      tusk(116, -88, 98, 46, 19),
-      tusk(112, -56, 48, 22, 15),
-      lw('M110 -150Q116 -144 122 -146', 0.6),
+      tusk(150, -62, 104, 52, 18),
+      tusk(160, -32, 62, 30, 14),
+      lw('M134 -162Q142 -158 146 -162', 0.6),
     ),
     pc(
       'ear',
       'earN',
       8,
-      lf('base', 62, -124, 46, -152, 20, -2),
-      mk(lf('extra', 60, -128, 48, -146, 12.5, -2)),
+      lf('base', 104, -110, 70, -122, 18, -4),
+      mk(lf('extra', 100, -111, 76, -120, 14, -3)),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [84, -114],
-      [100, -112],
+      [114, -94],
+      [132, -90],
     ],
-    size: 21,
+    size: 25,
     iris: 'second',
   },
-  head: [90, -102],
-  mouth: [118, -48],
-  center: [-18, -98],
+  head: [124, -84],
+  mouth: [152, -34],
+  center: [-10, -104],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'jaws', 'tail'],
-  hook: 'ivory tusks curling up through the snout and back to the brow, with a lower pair sweeping up from the jaw',
-  k: 0.86,
-  dx: -6,
+  hook: 'ivory tusks curling up through a lowered snout and back over the brow, with a lower pair sweeping up from the jaw',
+  k: 0.74,
+  dx: -20,
 });
 
 export default {
-  provenance: provenance('content/families/bristlepig/brief.ts', 'P01', 1),
+  provenance: provenance('content/families/bristlepig/brief.ts', 'P01', 2),
   arts: [bristlepig, bristletusk],
 } satisfies FormArtModule;

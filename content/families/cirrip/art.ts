@@ -75,6 +75,7 @@ function foldedWing(sh: [number, number], tip: [number, number], w: number): Pri
   ];
 }
 
+/** Cirrip: a downy tern chick on stilt-thin legs, wing stubs raised, bill open and begging. */
 const cirrip = form({
   id: 'cirrip',
   family,
@@ -83,66 +84,87 @@ const cirrip = form({
   palette,
   pieces: [
     px(
+      'wingF',
+      'wingF',
+      0,
+      down,
+      ...feathers('second', [-6, -148], -150, -112, 3, 30, 13),
+      lf('second', 14, -116, -14, -158, 24, 6),
+    ),
+    px(
       'tail',
       'tail1',
       1,
       { role: 'hook', surface: 'glossy' },
-      ...streamers([-60, -92], [-124, -128], [-118, -62], 22),
+      ...streamers([-62, -86], [-116, -112], [-110, -62], 18),
     ),
     pc(
       'feet',
       'legFN',
       1,
-      ca('extra', -22, -36, -24, -14, 7, 6),
-      ca('extra', 18, -36, 20, -14, 7, 6),
-      ...foot(-30, -6, 36),
-      ...foot(12, -6, 36),
+      ca('extra', -20, -50, -26, -12, 7, 6),
+      ca('extra', 16, -50, 20, -12, 7, 6),
+      lw('M-23 -32L-21 -28', 0.6),
+      lw('M18 -32L20 -28', 0.6),
+      ...foot(-34, -6, 34),
+      ...foot(10, -6, 34),
     ),
     px(
       'body',
       'body',
       2,
       { ...down, belly: { fill: 'base', depth: 0.3 } },
-      ci('base', 0, -98, 78),
-      mk(
-        pa('accent', 'M-40 -150C-30 -182 30 -192 62 -158C46 -156 30 -152 18 -150C0 -150 -20 -146 -40 -150Z'),
-      ),
-      sub(tuft('base', [6, -172], [0, -202], 3, 30), 0.45),
-      sub(tuft('base', [20, -28], [26, -12], 4, 54), 0.45),
-      sub(tuft('base', [-66, -60], [-84, -52], 3, 30), 0.45),
-      sub(tuft('base', [62, -80], [80, -70], 3, 26), 0.45),
-      lw('M42 -70Q30 -56 12 -52', 0.6),
+      el('base', -6, -88, 64, 48, -16),
+      sub(tuft('base', [-58, -66], [-74, -60], 3, 26), 0.45),
+      lw('M34 -64Q16 -48 -8 -46', 0.6),
+    ),
+    px(
+      'head',
+      'head',
+      3,
+      down,
+      ci('base', 46, -146, 38),
+      mk(pa('accent', 'M6 -146C8 -192 78 -198 84 -156C72 -160 58 -162 46 -160C30 -158 18 -154 6 -146Z')),
+      sub(tuft('accent', [38, -182], [32, -204], 3, 34), 0.45),
+      sub(tuft('base', [14, -116], [2, -106], 3, 30), 0.45),
+    ),
+    px(
+      'beak',
+      'jaw',
+      4,
+      sleek,
+      po('extra', 78, -158, 114, -172, 82, -144),
+      po('extra', 80, -142, 108, -146, 78, -134),
     ),
     px(
       'wing',
       'wingN',
-      3,
+      5,
       down,
-      ...feathers('second', [-34, -86], 118, 152, 4, 42, 18),
-      lf('second', -4, -116, -56, -72, 38, -6),
-      sub(lf('second', -6, -112, -36, -84, 24, -4), 0.45),
-      lw('M-10 -110Q-30 -96 -44 -76', 0.6),
+      ...feathers('second', [-44, -118], -190, -150, 3, 30, 14),
+      lf('second', 0, -94, -58, -124, 32, -10),
+      sub(lf('second', -2, -98, -34, -112, 20, -4), 0.45),
+      lw('M-8 -100Q-28 -112 -46 -118', 0.6),
     ),
-    px('beak', 'jaw', 4, sleek, ...bill(70, -114, 30, 18)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [30, -122],
-      [56, -120],
+      [52, -150],
+      [72, -150],
     ],
-    size: 30,
+    size: 22,
     iris: 'accent',
   },
-  head: [20, -130],
-  mouth: [96, -110],
-  center: [0, -98],
+  head: [46, -146],
+  mouth: [110, -160],
+  center: [-6, -88],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a short forked tail of two sky-blue streamers on a fluffy chick',
+  hook: 'a short forked tail of two sky-blue streamers on a downy, begging tern chick',
   batch: 'P02',
-  k: 0.96,
-  dx: 4,
+  k: 0.98,
+  dx: 2,
 });
 
 const cirrotern = form({
@@ -298,6 +320,6 @@ const cirrogust = form({
 });
 
 export default {
-  provenance: provenance('content/families/cirrip/brief.ts', 'P02', 1),
+  provenance: provenance('content/families/cirrip/brief.ts', 'P02', 2),
   arts: [cirrip, cirrotern, cirrogust],
 } satisfies FormArtModule;
