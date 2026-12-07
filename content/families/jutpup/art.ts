@@ -1,5 +1,5 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
-import { ci, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import { ci, claws, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'jutpup';
 /** Icy blue-grey hide, brown tidal mud, clear ice tusks, a cream whisker pad. */
@@ -18,6 +18,10 @@ interface Walrus {
   T: number;
   mud?: boolean;
   floe?: ArtPiece;
+  /** Head tipped up by this many degrees. */
+  tilt?: number;
+  /** Near fore-flipper shoulder. */
+  shoulder?: [number, number];
 }
 
 /** A tusk: a faceted tapering ice blade with a facet seam. */
@@ -73,13 +77,54 @@ const cracks = (x0: number, hx: number, H: number) => {
   );
 };
 
+/** A point on a cubic Bézier. */
+const bez = (p: number[][], t: number): [number, number] => {
+  const u = 1 - t;
+  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return [0, 1].map((k) => w.reduce((acc, c, i) => acc + c * (p[i] as number[])[k]!, 0)) as [number, number];
+};
+
+/** The back line from the tail to the shoulder (the first curve of the body path). */
+const backCurve = (L: number, H: number, hx: number) => [
+  [-L, -18],
+  [r(-L * 0.75), -r(H * 0.72)],
+  [r(-L * 0.3), -H],
+  [r(hx * 0.2), -H],
+];
+
+/** Lumpy dried mud cakes clumped on the back and flank, with crack seams. */
+function mudCakes(o: Walrus): ArtPiece {
+  const bc = backCurve(o.L, o.H, o.hx);
+  const prims = [0.35, 0.55, 0.75].flatMap((t, i) => {
+    const [x, y] = bez(bc, t);
+    const s = 18 - i * 2;
+    return [
+      sub(el('second', r(x), r(y + s * 1.1), s * 1.5, s, -10 + i * 10), 0.5),
+      lw(`M${r(x - s * 0.8)} ${r(y + s * 1.1)}L${r(x)} ${r(y + s * 0.8)}L${r(x + s * 0.5)} ${r(y + s * 1.4)}`, 0.6),
+    ];
+  });
+  const [fx, fy] = bez(bc, 0.6);
+  prims.push(sub(el('second', r(fx + 10), r(fy + o.H * 0.42), 26, 16, 6), 0.5));
+  return px('mud', 'body', 3.2, { surface: 'matte' }, ...prims);
+}
+
 function walrus(o: Walrus): ArtPiece[] {
   const { hx, hy, hr, L, H, T } = o;
-  const body = `M${-L} -18C${r(-L * 0.75)} -${r(H * 0.72)} ${r(-L * 0.3)} -${H} ${r(hx * 0.2)} -${H}C${r(hx * 0.7)} -${H} ${hx - 10} ${r(hy - hr * 0.4)} ${hx} ${hy}L${r(hx + hr * 0.05)} -44C${r(hx + hr * 0.1)} -14 ${hx - 14} -2 ${hx - 40} -2L${r(-L * 0.6)} -2C${r(-L * 0.88)} -2 ${-L} -8 ${-L} -18Z`;
-  const tx = r(hx + hr * 0.7);
-  const ty = r(hy + hr * 0.7);
+  const tilt = ((o.tilt ?? 0) * Math.PI) / 180;
+  /** A head-local point (units of the head radius), turned by the head tilt. */
+  const F = (u: number, v: number): [number, number] => [
+    r(hx + (u * Math.cos(tilt) + v * Math.sin(tilt)) * hr),
+    r(hy + (-u * Math.sin(tilt) + v * Math.cos(tilt)) * hr),
+  ];
+  const P = (u: number, v: number) => F(u, v).join(' ');
+  const bc = backCurve(L, H, hx);
+  const body = `M${bc[0]!.join(' ')}C${bc[1]!.join(' ')} ${bc[2]!.join(' ')} ${bc[3]!.join(' ')}C${r(hx * 0.7)} -${H} ${hx - 10} ${r(hy - hr * 0.4)} ${hx} ${hy}L${r(hx + hr * 0.05)} -44C${r(hx + hr * 0.1)} -14 ${hx - 14} -2 ${hx - 40} -2L${r(-L * 0.6)} -2C${r(-L * 0.88)} -2 ${-L} -8 ${-L} -18Z`;
+  const [tx, ty] = F(0.7, 0.7);
+  const lean = T * Math.sin(tilt) * 0.9;
+  const sh = o.shoulder ?? [hx - 56, -66];
+  const ft: [number, number] = [sh[0] + 46, -8];
   return [
-    pc('flipperF', 'legFF', 1, ...flipper('second', hx - 54, -40, hx - 78, -7, 26, 4).slice(0, 1)),
+    pc('flipperF', 'legFF', 1, lf('second', sh[0] - 4, sh[1] + 20, sh[0] - 22, -7, 26, 4)),
     pc(
       'tail',
       'tail1',
@@ -91,24 +136,46 @@ function walrus(o: Walrus): ArtPiece[] {
       'body',
       'body',
       3,
-      { belly: { fill: 'second', depth: o.mud ? 0.26 : 0.22 } },
+      {
+        belly: { fill: 'second', depth: o.mud ? 0.24 : 0.22 },
+        marking: { kind: 'spots', fill: 'second', n: 6, size: 0.05, seed: 7, area: [0.15, 0.08, 0.7, 0.5] },
+      },
       pa('base', body),
-      lw(
-        `M${r(hx - hr * 0.9)} ${r(hy + hr * 0.2)}Q${r(hx - hr * 1.3)} ${r(hy + hr * 1.1)} ${r(hx - hr * 0.8)} -${r(H * 0.32)}`,
-        0.7,
+      ...[0, 1, 2].map((i) =>
+        lw(
+          `M${r(hx - hr * (0.55 + i * 0.28))} ${r(hy + hr * (0.6 + i * 0.12))}Q${r(hx - hr * (0.2 + i * 0.25))} ${r(hy + hr * (1.05 + i * 0.15))} ${r(hx + hr * (0.05 - i * 0.12))} ${r(hy + hr * (0.95 + i * 0.25))}`,
+          0.7,
+        ),
       ),
       lw(`M${r(-L * 0.45)} -${r(H * 0.8)}Q${r(-L * 0.55)} -${r(H * 0.5)} ${r(-L * 0.4)} -${r(H * 0.3)}`, 0.6),
       ...(o.mud ? cracks(-L, hx, H) : []),
     ),
+    ...(o.mud ? [mudCakes(o)] : []),
     ...(o.floe ? [o.floe] : []),
-    pc('flipper', 'legFN', 4, ...flipper('base', hx - 56, -62, hx - 12, -7, 34, -4)),
+    pc(
+      'flipper',
+      'legFN',
+      4,
+      ...flipper('base', sh[0], sh[1], ft[0], ft[1], 36, -6),
+      ...claws(
+        'extra',
+        [
+          [ft[0] - 6, ft[1] - 8],
+          [ft[0] - 14, ft[1] - 4],
+          [ft[0] - 22, ft[1]],
+        ],
+        11,
+        10,
+        0.3,
+      ),
+    ),
     px(
       'tusks',
       'head',
       7,
       { surface: 'glossy', role: 'hook' },
-      ...tusk(tx - 18, ty - 6, T * 0.9, Math.max(13, T * 0.2), -T * 0.08),
-      ...tusk(tx + 6, ty, T, Math.max(14, T * 0.22), -T * 0.04),
+      ...tusk(tx - 18, ty - 6, T * 0.9, Math.max(13, T * 0.2), lean - T * 0.08),
+      ...tusk(tx + 6, ty, T, Math.max(14, T * 0.22), lean - T * 0.04),
     ),
     px(
       'head',
@@ -116,47 +183,53 @@ function walrus(o: Walrus): ArtPiece[] {
       6,
       {},
       ci('base', hx, hy, hr),
-      sub(el('extra', r(hx + hr * 0.42), r(hy + hr * 0.38), r(hr * 0.5), r(hr * 0.42), -8), 0.5),
-      sub(el('extra', r(hx + hr * 0.82), r(hy + hr * 0.32), r(hr * 0.46), r(hr * 0.4), 6), 0.5),
-      ...[0.3, 0.5].map((v) =>
-        lw(
-          `M${r(hx + hr * 0.35)} ${r(hy + hr * v)}Q${r(hx + hr * 0.75)} ${r(hy + hr * (v + 0.1))} ${r(hx + hr * 1.2)} ${r(hy + hr * (v - 0.05))}`,
-          0.6,
-        ),
-      ),
-      lw(
-        `M${r(hx + hr * 0.95)} ${r(hy - hr * 0.02)}Q${r(hx + hr * 1.1)} ${r(hy + hr * 0.05)} ${r(hx + hr * 1.18)} ${r(hy + hr * 0.12)}`,
-        0.8,
-      ),
-      ln(
-        `M${r(hx + hr * 0.15)} ${r(hy + hr * 0.78)}Q${r(hx + hr * 0.5)} ${r(hy + hr * 0.9)} ${r(hx + hr * 0.95)} ${r(hy + hr * 0.7)}`,
-      ),
+      sub(el('extra', ...F(0.42, 0.38), r(hr * 0.5), r(hr * 0.42), -8 - (o.tilt ?? 0)), 0.5),
+      sub(el('extra', ...F(0.82, 0.32), r(hr * 0.46), r(hr * 0.4), 6 - (o.tilt ?? 0)), 0.5),
+      ...[0.3, 0.5].map((v) => lw(`M${P(0.35, v)}Q${P(0.75, v + 0.1)} ${P(1.2, v - 0.05)}`, 0.6)),
+      lw(`M${P(0.95, -0.02)}Q${P(1.1, 0.05)} ${P(1.18, 0.12)}`, 0.8),
+      ln(`M${P(0.15, 0.78)}Q${P(0.5, 0.9)} ${P(0.95, 0.7)}`),
+      lw(`M${P(-0.55, -0.55)}Q${P(-0.8, 0)} ${P(-0.6, 0.55)}`, 0.6),
     ),
   ];
 }
 
-/** Hexagonal ice-floe plates lying on the back, each with a seam to the next. */
-function floe(cells: [number, number, number][]): ArtPiece {
-  const prims = cells.flatMap(([x, y, s]) => {
+/** Hexagonal ice-floe plates lying along the back curve in two staggered rows. */
+function floe(L: number, H: number, hx: number, ts: number[], s: number): ArtPiece {
+  const bc = backCurve(L, H, hx);
+  const cell = (x: number, y: number, z: number) => {
     const pts: number[] = [];
     for (let i = 0; i < 6; i++) {
       const a = (Math.PI / 3) * i + Math.PI / 6;
-      pts.push(r(x + Math.cos(a) * s), r(y + Math.sin(a) * s * 0.62));
+      pts.push(r(x + Math.cos(a) * z), r(y + Math.sin(a) * z * 0.62));
     }
     return [
       sub(po('accent', ...pts), 0.5),
-      lw(`M${r(x - s * 0.5)} ${r(y - s * 0.12)}L${r(x + s * 0.3)} ${r(y - s * 0.25)}`, 0.6),
+      lw(`M${r(x - z * 0.5)} ${r(y - z * 0.12)}L${r(x + z * 0.3)} ${r(y - z * 0.25)}`, 0.6),
     ];
-  });
+  };
+  const prims = [
+    ...ts.flatMap((t) => {
+      const [x, y] = bez(bc, t);
+      return cell(x, y + s * 0.15, s);
+    }),
+    ...ts.slice(0, -1).flatMap((t, i) => {
+      const [x, y] = bez(bc, (t + (ts[i + 1] as number)) / 2);
+      return cell(x, y + s * 0.95, s * 0.9);
+    }),
+  ];
   return px('floe', 'body', 3.5, { surface: 'glossy', role: 'feature' }, ...prims);
 }
 
-const eyesAt = (o: { hx: number; hy: number; hr: number }): [number, number][] => [
-  [r(o.hx + o.hr * 0.02), r(o.hy - o.hr * 0.3)],
-  [r(o.hx + o.hr * 0.42), r(o.hy - o.hr * 0.34)],
-];
+const eyesAt = (o: { hx: number; hy: number; hr: number; tilt?: number }): [number, number][] => {
+  const t = ((o.tilt ?? 0) * Math.PI) / 180;
+  const F = (u: number, v: number): [number, number] => [
+    r(o.hx + (u * Math.cos(t) + v * Math.sin(t)) * o.hr),
+    r(o.hy + (-u * Math.sin(t) + v * Math.cos(t)) * o.hr),
+  ];
+  return [F(0.02, -0.3), F(0.42, -0.34)];
+};
 
-const P1 = { hx: 46, hy: -96, hr: 50, L: 78, H: 104, T: 42 };
+const P1: Walrus = { hx: 46, hy: -96, hr: 50, L: 78, H: 104, T: 42 };
 const jutpup = form({
   id: 'jutpup',
   family,
@@ -177,7 +250,17 @@ const jutpup = form({
   hook: 'two short clear-ice tusk nubs under a big cream whisker pad',
 });
 
-const P2 = { hx: 74, hy: -118, hr: 44, L: 130, H: 118, T: 58, mud: true };
+const P2: Walrus = {
+  hx: 72,
+  hy: -176,
+  hr: 42,
+  L: 128,
+  H: 104,
+  T: 66,
+  mud: true,
+  tilt: 16,
+  shoulder: [40, -96],
+};
 const jutmire = form({
   id: 'jutmire',
   family,
@@ -188,17 +271,17 @@ const jutmire = form({
   pieces: walrus(P2),
   eyes: { style: 'wide', at: eyesAt(P2), size: 24 },
   head: [P2.hx, P2.hy],
-  mouth: [P2.hx + 40, P2.hy + 28],
+  mouth: [P2.hx + 44, P2.hy + 16],
   center: [-20, -60],
   k: 0.78,
   dx: 12,
   dy: -2,
   motion: motion('breathe', 'slam', 0.35, 0.03),
   anatomy: ['fins', 'jaws', 'tail'],
-  hook: 'ice tusks grown down to the mud, with a mud-caked belly and flanks',
+  hook: 'long ice tusks on a head raised high over a mud-caked chest propped on its fore flippers',
 });
 
-const P3 = {
+const P3: Walrus = {
   hx: 88,
   hy: -160,
   hr: 50,
@@ -206,16 +289,7 @@ const P3 = {
   H: 172,
   T: 104,
   mud: true,
-  floe: floe([
-    [-96, -116, 23],
-    [-55, -144, 24],
-    [-12, -156, 24],
-    [30, -154, 22],
-    [-118, -86, 20],
-    [-76, -118, 23],
-    [-34, -132, 24],
-    [8, -134, 22],
-  ]),
+  floe: floe(140, 172, 88, [0.22, 0.42, 0.62, 0.82, 0.98], 24),
 };
 const jutfloe = form({
   id: 'jutfloe',
