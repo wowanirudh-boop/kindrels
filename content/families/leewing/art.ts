@@ -78,11 +78,11 @@ const nearArm: XY[] = [
   [-150, -168],
 ];
 const nearEdge: XY[] = [
-  [-122, -150],
-  [-100, -134],
-  [-80, -114],
-  [-62, -88],
-  [-42, -60],
+  [-126, -144],
+  [-106, -122],
+  [-86, -100],
+  [-66, -78],
+  [-44, -58],
 ];
 
 const leewing = form({
@@ -232,7 +232,7 @@ const leewing = form({
   motion: motion('hover', 'swoop', 0.4, 0.05),
   anatomy: ['wings', 'jaws', 'floating', 'legs', 'tail'],
   hook: 'a tall coral vane crest swept back from the head like a weather vane',
-  k: 0.8,
+  k: 0.79,
   dx: 6,
   dy: 30,
 });

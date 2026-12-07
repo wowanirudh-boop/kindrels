@@ -80,8 +80,14 @@ function hand(
     ),
   );
   const pts: XY[] = [];
+  if (ang < 20) {
+    // Planted on the ground: claws in a row along the front of the sole, raking down and forward.
+    for (let i = 0; i < n; i++) pts.push([r1(cx + pw * (0.05 + (0.9 * i) / n)), r1(cy + ph * 0.45 - i * 2)]);
+    out.push(...claws('accent', pts, cl * 0.8, 35, 0.3));
+    return out;
+  }
   for (let i = 0; i < n; i++) {
-    const off = (i / Math.max(1, n - 1) - 0.5) * ph * (n > 3 ? 1.9 : 1.3);
+    const off = (i / Math.max(1, n - 1) - 0.5) * ph * 1.3;
     pts.push([r1(cx + ux * pw * 0.8 - uy * off), r1(cy + uy * pw * 0.8 + ux * off)]);
   }
   out.push(...claws('accent', pts, cl, ang + 15, 0.35));
