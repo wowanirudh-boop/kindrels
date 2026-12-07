@@ -71,7 +71,7 @@ export const brief: FamilyBrief = {
         'a skeleton leaf of a mantis: pale lavender body, the wings only an open net of veins held up in a V, the abdomen thinning into a wisp, hollow glowing eyes',
       anatomy: ['legs', 'claws', 'jaws', 'wings'],
       branchNote:
-        'Terrace Highlands only: levels up among the fallen leaves of the terrace shrine grove on an autumn night.',
+        'Terrace Highlands only: Folihop levels up among the cloud-forest ferns (climate forest; the cloudwood-ferns habitat once Terrace habitats are registered).',
     },
   ],
   lookAlikeWatch: [
