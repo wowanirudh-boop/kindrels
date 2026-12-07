@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('pugrill'),
   version: 3,
   concept:
-    'A skeleton shrimp of the shore beneath the Sky Shelf: a stick of a crustacean that stands upright on short hooked hind legs clutching a pebble and spars with a pair of big hinged jack-knife claws held up in a guard. It starts squat and hunched, grows tall and upright, then armoured and spiked, lunging off its pebble with massive claw forearms.',
+    'A skeleton shrimp of the shore beneath the Sky Shelf: a stick of a crustacean that stands upright on short hooked hind legs clutching a small stone and spars with a pair of big hinged jack-knife claws held up in a guard. Young, it is squat and hunched; it grows tall and upright, then armoured and spiked, lunging off its stone with massive claw forearms.',
   inspiration: [
     'skeleton shrimp (caprellid amphipods): a thin segmented body standing upright on hooked hind legs, big grasping claws on the second segment, gill paddles on the middle segments, two pairs of antennae',
     'skeleton shrimp males that fight with their enlarged claws',
@@ -31,7 +31,7 @@ export const brief: FamilyBrief = {
     'a thin brick-red body of stacked segments standing upright, with teal gill paddles on the middle segments',
     'big hinged claws (a broad red palm with a tan hooked finger folded against maroon spines) held up in a guard',
     'two pairs of antennae: a long red upper pair and a shorter tan lower pair',
-    'short hooked hind legs clustered at the base of the body, clutching a small pebble',
+    'short hooked hind legs clustered at the base of the body, clutching a small sea stone',
   ],
   eyes: 'round house eyes set low on the side of the small head, maroon iris; keen at stage 2, stern at stage 3',
   stages: [
@@ -43,7 +43,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'base: a squat young skeleton shrimp hunched over a small pebble, three thick segments curled forward on short hooked hind legs, both claws tucked up in front of its face',
+        'base: a squat young skeleton shrimp hunched over a small stone, three thick segments curled forward on short hooked hind legs, both claws tucked up in front of its face',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -67,7 +67,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'lunges forward off its pebble: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms',
+        'lunges forward off its stone: the body slants low towards the foe, the segments grow maroon dorsal spines and a trapezoid shoulder plate, and the claws become massive forearms',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

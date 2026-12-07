@@ -1,9 +1,27 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { form, lf, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from "../../../src/contracts/art";
+import {
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from "../../art/plans/kit";
 
-const family = 'conduray';
+const family = "conduray";
 /** Electric gold hide, a pale underside, cyan organ glow and sparks, bronze marbling. */
-const palette = { base: '#E2B23A', second: '#FFF2CF', accent: '#3FD3EC', extra: '#8A5A1E' };
+const palette = {
+  base: "#E2B23A",
+  second: "#FFF2CF",
+  accent: "#3FD3EC",
+  extra: "#8A5A1E",
+};
 type XY = [number, number];
 const r = Math.round;
 
@@ -21,9 +39,12 @@ const D = (u: number, v: number): XY => {
   const a = (ROT * Math.PI) / 180;
   const x = u * RX;
   const y = v * RY;
-  return [r(CX + x * Math.cos(a) - y * Math.sin(a)), r(CY + x * Math.sin(a) + y * Math.cos(a))];
+  return [
+    r(CX + x * Math.cos(a) - y * Math.sin(a)),
+    r(CY + x * Math.sin(a) + y * Math.cos(a)),
+  ];
 };
-const P = (u: number, v: number) => D(u, v).join(' ');
+const P = (u: number, v: number) => D(u, v).join(" ");
 
 /** A zigzag spark: a polyline with mitred joins, half-width tapering from w0 to w1. */
 function spark(pts: XY[], w0: number, w1: number): Prim {
@@ -41,7 +62,7 @@ function spark(pts: XY[], w0: number, w1: number): Prim {
     left.push(r(x + nx), r(y + ny));
     right.unshift([r(x - nx), r(y - ny)]);
   }
-  return po('accent', ...left, ...right.flat());
+  return po("accent", ...left, ...right.flat());
 }
 
 /**
@@ -52,8 +73,10 @@ function spark(pts: XY[], w0: number, w1: number): Prim {
 function organ(u: number, v: number, a: number, b: number, s: number): Prim[] {
   const K = (du: number, dv: number) => P(u + du * a, v + dv * b * s);
   const plate = `M${K(-1, 0)}C${K(-1, 1.2)} ${K(1, 1.2)} ${K(1, 0)}C${K(1, -0.9)} ${K(0.3, -0.9)} ${K(0, -0.35)}C${K(-0.3, -0.9)} ${K(-1, -0.9)} ${K(-1, 0)}Z`;
-  const zig = [-0.7, -0.42, -0.14, 0.14, 0.42, 0.7].map((du, i) => D(u + du * a, v + (i % 2 ? 0.55 : 0.05) * b * s));
-  return [mk(pa('second', plate)), mk(spark(zig, 13, 13))];
+  const zig = [-0.7, -0.42, -0.14, 0.14, 0.42, 0.7].map((du, i) =>
+    D(u + du * a, v + (i % 2 ? 0.55 : 0.05) * b * s),
+  );
+  return [mk(pa("second", plate)), mk(spark(zig, 13, 13))];
 }
 
 /** Short sparks crackling along the disc margin, clipped to the disc (they never float free). */
@@ -82,36 +105,56 @@ const pelvic = (s: number) =>
 const DISC = `M${P(1, 0)}C${P(1, 0.56)} ${P(0.56, 1)} ${P(0, 1)}C${P(-0.56, 1)} ${P(-1, 0.56)} ${P(-1, 0)}C${P(-1, -0.56)} ${P(-0.56, -1)} ${P(0, -1)}C${P(0.56, -1)} ${P(1.02, -0.56)} ${P(1, 0)}Z`;
 
 const conduray = form({
-  id: 'conduray',
+  id: "conduray",
   family,
-  plan: 'ray',
-  cls: 'm',
+  plan: "ray",
+  cls: "m",
   palette,
-  surface: 'glossy',
-  batch: 'P02',
+  surface: "glossy",
+  batch: "P02",
   pieces: [
-    pc('pelvicF', 'wingF', 1, pa('base', pelvic(-1)), lw(`M${P(-0.95, -0.3)}L${P(-1.2, -0.5)}`, 0.5)),
     pc(
-      'tail',
-      'tail1',
-      2,
-      pa('base', tube(TAIL)),
-      sub(lf('base', -94, -116, -82, -142, 16, -4), 0.45),
-      sub(lf('base', -106, -134, -94, -156, 13, -3), 0.45),
-      sub(pa('base', 'M-108 -150C-102 -176 -118 -196 -130 -186C-140 -176 -136 -158 -124 -148Z'), 0.45),
-      lw('M-117 -156L-126 -182', 0.5),
-      lw('M-120 -154L-132 -168', 0.5),
+      "pelvicF",
+      "wingF",
+      1,
+      pa("base", pelvic(-1)),
+      lw(`M${P(-0.95, -0.3)}L${P(-1.2, -0.5)}`, 0.5),
     ),
-    pc('rim', 'body', 3, pa('second', DISC.replace(/-?\d+ -?\d+/g, (m) => {
-      const [x, y] = m.split(' ').map(Number) as XY;
-      return `${x} ${y + 10}`;
-    }))),
+    pc(
+      "tail",
+      "tail1",
+      2,
+      pa("base", tube(TAIL)),
+      sub(lf("base", -94, -116, -82, -142, 16, -4), 0.45),
+      sub(lf("base", -106, -134, -94, -156, 13, -3), 0.45),
+      sub(
+        pa(
+          "base",
+          "M-108 -150C-102 -176 -118 -196 -130 -186C-140 -176 -136 -158 -124 -148Z",
+        ),
+        0.45,
+      ),
+      lw("M-117 -156L-126 -182", 0.5),
+      lw("M-120 -154L-132 -168", 0.5),
+    ),
+    pc(
+      "rim",
+      "body",
+      3,
+      pa(
+        "second",
+        DISC.replace(/-?\d+ -?\d+/g, (m) => {
+          const [x, y] = m.split(" ").map(Number) as XY;
+          return `${x} ${y + 10}`;
+        }),
+      ),
+    ),
     px(
-      'disc',
-      'body',
+      "disc",
+      "body",
       4,
-      { surface: 'matte' },
-      pa('base', DISC),
+      { surface: "matte" },
+      pa("base", DISC),
       ...organ(0.32, -0.42, 0.3, 0.32, -1),
       ...organ(0.32, 0.38, 0.32, 0.34, 1),
       ...edgeSparks([
@@ -124,25 +167,31 @@ const conduray = form({
       lw(`M${P(0.44, -0.18)}l-7 2`, 0.8),
       lw(`M${P(0.46, 0.14)}l-7 2`, 0.8),
     ),
-    pc('pelvicN', 'wingN', 5, pa('base', pelvic(1)), lw(`M${P(-0.95, 0.3)}L${P(-1.2, 0.5)}`, 0.5)),
+    pc(
+      "pelvicN",
+      "wingN",
+      5,
+      pa("base", pelvic(1)),
+      lw(`M${P(-0.95, 0.3)}L${P(-1.2, 0.5)}`, 0.5),
+    ),
   ],
   eyes: {
-    style: 'round',
+    style: "round",
     at: [D(0.6, -0.18), D(0.62, 0.14)],
     size: 20,
-    iris: 'accent',
+    iris: "accent",
   },
   head: D(0.64, 0),
   mouth: D(1, 0.1),
   center: [CX, CY],
-  motion: motion('swim', 'swoop', 0.45, 0.04),
-  anatomy: ['fins', 'tail', 'floating'],
-  hook: 'twin kidney organs glowing cyan through a round golden disc, sparks crackling along its rim, a short paddle-finned tail',
+  motion: motion("swim", "swoop", 0.45, 0.04),
+  anatomy: ["fins", "tail", "floating"],
+  hook: "twin kidney organs glowing cyan through a round golden disc, sparks crackling along its rim, a short paddle-finned tail",
   k: 0.93,
   dx: 6,
 });
 
 export default {
-  provenance: provenance('content/families/conduray/brief.ts', 'T23d', 3),
+  provenance: provenance("content/families/conduray/brief.ts", "T23d", 3),
   arts: [conduray],
 } satisfies FormArtModule;

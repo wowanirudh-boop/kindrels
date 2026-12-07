@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('charlug'),
   version: 2,
   concept:
-    'A charcoal-burner hog: a sooty grey pig whose stiff spine bristles glow at the tips like embers, growing into a tusked boar that charges head-down behind ember-lit tusks.',
+    'A charcoal-burner hog: a sooty grey pig whose spine bristles glow like embers, growing into a tusked boar with a smouldering mane.',
   inspiration: [
     'wild boar and its stiff dorsal bristle crest',
     'charcoal kilns smouldering under turf, glowing along the seams',
@@ -89,7 +89,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'the same sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind; the ember bristles have sprouted into green rice blades and drooping grain heads, and its legs are caked in paddy mud',
+        'the same heavy sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind; the ember bristles have sprouted into green rice blades and drooping grain heads, and its legs are caked in paddy mud',
       anatomy: ['legs', 'tail', 'jaws', 'horns'],
       branchNote:
         'Regional branch: a Charsnout that wallows in the flooded Tidewater rice paddies at planting time grows rice instead of embers.',
