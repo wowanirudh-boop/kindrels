@@ -19,8 +19,9 @@ import { moveStaminaCost } from './stamina';
 import { activeAt, type BattleState, foeOf, type KindrelState, maxHp, STAGE_STATS } from './state';
 
 /**
- * The own-side view with two fields the contract does not carry yet (see the T3 report):
- * the roster index a switch names, and each equipped move's current stamina cost.
+ * The own-side view. Its two extra fields (the roster index a switch names, and each
+ * equipped move's current stamina cost) are now in the OwnKindrelView contract; this alias
+ * stays until the battle effects track tidies it.
  */
 export interface CoreOwnKindrelView extends OwnKindrelView {
   rosterIndex: number;

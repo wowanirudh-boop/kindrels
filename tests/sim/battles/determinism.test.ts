@@ -60,6 +60,25 @@ describe('determinism', () => {
     expect(hashEvents(replay.events)).toBe(hashEvents(original.events));
   });
 
+  it('the command and replacement logs together replay a battle with random replacements', () => {
+    const original = run(battle(99), agents());
+    const { commandLog, replacementLog } = original.result;
+    expect(replacementLog.length).toBeGreaterThan(0);
+    const player = (id: string, side: 0 | 1): BattleAgent => {
+      const mine = replacementLog.filter((e) => e.side === side);
+      let t = 0;
+      let r = 0;
+      return {
+        id,
+        chooseTurn: () => (commandLog[t++] as [TurnCommand, TurnCommand])[side],
+        chooseReplacements: () => [(mine[r++] as { rosterIndex: number }).rosterIndex],
+      };
+    };
+    const replay = run(battle(99), [player('a', 0), player('b', 1)]);
+    expect(hashEvents(replay.events)).toBe(hashEvents(original.events));
+    expect(replay.result.replacementLog).toEqual(replacementLog);
+  });
+
   it('the order commands are collected in does not change the outcome or the views', () => {
     for (const seed of [1, 2, 3, 4, 5]) {
       const seen: [SideView[], SideView[]] = [[], []];

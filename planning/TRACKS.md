@@ -22,12 +22,15 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | Planning | Done: 8 drafts, review, this plan |
 | I0 Scaffold and CI | Done (PR #3): checks on every pull request; no deployment yet (owner action) |
 | I1 Contracts | Done (PRs #4, #6): all contracts, content registry, name scan in CI |
-| T1 Creature pilot | Running (`claude/T1`); Gate M2 at exit |
-| T2 Determinism and save | Running (`claude/T2`) |
-| T3 Battle core, type chart | Running (`claude/T3`) |
-| T4 Progression numbers | Running (`claude/T4`) |
-| T5 UI foundations | Running (`claude/T5`): milestone 1 (input, viewport) first, then kit and gallery |
-| T6 Overworld engine | Starts when T5 milestone 1 merges |
+| T1 Creature pilot | Running (`claude/T1`); first families revised after integrator review; Gate M2 at exit |
+| T2 Determinism and save | Done (PR #10); save speed follow-up moved to T8 |
+| T3 Battle core, type chart | Done (PR #11) |
+| T4 Progression numbers | Done (PR #9) |
+| T5 UI foundations | Milestone 1 done (PR #8); milestone 2 (kit, gallery) running (`claude/T5-kit`) |
+| T6 Overworld engine | Running (`claude/T6`) |
+| T12 Story logic | Part a (engine) running (`claude/T12`); part b (bible) waits for M3 |
+| T7, T8 | Starting (briefs in `planning/tracks/`) |
+| T9 | Next free slot; Gate M1a handled by a named constant |
 
 ## The plan
 

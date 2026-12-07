@@ -206,6 +206,10 @@ export interface PublicKindrelView {
 /** The viewer's own Kindrel: full information. */
 export interface OwnKindrelView extends PublicKindrelView {
   kindrel: BattleKindrel;
+  /** The roster index a switch or replacement names. */
+  rosterIndex: number;
+  /** Each equipped move's current stamina cost, escalation included. */
+  moveCosts: { moveId: MoveId; cost: number }[];
 }
 
 export interface FieldView {
@@ -314,6 +318,13 @@ export interface SideReport {
   switches: number;
 }
 
+export interface ReplacementLogEntry {
+  turn: number;
+  side: SideId;
+  slot: number;
+  rosterIndex: number;
+}
+
 /** C11: the one battle result (replaces the progression draft's summary). */
 export interface BattleResult {
   kind: BattleKind;
@@ -323,6 +334,8 @@ export interface BattleResult {
   turns: number;
   seed: number;
   commandLog: [TurnCommand, TurnCommand][];
+  /** Replacements after fainting, in the order they happened; with `commandLog` and the seed, a battle replays exactly. */
+  replacementLog: ReplacementLogEntry[];
   perKindrel: KindrelBattleReport[];
   perSide: [SideReport, SideReport];
   /** Set when the player captured the wild foe. */
