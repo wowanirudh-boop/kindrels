@@ -150,10 +150,10 @@ test('HUD fixture: area name, objective and Menu; Menu opens pause', async ({ pa
   expect(errors).toEqual([]);
 });
 
-test('pause: the catalog and map say why they are not here; Bag shows the money', async ({ page }) => {
+test('pause: the catalog and map are enabled (T26); Bag shows the money', async ({ page }) => {
   const errors = await openShell(page, '&screen=pause');
-  await expect(page.locator('[data-key="catalog"]')).toHaveAttribute('aria-disabled', 'true');
-  await expect(page.locator('[data-key="map"]')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('[data-key="catalog"]')).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('[data-key="map"]')).not.toHaveAttribute('aria-disabled', 'true');
   await page.locator('[data-key="bag"]').click();
   // The wallet balance (T28's view model), with the currency name from its strings.
   const money = page.locator('.kr-money[data-slot="money"] .kr-money__amount');

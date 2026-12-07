@@ -1,0 +1,461 @@
+/**
+ * The six halls of the Fjord Isles (track T24; story bible §4.5): each hall's master and three
+ * hall trainers, and its `HallDef`. Halls differ by element and by strategy:
+ *
+ * 1. Harrowhaven Hall — water and ice weather: a master who calls the squall.
+ * 2. Pinecrest Hall — ghost: quiet, patient, and harder than it looks.
+ * 3. Windroost Hall — air: gusts off the cliffs and a long drop.
+ * 4. Beaconholm Hall — metal: a miners' hall, honest work, heavy hitters.
+ * 5. Steamholt Hall — fire: a spa keeper's warm welcome and hot temper.
+ * 6. Northsound Hall — doubles: two ferry pilots who fight as one crew.
+ *
+ * Story order follows the walk (`FJORD_PLACES`): the Windroost door on the Cliff Walk comes
+ * before Beaconholm, which is up the cliffs, so Windroost is the third hall and Beaconholm the
+ * fourth (the bible's own list differs in places; the world track's buildings are binding).
+ * Hall trainers have the route role (their prize is a route trainer's, `content/economy`).
+ */
+import type { AreaId, CrestId, HallId, TrainerId, TypeId } from '../../../../src/contracts/ids';
+import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
+import { m, type PlacedTrainer, placed, trainer } from './define';
+
+// ---- 1. Harrowhaven Hall: water and ice weather (story 100)
+const harrow = {
+  master: trainer({
+    id: 'fjord-hall-harrow-master',
+    name: 'Sigrun Vale',
+    title: 'Squall Caller',
+    role: 'hallMaster',
+    relLevel: [180, 180],
+    storyPos: 100,
+    classId: 'naturalist',
+    aiProfile: 'strategist',
+    archetype: 'weather core',
+    members: [m('kelpcalf'), m('eiderpuff'), m('langlet'), m('kryokit')],
+    intro: ['The squall turns twice a day in Harrowhaven.', 'Let us see which way it turns for you.'],
+    defeat: ['You read the weather better than I called it.', 'Take the Squall Crest.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-harrow-1',
+      name: 'Ivar',
+      title: 'Rain Runner',
+      role: 'route',
+      relLevel: [110, 130],
+      storyPos: 100,
+      aiProfile: 'aggressor',
+      members: [m('kelpcalf'), m('hoarsprig')],
+      intro: ['Rain first, then the master.'],
+      defeat: ['Soaked through. Go on, then.'],
+    }),
+    trainer({
+      id: 'fjord-hall-harrow-2',
+      name: 'Elin',
+      title: 'Sleet Caller',
+      role: 'route',
+      relLevel: [130, 150],
+      storyPos: 100,
+      aiProfile: 'disruptor',
+      members: [m('langlet'), m('crysflit')],
+      intro: ['Sleet slows everything down. Even you.'],
+      defeat: ['Not slow enough, it seems.'],
+    }),
+    trainer({
+      id: 'fjord-hall-harrow-3',
+      name: 'Aksel',
+      title: 'Storm Watcher',
+      role: 'route',
+      relLevel: [150, 160],
+      storyPos: 100,
+      aiProfile: 'opportunist',
+      members: [m('kryokit'), m('eiderpuff')],
+      intro: ['I watch the sky so Sigrun does not have to.'],
+      defeat: ['The sky did not warn me about you.'],
+    }),
+  ],
+};
+
+// ---- 2. Pinecrest Hall: ghost (story 250)
+const pinecrest = {
+  master: trainer({
+    id: 'fjord-hall-pinecrest-master',
+    name: 'Halvard Mott',
+    title: 'Bell-Ringer',
+    role: 'hallMaster',
+    relLevel: [300, 300],
+    storyPos: 250,
+    classId: 'tactician',
+    aiProfile: 'attrition',
+    archetype: 'status then wait',
+    members: [m('kirkskate'), m('lurewisp'), m('newtflick'), m('threnwhelp')],
+    intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
+    defeat: ['Patience answered patience.', 'The Hush Crest is yours.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-pinecrest-1',
+      name: 'Brita',
+      title: 'Candle Keeper',
+      role: 'route',
+      relLevel: [230, 250],
+      storyPos: 250,
+      aiProfile: 'defensive',
+      members: [m('inkwisp'), m('hobcap')],
+      intro: ['Mind the candles. They go out when you lose.'],
+      defeat: ['Dark already? That was quick.'],
+    }),
+    trainer({
+      id: 'fjord-hall-pinecrest-2',
+      name: 'Osvald',
+      title: 'Sexton',
+      role: 'route',
+      relLevel: [240, 260],
+      storyPos: 250,
+      aiProfile: 'attrition',
+      members: [m('kirkskate'), m('lurewisp')],
+      intro: ['I sweep this hall every evening. You are in the way.'],
+      defeat: ['Fine. Walk on, then.'],
+    }),
+    trainer({
+      id: 'fjord-hall-pinecrest-3',
+      name: 'Tora',
+      title: 'Mist Walker',
+      role: 'route',
+      relLevel: [250, 270],
+      storyPos: 250,
+      aiProfile: 'disruptor',
+      members: [m('limbopus'), m('newtflick')],
+      intro: ['You cannot hit what you cannot see.'],
+      defeat: ['You saw well enough.'],
+    }),
+  ],
+};
+
+// ---- 3. Windroost Hall on the Cliff Walk: air (story 400)
+const windroost = {
+  master: trainer({
+    id: 'fjord-hall-windroost-master',
+    name: 'Brynja Fell',
+    title: 'Cliff Diver',
+    role: 'hallMaster',
+    relLevel: [420, 420],
+    storyPos: 400,
+    classId: 'combat-specialist',
+    aiProfile: 'aggressor',
+    archetype: 'fast sweep',
+    members: [m('leewing'), m('lomskitter'), m('firnfinch'), m('nettlepuff'), m('twillow', 'typhillow')],
+    intro: ['The wind off these cliffs never waits.', 'Neither will I.'],
+    defeat: ['You kept your feet in my gale.', 'The Gale Crest, with my respect.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-windroost-1',
+      name: 'Aud',
+      title: 'Glider',
+      role: 'route',
+      relLevel: [350, 370],
+      storyPos: 400,
+      aiProfile: 'aggressor',
+      members: [m('leewing'), m('nettlepuff')],
+      intro: ['Up here, the first strike is the only strike.'],
+      defeat: ['Then I struck second.'],
+    }),
+    trainer({
+      id: 'fjord-hall-windroost-2',
+      name: 'Kjell',
+      title: 'Updraft Rider',
+      role: 'route',
+      relLevel: [360, 380],
+      storyPos: 400,
+      aiProfile: 'opportunist',
+      members: [m('lomskitter'), m('tizzfly')],
+      intro: ['Feel that draught? Brynja keeps the doors open.'],
+      defeat: ['Blown clean off the ledge.'],
+    }),
+    trainer({
+      id: 'fjord-hall-windroost-3',
+      name: 'Randi',
+      title: 'Gull Keeper',
+      role: 'route',
+      relLevel: [370, 390],
+      storyPos: 400,
+      aiProfile: 'adaptive',
+      members: [m('firnfinch'), m('eiderpuff')],
+      intro: ['My birds have watched you since the stairs.'],
+      defeat: ['They will watch you leave, too.'],
+    }),
+  ],
+};
+
+// ---- 4. Beaconholm Hall: metal (story 500)
+const beaconholm = {
+  master: trainer({
+    id: 'fjord-hall-beaconholm-master',
+    name: 'Torvald Rask',
+    title: 'Foundry Master',
+    role: 'hallMaster',
+    relLevel: [520, 520],
+    storyPos: 500,
+    classId: 'warden',
+    aiProfile: 'defensive',
+    archetype: 'heavy wall',
+    members: [m('lockantler'), m('lindhelm'), m('leadwart'), m('zincoil'), m('lodestride')],
+    intro: ['Miners built this hall, stone by stone.', 'Hit it as hard as you like.'],
+    defeat: ['Honest work, that. The Anvil Crest is yours.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-beaconholm-1',
+      name: 'Hjalmar',
+      title: 'Smith',
+      role: 'route',
+      relLevel: [440, 460],
+      storyPos: 500,
+      aiProfile: 'defensive',
+      members: [m('zincoil'), m('leadwart')],
+      intro: ['Every dent tells me something. Make one.'],
+      defeat: ['That one tells me plenty.'],
+    }),
+    trainer({
+      id: 'fjord-hall-beaconholm-2',
+      name: 'Sunniva',
+      title: 'Welder',
+      role: 'route',
+      relLevel: [450, 470],
+      storyPos: 500,
+      aiProfile: 'strategist',
+      members: [m('lockantler'), m('cogwhorl')],
+      intro: ['Hold still. This needs a steady seam.'],
+      defeat: ['Seam split. Good hit.'],
+    }),
+    trainer({
+      id: 'fjord-hall-beaconholm-3',
+      name: 'Bendik',
+      title: 'Rigger',
+      role: 'route',
+      relLevel: [460, 480],
+      storyPos: 500,
+      aiProfile: 'counterSpecialist',
+      members: [m('jagscale', 'jagbastion'), m('clackpip')],
+      intro: ['Heavy loads, heavy hitters. Ready?'],
+      defeat: ['Dropped the load. Torvald is up the ramp.'],
+    }),
+  ],
+};
+
+// ---- 5. Steamholt Hall: fire (story 720)
+const steamholt = {
+  master: trainer({
+    id: 'fjord-hall-steamholt-master',
+    name: 'Ottilie Brann',
+    title: 'Spa Keeper',
+    role: 'hallMaster',
+    relLevel: [700, 700],
+    storyPos: 720,
+    classId: 'beastmaster',
+    aiProfile: 'opportunist',
+    archetype: 'burn and press',
+    members: [
+      m('kettoad'),
+      m('logcub'),
+      m('charlug', 'chartusk'),
+      m('oastchick', 'oastcrown'),
+      m('kolskink'),
+      m('kandlit'),
+    ],
+    intro: ['Welcome, welcome! Towels by the door.', 'Now then. Let us turn up the heat.'],
+    defeat: ['Ha! You kept your head in the steam.', 'The Ember Crest. Come back for a bath.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-steamholt-1',
+      name: 'Hanne',
+      title: 'Bath Keeper',
+      role: 'route',
+      relLevel: [620, 640],
+      storyPos: 720,
+      aiProfile: 'attrition',
+      members: [m('kettoad'), m('quagback')],
+      intro: ['The water is lovely. The battle is not.'],
+      defeat: ['Out you go, then. Mind the steps.'],
+    }),
+    trainer({
+      id: 'fjord-hall-steamholt-2',
+      name: 'Eilif',
+      title: 'Stoker',
+      role: 'route',
+      relLevel: [630, 650],
+      storyPos: 720,
+      aiProfile: 'aggressor',
+      members: [m('logcub'), m('kolskink')],
+      intro: ['I keep the boilers fed. You look like fuel.'],
+      defeat: ['Burnt out. Fair enough.'],
+    }),
+    trainer({
+      id: 'fjord-hall-steamholt-3',
+      name: 'Marit',
+      title: 'Kiln Hand',
+      role: 'route',
+      relLevel: [640, 660],
+      storyPos: 720,
+      aiProfile: 'strategist',
+      members: [m('charlug', 'chartusk'), m('oastchick', 'oastcrown')],
+      intro: ['Ottilie smiles. I do not. Let us begin.'],
+      defeat: ['All right. I smiled a little.'],
+    }),
+  ],
+};
+
+// ---- 6. Northsound Hall: doubles (story 840)
+const northsound = {
+  master: trainer({
+    id: 'fjord-hall-northsound-master',
+    name: 'Jens and Maren Arvik',
+    title: 'Ferry Pilots',
+    role: 'hallMaster',
+    relLevel: [790, 790],
+    storyPos: 840,
+    classId: 'tactician',
+    aiProfile: 'comboSpecialist',
+    archetype: 'doubles pivot',
+    format: 'doubles',
+    members: [
+      m('kvalfin'),
+      m('rheokit', 'rheostorm'),
+      m('krilljab'),
+      m('lashrill'),
+      m('lithgaze'),
+      m('lomskitter'),
+    ],
+    intro: ['Two pilots, one crew.', 'You steer, we answer. Ready to cast off?'],
+    defeat: ['Clean crossing. The Tide Crest is yours.', 'Northsound will remember this.'],
+  }),
+  juniors: [
+    trainer({
+      id: 'fjord-hall-northsound-1',
+      name: 'Torunn and Even',
+      title: 'Deckhands',
+      role: 'route',
+      relLevel: [720, 740],
+      storyPos: 840,
+      aiProfile: 'comboSpecialist',
+      format: 'doubles',
+      members: [m('krilljab'), m('lashrill')],
+      intro: ['Two of us, two of yours. Fair is fair.'],
+      defeat: ['Overboard, both of us.'],
+    }),
+    trainer({
+      id: 'fjord-hall-northsound-2',
+      name: 'Sindre',
+      title: 'Ferry Bosun',
+      role: 'route',
+      relLevel: [730, 750],
+      storyPos: 840,
+      aiProfile: 'adaptive',
+      format: 'doubles',
+      members: [m('kvalfin'), m('quiddle')],
+      intro: ['On this deck, everyone pulls together.'],
+      defeat: ['You pulled harder.'],
+    }),
+    trainer({
+      id: 'fjord-hall-northsound-3',
+      name: 'Live',
+      title: 'Navigator',
+      role: 'route',
+      relLevel: [740, 760],
+      storyPos: 840,
+      aiProfile: 'strategist',
+      format: 'doubles',
+      members: [m('lithgaze'), m('crysflit')],
+      intro: ['I have charted every line you could take.'],
+      defeat: ['Except that one. Noted.'],
+    }),
+  ],
+};
+
+interface HallSpec {
+  hall: string;
+  identity?: TypeId;
+  philosophy: string;
+  teaches: string;
+  crest: string;
+  trainers: { master: TrainerDef; juniors: TrainerDef[] };
+}
+
+const SPECS: readonly HallSpec[] = [
+  {
+    hall: 'harrow-hall',
+    identity: 'water' as TypeId,
+    philosophy: 'The weather is a teammate: call it, then fight inside it.',
+    teaches: 'weather: setting it, and fielding Kindrels that thrive in rain and hail',
+    crest: 'squall-crest',
+    trainers: harrow,
+  },
+  {
+    hall: 'pinecrest-hall',
+    identity: 'ghost' as TypeId,
+    philosophy: 'Quiet and patient; the long game wins.',
+    teaches: 'status and stamina: wearing a foe down instead of racing it',
+    crest: 'hush-crest',
+    trainers: pinecrest,
+  },
+  {
+    hall: 'windroost-hall',
+    identity: 'air' as TypeId,
+    philosophy: 'Strike first and keep the pressure on.',
+    teaches: 'speed and the first strike: when to attack and when to switch out',
+    crest: 'gale-crest',
+    trainers: windroost,
+  },
+  {
+    hall: 'beaconholm-hall',
+    identity: 'metal' as TypeId,
+    philosophy: 'Honest work: stand firm and hit hard.',
+    teaches: 'defence and matchups: breaking a wall with the right type',
+    crest: 'anvil-crest',
+    trainers: beaconholm,
+  },
+  {
+    hall: 'steamholt-hall',
+    identity: 'fire' as TypeId,
+    philosophy: 'A warm welcome and a hot temper.',
+    teaches: 'burns and pressure: playing around lasting damage',
+    crest: 'ember-crest',
+    trainers: steamholt,
+  },
+  {
+    hall: 'northsound-hall',
+    philosophy: 'Two as one crew: every move covers a partner.',
+    teaches: 'doubles: targeting, partner cover and Coordinate',
+    crest: 'tide-crest',
+    trainers: northsound,
+  },
+];
+
+/** The halls in story order (the region's `hallIds`). */
+export const FJORD_HALL_IDS: readonly HallId[] = SPECS.map((s) => s.hall as HallId);
+
+/** Story position and band position of each hall, from its master. */
+export const FJORD_HALLS: readonly HallDef[] = SPECS.map((s) => {
+  const master = s.trainers.master;
+  return {
+    id: s.hall as HallId,
+    regionId: 'fjord',
+    areaId: s.hall as AreaId,
+    relLevel: master.relLevel,
+    storyPos: master.storyPos,
+    ...(s.identity ? { identity: s.identity } : {}),
+    philosophy: s.philosophy,
+    format: master.format,
+    leaderTeamSize: master.team.members.length,
+    hallMasterId: master.id,
+    juniorTrainerIds: s.trainers.juniors.map((j) => j.id as TrainerId),
+    crestId: s.crest as CrestId,
+    teaches: s.teaches,
+  };
+});
+
+/** Every hall trainer and master, placed in its hall's interior. */
+export const FJORD_HALL_TRAINERS: readonly PlacedTrainer[] = SPECS.flatMap((s) => [
+  ...s.trainers.juniors.map((t) => placed(s.hall, t)),
+  placed(s.hall, s.trainers.master),
+]);
