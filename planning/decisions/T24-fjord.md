@@ -1,0 +1,5 @@
+# T24 (fjord) minor decisions
+
+| Date | Decision | Rationale |
+|---|---|---|
+| 2026-12-07 | T24 fjord: trainers, halls and the catalog are plain typed data in `content/regions/fjord/{trainers,habitats}`, not registry packs, because `RegionDef` is not registered and a pack naming `fjord` would dangle; `FJORD_CATALOG` is the plan's fjord catalog in real form ids, kept equal by a test. Hall story order follows the walk: Harrowhaven, Pinecrest, Windroost, Beaconholm, Steamholt, Northsound (Windroost is on the Cliff Walk below Beaconholm). Hall trainers have the route role (route prize). Faction story positions follow the bible's beats (lighthouse 460, mine 560–580, drowned church 600–610, Hale 650), not the walk; no Dominion trainers (the bible gives its clerk no battle). Branch forms outside the fjord catalog are avoided with a `formOverride` at the stage story position picks. Wild slots respect each form's brief climates and underground flag, so kuprapede, leadwart and leycoil (briefs name the mine but list hot or cold) live on the vent slopes and glacier. | Region trainers. (T24 fjord) |

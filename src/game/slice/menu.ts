@@ -10,6 +10,11 @@ import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { bar, button, createKit, type DialogHandle, h, type Kit, openDialog, toast } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
+import { catalogScreen } from '../ui/screens/catalog/catalog';
+import { catalogSource } from '../ui/screens/catalog/source';
+import { openScreenOver } from '../ui/screens/catalog/standalone';
+import { mapScreen } from '../ui/screens/map/map';
+import { mapWorldFrom } from '../ui/screens/map/model';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
 
@@ -54,6 +59,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   const kit = createKit(root, getInput(), getViewport());
   const g = deps.game;
   let dialog: DialogHandle | null = null;
+  /** The Catalog or the Map (track T26) while it is open over the world. */
+  let screenOpen: 'catalog' | 'map' | null = null;
 
   const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
   menuBtn.dataset.slice = 'menu';
@@ -208,10 +215,32 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     );
   };
 
+  /** Opens the Catalog or the Map (track T26) over the world; Back returns to this menu. */
+  const openScreen = (id: 'catalog' | 'map') => {
+    dialog?.close();
+    dialog = null;
+    screenOpen = id;
+    bar0.style.visibility = 'hidden';
+    if (touch) touch.el.style.visibility = 'hidden';
+    const world = g.world.get();
+    const factory =
+      id === 'catalog'
+        ? catalogScreen({ source: () => catalogSource(g.db, [...g.party(), ...g.stored()]) })
+        : mapScreen({ world: () => mapWorldFrom(g.world.get()) });
+    void openScreenOver(kit, { db: g.db, id, factory, regionId: world.activeRegion ?? 'hub' }).then(() => {
+      screenOpen = null;
+      bar0.style.visibility = '';
+      if (touch) touch.el.style.visibility = '';
+      mainView();
+    });
+  };
+
   function mainView() {
     const actions = [
       button({ label: 'Party', variant: 'primary', onPress: partyView }),
       button({ label: 'Bag', onPress: bagView }),
+      button({ label: 'Catalog', onPress: () => openScreen('catalog') }),
+      button({ label: 'Map', onPress: () => openScreen('map') }),
       button({
         label: 'Save',
         onPress: () => {
@@ -248,7 +277,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   }
 
   function open() {
-    if (dialog || deps.busy()) return;
+    if (dialog || screenOpen || deps.busy()) return;
     mainView();
   }
 
@@ -257,7 +286,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   return {
     kit,
     open,
-    isOpen: () => dialog !== null,
+    isOpen: () => dialog !== null || screenOpen !== null,
     setVisible(on) {
       bar0.style.display = on ? 'flex' : 'none';
       if (touch) touch.el.style.display = on ? '' : 'none';

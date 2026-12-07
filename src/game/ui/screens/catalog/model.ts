@@ -1,0 +1,249 @@
+/**
+ * The Catalog's data (track T26; ui-ux §3.5 Catalog, UI-5): which forms the player has seen and
+ * caught, per-region counts (families x/45 and forms x/200 in the full game; the denominators
+ * come from the data, so a partial catalog shows partial totals), filters and the detail facts.
+ * Pure: no DOM, so it is unit-tested in node.
+ *
+ * Seen and caught come from the `catalog` save slice when the game has one (`CatalogState`
+ * bitsets by form index). Until then they are derived from the Kindrels the player owns:
+ * caught = each Kindrel's current form, its form at capture and the forms it evolved through;
+ * seen = caught plus every form in the Kindrels' lifetime records (`History.formsMet`).
+ */
+
+import type { ContentDb } from '../../../../contracts/content';
+import type { EvoCondition, FormDef, FormStage } from '../../../../contracts/form';
+import type { AreaId, FormId, RegionId, TypeId } from '../../../../contracts/ids';
+import type { Kindrel } from '../../../../contracts/kindrel';
+import type { CatalogState } from '../../../../contracts/save';
+import type { HabitatDef, HabitatMethod, RegionCatalog } from '../../../../contracts/world';
+import { hasBit } from '../../../../engine/progression/history';
+
+/** What the Catalog reads from the content database. */
+export type CatalogDb = Pick<ContentDb, 'forms' | 'families' | 'items' | 'moves'> & {
+  catalogs: ReadonlyMap<RegionId, RegionCatalog>;
+};
+
+/** Where a form was caught first. */
+export interface CaughtAt {
+  regionId: RegionId;
+  areaId?: AreaId;
+  gameDay: number;
+}
+
+export interface CatalogSource {
+  db: CatalogDb;
+  seen: ReadonlySet<FormId>;
+  caught: ReadonlySet<FormId>;
+  caughtAt: ReadonlyMap<FormId, CaughtAt>;
+  /** Habitats by id (region data), for "where it lives". */
+  habitats: ReadonlyMap<string, HabitatDef>;
+  /** Areas that place each habitat, with the area's name and region. */
+  habitatAreas: ReadonlyMap<string, readonly { id: string; name: string; regionId: string }[]>;
+  /** Region ids in display order. */
+  regions: readonly RegionId[];
+}
+
+export type CatalogStatus = 'unseen' | 'seen' | 'caught';
+export const STATUS_FILTERS = ['all', 'caught', 'seen', 'unseen'] as const;
+export type StatusFilter = (typeof STATUS_FILTERS)[number];
+
+export interface CatalogFilter {
+  region: RegionId | 'all';
+  type: TypeId | 'all';
+  stage: FormStage | 'all';
+  status: StatusFilter;
+}
+
+export const NO_FILTER: CatalogFilter = Object.freeze({
+  region: 'all',
+  type: 'all',
+  stage: 'all',
+  status: 'all',
+}) as CatalogFilter;
+
+/** All forms in field-index order. */
+export function formsInOrder(db: Pick<ContentDb, 'forms'>): FormDef[] {
+  return [...db.forms.values()].sort((a, b) => a.index - b.index || a.id.localeCompare(b.id));
+}
+
+export function statusOf(src: Pick<CatalogSource, 'seen' | 'caught'>, id: FormId): CatalogStatus {
+  return src.caught.has(id) ? 'caught' : src.seen.has(id) ? 'seen' : 'unseen';
+}
+
+/**
+ * A region's forms: its `RegionCatalog` (exclusive and shared) when content has one; otherwise
+ * the forms of the families whose home is the region, plus the forms its habitats place.
+ */
+export function regionForms(src: Pick<CatalogSource, 'db' | 'habitats'>, regionId: RegionId): Set<FormId> {
+  const { db } = src;
+  const cat = db.catalogs.get(regionId);
+  const out = new Set<FormId>();
+  if (cat) {
+    for (const id of [...cat.exclusive, ...cat.shared]) if (db.forms.has(id)) out.add(id);
+    return out;
+  }
+  for (const f of db.families.values()) if (f.homeRegion === regionId) for (const id of f.forms) out.add(id);
+  for (const h of src.habitats.values())
+    if (h.regionId === regionId) for (const s of h.slots) if (db.forms.has(s.formId)) out.add(s.formId);
+  return out;
+}
+
+export interface Tally {
+  seen: number;
+  caught: number;
+  total: number;
+}
+
+export interface RegionTally {
+  regionId: RegionId;
+  forms: Tally;
+  /** Home families of the region; caught = families with any caught form. */
+  families: { caught: number; total: number };
+}
+
+export function tallyForms(src: Pick<CatalogSource, 'seen' | 'caught'>, ids: Iterable<FormId>): Tally {
+  let seen = 0;
+  let caught = 0;
+  let total = 0;
+  for (const id of ids) {
+    total++;
+    if (src.caught.has(id)) {
+      caught++;
+      seen++;
+    } else if (src.seen.has(id)) seen++;
+  }
+  return { seen, caught, total };
+}
+
+export function regionTally(src: CatalogSource, regionId: RegionId): RegionTally {
+  const ids = regionForms(src, regionId);
+  // Families: those whose home is the region (45 per region in the full game), legendaries aside;
+  // a family counts as caught when any of its forms is.
+  let total = 0;
+  let caught = 0;
+  for (const fam of src.db.families.values()) {
+    if (fam.homeRegion !== regionId || src.db.forms.get(fam.root)?.legendary) continue;
+    total++;
+    if (fam.forms.some((f) => src.caught.has(f))) caught++;
+  }
+  return { regionId, forms: tallyForms(src, ids), families: { caught, total } };
+}
+
+/** Totals over every form (x/800 in the full game). */
+export function overallTally(src: CatalogSource): Tally {
+  return tallyForms(src, src.db.forms.keys());
+}
+
+/** The forms that pass the filter, in index order. */
+export function filterForms(src: CatalogSource, f: CatalogFilter, all = formsInOrder(src.db)): FormDef[] {
+  const inRegion = f.region === 'all' ? null : regionForms(src, f.region);
+  return all.filter((form) => {
+    if (inRegion && !inRegion.has(form.id)) return false;
+    if (f.stage !== 'all' && form.stage !== f.stage) return false;
+    const st = statusOf(src, form.id);
+    if (f.status !== 'all' && st !== f.status) return false;
+    // Types are only known once caught (ui-ux §3.5): filtering by type never reveals the unknown.
+    if (f.type !== 'all' && (st !== 'caught' || !form.types.includes(f.type))) return false;
+    return true;
+  });
+}
+
+/** One step of a family's evolution line. */
+export interface LineStep {
+  form: FormDef;
+  /** The edge that leads here from its parent, or null for the root. */
+  from: { parent: FormId; ep: number; conditions: readonly EvoCondition[] } | null;
+  depth: number;
+}
+
+/** The family's forms as a tree walk from the root (branches in edge order). */
+export function evolutionLine(db: Pick<ContentDb, 'forms' | 'families'>, id: FormId): LineStep[] {
+  const form = db.forms.get(id);
+  if (!form) return [];
+  const fam = db.families.get(form.familyId);
+  const root = fam ? db.forms.get(fam.root) : undefined;
+  const out: LineStep[] = [];
+  const seen = new Set<FormId>();
+  const walk = (f: FormDef, from: LineStep['from'], depth: number) => {
+    if (seen.has(f.id)) return;
+    seen.add(f.id);
+    out.push({ form: f, from, depth });
+    for (const e of f.evolutions) {
+      const to = db.forms.get(e.to);
+      if (to) walk(to, { parent: f.id, ep: e.ep, conditions: e.conditions }, depth + 1);
+    }
+  };
+  walk(root ?? form, null, 0);
+  if (!seen.has(form.id)) out.push({ form, from: null, depth: 0 });
+  return out;
+}
+
+/** Where a form lives: each habitat that places it, with its areas. */
+export interface HabitatFact {
+  habitatId: string;
+  regionId: RegionId;
+  biome: string;
+  method: HabitatMethod;
+  underground: boolean;
+  rarity: string;
+  areas: readonly { id: string; name: string; regionId: string }[];
+}
+
+export function habitatsOf(src: Pick<CatalogSource, 'habitats' | 'habitatAreas'>, id: FormId): HabitatFact[] {
+  const out: HabitatFact[] = [];
+  for (const h of src.habitats.values()) {
+    const slot = h.slots.find((s) => s.formId === id);
+    if (!slot) continue;
+    out.push({
+      habitatId: h.id,
+      regionId: h.regionId,
+      biome: h.biome,
+      method: h.method,
+      underground: h.underground,
+      rarity: slot.rarity,
+      areas: src.habitatAreas.get(h.id) ?? [],
+    });
+  }
+  return out;
+}
+
+/** Decodes a `CatalogState` bitset into the forms it marks. */
+export function formsInBits(db: Pick<ContentDb, 'forms'>, bits: string): Set<FormId> {
+  const out = new Set<FormId>();
+  if (!bits) return out;
+  for (const f of db.forms.values()) if (hasBit(bits, f.index)) out.add(f.id);
+  return out;
+}
+
+/** Seen and caught from the save slice, or from the owned Kindrels (see the file comment). */
+export function seenAndCaught(
+  db: Pick<ContentDb, 'forms'>,
+  kindrels: readonly Kindrel[],
+  state?: CatalogState | null,
+): { seen: Set<FormId>; caught: Set<FormId>; caughtAt: Map<FormId, CaughtAt> } {
+  const caught = state ? formsInBits(db, state.caught) : new Set<FormId>();
+  const seen = state ? formsInBits(db, state.seen) : new Set<FormId>();
+  const caughtAt = new Map<FormId, CaughtAt>();
+  const mark = (id: FormId, k: Kindrel) => {
+    if (!db.forms.has(id)) return;
+    if (!state) caught.add(id);
+    const prev = caughtAt.get(id);
+    if (!prev || k.capture.gameDay < prev.gameDay)
+      caughtAt.set(id, {
+        regionId: k.capture.regionId,
+        ...(k.capture.areaId ? { areaId: k.capture.areaId } : {}),
+        gameDay: k.capture.gameDay,
+      });
+  };
+  for (const k of kindrels) {
+    mark(k.capture.formId, k);
+    for (const e of k.history.evolutions) {
+      mark(e.from, k);
+      mark(e.to, k);
+    }
+    mark(k.formId, k);
+    if (!state && k.history.formsMet) for (const id of formsInBits(db, k.history.formsMet)) seen.add(id);
+  }
+  for (const id of caught) seen.add(id);
+  return { seen, caught, caughtAt };
+}

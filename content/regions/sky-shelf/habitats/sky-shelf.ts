@@ -1,21 +1,23 @@
 /**
- * Habitats of Sky Shelf (world-regions draft §3.3–3.4).
+ * Habitats of Sky Shelf (world-regions draft §3.3–3.4; track T24 binds them to the catalog).
  *
- * STAND-INS: every form below is one of the twelve pilot families, used in place of the Sky Shelf
- * families that the later catalog batches will bring. Forms were picked by type to fit the
- * climate they live in, and each replaces a real form one for one later: a real catalog
- * must give a slot of the same type (or types) at the same rarity. The type mix assumed per
- * habitat is listed in `content/regions/sky-shelf/NOTES.md`. See `STAND_IN_PROVENANCE`.
+ * Every slot is a real catalog form whose catalog slot lists Sky Shelf (`content/catalog/plan.json`,
+ * resolved to form ids by `tools/family-data`), and every form of the region's catalog whose
+ * `obtain` says `wild` spawns in at least one habitat. Evolved forms are obtained by evolution and
+ * the five legendaries by their own encounters, so neither spawns here. A habitat's climate is one
+ * the form's family brief lists, except for the few forms in `SKY_SHELF_CLIMATE_EXCEPTIONS`, whose
+ * briefs name a Sky Shelf place of another climate (the gravity waterfall, the hollow core).
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). Sky Shelf is the
  * first advanced region, entered with five regions completed (band 195–265): the routes
  * climb along the region's path, from Meadow Steps to the Shattered Isle, and the hollow core
- * sits a little above the island it opens from. Evolved forms are rare.
+ * sits a little above the island it opens from. Rarity sets the weight: common 30, uncommon 15,
+ * rare 6, very rare 3. The previous stand-in table (pilot families) is in git history.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
+import type { HabitatDef, HabitatSlot, Rarity, RegionCatalog } from '../../../../src/contracts/world';
 
 /** Level placement per habitat (per mille of the band). */
 export const SKY_SHELF_LEVELS = {
@@ -32,28 +34,40 @@ export const SKY_SHELF_LEVELS = {
   shatter: [680, 820],
 } as const satisfies Record<string, RelLevel>;
 
-export const STAND_IN_PROVENANCE: Provenance = {
+export const SKY_SHELF_HABITAT_PROVENANCE: Provenance = {
   method: 'hand-written',
   author: 'assistant',
-  brief: 'planning/tracks/R6.md (stand-in forms from the pilot families)',
+  brief: 'planning/tracks/T24.md (catalog forms bound to the R6 habitats)',
   briefVersion: 1,
   reviewedBatch: 'unreviewed',
   date: '2026-12-07',
 };
+/** The name the world tests import; the forms are no longer stand-ins. */
+export const STAND_IN_PROVENANCE: Provenance = SKY_SHELF_HABITAT_PROVENANCE;
+
+/** Encounter weight per rarity. */
+export const RARITY_WEIGHT: Readonly<Record<Rarity, number>> = {
+  common: 30,
+  uncommon: 15,
+  rare: 6,
+  'very-rare': 3,
+};
 
 const slot = (
   formId: string,
-  weight: number,
   relLevel: RelLevel,
   extra: Partial<Omit<HabitatSlot, 'formId' | 'weight' | 'relLevel'>> = {},
-): HabitatSlot => ({ formId: formId as FormId, weight, relLevel, rarity: 'common', ...extra });
+): HabitatSlot => {
+  const rarity = extra.rarity ?? 'common';
+  return { formId: formId as FormId, weight: RARITY_WEIGHT[rarity], relLevel, ...extra, rarity };
+};
+const uncommon = { rarity: 'uncommon' } as const;
 const rare = { rarity: 'rare' } as const;
 
 const region: RegionId = 'sky-shelf';
 const L = SKY_SHELF_LEVELS;
 
 export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
-  // ---- plains: Meadow Steps ----
   {
     id: 'meadow-tallgrass' as HabitatId,
     regionId: region,
@@ -62,11 +76,19 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('shagling', 35, L.meadow), // stand-in
-      slot('nutgrub', 25, L.meadow), // stand-in
-      slot('dropod', 20, L.meadow), // stand-in
-      slot('echolet', 15, L.meadow), // stand-in
-      slot('ledgehorn', 5, L.meadow, rare), // stand-in, evolved
+      slot('plushid', L.meadow),
+      slot('rootbarrow', L.meadow, uncommon),
+      slot('rungkin', L.meadow),
+      slot('ryefawn', L.meadow),
+      slot('pangroll', L.meadow, uncommon),
+      slot('rakulit', L.meadow, uncommon),
+      slot('eavehang', L.meadow, uncommon),
+      slot('rimspark', L.meadow, uncommon),
+      slot('uplume', L.meadow),
+      slot('peatsnail', L.meadow),
+      slot('prowlasp', L.meadow),
+      slot('tombcarp', L.meadow, { periods: ['evening', 'night'], rarity: 'uncommon' }),
+      slot('tenebrit', L.meadow, { periods: ['evening', 'night'], rarity: 'uncommon' }),
     ],
   },
   {
@@ -77,14 +99,19 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('dropod', 30, L.meadow), // stand-in
-      slot('nutgrub', 25, L.meadow), // stand-in
-      slot('kiteray', 20, L.meadow), // stand-in
-      slot('curlguard', 15, L.meadow), // stand-in
-      slot('seedroller', 5, L.meadow, rare), // stand-in, evolved
+      slot('pinnabud', L.meadow),
+      slot('peachflit', L.meadow),
+      slot('folihop', L.meadow),
+      slot('plasmeda', L.meadow, uncommon),
+      slot('pallidew', L.meadow),
+      slot('usnipede', L.meadow, uncommon),
+      slot('threnwhelp', L.meadow, { periods: ['evening', 'night'], rarity: 'rare' }),
+      slot('ponderlet', L.meadow, rare),
+      slot('cuspecter', L.meadow, { periods: ['evening', 'night'], rarity: 'uncommon' }),
+      slot('rivglim', L.meadow, uncommon),
+      slot('rushpip', L.meadow),
     ],
   },
-  // ---- forest: Orchard Rise ----
   {
     id: 'orchard-groves' as HabitatId,
     regionId: region,
@@ -93,11 +120,13 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('nutgrub', 30, L.orchard), // stand-in
-      slot('dropod', 25, L.orchard), // stand-in
-      slot('echolet', 20, L.orchard), // stand-in
-      slot('choirwing', 5, L.orchard, rare), // stand-in, evolved
-      slot('stiltsprout', 5, L.orchard, rare), // stand-in, evolved
+      slot('nookfern', L.orchard),
+      slot('nubhowl', L.orchard),
+      slot('frostbur', L.orchard, uncommon),
+      slot('fifecada', L.orchard),
+      slot('elmsprig', L.orchard, uncommon),
+      slot('undertusk', L.orchard, uncommon),
+      slot('charlug', L.orchard),
     ],
   },
   {
@@ -108,13 +137,12 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('nutgrub', 25, L.orchard), // stand-in
-      slot('raggard', 30, L.orchard, { periods: ['evening', 'night'] }), // stand-in, nocturnal
-      slot('hushfang', 8, L.orchard, { periods: ['night'], rarity: 'rare' }), // stand-in, evolved, nocturnal
-      slot('grovescarab', 6, L.orchard, rare), // stand-in, evolved
+      slot('lampip', L.orchard),
+      slot('leerpine', L.orchard, { periods: ['evening', 'night'] }),
+      slot('urslow', L.orchard, { periods: ['night'], rarity: 'uncommon' }),
+      slot('nettlepuff', L.orchard),
     ],
   },
-  // ---- hot: Kiln Atoll ----
   {
     id: 'kiln-basalt' as HabitatId,
     regionId: region,
@@ -123,10 +151,10 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('brimbub', 35, L.kiln), // stand-in
-      slot('sandsift', 25, L.kiln), // stand-in
-      slot('zapsand', 25, L.kiln), // stand-in
-      slot('platefist', 5, L.kiln, rare), // stand-in, evolved
+      slot('roastork', L.kiln, uncommon),
+      slot('rusefist', L.kiln),
+      slot('ruckspur', L.kiln),
+      slot('hailcub', L.kiln, uncommon),
     ],
   },
   {
@@ -137,13 +165,12 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('brimbub', 30, L.kiln), // stand-in
-      slot('zapsand', 30, L.kiln), // stand-in
-      slot('shagling', 20, L.kiln), // stand-in
-      slot('brimboil', 6, L.kiln, rare), // stand-in, evolved
+      slot('phosella', L.kiln),
+      slot('pyrepray', L.kiln),
+      slot('oastchick', L.kiln),
+      slot('tektibun', L.kiln, uncommon),
     ],
   },
-  // ---- arid: Lee Scrub ----
   {
     id: 'lee-scrub' as HabitatId,
     regionId: region,
@@ -152,10 +179,12 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('sandsift', 40, L.lee), // stand-in
-      slot('shagling', 25, L.lee), // stand-in
-      slot('kiteray', 15, L.lee), // stand-in
-      slot('duneloop', 6, L.lee, rare), // stand-in, evolved
+      slot('poxpuff', L.lee),
+      slot('rubbun', L.lee),
+      slot('hurlbur', L.lee),
+      slot('itchspin', L.lee),
+      slot('rockpika', L.lee, uncommon),
+      slot('heedkit', L.lee, uncommon),
     ],
   },
   {
@@ -166,13 +195,13 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('sandsift', 40, L.lee), // stand-in
-      slot('curlguard', 20, L.lee), // stand-in
-      slot('raggard', 20, L.lee, { periods: ['evening', 'night'] }), // stand-in, nocturnal
-      slot('starwinder', 5, L.lee, rare), // stand-in, evolved
+      slot('humdrom', L.lee),
+      slot('jaspling', L.lee, { periods: ['evening', 'night'], rarity: 'rare' }),
+      slot('revclick', L.lee),
+      slot('holsnout', L.lee, uncommon),
+      slot('jetwisp', L.lee),
     ],
   },
-  // ---- cold: Frostcap Reach, Shattered Isle ----
   {
     id: 'frost-snowfield' as HabitatId,
     regionId: region,
@@ -181,10 +210,11 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('narwee', 30, L.frost), // stand-in
-      slot('shagling', 25, L.frost), // stand-in
-      slot('curlguard', 20, L.frost), // stand-in
-      slot('tierback', 5, L.frost, rare), // stand-in, evolved
+      slot('pagofin', L.frost),
+      slot('loamsnout', L.frost),
+      slot('lockantler', L.frost, uncommon),
+      slot('crysflit', L.frost),
+      slot('cragpup', L.frost),
     ],
   },
   {
@@ -195,10 +225,10 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('narwee', 35, L.frost), // stand-in
-      slot('choirwing', 20, L.frost), // stand-in, evolved
-      slot('echolet', 20, L.frost), // stand-in
-      slot('beaconbill', 8, L.frost, { weather: ['starfall'], rarity: 'rare' }), // stand-in, evolved, starfall only
+      slot('twillow', L.frost),
+      slot('langlet', L.frost),
+      slot('newtflick', L.frost, uncommon),
+      slot('lindhelm', L.frost, { weather: ['starfall'], rarity: 'very-rare' }),
     ],
   },
   {
@@ -209,14 +239,13 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('zapsand', 30, L.shatter), // stand-in
-      slot('curlguard', 25, L.shatter), // stand-in
-      slot('kiteray', 20, L.shatter), // stand-in
-      slot('pennantom', 8, L.shatter, rare), // stand-in, evolved
-      slot('raydrake', 6, L.shatter, rare), // stand-in, evolved
+      slot('riftspin', L.shatter),
+      slot('irnscute', L.shatter, uncommon),
+      slot('asterfist', L.shatter, uncommon),
+      slot('lindhelm', L.shatter, rare),
+      slot('ulubell', L.shatter, uncommon),
     ],
   },
-  // ---- coast: Gravity Falls, Undershore ----
   {
     id: 'falls-spraybank' as HabitatId,
     regionId: region,
@@ -225,10 +254,10 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('puffwick', 35, L.falls), // stand-in
-      slot('dropod', 25, L.falls), // stand-in
-      slot('echolet', 20, L.falls), // stand-in
-      slot('mangrovern', 5, L.falls, rare), // stand-in, evolved
+      slot('oakshoot', L.falls),
+      slot('oozeskip', L.falls),
+      slot('cowlspin', L.falls),
+      slot('nimbdip', L.falls, uncommon),
     ],
   },
   {
@@ -239,9 +268,9 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('puffwick', 45, L.falls), // stand-in
-      slot('narwee', 30, L.falls), // stand-in
-      slot('beaconbill', 8, L.falls, rare), // stand-in, evolved
+      slot('purlgob', L.falls),
+      slot('rillseal', L.falls, uncommon),
+      slot('aurapuff', L.falls, uncommon),
     ],
   },
   {
@@ -252,10 +281,10 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('puffwick', 30, L.undershore), // stand-in
-      slot('shagling', 25, L.undershore), // stand-in
-      slot('nutgrub', 20, L.undershore), // stand-in
-      slot('tierback', 5, L.undershore, rare), // stand-in, evolved
+      slot('pugrill', L.undershore),
+      slot('lazepup', L.undershore),
+      slot('tinsbill', L.undershore, uncommon),
+      slot('rheokit', L.undershore, rare),
     ],
   },
   {
@@ -266,14 +295,12 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('narwee', 35, L.undershore), // stand-in
-      slot('puffwick', 40, L.undershore), // stand-in
-      slot('stiltsprout', 12, L.undershore, rare), // stand-in, evolved
-      slot('spirewhal', 5, L.undershore, rare), // stand-in, evolved
-      slot('vaultmanta', 4, L.undershore, rare), // stand-in, evolved
+      slot('zestink', L.undershore),
+      slot('ebbpinch', L.undershore),
+      slot('puddlop', L.undershore, uncommon),
+      slot('nimbdip', L.undershore, uncommon),
     ],
   },
-  // ---- the hollow core ----
   {
     id: 'core-upper-galleries' as HabitatId,
     regionId: region,
@@ -282,10 +309,9 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('echolet', 35, L.coreUpper), // stand-in
-      slot('raggard', 30, L.coreUpper), // stand-in
-      slot('brimbub', 20, L.coreUpper), // stand-in
-      slot('hushfang', 5, L.coreUpper, rare), // stand-in, evolved
+      slot('phosella', L.coreUpper),
+      slot('tektibun', L.coreUpper, uncommon),
+      slot('oastchick', L.coreUpper, uncommon),
     ],
   },
   {
@@ -295,11 +321,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'hollow core dig chamber, upper',
     underground: true,
     method: 'dig',
-    slots: [
-      slot('sandsift', 55, L.coreUpper), // stand-in
-      slot('zapsand', 30, L.coreUpper), // stand-in
-      slot('duneloop', 10, L.coreUpper, rare), // stand-in, evolved
-    ],
+    slots: [slot('hailcub', L.coreUpper), slot('rusefist', L.coreUpper, uncommon)],
   },
   {
     id: 'core-heart-galleries' as HabitatId,
@@ -309,10 +331,10 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('echolet', 30, L.coreHeart), // stand-in
-      slot('hushfang', 25, L.coreHeart), // stand-in
-      slot('choirwing', 20, L.coreHeart), // stand-in
-      slot('starwinder', 5, L.coreHeart, rare), // stand-in, evolved
+      slot('pebblume', L.coreHeart),
+      slot('asterfist', L.coreHeart, uncommon),
+      slot('newtflick', L.coreHeart),
+      slot('irnscute', L.coreHeart, uncommon),
     ],
   },
   {
@@ -323,9 +345,9 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 50, L.coreHeart), // stand-in
-      slot('zapsand', 30, L.coreHeart), // stand-in
-      slot('glasstorm', 8, L.coreHeart, rare), // stand-in, evolved
+      slot('loamsnout', L.coreHeart),
+      slot('cragpup', L.coreHeart),
+      slot('riftspin', L.coreHeart, uncommon),
     ],
   },
   {
@@ -336,10 +358,9 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('echolet', 30, L.coreRoot), // stand-in
-      slot('raggard', 30, L.coreRoot), // stand-in
-      slot('puffwick', 20, L.coreRoot), // stand-in
-      slot('pennantom', 5, L.coreRoot, rare), // stand-in, evolved
+      slot('pendusk', L.coreRoot),
+      slot('oozeskip', L.coreRoot),
+      slot('cowlspin', L.coreRoot, uncommon),
     ],
   },
   {
@@ -350,19 +371,257 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 50, L.coreRoot), // stand-in
-      slot('zapsand', 25, L.coreRoot), // stand-in
-      slot('duneloop', 10, L.coreRoot, rare), // stand-in, evolved
+      slot('umbersnout', L.coreRoot),
+      slot('jagscale', L.coreRoot),
+      slot('puddlop', L.coreRoot, uncommon),
     ],
   },
 ];
 
 /**
- * A stand-in catalog for the validators: the forms the region spawns. The real catalog is
- * creature-design's (`content/catalog/sky-shelf.ts`) and comes with the family batches.
+ * Forms placed outside their brief's climates, each where its brief's own habitat text puts it
+ * on Sky Shelf. The validators accept a climate mismatch only for these pairs.
  */
-export const SKY_SHELF_STAND_IN_CATALOG: RegionCatalog = {
+export const SKY_SHELF_CLIMATE_EXCEPTIONS: readonly { formId: FormId; habitatId: HabitatId; why: string }[] =
+  [
+    {
+      formId: 'ulubell' as FormId,
+      habitatId: 'shard-fields' as HabitatId,
+      why: 'Sky Shelf shattered island ruins',
+    },
+    {
+      formId: 'purlgob' as FormId,
+      habitatId: 'falls-pool' as HabitatId,
+      why: 'the gravity waterfall that falls up',
+    },
+    { formId: 'rillseal' as FormId, habitatId: 'falls-pool' as HabitatId, why: 'the gravity waterfall' },
+    {
+      formId: 'pebblume' as FormId,
+      habitatId: 'core-heart-galleries' as HabitatId,
+      why: 'the hollow core of the Astra stone',
+    },
+    {
+      formId: 'pendusk' as FormId,
+      habitatId: 'core-root-galleries' as HabitatId,
+      why: 'the shaded undersides of the islands',
+    },
+    {
+      formId: 'umbersnout' as FormId,
+      habitatId: 'core-root-dig' as HabitatId,
+      why: 'the root-hung undersides of Sky Shelf islands',
+    },
+  ];
+
+/**
+ * The Sky Shelf catalog in form ids: `content/catalog/plan.json`'s slots resolved through each
+ * slot's family (60 exclusive, 140 shared). The region tests check it against the plan.
+ */
+export const SKY_SHELF_CATALOG: RegionCatalog = {
   regionId: region,
-  exclusive: [],
-  shared: [...new Set(SKY_SHELF_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)))],
+  exclusive: [
+    'promontyr',
+    'pomagrove',
+    'prismoth',
+    'plodavan',
+    'pewtalon',
+    'plushid',
+    'plushdrift',
+    'plushfleece',
+    'pendusk',
+    'pendangle',
+    'penduloth',
+    'purlgob',
+    'purlgill',
+    'purlfount',
+    'pagofin',
+    'pagofloe',
+    'pagorime',
+    'pugrill',
+    'pugstrike',
+    'pugmauler',
+    'poxpuff',
+    'poxbellow',
+    'poxspire',
+    'pinnabud',
+    'pinnaglide',
+    'pinnasail',
+    'peatsnail',
+    'peatbarrow',
+    'pallidew',
+    'pallimorn',
+    'puddlop',
+    'puddlemaw',
+    'pyrepray',
+    'pyrescythe',
+    'plasmeda',
+    'plasmasail',
+    'pebblume',
+    'pebbastral',
+    'pangroll',
+    'pangyron',
+    'peachflit',
+    'peachgale',
+    'prowlasp',
+    'prowlglider',
+    'ponderlet',
+    'pondrakon',
+    'phosella',
+    'phosmander',
+    'umbersnout',
+    'umberdelve',
+    'rimspark',
+    'uplume',
+    'rootbarrow',
+    'rillseal',
+    'rushdiver',
+    'rheoblaze',
+    'ulucairn',
+    'ursabrawl',
+    'rivscry',
+    'ruckpetal',
+  ] as FormId[],
+  shared: [
+    'twillow',
+    'tundrillow',
+    'trancillow',
+    'twyrmillow',
+    'typhillow',
+    'terrillow',
+    'taupillow',
+    'elmsprig',
+    'elmbarrow',
+    'elmbastion',
+    'newtflick',
+    'newtshade',
+    'newtwraith',
+    'hailcub',
+    'hailbrute',
+    'hailcrater',
+    'heedkit',
+    'heedmeer',
+    'heedwatch',
+    'charlug',
+    'charsnout',
+    'chartusk',
+    'loamsnout',
+    'loambore',
+    'loamhulk',
+    'holsnout',
+    'holdigger',
+    'holdelver',
+    'oakshoot',
+    'oakshear',
+    'oakglaive',
+    'rubbun',
+    'rubspring',
+    'rubblejack',
+    'lazepup',
+    'lazehaul',
+    'lazeberg',
+    'rakulit',
+    'rakuskink',
+    'rakumaw',
+    'nubhowl',
+    'nubbellow',
+    'nubthunder',
+    'oastchick',
+    'oastrunner',
+    'oastcrown',
+    'nimbdip',
+    'nimbplunge',
+    'nimbstorm',
+    'rungkin',
+    'rungswing',
+    'rungwarden',
+    'rushpip',
+    'rushwing',
+    'rushgale',
+    'lampip',
+    'lampbeam',
+    'lampcrown',
+    'langlet',
+    'langclaw',
+    'langrampart',
+    'rheokit',
+    'rheowyrm',
+    'rheostorm',
+    'frostbur',
+    'frostmantle',
+    'frostbruin',
+    'jetwisp',
+    'jetswift',
+    'jetcyclone',
+    'riftspin',
+    'riftweave',
+    'riftloom',
+    'oozeskip',
+    'oozegill',
+    'oozebarrow',
+    'nettlepuff',
+    'nettlesail',
+    'hurlbur',
+    'hurlbramble',
+    'ulubell',
+    'ulushroud',
+    'urslow',
+    'ursorbit',
+    'leerpine',
+    'leersable',
+    'crysflit',
+    'crystatic',
+    'tinsbill',
+    'tinselstilt',
+    'cowlspin',
+    'cowlfang',
+    'ebbpinch',
+    'ebbcleaver',
+    'zestink',
+    'zestoxin',
+    'tektibun',
+    'tektiflare',
+    'rusefist',
+    'rusecomet',
+    'folihop',
+    'foliscythe',
+    'nookfern',
+    'nookhart',
+    'jagscale',
+    'jagbastion',
+    'ryefawn',
+    'ryeloft',
+    'rivglim',
+    'rivlantern',
+    'ruckspur',
+    'ruckblaze',
+    'threnwhelp',
+    'threndrake',
+    'cragpup',
+    'cragmantle',
+    'itchspin',
+    'itchweaver',
+    'tenebrit',
+    'tenebrach',
+    'jaspling',
+    'jaspermaw',
+    'revclick',
+    'revspool',
+    'humdrom',
+    'humseer',
+    'usnipede',
+    'usnigrove',
+    'eavehang',
+    'rockpika',
+    'lockantler',
+    'lindhelm',
+    'roastork',
+    'undertusk',
+    'cuspecter',
+    'aurapuff',
+    'tombcarp',
+    'irnscute',
+    'asterfist',
+    'fifecada',
+  ] as FormId[],
 };
+/** The name the world tests import; it is now the real catalog. */
+export const SKY_SHELF_STAND_IN_CATALOG: RegionCatalog = SKY_SHELF_CATALOG;

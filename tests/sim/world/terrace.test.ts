@@ -9,10 +9,10 @@ import { describe, expect, it } from 'vitest';
 import { provenanceProblems } from '../../../content/_lib/provenance';
 import type { FamilyBrief } from '../../../content/art/plans/types';
 import {
+  TERRACE_HABITAT_CATALOG,
+  TERRACE_HABITAT_PROVENANCE,
   TERRACE_HABITATS,
   TERRACE_LEVELS,
-  TERRACE_STAND_IN_CATALOG,
-  TERRACE_STAND_IN_PROVENANCE,
 } from '../../../content/regions/terrace/habitats/terrace';
 import {
   TERRACE_AREAS,
@@ -108,7 +108,7 @@ describe('the Terrace Highlands areas', () => {
       region: TERRACE_REGION,
       areas: AREAS,
       habitats: TERRACE_HABITATS,
-      catalog: TERRACE_STAND_IN_CATALOG,
+      catalog: TERRACE_HABITAT_CATALOG,
       forms: FORMS,
     });
     expect(issues).toEqual([]);
@@ -184,10 +184,14 @@ describe('the Terrace Highlands areas', () => {
 });
 
 describe('Terrace Highlands habitats', () => {
-  it('uses only pilot forms, with a provenance note for the stand-ins', () => {
+  it('uses only catalog forms with known facts, with a provenance note (track T24)', () => {
+    const catalog = new Set([...TERRACE_HABITAT_CATALOG.exclusive, ...TERRACE_HABITAT_CATALOG.shared]);
     for (const h of TERRACE_HABITATS)
-      for (const s of h.slots) expect(FORMS.has(s.formId), s.formId).toBe(true);
-    expect(provenanceProblems(TERRACE_STAND_IN_PROVENANCE)).toEqual([]);
+      for (const s of h.slots) {
+        expect(FORMS.has(s.formId), s.formId).toBe(true);
+        expect(catalog.has(s.formId), s.formId).toBe(true);
+      }
+    expect(provenanceProblems(TERRACE_HABITAT_PROVENANCE)).toEqual([]);
   });
 
   it('places every habitat in an area of its own climate, underground ones underground', () => {

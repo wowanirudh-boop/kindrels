@@ -1,20 +1,24 @@
 /**
- * Habitats of the Fjord Isles (world-regions draft §3.3–3.4).
- *
- * STAND-INS: every form below is one of the twelve pilot families, used in place of the
- * Fjord Isles families that batch 1 will bring (track T23, after the owner's art approval).
- * Forms were picked by type and climate so that a real catalog can replace them slot for
- * slot with the same types (NOTES.md lists the type mix per habitat). See
- * `FJORD_STAND_IN_PROVENANCE`.
+ * Habitats of the Fjord Isles (world-regions draft §3.3–3.4), bound to the real catalog
+ * (track T24): every slot is a form of `FJORD_CATALOG` whose `obtain` includes `wild`, placed
+ * only in a climate its family brief names (and underground only if the brief says it lives
+ * underground). Every one of the region's 84 wild forms has at least one slot; forms obtained
+ * by evolution or as legendaries have none (`tests/sim/regions/fjord/wild.test.ts`).
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). The first route
  * sits at [40, 120] (levels 3–6 on a first visit) and each later area rises: the band climbs
- * from the strand to the basalt flats. Evolved forms are rare.
+ * from the strand to the basalt flats. Rarity follows the form: stage-1 forms of long families
+ * are common, singles and dragons rare.
+ *
+ * Three mine dwellers (kuprapede, leadwart, leycoil) name the old copper mine in their briefs,
+ * but their brief climates (hot, cold) exclude the mine's plains climate, so they live on the
+ * vent slopes and the glacier instead (planning/decisions/T24-fjord.md).
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
+import { FJORD_CATALOG } from './catalog';
 
 /** Level placement per area group (per mille of the band). */
 export const FJORD_LEVELS = {
@@ -39,14 +43,16 @@ export const FJORD_LEVELS = {
   gully: [640, 760],
 } as const satisfies Record<string, RelLevel>;
 
-export const FJORD_STAND_IN_PROVENANCE: Provenance = {
+export const FJORD_HABITATS_PROVENANCE: Provenance = {
   method: 'hand-written',
   author: 'assistant',
-  brief: 'planning/tracks/R4.md (stand-in forms from the pilot families)',
+  brief: 'planning/tracks/T24.md (wild tables bound to the catalog)',
   briefVersion: 1,
   reviewedBatch: 'unreviewed',
   date: '2026-12-07',
 };
+/** @deprecated The stand-ins are gone; kept for the world test (track R4). */
+export const FJORD_STAND_IN_PROVENANCE: Provenance = FJORD_HABITATS_PROVENANCE;
 
 const slot = (
   formId: string,
@@ -55,8 +61,10 @@ const slot = (
   extra: Partial<Omit<HabitatSlot, 'formId' | 'weight' | 'relLevel'>> = {},
 ): HabitatSlot => ({ formId: formId as FormId, weight, relLevel, rarity: 'common', ...extra });
 
+const uncommon: Pick<HabitatSlot, 'rarity'> = { rarity: 'uncommon' };
 const rare: Pick<HabitatSlot, 'rarity'> = { rarity: 'rare' };
 const NIGHT: Pick<HabitatSlot, 'periods'> = { periods: ['evening', 'night'] };
+const STORM: Pick<HabitatSlot, 'weather'> = { weather: ['rain', 'storm'] };
 
 const region: RegionId = 'fjord';
 const L = FJORD_LEVELS;
@@ -71,10 +79,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('shagling', 35, L.strand), // stand-in: normal
-      slot('nutgrub', 30, L.strand), // stand-in: bug
-      slot('zapsand', 20, L.strand, { weather: ['rain', 'storm'] }), // stand-in: rock/electric
-      slot('ledgehorn', 8, L.strand, rare), // stand-in, evolved: normal/rock
+      slot('lazepup', 30, L.strand), // normal: skerries and slipways
+      slot('quiddle', 30, L.strand), // normal: Harrowhaven harbour
+      slot('lashrill', 20, L.strand, uncommon), // fighting: rock pools
+      slot('tinsbill', 12, L.strand, { ...uncommon, ...NIGHT }), // light/electric: lamp-lit quays
+      slot('lampip', 10, L.strand, { ...uncommon, ...NIGHT }), // light: harbour lanes at night
     ],
   },
   {
@@ -85,9 +94,10 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('puffwick', 45, L.tide), // stand-in: water
-      slot('narwee', 35, L.tide), // stand-in: water/ice
-      slot('beaconbill', 8, L.tide, rare), // stand-in, evolved: water/light
+      slot('kelpcalf', 40, L.tide), // water
+      slot('aurapuff', 25, L.tide, uncommon), // light: sunny shallows
+      slot('quobwrack', 20, L.tide, uncommon), // grass: harbour weed
+      slot('clackpip', 8, L.tide, { ...rare, ...NIGHT }), // metal/astra: tidal pools at night
     ],
   },
   // ---- Coast: Kelp Sound
@@ -99,10 +109,10 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('narwee', 40, L.kelp), // stand-in
-      slot('stiltsprout', 30, L.kelp), // stand-in: grass/water (kelp)
-      slot('zapsand', 20, L.kelp, { weather: ['rain', 'storm'] }), // stand-in: rock/electric (storm eels)
-      slot('spirewhal', 5, L.kelp, rare), // stand-in, evolved: water/ice
+      slot('kelpcalf', 35, L.kelp), // water
+      slot('quobwrack', 30, L.kelp), // grass: kelp forests
+      slot('rheokit', 12, L.kelp, { ...uncommon, ...STORM }), // electric/dragon: storm season
+      slot('kvalfin', 6, L.kelp, rare), // dragon/water: fjords
     ],
   },
   {
@@ -113,10 +123,10 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'dive',
     slots: [
-      slot('narwee', 35, L.kelpDive), // stand-in
-      slot('beaconbill', 25, L.kelpDive), // stand-in
-      slot('brimbub', 20, L.kelpDive), // stand-in: fire/poison (vent jellies)
-      slot('spirewhal', 6, L.kelpDive, rare), // stand-in, evolved
+      slot('krilljab', 35, L.kelpDive), // water/fighting
+      slot('kerafrill', 30, L.kelpDive), // poison
+      slot('clackpip', 15, L.kelpDive, uncommon), // metal/astra: reefs
+      slot('kvalfin', 6, L.kelpDive, rare), // dragon/water
     ],
   },
   {
@@ -127,10 +137,10 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('raggard', 35, L.islet, NIGHT), // stand-in: ghost, nocturnal
-      slot('echolet', 30, L.islet), // stand-in: normal
-      slot('pennantom', 8, L.islet, { ...rare, ...NIGHT }), // stand-in, evolved: ghost/air
-      slot('choirwing', 6, L.islet, rare), // stand-in, evolved: psychic
+      slot('kirkskate', 35, L.islet), // ghost: the drowned church
+      slot('inkwisp', 30, L.islet), // ghost: sea mist
+      slot('lithgaze', 15, L.islet, uncommon), // rock/psychic: old stones
+      slot('limbopus', 8, L.islet, { ...rare, ...NIGHT }), // ghost: still depths at night
     ],
   },
   // ---- Coast: Cliff Walk
@@ -142,10 +152,12 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('kiteray', 35, L.cliffs), // stand-in: dragon
-      slot('ledgehorn', 25, L.cliffs), // stand-in: normal/rock
-      slot('pennantom', 15, L.cliffs, { periods: ['evening', 'night'] }), // stand-in: ghost/air
-      slot('raydrake', 6, L.cliffs, rare), // stand-in, evolved: dragon/air
+      slot('lomskitter', 30, L.cliffs), // air/normal: sea-stack ledges
+      slot('firnfinch', 25, L.cliffs), // ice/air: sea cliffs
+      slot('lichenback', 15, L.cliffs, uncommon), // rock/grass: thrift-covered cliffs
+      slot('leewing', 15, L.cliffs, uncommon), // air: the lee of the cliffs
+      slot('eiderpuff', 15, L.cliffs, uncommon), // ice/air: cold surf
+      slot('rheokit', 8, L.cliffs, { ...rare, ...STORM }), // electric/dragon: storm ledges
     ],
   },
   // ---- Coast, underground: the sea caves
@@ -157,10 +169,9 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('echolet', 40, L.seaCaves), // stand-in: normal
-      slot('raggard', 25, L.seaCaves), // stand-in: ghost
-      slot('hushfang', 12, L.seaCaves, rare), // stand-in, evolved: dark
-      slot('choirwing', 8, L.seaCaves, rare), // stand-in, evolved: psychic
+      slot('kavespin', 40, L.seaCaves), // dark
+      slot('kirkskate', 25, L.seaCaves), // ghost
+      slot('nacrab', 12, L.seaCaves, uncommon), // water/rock
     ],
   },
   {
@@ -171,9 +182,9 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'water',
     slots: [
-      slot('narwee', 50, L.seaCaves), // stand-in
-      slot('beaconbill', 25, L.seaCaves), // stand-in
-      slot('hushfang', 6, L.seaCaves, rare), // stand-in, evolved: dark
+      slot('krilljab', 40, L.seaCaves), // water/fighting
+      slot('nacrab', 30, L.seaCaves), // water/rock
+      slot('kirkskate', 8, L.seaCaves, rare), // ghost
     ],
   },
   {
@@ -184,9 +195,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 50, L.seaCaves), // stand-in: terra
-      slot('zapsand', 30, L.seaCaves), // stand-in: rock/electric
-      slot('starwinder', 6, L.seaCaves, rare), // stand-in, evolved: terra/astra
+      slot('nacrab', 45, L.seaCaves), // water/rock
+      slot('kavespin', 25, L.seaCaves, uncommon), // dark
     ],
   },
   // ---- Plains: Heather Moor
@@ -198,11 +208,15 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('shagling', 30, L.moor), // stand-in: normal
-      slot('curlguard', 25, L.moor), // stand-in: fighting/metal
-      slot('nutgrub', 25, L.moor), // stand-in: bug
-      slot('seedroller', 8, L.moor, rare), // stand-in, evolved: bug/grass
-      slot('kiteray', 6, L.moor, rare), // stand-in: dragon
+      slot('loamsnout', 30, L.moor), // terra: peat meadows
+      slot('fenstilt', 25, L.moor), // normal
+      slot('lycespin', 25, L.moor), // bug: heather moor
+      slot('itchspin', 15, L.moor, uncommon), // poison
+      slot('folihop', 15, L.moor, uncommon), // air/grass: windy ridges
+      slot('nettlepuff', 12, L.moor, uncommon), // air/poison: fjord winds
+      slot('aerofuzz', 6, L.moor, rare), // bug/air
+      slot('kalfrost', 6, L.moor, rare), // ice/grass: heath and moor
+      slot('leamling', 5, L.moor, rare), // light
     ],
   },
   {
@@ -213,10 +227,13 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('raggard', 30, L.peat, NIGHT), // stand-in: ghost, nocturnal
-      slot('brimbub', 30, L.peat), // stand-in: fire/poison (bog gas)
-      slot('dropod', 25, L.peat), // stand-in: grass
-      slot('hushfang', 6, L.peat, { ...rare, ...NIGHT }), // stand-in, evolved: dark
+      slot('cowlspin', 30, L.peat), // dark: still bog water
+      slot('cablefry', 25, L.peat), // electric: muddy channels
+      slot('fossipinch', 20, L.peat, uncommon), // rock
+      slot('undertusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
+      slot('hoarsprig', 15, L.peat, uncommon), // ice: cold scrub
+      slot('rivglim', 6, L.peat, { ...rare, ...NIGHT }), // metal/light: bog lights
+      slot('threnwhelp', 6, L.peat, { ...rare, ...NIGHT }), // dragon/ghost: misty moor at dusk
     ],
   },
   // ---- Plains, underground: the old copper mine
@@ -228,10 +245,9 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'walk',
     slots: [
-      slot('curlguard', 35, L.mine), // stand-in: fighting/metal
-      slot('zapsand', 30, L.mine), // stand-in: rock/electric
-      slot('echolet', 20, L.mine), // stand-in: normal
-      slot('platefist', 8, L.mine, rare), // stand-in, evolved: fighting/metal
+      slot('zincoil', 40, L.mine), // bug/metal
+      slot('chasmole', 30, L.mine), // psychic/dark: peat banks
+      slot('asterfist', 8, L.mine, rare), // fighting/astra
     ],
   },
   {
@@ -242,9 +258,9 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('sandsift', 40, L.mine), // stand-in: terra
-      slot('brimbub', 20, L.mine), // stand-in: fire/poison (mine gas)
-      slot('tierback', 8, L.mine, rare), // stand-in, evolved: normal/rock
+      slot('holsnout', 45, L.mine), // astra/terra: burrows
+      slot('zincoil', 20, L.mine, uncommon), // bug/metal
+      slot('asterfist', 8, L.mine, rare), // fighting/astra
     ],
   },
   // ---- Forest: Pine Isles
@@ -256,11 +272,16 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('dropod', 35, L.pine), // stand-in: grass
-      slot('nutgrub', 30, L.pine), // stand-in: bug
-      slot('raggard', 20, L.pine, NIGHT), // stand-in: ghost, nocturnal
-      slot('seedroller', 8, L.pine, rare), // stand-in, evolved: bug/grass
-      slot('hushfang', 6, L.pine, { ...rare, ...NIGHT }), // stand-in, evolved: dark, nocturnal
+      slot('leerpine', 30, L.pine), // normal/dark: pine islets
+      slot('knotnymph', 25, L.pine), // grass/bug: pine islands
+      slot('logcub', 25, L.pine), // fire/normal: pine woods
+      slot('fifecada', 20, L.pine), // bug: birch woods
+      slot('charlug', 15, L.pine, uncommon), // normal/fire: charcoal clearings
+      slot('zirbud', 15, L.pine, uncommon), // ice/grass: pine slopes
+      slot('lyngdrone', 12, L.pine, uncommon), // bug
+      slot('hobcap', 12, L.pine, { ...uncommon, ...NIGHT }), // ghost: dead-wood hollows
+      slot('riftspin', 6, L.pine, rare), // electric/rock
+      slot('lockantler', 5, L.pine, rare), // metal: birch forests
     ],
   },
   {
@@ -271,9 +292,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('stiltsprout', 50, L.pineSound), // stand-in: grass/water
-      slot('dropod', 30, L.pineSound), // stand-in: grass
-      slot('mangrovern', 6, L.pineSound, rare), // stand-in, evolved: grass/water
+      slot('langlet', 40, L.pineSound), // water: rocky fjord floors
+      slot('quobwrack', 25, L.pineSound), // grass
+      slot('kelpcalf', 20, L.pineSound), // water
+      slot('kerafrill', 12, L.pineSound, uncommon), // poison
+      slot('kvalfin', 5, L.pineSound, rare), // dragon/water
     ],
   },
   // ---- Cold: Glacier Field
@@ -285,10 +308,16 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('shagling', 30, L.glacier), // stand-in: normal
-      slot('ledgehorn', 25, L.glacier), // stand-in: normal/rock
-      slot('kiteray', 12, L.glacier, rare), // stand-in: dragon
-      slot('choirwing', 6, L.glacier, rare), // stand-in, evolved: psychic
+      slot('kryokit', 30, L.glacier), // ice: the ice field
+      slot('quarrox', 25, L.glacier), // ice/terra
+      slot('cragpup', 25, L.glacier), // rock: skerries and scree
+      slot('jutpup', 15, L.glacier, uncommon), // ice/terra: ice shelves
+      slot('crysflit', 15, L.glacier, uncommon), // electric/ice
+      slot('twillow', 15, L.glacier, uncommon), // air: ice ledges
+      slot('tizzfly', 12, L.glacier, uncommon), // air/bug: marsh edges
+      slot('lullmoth', 10, L.glacier, { ...uncommon, ...NIGHT }), // air/psychic: clear nights
+      slot('leycoil', 6, L.glacier, rare), // electric: spoil heaps above the fjord
+      slot('lindhelm', 4, L.glacier, rare), // dragon/metal
     ],
   },
   {
@@ -299,9 +328,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('narwee', 50, L.melt), // stand-in: water/ice
-      slot('spirewhal', 10, L.melt, rare), // stand-in, evolved: water/ice
-      slot('raggard', 25, L.melt, NIGHT), // stand-in: ghost (ice wraiths)
+      slot('newtflick', 35, L.melt), // water/ghost: meltwater pools
+      slot('eiderpuff', 25, L.melt), // ice/air
+      slot('langlet', 20, L.melt, uncommon), // water: glacier-fed heads
+      slot('leadwart', 15, L.melt, uncommon), // metal/poison: mine ponds
+      slot('lurewisp', 12, L.melt, { ...uncommon, ...NIGHT }), // grass/ghost: night bogs
     ],
   },
   // ---- Hot: Vent Fields
@@ -313,10 +344,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('brimbub', 35, L.vents), // stand-in: fire/poison
-      slot('zapsand', 25, L.vents), // stand-in: rock/electric
-      slot('sandsift', 25, L.vents), // stand-in: terra
-      slot('brimboil', 8, L.vents, rare), // stand-in, evolved: fire/poison
+      slot('kettoad', 35, L.vents), // fire: geothermal vents
+      slot('kandlit', 25, L.vents), // light
+      slot('oastchick', 15, L.vents, uncommon), // fire
+      slot('hailcub', 15, L.vents, uncommon), // rock/astra
+      slot('lodestride', 5, L.vents, rare), // metal/astra: upland craters
     ],
   },
   {
@@ -327,10 +359,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('curlguard', 30, L.ventSlope), // stand-in: fighting/metal
-      slot('duneloop', 30, L.ventSlope), // stand-in, evolved: terra
-      slot('brimbub', 20, L.ventSlope), // stand-in: fire/poison
-      slot('platefist', 6, L.ventSlope, rare), // stand-in, evolved: fighting/metal
+      slot('kuprapede', 30, L.ventSlope), // terra: spoil heaps
+      slot('twigjab', 25, L.ventSlope), // bug/fighting
+      slot('kizzcap', 20, L.ventSlope, uncommon), // grass/electric
+      slot('lyngdrone', 15, L.ventSlope, uncommon), // bug
+      slot('kolskink', 15, L.ventSlope, uncommon), // terra
     ],
   },
   {
@@ -341,8 +374,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('puffwick', 50, L.springs), // stand-in: water
-      slot('brimboil', 10, L.springs, rare), // stand-in, evolved: fire/poison
+      slot('quagback', 45, L.springs), // terra: bog pools
+      slot('kettoad', 20, L.springs, uncommon), // fire: hot springs
     ],
   },
   // ---- Arid: Basalt Flats
@@ -354,10 +387,12 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('sandsift', 35, L.basalt), // stand-in: terra
-      slot('duneloop', 25, L.basalt), // stand-in, evolved: terra
-      slot('zapsand', 25, L.basalt), // stand-in: rock/electric
-      slot('starwinder', 6, L.basalt, rare), // stand-in, evolved: terra/astra
+      slot('kolskink', 30, L.basalt), // terra: black-sand desert
+      slot('hailcub', 25, L.basalt), // rock/astra
+      slot('hoopcoil', 20, L.basalt), // bug: dune hollows
+      slot('jagscale', 15, L.basalt, uncommon), // metal/rock: outcrops
+      slot('cogwhorl', 12, L.basalt, uncommon), // metal/psychic: fossil shells
+      slot('holsnout', 12, L.basalt, uncommon), // astra/terra: soft sand
     ],
   },
   {
@@ -368,20 +403,17 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('hushfang', 25, L.gully, NIGHT), // stand-in: dark, nocturnal
-      slot('raggard', 25, L.gully, NIGHT), // stand-in: ghost, nocturnal
-      slot('ledgehorn', 25, L.gully), // stand-in: normal/rock
-      slot('tierback', 6, L.gully, rare), // stand-in, evolved: normal/rock
+      slot('humdrom', 25, L.gully), // psychic: canyon rims
+      slot('itchspin', 20, L.gully), // poison: dry-stone walls
+      slot('lycespin', 15, L.gully), // bug
+      slot('jadebud', 15, L.gully, { ...uncommon, ...NIGHT }), // light/grass: night dunes
+      slot('jagscale', 15, L.gully, uncommon), // metal/rock: canyon walls
+      slot('thrasaur', 5, L.gully, rare), // dragon
     ],
   },
 ];
 
-/**
- * A stand-in catalog for the validators: the forms the region spawns. The real catalog is
- * creature-design's (`content/catalog/fjord.ts`) and comes with batch 1.
- */
-export const FJORD_STAND_IN_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...new Set(FJORD_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)))],
-};
+/** The region's catalog (real form ids). */
+export const FJORD_REGION_CATALOG: RegionCatalog = FJORD_CATALOG;
+/** @deprecated The stand-ins are gone; the world test (track R4) still imports this name. */
+export const FJORD_STAND_IN_CATALOG: RegionCatalog = FJORD_CATALOG;

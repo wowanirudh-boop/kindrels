@@ -1,26 +1,38 @@
 /**
- * Habitats of the Iron Capital (world-regions draft §3.3–3.4).
+ * Habitats of the Iron Capital (world-regions draft §3.3–3.4; tracks R7 and T24).
  *
- * STAND-INS: every form is a `standin-iron-*` placeholder (see `stand-ins.ts`); the real
- * families replace them one for one when the catalog exists. Evolved and legendary-adjacent
- * forms are rare or very rare.
+ * Every slot is a real catalog form of the region (`catalog.ts`), and every wild form of the
+ * catalog spawns in at least one habitat. A slot's habitat climate is one its family brief lists
+ * (`FamilyData.habitats`): the briefs put most of the city's Kindrels (foundries, rooftops,
+ * sewers, bunkers) in the plains climate, so the two city undergrounds, the metro tunnel and the
+ * bunker barracks, are plains habitats, while the metro dig chamber stays on the geothermal heat.
+ * Single-stage forms of 470+ base total and the region's late arrivals are rare or very rare.
+ * The five legendary forms are not wild: they come from story or event encounters.
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). Iron Capital is the
- * second advanced region (k = 6 on a first visit: band 250–325). The routes climb from the
+ * second advanced region (k = 6 on a first visit: band 255–325). The routes climb from the
  * first placement `[40, 110]` (Smelter Road) to `[340, 420]` (Frostline Pass); the underground
  * sits above the routes that lead to it.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
-import type { HabitatId, RegionId } from '../../../../src/contracts/ids';
+import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
+import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
   Climate,
   HabitatDef,
   HabitatMethod,
   HabitatSlot,
   Period,
-  RegionCatalog,
 } from '../../../../src/contracts/world';
-import { IRON_STAND_IN_FORMS, type StandInName, standInId } from './stand-ins';
+
+export const IRON_CAPITAL_HABITAT_PROVENANCE: Provenance = {
+  method: 'hand-written',
+  author: 'assistant',
+  brief: 'planning/tracks/T24.md (wild tables bound to the catalog; levels from R7)',
+  briefVersion: 1,
+  reviewedBatch: 'unreviewed',
+  date: '2026-12-07',
+};
 
 /** Level placement per habitat (per mille of the band). */
 export const IRON_CAPITAL_LEVELS = {
@@ -43,12 +55,12 @@ const L = IRON_CAPITAL_LEVELS;
 
 type Extra = Partial<Pick<HabitatSlot, 'periods' | 'weather'>>;
 const slot = (
-  name: StandInName,
+  form: string,
   weight: number,
   relLevel: RelLevel,
   rarity: HabitatSlot['rarity'] = 'common',
   extra: Extra = {},
-): HabitatSlot => ({ formId: standInId(name), weight, relLevel, rarity, ...extra });
+): HabitatSlot => ({ formId: form as FormId, weight, relLevel, rarity, ...extra });
 
 const habitat = (
   id: string,
@@ -60,138 +72,179 @@ const habitat = (
 ): HabitatDef => ({ id: id as HabitatId, regionId: region, climate, biome, underground, method, slots });
 
 const NIGHT: Period[] = ['evening', 'night'];
+const EVENING: Period[] = ['evening'];
 
 export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   // Hot: the geothermal field.
   habitat('smelter-ash', 'hot', 'ash flats', 'walk', false, [
-    slot('kilnpup', 35, L.smelterRoad),
-    slot('ashmoth', 25, L.smelterRoad),
-    slot('slagmole', 20, L.smelterRoad),
-    slot('tallymouse', 20, L.smelterRoad),
-    slot('emberrivet', 6, L.smelterRoad, 'rare'),
+    slot('impkin', 30, L.smelterRoad),
+    slot('ignitad', 25, L.smelterRoad),
+    slot('twigjab', 25, L.smelterRoad),
+    slot('lycespin', 15, L.smelterRoad),
+    slot('tektibun', 6, L.smelterRoad, 'rare'),
   ]),
   habitat('slagfield-ash', 'hot', 'slag fields under the smokestacks', 'walk', false, [
-    slot('emberrivet', 30, L.slagfield),
-    slot('slagmole', 25, L.slagfield),
-    slot('soothawk', 20, L.slagfield),
-    slot('sootcat', 20, L.slagfield, 'common', { periods: NIGHT }),
-    slot('ironrat', 15, L.slagfield),
-    slot('slagwyrm', 3, L.slagfield, 'very-rare'),
+    slot('tektibun', 25, L.slagfield),
+    slot('ignitad', 20, L.slagfield),
+    slot('impkin', 15, L.slagfield),
+    slot('lycespin', 15, L.slagfield),
+    slot('twigjab', 15, L.slagfield),
+    slot('speckshell', 8, L.slagfield, 'uncommon', { periods: NIGHT }),
+    slot('lodestride', 2, L.slagfield, 'very-rare'),
   ]),
   // Cold: the northern mountains.
   habitat('depot-snowbank', 'cold', 'snowbanks by the depots', 'walk', false, [
-    slot('rimehare', 35, L.depotRow),
-    slot('haulmule', 25, L.depotRow),
-    slot('clockowl', 20, L.depotRow),
-    slot('lampfly', 15, L.depotRow),
-    slot('knucklehen', 15, L.depotRow),
-    slot('snowjack', 5, L.depotRow, 'rare'),
+    slot('twillow', 30, L.depotRow),
+    slot('loamsnout', 25, L.depotRow),
+    slot('tizzfly', 20, L.depotRow),
+    slot('logcub', 15, L.depotRow),
+    slot('lampip', 12, L.depotRow, 'common', { periods: NIGHT }),
+    slot('nivisnout', 3, L.depotRow, 'rare'),
   ]),
   habitat('frostline-drift', 'cold', 'high snow drifts', 'walk', false, [
-    slot('snowjack', 30, L.frostline),
-    slot('rimehare', 20, L.frostline),
-    slot('anvilbear', 15, L.frostline),
-    slot('geodeling', 15, L.frostline),
-    slot('gearmask', 10, L.frostline, 'common', { periods: ['night'] }),
-    slot('beaconmoth', 10, L.frostline),
-    slot('boilerdrake', 3, L.frostline, 'very-rare'),
+    slot('jutpup', 25, L.frostline),
+    slot('twillow', 20, L.frostline),
+    slot('lithgaze', 20, L.frostline),
+    slot('nettlepuff', 10, L.frostline),
+    slot('logcub', 10, L.frostline),
+    slot('lycespin', 10, L.frostline),
+    slot('asterfist', 3, L.frostline, 'very-rare'),
+    slot('thrasaur', 3, L.frostline, 'very-rare'),
+    slot('lodestride', 2, L.frostline, 'very-rare', { periods: ['night'] }),
   ]),
   habitat('frostline-tarn', 'cold', 'frozen tarn', 'water', false, [
-    slot('tarnotter', 40, L.frostline),
-    slot('canalnewt', 30, L.frostline),
-    slot('dockeel', 20, L.frostline, 'uncommon'),
+    slot('ebbpinch', 35, L.frostline),
+    slot('tuskpup', 30, L.frostline),
+    slot('lashrill', 25, L.frostline, 'uncommon'),
+    slot('jutpup', 10, L.frostline),
   ]),
-  // Plains: the farmland.
+  // Plains: the farmland, and the city's underground (the briefs' city Kindrels are plains).
   habitat('harvest-meadow', 'plains', 'farm meadows', 'walk', false, [
-    slot('loamsprig', 30, L.harvestLane),
-    slot('cornwren', 25, L.harvestLane),
-    slot('voltmite', 20, L.harvestLane),
-    slot('threshgnat', 15, L.harvestLane),
-    slot('hoistcub', 12, L.harvestLane),
-    slot('ledgerseer', 8, L.harvestLane, 'rare'),
+    slot('sedgejab', 22, L.harvestLane),
+    slot('snugcheek', 18, L.harvestLane),
+    slot('seedgaze', 15, L.harvestLane),
+    slot('fieldbore', 15, L.harvestLane),
+    slot('ryefawn', 15, L.harvestLane),
+    slot('rushpip', 15, L.harvestLane),
+    slot('furlin', 15, L.harvestLane),
+    slot('folihop', 12, L.harvestLane),
+    slot('fenstilt', 12, L.harvestLane),
+    slot('sparkflue', 12, L.harvestLane),
+    slot('eonfern', 10, L.harvestLane),
+    slot('tongpinch', 10, L.harvestLane),
+    slot('charlug', 10, L.harvestLane),
+    slot('torchkin', 10, L.harvestLane),
+    slot('scaldwade', 8, L.harvestLane, 'uncommon'),
+    slot('rivglim', 8, L.harvestLane, 'uncommon'),
+    slot('sunpray', 12, L.harvestLane, 'uncommon', { periods: EVENING }),
+    slot('croakbrawl', 3, L.harvestLane, 'rare'),
+    slot('eavehang', 3, L.harvestLane, 'rare'),
+    slot('twinkcap', 3, L.harvestLane, 'rare'),
+    slot('tapermoth', 3, L.harvestLane, 'rare', { periods: ['night'] }),
+    slot('tombcarp', 3, L.harvestLane, 'rare', { periods: ['night'] }),
+    slot('undertusk', 2, L.harvestLane, 'very-rare'),
   ]),
   // Arid: the quarry desert.
   habitat('quarry-scrub', 'arid', 'quarry scrub', 'walk', false, [
-    slot('pitmole', 30, L.quarryTrack),
-    slot('dustweevil', 25, L.quarryTrack),
-    slot('flintram', 20, L.quarryTrack),
-    slot('shaleback', 15, L.quarryTrack),
-    slot('gallowrat', 10, L.quarryTrack, 'common', { periods: NIGHT }),
-    slot('shardling', 4, L.quarryTrack, 'very-rare'),
+    slot('rubbun', 30, L.quarryTrack),
+    slot('tuffcub', 25, L.quarryTrack),
+    slot('holsnout', 20, L.quarryTrack),
+    slot('jetwisp', 15, L.quarryTrack),
+    slot('jaspling', 8, L.quarryTrack, 'uncommon', { periods: NIGHT }),
+    slot('conduray', 3, L.quarryTrack, 'very-rare', { weather: ['storm', 'sandstorm'] }),
   ]),
   // Coast: the port.
   habitat('canal-basin', 'coast', 'canal basin', 'water', false, [
-    slot('canalnewt', 35, L.canal),
-    slot('dockeel', 25, L.canal),
-    slot('tidepipe', 20, L.canal),
-    slot('mudgill', 15, L.canal),
+    slot('shoalgill', 30, L.canal),
+    slot('tarnewtle', 25, L.canal),
+    slot('nimbdip', 15, L.canal),
+    slot('orbwade', 12, L.canal),
+    slot('ohmbarb', 10, L.canal),
+    slot('ebbpinch', 10, L.canal),
+    slot('eeriefoal', 8, L.canal, 'uncommon', { periods: NIGHT }),
   ]),
   habitat('tideway-flats', 'coast', 'tidal sandbars', 'walk', false, [
-    slot('mossgrub', 30, L.tideway),
-    slot('cablefinch', 25, L.tideway),
-    slot('beaconmoth', 20, L.tideway),
-    slot('slimecoil', 15, L.tideway),
-    slot('fumebat', 5, L.tideway, 'rare', { periods: NIGHT }),
+    slot('tinsbill', 20, L.tideway),
+    slot('cowlspin', 15, L.tideway),
+    slot('nookfern', 15, L.tideway),
+    slot('jutpup', 15, L.tideway),
+    slot('lampip', 15, L.tideway),
+    slot('lithgaze', 10, L.tideway),
+    slot('nettlepuff', 10, L.tideway),
+    slot('urslow', 10, L.tideway, 'uncommon', { periods: NIGHT }),
+    slot('eavehang', 3, L.tideway, 'rare'),
+    slot('aurapuff', 3, L.tideway, 'rare'),
   ]),
   habitat('tideway-channel', 'coast', 'open channel', 'water', false, [
-    slot('dockeel', 30, L.tideway),
-    slot('tidepipe', 25, L.tideway),
-    slot('mudgill', 25, L.tideway),
-    slot('smokekite', 8, L.tideway, 'rare', { weather: ['storm', 'fog'] }),
+    slot('sheenink', 25, L.tideway),
+    slot('shockprawn', 20, L.tideway),
+    slot('zestink', 20, L.tideway),
+    slot('shoalgill', 15, L.tideway),
+    slot('nimbdip', 10, L.tideway),
+    slot('lashrill', 10, L.tideway),
+    slot('tuskpup', 10, L.tideway),
+    slot('tanglewisp', 6, L.tideway, 'rare', { weather: ['storm', 'rain'] }),
   ]),
   // Forest: the logging forest.
   habitat('sawmill-fern', 'forest', 'fern thickets', 'walk', false, [
-    slot('fernbat', 25, L.sawmill, 'common', { periods: NIGHT }),
-    slot('gasbloom', 22, L.sawmill),
-    slot('mossgrub', 20, L.sawmill),
-    slot('chimneywisp', 15, L.sawmill, 'common', { periods: ['night'] }),
-    slot('threshgnat', 10, L.sawmill),
-    slot('knucklehen', 10, L.sawmill),
+    slot('thrumbit', 25, L.sawmill),
+    slot('tumbhare', 20, L.sawmill),
+    slot('tickeen', 15, L.sawmill),
+    slot('sloethorn', 15, L.sawmill),
+    slot('elmsprig', 15, L.sawmill),
+    slot('logcub', 10, L.sawmill),
+    slot('nookfern', 10, L.sawmill),
+    slot('jetwisp', 10, L.sawmill),
+    slot('urslow', 8, L.sawmill, 'uncommon', { periods: NIGHT }),
+    slot('zoltspore', 3, L.sawmill, 'rare'),
   ]),
   // Underground.
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
-    slot('ironrat', 30, L.mines),
-    slot('boltsnail', 25, L.mines),
-    slot('anvilbear', 15, L.mines),
-    slot('geodeling', 15, L.mines),
-    slot('pitmole', 15, L.mines),
+    slot('tuffcub', 25, L.mines),
+    slot('holsnout', 25, L.mines),
+    slot('rubbun', 15, L.mines),
+    slot('speckshell', 15, L.mines),
+    slot('jaspling', 10, L.mines),
+    slot('conduray', 3, L.mines, 'rare'),
   ]),
   habitat('mines-dig', 'arid', 'mine dig chamber', 'dig', true, [
-    slot('pitmole', 30, L.mines),
-    slot('dustweevil', 25, L.mines),
-    slot('shaleback', 20, L.mines),
-    slot('shardling', 5, L.mines, 'very-rare'),
+    slot('holsnout', 30, L.mines),
+    slot('rubbun', 25, L.mines),
+    slot('tuffcub', 20, L.mines),
+    slot('speckshell', 10, L.mines),
+    slot('thrasaur', 2, L.mines, 'very-rare'),
   ]),
-  habitat('metro-tunnel', 'hot', 'metro tunnel', 'walk', true, [
-    slot('dynamole', 30, L.metro),
-    slot('voltmite', 25, L.metro),
-    slot('gearmask', 15, L.metro),
-    slot('sootcat', 15, L.metro),
+  habitat('metro-tunnel', 'plains', 'metro tunnel', 'walk', true, [
+    slot('sumpcrawl', 25, L.metro),
+    slot('smudgelid', 20, L.metro),
+    slot('sootflit', 20, L.metro),
+    slot('tenebrit', 15, L.metro),
+    slot('scrapmutt', 15, L.metro),
+    slot('sablespin', 10, L.metro),
+    slot('holsnout', 10, L.metro),
+    slot('turrivet', 3, L.metro, 'very-rare'),
   ]),
   habitat('metro-dig', 'hot', 'metro dig chamber', 'dig', true, [
-    slot('rivetbeetle', 30, L.metro),
-    slot('dynamole', 25, L.metro),
-    slot('sootcat', 25, L.metro),
+    slot('speckshell', 35, L.metro),
+    slot('tektibun', 25, L.metro),
+    slot('impkin', 20, L.metro),
+    slot('lycespin', 15, L.metro),
+    slot('lodestride', 3, L.metro, 'very-rare'),
   ]),
-  habitat('bunker-halls', 'cold', 'bunker barracks', 'walk', true, [
-    slot('gearmask', 25, L.bunker),
-    slot('gallowrat', 25, L.bunker),
-    slot('knucklehen', 20, L.bunker),
-    slot('ledgerseer', 15, L.bunker),
-    slot('slimecoil', 15, L.bunker),
+  habitat('bunker-halls', 'plains', 'bunker barracks', 'walk', true, [
+    slot('silkchime', 25, L.bunker),
+    slot('sablespin', 20, L.bunker),
+    slot('slinkpaw', 15, L.bunker),
+    slot('illumite', 15, L.bunker),
+    slot('ulubell', 10, L.bunker),
+    slot('threnwhelp', 6, L.bunker, 'rare'),
+    slot('trellshade', 3, L.bunker, 'very-rare'),
   ]),
   habitat('bunker-dig', 'cold', 'bunker vault', 'dig', true, [
-    slot('shaleback', 30, L.bunker),
-    slot('flintram', 25, L.bunker),
-    slot('shardling', 5, L.bunker, 'very-rare'),
+    slot('tuskpup', 35, L.bunker),
+    slot('lithgaze', 30, L.bunker),
+    slot('jutpup', 20, L.bunker),
+    slot('nivisnout', 8, L.bunker, 'rare'),
+    slot('asterfist', 3, L.bunker, 'very-rare'),
   ]),
 ];
-
-/** A stand-in catalog for the validators: the forms the region spawns. */
-export const IRON_CAPITAL_STAND_IN_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...IRON_STAND_IN_FORMS.keys()].filter((id) =>
-    IRON_CAPITAL_HABITATS.some((h) => h.slots.some((s) => s.formId === id)),
-  ),
-};
