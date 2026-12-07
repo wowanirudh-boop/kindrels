@@ -86,7 +86,7 @@ describe('rig layers', () => {
       expect(L.artH).toBeCloseTo((manifest.forms.get(art.formId)?.bbox[1] ?? 0) * L.pxPerUnit, -1);
       expect(L.ground[1]).toBeGreaterThan(L.frameH * 0.5);
     }
-  });
+  }, 120_000); // Walks every form in the catalog, like the pose test.
 });
 
 describe('bakery', () => {
