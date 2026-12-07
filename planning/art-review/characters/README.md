@@ -14,7 +14,7 @@ only legible on the 2× sheets.
 | `looks-halls-{1x,2x}.png` | The 19 type templates and all 47 hall masters as the resolver dresses them from T24 data. |
 | `faces-1x.png`, `faces-1x-enlarged-6x.png` | The player and three NPCs (Fjord harbourmaster, Starwell sand trader, Tidewater boatwright) at zoom 1, as the camera shows the 2× bake. The second file enlarges that 6× with nearest-neighbour, to check that the eyes survive as two dark pixels. |
 | `player-motion-{1x,2x}.png` | Every frame of the default player, one row per facing: 2 idle, 4 walk, 4 run. |
-| `world-*-{1x,2x}.png` | In-game shots at zoom 1 (480 × 270) and zoom 2 (960 × 540): the Tidewater Stiltmoor hall (water master, hall trainers), Terrace ice caves (Continuum members), Sky Shelf lattice works (Ascendancy), Starwell oasis (a keeper), and Stiltmoor town (the boatwright). |
+| `world-*-{1x,2x}.png` | In-game shots at zoom 1 (480 × 270) and zoom 2 (960 × 540): the Tidewater Stiltmoor hall (water master, hall trainers), Terrace ice caves (Continuum members), Sky Shelf lattice works (Ascendancy), Starwell oasis (a keeper; the Starwell trainer placements were not laid for the final shots), and Stiltmoor town (the boatwright). |
 
 **How the hall, cave and lattice shots were taken.** T24 trainers are not placed in the world
 yet (track I6 is wiring that). For these shots a temporary, uncommitted patch laid the T24

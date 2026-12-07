@@ -963,7 +963,7 @@ function paintRankCape(ctx: Ctx, f: Frame, view: 'down' | 'up' | 'left', phase: 
   const cx = CX + f.ux;
   const sy = b.shoulderY + f.uy - f.pose.breath;
   const hem = b.footY - (look.rank === 'council' ? 2 : 3.5);
-  const flare = look.rank === 'council' ? 5.5 : 4.5;
+  const flare = look.rank === 'council' ? 6.5 : 6;
   if (view === 'left') {
     if (phase !== 'behind') return;
     const half = b.shoulder * 0.62;
@@ -1012,7 +1012,8 @@ function paintRankCape(ctx: Ctx, f: Frame, view: 'down' | 'up' | 'left', phase: 
       hem,
     ]);
   if (view === 'down' && phase === 'behind') {
-    piece(ctx, darken(fill, 0.12), (c) => shape(c, 0));
+    // Seen from the front, the cape's lining shows dark against the body.
+    piece(ctx, darken(fill, 0.35), (c) => shape(c, 0));
     piece(ctx, edge, (c) => rr(c, cx - b.shoulder - flare, hem - 1.4, (b.shoulder + flare) * 2, 1.4, 0.4), {
       shade: 0.3,
     });
