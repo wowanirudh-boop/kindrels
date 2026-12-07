@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'wide, blunt-snouted lizard head with loose skin folds at the neck',
     'splayed legs with ochre claws, elbows and knees out to the side',
-    'thick, blunt tail (ochre-banded on Dunbloat)',
+    'thick, blunt, ochre-banded tail',
     'slate pebble scales along the back, set apart in bare skin (never a continuous shell)',
   ],
   eyes: 'keen, two, with an ochre iris (lizard eyes, lids heavy on Dunbloat)',
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock', 'terra'],
       change:
-        'base: a flat, low lizard with its body pressed to the stone and its forelegs propped to raise a wide head; loose skin folds on neck and flank, splayed legs and a thick blunt tail; slate pebble scales along the back',
+        'base: a flat, low lizard with its body pressed to the stone and its forelegs propped to raise a wide head; loose skin folds on neck and flank, splayed legs and a thick, ochre-banded tail; slate pebble scales along the back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
