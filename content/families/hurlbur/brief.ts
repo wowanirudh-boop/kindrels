@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('hurlbur'),
   version: 1,
   concept:
-    'A tumbleweed hedgehog: its spines are a coat of springy green-gold stems; it has a pointed snout with a dark nose, small clawed feet and rolls with the desert wind. The final is a big bramble ball studded with hooked seed burrs.',
+    'A tumbleweed hedgehog: its spines are a coat of springy green-gold stems; it has a pointed snout with a dark nose, small clawed feet and rolls with the desert wind. The final rears up on its hind feet: a tall bramble cape of curling stems and hooked seed burrs down its back, clawed arms raised and a bramble whip tail.',
   inspiration: [
     'hedgehogs (pointed snout, short legs, a domed spine coat that rolls into a ball)',
     'tumbleweeds and desert brambles that roll and scatter seed',
@@ -52,12 +52,12 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'the coat grows into a big tall bramble ball of long curling stems studded with hooked brown seed burrs',
+        'it rears up on two hind feet with raised clawed arms; the coat becomes a tall bramble cape of curling stems and hooked seed burrs down its back, and a bramble whip tail curls on the ground',
       anatomy: ['legs', 'claws'],
     },
   ],
   lookAlikeWatch: [
-    'Not a ball with a face: it keeps a hedgehog head with a long snout, an ear, a cream belly and four clawed feet at every stage.',
+    'Not a ball with a face: it keeps a hedgehog head with a long snout, an ear, a cream belly and clawed feet at every stage (the final stands upright on its hind feet and raises its clawed arms).',
     'Archetypes avoided: a blue spiny hedgehog runner and a green chestnut-shelled starter; this line is a yellow-green tumbleweed with stems, leaves and burrs, never a nut shell or quills.',
   ],
   nameNotes: 'Hurl (it is hurled by the wind) + bur; hurl + bramble.',

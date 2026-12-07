@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['ice', 'terra'],
-      change: 'base: a young musk ox with a small frost cap and two crystals on its hump',
+      change:
+        'base: a leggy young musk ox, back level and head held up, with a knee-length skirt, a small frost cap and two crystals on its hump',
       anatomy: ['legs', 'jaws', 'horns'],
     },
     {
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'xl',
       scale: 1,
       types: ['ice', 'terra'],
-      change: 'the hump rises high and glacier boulders are frozen into its fur',
+      change:
+        'a front-heavy wedge: the shoulder hump towers over a back that slopes down to a low rump, the head is lowered between braced forelegs behind the horn boss, the skirt sweeps the ground, and glacier boulders are frozen into the sloping back',
       anatomy: ['legs', 'jaws', 'horns'],
     },
   ],

@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('jetwisp'),
-  version: 1,
+  version: 2,
   concept:
     'A dust-devil swift that rides desert whirlwinds: scythe-shaped swept crescent wings and a forked tail; the final trails long tail streamers that spiral like a small whirlwind.',
   inspiration: [
@@ -47,7 +47,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['air'],
-      change: 'base: a chubby swift chick in flight with short crescent wings and a small forked tail',
+      change:
+        'base: a chubby swift chick fluttering upwards, body tipped up, short crescent wings raised in a V, feet dangling',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {
@@ -69,7 +70,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['air'],
-      change: 'two long tail streamers curl around each other in a spiral like a small whirlwind',
+      change:
+        'wings swept fully back in a fast stoop; two long tail streamers curl in a spiral like a small whirlwind',
       anatomy: ['beak', 'wings', 'legs'],
     },
   ],

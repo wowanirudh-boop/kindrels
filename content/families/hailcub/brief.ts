@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('hailcub'),
-  version: 1,
+  version: 2,
   concept:
     'A ratel-like digger that eats fallen meteorites: its pale back mantle sets into pitted iron-stone plates flecked with star dots.',
   inspiration: [
@@ -44,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['rock', 'astra'],
-      change: 'base: a round, big-headed cub with three mantle plates and stubby clawed legs',
+      change:
+        'base: a big-headed cub caught digging: rump and three mantle plates high, head down between short clawed forepaws',
       anatomy: ['legs', 'jaws', 'claws'],
     },
     {
@@ -67,7 +68,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['rock', 'astra'],
-      change: 'a towering shoulder hump of plates scarred with ringed impact craters; the head drops low',
+      change:
+        'stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters; rump and head both low',
       anatomy: ['legs', 'jaws', 'claws'],
     },
   ],
