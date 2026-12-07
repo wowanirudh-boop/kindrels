@@ -700,7 +700,6 @@ const wraithBody: [number, number, number][] = [
   [-26, -84, 19],
   [-60, -102, 15],
   [-86, -124, 11],
-  [-100, -138, 8],
 ];
 
 const axowraith = form({
@@ -718,8 +717,8 @@ const axowraith = form({
       2,
       { role: 'feature' },
       // Ghost: the tail end and the belly fray into broad curling wisp lobes.
-      wispTrail('second', [-80, -136], [-102, -120], 58, { angle: 228, lobes: 3, curl: 0.5 }),
-      wispTrail('second', [-44, -92], [10, -84], 50, { angle: 105, lobes: 3, curl: -0.4 }),
+      wispTrail('second', [-66, -138], [-98, -106], 66, { angle: 222, lobes: 3, curl: 0.5 }),
+      wispTrail('second', [-46, -94], [14, -86], 64, { angle: 100, lobes: 3, curl: -0.5 }),
     ),
     px(
       'body',
