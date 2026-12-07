@@ -1,0 +1,58 @@
+/**
+ * Pine Isles (track R4): four pine islands across the sound. The east dock of Pinecrest lands
+ * on the first; the rest are island hops by skiff. Needle litter holds the walking habitat and
+ * the channels hold the water habitat.
+ */
+import { defineArea } from '../../../_lib';
+import { FJORD_LEGEND } from './legend';
+
+export const AREA = defineArea({
+  id: 'pine-isles',
+  regionId: 'fjord',
+  kind: 'route',
+  name: 'Pine Isles',
+  climate: 'forest',
+  legend: FJORD_LEGEND,
+  ground: [
+    '########################################################',
+    '########################################################',
+    '##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~~~nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~nnnTnnnTnn~~~~~~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~nnnTTNNNNnnTnn~~~~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~nnNNNNNNNNnn~~~~~~~~~~nnnTnn~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~nnNNNNNNNNNNnn~~~~~~~~~nnnnnnTn~~~##',
+    '##~~~~~nnnnnnn~~~~~~nTNNNNNNNNNNTn~~~~~~~~nnnnTnTnn~~~##',
+    '##~~~nnTnnnTnn~~~~~~TTNNNNNNNNNNnn~~~~~~~nnnnNNNNNn~~~##',
+    '##~~~nnnNNNNNTn~~~~~nnnNNNNNNNNnnn~~~~~~nTnNNNNNNNNT~~##',
+    '##~~TnnNNNNNNNnn~~~~~nnnNNNNNnTnnn~~~~~~nnnNNNNNNNNnn~##',
+    '##~nnnNNNNNNNNNn~~~~~~nnnTnnTnnn~~~~~~~~nnNNNNNNNNNNn~##',
+    '===nnnNNNNNNNNNnn~~~~~~~nnnnnnn~~~~~~~~~nnNNNNNNNNNNn~##',
+    '===nTnNNNNNNNNNnn~~~~~~~~~~~~~~~~~~~~~~~nnNNNNNNNNNNn~##',
+    '===nnnNNNNNNNNNnn~~~~~~~~~~~~~~~~~~~~~~~nnNNNNNNNNNNT~##',
+    '===nnnnNNNNNNNnnn~~~~~~~~~~~~~~~~~~~~~~~TnnNNNNNNNNnn~##',
+    '##~nTnnnNNNNNnnnn~~~~~~~~~~nnnnnn~~~~~~~TnnNNNNNNNNnn~##',
+    '##~~nTnTnnnnnnnnn~~~~~~~nnnTnnnnnnTn~~~~nnTTnNNNNNnnn~##',
+    '##~nnnnnnnnnnnnnn~~~~~~TnnNNNNNNNNnnT~~~~nnnnnnnnnnn~~##',
+    '##~~nnnnnTnnnnnT~~~~~~~nTNNNNNNNNNNnnn~~~nnnnTnnnnnn~~##',
+    '##~~~nnTnnTnnnn~~~~~~~nnNNNNNNNNNNNNnn~~~~nnnnnTnnn~~~##',
+    '##~~~~nnnnnnnnn~~~~~~~nnNNNNNNNNNNNNnn~~~~nTnTnnnnn~~~##',
+    '##~~~~~nnnnTTn~~~~~~~~nnTNNNNNNNNNNnTn~~~~~~nnTnn~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~~nnnNNNNNNNNnnn~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~~~nnnTnnnnnTnTn~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~~~~~nnnTTnnn~~~~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##',
+    '########################################################',
+    '########################################################',
+  ],
+  seams: [{ edge: 'left', areaId: 'pinecrest', offset: -2, range: [13, 17] }],
+  objects: [{ kind: 'sign', id: 'route-sign', x: 4, y: 12, text: 'Pine Isles. Four islands,  one skiff.' }],
+  habitats: [
+    { habitatId: 'pine-floor', rect: [6, 10, 9, 8] },
+    { habitatId: 'pine-floor', rect: [22, 5, 10, 7] },
+    { habitatId: 'pine-floor', rect: [24, 19, 12, 6] },
+    { habitatId: 'pine-floor', rect: [42, 9, 10, 10] },
+    { habitatId: 'pine-sound', rect: [1, 1, 54, 28] },
+  ],
+  spawn: { x: 3, y: 14, facing: 'right' },
+});
