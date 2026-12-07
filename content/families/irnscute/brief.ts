@@ -1,9 +1,9 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot sh-1-16 (forms: sh-1-16 = ironscute), batch P04.
+// Catalog slot sh-1-16 (forms: sh-1-16 = irnscute), batch P04.
 export const brief: FamilyBrief = {
-  familyId: familyId('ironscute'),
+  familyId: familyId('irnscute'),
   version: 1,
   concept:
     'An ancient iron sturgeon of the deep lakes: rows of forged diamond scutes along a long low body, a pointed rostrum with four barbels, an uneven shark-like tail and small cold eyes.',
@@ -34,8 +34,8 @@ export const brief: FamilyBrief = {
   eyes: 'keen (narrow, cold), small, with dark red irises',
   stages: [
     {
-      formId: formId('ironscute'),
-      name: 'Ironscute',
+      formId: formId('irnscute'),
+      name: 'Irnscute',
       stage: 1,
       cls: 'l',
       scale: 1,
@@ -45,10 +45,10 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Narwee and Spirewhal are round blue whales; Ironscute is long, low and plated, with no tusk.',
+    'Roster: Narwee and Spirewhal are round blue whales; Irnscute is long, low and plated, with no tusk.',
     'Archetypes avoided: a steel shark; an armoured prehistoric fish with a plated skull; a pike with a blade nose.',
   ],
-  nameNotes: 'Iron + scute (the bony plate of a sturgeon).',
+  nameNotes: 'Irn (old Scots for iron) + scute (the bony plate of a sturgeon).',
   alternates: ['Ferrosturge', 'Platefin'],
-  lore: 'Ironscute are said to be older than the terraces; fishers who hook one cut the line.',
+  lore: 'Irnscute are said to be older than the terraces; fishers who hook one cut the line.',
 };

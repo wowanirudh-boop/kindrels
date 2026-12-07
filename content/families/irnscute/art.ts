@@ -1,7 +1,7 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = 'ironscute';
+const family = 'irnscute';
 const batch = 'p04';
 /** Blue-black hide, iron-grey belly and scutes, pale scute highlights, dark red gill and eyes. */
 const palette = { base: '#3A4256', second: '#8E96A8', accent: '#C9CED8', extra: '#B8425A' };
@@ -49,8 +49,8 @@ function scutes(a: XY, b: XY, n: number, hl: number, hh: number, lift = 0, keel 
   return out;
 }
 
-const ironscute = form({
-  id: 'ironscute',
+const irnscute = form({
+  id: 'irnscute',
   family,
   batch,
   plan: 'swimmer',
@@ -136,6 +136,6 @@ const ironscute = form({
 });
 
 export default {
-  provenance: provenance('content/families/ironscute/brief.ts', 'p04', 1),
-  arts: [ironscute],
+  provenance: provenance('content/families/irnscute/brief.ts', 'p04', 1),
+  arts: [irnscute],
 } satisfies FormArtModule;

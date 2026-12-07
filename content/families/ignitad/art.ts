@@ -17,7 +17,7 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'ignewt';
+const family = 'ignitad';
 /** Magenta-pink skin, cream belly, flame-orange gills, a violet eye-spot. */
 const palette = { base: '#D9548A', second: '#FBE3D4', accent: '#FF7A2F', extra: '#7B4FC9' };
 type XY = [number, number];
@@ -189,8 +189,8 @@ function newt(n: Newt) {
   });
 }
 
-const ignewt = newt({
-  id: 'ignewt',
+const ignitad = newt({
+  id: 'ignitad',
   cls: 'xs',
   body: [-22, -38, 50, 24, -2],
   head: [52, -64, 54, 42, -4],
@@ -280,8 +280,8 @@ const ignisage = newt({
   dx: 6,
 });
 
-const ignoracle = newt({
-  id: 'ignoracle',
+const ignaugur = newt({
+  id: 'ignaugur',
   cls: 'm',
   body: [-30, -48, 82, 28, -3],
   neck: [30, -56, 60, -84, 26, 24],
@@ -403,6 +403,6 @@ const ignilorn = newt({
 });
 
 export default {
-  provenance: provenance('content/families/ignewt/brief.ts', 'p04', 1),
-  arts: [ignewt, ignisage, ignoracle, ignilorn],
+  provenance: provenance('content/families/ignitad/brief.ts', 'p04', 1),
+  arts: [ignitad, ignisage, ignaugur, ignilorn],
 } satisfies FormArtModule;

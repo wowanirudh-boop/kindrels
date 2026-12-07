@@ -1,9 +1,9 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot te-x1-04 (forms: te-x1-04 = filamoth), batch P04.
+// Catalog slot te-x1-04 (forms: te-x1-04 = fanemoth), batch P04.
 export const brief: FamilyBrief = {
-  familyId: familyId('filamoth'),
+  familyId: familyId('fanemoth'),
   version: 1,
   concept:
     'A monastery lantern moth whose big forewings are leaded like stained glass: deep violet veins divide warm glowing amber panes. A fat furry body with a cream ruff, feathery antennae and long-tailed hindwings.',
@@ -34,8 +34,8 @@ export const brief: FamilyBrief = {
   eyes: 'large round dark eyes with violet irises and big catchlights; no mouth line',
   stages: [
     {
-      formId: formId('filamoth'),
-      name: 'Filamoth',
+      formId: formId('fanemoth'),
+      name: 'Fanemoth',
       stage: 1,
       cls: 'm',
       scale: 1,
@@ -45,11 +45,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: no other moth in the batch; nearest are fliers like Choirwing (bat). Filamoth has insect legs and antennae.',
+    'Roster: no other moth in the batch; nearest are fliers like Choirwing (bat). Fanemoth has insect legs and antennae.',
     'Archetypes avoided: a giant sun moth with fiery wings; a powdery white butterfly with black-edged wings.',
     'The glow is in the wing panes; there is no lantern, lamp or candle held or carried.',
   ],
-  nameNotes: 'Filament (a lamp filament, also a thread) + moth. Single form.',
+  nameNotes: 'Fane (a temple, for the monastery) + moth. Single form.',
   alternates: ['Vitramoth', 'Panewing'],
-  lore: 'Monks leave the cloister windows open on summer nights so the Filamoths can sleep against the glass.',
+  lore: 'Monks leave the cloister windows open on summer nights so the Fanemoths can sleep against the glass.',
 };

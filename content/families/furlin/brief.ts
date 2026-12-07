@@ -1,9 +1,9 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot sh-3-14 (forms: sh-3-14-a = furlet, sh-3-14-b = furlshell, sh-3-14-c = furlfrond, te-rb-03 = furlspring), batch P04.
+// Catalog slot sh-3-14 (forms: sh-3-14-a = furlin, sh-3-14-b = furlshell, sh-3-14-c = furlfrond, te-rb-03 = furlspring), batch P04.
 export const brief: FamilyBrief = {
-  familyId: familyId('furlet'),
+  familyId: familyId('furlin'),
   version: 1,
   concept:
     'A garden snail whose shell is a living fiddlehead fern: a tight green crozier with rusty fuzz that slowly unfurls into fronds as it grows.',
@@ -33,8 +33,8 @@ export const brief: FamilyBrief = {
   eyes: 'round, on the tips of two eye stalks (the far stalk shorter); a small closed mouth under the feelers',
   stages: [
     {
-      formId: formId('furlet'),
-      name: 'Furlet',
+      formId: formId('furlin'),
+      name: 'Furlin',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -46,7 +46,7 @@ export const brief: FamilyBrief = {
       formId: formId('furlshell'),
       name: 'Furlshell',
       stage: 2,
-      from: formId('furlet'),
+      from: formId('furlin'),
       cls: 's',
       scale: 1,
       types: ['grass'],
@@ -81,11 +81,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Curlguard (a curled armoured roller); Furlet has no limbs and a plant coil, not plates.',
+    'Roster: Curlguard (a curled armoured roller); Furlin has no limbs and a plant coil, not plates.',
     'Archetypes avoided: a snail with a spiral stone shell; a slug that wears a leaf; a coiled ammonite fossil creature.',
     'The coil is a stem that rises from the foot and curls inward, so it reads as a fern, not a seashell.',
   ],
-  nameNotes: 'Furl (to roll up, as a fern) + -let; furl + shell; furl + frond; furl + spring.',
+  nameNotes: 'Furl (to roll up, as a fern) + -in; furl + shell; furl + frond; furl + spring.',
   alternates: ['Crozail', 'Fernsnail'],
   lore: 'Terrace farmers leave the fiddleheads with eyes alone; they unroll into the best shade ferns.',
 };

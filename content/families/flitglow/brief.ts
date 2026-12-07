@@ -1,7 +1,7 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot sh-3-34 (forms: sh-3-34-a = flitglow, sh-3-34-b = flitbeam, sh-3-34-c = flitcorona), batch P04.
+// Catalog slot sh-3-34 (forms: sh-3-34-a = flitglow, sh-3-34-b = flitbeam, sh-3-34-c = flitsolar), batch P04.
 export const brief: FamilyBrief = {
   familyId: familyId('flitglow'),
   version: 1,
@@ -55,8 +55,8 @@ export const brief: FamilyBrief = {
       anatomy: ['wings', 'jaws', 'floating'],
     },
     {
-      formId: formId('flitcorona'),
-      name: 'Flitcorona',
+      formId: formId('flitsolar'),
+      name: 'Flitsolar',
       stage: 3,
       from: formId('flitbeam'),
       cls: 'm',
@@ -71,7 +71,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a blue cave bat with no eyes and a huge mouth; a purple bat with a crossed-wing body; a sun-maned lion.',
     'The ruff is fur, never a separate sun disc or crown.',
   ],
-  nameNotes: 'Flit (quick flight) + glow; flit + beam; flit + corona. Shared root: flit-.',
+  nameNotes: 'Flit (quick flight) + glow; flit + beam; flit + solar. Shared root: flit-.',
   alternates: ['Dawnwing', 'Sunfox'],
-  lore: 'Orchard keepers say the sun rises late on days the Flitcoronas sleep in.',
+  lore: 'Orchard keepers say the sun rises late on days the Flitsolars sleep in.',
 };

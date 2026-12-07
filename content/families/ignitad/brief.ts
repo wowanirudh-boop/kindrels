@@ -1,9 +1,9 @@
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
-// Catalog slot sh-3-13 (forms: sh-3-13-a = ignewt, sh-3-13-b = ignisage, sh-3-13-c = ignoracle, te-rb-04 = ignilorn), batch P04.
+// Catalog slot sh-3-13 (forms: sh-3-13-a = ignitad, sh-3-13-b = ignisage, sh-3-13-c = ignaugur, te-rb-04 = ignilorn), batch P04.
 export const brief: FamilyBrief = {
-  familyId: familyId('ignewt'),
+  familyId: familyId('ignitad'),
   version: 1,
   concept:
     'A hot-spring newt whose external gill frills burn like flame fronds; it sits as still as a meditator and reads minds through a pigment eye-spot on its brow.',
@@ -35,8 +35,8 @@ export const brief: FamilyBrief = {
   eyes: 'gentle, half-lidded and calm, violet irises, set at the front of a wide flat head; a long closed smile',
   stages: [
     {
-      formId: formId('ignewt'),
-      name: 'Ignewt',
+      formId: formId('ignitad'),
+      name: 'Ignitad',
       stage: 1,
       cls: 'xs',
       scale: 1,
@@ -48,7 +48,7 @@ export const brief: FamilyBrief = {
       formId: formId('ignisage'),
       name: 'Ignisage',
       stage: 2,
-      from: formId('ignewt'),
+      from: formId('ignitad'),
       cls: 's',
       scale: 1,
       types: ['psychic', 'fire'],
@@ -57,8 +57,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
     },
     {
-      formId: formId('ignoracle'),
-      name: 'Ignoracle',
+      formId: formId('ignaugur'),
+      name: 'Ignaugur',
       stage: 3,
       from: formId('ignisage'),
       cls: 'm',
@@ -88,7 +88,8 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a smiling pink axolotl water starter; a fire lizard with a flame on its tail tip; a psychic creature with a forehead gem.',
     'The eye-spot is a flat pigment ring, never a jewel; the flames grow from the gills, never from the tail tip.',
   ],
-  nameNotes: 'Ignis (fire) + newt; ignis + sage; ignis + oracle; ignis + forlorn (the drowned branch).',
+  nameNotes:
+    'Ignis (fire) + tad(pole); ignis + sage; ignis + augur (a seer); ignis + forlorn (the drowned branch).',
   alternates: ['Pyrnewt', 'Kindlotl'],
-  lore: 'Bathers at the high springs say an Ignoracle that closes its eyes is listening to your thoughts.',
+  lore: 'Bathers at the high springs say an Ignaugur that closes its eyes is listening to your thoughts.',
 };

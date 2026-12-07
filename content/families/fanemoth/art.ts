@@ -17,7 +17,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'filamoth';
+const family = 'fanemoth';
 /** Pale gold fur and rims, warm white ruff and panes, amber panes, deep violet veins. */
 const palette = { base: '#E6C468', second: '#FFFBEF', accent: '#F2A65A', extra: '#6A4C93' };
 const fur = { surface: 'fur' } as const;
@@ -40,8 +40,8 @@ const antenna = (x1: number, y1: number, x2: number, y2: number, w: number, bend
   ];
 };
 
-const filamoth = form({
-  id: 'filamoth',
+const fanemoth = form({
+  id: 'fanemoth',
   family,
   plan: 'moth',
   cls: 'm',
@@ -153,6 +153,6 @@ const filamoth = form({
 });
 
 export default {
-  provenance: provenance('content/families/filamoth/brief.ts', 'p04', 1),
-  arts: [filamoth],
+  provenance: provenance('content/families/fanemoth/brief.ts', 'p04', 1),
+  arts: [fanemoth],
 } satisfies FormArtModule;

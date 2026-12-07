@@ -313,8 +313,8 @@ const flitbeam = bat({
   hook: 'a ruff of long sun-ray fur tufts round a fox face, wings half open',
 });
 
-const flitcorona = bat({
-  id: 'flitcorona',
+const flitsolar = bat({
+  id: 'flitsolar',
   cls: 'm',
   head: [28, -158],
   hr: 34,
@@ -348,5 +348,5 @@ const flitcorona = bat({
 
 export default {
   provenance: provenance('content/families/flitglow/brief.ts', 'p04', 1),
-  arts: [flitglow, flitbeam, flitcorona],
+  arts: [flitglow, flitbeam, flitsolar],
 } satisfies FormArtModule;

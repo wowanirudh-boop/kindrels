@@ -1,7 +1,7 @@
 import type { ArtPiece, FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
 import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
-const family = 'furlet';
+const family = 'furlin';
 /** Fern green coil, pale olive foot, deep green pinnae and coil hollows, rusty fiddlehead fuzz. */
 const palette = { base: '#5FA34A', second: '#E3DCB8', accent: '#2F6B3A', extra: '#9A5A3A' };
 type S = 'base' | 'second' | 'accent' | 'extra';
@@ -202,8 +202,8 @@ function frond(r: XY, t: XY, w: number, n: number, bend: number): Prim[] {
 }
 
 const c1: Coil = { cx: -24, cy: -96, R: 62, turns: 1.3, w0: 15, w1: 9.5 };
-const furlet = snail({
-  id: 'furlet',
+const furlin = snail({
+  id: 'furlin',
   cls: 'xs',
   coil: c1,
   shell: crozier(c1, {
@@ -311,6 +311,6 @@ const furlspring = snail({
 });
 
 export default {
-  provenance: provenance('content/families/furlet/brief.ts', 'p04', 1),
-  arts: [furlet, furlshell, furlfrond, furlspring],
+  provenance: provenance('content/families/furlin/brief.ts', 'p04', 1),
+  arts: [furlin, furlshell, furlfrond, furlspring],
 } satisfies FormArtModule;
