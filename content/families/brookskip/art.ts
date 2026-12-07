@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
 import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 

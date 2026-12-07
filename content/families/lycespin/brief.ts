@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'eight bent legs with dark bands: two long front pairs held open like crab arms, two short rear pairs; a two-part spider body',
   },
-  hook: 'two long front leg pairs held wide open like crab arms; on Lyceweaver they are raised with a dew-beaded thread strung between them',
+  hook: 'two pairs of long pink crab arms held wide open in ambush over a wide lace-backed abdomen',
   anchors: [
     'light heather-pink body with a cream lace folium on the wide abdomen',
     'two long front leg pairs held open, banded and tipped in deep plum; short rear legs',

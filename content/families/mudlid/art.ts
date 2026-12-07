@@ -55,7 +55,7 @@ const mudlid = form({
   surface: 'chitin',
   palette,
   pieces: [
-    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(0, -26, 108, 20, 0, 0, 8)),
+    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(0, -27, 108, 20, 0, 0, 6, false)),
     pc(
       'legsF',
       'legBF',
@@ -178,13 +178,12 @@ const mudlatch = form({
   surface: 'chitin',
   palette,
   pieces: [
-    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(-46, -118, 100, 34, -58, -10, 6)),
+    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(-24, -158, 98, 28, -28, -4, 8)),
     pc(
       'hole',
       'tail2',
       1,
       el('accent', 52, -9, 50, 8, 0),
-      sub(ca('second', -100, -32, -96, -8, 6, 6), 0.45),
     ),
     pc(
       'legsF',
@@ -290,7 +289,7 @@ const hairyLeg = (pts: XY[], r: number): Prim[] => {
   const a = pts[2] as XY;
   return [
     ...aLeg('base', pts, r, BAND),
-    sub(tuft('base', [r1((k[0] + a[0]) / 2), r1((k[1] + a[1]) / 2)], [r1((k[0] + a[0]) / 2 + 2), r1((k[1] + a[1]) / 2 - 22)], 3, 26), 0.45),
+    sub(ca('base', r1((k[0] + a[0]) / 2), r1((k[1] + a[1]) / 2), k[0], k[1], r + 1.5, r + 0.5), 0.45),
   ];
 };
 
@@ -303,7 +302,8 @@ const mudvault = form({
   surface: 'chitin',
   palette,
   pieces: [
-    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(-78, -108, 40, 100, -10, -10, 4)),
+    px('lid', 'tail2', 0, { role: 'hook', surface: 'stone' }, ...lid(-60, -108, 38, 94, -12, -10, 4)),
+    pc('hole', 'tail2', 1, el('accent', -30, -9, 62, 8, 0)),
     pc(
       'legsF',
       'legBF',
@@ -314,7 +314,7 @@ const mudvault = form({
           [46, -138],
           [62, -196],
           [96, -226],
-          [114, -216],
+          [110, -214],
         ],
         6.4,
       ),
@@ -393,8 +393,8 @@ const mudvault = form({
         [
           [40, -134],
           [64, -188],
-          [104, -200],
-          [118, -176],
+          [100, -204],
+          [112, -180],
         ],
         8.6,
       ),
@@ -402,8 +402,8 @@ const mudvault = form({
         [
           [44, -118],
           [86, -150],
-          [112, -132],
-          [118, -104],
+          [108, -136],
+          [112, -108],
         ],
         8.4,
       ),

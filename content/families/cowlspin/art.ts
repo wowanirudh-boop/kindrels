@@ -51,7 +51,7 @@ function palp(coxa: XY, elbow: XY, hand: XY, s: number, near: boolean, hookDeg: 
   const out: Prim[] = [
     ca('base', coxa[0], coxa[1], elbow[0], elbow[1], 9.5 * s, 9 * s),
     sub(ca('base', elbow[0], elbow[1], hand[0], hand[1], 9 * s, 10 * s), 0.45),
-    ...claws('accent', [hand], 24 * s, hookDeg, 0.6),
+    ...claws('accent', [hand], 20 * s, hookDeg, 0.6),
   ];
   if (near) {
     // Spines on the inside of the femur and tibia: the vinegaroon's raking palp teeth.
@@ -103,7 +103,7 @@ const cowlspin = form({
       ...aLeg('base', [[22, -38], [22, -66], [24, -16]], 5.6),
       ...aLeg('base', [[4, -36], [-22, -62], [-40, -16]], 5.6),
     ),
-    pc('palpF', 'armF', 2, ...palp([54, -46], [48, -112], [66, -138], 1.2, false, 50)),
+    pc('palpF', 'armF', 2, ...palp([54, -46], [60, -122], [88, -112], 1.2, false, 120)),
     px(
       'tail',
       'tail1',
@@ -135,7 +135,7 @@ const cowlspin = form({
       ...aLeg('base', [[38, -28], [66, -54], [88, -5]], 6.6, { band: 'second' }),
     ),
     pc('feeler', 'legFN', 7, ...aLeg('base', [[62, -34], [86, -56], [104, -46], [114, -26]], 5.8, { band: 'second' })),
-    px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -34], [80, -96], [106, -108], 1.4, true, 95)),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([64, -34], [82, -104], [108, -86], 1.4, true, 125)),
   ],
   eyes: {
     style: 'bead',
@@ -175,7 +175,7 @@ const cowlfang = form({
       ...aLeg('base', [[13, -69], [14, -98], [8, -16]], 6),
       ...aLeg('base', [[-2, -58], [-30, -84], [-48, -16]], 6),
     ),
-    pc('palpF', 'armF', 2, ...palp([36, -92], [18, -150], [34, -186], 1.3, false, 20)),
+    pc('palpF', 'armF', 2, ...palp([36, -92], [26, -168], [56, -176], 1.3, false, 100)),
     px(
       'tail',
       'tail1',
@@ -207,7 +207,7 @@ const cowlfang = form({
       ...aLeg('base', [[32, -68], [64, -92], [82, -5]], 7.2, { band: 'second' }),
     ),
     pc('feeler', 'legFN', 7, ...aLeg('base', [[49, -85], [80, -104], [102, -90], [114, -64]], 6, { band: 'second' })),
-    px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [80, -140], [104, -162], 1.6, true, 60)),
+    px('palp', 'armN', 8, { role: 'hook' }, ...palp([51, -86], [88, -146], [114, -136], 1.5, true, 115)),
   ],
   eyes: {
     style: 'bead',

@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
-import { ca, el, form, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'zodiweb';
 /** Dusky twig mauve-brown chitin, pale lilac net and leg bands, pale gold stars, eyes and lightning. */
@@ -139,30 +139,39 @@ const zodiweb = form({
 });
 
 /** The net: a square of pale lilac silk with a cross mesh, beaded with gold star dots. */
-function net(x0: number, y0: number, x1: number, y1: number): Prim[] {
-  const xm = r1((x0 + x1) / 2);
-  const ym = r1((y0 + y1) / 2);
-  const s = (ax: number, ay: number, bx: number, by: number) =>
-    sub(ca('second', ax, ay, bx, by, 5.2, 5.2), 0.4);
-  return [
-    s(x0, y0, x1, y0),
-    s(x1, y0, x1, y1),
-    s(x1, y1, x0, y1),
-    s(x0, y1, x0, y0),
-    s(x0, y0, x1, y1),
-    s(x1, y0, x0, y1),
-    mk(
-      dots(
-        [
-          [x0, y0],
-          [x1, y0],
-          [x0, y1],
-          [x1, y1],
-          [xm, ym],
-        ],
-        8,
+function net(tl: XY, tr: XY, br: XY, bl: XY): Prim[] {
+  /** Bilinear point: u across (left to right), v down (top to bottom). */
+  const P = (u: number, v: number): XY => [
+    r1((1 - v) * ((1 - u) * tl[0] + u * tr[0]) + v * ((1 - u) * bl[0] + u * br[0])),
+    r1((1 - v) * ((1 - u) * tl[1] + u * tr[1]) + v * ((1 - u) * bl[1] + u * br[1])),
+  ];
+  const c = P(0.5, 0.5);
+  /** A bowed edge: its middle drawn in towards the centre, as silk under tension. */
+  const edge = (a: XY, b: XY) => {
+    const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const k = 0.14;
+    return sub(
+      pa(
+        'second',
+        tube([
+          [a[0], a[1], 5.2],
+          [r1(m[0] + (c[0] - m[0]) * k), r1(m[1] + (c[1] - m[1]) * k), 5.2],
+          [b[0], b[1], 5.2],
+        ]),
       ),
-    ),
+      0.4,
+    );
+  };
+  const s = (a: XY, b: XY) => sub(ca('second', a[0], a[1], b[0], b[1], 5.2, 5.2), 0.4);
+  const t = [0.36, 0.64];
+  return [
+    edge(tl, tr),
+    edge(tr, br),
+    edge(br, bl),
+    edge(bl, tl),
+    ...t.map((u) => s(P(u, 0.06), P(u, 0.94))),
+    ...t.map((v) => s(P(0.06, v), P(0.94, v))),
+    mk(dots([tl, tr, br, bl, P(t[0], t[0]), P(t[1], t[0]), P(t[0], t[1]), P(t[1], t[1])], 7.5)),
   ];
 }
 
@@ -188,12 +197,12 @@ const zodispin = form({
       ...leg([
         [8, -112],
         [44, -128],
-        [70, -96],
-        [62, -70],
+        [68, -108],
+        [46, -84],
       ]),
     ),
     pc('abdomen', 'tail1', 2, ...stick(0, -184, 46, 18, -90)),
-    px('net', 'crest', 3, { role: 'feature' }, ...net(-58, -68, 58, -6)),
+    px('net', 'crest', 3, { role: 'feature' }, ...net([-40, -74], [46, -84], [78, -16], [-66, -8])),
     px(
       'body',
       'body',
@@ -219,8 +228,8 @@ const zodispin = form({
         [
           [-8, -112],
           [-44, -128],
-          [-70, -96],
-          [-62, -70],
+          [-68, -100],
+          [-40, -74],
         ],
         true,
       ),
@@ -228,17 +237,17 @@ const zodispin = form({
         [
           [-6, -104],
           [-50, -86],
-          [-80, -44],
-          [-60, -10],
+          [-86, -44],
+          [-66, -8],
         ],
         true,
       ),
       ...leg(
         [
           [6, -104],
-          [50, -86],
-          [80, -44],
-          [60, -10],
+          [52, -92],
+          [90, -54],
+          [78, -16],
         ],
         true,
       ),

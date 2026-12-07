@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     dark: 'dark slate-green chitin, bone fangs, and (Kavelurk) a head-down hang from a silk line with legs folded like a cage',
   },
-  hook: 'a glossy round slate-green abdomen crossed by pale wavy tide lines; Kavelurk hangs it head-down from a dripping silk line',
+  hook: 'a glossy round sea-green abdomen ringed by pale wavy tide lines, long forelegs reaching ahead',
   anchors: [
     'glossy round abdomen with pale wavy tide lines',
     'eight bent legs with sea-foam bands, the front pair longest',

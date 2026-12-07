@@ -1,255 +1,117 @@
-import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, lw, mk, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { aLeg, type XY } from '../../art/plans/arachnid';
+import { ca, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablespin';
-/** Gunmetal iron, silver crescent and rings, crimson eyes and spinnerets, slate plate faces. */
-const palette = { base: '#3C4250', second: '#C9CFD9', accent: '#A3304A', extra: '#6A7384' };
-const iron = { surface: 'metal' } as const;
+/** Gunmetal blue-grey shell, pale steel fingers and joints, crimson finger tips, dark plate seams. */
+const palette = { base: '#5B6A7C', second: '#C8D1DC', accent: '#B8283E', extra: '#343D4A' };
+const r = Math.round;
 
-type XY = [number, number];
-
-/** A rebar leg: femur and tibia through hip, knee and foot, a silver ring at the knee. */
-function rebar(hip: XY, knee: XY, foot: XY, r: number, ring = true) {
-  const out = [
-    ca('base', hip[0], hip[1], knee[0], knee[1], r, r),
-    sub(ca('base', knee[0], knee[1], foot[0], foot[1], r, r), 0.45),
+/**
+ * A pseudoscorpion pincer arm: upper arm, forearm, a long swollen hand pointing `deg` from the
+ * wrist, and two pale steel fingers that gape by `gape`, each tipped crimson.
+ */
+function pincer(sh: XY, elb: XY, wr: XY, deg: number, s: number, gape: number, seam: boolean): Prim[] {
+  const t = (deg * Math.PI) / 180;
+  const c = Math.cos(t);
+  const sn = Math.sin(t);
+  const L = (u: number, v: number): XY => [r(wr[0] + (u * c - v * sn) * s), r(wr[1] + (u * sn + v * c) * s)];
+  const hand = L(20, 0);
+  const f1 = [L(36, -6), L(52, -12 - gape), L(68, -4 - gape * 0.7)] as const;
+  const f2 = [L(36, 6), L(50, 12 + gape), L(64, 4 + gape * 0.7)] as const;
+  const out: Prim[] = [
+    ca('base', sh[0], sh[1], elb[0], elb[1], 7 * s, 6.5 * s),
+    sub(ca('base', elb[0], elb[1], wr[0], wr[1], 6.5 * s, 8 * s), 0.45),
+    ca('second', f1[0][0], f1[0][1], f1[1][0], f1[1][1], 6, 5.6),
+    sub(ca('second', f1[1][0], f1[1][1], f1[2][0], f1[2][1], 5.6, 5.2), 0.4),
+    ca('second', f2[0][0], f2[0][1], f2[1][0], f2[1][1], 6, 5.6),
+    sub(ca('second', f2[1][0], f2[1][1], f2[2][0], f2[2][1], 5.6, 5.2), 0.4),
+    el('base', hand[0], hand[1], 24 * s, 14 * s, deg),
+    ...claws('accent', [f1[2]], 10, deg + 70, 0.3),
+    ...claws('accent', [f2[2]], 10, deg - 70, -0.3),
   ];
-  if (ring) out.push(sub(ci('accent', knee[0], knee[1], r * 1.3), 0.45));
+  if (seam) {
+    const a = L(6, 7);
+    const m = L(20, 10);
+    const b = L(34, 4);
+    out.push(lw(`M${a[0]} ${a[1]}Q${m[0]} ${m[1]} ${b[0]} ${b[1]}`, 0.5));
+  }
   return out;
 }
 
-/** Hooked silver fangs with crimson tips. */
-function fangs(at: XY[], len: number) {
-  return [
-    ...claws('second', at, len, 96, -0.7),
-    ...claws(
-      'accent',
-      at.map(([x, y]) => [x - len * 0.1, y + len * 0.55] as XY),
-      len * 0.5,
-      110,
-      -0.9,
-    ),
-  ];
+/** The flat teardrop body: a broad rounded abdomen with plate seams, a small carapace in front. */
+function body(ax: number, ay: number, rx: number, ry: number, tilt: number): Prim[] {
+  const seam = (u: number) => {
+    const x = ax + u * rx;
+    const h = ry * Math.sqrt(1 - u * u) * 0.92;
+    return lw(`M${r(x)} ${r(ay - h)}Q${r(x - 6)} ${r(ay)} ${r(x)} ${r(ay + h)}`, 0.5);
+  };
+  return [el('base', ax, ay, rx, ry, tilt), seam(-0.55), seam(-0.25), seam(0.05), seam(0.35)];
 }
 
-/** Two small crimson secondary eyes (spiders have eight). */
-const ocelli = (a: XY, b: XY) => [
-  sub(ci('accent', a[0], a[1], 6), 0.4),
-  sub(ci('accent', b[0], b[1], 6), 0.4),
-];
-
-/** Rebar ribs: short ticks across a segment from a to b, as one interior line. */
-function ribs(a: XY, b: XY, r: number, n = 3) {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const len = Math.hypot(dx, dy);
-  const nx = (-dy / len) * r * 0.8;
-  const ny = (dx / len) * r * 0.8;
-  let d = '';
-  for (let i = 1; i <= n; i++) {
-    const t = 0.2 + (0.6 * i) / (n + 1);
-    const x = a[0] + dx * t;
-    const y = a[1] + dy * t;
-    d += `M${Math.round(x - nx + dx * 0.04)} ${Math.round(y - ny + dy * 0.04)}L${Math.round(x + nx - dx * 0.04)} ${Math.round(y + ny - dy * 0.04)}`;
-  }
-  return lw(d, 0.6);
-}
-
-/** A crescent: an outer arc and an inner arc between two horns. */
-const crescent = (fill: 'second', d: string) => mk(pa(fill, d));
-
+/** Sablespin: small and low, walking with both long pincers held forward and up. */
 const sablespin = form({
   id: 'sablespin',
   family,
   plan: 'arachnid',
   cls: 's',
-  palette,
   surface: 'metal',
+  batch: 'T23c',
+  palette,
   pieces: [
-    px(
+    pc(
       'legsF',
       'legBF',
       1,
-      iron,
-      ...rebar([46, -80], [86, -150], [102, -10], 6.2, false),
-      ...rebar([28, -80], [20, -150], [-4, -10], 6.2, false),
-      ...rebar([16, -76], [-52, -136], [-76, -10], 6.2, false),
-      ...rebar([8, -72], [-96, -110], [-124, -10], 6.2, false),
+      ...aLeg('base', [[30, -36], [50, -60], [66, -18]], 5.6),
+      ...aLeg('base', [[14, -34], [24, -62], [34, -18]], 5.6),
+      ...aLeg('base', [[-6, -34], [-14, -60], [-22, -18]], 5.6),
+      ...aLeg('base', [[-26, -36], [-46, -58], [-60, -18]], 5.6),
     ),
+    pc('clawF', 'armF', 2, ...pincer([34, -46], [44, -90], [64, -116], -40, 0.95, 4, false)),
     px(
       'abdomen',
-      'body',
-      2,
-      { surface: 'chitin', role: 'hook' },
-      el('base', -42, -122, 64, 56, -22),
-      crescent(
-        'second',
-        'M-14 -164C-70 -176 -98 -116 -64 -82C-44 -64 -16 -68 -2 -84C-30 -84 -58 -98 -58 -126C-56 -148 -38 -160 -14 -164Z',
-      ),
-      mk(
-        pa(
-          'accent',
-          'M-6 -84C-34 -82 -60 -98 -60 -126C-58 -146 -40 -158 -18 -163C-36 -154 -48 -142 -48 -124C-48 -104 -30 -90 -6 -84Z',
-        ),
-      ),
-      sub(el('accent', -100, -84, 12, 9, -40), 0.45),
-    ),
-    px(
-      'legs',
-      'legBN',
+      'tail1',
       3,
-      iron,
-      ...rebar([54, -74], [100, -134], [126, -8], 6.4),
-      ...rebar([40, -68], [64, -128], [70, -8], 6.4),
-      ...rebar([24, -62], [-20, -104], [-40, -8], 6.4),
-      ...rebar([12, -60], [-74, -86], [-110, -8], 6.4),
-      ribs([100, -134], [126, -8], 6.4),
-      ribs([64, -128], [70, -8], 6.4),
-      ribs([-20, -104], [-40, -8], 6.4),
-      ribs([-74, -86], [-110, -8], 6.4),
+      { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.08, angle: 90 } },
+      ...body(-24, -42, 52, 28, 2),
     ),
-    px(
+    pc(
       'head',
-      'head',
+      'body',
+      4,
+      el('base', 28, -44, 24, 18, -8),
+      sub(el('second', 40, -50, 10, 7, -8), 0.45),
+    ),
+    pc(
+      'legsN',
+      'legBN',
       5,
-      iron,
-      el('base', 34, -78, 42, 32, -8),
-      sub(el('extra', 30, -94, 26, 12, -8), 0.45),
-      lw('M8 -84Q24 -72 44 -70', 0.6),
-      ca('base', 60, -70, 86, -78, 6.4, 6.4),
-      sub(ca('base', 86, -78, 96, -50, 6.4, 6.4), 0.45),
-      ...fangs(
-        [
-          [66, -54],
-          [52, -52],
-        ],
-        30,
-      ),
-      ...ocelli([30, -94], [42, -98]),
+      ...aLeg('base', [[-26, -26], [-50, -46], [-70, -5]], 6.4, { band: 'second' }),
+      ...aLeg('base', [[-6, -24], [-20, -50], [-30, -5]], 6.4, { band: 'second' }),
+      ...aLeg('base', [[12, -24], [20, -50], [24, -5]], 6.4, { band: 'second' }),
+      ...aLeg('base', [[28, -26], [46, -50], [60, -5]], 6.4, { band: 'second' }),
     ),
+    px('claw', 'armN', 6, { role: 'hook' }, ...pincer([40, -36], [62, -78], [84, -96], -30, 1.05, 4, true)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [44, -82],
-      [64, -78],
+      [26, -56],
+      [38, -54],
     ],
-    size: 22,
-    iris: 'accent',
+    size: 18,
   },
-  head: [36, -78],
-  mouth: [64, -40],
-  center: [-20, -90],
+  head: [32, -50],
+  mouth: [50, -38],
+  center: [-10, -50],
+  dx: -10,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
-  anatomy: ['legs', 'jaws'],
-  hook: 'a high raised gunmetal abdomen marked with a big silver crescent',
-  k: 0.9,
-  dx: 0,
-});
-
-const sabletrap = form({
-  id: 'sabletrap',
-  family,
-  plan: 'arachnid',
-  cls: 'l',
-  palette,
-  surface: 'metal',
-  pieces: [
-    px(
-      'legsF',
-      'legBF',
-      1,
-      iron,
-      ...rebar([50, -100], [64, -190], [104, -226], 6.6, false),
-      ...rebar([40, -86], [76, -156], [96, -7], 6.6, false),
-      ...rebar([24, -84], [14, -150], [-6, -7], 6.6, false),
-      ...rebar([12, -80], [-96, -126], [-124, -7], 6.6, false),
-    ),
-    px(
-      'dome',
-      'body',
-      2,
-      { surface: 'metal', role: 'hook' },
-      po('base', -120, -70, -118, -122, -94, -162, -50, -182, -4, -172, 22, -140, 24, -100, 2, -68, -60, -56),
-      sub(
-        po('base', -100, -116, -80, -148, -46, -162, -14, -154, 2, -128, -8, -100, -50, -86, -88, -92),
-        0.45,
-      ),
-      sub(
-        pa(
-          'second',
-          'M-4 -164C-66 -184 -112 -126 -84 -82C-64 -56 -26 -56 -6 -76C-44 -78 -70 -100 -66 -128C-62 -148 -36 -160 -4 -164Z',
-        ),
-        0.45,
-      ),
-      sub(
-        pa(
-          'accent',
-          'M-8 -77C-44 -80 -68 -100 -66 -128C-62 -146 -42 -158 -12 -163C-32 -150 -48 -138 -48 -120C-48 -100 -32 -88 -8 -77Z',
-        ),
-        0.4,
-      ),
-      lw(
-        'M-118 -122L-100 -116M-94 -162L-80 -148M-50 -182L-46 -162M-4 -172L-14 -154M22 -140L2 -128M24 -100L-8 -100',
-        0.7,
-      ),
-      sub(po('accent', -122, -84, -112, -96, -104, -80, -114, -70), 0.45),
-    ),
-    px(
-      'legs',
-      'legBN',
-      3,
-      iron,
-      ...rebar([60, -96], [86, -180], [124, -198], 7),
-      ...rebar([48, -80], [100, -140], [126, -7], 7),
-      ...rebar([28, -72], [-16, -120], [-40, -7], 7),
-      ...rebar([14, -68], [-78, -100], [-114, -7], 7),
-      ribs([60, -96], [86, -180], 7),
-      ribs([100, -140], [126, -7], 7),
-      ribs([-16, -120], [-40, -7], 7),
-      ribs([-78, -100], [-114, -7], 7),
-    ),
-    px(
-      'head',
-      'head',
-      5,
-      iron,
-      el('base', 44, -88, 44, 34, -10),
-      sub(el('extra', 38, -106, 28, 12, -10), 0.45),
-      lw('M16 -92Q32 -80 54 -78', 0.6),
-      ca('base', 72, -82, 98, -94, 7, 7),
-      sub(ca('base', 98, -94, 108, -66, 7, 7), 0.45),
-      ...fangs(
-        [
-          [78, -64],
-          [62, -60],
-        ],
-        40,
-      ),
-      ...ocelli([40, -106], [54, -110]),
-    ),
-  ],
-  eyes: {
-    style: 'bead',
-    at: [
-      [56, -94],
-      [76, -90],
-    ],
-    size: 24,
-    iris: 'accent',
-    lid: 0.2,
-  },
-  head: [46, -88],
-  mouth: [76, -44],
-  center: [-30, -110],
-  motion: motion('breathe', 'pounce', 0.45, 0.025),
-  anatomy: ['legs', 'jaws'],
-  hook: 'a bevelled plated dome abdomen with a big silver crescent; reared up with the front legs raised over long hooked fangs',
-  k: 0.88,
-  dx: -2,
+  anatomy: ['legs', 'claws'],
+  hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 
 export default {
-  provenance: provenance('content/families/sablespin/brief.ts', 'P13', 1),
-  arts: [sablespin, sabletrap],
+  provenance: provenance('content/families/sablespin/brief.ts', 'T23c', 2),
+  arts: [sablespin],
 } satisfies FormArtModule;

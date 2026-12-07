@@ -21,7 +21,7 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'eight bent legs with pale bands, knees above the body; a two-part body (head-thorax and abdomen) with fangs in front',
   },
-  hook: 'a cream stripe along each side of a peat-brown body, legs splayed on the water film with a ripple under each foot',
+  hook: 'a big-headed brown spiderling with a cream stripe down each side, legs splayed wide on water dimples',
   anchors: [
     'peat-brown body with a bold cream stripe along the side of head and abdomen',
     'eight bent legs with cream bands, splayed wide on the water',
