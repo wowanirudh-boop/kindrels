@@ -11,7 +11,15 @@ import type {
   TurnCommand,
   TurnRequest,
 } from '../../../../src/contracts/battle';
-import { type CallId, callId, type ComboId, comboId, type ItemId, itemId, moveId } from '../../../../src/contracts/ids';
+import {
+  type CallId,
+  type ComboId,
+  callId,
+  comboId,
+  type ItemId,
+  itemId,
+  moveId,
+} from '../../../../src/contracts/ids';
 import type { ItemDef } from '../../../../src/contracts/item';
 import type { EffectSpec, MoveDef, MoveTag, PlayerCombo } from '../../../../src/contracts/move';
 import { replacementOptions, type Simulation, simulateBattle } from '../../../../src/engine/battle/core';
@@ -55,7 +63,13 @@ export const F_MOVES = {
 export type FMove = keyof typeof F_MOVES;
 export const fm = (m: FMove) => F_MOVES[m].id;
 
-const call = (id: string, cpCost: number, target: CallDef['target'], effects: EffectSpec[], more: Partial<CallDef> = {}): CallDef => ({
+const call = (
+  id: string,
+  cpCost: number,
+  target: CallDef['target'],
+  effects: EffectSpec[],
+  more: Partial<CallDef> = {},
+): CallDef => ({
   id: callId(id),
   name: id,
   cpCost,
@@ -73,9 +87,14 @@ export const CALLS = {
   withdraw: call('withdraw', 1, 'self', [{ kind: 'waiveSwitchCost' }]),
   brace: call('brace', 2, 'selfOrAlly', [{ kind: 'damageTakenMul', mul: 0.7 }]),
   disrupt: call('disrupt', 2, 'foe', [{ kind: 'staminaCostAdd', add: 20 }, { kind: 'dropCharge' }]),
-  counter: call('counter', 2, 'foe', [{ kind: 'dropCharge' }], { timing: 'reaction', trigger: { on: 'foeWindup' } }),
+  counter: call('counter', 2, 'foe', [{ kind: 'dropCharge' }], {
+    timing: 'reaction',
+    trigger: { on: 'foeWindup' },
+  }),
   recover: call('recover', 2, 'selfOrAlly', [{ kind: 'cure' }]),
-  coordinate: call('coordinate', 3, 'ownSide', [{ kind: 'coordinate', fallbackMul: 1.15 }], { formats: ['doubles'] }),
+  coordinate: call('coordinate', 3, 'ownSide', [{ kind: 'coordinate', fallbackMul: 1.15 }], {
+    formats: ['doubles'],
+  }),
   big: call('big', 5, 'selfOrAlly', [{ kind: 'restoreStamina', amount: 10 }]),
 } as const;
 export const cid = (c: keyof typeof CALLS): CallId => CALLS[c].id;
@@ -116,7 +135,13 @@ export const FEATURES: BattleFeatureOptions = {
 
 /** A fixture combo of two moves (tier 1 unless given). */
 export function combo(a: FMove, b: FMove, tier: PlayerCombo['tier'] = 1): PlayerCombo {
-  return { comboId: comboId(`c${tier}-${fm(a)}-${fm(b)}`), name: `${a} ${b}`, components: [fm(a), fm(b)], tier, masteryPts: 0 };
+  return {
+    comboId: comboId(`c${tier}-${fm(a)}-${fm(b)}`),
+    name: `${a} ${b}`,
+    components: [fm(a), fm(b)],
+    tier,
+    masteryPts: 0,
+  };
 }
 
 export interface FKOptions {
@@ -168,7 +193,13 @@ export function fSetup(
     format,
     seed: o.seed ?? 1,
     sides: [
-      { trainerId: 'me' as never, roster: a, controllers: ctl, callIds: o.calls?.[0] ?? [], items: o.items?.[0] },
+      {
+        trainerId: 'me' as never,
+        roster: a,
+        controllers: ctl,
+        callIds: o.calls?.[0] ?? [],
+        items: o.items?.[0],
+      },
       {
         ...(o.wild ? {} : { trainerId: 'them' as never }),
         roster: b,
@@ -208,6 +239,11 @@ export function script(id: string, turns: (TurnCommand | BattleAction | undefine
 
 export const rest = (slot: 0 | 1 = 0): BattleAction => ({ kind: 'rest', slot });
 export const use = (m: FMove, slot: 0 | 1 = 0): BattleAction => ({ kind: 'move', slot, moveId: fm(m) });
-export const useCombo = (c: PlayerCombo, slot: 0 | 1 = 0): BattleAction => ({ kind: 'combo', slot, comboId: c.comboId as ComboId });
-export const resting = (id: string) => planned(id, (_v, req) => ({ actions: req.slots.map((slot) => rest(slot)) }));
+export const useCombo = (c: PlayerCombo, slot: 0 | 1 = 0): BattleAction => ({
+  kind: 'combo',
+  slot,
+  comboId: c.comboId as ComboId,
+});
+export const resting = (id: string) =>
+  planned(id, (_v, req) => ({ actions: req.slots.map((slot) => rest(slot)) }));
 export { MOVES };

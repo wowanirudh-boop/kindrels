@@ -48,10 +48,12 @@ describe('Calls and CP', () => {
     fRun(fSetup([k('a')], [wall()], { rules: { turnLimit: 6, cp: CP } }), [watch, resting('b')]);
     expect(seen).toEqual([2, 2, 3, 3, 4, 4]);
     seen.length = 0;
-    fRun(fSetup([k('a')], [wall()], { rules: { turnLimit: 5, cp: { ...CP, start: 0, max: 3, regenEveryTurns: 1 } } }), [
-      watch,
-      resting('b'),
-    ]);
+    fRun(
+      fSetup([k('a')], [wall()], {
+        rules: { turnLimit: 5, cp: { ...CP, start: 0, max: 3, regenEveryTurns: 1 } },
+      }),
+      [watch, resting('b')],
+    );
     expect(seen).toEqual([0, 1, 2, 3, 3]);
     // A 5-CP Call is out of reach at the default start, and fine when the economy starts at 5.
     const big = planned('a', () => ({ actions: [rest()], call: { callId: cid('big') } }));
@@ -69,9 +71,13 @@ describe('Calls and CP', () => {
       seen.push(v.own.cp);
       return { actions: [rest()] };
     });
-    const s = fSetup([k('a', { moves: ['blast'], level: 90 })], [k('b1', { level: 5 }), k('b2', { level: 5 })], {
-      rules: { cp: { ...CP, regenEveryTurns: 0 } },
-    });
+    const s = fSetup(
+      [k('a', { moves: ['blast'], level: 90 })],
+      [k('b1', { level: 5 }), k('b2', { level: 5 })],
+      {
+        rules: { cp: { ...CP, regenEveryTurns: 0 } },
+      },
+    );
     fRun(s, [script('a', [use('blast'), use('blast')]), watch]);
     expect(seen.slice(0, 2)).toEqual([2, 3]);
   });
@@ -104,7 +110,10 @@ describe('Calls and CP', () => {
       return { actions: [rest()], call: req.turn === 1 ? { callId: cid('analyse') } : undefined };
     });
     const foe = k('f', { moves: ['tap', 'hammer'], talents: [[{ kind: 'staminaRegen', add: 5 }]] });
-    fRun(fSetup([k('a')], [foe], { calls: [[cid('analyse')], []], rules: { turnLimit: 2 } }), [a, resting('f')]);
+    fRun(fSetup([k('a')], [foe], { calls: [[cid('analyse')], []], rules: { turnLimit: 2 } }), [
+      a,
+      resting('f'),
+    ]);
     expect(views[0]?.foe.active[0]?.revealedMoves).toEqual([]);
     expect(views[1]?.foe.active[0]?.revealedMoves).toEqual(['tap', 'hammer']);
     expect(views[1]?.foe.active[0]?.revealedTalents).toEqual(['t-f-0']);
@@ -113,7 +122,10 @@ describe('Calls and CP', () => {
       calls: [[cid('rally')], []],
       rules: { carryStamina: true, turnLimit: 1 },
     });
-    const { events } = fRun(tired, [planned('a', () => ({ actions: [use('tap')], call: rally })), resting('w')]);
+    const { events } = fRun(tired, [
+      planned('a', () => ({ actions: [use('tap')], call: rally })),
+      resting('w'),
+    ]);
     expect(ofKind(events, 'staminaChange')[0]).toMatchObject({ amount: 30, stamina: 50 });
 
     const hits = (braced: boolean) => {
@@ -121,7 +133,10 @@ describe('Calls and CP', () => {
         calls: [[cid('brace')], []],
         rules: { turnLimit: 1 },
       });
-      const me = planned('me', () => ({ actions: [rest()], call: braced ? { callId: cid('brace') } : undefined }));
+      const me = planned('me', () => ({
+        actions: [rest()],
+        call: braced ? { callId: cid('brace') } : undefined,
+      }));
       return ofKind(fRun(s, [me, script('f', [use('hammer')])]).events, 'damage')[0]?.amount as number;
     };
     expect(hits(true) / hits(false)).toBeGreaterThan(0.69);
@@ -133,7 +148,10 @@ describe('Calls and CP', () => {
       calls: [[cid('focus')], []],
       rules: { turnLimit: 12, cp: { ...CP, start: 50, max: 50, regenEveryTurns: 1 } },
     });
-    const focus = planned('a', (v) => ({ actions: [use('wisp')], call: v.own.cp >= 2 ? { callId: cid('focus') } : undefined }));
+    const focus = planned('a', (v) => ({
+      actions: [use('wisp')],
+      call: v.own.cp >= 2 ? { callId: cid('focus') } : undefined,
+    }));
     const { events } = fRun(s, [focus, resting('w')]);
     expect(ofKind(events, 'miss')).toHaveLength(0);
     const plain = fRun(fSetup([k('a', { moves: ['wisp'] })], [wall()], { rules: { turnLimit: 12 } }), [
@@ -146,7 +164,8 @@ describe('Calls and CP', () => {
 
 describe('combos (gate M1b: windup)', () => {
   const pair = combo('hammer', 'pound');
-  const user = (o = {}) => k('u', { moves: ['hammer', 'pound', 'tap'], combos: [pair], stats: { atk: 400 }, ...o });
+  const user = (o = {}) =>
+    k('u', { moves: ['hammer', 'pound', 'tap'], combos: [pair], stats: { atk: 400 }, ...o });
 
   it('the recommended windup mode is the only one, at ×0.7 from progression’s combo rules', () => {
     expect(COMBO_RESOLUTION).toBe('windup');
@@ -178,7 +197,9 @@ describe('combos (gate M1b: windup)', () => {
       expect((b[i] as number) / (a[i] as number)).toBeGreaterThan(0.69);
       expect((b[i] as number) / (a[i] as number)).toBeLessThan(0.71);
     }
-    expect(both.result.perKindrel.find((p) => p.uid === 'u')?.comboUses).toEqual([{ comboId: pair.comboId, count: 1 }]);
+    expect(both.result.perKindrel.find((p) => p.uid === 'u')?.comboUses).toEqual([
+      { comboId: pair.comboId, count: 1 },
+    ]);
     // Cost max(50, round(0.8 × (25 + 25))) = 50.
     expect(ofKind(both.events, 'stamina')[0]?.cost).toBe(50);
   });
@@ -203,7 +224,10 @@ describe('combos (gate M1b: windup)', () => {
     }
     // A reaction Call that never triggers is not paid for.
     const idle = fSetup([k('u')], [wall('f')], { calls: [[], [cid('counter')]], rules: { turnLimit: 1 } });
-    const r = fRun(idle, [resting('u'), planned('f', () => ({ actions: [rest()], call: { callId: cid('counter') } }))]);
+    const r = fRun(idle, [
+      resting('u'),
+      planned('f', () => ({ actions: [rest()], call: { callId: cid('counter') } })),
+    ]);
     expect(r.result.perSide[1].cpSpent).toBe(0);
     // Crit stage 3 (move +1, talent +2) always crits.
     const critter = wall('f', { moves: ['keen'], talents: [[{ kind: 'critBoost', by: 2 }]] });
@@ -224,8 +248,12 @@ describe('combos (gate M1b: windup)', () => {
       if (e.kind === 'regen' && e.uid === 'u') regenTurns.push(turn);
     }
     expect(regenTurns).toEqual([1, 3]);
-    expect(() => fRun(s, [script('u', [useCombo(pair), useCombo(pair)]), resting('w')])).toThrow(IllegalCommandError);
-    expect(() => fRun(s, [script('u', [useCombo(pair), use('tap'), useCombo(pair)]), resting('w')])).not.toThrow();
+    expect(() => fRun(s, [script('u', [useCombo(pair), useCombo(pair)]), resting('w')])).toThrow(
+      IllegalCommandError,
+    );
+    expect(() =>
+      fRun(s, [script('u', [useCombo(pair), use('tap'), useCombo(pair)]), resting('w')]),
+    ).not.toThrow();
   });
 });
 
@@ -238,9 +266,16 @@ describe('expertise in damage (§3.4)', () => {
     expect(at(0.2)).toBe(at(expertiseAgainst({ fire: 0.3, air: 0.1 }, ['fire', 'air'])));
     const hit = (expertise: Record<string, number>) =>
       ofKind(
-        fRun(fSetup([k('a', { moves: ['hammer'], expertise, stats: { atk: 20000 } })], [wall('w', { types: ['fire', 'air'] })], {
-          rules: { turnLimit: 1 },
-        }), [script('a', [use('hammer')]), resting('w')]).events,
+        fRun(
+          fSetup(
+            [k('a', { moves: ['hammer'], expertise, stats: { atk: 20000 } })],
+            [wall('w', { types: ['fire', 'air'] })],
+            {
+              rules: { turnLimit: 1 },
+            },
+          ),
+          [script('a', [use('hammer')]), resting('w')],
+        ).events,
         'damage',
       )[0]?.amount as number;
     const ratio = hit({ fire: 0.3, air: 0.1 }) / hit({});
@@ -250,12 +285,16 @@ describe('expertise in damage (§3.4)', () => {
 
   it('is never applied to Speed or critical hits', () => {
     for (let seed = 1; seed <= 20; seed++) {
-      const s = fSetup([k('a', { expertise: { normal: 0.3 }, stats: { spe: 100 } })], [k('b', { stats: { spe: 101 } })], {
-        seed,
-        rules: { turnLimit: 1 },
-      });
+      const s = fSetup(
+        [k('a', { expertise: { normal: 0.3 }, stats: { spe: 100 } })],
+        [k('b', { stats: { spe: 101 } })],
+        {
+          seed,
+          rules: { turnLimit: 1 },
+        },
+      );
       const first = ofKind(fRun(s, [script('a', [use('tap')]), script('b', [use('tap')])]).events, 'move')[0];
-      expect((first?.who as { side: number }).side).toBe(1);
+      expect((first?.who as { side: number } | undefined)?.side).toBe(1);
     }
     const crits = (expertise: Record<string, number>) =>
       Array.from({ length: 40 }, (_, i) =>
@@ -280,15 +319,24 @@ describe('talent effect kinds (P5)', () => {
       costs.push(v.own.active[0]?.moveCosts[0]?.cost as number);
       return { actions: [use('hammer')] };
     });
-    const s = fSetup([k('a', { moves: ['hammer'], talents: [[{ kind: 'staminaCost', mul: 0.6 }]] })], [wall()], {
-      rules: { turnLimit: 1 },
-    });
+    const s = fSetup(
+      [k('a', { moves: ['hammer'], talents: [[{ kind: 'staminaCost', mul: 0.6 }]] })],
+      [wall()],
+      {
+        rules: { turnLimit: 1 },
+      },
+    );
     const { events } = fRun(s, [a, resting('w')]);
     expect(costs[0]).toBe(15);
     expect(ofKind(events, 'stamina')[0]?.cost).toBe(15);
     // A filter limits it to matching moves.
     const filtered = fSetup(
-      [k('a', { moves: ['hammer'], talents: [[{ kind: 'staminaCost', add: -5, filter: { type: 'fire' } }]] })],
+      [
+        k('a', {
+          moves: ['hammer'],
+          talents: [[{ kind: 'staminaCost', add: -5, filter: { type: 'fire' } }]],
+        }),
+      ],
       [wall()],
       { rules: { turnLimit: 1 } },
     );
@@ -301,7 +349,13 @@ describe('talent effect kinds (P5)', () => {
         k('a', {
           moves: ['hammer'],
           stats: { spe: 1 },
-          talents: [[{ kind: 'staminaPool', by: 20 }, { kind: 'staminaRegen', add: 5 }, { kind: 'priorityBoost', by: 1 }]],
+          talents: [
+            [
+              { kind: 'staminaPool', by: 20 },
+              { kind: 'staminaRegen', add: 5 },
+              { kind: 'priorityBoost', by: 1 },
+            ],
+          ],
         }),
       ],
       [wall('w', { moves: ['tap'] })],
@@ -309,7 +363,7 @@ describe('talent effect kinds (P5)', () => {
     );
     const { events } = fRun(s, [script('a', [use('hammer')]), script('w', [use('tap')])]);
     expect(ofKind(events, 'switchIn')[0]?.stamina).toBe(120);
-    expect((ofKind(events, 'move')[0]?.who as { uid: string }).uid).toBe('a');
+    expect((ofKind(events, 'move')[0]?.who as { uid: string } | undefined)?.uid).toBe('a');
     expect(ofKind(events, 'regen').find((e) => e.uid === 'a')?.amount).toBe(15);
   });
 });

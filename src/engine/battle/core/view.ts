@@ -86,10 +86,19 @@ function ownView(
   }
   return {
     ...publicView(ks, opposingTypes),
-    kindrel: structuredClone(ks.k),
+    kindrel: clonePlain(ks.k),
     rosterIndex: ks.rosterIndex,
     moveCosts,
   };
+}
+
+/** A deep copy of plain data (objects, arrays, primitives); much cheaper than structuredClone. */
+export function clonePlain<T>(v: T): T {
+  if (v === null || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map(clonePlain) as T;
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(v)) out[key] = clonePlain((v as Record<string, unknown>)[key]);
+  return out as T;
 }
 
 /** The first able Kindrel on a side's field (the "active foe" expertise is shown against). */

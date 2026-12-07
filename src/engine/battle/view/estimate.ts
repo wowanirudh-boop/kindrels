@@ -187,31 +187,23 @@ function critStage(move: MoveDef, registry: EffectRegistry): number {
   return Math.min(CRIT_CHANCE.length - 1, s);
 }
 
-/**
- * One hit's damage distribution (a miss is 0). Rolls are uniform, crits use the move's crit
- * stage; no randomness is drawn.
- */
-export function hitDist(
+type DamageBase = Omit<Parameters<typeof computeDamage>[0], 'crit' | 'roll'>;
+
+/** What one hit needs before the roll and the crit: null when it can do no damage. */
+function hitBase(
   view: SideView,
   data: BattleData,
   user: Fighter,
   target: Fighter,
   move: MoveDef,
   em: EquippedMove | undefined,
-  o: HitOptions = {},
-  registry: EffectRegistry = DEFAULT_EFFECTS,
-): Dist {
-  const d: Dist = new Map();
-  if (move.category === 'status' || move.power <= 0) {
-    d.set(0, 1);
-    return d;
-  }
+  o: HitOptions,
+  registry: EffectRegistry,
+): { base: DamageBase; p: number; c: number } | null {
+  if (move.category === 'status' || move.power <= 0) return null;
   const eff = effectiveness(data.typeChart, move.type, target.types);
   const p = hitChance(view, user, target, move, em);
-  if (eff === 0 || p === 0) {
-    d.set(0, 1);
-    return d;
-  }
+  if (eff === 0 || p === 0) return null;
   const physical = move.category === 'physical';
   const w = WEATHER_FROM_FIELD[view.field.weather];
   const conds = view.field.sideConditions[target.ref.side as SideId] ?? {};
@@ -220,8 +212,7 @@ export function hitDist(
     if (SIDE_CONDITIONS[id as SideConditionId]?.screen === move.category) screens *= screenMul(view.format);
   const status = user.view.status;
   const [cn, cd] = CRIT_CHANCE[critStage(move, registry)] as readonly [number, number];
-  const c = cn / cd;
-  const base = {
+  const base: DamageBase = {
     power: move.power * (em?.powerMul ?? 1) * (o.powerMul ?? 1),
     category: move.category,
     attackerLevel: user.level,
@@ -244,7 +235,31 @@ export function hitDist(
       isGrounded(target.types, false),
     ),
     screens,
-  } as const;
+  };
+  return { base, p, c: cn / cd };
+}
+
+/**
+ * One hit's damage distribution (a miss is 0). Rolls are uniform, crits use the move's crit
+ * stage; no randomness is drawn.
+ */
+export function hitDist(
+  view: SideView,
+  data: BattleData,
+  user: Fighter,
+  target: Fighter,
+  move: MoveDef,
+  em: EquippedMove | undefined,
+  o: HitOptions = {},
+  registry: EffectRegistry = DEFAULT_EFFECTS,
+): Dist {
+  const d: Dist = new Map();
+  const h = hitBase(view, data, user, target, move, em, o, registry);
+  if (!h) {
+    d.set(0, 1);
+    return d;
+  }
+  const { base, p, c } = h;
   const rolls = ROLL_MAX - ROLL_MIN + 1;
   add(d, 0, 1 - p);
   for (const crit of [false, true]) {
@@ -254,6 +269,28 @@ export function hitDist(
       add(d, computeDamage({ ...base, crit, roll }), (p * pc) / rolls);
   }
   return d;
+}
+
+/**
+ * A fast estimate of one hit's expected damage: the middle roll, weighted by hit and crit
+ * chance. Within a point or so of `expected(hitDist(...))`; for agents that only rank moves.
+ */
+export function hitMean(
+  view: SideView,
+  data: BattleData,
+  user: Fighter,
+  target: Fighter,
+  move: MoveDef,
+  em: EquippedMove | undefined,
+  o: HitOptions = {},
+  registry: EffectRegistry = DEFAULT_EFFECTS,
+): number {
+  const h = hitBase(view, data, user, target, move, em, o, registry);
+  if (!h) return 0;
+  const roll = Math.round((ROLL_MIN + ROLL_MAX) / 2);
+  const plain = computeDamage({ ...h.base, crit: false, roll });
+  const crit = h.c > 0 ? computeDamage({ ...h.base, crit: true, roll }) : 0;
+  return h.p * ((1 - h.c) * plain + h.c * crit);
 }
 
 /** Sum of two independent distributions, capped at `cap` (values above count as `cap`). */

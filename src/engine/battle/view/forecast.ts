@@ -26,6 +26,7 @@ import {
   type Fighter,
   fighterAt,
   hitDist,
+  hitMean,
   maybe,
   type ViewPriors,
   viewSpeed,
@@ -68,6 +69,27 @@ export function previewDamage(
     koChance: atLeast(d, b.hp),
     hitChance: hitP,
   };
+}
+
+/** A fast expected-damage estimate (middle roll); what the Greedy agent ranks moves by. */
+export function expectedDamage(
+  view: SideView,
+  user: SlotRef,
+  moveId: MoveId,
+  target: SlotRef,
+  data: BattleData,
+  priors?: ViewPriors,
+  powerMul = 1,
+): number {
+  const a = fighterAt(view, user, priors);
+  const b = fighterAt(view, target, priors);
+  const move = data.moves.get(moveId);
+  if (!a || !b || !move || b.hp <= 0) return 0;
+  const em = a.moves.find((m) => m.moveId === moveId);
+  return Math.min(
+    b.hp,
+    hitMean(view, data, a, b, move, em, { powerMul }, priors?.registry ?? DEFAULT_EFFECTS),
+  );
 }
 
 interface Attack {

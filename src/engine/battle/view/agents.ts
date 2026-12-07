@@ -24,9 +24,9 @@ import { DEFAULT_EFFECTS } from '../effects/kinds';
 import type { EffectRegistry } from '../effects/registry';
 import { comboCost, comboMoves } from '../features/combos';
 import { WITHDRAW_KIND } from '../features/kinds';
-import { COMBO_RECOVERY_TURNS } from '../features/rules';
+import { COMBO_POWER_MUL, COMBO_RECOVERY_TURNS } from '../features/rules';
 import type { ViewPriors } from './estimate';
-import { previewDamage } from './forecast';
+import { expectedDamage } from './forecast';
 
 /** Remembers each own Kindrel's last combo turn from the event stream (recovery is not in the view). */
 export class ComboMemory {
@@ -179,13 +179,13 @@ export function greedyAgent(id: string, data: BattleData, o: ReferenceAgentOptio
     const target = targets[0];
     if (!target) return 0;
     const user = { side: view.side, slot: a.slot };
-    if (a.kind === 'move') return previewDamage(view, user, a.moveId, target, data, o.priors).expected;
+    if (a.kind === 'move') return expectedDamage(view, user, a.moveId, target, data, o.priors);
     const c = view.own.active[a.slot]?.kindrel.combos.find((x) => x.comboId === (a.comboId as ComboId));
     if (!c) return 0;
     // Both components at ×0.7, discounted a little for the windup risk and the recovery turn.
     const one = (m: (typeof c.components)[number]) =>
-      previewDamage(view, user, m, target, data, o.priors).expected;
-    return 0.7 * 0.85 * (one(c.components[0]) + one(c.components[1]));
+      expectedDamage(view, user, m, target, data, o.priors, COMBO_POWER_MUL);
+    return 0.85 * (one(c.components[0]) + one(c.components[1]));
   };
   return {
     id,
