@@ -236,6 +236,8 @@ const KEYS = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'Arro
 const PAD = { up: 12, down: 13, left: 14, right: 15, a: 0, b: 1 } as const;
 
 test.describe('doubles turn by one input', () => {
+  // Each test plays whole doubles turns through one device; on a loaded CI runner this can pass 60 s.
+  test.slow();
   test('keyboard alone', async ({ page }) => {
     const d: Driver = {
       press: (dir) => page.keyboard.press(KEYS[dir]),
