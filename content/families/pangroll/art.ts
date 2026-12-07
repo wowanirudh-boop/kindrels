@@ -1,340 +1,206 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   ci,
-  earLeaf,
   el,
+  feathers,
   form,
-  limb,
-  ln,
+  lf,
   lw,
   motion,
   pa,
+  pc,
   provenance,
   px,
+  scaleRows,
   sub,
-  tube,
+  tuft,
 } from '../../art/plans/kit';
 
 const family = 'pangroll';
-/** Gunmetal shell, pink-tan skin, bright steel bands (the metal cue), brass rivets and irises. */
-const palette = { base: '#6F8A96', second: '#EBD3C2', accent: '#C3D2DA', extra: '#D6A04A' };
-const shell = { surface: 'metal' } as const;
-const skin = { surface: 'matte' } as const;
-const r1 = (v: number) => Math.round(v * 10) / 10;
+/** Hammered pewter plumage, pale silver breast and ruff, brass comb and throat sacs, gunmetal bars. */
+const palette = { base: '#7E8A9A', second: '#DCE1E7', accent: '#D6A43C', extra: '#3B4350' };
+const metal = { surface: 'metal' } as const;
+type XY = [number, number];
+const r = (v: number) => Math.round(v * 10) / 10;
 
-/** The dome's upper edge at x for an ellipse (cx, cy, rx, ry), raised by `rim`. */
-const top = (cx: number, cy: number, rx: number, ry: number, x: number, rim: number) =>
-  cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)) - rim;
+/** A feathered grouse leg: a pale feathered shank and two pewter toes splayed on the ground. */
+const leg = (x: number, top: number, w: number, toe: number): Prim[] => [
+  ca('second', x, top, x + 2, -12, w, r(w * 0.85)),
+  sub(ca('base', x, -8, x + toe, -7, 6.5, 6), 0.45),
+  sub(ca('base', x + 2, -9, x - toe * 0.5, -7, 6.5, 6), 0.45),
+];
 
-/**
- * A slice of the dome between x0 and x1 (a shield or a band): its top follows the dome raised by
- * `rim`, its sides bow forward like rings round a barrel and meet the skirt at yb.
- */
-function slice(
-  d0: { cx: number; cy: number; rx: number; ry: number },
-  x0: number,
-  x1: number,
-  yb: number,
-  rim: number,
-  fill: 'base' | 'accent',
-  bow = 5,
-) {
-  const { cx, cy, rx, ry } = d0;
-  const foot = (x: number) => r1(cx + (x - cx) * 0.9);
-  const t0 = top(cx, cy, rx, ry, x0, rim);
-  const t1 = top(cx, cy, rx, ry, x1, rim);
-  let d = `M${foot(x0)} ${yb}Q${r1(x0 + bow)} ${r1((t0 + yb) / 2)} ${r1(x0)} ${r1(t0)}`;
-  for (let i = 1; i <= 6; i++) {
-    const x = x0 + ((x1 - x0) * i) / 6;
-    d += `L${r1(x)} ${r1(top(cx, cy, rx, ry, x, rim))}`;
-  }
-  d += `Q${r1(x1 + bow)} ${r1((t1 + yb) / 2)} ${foot(x1)} ${yb}Q${r1((foot(x0) + foot(x1)) / 2)} ${yb + 5} ${foot(x0)} ${yb}Z`;
-  return sub(pa(fill, d), 0.6);
-}
-
-/** A steel band set in the shell: the slice and a bevel line along its front third. */
-function band(
-  d0: { cx: number; cy: number; rx: number; ry: number },
-  x0: number,
-  x1: number,
-  yb: number,
-  rim: number,
-) {
-  const xm = x0 + (x1 - x0) * 0.62;
-  return [
-    slice(d0, x0, x1, yb, rim, 'accent'),
-    lw(
-      `M${r1(xm)} ${r1(top(d0.cx, d0.cy, d0.rx, d0.ry, xm, rim - 5))}Q${r1(xm + 5)} ${r1((top(d0.cx, d0.cy, d0.rx, d0.ry, xm, 0) + yb) / 2)} ${r1(d0.cx + (xm - d0.cx) * 0.9)} ${yb - 5}`,
-      0.6,
-    ),
-  ];
-}
-
-/** Tile seams on a shield: two arcs following the dome. */
-const tiles = (x: number, y0: number, y1: number, bow: number) =>
-  lw(`M${x} ${y0}Q${x + bow} ${(y0 + y1) / 2} ${x} ${y1}`, 0.6);
-
-/** A short leg with a clawed foot. */
-const leg = (
-  hip: [number, number],
-  knee: [number, number],
-  ankle: [number, number],
-  t: number,
-  fore: boolean,
-) =>
-  limb({
-    hip,
-    knee,
-    ankle,
-    thigh: t,
-    shin: t * 0.72,
-    fill: 'second',
-    foot: 'paw',
-    footFill: 'second',
-    footLen: t * 2.3,
-    toes: 3,
-    claws: fore ? 'accent' : undefined,
-    haunch: false,
-  });
-
-/** Armadillo head: skull, a shield cap, a long tapering snout with a nose pad, and a mouth line. */
-function head(x: number, y: number, s: number) {
-  return [
-    el('second', x, y, 32 * s, 27 * s, 14),
+/** A short hooked gunmetal beak at `at`, `s` long. */
+const beak = ([x, y]: XY, s: number): Prim =>
+  sub(
     pa(
-      'second',
-      `M${r1(x + 14 * s)} ${r1(y - 18 * s)}Q${r1(x + 44 * s)} ${r1(y - 6 * s)} ${r1(x + 66 * s)} ${r1(y + 18 * s)}L${r1(x + 60 * s)} ${r1(y + 30 * s)}Q${r1(x + 34 * s)} ${r1(y + 22 * s)} ${r1(x + 8 * s)} ${r1(y + 20 * s)}Z`,
+      'extra',
+      `M${x} ${r(y - s * 0.45)}Q${r(x + s * 0.8)} ${r(y - s * 0.5)} ${r(x + s)} ${r(y + s * 0.15)}Q${r(x + s * 0.6)} ${r(y + s * 0.1)} ${x} ${r(y + s * 0.4)}Z`,
     ),
-    sub(el('base', r1(x - 2 * s), r1(y - 14 * s), r1(26 * s), r1(14 * s), 14), 0.5),
-    sub(el('base', r1(x + 64 * s), r1(y + 24 * s), r1(8 * s), r1(8 * s)), 0.45),
-    ln(
-      `M${r1(x + 56 * s)} ${r1(y + 28 * s)}Q${r1(x + 36 * s)} ${r1(y + 24 * s)} ${r1(x + 20 * s)} ${r1(y + 18 * s)}`,
-    ),
-    lw(
-      `M${r1(x + 30 * s)} ${r1(y - 8 * s)}Q${r1(x + 34 * s)} ${r1(y + 2 * s)} ${r1(x + 30 * s)} ${r1(y + 10 * s)}`,
-      0.6,
-    ),
-  ];
+    0.45,
+  );
+
+/** The brass eye comb: a bare wattle arching over the eye. */
+const comb = ([x, y]: XY, w: number): Prim =>
+  sub(lf('accent', r(x - w * 0.55), r(y + 2), r(x + w * 0.55), r(y - 2), r(Math.max(12, w * 0.46)), 4), 0.4);
+
+/** Gunmetal tips on a few flight feathers. */
+function tips(root: XY, a0: number, a1: number, n: number, len: number, w: number): Prim[] {
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((a0 + ((a1 - a0) * i) / Math.max(1, n - 1)) * Math.PI) / 180;
+    const P = (f: number) => [r(root[0] + Math.cos(a) * len * f), r(root[1] + Math.sin(a) * len * f)];
+    const [x0, y0] = P(0.66) as XY;
+    const [x1, y1] = P(1.02) as XY;
+    out.push(sub(lf('extra', x0, y0, x1, y1, w), 0.4));
+  }
+  return out;
 }
 
-// Pangroll: a high-domed armadillo, snout down, three raised bands mid-shell.
-const D = { cx: -8, cy: -86, rx: 88, ry: 74 };
 const pangroll = form({
   id: 'pangroll',
   family,
-  plan: 'round',
+  plan: 'avian',
   cls: 's',
   palette,
-  surface: 'matte',
+  surface: 'metal',
   pieces: [
-    px(
-      'legsF',
-      'legBN',
-      1,
-      skin,
-      ...leg([-58, -40], [-66, -24], [-64, -12], 13, false),
-      ...leg([46, -40], [56, -24], [58, -12], 13, true),
-    ),
+    pc('legs', 'legFN', 1, ...leg(-20, -40, 9, 22), ...leg(18, -40, 9, 22)),
     px(
       'tail',
       'tail1',
-      1,
-      shell,
-      pa(
-        'base',
-        tube([
-          [-84, -48, 15],
-          [-100, -32, 11],
-          [-108, -14, 7],
-        ]),
-      ),
-      lw('M-98 -48L-88 -32', 0.6),
-      lw('M-108 -32L-98 -22', 0.6),
-    ),
-    px(
-      'ears',
-      'earN',
       2,
-      skin,
-      ...earLeaf('second', 'base', [56, -92], [38, -130], 22, -3),
-      ...earLeaf('second', 'base', [66, -92], [62, -140], 25, -3),
+      metal,
+      ...feathers('base', [-62, -96], 168, 214, 4, 52, 20),
+      ...tips([-62, -96], 168, 214, 4, 52, 14),
     ),
     px(
-      'shell',
+      'body',
       'body',
       3,
-      shell,
-      el('base', D.cx, D.cy + 6, D.rx, D.ry - 12),
-      sub(pa('base', 'M-98 -64Q-104 -30 -92 -24Q-8 -14 82 -24Q92 -34 86 -60Q-6 -42 -98 -64Z'), 0.5),
-      slice(D, -94, -40, -40, 0, 'base', 6),
-      lw('M-90 -42Q-82 -36 -72 -40Q-62 -32 -50 -36Q-40 -30 -28 -34', 0.6),
-      lw('M30 -32Q40 -28 50 -34Q60 -28 70 -36', 0.6),
-      tiles(-70, -126, -60, -8),
-      tiles(-54, -138, -58, -6),
+      { ...metal, role: 'hook', belly: { fill: 'second', depth: 0.34 } },
+      el('base', -6, -84, 76, 64),
+      ...scaleRows('base', -6, -84, 76, 64, 4, 20, { span: [0.12, 0.78], rim: 2 }),
     ),
     px(
-      'bands',
-      'body',
+      'wing',
+      'wingN',
       4,
-      { ...shell, role: 'hook' },
-      ...band(D, -40, -24, -38, 5),
-      ...band(D, -18, -2, -38, 6),
-      ...band(D, 4, 20, -38, 5),
+      metal,
+      lf('base', 8, -104, -66, -66, 46, -8),
+      sub(lf('extra', -40, -76, -72, -64, 22, -4), 0.45),
+      lw('M-4 -98Q-26 -86 -44 -76', 0.6),
     ),
     px(
-      'shieldF',
-      'body',
-      4.5,
-      shell,
-      slice(D, 20, 79, -40, 0, 'base', 6),
-      tiles(40, -142, -58, 6),
-      tiles(58, -128, -60, 8),
-    ),
-    px(
-      'legs',
-      'legFN',
+      'head',
+      'head',
       5,
-      skin,
-      ...leg([-48, -40], [-56, -24], [-52, -12], 15, false),
-      ...leg([56, -42], [68, -26], [70, -12], 15, true),
+      metal,
+      ci('base', 52, -132, 38),
+      sub(tuft('base', [34, -164], [22, -186], 3, 26), 0.45),
+      sub(tuft('extra', [30, -108], [22, -88], 3, 26), 0.45),
+      comb([58, -152], 24),
     ),
-    px('head', 'head', 6, skin, ...head(76, -76, 1)),
+    px('beak', 'jaw', 6, {}, beak([84, -136], 22)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [76, -84],
-      [94, -84],
+      [56, -138],
+      [76, -140],
     ],
-    size: 21,
+    size: 24,
     iris: 'extra',
   },
-  head: [80, -80],
-  mouth: [136, -50],
-  center: [-8, -84],
+  head: [52, -132],
+  mouth: [104, -134],
+  center: [-6, -84],
+  k: 0.98,
   motion: motion('bob', 'pounce', 0.5, 0.04),
-  anatomy: ['legs', 'claws', 'tail'],
-  hook: 'three bevelled steel bands set across the middle of the domed shell',
+  anatomy: ['legs', 'beak', 'wings', 'tail'],
+  hook: 'a round puffed grouse chick in hammered pewter scale-feathers, a small brass comb over the eye',
   batch: 'P11',
-  k: 0.88,
-  dx: -8,
 });
-
-// Pangyron: heavier, the bands fused into one riveted flywheel ring standing around its middle.
-const G = { cx: -6, cy: -96, rx: 92, ry: 72 };
-type P = [number, number, number];
-/** Points on the flywheel ring (an upright ellipse seen nearly edge-on), from angle a0 to a1. */
-const ring = (a0: number, a1: number, n: number): P[] => {
-  const out: P[] = [];
-  for (let i = 0; i <= n; i++) {
-    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
-    out.push([r1(4 + 34 * Math.cos(a)), r1(-122 + 112 * Math.sin(a)), 9]);
-  }
-  return out;
-};
-const rivets = (pts: [number, number][]) => pts.map(([x, y]) => sub(ci('extra', x, y, 6.5), 0.45));
 
 const pangyron = form({
   id: 'pangyron',
   family,
-  plan: 'round',
+  plan: 'avian',
   cls: 'm',
   palette,
-  surface: 'matte',
+  surface: 'metal',
   pieces: [
-    px('ringB', 'body', 0, { ...shell, role: 'hook' }, pa('accent', tube(ring(90, 270, 10)))),
-    px(
-      'legsF',
-      'legBN',
-      1,
-      skin,
-      ...leg([-60, -44], [-70, -26], [-68, -12], 15, false),
-      ...leg([50, -44], [62, -26], [64, -12], 15, true),
-    ),
     px(
       'tail',
       'tail1',
       1,
-      shell,
-      pa(
-        'base',
-        tube([
-          [-86, -58, 17],
-          [-108, -40, 12],
-          [-122, -18, 7],
-        ]),
-      ),
-      lw('M-104 -58L-94 -38', 0.6),
-      lw('M-116 -42L-106 -26', 0.6),
+      { ...metal, role: 'hook' },
+      ...feathers('base', [-36, -104], 150, 262, 9, 122, 24),
+      ...tips([-36, -104], 156, 256, 5, 122, 14),
     ),
+    pc('legs', 'legFN', 3, ...leg(-12, -70, 11, 26), ...leg(26, -70, 11, 26)),
     px(
-      'ears',
-      'earN',
-      2,
-      skin,
-      ...earLeaf('second', 'base', [60, -104], [40, -144], 23, -3),
-      ...earLeaf('second', 'base', [70, -104], [64, -154], 27, -3),
-    ),
-    px(
-      'shell',
       'body',
-      3,
-      shell,
-      el('base', G.cx, G.cy, G.rx, G.ry),
-      sub(pa('base', 'M-98 -72Q-104 -34 -92 -28Q-8 -18 84 -28Q94 -38 88 -68Q-6 -50 -98 -72Z'), 0.5),
-      lw('M-90 -46Q-82 -40 -72 -44Q-62 -36 -50 -40Q-40 -34 -28 -38', 0.6),
-      lw('M34 -36Q44 -32 54 -38Q64 -32 74 -40', 0.6),
-      tiles(-66, -144, -66, -10),
-      tiles(-42, -160, -64, -8),
-      tiles(-20, -166, -62, -6),
-      tiles(56, -146, -66, 10),
-      lw('M-18 -150Q4 -144 24 -150', 0.6),
+      'body',
+      4,
+      { ...metal, belly: { fill: 'second', depth: 0.3 } },
+      el('base', 4, -112, 54, 78, -14),
+      ...scaleRows('base', 4, -112, 54, 78, 4, 20, { span: [0.1, 0.7], rim: 2 }),
     ),
     px(
-      'legs',
-      'legFN',
+      'wing',
+      'wingN',
       5,
-      skin,
-      ...leg([-50, -44], [-60, -26], [-56, -12], 17, false),
-      ...leg([60, -46], [74, -28], [76, -12], 17, true),
+      { ...metal, role: 'feature' },
+      ...feathers('base', [-2, -140], 112, 158, 5, 104, 24),
+      ...tips([-2, -140], 118, 152, 3, 104, 14),
+      lf('base', 6, -150, -30, -96, 44, -6),
     ),
-    px('head', 'head', 6, skin, ...head(80, -88, 1.08)),
     px(
-      'ringF',
+      'sacs',
       'body',
-      7,
-      shell,
-      pa('accent', tube(ring(-90, 90, 10))),
-      lw('M4 -228Q42 -204 42 -122Q42 -40 4 -16', 0.6),
-      ...rivets([
-        [24, -218],
-        [38, -174],
-        [41, -122],
-        [37, -70],
-      ]),
+      5,
+      { surface: 'glossy', role: 'feature' },
+      el('second', 44, -134, 30, 46, -10),
+      sub(tuft('second', [30, -170], [74, -176], 4, 36), 0.45),
+      sub(tuft('second', [34, -96], [74, -84], 4, 34), 0.45),
+      sub(el('accent', 54, -132, 20, 24, -10), 0.5),
+      sub(el('accent', 70, -134, 22, 27, -10), 0.5),
     ),
+    px(
+      'head',
+      'head',
+      7,
+      metal,
+      el('base', 38, -206, 30, 28, -10),
+      ca('base', 26, -186, 40, -166, 18, 16),
+      sub(tuft('base', [24, -228], [2, -252], 3, 26), 0.45),
+      comb([42, -226], 26),
+    ),
+    px('beak', 'jaw', 8, {}, beak([64, -210], 22)),
   ],
   eyes: {
-    style: 'round',
+    style: 'keen',
     at: [
-      [80, -97],
-      [99, -97],
+      [42, -212],
+      [60, -214],
     ],
     size: 22,
     iris: 'extra',
   },
-  head: [84, -92],
-  mouth: [148, -58],
-  center: [-6, -96],
-  motion: motion('bob', 'slam', 0.45, 0.035),
-  anatomy: ['legs', 'claws', 'tail'],
-  hook: 'a riveted steel flywheel ring standing around its middle',
+  head: [38, -206],
+  mouth: [86, -208],
+  center: [0, -112],
+  k: 0.9,
+  dx: 26,
+  motion: motion('bob', 'slam', 0.55, 0.05),
+  anatomy: ['legs', 'beak', 'wings', 'tail'],
+  hook: 'a spiky fanned steel tail behind an upright drumming grouse with inflated brass throat sacs',
   batch: 'P11',
-  k: 0.82,
-  dx: -12,
 });
 
 export default {
-  provenance: provenance('content/families/pangroll/brief.ts', 'P11', 1),
+  provenance: provenance('content/families/pangroll/brief.ts', 'P11', 2),
   arts: [pangroll, pangyron],
 } satisfies FormArtModule;
