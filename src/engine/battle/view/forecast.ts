@@ -17,7 +17,6 @@ import type {
 import type { MoveId } from '../../../contracts/ids';
 import type { MoveDef } from '../../../contracts/move';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
-import { COMBO_POWER_MUL } from '../features/rules';
 import {
   atLeast,
   convolve,
@@ -133,7 +132,8 @@ function attackOf(
     return { targets: t ? [t] : [], spread: 1 };
   };
   let moves: MoveDef[];
-  let powerMul = 1;
+  // A combo's components resolve at full power (owner answer M1b).
+  const powerMul = 1;
   if (action.kind === 'move') {
     const m = data.moves.get(action.moveId);
     moves = m ? [m] : [];
@@ -144,7 +144,6 @@ function attackOf(
       data.combos.get(action.comboId)?.components ??
       [];
     moves = parts.map((id) => data.moves.get(id)).filter((m): m is MoveDef => m !== undefined);
-    powerMul = data.combos.get(action.comboId)?.powerMul ?? COMBO_POWER_MUL;
   }
   if (moves.length === 0) return null;
   const hits: Attack['hits'] = [];
@@ -152,8 +151,8 @@ function attackOf(
     const { targets, spread } = aim(move);
     for (const target of targets) hits.push({ move, target, powerMul, spread });
   }
-  const priority =
-    action.kind === 'combo' ? Math.min(...moves.map((m) => m.priority)) - 1 : (moves[0] as MoveDef).priority;
+  // A combo acts at the higher of its components' priorities.
+  const priority = Math.max(...moves.map((m) => m.priority));
   return { user, priority, speed: viewSpeed(user), hits };
 }
 

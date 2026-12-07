@@ -8,7 +8,7 @@
  *   damageTakenMul  { mul, bothActives? }  Brace: the target (or both actives) take damage ×mul this turn
  *   staminaCostAdd  { add, staminaTier? }  Disrupt: the target's move or combo this turn costs +add; with
  *                                          a stamina tier, a class passive (talent hook) on that tier's moves
- *   dropCharge      {}                     Disrupt: cancels the target's combo windup (half the cost is paid)
+ *   dropCharge      {}                     Disrupt: breaks the target's charge (half the cost is paid)
  *   waiveSwitchCost {}                     Withdraw: the command's `withdraw` switch runs in the switch
  *                                          bracket, and the incoming Kindrel keeps its regeneration and
  *                                          uses the slot's action

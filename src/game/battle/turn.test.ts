@@ -101,4 +101,44 @@ describe('TurnBuilder', () => {
     const b = new TurnBuilder(tired, p.req, ctxOf({}));
     expect(() => b.set(0, costly[0] as CommandOption)).toThrow(/disabled/);
   });
+
+  it('shows a combo’s summed cost and higher priority, and why it is disabled', () => {
+    const { setup } = fixtureBattle({ format: 'singles', kind: 'trainer', seed: 1 }, DATA);
+    const driver = new BattleDriver(setup, DATA, {
+      createRng,
+      features: FIXTURE_FEATURES,
+      foe: () => greedyAgent('npc', DATA),
+    });
+    const p = driver.start().prompt;
+    if (p.kind !== 'turn') throw new Error('expected a turn prompt');
+    const me = p.view.own.active[0];
+    if (!me) throw new Error('no active');
+    // Running Start: Quick Step (basic, priority +1) then Rolling Charge (advanced).
+    const recipe = CONTENT.combos.get('running-start' as never);
+    if (!recipe) throw new Error('fixture recipe');
+    const combo = {
+      comboId: recipe.id,
+      name: recipe.name,
+      components: recipe.components,
+      tier: 1 as const,
+      masteryPts: 0,
+    };
+    const withCombo = (o: Partial<typeof me>): SideView => ({
+      ...p.view,
+      own: {
+        ...p.view.own,
+        active: [
+          { ...me, kindrel: { ...me.kindrel, stamina: 100, combos: [combo] }, comboCosts: undefined, ...o },
+          ...p.view.own.active.slice(1),
+        ],
+      },
+    });
+    const optionOf = (v: SideView) =>
+      fightOptions(v, 0, ctxOf({})).find((o) => o.group === 'combo') as CommandOption;
+    const open = optionOf(withCombo({}));
+    expect(open.cost).toBe(10 + 25);
+    expect(open.priority).toBe(1);
+    expect(open.disabledReason).toBeUndefined();
+    expect(optionOf(withCombo({ comboLocked: recipe.id })).disabledReason).toBe('Used last turn');
+  });
 });

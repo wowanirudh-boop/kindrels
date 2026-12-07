@@ -3,7 +3,7 @@
  * level, chosen from the learnset at or below that level. It covers as many attacking types
  * as it can with the strongest move of each (same-type moves count ×1.5), keeps a little
  * room for status moves, and from kit tier `NPC_EXTRA_MIN_KIT_TIER` swaps in one move from
- * the form's `npcExtras`. The count is the loadout's move slot count (gate M1a).
+ * the form's `npcExtras`. The count is the loadout's move slot count (owner answer M1a: 4).
  */
 import type { ContentDb } from '../../../contracts/content';
 import type { FormDef } from '../../../contracts/form';
@@ -16,8 +16,11 @@ import { LOADOUT_SLOTS, type LoadoutSlots } from '../library/loadout';
 
 /** From this kit tier an NPC adds one move from the form's `npcExtras`. */
 export const NPC_EXTRA_MIN_KIT_TIER: KitTier = 3;
-/** At most this many status moves in an NPC moveset. */
-export const NPC_MAX_STATUS_MOVES = 2;
+/**
+ * At most this many status moves in an NPC moveset (1 of the 4 slots, owner answer M1a, so
+ * the set stays mostly attacks; it was 2 of 6).
+ */
+export const NPC_MAX_STATUS_MOVES = 1;
 /** Same-type bonus used when ranking moves (combat's STAB). */
 const STAB = 1.5;
 

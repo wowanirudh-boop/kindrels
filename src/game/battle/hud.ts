@@ -36,7 +36,7 @@ function volatileBadge(text: string, kind: string): HTMLElement {
   return h('span', { class: `kr-chip kb-badge kb-badge--${kind}` }, text);
 }
 
-/** The badges of a slot, in order: stages, volatile statuses, windup, expertise. */
+/** The badges of a slot, in order: stages, volatile statuses, charging, expertise. */
 export function badgesOf(d: SlotDisplay): Badge[] {
   const out: Badge[] = [];
   for (const stat of STAGE_ORDER) {

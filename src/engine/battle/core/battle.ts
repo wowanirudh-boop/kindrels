@@ -290,9 +290,6 @@ class CoreBattle {
     );
     const queue = orderQueue(entries, this.streams.order);
     this.features.beginTurn(queue);
-    // A reaction to a windup can end the battle before anyone acts.
-    this.checkEnd();
-    if (state.end !== null) return;
     for (const entry of queue) {
       this.execute(entry);
       this.checkEnd();
@@ -365,6 +362,8 @@ class CoreBattle {
         return;
       }
       case 'move':
+        // A charge move charges this turn and resolves next turn (track T13c).
+        if (this.features.chargeStep(ks, a)) return;
         this.useMove(ks, a.moveId, a.target);
         return;
       case 'combo':
@@ -612,7 +611,7 @@ class CoreBattle {
       crit,
     });
     if (target.k.hp === 0) this.faint(target, user);
-    else this.features.onHit(target, spec.move, crit, user);
+    else this.features.onHit(target, spec.move, user);
     // Contact retaliation from the target's talents or held item (track T13b).
     if (applied > 0 && spec.move?.tags.includes('contact') && hasPassives(target))
       this.effects.contactDamage(target, user);
@@ -626,8 +625,8 @@ class CoreBattle {
     for (const side of state.sides) {
       for (const ks of side.roster) {
         if (!isAble(ks)) continue;
-        // A combo's recovery turn gets no regeneration; talents adjust the rest.
-        const base = this.features.regenBlocked(ks) ? 0 : regenAmount(this.regenCase(side, ks));
+        // Talents adjust regeneration.
+        const base = regenAmount(this.regenCase(side, ks));
         const regen = base > 0 && hasPassives(ks) ? staminaRegenOf(this.registry, ks, base) : base;
         const amount = Math.min(regen, ks.k.staminaMax - ks.k.stamina);
         if (amount > 0) {
@@ -872,7 +871,8 @@ class CoreBattle {
       itemUsesLeft: allowance === Number.POSITIVE_INFINITY ? null : allowance,
       actionsPerTurn: [this.features.actionsPerTurn(0), this.features.actionsPerTurn(1)],
       rules: this.setup.rules,
-      recovering: (ks) => this.features.inRecovery(ks),
+      comboLocked: (ks) => this.features.comboLocked(ks),
+      charging: (ks) => this.features.chargingAction(ks),
       ...(own.trainerClass ? { trainerClass: own.trainerClass } : {}),
       ...(own.secondaryClass ? { secondaryClass: own.secondaryClass } : {}),
     });

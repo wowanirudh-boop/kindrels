@@ -45,6 +45,8 @@ export interface PanelDeps {
   /** Type matchups the player has seen this battle ("attack>def1/def2"), for `learned` hints. */
   learned: ReadonlySet<string>;
   nameOf(uid: KindrelUid, formId: string): string;
+  /** The end panel: the fixture's replay choices (default), or one Continue button (the game). */
+  endChoices?: 'fixture' | 'continue';
 }
 
 type Mode =
@@ -57,7 +59,7 @@ type Mode =
   | { m: 'replace'; picks: number[] }
   | { m: 'end' };
 
-export type EndChoice = 'again' | 'format';
+export type EndChoice = 'again' | 'format' | 'continue';
 
 const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...def].sort().join('/')}`;
 
@@ -354,7 +356,9 @@ export class CommandPanel {
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
       o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
       o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
-      o.interruptible ? h('span', {}, bt('cmd.interruptible')) : null,
+      o.priority !== undefined
+        ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
+        : null,
       hint ? h('span', { class: 'kb-opt__hint' }, hint) : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
     ];
@@ -589,14 +593,26 @@ export class CommandPanel {
       resolve?.(c);
     };
     const other = r.format === 'singles' ? 'doubles' : 'singles';
+    const summary = h(
+      'div',
+      { class: 'kb-end' },
+      h('p', { class: 'kb-end__title' }, title),
+      h('span', {}, bt('end.turns', { count: r.turns })),
+    );
+    if (this.d.endChoices === 'continue')
+      return [
+        this.grid(
+          summary,
+          this.btn(bt('end.continue'), () => done('continue'), {
+            id: 'continue',
+            cls: 'kr-btn--primary',
+            initial: true,
+          }),
+        ),
+      ];
     return [
       this.grid(
-        h(
-          'div',
-          { class: 'kb-end' },
-          h('p', { class: 'kb-end__title' }, title),
-          h('span', {}, bt('end.turns', { count: r.turns })),
-        ),
+        summary,
         this.btn(bt('end.again'), () => done('again'), {
           id: 'again',
           cls: 'kr-btn--primary',

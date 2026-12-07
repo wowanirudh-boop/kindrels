@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FormDef } from '../../../contracts/form';
 import { moveId, TYPE_IDS, type TypeId } from '../../../contracts/ids';
 import { LEARN_LEVELS } from '../bands/learnLevels';
+import { LOADOUT_SLOTS } from '../library/loadout';
 import { fxCatalog, fxForm, fxKindrel } from './catalog.fixture';
 import { chooseCoverageTypes, generatePlan, layPlan } from './generate';
 import { learnsetInvariantIssues } from './invariants';
@@ -130,7 +131,7 @@ describe('NPC movesets', () => {
   it('uses only moves learned by the level, at most the slot count, mostly attacks of many types', () => {
     const set = levelMovesetFor(full, 60, 0, catalog);
     const learned = new Set(g.learnset.filter((e) => e.level <= 60).map((e) => e.moveId));
-    expect(set.length).toBeLessThanOrEqual(6);
+    expect(set.length).toBeLessThanOrEqual(LOADOUT_SLOTS.moves);
     expect(set.every((id) => learned.has(id))).toBe(true);
     const attackTypes = new Set(
       set

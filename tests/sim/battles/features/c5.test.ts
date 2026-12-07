@@ -3,10 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { SideView } from '../../../../src/contracts/battle';
 import { IllegalCommandError } from '../../../../src/engine/battle/core';
 import { computeDamage, expertiseAgainst } from '../../../../src/engine/battle/core/damage';
-import { COMBO_POWER_MUL, COMBO_RESOLUTION } from '../../../../src/engine/battle/features';
-import { COMBO_POWER_MUL as PROGRESSION_COMBO_POWER_MUL } from '../../../../src/engine/progression/combos/rules';
 import { ofKind } from '../helpers/fixtures';
-import { cid, combo, fRun, fSetup, k, planned, rest, resting, script, use, useCombo } from './helpers';
+import { cid, combo, fm, fRun, fSetup, k, planned, rest, resting, script, use, useCombo } from './helpers';
 
 const CP = { start: 2, max: 5, regenEveryTurns: 2, onFaint: 1, maxCallsPerTurn: 1 };
 const wall = (uid = 'wall', o = {}) => k(uid, { stats: { hp: 1_000_000, def: 200, spd: 200 }, ...o });
@@ -162,66 +160,199 @@ describe('Calls and CP', () => {
   });
 });
 
-describe('combos (gate M1b: windup)', () => {
+describe('combos (owner answer M1b)', () => {
   const pair = combo('hammer', 'pound');
   const user = (o = {}) =>
     k('u', { moves: ['hammer', 'pound', 'tap'], combos: [pair], stats: { atk: 400 }, ...o });
+  const uidOf = (e: Record<string, unknown>) => (e.who as { uid: string } | undefined)?.uid;
+  const turnsOf = (
+    events: readonly Record<string, unknown>[],
+    pred: (e: Record<string, unknown>) => boolean,
+  ) => {
+    const out: number[] = [];
+    let turn = 0;
+    for (const e of events) {
+      if (e.kind === 'turnStart') turn = e.turn as number;
+      if (pred(e)) out.push(turn);
+    }
+    return out;
+  };
 
-  it('the recommended windup mode is the only one, at ×0.7 from progression’s combo rules', () => {
-    expect(COMBO_RESOLUTION).toBe('windup');
-    expect(COMBO_POWER_MUL).toBe(PROGRESSION_COMBO_POWER_MUL);
-    expect(COMBO_POWER_MUL).toBe(0.7);
-  });
-
-  it('winds up publicly, then both components hit at ×0.7 each (1.4× in total)', () => {
+  it('is one action in which both moves resolve at full power', () => {
     const big = { stats: { atk: 20000 } };
     const single = fRun(fSetup([user(big)], [wall()], { seed: 5, rules: { turnLimit: 2 } }), [
       script('u', [use('hammer'), use('pound')]),
       resting('w'),
     ]);
-    const views: SideView[] = [];
-    const watcher = planned('w', (v) => {
-      views.push(v);
-      return { actions: [rest()] };
-    });
     const both = fRun(fSetup([user(big)], [wall()], { seed: 5, rules: { turnLimit: 1 } }), [
       script('u', [useCombo(pair)]),
-      watcher,
+      resting('w'),
     ]);
-    const kinds = both.events.map((e) => e.kind);
-    expect(kinds.indexOf('windup')).toBeLessThan(kinds.indexOf('combo'));
     const a = ofKind(single.events, 'damage').map((e) => e.amount as number);
     const b = ofKind(both.events, 'damage').map((e) => e.amount as number);
     expect(b).toHaveLength(2);
+    // Damage rolls differ by at most 85..100 %; a ×0.7 combo would sit far below.
     for (const i of [0, 1]) {
-      expect((b[i] as number) / (a[i] as number)).toBeGreaterThan(0.69);
-      expect((b[i] as number) / (a[i] as number)).toBeLessThan(0.71);
+      expect((b[i] as number) / (a[i] as number)).toBeGreaterThan(0.84);
+      expect((b[i] as number) / (a[i] as number)).toBeLessThan(1.18);
     }
+    expect(ofKind(both.events, 'charge')).toEqual([]);
     expect(both.result.perKindrel.find((p) => p.uid === 'u')?.comboUses).toEqual([
       { comboId: pair.comboId, count: 1 },
     ]);
-    // Cost max(50, round(0.8 × (25 + 25))) = 50.
-    expect(ofKind(both.events, 'stamina')[0]?.cost).toBe(50);
   });
 
-  it('an interrupt move breaks the windup and the user pays half', () => {
-    const { events } = fRun(fSetup([user()], [wall('f', { moves: ['jolt'] })], { rules: { turnLimit: 1 } }), [
+  it('costs the sum of both moves’ stamina costs', () => {
+    const { events } = fRun(fSetup([user()], [wall()], { rules: { turnLimit: 1 } }), [
       script('u', [useCombo(pair)]),
-      script('f', [use('jolt')]),
+      resting('w'),
     ]);
-    expect(ofKind(events, 'comboInterrupted')[0]?.cause).toBe('interrupt');
-    expect(ofKind(events, 'combo')).toHaveLength(0);
-    expect(ofKind(events, 'stamina').filter((e) => (e.who as { uid: string }).uid === 'u')[0]?.cost).toBe(25);
+    // hammer and pound are advanced moves: 25 + 25.
+    expect(ofKind(events, 'stamina')[0]?.cost).toBe(50);
+    const cheap = combo('tap', 'hammer');
+    const r = fRun(
+      fSetup([k('u', { moves: ['tap', 'hammer'], combos: [cheap] })], [wall()], { rules: { turnLimit: 1 } }),
+      [script('u', [useCombo(cheap)]), resting('w')],
+    );
+    expect(ofKind(r.events, 'stamina')[0]?.cost).toBe(10 + 25);
   });
 
-  it('Disrupt (a command or a reaction Call) breaks the windup; so does a critical hit', () => {
-    for (const c of ['disrupt', 'counter'] as const) {
-      const s = fSetup([user()], [wall('f')], { calls: [[], [cid(c)]], rules: { turnLimit: 1 } });
-      const f = planned('f', () => ({ actions: [rest()], call: { callId: cid(c) } }));
-      const { events } = fRun(s, [script('u', [useCombo(pair)]), f]);
-      expect(ofKind(events, 'comboInterrupted')[0]?.cause).toBe('disrupt');
-      expect(ofKind(events, 'call')[0]?.reaction).toBe(c === 'counter');
+  it('acts at the higher priority of its moves: a quick move lets the heavy hit go first', () => {
+    const quickHammer = combo('quick', 'hammer');
+    const slow = k('u', { moves: ['quick', 'hammer'], combos: [quickHammer], stats: { spe: 10 } });
+    const fast = () => k('f', { moves: ['tap'], stats: { hp: 1_000_000, spe: 500 } });
+    const order = (a: ReturnType<typeof use>) =>
+      fRun(fSetup([slow], [fast()], { rules: { turnLimit: 1 } }), [
+        script('u', [a]),
+        script('f', [use('tap')]),
+      ])
+        .events.filter((e) => e.kind === 'damage')
+        .map((e) => `${uidOf(e)}`);
+    // Alone, the heavy hit goes after the faster foe; in the combo, both hits land first.
+    expect(order(use('hammer'))).toEqual(['f', 'u']);
+    expect(order(useCombo(quickHammer))).toEqual(['u', 'u', 'f']);
+  });
+
+  it('resolves a support move before the attack, whatever the recipe order', () => {
+    const boosted = combo('hammer', 'rouse');
+    const { events } = fRun(
+      fSetup([k('u', { moves: ['hammer', 'rouse'], combos: [boosted] })], [wall()], {
+        rules: { turnLimit: 1 },
+      }),
+      [script('u', [useCombo(boosted)]), resting('w')],
+    );
+    const kinds = events.map((e) => e.kind);
+    expect(kinds.indexOf('stages')).toBeGreaterThan(-1);
+    expect(kinds.indexOf('stages')).toBeLessThan(kinds.indexOf('damage'));
+    expect(ofKind(events, 'move').map((e) => e.moveId)).toEqual([fm('rouse'), fm('hammer')]);
+  });
+
+  it('refuses illegal pairs: two powerful attacks, or two attacks with no shared type or tag', () => {
+    for (const [a, b] of [
+      ['crush', 'smash'],
+      ['splash', 'tap'],
+    ] as const) {
+      const c = combo(a, b);
+      const s = fSetup([k('u', { moves: [a, b], combos: [c] })], [wall()], { rules: { turnLimit: 1 } });
+      expect(() => fRun(s, [script('u', [useCombo(c)]), resting('w')])).toThrow(IllegalCommandError);
     }
+    // One powerful attack with another of its type is fine.
+    const ok = combo('crush', 'tap');
+    const s = fSetup([k('u', { moves: ['crush', 'tap'], combos: [ok] })], [wall()], {
+      rules: { turnLimit: 1 },
+    });
+    expect(() => fRun(s, [script('u', [useCombo(ok)]), resting('w')])).not.toThrow();
+  });
+
+  it('cannot be used two turns in a row; it shows as locked; no recovery turn follows', () => {
+    const other = combo('tap', 'hammer');
+    const u = () => user({ combos: [pair, other] });
+    const s = fSetup([u()], [wall()], { rules: { turnLimit: 3 } });
+    expect(() => fRun(s, [script('u', [useCombo(pair), useCombo(pair)]), resting('w')])).toThrow(
+      IllegalCommandError,
+    );
+    // Another combo the next turn, or the same one a turn later, is fine.
+    expect(() => fRun(s, [script('u', [useCombo(pair), useCombo(other)]), resting('w')])).not.toThrow();
+    expect(() =>
+      fRun(s, [script('u', [useCombo(pair), use('tap'), useCombo(pair)]), resting('w')]),
+    ).not.toThrow();
+    const locks: (string | undefined)[] = [];
+    const { events } = fRun(s, [
+      planned('u', (v, req) => {
+        locks.push(v.own.active[0]?.comboLocked);
+        return { actions: [req.turn === 1 ? useCombo(pair) : use('tap')] };
+      }),
+      planned('w', (v) => {
+        locks.push(v.foe.active[0]?.comboLocked);
+        return { actions: [rest()] };
+      }),
+    ]);
+    // Own and foe views alike, turns 1..3.
+    expect(locks).toEqual([undefined, undefined, pair.comboId, pair.comboId, undefined, undefined]);
+    // Regeneration every turn: no recovery turn.
+    expect(turnsOf(events, (e) => e.kind === 'regen' && e.uid === 'u')).toEqual([1, 2, 3]);
+  });
+
+  it('a charge move takes its extra turn, inside a combo too', () => {
+    const alone = fRun(fSetup([k('u', { moves: ['heave', 'tap'] })], [wall()], { rules: { turnLimit: 2 } }), [
+      // Turn 2's command is replaced by the release.
+      script('u', [use('heave'), use('tap')]),
+      resting('w'),
+    ]);
+    expect(turnsOf(alone.events, (e) => e.kind === 'charge')).toEqual([1]);
+    expect(turnsOf(alone.events, (e) => e.kind === 'damage')).toEqual([2]);
+    expect(ofKind(alone.events, 'move').map((e) => e.moveId)).toEqual([fm('heave')]);
+    const c = combo('quick', 'heave');
+    const views: (string | undefined)[] = [];
+    const { events } = fRun(
+      fSetup([k('u', { moves: ['quick', 'heave', 'tap'], combos: [c] })], [wall()], {
+        rules: { turnLimit: 3 },
+      }),
+      [
+        planned('u', (v, req) => {
+          views.push(JSON.stringify(v.own.active[0]?.charging ?? null));
+          return { actions: [req.turn === 1 ? useCombo(c) : use('tap')] };
+        }),
+        resting('w'),
+      ],
+    );
+    expect(turnsOf(events, (e) => e.kind === 'charge')).toEqual([1]);
+    expect(turnsOf(events, (e) => e.kind === 'combo')).toEqual([2]);
+    expect(turnsOf(events, (e) => e.kind === 'damage' && uidOf(e) === 'u')).toEqual([2, 2, 3]);
+    expect(views[1]).toBe(JSON.stringify({ ...useCombo(c), slot: 0 }));
+    // Paid once, on release: quick (10) + heave (25).
+    expect(ofKind(events, 'stamina').filter((e) => uidOf(e) === 'u')[0]?.cost).toBe(35);
+  });
+
+  it('an interrupt move or Disrupt breaks a charge; the user pays half', () => {
+    const charger = () => k('u', { moves: ['heave', 'tap'], stats: { spe: 10 } });
+    const hit = fRun(fSetup([charger()], [wall('f', { moves: ['jolt'] })], { rules: { turnLimit: 2 } }), [
+      script('u', [use('heave')]),
+      script('f', [rest(), use('jolt')]),
+    ]);
+    expect(ofKind(hit.events, 'chargeInterrupted')[0]?.cause).toBe('interrupt');
+    expect(ofKind(hit.events, 'damage').filter((e) => uidOf(e) === 'u')).toEqual([]);
+    expect(ofKind(hit.events, 'stamina').filter((e) => uidOf(e) === 'u')[0]?.cost).toBe(13);
+    // Disrupt (a command Call, before moves) breaks the charge before its release: nothing resolves.
+    const ds = fSetup([charger()], [wall('f')], { calls: [[], [cid('disrupt')]], rules: { turnLimit: 2 } });
+    const df = planned('f', (_v, req) => ({
+      actions: [rest()],
+      call: req.turn === 2 ? { callId: cid('disrupt') } : undefined,
+    }));
+    const disrupted = fRun(ds, [script('u', [use('heave'), use('tap')]), df]);
+    expect(ofKind(disrupted.events, 'chargeInterrupted')[0]?.cause).toBe('disrupt');
+    expect(ofKind(disrupted.events, 'move')).toEqual([]);
+    // As a reaction on the charge itself (trigger foeCharge): broken on the turn it began, so
+    // the next turn is free (tap resolves).
+    const rs = fSetup([charger()], [wall('f')], { calls: [[], [cid('counter')]], rules: { turnLimit: 2 } });
+    const rf = planned('f', (_v, req) => ({
+      actions: [rest()],
+      call: req.turn === 1 ? { callId: cid('counter') } : undefined,
+    }));
+    const reacted = fRun(rs, [script('u', [use('heave'), use('tap')]), rf]);
+    expect(ofKind(reacted.events, 'chargeInterrupted')[0]?.cause).toBe('disrupt');
+    expect(ofKind(reacted.events, 'call')[0]?.reaction).toBe(true);
+    expect(ofKind(reacted.events, 'move').map((e) => e.moveId)).toEqual([fm('tap')]);
     // A reaction Call that never triggers is not paid for.
     const idle = fSetup([k('u')], [wall('f')], { calls: [[], [cid('counter')]], rules: { turnLimit: 1 } });
     const r = fRun(idle, [
@@ -229,31 +360,13 @@ describe('combos (gate M1b: windup)', () => {
       planned('f', () => ({ actions: [rest()], call: { callId: cid('counter') } })),
     ]);
     expect(r.result.perSide[1].cpSpent).toBe(0);
-    // Crit stage 3 (move +1, talent +2) always crits.
-    const critter = wall('f', { moves: ['keen'], talents: [[{ kind: 'critBoost', by: 2 }]] });
-    const { events } = fRun(fSetup([user()], [critter], { rules: { turnLimit: 1 } }), [
+    // Combos have no windup: an interrupt move does not stop one.
+    const { events } = fRun(fSetup([user()], [wall('f', { moves: ['jolt'] })], { rules: { turnLimit: 1 } }), [
       script('u', [useCombo(pair)]),
-      script('f', [use('keen')]),
+      script('f', [use('jolt')]),
     ]);
-    expect(ofKind(events, 'comboInterrupted')[0]?.cause).toBe('crit');
-  });
-
-  it('a recovery turn follows: no regeneration and no new combo', () => {
-    const s = fSetup([user()], [wall()], { rules: { turnLimit: 3 } });
-    const { events } = fRun(s, [script('u', [useCombo(pair), use('tap'), use('tap')]), resting('w')]);
-    const regenTurns: number[] = [];
-    let turn = 0;
-    for (const e of events) {
-      if (e.kind === 'turnStart') turn = e.turn as number;
-      if (e.kind === 'regen' && e.uid === 'u') regenTurns.push(turn);
-    }
-    expect(regenTurns).toEqual([1, 3]);
-    expect(() => fRun(s, [script('u', [useCombo(pair), useCombo(pair)]), resting('w')])).toThrow(
-      IllegalCommandError,
-    );
-    expect(() =>
-      fRun(s, [script('u', [useCombo(pair), use('tap'), useCombo(pair)]), resting('w')]),
-    ).not.toThrow();
+    expect(ofKind(events, 'combo')).toHaveLength(1);
+    expect(ofKind(events, 'chargeInterrupted')).toEqual([]);
   });
 });
 
