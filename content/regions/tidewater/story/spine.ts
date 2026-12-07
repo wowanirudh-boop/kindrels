@@ -60,6 +60,9 @@ export const TIDEWATER_CLUE = clueId('starfall-mosaic');
  */
 export const STARTER_OFFER_EVENT = 'starter-offer';
 
+/** The gate of the arrival's first-partner block: the player's first region. */
+export const STARTER_GATE = `${STORY_COUNT} == 0`;
+
 /**
  * Placeholder trainer ids (trainer data is the trainers track's). The championship battle stands
  * in for the 64-trainer bracket until the competition flow exists; its win sets the world's
@@ -89,7 +92,7 @@ const arrival = scene('tidewater-arrival', R, 'true', [
     ],
     [say('wren-alder', 'You’re the one from the rankings! Welcome to Stiltmoor.', 'Mind the planks anyway.')],
   ),
-  when(`${STORY_COUNT} == 0`, [
+  when(STARTER_GATE, [
     say('wren-alder', 'The professor wrote ahead. Every Atlas student is introduced to someone young.'),
     say('wren-alder', 'Our nursery is under the boardwalk. Go slowly. Let them come to you.'),
     emit(STARTER_OFFER_EVENT, { region: R }),

@@ -24,7 +24,7 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | I1 Contracts | Done (PRs #4, #6): all contracts, content registry, name scan in CI |
 | T1 Creature pilot | Pilot A and revision 2 merged (PRs #14, #18). Gate M2 (a) decided: the owner chose the MVP's finish over pilot A; restyle in T1v |
 | T1v Creature style v2 | Done (PRs #37, #38): 32 body plans, 8% cap, pilot A redrawn; integrator review: not yet at the MVP's richness |
-| T1w Creature style revision 2 | Running (`claude/T1w`): thinner lines, layered anatomy, toy-like families redesigned, size table 88 × 1.2^k |
+| T1w Creature style revision 2 | Done (PRs #54, #53): style v3 accepted as baseline by integrator review; per-family fixes go to T23a |
 | T2 Determinism and save | Done (PR #10); save speed follow-up in T8 |
 | T3 Battle core, type chart | Done (PR #11) |
 | T4 Progression numbers | Done (PR #9) |
@@ -46,10 +46,17 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | T13c Battle rules (owner M1a, M1b) | Running (`claude/T13c`): full-power combos with summed cost, 4 + 2 slots |
 | T21 Slice world: Tidewater | Done (PRs #31, #38): `?scene=slice` |
 | I2 Contract batch (non-battle) | Done (PR #33) |
-| T19 Championships, rivals, halls | Running (`claude/T19`) |
+| T19 Championships, rivals, halls | Done (PRs #43, #53) |
 | T20 Team, Kindrel, shell screens | Running (`claude/T20`) |
-| T12b Story bible and cast | Running (`claude/T12b`): Gate M3 answered |
-| T28 Economy | Running (`claude/T28`): Gate M6 answered |
+| T12b Story bible and cast | Done (PR #44); owner chose to proceed without reading it |
+| T28 Economy | Done (PR #41) |
+| I3 Cleanup, CI sharding | Done (PRs #42, #53): e2e in 6 shards; `npm run build:e2e` before browser tests |
+| R1–R8 Region worlds | PRs #45–#52 from cloud sessions; a cloud regions integrator batches them (`claude/integ-regions`) |
+| I4 Playable slice loop | Running (cloud, `claude/I4`): real battles, catching, prizes, healing, save/continue, default entry; owner playtest build |
+| T22 Slice story | Running (cloud, `claude/T22`) |
+| T23a Pilot B | Running (cloud, `claude/T23a`): 20 families plus pilot A fixes; blind review after |
+
+**How tracks run (owner direction 2026-12-07: "as many as possible").** New tracks run as separate cloud sessions, one machine each; the integrator's machine only integrates. Domain integrator sessions pre-merge and review batches (regions first). The repository is public (owner, 2026-12-07), so CI minutes are not limited.
 
 ## The plan
 

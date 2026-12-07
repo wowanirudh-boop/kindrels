@@ -20,6 +20,7 @@ import {
   TIDEWATER_STORY,
   TIDEWATER_TRAINERS,
   TW,
+  tidewaterStoryTriggers,
 } from '../../../content/regions/tidewater/story';
 import * as tidewaterWorld from '../../../content/regions/tidewater/world/scripts';
 import { CAST } from '../../../content/story/cast';
@@ -34,6 +35,8 @@ import {
   STANDARD_REGION_IDS,
 } from '../../../src/contracts/ids';
 import type { EventCmd, StoryScene } from '../../../src/contracts/story';
+import type { FlagState } from '../../../src/contracts/world';
+import { type EventRuntime, ScriptEngine, type TriggerDef } from '../../../src/engine/script';
 import {
   asStoryCmd,
   lintScriptTone,
@@ -330,5 +333,64 @@ describe('the slice’s scene scripts', () => {
     expect(speakers).toContain('Wren Alder');
     expect(speakers.some((x) => /^[a-z-]+$/.test(x))).toBe(false);
     expect(sliceSceneScript('nope')).toBeNull();
+  });
+});
+
+describe('Tidewater’s scenes as world triggers (the playable slice)', () => {
+  /** A world runtime that wins every battle, takes the first option and records each box. */
+  function fakeRuntime(said: string[]): EventRuntime {
+    const target = {
+      say: async (speaker: string | undefined, lines: readonly string[]) => {
+        said.push(`${speaker}: ${lines.join(' ')}`);
+      },
+      choose: async () => 0,
+      battle: async () => 'won' as const,
+    };
+    return new Proxy(target, {
+      get: (t, k) => (k in t ? t[k as keyof typeof t] : async () => undefined),
+    }) as unknown as EventRuntime;
+  }
+
+  /** Fires each hook in spine order on the world's script engine. */
+  async function walk(starterChosen: boolean) {
+    const said: string[] = [];
+    const flags: FlagState = starterChosen ? { ['slice-starter-chosen' as FlagId]: true } : {};
+    const engine = new ScriptEngine({
+      runtime: fakeRuntime(said),
+      flags,
+      quests: {},
+      triggers: tidewaterStoryTriggers({ starterChosenFlag: 'slice-starter-chosen' }) as TriggerDef[],
+    });
+    for (const s of ['story.clue', 'story.regard', 'story.rivalSlot']) engine.registerCommand(s, () => {});
+    const hooks = (tidewaterWorld as unknown as { TIDEWATER_HOOKS: readonly StoryHookLike[] })
+      .TIDEWATER_HOOKS;
+    const fire = async (id: string) => {
+      const h = hooks.find((x) => x.id === id);
+      if (!h) throw new Error(id);
+      if (h.where === 'area') engine.enterArea(h.areaId);
+      else engine.enterTile(h.areaId, h.where[0], h.where[1]);
+      await engine.idle();
+    };
+    for (const id of new Set(SPINE.map((s) => TIDEWATER_SCENE_HOOKS[s] as string))) await fire(id);
+    return { flags, said };
+  }
+  type StoryHookLike = {
+    id: string;
+    areaId: string;
+    where: 'area' | readonly [number, number, number, number];
+  };
+
+  it('plays the spine to the handoff at its hooks', async () => {
+    const { flags, said } = await walk(false);
+    for (const f of [TW.storyDone, TW.championship, TW.handoffDone]) expect(flags[f as FlagId], f).toBe(true);
+    for (const id of SPINE) expect(flags[`${id}-seen` as FlagId], id).toBe(true);
+    expect(said[0]).toMatch(/^Wren Alder: /);
+    expect(said.join('\n')).toContain('It chose you back');
+  });
+
+  it('skips the first-partner lines once the game has given the starter', async () => {
+    const { flags, said } = await walk(true);
+    expect(flags[TW.storyDone as FlagId]).toBe(true);
+    expect(said.join('\n')).not.toContain('It chose you back');
   });
 });

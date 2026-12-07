@@ -51,6 +51,8 @@ export interface BattleViewOptions {
   speed: number;
   hints: HintSetting;
   confirmCommit: boolean;
+  /** The end panel's choices (default: the fixture's replay choices). */
+  endChoices?: 'fixture' | 'continue';
 }
 
 export interface BattleOutcome {
@@ -110,6 +112,7 @@ export class BattleView {
       hints: o.hints,
       learned: this.learned,
       nameOf: (uid) => this.roster.name(uid),
+      ...(o.endChoices ? { endChoices: o.endChoices } : {}),
     });
   }
 

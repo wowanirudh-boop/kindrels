@@ -60,6 +60,13 @@ export const AREA = defineArea({
   objects: [
     { kind: 'item', id: 'pick', x: 3, y: 10, itemId: 'survey-pick' },
     { kind: 'sign', id: 'antechamber-sign', x: 7, y: 9, text: 'Beyond this chamber the galleries are dark.' },
+    {
+      kind: 'sign',
+      id: 'mosaic-wall',
+      x: 30,
+      y: 3,
+      text: 'A mosaic covers the wall: a star falling, and creatures changing shape around it.',
+    },
     { kind: 'dig', id: 'dig-1', x: 11, y: 15 },
     { kind: 'dig', id: 'dig-2', x: 14, y: 14 },
     { kind: 'dig', id: 'dig-3', x: 12, y: 18 },

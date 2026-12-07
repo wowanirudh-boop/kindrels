@@ -4,7 +4,6 @@
  * gathers every region's story reads `TIDEWATER_STORY`.
  */
 import type { EventCmd } from '../../../../src/contracts/story';
-import { CAST } from '../../../story/cast';
 import { CHAPTER_0_SCENES } from '../../../story/hub/chapter0';
 import { withSpeakerNames } from '../../../story/hub/script';
 import {
@@ -13,13 +12,16 @@ import {
   TIDEWATER_SCENE_HOOKS,
   TIDEWATER_STORY_GATE,
 } from './hooks';
+import { speakerName } from './names';
 import { TIDEWATER_SPEAKERS } from './speakers';
 import { TIDEWATER_SCENES, TIDEWATER_TRAINERS } from './spine';
 
 export * from './hooks';
+export { speakerName } from './names';
 export { TIDEWATER_FLAVOUR } from './rivals';
 export { TIDEWATER_SPEAKERS } from './speakers';
 export * from './spine';
+export * from './world';
 
 export const TIDEWATER_STORY = {
   regionId: 'tidewater',
@@ -31,11 +33,6 @@ export const TIDEWATER_STORY = {
   speakers: TIDEWATER_SPEAKERS,
   trainers: Object.values(TIDEWATER_TRAINERS),
 } as const;
-
-/** A speaker's display name: the cast's, Tidewater's minor speakers', or the id itself. */
-export function speakerName(id: string): string {
-  return CAST.find((c) => c.id === id)?.name ?? TIDEWATER_SPEAKERS.find((s) => s.id === id)?.name ?? id;
-}
 
 /**
  * The script of one slice scene (chapter 0 or Tidewater) as the world's interpreter runs it,
