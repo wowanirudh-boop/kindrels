@@ -211,6 +211,53 @@ test.describe('regions', () => {
     });
   }
 
+  test('a trainer challenges the player who steps into its sight line, once', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'one battle, on desktop');
+    test.setTimeout(240_000);
+    const errors = await start(page, 'tidewater', 'sight');
+    const t = await info(page);
+    if (!t?.sight?.trainerId) throw new Error('no sight spot in Tidewater');
+    const at = await world(page);
+    expect([at?.areaId, at?.x, at?.y]).toEqual([t.sight.areaId, t.sight.x, t.sight.y]);
+    const KEY = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' } as const;
+    const BACK = { up: 'ArrowDown', down: 'ArrowUp', left: 'ArrowRight', right: 'ArrowLeft' } as const;
+    const step = async (key: string) => {
+      const before = await world(page);
+      await page.keyboard.down(key);
+      await expect
+        .poll(async () => {
+          const w = await world(page);
+          return w?.x !== before?.x || w?.y !== before?.y || !!(await play(page))?.busy;
+        }, SLOW)
+        .toBe(true);
+      await page.keyboard.up(key);
+    };
+    // One step into the line: the trainer's "!", its intro, then the battle.
+    await step(KEY[t.sight.facing]);
+    // Confirm its lines (only while a box is open) until the battle starts.
+    for (let i = 0; i < 100 && !(await play(page))?.inBattle; i++) {
+      if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
+      await page.waitForTimeout(100);
+    }
+    expect((await play(page))?.inBattle).toBe(true);
+    await finishBattle(page, null);
+    const last = await page.evaluate(() => window.__kindrelsPlay?.lastBattle());
+    expect(['won', 'lost']).toContain(last?.end);
+    expect(last?.settlement).toBeDefined();
+    if (last?.end === 'won') {
+      // Beaten: out of the line and back in, and no second battle (no rematches).
+      await settle(page);
+      await step(BACK[t.sight.facing]);
+      await settle(page);
+      await step(KEY[t.sight.facing]);
+      await settle(page);
+      await page.waitForTimeout(500);
+      expect((await play(page))?.inBattle).toBe(false);
+      expect((await play(page))?.battles).toBe(1);
+    }
+    expect(errors).toEqual([]);
+  });
+
   test('k is clamped down for a standard region', async ({ page }) => {
     await start(page, 'tidewater', 'hub', '&k=9');
     expect((await info(page))?.k).toBe(4);

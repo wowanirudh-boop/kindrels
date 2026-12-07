@@ -17,6 +17,11 @@ export interface TrainerPlacement {
   x?: number;
   y?: number;
   facing: Facing;
+  /**
+   * Set when the trainer is a person the region world already placed (Starwell's prospector
+   * boss): the area object's id. The game lays no second NPC; its triggers target this one.
+   */
+  npcId?: string;
 }
 
 /** A returning named entrant of the championship (T24's `*_RETURNING`). */

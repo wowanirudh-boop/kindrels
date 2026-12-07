@@ -93,6 +93,7 @@ export function extractTrainerData(mod: Obj, region: RegionDef): ExtractedTraine
       trainerId: id,
       areaId,
       facing,
+      ...(typeof at.npc === 'string' ? { npcId: at.npc } : {}),
       ...(tiled ? { x: at.x as number, y: at.y as number } : {}),
     });
   };

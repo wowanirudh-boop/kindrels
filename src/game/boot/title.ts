@@ -140,10 +140,18 @@ export function mountTitle(
       k: g.k(),
       grass: t.grassSpot(id, areas.ids, areas.lookup, (f) => g.db.forms.has(f)),
       trainer: t.trainerSpot(id, areas.ids, areas.lookup, g.db.trainers),
+      sight: t.sightSpot(id, areas.ids, areas.lookup, g.db.trainers),
     };
     window.__kindrelsTestStart = info;
     const spot = params.get('spot');
-    const at = spot === 'grass' ? info.grass : spot === 'trainer' ? info.trainer : null;
+    const at =
+      spot === 'grass'
+        ? info.grass
+        : spot === 'trainer'
+          ? info.trainer
+          : spot === 'sight'
+            ? info.sight
+            : null;
     if (at)
       g.world.set({ ...g.world.get(), position: { areaId: at.areaId, x: at.x, y: at.y, facing: at.facing } });
     return g;
