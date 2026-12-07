@@ -4,7 +4,7 @@ import type { FormId, HabitatId, ItemId } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
 import type { FieldWeather, HabitatDef, HabitatSlot, Period } from '../../../contracts/world';
 import { createRng } from '../../rng';
-import { type AreaSource, compileAreaOrThrow, type Legend } from '../format';
+import { type AreaSource, compileArea, compileAreaOrThrow, type Legend } from '../format';
 import {
   BASE_RATES,
   CLIMATE_WEATHER,
@@ -22,6 +22,7 @@ import {
   stepRolls,
   weatherAt,
   weatherFromHash,
+  weatherTableProblems,
   weatherZoneAt,
 } from './index';
 
@@ -280,6 +281,35 @@ describe('weather', () => {
     expect(z?.id).toBe('enc-field-zone-0');
     expect(currentWeather(z ?? { id: 'x', climate: 'coast' }, 3, 'night')).toBe('starfall');
     expect(weatherZoneAt(AREA, 1, 1)).toEqual({ id: 'enc-field', climate: 'plains' });
+  });
+
+  it('reads a climate zone’s own weather table from the area data, under the caller’s map', () => {
+    const area = compileAreaOrThrow({
+      ...SOURCE,
+      climateZones: [{ rect: [6, 0, 4, 4], climate: 'coast', weather: [{ weather: 'fog', weight: 3 }] }],
+    });
+    expect(area.meta.climateZones?.[0]?.weather).toEqual([{ weather: 'fog', weight: 3 }]);
+    const z = weatherZoneAt(area, 7, 1);
+    expect(z).toEqual({ id: 'enc-field-zone-0', climate: 'coast', table: [{ weather: 'fog', weight: 3 }] });
+    for (let d = 0; d < 20; d++)
+      expect(currentWeather(z ?? { id: 'x', climate: 'coast' }, d, 'day', 5)).toBe('fog');
+    const over = weatherZoneAt(
+      area,
+      7,
+      1,
+      new Map([['enc-field-zone-0', [{ weather: 'starfall', weight: 1 }]]]),
+    );
+    expect(over?.table).toEqual([{ weather: 'starfall', weight: 1 }]);
+  });
+
+  it('rejects a zone weather table with a bad weight', () => {
+    const r = compileArea({
+      ...SOURCE,
+      climateZones: [{ rect: [6, 0, 4, 4], climate: 'coast', weather: [{ weather: 'fog', weight: 0 }] }],
+    });
+    expect(r.area).toBeNull();
+    expect(r.issues.map((i) => i.code)).toEqual(['bad-weather']);
+    expect(weatherTableProblems([])).toEqual(['the weather table is empty']);
   });
 });
 

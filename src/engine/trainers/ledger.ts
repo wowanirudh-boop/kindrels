@@ -1,51 +1,29 @@
 /**
- * The accomplishment ledger and what is derived from it: trainer rank and class mastery
- * (trainers-competition draft §3.3; design document §19). No contract holds the ledger yet:
- * these types are local until the integrator moves them into `src/contracts/`. Ranks are
- * derived on demand and never stored; there are no separate currencies.
+ * What is derived from the accomplishment ledger: trainer rank and class mastery
+ * (trainers-competition draft §3.3; design document §19). The ledger types are the
+ * contract's (`src/contracts/trainer.ts`). Ranks are derived on demand and never stored;
+ * there are no separate currencies.
  */
-import type { ClassId, RegionId } from '../../contracts/ids';
+import { type ClassId, CONTENT_ID_PATTERN, isRegionId } from '../../contracts/ids';
+import {
+  ACCOMPLISHMENT_KINDS,
+  type Accomplishment,
+  type AccomplishmentKind,
+  type AccomplishmentLedger,
+  type AccomplishmentRule,
+  type TrainerClassDef,
+} from '../../contracts/trainer';
 
-export const ACCOMPLISHMENT_KINDS = [
-  /** Any won trainer battle. */
-  'battleWin',
-  /** A win over a stronger opponent (higher-level team or higher AI tier). */
-  'upsetWin',
-  'hallWin',
-  'championshipTitle',
-  /** A top-three championship finish without the title. */
-  'championshipPlacing',
-  'habitatDiscovered',
-  'capture',
-  'comboCreated',
-  'itemCrafted',
-  /** A session at a training facility. */
-  'trainingSession',
-] as const;
-export type AccomplishmentKind = (typeof ACCOMPLISHMENT_KINDS)[number];
+const ACCOMPLISHMENT_KIND_SET: ReadonlySet<string> = new Set(ACCOMPLISHMENT_KINDS);
 
-/** One ledger entry. `classId` is the class active when it was earned. */
-export interface Accomplishment {
-  readonly kind: AccomplishmentKind;
-  readonly gameDay: number;
-  readonly regionId?: RegionId | 'world';
-  readonly classId?: ClassId;
-  /** Facts about the deed, e.g. `{ withdraws: 12, fainted: 0 }` for a hall win. */
-  readonly stats?: Readonly<Record<string, number>>;
-}
-
-/** Append-only; the save slice wraps it. */
-export interface AccomplishmentLedger {
-  readonly entries: readonly Accomplishment[];
-}
-
-/** A class-mastery rule: entries of `kind` whose stats meet every bound earn `points`. */
-export interface AccomplishmentRule {
-  readonly kind: AccomplishmentKind;
-  readonly min?: Readonly<Record<string, number>>;
-  readonly max?: Readonly<Record<string, number>>;
-  readonly points: number;
-}
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export {
+  ACCOMPLISHMENT_KINDS,
+  type Accomplishment,
+  type AccomplishmentKind,
+  type AccomplishmentLedger,
+  type AccomplishmentRule,
+} from '../../contracts/trainer';
 
 export function ruleMatches(rule: AccomplishmentRule, e: Accomplishment): boolean {
   if (rule.kind !== e.kind) return false;
@@ -131,10 +109,10 @@ const rule = (
 ): AccomplishmentRule => Object.freeze({ kind, points, ...bounds });
 
 /**
- * Class-relevant accomplishments, by class id (draft §3.3 examples: a Tactician winning a hall
- * after 10 or more Withdraws; a Naturalist discovering hidden habitats). Kept here, not on
- * `TrainerClassDef`, until the contract gains `masteryRules`; a class without rules earns no
- * mastery past rank 1.
+ * The default class-relevant accomplishments, by class id (draft §3.3 examples: a Tactician
+ * winning a hall after 10 or more Withdraws; a Naturalist discovering hidden habitats). A
+ * class's own `TrainerClassDef.masteryRules` replace them (`masteryRulesOf`); a class with
+ * neither earns no mastery past rank 1.
  */
 export const CLASS_MASTERY_RULES: Readonly<Record<string, readonly AccomplishmentRule[]>> = Object.freeze({
   tactician: [
@@ -148,3 +126,46 @@ export const CLASS_MASTERY_RULES: Readonly<Record<string, readonly Accomplishmen
   artificer: [rule('itemCrafted', 1), rule('hallWin', 4, { min: { disrupts: 3 } })],
   warden: [rule('hallWin', 5, { max: { fainted: 0 } }), rule('battleWin', 1, { min: { braces: 3 } })],
 });
+
+/** A class's mastery rules: its own `masteryRules`, else the defaults for its id, else none. */
+export function masteryRulesOf(
+  cls: Pick<TrainerClassDef, 'id' | 'masteryRules'>,
+): readonly AccomplishmentRule[] {
+  return cls.masteryRules ?? CLASS_MASTERY_RULES[cls.id] ?? [];
+}
+
+/** A new, empty ledger. */
+export function emptyLedger(): AccomplishmentLedger {
+  return { entries: [] };
+}
+
+/** The ledger with one more entry (append-only; the input is not changed). */
+export function recordAccomplishment(ledger: AccomplishmentLedger, e: Accomplishment): AccomplishmentLedger {
+  return { entries: [...ledger.entries, e] };
+}
+
+const isRecord = (x: unknown): x is Record<string, unknown> =>
+  typeof x === 'object' && x !== null && !Array.isArray(x);
+
+function isStats(x: unknown): boolean {
+  return isRecord(x) && Object.values(x).every((v) => typeof v === 'number' && Number.isFinite(v));
+}
+
+/** A structural check of one entry (the save slice's validator). */
+export function isAccomplishment(x: unknown): x is Accomplishment {
+  if (!isRecord(x)) return false;
+  if (!(ACCOMPLISHMENT_KIND_SET as ReadonlySet<unknown>).has(x.kind)) return false;
+  if (!Number.isSafeInteger(x.gameDay) || (x.gameDay as number) < 0) return false;
+  if (
+    x.regionId !== undefined &&
+    !(x.regionId === 'world' || (typeof x.regionId === 'string' && isRegionId(x.regionId)))
+  )
+    return false;
+  if (x.classId !== undefined && !(typeof x.classId === 'string' && CONTENT_ID_PATTERN.test(x.classId)))
+    return false;
+  return x.stats === undefined || isStats(x.stats);
+}
+
+export function isAccomplishmentLedger(x: unknown): x is AccomplishmentLedger {
+  return isRecord(x) && Array.isArray(x.entries) && x.entries.every(isAccomplishment);
+}

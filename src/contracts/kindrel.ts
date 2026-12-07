@@ -73,10 +73,14 @@ export interface Loadout {
   combos: (ComboId | null)[];
 }
 
+/** The level cap (design document §9 v0.11). Levels run 1..LEVEL_CAP. */
+export const LEVEL_CAP = 1000;
+
 export interface Kindrel {
   uid: KindrelUid;
   formId: FormId;
   nickname?: string;
+  /** 1..`LEVEL_CAP`. */
   level: number;
   /** XP into the current level, robust to retuning the curve. */
   xpInLevel: number;

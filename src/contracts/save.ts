@@ -67,6 +67,23 @@ export interface PartyPreset {
   uids: KindrelUid[];
 }
 
+/**
+ * The storage port of the save system (track T2): what it needs from a key-value store. The
+ * platform provides browser and in-memory backends that match it structurally; the game
+ * layer passes one in.
+ */
+export interface SaveStorage {
+  /** The stored text, or null when the key is absent. */
+  get(key: string): Promise<string | null>;
+  /**
+   * One atomic step: the current value of `key`, if any, moves to `backupKey`, then `key`
+   * becomes `value`. A crash part-way leaves either the old pair or the new pair.
+   */
+  rotate(key: string, backupKey: string, value: string): Promise<void>;
+  /** Removes a key; absent keys are ignored. */
+  delete(key: string): Promise<void>;
+}
+
 export function isSliceKey(s: string): s is SliceKey {
   return Object.hasOwn(SLICE_OWNERS, s);
 }

@@ -21,7 +21,7 @@ import {
   rivalBeatFlag,
   scheduleRivalBeats,
 } from './scheduler';
-import type { BeatNo, StoryData } from './types';
+import { BEATS_PER_RIVAL, type BeatNo, type StoryData } from './types';
 
 /** A read-only variable the runtime provides to expressions: the completed-region count. */
 export const STORY_COUNT_VAR = 'story-count' as FlagId;
@@ -67,6 +67,23 @@ export function newStoryState(): StoryState {
   return { clues: [], chaptersSeen: [], rivalRegard: {} };
 }
 
+/**
+ * Whether a stored schedule still fits the story data: the same number of expedition
+ * indices, every rival's three beats exactly once, and only the data's rival slots.
+ */
+export function scheduleFits(schedule: RivalSchedule, data: StoryData): boolean {
+  if (schedule.indexCount !== data.standardRegions.length) return false;
+  if (schedule.beats.length !== data.rivals.length * BEATS_PER_RIVAL) return false;
+  const seen = new Set<string>();
+  for (const b of schedule.beats) {
+    const key = `${b.rivalId}#${b.beat}`;
+    if (seen.has(key) || !data.rivals.includes(b.rivalId) || !data.rivalSlots.includes(b.slot)) return false;
+    if (!Number.isInteger(b.index) || b.index < 1 || b.index > schedule.indexCount) return false;
+    seen.add(key);
+  }
+  return true;
+}
+
 export class StoryEngine {
   private readonly scenes = new Map<SceneId, StoryScene>();
   /** Scenes played only through a rival slot. */
@@ -84,8 +101,14 @@ export class StoryEngine {
       if (c.atCount !== undefined) for (const id of c.sceneIds) this.chapterScenes.add(id);
   }
 
-  /** Builds the engine and its schedule; `flags` pins the beats a save has already played. */
-  static create(data: StoryData, rng: Rng, flags: FlagState = {}): StoryEngine {
+  /**
+   * Builds the engine and its schedule; `flags` pins the beats a save has already played.
+   * With `story`, a schedule the story slice holds is reused when it still fits the data
+   * (`scheduleFits`); otherwise the new schedule is stored there.
+   */
+  static create(data: StoryData, rng: Rng, flags: FlagState = {}, story?: StoryState): StoryEngine {
+    const stored = story?.rivalSchedule;
+    if (stored && scheduleFits(stored, data)) return new StoryEngine(data, stored);
     const schedule = scheduleRivalBeats(
       {
         rivals: data.rivals,
@@ -97,6 +120,7 @@ export class StoryEngine {
       },
       rng,
     );
+    if (story) story.rivalSchedule = schedule;
     return new StoryEngine(data, schedule);
   }
 

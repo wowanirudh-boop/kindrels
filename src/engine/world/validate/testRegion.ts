@@ -157,5 +157,11 @@ export function inputOf(t: TestRegion): RegionValidationInput {
     habitats: t.habitats,
     catalog: t.catalog,
     forms: t.forms,
+    // The test region is a handful of forms, far below the diversity thresholds; the
+    // diversity checks have their own tests.
+    diversity: NO_DIVERSITY_RULES,
   };
 }
+
+/** Diversity thresholds that every region meets. */
+export const NO_DIVERSITY_RULES = { minWildTypes: 0, minEarlyTypes: 0, minEarlyClimates: 0, maxTypeShare: 1 };

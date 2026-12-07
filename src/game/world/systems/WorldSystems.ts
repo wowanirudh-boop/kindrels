@@ -40,13 +40,20 @@ import {
   type Direction,
 } from '../../../engine/world/format';
 import {
+  addSteps,
+  adoptLegacyWorldFlags,
   championshipFlag,
   gateClosedReason,
   gateOpen,
+  LEGACY_STEPS_WALKED_FLAG,
+  lastDugAt,
   recordAreaVisit,
+  recordDig,
+  recordDiscovery,
   regionBand,
   startExpedition,
   startRevisit,
+  stepsWalkedOf,
   trainerDefeatedFlag,
   tryCompleteRegion,
 } from '../../../engine/world/travel';
@@ -124,8 +131,11 @@ export interface WorldSystemsOptions {
   events?: WorldEventSink;
 }
 
-/** The flag that counts every step walked (dig spots refill by it). */
-export const STEPS_WALKED_FLAG = 'world-steps-walked' as FlagId;
+/**
+ * The flag that counted every step walked before world slice v2; the count now lives in
+ * `WorldState.stepsWalked`. Kept for older callers; an old save's value is adopted on start.
+ */
+export const STEPS_WALKED_FLAG = LEGACY_STEPS_WALKED_FLAG;
 
 /** The flag a ground item sets once picked up. */
 export function pickupFlag(areaId: string, objectId: string): FlagId {
@@ -168,6 +178,12 @@ export class WorldSystems {
     this.habitats = new Map(opts.habitats.map((h) => [h.id, h]));
     this.encounterRng = opts.rng.fork('encounters');
     this.digRng = opts.rng.fork('dig');
+    // Before world slice v2 the step count and dig ledger were flags; move them over once.
+    const legacy = adoptLegacyWorldFlags(opts.world.get(), opts.flags.get());
+    if (legacy.adopted) {
+      opts.world.set(legacy.world);
+      opts.flags.set(legacy.flags);
+    }
     this.flags = opts.flags.get();
     this.scripts = new ScriptEngine({
       runtime: this.runtime(),
@@ -203,8 +219,15 @@ export class WorldSystems {
   }
 
   stepsWalked(): number {
-    const v = this.flags[STEPS_WALKED_FLAG];
-    return typeof v === 'number' ? v : 0;
+    return stepsWalkedOf(this.world());
+  }
+
+  /** Records a first discovery in the world state and tells the listeners; repeats are ignored. */
+  private discover(e: WorldEvents['discover']): void {
+    const r = recordDiscovery(this.world(), e.kind, e.id);
+    if (!r.first) return;
+    this.o.world.set(r.world);
+    this.o.events?.discover?.(e);
   }
 
   caps() {
@@ -270,7 +293,7 @@ export class WorldSystems {
   /** A finished step: counts it, picks up items, rolls an encounter, runs tile triggers. */
   onStepEnd(e: { areaId: AreaId; x: number; y: number; distance: number }): void {
     this.closedGateShown = null;
-    this.flags[STEPS_WALKED_FLAG] = this.stepsWalked() + e.distance;
+    this.updateWorld((w) => addSteps(w, e.distance));
     this.o.events?.step?.({ areaId: e.areaId, distance: e.distance });
     const area = this.o.host.area();
     if (area.meta.id !== e.areaId) return; // a warp moved the player on; the next area's turn
@@ -303,7 +326,7 @@ export class WorldSystems {
       const r = recordAreaVisit(this.world(), region, e.to);
       if (r.first) {
         this.o.world.set(r.world);
-        this.o.events?.discover?.({ kind: 'area', id: e.to });
+        this.discover({ kind: 'area', id: e.to });
       }
     }
     this.scripts.enterArea(e.to);
@@ -371,11 +394,8 @@ export class WorldSystems {
   private async dig(area: CompiledArea, objectId: string): Promise<void> {
     const spot = digSpotKey(area.meta.id, objectId);
     const ledger: DigLedger = {
-      lastDug: (s) => {
-        const v = this.flags[s as FlagId];
-        return typeof v === 'number' ? v : undefined;
-      },
-      record: (s, n) => this.scripts.setFlag(s as FlagId, n),
+      lastDug: (s) => lastDugAt(this.world(), s),
+      record: (s, n) => this.updateWorld((w) => recordDig(w, s, n)),
     };
     const table = this.o.digTable?.(area.meta.id as AreaId) ?? DEFAULT_DIG_WEIGHTS;
     const r = digSpot(spot, ledger, this.stepsWalked(), table, this.caps(), this.digRng);
@@ -384,7 +404,7 @@ export class WorldSystems {
       await this.during(() => this.o.ui.say(undefined, [text]));
       return;
     }
-    if (r.firstDig) this.o.events?.discover?.({ kind: 'dig', id: spot });
+    if (r.firstDig) this.discover({ kind: 'dig', id: spot });
     if (r.kind === 'encounter') {
       const p = this.o.host.player();
       const ctx = this.encounterContext(area, p.x, p.y);

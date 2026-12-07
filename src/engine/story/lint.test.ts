@@ -23,6 +23,11 @@ describe('story lint', () => {
     for (const n of [1, 3, 5, 7]) expect(lintStory(fixtureStory(n))).toEqual([]);
   });
 
+  it("reports a 'roaming' scene that is not a rival beat", () => {
+    const d = replaceScene(base, 'tidewater-hall-1', { regionId: 'roaming' });
+    expect(rules(lintStory(d))).toContain('roaming-scene');
+  });
+
   it('finds namespaces by the longest region prefix', () => {
     const ids = ['sky-shelf', 'tidewater'] as never[];
     expect(flagRegion('sky-shelf-arrived', ids)).toBe('sky-shelf');
@@ -113,7 +118,7 @@ describe('story lint', () => {
       ...base,
       rivalBeats: base.rivalBeats.filter((b) => !(b.rivalId === 'birch' && b.beat === 2)),
     };
-    expect(rules(lintStory(noBeat))).toEqual(['rival-beats']);
+    expect(rules(lintStory(noBeat))).toEqual(['rival-beats', 'roaming-scene']);
     const badRef = { ...base, epilogueSceneId: sceneId('nowhere') };
     expect(rules(lintStory(badRef))).toEqual(['unknown-ref']);
     const noGate = { ...base, regions: base.regions.filter((g) => g.regionId !== 'fjord') };

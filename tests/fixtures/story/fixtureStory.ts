@@ -54,7 +54,7 @@ const guide = speakerId('guide');
 const f = (s: string) => flagId(s);
 const scene = (
   id: string,
-  regionId: RegionId | 'hub',
+  regionId: RegionId | 'hub' | 'roaming',
   when: string,
   script: EventCmd[],
   sets: string[] = [],
@@ -158,8 +158,8 @@ function rivalBeatScenes(rid: RivalId): { scenes: StoryScene[]; beats: RivalBeat
     scenes.push(
       scene(
         id,
-        // Beat scenes play wherever the scheduler puts them; regionId is not used for them.
-        'hub',
+        // Beat scenes play wherever the scheduler puts them.
+        'roaming',
         beat === 1 ? 'true' : `${met} && rival-${rid}-beat-${beat - 1}`,
         [
           cmd.say(speaker, `Placeholder beat ${beat} line.`),

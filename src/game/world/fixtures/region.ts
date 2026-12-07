@@ -17,9 +17,15 @@ export const FIXTURE_REGION = {
   travelItems: [{ capability: 'water', itemId: 'reed-skiff' }],
 } as unknown as RegionDef;
 
-/** The codes a partial slice is allowed to fail: the full six-climate rule and its habitats. */
+/**
+ * The codes a partial slice is allowed to fail: the full six-climate rule and its habitats,
+ * and the region-wide type diversity.
+ */
 export const PARTIAL_SLICE_SKIP: readonly ValidationCode[] = [
   'missing-climate',
   'climate-no-habitat',
   'coast-no-water-habitat',
+  'too-few-wild-types',
+  'too-few-early-types',
+  'type-over-share',
 ];

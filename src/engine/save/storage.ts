@@ -1,19 +1,9 @@
 /**
- * What the save system needs from storage. `src/platform/storage` provides the browser
- * (IndexedDB) and in-memory backends; the game layer passes one in. The engine never
- * imports the platform, so the shape is declared here and matched structurally there.
+ * Storage keys of the save slots. The storage port itself (`SaveStorage`) is the contract's
+ * (src/contracts/save.ts); `src/platform/storage` provides the backends.
  */
-export interface SaveStorage {
-  /** The stored text, or null when the key is absent. */
-  get(key: string): Promise<string | null>;
-  /**
-   * One atomic step: the current value of `key`, if any, moves to `backupKey`, then `key`
-   * becomes `value`. A crash part-way leaves either the old pair or the new pair.
-   */
-  rotate(key: string, backupKey: string, value: string): Promise<void>;
-  /** Removes a key; absent keys are ignored. */
-  delete(key: string): Promise<void>;
-}
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export type { SaveStorage } from '../../contracts/save';
 
 /** The storage key of a slot's current save. */
 export function slotKey(slot: number): string {

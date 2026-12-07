@@ -38,6 +38,21 @@ export type HabitatMethod = (typeof HABITAT_METHODS)[number];
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'very-rare';
 
+/** One weighted weather outcome; weights are positive integers. */
+export interface WeatherWeight {
+  weather: FieldWeather;
+  weight: number;
+}
+/** A weather roll table: one climate's default, or a zone's override. */
+export type WeatherTable = readonly WeatherWeight[];
+
+/** A climate zone inside an area. `weather` replaces the climate's default table there. */
+export interface ClimateZone {
+  rect: [number, number, number, number];
+  climate: Climate;
+  weather?: WeatherTable;
+}
+
 export interface RegionDef {
   id: RegionId;
   tier: 'standard' | 'advanced';
@@ -64,7 +79,7 @@ export interface AreaMeta {
   name: string;
   /** Required for outdoor and underground areas. */
   climate?: Climate;
-  climateZones?: { rect: [number, number, number, number]; climate: Climate }[];
+  climateZones?: ClimateZone[];
 }
 
 export interface HabitatSlot {
@@ -105,6 +120,24 @@ export interface WildEncounter {
   period: Period;
 }
 
+/** What an excavation roll can give (world-regions draft §3.7). */
+export const DIG_KINDS = ['mineral', 'catalyst', 'fossil', 'astra', 'encounter'] as const;
+export type DigKind = (typeof DIG_KINDS)[number];
+
+/** One entry of an excavation table: picked by weight, then one of its items uniformly. */
+export interface DigEntry {
+  kind: DigKind;
+  weight: number;
+  /** Items of this kind, one picked uniformly; none for `encounter`. */
+  itemIds?: readonly ItemId[];
+}
+/** An excavation table (content `content/items/excavation.ts`). */
+export type DigTable = readonly DigEntry[];
+
+/** What a `discover` event names; `WorldState.discoveries` keeps the ids per kind. */
+export const DISCOVERY_KINDS = ['area', 'habitat', 'dig', 'climate'] as const;
+export type DiscoveryKind = (typeof DISCOVERY_KINDS)[number];
+
 /** Per-region state in the `world` save slice. */
 export interface RegionState {
   status: RegionStatus;
@@ -124,6 +157,12 @@ export interface WorldState {
   gameDay: number;
   /** Quest stages reached. */
   quests: Partial<Record<QuestId, number>>;
+  /** Steps walked in total (dig spots refill by it). Slice v2; absent reads as 0. */
+  stepsWalked?: number;
+  /** The `stepsWalked` count at each dig spot's last dig, by spot key. Slice v2. */
+  digLedger?: Partial<Record<string, number>>;
+  /** First discoveries, by kind, in the order made. Slice v2. */
+  discoveries?: Partial<Record<DiscoveryKind, string[]>>;
 }
 
 /** The `flags` save slice: script flags and variables, region-namespaced by id. */
@@ -132,7 +171,7 @@ export type FlagState = Partial<Record<FlagId, boolean | number>>;
 /** Events the world emits to progression, story and the lifetime record. */
 export interface WorldEvents {
   step: { areaId: AreaId; distance: number };
-  discover: { kind: 'area' | 'habitat' | 'dig' | 'climate'; id: string };
+  discover: { kind: DiscoveryKind; id: string };
   enterRegion: { regionId: RegionId; first: boolean };
   questStage: { questId: QuestId; stage: number };
 }

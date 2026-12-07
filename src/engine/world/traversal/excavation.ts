@@ -6,18 +6,10 @@
  */
 import type { ItemId } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
-import type { Capability } from '../../../contracts/world';
+import type { Capability, DigKind, DigTable } from '../../../contracts/world';
 
-export const DIG_KINDS = ['mineral', 'catalyst', 'fossil', 'astra', 'encounter'] as const;
-export type DigKind = (typeof DIG_KINDS)[number];
-
-export interface DigEntry {
-  kind: DigKind;
-  weight: number;
-  /** Items of this kind, one picked uniformly; none for `encounter`. */
-  itemIds?: readonly ItemId[];
-}
-export type DigTable = readonly DigEntry[];
+/** Moved to the contracts (track I2); re-exported for existing callers. */
+export { DIG_KINDS, type DigEntry, type DigKind, type DigTable } from '../../../contracts/world';
 
 /** Steps walked before a dug spot can be dug again. */
 export const DIG_REFILL_STEPS = 400;

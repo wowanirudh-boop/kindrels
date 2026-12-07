@@ -4,7 +4,7 @@ import type { HabitatDef } from '../../../contracts/world';
 import { compileAreaOrThrow } from '../format';
 import { MIN_ZONE_WALKABLE_TILES, zoneWalkableTiles } from './climates';
 import { checkReachability } from './reach';
-import { validateRegion } from './region';
+import { earlyHabitatsOf, validateRegion } from './region';
 import { compileAll, inputOf, TEST_LEGEND, type TestRegion, testRegion } from './testRegion';
 
 const codes = (t: TestRegion) =>
@@ -202,5 +202,45 @@ describe('habitat forms', () => {
     const t = testRegion();
     t.region.climateMap.cold = [];
     expect(validateRegion({ ...inputOf(t), skip: ['missing-climate'] })).toEqual([]);
+  });
+});
+
+describe('type diversity in validateRegion', () => {
+  const strict = (t: TestRegion) => {
+    const { diversity: _d, ...input } = inputOf(t);
+    return input;
+  };
+
+  it('runs the diversity checks with the default thresholds', () => {
+    const issues = validateRegion(strict(testRegion())).map((i) => i.code);
+    // Two types (grass, water) over six slots: too few wild and early types, both over 20%.
+    expect([...new Set(issues)].sort()).toEqual([
+      'too-few-early-types',
+      'too-few-wild-types',
+      'type-over-share',
+    ]);
+  });
+
+  it('lets each diversity code be skipped by name', () => {
+    const t = testRegion();
+    expect(
+      validateRegion({
+        ...strict(t),
+        skip: ['too-few-wild-types', 'too-few-early-types', 'type-over-share'],
+      }),
+    ).toEqual([]);
+    const codes = validateRegion({ ...strict(t), skip: ['type-over-share'] }).map((i) => i.code);
+    expect(codes.sort()).toEqual(['too-few-early-types', 'too-few-wild-types']);
+  });
+
+  it('takes the early habitats from the caller or from a capability-free fill', () => {
+    const t = testRegion();
+    expect([...earlyHabitatsOf(inputOf(t))]).toContain('vt-plains-grass');
+    const none = validateRegion({
+      ...strict(t),
+      earlyHabitats: new Set(),
+      diversity: { minWildTypes: 0, maxTypeShare: 1 },
+    });
+    expect(none.map((i) => i.code)).toEqual(['too-few-early-types']);
   });
 });
