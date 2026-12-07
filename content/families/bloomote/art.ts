@@ -11,17 +11,47 @@ const r = Math.round;
 type XY = [number, number];
 
 /**
- * A bell: a dome from (x0, rim) over `top` to (x1, rim), with `n` scalloped lappets back along
- * the rim, each `drop` deep.
+ * A flower-cup bell: a low, wide dome from (-hw, rim) over `top` to (hw, rim), its rim cut into
+ * `n` pointed petal lappets `drop` deep; the two outer petals flare out by `flare`.
  */
-function bell(x0: number, x1: number, rim: number, top: number, n: number, drop: number) {
-  const w = x1 - x0;
-  let d = `M${x0} ${rim}C${r(x0 - w * 0.02)} ${r(top + (rim - top) * 0.15)} ${r(x0 + w * 0.22)} ${top} ${r(x0 + w / 2)} ${top}C${r(x1 - w * 0.22)} ${top} ${r(x1 + w * 0.02)} ${r(top + (rim - top) * 0.15)} ${x1} ${rim}`;
-  for (let i = n - 1; i >= 0; i--) {
-    const a = x0 + (w * i) / n;
-    d += `Q${r(a + w / n / 2)} ${rim + drop} ${r(a)} ${rim}`;
+function flowerBell(hw: number, rim: number, top: number, n: number, drop: number, flare: number) {
+  const h = rim - top;
+  let d = `M${-hw} ${rim}C${r(-hw - 4)} ${r(rim - h * 0.62)} ${r(-hw * 0.62)} ${top} 0 ${top}`;
+  d += `C${r(hw * 0.62)} ${top} ${r(hw + 4)} ${r(rim - h * 0.62)} ${hw} ${rim}`;
+  const step = (2 * hw) / n;
+  for (let i = 0; i < n; i++) {
+    const a = hw - step * i;
+    const b = a - step;
+    const out = i === 0 ? flare : i === n - 1 ? -flare : 0;
+    const tx = (a + b) / 2 + out;
+    const ty = rim + drop - Math.abs(out) * 0.5;
+    d += `Q${r(a + out * 0.6)} ${r(rim + drop * 0.55)} ${r(tx)} ${r(ty)}`;
+    d += `Q${r(b + out * 0.3)} ${r(rim + drop * 0.55)} ${r(b)} ${r(rim)}`;
   }
   return `${d}Z`;
+}
+
+/**
+ * The bloom on the crown, seen through the bell: five bold magenta petals radiating from a glowing
+ * cream core at the top of the dome, like a flower drawn on the bell.
+ */
+function bloom(hw: number, rim: number, top: number, cx = 0): Prim[] {
+  const h = rim - top;
+  const core: XY = [cx, top + h * 0.16];
+  const out: Prim[] = [];
+  for (const f of [-0.78, -0.4, 0, 0.4, 0.78]) {
+    const ex = cx + f * hw * 0.92;
+    const ey = top + h * (0.5 + 0.3 * Math.abs(f)) - (f === 0 ? h * 0.12 : 0);
+    out.push(mk({ k: 'leaf', d: [core[0], core[1], r(ex), r(ey), r(hw * 0.27), 0], fill: 'accent' } as Prim));
+  }
+  out.push(
+    mk({
+      k: 'ellipse',
+      d: [core[0], core[1], r(hw * 0.17), r(Math.max(hw * 0.11, 7))],
+      fill: 'extra',
+    } as Prim),
+  );
+  return out;
 }
 
 /** A frilled oral arm: a ruffled ribbon from (x0, y0) to (x1, y1), `w` wide at the root. */
@@ -50,40 +80,6 @@ function frill(x0: number, y0: number, x1: number, y1: number, w: number, n: num
   }
   return `${d}Z`;
 }
-
-/**
- * The bloom seen through the bell: a glowing round core ringed by four solid crescent petals, all
- * squashed to `sq` in height by the slant. Bold enough to read at icon size.
- */
-function bloom(cx: number, cy: number, R: number, sq = 0.62): Prim[] {
-  const petal = (a: number) => {
-    const rad = (a * Math.PI) / 180;
-    const ox = Math.cos(rad);
-    const oy = Math.sin(rad) * sq;
-    const px0 = cx + ox * R * 0.55;
-    const py0 = cy + oy * R * 0.55;
-    const px1 = cx + ox * R * 1.35;
-    const py1 = cy + oy * R * 1.35;
-    return mk({ k: 'leaf', d: [r(px0), r(py0), r(px1), r(py1), r(R * 0.62), 0], fill: 'accent' } as Prim);
-  };
-  return [
-    petal(-90),
-    petal(180),
-    petal(0),
-    petal(90),
-    mk({ k: 'ellipse', d: [cx, cy, r(R * 0.42), r(R * 0.42 * sq)], fill: 'accent' } as Prim),
-    mk({ k: 'ellipse', d: [cx - 2, r(cy - R * 0.08), r(R * 0.16), r(R * 0.16 * sq)], fill: 'extra' } as Prim),
-  ];
-}
-
-/** Bell ribs: fine seams from near the crown out to the rim. */
-const ribs = (cx: number, top: number, rim: number, xs: number[]) =>
-  xs.map((x) =>
-    lw(
-      `M${r(cx + x * 0.35)} ${r(top + 14)}Q${r(cx + x * 0.9)} ${r((top + rim) / 2)} ${r(cx + x)} ${rim - 4}`,
-      0.5,
-    ),
-  );
 
 /** A ribbon arm: a flat ruffled pale ribbon from the rim. */
 const ribbon = (x0: number, y0: number, x1: number, y1: number, w: number, n: number, bend: number) =>
@@ -154,41 +150,40 @@ const bloomote = form({
       'armN',
       1,
       { surface: 'glossy' },
-      ribbon(-70, -112, -86, -34, 24, 3, -8),
-      ribbon(70, -112, 86, -34, 24, 3, 8),
-      ribbon(-34, -110, -40, -16, 26, 4, 8),
-      ribbon(34, -110, 40, -16, 26, 4, -8),
+      ribbon(-54, -124, -62, -40, 24, 3, -8),
+      ribbon(54, -124, 62, -40, 24, 3, 8),
+      ribbon(-26, -122, -28, -12, 26, 4, 8),
+      ribbon(26, -122, 28, -12, 26, 4, -8),
     ),
     px(
       'arms',
       'tail1',
       2,
       { surface: 'glossy' },
-      sub(ribbon(0, -110, 0, -2, 30, 4, 10), 0.5),
-      lw('M0 -96Q4 -60 0 -24', 0.5),
+      sub(ribbon(0, -122, 0, -2, 30, 4, 10), 0.5),
+      lw('M0 -104Q4 -64 0 -24', 0.5),
     ),
     px(
       'bell',
       'body',
       3,
-      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.12 } },
-      pa('base', bell(-104, 104, -112, -222, 5, 20)),
-      ...ribs(0, -222, -112, [-84, -44, 44, 84]),
-      ...bloom(0, -190, 26),
+      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.15 } },
+      pa('base', flowerBell(108, -138, -222, 5, 26, 14)),
+      ...bloom(108, -138, -222),
     ),
-    pc('face', 'head', 4, ln('M-6 -128Q0 -123 6 -128')),
+    pc('face', 'head', 4, ln('M-6 -142Q0 -137 6 -142')),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [-22, -146],
-      [22, -146],
+      [-24, -160],
+      [24, -160],
     ],
     size: 26,
     iris: 'accent',
   },
-  head: [0, -148],
-  mouth: [0, -126],
+  head: [0, -160],
+  mouth: [0, -140],
   center: [0, -150],
   motion: motion('hover', 'swoop', 0.45, 0.05),
   anatomy: ['floating', 'noLegs', 'tentacles'],
@@ -212,10 +207,10 @@ const bloomjelly = form({
       'armN',
       1,
       { surface: 'glossy' },
-      ribbon(-120, -146, -170, -40, 26, 5, -14),
-      ribbon(-74, -144, -112, -14, 28, 6, 12),
-      ribbon(74, -144, 60, -20, 26, 5, -12),
-      ribbon(120, -146, 128, -50, 24, 4, 10),
+      ribbon(-104, -146, -150, -40, 26, 5, -14),
+      ribbon(-56, -144, -96, -14, 28, 6, 12),
+      ribbon(60, -144, 48, -20, 26, 5, -12),
+      ribbon(106, -146, 116, -50, 24, 4, 10),
     ),
     px(
       'arms',
@@ -229,10 +224,9 @@ const bloomjelly = form({
       'bell',
       'body',
       3,
-      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.1 } },
-      pa('base', bell(-150, 150, -148, -228, 7, 20)),
-      ...ribs(0, -228, -148, [-120, -66, 66, 120]),
-      ...bloom(-30, -200, 30, 0.5),
+      { surface: 'gel', role: 'hook', belly: { fill: 'extra', depth: 0.18 } },
+      pa('base', flowerBell(146, -156, -232, 6, 26, 16)),
+      ...bloom(146, -156, -232, -16),
     ),
     pc('face', 'head', 4, ln('M62 -157Q68 -152 74 -157')),
   ].map(glide.piece),
@@ -247,9 +241,9 @@ const bloomjelly = form({
   center: glide.P([0, -170]),
   motion: motion('hover', 'swoop', 0.3, 0.05),
   anatomy: ['floating', 'noLegs', 'tentacles'],
-  k: 0.74,
-  dx: 14,
-  dy: 8,
+  k: 0.7,
+  dx: 10,
+  dy: 3,
   hook: 'a wide coral saucer bell tilted in a glide, the magenta bloom on its top, trailing long pale ribbon arms',
 });
 

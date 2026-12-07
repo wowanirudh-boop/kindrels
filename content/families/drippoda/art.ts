@@ -10,6 +10,7 @@ import {
   motion,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
@@ -49,22 +50,22 @@ function plates(s: Seg[], bands = false): Prim[] {
   return out;
 }
 
-/** One faceted icicle per plate, leaning back, `len` long (scaled by `grow` along the body). */
+/**
+ * One faceted icicle per plate: a sharp cone leaning back, `len` long (scaled by `grow` along
+ * the body), with a facet line down its middle.
+ */
 function spines(s: Seg[], len: number, grow = 0): Prim[] {
-  return s.map(([x, y, , ry], i) => {
+  return s.flatMap(([x, y, , ry], i) => {
     const { tx, ty, nx, ny } = frame(s, i);
     const l = len * (1 + grow * (i / (s.length - 1) - 0.5));
-    const bx = x + nx * (ry - 6);
-    const by = y + ny * (ry - 6);
-    return lf(
-      'accent',
-      r1(bx),
-      r1(by),
-      r1(bx + nx * l - tx * l * 0.35),
-      r1(by + ny * l - ty * l * 0.35),
-      r1(10 + len * 0.1),
-      0,
-    );
+    const w = 7 + len * 0.07;
+    const bx = x + nx * (ry - 8);
+    const by = y + ny * (ry - 8);
+    const tip = [r1(bx + nx * l - tx * l * 0.18), r1(by + ny * l - ty * l * 0.18)] as const;
+    return [
+      po('accent', r1(bx - tx * w), r1(by - ty * w), ...tip, r1(bx + tx * w), r1(by + ty * w)),
+      lw(`M${r1(bx + nx * 4)} ${r1(by + ny * 4)}L${r1((bx + tip[0]) / 2)} ${r1((by + tip[1]) / 2)}`, 0.6),
+    ];
   });
 }
 
@@ -84,7 +85,7 @@ function legs(s: Seg[], r: number, near: boolean, hooks = 1): Prim[] {
         [
           [x - 2, hip],
           [x - 16, hip - 2],
-          [x - 24, -8],
+          [x - 24, -7],
         ],
         r * 0.9,
       );
@@ -93,7 +94,7 @@ function legs(s: Seg[], r: number, near: boolean, hooks = 1): Prim[] {
       [
         [x + 2, hip],
         [x + 18, hip - 4],
-        [x + 26, -8],
+        [x + 26, -7],
       ],
       r,
       (n - i) % (2 * hooks) === 0 ? { hook: 'accent' } : {},
@@ -111,7 +112,7 @@ const drop = (x: number, y: number, r: number) =>
     0.4,
   );
 
-/** Flat head, two curved fangs and a venom drop; thin feelers reaching forward, or icicle whips. */
+/** Flat head, two curved fangs and a venom drop; the final adds two icicle whips. */
 function head(x: number, y: number, r: number, rot: number, ant: [number, number][], icy: boolean): Prim[] {
   const fx = x + r * 0.7;
   const fy = y + r * 0.55;
@@ -120,10 +121,10 @@ function head(x: number, y: number, r: number, rot: number, ant: [number, number
       pa(
         icy ? 'accent' : 'second',
         tube([
-          [x + r * (0.55 - i * 0.3), y - r * 0.55, 6],
-          [r1(x + (ax - x) * 0.3), r1(y + (ay - y) * 0.7), 5.2],
-          [r1(x + (ax - x) * 0.7), r1(ay + (y - ay) * 0.1), 5],
-          [ax, ay, 5],
+          [x + r * (0.55 - i * 0.3), y - r * 0.55, 8],
+          [r1(x + (ax - x) * 0.3), r1(y + (ay - y) * 0.7), 7.6],
+          [r1(x + (ax - x) * 0.7), r1(ay + (y - ay) * 0.1), 7.3],
+          [ax, ay, 7.2],
         ]),
       ),
     ),
@@ -139,9 +140,9 @@ function head(x: number, y: number, r: number, rot: number, ant: [number, number
 }
 
 /** Two tail cerci at the rear plate. */
-const cerci = (x: number, y: number, l: number, up = 0) => [
-  lf('second', x, y, x - l * (1 - up * 0.5), y - l * (0.45 + up), 12, 3),
-  lf('second', x, y + 4, x - l * 1.05, y + l * (0.15 - up * 0.6), 12, -3),
+const cerci = (x: number, y: number, l: number, up = 0, w = 12) => [
+  lf('second', x, y, x - l * (1 - up * 0.5), y - l * (0.45 + up), w, 3),
+  lf('second', x, y + 4, x - l * 1.05, y + l * (0.15 - up * 0.6), w, -3),
 ];
 
 function centipede(
@@ -157,16 +158,17 @@ function centipede(
     hooks?: number;
     bands?: boolean;
     cerci?: [number, number];
+    leg?: number;
   },
 ) {
   const last = s[0] as Seg;
   const [cl, up] = h.cerci ?? [18, 0];
   return [
-    pc('legsF', 'legBF', 1, ...legs(s, 8, false)),
-    pc('tail', 'tail1', 2, ...cerci(last[0] - last[2] * 0.5, last[1], cl, up)),
+    pc('legsF', 'legBF', 1, ...legs(s, h.leg ?? 8, false)),
+    pc('tail', 'tail1', 2, ...cerci(last[0] - last[2] * 0.5, last[1], cl, up, (h.leg ?? 8) * 1.5)),
     px('spines', 'crest', 2, { surface: 'glossy', role: 'hook' }, ...spines(s, spineLen, grow)),
     px('body', 'body', 3, {}, ...plates(s, h.bands)),
-    pc('legs', 'legFN', 4, ...legs(s, 8, true, h.hooks ?? 1)),
+    pc('legs', 'legFN', 4, ...legs(s, h.leg ?? 8, true, h.hooks ?? 1)),
     px('head', 'head', 5, {}, ...head(h.at[0], h.at[1], h.r, h.rot, h.ant, h.icy)),
   ];
 }
@@ -181,22 +183,19 @@ const drippoda = form({
   surface: 'chitin',
   pieces: centipede(
     [
-      [-80, -36, 14, 12],
-      [-54, -40, 17, 15],
-      [-26, -42, 19, 17],
-      [2, -40, 20, 18],
-      [30, -38, 20, 18],
+      [-74, -44, 14, 12],
+      [-50, -48, 17, 15],
+      [-24, -50, 19, 17],
+      [2, -50, 20, 18],
+      [28, -48, 20, 18],
     ],
-    24,
+    36,
     0,
     {
-      at: [62, -42],
+      at: [60, -62],
       r: 30,
-      rot: 12,
-      ant: [
-        [112, -76],
-        [100, -88],
-      ],
+      rot: 10,
+      ant: [],
       icy: false,
       cerci: [24, 0],
     },
@@ -204,13 +203,13 @@ const drippoda = form({
   eyes: {
     style: 'bead',
     at: [
-      [64, -53],
-      [84, -51],
+      [62, -73],
+      [82, -71],
     ],
     size: 25,
   },
-  head: [62, -42],
-  mouth: [88, -20],
+  head: [60, -62],
+  mouth: [86, -40],
   center: [-20, -40],
   motion: motion('slither', 'strike', 0.6, 0.025),
   anatomy: ['legs', 'jaws'],
@@ -237,16 +236,13 @@ const driprime = form({
       [6, -42, 21, 19],
       [32, -52, 21, 19],
     ],
-    38,
+    44,
     0.3,
     {
-      at: [62, -82],
+      at: [62, -92],
       r: 28,
       rot: -22,
-      ant: [
-        [116, -124],
-        [102, -136],
-      ],
+      ant: [],
       icy: false,
       hooks: 2,
       cerci: [28, 0.3],
@@ -255,18 +251,19 @@ const driprime = form({
   eyes: {
     style: 'bead',
     at: [
-      [64, -95],
-      [83, -99],
+      [64, -105],
+      [83, -109],
     ],
     size: 23,
   },
-  head: [62, -82],
-  mouth: [88, -62],
+  head: [62, -92],
+  mouth: [88, -72],
   center: [-30, -46],
   motion: motion('slither', 'strike', 0.55, 0.025),
   anatomy: ['legs', 'jaws'],
   hook: 'long icicle spines on frost-rimmed glacier-teal plates, the head raised',
   batch: 'p03',
+  k: 0.9,
   dx: 12,
 });
 
@@ -284,47 +281,48 @@ const drimelash = form({
   surface: 'chitin',
   pieces: centipede(
     [
-      [-132, -78, 14, 12],
-      [-114, -56, 17, 15],
-      [-88, -46, 19, 17],
-      [-60, -44, 21, 19],
-      [-32, -46, 22, 20],
-      [-4, -46, 22, 20],
-      [24, -48, 22, 20],
-      [50, -60, 21, 19],
+      [-112, -80, 17, 15],
+      [-96, -56, 21, 19],
+      [-70, -50, 24, 23],
+      [-42, -50, 26, 25],
+      [-14, -50, 26, 25],
+      [14, -54, 26, 25],
+      [40, -70, 25, 24],
     ],
-    56,
-    0.2,
+    50,
+    0.1,
     {
-      at: [82, -94],
-      r: 30,
+      at: [72, -104],
+      r: 36,
       rot: -16,
       ant: [
-        [150, -170],
-        [128, -182],
+        [150, -150],
+        [132, -170],
       ],
       icy: true,
       hooks: 2,
       bands: true,
-      cerci: [34, 0.7],
+      cerci: [40, 0.8],
+      leg: 10,
     },
   ),
   eyes: {
     style: 'bead',
     at: [
-      [84, -107],
-      [104, -110],
+      [74, -120],
+      [100, -125],
     ],
-    size: 25,
+    size: 31,
   },
-  head: [82, -94],
-  mouth: [108, -72],
+  head: [72, -104],
+  mouth: [104, -76],
   center: [-30, -52],
   motion: motion('slither', 'strike', 0.5, 0.025),
   anatomy: ['legs', 'jaws'],
-  hook: 'a long, low lash of frost-rimmed plates with the longest icicle spines, icicle antennae swept back and acid-green bands',
+  hook: 'a long, low lash of frost-rimmed plates with the longest icicle spines, the head lifted on icicle whips, acid-green bands',
   batch: 'p03',
-  dx: 14,
+  k: 0.73,
+  dx: 4,
 });
 
 export default {

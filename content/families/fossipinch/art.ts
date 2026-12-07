@@ -26,6 +26,8 @@ interface Tri {
   n: number;
   /** Knob height above the plate (a tall value makes a spine). */
   spine: number;
+  /** Length of the tail spike. */
+  tail: number;
 }
 
 /** The back: a half-ellipse rising from the tail to its peak under the head shield. */
@@ -44,7 +46,7 @@ function plates(t: Tri): Prim[] {
   out.push(
     pa(
       'base',
-      `M${P([a, t.rim + 4])}L${P([t.x0 + 6, t.rim + 2])}Q${P([t.x0 - 8, t.rim - 6])} ${P([t.x0, t.rim - 24])}Q${P([t.x0 + 14, ya - 4])} ${P([a, ya])}Z`,
+      `M${P([a, t.rim + 4])}L${P([t.x0 + 10, t.rim + 2])}L${P([t.x0 - t.tail, t.rim + 6])}L${P([t.x0 + 2, t.rim - 12])}Q${P([t.x0 + 2, t.rim - 20])} ${P([t.x0 + 4, t.rim - 24])}Q${P([t.x0 + 14, ya - 4])} ${P([a, ya])}Z`,
     ),
   );
   const knobs: Prim[] = [];
@@ -69,7 +71,7 @@ function plates(t: Tri): Prim[] {
           `M${P([k[0] - 14, k[1] + 6])}Q${P([k[0] - 10, k[1] - t.spine * 0.5])} ${P(tip)}Q${P([k[0] + 10, k[1] - t.spine * 0.35])} ${P([k[0] + 14, k[1] + 6])}Z`,
         ),
       );
-    } else knobs.push(sub(el('second', k[0], k[1], 10, 7 + t.spine * 0.3), 0.5));
+    } else knobs.push(sub(el('second', k[0], k[1], 10, Math.min(8, 7 + t.spine * 0.3)), 0.5));
   }
   return [...out, ...knobs];
 }
@@ -146,7 +148,7 @@ function chela(sh: XY, wr: XY, a: number, len: number, gape: number): Prim[] {
 const legs = (list: XY[][], rad: number) => list.flatMap((p) => jointLeg('second', p, rad, { hook: 'extra' }));
 
 /* Stage 1: a small round-backed trilobite, a high head shield with a bulging umber brow, big eyes up on stalks, short genal spines, small claws held low. */
-const T1: Tri = { x0: -96, x1: 14, top: -112, rim: -38, n: 5, spine: 4 };
+const T1: Tri = { x0: -90, x1: 14, top: -112, rim: -38, n: 5, spine: 4, tail: 14 };
 const fossipinch = form({
   id: 'fossipinch',
   family,
@@ -176,7 +178,7 @@ const fossipinch = form({
       ),
     ),
     pc('clawF', 'armF', 2, ...chela([60, -48], [84, -66], -30, 26, 28)),
-    px('body', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.16 } }, ...plates(T1)),
+    px('body', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.1 } }, ...plates(T1)),
     pc(
       'legs',
       'legBN',
@@ -202,21 +204,22 @@ const fossipinch = form({
         7,
       ),
     ),
-    px('head', 'head', 5, { surface: 'stone', role: 'feature' }, ...shield([46, -86], 46, -54, -38)),
-    pc('eyes', 'head', 6, ...stalk([34, -116], [28, -136], 6.5), ...stalk([62, -112], [64, -132], 7)),
+    px('head', 'head', 5, { surface: 'stone', role: 'feature', belly: { fill: 'second', depth: 0.14 } }, ...shield([46, -86], 46, -54, -38)),
+    pc('eyes', 'head', 6, ...stalk([34, -116], [26, -142], 6.5), ...stalk([62, -112], [64, -138], 7)),
     px('claw', 'armN', 7, { role: 'hook' }, ...chela([72, -42], [88, -44], -30, 26, 30)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [27, -142],
-      [65, -138],
+      [25, -148],
+      [65, -144],
     ],
-    size: 26,
+    size: 28,
   },
   head: [50, -100],
   mouth: [88, -50],
   center: [-20, -70],
+  dx: -18,
   motion: motion('breathe', 'strike', 0.45, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a small limestone trilobite with a row of umber knobs down its back, big eyes up on stalks and two little claws held low',
@@ -231,12 +234,12 @@ function horn(b: XY): Prim[] {
       'second',
       `M${P([t[0] - 9, t[1] + 4])}Q${P([t[0] - 4, t[1] - 16])} ${P([t[0] + 2, t[1] - 28])}Q${P([t[0] + 6, t[1] - 10])} ${P([t[0] + 8, t[1] - 4])}Q${P([t[0] + 20, t[1] - 8])} ${P([t[0] + 30, t[1] + 2])}Q${P([t[0] + 12, t[1] + 10])} ${P([t[0] - 2, t[1] + 10])}Z`,
     ),
-    sub(ci('extra', t[0] + 1, t[1] + 1, 5), 0.4),
+    sub(ci('extra', t[0] + 1, t[1] + 1, 5.5), 0.4),
   ];
 }
 
 /* Stage 2: grown long and high-backed, the knobs grown into tall stone spines, long genal spines, a forked horn on the brow, big claws raised in threat. */
-const T2: Tri = { x0: -108, x1: 10, top: -124, rim: -44, n: 6, spine: 48 };
+const T2: Tri = { x0: -94, x1: 10, top: -124, rim: -44, n: 6, spine: 48, tail: 14 };
 const fossiclast = form({
   id: 'fossiclast',
   family,
@@ -266,7 +269,7 @@ const fossiclast = form({
       ),
     ),
     pc('clawF', 'armF', 2, ...chela([52, -76], [62, -128], -80, 30, 34)),
-    px('body', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.16 } }, ...plates(T2)),
+    px('body', 'body', 3, { surface: 'stone', belly: { fill: 'second', depth: 0.1 } }, ...plates(T2)),
     pc(
       'legs',
       'legBN',
@@ -296,24 +299,26 @@ const fossiclast = form({
       'head',
       'head',
       5,
-      { surface: 'stone', role: 'feature' },
+      { surface: 'stone', role: 'feature', belly: { fill: 'second', depth: 0.14 } },
       ...shield([44, -98], 50, -84, -44),
       ...horn([80, -112]),
     ),
     pc('eyes', 'head', 6, ...stalk([30, -132], [22, -154], 7), ...stalk([60, -128], [60, -150], 7.5)),
-    px('claw', 'armN', 7, { role: 'hook' }, ...chela([72, -58], [88, -98], -64, 32, 38)),
+    px('claw', 'armN', 7, { role: 'hook' }, ...chela([76, -54], [96, -84], -62, 30, 38)),
   ],
   eyes: {
-    style: 'stern',
+    style: 'bead',
     at: [
       [21, -160],
       [60, -156],
     ],
-    size: 27,
+    size: 28,
   },
   head: [46, -112],
   mouth: [90, -60],
   center: [-24, -80],
+  dx: -18,
+  k: 0.95,
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
   hook: 'a big limestone trilobite with tall stone spines down its back, long genal spines, a forked horn and two crested claws raised in threat',
