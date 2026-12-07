@@ -12,7 +12,11 @@ export const brief: FamilyBrief = {
     'the walkway towns of the Canopy Ruins, which moor their rafts beside lily beds',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['the mangrove and reef river mouth', 'the flooded forest under the vine-choked aqueduct', 'river caves'],
+  habitats: [
+    'the mangrove and reef river mouth',
+    'the flooded forest under the vine-choked aqueduct',
+    'river caves',
+  ],
   plan: 'pinniped',
   motion: 'breathe idle (a slow rise and fall); slam attack with the tail paddle',
   typeLogic:

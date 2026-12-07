@@ -12,7 +12,11 @@ export const brief: FamilyBrief = {
     'the overgrown step-pyramids of the Canopy Ruins and their hollow chambers',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['the rainforest canopy at night', 'overgrown step-pyramid ruins', 'hollow trees by the vine-choked aqueduct'],
+  habitats: [
+    'the rainforest canopy at night',
+    'overgrown step-pyramid ruins',
+    'hollow trees by the vine-choked aqueduct',
+  ],
   plan: 'climber',
   motion: 'sway idle (the finger keeps tapping); pounce attack',
   typeLogic:

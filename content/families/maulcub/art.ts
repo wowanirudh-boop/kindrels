@@ -69,17 +69,29 @@ const chest = (
   th: number,
   rays: number,
   len: number,
+  soft = false,
 ) => {
   const cx = x - rx * 0.05;
   const cy = y - ry * 0.25;
   const P = (a: number, r: number, sy = 0.9) =>
     `${r1(cx + Math.cos((a * Math.PI) / 180) * r)} ${r1(cy + Math.sin((a * Math.PI) / 180) * r * sy)}`;
   let d = `M${P(-14, R)}`;
-  for (let i = 1; i <= 8; i++) d += `L${P(-14 + (208 * i) / 8, R)}`;
+  // Soft: a scalloped fur edge along the bottom of the blaze instead of a straight rim.
+  for (let i = 1; i <= 8; i++)
+    d += soft
+      ? `Q${P(-14 + (208 * (i - 0.5)) / 8, R + 7)} ${P(-14 + (208 * i) / 8, R)}`
+      : `L${P(-14 + (208 * i) / 8, R)}`;
   for (let i = 8; i >= 0; i--) d += `L${P(-8 + (196 * i) / 8, R - th, 0.75)}`;
   d += 'Z';
   for (let i = 0; i < rays; i++) {
     const a = -10 + (200 * i) / (rays - 1);
+    if (soft) {
+      // Short, rounded glow rays only from the rising horns of the blaze, none along its lower edge.
+      if (a > 25 && a < 155) continue;
+      const l = R + len * 0.55;
+      d += `M${P(a - 8, R - 2)}Q${P(a, l + 6)} ${P(a + 8, R - 2)}Z`;
+      continue;
+    }
     const l = R + (i % 2 ? len * 0.6 : len);
     d += `M${P(a - 7, R - 2)}L${P(a, l)}L${P(a + 7, R - 2)}Z`;
   }
@@ -229,7 +241,7 @@ const maulshine = form({
         claws: 'extra',
       }),
     ),
-    px('sunburst', 'body', 4, { ...fur, role: 'hook' }, ...chest(12, -146, 58, 58, 52, 17, 11, 26)),
+    px('sunburst', 'body', 4, { ...fur, role: 'hook' }, ...chest(12, -146, 58, 58, 52, 19, 13, 26, true)),
     px('head', 'head', 5, fur, ...head(10, -214, 36), ln('M-10 -238Q4 -246 20 -242')),
     px(
       'arm',

@@ -12,12 +12,16 @@ export const brief: FamilyBrief = {
     'granite pillars of the Canopy Ruins, flecked with mica',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['the rainforest canopy', 'ruin pillars and the step-pyramid summits', 'the rim of the great sinkhole'],
+  habitats: [
+    'the rainforest canopy',
+    'ruin pillars and the step-pyramid summits',
+    'the rim of the great sinkhole',
+  ],
   plan: 'chiropter',
   motion: 'hover idle (gliding on an updraft); swoop attack',
   typeLogic:
     'Air: a glider whose whole body is a kite-shaped sail. Rock: granite-mottled fur and glassy mica flakes along the membrane; the final form grows stone plates on its shoulders.',
-  palette: { base: '#9BB3C4', second: '#EEF2EC', accent: '#D6A85E', extra: '#4E5A68' },
+  palette: { base: '#9BB3C4', second: '#EEF2EC', accent: '#D6A85E', extra: '#647688' },
   typeCueSlot: 'second',
   shapeCues: {
     air: 'a kite-shaped glide membrane spread from neck to hands, feet and tail tip, with outstretched limbs',
@@ -49,7 +53,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['air', 'rock'],
-      change: 'a wider membrane fringed all along with mica flakes, and stone scale plates over the shoulders',
+      change:
+        'a wider membrane fringed all along with mica flakes, and stone scale plates over the shoulders',
       anatomy: ['wings', 'jaws', 'floating', 'claws', 'tail'],
     },
   ],

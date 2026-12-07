@@ -33,18 +33,22 @@ function pad(cx: number, cy: number, rx: number, ry: number, rim: number, rich =
   const veins: Prim[] = [];
   for (const a of rich ? [205, 250, 295, 335] : [215, 270, 325]) {
     const t = (a * Math.PI) / 180;
-    veins.push(
-      lw(`M${cx} ${cy}L${r(cx + Math.cos(t) * rx * 0.85)} ${r(cy - Math.sin(t) * ry * 0.85)}`, 0.6),
-    );
+    veins.push(lw(`M${cx} ${cy}L${r(cx + Math.cos(t) * rx * 0.85)} ${r(cy - Math.sin(t) * ry * 0.85)}`, 0.6));
   }
   return [
     el('extra', cx, cy + rim, rx, ry + 2),
     sub(el('accent', cx, cy, rx, ry), 0.5),
     mk(el('accent', cx, r(cy - ry * 0.55), r(rx * 0.92), Math.max(6, r(ry * 0.4)))),
     ...veins,
-    lw(`M${cx + r(rx * 0.25)} ${cy + ry + rim - 2}L${cx + r(rx * 0.3)} ${cy + r(ry * 0.4)}L${cx + r(rx * 0.37)} ${cy + ry + rim - 3}`, 0.9),
+    lw(
+      `M${cx + r(rx * 0.25)} ${cy + ry + rim - 2}L${cx + r(rx * 0.3)} ${cy + r(ry * 0.4)}L${cx + r(rx * 0.37)} ${cy + ry + rim - 3}`,
+      0.9,
+    ),
     ...(rich ? [-0.75, -0.4, 0.6, 0.85] : [-0.6, 0, 0.7]).map((u) =>
-      lw(`M${r(cx + u * rx)} ${r(cy + ry * Math.sqrt(1 - u * u) + 1)}L${r(cx + u * rx)} ${r(cy + ry * Math.sqrt(1 - u * u) + rim)}`, 0.6),
+      lw(
+        `M${r(cx + u * rx)} ${r(cy + ry * Math.sqrt(1 - u * u) + 1)}L${r(cx + u * rx)} ${r(cy + ry * Math.sqrt(1 - u * u) + rim)}`,
+        0.6,
+      ),
     ),
   ];
 }
@@ -77,7 +81,16 @@ const paddle = (x: number, y: number, rx: number, ry: number, rot: number) =>
   );
 
 /** A fore flipper: a paddle with three pale nails at its tip. */
-const flipper = (id: string, bone: 'legFN' | 'legFF', z: number, x0: number, y0: number, x1: number, y1: number, w: number) =>
+const flipper = (
+  id: string,
+  bone: 'legFN' | 'legFF',
+  z: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  w: number,
+) =>
   pc(
     id,
     bone,
@@ -98,8 +111,14 @@ const head = (x: number, y: number, s: number) =>
     ...muzzle('base', r(x + s * 0.74), r(y + s * 0.3), r(s * 0.6), r(s * 0.54), { rot: 14, mouth: false }),
     sub(el('second', r(x + s * 0.5), r(y + s * 0.78), r(s * 0.36), r(s * 0.2), 8), 0.45),
     lw(`M${r(x + s * 0.98)} ${r(y - s * 0.08)}q${r(s * 0.1)} ${r(-s * 0.08)} ${r(s * 0.2)} 0`, 0.8),
-    lw(`M${r(x + s * 0.9)} ${r(y + s * 0.4)}Q${r(x + s * 0.98)} ${r(y + s * 0.6)} ${r(x + s * 0.9)} ${r(y + s * 0.78)}`, 0.7),
-    lw(`M${r(x + s * 0.4)} ${r(y + s * 0.74)}Q${r(x + s * 0.7)} ${r(y + s * 0.86)} ${r(x + s * 1.02)} ${r(y + s * 0.62)}`, 0.8),
+    lw(
+      `M${r(x + s * 0.9)} ${r(y + s * 0.4)}Q${r(x + s * 0.98)} ${r(y + s * 0.6)} ${r(x + s * 0.9)} ${r(y + s * 0.78)}`,
+      0.7,
+    ),
+    lw(
+      `M${r(x + s * 0.4)} ${r(y + s * 0.74)}Q${r(x + s * 0.7)} ${r(y + s * 0.86)} ${r(x + s * 1.02)} ${r(y + s * 0.62)}`,
+      0.8,
+    ),
   );
 
 const mirepad = form({
@@ -108,6 +127,7 @@ const mirepad = form({
   plan: 'pinniped',
   cls: 'm',
   palette,
+  batch: 'P09',
   pieces: [
     flipper('flipperF', 'legFF', 1, 36, -36, 58, -4, 18),
     paddle(-104, -40, 28, 16, -18),
@@ -155,8 +175,24 @@ function flower(x: number, y: number, s: number): Prim[] {
     [-90, 1.2],
   ] as const) {
     const t = (a * Math.PI) / 180;
-    petals.push(sub(lf('second', x, y, r(x + Math.cos(t) * s * l), r(y + Math.sin(t) * s * l), r(s * 0.5), 0), 0.45));
-    if (l > 1) petals.push(sub(lf('extra', r(x + Math.cos(t) * s * l * 0.5), r(y + Math.sin(t) * s * l * 0.5), r(x + Math.cos(t) * s * l), r(y + Math.sin(t) * s * l), r(s * 0.3), 0), 0.4));
+    petals.push(
+      sub(lf('second', x, y, r(x + Math.cos(t) * s * l), r(y + Math.sin(t) * s * l), r(s * 0.5), 0), 0.45),
+    );
+    if (l > 1)
+      petals.push(
+        sub(
+          lf(
+            'extra',
+            r(x + Math.cos(t) * s * l * 0.5),
+            r(y + Math.sin(t) * s * l * 0.5),
+            r(x + Math.cos(t) * s * l),
+            r(y + Math.sin(t) * s * l),
+            r(s * 0.3),
+            0,
+          ),
+          0.4,
+        ),
+      );
   }
   return [ca('accent', x, y + 2, x - 4, y + 40, 6, 6), el('second', x, y, s * 0.55, s * 0.3), ...petals];
 }
@@ -167,6 +203,7 @@ const mirebloom = form({
   plan: 'pinniped',
   cls: 'xl',
   palette,
+  batch: 'P09',
   pieces: [
     flipper('flipperF', 'legFF', 1, 44, -40, 66, -4, 20),
     paddle(-106, -44, 26, 16, -20),

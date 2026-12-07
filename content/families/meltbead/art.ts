@@ -50,8 +50,14 @@ const ember = (cx: number, y: number, glow: number, tongues: number[][]): Prim[]
 function seams(g: Prim): Prim[] {
   const [x = 0, y = 0, rx = 0, ry = 0] = g.d as number[];
   return [
-    lw(`M${r(x + rx * 0.45)} ${r(y - ry * 0.85)}Q${r(x + rx * 0.62)} ${r(y - ry * 0.4)} ${r(x + rx * 0.56)} ${y}`, 0.7),
-    lw(`M${r(x - rx * 0.9)} ${r(y - ry * 0.25)}Q${r(x - rx * 0.2)} ${r(y - ry * 0.5)} ${r(x + rx * 0.45)} ${r(y - ry * 0.3)}`, 0.6),
+    lw(
+      `M${r(x + rx * 0.45)} ${r(y - ry * 0.85)}Q${r(x + rx * 0.62)} ${r(y - ry * 0.4)} ${r(x + rx * 0.56)} ${y}`,
+      0.7,
+    ),
+    lw(
+      `M${r(x - rx * 0.9)} ${r(y - ry * 0.25)}Q${r(x - rx * 0.2)} ${r(y - ry * 0.5)} ${r(x + rx * 0.45)} ${r(y - ry * 0.3)}`,
+      0.6,
+    ),
   ];
 }
 
@@ -107,6 +113,7 @@ const meltbead = form({
   plan: 'shelled',
   cls: 'xs',
   palette,
+  batch: 'P09',
   pieces: [
     pc('antF', 'head', 1, ...antenna(80, -74, 92, -100, 116, -108)),
     pc('legsF', 'legFF', 1, ...legs([36, 0, -36], -40, 26, 5)),
@@ -151,6 +158,7 @@ const meltdome = form({
   plan: 'shelled',
   cls: 's',
   palette,
+  batch: 'P09',
   pieces: [
     pc('antF', 'head', 1, ...antenna(96, -64, 104, -90, 124, -100)),
     pc('legsF', 'legFF', 1, ...legs([50, 4, -46], -42, 28, 5.5)),
@@ -196,7 +204,25 @@ const meltdome = form({
 
 /** The vented crown: a stepped gold plate on the dome top with three dark vent slits. */
 const crown = (x: number, y: number): Prim[] => [
-  po('base', x - 44, y, x - 36, y - 14, x - 24, y - 14, x - 20, y - 26, x + 20, y - 26, x + 24, y - 14, x + 36, y - 14, x + 44, y),
+  po(
+    'base',
+    x - 44,
+    y,
+    x - 36,
+    y - 14,
+    x - 24,
+    y - 14,
+    x - 20,
+    y - 26,
+    x + 20,
+    y - 26,
+    x + 24,
+    y - 14,
+    x + 36,
+    y - 14,
+    x + 44,
+    y,
+  ),
   sub(rr4(x, y - 30), 0.45),
   ...[-14, 0, 14].map((o) => sub(ca('extra', x + o, y - 8, x + o, y - 18, 5, 5), 0.4)),
 ];
@@ -208,19 +234,13 @@ const meltlantern = form({
   plan: 'shelled',
   cls: 'm',
   palette,
+  batch: 'P09',
   pieces: [
     pc('antF', 'head', 1, ...antenna(92, -82, 100, -108, 118, -122)),
     pc('legsF', 'legFF', 1, ...legs([50, 4, -46], -54, 30, 6)),
     under(-70, 80, -54),
     pc('head', 'head', 2, ...head(88, -68, 33)),
-    px(
-      'crown',
-      'body',
-      2,
-      { role: 'feature' },
-      ...crown(0, -196),
-      lw('M-30 -206L30 -206', 0.6),
-    ),
+    px('crown', 'body', 2, { role: 'feature' }, ...crown(0, -196), lw('M-30 -206L30 -206', 0.6)),
     px(
       'dome',
       'body',

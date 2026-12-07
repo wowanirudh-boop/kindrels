@@ -112,10 +112,15 @@ const head = (x: number, y: number, s: number) => [
   ),
 ];
 
-const walk = (fill: Slot, a: XY[], b: XY[], r: number) => [
-  ...jointLeg(fill, a, r, { hook: fill === 'base' ? 'second' : undefined }),
-  ...jointLeg(fill, b, r, { hook: fill === 'base' ? 'second' : undefined }),
-];
+/** Two jointed walking legs: `n` holds hip, knee and foot (x, y) of the first leg, then of the second. */
+const walk = (fill: Slot, n: number[], r: number) => {
+  const pt = (i: number): XY => [n[i] as number, n[i + 1] as number];
+  const hook = fill === 'base' ? 'second' : undefined;
+  return [
+    ...jointLeg(fill, [pt(0), pt(2), pt(4)], r, { hook }),
+    ...jointLeg(fill, [pt(6), pt(8), pt(10)], r, { hook }),
+  ];
+};
 
 const mortwig = form({
   id: 'mortwig',
@@ -131,20 +136,7 @@ const mortwig = form({
       'legBF',
       1,
       chit,
-      ...walk(
-        'extra',
-        [
-          [-6, -66],
-          [-48, -54],
-          [-80, -4],
-        ],
-        [
-          [6, -70],
-          [30, -54],
-          [44, -4],
-        ],
-        5.5,
-      ),
+      ...walk('extra', [-6, -66, -48, -54, -80, -4, 6, -70, 30, -54, 44, -4], 5.5),
     ),
     px(
       'tail',
@@ -156,26 +148,7 @@ const mortwig = form({
       ...veins([-6, -66], [-88, -176], 34, 36, 3),
     ),
     px('body', 'body', 3, chit, ca('base', -4, -64, 36, -140, 12, 9), lw('M6 -86L14 -96', 0.6)),
-    px(
-      'legs',
-      'legFN',
-      4,
-      chit,
-      ...walk(
-        'base',
-        [
-          [-4, -64],
-          [-36, -46],
-          [-58, -6],
-        ],
-        [
-          [8, -68],
-          [42, -48],
-          [66, -6],
-        ],
-        6,
-      ),
-    ),
+    px('legs', 'legFN', 4, chit, ...walk('base', [-4, -64, -36, -46, -58, -6, 8, -68, 42, -48, 66, -6], 6)),
     px('arm', 'armN', 5, chit, ...raptor([30, -128], [46, -98], [90, -136], 11)),
     px('head', 'head', 6, chit, ...head(50, -166, 30)),
   ],
@@ -226,20 +199,7 @@ const mortleaf = form({
       'legBF',
       1,
       chit,
-      ...walk(
-        'extra',
-        [
-          [-14, -70],
-          [-62, -58],
-          [-96, -4],
-        ],
-        [
-          [4, -74],
-          [30, -56],
-          [46, -4],
-        ],
-        6,
-      ),
+      ...walk('extra', [-14, -70, -62, -58, -96, -4, 4, -74, 30, -56, 46, -4], 6),
     ),
     px(
       'tail',
@@ -257,20 +217,7 @@ const mortleaf = form({
       'legFN',
       5,
       chit,
-      ...walk(
-        'base',
-        [
-          [-10, -74],
-          [-46, -52],
-          [-70, -6],
-        ],
-        [
-          [8, -78],
-          [44, -54],
-          [70, -6],
-        ],
-        6.5,
-      ),
+      ...walk('base', [-10, -74, -46, -52, -70, -6, 8, -78, 44, -54, 70, -6], 6.5),
     ),
     px('arm', 'armN', 6, chit, ...raptor([34, -146], [52, -116], [102, -150], 12)),
     px('head', 'head', 7, chit, ...head(58, -188, 30)),
@@ -321,20 +268,7 @@ const mortcloak = form({
       'legBF',
       2,
       chit,
-      ...walk(
-        'base',
-        [
-          [-14, -74],
-          [-62, -60],
-          [-98, -4],
-        ],
-        [
-          [4, -78],
-          [32, -58],
-          [48, -4],
-        ],
-        6.5,
-      ),
+      ...walk('base', [-14, -74, -62, -60, -98, -4, 4, -78, 32, -58, 48, -4], 6.5),
     ),
     px(
       'tail',
@@ -345,26 +279,7 @@ const mortcloak = form({
     ),
     px('body', 'body', 3, chit, ca('base', -4, -84, 36, -164, 14, 11)),
     px('shield', 'body', 4, { ...chit, role: 'hook' }, ...deadLeaf([-18, -82], [46, -190], 46, -4, 5)),
-    px(
-      'legs',
-      'legFN',
-      5,
-      chit,
-      ...walk(
-        'base',
-        [
-          [-10, -78],
-          [-46, -54],
-          [-72, -6],
-        ],
-        [
-          [8, -82],
-          [46, -56],
-          [72, -6],
-        ],
-        7,
-      ),
-    ),
+    px('legs', 'legFN', 5, chit, ...walk('base', [-10, -78, -46, -54, -72, -6, 8, -82, 46, -56, 72, -6], 7)),
     px('arm', 'armN', 6, chit, ...raptor([40, -156], [72, -140], [104, -196], 13)),
     px('head', 'head', 7, chit, ...head(56, -200, 30)),
   ],

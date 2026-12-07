@@ -20,7 +20,8 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     fighting: 'upright stance with clawed paws raised; heavy forearms in a guard at stage 2',
-    light: 'a golden chest crescent with short rays, growing into a sunburst of rays',
+    light:
+      'a glowing golden chest crescent with short rays, growing into a broad blaze with rays rising from its horns',
   },
   hook: 'the golden chest crescent that glows with rays',
   anchors: [
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting', 'light'],
       change:
-        'an upright fighter with heavy forearms raised in a guard; the crescent grows into a full sunburst',
+        'an upright fighter with heavy forearms raised in a guard; the crescent grows into a broad glowing blaze with a soft furred edge and short rays rising from its horns',
       anatomy: ['legs', 'hands', 'claws'],
     },
   ],

@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
   ci,
@@ -74,7 +74,7 @@ const root = (hip: XY, foot: number, t: number) => [
  * furred leaves, every other one with a silver-white fuzz tip; it fans from `c` over a0..a1.
  */
 const rosette = (c: XY, a0: number, a1: number, n: number, len: number, r: number) => {
-  const out = [];
+  const out: Prim[] = [];
   const ring = (fill: 'base' | 'second', m: number, l0: number, rr: number, pad: number, frost: boolean) => {
     for (let i = 0; i < m; i++) {
       const t = m === 1 ? 0.5 : i / (m - 1);
@@ -87,7 +87,13 @@ const rosette = (c: XY, a0: number, a1: number, n: number, len: number, r: numbe
         const uy = Math.sin(a);
         out.push(
           sub(
-            tuft('extra', [r1(tip[0] - ux * rr * 0.2), r1(tip[1] - uy * rr * 0.2)], [r1(tip[0] + ux * rr * 0.7), r1(tip[1] + uy * rr * 0.7)], 3, rr * 1.3),
+            tuft(
+              'extra',
+              [r1(tip[0] - ux * rr * 0.2), r1(tip[1] - uy * rr * 0.2)],
+              [r1(tip[0] + ux * rr * 0.7), r1(tip[1] + uy * rr * 0.7)],
+              3,
+              rr * 1.3,
+            ),
             0.4,
           ),
         );

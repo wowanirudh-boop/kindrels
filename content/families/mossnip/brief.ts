@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('mossnip'),
   version: 1,
   concept:
-    'A small raptor of the forest floor with a curled fiddlehead fern for a crest, fern fronds on its tail, moss on its back and a big sickle toe claw; it grows into a moss-maned dragon raptor with fern horns and a leaf-blade tail.',
+    'A small raptor of the forest floor with a curled fiddlehead fern for a crest, fern fronds on its tail, moss on its back and a big sickle toe claw; it grows into a moss-maned dragon raptor with fern-notched horns and a leaf-blade tail.',
   inspiration: [
     'small sickle-clawed raptor dinosaurs: a level body, a stiff tail, a raised killing claw on the second toe',
     'tree ferns and their curled fiddlehead shoots unrolling on the rainforest floor',
@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     grass: 'a curled fiddlehead fern crest, fern frond leaflets on the tail, moss tufts on the back',
-    dragon: 'a scaled raptor with a sickle claw and keen eyes, fern horns and a leaf-blade tail on the final stage',
+    dragon:
+      'a scaled raptor with a sickle claw and keen eyes, swept-back horns and a leaf-blade tail on the final stage',
   },
   hook: 'a curled fiddlehead fern crest on the back of the head',
   anchors: [
@@ -50,7 +51,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'dragon'],
       change:
-        'a larger dragon raptor: the moss grows into a mane, two fern fronds sweep back as horns and the tail fronds fuse into a leaf blade',
+        'a larger dragon raptor: the moss grows into a mane, two cream horns, notched like fern stalks, sweep back and the tail fronds fuse into a leaf blade',
       anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
     },
   ],

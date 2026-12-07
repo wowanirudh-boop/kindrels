@@ -12,7 +12,11 @@ export const brief: FamilyBrief = {
     'the caldera lava tubes of the Canopy Ruins and the ruin-builders’ lamp niches',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['the volcanic caldera lava tubes', 'the warm edges of the great sinkhole', 'lamp niches in the step-pyramid'],
+  habitats: [
+    'the volcanic caldera lava tubes',
+    'the warm edges of the great sinkhole',
+    'lamp niches in the step-pyramid',
+  ],
   plan: 'shelled',
   motion: 'breathe idle (the ember swells and dims); slam attack, dropping the dome',
   typeLogic:
@@ -20,14 +24,14 @@ export const brief: FamilyBrief = {
   palette: { base: '#F2B230', second: '#FFF1CF', accent: '#E8552A', extra: '#6A3A22' },
   typeCueSlot: 'accent',
   shapeCues: {
-    bug: 'six jointed dark legs with tarsal hooks, clubbed segmented antennae, a beetle head with mandibles tucked under a shield rim',
+    bug: 'six jointed gold legs with dark tarsal hooks, clubbed segmented antennae, a beetle head with mandibles tucked under a shield rim',
     fire: 'an orange-red flame core with a pale hot heart glowing inside the glass dome; a vented crown on the final form',
   },
   hook: 'a clear glass dome with a glowing ember inside it',
   anchors: [
     'molten-gold body and head under a pale glass dome',
     'the ember flame inside the dome',
-    'dark brown jointed legs and clubbed antennae',
+    'gold jointed legs and elbowed antennae with dark clubbed tips',
   ],
   eyes: 'small round bead eyes on a gold head that peeks out under the front of the dome',
   stages: [

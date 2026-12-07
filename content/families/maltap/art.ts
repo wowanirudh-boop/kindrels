@@ -11,13 +11,11 @@ import {
   mk,
   motion,
   muzzle,
-  pa,
   pc,
   po,
   provenance,
   px,
   sub,
-  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -32,8 +30,21 @@ type XY = [number, number];
 /** A huge bare ear: a rounded black leaf with a slate inner fold. */
 const ear = (b: XY, t: XY, w: number, bend: number): Prim[] => [
   lf('extra', b[0], b[1], t[0], t[1], w, bend),
-  mk(lf('base', r(b[0] + (t[0] - b[0]) * 0.15), r(b[1] + (t[1] - b[1]) * 0.15), r(b[0] + (t[0] - b[0]) * 0.92), r(b[1] + (t[1] - b[1]) * 0.92), r(w * 0.62), bend)),
-  lw(`M${r(b[0] + (t[0] - b[0]) * 0.3)} ${r(b[1] + (t[1] - b[1]) * 0.3)}Q${r((b[0] + t[0]) / 2 + bend)} ${r((b[1] + t[1]) / 2)} ${r(b[0] + (t[0] - b[0]) * 0.75)} ${r(b[1] + (t[1] - b[1]) * 0.75)}`, 0.6),
+  mk(
+    lf(
+      'base',
+      r(b[0] + (t[0] - b[0]) * 0.15),
+      r(b[1] + (t[1] - b[1]) * 0.15),
+      r(b[0] + (t[0] - b[0]) * 0.92),
+      r(b[1] + (t[1] - b[1]) * 0.92),
+      r(w * 0.62),
+      bend,
+    ),
+  ),
+  lw(
+    `M${r(b[0] + (t[0] - b[0]) * 0.3)} ${r(b[1] + (t[1] - b[1]) * 0.3)}Q${r((b[0] + t[0]) / 2 + bend)} ${r((b[1] + t[1]) / 2)} ${r(b[0] + (t[0] - b[0]) * 0.75)} ${r(b[1] + (t[1] - b[1]) * 0.75)}`,
+    0.6,
+  ),
 ];
 
 /**
@@ -87,8 +98,22 @@ const head = (x: number, y: number, s: number, extra: Prim[] = []) =>
     ci('base', x, y, s),
     mk(el('second', r(x + s * 0.35), r(y + s * 0.2), r(s * 0.7), r(s * 0.6))),
     ...muzzle('second', r(x + s * 0.9), r(y + s * 0.3), r(s * 0.42), r(s * 0.32), { nose: 'extra', rot: 10 }),
-    sub(po('second', r(x + s * 1.02), r(y + s * 0.5), r(x + s * 1.22), r(y + s * 0.5), r(x + s * 1.1), r(y + s * 0.92)), 0.45),
-    sub(tuft('base', [r(x - s * 0.3), r(y + s * 0.7)], [r(x - s * 0.5), r(y + s * 1.2)], 3, r(s * 0.8)), 0.45),
+    sub(
+      po(
+        'second',
+        r(x + s * 1.02),
+        r(y + s * 0.5),
+        r(x + s * 1.22),
+        r(y + s * 0.5),
+        r(x + s * 1.1),
+        r(y + s * 0.92),
+      ),
+      0.45,
+    ),
+    sub(
+      tuft('base', [r(x - s * 0.3), r(y + s * 0.7)], [r(x - s * 0.5), r(y + s * 1.2)], 3, r(s * 0.8)),
+      0.45,
+    ),
     ...extra,
   );
 
@@ -98,6 +123,7 @@ const maltap = form({
   plan: 'climber',
   cls: 's',
   palette,
+  batch: 'P09',
   pieces: [
     pc('earF', 'earF', 1, ...ear([28, -164], [0, -226], 56, -8)),
     pc('armF', 'armF', 1, ...arm([14, -106], [30, -62], [34, -16], 12), el('extra', 42, -8, 14, 8)),
@@ -105,11 +131,28 @@ const maltap = form({
       'legsF',
       'legBF',
       1,
-      ...limb({ hip: [-52, -82], knee: [-30, -54], ankle: [-48, -14], thigh: 18, shin: 10, fill: 'base', foot: 'paw', footFill: 'extra', claws: 'second', toes: 3 }),
+      ...limb({
+        hip: [-52, -82],
+        knee: [-30, -54],
+        ankle: [-48, -14],
+        thigh: 18,
+        shin: 10,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'extra',
+        claws: 'second',
+        toes: 3,
+      }),
     ),
     tail([-40, -100], [-58, -214], 52, -24, [
-      [[-84, -138], [-100, -142]],
-      [[-86, -176], [-102, -188]],
+      [
+        [-84, -138],
+        [-100, -142],
+      ],
+      [
+        [-86, -176],
+        [-102, -188],
+      ],
     ]),
     px(
       'body',
@@ -124,7 +167,18 @@ const maltap = form({
       'legs',
       'legBN',
       4,
-      ...limb({ hip: [-38, -78], knee: [-12, -50], ankle: [-28, -14], thigh: 20, shin: 11, fill: 'base', foot: 'paw', footFill: 'extra', claws: 'second', toes: 3 }),
+      ...limb({
+        hip: [-38, -78],
+        knee: [-12, -50],
+        ankle: [-28, -14],
+        thigh: 20,
+        shin: 11,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'extra',
+        claws: 'second',
+        toes: 3,
+      }),
     ),
     px(
       'arm',
@@ -162,6 +216,7 @@ const malomen = form({
   plan: 'climber',
   cls: 'm',
   palette,
+  batch: 'P09',
   pieces: [
     pc('earF', 'earF', 1, ...ear([24, -186], [-14, -252], 62, -8)),
     pc('armF', 'armF', 1, ...arm([10, -120], [28, -66], [32, -16], 13), el('extra', 40, -8, 15, 8)),
@@ -169,11 +224,28 @@ const malomen = form({
       'legsF',
       'legBF',
       1,
-      ...limb({ hip: [-54, -84], knee: [-30, -54], ankle: [-50, -14], thigh: 19, shin: 11, fill: 'base', foot: 'paw', footFill: 'extra', claws: 'second', toes: 3 }),
+      ...limb({
+        hip: [-54, -84],
+        knee: [-30, -54],
+        ankle: [-50, -14],
+        thigh: 19,
+        shin: 11,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'extra',
+        claws: 'second',
+        toes: 3,
+      }),
     ),
     tail([-40, -104], [-64, -224], 56, -26, [
-      [[-86, -140], [-102, -146]],
-      [[-90, -184], [-106, -198]],
+      [
+        [-86, -140],
+        [-102, -146],
+      ],
+      [
+        [-90, -184],
+        [-106, -198],
+      ],
     ]),
     px(
       'body',
@@ -187,7 +259,18 @@ const malomen = form({
       'legs',
       'legBN',
       4,
-      ...limb({ hip: [-38, -80], knee: [-10, -50], ankle: [-28, -14], thigh: 21, shin: 12, fill: 'base', foot: 'paw', footFill: 'extra', claws: 'second', toes: 3 }),
+      ...limb({
+        hip: [-38, -80],
+        knee: [-10, -50],
+        ankle: [-28, -14],
+        thigh: 21,
+        shin: 12,
+        fill: 'base',
+        foot: 'paw',
+        footFill: 'extra',
+        claws: 'second',
+        toes: 3,
+      }),
     ),
     px(
       'mane',

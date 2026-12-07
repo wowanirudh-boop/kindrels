@@ -97,19 +97,20 @@ const mushrime = form({
   k: 0.96,
 });
 
-/** Hoarfrost: faceted crystal spikes on the top tier. */
+/** Hoarfrost: big faceted crystal spikes (glossy ice) on the top tier, each with a facet seam. */
 const hoar = (cx: number, top: number) => {
   const out = [];
   const spikes: [number, number, number][] = [
-    [-34, 26, -30],
-    [-12, 40, -10],
-    [12, 34, 12],
-    [32, 24, 32],
+    [-52, 34, -40],
+    [-24, 58, -14],
+    [4, 70, 4],
+    [30, 54, 18],
+    [54, 32, 40],
   ];
   for (const [dx, h, lean] of spikes) {
     const x = cx + dx;
-    const y = top + 6 + Math.abs(dx) * 0.25;
-    out.push(sub(po('extra', x - 9, y, x + lean * 0.35, y - h, x + 9, y), 0.45));
+    const y = top + 10 + Math.abs(dx) * 0.4;
+    out.push(sub(po('base', x - 12, y, x + lean * 0.4, y - h, x + 12, y), 0.45));
   }
   return out;
 };
@@ -123,54 +124,56 @@ const mushfrost = form({
   palette,
   surface: 'matte',
   pieces: [
-    pc('feet', 'legFN', 1, ...foot(-30, 28), ...foot(30, 28)),
-    pc('armF', 'armF', 1, ...arm(-34, -84, -60, -60)),
+    pc('feet', 'legFN', 1, ...foot(-34, 32), ...foot(34, 32)),
+    pc('armF', 'armF', 1, ...arm(-38, -78, -68, -52)),
     px(
       'stem',
       'body',
       2,
-      { belly: { fill: 'extra', depth: 0.16 } },
-      rr('second', 0, -82, 84, 140, 36),
-      ln('M-8 -62Q4 -54 16 -62'),
-      lw('M-30 -130Q-38 -90 -28 -36', 0.6),
+      { belly: { fill: 'base', depth: 0.12 } },
+      rr('second', 0, -74, 92, 124, 40),
+      rr('second', 0, -230, 40, 40, 16),
+      ln('M-8 -52Q4 -44 16 -52'),
+      lw('M-34 -112Q-42 -80 -32 -34', 0.6),
     ),
-    pc('armN', 'armN', 3, ...arm(34, -82, 60, -58)),
-    px('gills', 'jaw', 3, { surface: 'matte' }, ...gills(0, 74, -150)),
+    pc('armN', 'armN', 3, ...arm(38, -76, 68, -50)),
+    px('gills', 'jaw', 3, { surface: 'matte' }, ...gills(0, 110, -140), el('accent', 0, -240, 64, 11)),
     px(
       'cap',
       'crest',
       4,
-      { surface: 'glossy', marking: { kind: 'spots', fill: 'second', n: 6, size: 0.14, seed: 5 } },
-      pa('base', capPath(0, 72, -200, -262)),
-      pa('base', capPath(0, 108, -148, -224)),
-      lw('M-60 -208Q-36 -218 -10 -222', 0.6),
-      ...hoar(0, -258),
+      { surface: 'glossy', marking: { kind: 'spots', fill: 'second', n: 7, size: 0.12, seed: 5 } },
+      pa('base', capPath(0, 150, -142, -226)),
+      pa('base', capPath(0, 88, -242, -300)),
+      lw('M-100 -196Q-64 -220 -16 -226', 0.6),
+      lw('M-50 -284Q-30 -296 -6 -298', 0.6),
+      ...hoar(0, -300),
     ),
     px(
       'icicles',
       'crest',
       5,
       { surface: 'glossy', role: 'hook' },
-      ...icicles(0, 108, -150, 7, 46),
-      ...icicles(0, 72, -202, 5, 24),
+      ...icicles(0, 150, -144, 9, 60),
+      ...icicles(0, 88, -244, 5, 30),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [-15, -108],
-      [15, -108],
+      [-17, -98],
+      [17, -98],
     ],
-    size: 24,
+    size: 30,
     iris: 'accent',
   },
-  head: [0, -110],
-  mouth: [4, -62],
-  center: [0, -110],
+  head: [0, -98],
+  mouth: [4, -52],
+  center: [0, -120],
   motion: motion('sway', 'slam', 0.35, 0.03),
   anatomy: ['legs', 'hands'],
-  hook: 'a two-tier frozen cap fringed with icicles and crowned with hoarfrost spikes',
-  k: 0.82,
+  hook: 'a grand two-tier frozen cap fringed with icicles and crowned with big hoarfrost spikes',
+  k: 0.6,
 });
 
 export default {

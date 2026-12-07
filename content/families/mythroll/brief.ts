@@ -12,7 +12,11 @@ export const brief: FamilyBrief = {
     'oracle stones and third-eye symbols of seers',
   ],
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
-  habitats: ['overgrown step-pyramid ruins', 'savanna at the forest edge', 'dry rock shelves above the great sinkhole'],
+  habitats: [
+    'overgrown step-pyramid ruins',
+    'savanna at the forest edge',
+    'dry rock shelves above the great sinkhole',
+  ],
   plan: 'round',
   motion: 'bob idle (rocking on its ball shell); pounce attack, rolling into the foe',
   typeLogic:
@@ -20,7 +24,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#C48BB0', second: '#F4E2E8', accent: '#5FE0D6', extra: '#7A4468' },
   typeCueSlot: 'accent',
   shapeCues: {
-    psychic: 'a glowing teal third-eye glyph on the head shield, with small rays; a large carved glowing eye on the final shell',
+    psychic:
+      'a glowing teal third-eye glyph on the head shield, with small rays; a large carved glowing eye on the final shell',
     rock: 'stone shell plates with seams, three bands carved with angular step glyphs, stepped plate edges',
   },
   hook: 'a ball-shaped shell of three glyph-carved bands',
@@ -38,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['psychic', 'rock'],
-      change: 'base: an armadillo half rolled into a ball of three glyph-carved bands, snout and feet peeking out',
+      change:
+        'base: an armadillo half rolled into a ball of three glyph-carved bands, snout and feet peeking out',
       anatomy: ['legs', 'shell', 'claws', 'tail'],
     },
     {
@@ -49,7 +55,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['psychic', 'rock'],
-      change: 'stands up on four clawed legs; the shell plates rise into a stepped dome with a large carved eye glyph that glows',
+      change:
+        'stands up on four clawed legs; the shell plates rise into a stepped dome with a large carved eye glyph that glows',
       anatomy: ['legs', 'shell', 'claws', 'tail'],
     },
   ],
