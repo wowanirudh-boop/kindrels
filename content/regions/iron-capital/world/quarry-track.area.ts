@@ -1,5 +1,5 @@
 /**
- * Quarry Track (track R7): the desert road from Grainhold to Quarrytown. The dune belt at the west end is deep sand (Dune Treads from Grainhold); scrub patches hold the walking habitat. An adit stair at the north-east leads down into the deep mines.
+ * Quarry Track (track R7): the desert road from Grainhold to Quarrytown. The dune belt at the west end is deep sand (slow going without the Dune Treads from Grainhold, but never a wall); scrub patches hold the walking habitat. An adit stair at the north-east leads down into the deep mines.
  */
 import { defineArea } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';

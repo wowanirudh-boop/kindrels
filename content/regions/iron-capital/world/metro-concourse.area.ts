@@ -9,7 +9,7 @@ export const AREA = defineArea({
   regionId: 'iron-capital',
   kind: 'underground',
   name: 'Metro concourse',
-  climate: 'plains',
+  climate: 'hot',
   legend: IRON_CAPITAL_LEGEND,
   ground: [
     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',

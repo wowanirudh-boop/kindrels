@@ -1,5 +1,5 @@
 /**
- * Grainhold (world-regions draft §9): the farm town on the plains. The co-op shed holds the Dune Treads (needed for the quarry road east); the fighting hall stands on the north-east block.
+ * Grainhold (world-regions draft §9): the farm town on the plains. The co-op shed holds the Dune Treads (for the deep sand on the quarry road east: slow without them); the fighting hall stands on the north-east block.
  */
 import { defineArea } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
