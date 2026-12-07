@@ -21,29 +21,6 @@ const family = 'mournloom';
 /** Deep indigo fur, dusty lilac face and palms, star-gold crystals (astra cue), violet facets. */
 const palette = { base: '#3E3A70', second: '#A49CCB', accent: '#F4DC8C', extra: '#8F6BE8' };
 const r1 = (v: number) => Math.round(v);
-/** The lattice field: an ellipse over the upper back, cut off below `floor`. */
-const F = { cx: -10, cy: -140, rx: 70, ry: 62, floor: -104 };
-
-/** One crystal thread across the lattice field at angle `deg`, offset `off` along its normal. */
-function thread(deg: number, off: number) {
-  const t = (deg * Math.PI) / 180;
-  const [ux, uy] = [Math.cos(t), -Math.sin(t)];
-  const [ox, oy] = [F.cx - uy * off, F.cy + ux * off];
-  // Ellipse chord: solve ((ox + s ux - cx)/rx)^2 + ((oy + s uy - cy)/ry)^2 = 1.
-  const A = (ux / F.rx) ** 2 + (uy / F.ry) ** 2;
-  const B = 2 * (((ox - F.cx) * ux) / F.rx ** 2 + ((oy - F.cy) * uy) / F.ry ** 2);
-  const Cc = ((ox - F.cx) / F.rx) ** 2 + ((oy - F.cy) / F.ry) ** 2 - 1;
-  const q = Math.sqrt(Math.max(0, B * B - 4 * A * Cc));
-  let s0 = (-B - q) / (2 * A);
-  let s1 = (-B + q) / (2 * A);
-  const atFloor = (F.floor - oy) / uy;
-  if (uy > 0) s1 = Math.min(s1, atFloor);
-  else s0 = Math.max(s0, atFloor);
-  const P = (s: number): [number, number] => [r1(ox + ux * s), r1(oy + uy * s)];
-  const top = uy < 0 ? P(s1) : P(s0);
-  return { prim: sub(ca('accent', ...P(s0), ...P(s1), 6, 6), 0.45), top };
-}
-
 /** A crystal prism standing out of the back at (x, y), leaning `lean` degrees off vertical. */
 function shard(at: [number, number], len: number, w: number, lean: number) {
   const [x, y] = at;
@@ -89,17 +66,36 @@ const arm = (sx: number, sy: number, ex: number, ey: number, fx: number, r: numb
   ...claws(
     'second',
     [
-      [fx - r * 0.1, -r * 0.45],
-      [fx - r * 0.5, -r * 0.4],
+      [fx + r * 0.6, -r * 1.0],
+      [fx + r * 0.85, -r * 0.6],
     ],
-    r * 1.3,
-    186,
-    0.5,
+    r * 1.5,
+    20,
+    0.7,
   ),
+  sub(tuft('base', [sx - r * 0.5, sy + 30], [sx - r * 1.4, sy + 46], 3, r * 1.2), 0.45),
 ];
 
-const warp = [-42, -14, 14, 42].map((o) => thread(60, o));
-const weft = [-42, -14, 14, 42].map((o) => thread(120, o));
+/** Crystals erupting along the spine of the hump (centre H, radius HR): angle off vertical, length, width. */
+const H: [number, number] = [-4, -140];
+const HR = 60;
+const at = (deg: number, r: number): [number, number] => {
+  const t = (deg * Math.PI) / 180;
+  return [r1(H[0] + Math.sin(t) * r), r1(H[1] - Math.cos(t) * r)];
+};
+const CR: [number, number, number][] = [
+  [-58, 34, 24],
+  [-32, 50, 28],
+  [-4, 64, 32],
+  [24, 48, 28],
+  [48, 32, 22],
+];
+const tips = CR.map(([d, l]) => at(d, HR + l));
+/** A glowing loom thread between two crystal tips. */
+const thread = (i: number, j: number) => {
+  const [a, b] = [tips[i] as [number, number], tips[j] as [number, number]];
+  return sub(ca('accent', a[0], a[1], b[0], b[1], 6.2, 6.2), 0.4);
+};
 
 const mournloom = form({
   id: 'mournloom',
@@ -131,7 +127,7 @@ const mournloom = form({
         fill: 'base',
         foot: 'paw',
         footFill: 'base',
-        toes: 3,
+        toes: 2,
         claws: 'second',
       }),
     ),
@@ -141,21 +137,22 @@ const mournloom = form({
       'body',
       2,
       {},
-      el('base', -20, -104, 92, 62),
+      el('base', -20, -104, 94, 62),
       ci('base', -4, -140, 66),
-      sub(tuft('base', [-64, -56], [-70, -24], 5, 70), 0.45),
+      sub(tuft('base', [-70, -54], [-78, -22], 5, 66), 0.45),
+      sub(tuft('base', [4, -48], [8, -22], 4, 50), 0.45),
+      ...[-74, -45, -18, 10, 36].map((d) => sub(tuft('base', at(d, 58), at(d, 80), 3, 30), 0.45)),
     ),
     px(
-      'lattice',
+      'crystals',
       'body',
       3,
       { role: 'hook' },
-      ...warp.map((t) => t.prim),
-      ...weft.map((t) => t.prim),
-      ...shard(warp[1]?.top ?? [0, 0], 34, 22, 30),
-      ...shard(warp[2]?.top ?? [0, 0], 44, 24, 4),
-      ...shard(weft[2]?.top ?? [0, 0], 34, 22, -34),
-      spark(-8, -246, 14),
+      thread(0, 2),
+      thread(1, 3),
+      thread(2, 4),
+      ...CR.flatMap(([d, l, w]) => shard(at(d, HR - 8), l + 8, w, -d)),
+      spark(tips[2]?.[0] ?? 0, (tips[2]?.[1] ?? 0) - 12, 15),
     ),
     px(
       'leg',
@@ -181,27 +178,27 @@ const mournloom = form({
       'head',
       5,
       {},
-      ca('base', 46, -138, 88, -122, 40, 32),
-      el('base', 108, -110, 28, 44, -36),
+      ca('base', 44, -140, 90, -124, 44, 36),
+      el('base', 110, -106, 32, 52, -36),
       sub(
-        pa('second', 'M96 -110C114 -124 140 -108 148 -82C152 -66 144 -56 130 -58C114 -60 98 -80 94 -98Z'),
+        pa('second', 'M94 -112C116 -128 146 -110 154 -80C158 -62 148 -50 132 -52C114 -54 96 -78 92 -98Z'),
         0.5,
       ),
-      sub(el('base', 144, -76, 9, 7, -30), 0.4),
-      ln('M120 -62Q134 -64 142 -70'),
-      lw('M104 -92Q118 -84 128 -72', 0.6),
-      sub(tuft('base', [92, -144], [124, -126], 4, 32), 0.45),
-      sub(tuft('base', [70, -106], [76, -78], 3, 30), 0.45),
+      sub(el('base', 150, -74, 10, 8, -30), 0.4),
+      ln('M122 -56Q138 -58 148 -64'),
+      lw('M104 -90Q120 -80 132 -66', 0.6),
+      sub(tuft('base', [90, -150], [126, -132], 4, 36), 0.45),
+      sub(tuft('base', [70, -104], [78, -70], 4, 36), 0.45),
     ),
     px('arm', 'legFN', 6, {}, ...arm(50, -122, 80, -62, 78, 26)),
   ],
   eyes: {
     style: 'sleepy',
     at: [
-      [108, -114],
-      [124, -110],
+      [110, -116],
+      [128, -111],
     ],
-    size: 23.5,
+    size: 26,
     iris: 'accent',
     tilt: -0.5,
   },
@@ -210,7 +207,7 @@ const mournloom = form({
   center: [-14, -120],
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
-  hook: 'a woven lattice of star-gold crystal threads across the hunched back, crystal shards standing where they cross',
+  hook: 'a ridge of star-gold crystals erupting through the fur of the hunched back, joined tip to tip by glowing loom threads',
   batch: 'P09',
   k: 0.83,
   dx: -6,

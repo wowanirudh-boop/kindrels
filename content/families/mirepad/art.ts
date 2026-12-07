@@ -53,11 +53,19 @@ function pad(cx: number, cy: number, rx: number, ry: number, rim: number, rich =
   ];
 }
 
-/** A short lily stalk rooting into the back, with trailing water roots draped over the flank. */
-const stalk = (x: number, y0: number, y1: number, w: number, roots = 4): Prim[] => [
+/** A short lily stalk rooting into the back, behind the body's back line. */
+const stalk = (x: number, y0: number, y1: number, w: number): Prim[] => [
   ca('accent', x, y0, x + 2, y1, w, w * 0.8),
-  sub(tuft('accent', [x - 6, y0 - 4], [x - 14, y0 + 26], roots, roots * 9), 0.45),
 ];
+
+/** Water roots draped from the pad's base over the flank (drawn over the body). */
+const roots = (pts: [number, number, number][]) =>
+  pc(
+    'roots',
+    'body',
+    4,
+    ...pts.map(([x, y, n]) => sub(tuft('accent', [x - 6, y - 4], [x - 14, y + 26], n, n * 9), 0.45)),
+  );
 
 /** The manatee body: a tube from tail stock to neck, a pale belly, skin folds. */
 const body = (pts: T, folds: string[]) =>
@@ -141,7 +149,8 @@ const mirepad = form({
       ],
       ['M60 -84Q66 -64 62 -44', 'M-40 -72Q-36 -56 -40 -40'],
     ),
-    px('pad', 'crest', 4, { role: 'hook' }, ...stalk(-8, -90, -108, 9), ...pad(-8, -112, 72, 18, 12)),
+    px('pad', 'crest', 2, { role: 'hook' }, ...stalk(-8, -80, -100, 9), ...pad(-8, -104, 72, 18, 12)),
+    roots([[-8, -90, 4]]),
     flipper('flipper', 'legFN', 6, 46, -34, 76, -4, 20),
     head(88, -56, 30),
   ],
@@ -220,14 +229,18 @@ const mirebloom = form({
     px(
       'garden',
       'crest',
-      4,
+      2,
       { role: 'hook' },
-      ...stalk(-50, -92, -114, 8, 3),
-      ...pad(-50, -118, 52, 13, 10, false),
-      ...stalk(18, -108, -130, 9),
-      ...pad(20, -134, 70, 17, 12),
+      ...stalk(-50, -86, -108, 8),
+      ...pad(-50, -112, 52, 13, 10, false),
+      ...stalk(18, -100, -122, 9),
+      ...pad(20, -126, 70, 17, 12),
     ),
-    px('bloom', 'crest', 5, { role: 'feature' }, ...flower(-18, -174, 40)),
+    roots([
+      [-50, -96, 3],
+      [18, -108, 4],
+    ]),
+    px('bloom', 'crest', 5, { role: 'feature' }, ...flower(-18, -166, 40)),
     flipper('flipper', 'legFN', 6, 52, -36, 82, -4, 22),
     head(86, -62, 35),
   ],
