@@ -34,8 +34,8 @@ function leg(fill: 'base' | 'extra', pts: XY[], r0: number, hair: boolean) {
   for (let i = 0; i + 1 < pts.length; i++) {
     const [ax, ay] = pts[i] as XY;
     const [bx, by] = pts[i + 1] as XY;
-    const ra = Math.max(5, r0 - i * 0.8);
-    const seg = ca(fill, ax, ay, bx, by, ra, Math.max(5, ra - 0.8));
+    const ra = Math.max(5.8, r0 - i * 0.6);
+    const seg = ca(fill, ax, ay, bx, by, ra, Math.max(5.8, ra - 0.6));
     out.push(i === 0 ? seg : sub(seg, 0.45));
     if (hair && i < 2) {
       const mx = (ax + bx) / 2;
@@ -80,7 +80,7 @@ const smoke = (x: number, y: number, s: number) => {
   const Q = (u: number, v: number) => `${r(x + u * s)} ${r(y + v * s)}`;
   return [
     pa(
-      'extra',
+      'second',
       `M${Q(14, 6)}C${Q(-14, -10)} ${Q(-4, -40)} ${Q(-26, -58)}C${Q(-36, -68)} ${Q(-24, -90)} ${Q(-38, -104)}C${Q(-6, -92)} ${Q(-12, -70)} ${Q(2, -60)}C${Q(6, -76)} ${Q(22, -84)} ${Q(18, -108)}C${Q(40, -84)} ${Q(34, -56)} ${Q(22, -40)}C${Q(30, -26)} ${Q(36, -10)} ${Q(30, 8)}Z`,
     ),
     sub(
@@ -137,22 +137,22 @@ const tenebrit = form({
           [
             [46, -80],
             [72, -146],
-            [102, -4],
+            [102, -6],
           ],
           [
             [34, -80],
             [30, -158],
-            [62, -4],
+            [62, -6],
           ],
           [
             [22, -80],
             [-28, -156],
-            [-70, -4],
+            [-70, -6],
           ],
           [
             [14, -78],
             [-74, -136],
-            [-116, -4],
+            [-116, -6],
           ],
         ],
         5,
@@ -182,28 +182,28 @@ const tenebrit = form({
             [50, -70],
             [86, -148],
             [112, -64],
-            [118, -4],
+            [118, -6],
           ],
           [
             [40, -74],
             [56, -162],
             [80, -70],
-            [86, -4],
+            [86, -6],
           ],
           [
             [22, -74],
             [-6, -164],
             [-36, -72],
-            [-44, -4],
+            [-44, -6],
           ],
           [
             [14, -70],
             [-50, -152],
             [-88, -64],
-            [-100, -4],
+            [-100, -6],
           ],
         ],
-        6.5,
+        6.2,
         true,
       ),
     ),
@@ -221,6 +221,8 @@ const tenebrit = form({
   head: [34, -64],
   mouth: [64, -26],
   center: [-20, -76],
+  k: 0.96,
+  dy: -3,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
   anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a soft wisp of soot smoke curling up from a velvety abdomen marked with magenta chevrons',
@@ -245,29 +247,29 @@ const tenebrach = form({
           [
             [52, -106],
             [84, -176],
-            [102, -4],
+            [102, -6],
           ],
           [
             [40, -106],
             [40, -186],
-            [64, -4],
+            [64, -6],
           ],
           [
             [28, -104],
             [-30, -184],
-            [-74, -4],
+            [-74, -6],
           ],
           [
             [20, -100],
             [-78, -160],
-            [-116, -4],
+            [-110, -6],
           ],
         ],
-        5.5,
+        5.6,
         false,
       ),
     ),
-    px('smoke', 'tail1', 2, { role: 'hook' }, ...smoke(-96, -150, 1.05), ...smoke(-62, -168, 0.7)),
+    px('smoke', 'tail1', 2, { role: 'hook' }, ...smoke(-92, -150, 0.85), ...smoke(-58, -170, 0.6)),
     pc(
       'legsR',
       'legBN',
@@ -279,16 +281,16 @@ const tenebrach = form({
             [30, -96],
             [-4, -196],
             [-40, -90],
-            [-50, -4],
+            [-50, -6],
           ],
           [
             [20, -92],
             [-60, -186],
-            [-100, -80],
-            [-110, -4],
+            [-96, -80],
+            [-104, -6],
           ],
         ],
-        7,
+        6.2,
         true,
       ),
     ),
@@ -312,28 +314,27 @@ const tenebrach = form({
         'base',
         [
           [
-            [62, -100],
-            [90, -178],
-            [118, -208],
+            [66, -104],
+            [104, -168],
+            [124, -214],
           ],
           [
-            [52, -102],
-            [70, -194],
-            [108, -152],
-            [118, -124],
+            [56, -110],
+            [70, -198],
+            [100, -236],
           ],
         ],
-        7.5,
+        6.6,
         true,
       ),
       ...claws(
         'extra',
         [
-          [118, -210],
-          [120, -126],
+          [124, -216],
+          [100, -238],
         ],
         12,
-        -40,
+        -60,
         0.3,
       ),
     ),
@@ -351,6 +352,7 @@ const tenebrach = form({
   head: [44, -92],
   mouth: [86, -40],
   center: [-20, -112],
+  k: 0.88,
   motion: motion('breathe', 'pounce', 0.45, 0.025),
   anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a raised velvety abdomen with magenta chevrons trailing two curling wisps of soot smoke',

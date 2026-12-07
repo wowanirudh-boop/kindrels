@@ -25,11 +25,11 @@ export const brief: FamilyBrief = {
   palette: { base: '#4A3558', second: '#B8D85A', accent: '#8CE04A', extra: '#2A2033' },
   typeCueSlot: 'accent',
   shapeCues: {
-    poison: 'round gland bulbs along the back and behind the eyes, toxic green spots',
+    poison: 'staggered lime warts along a dorsal ridge, a parotoid gland behind the eye, toxic green spots',
     dark: 'deep plum skin with an oily sheen, dark hooked claws, a low lurking crouch',
     grass: 'a moss mantle over the back with a crest of fern fronds and sprouts',
   },
-  hook: 'a row of lime poison-gland bulbs along the back (fern fronds on the garden branch)',
+  hook: 'a low dorsal ridge studded with staggered lime poison warts, with a lime parotoid gland behind the eye (fern fronds on the garden branch)',
   anchors: [
     'deep plum warty skin with toxic green spots and a lime belly',
     'flat newt head with a lime parotoid gland behind the eye',
@@ -44,7 +44,7 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison', 'dark'],
-      change: 'base: a small eft with big eyes, a raised head and a few lime gland bumps on its back',
+      change: 'base: a small eft with big eyes, a raised head and a short wart ridge on its back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -56,7 +56,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'dark'],
       change:
-        'longer and lower; the glands join into a dorsal crest and the first skin folds show on the flanks',
+        'longer, the tail raised in a warning arch; the wart ridge runs from neck to tail and the first skin fold shows on the flank',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -68,7 +68,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'dark'],
       change:
-        'a massive hellbender: loose skin folds hang along the flanks, the gland crest grows tall with toxic cores, heavy jaws',
+        'a massive hellbender: loose wrinkled skin folds along the flanks, a broad flat head with a wide mouth and heavy jaws, a higher wart ridge',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
