@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
   anchors: [
     'steel-blue bevelled carapace with a riveted copper seam',
     'eyes on short stalks above the shell front',
-    'pale jointed legs ending in a flattened swimming paddle',
+    'dark navy jointed legs with pointed tips, the last pair a flattened swimming paddle',
   ],
   eyes: 'bead, two, on short stalks, dark',
   stages: [

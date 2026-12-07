@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'dingwhelk';
 /** Periwinkle body, hammered brass shell, bronze bowl rims, pale striker pad. */
@@ -54,13 +54,24 @@ const ridge = (c: XY, r: number, a0: number, a1: number, w: number): Prim => {
  * A coiled brass shell tilted back over the body: spire whorls, the body whorl with its seam and
  * growth lines, and the aperture lip flaring into a bronze singing-bowl rim at the front.
  */
-function shell(c: XY, r: number, spire: [number, number, number][], ridges: [number, number, number][], lip: XY) {
+function shell(c: XY, r: number, spire: [number, number], ridges: [number, number, number][], lip: XY) {
+  const [len, seams] = spire;
+  const b = at(c, r * 0.55, 238);
+  const t = at(b, len, 242);
   return px(
     'shell',
     'body',
     3,
-    { surface: 'metal', role: 'hook', marking: { kind: 'spots', fill: 'accent', n: 8, size: 0.04, seed: 3 } },
-    ...spire.map(([x, y, s], i) => (i === 0 ? ci('second', x, y, s) : sub(ci('second', x, y, s), 0.5))),
+    { surface: 'metal', role: 'hook' },
+    lf('second', b[0], b[1], t[0], t[1], r * 0.95, 0),
+    ...Array.from({ length: seams }, (_, i) => {
+      const q = 0.5 + (0.4 * (i + 1)) / (seams + 1);
+      const m = at(b, len * q, 242);
+      const w = r * 0.5 * (1 - q) * 1.6;
+      const a = at(m, w, 152);
+      const z = at(m, w, 332);
+      return lw(`M${a[0]} ${a[1]}Q${r1(m[0] + 5)} ${r1(m[1] + 4)} ${z[0]} ${z[1]}`, 0.7);
+    }),
     el('second', c[0], c[1], r * 1.04, r, -15),
     spiral([c[0] - r * 0.18, c[1] - r * 0.16], r * 0.8, -30),
     ...[200, 240, 290].map((a) => {
@@ -74,13 +85,20 @@ function shell(c: XY, r: number, spire: [number, number, number][], ridges: [num
   );
 }
 
-/** The mantle skirt where the soft body meets the shell, with a scalloped skirt seam. */
-const mantle = (x0: number, x1: number, y: number) => {
-  const n = 5;
+/** The mantle: a soft fold where the body slides out under the lip, and the scalloped skirt seam. */
+const mantle = (x0: number, x1: number, y: number, lip: XY) => {
+  const n = 6;
   const step = (x1 - x0) / n;
   let d = `M${x0} ${y}`;
-  for (let i = 0; i < n; i++) d += `Q${r1(x0 + step * (i + 0.5))} ${y + 7} ${r1(x0 + step * (i + 1))} ${y}`;
-  return px('mantle', 'body', 4, { surface: 'glossy' }, sub(ca('base', x0, y - 2, x1, y - 4, 7, 7), 0.5), lw(d, 0.6));
+  for (let i = 0; i < n; i++) d += `Q${r1(x0 + step * (i + 0.5))} ${y + 6} ${r1(x0 + step * (i + 1))} ${y}`;
+  return px(
+    'mantle',
+    'body',
+    4,
+    { surface: 'glossy' },
+    sub(el('base', lip[0] + 10, lip[1] + 26, 22, 11, -40), 0.5),
+    lw(d, 0.6),
+  );
 };
 
 /** Head with two ringed eye stalks (bulb tips carry the eyes), a feeler and a mouth. */
@@ -132,8 +150,8 @@ const dingwhelk = form({
       ],
       [-100, 56],
     ),
-    shell([-22, -92], 54, [[-66, -134, 22]], [], [28, -64]),
-    mantle(-80, 34, -36),
+    shell([-22, -92], 54, [60, 0], [], [28, -64]),
+    mantle(-90, 10, -30, [28, -64]),
     head(90, -90, 30, [
       [80, -152],
       [114, -146],
@@ -176,8 +194,8 @@ const dinbellow = form({
       ],
       [-116, 60],
     ),
-    shell([-30, -100], 62, [[-80, -150, 26]], [[1.0, 190, 300]], [26, -66]),
-    mantle(-94, 30, -38),
+    shell([-30, -100], 62, [86, 1], [[1.0, 190, 300]], [26, -66]),
+    mantle(-106, 4, -32, [26, -66]),
     head(102, -126, 28, [
       [90, -188],
       [124, -180],
@@ -240,18 +258,14 @@ const dingthrum = form({
     shell(
       [-20, -104],
       64,
-      [
-        [-70, -170, 34],
-        [-96, -214, 22],
-        [-110, -242, 13],
-      ],
+      [140, 3],
       [
         [1.0, 185, 300],
         [0.62, 200, 320],
       ],
       [38, -72],
     ),
-    mantle(-86, 42, -42),
+    mantle(-90, 16, -38, [38, -72]),
     head(112, -118, 32, [
       [100, -186],
       [136, -176],
@@ -267,6 +281,7 @@ const dingthrum = form({
   batch: 'p03',
   k: 0.76,
   dx: -2,
+  dy: -2,
 });
 
 export default {

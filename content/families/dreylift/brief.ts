@@ -28,7 +28,7 @@ export const brief: FamilyBrief = {
     'big dark round eyes and short rounded ears',
     'a flat, bushy rudder tail',
   ],
-  eyes: 'round, two, large and dark (a night glider), with a cream eye ring of fur',
+  eyes: 'round, two, large and dark (a night glider); a cream muzzle with a dark nose and two pale incisors',
   stages: [
     {
       formId: formId('dreylift'),
@@ -38,7 +38,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['air'],
       change:
-        'base: a young flying squirrel pushing off from the ground, arms reaching up, the membrane half-spread under them',
+        'base: a young flying squirrel standing up on its hind feet, arms raised wide, the membrane spread from wrist to ankle on both sides to catch the lift',
       anatomy: ['wings', 'jaws', 'legs', 'tail', 'claws'],
     },
     {

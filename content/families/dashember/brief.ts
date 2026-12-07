@@ -29,7 +29,7 @@ export const brief: FamilyBrief = {
     'dark legs and broad dark clawed paws',
     'ember-ringed tail with a flame tip',
   ],
-  eyes: 'round, two, dark irises under russet tear stripes; a small dark nose on a white muzzle',
+  eyes: 'round (Dashember) then stern (Dashbrawler), two, dark, above russet tear stripes; a small dark nose on a white muzzle',
   stages: [
     {
       formId: formId('dashember'),
