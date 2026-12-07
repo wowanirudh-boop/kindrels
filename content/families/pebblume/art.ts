@@ -234,14 +234,7 @@ const pebbastral = form({
   palette,
   surface: 'stone',
   pieces: [
-    px(
-      'ringB',
-      'tail1',
-      0,
-      { surface: 'metal' },
-      orbit(-8, -138, 86, 22, -6, 180, 360, 11),
-      ci('extra', -90, -144, 15),
-    ),
+    px('ringB', 'tail1', 0, { surface: 'metal' }, orbit(-8, -138, 86, 22, -6, 180, 360, 11)),
     px(
       'legsF',
       'legBF',
@@ -308,6 +301,7 @@ const pebbastral = form({
       { surface: 'metal', role: 'feature' },
       orbit(-8, -138, 86, 22, -6, 0, 180, 11),
       ci('extra', 50, -126, 15),
+      ci('extra', -92, -134, 14),
     ),
   ],
   eyes: {

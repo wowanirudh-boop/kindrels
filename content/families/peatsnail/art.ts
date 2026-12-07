@@ -1,5 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, mk, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'peatsnail';
 /** Umber peat shell, pale clay-cream snail skin, grass green tufts, dark peat roots and strata. */
@@ -11,11 +11,11 @@ type XY = [number, number];
 const grass = (pts: [number, number, number, number][]) =>
   pts.map(([x, y, h, w]) => tuft('accent', [x, y], [x + h * 0.15, y - h], 4, w, false));
 
-/** Dangling roots: dark strands of two kinked segments each. */
+/** Dangling roots: a dark root knot under the clod and fine wavy strands hanging from it. */
 const roots = (pts: [number, number, number, number][]) =>
   pts.flatMap(([x, y, len, bend]) => [
-    sub(ca('extra', x, y, r1(x + bend), r1(y + len * 0.55), 6, 5.5), 0.45),
-    sub(ca('extra', r1(x + bend), r1(y + len * 0.55), r1(x - bend * 0.3), r1(y + len), 5.5, 5.2), 0.45),
+    sub(el('extra', x, y + 2, 9, 6.5), 0.45),
+    lw(`M${x} ${y + 4}Q${x + bend} ${r1(y + len * 0.45)} ${x - bend * 0.2} ${r1(y + len * 0.7)}T${r1(x + bend * 0.5)} ${y + len}`, 1.2),
   ]);
 
 /** A spiral whorl drawn into the side of the clod: the shell's growth line. */
@@ -48,7 +48,7 @@ const peatsnail = form({
       'body',
       1,
       { surface: 'gel', belly: { fill: 'base', depth: 0.14 } },
-      pa('second', 'M-104 -4Q-112 -20 -88 -26L56 -40Q74 -42 82 -26L92 -8Q60 0 -90 0Q-102 0 -104 -4Z'),
+      pa('second', 'M-128 -3Q-116 -18 -88 -26L56 -40Q74 -42 82 -26L92 -8Q60 0 -90 0Z'),
       lw('M-70 -10Q-10 -16 60 -12', 0.6),
       lw('M30 -30L34 -20', 0.55),
       lw('M50 -32L54 -22', 0.55),
@@ -71,20 +71,25 @@ const peatsnail = form({
       { surface: 'stone', role: 'hook' },
       pa(
         'base',
-        'M-124 -32L64 -32Q76 -70 58 -104Q46 -134 22 -146Q4 -162 -22 -160Q-48 -168 -66 -152Q-104 -136 -112 -96Q-126 -66 -124 -32Z',
+        'M-108 -32L64 -32Q76 -70 58 -104Q46 -134 22 -146Q4 -162 -22 -160Q-48 -168 -66 -152Q-98 -136 -104 -96Q-114 -66 -108 -32Z',
       ),
       mk(el('extra', -26, -170, 100, 30)),
-      lw('M-118 -62Q-70 -54 -30 -62Q20 -70 62 -60', 0.7),
+      lw('M-108 -62Q-70 -54 -30 -62Q20 -70 62 -60', 0.7),
       sub(ci('base', -24, -96, 32), 0.5),
       whorl(-24, -96, 28),
       sub(el('second', 30, -82, 8, 6.5), 0.45),
       sub(el('second', -86, -110, 7, 6), 0.45),
       sub(el('second', 16, -46, 7, 6), 0.45),
       ...roots([
-        [-118, -34, 30, -6],
-        [-104, -32, 22, 5],
-        [58, -34, 20, 5],
+        [-96, -34, 22, -6],
+        [-60, -32, 20, 5],
+        [50, -34, 18, 5],
       ]),
+    ),
+    pc(
+      'grass',
+      'crest',
+      4,
       ...grass([
         [-56, -152, 34, 32],
         [4, -150, 30, 28],
@@ -102,7 +107,7 @@ const peatsnail = form({
   head: [80, -60],
   mouth: [100, -40],
   center: [-20, -70],
-  k: 0.95,
+  k: 0.92,
   motion: motion('breathe', 'slam', 0.3, 0.02),
   anatomy: ['shell', 'noLegs', 'roots'],
   hook: 'a flat-bottomed clod of peat for a shell, with grass on top and roots hanging below',
