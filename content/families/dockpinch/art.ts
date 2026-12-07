@@ -17,8 +17,8 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'dockpinch';
-/** Steel-blue shell, pale legs and underside, copper seams and rivets, dark navy claw tips. */
-const palette = { base: '#5C8FA8', second: '#DCE6EA', accent: '#C47A44', extra: '#2E4A5C' };
+/** Steel-blue shell, dark navy legs and claw tips, copper seams and rivets, a pale underside. */
+const palette = { base: '#5C8FA8', second: '#2E4A5C', accent: '#C47A44', extra: '#DCE6EA' };
 const steel = { surface: 'metal' } as const;
 type XY = [number, number];
 
@@ -26,7 +26,7 @@ type XY = [number, number];
 const rivets = (pts: XY[], r = 6) => pts.map(([x, y]) => sub(ci('accent', x, y, r), 0.4));
 
 /** A walking leg: three jointed segments ending in a pointed dactyl. */
-function walk(pts: XY[], r: number, fill: 'base' | 'extra' = 'extra') {
+function walk(pts: XY[], r: number, fill: 'base' | 'second' = 'second') {
   const [h, k, f] = pts as [XY, XY, XY];
   const dx = (f[0] - k[0]) * 0.32;
   const foot: XY = [f[0] + dx, -2];
@@ -39,8 +39,8 @@ function walk(pts: XY[], r: number, fill: 'base' | 'extra' = 'extra') {
 
 /** A swimming paddle on the last leg: the leg and a flat oval paddle. */
 const paddle = (hip: XY, knee: XY, tip: XY, r: number) => [
-  ...jointLeg('extra', [hip, knee], r),
-  sub(lf('extra', knee[0], knee[1], tip[0], tip[1], r * 3, 4), 0.45),
+  ...jointLeg('second', [hip, knee], r),
+  sub(lf('second', knee[0], knee[1], tip[0], tip[1], r * 3, 4), 0.45),
   lw(
     `M${knee[0]} ${knee[1]}L${Math.round((knee[0] + tip[0] * 2) / 3)} ${Math.round((knee[1] + tip[1] * 2) / 3)}`,
     0.6,
@@ -63,9 +63,9 @@ function crusher(sh: XY, wr: XY, c: XY, s: number) {
       [x - s * 0.22, y + s * 0.38],
     ]),
     lf('base', x + s * 0.5, y + s * 0.3, x + s * 1.6, y + s * 0.1, s * 0.6, 4),
-    sub(lf('extra', x + s * 1.15, y + s * 0.18, x + s * 1.62, y + s * 0.1, s * 0.42, 2), 0.4),
+    sub(lf('second', x + s * 1.15, y + s * 0.18, x + s * 1.62, y + s * 0.1, s * 0.42, 2), 0.4),
     lf('base', x + s * 0.4, y - s * 0.4, x + s * 1.55, y - s * 0.46, s * 0.56, -10),
-    sub(lf('extra', x + s * 1.1, y - s * 0.5, x + s * 1.56, y - s * 0.46, s * 0.42, -2), 0.4),
+    sub(lf('second', x + s * 1.1, y - s * 0.5, x + s * 1.56, y - s * 0.46, s * 0.42, -2), 0.4),
     lw(
       `M${Math.round(x + s * 0.8)} ${Math.round(y - s * 0.22)}l${Math.round(s * 0.12)} ${Math.round(s * 0.14)}`,
       0.7,
@@ -89,7 +89,7 @@ const nipper = (sh: XY, c: XY, s: number) => [
   ca('base', sh[0], sh[1], c[0], c[1], s * 0.34, s * 0.3),
   el('base', c[0], c[1], s * 0.7, s * 0.5, -20),
   lf('base', c[0] + s * 0.3, c[1] - s * 0.2, c[0] + s * 1.3, c[1] - s * 0.5, s * 0.46, -4),
-  lf('extra', c[0] + s * 0.4, c[1] + s * 0.1, c[0] + s * 1.25, c[1] - s * 0.1, s * 0.46, 4),
+  lf('second', c[0] + s * 0.4, c[1] + s * 0.1, c[0] + s * 1.25, c[1] - s * 0.1, s * 0.46, 4),
 ];
 
 /** Eye stalks rising from the shell front. */
@@ -132,7 +132,7 @@ const dockpinch = form({
       'body',
       'body',
       3,
-      { ...steel, belly: { fill: 'second', depth: 0.3 } },
+      { ...steel, belly: { fill: 'extra', depth: 0.3 } },
       pa('base', 'M-78 -72L-68 -106Q-40 -124 -4 -124Q36 -124 60 -108L72 -76Q60 -50 -4 -48Q-66 -50 -78 -72Z'),
       sub(ca('accent', -12, -122, -16, -54, 6, 6), 0.45),
       ...rivets([
@@ -203,7 +203,7 @@ const dockpinch = form({
 
 /** A barnacle bolt: a squat cone with a copper cap ring. */
 const bolt = (x: number, y: number, s: number) => [
-  sub(po('extra', x - s, y, x - s * 0.55, y - s * 1.3, x + s * 0.55, y - s * 1.3, x + s, y), 0.5),
+  sub(po('second', x - s, y, x - s * 0.55, y - s * 1.3, x + s * 0.55, y - s * 1.3, x + s, y), 0.5),
   sub(el('accent', x, y - s * 1.3, s * 0.62, Math.max(6, s * 0.42)), 0.4),
 ];
 
@@ -241,7 +241,7 @@ const dockrivet = form({
       'body',
       'body',
       3,
-      { ...steel, belly: { fill: 'second', depth: 0.22 } },
+      { ...steel, belly: { fill: 'extra', depth: 0.22 } },
       pa('base', 'M-84 -76L-78 -126Q-46 -160 -2 -162Q44 -160 68 -132L80 -84Q64 -54 -2 -52Q-68 -54 -84 -76Z'),
       sub(po('base', -78, -118, -46, -148, -2, -154, 44, -148, 72, -120, 76, -102, -82, -98), 0.45),
       sub(ca('accent', -84, -100, 78, -104, 6, 6), 0.45),

@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   motion: 'breathes and strikes with the big claw; Dockrivet slams it down',
   typeLogic:
     'Metal: its shell plates are joined by riveted copper seams, like dock ironwork; on Dockrivet the whole carapace is hammered hull plate with bolt heads. Water: a harbour crab that swims with flattened paddle legs.',
-  palette: { base: '#5C8FA8', second: '#DCE6EA', accent: '#C47A44', extra: '#2E4A5C' },
+  palette: { base: '#5C8FA8', second: '#2E4A5C', accent: '#C47A44', extra: '#DCE6EA' },
   typeCueSlot: 'accent',
   shapeCues: {
     metal: 'straight bevelled shell edges, copper seam bands, rows of round rivet heads and bolt rings',
