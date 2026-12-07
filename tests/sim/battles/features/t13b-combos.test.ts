@@ -173,7 +173,7 @@ describe('cooperative combos (Coordinate, doubles)', () => {
     };
   };
 
-  it('two allies’ moves that form a known combo resolve it: the second hits ×1.1 and the recipe applies', () => {
+  it('two allies’ moves that form a known combo resolve it: the second hits ×COOP_COMBO_POWER_MUL and the recipe applies', () => {
     const coop = run('hammer');
     const fallback = run('pound');
     expect(coop.coop).toEqual([

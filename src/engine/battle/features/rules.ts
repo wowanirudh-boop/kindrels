@@ -37,20 +37,28 @@ export type ReactionTrigger = ReactiveTrigger;
 /**
  * A tier-3 conditional combo whose condition holds when it resolves costs this share of its
  * stamina cost (rounded); otherwise it is a plain combo (track T13c; it used to hit harder).
+ * Smart-tier mirror runs: 0.8 wins 59% against the same pair as a plain combo (1.0: 53%,
+ * 0.6: 56%; 80 battles each).
  */
 export const CONDITIONAL_COMBO_COST_MUL = 0.8;
 /**
  * A tier-3 reactive combo costs this share of its stamina cost (rounded) when its trigger
- * fires; it is paid only then (track T13c; it used to rely on the ×0.7 windup numbers).
+ * fires; it is paid only then (track T13c). Smart-tier mirror runs: about 30% against the
+ * same pair as a plain combo whatever the share (1.0, 0.8, 0.6): it gives up its user's own
+ * action, so cost is not what holds it back.
  */
 export const REACTIVE_COMBO_COST_MUL = 0.8;
 
 /**
  * Coordinate's cooperative combo (doubles): when one ally's move and then the other ally's
  * move form a known combo, the second move hits ×this and the combo's effects apply; the
- * +15% fallback does not stack with it (tracks T13b, T13c; low balance confidence).
+ * +15% fallback does not stack with it (tracks T13b, T13c; low balance confidence). Its two
+ * moves were always full power, so the owner's combo rules do not change it much: it moves
+ * from 1.3 to 1.2, just above the fallback (below it, a recipe without effects would be worse
+ * than no recipe). The AI tiers never called Coordinate in T13c's doubles runs, so no
+ * simulation measured it.
  */
-export const COOP_COMBO_POWER_MUL = 1.1;
+export const COOP_COMBO_POWER_MUL = 1.2;
 
 /**
  * D15, running from a wild battle: certain when the runner is faster than every foe on the
