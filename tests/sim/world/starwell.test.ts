@@ -38,6 +38,7 @@ import {
   floodFill,
   validateRegion,
 } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   ['../../../content/regions/starwell/world/*.area.ts', '../../../content/hub/world/*.area.ts'],
@@ -89,10 +90,7 @@ describe('the Starwell areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    // The hub's other gates (Tidewater's) point at areas this test does not load; only the
-    // Starwell gate is checked here.
-    const hub = checkLinks('hub' as never, [area('campus')], AREAS);
-    expect(hub.filter((i) => i.message.includes('oasis-rest'))).toEqual([]);
+    expect(checkLinks('hub' as never, [area('campus')], allAreas())).toEqual([]);
     expect(area('campus').warps.some((w) => w.to.areaId === 'oasis-rest')).toBe(true);
     expect(checkLinks('starwell', OWN, AREAS)).toEqual([]);
     expect(OWN.flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);

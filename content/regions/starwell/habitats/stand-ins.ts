@@ -10,7 +10,8 @@
  *
  * Levels: `relLevel` positions are per mille of the region's band (§3.3). They rise along the
  * walking order: the dunes and the steppe first (like Tidewater's first route, [40, 120]),
- * the lava fields, the range and the deep vaults last. Evolved forms are rare.
+ * the lava fields, the range and the deep vaults last, spanning the same part of the band as
+ * Tidewater's (up to about 600 per mille). Evolved forms are rare.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
@@ -20,20 +21,20 @@ import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/con
 /** Level placement per habitat group (per mille of the band), rising across the region. */
 export const STARWELL_LEVELS = {
   dunes: [40, 120],
-  steppe: [50, 130],
-  oasis: [60, 140],
-  saltCrust: [80, 160],
-  saltBrine: [100, 180],
-  forestWest: [100, 170],
-  canyonFloor: [120, 190],
-  tombs: [140, 220],
-  forestEast: [160, 230],
-  coast: [170, 250],
-  canyonRim: [180, 250],
-  ember: [220, 300],
-  range: [240, 320],
-  crater: [250, 330],
-  vault: [270, 340],
+  steppe: [60, 140],
+  oasis: [80, 160],
+  saltCrust: [120, 200],
+  saltBrine: [160, 240],
+  forestWest: [160, 230],
+  canyonFloor: [210, 280],
+  tombs: [250, 330],
+  forestEast: [290, 360],
+  coast: [310, 390],
+  canyonRim: [330, 400],
+  ember: [410, 490],
+  range: [450, 530],
+  crater: [470, 550],
+  vault: [520, 590],
 } as const satisfies Record<string, RelLevel>;
 
 export const STAND_IN_PROVENANCE: Provenance = {

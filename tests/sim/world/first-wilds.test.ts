@@ -36,6 +36,7 @@ import {
   floodFill,
   validateRegion,
 } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   ['../../../content/regions/first-wilds/world/*.area.ts', '../../../content/hub/world/*.area.ts'],
@@ -119,9 +120,7 @@ describe('the First Wilds areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    // The hub's other gate (Tidewater) is outside this test's areas; only ours is checked here.
-    const hubIssues = checkLinks('hub' as never, [area('campus')], AREAS);
-    expect(hubIssues.filter((i) => !i.message.includes('stiltmoor'))).toEqual([]);
+    expect(checkLinks('hub' as never, [area('campus')], allAreas())).toEqual([]);
     expect(checkLinks('first-wilds', own(), AREAS)).toEqual([]);
     expect(own().flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });

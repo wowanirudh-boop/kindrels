@@ -38,14 +38,10 @@ import {
   floodFill,
   validateRegion,
 } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   ['../../../content/regions/tidewater/world/*.area.ts', '../../../content/hub/world/*.area.ts'],
-  { eager: true },
-);
-/** Other regions' areas, only so the hub's gates to them resolve in the hub link check. */
-const otherRegions = import.meta.glob<{ AREA: AreaSource }>(
-  '../../../content/regions/*/world/*.area.ts',
   { eager: true },
 );
 const briefs = import.meta.glob<{ brief: FamilyBrief }>('../../../content/families/*/brief.ts', {
@@ -95,12 +91,7 @@ describe('the Tidewater areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    const withOthers = new Map(AREAS);
-    for (const mod of Object.values(otherRegions)) {
-      const { area: a } = compileArea(mod.AREA);
-      if (a && !withOthers.has(a.meta.id as AreaId)) withOthers.set(a.meta.id as AreaId, a);
-    }
-    expect(checkLinks('hub' as never, [area('campus')], withOthers)).toEqual([]);
+    expect(checkLinks('hub' as never, [area('campus')], allAreas())).toEqual([]);
     expect(checkLinks('tidewater', own(), AREAS)).toEqual([]);
     expect(own().flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });

@@ -89,8 +89,7 @@ export const AREA = defineArea({
       x: 0,
       y: 15,
       exit: 'right',
-      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
-      oneWay: true,
+      to: { areaId: 'campus', warpId: 'iron-capital-arch' },
     },
   ],
   seams: [
@@ -103,7 +102,7 @@ export const AREA = defineArea({
       id: 'to-hub',
       x: 0,
       y: 15,
-      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
+      to: { areaId: 'campus', warpId: 'iron-capital-arch' },
       leadsTo: 'hub',
       closedText: 'The gate opens once the travel desk has booked a journey to the Iron Capital.',
     },

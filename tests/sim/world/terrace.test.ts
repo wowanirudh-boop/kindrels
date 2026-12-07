@@ -35,6 +35,7 @@ import {
   floodFill,
   validateRegion,
 } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   ['../../../content/regions/terrace/world/*.area.ts', '../../../content/hub/world/*.area.ts'],
@@ -82,6 +83,9 @@ describe('the Terrace Highlands areas', () => {
 
   it('links every warp, seam and gate both ways', () => {
     expect(checkLinks('terrace', own, AREAS)).toEqual([]);
+    expect(
+      checkLinks('hub' as never, [allAreas().get('campus' as AreaId) as CompiledArea], allAreas()),
+    ).toEqual([]);
     expect(own.flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });
 

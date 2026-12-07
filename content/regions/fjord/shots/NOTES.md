@@ -55,9 +55,8 @@ Levels are per mille of the region's band (first visit: 40 â€° = level 3, 120 â€
 - **Seams between outdoor areas, doors and stairs only** for halls, caves and the mine.
 - **Habitat zones are rectangles over the patches**, ordered so no zone shadows another (the
   small zones come before the big water zones that contain them).
-- **Region gate.** Harrowhaven's gate points at the hub's existing east arch
-  (`campus#tidewater-arch`), because this track does not own the hub. The hub track adds a
-  Fjord arch and a gate of its own; one line in `harrowhaven.area.ts` changes.
+- **Region gate** (regions integration): Harrowhaven's `hub-gate` warp and `to-hub` gate lead to
+  the hub's north-west arch, `campus#fjord-arch`, both ways.
 
 ## Stand-in creatures and the type mix assumed per habitat
 

@@ -1,7 +1,8 @@
 /**
  * The university hub (track T21): the campus green, the travel desk under the university's
- * south front (the clerk stands at the counter, (21, 7)) and the east gate into the Tidewater
- * Delta, closed until the desk books an expedition (world-regions draft §3.6).
+ * south front (the clerk stands at the counter, (21, 7)) and one gate per region (tracks R1–R8),
+ * each closed until the desk books an expedition there (world-regions draft §3.6). Tidewater
+ * keeps the east arch; the regions integration placed the other seven.
  */
 import { defineArea } from '../../_lib';
 import { HUB_LEGEND } from './legend';
@@ -14,7 +15,7 @@ export const AREA = defineArea({
   climate: 'plains',
   legend: HUB_LEGEND,
   ground: [
-    '####################################',
+    '#####g########################g#####',
     '#.........BBBBBBBBBBBBBBBB.........#',
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
@@ -30,12 +31,12 @@ export const AREA = defineArea({
     '#............ooooooooooo...........#',
     '#.......FFF..oooooooooooFFF.....T..#',
     '#.......FFF......_......FFF........#',
-    '#................_..........T......#',
-    '#..T......T......_.................#',
+    'g................_..........T......#',
+    '#..T......T......_.................g',
     '#................_.......T.........#',
     '#....T..........._.............T...#',
     '#................_.................#',
-    '####################################',
+    '########g#######AgA#################',
   ],
   overhead: [
     '                                    ',
@@ -64,6 +65,18 @@ export const AREA = defineArea({
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
     { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'stepvale', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'harrowhaven', warpId: 'hub-gate' }, exit: 'down' },
+    { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'rootfall', warpId: 'hub-gate' }, exit: 'up' },
+    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'anchorrest', warpId: 'hub-gate' }, exit: 'down' },
+    {
+      id: 'iron-capital-arch',
+      x: 35,
+      y: 17,
+      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
+      exit: 'left',
+    },
+    { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'emberroot', warpId: 'hub-gate' }, exit: 'up' },
   ],
   gates: [
     {
@@ -82,12 +95,68 @@ export const AREA = defineArea({
       leadsTo: 'terrace',
       closedText: 'The west gate opens once the travel desk has booked a journey to the Terrace Highlands.',
     },
+    {
+      id: 'starwell-gate',
+      x: 0,
+      y: 16,
+      to: { areaId: 'oasis-rest', warpId: 'hub-gate' },
+      leadsTo: 'starwell',
+      closedText:
+        'The south-west gate opens once the travel desk has booked a journey to the Starwell Desert.',
+    },
+    {
+      id: 'fjord-gate',
+      x: 5,
+      y: 0,
+      to: { areaId: 'harrowhaven', warpId: 'hub-gate' },
+      leadsTo: 'fjord',
+      closedText: 'The north-west gate opens once the travel desk has booked a journey to the Fjord Isles.',
+    },
+    {
+      id: 'canopy-gate',
+      x: 17,
+      y: 21,
+      to: { areaId: 'rootfall', warpId: 'hub-gate' },
+      leadsTo: 'canopy',
+      closedText: 'The south gate opens once the travel desk has booked a journey to the Canopy Ruins.',
+    },
+    {
+      id: 'sky-shelf-gate',
+      x: 30,
+      y: 0,
+      to: { areaId: 'anchorrest', warpId: 'hub-gate' },
+      leadsTo: 'sky-shelf',
+      closedText: 'The north gate opens once the travel desk has booked a journey to the Sky Shelf.',
+    },
+    {
+      id: 'iron-capital-gate',
+      x: 35,
+      y: 17,
+      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
+      leadsTo: 'iron-capital',
+      closedText: 'The south-east gate opens once the travel desk has booked a journey to the Iron Capital.',
+    },
+    {
+      id: 'first-wilds-gate',
+      x: 8,
+      y: 21,
+      to: { areaId: 'emberroot', warpId: 'hub-gate' },
+      leadsTo: 'first-wilds',
+      closedText:
+        'The south-west lawn gate opens once the travel desk has booked a journey to the First Wilds.',
+    },
   ],
   objects: [
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
-    { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: the Tidewater Delta.' },
-    { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'West gate: the Terrace Highlands.' },
+    { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: The Tidewater Delta.' },
+    { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'West gate: The Terrace Highlands.' },
+    { kind: 'sign', id: 'starwell-gate-sign', x: 2, y: 15, text: 'South-west gate: The Starwell Desert.' },
+    { kind: 'sign', id: 'fjord-gate-sign', x: 4, y: 1, text: 'North-west gate: The Fjord Isles.' },
+    { kind: 'sign', id: 'canopy-gate-sign', x: 15, y: 20, text: 'South gate: The Canopy Ruins.' },
+    { kind: 'sign', id: 'north-gate-sign', x: 31, y: 1, text: 'North gate: The Sky Shelf.' },
+    { kind: 'sign', id: 'iron-capital-gate-sign', x: 33, y: 16, text: 'South-east gate: The Iron Capital.' },
+    { kind: 'sign', id: 'south-gate-sign', x: 10, y: 20, text: 'South-west lawn gate: The First Wilds.' },
   ],
   spawn: { x: 17, y: 16, facing: 'up' },
 });

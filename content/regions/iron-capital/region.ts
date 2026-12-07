@@ -84,7 +84,11 @@ export const IRON_CAPITAL_REGION: RegionDef = {
   /** The region gate's town: the flood fill for reachability starts at its spawn. */
   hubArea: area('foundry-ward'),
   venueArea: area('citadel-arena'),
-  hallIds: IRON_CAPITAL_HALLS.map((h) => h.hallId as HallId),
+  /**
+   * Empty until the hall track defines the halls, as in the other regions: the registry checks
+   * these ids against hall definitions. The working ids stay in `IRON_CAPITAL_HALLS`.
+   */
+  hallIds: [] as HallId[],
   travelItems: [
     { capability: 'water', itemId: item('reed-skiff') },
     { capability: 'climb', itemId: item('grapple-line') },

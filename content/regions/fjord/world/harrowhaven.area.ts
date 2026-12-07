@@ -74,9 +74,12 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
   ],
-  warps: [{ id: 'hall-door', x: 22, y: 8, to: { areaId: 'harrow-hall', warpId: 'entrance' }, exit: 'down' }],
+  warps: [
+    { id: 'hall-door', x: 22, y: 8, to: { areaId: 'harrow-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hub-gate', x: 0, y: 14, to: { areaId: 'campus', warpId: 'fjord-arch' }, exit: 'right' },
+  ],
   seams: [{ edge: 'right', areaId: 'harrow-strand', offset: 2, range: [12, 16] }],
-  gates: [{ id: 'to-hub', x: 0, y: 14, to: { areaId: 'campus', warpId: 'tidewater-arch' }, leadsTo: 'hub' }],
+  gates: [{ id: 'to-hub', x: 0, y: 14, to: { areaId: 'campus', warpId: 'fjord-arch' }, leadsTo: 'hub' }],
   objects: [
     { kind: 'npc', id: 'boatwright', x: 5, y: 13, facing: 'right' },
     { kind: 'item', id: 'skiff-rack', x: 7, y: 13, itemId: 'reed-skiff', via: 'npc' },

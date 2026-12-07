@@ -29,6 +29,7 @@ import { createRng } from '../../../src/engine/rng';
 import { EncounterTracker, stepRolls } from '../../../src/engine/world/encounters';
 import { type CompiledArea, compileArea, inRect, TILE_FLAGS } from '../../../src/engine/world/format';
 import { checkLinks, checkReachability, floodFill, validateRegion } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   '../../../content/regions/iron-capital/world/*.area.ts',
@@ -80,18 +81,18 @@ describe('the Iron Capital areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    expect(checkLinks('iron-capital', [...AREAS.values()], AREAS)).toEqual([]);
-    // The only one-way warp is the gate's stand-in link, until the hub has a Foundry arch.
-    const oneWay = [...AREAS.values()].flatMap((a) =>
-      a.warps.filter((w) => w.oneWay).map((w) => `${a.meta.id}#${w.id}`),
-    );
-    expect(oneWay).toEqual(['foundry-ward#hub-gate']);
+    const all = allAreas();
+    expect(checkLinks('iron-capital', [...AREAS.values()], all)).toEqual([]);
+    expect(checkLinks('hub' as never, [all.get('campus' as AreaId) as CompiledArea], all)).toEqual([]);
+    expect([...AREAS.values()].flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });
 
   it('passes every region validator with no skipped code', () => {
+    // The gate's far side is the hub campus, so the hub is compiled alongside.
+    const campus = allAreas().get('campus' as AreaId) as CompiledArea;
     const issues = validateRegion({
       region: IRON_CAPITAL_REGION,
-      areas: AREAS,
+      areas: new Map([...AREAS, [campus.meta.id as AreaId, campus]]),
       habitats: IRON_CAPITAL_HABITATS,
       catalog: IRON_CAPITAL_STAND_IN_CATALOG,
       forms: IRON_STAND_IN_FORMS,
@@ -101,7 +102,8 @@ describe('the Iron Capital areas', () => {
 
   it('has a hall building, a door and a theme for each of the seven halls', () => {
     expect(IRON_CAPITAL_HALLS).toHaveLength(7);
-    expect(IRON_CAPITAL_REGION.hallIds).toHaveLength(7);
+    expect(IRON_CAPITAL_REGION.hallIds).toEqual([]);
+    expect(new Set(IRON_CAPITAL_HALLS.map((h) => h.hallId)).size).toBe(7);
     for (const h of IRON_CAPITAL_HALLS) {
       const hall = area(h.area);
       expect(hall.meta.kind, h.area).toBe('hall');

@@ -38,6 +38,7 @@ import {
   floodFill,
   validateRegion,
 } from '../../../src/engine/world/validate';
+import { allAreas } from './allAreas';
 
 const modules = import.meta.glob<{ AREA: AreaSource }>(
   [
@@ -98,7 +99,7 @@ describe('the Sky Shelf areas', () => {
   });
 
   it('links every warp, seam and gate both ways', () => {
-    expect(checkLinks('hub' as never, [area('campus')], AREAS)).toEqual([]);
+    expect(checkLinks('hub' as never, [area('campus')], allAreas())).toEqual([]);
     expect(checkLinks('sky-shelf', OWN, AREAS)).toEqual([]);
     expect(OWN.flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });

@@ -114,13 +114,11 @@ no dialogue is written.
   bunker and the metro. One long east–west chain: Foundry Ward, Old Quarter, Harvest Lane,
   Grainhold, Quarry Track, Quarrytown. Branches north (the two hot routes, then Depot Row and the
   cold pass), south (Canal Ward, Tideway Cut, Portwatch) and south-east (Sawmill Trail, Timberfall).
-- **The gate is a stand-in.** `foundry-ward#hub-gate` links to itself (declared one-way): the hub
-  has no Foundry arch yet, and adding one means editing the shared hub map. When it does, point
-  the gate's and the warp's `to` at the hub's arch warp and make the link two-way.
-- **The slice entry does not know this region.** `?scene=slice&area=<id>` teleports into any area
-  (areas register by glob), but the slice's habitats, traversal items and triggers are Tidewater's,
-  so wild encounters and items in the browser need the entry to read the region by area (`quiet=1`
-  was used for the shots and the tour).
+- **The region gate** (regions integration): `foundry-ward#hub-gate` and its gate lead to the
+  hub's south-east arch, `campus#iron-capital-arch`, both ways. The slice entry now reads the
+  region from the start area, so encounters, traversal items and digs work here in the browser.
+- **`hallIds` is empty**, as in the other regions, until the hall track defines the halls; the
+  working ids stay in `IRON_CAPITAL_HALLS`.
 - **Metro and Citadel are hot** (they sit on the geothermal heat): this keeps hot the largest
   climate by walkable tiles, as the draft's signature rule asks.
 - **Sand is a soft gate.** The engine only slows deep sand without the Dune Treads, so the quarry
