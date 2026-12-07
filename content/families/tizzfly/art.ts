@@ -101,7 +101,7 @@ const legs = (specs: number[][], spines = false) =>
       ],
       5,
     ),
-    lw(`M${fx} ${fy}L${r(fx + (fx - kx) * 0.35 + 6)} ${r(fy + (fy - ky) * 0.35)}`, 0.8),
+    lw(`M${fx} ${fy}L${r(fx + (fx >= kx ? 7 : -7))} ${fy}`, 0.8),
     ...(spines ? claws('accent', [[r((kx + fx) / 2), r((ky + fy) / 2)]], 11, fx > kx ? -150 : -30, 0.3) : []),
   ]);
 

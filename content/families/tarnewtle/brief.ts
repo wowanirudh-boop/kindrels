@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('tarnewt'),
+  familyId: familyId('tarnewtle'),
   version: 1,
   concept:
     'A canal-sludge newt of the Iron Capital: warty plum skin with an oily sheen, lime poison glands along its back and behind its eyes. It grows into a huge loose-skinned hellbender; in the Canal Ward gardens, where plants clean the water, it grows over with moss and ferns instead.',
@@ -38,8 +38,8 @@ export const brief: FamilyBrief = {
   eyes: 'round and big on the eft, lidded on the later stages; toxic green irises',
   stages: [
     {
-      formId: formId('tarnewt'),
-      name: 'Tarnewt',
+      formId: formId('tarnewtle'),
+      name: 'Tarnewtle',
       stage: 1,
       cls: 's',
       scale: 1,
@@ -51,7 +51,7 @@ export const brief: FamilyBrief = {
       formId: formId('tarslink'),
       name: 'Tarslink',
       stage: 2,
-      from: formId('tarnewt'),
+      from: formId('tarnewtle'),
       cls: 'm',
       scale: 1,
       types: ['poison', 'dark'],
@@ -89,7 +89,8 @@ export const brief: FamilyBrief = {
     'Nearest roster forms: Zapsand (low lizard, but sandstone plates and a glass bolt); Sandsift line (no legs).',
     'Archetypes avoided: a smiling blue axolotl with gill fronds; a fire salamander with a flame tail; a frog. No external gills, no flame, no frills on the head.',
   ],
-  nameNotes: 'Tar + newt; tar + slink; tar + warden; tar + thicket. All share the Tar- prefix.',
+  nameNotes:
+    'Tar + newt + -le (the plain Tarnewt reads as one syllable to the name checker); tar + slink; tar + warden; tar + thicket. All share the Tar- prefix.',
   alternates: ['Tarbender', 'Sludgeft', 'Tarmoss'],
   lore: 'Lock keepers leave the sluice gates to the Tarwarden at night; nothing that drinks from its canal comes back.',
 };

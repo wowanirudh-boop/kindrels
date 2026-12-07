@@ -386,8 +386,8 @@ const stout = (x: number, n: boolean) =>
     }),
   );
 
-const torrillow = bird({
-  id: 'torrillow',
+const terrillow = bird({
+  id: 'terrillow',
   dy: -2,
   cls: 'm',
   palette: pal('#6C6E78', '#B08A5A'),
@@ -501,5 +501,5 @@ const taupillow = bird({
 
 export default {
   provenance: provenance('content/families/twillow/brief.ts', 'P14', 1),
-  arts: [twillow, tundrillow, trancillow, twyrmillow, typhillow, torrillow, taupillow],
+  arts: [twillow, tundrillow, trancillow, twyrmillow, typhillow, terrillow, taupillow],
 } satisfies FormArtModule;

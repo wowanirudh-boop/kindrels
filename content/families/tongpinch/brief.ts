@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['fighting'],
-      change: 'base: a small crab with the tong claw raised high and the hammer claw held low and ready',
+      change:
+        'base: a small round juvenile with a small tong pincer and a clearly bigger hammer claw, both raised',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -48,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fighting'],
       change:
-        'stands tall on long legs with a huge hammer claw raised overhead; adds a row of knobbed spines along the carapace rim',
+        'wide and massive, a huge hammer claw raised over its head and the tong cocked to the side; adds dark spines on the carapace rim',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],

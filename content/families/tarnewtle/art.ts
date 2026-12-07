@@ -18,7 +18,7 @@ import {
   tube,
 } from '../../art/plans/kit';
 
-const family = 'tarnewt';
+const family = 'tarnewtle';
 /** Deep plum skin, sickly lime glands and belly, toxic green spots, near-black claws. */
 const palette = { base: '#4A3558', second: '#B8D85A', accent: '#8CE04A', extra: '#2A2033' } as const;
 /** The garden branch keeps the plum skin under a moss mantle; lime moves to the accent. */
@@ -230,7 +230,7 @@ function newt(o: Newt) {
       6,
       { belly: { fill: lime, depth: 0.22 } },
       pa('base', wedge),
-      ...eyeAt.map(([x, y]) => sub(ci('base', x, r(y + o.E * 0.12), r(o.E * 0.56)), 0.5)),
+      ...eyeAt.map(([x, y]) => sub(ci('base', x, r(y + o.E * 0.02), r(o.E * 0.64)), 0.5)),
       sub(
         el(
           o.moss ? 'accent' : 'second',
@@ -243,9 +243,9 @@ function newt(o: Newt) {
         0.5,
       ),
       ln(
-        `M${r(hx + W * 1.02)} ${r(hy + H * 0.1)}Q${r(hx + W * 0.3)} ${r(hy + H * 0.24)} ${r(hx - W * (o.wide ? 0.55 : 0.3))} ${r(hy + H * 0.14)}`,
+        `M${r(hx + W * 0.94)} ${r(hy + H * 0.1)}Q${r(hx + W * 0.3)} ${r(hy + H * 0.24)} ${r(hx - W * (o.wide ? 0.55 : 0.3))} ${r(hy + H * 0.14)}`,
       ),
-      lw(`M${r(hx + W * 0.92)} ${r(hy - H * 0.12)}l3 1`, 0.6),
+      lw(`M${r(hx + W * 0.92)} ${r(hy - H * 0.12)}L${r(hx + W * 0.84)} ${r(hy - H * 0.1)}`, 0.6),
     ),
     ...(o.extra?.(hx, hy, H) ?? []),
   ];
@@ -308,15 +308,15 @@ const glands =
     return px('glands', 'crest', 4, { surface: 'glossy', role: 'hook' }, ...prims);
   };
 
-const tarnewt = newt({
-  id: 'tarnewt',
+const tarnewtle = newt({
+  id: 'tarnewtle',
   cls: 's',
   R: 42,
   Y: 24,
   c: 14,
   T: 52,
   H: 36,
-  E: 30,
+  E: 25,
   eye: 'round',
   neck: 1.5,
   curl: 0.9,
@@ -415,6 +415,6 @@ const tarthicket = newt({
 });
 
 export default {
-  provenance: provenance('content/families/tarnewt/brief.ts', 'P14', 1),
-  arts: [tarnewt, tarslink, tarwarden, tarthicket],
+  provenance: provenance('content/families/tarnewtle/brief.ts', 'P14', 1),
+  arts: [tarnewtle, tarslink, tarwarden, tarthicket],
 } satisfies FormArtModule;

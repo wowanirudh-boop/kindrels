@@ -114,8 +114,8 @@ export const brief: FamilyBrief = {
       branchNote: 'Suggested condition: levels up during a storm.',
     },
     {
-      formId: formId('torrillow'),
-      name: 'Torrillow',
+      formId: formId('terrillow'),
+      name: 'Terrillow',
       stage: 2,
       from: formId('twillow'),
       cls: 'm',
@@ -144,7 +144,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a starling-like bird line; a peacock (Trancillow keeps a swift body, the eye-spots are on a head crest only); a phoenix.',
   ],
   nameNotes:
-    'Twilight + swallow/willow; each branch blends its condition into -illow: tundra, trance, wyrm, typhoon, tor (rocky hill), taupe/talpa (mole).',
+    'Twilight + swallow/willow; each branch blends its condition into -illow: tundra, trance, wyrm, typhoon, terra (earth), taupe/talpa (mole).',
   alternates: ['Stackswift', 'Flueling', 'Sootwing'],
   lore: 'Chimney sweeps leave one flue of every stack uncapped; the Twillow that nest there are said to carry the soot away.',
 };

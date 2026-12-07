@@ -28,80 +28,118 @@ const path = (f: (x: number, y: number) => XY, d: string) => {
   });
 };
 
-/** An arm of two capsules from the shoulder through the wrist. */
-const arm = (sh: XY, el1: XY, wr: XY, r: number) => [
-  ca('base', ...sh, ...el1, r, r * 0.9),
-  sub(ca('base', ...el1, ...wr, r * 0.9, r * 0.85), 0.45),
-];
+/** A thick claw arm: a merus and a carpus with a seam band across the merus and a knuckle at the wrist. */
+function arm(sh: XY, el1: XY, wr: XY, r: number): Prim[] {
+  const m: XY = [r1((sh[0] + el1[0]) / 2), r1((sh[1] + el1[1]) / 2)];
+  const a = Math.atan2(el1[1] - sh[1], el1[0] - sh[0]);
+  const nx = -Math.sin(a) * r;
+  const ny = Math.cos(a) * r;
+  return [
+    ca('base', ...sh, ...el1, r, r * 0.95),
+    lw(
+      `M${r1(m[0] + nx)} ${r1(m[1] + ny)}Q${r1(m[0] + Math.cos(a) * 5)} ${r1(m[1] + Math.sin(a) * 5)} ${r1(m[0] - nx)} ${r1(m[1] - ny)}`,
+      0.6,
+    ),
+    sub(ca('base', ...el1, ...wr, r * 0.95, r * 0.85), 0.5),
+  ];
+}
 
-/** The tong claw: a palm and two long jaws that meet at red tips, hinged at a cream boss. */
+/** The tong claw: a palm and two long thick jaws meeting at red tips, hinged at a cream boss. */
 function tong(o: XY, s: number, deg: number): Prim[] {
   const f = T(o, s, deg);
   return [
-    pa('base', path(f, 'M-6 -15Q14 -24 32 -13L32 13Q14 24 -6 15Z')),
-    sub(pa('base', path(f, 'M26 -17Q64 -29 100 -12L96 2Q62 -10 28 -1Z')), 0.5),
-    sub(pa('base', path(f, 'M26 17Q64 29 100 12L96 -2Q62 10 28 1Z')), 0.5),
-    sub(lf('accent', ...f(76, -12), ...f(100, -5), 13), 0.4),
-    sub(lf('accent', ...f(76, 12), ...f(100, 5), 13), 0.4),
-    sub(ci('second', ...f(26, 0), 8), 0.4),
-    lw(path(f, 'M0 -6L18 -6'), 0.6),
+    pa('base', path(f, 'M-8 -20Q14 -30 36 -16L36 16Q14 30 -8 20Z')),
+    sub(pa('base', path(f, 'M28 -18Q66 -32 102 -12L96 2Q62 -10 30 -1Z')), 0.5),
+    sub(pa('base', path(f, 'M28 18Q66 32 102 12L96 -2Q62 10 30 1Z')), 0.5),
+    sub(lf('accent', ...f(78, -14), ...f(104, -5), 14), 0.4),
+    sub(lf('accent', ...f(78, 14), ...f(104, 5), 14), 0.4),
+    sub(ci('second', ...f(30, 0), 8), 0.4),
+    lw(path(f, 'M2 -8Q14 -12 22 -6'), 0.6),
   ];
 }
 
-/** The hammer claw: a round palm and two short blunt fingers closing into a flat hammer face, red at the tips. */
+/** The hammer claw: a heavy palm and two blunt fingers closing into a flat red striking face. */
 function hammer(o: XY, s: number, deg: number): Prim[] {
   const f = T(o, s, deg);
   return [
-    el('base', ...f(16, 0), 26 * s, 22 * s, deg),
-    sub(pa('base', path(f, 'M24 -24Q46 -30 62 -22L62 -2L30 -4Q22 -14 24 -24Z')), 0.5),
-    sub(pa('base', path(f, 'M24 22Q46 28 62 22L62 2L30 4Q22 14 24 22Z')), 0.5),
-    sub(pa('accent', path(f, 'M56 -24Q68 -26 70 -14L70 14Q68 26 56 24Q60 0 56 -24Z')), 0.45),
-    lw(path(f, 'M4 -8Q14 -2 10 10'), 0.6),
-    sub(el('second', ...f(10, 10), 11 * s, 7 * s, deg), 0.4),
+    el('base', ...f(18, 0), 32 * s, 27 * s, deg),
+    sub(pa('base', path(f, 'M24 -28Q52 -36 72 -26L72 -2L32 -4Q22 -16 24 -28Z')), 0.5),
+    sub(pa('base', path(f, 'M24 28Q52 36 72 26L72 2L32 4Q22 16 24 28Z')), 0.5),
+    sub(pa('accent', path(f, 'M66 -30Q82 -30 84 -16L84 16Q82 30 66 30Q74 0 66 -30Z')), 0.45),
+    lw(path(f, 'M2 -12Q14 -4 8 12'), 0.6),
+    sub(el('second', ...f(10, 12), 12 * s, 8 * s, deg), 0.4),
   ];
 }
 
-/** The broad carapace (front view) with an H-groove and rim seam, scaled by `s` about the ground point. */
-function body(sp: boolean, s = 1): Prim[] {
-  const f = T([0, 0], s, 0);
+/**
+ * The carapace (front view): a wide shell with an H-groove, a rim seam, teeth along the
+ * front-side margins (spikes on the crusher), a cream underside and mouthparts.
+ */
+function body(w: number, h: number, spikes: boolean): Prim[] {
   const out: Prim[] = [
-    pa('base', path(f, 'M-68 -78C-76 -132 76 -136 72 -78Q68 -48 0 -46Q-66 -48 -68 -78Z')),
-    lw(path(f, 'M-26 -112Q-16 -92 -24 -70'), 0.6),
-    lw(path(f, 'M26 -112Q16 -92 24 -70'), 0.6),
-    lw(path(f, 'M-20 -90Q0 -84 20 -90'), 0.6),
-    lw(path(f, 'M-58 -70Q0 -58 60 -70'), 0.7),
-    sub(el('second', ...f(0, -62), 15 * s, 10 * s), 0.45),
+    pa(
+      'base',
+      `M${-w} -78C${-w - 6} ${-78 - h * 1.3} ${w + 6} ${-78 - h * 1.3} ${w} -78Q${w * 0.92} -48 0 -46Q${-w * 0.92} -48 ${-w} -78Z`,
+    ),
   ];
-  if (sp)
-    for (const [x, y] of [
-      [-50, -110],
-      [-24, -122],
-      [24, -122],
-      [50, -110],
-    ] as XY[]) {
-      const [a, b] = f(x, y);
-      out.push(sub(po('extra', a - 9, b + 7, a + (x < 0 ? -3 : 3), b - 13, a + 9, b + 7), 0.45));
+  const top = -78 - h;
+  for (const d of [-1, 1]) {
+    // Margin teeth from the eye notch down the front-side rim.
+    const n = 3;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.4);
+      const x = d * w * (0.42 + 0.58 * t);
+      const y = top + h * 0.08 + (h * 0.95 + 4) * t * t;
+      const L = spikes ? 21 : 11;
+      out.push(
+        sub(
+          po(
+            spikes && i % 2 === 0 ? 'extra' : 'base',
+            r1(x - 7),
+            r1(y + 6),
+            r1(x + d * L),
+            r1(y - L * 0.5),
+            r1(x + 7 * d),
+            r1(y - 8),
+          ),
+          0.45,
+        ),
+      );
     }
+  }
+  if (spikes)
+    for (const x of [-34, 34])
+      out.push(sub(po('extra', x - 10, top + 12, x + (x < 0 ? -4 : 4), top - 18, x + 10, top + 12), 0.45));
+  out.push(
+    lw(`M-22 ${top + 10}Q-12 ${top + h * 0.5} -20 -70`, 0.6),
+    lw(`M22 ${top + 10}Q12 ${top + h * 0.5} 20 -70`, 0.6),
+    lw(`M-16 ${top + h * 0.5}Q0 ${top + h * 0.56} 16 ${top + h * 0.5}`, 0.6),
+    lw(`M${-w * 0.86} -70Q0 -58 ${w * 0.86} -70`, 0.7),
+    sub(el('second', 0, -62, 15, 10), 0.45),
+  );
   return out;
 }
 
-const leg = (hip: XY, knee: XY, foot: XY, r = 8) =>
-  jointLeg('base', [hip, knee, foot], r, { hook: 'extra', knees: true });
-/** Three walking legs on one side (dir 1 right, -1 left), spread `w` and scaled by `s`. */
-const side = (dir: 1 | -1, s: number) => {
-  const X = (x: number) => dir * x * Math.min(s, 1);
-  const Y = (y: number) => y * s;
+/** A walking leg: femur up to a high knee, tibia down and out, a pointed dark dactyl. */
+const leg = (hip: XY, knee: XY, ankle: XY, tip: XY, r: number) => [
+  ...jointLeg('base', [hip, knee, ankle], r, { knees: true }),
+  sub(lf('extra', ...ankle, ...tip, Math.max(12, r * 1.3), 0), 0.45),
+];
+
+/** Three walking legs fanned on one side (dir 1 right, -1 left), spread by `s`. */
+const side = (dir: 1 | -1, s: number, r: number) => {
+  const X = (x: number) => dir * x * s;
   return [
-    ...leg([X(44), Y(-86)], [X(96), Y(-110)], [X(122), -8]),
-    ...leg([X(40), Y(-72)], [X(88), Y(-88)], [X(102), -8]),
-    ...leg([X(28), Y(-62)], [X(68), Y(-66)], [X(74), -8], 7.6),
+    ...leg([X(44), -92], [X(88), -126], [X(112), -66], [X(122), -2], r),
+    ...leg([X(46), -80], [X(80), -104], [X(96), -52], [X(98), -2], r * 0.94),
+    ...leg([X(40), -68], [X(66), -82], [X(74), -40], [X(70), -2], r * 0.88),
   ];
 };
 
 /** Eye stalks. */
-const stalks = (s: number) => [
-  ca('base', -12 * s, -112 * s, -16 * s, -140 * s, 7, 6),
-  ca('base', 12 * s, -112 * s, 16 * s, -140 * s, 7, 6),
+const stalks = (x: number, y0: number, y1: number) => [
+  ca('base', -x, y0, -x - 4, y1, 7, 6),
+  ca('base', x, y0, x + 4, y1, 7, 6),
 ];
 
 const tongpinch = form({
@@ -113,26 +151,42 @@ const tongpinch = form({
   surface: 'chitin',
   batch: 'P14',
   pieces: [
-    px('legsF', 'legBF', 1, {}, ...side(-1, 1)),
+    px('legsF', 'legBF', 1, {}, ...side(-1, 0.9, 8.5)),
+    px('legs', 'legBN', 1, {}, ...side(1, 0.9, 8.5)),
+    px('head', 'head', 2, {}, ...stalks(12, -112, -140)),
+    px(
+      'body',
+      'body',
+      3,
+      {
+        belly: { fill: 'second', depth: 0.3 },
+        marking: {
+          kind: 'dapples',
+          fill: 'second',
+          n: 6,
+          size: 0.07,
+          seed: 3,
+          area: [0.15, 0.05, 0.85, 0.5],
+        },
+      },
+      ...body(58, 44, false),
+    ),
     px(
       'tong',
       'armF',
-      2,
+      4,
       { role: 'hook' },
-      ...arm([-56, -92], [-84, -114], [-84, -140], 11),
-      ...tong([-82, -144], 0.85, -72),
+      ...arm([-36, -84], [-62, -104], [-60, -128], 11),
+      ...tong([-58, -132], 0.62, -62),
     ),
-    px('legs', 'legBN', 2, {}, ...side(1, 1)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.32 } }, ...body(false)),
     px(
       'hammer',
       'armN',
       5,
       { role: 'feature' },
-      ...arm([50, -86], [84, -100], [90, -122], 12),
-      ...hammer([88, -128], 0.95, -118),
+      ...arm([36, -82], [70, -100], [72, -128], 14),
+      ...hammer([70, -134], 0.92, -104),
     ),
-    px('head', 'head', 4, {}, ...stalks(1)),
   ],
   eyes: {
     style: 'bead',
@@ -147,9 +201,8 @@ const tongpinch = form({
   center: [0, -84],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a long red-tipped tong pincer raised high and a blunt hammer claw held ready',
-  k: 0.87,
-  dx: 2,
+  hook: 'a small round crab with a red-tipped tong pincer and a much bigger blunt hammer claw',
+  k: 0.9,
 });
 
 const tongcrusher = form({
@@ -161,43 +214,59 @@ const tongcrusher = form({
   surface: 'chitin',
   batch: 'P14',
   pieces: [
-    px('legsF', 'legBF', 1, {}, ...side(-1, 1.1)),
+    px('legsF', 'legBF', 1, {}, ...side(-1, 1, 10)),
+    px('legs', 'legBN', 1, {}, ...side(1, 1, 10)),
+    px('head', 'head', 2, {}, ...stalks(14, -120, -150)),
+    px(
+      'body',
+      'body',
+      3,
+      {
+        belly: { fill: 'second', depth: 0.3 },
+        marking: {
+          kind: 'dapples',
+          fill: 'second',
+          n: 8,
+          size: 0.06,
+          seed: 5,
+          area: [0.12, 0.05, 0.88, 0.5],
+        },
+      },
+      ...body(80, 52, true),
+    ),
     px(
       'tong',
       'armF',
-      2,
+      4,
       { role: 'hook' },
-      ...arm([-56, -94], [-92, -100], [-104, -122], 12),
-      ...tong([-104, -126], 0.92, -98),
+      ...arm([-50, -84], [-92, -94], [-102, -120], 14),
+      ...tong([-102, -124], 0.85, -122),
     ),
-    px('legs', 'legBN', 2, {}, ...side(1, 1.1)),
-    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.32 } }, ...body(true, 1.1)),
     px(
       'hammer',
       'armN',
       5,
       { role: 'feature' },
-      ...arm([54, -100], [94, -128], [84, -162], 14),
-      ...hammer([80, -166], 1.1, -146),
+      ...arm([46, -90], [86, -146], [62, -196], 17),
+      ...hammer([54, -200], 1.1, -172),
     ),
-    px('head', 'head', 4, {}, ...stalks(1.1)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [-19, -158],
-      [19, -158],
+      [-19, -154],
+      [19, -154],
     ],
-    size: 24,
+    size: 23,
   },
-  head: [0, -140],
-  mouth: [0, -68],
-  center: [0, -92],
+  head: [0, -138],
+  mouth: [0, -62],
+  center: [0, -90],
   motion: motion('breathe', 'strike', 0.4, 0.03),
   anatomy: ['claws', 'legs', 'shell'],
-  hook: 'a huge hammer claw raised overhead and a long tong pincer cocked to the side; knobbed spines on the rim',
+  hook: 'a wide spiked shell, a huge hammer claw raised over its head and a long tong pincer cocked to the side',
   k: 0.84,
-  dx: 2,
+  dx: 12,
 });
 
 export default {
