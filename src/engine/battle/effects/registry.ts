@@ -100,10 +100,18 @@ export class UnknownEffectKindError extends Error {
 
 export class EffectRegistry {
   private readonly defs = new Map<string, EffectKindDef>();
+  private frozen = false;
 
   register(def: EffectKindDef): this {
+    if (this.frozen) throw new Error('this effect registry is frozen; build one with createEffectRegistry()');
     if (this.defs.has(def.kind)) throw new Error(`effect kind "${def.kind}" is already registered`);
     this.defs.set(def.kind, def);
+    return this;
+  }
+
+  /** No more kinds after this (the shared default registry is frozen). */
+  freeze(): this {
+    this.frozen = true;
     return this;
   }
 

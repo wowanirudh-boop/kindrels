@@ -187,8 +187,12 @@ class CoreBattle {
         this.sendIn(side, slot as SlotIndex, lead.rosterIndex, 'lead');
       });
     }
+    // Entry hazards can knock a lead out before the first turn.
     this.checkEnd();
     if (state.end === null) this.replacements();
+    const early = state.end as BattleState['end'];
+    if (early !== null)
+      this.emit({ kind: 'battleEnd', winner: early.winner, reason: early.reason, turns: 0 });
     this.observe(0);
 
     while (state.end === null) {

@@ -262,4 +262,4 @@ export function createEffectRegistry(): EffectRegistry {
 }
 
 /** The registry battles use unless the caller passes its own. */
-export const DEFAULT_EFFECTS: EffectRegistry = createEffectRegistry();
+export const DEFAULT_EFFECTS: EffectRegistry = createEffectRegistry().freeze();
