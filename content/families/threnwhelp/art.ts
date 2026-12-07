@@ -92,11 +92,13 @@ const wisp = (pts: Pts, x: number, y: number, s: number) => {
   ];
 };
 
-/** A pale chest plate with two teal glowing rib lines (marks), from (x, y) sloping up to the throat. */
-const ribs = (x: number, y: number, rx: number, ry: number, g: number): ReturnType<typeof el>[] => [
-  mk(el('second', x, y, rx, ry, -24)),
-  mk(ca('accent', x - rx * 0.6, y - ry * 0.2, x + rx * 0.5, y - ry * 0.45, g, g)),
-  mk(ca('accent', x - rx * 0.5, y + ry * 0.3, x + rx * 0.6, y + ry * 0.05, g, g)),
+/** Ribbed chest seams over a pale chest plate. */
+const ribs = (x: number, y: number, rx: number, ry: number, _g: number) => [
+  sub(el('second', x, y, rx, ry, -24), 0.5),
+  ...[0, 1, 2].map((i) => {
+    const yy = y - ry * 0.55 + ry * 0.55 * i;
+    return lw(`M${r(x - rx * 0.6)} ${r(yy - 4)}Q${r(x)} ${r(yy + 6)} ${r(x + rx * 0.65)} ${r(yy - 6)}`, 0.7);
+  }),
 ];
 
 const threnwhelp = form({

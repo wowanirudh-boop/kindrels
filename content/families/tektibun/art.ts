@@ -131,6 +131,22 @@ const tektibun = form({
   hook: 'a comet-tail flame streaming back and up from a round pitted crust body',
 });
 
+/** A strong upright hind leg: big haunch, bent knee, clawed foot. */
+const hind = (hip: [number, number], knee: [number, number], ankle: [number, number], t: number) =>
+  limb({
+    hip,
+    knee,
+    ankle,
+    thigh: t,
+    shin: t * 0.7,
+    fill: 'base',
+    foot: 'paw',
+    footFill: 'extra',
+    toes: 3,
+    claws: 'second',
+    footLen: t * 2.3,
+  });
+
 const tektiflare = form({
   id: 'tektiflare',
   family,
@@ -147,61 +163,71 @@ const tektiflare = form({
       { surface: 'matte', role: 'hook' },
       pa(
         'accent',
-        'M40 -150C20 -210 -20 -220 -40 -236C-36 -214 -40 -204 -44 -196C-70 -214 -90 -220 -112 -226C-98 -204 -90 -194 -84 -184C-104 -188 -118 -186 -128 -192C-116 -168 -104 -160 -94 -154C-110 -150 -122 -140 -128 -124C-100 -124 -80 -120 -60 -110Z',
+        'M40 -190C10 -236 -40 -230 -80 -230C-62 -216 -60 -212 -56 -204C-90 -208 -110 -202 -128 -212C-112 -188 -96 -180 -84 -174C-104 -170 -118 -160 -128 -150C-104 -146 -88 -146 -76 -142C-96 -128 -108 -116 -116 -98C-80 -108 -60 -112 -40 -120Z',
       ),
       sub(
         pa(
           'second',
-          'M20 -150C0 -190 -30 -196 -50 -212C-48 -192 -60 -182 -86 -172C-70 -152 -50 -140 -30 -130Z',
+          'M20 -186C-10 -214 -40 -214 -70 -214C-50 -196 -60 -180 -78 -166C-56 -160 -40 -150 -30 -140Z',
         ),
         0.4,
       ),
     ),
-    px('footF', 'legBN', 2, crust, ...foot(-40, 18, -54)),
+    px('legF', 'legBN', 2, crust, ...hind([-20, -66], [-2, -38], [-14, -14], 22)),
     px(
       'body',
       'body',
       3,
       crust,
-      el('base', 0, -102, 86, 82),
-      el('accent', -22, -132, 52, 34, -18),
-      plate(-86, -120, -104, -160, -62, -164, -36, -140, -58, -114),
-      plate(-34, -150, -56, -196, -16, -188, 16, -170, 2, -146),
-      plate(-88, -106, -50, -110, -36, -84, -66, -64, -86, -84),
-      plate(12, -146, 30, -184, 64, -164, 76, -136, 38, -128),
-      plate(-44, -112, -12, -138, 12, -122, -6, -96, -34, -92),
-      pit(-62, -142, 7),
-      pit(-6, -168, 7),
-      pit(-64, -88, 6),
-      sub(el('second', 44, -100, 46, 44, -4), 0.5),
-      sub(pa('extra', 'M50 -88L90 -90Q76 -52 50 -88Z'), 0.5),
-      lw('M-20 -40Q0 -28 24 -34', 0.6),
+      el('base', 8, -112, 68, 86, -8),
+      el('accent', -16, -142, 50, 52, -14),
+      plate(-58, -140, -68, -178, -38, -200, -22, -172, -42, -142),
+      plate(-12, -182, -4, -212, 28, -208, 34, -182, 10, -168),
+      plate(-62, -116, -36, -126, -28, -98, -50, -78, -66, -96),
+      plate(-14, -152, 8, -160, 14, -130, -6, -116, -24, -128),
+      pit(-46, -176, 7),
+      pit(12, -190, 6),
+      pit(-50, -98, 6),
+      sub(el('second', 48, -128, 40, 38, -4), 0.5),
+      sub(pa('extra', 'M54 -112L90 -114Q78 -82 54 -112Z'), 0.5),
+      lw('M-10 -40Q14 -30 40 -38', 0.6),
     ),
-    px('foot', 'legFN', 4, crust, ...foot(40, 19, -54)),
-    px('paw', 'armN', 5, crust, ...forepaw(52, -58, 82, -44, 14)),
+    px('leg', 'legFN', 4, crust, ...hind([30, -62], [48, -36], [40, -14], 23)),
+    px('paw', 'armN', 5, crust, ...forepaw(56, -84, 84, -70, 13)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [26, -126],
-      [66, -128],
+      [30, -146],
+      [68, -148],
     ],
-    size: 44,
+    size: 42,
   },
-  head: [40, -116],
-  mouth: [70, -76],
-  center: [0, -102],
-  k: 0.96,
-  dx: 4,
+  head: [46, -136],
+  mouth: [72, -102],
+  center: [8, -112],
+  k: 1,
+  dx: 2,
   motion: motion('bob', 'pounce', 0.5, 0.04),
   anatomy: ['legs', 'claws', 'tail'],
-  hook: 'crust plates lifting on the back under a long four-tongued comet mane streaming from the crown',
+  hook: 'a long four-tongued comet mane streaming far behind an upright crust body whose plates lift apart over molten seams',
 });
 
-/** A cooled iron tail vane with a dark inner edge. */
-const vane = (x0: number, y0: number, x1: number, y1: number, w: number, bend: number) => [
-  lf('base', x0, y0, x1, y1, w, bend),
-  sub(lf('extra', x0 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.3, x1, y1, w * 0.45, bend), 0.4),
+/** A low forged fin along the back: base from a to b, tip swept back, with a dark quench edge. */
+const fin = (a: [number, number], b: [number, number], tip: [number, number]) => [
+  po('base', a[0], a[1], b[0], b[1], tip[0], tip[1]),
+  sub(
+    po(
+      'extra',
+      (a[0] + tip[0]) / 2,
+      (a[1] + tip[1]) / 2,
+      (a[0] + b[0] * 2 + tip[0] * 3) / 6,
+      (a[1] + b[1] * 2 + tip[1] * 3) / 6,
+      tip[0],
+      tip[1],
+    ),
+    0.4,
+  ),
 ];
 
 const tektiforge = form({
@@ -214,13 +240,15 @@ const tektiforge = form({
   surface: 'metal',
   pieces: [
     px(
-      'vanes',
+      'fins',
       'tail1',
       1,
       { role: 'hook' },
-      ...vane(-66, -138, -116, -216, 32, -8),
-      ...vane(-80, -114, -130, -162, 30, -4),
-      ...vane(-84, -88, -130, -100, 26, 4),
+      ...fin([-10, -178], [18, -176], [-26, -208]),
+      ...fin([-50, -156], [-24, -172], [-72, -188]),
+      ...fin([-76, -122], [-58, -146], [-102, -150]),
+      ca('base', -66, -66, -112, -52, 17, 13),
+      sub(el('extra', -112, -52, 10, 13, -20), 0.45),
     ),
     pc('footF', 'legBN', 2, ...foot(-42, 20, -52)),
     pc(

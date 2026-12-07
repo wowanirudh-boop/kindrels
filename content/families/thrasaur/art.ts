@@ -23,7 +23,7 @@ type XY = [number, number];
 
 /** A digitigrade raptor leg: haunch, slim shin, a raised metatarsus, a forward toe with claws and a raised sickle claw. */
 const leg = (hip: XY, knee: XY, ankle: XY, foot: XY, t: number) => [
-  ...limb({ hip, knee, ankle, thigh: t, shin: 9, fill: 'base', foot: 'none' }),
+  ...limb({ hip, knee, ankle, thigh: t, shin: 9.5, fill: 'base', foot: 'none' }),
   sub(ca('base', ...ankle, ...foot, 8, 7.5), 0.5),
   sub(ca('base', ...foot, foot[0] + 26, -9, 8, 7.5), 0.5),
   lw(`M${foot[0] + 8} -15L${foot[0] + 10} -2`, 0.6),
@@ -60,9 +60,9 @@ function frill(c: XY, r: number, a0: number, a1: number, n: number) {
 
 const tail: [number, number, number][] = [
   [-36, -134, 36],
-  [-80, -138, 25],
-  [-116, -140, 15],
-  [-138, -142, 9],
+  [-76, -138, 26],
+  [-106, -140, 17],
+  [-126, -142, 10],
 ];
 
 const thrasaur = form({
@@ -74,7 +74,7 @@ const thrasaur = form({
   surface: 'glossy',
   batch: 'P14',
   pieces: [
-    px('legsF', 'legBF', 1, {}, ...leg([-26, -128], [8, -96], [-30, -44], [-16, -12], 21)),
+    px('legsF', 'legBF', 1, {}, ...leg([-26, -128], [8, -96], [-30, -44], [-16, -12], 19)),
     px(
       'armF',
       'armF',
@@ -88,9 +88,9 @@ const thrasaur = form({
       'tail1',
       2,
       { role: 'feature' },
-      pa('accent', 'M-120 -146L-150 -190Q-148 -158 -166 -140Q-150 -130 -144 -96L-128 -132Z'),
-      lw('M-134 -144L-150 -176', 0.6),
-      lw('M-136 -138L-160 -138', 0.6),
+      pa('accent', 'M-108 -146L-138 -194Q-136 -160 -154 -140Q-138 -128 -132 -92L-116 -132Z'),
+      lw('M-122 -144L-138 -178', 0.6),
+      lw('M-124 -138L-148 -138', 0.6),
     ),
     px(
       'tail',
@@ -99,8 +99,8 @@ const thrasaur = form({
       { belly: { fill: 'second', depth: 0.3 } },
       pa('base', tube(tail)),
       spike(-64, -164, 9),
-      spike(-98, -156, 8),
-      spike(-126, -150, 7),
+      spike(-92, -158, 8),
+      spike(-116, -152, 7),
     ),
     px(
       'body',
@@ -114,7 +114,7 @@ const thrasaur = form({
       lw('M-36 -112Q-24 -104 -10 -108', 0.6),
       lw('M-6 -120Q6 -112 20 -116', 0.6),
     ),
-    px('legs', 'legBN', 5, {}, ...leg([-8, -128], [30, -94], [-4, -42], [10, -12], 24)),
+    px('legs', 'legBN', 5, {}, ...leg([-8, -128], [30, -94], [-4, -42], [10, -12], 22)),
     px(
       'arm',
       'armN',
@@ -138,16 +138,16 @@ const thrasaur = form({
       'crest',
       6,
       { surface: 'matte', role: 'hook' },
-      ...frill([72, -176], 72, -224, -70, 5),
-      sub(lf('accent', 90, -190, 36, -234, 17, -8), 0.5),
-      sub(lf('accent', 80, -186, 12, -206, 15, -6), 0.5),
+      ...frill([72, -176], 60, -232, -62, 5),
+      sub(lf('accent', 90, -190, 30, -226, 17, -8), 0.5),
+      sub(lf('accent', 80, -186, 10, -196, 15, -6), 0.5),
     ),
     px(
       'head',
       'head',
       7,
       {},
-      ca('base', 26, -146, 64, -172, 24, 18),
+      ca('base', 24, -144, 64, -172, 28, 20),
       sub(pa('second', 'M28 -128Q48 -138 66 -158Q74 -158 74 -148Q58 -132 38 -122Z'), 0.45),
       el('base', 86, -178, 28, 22, -6),
       ca('base', 98, -180, 136, -172, 15, 11),

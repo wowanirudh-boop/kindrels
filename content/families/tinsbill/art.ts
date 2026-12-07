@@ -52,7 +52,7 @@ const leg = (hip: XY, heel: XY, foot: XY, r: number, toe: number, w: number): Pr
 /** Head: cap, face, throat pouch, dagger bill with a gape seam. */
 const head = (x: number, y: number, R: number, bill: number, bw: number, tilt = 0): Prim[] => [
   ci('base', x, y, R),
-  mk(el('extra', x - R * 0.1, y - R * 0.62, R * 0.95, R * 0.5, -8)),
+  mk(el('extra', x - R * 0.05, y - R * 0.7, R * 0.85, R * 0.42, -8)),
   mk(el('second', x + R * 0.35, y + R * 0.35, R * 0.7, R * 0.5, -10)),
   sub(el('accent', r1(x + R * 0.55), r1(y + R * 0.85), r1(R * 0.46), r1(R * 0.36), -15), 0.5),
   lw(
@@ -111,7 +111,7 @@ const tinsbill = form({
       ca2(24, -164, 40, -186, 26),
       sub(tuft('second', [30, -222], [22, -252], 4, 34), 0.45),
       sub(tuft('second', [52, -228], [60, -250], 3, 22), 0.45),
-      ...head(48, -198, 32, 86, 17, 10),
+      ...head(48, -198, 32, 86, 14, 10),
     ),
   ],
   eyes: {

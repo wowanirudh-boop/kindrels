@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
     light: 'a radiant star-pointed lure at the plume tip and a glowing round throat pouch',
     electric: 'a zigzag kink in the crest plume',
   },
-  hook: 'a crest plume arching over the bill to a glowing star lure',
+  hook: 'long white nape plumes arching forward over the crown, a glowing star lure at the tip of the longest',
   anchors: [
     'navy cap and back over pale gold plumage',
     'dagger bill in navy',
@@ -43,7 +43,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['light', 'electric'],
-      change: 'base: a hunched, short-necked heron on short stilts with one lure plume',
+      change:
+        'base: a hunched heron chick with down tufts, a long dagger bill and jointed stilts; nape plumes carry one lure',
       anatomy: ['beak', 'wings', 'legs'],
     },
     {

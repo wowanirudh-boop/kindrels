@@ -45,7 +45,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fire'],
-      change: 'long legs and a long neck mid-stride; adds a glowing throat vent down the front of the neck',
+      change:
+        'long legs and a long neck mid-stride; the mane climbs higher in longer tongues and a glowing vent seam opens down the throat',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -57,7 +58,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire'],
       change:
-        'a tall upright chimney neck banded with soot-dark armoured vent rings; the mane climbs onto the head as a flame crest',
+        'a much taller, upright chimney neck and a heavier chest; soot armoured scute plates down the throat with gold glowing seams; the mane climbs onto the head as a flame crest',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],
