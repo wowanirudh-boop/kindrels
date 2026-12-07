@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, jointLeg, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lw,
+  motion,
+  pa,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'hoopcoil';
 type XY = [number, number];
@@ -110,7 +124,10 @@ function head(x: number, y: number, s: number, ant: S, cheek: S, lift = 0): Prim
     ),
     el('base', x, y, 23 * s, 19 * s, -10),
     sub(el(cheek, r1(x + 12 * s), r1(y + 10 * s), r1(10 * s), r1(7 * s), -20), 0.45),
-    lw(`M${r1(x + 10 * s)} ${r1(y + 14 * s)}Q${r1(x + 18 * s)} ${r1(y + 18 * s)} ${r1(x + 24 * s)} ${r1(y + 10 * s)}`, 0.7),
+    lw(
+      `M${r1(x + 10 * s)} ${r1(y + 14 * s)}Q${r1(x + 18 * s)} ${r1(y + 18 * s)} ${r1(x + 24 * s)} ${r1(y + 10 * s)}`,
+      0.7,
+    ),
   ];
 }
 
@@ -136,14 +153,7 @@ const hoopcoil = form({
   surface: 'glossy',
   pieces: [
     px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(coilPts, [1, 2, 4, 6, 7], 'second', 5.5, -4)),
-    px(
-      'body',
-      'body',
-      3,
-      { role: 'hook' },
-      ...rings(coilPts),
-      ...keels(coilPts, 1, 8, 'base', 'accent', 6),
-    ),
+    px('body', 'body', 3, { role: 'hook' }, ...rings(coilPts), ...keels(coilPts, 1, 8, 'base', 'accent', 6)),
     px('legs', 'legFN', 4, { surface: 'chitin' }, ...legs(coilPts, [1, 3, 4, 5, 6, 7], 'second', 5.5, 7)),
     px('head', 'head', 5, {}, ...head(70, -70, 1, 'second', 'extra', 8)),
   ],
@@ -186,7 +196,13 @@ const hoopmarch = form({
   palette,
   surface: 'glossy',
   pieces: [
-    px('legsF', 'legBF', 1, { surface: 'chitin' }, ...legs(marchPts, [1, 2, 3, 4, 5, 7], 'second', 5.5, -4, 18)),
+    px(
+      'legsF',
+      'legBF',
+      1,
+      { surface: 'chitin' },
+      ...legs(marchPts, [1, 2, 3, 4, 5, 7], 'second', 5.5, -4, 18),
+    ),
     px(
       'body',
       'body',

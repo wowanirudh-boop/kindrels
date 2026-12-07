@@ -1,32 +1,48 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ci, el, form, lf, lw, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import { ci, el, form, lf, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'wraithcoil';
+/** Pale spectral lilac shell, ghost-white body and wisps, dusky plum hood, aqua ghost-light. */
 const palette = { base: '#B08CC0', second: '#EEE6F6', accent: '#4A2E64', extra: '#8FE3D6' };
 type P = [number, number, number];
-const r = Math.round;
+type XY = [number, number];
+const r = (v: number) => Math.round(v * 10) / 10;
 
-/** Shell geometry: centre and the radii of the outer whorl, the inner whorls and the navel. */
-const C: [number, number] = [-34, -148];
-const R = [92, 62, 38, 18];
+/** The straight cone shell: its axis runs from the aperture A back to the tip B, radius RA to RB. */
+const A: XY = [40, -128];
+const B: XY = [-108, -196];
+const RA = 50;
+const RB = 8;
+const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
+const U: XY = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
+const N: XY = [-U[1], U[0]];
+/** A point on the cone: `t` along the axis (0 aperture, 1 tip), `s` across it (-1 to 1). */
+const C = (t: number, s: number, fwd = 0): XY => {
+  const rad = RA + (RB - RA) * t;
+  return [
+    r(A[0] + (B[0] - A[0]) * t + N[0] * rad * s - U[0] * fwd),
+    r(A[1] + (B[1] - A[1]) * t + N[1] * rad * s - U[1] * fwd),
+  ];
+};
+const S = (p: XY) => `${p[0]} ${p[1]}`;
 
-/** A rib across a whorl band at angle `a` (degrees, 0 = right, 90 = down), bowed forward. */
-function rib(a: number, r0: number, r1: number, dx = 0, dy = 0): Prim {
-  const t = (a * Math.PI) / 180;
-  const p = (rr: number, da = 0) => {
-    const u = t + (da * Math.PI) / 180;
-    return `${r(C[0] + dx + Math.cos(u) * rr)} ${r(C[1] + dy + Math.sin(u) * rr)}`;
-  };
-  return lw(`M${p(r0 + 2)}Q${p((r0 + r1) / 2, 7)} ${p(r1 - 3)}`, 0.7);
-}
+/** The cone outline, with a rounded aperture lip at the front and a blunt tip. */
+const cone = (): Prim =>
+  pa(
+    'base',
+    `M${S(C(0, -1))}L${S(C(1, -1))}Q${S(C(1.06, 0))} ${S(C(1, 1))}L${S(C(0, 1))}Q${S(C(0, 0, 22))} ${S(C(0, -1))}Z`,
+  );
 
-/** A trailing tentacle: a tapering tube whose tip frays into a pale glowing wisp. */
-function tentacle(pts: P[], w: number): Prim[] {
+/** A septum ring across the cone at `t`, bowed towards the aperture as the chamber walls are. */
+const septum = (t: number): Prim =>
+  lw(`M${S(C(t, -0.94))}Q${S(C(t, 0, 10 * (1 - t) + 4))} ${S(C(t, 0.94))}`, 0.75);
+
+/** A short arm: a tapering tube whose tip curls, with an optional aqua glow at the tip. */
+function tentacle(pts: P[], glow = false, fill: 'base' | 'second' = 'second'): Prim[] {
   const e = pts[pts.length - 1] as P;
-  const q = pts[pts.length - 2] as P;
-  const ex = e[0] + (e[0] - q[0]) * 1.1;
-  const ey = e[1] + (e[1] - q[1]) * 1.1;
-  return [pa('second', tube(pts)), sub(lf('extra', e[0], e[1], r(ex), r(ey), w, 5), 0.45)];
+  const out: Prim[] = [pa(fill, tube(pts))];
+  if (glow) out.push(sub(ci('extra', e[0], e[1], 7), 0.45));
+  return out;
 }
 
 const wraithcoil = form({
@@ -37,59 +53,78 @@ const wraithcoil = form({
   palette,
   pieces: [
     px(
+      'wisps',
+      'tail2',
+      0,
+      { surface: 'gel' },
+      sub(lf('base', -40, -150, -96, -112, 22, 10), 0.45),
+      sub(lf('base', 0, -126, -40, -80, 20, 8), 0.45),
+    ),
+    px(
       'armsF',
       'armF',
       1,
       { surface: 'gel' },
       ...tentacle(
         [
-          [44, -112, 10],
-          [80, -86, 9],
-          [86, -54, 8],
-          [70, -28, 6],
+          [66, -96, 11],
+          [92, -86, 9],
+          [112, -92, 7],
+          [120, -106, 6],
         ],
-        13,
+        false,
+        'base',
       ),
       ...tentacle(
         [
-          [60, -108, 10],
-          [98, -96, 9],
-          [110, -66, 7],
-          [102, -42, 6],
+          [56, -92, 11],
+          [70, -66, 9],
+          [92, -56, 7],
+          [104, -64, 6],
         ],
-        13,
+        false,
+        'base',
       ),
+    ),
+    px(
+      'tailWisp',
+      'tail1',
+      1,
+      { surface: 'gel' },
+      sub(lf('second', B[0] + 6, B[1] + 2, -126, -232, 18, -10), 0.45),
+      sub(lf('second', B[0] + 4, B[1] + 4, -128, -186, 14, 8), 0.45),
     ),
     px(
       'shell',
       'body',
       2,
       { surface: 'glossy', role: 'hook' },
-      ci('base', C[0], C[1], R[0] as number),
-      sub(ci('base', C[0] + 12, C[1] + 10, R[1] as number), 0.55),
-      sub(ci('base', C[0] + 2, C[1] + 2, R[2] as number), 0.55),
-      sub(ci('base', C[0] + 7, C[1] + 5, R[3] as number), 0.55),
-      mk(ci('accent', C[0] + 7, C[1] + 5, 13)),
-      ...[170, 196, 222, 248, 274, 300, 326, 352, 18, 44].map((a) =>
-        rib(a, R[1] as number, R[0] as number, 6, 5),
+      cone(),
+      ...[0.1, 0.22, 0.34, 0.45, 0.55, 0.64, 0.72, 0.8, 0.87].map(septum),
+      sub(
+        pa(
+          'extra',
+          tube([[...C(0.04, 0.12), 6] as P, [...C(0.5, 0.14), 5.5] as P, [...C(0.9, 0.16), 5] as P]),
+        ),
+        0.4,
       ),
-      ...[140, 185, 230, 275, 320, 5, 50].map((a) => rib(a, R[2] as number, R[1] as number, 6, 6)),
+      sub(el('accent', ...C(0, 0, 6), 12, r(RA * 0.9), r((Math.atan2(U[1], U[0]) * 180) / Math.PI)), 0.5),
+    ),
+    px(
+      'head',
+      'head',
+      3,
+      { surface: 'gel' },
+      el('second', 74, -118, 40, 36, -10),
+      lw('M84 -94Q98 -88 110 -96', 0.7),
     ),
     px(
       'hood',
       'head',
-      3,
-      { surface: 'matte', role: 'feature' },
-      pa('accent', 'M30 -214Q88 -212 104 -160Q108 -130 92 -114Q72 -150 34 -150Q42 -184 30 -214Z'),
-      lw('M44 -200Q80 -192 94 -150', 0.6),
-    ),
-    px(
-      'face',
-      'head',
       4,
-      { surface: 'gel' },
-      el('second', 64, -126, 38, 30, -10),
-      lw('M52 -104Q72 -96 92 -108', 0.7),
+      { surface: 'matte', role: 'feature' },
+      pa('accent', 'M30 -150Q50 -172 84 -166Q112 -160 116 -134Q98 -146 76 -146Q52 -146 36 -128Z'),
+      lw('M44 -158Q74 -170 104 -152', 0.6),
     ),
     px(
       'arms',
@@ -98,54 +133,50 @@ const wraithcoil = form({
       { surface: 'gel', role: 'feature' },
       ...tentacle(
         [
-          [34, -110, 12],
-          [12, -74, 11],
-          [-22, -58, 10],
-          [-60, -44, 9],
-          [-94, -32, 7],
-          [-116, -16, 6],
+          [72, -90, 12],
+          [96, -74, 10],
+          [118, -74, 8],
+          [126, -88, 6.5],
         ],
-        14,
+        true,
       ),
+      ...tentacle([
+        [62, -88, 12],
+        [72, -60, 10],
+        [90, -40, 8],
+        [108, -40, 6.5],
+      ]),
       ...tentacle(
         [
-          [48, -102, 12],
-          [36, -66, 11],
-          [6, -42, 9],
-          [-32, -28, 8],
-          [-62, -14, 6],
+          [48, -92, 11],
+          [44, -64, 9],
+          [56, -38, 7.5],
+          [72, -30, 6.5],
         ],
-        14,
-      ),
-      ...tentacle(
-        [
-          [68, -102, 11],
-          [76, -68, 10],
-          [58, -38, 8],
-          [30, -16, 7],
-        ],
-        13,
+        true,
       ),
     ),
   ],
   eyes: {
     style: 'glow',
-    at: [[72, -132]],
-    size: 30,
+    at: [
+      [74, -122],
+      [98, -124],
+    ],
+    size: 26,
     iris: 'extra',
   },
-  head: [64, -128],
-  mouth: [72, -100],
-  center: [-30, -148],
-  k: 0.9,
-  dx: 4,
-  dy: -10,
+  head: [76, -120],
+  mouth: [98, -94],
+  center: [-30, -160],
   motion: motion('hover', 'strike', 0.25, 0.03),
   anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
-  hook: 'a great ribbed spiral shell, pale spectral lilac with a dusky glow at its heart, drifting over trailing tentacles that fade into wisps',
+  k: 0.9,
+  dx: -2,
+  hook: 'a very long, straight, tapering cone shell ringed with chamber walls, fading into a wisp at its far tip',
 });
 
 export default {
-  provenance: provenance('content/families/wraithcoil/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/wraithcoil/brief.ts', 'p15', 2),
   arts: [wraithcoil],
 } satisfies FormArtModule;

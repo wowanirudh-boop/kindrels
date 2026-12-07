@@ -15,7 +15,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'first-wilds', tier: 2, regions: ['terrace', 'first-wilds'] },
   habitats: ['First Wilds giant-tree forest deadwood', 'Terrace orchard stumps'],
   plan: 'insect',
-  motion: 'Xylonip bobs and pounces; Xylostag breathes and slams; Xylodrake crouches, braces and lunges horn first',
+  motion:
+    'Xylonip bobs and pounces; Xylostag breathes and slams; Xylodrake crouches, braces and lunges horn first',
   typeLogic:
     'Bug: a six-legged chestnut beetle with jointed amber legs and grained wing cases. Regional branch: First Wilds young that fight for the oldest logs drop into a braced, low charging crouch and ram (fighting); their wing cases harden into rows of dragon scales with jade ridge plates and a spiked tail, and a single long dragon horn grows forward from the shield while the antler jaws shrink (dragon).',
   palette: { base: '#8A4E2B', second: '#D9973A', accent: '#F0DDB0', extra: '#4A2A1A' },
@@ -23,7 +24,8 @@ export const brief: FamilyBrief = {
   shapeCues: {
     bug: 'paired jointed legs, banded wing cases with a seam, elbowed antennae',
     fighting: 'a low, wide charging crouch on six braced, splayed legs, horn levelled at the foe',
-    dragon: 'wing cases of overlapping dragon scales, jade ridge plates, a spiked tail and one long pale dragon horn',
+    dragon:
+      'wing cases of overlapping dragon scales, jade ridge plates, a spiked tail and one long pale dragon horn',
   },
   hook: 'pale antler-bone weapons: branching antler mandibles that grow each stage, or on Xylodrake one long pale horn',
   anchors: [

@@ -15,7 +15,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'shared', home: 'starwell', tier: 3, regions: ['starwell', 'fjord', 'canopy'] },
   habitats: ['night dunes with desert shrubs', 'observatory slopes', 'dry washes'],
   plan: 'insect',
-  motion: 'breathe idle, always level; the nymph pounces, the adult strikes, the final slams down under its tented wings',
+  motion:
+    'breathe idle, always level; the nymph pounces, the adult strikes, the final slams down under its tented wings',
   typeLogic:
     'Grass: its wings are true leaves with a midrib, side veins and a stalk, and it hides in flowering shrubs as a pink leaf. Light: the veins glow moon-gold. Jadewraith, the Starwell branch, is a Jadethorn dried in the salt wind into a bleached skeleton leaf that hovers on lace wings trailing wisps (ghost).',
   palette: { base: '#E3899F', second: '#A6D9B4', accent: '#F4CF62', extra: '#9A4762' },
@@ -23,7 +24,8 @@ export const brief: FamilyBrief = {
   shapeCues: {
     light: 'a moon-gold glowing midrib and side veins on every leaf wing',
     grass: 'leaf-shaped wings with a midrib, side veins and a stalk; pale jade legs',
-    ghost: 'bleached lace skeleton-leaf wings of bare veins whose tips fray into mint wisps; it hovers level with legs dangling',
+    ghost:
+      'bleached lace skeleton-leaf wings of bare veins whose tips fray into mint wisps; it hovers level with legs dangling',
   },
   hook: 'rose-pink leaf wings with glowing gold veins on a level katydid with long antennae and pale jade legs',
   anchors: [
@@ -90,7 +92,7 @@ export const brief: FamilyBrief = {
     'No worn items or props.',
   ],
   nameNotes:
-    'Jade + bud (a young leaf bud; the jade is its legs); jade + thorn (the curved sabre ovipositor at its tail); jade + leaf (the wings tented into one closed leaf); jade + wraith.',
+    'Jade + bud (a young leaf bud; the jade is its legs); jade + thorn (the curved sabre ovipositor at its tail); jade + frond (the wings tented into one big closed leaf, like a frond); jade + wraith.',
   alternates: ['Moonleaf', 'Rosehopper'],
   lore: 'Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
 };

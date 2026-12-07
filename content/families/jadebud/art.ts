@@ -1,5 +1,19 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, el, form, jointLeg, lf, ln, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  el,
+  form,
+  jointLeg,
+  lf,
+  ln,
+  lw,
+  motion,
+  pa,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'jadebud';
 /** Pink-morph katydid: rose leaf wings and body, pale jade legs, moon-gold veins, deep rose antennae. */
@@ -64,14 +78,19 @@ function wing(a: XY, b: XY, w: number, bend: number, veins: number, skel = false
 const head = (x: number, y: number, r: number, fill: S, jaw: S): Prim[] => [
   el(fill, x, y, r * 0.86, r * 1.1, -10),
   sub(el(jaw, R(x + r * 0.3), R(y + r * 0.84), R(r * 0.34), R(r * 0.28), -12), 0.45),
-  ln(`M${R(x + r * 0.1)} ${R(y + r * 0.55)}Q${R(x + r * 0.45)} ${R(y + r * 0.7)} ${R(x + r * 0.62)} ${R(y + r * 0.5)}`),
+  ln(
+    `M${R(x + r * 0.1)} ${R(y + r * 0.55)}Q${R(x + r * 0.45)} ${R(y + r * 0.7)} ${R(x + r * 0.62)} ${R(y + r * 0.5)}`,
+  ),
 ];
 
 /** A level body: thorax shield and segmented abdomen. */
 const body = (x: number, y: number, rx: number, ry: number, fill: S): Prim[] => [
   el(fill, x, y, rx, ry, 0),
   ...[-0.55, -0.3, -0.05].map((t) =>
-    lw(`M${R(x + rx * t)} ${R(y - ry * 0.85)}Q${R(x + rx * (t - 0.08))} ${R(y)} ${R(x + rx * t)} ${R(y + ry * 0.85)}`, 0.5),
+    lw(
+      `M${R(x + rx * t)} ${R(y - ry * 0.85)}Q${R(x + rx * (t - 0.08))} ${R(y)} ${R(x + rx * t)} ${R(y + ry * 0.85)}`,
+      0.5,
+    ),
   ),
   sub(el(fill, R(x + rx * 0.6), R(y - ry * 0.2), R(rx * 0.36), R(ry * 0.82), -6), 0.5),
 ];
@@ -450,7 +469,13 @@ const jadewraith = form({
       wisp(-78, -232, 220, 50, -40, 11),
       wisp(-60, -112, 160, 50, -40, 11),
     ),
-    px('body', 'body', 4, { ...shell, belly: { fill: 'second', depth: 0.2 } }, ...body(10, -118, 62, 28, 'base')),
+    px(
+      'body',
+      'body',
+      4,
+      { ...shell, belly: { fill: 'second', depth: 0.2 } },
+      ...body(10, -118, 62, 28, 'base'),
+    ),
     px(
       'legs',
       'legFN',

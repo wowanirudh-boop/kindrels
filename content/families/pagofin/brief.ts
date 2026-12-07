@@ -3,33 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('pagofin'),
-  version: 1,
+  version: 2,
   concept:
-    'A seal of the meltwater lakes on the high cold islands: a fluffy pup whose fur frosts into hexagonal ice facets, growing into a walrus-like bull with faceted ice tusks and a frosted mane.',
+    'A crocodile icefish of the meltwater lakes on the high cold islands: a ghost-white, clear-blooded fish with a flat toothy crocodile snout and huge spiny fan fins whose membranes freeze into hexagonal ice facets.',
   inspiration: [
-    'harp seal: the fluffy white pup and the dark harp-shaped saddle of the adult',
-    'walrus bull: tusks, a bristled whisker pad and a heavy neck',
-    'hexagonal ice crystals and frost on a lake edge',
+    'crocodile icefish of the Southern Ocean: clear blood, ghost-white skin, a long flat snout of fine teeth and large spiny fan fins',
+    'hexagonal ice crystals forming on a lake edge',
+    'sailfish raising its dorsal sail to hunt',
   ],
   catalog: { kind: 'exclusive', home: 'sky-shelf', regions: ['sky-shelf'] },
   habitats: ['meltwater lakes on the high cold islands', 'ice shelves at the island rims'],
-  plan: 'pinniped',
-  motion: 'breathe idle; slam attack (belly-flop and tusk strike)',
+  plan: 'swimmer',
+  motion: 'swim idle with fins fanned; the fry and hunter lunge snout-first, the adult slams with its sails raised',
   typeLogic:
-    'Water: a seal with flippers and a long curving body that hunts in meltwater lakes. Ice: its coat frosts into hexagonal facets, and the bull grows faceted ice tusks.',
-  palette: { base: '#BFE0EE', second: '#46688A', accent: '#EAF8FF', extra: '#25364C' },
+    'Water: a lean finned fish with a fan tail that hunts in meltwater lakes. Ice: clear blood and ghost-white skin, and fin membranes that freeze into hexagonal ice facets, growing into ice sails.',
+  palette: { base: '#E4ECEF', second: '#86B8D0', accent: '#CDF3FF', extra: '#2E4A5E' },
   typeCueSlot: 'accent',
   shapeCues: {
-    water: 'flippers and long curves: a drop-shaped seal body with fanned hind flippers in ice-blue',
-    ice: 'hexagonal facets in white and pale cyan on the back, and faceted ice tusks',
+    water: 'a lean fish body with spiny fan fins and a fan tail in ice-blue',
+    ice: 'hexagonal ice facets set in the fin membranes, and tall ice sails on the adult',
   },
-  hook: 'white hexagonal frost facets on the back of an ice-blue seal, more each stage',
+  hook: 'clear ice-blue fan fins whose membranes freeze into hexagonal facets, more each stage',
   anchors: [
-    'pale ice-blue body with slate-blue flippers',
-    'big dark eyes and a dark nose on a round seal head with whisker pads',
-    'white hexagonal frost facets',
+    'ghost-white body with a faint ice-blue belly',
+    'a long flat crocodile snout with a zigzag of fine teeth',
+    'spiny fan fins with hexagonal ice facets',
   ],
-  eyes: 'wide and dark with slate irises (a seal pup’s big eyes), lids heavier on the bull',
+  eyes: 'round and dark with slate irises, set high on the flat head; huge on the fry, heavier-lidded on the adult',
   stages: [
     {
       formId: formId('pagofin'),
@@ -39,8 +39,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'ice'],
       change:
-        'base: a round fluffy seal pup with huge dark eyes and a small cluster of frost facets on its shoulders',
-      anatomy: ['fins', 'jaws', 'tail'],
+        'base: a small curled fry, big-headed with huge dark eyes, a short toothy snout and small fan fins with one ice facet',
+      anatomy: ['fins', 'jaws', 'tail', 'noLegs'],
     },
     {
       formId: formId('pagofloe'),
@@ -51,8 +51,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'ice'],
       change:
-        'a sleek seal with its chest raised; the fluff is gone and a slate harp-shaped saddle set with frost facets runs along its back',
-      anatomy: ['fins', 'jaws', 'tail'],
+        'a lean, darting hunter stretched out level: the snout grows long and flat with the jaw open on fine teeth, and the fins sweep back',
+      anatomy: ['fins', 'jaws', 'tail', 'noLegs'],
     },
     {
       formId: formId('pagorime'),
@@ -63,16 +63,15 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'ice'],
       change:
-        'a heavy walrus-like bull: two long faceted ice tusks grow down from a bristled whisker pad, and the neck carries a frosted mane',
-      anatomy: ['fins', 'jaws', 'tail', 'horns'],
+        'big and deep-bodied: both dorsal fins rise into tall sails of hexagonal ice and the pectoral fans spread wide',
+      anatomy: ['fins', 'jaws', 'tail', 'noLegs'],
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: Narwee and Spirewhal (water/ice swimmers with a tusk or ice spire). Pagofin has flippers on the ground, a seal face and hex facets, never a horn on the head.',
-    'Archetypes avoided: a white seal with a horn on its forehead; a walrus with a human moustache and a hat. The tusks grow from the mouth and are faceted ice; the mane is frost, not hair on top of the head.',
+    'Nearest roster forms: Narwee and Spirewhal (water/ice whales with a tusk spire) and Kragtusk (the walrus keeper). Pagofin is a fish: no flippers, tusks, whiskers or round seal body.',
+    'Archetypes avoided: a round ice-blue seal ball; a tusked walrus; a sailfish with a sword bill. The snout is flat and toothy, never a spear.',
   ],
-  nameNotes:
-    'From the harp seal’s genus name, which means ice-lover: pago- + fin; pago- + floe; pago- + rime.',
-  alternates: ['Pagopup', 'Pagotusk', 'Pagofrost'],
-  lore: 'On the high cold islands, the first ice on a meltwater lake is said to be a Pagorime breathing out in its sleep.',
+  nameNotes: 'Greek pagos, ice: pago- + fin; pago- + floe (the hunter roams under the floes); pago- + rime.',
+  alternates: ['Pagofry', 'Pagosail', 'Pagofrost'],
+  lore: 'On the high cold islands, the first ice on a meltwater lake is said to form where a Pagorime raised its sails in the night.',
 };

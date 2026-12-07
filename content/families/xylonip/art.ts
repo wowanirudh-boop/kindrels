@@ -303,7 +303,8 @@ const ridge = (pts: XY[], s: number) =>
   );
 
 /** A charging leg: braced, splayed to the ground, with a tarsal hook. */
-const brace = (hip: XY, knee: XY, foot: XY, r: number) => jointLeg('second', [hip, knee, foot], r, { hook: 'second' });
+const brace = (hip: XY, knee: XY, foot: XY, r: number) =>
+  jointLeg('second', [hip, knee, foot], r, { hook: 'second' });
 
 const xylodrake = form({
   id: 'xylodrake',

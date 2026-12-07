@@ -3,32 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('chandlewisp'),
-  version: 1,
+  version: 2,
   concept:
-    'A nodding ghost-pipe mushroom bud of the flooded catacombs that drifts on wisps instead of roots, luring with a bead of marsh-gas flame at its cap tip.',
+    'A ghost shark of the flooded catacombs: a pale chimaera that glides on wide wing-like fins, stares with huge reflective eyes over a blunt rabbit-like snout, carries a venomous violet spine before its dorsal fin and trails a long rat-tail that frays into curling wisp.',
   inspiration: [
-    'ghost pipe, the pale waxy plant whose flower nods like a shepherd crook',
-    'will-o-the-wisp marsh gas glowing over still water',
+    'chimaeras (ghost sharks and ratfish): huge glassy eyes, a blunt rabbit-like snout, wing-like pectoral fins, a venomous dorsal spine and a whip-thin rat tail',
+    'the wavy dark lateral-line canals that marble a chimaera head and flank',
+    'will-o-the-wisp mist curling over flooded crypt water',
   ],
   catalog: { kind: 'exclusive', home: 'tidewater', regions: ['tidewater'] },
   habitats: ['flooded catacombs', 'dark reed mazes at dusk'],
-  plan: 'fungus',
-  motion: 'slow sway as it drifts; slams the cap down',
+  plan: 'swimmer',
+  motion: 'slow gliding swim, sculling with the wing fins; lunges spine-first',
   typeLogic:
-    'Poison: acid-green spore bulbs line the frilled gill rim. Ghost: no feet, the stem frays into tapering wisps and the body is pale and waxy.',
-  palette: { base: '#EAE6F2', second: '#9F8FC6', accent: '#9EDB42', extra: '#4E3E66' },
+    'Poison: a venomous violet spine stands at the front of the dorsal fin. Ghost: pale silvery skin, glowing reflective eyes, no legs, and a rat-tail that frays into curling wisps.',
+  palette: { base: '#DCD6E8', second: '#8F80B4', accent: '#A23FD6', extra: '#463A63' },
   typeCueSlot: 'accent',
   shapeCues: {
-    poison: 'acid-green spore bulbs along the frilled gill rim, a marsh-gas flame',
-    ghost: 'the stem tapers into three curling wisps; no feet',
+    poison: 'a tall violet venom spine leading the dorsal fin',
+    ghost: 'a whip-thin tail that frays into three curling wisps; pale, glowing-eyed, floating',
   },
-  hook: 'a nodding hooked cap whose lowest tip holds a floating bead of green marsh-gas flame',
+  hook: 'a tall violet venom spine at the front of its dorsal fin',
   anchors: [
-    'pale waxy cap with lavender gill folds',
-    'two little root-arms with fingerlets',
-    'wispy stem with no feet',
+    'pale silvery-lilac skin with dark wavy lateral lines',
+    'big blunt head with a rounded rabbit-like snout',
+    'wide dusky-lilac wing fins and a rat-tail that frays into wisps',
   ],
-  eyes: 'round, two, wide and watchful, under the front of the cap brim; lavender irises',
+  eyes: 'glow, two, very large and reflective, set high on the blunt head; violet irises that shine like a deep-sea eye',
   stages: [
     {
       formId: formId('chandlewisp'),
@@ -37,16 +38,18 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison', 'ghost'],
-      change: 'single form: nodding waxy cap, root-arms, wisp stem, marsh-gas bead',
-      anatomy: ['floating', 'hands'],
+      change:
+        'single form: a gliding ghost shark with huge reflective eyes, wing fins, a violet venom spine and a wisp-frayed rat-tail',
+      anatomy: ['fins', 'tail', 'noLegs', 'stinger', 'floating'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other fungus and ghost forms; the cap nods forward like a crook, never a round spotted dome.',
-    'Archetypes avoided: a candle or lamp with a face; a purple grinning gas ghost; a spotted toadstool on stubby feet.',
-    'The flame floats off the cap tip as a lure and never sits on top like a wick.',
+    'Roster: other ghost swimmers (Tombcarp, a veil-tailed carp); Chandlewisp has no veil fins or scales, only smooth skin, wing fins, a spine and a whip tail.',
+    'Archetypes avoided: a candle, lamp or chandelier with a face or flame; a mushroom ghost; a toothy shark with a crescent tail.',
+    'No flame anywhere: the glow is in the eyes, the ghost cue is the frayed wisp tail.',
   ],
-  nameNotes: 'Candle (its waxy pallor and floating flame) + cap.',
-  alternates: ['Pipewisp', 'Waxnod'],
-  lore: 'Lantern-barge pilots steer away from green lights low on the water: they are Candlecaps, and they follow.',
+  nameNotes:
+    'Kept from the earlier lamp concept; it no longer fits the ghost shark (suggested renames for the owner: Chimarrow, Ratghast).',
+  alternates: ['Chimarrow', 'Ratghast'],
+  lore: 'Crypt divers who meet two pale shining eyes in the flooded vaults back away slowly: a Chandlewisp turns its venom spine only on whatever follows it.',
 };

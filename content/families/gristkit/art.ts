@@ -22,7 +22,7 @@ import {
 
 const family = 'gristkit';
 /** Sandy-cinnamon fur, a dark cinnamon back and tail core, small electric-yellow sparks, white stripe and hair tips. */
-const palette = { base: '#C98F5A', second: '#6A3F26', accent: '#FFD43A', extra: '#FFF8EC' };
+const palette = { base: '#C98F5A', second: '#8E5634', accent: '#FFD43A', extra: '#FFF8EC' };
 type XY = [number, number];
 type Pt = [number, number, number];
 const fur = { surface: 'fur' } as const;
@@ -105,22 +105,16 @@ function comb(pts: Pt[], locks: number, rake: number) {
   return { blade, tips, ends };
 }
 
-/** A small static spark: a yellow bolt at a hair tip, pointing along `a` degrees. */
-const spark = (x: number, y: number, a: number, len = 22): Prim => {
+/** A small static spark: a yellow zigzag bolt at a hair tip, pointing along `a` degrees. */
+const spark = (x: number, y: number, a: number, len = 24): Prim => {
   const c = Math.cos((a * Math.PI) / 180);
   const s = Math.sin((a * Math.PI) / 180);
-  const L = (u: number, v: number) => [r1(x + c * u - s * v), r1(y + s * u + c * v)];
+  const L = (along: number, across: number) => {
+    const u = (along / 22) * len;
+    return [r1(x + c * u - s * across), r1(y + s * u + c * across)];
+  };
   return sub(
-    po(
-      'accent',
-      ...L(-2, -6),
-      ...L(len * 0.55, -1),
-      ...L(len * 0.45, -8),
-      ...L(len, 1),
-      ...L(len * 0.45, 8),
-      ...L(len * 0.55, 1),
-      ...L(-2, 6),
-    ),
+    po('accent', ...L(0, 2), ...L(11, -6), ...L(11, 1), ...L(22, -3), ...L(8, 9), ...L(8, 2), ...L(0, 6)),
     0.4,
   );
 };
@@ -191,6 +185,7 @@ const gristkit = form({
       2,
       fur,
       el('base', -4, -56, 64, 34, 6),
+      mk(pa('second', 'M-80 -60Q-50 -80 0 -82Q44 -80 72 -66L72 -100L-80 -100Z')),
       mk(pa('extra', 'M-62 -50Q-10 -78 58 -62L56 -50Q-8 -66 -60 -38Z')),
     ),
     pc('leg', 'legFN', 3, ...hind([-32, -46], [-8, -22], [-36, -10], 20, 12, 44)),
@@ -247,7 +242,7 @@ const gristshade = form({
         [1, 4, 6, 8],
       ),
     ),
-    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 19, 12, 44)),
+    pc('legF', 'legBN', 1, ...hind([-14, -66], [-6, -38], [-18, -12], 22, 13, 44)),
     pc('armF', 'armF', 2, ca('base', 6, -158, 24, -138, 9, 8), ...claws('second', [[26, -134]], 11, 100, 0.2)),
     px(
       'body',
@@ -255,7 +250,7 @@ const gristshade = form({
       3,
       fur,
       el('base', 0, -112, 32, 68, 4),
-      mk(pa('second', 'M-30 -150Q-36 -110 -26 -60L-14 -56Q-22 -104 -18 -150Z')),
+      mk(pa('second', 'M-40 -190L-14 -190Q-24 -140 -18 -60L-40 -60Z')),
       mk(pa('extra', 'M-22 -160Q-14 -112 -2 -70L-12 -66Q-26 -110 -32 -152Z')),
     ),
     pc('leg', 'legFN', 4, ...hind([8, -66], [26, -40], [10, -12], 20, 13, 48)),
@@ -276,7 +271,7 @@ const gristshade = form({
       [20, -204],
       [34, -205],
     ],
-    size: 22,
+    size: 24,
   },
   head: [14, -194],
   mouth: [56, -180],
@@ -284,7 +279,7 @@ const gristshade = form({
   motion: motion('sway', 'strike', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'tail', 'claws'],
   hook: 'stands bolt upright as a sentinel under its broad flat tail, fanned right over its head as a sparking sunshade',
-  k: 0.8,
+  k: 0.78,
   dx: -6,
 });
 
