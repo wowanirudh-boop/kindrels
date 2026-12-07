@@ -97,7 +97,7 @@ const croakbrawl = form({
     // Near leg cocked forward in a kick, the glowing spur leading at the ankle.
     pc('legN', 'legFN', 5, ...leg([16, -70], [54, -88], [84, -66], 24, -52)),
     px('spurN', 'legFN', 6, { surface: 'gel', role: 'feature' }, ...spur(80, -64, 44, -24, 24)),
-    px('head', 'head', 7, fur, ci('base', 8, -178, 38), lw('M-24 -194Q-10 -210 12 -214', 0.6)),
+    px('head', 'head', 7, fur, ci('base', 8, -178, 38), lw('M-24 -192Q-10 -206 10 -208', 0.6)),
     px(
       'bill',
       'head',

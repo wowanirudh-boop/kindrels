@@ -337,7 +337,7 @@ const sluicegill = sturgeon(
     plates: false,
     ventral: false,
     tubeMouth: false,
-    barbel: 18,
+    barbel: 12,
     eye: 19,
     k: 0.96,
     dx: 24,

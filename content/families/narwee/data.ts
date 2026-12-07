@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Narwee',
         types: ['water', 'ice'],
         base: {
-          hp: 71,
-          atk: 72,
-          def: 64,
-          spa: 54,
-          spd: 58,
-          spe: 46,
+          hp: 63,
+          atk: 74,
+          def: 66,
+          spa: 56,
+          spd: 59,
+          spe: 47,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 30,
@@ -266,12 +266,12 @@ export const FAMILY = defineFamily(
         name: 'Spirewhal',
         types: ['water', 'ice'],
         base: {
-          hp: 113,
-          atk: 103,
-          def: 93,
-          spa: 78,
-          spd: 83,
-          spe: 55,
+          hp: 93,
+          atk: 108,
+          def: 87,
+          spa: 82,
+          spd: 87,
+          spe: 68,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 65,
@@ -506,7 +506,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   narwee:
-    'A lean, torpedo-shaped tusked whale of the fjord: a slate-grey calf with a spiral ice tusk bud grows into a mottled grey-white adult that arches up through the pack ice, its long spiral tusk frozen into a tall ice spire.',
+    'A lean, torpedo-shaped tusked narwhal of the fjord: a dusky grey calf with a spiral ice tusk bud grows into a mottled grey-white adult that arches up through the pack ice, its long spiral tusk frozen into a tall ice spire.',
   spirewhal:
     'Its long mottled body arches up out of broken pack ice. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
 };
