@@ -48,13 +48,27 @@ function* phrases(toks) {
 }
 
 /** Findings in one text: { line, hash } per denylisted phrase (each line reported once per hash). */
+/** Phrase hashes, memoised: source text repeats the same identifiers on many lines. */
+const HASHES = new Map();
+function phraseHash(p) {
+  let h = HASHES.get(p);
+  if (h === undefined) {
+    h = sha256(p);
+    if (HASHES.size < 1_000_000) HASHES.set(p, h);
+  }
+  return h;
+}
+
 export function scanText(text, denylist) {
   const found = [];
   text.split('\n').forEach((line, i) => {
     const hits = new Set();
-    for (const toks of [tokens(line), camelTokens(line)])
+    const plain = tokens(line);
+    // camelTokens only differs from tokens on lines with an upper-case letter.
+    const lists = /[A-Z]/.test(line) ? [plain, camelTokens(line)] : [plain];
+    for (const toks of lists)
       for (const p of phrases(toks)) {
-        const h = sha256(p);
+        const h = phraseHash(p);
         if (denylist.has(h)) hits.add(h);
       }
     for (const h of hits) found.push({ line: i + 1, hash: h });
