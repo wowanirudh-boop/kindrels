@@ -25,7 +25,7 @@ export const AREA = defineArea({
     '#.T..........ooooooooooo..FFF......#',
     '#............ooooooooooo...........#',
     '#............ooooooooooo..........gA',
-    '#____________ooooooooooo__________gg',
+    'g____________ooooooooooo__________gg',
     '#............ooooooooooo..........gA',
     '#............ooooooooooo...........#',
     '#.......FFF..oooooooooooFFF.....T..#',
@@ -63,6 +63,7 @@ export const AREA = defineArea({
   ],
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
+    { id: 'starwell-arch', x: 0, y: 11, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
   ],
   gates: [
     {
@@ -72,6 +73,14 @@ export const AREA = defineArea({
       to: { areaId: 'stiltmoor', warpId: 'hub-gate' },
       leadsTo: 'tidewater',
       closedText: 'The east gate opens once the travel desk has booked a journey to the Tidewater Delta.',
+    },
+    {
+      id: 'starwell-gate',
+      x: 0,
+      y: 11,
+      to: { areaId: 'oasis-rest', warpId: 'hub-gate' },
+      leadsTo: 'starwell',
+      closedText: 'The west gate opens once the travel desk has booked a journey to the Starwell Desert.',
     },
   ],
   objects: [
