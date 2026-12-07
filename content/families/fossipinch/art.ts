@@ -1,5 +1,20 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, jointLeg, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'fossipinch';
 const batch = 'p04';
@@ -18,12 +33,17 @@ function ammonite(cx: number, cy: number, R: number, ribs = 4, inset = false): P
     const rr = R * 0.84 * (1 - 0.78 * t);
     pts.push(`${r(cx + Math.cos(a) * rr)} ${r(cy + Math.sin(a) * rr)}`);
   }
-  const out: Prim[] = [inset ? sub(ci('second', cx, cy, R), 0.5) : ci('second', cx, cy, R), lw(`M${pts.join('L')}`, 1)];
+  const out: Prim[] = [
+    inset ? sub(ci('second', cx, cy, R), 0.5) : ci('second', cx, cy, R),
+    lw(`M${pts.join('L')}`, 1),
+  ];
   for (let i = 0; i < ribs; i++) {
     const a = Math.PI * (0.15 + (1.7 * i) / ribs);
     const c = Math.cos(a);
     const s = Math.sin(a);
-    out.push(lw(`M${r(cx + c * R * 0.5)} ${r(cy + s * R * 0.5)}L${r(cx + c * R * 0.9)} ${r(cy + s * R * 0.9)}`, 0.6));
+    out.push(
+      lw(`M${r(cx + c * R * 0.5)} ${r(cy + s * R * 0.5)}L${r(cx + c * R * 0.9)} ${r(cy + s * R * 0.9)}`, 0.6),
+    );
   }
   return out;
 }
@@ -31,7 +51,10 @@ function ammonite(cx: number, cy: number, R: number, ribs = 4, inset = false): P
 /** A stone-knuckled claw: arm, a swollen palm with knuckle bumps, two pincer fingers, dark tips. */
 function claw(sh: XY, wr: XY, s: number, rot: number): Prim[] {
   const a = (rot * Math.PI) / 180;
-  const T = (x: number, y: number): XY => [r(wr[0] + (x * Math.cos(a) - y * Math.sin(a)) * s), r(wr[1] + (x * Math.sin(a) + y * Math.cos(a)) * s)];
+  const T = (x: number, y: number): XY => [
+    r(wr[0] + (x * Math.cos(a) - y * Math.sin(a)) * s),
+    r(wr[1] + (x * Math.sin(a) + y * Math.cos(a)) * s),
+  ];
   const el0: XY = [r((sh[0] + wr[0]) / 2 - 4), r(Math.max(sh[1], wr[1]) + 10)];
   return [
     ca('base', sh[0], sh[1], el0[0], el0[1], r(8 * s + 2), r(7 * s + 2)),
@@ -64,17 +87,62 @@ const fossipinch = form({
       'legsF',
       'legBF',
       1,
-      ...leg('second', [[26, -50], [52, -90], [66, -44], [68, -6]], 8),
-      ...leg('second', [[36, -56], [72, -98], [90, -48], [94, -6]], 8),
+      ...leg(
+        'second',
+        [
+          [26, -50],
+          [52, -90],
+          [66, -44],
+          [68, -6],
+        ],
+        8,
+      ),
+      ...leg(
+        'second',
+        [
+          [36, -56],
+          [72, -98],
+          [90, -48],
+          [94, -6],
+        ],
+        8,
+      ),
     ),
     px('clawF', 'armF', 2, stone, ...claw([30, -76], [48, -118], 0.72, -44)),
     pc(
       'legs',
       'legBN',
       6,
-      ...leg('base', [[-56, -66], [-98, -106], [-118, -52], [-122, -6]], 8),
-      ...leg('base', [[-48, -56], [-80, -92], [-96, -44], [-98, -6]], 8),
-      ...leg('base', [[-40, -48], [-60, -78], [-72, -38], [-72, -6]], 8),
+      ...leg(
+        'base',
+        [
+          [-56, -66],
+          [-98, -106],
+          [-118, -52],
+          [-122, -6],
+        ],
+        8,
+      ),
+      ...leg(
+        'base',
+        [
+          [-48, -56],
+          [-80, -92],
+          [-96, -44],
+          [-98, -6],
+        ],
+        8,
+      ),
+      ...leg(
+        'base',
+        [
+          [-40, -48],
+          [-60, -78],
+          [-72, -38],
+          [-72, -6],
+        ],
+        8,
+      ),
     ),
     px(
       'fossil',
@@ -135,15 +203,66 @@ const fossiclast = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...leg('second', [[26, -58], [56, -104], [70, -50], [72, -6]], 9), ...leg('second', [[36, -64], [78, -112], [96, -54], [98, -6]], 9)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...leg(
+        'second',
+        [
+          [26, -58],
+          [56, -104],
+          [70, -50],
+          [72, -6],
+        ],
+        9,
+      ),
+      ...leg(
+        'second',
+        [
+          [36, -64],
+          [78, -112],
+          [96, -54],
+          [98, -6],
+        ],
+        9,
+      ),
+    ),
     px('clawF', 'armF', 2, stone, ...claw([30, -110], [52, -150], 0.9, -40)),
     pc(
       'legs',
       'legBN',
       6,
-      ...leg('base', [[-80, -76], [-112, -122], [-128, -60], [-128, -6]], 9),
-      ...leg('base', [[-72, -64], [-96, -104], [-106, -50], [-104, -6]], 9),
-      ...leg('base', [[-62, -54], [-82, -90], [-92, -42], [-90, -6]], 9),
+      ...leg(
+        'base',
+        [
+          [-80, -76],
+          [-112, -122],
+          [-128, -60],
+          [-128, -6],
+        ],
+        9,
+      ),
+      ...leg(
+        'base',
+        [
+          [-72, -64],
+          [-96, -104],
+          [-106, -50],
+          [-104, -6],
+        ],
+        9,
+      ),
+      ...leg(
+        'base',
+        [
+          [-62, -54],
+          [-82, -90],
+          [-92, -42],
+          [-90, -6],
+        ],
+        9,
+      ),
     ),
     px(
       'fossil',

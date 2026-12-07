@@ -7,10 +7,7 @@ export const brief: FamilyBrief = {
   version: 1,
   concept:
     'An armadillo rolled half into a ball, its banded plates bell bronze with cast rim seams and a bell lip; it rumbles like a temple bell when it rolls.',
-  inspiration: [
-    'three-banded armadillo rolling into a ball',
-    'hammered bronze temple bells with cast rims',
-  ],
+  inspiration: ['three-banded armadillo rolling into a ball', 'hammered bronze temple bells with cast rims'],
   catalog: { kind: 'shared', home: 'terrace', tier: 2, regions: ['terrace', 'starwell'] },
   habitats: ['terrace shrine paths', 'dry hillside scrub', 'starwell canyon floors'],
   plan: 'round',

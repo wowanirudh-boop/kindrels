@@ -41,7 +41,10 @@ function leafWing(fill: PaletteSlot, a: XY, b: XY, w: number, bend: number, n: n
   const mid = (t: number) => edge(a, b, w, bend, t, 0);
   const m1 = mid(0.5);
   const m2 = mid(0.92);
-  const out = [lf(fill, a[0], a[1], b[0], b[1], w, bend), lw(`M${a[0]} ${a[1]}Q${r(m1[0])} ${r(m1[1])} ${r(m2[0])} ${r(m2[1])}`, 1)];
+  const out = [
+    lf(fill, a[0], a[1], b[0], b[1], w, bend),
+    lw(`M${a[0]} ${a[1]}Q${r(m1[0])} ${r(m1[1])} ${r(m2[0])} ${r(m2[1])}`, 1),
+  ];
   for (let i = 0; i < n; i++) {
     const t = 0.24 + (0.56 * i) / Math.max(1, n - 1);
     const p = mid(t);
@@ -93,7 +96,10 @@ function scythe(sh: XY, elb: XY, wr: XY, tip: XY, s = 1) {
   const ux = (elb[0] - sh[0]) / len;
   const uy = (elb[1] - sh[1]) / len;
   // The inner (lower) face of the femur, towards the folded tibia.
-  const off = (p: XY, d: number): XY => [r(p[0] - uy * d * (ux > 0 ? -1 : 1)), r(p[1] + ux * d * (ux > 0 ? -1 : 1))];
+  const off = (p: XY, d: number): XY => [
+    r(p[0] - uy * d * (ux > 0 ? -1 : 1)),
+    r(p[1] + ux * d * (ux > 0 ? -1 : 1)),
+  ];
   const a = off(at(0.5), -5 * s);
   const b = off(at(0.92), -4 * s);
   const ang = (Math.atan2(wr[1] - elb[1], wr[0] - elb[0]) * 180) / Math.PI;
@@ -111,7 +117,21 @@ function scythe(sh: XY, elb: XY, wr: XY, tip: XY, s = 1) {
 const headTri = (x: number, y: number, s: number) => [
   ca('accent', r(x - 6 * s), r(y - 24 * s), r(x - 26 * s), r(y - 50 * s), 5.5, 5.5),
   ca('accent', r(x + 8 * s), r(y - 26 * s), r(x + 2 * s), r(y - 54 * s), 5.5, 5.5),
-  po('base', x - 30 * s, y - 8 * s, x - 10 * s, y - 24 * s, x + 14 * s, y - 26 * s, x + 34 * s, y - 12 * s, x + 16 * s, y + 34 * s, x - 6 * s, y + 10 * s),
+  po(
+    'base',
+    x - 30 * s,
+    y - 8 * s,
+    x - 10 * s,
+    y - 24 * s,
+    x + 14 * s,
+    y - 26 * s,
+    x + 34 * s,
+    y - 12 * s,
+    x + 16 * s,
+    y + 34 * s,
+    x - 6 * s,
+    y + 10 * s,
+  ),
   sub(ci('base', r(x - 16 * s), r(y - 12 * s), r(15 * s)), 0.5),
   sub(ci('base', r(x + 18 * s), r(y - 14 * s), r(15 * s)), 0.5),
   sub(po('second', x + 2 * s, y + 14 * s, x + 24 * s, y + 8 * s, x + 16 * s, y + 34 * s), 0.45),
@@ -119,7 +139,8 @@ const headTri = (x: number, y: number, s: number) => [
 ];
 
 /** A thin walking leg with knee caps and a tarsal hook. */
-const walk = (fill: PaletteSlot, pts: XY[], w = 7, knees = true) => jointLeg(fill, pts, w, { hook: 'accent', knees });
+const walk = (fill: PaletteSlot, pts: XY[], w = 7, knees = true) =>
+  jointLeg(fill, pts, w, { hook: 'accent', knees });
 
 const folihop = form({
   id: 'folihop',
@@ -130,14 +151,39 @@ const folihop = form({
   palette,
   surface: 'chitin',
   pieces: [
-    pc('legsF', 'legBF', 1, ...walk('second', [[-6, -62], [-30, -40], [-36, -6]])),
-    px('buds', 'wingF', 2, { surface: 'glossy', role: 'hook' }, ...leafWing('base', [-8, -100], [-58, -176], 40, 6, 2), ...leafWing('accent', [2, -106], [-12, -190], 30, -4, 1)),
+    pc(
+      'legsF',
+      'legBF',
+      1,
+      ...walk('second', [
+        [-6, -62],
+        [-30, -40],
+        [-36, -6],
+      ]),
+    ),
+    px(
+      'buds',
+      'wingF',
+      2,
+      { surface: 'glossy', role: 'hook' },
+      ...leafWing('base', [-8, -100], [-58, -176], 40, 6, 2),
+      ...leafWing('accent', [2, -106], [-12, -190], 30, -4, 1),
+    ),
     px(
       'tail',
       'tail1',
       3,
       { belly: { fill: 'second', depth: 0.4 } },
-      pa('base', tube([[-4, -58, 22], [-46, -54, 22], [-76, -80, 17], [-76, -116, 12], [-58, -132, 9]])),
+      pa(
+        'base',
+        tube([
+          [-4, -58, 22],
+          [-46, -54, 22],
+          [-76, -80, 17],
+          [-76, -116, 12],
+          [-58, -132, 9],
+        ]),
+      ),
       lw('M-28 -78L-26 -36', 0.6),
       lw('M-52 -76L-60 -38', 0.6),
       lw('M-70 -96L-92 -96', 0.6),
@@ -150,7 +196,29 @@ const folihop = form({
       ca('base', -2, -60, 14, -106, 20, 15),
       sub(lf('base', -10, -70, 26, -116, 26, 4), 0.45),
     ),
-    pc('legs', 'legFN', 5, ...walk('base', [[-8, -54], [-48, -84], [-70, -6]], 8), ...walk('base', [[8, -62], [30, -36], [36, -6]], 7)),
+    pc(
+      'legs',
+      'legFN',
+      5,
+      ...walk(
+        'base',
+        [
+          [-8, -54],
+          [-48, -84],
+          [-70, -6],
+        ],
+        8,
+      ),
+      ...walk(
+        'base',
+        [
+          [8, -62],
+          [30, -36],
+          [36, -6],
+        ],
+        7,
+      ),
+    ),
     pc('arm', 'armN', 6, ...scythe([16, -96], [58, -62], [54, -92], [66, -96], 1)),
     px('head', 'head', 7, { surface: 'glossy' }, ...headTri(42, -150, 1.45)),
   ],
@@ -179,8 +247,12 @@ interface Adult {
 
 function adult(o: Adult) {
   const g = o.ghosted;
-  const wF = g ? skeletonWing([-8, -150], [-70, -242], 70, 6, 2) : leafWing('base', [-6, -150], [-112, -226], 74, 8, 3);
-  const wN = g ? skeletonWing([-12, -144], [-118, -196], 70, -6, 2) : leafWing('base', [-10, -140], [-128, -136], 70, -10, 3);
+  const wF = g
+    ? skeletonWing([-8, -150], [-70, -242], 70, 6, 2)
+    : leafWing('base', [-6, -150], [-112, -226], 74, 8, 3);
+  const wN = g
+    ? skeletonWing([-12, -144], [-118, -196], 70, -6, 2)
+    : leafWing('base', [-10, -140], [-128, -136], 70, -10, 3);
   return form({
     id: o.id,
     family,
@@ -190,7 +262,31 @@ function adult(o: Adult) {
     palette: o.pal,
     surface: 'chitin',
     pieces: [
-      pc('legsF', 'legBF', 1, ...walk('second', [[-16, -94], [-48, -64], [-62, -6]], 7, !g), ...walk('second', [[2, -96], [26, -60], [34, -6]], 7, !g)),
+      pc(
+        'legsF',
+        'legBF',
+        1,
+        ...walk(
+          'second',
+          [
+            [-16, -94],
+            [-48, -64],
+            [-62, -6],
+          ],
+          7,
+          !g,
+        ),
+        ...walk(
+          'second',
+          [
+            [2, -96],
+            [26, -60],
+            [34, -6],
+          ],
+          7,
+          !g,
+        ),
+      ),
       px('wingF', 'wingF', 2, { surface: g ? 'gel' : 'glossy', role: 'hook' }, ...wF),
       pc('armF', 'armF', 2, ...scythe([20, -160], [70, -186], [58, -146], [72, -140], 0.9)),
       px(
@@ -199,7 +295,16 @@ function adult(o: Adult) {
         3,
         { belly: { fill: 'second', depth: 0.4 } },
         g
-          ? pa('base', tube([[-4, -98, 20], [-40, -98, 22], [-76, -86, 16], [-100, -60, 9], [-112, -30, 5]]))
+          ? pa(
+              'base',
+              tube([
+                [-4, -98, 20],
+                [-40, -98, 22],
+                [-76, -86, 16],
+                [-100, -60, 9],
+                [-112, -30, 5],
+              ]),
+            )
           : el('base', -50, -88, 58, 25, -14),
         ...(g ? [] : [sub(lf('base', -36, -72, -66, -50, 22, 2), 0.45)]),
         lw('M-26 -112L-24 -76', 0.6),
@@ -215,7 +320,30 @@ function adult(o: Adult) {
         sub(lf('base', -14, -108, 36, -186, 34, 4), 0.45),
         lw('M-8 -114Q12 -150 30 -180', 0.7),
       ),
-      pc('legs', 'legFN', 6, ...walk('base', [[-10, -92], [-36, -56], [-46, -6]], 7, !g), ...walk('base', [[10, -96], [40, -62], [58, -6]], 7)),
+      pc(
+        'legs',
+        'legFN',
+        6,
+        ...walk(
+          'base',
+          [
+            [-10, -92],
+            [-36, -56],
+            [-46, -6],
+          ],
+          7,
+          !g,
+        ),
+        ...walk(
+          'base',
+          [
+            [10, -96],
+            [40, -62],
+            [58, -6],
+          ],
+          7,
+        ),
+      ),
       px('head', 'head', 7, { surface: 'glossy' }, ...headTri(36, -200, 0.95)),
       px('arm', 'armN', 8, { role: 'feature' }, ...scythe([30, -164], [92, -182], [80, -140], [98, -132])),
     ],
@@ -243,5 +371,9 @@ function adult(o: Adult) {
 
 export default {
   provenance: provenance('content/families/folihop/brief.ts', 'p04', 1),
-  arts: [folihop, adult({ id: 'foliscythe', pal: palette, ghosted: false }), adult({ id: 'folighast', pal: ghost, ghosted: true })],
+  arts: [
+    folihop,
+    adult({ id: 'foliscythe', pal: palette, ghosted: false }),
+    adult({ id: 'folighast', pal: ghost, ghosted: true }),
+  ],
 } satisfies FormArtModule;

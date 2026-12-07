@@ -22,8 +22,29 @@ function scutes(a: XY, b: XY, n: number, hl: number, hh: number, lift = 0, keel 
     const y = a[1] + (b[1] - a[1]) * t;
     const L = hl * s;
     const H = hh * s;
-    out.push(sub(po('second', r(x + L), r(y), r(x + L * 0.1), r(y - H - lift * s), r(x - L), r(y), r(x + L * 0.1), r(y + H)), 0.5));
-    if (keel) out.push(sub(po('accent', r(x + L * 0.6), r(y), r(x + L * 0.1), r(y - H * 0.5 - lift * s), r(x - L * 0.6), r(y)), 0.35));
+    out.push(
+      sub(
+        po(
+          'second',
+          r(x + L),
+          r(y),
+          r(x + L * 0.1),
+          r(y - H - lift * s),
+          r(x - L),
+          r(y),
+          r(x + L * 0.1),
+          r(y + H),
+        ),
+        0.5,
+      ),
+    );
+    if (keel)
+      out.push(
+        sub(
+          po('accent', r(x + L * 0.6), r(y), r(x + L * 0.1), r(y - H * 0.5 - lift * s), r(x - L * 0.6), r(y)),
+          0.35,
+        ),
+      );
   }
   return out;
 }
@@ -66,6 +87,15 @@ const ironscute = form({
       lf('base', -26, -58, -64, -42, 16, 3),
       lf('base', -62, -62, -90, -50, 13, 3),
     ),
+    pc(
+      'barbels',
+      'jaw',
+      3,
+      ca('base', 84, -60, 80, -50, 5.5, 5.5),
+      ca('base', 95, -62, 92, -51, 5.5, 5.5),
+      ca('base', 106, -66, 104, -54, 5.5, 5.5),
+      ca('base', 116, -70, 115, -58, 5.5, 5.5),
+    ),
     px(
       'head',
       'head',
@@ -75,10 +105,6 @@ const ironscute = form({
       lw('M48 -104Q36 -82 48 -58', 1),
       sub(ca('extra', 42, -94, 38, -66, 5.5, 5.5), 0.4),
       lw('M90 -64Q98 -60 104 -64', 0.7),
-      ca('base', 84, -60, 80, -42, 5.5, 5.5),
-      ca('base', 95, -62, 92, -44, 5.5, 5.5),
-      ca('base', 106, -66, 104, -48, 5.5, 5.5),
-      ca('base', 116, -70, 115, -52, 5.5, 5.5),
     ),
     px(
       'scutes',

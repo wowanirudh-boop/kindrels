@@ -12,7 +12,12 @@ export const brief: FamilyBrief = {
     'garden orb weavers with tall striped abdomens',
     'jumping spiders with big front eyes and raised front legs',
   ],
-  catalog: { kind: 'shared', home: 'terrace', tier: 4, regions: ['terrace', 'starwell', 'fjord', 'sky-shelf'] },
+  catalog: {
+    kind: 'shared',
+    home: 'terrace',
+    tier: 4,
+    regions: ['terrace', 'starwell', 'fjord', 'sky-shelf'],
+  },
   habitats: ['terrace field margins', 'dry-stone walls', 'tall grass on ridge tops'],
   plan: 'arachnid',
   motion: 'breathe idle; pounce attack',
@@ -64,8 +69,7 @@ export const brief: FamilyBrief = {
       change:
         'a compact jumping spider: two huge front eyes, hairy front legs raised to pounce and a fluffy bristle crest; same colours',
       anatomy: ['legs', 'jaws', 'stinger'],
-      branchNote:
-        'Terrace Highlands only: levels up while sunning on a terrace dry-stone wall at midday.',
+      branchNote: 'Terrace Highlands only: levels up while sunning on a terrace dry-stone wall at midday.',
     },
   ],
   lookAlikeWatch: [

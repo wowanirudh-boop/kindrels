@@ -46,7 +46,12 @@ function shell(cx: number, cy: number, R: number, n: number): Prim[] {
         0.55,
       ),
     );
-    out.push(lw(`M${r(x1 - 7)} ${r(cy - h1 * 0.86)}Q${r(x1 + b1 * 2 - 7)} ${r(cy)} ${r(x1 - 7)} ${r(cy + h1 * 0.86)}`, 0.6));
+    out.push(
+      lw(
+        `M${r(x1 - 7)} ${r(cy - h1 * 0.86)}Q${r(x1 + b1 * 2 - 7)} ${r(cy)} ${r(x1 - 7)} ${r(cy + h1 * 0.86)}`,
+        0.6,
+      ),
+    );
   }
   return out;
 }
@@ -64,7 +69,17 @@ const ferrumble = form({
       'legsF',
       'legBN',
       1,
-      ...limb({ hip: [-50, -40], knee: [-56, -24], ankle: [-54, -12], thigh: 12, shin: 10, fill: 'second', foot: 'paw', claws: 'accent', footLen: 26 }),
+      ...limb({
+        hip: [-50, -40],
+        knee: [-56, -24],
+        ankle: [-54, -12],
+        thigh: 12,
+        shin: 10,
+        fill: 'second',
+        foot: 'paw',
+        claws: 'accent',
+        footLen: 26,
+      }),
     ),
     px(
       'tail',
@@ -99,7 +114,17 @@ const ferrumble = form({
       'legs',
       'legFN',
       7,
-      ...limb({ hip: [44, -48], knee: [52, -30], ankle: [54, -14], thigh: 13, shin: 10, fill: 'second', foot: 'paw', claws: 'accent', footLen: 28 }),
+      ...limb({
+        hip: [44, -48],
+        knee: [52, -30],
+        ankle: [54, -14],
+        thigh: 13,
+        shin: 10,
+        fill: 'second',
+        foot: 'paw',
+        claws: 'accent',
+        footLen: 28,
+      }),
     ),
   ],
   eyes: {
