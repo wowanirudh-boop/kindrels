@@ -1,37 +1,29 @@
 /**
- * A stand-in `storage` slice holding a Kindrel collection, for the size and speed tests.
- * The real slice and its validator belong to creatures-progression; this one checks the
- * shape cheaply, as a real validator would at minimum.
+ * The `storage` slices the save size and speed tests use: the real compact slice
+ * (creatures-progression, src/engine/progression/kindrel), and the verbose stand-in it
+ * replaced (version 1, whole `Kindrel` objects), kept so the benchmark can compare them.
  */
 import type { Kindrel } from '../../../src/contracts/kindrel';
 import type { SaveSlice } from '../../../src/contracts/save';
+import { isKindrelV0, type StorageState, storageSlice } from '../../../src/engine/progression/kindrel';
 
-export interface CollectionState {
+/** The compact collection: what the game stores. */
+export type CollectionState = StorageState;
+export const collectionSlice = storageSlice;
+
+export interface VerboseCollectionState {
   kindrels: Kindrel[];
 }
 
-function looksLikeKindrel(k: unknown): boolean {
-  if (typeof k !== 'object' || k === null) return false;
-  const r = k as Record<string, unknown>;
-  return (
-    typeof r.uid === 'string' &&
-    typeof r.formId === 'string' &&
-    Number.isInteger(r.level) &&
-    Array.isArray(r.library) &&
-    Array.isArray(r.talents) &&
-    typeof r.capture === 'object' &&
-    typeof r.history === 'object'
-  );
-}
-
-export const collectionSlice: SaveSlice<CollectionState> = {
+/** The save track's original stand-in: version 1 of the `storage` slice. */
+export const verboseCollectionSlice: SaveSlice<VerboseCollectionState> = {
   key: 'storage',
   version: 1,
   init: () => ({ kindrels: [] }),
   migrations: [],
-  validate: (x): x is CollectionState =>
+  validate: (x): x is VerboseCollectionState =>
     typeof x === 'object' &&
     x !== null &&
-    Array.isArray((x as CollectionState).kindrels) &&
-    (x as CollectionState).kindrels.every(looksLikeKindrel),
+    Array.isArray((x as VerboseCollectionState).kindrels) &&
+    (x as VerboseCollectionState).kindrels.every(isKindrelV0),
 };

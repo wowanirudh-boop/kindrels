@@ -24,6 +24,7 @@ import {
 } from '../../../src/contracts/ids';
 import type { History, Kindrel } from '../../../src/contracts/kindrel';
 import type { Rng } from '../../../src/contracts/rng';
+import { writeStoredKindrel } from '../../../src/engine/progression/kindrel/storageSlice';
 import { mintKindrelUid } from '../../../src/engine/save/uid';
 
 /** The collection size REVIEW.md N12 asks the save to carry. */
@@ -150,7 +151,12 @@ export function maxKindrel(rng: Rng): Kindrel {
   };
 }
 
-/** A full collection: `count` maximum-size Kindrels from one seeded stream. */
-export function maxCollection(rng: Rng, count = MAX_STORED_KINDRELS): Kindrel[] {
+/** `count` maximum-size Kindrels from one seeded stream. */
+export function maxKindrels(rng: Rng, count = MAX_STORED_KINDRELS): Kindrel[] {
   return Array.from({ length: count }, () => maxKindrel(rng));
+}
+
+/** A full collection as the `storage` slice holds it: the same Kindrels, as stored records. */
+export function maxCollection(rng: Rng, count = MAX_STORED_KINDRELS): string[] {
+  return maxKindrels(rng, count).map(writeStoredKindrel);
 }
