@@ -78,7 +78,7 @@ const lyngdrone = form({
       'wingF',
       1,
       { surface: 'gel' },
-      ...wing([-4, -176], [-80, -246], 64, -6, ['M-8 -184Q-40 -212 -68 -236']),
+      ...wing([-4, -176], [-78, -242], 50, -6, ['M-8 -184Q-40 -212 -68 -236']),
     ),
     px(
       'basketF',
@@ -100,7 +100,8 @@ const lyngdrone = form({
       2,
       { ...fur, marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.13, angle: -14 } },
       el('base', -46, -136, 58, 48, -14),
-      po('accent', -98, -118, -122, -106, -98, -100),
+      sub(el('second', -90, -125, 14, 30, -14), 0.5),
+      po('accent', -98, -118, -126, -106, -98, -100),
       sub(tuft('base', [-60, -96], [-62, -82], 3, 34), 0.45),
     ),
     px(
@@ -132,8 +133,9 @@ const lyngdrone = form({
       'body',
       4,
       fur,
-      ci('base', 10, -150, 40),
+      ci('base', 10, -150, 45),
       sub(tuft('base', [8, -118], [6, -102], 4, 54), 0.45),
+      sub(tuft('base', [-6, -186], [-10, -200], 4, 44), 0.45),
       lw('M-12 -176Q2 -186 20 -184', 0.7),
     ),
     px(
@@ -172,7 +174,7 @@ const lyngdrone = form({
       'wingN',
       7,
       { surface: 'gel' },
-      ...wing([0, -170], [-40, -266], 74, 8, ['M-2 -180Q-16 -220 -32 -248', 'M-14 -204L-40 -220']),
+      ...wing([0, -170], [-40, -260], 56, 8, ['M-2 -180Q-16 -220 -32 -248', 'M-14 -204L-40 -220']),
     ),
   ],
   eyes: {
@@ -195,6 +197,6 @@ const lyngdrone = form({
 });
 
 export default {
-  provenance: provenance('content/families/lyngdrone/brief.ts', 'P08', 1),
+  provenance: provenance('content/families/lyngdrone/brief.ts', 'ART2-C', 1),
   arts: [lyngdrone],
 } satisfies FormArtModule;

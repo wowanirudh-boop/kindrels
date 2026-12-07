@@ -13,6 +13,7 @@ import {
   pc,
   provenance,
   px,
+  rr,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -29,11 +30,11 @@ const hide = { surface: 'matte' } as const;
  * A steel-edged frond: a dark pine leaf blade from `a` to `b` (width w, bend) over a steel blade
  * that shows as a bright bevel along its upper edge, with a midrib seam.
  */
-function frond([a, b, w, bend]: Frond, rib = true) {
+function frond([a, b, w, bend]: Frond, rib = true, leaf = 0.72) {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const nx = (b[1] - a[1]) / len;
   const ny = -(b[0] - a[0]) / len;
-  const off = w * 0.24;
+  const off = w * (0.96 - leaf) * 0.5 + w * 0.12;
   const out = [
     lf('accent', a[0], a[1], b[0], b[1], w, bend),
     sub(
@@ -43,7 +44,7 @@ function frond([a, b, w, bend]: Frond, rib = true) {
         r(a[1] - ny * off),
         r(b[0] - nx * off * 1.4),
         r(b[1] - ny * off * 1.4),
-        r(w * 0.72),
+        r(w * leaf),
         bend,
       ),
       0.45,
@@ -71,7 +72,8 @@ const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true, bark = fa
   const ang = (Math.atan2(knee[1] - hip[1], knee[0] - hip[0]) * 180) / Math.PI;
   const hx = hip[0] + (knee[0] - hip[0]) * 0.4;
   const hy = hip[1] + (knee[1] - hip[1]) * 0.4;
-  const haunch = el('base', r(hx), r(hy), r(len * 0.6 + t * 0.35), r(t * 0.9), r(ang));
+  // The final's legs are bark all the way up: dark, furrowed haunches like an oak's root flare.
+  const haunch = el(bark ? 'second' : 'base', r(hx), r(hy), r(len * 0.6 + t * 0.35), r(t * 0.9), r(ang));
   const rs = Math.max(8, t * 0.5);
   const fy = ankle[1] + 9;
   const fx = ankle[0] + rs * 0.45;
@@ -94,6 +96,11 @@ const leg = ([hip, knee, ankle, t]: [XY, XY, XY, number], near = true, bark = fa
       ),
     );
     out.push(lw(`M${P(L * 0.42, -rs * 0.9)}Q${P(L * 0.5, 0)} ${P(L * 0.42, rs * 0.9)}`, 0.6));
+    const hu = (knee[0] - hip[0]) / (len || 1);
+    const hv = (knee[1] - hip[1]) / (len || 1);
+    const H = (u: number, v: number) => `${r(hip[0] + hu * u - hv * v)} ${r(hip[1] + hv * u + hu * v)}`;
+    out.push(lw(`M${H(len * 0.05, -t * 0.3)}Q${H(len * 0.4, -t * 0.1)} ${H(len * 0.75, -t * 0.35)}`, 0.7));
+    out.push(lw(`M${H(len * 0.1, t * 0.35)}Q${H(len * 0.45, t * 0.15)} ${H(len * 0.8, t * 0.4)}`, 0.7));
   }
   if (near) {
     out.push(lw(`M${r(fx + rs * 0.35)} ${fy - 6}L${r(fx + rs * 0.4)} ${fy + 6}`, 0.6));
@@ -205,6 +212,17 @@ interface TapirSpec {
   curl?: boolean;
   /** Bark furrows on the legs (final stage). */
   bark?: boolean;
+  /** Fronds sprouting from the tail tip: a leaf tuft (stage 2) or one great glaive blade (final). */
+  tailFronds?: Frond[];
+  /**
+   * How much of each frond is still dark leaf (the rest is the steel edge): the blades harden
+   * stage by stage until the final's crest is mostly bright steel.
+   */
+  leaf?: number;
+  /** Stage 1: a woody acorn cup (cx, cy, rx, ry) on the back that the sprig sprouts from. */
+  acorn?: [number, number, number, number];
+  /** Final: a stepped ridge of bark plates (cx, cy, w, h, tilt) over the shoulders and back. */
+  ridge?: [number, number, number, number, number][];
 }
 
 function tapir(s: TapirSpec) {
@@ -225,6 +243,7 @@ function tapir(s: TapirSpec) {
     faded: { kind: 'stripes', fill: 'extra', n: 3, size: 0.08, angle: 8 + deg, area: [0.2, 0.3, 0.75, 0.85] },
   };
   const bark = !!s.bark;
+  const leafW = s.leaf ?? 0.72;
   return form({
     id: s.id,
     family,
@@ -241,11 +260,18 @@ function tapir(s: TapirSpec) {
               'tail1',
               1,
               { surface: 'metal' },
-              ...s.frondsF.flatMap((f) => frond(f, false)).map(T),
+              ...s.frondsF.flatMap((f) => frond(f, false, leafW)).map(T),
             ),
           ]
         : []),
-      pc('tail', 'tail1', 2, T(ca('base', ...s.tail))),
+      px(
+        'tail',
+        'tail1',
+        2,
+        { surface: 'metal' },
+        T(ca('base', ...s.tail)),
+        ...(s.tailFronds ?? []).flatMap((f) => frond(f, true, leafW)).map(T),
+      ),
       px(
         'body',
         'body',
@@ -256,12 +282,45 @@ function tapir(s: TapirSpec) {
         ...(s.folds ?? []).map((d) => T(lw(d, 0.7))),
       ),
       px('legs', 'legFN', 4, hide, ...s.legsN.flatMap((l) => leg(l, true, bark))),
+      ...(s.ridge
+        ? [
+            px(
+              'bark',
+              'body',
+              5,
+              { surface: 'matte', role: 'feature' },
+              ...s.ridge
+                .flatMap(([x, y, w, h, a]) => [
+                  sub(rr('second', x, y, w, h, 7, a), 0.55),
+                  lw(`M${r(x - w * 0.15)} ${r(y - h * 0.38)}L${r(x - w * 0.05)} ${r(y + h * 0.4)}`, 0.7),
+                ])
+                .map(T),
+            ),
+          ]
+        : []),
       px(
         'fronds',
         'body',
         5,
         { surface: 'metal', role: 'hook' },
-        ...s.fronds.flatMap((f) => frond(f)).map(T),
+        ...s.fronds.flatMap((f) => frond(f, true, leafW)).map(T),
+        ...(s.acorn
+          ? [
+              sub(el('extra', ...s.acorn), 0.5),
+              lw(
+                `M${r(s.acorn[0] - s.acorn[2] * 0.8)} ${r(s.acorn[1] - s.acorn[3] * 0.1)}Q${s.acorn[0]} ${r(s.acorn[1] + s.acorn[3] * 0.5)} ${r(s.acorn[0] + s.acorn[2] * 0.8)} ${r(s.acorn[1] - s.acorn[3] * 0.1)}`,
+                0.7,
+              ),
+              lw(
+                `M${r(s.acorn[0] - s.acorn[2] * 0.3)} ${r(s.acorn[1] - s.acorn[3] * 0.8)}L${r(s.acorn[0] - s.acorn[2] * 0.4)} ${r(s.acorn[1] + s.acorn[3] * 0.6)}`,
+                0.6,
+              ),
+              lw(
+                `M${r(s.acorn[0] + s.acorn[2] * 0.3)} ${r(s.acorn[1] - s.acorn[3] * 0.8)}L${r(s.acorn[0] + s.acorn[2] * 0.4)} ${r(s.acorn[1] + s.acorn[3] * 0.6)}`,
+                0.6,
+              ),
+            ].map(T)
+          : []),
       ),
       px(
         'head',
@@ -291,7 +350,7 @@ function tapir(s: TapirSpec) {
     motion: motion('breathe', s.cls === 'l' ? 'slam' : 'lunge', 0.4, 0.03),
     anatomy: ['legs', 'tail', 'jaws'],
     hook: s.hook,
-    batch: 'P10',
+    batch: 'ART2-C',
     k: s.k,
     dx: s.dx,
   });
@@ -306,7 +365,7 @@ const oakshoot = tapir({
   coat: 'stripes',
   center: [-14, -86],
   head: [72, -94, 38, 32, 18],
-  snout: [100, -84, 32, 12],
+  snout: [100, -84, 24, 12],
   ear: [[56, -116], [48, -144], 22],
   legsN: [
     [[28, -72], [36, -42], [36, -18], 15],
@@ -317,9 +376,9 @@ const oakshoot = tapir({
     [[-58, -46], [-24, -32], [-38, -18], 16],
   ],
   fronds: [
-    [[-14, -120], [-74, -172], 28, -6],
-    [[-10, -122], [-36, -196], 28, -4],
-    [[-6, -120], [10, -180], 24, 4],
+    [[-14, -120], [-52, -160], 24, -6],
+    [[-10, -122], [-26, -178], 26, -4],
+    [[-6, -120], [12, -164], 22, 4],
   ],
   frondsF: [],
   tail: [-84, -100, -96, -90, 7, 5.5],
@@ -328,7 +387,8 @@ const oakshoot = tapir({
     [94, -102],
   ],
   eye: 21,
-  hook: 'a single sprig of three steel-edged leaflets on the back of a striped calf',
+  acorn: [-10, -118, 22, 13],
+  hook: 'a single sprig of three steel-edged leaflets sprouting from an acorn cup on the back of a striped calf',
   /** Sits back on its haunches like a puppy, head up. */
   rot: [-56, -44, -26, 0, 26],
   k: 0.96,
@@ -344,8 +404,8 @@ const oakshear = tapir({
   coat: 'faded',
   center: [-18, -104],
   head: [92, -70, 40, 32, 42],
-  snout: [114, -52, 38, 12.5],
-  ear: [[74, -98], [62, -128], 22],
+  snout: [112, -50, 48, 12.5],
+  ear: [[74, -98], [62, -128], 24],
   legsN: [
     [[46, -84], [70, -52], [82, -18], 16],
     [[-66, -98], [-84, -54], [-104, -18], 21],
@@ -373,8 +433,8 @@ const oakshear = tapir({
   eye: 22,
   folds: ['M-48 -88Q-14 -80 22 -88', 'M-30 -84L-22 -100', 'M-6 -82L2 -96'],
   hook: 'a fan of five steel-edged frond blades along the spine',
-  k: 0.84,
-  dx: -14,
+  k: 0.82,
+  dx: -16,
 });
 
 const oakglaive = tapir({
@@ -386,7 +446,7 @@ const oakglaive = tapir({
   center: [-22, -106],
   head: [88, -90, 42, 34, 34],
   snout: [112, -76, 46, 14],
-  ear: [[70, -118], [60, -142], 25],
+  ear: [[70, -118], [60, -144], 27],
   folds: ['M40 -120Q30 -96 36 -72', 'M-60 -92Q-20 -82 20 -92', 'M-40 -88L-30 -106', 'M-12 -84L-4 -102'],
   legsN: [
     [[26, -146], [64, -128], [72, -96], 18],
@@ -397,34 +457,35 @@ const oakglaive = tapir({
     [[-86, -86], [-74, -48], [-88, -18], 19],
   ],
   fronds: [
-    [[30, -140], [52, -194], 24, 6],
-    [[14, -148], [18, -222], 28, 4],
-    [[-6, -154], [-20, -242], 32, 2],
-    [[-28, -158], [-62, -240], 32, -2],
-    [[-50, -160], [-100, -224], 30, -4],
-    [[-72, -158], [-128, -196], 26, -6],
-    [[-92, -150], [-142, -158], 22, -6],
+    [[-2, -184], [-12, -244], 32, 2],
+    [[-38, -190], [-66, -246], 32, -2],
+    [[-70, -180], [-110, -222], 32, -4],
   ],
-  frondsF: [
-    [[4, -152], [0, -228], 24, 3],
-    [[-40, -158], [-84, -234], 26, -3],
+  frondsF: [],
+  ridge: [
+    [26, -160, 40, 34, -10],
+    [-6, -172, 44, 46, -4],
+    [-42, -176, 42, 42, 2],
+    [-76, -164, 38, 32, 10],
   ],
   tail: [-112, -118, -124, -104, 8, 7],
+  tailFronds: [[[-118, -108], [-174, -122], 46, -10]],
+  leaf: 0.48,
   eyes: [
     [94, -102],
     [113, -98],
   ],
   eye: 25,
-  hook: 'a great crest of seven steel-edged blade fronds over a heavy, low-headed tapir',
+  hook: 'a stepped ridge of bark plates crowned by three steel blade fronds, with a great steel glaive blade on the tail',
   /** Rears up on its hind legs, trunk curled, to slam down with its whole weight. */
   rot: [-90, -70, -32],
   curl: true,
   bark: true,
-  k: 0.74,
-  dx: 16,
+  k: 0.72,
+  dx: 20,
 });
 
 export default {
-  provenance: provenance('content/families/oakshoot/brief.ts', 'P10', 1),
+  provenance: provenance('content/families/oakshoot/brief.ts', 'ART2-C', 1),
   arts: [oakshoot, oakshear, oakglaive],
 } satisfies FormArtModule;

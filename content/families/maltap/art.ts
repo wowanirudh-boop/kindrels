@@ -88,13 +88,23 @@ const arm = (sh: XY, el2: XY, wr: XY, t: number, fill: 'base' | 'extra' = 'base'
  * The bushy tail: a broad shaggy plume (a bent leaf), with pointed locks along its outer edge and
  * a frosted tip of pale guard hairs.
  */
-const tail = (b: XY, t: XY, w: number, bend: number, locks: [XY, XY][], tip: [XY, XY]) =>
+const tail = (
+  b: XY,
+  t: XY,
+  w: number,
+  bend: number,
+  locks: [XY, XY][],
+  tip: [XY, XY],
+  plume?: [XY, XY, number],
+) =>
   px(
     'tail',
     'tail1',
     2,
     fur,
     lf('base', b[0], b[1], t[0], t[1], w, bend),
+    // Malgloom: the upper half of the plume turns frost-pale, a banner held over the back.
+    ...(plume ? [mk(lf('second', plume[0][0], plume[0][1], plume[1][0], plume[1][1], plume[2], bend))] : []),
     ...locks.map(([lb, lt]) => sub(tuft('base', lb, lt, 3, 26, false), 0.45)),
     sub(tuft('second', tip[0], tip[1], 4, r(w * 0.6), false), 0.45),
   );
@@ -135,7 +145,7 @@ const maltap = form({
   plan: 'climber',
   cls: 's',
   palette,
-  batch: 'P09',
+  batch: 'ART2-C',
   pieces: [
     pc('earF', 'earF', 1, ...ear([52, -140], [22, -198], 52, -8)),
     pc('armF', 'armF', 1, ...arm([28, -92], [38, -54], [44, -16], 12), el('extra', 52, -8, 14, 8)),
@@ -242,7 +252,7 @@ const malgloom = form({
   plan: 'climber',
   cls: 'm',
   palette,
-  batch: 'P09',
+  batch: 'ART2-C',
   pieces: [
     pc('earF', 'earF', 1, ...ear([0, -216], [-56, -280], 66, -10)),
     tail(
@@ -268,6 +278,7 @@ const malgloom = form({
         [-92, -244],
         [-96, -280],
       ],
+      [[-86, -186], [-104, -300], 90],
     ),
     pc(
       'legsF',
@@ -317,8 +328,10 @@ const malgloom = form({
       'body',
       5,
       { ...fur, role: 'feature' },
-      tuft('second', [-2, -176], [-56, -150], 5, 60, false),
-      sub(tuft('second', [-16, -150], [-58, -118], 4, 44, false), 0.45),
+      // New at stage 2: a shaggy mane of pale guard hairs over the shoulders and down the chest.
+      tuft('second', [-30, -186], [-70, -150], 5, 64, false),
+      tuft('second', [14, -180], [20, -112], 5, 66, false),
+      sub(tuft('second', [-12, -176], [-36, -122], 4, 50, false), 0.45),
     ),
     px(
       'arm',
@@ -351,6 +364,6 @@ const malgloom = form({
 });
 
 export default {
-  provenance: provenance('content/families/maltap/brief.ts', 'P09', 2),
+  provenance: provenance('content/families/maltap/brief.ts', 'ART2-C', 2),
   arts: [maltap, malgloom],
 } satisfies FormArtModule;

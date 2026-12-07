@@ -6,6 +6,7 @@ import {
   hemBand,
   limb,
   lw,
+  mk,
   motion,
   pa,
   pc,
@@ -83,8 +84,8 @@ function rim(d: Dome, n: number, h: number): Prim[] {
 /** Heather: a pink tuft; cotton grass: white puffs on short stems. */
 const heather = (x: number, y: number, s: number) =>
   sub(tuft('accent', [x, y], [x + 2, y - 22 * s], 4, 26 * s), 0.45);
-const cotton = (x: number, y: number, h: number): Prim[] => [
-  ca('second', x, y, x + 2, y - h, 6.4, 6.4),
+const cotton = (x: number, y: number, h: number, r = 6.4): Prim[] => [
+  ca('second', x, y, x + 2, y - h, r, r),
   sub(tuft('extra', [x + 2, y - h + 4], [x + 4, y - h - 18], 3, 18), 0.4),
 ];
 
@@ -241,14 +242,11 @@ const quagback = form({
   hook: 'a domed tortoise shell whose scutes are cut peat blocks, topped with heather and cotton grass',
 });
 
-/** A standing stone: a tall grey slab, slightly leaning, with a weathering seam. */
-const stone = (x: number, y: number, w: number, h: number, rot: number): Prim[] => [
-  rr('second', x, y, w, h, 5, rot),
-  lw(`M${r1(x - w * 0.2)} ${r1(y - h * 0.3)}L${r1(x + w * 0.1)} ${r1(y + h * 0.1)}`, 0.6),
+/** A cut peat block standing on end (one of the stook on the crown), with a spade seam. */
+const peat = (x: number, y: number, w: number, h: number, rot: number): Prim[] => [
+  sub(rr('base', x, y, w, h, 4, rot), 0.5),
+  lw(`M${r1(x - w * 0.3)} ${r1(y - h * 0.18)}L${r1(x + w * 0.3)} ${r1(y - h * 0.1)}`, 0.6),
 ];
-
-/** Low lichen-spotted rim stones: rounded grey boulders bedded along the barrow's foot. */
-const low = (x: number, y: number, rx: number, ry: number, rot: number) => el('second', x, y, rx, ry, rot);
 
 /** Turf over the barrow's edge: a heather fringe hanging in pointed tufts over the rim. */
 function turf(x0: number, x1: number, y: number, n: number): Prim {
@@ -261,43 +259,68 @@ function turf(x0: number, x1: number, y: number, n: number): Prim {
   return sub(pa('base', `${dd}Z`), 0.45);
 }
 
-const d2: Dome = { cx: -6, yb: -46, a: 94, b: 142 };
+/** A heather blanket over the crown of the mound: a pink cap with a scalloped lower edge. */
+function blanket(d: Dome, t: number, th0: number, th1: number, n: number): Prim {
+  const top = arc(d, 1.05, th0, th1, 8);
+  let dd = `M${top.join('L')}`;
+  const lo = arc(d, t, th1, th0, n);
+  for (let i = 0; i < lo.length; i++) {
+    const [x, y] = (lo[i] as string).split(' ').map(Number) as [number, number];
+    dd += i === 0 ? `L${x} ${y}` : `Q${r1(x + (i % 2 ? 0 : 6))} ${r1(y + 12)} ${x} ${y}`;
+  }
+  return mk(pa('accent', `${dd}Z`));
+}
+
+const d2: Dome = { cx: -10, yb: -74, a: 100, b: 124 };
 
 const quagbarrow = form({
   id: 'quagbarrow',
   family,
-  batch: 'P07',
+  batch: 'ART2-C',
   plan: 'shelled',
   cls: 'l',
   palette,
   pieces: [
+    // Raised high on straight pillar legs: the barrow walks.
     pc(
       'legsF',
       'legFF',
       1,
-      ...farLeg([48, -46], [52, -30], [52, -16], 17, 14),
-      ...farLeg([-64, -46], [-70, -30], [-68, -16], 17, 14),
+      ...farLeg([46, -78], [48, -46], [48, -16], 19, 16),
+      ...farLeg([-72, -78], [-74, -46], [-72, -16], 19, 16),
     ),
-    pc('tail', 'tail1', 2, po('second', -96, -44, -122, -20, -90, -26)),
+    pc('tail', 'tail1', 2, po('second', -104, -80, -120, -56, -96, -60)),
     px(
-      'stones',
+      'stook',
       'crest',
       2,
-      { surface: 'stone', role: 'feature' },
-      ...stone(-38, -192, 30, 62, -8),
-      ...stone(0, -214, 34, 76, 2),
-      ...stone(38, -186, 28, 54, 10),
+      { surface: 'matte', role: 'feature' },
+      ...peat(-30, -206, 24, 50, 18),
+      ...peat(10, -206, 24, 50, -18),
+      ...peat(-10, -214, 24, 56, 0),
     ),
-    px('head', 'head', 3, { surface: 'matte' }, ...head(102, -76, 1.4, 62, -52)),
+    px(
+      'head',
+      'head',
+      3,
+      { surface: 'matte' },
+      // A long wrinkled neck reaching forward and up, the head under a heavy horned brow crest.
+      ...head(136, -134, 1.4, 66, -100),
+      sub(
+        pa('base', 'M100 -148Q118 -174 158 -164Q166 -160 162 -154Q140 -152 124 -146Q108 -142 100 -148Z'),
+        0.5,
+      ),
+      lw('M76 -112Q84 -100 78 -88', 0.7),
+    ),
     px(
       'legs',
       'legFN',
       4,
       legsPiece,
-      ...leg([66, -48], [74, -30], [72, -16], 20, 15),
-      ...leg([-42, -48], [-48, -30], [-44, -16], 20, 15),
-      mud(-70, 110, -32, 10),
-      ...spadeClaws('extra', [88, -15], 30, { n: 2, angle: 8 }),
+      ...leg([64, -80], [68, -48], [68, -16], 22, 18),
+      ...leg([-50, -80], [-52, -48], [-50, -16], 22, 18),
+      mud(-74, 100, -42, 10),
+      ...spadeClaws('extra', [86, -15], 34, { n: 2, angle: 8 }),
     ),
     px(
       'shell',
@@ -305,56 +328,45 @@ const quagbarrow = form({
       5,
       { surface: 'matte', role: 'hook' },
       pa('base', `M${at(d2, 1, 180)}L${arc(d2, 1, 180, 0, 10).join('L')}Z`),
-      lw(`M${arc(d2, 0.86, 150, 40, 5).join('L')}`, 0.8),
-      lw(`M${arc(d2, 0.7, 165, 95, 4).join('L')}`, 0.7),
-      lw(`M${arc(d2, 0.68, 80, 20, 4).join('L')}`, 0.7),
-      ...strata('second', -104, 92, [-98, -138], 13, 5),
+      blanket(d2, 0.74, 140, 40, 6),
+      lw(`M${arc(d2, 0.86, 168, 150, 2).join('L')}`, 0.8),
+      lw(`M${arc(d2, 0.86, 30, 12, 2).join('L')}`, 0.8),
+      ...strata('second', -110, 92, [-112], 13, 5),
       ...rim(d2, 7, 22),
-      turf(-100, 88, -64, 9),
-    ),
-    px(
-      'rimstones',
-      'legBN',
-      6,
-      { surface: 'stone', marking: { kind: 'spots', fill: 'extra', n: 6, size: 0.18, seed: 3 } },
-      low(-86, -70, 15, 12, -14),
-      low(-34, -64, 14, 11, 0),
-      low(22, -64, 14, 11, 6),
-      low(74, -70, 14, 12, 14),
+      turf(-106, 90, -94, 9),
     ),
     px(
       'tufts',
       'crest',
       7,
       { surface: 'fur' },
-      heather(-66, -146, 0.9),
-      heather(60, -140, 0.8),
-      heather(-50, -68, 0.7),
-      heather(50, -66, 0.7),
-      ...cotton(-26, -180, 16),
+      heather(-74, -154, 0.9),
+      heather(56, -150, 0.8),
+      ...cotton(-50, -178, 20, 7),
+      ...cotton(40, -176, 16, 7),
     ),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [104, -82],
-      [121, -83],
+      [138, -140],
+      [155, -141],
     ],
-    size: 24,
+    size: 25,
     iris: 'base',
     lidFill: 'second',
   },
-  head: [102, -76],
-  mouth: [148, -62],
-  center: [-10, -100],
-  k: 0.8,
-  dx: -4,
+  head: [136, -134],
+  mouth: [182, -120],
+  center: [-10, -120],
+  k: 0.74,
+  dx: -16,
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['shell', 'legs', 'claws', 'beak', 'tail'],
-  hook: 'a turfed barrow with earth strata on a peat-block rim, crowned with standing stones',
+  hook: 'a walking bog barrow on straight pillar legs: a heather-blanketed peat mound with earth strata, a peat stook on its crown and a long neck under a heavy brow hood',
 });
 
 export default {
-  provenance: provenance('content/families/quagback/brief.ts', 'P07', 1),
+  provenance: provenance('content/families/quagback/brief.ts', 'ART2-C', 1),
   arts: [quagback, quagbarrow],
 } satisfies FormArtModule;

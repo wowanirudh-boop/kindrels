@@ -21,20 +21,20 @@ const family = 'nivisnout';
 /** Pale ice-cyan shell and snout, frost blue-grey legs and antennae, white rime, violet tips. */
 const palette = {
   base: '#BFE8F0',
-  second: '#6E87AE',
+  second: '#5F79A3',
   accent: '#F4FCFF',
   extra: '#7A6CC8',
 };
 const r = (v: number) => Math.round(v * 10) / 10;
 
-/** A rime crystal: a hexagonal facet grown on the shell, with a facet seam. */
-const hex = (x: number, y: number, s: number, tilt = 0): Prim => {
+/** A rime crystal: a hexagonal facet grown out of the wing case, with a facet seam. */
+const hex = (x: number, y: number, s: number, tilt = 0): Prim[] => {
   const pts: number[] = [];
   for (let i = 0; i < 6; i++) {
     const a = ((i * 60 + 30 + tilt) * Math.PI) / 180;
-    pts.push(r(x + Math.cos(a) * s), r(y + Math.sin(a) * s * 1.2));
+    pts.push(r(x + Math.cos(a) * s), r(y + Math.sin(a) * s * 1.25));
   }
-  return sub(po('accent', ...pts), 0.45);
+  return [sub(po('accent', ...pts), 0.45), lw(`M${x} ${r(y - s * 1.1)}L${x} ${r(y + s * 1.1)}`, 0.5)];
 };
 
 /** An icicle hanging from the wing-case rim. */
@@ -42,25 +42,24 @@ const icicle = (x: number, y: number, l: number, lean = 0) =>
   sub(
     pa(
       'accent',
-      `M${x - 6} ${y}Q${x + lean * 0.5} ${y + l * 0.6} ${x + lean} ${y + l}Q${x + 3} ${y + l * 0.5} ${x + 6} ${y}Z`,
+      `M${x - 7} ${y}Q${x + lean * 0.5} ${y + l * 0.6} ${x + lean} ${y + l}Q${x + 3} ${y + l * 0.5} ${x + 7} ${y}Z`,
     ),
     0.45,
   );
 
 /**
- * A short weevil leg: a club-shaped femur swelling towards the knee, a stout tibia down to the
- * ground, a segmented tarsus lying along the ground and a violet claw.
+ * A short, chunky weevil leg: a club femur swelling to the knee, a stout tibia down to the ground,
+ * a padded tarsus lying flat and a violet claw. `d` is the way the leg splays (1 forward).
  */
-function leg(hip: XY, knee: XY, foot: XY, near = true): Prim[] {
-  const d = foot[0] >= knee[0] ? 1 : -1;
-  const t: XY = [foot[0] + d * 14, -6];
+function leg(hip: XY, d: 1 | -1, near = true): Prim[] {
+  const knee: XY = [hip[0] + d * 20, hip[1] + 8];
+  const foot: XY = [hip[0] + d * 26, -10];
   return [
-    ca('second', hip[0], hip[1], knee[0], knee[1], 5.5, 8.5),
-    sub(ca('second', knee[0], knee[1], foot[0], foot[1], 6, 5), 0.45),
-    ...(near ? [sub(ci('second', knee[0], knee[1], 7), 0.45)] : []),
-    sub(ca('second', foot[0], foot[1], t[0], t[1], 6, 5), 0.45),
-    ...(near ? [lw(`M${foot[0] + d * 8} -12L${foot[0] + d * 8} -1`, 0.5)] : []),
-    ...claws('extra', [[t[0] + d * 3, -6]], 10, d === 1 ? 10 : 170, d * 0.4),
+    ca('second', hip[0], hip[1], knee[0], knee[1], 9, 12),
+    sub(ca('second', knee[0], knee[1], foot[0], foot[1], 9, 7), 0.45),
+    ...(near ? [sub(ci('second', knee[0], knee[1], 9), 0.45)] : []),
+    sub(el('second', foot[0] + d * 9, -7.5, 14, 6.5, 0), 0.45),
+    ...claws('extra', [[foot[0] + d * 20, -6]], 9, d === 1 ? 10 : 170, d * 0.4),
   ];
 }
 
@@ -76,66 +75,70 @@ const nivisnout = form({
       'legsF',
       'legFF',
       1,
-      ...leg([24, -46], [44, -62], [56, -6], false),
-      ...leg([-16, -40], [-6, -58], [-4, -6], false),
-      ...leg([-50, -42], [-70, -60], [-74, -6], false),
+      ...leg([36, -46], 1, false),
+      ...leg([-4, -40], 1, false),
+      ...leg([-44, -40], -1, false),
     ),
     px(
       'shell',
       'body',
       3,
       { surface: 'glossy' },
-      el('base', -22, -84, 66, 52, 6),
-      // The elytral rim along the lower edge, and striae running back along the dome.
-      lw('M40 -60Q-20 -22 -84 -64', 0.8),
-      lw('M38 -90Q-10 -128 -78 -100', 0.6),
-      lw('M42 -76Q-8 -102 -86 -80', 0.6),
-      lw('M30 -110Q-4 -142 -60 -128', 0.5),
+      // The domed wing cases, with the elytral seam and striae running back along them.
+      el('base', -18, -86, 64, 54, 4),
+      lw('M40 -66Q-20 -28 -80 -70', 0.8),
+      lw('M36 -100Q-14 -138 -74 -108', 0.6),
+      lw('M42 -82Q-12 -112 -80 -88', 0.6),
+      // Frost bloom: a white rime cap over the crown of the dome.
+      sub(pa('accent', 'M-70 -112Q-34 -150 14 -128Q-4 -114 -26 -116Q-50 -112 -70 -112Z'), 0.4),
     ),
     px(
       'rime',
       'crest',
       4,
       { role: 'hook', surface: 'glossy' },
-      hex(-46, -140, 10, 8),
-      hex(-24, -146, 13, -4),
-      hex(-68, -126, 9, 14),
-      icicle(-86, -78, 20, -3),
-      icicle(-72, -50, 16, -1),
+      ...hex(-42, -138, 12, 8),
+      ...hex(-16, -146, 15, -4),
+      ...hex(10, -132, 10, 14),
+      icicle(-80, -76, 24, -3),
+      icicle(-66, -50, 20, -1),
+      icicle(-46, -38, 14, 0),
     ),
     pc(
       'thorax',
       'body',
       5,
-      el('base', 46, -76, 22, 27, 14),
-      lw('M34 -100Q28 -76 36 -54', 0.7),
-      sub(el('accent', 50, -90, 7, 5, -30), 0.4),
+      // The pronotum: a rounded collar between the wing cases and the head.
+      el('base', 46, -72, 26, 30, 12),
+      lw('M30 -96Q24 -72 32 -48', 0.6),
     ),
     px(
       'head',
       'head',
       6,
       { role: 'hook' },
-      // The long rostrum curving forward and down to violet mandibles near the ground.
+      // The long, thick rostrum curving forward and down from the head to violet mandibles.
       pa(
         'base',
         tube([
-          [64, -84, 7.5],
-          [88, -78, 6],
-          [106, -62, 5.5],
-          [118, -42, 5],
-          [123, -22, 5],
+          [84, -72, 14],
+          [106, -64, 12],
+          [120, -46, 10],
+          [126, -28, 8.5],
+          [127, -16, 8],
         ]),
       ),
-      ci('base', 66, -80, 15),
+      lw('M100 -58Q116 -48 120 -26', 0.5),
+      // The round head capsule the eyes sit on.
+      ci('base', 78, -74, 22),
       ...claws(
         'extra',
         [
-          [120, -20],
-          [126, -20],
+          [123, -14],
+          [131, -14],
         ],
         10,
-        84,
+        80,
         0.35,
       ),
     ),
@@ -143,40 +146,35 @@ const nivisnout = form({
       'antenna',
       'earN',
       7,
-      // Elbowed antenna: a scape along the snout to the elbow, then a funicle bent up to a club.
-      ca('second', 98, -70, 110, -98, 5, 5),
-      sub(ca('second', 110, -98, 120, -110, 5.5, 5), 0.45),
-      sub(el('extra', 126, -114, 7, 11, 50), 0.45),
+      // Elbowed antenna from mid-rostrum: a long scape forward along the snout, then a bent club.
+      ca('second', 106, -62, 134, -66, 5.5, 5.5),
+      sub(ca('second', 134, -66, 146, -88, 5.5, 5.5), 0.45),
+      sub(el('extra', 149, -95, 6.5, 9, 20), 0.45),
+      lw('M144 -96L154 -93', 0.4),
     ),
-    pc(
-      'legs',
-      'legFN',
-      8,
-      ...leg([30, -44], [50, -60], [66, -6]),
-      ...leg([-2, -36], [12, -56], [18, -6]),
-      ...leg([-34, -38], [-58, -58], [-68, -6]),
-    ),
+    pc('legs', 'legFN', 8, ...leg([42, -44], 1), ...leg([4, -38], 1), ...leg([-34, -38], -1)),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [64, -86],
-      [76, -86],
+      [78, -78],
+      [92, -76],
     ],
-    size: 18,
+    size: 20,
     iris: 'extra',
   },
-  head: [66, -80],
-  mouth: [123, -22],
-  center: [-28, -84],
-  dx: -10,
+  head: [80, -74],
+  mouth: [127, -14],
+  center: [-18, -86],
+  k: 0.92,
+  dx: -26,
   motion: motion('bob', 'strike', 0.45, 0.03),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a long down-curved snout with elbowed antennae, on a domed weevil crusted with rime crystals',
-  batch: 'T23d',
+  batch: 'ART2-C',
 });
 
 export default {
-  provenance: provenance('content/families/nivisnout/brief.ts', 'T23d', 2),
+  provenance: provenance('content/families/nivisnout/brief.ts', 'ART2-C', 2),
   arts: [nivisnout],
 } satisfies FormArtModule;

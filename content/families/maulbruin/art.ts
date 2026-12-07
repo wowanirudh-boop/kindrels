@@ -15,6 +15,7 @@ import {
   pc,
   provenance,
   px,
+  rayFrill,
   scarBrow,
   sub,
   tuft,
@@ -109,10 +110,31 @@ const chest = (
   ];
 };
 
+/**
+ * A walking foreleg (stage 1): shoulder, a forearm bound in one ivory wrap, a flat paw on the
+ * ground and long ivory climbing claws reaching forward.
+ */
+const foreleg = (sh: XY, p: XY, r: number) => [
+  ca('base', sh[0], sh[1], p[0], p[1] - r * 0.4, r * 1.15, r),
+  ...wraps('extra', sh, p, r, { n: 1, from: 0.55, to: 0.55, band: Math.max(11, r * 0.7) }),
+  sub(el('base', p[0] + r * 0.45, p[1] - r * 0.55, r * 1.25, r * 0.6), 0.5),
+  ...claws(
+    'extra',
+    [
+      [p[0] + r * 1.4, p[1] - r * 0.9],
+      [p[0] + r * 1.2, p[1] - r * 0.4],
+    ],
+    r * 1.2,
+    10,
+    0.4,
+  ),
+];
+
+/** Stage 1: a cub padding along on all fours, head up, the small gold crescent on its chest. */
 const maulbruin = form({
   id: 'maulbruin',
   family,
-  batch: 'P09',
+  batch: 'ART2-C',
   plan: 'biped',
   cls: 's',
   palette,
@@ -123,88 +145,99 @@ const maulbruin = form({
       'legBN',
       1,
       ...limb({
-        hip: [-18, -56],
-        knee: [-24, -32],
-        ankle: [-26, -14],
+        hip: [-62, -64],
+        knee: [-52, -36],
+        ankle: [-64, -14],
         thigh: 20,
-        shin: 14,
+        shin: 13,
         fill: 'base',
         foot: 'paw',
-        footLen: 42,
+        footLen: 36,
         claws: 'extra',
       }),
     ),
+    px('armF', 'armF', 1, fur, ...foreleg([22, -76], [26, -12], 13)),
     px(
-      'armF',
-      'armF',
-      1,
+      'body',
+      'body',
+      2,
       fur,
-      ca('base', -16, -130, -36, -150, 15, 14),
-      ...forearm([-36, -150], [-30, -186], 14, -80),
+      el('base', -14, -76, 68, 42, -6),
+      sub(tuft('base', [-76, -84], [-94, -92], 3, 18), 0.4),
+      lw('M-30 -112Q0 -122 26 -110', 0.6),
     ),
-    px('body', 'body', 2, fur, el('base', -6, -94, 44, 58, -4), lw('M-36 -130Q-46 -96 -34 -62', 0.7)),
     pc(
       'leg',
       'legFN',
       3,
       ...limb({
-        hip: [16, -56],
-        knee: [20, -32],
-        ankle: [22, -14],
+        hip: [-40, -60],
+        knee: [-24, -34],
+        ankle: [-36, -14],
         thigh: 22,
-        shin: 15,
+        shin: 14,
         fill: 'base',
         foot: 'paw',
-        footLen: 46,
+        footLen: 40,
         claws: 'extra',
       }),
     ),
-    px('chest', 'body', 4, { ...fur, role: 'hook' }, ...chest(20, -112, 42, 40, 34, 13, 7, 14)),
-    px('head', 'head', 5, fur, ...head(18, -176, 40), ...scarBrow('second', [44, -188], 14)),
-    px(
-      'arm',
-      'armN',
-      6,
-      fur,
-      // Guard: the near paw raised to the chin, elbow tucked low.
-      ca('base', 40, -104, 62, -86, 15, 14),
-      ...forearm([62, -86], [80, -118], 14, -55),
-    ),
+    px('arm', 'armN', 4, fur, ...foreleg([42, -78], [46, -12], 14)),
+    px('chest', 'body', 5, { ...fur, role: 'hook' }, ...chest(66, -84, 26, 36, 24, 10, 5, 11)),
+    px('head', 'head', 6, fur, ...head(88, -128, 34), ...scarBrow('second', [110, -138], 14)),
   ],
   eyes: {
     style: 'gentle',
     at: [
-      [22, -188],
-      [44, -188],
+      [92, -138],
+      [110, -138],
     ],
-    size: 20,
+    size: 19,
     iris: 'accent',
   },
-  head: [18, -176],
-  mouth: [60, -160],
-  center: [0, -96],
+  head: [88, -128],
+  mouth: [124, -114],
+  center: [-10, -76],
+  k: 0.95,
+  dx: -4,
   motion: motion('sway', 'strike', 0.5, 0.03),
   anatomy: ['legs', 'hands', 'claws'],
-  hook: 'a black bear cub with a glowing golden chest crescent throwing short rays',
+  hook: 'a black bear cub on all fours with a glowing golden chest crescent throwing short rays',
 });
 
+/** A raised forearm: elbow to paw, one ivory wrap, the paw open with long claws spread upward. */
+const raised = (e: XY, p: XY, r: number, ang: number) => forearm(e, p, r, ang, 1);
+
+/**
+ * Stage 2 rears up tall to slam down. New: the blaze has grown into a mane over the shoulders, a
+ * ruff of dark fur standing up behind the head with every lock tipped in glowing gold, like a
+ * sunrise behind a ridge.
+ */
 const maulshine = form({
   id: 'maulshine',
   family,
-  batch: 'P09',
+  batch: 'ART2-C',
   plan: 'biped',
   cls: 'l',
   palette,
   surface: 'fur',
   pieces: [
+    px(
+      'ruff',
+      'body',
+      0,
+      { ...fur, role: 'hook' },
+      rayFrill('accent', [8, -184], 50, 118, 172, 368, 7),
+      sub(rayFrill('base', [8, -184], 50, 78, 172, 368, 7), 0.45),
+    ),
     pc(
       'legF',
       'legBN',
       1,
       ...limb({
         hip: [-26, -78],
-        knee: [-46, -46],
-        ankle: [-56, -16],
+        knee: [-42, -46],
+        ankle: [-50, -16],
         thigh: 26,
         shin: 18,
         fill: 'base',
@@ -218,26 +251,18 @@ const maulshine = form({
       'armF',
       1,
       fur,
-      ca('base', -40, -160, -66, -126, 22, 20),
-      ...forearm([-66, -126], [-58, -192], 20, -85, 1),
+      ca('base', -40, -156, -96, -180, 22, 20),
+      ...raised([-96, -180], [-106, -232], 19, -110),
     ),
-    px(
-      'body',
-      'body',
-      2,
-      fur,
-      el('base', -6, -122, 54, 80, 10),
-      lw('M-46 -164Q-58 -124 -44 -82', 0.7),
-      sub(tuft('base', [-40, -186], [-64, -170], 4, 30), 0.4),
-    ),
+    px('body', 'body', 2, fur, el('base', -4, -124, 56, 82, 6), lw('M-46 -164Q-58 -124 -44 -82', 0.7)),
     pc(
       'leg',
       'legFN',
       3,
       ...limb({
         hip: [18, -76],
-        knee: [36, -46],
-        ankle: [42, -16],
+        knee: [34, -46],
+        ankle: [38, -16],
         thigh: 28,
         shin: 19,
         fill: 'base',
@@ -246,46 +271,45 @@ const maulshine = form({
         claws: 'extra',
       }),
     ),
-    px('sunburst', 'body', 4, { ...fur, role: 'hook' }, ...chest(20, -144, 58, 58, 52, 19, 13, 26, true)),
+    px('sunburst', 'body', 4, { ...fur, role: 'feature' }, ...chest(18, -140, 58, 60, 52, 19, 13, 26, true)),
     px(
       'head',
       'head',
       5,
       fur,
-      ...head(26, -204, 36),
-      ln('M6 -228Q20 -236 36 -232'),
-      ...scarBrow('second', [50, -216], 16),
+      ...head(24, -214, 38),
+      ln('M4 -240Q18 -248 34 -244'),
+      ...scarBrow('second', [48, -226], 19),
     ),
     px(
       'arm',
       'armN',
       6,
       fur,
-      // Guard: a long jab held out level with the chin, bound to the elbow.
-      ca('base', 44, -118, 84, -100, 24, 22),
-      ...forearm([84, -100], [100, -158], 22, -66),
+      ca('base', 44, -150, 106, -176, 23, 21),
+      ...raised([106, -176], [120, -230], 21, -70),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [30, -216],
-      [50, -216],
+      [27, -226],
+      [49, -226],
     ],
-    size: 21,
+    size: 24,
     iris: 'accent',
   },
-  head: [26, -204],
-  mouth: [64, -190],
-  center: [-4, -124],
+  head: [24, -214],
+  mouth: [64, -200],
+  center: [-4, -126],
   motion: motion('sway', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'hands', 'claws'],
-  k: 0.9,
-  dx: -6,
-  hook: 'a sunburst of golden rays blazing from the chest of an upright black bear brawler',
+  k: 0.78,
+  dx: -2,
+  hook: 'a rearing black bear, claws raised to slam, its chest sunburst grown into a gold-tipped mane over the shoulders',
 });
 
 export default {
-  provenance: provenance('content/families/maulbruin/brief.ts', 'P09', 1),
+  provenance: provenance('content/families/maulbruin/brief.ts', 'ART2-C', 1),
   arts: [maulbruin, maulshine],
 } satisfies FormArtModule;

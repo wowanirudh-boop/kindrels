@@ -15,12 +15,14 @@ import {
   provenance,
   px,
   sub,
-  tuft,
 } from '../../art/plans/kit';
 
 const family = 'mulchip';
-/** Rust chitin, leaf green, pale fungus, dark brown bands, mandibles and hooks. */
-const palette = { base: '#C2502C', second: '#8CC152', accent: '#F1E6C8', extra: '#4A2218' };
+/**
+ * Deep crimson-rust chitin (kept darker and redder than the orange sun spiders), leaf green, pale
+ * fungus, dark brown bands, mandibles and hooks.
+ */
+const palette = { base: '#A82E2A', second: '#8CC152', accent: '#F1E6C8', extra: '#3E1A14' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v);
 
@@ -56,6 +58,31 @@ function leaf(b: XY, p: XY, lift: number): Prim[] {
   ];
 }
 
+/**
+ * The fungus garden: a low, wide spongy cushion from x0 to x1 sitting on the leaf bed at y, `h`
+ * tall, its top a row of `n` small round knobs (the fungus's food bodies), with pore marks.
+ */
+function sponge(x0: number, x1: number, y: number, h: number, n: number): Prim[] {
+  const w = (x1 - x0) / n;
+  let d = `M${x0} ${y}`;
+  const pores: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = x0 + i * w;
+    const lift = i % 2 ? 0 : 5;
+    d += `Q${r1(a + w * 0.1)} ${r1(y - h - lift - 8)} ${r1(a + w * 0.5)} ${r1(y - h - lift - 6)}`;
+    d += `Q${r1(a + w * 0.9)} ${r1(y - h - lift - 8)} ${r1(a + w)} ${r1(y - h + 2)}`;
+    if (i % 2 === 1)
+      pores.push(
+        lw(
+          `M${r1(a + w * 0.3)} ${r1(y - h + 4)}Q${r1(a + w * 0.5)} ${r1(y - h)} ${r1(a + w * 0.7)} ${r1(y - h + 4)}`,
+          0.5,
+        ),
+      );
+  }
+  d += `L${x1} ${y}Z`;
+  return [pa('accent', d), ...pores];
+}
+
 /** An elbowed antenna: a long scape, then the funiculus bending to a club. */
 const antenna = (a: XY, e: XY, t: XY, r: number): Prim[] => [
   ca('base', a[0], a[1], e[0], e[1], r, r * 0.9),
@@ -77,7 +104,7 @@ const waist = (a: XY, b: XY, r: number): Prim[] => [
 /* --------------------------------------------- Mulchip: a little worker with its leaf held high */
 
 const mulchip = form({
-  batch: 'P09',
+  batch: 'ART2-C',
   id: 'mulchip',
   family,
   plan: 'insect',
@@ -85,7 +112,7 @@ const mulchip = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('leaf', 'crest', 0, { surface: 'matte', role: 'hook' }, ...leaf([78, -80], [-52, -146], 1.35)),
+    px('leaf', 'crest', 0, { surface: 'matte', role: 'hook' }, ...leaf([82, -82], [-26, -200], 1.25)),
     pc(
       'legsF',
       'legFF',
@@ -187,7 +214,7 @@ const mulchip = form({
 /* ---------------------------------------- Mulchant: a rearing soldier with a giant heart-shaped head */
 
 const mulchant = form({
-  batch: 'P09',
+  batch: 'ART2-C',
   id: 'mulchant',
   family,
   plan: 'insect',
@@ -195,7 +222,10 @@ const mulchant = form({
   cls: 's',
   palette,
   pieces: [
-    pc('antF', 'head', 0, ...antenna([44, -192], [36, -220], [70, -230], 6)),
+    // The soldier keeps a far bigger cut leaf, clamped in the upper mandible and swept up behind
+    // the head like a banner.
+    px('leaf', 'crest', 0, { surface: 'matte', role: 'hook' }, ...leaf([126, -150], [-92, -146], 1.0)),
+    pc('antF', 'head', 0, ...antenna([44, -192], [36, -220], [70, -230], 7)),
     pc(
       'legsF',
       'legFF',
@@ -296,7 +326,7 @@ const mulchant = form({
       sub(po('extra', 118, -150, 124, -146, 124, -156), 0.4),
       sub(po('extra', 118, -108, 124, -112, 123, -102), 0.4),
     ),
-    pc('ant', 'head', 6, ...antenna([70, -196], [72, -222], [104, -228], 6.5)),
+    pc('ant', 'head', 6, ...antenna([70, -196], [72, -222], [104, -228], 7)),
     pc(
       'legs',
       'legFN',
@@ -332,7 +362,8 @@ const mulchant = form({
   head: [64, -160],
   mouth: [124, -132],
   center: [-30, -80],
-  dx: -14,
+  k: 0.86,
+  dx: -10,
   motion: motion('bob', 'pounce', 0.5, 0.03),
   anatomy: ['legs', 'jaws'],
   hook: 'a huge heart-shaped head with wide-open shearing mandibles, reared up with forelegs raised',
@@ -341,7 +372,7 @@ const mulchant = form({
 /* ------------------------------------- Mulcharch: the winged matriarch with a fungus-garden gaster */
 
 const mulcharch = form({
-  batch: 'P09',
+  batch: 'ART2-C',
   id: 'mulcharch',
   family,
   plan: 'insect',
@@ -393,13 +424,8 @@ const mulcharch = form({
       'tail1',
       3,
       { surface: 'matte', role: 'hook' },
-      ...leaf([-6, -108], [-112, -92], 0.42),
-      pa(
-        'accent',
-        'M-84 -112C-90 -130 -76 -142 -64 -136C-58 -150 -38 -146 -38 -132C-28 -128 -30 -114 -40 -112Q-62 -108 -84 -112Z',
-      ),
-      tuft('accent', [-58, -138], [-60, -154], 3, 24),
-      lw('M-70 -122Q-64 -128 -56 -124', 0.6),
+      ...leaf([2, -110], [-112, -94], 0.55),
+      ...sponge(-92, -20, -108, 18, 6),
     ),
     pc(
       'body',
@@ -478,6 +504,6 @@ const mulcharch = form({
 });
 
 export default {
-  provenance: provenance('content/families/mulchip/brief.ts', 'P09', 2),
+  provenance: provenance('content/families/mulchip/brief.ts', 'ART2-C', 2),
   arts: [mulchip, mulchant, mulcharch],
 } satisfies FormArtModule;

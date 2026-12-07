@@ -21,8 +21,11 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'outcrag';
-/** Slate fur, charcoal skin, sandstone plates, a silver saddle on the final. */
-const palette = { base: '#5C6070', second: '#2C2D38', accent: '#B9976E', extra: '#C4C8D2' };
+/**
+ * Weathered red-granite fur (warm, so it stays apart from the cool slate-blue heavy beasts at
+ * 48 px), charcoal skin, pale sandstone plates, a silver saddle on the final.
+ */
+const palette = { base: '#8A6E5E', second: '#2E2729', accent: '#E2B67C', extra: '#D2CDC6' };
 const fur = { surface: 'fur' } as const;
 const stone = { surface: 'stone' } as const;
 type XY = [number, number];
@@ -84,6 +87,24 @@ const head = (x: number, y: number, r: number, crest: number, eye: XY) => [
   sub(ci('second', x - r * 0.62, y + r * 0.05, r * 0.24), 0.45),
   // Fighting cue: a heavy scarred brow frowning over the near eye.
   ...scarBrow('base', eye, r * 0.48),
+  // Signature: a flat sandstone slab grown over the brow ridge, jutting past the face.
+  sub(
+    po(
+      'accent',
+      x - r * 0.2,
+      y - r * 0.56,
+      x + r * 0.25,
+      y - r * 0.86,
+      x + r * 1.28,
+      y - r * 0.7,
+      x + r * 1.2,
+      y - r * 0.4,
+      x + r * 0.1,
+      y - r * 0.36,
+    ),
+    0.5,
+  ),
+  lw(`M${x + r * 0.6} ${y - r * 0.8}L${x + r * 0.66} ${y - r * 0.4}`, 0.6),
 ];
 
 const outcrag = form({
@@ -103,11 +124,11 @@ const outcrag = form({
       fur,
       pa(
         'base',
-        'M-100 -96C-104 -124 -70 -152 -20 -172C30 -194 78 -180 84 -144C88 -108 70 -80 40 -70L-64 -60C-88 -62 -100 -76 -100 -96Z',
+        'M-100 -84C-104 -108 -76 -128 -30 -152C14 -190 74 -192 86 -146C90 -108 70 -80 40 -70L-64 -58C-88 -60 -100 -70 -100 -84Z',
       ),
       mk(el('second', 46, -100, 30, 34, -20)),
-      sub(tuft('base', [-86, -128], [-112, -116], 3, 26), 0.45),
-      lw('M-30 -150Q-10 -160 12 -158', 0.6),
+      sub(tuft('base', [-86, -110], [-112, -100], 3, 26), 0.45),
+      lw('M-20 -156Q0 -170 22 -170', 0.6),
     ),
     pc('legs', 'legBN', 4, ...hind([-42, -84], [-20, -46], [-40, -18], 24)),
     px('head', 'head', 5, fur, ...head(90, -120, 35, 20, [108, -110])),
@@ -117,9 +138,9 @@ const outcrag = form({
       'legFN',
       7,
       { ...stone, role: 'hook' },
-      ...knuckles([68, -34], 22),
-      po('accent', 14, -168, 34, -190, 58, -178, 50, -152, 26, -150),
-      po('accent', 44, -184, 70, -186, 84, -160, 66, -146, 52, -156),
+      ...knuckles([68, -34], 22, 1.3),
+      sub(po('accent', 24, -150, 44, -172, 66, -160, 62, -132, 34, -128), 0.5),
+      lw('M44 -168L48 -132', 0.6),
     ),
   ],
   eyes: {
@@ -138,7 +159,7 @@ const outcrag = form({
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['legs', 'jaws', 'hands'],
   hook: 'angular sandstone plates armouring the knuckles',
-  batch: 'P10',
+  batch: 'ART2-C',
   k: 0.96,
   dx: -4,
 });
@@ -212,12 +233,12 @@ const outbastion = form({
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'hands'],
   hook: 'huge stone knuckles under a shoulder ridge of crumbling ruin blocks',
-  batch: 'P10',
+  batch: 'ART2-C',
   k: 0.76,
   dx: -16,
 });
 
 export default {
-  provenance: provenance('content/families/outcrag/brief.ts', 'P10', 1),
+  provenance: provenance('content/families/outcrag/brief.ts', 'ART2-C', 1),
   arts: [outcrag, outbastion],
 } satisfies FormArtModule;

@@ -4,6 +4,7 @@ import {
   claws,
   el,
   form,
+  lf,
   limb,
   lw,
   mk,
@@ -12,6 +13,7 @@ import {
   pc,
   provenance,
   px,
+  rr,
   sub,
   tube,
 } from '../../art/plans/kit';
@@ -19,8 +21,11 @@ import {
 const family = 'oasthatch';
 /** Soot-dark scaly hide, fired-clay terracotta belly, beak and cowl casque, ember glow, coal-yellow sparks. */
 const fire = { base: '#3F302C', second: '#C8693E', accent: '#FF5A1F', extra: '#FFC23D' };
-/** The storm branch: slate hide, pale clay belly, beak and casque, electric yellow, a white-hot spark. */
-const volt = { base: '#3E4A5C', second: '#B99A74', accent: '#FFE14A', extra: '#EEF8FF' };
+/**
+ * The storm branch keeps the line's soot hide and terracotta belly, beak and casque; the type change
+ * rides on the accents only: electric yellow and a white-hot spark.
+ */
+const volt = { base: '#3F302C', second: '#C8693E', accent: '#FFE14A', extra: '#EEF8FF' };
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const P = (p: XY) => `${r1(p[0])} ${r1(p[1])}`;
@@ -103,6 +108,29 @@ function casque(x: number, y: number, s: number, l: number, fork = false): Prim[
   ];
 }
 
+/** A terracotta throat wattle hanging under the beak (grows from Oastrunner on); `l` is its length. */
+function wattle(x: number, y: number, s: number, l: number): Prim[] {
+  return [
+    sub(
+      lf('second', r1(x + 8 * s), r1(y + 14 * s), r1(x + 2 * s), r1(y + 14 * s + l), r1(l * 0.7), -0.25),
+      0.45,
+    ),
+  ];
+}
+
+/** Fired-brick scutes: a low row of terracotta blocks along a neck or back line from a to b. */
+function bricks(a: XY, b: XY, n: number, w: number, h: number): Prim[] {
+  const out: Prim[] = [];
+  const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0.5 : i / (n - 1);
+    out.push(
+      sub(rr('second', r1(a[0] + (b[0] - a[0]) * t), r1(a[1] + (b[1] - a[1]) * t), w, h, 3, r1(ang)), 0.45),
+    );
+  }
+  return out;
+}
+
 /** Embers rising from the vent: teardrop sparks drifting up and back, smaller as they rise. */
 function embers(x: number, y: number, n: number, l: number, rise = 0.75): Prim[] {
   const out: Prim[] = [];
@@ -143,7 +171,7 @@ const eggs = (xs: number[], y: number): Prim[] =>
 const oasthatch = form({
   id: 'oasthatch',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'theropod',
   cls: 's',
   palette: fire,
@@ -195,7 +223,7 @@ const oasthatch = form({
 const oastrunner = form({
   id: 'oastrunner',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'theropod',
   cls: 'm',
   palette: fire,
@@ -221,7 +249,7 @@ const oastrunner = form({
     pc('legs', 'legBN', 5, ...leg([6, -98], [36, -76], [22, -24], 21, 36)),
     px('embers', 'crest', 6, { surface: 'gel', role: 'feature' }, ...embers(50, -150, 2, 22, 0.15)),
     px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(96, -120, 1, 46)),
-    px('head', 'head', 8, {}, ...head([36, -112], 96, -120, 1)),
+    px('head', 'head', 8, {}, ...head([36, -112], 96, -120, 1), ...wattle(96, -120, 1, 32)),
   ],
   eyes: {
     style: 'keen',
@@ -246,7 +274,7 @@ const oastrunner = form({
 const oastcrown = form({
   id: 'oastcrown',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'theropod',
   cls: 'l',
   palette: fire,
@@ -270,12 +298,20 @@ const oastcrown = form({
       ),
     ),
     px('body', 'body', 4, { belly: { fill: 'second', depth: 0.36 } }, el('base', 0, -132, 40, 56, 18)),
+    // Fired-brick scutes down the back of the neck and spine (new on the adult).
+    px(
+      'scutes',
+      'body',
+      4,
+      { surface: 'glossy', role: 'feature' },
+      ...bricks([-26, -178], [-48, -126], 3, 24, 16),
+    ),
     pc('legs', 'legBN', 5, ...leg([4, -94], [36, -60], [44, -24], 24, 42)),
     pc('eggs', 'root', 6, ...eggs([-20, 22], -13)),
     pc('arm', 'armN', 7, ...arm([22, -158], [56, -170], [86, -160], 9)),
     px('embers', 'crest', 8, { surface: 'gel', role: 'feature' }, ...embers(-4, -238, 3, 24)),
     px('casque', 'crest', 9, { surface: 'glossy', role: 'hook' }, ...casque(36, -196, 1.1, 64)),
-    px('head', 'head', 10, {}, ...head([12, -172], 36, -196, 1.1)),
+    px('head', 'head', 10, {}, ...head([12, -172], 36, -196, 1.1), ...wattle(36, -196, 1.1, 38)),
   ],
   eyes: {
     style: 'keen',
@@ -314,6 +350,15 @@ const voltPieces: ArtPiece[] = [
     ),
   ),
   px('body', 'body', 4, { belly: { fill: 'second', depth: 0.34 } }, el('base', -6, -104, 58, 36, -8)),
+  // Zigzag charge stripes along the raised tail.
+  px(
+    'charge',
+    'tail1',
+    4,
+    { surface: 'gel', role: 'feature' },
+    pa('accent', 'M-52 -136L-70 -122L-60 -120L-80 -102L-52 -118L-62 -121Z'),
+    pa('accent', 'M-84 -146L-98 -134L-89 -132L-106 -116L-82 -130L-91 -132Z'),
+  ),
   pc('legs', 'legBN', 5, ...leg([-10, -90], [24, -58], [0, -22], 22, 40)),
   pc('arm', 'armN', 6, ...arm([38, -100], [62, -86], [84, -92], 8, 1.2)),
   px(
@@ -325,13 +370,13 @@ const voltPieces: ArtPiece[] = [
     pa('extra', 'M124 -214L112 -186L126 -186L114 -158L144 -192L130 -192Z'),
   ),
   px('casque', 'crest', 8, { surface: 'glossy', role: 'hook' }, ...casque(92, -130, 1.05, 62, true)),
-  px('head', 'head', 9, {}, ...head([42, -112], 92, -130, 1.05, 6)),
+  px('head', 'head', 9, {}, ...head([42, -112], 92, -130, 1.05, 6), ...wattle(92, -130, 1.05, 36)),
 ];
 
 const oastvolt = form({
   id: 'oastvolt',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'theropod',
   cls: 'l',
   palette: volt,
@@ -357,6 +402,6 @@ const oastvolt = form({
 });
 
 export default {
-  provenance: provenance('content/families/oasthatch/brief.ts', 'P10', 3),
+  provenance: provenance('content/families/oasthatch/brief.ts', 'ART2-C', 3),
   arts: [oasthatch, oastrunner, oastcrown, oastvolt],
 } satisfies FormArtModule;
