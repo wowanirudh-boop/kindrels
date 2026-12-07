@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Starwinder (terra/astra serpent with dot spots) shares the dot cue; Speckshell keeps dots in three-dot clusters on a metal shell.',
+    'Roster: Starcoil (terra/astra serpent with dot spots) shares the dot cue; Speckshell keeps dots in three-dot clusters on a metal shell.',
     'Archetypes avoided: a tortoise with a tree on its back; a tortoise with cannons in its shell; a magma tortoise with smoking vents.',
     'No planet object riding a turtle: the ring is a ridge of the shell itself, and the head and legs stay those of a real tortoise.',
     'Refined from the assignment: fine crosshatch etching cannot render on the dark iron (interior lines take the outline colour and lint bans strips under 10 units), so the meteorite reads through ringed thumbprint pits, which also carry the astra ring cue.',

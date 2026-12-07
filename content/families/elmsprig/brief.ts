@@ -70,7 +70,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Shagling line (woolly quadruped with a back feature): Elmsprig is low and round with a tree, never a stepped ridge.',
+    'Roster: Slateling line (woolly quadruped with a back feature): Elmsprig is low and round with a tree, never a stepped ridge.',
     'Archetypes avoided: a quadruped with a plant bulb on its back (no bulb or flower: a tree with a trunk grows from a turf saddle); a big tortoise carrying a tree (furred mammal, no shell, the tree leans off a turf bank, the rump is bark).',
     'The face stays a wombat (broad square muzzle, big nose, small ears), never a frog or reptile.',
   ],

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'hailcub',
       root: 'hailcub',
-      forms: ['hailcub', 'hailbrute', 'hailcrater'],
+      forms: ['hailcub', 'hailbrawn', 'hailcrater'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
           {
-            to: 'hailbrute',
+            to: 'hailbrawn',
             ep: 100,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'hailbrute',
+        id: 'hailbrawn',
         index: 471,
         familyId: 'hailcub',
         stage: 2,
         final: false,
-        name: 'Hailbrute',
+        name: 'Hailbrawn',
         types: ['rock', 'astra'],
         base: {
           hp: 62,
@@ -725,7 +725,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'hailbrute',
+        formId: 'hailbrawn',
         habitats: ['meteor-strewn desert flats', 'crater rims', 'scree slopes under the observatory range'],
         climates: ['arid', 'hot'],
         underground: false,
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hailcub:
     'A ratel-like digger that eats fallen meteorites: its pale back mantle sets into pitted iron-stone plates flecked with star dots.',
-  hailbrute: 'A low brawler stance, head lowered and forepaws splayed.',
+  hailbrawn: 'A low brawler stance, head lowered and forepaws splayed.',
   hailcrater:
     'Stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters. Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
 };

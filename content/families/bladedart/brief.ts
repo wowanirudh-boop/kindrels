@@ -42,8 +42,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'wings', 'tail'],
     },
     {
-      formId: formId('bladewing'),
-      name: 'Bladewing',
+      formId: formId('bladehawker'),
+      name: 'Bladehawker',
       stage: 2,
       from: formId('bladedart'),
       cls: 's',
@@ -60,5 +60,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Blade + dart (a darter dragonfly); blade + wing.',
   alternates: ['Steeldart', 'Edgewing'],
-  lore: 'Reed cutters in the delta listen for the ring of a Bladewing; where it hunts, the reeds are cut clean.',
+  lore: 'Reed cutters in the delta listen for the ring of a Bladehawker; where it hunts, the reeds are cut clean.',
 };

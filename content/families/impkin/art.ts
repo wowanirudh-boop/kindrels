@@ -692,9 +692,9 @@ const flame = (x1: number, y1: number, x2: number, y2: number, w: number) => [
   sub(lf('extra', x1, y1, x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6, w * 0.6, 3), 0.4),
 ];
 
-/** Impyre: leaps up and forward, arms reaching, a flame mane streaming back from crown and shoulders. */
-const impyre = ape({
-  id: 'impyre',
+/** Impcinder: leaps up and forward, arms reaching, a flame mane streaming back from crown and shoulders. */
+const impcinder = ape({
+  id: 'impcinder',
   cls: 'm',
   palette: { base: '#BDB4AE', second: rose, accent: '#FF7A2A', extra: '#C8402E' },
   body: [-4, -128, 60, 42, -28],
@@ -745,5 +745,5 @@ const impyre = ape({
 
 export default {
   provenance: provenance('content/families/impkin/brief.ts', 'p04', 2),
-  arts: [impkin, impolith, impugil, imprime, impulsite, impshade, impyre],
+  arts: [impkin, impolith, impugil, imprime, impulsite, impshade, impcinder],
 } satisfies FormArtModule;

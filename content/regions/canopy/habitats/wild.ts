@@ -95,14 +95,14 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('moxling', 30, L.savanna), // normal/dragon: forest-edge savanna
+      slot('moxidart', 30, L.savanna), // normal/dragon: forest-edge savanna
       slot('mindstomp', 22, L.savanna), // fighting/psychic: savanna at the forest edge
       slot('loamsnout', 22, L.savanna), // terra: grassy mounds
       slot('fieldbore', 18, L.savanna), // terra: field banks
-      slot('maulpaw', 14, L.savanna, 'uncommon'), // fighting/light: savanna edge
+      slot('maulbruin', 14, L.savanna, 'uncommon'), // fighting/light: savanna edge
       slot('heedkit', 14, L.savanna, 'uncommon', { periods: NIGHT }), // normal/astra: open ground under night skies
       slot('charlug', 12, L.savanna, 'uncommon'), // normal/fire: burnt stubble
-      slot('undertusk', 3, L.savanna, 'rare'), // terra/fighting, single stage: forest edges
+      slot('ridgetusk', 3, L.savanna, 'rare'), // terra/fighting, single stage: forest edges
     ],
   },
   {
@@ -372,27 +372,27 @@ export const CANOPY_CATALOG: RegionCatalog = {
   exclusive: ids(
     'mantlegrip meandrel mournloom murkshroud moonwisp mesmit mesmerhum mesmeray mulchip mulchant ' +
       'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
-      'moxling moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
+      'moxidart moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckpad muckbloom ' +
       'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
-      'maulpaw maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
+      'maulbruin maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
       'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
       'nacrebrawl ohmspine',
   ),
   shared: ids(
-    'impkin impolith impugil imprime impulsite impshade impyre newtflick newtshade newtwraith ' +
-      'onyxcoil onyxwhorl onyxspire hailcub hailbrute hailcrater heedkit heedmeer heedwatch cirrip ' +
+    'impkin impolith impugil imprime impulsite impshade impcinder newtflick newtshade newtwraith ' +
+      'onyxcoil onyxwhorl onyxspire hailcub hailbrawn hailcrater heedkit heedmeer heedwatch cirrip ' +
       'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
       'loamhulk jotquoll jotstalk jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
       'logcub logsmolder logblaze nubhowl nubbellow nubthunder oastchick oastrunner oastcrown nimbdip ' +
-      'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadespine ' +
-      'jadebloom langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
+      'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadethorn ' +
+      'jadeleaf langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
       'jetwisp jetswift jetcyclone riftspin riftweave riftloom thrumbit thrumcoil thrumline oozeskip ' +
       'oozewade oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
       'tinselstilt fieldbore fieldtusk cowlspin cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
       'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
       'rivlantern threnwhelp threndrake lunspur lunbrute nacrab nacrestone outcrag outbastion ' +
       'noctkit noctvolt jaspling jaspermaw tumbhare tumblebuck ohmbarb ohmgulper tuskpup tuskboulder ' +
-      'chasmole chasmseer tickeen ticksentry lockantler undertusk nivisnout aurapuff lyngdrone ' +
+      'chasmole chasmseer tickeen ticksentry lockantler ridgetusk nivisnout aurapuff lyngdrone ' +
       'irnscute lodestride oldbrowse asterfist fifecada',
   ),
 };

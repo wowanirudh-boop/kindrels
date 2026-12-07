@@ -68,7 +68,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('fodderpip', 30, L.barley), // normal
-      slot('furlin', 25, L.barley), // grass
+      slot('furlcoil', 25, L.barley), // grass
       slot('ryefawn', 20, L.barley), // grass
       slot('fenstilt', 20, L.barley), // normal
       slot('dynaflit', 15, L.barley), // bug, electric
@@ -168,7 +168,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('orbwade', 12, L.cloudwood, night), // astra
       slot('frostbur', 12, L.cloudwood), // grass, ice
       slot('lockantler', 10, L.cloudwood), // metal
-      slot('undertusk', 10, L.cloudwood), // terra, fighting
+      slot('ridgetusk', 10, L.cloudwood), // terra, fighting
       slot('oldbrowse', 5, L.cloudwood, rare), // normal, dragon
     ],
   },
@@ -297,7 +297,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('undertusk', 45, L.cellars), // terra, fighting
+      slot('ridgetusk', 45, L.cellars), // terra, fighting
       slot('impkin', 30, L.cellars), // normal
       slot('asterfist', 6, L.cellars, rare), // fighting, astra
     ],

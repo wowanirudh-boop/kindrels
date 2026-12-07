@@ -69,27 +69,27 @@ that keeps each slot's type mix keeps `validateRegion` green. Totals: 72 slots; 
 (19%); water 19% of slots, the largest type (limit 20%); 19 types wild; before the first hall
 (no item: the flats and the floodplain) 8 or more types in two climates.
 
-| Habitat                       | Climate            | Method | Levels (‰ of the band) | Stand-in slots (types)                                                                                                       |
-| ----------------------------- | ------------------ | ------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `glasswater-saltgrass`        | coast              | walk   | 40-120                 | dropod (grass), shagling (normal), puffwick (water), zapsand (rock/electric, rain/storm), seedroller (bug/grass, rare)       |
-| `glasswater-lagoon`           | coast              | water  | 60-140                 | puffwick (water), narwee (water/ice), beaconbill (water/light, rare)                                                         |
-| `rootwater-reeds`             | forest             | walk   | 100-180                | dropod (grass), nutgrub (bug), raggard (ghost, evening/night), seedroller (bug/grass, rare), stiltsprout (grass/water, rare) |
-| `drowned-catacombs-galleries` | coast, underground | walk   | 150-240                | echolet (normal), raggard (ghost), brimbub (fire/poison), hushfang (dark, rare)                                              |
-| `drowned-catacombs-dig`       | coast, underground | dig    | 150-240                | sandsift (terra), zapsand (rock/electric), duneloop (terra, rare)                                                            |
-| `floodplain-ricegrass`        | plains             | walk   | 120-200                | shagling (normal), curlguard (fighting/metal), nutgrub (bug), ledgehorn (normal/rock, rare)                                  |
-| `floodplain-ponds`            | plains             | water  | 130-210                | puffwick (water), nutgrub (bug)                                                                                              |
-| `eveningtide-saltgrass`       | coast              | walk   | 200-280                | echolet (normal), raggard (ghost, evening/night), hushfang (dark, rare, night), pennantom (ghost/air, rare, evening/night)   |
-| `eveningtide-lagoon`          | coast              | water  | 220-300                | puffwick (water), narwee (water/ice), beaconbill (water/light, rare)                                                         |
-| `fogreed-maze`                | forest             | walk   | 260-340                | nutgrub (bug), dropod (grass), raggard (ghost, evening/night), choirwing (psychic, rare, fog), hushfang (dark, rare, night)  |
-| `customs-cellars-galleries`   | coast, underground | walk   | 300-380                | echolet (normal), raggard (ghost), nutgrub (bug), choirwing (psychic, rare)                                                  |
-| `customs-cellars-dig`         | coast, underground | dig    | 300-380                | sandsift (terra), ledgehorn (normal/rock, rare), zapsand (rock/electric)                                                     |
-| `leeward-dunes`               | arid               | walk   | 360-440                | sandsift (terra), zapsand (rock/electric), shagling (normal), starwinder (terra/astra, rare), hushfang (dark, rare, night)   |
-| `headwater-snowfield`         | cold               | walk   | 440-520                | curlguard (fighting/metal), shagling (normal), kiteray (dragon), narwee (water/ice), raydrake (dragon/air, rare)             |
-| `headwater-meltwater`         | cold               | water  | 450-530                | narwee (water/ice), puffwick (water), spirewhal (water/ice, rare)                                                            |
-| `cinderfen-hotmud`            | hot                | walk   | 520-600                | brimbub (fire/poison), zapsand (rock/electric), sandsift (terra), brimboil (fire/poison, rare)                               |
-| `cinderfen-springs`           | hot                | water  | 530-610                | puffwick (water), brimbub (fire/poison), glasstorm (rock/electric, rare)                                                     |
-| `steamvent-chamber`           | hot, underground   | walk   | 580-660                | brimbub (fire/poison), zapsand (rock/electric), curlguard (fighting/metal), platefist (fighting/metal, rare)                 |
-| `steamvent-dig`               | hot, underground   | dig    | 580-660                | sandsift (terra), zapsand (rock/electric), duneloop (terra, rare)                                                            |
+| Habitat                       | Climate            | Method | Levels (‰ of the band) | Stand-in slots (types)                                                                                                         |
+| ----------------------------- | ------------------ | ------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `glasswater-saltgrass`        | coast              | walk   | 40-120                 | dripseed (grass), slateling (normal), puffwick (water), zapsand (rock/electric, rain/storm), seedroller (bug/grass, rare)      |
+| `glasswater-lagoon`           | coast              | water  | 60-140                 | puffwick (water), narwee (water/ice), beaconbill (water/light, rare)                                                           |
+| `rootwater-reeds`             | forest             | walk   | 100-180                | dripseed (grass), nutgrub (bug), raggard (ghost, evening/night), seedroller (bug/grass, rare), stiltsprout (grass/water, rare) |
+| `drowned-catacombs-galleries` | coast, underground | walk   | 150-240                | echolet (normal), raggard (ghost), brimbub (fire/poison), hushfang (dark, rare)                                                |
+| `drowned-catacombs-dig`       | coast, underground | dig    | 150-240                | sandsift (terra), zapsand (rock/electric), duneloop (terra, rare)                                                              |
+| `floodplain-ricegrass`        | plains             | walk   | 120-200                | slateling (normal), curlguard (fighting/metal), nutgrub (bug), ledgehorn (normal/rock, rare)                                   |
+| `floodplain-ponds`            | plains             | water  | 130-210                | puffwick (water), nutgrub (bug)                                                                                                |
+| `eveningtide-saltgrass`       | coast              | walk   | 200-280                | echolet (normal), raggard (ghost, evening/night), hushfang (dark, rare, night), pennantom (ghost/air, rare, evening/night)     |
+| `eveningtide-lagoon`          | coast              | water  | 220-300                | puffwick (water), narwee (water/ice), beaconbill (water/light, rare)                                                           |
+| `fogreed-maze`                | forest             | walk   | 260-340                | nutgrub (bug), dripseed (grass), raggard (ghost, evening/night), choirwing (psychic, rare, fog), hushfang (dark, rare, night)  |
+| `customs-cellars-galleries`   | coast, underground | walk   | 300-380                | echolet (normal), raggard (ghost), nutgrub (bug), choirwing (psychic, rare)                                                    |
+| `customs-cellars-dig`         | coast, underground | dig    | 300-380                | sandsift (terra), ledgehorn (normal/rock, rare), zapsand (rock/electric)                                                       |
+| `leeward-dunes`               | arid               | walk   | 360-440                | sandsift (terra), zapsand (rock/electric), slateling (normal), starcoil (terra/astra, rare), hushfang (dark, rare, night)      |
+| `headwater-snowfield`         | cold               | walk   | 440-520                | curlguard (fighting/metal), slateling (normal), kiteray (dragon), narwee (water/ice), raydrake (dragon/air, rare)              |
+| `headwater-meltwater`         | cold               | water  | 450-530                | narwee (water/ice), puffwick (water), spirewhal (water/ice, rare)                                                              |
+| `cinderfen-hotmud`            | hot                | walk   | 520-600                | brimbub (fire/poison), zapsand (rock/electric), sandsift (terra), brimboil (fire/poison, rare)                                 |
+| `cinderfen-springs`           | hot                | water  | 530-610                | puffwick (water), brimbub (fire/poison), glasstorm (rock/electric, rare)                                                       |
+| `steamvent-chamber`           | hot, underground   | walk   | 580-660                | brimbub (fire/poison), zapsand (rock/electric), curlguard (fighting/metal), platefist (fighting/metal, rare)                   |
+| `steamvent-dig`               | hot, underground   | dig    | 580-660                | sandsift (terra), zapsand (rock/electric), duneloop (terra, rare)                                                              |
 
 Levels rise with the order the layout suggests (delta routes, floodplain, mangrove, catacombs,
 Eveningtide, maze, cellars, dunes, headwaters, Cinderfen, tubes) and stay under 66% of the band,

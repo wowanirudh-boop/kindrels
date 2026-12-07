@@ -48,6 +48,12 @@ describe('family:rename', () => {
     ]);
   });
 
+  it('renames family talent node ids', () => {
+    expect(renameInText("id: 'kelpup-family-grit' big-kelpup-family-x", 'kelpup', 'kelpcalf').text).toBe(
+      "id: 'kelpcalf-family-grit' big-kelpup-family-x",
+    );
+  });
+
   it('keeps rename history lines', () => {
     const r = renameInText(
       "id: 'oozegill'\nnotes: 'renamed from Oozegill (form id oozegill)'",

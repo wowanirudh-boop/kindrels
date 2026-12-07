@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'cobblecalf',
       root: 'cobblecalf',
-      forms: ['cobblecalf', 'cobblehulk', 'cobblebloom'],
+      forms: ['cobblecalf', 'cobblebrute', 'cobblebloom'],
       homeRegion: 'tidewater',
       branching: true,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
           {
-            to: 'cobblehulk',
+            to: 'cobblebrute',
             ep: 160,
             conditions: [],
           },
@@ -267,12 +267,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'cobblehulk',
+        id: 'cobblebrute',
         index: 664,
         familyId: 'cobblecalf',
         stage: 2,
         final: true,
-        name: 'Cobblehulk',
+        name: 'Cobblebrute',
         types: ['rock'],
         base: {
           hp: 84,
@@ -729,7 +729,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'cobblehulk',
+        formId: 'cobblebrute',
         habitats: ['delta gravel bars', 'rice-grass floodplain wallows', 'lotus lagoons (Cobblebloom)'],
         climates: ['coast'],
         underground: false,
@@ -748,8 +748,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   cobblecalf:
     'A pygmy hippo of the delta whose hide sets river cobbles into its back as it wallows; the cobbles grow into boulder plates.',
-  cobblehulk:
-    'A massive bull hippo with a shoulder hump and a blocky muzzle carried low. Ferrymen read the river by the cobbles on a Cobblehulk: each one was picked up at a different bend.',
+  cobblebrute:
+    'A massive bull hippo with a shoulder hump and a blocky muzzle carried low. Ferrymen read the river by the cobbles on a Cobblebrute: each one was picked up at a different bend.',
   cobblebloom:
-    'A massive hippo with its head raised. Ferrymen read the river by the cobbles on a Cobblehulk: each one was picked up at a different bend.',
+    'A massive hippo with its head raised. Ferrymen read the river by the cobbles on a Cobblebrute: each one was picked up at a different bend.',
 };
