@@ -3,30 +3,31 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('ammorbit'),
-  version: 1,
+  version: 2,
   concept:
-    'A living ammonite out of the fossil cliffs: a knob-keeled spiral shell of night indigo dotted with pale stars, and a soft cream-pink body with a hood, big eyes and a fan of tentacles that swims low over the estuary floor.',
+    'A living sea lily out of the fossil cliffs: it stands on a stalk of stacked star-shaped stone plates, a night-indigo cup with big eyes at the top, and a crown of feathery, branching arms spread like a star chart, each pale-fringed and tipped with a pale star; it sways in the estuary pools and combs the current for food.',
   inspiration: [
-    'ammonite fossils with ribbed whorls and a knobbed keel',
-    'the living nautilus: a hooded head, large eyes and many tentacles',
-    'orbit diagrams and star charts: rings circling a centre, dot clusters',
+    'crinoids (sea lilies): a jointed stalk whose segments are star-shaped (the fossil "star stones" found in cliffs), a cup-shaped calyx and feathery branching arms',
+    'star charts and constellations: rays from a centre, dots of pale light on night blue',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['tidal estuary pools below the fossil cliffs', 'flooded primordial caverns'],
-  plan: 'shelled',
-  motion: 'swim idle, gliding low with the tentacles trailing; slam attack (it spins its shell into a foe)',
+  plan: 'plant',
+  motion: 'sway idle from the holdfast, the feathery arms opening and closing; strike attack (it lashes the foe with its arms)',
   typeLogic:
-    'Astra: a creature older than the continents, said to keep the shape of the heavens in its shell: the whorls circle like orbits around the centre and the shell is dotted with star clusters.',
-  palette: { base: '#36317A', second: '#F2C9C2', accent: '#F3E2A0', extra: '#5C7FB8' },
+    'Astra: a creature older than the continents that keeps the shape of the heavens: its stalk is a stack of star-shaped plates, its arms spread like the rays of a star chart, and pale star dots cluster on its night-indigo cup and arm tips.',
+  palette: { base: '#36317A', second: '#E4DDF4', accent: '#F3E2A0', extra: '#5C7FB8' },
   typeCueSlot: 'accent',
-  shapeCues: { astra: 'whorl lines circling a centre like orbits, pale star dot clusters on deep indigo' },
-  hook: 'a large spiral shell with a knobbed keel, ribbed whorls and pale star dots, the body peeking from its mouth',
+  shapeCues: {
+    astra: 'five-pointed star plates stacked up the stalk, arms radiating from a centre like a star chart, pale dot clusters on deep indigo',
+  },
+  hook: 'a stalk of stacked pale star-shaped stone plates under a crown of feathery, star-tipped arms',
   anchors: [
-    'a cream-pink hooded head with very large eyes',
-    'a fan of curling cream-pink tentacles',
-    'a dusk-blue hood and centre whorl',
+    'a night-indigo cup (calyx) with a pale face and a dusk-blue rim',
+    'four feathery arms with pale pinnule fringes, the outer two forked',
+    'a spreading indigo holdfast of root-like cirri',
   ],
-  eyes: 'round, two, very large with dusk-blue irises, set under the hood; a small mouth seam below',
+  eyes: 'round, two, large with dusk-blue irises, on a pale face patch on the front of the cup; a small mouth seam below',
   stages: [
     {
       formId: formId('ammorbit'),
@@ -36,16 +37,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['astra'],
       change:
-        'single form: shell up and behind, the hooded head and tentacles reaching forward, swimming low',
-      anatomy: ['shell', 'tentacles', 'floating'],
+        'single form: upright on its star-plate stalk and holdfast, the feathery arms raised in a fan above the cup',
+      anatomy: ['roots', 'tentacles'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: no other spiral-shelled form yet; keep the shell clear of snail plans (no foot, it swims).',
-    'Archetypes avoided: a blue fossil spiral shell with small tentacles under a face in its opening (here the body is out of the shell: a hooded head with big eyes above a fan of long tentacles, the shell knob-keeled and star-dotted in indigo, never blue-white).',
-    'The star dots are a marking on the shell, never a badge.',
+    'Roster: other plant-plan forms (stalked flowers, sundews, kelp); the stack of star-shaped plates and the night-indigo palette are the read.',
+    'Archetypes avoided: a fossil sea lily whose face sits in a ring of short petal tentacles (here the arms are long, feathery and raised in a fan above the cup, never ringing the face); a spiral-shelled fossil cephalopod; a palm tree.',
+    'No spiral anywhere. The star dots are markings and arm tips, never a badge.',
   ],
-  nameNotes: 'Ammonite + orbit. Single form.',
-  alternates: ['Ammonova', 'Whorlstar'],
-  lore: 'Ammorbit shells wash out of the fossil cliffs after storms, and some of them are still alive.',
+  nameNotes:
+    'Ammonite + orbit; the ammonite half no longer fits the sea-lily design (proposed replacements in the report; not renamed).',
+  alternates: ['Crinova', 'Lilystar', 'Stellalily'],
+  lore: 'The star stones that wash out of the fossil cliffs after storms are the stalk plates of old Ammorbit; the living ones still stand in the pools below.',
 };

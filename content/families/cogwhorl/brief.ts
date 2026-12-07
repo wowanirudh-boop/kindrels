@@ -3,33 +3,33 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('cogwhorl'),
-  version: 1,
+  version: 2,
   concept:
-    'A calm nautilus of the delta mouth whose rose shell grows brass cog-teeth along its keel; it drifts in the flooded catacombs reading the tides, and the ring-marked whorls of its shell glow when it thinks.',
+    'A giant wheel animalcule of the delta mouth: a glassy, vase-shaped body in a brass armour lorica, a corona of beating cilia that turns like brass cog-wheels on its head, and a violet jaw-organ that glows through its glassy head like a thinking engine; it anchors on a telescoping two-toed foot in the flooded catacombs and reads the tides.',
   inspiration: [
-    'chambered nautilus: hood, pinhole eyes, a beard of many short tentacles, a tiger-striped coiled shell',
-    'fossil ammonites weathering out of desert dunes, and brass gear wheels and orreries',
+    'rotifers (wheel animalcules): a ciliated corona that looks like spinning wheels, a hard lorica, a visible chewing jaw-organ (mastax) and a telescoping foot with two toes',
+    'brass gear trains, orrery wheels and glass-domed calculating engines',
   ],
   catalog: { kind: 'shared', home: 'tidewater', tier: 3, regions: ['tidewater', 'starwell', 'fjord'] },
-  habitats: ['flooded catacombs', 'deep channels at the delta mouth', 'the dune belt (as fossil shells)'],
-  plan: 'shelled',
+  habitats: ['flooded catacombs', 'deep channels at the delta mouth', 'the dune belt (in dried-out pools, dormant)'],
+  plan: 'plant',
   motion:
-    'bob idle with the tentacle beard swaying; slam attack: it rolls its cog shell forward like a wheel',
+    'sway idle from the anchored foot while the cog-wheels turn; strike attack: it leans in on its telescoping foot and the corona wheels whirr into the foe',
   typeLogic:
-    'Metal: the brass cog-teeth on the shell keel and the brass lip of the aperture. Psychic: the concentric ring whorls of the shell with a calm glowing eye-spot at the centre, and the symmetric bead-set halo ring of Cogsage.',
-  palette: { base: '#E9AEBF', second: '#7C4A76', accent: '#D9A441', extra: '#FFF1DE' },
-  typeCueSlot: 'accent',
+    'Metal: the brass lorica plates and the straight-edged cog-teeth of the corona wheels. Psychic: the violet jaw-organ glowing inside the glassy head like a calm thinking engine, and the symmetric paired wheels of the later stages.',
+  palette: { base: '#C9A04C', second: '#BFE4DC', accent: '#9A5FD8', extra: '#6B4A2C' },
+  typeCueSlot: 'base',
   shapeCues: {
-    metal: 'straight-edged brass cog-teeth around the keel, a brass aperture lip',
-    psychic: 'concentric whorl rings with a glowing circle at the centre; a symmetric halo ring on the final',
+    metal: 'straight-edged brass cog-teeth around round wheels, a bevelled brass lorica with plate seams and rim spines',
+    psychic: 'a glowing violet oval (the jaw-organ) seen through the glassy head; a symmetric pair of wheels on the final',
   },
-  hook: 'a coiled rose shell whose brass keel nubs grow into a ring of cog-teeth',
+  hook: 'brass cog-wheels of beating cilia turning on top of a glassy head',
   anchors: [
-    'plum leathery hood over the head',
-    'a beard of short curling tentacles',
-    'concentric whorls with a pale glowing eye-spot at the centre of the coil',
+    'a vase-shaped brass lorica with a dark bronze rim band',
+    'a glassy pale-teal head with the violet jaw-organ glowing inside',
+    'a telescoping glassy foot ringed with brass collars, ending in two brass toes',
   ],
-  eyes: 'gentle, two, under the hood at the front of the head; plum irises; calm and patient',
+  eyes: 'gentle, two, on the front of the glassy head; violet irises; calm and attentive',
   stages: [
     {
       formId: formId('cogwhorl'),
@@ -39,8 +39,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'base: a small plain-edged shell with only three brass nubs; the big-eyed head and the tentacle beard are larger than the shell',
-      anatomy: ['shell', 'tentacles'],
+        'base: small and upright on a short two-segment foot; one cog-wheel turns behind a big glassy head, and the plain lorica is a squat cup',
+      anatomy: ['jaws', 'shell', 'noLegs'],
     },
     {
       formId: formId('cogchamber'),
@@ -51,8 +51,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'the shell outgrows the head and gains a full row of brass cog-teeth, with wavy ammonite suture lines across the whorl; the hood spreads wider',
-      anatomy: ['shell', 'tentacles'],
+        'the corona splits into twin cog-wheels; the body leans forward on a longer, bent four-segment foot, and the lorica gains plate seams',
+      anatomy: ['jaws', 'shell', 'noLegs'],
     },
     {
       formId: formId('cogsage'),
@@ -63,17 +63,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'a symmetric plum halo ring set with six pale beads stands behind the shell; long tentacles rise in a calm, poised fan',
-      anatomy: ['shell', 'tentacles'],
+        'stately and upright, anchored on a long five-segment telescoped foot with wide-set toes; the twin wheels grow large and spread like a crown, and the lorica grows rim spines and engraved plates',
+      anatomy: ['jaws', 'shell', 'noLegs'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other shelled and tentacled forms; keep the cog-toothed coil as the only hook.',
-    'Archetypes avoided: a spiral-shelled fossil with a spiky beaked face; a hermit crab in a shell; a snail with eye stalks; a spinning-top or clock creature.',
-    'Always an animal: a hood, eyes and tentacles come out of the shell aperture; the face is never painted on the shell.',
+    'Roster: other plant-plan forms (stalked flowers, sundews); the brass wheels on a glassy head over a vase body are the read, never petals or leaves.',
+    'Archetypes avoided: a coiled-shell fossil with a beaked face; a clockwork robot or gear golem (here a soft glassy animal with a visible jaw-organ, wheels made of cilia); a cup-shaped trophy or vase with a face.',
+    'No spiral or coiled shell anywhere; the lorica is a straight-sided vase.',
   ],
   nameNotes:
-    'Cog + whorl (a coil of the shell); chamber for the shell chambers; sage for the calm psychic final.',
-  alternates: ['Gearnaut', 'Coglius'],
-  lore: 'Catacomb keepers say a Cogsage can tell the next flood tide by the turning of its halo.',
+    'Cog + whorl (the whirl of the ciliary wheel); chamber for the jaw-organ chamber; sage for the calm psychic final. The names still fit: a whorl is also a turning wheel.',
+  alternates: ['Rotacog', 'Wheelmote'],
+  lore: 'Catacomb keepers say a Cogsage turns its wheels a little faster before every flood tide, and they set their bells by it.',
 };

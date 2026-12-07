@@ -1,4 +1,4 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
 import {
   ca,
   el,
@@ -26,8 +26,14 @@ type T = [number, number, number][];
 type XY = [number, number];
 
 /** Duckweed speckling: small green dots stuck to the wet hide, mostly on the upper flank. */
-const duckweed = (seed: number) =>
-  ({ kind: 'spots', fill: 'accent', n: 9, size: 0.05, seed, area: [0.05, 0, 0.8, 0.5] }) as const;
+const duckweed = (seed: number): MarkingSpec => ({
+  kind: 'spots',
+  fill: 'accent',
+  n: 9,
+  size: 0.05,
+  seed,
+  area: [0.05, 0, 0.8, 0.5],
+});
 
 /** One round glossy water-hyacinth leaf on its stalk, turned at angle `a` (degrees, 0 = right, -90 = up). */
 function leaf(x: number, y: number, s: number, a: number): Prim[] {

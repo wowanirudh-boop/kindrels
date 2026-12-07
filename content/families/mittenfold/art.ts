@@ -19,51 +19,59 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'mittenfold';
-/** Snow-white fur and pale frosted membranes with an ice-blue sheen, slate skin and claws, glowing gold nose-leaf and ear rims, frost white. */
-const palette = { base: '#D2E6EC', second: '#5E7480', accent: '#F4C23E', extra: '#F7FBFF' };
+/** Pale frost-grey fur, ice-blue ears and wing membranes, a glowing gold nose-leaf (the only gold), frost white. */
+const palette = { base: '#D3DAE0', second: '#7FB6D6', accent: '#F4C23E', extra: '#F7FBFF' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const P = (p: XY) => `${r1(p[0])} ${r1(p[1])}`;
 
-/** A big leaf ear from `base` to `tip` with a gold rim (the inner ear is gold, edged by the white fur). */
-const ear = (base: XY, tip: XY, w: number, bend: number): Prim[] => {
-  const m: XY = [base[0] + (tip[0] - base[0]) * 0.1, base[1] + (tip[1] - base[1]) * 0.1];
-  return [
-    lf('base', base[0], base[1], tip[0], tip[1], w, bend),
-    mk(lf('accent', m[0], m[1], tip[0], tip[1], w * 0.62, bend)),
-    mk(
-      lf(
-        'second',
-        m[0],
-        m[1],
-        r1(tip[0] - (tip[0] - base[0]) * 0.2),
-        r1(tip[1] - (tip[1] - base[1]) * 0.2),
-        w * 0.4,
-        bend,
-      ),
-    ),
-  ];
+/** A point `u` along a→b and `o` across it. */
+const at = (a: XY, b: XY, u: number, o: number): XY => {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const nx = -(b[1] - a[1]) / l;
+  const ny = (b[0] - a[0]) / l;
+  return [r1(a[0] + (b[0] - a[0]) * u + nx * o), r1(a[1] + (b[1] - a[1]) * u + ny * o)];
 };
 
-/** Icicle fringe points hanging from a point (frost on the ear tip or wing edge). */
+/** A tall, narrow ice-blue ear from `base` to `tip` with a frost-white inner fold. */
+const ear = (base: XY, tip: XY, w: number, bend: number): Prim[] => [
+  lf('second', base[0], base[1], tip[0], tip[1], w, bend),
+  mk(lf('extra', ...at(base, tip, 0.14, 0), ...at(base, tip, 0.78, 0), w * 0.42, bend)),
+];
+
+/** Icicle hanging from a point (frost on the ear tip or wing edge). */
 const icicle = (x: number, y: number, len: number, lean = 0): Prim =>
   sub(po('extra', x - 6, y - 4, x + 6, y - 4, x + lean, y + len), 0.45);
 
-/** The leaf-shaped gold nose-leaf from the nostrils at `n` up to the lancet tip `t`. */
-const noseLeaf = (n: XY, t: XY, w: number): Prim[] => [
-  sub(lf('accent', n[0], n[1], t[0], t[1], w, 0), 0.5),
-  sub(el('accent', n[0], n[1], w * 0.62, w * 0.42), 0.5),
-  lw(`M${P([n[0] - 3, n[1] + 1])}L${P([n[0] - 3, n[1] - 1])}`, 0.7),
-  lw(`M${P([n[0] + 3, n[1] + 1])}L${P([n[0] + 3, n[1] - 1])}`, 0.7),
-];
+/**
+ * The gold nose-leaf: a small horseshoe round the nostrils at `n`, a narrow shaft and a tall
+ * spearhead with a diamond point at `t`, like a lance.
+ */
+const lance = (n: XY, t: XY, w: number): Prim[] => {
+  const sh = 6;
+  const pts = [
+    at(n, t, 0.12, -sh),
+    at(n, t, 0.5, -sh),
+    at(n, t, 0.62, -w),
+    t,
+    at(n, t, 0.62, w),
+    at(n, t, 0.5, sh),
+    at(n, t, 0.12, sh),
+  ];
+  return [
+    sub(po('accent', ...pts.flat()), 0.5),
+    sub(el('accent', n[0], n[1], w * 0.95, w * 0.6), 0.5),
+    lw(`M${P(at(n, t, 0.5, 0))}L${P(at(n, t, 0.9, 0))}`, 0.6),
+  ];
+};
 
 /* ---------------------------------------------------------------- stage 1: Mittenfold (xs) */
 
 /**
- * Roosting upside down: the feet grip at the top, the body is wrapped in both wings like a pair of
- * mittens (forearm ridge down each side, a thumb claw at each wrist by the face), and the head hangs
- * at the bottom with its ears pointing down, icicles dripping from their tips.
+ * Roosting upside down: the feet grip at the top, the slim body is wrapped in both ice-blue wings
+ * like a pair of mittens (a forearm ridge down each side, a thumb claw at each wrist by the face),
+ * and the head hangs at the bottom: ears pointing down with icicles, the gold lance between them.
  */
 const mittenfold = form({
   id: 'mittenfold',
@@ -78,83 +86,61 @@ const mittenfold = form({
       'feet',
       'legBN',
       1,
-      ca('base', -16, -196, -20, -226, 8, 7),
-      ca('base', 16, -196, 20, -226, 8, 7),
-      ...claws(
-        'second',
-        [
-          [-26, -228],
-          [-18, -230],
-        ],
-        12,
-        -150,
-        -0.5,
-      ),
-      ...claws(
-        'second',
-        [
-          [14, -230],
-          [22, -228],
-        ],
-        12,
-        -30,
-        0.5,
-      ),
+      ca('base', -10, -200, -14, -228, 7, 6),
+      ca('base', 10, -200, 14, -228, 7, 6),
+      ...claws('second', [[-18, -230]], 12, -150, -0.5),
+      ...claws('second', [[16, -232]], 12, -30, 0.5),
     ),
     px(
       'wingF',
       'wingF',
       2,
       { surface: 'matte' },
-      pa('base', 'M-6 -206C-50 -204 -70 -160 -66 -122C-62 -92 -46 -76 -26 -72L-4 -110Z'),
-      lw('M-14 -196Q-52 -170 -56 -110', 0.7),
-      lw('M-24 -150Q-40 -122 -40 -92', 0.6),
+      pa('second', 'M-4 -212C-34 -206 -46 -170 -44 -132C-42 -110 -34 -96 -22 -90L-4 -120Z'),
+      lw('M-12 -200Q-36 -168 -36 -120', 0.7),
     ),
     px(
       'wing',
       'wingN',
       3,
       { surface: 'matte', role: 'hook' },
-      pa('base', 'M-12 -206C40 -208 70 -170 68 -128C66 -96 50 -78 26 -72C10 -96 -6 -140 -12 -206Z'),
-      ca('base', 8, -200, 58, -130, 9, 8),
-      sub(ca('base', 58, -130, 34, -84, 8, 7), 0.5),
-      lw('M30 -170Q24 -130 12 -96', 0.6),
-      lw('M50 -150Q44 -118 30 -88', 0.6),
-      sub(ca('base', -4, -88, 4, -76, 6, 6), 0.5),
-      ...claws('extra', [[38, -82]], 12, 120, 0.4),
-      ...claws('extra', [[-28, -80]], 12, 60, -0.4),
-      icicle(-50, -104, 14),
-      icicle(64, -118, 14),
+      pa('second', 'M-10 -212C26 -212 46 -180 44 -140C42 -114 34 -98 20 -90C6 -110 -6 -150 -10 -212Z'),
+      ca('second', 6, -206, 38, -138, 8, 7),
+      sub(ca('second', 38, -138, 24, -98, 7, 6), 0.5),
+      lw('M22 -180Q18 -140 8 -110', 0.6),
+      ...claws('extra', [[26, -94]], 12, 120, 0.4),
+      ...claws('extra', [[-24, -92]], 12, 60, -0.4),
+      icicle(-38, -116, 14),
+      icicle(40, -126, 14),
     ),
-    px('earF', 'earF', 4, fur, ...ear([-18, -44], [-44, -6], 32, -6), icicle(-44, -10, 12, -2)),
+    px('earF', 'earF', 4, fur, ...ear([-14, -60], [-40, -8], 22, -4), icicle(-40, -10, 12, -2)),
     px(
       'head',
       'head',
       5,
       { ...fur, role: 'feature' },
-      ci('base', 0, -60, 38),
-      sub(tuft('base', [0, -92], [0, -106], 5, 56), 0.45),
-      sub(tuft('extra', [0, -26], [0, -18], 3, 30), 0.45),
-      ...noseLeaf([0, -82], [0, -54], 16),
-      lw('M-10 -90Q0 -96 10 -90', 0.8),
+      el('base', 0, -72, 27, 32),
+      sub(tuft('base', [0, -100], [0, -112], 4, 40), 0.45),
+      ...lance([0, -84], [0, -18], 14),
+      lw('M-9 -96Q0 -101 9 -96', 0.8),
     ),
-    px('ear', 'earN', 6, fur, ...ear([18, -44], [44, -6], 32, 6), icicle(44, -10, 12, 2)),
+    px('ear', 'earN', 6, fur, ...ear([14, -60], [40, -8], 22, 4), icicle(40, -10, 12, 2)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [-18, -62],
-      [18, -62],
+      [-14, -72],
+      [14, -72],
     ],
-    size: 22,
+    size: 19,
   },
-  head: [0, -60],
-  mouth: [0, -92],
-  center: [0, -130],
-  dy: -3,
+  head: [0, -72],
+  mouth: [0, -98],
+  center: [0, -150],
+  dy: -2,
   motion: motion('sway', 'swoop', 0.4, 0.03),
   anatomy: ['wings', 'legs', 'jaws', 'floating'],
-  hook: 'a snow-white bat roosting upside down, wrapped in its slate wings like mittens, with a gold nose-leaf and gold-rimmed ears dripping icicles',
+  hook: 'a slim frost-grey bat roosting upside down, wrapped in ice-blue wings like mittens, a tall gold lance of a nose-leaf pointing down between icicle-tipped ears',
 });
 
 /* ---------------------------------------------------------------- stage 2: Mittenglow (m) */
@@ -177,8 +163,8 @@ function wing(sh: XY, wr: XY, tips: XY[], flank: XY, dir: 1 | -1, near: boolean)
   }
   const last = tips[tips.length - 1] as XY;
   d += `Q${P([(last[0] + flank[0]) / 2 + dir * 4, (last[1] + flank[1]) / 2 - 18])} ${P(flank)}Z`;
-  const out: Prim[] = [pa('base', d)];
-  out.push(ca('base', sh[0], sh[1], wr[0], wr[1], 8, 7));
+  const out: Prim[] = [pa('second', d)];
+  out.push(ca('base', sh[0], sh[1], wr[0], wr[1], 7, 6));
   for (const t of tips) out.push(lw(`M${P(wr)}L${P(t)}`, 0.75));
   if (near) {
     out.push(...claws('extra', [[wr[0] + dir * 2, wr[1] - 4]], 12, dir === 1 ? -70 : -110, dir * 0.4));
@@ -202,15 +188,15 @@ const mittenglow = form({
       1,
       { surface: 'gel', role: 'feature' },
       ...wing(
-        [-14, -128],
-        [-56, -168],
+        [-12, -130],
+        [-52, -172],
         [
-          [-118, -194],
-          [-116, -140],
-          [-96, -104],
-          [-64, -88],
+          [-120, -200],
+          [-118, -146],
+          [-98, -108],
+          [-62, -90],
         ],
-        [-16, -96],
+        [-14, -92],
         -1,
         true,
       ),
@@ -219,19 +205,18 @@ const mittenglow = form({
       'legs',
       'legBN',
       2,
-      ca('base', -10, -84, -18, -50, 8, 7),
-      ca('base', 12, -84, 18, -50, 8, 7),
-      ...claws('second', [[-18, -48]], 11, 100, 0.3),
-      ...claws('second', [[18, -48]], 11, 80, -0.3),
-      sub(pa('second', 'M-14 -70Q0 -56 14 -70L10 -86L-10 -86Z'), 0.5),
+      ca('base', -8, -84, -16, -46, 7, 6),
+      ca('base', 8, -84, 16, -46, 7, 6),
+      ...claws('second', [[-16, -44]], 11, 100, 0.3),
+      ...claws('second', [[16, -44]], 11, 80, -0.3),
     ),
     px(
       'body',
       'body',
       3,
       { ...fur, belly: { fill: 'extra', depth: 0.2 } },
-      el('base', 0, -112, 32, 40),
-      sub(tuft('extra', [0, -138], [0, -122], 5, 48), 0.45),
+      el('base', 0, -116, 22, 42),
+      sub(tuft('extra', [0, -140], [0, -126], 4, 34), 0.45),
     ),
     px(
       'wing',
@@ -239,39 +224,39 @@ const mittenglow = form({
       4,
       { surface: 'gel', role: 'hook' },
       ...wing(
-        [14, -128],
-        [58, -170],
+        [12, -130],
+        [54, -174],
         [
-          [120, -198],
-          [118, -142],
-          [98, -106],
-          [66, -90],
+          [122, -202],
+          [120, -148],
+          [100, -110],
+          [64, -92],
         ],
-        [18, -96],
+        [16, -92],
         1,
         true,
       ),
     ),
-    px('earF', 'earF', 5, fur, ...ear([-16, -176], [-46, -232], 30, 6), icicle(-34, -188, 10, -2)),
+    px('earF', 'earF', 5, fur, ...ear([-12, -176], [-36, -236], 22, 4), icicle(-36, -234, 10, -2)),
     px(
       'head',
       'head',
       6,
       { ...fur, role: 'feature' },
-      ci('base', 0, -160, 34),
-      sub(tuft('extra', [0, -134], [0, -122], 4, 40), 0.45),
-      ...noseLeaf([0, -146], [0, -186], 18),
-      lw('M-10 -136Q0 -130 10 -136', 0.8),
+      el('base', 0, -160, 26, 30),
+      sub(tuft('extra', [0, -136], [0, -126], 4, 32), 0.45),
+      ...lance([0, -150], [0, -240], 14),
+      lw('M-9 -138Q0 -133 9 -138', 0.8),
     ),
-    px('ear', 'earN', 7, fur, ...ear([16, -176], [46, -232], 30, -6), icicle(34, -188, 10, 2)),
+    px('ear', 'earN', 7, fur, ...ear([12, -176], [36, -236], 22, -4), icicle(36, -234, 10, 2)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [-16, -162],
-      [16, -162],
+      [-14, -164],
+      [14, -164],
     ],
-    size: 20,
+    size: 19,
   },
   head: [0, -160],
   mouth: [0, -136],
@@ -279,10 +264,10 @@ const mittenglow = form({
   k: 0.95,
   motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'legs', 'jaws', 'floating'],
-  hook: 'wide slate wings spread in flight, frost on every finger tip, a glowing gold nose-leaf between gold-rimmed ears',
+  hook: 'wide ice-blue wings spread in flight, frost on every finger tip, a tall gold lance of a nose-leaf rising between narrow ice-blue ears',
 });
 
 export default {
-  provenance: provenance('content/families/mittenfold/brief.ts', 'P09', 2),
+  provenance: provenance('content/families/mittenfold/brief.ts', 'P09', 3),
   arts: [mittenfold, mittenglow],
 } satisfies FormArtModule;

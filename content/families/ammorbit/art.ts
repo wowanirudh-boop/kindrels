@@ -20,11 +20,13 @@ function star(c: XY, R: number, r: number, rot: number, fill: 'second' | 'accent
 
 /**
  * A feathery arm along the polyline `pts`: a core of half-width w (tapering to 0.6 w) fringed with
- * pinnule teeth `h` long every `step` units on both sides, a midrib, and a star dot at the tip.
+ * pale pinnule teeth `h` long every `step` units on both sides, and a star dot at the tip.
  */
 function arm(pts: XY[], w: number, h: number, step = 15): Prim[] {
   const L: string[] = [];
   const R: string[] = [];
+  const L2: string[] = [];
+  const R2: string[] = [];
   let total = 0;
   const seg: number[] = [];
   for (let i = 0; i + 1 < pts.length; i++) {
@@ -47,14 +49,17 @@ function arm(pts: XY[], w: number, h: number, step = 15): Prim[] {
     const nx = -(b[1] - a[1]) / len;
     const ny = (b[0] - a[0]) / len;
     const f = k / (n * 2);
-    const ww = w * (1 - 0.4 * f) + (k % 2 && k < n * 2 ? h * (1 - 0.35 * f) : 0);
+    const core = w * (1 - 0.3 * f);
+    const ww = core + (k % 2 && k < n * 2 ? h * (1 - 0.35 * f) : 0);
+    L2.push(`${rd(x + nx * core)} ${rd(y + ny * core)}`);
+    R2.push(`${rd(x - nx * core)} ${rd(y - ny * core)}`);
     L.push(`${rd(x + nx * ww)} ${rd(y + ny * ww)}`);
     R.push(`${rd(x - nx * ww)} ${rd(y - ny * ww)}`);
   }
   const end = pts[pts.length - 1] as XY;
   return [
-    pa('base', `M${L.join('L')}L${R.reverse().join('L')}Z`),
-    lw(`M${pts.map((q) => `${q[0]} ${q[1]}`).join('L')}`, 0.6),
+    pa('second', `M${L.join('L')}L${R.reverse().join('L')}Z`),
+    sub(pa('base', `M${L2.join('L')}L${R2.reverse().join('L')}Z`), 0.4),
     sub(ci('accent', end[0], end[1], 7.5), 0.45),
   ];
 }

@@ -1,5 +1,21 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, claws, el, form, limb, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  claws,
+  el,
+  form,
+  limb,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'oastchick';
 /** Soot-dark scaly hide, fired-clay terracotta belly, beak and cowl casque, ember glow, coal-yellow sparks. */
@@ -89,11 +105,11 @@ function casque(x: number, y: number, s: number, l: number, fork = false): Prim[
 }
 
 /** Embers rising from the vent: teardrop sparks drifting up and back, smaller as they rise. */
-function embers(x: number, y: number, n: number, l: number): Prim[] {
+function embers(x: number, y: number, n: number, l: number, rise = 0.75): Prim[] {
   const out: Prim[] = [];
   for (let i = 0; i < n; i++) {
     const bx = x - i * l * 0.7;
-    const by = y - i * l * 0.75;
+    const by = y - i * l * rise;
     const k = 1 - i * 0.18;
     out.push(
       sub(
@@ -151,19 +167,21 @@ const oastchick = form({
         ]),
       ),
     ),
-    px(
-      'body',
-      'body',
-      4,
-      { belly: { fill: 'second', depth: 0.34 } },
-      el('base', -4, -58, 42, 30, -14),
-    ),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.34 } }, el('base', -4, -58, 42, 30, -14)),
     pc('legs', 'legBN', 5, ...leg([-14, -52], [12, -36], [-4, -16], 16, 32)),
     pc('arm', 'armN', 6, ...arm([30, -66], [46, -44], [62, -40], 8)),
     px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(60, -104, 1.05, 24)),
     px('head', 'head', 8, {}, ...head([30, -74], 60, -104, 1.05)),
   ],
-  eyes: { style: 'round', at: [[54, -112], [70, -114]], size: 21, iris: 'accent' },
+  eyes: {
+    style: 'round',
+    at: [
+      [54, -112],
+      [70, -114],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
   head: [60, -104],
   mouth: [104, -98],
   center: [-4, -58],
@@ -199,20 +217,22 @@ const oastrunner = form({
         ]),
       ),
     ),
-    px(
-      'body',
-      'body',
-      3,
-      { belly: { fill: 'second', depth: 0.34 } },
-      el('base', -8, -106, 58, 34, 4),
-    ),
+    px('body', 'body', 3, { belly: { fill: 'second', depth: 0.34 } }, el('base', -8, -106, 58, 34, 4)),
     pc('arm', 'armN', 4, ...arm([30, -100], [42, -80], [58, -78], 8, 0.8)),
     pc('legs', 'legBN', 5, ...leg([6, -98], [36, -76], [22, -24], 21, 36)),
-    px('embers', 'crest', 6, { surface: 'gel', role: 'feature' }, ...embers(56, -170, 2, 22)),
+    px('embers', 'crest', 6, { surface: 'gel', role: 'feature' }, ...embers(50, -150, 2, 22, 0.15)),
     px('casque', 'crest', 7, { surface: 'glossy', role: 'hook' }, ...casque(96, -120, 1, 46)),
     px('head', 'head', 8, {}, ...head([36, -112], 96, -120, 1)),
   ],
-  eyes: { style: 'keen', at: [[90, -128], [106, -130]], size: 21, iris: 'accent' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [90, -128],
+      [106, -130],
+    ],
+    size: 21,
+    iris: 'accent',
+  },
   head: [96, -120],
   mouth: [142, -114],
   center: [-6, -108],
@@ -235,7 +255,7 @@ const oastcrown = form({
   pieces: [
     pc('nest', 'root', 0, ...eggs([-74, -40, 12, 50], -16)),
     pc('legsF', 'legBF', 1, ...leg([-18, -96], [-48, -62], [-62, -24], 22, 40)),
-    pc('armF', 'armF', 2, ...arm([-6, -160], [-40, -172], [-70, -166], 8)),
+    pc('armF', 'armF', 2, ...arm([-6, -160], [-40, -172], [-70, -166], 8.6)),
     pc(
       'tail',
       'tail1',
@@ -250,13 +270,7 @@ const oastcrown = form({
         ]),
       ),
     ),
-    px(
-      'body',
-      'body',
-      4,
-      { belly: { fill: 'second', depth: 0.36 } },
-      el('base', 0, -132, 40, 56, 18),
-    ),
+    px('body', 'body', 4, { belly: { fill: 'second', depth: 0.36 } }, el('base', 0, -132, 40, 56, 18)),
     pc('legs', 'legBN', 5, ...leg([4, -94], [36, -60], [44, -24], 24, 42)),
     pc('eggs', 'root', 6, ...eggs([-20, 22], -13)),
     pc('arm', 'armN', 7, ...arm([22, -158], [56, -170], [86, -160], 9)),
@@ -264,7 +278,15 @@ const oastcrown = form({
     px('casque', 'crest', 9, { surface: 'glossy', role: 'hook' }, ...casque(36, -196, 1.1, 64)),
     px('head', 'head', 10, {}, ...head([12, -172], 36, -196, 1.1)),
   ],
-  eyes: { style: 'keen', at: [[30, -205], [48, -207]], size: 23, iris: 'accent' },
+  eyes: {
+    style: 'keen',
+    at: [
+      [30, -205],
+      [48, -207],
+    ],
+    size: 23,
+    iris: 'accent',
+  },
   head: [36, -196],
   mouth: [86, -190],
   center: [0, -132],
@@ -286,19 +308,13 @@ const voltPieces: ArtPiece[] = [
       'base',
       tube([
         [-46, -108, 21],
-        [-84, -120, 15],
-        [-108, -134, 10],
-        [-120, -140, 7],
+        [-82, -120, 15],
+        [-104, -132, 10],
+        [-114, -136, 7.5],
       ]),
     ),
   ),
-  px(
-    'body',
-    'body',
-    4,
-    { belly: { fill: 'second', depth: 0.34 } },
-    el('base', -6, -104, 56, 32, -8),
-  ),
+  px('body', 'body', 4, { belly: { fill: 'second', depth: 0.34 } }, el('base', -6, -104, 58, 36, -8)),
   pc('legs', 'legBN', 5, ...leg([-10, -90], [24, -58], [0, -22], 22, 40)),
   pc('arm', 'armN', 6, ...arm([38, -100], [62, -86], [84, -92], 8, 1.2)),
   px(
@@ -306,8 +322,8 @@ const voltPieces: ArtPiece[] = [
     'crest',
     7,
     { surface: 'gel', role: 'feature' },
-    pa('accent', 'M44 -196L64 -178L54 -176L72 -156L42 -172L52 -176Z'),
-    pa('extra', 'M122 -210L114 -186L124 -186L114 -162L136 -192L126 -190Z'),
+    pa('accent', 'M40 -200L70 -180L56 -176L76 -152L36 -174L50 -178Z'),
+    pa('extra', 'M124 -214L112 -186L126 -186L114 -158L144 -192L130 -192Z'),
   ),
   px('casque', 'crest', 8, { surface: 'glossy', role: 'hook' }, ...casque(92, -130, 1.05, 62, true)),
   px('head', 'head', 9, {}, ...head([42, -112], 92, -130, 1.05, 6)),
@@ -322,7 +338,15 @@ const oastvolt = form({
   palette: volt,
   surface: 'matte',
   pieces: voltPieces,
-  eyes: { style: 'stern', at: [[86, -138], [103, -139]], size: 22, iris: 'accent' },
+  eyes: {
+    style: 'stern',
+    at: [
+      [86, -138],
+      [103, -139],
+    ],
+    size: 22,
+    iris: 'accent',
+  },
   head: [92, -130],
   mouth: [140, -120],
   center: [-6, -104],
@@ -330,7 +354,7 @@ const oastvolt = form({
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
   hook: 'a forked hollow casque crackling with yellow-white sparks on a crouched slate dinosaur',
   k: 0.9,
-  dx: -6,
+  dx: -4,
 });
 
 export default {
