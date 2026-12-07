@@ -699,3 +699,311 @@ export function jointLeg(fill: S, pts: XY[], r: number, o: { hook?: S; knees?: b
   }
   return out;
 }
+
+/*
+ * Type-cue kit (track T23c-stages). Additive helpers that give the four types the blind review
+ * found unreadable (Ghost, Light, Fighting, Terra) a cue built from anatomy: a body that trails
+ * off, a frill, a lit edge, wrapped limbs, a soil-crusted belly. Every cue is a few large shapes,
+ * so it holds at 48 px; none is a field of small specks (GDD v0.56). Sizes are in art units: a
+ * form about 200 units tall shows at 48 px with roughly 4 units per pixel, so keep bands and
+ * lobes at least 10 units thick.
+ */
+
+const unit = (a: XY, b: XY): XY => {
+  const l = dist(a, b) || 1;
+  return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+};
+const P2 = (p: XY) => `${rd(p[0])} ${rd(p[1])}`;
+const polar = (c: XY, r: number, aDeg: number, ry = r): XY => [
+  c[0] + r * Math.cos((aDeg * Math.PI) / 180),
+  c[1] + ry * Math.sin((aDeg * Math.PI) / 180),
+];
+
+/**
+ * Ghost: a lower body or tail that trails off into `lobes` (2–4) broad, curling wisp tips. The
+ * attach line runs from `a` to `b` (hide it under the body piece); the trail points along `angle`
+ * (degrees: 0 right, 90 down, 180 back for a right-facing form) for `len` units. The lobe at `a`
+ * is the longest. `curl` (−1…1) bends every tip sideways, as smoke drifting.
+ */
+export function wispTrail(
+  fill: S,
+  a: XY,
+  b: XY,
+  len: number,
+  o: { angle?: number; lobes?: number; curl?: number } = {},
+): Prim {
+  const n = Math.max(1, Math.min(4, o.lobes ?? 3));
+  const ang = ((o.angle ?? 90) * Math.PI) / 180;
+  const u: XY = [Math.cos(ang), Math.sin(ang)];
+  const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const w = dist(a, b);
+  // Lobes fan across the trail direction whatever the attach line's slope, on `a`'s side first.
+  const vs = (a[0] - m[0]) * -u[1] + (a[1] - m[1]) * u[0] >= 0 ? 1 : -1;
+  const v: XY = [-u[1] * vs, u[0] * vs];
+  const curl = o.curl ?? 0.4;
+  const at = (off: number, l: number, side = 0): XY => [
+    m[0] + v[0] * (off + side) + u[0] * l,
+    m[1] + v[1] * (off + side) + u[1] * l,
+  ];
+  let d = `M${P2(a)}`;
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0.5 : i / (n - 1);
+    const off = (w / 2) * 0.72 - w * 0.72 * t;
+    const l = len * (1 - 0.32 * t);
+    const tip = at(off, l, curl * len * 0.22);
+    const c1 = at(off + w * 0.1, l * 0.62, curl * len * 0.05);
+    d += `Q${P2(c1)} ${P2(tip)}`;
+    if (i < n - 1) {
+      const t2 = (i + 0.5) / (n - 1);
+      const off2 = (w / 2) * 0.72 - w * 0.72 * t2;
+      const notch = at(off2, l * 0.55);
+      d += `Q${P2(at(off2 - w * 0.04, l * 0.9, curl * len * 0.12))} ${P2(notch)}`;
+    }
+  }
+  d += `Q${P2(at(-w / 2 - w * 0.05, len * 0.4))} ${P2(b)}Z`;
+  return pa(fill, d);
+}
+
+/** Ghost: hollow glowing eyes (dark socket, lit core) in a pale or accent slot, lidded a little. */
+export const hollowEyes = (e: EyeSpec, iris: S = 'accent'): EyeSpec => ({
+  ...e,
+  style: 'glow',
+  iris,
+  lid: e.lid ?? 0.12,
+});
+
+/**
+ * A marking band over the lower part of a piece (clipped to it): its top edge runs at `y` from
+ * `x0` to `x1` in `n` waves (or teeth with `jag`) of height `h`, and it reaches `depth` below.
+ * Ghost: a pale faded hem (waves). Terra: a soil crust on the belly and legs (teeth).
+ */
+export function hemBand(
+  fill: S,
+  x0: number,
+  x1: number,
+  y: number,
+  depth: number,
+  o: { n?: number; h?: number; jag?: boolean } = {},
+): Prim {
+  const n = Math.max(1, o.n ?? 3);
+  const h = o.h ?? 10;
+  const step = (x1 - x0) / n;
+  let d = `M${rd(x0)} ${rd(y + depth)}L${rd(x0)} ${rd(y)}`;
+  for (let i = 0; i < n; i++) {
+    const xa = x0 + step * i;
+    const xm = xa + step / 2;
+    const xb = xa + step;
+    if (o.jag) d += `L${rd(xm)} ${rd(y - h)}L${rd(xb)} ${rd(y + (i % 2 ? 0 : h * 0.25))}`;
+    else d += `Q${rd(xm)} ${rd(y + (i % 2 ? h : -h))} ${rd(xb)} ${rd(y)}`;
+  }
+  d += `L${rd(x1)} ${rd(y + depth)}Z`;
+  return mk(pa(fill, d));
+}
+
+/**
+ * Terra: soil strata, wavy bands across a body piece (clipped to it) at each of `ys`, each
+ * `thick` units deep, from `x0` to `x1`. Keep it to two or three bands.
+ */
+export function strata(fill: S, x0: number, x1: number, ys: number[], thick: number, wave = 4): Prim[] {
+  return ys.map((y, j) => {
+    const n = 3;
+    const step = (x1 - x0) / n;
+    const s = j % 2 ? -1 : 1;
+    let top = `M${rd(x0)} ${rd(y)}`;
+    let bot = '';
+    for (let i = 0; i < n; i++) {
+      const xa = x0 + step * i;
+      top += `Q${rd(xa + step / 2)} ${rd(y + (i % 2 ? wave : -wave) * s)} ${rd(xa + step)} ${rd(y)}`;
+    }
+    for (let i = n - 1; i >= 0; i--) {
+      const xa = x0 + step * i;
+      bot += `Q${rd(xa + step / 2)} ${rd(y + thick + (i % 2 ? wave : -wave) * s * 0.6)} ${rd(xa)} ${rd(y + thick)}`;
+    }
+    return mk(pa(fill, `${top}L${rd(x1)} ${rd(y + thick)}${bot}Z`));
+  });
+}
+
+/**
+ * Terra: broad spade claws for digging: `n` (2–4) flat, blunt claws from a paw front at `at`,
+ * each `len` long, fanning around `angle` (degrees; 30 is forward and down for a right-facing form).
+ */
+export function spadeClaws(
+  fill: S,
+  at: XY,
+  len: number,
+  o: { n?: number; angle?: number; spread?: number } = {},
+): Prim[] {
+  const n = Math.max(2, Math.min(4, o.n ?? 3));
+  const a0 = o.angle ?? 30;
+  const spread = o.spread ?? 16;
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = a0 + spread * (i / (n - 1) - 0.5);
+    const base: XY = [at[0] - i * len * 0.12, at[1] - (n - 1 - i) * len * 0.1];
+    out.push(
+      sub(lf(fill, rd(base[0]), rd(base[1]), ...polar(base, len, a).map(rd), rd(len * 0.42), 0.15), 0.4),
+    );
+  }
+  return out;
+}
+
+/**
+ * Terra: a dust kick, two or three large overlapping puffs on the ground behind a foot at `at`
+ * (`dir` −1 kicks back for a right-facing form). No small specks: the smallest puff is r × 0.6.
+ */
+export function dustKick(fill: S, at: XY, r: number, dir: 1 | -1 = -1, puffs = 3): Prim[] {
+  const out: Prim[] = [];
+  const n = Math.max(2, Math.min(3, puffs));
+  for (let i = 0; i < n; i++) {
+    const rr0 = r * (1 - 0.2 * i);
+    out.push(sub(ci(fill, rd(at[0] + dir * r * 1.15 * i), rd(at[1] - rr0 * 0.85), rd(rr0)), 0.4));
+  }
+  return out;
+}
+
+/**
+ * Light: a radiant frill of `n` broad rays fanned around `c` between angles `a0` and `a1`
+ * (degrees), from radius `r0` out to `r1`; one solid shape, drawn behind the head or neck as a
+ * frill of skin, fin or feather (not a floating ring).
+ */
+export function rayFrill(fill: S, c: XY, r0: number, r1: number, a0: number, a1: number, n: number): Prim {
+  const pts: number[] = [rd(c[0]), rd(c[1])];
+  const step = (a1 - a0) / n;
+  for (let i = 0; i < n; i++) {
+    const a = a0 + step * i;
+    pts.push(...polar(c, r0, a).map(rd));
+    pts.push(...polar(c, r1, a + step * 0.5).map(rd));
+  }
+  pts.push(...polar(c, r0, a1).map(rd));
+  return po(fill, ...pts);
+}
+
+/**
+ * Light: a glow rim, a crescent marking along the lit upper edge of an ellipse-shaped piece
+ * (cx, cy, rx, ry), `thick` units deep, between angles a0 and a1 (defaults: the top arc).
+ * Clipped to its piece, so it reads as the edge catching light.
+ */
+export function glowRim(
+  fill: S,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  thick: number,
+  a0 = 200,
+  a1 = 340,
+): Prim {
+  const pts: number[] = [];
+  const steps = 8;
+  for (let i = 0; i <= steps; i++)
+    pts.push(...polar([cx, cy], rx * 1.08, a0 + ((a1 - a0) * i) / steps, ry * 1.08).map(rd));
+  for (let i = steps; i >= 0; i--)
+    pts.push(
+      ...polar([cx, cy + thick * 0.35], rx - thick * 0.6, a0 + ((a1 - a0) * i) / steps, ry - thick).map(rd),
+    );
+  return mk(po(fill, ...pts));
+}
+
+/** Light: prism facets, up to three large diamond markings (clipped to the piece), `size` across. */
+export function prismFacets(fill: S, at: XY[], size: number, tilt = 0): Prim[] {
+  return at.slice(0, 3).map(([x, y]) => {
+    const t = (tilt * Math.PI) / 180;
+    const L = (u: number, v: number): number[] => [
+      rd(x + u * Math.cos(t) - v * Math.sin(t)),
+      rd(y + u * Math.sin(t) + v * Math.cos(t)),
+    ];
+    const h = size * 0.8;
+    return mk(po(fill, ...L(0, -h), ...L(size / 2, 0), ...L(0, h), ...L(-size / 2, 0)));
+  });
+}
+
+/**
+ * Light: radiant markings, `n` (≤ 5) tapering ray stripes spreading from `c` between angles a0
+ * and a1, from radius r0 to r1, each `w` wide at the root; clipped to the piece.
+ */
+export function rayMarks(
+  fill: S,
+  c: XY,
+  r0: number,
+  r1: number,
+  a0: number,
+  a1: number,
+  n: number,
+  w: number,
+): Prim[] {
+  const out: Prim[] = [];
+  const k = Math.min(5, n);
+  for (let i = 0; i < k; i++) {
+    const a = k === 1 ? a0 : a0 + ((a1 - a0) * i) / (k - 1);
+    const p = polar(c, r0, a);
+    const q = polar(c, r1, a);
+    const nx = -Math.sin((a * Math.PI) / 180) * (w / 2);
+    const ny = Math.cos((a * Math.PI) / 180) * (w / 2);
+    out.push(mk(po(fill, rd(p[0] + nx), rd(p[1] + ny), rd(q[0]), rd(q[1]), rd(p[0] - nx), rd(p[1] - ny))));
+  }
+  return out;
+}
+
+/**
+ * Fighting: wraps or bands across a limb running from `a` to `b` with radius `r`: `n` (1–3)
+ * bands as sub-parts between fractions `from` and `to` along it, each a little wider than the limb
+ * and slightly slanted, as a bound fist, forearm or shin.
+ */
+export function wraps(
+  fill: S,
+  a: XY,
+  b: XY,
+  r: number,
+  o: { n?: number; from?: number; to?: number; band?: number } = {},
+): Prim[] {
+  const n = Math.max(1, Math.min(3, o.n ?? 2));
+  const u = unit(a, b);
+  const v: XY = [-u[1], u[0]];
+  const len = dist(a, b);
+  const bw = o.band ?? Math.max(7, len * 0.13);
+  const f0 = o.from ?? 0.5;
+  const f1 = o.to ?? 0.85;
+  const out: Prim[] = [];
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? (f0 + f1) / 2 : f0 + ((f1 - f0) * i) / (n - 1);
+    const c: XY = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const R = r * 1.12;
+    const sl = bw * 0.25;
+    const q = (s: number, side: number): number[] => [
+      rd(c[0] + u[0] * (s + side * sl) + v[0] * side * R),
+      rd(c[1] + u[1] * (s + side * sl) + v[1] * side * R),
+    ];
+    out.push(sub(po(fill, ...q(-bw / 2, 1), ...q(bw / 2, 1), ...q(bw / 2, -1), ...q(-bw / 2, -1)), 0.45));
+  }
+  return out;
+}
+
+/**
+ * Fighting: a heavy, scarred brow, a ridge over the eye at `eye` (eye radius `r`) sloping down
+ * towards the front (`dir` 1 faces right), as a frown; `scar` adds a nick across it.
+ */
+export function scarBrow(fill: S, eye: XY, r: number, o: { dir?: 1 | -1; scar?: boolean } = {}): Prim[] {
+  const dir = o.dir ?? 1;
+  const out: Prim[] = [
+    sub(
+      ca(
+        fill,
+        rd(eye[0] - dir * r * 1.25),
+        rd(eye[1] - r * 1.45),
+        rd(eye[0] + dir * r * 1.05),
+        rd(eye[1] - r * 0.95),
+        rd(Math.max(5, r * 0.5)),
+        rd(Math.max(4, r * 0.38)),
+      ),
+      0.45,
+    ),
+  ];
+  if (o.scar !== false)
+    out.push(
+      lw(
+        `M${rd(eye[0] - dir * r * 0.05)} ${rd(eye[1] - r * 2.05)}L${rd(eye[0] + dir * r * 0.3)} ${rd(eye[1] - r * 0.8)}`,
+        1.3,
+      ),
+    );
+  return out;
+}

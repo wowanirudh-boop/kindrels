@@ -11,6 +11,8 @@ import {
   silhouetteIoU,
 } from '../../src/engine/art-render';
 import { chains, families, PILOT_A, PILOT_B, planById, plans } from './collect';
+import { stageOffenders } from './stage-report';
+import { STAGE_LINT, stageFeatures, stageScore } from './stages';
 
 const errors = (a: Parameters<typeof lintFormArt>[0]) =>
   lintFormArt(a)
@@ -103,4 +105,24 @@ describe('batch checks on the content', () => {
     const first = fams.map((f) => f.arts[0]).filter((a) => a !== undefined);
     expect(lintSamePlanLookalikes(first)).toEqual([]);
   }, 60_000); // Walks the whole catalog; over 5 s on a loaded CI runner.
+});
+
+describe('stage distinctness (warning only, track T23c-stages)', () => {
+  it('scores a form against itself as flat and a quadruped against a serpent as distinct', () => {
+    const quad = planById('quadruped')?.yardstick;
+    const serp = planById('serpent')?.yardstick;
+    if (!quad || !serp) throw new Error('missing yardstick');
+    expect(stageScore(stageFeatures(quad, quad))).toBeGreaterThan(STAGE_LINT.threshold);
+    expect(stageScore(stageFeatures(quad, serp))).toBeLessThan(STAGE_LINT.threshold);
+  });
+
+  it('lists the families whose stages read as one drawing scaled up', () => {
+    const flat = stageOffenders();
+    if (flat.length)
+      console.warn(
+        `stage lint: ${flat.length} families with flat stages (mean score > ${STAGE_LINT.threshold}): ` +
+          flat.map((x) => `${x.family} ${x.score.toFixed(2)}`).join(', '),
+      );
+    expect(Array.isArray(flat)).toBe(true);
+  }, 120_000); // Walks the whole catalog.
 });

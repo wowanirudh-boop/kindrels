@@ -1,0 +1,24 @@
+# T23c-stages: minor decisions (stage lint, type-cue kit, flat evolution lines)
+
+Each line: decision, then rationale.
+
+## Stage-distinctness lint
+
+- **Where it lives:** `tools/art-review/stages.ts` (features and score) and `tools/art-review/stage-report.ts` (catalog report), run as a warning-only test in `tools/art-review/art.test.ts` and as `node tools/art-review/run.mjs stages x` (one TSV row per consecutive stage pair). `src/engine/art-render/` is not this track's, so the lint only imports its raster helpers.
+- **Features.** Each stage is scaled to a common height (64 px grid, 160 px wide) and compared on: silhouette IoU at a common height, best over ±6 px horizontal shifts (`hIoU`); the area-weighted mean movement of each bone's centroid, in body heights (`pose`); the change of each bone's principal-axis angle (`turn`); the Jaccard distance of the piece-id sets (`parts`); the |log| change of width over height (`aspect`); and the mean palette ΔE (`tone`). Bones and piece ids are shared within a family, so they match stage to stage without hand mapping.
+- **Score.** `score = hIoU − 3·pose − 0.5·parts − 0.25·aspect`, averaged over a family's consecutive pairs (branches give one pair per parent and child). Flag above **0.275**. `turn` and `tone` are measured and printed but weighted 0: neither improved the fit. The mean over pairs fitted better than the worst pair, because B1's flag judges the whole line.
+- **Calibration data.** The features were computed on B1's own commit (`3533f3e`, a worktree), not on the current main, because T23b has redrawn many families since. Labels: B1's `same_stage_flag` for the 298 multi-form families (185 flagged). Data: `planning/art-review/T23c/stages-b1-pairs.tsv`; script: `planning/art-review/T23c/stages-calibrate.py`.
+- **The bar constraint overrides four grader labels.** B1's graders flagged four of the nine bar families (scrapmutt, velkit, wardnub, wobfin) as same-stage. The brief says not to flag the bar families, so the threshold sits just above the flattest bar family (wardnub, 0.273). This caps recall: the flattest bar pairs (wobstride to wobmaw, height IoU 0.80) are flatter than about half of the flagged lines.
+- **Weights.** Grid and random search over the five weights, maximising F1 under the bar constraint, then rounded to a simple set that fitted as well (F1 0.627 at the best bar-safe threshold, against 0.605 for the raw search optimum).
+- **Result on B1's commit (the shipped lint, threshold 0.275):** 113 families flagged; precision **0.81** (92 of 113 agree with the graders), recall **0.50** (92 of 185); AUC 0.75. Five-fold cross-validation of the whole search: precision 0.83, recall 0.51. Height IoU alone, at a bar-safe threshold, reaches only 0.13 recall at 0.80 precision; the pose term carries most of the gain.
+- **Warning, not failure.** The test prints the offenders (`stage lint: N families with flat stages …`) and passes. It does fail if the lint's self-test breaks (a form against itself must score as flat, a quadruped against a serpent as distinct).
+- **Grader noise.** The graders were language-model agents (B1 §1) and two of them split the catalog, so the labels themselves are noisy. Precision is the number to trust; the lint misses about half the lines a grader would flag, mostly lines that change only a prop.
+
+## Type-cue kit (`content/art/plans/kit.ts`, additive)
+
+- **Helpers:** Ghost `wispTrail`, `hollowEyes`, `hemBand` (waves: a pale faded hem); Light `rayFrill`, `glowRim`, `prismFacets`, `rayMarks`; Fighting `wraps`, `scarBrow`; Terra `strata`, `spadeClaws`, `dustKick`, `hemBand` (teeth: a soil crust).
+- **No existing helper changed.** The bake output (art JSON plus the rig and 48 px icon SVG) of all 874 forms was hashed before and after the kit change: identical.
+- **No opacity.** The contract has no per-prim opacity, so "translucent" and "faded" are drawn as a pale hem band in a lighter slot and a body that tapers into lobes, not as alpha.
+- **The halo is a frill.** A floating ring would be an accessory that ignores anatomy; `rayFrill` draws a solid fan of rays rooted behind the head or neck (a frill of skin, fin or feather), and `glowRim` lights the upper edge of a body piece.
+- **Size floor.** Every helper draws a few large shapes (bands ≥ 7 units, puffs ≥ 0.6 of the first, at most three facets or five rays), so nothing turns to speckle at 48 px (GDD v0.56).
+- **`wispTrail` fans its lobes across the trail direction**, whatever the slope of the attach line, after a first draft collapsed into one spike when the attach line ran along the trail.
