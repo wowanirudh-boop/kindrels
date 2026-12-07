@@ -720,21 +720,33 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'jotquoll',
-        habitats: ['rock crevices under meteor fields', 'dens below the observatory', 'night dunes'],
+        habitats: [
+          'rock-crevice burrows under meteor fields',
+          'den burrows below the observatory',
+          'night dunes',
+        ],
         climates: ['arid', 'plains'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'jotstalk',
-        habitats: ['rock crevices under meteor fields', 'dens below the observatory', 'night dunes'],
+        habitats: [
+          'rock-crevice burrows under meteor fields',
+          'den burrows below the observatory',
+          'night dunes',
+        ],
         climates: ['arid', 'plains'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'jothowler',
-        habitats: ['rock crevices under meteor fields', 'dens below the observatory', 'night dunes'],
+        habitats: [
+          'rock-crevice burrows under meteor fields',
+          'den burrows below the observatory',
+          'night dunes',
+        ],
         climates: ['arid', 'plains'],
-        underground: false,
+        underground: true,
       },
     ],
   },

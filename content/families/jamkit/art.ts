@@ -34,8 +34,8 @@ function paddle(root: XY, tip: XY, w: number): Prim[] {
   const a = (ang * Math.PI) / 180;
   const at = (u: number, v: number) =>
     `${R(cx + Math.cos(a) * u - Math.sin(a) * v)} ${R(cy + Math.sin(a) * u + Math.cos(a) * v)}`;
-  const seams = [-0.25, 0.05, 0.3].map((t) =>
-    lw(`M${at(len * t, -w * 0.4)}L${at(len * t + w * 0.25, w * 0.4)}`, 0.55),
+  const seams = [-0.22, 0, 0.18].map((t) =>
+    lw(`M${at(len * t, -w * 0.3)}L${at(len * t + w * 0.15, w * 0.3)}`, 0.55),
   );
   return [
     ca(

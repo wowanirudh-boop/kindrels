@@ -487,14 +487,24 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'jinxnip',
-        habitats: ['moonlit salt beaches by the cliff tombs', 'cave mouths on the shore', 'tide-line wrack'],
-        climates: ['coast'],
+        habitats: [
+          'moonlit salt beaches by the cliff tombs',
+          'cave mouths on the shore',
+          'tide-line wrack',
+          'dead-wood hollows above the strand',
+        ],
+        climates: ['coast', 'forest'],
         underground: true,
       },
       {
         formId: 'jinxstilt',
-        habitats: ['moonlit salt beaches by the cliff tombs', 'cave mouths on the shore', 'tide-line wrack'],
-        climates: ['coast'],
+        habitats: [
+          'moonlit salt beaches by the cliff tombs',
+          'cave mouths on the shore',
+          'tide-line wrack',
+          'dead-wood hollows above the strand',
+        ],
+        climates: ['coast', 'forest'],
         underground: true,
       },
     ],

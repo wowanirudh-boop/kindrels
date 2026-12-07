@@ -13,7 +13,12 @@ export const brief: FamilyBrief = {
     'will-o-the-wisp lights over the shore at night',
   ],
   catalog: { kind: 'shared', home: 'starwell', tier: 3, regions: ['starwell', 'terrace', 'fjord'] },
-  habitats: ['moonlit salt beaches by the cliff tombs', 'cave mouths on the shore', 'tide-line wrack'],
+  habitats: [
+    'moonlit salt beaches by the cliff tombs',
+    'cave mouths on the shore',
+    'tide-line wrack',
+    'dead-wood hollows above the strand',
+  ],
   plan: 'crustacean',
   motion: 'breathe idle on tiptoe; strike with the claws, the adult slams down its great claw',
   typeLogic:

@@ -62,11 +62,11 @@ function wing(a: XY, b: XY, w: number, bend: number, dots: number, skel = false)
     R(a[1] + Math.sin(ang) * len * t + Math.cos(ang) * o),
   ];
   const out: Prim[] = [skel ? sub(lf('base', ...a, ...b, w, bend), 0.5) : lf('base', ...a, ...b, w, bend)];
-  out.push(lw(`M${at(0.04, 0).join(' ')}L${at(0.94, bend * 0.2).join(' ')}`, 0.8));
+  out.push(lw(`M${at(0.04, 0).join(' ')}L${at(0.86, bend * 0.2).join(' ')}`, 0.8));
   for (const t of [0.25, 0.45, 0.65, 0.82]) {
-    const s = w * 0.42 * Math.sin(Math.PI * t) + 4;
-    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.12, s).join(' ')}`, 0.55));
-    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.12, -s).join(' ')}`, 0.55));
+    const s = w * 0.3 * Math.sin(Math.PI * (t + 0.1));
+    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.1, s).join(' ')}`, 0.55));
+    out.push(lw(`M${at(t, 0).join(' ')}L${at(t + 0.1, -s).join(' ')}`, 0.55));
   }
   for (let i = 0; i < dots; i++) {
     const t = 0.3 + (0.55 * i) / Math.max(1, dots - 1);

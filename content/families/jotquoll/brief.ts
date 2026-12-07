@@ -27,7 +27,7 @@ export const brief: FamilyBrief = {
       'first-wilds',
     ],
   },
-  habitats: ['rock crevices under meteor fields', 'dens below the observatory', 'night dunes'],
+  habitats: ['rock-crevice burrows under meteor fields', 'den burrows below the observatory', 'night dunes'],
   plan: 'quadruped',
   motion: 'breathes with its ears flicking; pounces forward',
   typeLogic:
