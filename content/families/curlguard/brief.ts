@@ -3,28 +3,31 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('curlguard'),
-  version: 3,
+  version: 4,
   concept:
     'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
   inspiration: [
     'pangolin rolling into an armoured ball',
-    'foundry plate armour and brass knuckle guards of dock labourers',
+    'forged foundry plate and a heavy digging claw (no worn gear: every plate grows from the body)',
   ],
   catalog: { kind: 'exclusive', home: 'iron-capital', regions: ['iron-capital'] },
   habitats: ['foundry yards', 'freight docks'],
   plan: 'biped',
   motion: 'Curlguard bobs and slams by rolling; Platefist sways and strikes with a fist',
   typeLogic: 'Fighting for the fists and guard stance; Metal for the forged-plate scales.',
-  palette: { base: '#6B86A6', second: '#F0DDBE', accent: '#E4553A', extra: '#F2B33D' },
+  palette: { base: '#A8473C', second: '#F0DDBE', accent: '#A9BCCB', extra: '#E8B040' },
   typeCueSlot: 'base',
-  shapeCues: { fighting: 'big round fists, a guard pose', metal: 'plate seams, brass rings and bands' },
-  hook: 'a plated ball with fists raised in guard at stage 1; two big plated fists held in a boxing guard at stage 2',
+  shapeCues: {
+    fighting: 'big plated paws raised in a guard pose',
+    metal: 'glossy overlapping scale plates with scalloped seams; steel claws',
+  },
+  hook: 'a plated ball with its paws raised in guard at stage 1; two big plated paws with steel claws held in a boxing guard at stage 2',
   anchors: [
-    'steel-blue plate seams',
-    'cream face with a blunt snout and brass nose cap',
-    'red knuckle plates',
+    'brick-red glossy scale plates with scalloped seams',
+    'cream face with a blunt tapering snout and amber nose',
+    'three steel-blue claws on each paw',
   ],
-  eyes: 'keen (lidded) with a brow line slanting down to the snout for a determined look; a short mouth line under the snout',
+  eyes: 'keen (lidded) with amber irises for a determined look; no brows',
   stages: [
     {
       formId: formId('curlguard'),

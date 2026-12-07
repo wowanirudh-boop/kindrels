@@ -1,51 +1,71 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, el, form, lf, ln, mk, motion, pa, pc, po, provenance, rr } from '../../art/plans/kit';
+import { ca, el, form, lf, ln, lw, motion, pa, pc, po, provenance, px, rr, tube } from '../../art/plans/kit';
 
 const family = 'kiteray';
 const palette = { base: '#23767A', second: '#F2EAD6', accent: '#F2735C' };
+const gloss = { surface: 'glossy' } as const;
 
 /** One ivory horn on the snout tip, curving up and forward (`x`,`y` is the snout tip, `s` its length). */
-const lobes = (x: number, y: number, s: number) => [
+const horn = (x: number, y: number, s: number) =>
   pa(
     'second',
     `M${x - s * 0.5} ${y - s * 0.2}Q${x + s * 0.3} ${y - s * 0.4} ${x + s * 0.5} ${y - s * 1.2}Q${x + s * 0.6} ${y - s * 0.3} ${x + s * 0.05} ${y + s * 0.3}Z`,
-  ),
-];
+  );
 
-/** A whip tail ending in a small coral fin. */
-const tail = (x1: number, y1: number, x2: number, y2: number, r: number) => [
-  ca('base', x1, y1, x2, y2, r, r * 0.6),
-  lf('accent', x2, y2, x2 - 30, y2 - 18, 22, -6),
-];
+/** A whip tail through the given points (x, y, half-width), ending in a small coral fin. */
+const tail = (pts: [number, number, number][], fin: number) => {
+  const [x, y] = pts[pts.length - 1] as [number, number, number];
+  return [pa('base', tube(pts)), lf('accent', x + 4, y, x - fin, y + fin * 0.2, fin * 0.7, -6)];
+};
 
 const kiteray = form({
   id: 'kiteray',
   family,
-  plan: 'drake',
+  plan: 'ray',
   cls: 's',
   palette,
+  surface: 'glossy',
   pieces: [
-    pc('tail', 'tail1', 1, ...tail(-70, -100, -96, -130, 10)),
     pc(
+      'tail',
+      'tail1',
+      1,
+      ...tail(
+        [
+          [-60, -110, 8],
+          [-92, -126, 6],
+          [-108, -150, 4],
+        ],
+        26,
+      ),
+    ),
+    px(
       'body',
       'body',
       2,
+      { ...gloss, role: 'hook', belly: { fill: 'second', depth: 0.42 } },
       rr('base', -20, -110, 110, 110, 26, 45),
-      mk(po('second', -120, -110, 80, -110, -20, -20)),
     ),
-    pc('feet', 'legFN', 3, el('second', -42, -28, 15, 10), el('second', 0, -28, 15, 10)),
-    pc(
+    px(
+      'fins',
+      'wingN',
+      3,
+      { role: 'feature' },
+      lf('accent', -34, -40, -60, -6, 26, -6),
+      lf('accent', 4, -40, 14, -4, 26, 6),
+    ),
+    px(
       'head',
       'head',
       4,
+      { ...gloss, belly: { fill: 'second', depth: 0.34 } },
       el('base', 64, -104, 52, 46),
-      mk(el('second', 76, -76, 34, 16)),
       ln('M90 -80Q102 -74 114 -82'),
     ),
-    pc('horn', 'earN', 5, ...lobes(112, -108, 28)),
+    pc('horn', 'earN', 5, horn(112, -108, 28)),
   ],
   eyes: {
-    style: 'oval',
+    style: 'round',
     at: [
       [56, -114],
       [90, -116],
@@ -56,106 +76,162 @@ const kiteray = form({
   head: [64, -104],
   mouth: [108, -80],
   center: [-20, -110],
-  k: 0.93,
+  k: 0.9,
   motion: motion('hover', 'swoop', 0.5, 0.05),
-  anatomy: ['wings', 'tail', 'jaws', 'horns', 'floating'],
-  hook: 'a rounded diamond body with an ivory snout horn curving forward',
+  anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'floating'],
+  hook: 'a rounded diamond kite body with an ivory snout horn and coral fin tassels',
 });
 
 const raydrake = form({
   id: 'raydrake',
   family,
-  plan: 'drake',
+  plan: 'ray',
   cls: 'l',
   palette,
+  surface: 'glossy',
   pieces: [
-    pc('wingF', 'wingF', 1, po('base', -10, -150, -50, -214, -120, -180, -60, -130)),
-    pc('tail', 'tail1', 1, ...tail(-80, -100, -124, -126, 13)),
-    pc('legF', 'legBF', 2, ca('base', -50, -90, -64, -18, 16, 10), el('second', -56, -10, 18, 9)),
+    pc('wingF', 'wingF', 1, pa('base', 'M34 -146Q-6 -184 -70 -214Q-56 -178 -62 -138Z')),
     pc(
+      'tail',
+      'tail1',
+      1,
+      ...tail(
+        [
+          [-60, -112, 11],
+          [-96, -112, 7],
+          [-118, -132, 5],
+        ],
+        28,
+      ),
+    ),
+    pc(
+      'legs',
+      'legBF',
+      2,
+      ca('base', -40, -100, -48, -60, 15, 11),
+      lf('second', -48, -60, -36, -42, 15, 3),
+      ca('base', -4, -98, -8, -56, 16, 12),
+      lf('second', -8, -56, 4, -38, 15, 3),
+    ),
+    px(
       'body',
       'body',
       3,
-      el('base', -24, -106, 74, 44, -8),
-      mk(el('second', -14, -76, 60, 18, -8)),
-      ca('base', 30, -122, 76, -118, 26, 22),
+      { ...gloss, belly: { fill: 'second', depth: 0.36 } },
+      pa('base', 'M-76 -112Q-40 -158 20 -158Q70 -154 88 -128Q70 -92 20 -86Q-40 -82 -76 -112Z'),
     ),
-    pc('leg', 'legBN', 4, ca('base', -20, -90, -26, -18, 18, 12), el('second', -16, -10, 22, 10)),
-    pc(
+    px(
       'head',
       'head',
-      5,
-      el('base', 102, -116, 46, 32),
-      mk(el('second', 112, -96, 30, 12)),
-      ln('M120 -98Q132 -93 144 -100'),
+      4,
+      { ...gloss, belly: { fill: 'second', depth: 0.36 } },
+      ca('base', 60, -132, 92, -142, 22, 20),
+      el('base', 112, -146, 40, 30),
+      ln('M128 -128Q140 -124 150 -132'),
     ),
-    pc('horn', 'earN', 6, ...lobes(144, -116, 36)),
-    pc('wing', 'wingN', 7, po('base', 20, -132, -40, -204, -130, -146, -40, -98), ln('M10 -128L-100 -144')),
+    pc('horn', 'earN', 5, horn(146, -150, 34)),
+    px(
+      'wing',
+      'wingN',
+      6,
+      { role: 'hook' },
+      pa('base', 'M44 -122Q4 -74 -68 -36Q-54 -78 -62 -114Z'),
+      lw('M30 -118Q-14 -86 -60 -46', 0.8),
+    ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'keen',
     at: [
-      [96, -124],
-      [124, -126],
+      [104, -154],
+      [128, -156],
     ],
-    size: 24,
+    size: 25,
     iris: 'accent',
   },
-  head: [102, -116],
-  mouth: [140, -98],
-  center: [-24, -106],
-  k: 0.75,
-  dx: 2,
-  motion: motion('breathe', 'swoop', 0.4, 0.03),
-  anatomy: ['wings', 'tail', 'jaws', 'horns', 'legs', 'claws'],
-  hook: 'wide diamond wings swept back level, a low reaching neck and an ivory snout horn',
+  head: [112, -146],
+  mouth: [146, -130],
+  center: [0, -120],
+  k: 0.77,
+  dx: -4,
+  motion: motion('hover', 'swoop', 0.4, 0.04),
+  anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'legs', 'claws', 'floating'],
+  hook: 'one broad diamond wing swept down and back, a reaching horned head and dangling claws',
 });
 
 const vaultmanta = form({
   id: 'vaultmanta',
   family,
-  plan: 'drake',
+  plan: 'ray',
   cls: 'xl',
   palette,
+  surface: 'glossy',
   pieces: [
-    pc('wingF', 'wingF', 1, po('base', 0, -160, -8, -250, -60, -170)),
-    pc('tail', 'tail1', 1, ...tail(-80, -116, -118, -100, 12)),
-    pc('body', 'body', 2, el('base', 0, -126, 86, 52, -6), mk(el('second', 16, -98, 70, 22, -6))),
+    pc('wingF', 'wingF', 1, pa('base', 'M76 -150Q4 -204 -72 -238Q-60 -192 -78 -140Z')),
     pc(
-      'head',
-      'head',
-      3,
-      el('base', 92, -140, 50, 40, -6),
-      mk(el('second', 106, -114, 34, 14)),
-      ln('M116 -114Q128 -108 140 -116'),
+      'tail',
+      'tail1',
+      1,
+      ...tail(
+        [
+          [-70, -124, 12],
+          [-106, -118, 8],
+          [-124, -94, 5],
+        ],
+        32,
+      ),
     ),
-    pc('horn', 'earN', 4, ...lobes(138, -146, 42)),
-    pc(
+    px(
+      'ridge',
+      'crest',
+      2,
+      { role: 'feature' },
+      po('accent', -40, -150, -28, -176, -14, -154),
+      po('accent', -6, -158, 8, -186, 22, -160),
+      po('accent', 30, -160, 46, -184, 58, -158),
+    ),
+    px(
+      'body',
+      'body',
+      3,
+      { ...gloss, belly: { fill: 'second', depth: 0.34 } },
+      pa('base', 'M-84 -128Q-30 -166 40 -164Q104 -160 132 -138Q106 -108 40 -102Q-30 -100 -84 -128Z'),
+      ln('M110 -124Q124 -120 134 -128'),
+    ),
+    px(
+      'lobes',
+      'head',
+      4,
+      gloss,
+      lf('base', 120, -146, 150, -164, 18, 4),
+      lf('base', 122, -130, 152, -112, 18, -4),
+    ),
+    pc('horn', 'earN', 5, horn(128, -158, 40)),
+    px(
       'wing',
       'wingN',
-      5,
-      po('base', 40, -150, -50, -266, -126, -150, -40, -118),
-      ln('M-50 -258Q-40 -180 20 -146'),
-      ln('M-118 -150Q-70 -150 -20 -136'),
+      6,
+      { ...gloss, role: 'hook' },
+      pa('base', 'M96 -122Q24 -58 -62 -22Q-50 -70 -74 -118Z'),
+      lw('M70 -118Q10 -70 -54 -32', 0.8),
+      lw('M20 -120Q-20 -80 -60 -50', 0.8),
     ),
   ],
   eyes: {
-    style: 'oval',
+    style: 'keen',
     at: [
-      [86, -150],
-      [114, -152],
+      [94, -146],
+      [114, -148],
     ],
-    size: 26,
+    size: 24,
     iris: 'accent',
   },
-  head: [92, -140],
-  mouth: [136, -116],
-  center: [0, -126],
+  head: [104, -144],
+  mouth: [126, -126],
+  center: [0, -128],
   k: 0.77,
-  dx: -6,
   motion: motion('hover', 'swoop', 0.3, 0.04),
-  anatomy: ['wings', 'tail', 'jaws', 'horns', 'floating'],
-  hook: 'a broad body with a great pointed wing growing from each shoulder, a big ivory snout horn',
+  anatomy: ['wings', 'fins', 'tail', 'jaws', 'horns', 'floating'],
+  hook: 'one vast diamond of wing with coral-edged tips, cephalic lobes and a long ivory horn',
 });
 
 export default {
