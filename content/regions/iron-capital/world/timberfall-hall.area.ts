@@ -1,0 +1,32 @@
+/**
+ * Timberfall Hall (track R7): the poison hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on timberfall.
+ */
+import { defineArea } from '../../../_lib';
+import { ironHallLegend } from './legend';
+
+export const AREA = defineArea({
+  id: 'timberfall-hall',
+  regionId: 'iron-capital',
+  kind: 'hall',
+  name: 'Timberfall Hall',
+  legend: ironHallLegend('poison'),
+  ground: [
+    '||||||||||||||||||',
+    '|oooooovvvvoooooo|',
+    '|oooooovvvvoooooo|',
+    '|oooooooooooooooo|',
+    '|oommmoooooommmoo|',
+    '|oommmoooooommmoo|',
+    '|oommmoooooommmoo|',
+    '|oooooooooooooooo|',
+    '|oommmoooooommmoo|',
+    '|oommmoooooommmoo|',
+    '|oommmoooooommmoo|',
+    '|oooooooooooooooo|',
+    '|oooooooooooooooo|',
+    '|||||||||D||||||||',
+  ],
+  warps: [{ id: 'entrance', x: 9, y: 13, exit: 'up', to: { areaId: 'timberfall', warpId: 'hall-door' } }],
+  objects: [{ kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Timberfall Hall.' }],
+  spawn: { x: 9, y: 12, facing: 'up' },
+});
