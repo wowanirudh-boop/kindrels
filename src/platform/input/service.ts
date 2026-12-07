@@ -59,6 +59,7 @@ const CAPTURE = { capture: true } as const;
 
 export class WindowInput implements InputService {
   private table: BindingTable;
+  private bound: Record<InputAction, string[]>;
   /** For each action, the physical sources holding it (`key:ShiftLeft`, `pad:0:1`, …). */
   private readonly sources = new Map<InputAction, Set<string>>();
   private readonly stack: Context[] = [{ id: ROOT_CONTEXT, subs: new Map() }];
@@ -77,12 +78,16 @@ export class WindowInput implements InputService {
     private readonly host: InputHost,
     bindings: Settings['bindings'] = {},
   ) {
-    this.table = buildTable(resolveBindings(bindings));
+    this.bound = resolveBindings(bindings);
+    this.table = buildTable(this.bound);
     for (const a of INPUT_ACTIONS) this.sources.set(a, new Set());
     this.listen(host.win, 'keydown', (e) => this.onKeyDown(e as KeyboardEvent));
     this.listen(host.win, 'keyup', (e) => this.onKeyUp(e as KeyboardEvent));
     this.listen(host.win, 'pointerdown', (e) => this.onPointerDown(e as PointerEvent));
-    this.listen(host.win, 'blur', () => this.releaseAll());
+    // Capture-phase listeners on the window also see every element's blur: only the window's own counts.
+    this.listen(host.win, 'blur', (e) => {
+      if (e.target === host.win) this.releaseAll();
+    });
     this.listen(host.win, 'pagehide', () => this.releaseAll());
     this.listen(host.win, 'gamepaddisconnected', (e) => this.onPadGone(e as GamepadEvent));
     this.listen(host.doc, 'visibilitychange', () => {
@@ -148,9 +153,15 @@ export class WindowInput implements InputService {
     };
   }
 
+  /** The bindings of an action after remapping (for prompt glyphs). */
+  bindingsFor(a: InputAction): readonly string[] {
+    return this.bound[a];
+  }
+
   /** Applies the player's remapping (Settings.bindings). Releases everything held. */
   setBindings(bindings: Settings['bindings']): void {
-    this.table = buildTable(resolveBindings(bindings));
+    this.bound = resolveBindings(bindings);
+    this.table = buildTable(this.bound);
     this.releaseAll();
   }
 

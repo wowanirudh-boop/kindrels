@@ -22,12 +22,20 @@ The build plan: the waves and tracks from `REVIEW.md` §6, adopted with the chan
 | Planning | Done: 8 drafts, review, this plan |
 | I0 Scaffold and CI | Done (PR #3): checks on every pull request; no deployment yet (owner action) |
 | I1 Contracts | Done (PRs #4, #6): all contracts, content registry, name scan in CI |
-| T1 Creature pilot | Running (`claude/T1`); Gate M2 at exit |
-| T2 Determinism and save | Running (`claude/T2`) |
-| T3 Battle core, type chart | Running (`claude/T3`) |
-| T4 Progression numbers | Running (`claude/T4`) |
-| T5 UI foundations | Running (`claude/T5`): milestone 1 (input, viewport) first, then kit and gallery |
-| T6 Overworld engine | Starts when T5 milestone 1 merges |
+| T1 Creature pilot | Pilot A and revision 2 merged (PRs #14, #18); owner review page published; Gate M2 open |
+| T2 Determinism and save | Done (PR #10); save speed follow-up in T8 |
+| T3 Battle core, type chart | Done (PR #11) |
+| T4 Progression numbers | Done (PR #9) |
+| T5 UI foundations | Done (PRs #8, #15) |
+| T6 Overworld engine | Running (`claude/T6`) |
+| T7 Effects, field, doubles | Done (PR #19) |
+| T8 Kindrel life cycle | Done (PR #17) |
+| T9 Moves and learnsets | Running (`claude/T9`); Gate M1a as a named constant |
+| T11 Art runtime and catalog | Running (`claude/T11`); Gate M4b as a named constant |
+| T12 Story | Part a done (PR #13); part b (bible) waits for M3 |
+| T10 Scaling, classes, Calls, teams | Running (`claude/T10`); Gate M5a: six classes as data |
+| T13 Battle features, AI interface, launcher | Running (`claude/T13`); Gates M1b, M1c: recommended defaults behind named switches |
+| T18 Browser harness | Running (`claude/T18`) |
 
 ## The plan
 

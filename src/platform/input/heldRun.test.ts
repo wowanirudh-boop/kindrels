@@ -118,6 +118,14 @@ describe('held Run across scene restarts', () => {
     expect(input.held('run')).toBe(true);
   });
 
+  it('keeps a held Run when focus moves between elements (their blur events reach the window)', () => {
+    host.key('keydown', 'ShiftLeft');
+    const e = new Event('blur');
+    Object.defineProperty(e, 'target', { value: { tagName: 'BUTTON' } });
+    host.win.dispatchEvent(e);
+    expect(input.held('run')).toBe(true);
+  });
+
   it('releases a held Run on pagehide', () => {
     host.key('keydown', 'ShiftLeft');
     host.win.dispatchEvent(new Event('pagehide'));
