@@ -2,14 +2,16 @@
  * Effect kinds for Calls and talents (combat draft §3.9; REVIEW.md C14, P5). They register in
  * the one effect registry (`../effects`), next to the move kinds.
  *
- * Calls (source `call`; the Call catalog is trainers-competition's data):
- *   reveal     {}             Analyse: the target's moves and talents are shown for the battle
- *   focus      {}             Focus: the target's moves skip accuracy and it cannot be crit (this turn)
- *   brace      { mul }        Brace: the target takes damage ×mul this turn (0 < mul < 1)
- *   disrupt    {}             Disrupt: cancels the target's combo windup (half the cost is paid)
- *   withdraw   {}             Withdraw: the command's `withdraw` switch runs in the switch bracket,
- *                             and the incoming Kindrel uses the slot's action
- *   coordinate { bonus }      Coordinate (doubles): the side's second hit on one target ×(1 + bonus)
+ * Calls (source `call`; the Call catalog is trainers-competition's data, `content/calls`):
+ *   reveal          { moves?, talents? }   Analyse: the target's moves and talents are shown for the battle
+ *   skipAccuracy    {}                     Focus: the target's moves skip accuracy and it takes no crits (this turn)
+ *   damageTakenMul  { mul, bothActives? }  Brace: the target (or both actives) take damage ×mul this turn
+ *   staminaCostAdd  { add }                Disrupt: the target's move or combo this turn costs +add
+ *   dropCharge      {}                     Disrupt: cancels the target's combo windup (half the cost is paid)
+ *   waiveSwitchCost {}                     Withdraw: the command's `withdraw` switch runs in the switch
+ *                                          bracket, and the incoming Kindrel keeps its regeneration and
+ *                                          uses the slot's action
+ *   coordinate      { fallbackMul }        Coordinate (doubles): the side's second hit on one target ×fallbackMul
  *   Recover and Rally use the shared `cure` and `restoreStamina` kinds.
  *
  * Talents (source `talent`; `filter` narrows a kind to moves by id, type, tag or category):
@@ -84,19 +86,24 @@ const nonZero =
   (s) =>
     s[key] === 0 ? `${key} must not be 0` : null;
 
-/** Call kinds. Each applies to the Call's resolved target. */
+const bool =
+  (key: string): Check =>
+  (s) =>
+    s[key] === undefined || typeof s[key] === 'boolean' ? null : `${key} must be a boolean`;
+
+/** Call kinds (names from the Call catalog, track T10). Each applies to the Call's resolved target. */
 export const CALL_EFFECT_KINDS: readonly EffectKindDef[] = [
   {
     kind: 'reveal',
     sources: ['call'],
     order: 60,
-    validate: checks(known()),
-    apply(ctx) {
-      if (ctx.target) ctx.host.features.reveal(ctx.target);
+    validate: checks(known('moves', 'talents'), bool('moves'), bool('talents')),
+    apply(ctx, spec) {
+      if (ctx.target) ctx.host.features.reveal(ctx.target, spec.moves !== false, spec.talents !== false);
     },
   },
   {
-    kind: 'focus',
+    kind: 'skipAccuracy',
     sources: ['call'],
     order: 61,
     validate: checks(known()),
@@ -105,42 +112,62 @@ export const CALL_EFFECT_KINDS: readonly EffectKindDef[] = [
     },
   },
   {
-    kind: 'brace',
+    kind: 'damageTakenMul',
     sources: ['call'],
     order: 62,
-    validate: checks(known('mul'), (s) =>
+    validate: checks(known('mul', 'bothActives'), bool('bothActives'), (s) =>
       typeof s.mul === 'number' && s.mul > 0 && s.mul < 1 ? null : 'mul must be a number in (0, 1)',
     ),
     apply(ctx, spec) {
-      if (ctx.target) ctx.host.features.brace(ctx.target, spec.mul as number);
+      const target = ctx.target;
+      if (!target) return;
+      ctx.host.features.brace(target, spec.mul as number);
+      if (spec.bothActives !== true) return;
+      const side = ctx.host.state.sides[target.side];
+      for (const i of side.active) {
+        const ks = i === null ? undefined : side.roster[i];
+        if (ks && ks !== target && ks.k.hp > 0) ctx.host.features.brace(ks, spec.mul as number);
+      }
     },
   },
   {
-    kind: 'disrupt',
+    kind: 'staminaCostAdd',
     sources: ['call'],
     order: 63,
+    validate: checks(known('add'), intIn('add', 1, 40)),
+    apply(ctx, spec) {
+      if (ctx.target) ctx.host.features.surcharge(ctx.target, spec.add as number);
+    },
+  },
+  {
+    kind: 'dropCharge',
+    sources: ['call'],
+    order: 64,
     validate: checks(known()),
     apply(ctx) {
       if (ctx.target) ctx.host.features.disrupt(ctx.target);
     },
   },
   {
-    kind: 'withdraw',
+    kind: 'waiveSwitchCost',
     sources: ['call'],
-    order: 64,
+    order: 65,
     validate: checks(known()),
   },
   {
     kind: 'coordinate',
     sources: ['call'],
-    order: 65,
+    order: 66,
     once: true,
-    validate: checks(known('bonus'), numIn('bonus', 0, 0.5)),
+    validate: checks(known('fallbackMul'), numIn('fallbackMul', 1, 1.5)),
     apply(ctx, spec) {
-      ctx.host.features.coordinate(ctx.user.side, spec.bonus as number);
+      ctx.host.features.coordinate(ctx.user.side, (spec.fallbackMul as number) - 1);
     },
   },
 ];
+
+/** The effect kind that makes a Call a Withdraw (its command carries the switch). */
+export const WITHDRAW_KIND = 'waiveSwitchCost';
 
 /** Talent kinds (P5). Their hooks are read by the core, the effect runtime and the views. */
 export const TALENT_EFFECT_KINDS: readonly EffectKindDef[] = [

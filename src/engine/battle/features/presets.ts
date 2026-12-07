@@ -10,6 +10,7 @@
 import type { BattleKind, BattleRules, CpRules, ItemPolicy } from '../../../contracts/battle';
 import { BATTLE_KINDS } from '../../../contracts/battle';
 import { type RulesPresetId, rulesPresetId } from '../../../contracts/ids';
+import { CP_RULES } from '../../trainers/calls';
 import { DEFAULT_TURN_LIMIT } from '../core/constants';
 
 /** Gate M1c: items per battle outside wild battles. */
@@ -17,17 +18,8 @@ export const ITEM_CAP_PER_BATTLE = 2;
 export const ITEMS_WILD: ItemPolicy = Object.freeze({ kind: 'unlimited' });
 export const ITEMS_CAPPED: ItemPolicy = Object.freeze({ kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE });
 
-/**
- * The CP economy (D14; trainers-competition D6): start 2, maximum 5, +1 every second turn,
- * +1 when one of the side's Kindrels is knocked out, one Call per turn.
- */
-export const DEFAULT_CP: CpRules = Object.freeze({
-  start: 2,
-  max: 5,
-  regenEveryTurns: 2,
-  onFaint: 1,
-  maxCallsPerTurn: 1,
-});
+/** The CP economy is trainers-competition's data (`CP_RULES`; one definition). */
+export const DEFAULT_CP: Readonly<CpRules> = CP_RULES;
 
 /** A boss side acts this many times per turn by default (trainers-competition sets real bosses). */
 export const BOSS_ACTIONS_PER_TURN = 2;

@@ -39,6 +39,7 @@ import type { EffectRegistry } from '../effects/registry';
 import type { EffectRuntime } from '../effects/runtime';
 import { talentMoveSum } from '../effects/talents';
 import { comboCost, comboMoves, comboPowerMul, comboPriority, ownedCombo } from './combos';
+import { WITHDRAW_KIND } from './kinds';
 import type { BattleFeatureOptions } from './options';
 import {
   BATTLE_ITEM_KINDS,
@@ -63,7 +64,8 @@ export type FeatureEvent =
   | { kind: 'capture'; side: SideId; target: Who; orbId: ItemId; caught: boolean; odds: number }
   | { kind: 'run'; side: SideId; escaped: boolean }
   | { kind: 'brace'; who: Who; mul: number }
-  | { kind: 'reveal'; who: Who };
+  | { kind: 'reveal'; who: Who; moves: boolean; talents: boolean }
+  | { kind: 'surcharge'; who: Who; add: number };
 
 /** One validated action: its slot, the Kindrel that performs it, and its index in the slot. */
 export interface PlannedAction {
@@ -119,7 +121,10 @@ export class FeatureRuntime implements FeatureHost {
   private readonly windups = new Map<KindrelUid, Windup>();
   private readonly recovery = new Map<KindrelUid, number>();
   private readonly comboUses = new Map<KindrelUid, Map<ComboId, number>>();
-  private readonly revealed = new Set<KindrelUid>();
+  private readonly revealedMoves = new Set<KindrelUid>();
+  private readonly revealedTalents = new Set<KindrelUid>();
+  private readonly surcharges = new Map<KindrelUid, number>();
+  private readonly waived = new Set<KindrelUid>();
   private readonly braced = new Map<KindrelUid, number>();
   private readonly coordinated: [number, number] = [0, 0];
   private readonly hitsOn: [Map<KindrelUid, number>, Map<KindrelUid, number>] = [new Map(), new Map()];
@@ -314,7 +319,7 @@ export class FeatureRuntime implements FeatureHost {
       if (!wantOwn && !wantFoe) bad('this Call takes no target');
       out.target = call.target;
     }
-    if (d.effects.some((e) => e.kind === 'withdraw')) {
+    if (d.effects.some((e) => e.kind === WITHDRAW_KIND)) {
       const w = call.withdraw;
       if (w?.kind !== 'switch' || !requested.includes(w.slot)) bad('Withdraw needs a switch for a slot');
       const sw = w as { slot: SlotIndex; rosterIndex: number };
@@ -496,9 +501,10 @@ export class FeatureRuntime implements FeatureHost {
   }
 
   /** Withdraw's switch: the Call is paid when its switch runs. */
-  paidWithdraw(side: SideId, callId: CallId, who: KindrelState): void {
+  paidWithdraw(side: SideId, callId: CallId, who: KindrelState, incoming: KindrelUid): void {
     const def = this.port.data.calls.get(callId) as CallDef;
     this.spend(side, def);
+    this.waived.add(incoming);
     this.port.emit({
       kind: 'call',
       side,
@@ -581,13 +587,14 @@ export class FeatureRuntime implements FeatureHost {
       this.port.emit({ kind: 'comboStopped', who: this.port.who(ks), comboId });
       return;
     }
-    if (w.cost > ks.k.stamina) {
+    const cost = w.cost + this.surchargeOf(ks);
+    if (cost > ks.k.stamina) {
       this.port.emit({ kind: 'comboStopped', who: this.port.who(ks), comboId });
       return;
     }
     this.port.emit({ kind: 'combo', who: this.port.who(ks), comboId });
     this.port.acted(ks);
-    this.port.pay(ks, w.cost);
+    this.port.pay(ks, cost);
     ks.guardChain = 0;
     const uses = this.comboUses.get(ks.k.uid) ?? new Map<ComboId, number>();
     uses.set(comboId, (uses.get(comboId) ?? 0) + 1);
@@ -717,6 +724,8 @@ export class FeatureRuntime implements FeatureHost {
     this.hitsOn[1].clear();
     this.reactions[0] = null;
     this.reactions[1] = null;
+    this.surcharges.clear();
+    this.waived.clear();
     this.windups.clear();
     const o = this.rules.objective;
     if (state.end === null && o.kind === 'survive' && state.turn >= o.turns) {
@@ -735,10 +744,27 @@ export class FeatureRuntime implements FeatureHost {
 
   // ---- FeatureHost (Call effect kinds) ----------------------------------------------
 
-  reveal(target: KindrelState): void {
-    if (this.revealed.has(target.k.uid)) return;
-    this.revealed.add(target.k.uid);
-    this.port.emit({ kind: 'reveal', who: this.port.who(target) });
+  reveal(target: KindrelState, moves: boolean, talents: boolean): void {
+    const uid = target.k.uid;
+    if ((!moves || this.revealedMoves.has(uid)) && (!talents || this.revealedTalents.has(uid))) return;
+    if (moves) this.revealedMoves.add(uid);
+    if (talents) this.revealedTalents.add(uid);
+    this.port.emit({ kind: 'reveal', who: this.port.who(target), moves, talents });
+  }
+
+  surcharge(target: KindrelState, add: number): void {
+    this.surcharges.set(target.k.uid, (this.surcharges.get(target.k.uid) ?? 0) + add);
+    this.port.emit({ kind: 'surcharge', who: this.port.who(target), add });
+  }
+
+  /** Disrupt's extra stamina cost on this Kindrel's action this turn (0 without one). */
+  surchargeOf(ks: KindrelState): number {
+    return this.surcharges.get(ks.k.uid) ?? 0;
+  }
+
+  /** True when this Kindrel came in through Withdraw this turn (it keeps its regeneration). */
+  switchWaived(ks: KindrelState): boolean {
+    return this.waived.has(ks.k.uid);
   }
 
   brace(target: KindrelState, mul: number): void {
@@ -756,9 +782,9 @@ export class FeatureRuntime implements FeatureHost {
 
   // ---- views and the report ---------------------------------------------------------
 
-  /** True when Analyse revealed this Kindrel's moves and talents. */
-  isRevealed(uid: KindrelUid): boolean {
-    return this.revealed.has(uid);
+  /** What Analyse revealed of this Kindrel. */
+  revealedOf(uid: KindrelUid): { moves: boolean; talents: boolean } {
+    return { moves: this.revealedMoves.has(uid), talents: this.revealedTalents.has(uid) };
   }
 
   knowledgeOf(side: SideId): ScoutKnowledge | undefined {

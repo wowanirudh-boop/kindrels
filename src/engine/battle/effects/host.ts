@@ -10,14 +10,16 @@ import type { BattleWeather } from '../field/weather';
  * runtime implements it; a battle without one gets `NO_FEATURES`, which ignores every call.
  */
 export interface FeatureHost {
-  /** Analyse: the target's equipped moves and talents become visible to the other side. */
-  reveal(target: KindrelState): void;
+  /** Analyse: the target's equipped moves and/or talents become visible to the other side. */
+  reveal(target: KindrelState, moves: boolean, talents: boolean): void;
   /** Brace: damage the target takes this turn is multiplied by `mul`. */
   brace(target: KindrelState, mul: number): void;
   /** Disrupt: the target's combo windup is cancelled (it pays half the cost). */
   disrupt(target: KindrelState): void;
   /** Coordinate: the side's second hit on one target this turn gets `1 + bonus`. */
   coordinate(side: SideId, bonus: number): void;
+  /** Disrupt: the target's move or combo this turn costs `add` more stamina. */
+  surcharge(target: KindrelState, add: number): void;
 }
 
 export const NO_FEATURES: FeatureHost = Object.freeze({
@@ -25,6 +27,7 @@ export const NO_FEATURES: FeatureHost = Object.freeze({
   brace() {},
   disrupt() {},
   coordinate() {},
+  surcharge() {},
 });
 
 export interface EffectHost {

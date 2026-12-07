@@ -306,7 +306,13 @@ class CoreBattle {
     const a = e.action;
     switch (a.kind) {
       case 'switch': {
-        if (e.via !== undefined) this.features.paidWithdraw(e.side, e.via, ks);
+        if (e.via !== undefined)
+          this.features.paidWithdraw(
+            e.side,
+            e.via,
+            ks,
+            (this.state.sides[e.side].roster[a.rosterIndex] as KindrelState).k.uid,
+          );
         ks.guardChain = 0;
         ks.stages = zeroStages();
         this.emit({ kind: 'switchOut', who: this.who(ks) });
@@ -384,7 +390,7 @@ class CoreBattle {
     const who = this.who(ks);
     if (combo) this.emit({ kind: 'move', who, moveId, combo: combo.comboId });
     else {
-      const cost = staminaCostOf(this.registry, ks, def, em);
+      const cost = staminaCostOf(this.registry, ks, def, em) + this.features.surchargeOf(ks);
       // A boss's second action can find its stamina spent by the first.
       if (cost > ks.k.stamina) {
         this.emit({ kind: 'tooTired', who, moveId });
@@ -625,7 +631,7 @@ class CoreBattle {
   private regenCase(side: SideState, ks: KindrelState): RegenCase {
     if (!isAble(ks)) return 'fainted';
     if (!side.active.includes(ks.rosterIndex)) return 'benched';
-    if (ks.switchedInTurn === this.state.turn) return 'switchedIn';
+    if (ks.switchedInTurn === this.state.turn && !this.features.switchWaived(ks)) return 'switchedIn';
     if (ks.restedTurn === this.state.turn) return 'rested';
     return 'active';
   }
@@ -834,7 +840,7 @@ class CoreBattle {
       kind: this.setup.kind,
       format: this.setup.format,
       callIds: this.setup.sides[side].callIds,
-      revealed: (uid) => this.features.isRevealed(uid),
+      revealed: (uid) => this.features.revealedOf(uid),
       knowledge: this.features.knowledgeOf(side),
       registry: this.registry,
     });

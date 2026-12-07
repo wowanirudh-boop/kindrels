@@ -39,8 +39,8 @@ function nonZeroStages(ks: KindrelState): Partial<Record<StageStat, number>> {
 /** What a view builder may add beyond the state (Calls, Analyse, scouting; track T13). */
 export interface ViewExtras {
   callIds?: readonly CallId[];
-  /** True when Analyse revealed this Kindrel's moves and talents to the other side. */
-  revealed?: (uid: KindrelUid) => boolean;
+  /** What Analyse revealed of this Kindrel to the other side. */
+  revealed?: (uid: KindrelUid) => { moves: boolean; talents: boolean };
   knowledge?: ScoutKnowledge;
   /** Prices moves with talents (defaults to the built-in registry). */
   registry?: EffectRegistry;
@@ -49,7 +49,7 @@ export interface ViewExtras {
 function publicView(
   ks: KindrelState,
   opposingTypes: readonly TypeId[],
-  revealedAll = false,
+  revealedAll: { moves: boolean; talents: boolean } = { moves: false, talents: false },
 ): PublicKindrelView {
   return {
     uid: ks.k.uid,
@@ -63,13 +63,13 @@ function publicView(
     stages: nonZeroStages(ks),
     expertiseBonus: expertiseAgainst(ks.k.expertise, opposingTypes),
     windup: ks.volatiles.windup !== undefined,
-    revealedMoves: revealedAll
+    revealedMoves: revealedAll.moves
       ? [
           ...ks.revealedMoves,
           ...ks.k.moves.map((m) => m.moveId).filter((id) => !ks.revealedMoves.includes(id)),
         ]
       : [...ks.revealedMoves],
-    revealedTalents: revealedAll ? ks.k.talents.map((t) => t.id) : [],
+    revealedTalents: revealedAll.talents ? ks.k.talents.map((t) => t.id) : [],
   };
 }
 
@@ -109,7 +109,7 @@ export function buildSideView(
   setup: { kind: SideView['kind']; format: SideView['format'] } & ViewExtras,
 ): SideView {
   const registry = setup.registry ?? DEFAULT_EFFECTS;
-  const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? false;
+  const all = (ks: KindrelState) => setup.revealed?.(ks.k.uid) ?? { moves: false, talents: false };
   const own = state.sides[side];
   const foe = state.sides[foeOf(side)];
   const foeTypes = firstActive(state, foeOf(side))?.k.types ?? [];
