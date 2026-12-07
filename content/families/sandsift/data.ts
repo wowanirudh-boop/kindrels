@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sandsift/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'sandsift',
-        index: 793,
+        index: 823,
         familyId: 'sandsift',
         stage: 1,
         final: false,
@@ -270,7 +270,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'duneloop',
-        index: 794,
+        index: 824,
         familyId: 'sandsift',
         stage: 2,
         final: false,
@@ -515,7 +515,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'starwinder',
-        index: 795,
+        index: 825,
         familyId: 'sandsift',
         stage: 3,
         final: true,
@@ -780,6 +780,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sandsift:
     'A desert snake that rears its neck in an S-curve; its tail curls into a loop, and at the final the loop becomes a star map.',
-  duneloop: 'Adds the tail loop.',
-  starwinder: 'Rears tall. Old maps of the desert sky were copied from the backs of sleeping Starwinders.',
+  duneloop: 'Adds the tail loop; three spots.',
+  starwinder:
+    'Rears tall; the spots become pale stars on a night-blue stripe along the back. Old maps of the desert sky were copied from the backs of sleeping Starwinders.',
 };

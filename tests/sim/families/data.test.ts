@@ -1,7 +1,7 @@
 /**
  * Every real family (`content/families/<id>/data.ts`) passes the catalog validators that do
- * not need a complete catalog: the evolution graph, stat totals and level learnsets. Catalog
- * counts are not enforced until production is merged.
+ * not need a complete catalog: the evolution graph, stat totals and level learnsets. The catalog
+ * counts are checked in `catalog.test.ts`.
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
