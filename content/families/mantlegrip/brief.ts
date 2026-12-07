@@ -1,0 +1,56 @@
+import { familyId, formId } from '../../../src/contracts/ids';
+import type { FamilyBrief } from '../../art/plans/types';
+
+export const brief: FamilyBrief = {
+  familyId: familyId('mantlegrip'),
+  version: 1,
+  concept:
+    'A colossal caldera monitor lizard that rears up on its hind legs and tail to wrestle, molten rock glowing in the seams between the basalt plates of its back. It rules the dry season.',
+  inspiration: [
+    'monitor lizards rearing in upright ritual wrestling bouts',
+    'cooling basalt lava crust with glowing cracks',
+    'the stepped stone terraces of the canopy ruins',
+  ],
+  catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
+  habitats: ['the volcanic caldera rim', 'lava tubes under the caldera', 'ash slopes above the forest'],
+  plan: 'saurian',
+  motion: 'breathes slowly in its rearing guard; lunges and grapples with both forearms',
+  typeLogic:
+    'Fighting: it wrestles upright like a real monitor in a ritual bout, with heavy shoulders, thick forearms and knuckle pads. Fire: a caldera dweller whose basalt plates crack open over molten rock.',
+  palette: { base: '#3D3740', second: '#B3A39C', accent: '#FF7A1F', extra: '#FFD04A' },
+  typeCueSlot: 'accent',
+  shapeCues: {
+    fighting:
+      'a rearing tripod stance on hind legs and tail, wrestler shoulders, raised clawed forearms with knuckle pads',
+    fire: 'lava-orange seams glowing between stepped basalt back plates, an ember eye and a hot yellow core',
+  },
+  hook: 'stepped basalt plates down the back with molten seams glowing between them',
+  anchors: [
+    'basalt charcoal hide with ash-grey beaded rosettes',
+    'the spiral glyph on the shoulder (shared with Meandrel)',
+    'a long monitor head and a forked tongue',
+  ],
+  eyes: 'stern, with an ember-orange iris under a heavy brow plate',
+  stages: [
+    {
+      formId: formId('mantlegrip'),
+      name: 'Mantlegrip',
+      stage: 1,
+      cls: 'xl',
+      scale: 1,
+      types: ['fighting', 'fire'],
+      change:
+        'single legendary form: reared monitor with molten-seamed back plates, a heavy tail and grappling forearms',
+      anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
+    },
+  ],
+  lookAlikeWatch: [
+    'Generic orange fire lizard with a flame on its tail: the tail here is a heavy ash-banded basalt tail with no flame, and the body is charcoal.',
+    'Fire primate, fire fowl and fire boar archetypes: it is a reptile with a long snout, scaled hide and no fur or feathers.',
+    'Striped wrestling big cat: no stripes, no mane, no muzzle pad; the monitor head and the plated back carry the read.',
+    'Nearest roster forms: Zapsand (low stone lizard with a glass tube) — Mantlegrip rears upright, is near black and has no crystal.',
+  ],
+  nameNotes: 'Mantle (the hot rock under the crust) + grip (the wrestling hold). 10 letters.',
+  alternates: ['Magmaul', 'Moltgrapple', 'Mantlewrest'],
+  lore: 'In the driest month it climbs out of the caldera and wrestles the rain away; the ruin-builders carved the same spiral on its shoulder and on the river.',
+};
