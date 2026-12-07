@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/narwee/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'narwee',
-        index: 784,
+        index: 814,
         familyId: 'narwee',
         stage: 1,
         final: false,
@@ -259,7 +259,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'spirewhal',
-        index: 785,
+        index: 815,
         familyId: 'narwee',
         stage: 2,
         final: true,

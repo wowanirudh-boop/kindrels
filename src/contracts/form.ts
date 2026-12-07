@@ -57,7 +57,7 @@ export interface EvolutionEdge {
 
 export interface FormDef {
   id: FormId;
-  /** 1..800, field-index order. */
+  /** Field-index order: 1..800 for the catalog slots, 801 and up for pilot families outside the catalog. */
   index: number;
   familyId: FamilyId;
   stage: FormStage;

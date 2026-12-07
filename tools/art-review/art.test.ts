@@ -10,7 +10,7 @@ import {
   lintSamePlanLookalikes,
   silhouetteIoU,
 } from '../../src/engine/art-render';
-import { chains, families, PILOT_A, planById, plans } from './collect';
+import { chains, families, PILOT_A, PILOT_B, planById, plans } from './collect';
 
 const errors = (a: Parameters<typeof lintFormArt>[0]) =>
   lintFormArt(a)
@@ -43,11 +43,16 @@ describe('body plans', () => {
   });
 });
 
-describe('pilot-A families', () => {
-  const fams = families().filter((f) => (PILOT_A as readonly string[]).includes(f.id));
+const PILOTS: [string, readonly string[]][] = [
+  ['pilot-A', PILOT_A],
+  ['pilot-B', PILOT_B],
+];
 
-  it('has all 12 families, each with art for every brief stage', () => {
-    expect(fams.map((f) => f.id)).toEqual([...PILOT_A]);
+describe.each(PILOTS)('%s families', (_name, ids) => {
+  const fams = families().filter((f) => ids.includes(f.id));
+
+  it('has every family, each with art for every brief stage', () => {
+    expect(fams.map((f) => f.id)).toEqual([...ids]);
     for (const f of fams) {
       expect(f.arts.map((a) => a.formId)).toEqual(f.brief.stages.map((s) => s.formId));
       for (const a of f.arts) {

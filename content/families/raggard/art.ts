@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ci,
   earLeaf,
@@ -12,8 +12,8 @@ import {
   pc,
   provenance,
   px,
-  rr,
   sub,
+  tube,
   tuft,
 } from '../../art/plans/kit';
 
@@ -34,6 +34,30 @@ const head = (x: number, y: number, r: number) => [
   ...muzzle('second', x + r * 0.78, y + r * 0.3, r * 0.5, r * 0.36, { nose: 'accent', rot: -6 }),
 ];
 
+/** The ghost body: a rearing weasel tube from the neck to the hip, a pale belly and a wisp below. */
+const body = (pts: [number, number, number][], belly: string, wispD: string) =>
+  px('body', 'body', 2, wisp, pa('base', tube(pts)), sub(pa('second', belly), 0.4), pa('base', wispD));
+
+/** The pennant tail: waves back from the hip, a forked end, a tattered lower hem. */
+const BANNER =
+  'M-2 -131C-19 -158 -37 -169 -58 -147C-75 -128 -90 -128 -104 -158L-120 -180L-110 -139L-126 -112C-112 -107 -102 -90 -96 -77L-88 -96L-78 -69L-69 -90L-58 -72L-48 -96L-37 -85L-27 -104L-14 -80L-3 -90Z';
+const STRIPE =
+  'M-5 -115C-24 -136 -40 -150 -59 -128C-78 -107 -93 -112 -114 -144L-115 -126C-94 -93 -78 -90 -59 -109C-40 -131 -24 -117 -6 -98Z';
+const tail = (extra: Prim[]) =>
+  px(
+    'tail',
+    'tail1',
+    1,
+    { role: 'hook' },
+    pa('base', BANNER),
+    mk(pa('accent', STRIPE)),
+    mk(pa('second', 'M-2 -134L-13 -144L-16 -85L-5 -90Z')),
+    lw('M-32 -158Q-37 -126 -32 -96', 0.6),
+    lw('M-64 -139Q-70 -109 -67 -85', 0.6),
+    lw('M-93 -134Q-98 -112 -94 -90', 0.6),
+    ...extra,
+  );
+
 const raggard = form({
   id: 'raggard',
   family,
@@ -41,58 +65,41 @@ const raggard = form({
   cls: 's',
   palette,
   pieces: [
-    px(
-      'streamer',
-      'tail1',
-      1,
-      { role: 'feature' },
-      pa('base', 'M-76 -112C-110 -100 -104 -58 -128 -34C-92 -46 -82 -82 -58 -96Z'),
-      lw('M-80 -100Q-100 -76 -116 -46', 0.6),
+    pc('earF', 'earF', 1, lf('base', 58, -212, 44, -246, 22, -4)),
+    tail([]),
+    body(
+      [
+        [64, -176, 24],
+        [50, -144, 28],
+        [26, -116, 30],
+        [-4, -108, 24],
+      ],
+      'M56 -146C50 -118 30 -96 8 -88C24 -104 38 -122 44 -150Z',
+      'M10 -88C6 -66 -8 -54 -28 -46C-14 -62 -12 -76 -14 -92Z',
     ),
-    pc('earF', 'earF', 1, lf('base', 46, -178, 28, -216, 24, -4)),
-    px(
-      'cloth',
-      'body',
-      2,
-      { role: 'hook' },
-      pa(
-        'base',
-        'M18 -198C0 -214 -24 -186 -50 -200C-72 -214 -88 -192 -108 -210C-104 -176 -112 -140 -106 -100L-92 -84L-80 -104L-64 -78L-50 -100L-32 -74L-16 -96L4 -86C10 -120 10 -160 18 -198Z',
-      ),
-      mk(rr('accent', -40, -146, 170, 24, 4, -4)),
-      mk(rr('second', 6, -150, 26, 140, 4)),
-      lw('M-30 -200Q-38 -166 -28 -128', 0.7),
-      lw('M-66 -194Q-74 -160 -66 -118', 0.7),
-    ),
-    px(
-      'body',
-      'body',
-      3,
-      wisp,
-      pa('base', 'M14 -196C50 -200 74 -168 70 -132C66 -104 46 -84 28 -48C24 -76 10 -92 2 -110Z'),
-      lw('M40 -112Q36 -92 30 -70', 0.6),
-    ),
-    px('paws', 'armN', 4, wisp, ...paw(46, -112, 92, -92, 18), ...paw(38, -98, 74, -70, 18)),
-    px('head', 'head', 5, wisp, ...head(62, -158, 38)),
-    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'second', [70, -186], [80, -226], 26, 4)),
+    px('paws', 'armN', 4, wisp, ...paw(54, -134, 98, -118, 21), ...paw(46, -120, 84, -94, 21)),
+    px('head', 'head', 5, wisp, ...head(74, -188, 36)),
+    px('ear', 'earN', 6, { role: 'feature' }, ...earLeaf('base', 'second', [80, -216], [92, -254], 26, 4)),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [56, -166],
-      [82, -168],
+      [68, -196],
+      [94, -198],
     ],
     size: 26,
     iris: 'accent',
   },
-  head: [62, -158],
-  mouth: [94, -138],
-  center: [-10, -150],
+  head: [74, -188],
+  mouth: [106, -168],
+  center: [-10, -130],
   motion: motion('hover', 'swoop', 0.4, 0.05),
   anatomy: ['floating', 'noLegs'],
-  hook: 'a ghost stoat whose back half is a tattered pennant with an indigo stripe',
-  k: 0.96,
-  dx: 2,
+  hook: 'a rearing ghost stoat whose tail is a tattered striped pennant waving behind it, forked at the end',
+  batch: 'pilot-b',
+  k: 0.94,
+  dx: 8,
+  dy: 6,
 });
 
 const pennantom = form({
@@ -102,65 +109,57 @@ const pennantom = form({
   cls: 'm',
   palette,
   pieces: [
+    pc('earF', 'earF', 1, lf('base', 62, -222, 44, -256, 22, -4)),
+    tail([lf('extra', -112, -150, -146, -184, 18, -6), lf('extra', -120, -100, -156, -84, 18, 6)]),
     px(
-      'streamers',
-      'tail1',
-      1,
-      { role: 'feature' },
-      lf('extra', -104, -196, -150, -154, 24, -12),
-      lw('M-110 -190L-140 -162', 0.6),
-      lf('extra', -100, -130, -146, -70, 24, 12),
-      lw('M-104 -124L-136 -82', 0.6),
-    ),
-    pc('earF', 'earF', 1, lf('base', 34, -206, -4, -230, 22, -4)),
-    px(
-      'cloth',
+      'mane',
       'body',
       2,
-      { role: 'hook' },
+      { role: 'feature' },
       pa(
         'base',
-        'M30 -230C6 -246 -20 -220 -48 -236C-74 -250 -96 -224 -128 -210L-86 -172L-126 -124C-96 -110 -70 -136 -44 -118C-20 -104 6 -128 20 -118C14 -160 20 -200 30 -230Z',
+        'M64 -212C44 -226 14 -230 -22 -222C-6 -212 -8 -200 -20 -190L0 -188L-8 -170L14 -174L12 -154L30 -164L36 -146L48 -164Z',
       ),
-      mk(rr('accent', -40, -170, 200, 24, 4, -4)),
-      mk(rr('second', 12, -174, 24, 150, 4)),
-      lw('M-30 -228Q-38 -190 -30 -150', 0.7),
-      lw('M-64 -230Q-72 -192 -64 -146', 0.7),
-      lw('M-96 -214Q-90 -196 -98 -178', 0.6),
+      mk(pa('accent', 'M52 -212C30 -220 6 -222 -14 -218L-10 -208C10 -208 30 -204 46 -198Z')),
+      lw('M4 -214Q0 -198 -10 -186', 0.6),
+      lw('M28 -212Q24 -190 16 -172', 0.6),
     ),
-    px(
-      'body',
-      'body',
-      3,
-      wisp,
-      pa('base', 'M24 -226C62 -232 92 -204 92 -170C92 -138 66 -116 44 -76C38 -104 22 -118 14 -136Z'),
-      sub(tuft('second', [30, -196], [6, -168], 5, 60), 0.4),
-      lw('M58 -142Q52 -118 46 -96', 0.6),
+    body(
+      [
+        [70, -186, 24],
+        [54, -150, 28],
+        [28, -118, 30],
+        [-4, -108, 24],
+      ],
+      'M64 -154C58 -118 34 -94 6 -88C14 -110 32 -130 40 -158Z',
+      'M10 -88C6 -64 -10 -50 -32 -42C-16 -60 -14 -76 -16 -92Z',
     ),
-    px('paws', 'armN', 4, wisp, ...paw(62, -142, 102, -128, 22), ...paw(52, -128, 96, -104, 22)),
-    px('head', 'head', 5, wisp, ...head(78, -196, 36)),
-    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [70, -222], [36, -246], 24, -6)),
+    px('paws', 'armN', 4, wisp, ...paw(60, -140, 104, -124, 20), ...paw(52, -126, 92, -100, 20)),
+    px('head', 'head', 5, wisp, ...head(80, -200, 34)),
+    px('ear', 'earN', 6, wisp, ...earLeaf('base', 'second', [72, -226], [44, -258], 24, -6)),
   ],
   eyes: {
     style: 'wide',
     at: [
-      [72, -204],
-      [96, -206],
+      [74, -208],
+      [98, -210],
     ],
     size: 24,
     iris: 'accent',
   },
-  head: [78, -196],
-  mouth: [108, -178],
-  center: [-10, -170],
+  head: [80, -200],
+  mouth: [110, -182],
+  center: [-10, -150],
   motion: motion('hover', 'swoop', 0.35, 0.05),
   anatomy: ['floating', 'noLegs'],
-  hook: 'a ghost marten streaming into a swallow-tailed banner, with sky-blue swept streamers',
+  hook: 'a ghost marten whose pennant tail ends in a swallow fork with sky-blue streamers, and whose mane lifts into a swept cloth crest',
+  batch: 'pilot-b',
+  k: 0.84,
   dx: 10,
-  k: 0.8,
+  dy: -4,
 });
 
 export default {
-  provenance: provenance('content/families/raggard/brief.ts', 'pilot-a-v3', 4),
+  provenance: provenance('content/families/raggard/brief.ts', 'pilot-b', 5),
   arts: [raggard, pennantom],
 } satisfies FormArtModule;

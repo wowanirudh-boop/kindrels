@@ -3,6 +3,7 @@ import {
   ci,
   el,
   form,
+  lf,
   ln,
   lw,
   mk,
@@ -32,13 +33,85 @@ function belly(pts: P[], from: number): ArtPiece {
   return px('belly', 'body', 1.5, scales, prim, ...b.scutes.map((d) => lw(d, 0.6)));
 }
 
+/** Unit tangent and back-side normal of a tube at point i (the back is left of the direction of travel). */
+function frame(pts: P[], i: number) {
+  const a = pts[Math.max(0, i - 1)] as P;
+  const b = pts[Math.min(pts.length - 1, i + 1)] as P;
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const tx = (b[0] - a[0]) / len;
+  const ty = (b[1] - a[1]) / len;
+  return { tx, ty, nx: ty, ny: -tx };
+}
+const R = (v: number) => Math.round(v);
+
+/** A row of keeled dorsal scales along the back (sub-parts), on points `from`..`to`. */
+function keels(pts: P[], from: number, to: number, fill: 'second' | 'extra' = 'second') {
+  const out = [];
+  for (let i = from; i <= to; i++) {
+    const [x, y, r] = pts[i] as P;
+    const f = frame(pts, i);
+    const cx = x + f.nx * r * 0.62;
+    const cy = y + f.ny * r * 0.62;
+    const h = r * 0.62;
+    out.push(
+      sub(
+        lf(
+          fill,
+          R(cx - f.tx * h),
+          R(cy - f.ty * h),
+          R(cx + f.tx * h),
+          R(cy + f.ty * h),
+          R(Math.max(12, r * 0.5)),
+        ),
+        0.4,
+      ),
+    );
+  }
+  return out;
+}
+
+/** The lateral scale-row seam: one fine line along the flank. */
+function flank(pts: P[], from: number) {
+  const q = pts.slice(from).map(([x, y, r], j) => {
+    const f = frame(pts, from + j);
+    return `${R(x + f.nx * r * 0.05)} ${R(y + f.ny * r * 0.05)}`;
+  });
+  return lw(`M${q.join('L')}`, 0.55);
+}
+
+/** A rattle of `n` cream beads at the tail tip, pointing back along the tail. */
+function rattle(pts: P[], n: number) {
+  const [x, y, r] = pts[0] as P;
+  const f = frame(pts, 0);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const d = 0.4 * r - i * r * 1.25;
+    out.push(
+      sub(
+        el(
+          'extra',
+          R(x - f.tx * d),
+          R(y - f.ty * d),
+          R(r * 0.95),
+          R(Math.max(6, r * 0.82)),
+          R((Math.atan2(f.ty, f.tx) * 180) / Math.PI),
+        ),
+        0.45,
+      ),
+    );
+  }
+  return out;
+}
+
 /** A serpent head: skull, a cream lower jaw and a mouth seam. */
 const head = (x: number, y: number, rx: number, ry: number, rot: number) => [
   el('base', x, y, rx, ry, rot),
+  sub(el('base', R(x - rx * 0.42), R(y + ry * 0.2), R(rx * 0.55), R(ry * 0.8), rot - 20), 0.4),
   sub(el('extra', x + rx * 0.26, y + ry * 0.64, rx * 0.62, ry * 0.3, rot), 0.45),
   ln(
     `M${Math.round(x + rx * 0.35)} ${Math.round(y + ry * 0.48)}Q${Math.round(x + rx * 0.7)} ${Math.round(y + ry * 0.45)} ${Math.round(x + rx * 0.98)} ${Math.round(y + ry * 0.05)}`,
   ),
+  mk(lf('second', R(x - rx * 0.05), R(y - ry * 0.15), R(x - rx * 0.95), R(y + ry * 0.3), R(ry * 0.5), 2)),
 ];
 
 const SAND: P[] = [
@@ -67,6 +140,9 @@ const sandsift = form({
         marking: { kind: 'spots', fill: 'second', n: 9, size: 0.15, seed: 3, area: [0, 0, 1, 0.8] },
       },
       pa('base', tube(SAND)),
+      ...keels(SAND, 2, 5),
+      flank(SAND, 1),
+      ...rattle(SAND, 2),
     ),
     px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(78, -124, 46, 30, -6)),
     belly(SAND, 1),
@@ -119,6 +195,9 @@ const duneloop = form({
         marking: { kind: 'spots', fill: 'second', n: 11, size: 0.13, seed: 5, area: [0, 0, 1, 0.85] },
       },
       pa('base', tube(LOOP)),
+      ...keels(LOOP, 2, 9),
+      flank(LOOP, 1),
+      ...rattle(LOOP, 3),
     ),
     px('head', 'head', 2, { ...scales, role: 'hook' }, ...head(88, -154, 40, 26, -8)),
     belly(LOOP, 4),
@@ -176,6 +255,9 @@ const starwinder = form({
       mk(ci('extra', -50, -40, 7)),
       mk(ci('extra', 14, -46, 7)),
       mk(ci('extra', 38, -112, 7)),
+      lw('M-100 -64L-50 -40L14 -46L38 -112', 0.55),
+      ...keels(STAR, 3, 10, 'extra'),
+      ...rattle(STAR, 3),
     ),
     px('head', 'head', 3, scales, ...head(90, -210, 42, 28, -8)),
     belly(STAR, 4),
@@ -202,6 +284,6 @@ const starwinder = form({
 });
 
 export default {
-  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-a-v3', 2),
+  provenance: provenance('content/families/sandsift/brief.ts', 'pilot-b', 3),
   arts: [sandsift, duneloop, starwinder],
 } satisfies FormArtModule;
