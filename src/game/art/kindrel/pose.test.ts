@@ -88,7 +88,8 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+    // Loops over every form in the catalog (about 0.2 s per form on CI); sized for the full 800.
+  }, 240_000);
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;
