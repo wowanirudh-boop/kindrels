@@ -221,7 +221,7 @@ describe('settling battles for the economy (M6)', () => {
         trainerId: t.id,
         role: 'hallMaster',
         won: false,
-        prizeKey: `trainer:${t.id}`,
+        prizeKey: t.id,
         regionId: 'tidewater',
         kind: 'hall',
       },

@@ -7,9 +7,13 @@ import type { BattleKind } from '../../contracts/battle';
 import type { OnBattleSettled, TrainerBattleOutcome } from '../../contracts/competition';
 import type { TrainerDef } from '../../contracts/trainer';
 
-/** A route, story, faction or hall trainer's prize key: one per trainer. */
+/**
+ * A route, story, faction or hall trainer's prize key: the trainer id itself, the key the
+ * economy also uses for a world trainer (T28's `prizeKeyOf`), so one trainer pays once
+ * whichever path reports it.
+ */
 export function trainerPrizeKey(id: string): string {
-  return `trainer:${id}`;
+  return id;
 }
 
 /** The outcome of an ordinary trainer battle (route, story, faction, hall). */
