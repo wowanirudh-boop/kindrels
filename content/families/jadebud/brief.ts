@@ -21,7 +21,8 @@ export const brief: FamilyBrief = {
   palette: { base: '#6CB86F', second: '#2F5E45', accent: '#FFF0B0', extra: '#F2B23A' },
   typeCueSlot: 'accent',
   shapeCues: {
-    light: 'moon-gold glowing dots along the wing veins; gold-ringed glowing eyespots on the fanned wings of the final',
+    light:
+      'moon-gold glowing dots along the wing veins; gold-ringed glowing eyespots on the fanned wings of the final',
     grass: 'leaf-shaped wings with a midrib and side veins, jade green',
     ghost: 'bleached lace skeleton-leaf wings whose tips fray into mint wisps; it hovers with legs dangling',
   },
@@ -64,7 +65,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['light', 'grass'],
-      change: 'rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots',
+      change:
+        'rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots',
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
@@ -87,7 +89,8 @@ export const brief: FamilyBrief = {
     'Nearest roster forms: the leaf mantises (Folihop, Mortwig, Sereclaw). Jadebud has no raptorial forelegs; it has huge jumping hind legs, very long antennae and a tall katydid face, and its display fans the wings upward.',
     'Not the old cactus concept; no worn items or props.',
   ],
-  nameNotes: 'Jade + bud (a young leaf bud); jade + spine (its spined legs); jade + bloom (the wings fan open like a bloom); jade + wraith.',
+  nameNotes:
+    'Jade + bud (a young leaf bud); jade + spine (its spined legs); jade + bloom (the wings fan open like a bloom); jade + wraith.',
   alternates: ['Moonleaf', 'Lanternhop'],
   lore: 'Travellers in the Starwell dunes steer by Jadebloom: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
 };

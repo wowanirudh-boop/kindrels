@@ -114,7 +114,9 @@ function crab(c: Crab) {
   const stalk = (base: XY, top: XY, w: number) => [
     ca('base', ...base, ...top, w, w),
     sub(el('second', top[0], top[1] + 2, R(w * 1.35), R(w * 1.7), 0), 0.45),
-    ...(c.horn ? [lf('second', top[0], top[1] - w, R(top[0] - c.horn * 0.2), R(top[1] - w - c.horn), 15, 2)] : []),
+    ...(c.horn
+      ? [lf('second', top[0], top[1] - w, R(top[0] - c.horn * 0.2), R(top[1] - w - c.horn), 15, 2)]
+      : []),
   ];
   return form({
     id: c.id,

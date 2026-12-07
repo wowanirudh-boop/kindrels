@@ -38,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ghost'],
-      change: 'base: a low, wide pale crab on splayed tiptoe legs, two small claws, tall eye stalks and two wisps',
+      change:
+        'base: a low, wide pale crab on splayed tiptoe legs, two small claws, tall eye stalks and two wisps',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
