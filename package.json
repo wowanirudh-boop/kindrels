@@ -14,7 +14,8 @@
     "purity": "node tools/purity/check.mjs",
     "namescan": "node tools/namescan/check.mjs",
     "check": "npm run typecheck && npm run lint && npm run layers && npm run purity && npm run namescan && npm run test",
-    "e2e": "playwright test",
+    "build:e2e": "vite build --mode e2e",
+    "e2e": "npm run build:e2e && playwright test",
     "catalog-report": "node tools/catalog-report/run.mjs",
     "areas": "node tools/compile-areas/cli.mjs"
   },

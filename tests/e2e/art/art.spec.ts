@@ -11,9 +11,10 @@ import { extname, join, normalize, relative } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { buildProbe } from '../../../tools/budget/probe.mjs';
 
-const XL_TARGET_PX = 157;
+const XL_TARGET_PX = 182;
 const XL_TOLERANCE_PX = 5;
-const OUTLINE_PX = 3;
+/** Rig outline at xl: 1.9% of 182 px, capped at 3.5 px (style v3). */
+const OUTLINE_PX = 3.5;
 /** Reported targets (not gated in CI). */
 const BAKE_TARGET_MS = 250;
 const CLIP_TARGET_MS = 900;
@@ -62,7 +63,7 @@ async function serveProbe(): Promise<{ url: string; close: () => void }> {
 
 const W = () => (window as unknown as CheckWindow).__kindrelCheck;
 
-test('creature art: bakes lazily, plays every clip, shows an xl foe at 157 ± 5 px on 720 px', async ({
+test('creature art: bakes lazily, plays every clip, shows an xl foe at 182 ± 5 px on 720 px', async ({
   page,
   browserName,
 }, info) => {

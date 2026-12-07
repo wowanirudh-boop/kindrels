@@ -5,19 +5,17 @@
  * refused in battle (battle items go through the item command) and inside a championship
  * endurance stage, which allows no between-battle healing or reconfiguration (§5 v0.10).
  */
-import type { ActiveTalent, BattleKindrel } from '../../../contracts/battle';
 import type { ContentDb } from '../../../contracts/content';
 import type { EvolutionEdge, FormDef } from '../../../contracts/form';
-import {
-  type AreaId,
-  type ClassId,
-  type FormId,
-  type ItemId,
-  type KindrelUid,
-  type MoveId,
-  type RegionId,
-  type TrainerId,
-  talentId,
+import type {
+  AreaId,
+  ClassId,
+  FormId,
+  ItemId,
+  KindrelUid,
+  MoveId,
+  RegionId,
+  TrainerId,
 } from '../../../contracts/ids';
 import type { Inventory, ItemDef } from '../../../contracts/item';
 import type { CaptureRecord, Kindrel } from '../../../contracts/kindrel';
@@ -130,30 +128,6 @@ export function takeHeldItem(
     ok: true,
     value: { kindrel: rest, inventory: { ...inventory, [heldItem]: countOf(inventory, heldItem) + 1 } },
   };
-}
-
-/** The talent id a held item takes in the battle copy (`held-<item id>`). */
-export function heldTalentId(id: ItemId) {
-  return talentId(`held-${id}`);
-}
-
-/** A held item as the battle sees it: an always-on talent with the item's effects. */
-export function heldItemTalent(def: ItemDef): ActiveTalent {
-  return { id: heldTalentId(def.id), effects: structuredClone(def.effects) };
-}
-
-/**
- * The battle copy with the held item's effects added as a talent. `toBattleKindrel` (track T8)
- * leaves held items out; the launcher applies this until the contract carries held items.
- */
-export function withHeldItem(
-  bk: BattleKindrel,
-  heldItem: ItemId | undefined,
-  items: ReadonlyMap<ItemId, ItemDef>,
-): BattleKindrel {
-  const def = heldItem === undefined ? undefined : items.get(heldItem);
-  if (def?.kind !== 'held') return bk;
-  return { ...bk, talents: [...bk.talents, heldItemTalent(def)] };
 }
 
 // ---- manuals ------------------------------------------------------------------------
