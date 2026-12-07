@@ -116,7 +116,7 @@ const slinkpaw = form({
       'body',
       3,
       { ...fur, belly: { fill: 'second', depth: 0.32 } },
-      el('base', 4, -114, 27, 44, 24),
+      el('base', 4, -114, 31, 46, 24),
       sub(tuft('base', [-14, -126], [-30, -114], 3, 20), 0.45),
     ),
     pc('legs', 'legFN', 4, ...leg([8, -86], [36, -58], [18, -16], 15, true)),

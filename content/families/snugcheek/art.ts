@@ -17,17 +17,19 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'snugcheek';
-/** Warm cream fur, cinnamon back and tail, wheat-gold grain, dark eye stripe and nose. */
-const palette = { base: '#EBD6B3', second: '#B5784A', accent: '#E8B347', extra: '#5A3C34' };
+/** Warm cream fur, cinnamon back, tail and nose pad, wheat-gold grain, a pale belly. */
+const palette = { base: '#EBD6B3', second: '#B5784A', accent: '#E8B347', extra: '#FBF3E4' };
 const fur = { surface: 'fur' } as const;
+const r = Math.round;
+type XY = [number, number];
 
-/** A round ear with a cinnamon inner ear. */
+/** A small rounded ear with a cinnamon inner ear. */
 const ear = (cx: number, cy: number, rx: number, ry: number, rot: number) => [
   el('base', cx, cy, rx, ry, rot),
-  mk(el('second', cx + 3, cy + 3, rx * 0.62, ry * 0.62, rot)),
+  mk(el('second', cx + 2, cy + 2, rx * 0.6, ry * 0.6, rot)),
 ];
 
-/** Grain kernels peeking from a pouch or held in the paws. */
+/** Grain kernels: plump gold grains, each pointing `a` degrees. */
 const kernels = (pts: [number, number, number][]) =>
   pts.map(([x, y, a]) =>
     sub(
@@ -35,22 +37,44 @@ const kernels = (pts: [number, number, number][]) =>
         'accent',
         x,
         y,
-        Math.round(x + Math.cos((a * Math.PI) / 180) * 20),
-        Math.round(y + Math.sin((a * Math.PI) / 180) * 20),
-        13,
+        r(x + Math.cos((a * Math.PI) / 180) * 22),
+        r(y + Math.sin((a * Math.PI) / 180) * 22),
+        14,
         2,
       ),
       0.4,
     ),
   );
 
-/** A fluffy tail through [x, y, r] points with a fluff tuft at the tip and fur seams. */
-const tail = (
-  pts: [number, number, number][],
-  tip: [number, number],
-  dir: [number, number],
-  spread: number,
-) => [pa('second', tube(pts)), sub(tuft('second', tip, dir, 3, spread), 0.45)];
+/** A taut cheek pouch: the pouch, its seam to the face, two stretch lines and kernels at the lip. */
+const pouch = (cx: number, cy: number, rx: number, ry: number, rot: number, grain: [number, number, number][]) => [
+  el('base', cx, cy, rx, ry, rot),
+  lw(`M${r(cx - rx * 0.75)} ${r(cy - ry * 0.5)}Q${r(cx - rx * 0.2)} ${r(cy - ry * 1.02)} ${r(cx + rx * 0.55)} ${r(cy - ry * 0.8)}`, 0.7),
+  lw(`M${r(cx - rx * 0.1)} ${r(cy + ry * 0.2)}Q${r(cx + rx * 0.25)} ${r(cy + ry * 0.05)} ${r(cx + rx * 0.45)} ${r(cy + ry * 0.3)}`, 0.5),
+  lw(`M${r(cx - rx * 0.3)} ${r(cy + ry * 0.55)}Q${r(cx)} ${r(cy + ry * 0.42)} ${r(cx + rx * 0.2)} ${r(cy + ry * 0.62)}`, 0.5),
+  ...kernels(grain),
+];
+
+/** A forepaw pressed flat: the palm and two finger seams. */
+const paw = (x: number, y: number, rot: number) => [
+  sub(el('base', x, y, 12, 16, rot), 0.5),
+  lw(`M${x + 6} ${y - 9}L${x + 11} ${y - 4}`, 0.5),
+  lw(`M${x + 7} ${y + 2}L${x + 12} ${y + 6}`, 0.5),
+];
+
+/** A hind foot: the sole and three round toes at the front. */
+const foot = (x: number, w: number) => [
+  el('base', x, -11, w, 11),
+  sub(ci('base', x + w - 4, -9, 7), 0.4),
+  sub(ci('base', x + w - 14, -6, 7), 0.4),
+  sub(ci('base', x + w - 24, -5, 6), 0.4),
+];
+
+/** A dense bushy tail along [x, y, r] points with fur tufts on its outer edge. */
+const tail = (pts: [number, number, number][], tufts: [XY, XY, number][]) => [
+  pa('second', tube(pts)),
+  ...tufts.map(([b, t, s]) => sub(tuft('second', b, t, 3, s), 0.45)),
+];
 
 const snugcheek = form({
   id: 'snugcheek',
@@ -67,49 +91,43 @@ const snugcheek = form({
       { ...fur, role: 'feature' },
       ...tail(
         [
-          [-56, -40, 18],
-          [-92, -86, 24],
-          [-96, -146, 28],
-          [-66, -190, 28],
-          [-26, -204, 24],
+          [-56, -48, 14],
+          [-94, -84, 19],
+          [-106, -132, 21],
+          [-92, -174, 18],
+          [-66, -192, 13],
         ],
-        [-34, -200],
-        [8, -222],
-        46,
+        [
+          [[-108, -100], [-130, -96], 26],
+          [[-114, -146], [-136, -156], 26],
+          [[-82, -192], [-90, -214], 24],
+        ],
       ),
-      lw('M-80 -100Q-94 -140 -70 -172', 0.6),
+      lw('M-90 -100Q-100 -136 -84 -166', 0.6),
     ),
-    pc('earF', 'earF', 2, ...ear(4, -176, 26, 30, 20)),
-    pc(
-      'feet',
-      'legBN',
-      3,
-      el('base', -34, -12, 26, 12),
-      el('base', 40, -12, 28, 12),
-      lw('M58 -20L60 -4', 0.6),
-      lw('M48 -22L50 -4', 0.6),
-    ),
+    pc('earF', 'earF', 2, ...ear(-6, -166, 20, 22, -10)),
+    pc('feetF', 'legBN', 2, el('base', -36, -11, 28, 11)),
     px(
       'body',
       'body',
-      4,
-      fur,
-      ci('base', 0, -94, 82),
-      mk(
-        pa('second', 'M-82 -94C-82 -150 -44 -180 6 -176C-30 -150 -44 -110 -40 -60C-60 -52 -80 -66 -82 -94Z'),
-      ),
+      3,
+      { ...fur, belly: { fill: 'extra', depth: 0.42 } },
+      ci('base', 0, -94, 80),
+      mk(pa('second', 'M-80 -96C-80 -146 -46 -176 0 -174C-30 -150 -42 -112 -38 -62C-58 -56 -78 -70 -80 -96Z')),
+      sub(tuft('base', [-60, -40], [-74, -24], 3, 30), 0.45),
+      sub(tuft('base', [-70, -130], [-88, -138], 3, 28), 0.45),
     ),
-    pc('ear', 'earN', 5, ...ear(44, -168, 26, 30, 34)),
+    pc('feet', 'legBN', 4, ...foot(28, 30)),
+    pc('ear', 'earN', 5, ...ear(28, -164, 20, 22, 20)),
     px(
       'cheek',
       'head',
       6,
       { ...fur, role: 'hook' },
-      el('base', 66, -74, 50, 44, 8),
-      sub(tuft('base', [52, -40], [50, -22], 3, 36), 0.45),
-      ...kernels([
-        [104, -92, 30],
-        [96, -88, 70],
+      ...pouch(64, -74, 56, 48, 8, [
+        [104, -98, 20],
+        [98, -92, 60],
+        [108, -90, -10],
       ]),
     ),
     px(
@@ -117,35 +135,29 @@ const snugcheek = form({
       'head',
       7,
       fur,
-      sub(el('base', 94, -110, 24, 17, 10), 0.5),
-      sub(el('extra', 114, -108, 9, 7.5), 0.4),
-      lw('M108 -98Q100 -94 92 -98', 0.6),
+      sub(el('base', 90, -114, 22, 17, 6), 0.5),
+      sub(el('second', 106, -116, 9, 8), 0.4),
+      lw('M104 -104Q98 -100 92 -103', 0.6),
     ),
-    pc(
-      'paws',
-      'legFN',
-      8,
-      sub(el('base', 30, -38, 14, 11, -20), 0.5),
-      sub(el('base', 52, -30, 14, 11, -10), 0.5),
-    ),
+    pc('paws', 'legFN', 8, ...paw(108, -64, -20), ...paw(100, -38, -10)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [42, -116],
-      [72, -114],
+      [38, -122],
+      [70, -120],
     ],
-    size: 32,
+    size: 38,
   },
-  head: [40, -110],
-  mouth: [96, -90],
+  head: [40, -112],
+  mouth: [100, -100],
   center: [0, -94],
   motion: motion('bob', 'pounce', 0.5, 0.04),
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
-  hook: 'a huge round cheek pouch stuffed with grain on a cream ball of fur, a cinnamon tail curled over the back',
+  hook: 'a huge taut cheek pouch stuffed with grain, paws pressed to it, on a cream ball of fur',
   batch: 'P13',
-  k: 0.94,
-  dx: -4,
+  k: 0.96,
+  dx: -2,
 });
 
 const stashcheek = form({
@@ -156,86 +168,85 @@ const stashcheek = form({
   palette,
   surface: 'fur',
   pieces: [
+    pc('earF', 'earF', 1, ...ear(-14, -206, 20, 22, -10)),
+    pc('cheekF', 'head', 1, el('base', 116, -138, 30, 34, 0)),
+    pc('feetF', 'legBN', 2, el('base', -40, -11, 30, 11)),
     px(
-      'tail',
-      'tail1',
-      1,
-      { ...fur, role: 'feature' },
-      ...tail(
-        [
-          [-66, -52, 20],
-          [-108, -124, 30],
-          [-86, -212, 36],
-          [-10, -248, 36],
-          [70, -228, 30],
-          [112, -192, 22],
-        ],
-        [114, -190],
-        [126, -150],
-        40,
-      ),
-      lw('M-92 -128Q-96 -184 -62 -214', 0.6),
-      lw('M-20 -228Q24 -232 54 -214', 0.6),
-    ),
-    pc('earF', 'earF', 2, ...ear(0, -176, 24, 28, 14)),
-    pc('cheekF', 'head', 3, el('base', 116, -96, 30, 34, 0)),
-    pc(
-      'feet',
-      'legBN',
+      'body',
+      'body',
       3,
-      el('base', -40, -13, 30, 13),
-      el('base', 36, -13, 30, 13),
-      lw('M56 -22L58 -4', 0.6),
-      lw('M44 -24L46 -4', 0.6),
+      { ...fur, belly: { fill: 'extra', depth: 0.4 } },
+      pa(
+        'base',
+        'M-80 -84C-86 -150 -50 -204 4 -204C56 -204 82 -160 78 -96C76 -40 50 -10 0 -10C-50 -10 -76 -36 -80 -84Z',
+      ),
+      mk(pa('second', 'M-82 -90C-84 -150 -50 -200 -4 -202C-36 -170 -46 -124 -42 -64C-60 -58 -80 -66 -82 -90Z')),
+      sub(tuft('base', [-74, -150], [-92, -158], 3, 28), 0.45),
     ),
-    px('body', 'body', 4, fur, ci('base', -4, -98, 86)),
-    pc('ear', 'earN', 5, ...ear(40, -170, 24, 28, 30)),
+    pc('ear', 'earN', 4, ...ear(24, -206, 20, 22, 20)),
     px(
       'cheek',
       'head',
-      6,
+      5,
       { ...fur, role: 'hook' },
-      el('base', 66, -64, 56, 48, 8),
-      sub(tuft('base', [50, -24], [48, -8], 3, 36), 0.45),
-      ...kernels([
-        [112, -92, 30],
-        [104, -86, 70],
+      ...pouch(66, -112, 62, 54, 6, [
+        [108, -140, 20],
+        [102, -134, 60],
+        [114, -130, -12],
       ]),
     ),
     px(
       'face',
       'head',
-      7,
+      6,
       fur,
-      sub(el('base', 98, -118, 24, 17, 10), 0.5),
-      sub(el('extra', 118, -116, 9, 7.5), 0.4),
-      lw('M112 -106Q104 -102 96 -106', 0.6),
+      sub(el('base', 92, -154, 22, 17, 6), 0.5),
+      sub(el('second', 108, -156, 9, 8), 0.4),
+      lw('M106 -144Q100 -140 94 -143', 0.6),
     ),
-    pc(
-      'paws',
-      'legFN',
-      8,
-      sub(el('base', 108, -64, 13, 16, 10), 0.5),
-      sub(el('base', 100, -40, 13, 16, 10), 0.5),
+    px(
+      'tail',
+      'tail1',
+      7,
+      { ...fur, role: 'feature' },
+      ...tail(
+        [
+          [-74, -100, 16],
+          [-86, -52, 24],
+          [-50, -20, 26],
+          [10, -14, 26],
+          [58, -26, 22],
+          [80, -50, 16],
+        ],
+        [
+          [[-96, -70], [-120, -66], 28],
+          [[-60, -2], [-70, 14], 30],
+          [[20, 4], [22, 20], 30],
+          [[84, -60], [98, -82], 24],
+        ],
+      ),
+      lw('M-70 -40Q-30 -30 20 -32', 0.6),
     ),
+    pc('feet', 'legBN', 8, ...foot(78, 26)),
+    pc('paws', 'legFN', 9, ...paw(118, -110, -20), ...paw(110, -82, -10)),
   ],
   eyes: {
     style: 'bead',
     at: [
-      [46, -130],
-      [76, -128],
+      [40, -164],
+      [72, -162],
     ],
-    size: 30,
+    size: 36,
   },
-  head: [44, -118],
-  mouth: [108, -100],
-  center: [0, -98],
+  head: [44, -154],
+  mouth: [102, -142],
+  center: [0, -100],
   motion: motion('bob', 'slam', 0.45, 0.035),
   anatomy: ['legs', 'tail', 'jaws', 'hands'],
-  hook: 'both grain-stuffed cheeks bulging past the face, paws pressed to them, under a tail as big as the body arching overhead',
+  hook: 'both taut grain-stuffed cheeks bulging past the face, paws pressed to them, the bushy tail wrapped round like a blanket',
   batch: 'P13',
-  k: 0.8,
-  dx: -2,
+  k: 0.92,
+  dx: -6,
 });
 
 export default {

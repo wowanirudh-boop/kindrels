@@ -91,7 +91,7 @@ const strataclaw = form({
       4,
       { surface: 'stone', role: 'hook' },
       // Hide breaking into rock: bands follow the back, the top one rising into a cliff over the shoulders.
-      band('second', -3, 64, 0, 6),
+      band('second', -3, 58, 0, 6),
       po('second', -36, -178, -24, -198, -6, -200, 2, -222, 22, -220, 30, -200, 48, -192, 50, -176, 6, -184),
       sub(band('accent', 18, 32, 0, 6), 0.45),
       sub(band('base', 44, 58, 0, 5), 0.45),
@@ -126,15 +126,15 @@ const strataclaw = form({
       ...claws(
         'accent',
         [
-          [116, -42],
-          [122, -32],
+          [112, -48],
+          [120, -35],
           [122, -22],
         ],
-        44,
-        4,
+        48,
+        6,
         0.3,
       ),
-      lw('M122 -42Q142 -40 156 -30M128 -31Q148 -28 160 -17', 0.6),
+      lw('M118 -48Q140 -46 156 -36M126 -35Q148 -32 164 -22', 0.6),
     ),
     px(
       'head',
@@ -163,8 +163,8 @@ const strataclaw = form({
   motion: motion('breathe', 'slam', 0.25, 0.02),
   anatomy: ['legs', 'jaws', 'claws', 'tail'],
   hook: 'its own back hide breaking into a cliff of banded ochre and slate strata with copper ore seams, highest over the shoulder hump',
-  k: 0.8,
-  dx: -12,
+  k: 0.79,
+  dx: -14,
 });
 
 export default {
