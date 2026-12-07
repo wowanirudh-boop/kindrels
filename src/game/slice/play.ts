@@ -17,6 +17,7 @@ import type { StoryState } from '../../contracts/story';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
 import { BattleView } from '../battle/view';
+import { createEndgamePort } from '../endgame/play';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
@@ -100,9 +101,23 @@ function inventoryOf(g: SliceGame): WorldInventory {
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);
-  const storyPlay = new StoryPlay(g);
+  const storyPlay = new StoryPlay(g, {
+    // The World Arena and the endgame hub (I7, src/game/endgame) open from the story.
+    endgame: createEndgamePort({
+      game,
+      g,
+      worldKey: WORLD_SCENE_KEY,
+      ...(o.speed !== undefined ? { speed: o.speed } : {}),
+      save: () => saveNow(),
+      onBattle: (on) => {
+        inBattle = on;
+        hud?.setVisible(!on);
+      },
+    }),
+    openEndgame: storyStart?.endgame === true,
+  });
   const cache = new AreaCache(withSlicePlacements(contentAreaSources()));
-  if (storyStart) {
+  if (storyStart?.areaId) {
     const spawn = cache.get(storyStart.areaId)?.spawn;
     if (spawn)
       g.world.set({
@@ -233,11 +248,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       systems = s;
       playChapter0(s, start.areaId);
       storyPlay.onArea(cache.get(start.areaId)?.meta.regionId);
-      if (storyStart) s.scripts.enterArea(start.areaId);
+      if (storyStart?.areaId) s.scripts.enterArea(start.areaId);
       hud = createSliceHud({
         game: g,
         busy: () => s.busy() || inBattle,
         save: () => saveNow(),
+        extras: () => storyPlay.menuExtras(),
         ...(o.quit ? { quit: o.quit } : {}),
       });
       // Autosave on every area change (after the systems record the visit).
@@ -298,7 +314,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
 
 /** The story test hooks (`&chapter=`, `&storyRegion=`, `&endgame=`; test builds only), once. */
 let storyHooksApplied = false;
-function storyTestStart(g: SliceGame): { areaId: string } | null {
+function storyTestStart(g: SliceGame): { areaId?: string; endgame?: boolean } | null {
   if (!__TEST_HOOKS__ || typeof location === 'undefined' || storyHooksApplied) return null;
   storyHooksApplied = true;
   return applyStoryTestHooks(g, readStoryTestHooks(location.search));

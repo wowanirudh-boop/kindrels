@@ -50,6 +50,8 @@ export interface StoryEndgamePort {
 
 export interface StoryPlayOptions {
   endgame?: StoryEndgamePort;
+  /** Opens the endgame hub once the world starts (the `&endgame=1` hook). */
+  openEndgame?: boolean;
 }
 
 /** The area a region's first scene plays in, with its trigger, or null. */
@@ -82,10 +84,13 @@ export function readStoryTestHooks(search: string): StoryTestHooks {
  * Applies the test hooks to a new game's save; returns the area to start in when a hook moves
  * the player (its first scene should play at once), else null.
  */
-export function applyStoryTestHooks(g: SliceGame, h: StoryTestHooks): { areaId: string } | null {
+export function applyStoryTestHooks(
+  g: SliceGame,
+  h: StoryTestHooks,
+): { areaId?: string; endgame?: boolean } | null {
   if (h.endgame) {
     advanceToEndgame(g);
-    return null;
+    return { endgame: true };
   }
   const advanced = h.chapter !== null && h.chapter >= 6 && h.chapter <= 8;
   if (h.chapter !== null) advanceStory(g, { count: countForChapter(h.chapter), finalHub: false });
@@ -140,6 +145,23 @@ export class StoryPlay {
       await this.o.endgame?.hub();
     });
     this.story.sync();
+    if (this.o.openEndgame)
+      void scripts.run([{ cmd: OPEN_ENDGAME_COMMAND }], { region: 'hub', source: 'story:endgame' });
+  }
+
+  /** Menu entries: the endgame hub, once the World Arena has opened. */
+  menuExtras(): { label: string; id: string; onPress(): void }[] {
+    const f = this.g.flags.get() as Record<string, boolean | number>;
+    if (f['hub-chapter-9-done'] !== true || !this.o.endgame || !this.scripts) return [];
+    const s = this.scripts;
+    return [
+      {
+        label: 'Atlas board',
+        id: 'endgame',
+        onPress: () =>
+          void s.run([{ cmd: OPEN_ENDGAME_COMMAND }], { region: 'hub', source: 'story:endgame' }),
+      },
+    ];
   }
 
   /** On every area change (and on start): sync, then the hub's due story if this is the hub. */
