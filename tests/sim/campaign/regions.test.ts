@@ -12,6 +12,7 @@ import { allHabitats, hallOfTrainer, regionPack, regionPacks } from '../../../sr
 import {
   campaignPlacements,
   campaignTrainerTriggers,
+  npcOf,
   placedTrainers,
 } from '../../../src/game/campaign/trainers';
 import { withCampaignPlacements } from '../../../src/game/campaign/world';
@@ -54,14 +55,18 @@ describe('region packs', () => {
     const ids = placed.map((t) => t.def.id);
     expect(new Set(ids).size).toBe(ids.length);
     const triggers = campaignTrainerTriggers();
-    expect(triggers.map((t) => t.target).sort()).toEqual([...ids].sort());
-    const tiled = placed.filter((t) => t.placement.x !== undefined);
+    const objectIds = placed.map((t) => npcOf(t.def.id, t.placement));
+    expect(triggers.map((t) => t.target).sort()).toEqual([...objectIds].sort());
+    // Trainers who are a person the world placed (`npcId`) get no NPC of their own.
+    const tiled = placed.filter((t) => t.placement.x !== undefined && !t.placement.npcId);
     expect([...campaignPlacements().values()].flat().length).toBe(tiled.length);
     // Trainers placed by area only (the Fjord Isles) get a free tile when laid over the areas.
     const laid = withCampaignPlacements(areas);
     for (const t of placed)
       expect(
-        (laid.get(t.placement.areaId)?.objects ?? []).some((o) => (o as { id?: string }).id === t.def.id),
+        (laid.get(t.placement.areaId)?.objects ?? []).some(
+          (o) => (o as { id?: string }).id === npcOf(t.def.id, t.placement),
+        ),
       ).toBe(true);
   });
 

@@ -12,6 +12,7 @@ import type { ContentDb } from '../../contracts/content';
 import type { AreaId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef } from '../../contracts/world';
 import type { TriggerDef } from '../../engine/script';
+import type { CompiledArea } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
 import { healerFor, SLICE_HEALERS } from '../slice/world';
@@ -20,10 +21,18 @@ import type { CampaignDeps } from './deps';
 
 export type { CampaignDeps } from './deps';
 
+import { registerTrainers } from '../world/render/actors/stage';
+import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
-import { allHabitats, regionPack, regionPacks } from './regions';
-import { campaignTrainerTriggers, HALL_COMMAND, speakerOf } from './trainers';
+import { allHabitats, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
+import {
+  aliasedTrainers,
+  campaignSightTriggers,
+  campaignTrainerTriggers,
+  HALL_COMMAND,
+  speakerOf,
+} from './trainers';
 import { allRegionTriggers, allTravelItems, digTableOf, withCampaignPlacements } from './world';
 
 /** A trigger from any source; the script engine takes them as they are. */
@@ -39,6 +48,8 @@ export interface CampaignWorldInputs {
   hubTriggers(hub: readonly AnyTrigger[]): TriggerDef[];
   areaSources<S extends { objects?: readonly unknown[] }>(sources: Map<string, S>): Map<string, S>;
   digTable(regionId: RegionId | string | undefined): DigTable;
+  /** The region trainers' sight-line challenges, read from the compiled areas. */
+  sightTriggers(lookup: (areaId: string) => CompiledArea | undefined): TriggerDef[];
 }
 
 /** The world inputs; `db` filters the wild tables to catalog forms. */
@@ -58,6 +69,7 @@ export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorl
     },
     areaSources: withCampaignPlacements,
     digTable: digTableOf,
+    sightTriggers: (lookup) => campaignSightTriggers(lookup) as unknown as TriggerDef[],
   };
 }
 
@@ -129,6 +141,10 @@ export function campaignAreaEntered(g: SliceGame, areaId: string): void {
 
 /** Registers every campaign command on a fresh world systems instance. */
 export function registerCampaign(d: CampaignDeps): void {
+  // Trainers who are a person the world already placed are dressed as that trainer (C1's stage).
+  registerTrainers(
+    aliasedTrainers().map(({ def, npcId }) => ({ ...trainerInfo(def, hallOf(def.id)), id: npcId })),
+  );
   registerHallCommand(d);
   registerDesk(d);
   registerChampionship(d);

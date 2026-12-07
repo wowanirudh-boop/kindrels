@@ -230,6 +230,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         triggers: [
           ...campaign.hubTriggers(HUB_TRIGGERS),
           ...campaign.triggers,
+          // The region trainers' sight-line challenges (I6), from the areas as laid out.
+          ...campaign.sightTriggers((id) => cache.get(id)),
           ...SLICE_TRIGGERS,
           // Every region's story scenes at their hooks (I7); an arrival offers the partner (I5).
           ...storyPlay.triggers(),
