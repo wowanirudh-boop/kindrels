@@ -1,11 +1,9 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
   el,
   form,
-  lf,
   limb,
   lw,
   mk,
