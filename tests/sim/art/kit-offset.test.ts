@@ -55,18 +55,12 @@ describe('form() offset on path strings', () => {
 
 /** The forms whose reviewed art was drawn under the old rule (their renders depend on it). */
 const LEGACY_OFFSET_FORMS = [
-  'charsnout',
-  'chartusk',
-  'croptusk',
   'dawnstilt',
-  'dockpinch',
-  'dockrivet',
   'jaspermaw',
   'jaspernight',
   'jaspling',
   'lampcrown',
   'lyngdrone',
-  'mantlegrip',
   'meandrel',
   'mossnip',
   'mosstalon',
@@ -84,7 +78,7 @@ const LEGACY_OFFSET_FORMS = [
 ];
 
 describe('legacyOffset', () => {
-  it('is used only by the families of the 26 pinned forms, and only in art files', () => {
+  it('is used only by the families of the 20 pinned forms, and only in art files', () => {
     const root = 'content/families';
     const users = readdirSync(root).filter((f) => {
       try {
@@ -94,13 +88,10 @@ describe('legacyOffset', () => {
       }
     });
     expect(users.sort()).toEqual([
-      'charlug',
       'dawnsprig',
-      'dockpinch',
       'jaspling',
       'lampip',
       'lyngdrone',
-      'mantlegrip',
       'meandrel',
       'mossnip',
       'moxidart',
@@ -114,7 +105,6 @@ describe('legacyOffset', () => {
       const s = readFileSync(`${root}/${f}/art.ts`, 'utf8');
       return [...s.matchAll(/id: '([a-z-]+)',\n\s+legacyOffset: true/g)].map((m) => m[1]);
     });
-    // chartusk and croptusk share charlug's boar() helper, which sets the flag for both.
-    expect([...forms, 'chartusk', 'croptusk'].sort()).toEqual([...LEGACY_OFFSET_FORMS].sort());
+    expect([...forms].sort()).toEqual([...LEGACY_OFFSET_FORMS].sort());
   });
 });

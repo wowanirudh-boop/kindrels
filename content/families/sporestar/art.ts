@@ -19,7 +19,7 @@ import {
 type XY = [number, number];
 const family = "sporestar";
 const batch = "T23d";
-/** Warm ochre hide, cream star spots and belly, moss-green spine fringe, slate-blue display throat. */
+/** Warm ochre hide, cream star spots and belly, moss-green spine fringe, deep blue display throat. */
 const palette = {
   base: "#B98A4E",
   second: "#EFDDBC",
@@ -279,7 +279,7 @@ const sporegrove = form({
   dx: 4,
   motion: motion("breathe", "lunge", 0.45, 0.03),
   anatomy: ["legs"],
-  hook: "reared up on straight forelegs mid head-bob, slate-blue throat flushed, a thick moss crest along its star-spotted back",
+  hook: "reared up on straight forelegs mid head-bob, deep blue throat flushed, a thick moss crest along its star-spotted back",
   batch,
 });
 
