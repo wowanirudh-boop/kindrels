@@ -44,13 +44,14 @@ function wispTrail(a: XY, b: XY, len: number, angle: number, n = 3, curl = 0.4):
  */
 function leg(h: XY, k: XY, f: XY, r: number): Prim[] {
   const d = Math.sign(f[0] - h[0]) || 1;
-  const a: XY = [R(k[0] + (f[0] - k[0]) * 0.55 + d * 10), R(k[1] + (f[1] - k[1]) * 0.55)];
+  const a: XY = [R(k[0] + (f[0] - k[0]) * 0.62 + d * 8), R(k[1] + (f[1] - k[1]) * 0.6)];
+  const tip: XY = [f[0], -4];
   return [
     ca('base', ...h, ...k, r * 1.15, r * 0.9),
-    sub(ca('base', ...k, ...a, r * 0.85, r * 0.68), 0.45),
-    sub(ca('second', ...a, ...f, Math.max(5.4, r * 0.6), 5.2), 0.45),
-    sub(ci('second', ...k, Math.max(5.4, r * 0.62)), 0.4),
-    sub(ci('second', ...a, Math.max(5.4, r * 0.5)), 0.4),
+    sub(ca('base', ...k, ...a, r * 0.85, Math.max(6, r * 0.66)), 0.45),
+    sub(lf('second', ...a, ...tip, Math.max(12, r * 1.25), d * 4), 0.45),
+    sub(ci('second', ...k, Math.max(6, r * 0.62)), 0.4),
+    sub(ci('second', ...a, Math.max(6, r * 0.55)), 0.4),
   ];
 }
 
@@ -114,7 +115,7 @@ const jinxnip = form({
   palette,
   surface: 'chitin',
   pieces: [
-    px('veil', 'tail1', 2.5, { role: 'feature', surface: 'gel' }, wispTrail([-58, -82], [-50, -48], 56, 150)),
+    px('veil', 'tail1', 2.5, { role: 'feature', surface: 'gel' }, wispTrail([-60, -84], [-52, -50], 70, 168)),
     pc(
       'legsF',
       'legBF',
@@ -167,7 +168,7 @@ const jinxstilt = form({
       'tail1',
       2.5,
       { role: 'feature', surface: 'gel' },
-      wispTrail([-82, -96], [-70, -54], 70, 150, 4),
+      wispTrail([-84, -98], [-72, -56], 84, 166, 4),
     ),
     pc(
       'legsF',
@@ -177,13 +178,13 @@ const jinxstilt = form({
       ...leg([12, -86], [58, -152], [84, -2], 10),
     ),
     pc('clawF', 'armF', 2, ...cheliped([20, -108], [14, -164], [26, -206], 1, -100)),
-    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -88, 1.4, -18)),
+    px('body', 'body', 3, { surface: 'chitin', role: 'hook' }, ...shell(-14, -90, 1.55, -18)),
     pc(
       'legs',
       'legBN',
       4,
-      ...leg([-44, -70], [-96, -142], [-112, -2], 11),
-      ...leg([-2, -66], [42, -134], [104, -2], 11),
+      ...leg([-44, -70], [-90, -142], [-100, -2], 11),
+      ...leg([-2, -66], [42, -134], [94, -2], 11),
     ),
     pc('eyes', 'head', 6, ...stalks([30, -112], [42, -114], 22)),
     pc('claw', 'armN', 5, ...cheliped([44, -98], [90, -138], [104, -190], 1.15, -66)),

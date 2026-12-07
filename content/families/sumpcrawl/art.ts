@@ -23,8 +23,9 @@ function walk(xs: number[], y: number, back: number, fore: number): { near: Prim
   xs.forEach((x, i) => {
     const dx = -back + ((back + fore) * i) / (xs.length - 1);
     const h = Math.abs(xs[1]! - xs[0]!) / 2;
-    near.push(limb('base', [x, y], [r1(x + dx * 0.55), y + 3], [r1(x + dx * 1.15), -5.2]));
-    far.push(limb('second', [x + h, y - 4], [r1(x + h + dx * 0.6), y - 1], [r1(x + h + dx * 1.2), -5.2]));
+    const sep = (q: Prim) => (i ? sub(q, 0.5) : q);
+    near.push(sep(limb('base', [x, y], [r1(x + dx * 0.55), y + 3], [r1(x + dx * 1.15), -5.2])));
+    far.push(sep(limb('second', [x + h, y - 4], [r1(x + h + dx * 0.6), y - 1], [r1(x + h + dx * 1.2), -5.2])));
   });
   return { near, far };
 }
@@ -67,7 +68,7 @@ const glands = (at: XY[], r: number, drip?: XY): Prim[] => [
   ...(drip ? [sub(lf('extra', drip[0], drip[1], drip[0] + 3, drip[1] + 18, 12, 0), 0.4)] : []),
 ];
 
-const bands = { kind: 'bands', fill: 'second', n: 11, size: 0.14 } as const;
+const bands = { kind: 'bands', fill: 'second', n: 10, size: 0.2 } as const;
 
 /* ------------------------------------- stage 1: a long, low, flat centipede on many legs */
 
@@ -134,7 +135,7 @@ const sumpcrawl = form({
       'head',
       6,
       { surface: 'chitin' },
-      limb('second', [82, -44], [90, -72], [96, -106]),
+      limb('second', [82, -44], [90, -74], [96, -110]),
       limb('second', [88, -44], [102, -68], [114, -92]),
       ...head(78, -36, 1, 4, false),
     ),
@@ -167,7 +168,10 @@ const legs2 = walk(
 );
 /** Legs held out from the reared column, bent at the knee, grasping forward. */
 const held = (ys: number[], x: number, fill: 'base' | 'second', o: number) =>
-  ys.map((y) => limb(fill, [x + o, y], [x + 24 + o, y - 4], [x + 34 + o, y + 10]));
+  ys.map((y, i) => {
+    const q = limb(fill, [x + o, y], [x + 24 + o, y - 4], [x + 34 + o, y + 10]);
+    return i ? sub(q, 0.5) : q;
+  });
 
 const sumpmaw = form({
   id: 'sumpmaw',
