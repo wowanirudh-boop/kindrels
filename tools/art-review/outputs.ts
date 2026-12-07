@@ -3,7 +3,7 @@ import { catalogSheets } from './catalog';
 import { packet, sheets } from './packet';
 import { lintReport, preview } from './pages';
 import { pilotBSheets } from './pilotb';
-import { stageTsv } from './stage-report';
+import { stageSheet, stageTsv } from './stage-report';
 
 export interface Output {
   name: string;
@@ -19,6 +19,8 @@ export function outputs(page: string, arg: string): Output[] {
   if (page === 'preview') return [{ name: `preview-${arg}`, html: preview(arg), png: true }];
   if (page === 'lint') return [{ name: 'lint', html: lintReport(arg), png: false, text: true }];
   if (page === 'stages') return [{ name: 'stages', html: stageTsv(), png: false, text: true }];
+  if (page === 'stage-sheet')
+    return [{ name: `stages-${arg.split(',')[0]}`, html: stageSheet(arg), png: true, width: 1100 }];
   if (page === 'packet')
     return [
       { name: 'review', html: packet(), png: false },

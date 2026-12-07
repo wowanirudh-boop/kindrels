@@ -1,5 +1,6 @@
 /** Text reports for the stage-distinctness lint: every consecutive stage pair, with its features. */
 import { chains, families } from './collect';
+import { doc, esc, icon } from './pages';
 import { familyFlatness, STAGE_LINT, stagePairs } from './stages';
 
 /** One row per consecutive stage pair: family, from, to, features, score, and the family's flag. */
@@ -36,4 +37,30 @@ export function stageOffenders(): { family: string; score: number }[] {
     .map((f) => ({ family: f.id, score: familyFlatness(stagePairs(f.arts, chains(f.brief))) }))
     .filter((x) => x.score > STAGE_LINT.threshold)
     .sort((a, b) => b.score - a.score);
+}
+
+/**
+ * A compact stage sheet for a comma-separated list of families: one row per family, each stage at
+ * 120 px, then the 48 px icons, then the 48 px silhouettes, with the family's stage score.
+ */
+export function stageSheet(list: string): string {
+  const want = list.split(',').filter(Boolean);
+  const byId = new Map(families().map((f) => [f.id, f]));
+  const rows = want.map((id) => {
+    const f = byId.get(id);
+    if (!f) return `<div class="r"><b>${esc(id)}</b> (missing)</div>`;
+    const score = f.arts.length > 1 ? familyFlatness(stagePairs(f.arts, chains(f.brief))) : 0;
+    const names = f.brief.stages.map((s) => `${s.name} ${s.types.join('/')}`);
+    const cards = f.arts.map((a, i) => `<span class="c">${icon(a, 120)}<i>${esc(names[i] ?? '')}</i></span>`);
+    return `<div class="r"><div class="m"><b>${esc(id)}</b><br>stage score ${score.toFixed(2)}${
+      score > STAGE_LINT.threshold ? ' (flat)' : ''
+    }</div>${cards.join('')}<span class="c"><span class="i">${f.arts.map((a) => icon(a, 48)).join('')}</span><span class="i">${f.arts
+      .map((a) => icon(a, 48, { sil: true }))
+      .join('')}</span></span></div>`;
+  });
+  return doc(
+    'stages',
+    rows.join(''),
+    '.r{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #ccc;padding:4px 0}.m{width:120px;font-size:11px}.c{display:inline-flex;flex-direction:column;align-items:center;font-size:10px}.c i{font-style:normal}.i{display:flex;gap:2px}',
+  );
 }
