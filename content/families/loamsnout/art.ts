@@ -69,7 +69,10 @@ function hand(
     ? [
         ca('base', sh[0], sh[1], elbow[0], elbow[1], t * 1.15, t),
         sub(ca('base', elbow[0], elbow[1], wr[0], wr[1], t, t * 0.85), 0.5),
-        sub(tuft('base', elbow, [elbow[0] - t * 1.3, elbow[1] + t * 0.4], 3, t * 1.2), 0.45),
+        lw(
+          `M${r1(elbow[0] - t * 0.6)} ${r1(elbow[1] - t * 0.5)}Q${r1(elbow[0] - t * 0.9)} ${r1(elbow[1] + t * 0.2)} ${r1(elbow[0] - t * 0.3)} ${r1(elbow[1] + t * 0.8)}`,
+          0.6,
+        ),
       ]
     : [ca('base', sh[0], sh[1], wr[0], wr[1], t, t * 0.85)];
   out.push(
@@ -82,8 +85,8 @@ function hand(
   const pts: XY[] = [];
   if (ang < 20) {
     // Planted on the ground: claws in a row along the front of the sole, raking down and forward.
-    for (let i = 0; i < n; i++) pts.push([r1(cx + pw * (0.05 + (0.9 * i) / n)), r1(cy + ph * 0.45 - i * 2)]);
-    out.push(...claws('accent', pts, cl * 0.8, 35, 0.3));
+    for (let i = 0; i < 3; i++) pts.push([r1(cx + pw * (0.25 + 0.45 * i)), r1(cy + ph * (0.1 + 0.2 * i))]);
+    out.push(...claws('accent', pts, cl * 0.85, 38, 0.4));
     return out;
   }
   for (let i = 0; i < n; i++) {
@@ -134,7 +137,7 @@ const tail = (a: XY, b: XY, t: number) =>
     'tail1',
     2,
     ca('base', a[0], a[1], b[0], b[1], t, 7),
-    sub(tuft('base', b, [b[0] - 14, b[1] - 8], 3, 14), 0.45),
+    sub(tuft('base', b, [b[0] - 12, b[1] - 10], 2, 12), 0.45),
   );
 
 /** Earth packed in the shoulder fur: velvet locks with ochre clods and dark stones caught in them. */
@@ -299,9 +302,9 @@ const loamhulk = form({
         [[30, -182], [40, -204], 24],
       ],
       [
-        [-46, -148, -40, -166, -26, -172, -12, -164, -10, -150, -26, -142],
-        [-4, -182, 4, -198, 20, -202, 32, -192, 28, -178, 12, -174],
-        [40, -172, 50, -186, 64, -182, 70, -168, 60, -156, 46, -158],
+        [-48, -146, -44, -164, -32, -168, -24, -176, -10, -166, -12, -152, -28, -140],
+        [-6, -180, 0, -194, 14, -196, 22, -206, 34, -194, 26, -180, 10, -172],
+        [40, -170, 46, -184, 58, -180, 70, -172, 66, -158, 54, -160, 44, -154],
       ],
       [[-2, -170, 8]],
     ),
@@ -328,7 +331,6 @@ const loamhulk = form({
   hook: 'a full ring of nose rays held low between huge shovel forelimbs, under a ruff of packed earth',
   k: 0.83,
   dx: -2,
-  dy: -4,
 });
 
 /** The leached hide: an acid crust with ragged edges and lumpy sulphur blisters set into it. */

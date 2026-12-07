@@ -10,6 +10,7 @@ import {
   mk,
   motion,
   pa,
+  po,
   provenance,
   px,
   sub,
@@ -17,7 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'lindhelm';
-/** Deep sea-green hide, a pale belly, steel crest and neck plates, dark teal flippers and fins. */
+/** Deep sea-green hide, a pale belly, steel crest and spine tips, dark teal flippers and fins. */
 const palette = { base: '#2F7A62', second: '#D7EAD0', accent: '#A3B4C0', extra: '#1D4A47' };
 const hide = { surface: 'glossy' } as const;
 type XY = [number, number];
@@ -39,11 +40,14 @@ const flipLeg = (hip: XY, knee: XY, ankle: XY, thigh: number, shin: number) => {
   ];
 };
 
-/** A steel scale plate on the back of the neck, its free edge pointing down the neck. */
-const plate = (x: number, y: number) => sub(lf('accent', x + 10, y - 10, x - 14, y + 18, 30, -3), 0.45);
+/** A dorsal fin spine rising from the back at (x, y), leaning back, with a steel tip. */
+const spine = (x: number, y: number, h: number) => [
+  lf('extra', x + 4, y + 10, x - h * 0.45, y - h, 26, -4),
+  sub(lf('accent', x - h * 0.3, y - h * 0.62, x - h * 0.45, y - h, 14, -2), 0.45),
+];
 
-/** A dorsal fin spine. */
-const fin = (x: number, y: number, tx: number, ty: number) => sub(lf('extra', x, y, tx, ty, 20, -4), 0.45);
+/** A seam across the pale underside (a belly scute) or across a flank plate. */
+const seam = (d: string) => lw(d, 0.7);
 
 const lindhelm = form({
   id: 'lindhelm',
@@ -58,98 +62,105 @@ const lindhelm = form({
       'legFF',
       1,
       hide,
-      ...flipLeg([22, -74], [34, -44], [28, -16], 15, 11),
-      ...flipLeg([-92, -72], [-108, -42], [-98, -16], 16, 11),
+      ...flipLeg([36, -82], [46, -48], [40, -16], 15, 12),
+      ...flipLeg([-100, -76], [-116, -44], [-106, -16], 16, 12),
     ),
     px(
       'tail',
       'tail1',
       2,
       hide,
-      fin(-70, -122, -96, -150),
-      fin(-30, -128, -52, -158),
-      fin(-104, -110, -128, -134),
       pa(
         'base',
         tube([
-          [-110, -82, 30],
-          [-156, -66, 22],
-          [-186, -84, 14],
-          [-196, -114, 9],
+          [-112, -86, 30],
+          [-160, -70, 22],
+          [-192, -92, 14],
+          [-202, -124, 9],
         ]),
       ),
-      sub(lf('extra', -196, -114, -230, -176, 50, -8), 0.45),
-      lw('M-200 -124Q-212 -146 -224 -164', 0.6),
+      sub(lf('extra', -200, -118, -228, -186, 52, -8), 0.45),
+      lw('M-202 -128Q-212 -152 -220 -172', 0.6),
     ),
     px(
       'body',
       'body',
       3,
-      { ...hide, belly: { fill: 'second', depth: 0.25 } },
-      // Body, shoulders and neck in one sweep, so the neck flows out of the chest up to the head.
+      { ...hide, role: 'feature' },
+      ...spine(-100, -126, 40),
+      ...spine(-68, -144, 50),
+      ...spine(-36, -152, 54),
+      ...spine(-6, -150, 50),
+      ...spine(16, -200, 44),
+      ...spine(22, -252, 38),
+      // Body, shoulders and an upright neck in one sweep.
       pa(
         'base',
-        'M-128 -98C-120 -160 -40 -170 2 -146C30 -132 40 -160 46 -196C52 -226 62 -248 78 -262L108 -244C100 -222 102 -192 100 -164C96 -122 86 -92 60 -72C30 -46 -60 -44 -100 -56C-118 -64 -128 -78 -124 -96Z',
+        'M-130 -96C-122 -150 -50 -164 -4 -150C14 -170 18 -230 26 -296L94 -286C86 -230 90 -170 92 -130C94 -96 80 -70 56 -60C20 -44 -70 -42 -108 -56C-124 -64 -134 -78 -130 -96Z',
       ),
       mk(
         pa(
           'second',
-          'M108 -244C100 -222 102 -192 100 -164C96 -122 86 -92 60 -72L46 -88C62 -116 64 -150 68 -184C70 -212 78 -234 92 -252Z',
+          'M94 -286C86 -230 90 -170 92 -130C94 -96 80 -70 56 -60C20 -44 -70 -42 -108 -56L-102 -74C-60 -64 10 -66 40 -82C60 -96 64 -116 66 -136C66 -180 62 -230 68 -286Z',
         ),
       ),
-      plate(74, -242),
-      plate(60, -220),
-      plate(52, -196),
-      plate(44, -170),
-      plate(30, -146),
-      lw('M62 -214Q78 -206 94 -214', 0.7),
-      lw('M56 -172Q72 -162 90 -170', 0.7),
-      lw('M44 -134Q64 -120 84 -126', 0.7),
-      lw('M-80 -122Q-60 -132 -40 -128', 0.7),
+      seam('M66 -250L90 -250'),
+      seam('M64 -210L88 -210'),
+      seam('M66 -170L90 -170'),
+      seam('M64 -132L92 -130'),
+      seam('M40 -82L50 -62'),
+      seam('M0 -68L4 -48'),
+      seam('M-40 -64L-40 -46'),
+      seam('M-80 -66L-84 -50'),
+      seam('M-96 -112Q-76 -124 -54 -120'),
+      seam('M-44 -126Q-22 -134 -2 -126'),
+      seam('M-74 -92Q-52 -102 -28 -96'),
     ),
     px(
       'legs',
       'legFN',
       4,
       hide,
-      ...flipLeg([44, -74], [58, -44], [52, -16], 17, 12),
-      ...flipLeg([-66, -70], [-86, -40], [-74, -16], 19, 12),
+      ...flipLeg([58, -80], [72, -48], [64, -16], 17, 13),
+      ...flipLeg([-74, -74], [-94, -42], [-82, -16], 20, 13),
     ),
     px(
       'head',
       'head',
       5,
       { ...hide, role: 'hook' },
-      el('base', 98, -258, 36, 24, 10),
-      sub(el('base', 128, -244, 26, 15, 14), 0.5),
-      sub(ci('extra', 142, -250, 8.5), 0.4),
-      ln('M148 -236Q128 -228 106 -240'),
-      // The steel crest grows from the skull: a brow ridge over the eye swept back into a blade.
+      el('base', 78, -314, 56, 38, 6),
+      sub(el('base', 126, -298, 38, 22, 10), 0.5),
+      sub(ci('extra', 152, -306, 7.5), 0.4),
+      sub(po('second', 120, -286, 128, -268, 136, -286), 0.4),
+      sub(po('second', 140, -284, 146, -268, 154, -284), 0.4),
+      ln('M162 -290Q130 -280 92 -292'),
+      // The steel brow blade grows from the skull: a ridge over the eye swept back into a blade.
       sub(
-        pa('accent', 'M124 -262Q104 -288 78 -280L34 -300Q54 -280 66 -254Q78 -262 90 -262Q106 -270 124 -262Z'),
+        pa('accent', 'M122 -332Q100 -360 66 -350L-4 -380Q30 -348 44 -320Q62 -332 82 -334Q104 -340 122 -332Z'),
         0.5,
       ),
-      lw('M100 -276Q74 -280 46 -294', 0.7),
+      lw('M100 -348Q64 -352 18 -370', 0.7),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [100, -258],
-      [116, -258],
+      [88, -324],
+      [110, -326],
     ],
-    size: 32,
+    size: 34,
     iris: 'accent',
   },
-  head: [100, -258],
-  mouth: [140, -236],
-  center: [-30, -94],
+  head: [84, -316],
+  mouth: [150, -288],
+  center: [-30, -100],
   k: 0.6,
-  dx: 26,
+  dx: 22,
   dy: -2,
   motion: motion('sway', 'strike', 0.3, 0.025),
   anatomy: ['legs', 'tail', 'jaws', 'fins', 'horns'],
-  hook: 'a steel crest grown from the skull, a brow ridge swept back into a long blade, over a plated raised neck',
+  hook: 'a big helmed head on an upright neck: a steel brow ridge swept back into a long blade',
 });
 
 export default {
