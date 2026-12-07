@@ -97,20 +97,81 @@ export interface FormSpec {
   dx?: number;
   /** Vertical shift applied after scaling (style v2). */
   dy?: number;
+  /**
+   * Keep the pre-fix offset on path strings: `dx`/`dy` added to every path number by position,
+   * which also shifts relative segments and the x/y alternation after H, V and A. Set only on the
+   * forms whose reviewed art was drawn that way, so the fix changes no render
+   * (tests/sim/art/kit-offset.test.ts lists them). Do not use it in new art.
+   */
+  legacyOffset?: boolean;
 }
 
 /** Indices of `d` that are angles, not lengths, per primitive kind. */
 const ANGLE_AT: Partial<Record<Prim['k'], number>> = { ellipse: 4, rrect: 5 };
 
-function scalePrim(p: Prim, k: number, dx: number, dy = 0): Prim {
-  if (typeof p.d === 'string') {
-    let i = 0;
-    const d = p.d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, (m) => {
-      const v = Number(m) * k + (i++ % 2 === 0 ? dx : dy);
-      return String(Math.round(v * 10) / 10);
-    });
-    return { ...p, d };
+/** Numbers each path command takes per repeat; the scale and offset rules follow the letter. */
+const PATH_ARGS: Record<string, number> = { M: 2, L: 2, T: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, A: 7, Z: 0 };
+const NUMBER = /-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/y;
+
+/**
+ * Scales a path string by k and shifts it by (dx, dy): absolute coordinates move, relative
+ * segments only scale, H takes the x shift and V the y shift, and arc radii scale while the
+ * rotation and flags stay as written. The text between numbers is kept as authored.
+ */
+export function transformPath(d: string, k: number, dx: number, dy: number): string {
+  const round = (v: number) => String(Math.round(v * 10) / 10);
+  let out = '';
+  let cmd = 'M';
+  let arg = 0;
+  let i = 0;
+  while (i < d.length) {
+    const c = d[i] as string;
+    if (/[MmLlTtHhVvCcSsQqAaZz]/.test(c)) {
+      cmd = c;
+      arg = 0;
+      out += c;
+      i++;
+      continue;
+    }
+    NUMBER.lastIndex = i;
+    const m = NUMBER.exec(d);
+    if (!m || m.index !== i) {
+      out += c;
+      i++;
+      continue;
+    }
+    const v = Number(m[0]);
+    const up = cmd.toUpperCase();
+    const n = PATH_ARGS[up] ?? 2;
+    const j = n ? arg % n : 0;
+    const rel = cmd !== up;
+    let w: number;
+    if (up === 'A') {
+      // rx ry rotation large-arc sweep x y
+      w = j < 2 ? v * k : j < 5 ? v : v * k + (rel ? 0 : j === 5 ? dx : dy);
+    } else if (up === 'H') w = v * k + (rel ? 0 : dx);
+    else if (up === 'V') w = v * k + (rel ? 0 : dy);
+    else w = v * k + (rel ? 0 : j % 2 === 0 ? dx : dy);
+    out += j >= 2 && j < 5 && up === 'A' ? m[0] : round(w);
+    arg++;
+    // After the first pair, M continues as L (m as l).
+    if (up === 'M' && arg === 2) cmd = cmd === 'M' ? 'L' : 'l';
+    i += m[0].length;
   }
+  return out;
+}
+
+/** The pre-fix rule, kept for `legacyOffset` forms: the offset lands on every number by position. */
+function legacyPath(d: string, k: number, dx: number, dy: number): string {
+  let i = 0;
+  return d.replace(/-?(?:\d+\.?\d*|\.\d+)/g, (m) => {
+    const v = Number(m) * k + (i++ % 2 === 0 ? dx : dy);
+    return String(Math.round(v * 10) / 10);
+  });
+}
+
+function scalePrim(p: Prim, k: number, dx: number, dy = 0, legacy = false): Prim {
+  if (typeof p.d === 'string') return { ...p, d: (legacy ? legacyPath : transformPath)(p.d, k, dx, dy) };
   const ang = ANGLE_AT[p.k];
   const pos = p.k === 'poly' || p.k === 'capsule' || p.k === 'leaf' ? 'xy' : 'c';
   const d = p.d.map((v, i) => {
@@ -136,7 +197,10 @@ export function form(s0: FormSpec): FormArt {
       ? s0
       : {
           ...s0,
-          pieces: s0.pieces.map((p) => ({ ...p, prims: p.prims.map((q) => scalePrim(q, k, dx, dy)) })),
+          pieces: s0.pieces.map((p) => ({
+            ...p,
+            prims: p.prims.map((q) => scalePrim(q, k, dx, dy, s0.legacyOffset === true)),
+          })),
           eyes: { ...s0.eyes, at: s0.eyes.at.map((a) => pt(a, k, dx, dy)), size: s0.eyes.size * k },
           head: pt(s0.head, k, dx, dy),
           mouth: pt(s0.mouth, k, dx, dy),

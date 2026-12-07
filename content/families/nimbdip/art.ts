@@ -30,7 +30,7 @@ const spots: MarkingSpec = {
   kind: 'spots',
   fill: 'accent',
   n: 5,
-  size: 0.07,
+  size: 0.09,
   seed: 3,
   area: [0, 0, 0.7, 0.7],
 };
@@ -105,11 +105,11 @@ const crest = (
  * longer, shaded darker underneath), each upper feather tipped in pale cloud white.
  */
 function stormCrest(x: number, y: number): Prim[] {
-  const out: Prim[] = [...feathers('extra', [x, y + 12], 168, 192, 3, 96, 26, { shrink: 0.15 })];
-  out.push(...feathers('extra', [x + 8, y], 186, 212, 3, 84, 26, { shrink: 0.2 }));
+  const out: Prim[] = [...feathers('extra', [x, y + 12], 168, 192, 3, 82, 24, { shrink: 0.15 })];
+  out.push(...feathers('extra', [x + 8, y], 186, 212, 3, 72, 24, { shrink: 0.2 }));
   for (let i = 0; i < 3; i++) {
     const a = ((186 + 13 * i) * Math.PI) / 180;
-    const l = 84 * (1 - 0.1 * i);
+    const l = 72 * (1 - 0.1 * i);
     const c = Math.cos(a);
     const sn = Math.sin(a);
     out.push(
@@ -130,6 +130,31 @@ function stormCrest(x: number, y: number): Prim[] {
   return out;
 }
 
+/** Heavy digging feet: a thick shank, three long splayed toes caked in clay, big blunt claws. */
+const digFoot = (x: number, top: number): Prim[] => [
+  ca('second', x, top, x + 4, -16, 10, 9),
+  sub(ca('second', x - 4, -10, x + 30, -12, 9, 8), 0.5),
+  sub(ca('second', x, -9, x + 26, -9, 8.5, 7.5), 0.5),
+  sub(ca('second', x + 2, -9, x - 16, -9, 8, 7), 0.5),
+  ...claws(
+    'extra',
+    [
+      [x + 32, -13],
+      [x + 28, -9],
+    ],
+    13,
+    0,
+    0.2,
+  ),
+];
+
+/** Toes tucked up under the belly in flight. */
+const tucked = (x: number, y: number): Prim[] => [
+  ca('second', x, y, x - 18, y + 8, 9, 8),
+  ...claws('extra', [[x - 18, y + 8]], 8, 150, 0.3),
+];
+
+/** Stage 1 perches leaning forward to watch the water: bill held level, tail cocked up behind. */
 const nimbdip = form({
   id: 'nimbdip',
   family,
@@ -138,34 +163,35 @@ const nimbdip = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-52, -62], 160, 190, 3, 44, 20)),
-    pc('feet', 'legFN', 1, ...foot(-22, -30), ...foot(6, -30)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.4 } }, el('base', -12, -80, 58, 56, -10)),
-    px('wing', 'wingN', 3, { marking: spots }, ...wing(-8, -112, -68, -50, 34)),
-    px('crest', 'crest', 4, { role: 'feature' }, ...crest(0, -184, 44, 40, 4)),
-    px('head', 'head', 5, {}, ...head(24, -146, 52)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(66, -146, 72, 30, 8)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-46, -84], 228, 256, 3, 56, 20, { shrink: 0.1 })),
+    pc('feet', 'legFN', 1, ...foot(-16, -26), ...foot(10, -26)),
+    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.45 } }, el('base', -6, -64, 56, 40, 14)),
+    px('wing', 'wingN', 3, { marking: { ...spots, size: 0.11 } }, ...wing(4, -88, -54, -70, 30)),
+    px('crest', 'crest', 4, { role: 'feature' }, ...crest(30, -142, 30, 30, 3)),
+    px('head', 'head', 5, {}, ...head(44, -104, 46)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(82, -104, 64, 26, 0)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [24, -154],
-      [50, -156],
+      [46, -112],
+      [70, -114],
     ],
-    size: 28,
+    size: 30,
     iris: 'extra',
   },
-  head: [24, -146],
-  mouth: [134, -136],
-  center: [-12, -80],
+  head: [44, -104],
+  mouth: [146, -104],
+  center: [-6, -64],
   motion: motion('bob', 'swoop', 0.6, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a big dagger bill and a shaggy crest on a round chick',
+  hook: 'a dagger bill held level on a forward-leaning perched chick with its tail cocked up',
   batch: 'P10',
-  k: 0.98,
-  dx: -8,
+  k: 0.94,
+  dx: -14,
 });
 
+/** Stage 2 plunges bill-first: the body tilts 58 degrees down, wings folded back past the tail, feet tucked. */
 const nimbplunge = form({
   id: 'nimbplunge',
   family,
@@ -174,42 +200,55 @@ const nimbplunge = form({
   palette: sky,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-66, -78], 150, 172, 3, 58, 20)),
-    pc('feet', 'legFN', 1, ...foot(-18, -40), ...foot(8, -40)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.4 } }, el('base', -16, -96, 66, 50, -24)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-30, -186], 232, 262, 3, 56, 22, { shrink: 0.1 })),
+    pc('feet', 'legFN', 1, ...tucked(-6, -110)),
+    px(
+      'farwing',
+      'body',
+      1,
+      {},
+      lf('base', 12, -160, 4, -276, 48, -10),
+      ...feathers('base', [8, -250], 262, 284, 3, 52, 18, { shrink: 0.2 }),
+    ),
+    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.42 } }, el('base', 2, -138, 74, 50, 58)),
     px(
       'wing',
       'wingN',
       3,
       { role: 'feature', marking: spots },
-      lf('base', -6, -116, -58, -196, 48, 8),
-      ...feathers('base', [-40, -164], -128, -96, 4, 72, 22, { shrink: 0.2 }),
-      sub(lf('base', -6, -120, -40, -170, 34, 6), 0.5),
+      lf('base', 12, -146, -62, -262, 62, 10),
+      ...feathers('base', [-46, -236], 236, 258, 4, 66, 22, { shrink: 0.2 }),
+      sub(lf('base', 10, -148, -24, -210, 40, 6), 0.5),
     ),
-    px('crest', 'crest', 4, { role: 'feature' }, ...crest(18, -182, 52, 42, 5)),
-    px('head', 'head', 5, {}, ...head(40, -148, 42)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(74, -146, 88, 30, 28)),
+    px('crest', 'crest', 4, { role: 'feature' }, tuft('base', [26, -110], [-14, -150], 4, 32)),
+    px('head', 'head', 5, {}, ...head(40, -80, 44)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(60, -54, 76, 32, 60)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [38, -155],
-      [60, -157],
+      [44, -90],
+      [64, -86],
     ],
-    size: 24,
+    size: 26,
     iris: 'extra',
   },
-  head: [40, -148],
-  mouth: [140, -114],
-  center: [-16, -96],
-  motion: motion('bob', 'swoop', 0.5, 0.04),
+  head: [40, -80],
+  mouth: [98, 12],
+  center: [2, -138],
+  motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a longer dagger bill angled down to dive, the crest raked back, one wing half raised',
+  hook: 'a bill-first plunge: the long dagger bill points straight down, wings folded back like a dart',
   batch: 'P10',
-  k: 0.86,
-  dx: -10,
+  k: 0.74,
+  dx: -8,
+  dy: -9,
 });
 
+/**
+ * Stage 3 hovers over the water: the body tilts forward, the head looks down along the bill, both
+ * wings are raised high over the back, and the tail fans down with two long streamers.
+ */
 const nimbstorm = form({
   id: 'nimbstorm',
   family,
@@ -219,45 +258,63 @@ const nimbstorm = form({
   surface: 'fur',
   pieces: [
     px(
+      'farwing',
+      'body',
+      0,
+      {},
+      lf('base', 4, -150, 64, -288, 66, 10),
+      ...feathers('base', [56, -262], 270, 300, 3, 66, 20, { shrink: 0.15 }),
+    ),
+    px(
       'streamers',
       'tail1',
       1,
       { role: 'feature' },
-      lf('base', -46, -86, -116, -26, 14, 18),
-      lf('base', -40, -80, -92, -14, 14, 14),
-      sub(lf('accent', -112, -34, -128, -6, 20, 0), 0.5),
-      sub(lf('accent', -88, -22, -100, -4, 20, 0), 0.5),
-      lw('M-116 -26L-124 -12', 0.6),
-      lw('M-92 -14L-98 -6', 0.6),
+      lf('base', -60, -92, -176, -60, 18, -14),
+      lf('base', -56, -82, -160, -20, 18, -10),
+      sub(lf('extra', -164, -64, -206, -54, 30, 0), 0.5),
+      sub(lf('extra', -148, -26, -188, -6, 30, 0), 0.5),
+      sub(lf('accent', -176, -62, -198, -56, 18, 0), 0.4),
+      sub(lf('accent', -160, -20, -180, -10, 18, 0), 0.4),
     ),
-    pc('tail', 'tail1', 1, ...feathers('base', [-50, -84], 140, 168, 3, 50, 20)),
-    pc('feet', 'legFN', 1, ...foot(-20, -46), ...foot(6, -46)),
-    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.4 } }, el('base', -14, -112, 58, 70, -18)),
-    px('wing', 'wingN', 3, { marking: spots }, ...wing(-10, -148, -76, -56, 42)),
-    px('crest', 'crest', 4, { role: 'feature' }, ...stormCrest(-2, -208)),
-    px('head', 'head', 5, {}, ...head(30, -178, 44)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(68, -174, 86, 34, 14)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-60, -88], 140, 190, 4, 66, 30)),
+    pc('feet', 'legFN', 1, ...tucked(30, -80)),
+    px('body', 'body', 2, { belly: { fill: 'second', depth: 0.42 } }, el('base', -8, -116, 84, 64, -36)),
+    px(
+      'wing',
+      'wingN',
+      3,
+      { marking: spots },
+      lf('base', 0, -142, -96, -280, 76, -10),
+      ...feathers('base', [-80, -254], 216, 256, 4, 80, 26, { shrink: 0.15 }),
+      sub(lf('base', 0, -146, -50, -222, 44, -6), 0.5),
+    ),
+    px('crest', 'crest', 4, { role: 'feature' }, ...stormCrest(44, -206)),
+    px('head', 'head', 5, {}, ...head(64, -174, 44)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(98, -160, 86, 34, 38)),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [28, -186],
-      [50, -188],
+      [68, -184],
+      [90, -184],
     ],
-    size: 24,
+    size: 30,
     iris: 'extra',
   },
-  head: [30, -178],
-  mouth: [158, -150],
-  center: [-14, -112],
-  motion: motion('bob', 'swoop', 0.4, 0.03),
+  head: [64, -174],
+  mouth: [166, -108],
+  center: [-4, -118],
+  motion: motion('hover', 'swoop', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a long dagger bill under a billowing storm-cloud crest, with streamer tail feathers',
+  hook: 'hovers with both wings raised high, the dagger bill aimed down under a swept storm crest',
   batch: 'P10',
-  k: 0.8,
-  dx: -2,
+  k: 0.62,
+  dx: 12,
+  dy: -8,
 });
 
+/** The burrow branch crouches low: a long flat body, the head thrust forward, huge digging feet. */
 const nimbburrow = form({
   id: 'nimbburrow',
   family,
@@ -266,44 +323,51 @@ const nimbburrow = form({
   palette: clay,
   surface: 'fur',
   pieces: [
-    pc('tail', 'tail1', 1, ...feathers('base', [-70, -86], 160, 185, 3, 50, 22)),
-    pc('feet', 'legFN', 1, ...foot(-26, -38), ...foot(4, -38)),
+    pc('tail', 'tail1', 1, ...feathers('base', [-74, -84], 196, 222, 3, 38, 22)),
+    pc('feet', 'legFN', 4, ...digFoot(-30, -34), ...digFoot(18, -34)),
     px(
       'body',
       'body',
       2,
       {
-        belly: { fill: 'second', depth: 0.45 },
-        marking: { kind: 'bands', fill: 'accent', n: 3, size: 0.09, angle: 70, area: [0, 0, 0.75, 0.6] },
+        belly: { fill: 'second', depth: 0.42 },
+        marking: { kind: 'bands', fill: 'accent', n: 2, size: 0.1, angle: 70, area: [0, 0, 0.7, 0.6] },
       },
-      el('base', -16, -92, 72, 58, -8),
+      el('base', -12, -72, 72, 52, 6),
     ),
-    px('wing', 'wingN', 3, {}, ...wing(-4, -118, -78, -56, 42)),
-    px('crest', 'crest', 4, { surface: 'stone', role: 'feature' }, ...crest(26, -170, 50, 48, 3, 'accent')),
-    px('head', 'head', 5, {}, ...head(48, -136, 46)),
-    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(86, -128, 82, 46, 34)),
+    px('wing', 'wingN', 3, {}, ...wing(-12, -100, -88, -70, 40)),
+    px(
+      'crest',
+      'crest',
+      4,
+      { surface: 'stone', role: 'feature' },
+      tuft('accent', [60, -126], [10, -166], 4, 50),
+      sub(tuft('accent', [76, -120], [44, -160], 3, 28), 0.45),
+    ),
+    px('head', 'head', 5, {}, ...head(72, -90, 46)),
+    px('bill', 'jaw', 6, { surface: 'glossy', role: 'hook' }, ...bill(106, -80, 58, 46, 40)),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [46, -144],
-      [70, -146],
+      [72, -98],
+      [96, -100],
     ],
     size: 23,
     iris: 'extra',
   },
-  head: [48, -136],
-  mouth: [150, -82],
-  center: [-16, -92],
+  head: [72, -90],
+  mouth: [150, -42],
+  center: [-12, -74],
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a heavy wedge digging bill under a clay crest, earth bands across the back',
+  hook: 'a short heavy wedge bill, a clay-caked crest and huge digging feet on a low crouched body',
   batch: 'P10',
-  k: 0.86,
-  dx: -12,
+  k: 0.9,
+  dx: -16,
 });
 
 export default {
-  provenance: provenance('content/families/nimbdip/brief.ts', 'P10', 1),
+  provenance: provenance('content/families/nimbdip/brief.ts', 'P10', 2),
   arts: [nimbdip, nimbplunge, nimbstorm, nimbburrow],
 } satisfies FormArtModule;

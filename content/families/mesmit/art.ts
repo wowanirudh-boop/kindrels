@@ -52,20 +52,30 @@ const gorget = (x: number, y: number, s: number) => {
   ];
 };
 
-/** A needle bill: a dark tapering capsule with a gape seam. */
-const bill = (x: number, y: number, len: number, r: number) => [
-  ca('extra', x, y, x + len, y + len * 0.06, r, 6),
-  lw(`M${x + 2} ${y + 1}L${x + len * 0.55} ${y + len * 0.04 + 1}`, 0.6),
-];
+/** A needle bill from (x, y), `len` long, tilted `ang` degrees (negative points up), with a gape seam. */
+const bill = (x: number, y: number, len: number, r: number, ang = 3) => {
+  const c = Math.cos((ang * Math.PI) / 180);
+  const sn = Math.sin((ang * Math.PI) / 180);
+  const X = (u: number) => Math.round(x + c * u);
+  const Y = (u: number) => Math.round(y + sn * u);
+  return [
+    ca('extra', x, y, X(len), Y(len), r, 6.5),
+    lw(`M${X(2)} ${Y(2) + 1}L${X(len * 0.55)} ${Y(len * 0.55) + 1}`, 0.6),
+  ];
+};
 
 /** Tucked feet: two short dark shanks with curled toes under the belly. */
 const feet = (x: number, y: number) => [
-  ca('extra', x, y, x + 6, y + 18, 6),
-  ca('extra', x + 6, y + 18, x + 18, y + 20, 6),
-  ca('extra', x + 16, y - 2, x + 24, y + 14, 6),
-  ca('extra', x + 24, y + 14, x + 36, y + 14, 6),
+  ca('extra', x, y, x + 6, y + 16, 6),
+  ca('extra', x + 6, y + 16, x + 18, y + 18, 6),
+  ca('extra', x + 16, y - 2, x + 24, y + 12, 6),
+  ca('extra', x + 24, y + 12, x + 36, y + 12, 6),
 ];
 
+/** Perching feet on the ground: two dark shanks, forward toes and a hind toe. */
+const perch = (x: number) => [ca('extra', x, -30, x + 2, -8, 6), ca('extra', x - 10, -6, x + 16, -6, 6)];
+
+/** Stage 1 perches: an upright round fledgling with folded wings, a stub tail and a short bill. */
 const mesmit = form({
   batch: 'P09',
   id: 'mesmit',
@@ -74,43 +84,113 @@ const mesmit = form({
   cls: 'xs',
   palette,
   pieces: [
-    px('wingF', 'wingF', 1, gloss, ...wing(-28, -128, -166, -134, 4, 84, 22)),
-    pc('feet', 'legFN', 2, ...feet(-12, -60)),
-    px('tail', 'tail1', 2, gloss, ...feathers('base', [-50, -76], 108, 140, 3, 58, 22)),
+    pc('feet', 'legFN', 1, ...perch(-18), ...perch(8)),
+    px('tail', 'tail1', 1, gloss, ...feathers('base', [-36, -56], 116, 146, 3, 46, 20)),
     px(
       'body',
       'body',
+      2,
+      { ...gloss, belly: { fill: 'second', depth: 0.45 } },
+      el('base', -6, -80, 48, 56, -12),
+    ),
+    px(
+      'wing',
+      'wingN',
       3,
-      { ...gloss, belly: { fill: 'second', depth: 0.42 } },
-      el('base', -16, -104, 62, 44, -52),
+      gloss,
+      lf('base', -4, -110, -50, -38, 34, -6),
+      ...feathers('base', [-30, -64], 112, 128, 2, 36, 16),
+      sub(lf('base', -2, -108, -30, -70, 26, -4), 0.5),
     ),
     px(
       'head',
       'head',
       4,
       gloss,
-      ci('base', 22, -152, 44),
-      ...feathers('accent', [-4, -186], -150, -112, 3, 36, 16),
-      sub(el('second', 0, -146, 9, 7), 0.4),
+      ci('base', 20, -144, 46),
+      ...feathers('accent', [0, -178], -150, -120, 2, 30, 16),
+      sub(el('second', -2, -140, 9, 7), 0.4),
     ),
-    pc('bill', 'jaw', 5, ...bill(54, -156, 58, 6)),
-    px('gorget', 'crest', 6, { ...gloss, role: 'hook' }, ...gorget(46, -138, 1)),
-    px('wing', 'wingN', 7, gloss, ...wing(-16, -124, -140, -100, 4, 96, 24)),
+    pc('bill', 'jaw', 5, ...bill(56, -146, 46, 6)),
+    px('gorget', 'crest', 6, { ...gloss, role: 'hook' }, ...gorget(48, -126, 1.05)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [26, -162],
-      [44, -164],
+      [26, -154],
+      [44, -156],
     ],
-    size: 26,
+    size: 28,
   },
-  head: [22, -152],
-  mouth: [120, -152],
-  center: [-16, -104],
-  motion: motion('hover', 'swoop', 0.8, 0.04),
+  head: [20, -144],
+  mouth: [102, -144],
+  center: [-6, -80],
+  motion: motion('bob', 'swoop', 0.8, 0.04),
   anatomy: ['beak', 'wings', 'legs'],
-  hook: 'a jagged magenta gorget crackling with yellow zig-zag sparks',
+  hook: 'a small jagged magenta gorget on a round perched fledgling',
+  k: 1.12,
+  dx: -4,
+});
+
+/**
+ * Stage 2 flies the shuttle display: the body levels out, both wings sweep back in a blur, the
+ * gorget flares wide past the cheeks and the tail opens into a broad fan.
+ */
+const mesmerhum = form({
+  batch: 'P09',
+  id: 'mesmerhum',
+  family,
+  plan: 'avian',
+  cls: 's',
+  palette,
+  pieces: [
+    px('wingF', 'wingF', 1, gloss, ...wing(-24, -138, -164, -132, 4, 104, 22)),
+    px(
+      'tail',
+      'tail1',
+      1,
+      { ...gloss, role: 'feature' },
+      ...feathers('base', [-62, -104], 118, 186, 5, 64, 24, { shrink: 0.05 }),
+      ...feathers('extra', [-62, -104], 126, 178, 3, 30, 16),
+    ),
+    pc('feet', 'legFN', 2, ...feet(-8, -90)),
+    px(
+      'body',
+      'body',
+      3,
+      { ...gloss, belly: { fill: 'second', depth: 0.4 } },
+      el('base', -14, -112, 70, 38, -12),
+    ),
+    px(
+      'head',
+      'head',
+      4,
+      gloss,
+      ci('base', 44, -138, 38),
+      ...feathers('accent', [22, -166], -170, -140, 3, 44, 16),
+      sub(el('second', 24, -134, 8, 6), 0.4),
+    ),
+    pc('bill', 'jaw', 5, ...bill(76, -144, 62, 6, -6)),
+    px('gorget', 'crest', 6, { ...gloss, role: 'hook' }, ...gorget(70, -122, 1.35)),
+    px('wing', 'wingN', 7, gloss, ...wing(-6, -128, -146, -108, 4, 112, 24)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [50, -148],
+      [66, -150],
+    ],
+    size: 22,
+    iris: 'extra',
+  },
+  head: [44, -138],
+  mouth: [138, -150],
+  center: [-14, -112],
+  motion: motion('hover', 'swoop', 0.8, 0.035),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'a flared lightning gorget and a fanned tail in a level display dive',
+  k: 0.88,
+  dx: -4,
 });
 
 /** Racket streamers: two long bare tail shafts curving back, each ending in a magenta vane. */
@@ -119,15 +199,15 @@ const streamers = (lines: [number, number, number][][]) =>
     const [ex, ey] = l[l.length - 1] as [number, number, number];
     return [
       pa('base', tube(l)),
-      sub(lf('accent', ex + 6, ey, ex - 24, ey + 6, 22, 3), 0.5),
-      lw(`M${ex + 2} ${ey + 1}L${ex - 15} ${ey + 4}`, 0.6),
+      sub(lf('accent', ex + 8, ey, ex - 36, ey - 4, 32, 3), 0.5),
+      lw(`M${ex + 2} ${ey}L${ex - 20} ${ey - 3}`, 0.6),
     ];
   });
 
 /** The halo fan: magenta crest feathers radiating round the head, a gold inner ring, a spark eye-mark. */
 const halo = (x: number, y: number) => [
-  ...feathers('accent', [x, y], -196, -24, 8, 74, 22),
-  ...feathers('second', [x, y], -190, -30, 7, 50, 20),
+  ...feathers('accent', [x, y], -196, -24, 8, 66, 22),
+  ...feathers('second', [x, y], -190, -30, 7, 46, 20),
   sub(
     po(
       'second',
@@ -150,84 +230,78 @@ const halo = (x: number, y: number) => [
     ),
     0.5,
   ),
-  sub(ci('extra', x - 8, y - 76, 6), 0.4),
+  sub(ci('extra', x - 8, y - 76, 7), 0.4),
 ];
 
-const adult = (id: string, cls: 's' | 'm', fan: boolean) =>
-  form({
-    batch: 'P09',
-    id,
-    family,
-    plan: 'avian',
-    cls,
-    palette,
-    pieces: [
-      ...(fan ? [px('halo', 'crest', 0, { surface: 'glossy', role: 'feature' }, ...halo(28, -178))] : []),
-      px('wingF', 'wingF', 1, gloss, ...wing(-30, -146, -192, -164, 3, 86, 22)),
-      px(
-        'streamers',
-        'tail2',
-        1,
-        { role: 'feature' },
-        ...streamers([
-          [
-            [-40, -98, 6],
-            [-62, -60, 6],
-            [-80, -44, 6],
-            [-96, -40, 6],
-          ],
-          [
-            [-32, -94, 6],
-            [-44, -52, 6],
-            [-56, -26, 6],
-            [-72, -16, 6],
-          ],
-        ]),
-      ),
-      pc('feet', 'legFN', 2, ...feet(2, -100)),
-      px('tail', 'tail1', 2, gloss, ...feathers('base', [-42, -100], 112, 140, 3, 48, 20)),
-      px(
-        'body',
-        'body',
-        3,
-        { ...gloss, belly: { fill: 'second', depth: 0.42 } },
-        el('base', -4, -130, 66, 36, -52),
-      ),
-      px(
-        'head',
-        'head',
-        4,
-        gloss,
-        ci('base', 30, -178, 36),
-        ...(fan ? [] : feathers('accent', [6, -204], -160, -118, 3, 40, 16)),
-        sub(el('second', 10, -172, 8, 6), 0.4),
-      ),
-      pc('bill', 'jaw', 5, ...bill(60, -182, 66, 6)),
-      px('gorget', 'eyes', 6, { ...gloss, role: 'hook' }, ...gorget(52, -164, 1.2)),
-      px('wing', 'wingN', 7, gloss, ...wing(-10, -150, -172, -134, 4, 104, 24)),
+/**
+ * Stage 3 hangs upright in a hovering display: both wings raised high over the back, the halo crest
+ * open, and two long racket streamers hanging from a short tail.
+ */
+const mesmeray = form({
+  batch: 'P09',
+  id: 'mesmeray',
+  family,
+  plan: 'avian',
+  cls: 'm',
+  palette,
+  pieces: [
+    px('halo', 'crest', 2, { surface: 'glossy', role: 'feature' }, ...halo(20, -222)),
+    px('wingF', 'wingF', 1, gloss, ...wing(-6, -180, -96, -56, 4, 116, 24)),
+    px(
+      'streamers',
+      'tail2',
+      1,
+      { role: 'feature' },
+      ...streamers([
+        [
+          [-22, -96, 7.5],
+          [-50, -74, 7.5],
+          [-92, -62, 7.5],
+          [-132, -70, 7.5],
+        ],
+        [
+          [-14, -92, 7.5],
+          [-36, -50, 7.5],
+          [-76, -30, 7.5],
+          [-112, -34, 7.5],
+        ],
+      ]),
+    ),
+    pc('feet', 'legFN', 2, ca('extra', 8, -96, 16, -78, 7), ca('extra', 16, -78, 30, -76, 7)),
+    px('tail', 'tail1', 2, gloss, ...feathers('base', [-18, -96], 90, 150, 4, 52, 24)),
+    px(
+      'body',
+      'body',
+      3,
+      { ...gloss, belly: { fill: 'second', depth: 0.42 } },
+      el('base', -4, -140, 50, 70, -14),
+    ),
+    px('head', 'head', 4, gloss, ci('base', 22, -218, 38), sub(el('second', 4, -212, 10, 7), 0.4)),
+    pc('bill', 'jaw', 5, ...bill(54, -222, 74, 7, 4)),
+    px('gorget', 'eyes', 6, { ...gloss, role: 'hook' }, ...gorget(50, -200, 1.3)),
+    px('wing', 'wingN', 7, gloss, ...wing(-12, -174, -158, -116, 4, 128, 26)),
+  ],
+  eyes: {
+    style: 'keen',
+    at: [
+      [28, -226],
+      [44, -228],
     ],
-    eyes: {
-      style: 'keen',
-      at: [
-        [36, -186],
-        [52, -188],
-      ],
-      size: 22,
-      iris: 'extra',
-    },
-    head: [30, -178],
-    mouth: [124, -178],
-    center: [-4, -130],
-    motion: motion('hover', 'swoop', 0.8, 0.035),
-    anatomy: ['beak', 'wings', 'legs', 'tail'],
-    hook: fan
-      ? 'a lightning gorget under a halo fan with a spark eye-mark'
-      : 'a jagged lightning gorget over two racket streamers',
-    k: fan ? 0.86 : 0.94,
-    dx: fan ? 4 : -2,
-  });
+    size: 25,
+    iris: 'extra',
+  },
+  head: [22, -218],
+  mouth: [128, -218],
+  center: [-4, -142],
+  motion: motion('hover', 'swoop', 0.8, 0.035),
+  anatomy: ['beak', 'wings', 'legs', 'tail'],
+  hook: 'a lightning gorget under a halo fan, wings raised high over two racket streamers',
+  k: 0.79,
+  dx: 8,
+  dy: 17,
+});
 
 export default {
-  provenance: provenance('content/families/mesmit/brief.ts', 'P09', 1),
-  arts: [mesmit, adult('mesmerhum', 's', false), adult('mesmeray', 'm', true)],
+  provenance: provenance('content/families/mesmit/brief.ts', 'P09', 2),
+  arts: [mesmit, mesmerhum, mesmeray],
 } satisfies FormArtModule;

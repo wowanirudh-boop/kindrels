@@ -99,6 +99,7 @@ function head(x: number, y: number, s: number, hornFill: S = 'accent') {
 
 const jaspling = form({
   id: 'jaspling',
+  legacyOffset: true,
   family,
   plan: 'drake',
   cls: 's',
@@ -203,6 +204,7 @@ const jaspling = form({
 
 const jaspermaw = form({
   id: 'jaspermaw',
+  legacyOffset: true,
   family,
   plan: 'drake',
   cls: 'l',
@@ -326,6 +328,7 @@ const crescent = (x: number, y: number, tx: number, ty: number, w: number) =>
 
 const jaspernight = form({
   id: 'jaspernight',
+  legacyOffset: true,
   family,
   plan: 'drake',
   cls: 'l',

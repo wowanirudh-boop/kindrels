@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/hazepod/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hazepod:
     'A fog-coast ghost octopus that drifts inland on the sea mist and haunts the desert tombs; its arm tips thin out into curls of fog.',
-  hazereach: 'One long near arm reaches forward and up, curling into a fog-wisp hand.',
+  hazereach:
+    'Posture changes to a jet pose: the long mantle sweeps up and back on a diagonal, the arms stream forward below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand.',
   hazemantle:
-    'The web between the back arms grows into a long frayed cape trailing behind like a draped shroud, and a hood-like mantle brow shades the eyes. Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
+    'It settles into a hooded drift, the mantle swept forward over the eyes. Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
 };

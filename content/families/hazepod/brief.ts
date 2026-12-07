@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('hazepod'),
-  version: 1,
+  version: 2,
   concept:
     'A fog-coast ghost octopus that drifts inland on the sea mist and haunts the desert tombs; its arm tips thin out into curls of fog.',
   inspiration: [
@@ -39,7 +39,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ghost'],
-      change: 'base: a big-eyed little octopus with a round mantle and four short wisp-tipped arms',
+      change:
+        'base: a big-eyed little octopus sitting upright, its egg-shaped mantle standing tall and its short wisp-tipped arms curled under it',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -51,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'one long near arm reaches forward and up, curling into a fog-wisp hand; the mantle and the other arms grow longer',
+        'posture changes to a jet pose: the long mantle sweeps up and back on a diagonal, the arms stream forward below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -63,7 +64,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost'],
       change:
-        'the web between the back arms grows into a long frayed cape trailing behind like a draped shroud, and a hood-like mantle brow shades the eyes; long trailing arms',
+        'it settles into a hooded drift, the mantle swept forward over the eyes; the web between the back arms grows into a long frayed cape trailing behind like a draped shroud, and a hood-like mantle brow shades the eyes; long trailing arms',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
   ],

@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   humdrom:
-    'A dreaming camel-giraffid of the dunes whose hump is a pale orb ringed with violet circles, where it keeps its dreams; it grows into a tall seer with a double orb hump and a crowned head, or, in Starwell, into a horned, plated dragon-beast.',
+    'A dreaming camel-giraffid of the dunes whose hump is a pale orb ringed with violet circles, where it keeps its dreams; it grows into a tall seer with a double orb hump and a crowned head, or, in Starwell, into a low-crouching horned drake with a plated back and a raised spade tail.',
   humseer:
     'A tall upright neck, a double ringed orb hump and a symmetric three-lobed crest on the head. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
   humspire:
-    'The neck arches forward like a drake. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
+    'It drops into a low drake crouch: legs splayed and bent, the thick neck thrust forward level with the back, two long swept horns, triangular plates along the neck and over the orb hump, and a thick tail raised in an S-curve ending in a spade. Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
 };

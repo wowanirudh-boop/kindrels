@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/asterfist/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -271,5 +271,5 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   asterfist:
-    'A star-nosed digging mole that stands up to box: a pink many-rayed star nose, huge spade fists with digging claws, and indigo velvet fur flecked with pale star dots.',
+    'A giant anteater that rears up on its hind legs and flag tail to fight, holding its great hooked foreclaws up like folded fists; its indigo coat carries a black shoulder stripe flecked with gold star dots, and its tail is speckled like a night sky.',
 };

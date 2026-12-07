@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A fumarole toad of the meteor-crater lava fields whose warts are little sulfur vents; the final carries a smoking caldera on its back.',
   gulvapor: 'Rears up tall on straight forelegs with the throat sac blown up.',
   gulcrater:
-    'A hulking low toad; its back skin rises into a broad volcanic mound with a crimson-lipped crater and ember pool at the summit, wart vents smoking on its flanks. Crater miners follow old Gulcrater to safe ground: it never sits where the rock is about to vent.',
+    'A big flat toad in a wide sprawl, hind legs kicked straight back and head low. Crater miners follow old Gulcrater to safe ground: it never sits where the rock is about to vent.',
 };
